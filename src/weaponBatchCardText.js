@@ -3,9 +3,11 @@ import {CARD_TEXT_REGIONS} from './cardTextAssets.js';
 export {CARD_TEXT_REGIONS};
 import en from './fleetNext/weaponBatchTexts.en.json' with {type:'json'};
 import it from './fleetNext/weaponBatchTexts.it.json' with {type:'json'};
-const dictionaries={en,it};
+import fireEn from './fleetNext/fireOverloadTexts.en.json' with {type:'json'};
+import fireIt from './fleetNext/fireOverloadTexts.it.json' with {type:'json'};
+const dictionaries={en:{...en,...fireEn},it:{...it,...fireIt}};
 export function cardWords(c,locale='en'){
- const row=(dictionaries[locale]||en)[c.id];if(!row)throw Error('Missing approved card text: '+c.id);return row;
+ const row=(dictionaries[locale]||dictionaries.en)[c.id];if(!row)throw Error('Missing card text: '+c.id);return row;
 }
 export function textFields(c,locale='en'){
  const values=cardWords(c,locale).values;

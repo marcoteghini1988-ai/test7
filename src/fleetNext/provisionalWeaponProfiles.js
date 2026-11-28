@@ -68,12 +68,12 @@ const RAW=[
       "pattern": "thermal-coupler",
       "baseDamage": 20,
       "durationTurns": 2,
-      "motherCostPercent": 3,
+      "enemyRechargePercent": 3,
       "healOnHitPercent": 2,
       "binarioBonusDamage": 30,
       "provisional": true
     },
-    "description": "Richiede Sistema Binario installato. Spara 20 HP per 2 tuoi turni, costa il 3% HP massimi della madre al primo utilizzo e restituisce il 2% HP massimi se colpisce. Potenzia di 30 HP il colpo finale del Binario."
+    "description": "Richiede Binario installato. Spara per 2 tuoi turni. Il primo colpo riuscito trattiene come carica fino al 3% degli HP massimi del bersaglio, entro gli HP nemici realmente sottratti dal colpo. Ogni colpo riuscito cura la madre fino al 2% dei suoi HP massimi, entro il danno reale e gli HP mancanti. La carica abilita il bonus di 30 HP al finale del Binario finché l’Accoppiatore è operativo."
   },
   {
     "id": "weapon-designed-cryogenic-ago-inverno-nero",

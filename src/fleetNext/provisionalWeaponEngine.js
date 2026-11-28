@@ -146,7 +146,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
      stage,loss,selfDamage:loss.reduce((n,v)=>n+v.damage,0)});
    }else if(stage===5){
     const coupler=(side.machines||[]).some(unit=>physical(unit)&&
-     unit.weaponProfile?.pattern==='thermal-coupler'&&h.unitEnabled(unit,b.ply));
+     unit.weaponProfile?.pattern==='thermal-coupler'&&unit.enemyRechargeHp>0&&
+     activeMachine(unit,b.ply,{...h,side}));
     planned=every().map(target=>({target,base:Math.round(
      (target.kind==='part'?enemy.ships[0].maxHp:target.unit.maxHp)*p.damageStages[4]/100)+
       (coupler?p.couplerBonusDamage||30:0),ignoreCover:target.kind==='part'}));
@@ -157,10 +158,6 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
      p.damageStages[stage-1]/100)}];
    }
   }else if(pattern==='thermal-coupler'){
-   if(stage===1){
-    const loss=spendOwnHp(side,p.motherCostPercent);
-    event(m,'weapon-self-cost',m.name+' · alimentazione HP',{loss});
-   }
    planned=[{base:p.baseDamage}];
   }else if(pattern==='ice-needle'){
    const ice=b.terrain?.id==='T01'||h.terrainCatalog[b.terrain?.id]?.elementId==='cryogenic';
@@ -282,10 +279,24 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
      remaining:p.burnTurns,nextPly:b.ply+1});
    }
    if(pattern==='thermal-coupler'){
+    // La carica proviene dal colpo già risolto: nessun secondo prelievo di HP.
+    // Un colpo intercettato o senza danno non alimenta né carica né cura.
+    if(!(m.enemyRechargeHp>0)){
+     const targetMaxHp=r.target.kind==='part'?enemy.ships[0].maxHp:r.target.unit.maxHp;
+     // Le partite già salvate possono ancora contenere il vecchio profilo.
+     const absorbed=Math.min(r.damage,money(p.enemyRechargePercent??3,targetMaxHp));
+     m.enemyRechargeHp=absorbed;
+     event(m,'weapon-enemy-recharge',m.name+' · assorbe '+absorbed+' HP dal colpo',{
+      stage,actualAbsorbed:absorbed,sourceWho:h.other(ctx.who),
+      sourceTargetKind:r.target.kind,sourceTargetId:r.target.unit.id,
+      binarioMachineIds:(side.machines||[]).filter(unit=>physical(unit)&&
+       unit.weaponProfile?.pattern==='binary-overload'&&h.unitEnabled(unit,b.ply)).map(unit=>unit.id)});
+    }
     const add=money(p.healOnHitPercent,side.ships[0].maxHp);
-    const actual=Math.min(add,r.damage,side.ships[0].maxHp-side.ships[0].hp);
+    const actual=Math.max(0,Math.min(add,r.damage,side.ships[0].maxHp-side.ships[0].hp));
     side.ships[0].hp+=actual;
-    if(actual)event(m,'weapon-heal',m.name+' · recupera '+actual+' HP',{actualHealing:actual});
+    if(actual)event(m,'weapon-heal',m.name+' · recupera '+actual+' HP',{
+     stage,actualHealing:actual,sourceWho:h.other(ctx.who),sourceTargetKind:r.target.kind,sourceTargetId:r.target.unit.id});
    }
    if(pattern==='cascade-piercer'&&r.target.kind==='escort'&&r.target.unit.hp<=0&&r.excessDamage>0){
     const used=new Set(hits.map(x=>x.targetKind+':'+x.targetId));

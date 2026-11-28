@@ -1,0 +1,144 @@
+{
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-sistema-binario",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+      "bytes": 14963720,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "ac2dec53725d249b79d6e0a80aae7300048cc547a17dbafb87c908c512a9ca5a",
+      "frameGitBlob": "0ec319d347e6b31e32510caf3f570b6bc5b14689",
+      "protectedFramePixelsVerified": 1627,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "93f7ffaef700606a2903c820d9930742ed196302b6f3151b8831d80d626d5023",
+      "italianSha256": "bd24519aacdf9306ba44ea24c18bccd985fc8aaf1e266e8378644aa17a2ce009"
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+      "bytes": 13968754,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "eb8566bc42d64c6e433f9057406bbc94f8ca4e1f40a61dd444ce6c7b7cc610b8",
+      "frameGitBlob": "3cb35e5e5fc219e171d219a3af87eb6ff42e1b1c",
+      "protectedFramePixelsVerified": 3833,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "803451754b65dfcac9b214069f8eefa3873623d9e7f27e7513c3c5758323adf8",
+      "italianSha256": "1bdeb863631bef296f8c7e726db73a1ddd13a957e3c0cf6d4b0b146bd2f710c7"
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+      "bytes": 14954384,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "fc2f127536c18768e0395c5eeba1665e3da24e40e9398df09d0bccdc697666c2",
+      "frameGitBlob": "0ec319d347e6b31e32510caf3f570b6bc5b14689",
+      "protectedFramePixelsVerified": 1627,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "9cf7b46b292dc415791ee6e731ad50d652ef6b7621089168544685cb3cd25b3f",
+      "italianSha256": "b33519bca2093ee96c3740520d1a36469250103b76ac1aad1e5591c3c5bb2a52"
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+      "bytes": 13925974,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "9cfd1b35ff45fc56d51bc8444f938a9e2e8845189e16c32da70dfcabb27899b1",
+      "frameGitBlob": "59e256d1624695f4788c178ddbc589a41aeb73b1",
+      "protectedFramePixelsVerified": 5304,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "fc2aa6a24132503ea6dc95a81c3d97287f582760f2f8c4a95af0fff11d1efb6b",
+      "italianSha256": "1983e262d4440ea6b681339e3f3c09d916ab1f970cb351f19758999a6a506658"
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+      "bytes": 13787143,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "cf57628ad8fc1c520c89939facd8583505492a7ea3183d46c4d8d557b28d0995",
+      "frameGitBlob": "3cb35e5e5fc219e171d219a3af87eb6ff42e1b1c",
+      "protectedFramePixelsVerified": 3833,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "c7a2ee84ddd9ff34f145f7f614e7213cf3114a20ebdd6558f771e10ce502adde",
+      "italianSha256": "ed139f660a988dc8e361bf02c11db7fdfd41b634646888100196c3d53cfb023f"
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "format": "PNG",
+      "mode": "RGBA",
+      "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+      "bytes": 15249781,
+      "originalIllustrationSize": [
+        1448,
+        1086
+      ],
+      "originalIllustrationSha256": "fc7e043f507bc66f100fd35eae68b35f3d79ee91bc5fc434cc14d69d548f08d6",
+      "frameGitBlob": "0ec319d347e6b31e32510caf3f570b6bc5b14689",
+      "protectedFramePixelsVerified": 1627,
+      "changedProtectedFramePixels": 0,
+      "outerAlphaMatchesOfficial": true,
+      "newExteriorPixels": 0,
+      "enAndItChangedPixelsOutsideTextRegions": 0,
+      "baseSha256": "72cc48b96dd490eb868848693c5921d75d1a3d2af2ee6b76a2cfd68e64d05e41",
+      "italianSha256": "fcb57e1a893d23d832be025c5325be29407efbe1122f1da4c727db2a4c655e49"
+    }
+  ],
+  "inGame": false,
+  "finalVisualApproval": false
+}

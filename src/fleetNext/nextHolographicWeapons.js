@@ -69,6 +69,9 @@ export function prepareHolographicReplica(b,ctx,events,h){
  const duration=spec?.durationTurns||Math.max(1,Math.round((base.untilPly-base.deployedPly)/2)||1);
  const copy=previous?clone(previous):{...clone(base),deployedPly:b.ply,untilPly:b.ply+2*duration,
   sequenceEnteredPly:b.ply,sequenceEligible:base.sequenceStage===1,observedHpLoss:side.weaponObservedHpLoss||0};
+ // Una replica nuova deve assorbire con un proprio colpo: la carica nemica
+ // non è una proprietà strutturale dell'arma. Conserva invece la sua carica già guadagnata.
+ if(!previous&&spec?.pattern==='thermal-coupler')delete copy.enemyRechargeHp;
  const multiplier=factor(side,b.ply);
  Object.assign(copy,{id:real.id,slot:real.slot,source:real.source,hp:real.hp,maxHp:real.maxHp,destroyed:false,
   disabledUntilPly:real.disabledUntilPly||0,jammedUntilPly:real.jammedUntilPly||0,cardDiscarded:true,

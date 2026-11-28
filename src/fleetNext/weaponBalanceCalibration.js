@@ -105,9 +105,9 @@ function description(source,s){
    ' HP per propria Carta Strategia scartata, min '+p.burnMinimum+
    ', max '+p.burnMaxDamage+' HP per attivazione.';
   case 'thermal-coupler':return prefix+b+' HP per '+active+
-   ' turni; richiede Cannone Binario, costa '+p.motherCostPercent+
-   '% HP massimi madre e recupera fino al '+p.healOnHitPercent+
-   '% se colpisce. Potenzia il colpo finale del Binario di '+p.binarioBonusDamage+' HP.';
+   ' turni; richiede Cannone Binario. Il primo colpo riuscito carica fino al '+(p.enemyRechargePercent??3)+
+   '% degli HP massimi nemici, entro gli HP realmente sottratti dal colpo, senza ulteriori prelievi. Cura la madre fino al '+p.healOnHitPercent+
+   '% dei suoi HP massimi, entro il danno reale e gli HP mancanti. Solo finché carico e operativo potenzia il finale del Binario di '+p.binarioBonusDamage+' HP.';
   case 'binary-overload':return prefix+'cinque fasi; danni percentuali '+fmt(p.damageStages)+
    ' sugli HP nemici e sacrifici del '+p.motherCostPercent+'% madre / '+p.allyCostPercent+'% alleati.';
   case 'character-turret':return prefix+b+' HP e un secondo impatto da '+

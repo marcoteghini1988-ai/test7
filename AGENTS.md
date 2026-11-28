@@ -1,5 +1,30 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Ripresa Carte Arma Fuoco — sei fronti pronti, 28/11/2026
+
+La richiesta «procedi, sistema quello che devi sistemare e crea carte e
+effetti» ha prodotto il lotto Binario Leggendaria, Accoppiatore
+Termofagico Epica/Leggendaria e Obice a Crogiolo Pressurizzato
+Rara/Epica/Leggendaria. I fronti nuovi aspettano ancora l'approvazione
+grafica dell'autore. Non confonderli con il precedente lotto Giudizio /
+Mortaio / Inceneritore, già approvato e inserito. Non rigenerare questi
+sei originali durante la ripresa e non promuoverli automaticamente nel
+registro dei fronti giocabili. Il loro studio audiovisivo usa eventi
+del motore, ma non è una partita registrata su StackBlitz.
+
+La correzione meccanica dell'Accoppiatore è pronta: carica dal danno
+nemico realmente inflitto, nessun costo alla propria madre, nessun
+secondo prelievo; cura entro il danno effettivo e gli HP mancanti. Il
+bonus finale del Binario richiede l'Accoppiatore carico e operativo.
+Una replica olografica nuova non eredita la carica nemica. Specifica,
+limiti, valori e verifiche sono in `docs/LOTTO_BINARIO_FUOCO_2026-11-28.md`.
+Nella ripresa sono passati nuovamente 61 test mirati e TypeScript/Vite,
+preservando le sei rinomine successivamente approvate negli altri cataloghi.
+Il prossimo passo dopo l'approvazione grafica è promuovere i fronti,
+collegare i renderer condivisi e collaudare nella copia StackBlitz
+esistente, con suono e controlli A/B. La vibrazione fisica resta da
+verificare su telefono.
+
 ## Preferenza dell'autore sullo stile dei nomi — 28/11/2026
 
 L'autore non gradisce la ricorrenza di «qua», «que» e «qui» nei nomi inventati.

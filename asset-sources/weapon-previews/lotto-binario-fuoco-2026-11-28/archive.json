@@ -1,0 +1,966 @@
+{
+  "version": 1,
+  "status": "REVIEW_ONLY",
+  "partSize": 2097152,
+  "files": [
+    {
+      "path": "art/binary-leggendaria.png",
+      "bytes": 2375343,
+      "sha256": "ac2dec53725d249b79d6e0a80aae7300048cc547a17dbafb87c908c512a9ca5a",
+      "parts": [
+        {
+          "name": "chunks/d9ff0e1cd1379204ab0d6e89af6b8096e712cc16220ba45e93aac019428a60a8.part",
+          "bytes": 2097152,
+          "sha256": "d9ff0e1cd1379204ab0d6e89af6b8096e712cc16220ba45e93aac019428a60a8"
+        },
+        {
+          "name": "chunks/747fcedeaf00034474be38fe02292f5d52bf456dfa43a2269297b1683b11e632.part",
+          "bytes": 278191,
+          "sha256": "747fcedeaf00034474be38fe02292f5d52bf456dfa43a2269297b1683b11e632"
+        }
+      ]
+    },
+    {
+      "path": "art/coupler-epica.png",
+      "bytes": 2413682,
+      "sha256": "eb8566bc42d64c6e433f9057406bbc94f8ca4e1f40a61dd444ce6c7b7cc610b8",
+      "parts": [
+        {
+          "name": "chunks/08079475a6f29c076d4ac8d425847106c3cd061e80760582145f5bc6144550cd.part",
+          "bytes": 2097152,
+          "sha256": "08079475a6f29c076d4ac8d425847106c3cd061e80760582145f5bc6144550cd"
+        },
+        {
+          "name": "chunks/15486e7fe0577d2a1e29420804715d449806e2f7226afb4123006de5781ad46e.part",
+          "bytes": 316530,
+          "sha256": "15486e7fe0577d2a1e29420804715d449806e2f7226afb4123006de5781ad46e"
+        }
+      ]
+    },
+    {
+      "path": "art/coupler-leggendaria.png",
+      "bytes": 2401987,
+      "sha256": "fc2f127536c18768e0395c5eeba1665e3da24e40e9398df09d0bccdc697666c2",
+      "parts": [
+        {
+          "name": "chunks/8998e6e5ec4d42bfe8fbb382a67f520e99d99c263354adf79f58e33d40b79555.part",
+          "bytes": 2097152,
+          "sha256": "8998e6e5ec4d42bfe8fbb382a67f520e99d99c263354adf79f58e33d40b79555"
+        },
+        {
+          "name": "chunks/f2129c739dc2bfa3a2d80273de4e55d44c901f3a429edef07bc421d64aa193e5.part",
+          "bytes": 304835,
+          "sha256": "f2129c739dc2bfa3a2d80273de4e55d44c901f3a429edef07bc421d64aa193e5"
+        }
+      ]
+    },
+    {
+      "path": "art/howitzer-epica.png",
+      "bytes": 2363189,
+      "sha256": "cf57628ad8fc1c520c89939facd8583505492a7ea3183d46c4d8d557b28d0995",
+      "parts": [
+        {
+          "name": "chunks/1ab366859700289fa4bc5f06b94677d4bce86625d03e7642ec4d44d4f2f1e225.part",
+          "bytes": 2097152,
+          "sha256": "1ab366859700289fa4bc5f06b94677d4bce86625d03e7642ec4d44d4f2f1e225"
+        },
+        {
+          "name": "chunks/dc95ec5a3601e1ac45575ba3a4da3d166161fb851436edb65b4027bc8d9da96b.part",
+          "bytes": 266037,
+          "sha256": "dc95ec5a3601e1ac45575ba3a4da3d166161fb851436edb65b4027bc8d9da96b"
+        }
+      ]
+    },
+    {
+      "path": "art/howitzer-leggendaria.png",
+      "bytes": 2460023,
+      "sha256": "fc7e043f507bc66f100fd35eae68b35f3d79ee91bc5fc434cc14d69d548f08d6",
+      "parts": [
+        {
+          "name": "chunks/8c705a23045d41a7dde47f0efd66b96a63e1b2ceba105d2b72da3b714c8b5bbb.part",
+          "bytes": 2097152,
+          "sha256": "8c705a23045d41a7dde47f0efd66b96a63e1b2ceba105d2b72da3b714c8b5bbb"
+        },
+        {
+          "name": "chunks/39cb03e68064b965b89113e42a5dcf0fa96b2487139bd2de549b3f1e737ccd1b.part",
+          "bytes": 362871,
+          "sha256": "39cb03e68064b965b89113e42a5dcf0fa96b2487139bd2de549b3f1e737ccd1b"
+        }
+      ]
+    },
+    {
+      "path": "art/howitzer-rara.png",
+      "bytes": 2477973,
+      "sha256": "9cfd1b35ff45fc56d51bc8444f938a9e2e8845189e16c32da70dfcabb27899b1",
+      "parts": [
+        {
+          "name": "chunks/ddf09fb70545de0a9db40a65768acd6c25680d184c2126179248852caa338869.part",
+          "bytes": 2097152,
+          "sha256": "ddf09fb70545de0a9db40a65768acd6c25680d184c2126179248852caa338869"
+        },
+        {
+          "name": "chunks/b1595f4494b1b4fa4b0f4e02e15a8868a680c44cde7344177631f9e305b17499.part",
+          "bytes": 380821,
+          "sha256": "b1595f4494b1b4fa4b0f4e02e15a8868a680c44cde7344177631f9e305b17499"
+        }
+      ]
+    },
+    {
+      "path": "art/reference-iterations/binary-original.png",
+      "bytes": 2483728,
+      "sha256": "59f0585a818fc7982db9c3b2efbf6297e4550e6f67741d12e6dbf2de3f69c952",
+      "parts": [
+        {
+          "name": "chunks/a1d408ca747cf63fed9d178235562573c8413a6a80a6cc3c9b68fc57b1193e61.part",
+          "bytes": 2097152,
+          "sha256": "a1d408ca747cf63fed9d178235562573c8413a6a80a6cc3c9b68fc57b1193e61"
+        },
+        {
+          "name": "chunks/2c06f8ecc62cef2eb1db5412b95eb24c8f956675653a86ab827d54bfecbca0a3.part",
+          "bytes": 386576,
+          "sha256": "2c06f8ecc62cef2eb1db5412b95eb24c8f956675653a86ab827d54bfecbca0a3"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
+      "bytes": 14954384,
+      "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+      "parts": [
+        {
+          "name": "chunks/bf752d8f245caa9cedb963ea3cb1942c76acd11c0f2d4c4f6e4739ba4e2fefa9.part",
+          "bytes": 2097152,
+          "sha256": "bf752d8f245caa9cedb963ea3cb1942c76acd11c0f2d4c4f6e4739ba4e2fefa9"
+        },
+        {
+          "name": "chunks/a06012c136f57a0c7145c1cef6dc9d4a44c56c12adfbcd014bca27985aad1e05.part",
+          "bytes": 2097152,
+          "sha256": "a06012c136f57a0c7145c1cef6dc9d4a44c56c12adfbcd014bca27985aad1e05"
+        },
+        {
+          "name": "chunks/2644bc83a785d9a35f3575b18eae9d6e6b13f13f74980776ca07268a0f529646.part",
+          "bytes": 2097152,
+          "sha256": "2644bc83a785d9a35f3575b18eae9d6e6b13f13f74980776ca07268a0f529646"
+        },
+        {
+          "name": "chunks/e1efb80ba9ff8d80448f3a29a5d76b757c903834a92b4fcac1b35397cdadbb38.part",
+          "bytes": 2097152,
+          "sha256": "e1efb80ba9ff8d80448f3a29a5d76b757c903834a92b4fcac1b35397cdadbb38"
+        },
+        {
+          "name": "chunks/1aeea16de264221dd1a0f3064d7eac397e1bc8545c3f078ad6e782a7423cf05f.part",
+          "bytes": 2097152,
+          "sha256": "1aeea16de264221dd1a0f3064d7eac397e1bc8545c3f078ad6e782a7423cf05f"
+        },
+        {
+          "name": "chunks/2d334bbabbdd64621b36821f7fd5b21d85dd11a0d538a46463d89368dba56b47.part",
+          "bytes": 2097152,
+          "sha256": "2d334bbabbdd64621b36821f7fd5b21d85dd11a0d538a46463d89368dba56b47"
+        },
+        {
+          "name": "chunks/a55fa3b8a1cc0ea41073e29417f9b32bb43fd7cc6c63329c1d3b340a363c5281.part",
+          "bytes": 2097152,
+          "sha256": "a55fa3b8a1cc0ea41073e29417f9b32bb43fd7cc6c63329c1d3b340a363c5281"
+        },
+        {
+          "name": "chunks/972daf8573f77f4ec80f451eef41f43dfa3c144f999b4b38807ad6a4cba24bf0.part",
+          "bytes": 274320,
+          "sha256": "972daf8573f77f4ec80f451eef41f43dfa3c144f999b4b38807ad6a4cba24bf0"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-accoppiatore-termofagico.png",
+      "bytes": 13968754,
+      "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+      "parts": [
+        {
+          "name": "chunks/8f1217705e56bff0cae1f9e3e99324ca88b965db6452d9f02891a82558ff78d6.part",
+          "bytes": 2097152,
+          "sha256": "8f1217705e56bff0cae1f9e3e99324ca88b965db6452d9f02891a82558ff78d6"
+        },
+        {
+          "name": "chunks/1bb7475046b4a23aa3e369f07860736e381433355a55fb318991277342110878.part",
+          "bytes": 2097152,
+          "sha256": "1bb7475046b4a23aa3e369f07860736e381433355a55fb318991277342110878"
+        },
+        {
+          "name": "chunks/c11bb7cd0cf0d79ebf039b7751044963b91f64545756aad5ef6d01b979f9c30c.part",
+          "bytes": 2097152,
+          "sha256": "c11bb7cd0cf0d79ebf039b7751044963b91f64545756aad5ef6d01b979f9c30c"
+        },
+        {
+          "name": "chunks/da2d78721cba30a9df7aa2cca56f10b6400bfb0460dbcc022d545b140cb893db.part",
+          "bytes": 2097152,
+          "sha256": "da2d78721cba30a9df7aa2cca56f10b6400bfb0460dbcc022d545b140cb893db"
+        },
+        {
+          "name": "chunks/c7e1a8abaad81a4d06f85bde9fafb27859a47d8e51f22012808d2bcb05ce02d7.part",
+          "bytes": 2097152,
+          "sha256": "c7e1a8abaad81a4d06f85bde9fafb27859a47d8e51f22012808d2bcb05ce02d7"
+        },
+        {
+          "name": "chunks/82ccd667c076ae9da1ef55c036a207949b86cb0984fcffdb01999a088c940c29.part",
+          "bytes": 2097152,
+          "sha256": "82ccd667c076ae9da1ef55c036a207949b86cb0984fcffdb01999a088c940c29"
+        },
+        {
+          "name": "chunks/3f12b76b7f80044b0ccdecb764adca83343a4326412fe424fa8fc977dbe1ae51.part",
+          "bytes": 1385842,
+          "sha256": "3f12b76b7f80044b0ccdecb764adca83343a4326412fe424fa8fc977dbe1ae51"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
+      "bytes": 13787143,
+      "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+      "parts": [
+        {
+          "name": "chunks/706a21c1ad708586632726760a477d641529df1ccc94cf3ed38c674581e196d7.part",
+          "bytes": 2097152,
+          "sha256": "706a21c1ad708586632726760a477d641529df1ccc94cf3ed38c674581e196d7"
+        },
+        {
+          "name": "chunks/09bb713e74c0ef7d4aaa149bc92262d867e7f7677cf3cff403cd2dc5aca24ccf.part",
+          "bytes": 2097152,
+          "sha256": "09bb713e74c0ef7d4aaa149bc92262d867e7f7677cf3cff403cd2dc5aca24ccf"
+        },
+        {
+          "name": "chunks/5a097f3f079f55f0fa855b2d3c624bf4d5146dac975892167c4ae037de3c548a.part",
+          "bytes": 2097152,
+          "sha256": "5a097f3f079f55f0fa855b2d3c624bf4d5146dac975892167c4ae037de3c548a"
+        },
+        {
+          "name": "chunks/6995ee7e444309494ce9906b07112e82b931d720dc00b4069af83ab02ea73883.part",
+          "bytes": 2097152,
+          "sha256": "6995ee7e444309494ce9906b07112e82b931d720dc00b4069af83ab02ea73883"
+        },
+        {
+          "name": "chunks/9cb260fe61a708b6df0efeadeeea84adb09fbbe0061ea81530db5ef742f41bd7.part",
+          "bytes": 2097152,
+          "sha256": "9cb260fe61a708b6df0efeadeeea84adb09fbbe0061ea81530db5ef742f41bd7"
+        },
+        {
+          "name": "chunks/a243dd410910f4d4202914535c037a4bb04e5fa1c71aa1c5ea4cf81a50228b4b.part",
+          "bytes": 2097152,
+          "sha256": "a243dd410910f4d4202914535c037a4bb04e5fa1c71aa1c5ea4cf81a50228b4b"
+        },
+        {
+          "name": "chunks/3ea46797fbf622a02c7dcfbb079deb07235539c5473013de4ba192119044823d.part",
+          "bytes": 1204231,
+          "sha256": "3ea46797fbf622a02c7dcfbb079deb07235539c5473013de4ba192119044823d"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
+      "bytes": 15249781,
+      "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+      "parts": [
+        {
+          "name": "chunks/e68866e919b1cb1d527c061d67454abf23fcbe8c23751efaad4fa33f11d561c7.part",
+          "bytes": 2097152,
+          "sha256": "e68866e919b1cb1d527c061d67454abf23fcbe8c23751efaad4fa33f11d561c7"
+        },
+        {
+          "name": "chunks/31353eea40cde9ec7a72078d93b619068f7b8830b4c5c294167557bf9faf3679.part",
+          "bytes": 2097152,
+          "sha256": "31353eea40cde9ec7a72078d93b619068f7b8830b4c5c294167557bf9faf3679"
+        },
+        {
+          "name": "chunks/f173c8600045d1966af93a17c132661b3213144a7e4656a675eaf40ce9d6a144.part",
+          "bytes": 2097152,
+          "sha256": "f173c8600045d1966af93a17c132661b3213144a7e4656a675eaf40ce9d6a144"
+        },
+        {
+          "name": "chunks/a44690c67b05cb4f33ccbc0793088073213ee92ad1da575926cf6eec3ce1aa44.part",
+          "bytes": 2097152,
+          "sha256": "a44690c67b05cb4f33ccbc0793088073213ee92ad1da575926cf6eec3ce1aa44"
+        },
+        {
+          "name": "chunks/171a214c59a8fb9ce8f7a22f4d9f722524227b403e0b14f24885030416dd914e.part",
+          "bytes": 2097152,
+          "sha256": "171a214c59a8fb9ce8f7a22f4d9f722524227b403e0b14f24885030416dd914e"
+        },
+        {
+          "name": "chunks/f469b5ff53826b9678c0a644705a33bf726b70f179e52e6bd7ba30df57a0ae1f.part",
+          "bytes": 2097152,
+          "sha256": "f469b5ff53826b9678c0a644705a33bf726b70f179e52e6bd7ba30df57a0ae1f"
+        },
+        {
+          "name": "chunks/f1182fbd8376e5188ddca52d8421bedebd96002b65c25dff77a2b4bb07c1628c.part",
+          "bytes": 2097152,
+          "sha256": "f1182fbd8376e5188ddca52d8421bedebd96002b65c25dff77a2b4bb07c1628c"
+        },
+        {
+          "name": "chunks/c48516512f30e686aeb4e9b12e75408f8af1a8ee53d3c10171fb2be208b3c9cf.part",
+          "bytes": 569717,
+          "sha256": "c48516512f30e686aeb4e9b12e75408f8af1a8ee53d3c10171fb2be208b3c9cf"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-obice-crogiolo.png",
+      "bytes": 13925974,
+      "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+      "parts": [
+        {
+          "name": "chunks/f403ac1bb823dad758b09673f7634461388d5df964fc5da5785f2cbcdfca892a.part",
+          "bytes": 2097152,
+          "sha256": "f403ac1bb823dad758b09673f7634461388d5df964fc5da5785f2cbcdfca892a"
+        },
+        {
+          "name": "chunks/8acd7f6c7e1056e71bca2ba75c4b0e076cf48050ee5378305260642985a1eed3.part",
+          "bytes": 2097152,
+          "sha256": "8acd7f6c7e1056e71bca2ba75c4b0e076cf48050ee5378305260642985a1eed3"
+        },
+        {
+          "name": "chunks/4c92dc01cddc63776d77963f683414cc4a2d1227429cd84052a8b2caae7fe327.part",
+          "bytes": 2097152,
+          "sha256": "4c92dc01cddc63776d77963f683414cc4a2d1227429cd84052a8b2caae7fe327"
+        },
+        {
+          "name": "chunks/d90ec8b25ba6a1b51235ef207215979991a9f6448d64a32ef17f056ba556f581.part",
+          "bytes": 2097152,
+          "sha256": "d90ec8b25ba6a1b51235ef207215979991a9f6448d64a32ef17f056ba556f581"
+        },
+        {
+          "name": "chunks/9898bc289c3840eb001e4f8c895fa013847b376a40f85b2af82253689e8a8a26.part",
+          "bytes": 2097152,
+          "sha256": "9898bc289c3840eb001e4f8c895fa013847b376a40f85b2af82253689e8a8a26"
+        },
+        {
+          "name": "chunks/65ff247ea80cb2edb914687c712a7d860b46a5b807a144cdf6848af2219e910a.part",
+          "bytes": 2097152,
+          "sha256": "65ff247ea80cb2edb914687c712a7d860b46a5b807a144cdf6848af2219e910a"
+        },
+        {
+          "name": "chunks/993effc05893fcda5b3574a4caba901611e7c5e985dacc258b68c778a677a16a.part",
+          "bytes": 1343062,
+          "sha256": "993effc05893fcda5b3574a4caba901611e7c5e985dacc258b68c778a677a16a"
+        }
+      ]
+    },
+    {
+      "path": "fronts/en/weapon-designed-plasma-sistema-binario.png",
+      "bytes": 14963720,
+      "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+      "parts": [
+        {
+          "name": "chunks/4a0bae69b74b9c96e576f2d129dace6122503817f7e82136e3dddc1fb7d43b1d.part",
+          "bytes": 2097152,
+          "sha256": "4a0bae69b74b9c96e576f2d129dace6122503817f7e82136e3dddc1fb7d43b1d"
+        },
+        {
+          "name": "chunks/c345d1a7e8d81d0a57dabc1059a295dd69b47a6da8e12f37dc753d0581317fda.part",
+          "bytes": 2097152,
+          "sha256": "c345d1a7e8d81d0a57dabc1059a295dd69b47a6da8e12f37dc753d0581317fda"
+        },
+        {
+          "name": "chunks/6d7de983ad7e0b507f18ac13adb0a89a4f0772cb1d3cf49c6859c79b7fa5db23.part",
+          "bytes": 2097152,
+          "sha256": "6d7de983ad7e0b507f18ac13adb0a89a4f0772cb1d3cf49c6859c79b7fa5db23"
+        },
+        {
+          "name": "chunks/cd02a57b70e5bbd727612073c5b6c0473038e482eba7294d791afcbecb6812f3.part",
+          "bytes": 2097152,
+          "sha256": "cd02a57b70e5bbd727612073c5b6c0473038e482eba7294d791afcbecb6812f3"
+        },
+        {
+          "name": "chunks/4bd76884e829ae5b30665bb1524e2da11a3082f5fb457853f1d647611d8bfd70.part",
+          "bytes": 2097152,
+          "sha256": "4bd76884e829ae5b30665bb1524e2da11a3082f5fb457853f1d647611d8bfd70"
+        },
+        {
+          "name": "chunks/22f96b666e93c158962a19017c9b5b9957bb0c1f549920c43b937a0b4af69ffd.part",
+          "bytes": 2097152,
+          "sha256": "22f96b666e93c158962a19017c9b5b9957bb0c1f549920c43b937a0b4af69ffd"
+        },
+        {
+          "name": "chunks/f1e35da699880b007d37ce2ed8e1183013b85e46463fe80cab4c70d20fac9675.part",
+          "bytes": 2097152,
+          "sha256": "f1e35da699880b007d37ce2ed8e1183013b85e46463fe80cab4c70d20fac9675"
+        },
+        {
+          "name": "chunks/8db5983ab571bf453b952185fc8412176052111ff4eda5f4a96ca928ac62d44a.part",
+          "bytes": 283656,
+          "sha256": "8db5983ab571bf453b952185fc8412176052111ff4eda5f4a96ca928ac62d44a"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
+      "bytes": 14967978,
+      "sha256": "b33519bca2093ee96c3740520d1a36469250103b76ac1aad1e5591c3c5bb2a52",
+      "parts": [
+        {
+          "name": "chunks/5585f4c6e81aa23128011a98617bc28518785896c185525d78ce841a5e0b66c6.part",
+          "bytes": 2097152,
+          "sha256": "5585f4c6e81aa23128011a98617bc28518785896c185525d78ce841a5e0b66c6"
+        },
+        {
+          "name": "chunks/500af1e123a2cc1afba2236b8ef1a4e2c8bc98af7ac8c3e4cef03e9d0d7eade5.part",
+          "bytes": 2097152,
+          "sha256": "500af1e123a2cc1afba2236b8ef1a4e2c8bc98af7ac8c3e4cef03e9d0d7eade5"
+        },
+        {
+          "name": "chunks/67c97a995c979a9b54dc01b154302960081a54eaf5d36a19d7562b8daea0644d.part",
+          "bytes": 2097152,
+          "sha256": "67c97a995c979a9b54dc01b154302960081a54eaf5d36a19d7562b8daea0644d"
+        },
+        {
+          "name": "chunks/ed7646526cd18e2a7d38cb93e279b7d78e73b5f873816163e77c2fc8519373f1.part",
+          "bytes": 2097152,
+          "sha256": "ed7646526cd18e2a7d38cb93e279b7d78e73b5f873816163e77c2fc8519373f1"
+        },
+        {
+          "name": "chunks/93f44b1b45d713bf0ba8778cc7db4d9a415d140daba7da6a20d6414f696898ea.part",
+          "bytes": 2097152,
+          "sha256": "93f44b1b45d713bf0ba8778cc7db4d9a415d140daba7da6a20d6414f696898ea"
+        },
+        {
+          "name": "chunks/a525fdd1a1ea3fe5b79b054e219f5c9ca47f7100723debf6f2aa3be628bfa143.part",
+          "bytes": 2097152,
+          "sha256": "a525fdd1a1ea3fe5b79b054e219f5c9ca47f7100723debf6f2aa3be628bfa143"
+        },
+        {
+          "name": "chunks/ec8f76de49f0f20fa2c66544a34d937b3e206b84b069686e52aa43ba7cf49dd5.part",
+          "bytes": 2097152,
+          "sha256": "ec8f76de49f0f20fa2c66544a34d937b3e206b84b069686e52aa43ba7cf49dd5"
+        },
+        {
+          "name": "chunks/9b144f0449f44fcf395dcc8657a74b9cade5f4cd50aa612bc23b453c25d2f99c.part",
+          "bytes": 287914,
+          "sha256": "9b144f0449f44fcf395dcc8657a74b9cade5f4cd50aa612bc23b453c25d2f99c"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-accoppiatore-termofagico.png",
+      "bytes": 13982116,
+      "sha256": "1bdeb863631bef296f8c7e726db73a1ddd13a957e3c0cf6d4b0b146bd2f710c7",
+      "parts": [
+        {
+          "name": "chunks/00aaad09832f7d2f7f3229000c1a4b20129383c0ff2b899257f8422bfd6fcc48.part",
+          "bytes": 2097152,
+          "sha256": "00aaad09832f7d2f7f3229000c1a4b20129383c0ff2b899257f8422bfd6fcc48"
+        },
+        {
+          "name": "chunks/225987c1fa54493201c887824bf4d0f2993edbebc38084e948257d5bce6cf159.part",
+          "bytes": 2097152,
+          "sha256": "225987c1fa54493201c887824bf4d0f2993edbebc38084e948257d5bce6cf159"
+        },
+        {
+          "name": "chunks/06bb81dfc4c957171ce99f21fe9ac5ad117bbe062ea73e5d2e44e3eafe5befa2.part",
+          "bytes": 2097152,
+          "sha256": "06bb81dfc4c957171ce99f21fe9ac5ad117bbe062ea73e5d2e44e3eafe5befa2"
+        },
+        {
+          "name": "chunks/80a41844586fd40c4e94b818b148a6e9124098efbda7494d22703070e0ca657a.part",
+          "bytes": 2097152,
+          "sha256": "80a41844586fd40c4e94b818b148a6e9124098efbda7494d22703070e0ca657a"
+        },
+        {
+          "name": "chunks/76e3277af3078944b80eb63c9c3de2576282909eeb360bc9370315f5fbe08339.part",
+          "bytes": 2097152,
+          "sha256": "76e3277af3078944b80eb63c9c3de2576282909eeb360bc9370315f5fbe08339"
+        },
+        {
+          "name": "chunks/2bd2f95fc8fe5180deca1d477a243d087c5aae75bdc68d82ceacd192690fc22e.part",
+          "bytes": 2097152,
+          "sha256": "2bd2f95fc8fe5180deca1d477a243d087c5aae75bdc68d82ceacd192690fc22e"
+        },
+        {
+          "name": "chunks/25466d19f7c9e49a5e6742f2b867478e40100c87e4d8f238c94e5e17a59cedda.part",
+          "bytes": 1399204,
+          "sha256": "25466d19f7c9e49a5e6742f2b867478e40100c87e4d8f238c94e5e17a59cedda"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
+      "bytes": 13825013,
+      "sha256": "ed139f660a988dc8e361bf02c11db7fdfd41b634646888100196c3d53cfb023f",
+      "parts": [
+        {
+          "name": "chunks/fbfc45fc2ec63d62b014f9450c42d42f8a989e9b3fa7b5a007ced91f974534ce.part",
+          "bytes": 2097152,
+          "sha256": "fbfc45fc2ec63d62b014f9450c42d42f8a989e9b3fa7b5a007ced91f974534ce"
+        },
+        {
+          "name": "chunks/e34d5ae1abe9dbb2831e42c94ab6946dfcf6713daeb6a58c630a7fc3e20c27e4.part",
+          "bytes": 2097152,
+          "sha256": "e34d5ae1abe9dbb2831e42c94ab6946dfcf6713daeb6a58c630a7fc3e20c27e4"
+        },
+        {
+          "name": "chunks/8cb66bd59a6765ab5ba8f04403e6d2c0ee834746dbe68ae3e6f38cd997044c04.part",
+          "bytes": 2097152,
+          "sha256": "8cb66bd59a6765ab5ba8f04403e6d2c0ee834746dbe68ae3e6f38cd997044c04"
+        },
+        {
+          "name": "chunks/308bd24cd014b9a10a61472a94491e179392e52e7db537bd6df594defc697d46.part",
+          "bytes": 2097152,
+          "sha256": "308bd24cd014b9a10a61472a94491e179392e52e7db537bd6df594defc697d46"
+        },
+        {
+          "name": "chunks/df57eab73004c8fb1e843693d1eee2e51a5e92633cc2484b022379bcc09568da.part",
+          "bytes": 2097152,
+          "sha256": "df57eab73004c8fb1e843693d1eee2e51a5e92633cc2484b022379bcc09568da"
+        },
+        {
+          "name": "chunks/a79b305ecbcbd93f1ebaac31ad8cbee6a5d42f95aede935a23e9a3acd733324c.part",
+          "bytes": 2097152,
+          "sha256": "a79b305ecbcbd93f1ebaac31ad8cbee6a5d42f95aede935a23e9a3acd733324c"
+        },
+        {
+          "name": "chunks/2a5de3b2e3f04c15b67fbf935075ec1f1e4563021535c66adc9ae3b9995062b3.part",
+          "bytes": 1242101,
+          "sha256": "2a5de3b2e3f04c15b67fbf935075ec1f1e4563021535c66adc9ae3b9995062b3"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
+      "bytes": 15286608,
+      "sha256": "fcb57e1a893d23d832be025c5325be29407efbe1122f1da4c727db2a4c655e49",
+      "parts": [
+        {
+          "name": "chunks/cb2b64db3979b1231de4c5520a6e80c1e741e0970b83a6138b239878c802ceb5.part",
+          "bytes": 2097152,
+          "sha256": "cb2b64db3979b1231de4c5520a6e80c1e741e0970b83a6138b239878c802ceb5"
+        },
+        {
+          "name": "chunks/1ddcd7650d42a976f15c9860aad0c980d3ede343482466bf41cc5b233774948a.part",
+          "bytes": 2097152,
+          "sha256": "1ddcd7650d42a976f15c9860aad0c980d3ede343482466bf41cc5b233774948a"
+        },
+        {
+          "name": "chunks/51f88f0e350045a20907449de978d61495b9290ae04c410753590cec228848c4.part",
+          "bytes": 2097152,
+          "sha256": "51f88f0e350045a20907449de978d61495b9290ae04c410753590cec228848c4"
+        },
+        {
+          "name": "chunks/9328784960c9ac6c2347ac57496c6949eca6b29c547936f569bc0a5e6aff020f.part",
+          "bytes": 2097152,
+          "sha256": "9328784960c9ac6c2347ac57496c6949eca6b29c547936f569bc0a5e6aff020f"
+        },
+        {
+          "name": "chunks/06c3d6c9abb4791054627641cacb0882219d6b7ca09f431ab6877d2294854aeb.part",
+          "bytes": 2097152,
+          "sha256": "06c3d6c9abb4791054627641cacb0882219d6b7ca09f431ab6877d2294854aeb"
+        },
+        {
+          "name": "chunks/1688a94bcf8dc536b0f83a6ea54c8372161b8ea7989eef36b4f6c720f29b1e9c.part",
+          "bytes": 2097152,
+          "sha256": "1688a94bcf8dc536b0f83a6ea54c8372161b8ea7989eef36b4f6c720f29b1e9c"
+        },
+        {
+          "name": "chunks/40d4a572b90da165293346fc8bb18886cadf5352932daca8b2448c602dbfb590.part",
+          "bytes": 2097152,
+          "sha256": "40d4a572b90da165293346fc8bb18886cadf5352932daca8b2448c602dbfb590"
+        },
+        {
+          "name": "chunks/2e37728272edc80760401728a98257589f82763ef8b68d6de11e31ad7198faf6.part",
+          "bytes": 606544,
+          "sha256": "2e37728272edc80760401728a98257589f82763ef8b68d6de11e31ad7198faf6"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-obice-crogiolo.png",
+      "bytes": 13960006,
+      "sha256": "1983e262d4440ea6b681339e3f3c09d916ab1f970cb351f19758999a6a506658",
+      "parts": [
+        {
+          "name": "chunks/d420e959a245594fcd89c09393472a132f30a4f8e75e6582b16f1fe75f526680.part",
+          "bytes": 2097152,
+          "sha256": "d420e959a245594fcd89c09393472a132f30a4f8e75e6582b16f1fe75f526680"
+        },
+        {
+          "name": "chunks/4124bf415a410f498fb8b4363809d34294a220ed72649ad31220a67aece400b9.part",
+          "bytes": 2097152,
+          "sha256": "4124bf415a410f498fb8b4363809d34294a220ed72649ad31220a67aece400b9"
+        },
+        {
+          "name": "chunks/d4e4b824c5fbb3e82b7b94868590182318bb26a0aac4aa036a0ba5261e97803b.part",
+          "bytes": 2097152,
+          "sha256": "d4e4b824c5fbb3e82b7b94868590182318bb26a0aac4aa036a0ba5261e97803b"
+        },
+        {
+          "name": "chunks/c583d7351a6c8a57a3ce557bb26964377c84ba3084a840c0df127750298e1293.part",
+          "bytes": 2097152,
+          "sha256": "c583d7351a6c8a57a3ce557bb26964377c84ba3084a840c0df127750298e1293"
+        },
+        {
+          "name": "chunks/60b34a5ae608928d8831800bbc5def5f476d80740495ec5acaedcd57f70311d5.part",
+          "bytes": 2097152,
+          "sha256": "60b34a5ae608928d8831800bbc5def5f476d80740495ec5acaedcd57f70311d5"
+        },
+        {
+          "name": "chunks/525b873c8e18e0a53184df8265f7c54dfec38d948179f70d4d98938826abb1a5.part",
+          "bytes": 2097152,
+          "sha256": "525b873c8e18e0a53184df8265f7c54dfec38d948179f70d4d98938826abb1a5"
+        },
+        {
+          "name": "chunks/8b95364c4fc7781fc25fd9a78f8e8b943a66d6940a76e0ee922e29377aca6c25.part",
+          "bytes": 1377094,
+          "sha256": "8b95364c4fc7781fc25fd9a78f8e8b943a66d6940a76e0ee922e29377aca6c25"
+        }
+      ]
+    },
+    {
+      "path": "fronts/it/weapon-designed-plasma-sistema-binario.png",
+      "bytes": 14996894,
+      "sha256": "bd24519aacdf9306ba44ea24c18bccd985fc8aaf1e266e8378644aa17a2ce009",
+      "parts": [
+        {
+          "name": "chunks/ee69642f4d6ee00508e3a1bed9945ac69bfe1235419ef5a4ca37a43240bc0a49.part",
+          "bytes": 2097152,
+          "sha256": "ee69642f4d6ee00508e3a1bed9945ac69bfe1235419ef5a4ca37a43240bc0a49"
+        },
+        {
+          "name": "chunks/369842cc50ec4ad32390c407eb18fe95903370be9fc6747672fafd49bf9e12b7.part",
+          "bytes": 2097152,
+          "sha256": "369842cc50ec4ad32390c407eb18fe95903370be9fc6747672fafd49bf9e12b7"
+        },
+        {
+          "name": "chunks/915fc2329667c75e98e2dbc32755424b867bdbe071443a765220e3bb963efd50.part",
+          "bytes": 2097152,
+          "sha256": "915fc2329667c75e98e2dbc32755424b867bdbe071443a765220e3bb963efd50"
+        },
+        {
+          "name": "chunks/c74fe45550fedec47f01654f7d2821100b3c7c9d1e3aa98cd9fcc925829e02f3.part",
+          "bytes": 2097152,
+          "sha256": "c74fe45550fedec47f01654f7d2821100b3c7c9d1e3aa98cd9fcc925829e02f3"
+        },
+        {
+          "name": "chunks/82f478e667caee73a8b878055bfc06fb76df071176dc3ee08a5006b2a5ba1508.part",
+          "bytes": 2097152,
+          "sha256": "82f478e667caee73a8b878055bfc06fb76df071176dc3ee08a5006b2a5ba1508"
+        },
+        {
+          "name": "chunks/de8a81a37f1b094931da87331b0eca21555d18c72edb54f21b6137b28060a6a0.part",
+          "bytes": 2097152,
+          "sha256": "de8a81a37f1b094931da87331b0eca21555d18c72edb54f21b6137b28060a6a0"
+        },
+        {
+          "name": "chunks/9b17194bcb8374fb8574846d2c67fe6d99ca8fd86d47f2b6a796b736ac86dc7d.part",
+          "bytes": 2097152,
+          "sha256": "9b17194bcb8374fb8574846d2c67fe6d99ca8fd86d47f2b6a796b736ac86dc7d"
+        },
+        {
+          "name": "chunks/7fd9f0e113a2b5b126089e84eefab86b169b4dc15ccb0c835485606db3fe94dc.part",
+          "bytes": 316830,
+          "sha256": "7fd9f0e113a2b5b126089e84eefab86b169b4dc15ccb0c835485606db3fe94dc"
+        }
+      ]
+    },
+    {
+      "path": "sei-carte-fronti-completi.png",
+      "bytes": 9446443,
+      "sha256": "1cb62f610687a116b4618f9d1a193ec251d0eb6e80a6ec8f28cd86eb7e7c8594",
+      "parts": [
+        {
+          "name": "chunks/91c4f82dded4a18f97557dd935ea50a6cd793a5d413fc20a33694d71bdafe9b5.part",
+          "bytes": 2097152,
+          "sha256": "91c4f82dded4a18f97557dd935ea50a6cd793a5d413fc20a33694d71bdafe9b5"
+        },
+        {
+          "name": "chunks/8356c8a7aacb71d51ea3279b8ec157b738ad2f2b664d3028e6ef03db3771cbc7.part",
+          "bytes": 2097152,
+          "sha256": "8356c8a7aacb71d51ea3279b8ec157b738ad2f2b664d3028e6ef03db3771cbc7"
+        },
+        {
+          "name": "chunks/5fb13f1bde66eae63081121e71d67903f06ee3509360a4d9e978f3056abb5756.part",
+          "bytes": 2097152,
+          "sha256": "5fb13f1bde66eae63081121e71d67903f06ee3509360a4d9e978f3056abb5756"
+        },
+        {
+          "name": "chunks/71ff531b76c6211264da5f218425895355411903c2d2d5c114b8e9e88715156f.part",
+          "bytes": 2097152,
+          "sha256": "71ff531b76c6211264da5f218425895355411903c2d2d5c114b8e9e88715156f"
+        },
+        {
+          "name": "chunks/dd807c004d88ae5e26a7b4e3a213337da7d28af79686f699960ced796ed86651.part",
+          "bytes": 1057835,
+          "sha256": "dd807c004d88ae5e26a7b4e3a213337da7d28af79686f699960ced796ed86651"
+        }
+      ]
+    },
+    {
+      "path": "sei-carte-italiano.png",
+      "bytes": 2903519,
+      "sha256": "c187533bba7e5bb3215a1794b7f7b1b707adc184185919235523ae6a54793a95",
+      "parts": [
+        {
+          "name": "chunks/f12f9bec3b2acf28b49136c8af38db5b6fa052114b3e839f6e440c38b9dc99a0.part",
+          "bytes": 2097152,
+          "sha256": "f12f9bec3b2acf28b49136c8af38db5b6fa052114b3e839f6e440c38b9dc99a0"
+        },
+        {
+          "name": "chunks/c43533792e1240f6a239e62253c99b3a12062f5745c999610148f3656a8abcaf.part",
+          "bytes": 806367,
+          "sha256": "c43533792e1240f6a239e62253c99b3a12062f5745c999610148f3656a8abcaf"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
+      "bytes": 14672414,
+      "sha256": "9cf7b46b292dc415791ee6e731ad50d652ef6b7621089168544685cb3cd25b3f",
+      "parts": [
+        {
+          "name": "chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "chunks/dfbff17f68c59fcc86d67aa6481d16b43efea0e9b729479cdba424ef98be4b6e.part",
+          "bytes": 2097152,
+          "sha256": "dfbff17f68c59fcc86d67aa6481d16b43efea0e9b729479cdba424ef98be4b6e"
+        },
+        {
+          "name": "chunks/f6c1791013f7e85a4aea82b0dbde7a2407998bcdd72898fe22b17d455e7a211d.part",
+          "bytes": 2097152,
+          "sha256": "f6c1791013f7e85a4aea82b0dbde7a2407998bcdd72898fe22b17d455e7a211d"
+        },
+        {
+          "name": "chunks/b532cc887fa278fa853c3bb904fc54e456ebb59753305cfbb8acfef1d532ad39.part",
+          "bytes": 2097152,
+          "sha256": "b532cc887fa278fa853c3bb904fc54e456ebb59753305cfbb8acfef1d532ad39"
+        },
+        {
+          "name": "chunks/52337e4c11b59922e9c959b08ad66d5474523fa0749a76d470ee0560fe484d0c.part",
+          "bytes": 2097152,
+          "sha256": "52337e4c11b59922e9c959b08ad66d5474523fa0749a76d470ee0560fe484d0c"
+        },
+        {
+          "name": "chunks/96e0308139a6fc9ed5701656d2ca6f40af60684b74266d1dd2f623ec1cb0f923.part",
+          "bytes": 2097152,
+          "sha256": "96e0308139a6fc9ed5701656d2ca6f40af60684b74266d1dd2f623ec1cb0f923"
+        },
+        {
+          "name": "chunks/e58a880e144710b04fb07d71fb2a80feca3c1afabe4986612bc5804f020f97ca.part",
+          "bytes": 2089502,
+          "sha256": "e58a880e144710b04fb07d71fb2a80feca3c1afabe4986612bc5804f020f97ca"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-accoppiatore-termofagico.png",
+      "bytes": 13635786,
+      "sha256": "803451754b65dfcac9b214069f8eefa3873623d9e7f27e7513c3c5758323adf8",
+      "parts": [
+        {
+          "name": "chunks/ff5b4d3880f86e481fd28a098529ca989add7ac715be533ddd821e714e2bf34f.part",
+          "bytes": 2097152,
+          "sha256": "ff5b4d3880f86e481fd28a098529ca989add7ac715be533ddd821e714e2bf34f"
+        },
+        {
+          "name": "chunks/0e7cb429be45fb4bce88cc78caecfca26a769a77f0135dd1778a1fab6d5beeb3.part",
+          "bytes": 2097152,
+          "sha256": "0e7cb429be45fb4bce88cc78caecfca26a769a77f0135dd1778a1fab6d5beeb3"
+        },
+        {
+          "name": "chunks/2e9bc08cb1009766f9a7cf47e0018464c577c9439d0fd3b117f103bcf8278594.part",
+          "bytes": 2097152,
+          "sha256": "2e9bc08cb1009766f9a7cf47e0018464c577c9439d0fd3b117f103bcf8278594"
+        },
+        {
+          "name": "chunks/9104cbc14dad9d9c80a2922ef8765e1f2abe9231a4946debbcd957f5db0f5b18.part",
+          "bytes": 2097152,
+          "sha256": "9104cbc14dad9d9c80a2922ef8765e1f2abe9231a4946debbcd957f5db0f5b18"
+        },
+        {
+          "name": "chunks/e3f8f7f63056922b467c95163689185f3180ae4e1201f7406b3d825a9e8fce4d.part",
+          "bytes": 2097152,
+          "sha256": "e3f8f7f63056922b467c95163689185f3180ae4e1201f7406b3d825a9e8fce4d"
+        },
+        {
+          "name": "chunks/657498814460419aa1bf57b8ea07588031ff5e3db0ace92732cd01a9e286db16.part",
+          "bytes": 2097152,
+          "sha256": "657498814460419aa1bf57b8ea07588031ff5e3db0ace92732cd01a9e286db16"
+        },
+        {
+          "name": "chunks/596e561cacab1ab308936f9e1bc28dc113dff19fed2b20f7d83179f8e77d9de0.part",
+          "bytes": 1052874,
+          "sha256": "596e561cacab1ab308936f9e1bc28dc113dff19fed2b20f7d83179f8e77d9de0"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
+      "bytes": 13506781,
+      "sha256": "c7a2ee84ddd9ff34f145f7f614e7213cf3114a20ebdd6558f771e10ce502adde",
+      "parts": [
+        {
+          "name": "chunks/fb833f89d9336bb9d9e3738a4adedd3414753ee4608963558777be950c2d50ca.part",
+          "bytes": 2097152,
+          "sha256": "fb833f89d9336bb9d9e3738a4adedd3414753ee4608963558777be950c2d50ca"
+        },
+        {
+          "name": "chunks/e7186be88985faea92c3da7f6142b218928c62ad297f51378d6aad583016c787.part",
+          "bytes": 2097152,
+          "sha256": "e7186be88985faea92c3da7f6142b218928c62ad297f51378d6aad583016c787"
+        },
+        {
+          "name": "chunks/f195e89e8010f8ad756da6fe238aa6d3b617887ffc0d0e5758a7d7aec223aed5.part",
+          "bytes": 2097152,
+          "sha256": "f195e89e8010f8ad756da6fe238aa6d3b617887ffc0d0e5758a7d7aec223aed5"
+        },
+        {
+          "name": "chunks/9d75c7897d30c115028cf49f5074898aff3b437c3e3a214cfefddc67d682718d.part",
+          "bytes": 2097152,
+          "sha256": "9d75c7897d30c115028cf49f5074898aff3b437c3e3a214cfefddc67d682718d"
+        },
+        {
+          "name": "chunks/86f4ec04932bc2956ee5a6c20c63be0e074a6e9f08c6eaa6efeef1e621222047.part",
+          "bytes": 2097152,
+          "sha256": "86f4ec04932bc2956ee5a6c20c63be0e074a6e9f08c6eaa6efeef1e621222047"
+        },
+        {
+          "name": "chunks/b8b3787e4dd183564a152ccf1daf143688e98b0f7f8a44c13ed512820786eca2.part",
+          "bytes": 2097152,
+          "sha256": "b8b3787e4dd183564a152ccf1daf143688e98b0f7f8a44c13ed512820786eca2"
+        },
+        {
+          "name": "chunks/a54d93d83a381b11a759f73c6dbc5a9294485f3e28df17a9044391cf0a1f129f.part",
+          "bytes": 923869,
+          "sha256": "a54d93d83a381b11a759f73c6dbc5a9294485f3e28df17a9044391cf0a1f129f"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
+      "bytes": 15013484,
+      "sha256": "72cc48b96dd490eb868848693c5921d75d1a3d2af2ee6b76a2cfd68e64d05e41",
+      "parts": [
+        {
+          "name": "chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "chunks/04b2ff0c9d871fab1e7d34d57c440d570e9c46447e876a88a435c8dba52b97c9.part",
+          "bytes": 2097152,
+          "sha256": "04b2ff0c9d871fab1e7d34d57c440d570e9c46447e876a88a435c8dba52b97c9"
+        },
+        {
+          "name": "chunks/791649bd15a3257e6b57edded9fb09fb076a6eda088b8c759bc85fe6c8dddde4.part",
+          "bytes": 2097152,
+          "sha256": "791649bd15a3257e6b57edded9fb09fb076a6eda088b8c759bc85fe6c8dddde4"
+        },
+        {
+          "name": "chunks/89cd012cc797704daf2297e0c840c686eb3fc6673d018ea781c788c21e6b1900.part",
+          "bytes": 2097152,
+          "sha256": "89cd012cc797704daf2297e0c840c686eb3fc6673d018ea781c788c21e6b1900"
+        },
+        {
+          "name": "chunks/49cbbd5fda10a26f76b02211fbdb0f44bb0179efa3750c172caad3ef97deb6a2.part",
+          "bytes": 2097152,
+          "sha256": "49cbbd5fda10a26f76b02211fbdb0f44bb0179efa3750c172caad3ef97deb6a2"
+        },
+        {
+          "name": "chunks/2774d67987bec7a932c8c1c2be51615a23f522c3ef40ff561f26e78c72d4c42e.part",
+          "bytes": 2097152,
+          "sha256": "2774d67987bec7a932c8c1c2be51615a23f522c3ef40ff561f26e78c72d4c42e"
+        },
+        {
+          "name": "chunks/d128c502927e22727e1ae0549337c8b924c4575e9932ce495876f33855c2e8a8.part",
+          "bytes": 2097152,
+          "sha256": "d128c502927e22727e1ae0549337c8b924c4575e9932ce495876f33855c2e8a8"
+        },
+        {
+          "name": "chunks/9204a926e77d65f2cac909b4fbd599a228bc3b8b8dcf1f5ae9946130b4dc0fb9.part",
+          "bytes": 333420,
+          "sha256": "9204a926e77d65f2cac909b4fbd599a228bc3b8b8dcf1f5ae9946130b4dc0fb9"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-obice-crogiolo.png",
+      "bytes": 13650062,
+      "sha256": "fc2aa6a24132503ea6dc95a81c3d97287f582760f2f8c4a95af0fff11d1efb6b",
+      "parts": [
+        {
+          "name": "chunks/880225e7a34bb26bcc4f14b11c1951181f5cc8962d86f1a41e55e488177fdce4.part",
+          "bytes": 2097152,
+          "sha256": "880225e7a34bb26bcc4f14b11c1951181f5cc8962d86f1a41e55e488177fdce4"
+        },
+        {
+          "name": "chunks/2209164f7033af0d28ddb472860bf4e03a7c726cb07529ea34e0d0f6912d037b.part",
+          "bytes": 2097152,
+          "sha256": "2209164f7033af0d28ddb472860bf4e03a7c726cb07529ea34e0d0f6912d037b"
+        },
+        {
+          "name": "chunks/f0bf6312cd78b93f1c1dd2470b5c7eb4cfcdcf9c640adb3bb25649e28f2500d5.part",
+          "bytes": 2097152,
+          "sha256": "f0bf6312cd78b93f1c1dd2470b5c7eb4cfcdcf9c640adb3bb25649e28f2500d5"
+        },
+        {
+          "name": "chunks/e1f50b4d855a247e10feedba9c5da43c8e747431cf384678ce6a928025c8c2da.part",
+          "bytes": 2097152,
+          "sha256": "e1f50b4d855a247e10feedba9c5da43c8e747431cf384678ce6a928025c8c2da"
+        },
+        {
+          "name": "chunks/d738fc6e13c4ae79be429bab9b17873d44505f416b0fcada90ad157fc667c114.part",
+          "bytes": 2097152,
+          "sha256": "d738fc6e13c4ae79be429bab9b17873d44505f416b0fcada90ad157fc667c114"
+        },
+        {
+          "name": "chunks/e35e8d732547a2cf980b9bc300f1aa6da0851f1ef987f933894d5ee3d0b94e83.part",
+          "bytes": 2097152,
+          "sha256": "e35e8d732547a2cf980b9bc300f1aa6da0851f1ef987f933894d5ee3d0b94e83"
+        },
+        {
+          "name": "chunks/120371dee8f5a5c50176863f210924e2978b6c06ba4b40490b7dafd1ff9cd353.part",
+          "bytes": 1067150,
+          "sha256": "120371dee8f5a5c50176863f210924e2978b6c06ba4b40490b7dafd1ff9cd353"
+        }
+      ]
+    },
+    {
+      "path": "text-free/weapon-designed-plasma-sistema-binario.png",
+      "bytes": 14667049,
+      "sha256": "93f7ffaef700606a2903c820d9930742ed196302b6f3151b8831d80d626d5023",
+      "parts": [
+        {
+          "name": "chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "chunks/1e804e71f0cfe377ebfb58176db15423d10e73d55cbda2d36900718416b76453.part",
+          "bytes": 2097152,
+          "sha256": "1e804e71f0cfe377ebfb58176db15423d10e73d55cbda2d36900718416b76453"
+        },
+        {
+          "name": "chunks/1720ecc537db67dd192bc266b467fd56d9449da8f0ff085c1c22ebea22d52e32.part",
+          "bytes": 2097152,
+          "sha256": "1720ecc537db67dd192bc266b467fd56d9449da8f0ff085c1c22ebea22d52e32"
+        },
+        {
+          "name": "chunks/d7cef1f0fd4dd8008e3700671c302a5a6dcf8a5bbb4ca468290564e8734843a8.part",
+          "bytes": 2097152,
+          "sha256": "d7cef1f0fd4dd8008e3700671c302a5a6dcf8a5bbb4ca468290564e8734843a8"
+        },
+        {
+          "name": "chunks/e6a5a662e3593489833abf7abcbb9f127c2fcc4ccd19d61547da494552f16d15.part",
+          "bytes": 2097152,
+          "sha256": "e6a5a662e3593489833abf7abcbb9f127c2fcc4ccd19d61547da494552f16d15"
+        },
+        {
+          "name": "chunks/6cb39b0c7c8cf68c5c64a9876a460950f0bb2378964cc38e35d6f458afa7da0d.part",
+          "bytes": 2097152,
+          "sha256": "6cb39b0c7c8cf68c5c64a9876a460950f0bb2378964cc38e35d6f458afa7da0d"
+        },
+        {
+          "name": "chunks/2250217a6c531325ad332711b9ae3a3819c2d362d5024f17e0c6379117b5a52f.part",
+          "bytes": 2084137,
+          "sha256": "2250217a6c531325ad332711b9ae3a3819c2d362d5024f17e0c6379117b5a52f"
+        }
+      ]
+    }
+  ]
+}
