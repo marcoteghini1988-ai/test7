@@ -529,6 +529,60 @@
       ],
       "redSha256": "44142b9930efb505bc5b8b1fa48148024ed3737deb2f9f4d3ad2c140461f70a2",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-sistema-binario",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+      "preservedApprovedRevision": true
     }
   ]
 }
