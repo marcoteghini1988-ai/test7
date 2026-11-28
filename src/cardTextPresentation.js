@@ -35,6 +35,23 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {name:format(dictionary.energyName,{element}),description:format(dictionary.energyDescription,{element,charges:spec.charges||1,chargeWord:(spec.charges||1)===1?dictionary.charge:dictionary.charges}),
    category:dictionary.energy,rarity:dictionary.rarities[definition.rarita]};
  }
+ // Nomi con chiavi stabili anche per i terreni ambientali e i supporti.
+ // Una unità già fusa conserva il nome composto dai suoi modelli reali.
+ const nameKey=[definition.id,definition.code,
+  ...(!definition.fused?[definition.catalogSupportId]:[])]
+  .find(key=>dictionary.catalogNames?.[key]);
+ if(nameKey){
+  const descriptionKey=nameKey.startsWith('ET-REFRIGERANT-EQ-')?'ET-REFRIGERANT-EQ':nameKey;
+  const translated=dictionary.catalogDescriptions?.[descriptionKey];
+  const kind=definition.effectSpec?.type==='shipFusion'?'shipFusion':
+   definition.kind||(nameKey.startsWith('support-')?'support':
+    nameKey==='T01'||nameKey==='T03'||nameKey==='terrain-ionic'?'terrain':null);
+  return {name:dictionary.catalogNames[nameKey],
+   description:translated?format(translated,{percent:definition.attackPercent,amount:definition.amount}):
+    definition.description||definition.effectProposed,
+   category:dictionary.catalogCategories?.[kind],
+   rarity:dictionary.rarities[definition.rarita||definition.rarityDraft]};
+ }
  return null;
 }
 export const cardTextName=definition=>localizedCardText(definition)?.name||definition?.nome||definition?.name;

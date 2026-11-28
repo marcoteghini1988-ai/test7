@@ -167,7 +167,7 @@ test('Frattura neutralizza la corazza se aveva una Difesa dichiarata ma disattiv
  b.terrain={id:'T01',source:'campaign',expiresPly:null};
  b.sides.B.machines.push(machine('visible-machine',0,10));
  const m=b.sides.B.machines[0];
- // Schivata scoperta non funzionante in Distesa Gelida.
+ // Schivata scoperta non funzionante in Banchisa Brinavolta.
  shield(b.sides.B,'machine',m,{kindOfShield:'dodge'});
  const r=play(b,'A',['nx-l03-03'],target('machine',m));
  assert.equal(r.shot.machineDamage,4); // Base 2 + corazza di R04 2

@@ -5,15 +5,17 @@
 L'autore non gradisce la ricorrenza di «qua», «que» e «qui» nei nomi inventati.
 Per le prossime proposte evitare questi suoni e preferire nomi scorrevoli,
 pronunciabili e coerenti con l'effetto della carta. Le sei proposte del lotto
-successivo alle due Armi non sono approvate: sono da rivedere secondo questa
-preferenza. Le due rinomine Arma già approvate sotto restano valide, senza
+successivo alle due Armi sono state riviste secondo questa preferenza e
+scelte dall'autore con «prosegui». Le due rinomine Arma già approvate sotto restano valide, senza
 modifiche automatiche. La revisione linguistica e i controlli effettivamente
 riusciti sono in `docs/PROPOSTE_SEI_NOMI_CARTE_2026-11-28.md`.
 L'autore ha poi chiesto «controlla più che puoi prima di propormele».
 La selezione successiva, dopo screening più ampio, comprende **Tempesta
 Nembofranta, Velo Risanestro, Marea Talassofluente, Raggiera Trispetalica,
-Convergenza Bifondastra, Banchisa Brinavolta**. Sono proposte, non approvate
-e non applicate. Nemboradica, Rilavennio, Ondalvessa, Trifiorente,
+Convergenza Bifondastra, Banchisa Brinavolta**. Sono i sei nomi scelti e
+applicati a cataloghi, schede testuali e dizionari EN/IT, compresa la fusione
+del supporto. ID, effetti, valori e immagini sono conservati. Nemboradica,
+Rilavennio, Ondalvessa, Trifiorente,
 Bistellante e Brinargentea sono bozze ritirate: non ripristinarle.
 Il documento registra query e limiti: web IT/EN, UIBM/EUIPO/USPTO con sei
 radici e dodici varianti; confronto UKIPO su giochi/software/servizi di
@@ -25,8 +27,17 @@ Madrid Monitor resta escluso per il precedente 403; TMview non ha fornito
 una ricerca utilizzabile; la Global Brand Database non è stata interrogata
 per questi sei nomi. Non trasferire gli esiti WIPO di vecchi candidati.
 Esito preliminare favorevole nelle query eseguite, senza certificazione
-di disponibilità o esclusività. Nessuna rinomina delle sei famiglie prima
-della scelta dell'autore.
+di disponibilità o esclusività. Non ripristinare i vecchi nomi né richiedere
+di nuovo la stessa scelta. T01 e T03 sono ambienti storici; le altre schede
+del lotto usano il layout testuale esistente, non nuovi fronti HD approvati.
+Non confondere la rinomina con la creazione di illustrazioni definitive.
+
+Verifica applicazione: 127 test mirati e build TypeScript/Vite riusciti;
+confronto prima/dopo di sette schede, cataloghi Terreno/supporti e
+progressione con sole differenze di nome, dodici chiavi lette in EN/IT.
+I valori Acqua 5/6/7/8% vengono dal catalogo. I quattro PNG PvP recuperati
+per il test sono quelli già versionati, senza modifiche. Non usare i
+filmati precedenti come verifica visiva automatica di queste rinomine.
 
 ## Due nomi Arma approvati — 28/11/2026
 
@@ -74,7 +85,9 @@ certificano la disponibilità dei marchi o l'assenza di segni simili.
 ## Nomi correnti dopo la revisione del 28/11/2026
 
 Il registro corrente `docs/AUDIT_NOMI_INTERNI_COMPLETO_2026-11-27.json`
-elenca 437 denominazioni in sorgenti esistenti, incluse proposte non giocabili.
+elenca 440 denominazioni in sorgenti esistenti, incluse proposte non giocabili.
+Il conteggio include tre famiglie Terreno prima assenti e aggiunte nella
+rinomina delle sei famiglie; non è un censimento completo di tutti i Terreni.
 Altri 23 nomi dei vecchi Piloti erano stati contati per errore come correnti:
 i due file sorgente sono stati rimossi e questi nomi sono ora storici nel
 campo `retiredNames`. Il 28/11, su indicazione dell'autore, le dieci

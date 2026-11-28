@@ -216,7 +216,7 @@ test('Specchio segmentato perde massimo un punto al primo attacco di due danni',
  assert.equal(r.battle.sides.B.modules.utility.hp,1);
 });
 
-test('Rosa di cristallo produce tre colpi distinti, senza Aggiramento',()=>{
+test('Raggiera Trispetalica produce tre colpi distinti, senza Aggiramento',()=>{
  const b=battle(),first=b.sides.B.escorts[0],second=b.sides.B.escorts[1];
  const third=machine(b.sides.B,'macchina-terza',0,3);
  const r=turn(b,'A',['nx-c02-10'],{pass:false,targetKind:'escort',
@@ -228,7 +228,7 @@ test('Rosa di cristallo produce tre colpi distinti, senza Aggiramento',()=>{
  assert.ok(!r.shot.targets.some(t=>t.kind==='part'));
 });
 
-test('Rosa di cristallo non si usa senza entrambi i supporti operativi',()=>{
+test('Raggiera Trispetalica non si usa senza entrambi i supporti operativi',()=>{
  const b=battle({shipA:'C02',levelA:shipMaxLevel('C02')});
  b.sides.A.escorts[1].hp=0;b.sides.A.escorts[1].destroyed=true;
  assert.match(effectUnavailableReason(card('nx-c02-10'),b.sides.A,b),/entrambi i supporti/);

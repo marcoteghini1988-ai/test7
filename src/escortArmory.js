@@ -4,7 +4,7 @@
 const p=(name,suits,role,damage,intercept,shield,mode='Immediata',threshold=0)=>
  Object.freeze({name,suits,role,damage,intercept,shield,mode,threshold});
 export const ESCORT_ARMORY=Object.freeze({
- N00:[p('Velo Aurora','HD','Guardia',1,.20,.28),p('Lancia Aurora','CS','Incursore',2,.07,.24)],
+ N00:[p('Velo Risanestro','HD','Guardia',1,.20,.28),p('Lancia Aurora','CS','Incursore',2,.07,.24)],
  C01:[p('Sentinella Solare','HS','Guardia',2,.24,.30),p('Lama Rubino','DC','Assalto',3,.06,.20)],
  C02:[p('Prisma Custode','DH','Intercettore',2,.23,.29),p('Trapano di Vetro','SC','Assedio',4,.05,.22,'Accumulo',12)],
  C03:[p('Corvo Scudo','CS','Intercettore',2,.19,.26),p('Artiglio a Impulsi','HD','Incursore',3,.09,.21)],

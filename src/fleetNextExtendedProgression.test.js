@@ -37,7 +37,7 @@ test('Aurora sblocca Velo al livello 10 e Lancia al 18, con supporti reali in ba
   assert.equal(side.fusionLimit,0);
   if(expected){
    assert.ok(side.ships[0].parts.some(p=>p.id==='command'));
-   assert.deepEqual(side.escorts.map(e=>e.name),['Velo Aurora','Lancia Aurora'].slice(0,expected));
+   assert.deepEqual(side.escorts.map(e=>e.name),['Velo Risanestro','Lancia Aurora'].slice(0,expected));
    assert.ok(side.escorts.every(e=>e.visual?.includes('/assets/escorts/N00_escort_')));
   }
  }

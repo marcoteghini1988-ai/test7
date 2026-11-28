@@ -627,7 +627,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   !livingEscorts(side).some(e=>!nebulaProtectionForbidden(e,battle?.ply??0)))
   return 'Nebbia polare: nessun supporto puo ricevere nuove protezioni';
  if(s.type==='dodge'&&!activePart(side,'generator'))return 'La schivata richiede il Generatore attivo';
- if(s.type==='dodge'&&terrain==='T01'&&!terrainImmunity(side,battle?.ply||0))return 'La Distesa Gelida blocca le schivate';
+ if(s.type==='dodge'&&terrain==='T01'&&!terrainImmunity(side,battle?.ply||0))return 'La Banchisa Brinavolta blocca le schivate';
  if(s.type==='repair'&&terrain==='T08'&&!terrainImmunity(side,battle?.ply||0))return 'La Palude di Silicio blocca le riparazioni';
  if(['power','pierce','multishot','charge','bypass'].includes(s.type)&&!activePart(side,'weapons'))return 'L’Arsenale è distrutto: resta il tiro di emergenza';
  if(s.type==='fusion'){

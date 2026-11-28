@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-11-28",
-  "scope": "437 nomi nei cataloghi sorgente esistenti (inclusi proposte e dati non giocabili), 23 Piloti da sorgenti eliminati come storici, più 167 bozze storiche; titolo commerciale escluso.",
+  "scope": "440 nomi nei cataloghi sorgente esistenti (inclusi proposte e dati non giocabili), 23 Piloti da sorgenti eliminati come storici, più 167 bozze storiche; titolo commerciale escluso. Aggiunte tre famiglie Terreno interessate dalle rinomine approvate del 28/11, prima assenti dal censimento; non è un censimento completo di tutti i Terreni.",
   "repo": "marcoteghini1988-ai/test7",
-  "recordsCount": 437,
+  "recordsCount": 440,
   "proposalCount": 167,
   "coverage": {
+    "terreni_ambientali_rinominati": 2,
+    "famiglie_terreno_elementale_rinominate": 1,
     "navi_madri": 12,
     "supporti": 13,
     "carte_fusione_supporti": 13,
@@ -30,6 +32,12 @@
     "genericCharacters": []
   },
   "completedRiskReview": [
+    {
+      "id": "six-families-2026-11-28",
+      "currentNames": ["Tempesta Nembofranta", "Velo Risanestro", "Marea Talassofluente", "Raggiera Trispetalica", "Convergenza Bifondastra", "Banchisa Brinavolta"],
+      "reason": "Nomi scelti dall'autore con prosegui dopo lo screening ampliato. Conservati ID, effetti, valori e immagini; nessuna certificazione di esclusività o disponibilità mondiale.",
+      "source": "docs/PROPOSTE_SEI_NOMI_CARTE_2026-11-28.md"
+    },
     {
       "id": "ex-l04-01",
       "formerName": "Custode Astrale",
@@ -159,7 +167,7 @@
     }
   ],
   "caveats": [
-    "23 nomi dei vecchi Piloti erano stati contati come correnti, ma i due file sorgente risultano rimossi: ora sono in retiredNames. I 437 nomi nei sorgenti esistenti includono proposte e cataloghi non giocabili; non sono 437 carte completate.",
+    "23 nomi dei vecchi Piloti erano stati contati come correnti, ma i due file sorgente risultano rimossi: ora sono in retiredNames. I 440 nomi nei sorgenti esistenti includono proposte e cataloghi non giocabili; non sono 440 carte completate. Tre famiglie Terreno prima non censite sono state aggiunte con la rinomina del 28/11.",
     "Un inventario di fonti principali non prova che ogni stringa del repository sia stata esaminata.",
     "La ricerca web non sostituisce UIBM/EUIPO/WIPO; nessuna certificazione legale di libertà commerciale.",
     "I nomi di varianti evolutive e rarità condividono intenzionalmente il nome della famiglia.",
@@ -167,10 +175,34 @@
     "Le 12 carte Personaggio del catalogo 120 hanno alias ID es- e nx-; la doppia rappresentazione non equivale a carte doppie.",
     "Altri riferimenti storici a Crono permangono in log, test e meccaniche legacy: da distinguere dalle stringhe effettivamente mostrate.",
     "La provenienza degli asset grafici, dei video e del font non risulta certificata da questo audit.",
-    "Il confronto dei 437 nomi verifica i cataloghi interni; la ricerca esterna sui nomi nuovi è preliminare. Non risultano ricerche ufficiali nominative complete UIBM/TMview/WIPO per tutti i nomi, né è attestata l’assenza di marchi simili.",
+    "Il confronto dei 440 nomi verifica i cataloghi interni; la ricerca esterna sui nomi nuovi è preliminare. Non risultano ricerche ufficiali nominative complete UIBM/TMview/WIPO per tutti i nomi, né è attestata l’assenza di marchi simili.",
     "Le dieci carte Energia hanno ripreso i nomi descrittivi originari. Sette ulteriori rinomine visibili nel codice sono ancora provvisorie in attesa della decisione dell’autore."
   ],
   "currentNames": [
+    {
+      "group": "terreni_ambientali_rinominati",
+      "id": "T03",
+      "aliases": ["terrain-ionic"],
+      "name": "Tempesta Nembofranta",
+      "source": "src/fleetNext/terrains.js",
+      "alsoDefinedIn": "src/pvpTerrainCards.js",
+      "kind": "current"
+    },
+    {
+      "group": "terreni_ambientali_rinominati",
+      "id": "T01",
+      "name": "Banchisa Brinavolta",
+      "source": "src/fleetNext/terrains.js",
+      "kind": "current"
+    },
+    {
+      "group": "famiglie_terreno_elementale_rinominate",
+      "id": "ET-REFRIGERANT-EQ",
+      "variants": ["ET-REFRIGERANT-EQ-C", "ET-REFRIGERANT-EQ-R", "ET-REFRIGERANT-EQ-E", "ET-REFRIGERANT-EQ-L"],
+      "name": "Marea Talassofluente",
+      "source": "src/fleetNext/elementalTerrainCards.js",
+      "kind": "current"
+    },
     {
       "group": "navi_madri",
       "id": "N00",
@@ -258,7 +290,7 @@
     {
       "group": "supporti",
       "id": "N00",
-      "name": "Velo Aurora",
+      "name": "Velo Risanestro",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
@@ -349,7 +381,7 @@
     {
       "group": "carte_fusione_supporti",
       "id": "fusion-ship-n00",
-      "name": "Navicella Fusione — Velo Aurora",
+      "name": "Navicella Fusione — Velo Risanestro",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
@@ -643,7 +675,7 @@
     {
       "group": "carte_esclusive_madri",
       "id": "nx-c02-10",
-      "name": "Rosa di cristallo",
+      "name": "Raggiera Trispetalica",
       "source": "docs/NUOVO_CATALOGO_ESCLUSIVE_120_2026-11-16.json",
       "kind": "current"
     },
@@ -1273,7 +1305,7 @@
     {
       "group": "carte_esclusive_madri",
       "id": "nx-l04-10",
-      "name": "Convergenza astrale",
+      "name": "Convergenza Bifondastra",
       "source": "docs/NUOVO_CATALOGO_ESCLUSIVE_120_2026-11-16.json",
       "kind": "current"
     },
@@ -4721,8 +4753,8 @@
       "status": "linked-name-update-2026-11-28"
     }
   ],
-  "namesCompared": 437,
-  "distinctCurrentNames": 437,
+  "namesCompared": 440,
+  "distinctCurrentNames": 440,
   "titleExcluded": true,
   "secondaryCatalogsReviewed": [
     {

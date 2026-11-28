@@ -1,14 +1,14 @@
-# Proposte di rinomina — screening ampliato del 28 novembre 2026
+# Sei rinomine scelte — screening ampliato del 28 novembre 2026
 
-**Versione corrente: sei alternative selezionate dopo i controlli descritti
-qui sotto. Non approvate e non applicate al gioco.** La richiesta dell'autore
+**Versione corrente: sei alternative scelte dall'autore con «prosegui» e
+applicate ai cataloghi e ai testi del gioco.** La richiesta dell'autore
 è «controlla più che puoi prima di propormele». Le revisioni precedenti sono
 conservate in fondo come archivio: i loro risultati non si trasferiscono ai
 nomi nuovi. Base del progetto controllata: `5cb10dd9432c9fab09c3d2fa002c08469ad7a189`.
 
-## Alternative rimaste dopo lo screening
+## Nomi scelti dopo lo screening
 
-| Nome attuale | Alternativa IT | Forma EN controllata | Categoria / ID |
+| Nome precedente | Nome IT scelto | Forma EN controllata | Categoria / ID |
 | --- | --- | --- | --- |
 | Tempesta Ionica | Tempesta Nembofranta | Nembofranta Storm | Terreno; `T03`, `terrain-ionic` |
 | Velo Aurora | Velo Risanestro | Risanestro Veil | Supporto `N00`, compresa l'etichetta derivata della fusione |
@@ -193,9 +193,49 @@ equivalente di una banca dati mondiale.
 indicate.** Non è una certificazione di esclusività, disponibilità mondiale
 o assenza di diritti anteriori, usi non registrati e domande non pubblicate.
 Non è una revisione legale di ogni territorio o delle somiglianze visive
-delle carte. Attendere la scelta dell'autore prima di rinominare cataloghi,
-traduzioni e testi delle carte. Nessun file del gioco è stato modificato
-per applicare queste sei proposte.
+delle carte. La successiva scelta dell'autore autorizza l'applicazione dei
+sei nomi e non modifica la portata o i limiti della ricerca.
+
+## Applicazione al progetto
+
+Aggiornati nomi sorgente, quattro rarità del Terreno Acqua equilibrato,
+nome della Carta Navicella Fusione derivata dal supporto N00, etichette
+di sblocco, messaggi e richieste di bersaglio. I dizionari EN/IT sono
+collegati a chiavi stabili; il cambio lingua aggiorna i testi senza cambiare
+asset, ID o dati di combattimento. Le due Strategie conservano le azioni
+`crystal-rose` e `astral-convergence` come chiavi tecniche.
+
+T01 e T03 sono terreni ambientali storici, non nuove carte illustrate.
+Marea Talassofluente, le due Strategie e la Carta Fusione hanno `nativeFace`
+e continuano a usare le schede testuali previste dal progetto. La rinomina
+non produce o approva nuovi fronti HD. I filmati e i vecchi export rimangono
+testimonianze delle versioni in cui sono stati creati.
+
+Il registro dei nomi passa da 437 a 440 perché prima non includeva le tre
+famiglie Terreno rinominate; il supporto, la fusione e le due Strategie
+erano già censiti. Non si afferma che tutti gli altri Terreni siano stati
+aggiunti o controllati in questo intervento.
+
+### Verifiche dell'applicazione
+
+- Confronto integrale prima/dopo di sette schede (due Strategie, quattro
+  rarità Acqua e una Fusione), cataloghi dei Terreni, supporti ufficiali e
+  storici, progressione N00: identici dopo aver ricondotto i soli nomi nuovi
+  ai precedenti. Nessun cambiamento di ID, effetti, valori, durate o asset.
+- Dodici chiavi di nome lette in EN/IT; i quattro bonus Acqua restano
+  5/6/7/8% e sono inseriti nel testo dal catalogo. Stessi percorsi grafici
+  prima e dopo il cambio lingua. Registro coerente con 440 nomi distinti.
+- **127 test mirati superati**: terreni PvP ed elementali, supporti,
+  progressione, fusioni, Prisma, Arca, Ossidiana, effetti semplici e
+  sincronizzatore StackBlitz. Al primo avvio mancavano i quattro PNG PvP
+  nella copia locale; recuperati i byte già versionati, la suite è passata
+  integralmente senza modificare i test degli asset.
+- Compilazione TypeScript/Vite riuscita nella modalità asset remoti del
+  progetto. Nessuna nuova registrazione audiovisiva o verifica aptica.
+
+Il controllo della rinomina nelle viste in esecuzione è distinto da questi
+test; i precedenti video StackBlitz non attestano automaticamente i nuovi
+nomi. La grafica provvisoria delle schede resta tale.
 
 ---
 

@@ -79,7 +79,7 @@ export function prismaPrecondition(def,side,battle=null){
  }
  if(action==='crystal-rose'){
   if(!active('command')||selfUnits.filter(x=>x.kind==='escort').length<2)
-   return 'Rosa di cristallo richiede entrambi i supporti operativi e la Centralina';
+   return 'Raggiera Trispetalica richiede entrambi i supporti operativi e la Centralina';
   if(enemy&&!enemyUnits.length)return 'Nessuna unità nemica raggiungibile';
  }
  if(action==='reflected-shard'&&enemy&&!enemyUnits.length)

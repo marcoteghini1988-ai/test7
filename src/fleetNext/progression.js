@@ -202,7 +202,7 @@ const makeDerivedRow=(id,level,p,unlocks)=>{
 export function shipProgressionProfile(shipId){
  const p=PROFILES[shipId];
  if(!p)return null;
- const special=shipId==='N00'?'Sblocca Velo Aurora e Lancia Aurora ai livelli 10 e 18.':
+ const special=shipId==='N00'?'Sblocca Velo Risanestro e Lancia Aurora ai livelli 10 e 18.':
   shipId==='C01'?'Sblocca Sentinella Solare e Lama Rubino ai livelli 9 e 17.':'';
  return Object.freeze({shipId,name:p.name,role:p.role,
   description:special?special+' '+p.description.replace(/senza supporti[^.]*/gi,'inizialmente senza supporti').replace(/nessun supporto evolutivo/gi,'supporti da sbloccare'):p.description,

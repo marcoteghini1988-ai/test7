@@ -126,7 +126,7 @@ test('Risonanza Arca può usare un supporto fuso liberamente e uno ancora integr
   d.arkFusedId===fused.fused.id&&d.arkOtherId===waiting.id),true);
 });
 
-test('Convergenza Astrale spara due colpi distinti soltanto dopo la doppia Fusione',()=>{
+test('Convergenza Bifondastra spara due colpi distinti soltanto dopo la doppia Fusione',()=>{
  const b=game(),side=b.sides.A;
  const first=fuseIndependentSupportWithShip(side,'R01',0);
  assert.equal(first.ok,true,first.reason);

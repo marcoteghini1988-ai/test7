@@ -10,6 +10,8 @@ import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {SHIP_RARITIES,rarityIndex,rarityMayBeAcquired,nextShipRarity,
  rarityPurchaseCost,rarityEvolutionCost,RARITY_DUPLICATE_COPIES} from './fleetNext/shipRarity.js';
 import {purchaseSupportCopy,evolveSupportCopy} from './fleetNext/supportShop.js';
+import {cardTextName} from './cardTextPresentation.js';
+import {useCardTextLocale} from './CardTextLayer.jsx';
 
 const cardStyle={padding:10,border:'1px solid #36678c',borderRadius:8,
  background:'#071a2de9',color:'#e3f2ff',minWidth:180,flex:'1 1 180px'};
@@ -19,6 +21,7 @@ const buttonStyle={...controlStyle,width:'auto',fontWeight:700,cursor:'pointer'}
 const safeRead=()=>{try{return {inventory:readSupportCollection(),error:''};}
  catch{return {inventory:null,error:'Il salvataggio supporti non è leggibile; nessun dato è stato sovrascritto.'};}};
 export default function SupportHangarPanel(){
+ useCardTextLocale();
  const [state,setState]=useState(safeRead),[draft,setDraft]=useState(null);
  const [notice,setNotice]=useState('');
  const [credits,setCredits]=useState(()=>readFleetInventory().credits);
@@ -80,7 +83,7 @@ export default function SupportHangarPanel(){
       <strong>{'SLOT SUPPORTO '+(slot+1)}</strong>
       {!unlocked?<p>Bloccato · completa il settore {milestone.sector}</p>:<>
        <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:76}}>
-        {chosen?<img src={chosen.visual} alt={chosen.name} loading="lazy"
+        {chosen?<img src={chosen.visual} alt={cardTextName(chosen)} loading="lazy"
          style={{maxHeight:74,maxWidth:140,objectFit:'contain'}}/>:
          <span>Slot libero</span>}
        </div>
@@ -92,11 +95,11 @@ export default function SupportHangarPanel(){
          const model=supportDefinition(item.supportId);
          return <option key={item.instanceId} value={item.instanceId}
           disabled={equipped.some((x,i)=>i!==slot&&x===item.instanceId)}>
-          {model?.name||item.supportId} · {item.rarita} · {item.instanceId}
+          {cardTextName(model)||item.supportId} · {item.rarita} · {item.instanceId}
          </option>;
         })}
        </select>
-       {chosen&&<small>{chosen.name} · {chosen.rarita} · {chosen.skillName}
+       {chosen&&<small>{cardTextName(chosen)} · {chosen.rarita} · {chosen.skillName}
         {' · '+(FLEET_ELEMENTS[chosen.elementId]?.name||'Elemento non definito')}
         {' · Fusione '+(chosen.rarita==='Leggendaria'?'disponibile':'richiede Leggendaria')}</small>}
       </>}
@@ -108,9 +111,9 @@ export default function SupportHangarPanel(){
    <details><summary>Acquista una copia di supporto · 13 modelli</summary>
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:8}}>
      {SUPPORT_CATALOG.map(model=><div key={model.id} style={cardStyle}>
-      <img src={model.visual} alt={model.name} loading="lazy"
+      <img src={model.visual} alt={cardTextName(model)} loading="lazy"
        style={{height:74,maxWidth:'100%',objectFit:'contain'}}/>
-      <strong style={{display:'block'}}>{model.name}</strong>
+      <strong style={{display:'block'}}>{cardTextName(model)}</strong>
       <small style={{display:'block'}}>{model.skillName+' · '+FLEET_ELEMENTS[model.elementId]?.name}</small>
       {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(model.rarita)).map(r=>{
        const price=rarityPurchaseCost('support',r),unlocked=rarityMayBeAcquired(r,model.rarita,progress.highestSector);
@@ -131,7 +134,7 @@ export default function SupportHangarPanel(){
        rarityMayBeAcquired(next,model?.rarita,progress.highestSector);
       const cost=next?rarityEvolutionCost('support',next):null;
       return <div key={unit.instanceId} style={cardStyle}>
-       <strong style={{display:'block'}}>{model?.name||unit.supportId}</strong>
+       <strong style={{display:'block'}}>{cardTextName(model)||unit.supportId}</strong>
        <small style={{display:'block'}}>{unit.instanceId+' · '+unit.rarita+' · '+matching+'/3 copie'}</small>
        {next?<button type="button" style={buttonStyle}
         disabled={!allowed||credits<cost} onClick={()=>evolve(unit.instanceId)}>

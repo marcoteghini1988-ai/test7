@@ -7,7 +7,7 @@ const definitions=[
   'Pro: barriera madre −12% danni. Contro: fuoco nativo −10%. Vale per entrambi.',{nativeFactor:.90,shieldFactor:.88,escortFactor:1,repairFactor:1,syncPerCalculation:0}],
  ['terrain-plasma','Faglia di Plasma','PLASMA','plasma',
   'Pro: fuoco nativo +10%. Contro: i colpi alla barriera +8% e riparazioni −10%. Per entrambi.',{nativeFactor:1.10,shieldFactor:1.08,escortFactor:1,repairFactor:.90,syncPerCalculation:0}],
- ['terrain-ionic','Tempesta Ionica','IONICA','ionic',
+ ['terrain-ionic','Tempesta Nembofranta','IONICA','ionic',
   'Pro: fuoco nativo +8%. Contro: intercettazione scudiere −20%. Per entrambi.',{nativeFactor:1.08,shieldFactor:1,escortFactor:.80,repairFactor:1,syncPerCalculation:0}],
  ['terrain-resonance','Camera Astrale','RISONANZA','resonance',
   'Pro: +4 Sincronia per calcolo valido. Contro: fuoco nativo −8%. Per entrambi.',{nativeFactor:.92,shieldFactor:1,escortFactor:1,repairFactor:1,syncPerCalculation:4}]

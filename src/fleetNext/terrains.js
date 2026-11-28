@@ -4,9 +4,9 @@ import {ELEMENTAL_TERRAIN_CARDS} from './elementalTerrainCards.js';
 import {PHASE16A_CAMPAIGN_PLANET_IDS} from '../newCombat/phase16ACatalog.js';
 
 const rows=[
- ['T01',null,'Distesa Gelida','gelo','dodge-disabled',1],
+ ['T01',null,'Banchisa Brinavolta','gelo','dodge-disabled',1],
  ['T02',null,'Faglia di Plasma','plasma','salvo',1],
- ['T03',null,'Tempesta Ionica','ionico','jam',1],
+ ['T03',null,'Tempesta Nembofranta','ionico','jam',1],
  ['T04',null,'Deserto Magnetico','magnetico','intercept',1],
  ['T05',null,'Cintura di Detriti','detriti','salvo',-1],
  ['T06',null,'Nebbia di Elio','elio','pierce-disabled',1],

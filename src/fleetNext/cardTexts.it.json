@@ -42,5 +42,25 @@
     "gravity": "Gravità"
   },
   "charge": "carica",
-  "charges": "cariche"
+  "charges": "cariche",
+  "catalogNames": {
+    "T03": "Tempesta Nembofranta",
+    "terrain-ionic": "Tempesta Nembofranta",
+    "T01": "Banchisa Brinavolta",
+    "support-model-n00": "Velo Risanestro",
+    "support-n00-01": "Velo Risanestro",
+    "fusion-ship-n00": "Navicella Fusione — Velo Risanestro",
+    "ET-REFRIGERANT-EQ-C": "Marea Talassofluente",
+    "ET-REFRIGERANT-EQ-R": "Marea Talassofluente",
+    "ET-REFRIGERANT-EQ-E": "Marea Talassofluente",
+    "ET-REFRIGERANT-EQ-L": "Marea Talassofluente",
+    "nx-c02-10": "Raggiera Trispetalica",
+    "nx-l04-10": "Convergenza Bifondastra"
+  },
+  "catalogCategories": {
+    "terrain": "TERRENO",
+    "attack": "STRATEGIA",
+    "support": "SUPPORTO",
+    "shipFusion": "NAVICELLA FUSIONE"
+  }
 }

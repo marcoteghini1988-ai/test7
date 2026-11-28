@@ -65,6 +65,7 @@ import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription,localizedCardText} from './cardTextPresentation.js';
+import {useCardTextLocale} from './CardTextLayer.jsx';
 import {preloadProjectileViews} from './maglioPerspectiveRenderer.js';
 import ShipFlightSurface from './ShipFlightSurface.jsx';
 import './MathDuelBattle.css';
@@ -187,13 +188,13 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      ' f3d-escort--veiled':'')+
     (selectedTarget?.kind==='escort'&&selectedTarget.id===escort.id?' f3d-unit--selected':'')}
     style={{'--flight-phase':(-slot*.9-(player?1.3:2.9))+'s',...(projection?{'--holo-left':(20+slot*30)+'%'}:{})}}
-    title={escort.name+' · '+describeEscortEffect(escort)+
+    title={cardTextName(escort)+' · '+describeEscortEffect(escort)+
      (signature?' · Elemento ereditato: '+signature.name+' · Debole a '+weaknesses:'')}>
     <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
      kind="escort" layer="ground" alive={activeEscort(escort)}/>
     <div className="f3d-craft-hover f3d-escort-visual">
     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
-     alt={escort.name} draggable={false}/>
+     alt={cardTextName(escort)} draggable={false}/>
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
     <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
@@ -208,13 +209,13 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      src={ASSET_ROOT+'/battle-fx/shield-contact.png'} alt="" aria-hidden="true"/>}
     {!player&&<button type="button" className="f3d-unit-target"
      disabled={!canTarget||!activeEscort(escort)}
-     aria-label={'Attacca '+escort.name+' · '+escort.hp+'/'+escort.maxHp+' punti'}
+     aria-label={'Attacca '+cardTextName(escort)+' · '+escort.hp+'/'+escort.maxHp+' punti'}
      aria-pressed={selectedTarget?.kind==='escort'&&selectedTarget.id===escort.id}
      onClick={()=>onSelectTarget?.({kind:'escort',id:escort.id,slot})}/> }
     <small className="f3d-escort-grade">{signature?.symbol||''} {escort.fused?'FUSA · ':''}{escort.supportRarity||'Supporto'}</small>
     <button type="button" className="f3d-escort-info"
      onClick={()=>inspectEscort({escort,mother,linked,player})}
-     aria-label={'Abilità della scudiera '+escort.name+(signature?' · '+signature.name+' · vulnerabile a '+weaknesses:'')}>i</button>
+     aria-label={'Abilità della scudiera '+cardTextName(escort)+(signature?' · '+signature.name+' · vulnerabile a '+weaknesses:'')}>i</button>
    </div>;
   })}
   <div className="f3d-mounted-modules" aria-label={player?'Moduli montati':'Moduli avversari'}>
@@ -532,6 +533,7 @@ export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
  bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null
 }){
+ useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
  useEffect(()=>{preloadProjectileViews();},[]);
  const newSession=()=>initialBattle?{battle:releaseFleetTurnAfterEffects(
@@ -1175,7 +1177,7 @@ export default function OfficialFleetBattle3D({
  const terrain=battle.terrain?.id;
  const boss=battle.bossId?{name:battle.bossName||'BOSS',ability:'ABILITÀ',
   description:describeBossPassive(battle.bossId)}:null;
- const readableTerrain=terrain?TERRAIN_CATALOG[terrain]?.name||'TERRENO':'NEUTRO';
+ const readableTerrain=terrain?cardTextName(TERRAIN_CATALOG[terrain])||'TERRENO':'NEUTRO';
  const remainingTurnMs=ended?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
  const secondsLeft=Math.ceil(remainingTurnMs/1000);
  const turnProgress=remainingTurnMs/(FLEET_TURN_SECONDS*1000);
@@ -1264,7 +1266,7 @@ export default function OfficialFleetBattle3D({
     {fusionCandidates.length?<select aria-label="Supporto da fondere" value={actualFusionSlot}
      disabled={!myTurn} onChange={event=>setFusionSlot(Number(event.target.value))}>
      {fusionCandidates.map(escort=><option key={escort.id} value={escort.slot}>
-      {escort.name} · {escort.supportRarity||'Supporto al massimo'} · {escort.hp}/{escort.maxHp} HP
+      {cardTextName(escort)} · {escort.supportRarity||'Supporto al massimo'} · {escort.hp}/{escort.maxHp} HP
      </option>)}
     </select>:<span>Serve un supporto al livello massimo del suo modello.</span>}
    </label>}
@@ -1447,7 +1449,7 @@ export default function OfficialFleetBattle3D({
      </label>
     </>}
     {selectedActions.includes('astral-convergence')&&arkOtherTargets.length>0&&
-     <label>Convergenza astrale — secondo bersaglio nemico distinto:
+     <label>{cardTextName(card('nx-l04-10'))} — secondo bersaglio nemico distinto:
       <select value={arkOptions.second} onChange={e=>setArkOption('second',e.target.value)}>
        <option value="">Prima altra unità nemica disponibile</option>
        {arkOtherTargets.map(t=><option key={t.key} value={t.key}>
@@ -1909,7 +1911,7 @@ export default function OfficialFleetBattle3D({
       {prismaSecondChoices.map(t=><option key={t.kind+':'+t.id} value={t.kind+':'+t.id}>
        {t.name} · {t.hp}/{t.maxHp}</option>)}
      </select></label>}
-    {prismaAttack==='crystal-rose'&&prismaThirdChoices.length>0&&<label>Rosa di cristallo — terza unità:
+    {prismaAttack==='crystal-rose'&&prismaThirdChoices.length>0&&<label>{cardTextName(card('nx-c02-10'))} — terza unità:
      <select value={prismaOptions.thirdSelection} onChange={e=>setPrismaOption('thirdSelection',e.target.value)}>
       <option value="">Prima terza unità disponibile</option>
       {prismaThirdChoices.map(t=><option key={t.kind+':'+t.id} value={t.kind+':'+t.id}>
@@ -2097,7 +2099,7 @@ export default function OfficialFleetBattle3D({
       (help.vital.status==='off'?'FUORI USO':'ATTIVO')+' · '+help.vital.part?.hp+'/'+help.vital.part?.maxHp+' integrità'}</small>
      </>:help.rules?<>
      <strong>Regole delle carte</strong>
-     {terrain&&<p><b>{readableTerrain}</b><br/>{TERRAIN_CATALOG[terrain]?.description||TERRAIN_CATALOG[terrain]?.effectText}</p>}
+     {terrain&&<p><b>{readableTerrain}</b><br/>{cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description||TERRAIN_CATALOG[terrain]?.effectText)}</p>}
      {(battle.newGeneratorCombat?
       [...MODERN_GENERATOR_RULES,...SIMPLE_RULES.filter(rule=>!MODERN_OUTDATED_RULE.test(rule))]:
       SIMPLE_RULES).map(rule=><p key={rule}>{rule}</p>)}
@@ -2107,7 +2109,7 @@ export default function OfficialFleetBattle3D({
      <small>{help.pending?'Conferma il turno per prepararla coperta.':'Resta coperta fino all’attivazione. L’avversario non vede questa carta.'}</small>
     </>:help.boss?<>
      <strong>{boss?.name}</strong><p>{boss?.description}</p>
-     {terrain&&<p><b>{readableTerrain}</b><br/>{TERRAIN_CATALOG[terrain]?.description}</p>}
+     {terrain&&<p><b>{readableTerrain}</b><br/>{cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description)}</p>}
     </>:help.machine?<>
      <strong>{cardTextName(card(help.machine.sourceCardId))||help.machine.name}</strong>
      {player.ruleset===HP_SYNC_RULESET?<>
@@ -2125,7 +2127,7 @@ export default function OfficialFleetBattle3D({
      <p>Modulo {help.module.slot==='weapon'?'d’arma':'di utilità'} installato sulla nave madre.</p>
      <small>Integrità: {help.module.hp}/{help.module.maxHp} · distruggibile durante il combattimento</small>
     </>:<>
-     <strong>{help.escort.name}</strong><small>{help.escort.role} · Grado {help.escort.grade||1}{help.escort.fused?' · FUSA':''}</small>
+     <strong>{cardTextName(help.escort)}</strong><small>{help.escort.role} · Grado {help.escort.grade||1}{help.escort.fused?' · FUSA':''}</small>
      <p>{describeEscortEffect(help.escort)}</p>
      <small>{help.linked?'COLLEGAMENTO ATTIVO':'COLLEGAMENTO INTERROTTO'}
       {' · '+help.escort.hp+'/'+help.escort.maxHp+' punti'}</small>

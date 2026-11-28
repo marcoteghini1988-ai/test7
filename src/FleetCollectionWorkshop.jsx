@@ -10,6 +10,7 @@ import {exclusiveRarityAtLevel,exclusiveRarityMilestones} from './fleetNext/excl
 import {readShipCollection} from './shipCollection.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription} from './cardTextPresentation.js';
+import {useCardTextLocale} from './CardTextLayer.jsx';
 import {cardCategoryColor,cardCategoryLabel} from './fleetNext/cardCategory.js';
 import {readFleetInventory,writeFleetInventory,
  upgradeFleetExclusive,exclusiveUpgradeCost} from './fleetNext/collection.js';
@@ -45,6 +46,7 @@ function FleetCardArt({id,name,grade=1,large=false}){
 
 
 export default function FleetCollectionWorkshop({initialTab='exclusive'}){
+ useCardTextLocale();
  const allowed=['exclusive','generic','characters','boss'];
  const [inventory,setInventory]=useState(()=>readFleetInventory());
  const [selectedDeck,setSelectedDeck]=useState(()=>readNextDeckSelection());
@@ -177,7 +179,7 @@ export default function FleetCollectionWorkshop({initialTab='exclusive'}){
    </label>
    <p style={small}>Esclusive sbloccate: {exclusives.length}/10. Le altre dipendono dal livello della madre e dai supporti operativi. Le immagini definitive arriveranno dopo il progetto grafico.</p>
    {!!lockedExclusives.length&&<details style={small}><summary style={{cursor:'pointer'}}>Prossimi sblocchi ({lockedExclusives.length})</summary>
-    <ol>{lockedExclusives.map(c=><li key={c.id}>{c.name} · L{actualUnlockLevel(c)??'?'}{c.requirements?' · '+c.requirements:''}</li>)}</ol>
+    <ol>{lockedExclusives.map(c=><li key={c.id}>{cardTextName(c)} · L{actualUnlockLevel(c)??'?'}{c.requirements?' · '+c.requirements:''}</li>)}</ol>
    </details>}
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {exclusives.map(c=>{
@@ -187,10 +189,10 @@ export default function FleetCollectionWorkshop({initialTab='exclusive'}){
      const upgradeable=canUpgradeEffect(c,grade),requiredLevel=grade===1?3:5;
      return <div key={c.id} style={box}>
       <FleetCardArt id={c.id} name={c.name||c.nome} grade={grade} large/>
-      <strong>{c.name||c.nome}</strong>
+      <strong>{cardTextName(c)}</strong>
       <div style={small}>Rarità {rarity} · Grado effetto {grade}/3 · {collectionCategory(c,c.category||c.categoria)}</div>
       {upcomingRarity&&<div style={small}>Prossima rarità {upcomingRarity.rarity} · navicella L{upcomingRarity.minLevel}</div>}
-      <p style={small}>{describeEffect(c,grade)}</p>
+      <p style={small}>{cardTextDescription(c,describeEffect(c,grade))}</p>
       {c.requirements&&<p style={small}>{c.requirements}</p>}
       {upgradeable?<>
        <p style={small}>Grado {grade+1}: {describeEffect(c,grade+1)}</p>

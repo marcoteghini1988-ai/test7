@@ -38,7 +38,7 @@ test('Un modello di carta-navicella per ogni famiglia, con vecchi ID ancora rico
  const old=buildFleetEscorts({id:'N00',level:5,element:'lightning'});
  assert.deepEqual(old.map(e=>e.catalogSupportId),
   [supportIdFor('N00',0),supportIdFor('N00',1)]);
- assert.deepEqual(old.map(e=>e.name),['Velo Aurora','Lancia Aurora']);
+ assert.deepEqual(old.map(e=>e.name),['Velo Risanestro','Lancia Aurora']);
 });
 
 test('Nessun supporto regalato o schierato al livello iniziale; traguardi permanenti',()=>{
