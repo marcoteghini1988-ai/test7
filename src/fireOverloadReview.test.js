@@ -108,7 +108,7 @@ test('Actual event plans serialize distinct actions, preserve final fan, and pro
 test('All six Canvas effects use finite geometry and balanced state; audio is finite stereo without clipping',()=>{
  let depth=0,commands=0;const gradient={addColorStop(){}};
  const ctx=new Proxy({globalAlpha:1,save(){depth++;},restore(){depth--;assert.ok(depth>=0);},createLinearGradient(){return gradient;},createRadialGradient(){return gradient;}},{get(o,k){return k in o?o[k]:(...args)=>{commands++;for(const v of args)if(typeof v==='number')assert.ok(Number.isFinite(v),String(k));};},set(o,k,v){o[k]=v;return true;}});
- for(const c of FIRE_OVERLOAD_VARIANTS){const s=fireOverloadSequence({cardId:c.id});for(const row of fireOverloadTimeline(s))for(const h of row.plan.hits){for(const age of [0,350,900,1380,1460]){drawOverloadFlight(ctx,h,age,{x:225,y:230});drawOverloadContact(ctx,h,age-1380,{x:225,y:230});}assert.deepEqual(overloadFlightPoint(h,1380,{x:225,y:230}),{x:225,y:230});assert.equal(depth,0);}
+ for(const c of FIRE_OVERLOAD_VARIANTS){const s=fireOverloadSequence({cardId:c.id});for(const row of fireOverloadTimeline(s))for(const h of row.plan.hits){for(const age of [0,h.flightMs*.3,h.flightMs*.7,h.flightMs,h.flightMs+180]){drawOverloadFlight(ctx,h,age,{x:225,y:230});drawOverloadContact(ctx,h,age-h.flightMs,{x:225,y:230});}assert.deepEqual(overloadFlightPoint(h,h.flightMs,{x:225,y:230}),{x:225,y:230});assert.equal(depth,0);}
   drawOverloadTransfer(ctx,{x:225,y:230},{x:85,y:650},350,650);assert.equal(depth,0);
  }
  assert.ok(commands>2000);

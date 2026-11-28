@@ -1,5 +1,38 @@
 # Sei fronti Fuoco e studio degli effetti — 28 novembre 2026
 
+## Revisione corrente: inglese e tre firme visive distinte
+
+L'autore ha segnalato la somiglianza degli effetti e la consegna in italiano.
+La prima realizzazione e il suo filmato sono superati dalla revisione 2.
+La regola dell'inglese era già nella procedura del 26/11: la presentazione
+italiana è stata un errore di consegna. I sei fronti inglesi originali sono
+stati riutilizzati e verificati per SHA-256; non sono state rigenerate
+illustrazioni, cornici o testi. `preview-en.png` è la tavola principale.
+
+| Arma | Volo e progressione | Contatto e conseguenze |
+| --- | --- | --- |
+| Binary Overload Cannon | Due masse di plasma con filamenti controrotanti; 1.140 / 1.260 / 1.480 ms nelle fasi di tiro T1/T3/T5. Un solo proiettile composto per bersaglio reale. | Compressione e due lobi di fiamma con fronte di pressione. Ricariche HP solo negli eventi effettivi. |
+| Thermophagic Coupler Cannon | Ago lungo e rapido: 910 ms Epica, 740 ms Leggendaria. La Leggendaria aggiunge un mantello sfaccettato alla stessa punta. | Contatto stretto e termico. Un nastro di carica nell'Epica, tre intrecciati nella Leggendaria; cura separata, soltanto se il motore la produce. |
+| Pressurized Crucible Howitzer | Capsula solida in parabola alta: 1.720 / 1.560 / 1.660 ms Rara/Epica/Leggendaria. Bronzo, camicia e alette rotanti argentate, stabilizzatori prismatici. | Esplosione più pesante, fumo transitorio e frammenti di rivestimento. Un colpo, nessuna Bruciatura o Energia aggiunta. |
+
+Suoni e pattern aptici sono stati differenziati e sincronizzati alle nuove
+tempistiche. Ogni azione finisce prima della successiva. Nello studio
+dell'Accoppiatore compare anche il Binario compagno: il titolo ora segue
+l'azione effettivamente mostrata, così il colpo del Binario non viene
+presentato come se provenisse dall'Accoppiatore. Le didascalie e i fronti
+predefiniti del nuovo filmato sono in inglese.
+
+Il nuovo studio contiene otto sequenze, 63,733 secondi a 720×1280 / 30 fps,
+con AAC stereo 48 kHz. Picco PCM: circa 0,271. Sono state verificate tutte
+le sei varianti, lato B e Difesa; l'HTML conserva 25 casi del motore.
+`comparison-en.png` mostra dettagli ingranditi di volo e contatto.
+Prove e hash degli originali EN in `verifica-revisione-inglese.json`.
+
+Restano da approvare fronti ed effetti revisionati. Non è una registrazione
+di partita StackBlitz; la vibrazione fisica non è stata collaudata.
+
+## Preparazione iniziale e meccaniche conservate
+
 I sei fronti sono completi e pronti per la revisione dell'utente. Le direzioni sono autorizzate dalla richiesta «procedi, sistema quello che devi sistemare e crea carte e effetti». L'approvazione grafica dei nuovi fronti rimane da ricevere: il registro delle immagini approvate e gli asset pubblici di gioco non sono stati modificati per questo lotto.
 
 | Carta | Rarità | Comportamento nominale |

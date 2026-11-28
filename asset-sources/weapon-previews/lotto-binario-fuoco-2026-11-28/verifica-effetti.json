@@ -5,6 +5,8 @@
   "inGame": false,
   "actualBattleRecording": false,
   "physicalHapticsVerified": false,
+  "defaultLocale": "en",
+  "effectRevision": 2,
   "numericSource": "WEAPON_NEAR_FINAL_VALUES for card nominal values; actual events retain combat modifiers, cover and defenses.",
   "cases": [
     {
@@ -106,8 +108,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1790,
+                "flightMs": 1140,
                 "originX": 350,
                 "originY": 842
               }
@@ -283,8 +285,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1910,
+                "flightMs": 1260,
                 "originX": 350,
                 "originY": 842
               }
@@ -460,8 +462,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               }
@@ -488,70 +490,78 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 2.03,
+          "at": 1.79,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -591,70 +601,78 @@
           "at": 9.05,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 10.43,
+          "at": 10.31,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -694,70 +712,78 @@
           "at": 17.45,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 18.83,
+          "at": 18.93,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -882,8 +908,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1790,
+                "flightMs": 1140,
                 "originX": 100,
                 "originY": -42
               }
@@ -1078,8 +1104,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1910,
+                "flightMs": 1260,
                 "originX": 100,
                 "originY": -42
               }
@@ -1360,8 +1386,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 100,
                 "originY": -42
               },
@@ -1383,8 +1409,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 113,
                 "originY": -42
               },
@@ -1406,8 +1432,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 126,
                 "originY": -42
               }
@@ -1434,70 +1460,78 @@
           "at": 0.65,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 2.03,
+          "at": 1.79,
           "pan": 0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -1537,70 +1571,78 @@
           "at": 9.05,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 10.43,
+          "at": 10.31,
           "pan": 0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -1640,70 +1682,78 @@
           "at": 17.45,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 18.83,
+          "at": 18.93,
           "pan": 0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -1714,70 +1764,78 @@
           "at": 17.45,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 18.83,
+          "at": 18.93,
           "pan": 0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -1788,70 +1846,78 @@
           "at": 17.45,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 18.83,
+          "at": 18.93,
           "pan": 0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -1945,8 +2011,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1790,
+                "flightMs": 1140,
                 "originX": 350,
                 "originY": 842
               }
@@ -2110,8 +2176,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1910,
+                "flightMs": 1260,
                 "originX": 350,
                 "originY": 842
               }
@@ -2275,8 +2341,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               }
@@ -2303,41 +2369,49 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "block",
-          "at": 2.03,
+          "at": 1.79,
           "pan": -0.14,
           "haptic": [
             7,
@@ -2398,41 +2472,49 @@
           "at": 9.05,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "block",
-          "at": 10.43,
+          "at": 10.31,
           "pan": -0.14,
           "haptic": [
             7,
@@ -2493,41 +2575,49 @@
           "at": 17.45,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "block",
-          "at": 18.83,
+          "at": 18.93,
           "pan": -0.14,
           "haptic": [
             7,
@@ -3093,8 +3183,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 3080,
+                "flightMs": 910,
                 "originX": 262,
                 "originY": 842
               }
@@ -3142,8 +3232,8 @@
                   "machine:A:weapon-designed-plasma-sistema-binario@0-0"
                 ],
                 "type": "charge",
-                "at": 3680,
-                "end": 4330
+                "at": 3210,
+                "end": 3860
               },
               {
                 "round": 4,
@@ -3161,8 +3251,8 @@
                 "sourceTargetKind": "part",
                 "sourceTargetId": "weapons",
                 "type": "heal",
-                "at": 3810,
-                "end": 4460
+                "at": 3340,
+                "end": 3990
               }
             ],
             "reveals": [
@@ -3179,7 +3269,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4600
           }
         },
         {
@@ -3330,8 +3420,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               },
@@ -3352,9 +3442,9 @@
                 "stage": 2,
                 "who": "A",
                 "blocked": false,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4910,
+                "flightMs": 910,
                 "originX": 262,
                 "originY": 842
               }
@@ -3377,8 +3467,8 @@
                 "sourceTargetKind": "part",
                 "sourceTargetId": "weapons",
                 "type": "heal",
-                "at": 5540,
-                "end": 6190
+                "at": 5170,
+                "end": 5820
               }
             ],
             "reveals": [
@@ -3389,13 +3479,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6430
           }
         }
       ],
@@ -3435,31 +3525,23 @@
           "at": 2.17,
           "pan": -0.14,
           "haptic": [
-            7
+            5
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             }
           ]
@@ -3467,26 +3549,26 @@
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 3.55,
+          "at": 3.08,
           "pan": -0.14,
           "haptic": [
-            14
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -3494,28 +3576,28 @@
         {
           "kind": "coupler",
           "phase": "charge",
-          "at": 3.68,
+          "at": 3.21,
           "pan": -0.14,
           "haptic": [
             5,
-            12,
+            20,
             8
           ],
           "voices": [
             {
               "wave": "sine",
-              "from": 340,
-              "to": 1200,
-              "duration": 0.5,
-              "gain": 0.032,
+              "from": 290,
+              "to": 1500,
+              "duration": 0.52,
+              "gain": 0.025,
               "delay": 0
             },
             {
-              "wave": "triangle",
-              "from": 170,
-              "to": 600,
-              "duration": 0.4,
-              "gain": 0.016,
+              "wave": "noise",
+              "from": 2600,
+              "to": 700,
+              "duration": 0.36,
+              "gain": 0.012,
               "delay": 0
             }
           ]
@@ -3523,7 +3605,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 3.81,
+          "at": 3.34,
           "pan": -0.14,
           "haptic": [
             4
@@ -3550,73 +3632,81 @@
         {
           "kind": "binary",
           "phase": "fire",
-          "at": 5.72,
+          "at": 5.25,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 7.1,
+          "at": 6.73,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -3624,34 +3714,26 @@
         {
           "kind": "coupler",
           "phase": "fire",
-          "at": 8.97,
+          "at": 8.6,
           "pan": -0.14,
           "haptic": [
-            7
+            5
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             }
           ]
@@ -3659,26 +3741,26 @@
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 10.35,
+          "at": 9.51,
           "pan": -0.14,
           "haptic": [
-            14
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -3686,7 +3768,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 10.61,
+          "at": 9.77,
           "pan": -0.14,
           "haptic": [
             4
@@ -3910,8 +3992,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 3080,
+                "flightMs": 910,
                 "originX": 188,
                 "originY": -42
               }
@@ -3967,8 +4049,8 @@
                   "machine:B:weapon-designed-plasma-sistema-binario@1-0"
                 ],
                 "type": "charge",
-                "at": 3680,
-                "end": 4330
+                "at": 3210,
+                "end": 3860
               },
               {
                 "round": 4,
@@ -3986,8 +4068,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-A-0",
                 "type": "heal",
-                "at": 3810,
-                "end": 4460
+                "at": 3340,
+                "end": 3990
               }
             ],
             "reveals": [
@@ -4004,7 +4086,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4600
           }
         },
         {
@@ -4263,8 +4345,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 100,
                 "originY": -42
               },
@@ -4286,8 +4368,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 113,
                 "originY": -42
               },
@@ -4309,8 +4391,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 126,
                 "originY": -42
               },
@@ -4331,9 +4413,9 @@
                 "stage": 2,
                 "who": "B",
                 "blocked": false,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4910,
+                "flightMs": 910,
                 "originX": 188,
                 "originY": -42
               }
@@ -4356,8 +4438,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-A-0",
                 "type": "heal",
-                "at": 5540,
-                "end": 6190
+                "at": 5170,
+                "end": 5820
               }
             ],
             "reveals": [
@@ -4368,13 +4450,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6430
           }
         }
       ],
@@ -4414,31 +4496,23 @@
           "at": 2.17,
           "pan": 0.14,
           "haptic": [
-            7
+            5
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             }
           ]
@@ -4446,26 +4520,26 @@
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 3.55,
+          "at": 3.08,
           "pan": 0.14,
           "haptic": [
-            14
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -4473,28 +4547,28 @@
         {
           "kind": "coupler",
           "phase": "charge",
-          "at": 3.68,
+          "at": 3.21,
           "pan": 0.14,
           "haptic": [
             5,
-            12,
+            20,
             8
           ],
           "voices": [
             {
               "wave": "sine",
-              "from": 340,
-              "to": 1200,
-              "duration": 0.5,
-              "gain": 0.032,
+              "from": 290,
+              "to": 1500,
+              "duration": 0.52,
+              "gain": 0.025,
               "delay": 0
             },
             {
-              "wave": "triangle",
-              "from": 170,
-              "to": 600,
-              "duration": 0.4,
-              "gain": 0.016,
+              "wave": "noise",
+              "from": 2600,
+              "to": 700,
+              "duration": 0.36,
+              "gain": 0.012,
               "delay": 0
             }
           ]
@@ -4502,7 +4576,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 3.81,
+          "at": 3.34,
           "pan": 0.14,
           "haptic": [
             4
@@ -4529,283 +4603,299 @@
         {
           "kind": "binary",
           "phase": "fire",
-          "at": 5.72,
+          "at": 5.25,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": 0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": 0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "coupler",
-          "phase": "fire",
-          "at": 8.97,
-          "pan": 0.14,
-          "haptic": [
-            7
-          ],
-          "voices": [
-            {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
               "gain": 0.028,
               "delay": 0
             },
             {
-              "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
               "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
-          "kind": "coupler",
+          "kind": "binary",
           "phase": "impact",
-          "at": 10.35,
+          "at": 6.73,
           "pan": 0.14,
           "haptic": [
+            28,
+            18,
             14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
               "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 5.25,
+          "pan": 0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 6.73,
+          "pan": 0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 5.25,
+          "pan": 0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 6.73,
+          "pan": 0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "fire",
+          "at": 8.6,
+          "pan": 0.14,
+          "haptic": [
+            5
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "impact",
+          "at": 9.51,
+          "pan": 0.14,
+          "haptic": [
+            8
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -4813,7 +4903,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 10.61,
+          "at": 9.77,
           "pan": 0.14,
           "haptic": [
             4
@@ -4963,8 +5053,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 3080,
+                "flightMs": 910,
                 "originX": 262,
                 "originY": 842
               }
@@ -5007,7 +5097,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4600
           }
         },
         {
@@ -5118,8 +5208,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               },
@@ -5140,9 +5230,9 @@
                 "stage": 2,
                 "who": "A",
                 "blocked": true,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4910,
+                "flightMs": 910,
                 "originX": 262,
                 "originY": 842
               }
@@ -5157,13 +5247,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6430
           }
         }
       ],
@@ -5203,105 +5293,105 @@
           "at": 2.17,
           "pan": -0.14,
           "haptic": [
-            7
-          ],
-          "voices": [
-            {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "coupler",
-          "phase": "block",
-          "at": 3.55,
-          "pan": -0.14,
-          "haptic": [
-            7,
-            18,
-            7
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 5600,
-              "to": 1200,
-              "duration": 0.18,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 1550,
-              "to": 550,
-              "duration": 0.18,
-              "gain": 0.032,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": -0.14,
-          "haptic": [
-            10,
-            14,
-            10
+            5
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "block",
+          "at": 3.08,
+          "pan": -0.14,
+          "haptic": [
+            7,
+            18,
+            7
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 5600,
+              "to": 1200,
+              "duration": 0.18,
+              "gain": 0.075,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 1550,
+              "to": 550,
+              "duration": 0.18,
+              "gain": 0.032,
               "delay": 0
             }
           ]
         },
         {
           "kind": "binary",
+          "phase": "fire",
+          "at": 5.25,
+          "pan": -0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
           "phase": "block",
-          "at": 7.1,
+          "at": 6.73,
           "pan": -0.14,
           "haptic": [
             7,
@@ -5330,34 +5420,26 @@
         {
           "kind": "coupler",
           "phase": "fire",
-          "at": 8.97,
+          "at": 8.6,
           "pan": -0.14,
           "haptic": [
-            7
+            5
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 860,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             }
           ]
@@ -5365,7 +5447,7 @@
         {
           "kind": "coupler",
           "phase": "block",
-          "at": 10.35,
+          "at": 9.51,
           "pan": -0.14,
           "haptic": [
             7,
@@ -5795,8 +5877,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 2910,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -5844,8 +5926,8 @@
                   "machine:A:weapon-designed-plasma-sistema-binario@0-0"
                 ],
                 "type": "charge",
-                "at": 3680,
-                "end": 4330
+                "at": 3040,
+                "end": 3690
               },
               {
                 "round": 4,
@@ -5863,8 +5945,8 @@
                 "sourceTargetKind": "part",
                 "sourceTargetId": "weapons",
                 "type": "heal",
-                "at": 3810,
-                "end": 4460
+                "at": 3170,
+                "end": 3820
               }
             ],
             "reveals": [
@@ -5881,7 +5963,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4430
           }
         },
         {
@@ -6032,8 +6114,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               },
@@ -6054,9 +6136,9 @@
                 "stage": 2,
                 "who": "A",
                 "blocked": false,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4740,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -6079,8 +6161,8 @@
                 "sourceTargetKind": "part",
                 "sourceTargetId": "weapons",
                 "type": "heal",
-                "at": 5540,
-                "end": 6190
+                "at": 5000,
+                "end": 5650
               }
             ],
             "reveals": [
@@ -6091,13 +6173,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6260
           }
         }
       ],
@@ -6137,60 +6219,62 @@
           "at": 2.17,
           "pan": -0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
+            4
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             },
             {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 3.55,
+          "at": 2.91,
           "pan": -0.14,
           "haptic": [
-            16
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -6198,36 +6282,46 @@
         {
           "kind": "coupler",
           "phase": "charge",
-          "at": 3.68,
+          "at": 3.04,
           "pan": -0.14,
           "haptic": [
-            5,
-            12,
-            8
+            4,
+            15,
+            4,
+            15,
+            7
           ],
           "voices": [
             {
               "wave": "sine",
-              "from": 340,
-              "to": 1200,
-              "duration": 0.5,
-              "gain": 0.032,
+              "from": 290,
+              "to": 1500,
+              "duration": 0.52,
+              "gain": 0.025,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 2600,
+              "to": 700,
+              "duration": 0.36,
+              "gain": 0.012,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 170,
-              "to": 600,
-              "duration": 0.4,
-              "gain": 0.016,
-              "delay": 0
+              "from": 580,
+              "to": 3000,
+              "duration": 0.46,
+              "gain": 0.012,
+              "delay": 0.06
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 3.81,
+          "at": 3.17,
           "pan": -0.14,
           "haptic": [
             4
@@ -6254,73 +6348,81 @@
         {
           "kind": "binary",
           "phase": "fire",
-          "at": 5.72,
+          "at": 5.08,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 7.1,
+          "at": 6.56,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -6328,63 +6430,65 @@
         {
           "kind": "coupler",
           "phase": "fire",
-          "at": 8.97,
+          "at": 8.43,
           "pan": -0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
+            4
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             },
             {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 10.35,
+          "at": 9.17,
           "pan": -0.14,
           "haptic": [
-            16
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -6392,7 +6496,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 10.61,
+          "at": 9.43,
           "pan": -0.14,
           "haptic": [
             4
@@ -6616,8 +6720,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 2910,
+                "flightMs": 740,
                 "originX": 100,
                 "originY": -42
               }
@@ -6673,8 +6777,8 @@
                   "machine:B:weapon-designed-plasma-sistema-binario@1-0"
                 ],
                 "type": "charge",
-                "at": 3680,
-                "end": 4330
+                "at": 3040,
+                "end": 3690
               },
               {
                 "round": 4,
@@ -6692,8 +6796,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-A-0",
                 "type": "heal",
-                "at": 3810,
-                "end": 4460
+                "at": 3170,
+                "end": 3820
               }
             ],
             "reveals": [
@@ -6710,7 +6814,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4430
           }
         },
         {
@@ -6969,8 +7073,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 100,
                 "originY": -42
               },
@@ -6992,8 +7096,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 113,
                 "originY": -42
               },
@@ -7015,8 +7119,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 126,
                 "originY": -42
               },
@@ -7037,9 +7141,9 @@
                 "stage": 2,
                 "who": "B",
                 "blocked": false,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4740,
+                "flightMs": 740,
                 "originX": 100,
                 "originY": -42
               }
@@ -7062,8 +7166,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-A-0",
                 "type": "heal",
-                "at": 5540,
-                "end": 6190
+                "at": 5000,
+                "end": 5650
               }
             ],
             "reveals": [
@@ -7074,13 +7178,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6260
           }
         }
       ],
@@ -7120,60 +7224,62 @@
           "at": 2.17,
           "pan": 0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
+            4
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             },
             {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 3.55,
+          "at": 2.91,
           "pan": 0.14,
           "haptic": [
-            16
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -7181,36 +7287,46 @@
         {
           "kind": "coupler",
           "phase": "charge",
-          "at": 3.68,
+          "at": 3.04,
           "pan": 0.14,
           "haptic": [
-            5,
-            12,
-            8
+            4,
+            15,
+            4,
+            15,
+            7
           ],
           "voices": [
             {
               "wave": "sine",
-              "from": 340,
-              "to": 1200,
-              "duration": 0.5,
-              "gain": 0.032,
+              "from": 290,
+              "to": 1500,
+              "duration": 0.52,
+              "gain": 0.025,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 2600,
+              "to": 700,
+              "duration": 0.36,
+              "gain": 0.012,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 170,
-              "to": 600,
-              "duration": 0.4,
-              "gain": 0.016,
-              "delay": 0
+              "from": 580,
+              "to": 3000,
+              "duration": 0.46,
+              "gain": 0.012,
+              "delay": 0.06
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 3.81,
+          "at": 3.17,
           "pan": 0.14,
           "haptic": [
             4
@@ -7237,285 +7353,311 @@
         {
           "kind": "binary",
           "phase": "fire",
-          "at": 5.72,
+          "at": 5.08,
           "pan": 0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": 0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": 0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 7.1,
-          "pan": 0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "coupler",
-          "phase": "fire",
-          "at": 8.97,
-          "pan": 0.14,
-          "haptic": [
-            7,
-            10,
-            5
-          ],
-          "voices": [
-            {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
               "gain": 0.028,
               "delay": 0
             },
             {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 6.56,
+          "pan": 0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
+              "from": 2800,
+              "to": 170,
               "duration": 0.5,
-              "gain": 0.023,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 5.08,
+          "pan": 0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 6.56,
+          "pan": 0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 5.08,
+          "pan": 0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 6.56,
+          "pan": 0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
         },
         {
           "kind": "coupler",
-          "phase": "impact",
-          "at": 10.35,
+          "phase": "fire",
+          "at": 8.43,
           "pan": 0.14,
           "haptic": [
-            16
+            5,
+            10,
+            4
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "impact",
+          "at": 9.17,
+          "pan": 0.14,
+          "haptic": [
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -7523,7 +7665,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 10.61,
+          "at": 9.43,
           "pan": 0.14,
           "haptic": [
             4
@@ -7673,8 +7815,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 2910,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -7717,7 +7859,7 @@
             ],
             "stage": 1,
             "disabled": false,
-            "duration": 5070
+            "duration": 4430
           }
         },
         {
@@ -7828,8 +7970,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               },
@@ -7850,9 +7992,9 @@
                 "stage": 2,
                 "who": "A",
                 "blocked": true,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4740,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -7867,13 +8009,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 2,
             "disabled": false,
-            "duration": 6800
+            "duration": 6260
           }
         }
       ],
@@ -7913,107 +8055,115 @@
           "at": 2.17,
           "pan": -0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
-          ],
-          "voices": [
-            {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "coupler",
-          "phase": "block",
-          "at": 3.55,
-          "pan": -0.14,
-          "haptic": [
-            7,
-            18,
-            7
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 5600,
-              "to": 1200,
-              "duration": 0.18,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 1550,
-              "to": 550,
-              "duration": 0.18,
-              "gain": 0.032,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 5.72,
-          "pan": -0.14,
-          "haptic": [
-            10,
-            14,
-            10
+            4
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "block",
+          "at": 2.91,
+          "pan": -0.14,
+          "haptic": [
+            7,
+            18,
+            7
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 5600,
+              "to": 1200,
+              "duration": 0.18,
+              "gain": 0.075,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 1550,
+              "to": 550,
+              "duration": 0.18,
+              "gain": 0.032,
               "delay": 0
             }
           ]
         },
         {
           "kind": "binary",
+          "phase": "fire",
+          "at": 5.08,
+          "pan": -0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
           "phase": "block",
-          "at": 7.1,
+          "at": 6.56,
           "pan": -0.14,
           "haptic": [
             7,
@@ -8042,44 +8192,44 @@
         {
           "kind": "coupler",
           "phase": "fire",
-          "at": 8.97,
+          "at": 8.43,
           "pan": -0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
+            4
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             },
             {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "block",
-          "at": 10.35,
+          "at": 9.17,
           "pan": -0.14,
           "haptic": [
             7,
@@ -8439,8 +8589,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2370,
+                "flightMs": 1720,
                 "originX": 95,
                 "originY": 842
               }
@@ -8467,69 +8617,69 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            17
+            19
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 91,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.017,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.37,
           "pan": -0.14,
           "haptic": [
-            26,
-            14,
-            6
+            29,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.405,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.505,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 113,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 94,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.027,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.023,
+              "delay": 0.11
             }
           ]
         }
@@ -8655,8 +8805,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2370,
+                "flightMs": 1720,
                 "originX": 355,
                 "originY": -42
               }
@@ -8683,69 +8833,69 @@
           "at": 0.65,
           "pan": 0.14,
           "haptic": [
-            17
+            19
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 91,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.017,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.37,
           "pan": 0.14,
           "haptic": [
-            26,
-            14,
-            6
+            29,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.405,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.505,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 113,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 94,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.027,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.023,
+              "delay": 0.11
             }
           ]
         }
@@ -8840,8 +8990,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2370,
+                "flightMs": 1720,
                 "originX": 95,
                 "originY": 842
               }
@@ -8868,39 +9018,39 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            17
+            19
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 91,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.017,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "block",
-          "at": 2.03,
+          "at": 2.37,
           "pan": -0.14,
           "haptic": [
             7,
@@ -9096,8 +9246,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2210,
+                "flightMs": 1560,
                 "originX": 262,
                 "originY": 842
               }
@@ -9124,69 +9274,69 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            20
+            22
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 100,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.02,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.21,
           "pan": -0.14,
           "haptic": [
-            30,
-            14,
-            6
+            33,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.43,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.53,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 121,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 100,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.031,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.026000000000000002,
+              "delay": 0.11
             }
           ]
         }
@@ -9312,8 +9462,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2210,
+                "flightMs": 1560,
                 "originX": 188,
                 "originY": -42
               }
@@ -9340,69 +9490,69 @@
           "at": 0.65,
           "pan": 0.14,
           "haptic": [
-            20
+            22
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 100,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.02,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.21,
           "pan": 0.14,
           "haptic": [
-            30,
-            14,
-            6
+            33,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.43,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.53,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 121,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 100,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.031,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.026000000000000002,
+              "delay": 0.11
             }
           ]
         }
@@ -9497,8 +9647,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2210,
+                "flightMs": 1560,
                 "originX": 262,
                 "originY": 842
               }
@@ -9525,39 +9675,39 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            20
+            22
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 100,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.02,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "block",
-          "at": 2.03,
+          "at": 2.21,
           "pan": -0.14,
           "haptic": [
             7,
@@ -9753,8 +9903,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2310,
+                "flightMs": 1660,
                 "originX": 350,
                 "originY": 842
               }
@@ -9781,69 +9931,69 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            23
+            25
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 109,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.023,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.31,
           "pan": -0.14,
           "haptic": [
-            34,
-            14,
-            6
+            37,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.455,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.5549999999999999,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 129,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 106,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.035,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.029,
+              "delay": 0.11
             }
           ]
         }
@@ -9969,8 +10119,8 @@
                 "who": "B",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2310,
+                "flightMs": 1660,
                 "originX": 100,
                 "originY": -42
               }
@@ -9997,69 +10147,69 @@
           "at": 0.65,
           "pan": 0.14,
           "haptic": [
-            23
+            25
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 109,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.023,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "impact",
-          "at": 2.03,
+          "at": 2.31,
           "pan": 0.14,
           "haptic": [
-            34,
-            14,
-            6
+            37,
+            24,
+            8
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3400,
-              "to": 180,
-              "duration": 0.455,
-              "gain": 0.12,
+              "from": 2100,
+              "to": 130,
+              "duration": 0.5549999999999999,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 129,
-              "to": 28,
-              "duration": 0.46,
-              "gain": 0.08,
+              "from": 106,
+              "to": 24,
+              "duration": 0.62,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 7200,
-              "to": 3200,
-              "duration": 0.34,
-              "gain": 0.035,
-              "delay": 0.08
+              "from": 6500,
+              "to": 2200,
+              "duration": 0.18,
+              "gain": 0.029,
+              "delay": 0.11
             }
           ]
         }
@@ -10154,8 +10304,8 @@
                 "who": "A",
                 "blocked": true,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2310,
+                "flightMs": 1660,
                 "originX": 350,
                 "originY": 842
               }
@@ -10182,39 +10332,39 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            23
+            25
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 540,
-              "to": 130,
-              "duration": 0.24,
-              "gain": 0.085,
+              "from": 480,
+              "to": 110,
+              "duration": 0.18,
+              "gain": 0.065,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 109,
-              "to": 33,
-              "duration": 0.34,
-              "gain": 0.072,
+              "from": 76,
+              "to": 31,
+              "duration": 0.25,
+              "gain": 0.065,
               "delay": 0
             },
             {
-              "wave": "noise",
+              "wave": "triangle",
               "from": 1400,
-              "to": 4700,
-              "duration": 1.2,
-              "gain": 0.023,
-              "delay": 0
+              "to": 490,
+              "duration": 0.7,
+              "gain": 0.016,
+              "delay": 0.35
             }
           ]
         },
         {
           "kind": "howitzer",
           "phase": "block",
-          "at": 2.03,
+          "at": 2.31,
           "pan": -0.14,
           "haptic": [
             7,
@@ -10427,8 +10577,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1790,
+                "flightMs": 1140,
                 "originX": 350,
                 "originY": 842
               }
@@ -10623,8 +10773,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 1910,
+                "flightMs": 1260,
                 "originX": 350,
                 "originY": 842
               }
@@ -10830,8 +10980,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 2170,
-                "impactAt": 3550,
-                "flightMs": 1380,
+                "impactAt": 2910,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -10887,8 +11037,8 @@
                   "machine:A:weapon-designed-plasma-sistema-binario@0-0"
                 ],
                 "type": "charge",
-                "at": 3680,
-                "end": 4330
+                "at": 3040,
+                "end": 3690
               },
               {
                 "round": 4,
@@ -10906,8 +11056,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-B-0",
                 "type": "heal",
-                "at": 3810,
-                "end": 4460
+                "at": 3170,
+                "end": 3820
               }
             ],
             "reveals": [
@@ -10924,7 +11074,7 @@
             ],
             "stage": 4,
             "disabled": false,
-            "duration": 5070
+            "duration": 4430
           }
         },
         {
@@ -11183,8 +11333,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 350,
                 "originY": 842
               },
@@ -11206,8 +11356,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 363,
                 "originY": 842
               },
@@ -11229,8 +11379,8 @@
                 "who": "A",
                 "blocked": false,
                 "launchAt": 650,
-                "impactAt": 2030,
-                "flightMs": 1380,
+                "impactAt": 2130,
+                "flightMs": 1480,
                 "originX": 376,
                 "originY": 842
               },
@@ -11251,9 +11401,9 @@
                 "stage": 2,
                 "who": "A",
                 "blocked": false,
-                "launchAt": 3900,
-                "impactAt": 5280,
-                "flightMs": 1380,
+                "launchAt": 4000,
+                "impactAt": 4740,
+                "flightMs": 740,
                 "originX": 350,
                 "originY": 842
               }
@@ -11276,8 +11426,8 @@
                 "sourceTargetKind": "escort",
                 "sourceTargetId": "escort:maglio-review-B-0",
                 "type": "heal",
-                "at": 5540,
-                "end": 6190
+                "at": 5000,
+                "end": 5650
               }
             ],
             "reveals": [
@@ -11288,13 +11438,13 @@
               },
               {
                 "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
-                "at": 3250,
-                "end": 3900
+                "at": 3350,
+                "end": 4000
               }
             ],
             "stage": 5,
             "disabled": false,
-            "duration": 6800
+            "duration": 6260
           }
         }
       ],
@@ -11305,70 +11455,78 @@
           "at": 0.65,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 2.03,
+          "at": 1.79,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -11408,70 +11566,78 @@
           "at": 9.05,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
               "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
             }
           ]
         },
         {
           "kind": "binary",
           "phase": "impact",
-          "at": 10.43,
+          "at": 10.31,
           "pan": -0.14,
           "haptic": [
-            24,
-            15,
-            9
+            28,
+            18,
+            14
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
@@ -11511,60 +11677,62 @@
           "at": 14.77,
           "pan": -0.14,
           "haptic": [
-            7,
+            5,
             10,
-            5
+            4
           ],
           "voices": [
             {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
-              "gain": 0.028,
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
-              "duration": 0.5,
-              "gain": 0.023,
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
               "delay": 0
             },
             {
-              "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
-              "delay": 0
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "impact",
-          "at": 16.15,
+          "at": 15.51,
           "pan": -0.14,
           "haptic": [
-            16
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -11572,36 +11740,46 @@
         {
           "kind": "coupler",
           "phase": "charge",
-          "at": 16.28,
+          "at": 15.64,
           "pan": -0.14,
           "haptic": [
-            5,
-            12,
-            8
+            4,
+            15,
+            4,
+            15,
+            7
           ],
           "voices": [
             {
               "wave": "sine",
-              "from": 340,
-              "to": 1200,
-              "duration": 0.5,
-              "gain": 0.032,
+              "from": 290,
+              "to": 1500,
+              "duration": 0.52,
+              "gain": 0.025,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 2600,
+              "to": 700,
+              "duration": 0.36,
+              "gain": 0.012,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 170,
-              "to": 600,
-              "duration": 0.4,
-              "gain": 0.016,
-              "delay": 0
+              "from": 580,
+              "to": 3000,
+              "duration": 0.46,
+              "gain": 0.012,
+              "delay": 0.06
             }
           ]
         },
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 16.41,
+          "at": 15.77,
           "pan": -0.14,
           "haptic": [
             4
@@ -11628,285 +11806,311 @@
         {
           "kind": "binary",
           "phase": "fire",
-          "at": 18.32,
+          "at": 17.68,
           "pan": -0.14,
           "haptic": [
-            10,
-            14,
-            10
+            12,
+            22,
+            12
           ],
           "voices": [
             {
               "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
               "delay": 0
             },
             {
               "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
               "delay": 0
             },
             {
               "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 19.7,
-          "pan": -0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 18.32,
-          "pan": -0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 19.7,
-          "pan": -0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "fire",
-          "at": 18.32,
-          "pan": -0.14,
-          "haptic": [
-            10,
-            14,
-            10
-          ],
-          "voices": [
-            {
-              "wave": "sawtooth",
-              "from": 190,
-              "to": 850,
-              "duration": 0.38,
-              "gain": 0.026,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 285,
-              "to": 1275,
-              "duration": 0.4,
-              "gain": 0.022,
-              "delay": 0
-            },
-            {
-              "wave": "noise",
-              "from": 1400,
-              "to": 4800,
-              "duration": 1.18,
-              "gain": 0.034,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "binary",
-          "phase": "impact",
-          "at": 19.7,
-          "pan": -0.14,
-          "haptic": [
-            24,
-            15,
-            9
-          ],
-          "voices": [
-            {
-              "wave": "noise",
-              "from": 3200,
-              "to": 230,
-              "duration": 0.4,
-              "gain": 0.11,
-              "delay": 0
-            },
-            {
-              "wave": "sine",
-              "from": 135,
-              "to": 35,
-              "duration": 0.42,
-              "gain": 0.075,
-              "delay": 0
-            },
-            {
-              "wave": "triangle",
-              "from": 730,
-              "to": 190,
-              "duration": 0.25,
-              "gain": 0.025,
-              "delay": 0
-            }
-          ]
-        },
-        {
-          "kind": "coupler",
-          "phase": "fire",
-          "at": 21.57,
-          "pan": -0.14,
-          "haptic": [
-            7,
-            10,
-            5
-          ],
-          "voices": [
-            {
-              "wave": "triangle",
-              "from": 940,
-              "to": 2200,
-              "duration": 0.3,
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
               "gain": 0.028,
               "delay": 0
             },
             {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 19.16,
+          "pan": -0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
               "wave": "noise",
-              "from": 4200,
-              "to": 7100,
+              "from": 2800,
+              "to": 170,
               "duration": 0.5,
-              "gain": 0.023,
+              "gain": 0.095,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 920,
-              "to": 1600,
-              "duration": 0.42,
-              "gain": 0.017,
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 17.68,
+          "pan": -0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 19.16,
+          "pan": -0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
+              "delay": 0
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "fire",
+          "at": 17.68,
+          "pan": -0.14,
+          "haptic": [
+            12,
+            22,
+            12
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 95,
+              "to": 260,
+              "duration": 0.7,
+              "gain": 0.029,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 143,
+              "to": 390,
+              "duration": 0.7,
+              "gain": 0.027,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 600,
+              "to": 4200,
+              "duration": 1.05,
+              "gain": 0.028,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 190,
+              "to": 95,
+              "duration": 0.15,
+              "gain": 0.02,
+              "delay": 0.13
+            }
+          ]
+        },
+        {
+          "kind": "binary",
+          "phase": "impact",
+          "at": 19.16,
+          "pan": -0.14,
+          "haptic": [
+            28,
+            18,
+            14
+          ],
+          "voices": [
+            {
+              "wave": "noise",
+              "from": 2800,
+              "to": 170,
+              "duration": 0.5,
+              "gain": 0.095,
+              "delay": 0
+            },
+            {
+              "wave": "sine",
+              "from": 105,
+              "to": 28,
+              "duration": 0.58,
+              "gain": 0.078,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 420,
+              "to": 110,
+              "duration": 0.34,
+              "gain": 0.022,
               "delay": 0
             }
           ]
         },
         {
           "kind": "coupler",
-          "phase": "impact",
-          "at": 22.95,
+          "phase": "fire",
+          "at": 21.03,
           "pan": -0.14,
           "haptic": [
-            16
+            5,
+            10,
+            4
+          ],
+          "voices": [
+            {
+              "wave": "sawtooth",
+              "from": 2400,
+              "to": 820,
+              "duration": 0.11,
+              "gain": 0.021,
+              "delay": 0
+            },
+            {
+              "wave": "noise",
+              "from": 8000,
+              "to": 3400,
+              "duration": 0.15,
+              "gain": 0.03,
+              "delay": 0
+            },
+            {
+              "wave": "triangle",
+              "from": 1200,
+              "to": 2600,
+              "duration": 0.2,
+              "gain": 0.012,
+              "delay": 0.045
+            }
+          ]
+        },
+        {
+          "kind": "coupler",
+          "phase": "impact",
+          "at": 21.77,
+          "pan": -0.14,
+          "haptic": [
+            8,
+            12,
+            4
           ],
           "voices": [
             {
               "wave": "noise",
-              "from": 6100,
-              "to": 2100,
-              "duration": 0.24,
-              "gain": 0.07,
+              "from": 9000,
+              "to": 2400,
+              "duration": 0.095,
+              "gain": 0.045,
               "delay": 0
             },
             {
               "wave": "sine",
-              "from": 340,
-              "to": 110,
-              "duration": 0.22,
-              "gain": 0.036,
+              "from": 2400,
+              "to": 680,
+              "duration": 0.13,
+              "gain": 0.023,
               "delay": 0
             }
           ]
@@ -11914,7 +12118,7 @@
         {
           "kind": "coupler",
           "phase": "heal",
-          "at": 23.21,
+          "at": 22.03,
           "pan": -0.14,
           "haptic": [
             4
@@ -11943,12 +12147,12 @@
   ],
   "video": {
     "file": "sei-armi-studio-effetti-con-audio.mp4",
-    "duration": 65.73333333333335,
+    "duration": 63.73333333333335,
     "width": 720,
     "height": 1280,
     "fps": 30,
     "audioChannels": 2,
-    "audioPeak": 0.28516289591789246,
+    "audioPeak": 0.2713604271411896,
     "actualBattleRecording": false
   }
 }

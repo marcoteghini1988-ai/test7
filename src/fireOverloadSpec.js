@@ -3,6 +3,12 @@ import cards from './fleetNext/fireOverloadCards20261128.json' with {type:'json'
 export const FIRE_OVERLOAD_VARIANTS=Object.freeze(cards.map(Object.freeze));
 export const fireOverloadVariant=id=>FIRE_OVERLOAD_VARIANTS.find(c=>c.id===id)||null;
 export const FIRE_OVERLOAD_TIMING=Object.freeze({revealMs:650,flightMs:1380,impactMs:1000,returnMs:650,betweenActions:220});
+// Presentation only: attack counts, own-turn durations and HP remain event-driven.
+export function fireOverloadFlightMs(kind,tier=3,stage=1){
+ if(kind==='binary')return stage===5?1480:stage===3?1260:1140;
+ if(kind==='coupler')return tier===3?740:910;
+ return [1720,1560,1660][tier-1];
+}
 export function fireOverloadFramePlan(frame,sequence){
  const hits=[],costs=[],returns=[],reveals=[],t=FIRE_OVERLOAD_TIMING;
  let cursor=0;
@@ -16,12 +22,13 @@ export function fireOverloadFramePlan(frame,sequence){
   }
   if(!['weapon-provisional-shot','weapon-designed-shot'].includes(e.kind)||!e.impacts?.length||frame.disabledBefore)continue;
   reveal(c);
-  const group=hits.length,launchAt=cursor,impactAt=launchAt+t.flightMs;
+  const stage=e.stage||frame.stage,flightMs=fireOverloadFlightMs(c.kind,c.tier,stage);
+  const group=hits.length,launchAt=cursor,impactAt=launchAt+flightMs;
   for(const [index,h]of e.impacts.entries()){
    const origin=sequence.who==='A'?[95,262,350]:[355,188,100];
    hits.push({...h,kind:c.kind,rarity:c.rarity,tier:c.tier,cardId:c.id,machineId:e.machineId,machineSlot:e.machineSlot,
-    index:group+index,stage:e.stage||frame.stage,who:sequence.who,blocked:!!h.defenseBlocked,
-    launchAt,impactAt,flightMs:t.flightMs,originX:origin[c.tier-1]+index*13,originY:sequence.who==='A'?842:-42});
+    index:group+index,stage,who:sequence.who,blocked:!!h.defenseBlocked,
+    launchAt,impactAt,flightMs,originX:origin[c.tier-1]+index*13,originY:sequence.who==='A'?842:-42});
   }
   const recharge=related('weapon-enemy-recharge',e),heal=related('weapon-heal',e);
   if(recharge?.actualAbsorbed>0)returns.push({...recharge,type:'charge',at:impactAt+130,end:impactAt+130+t.returnMs});

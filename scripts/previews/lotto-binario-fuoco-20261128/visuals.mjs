@@ -1,12 +1,13 @@
-import {fireOverloadTimeline,fireOverloadHullPose} from '../../../src/fireOverloadSpec.js';
+import {fireOverloadTimeline,fireOverloadHullPose,fireOverloadVariant} from '../../../src/fireOverloadSpec.js';
 import {drawOverloadFlight,drawOverloadContact,drawOverloadTransfer} from '../../../src/fireOverloadRenderer.js';
 import {judgmentGlow as glow} from '../../../src/judgmentTemporalRenderer.js';
 const TAU=Math.PI*2,other=w=>w==='A'?'B':'A';
+export const englishRarity={Rara:'Rare',Epica:'Epic',Leggendaria:'Legendary'};
 const mother=w=>({x:225,y:w==='A'?548:235}),escort=(w,i)=>({x:i?325:125,y:w==='A'?472:315});
 const berth=(w,slot)=>({x:slot?112:50,y:w==='A'?652:157});
 const position=(battle,who,kind,id)=>kind==='escort'?escort(who,battle.sides[who].escorts.findIndex(e=>e.id===id)):mother(who);
 const label=(ctx,text,x,y,size=10,color='#e3f0fc')=>{ctx.font=`600 ${size}px "Eclissi Preview",sans-serif`;ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(text,x,y);};
-export const modeNames={normal:'Risoluzione ordinaria',defense:'Difesa attiva',disabled:'Fuoco disabilitato'};
+export const modeNames={normal:'Normal resolution',defense:'Defense active',disabled:'Firing disabled'};
 export function drawFireOverloadReview(ctx,s,ms,assets,{reducedMotion=false}={}){
  const rows=fireOverloadTimeline(s),row=rows.find(r=>ms<r.end)||rows.at(-1),{frame,plan}=row,age=Math.max(0,ms-row.start),positions={};
  ctx.clearRect(0,0,450,800);ctx.drawImage(assets.arena,0,0,450,800);
@@ -40,7 +41,7 @@ export function drawFireOverloadReview(ctx,s,ms,assets,{reducedMotion=false}={})
  }
  for(const e of plan.costs)for(const loss of e.loss){
   if(!(loss.damage>0))continue;const side=frame.initial.sides[s.who],kind=loss.id===side.ships[0].id?'part':'escort';
-  drawOverloadTransfer(ctx,position(frame.initial,s.who,kind,loss.id),berth(s.who,e.machineSlot),age-e.at,e.end-e.at,{tier:3,reduced:reducedMotion});
+  drawOverloadTransfer(ctx,position(frame.initial,s.who,kind,loss.id),berth(s.who,e.machineSlot),age-e.at,e.end-e.at,{tier:3,kind:'cost',reduced:reducedMotion});
  }
  for(const e of plan.returns){
   const from=position(frame.initial,e.sourceWho,e.sourceTargetKind,e.sourceTargetId),to=e.type==='heal'?mother(s.who):berth(s.who,e.machineSlot);
@@ -48,15 +49,19 @@ export function drawFireOverloadReview(ctx,s,ms,assets,{reducedMotion=false}={})
   if(e.type==='charge'&&age>=e.end&&age<e.end+600)glow(ctx,to,27,'#ffb365',Math.exp(-(age-e.end)/220)*.35);
  }
  ctx.fillStyle='#06101ff5';ctx.fillRect(0,0,450,108);
- label(ctx,({binary:'CANNONE BINARIO',coupler:'ACCOPPIATORE TERMOFAGICO',howitzer:'OBICE A CROGIOLO'}[s.kind]),225,26,15);
- label(ctx,`${s.rarity.toUpperCase()} · TURNO ${frame.stage} · LATO ${s.who} · SLOT ${s.slot+1}`,225,49,9.5,'#bfd9ec');
- const caption=plan.disabled?'Fuoco disabilitato':plan.hits.length?`${plan.hits.length} ${plan.hits.length===1?'colpo reale':'colpi reali'}${s.kind==='coupler'?' · Binario presente':''}`:'Ricarica: nessun proiettile';
+ // A Coupler sequence also contains its companion Binary action. The title
+ // must name the action on screen, rather than mislabel the Binary as Coupler.
+ const activeId=plan.reveals.filter(r=>age>=r.at).at(-1)?.cardId||s.cardId,active=fireOverloadVariant(activeId),activeKind=active?.kind||s.kind;
+ const activeHits=plan.hits.filter(h=>h.cardId===activeId),activeCost=plan.costs.find(e=>e.cardId===activeId),activeStage=activeHits[0]?.stage||activeCost?.stage||frame.stage;
+ label(ctx,({binary:'BINARY OVERLOAD CANNON',coupler:'THERMOPHAGIC COUPLER',howitzer:'CRUCIBLE HOWITZER'}[activeKind]),225,26,15);
+ label(ctx,`${englishRarity[active?.rarity||s.rarity].toUpperCase()} · OWN TURN ${activeStage} · SIDE ${s.who} · SLOT ${(activeHits[0]?.machineSlot??activeCost?.machineSlot??s.slot)+1}`,225,49,9.5,'#bfd9ec');
+ const caption=plan.disabled?'Firing disabled':activeHits.length?`${activeHits.length} ${activeHits.length===1?'resolved contact':'resolved contacts'}${activeId!==s.cardId?' · Companion action':''}`:'Recharge: no projectile';
  label(ctx,caption,225,76,11,'#f2d0a0');
  ctx.fillStyle='#06101ff5';ctx.fillRect(0,708,450,92);
  const reached=plan.hits.filter(h=>age>=h.impactAt),damage=reached.reduce((n,h)=>n+h.actualDamage,0),absorbed=plan.returns.filter(e=>e.type==='charge'&&age>=e.end).reduce((n,e)=>n+e.actualAbsorbed,0),healed=plan.returns.filter(e=>e.type==='heal'&&age>=e.end).reduce((n,e)=>n+e.actualHealing,0),cost=plan.costs.filter(e=>age>=e.at).reduce((n,e)=>n+e.selfDamage,0);
- label(ctx,`${damage} HP INFLITTI · ${absorbed} ASSORBITI · ${healed} CURATI`,225,732,10);
- label(ctx,cost?`${cost} HP propri alimentano il Binario`:s.kind==='howitzer'?'Una capsula in arco · nessun costo Energia':'Flussi presenti soltanto per gli eventi realmente risolti',225,754,9.5,'#c5dbed');
- label(ctx,'Studio su eventi del motore · non è una partita registrata',225,778,8,'#9db6cc');
+ label(ctx,`${damage} TURN HP DEALT · ${absorbed} STORED · ${healed} HEALED`,225,732,10);
+ label(ctx,cost?`${cost} allied HP feed the Binary`:s.kind==='howitzer'?'One arcing capsule · no Energy cost':'Return flows require actual recharge or healing',225,754,9.5,'#c5dbed');
+ label(ctx,'Combat-event study · not a recorded match',225,778,8,'#9db6cc');
  for(const r of plan.reveals){
   if(age<r.at||age>=r.end||!assets.cards[r.cardId])continue;
   const t=(age-r.at)/(r.end-r.at),ease=Math.min(1,t*3),size=60+80*Math.sin(ease*Math.PI/2),p=berth(s.who,s.slot);

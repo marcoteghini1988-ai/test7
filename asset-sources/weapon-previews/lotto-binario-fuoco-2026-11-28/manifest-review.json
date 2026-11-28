@@ -354,5 +354,11 @@
     "effectCases": 25,
     "browserUiVerified": false,
     "htmlPayloadValidated": true
-  }
+  },
+  "presentationRevision": 2,
+  "effectsApproved": false,
+  "effectsStatus": "REVISED_AWAITING_REVIEW",
+  "primaryPreview": "preview-en.png",
+  "effectComparison": "comparison-en.png",
+  "originalEnglishFrontsUnchanged": true
 }

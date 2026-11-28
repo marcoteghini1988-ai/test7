@@ -1,10 +1,11 @@
-import {drawFireOverloadReview as drawBatchReview,modeNames} from './visuals.mjs';
+import {drawFireOverloadReview as drawBatchReview,modeNames,englishRarity} from './visuals.mjs';
 import {fireOverloadDuration as batchDuration} from '../../../src/fireOverloadSpec.js';
 import {fireOverloadAudioCues as batchAudioCues,synthesizeFireOverloadAudio as synthesizeBatchAudio} from '../../../src/fireOverloadAudio.js';
 const data=window.FIRE_OVERLOAD_REVIEW,canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),select=document.querySelector('#case'),seek=document.querySelector('#seek'),mute=document.querySelector('#mute'),volume=document.querySelector('#volume'),haptic=document.querySelector('#haptic'),locale=document.querySelector('#locale');
 const assets={cards:{},hulls:{}};
 await Promise.all(Object.entries(data.assets).map(async([key,url])=>{if(key.startsWith('base:'))return;const image=new Image();image.src=url;await image.decode();if(key.startsWith('card:'))assets.cards[key.slice(5)]=image;else if(key.startsWith('hull:'))assets.hulls[key.slice(5)]=image;else assets[key]=image;}));
-for(const [i,s]of data.cases.entries()){const o=document.createElement('option');o.value=i;o.textContent=`${s.kind} · ${s.rarity} · ${s.who} · ${s.supportCount} supporti · ${modeNames[s.mode]}`;select.append(o);}
+for(const [i,s]of data.cases.entries()){const o=document.createElement('option');o.value=i;o.textContent=`${s.kind} · ${englishRarity[s.rarity]} · ${s.who} · ${s.supportCount} supports · ${modeNames[s.mode]}`;select.append(o);}
+locale.value=data.defaultLocale||'en';
 let current=0,playing=false,request=0,position=0,audio=null,source=null,timers=[];
 function stop(){playing=false;cancelAnimationFrame(request);timers.forEach(clearTimeout);timers=[];try{source?.stop();}catch{}source=null;try{navigator.vibrate?.(0);}catch{}}
 function draw(){ctx.setTransform(2,0,0,2,0,0);drawBatchReview(ctx,data.cases[current],position,assets,{reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});seek.value=position;}

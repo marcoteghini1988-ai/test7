@@ -1,0 +1,57 @@
+{
+  "defaultLocale": "en",
+  "fronts": [
+    {
+      "id": "weapon-designed-plasma-sistema-binario",
+      "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+      "originalEnglishFrontUnchanged": true
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico",
+      "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+      "originalEnglishFrontUnchanged": true
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+      "originalEnglishFrontUnchanged": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo",
+      "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+      "originalEnglishFrontUnchanged": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+      "originalEnglishFrontUnchanged": true
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+      "originalEnglishFrontUnchanged": true
+    }
+  ],
+  "nativeFrontsRegenerated": false,
+  "effectsRevision": 2,
+  "frontsApproved": false,
+  "effectsApproved": false,
+  "inGame": false,
+  "tests": {
+    "passed": 61,
+    "failed": 0
+  },
+  "build": "TypeScript/Vite passed",
+  "video": {
+    "file": "sei-armi-studio-effetti-con-audio.mp4",
+    "duration": 63.73333333333335,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "audioChannels": 2,
+    "audioPeak": 0.2713604271411896,
+    "actualBattleRecording": false,
+    "deliveredFile": "Fire_Weapon_Effects_Revised_EN.mp4"
+  },
+  "activeActionCaptionVerified": true
+}

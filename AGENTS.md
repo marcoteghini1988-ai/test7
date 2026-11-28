@@ -1,5 +1,27 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Correzione della presentazione e degli effetti Fuoco — 28/11/2026
+
+L'autore ha segnalato effetti troppo simili e ha ricordato che le carte
+devono essere in inglese. La regola era già salvata dal 26/11: inglese
+predefinito per TUTTI i testi, traduzioni su livelli separati. L'errore
+era la consegna della tavola italiana. Mostrare `preview-en.png` come
+anteprima principale; non riproporre `preview-it.png` salvo richiesta
+esplicita della traduzione. I sei fronti EN già prodotti sono conservati
+byte per byte: nessuna nuova illustrazione o cornice per cambiare lingua.
+
+La revisione 2 distingue il Binario (doppia massa di plasma e scoppio di
+pressione), l'Accoppiatore (ago termico rapido e ritorni reali) e l'Obice
+(capsula solida in arco, camicia rotante, frammenti). Differiscono anche
+tempi, impatti, suoni e pattern aptici. La didascalia del filmato segue
+l'azione attiva: il Binario compagno non viene etichettato Accoppiatore.
+Confronto in `comparison-en.png`; prove in `verifica-revisione-inglese.json`
+e `verifica-effetti.json` nella cartella del lotto. L'autore non ha ancora
+approvato i sei fronti né questa revisione degli effetti: non promuoverli
+in battaglia automaticamente e non presentare lo studio come partita
+StackBlitz o come prova fisica della vibrazione. Non riproporre il primo
+filmato come risultato aggiornato.
+
 ## Ripresa Carte Arma Fuoco — sei fronti pronti, 28/11/2026
 
 La richiesta «procedi, sistema quello che devi sistemare e crea carte e
