@@ -1,4 +1,207 @@
-# Proposte di rinomina — revisione dello stile del 28 novembre 2026
+# Proposte di rinomina — screening ampliato del 28 novembre 2026
+
+**Versione corrente: sei alternative selezionate dopo i controlli descritti
+qui sotto. Non approvate e non applicate al gioco.** La richiesta dell'autore
+è «controlla più che puoi prima di propormele». Le revisioni precedenti sono
+conservate in fondo come archivio: i loro risultati non si trasferiscono ai
+nomi nuovi. Base del progetto controllata: `5cb10dd9432c9fab09c3d2fa002c08469ad7a189`.
+
+## Alternative rimaste dopo lo screening
+
+| Nome attuale | Alternativa IT | Forma EN controllata | Categoria / ID |
+| --- | --- | --- | --- |
+| Tempesta Ionica | Tempesta Nembofranta | Nembofranta Storm | Terreno; `T03`, `terrain-ionic` |
+| Velo Aurora | Velo Risanestro | Risanestro Veil | Supporto `N00`, compresa l'etichetta derivata della fusione |
+| Marea Primordiale | Marea Talassofluente | Talassofluente Tide | Terreno Acqua equilibrato; `ET-REFRIGERANT-EQ-C/R/E/L` |
+| Rosa di cristallo | Raggiera Trispetalica | Trispetalica Ray Array | Strategia esclusiva `nx-c02-10` |
+| Convergenza astrale | Convergenza Bifondastra | Bifondastra Convergence | Strategia esclusiva `nx-l04-10` |
+| Distesa Gelida | Banchisa Brinavolta | Brinavolta Icefield | Terreno storico `T01` |
+
+Le nuove forme evitano i suoni «qua/que/qui». Sono rinomine delle famiglie
+esistenti: non cambiano funzioni, categorie, ID, rarità, valori, immagini o
+effetti. In particolare Trispetalica richiama i tre colpi della Strategia;
+Bifondastra richiama i due colpi distinti legati alle fusioni. Le due Armi già
+approvate, Cannone Quervaldissio e Turbina Svarquendica, rimangono invariate.
+
+## Esiti e perimetro effettivamente controllato
+
+| Fonte / modalità | Nembofranta | Risanestro | Talassofluente | Trispetalica | Bifondastra | Brinavolta |
+| --- | --- | --- | --- | --- | --- | --- |
+| UIBM, contiene radice e due varianti per nome | Nessun risultato pubblicabile¹ | Idem | Idem | Idem | Idem | Idem |
+| EUIPO eSearch, nome contiene radice e due varianti | 0 | 0 | 0 | 0 | 0 | 0 |
+| USPTO, Combined mark: radici e varianti con `*`, due query OR | 0 | 0 | 0 | 0 | 0 | 0 |
+| IP Australia, Part sulla radice | 0 | 0 | 0 | 0 | 0 | 0 |
+| IP Australia, Fuzzy sul termine coniato | 0 | 0 | 0 | 0 | 0 | 0 |
+| IP Australia, Phonetic sul termine coniato | 0 | 403 | 129 | 58 | 6 | 18 |
+| UKIPO, confronto di testi simili con i prodotti/servizi selezionati | 500 voci lette | 500 | 500 | 500 | 500² | 500 |
+| Web, termine coniato e nomi completi IT/EN | Nessun uso identico individuato | Idem | Idem | Idem | Idem | Idem |
+
+¹ Il messaggio UIBM è «la ricerca impostata non ha prodotto alcun risultato
+o i risultati non sono pubblicabili». Non viene trasformato in una certezza
+di assenza. Ogni invio finale è stato seguito dalla navigazione completata
+e dalla lettura del nuovo esito; i primi passaggi esplorativi non costituiscono
+ulteriori verifiche indipendenti.
+
+² La prima estrazione testuale di Bifondastra comprendeva 48 voci su 50:
+la pagina è stata riletta e le altre due sono `PS050007797` e `PS210001630`,
+entrambe «Gigondas», prive di classi visualizzate. Il totale indicato dal
+servizio è 500; non si tratta necessariamente di 500 marchi distinti.
+
+**Sintesi dello screening:** non sono emerse corrispondenze identiche con i
+termini coniati, né una somiglianza complessiva tale da indurre a ritirare
+queste sei alternative nel confronto preliminare svolto. Questa seconda
+parte è una valutazione prudenziale del nome intero, non un giudizio giuridico
+sulla confondibilità. Parti comuni come «brina», «volta», «tri» o «talasso»
+non sono state considerate da sole un motivo automatico di esclusione.
+
+### Query testuali nei registri
+
+Radici cercate: `nembofrant`, `risanestr`, `talassofluent`, `trispetalic`,
+`bifondastr`, `brinavolt`.
+
+Varianti controllate in UIBM, EUIPO e USPTO:
+
+| Termine | Variante 1 | Variante 2 |
+| --- | --- | --- |
+| Nembofranta | nenbofrant | nempofrant |
+| Risanestro | rizanestr | rissanestr |
+| Talassofluente | talasofluent | thalassofluent |
+| Trispetalica | trispettalic | trispitalic |
+| Bifondastra | bifontastr | byfondastr |
+| Brinavolta | brinawolt | brinavold |
+
+UIBM ed EUIPO: 18 ricerche «contiene» per ufficio, senza filtri volontari di
+classe o stato. USPTO: nessun filtro volontario di classe o stato; Combined
+mark con le due query seguenti, entrambe senza risultati:
+
+```text
+CM:nembofrant* OR CM:risanestr* OR CM:talassofluent* OR CM:trispetalic* OR CM:bifondastr* OR CM:brinavolt*
+
+CM:nenbofrant* OR CM:nempofrant* OR CM:rizanestr* OR CM:rissanestr* OR CM:talasofluent* OR CM:thalassofluent* OR CM:trispettalic* OR CM:trispitalic* OR CM:bifontastr* OR CM:byfondastr* OR CM:brinawolt* OR CM:brinavold*
+```
+
+Queste query cercano le radici e le varianti indicate: non equivalgono a
+una ricerca fonetica completa in ciascun ufficio. Non si è usato l'operatore
+Fuzzy di altri servizi come se fosse supportato da USPTO.
+
+### Confronto britannico e ricerca fonetica australiana
+
+UKIPO: controllo gratuito «Check if you could register your trade mark»,
+con termine coniato e tre descrizioni selezionate: **Video games software**
+(classe 9), **Games** (classe 28), **Providing online video games** (classe 41).
+Sono state lette le dieci pagine mostrate per candidato, fino a 500 voci
+ordinate dal sistema, denominazioni e classi visibili. La fonte lavora sui
+marchi live e usa regole di somiglianza testuale: non è stata presentata come
+ricerca fonetica dedicata né come esame di tutti i marchi britannici di ogni
+classe. Nessuna domanda di registrazione è stata inviata.
+
+IP Australia: Phonetic e Fuzzy sui sei termini coniati, Part sulle sei radici,
+senza filtri volontari di classe, stato o tipo. Un controllo positivo su
+«cocacola» in modalità Phonetic ha restituito 215 risultati, confermando che
+il servizio non stava restituendo indiscriminatamente liste vuote. Gli export
+dei risultati sono stati letti per denominazione e classi; stato e dettagli
+sono stati approfonditi per i riferimenti più vicini. **Non è stato esaminato
+il testo di ogni prodotto/servizio di ciascuna registrazione.**
+
+Tra i risultati letti:
+
+- Risanestro: molte forme con «resin», «resonance» e «resonate»; tra le più
+  vicine RAISINETS (1989812, classe 30), RESINERS (2515847, classe 7),
+  ROSANEX (2540368, classe 5, domanda decaduta). Non sono omonimi; i
+  risultati comprendono anche marchi attivi in classi 9/28/41 e non sono
+  stati esclusi soltanto perché appartengono a una classe ampia diversa.
+- Talassofluente: THALASSOPHILE (2621957, classe 25), TALESUN (1651397,
+  classi 9/19) e THALASSICA (1201250, classe 28, rimossa per mancato rinnovo).
+  La radice marina condivisa è stata valutata insieme al nome completo.
+- Trispetalica: TRUESPACE (1122520, classe 9), TRUSPIN (1667051, tra le
+  classi la 9), TRESPASSERS (2449361, classi 9/41); le 58 denominazioni
+  restituite non comprendono il termine proposto.
+- Bifondastra: BEVANDA, BEPHANDOS, BEVANDE, BEEFANDLAMB.COM.AU,
+  AUSTRALIAN BIOFOUNDRY e Be Found / BeFound.com.au; sei voci, nessun nome
+  uguale. Il confronto britannico comprende numerose forme con ASTRA,
+  ONDAS e FONDA: somiglianze parziali, non assenza di risultati.
+- Brinavolta: BRINAVESS (921089, classe 5), BREWNOVA (2594678, classe 30),
+  BRAINIVERSITY (2349312, classe 9). Non si è assimilato automaticamente
+  ogni risultato che inizia con «bri» o contiene «volta» alla proposta.
+
+Le 614 voci fonetiche australiane e le 3.000 voci mostrate dal confronto
+britannico sono risultati di liste, con ripetizioni possibili: non indicano
+3.614 marchi unici né 3.614 esami legali individuali. Non si deduce la libertà
+d'uso dal solo stato decaduto di una voce o dalla sola diversità di classe.
+
+### Usi pubblici e catalogo del progetto
+
+Ricerche web su termini coniati, radici, varianti e nomi completi IT/EN.
+Nessun uso identico dei sei termini selezionati è stato individuato. Alcune
+query approssimate hanno restituito pagine non pertinenti, per esempio
+terminologia medica: non sono state contate come omonimie né come prove
+di disponibilità. Query mirate alle pagine indicizzate di Steam, itch.io,
+Google Play e App Store senza corrispondenze identiche individuate: non
+si tratta di accesso o censimento completo dei quattro cataloghi interni.
+
+Il registro corrente del progetto, con 437 denominazioni, non contiene
+nessuna delle sei nuove radici; nessuna collisione testuale interna rilevata.
+Sono state preservate le categorie corrette, comprese le due Strategie.
+
+## Bozze ritirate durante l'ampliamento
+
+Le sei bozze della revisione intermedia sono tutte superate. Ritiro
+prudenziale non significa affermare che il loro uso sia stato dichiarato
+illecito da un ufficio o che un nome breve sia «protetto da copyright».
+
+- **Nemboradica**: il confronto ha fatto emergere RADICA GAMES; letta la
+  scheda britannica **UK00904422713**, registrata, con rinnovo indicato al
+  4 maggio 2035 e prodotti di gioco nella classe 28. Il richiamo a «Radica»
+  è stato evitato per il criterio particolarmente prudente dell'autore.
+- **Trifiorente**: nella ricerca fonetica australiana sono emerse
+  registrazioni TRIFORCE, tra cui **1953394**, classi 9/41, e **2536385**,
+  classe 28. Ritiro per prudenza rispetto al nome di gioco riconoscibile;
+  non è una conclusione di violazione fondata sulla sola classe.
+- **Bistellante**: risultato britannico SISTEPLANT, tra le voci
+  **UK00917509291**, classe 9; preferita una forma più distante.
+- **Brinargentea**: il controllo web ha restituito la forma Brinargento in
+  nomi di personaggi di un altro gioco; preferita una diversa terminazione.
+- **Rilavennio**: ritirato per precauzione dopo un richiamo a nomi di
+  personaggi in risultati di ricerca; l'OCR di un PDF non è stato usato
+  per dichiarare un conflitto accertato.
+- **Ondalvessa**: il confronto britannico comprendeva ONDAL, ONDA, VESS e
+  LILIANA VESS. Scelta una forma più distante; non si afferma che ogni
+  parola che contenga «onda» o «vess» sia vietata.
+
+Altre forme esplorative mai sottoposte all'approvazione, fra cui
+Petalastrica, non fanno parte del lotto corrente.
+
+## Fonti, esclusioni e stato
+
+- [UIBM, ricerca marchi](https://www.uibm.gov.it/bancadati/Advanced_search/type_url?type=tm).
+- [EUIPO eSearch, ricerca avanzata](https://euipo.europa.eu/eSearch/#advanced/trademarks).
+- [USPTO, ricerca marchi](https://tmsearch.uspto.gov/search/search-results).
+- [UKIPO, metodo del confronto di disponibilità](https://www.gov.uk/algorithmic-transparency-records/ipo-check-if-you-could-register-your-trade-mark-tool).
+- [Scheda RADICA GAMES verificata](https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00904422713).
+- [IP Australia, ricerca marchi](https://search.ipaustralia.gov.au/trademarks/search/quick).
+
+Madrid Monitor non ha un esito per questi sei nomi: il precedente blocco 403
+non è stato aggirato o trasformato in una ricerca negativa. TMview non ha
+fornito una ricerca utilizzabile per un errore di rete, persistente dopo
+un solo ricaricamento. Nessuna nuova interrogazione della WIPO Global Brand
+Database è inclusa: i termini consultati non consentono interrogazioni
+automatiche; i risultati di vecchie proposte archiviati sotto non coprono
+quelle correnti. La ricerca australiana non viene presentata come sostituto
+equivalente di una banca dati mondiale.
+
+**Esito: screening preliminare favorevole nelle fonti e nelle query
+indicate.** Non è una certificazione di esclusività, disponibilità mondiale
+o assenza di diritti anteriori, usi non registrati e domande non pubblicate.
+Non è una revisione legale di ogni territorio o delle somiglianze visive
+delle carte. Attendere la scelta dell'autore prima di rinominare cataloghi,
+traduzioni e testi delle carte. Nessun file del gioco è stato modificato
+per applicare queste sei proposte.
+
+---
+
+## Archivio — revisione intermedia ritirata
+
+**Le bozze e i controlli di questa sezione sono storici, non il lotto corrente.**
 
 L'autore ha chiesto di evitare la ricorrenza dei suoni **qua, que, qui** e di
 preferire nomi più naturali da pronunciare. Le sei proposte linguistiche

@@ -9,10 +9,24 @@ successivo alle due Armi non sono approvate: sono da rivedere secondo questa
 preferenza. Le due rinomine Arma già approvate sotto restano valide, senza
 modifiche automatiche. La revisione linguistica e i controlli effettivamente
 riusciti sono in `docs/PROPOSTE_SEI_NOMI_CARTE_2026-11-28.md`.
-La ricerca fonetica della nuova revisione è incompleta per un errore 403 di
-Madrid Monitor: non presentare i nuovi candidati come già verificati integralmente
-o già inseriti nel gioco. Nessuna rinomina delle sei famiglie prima della scelta
-dell'autore.
+L'autore ha poi chiesto «controlla più che puoi prima di propormele».
+La selezione successiva, dopo screening più ampio, comprende **Tempesta
+Nembofranta, Velo Risanestro, Marea Talassofluente, Raggiera Trispetalica,
+Convergenza Bifondastra, Banchisa Brinavolta**. Sono proposte, non approvate
+e non applicate. Nemboradica, Rilavennio, Ondalvessa, Trifiorente,
+Bistellante e Brinargentea sono bozze ritirate: non ripristinarle.
+Il documento registra query e limiti: web IT/EN, UIBM/EUIPO/USPTO con sei
+radici e dodici varianti; confronto UKIPO su giochi/software/servizi di
+gioco nelle classi 9/28/41; IP Australia con radici, Fuzzy e Phonetic.
+La ricerca fonetica australiana ha restituito 614 voci complessive per i
+sei candidati, lette per denominazione e classi: non dire «tutto a zero».
+Non sono stati controllati tutti i prodotti/servizi di tutte le voci.
+Madrid Monitor resta escluso per il precedente 403; TMview non ha fornito
+una ricerca utilizzabile; la Global Brand Database non è stata interrogata
+per questi sei nomi. Non trasferire gli esiti WIPO di vecchi candidati.
+Esito preliminare favorevole nelle query eseguite, senza certificazione
+di disponibilità o esclusività. Nessuna rinomina delle sei famiglie prima
+della scelta dell'autore.
 
 ## Due nomi Arma approvati — 28/11/2026
 
