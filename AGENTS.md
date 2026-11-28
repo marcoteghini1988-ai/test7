@@ -53,10 +53,25 @@ L'autore ha autorizzato l'applicazione dei nomi proposti dopo lo screening.
 La mappatura degli ID, delle due coppie di Terreni con funzioni distinte,
 della passiva R04 e dello stato delle ricerche è in
 `docs/RINOMINE_16_NOMI_NON_PERSONAGGI_2026-11-28.md`. La modifica preserva
-ID, effetti, rarità, valori e grafica. Le sedici forme nuove hanno ricerche
-web IT/EN e sulle parti coniate senza omonimie identiche evidenti, ma non
-una verifica nominativa completa nei registri ufficiali; non presentarle
-come marchi certificati liberi. Le sei proposte intermedie ritirate non
+ID, effetti, rarità, valori e grafica. Dopo lo screening web iniziale sono
+state eseguite query nominative UIBM, EUIPO eSearch, USPTO e IP Australia,
+con radici, frasi e confronti Fuzzy/Phonetic australiani. Quindici nomi
+conservano esito preliminare favorevole nelle ricerche riuscite.
+**Scaricatore Bifolgore (W11) è da rivedere:** Fuzzy Australia restituisce
+due FOLGORE protetti; AU2107535 / IR1542597 comprende carte da gioco e giochi
+in classe 28. Non è un accertamento di violazione. Bifolgore resta applicato
+finché non si sceglie la sostituzione. Candidato di ricerca:
+**Scaricatore Incrociavolta / Incrociavolta Discharger**, NON approvato o
+applicato. Web/UIBM/USPTO e Part/Fuzzy AU non hanno dato identità osservate;
+Phonetic AU restituisce due IN2CRICKET, confronto UK 9/28/41 mostra 500 righe
+con somiglianze parziali, lette. Due INCRO approfonditi: dispositivi classe 9.
+**EUIPO per questo candidato resta da fare**, servizio in manutenzione:
+non consigliarlo come scelta finale già verificata. Restano non verificate
+anche le due varianti britanniche Artefacts della frase composta in EUIPO.
+Per i sedici: 572 righe fonetiche AU e due Fuzzy lette per nome/classi,
+non tutti i prodotti di tutte le registrazioni. Non dire «tutto a zero»,
+non trasferire gli esiti ad altri nomi o attestare l'intero audit concluso.
+Copertura e riferimenti nel documento. Le sei proposte intermedie ritirate non
 devono sostituire i sei nomi scelti nel blocco seguente. Il titolo
 commerciale resta da decidere alla fine del progetto.
 

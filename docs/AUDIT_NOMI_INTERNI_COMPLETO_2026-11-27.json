@@ -129,6 +129,31 @@
       "source": "https://www.pokemon.com/it/approfondimenti/tre-mazzi-dell-espansione-spada-e-scudo-tempesta-argentata-con-protagonisti-ho-oh-v-chesnaught-v-e-wailord"
     }
   ],
+  "officialRegistryScreening16": {
+    "asOf": "2026-11-28",
+    "source": "docs/RINOMINE_16_NOMI_NON_PERSONAGGI_2026-11-28.md",
+    "status": "preliminary-scoped-screening-not-commercial-clearance",
+    "batchSize": 16,
+    "preliminaryFavorable": 15,
+    "needsReview": [
+      {
+        "id": "W11",
+        "currentName": "Scaricatore Bifolgore",
+        "reason": "Fuzzy IP Australia: due FOLGORE protetti; AU2107535 / IR1542597 include giochi e carte da gioco in classe 28. Revisione prudenziale, non accertamento di violazione.",
+        "candidateIT": "Scaricatore Incrociavolta",
+        "candidateEN": "Incrociavolta Discharger",
+        "candidateStatus": "research-candidate-not-approved-not-applied",
+        "candidateOutstanding": "EUIPO non interrogato per manutenzione; non presentare il candidato come scelta finale verificata.",
+        "candidateSuccessfulScope": "Web IT/EN, quattro radici UIBM/USPTO, AU Part/Fuzzy/Phonetic, confronto testuale UK classi 9/28/41 limitato a 500 righe mostrate. Phonetic AU: due IN2CRICKET; UK: somiglianze parziali, nessuna identità osservata."
+      }
+    ],
+    "batchSuccessfulScope": "15 radici UIBM/EUIPO/USPTO/AU; AU Fuzzy e Phonetic su 15 parti coniate. Frase composta IT e quattro varianti EN in UIBM/USPTO/AU; in EUIPO solo IT e due varianti Artifacts prima della manutenzione.",
+    "auPhoneticListRows": 572,
+    "auFuzzyListRows": 2,
+    "listReviewLimit": "Righe lette per denominazione e classi; approfondimento di stati e prodotti sui casi selezionati, non ogni prodotto di ogni registrazione.",
+    "excluded": "Confronto UK non svolto per i sedici. Nessuna query utilizzabile GBD/Madrid Monitor/TMview per questo lotto. Query UIBM contiene su Rinascita dei Manufatti troppo ampia, esclusa come evidenza negativa.",
+    "inventoryLimit": "I 440 record non censiscono tutti i Terreni o gli ambienti secondari; la mappatura dei sedici contesti è nel documento. T03 non è più alias di terrain-ionic."
+  },
   "secondPassNameReview": [
     {
       "id": "energy-plasma",
@@ -182,10 +207,8 @@
     {
       "group": "terreni_ambientali_rinominati",
       "id": "T03",
-      "aliases": ["terrain-ionic"],
       "name": "Tempesta Nembofranta",
       "source": "src/fleetNext/terrains.js",
-      "alsoDefinedIn": "src/pvpTerrainCards.js",
       "kind": "current"
     },
     {

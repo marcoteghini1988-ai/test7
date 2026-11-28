@@ -27,7 +27,7 @@ erano state ritirate e non sono state ripristinate.
 | `supreme_eclipse` | Eclissi Suprema | Rinascita dei Manufatti | Nome del mazzo speciale, della relativa capsula e dell'alias di modulo; non è il titolo commerciale. |
 | `FLEET_SHIP_PASSIVES.R04` | Morso del Vuoto | Salva Abissomirata | Passiva della nave: potenziamento periodico; la carta esclusiva `nx-r04-02` mantiene Morso del Vuoto. |
 
-## Screening svolto e limiti
+## Screening iniziale precedente all'applicazione
 
 - Prima dell'applicazione sono stati cercati i nomi completi italiani, le
   parti inventate e le rese inglesi sul web. Non è emersa un'omonimia
@@ -36,8 +36,9 @@ erano state ritirate e non sono state ripristinate.
 - Le sei alternative già scelte avevano ricerche testuali più ampie nei
   registri: dettagli, varianti e limitazioni in
   `docs/PROPOSTE_SEI_NOMI_CARTE_2026-11-28.md`. **Quei risultati non sono
-  trasferibili alle sedici proposte di questa modifica.** Per queste sedici
-  non è stata completata una ricerca nominativa nei registri ufficiali.
+  trasferibili alle sedici proposte di questa modifica.** Al momento
+  dell'applicazione queste sedici avevano soltanto lo screening web.
+  Il successivo approfondimento nominativo è registrato sotto.
 - Coincidenze motivate fra i vecchi nomi: la carta Magic *Colpo Perforante*
   (galleria Wizards), il veicolo creato per BeamNG *Corvo Esploratore*,
   l'oggetto di Call of Antia *Reliquia del Vuoto* e la serie di carte Gormiti
@@ -70,3 +71,151 @@ Fonti esterne consultate:
 [Call of Antia](https://callofantia.com/it/news/v1-0-0-nuova-versione-nuovo-viaggio/),
 [collezione Gormiti](https://gormiti.giochiinsoffitta.it/eclissi-suprema/index.html),
 [EUIPO sui limiti della ricerca](https://www.euipo.europa.eu/help-centre/tm/faq-search-availability).
+
+## Approfondimento nei registri ufficiali — 28 novembre 2026
+
+**Esito operativo: quindici nomi conservano un esito preliminare favorevole
+nelle ricerche riuscite; Scaricatore Bifolgore richiede revisione.** La
+denominazione Bifolgore è tuttora nel codice: nessuna nuova sostituzione è
+stata applicata durante questo approfondimento. Il risultato non conclude
+l'audit di tutti i nomi del progetto e non certifica disponibilità commerciale.
+
+Sono state interrogate le parti coniate, così da coprire anche le rese EN
+che le conservano. Radici testuali: `ionoscaric`, `scudofus`, `scudescor`,
+`cartasond`, `spezzaterren`, `deviaond`, `varcovuot`, `tagliascort`,
+`bifolgor`, `elioradent`, `ombriscart`, `marteross`, `nullospir`,
+`stellofond`, `abissomirat`. Nessun filtro di classe o stato per queste
+ricerche UIBM, EUIPO, USPTO e australiane.
+
+| Registro e modalità | Ricerche riuscite ed esito osservato |
+| --- | --- |
+| UIBM, denominazione «contiene» | 15 radici: messaggio di assenza di risultati o di risultati pubblicabili. La formulazione non esclude domande non pubblicabili. |
+| EUIPO eSearch, nome «contains» | 15 radici: zero risultati nelle query eseguite prima del successivo disservizio. |
+| USPTO, Combined mark `CM:radice*` | Una query OR sulle 15 radici: nessun risultato. |
+| IP Australia, Word Part | 15 radici: zero risultati. |
+| IP Australia, Word Fuzzy | 15 parti coniate complete: zero risultati, salvo Bifolgore con due risultati FOLGORE. |
+| IP Australia, Word Phonetic | 15 parti coniate complete: 572 righe complessive restituite; conteggi e confronti sotto. |
+
+La frase composta è stata cercata separatamente, senza presentarla come
+parola coniata esclusiva:
+
+- UIBM «frase esatta»: `Rinascita dei Manufatti`, `Renewal of the Artifacts`,
+  `Renewal of Artifacts`, `Renewal of the Artefacts`, `Renewal of Artefacts`:
+  nessun risultato o risultato pubblicabile. Una precedente query
+  «contiene» con la frase italiana aveva restituito 43.533 risultati:
+  **esclusa come evidenza negativa**, non è stata esaminata integralmente.
+- EUIPO nome «is»: frase italiana e due varianti con `Artifacts`, zero
+  risultati. La successiva query `Renewal of the Artefacts` ha dato errore;
+  dopo un solo reload è comparsa manutenzione per aggiornamenti di sicurezza.
+  Questa query e l'altra variante `Artefacts` **non sono verificate in EUIPO**.
+- USPTO Combined mark: due query OR sulle cinque frasi, nessun risultato.
+- IP Australia Word Phrase: cinque query, zero risultati. Tre ulteriori
+  ricerche Word Part AND (`rinascit` + `manufatt`, `renew` + `artifact`,
+  `renew` + `artefact`), zero risultati.
+
+Il totale delle ricerche australiane per questo lotto è 53: 15 Part, 15
+Fuzzy, 15 Phonetic, cinque frasi e tre AND. Le 574 righe di liste positive
+(572 fonetiche e due Fuzzy) sono state lette per denominazione e classi;
+stati e prodotti/servizi sono stati approfonditi sui casi selezionati,
+**non su ogni prodotto di ogni registrazione**. I numeri non rappresentano
+574 marchi unici né 574 conflitti.
+
+| Parte coniata | Fuzzy | Phonetic | Confronti e valutazione preliminare |
+| --- | ---: | ---: | --- |
+| Ionoscarico | 0 | 0 | Nessun risultato nelle modalità australiane eseguite. |
+| Scudofusa | 0 | 1 | SCEDev, AU1201034 / IR934644, protetto nelle classi 9/38/41/42: i prodotti includono anche programmi e servizi di gioco. Somiglianza algoritmica parziale, denominazione complessiva differente; non dire «tutti i risultati a zero». |
+| Scudescorie | 0 | 2 | SKIDISK AU186774, classe 28, stato non disponibile; Skidizens AU2021989, classe 41, registrato. Nessuna identità della parte coniata. |
+| Cartasonda | 0 | 126 | Fra i confronti più vicini CARTOSOUND AU1172961, classe 9, registrato: la scheda specifica un modulo software di mappatura diagnostica medica. CARTASOL classe 2, CARTOSYNC rimosso e CARTESIA sono altri risultati parziali. Nessuna identità di Corvo Cartasonda. |
+| Spezzaterreni | 0 | 8 | Sette SPEZITEX decaduti e SPESITY AU1734219 cessato. |
+| Deviaonda | 0 | 313 | Numerosi DEFENDER/DEFENDERS anche per giochi, DEVONDALE e altre somiglianze parziali. Esaminate le denominazioni; nessuna identità di Esca Deviaonda. Non equivale all'esclusione professionale di ogni somiglianza. |
+| Varcovuoto | 0 | 3 | VIRCOVIRIS rimosso, Verchovyna decaduto e VIOARCHIVE cessato. |
+| Tagliascorta | 0 | 1 | GH THEGLASSHOUSE AU913536, rimosso per mancato rinnovo, classe 35, pubblicità e attività commerciali. |
+| **Bifolgore** | **2** | **0** | **FOLGORE AU2107535 / IR1542597 e AU2297574 / IR1578279, entrambi protetti. Primo anche in classe 28, con carte da gioco e giochi. Da rivedere.** |
+| Elioradente | 0 | 2 | ELIRIDUC registrato ed ELARIANT cancellato, classe 5. |
+| Ombriscarto | 0 | 1 | +OMBRESOCIETY+ AU1458123, domanda decaduta non accettata, classe 25, abbigliamento. |
+| Marterossa | 0 | 95 | Prevalentemente MORTAR e nomi parziali come MARTOR, MORTARA, MARTORELL e Mortarsaw. Nessuna identità di Fucina Marterossa nelle liste lette. |
+| Nullospira | 0 | 0 | Nessun risultato nelle modalità australiane eseguite. |
+| Stellofondo | 0 | 13 | STEELIFE, STALEFISH, STALEVO e varianti, STELLAFOREST e STALIF; nessuna identità di Cosmo Stellofondo. Alcuni risultati sono tuttora protetti. |
+| Abissomirata | 0 | 7 | AUBUSSON, ABESSONANZIBESSON, AUBAZINE e risultati fonetici più distanti; nessuna identità di Salva Abissomirata. |
+
+### Perché rivedere Bifolgore
+
+La scheda primaria australiana **AU2107535**, marchio figurativo FOLGORE,
+indica protezione attiva, IR1542597, classi 12 e 28, priorità italiana
+302019000090753 del 3 dicembre 2019. Nell'elenco della classe 28 sono
+presenti carte da gioco, giochi da tavolo, apparecchi per videogiochi e
+altri articoli ludici. AU2297574 / IR1578279 è un secondo risultato
+FOLGORE protetto, classe 12, letto nell'export della lista.
+
+Bifolgore non è identico a Folgore. La decisione editoriale di rivederlo
+deriva dal criterio molto prudente richiesto dall'autore e dalla presenza
+di un risultato vicino anche per prodotti di gioco; **non è un accertamento
+di violazione o un divieto legale di usare il nome**.
+
+### Alternativa preparata, ancora da completare e scegliere
+
+**Scaricatore Incrociavolta / Incrociavolta Discharger** conserva l'idea
+dei due archi incrociati dell'Arma W11, senza «qua/que/qui». È un candidato
+di ricerca e non un nome già approvato o applicato.
+
+- Web: nome completo IT/EN, `Incrociavolta`, `Incrociavolto`,
+  `incrociavolt`, `incrociavolda`, `incrosiavolta` e ricerche indicizzate
+  su Steam, itch.io, Google Play e App Store: nessuna corrispondenza
+  identica osservata. Non equivale alla consultazione interna integrale
+  di ogni negozio.
+- UIBM contiene: `incrociavolt`, `incrociavold`, `incrosiavolt`,
+  `incrociovolt`, nessun risultato o risultato pubblicabile.
+- USPTO `CM:radice*`, OR sulle stesse quattro radici: nessun risultato.
+- IP Australia Part `incrociavolt`: zero; Fuzzy `Incrociavolta`: zero;
+  Phonetic: due risultati in2CRICKET / IN2CRICKET, AU1239497 ritirato e
+  AU1249150 registrato. Nomi differenti, somiglianza algoritmica parziale;
+  il secondo include classi 9/28/41 fra altre, perciò non si descrive la
+  ricerca fonetica come priva di risultati.
+- UK IPO, confronto testuale con software di videogiochi, giochi e
+  videogiochi online nelle classi 9/28/41: lette tutte le 500 righe mostrate
+  dal servizio, in dieci pagine. Nessun Incrociavolta nelle liste lette.
+  Il limite di 500 non permette di dire «tutti i marchi UK». Risultati
+  iniziali INCRO, AVOLTA e VOLTA, seguiti da forme brevi come VOLT/CROC e
+  da titoli composti più distanti. Le due schede INCRO UK00918051673 e
+  UK00003391630 sono registrate in classe 9; i rispettivi elenchi letti
+  riguardano memorie, altoparlanti, cavi, cuffie, telefoni e simili
+  dispositivi. Nessuna identità con il nome completo candidato; nessuna
+  conclusione professionale su tutte le somiglianze.
+- **EUIPO non interrogato per Incrociavolta**, perché il servizio era già
+  in manutenzione. Non trasferire al candidato gli esiti dei sedici nomi
+  precedenti. Il controllo UE deve essere completato prima di presentarlo
+  come scelta finale.
+
+### Copertura e ripresa
+
+Il confronto UK sopra riguarda soltanto Incrociavolta: non è stato
+eseguito per tutti i sedici nomi. Global Brand Database, Madrid Monitor e
+TMview non hanno fornito ricerche utilizzabili per questo lotto; nessun
+esito di vecchi candidati è trasferito. Restano fuori gli usi non
+indicizzati, i segni figurativi, domande non pubblicate e una valutazione
+professionale di confondibilità per tutti i mercati.
+
+«Rinascita dei Manufatti» contiene parole comuni: la ricerca web ha trovato
+anche uso descrittivo della frase in un contesto di restauro. Non è stata
+identificata come omonimia commerciale di un gioco, ma **non va definita
+una frase che nessun altro usa**.
+
+I 440 record del registro generale non sono tutti i nomi del gioco:
+comprendono anche proposte non giocabili e non censiscono tutte le famiglie
+Terreno o gli ambienti secondari. In particolare T03 e `terrain-ionic`
+sono ora denominazioni distinte: rimosso il vecchio alias di equivalenza
+dal registro, senza alterarne il conteggio. La tabella iniziale conserva
+la mappatura dei sedici contesti effettivamente esaminati.
+
+Fonti primarie dei confronti approfonditi, consultate nella sessione:
+
+- [IP Australia, ricerca ufficiale](https://search.ipaustralia.gov.au/trademarks/search):
+  cercare i numeri AU2107535, AU2297574, AU1172961, AU1201034 e AU1249150.
+- [UK IPO, INCRO UK00918051673](https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00918051673#)
+  e [INCRO UK00003391630](https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00003391630#).
+- [UK IPO, confronto preliminare](https://trademarks.ipo.gov.uk/ipo-improve):
+  risultati dipendenti dai dati inseriti, senza domanda di registrazione.
+- [UIBM](https://www.uibm.gov.it/bancadati/Advanced_search/type_url?type=tm),
+  [USPTO](https://tmsearch.uspto.gov/search/search-results),
+  [EUIPO](https://euipo.europa.eu/eSearch/): ricerche e limiti descritti sopra.
+- [Uso descrittivo nel restauro](https://www.mastrosanti.com/mestieri/restauro.asp).
