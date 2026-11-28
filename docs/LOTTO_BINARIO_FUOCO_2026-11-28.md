@@ -1,6 +1,10 @@
-# Sei fronti Fuoco e studio degli effetti — 28 novembre 2026
+# Sei carte Fuoco approvate e integrate — 28 novembre 2026
 
-## Revisione corrente: inglese e tre firme visive distinte
+## Approvazione e integrazione
+
+Il successivo «ok» dell'autore approva i sei fronti EN e gli effetti della revisione 2. Sono stati promossi i sei fronti e le sei basi neutre native, senza ricodifica, e i livelli testuali EN/IT. Il registro conta 64 varianti, di cui 11 Fuoco. I renderer, i suoni, i ritorni HP e i tempi condivisi sono collegati a `OfficialFleetBattle3D`; lo scenario `.maglio-review.html` usa questo componente e il risolutore effettivo. Il collaudo StackBlitz è in corso. Le registrazioni e le sezioni di preparazione qui sotto restano documentazione storica.
+
+## Revisione approvata: inglese e tre firme visive distinte
 
 L'autore ha segnalato la somiglianza degli effetti e la consegna in italiano.
 La prima realizzazione e il suo filmato sono superati dalla revisione 2.
@@ -28,7 +32,7 @@ le sei varianti, lato B e Difesa; l'HTML conserva 25 casi del motore.
 `comparison-en.png` mostra dettagli ingranditi di volo e contatto.
 Prove e hash degli originali EN in `verifica-revisione-inglese.json`.
 
-Restano da approvare fronti ed effetti revisionati. Non è una registrazione
+Lo studio consegnato prima dell’approvazione non è una registrazione
 di partita StackBlitz; la vibrazione fisica non è stata collaudata.
 
 ## Preparazione iniziale e meccaniche conservate

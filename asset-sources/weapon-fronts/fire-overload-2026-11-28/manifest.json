@@ -1,0 +1,559 @@
+{
+  "approved": true,
+  "approvalQuote": "ok",
+  "approvalDate": "2026-11-28",
+  "defaultLocale": "en",
+  "fronts": 6,
+  "artworkRegenerated": false,
+  "sourceCommit": "74baf536d8935fd0f88307a7daf755c1f1046f30",
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-sistema-binario",
+      "cardId": "weapon-designed-plasma-sistema-binario",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-sistema-binario.png",
+      "bytes": 14963720,
+      "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/4a0bae69b74b9c96e576f2d129dace6122503817f7e82136e3dddc1fb7d43b1d.part",
+          "bytes": 2097152,
+          "sha256": "4a0bae69b74b9c96e576f2d129dace6122503817f7e82136e3dddc1fb7d43b1d"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/c345d1a7e8d81d0a57dabc1059a295dd69b47a6da8e12f37dc753d0581317fda.part",
+          "bytes": 2097152,
+          "sha256": "c345d1a7e8d81d0a57dabc1059a295dd69b47a6da8e12f37dc753d0581317fda"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/6d7de983ad7e0b507f18ac13adb0a89a4f0772cb1d3cf49c6859c79b7fa5db23.part",
+          "bytes": 2097152,
+          "sha256": "6d7de983ad7e0b507f18ac13adb0a89a4f0772cb1d3cf49c6859c79b7fa5db23"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/cd02a57b70e5bbd727612073c5b6c0473038e482eba7294d791afcbecb6812f3.part",
+          "bytes": 2097152,
+          "sha256": "cd02a57b70e5bbd727612073c5b6c0473038e482eba7294d791afcbecb6812f3"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/4bd76884e829ae5b30665bb1524e2da11a3082f5fb457853f1d647611d8bfd70.part",
+          "bytes": 2097152,
+          "sha256": "4bd76884e829ae5b30665bb1524e2da11a3082f5fb457853f1d647611d8bfd70"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/22f96b666e93c158962a19017c9b5b9957bb0c1f549920c43b937a0b4af69ffd.part",
+          "bytes": 2097152,
+          "sha256": "22f96b666e93c158962a19017c9b5b9957bb0c1f549920c43b937a0b4af69ffd"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f1e35da699880b007d37ce2ed8e1183013b85e46463fe80cab4c70d20fac9675.part",
+          "bytes": 2097152,
+          "sha256": "f1e35da699880b007d37ce2ed8e1183013b85e46463fe80cab4c70d20fac9675"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/8db5983ab571bf453b952185fc8412176052111ff4eda5f4a96ca928ac62d44a.part",
+          "bytes": 283656,
+          "sha256": "8db5983ab571bf453b952185fc8412176052111ff4eda5f4a96ca928ac62d44a"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-sistema-binario-text-base",
+      "cardId": "weapon-designed-plasma-sistema-binario",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-sistema-binario-text-base.png",
+      "bytes": 14667049,
+      "sha256": "93f7ffaef700606a2903c820d9930742ed196302b6f3151b8831d80d626d5023",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/1e804e71f0cfe377ebfb58176db15423d10e73d55cbda2d36900718416b76453.part",
+          "bytes": 2097152,
+          "sha256": "1e804e71f0cfe377ebfb58176db15423d10e73d55cbda2d36900718416b76453"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/1720ecc537db67dd192bc266b467fd56d9449da8f0ff085c1c22ebea22d52e32.part",
+          "bytes": 2097152,
+          "sha256": "1720ecc537db67dd192bc266b467fd56d9449da8f0ff085c1c22ebea22d52e32"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/d7cef1f0fd4dd8008e3700671c302a5a6dcf8a5bbb4ca468290564e8734843a8.part",
+          "bytes": 2097152,
+          "sha256": "d7cef1f0fd4dd8008e3700671c302a5a6dcf8a5bbb4ca468290564e8734843a8"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e6a5a662e3593489833abf7abcbb9f127c2fcc4ccd19d61547da494552f16d15.part",
+          "bytes": 2097152,
+          "sha256": "e6a5a662e3593489833abf7abcbb9f127c2fcc4ccd19d61547da494552f16d15"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/6cb39b0c7c8cf68c5c64a9876a460950f0bb2378964cc38e35d6f458afa7da0d.part",
+          "bytes": 2097152,
+          "sha256": "6cb39b0c7c8cf68c5c64a9876a460950f0bb2378964cc38e35d6f458afa7da0d"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2250217a6c531325ad332711b9ae3a3819c2d362d5024f17e0c6379117b5a52f.part",
+          "bytes": 2084137,
+          "sha256": "2250217a6c531325ad332711b9ae3a3819c2d362d5024f17e0c6379117b5a52f"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico",
+      "cardId": "weapon-designed-plasma-accoppiatore-termofagico",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico.png",
+      "bytes": 13968754,
+      "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/8f1217705e56bff0cae1f9e3e99324ca88b965db6452d9f02891a82558ff78d6.part",
+          "bytes": 2097152,
+          "sha256": "8f1217705e56bff0cae1f9e3e99324ca88b965db6452d9f02891a82558ff78d6"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/1bb7475046b4a23aa3e369f07860736e381433355a55fb318991277342110878.part",
+          "bytes": 2097152,
+          "sha256": "1bb7475046b4a23aa3e369f07860736e381433355a55fb318991277342110878"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/c11bb7cd0cf0d79ebf039b7751044963b91f64545756aad5ef6d01b979f9c30c.part",
+          "bytes": 2097152,
+          "sha256": "c11bb7cd0cf0d79ebf039b7751044963b91f64545756aad5ef6d01b979f9c30c"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/da2d78721cba30a9df7aa2cca56f10b6400bfb0460dbcc022d545b140cb893db.part",
+          "bytes": 2097152,
+          "sha256": "da2d78721cba30a9df7aa2cca56f10b6400bfb0460dbcc022d545b140cb893db"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/c7e1a8abaad81a4d06f85bde9fafb27859a47d8e51f22012808d2bcb05ce02d7.part",
+          "bytes": 2097152,
+          "sha256": "c7e1a8abaad81a4d06f85bde9fafb27859a47d8e51f22012808d2bcb05ce02d7"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/82ccd667c076ae9da1ef55c036a207949b86cb0984fcffdb01999a088c940c29.part",
+          "bytes": 2097152,
+          "sha256": "82ccd667c076ae9da1ef55c036a207949b86cb0984fcffdb01999a088c940c29"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/3f12b76b7f80044b0ccdecb764adca83343a4326412fe424fa8fc977dbe1ae51.part",
+          "bytes": 1385842,
+          "sha256": "3f12b76b7f80044b0ccdecb764adca83343a4326412fe424fa8fc977dbe1ae51"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-text-base",
+      "cardId": "weapon-designed-plasma-accoppiatore-termofagico",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico-text-base.png",
+      "bytes": 13635786,
+      "sha256": "803451754b65dfcac9b214069f8eefa3873623d9e7f27e7513c3c5758323adf8",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/ff5b4d3880f86e481fd28a098529ca989add7ac715be533ddd821e714e2bf34f.part",
+          "bytes": 2097152,
+          "sha256": "ff5b4d3880f86e481fd28a098529ca989add7ac715be533ddd821e714e2bf34f"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/0e7cb429be45fb4bce88cc78caecfca26a769a77f0135dd1778a1fab6d5beeb3.part",
+          "bytes": 2097152,
+          "sha256": "0e7cb429be45fb4bce88cc78caecfca26a769a77f0135dd1778a1fab6d5beeb3"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2e9bc08cb1009766f9a7cf47e0018464c577c9439d0fd3b117f103bcf8278594.part",
+          "bytes": 2097152,
+          "sha256": "2e9bc08cb1009766f9a7cf47e0018464c577c9439d0fd3b117f103bcf8278594"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/9104cbc14dad9d9c80a2922ef8765e1f2abe9231a4946debbcd957f5db0f5b18.part",
+          "bytes": 2097152,
+          "sha256": "9104cbc14dad9d9c80a2922ef8765e1f2abe9231a4946debbcd957f5db0f5b18"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e3f8f7f63056922b467c95163689185f3180ae4e1201f7406b3d825a9e8fce4d.part",
+          "bytes": 2097152,
+          "sha256": "e3f8f7f63056922b467c95163689185f3180ae4e1201f7406b3d825a9e8fce4d"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/657498814460419aa1bf57b8ea07588031ff5e3db0ace92732cd01a9e286db16.part",
+          "bytes": 2097152,
+          "sha256": "657498814460419aa1bf57b8ea07588031ff5e3db0ace92732cd01a9e286db16"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/596e561cacab1ab308936f9e1bc28dc113dff19fed2b20f7d83179f8e77d9de0.part",
+          "bytes": 1052874,
+          "sha256": "596e561cacab1ab308936f9e1bc28dc113dff19fed2b20f7d83179f8e77d9de0"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
+      "bytes": 14954384,
+      "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/bf752d8f245caa9cedb963ea3cb1942c76acd11c0f2d4c4f6e4739ba4e2fefa9.part",
+          "bytes": 2097152,
+          "sha256": "bf752d8f245caa9cedb963ea3cb1942c76acd11c0f2d4c4f6e4739ba4e2fefa9"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/a06012c136f57a0c7145c1cef6dc9d4a44c56c12adfbcd014bca27985aad1e05.part",
+          "bytes": 2097152,
+          "sha256": "a06012c136f57a0c7145c1cef6dc9d4a44c56c12adfbcd014bca27985aad1e05"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2644bc83a785d9a35f3575b18eae9d6e6b13f13f74980776ca07268a0f529646.part",
+          "bytes": 2097152,
+          "sha256": "2644bc83a785d9a35f3575b18eae9d6e6b13f13f74980776ca07268a0f529646"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e1efb80ba9ff8d80448f3a29a5d76b757c903834a92b4fcac1b35397cdadbb38.part",
+          "bytes": 2097152,
+          "sha256": "e1efb80ba9ff8d80448f3a29a5d76b757c903834a92b4fcac1b35397cdadbb38"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/1aeea16de264221dd1a0f3064d7eac397e1bc8545c3f078ad6e782a7423cf05f.part",
+          "bytes": 2097152,
+          "sha256": "1aeea16de264221dd1a0f3064d7eac397e1bc8545c3f078ad6e782a7423cf05f"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2d334bbabbdd64621b36821f7fd5b21d85dd11a0d538a46463d89368dba56b47.part",
+          "bytes": 2097152,
+          "sha256": "2d334bbabbdd64621b36821f7fd5b21d85dd11a0d538a46463d89368dba56b47"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/a55fa3b8a1cc0ea41073e29417f9b32bb43fd7cc6c63329c1d3b340a363c5281.part",
+          "bytes": 2097152,
+          "sha256": "a55fa3b8a1cc0ea41073e29417f9b32bb43fd7cc6c63329c1d3b340a363c5281"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/972daf8573f77f4ec80f451eef41f43dfa3c144f999b4b38807ad6a4cba24bf0.part",
+          "bytes": 274320,
+          "sha256": "972daf8573f77f4ec80f451eef41f43dfa3c144f999b4b38807ad6a4cba24bf0"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l-text-base",
+      "cardId": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico-rarity-l-text-base.png",
+      "bytes": 14672414,
+      "sha256": "9cf7b46b292dc415791ee6e731ad50d652ef6b7621089168544685cb3cd25b3f",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/dfbff17f68c59fcc86d67aa6481d16b43efea0e9b729479cdba424ef98be4b6e.part",
+          "bytes": 2097152,
+          "sha256": "dfbff17f68c59fcc86d67aa6481d16b43efea0e9b729479cdba424ef98be4b6e"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f6c1791013f7e85a4aea82b0dbde7a2407998bcdd72898fe22b17d455e7a211d.part",
+          "bytes": 2097152,
+          "sha256": "f6c1791013f7e85a4aea82b0dbde7a2407998bcdd72898fe22b17d455e7a211d"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/b532cc887fa278fa853c3bb904fc54e456ebb59753305cfbb8acfef1d532ad39.part",
+          "bytes": 2097152,
+          "sha256": "b532cc887fa278fa853c3bb904fc54e456ebb59753305cfbb8acfef1d532ad39"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/52337e4c11b59922e9c959b08ad66d5474523fa0749a76d470ee0560fe484d0c.part",
+          "bytes": 2097152,
+          "sha256": "52337e4c11b59922e9c959b08ad66d5474523fa0749a76d470ee0560fe484d0c"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/96e0308139a6fc9ed5701656d2ca6f40af60684b74266d1dd2f623ec1cb0f923.part",
+          "bytes": 2097152,
+          "sha256": "96e0308139a6fc9ed5701656d2ca6f40af60684b74266d1dd2f623ec1cb0f923"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e58a880e144710b04fb07d71fb2a80feca3c1afabe4986612bc5804f020f97ca.part",
+          "bytes": 2089502,
+          "sha256": "e58a880e144710b04fb07d71fb2a80feca3c1afabe4986612bc5804f020f97ca"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo",
+      "cardId": "weapon-designed-plasma-obice-crogiolo",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo.png",
+      "bytes": 13925974,
+      "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f403ac1bb823dad758b09673f7634461388d5df964fc5da5785f2cbcdfca892a.part",
+          "bytes": 2097152,
+          "sha256": "f403ac1bb823dad758b09673f7634461388d5df964fc5da5785f2cbcdfca892a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/8acd7f6c7e1056e71bca2ba75c4b0e076cf48050ee5378305260642985a1eed3.part",
+          "bytes": 2097152,
+          "sha256": "8acd7f6c7e1056e71bca2ba75c4b0e076cf48050ee5378305260642985a1eed3"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/4c92dc01cddc63776d77963f683414cc4a2d1227429cd84052a8b2caae7fe327.part",
+          "bytes": 2097152,
+          "sha256": "4c92dc01cddc63776d77963f683414cc4a2d1227429cd84052a8b2caae7fe327"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/d90ec8b25ba6a1b51235ef207215979991a9f6448d64a32ef17f056ba556f581.part",
+          "bytes": 2097152,
+          "sha256": "d90ec8b25ba6a1b51235ef207215979991a9f6448d64a32ef17f056ba556f581"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/9898bc289c3840eb001e4f8c895fa013847b376a40f85b2af82253689e8a8a26.part",
+          "bytes": 2097152,
+          "sha256": "9898bc289c3840eb001e4f8c895fa013847b376a40f85b2af82253689e8a8a26"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/65ff247ea80cb2edb914687c712a7d860b46a5b807a144cdf6848af2219e910a.part",
+          "bytes": 2097152,
+          "sha256": "65ff247ea80cb2edb914687c712a7d860b46a5b807a144cdf6848af2219e910a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/993effc05893fcda5b3574a4caba901611e7c5e985dacc258b68c778a677a16a.part",
+          "bytes": 1343062,
+          "sha256": "993effc05893fcda5b3574a4caba901611e7c5e985dacc258b68c778a677a16a"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-text-base",
+      "cardId": "weapon-designed-plasma-obice-crogiolo",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-text-base.png",
+      "bytes": 13650062,
+      "sha256": "fc2aa6a24132503ea6dc95a81c3d97287f582760f2f8c4a95af0fff11d1efb6b",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/880225e7a34bb26bcc4f14b11c1951181f5cc8962d86f1a41e55e488177fdce4.part",
+          "bytes": 2097152,
+          "sha256": "880225e7a34bb26bcc4f14b11c1951181f5cc8962d86f1a41e55e488177fdce4"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2209164f7033af0d28ddb472860bf4e03a7c726cb07529ea34e0d0f6912d037b.part",
+          "bytes": 2097152,
+          "sha256": "2209164f7033af0d28ddb472860bf4e03a7c726cb07529ea34e0d0f6912d037b"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f0bf6312cd78b93f1c1dd2470b5c7eb4cfcdcf9c640adb3bb25649e28f2500d5.part",
+          "bytes": 2097152,
+          "sha256": "f0bf6312cd78b93f1c1dd2470b5c7eb4cfcdcf9c640adb3bb25649e28f2500d5"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e1f50b4d855a247e10feedba9c5da43c8e747431cf384678ce6a928025c8c2da.part",
+          "bytes": 2097152,
+          "sha256": "e1f50b4d855a247e10feedba9c5da43c8e747431cf384678ce6a928025c8c2da"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/d738fc6e13c4ae79be429bab9b17873d44505f416b0fcada90ad157fc667c114.part",
+          "bytes": 2097152,
+          "sha256": "d738fc6e13c4ae79be429bab9b17873d44505f416b0fcada90ad157fc667c114"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e35e8d732547a2cf980b9bc300f1aa6da0851f1ef987f933894d5ee3d0b94e83.part",
+          "bytes": 2097152,
+          "sha256": "e35e8d732547a2cf980b9bc300f1aa6da0851f1ef987f933894d5ee3d0b94e83"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/120371dee8f5a5c50176863f210924e2978b6c06ba4b40490b7dafd1ff9cd353.part",
+          "bytes": 1067150,
+          "sha256": "120371dee8f5a5c50176863f210924e2978b6c06ba4b40490b7dafd1ff9cd353"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "cardId": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
+      "bytes": 13787143,
+      "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/706a21c1ad708586632726760a477d641529df1ccc94cf3ed38c674581e196d7.part",
+          "bytes": 2097152,
+          "sha256": "706a21c1ad708586632726760a477d641529df1ccc94cf3ed38c674581e196d7"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/09bb713e74c0ef7d4aaa149bc92262d867e7f7677cf3cff403cd2dc5aca24ccf.part",
+          "bytes": 2097152,
+          "sha256": "09bb713e74c0ef7d4aaa149bc92262d867e7f7677cf3cff403cd2dc5aca24ccf"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/5a097f3f079f55f0fa855b2d3c624bf4d5146dac975892167c4ae037de3c548a.part",
+          "bytes": 2097152,
+          "sha256": "5a097f3f079f55f0fa855b2d3c624bf4d5146dac975892167c4ae037de3c548a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/6995ee7e444309494ce9906b07112e82b931d720dc00b4069af83ab02ea73883.part",
+          "bytes": 2097152,
+          "sha256": "6995ee7e444309494ce9906b07112e82b931d720dc00b4069af83ab02ea73883"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/9cb260fe61a708b6df0efeadeeea84adb09fbbe0061ea81530db5ef742f41bd7.part",
+          "bytes": 2097152,
+          "sha256": "9cb260fe61a708b6df0efeadeeea84adb09fbbe0061ea81530db5ef742f41bd7"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/a243dd410910f4d4202914535c037a4bb04e5fa1c71aa1c5ea4cf81a50228b4b.part",
+          "bytes": 2097152,
+          "sha256": "a243dd410910f4d4202914535c037a4bb04e5fa1c71aa1c5ea4cf81a50228b4b"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/3ea46797fbf622a02c7dcfbb079deb07235539c5473013de4ba192119044823d.part",
+          "bytes": 1204231,
+          "sha256": "3ea46797fbf622a02c7dcfbb079deb07235539c5473013de4ba192119044823d"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-e-text-base",
+      "cardId": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-e-text-base.png",
+      "bytes": 13506781,
+      "sha256": "c7a2ee84ddd9ff34f145f7f614e7213cf3114a20ebdd6558f771e10ce502adde",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/fb833f89d9336bb9d9e3738a4adedd3414753ee4608963558777be950c2d50ca.part",
+          "bytes": 2097152,
+          "sha256": "fb833f89d9336bb9d9e3738a4adedd3414753ee4608963558777be950c2d50ca"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e7186be88985faea92c3da7f6142b218928c62ad297f51378d6aad583016c787.part",
+          "bytes": 2097152,
+          "sha256": "e7186be88985faea92c3da7f6142b218928c62ad297f51378d6aad583016c787"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f195e89e8010f8ad756da6fe238aa6d3b617887ffc0d0e5758a7d7aec223aed5.part",
+          "bytes": 2097152,
+          "sha256": "f195e89e8010f8ad756da6fe238aa6d3b617887ffc0d0e5758a7d7aec223aed5"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/9d75c7897d30c115028cf49f5074898aff3b437c3e3a214cfefddc67d682718d.part",
+          "bytes": 2097152,
+          "sha256": "9d75c7897d30c115028cf49f5074898aff3b437c3e3a214cfefddc67d682718d"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/86f4ec04932bc2956ee5a6c20c63be0e074a6e9f08c6eaa6efeef1e621222047.part",
+          "bytes": 2097152,
+          "sha256": "86f4ec04932bc2956ee5a6c20c63be0e074a6e9f08c6eaa6efeef1e621222047"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/b8b3787e4dd183564a152ccf1daf143688e98b0f7f8a44c13ed512820786eca2.part",
+          "bytes": 2097152,
+          "sha256": "b8b3787e4dd183564a152ccf1daf143688e98b0f7f8a44c13ed512820786eca2"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/a54d93d83a381b11a759f73c6dbc5a9294485f3e28df17a9044391cf0a1f129f.part",
+          "bytes": 923869,
+          "sha256": "a54d93d83a381b11a759f73c6dbc5a9294485f3e28df17a9044391cf0a1f129f"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "cardId": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
+      "bytes": 15249781,
+      "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/e68866e919b1cb1d527c061d67454abf23fcbe8c23751efaad4fa33f11d561c7.part",
+          "bytes": 2097152,
+          "sha256": "e68866e919b1cb1d527c061d67454abf23fcbe8c23751efaad4fa33f11d561c7"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/31353eea40cde9ec7a72078d93b619068f7b8830b4c5c294167557bf9faf3679.part",
+          "bytes": 2097152,
+          "sha256": "31353eea40cde9ec7a72078d93b619068f7b8830b4c5c294167557bf9faf3679"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f173c8600045d1966af93a17c132661b3213144a7e4656a675eaf40ce9d6a144.part",
+          "bytes": 2097152,
+          "sha256": "f173c8600045d1966af93a17c132661b3213144a7e4656a675eaf40ce9d6a144"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/a44690c67b05cb4f33ccbc0793088073213ee92ad1da575926cf6eec3ce1aa44.part",
+          "bytes": 2097152,
+          "sha256": "a44690c67b05cb4f33ccbc0793088073213ee92ad1da575926cf6eec3ce1aa44"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/171a214c59a8fb9ce8f7a22f4d9f722524227b403e0b14f24885030416dd914e.part",
+          "bytes": 2097152,
+          "sha256": "171a214c59a8fb9ce8f7a22f4d9f722524227b403e0b14f24885030416dd914e"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f469b5ff53826b9678c0a644705a33bf726b70f179e52e6bd7ba30df57a0ae1f.part",
+          "bytes": 2097152,
+          "sha256": "f469b5ff53826b9678c0a644705a33bf726b70f179e52e6bd7ba30df57a0ae1f"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/f1182fbd8376e5188ddca52d8421bedebd96002b65c25dff77a2b4bb07c1628c.part",
+          "bytes": 2097152,
+          "sha256": "f1182fbd8376e5188ddca52d8421bedebd96002b65c25dff77a2b4bb07c1628c"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/c48516512f30e686aeb4e9b12e75408f8af1a8ee53d3c10171fb2be208b3c9cf.part",
+          "bytes": 569717,
+          "sha256": "c48516512f30e686aeb4e9b12e75408f8af1a8ee53d3c10171fb2be208b3c9cf"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-obice-crogiolo-rarity-l-text-base",
+      "cardId": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+      "destination": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-l-text-base.png",
+      "bytes": 15013484,
+      "sha256": "72cc48b96dd490eb868848693c5921d75d1a3d2af2ee6b76a2cfd68e64d05e41",
+      "parts": [
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a.part",
+          "bytes": 2097152,
+          "sha256": "25730f38ebaaf944fda6a0431637baeeb632fb0fc1590fedf2922e5a35c8f42a"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/04b2ff0c9d871fab1e7d34d57c440d570e9c46447e876a88a435c8dba52b97c9.part",
+          "bytes": 2097152,
+          "sha256": "04b2ff0c9d871fab1e7d34d57c440d570e9c46447e876a88a435c8dba52b97c9"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/791649bd15a3257e6b57edded9fb09fb076a6eda088b8c759bc85fe6c8dddde4.part",
+          "bytes": 2097152,
+          "sha256": "791649bd15a3257e6b57edded9fb09fb076a6eda088b8c759bc85fe6c8dddde4"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/89cd012cc797704daf2297e0c840c686eb3fc6673d018ea781c788c21e6b1900.part",
+          "bytes": 2097152,
+          "sha256": "89cd012cc797704daf2297e0c840c686eb3fc6673d018ea781c788c21e6b1900"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/49cbbd5fda10a26f76b02211fbdb0f44bb0179efa3750c172caad3ef97deb6a2.part",
+          "bytes": 2097152,
+          "sha256": "49cbbd5fda10a26f76b02211fbdb0f44bb0179efa3750c172caad3ef97deb6a2"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/2774d67987bec7a932c8c1c2be51615a23f522c3ef40ff561f26e78c72d4c42e.part",
+          "bytes": 2097152,
+          "sha256": "2774d67987bec7a932c8c1c2be51615a23f522c3ef40ff561f26e78c72d4c42e"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/d128c502927e22727e1ae0549337c8b924c4575e9932ce495876f33855c2e8a8.part",
+          "bytes": 2097152,
+          "sha256": "d128c502927e22727e1ae0549337c8b924c4575e9932ce495876f33855c2e8a8"
+        },
+        {
+          "name": "asset-sources/weapon-previews/lotto-binario-fuoco-2026-11-28/chunks/9204a926e77d65f2cac909b4fbd599a228bc3b8b8dcf1f5ae9946130b4dc0fb9.part",
+          "bytes": 333420,
+          "sha256": "9204a926e77d65f2cac909b4fbd599a228bc3b8b8dcf1f5ae9946130b4dc0fb9"
+        }
+      ]
+    }
+  ]
+}

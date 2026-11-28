@@ -287,7 +287,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        (unit.ruleset===HP_SYNC_RULESET?'Arma temporanea ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
      aria-pressed={!player&&selected}
      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
-     <span className="f3d-weapon-position-label">{machine.name||''}</span>
+     <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
     </button>;
    })}
   </div>
@@ -411,6 +411,7 @@ function OriginalFleetBar({side,unit,nickname,ply=0}){
     (ship.supportRarity||ship.rarity||'Comune');
    const frame=FLEET_RARITY_FRAMES[rarity]||FLEET_RARITY_FRAMES.Comune;
    return <div key={i} className={'live-unit'+(isMother?' live-unit--mother':'')}
+    data-fleet-hp-side={side} data-fleet-hp-unit={isMother?'mother':ship.id}
     data-rarity={rarity} data-status={hp<=0?'destroyed':hp/max<=.25?'critical':'operational'}
     style={{'--rarity-frame':frame}}
     title={(ship.name||'Navicella')+' · '+hp+'/'+max+' HP · '+rarity}>
@@ -1226,10 +1227,10 @@ export default function OfficialFleetBattle3D({
     inspectEscort={setHelp}/>
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
-   {resolving&&(lastFx?.weaponShots?.length>0||lastFx?.selectedCards?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired'].includes(e.kind)))&&<MaglioBattleEffects
+   {resolving&&(lastFx?.weaponShots?.length>0||lastFx?.selectedCards?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={lastFx.selectedCards}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.events}
-    resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}/>}
+    originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}/>}
    <FleetDeckPiles side={player}/>
    <div className="f3d-weapon-card-slots" role="group" aria-label="Due slot Carte Arma">
     {projectMachineBerths(player,chosenTypes,battle.ply).map((machine,slot)=>{

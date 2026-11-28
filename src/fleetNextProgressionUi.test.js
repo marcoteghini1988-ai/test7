@@ -61,7 +61,7 @@ const Fighter=extract('./OfficialFleetBattle3D.jsx','OriginalFleetFighter',{
  fleetImpactVisual:()=>null,ShipPhysicalVitals:()=>null,MountedWeapons:()=>null,ShipFlightSurface:()=>null,
  FLEET_PHYSICAL_VITALS,PHYSICAL_LABELS:Labels,PHYSICAL_SHORT_LABELS:Shorts,
  ASSET_ROOT:'/assets',HP_SYNC_RULESET,describeEscortEffect,liveModules,pct:(n,d)=>Math.round(100*n/d),
- activeEscort:e=>e.hp>0&&!e.destroyed,FLEET_ELEMENTS,mantaEnergy,mantaCapacitorActive,card,
+ activeEscort:e=>e.hp>0&&!e.destroyed,FLEET_ELEMENTS,mantaEnergy,mantaCapacitorActive,card,cardTextName,
   escortArtwork,fusedEscortArtwork,maglioArtwork,maglioPresentationBerths,hologramDisplayEscorts,MaglioWeaponModel:()=>null
 });
 const Physical=extract('./ShipPhysicalVitals.jsx','ShipPhysicalVitals',{

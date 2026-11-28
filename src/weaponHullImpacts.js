@@ -5,8 +5,12 @@ import {COMMAND_LANCE_KIND,commandLanceBattleHullFrame} from './commandLanceSpec
 import {STORM_CAPACITOR_KIND,stormBattleHullFrame} from './stormCapacitorSpec.js';
 import {isBatchWeaponKind,batchBattleHullFrame} from './weaponBatchSpec.js';
 import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
+import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
+ 'binary-overload-plasma':{kind:'twin-plasma-pressure-burst',radius:1.1,sparks:18,smoke:false},
+ 'thermophagic-needle':{kind:'localized-thermal-needle',radius:.5,sparks:8,smoke:false},
+ 'crucible-shell':{kind:'ballistic-casing-detonation',radius:1.15,sparks:22,smoke:true},
  'temporal-judgment':{kind:'three-rings-concentrated-discharge',radius:1,sparks:18,smoke:false},
  'magmatic-mortar':{kind:'basalt-magma-splash',radius:1,sparks:24,smoke:true},
  'rotating-incinerator':{kind:'helical-plasma-contact',radius:.85,sparks:16,smoke:false},
@@ -46,6 +50,7 @@ export function weaponHullImpactProfile(profile,shot){
 // Live ship motion and the contact canvas consume the same pose, including
 // the smaller intermediate salvo kicks. Passing light cannot erase a recoil.
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
+ if(isFireOverloadKind(profile.kind))return fireOverloadBattleHullFrame(profile,shot,age,{reduced});
  if(isBatchWeaponKind(profile.kind))return batchBattleHullFrame(profile,shot,age,{reduced});
  if(profile.kind===STORM_CAPACITOR_KIND)return stormBattleHullFrame(profile,shot,age,{reduced});
  if(profile.kind===COMMAND_LANCE_KIND)return commandLanceBattleHullFrame(profile,shot,age,{reduced});

@@ -25,6 +25,9 @@ import {stormCapacitorVariant,STORM_CAPACITOR_KIND,stormContributionPlan} from '
 import {cancelStormCapacitorSounds} from './stormCapacitorAudio.js';
 import {batchWeaponVariant,BATCH_KINDS} from './weaponBatchSpec.js';
 import {cancelBatchWeaponSounds} from './weaponBatchAudio.js';
+import {fireOverloadVariant} from './fireOverloadSpec.js';
+import {cancelFireOverloadSounds} from './fireOverloadAudio.js';
+import FireOverloadTransfers from './FireOverloadTransfers.jsx';
 import './MaglioBattleEffects.css';
 
 const point=(rect,board)=>({
@@ -71,8 +74,8 @@ function measurePlacements(root,selectedCards,playerSide,ply,board){
  });
 }
 
-const visualCards=(shots,selectedCards)=>{
- return weaponVisualCards(shots,selectedCards).filter(c=>cardFacePath(c.id,c.grade));
+const visualCards=(shots,selectedCards,events)=>{
+ return weaponVisualCards(shots,selectedCards,events).filter(c=>cardFacePath(c.id,c.grade));
 };
 
 function WeaponProjectile(){
@@ -80,22 +83,22 @@ function WeaponProjectile(){
    <path d="M0-18 L6 5 L0 15 L-6 5 Z" fill="#9deaff" stroke="#f1ffff" strokeWidth="1.2"/></>;
 }
 
-export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,resolvedSides,startedAt:effectStartedAt}){
+export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,originalSides,resolvedSides,startedAt:effectStartedAt}){
  const ref=useRef(null),[paths,setPaths]=useState([]),[placements,setPlacements]=useState([]);
  const startedAt=useRef(effectStartedAt??performance.now()).current;
  const projectilePaths=useMemo(()=>paths.filter(p=>p.profile.kind==='gravity-maul'),[paths]);
  const metalPaths=useMemo(()=>paths.filter(p=>['steel-rail','thermal-reclaimer'].includes(p.profile.kind)),[paths]);
  const ionicPaths=useMemo(()=>paths.filter(p=>p.profile.kind==='ionic-dart'),[paths]);
- const reveals=visualCards(shots,selectedCards);
+ const reveals=visualCards(shots,selectedCards,events);
  const shotStart=weaponShotStartMs(reveals.length);
  // Il suono segue l'evento reale e gli stessi tempi della traiettoria visiva.
  // La chiave nonce rimonta il componente a ogni risoluzione: nessun doppio audio
  // durante i ricalcoli delle coordinate del ResizeObserver.
  useEffect(()=>{
   const timers=[],collisionKeys=new Set();let requested=false;
-  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId));
-  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelWeaponHaptics();}};
-  if(lance||storm||batch)document.addEventListener('visibilitychange',visibility);
+  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>fireOverloadVariant(e.cardId));
+  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelWeaponHaptics();}};
+  if(lance||storm||batch||fire)document.addEventListener('visibilitychange',visibility);
   const schedule=(delay,callback)=>timers.push(window.setTimeout(callback,
    Math.max(0,delay-(performance.now()-startedAt))));
   const cue=(profile,phase,time,shot)=>schedule(time,()=>{
@@ -147,7 +150,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   }
   for(const event of events.filter(e=>e.kind==='weapon-core-expired'))
    cue(weaponEffectProfile(event.cardId),'release',weaponExpiryStartMs(shots,shotStart),event);
-  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();}};
+  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();}};
  },[nonce,shots,shotStart]);
  useLayoutEffect(()=>{
   const root=ref.current?.closest('.f3d-approved-layout');
@@ -213,6 +216,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
   <CinematicWeaponEffects paths={paths} startedAt={startedAt}/>
+  <FireOverloadTransfers events={events} shots={shots} shotStart={shotStart} startedAt={startedAt} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <IonicWeaponProjectileScene paths={ionicPaths} startedAt={startedAt}/>
   <MaglioProjectileScene paths={projectilePaths} startedAt={startedAt} cinematic/>
   <MetalWeaponProjectileScene paths={metalPaths} startedAt={startedAt} cinematic/>

@@ -1,6 +1,9 @@
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
+ 'binary-overload-plasma':[null,null,null,'twin-plasma-pressure-burst'],
+ 'thermophagic-needle':[null,null,'thermal-needle-one-return','faceted-needle-three-thermal-returns'],
+ 'crucible-shell':[null,'bronze-ballistic-capsule','silver-rotating-shell-jacket','prismatic-stabilized-shell'],
  'temporal-judgment':[null,null,null,'three-electric-rings-one-discharge'],
  'magmatic-mortar':[null,'bronze-basalt-magma','silver-fractured-magma','prismatic-white-core-magma'],
  'rotating-incinerator':[null,null,'silver-helical-fire-jet','prismatic-interwoven-fire-jet'],
@@ -24,6 +27,7 @@ const motifs=Object.freeze({
  'wandering-shrapnel':[null,'indexed-fragment','recoil-splinter','prismatic-fracture']
 });
 const weights=Object.freeze({
+ 'binary-overload-plasma':1.1,'thermophagic-needle':.4,'crucible-shell':1.2,
  'temporal-judgment':1,'magmatic-mortar':1.2,'rotating-incinerator':.8,'plasma-burn':.3,
  'storm-capacitor-cloud':1,
  'ionic-command-lance':.55,

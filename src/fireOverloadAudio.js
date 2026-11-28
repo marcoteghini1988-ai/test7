@@ -24,3 +24,18 @@ export function fireOverloadAudioCues(sequence){
  });
 }
 export const synthesizeFireOverloadAudio=synthesizeCoreAudio;
+export function fireOverloadSoundPlan(type){
+ const m=/^fire-overload-(binary|coupler|howitzer)_(fire|impact|block|contact|cost|charge|heal)_([123])$/.exec(type||'');if(!m)return null;
+ const tier=Number(m[3]),cue=fireOverloadCue(m[1],m[2],tier);
+ return {family:({binary:'binary-overload-plasma',coupler:'thermophagic-needle',howitzer:'crucible-shell'})[m[1]],phase:m[2],tier,cue,layers:cue.voices};
+}
+const liveBuffers=new WeakMap(),liveSources=new Set();
+export function cancelFireOverloadSounds(){for(const s of liveSources){try{s.stop();}catch{}}liveSources.clear();}
+export function playFireOverloadSound(context,destination,type,pitchFactor=1,pan=0,level=1,timeScale=1){
+ const plan=fireOverloadSoundPlan(type);if(!plan)return false;
+ let cache=liveBuffers.get(context);if(!cache){cache=new Map();liveBuffers.set(context,cache);}let buffer=cache.get(type);
+ if(!buffer){const duration=Math.max(...plan.layers.map(v=>(v.delay||0)+v.duration)),pcm=synthesizeCoreAudio([{...plan.cue,at:0}],duration,{sampleRate:context.sampleRate});buffer=context.createBuffer(2,pcm.channels[0].length,pcm.sampleRate);pcm.channels.forEach((data,i)=>buffer.copyToChannel(data,i));cache.set(type,buffer);}
+ const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;source.playbackRate.value=pitchFactor/Math.max(.1,timeScale);gain.gain.value=level;source.connect(gain);let panner;
+ if(context.createStereoPanner){panner=context.createStereoPanner();panner.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(panner);panner.connect(destination);}else gain.connect(destination);
+ source.onended=()=>{liveSources.delete(source);source.disconnect();gain.disconnect();panner?.disconnect();};liveSources.add(source);source.start();return true;
+}

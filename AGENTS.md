@@ -1,5 +1,20 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Sei carte Fuoco approvate — 28/11/2026
+
+Il successivo «ok» dell'autore approva i sei fronti inglesi e gli effetti
+della revisione 2 mostrati in conversazione. Non chiedere di nuovo questa
+approvazione. Lotto: Binary Overload Cannon Leggendaria, Thermophagic
+Coupler Cannon Epica/Leggendaria, Pressurized Crucible Howitzer
+Rara/Epica/Leggendaria. Gli originali EN e le basi neutre sono promossi
+senza rigenerazione; il registro passa da 58 a 64 varianti (11 Fuoco).
+La regola dell'inglese predefinito e dei livelli traducibili resta valida.
+L'inserimento include ricariche HP, carica nemica e cura effettive, oltre
+ai colpi, con suono e aptica. Il collaudo della partita StackBlitz deve
+essere registrato dopo l'integrazione: i filmati precedenti sono studi.
+La vibrazione fisica non è attestata. I passaggi sotto che indicano
+approvazione pendente descrivono la situazione precedente a questo «ok».
+
 ## Correzione della presentazione e degli effetti Fuoco — 28/11/2026
 
 L'autore ha segnalato effetti troppo simili e ha ricordato che le carte

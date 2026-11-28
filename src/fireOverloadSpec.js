@@ -2,6 +2,28 @@
 import cards from './fleetNext/fireOverloadCards20261128.json' with {type:'json'};
 export const FIRE_OVERLOAD_VARIANTS=Object.freeze(cards.map(Object.freeze));
 export const fireOverloadVariant=id=>FIRE_OVERLOAD_VARIANTS.find(c=>c.id===id)||null;
+export const FIRE_OVERLOAD_CARD_IDS=Object.freeze(cards.map(c=>c.id));
+export const FIRE_OVERLOAD_KINDS=Object.freeze({binary:'binary-overload-plasma',coupler:'thermophagic-needle',howitzer:'crucible-shell'});
+export const isFireOverloadKind=kind=>Object.values(FIRE_OVERLOAD_KINDS).includes(kind);
+export function fireOverloadEffectProfile(id,shot={}){
+ const c=fireOverloadVariant(id);if(!c)return null;
+ const sound=phase=>'fire-overload-'+c.kind+'_'+phase+'_'+c.tier;
+ return {...c,approved:true,kind:FIRE_OVERLOAD_KINDS[c.kind],chargeMs:0,
+  flightMs:fireOverloadFlightMs(c.kind,c.tier,shot.stage||1),impactMs:1000,
+  scale:1,impactScale:1,core:'#fff0bb',glow:'#ff8b28',secondary:'#ffd18b',
+  sequence:{binary:'twin-plasma-pressure-burst',coupler:c.tier===3?'faceted-needle-three-thermal-returns':'thermal-needle-one-return',howitzer:['bronze-ballistic-capsule','silver-rotating-shell-jacket','prismatic-stabilized-shell'][c.tier-1]}[c.kind],
+  sound:Object.fromEntries(['fire','impact','block','contact','cost','charge','heal'].map(phase=>[phase,sound(phase)]))};
+}
+export function fireOverloadVisualHit(profile,shot,from){
+ const c=fireOverloadVariant(shot.cardId)||profile;
+ return {...shot,kind:Object.keys(FIRE_OVERLOAD_KINDS).find(k=>FIRE_OVERLOAD_KINDS[k]===c.kind)||c.kind,
+  tier:c.tier,rarity:c.rarity,stage:shot.stage||1,flightMs:profile.flightMs,
+  originX:from.x,originY:from.y,blocked:!!shot.defenseBlocked,actualDamage:shot.actualDamage||0};
+}
+export function fireOverloadBattleHullFrame(profile,shot,age,{reduced=false}={}){
+ const p=fireOverloadHullPose(fireOverloadVisualHit(profile,shot,{x:0,y:0}),age,reduced);
+ return {x:p.dx,y:p.dy,roll:p.roll*180/Math.PI,pitch:0,lift:0,light:p.light,thrust:Math.abs(p.dy)/14};
+}
 export const FIRE_OVERLOAD_TIMING=Object.freeze({revealMs:650,flightMs:1380,impactMs:1000,returnMs:650,betweenActions:220});
 // Presentation only: attack counts, own-turn durations and HP remain event-driven.
 export function fireOverloadFlightMs(kind,tier=3,stage=1){

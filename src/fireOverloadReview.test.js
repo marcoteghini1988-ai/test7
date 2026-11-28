@@ -12,10 +12,10 @@ import {prepareHolographicReplica,restoreHolographicReplica} from './fleetNext/n
 import {NEXT_BALANCED_ALL} from './fleetNext/nextBalancedWeapons.js';
 const other=w=>w==='A'?'B':'A',BINARY='weapon-designed-plasma-sistema-binario';
 const cshot=(frame,id)=>frame.events.find(e=>e.cardId===id&&e.kind==='weapon-provisional-shot');
-test('Six existing variants retain their real rarities and unapproved fronts; EN/IT fields fit native font metrics',()=>{
+test('Six approved variants retain their real rarities and originals; EN/IT fields fit native font metrics',()=>{
  assert.equal(FIRE_OVERLOAD_VARIANTS.length,6);
  for(const c of FIRE_OVERLOAD_VARIANTS){
-  assert.equal(card(c.id).rarita,c.rarity);assert.equal(c.frontApproved,false);
+  assert.equal(card(c.id).rarita,c.rarity);assert.equal(c.frontApproved,true);
   if(c.kind==='coupler'){assert.doesNotMatch(WEAPON_NEAR_FINAL_BY_ID[c.id].effectProposed,/undefined|costa|HP massimi madre/);assert.match(WEAPON_NEAR_FINAL_BY_ID[c.id].effectProposed,/HP massimi nemici/);}
   for(const lang of ['en','it']){assert.equal(cardWords(c,lang).values.length,18);for(const f of textFields(c,lang)){assert.ok(f.size>=44,`${c.id}: ${f.text} ${f.size}`);assert.ok(f.advance*f.size+f.spacing*(f.text.length-1)+f.stroke*2<=f.maxWidth+.01);}}
  }

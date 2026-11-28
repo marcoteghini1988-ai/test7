@@ -22,7 +22,7 @@
     "allyCostPercent": 4,
     "couplerBonusDamage": 30,
     "provisional": true,
-    "frontApproved": false
+    "frontApproved": true
   },
   {
     "id": "weapon-designed-plasma-accoppiatore-termofagico",
@@ -40,7 +40,7 @@
     "healOnHitPercent": 2,
     "binarioBonusDamage": 30,
     "provisional": true,
-    "frontApproved": false
+    "frontApproved": true
   },
   {
     "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
@@ -58,7 +58,7 @@
     "healOnHitPercent": 2,
     "binarioBonusDamage": 30,
     "provisional": true,
-    "frontApproved": false
+    "frontApproved": true
   },
   {
     "id": "weapon-designed-plasma-obice-crogiolo",
@@ -72,7 +72,7 @@
     "pattern": "target-dependent",
     "supportDamage": 32,
     "motherDamage": 22,
-    "frontApproved": false
+    "frontApproved": true
   },
   {
     "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
@@ -86,7 +86,7 @@
     "pattern": "target-dependent",
     "supportDamage": 77,
     "motherDamage": 53,
-    "frontApproved": false
+    "frontApproved": true
   },
   {
     "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
@@ -100,6 +100,6 @@
     "pattern": "target-dependent",
     "supportDamage": 107,
     "motherDamage": 74,
-    "frontApproved": false
+    "frontApproved": true
   }
 ]

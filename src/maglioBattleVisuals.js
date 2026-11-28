@@ -12,6 +12,7 @@ import {stormCapacitorEffectProfile,stormCapacitorVariant} from './stormCapacito
 import {batchWeaponEffectProfile,batchWeaponVariant} from './weaponBatchSpec.js';
 import {coreThunderEffectProfile} from './coreThunderBattleVisuals.js';
 import {approvedWeaponSalvo} from './fleetNext/approvedWeaponSalvos.js';
+import {fireOverloadEffectProfile,fireOverloadVariant,FIRE_OVERLOAD_TIMING} from './fireOverloadSpec.js';
 
 export const MAGLIO_CARD_ID='weapon-confirmed-metallic-maglio';
 export const MAGLIO_VARIANTS=Object.freeze([
@@ -65,7 +66,7 @@ export function weaponEffectProfile(id,shot){
    sound:{charge:'maglio_charge_'+['common','rare','epic','legendary'][tier],
    fire:'maglio_fire_'+['common','rare','epic','legendary'][tier],
    impact:'maglio_impact_'+['common','rare','epic','legendary'][tier]}}:{sound:null}),
-  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot)
+  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot)
  };
  const salvo=approvedWeaponSalvo(id);
  const flight=salvo?.count>1?salvo.flightMs:profile.flightMs;
@@ -100,15 +101,23 @@ export function maglioShots(events=[]){
 }
 // Le altre Carte Arma usano lo stesso ingresso dal bordo, con impulsi energetici.
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
-export function fleetWeaponShots(events=[]){
- const shots=[];
+function weaponEventPresentation(events=[]){
+ const shots=[],transfers=[];let reservedUntil=0;
+ const sequential=events.some(e=>fireOverloadVariant(e.cardId));
+ const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
+  const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
+ }));
  for(const [eventIndex,event] of events.entries()){
   if(!['A','B'].includes(event?.who))continue;
+  if(event.kind==='weapon-self-cost'&&fireOverloadVariant(event.cardId)&&event.selfDamage>0){
+   const delayMs=nextAction();transfers.push({...event,phase:'cost',delayMs,durationMs:FIRE_OVERLOAD_TIMING.returnMs});
+   reservedUntil=delayMs+FIRE_OVERLOAD_TIMING.returnMs+220;continue;
+  }
   if(['weapon-base-shot','weapon-cryo-shot'].includes(event.kind)){
-   shots.push({...event,delayMs:shots.length*MAGLIO_SHOT_GAP_MS,
+   shots.push({...event,delayMs:sequential?nextAction():shots.length*MAGLIO_SHOT_GAP_MS,
     fires:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
   }else if(['weapon-multi-shot','weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){
-   let groupStart=shots.length*MAGLIO_SHOT_GAP_MS;
+   let groupStart=sequential?nextAction():shots.length*MAGLIO_SHOT_GAP_MS;
    const pair=probeHammerVariant(event.cardId),lance=commandLanceVariant(event.cardId),preceding=shots.filter(s=>pair||lance||probeHammerVariant(s.cardId)||commandLanceVariant(s.cardId));
    if(preceding.length)groupStart=Math.max(groupStart,...preceding.map(s=>(s.delayMs||0)+(weaponEffectProfile(s.cardId,s)?.flightMs||470)+(s.projectileHits?.at(-1)?.delayMs||0)+PROBE_HAMMER_TIMING.betweenActivations));
    const storm=stormCapacitorVariant(event.cardId)||batchWeaponVariant(event.cardId),stormPreceding=shots.filter(s=>storm||stormCapacitorVariant(s.cardId)||batchWeaponVariant(s.cardId));
@@ -127,7 +136,7 @@ export function fleetWeaponShots(events=[]){
      events[eventIndex-1]?.kind==='block'&&events[eventIndex-1]?.who===event.who,
     targetKind:hit.targetKind,targetId:hit.targetId,actualDamage:hit.actualDamage,
     nominalDamage:hit.nominalDamage,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
-    delayMs:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
+    delayMs:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
     ...cascadeImpactPresentation(event,impactIndex,events,groupStart),
     fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(event.kind==='weapon-burn'&&batchWeaponVariant(event.cardId)){
@@ -146,8 +155,17 @@ export function fleetWeaponShots(events=[]){
    });
   }
  }
- return shots;
+ for(const event of events){
+  const phase=event.kind==='weapon-enemy-recharge'?'charge':event.kind==='weapon-heal'?'heal':null;
+  if(!phase||!fireOverloadVariant(event.cardId)||!(phase==='charge'?event.actualAbsorbed>0:event.actualHealing>0))continue;
+  const hit=shots.find(s=>s.cardId===event.cardId&&s.machineId===event.machineId&&s.who===event.who&&s.targetId===event.sourceTargetId&&s.fires&&!s.defenseBlocked);
+  if(!hit)continue;
+  transfers.push({...event,phase,delayMs:hit.delayMs+weaponEffectProfile(hit.cardId,hit).flightMs+(phase==='charge'?130:260),durationMs:FIRE_OVERLOAD_TIMING.returnMs});
+ }
+ return {shots,transfers};
 }
+export const fleetWeaponShots=(events=[])=>weaponEventPresentation(events).shots;
+export const fleetWeaponTransfers=(events=[])=>weaponEventPresentation(events).transfers;
 // Aggregate weapon activations remain available for rules, HP and combo
 // diagnostics. The live scene consumes only projectile packets issued by
 // the combat emitter, with exact per-projectile damage attribution.
@@ -173,9 +191,10 @@ export function maglioResolutionMs(events=[],selectedCards=[]){
 
 // La stessa lista serve a calcolare i tempi e a mostrare le carte. I doppioni
 // scelti restano due carte; un'Arma già sul tavolo aggiunge una sola anteprima.
-export function weaponVisualCards(shots=[],selectedCards=[]){
+export function weaponVisualCards(shots=[],selectedCards=[],events=[]){
  const cards=selectedCards.map(c=>typeof c==='string'?{id:c,grade:1}:c);
- for(const shot of shots)if(!shot.burnTick&&!cards.some(c=>c.id===shot.cardId))
+ const sources=[...shots,...events.filter(e=>e.kind==='weapon-self-cost'&&e.selfDamage>0&&fireOverloadVariant(e.cardId))];
+ for(const shot of sources)if(!shot.burnTick&&!cards.some(c=>c.id===shot.cardId))
   cards.push({id:shot.cardId,grade:1});
  return cards;
 }
@@ -184,8 +203,9 @@ export function weaponResolutionMs(events=[],selectedCards=[]){
  const breaks=events.filter(e=>e.kind==='weapon-break-defense'&&chainWeaponEffectProfile(e.cardId));
  const coreExpiry=events.some(e=>e.kind==='weapon-core-expired');
  const coreFeedback=allShots.some(s=>s.coreChargeLost||s.energySpent>0&&coreThunderEffectProfile(s.cardId));
- if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback)return 0;
- const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards).length);
+ const transfers=fleetWeaponTransfers(events);
+ if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback&&!transfers.length)return 0;
+ const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events).length);
  const end=Math.max(0,...shots.map(shot=>{
   const profile=weaponEffectProfile(shot.cardId,shot);
   return start+(shot.delayMs||0)+(profile?.flightMs||470)+(profile?.impactMs||700)+150;
@@ -193,7 +213,7 @@ export function weaponResolutionMs(events=[],selectedCards=[]){
  // Conserva l'attesa precedente degli effetti provvisori delle altre Armi.
  const legacy=shots.some(s=>!weaponEffectProfile(s.cardId)?.approved)?4850+(shots.length-1)*MAGLIO_SHOT_GAP_MS:0;
  // La rimozione di una Difesa è un evento autonomo, anche se lo sparo è bloccato.
- return Math.max(legacy,end,breaks.length?start+1100:0,coreFeedback?start+150:0,
+ return Math.max(legacy,end,...transfers.map(t=>start+t.delayMs+t.durationMs+150),breaks.length?start+1100:0,coreFeedback?start+150:0,
   coreExpiry?weaponExpiryStartMs(allShots,start)+720:0);
 }
 export function weaponExpiryStartMs(shots=[],start=0){

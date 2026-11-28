@@ -22,6 +22,7 @@ import {probeHammerVariant} from './src/probeHammerSpec.js';
 import {commandLanceVariant} from './src/commandLanceSpec.js';
 import {stormCapacitorVariant} from './src/stormCapacitorSpec.js';
 import {batchWeaponVariant} from './src/weaponBatchSpec.js';
+import {fireOverloadVariant} from './src/fireOverloadSpec.js';
 import {CORE_FAMILY} from './src/coreThunderSpec.js';
 import {useCardTextLocale} from './src/CardTextLayer.jsx';
 import {setCardTextLocale} from './src/cardTextLocale.js';
@@ -86,7 +87,7 @@ function Review(){
  };
  const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:CASCADE_ID,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'two',energyCards:2,ownStage:1,jawCombo:false});
  const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:CASCADE_ID,supports:true,cascadeMode:'two',energyCards:2}));
- const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options}));};
+ const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options,fireReview:true}));};
  return <div style={{height:'100dvh',background:'#05090e',display:'flex',flexDirection:'column'}}>
   <div className="maglio-review-controls">
    <label>Flotta di prova <select aria-label="Flotta di prova" value={setup.fleetPreset}
@@ -96,6 +97,17 @@ function Review(){
    <label>Carta Arma <select aria-label="Carta Arma" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,secondTurn:false,supports:!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
     {Object.keys(OFFICIAL_WEAPON_FRONT_BY_ID).map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
+   {fireOverloadVariant(setup.cardId)&&<>
+    <label>Turno Fuoco <select aria-label="Turno Fuoco" value={setup.ownStage||1} onChange={e=>reset({ownStage:Number(e.target.value)})}>
+     {Array.from({length:fireOverloadVariant(setup.cardId).duration+1},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
+    </select></label>
+    <label>Scenario Fuoco <select aria-label="Scenario Fuoco" value={setup.fireMode||'normal'} onChange={e=>reset({fireMode:e.target.value,ownStage:1,blocked:false,withDefense:false})}>
+     <option value="normal">Normale</option><option value="defense">Difesa</option><option value="disabled">Fuoco disabilitato</option><option value="full-hp">Madre a HP pieni</option><option value="without-binary">Senza Binario</option>
+    </select></label>
+    <label>Supporti Fuoco <select aria-label="Supporti Fuoco" value={setup.supports?(setup.supportCount??2):0} onChange={e=>reset({supports:Number(e.target.value)>0,supportCount:Number(e.target.value)})}>
+     {[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}
+    </select></label>
+   </>}
    <span>{WEAPON_NEAR_FINAL_BY_ID[setup.cardId].effectSpec.baseDamage??WEAPON_NEAR_FINAL_BY_ID[setup.cardId].effectSpec.weaponProfile?.baseDamage} HP base</span>
    <span>{(()=>{const s=approvedWeaponSalvo(setup.cardId);return !s?'':/ganasce|collassatore/.test(s.familyId)?'1 ganascia · 3 turni · combo unica':s.style==='six-plus-lance'?'6 colpi + 1 lancia finale':s.count+' colpi per salva';})()}</span>
    <label><input type="checkbox" aria-label="Supporti in campo" checked={setup.supports} onChange={e=>reset({supports:e.target.checked,wounded:false})}/>Supporti in campo</label>

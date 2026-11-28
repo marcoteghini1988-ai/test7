@@ -18,8 +18,8 @@ import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 
 const integration=JSON.parse(readFileSync(new URL('./fleetNext/approvedWeaponIntegration.json',import.meta.url),'utf8'));
 const order={cards:[0],targetKind:'part',targetId:'weapons',partId:'weapons'};
-test('The 58 active fronts are verified native RGBA files, including the confirmed Ganasce revision',()=>{
- assert.equal(integration.cards.length,58);
+test('The 64 active fronts are verified native RGBA files, including the confirmed Ganasce revision',()=>{
+ assert.equal(integration.cards.length,64);
  assert.equal(integration.cards.filter(c=>c.elementId==='ionic').length,31);
  for(const c of integration.cards){
   assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id)||'/'+c.path.replace(/^public\//,''));
