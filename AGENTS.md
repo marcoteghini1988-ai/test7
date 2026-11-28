@@ -1,5 +1,26 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Collaudo in partita delle sei carte Fuoco — 28/11/2026
+
+Il lotto approvato sotto è integrato e collaudato in `OfficialFleetBattle3D`
+sulla copia StackBlitz esistente, sorgente
+`f5c3dd8d74f8f74120c5aa9c7a53d85e171c35dc`: 833 sorgenti,
+sei basi HD native caricate, dodici casi A/B, entrambi gli slot, ricariche,
+combinazione, Difesa e requisito del Binario. Registro: 64 varianti.
+Inglese predefinito, medesima immagine al cambio EN/IT. Rapporto:
+`docs/collaudi/lotto-binario-fuoco-2026-11-28/VERIFICA_STACKBLITZ.md`.
+Registrazione reale con audio: `libfile_ff42e49a99448191bb7b7fcceb65d8d0`;
+originale: `libfile_9816fc65e60081919a5144c4954d0776`.
+Il video dura 230,109 s e conserva la velocità nativa.
+
+TypeScript/Vite e preflight passati; suite completa 2448/2449, con una
+asserzione storica sui titoli degli SVG originali ancora fallita.
+Non attestare la vibrazione fisica. **Avvio persistente StackBlitz non
+aggiornato:** Save dà errore e il reload riprende il vecchio 9fd9a46.
+La copia aperta è stata risincronizzata al nuovo sorgente; GitHub conserva
+l'integrazione. Non confondere esecuzione aggiornata e bootstrap salvato.
+Le sezioni di preparazione sotto precedono questo collaudo.
+
 ## Sei carte Fuoco approvate — 28/11/2026
 
 Il successivo «ok» dell'autore approva i sei fronti inglesi e gli effetti

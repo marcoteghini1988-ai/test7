@@ -2,7 +2,7 @@
 
 ## Approvazione e integrazione
 
-Il successivo «ok» dell'autore approva i sei fronti EN e gli effetti della revisione 2. Sono stati promossi i sei fronti e le sei basi neutre native, senza ricodifica, e i livelli testuali EN/IT. Il registro conta 64 varianti, di cui 11 Fuoco. I renderer, i suoni, i ritorni HP e i tempi condivisi sono collegati a `OfficialFleetBattle3D`; lo scenario `.maglio-review.html` usa questo componente e il risolutore effettivo. Il collaudo StackBlitz è in corso. Le registrazioni e le sezioni di preparazione qui sotto restano documentazione storica.
+Il successivo «ok» dell'autore approva i sei fronti EN e gli effetti della revisione 2. Sono stati promossi i sei fronti e le sei basi neutre native, senza ricodifica, e i livelli testuali EN/IT. Il registro conta 64 varianti, di cui 11 Fuoco. I renderer, i suoni, i ritorni HP e i tempi condivisi sono collegati a `OfficialFleetBattle3D`; lo scenario `.maglio-review.html` usa questo componente e il risolutore effettivo. Il collaudo StackBlitz è completato: dodici casi nella partita ufficiale, sei basi native HD e video con audio. Dettagli e limite del salvataggio persistente in [VERIFICA_STACKBLITZ](collaudi/lotto-binario-fuoco-2026-11-28/VERIFICA_STACKBLITZ.md). Le registrazioni e le sezioni di preparazione qui sotto restano documentazione storica.
 
 ## Revisione approvata: inglese e tre firme visive distinte
 
@@ -113,3 +113,4 @@ Materiale consegnato per la revisione:
 - `Effetti_Armi_con_Audio.mp4` — `libfile_d2cd45223f488191be90440c5690e412`.
 - `Carte_Fuoco_HD.zip` — `libfile_18bdc8ca23808191bb7a214a5bd786b8`.
 - `Anteprima_Sei_Carte.html` — `libfile_298038e9b7748191a7ffb5b150915112`.
+
