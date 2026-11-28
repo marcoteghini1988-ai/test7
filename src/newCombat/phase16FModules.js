@@ -51,7 +51,7 @@ const exclusive=[shape('singularity_core','Singolarità · Nodo di Assorbimento'
 // I due ID storici sono ora mazzi speciali. Soltanto chi li aveva già
 // equipaggiati come moduli conserva un potere compatibile; nessun nuovo sblocco.
 const legacy=[shape('ophiuchus','Ophiuchus · Retaggio','multisuit','burn',2),
- shape('supreme_eclipse','Eclissi Suprema · Retaggio','boost','singularity',3)];
+ shape('supreme_eclipse','Rinascita dei Manufatti · Retaggio','boost','singularity',3)];
 export const PHASE16F_STANDARD_MODULE_IDS=Object.freeze([...zodiac,...planet,...exclusive].map(x=>x.id));
 export const PHASE16F_MODULES=Object.freeze(Object.fromEntries([...zodiac,...planet,...exclusive,...legacy].map(x=>[x.id,x])));
 export const PHASE16F_EFFECT_LABELS=Object.freeze({

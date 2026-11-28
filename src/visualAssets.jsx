@@ -909,7 +909,7 @@ function ModuleIcon({ id, size = 18, color = '#00f2fe', className = '' }) {
         </svg>
       );
 
-    case 'supreme_eclipse': // Eclissi Suprema (Capsula Finale 600 ⭐)
+    case 'supreme_eclipse': // Rinascita dei Manufatti (Capsula Finale 600 ⭐)
       return (
         <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className}>
           <circle cx="12" cy="12" r="7" fill="#020617" stroke="#facc15" strokeWidth="2" />
@@ -1437,7 +1437,7 @@ function TacticalVisual({
           </g>
         );
 
-      case 'supreme_eclipse': // Eclissi Suprema (Capsula Finale 600 ⭐)
+      case 'supreme_eclipse': // Rinascita dei Manufatti (Capsula Finale 600 ⭐)
         return (
           <g>
             <circle cx="50" cy="75" r="26" fill="#020617" stroke="#facc15" strokeWidth="3.5" />

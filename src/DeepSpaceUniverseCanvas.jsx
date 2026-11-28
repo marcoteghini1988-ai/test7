@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 export const SPECIAL_BACKGROUNDS = Object.freeze([
   {
     id: 'deep_space',
-    name: 'Cosmo Profondo',
+    name: 'Cosmo Stellofondo',
     desc: 'Spazio profondo solcato da polvere di stelle e nebulose cerulee.',
     cost: 0,
     palette: { bg: '#020308', neb1: 'rgba(14, 116, 144, 0.25)', neb2: 'rgba(59, 130, 246, 0.15)', star: '#00f2fe' }

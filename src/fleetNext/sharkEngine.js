@@ -72,7 +72,7 @@ export function sharkPrecondition(def,side,battle=null){
  if(['void-bite','retaliation-torpedo'].includes(action)&&enemy&&!enemyUnits.length)
   return 'L’attacco Squalo richiede un supporto o una macchina nemici';
  if(action==='abyssal-decoy'&&units.length<2)
-  return 'Esca abissale richiede due unità alleate operative';
+  return 'Esca Deviaonda richiede due unità alleate operative';
  if(action==='returning-teeth'&&enemy&&enemyUnits.length<2)
   return 'Denti di ritorno richiede due bersagli nemici distinti alla posa';
  if(action==='retaliation-torpedo'&&!sharkWoundedMachines(side,ply).length)
@@ -110,7 +110,7 @@ export function sharkChoiceReason(side,enemy,chosen,order={},ply=0){
   if(error)return error;
  }
  if(actions.includes('abyssal-decoy')){
-  const error=validate('Esca abissale',own,order.sharkDecoyKind,order.sharkDecoyId);
+  const error=validate('Esca Deviaonda',own,order.sharkDecoyKind,order.sharkDecoyId);
   if(error)return error;
  }
  if(actions.includes('returning-teeth')){

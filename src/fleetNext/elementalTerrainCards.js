@@ -44,7 +44,7 @@ const MODELS=Object.freeze([
   ],
   [
     "radiant",
-    "Lancia dell'Aurora",
+    "Piana Elioradente",
     "Cupola Radiante",
     "Alba Celeste"
   ],

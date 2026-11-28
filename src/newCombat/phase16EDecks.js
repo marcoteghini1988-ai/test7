@@ -23,7 +23,7 @@ const descriptions={
 export const PHASE16E_DECKS=Object.freeze({
   ...Object.fromEntries(PHASE16A_CAMPAIGN_PLANETS.map(p=>[p.deck,Object.freeze({id:p.deck,planet:p.id,name:descriptions[p.id][0],description:descriptions[p.id][1]})])),
   ophiuchus:Object.freeze({id:'ophiuchus',planet:null,name:'Ophiuchus',description:'Neutralizza le restrizioni delle anomalie e amplifica lievemente salve con Picche.'}),
-  supreme_eclipse:Object.freeze({id:'supreme_eclipse',planet:null,name:'Eclissi Suprema',description:'Recupera parte del Boost dopo un calcolo riuscito; ai livelli alti si cura giocando figure multiseme.'})
+  supreme_eclipse:Object.freeze({id:'supreme_eclipse',planet:null,name:'Rinascita dei Manufatti',description:'Recupera parte del Boost dopo un calcolo riuscito; ai livelli alti si cura giocando figure multiseme.'})
 });
 export const isPhase16EDeck=id=>Object.prototype.hasOwnProperty.call(PHASE16E_DECKS,id);
 const limit=(n,low,high)=>Math.max(low,Math.min(high,Math.floor(Number(n)||0)));
@@ -89,10 +89,10 @@ export function resolvePhase16EExchange(state){
     case 'supreme_eclipse':{
       if(playerShot && state.result.volleys.player.boostApplied){
         const n=Math.min(45-boost.player.energy,2+Math.ceil(lv/2));boost.player.energy+=n;
-        if(n)emit(`Eclissi Suprema: risonanza calcolo +${n} Boost`);
+        if(n)emit(`Rinascita dei Manufatti: risonanza calcolo +${n} Boost`);
       }
       if(lv>=4 && playerShot && new Set((state.moves?.player?.committedCards||[]).map(c=>c?.suit).filter(x=>x&&x!=='joker')).size>=3){
-        const n=heal(1+Math.ceil(lv/3));if(n)emit(`Eclissi Suprema: sinergia semi +${n} HP`);
+        const n=heal(1+Math.ceil(lv/3));if(n)emit(`Rinascita dei Manufatti: sinergia semi +${n} HP`);
       }
       break;
     }

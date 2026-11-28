@@ -9,7 +9,7 @@ export const FLEET_SHIP_PASSIVES=Object.freeze({
  C03:{name:'Doppio impulso',kind:'ion',parts:['weapons','generator'],interval:3},
  R01:{name:'Cannone binario',kind:'artillery',parts:['weapons','engine'],interval:2},
  R02:{name:'Risonanza Manta',kind:'ion',parts:['weapons','generator'],interval:2},
- R04:{name:'Morso del Vuoto',kind:'artillery',parts:['weapons','engine'],interval:2},
+ R04:{name:'Salva Abissomirata',kind:'artillery',parts:['weapons','engine'],interval:2},
  E01:{name:'Nebbia polare',kind:'freeze',parts:['generator','weapons'],interval:3},
  E02:{name:'Scarica Vortiluce',kind:'precision',parts:['engine','weapons'],interval:2},
  L01:{name:'Furia dell Eclisse',kind:'assault',parts:['weapons','engine'],interval:2},

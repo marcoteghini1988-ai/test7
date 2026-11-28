@@ -311,14 +311,14 @@
     {
       "group": "supporti",
       "id": "C03",
-      "name": "Corvo Esploratore",
+      "name": "Corvo Cartasonda",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
     {
       "group": "supporti",
       "id": "C04",
-      "name": "Falce del Vento",
+      "name": "Falce Spezzaterreni",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
@@ -402,14 +402,14 @@
     {
       "group": "carte_fusione_supporti",
       "id": "fusion-ship-c03",
-      "name": "Navicella Fusione — Corvo Esploratore",
+      "name": "Navicella Fusione — Corvo Cartasonda",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
     {
       "group": "carte_fusione_supporti",
       "id": "fusion-ship-c04",
-      "name": "Navicella Fusione — Falce del Vento",
+      "name": "Navicella Fusione — Falce Spezzaterreni",
       "source": "src/fleetNext/supportModelRegistry.js",
       "kind": "current"
     },
@@ -906,7 +906,7 @@
     {
       "group": "carte_esclusive_madri",
       "id": "nx-r04-03",
-      "name": "Esca abissale",
+      "name": "Esca Deviaonda",
       "source": "docs/NUOVO_CATALOGO_ESCLUSIVE_120_2026-11-16.json",
       "kind": "current"
     },
@@ -1928,7 +1928,7 @@
     {
       "group": "armi_catalogo_48",
       "id": "es_legendary_heavy_03",
-      "name": "Portale del Nulla",
+      "name": "Cannone Varcovuoto",
       "source": "src/newCombat/weaponCatalog.js",
       "kind": "current"
     },
@@ -2089,7 +2089,7 @@
     {
       "group": "nuove_famiglie_22",
       "id": "weapon-design-20261126-gravity-tenebre-infinite",
-      "name": "Tenebre Infinite",
+      "name": "Amplificatore Ombriscarto",
       "source": "src/fleetNext/confirmedNextWeaponDesigns.json",
       "kind": "current"
     },
@@ -2817,7 +2817,7 @@
     {
       "group": "moduli_16F",
       "id": "supreme_eclipse",
-      "name": "Eclissi Suprema · Retaggio",
+      "name": "Rinascita dei Manufatti · Retaggio",
       "source": "src/newCombat/phase16FModules.js",
       "kind": "current"
     },
@@ -2859,7 +2859,7 @@
     {
       "group": "carte_tattiche",
       "id": "tactical-name-6",
-      "name": "Colpo Perforante",
+      "name": "Tiro Tagliascorta",
       "source": "src/specialCards.js",
       "kind": "current"
     },
@@ -3125,7 +3125,7 @@
     {
       "group": "armi_native",
       "id": "W11",
-      "name": "Fulmine Incrociato",
+      "name": "Scaricatore Bifolgore",
       "source": "src/phase1FleetCatalog.js",
       "kind": "current"
     },

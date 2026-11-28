@@ -106,7 +106,7 @@ test('Morso del Vuoto attraversa una sola difesa e non tutte quelle sovrapposte'
  assert.equal(r.events.filter(e=>e.kind==='pierce').length,1);
  assert.equal(r.events.filter(e=>e.kind==='block').length,1);
 });
-test('Esca abissale sposta il solo bersaglio principale e consuma la difesa',()=>{
+test('Esca Deviaonda sposta il solo bersaglio principale e consuma la difesa',()=>{
  let b=make();const first=b.sides.A.escorts[0],second=b.sides.A.escorts[1];
  b=play(b,'A',['nx-r04-03'],{pass:true,sharkDecoyKind:'escort',sharkDecoyId:second.id}).battle;
  const hpA=b.sides.A.escorts[0].hp,hpB=b.sides.A.escorts[1].hp;
@@ -116,7 +116,7 @@ test('Esca abissale sposta il solo bersaglio principale e consuma la difesa',()=
  assert.equal(r.events.filter(e=>e.kind==='shark-lure').length,1);
  assert.equal(r.battle.sides.A.defenses.some(d=>d.id==='nx-r04-03'),false);
 });
-test('Esca abissale non blocca Aggiramento verso la madre',()=>{
+test('Esca Deviaonda non blocca Aggiramento verso la madre',()=>{
  let b=make();const parts=b.sides.A.ships[0].parts;
  b=play(b,'A',['nx-r04-03'],{pass:true,
   sharkDecoyKind:'escort',sharkDecoyId:b.sides.A.escorts[1].id}).battle;

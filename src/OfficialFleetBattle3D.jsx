@@ -1754,7 +1754,7 @@ export default function OfficialFleetBattle3D({
       </select>
      </label>}
     {selectedActions.includes('abyssal-decoy')&&sharkOwnChoices.length>1&&
-     <label>Esca abissale — unità che attirerà il colpo principale:
+     <label>{cardTextName(card('nx-r04-03'))} — unità che attirerà il colpo principale:
       <select value={sharkOptions.decoy} onChange={e=>setSharkOption('decoy',e.target.value)}>
        <option value="">Prima unità propria operativa</option>
        {sharkOwnChoices.map(t=><option key={t.key} value={t.key}>

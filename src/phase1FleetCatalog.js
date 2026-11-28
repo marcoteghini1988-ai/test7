@@ -24,7 +24,7 @@ export const PHASE1_CATALOG = {
   {"id":"W08","nave_id":"R01","nome":"Batteria Gemella","seme_trigger":"H","tipo":"Immediata","danno_colpo_L1":3,"danno_colpo_L5":5,"soglia_munizioni":0,"combo":"","effetto_visivo":"Doppio cannone laser cremisi"},
   {"id":"W09","nave_id":"R01","nome":"Canna Diamante","seme_trigger":"D","tipo":"Accumulo","danno_colpo_L1":3,"danno_colpo_L5":6,"soglia_munizioni":14,"combo":"","effetto_visivo":"Proiettile prismatico azzurro"},
   {"id":"W10","nave_id":"R02","nome":"Arco Ionico","seme_trigger":"C","tipo":"Immediata","danno_colpo_L1":3,"danno_colpo_L5":5,"soglia_munizioni":0,"combo":"","effetto_visivo":"Saette verdi ramificate"},
-  {"id":"W11","nave_id":"R02","nome":"Fulmine Incrociato","seme_trigger":"S","tipo":"Combo simultanea","danno_colpo_L1":4,"danno_colpo_L5":6,"soglia_munizioni":0,"combo":"S+C","effetto_visivo":"Lampo viola che incrocia il verde"},
+  {"id":"W11","nave_id":"R02","nome":"Scaricatore Bifolgore","seme_trigger":"S","tipo":"Combo simultanea","danno_colpo_L1":4,"danno_colpo_L5":6,"soglia_munizioni":0,"combo":"S+C","effetto_visivo":"Lampo viola che incrocia il verde"},
   {"id":"W15","nave_id":"R04","nome":"Lancia Minerale","seme_trigger":"D","tipo":"Immediata","danno_colpo_L1":4,"danno_colpo_L5":5,"soglia_munizioni":0,"combo":"","effetto_visivo":"Lance di cristallo argentato"},
   {"id":"W16","nave_id":"R04","nome":"Cannone Abissale","seme_trigger":"C","tipo":"Accumulo","danno_colpo_L1":3,"danno_colpo_L5":6,"soglia_munizioni":15,"combo":"","effetto_visivo":"Orbita verde che comprime energia"},
   {"id":"W17","nave_id":"E01","nome":"Corona Solare","seme_trigger":"H","tipo":"Immediata","danno_colpo_L1":4,"danno_colpo_L5":6,"soglia_munizioni":0,"combo":"","effetto_visivo":"Ventaglio di plasma rosso"},

@@ -26,7 +26,7 @@ const textFor=(slug,p,t)=>{switch(slug){
  case 'estrattore-materia-oscura':return 'Un turno: da solo '+p.baseDamage+' HP. Con Drone attivo di pari rarità, consuma invece la riserva del Drone per curare l’alleata viva più danneggiata in proporzione agli HP massimi.';
  case 'massa-inerziale':return 'Tre turni: '+p.perCardDamage+' HP per carta effettivamente giocata nel turno avversario, contro la navicella agganciata.';
  case 'implosore-singolarita':return 'Due turni: assorbe i colpi delle altre Armi alleate; al termine colpo singolo con danni raccolti +'+p.boostPercent+'%.';
- case 'oscurita-gravitazionale':return 'Tre turni: oscura 33/66/100% del campo. '+p.baseDamage+' HP per carta coperta, un solo bersaglio. Carte non consumate. Tenebre Infinite aggiunge i due scarti al terzo turno.';
+ case 'oscurita-gravitazionale':return 'Tre turni: oscura 33/66/100% del campo. '+p.baseDamage+' HP per carta coperta, un solo bersaglio. Carte non consumate. Amplificatore Ombriscarto aggiunge i due scarti al terzo turno.';
  case 'tenebre-infinite':return 'Solo insieme a Generatore di Oscurità Gravitazionale al suo terzo turno; conta anche entrambi gli scarti, senza rimuoverli. Nessuno sparo autonomo.';
  default:throw Error('Arma nuova senza descrizione: '+slug);
 }};

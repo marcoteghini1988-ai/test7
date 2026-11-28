@@ -65,7 +65,7 @@ export const TACTICAL_SPECIALS=Object.freeze({
  'tactic-kinetic':{name:'Carica cinetica',kind:'offense',help:'+6 danni alla barriera nel prossimo scontro'},
  'tactic-impact':{name:"Schermo d'urto",kind:'defense',help:'Riduce del 20% il pacchetto sulla barriera'},
  'support-shield-repair':{name:'Riparazione scudo',kind:'support',help:'+20 HP alla barriera se il generatore è attivo'},
- 'shot-piercing':{name:'Colpo perforante',kind:'offense',help:'Bypassa intercettazione scudiera sul 20% del pacchetto, non le firme'},
+ 'shot-piercing':{name:'Tiro Tagliascorta',kind:'offense',help:'Bypassa intercettazione scudiera sul 20% del pacchetto, non le firme'},
  'shot-ion':{name:'Impulso ionico',kind:'control',help:'Se la barriera nemica subisce danno, l’intercettazione delle scudiere si riduce nello scontro successivo'},
  'tactic-numeric-recycle':{name:'Ricambio numerico',kind:'support',help:'Scarta fino a due carte numeriche a fine scontro e ripescale'},
  [LEGACY_DICE_CARD]:{name:'Dado Quantico',kind:'quantum',help:'Richiede 3 categorie valide differenti e una carta speciale autentica. Consuma carica e carta per il lancio.'},

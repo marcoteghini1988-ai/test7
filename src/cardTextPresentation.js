@@ -41,11 +41,12 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   ...(!definition.fused?[definition.catalogSupportId]:[])]
   .find(key=>dictionary.catalogNames?.[key]);
  if(nameKey){
-  const descriptionKey=nameKey.startsWith('ET-REFRIGERANT-EQ-')?'ET-REFRIGERANT-EQ':nameKey;
+  const descriptionKey=nameKey.startsWith('ET-REFRIGERANT-EQ-')?'ET-REFRIGERANT-EQ':
+    nameKey.startsWith('ET-RADIANT-ATT-')?'ET-RADIANT-ATT':nameKey;
   const translated=dictionary.catalogDescriptions?.[descriptionKey];
   const kind=definition.effectSpec?.type==='shipFusion'?'shipFusion':
    definition.kind||(nameKey.startsWith('support-')?'support':
-    nameKey==='T01'||nameKey==='T03'||nameKey==='terrain-ionic'?'terrain':null);
+    nameKey==='T01'||nameKey==='T03'||nameKey.startsWith('terrain-')?'terrain':null);
   return {name:dictionary.catalogNames[nameKey],
    description:translated?format(translated,{percent:definition.attackPercent,amount:definition.amount}):
     definition.description||definition.effectProposed,

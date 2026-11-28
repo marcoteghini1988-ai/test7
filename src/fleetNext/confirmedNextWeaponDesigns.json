@@ -81,7 +81,7 @@
     "Le due navicelle di supporto non attaccano autonomamente. Applicare protezione, Difese, Trappole e affinità standard salvo eccezioni esplicitamente approvate.",
     "Durate in turni propri, salvo reazione al turno avversario o secondi di tempo proprio indicati.",
     "Evoluzioni dalla rarità iniziale verso Leggendaria senza inventare nuove meccaniche, eccetto differenze espressamente approvate.",
-    "Le coppie hanno grado compatibile secondo la regola generale; per Tenebre Infinite la compatibilità Epica/Leggendaria è da risolvere e non deve essere inventata.",
+    "Le coppie hanno grado compatibile secondo la regola generale; per Amplificatore Ombriscarto la compatibilità Epica/Leggendaria è da risolvere e non deve essere inventata.",
     "Nomi e ID di questo file sono identificatori di progetto, non sostituiscono alcuna carta esistente.",
     "Rarità e durate null significano non definite; non indovinare automaticamente.",
     "Prima di attivare ciascuna famiglia verificare ogni condizione, bersaglio e rarità e realizzare/approvare illustrazione, VFX, SFX, aptica secondo le regole ufficiali."
@@ -601,7 +601,7 @@
     {
       "id": "weapon-design-20261126-gravity-tenebre-infinite",
       "elementId": "gravity",
-      "name": "Tenebre Infinite",
+      "name": "Amplificatore Ombriscarto",
       "rarities": [
         "Leggendaria"
       ],

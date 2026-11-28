@@ -39,7 +39,7 @@ const base=[
  makeArena('resonance','Camera di Risonanza','RISONANZA',effectValues(['resonance']))
 ];
 const bossNames=[
- 'Bastione della Terra','Forgia di Marte','Corona di Venere','Anelli di Saturno',
+ 'Bastione della Terra','Fucina Marterossa','Corona di Venere','Anelli di Saturno',
  'Tempesta di Urano','Abisso di Nettuno','Ombra di Plutone','Ghiacci di Europa',
  'Orizzonte di Proxima b','Frattura di Haumea','Cuore di Io','Cripta di Encelado'
 ];

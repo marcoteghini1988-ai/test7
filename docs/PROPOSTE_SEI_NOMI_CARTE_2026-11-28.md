@@ -1,5 +1,11 @@
 # Sei rinomine scelte — screening ampliato del 28 novembre 2026
 
+Aggiornamento successivo: per distinguere i due Terreni con effetti diversi,
+`terrain-ionic` è stato rinominato **Cielo Ionoscarico**. `T03` conserva
+**Tempesta Nembofranta**. Le altre cinque famiglie di questo documento
+restano come scelte e applicate. Mappatura in
+`docs/RINOMINE_16_NOMI_NON_PERSONAGGI_2026-11-28.md`.
+
 **Versione corrente: sei alternative scelte dall'autore con «prosegui» e
 applicate ai cataloghi e ai testi del gioco.** La richiesta dell'autore
 è «controlla più che puoi prima di propormele». Le revisioni precedenti sono
@@ -10,7 +16,7 @@ nomi nuovi. Base del progetto controllata: `5cb10dd9432c9fab09c3d2fa002c08469ad7
 
 | Nome precedente | Nome IT scelto | Forma EN controllata | Categoria / ID |
 | --- | --- | --- | --- |
-| Tempesta Ionica | Tempesta Nembofranta | Nembofranta Storm | Terreno; `T03`, `terrain-ionic` |
+| Tempesta Ionica | Tempesta Nembofranta | Nembofranta Storm | Terreno storico `T03`; il PvP `terrain-ionic` ora è Cielo Ionoscarico |
 | Velo Aurora | Velo Risanestro | Risanestro Veil | Supporto `N00`, compresa l'etichetta derivata della fusione |
 | Marea Primordiale | Marea Talassofluente | Talassofluente Tide | Terreno Acqua equilibrato; `ET-REFRIGERANT-EQ-C/R/E/L` |
 | Rosa di cristallo | Raggiera Trispetalica | Trispetalica Ray Array | Strategia esclusiva `nx-c02-10` |

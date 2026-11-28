@@ -823,7 +823,7 @@
       "shipId": "R04",
       "type": "Difesa",
       "minShipLevel": 1,
-      "name": "Esca abissale",
+      "name": "Esca Deviaonda",
       "effectText": "Scegli una tua unità operativa: il prossimo attacco ordinario a un’altra tua unità deve colpire quella scelta.",
       "rules": "Non blocca Aggiramenti verso la madre. Devia solo il bersaglio principale; gli altri colpi restano sui bersagli dichiarati.",
       "requirements": "Nessun supporto o riserva aggiuntivi richiesti.",

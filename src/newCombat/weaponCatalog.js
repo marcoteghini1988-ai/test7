@@ -1321,7 +1321,7 @@ export const ARSENAL_48 = Object.freeze([
   },
   {
     "id": "es_legendary_heavy_03",
-    "name": "Portale del Nulla",
+    "name": "Cannone Varcovuoto",
     "rarity": "Leggendaria",
     "rarityKey": "legendary",
     "rarityColor": "#facc15",

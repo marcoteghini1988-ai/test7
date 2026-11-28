@@ -25,6 +25,19 @@ collegare i renderer condivisi e collaudare nella copia StackBlitz
 esistente, con suono e controlli A/B. La vibrazione fisica resta da
 verificare su telefono.
 
+## Sedici ulteriori nomi non Personaggio — 28/11/2026
+
+L'autore ha autorizzato l'applicazione dei nomi proposti dopo lo screening.
+La mappatura degli ID, delle due coppie di Terreni con funzioni distinte,
+della passiva R04 e dello stato delle ricerche è in
+`docs/RINOMINE_16_NOMI_NON_PERSONAGGI_2026-11-28.md`. La modifica preserva
+ID, effetti, rarità, valori e grafica. Le sedici forme nuove hanno ricerche
+web IT/EN e sulle parti coniate senza omonimie identiche evidenti, ma non
+una verifica nominativa completa nei registri ufficiali; non presentarle
+come marchi certificati liberi. Le sei proposte intermedie ritirate non
+devono sostituire i sei nomi scelti nel blocco seguente. Il titolo
+commerciale resta da decidere alla fine del progetto.
+
 ## Preferenza dell'autore sullo stile dei nomi — 28/11/2026
 
 L'autore non gradisce la ricorrenza di «qua», «que» e «qui» nei nomi inventati.

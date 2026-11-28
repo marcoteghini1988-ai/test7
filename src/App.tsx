@@ -1956,10 +1956,10 @@ const ALL_ABILITIES = Object.freeze([
     bgGradient: 'linear-gradient(135deg, rgba(6, 78, 59, 0.9), rgba(15, 23, 42, 0.95))'
   },
 
-  // 3. MAZZO SUPREMO: ECLISSI SUPREMA (CAPSULA FINALE 600 â­)
+  // 3. MAZZO SUPREMO: RINASCITA DEI MANUFATTI (CAPSULA FINALE 600 â­)
   {
     id: 'supreme_eclipse',
-    name: 'Eclissi Suprema (Signore dei Manufatti)',
+    name: 'Rinascita dei Manufatti (Signore dei Manufatti)',
     element: 'Cosmo',
     type: 'capsule_exclusive',
     tier: 3,
@@ -2022,7 +2022,7 @@ const PLANET_BOSS_RELICS = Object.freeze({
   17: { id: 'relic_p17', planetNum: 17, name: 'Reliquia Cinetica', planetName: 'Haumea', color: '#84cc16', glow: 'rgba(132, 204, 22, 0.75)', desc: 'Ellissoide cinetico ad asse di rotazione ultra-rapida di Vamor Vemarquil, Sacrificatore degli Scarti.' },
   18: { id: 'relic_p18', planetNum: 18, name: 'Reliquia della Discordia', planetName: 'Eris', color: '#f97316', glow: 'rgba(249, 115, 22, 0.75)', desc: 'Scheggia tachionica asimmetrica a campo entropico dell\'EntitÃ .' },
   19: { id: 'relic_p19', planetNum: 19, name: 'Reliquia Vulcanica', planetName: 'Io', color: '#ef4444', glow: 'rgba(239, 68, 68, 0.75)', desc: 'Camera magmatica al plasma sulfureo attivo di Odelio Vencaril, Divoratore delle Scorie.' },
-  20: { id: 'relic_p20', planetNum: 20, name: 'Reliquia del Vuoto', planetName: 'Encelado', color: '#00f2fe', glow: 'rgba(0, 242, 254, 0.75)', desc: 'SingolaritÃ  criomagnetica allo zero assoluto di Irelvo Gernavul, Interdittore d’Armi.' }
+  20: { id: 'relic_p20', planetNum: 20, name: 'Reliquia Nullospira', planetName: 'Encelado', color: '#00f2fe', glow: 'rgba(0, 242, 254, 0.75)', desc: 'SingolaritÃ  criomagnetica allo zero assoluto di Irelvo Gernavul, Interdittore d’Armi.' }
 });
 
 

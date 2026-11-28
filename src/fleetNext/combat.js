@@ -1866,7 +1866,7 @@ function activateSharkCard(b,who,def,ctx,events,order={},source=null){
   const units=sharkOperationalUnits(side,b.ply);
   const target=pick(units,order.sharkDecoyKind,order.sharkDecoyId);
   const defense=side.defenses.find(d=>d.source===source);
-  if(!target||!defense)throw Error('Esca abissale: bersaglio non valido');
+  if(!target||!defense)throw Error('Esca Deviaonda: bersaglio non valido');
   defense.sharkDecoyKind=target.kind;defense.sharkDecoyId=target.unit.id;
   note('Attira il prossimo attacco ordinario su '+target.unit.name,{
    targetKind:target.kind,targetId:target.unit.id});
@@ -3825,7 +3825,7 @@ function redirectSharkDecoy(b,ctx,events,target){
  if(!lure||lure.unit.id===target.unit.id)return target;
  ctx.sharkLureUsed=true;discardDefense(defender,d.source);
  events.push(emit(b,other(ctx.who),'shark-lure',
-  'Esca abissale sposta il colpo principale su '+lure.unit.name,{
+  'Esca Deviaonda sposta il colpo principale su '+lure.unit.name,{
    cardId:d.id,fromTargetId:target.unit.id,targetKind:lure.kind,targetId:lure.unit.id}));
  return {kind:lure.kind,unit:lure.unit,redirected:true};
 }

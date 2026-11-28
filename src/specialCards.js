@@ -29,7 +29,7 @@ export const SPECIAL_CARD_CATALOG=Object.freeze({
    family:'fusion',mode:'triad',description:'Aggancia le due scudiere alla madre: fuoco madre potenziato e protezione reale. Richiede entrambe le scudiere.'}),
  'tactical-cover':Object.freeze({type:'tactical-cover',name:'Copertura Tattica',short:'COPERTURA',
    family:'defense',description:'La prima scudiera protegge la madre dal prossimo colpo consumando il proprio scudo.'}),
- 'shot-piercing':Object.freeze({type:'shot-piercing',name:'Colpo Perforante',short:'PERFORANTE',
+ 'shot-piercing':Object.freeze({type:'shot-piercing',name:'Tiro Tagliascorta',short:'TAGLIASCORTA',
    family:'volley',description:'Il prossimo tiro allo scudo madre aggira parte della scorta, MAI le firme dei vitali.'}),
  'shot-ion':Object.freeze({type:'shot-ion',name:'Impulso Ionico',short:'IONICO',
    family:'volley',description:'Un colpo effettivo allo scudo madre riduce per poco tempo le intercettazioni automatiche nemiche.'}),

@@ -30,7 +30,7 @@ test('le sei armi rare ufficiali usano i danni per livello previsti dal catalogo
  assert.equal(newVessel('R04',1).weapons.length,2);
 });
 
-test('Fulmine Incrociato richiede ♠ e ♣ simultanei e usa soltanto le munizioni ♠',()=>{
+test('Scaricatore Bifolgore richiede ♠ e ♣ simultanei e usa soltanto le munizioni ♠',()=>{
  const ship=side(['R02']);
  for(const hand of [cards(8,'♠',3,'♥'),cards(8,'♠',3,'♠'),cards(8,'♣',3,'♦')])assert.ok(!previewVolley(ship,hand).shots.some(s=>s.weaponId==='W11'));
  const hand=cards(8,'♠',3,'♣'),before=structuredClone(ship),volley=previewVolley(ship,hand);
