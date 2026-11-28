@@ -39,6 +39,21 @@ I valori Acqua 5/6/7/8% vengono dal catalogo. I quattro PNG PvP recuperati
 per il test sono quelli già versionati, senza modifiche. Non usare i
 filmati precedenti come verifica visiva automatica di queste rinomine.
 
+Codice rinomine: `a1779e9045403eaea08b181566d1ec5a9128becc` su main.
+StackBlitz: sincronizzati 812 sorgenti, 23 aggiornamenti; le sette schede
+e i terreni ambientali sono stati letti in EN/IT con la plancia ufficiale
+in uno scenario temporaneo di verifica. Stessi URL delle sette immagini
+al cambio lingua. I titoli lunghi nella mano usano il troncamento esistente;
+nomi completi in tooltip/etichette accessibili. Alcune etichette HUD e i
+comandi generali restano in IT: non dichiarare tutta l'app localizzata.
+**Avvio persistente StackBlitz NON aggiornato con successo:** Save ha
+mostrato errore del servizio e i reload hanno ripreso il precedente
+`9fd9a4652d4ab67af25b08369a021c49fd3920ca`; il tentativo a sync fermo non
+ha confermato il nuovo riferimento. Distinguere la copia in esecuzione
+aggiornata dal package salvato. La versione canonica nuova è su GitHub;
+non dichiararla persa e non attestare la persistenza in base al solo
+pulsante Save disabilitato. Dettagli nel documento delle sei rinomine.
+
 ## Due nomi Arma approvati — 28/11/2026
 
 L'autore ha confermato con «si» **Cannone Quervaldissio** / **Quervaldissio

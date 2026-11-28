@@ -233,9 +233,39 @@ aggiunti o controllati in questo intervento.
 - Compilazione TypeScript/Vite riuscita nella modalità asset remoti del
   progetto. Nessuna nuova registrazione audiovisiva o verifica aptica.
 
-Il controllo della rinomina nelle viste in esecuzione è distinto da questi
-test; i precedenti video StackBlitz non attestano automaticamente i nuovi
-nomi. La grafica provvisoria delle schede resta tale.
+### Riscontro nelle viste in esecuzione
+
+Codice salvato su `test7/main`: `a1779e9045403eaea08b181566d1ec5a9128becc`.
+Nella copia StackBlitz esistente il sincronizzatore ha verificato 812
+sorgenti e aggiornato i 23 file del commit. È stato aperto uno scenario
+temporaneo di lettura che monta direttamente `OfficialFleetBattle3D`, con
+le sette schede nella mano e i due supporti reali; nessun renderer di
+battaglia alternativo e nessuna modifica al profilo salvato.
+
+Osservati titoli, categorie, effetti e rarità EN/IT delle due Strategie,
+delle quattro varianti Acqua e della Carta Fusione. Le informazioni di
+Nembofranta e Brinavolta cambiano nome e testo nelle due lingue; il Terreno
+Acqua Leggendario mostra +8% anche nella finestra delle regole. Il supporto
+espone Velo Risanestro / Risanestro Veil nella scena. Le sette immagini
+della mano hanno mantenuto gli stessi URL dopo il cambio lingua.
+
+È stata ispezionata la disposizione effettiva sulla plancia verticale.
+Nella mano compatta i titoli lunghi seguono il troncamento già previsto;
+il nome completo resta nel titolo e nell'etichetta accessibile della carta.
+Non si afferma che esistano nuovi fronti HD o che tutta l'interfaccia del
+gioco sia tradotta: i comandi generali e alcune etichette HUD restano in IT.
+La grafica provvisoria delle schede resta tale. Non è un nuovo collaudo
+completo delle meccaniche, un video degli effetti o una prova aptica.
+
+**Limite del salvataggio StackBlitz:** l'editor ha mostrato «Unexpected
+error occurred. Try to save the project later or download it to not lose
+the changes.» e il ricaricamento ha ripreso il riferimento precedente
+`9fd9a4652d4ab67af25b08369a021c49fd3920ca`. Il successivo aggiornamento
+del solo riferimento, con avvio fermo, non ne ha confermato la persistenza;
+non è stato ripetuto in ciclo. La prova sopra usa il commit nuovo nella
+copia in esecuzione; **il nuovo avvio persistente non è verificato**.
+Le modifiche canoniche e questo resoconto sono conservati in GitHub.
+I video delle versioni precedenti non vengono usati come prova dei nomi nuovi.
 
 ---
 
