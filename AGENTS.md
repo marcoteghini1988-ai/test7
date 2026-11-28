@@ -1,5 +1,19 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Preferenza dell'autore sullo stile dei nomi — 28/11/2026
+
+L'autore non gradisce la ricorrenza di «qua», «que» e «qui» nei nomi inventati.
+Per le prossime proposte evitare questi suoni e preferire nomi scorrevoli,
+pronunciabili e coerenti con l'effetto della carta. Le sei proposte del lotto
+successivo alle due Armi non sono approvate: sono da rivedere secondo questa
+preferenza. Le due rinomine Arma già approvate sotto restano valide, senza
+modifiche automatiche. La revisione linguistica e i controlli effettivamente
+riusciti sono in `docs/PROPOSTE_SEI_NOMI_CARTE_2026-11-28.md`.
+La ricerca fonetica della nuova revisione è incompleta per un errore 403 di
+Madrid Monitor: non presentare i nuovi candidati come già verificati integralmente
+o già inseriti nel gioco. Nessuna rinomina delle sei famiglie prima della scelta
+dell'autore.
+
 ## Due nomi Arma approvati — 28/11/2026
 
 L'autore ha confermato con «si» **Cannone Quervaldissio** / **Quervaldissio

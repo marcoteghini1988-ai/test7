@@ -1,4 +1,72 @@
-# Sei proposte di rinomina da approvare — 28 novembre 2026
+# Proposte di rinomina — revisione dello stile del 28 novembre 2026
+
+L'autore ha chiesto di evitare la ricorrenza dei suoni **qua, que, qui** e di
+preferire nomi più naturali da pronunciare. Le sei proposte linguistiche
+precedenti sono superate; la loro ricerca rimane sotto come storico e non si
+trasferisce automaticamente ai nuovi candidati. Nessuna delle sei famiglie
+è stata rinominata nel gioco.
+
+## Nuove bozze linguistiche — non approvate
+
+| Nome attuale | Nuova bozza IT | Eventuale forma EN | Categoria |
+| --- | --- | --- | --- |
+| Tempesta Ionica | Tempesta Nemboradica | Nemboradica Storm | Terreno |
+| Velo Aurora | Velo Rilavennio | Rilavennio Veil | Supporto |
+| Marea Primordiale | Marea Ondalvessa | Ondalvessa Tide | Terreno Acqua equilibrato |
+| Rosa di cristallo | Raggiera Trifiorente | Trifiorente Ray Array | Strategia |
+| Convergenza astrale | Convergenza Bistellante | Bistellante Convergence | Strategia |
+| Distesa Gelida | Banchisa Brinargentea | Brinargentea Icefield | Terreno |
+
+Categorie, funzioni, ID, evoluzioni, valori e immagini sono quelli descritti nel
+controllo precedente sotto. Questa è una revisione del nome, non una proposta di
+nuova meccanica. Avelindria, valutato solo internamente come alternativa, è stato
+scartato perché già usato come nome di un carattere tipografico.
+
+## Controlli riusciti della nuova revisione
+
+Il 28 novembre 2026 le ricerche web su nomi completi IT/EN, termini coniati e
+radici non hanno restituito corrispondenze identiche per questi sei candidati.
+Le ricerche su pagine indicizzate di Steam, itch.io, Google Play e App Store non
+sono un censimento dei rispettivi cataloghi.
+
+Radici cercate: `nemborad`, `rilavenn`, `ondalvess`, `trifiorent`, `bistellant`,
+`brinargent`, senza filtri volontari di classe, stato o paese.
+
+- UIBM, modalità contiene: per ognuna delle sei radici, messaggio «nessun
+  risultato o risultati non pubblicabili»; conservare la riserva dell'ufficio.
+- EUIPO eSearch, nome contiene: nessun risultato per ognuna delle sei radici.
+- USPTO Combined mark: nessun risultato per la query OR sulle sei radici con
+  suffisso `*`.
+- Madrid Monitor Trademark (combined): nessun risultato per le sei radici con
+  `*` in OR e per la successiva query ortografica approssimata:
+
+```text
+Nemboradica~2 OR Rilavennio~2 OR Ondalvessa~2 OR Trifiorente~2 OR Bistellante~2 OR Brinargentea~2
+```
+
+## Controllo ancora aperto — non trasformare un errore in un esito negativo
+
+La prima interrogazione fonetica Madrid Monitor su Nemboradica ha restituito
+un errore 403. Dopo un solo ricaricamento l'intera pagina ha risposto «Forbidden»
+e ha negato l'accesso. La verifica è stata interrotta: non esiste un esito
+fonetico valido per Nemboradica e le altre cinque non sono state interrogate in
+quella modalità. Gli esiti testuali/ortografici precedenti erano già stati
+letti e restano distinti dall'errore successivo.
+
+Nessuna nuova interrogazione della WIPO Global Brand Database è inclusa nella
+ricerca di questa revisione. Le verifiche della Global Brand Database riportate
+sotto riguardano soltanto i vecchi candidati, non i sei nuovi. La copertura di
+questa revisione è quindi diversa da quella precedente.
+
+**Stato: bozze di stile con screening testuale preliminare riuscito e controllo
+fonetico ancora da completare.** Non presentare questi candidati come nomi già
+verificati integralmente, liberi, esclusivi o approvati. L'autore può valutarne
+il suono; la scelta di stile non costituisce verifica giuridica. Le due Armi già
+approvate, Cannone Quervaldissio e Turbina Svarquendica, restano invariate.
+
+---
+
+## Ricerca precedente — sei proposte superate per preferenza di stile
 
 Stato: **proposte, non approvate e non applicate alle carte**. Questo documento
 registra una ricerca preliminare sui nomi; non certifica libertà d'uso o esclusività.
