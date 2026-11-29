@@ -70,7 +70,6 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 
 
 import HomeScreen from './HomeScreen';
-import HomeTunnel3D from './HomeTunnel3D';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
 
@@ -7168,9 +7167,6 @@ function App() {
 
 
   const remainingEliteMatches = Math.max(0, maxDailyEliteMatches - eliteMatchesPlayedToday);
-  // Explicit review route; the ordinary home stays available without this flag.
-  const homeTunnelPreview = typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('home3d') === '1';
 
 
   // --------------------------------------------------------------------------
@@ -7178,11 +7174,11 @@ function App() {
   // --------------------------------------------------------------------------
   return (
     <div className="app-viewport-916">
-      {step !== 'game' && !(step === 'home' && homeTunnelPreview) && <DeepSpaceUniverseCanvas currentEnvironmentId={equippedEnvironment} />}
+      {step !== 'game' && <DeepSpaceUniverseCanvas currentEnvironmentId={equippedEnvironment} />}
 
 
                 {/* Header Risorse Compatto Superiore */}
-      {step !== 'game' && !(step === 'home' && homeTunnelPreview) && (
+      {step !== 'game' && (
         <ResourceHeader
           nickname={nickname}
           level={level}
@@ -7210,7 +7206,7 @@ function App() {
 
 
       {/* Widget Monitoraggio Cantiere a 2 Slot Attivi in Home */}
-      {step === 'home' && !homeTunnelPreview && forgeQueue.length > 0 && (
+      {step === 'home' && forgeQueue.length > 0 && (
         <ActiveForgeWidget
           queue={forgeQueue}
           onRush={handleRushForge}
@@ -7277,18 +7273,7 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        homeTunnelPreview ? <HomeTunnel3D
-          onOpenAdventure={() => setStep('adv')}
-          onOpenLoadout={() => setShowPersonalLoadout(true)}
-          onOpenShop={() => {
-            setShopOpenedFromLoadout(false);
-            setUnifiedShopDefaultTab('decks');
-            setShowUnifiedShop(true);
-          }}
-          onOpenPvP={() => setShowPvPChannelModal(true)}
-          onOpenBounties={() => setShowBountiesModal(true)}
-          onOpenBetting={() => setPendingBetTier(1)}
-        /> : <HomeScreen
+        <HomeScreen
           nickname={nickname}
           level={level}
           maxPlayerHp={maxPlayerHp}

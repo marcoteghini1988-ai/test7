@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 
 export const REPOSITORY='marcoteghini1988-ai/test7';
 const API='https://api.github.com/repos/'+REPOSITORY;
-const ROOT_FILES=new Set(['package.json','package-lock.json','index.html','home3d.html','vite.config.ts',
+const ROOT_FILES=new Set(['package.json','package-lock.json','index.html','vite.config.ts',
  'tsconfig.json','tsconfig.app.json','tsconfig.node.json','README.md','AGENTS.md','.gitignore']);
 const IMPORTED_ART=new Set(['docs/riferimenti-carte/font/EclissiVettore-Regular.ttf']);
 export function sourcePath(name){

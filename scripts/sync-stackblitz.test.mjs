@@ -32,5 +32,4 @@ test('A corrupt download leaves all existing source files untouched',async()=>{
 test('Large archives and unsafe destinations never enter the source synchronization',()=>{
  for(const p of ['../package.json','/src/App.jsx','src/../.env.local','src\\App.jsx','asset-sources/front.part-001','public/assets/front.png','.env.local'])assert.equal(sourcePath(p),false,p);
  assert.equal(sourcePath('src/OfficialFleetBattle3D.jsx'),true);
- assert.equal(sourcePath('home3d.html'),true);
 });

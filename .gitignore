@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-home/
 .vite/
 *.tsbuildinfo
 .maglio-review.html
