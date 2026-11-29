@@ -583,6 +583,60 @@
       ],
       "redSha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "3e71325c722b0dbdc9cc9614d29241208a88852865a6096aa347db93fd613cf0",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "7772aa62153de9c5e1c1f53e704b406a2f6646f181e0c786c05e214d47790945",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "eb1e4a7b8b64bc13cddf1f58632c3bdcf906e76003079332d0a37c8792df5302",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "93e89c32b99b65bce908a719040e0cbca9c0fec6d068b28cdacb3843a1f50396",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "dfc7ae205812a9d26dbbe601f039ad04e362afeb8e1b595620f399672edd1a65",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
+      "preservedApprovedRevision": true
     }
   ]
 }
