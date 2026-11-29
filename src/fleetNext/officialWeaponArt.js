@@ -1,3 +1,4 @@
+import {THERMAL_FIRE_CARD_IDS} from '../thermalFireSpec.js';
 import {BATCH_WEAPON_CARD_IDS} from '../weaponBatchSpec.js';
 import {FIRE_OVERLOAD_CARD_IDS} from '../fireOverloadSpec.js';
 // Eclissi Stellare: fronti ufficiali approvati per Maglio, Slitta e Recuperatore.
@@ -17,6 +18,7 @@ const METAL_FRONT_ROOT=(import.meta.env?.VITE_METAL_FRONT_ROOT||ASSET_ROOT).repl
 const CHAIN_FRONT_ROOT=(import.meta.env?.VITE_CHAIN_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 const PRECISION_FRONT_ROOT=(import.meta.env?.VITE_PRECISION_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
+ ...Object.fromEntries(THERMAL_FIRE_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(FIRE_OVERLOAD_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(BATCH_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(STORM_CAPACITOR_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
@@ -59,3 +61,4 @@ export const officialWeaponFacePath=id=>OFFICIAL_WEAPON_FRONT_BY_ID[id]||null;
 const redFrontIds=new Set(redWeaponFronts);
 export const officialWeaponDisplayFacePath=id=>redFrontIds.has(id)&&OFFICIAL_WEAPON_FRONT_BY_ID[id]?
  `${ASSET_ROOT}/fleet-weapon-fronts-red/${id}.png`:officialWeaponFacePath(id);
+

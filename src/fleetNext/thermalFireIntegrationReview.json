@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-29",
+  "repository": "marcoteghini1988-ai/test7",
+  "targetBranch": "main",
+  "reviewBranch": "codex/thermal-fire-cards-20261129",
+  "status": "approved",
+  "visualApprovalReceived": true,
+  "dimensions": [
+    3072,
+    4608
+  ],
+  "compression": "PNG lossless; pixel content unchanged",
+  "defaultLocale": "en",
+  "textLayers": [
+    "en",
+    "it"
+  ],
+  "officialBattleComponent": "src/OfficialFleetBattle3D.jsx",
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli",
+      "family": "battery",
+      "rarity": "Rara",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli.png",
+        "bytes": 12116170,
+        "sha256": "3e71325c722b0dbdc9cc9614d29241208a88852865a6096aa347db93fd613cf0",
+        "gitSha": "2ec56fc5bcd791626926cb4c421d891dec2e206c"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-text-base.png",
+        "bytes": 11804745,
+        "sha256": "b3be978bad6bd0409518ac89e7d97aa6340eb95856489075f5e78a00d4736bf0",
+        "gitSha": "41a19d1fdf29dde2b69a89e067cbbb4389daf215"
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-e",
+      "family": "battery",
+      "rarity": "Epica",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-e.png",
+        "bytes": 12995223,
+        "sha256": "7772aa62153de9c5e1c1f53e704b406a2f6646f181e0c786c05e214d47790945",
+        "gitSha": "a79ad412ba8ca21ddf0615bf6b9d7d117773aeb3"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-e-text-base.png",
+        "bytes": 12673905,
+        "sha256": "21cf6e3e1308b6482d5d03fca9ff09428f55ce330b1cf32ce16d93cea19f4138",
+        "gitSha": "b24e177d4c1c82aa4e1bf946bd69f7d1a9d23bb6"
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-l",
+      "family": "battery",
+      "rarity": "Leggendaria",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-l.png",
+        "bytes": 14631985,
+        "sha256": "eb1e4a7b8b64bc13cddf1f58632c3bdcf906e76003079332d0a37c8792df5302",
+        "gitSha": "8b272d2b17793f38fb8f2a1f58b4d5bbda4641f4"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-l-text-base.png",
+        "bytes": 14311351,
+        "sha256": "1372ddd9adc61a68b5abe3b6cf9c01f2e6ba49ae2e5f15ca9ce264df21d57e21",
+        "gitSha": "9aac55e8c5e787b55cf4e076053964bd8342df1b"
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico",
+      "family": "capacitor",
+      "rarity": "Rara",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico.png",
+        "bytes": 13587449,
+        "sha256": "93e89c32b99b65bce908a719040e0cbca9c0fec6d068b28cdacb3843a1f50396",
+        "gitSha": "5aa335cbf225f12997d23895ecd8f720996c5a25"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-text-base.png",
+        "bytes": 13248175,
+        "sha256": "0fc247974746f6b884f37cfeb8c7b115b57c44b38146f2d914c2bd220690c9fd",
+        "gitSha": "0b6cdeb988ffcf884c8c4d8c8098b81265e02894"
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-e",
+      "family": "capacitor",
+      "rarity": "Epica",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-e.png",
+        "bytes": 13890692,
+        "sha256": "dfc7ae205812a9d26dbbe601f039ad04e362afeb8e1b595620f399672edd1a65",
+        "gitSha": "b5eb02aacac3bada44929fc133d5671f539b8f25"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-e-text-base.png",
+        "bytes": 13541456,
+        "sha256": "6fe81460fbbbf250aa25f77eb1587808b40d09a3368dceb6977a14c2b3734fca",
+        "gitSha": "1bcf1292a0ebacd5da89b82ca6bf04d8196e0dc2"
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-l",
+      "family": "capacitor",
+      "rarity": "Leggendaria",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-l.png",
+        "bytes": 15292050,
+        "sha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
+        "gitSha": "0386f39def185e59bc3cbd26feecde0d1a255efb"
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-l-text-base.png",
+        "bytes": 14946560,
+        "sha256": "34187e3255e554b938e8d3f63487c6ee0dc52d157439d8834e2dfbb825521ab8",
+        "gitSha": "2aa8bfd6fc3ec4359ec7d544acaebae64ae0d9da"
+      }
+    }
+  ],
+  "approvalDate": "2026-11-29",
+  "approvalQuote": "confermo",
+  "mainIntegrationAuthorized": true
+}

@@ -1,3 +1,5 @@
+import {isThermalFireKind,thermalFireVisualHit} from './thermalFireSpec.js';
+import {drawThermalFireFlight,drawThermalFireContact} from './thermalFireRenderer.js';
 import {electricFlight,electricImpact,kineticImpact} from './approvedProjectileEffects.js';
 import {drawScenicPreparation,drawScenicFlight,drawScenicContact} from './coreThunderRenderer.js';
 import {isProbeHammerKind,probeHammerVisualHit} from './probeHammerSpec.js';
@@ -609,6 +611,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(isThermalFireKind(p.kind)){const h=thermalFireVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawThermalFireFlight(air,h,elapsed,e.to,{reduced});drawThermalFireContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isFireOverloadKind(p.kind)){
   const h=fireOverloadVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});
   drawOverloadFlight(air,h,elapsed,e.to,{reduced});drawOverloadContact(air,h,elapsed-p.flightMs,point,{reduced});return;
@@ -724,3 +727,4 @@ export function drawDefenseDismantle(ctx,position,profile,elapsed,camera,{reduce
    profile.tier===3?prism[i%4]:profile.secondary,fade);
  }
 }
+

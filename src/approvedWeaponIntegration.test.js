@@ -18,8 +18,8 @@ import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 
 const integration=JSON.parse(readFileSync(new URL('./fleetNext/approvedWeaponIntegration.json',import.meta.url),'utf8'));
 const order={cards:[0],targetKind:'part',targetId:'weapons',partId:'weapons'};
-test('The 64 active fronts are verified native RGBA files, including the confirmed Ganasce revision',()=>{
- assert.equal(integration.cards.length,64);
+test('The 70 active fronts are verified native RGBA files, including the confirmed Ganasce revision',()=>{
+ assert.equal(integration.cards.length,70);
  assert.equal(integration.cards.filter(c=>c.elementId==='ionic').length,31);
  for(const c of integration.cards){
   assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id)||'/'+c.path.replace(/^public\//,''));
@@ -75,3 +75,4 @@ test('A destroyed escort gets exactly one destruction cue, on the final actual p
  assert.equal(cues.filter(c=>c.type==='weapon_hull_destroyed').length,1);
  assert.equal(cues.at(-1).type,'weapon_hull_destroyed');
 });
+

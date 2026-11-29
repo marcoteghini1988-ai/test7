@@ -1,6 +1,9 @@
+// Thermal Fire: six family-specific sequences, driven by real engine shots.
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
+ 'thermal-triple-bolt':[null,'three-distinct-fire-lobes','three-corkscrew-flame-bolts','three-braided-prismatic-fire-bolts'],
+ 'pyroballistic-spindle':[null,'single-compressed-fire-spindle','counter-rotating-pressure-spindle','faceted-containment-spindle'],
  'binary-overload-plasma':[null,null,null,'twin-plasma-pressure-burst'],
  'thermophagic-needle':[null,null,'thermal-needle-one-return','faceted-needle-three-thermal-returns'],
  'crucible-shell':[null,'bronze-ballistic-capsule','silver-rotating-shell-jacket','prismatic-stabilized-shell'],
@@ -27,6 +30,7 @@ const motifs=Object.freeze({
  'wandering-shrapnel':[null,'indexed-fragment','recoil-splinter','prismatic-fracture']
 });
 const weights=Object.freeze({
+ 'thermal-triple-bolt':.65,'pyroballistic-spindle':1,
  'binary-overload-plasma':1.1,'thermophagic-needle':.4,'crucible-shell':1.2,
  'temporal-judgment':1,'magmatic-mortar':1.2,'rotating-incinerator':.8,'plasma-burn':.3,
  'storm-capacitor-cloud':1,
@@ -104,3 +108,4 @@ export function seededUnit(seed,index){
  n=Math.imul(n^(n>>>16),0x21f0aaad);n=Math.imul(n^(n>>>15),0x735a2d97);
  return ((n^(n>>>15))>>>0)/4294967296;
 }
+

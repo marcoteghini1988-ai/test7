@@ -182,10 +182,10 @@ test('The reserved mothership attack cannot spend the charges already used by th
  assert.ok(r.events.some(e=>e.kind==='generator-skip'&&e.reason==='charging'));
  assert.deepEqual(r.battle.sides.A.energyPile,[]);
 });
-test('The live review fixture uses real charge cards and does not promote unapproved artwork',()=>{
+test('The live review fixture uses real charge cards and the six prepared HD fronts',()=>{
  for(const id of variants)for(const [capacitorFuel,left]of [['none',0],['common',0],['rare',0],['epic',1],['legendary',2],['two-rare',2]]){
   let b=createMaglioReviewBattle({cardId:id,capacitorFuel,slot:1,nowMs:0});
-  assert.equal(officialWeaponFacePath(id),null,'The rules review must not approve a card image');
+  assert.equal(officialWeaponFacePath(id),`/assets/fleet-weapon-fronts/${id}.png`,'The live fixture must use the prepared native HD front');
   for(const who of ['A','B']){
    assert.equal(b.sides[who].ships[0].id,'C01');
    b.sides[who].hand=[id];
@@ -196,3 +196,4 @@ test('The live review fixture uses real charge cards and does not promote unappr
   }
  }
 });
+
