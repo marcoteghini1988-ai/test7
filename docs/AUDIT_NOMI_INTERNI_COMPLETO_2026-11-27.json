@@ -159,7 +159,7 @@
   },
   "provisionalNonCharacterReview": {
     "asOf": "2026-11-29",
-    "status": "preliminary-screening-awaiting-author-choice-and-missing-italian-coverage",
+    "status": "historical-screening-english-labels-superseded-by-launch-language-correction",
     "source": "docs/CONTROLLO_NOMI_CARTE_2026-11-28.md",
     "runtimeNamesChanged": false,
     "families": [
@@ -223,6 +223,39 @@
       "wipo": "No new successful GBD/Madrid Monitor query claimed; previous-candidate results not transferred."
     },
     "limit": "This is neither commercial clearance nor a worldwide exclusivity finding. New proposals remain unapproved; five current non-character records in four families stay provisional. Existing approved names are preserved."
+  },
+  "englishLaunchNameReview": {
+    "asOf": "2026-11-29",
+    "source": "docs/CONTROLLO_NOMI_CARTE_2026-11-28.md",
+    "authorDirection": "Positive response to the presented proposals, with an explicit correction: launch card names must be English. Author English names first, then localize into Italian; do not retain Italian compounds merely followed by an English qualifier.",
+    "status": "new-english-phrases-proposed-identity-screened-similarity-review-open",
+    "runtimeNamesChanged": false,
+    "previousEnglishLabelsSuperseded": true,
+    "previousItalianResultsTransferred": false,
+    "families": [
+      {"ids": ["support-model-c01", "fusion-ship-c01"], "referenceIT": "Baluardo Eliovetro", "proposedEN": "Sunlit Glass Bulwark", "newEnglishWordingApproved": false},
+      {"ids": ["sys-black-hole"], "referenceIT": "Collasso Svuotafronte", "proposedEN": "Twin Front Collapse", "newEnglishWordingApproved": false},
+      {"ids": ["singularity_core"], "referenceIT": "Singolarità · Nodo Assorbifase", "proposedEN": "Singularity · Phase Absorption Node", "searchedPhrase": "Phase Absorption Node", "newEnglishWordingApproved": false},
+      {"ids": ["weapon-designed-ionic-martello-tuono"], "referenceIT": "Impattatore Ribattiscossa", "proposedEN": "Marked Echo Impactor", "newEnglishWordingApproved": false}
+    ],
+    "successfulScope": {
+      "web": "Complete phrases and selected joined/hyphenated variants; no pertinent identical full name observed. Common individual words are not claimed to be exclusive.",
+      "uibm": "Four MP phrase queries plus four AND-all-words queries on title/description, no other filters. Each returned no results OR results not publishable, using the registry's wording. Service usable again for these English queries.",
+      "euipo": "Name CONTAINS OR four phrases, no class/status filters; final criterion text and no-results reply verified. Not phonetic.",
+      "uspto": "CM OR quoted full phrases, plus Sunlitglass Bulwark and Twinfront Collapse variants; no results after loading. Not a full similarity search.",
+      "ipAustralia": "Four Word phrase queries with Single unchecked, all Word terms empty and no class/status filters; zero results each. These do not inherit the old coined-root Fuzzy/Phonetic results."
+    },
+    "excludedOrMissing": [
+      "UIBM CO search on Sunlit Glass Bulwark returned488 generic GLASS rows; excluded as negative evidence.",
+      "Initial Australian Word term attempt split phrases into individual words; excluded for the full names, then corrected using Word phrase.",
+      "UK word/image search reading timed out on an earlier candidate group and still timed out after one reload. No completed UK query for these four final phrases.",
+      "No new successful TMview/WIPO queries or Fuzzy/Phonetic comparison of the final English phrases are claimed.",
+      "Similarity review of English words/combinations remains open. No commercial clearance or global exclusivity finding."
+    ],
+    "intermediateCandidatesNotProposed": [
+      {"candidate": "Sunfracture", "similarMark": "SUBFRACTURE", "registry": "IP Australia", "record": "2558546", "classes": [35, 42], "sourceMode": "Fuzzy", "decision": "editorial rejection before proposal, not infringement finding"},
+      {"candidate": "Fieldscour", "similarMark": "Fieldscope", "registry": "IP Australia", "record": "1877781", "classes": [9, 35, 38, 41, 42], "sourceMode": "Fuzzy", "decision": "editorial rejection before proposal, not infringement finding"}
+    ]
   },
   "secondPassNameReview": [
     {

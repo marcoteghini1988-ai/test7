@@ -38,7 +38,44 @@ attivo. Non è un nuovo collaudo completo di tutti gli effetti/audio,
 né una prova della vibrazione fisica. Rapporto:
 `docs/collaudi/avvio-github-2026-11-29/VERIFICA.md`.
 
-## Quattro famiglie non Personaggio ancora da scegliere — 29/11/2026
+## I nomi della versione di lancio si progettano in inglese — 29/11/2026
+
+Correzione esplicita dell'autore dopo il lotto sottostante: «Vanno bene,
+ma perché usare parole in italiano? Le carte sono in inglese come versione
+di lancio». L'inglese è la lingua in cui progettare e controllare i nomi
+mostrati al lancio. L'italiano è una localizzazione successiva; aggiungere
+Bulwark/Collapse/Node/Impactor a un composto italiano non soddisfa questa
+preferenza. Non serve chiedere di nuovo conferma della lingua di lancio.
+
+Le vecchie proposte EN Eliovetro/Svuotafronte/Assorbifase/Ribattiscossa sono
+superate dalla correzione linguistica; conservarne lo screening come storico.
+Il riscontro positivo riguarda le proposte presentate, non approva in
+anticipo una nuova dicitura inglese. Nuove proposte per le stesse quattro
+famiglie: **Sunlit Glass Bulwark**, **Twin Front Collapse**,
+**Singularity · Phase Absorption Node**, **Marked Echo Impactor**.
+Non sono ancora applicate o scelte nella nuova formulazione EN.
+
+Controlli nuovi, senza trasferire quelli italiani: web su frasi/varianti,
+UIBM frase esatta e AND delle parole in denominazione/descrizione, EUIPO
+CONTAINS delle frasi, USPTO CM con frasi e due varianti concatenate, AU
+Word phrase con Single non selezionato. Nessun risultato per le query
+riuscite; UIBM dice «nessun risultato o risultati non pubblicabili».
+Sono controlli di corrispondenza delle diciture, non una nuova verifica
+completa dei marchi simili. UK non completato; nessuna nuova copertura
+TMview/WIPO o fonetica attestata per queste frasi. I precedenti risultati
+Fuzzy/Phonetic dei composti italiani non valgono per i nuovi nomi inglesi.
+Evidenze nel primo paragrafo di `docs/CONTROLLO_NOMI_CARTE_2026-11-28.md`
+e nel campo `englishLaunchNameReview` del registro JSON.
+
+UIBM ha ripreso a rispondere in questa sessione: non ripetere che è ancora
+in errore 503 per queste nuove frasi. La precedente ricerca CO del nome
+Sunlit Glass Bulwark ha restituito 488 voci generiche su GLASS ed è esclusa
+come ricerca negativa. In AU i Word term dividono automaticamente gli
+spazi: per le frasi è stato usato l'apposito campo Word phrase con tutti
+i Word term vuoti. Non contare il tentativo scisso come controllo riuscito.
+Nessuna modifica a Personaggi, abilità, asset, nomi runtime o dizionari.
+
+## Quattro famiglie non Personaggio — screening precedente alla correzione EN
 
 Continuazione dei controlli, senza nuove rinomine nel runtime. Proposte:
 mantenere **Baluardo Eliovetro / Eliovetro Bulwark**, anche per la Fusione;

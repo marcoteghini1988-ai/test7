@@ -1,6 +1,78 @@
 # Controllo dei nomi interni delle carte — aggiornato il 29 novembre 2026
 
-## Quattro famiglie non Personaggio ancora provvisorie — 29/11
+## Correzione della lingua di lancio — 29/11, dopo la presentazione
+
+L'autore ha risposto positivamente alle proposte, precisando che **i nomi
+delle carte devono essere in inglese nella versione di lancio**. La tabella
+precedente trattava i composti italiani come nomi propri invariabili anche
+in inglese. Questa scelta è superata: il nome di lancio si progetta prima
+in inglese e si verifica nella forma inglese; l'italiano è una localizzazione.
+Le vecchie diciture EN nella sezione storica sotto non sono da applicare.
+
+Queste sono le nuove formulazioni da valutare, non ancora inserite:
+
+| Stessa famiglia / ID | Nuovo nome EN proposto | Riferimento IT presentato all'autore |
+| --- | --- | --- |
+| Supporto `support-model-c01`, nave `C01`; Fusione `fusion-ship-c01` | **Sunlit Glass Bulwark**; il nome della Fusione deriva dalla stessa base | Baluardo Eliovetro |
+| Strategia `sys-black-hole` | **Twin Front Collapse** | Collasso Svuotafronte |
+| Modulo `singularity_core` | **Singularity · Phase Absorption Node** | Singolarità · Nodo Assorbifase |
+| Arma `weapon-designed-ionic-martello-tuono` | **Marked Echo Impactor** | Impattatore Ribattiscossa |
+
+Sono parole inglesi: la protezione di vetro illuminato, il collasso dei due
+fronti, il nodo di assorbimento di fase e il secondo impatto legato al
+marchio. I nomi descrivono le meccaniche già presenti: non aggiungono vetro
+distruttibile, assorbimento di scarti, rimbalzi o colpi automatici diversi.
+La regola sulla Sonda e sulle coperture del lotto precedente resta valida.
+
+### Nuovi controlli effettivamente eseguiti sulle diciture inglesi
+
+**Questi controlli non ereditano gli esiti delle radici italiane.** Non sono
+ancora un confronto completo dei marchi simili e non certificano esclusività.
+Per il modulo è stata cercata la frase distintiva «Phase Absorption Node»;
+il prefisso generico «Singularity» non restringe queste query contains.
+
+| Fonte | Criterio nuovo effettivamente verificato | Esito |
+| --- | --- | --- |
+| Web | Quattro frasi complete; per Sunlit Glass e Twin Front anche varianti concatenate/trattinate selezionate | Nessun nome completo identico pertinente osservato nei risultati disponibili. Le singole parole comuni compaiono in molti altri contesti; non si afferma che siano esclusive. |
+| UIBM | Denominazione/Descrizione, **frase esatta (MP)**, una query per ciascuna delle quattro frasi | Per tutte: «La ricerca impostata non ha prodotto alcun risultato o i risultati non sono pubblicabili». Va conservata anche la seconda parte del messaggio. |
+| UIBM | Stesse quattro frasi con **AND** fra le parole, senza altri criteri di classe/stato | Stesso messaggio per tutte. Questo estende il controllo oltre la sola frase contigua. |
+| EUIPO eSearch | Trade mark name CONTAINS, OR fra Sunlit Glass Bulwark, Twin Front Collapse, Phase Absorption Node, Marked Echo Impactor; nessun filtro di classe/stato | «No results were found using the criteria introduced», con tutti e quattro i criteri espliciti nel testo della pagina. Non è una query fonetica. |
+| USPTO | `CM:"Sunlit Glass Bulwark" OR CM:"Sunlitglass Bulwark" OR CM:"Twin Front Collapse" OR CM:"Twinfront Collapse" OR CM:"Phase Absorption Node" OR CM:"Marked Echo Impactor"` | «No results found» dopo il caricamento. Non copre ogni grafia o somiglianza possibile. |
+| IP Australia | **Word phrase** per ciascuna frase completa, Word term tutti vuoti, Single non selezionato, classi e stato non filtrati | **0 risultati** per ciascuna delle quattro query. Il campo ricerca la frase, non i singoli costituenti indicizzati. |
+
+UIBM è tornato utilizzabile: il vecchio 503 non si applica a queste nuove
+query riuscite. La prima query **CO** su Sunlit Glass Bulwark ha prodotto
+488 risultati generici su GLASS, ed è **esclusa come prova negativa**.
+In IP Australia il tentativo iniziale nei Word term ha diviso le frasi
+in parole diverse: non è stato usato come prova sui nomi completi.
+
+La pagina britannica per parole/immagini non ha consentito di leggere i
+risultati della query Similar su un primo gruppo di candidati: timeout
+`Runtime.evaluate` anche dopo un reload. Non è una prova di rifiuto per bot
+e **non è una query riuscita sulle quattro diciture finali**. Nessun nuovo
+confronto UK, TMview o WIPO, né fonetica/Fuzzy delle quattro frasi finali,
+è attestato qui. Restano da approfondire le somiglianze nelle parole e
+nelle combinazioni inglesi; le 500 righe UK e la fonetica australiana
+delle proposte italiane sotto restano soltanto storiche.
+
+Nel lavoro preliminare sono state scartate prima della proposta altre
+radici inglesi. In particolare, la query Fuzzy australiana su un gruppo
+intermedio ha restituito **Fieldscope**, AU1877781 (9/35/38/41/42), vicino a
+Fieldscour, e **SUBFRACTURE**, AU2558546 (35/42), vicino a Sunfracture.
+Letti denominazioni, classi e stati; non approfonditi tutti i prodotti.
+Questi esiti non appartengono alle nuove quattro frasi e non costituiscono
+un accertamento di violazione. Glasswake è stato escluso dopo il riscontro
+del gioco dello stesso nome dello studio Lion & Otter; non viene proposto.
+
+**Stato:** la preferenza per l'inglese è acquisita. Le formulazioni EN
+nuove sono proposte, con controllo nominativo preliminare rinnovato e
+confronto dei simili ancora aperto; nessuna è stata inserita nel runtime
+o nei fronti. Non chiedere una nuova approvazione del principio «lancio in
+inglese» e non attestare che l'autore abbia già visto questi quattro nomi.
+
+---
+
+## Quattro famiglie non Personaggio — screening precedente alla correzione EN
 
 **Screening preliminare documentato; proposte non applicate.** Il successivo
 «Proseguiamo» autorizza a continuare i controlli. Le tre nuove diciture qui
