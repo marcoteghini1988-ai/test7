@@ -1,3 +1,5 @@
+import {thermalFireVariant} from './thermalFireSpec.js';
+import {cancelThermalFireSounds} from './thermalFireAudio.js';
 import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {card,cardDisplayFacePath as cardFacePath,cardRole} from './fleetNext/rules.js';
 import {projectFleetSlots,projectMachineBerths} from './fleetNext/battlePresentation.js';
@@ -96,8 +98,8 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
  // durante i ricalcoli delle coordinate del ResizeObserver.
  useEffect(()=>{
   const timers=[],collisionKeys=new Set();let requested=false;
-  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>fireOverloadVariant(e.cardId));
-  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelWeaponHaptics();}};
+  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId));
+  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelWeaponHaptics();}};
   if(lance||storm||batch||fire)document.addEventListener('visibilitychange',visibility);
   const schedule=(delay,callback)=>timers.push(window.setTimeout(callback,
    Math.max(0,delay-(performance.now()-startedAt))));
@@ -150,7 +152,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   }
   for(const event of events.filter(e=>e.kind==='weapon-core-expired'))
    cue(weaponEffectProfile(event.cardId),'release',weaponExpiryStartMs(shots,shotStart),event);
-  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();}};
+  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();}};
  },[nonce,shots,shotStart]);
  useLayoutEffect(()=>{
   const root=ref.current?.closest('.f3d-approved-layout');
@@ -304,3 +306,4 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   </svg>
  </div>;
 }
+

@@ -1,5 +1,24 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Sei fronti Batteria / Condensatore preparati — 29/11/2026
+
+Sono ora preparati fronti HD inglesi e basi senza testo per Rara/Epica/Leggendaria
+sia di Three-Nozzle Thermal Battery sia di Pyroballistic Capacitor Cannon.
+Due renderer di colpo, audio e contatti specifici sono collegati alla plancia
+ufficiale e agli eventi del motore. Descrizioni e sovrapposizioni EN/IT separate.
+Il costo approvato del Condensatore resta 0/1/2 cariche Fuoco reali.
+
+Le nuove immagini ed effetti sono in revisione: non considerarli approvati
+per il solo fatto che il selettore tecnico del renderer si chiama `approved`.
+Lo stato editoriale esplicito è in `src/fleetNext/thermalFireIntegrationReview.json`;
+il registro precedente resta a 64. Proposta nello stesso repository sul ramo
+`codex/thermal-fire-cards-20261129`: scrittura diretta a `main` rifiutata dal
+controllo automatico di approvazione. `main` resta l'unica destinazione canonica;
+non aggirare il blocco, non creare fork o salvare codice soltanto in StackBlitz.
+Procedura, risorse e verifiche:
+`docs/LOTTO_BATTERIA_CONDENSATORE_FUOCO_2026-11-29.md`.
+
+
 ## Le 120 vecchie esclusive delle madri sono sospese — 29/11/2026
 
 Correzione dell'autore: le dieci carte finora create per ognuna delle dodici
@@ -1419,3 +1438,4 @@ Le sei varianti del terzo gruppo sono state collaudate sulla plancia reale
 StackBlitz: A/B, entrambi gli slot, turni successivi e condizioni Energia/
 Difesa/blocco, con video e audio a velocità nativa. Il riscontro aptico
 fisico sul telefono resta da verificare. Dettagli nel resoconto del lotto 3.
+

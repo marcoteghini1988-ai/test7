@@ -1,3 +1,5 @@
+import {isThermalFireKind,THERMAL_FIRE_KINDS} from './thermalFireSpec.js';
+import {thermalFireCue} from './thermalFireAudio.js';
 // I browser non confermano la presenza di un motore aptico: true = richiesta
 // accettata, mai prova di una vibrazione fisica. Preferenza separata dai suoni.
 import {probeHammerCue} from './probeHammerAudio.js';
@@ -11,6 +13,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(isThermalFireKind(kind))return thermalFireCue(Object.keys(THERMAL_FIRE_KINDS).find(k=>THERMAL_FIRE_KINDS[k]===kind),phase,tier).haptic;
  if(isFireOverloadKind(kind))return fireOverloadCue(Object.keys(FIRE_OVERLOAD_KINDS).find(k=>FIRE_OVERLOAD_KINDS[k]===kind),phase,tier).haptic;
  if(isBatchWeaponKind(kind))return batchWeaponCue(kind,phase,tier)?.haptic||[];
  if(kind==='storm-capacitor-cloud')return stormCue(phase,tier).haptic;
@@ -65,3 +68,4 @@ export function requestWeaponHaptic(kind,phase,tier,{nav=globalThis.navigator,
  try{return result(nav.vibrate(pattern)?'requested':'rejected');}
  catch{return result('unsupported');}
 }
+
