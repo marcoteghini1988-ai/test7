@@ -72,6 +72,10 @@
 .exploration-deck-row { margin-top: 14px; }
 .exploration-deck-row button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px; background: #202d42; color: #fff5e2; border: 1px solid #977951; border-radius: 12px; text-align: left; cursor: pointer; }
 .exploration-deck-row img { display: block; object-fit: cover; border-radius: 4px; }
+.exploration-deck-art { position: relative; flex: 0 0 42px; width: 42px; height: 62px; display: grid !important; place-items: center; border: 1px solid #bd9871; border-radius: 4px; background: radial-gradient(circle, #263a57, #101a2b); }
+.exploration-deck-art::before { content: '◈'; position: absolute; color: #d5ac70; font-size: 25px; }
+.exploration-deck-art img { position: relative; z-index: 1; width: 100%; height: 100%; }
+.exploration-deck-art img[hidden] { display: none; }
 .exploration-deck-row span { display: flex; flex-direction: column; gap: 3px; }
 .exploration-deck-row small, .exploration-aces > span { color: #c8ced7; font-size: 12px; }
 .exploration-deck-row strong { font-size: 15px; }
