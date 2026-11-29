@@ -15,6 +15,10 @@ il registro precedente resta a 64. Proposta nello stesso repository sul ramo
 `codex/thermal-fire-cards-20261129`: scrittura diretta a `main` rifiutata dal
 controllo automatico di approvazione. `main` resta l'unica destinazione canonica;
 non aggirare il blocco, non creare fork o salvare codice soltanto in StackBlitz.
+Collaudo StackBlitz effettivo sul commit `45d8523331a33528766a2ac74fb2dce4eb1b6ecd`,
+849 sorgenti: tutte le varianti, entrambi i lati, due slot, Energia 2→0 / 3→1 / 4→2,
+Difesa e mancato consumo a fuoco disabilitato. Video reale 900×1600 con audio, 187 s.
+89 test mirati e build passati; revisione estetica dell’autore ancora pendente.
 Procedura, risorse e verifiche:
 `docs/LOTTO_BATTERIA_CONDENSATORE_FUOCO_2026-11-29.md`.
 

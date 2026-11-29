@@ -54,8 +54,9 @@ Test mirati su entrambe le parti e i due slot: colpi reali, copertura, Difesa,
 pagamento e residui Energia, geometria finita, sincronizzazione, testi e PNG.
 Controlli TypeScript e build Vite dell'app e della pagina di battaglia.
 La vibrazione fisica sul telefono dell'autore richiede prova sul dispositivo.
-Il rapporto del collaudo dal vivo va aggiunto dopo la registrazione effettiva;
-non dedurlo dalla compilazione o dai test automatici.
+Collaudo dal vivo completato sul commit `45d8523331a33528766a2ac74fb2dce4eb1b6ecd`,
+849 sorgenti verificati nel monitor StackBlitz esistente. Rapporto:
+`docs/collaudi/thermal-fire-2026-11-29/VERIFICA_STACKBLITZ.md`.
 
 ## Pubblicazione
 
