@@ -1,19 +1,17 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {GENERAL_CARDS,EXCLUSIVE_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,DISMANTLE_CARDS,ENERGY_CARDS,
- eligibleExclusives,exclusiveUnlocked,shipMaxLevel,cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
+import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,DISMANTLE_CARDS,ENERGY_CARDS,
+ cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
 import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
  MAX_WEAPON_INVENTORY_COPIES} from './fleetNext/nextDeckLoadout.js';
-import {describeEffect,canUpgradeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
+import {describeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
-import {exclusiveRarityAtLevel,exclusiveRarityMilestones} from './fleetNext/exclusiveEvolution.js';
 import {readShipCollection} from './shipCollection.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription} from './cardTextPresentation.js';
 import {useCardTextLocale} from './CardTextLayer.jsx';
 import {cardCategoryColor,cardCategoryLabel} from './fleetNext/cardCategory.js';
-import {readFleetInventory,writeFleetInventory,
- upgradeFleetExclusive,exclusiveUpgradeCost} from './fleetNext/collection.js';
+import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
 const box={padding:'9px',background:'#071a2de9',border:'1px solid #36678c',borderRadius:'8px',color:'#e3f2ff'};
 const btn={background:'#17496b',color:'white',border:'1px solid #79a9c9',borderRadius:'6px',padding:'7px 9px',fontSize:'11px',fontWeight:700};
 const small={fontSize:'11px',color:'#a4c7dd'};
@@ -45,12 +43,12 @@ function FleetCardArt({id,name,grade=1,large=false}){
 }
 
 
-export default function FleetCollectionWorkshop({initialTab='exclusive'}){
+export default function FleetCollectionWorkshop({initialTab='generic'}){
  useCardTextLocale();
- const allowed=['exclusive','generic','characters','boss'];
+ const allowed=['generic','characters','boss'];
  const [inventory,setInventory]=useState(()=>readFleetInventory());
  const [selectedDeck,setSelectedDeck]=useState(()=>readNextDeckSelection());
- const [tab,setTab]=useState(allowed.includes(initialTab)?initialTab:'exclusive');
+ const [tab,setTab]=useState(allowed.includes(initialTab)?initialTab:'generic');
  const [notice,setNotice]=useState('');
  const [motherId,setMotherId]=useState(()=>readFleetInventory().equippedMother);
  const [terrainElement,setTerrainElement]=useState('plasma');
@@ -110,7 +108,7 @@ export default function FleetCollectionWorkshop({initialTab='exclusive'}){
   const result=saveNextDeckSelection(inventory,activeMother,motherLevel,current);
   if(!result.ok){setNotice(result.reason);return;}
   setSelectedDeck(result.deck);
-  setNotice('Nuovo mazzo salvato · '+(deckInfo.exclusiveCount+current.length)+'/40');
+  setNotice('Nuovo mazzo salvato · '+current.length+'/40');
  }
  function genericCardTile(c){
   const owned=inventory.owned[c.id]||0,equipped=deckInfo.baseDeck.filter(id=>id===c.id).length;
@@ -141,70 +139,28 @@ export default function FleetCollectionWorkshop({initialTab='exclusive'}){
    </div>
   </div>;
  }
- const exclusives=eligibleExclusives(activeMother,motherLevel).filter(c=>
-  Object.hasOwn(EXCLUSIVE_CARDS,c.id)&&!c.id.startsWith('prog-'));
- const lockedExclusives=Object.values(EXCLUSIVE_CARDS).filter(c=>c.shipId===activeMother&&
-  !exclusives.some(unlocked=>unlocked.id===c.id));
- const actualUnlockLevel=c=>{
-  const max=shipMaxLevel(activeMother)||5;
-  for(let level=1;level<=max;level++)if(exclusiveUnlocked(c.id,activeMother,level))return level;
-  return null;
- };
- function upgrade(id){
-  const result=upgradeFleetExclusive(inventory,id,activeMother,motherLevel);
-  if(!result.ok){setNotice(result.reason||'Potenziamento non disponibile');return;}
-  try{setInventory(writeFleetInventory(result.inventory));setNotice('Carta esclusiva potenziata al grado '+result.grade);}
-  catch(e){setNotice('Salvataggio non riuscito: '+e.message);}
- }
  return <div style={{...box,display:'flex',flexDirection:'column',gap:'9px',minHeight:'310px',fontSize:'12px'}}>
   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:7,flexWrap:'wrap'}}>
    <div><strong style={{fontSize:14}}>CARTE DELLA FLOTTA</strong>
-    <div style={small}>10 esclusive per madre · {Object.keys(GENERAL_CARDS).length} Personaggi generali · {Object.keys(BOSS_CARDS).length} Boss</div></div>
+    <div style={small}>{Object.keys(GENERAL_CARDS).length} Personaggi generali · {Object.keys(BOSS_CARDS).length} Boss</div></div>
    <strong style={{color:'#ffe394'}}>✦ {locale(inventory.credits)} Crediti Stellari</strong>
   </div>
-  <p style={small}>Il nuovo mazzo contiene fino a 40 carte totali: le esclusive sbloccate della madre si aggiungono automaticamente, le generiche vengono scelte dalla collezione. Le vecchie carte ritirate restano archiviate.</p>
+  <p style={small}>Il mazzo contiene fino a 40 carte scelte dalla collezione.</p>
   <details style={small}><summary style={{cursor:'pointer',color:'#d5ecff'}}>Come si leggono gli effetti</summary>
    <ul style={{paddingLeft:18,lineHeight:1.45}}>{SIMPLE_RULES.map(rule=><li key={rule}>{rule}</li>)}</ul></details>
   <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
-   {[['exclusive','Esclusive'],['generic','Mazzo · Generiche'],['characters','Personaggi'],['boss','Personaggi Boss']].map(([id,label])=>
+   {[['generic','Mazzo · Carte'],['characters','Personaggi'],['boss','Personaggi Boss']].map(([id,label])=>
     <button key={id} style={{...btn,background:tab===id?'#236d9a':'#122e4a'}}
      onClick={()=>{setTab(id);setNotice('');}}>{label}</button>)}
   </div>
   {notice&&<div role="status" style={{...small,color:'#ffe1a7'}}>{notice}</div>}
-  {tab==='exclusive'&&<div style={{display:'flex',flexDirection:'column',gap:7}}>
-   <label style={small}>Navicella posseduta:
+  {tab==='generic'&&<>
+   <p style={small}><strong>NUOVO MAZZO · {deckInfo.total}/40</strong> — {deckInfo.baseDeck.length}/{deckInfo.capacity} carte scelte dalla collezione. Le copie equipaggiate si pescano normalmente. Prezzi provvisori, il bilanciamento arriverà dopo.</p>
+   <label style={small}>Macchina madre:
     <select style={{...box,marginLeft:6}} value={activeMother} onChange={e=>setMotherId(e.target.value)}>
      {shipOptions.map(s=><option key={s.shipId} value={s.shipId}>{SHIP_CONFIGS[s.shipId]?.name||s.shipId} · L{s.level||1}</option>)}
     </select>
    </label>
-   <p style={small}>Esclusive sbloccate: {exclusives.length}/10. Le altre dipendono dal livello della madre e dai supporti operativi. Le immagini definitive arriveranno dopo il progetto grafico.</p>
-   {!!lockedExclusives.length&&<details style={small}><summary style={{cursor:'pointer'}}>Prossimi sblocchi ({lockedExclusives.length})</summary>
-    <ol>{lockedExclusives.map(c=><li key={c.id}>{cardTextName(c)} · L{actualUnlockLevel(c)??'?'}{c.requirements?' · '+c.requirements:''}</li>)}</ol>
-   </details>}
-   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {exclusives.map(c=>{
-     const grade=inventory.exclusiveUpgrades[c.id]||1,cost=exclusiveUpgradeCost(grade+1);
-     const rarity=exclusiveRarityAtLevel(c,motherLevel);
-     const upcomingRarity=exclusiveRarityMilestones(activeMother).find(stage=>stage.minLevel>motherLevel);
-     const upgradeable=canUpgradeEffect(c,grade),requiredLevel=grade===1?3:5;
-     return <div key={c.id} style={box}>
-      <FleetCardArt id={c.id} name={c.name||c.nome} grade={grade} large/>
-      <strong>{cardTextName(c)}</strong>
-      <div style={small}>Rarità {rarity} · Grado effetto {grade}/3 · {collectionCategory(c,c.category||c.categoria)}</div>
-      {upcomingRarity&&<div style={small}>Prossima rarità {upcomingRarity.rarity} · navicella L{upcomingRarity.minLevel}</div>}
-      <p style={small}>{cardTextDescription(c,describeEffect(c,grade))}</p>
-      {c.requirements&&<p style={small}>{c.requirements}</p>}
-      {upgradeable?<>
-       <p style={small}>Grado {grade+1}: {describeEffect(c,grade+1)}</p>
-       <button style={btn} onClick={()=>upgrade(c.id)} disabled={motherLevel<requiredLevel}>
-        {motherLevel<requiredLevel?'NAVICELLA LIVELLO '+requiredLevel:'POTENZIA · '+locale(cost)+' Crediti'}</button>
-      </>:<small style={small}>Effetto al massimo</small>}
-     </div>;
-    })}
-   </div>
-  </div>}
-  {tab==='generic'&&<>
-   <p style={small}><strong>NUOVO MAZZO · {deckInfo.total}/40</strong> — {deckInfo.exclusiveCount} esclusive della madre + {deckInfo.baseDeck.length}/{deckInfo.capacity} generiche scelte. Scegli fino ai posti disponibili; le copie si pescano dal mazzo in battaglia. Prezzi provvisori, il bilanciamento arriverà dopo.</p>
    {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa navicella o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
    <h3 style={{fontSize:13}}>Carte Navicella Fusione · una carta per modello</h3>
    <p style={small}>Ogni carta rappresenta una navicella che si fonde con uno dei due supporti in campo.

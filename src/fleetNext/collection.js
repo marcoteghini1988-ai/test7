@@ -1,4 +1,4 @@
-// Eclissi Stellare — inventario ufficiale: esclusive automatiche e Personaggi.
+// Eclissi Stellare — inventario ufficiale: storico esclusive e Personaggi.
 // I mazzi manuali sono dismessi; i vecchi dati restano nell'archivio di migrazione.
 import {EXCLUSIVE_CARDS,BOSS_CARDS,bossCard,MAX_EXCLUSIVE_UPGRADE,
  eligibleExclusives,exclusiveCard,exclusiveUnlocked,shipConfig,generalCard} from './rules.js';
@@ -9,8 +9,9 @@ export const FLEET_INVENTORY_SCHEMA=4;
 const copy=value=>JSON.parse(JSON.stringify(value));
 const clampInt=(n,min,max)=>Math.max(min,Math.min(max,Math.floor(Number(n)||0)));
 export function createFleetInventory(){
- // Dotazione iniziale senza armi create soltanto per i test.
+ // Sette carte reali di avvio: la mano resta piena senza le vecchie esclusive.
  return {schema:FLEET_INVENTORY_SCHEMA,owned:{'gen-216':1,'energy-ionic':2,
+  'weapon-base-ionic-01':3,
   'ET-IONIC-ATT-C':1},deck:[],credits:0,packsOpened:0,
   equippedMother:'N00',exclusiveUpgrades:{},claimedRewards:[],collectionHistory:[],
   retiredOwned:{},retiredDeck:null,retiredExclusiveUpgrades:{}};
@@ -40,7 +41,7 @@ export function normalizeFleetInventory(value){
  for(const [id,n] of Object.entries(value.retiredExclusiveUpgrades||{}))keep(id,n);
  for(const [id,n] of Object.entries(value.exclusiveUpgrades||{})){
   if(!Number.isInteger(n)||n<1||n>MAX_EXCLUSIVE_UPGRADE)continue;
-  if(exclusiveCard(id))upgrades[id]=n;else keep(id,n);
+  if(exclusiveCard(id)&&!exclusiveCard(id).archiveOnly)upgrades[id]=n;else keep(id,n);
  }
  candidate.exclusiveUpgrades=upgrades;
  candidate.retiredExclusiveUpgrades=oldUpgrades;

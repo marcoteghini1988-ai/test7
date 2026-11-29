@@ -122,7 +122,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
   const rivalRarity=SHIP_RARITIES[Math.max(rarityIndex(stageRarity),
    rarityIndex(nativeMotherRarity(motherEnemy)))];
   const levelEnemy=combatLevelForRarity(motherEnemy,rivalRarity);
-  // Il mazzo resta di massimo 40 carte, incluse le esclusive della madre.
+  // Il mazzo resta di massimo 40 carte; le vecchie esclusive sono sospese.
   // Non importa mai il vecchio inventario/mazzo ritirato.
   const playerDeck=buildNextBaseDeck(inventory,owned.shipId,playerLevel,readNextDeckSelection());
   const supportRoster=equippedSupportRoster(supportCollection);

@@ -95,9 +95,13 @@ const preservedCharacters=exclusiveData.cards.filter(c=>EXCLUSIVE_SHIP_IDS.inclu
 });
 const EXCLUSIVE_SOURCES=[...preservedCharacters,...Object.values(NEW_EXCLUSIVE_BLUEPRINTS)];
 export const EXCLUSIVE_UNLOCK_LEVELS=buildExclusiveUnlockLevels(EXCLUSIVE_SOURCES);
+// Le 120 vecchie esclusive restano consultabili nel catalogo storico, ma il
+// progetto delle Carte Componente della madre verrà deciso separatamente.
+// Nessuna carta di questo lotto può entrare nel mazzo o essere giocata.
 export const EXCLUSIVE_CARDS = Object.freeze(Object.fromEntries(EXCLUSIVE_SOURCES.map(raw => {
  const card={...raw,legacyMinShipLevelDraft:raw.minShipLevelDraft,
-  minShipLevelDraft:EXCLUSIVE_UNLOCK_LEVELS[raw.id]};
+  minShipLevelDraft:EXCLUSIVE_UNLOCK_LEVELS[raw.id],playable:false,
+  archiveOnly:true,archiveReason:'Carte Componente della madre da riprogettare'};
  return [card.id,definedCard(card,card.kind||(/Personaggio/i.test(card.category)?'character':/Difesa/i.test(card.category)?'defense':
   /Scudiera|Supporto|Tattica/i.test(card.category)?'support':
   /Controllo/i.test(card.category)?'control':
@@ -107,7 +111,8 @@ export const SHIP_CONFIGS = Object.freeze(Object.fromEntries(exclusiveData.shipC
  .filter(ship=>EXCLUSIVE_SHIP_IDS.includes(ship.id)).map(s=>[s.id,Object.freeze(s)])));
 export const COMBO_RECIPES = Object.freeze(exclusiveData.comboRecipes.map(c=>Object.freeze(c)));
 export const GENERAL_COUNT = Object.keys(GENERAL_CARDS).length;
-export const EXCLUSIVE_COUNT = Object.keys(EXCLUSIVE_CARDS).length;
+export const ARCHIVED_EXCLUSIVE_COUNT = Object.keys(EXCLUSIVE_CARDS).length;
+export const EXCLUSIVE_COUNT = Object.values(EXCLUSIVE_CARDS).filter(c=>c.playable!==false).length;
 export const BOSS_COUNT = Object.keys(BOSS_CARDS).length;
 export const BASE_CATALOG_COUNT = GENERAL_COUNT+EXCLUSIVE_COUNT+BOSS_COUNT;
 export const PROGRESSION_CARD_COUNT = Object.keys(PROGRESSION_CARDS).length;
@@ -123,8 +128,8 @@ export const VITAL_LABELS = Object.freeze({engine:'Motori',weapons:'Arsenale',co
 export const RARITY_COPY_LIMIT = Object.freeze({Comune:5,Rara:4,Epica:3,Leggendaria:2});
 export const MAX_EXCLUSIVE_UPGRADE = 3;
 
-if(GENERAL_COUNT!==12||EXCLUSIVE_COUNT!==120||BOSS_COUNT!==12||ENERGY_COUNT!==40||Object.keys(SHIP_CONFIGS).length!==12||COMBO_RECIPES.length!==0)
- throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive, 12 Personaggi e 12 Boss');
+if(GENERAL_COUNT!==12||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS_COUNT!==12||ENERGY_COUNT!==40||Object.keys(SHIP_CONFIGS).length!==12||COMBO_RECIPES.length!==0)
+ throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
 export const generalCard = id => CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
@@ -154,6 +159,7 @@ export const shipConfig = id => SHIP_CONFIGS[id]||null;
 export function cardCopyLimit(id){
  const c=card(id);
  if(!c)return 0;
+ if(c.archiveOnly)return 0;
  if(bossCard(id))return 1;
  if(CURRENT_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
  if(ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
@@ -184,10 +190,11 @@ export function supportGrade(shipId,level,index=0){
  const profile=getShipProgression(shipId,level);
  return profile?[...profile.escortGrades,...profile.reserveGrades][index]||0:0;
 }
-export const exclusiveUnlockLevel=id=>EXCLUSIVE_CARDS[id]?.minShipLevelDraft??PROGRESSION_CARDS[id]?.minShipLevelDraft??null;
+export const exclusiveUnlockLevel=id=>EXCLUSIVE_CARDS[id]?.archiveOnly?null:
+ EXCLUSIVE_CARDS[id]?.minShipLevelDraft??PROGRESSION_CARDS[id]?.minShipLevelDraft??null;
 export function exclusiveUnlocked(id,shipId,level){
  const def=exclusiveCard(id),profile=getShipProgression(shipId,level);
- if(!def||!profile||def.shipId!==shipId||profile.level<def.minShipLevelDraft)return false;
+ if(!def||def.archiveOnly||!profile||def.shipId!==shipId||profile.level<def.minShipLevelDraft)return false;
  const parts=profile.vitalIds;
  return def.requiredOwnParts.every(part=>parts.includes(part))&&
   profile.escortCount>=def.requiredEscortCount;
@@ -202,10 +209,11 @@ export function exclusiveOperational(id,mother,escorts=[]){
 }
 export function eligibleExclusives(shipId,level){
  return [...Object.values(EXCLUSIVE_CARDS),...Object.values(PROGRESSION_CARDS).filter(c=>c.shipId)]
-  .filter(def=>exclusiveUnlocked(def.id,shipId,level));
+  .filter(def=>def.playable!==false&&exclusiveUnlocked(def.id,shipId,level));
 }
 export function effectiveDeck(baseDeck,shipId,level,{independentSupports=false}={}){
- const base=Array.isArray(baseDeck)?baseDeck:[];
+ // Vecchi mazzi salvati o chiamanti diretti non possono reinserire l'archivio.
+ const base=Array.isArray(baseDeck)?baseDeck.filter(id=>!EXCLUSIVE_CARDS[id]?.archiveOnly):[];
  // Il mazzo non pesca effetti nuovi che non esistono ancora nel motore.
  // Le tre vecchie Fusioni sono state sostituite con carte tattiche eseguibili.
  // Le sole carte prog-fusion-* restano fuori dal mazzo ufficiale.
@@ -245,7 +253,8 @@ export function generalCatalogStats(){
   rarity[c.rarita]=(rarity[c.rarita]||0)+1;
   category[c.categoria]=(category[c.categoria]||0)+1;
  }
- return {count:GENERAL_COUNT,approvedNewCommon:NEXT_COMMON_CARDS.length,rarity,category,exclusive:EXCLUSIVE_COUNT,boss:BOSS_COUNT,
+ return {count:GENERAL_COUNT,approvedNewCommon:NEXT_COMMON_CARDS.length,rarity,category,exclusive:EXCLUSIVE_COUNT,
+  archivedExclusives:ARCHIVED_EXCLUSIVE_COUNT,boss:BOSS_COUNT,
   baseCatalog:BASE_CATALOG_COUNT,progression:PROGRESSION_CARD_COUNT,energy:ENERGY_COUNT,
   total:TOTAL_CARD_COUNT,elementalTerrains:ELEMENTAL_TERRAIN_CARDS.length,
   fusionShipCards:FUSION_SHIP_CARD_COUNT,ships:12,recipes:COMBO_RECIPES.filter(c=>c.active===true).length,archivedRecipes:COMBO_RECIPES.length};
