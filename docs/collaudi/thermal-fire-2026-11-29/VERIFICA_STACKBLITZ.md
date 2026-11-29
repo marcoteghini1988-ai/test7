@@ -1,7 +1,9 @@
 # Collaudo effettivo — Batteria e Condensatore — 29/11/2026
 
 Sorgente registrato: `45d8523331a33528766a2ac74fb2dce4eb1b6ecd`, ramo di revisione
-`codex/thermal-fire-cards-20261129` nello stesso repository test7. `main` non modificato.
+`codex/thermal-fire-cards-20261129` nello stesso repository test7. Alla data della
+registrazione main non era ancora modificato; dopo il collaudo l’autore ha
+confermato il passaggio del lotto a main con «confermo».
 Monitor esistente: https://stackblitz.com/edit/github-edu2s6xy?file=README.md .
 849 sorgenti verificati e sincronizzati in `/tmp/eclissi-preview`; immagini fissate
 allo stesso SHA. Launcher persistente conservato: il suo riferimento canonico resta main.
@@ -54,8 +56,8 @@ Audio del file verificato: media −31,1 dB, picco −1,4 dB.
 cinematografico, precedente lotto Fuoco e pila Energia). TypeScript,
 Vite app e Vite pagina di battaglia completati. Restano gli avvisi preesistenti
 sulle dimensioni del bundle; non è stata eseguita l'intera suite del repository.
-Vibrazione fisica su Android e giudizio estetico dell'autore ancora pendenti.
+Vibrazione fisica su Android ancora pendente. Successiva conferma dell’autore
+per l’inserimento del lotto ricevuta e registrata nei manifesti.
 
 Il controllo automatico ha rifiutato la scrittura diretta a main per
-un'autorizzazione giudicata non abbastanza esplicita. La proposta resta
-in revisione: https://github.com/marcoteghini1988-ai/test7/pull/3 .
+un'autorizzazione giudicata non abbastanza esplicita. Successivamente l’autore ha confermato l’inserimento nella proposta: https://github.com/marcoteghini1988-ai/test7/pull/3 .

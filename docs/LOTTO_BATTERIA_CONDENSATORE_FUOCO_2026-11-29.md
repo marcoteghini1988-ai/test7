@@ -1,10 +1,9 @@
 # Batteria Termica e Condensatore Pirobalistico — 29/11/2026
 
 Lotto di sei fronti EN e relativi effetti per la battaglia ufficiale: Rara,
-Epica e Leggendaria per entrambe le famiglie. Stato: proposta nello stesso
-repository `test7`, in attesa della revisione visiva dell'autore e del passaggio
-a `main`. Il registro dei 64 fronti precedentemente approvati resta invariato.
-Non dichiarare queste sei nuove immagini già approvate.
+Epica e Leggendaria per entrambe le famiglie. L'autore ha confermato con
+«confermo» l'inserimento su `test7/main` dopo aver ricevuto video e proposta #3.
+Il registro passa da 64 a 70 fronti approvati, conservando i 64 precedenti.
 
 ## Risorse e testi
 
@@ -60,9 +59,10 @@ Collaudo dal vivo completato sul commit `45d8523331a33528766a2ac74fb2dce4eb1b6ec
 
 ## Pubblicazione
 
-Destinazione canonica: `marcoteghini1988-ai/test7/main`. Il controllo automatico
-di approvazione ha rifiutato la scrittura diretta su `main`, giudicando non
-abbastanza esplicita l'autorizzazione dell'ultimo messaggio. Le risorse e il
-codice sono quindi preparati in `codex/thermal-fire-cards-20261129` nello stesso
-repository, come proposta verificabile. Non è un fork né una nuova versione
-ufficiale. Non aggirare il blocco aggiornando `main` con un altro strumento.
+Destinazione canonica: `marcoteghini1988-ai/test7/main`. Dopo il primo rifiuto
+del controllo automatico per autorizzazione non abbastanza esplicita, tutto il
+lotto è stato preparato e collaudato nella proposta #3 dello stesso repository.
+L'autore ha poi confermato esplicitamente il passaggio a main con «confermo».
+Approvazione registrata nei manifesti e nella presente procedura; nessun nuovo
+fork o progetto StackBlitz. Il video riproduce il sorgente collaudato prima
+dell'aggiornamento del solo stato di approvazione.

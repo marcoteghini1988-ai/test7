@@ -8,7 +8,7 @@ export function thermalFireEffectProfile(id,shot={}){
  const c=thermalFireVariant(id);if(!c)return null;
  const sequence=c.kind==='battery'?['three-distinct-fire-lobes','three-corkscrew-flame-bolts','three-braided-prismatic-fire-bolts'][c.tier-1]:['single-compressed-fire-spindle','counter-rotating-pressure-spindle','faceted-containment-spindle'][c.tier-1];
  // `approved` selects the existing dedicated-renderer path; author approval is tracked separately.
- return {...c,kind:THERMAL_FIRE_KINDS[c.kind],approved:true,visualReviewPending:true,
+ return {...c,kind:THERMAL_FIRE_KINDS[c.kind],approved:true,visualReviewPending:false,
   chargeMs:c.kind==='capacitor'?520:0,flightMs:c.kind==='battery'?[1040,1160,1260][c.tier-1]:[1320,1490,1610][c.tier-1],
   impactMs:c.kind==='battery'?790:1080,scale:1,impactScale:1,sequence,
   core:'#fff0c2',glow:'#ff8425',secondary:'#ffce78',

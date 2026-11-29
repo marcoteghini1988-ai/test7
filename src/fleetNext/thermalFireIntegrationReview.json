@@ -3,8 +3,8 @@
   "repository": "marcoteghini1988-ai/test7",
   "targetBranch": "main",
   "reviewBranch": "codex/thermal-fire-cards-20261129",
-  "status": "prepared-pending-author-visual-review-and-main-approval",
-  "visualApprovalReceived": false,
+  "status": "approved",
+  "visualApprovalReceived": true,
   "dimensions": [
     3072,
     4608
@@ -119,5 +119,8 @@
         "gitSha": "2aa8bfd6fc3ec4359ec7d544acaebae64ae0d9da"
       }
     }
-  ]
+  ],
+  "approvalDate": "2026-11-29",
+  "approvalQuote": "confermo",
+  "mainIntegrationAuthorized": true
 }
