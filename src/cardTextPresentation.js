@@ -22,6 +22,13 @@ const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
  const dictionary=dictionaries[normalizeCardTextLocale(locale)];
+ if(definition.id==='weapon-designed-plasma-condensatore-pirobalistico'||
+  definition.weaponFamilyId==='weapon-designed-plasma-condensatore-pirobalistico'){
+  const p=definition.effectSpec.weaponProfile;
+  return {name:dictionary.capacitorName,
+   description:format(dictionary.capacitorDescription,{damages:p.damages.join(' / ')}),
+   category:dictionary.weapon,rarity:dictionary.rarities[definition.rarita]};
+ }
  if(fireOverloadVariant(definition.id)||batchWeaponVariant(definition.id)){const w=batchWords(fireOverloadVariant(definition.id)||batchWeaponVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(stormCapacitorVariant(definition.id)){const w=stormWords(stormCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(commandLanceVariant(definition.id)){const w=lanceWords(lanceCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
@@ -58,6 +65,10 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
 }
 export const cardTextName=definition=>localizedCardText(definition)?.name||definition?.nome||definition?.name;
 export const cardTextDescription=(definition,fallback)=>localizedCardText(definition)?.description||fallback;
+export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
+ const d=dictionaries[normalizeCardTextLocale(locale)];
+ return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
+};
 export function cardTextFields(id,locale=getCardTextLocale()){
  if(!hasCardTextLayer(id))return null;
  if(fireOverloadVariant(id)||batchWeaponVariant(id))return batchFields(fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));

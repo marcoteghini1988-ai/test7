@@ -3565,8 +3565,12 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
  for(const machine of ready){
   if(enemy.ships[0].hp<=0)break;
   const p=machine.weaponProfile,pattern=p?.pattern,energy=energyUnits(machine.weaponElementId),
-   charges=energyUnits(machine.weaponElementId,false),tier=Math.min(2,energy),
+   charges=energyUnits(machine.weaponElementId,false),
+   energyCostPerTier=p?.energyCostPerTier??card(machine.sourceCardId)?.effectSpec?.weaponProfile?.energyCostPerTier??0,
+   paidTier=pattern==='energy-tier'&&energyCostPerTier>0,
+   tier=Math.min(2,paidTier?Math.floor(Math.min(charges,chargedElementalEnergy(side,machine.weaponElementId))/energyCostPerTier):energy),
    impacts=[];
+  let energyConsumed=0,paidEnergyContributions=[];
   if(!p)continue;
   // Fissare la modalità prima dell'eventuale rimozione: non sommare il
   // bonus senza Difese al bypass/rimozione nello stesso attacco.
@@ -3625,6 +3629,14 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
    if(pattern==='target-dependent')raw=target.kind==='part'?p.motherDamage:p.supportDamage;
    const power=arsenalBonus(side,machine,b.ply,raw);
    const ignoreCover=!!planned[n].ignoreCover;
+   // Il Condensatore paga una volta per il colpo realmente lanciato, anche
+   // se una Difesa lo ferma. Nessuna spesa se il fuoco o il bersaglio manca.
+   if(paidTier&&tier>0&&!energyConsumed&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&power>0){
+    const cost=tier*energyCostPerTier;
+    const contributions=weaponEnergyContributions(side,machine.weaponElementId,{cost},card);
+    if(!spendElementalEnergy(side,machine.weaponElementId,cost))continue;
+    energyConsumed=cost;paidEnergyContributions=contributions;
+   }
    // Frantumatore: una Energia supera una Difesa, due ne smontano una.
    // Non si attraversa la copertura di un supporto e non si spendono Energie
    // finché il loro costo preciso non viene deliberato.
@@ -3677,9 +3689,11 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
   events.push(emit(b,ctx.who,'weapon-designed-shot',machine.name+' · '+actual+' HP',{
    cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
    pattern,hitCount:impacts.length,impacts,actualDamage:actual,
-   energyCardsSeen:energy,energyChargesSeen:charges,energyConsumed:0,
+   energyCardsSeen:energy,energyChargesSeen:charges,energyConsumed,
+   ...(paidTier?{energyTier:tier,energySpent:energyConsumed}:{}),
    ...(pattern==='induction'?{inductionMode,inductionBonusPercent}:{}),
-   energyContributions:pattern==='induction'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,'metallic',{physicalCount:Math.min(energy,2)},card):[],
+   energyContributions:energyConsumed?paidEnergyContributions:
+    pattern==='induction'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,'metallic',{physicalCount:Math.min(energy,2)},card):[],
    repeatTurn:pattern==='repeat'&&machine.deployedPly!==b.ply
   }));
  }

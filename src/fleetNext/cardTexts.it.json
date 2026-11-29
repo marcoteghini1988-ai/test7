@@ -29,6 +29,10 @@
   "coreDescription": "Infligge {stages} HP in {turns} tuoi turni, un colpo a un bersaglio per turno. Nei turni 2 e 3 gioca una nuova Carta Energia Fulmine e spendi una carica per aumentare la potenza. Saltare una ricarica riporta definitivamente quest'arma al danno minimo fino alla scadenza. Si applicano le normali Difese e coperture.",
   "energyName": "Energia {element}",
   "energyDescription": "Aggiungi {charges} {chargeWord} Energia {element} alla pila unica senza limite. La carta fisica resta fino al consumo dell'ultima carica, poi va negli scarti. Alimenta Armi compatibili e Speciali della madre.",
+  "capacitorName": "Cannone Condensatore Pirobalistico",
+  "capacitorDescription": "Un colpo a una nave nemica valida durante questo turno. Consuma automaticamente 0 / 1 / 2 cariche Energia Fuoco per {damages} HP nominali, usando il livello più alto pagabile. Le cariche possono provenire dalla stessa Carta Energia. Solo le carte esaurite vanno negli scarti. Si applicano le normali Difese e coperture.",
+  "energyRemaining": "{charges} cariche rimanenti",
+  "energyRemainingOne": "1 carica rimanente",
   "elements": {
     "plasma": "Fuoco",
     "cryogenic": "Ghiaccio",

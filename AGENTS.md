@@ -14,6 +14,34 @@ Hangar, preparazione del mazzo, regole o altre schermate del gioco.
 Proseguire ora la progettazione delle Carte Strategia, tenendo le Carte Fusione
 dei supporti separate. Stato tecnico: `docs/SOSPENSIONE_ESCLUSIVE_MADRI_2026-11-29.md`.
 
+## Condensatore Pirobalistico: consumo approvato — 29/11/2026
+
+Dopo la spiegazione completa l'autore ha richiesto il consumo e approvato
+con «ok procedi» la proposta: colpo base gratuito, medio con una carica
+Fuoco, massimo con due cariche. Il livello è quello più alto pagabile;
+si contano le cariche reali, anche nella stessa Carta Energia, non il
+numero delle carte. Una Rara da due cariche alimenta il massimo e va
+negli scarti; una Epica ne conserva una, una Leggendaria due. Stesso
+costo per Arma Rara/Epica/Leggendaria; danni, bersagli e durata invariati.
+
+La regola è applicata al solo `weapon-designed-plasma-condensatore-pirobalistico`
+e alle sue evoluzioni. `energyCostPerTier: 1` distingue questa famiglia
+dalle altre Armi che contano la presenza senza consumo. Paga una volta
+prima della Difesa: un colpo bloccato paga, un'Arma che non può sparare
+non consuma. Gli eventi riportano le vere carte, le cariche residue e
+gli scarti; il Generatore usa soltanto la riserva successiva. La pila
+mostra le cariche residue nel testo consultabile. Descrizioni EN/IT
+separate e anteprima dei danni leggono le cariche.
+
+93 test mirati e TypeScript/Vite passati, inclusa la pagina della plancia.
+Il collaudo esistente include tre voci testuali «rules test» e controlli
+Energia per questa famiglia; il registro dei fronti approvati resta 64.
+Nessuna immagine o coreografia definitiva è stata approvata da questo
+«procedi»: restano nel prossimo lotto, insieme alla Batteria a Tre Ugelli.
+La risposta precedente che descriveva il conteggio gratuito è storica.
+Dettagli e stato del collaudo dal vivo:
+`docs/CONDENSATORE_PIROBALISTICO_ENERGIA_2026-11-29.md`.
+
 ## GitHub conserva il progetto; StackBlitz lo visualizza — 29/11/2026
 
 Correzione esplicita dell'autore: codice e risorse si salvano su

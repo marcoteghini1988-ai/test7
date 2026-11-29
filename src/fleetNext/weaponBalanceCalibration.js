@@ -86,7 +86,10 @@ function description(source,s){
    '% con il Personaggio '+p.characterName+' attivo.';
   case 'character-health':return prefix+fmt(p.damages)+' HP secondo gli HP persi dalla madre con Personaggio '+
    p.characterName+' (soglie '+fmt(p.thresholds)+'%).';
-  case 'energy-tier':return prefix+fmt(p.damages)+' HP con 0/1/2 Energie '+e+' presenti.';
+  case 'energy-tier':return p.energyCostPerTier?
+   prefix+fmt(p.damages)+' HP consumando 0/'+p.energyCostPerTier+'/'+(2*p.energyCostPerTier)+
+   ' cariche Energia '+e+'. Usa il livello più alto pagabile; le carte esaurite vanno negli scarti.':
+   prefix+fmt(p.damages)+' HP con 0/1/2 Energie '+e+' presenti.';
   case 'energy-charge-burst':return prefix+b+' HP e +'+p.bonusDamage+
    ' HP per carica Energia '+e+' disponibile, fino a '+p.maxBonus+' cariche.';
   case 'energy-fan':return prefix+'1/2/3 bersagli, '+fmt(p.damages)+

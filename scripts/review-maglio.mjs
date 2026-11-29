@@ -88,15 +88,28 @@ function Review(){
  const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:CASCADE_ID,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'two',energyCards:2,ownStage:1,jawCombo:false});
  const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:CASCADE_ID,supports:true,cascadeMode:'two',energyCards:2}));
  const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options,fireReview:true}));};
+ const capacitorFamily='weapon-designed-plasma-condensatore-pirobalistico';
+ const capacitor=setup.cardId===capacitorFamily||setup.cardId.startsWith(capacitorFamily+'-rarity-');
+ const reviewCardIds=[...Object.keys(OFFICIAL_WEAPON_FRONT_BY_ID),capacitorFamily,capacitorFamily+'-rarity-e',capacitorFamily+'-rarity-l'];
  return <div style={{height:'100dvh',background:'#05090e',display:'flex',flexDirection:'column'}}>
   <div className="maglio-review-controls">
-   <label>Flotta di prova <select aria-label="Flotta di prova" value={setup.fleetPreset}
+   <label>Flotta di prova <select aria-label="Flotta di prova" value={capacitor?5:setup.fleetPreset} disabled={capacitor}
     onChange={e=>{const index=Number(e.target.value);reset({...fleets[index],fleetPreset:index,supports:true,fused:false});}}>
     {fleets.map((fleet,index)=><option key={fleet.name} value={index}>{fleet.name}</option>)}
    </select></label>
    <label>Carta Arma <select aria-label="Carta Arma" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,secondTurn:false,supports:!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
-    {Object.keys(OFFICIAL_WEAPON_FRONT_BY_ID).map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
+    {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita+(id.startsWith(capacitorFamily)?' · rules test':'')}</option>)}
    </select></label>
+   {capacitor&&<>
+    <span>Rules test — final artwork and dedicated effect pending</span>
+    <label>Fire Energy <select aria-label="Condenser Energy" value={setup.capacitorFuel||'rare'} onChange={e=>reset({capacitorFuel:e.target.value,blocked:false,withDefense:false})}>
+     <option value="none">None</option><option value="common">1 Common: 1 charge</option><option value="two">2 Common: 2 charges</option>
+     <option value="rare">1 Rare: 2 charges</option><option value="epic">1 Epic: 3 charges</option><option value="legendary">1 Legendary: 4 charges</option><option value="two-rare">2 Rare: 4 charges</option>
+    </select></label>
+    <label>Scenario <select aria-label="Condenser scenario" value={setup.blocked?'disabled':setup.withDefense?'defense':'normal'} onChange={e=>reset({blocked:e.target.value==='disabled',withDefense:e.target.value==='defense'})}>
+     <option value="normal">Normal</option><option value="defense">Blocking Defense</option><option value="disabled">Firing disabled</option>
+    </select></label>
+   </>}
    {fireOverloadVariant(setup.cardId)&&<>
     <label>Turno Fuoco <select aria-label="Turno Fuoco" value={setup.ownStage||1} onChange={e=>reset({ownStage:Number(e.target.value)})}>
      {Array.from({length:fireOverloadVariant(setup.cardId).duration+1},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}

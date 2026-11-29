@@ -64,7 +64,7 @@ import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
-import {cardTextName,cardTextDescription,localizedCardText} from './cardTextPresentation.js';
+import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
 import {useCardTextLocale} from './CardTextLayer.jsx';
 import {preloadProjectileViews} from './maglioPerspectiveRenderer.js';
 import ShipFlightSurface from './ShipFlightSurface.jsx';
@@ -435,13 +435,15 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
     (controller==='bridge'&&!!unit?.componentTimers?.bridge?.expired)||
     parts.some(p=>p.id===controller&&(p.hp<=0||p.destroyed));
    const face=!covered&&type?displayedCard(type,unit?.newGeneratorCombat):null;
+   const energyCharges=i===5?(unit?.energyPile||[]).reduce((n,entry)=>n+(typeof entry==='string'?1:Math.max(0,Number(entry.remaining)||0)),0):null;
    const art=covered?OFFICIAL_SPECIAL_FIXED_BACK:!type?null:card(type)?
      cardFacePath(type,upgrades[type]||1):officialSpecialArtPath(type);
    const title=covered?(side==='A'?'La tua trappola coperta · Tocca per consultarla':'Trappola avversaria coperta'):
     face?(cardTextName(face)||type)+' · '+cardTextDescription(face,describeEffect(face,upgrades[type]||1)):labels[i];
    return <div key={i} className={'live-slot'+(side==='B'?' live-slot--enemy':'')+
     (entry?' live-slot--occupied':'')+(covered?' live-slot--covered':'')+(offline?' live-slot--offline':'')}
-    title={title+(offline?' · Sistema distrutto':'')} data-offline={offline||undefined}
+    title={title+(i===5?' · '+cardTextRemainingEnergy(energyCharges):'')+(offline?' · Sistema distrutto':'')} data-offline={offline||undefined}
+    data-energy-charge-count={energyCharges??undefined}
     data-fleet-card-slot={side+'-'+i} data-card-id={covered?undefined:type} data-card-source={covered?undefined:unit?.defenses?.find(d=>d.id===type)?.source} data-pending-card={entry?.pending||undefined}
     data-slot-role={i===0?'personaggio':i===1?'difesa':i===2?'trappola':i===5?'energia':'attacco'}
      data-family={covered?'defense':type?(['weapon','strategy'].includes(cardVisualFamily(face,cardRole(type)))?cardVisualFamily(face,cardRole(type)):cardRole(type)):undefined}
@@ -454,7 +456,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
       fill="none" stroke="currentColor" strokeWidth="1.7"/>
     </svg>
     {art?<><img className="f3d-slot-art" src={art} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={type}/></>:
-     face?<span className="f3d-card-fallback">{face.nome||face.name}</span>:
+     face?<span className="f3d-card-fallback">{cardTextName(face)}</span>:
      i===5?<svg className="f3d-slot-energy-symbol" viewBox="0 0 64 42" aria-hidden="true" focusable="false" fill="currentColor">
       <path d="M22 3L11 8L5 30L16 38L20 34L11 28L15 12L25 7ZM42 3L53 8L59 30L48 38L44 34L53 28L49 12L39 7Z"/>
       <path d="M24 13H28V30H24ZM31 13H35V30H31ZM38 13H42V30H38Z"/>

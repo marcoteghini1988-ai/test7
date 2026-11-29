@@ -11,6 +11,7 @@ import {createFleetNextBattle,resolveFleetNextTurn,validateFleetTurn,effectUnava
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
 import {projectMachineBerths} from './fleetNext/battlePresentation.js';
+import {chargeElementalEnergy} from './fleetNext/elementalAbilities.js';
 function battle(guards=false){
  const supports=guards?SUPPORT_CATALOG.slice(0,2).map((s,i)=>({supportId:s.id,instanceId:'designed-'+i,slot:i,rarita:'Leggendaria'})):[];
  const b=createFleetNextBattle({shipA:'C01',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',
@@ -93,13 +94,15 @@ test('Lanciafiamme: supporti + nave madre, 11 HP nominali ognuna',()=>{
  assert.equal(e.hitCount,3);assert.deepEqual(e.impacts.map(h=>h.nominalDamage),[11,11,11]);
  assert.ok(e.impacts.some(h=>h.targetKind==='part'));
 });
-test('Condensatore: livelli nominali 18, 30, 42 con zero, una o due cariche di Fuoco',()=>{
+test('Condensatore: livelli nominali 18, 30, 42 spendendo zero, una o due cariche di Fuoco',()=>{
  const c=named('Cannone Condensatore Pirobalistico');
- for(const [pile,expected] of [[[],18],[['energy-plasma'],30],[['energy-plasma','energy-plasma-r'],42]]){
-  const b=battle();b.sides.A.energyPile=[...pile];
+ for(const [pile,expected] of [[[],18],[['energy-plasma'],30],[['energy-plasma-r'],42]]){
+  const b=battle();for(const id of pile)assert.ok(chargeElementalEnergy(b.sides.A,'plasma',id));
   const r=play(b,'A',[c.id]),e=shots(r)[0];
   assert.equal(e.impacts[0].nominalDamage,expected);
-  assert.deepEqual(r.battle.sides.A.energyPile,pile,'consumo Energia non approvato');
+  assert.equal(e.energyConsumed,[18,30,42].indexOf(expected));
+  assert.deepEqual(r.battle.sides.A.energyPile,[]);
+  for(const id of pile)assert.ok(r.battle.sides.A.discard.includes(id));
  }
 });
 test('Ariete Acqua: 22/36/48 HP nominali in base alla pila, senza alterare l Energia',()=>{

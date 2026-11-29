@@ -31,7 +31,9 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    schedule(at+600,()=>mark(slot,'character','idle'));
   }
   for(const event of events){
-   const sourceId=event.sourceWeaponCardId||event.cardId,profile=weaponEffectProfile(sourceId);if(!profile?.approved)continue;
+   const sourceId=event.sourceWeaponCardId||event.cardId,profile=weaponEffectProfile(sourceId);
+   const paidTier=card(sourceId)?.effectSpec?.weaponProfile?.energyCostPerTier>0;
+   if(!profile||!profile.approved&&!paidTier)continue;
    const matching=paths.filter(p=>p.shot.cardId===sourceId&&p.shot.who===event.who);
    const first=matching[0];if(!first)continue;
    if(event.energyContributions?.length){
@@ -53,7 +55,7 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
       if(art){const image=document.createElement('img');image.src=art;image.alt='';image.draggable=false;face.append(image);}
       else{const label=document.createElement('span');label.className='weapon-energy-native';
        label.dataset.element=card(c.cardId)?.effectSpec?.elementId||'';
-       const icon=document.createElement('b');icon.textContent=label.dataset.element==='ionic'?'ϟ':'◆';
+       const icon=document.createElement('b');icon.textContent=label.dataset.element==='plasma'?'🔥':label.dataset.element==='ionic'?'ϟ':'◆';
        const name=document.createElement('small');name.textContent=cardTextName(card(c.cardId))||c.cardId;
        label.append(icon,name);face.append(label);}
       if(c.consumed&&c.afterCharges>0){const charges=document.createElement('span');charges.className='weapon-energy-charges';charges.textContent=String(c.afterCharges);face.append(charges);}
@@ -62,7 +64,7 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
     });
     schedule(at+duration,()=>{mark(slot,'energy','idle');for(const face of shown){face.remove();contributors.delete(face);}});
    }
-   if(!['pierce','block','weapon-break-defense'].includes(event.kind))continue;
+   if(!profile.approved||!['pierce','block','weapon-break-defense'].includes(event.kind))continue;
    const defender=event.who==='A'?'B':'A',source=event.defenseSource;
    const slot=slots.find(s=>s.dataset.fleetCardSlot.startsWith(defender+'-')&&source&&s.dataset.cardSource===source)||slots.find(s=>s.dataset.fleetCardSlot.startsWith(defender+'-')&&s.dataset.cardId===(event.defenseCardId||event.cardId))||(isTrapCard(card(event.defenseCardId||event.cardId))?slots.find(s=>s.dataset.fleetCardSlot===defender+'-2'):null);
    const phase=event.kind==='pierce'?'bypassed':event.kind==='block'?'protected':'removed';

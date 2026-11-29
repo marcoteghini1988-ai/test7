@@ -109,6 +109,7 @@ const DESIGNS=[
     "rarita": "Rara",
     "profile": {
       "pattern": "energy-tier",
+      "energyCostPerTier": 1,
       "damages": [
         18,
         30,
@@ -116,7 +117,7 @@ const DESIGNS=[
       ],
       "maxEnergy": 2
     },
-    "description": "Un colpo da 18/30/42 HP secondo 0/1/2 cariche di Fuoco fisiche disponibili; consumo futuro da definire."
+    "description": "Un colpo da 18/30/42 HP, consumando rispettivamente 0/1/2 cariche Energia Fuoco disponibili. Usa automaticamente il livello più alto pagabile, fino a due cariche. La carta Energia va negli scarti solo quando esaurisce tutte le cariche."
   },
   {
     "id": "weapon-designed-cryogenic-ago-inverno-nero",

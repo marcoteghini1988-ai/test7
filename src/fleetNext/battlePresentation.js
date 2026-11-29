@@ -5,6 +5,7 @@ import {stormCapacitorNominal,withFinalStormNominal} from './stormCapacitorNomin
 import {approvedBatchNominal,withFinalBatchNominal} from './approvedBatchNominals.js';
 import {hasBalancedMother} from './confirmedCardBalance.js';
 import {CAMPAIGN_SHIP_ORDER} from './progression.js';
+import {chargedElementalEnergy} from './elementalAbilities.js';
 
 // Una carta coperta avversaria non consegna identità o rarità al renderer.
 export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
@@ -87,7 +88,10 @@ function designedWeaponPreview(side,machine,ply){
   return card(id)?.effectSpec?.type==='energy'&&
    card(id)?.effectSpec?.elementId===machine.weaponElementId;
  });
- const tier=Math.min(2,pile.length);
+ const cost=profile.energyCostPerTier??card(machine.sourceCardId)?.effectSpec?.weaponProfile?.energyCostPerTier??0;
+ const charges=pile.reduce((n,entry)=>n+(typeof entry==='string'?1:Math.max(0,Number(entry.remaining)||0)),0);
+ const tier=Math.min(2,profile.pattern==='energy-tier'&&cost>0?
+  Math.floor(Math.min(charges,chargedElementalEnergy(side,machine.weaponElementId))/cost):pile.length);
  let nominal=profile.baseDamage??profile.motherDamage??profile.damages?.[0]??null;
  if(profile.pattern==='ice-needle')nominal=profile.supportDamage;
  if(profile.pattern==='boreal-binary')nominal=profile.baseDamage+profile.secondDamage;
