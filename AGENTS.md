@@ -1,5 +1,19 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Le 120 vecchie esclusive delle madri sono sospese — 29/11/2026
+
+Correzione dell'autore: le dieci carte finora create per ognuna delle dodici
+madri non corrispondono alle Carte Componente immaginate. Conservare catalogo,
+motori e documentazione come archivio consultabile, ma non sbloccare, pescare,
+equipaggiare, potenziare o giocare queste 120 definizioni nelle partite nuove.
+Le future Carte Componente saranno specifiche della macchina, pescate e montate
+in combattimento, con cambiamenti visibili del modello; progettazione e dettagli
+rinviati. Non trasformare le 120 vecchie esclusive nei nuovi componenti.
+Non mostrare le 120 vecchie carte né riferimenti al loro archivio in Shop,
+Hangar, preparazione del mazzo, regole o altre schermate del gioco.
+Proseguire ora la progettazione delle Carte Strategia, tenendo le Carte Fusione
+dei supporti separate. Stato tecnico: `docs/SOSPENSIONE_ESCLUSIVE_MADRI_2026-11-29.md`.
+
 ## GitHub conserva il progetto; StackBlitz lo visualizza — 29/11/2026
 
 Correzione esplicita dell'autore: codice e risorse si salvano su

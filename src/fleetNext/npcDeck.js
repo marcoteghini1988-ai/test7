@@ -2,7 +2,7 @@
 // Il vecchio deckB:['gen-216'] non alimentava il Generatore e non schierava
 // le Carte Arma necessarie alla meccanica senza tiro gratuito.
 // Non inventa nuove carte, non copia il mazzo acquistato dal giocatore.
-// Le esclusive della madre sono inserite automaticamente dal motore.
+// Le vecchie esclusive della madre sono sospese; il mazzo usa carte generiche.
 import {card,cardCopyLimit,cardRole} from './rules.js';
 import {nextGenericCapacity} from './nextDeckLoadout.js';
 import {ALL_WEAPON_CARDS} from './weaponRarityEvolutions.js';

@@ -7,7 +7,6 @@ import FleetCollectionWorkshop from './FleetCollectionWorkshop.jsx';
 import SupportHangarPanel from './SupportHangarPanel.jsx';
 import {SHIP_COLLECTION_KEY,equipShipCards,readShipCollection,updateShipCollection} from './shipCollection.js';
 import {SHIP_CAMPAIGN_UNLOCKS} from './shipCampaignRewards.js';
-import {EXCLUSIVE_CARDS} from './fleetNext/rules.js';
 import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
 import {elementalAbility} from './fleetNext/elementalAbilities.js';
 import {SHIP_RARITIES,rarityIndex,rarityPurchaseCost,rarityEvolutionCost,
@@ -38,8 +37,6 @@ export function ShipProgressionDetails({shipId,rarita=nativeMotherRarity(shipId)
    {' · Debole contro '+FLEET_ELEMENTS[id].weakTo.map(x=>FLEET_ELEMENTS[x].name).join(' e ')}</p>)}
   <p>Abilità elementale: <b>{elementalAbility(shipId)?.name}</b>.
    Vantaggio elementale +25% danni, svantaggio −50%.</p>
-  <p>Le 10 esclusive della madre restano uniche per modello; le rarità avanzate
-   consentono di utilizzarne sempre di più. Le fusioni delle carte supporto sono separate.</p>
  </div>;
 }
 export function ShipShopPanel(){
@@ -165,7 +162,7 @@ export function ShipHangarPanel({onOpenCatalog}){
    </div></>:<p role="alert">Impossibile leggere la collezione.</p>}
   {message&&<p role="status">{message}</p>}
   <SupportHangarPanel/>
-  <FleetCollectionWorkshop initialTab="exclusive"/>
+  <FleetCollectionWorkshop initialTab="generic"/>
   <div className="ship-collection-actions">
    <button type="button" className="cyber-btn" onClick={onOpenCatalog} disabled={saving}>Catalogo madri</button>
    <button type="button" className="cyber-btn cyber-btn-primary" onClick={save}

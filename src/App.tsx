@@ -334,7 +334,7 @@ const RULES_DATABASE = Object.freeze([
     id: 'rule_2', num: '02', title: 'Mazzo e mano', tag: 'PREPARAZIONE', color: '#38bdf8',
     summary: 'Il mazzo base contiene 40 carte generali o Boss già ottenute. La mano contiene 7 carte.',
     details: [
-      'Le carte esclusive sbloccate della tua nave si aggiungono automaticamente al mazzo base.',
+      'Scegli nella collezione le carte da inserire nel mazzo, fino a 40.',
       'Per ogni carta generale puoi usare fino a 5 copie Comuni, 4 Rare, 3 Epiche o 2 Leggendarie.',
       'Ogni Boss sconfitto sblocca la sua carta Personaggio: puoi inserire una copia nel mazzo base.',
       'A fine turno le carte giocate vengono sostituite per riportare la mano a 7.',
@@ -418,13 +418,13 @@ const RULES_DATABASE = Object.freeze([
     ]
   },
   {
-    id: 'rule_10', num: '10', title: 'Esclusive e miglioramenti', tag: 'CARTE DELLA NAVE', color: '#facc15',
-    summary: 'Ogni nave sblocca le proprie esclusive salendo di livello.',
+    id: 'rule_10', num: '10', title: 'Fusione dei supporti', tag: 'CARTE FUSIONE', color: '#facc15',
+    summary: 'Una Carta Fusione aggiunge un modello a un supporto già in campo.',
     details: [
-      'La scheda indica livello, componenti e scudiere necessari per usare la carta.',
-      'Le carte Combo e Fusione applicano direttamente il proprio effetto: non richiedono una sequenza di altre carte.',
-      'Prima di migliorare un’esclusiva, confronta il testo attuale con quello del grado successivo.',
-      'Un miglioramento aumenta la quantità indicata, senza aggiungere effetti nascosti. Il massimo è il grado 3.'
+      'Il supporto scelto e il modello rappresentato sulla carta devono aver raggiunto il proprio livello massimo.',
+      'La fusione conserva gli HP attuali e massimi del supporto scelto, senza sommarli con quelli della carta.',
+      'La macchina risultante conserva le abilità passive e gli elementi di entrambi i modelli.',
+      'Ciascuno dei due slot supporto può essere fuso una sola volta.'
     ]
   },
   {
