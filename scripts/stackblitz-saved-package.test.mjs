@@ -34,7 +34,8 @@ const tree=Object.entries(files).map(([name,text])=>{
  const data=Buffer.from(text);return {path:name,type:'blob',size:data.length,
  sha:createHash('sha1').update('blob '+data.length+'\\0').update(data).digest('hex')};
 });
-globalThis.fetch=async url=>{
+globalThis.fetch=async (url,options)=>{
+ if(options?.cache)throw Error('WebContainer rejects explicit fetch cache overrides');
  await appendFile('requests.jsonl',JSON.stringify(url)+'\\n');
  if(url===api+'/branches/main')return Response.json({commit:{sha:fixture.commit}},{status:fixture.status||200});
  if(url===root+fixture.commit+'/scripts/sync-stackblitz.mjs')return new Response(${JSON.stringify(syncSource)});

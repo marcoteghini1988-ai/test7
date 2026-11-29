@@ -14,7 +14,7 @@ export function savedStackblitzPackage(original,ref='main'){
   'import{readFile,writeFile}from"node:fs/promises";',
   'import{pathToFileURL}from"node:url";',
   'const saved=await readFile("package.json","utf8"),root="'+root+'",file="/tmp/eclissi-source-sync.mjs";',
-  'const get=async url=>{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("Sorgente Test7 non disponibile: "+response.status);return response;};',
+  'const get=async url=>{const response=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("Sorgente Test7 non disponibile: "+response.status);return response;};',
   'let ref="'+ref+'";',
   'if(ref==="main")ref=(await(await get("https://api.github.com/repos/marcoteghini1988-ai/test7/branches/main")).json()).commit?.sha;',
   'if(!/^[a-f0-9]{40}$/.test(ref))throw Error("Riferimento GitHub Test7 non valido.");',
