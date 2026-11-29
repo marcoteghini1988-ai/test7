@@ -38,6 +38,36 @@ attivo. Non è un nuovo collaudo completo di tutti gli effetti/audio,
 né una prova della vibrazione fisica. Rapporto:
 `docs/collaudi/avvio-github-2026-11-29/VERIFICA.md`.
 
+## Quattro famiglie non Personaggio ancora da scegliere — 29/11/2026
+
+Continuazione dei controlli, senza nuove rinomine nel runtime. Proposte:
+mantenere **Baluardo Eliovetro / Eliovetro Bulwark**, anche per la Fusione;
+**Collasso Svuotafronte / Svuotafronte Collapse** per `sys-black-hole`;
+**Singolarità · Nodo Assorbifase / Singularity · Assorbifase Node** per
+`singularity_core`; **Impattatore Ribattiscossa / Ribattiscossa Impactor**
+per `weapon-designed-ionic-martello-tuono`. Le tre diciture nuove non erano
+ancora state scelte dall'autore. Non registrare «Proseguiamo» come loro
+approvazione prima della presentazione.
+
+Completate query nominative EUIPO contains e USPTO con radici/varianti,
+Part/Fuzzy australiane, fonetica AU e confronto testuale UK 9/28/41. AU
+Phonetic: Eliovetro 13, Svuotafronte 0, Assorbifase 5, Ribattiscossa 361;
+lette le denominazioni/classi/stati. UK: 500 righe per candidato, lette,
+limite del servizio e duplicati inclusi. Prodotti approfonditi solo su
+casi selezionati. Non dire «tutto a zero» o «nomi esclusivi».
+
+UIBM 503 e TMview fermo su Loading interface anche dopo reload: nessuna
+query utilizzabile di questo lotto, nessuna copertura WIPO nuova attestata.
+Arcoribatto e Sondaribatto sono alternative intermedie scartate prima della
+proposta dopo i riscontri ARCORI/ARKHERON e SONDAR; non ripristinarle e non
+chiamarle violazioni accertate. RIBBITING RICHES compare nella fonetica di
+Ribattiscossa e copre software di giochi: non nasconderlo dietro uno zero
+di query esatta. Evidenze, ID, meccaniche e limiti nel documento
+`docs/CONTROLLO_NOMI_CARTE_2026-11-28.md` e nel campo
+`provisionalNonCharacterReview` del registro JSON. Il lotto resta aperto,
+senza modifiche a fronti, dizionari o meccaniche. Le sedici rinomine e W11
+già approvate non richiedono nuova approvazione.
+
 ## Rinomina W11 completata — 29/11/2026
 
 Dopo la presentazione del candidato e il successivo «Procedi» dell'autore,

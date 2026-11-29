@@ -157,6 +157,73 @@
     "excluded": "Confronto UK non svolto per i sedici. Nessuna query utilizzabile GBD/Madrid Monitor/TMview per questo lotto. Query UIBM contiene su Rinascita dei Manufatti troppo ampia, esclusa come evidenza negativa.",
     "inventoryLimit": "I 440 record non censiscono tutti i Terreni o gli ambienti secondari; la mappatura dei sedici contesti è nel documento. T03 non è più alias di terrain-ionic."
   },
+  "provisionalNonCharacterReview": {
+    "asOf": "2026-11-29",
+    "status": "preliminary-screening-awaiting-author-choice-and-missing-italian-coverage",
+    "source": "docs/CONTROLLO_NOMI_CARTE_2026-11-28.md",
+    "runtimeNamesChanged": false,
+    "families": [
+      {
+        "ids": ["support-model-c01", "fusion-ship-c01"],
+        "currentIT": "Baluardo Eliovetro",
+        "proposedIT": "Baluardo Eliovetro",
+        "proposedEN": "Eliovetro Bulwark",
+        "action": "propose-retention-including-derived-fusion-name",
+        "auPhoneticRows": 13,
+        "ukDisplayedRowsReviewed": 500
+      },
+      {
+        "ids": ["sys-black-hole"],
+        "currentIT": "Collasso dei Due Campi",
+        "proposedIT": "Collasso Svuotafronte",
+        "proposedEN": "Svuotafronte Collapse",
+        "action": "new-proposal-not-applied",
+        "auPhoneticRows": 0,
+        "ukDisplayedRowsReviewed": 500
+      },
+      {
+        "ids": ["singularity_core"],
+        "currentIT": "Singolarità · Nodo di Assorbimento",
+        "proposedIT": "Singolarità · Nodo Assorbifase",
+        "proposedEN": "Singularity · Assorbifase Node",
+        "action": "new-proposal-not-applied",
+        "auPhoneticRows": 5,
+        "ukDisplayedRowsReviewed": 500
+      },
+      {
+        "ids": ["weapon-designed-ionic-martello-tuono"],
+        "currentIT": "Impattatore Folgorico",
+        "currentEN": "Fulminant Impactor",
+        "proposedIT": "Impattatore Ribattiscossa",
+        "proposedEN": "Ribattiscossa Impactor",
+        "action": "new-proposal-not-applied",
+        "auPhoneticRows": 361,
+        "ukDisplayedRowsReviewed": 500
+      }
+    ],
+    "successfulScope": {
+      "euipo": "Name CONTAINS OR eliovetr/svuotafront/assorbifas with intermediate fourth candidate; separate ribattiscoss query. No class/status filters; no results. New criterion and final reply verified on page; stale previous-criterion view excluded. No EU phonetic query.",
+      "uspto": "Combined mark OR roots and selected spelling variants, no class/status filters; no results after loading. Exact queries preserved in source document.",
+      "ipAustralia": "Part roots and Fuzzy coined terms: zero; Phonetic rows 13/0/5/361, reviewed for denominations/classes/statuses. Goods/services deepened only for selected records.",
+      "uk": "Word similarity, video game software/games/online video games, classes9/28/41; 500 displayed rows reviewed per term, cap and duplicate rows included. No exact coined term observed; not whole-register or dedicated phonetic clearance.",
+      "web": "Coined terms, selected spelling/root variants and IT/EN names; no pertinent identical use observed in available results. Index coverage is incomplete."
+    },
+    "selectedSimilarResults": [
+      {"candidate": "Eliovetro", "registry": "IP Australia", "record": "2465266", "mark": "THE ELOVATERS", "classes": [9, 41], "goodsRead": "Music recordings and musical performances; full mark differs."},
+      {"candidate": "Eliovetro", "registry": "IP Australia", "record": "2638841", "mark": "ELAV8", "classes": [9, 42, 45], "goodsRead": "AI virtual personal assistant software/services and concierge; full mark differs."},
+      {"candidate": "Ribattiscossa", "registry": "IP Australia", "record": "2213589", "mark": "RIBBITING RICHES", "classes": [9], "goodsRead": "Application software and computer game software; full mark differs, no legal conclusion on confusion.", "url": "https://search.ipaustralia.gov.au/trademarks/search/view/2213589"}
+    ],
+    "discardedBeforeProposal": [
+      {"candidate": "Arcoribatto", "reason": "Prudential editorial rejection after UK ARCORI UK00908735284, registered9/25 with computer/electrical goods, and AU phonetic ARKHERON2547952/IR1854311 with video games9/41/42; not a finding of infringement.", "ukRowsReviewed": 500, "auPhoneticRowsReviewed": 15},
+      {"candidate": "Sondaribatto", "reason": "Prudential editorial rejection after UK SONDAR UK00916799561, registered class9 for software; no finding of infringement.", "ukRowsReviewed": 500, "auPhoneticRowsReviewed": 343}
+    ],
+    "excludedOrMissing": {
+      "uibm": "Contains eliovetr returned endpoint503; recovery produced no usable search. No candidate in this batch has a successful UIBM query.",
+      "tmview": "Loading interface persisted after reload; no usable name query.",
+      "wipo": "No new successful GBD/Madrid Monitor query claimed; previous-candidate results not transferred."
+    },
+    "limit": "This is neither commercial clearance nor a worldwide exclusivity finding. New proposals remain unapproved; five current non-character records in four families stay provisional. Existing approved names are preserved."
+  },
   "secondPassNameReview": [
     {
       "id": "energy-plasma",
@@ -204,7 +271,7 @@
     "Altri riferimenti storici a Crono permangono in log, test e meccaniche legacy: da distinguere dalle stringhe effettivamente mostrate.",
     "La provenienza degli asset grafici, dei video e del font non risulta certificata da questo audit.",
     "Il confronto dei 440 nomi verifica i cataloghi interni; la ricerca esterna sui nomi nuovi è preliminare. Non risultano ricerche ufficiali nominative complete UIBM/TMview/WIPO per tutti i nomi, né è attestata l’assenza di marchi simili.",
-    "Le dieci carte Energia hanno ripreso i nomi descrittivi originari. Sette ulteriori rinomine visibili nel codice sono ancora provvisorie in attesa della decisione dell’autore."
+    "Le dieci carte Energia hanno ripreso i nomi descrittivi originari. Delle sette ulteriori rinomine iniziali, i due Personaggi sono stati successivamente decisi; cinque record non Personaggio in quattro famiglie restano provvisori. Lo screening delle nuove proposte e le fonti mancanti sono in provisionalNonCharacterReview; nessuna nuova rinomina è stata applicata il 29/11 in questo lotto."
   ],
   "currentNames": [
     {

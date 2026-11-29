@@ -1,4 +1,118 @@
-# Controllo dei nomi interni delle carte — 28 novembre 2026
+# Controllo dei nomi interni delle carte — aggiornato il 29 novembre 2026
+
+## Quattro famiglie non Personaggio ancora provvisorie — 29/11
+
+**Screening preliminare documentato; proposte non applicate.** Il successivo
+«Proseguiamo» autorizza a continuare i controlli. Le tre nuove diciture qui
+sotto non erano state mostrate all'autore: non sono una sua approvazione.
+Il mantenimento di Eliovetro riguarda anche il nome derivato della Fusione.
+Le carte usano l'inglese come lingua predefinita; l'italiano resta traducibile.
+
+| Famiglia / ID stabile | Nome corrente, ancora provvisorio | Proposta IT | Proposta EN |
+| --- | --- | --- | --- |
+| Supporto `support-model-c01`, nave `C01`; Fusione `fusion-ship-c01` | Baluardo Eliovetro | Mantenere **Baluardo Eliovetro**; Navicella Fusione — Baluardo Eliovetro | **Eliovetro Bulwark**; Fusion Ship — Eliovetro Bulwark |
+| Strategia `sys-black-hole` | Collasso dei Due Campi | **Collasso Svuotafronte** | **Svuotafronte Collapse** |
+| Modulo `singularity_core` | Singolarità · Nodo di Assorbimento | **Singolarità · Nodo Assorbifase** | **Singularity · Assorbifase Node** |
+| Arma `weapon-designed-ionic-martello-tuono` | Impattatore Folgorico / Fulminant Impactor | **Impattatore Ribattiscossa** | **Ribattiscossa Impactor** |
+
+**Coerenza con le meccaniche esistenti:** Eliovetro è il supporto corazzato
+con cura della madre quando viene distrutto; Svuotafronte elimina le carte
+attive dei due campi, senza distruggere navi o cambiare HP, mani e mazzi.
+Assorbifase è il modulo caricato dai cambi di classe delle armi nelle salve,
+con effetti danno/cura/Boost: non assorbe carte dagli scarti. Ribattiscossa
+è l'apparato navale con un impatto normale e un secondo impatto condizionato
+al marchio valido della Sonda, consumato dalla combinazione. Il marchio
+richiede danno effettivo e vale nel turno corrente o nel successivo turno
+proprio; ogni impatto rispetta coperture e difese del motore. Non cambiare
+regole, ID o illustrazioni per adeguarli al nuovo nome.
+
+### Query effettivamente completate
+
+Le radici coniate coprono il termine nei nomi IT/EN, anche se preceduto o
+seguito da un qualificatore. Non equivalgono a un confronto fonetico globale.
+Le query UE, USA e australiane Part/Fuzzy non avevano filtri di classe o
+stato. I numeri seguenti sono risultati delle query, non conteggi di
+violazioni o pareri legali.
+
+| Fonte | Criterio verificato nella pagina | Esito osservato |
+| --- | --- | --- |
+| EUIPO eSearch | Nome CONTAINS, OR fra `eliovetr`, `svuotafront`, `assorbifas`; stessa query includeva `arcoribatt`, poi una query con `sondaribatt`. Query separata CONTAINS `ribattiscoss`. | Nessun risultato per queste query. Non è stata svolta la fonetica UE. |
+| USPTO | Combined mark: `CM:eliovetr* OR CM:eliovitr* OR CM:svuotafront* OR CM:svotafront* OR CM:assorbifas* OR CM:asorbifas* OR CM:assorbiphas*`; nella query iniziale anche tre radici di Arcoribatto. Separatamente `CM:ribattiscoss* OR CM:ribatiscoss* OR CM:ribattiscost*`. | «No results found» dopo il caricamento dei risultati. Le varianti controllate non comprendono ogni possibile grafia. |
+| IP Australia, Part | OR fra `eliovetr`, `svuotafront`, `assorbifas` e la radice della proposta intermedia; separatamente `ribattiscoss`. | 0 risultati. |
+| IP Australia, Fuzzy | OR fra Eliovetro, Svuotafronte, Assorbifase e Arcoribatto; separatamente Ribattiscossa. | 0 risultati. |
+| IP Australia, Phonetic | Eliovetro; Svuotafronte; Assorbifase; Ribattiscossa, senza filtri merceologici o di stato. | Rispettivamente **13, 0, 5, 361** righe. Lette denominazioni, classi e stati dei risultati mostrati; approfondimenti merceologici selezionati, non di ogni registrazione. Nessuna identità del termine coniato osservata. |
+| UK IPO, confronto testuale | Ogni termine coniato; selezionati Video games software (9), Games (28), Providing online video games (41). | Lette le **500 righe mostrate per ciascuno** dei quattro termini, dieci pagine per query. Nessuna identità del termine coniato osservata. Il servizio ha un limite di 500 righe, include duplicazioni e non equivale all'intero registro né a una ricerca fonetica. |
+| Ricerca web | Termini coniati, radici/varianti selezionate e diciture IT/EN; controllati anche gli usi commerciali indicizzati pertinenti. | Nessun uso identico pertinente osservato nelle ricerche disponibili. I risultati generici/OCR fuori tema non sono marchi omonimi. Nessuna attestazione di unicità mondiale. |
+
+EUIPO ha inizialmente mantenuto il vecchio criterio dopo il cambio di URL:
+quella schermata è stata esclusa. Sono conteggiate solo le risposte con il
+criterio nuovo esplicito nel testo della pagina. Analogamente non sono stati
+usati come esiti negativi i contatori australiani ancora riferiti alla
+ricerca precedente o i messaggi transitori prima del caricamento.
+
+### Somiglianze lette e alternative scartate
+
+- **Eliovetro:** fra i 13 risultati fonetici australiani ci sono THE
+  ELOVATERS (AU2465266, classi 9/41; le voci approfondite riguardano musica
+  e spettacoli musicali) ed ELAV8 (AU2638841, 9/42/45; domanda per assistente
+  personale virtuale, software/servizi e concierge). Nel confronto UK
+  compaiono Heliotrough, Deliveroo e frammenti ELIO/VETRO/ETRO. Non sono il
+  nome intero; la classe 9 comune non basta da sola a escludere o attestare
+  un conflitto.
+- **Svuotafronte:** UK restituisce FRONT e numerosi titoli con «Front»,
+  oltre ad altre corrispondenze su frammenti brevi. Non chiamare questa
+  ricerca «zero nomi simili».
+- **Assorbifase:** i cinque risultati fonetici australiani sono ASERBINE,
+  Azorbolin, AZERBAIJAN TAKE ANOTHER LOOK, ASORBITAL e una dicitura BAKU
+  CAVIAR con AZERBAIJAN. UK restituisce, fra gli altri, ASE, ASSO, FASE e
+  ORBI. Sono state lette le denominazioni e le classi, non tutte le voci
+  merceologiche di ogni marchio.
+- **Ribattiscossa:** la fonetica australiana restituisce soprattutto
+  ROBOTICS/ROBOTECH, ROBITUSSIN e altre denominazioni parziali. Approfondito
+  **RIBBITING RICHES**, AU2213589, registrato in classe 9 anche per software
+  di giochi: [scheda del registro](https://search.ipaustralia.gov.au/trademarks/search/view/2213589).
+  Il nome completo è diverso; questa osservazione non è una decisione
+  giuridica sull'assenza di confondibilità. UK mostra scOS, ATTIS, Tisco,
+  ibat e numerosi frammenti brevi. Nessuna identità del termine coniato
+  osservata nei due elenchi.
+- **Arcoribatto**, candidato intermedio mai inserito: scartato prima della
+  proposta per prudenza editoriale dopo il riscontro UK **ARCORI**,
+  UK00908735284, registrato 9/25 con voci anche per computer e apparecchi
+  elettrici. Il confronto fonetico australiano aveva restituito 15 voci,
+  fra cui **ARKHERON**, AU2547952 / IR1854311, con videogiochi e relativi
+  servizi nelle classi 9/41/42. Non si afferma una violazione di quei marchi.
+  [Scheda ARCORI](https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00908735284#).
+- **Sondaribatto**, seconda alternativa intermedia mai inserita: radici
+  UE/USA e Part/Fuzzy australiane senza risultati; il confronto fonetico AU
+  mostrava 343 voci e quello UK 500 righe, lette per denominazione e classi.
+  Scartato prima della proposta dopo l'approfondimento di **SONDAR**,
+  UK00916799561, registrato in classe 9 per software. Anche qui si tratta
+  di una scelta prudenziale, non di un accertamento di violazione.
+  [Scheda SONDAR](https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00916799561#).
+
+### Copertura ancora mancante e stato dell'inserimento
+
+**UIBM:** la ricerca contiene per `eliovetr` ha restituito un errore 503
+dell'endpoint `advanced_search/result`. Il tentativo di recupero non ha
+prodotto un elenco utilizzabile. Nessuno dei quattro candidati è quindi
+segnato come controllato in UIBM in questo lotto.
+
+**TMview:** dopo il caricamento e un reload l'interfaccia rimaneva su
+«Loading interface...». Nessuna query nominativa utilizzabile. Non
+trasferire a questo lotto ricerche svolte su vecchi candidati in TMview,
+Madrid Monitor o Global Brand Database. Nessuna nuova query WIPO riuscita
+è attestata qui.
+
+**Conclusione operativa:** i controlli riusciti consentono di sottoporre
+queste proposte all'autore con i limiti indicati. Non consentono di
+certificare disponibilità commerciale o esclusività, né di dichiarare
+concluso l'intero audit. Le tre sostituzioni restano da scegliere; le
+diciture correnti nei sorgenti e nei fronti non sono state cambiate.
+Le sedici rinomine già approvate e W11 Incrociavolta restano valide.
+
+---
+
+## Ricognizione del 28/11, con inventario aggiornato
 
 **Decisione successiva del 28/11:** l'autore ha scelto dodici nomi dei
 Personaggi. I nomi correnti sono nel
@@ -12,19 +126,21 @@ la ricognizione anteriore alla scelta.
 ## Risultato verificabile sul repository
 
 Il registro [strutturato](AUDIT_NOMI_INTERNI_COMPLETO_2026-11-27.json)
-elenca **437 denominazioni in sorgenti esistenti**, senza duplicati testuali
+elenca **440 denominazioni in sorgenti esistenti**, senza duplicati testuali
 esatti dopo normalizzazione di accenti, maiuscole e punteggiatura. Questo
-insieme include bozze di catalogo e contenuti non ancora giocabili: **437 non
-significa 437 carte illustrate o approvate**. Altri **23 nomi di vecchi
+insieme include bozze di catalogo e contenuti non ancora giocabili: **440 non
+significa 440 carte illustrate o approvate**. Altri **23 nomi di vecchi
 Piloti** erano stati contati per errore come correnti: i due file sorgente
 sono stati eliminati e i nomi sono ora conservati come storici. Le **167 bozze
 storiche** restano separate.
 
-Le 437 denominazioni comprendono: 12 navi madri; 13 supporti e 13 nomi di
+Le 440 denominazioni comprendono: 12 navi madri; 13 supporti e 13 nomi di
 Fusione; 120 esclusive delle madri; 30 Personaggi generici e 12 Boss; 48 Armi
 del vecchio catalogo, 22 famiglie nuove, 35 Armi progettate, 2 trasferite e
 27 Armi native; 32 Carte Sistema, 35 moduli, 25 tattiche, 1 Carta Sistema
-speciale e 10 famiglie Energia. I sottogruppi possono essere cataloghi di
+speciale, 10 famiglie Energia e 3 famiglie Terreno aggiunte al censimento
+con le rinomine approvate del 28/11. Non sono tutti i Terreni del gioco.
+I sottogruppi possono essere cataloghi di
 lavorazione: l'inventario non indica da solo se un fronte sia completato.
 
 Le dieci famiglie Energia sono di nuovo **Energia Fuoco, Energia Acqua,
@@ -55,15 +171,15 @@ decideranno nomi propri per i personaggi. Il vecchio campo tecnico `type`
 delle esclusive non ridefinisce le categorie editoriali correnti Arma e
 Strategia.
 
-Sette denominazioni cambiate in una fase precedente sono presenti nel codice
-ma restano **provvisorie**, perché l'autore vuole decidere prima di approvare
-nuovi nomi: Archivista → Decifratrice degli Scarti; Guardiano di Gaia →
-Curatore delle Falde Vive; Bastione Solare → Baluardo Eliovetro (anche la
-Fusione); Buco Nero → Collasso dei Due Campi; Singolarità · Buco Nero →
-Singolarità · Nodo di Assorbimento; Martello del Tuono → Impattatore
-Folgorico. Vedere [ID e motivi](RINOMINE_CARTE_PERSONAGGI_2026-11-28.md).
-Nessun ulteriore nome di Personaggio o carta è stato sostituito in questa
-fase senza una scelta dell'autore.
+Delle sette denominazioni cambiate in una fase precedente, i due Personaggi
+(ex Archivista ed ex Guardiano di Gaia) hanno poi ricevuto i nomi scelti
+dall'autore. Restano **cinque record provvisori in quattro famiglie**:
+Bastione Solare → Baluardo Eliovetro (anche la Fusione); Buco Nero →
+Collasso dei Due Campi; Singolarità · Buco Nero → Singolarità · Nodo di
+Assorbimento; Martello del Tuono → Impattatore Folgorico. Vedere
+[ID e motivi](RINOMINE_CARTE_PERSONAGGI_2026-11-28.md) e le proposte del
+29/11 all'inizio di questo documento. Nessun ulteriore nome di Personaggio
+o carta è stato sostituito in questa fase senza una scelta dell'autore.
 
 ## Quale verifica giuridica è stata fatta
 
