@@ -1,5 +1,12 @@
 # Sedici rinomine non Personaggio — 28 novembre 2026
 
+**Aggiornamento corrente, 29 novembre 2026:** W11 è ora **Scaricatore
+Incrociavolta / Incrociavolta Discharger**. Il successivo «Procedi»
+dell'autore autorizza il completamento dopo il controllo EUIPO riuscito
+sulla radice `incrociavolt`. La tabella e il rapporto del 28/11 sotto
+conservano lo stato precedente, incluso Bifolgore e la manutenzione di
+allora. La nuova verifica e l'applicazione sono descritte in fondo.
+
 L'autore ha autorizzato la sostituzione dei nomi proposti, a condizione di
 controllarli. Questa modifica parte da `a1779e9`, che aveva **già applicato sei
 nomi scelti e controllati più a fondo**: Tempesta Nembofranta (T03 e PvP),
@@ -219,3 +226,60 @@ Fonti primarie dei confronti approfonditi, consultate nella sessione:
   [USPTO](https://tmsearch.uspto.gov/search/search-results),
   [EUIPO](https://euipo.europa.eu/eSearch/): ricerche e limiti descritti sopra.
 - [Uso descrittivo nel restauro](https://www.mastrosanti.com/mestieri/restauro.asp).
+
+## Completamento del controllo e applicazione W11 — 29 novembre 2026
+
+EUIPO eSearch è tornato accessibile. La query **Trade mark name CONTAINS
+`incrociavolt`**, senza altri criteri o filtri di classe/stato, ha mostrato
+la risposta **«No results were found using the criteria introduced.»**.
+Il criterio è stato letto esplicitamente nel riepilogo della pagina e
+nell'URL; la radice comprende il nome completo Incrociavolta e la stessa
+parte coniata usata nel nome inglese.
+
+[Query nominativa EUIPO osservata](https://euipo.europa.eu/eSearch/#advanced/trademarks/1/100/n1=MarkVerbalElementText&v1=incrociavolt&o1=AND&c1=CONTAINS&sf=ApplicationNumber&so=asc).
+
+Il primo invio dal modulo non aveva applicato il filtro e aveva restituito
+3.278.133 risultati generali: **escluso come evidenza sul nome**. Dopo il
+caricamento completo dell'URL nominativo, il criterio e l'assenza di
+risultati sono stati verificati sulla pagina. Una successiva modifica del
+campo a `incrociavold` ha conservato il precedente criterio: anche questo
+tentativo è escluso, senza attribuire un esito negativo a quella variante.
+Non sono state completate in EUIPO le altre varianti fonetiche o le due
+frasi britanniche Artefacts. Non è stata eseguita una ricerca fonetica UE.
+
+La nuova query chiude la lacuna nominativa europea indicata per il candidato
+nel rapporto del 28/11; resta una ricerca preliminare con i limiti già
+descritti. Non è certificazione di libertà commerciale o di unicità mondiale.
+Le precedenti somiglianze parziali australiane e UK restano registrate,
+senza convertirle in risultati a zero.
+
+Con il «Procedi» dell'autore è applicata la sostituzione:
+
+| ID stabile | Nome ritirato | Italiano corrente | Inglese corrente |
+| --- | --- | --- | --- |
+| W11 | Scaricatore Bifolgore / Bifolgore Discharger | Scaricatore Incrociavolta | Incrociavolta Discharger |
+
+Applicazione al catalogo nativo, al registro corrente e ai dizionari
+EN/IT con la chiave W11. Il tooltip dell'armamento montato legge il nome
+localizzato e reagisce al cambio lingua, con EN predefinito; le altre
+etichette del sistema precedente non vengono dichiarate tradotte.
+Questo è l'armamento nativo di R02, non un nuovo fronte HD approvato nel
+mazzo delle Carte Arma. Non sono state create o rigenerate immagini.
+ID, semi, combo simultanea, danni ai cinque livelli, soglia, resa visiva
+e funzionamento rimangono quelli del catalogo e del motore precedenti.
+
+Verifiche dell'applicazione:
+
+- Confronto strutturale dell'intero `PHASE1_CATALOG` prima/dopo: unica
+  differenza il nome di W11; livelli, semi, combo, soglia ed effetto identici.
+  Dizionari confrontati con la versione precedente: aggiunta soltanto W11.
+  Registro corrente e conteggi verificati.
+- 50 test esistenti passati: `rareFleetCatalog.test.js`,
+  `officialLiveDuelEngine.test.js`, `weaponRendererBindings.test.js`.
+  Altri tre test di localizzazione esistenti passati, selezionati in
+  `cardTextLayers.test.js` (default EN, cambio locale, Energie).
+- `npx tsc -b` riuscito. Render React SSR del componente reale
+  `MountedWeapons` con R02: tooltip EN/IT/EN corretto, stesso markup
+  salvo il nome e stessi ID/geometria. Non è una registrazione in partita.
+- Nessun nuovo test visivo su StackBlitz, nessuna build completa degli
+  asset e nessuna certificazione della persistenza della copia StackBlitz.

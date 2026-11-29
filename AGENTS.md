@@ -1,5 +1,30 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Rinomina W11 completata — 29/11/2026
+
+Dopo la presentazione del candidato e il successivo «Procedi» dell'autore,
+completata la query EUIPO rimasta sospesa: Trade mark name CONTAINS
+`incrociavolt`, senza filtro di classe/stato, risposta «No results were
+found using the criteria introduced.». Verificato il criterio nel testo
+della pagina e nell'URL dopo reload. Il modulo aveva inizialmente ignorato
+gli input: ricerca generale e modifica non applicata a `incrociavold`
+escluse dagli esiti. Questa variante non è una query EUIPO riuscita.
+
+W11 ora **Scaricatore Incrociavolta / Incrociavolta Discharger**, in
+sostituzione di Bifolgore. Nome IT nel catalogo, nomi EN/IT nei dizionari
+con chiave W11, nome del tooltip dell'armamento montato collegato al locale
+(EN predefinito). Le altre parole del tooltip restano nel sistema precedente;
+non attestare la localizzazione completa della schermata. W11 è armamento
+nativo della nave R02, non uno dei nuovi fronti HD delle Carte Arma.
+ID, semi, combo, danni ai cinque livelli, costi, effetti e grafica conservati.
+Il controllo è preliminare: nessuna certificazione di esclusività o
+disponibilità commerciale. Dettagli nel documento delle sedici rinomine.
+Le frasi sul candidato non ancora applicato nella sezione datata 28/11
+descrivono lo stato precedente, superato da questa rinomina.
+Verifiche: 53 test mirati passati, TypeScript riuscito, render React SSR
+del vero MountedWeapons in EN/IT/EN con markup identico salvo il nome.
+Nessuna nuova verifica in partita StackBlitz o build completa degli asset.
+
 ## Collaudo in partita delle sei carte Fuoco — 28/11/2026
 
 Il lotto approvato sotto è integrato e collaudato in `OfficialFleetBattle3D`

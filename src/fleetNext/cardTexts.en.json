@@ -44,6 +44,7 @@
   "charge": "charge",
   "charges": "charges",
   "catalogNames": {
+    "W11": "Incrociavolta Discharger",
     "T03": "Nembofranta Storm",
     "terrain-ionic": "Ionoscarico Sky",
     "terrain-plasma": "Scudofusa Rift",

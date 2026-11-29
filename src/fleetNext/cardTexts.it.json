@@ -44,6 +44,7 @@
   "charge": "carica",
   "charges": "cariche",
   "catalogNames": {
+    "W11": "Scaricatore Incrociavolta",
     "T03": "Tempesta Nembofranta",
     "terrain-ionic": "Cielo Ionoscarico",
     "terrain-plasma": "Faglia Scudofusa",

@@ -1,4 +1,6 @@
-import React,{useId} from 'react';
+import React,{useId,useSyncExternalStore} from 'react';
+import {cardTextName} from './cardTextPresentation.js';
+import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
 import {META,PHASE1_SHIPS,SUIT_SIGNS,getShipDefinition,newVessel,shipSuits} from './fleetNext/shipCore.js';
 import {engineSurface,weaponMount,weaponMuzzleCount} from './mathFleetGeometry.js';
 import {shipEvolution} from './shipEvolution.js';
@@ -57,6 +59,7 @@ export function comboLabel(weapon){
  return limit?`Memoria ${symbols} · entro ${limit} calcoli`:`Combo ${symbols}`;
 }
 function WeaponMount({side,vessel,weapon,registerGunRef,index,effect,muzzleIndex=0}){
+ useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale);
  const mount=weaponMount(side,vessel.id,weapon.id,muzzleIndex),metalId=`metal-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  if(!mount)return null;
  const event=effect?.side===side?effect.volleys.find(s=>s.escortSlot==null&&s.vesselIndex===index&&s.weaponId===weapon.id):null;
@@ -68,7 +71,7 @@ function WeaponMount({side,vessel,weapon,registerGunRef,index,effect,muzzleIndex
  return <span key={event?.animationKey} className={`weapon-mount integrated-mount mount-${mount.profile}${accumulating?' charging':''}${rounds.length?' firing':''}${event?.charging?' charge-received':''}`} data-weapon={weapon.id} data-muzzle-index={muzzleIndex} data-charge={Math.round(charge*100)} data-armor={armor||undefined}
   style={{left:`${mount.point[0]*100}%`,top:`${mount.point[1]*100}%`,width:`${mount.width*(1+armor*.12)*100}%`,height:`${mount.length*(1+armor*.08)*100}%`,'--gun':color,
    ...(rounds.length?{'--recoil-delay':`${rounds[0].launchMs}ms`,'--recoil-duration':`${Math.max(24,(rounds.at(-1).launchMs-rounds[0].launchMs)/Math.max(1,rounds.length-1))}ms`,'--recoil-count':rounds.length}:{})}}
-  title={`${weapon.nome}: ${WEAPON_SIGNS[weapon.seme_trigger]||'◎'} · ${weapon.tipo} · ${weapon.damage} danni/proiettile${accumulating?` · Carica ${event?.charge??weapon.charge??0}/${weapon.soglia_munizioni}`:''}${weapon.combo?` · ${comboLabel(weapon)}`:''}`}>
+  title={`${cardTextName(weapon)}: ${WEAPON_SIGNS[weapon.seme_trigger]||'◎'} · ${weapon.tipo} · ${weapon.damage} danni/proiettile${accumulating?` · Carica ${event?.charge??weapon.charge??0}/${weapon.soglia_munizioni}`:''}${weapon.combo?` · ${comboLabel(weapon)}`:''}`}>
   <svg className="weapon-hardware" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <defs><linearGradient id={metalId}><stop offset="0" stopColor="#101826"/><stop offset=".3" stopColor="#8198ab"/><stop offset=".5" stopColor="#dbe4ea"/><stop offset=".72" stopColor="#3b4b60"/><stop offset="1" stopColor="#101826"/></linearGradient></defs>
    <path d="M28 16 72 16 86 85 68 96 32 96 14 85Z" fill={`url(#${metalId})`} stroke="#111c2b" strokeWidth="5"/>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "scope": "440 nomi nei cataloghi sorgente esistenti (inclusi proposte e dati non giocabili), 23 Piloti da sorgenti eliminati come storici, più 167 bozze storiche; titolo commerciale escluso. Aggiunte tre famiglie Terreno interessate dalle rinomine approvate del 28/11, prima assenti dal censimento; non è un censimento completo di tutti i Terreni.",
   "repo": "marcoteghini1988-ai/test7",
   "recordsCount": 440,
@@ -130,21 +130,24 @@
     }
   ],
   "officialRegistryScreening16": {
-    "asOf": "2026-11-28",
+    "asOf": "2026-11-29",
     "source": "docs/RINOMINE_16_NOMI_NON_PERSONAGGI_2026-11-28.md",
     "status": "preliminary-scoped-screening-not-commercial-clearance",
     "batchSize": 16,
     "preliminaryFavorable": 15,
-    "needsReview": [
+    "resolvedAfterReview": [
       {
         "id": "W11",
-        "currentName": "Scaricatore Bifolgore",
+        "formerName": "Scaricatore Bifolgore",
+        "currentName": "Scaricatore Incrociavolta",
         "reason": "Fuzzy IP Australia: due FOLGORE protetti; AU2107535 / IR1542597 include giochi e carte da gioco in classe 28. Revisione prudenziale, non accertamento di violazione.",
         "candidateIT": "Scaricatore Incrociavolta",
         "candidateEN": "Incrociavolta Discharger",
-        "candidateStatus": "research-candidate-not-approved-not-applied",
-        "candidateOutstanding": "EUIPO non interrogato per manutenzione; non presentare il candidato come scelta finale verificata.",
-        "candidateSuccessfulScope": "Web IT/EN, quattro radici UIBM/USPTO, AU Part/Fuzzy/Phonetic, confronto testuale UK classi 9/28/41 limitato a 500 righe mostrate. Phonetic AU: due IN2CRICKET; UK: somiglianze parziali, nessuna identità osservata."
+        "candidateStatus": "author-proceed-applied-after-euipo-name-query",
+        "euipoCompleted": "29/11/2026: Trade mark name CONTAINS incrociavolt, nessun filtro di classe/stato; No results were found using the criteria introduced. Criterio esplicito osservato nella pagina e nell'URL dopo reload.",
+        "euipoUrl": "https://euipo.europa.eu/eSearch/#advanced/trademarks/1/100/n1=MarkVerbalElementText&v1=incrociavolt&o1=AND&c1=CONTAINS&sf=ApplicationNumber&so=asc",
+        "candidateOutstanding": "Escluse la ricerca generale non filtrata e la modifica non applicata a incrociavold. Altre varianti e fonetica UE non verificate. Nessuna certificazione commerciale.",
+        "candidateSuccessfulScope": "Web IT/EN, quattro radici UIBM/USPTO, AU Part/Fuzzy/Phonetic, confronto testuale UK classi 9/28/41 limitato a 500 righe mostrate; EUIPO contains incrociavolt. Phonetic AU: due IN2CRICKET; UK: somiglianze parziali, nessuna identità osservata."
       }
     ],
     "batchSuccessfulScope": "15 radici UIBM/EUIPO/USPTO/AU; AU Fuzzy e Phonetic su 15 parti coniate. Frase composta IT e quattro varianti EN in UIBM/USPTO/AU; in EUIPO solo IT e due varianti Artifacts prima della manutenzione.",
@@ -3148,7 +3151,7 @@
     {
       "group": "armi_native",
       "id": "W11",
-      "name": "Scaricatore Bifolgore",
+      "name": "Scaricatore Incrociavolta",
       "source": "src/phase1FleetCatalog.js",
       "kind": "current"
     },
