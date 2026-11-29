@@ -10,6 +10,7 @@ const MAP_HEIGHT = 1536;
 const EXPLORATION_ART_ROOT = import.meta.env.VITE_ASSET_ROOT
   ? `${import.meta.env.VITE_ASSET_ROOT.replace(/\/+$/, '').replace(/\/assets$/, '')}/exploration`
   : '/exploration';
+const DECK_ASSET_ROOT = (import.meta.env.VITE_ASSET_ROOT || '/assets').replace(/\/+$/, '');
 const MAP_IMAGE = `${EXPLORATION_ART_ROOT}/valley-map-hd.webp`;
 const EXPLORER_IMAGE = `${EXPLORATION_ART_ROOT}/explorer-hd.webp`;
 const START = { x: 480, y: 1430 };
@@ -400,8 +401,12 @@ export default function ExplorationHome({
               </div>
               <div className="exploration-deck-row">
                 <button type="button" onClick={() => openAction('onOpenLoadout')} aria-label={t.deck}>
-                  <img src={officialNumericDeckBackPath(selectedDeck)} alt="" width="42" height="62" />
-                  <span><small>{t.deck}</small><strong>{officialNumericDeckBackName(selectedDeck)}</strong></span>
+                  <span className="exploration-deck-art" aria-hidden="true">
+                    <img src={officialNumericDeckBackPath(selectedDeck).replace(/^\/assets/, DECK_ASSET_ROOT)}
+                      alt="" width="42" height="62" onError={(event) => { event.currentTarget.hidden = true; }} />
+                  </span>
+                  <span><small>{t.deck}</small><strong>{selectedDeck === 'neutral_starter' && locale === 'en'
+                    ? 'Neutral deck' : officialNumericDeckBackName(selectedDeck)}</strong></span>
                 </button>
               </div>
               <div className="exploration-aces">
