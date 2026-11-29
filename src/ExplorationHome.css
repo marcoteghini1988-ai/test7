@@ -3,14 +3,14 @@
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  overflow: hidden;
+  overflow: clip;
   background: #101522;
   color: #fff7e7;
   font-family: system-ui, 'Segoe UI', sans-serif;
   z-index: 5;
 }
 
-.exploration-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; cursor: crosshair; }
+.exploration-stage { position: absolute; inset: 0; overflow: clip; touch-action: none; user-select: none; cursor: crosshair; }
 .exploration-world { position: absolute; top: 0; left: 0; width: 1024px; height: 1536px; transform-origin: top left; will-change: transform; }
 .exploration-map-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .exploration-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #07101b84, transparent 19%, transparent 78%, #0b1024bc), radial-gradient(ellipse at center, transparent 49%, #0d0e213d 100%); }

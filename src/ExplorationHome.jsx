@@ -103,10 +103,10 @@ function roadRoute(from, to) {
 }
 
 const PLACES = [
-  { id: 'workshop', x: 250, y: 635, icon: '⚙', color: '#ffd77d', it: 'Officina', en: 'Workshop', action: 'onOpenLoadout' },
-  { id: 'market', x: 805, y: 630, icon: '✧', color: '#7ce9ff', it: 'Mercato', en: 'Market', action: 'onOpenShop' },
-  { id: 'arena', x: 690, y: 225, icon: '◈', color: '#ef9aff', it: 'Arena', en: 'Arena', action: 'onOpenAdventure' },
-  { id: 'garden', x: 700, y: 970, icon: '✦', color: '#b3f3a2', it: 'Contratti', en: 'Contracts', action: 'onOpenBounties' },
+  { id: 'workshop', x: 250, y: 635, labelX: 260, labelY: 540, icon: '⚙', color: '#ffd77d', it: 'Officina', en: 'Workshop', action: 'onOpenLoadout' },
+  { id: 'market', x: 805, y: 630, labelX: 820, labelY: 515, icon: '✧', color: '#7ce9ff', it: 'Mercato', en: 'Market', action: 'onOpenShop' },
+  { id: 'arena', x: 690, y: 225, labelX: 820, labelY: 230, icon: '◈', color: '#ef9aff', it: 'Arena', en: 'Arena', action: 'onOpenAdventure' },
+  { id: 'garden', x: 700, y: 970, labelX: 815, labelY: 920, icon: '✦', color: '#b3f3a2', it: 'Contratti', en: 'Contracts', action: 'onOpenBounties' },
 ];
 
 const COPY = {
@@ -329,7 +329,13 @@ export default function ExplorationHome({
           {PLACES.map((place) => (
             <button key={place.id} type="button"
               className={`exploration-place exploration-place-${place.id}`}
-              style={{ left: place.x, top: place.y, '--place-color': place.color }}
+              style={{
+                left: place.labelX, top: place.labelY, '--place-color': place.color,
+                visibility: place.labelX * scale + cameraX > 76
+                  && place.labelX * scale + cameraX < stage.width - 76
+                  && place.labelY * scale + cameraY > 92
+                  && place.labelY * scale + cameraY < stage.height - 42 ? 'visible' : 'hidden',
+              }}
               onClick={(event) => { event.stopPropagation(); travelTo(place, place); }}
               aria-label={`${t.walk}: ${place[locale] || place.en}`}>
               <span className="exploration-place-icon" aria-hidden="true">{place.icon}</span>
