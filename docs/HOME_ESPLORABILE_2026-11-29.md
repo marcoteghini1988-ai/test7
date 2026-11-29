@@ -1,0 +1,29 @@
+# Home esplorabile — 29 novembre 2026
+
+La home precedente resta integra in `src/HomeScreen.jsx`. Il suo stato prima
+della sostituzione è salvato sul ramo remoto
+`backup/home-prima-esplorazione-2026-11-29`, puntato al commit
+`22279eff07a64c2e88fac844cf4a2fce8e455ad8`. Per ripristinare la home
+classica basta reimportare `./HomeScreen` in `src/App.tsx`; per ripristinare
+tutto il progetto usare il ramo di backup.
+
+La nuova home usa `src/ExplorationHome.jsx`, il suo CSS e due WebP HD
+in `public/exploration/` ottimizzati dai PNG originali. I PNG senza perdita
+sono conservati in parti verificabili in `asset-sources/exploration/` e si
+ricostruiscono con `node scripts/restore-exploration-art.mjs`. La copia StackBlitz
+legge le due immagini direttamente dallo stesso SHA GitHub del codice.
+Il personaggio è separato dal fondale e cammina su
+un grafo di percorsi. Un tocco sul terreno sceglie il punto più vicino del
+sentiero; un tocco su un luogo calcola il cammino fino all'ingresso, poi apre
+una scheda con la funzione esistente del gioco. Funzionano anche le frecce e
+WASD. La camera segue il giocatore su una mappa più grande del telefono.
+
+Luoghi: Officina → Assetto, Mercato → Shop, Arena → Campagna/Riprendi/PvP,
+Contratti → Missioni. Il menu Mappa contiene anche Scommesse, Classifica,
+Regole, Impostazioni e la Sfida del giorno dal settore 61. L'header risorse,
+il widget cantiere e tutti i modali della home precedente restano collegati
+all'App esistente. Nessuna progressione o meccanica di battaglia è cambiata.
+
+Le immagini e i movimenti sono una prima area giocabile. Il personaggio ha
+una posa con oscillazione durante il passo: i fotogrammi direzionali e le
+collisioni più precise sono lavoro grafico successivo, non inclusi qui.

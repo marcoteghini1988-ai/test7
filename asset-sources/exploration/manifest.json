@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "valley-map-hd.png",
+      "sha256": "21c68cee6eafa8c72528354047b2f15db554956911c90a316e61c7f4f3b66f92",
+      "bytes": 3747489,
+      "parts": [
+        "valley-map-hd.png.part00",
+        "valley-map-hd.png.part01",
+        "valley-map-hd.png.part02",
+        "valley-map-hd.png.part03",
+        "valley-map-hd.png.part04",
+        "valley-map-hd.png.part05"
+      ]
+    },
+    {
+      "file": "explorer-hd.png",
+      "sha256": "d2adc605d1c8b9da9f5af8e789653f3f387f9304067bafade6fa3b3e7e1b90fe",
+      "bytes": 1859964,
+      "parts": [
+        "explorer-hd.png.part00",
+        "explorer-hd.png.part01",
+        "explorer-hd.png.part02"
+      ]
+    }
+  ]
+}

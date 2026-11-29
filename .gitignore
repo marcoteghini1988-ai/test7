@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/public/exploration/*.png
 .vite/
 *.tsbuildinfo
 .maglio-review.html

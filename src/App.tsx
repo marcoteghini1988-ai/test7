@@ -69,7 +69,9 @@ import { buildDailyPokerResult } from './dailyPokerChallenge.js';
 import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculateTelemetryOnDefeat, getPlanetStarsStats, getSectorStars } from './progressionEngine';
 
 
-import HomeScreen from './HomeScreen';
+// The original HomeScreen remains in the repository and in the pre-exploration
+// backup branch; the live home now uses the walking world.
+import HomeScreen from './ExplorationHome';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
 
@@ -7274,6 +7276,7 @@ function App() {
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
         <HomeScreen
+          locale={lang}
           nickname={nickname}
           level={level}
           maxPlayerHp={maxPlayerHp}
