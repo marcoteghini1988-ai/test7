@@ -1,5 +1,24 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## GitHub conserva il progetto; StackBlitz lo visualizza — 29/11/2026
+
+Correzione esplicita dell'autore: codice e risorse si salvano su
+`marcoteghini1988-ai/test7/main`. StackBlitz è il monitor per il collaudo.
+Il salvataggio della copia StackBlitz non è un salvataggio del progetto.
+Non subordinare un inserimento su GitHub al pulsante Save di StackBlitz.
+
+`scripts/stackblitz-saved-package.mjs` genera ora per default un avvio che
+risolve `main` a ogni apertura, poi sincronizza i sorgenti verificati e
+fissa le immagini allo stesso SHA. Conserva tutti gli script e le altre
+impostazioni del package. Un errore di GitHub blocca l'avvio senza aprire
+una vecchia partita come se fosse aggiornata. Il riferimento fisso
+`--ref=SHA` resta disponibile per riprodurre uno specifico collaudo.
+Sulla copia esistente basta configurare una volta questo collegamento;
+le modifiche successive si salvano su GitHub. Non creare altri fork.
+Le istruzioni storiche sotto sul cambio manuale dello SHA a ogni lotto
+si riferiscono al vecchio avvio. Procedura corrente:
+`docs/AVVIO_STACKBLITZ_DA_GITHUB.md`.
+
 ## Rinomina W11 completata — 29/11/2026
 
 Dopo la presentazione del candidato e il successivo «Procedi» dell'autore,
