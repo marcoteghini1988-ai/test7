@@ -80,6 +80,41 @@ pagina di collaudo (300 moduli). Verifica del sorgente con asset remoti,
 senza ricostruire l'archivio HD in questa copia locale. Non è stata
 ripetuta l'intera suite storica con tutti gli asset del progetto.
 
-Il collaudo dal vivo di questa modifica su StackBlitz è il passaggio
-successivo al salvataggio del codice su GitHub; non è attestato dai
-precedenti video o dalla sola compilazione.
+## Collaudo reale StackBlitz completato
+
+Sorgente effettivamente caricato: `2002f22d704d595875a0c54de95d0f5eeb7c9996`.
+La copia esistente `https://stackblitz.com/edit/github-edu2s6xy` ha scaricato
+839 sorgenti, verificato e applicato 832 aggiornamenti; `.stackblitz-sync.json`
+conferma commit e `applied: true`. Vite pronto in 3328 ms. Gli asset sono
+fissati allo stesso commit. Non è stato creato un altro progetto.
+
+Prove eseguite con i comandi della plancia `OfficialFleetBattle3D`, selezionando
+la carta in mano e premendo ESEGUI; lettura della pila Energia e degli HP dal
+DOM renderizzato, senza modificare lo stato interno dell'applicazione:
+
+| Prova | Riscontro effettivo |
+| --- | --- |
+| Arma Rara, una Energia Rara, slot 1 | A e B: 2→0; carta rimossa dalla pila. Madri 451→410 HP. |
+| Arma Epica, una Energia Epica, slot 2 | A e B: 3→1; la stessa carta rimane in pila. |
+| Arma Leggendaria, una Energia Leggendaria | A e B: 4→2; la stessa carta rimane in pila. |
+| Arma Rara, una Energia Comune | A e B: 1→0; madre bersaglio 451→422 HP, livello intermedio. |
+| Arma Rara, nessuna Energia | A e B: riserva 0; madre bersaglio 451→434 HP, livello base. |
+| Difesa bloccante, una Energia Rara | A e B: 2→0; madre bersaglio resta 451/451 HP. |
+| Fuoco del giocatore disabilitato | A conserva carta Rara e due cariche; B spara e consuma le sue. Madre B resta 451/451 HP. |
+
+Gli HP effettivi includono i modificatori ordinari e non sostituiscono i valori
+nominali della tabella. ESEGUI torna disponibile al termine della risoluzione.
+I pulsanti Riprova ripristinano lo scenario normale; per la prova del fuoco
+disabilitato è stato selezionato esplicitamente Firing disabled dopo il reset.
+La pagina è lasciata pronta sulla variante Epica con una Energia Epica.
+
+All'apertura la configurazione salvata del monitor aveva nuovamente il
+`predev` originario, che cercava script assenti e terminava MODULE_NOT_FOUND.
+È stato riapplicato nell'editor il package generato dallo script canonico,
+con tutti i dodici comandi; Save e successivo reload hanno confermato il
+launcher persistente prima del download. Il codice della meccanica rimane
+salvato su GitHub. Il messaggio di errore del salvataggio dell'intero albero
+ricomparso dopo il sync non è stato usato come prova di salvataggio del codice.
+
+Questa verifica riguarda il consumo e la presentazione delle cariche. Non
+attesta nuove illustrazioni, una coreografia definitiva o vibrazione fisica.

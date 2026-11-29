@@ -34,6 +34,9 @@ mostra le cariche residue nel testo consultabile. Descrizioni EN/IT
 separate e anteprima dei danni leggono le cariche.
 
 93 test mirati e TypeScript/Vite passati, inclusa la pagina della plancia.
+Collaudo reale StackBlitz su `2002f22d704d595875a0c54de95d0f5eeb7c9996`: 839
+sorgenti; Rara 2→0, Epica 3→1 e Leggendaria 4→2 su entrambi i lati.
+Confermati anche base gratuito, medio, Difesa e fuoco disabilitato.
 Il collaudo esistente include tre voci testuali «rules test» e controlli
 Energia per questa famiglia; il registro dei fronti approvati resta 64.
 Nessuna immagine o coreografia definitiva è stata approvata da questo
