@@ -23,6 +23,17 @@
         "explorer-hd.png.part01",
         "explorer-hd.png.part02"
       ]
+    },
+    {
+      "file": "explorer-walk-4dir.png",
+      "sha256": "1b52b1a5ad0dc55ad01a2c51772eb3f01967b1214fe503fb33c1eb0db10fe01b",
+      "bytes": 2487128,
+      "parts": [
+        "explorer-walk-4dir.png.part00",
+        "explorer-walk-4dir.png.part01",
+        "explorer-walk-4dir.png.part02",
+        "explorer-walk-4dir.png.part03"
+      ]
     }
   ]
 }

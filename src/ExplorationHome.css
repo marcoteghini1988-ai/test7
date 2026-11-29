@@ -22,12 +22,10 @@
 @keyframes exploration-pulse { 50% { transform: scale(1.13); opacity: .55; } }
 
 .exploration-avatar { position: absolute; z-index: 7; width: calc(var(--avatar-height) * .68); height: var(--avatar-height); transform: translate(-50%, -91%); pointer-events: none; filter: drop-shadow(0 5px 4px #05071088); }
-.exploration-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 84%; }
+.exploration-avatar-sprite { position: relative; width: 100%; height: 100%; background-repeat: no-repeat; background-size: 400% 400%; background-position: var(--walk-col) var(--walk-row); }
 .exploration-avatar-shadow { position: absolute; left: 14%; bottom: 1%; width: 72%; height: 12%; border-radius: 50%; background: #100b1e9c; filter: blur(6px); }
-.exploration-avatar.is-walking img { animation: exploration-walk .34s ease-in-out infinite alternate; }
-.exploration-avatar.face-left img { transform: scaleX(-1); }
-.exploration-avatar.face-down img { filter: brightness(1.11); }
-@keyframes exploration-walk { from { translate: 0 1px; rotate: -2deg; } to { translate: 0 -4px; rotate: 2deg; } }
+.exploration-avatar.is-walking .exploration-avatar-shadow { animation: exploration-footfall .46s ease-in-out infinite alternate; }
+@keyframes exploration-footfall { to { opacity: .65; transform: scaleX(.82); } }
 .exploration-tap-marker { position: absolute; z-index: 5; width: 30px; height: 15px; border: 3px solid #e7f8ff; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 12px #40dfff, inset 0 0 7px #52dfffa3; pointer-events: none; animation: exploration-marker 1s ease-in-out infinite alternate; }
 @keyframes exploration-marker { to { opacity: .4; scale: 1.2; } }
 
@@ -86,5 +84,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .exploration-firefly, .exploration-portal-glow, .exploration-water-glow,
-  .exploration-avatar.is-walking img, .exploration-guide-pulse, .exploration-tap-marker { animation: none; }
+  .exploration-avatar.is-walking .exploration-avatar-shadow, .exploration-guide-pulse, .exploration-tap-marker { animation: none; }
 }

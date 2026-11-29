@@ -24,6 +24,11 @@ Regole, Impostazioni e la Sfida del giorno dal settore 61. L'header risorse,
 il widget cantiere e tutti i modali della home precedente restano collegati
 all'App esistente. Nessuna progressione o meccanica di battaglia è cambiata.
 
-Le immagini e i movimenti sono una prima area giocabile. Il personaggio ha
-una posa con oscillazione durante il passo: i fotogrammi direzionali e le
-collisioni più precise sono lavoro grafico successivo, non inclusi qui.
+Il primo aggiornamento del movimento usa `explorer-walk-4dir.webp`: sedici
+fotogrammi originali in quattro righe (schiena, fronte, profilo sinistro e
+profilo destro). I passi avanzano in base alla distanza realmente percorsa,
+con gambe e braccia alternate; quando si ferma compare una posa stabile della
+direzione raggiunta. Tornando indietro il personaggio mostra il viso. Il PNG
+HD corrispondente è ricostruibile dalle parti verificate nel manifesto.
+Restano da approfondire le collisioni con i margini del percorso e le
+animazioni per interagire con i luoghi.

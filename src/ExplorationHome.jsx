@@ -12,7 +12,10 @@ const EXPLORATION_ART_ROOT = import.meta.env.VITE_ASSET_ROOT
   : '/exploration';
 const DECK_ASSET_ROOT = (import.meta.env.VITE_ASSET_ROOT || '/assets').replace(/\/+$/, '');
 const MAP_IMAGE = `${EXPLORATION_ART_ROOT}/valley-map-hd.webp`;
-const EXPLORER_IMAGE = `${EXPLORATION_ART_ROOT}/explorer-hd.webp`;
+const EXPLORER_WALK_SHEET = `${EXPLORATION_ART_ROOT}/explorer-walk-4dir.webp`;
+const WALK_FRAME_POSITIONS = ['0%', '33.3333%', '66.6667%', '100%'];
+const WALK_DIRECTION_ROWS = { up: '0%', down: '33.3333%', left: '66.6667%', right: '100%' };
+const WALK_FRAME_DISTANCE = 27;
 const START = { x: 480, y: 1430 };
 
 // The stone road and its branches are the walkable surface. Each segment is
@@ -170,10 +173,12 @@ export default function ExplorationHome({
   const positionRef = useRef(loadPosition());
   const routeRef = useRef([]);
   const arrivalRef = useRef(null);
+  const strideRef = useRef(0);
   const [position, setPosition] = useState(positionRef.current);
   const [stage, setStage] = useState({ width: 390, height: 750 });
   const [walking, setWalking] = useState(false);
   const [facing, setFacing] = useState('up');
+  const [walkFrame, setWalkFrame] = useState(1);
   const [activePlace, setActivePlace] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [tapMarker, setTapMarker] = useState(null);
@@ -222,8 +227,14 @@ export default function ExplorationHome({
         const dy = waypoint.y - current.y;
         const distance = Math.hypot(dx, dy);
         const distanceThisFrame = 235 * delta;
-        if (Math.abs(dx) > 2) setFacing(dx < 0 ? 'left' : 'right');
-        else if (Math.abs(dy) > 2) setFacing(dy < 0 ? 'up' : 'down');
+        if (distance > 1) {
+          setFacing(Math.abs(dx) > Math.abs(dy) * 0.95
+            ? (dx < 0 ? 'left' : 'right')
+            : (dy < 0 ? 'up' : 'down'));
+        }
+        const travelled = Math.min(distance, distanceThisFrame);
+        strideRef.current += travelled;
+        setWalkFrame(Math.floor(strideRef.current / WALK_FRAME_DISTANCE) % 4);
         if (distance <= distanceThisFrame + 1) {
           positionRef.current = waypoint;
           routeRef.current.shift();
@@ -236,6 +247,7 @@ export default function ExplorationHome({
         setPosition(positionRef.current);
         if (routeRef.current.length === 0) {
           setWalking(false);
+          setWalkFrame(1);
           setTapMarker(null);
           try { sessionStorage.setItem('eclissi_explorer_position', JSON.stringify(positionRef.current)); } catch (_) {}
           if (arrivalRef.current) {
@@ -255,6 +267,8 @@ export default function ExplorationHome({
     const path = roadRoute(positionRef.current, target);
     routeRef.current = path.slice(1);
     arrivalRef.current = place;
+    strideRef.current = 0;
+    setWalkFrame(routeRef.current.length > 0 ? 0 : 1);
     setActivePlace(null);
     setMenuOpen(false);
     setWalking(routeRef.current.length > 0);
@@ -345,10 +359,14 @@ export default function ExplorationHome({
           ))}
           {tapMarker && <div className="exploration-tap-marker" style={{ left: tapMarker.x, top: tapMarker.y }} aria-hidden="true" />}
           <div className={`exploration-avatar ${walking ? 'is-walking' : ''} face-${facing}`}
-            style={{ left: position.x, top: position.y, '--avatar-height': `${avatarHeight}px` }}
-            data-world-x={Math.round(position.x)} data-world-y={Math.round(position.y)} aria-hidden="true">
+            style={{
+              left: position.x, top: position.y, '--avatar-height': `${avatarHeight}px`,
+              '--walk-col': WALK_FRAME_POSITIONS[walkFrame], '--walk-row': WALK_DIRECTION_ROWS[facing],
+            }}
+            data-world-x={Math.round(position.x)} data-world-y={Math.round(position.y)}
+            data-facing={facing} data-walk-frame={walkFrame} aria-hidden="true">
             <div className="exploration-avatar-shadow" />
-            <img src={EXPLORER_IMAGE} alt="" draggable="false" />
+            <div className="exploration-avatar-sprite" style={{ backgroundImage: `url(${EXPLORER_WALK_SHEET})` }} />
           </div>
         </div>
         <div className="exploration-vignette" aria-hidden="true" />
