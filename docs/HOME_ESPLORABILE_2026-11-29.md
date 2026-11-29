@@ -32,3 +32,20 @@ direzione raggiunta. Tornando indietro il personaggio mostra il viso. Il PNG
 HD corrispondente è ricostruibile dalle parti verificate nel manifesto.
 Restano da approfondire le collisioni con i margini del percorso e le
 animazioni per interagire con i luoghi.
+
+## Revisione del passo e dei sentieri
+
+La velocità di camminata della prima bozza è stata ridotta da 235 a 100
+unità della mappa al secondo. La cadenza dei sedici sprite segue la distanza
+percorsa e resta coerente con il passo più lento. I tracciati sono stati
+riallineati alle pietre visibili: vicino al ruscello il personaggio aggira
+l'acqua sulla sponda sinistra; i rami verso l'Officina e il Mercato finiscono
+davanti ai rispettivi ingressi. Contratti si raggiunge dalla strada presso
+lo stagno.
+
+I tocchi fuori dal corridoio lastricato non avviano un movimento e mostrano
+brevemente l'indicazione di restare sulla strada. Luoghi, frecce e WASD
+continuano a usare il grafo dei sentieri. Le posizioni salvate dalla bozza
+precedente sono riportate sul tracciato al caricamento. Il corridoio è
+volutamente conservativo vicino all'acqua: la larghezza e gli ultimi bordi
+andranno rifiniti con il collaudo su telefono.

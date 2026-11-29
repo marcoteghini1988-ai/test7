@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { playSound } from './audio';
 import { SUIT_SIGNS } from './fleetNext/shipCore.js';
 import { officialNumericDeckBackPath, officialNumericDeckBackName } from './officialDeckBackArt.js';
+import { MAP_WIDTH, MAP_HEIGHT, START, WALK_SPEED, WALK_FRAME_DISTANCE, ROAD_GRAPH,
+  nearestRoadNode, roadRoute, restorePathPosition, isWalkable } from './explorationPaths.js';
 import './ExplorationHome.css';
 
-const MAP_WIDTH = 1024;
-const MAP_HEIGHT = 1536;
 // StackBlitz streams public artwork from the same GitHub commit as its code.
 const EXPLORATION_ART_ROOT = import.meta.env.VITE_ASSET_ROOT
   ? `${import.meta.env.VITE_ASSET_ROOT.replace(/\/+$/, '').replace(/\/assets$/, '')}/exploration`
@@ -15,107 +15,17 @@ const MAP_IMAGE = `${EXPLORATION_ART_ROOT}/valley-map-hd.webp`;
 const EXPLORER_WALK_SHEET = `${EXPLORATION_ART_ROOT}/explorer-walk-4dir.webp`;
 const WALK_FRAME_POSITIONS = ['0%', '33.3333%', '66.6667%', '100%'];
 const WALK_DIRECTION_ROWS = { up: '0%', down: '33.3333%', left: '66.6667%', right: '100%' };
-const WALK_FRAME_DISTANCE = 27;
-const START = { x: 480, y: 1430 };
-
-// The stone road and its branches are the walkable surface. Each segment is
-// sampled so tapping the ground never sends the explorer through a building.
-const ROADS = [
-  [[480, 1480], [480, 1420], [490, 1350], [480, 1280], [480, 1210], [475, 1140], [470, 1070], [490, 1000], [505, 930], [495, 860], [505, 790], [525, 745], [545, 680], [550, 615], [565, 545], [590, 475], [630, 415], [665, 355], [690, 290], [690, 225]],
-  [[525, 745], [465, 735], [405, 710], [345, 680], [290, 650], [250, 635]],
-  [[545, 680], [610, 675], [675, 675], [740, 655], [805, 630]],
-  [[470, 1070], [530, 1040], [590, 1015], [650, 990], [700, 970]],
-];
-
-function makeRoadGraph() {
-  const nodes = [];
-  const edges = [];
-  const lookup = new Map();
-  const nodeAt = (x, y) => {
-    const key = `${x},${y}`;
-    if (!lookup.has(key)) {
-      lookup.set(key, nodes.length);
-      nodes.push({ x, y });
-      edges.push([]);
-    }
-    return lookup.get(key);
-  };
-  for (const road of ROADS) {
-    for (let i = 1; i < road.length; i += 1) {
-      const [x0, y0] = road[i - 1];
-      const [x1, y1] = road[i];
-      const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 34);
-      let previous = nodeAt(x0, y0);
-      for (let step = 1; step <= steps; step += 1) {
-        const ratio = step / steps;
-        const next = nodeAt(
-          Math.round(x0 + (x1 - x0) * ratio),
-          Math.round(y0 + (y1 - y0) * ratio),
-        );
-        const cost = Math.hypot(nodes[next].x - nodes[previous].x, nodes[next].y - nodes[previous].y);
-        edges[previous].push({ node: next, cost });
-        edges[next].push({ node: previous, cost });
-        previous = next;
-      }
-    }
-  }
-  return { nodes, edges };
-}
-
-const ROAD_GRAPH = makeRoadGraph();
-
-function nearestRoadNode(point) {
-  let best = 0;
-  let distance = Infinity;
-  ROAD_GRAPH.nodes.forEach((node, index) => {
-    const candidate = (point.x - node.x) ** 2 + (point.y - node.y) ** 2;
-    if (candidate < distance) {
-      best = index;
-      distance = candidate;
-    }
-  });
-  return best;
-}
-
-function roadRoute(from, to) {
-  const start = nearestRoadNode(from);
-  const end = nearestRoadNode(to);
-  const distances = ROAD_GRAPH.nodes.map(() => Infinity);
-  const previous = ROAD_GRAPH.nodes.map(() => -1);
-  const visited = new Set();
-  distances[start] = 0;
-  for (let i = 0; i < ROAD_GRAPH.nodes.length; i += 1) {
-    let current = -1;
-    ROAD_GRAPH.nodes.forEach((_, index) => {
-      if (!visited.has(index) && (current < 0 || distances[index] < distances[current])) current = index;
-    });
-    if (current < 0 || !Number.isFinite(distances[current]) || current === end) break;
-    visited.add(current);
-    ROAD_GRAPH.edges[current].forEach(({ node, cost }) => {
-      if (distances[current] + cost < distances[node]) {
-        distances[node] = distances[current] + cost;
-        previous[node] = current;
-      }
-    });
-  }
-  const result = [];
-  for (let at = end; at !== -1; at = previous[at]) {
-    result.push(ROAD_GRAPH.nodes[at]);
-    if (at === start) break;
-  }
-  return result.reverse();
-}
 
 const PLACES = [
-  { id: 'workshop', x: 250, y: 635, labelX: 260, labelY: 540, icon: '⚙', color: '#ffd77d', it: 'Officina', en: 'Workshop', action: 'onOpenLoadout' },
-  { id: 'market', x: 805, y: 630, labelX: 820, labelY: 515, icon: '✧', color: '#7ce9ff', it: 'Mercato', en: 'Market', action: 'onOpenShop' },
+  { id: 'workshop', x: 295, y: 650, labelX: 260, labelY: 540, icon: '⚙', color: '#ffd77d', it: 'Officina', en: 'Workshop', action: 'onOpenLoadout' },
+  { id: 'market', x: 770, y: 705, labelX: 820, labelY: 515, icon: '✧', color: '#7ce9ff', it: 'Mercato', en: 'Market', action: 'onOpenShop' },
   { id: 'arena', x: 690, y: 225, labelX: 820, labelY: 230, icon: '◈', color: '#ef9aff', it: 'Arena', en: 'Arena', action: 'onOpenAdventure' },
-  { id: 'garden', x: 700, y: 970, labelX: 815, labelY: 920, icon: '✦', color: '#b3f3a2', it: 'Contratti', en: 'Contracts', action: 'onOpenBounties' },
+  { id: 'garden', x: 490, y: 1000, labelX: 815, labelY: 920, icon: '✦', color: '#b3f3a2', it: 'Contratti', en: 'Contracts', action: 'onOpenBounties' },
 ];
 
 const COPY = {
   it: {
-    area: 'IL SENTIERO', subtitle: 'Valle delle officine', guide: 'Tocca il sentiero per camminare',
+    area: 'IL SENTIERO', subtitle: 'Valle delle officine', guide: 'Tocca il sentiero per camminare', blocked: 'Cammina solo sulla strada lastricata',
     goal: 'Raggiungi i luoghi della valle', map: 'Mappa', close: 'Chiudi', enter: 'Entra',
     nearby: 'Hai raggiunto', menu: 'Tutte le modalità', walk: 'Cammina',
     workshop: 'Prepara il tuo assetto e il mazzo.', market: 'Apri lo shop e scopri le carte.',
@@ -125,7 +35,7 @@ const COPY = {
     sector: 'Settore', locked: 'Si sblocca al settore 61', deck: 'Mazzo equipaggiato', aces: 'Assi e sinergie', today: 'Oggi',
   },
   en: {
-    area: 'THE PATH', subtitle: 'Workshop Valley', guide: 'Tap the path to walk',
+    area: 'THE PATH', subtitle: 'Workshop Valley', guide: 'Tap the path to walk', blocked: 'Walk on the stone path',
     goal: 'Explore the valley landmarks', map: 'Map', close: 'Close', enter: 'Enter',
     nearby: 'You reached', menu: 'All game modes', walk: 'Walk',
     workshop: 'Prepare your loadout and deck.', market: 'Open the shop and explore the cards.',
@@ -152,8 +62,7 @@ const SUITS = [
 function loadPosition() {
   try {
     const saved = JSON.parse(sessionStorage.getItem('eclissi_explorer_position') || 'null');
-    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)
-      && saved.x >= 0 && saved.x <= MAP_WIDTH && saved.y >= 0 && saved.y <= MAP_HEIGHT) return saved;
+    return restorePathPosition(saved);
   } catch (_) { /* Session storage may be unavailable. */ }
   return START;
 }
@@ -182,6 +91,8 @@ export default function ExplorationHome({
   const [activePlace, setActivePlace] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [tapMarker, setTapMarker] = useState(null);
+  const [blockedTap, setBlockedTap] = useState(false);
+  const blockedTapTimer = useRef(null);
 
   const callbacks = useMemo(() => ({
     onOpenLoadout, onOpenShop, onOpenLeaderboard, onOpenBounties,
@@ -214,6 +125,8 @@ export default function ExplorationHome({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => () => window.clearTimeout(blockedTapTimer.current), []);
+
   useEffect(() => {
     let frame;
     let lastTime = 0;
@@ -226,7 +139,7 @@ export default function ExplorationHome({
         const dx = waypoint.x - current.x;
         const dy = waypoint.y - current.y;
         const distance = Math.hypot(dx, dy);
-        const distanceThisFrame = 235 * delta;
+        const distanceThisFrame = WALK_SPEED * delta;
         if (distance > 1) {
           setFacing(Math.abs(dx) > Math.abs(dy) * 0.95
             ? (dx < 0 ? 'left' : 'right')
@@ -265,12 +178,14 @@ export default function ExplorationHome({
 
   const travelTo = useCallback((target, place = null) => {
     const path = roadRoute(positionRef.current, target);
-    routeRef.current = path.slice(1);
+    routeRef.current = path.filter((node, index) => index > 0
+      || Math.hypot(node.x - positionRef.current.x, node.y - positionRef.current.y) > 2);
     arrivalRef.current = place;
     strideRef.current = 0;
     setWalkFrame(routeRef.current.length > 0 ? 0 : 1);
     setActivePlace(null);
     setMenuOpen(false);
+    setBlockedTap(false);
     setWalking(routeRef.current.length > 0);
     setTapMarker(routeRef.current.length > 0 ? path.at(-1) : null);
     if (routeRef.current.length === 0 && place) setActivePlace(place);
@@ -291,6 +206,12 @@ export default function ExplorationHome({
       x: Math.max(0, Math.min(MAP_WIDTH, (event.clientX - bounds.left - cameraX) / scale)),
       y: Math.max(0, Math.min(MAP_HEIGHT, (event.clientY - bounds.top - cameraY) / scale)),
     };
+    if (!isWalkable(target)) {
+      setBlockedTap(true);
+      window.clearTimeout(blockedTapTimer.current);
+      blockedTapTimer.current = window.setTimeout(() => setBlockedTap(false), 1700);
+      return;
+    }
     travelTo(target);
   };
 
@@ -383,7 +304,7 @@ export default function ExplorationHome({
         </header>
 
         <div className="exploration-bottom-bar">
-          <div className="exploration-guide"><span className="exploration-guide-pulse" />{t.guide}</div>
+          <div className="exploration-guide"><span className="exploration-guide-pulse" />{blockedTap ? t.blocked : t.guide}</div>
           <button className="exploration-sector" type="button" onClick={() => travelTo(PLACES[2], PLACES[2])}>
             ◈ {t.sector} {hasCompletedSector1 ? `${currentPlanetName} ${currentPlanetLevel}` : '1'}
           </button>
