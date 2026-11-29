@@ -47,6 +47,21 @@ Dettagli e stato del collaudo dal vivo:
 
 ## GitHub conserva il progetto; StackBlitz lo visualizza — 29/11/2026
 
+**Correzione successiva del caricamento:** l'avviso StackBlitz «Unexpected
+error occurred. Try to save the project later or download it to not lose the
+changes» è stato riprodotto mentre la copia dell'editor ricostruiva più di
+800 sorgenti; il gioco desktop si apriva comunque dopo Vite. Il launcher
+salvato nella stessa copia `github-edu2s6xy` scarica ora il sorgente canonico
+in `/tmp/eclissi-preview` e avvia Vite da lì, con le dipendenze già installate
+collegate. I duplicati `docs`, `scripts`, `src` dell'editor sono stati
+rimossi; GitHub resta integro. Salvataggio e reload reali: 841 sorgenti
+verificati da `35fa984b530eb6f3edbd751d61ff06e8b894d2a5`, Vite pronto,
+splash e battaglia aperti, senza riprodurre l'avviso rosso. Un errore di
+escaping delle nuove righe nel primo tentativo è stato corretto prima del
+reload riuscito. Non è stato testato sul dispositivo Android dell'autore.
+Generator e procedura: `scripts/stackblitz-saved-package.mjs`,
+`docs/AVVIO_STACKBLITZ_DA_GITHUB.md`.
+
 Correzione esplicita dell'autore: codice e risorse si salvano su
 `marcoteghini1988-ai/test7/main`. StackBlitz è il monitor per il collaudo.
 Il salvataggio della copia StackBlitz non è un salvataggio del progetto.

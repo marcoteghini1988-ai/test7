@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,readlink,writeFile,rm} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import os from 'node:os';
@@ -15,7 +15,8 @@ const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/';
 
 async function workspace(ref){
  const cwd=await mkdtemp(path.join(os.tmpdir(),'test7-preview-check-'));
- const launcher=JSON.stringify(savedStackblitzPackage(original,ref),null,2)+'\n';
+ const preview=await mkdtemp(path.join(os.tmpdir(),'test7-preview-external-'));
+ const launcher=JSON.stringify(savedStackblitzPackage(original,ref,preview),null,2)+'\n';
  await writeFile(path.join(cwd,'package.json'),launcher);
  await writeFile(path.join(cwd,'.env.local'),'VITE_OTHER=keep-me\nVITE_ASSET_ROOT='+root+'old/public/assets\n');
  const mock=path.join(cwd,'mock-github.mjs');
@@ -46,15 +47,16 @@ globalThis.fetch=async (url,options)=>{
  throw Error('Unexpected GitHub request: '+url);
 };
 `);
- return {cwd,launcher,
+ return {cwd,preview,launcher,
   async launch(fixture){
    await writeFile(path.join(cwd,'fixture.json'),JSON.stringify(fixture));
    return run('/bin/sh',['-c',JSON.parse(launcher).scripts.predev],{
     cwd,env:{...process.env,NODE_OPTIONS:'--import='+mock},timeout:15000,maxBuffer:1024*1024});
   },
   async clean(){
-   try{const result=JSON.parse(await readFile(path.join(cwd,'.stackblitz-sync.json'),'utf8'));
+   try{const result=JSON.parse(await readFile(path.join(preview,'.stackblitz-sync.json'),'utf8'));
     await rm(result.backup,{recursive:true,force:true});}catch(error){if(error.code!=='ENOENT')throw error;}
+   await rm(preview,{recursive:true,force:true});
    await rm(cwd,{recursive:true,force:true});
   }
  };
@@ -63,7 +65,8 @@ globalThis.fetch=async (url,options)=>{
 test('The preview launcher preserves all canonical scripts, dependencies and settings',()=>{
  const before=structuredClone(original),launch=savedStackblitzPackage(original);
  assert.deepEqual(original,before);
- for(const [name,script] of Object.entries(original.scripts))if(name!=='predev')assert.equal(launch.scripts[name],script,name);
+ for(const [name,script] of Object.entries(original.scripts))if(name!=='predev'&&name!=='dev')assert.equal(launch.scripts[name],script,name);
+ assert.equal(launch.scripts.dev,'vite /tmp/eclissi-preview');
  assert.equal(Object.keys(launch.scripts).length,Object.keys(original.scripts).length);
  assert.deepEqual({...launch,scripts:null},{...original,scripts:null});
  for(const ref of ['other','../main','A'.repeat(40),"main';exit 0;"])
@@ -76,11 +79,13 @@ test('Two restarts follow GitHub main and pin source, assets and review to each 
   for(const commit of [first,second]){
    const result=await w.launch({commit});
    assert.match(result.stdout,new RegExp('Anteprima Test7 dal commit GitHub '+commit));
-   assert.equal(await readFile(path.join(w.cwd,'src/OfficialFleetBattle3D.jsx'),'utf8'),'export default '+JSON.stringify(commit)+';');
-   assert.equal(await readFile(path.join(w.cwd,'.env.local'),'utf8'),'VITE_OTHER=keep-me\nVITE_ASSET_ROOT='+root+commit+'/public/assets\n');
-   assert.equal(await readFile(path.join(w.cwd,'.review-complete'),'utf8'),commit);
+   assert.equal(await readFile(path.join(w.preview,'src/OfficialFleetBattle3D.jsx'),'utf8'),'export default '+JSON.stringify(commit)+';');
+   assert.equal(await readFile(path.join(w.preview,'.env.local'),'utf8'),'VITE_OTHER=keep-me\nVITE_ASSET_ROOT='+root+commit+'/public/assets\n');
+   assert.equal(await readFile(path.join(w.preview,'.review-complete'),'utf8'),commit);
+   await assert.rejects(readFile(path.join(w.cwd,'src/OfficialFleetBattle3D.jsx')),error=>error.code==='ENOENT');
+   assert.equal(await readlink(path.join(w.preview,'node_modules')),path.join(w.cwd,'node_modules'));
    assert.equal(await readFile(path.join(w.cwd,'package.json'),'utf8'),w.launcher);
-   const record=JSON.parse(await readFile(path.join(w.cwd,'.stackblitz-sync.json'),'utf8'));
+   const record=JSON.parse(await readFile(path.join(w.preview,'.stackblitz-sync.json'),'utf8'));
    assert.equal(record.commit,commit);assert.equal(record.files,3);
    await rm(record.backup,{recursive:true,force:true});
   }
@@ -96,7 +101,7 @@ test('A fixed commit remains available for reproducing an earlier validation',as
   await w.launch({commit:first});
   const requests=await readFile(path.join(w.cwd,'requests.jsonl'),'utf8');
   assert.doesNotMatch(requests,/branches\/main/);
-  assert.equal(await readFile(path.join(w.cwd,'.review-complete'),'utf8'),first);
+  assert.equal(await readFile(path.join(w.preview,'.review-complete'),'utf8'),first);
  }finally{await w.clean();}
 });
 
@@ -106,8 +111,8 @@ test('Invalid refs, unavailable GitHub and corrupt sources stop before opening a
   try{
    await assert.rejects(w.launch(fixture));
    assert.equal(await readFile(path.join(w.cwd,'package.json'),'utf8'),w.launcher);
-   await assert.rejects(readFile(path.join(w.cwd,'.review-complete')),error=>error.code==='ENOENT');
-   await assert.rejects(readFile(path.join(w.cwd,'.stackblitz-sync.json')),error=>error.code==='ENOENT');
+   await assert.rejects(readFile(path.join(w.preview,'.review-complete')),error=>error.code==='ENOENT');
+   await assert.rejects(readFile(path.join(w.preview,'.stackblitz-sync.json')),error=>error.code==='ENOENT');
    assert.equal(await readFile(path.join(w.cwd,'.env.local'),'utf8'),'VITE_OTHER=keep-me\nVITE_ASSET_ROOT='+root+'old/public/assets\n');
   }finally{await w.clean();}
  }
