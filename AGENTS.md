@@ -19,6 +19,25 @@ Le istruzioni storiche sotto sul cambio manuale dello SHA a ogni lotto
 si riferiscono al vecchio avvio. Procedura corrente:
 `docs/AVVIO_STACKBLITZ_DA_GITHUB.md`.
 
+**Verifica effettiva del 29/11:** corretto anche il rifiuto HTTP 413 del
+salvataggio StackBlitz. A terminale fermo, le sole copie `src`, `scripts`,
+`docs` e `public` sono state tolte dalla copia salvata tramite l'albero
+dell'editor. I file canonici su GitHub restano intatti; a ogni avvio i
+sorgenti si ricostruiscono e gli asset HD sono remoti. Le sole rinomine
+dal terminale non alleggerivano la copia salvata. Non premere Save dopo
+il sync per ripubblicare l'intero albero dei sorgenti nell'anteprima.
+Il launcher completo con dodici script è stato salvato e verificato al
+reload; legge ora `main`, non il precedente SHA fisso. Rimossa l'opzione
+fetch `cache: no-store`, incompatibile con il bridge del WebContainer.
+Avvio reale da `117b93071bfef7f3b05fe1cd4996c54e7b943718`: 834 sorgenti,
+828 aggiornamenti, Vite pronto e plancia `OfficialFleetBattle3D` aperta.
+Registro 64 varianti; sei basi Fuoco 3072×4608 effettivamente caricate da
+quello SHA. EN/IT dell'Accoppiatore conserva il medesimo URL. Smoke test
+Obice Leggendario A/B: supporti 174→94, madri 820 invariate, ESEGUI torna
+attivo. Non è un nuovo collaudo completo di tutti gli effetti/audio,
+né una prova della vibrazione fisica. Rapporto:
+`docs/collaudi/avvio-github-2026-11-29/VERIFICA.md`.
+
 ## Rinomina W11 completata — 29/11/2026
 
 Dopo la presentazione del candidato e il successivo «Procedi» dell'autore,

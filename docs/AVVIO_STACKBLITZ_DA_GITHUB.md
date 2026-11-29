@@ -20,6 +20,16 @@ configurarla nell'editor, fermare il terminale automatico, applicare questa
 configurazione e verificarne il caricamento. Il pulsante Save conserva
 soltanto la configurazione dell'anteprima; il progetto è su GitHub.
 
+La copia salvata deve restare leggera. Il 29/11 il servizio rifiutava il
+salvataggio dell'intero albero con HTTP 413. A terminale fermo sono state
+tolte tramite i comandi dell'albero dell'editor le copie `src`, `scripts`,
+`docs` e `public`, tutte recuperabili dal repository canonico. Le sole
+rinomine dal terminale non modificavano il contenuto della copia salvata.
+Sono stati conservati package completo, lockfile, configurazione locale
+e altri file iniziali. Dopo aver salvato il launcher, il reload scarica
+e verifica nuovamente i sorgenti di `main`; le immagini si leggono da
+GitHub. Non salvare nuovamente l'intero albero dopo la sincronizzazione.
+
 A ogni avvio il collegamento:
 
 1. Legge il commit corrente di `test7/main` da GitHub.
@@ -52,3 +62,7 @@ sorgenti e immagini, conservazione della configurazione, riferimento fisso,
 rifiuto di riferimenti invalidi e sorgenti corrotti, arresto per errore del
 servizio e backup della copia precedente. Questi controlli non sostituiscono
 il collaudo visivo della partita su StackBlitz.
+
+Il [rapporto del 29/11](collaudi/avvio-github-2026-11-29/VERIFICA.md)
+registra il reload effettivo, il riferimento caricato, le immagini native
+e una prova di turno sulla plancia ufficiale.
