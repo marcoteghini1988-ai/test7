@@ -752,7 +752,7 @@
       "familyId": "weapon-confirmed-refrigerant-compression",
       "label": "Abyssal Compression Cannon",
       "elementId": "refrigerant",
-      "status": "implemented-live-verified-awaiting-author-review",
+      "status": "revision-2-implemented-awaiting-live-verification",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -774,21 +774,31 @@
         }
       ],
       "identity": {
-        "motionAndShape": "cilindro corto di acqua compressa trasparente, con cavitazione interna",
-        "trail": "gocce trascinate e pellicola liquida, senza aghi o scie laser",
-        "contact": "un solo spruzzo idraulico a corona dal contatto reale",
-        "sound": "proposta: rilascio di pressione, colpo d'acqua basso e gocce separate",
-        "material": "acqua liquida"
+        "motionAndShape": "getto turbolento deformabile, con filamenti trascinati che si rompono in gocce",
+        "trail": "gocce e aerazione trasportate dal flusso; nessuna capsula rigida",
+        "contact": "schizzo idraulico con membrane sottili che collassano e gocce balistiche",
+        "sound": "sintesi originale di flusso turbolento, spruzzo granulare e brevi risonanze liquide",
+        "material": "acqua liquida in movimento"
       },
       "review": "docs/PROSSIMO_LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.json",
       "effectCreationAuthorized": true,
-      "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
+      "verification": "docs/collaudi/water-r2-2026-11-30/verifica.json",
+      "kind": "abyssal-compressed-water",
+      "effectRevision": 2,
+      "rejectedRevisions": [
+        {
+          "revision": 1,
+          "authorQuote": "e questi li chiami effetti di attacchi acqua?",
+          "reason": "Cilindro rigido simile a vetro e cresta solida azzurra; materiale liquido non credibile.",
+          "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
+        }
+      ]
     },
     {
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "label": "Twin Hydroballistic Battery",
       "elementId": "refrigerant",
-      "status": "implemented-live-verified-awaiting-author-review",
+      "status": "revision-2-implemented-awaiting-live-verification",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -798,15 +808,25 @@
         }
       ],
       "identity": {
-        "motionAndShape": "due creste d'acqua ripiegate, distinte e sfalsate",
-        "trail": "nastri sottili di acqua con gocce dai bordi",
-        "contact": "due lamine liquide indipendenti, sincronizzate ai due soli colpi reali",
-        "sound": "proposta: due risucchi e due schiocchi liquidi sfalsati",
-        "material": "acqua liquida"
+        "motionAndShape": "due fronti liquidi larghi, con lamina trasparente mobile e bordo schiumoso che si ripiega e si sfalda",
+        "trail": "gocce e aerazione trasportate dal flusso; nessuna capsula rigida",
+        "contact": "due schiaffi di acqua laterali, membrane e spruzzi dai due soli contatti reali",
+        "sound": "sintesi originale di flusso turbolento, spruzzo granulare e brevi risonanze liquide",
+        "material": "acqua liquida in movimento"
       },
       "review": "docs/PROSSIMO_LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.json",
       "effectCreationAuthorized": true,
-      "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
+      "verification": "docs/collaudi/water-r2-2026-11-30/verifica.json",
+      "kind": "twin-folded-water-crest",
+      "effectRevision": 2,
+      "rejectedRevisions": [
+        {
+          "revision": 1,
+          "authorQuote": "e questi li chiami effetti di attacchi acqua?",
+          "reason": "Cilindro rigido simile a vetro e cresta solida azzurra; materiale liquido non credibile.",
+          "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
+        }
+      ]
     }
   ],
   "workflow": [

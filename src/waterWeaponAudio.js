@@ -1,4 +1,3 @@
-import {synthesizeCoreAudio} from './coreThunderAudio.js';
 import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 export function waterWeaponCue(kind,phase,tier=0){
  const v=(wave,from,to,duration,gain,delay=0)=>({wave,from,to,duration,gain,delay});
@@ -11,15 +10,44 @@ export function waterWeaponCue(kind,phase,tier=0){
  return phase==='fire'?{haptic:[6,12,3],voices:[v('noise',3600,850,.24,.061),v('noise',950,310,.18,.024),v('sine',340,270,.075,.014,.055)]}:{haptic:[13,10,4],voices:[v('noise',4600,900,.23,.081),v('noise',1900,480,.25,.039,.06),v('sine',190,125,.12,.026),v('sine',620,505,.065,.013,.12)]};
 }
 export function waterWeaponSoundPlan(type){
- const m=/^water-weapon-(abyss|twin)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
+ const m=/^water-flow2-(abyss|twin)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
  const tier=Number(m[3]),cue=waterWeaponCue(m[1],m[2],tier);return {family:WATER_WEAPON_KINDS[m[1]],phase:m[2],tier,cue,layers:cue.voices};
 }
+// Water-specific PCM: turbulent broadband rush, short liquid resonances and
+// granular spray. No sustained oscillator or laser-like frequency sweep.
+export function synthesizeWaterAudio(plan,{sampleRate=48000}={}){
+ const impact=plan.phase==='impact',launch=plan.phase==='fire',twin=plan.family===WATER_WEAPON_KINDS.twin;
+ const duration=plan.phase==='contact'?.12:plan.phase==='charge'?.25:impact?.72+plan.tier*.045:launch?.43: .42;
+ const count=Math.ceil(duration*sampleRate),channels=[new Float32Array(count),new Float32Array(count)];
+ let seed=38127+plan.tier*177+(twin?1731:0)+['charge','fire','impact','block','contact'].indexOf(plan.phase)*983,low=0,mid=0;
+ const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const gain=plan.phase==='contact'?.045:plan.phase==='charge'?.09:impact?.34:launch?.25:.2;
+ for(let n=0;n<count;n++){
+  const t=n/sampleRate,u=t/duration,raw=rnd()*2-1;
+  low+=(raw-low)*.042;mid+=(raw-mid)*Math.min(.8,(twin?.31:.21)*(1-u*.65));
+  const attack=1-Math.exp(-t/(impact?.003:.012)),tail=Math.exp(-u*(impact?4.7:3.3));
+  const grain=.55+.45*Math.sin(t*53+Math.sin(t*127)*2)**2;
+  const water=(mid*.75+low*1.6)*grain*attack*tail*gain;
+  const thump=(impact&&!twin?Math.sin(TAU*62*t)*Math.exp(-t*32)*.09:0);
+  channels[0][n]=water+thump;channels[1][n]=water*.94+thump;
+ }
+ const bubbles=plan.phase==='charge'?6:plan.phase==='contact'?3:impact?30+plan.tier*5:16;
+ for(let b=0;b<bubbles;b++){
+  const start=Math.floor((.015+rnd()*duration*.72)*sampleRate),freq=(twin?650:280)+rnd()*1750,life=.012+rnd()*.037,pan=rnd()*.7-.35,amp=(.012+rnd()*.045)*(impact?1:.6);
+  for(let n=0;n<life*sampleRate&&start+n<count;n++){
+   const t=n/sampleRate,v=Math.sin(TAU*freq*(t+.7*t*t/life))*Math.exp(-t/life*6)*(1-Math.exp(-t*2500))*amp;
+   channels[0][start+n]+=v*(1-pan);channels[1][start+n]+=v*(1+pan);
+  }
+ }
+ return {channels,sampleRate,duration};
+}
+const TAU=Math.PI*2;
 const buffers=new WeakMap(),sources=new Set();
 export function cancelWaterWeaponSounds(){for(const s of sources){try{s.stop();}catch{}}sources.clear();}
 export function playWaterWeaponSound(context,destination,type,pitchFactor=1,pan=0,level=1,timeScale=1){
  const plan=waterWeaponSoundPlan(type);if(!plan)return false;
  let cache=buffers.get(context);if(!cache){cache=new Map();buffers.set(context,cache);}let buffer=cache.get(type);
- if(!buffer){const duration=Math.max(...plan.layers.map(v=>(v.delay||0)+v.duration)),pcm=synthesizeCoreAudio([{...plan.cue,at:0}],duration,{sampleRate:context.sampleRate});buffer=context.createBuffer(2,pcm.channels[0].length,pcm.sampleRate);pcm.channels.forEach((data,i)=>buffer.copyToChannel(data,i));cache.set(type,buffer);}
+ if(!buffer){const pcm=synthesizeWaterAudio(plan,{sampleRate:context.sampleRate});buffer=context.createBuffer(2,pcm.channels[0].length,pcm.sampleRate);pcm.channels.forEach((data,i)=>buffer.copyToChannel(data,i));cache.set(type,buffer);}
  const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;source.playbackRate.value=pitchFactor/Math.max(.1,timeScale);gain.gain.value=level;source.connect(gain);let panner;
  if(context.createStereoPanner){panner=context.createStereoPanner();panner.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(panner);panner.connect(destination);}else gain.connect(destination);
  source.onended=()=>{sources.delete(source);source.disconnect();gain.disconnect();panner?.disconnect();};sources.add(source);source.start();return true;

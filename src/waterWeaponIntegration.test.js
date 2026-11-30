@@ -6,14 +6,13 @@ import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 import {card,cardDisplayFacePath} from './fleetNext/rules.js';
 import {WATER_WEAPON_VARIANTS,WATER_WEAPON_KINDS,WATER_TWIN_GAP_MS,waterWeaponVisualHit} from './waterWeaponSpec.js';
-import {waterWeaponFlightPoint} from './waterWeaponRenderer.js';
-import {waterWeaponSoundPlan} from './waterWeaponAudio.js';
+import {waterWeaponFlightPoint,drawWaterWeaponFlight} from './waterWeaponRenderer.js';
+import {waterWeaponSoundPlan,synthesizeWaterAudio} from './waterWeaponAudio.js';
 import {weaponEffectProfile,fleetWeaponProjectiles,weaponResolutionMs} from './maglioBattleVisuals.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {weaponImpactHullFrame} from './weaponHullImpacts.js';
 import {prepareCinematicEntry,drawCinematicWeapon} from './weaponCinematicRenderer.js';
 import {createProjectileCamera} from './maglioProjectile3D.js';
-import {synthesizeCoreAudio} from './coreThunderAudio.js';
 import {weaponHapticPattern} from './weaponHaptics.js';
 import {cardTextBasePath,cardTextFields,localizedCardText,cardTextSvgContents} from './cardTextPresentation.js';
 import review from './fleetNext/abyssTwinIntegrationReview.json' with {type:'json'};
@@ -29,7 +28,7 @@ for(const c of WATER_WEAPON_VARIANTS)for(const who of ['A','B'])for(const slot o
  const r=run(c,{slot,supports:supportCount>0,supportCount},who);assert.equal(r.shots.length,c.shotCount);
  for(const s of r.shots){const p=weaponEffectProfile(c.id,s),from=weaponLaunchOrigin(s),to={x:225,y:who==='A'?240:560};
   assert.ok(s.fires&&s.projectileEmitted&&s.actualDamage>0);assert.equal(s.machineSlot,slot);assert.equal(s.targetKind,supportCount?'escort':'part');
-  assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.equal(p.elementNature,'liquid-water');assert.ok(p.approved&&p.visualReviewPending);assert.equal(p.authorEffectApproval,'awaiting-review');assert.ok(who==='A'?from.y>800:from.y<0);
+  assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.equal(p.elementNature,'liquid-water');assert.equal(p.effectRevision,2);assert.ok(p.approved&&p.visualReviewPending);assert.equal(p.authorEffectApproval,'awaiting-review');assert.ok(who==='A'?from.y>800:from.y<0);
   const h=waterWeaponVisualHit(p,s,from);assert.deepEqual(waterWeaponFlightPoint(h,0,to),{x:from.x,y:from.y});assert.deepEqual(waterWeaponFlightPoint(h,p.flightMs,to),to);
   assert.deepEqual(r.battle.sides[who].energyPile,r.before.energyPile);
   const zero=weaponImpactHullFrame(p,s,p.impactMs+1);assert.ok(Object.values(zero).every(n=>n===0));
@@ -80,7 +79,18 @@ test('All liquid geometries render finite positions and restore canvas state for
  }assert.ok(commands>2000);
 });
 test('Every liquid impact uses original non-silent finite audio, and different family/rareness fingerprints',()=>{
- const fingerprints=[];for(const c of WATER_WEAPON_VARIANTS){const plan=waterWeaponSoundPlan(weaponEffectProfile(c.id).sound.impact),duration=Math.max(...plan.layers.map(v=>v.duration+(v.delay||0))),pcm=synthesizeCoreAudio([{...plan.cue,at:0}],duration,{sampleRate:16000});let peak=0,power=0;
+ const fingerprints=[];for(const c of WATER_WEAPON_VARIANTS){const plan=waterWeaponSoundPlan(weaponEffectProfile(c.id).sound.impact),pcm=synthesizeWaterAudio(plan,{sampleRate:16000});let peak=0,power=0;
   for(const x of pcm.channels[0]){assert.ok(Number.isFinite(x));peak=Math.max(peak,Math.abs(x));power+=x*x;}assert.ok(peak>0&&peak<=1&&power>0);fingerprints.push([pcm.channels[0].length,power]);
  }assert.equal(new Set(fingerprints.map(JSON.stringify)).size,5);
+});
+
+test('Liquid surfaces keep deforming when travel is held still, for both water families',()=>{
+ // A stationary trajectory removes translation as an explanation for the change.
+ // This catches an accidentally frozen water sprite/rigid mesh on a moving path.
+ for(const c of [WATER_WEAPON_VARIANTS[0],WATER_WEAPON_VARIANTS.at(-1)]){
+  const p=weaponEffectProfile(c.id),h={...p,family:c.kind,cardId:c.id,who:'A',originX:200,originY:300,impactIndex:0};
+  const capture=age=>{const a=[],g={addColorStop(){}};const ctx=new Proxy({save(){},restore(){},createLinearGradient(){return g;}},{get:(o,k)=>k in o?o[k]:(...v)=>{if(['moveTo','lineTo','quadraticCurveTo','ellipse'].includes(k))a.push([k,...v]);},set:(o,k,v)=>(o[k]=v,true)});drawWaterWeaponFlight(ctx,h,age,{x:200,y:300});return a;};
+  const first=capture(320),second=capture(480);assert.ok(first.length>100);assert.notDeepEqual(first,second);
+  assert.ok(first.some((cmd,i)=>cmd[0]==='quadraticCurveTo'&&JSON.stringify(cmd)!==JSON.stringify(second[i])));
+ }
 });

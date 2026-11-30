@@ -24,6 +24,19 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
+## Acqua: revisione 1 respinta, rifacimento in corso — 30/11/2026
+
+L'autore ha detto «e questi li chiami effetti di attacchi acqua?» dopo il video
+Abissale/Gemellata. La revisione 1 Acqua è respinta: il cilindro sembrava vetro
+e le creste pezzi solidi. Non riproporre quel video come risultato aggiornato.
+I cinque fronti Acqua restano approvati; danni, bersagli, costi e due colpi della
+Gemellata invariati. Torretta Fuoco L esclusa da questo rifacimento.
+Revisione 2: getto turbolento deformabile con filamenti e gocce; due fronti di
+acqua che si ripiegano e si sfaldano con schiuma. Spruzzi fluidi sullo scafo,
+sintesi audio di flusso e brevi risonanze liquide. Nessuna capsula o cresta rigida.
+La nuova resa richiede un nuovo collaudo nella battaglia ufficiale e il giudizio
+visivo dell'autore; i test automatici non certificano la qualità del materiale.
+
 ## Sei fronti Torretta / Abissale / Gemellata — integrati e collaudati, 30/11/2026
 
 L'autore ha chiesto «ok, procedi con gli effetti» dopo le sei anteprime complete.
@@ -34,7 +47,7 @@ Registro 88 fronti: dodici PNG originali 3072×4608 byte per byte, testi EN/IT s
 Non richiedere di nuovo l'approvazione degli stessi fronti. L'Artificiere resta
 proposto e non giocabile.
 
-Cannone: cilindro di acqua compressa, cavitazione, pieghe liquide, gocce e corona
+Descrizione storica R1, respinta per Acqua: cilindro di acqua compressa, cavitazione, pieghe liquide, gocce e corona
 idraulica; le quattro rarità sviluppano la stessa identità senza aggiungere colpi.
 Batteria: due creste liquide ripiegate, lanciate a 430 ms; la seconda segue il nuovo
 bersaglio solo se il primo è davvero distrutto. Torretta L: sviluppo della cresta
@@ -51,7 +64,7 @@ Bootstrap salvato e ricaricato su main, tutti i dodici script conservati:
 non ripristinare il riferimento fisso 55cde2d. 590 test mirati passati, TypeScript,
 Vite e struttura riusciti; 82 test ripetuti dopo la correzione UI.
 
-Video reale con audio, 1:23, selezione degli otto casi alla velocità originale:
+Video storico R1 (Acqua respinta), 1:23, selezione degli otto casi alla velocità originale:
 https://chatgpt.com/library?file_id=libfile_6e59748ca4b08191baf986c90583b130&account_id=personal
 Originale integrale, inclusa la preparazione:
 https://chatgpt.com/library?file_id=libfile_fd9666b660d88191aead94a6d1fac20d&account_id=personal

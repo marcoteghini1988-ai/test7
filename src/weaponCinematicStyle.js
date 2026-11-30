@@ -2,8 +2,8 @@
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
- 'abyssal-compressed-water':['laminar-water-plug','sheared-water-skin','cavitating-water-mantle','double-fold-refractive-water'],
- 'twin-folded-water-crest':[null,'two-staggered-folded-water-crests',null,null],
+ 'abyssal-compressed-water':['turbulent-water-stream','shearing-liquid-ligaments','aerated-cavitating-stream','counter-rolling-torn-water-skins'],
+ 'twin-folded-water-crest':[null,'two-staggered-breaking-water-sheets',null,null],
  'incandescent-core-orb':['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'],
  'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest','steering-pyroclastic-double-curl-crest'],
  'continuous-fire-curtain':['graphite-fire-curtain','bronze-stabilized-fire-curtain','silver-layered-fire-curtain','prismatic-braided-fire-curtain'],

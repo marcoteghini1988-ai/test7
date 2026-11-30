@@ -9,12 +9,12 @@ export function waterWeaponEffectProfile(id){
  const c=waterWeaponVariant(id);if(!c)return null;
  const abyss=c.kind==='abyss';
  return {...c,kind:WATER_WEAPON_KINDS[c.kind],approved:true,visualReviewPending:true,
-  effectRevision:1,authorEffectApproval:'awaiting-review',elementNature:'liquid-water',
-  chargeMs:abyss?210+c.tier*30:150,flightMs:abyss?1210+c.tier*35:1130,
-  impactMs:abyss?930+c.tier*75:890,scale:1,impactScale:1,
-  sequence:abyss?['laminar-water-plug','sheared-water-skin','cavitating-water-mantle','double-fold-refractive-water'][c.tier]:'two-staggered-folded-water-crests',
+  effectRevision:2,authorEffectApproval:'awaiting-review',elementNature:'liquid-water',
+  chargeMs:abyss?235+c.tier*25:160,flightMs:abyss?920+c.tier*25:960,
+  impactMs:abyss?1280+c.tier*65:1160,scale:1,impactScale:1,
+  sequence:abyss?['turbulent-water-stream','shearing-liquid-ligaments','aerated-cavitating-stream','counter-rolling-torn-water-skins'][c.tier]:'two-staggered-breaking-water-sheets',
   core:'#d7faff',glow:'#63c5de',secondary:'#27849e',
-  sound:Object.fromEntries(['charge','fire','impact','block','contact'].map(phase=>[phase,'water-weapon-'+c.kind+'_'+phase+'_'+c.tier]))};
+  sound:Object.fromEntries(['charge','fire','impact','block','contact'].map(phase=>[phase,'water-flow2-'+c.kind+'_'+phase+'_'+c.tier]))};
 }
 export const waterWeaponVisualHit=(p,shot,from)=>({...shot,family:waterWeaponVariant(shot.cardId)?.kind,tier:p.tier,
  flightMs:p.flightMs,chargeMs:p.chargeMs,impactMs:p.impactMs,originX:from.x,originY:from.y,

@@ -475,3 +475,8 @@ stesso singolo colpo per tutte le rarità. Non approvano nuove illustrazioni.
 La forma precisa dei nuovi effetti viene valutata sul codice e nelle prove
 visive; questi principi non significano che un effetto non verificato sia
 già approvato o collaudato.
+
+
+## Acqua — correzione materiale, 30/11/2026
+
+L'autore respinge i cinque effetti Abissale/Gemellata R1: «e questi li chiami effetti di attacchi acqua?». Il cilindro di vetro e la cresta solida non rappresentano l'acqua. La superficie deve deformarsi durante il tragitto, produrre filamenti che si staccano in gocce, schiuma sul bordo mobile e spruzzi fluidi al contatto. Non basta ricolorare un corpo rigido o aggiungervi gocce. R2 modifica solo resa, tempi cinematici e audio: stessi eventi reali, danni, costi, Difese e fronti approvati. Conservare il video R1 solo come storico respinto; creare una nuova ripresa ufficiale R2. Torretta Fuoco L resta fuori da questo rifacimento.
