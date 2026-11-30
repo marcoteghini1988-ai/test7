@@ -24,28 +24,45 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
-## Prossime sei carte — anteprime pronte, 30/11/2026
+## Sei fronti Torretta / Abissale / Gemellata — integrati e collaudati, 30/11/2026
 
-«ok procediamo» approva i sei effetti Nucleo/Torretta revisione 2 mostrati
-nel video precedente e autorizza il passaggio al lotto successivo.
-Nuove anteprime: Pyroclastic Targeting Turret Legendary (102 HP, +35% con
-Artificiere realmente attivo); Abyssal Compression Cannon C/R/E/L
-(16/40/95/133 HP, un colpo); Twin Hydroballistic Battery Rare
-(due colpi indipendenti da 18 HP). Tutte durano un turno, senza costo Energia.
-Il Personaggio Artificiere resta proposto/non giocabile.
+L'autore ha chiesto «ok, procedi con gli effetti» dopo le sei anteprime complete.
+Inseriti Pyroclastic Targeting Turret L (102 HP, +35% solo con Artificiere attivo),
+Abyssal Compression Cannon C/R/E/L (16/40/95/133 HP, un colpo) e
+Twin Hydroballistic Battery R (due colpi indipendenti da 18 HP).
+Registro 88 fronti: dodici PNG originali 3072×4608 byte per byte, testi EN/IT separati.
+Non richiedere di nuovo l'approvazione degli stessi fronti. L'Artificiere resta
+proposto e non giocabile.
 
-I sei nuovi fronti non sono ancora approvati: il registro attivo resta a
-82. Non confondere il loro salvataggio con un inserimento nelle carte
-attive. Sono state mostrate le schede complete in cornici originali PNG
-3072×4608; testi EN/IT separati, componenti aggiuntivi nelle evoluzioni.
-Effetti Acqua proposti: cilindro di acqua compressa con cavitazione e
-spruzzo a corona; due creste liquide indipendenti per la Batteria.
-La Torretta L continua la cresta Fuoco della famiglia r2 approvata.
-Queste nuove animazioni non sono ancora implementate o collaudate.
+Cannone: cilindro di acqua compressa, cavitazione, pieghe liquide, gocce e corona
+idraulica; le quattro rarità sviluppano la stessa identità senza aggiungere colpi.
+Batteria: due creste liquide ripiegate, lanciate a 430 ms; la seconda segue il nuovo
+bersaglio solo se il primo è davvero distrutto. Torretta L: sviluppo della cresta
+Fuoco r2 con due riccioli di combustione e cenere. Suoni originali e aptica dagli
+eventi; nessun danno, costo, bypass o stato inventato. Difesa e mancata emissione
+restano distinti. Il catalogo contiene 31 famiglie e 88 varianti.
 
-Sorgenti: asset-sources/card-reviews/turret-abyss-twin-20261130.
-Stato e immagini: docs/PROSSIMO_LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.json.
-Pacchetto HD: https://chatgpt.com/library?file_id=libfile_ab6eab5ca3888191b4d0b2c99d65615f&account_id=personal
+Collaudo reale StackBlitz su f820c35424ef7dfc1125cd16cb6245d58be98c89:
+898 sorgenti, otto casi, sei varianti e 22 proiettili A/B; due slot, 0/1/2 supporti,
+madre, Difesa e cambio bersaglio. Nessun errore applicativo durante i casi registrati.
+Rimossi due richiami al setter Smontaggio già eliminato: causavano ReferenceError
+dopo ESEGUI e al riavvio. La ripresa finale è successiva alla correzione.
+Bootstrap salvato e ricaricato su main, tutti i dodici script conservati:
+non ripristinare il riferimento fisso 55cde2d. 590 test mirati passati, TypeScript,
+Vite e struttura riusciti; 82 test ripetuti dopo la correzione UI.
+
+Video reale con audio, 1:23, selezione degli otto casi alla velocità originale:
+https://chatgpt.com/library?file_id=libfile_6e59748ca4b08191baf986c90583b130&account_id=personal
+Originale integrale, inclusa la preparazione:
+https://chatgpt.com/library?file_id=libfile_fd9666b660d88191aead94a6d1fac20d&account_id=personal
+
+I nuovi effetti aspettano il giudizio visivo dell'autore; il collaudo non è una
+loro approvazione. La precedente accettazione r2 riguarda Nucleo C/R/E/L e
+Torretta R/E. Vibrazione fisica sul telefono ancora da verificare.
+Stato/hash: src/fleetNext/abyssTwinIntegrationReview.json.
+Rapporto: docs/collaudi/abyss-twin-2026-11-30/VERIFICA.md.
+Ripristino: scripts/restore-abyss-twin-fronts.mjs; ricetta originale:
+asset-sources/card-reviews/turret-abyss-twin-20261130.
 
 ## Effetti unici per ogni famiglia — correzione prioritaria 30/11/2026
 
