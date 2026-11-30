@@ -47,7 +47,7 @@ function armed(){
  return placement;
 }
 
-test('Trappola registrata come Difesa coperta, rarità e acquisizione ancora da decidere',()=>{
+test('Trappola registrata come Difesa coperta Leggendaria, acquisizione ancora da decidere',()=>{
  assert.equal(card(TRAP),FUSION_DENIAL_TRAP);
  assert.equal(cardRole(TRAP),'defense');
  assert.equal(isTrapCard(card(TRAP)),true);
@@ -57,7 +57,7 @@ test('Trappola registrata come Difesa coperta, rarità e acquisizione ancora da 
  assert.equal(cardCopyLimit(TRAP),1);
  assert.equal(FUSION_DENIAL_TRAP.acquisitionPending,true);
  assert.equal(FUSION_DENIAL_TRAP.rarityPending,false);
- assert.equal(FUSION_DENIAL_TRAP.rarita,'Epica');
+ assert.equal(FUSION_DENIAL_TRAP.rarita,'Leggendaria');
  assert.equal(FUSION_DENIAL_TRAP.copyLimitPending,false);
  assert.equal(canSelectNewGeneric(TRAP),true);
  const inv=createFleetInventory();

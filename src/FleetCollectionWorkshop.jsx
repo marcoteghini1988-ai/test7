@@ -245,7 +245,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     {FUSION_SHIP_CARDS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>Trappola generica confermata · Interdizione di Fusione</h3>
-   <p style={small}>Coperta nello slot Trappola: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità, acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>
+   <p style={small}>Coperta nello slot Trappola: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità Leggendaria confermata; acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {FUSION_DENIAL_TRAPS.map(genericCardTile)}
    </div>

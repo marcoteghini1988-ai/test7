@@ -1,6 +1,8 @@
 # Eclissi Stellare — Trappola «Interdizione di Fusione»
 
 **Decisione del 18 novembre 2026 — nuova carta generica confermata.**
+
+**Aggiornamento del 30 novembre 2026:** rarità della Trappola anti-Fusione confermata come **Leggendaria**, coerente con le Carte Fusione che annulla.
 Fonte attiva: `src/fleetNext/fusionDenialTrap.js` (`trap-fusion-denial`).
 
 ## Regola
@@ -17,6 +19,6 @@ Fonte attiva: `src/fleetNext/fusionDenialTrap.js` (`trap-fusion-denial`).
 - Carta presente nel registro eseguibile e selezionabile nel mazzo **se posseduta**; nessuna copia viene regalata all'account o aggiunta ai salvataggi.
 - Battaglia 3D: slot coperto e rivelazione già gestiti dal renderer corrente; **illustrazione definitiva e animazione specifica ancora da produrre**.
 - Test di integrazione: `src/fleetNextFusionDenialTrap.test.js`.
-- **Da definire successivamente:** rarità commerciale, quantità definitiva di copie consentite, modalità di ottenimento, eventuale prezzo e stile visivo. Il limite tecnico iniziale di una copia è provvisorio, non una scelta di bilanciamento.
+- **Da definire successivamente:** quantità definitiva di copie consentite, modalità di ottenimento, eventuale prezzo e stile visivo. Il limite tecnico iniziale di una copia è provvisorio, non una scelta di bilanciamento.
 
 Questa scheda **si aggiunge** alle carte confermate, senza riattivare i 350 ID ritirati o modificare le 120 esclusive delle 12 madri.

@@ -140,7 +140,7 @@ test('Registro completo per il primo bilanciamento: esclusi Personaggi e Terreni
  const groups={};for(const c of exclusive)groups[c.kind]=(groups[c.kind]||0)+1;
  assert.ok(groups.attack>=34&&groups.defense>=21);
  assert.equal(FUSION_SHIP_CARDS.length,13);
- assert.equal(FUSION_DENIAL_TRAP.rarita,'Epica');
+ assert.equal(FUSION_DENIAL_TRAP.rarita,'Leggendaria');
  assert.equal(FUSION_DENIAL_TRAP.maxCopiesPerDeck,1);
  assert.equal(ENERGY_CARDS.length,40);
  assert.equal(TEMP_SUPPORT_WEAPONS.length,3);
