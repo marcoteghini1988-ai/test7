@@ -5,7 +5,7 @@
   "mainIntegrationAuthorized": true,
   "effectCreationAuthorized": true,
   "effectUserApproved": false,
-  "effectReviewStatus": "water-r1-rejected-r2-in-progress-fire-l-awaiting-author-review",
+  "effectReviewStatus": "water-r2-live-verified-fire-l-historical-live-verified-both-awaiting-author-review",
   "sourceReviewCommit": "2d83cd4ac2237e13c1a50d4fab053999ac6eb92d",
   "characterPairingPending": true,
   "cards": [
@@ -148,9 +148,9 @@
       }
     }
   ],
-  "stackblitzVerified": false,
+  "stackblitzVerified": true,
   "waterEffectRevision": 2,
-  "waterEffectReviewStatus": "implemented-awaiting-live-verification",
+  "waterEffectReviewStatus": "live-verified-awaiting-author-review",
   "waterRejection": {
     "revision": 1,
     "quote": "e questi li chiami effetti di attacchi acqua?",
@@ -175,5 +175,19 @@
       "videoLibraryFileId": "libfile_6e59748ca4b08191baf986c90583b130",
       "originalLibraryFileId": "libfile_fd9666b660d88191aead94a6d1fac20d"
     }
+  },
+  "runtimeSourceCommit": "d75b0d9d598e534c94eaee10d7f158f4d869f908",
+  "waterVerification": "docs/collaudi/water-r2-2026-11-30/verifica.json",
+  "waterVideoLibraryFileId": "libfile_a888f33a0c88819184cf1a99e2fee1a6",
+  "waterOriginalLibraryFileId": "libfile_b063844a95448191b2db2560b30382eb",
+  "waterSoftwareValidation": {
+    "targetedRegressionPassed": 578,
+    "targetedRegressionFailed": 0,
+    "finalWaterTestsRepeatedPassed": 79,
+    "previewLauncherTestsPassed": 4,
+    "typescript": true,
+    "viteBuild": true,
+    "structure": true,
+    "unchangedPngHashTestsNotRepeatedLocally": 5
   }
 }

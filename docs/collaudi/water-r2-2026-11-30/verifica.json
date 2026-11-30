@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-30",
+  "effectRevision": 2,
+  "runtimeSourceCommit": "d75b0d9d598e534c94eaee10d7f158f4d869f908",
+  "stackblitzProject": "https://stackblitz.com/edit/github-edu2s6xy?file=package.json",
+  "officialScene": "OfficialFleetBattle3D",
+  "sourceFilesVerified": 900,
+  "cases": 7,
+  "waterVariants": 5,
+  "realProjectiles": 20,
+  "sides": [
+    "A",
+    "B"
+  ],
+  "machineSlots": [
+    0,
+    1
+  ],
+  "supportCounts": [
+    0,
+    1,
+    2
+  ],
+  "engineContacts": {
+    "cannon": "one independent hit per shot",
+    "twin": "two hits, 430 ms apart",
+    "defense": "first wave zero HP on real Defense, second wave hits normally",
+    "retarget": "first wave destroys 1-HP support, second follows actual mother target"
+  },
+  "mechanicsAndFrontsUnchanged": true,
+  "fireLegendaryExcluded": true,
+  "runtimeApplicationErrors": 0,
+  "physicalHapticsVerified": false,
+  "visualAcceptance": "awaiting-author-review",
+  "rejectsAndSupersedesWaterRevision1": true,
+  "softwareChecks": {
+    "targetedRegressionPassed": 578,
+    "targetedRegressionFailed": 0,
+    "finalWaterTestsRepeatedPassed": 79,
+    "previewLauncherTestsPassed": 4,
+    "typescript": true,
+    "viteBuild": true,
+    "structure": true,
+    "unchangedPngHashTestsNotRepeatedLocally": 5
+  },
+  "video": {
+    "edited": {
+      "filename": "Water_FX_R2_StackBlitz_Battle_EN.mp4",
+      "sha256": "84426a123612463c5bb8676abf0e28ff69196ad6029683f917c507f0357fcf7f",
+      "bytes": 9477363,
+      "libraryFileId": "libfile_a888f33a0c88819184cf1a99e2fee1a6",
+      "url": "https://chatgpt.com/library?file_id=libfile_a888f33a0c88819184cf1a99e2fee1a6&account_id=personal"
+    },
+    "original": {
+      "filename": "Water_FX_R2_StackBlitz_Original.webm",
+      "sha256": "2c03f063299e70bc1e141c5893a1007789b4df12e4583b9ef10c25150851a58b",
+      "bytes": 50672201,
+      "libraryFileId": "libfile_b063844a95448191b2db2560b30382eb",
+      "url": "https://chatgpt.com/library?file_id=libfile_b063844a95448191b2db2560b30382eb&account_id=personal"
+    }
+  },
+  "editedDurationSeconds": 72.661,
+  "editing": "Actual cases selected at original speed; audio from same tab; no simulated board or added sound. Original contains preparation.",
+  "audio": {
+    "sampleRate": 48000,
+    "meanDB": -25.9,
+    "peakDB": -0.2,
+    "originalProceduralWaterPCM": true
+  },
+  "reviewNotes": [
+    "Replaced glass-like tube and rigid blue crest.",
+    "First internal R2 capture still showed a compact Twin panel; refined to rolling whitewater, open tears, ligaments and spindrift, then re-recorded all seven cases.",
+    "Motion frames from final actual capture inspected; acceptance remains the author's."
+  ],
+  "previewBootstrap": {
+    "defaultRef": "main",
+    "scriptsPreserved": 12,
+    "freshBranchLookup": true,
+    "reason": "Reload reused a cached GitHub branches/main response; a per-launch query timestamp selected d75b0d9 exactly, preserving main as default."
+  }
+}

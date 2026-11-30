@@ -16,7 +16,7 @@ export function savedStackblitzPackage(original,ref='main',preview='/tmp/eclissi
   'const savedRoot=process.cwd(),preview='+JSON.stringify(preview)+',root="'+root+'",file="/tmp/eclissi-source-sync.mjs";',
   'const get=async url=>{const response=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("Sorgente Test7 non disponibile: "+response.status);return response;};',
   'let ref="'+ref+'";',
-  'if(ref==="main")ref=(await(await get("https://api.github.com/repos/marcoteghini1988-ai/test7/branches/main")).json()).commit?.sha;',
+  'if(ref==="main")ref=(await(await get("https://api.github.com/repos/marcoteghini1988-ai/test7/branches/main?preview="+Date.now())).json()).commit?.sha;',
   'if(!/^[a-f0-9]{40}$/.test(ref))throw Error("Riferimento GitHub Test7 non valido.");',
   'const response=await get(root+ref+"/scripts/sync-stackblitz.mjs");',
   'await writeFile(file,await response.text());',

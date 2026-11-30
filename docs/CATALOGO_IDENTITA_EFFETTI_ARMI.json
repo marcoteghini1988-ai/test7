@@ -752,7 +752,7 @@
       "familyId": "weapon-confirmed-refrigerant-compression",
       "label": "Abyssal Compression Cannon",
       "elementId": "refrigerant",
-      "status": "revision-2-implemented-awaiting-live-verification",
+      "status": "revision-2-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -798,7 +798,7 @@
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "label": "Twin Hydroballistic Battery",
       "elementId": "refrigerant",
-      "status": "revision-2-implemented-awaiting-live-verification",
+      "status": "revision-2-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [

@@ -38,7 +38,7 @@ const tree=Object.entries(files).map(([name,text])=>{
 globalThis.fetch=async (url,options)=>{
  if(options?.cache)throw Error('WebContainer rejects explicit fetch cache overrides');
  await appendFile('requests.jsonl',JSON.stringify(url)+'\\n');
- if(url===api+'/branches/main')return Response.json({commit:{sha:fixture.commit}},{status:fixture.status||200});
+ if(new URL(url).pathname===new URL(api+'/branches/main').pathname)return Response.json({commit:{sha:fixture.commit}},{status:fixture.status||200});
  if(url===root+fixture.commit+'/scripts/sync-stackblitz.mjs')return new Response(${JSON.stringify(syncSource)});
  if(url===api+'/git/trees/'+fixture.commit+'?recursive=1')return Response.json({tree});
  const prefix=root+fixture.commit+'/';
@@ -90,7 +90,10 @@ test('Two restarts follow GitHub main and pin source, assets and review to each 
    await rm(record.backup,{recursive:true,force:true});
   }
   const requests=(await readFile(path.join(w.cwd,'requests.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
-  assert.equal(requests.filter(url=>url.endsWith('/branches/main')).length,2);
+  const mainRequests=requests.filter(url=>new URL(url).pathname.endsWith('/branches/main'));
+  assert.equal(mainRequests.length,2);
+  assert.ok(mainRequests.every(url=>/^\d+$/.test(new URL(url).searchParams.get('preview'))));
+  assert.notEqual(mainRequests[0],mainRequests[1],'A fresh main lookup must not reuse the previous cached branch URL');
   assert.equal(requests.some(url=>url.startsWith(root+'main/')),false,'Every raw source must use the resolved immutable commit');
  }finally{await w.clean();}
 });

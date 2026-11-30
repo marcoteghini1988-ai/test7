@@ -24,18 +24,34 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
-## Acqua: revisione 1 respinta, rifacimento in corso — 30/11/2026
+## Acqua: revisione 1 respinta, revisione 2 collaudata — 30/11/2026
 
 L'autore ha detto «e questi li chiami effetti di attacchi acqua?» dopo il video
-Abissale/Gemellata. La revisione 1 Acqua è respinta: il cilindro sembrava vetro
-e le creste pezzi solidi. Non riproporre quel video come risultato aggiornato.
+Abissale/Gemellata. R1 Acqua è respinta: cilindro simile a vetro e cresta solida.
 I cinque fronti Acqua restano approvati; danni, bersagli, costi e due colpi della
 Gemellata invariati. Torretta Fuoco L esclusa da questo rifacimento.
-Revisione 2: getto turbolento deformabile con filamenti e gocce; due fronti di
-acqua che si ripiegano e si sfaldano con schiuma. Spruzzi fluidi sullo scafo,
-sintesi audio di flusso e brevi risonanze liquide. Nessuna capsula o cresta rigida.
-La nuova resa richiede un nuovo collaudo nella battaglia ufficiale e il giudizio
-visivo dell'autore; i test automatici non certificano la qualità del materiale.
+R2: getto turbolento deformabile con filamenti e gocce; due fronti larghi con
+schiuma mobile, pieghe aperte e spruzzi. Un primo controllo R2 mostrava ancora
+una sagoma da placca: rimossa, poi ripetuta tutta la registrazione. Nuovi suoni
+originali di flusso e brevi risonanze liquide sugli stessi eventi reali.
+
+Collaudo ufficiale StackBlitz su d75b0d9d598e534c94eaee10d7f158f4d869f908:
+900 sorgenti, sette casi, cinque varianti, 20 proiettili A/B; due slot,
+0/1/2 supporti, madre, Difesa e cambio bersaglio. Zero errori applicativi durante
+la registrazione. 578 test mirati passati, 79 Acqua ripetuti dopo la correzione
+finale; TypeScript, Vite, struttura e quattro test bootstrap riusciti. Cinque
+test hash di PNG invariati non ripetuti nel checkout parziale. Nessun PNG cambiato.
+Il bootstrap salvato resta su main con dodici script; la ricerca del ramo usa
+una query temporale per non riprendere una risposta GitHub in cache.
+
+Video reale R2 con audio, 1:13, velocità originale:
+https://chatgpt.com/library?file_id=libfile_a888f33a0c88819184cf1a99e2fee1a6&account_id=personal
+Originale integrale:
+https://chatgpt.com/library?file_id=libfile_b063844a95448191b2db2560b30382eb&account_id=personal
+
+R2 aspetta il giudizio visivo dell'autore: test e collaudo non sono approvazione
+della resa. Vibrazione fisica sul telefono non verificata. Non mostrare il video
+R1 come risultato aggiornato. Rapporto e dati: docs/collaudi/water-r2-2026-11-30/.
 
 ## Sei fronti Torretta / Abissale / Gemellata — integrati e collaudati, 30/11/2026
 
