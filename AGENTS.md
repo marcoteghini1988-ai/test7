@@ -1,5 +1,23 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Prossimo lotto Fuoco: Nucleo / Torretta — anteprime 30/11/2026
+
+Dopo il lotto Ventaglio/Frammenti, l'autore ha chiesto «procedi».
+Sono preparati sei fronti completi EN: Incandescent Core Cannon C/R/E/L
+(17/43/102/144 HP nominali) e Pyroclastic Targeting Turret R/E
+(30/71 HP nominali, +35% con Artificiere designato realmente attivo).
+Le illustrazioni mantengono armi complete, progressione fisica cumulativa,
+cornici e simboli originali, PNG 3072×4608 e testi separati EN/IT.
+Le forme mostrate sono nuove proposte: una sfera incandescente e un dardo
+allungato di fuoco. Fronti e direzioni attendono la revisione dell'autore;
+nessuna nuova animazione è implementata o approvata da queste anteprime.
+Il registro dei fronti Arma approvati resta 76. La Torretta Legendary è
+rimasta per il lotto successivo. Il Personaggio Artificiere associato è
+ancora proposto e non giocabile: non approvarlo o abilitarlo implicitamente.
+Fonti e ripresa: docs/PROSSIMO_LOTTO_FUOCO_NUCLEO_TORRETTA_2026-11-30.md;
+ricetta e originali: asset-sources/card-reviews/core-targeting-20261130.
+
+
 ## Carte Strategia numerate integrate — 30/11/2026
 
 L'autore ha fermato la progettazione alle funzioni già confermate e autorizzato

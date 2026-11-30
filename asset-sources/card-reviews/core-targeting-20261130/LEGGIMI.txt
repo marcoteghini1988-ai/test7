@@ -1,0 +1,20 @@
+SEI CARTE FUOCO — NUCLEO E TORRETTA — 30 NOVEMBRE 2026
+
+Anteprime complete per approvazione. Registro giocabile ancora a 76 fronti.
+
+Cannone a Nucleo Incandescente: quattro rarita, 17/43/102/144 HP nominali.
+Torretta di Puntamento Piroclastico: Rara 30 HP, Epica 71 HP nominali.
+Tutte: un colpo, un bersaglio valido, un turno proprio, nessun costo Energia.
+La Torretta prevede +35% con l'Artificiere effettivamente attivo; il relativo
+Personaggio e ancora in progettazione e non viene approvato da queste immagini.
+
+Le immagini centrali e i due nomi inglesi sono nuove proposte. Le forme dei
+colpi illustrate sono proposte da scegliere prima di realizzare le animazioni:
+sfera di fuoco per il Cannone; dardo di fuoco allungato per la Torretta.
+L'approvazione dei fronti e la scelta dei colpi vengono registrate separatamente.
+
+Contenuti di questo archivio: sei fronti EN PNG 3072x4608, sei basi grafiche
+senza scritte, testi SVG e dizionari EN/IT separati, dati e verifiche.
+Illustrazioni originali e ricetta di composizione sono conservate su GitHub:
+marcoteghini1988-ai/test7, asset-sources/card-reviews/core-targeting-20261130.
+Cornici, simboli e font sono le copie originali identificate dagli hash.

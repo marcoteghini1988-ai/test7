@@ -1,0 +1,44 @@
+[
+  {
+    "key": "core-common",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/core-common.png",
+    "bytes": 1884612,
+    "sha": "730666a07d51292cfe893392fc29ac40d0f1ced9",
+    "sha256": "8f65002a65223e0ffb50ac1f0934eae3d2f259d578254c0899d3e8f65f47d094"
+  },
+  {
+    "key": "core-epic",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/core-epic.png",
+    "bytes": 1985866,
+    "sha": "2613125fb1d15d3151ac0417e157cafe8b6a2b2d",
+    "sha256": "c890c79604dea3976ae7cc74d85bf3e6b79782ae42748f57fc34fcf49f41befc"
+  },
+  {
+    "key": "core-legendary",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/core-legendary.png",
+    "bytes": 2029861,
+    "sha": "340a96d6bb16ae1762892bdd581456f12462fa9f",
+    "sha256": "34a7d05667e3832cdf040b137d463f77e2cea51189e327c9daa8d300859e470a"
+  },
+  {
+    "key": "core-rare",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/core-rare.png",
+    "bytes": 1919914,
+    "sha": "8e1ae9bce8dd64d59b6de1b8d32bc1ccecf245d7",
+    "sha256": "3be287fad05419cf957a99503586b523a63b521d1374408b507e073bf6527251"
+  },
+  {
+    "key": "turret-epic",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/turret-epic.png",
+    "bytes": 2015323,
+    "sha": "9ea7cf726c0e3956de6ddc9ebbc29dea8cd1b0e4",
+    "sha256": "11ee5d170c88faa3b01a56987fad07fa6c64f4bf31f1e4cb6ccae4ee304e0c1e"
+  },
+  {
+    "key": "turret-rare",
+    "path": "asset-sources/card-reviews/core-targeting-20261130/art/turret-rare.png",
+    "bytes": 1965824,
+    "sha": "0946a3559474ec6a2e46239f2f1d3c212f8429b5",
+    "sha256": "9c65d75cda744896b86eb507d22d81c170ad23c908ac8a0fa901ccd2925a40e5"
+  }
+]
