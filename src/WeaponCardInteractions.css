@@ -19,3 +19,7 @@
 @media(prefers-reduced-motion:reduce){.live-slot[data-weapon-energy],.live-slot[data-weapon-defense],.live-slot[data-weapon-character]{animation-duration:.2s}.live-slot[data-weapon-defense="removed"] .f3d-slot-art{animation:none;opacity:.25}.weapon-energy-contributor,.weapon-energy-contributor[data-discarded="true"]{animation:none;opacity:1;transform:translate(var(--contributor-x),0) scale(.92)}}
 
 .fleet-card-pile--discard[data-weapon-discard=counted]{filter:drop-shadow(0 0 6px #ff9d35);}
+
+[data-weapon-character="core-targeting"]{animation:core-targeting-character-boost .55s ease-out;filter:drop-shadow(0 0 7px #ff8a22)}
+@keyframes core-targeting-character-boost{0%,100%{filter:brightness(1)}45%{filter:brightness(1.45) drop-shadow(0 0 10px #ff9d26)}}
+@media(prefers-reduced-motion:reduce){[data-weapon-character="core-targeting"]{animation:none;filter:brightness(1.12)}}

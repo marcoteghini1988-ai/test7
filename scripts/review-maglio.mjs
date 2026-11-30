@@ -11,6 +11,7 @@ import {createRoot} from 'react-dom/client';
 import OfficialFleetBattle3D from './src/OfficialFleetBattle3D.jsx';
 import {createMaglioReviewBattle} from './scripts/maglioReviewBattle.js';
 import {fanFragmentVariant,FAN_FRAGMENT_VARIANTS} from './src/fanFragmentSpec.js';
+import {coreTargetingVariant,CORE_TARGETING_VARIANTS} from './src/coreTargetingSpec.js';
 import {MAGLIO_CARD_ID,MAGLIO_VARIANTS} from './src/maglioBattleVisuals.js';
 import {METAL_WEAPON_VARIANTS,metalWeaponVariant} from './src/metalWeaponBattleVisuals.js';
 import {CHAIN_WEAPON_VARIANTS,chainWeaponVariant} from './src/chainWeaponBattleVisuals.js';
@@ -86,8 +87,8 @@ function Review(){
    session.timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},360000);
   }catch(error){setRecordStatus(error.message||'Registrazione non avviata.');}
  };
- const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:FAN_FRAGMENT_VARIANTS[0].id,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'none',energyCards:0,ownStage:1,jawCombo:false});
- const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:FAN_FRAGMENT_VARIANTS[0].id,supports:true,cascadeMode:'none',energyCards:0}));
+ const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:CORE_TARGETING_VARIANTS[0].id,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'none',energyCards:0,ownStage:1,jawCombo:false});
+ const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:CORE_TARGETING_VARIANTS[0].id,supports:true,cascadeMode:'none',energyCards:0}));
  const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options,fireReview:true}));};
  const capacitorFamily='weapon-designed-plasma-condensatore-pirobalistico';
  const capacitor=setup.cardId===capacitorFamily||setup.cardId.startsWith(capacitorFamily+'-rarity-');
@@ -98,9 +99,14 @@ function Review(){
     onChange={e=>{const index=Number(e.target.value);reset({...fleets[index],fleetPreset:index,supports:true,fused:false});}}>
     {fleets.map((fleet,index)=><option key={fleet.name} value={index}>{fleet.name}</option>)}
    </select></label>
-   <label>Carta Arma <select aria-label="Carta Arma" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,secondTurn:false,supports:!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value)||!!fanFragmentVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
+   <label>Carta Arma <select aria-label="Carta Arma" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,secondTurn:false,supports:!!coreTargetingVariant(e.target.value)||!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value)||!!fanFragmentVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
     {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
+   {coreTargetingVariant(setup.cardId)&&<>
+    <span>Core sphere / Targeted fire dart — official battle</span>
+    <label>Enemy support count <select aria-label="Core Targeting support count" value={setup.supports?(setup.supportCount??2):0} onChange={e=>reset({supports:Number(e.target.value)>0,supportCount:Number(e.target.value)})}>{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+    <label><input type="checkbox" aria-label="Core Targeting Defense" checked={setup.withDefense||false} onChange={e=>reset({withDefense:e.target.checked})}/>Defense</label>
+   </>}
    {fanFragmentVariant(setup.cardId)&&<>
     <span>Fire curtain / Fragment-fed vortex — official battle</span>
     <label>Own discarded Strategies <select aria-label="Own discarded Strategies" value={setup.discardedStrategies||0} onChange={e=>reset({discardedStrategies:Number(e.target.value)})}>{[0,2,8,20].map(n=><option key={n} value={n}>{n}</option>)}</select></label>

@@ -1,3 +1,4 @@
+import {restoreCoreTargetingFronts} from './restore-core-targeting-fronts.mjs';
 // Ricompone i PNG approvati dalle parti binarie versionate. Nessuna modifica
 // a risoluzione, colori, trasparenza o compressione del file originale.
 import {restoreFanFragmentFronts} from './restore-fan-fragment-fronts.mjs';
@@ -86,6 +87,7 @@ for(const card of textManifest.cards){
 }
 console.log('Basi traducibili HD verificate: '+textManifest.cards.length+'; ricomposte: '+textRestored+'.');
 
+await restoreCoreTargetingFronts({root,remoteAssets});
 await restoreFanFragmentFronts({root,remoteAssets});
 await restoreProbeHammerFronts({root,remoteAssets});
 await restoreCommandLanceFronts({root});

@@ -1,9 +1,9 @@
 # Prossimo lotto Fuoco — Nucleo / Torretta, 30/11/2026
 
-Sei fronti completi preparati dopo il «procedi» dell'autore. **Anteprime in
-attesa di revisione**, senza attivare nuovi fronti: il registro Arma approvato
-resta a 76. Le due forme dei colpi illustrate sono proposte da scegliere;
-nessuna nuova animazione, audio o aptica di queste famiglie è dichiarata pronta.
+Dopo la visualizzazione singola dei sei fronti, l'autore ha confermato con
+«ok, gli effetti?». Sei fronti approvati e integrati; registro Arma a 82.
+Due effetti, suoni e richieste aptiche collegati al motore. Collaudo reale
+StackBlitz in corso; stato corrente nel rapporto LOTTO_NUCLEO_TORRETTA_FUOCO_2026-11-30.md.
 
 ## Carte reali e valori stampati
 
@@ -61,5 +61,5 @@ non certifica l'integrazione o il collaudo in battaglia di queste proposte.
 
 Ricetta e sei illustrazioni originali in
 `asset-sources/card-reviews/core-targeting-20261130`; dati e stato nel JSON
-omonimo. Riprendere dalla revisione visiva dell'autore. Conservare il lavoro
+omonimo. Fronti e forme dei colpi accettati: non richiedere nuovamente approvazione. Conservare il lavoro
 Strategie e le altre modifiche contemporanee su main.

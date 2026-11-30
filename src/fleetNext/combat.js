@@ -3472,6 +3472,7 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
    machine.name+' · '+((hit.damage||0)+combo)+' HP',{
     cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
     nominalDamage:nominal,appliedPower:effective,actualDamage:(hit.damage||0)+combo,
+    projectileEmitted:!!target&&effective>0&&!blocked,
     comboTriggered:!!opposed&&!!hit.damage,comboNominalDamage:opposed?machine.comboBonus:0,
     comboActualDamage:combo,crystalPolarity:polar?machine.crystalPolarity:null,
     elementId:machine.weaponElementId,targetKind:kind||null,targetId:unit?.id||null,
@@ -3693,7 +3694,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
     if(field)shot[field]+=hit.damage;
     shot.targets.push({kind,id:unit.id,damage:hit.damage,destroyed:unit.destroyed});
    }
-   impacts.push({shot:n+1,nominalDamage:raw,actualDamage:hit.damage||0,defenseBlocked:!!hit.blocked,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed,
+   impacts.push({shot:n+1,nominalDamage:raw,actualDamage:hit.damage||0,projectileEmitted:!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&power>0,defenseBlocked:!!hit.blocked,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed,
     targetKind:kind||null,targetId:unit?.id||null});
    if(pattern==='weapon-slot-freeze'&&hit.damage>0){
     const requested=ctx.order?.weaponFreezeSlot;
@@ -3714,6 +3715,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
   events.push(emit(b,ctx.who,'weapon-designed-shot',machine.name+' · '+actual+' HP',{
    cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
    pattern,hitCount:impacts.length,impacts,actualDamage:actual,
+   ...(pattern==='character'?{characterBonusActive:!!charActive,characterBonusPercent:p.bonusPercent||0,characterCardId:charActive?commander.id:null}:{}),
    energyCardsSeen:energy,energyChargesSeen:charges,energyConsumed,
    ...(paidTier?{energyTier:tier,energySpent:energyConsumed}:{}),
    ...(pattern==='induction'?{inductionMode,inductionBonusPercent}:{}),

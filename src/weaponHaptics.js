@@ -1,3 +1,5 @@
+import {isCoreTargetingKind,CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
+import {coreTargetingCue} from './coreTargetingAudio.js';
 import {isFanFragmentKind,FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {fanFragmentCue} from './fanFragmentAudio.js';
 import {isThermalFireKind,THERMAL_FIRE_KINDS} from './thermalFireSpec.js';
@@ -15,6 +17,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(isCoreTargetingKind(kind))return coreTargetingCue(Object.keys(CORE_TARGETING_KINDS).find(k=>CORE_TARGETING_KINDS[k]===kind),phase,tier).haptic;
  if(isFanFragmentKind(kind))return fanFragmentCue(Object.keys(FAN_FRAGMENT_KINDS).find(k=>FAN_FRAGMENT_KINDS[k]===kind),phase,tier).haptic;
  if(isThermalFireKind(kind))return thermalFireCue(Object.keys(THERMAL_FIRE_KINDS).find(k=>THERMAL_FIRE_KINDS[k]===kind),phase,tier).haptic;
  if(isFireOverloadKind(kind))return fireOverloadCue(Object.keys(FIRE_OVERLOAD_KINDS).find(k=>FIRE_OVERLOAD_KINDS[k]===kind),phase,tier).haptic;

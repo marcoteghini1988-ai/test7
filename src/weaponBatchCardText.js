@@ -1,3 +1,5 @@
+import coreTargetingEn from './fleetNext/coreTargetingTexts.en.json' with {type:'json'};
+import coreTargetingIt from './fleetNext/coreTargetingTexts.it.json' with {type:'json'};
 import fanFragmentEn from './fleetNext/fanFragmentTexts.en.json' with {type:'json'};
 import fanFragmentIt from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 import thermalEn from './fleetNext/thermalFireTexts.en.json' with {type:'json'};
@@ -9,7 +11,7 @@ import en from './fleetNext/weaponBatchTexts.en.json' with {type:'json'};
 import it from './fleetNext/weaponBatchTexts.it.json' with {type:'json'};
 import fireEn from './fleetNext/fireOverloadTexts.en.json' with {type:'json'};
 import fireIt from './fleetNext/fireOverloadTexts.it.json' with {type:'json'};
-const dictionaries={en:{...en,...fireEn,...thermalEn,...fanFragmentEn},it:{...it,...fireIt,...thermalIt,...fanFragmentIt}};
+const dictionaries={en:{...en,...fireEn,...thermalEn,...fanFragmentEn,...coreTargetingEn},it:{...it,...fireIt,...thermalIt,...fanFragmentIt,...coreTargetingIt}};
 export function cardWords(c,locale='en'){
  const row=(dictionaries[locale]||dictionaries.en)[c.id];if(!row)throw Error('Missing card text: '+c.id);return row;
 }

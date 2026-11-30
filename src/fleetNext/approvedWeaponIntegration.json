@@ -1408,6 +1408,90 @@
       "approvalQuote": "ok",
       "sourceArtworkRevision": "heavy-cannon-r4",
       "localizable": true
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo",
+      "familyId": "weapon-confirmed-plasma-nucleo",
+      "rarity": "Comune",
+      "elementId": "plasma",
+      "kind": "incandescent-core-orb",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo.png",
+      "sha256": "ed975dfb602764202030cb9bea2251180fbf5be9282ac0a099da909b56b62f8d",
+      "bytes": 11487490,
+      "dimensions": [
+        3072,
+        4608
+      ]
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-r",
+      "familyId": "weapon-confirmed-plasma-nucleo",
+      "rarity": "Rara",
+      "elementId": "plasma",
+      "kind": "incandescent-core-orb",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-r.png",
+      "sha256": "6666bbb203c43ce2e78b0f001142e4426018875c1b0f7e78e16b6c916004e462",
+      "bytes": 11802350,
+      "dimensions": [
+        3072,
+        4608
+      ]
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-e",
+      "familyId": "weapon-confirmed-plasma-nucleo",
+      "rarity": "Epica",
+      "elementId": "plasma",
+      "kind": "incandescent-core-orb",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-e.png",
+      "sha256": "bcf3344f56a166c79745dce3dfec208291cb097bfb7f00093f589253d8cc013c",
+      "bytes": 12285596,
+      "dimensions": [
+        3072,
+        4608
+      ]
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-l",
+      "familyId": "weapon-confirmed-plasma-nucleo",
+      "rarity": "Leggendaria",
+      "elementId": "plasma",
+      "kind": "incandescent-core-orb",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-l.png",
+      "sha256": "d3e31b0d540eed918961e2df30410f3449e21ce378272b291ec52ffc0d79fadf",
+      "bytes": 13496484,
+      "dimensions": [
+        3072,
+        4608
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica",
+      "familyId": "weapon-designed-plasma-torretta-piroclastica",
+      "rarity": "Rara",
+      "elementId": "plasma",
+      "kind": "pyroclastic-targeting-bolt",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica.png",
+      "sha256": "9e5e320842a7ba759ec64653609e8371473781a7ded5d938fd6e6c97b5364ec3",
+      "bytes": 12083327,
+      "dimensions": [
+        3072,
+        4608
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
+      "familyId": "weapon-designed-plasma-torretta-piroclastica",
+      "rarity": "Epica",
+      "elementId": "plasma",
+      "kind": "pyroclastic-targeting-bolt",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e.png",
+      "sha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
+      "bytes": 12490505,
+      "dimensions": [
+        3072,
+        4608
+      ]
     }
   ],
   "rulesConfirmed": {

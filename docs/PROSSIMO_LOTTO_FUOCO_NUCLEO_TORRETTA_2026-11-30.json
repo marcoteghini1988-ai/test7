@@ -2,9 +2,9 @@
   "date": "2026-11-30",
   "sourceCommit": "878e3142305c07c3c60c65c8ca98aef30eb216b2",
   "defaultLocale": "en",
-  "frontsApproved": false,
-  "directionsApproved": false,
-  "status": "six-complete-fronts-awaiting-review",
+  "frontsApproved": true,
+  "directionsApproved": true,
+  "status": "approved-integrated-awaiting-live-verification",
   "cards": [
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -30,12 +30,12 @@
       },
       "sourceDescription": "Arma Fuoco · 17 HP su un bersaglio, un colpo autonomo. Difese e Terreni applicabili.",
       "artPath": "art/core-common.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": null,
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-r",
@@ -61,12 +61,12 @@
       },
       "sourceDescription": "Arma Fuoco · 43 HP su un bersaglio, un colpo autonomo. Difese e Terreni applicabili.",
       "artPath": "art/core-rare.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": null,
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-e",
@@ -92,12 +92,12 @@
       },
       "sourceDescription": "Arma Fuoco · 102 HP su un bersaglio, un colpo autonomo. Difese e Terreni applicabili.",
       "artPath": "art/core-epic.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": null,
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-l",
@@ -123,12 +123,12 @@
       },
       "sourceDescription": "Arma Fuoco · 144 HP su un bersaglio, un colpo autonomo. Difese e Terreni applicabili.",
       "artPath": "art/core-legendary.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": null,
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     },
     {
       "id": "weapon-designed-plasma-torretta-piroclastica",
@@ -159,12 +159,12 @@
       },
       "sourceDescription": "Un colpo da 30 HP, aumentato del 35% se il Personaggio Artificiere di Bordo è effettivamente attivo.",
       "artPath": "art/turret-rare.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": "associated Character proposed, not yet playable",
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     },
     {
       "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
@@ -195,12 +195,12 @@
       },
       "sourceDescription": "Arma Fuoco · 71 HP, +35% con il Personaggio Artificiere attivo.",
       "artPath": "art/turret-epic.png",
-      "frontApproved": false,
-      "directionApproved": false,
+      "frontApproved": true,
+      "directionApproved": true,
       "characterPairingStatus": "associated Character proposed, not yet playable",
       "frontCreated": true,
-      "approvalStatus": "complete-front-awaiting-review",
-      "effectImplemented": false
+      "approvalStatus": "approved-integrated",
+      "effectImplemented": true
     }
   ],
   "effectDirections": {
@@ -231,5 +231,11 @@
   "sourceRecipe": "asset-sources/card-reviews/core-targeting-20261130",
   "frontApprovalRequiredBeforeActivation": true,
   "directionsApprovalRequiredBeforeImplementation": true,
-  "reviewOnly": true
+  "reviewOnly": true,
+  "visualApprovalReceived": true,
+  "approvalQuote": "ok, gli effetti?",
+  "mainIntegrationAuthorized": true,
+  "liveEffectsImplemented": true,
+  "activeFrontCount": 82,
+  "stackblitzVerified": false
 }

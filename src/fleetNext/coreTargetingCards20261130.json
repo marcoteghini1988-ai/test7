@@ -1,0 +1,74 @@
+[
+  {
+    "id": "weapon-confirmed-plasma-nucleo",
+    "key": "core-common",
+    "kind": "core",
+    "rarity": "Comune",
+    "raritySlug": "comune",
+    "label": "COMMON",
+    "baseDamage": 17,
+    "durationTurns": 1,
+    "bonusPercent": 0,
+    "tier": 0
+  },
+  {
+    "id": "weapon-confirmed-plasma-nucleo-rarity-r",
+    "key": "core-rare",
+    "kind": "core",
+    "rarity": "Rara",
+    "raritySlug": "rara",
+    "label": "RARE",
+    "baseDamage": 43,
+    "durationTurns": 1,
+    "bonusPercent": 0,
+    "tier": 1
+  },
+  {
+    "id": "weapon-confirmed-plasma-nucleo-rarity-e",
+    "key": "core-epic",
+    "kind": "core",
+    "rarity": "Epica",
+    "raritySlug": "epica",
+    "label": "EPIC",
+    "baseDamage": 102,
+    "durationTurns": 1,
+    "bonusPercent": 0,
+    "tier": 2
+  },
+  {
+    "id": "weapon-confirmed-plasma-nucleo-rarity-l",
+    "key": "core-legendary",
+    "kind": "core",
+    "rarity": "Leggendaria",
+    "raritySlug": "leggendaria",
+    "label": "LEGENDARY",
+    "baseDamage": 144,
+    "durationTurns": 1,
+    "bonusPercent": 0,
+    "tier": 3
+  },
+  {
+    "id": "weapon-designed-plasma-torretta-piroclastica",
+    "key": "turret-rare",
+    "kind": "turret",
+    "rarity": "Rara",
+    "raritySlug": "rara",
+    "label": "RARE",
+    "baseDamage": 30,
+    "durationTurns": 1,
+    "bonusPercent": 35,
+    "tier": 1
+  },
+  {
+    "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
+    "key": "turret-epic",
+    "kind": "turret",
+    "rarity": "Epica",
+    "raritySlug": "epica",
+    "label": "EPIC",
+    "baseDamage": 71,
+    "durationTurns": 1,
+    "bonusPercent": 35,
+    "tier": 2
+  }
+]

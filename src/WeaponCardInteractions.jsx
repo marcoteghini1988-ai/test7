@@ -1,3 +1,4 @@
+import {CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 import React,{useEffect,useRef} from 'react';
 import {card,cardDisplayFacePath} from './fleetNext/rules.js';
 import {isTrapCard} from './fleetNext/simpleEffects.js';
@@ -29,6 +30,10 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
     schedule(step.at,()=>mark(support,'support','storm-capacitor'));
     schedule(step.at+650,()=>mark(support,'support','idle'));
    }
+  }
+  for(const p of paths.filter(p=>p.profile.kind===CORE_TARGETING_KINDS.turret&&p.shot.characterBonusActive&&p.shot.characterCardId)){
+   const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId),at=Math.max(0,p.start-p.profile.chargeMs);
+   schedule(at,()=>mark(slot,'character','core-targeting'));schedule(p.start+350,()=>mark(slot,'character','idle'));
   }
   for(const p of paths.filter(p=>p.profile.kind===COMMAND_LANCE_KIND)){
    const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId);

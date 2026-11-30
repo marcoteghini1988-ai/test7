@@ -1,21 +1,30 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
-## Prossimo lotto Fuoco: Nucleo / Torretta — anteprime 30/11/2026
+## Sei carte Nucleo / Torretta approvate — effetti in collaudo, 30/11/2026
 
-Dopo il lotto Ventaglio/Frammenti, l'autore ha chiesto «procedi».
-Sono preparati sei fronti completi EN: Incandescent Core Cannon C/R/E/L
-(17/43/102/144 HP nominali) e Pyroclastic Targeting Turret R/E
-(30/71 HP nominali, +35% con Artificiere designato realmente attivo).
-Le illustrazioni mantengono armi complete, progressione fisica cumulativa,
-cornici e simboli originali, PNG 3072×4608 e testi separati EN/IT.
-Le forme mostrate sono nuove proposte: una sfera incandescente e un dardo
-allungato di fuoco. Fronti e direzioni attendono la revisione dell'autore;
-nessuna nuova animazione è implementata o approvata da queste anteprime.
-Il registro dei fronti Arma approvati resta 76. La Torretta Legendary è
-rimasta per il lotto successivo. Il Personaggio Artificiere associato è
-ancora proposto e non giocabile: non approvarlo o abilitarlo implicitamente.
-Fonti e ripresa: docs/PROSSIMO_LOTTO_FUOCO_NUCLEO_TORRETTA_2026-11-30.md;
-ricetta e originali: asset-sources/card-reviews/core-targeting-20261130.
+Dopo aver visto i sei fronti singolarmente l'autore ha risposto
+«ok, gli effetti?». I fronti e le forme dei colpi illustrate sono accettati:
+Incandescent Core Cannon C/R/E/L e Pyroclastic Targeting Turret R/E.
+Procedere con l'inserimento e il collaudo nella battaglia ufficiale;
+non richiedere nuovamente l'approvazione degli stessi fronti o delle due forme.
+I dodici PNG originali sono pubblicati e verificati tramite SHA-256:
+nessuna ricompressione o modifica ai pixel approvati. Registro: 82 fronti.
+
+Effetti distinti, un colpo per attivazione: sfera incandescente piena con
+scia corta e contatto rotondo; dardo di fuoco allungato con due filamenti
+che formano lo stesso colpo e contatto concentrato. Progressione dei dettagli,
+del ritmo, dei suoni e delle richieste aptiche per rarità, senza nuovi colpi,
+Bruciature, penetrazione, danni o costi. Origini variabili ai bordi A/B.
+Le azioni indipendenti si concludono in sequenza secondo l'ordine del motore.
+Metadati di emissione distinguono un colpo reale a zero HP dal fuoco impedito.
+
+La Torretta Legendary resta per il prossimo lotto. Il Personaggio Artificiere
+associato è ancora proposto e non giocabile; non abilitarlo implicitamente.
+Il suo eventuale contributo visivo segue soltanto il bonus vero del motore.
+453 test mirati passati (104 nuovi e 349 di regressione), TypeScript,
+build Vite e controllo struttura passati. Collaudo dal vivo e video ancora
+in esecuzione: non confonderli con i test. Riferimento aggiornato:
+docs/LOTTO_NUCLEO_TORRETTA_FUOCO_2026-11-30.md.
 
 
 ## Carte Strategia numerate integrate — 30/11/2026
@@ -1534,4 +1543,5 @@ Le sei varianti del terzo gruppo sono state collaudate sulla plancia reale
 StackBlitz: A/B, entrambi gli slot, turni successivi e condizioni Energia/
 Difesa/blocco, con video e audio a velocità nativa. Il riscontro aptico
 fisico sul telefono resta da verificare. Dettagli nel resoconto del lotto 3.
+
 
