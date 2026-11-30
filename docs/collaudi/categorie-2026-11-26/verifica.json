@@ -637,6 +637,60 @@
       ],
       "redSha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-memory-plasma",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-memory-plasma-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
+      "preservedApprovedRevision": true
     }
   ]
 }
