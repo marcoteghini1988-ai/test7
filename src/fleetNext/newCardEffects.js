@@ -5,6 +5,7 @@ import {cancelAllDismantle} from './dismantleEffects.js';
 import {arsenalTierRate,hasBalancedMother} from './confirmedCardBalance.js';
 import {supportWeaponCardBoost} from './supportAbilities.js';
 import {arsenalEffectiveDamage,centralinaMinimumLeak} from './componentFailureBalance.js';
+import {FUSION_SHIP_CARD_BY_ID} from './fusionShipCards.js';
 
 const clamp=(n,low,high)=>Math.max(low,Math.min(high,Number(n)||0));
 const BY_TIER=Object.freeze({
@@ -70,7 +71,9 @@ export function generatorAdjustment(side,ply=0){
 export function discardWeaponCharge(side,machine,roleForCard){
  if(machine?.damageMode!=='discard-attacks')return null;
  const discard=Array.isArray(side?.discard)?side.discard:[];
- const attackCards=discard.reduce((n,id)=>n+(roleForCard(id)==='attack'?1:0),0);
+ // La Fusione occupa uno slot Strategia, ma non alimenta le vecchie armi
+ // che contano gli Attacchi negli scarti.
+ const attackCards=discard.reduce((n,id)=>n+(roleForCard(id)==='attack'&&!FUSION_SHIP_CARD_BY_ID[id]?1:0),0);
  const energyPrefix='energy-'+machine.weaponElementId;
  const energyMatched=discard.some(id=>id===energyPrefix||
   ['-r','-e','-l'].some(suffix=>id===energyPrefix+suffix));

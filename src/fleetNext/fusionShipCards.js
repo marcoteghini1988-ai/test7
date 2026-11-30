@@ -1,4 +1,4 @@
-// Carte Navicella Fusione: la carta identifica il modello che si aggiunge
+// Carte Strategia con effetto Fusione: ogni carta identifica il modello che si aggiunge
 // a UN supporto già schierato. Non rappresenta una fusione universale.
 // Ogni Carta Fusione è Leggendaria e rappresenta il modello alla rarità massima.
 // Le immagini e i prezzi saranno definiti nella fase dedicata.
@@ -11,8 +11,8 @@ export const FUSION_SHIP_CARDS=Object.freeze(SUPPORT_CATALOG.map(ship=>{
  const nome='Navicella Fusione — '+ship.name;
  return Object.freeze({
   id:'fusion-ship-'+ship.shipModelId.toLowerCase(),
-  nome,name:nome,category:'Navicella Fusione',categoria:'Fusione',
-  sottotipo:'Navicella Fusione',kind:'support',rarita:'Leggendaria',
+  nome,name:nome,category:'Strategia',categoria:'Strategia',
+  sottotipo:'Fusione',kind:'attack',rarita:'Leggendaria',
   raritySource:'fusion-max',nativeFace:true,playable:true,
   requiresMaxSupportLevel:true,requiredSupportRarity:'Leggendaria',fusionShipLevel:SUPPORT_MAX_LEVEL,
   maxCopiesPerDeck:2,acquisitionPending:true,

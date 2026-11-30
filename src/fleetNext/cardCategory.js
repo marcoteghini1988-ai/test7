@@ -5,6 +5,7 @@ export function cardVisualFamily(def,legacyRole){
  if(!def)return legacyRole||'support';
  const spec=def.effectSpec||{};
  if(spec.type==='deployMachine'||def.id?.startsWith('weapon-'))return 'weapon';
+ if(spec.type==='shipFusion')return 'strategy';
  if(spec.type==='energy'||def.kind==='energy')return 'energy';
  if(spec.type==='trap'||def.kind==='trap'||def.sottotipo==='Trappola coperta'||def.category==='Trappola')return 'trap';
  if(def.kind==='character'||def.sottotipo==='Personaggio')return 'character';

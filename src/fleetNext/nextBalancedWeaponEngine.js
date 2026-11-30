@@ -284,7 +284,8 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
    case 'implosore-singolarita':break; // Rilascio dopo tutte le altre armi.
    case 'oscurita-gravitazionale':{
     const partner=machines.find(x=>is(x,'tenebre-infinite')&&s===3);
-    const field=nextShadowCount(b,s)+(s>=2?ctx.cards.filter(id=>h.card(id)?.kind==='attack').length:0);
+    const field=nextShadowCount(b,s)+(s>=2?ctx.cards.filter(id=>h.card(id)?.kind==='attack'&&
+     h.card(id)?.effectSpec?.type!=='shipFusion').length:0);
     const discards=partner?(side.discard||[]).length+(enemy.discard||[]).length:0;
     hit((field+discards)*p.baseDamage);
     event(b,ctx.who,events,m,h,'next-weapon-shadow',{coveragePercent:[33,66,100][s-1],fieldCards:field,discardCards:discards,

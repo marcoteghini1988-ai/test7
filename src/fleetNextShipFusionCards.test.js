@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,card,cardCopyLimit} from './fleetNext/rules.js';
+import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,card,cardCopyLimit,cardRole} from './fleetNext/rules.js';
+import {cardVisualFamily,cardCategoryLabel,cardCategoryColor} from './fleetNext/cardCategory.js';
+import {localizedCardText} from './cardTextPresentation.js';
 import {canSelectNewGeneric} from './fleetNext/nextDeckLoadout.js';
 import {SUPPORT_CATALOG,supportModelIdFor} from './fleetNext/supportCatalog.js';
 import {SUPPORT_SKILL_LABELS,skillCount} from './fleetNext/supportAbilities.js';
-import {createFleetNextBattle,resolveFleetNextTurn,
+import {createFleetNextBattle,resolveFleetNextTurn,validateFleetTurn,
  fuseIndependentSupportWithShip,fusionShipUnavailableReason} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {SUPPORT_MAX_LEVEL} from './fleetNext/supportProgression.js';
@@ -29,6 +31,18 @@ test('Tredici Carte Navicella Fusione, una per ogni supporto ufficiale',()=>{
   assert.equal(FUSION_SHIP_CARD_BY_ID[c.id],c);
   assert.equal(card(c.id),c);
   assert.equal(c.effectSpec.type,'shipFusion');
+  assert.equal(c.category,'Strategia');
+  assert.equal(c.categoria,'Strategia');
+  assert.equal(c.sottotipo,'Fusione');
+  assert.equal(cardRole(c.id),'attack');
+  assert.equal(cardVisualFamily(c),'strategy');
+  assert.equal(cardCategoryLabel(c),'STRATEGIA');
+  assert.equal(cardCategoryColor(c),'#ffb24d');
+  for(const [locale,category] of [['it','STRATEGIA'],['en','STRATEGY']]){
+   const localized=localizedCardText(c,locale);
+   assert.equal(localized.category,category,c.id+' / '+locale);
+   assert.ok(localized.name&&localized.description&&localized.rarity,c.id+' / '+locale);
+  }
   assert.ok(c.fusionElementId&&c.fusionSkillId);
   assert.equal(cardCopyLimit(c.id),2);
   assert.equal(canSelectNewGeneric(c.id),true);
@@ -132,4 +146,17 @@ test('La carta Fusione funziona davvero nella mano senza Centralina materna',()=
  assert.equal(second.ok,true,second.reason);
  assert.equal(second.battle.sides.A.escorts.length,2);
  assert.equal(second.battle.sides.A.fusionsUsed,2);
+});
+
+test('La Fusione si gioca nello slot Strategia insieme alle Strategie numerate',()=>{
+ const battle=fresh(),side=battle.sides.A;
+ side.hand=['strategy-31','strategy-39','fusion-ship-r01'];side.deck=[];
+ const order={cards:[0,1,2],fusionSlot:0,pass:true};
+ assert.equal(validateFleetTurn(battle,'A',order),null);
+ const result=resolveFleetNextTurn(battle,'A',order,100);
+ assert.equal(result.ok,true,result.reason);
+ assert.equal(result.battle.sides.A.fusionsUsed,1);
+ assert.deepEqual(result.battle.sides.A.attackSlots,
+  ['strategy-31','strategy-39','fusion-ship-r01']);
+ assert.ok(result.events.some(e=>e.kind==='fusion'&&e.cardId==='fusion-ship-r01'));
 });

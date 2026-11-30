@@ -33,6 +33,8 @@
   "capacitorDescription": "Un colpo a una nave nemica valida durante questo turno. Consuma automaticamente 0 / 1 / 2 cariche Energia Fuoco per {damages} HP nominali, usando il livello più alto pagabile. Le cariche possono provenire dalla stessa Carta Energia. Solo le carte esaurite vanno negli scarti. Si applicano le normali Difese e coperture.",
   "energyRemaining": "{charges} cariche rimanenti",
   "energyRemainingOne": "1 carica rimanente",
+  "fusionName": "Navicella Fusione — {ship}",
+  "fusionDescription": "Fondi {ship} (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
   "elements": {
     "plasma": "Fuoco",
     "cryogenic": "Ghiaccio",
@@ -80,6 +82,6 @@
     "attack": "STRATEGIA",
     "defense": "DIFESA",
     "support": "SUPPORTO",
-    "shipFusion": "NAVICELLA FUSIONE"
+    "shipFusion": "STRATEGIA"
   }
 }

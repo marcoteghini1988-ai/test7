@@ -162,14 +162,6 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     </select>
    </label>
    {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa navicella o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
-   <h3 style={{fontSize:13}}>Carte Navicella Fusione · una carta per modello</h3>
-   <p style={small}>Ogni carta rappresenta una navicella che si fonde con uno dei due supporti in campo.
-    Sono acquistabili con Crediti Stellari, con prezzo provvisorio Leggendario. Sono tutte L5;
-    possono fondersi solo con supporti L5. Le immagini definitive arriveranno dopo. I 13 modelli di supporto hanno ciascuno una passiva e un elemento propri;
-    le 12 madri ufficiali restano in un catalogo separato.</p>
-   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {FUSION_SHIP_CARDS.map(genericCardTile)}
-   </div>
    <h3 style={{fontSize:13}}>120 Carte Terreno elementali · 30 modelli e 4 rarità</h3>
    <p style={small}>Tre tipologie per elemento: offensivo, difensivo, equilibrato.
     Bonus continui per entrambe le flotte fino alla sostituzione del Terreno o al suo annullamento.
@@ -240,9 +232,17 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_COMMON_CARDS.map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>33 funzioni Strategia approvate · 48 varianti giocabili (nomi provvisori)</h3>
+   <h3 style={{fontSize:13}}>Carte Strategia · 48 varianti numerate + 13 Fusioni</h3>
+   <p style={small}>33 funzioni numerate approvate (nomi provvisori).</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {APPROVED_STRATEGY_CARDS.map(genericCardTile)}
+   </div>
+   <h4 style={{fontSize:12}}>Fusioni · 13 Carte Strategia, una per modello di supporto</h4>
+   <p style={small}>Ogni carta fonde il proprio modello con uno dei due supporti in campo.
+    Sono acquistabili con Crediti Stellari al prezzo provvisorio Leggendario. Sono tutte L5
+    e richiedono un supporto L5. Le immagini definitive arriveranno dopo.</p>
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
+    {FUSION_SHIP_CARDS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>Trappola generica confermata · Interdizione di Fusione</h3>
    <p style={small}>Coperta nello slot Trappola: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità, acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>

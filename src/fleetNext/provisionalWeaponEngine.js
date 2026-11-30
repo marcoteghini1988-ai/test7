@@ -272,7 +272,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
     probeFeedback={probeMarkAfter:{...comboSide.ionProbe}};
    }
    if(pattern==='incinerator'&&stage===1){
-    const discarded=(side.discard||[]).filter(id=>h.card(id)?.kind==='attack').length;
+    const discarded=(side.discard||[]).filter(id=>h.card(id)?.kind==='attack'&&
+     h.card(id)?.effectSpec?.type!=='shipFusion').length;
     const burn=Math.min(p.burnMaxDamage??Number.POSITIVE_INFINITY,
      Math.max(p.burnMinimum,discarded*p.burnPerDiscard));
     enemy.provisionalBurns??=[];

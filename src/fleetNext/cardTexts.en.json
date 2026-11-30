@@ -33,6 +33,8 @@
   "capacitorDescription": "One shot at one valid enemy ship during this turn. Automatically spends 0 / 1 / 2 Fire Energy charges for {damages} nominal HP, using the highest affordable tier. Charges may come from the same Energy card. Only exhausted cards are discarded. Normal defenses and cover apply.",
   "energyRemaining": "{charges} charges remaining",
   "energyRemainingOne": "1 charge remaining",
+  "fusionName": "Fusion Ship — {ship}",
+  "fusionDescription": "Fuse {ship} (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
   "elements": {
     "plasma": "Fire",
     "cryogenic": "Ice",
@@ -95,6 +97,6 @@
     "attack": "STRATEGY",
     "defense": "DEFENSE",
     "support": "SUPPORT",
-    "shipFusion": "FUSION SHIP"
+    "shipFusion": "STRATEGY"
   }
 }

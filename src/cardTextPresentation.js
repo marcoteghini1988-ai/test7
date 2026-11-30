@@ -64,6 +64,15 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {name:format(dictionary.energyName,{element}),description:format(dictionary.energyDescription,{element,charges:spec.charges||1,chargeWord:(spec.charges||1)===1?dictionary.charge:dictionary.charges}),
    category:dictionary.energy,rarity:dictionary.rarities[definition.rarita]};
  }
+ if(definition.effectSpec?.type==='shipFusion'){
+  const knownName=dictionary.catalogNames?.[definition.id];
+  const ship=knownName?.split(' — ')[1]||definition.fusionShipName;
+  return {name:knownName||format(dictionary.fusionName,{ship}),
+   description:dictionary.catalogDescriptions?.[definition.id]||
+    format(dictionary.fusionDescription,{ship}),
+   category:dictionary.catalogCategories.shipFusion,
+   rarity:dictionary.rarities[definition.rarita]};
+ }
  // Nomi con chiavi stabili anche per i terreni ambientali e i supporti.
  // Una unità già fusa conserva il nome composto dai suoi modelli reali.
  const nameKey=[definition.id,definition.code,

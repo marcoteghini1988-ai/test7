@@ -23,8 +23,9 @@ ricetta e originali: asset-sources/card-reviews/core-targeting-20261130.
 L'autore ha fermato la progettazione alle funzioni già confermate e autorizzato
 l'inserimento nel gioco ufficiale. Il registro giocabile contiene 33 funzioni
 distinte, 48 carte considerando le quattro rarità delle funzioni 34–38.
-Le 13 Carte Fusione Supporto restano una categoria separata; la proposta 41 non
-è stata approvata. I nomi «Strategy 01» ecc. sono segnaposto, da decidere con
+Le 13 Carte Fusione Supporto appartengono alle Carte Strategia: «Fusione» indica
+il loro effetto, non una categoria distinta. La proposta 41 non è stata approvata.
+I nomi «Strategy 01» ecc. sono segnaposto, da decidere con
 l'autore. Testi EN/IT sono separati nelle risorse `strategyTexts.*.json`.
 
 Catalogo, acquisizione, mazzo e partita sono collegati in `strategyCards.js`,
@@ -125,8 +126,8 @@ in combattimento, con cambiamenti visibili del modello; progettazione e dettagli
 rinviati. Non trasformare le 120 vecchie esclusive nei nuovi componenti.
 Non mostrare le 120 vecchie carte né riferimenti al loro archivio in Shop,
 Hangar, preparazione del mazzo, regole o altre schermate del gioco.
-Proseguire ora la progettazione delle Carte Strategia, tenendo le Carte Fusione
-dei supporti separate. Stato tecnico: `docs/SOSPENSIONE_ESCLUSIVE_MADRI_2026-11-29.md`.
+Proseguire ora la progettazione delle Carte Strategia, incluse le Carte Fusione
+dei supporti. Stato tecnico: `docs/SOSPENSIONE_ESCLUSIVE_MADRI_2026-11-29.md`.
 
 ## Condensatore Pirobalistico: consumo approvato — 29/11/2026
 
