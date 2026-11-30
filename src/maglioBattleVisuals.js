@@ -149,13 +149,13 @@ function weaponEventPresentation(events=[]){
   }else if(event.kind==='impact'&&event.independentWeaponShot&&event.weaponContributors?.length){
    // Le Armi storiche sommano il danno in un solo impatto: una traiettoria
    // per ogni bersaglio reale, senza inventare proiettili o danni separati.
-   const selected=event.weaponContributors.find(id=>fanFragmentVariant(id))||event.weaponContributors[0],specific=fanFragmentVariant(selected),detail=event.weaponChargeContributions?.find(c=>c.cardId===selected),groupStart=specific?nextAction()+(weaponEffectProfile(selected)?.chargeMs||0):0;
+   const selected=event.weaponContributors.find(id=>fanFragmentVariant(id))||event.weaponContributors[0],specific=fanFragmentVariant(selected),detail=event.weaponChargeContributions?.find(c=>c.cardId===selected),groupStart=specific||sequential?nextAction()+(weaponEffectProfile(selected)?.chargeMs||0):0;
    for(const hit of (specific?event.weaponContacts||event.targets:event.targets)||[])shots.push({
     who:event.who,kind:'weapon-combined-shot',cardId:selected,
     contributors:event.weaponContributors,machineSlot:detail?.machineSlot??0,machineId:detail?.machineId,
     discardCharge:detail?.charge,nominalDamage:detail?.nominalDamage,visualGroupId:event.who+':'+eventIndex,defenseBlocked:!!hit.defenseBlocked,destroyed:!!hit.destroyed,
     targetKind:hit.kind,targetId:hit.id,actualDamage:hit.damage,
-    delayMs:specific?groupStart:shots.length*MAGLIO_SHOT_GAP_MS,
+    delayMs:specific||sequential?groupStart:shots.length*MAGLIO_SHOT_GAP_MS,
     fires:hit.damage>0&&!!hit.kind&&!!hit.id
    });
   }
@@ -167,6 +167,7 @@ function weaponEventPresentation(events=[]){
   if(!hit)continue;
   transfers.push({...event,phase,delayMs:hit.delayMs+weaponEffectProfile(hit.cardId,hit).flightMs+(phase==='charge'?130:260),durationMs:FIRE_OVERLOAD_TIMING.returnMs});
  }
+ for(const group of new Set(shots.filter(s=>s.sharedSweep).map(s=>s.visualGroupId))){const lead=shots.find(s=>s.visualGroupId===group&&(s.fires||s.defenseBlocked));for(const s of shots.filter(s=>s.visualGroupId===group))s.sweepLead=s===lead;}
  return {shots,transfers};
 }
 export const fleetWeaponShots=(events=[])=>weaponEventPresentation(events).shots;

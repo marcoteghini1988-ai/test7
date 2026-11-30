@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'src/maglioBattleVisuals.js'
       - 'src/fanFragmentSpec.js'
       - 'src/fanFragmentRenderer.js'
       - 'scripts/capture-fan-fragment.mjs'

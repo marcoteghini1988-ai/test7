@@ -50,6 +50,15 @@ test('Fan curtain finishes before the independent Fragment charge and single vor
 test('Two contributing Cannons remain one combined impact rather than duplicate vortex shots',()=>{
  const c=FAN_FRAGMENT_VARIANTS.find(c=>c.kind==='fragment'),b=createMaglioReviewBattle({cardId:c.id,supports:true});b.sides.A.hand=[c.id,c.id];const r=resolvePreparedFleetTurn(b,'A',{cards:[0,1],pass:false,targetKind:'escort',targetId:b.sides.B.escorts[0].id},b.turnStartedAtMs+1000);assert.ok(r.ok);const impacts=r.events.filter(e=>e.independentWeaponShot);assert.equal(impacts.length,1);assert.equal(impacts[0].weaponChargeContributions.length,2);assert.equal(fleetWeaponProjectiles(r.events).length,1);
 });
+test('A zero-damage first target cannot suppress the curtain reaching the next real target',()=>{
+ const c=FAN_FRAGMENT_VARIANTS[0],shots=fleetWeaponProjectiles([{kind:'weapon-designed-shot',who:'A',cardId:c.id,machineSlot:0,impacts:[{targetKind:'escort',targetId:'immune',actualDamage:0},{targetKind:'part',targetId:'weapons',actualDamage:7}]}]);
+ assert.equal(shots.filter(s=>s.sweepLead).length,1);assert.equal(shots.find(s=>s.sweepLead).targetId,'weapons');assert.ok(shots.find(s=>s.sweepLead).fires);
+});
+test('The curtain also reserves its full duration before an unrelated combined weapon action',()=>{
+ const fan=FAN_FRAGMENT_VARIANTS[0],events=[{kind:'weapon-designed-shot',who:'A',cardId:fan.id,machineSlot:0,impacts:[{targetKind:'part',targetId:'weapons',actualDamage:7}]},{kind:'impact',who:'A',independentWeaponShot:true,weaponContributors:['weapon-sequence-1'],targets:[{kind:'part',id:'weapons',damage:3}]}];
+
+ const shots=fleetWeaponProjectiles(events),first=shots[0],next=shots[1],p=weaponEffectProfile(first.cardId);assert.ok(next.delayMs-(weaponEffectProfile(next.cardId).chargeMs||0)>=first.delayMs+p.flightMs+p.impactMs);
+});
 test('Six approved PNGs and text bases keep exact hashes, English defaults and fitting EN/IT layers',()=>{
  assert.equal(registry.cards.length,76);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok');
  for(const row of review.cards){const c=FAN_FRAGMENT_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'WEAPON');for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}}
