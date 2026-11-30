@@ -22,7 +22,8 @@
       "energyConsumed": 0,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_5e789dbac4748191b6d6f10a654fa2e7&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_5e789dbac4748191b6d6f10a654fa2e7&account_id=personal",
+      "artworkRevision": "complete-weapons-r3"
     },
     {
       "elementId": "plasma",
@@ -38,7 +39,8 @@
       "energyConsumed": 0,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_27faaeb547c48191b8b8c7e8a81e6ff5&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_27faaeb547c48191b8b8c7e8a81e6ff5&account_id=personal",
+      "artworkRevision": "complete-weapons-r3"
     },
     {
       "elementId": "plasma",
@@ -54,7 +56,8 @@
       "energyConsumed": 0,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_c472e2f4354c8191915c2490c1ae68b1&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_c472e2f4354c8191915c2490c1ae68b1&account_id=personal",
+      "artworkRevision": "complete-weapons-r3"
     },
     {
       "elementId": "plasma",
@@ -70,7 +73,8 @@
       "energyConsumed": 0,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_40d0f4379fa08191b6490dd5d9db3d8d&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_40d0f4379fa08191b6490dd5d9db3d8d&account_id=personal",
+      "artworkRevision": "complete-weapons-r3"
     },
     {
       "elementId": "plasma",
@@ -89,7 +93,8 @@
       "discardsConsumed": false,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_d904267b238c8191a45c30e15db10a36&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_d904267b238c8191a45c30e15db10a36&account_id=personal",
+      "artworkRevision": "heavy-cannon-r4"
     },
     {
       "elementId": "plasma",
@@ -108,18 +113,32 @@
       "discardsConsumed": false,
       "directionApproved": true,
       "frontApproved": false,
-      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_888eaafe393c8191bc368115082f5e2a&account_id=personal"
+      "reviewPngUrl": "https://chatgpt.com/library?file_id=libfile_888eaafe393c8191bc368115082f5e2a&account_id=personal",
+      "artworkRevision": "heavy-cannon-r4"
     }
   ],
   "directionsApprovalReceived": true,
   "directionsApprovalQuote": "procedi",
   "artworkApproved": false,
   "artworkGenerationBlocked": false,
-  "artworkRejectionReason": "Author rejected repeated walls/bases and then simplified isolated components; requires complete recognizable weapons.",
-  "revisionNotes": "Six corrected complete-weapon fronts created successfully, composed with byte-verified official frames, symbols and font. English PNGs 3072x4608 and separate English/Italian text layers saved. Earlier wall-mounted and isolated-component drafts remain rejected. Awaiting visual approval before promotion to playable assets.",
+  "artworkRejectionReason": "Earlier wall-mounted and isolated-component drafts were rejected. Fragment-Fed Cannon r3 pistol-grip silhouettes were also rejected and replaced with r4 heavy cannon illustrations.",
+  "revisionNotes": "Corrected the two Fragment-Fed Cannon illustrations from a pistol-shaped device into heavy artillery cannons with long barrel, breech and recoil chassis. Four Flamethrower fronts are byte-identical to r3. Cannon frames, symbols, statistics and English/Italian text layers are unchanged; only pixels inside the artwork window changed. Corrected PNGs, overview and archive replaced their existing review files.",
   "frontsCreated": true,
-  "artworkRevision": "complete-weapons-r3",
+  "artworkRevision": "heavy-cannon-r4",
   "reviewOverviewUrl": "https://chatgpt.com/library?file_id=libfile_331c746e357c8191a80258ac50db3287&account_id=personal",
   "reviewArchiveUrl": "https://chatgpt.com/library?file_id=libfile_2a1a15afc9748191aab18400a5fd83e3&account_id=personal",
-  "sourceRecipe": "asset-sources/card-reviews/ventaglio-frammenti-20261130-r3"
+  "sourceRecipe": "asset-sources/card-reviews/ventaglio-frammenti-20261130-r4",
+  "artworkRevisionsByFamily": {
+    "fan-flame": "complete-weapons-r3",
+    "discard-flame": "heavy-cannon-r4"
+  },
+  "corrections": [
+    {
+      "date": "2026-11-30",
+      "quote": "Scusa ma la carta cannone è l'arma cannone mi disegni con una pistola",
+      "scope": "Fragment-Fed Cannon Epic and Legendary artwork only",
+      "result": "heavy-cannon-r4",
+      "unchangedFanFronts": 4
+    }
+  ]
 }

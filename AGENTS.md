@@ -1,5 +1,22 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Cannone dei Frammenti: sagoma da cannone — correzione 30/11/2026
+
+L'autore ha rifiutato le due illustrazioni con impugnatura da pistola.
+Il Cannone dei Frammenti deve apparire come un cannone pesante da flotta:
+canna lunga e spessa, culatta, sistema di rinculo e corpo meccanico continuo.
+Niente impugnatura, grilletto o sagoma da pistola. Non aggiungere per questo
+pareti o piedistalli. L'Epica conserva materiali d'argento, collettore
+posteriore e singolo vortice arancione; la Leggendaria mantiene lo stesso
+cannone e aggiunge le piastre articolate in cristallo prismatico.
+Questa correzione riguarda solo le due illustrazioni del Cannone:
+cornici, simboli, testi, valori e direzione del colpo restano invariati.
+I quattro Lanciafiamme non sono stati modificati.
+Le due immagini r3 con impugnatura sono respinte; stato e sorgenti
+correnti nella revisione r4 documentata in
+`docs/REVISIONE_GRAFICA_ARMI_COMPLETE_2026-11-30.md`.
+
+
 ## Armi complete e varietà di struttura — correzione dell'autore 30/11/2026
 
 L'autore ha osservato «perche le crei tutte con una base o attacate a una

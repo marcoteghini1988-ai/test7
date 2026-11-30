@@ -1,0 +1,55 @@
+{
+  "revision": "heavy-cannon-r4",
+  "correction": "Cannon silhouette: long barrel, breech, recoil assembly; pistol grip removed.",
+  "cardsChecked": 6,
+  "unchangedFanFronts": 4,
+  "correctedCannonFronts": 2,
+  "frontSize": [
+    3072,
+    4608
+  ],
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "unchangedFromR3": true,
+      "sha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4"
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+      "unchangedFromR3": true,
+      "sha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48"
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+      "unchangedFromR3": true,
+      "sha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210"
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+      "unchangedFromR3": true,
+      "sha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d"
+    },
+    {
+      "id": "weapon-memory-plasma",
+      "changedPixelsInsideArtwork": 5208693,
+      "changedPixelsOutsideArtwork": 0,
+      "textLayersUnchanged": [
+        "en",
+        "it"
+      ],
+      "sha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f"
+    },
+    {
+      "id": "weapon-memory-plasma-rarity-l",
+      "changedPixelsInsideArtwork": 5193407,
+      "changedPixelsOutsideArtwork": 0,
+      "textLayersUnchanged": [
+        "en",
+        "it"
+      ],
+      "sha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65"
+    }
+  ],
+  "playableFrontsChanged": 0,
+  "awaitingVisualApproval": true
+}
