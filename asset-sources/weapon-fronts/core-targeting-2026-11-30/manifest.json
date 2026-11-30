@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-30",
+  "approvalQuote": "ok, gli effetti?",
+  "frontsApproved": true,
+  "preserveExactApprovedBytes": true,
+  "recipe": "asset-sources/card-reviews/core-targeting-20261130",
+  "cards": [
+    {
+      "id": "weapon-confirmed-plasma-nucleo",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo.png",
+      "bytes": 11487490,
+      "sha256": "ed975dfb602764202030cb9bea2251180fbf5be9282ac0a099da909b56b62f8d",
+      "recipePath": "cards-en/weapon-confirmed-plasma-nucleo.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-text-base.png",
+      "bytes": 11210109,
+      "sha256": "8cc552f09c2dc7121d35b2e4baec1cd462f9cb828d41bbb12c2594466039b16f",
+      "recipePath": "bases/weapon-confirmed-plasma-nucleo.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-r",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-r.png",
+      "bytes": 11802350,
+      "sha256": "6666bbb203c43ce2e78b0f001142e4426018875c1b0f7e78e16b6c916004e462",
+      "recipePath": "cards-en/weapon-confirmed-plasma-nucleo-rarity-r.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-r-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-r-text-base.png",
+      "bytes": 11518134,
+      "sha256": "220d546debe39ec922a6f13c85d161c3dda413d554dcc2917aa389dd7bcc0bce",
+      "recipePath": "bases/weapon-confirmed-plasma-nucleo-rarity-r.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-e",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-e.png",
+      "bytes": 12285596,
+      "sha256": "bcf3344f56a166c79745dce3dfec208291cb097bfb7f00093f589253d8cc013c",
+      "recipePath": "cards-en/weapon-confirmed-plasma-nucleo-rarity-e.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-e-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-e-text-base.png",
+      "bytes": 11988406,
+      "sha256": "66e9e16e59b9967693d2a1aebd84f1ae90a039438a5a18dcd86c9d1a6218eb1e",
+      "recipePath": "bases/weapon-confirmed-plasma-nucleo-rarity-e.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-l",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-l.png",
+      "bytes": 13496484,
+      "sha256": "d3e31b0d540eed918961e2df30410f3449e21ce378272b291ec52ffc0d79fadf",
+      "recipePath": "cards-en/weapon-confirmed-plasma-nucleo-rarity-l.png"
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-l-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-l-text-base.png",
+      "bytes": 13251961,
+      "sha256": "f90b82cc105d01d26cc16c8ed2030559f55e4afcb60e1d55231a0cf898926669",
+      "recipePath": "bases/weapon-confirmed-plasma-nucleo-rarity-l.png"
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica.png",
+      "bytes": 12083327,
+      "sha256": "9e5e320842a7ba759ec64653609e8371473781a7ded5d938fd6e6c97b5364ec3",
+      "recipePath": "cards-en/weapon-designed-plasma-torretta-piroclastica.png"
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-text-base.png",
+      "bytes": 11794900,
+      "sha256": "95d065e6f2fdb77dc28dd277d5e853a39ed995df906dc33959d6bbda0b294654",
+      "recipePath": "bases/weapon-designed-plasma-torretta-piroclastica.png"
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e.png",
+      "bytes": 12490505,
+      "sha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
+      "recipePath": "cards-en/weapon-designed-plasma-torretta-piroclastica-rarity-e.png"
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e-text-base.png",
+      "bytes": 12194264,
+      "sha256": "dd85cadb4475cfc0d9a8cf2d9cdb2b40a594bd28b32e2f79935603f85c44d771",
+      "recipePath": "bases/weapon-designed-plasma-torretta-piroclastica-rarity-e.png"
+    }
+  ]
+}
