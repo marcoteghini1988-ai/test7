@@ -49,9 +49,10 @@ function directHit(b,ctx,events,m,raw,target,order,h,{bypass=false,alreadyPowere
   side.fireBlocked||side.fireDisabledUntil>b.ply||!(raw>0))return {damage:0,target};
  const power=alreadyPowered?Math.round(raw):h.arsenalBonus(side,m,b.ply,Math.round(raw));
  if(!(power>0))return {damage:0,target};
- const prior=ctx.attackElement;ctx.attackElement=m.weaponElementId;
+ const prior=ctx.attackElement,priorMachine=ctx.activeWeaponMachineId;
+ ctx.attackElement=m.weaponElementId;ctx.activeWeaponMachineId=m.id;
  try{return h.linceHit(b,ctx,events,target,power,m.sourceCardId,order,bypass,0);}
- finally{ctx.attackElement=prior;}
+ finally{ctx.attackElement=prior;ctx.activeWeaponMachineId=priorMachine;}
 }
 function spend(b,ctx,events,m,cost,h){
  const side=b.sides[ctx.who],energyContributions=weaponEnergyContributions(side,m.weaponElementId,{cost},h.card);

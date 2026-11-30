@@ -35,11 +35,11 @@ export function elementalDamagePercent(attackerElement,defenderElement,balanced=
 }
 
 export function applyElementalDamage(defender,attackerElement,defenderElement,baseDamage,
- {terrainAttackPercent=0,terrainDefensePercent=0,terrainKey=null,terrainAttackBase=null}={}){
+ {terrainAttackPercent=0,terrainDefensePercent=0,terrainKey=null,terrainAttackBase=null,neutralMatchup=false}={}){
  const base=Math.max(0,Math.floor(Number(baseDamage)||0));
- const relation=elementalRelation(attackerElement,defenderElement);
+ const relation=neutralMatchup?0:elementalRelation(attackerElement,defenderElement);
  const balanced=Number.isFinite(defender?.ships?.[0]?.defensePercent);
- const percent=elementalDamagePercent(attackerElement,defenderElement,balanced);
+ const percent=neutralMatchup?100:elementalDamagePercent(attackerElement,defenderElement,balanced);
  // A parità di Terreno, i bonus sono SEMPRE della stessa percentuale,
  // anche in svantaggio. Il carry conserva i piccoli colpi frazionari.
  // Moltiplichiamo una sola volta attacco, relazione e resistenza difensiva.

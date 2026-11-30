@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,DISMANTLE_CARDS,ENERGY_CARDS,
+import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,DISMANTLE_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
 import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
@@ -120,7 +120,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const nextTerrainRarity=isElementalTerrain||isEnergy||isWeapon?
    {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
   const price=isEnergy&&c.rarita!=='Comune'?null:
-   ([...NEXT_COMMON_CARDS,...DISMANTLE_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
+   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...DISMANTLE_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={c.nome||c.name} large/>
    <strong>{cardTextName(c)}</strong>
@@ -239,6 +239,10 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <h3 style={{fontSize:13}}>33 nuove carte dei sistemi e Collasso dei Due Campi</h3>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_COMMON_CARDS.map(genericCardTile)}
+   </div>
+   <h3 style={{fontSize:13}}>33 funzioni Strategia approvate · 48 varianti giocabili (nomi provvisori)</h3>
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
+    {APPROVED_STRATEGY_CARDS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>Trappola generica confermata · Interdizione di Fusione</h3>
    <p style={small}>Coperta nello slot Trappola: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità, acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>

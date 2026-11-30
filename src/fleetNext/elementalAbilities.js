@@ -128,8 +128,8 @@ export function canChargeElementalEnergy(side,element){
 // Una carta Comune resta nella pila come ID storico (per i salvataggi vecchi);
 // una Rara/Epica/Leggendaria resta un solo oggetto fisico da 2/3/4 cariche.
 // Consumi parziali non scartano la carta: solo l'ultima carica la scarta.
-export function chargeElementalEnergy(side,element,cardId='energy-'+element){
- if(!canChargeElementalEnergy(side,element))return false;
+export function chargeElementalEnergy(side,element,cardId='energy-'+element,{allowAnyElement=false}={}){
+ if(!allowAnyElement&&!canChargeElementalEnergy(side,element))return false;
  const definition=ENERGY_CARD_BY_ID[cardId];
  if(!definition||definition.elementId!==element)return false;
  const charges=definition.charges;

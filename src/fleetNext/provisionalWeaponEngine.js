@@ -101,7 +101,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   if(!target||target.kind==='escort'&&!physical(target.unit))return 0;
   const nominal=Math.max(1,Math.round(hit.base||0));
   const power=h.arsenalBonus(side,hit.finalNominal?withFinalBatchNominal(m):m,b.ply,nominal);
-  const old=ctx.attackElement,priorPiercing=ctx.iceNeedlePiercing||false;
+  const old=ctx.attackElement,priorMachine=ctx.activeWeaponMachineId,priorPiercing=ctx.iceNeedlePiercing||false;
+  ctx.activeWeaponMachineId=m.id;
   ctx.attackElement=m.weaponElementId;
   if(hit.ignoreOrdinaryDefenses)ctx.iceNeedlePiercing=true;
   const beforeHp=target.unit.hp,previousOverflow=ctx.trackWeaponOverflow;
@@ -109,7 +110,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   const actual=side.fireBlocked||side.fireDisabledUntil>b.ply||power<=0?
    {damage:0,target}:h.linceHit(b,ctx,events,target,power,m.sourceCardId,order,
     !!hit.ignoreCover,hit.ignoreOrdinaryDefenses?99:0);
-  ctx.iceNeedlePiercing=priorPiercing;ctx.attackElement=old;
+  ctx.iceNeedlePiercing=priorPiercing;ctx.attackElement=old;ctx.activeWeaponMachineId=priorMachine;
   ctx.trackWeaponOverflow=previousOverflow;
   const kind=actual.target?.kind||target.kind,unit=actual.target?.unit||target.unit;
   const damage=actual.damage||0;

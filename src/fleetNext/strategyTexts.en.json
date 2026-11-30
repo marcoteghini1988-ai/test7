@@ -1,0 +1,48 @@
+{
+  "name": "Strategy {number}",
+  "category": "STRATEGY",
+  "descriptions": {
+    "1": "Draw two cards.",
+    "2": "Discard one chosen card from your hand, then draw three.",
+    "3": "Look at the top five cards of your deck. Put one in your hand and shuffle the rest into the deck.",
+    "4": "Put a chosen Weapon from your discard on top of your deck.",
+    "5": "Draw three cards. Keep two and discard the chosen third card.",
+    "6": "Sacrifice one card from your hand. Search your deck for any card, take it into your hand and shuffle.",
+    "7": "Reveal up to three cards from your deck until you find a Weapon. Take all revealed cards into your hand.",
+    "8": "Choose one of your active Weapons. Its next hit against an opposing Support gains 20 HP this turn.",
+    "9": "Sacrifice a duplicate Weapon from your hand to evolve another copy by one rarity step for this battle.",
+    "10": "Look at the opponent’s hand. Choose one card to return to their shuffled deck.",
+    "11": "Search your deck for a Character, take it into your hand and shuffle.",
+    "12": "Swap a chosen card from your hand with a chosen card in the opponent’s hand for this battle.",
+    "14": "Take one of your Terrain cards from your discard into your hand.",
+    "21": "Search your deck for a Weapon, take it into your hand and shuffle.",
+    "22": "Look at the top seven cards. Take a Weapon and an Energy card of the same element into your hand; put the others at the bottom of the deck.",
+    "23": "Take two chosen cards from your discard into your hand. Your opponent draws two.",
+    "24": "Take one chosen card from your discard into your hand.",
+    "25": "Swap one of your active slotted Weapons with an opponent’s active slotted Weapon. Swap them back after the opponent’s turn.",
+    "26": "Take one card from the opponent’s discard into your hand for this battle. When it leaves your possession, return it to the owner’s discard.",
+    "27": "Take one of your Terrain cards from your discard and immediately play it in the single shared Terrain slot.",
+    "28": "Shuffle your discard into your deck, even if the deck is not empty, and draw one card.",
+    "29": "Search your deck for a Fusion Support card compatible with an eligible deployed Support, take it into your hand and shuffle.",
+    "30": "Remove the shared Terrain and put its card in its owner’s discard.",
+    "31": "For three of your turns, each of your Weapons gains 20 HP on its first firing of that turn.",
+    "32": "Reveal the top five cards. If at least one is Energy, charge all revealed Energy cards and immediately fire every revealed Weapon, then discard those Weapons. Shuffle all other revealed cards into your deck. Without Energy, shuffle all five back.",
+    "33": "Count physical Energy cards in both discard piles. For each, subtract 5 seconds (up to 30) from the active timed component nearest expiry in each fleet.",
+    "39": "Until the end of the opponent’s next turn, the two mother machines deal neutral elemental damage to each other.",
+    "40": "This turn you may play every card in your hand, ignoring the three-card turn limit. Other slot and card requirements still apply."
+  },
+  "suspension": {
+    "34": "Suspend all the opponent’s active Weapons for {turns} opponent {turnWord}, then restore them with their remaining duration.",
+    "35": "Suspend all the opponent’s active Defenses for {turns} opponent {turnWord}, then restore them with their remaining duration.",
+    "36": "Suspend all the opponent’s set Traps for {turns} opponent {turnWord}, then restore them with their remaining duration.",
+    "37": "Suspend the opponent’s active Character for {turns} opponent {turnWord}, then restore it with its remaining duration."
+  },
+  "permanent": {
+    "34": "Send all the opponent’s active Weapons to their owner’s discard.",
+    "35": "Send all the opponent’s active Defenses to their owner’s discard.",
+    "36": "Send all the opponent’s set Traps to their owner’s discard.",
+    "37": "Send the opponent’s active Character to its owner’s discard."
+  },
+  "energy": "Send {count} physical Energy {cardWord} from the opponent’s Energy pile to their discard. Remaining charges are lost.",
+  "energyAll": "Send all physical Energy cards from the opponent’s Energy pile to their discard. Remaining charges are lost."
+}

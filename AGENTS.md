@@ -1,5 +1,23 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Carte Strategia numerate integrate — 30/11/2026
+
+L'autore ha fermato la progettazione alle funzioni già confermate e autorizzato
+l'inserimento nel gioco ufficiale. Il registro giocabile contiene 33 funzioni
+distinte, 48 carte considerando le quattro rarità delle funzioni 34–38.
+Le 13 Carte Fusione Supporto restano una categoria separata; la proposta 41 non
+è stata approvata. I nomi «Strategy 01» ecc. sono segnaposto, da decidere con
+l'autore. Testi EN/IT sono separati nelle risorse `strategyTexts.*.json`.
+
+Catalogo, acquisizione, mazzo e partita sono collegati in `strategyCards.js`,
+`strategyEffects.js`, `nextDeckLoadout.js` e `combat.js`. Le scelte sono nella
+plancia ufficiale; 34–37 sospendono per 1/2/3 turni avversari o scartano alla
+rarità Leggendaria, 38 scarta 1/2/3/tutte le Energie fisiche, 40 consente tutte
+le carte in mano nel turno rispettando gli slot compromessi. La 32 fa sparare
+le Armi rivelate nello stesso turno e poi le scarta. I numeri di bilanciamento
+e la grafica definitiva delle nuove Strategie restano da concordare.
+La verifica mirata è `node --test src/fleetNext/strategyCards.test.js`.
+
 ## Sei fronti Ventaglio / Frammenti approvati — 30/11/2026
 
 Dopo la correzione del Cannone da pistola ad artiglieria pesante, l’autore

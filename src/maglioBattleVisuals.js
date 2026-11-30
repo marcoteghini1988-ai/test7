@@ -115,7 +115,7 @@ function weaponEventPresentation(events=[]){
    const delayMs=nextAction();transfers.push({...event,phase:'cost',delayMs,durationMs:FIRE_OVERLOAD_TIMING.returnMs});
    reservedUntil=delayMs+FIRE_OVERLOAD_TIMING.returnMs+220;continue;
   }
-  if(['weapon-base-shot','weapon-cryo-shot'].includes(event.kind)){
+  if(['weapon-base-shot','weapon-cryo-shot','strategy-weapon-shot'].includes(event.kind)){
    shots.push({...event,delayMs:sequential?nextAction():shots.length*MAGLIO_SHOT_GAP_MS,
     fires:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
   }else if(['weapon-multi-shot','weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){

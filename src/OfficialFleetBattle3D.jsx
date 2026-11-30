@@ -53,6 +53,7 @@ import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinitie
 import {elementalAbility,chargedElementalEnergy,totalElementalEnergy} from './fleetNext/elementalAbilities.js';
 import {dismantleCandidates,dismantleActive} from './fleetNext/dismantleEffects.js';
 import {readNextDeckSelection,buildNextBaseDeck} from './fleetNext/nextDeckLoadout.js';
+import {strategyChoicePrompts} from './fleetNext/strategyEffects.js';
 import {buildCampaignNpcDeck} from './fleetNext/npcDeck.js';
 import {readSupportCollection,equippedSupportRoster} from './fleetNext/supportCollection.js';
 import {advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
@@ -548,6 +549,7 @@ export default function OfficialFleetBattle3D({
  const [selectedTarget,setSelectedTarget]=useState(null);
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
  const [chosenCards,setChosenCards]=useState([]);
+ const [strategyChoices,setStrategyChoices]=useState({});
  const [eclipseDelay,setEclipseDelay]=useState('');
  const [eclipseGuess,setEclipseGuess]=useState('');
  const [recoverHandCardIndex,setRecoverHandCardIndex]=useState(0);
@@ -649,7 +651,7 @@ export default function OfficialFleetBattle3D({
   resolutionInProgress.current=true;
   setResolving(true);
   const stamp=Date.now();
-  const selectedCards=battle.turn==='A'?selectedIndexes.slice(0,3).map(index=>({
+  const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
   setLastFx({nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
@@ -665,7 +667,7 @@ export default function OfficialFleetBattle3D({
   window.clearTimeout(resolutionTimeout.current);
   resolutionTimeout.current=window.setTimeout(()=>{
    setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
-   setChosenCards([]);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
+   setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
    resolutionInProgress.current=false;setResolving(false);
   },Math.max(fleetResolutionFxMs(result.events,selectedCards),selectedIndexes.length?2450:0));
  }
@@ -702,7 +704,7 @@ export default function OfficialFleetBattle3D({
   const next=newSession();
   setLastFx(null);
   setSession(next);setBattle(next.battle);
-  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setPreparedSacrifice(null);setMessage('');
+  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setPreparedSacrifice(null);setMessage('');
   setElementalPrepared(false);setElementalChoice('');
   setDismantleOptions({first:'',second:''});
   setAuroraOptions({deckTopFlip:false,sacrificeSlot:'',exchangeCardId:'',peekPickId:'',cartographerPickId:'',reconfigureSelection:'',secondarySelection:''});
@@ -743,12 +745,13 @@ export default function OfficialFleetBattle3D({
    selectedCardIds:chosenCards.map(i=>player.hand[i])});
   if(effectReason)return effectReason;
   if(!chosenCards.includes(index)){
+   const unlimited=type==='strategy-40'||chosenCards.some(i=>player.hand[i]==='strategy-40');
    const due=player.falco?.pending?.releasePly<=battle.ply;
    const cancelling=chosenCards.some(i=>player.hand[i]==='nx-r01-09')||type==='nx-r01-09';
-   if(due&&!falcoOptions.hold&&!cancelling&&chosenCards.length>=2)
+   if(due&&!unlimited&&!falcoOptions.hold&&!cancelling&&chosenCards.length>=2)
     return 'Falco: il rilascio occupa una giocata, massimo due altre carte';
    const roles=chosenCards.map(i=>cardRole(player.hand[i]));
-   if(chosenCards.length>=3)return 'Puoi giocare al massimo 3 carte per turno';
+   if(chosenCards.length>=3&&!unlimited)return 'Puoi giocare al massimo 3 carte per turno';
    if(role==='attack'&&player.componentTimers?.weapons?.expired&&
     roles.filter(x=>x==='attack').length>=2)
     return 'Arsenale esaurito: massimo due Carte Strategia per turno';
@@ -765,8 +768,11 @@ export default function OfficialFleetBattle3D({
  }
  function chooseCard(index){
   if(resolutionInProgress.current)return;
-  if(chosenCards.includes(index)){setChosenCards(old=>old.filter(i=>i!==index));setMessage('');return;}
   const type=battle.sides.A.hand[index];
+  if(chosenCards.includes(index)){
+   setChosenCards(old=>{const next=old.filter(i=>i!==index);return type==='strategy-40'?next.slice(0,3):next;});
+   setMessage('');return;
+  }
   const reason=unavailable(type,index);
   if(reason){setMessage(reason);return;}
   setMessage('');
@@ -775,7 +781,7 @@ export default function OfficialFleetBattle3D({
    if(!parts.some(p=>p.id===selectedOwnVital))setSelectedOwnVital([...parts].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]?.id||'');
   }
   setChosenCards(old=>old.includes(index)?old.filter(i=>i!==index):
-   old.length<3?[...old,index]:old);
+   old.length<3||type==='strategy-40'||old.some(i=>battle.sides.A.hand[i]==='strategy-40')?[...old,index]:old);
  }
  function fire({endTurn=false,fromTimeout=false,chosenTarget=null,awaitingTargetSelection=false}={}){
   if(!battle||battle.phase!=='playing'||battle.turn!=='A'||resolutionInProgress.current)return;
@@ -821,7 +827,7 @@ export default function OfficialFleetBattle3D({
     escortSlot:attackTarget?.kind==='escort'?attackTarget.slot:undefined,
     machineSlot:attackTarget?.kind==='machine'?attackTarget.slot:undefined,
     moduleSlot:attackTarget?.kind==='module'?attackTarget.slot:undefined,
-    ownPartId:actualOwnVital,cards:chosenCards,
+    ownPartId:actualOwnVital,cards:chosenCards,strategyChoices,
      nextEclipseTurn:eclipseDelay?Number(eclipseDelay):undefined,
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
     recoverHandCardIndex:chosenCards.length===0&&battle.strategicNoDeterioration?
@@ -1010,6 +1016,7 @@ export default function OfficialFleetBattle3D({
  const actualVital=target.parts.find(p=>p.id===selectedVital&&!p.destroyed)?.id||
   target.parts.find(p=>!p.destroyed)?.id;
  const chosenTypes=chosenCards.map(i=>player.hand[i]).filter(Boolean);
+ const unlimitedStrategies=chosenTypes.includes('strategy-40');
  const fusionCandidates=player.escorts.filter(e=>e.hp>0&&!e.destroyed&&!e.fused&&
   (e.supportRarity?e.supportRarity==='Leggendaria':isMaxSupportLevel(e.supportLevel)));
  const actualFusionSlot=fusionCandidates.some(e=>e.slot===fusionSlot)?
@@ -1261,7 +1268,9 @@ export default function OfficialFleetBattle3D({
      unavailableReason={unavailable(type,index)}
      onClick={()=>chooseCard(index)}/>)}
    </div>
-   {((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||(myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
+   {((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
+    chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
+    (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>setEclipseDelay(e.target.value)}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
    {!ended&&fusionSelected&&<label className="f3d-fusion-choice">
@@ -1277,6 +1286,17 @@ export default function OfficialFleetBattle3D({
      <b>{card(type)?.nome||card(type)?.name||type}</b>
      {' — '+describeEffect(displayedCard(type,player.newGeneratorCombat),player.exclusiveUpgrades?.[type]||1)}
     </p>)}</div>
+    {chosenTypes.filter(id=>card(id)?.effectSpec?.type==='approvedStrategy').map((id,index)=>
+     strategyChoicePrompts(battle,'A',card(id),chosenCards).map(prompt=><label key={id+':'+index+':'+prompt.key}>
+      {card(id).name} · {prompt.label}
+      <select aria-label={card(id).name+' '+prompt.label}
+       value={strategyChoices[id]?.[prompt.key]??''}
+       onChange={event=>setStrategyChoices(old=>({...old,[id]:{...old[id],
+        [prompt.key]:prompt.key==='index'?Number(event.target.value):event.target.value}}))}>
+       <option value="">Prima opzione disponibile</option>
+       {prompt.options.map((option,i)=><option key={option.value+':'+i} value={option.value}>{option.label}</option>)}
+      </select>
+     </label>))}
     {enemyDismantle.length>0&&<p>Smontaggio nemico attivo: {enemyDismantle.map(e=>
      e.targets.join(', ')+' · '+e.remainingTurns+' turni').join('; ')}</p>}
     {dismantleCardChosen?.effectSpec?.mode==='components'&&dismantleChoices.length>0&&<>
@@ -2058,10 +2078,10 @@ export default function OfficialFleetBattle3D({
    <button type="button" className="f3d-commands-toggle"
     aria-label={showBattleCommands?'Chiudi comandi':'Apri comandi'}
     aria-expanded={showBattleCommands} onClick={()=>setShowBattleCommands(value=>!value)}>
-    <span aria-hidden="true">⋯</span><small>{chosenCards.length}/3</small>
+    <span aria-hidden="true">⋯</span><small>{chosenCards.length}/{unlimitedStrategies?player.hand.length:3}</small>
    </button>
    <div className={'live-actions f3d-actions'+(showBattleCommands?' f3d-actions-open':'')}>
-    <span>CARTE {chosenCards.length}/3</span>
+    <span>CARTE {chosenCards.length}/{unlimitedStrategies?player.hand.length:3}</span>
     {battle.strategicNoDeterioration&&!ended&&myTurn&&
      player.hand.length>=7&&chosenCards.length===0&&
      <label title="Scegli una carta da scartare. Se confermi ESEGUI senza usare carte e non infliggi danni, ne peschi una reale e consumi il turno.">

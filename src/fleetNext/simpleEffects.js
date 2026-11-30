@@ -21,7 +21,7 @@ export const SIMPLE_RULES_REVISION='simple-effects-v2-traps';
 export const EFFECT_TYPES=Object.freeze([
  'power','pierce','multishot','protect','dodge','repair','regenerate','counter',
  'weaken','disarm','cleanse','exchange','recover','charge','energy','terrain','elementalTerrain','trap',
- 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
+ 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
 ]);
 const PARTS=['engine','weapons','command','generator','bridge'];
 const LABELS={engine:'i Motori',weapons:'le Armi',command:'la Centralina',generator:'il Generatore',bridge:'la Plancia'};
@@ -84,6 +84,13 @@ const integer=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
 export function validateEffectSpec(spec){
  if(!spec||typeof spec!=='object'||Array.isArray(spec))return 'Effetto mancante';
  if(!EFFECT_TYPES.includes(spec.type))return 'Effetto non supportato: '+spec.type;
+ if(spec.type==='approvedStrategy'){
+  const numbers=[...Array.from({length:12},(_,i)=>i+1),14,...Array.from({length:20},(_,i)=>i+21)];
+  if(!numbers.includes(spec.number)||
+   ([34,35,36,37,38].includes(spec.number)&&(!integer(spec.tier,1,4)||
+    (spec.number!==38&&!['weapons','defenses','traps','character'].includes(spec.zone)))))
+   return 'Strategia numerata non valida';
+ }
  if(spec.type==='systemModifier'&&(!['command','weapons','generator','bridge'].includes(spec.system)||!['disable','amplify'].includes(spec.operation)||!integer(spec.tier,1,4)||!integer(spec.turns,1,3)))return 'Effetto sistemi non valido';
  if(spec.type==='dismantle'&&(!integer(spec.turns,1,2)||
    ![1,2,99].includes(spec.count)||!['components','base'].includes(spec.mode)||
@@ -277,7 +284,7 @@ case 'obsidian':return card.effectProposed;
 case 'ark':return card.effectProposed;
   case 'aurora':return card.effectProposed;
   case 'blueprint':return card.effectProposed;
-  case 'systemModifier':case 'fieldReset':case 'dismantle':return card.effectProposed;
+  case 'systemModifier':case 'fieldReset':case 'dismantle':case 'approvedStrategy':return card.effectProposed;
   case 'fusion':return 'Fonde due supporti operativi. Richiama la riserva sbloccata; la seconda fusione unisce terzo e quarto supporto. Massimo due unità in campo.';
   case 'shipFusion':return 'Fondi '+(card.fusionShipName||'questa navicella')+' (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.';
   default:throw new Error('Effetto privo di descrizione: '+s.type);

@@ -5,6 +5,8 @@ import {fireOverloadVariant} from './fireOverloadSpec.js';
 import {cardWords as batchWords,textFields as batchFields,cardTextSvg as batchSvg} from './weaponBatchCardText.js';
 import en from './fleetNext/cardTexts.en.json' with {type:'json'};
 import it from './fleetNext/cardTexts.it.json' with {type:'json'};
+import strategyEn from './fleetNext/strategyTexts.en.json' with {type:'json'};
+import strategyIt from './fleetNext/strategyTexts.it.json' with {type:'json'};
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {getCardTextLocale,normalizeCardTextLocale} from './cardTextLocale.js';
 import {LOCALIZED_WEAPON_CARD_IDS,hasCardTextLayer,cardTextBasePath,CARD_TEXT_REGIONS} from './cardTextAssets.js';
@@ -23,6 +25,22 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(definition.effectSpec?.type==='approvedStrategy'){
+  const text=normalizeCardTextLocale(locale)==='it'?strategyIt:strategyEn;
+  const n=definition.effectSpec.number,tier=definition.effectSpec.tier;
+  const italian=normalizeCardTextLocale(locale)==='it';
+  const description=n===38?(tier===4?text.energyAll:
+   format(text.energy,{count:tier,cardWord:italian?
+    (tier===1?'carta Energia fisica':'carte Energia fisiche'):
+    (tier===1?'card':'cards')})):n>=34&&n<=37?
+   (tier===4?text.permanent[n]:format(text.suspension[n],{turns:tier,
+    turnWord:italian?(tier===1?'turno avversario':'turni avversari'):
+     (tier===1?'turn':'turns')})):
+   text.descriptions[n];
+  const dictionary=dictionaries[normalizeCardTextLocale(locale)];
+  return {name:format(text.name,{number:String(n).padStart(2,'0')}),
+   description,category:text.category,rarity:dictionary.rarities[definition.rarita]};
+ }
  if(fanFragmentVariant(definition.id)||thermalFireVariant(definition.id)){const w=batchWords(fanFragmentVariant(definition.id)||thermalFireVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  const dictionary=dictionaries[normalizeCardTextLocale(locale)];
  if(definition.id==='weapon-designed-plasma-condensatore-pirobalistico'||
