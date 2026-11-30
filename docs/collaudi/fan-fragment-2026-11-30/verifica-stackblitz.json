@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "repository": "marcoteghini1988-ai/test7",
+  "sourceCommit": "914a511652da8d089871ebac29c2d0eeeb71391f",
+  "stackblitzProject": "https://stackblitz.com/edit/github-edu2s6xy?file=package.json",
+  "savedBootstrapVerifiedAfterReload": true,
+  "verifiedSourceFiles": 861,
+  "officialComponent": "OfficialFleetBattle3D",
+  "selectorIncludesAllSixNewVariants": true,
+  "manualCases": [
+    {"cardId":"weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e","side":"A","contacts":3,"actualDamage":[30,41,39],"sharedImpactAtMs":2860,"origin":"player-launch-band","kind":"continuous-fire-curtain"},
+    {"cardId":"weapon-memory-plasma","side":"A","machineSlot":1,"ownDiscardCount":3,"strategyCount":2,"fireEnergyCounted":true,"contacts":1,"actualDamage":125,"energySpent":0,"kind":"hollow-fire-vortex"},
+    {"cardId":"weapon-memory-plasma","side":"A","defenseBlocked":true,"actualDamage":0,"origin":"player-launch-band"},
+    {"cardId":"weapon-memory-plasma","side":"B","defenseBlocked":true,"actualDamage":0,"origin":"opponent-launch-band"},
+    {"cardId":"weapon-memory-plasma","firingDisabled":true,"emittedProjectiles":0}
+  ],
+  "nativePreview": {"cardId":"weapon-memory-plasma","complete":true,"width":3072,"height":4608,"artwork":"heavy-cannon-r4","languageSwitchObserved":["en","it","en"],"sameImageForBothLocales":true},
+  "automatedFocusedTests": {"passed":330,"failed":0},
+  "typecheckPassed":true,
+  "productionBuildPassed":true,
+  "structureCheckPassed":true,
+  "physicalPhoneVibrationVerified":false,
+  "generalPreflight": {
+    "status":"pre-existing-failure",
+    "baselineCommit":"4e06810c02f83777e8017d5ce32d5dd726991909",
+    "baselineRun":46391276622,
+    "integrationRun":46397389738,
+    "sameFailures":["Bazar e Hangar mantengono esclusive e Personaggi, ora con il nuovo mazzo da 40 nel motore HP","Il motore attivo deve eseguire le regole esplicite, con bersaglio proprio e testi del grado corretto"],
+    "productionBuildPassedInBothRuns":true
+  },
+  "video": {"captureSurface":"official component in CI browser","stackblitzRecording":false,"status":"retrying-capture-observation-after-still-frame-delay"}
+}

@@ -10,7 +10,7 @@ writeFileSync('.maglio-review.jsx',`import React,{useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import OfficialFleetBattle3D from './src/OfficialFleetBattle3D.jsx';
 import {createMaglioReviewBattle} from './scripts/maglioReviewBattle.js';
-import {fanFragmentVariant} from './src/fanFragmentSpec.js';
+import {fanFragmentVariant,FAN_FRAGMENT_VARIANTS} from './src/fanFragmentSpec.js';
 import {MAGLIO_CARD_ID,MAGLIO_VARIANTS} from './src/maglioBattleVisuals.js';
 import {METAL_WEAPON_VARIANTS,metalWeaponVariant} from './src/metalWeaponBattleVisuals.js';
 import {CHAIN_WEAPON_VARIANTS,chainWeaponVariant} from './src/chainWeaponBattleVisuals.js';
@@ -86,8 +86,8 @@ function Review(){
    session.timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},360000);
   }catch(error){setRecordStatus(error.message||'Registrazione non avviata.');}
  };
- const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:CASCADE_ID,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'two',energyCards:2,ownStage:1,jawCombo:false});
- const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:CASCADE_ID,supports:true,cascadeMode:'two',energyCards:2}));
+ const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:FAN_FRAGMENT_VARIANTS[0].id,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'none',energyCards:0,ownStage:1,jawCombo:false});
+ const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:FAN_FRAGMENT_VARIANTS[0].id,supports:true,cascadeMode:'none',energyCards:0}));
  const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options,fireReview:true}));};
  const capacitorFamily='weapon-designed-plasma-condensatore-pirobalistico';
  const capacitor=setup.cardId===capacitorFamily||setup.cardId.startsWith(capacitorFamily+'-rarity-');
@@ -165,7 +165,7 @@ function Review(){
      </select></label>
      <button onClick={()=>reset({supports:true,cascadeMode:'none',ownStage:1,blocked:false})}>Senza eccedenza</button>
      <button onClick={()=>reset({supports:true,cascadeMode:'one',energyCards:1,ownStage:1,blocked:false})}>Un trasferimento</button>
-     <button onClick={()=>reset({supports:true,cascadeMode:'two',energyCards:2,ownStage:1,blocked:false})}>Due trasferimenti</button>
+     <button onClick={()=>reset({supports:true,cascadeMode:'none',energyCards:0,ownStage:1,blocked:false})}>Due trasferimenti</button>
     </>}
    </>}
    {batchWeaponVariant(setup.cardId)&&<>
