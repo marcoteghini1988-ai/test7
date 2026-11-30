@@ -691,6 +691,60 @@
       ],
       "redSha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "ed975dfb602764202030cb9bea2251180fbf5be9282ac0a099da909b56b62f8d",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6666bbb203c43ce2e78b0f001142e4426018875c1b0f7e78e16b6c916004e462",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "bcf3344f56a166c79745dce3dfec208291cb097bfb7f00093f589253d8cc013c",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-plasma-nucleo-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "d3e31b0d540eed918961e2df30410f3449e21ce378272b291ec52ffc0d79fadf",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "9e5e320842a7ba759ec64653609e8371473781a7ded5d938fd6e6c97b5364ec3",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
+      "preservedApprovedRevision": true
     }
   ]
 }
