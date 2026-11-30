@@ -704,7 +704,6 @@ export default function OfficialFleetBattle3D({
   setSession(next);setBattle(next.battle);
   setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setPreparedSacrifice(null);setMessage('');
   setElementalPrepared(false);setElementalChoice('');
-  setDismantleOptions({first:'',second:''});
   setAuroraOptions({deckTopFlip:false,sacrificeSlot:'',exchangeCardId:'',peekPickId:'',cartographerPickId:'',reconfigureSelection:'',secondarySelection:''});
   setLinceOptions({routePartId:'',sacrificeSlot:'',heliosTrade:false,heliosDiscardId:'',
    linceRecallWeapon:false,radentRecall:false,radentMachineId:''});
@@ -902,7 +901,6 @@ export default function OfficialFleetBattle3D({
   showResult(result,preparedOrder.cards);
   if(result.invalidPrepared&&result.droppedPreparedCards>0)
    setMessage(result.playedPreparedCards+' carte risolte; '+result.droppedPreparedCards+' escluse perché non valide.');
-  setDismantleOptions({first:'',second:''});
   setRecoverHandCardIndex(0);
   setCorvoOptions({exchangeCardId:'',bottomTop:false});
   setFalcoOptions({hold:false,target:'',second:'',correction:'',gunner:''});
