@@ -20,41 +20,23 @@ Rifacimento autorizzato con «queste rifalle». Revisione 2 Nucleo: fiamma a
 convezione e deflagrazione ascendente; Torretta: cresta piroclastica curva e
 contatto tangenziale. Suoni di combustione e aptica sincronizzati.
 Un solo colpo reale per carta; danni, costi e condizioni invariati.
-Mostrare un nuovo video della partita ufficiale, senza riutilizzare quello
-della revisione respinta. La nuova resa attende la valutazione dell'autore.
+Collaudo revisione 2 concluso sul sorgente 55cde2db1908dd4440beddf00f8b7858f665acfc,
+882 sorgenti salvati/ricaricati: sei varianti, dodici colpi A/B, due slot,
+0/1/2 supporti, Difesa A/B e fuoco impedito. Video nuovo con audio, 1:04:
+https://chatgpt.com/library?file_id=libfile_167ddf0421c4819183b6ee5f896b4569&account_id=personal
+455 test mirati, TypeScript, build e struttura passati. La nuova resa
+attende la valutazione dell'autore; vibrazione fisica non verificata.
+Rapporto: docs/collaudi/core-targeting-r2-2026-11-30/VERIFICA.md.
 
-## Sei carte Nucleo / Torretta integrate — collaudo concluso, 30/11/2026
+## Sei fronti Nucleo / Torretta approvati — 30/11/2026
 
-Dopo aver visto i sei fronti singolarmente l'autore ha risposto
-«ok, gli effetti?». I fronti e le forme dei colpi illustrate sono accettati:
-Incandescent Core Cannon C/R/E/L e Pyroclastic Targeting Turret R/E.
-Procedere con l'inserimento e il collaudo nella battaglia ufficiale;
-non richiedere nuovamente l'approvazione degli stessi fronti o delle due forme.
-I dodici PNG originali sono pubblicati e verificati tramite SHA-256:
-nessuna ricompressione o modifica ai pixel approvati. Registro: 82 fronti.
-
-Effetti distinti, un colpo per attivazione: sfera incandescente piena con
-scia corta e contatto rotondo; dardo di fuoco allungato con due filamenti
-che formano lo stesso colpo e contatto concentrato. Progressione dei dettagli,
-del ritmo, dei suoni e delle richieste aptiche per rarità, senza nuovi colpi,
-Bruciature, penetrazione, danni o costi. Origini variabili ai bordi A/B.
-Le azioni indipendenti si concludono in sequenza secondo l'ordine del motore.
-Metadati di emissione distinguono un colpo reale a zero HP dal fuoco impedito.
-
-La Torretta Legendary resta per il prossimo lotto. Il Personaggio Artificiere
+Incandescent Core Cannon C/R/E/L e Pyroclastic Targeting Turret R/E:
+82 fronti totali, dodici PNG nativi approvati e testi EN/IT conservati.
+Il precedente video sul sorgente bbed585b documenta soltanto la revisione 1,
+poi respinta dall'autore. La revisione corrente degli effetti è la 2,
+descritta nella sezione prioritaria e nel rapporto nuovo.
+La Torretta Legendary resta fuori dal lotto. Il Personaggio Artificiere
 associato è ancora proposto e non giocabile; non abilitarlo implicitamente.
-Il suo eventuale contributo visivo segue soltanto il bonus vero del motore.
-453 test mirati passati (104 nuovi e 349 di regressione), TypeScript,
-build Vite e controllo struttura passati. Collaudo reale StackBlitz concluso
-sul sorgente bbed585b7aa818b042c573de7fcd432d049e25fc, 878 sorgenti salvati e ricaricati.
-Sei varianti, entrambi i lati, due slot e 0/1/2 supporti; dodici colpi
-registrati con audio. Difesa, arma disattivata e EN/IT verificati dal vivo.
-Video di circa un minuto: https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal
-Vibrazione fisica ancora da verificare. I due controlli testuali storici del
-preflight e la vecchia attesa mobile dell'Hangar non sono passati: vedere
-il rapporto, senza dichiarare verde l'intera CI.
-Riferimenti: docs/LOTTO_NUCLEO_TORRETTA_FUOCO_2026-11-30.md e
-docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json.
 
 
 ## Carte Strategia numerate integrate — 30/11/2026

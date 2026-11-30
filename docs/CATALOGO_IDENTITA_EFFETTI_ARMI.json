@@ -713,7 +713,8 @@
         "contact": "una deflagrazione a lobi che sale dal contatto",
         "material": "combustione giallo-arancio, gas caldi e fuliggine"
       },
-      "status": "revision-2-awaiting-user-review"
+      "status": "revision-2-live-tested-awaiting-user-review",
+      "verification": "docs/collaudi/core-targeting-r2-2026-11-30/verifica.json"
     },
     {
       "familyId": "weapon-designed-plasma-torretta-piroclastica",
@@ -735,7 +736,8 @@
         "contact": "una cresta tangenziale che si disperde in cenere",
         "material": "gas piroclastici, fiamme e brace"
       },
-      "status": "revision-2-awaiting-user-review"
+      "status": "revision-2-live-tested-awaiting-user-review",
+      "verification": "docs/collaudi/core-targeting-r2-2026-11-30/verifica.json"
     }
   ],
   "workflow": [

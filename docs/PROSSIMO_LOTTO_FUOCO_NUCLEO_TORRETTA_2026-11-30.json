@@ -3,8 +3,8 @@
   "sourceCommit": "878e3142305c07c3c60c65c8ca98aef30eb216b2",
   "defaultLocale": "en",
   "frontsApproved": true,
-  "directionsApproved": true,
-  "status": "effect-revision-2-created-live-verification-pending",
+  "directionsApproved": false,
+  "status": "effect-revision-2-live-tested-awaiting-user-review",
   "cards": [
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -227,7 +227,9 @@
     "Torretta_Piroclastica_Due_Rarita_EN.png": "https://chatgpt.com/library?file_id=libfile_ef45661ac390819187ac4763d0d08db5&account_id=personal",
     "Sei_Carte_Fuoco_Nucleo_Torretta_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_4b0053db80208191a2422db7000c7cf2&account_id=personal",
     "Core_Targeting_StackBlitz_Battle_EN_mp4": "https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal",
-    "Core_Targeting_StackBlitz_Original_webm": "https://chatgpt.com/library?file_id=libfile_b10a8454c6248191ab0132d60c09bf30&account_id=personal"
+    "Core_Targeting_StackBlitz_Original_webm": "https://chatgpt.com/library?file_id=libfile_b10a8454c6248191ab0132d60c09bf30&account_id=personal",
+    "Fire_FX_R2_Official_Battle_mp4": "https://chatgpt.com/library?file_id=libfile_167ddf0421c4819183b6ee5f896b4569&account_id=personal",
+    "Fire_FX_R2_StackBlitz_Original_webm": "https://chatgpt.com/library?file_id=libfile_9b4cf6f3174481918cd76f35140e87e2&account_id=personal"
   },
   "sourceRecipe": "asset-sources/card-reviews/core-targeting-20261130",
   "frontApprovalRequiredBeforeActivation": true,
@@ -238,10 +240,11 @@
   "mainIntegrationAuthorized": true,
   "liveEffectsImplemented": true,
   "activeFrontCount": 82,
-  "stackblitzVerified": false,
+  "stackblitzVerified": true,
   "previousActiveFrontCount": 76,
-  "runtimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
-  "verificationReport": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json",
+  "runtimeSourceCommit": "55cde2db1908dd4440beddf00f8b7858f665acfc",
+  "verificationReport": "docs/collaudi/core-targeting-r2-2026-11-30/verifica.json",
   "effectRevision": 2,
-  "effectUserApproved": false
+  "effectUserApproved": false,
+  "effectReworkAuthorized": true
 }

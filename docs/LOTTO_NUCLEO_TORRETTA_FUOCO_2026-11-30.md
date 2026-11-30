@@ -5,7 +5,7 @@
 > effetti. I fronti restano approvati. Rifacimento autorizzato: revisione 2
 > con massa di fiamme turbolente e cresta piroclastica; confronto delle 29
 > famiglie nel [catalogo](CATALOGO_IDENTITA_EFFETTI_ARMI.json). Il nuovo
-> collaudo e il nuovo video saranno registrati separatamente.
+> collaudo e video sono nel [rapporto revisione 2](collaudi/core-targeting-r2-2026-11-30/VERIFICA.md).
 
 Approvazione dell'autore dopo i sei fronti singoli: «ok, gli effetti?».
 Incandescent Core Cannon C/R/E/L e Pyroclastic Targeting Turret R/E
