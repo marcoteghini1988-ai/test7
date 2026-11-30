@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-30",
+  "approvalQuote": "ok",
+  "approved": true,
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio.png",
+      "bytes": 11784149,
+      "sha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4",
+      "parts": [
+        {
+          "name": "76d0473f5d64c137ce78eeaefb6f87ddd6820654c5aa780278ddc9ce1831f8e6.part",
+          "bytes": 8388608,
+          "sha256": "76d0473f5d64c137ce78eeaefb6f87ddd6820654c5aa780278ddc9ce1831f8e6"
+        },
+        {
+          "name": "124834cb7b1ac51929eb73be75a28cbde111818598e5fff9f3c1fbd5cd89b1af.part",
+          "bytes": 3395541,
+          "sha256": "124834cb7b1ac51929eb73be75a28cbde111818598e5fff9f3c1fbd5cd89b1af"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-text-base.png",
+      "bytes": 11519106,
+      "sha256": "32e3e593aa8db1aa1879fa428ea851e2c14733b380d919b2a30e8b583ea15f49",
+      "parts": [
+        {
+          "name": "e4f56aeddf41aa7b8426c6044af44dfe9dccbb2917b3d9ef179667cf24ce3b7c.part",
+          "bytes": 8388608,
+          "sha256": "e4f56aeddf41aa7b8426c6044af44dfe9dccbb2917b3d9ef179667cf24ce3b7c"
+        },
+        {
+          "name": "22bcf22ffb566c9a0b46d1383781f47460edeb66005159f3f5d6afec8f62604c.part",
+          "bytes": 3130498,
+          "sha256": "22bcf22ffb566c9a0b46d1383781f47460edeb66005159f3f5d6afec8f62604c"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r.png",
+      "bytes": 12136128,
+      "sha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48",
+      "parts": [
+        {
+          "name": "c47c7edb700aca2df137588771bac49818605507f77a18dd0ef7e2ab656a70b4.part",
+          "bytes": 8388608,
+          "sha256": "c47c7edb700aca2df137588771bac49818605507f77a18dd0ef7e2ab656a70b4"
+        },
+        {
+          "name": "ec862f3fbdebf060b6020dd14a883cd84a79ac65c46d278cb777fd2a0f0094d9.part",
+          "bytes": 3747520,
+          "sha256": "ec862f3fbdebf060b6020dd14a883cd84a79ac65c46d278cb777fd2a0f0094d9"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r-text-base.png",
+      "bytes": 11862279,
+      "sha256": "c78285e7ba16d03e2d76d0f8ddbc046a3fcb37e8e2f23b974eaa64413b5d08c5",
+      "parts": [
+        {
+          "name": "31a150b94842b12dfd2ee952498607958f7766efbf250de6337c38344e2a2c60.part",
+          "bytes": 8388608,
+          "sha256": "31a150b94842b12dfd2ee952498607958f7766efbf250de6337c38344e2a2c60"
+        },
+        {
+          "name": "5fe36d5e683231dfa71769ec090d4993029fb917ced5e2f11b92174391fdf32c.part",
+          "bytes": 3473671,
+          "sha256": "5fe36d5e683231dfa71769ec090d4993029fb917ced5e2f11b92174391fdf32c"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e.png",
+      "bytes": 12592488,
+      "sha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210",
+      "parts": [
+        {
+          "name": "c3be7f895d15f37cc13c76ca4090ddfb82f6c32136cb284d2b0aeaabfdf243e1.part",
+          "bytes": 8388608,
+          "sha256": "c3be7f895d15f37cc13c76ca4090ddfb82f6c32136cb284d2b0aeaabfdf243e1"
+        },
+        {
+          "name": "2911be9e13581f7e59d4e1aecc71568b8e3d2d24fd0115650990074a73279c96.part",
+          "bytes": 4203880,
+          "sha256": "2911be9e13581f7e59d4e1aecc71568b8e3d2d24fd0115650990074a73279c96"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e-text-base.png",
+      "bytes": 12309235,
+      "sha256": "74f05ff362830c1f12e319a6cdf89f8a32ab7f791dc8ec1f28b9967f21bd37e9",
+      "parts": [
+        {
+          "name": "2c7cb74b3eda5a0c9f978d12f34b0ad853d24e20da093c731029e3b68c213cda.part",
+          "bytes": 8388608,
+          "sha256": "2c7cb74b3eda5a0c9f978d12f34b0ad853d24e20da093c731029e3b68c213cda"
+        },
+        {
+          "name": "dfffdc682ff911b669ab59ea4444635da1093376a490f34dd5e84e76ff85f352.part",
+          "bytes": 3920627,
+          "sha256": "dfffdc682ff911b669ab59ea4444635da1093376a490f34dd5e84e76ff85f352"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l.png",
+      "bytes": 13879606,
+      "sha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d",
+      "parts": [
+        {
+          "name": "b7de6c09cbf9c94a095222c066aa94f8622d3cef8fb01fc64e03381152174f06.part",
+          "bytes": 8388608,
+          "sha256": "b7de6c09cbf9c94a095222c066aa94f8622d3cef8fb01fc64e03381152174f06"
+        },
+        {
+          "name": "55b21544c404aa6c5317c0058f37b28b2bae3daf3b15c5d1450891b1db499d71.part",
+          "bytes": 5490998,
+          "sha256": "55b21544c404aa6c5317c0058f37b28b2bae3daf3b15c5d1450891b1db499d71"
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l-text-base.png",
+      "bytes": 13646135,
+      "sha256": "8ff081065a68d74f182ed69f4e296b5dfd43bb5604cb61158364d9735d4ea131",
+      "parts": [
+        {
+          "name": "22477a485a23e6a583e9e72ff8e742d1edf47e380bb160ecbe41dcb8b52739ec.part",
+          "bytes": 8388608,
+          "sha256": "22477a485a23e6a583e9e72ff8e742d1edf47e380bb160ecbe41dcb8b52739ec"
+        },
+        {
+          "name": "f5694c8547d24bfef53fa25235376ea6c4bfba44ae65079fcd2fcb39e3e75582.part",
+          "bytes": 5257527,
+          "sha256": "f5694c8547d24bfef53fa25235376ea6c4bfba44ae65079fcd2fcb39e3e75582"
+        }
+      ]
+    },
+    {
+      "id": "weapon-memory-plasma",
+      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma.png",
+      "bytes": 12449332,
+      "sha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f",
+      "parts": [
+        {
+          "name": "71ec65e092849944da4d07ba43d3ea58608619bd85f532d0c002900f124351ba.part",
+          "bytes": 8388608,
+          "sha256": "71ec65e092849944da4d07ba43d3ea58608619bd85f532d0c002900f124351ba"
+        },
+        {
+          "name": "7a82957831ce0fe83f9b8970741b7197fc0615d046d4f3f9356ad36af474ffd7.part",
+          "bytes": 4060724,
+          "sha256": "7a82957831ce0fe83f9b8970741b7197fc0615d046d4f3f9356ad36af474ffd7"
+        }
+      ]
+    },
+    {
+      "id": "weapon-memory-plasma-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-text-base.png",
+      "bytes": 12129554,
+      "sha256": "2ada8d5e688eb65d73c80520c43a5140e8a96d447236ca534300005ed59b0c46",
+      "parts": [
+        {
+          "name": "8e536d29675373ab37e87bbc8a7ec7645728814c1bf711b3fb46727304b6b295.part",
+          "bytes": 8388608,
+          "sha256": "8e536d29675373ab37e87bbc8a7ec7645728814c1bf711b3fb46727304b6b295"
+        },
+        {
+          "name": "d6768b7207016b1b41aa5a6c05e12ecd67881792d7ec9a73e58c9ee35d5bd75f.part",
+          "bytes": 3740946,
+          "sha256": "d6768b7207016b1b41aa5a6c05e12ecd67881792d7ec9a73e58c9ee35d5bd75f"
+        }
+      ]
+    },
+    {
+      "id": "weapon-memory-plasma-rarity-l",
+      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l.png",
+      "bytes": 13702338,
+      "sha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
+      "parts": [
+        {
+          "name": "4c7b1800caa9d20c3b632e33a34a9b07bcef1d27d3b4617b34e53b470a285f6f.part",
+          "bytes": 8388608,
+          "sha256": "4c7b1800caa9d20c3b632e33a34a9b07bcef1d27d3b4617b34e53b470a285f6f"
+        },
+        {
+          "name": "91d07104b53ad64d7bd7b91f785c9722cb500c4e577485cbd1d33d71029afb97.part",
+          "bytes": 5313730,
+          "sha256": "91d07104b53ad64d7bd7b91f785c9722cb500c4e577485cbd1d33d71029afb97"
+        }
+      ]
+    },
+    {
+      "id": "weapon-memory-plasma-rarity-l-text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l-text-base.png",
+      "bytes": 13434202,
+      "sha256": "00863edc8de6607a616c76e72b88cceeaab5071f002f9955de0bc8b2e75d4c5f",
+      "parts": [
+        {
+          "name": "5232652bb2d373a158c385328eb8086f689a70edabfbf67dbab645e4ce4d8ae9.part",
+          "bytes": 8388608,
+          "sha256": "5232652bb2d373a158c385328eb8086f689a70edabfbf67dbab645e4ce4d8ae9"
+        },
+        {
+          "name": "e6197b68b7b2493a8c9bf8bc915d596175db4bf1b4c821b6ba0d4306836cb09c.part",
+          "bytes": 5045594,
+          "sha256": "e6197b68b7b2493a8c9bf8bc915d596175db4bf1b4c821b6ba0d4306836cb09c"
+        }
+      ]
+    }
+  ]
+}
