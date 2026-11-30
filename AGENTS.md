@@ -1,5 +1,17 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Sei fronti Ventaglio / Frammenti approvati — 30/11/2026
+
+Dopo la correzione del Cannone da pistola ad artiglieria pesante, l’autore
+ha risposto «ok». Il lotto Fan-Shaped Flamethrower C/R/E/L e Fragment-Fed
+Cannon E/L è approvato e l’inserimento su test7/main è autorizzato.
+Non chiedere nuovamente l’approvazione dello stesso lotto.
+Il registro passa da 70 a 76 fronti. Quattro Lanciafiamme r3 invariati;
+due Cannoni r4 senza impugnatura. Effetti: una cortina continua e un vortice
+singolo alimentato dai veri scarti. Conservare valori, costi e meccaniche.
+Stato, verifica e collaudo: docs/LOTTO_VENTAGLIO_FRAMMENTI_FUOCO_2026-11-30.md.
+
+
 ## Cannone dei Frammenti: sagoma da cannone — correzione 30/11/2026
 
 L'autore ha rifiutato le due illustrazioni con impugnatura da pistola.

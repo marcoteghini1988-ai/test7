@@ -1,3 +1,5 @@
+import {isFanFragmentKind,fanFragmentVisualHit} from './fanFragmentSpec.js';
+import {drawFanFragmentFlight,drawFanFragmentContact} from './fanFragmentRenderer.js';
 import {isThermalFireKind,thermalFireVisualHit} from './thermalFireSpec.js';
 import {drawThermalFireFlight,drawThermalFireContact} from './thermalFireRenderer.js';
 import {electricFlight,electricImpact,kineticImpact} from './approvedProjectileEffects.js';
@@ -611,6 +613,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(isFanFragmentKind(p.kind)){const h=fanFragmentVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawFanFragmentFlight(air,h,elapsed,e.to,{reduced,sweepTargets:e.sweepTargets,discardOrigin:e.discardOrigin});drawFanFragmentContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isThermalFireKind(p.kind)){const h=thermalFireVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawThermalFireFlight(air,h,elapsed,e.to,{reduced});drawThermalFireContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isFireOverloadKind(p.kind)){
   const h=fireOverloadVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});

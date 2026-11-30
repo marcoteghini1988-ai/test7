@@ -6,6 +6,7 @@ import './WeaponCardInteractions.css';
 import {cardTextName} from './cardTextPresentation.js';
 import {COMMAND_LANCE_KIND} from './commandLanceSpec.js';
 import {STORM_CAPACITOR_KIND,STORM_TIMING,stormContributionPlan} from './stormCapacitorSpec.js';
+import {FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {BATCH_KINDS} from './weaponBatchSpec.js';
 
 export default function WeaponCardInteractions({events,paths,startedAt}){
@@ -16,6 +17,11 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
   const schedule=(time,fn)=>timers.push(window.setTimeout(fn,Math.max(0,time-(performance.now()-startedAt))));
   const mark=(element,key,value)=>{if(!element)return;const attr='data-weapon-'+key;if(!restore.has(element))restore.set(element,new Map());const old=restore.get(element);if(!old.has(attr))old.set(attr,element.getAttribute(attr));element.setAttribute(attr,value);};
   const slots=[...root.querySelectorAll('[data-fleet-card-slot]')];
+  for(const p of paths.filter(p=>p.profile.kind===FAN_FRAGMENT_KINDS.fragment&&p.shot.discardCharge)){
+   const pile=p.shot.who==='A'?root.querySelector('.fleet-card-pile--discard'):null,charge=p.shot.discardCharge,at=Math.max(0,p.start-p.profile.chargeMs);
+   schedule(at,()=>{mark(pile,'discard','counted');mark(pile,'discard-strategies',String(charge.attackCards));mark(pile,'discard-fire',String(!!charge.energyMatched));});
+   schedule(p.start,()=>mark(pile,'discard','idle'));
+  }
   for(const p of paths.filter(p=>p.profile.kind===STORM_CAPACITOR_KIND)){
    const fleet=root.querySelector('[data-fleet-side="'+p.shot.who+'"]');
    for(const step of stormContributionPlan(p.shot,p.start).filter(s=>s.phase==='support')){

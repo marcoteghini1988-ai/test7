@@ -3715,6 +3715,7 @@ function escortPassive(b,side,ctx,events,order){
     if(b.newGeneratorCombat){
      ctx.independentWeaponPower+=power+extra;
      (ctx.independentWeaponContributors??=[]).push(machine.sourceCardId);
+     (ctx.independentWeaponDetails??=[]).push({cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,charge,nominalDamage:power});
     }
     else ctx.power+=power+extra;
     recordTerrainWeaponShare(side,ctx,machine,power,extra);
@@ -5083,7 +5084,7 @@ function resolveSalvo(b,ctx,events,order){
   if(targets.length>1&&consumePlanciaRestriction(defender,b.ply))targets=[targets[0]];
  }
  ctx.pierceLeft=b.terrain?.id==='T06'&&!terrainImmunity(b.sides[ctx.who],b.ply)?0:ctx.pierce;
- const hits=[];
+ const hits=[],weaponContacts=[];
  for(const [hitIndex,planned] of targets.entries()){
   ctx.royalFirstShot=hitIndex===0;
   if(hitIndex>0&&cancelPrismaSecondaryHit(b,ctx,events,planned,selected))continue;
@@ -5091,7 +5092,8 @@ function resolveSalvo(b,ctx,events,order){
   const redirected=redirectFleetHit(b,ctx,events,planned);
   const {kind,unit}=redirected;
   if(blockNebulaRepeat(b,ctx,events,redirected))continue;
-  if(!unitAlive(unit)||blockHit(b,defender,kind,unit,ctx,events))continue;
+  if(!unitAlive(unit))continue;
+  if(blockHit(b,defender,kind,unit,ctx,events)){if(ctx.independentWeaponShot)weaponContacts.push({id:unit.id,kind,slot:unit.slot,damage:0,defenseBlocked:true});continue;}
   if(stormNetStops(b,ctx,events,redirected))continue;
   let amount=stormConsumeHeavy(b,ctx,events,redirected,
    planned.splitAmount!=null?planned.splitAmount:mantaFork?1:
@@ -5111,6 +5113,7 @@ function resolveSalvo(b,ctx,events,order){
   const damage=royalDistributeDamage(b,ctx,events,defender,kind,unit,
    sharkCapDamage(b,defender,kind,unit,
    mantaCapDamage(b,defender,kind,unit,afterArmor,events),events));
+  if(ctx.independentWeaponShot)weaponContacts.push({id:unit.id,kind,slot:unit.slot,damage,destroyed:unit.destroyed,defenseBlocked:false});
   if(damage){
    hits.push({id:unit.id,kind,slot:unit.slot,damage,destroyed:unit.destroyed,
     name:kind==='part'?VITAL_LABELS[unit.id]:unit.name});
@@ -5132,7 +5135,7 @@ function resolveSalvo(b,ctx,events,order){
   escortName:targetKind==='escort'?main.name:null,escortDestroyed:targetKind==='escort'&&main.destroyed,
   played:visiblePlayed(ctx.cards),targets:hits,terrainBonus:terrain.value,power,emergency,
   ...(ctx.independentWeaponShot?{
-   independentWeaponShot:true,
+   independentWeaponShot:true,weaponContacts,weaponChargeContributions:ctx.independentWeaponDetails||[],
    weaponContributors:[...new Set(ctx.independentWeaponContributors||[])]
   }:{})};
  events.push(emit(b,ctx.who,'impact',hits.length?'Attacco: '+hits.map(h=>h.name+' −'+h.damage).join(', '):'Tutti i colpi sono stati bloccati',data));

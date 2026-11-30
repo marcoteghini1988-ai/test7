@@ -1,3 +1,4 @@
+import {fanFragmentEffectProfile,fanFragmentVariant} from './fanFragmentSpec.js';
 import {thermalFireEffectProfile,thermalFireVariant} from './thermalFireSpec.js';
 // I colpi visualizzati provengono dal motore: la rarità cambia la finitura,
 // mai il numero di danni o di bersagli deciso dalla Carta Arma.
@@ -67,7 +68,7 @@ export function weaponEffectProfile(id,shot){
    sound:{charge:'maglio_charge_'+['common','rare','epic','legendary'][tier],
    fire:'maglio_fire_'+['common','rare','epic','legendary'][tier],
    impact:'maglio_impact_'+['common','rare','epic','legendary'][tier]}}:{sound:null}),
-  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot)
+  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id)
  };
  const salvo=approvedWeaponSalvo(id);
  const flight=salvo?.count>1?salvo.flightMs:profile.flightMs;
@@ -104,7 +105,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId));
+ const sequential=events.some(e=>fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -137,7 +138,8 @@ function weaponEventPresentation(events=[]){
      events[eventIndex-1]?.kind==='block'&&events[eventIndex-1]?.who===event.who,
     targetKind:hit.targetKind,targetId:hit.targetId,actualDamage:hit.actualDamage,
     nominalDamage:hit.nominalDamage,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
-    delayMs:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
+    sharedSweep:fanFragmentVariant(event.cardId)?.kind==='fan',sweepLead:impactIndex===0,
+    delayMs:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
     ...cascadeImpactPresentation(event,impactIndex,events,groupStart),
     fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(event.kind==='weapon-burn'&&batchWeaponVariant(event.cardId)){
@@ -147,11 +149,13 @@ function weaponEventPresentation(events=[]){
   }else if(event.kind==='impact'&&event.independentWeaponShot&&event.weaponContributors?.length){
    // Le Armi storiche sommano il danno in un solo impatto: una traiettoria
    // per ogni bersaglio reale, senza inventare proiettili o danni separati.
-   for(const hit of event.targets||[])shots.push({
-    who:event.who,kind:'weapon-combined-shot',cardId:event.weaponContributors[0],
-    contributors:event.weaponContributors,machineSlot:0,
+   const selected=event.weaponContributors.find(id=>fanFragmentVariant(id))||event.weaponContributors[0],specific=fanFragmentVariant(selected),detail=event.weaponChargeContributions?.find(c=>c.cardId===selected),groupStart=specific?nextAction()+(weaponEffectProfile(selected)?.chargeMs||0):0;
+   for(const hit of (specific?event.weaponContacts||event.targets:event.targets)||[])shots.push({
+    who:event.who,kind:'weapon-combined-shot',cardId:selected,
+    contributors:event.weaponContributors,machineSlot:detail?.machineSlot??0,machineId:detail?.machineId,
+    discardCharge:detail?.charge,nominalDamage:detail?.nominalDamage,visualGroupId:event.who+':'+eventIndex,defenseBlocked:!!hit.defenseBlocked,destroyed:!!hit.destroyed,
     targetKind:hit.kind,targetId:hit.id,actualDamage:hit.damage,
-    delayMs:shots.length*MAGLIO_SHOT_GAP_MS,
+    delayMs:specific?groupStart:shots.length*MAGLIO_SHOT_GAP_MS,
     fires:hit.damage>0&&!!hit.kind&&!!hit.id
    });
   }

@@ -1,5 +1,6 @@
 // Ricompone i PNG approvati dalle parti binarie versionate. Nessuna modifica
 // a risoluzione, colori, trasparenza o compressione del file originale.
+import {restoreFanFragmentFronts} from './restore-fan-fragment-fronts.mjs';
 import {restoreProbeHammerFronts} from './restore-probe-hammer-fronts.mjs';
 import {restoreStormCapacitorFronts} from './restore-storm-capacitor-fronts.mjs';
 import {restoreJudgmentFireFronts} from './restore-judgment-fire-fronts.mjs';
@@ -85,6 +86,7 @@ for(const card of textManifest.cards){
 }
 console.log('Basi traducibili HD verificate: '+textManifest.cards.length+'; ricomposte: '+textRestored+'.');
 
+await restoreFanFragmentFronts({root,remoteAssets});
 await restoreProbeHammerFronts({root,remoteAssets});
 await restoreCommandLanceFronts({root});
 

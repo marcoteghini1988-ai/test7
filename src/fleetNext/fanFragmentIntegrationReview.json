@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-30",
+  "approvalQuote": "ok",
+  "visualApprovalReceived": true,
+  "mainIntegrationAuthorized": true,
+  "sourceArtworkRevision": {
+    "fan": "complete-weapons-r3",
+    "fragment": "heavy-cannon-r4"
+  },
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "rarity": "Comune",
+      "kind": "continuous-fire-curtain",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio.png",
+        "bytes": 11784149,
+        "sha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-text-base.png",
+        "bytes": 11519106,
+        "sha256": "32e3e593aa8db1aa1879fa428ea851e2c14733b380d919b2a30e8b583ea15f49",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+      "rarity": "Rara",
+      "kind": "continuous-fire-curtain",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r.png",
+        "bytes": 12136128,
+        "sha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r-text-base.png",
+        "bytes": 11862279,
+        "sha256": "c78285e7ba16d03e2d76d0f8ddbc046a3fcb37e8e2f23b974eaa64413b5d08c5",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+      "rarity": "Epica",
+      "kind": "continuous-fire-curtain",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e.png",
+        "bytes": 12592488,
+        "sha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e-text-base.png",
+        "bytes": 12309235,
+        "sha256": "74f05ff362830c1f12e319a6cdf89f8a32ab7f791dc8ec1f28b9967f21bd37e9",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+      "rarity": "Leggendaria",
+      "kind": "continuous-fire-curtain",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l.png",
+        "bytes": 13879606,
+        "sha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l-text-base.png",
+        "bytes": 13646135,
+        "sha256": "8ff081065a68d74f182ed69f4e296b5dfd43bb5604cb61158364d9735d4ea131",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-memory-plasma",
+      "rarity": "Epica",
+      "kind": "hollow-fire-vortex",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma.png",
+        "bytes": 12449332,
+        "sha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-text-base.png",
+        "bytes": 12129554,
+        "sha256": "2ada8d5e688eb65d73c80520c43a5140e8a96d447236ca534300005ed59b0c46",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-memory-plasma-rarity-l",
+      "rarity": "Leggendaria",
+      "kind": "hollow-fire-vortex",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l.png",
+        "bytes": 13702338,
+        "sha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l-text-base.png",
+        "bytes": 13434202,
+        "sha256": "00863edc8de6607a616c76e72b88cceeaab5071f002f9955de0bc8b2e75d4c5f",
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    }
+  ],
+  "locales": [
+    "en",
+    "it"
+  ]
+}

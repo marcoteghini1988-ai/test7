@@ -1,3 +1,4 @@
+import {playFanFragmentSound} from './fanFragmentAudio.js';
 import {playThermalFireSound} from './thermalFireAudio.js';
 import {playMetalWeaponSound} from './metalWeaponSounds.js';
 import {playProbeHammerSound} from './probeHammerAudio.js';
@@ -448,6 +449,7 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
     const pitchFactor = Math.pow(2, (Number(pitchSemitones) || 0) / 12);
     const applyPitch = (freq) => freq * pitchFactor;
 
+    if(playFanFragmentSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playThermalFireSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playFireOverloadSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playBatchWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;

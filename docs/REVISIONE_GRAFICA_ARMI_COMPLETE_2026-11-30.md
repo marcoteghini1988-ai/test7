@@ -1,5 +1,11 @@
 # Revisione grafica: armi complete — 30/11/2026
 
+**Aggiornamento:** l’autore ha risposto «ok» dopo la correzione r4.
+Le sei carte sono approvate; stato corrente in
+[lotto integrato](LOTTO_VENTAGLIO_FRAMMENTI_FUOCO_2026-11-30.md).
+I riferimenti sotto descrivono la verifica grafica precedente all’inserimento.
+
+
 ## Correzione corrente: il Cannone deve essere un cannone
 
 L'autore ha rifiutato la sagoma da pistola delle due carte

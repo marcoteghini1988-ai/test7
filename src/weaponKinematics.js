@@ -13,7 +13,7 @@ export function weaponLaunchOrigin(shot){
  if(!['A','B'].includes(shot?.who))return null;
  // Ogni colpo iniziale varia lungo l'intero bordo del proprio lato.
  const seed=seedOf(shot),anchor=shot.cardId.includes('ganasce-magnetiche');
- const index=anchor?(shot.impactIndex||0):(shot.salvoIndex??shot.impactIndex??0);
+ const index=shot.sharedSweep?0:anchor?(shot.impactIndex||0):(shot.salvoIndex??shot.impactIndex??0);
  const port=anchor?(shot.impactIndex||0)===0?0:4:(index*2+(seed%5))%5;
  const x=26+((seed+index*163)%398);
  const y=812;

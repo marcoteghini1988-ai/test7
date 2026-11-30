@@ -2,6 +2,8 @@
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
+ 'continuous-fire-curtain':['graphite-fire-curtain','bronze-stabilized-fire-curtain','silver-layered-fire-curtain','prismatic-braided-fire-curtain'],
+ 'hollow-fire-vortex':[null,null,'silver-hollow-fire-vortex','prismatic-braided-hollow-fire-vortex'],
  'thermal-triple-bolt':[null,'three-distinct-fire-lobes','three-corkscrew-flame-bolts','three-braided-prismatic-fire-bolts'],
  'pyroballistic-spindle':[null,'single-compressed-fire-spindle','counter-rotating-pressure-spindle','faceted-containment-spindle'],
  'binary-overload-plasma':[null,null,null,'twin-plasma-pressure-burst'],
@@ -30,6 +32,7 @@ const motifs=Object.freeze({
  'wandering-shrapnel':[null,'indexed-fragment','recoil-splinter','prismatic-fracture']
 });
 const weights=Object.freeze({
+ 'continuous-fire-curtain':.6,'hollow-fire-vortex':1,
  'thermal-triple-bolt':.65,'pyroballistic-spindle':1,
  'binary-overload-plasma':1.1,'thermophagic-needle':.4,'crucible-shell':1.2,
  'temporal-judgment':1,'magmatic-mortar':1.2,'rotating-incinerator':.8,'plasma-burn':.3,

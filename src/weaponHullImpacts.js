@@ -1,3 +1,4 @@
+import {isFanFragmentKind,fanFragmentHullFrame} from './fanFragmentSpec.js';
 import {isThermalFireKind,thermalFireHullFrame} from './thermalFireSpec.js';
 // A hit is an action on a real hull, not just camera shake. These profiles
 // describe contact only; HP, targets, salvo counts and timings stay in combat.
@@ -9,6 +10,8 @@ import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
+ 'continuous-fire-curtain':{kind:'continuous-flame-hull-wash',radius:.85,sparks:12,smoke:false},
+ 'hollow-fire-vortex':{kind:'hollow-vortex-contraction',radius:1,sparks:16,smoke:false},
  'thermal-triple-bolt':{kind:'directional-fire-fan',radius:.85,sparks:12,smoke:false},
  'pyroballistic-spindle':{kind:'concentrated-pressure-collapse',radius:1,sparks:18,smoke:false},
  'binary-overload-plasma':{kind:'twin-plasma-pressure-burst',radius:1.1,sparks:18,smoke:false},
@@ -53,6 +56,7 @@ export function weaponHullImpactProfile(profile,shot){
 // Live ship motion and the contact canvas consume the same pose, including
 // the smaller intermediate salvo kicks. Passing light cannot erase a recoil.
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
+ if(isFanFragmentKind(profile.kind))return fanFragmentHullFrame(profile,shot,age,{reduced});
  if(isThermalFireKind(profile.kind))return thermalFireHullFrame(profile,shot,age,{reduced});
  if(isFireOverloadKind(profile.kind))return fireOverloadBattleHullFrame(profile,shot,age,{reduced});
  if(isBatchWeaponKind(profile.kind))return batchBattleHullFrame(profile,shot,age,{reduced});

@@ -17,3 +17,5 @@
 @keyframes weapon-defense-feedback{0%,100%{filter:none}20%{filter:brightness(1.6) drop-shadow(0 0 6px var(--weapon-resource-color))}50%{filter:brightness(1.1)}}
 @keyframes weapon-defense-discard{0%{opacity:1;transform:none}35%{filter:brightness(2);opacity:.85}100%{opacity:0;transform:translate(18px,15px) rotate(16deg) scale(.7)}}
 @media(prefers-reduced-motion:reduce){.live-slot[data-weapon-energy],.live-slot[data-weapon-defense],.live-slot[data-weapon-character]{animation-duration:.2s}.live-slot[data-weapon-defense="removed"] .f3d-slot-art{animation:none;opacity:.25}.weapon-energy-contributor,.weapon-energy-contributor[data-discarded="true"]{animation:none;opacity:1;transform:translate(var(--contributor-x),0) scale(.92)}}
+
+.fleet-card-pile--discard[data-weapon-discard=counted]{filter:drop-shadow(0 0 6px #ff9d35);}
