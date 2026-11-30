@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,DISMANTLE_CARDS,ENERGY_CARDS,
+import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
 import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
@@ -120,7 +120,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const nextTerrainRarity=isElementalTerrain||isEnergy||isWeapon?
    {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
   const price=isEnergy&&c.rarita!=='Comune'?null:
-   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...DISMANTLE_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
+   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={c.nome||c.name} large/>
    <strong>{cardTextName(c)}</strong>
@@ -249,12 +249,8 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {FUSION_DENIAL_TRAPS.map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>4 carte Strategia · Smontaggio Forzato</h3>
-   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {DISMANTLE_CARDS.map(genericCardTile)}
-   </div>
    <h3 style={{fontSize:13}}>2 carte Strategia · Scarica Sifone</h3>
-   <p style={small}>Epica e Leggendaria: consumano il 20% degli HP attuali di ciascun supporto operativo. L’Epica ripartisce il danno, la Leggendaria lo infligge a ogni nave avversaria presente. Occupano uno slot Strategia soltanto nel turno corrente, non uno slot Arma. Acquisizione e immagini da definire.</p>
+   <p style={small}>Epica e Leggendaria: consumano il 20% degli HP attuali di ciascun tuo supporto operativo. Con due supporti a 150 HP, ne consumano 30 per ciascuno: 60 HP in totale. Se il nemico ha due supporti e la madre, l’Epica infligge 20 HP a ciascuno; la Leggendaria 60 HP a ciascuno, prima delle Difese. Occupano uno slot Strategia solo nel turno corrente. Acquisizione e immagini da definire.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {SIPHON_ATTACKS.map(genericCardTile)}
    </div>

@@ -30,7 +30,7 @@ const genericDeck=shipId=>{
   FUSION_SHIP_CARDS[0].id,FUSION_SHIP_CARDS[1].id,
   FUSION_DENIAL_TRAP.id,DISCARD_WEAPON.id,
   ...TEMP_SUPPORT_WEAPONS.map(c=>c.id),
-  'sys-black-hole',...DISMANTLE_CARDS.slice(0,2).map(c=>c.id),
+  'sys-black-hole',
   ...varied.map(c=>c.id)
  ].slice(0,30);
 };
@@ -146,7 +146,8 @@ test('Registro completo per il primo bilanciamento: esclusi Personaggi e Terreni
  assert.equal(TEMP_SUPPORT_WEAPONS.length,3);
  assert.equal(NEXT_COMMON_CARDS.length,33);
  assert.equal(DISMANTLE_CARDS.length,4);
- const list=[...exclusive,...NEXT_COMMON_CARDS,...DISMANTLE_CARDS,
+ assert.ok(DISMANTLE_CARDS.every(c=>c.archiveOnly&&c.playable===false));
+ const list=[...exclusive,...NEXT_COMMON_CARDS,
   ...FUSION_SHIP_CARDS,...ENERGY_CARDS,...TEMP_SUPPORT_WEAPONS,
   FUSION_DENIAL_TRAP,DISCARD_WEAPON];
  assert.ok(list.every(c=>card(c.id)?.playable!==false));

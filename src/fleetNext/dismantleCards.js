@@ -1,4 +1,5 @@
-// Quattro carte STRATEGIA Smontaggio Forzato, senza asset grafici.
+// Archivio delle quattro rarità di Smontaggio Forzato: i componenti montabili
+// non sono ancora nel gioco. Conservare gli effetti per una futura revisione.
  // La rarità governa numero di componenti e durata in turni avversari.
  const variants=[
   ['c','Comune',1,1,'Smonta temporaneamente 1 componente aggiunto o potenziato della nave avversaria per 1 turno avversario.'],
@@ -10,7 +11,8 @@
   const id='atk-dismantle-'+code;
   return Object.freeze({id,designId:'design-attack-dismantle-'+code,name:'Smontaggio Forzato',
    nome:'Smontaggio Forzato',category:'Strategia',categoria:'Strategia',
-   sottotipo:'Smontaggio temporaneo',rarita,kind:'attack',playable:true,
+   sottotipo:'Smontaggio temporaneo',rarita,kind:'attack',playable:false,
+   archiveOnly:true,archiveReason:'Smontaggio Forzato accantonato: componenti non disponibili',
    nativeFace:true, effectProposed:description,
    effectSpec:Object.freeze({type:'dismantle',count,turns,mode:code==='l'?'base':'components'})});
  }));

@@ -18,7 +18,7 @@ import {projectMachineBerths} from './fleetNext/battlePresentation.js';
 
 const W=DISCARD_WEAPON_ID;
 const ATTACKS=['sys-command-minus-c','sys-weapons-minus-c',
- 'sys-generator-minus-c','sys-bridge-minus-c','atk-dismantle-c'];
+ 'sys-generator-minus-c','sys-bridge-minus-c','strategy-01'];
 const machine=()=>({
  id:'test-weapon',slot:0,sourceCardId:W,hp:1,maxHp:1,power:1,
  damageMode:DISCARD_WEAPON.effectSpec.damageMode,

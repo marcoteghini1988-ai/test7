@@ -215,7 +215,7 @@ export function eligibleExclusives(shipId,level){
 }
 export function effectiveDeck(baseDeck,shipId,level,{independentSupports=false}={}){
  // Vecchi mazzi salvati o chiamanti diretti non possono reinserire l'archivio.
- const base=Array.isArray(baseDeck)?baseDeck.filter(id=>!EXCLUSIVE_CARDS[id]?.archiveOnly):[];
+ const base=Array.isArray(baseDeck)?baseDeck.filter(id=>!card(id)?.archiveOnly):[];
  // Il mazzo non pesca effetti nuovi che non esistono ancora nel motore.
  // Le tre vecchie Fusioni sono state sostituite con carte tattiche eseguibili.
  // Le sole carte prog-fusion-* restano fuori dal mazzo ufficiale.

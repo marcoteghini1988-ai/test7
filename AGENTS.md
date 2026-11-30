@@ -1,5 +1,15 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Smontaggio accantonato — 30/11/2026
+
+Su richiesta dell'autore, le quattro rarità di Smontaggio Forzato non sono
+più giocabili: i componenti montabili sono stati rimandati. Non mostrarle in
+Shop, regole o battaglia e non inserirle in nuovi mazzi; preservare copie già
+possedute nell'archivio dell'inventario. Conservare la definizione e la logica
+per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
+Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
+chat resta a 61 carte (48 numerate più 13 Fusioni).
+
 ## Effetti unici per ogni famiglia — correzione prioritaria 30/11/2026
 
 L'autore ha rifiutato gli effetti Nucleo/Torretta revisione 1 perché simili

@@ -24,7 +24,7 @@ export function normalizeFleetInventory(value){
   retiredOwned[id]=Math.max(retiredOwned[id]||0,n);};
  for(const [id,n] of Object.entries(value.retiredOwned||{}))store(id,n);
  for(const [id,n] of Object.entries(value.owned||{})){
-  if((generalCard(id)||bossCard(id))&&Number.isInteger(n)&&n>=0&&n<=999)
+  if((generalCard(id)&&!generalCard(id).archiveOnly||bossCard(id))&&Number.isInteger(n)&&n>=0&&n<=999)
    owned[id]=bossCard(id)?Math.min(1,n):Math.max(owned[id]||0,n);
   else store(id,n);
  }

@@ -527,7 +527,7 @@ function availableWeaponSlots(side,ply=0){
 }
 export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainCode,selectedCardIds=[]}={}){
  if(!def||!side)return 'Carta non disponibile';
- if(def.archiveOnly)return 'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
+ if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
  if(def.playable===false)return def.designOnly?
   'Carta Arma progettata: danni, costo o sequenza non ancora determinati':
   'Esclusiva registrata: effetto di battaglia ancora da implementare';

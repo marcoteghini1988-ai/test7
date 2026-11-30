@@ -8,10 +8,10 @@ export function siphonAttackDescription(spec){
  const effect=spec.distribution==='split'?
   'Distribuisce il danno totale in parti quasi uguali fra tutte le navi avversarie presenti, madre inclusa.':
   'Infligge l’intero danno generato a ciascuna nave avversaria presente, madre inclusa.';
- return 'Attacco immediato: sottrae il '+spec.sacrificePercent+
+ return 'Strategia immediata: sottrae il '+spec.sacrificePercent+
   '% degli HP attuali di ogni tuo supporto operativo (arrotondamento per eccesso, minimo 1 HP). '+
   'Serve almeno un supporto e nessuno può scendere sotto 1 HP. '+effect+
-  ' Bersagli automatici. Occupa uno slot Attacco nel turno corrente, poi va negli scarti.';
+ ' Bersagli automatici; le Difese possono bloccare i colpi. Occupa uno slot Strategia nel turno corrente, poi va negli scarti.';
 }
 
 function named(id,name,rarita,distribution){
