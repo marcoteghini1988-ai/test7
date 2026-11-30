@@ -1,55 +1,58 @@
 # Revisione grafica: armi complete — 30/11/2026
 
-Lotto corrente: Fan-Shaped Flamethrower C/R/E/L e Fragment-Fed Cannon E/L.
-Le due direzioni degli effetti sono state confermate con «procedi»;
-i fronti finali non sono approvati.
+Lotto corrente: **Fan-Shaped Flamethrower C/R/E/L** e **Fragment-Fed Cannon E/L**.
+Le direzioni degli effetti sono approvate. I sei nuovi fronti sono ora creati,
+**in attesa dell'approvazione grafica**.
 
-## Correzioni effettive dell'autore
+## Correzione richiesta e risultato
 
-1. «perche le crei tutte con una base o attacate a una parete»
-2. «ma cosa è, devi creare carte armi, non dei pezzi di metallo»
+L'autore ha rifiutato le prime prove con pareti o basi ripetute e la
+revisione successiva ridotta a pezzi isolati di metallo. Quelle due serie
+restano respinte. La nuova richiesta «procedi a crearle» ha autorizzato
+la produzione di questa terza revisione.
 
-L'errore iniziale è stato trattare la modellabilità 3D come obbligo di
-raffigurare il montaggio su una parete. La revisione successiva ha tolto i
-sostegni ma ha semplificato troppo i corpi: l'autore ha rifiutato anche questi
-come componenti isolati. Nessuna delle due revisioni è approvata.
+La nuova serie mostra armi complete: corpo, alimentazione, condotti e bocca
+di fuoco collegati. Il Lanciafiamme ha corpo allungato e apertura a ventaglio;
+il Cannone dei Frammenti ha un collettore posteriore e una sola bocca circolare.
+Nessuna parete o piedistallo viene ripetuto come base obbligatoria.
 
-Il prossimo riferimento deve mostrare un'arma completa e riconoscibile:
-corpo, sistema di alimentazione, condotti e parte offensiva, con una sagoma
-coerente. Un Lanciafiamme deve apparire come un Lanciafiamme completo; il
-Cannone dei Frammenti come un armamento completo. Varietà di forma e struttura,
-senza ripetere automaticamente pareti, basi o lo stesso tipo di supporto.
-Non introdurre abilità, bersagli o colpi per motivi grafici.
+Le generazioni ora sono riuscite. I precedenti errori dello strumento restano
+soltanto nella cronologia e non sono più il blocco corrente.
 
-## Stato delle prove
+## Sei fronti prodotti
 
-Sono state prodotte sei illustrazioni della prima revisione e sei della seconda.
-La prima revisione è stata composta localmente nelle cornici autentiche;
-le composizioni non sono state promosse né consegnate come definitive.
-Le immagini intermedie già mostrate restano prove rifiutate.
+- Lanciafiamme: Common grafite; Rare aggiunge stabilizzatori in bronzo;
+  Epic conserva i precedenti e aggiunge lo scambiatore superiore in argento;
+  Legendary aggiunge la protezione della bocca in cristallo prismatico.
+- Cannone dei Frammenti: Epic completo in argento; Legendary mantiene il corpo
+  e aggiunge piastre articolate in cristallo al collettore e al ricevitore.
+- Cornici e adesivi autentici, font ufficiale e griglia standard conservati.
+- Esportazioni PNG inglesi 3072×4608; illustrazioni e testi separati,
+  con dizionari e livelli SVG inglesi e italiani.
+- Controllate dimensioni, sei illustrazioni distinte, hash delle sorgenti,
+  ingombri dei testi e conservazione dei pixel opachi esterni alle aree previste.
 
-Dopo la seconda correzione è stata tentata una sola nuova direzione del
-Lanciafiamme completo, con due richieste di generazione. Entrambe sono state
-rifiutate dallo strumento con HTTP 400, moderation_blocked, categoria illicit.
-Non è stato prodotto un fronte corretto riuscito. Questo è l'esito dello
-strumento, non una dichiarazione che il soggetto fantastico sia vietato.
+[Visualizza tutte le sei carte](https://chatgpt.com/library?file_id=libfile_331c746e357c8191a80258ac50db3287&account_id=personal).
+[Scarica i sei PNG HD, le illustrazioni e i livelli di testo](https://chatgpt.com/library?file_id=libfile_2a1a15afc9748191aab18400a5fd83e3&account_id=personal).
 
-Riprendere da una prova riuscita di arma completa, mostrarla all'autore, poi
-applicare il linguaggio alle altre rarità. Conservare le basi PNG autentiche,
-gli adesivi originali, tutti i testi inglesi e i livelli localizzabili.
+Ricetta riproducibile e manifest: `asset-sources/card-reviews/ventaglio-frammenti-20261130-r3`.
+Le cornici e il font vengono recuperati dai percorsi originali di test7 con
+verifica degli hash; non sono ridisegnati.
 
-Il catalogo ufficiale resta a 70 fronti approvati. Nessuna delle nuove immagini
-è stata inserita nel gioco. Non dichiarare i sei nuovi effetti già implementati
-o collaudati nella battaglia ufficiale.
+## Meccaniche conservate
 
-## Dati già verificati e conservati
+Ventaglio: un turno, 7/17/41/57 HP nominali per ogni nave nemica viva,
+madre inclusa, senza costo Energia. Cortina larga e continua di fiamme arancioni;
+nessun nuovo colpo o bersaglio aggiunto dalla progressione grafica.
 
-Ventaglio: un turno, 7/17/41/57 HP nominali per ogni nave nemica viva, madre
-inclusa, senza costo Energia. Colpo proposto: cortina larga di fiamme.
+Frammenti: Epic 17 +17 per propria Strategia negli scarti, tetto finale 204 HP;
+Legendary 24 +24, tetto 289 HP. Energia Fuoco nei propri scarti raddoppia una
+sola volta entro il tetto; gli scarti restano al loro posto. Un solo vortice
+compatto di fuoco arancione. Il feedback degli scarti non diventa un secondo sparo.
 
-Frammenti: Epica 17 + 17 per propria Strategia negli scarti, tetto finale 204 HP;
-Leggendaria 24 + 24, tetto 289 HP. Energia Fuoco nei propri scarti raddoppia una
-sola volta entro il tetto; gli scarti restano al loro posto. Colpo proposto:
-un vortice compatto di fuoco, con alimentazione visiva collegata agli scarti.
+## Stato nel gioco
 
-La nuova preferenza riguarda l'aspetto dell'arma, non modifica questi dati.
+Il catalogo ufficiale resta a **70 fronti approvati**. Nessun nuovo fronte
+è stato attivato. Le nuove animazioni non sono ancora implementate né
+collaudate nella battaglia ufficiale. Dopo approvazione grafica si procede
+con inserimento, effetti e verifica visiva nella battaglia ufficiale.
