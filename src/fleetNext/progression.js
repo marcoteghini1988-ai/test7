@@ -20,7 +20,7 @@ const profile = (name,role,description,levels,variantOf=null) => Object.freeze({
 });
 
 const PROFILES = Object.freeze({
- N00:profile('Aurora-0','Versatile',
+ N00:profile('Voltillery','Versatile',
   'Due vitali e nessun supporto evolutivo. Cresce nelle armi e nelle protezioni della madre.',[
   step(2,0,vital(4,3),[],[],0,'Arsenale e Generatore; tutti gli slot carte disponibili.'),
   step(3,0,vital(4,3),[],[],0,'Arsenale potenziato: +1 potenza di attacco.'),
@@ -29,7 +29,7 @@ const PROFILES = Object.freeze({
   step(3,1,vital(5,4),[],[],0,'Arsenale rinforzato: +1 integrità. Sequenza Zero disponibile.')
  ]),
  C01:profile('Lince Solare','Assalto leggero',
-  'Più potenza e meno resistenza di Aurora. La Plancia rende indipendente il Personaggio; nessun supporto evolutivo.',[
+  'Più potenza e meno resistenza di Voltillery. La Plancia rende indipendente il Personaggio; nessun supporto evolutivo.',[
   step(3,0,vital(3,3),[],[],0,'Arsenale rapido e due vitali; nessun supporto evolutivo.'),
   step(4,0,vital(3,3),[],[],0,'Sovralimentazione solare: +1 potenza di attacco.'),
   step(4,0,vital(3,3,2),[],[],0,'Plancia di comando: il Personaggio ha un proprio componente vitale.'),

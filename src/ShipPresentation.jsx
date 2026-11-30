@@ -6,6 +6,8 @@ import {engineSurface,weaponMount,weaponMuzzleCount} from './mathFleetGeometry.j
 import {shipEvolution} from './shipEvolution.js';
 import {getShipProgression,shipProgressionProfile} from './fleetNext/progression.js';
 import {motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
+import MotherMachineCardFront from './MotherMachineCardFront.jsx';
+import {hasMotherMachineCard} from './motherMachineCards.js';
 
 export const ASSET_ROOT=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export const SHIP_GLOW={N00:'#48cfff',C01:'#ff4059',C02:'#3ecfff',C03:'#5dff61',R01:'#ffb269',R02:'#63ffce',R04:'#9dffd4',E01:'#b097ff',E02:'#8cff83',L01:'#ffca63',L03:'#ff914e',L04:'#9df4ff'};
@@ -125,6 +127,13 @@ function ShipCardModel({vessel,engines}){
 export function ShipCard({shipId,level,rarita=null,vessel=newVessel(shipId,level),selected,onSelect,status,disabled,compact=false,fleetProgression=false}){
  const Tag=onSelect?'button':'article';
  const interactive=onSelect?{type:'button','aria-pressed':selected,onClick:onSelect,disabled}:{};
+ if(fleetProgression&&hasMotherMachineCard(vessel.id,rarita))return <Tag
+  className={`ship-card mother-machine-card${selected?' on':''}`}
+  data-ship-card={vessel.id} data-rarity={rarita} data-element-id="ionic" {...interactive}>
+  <MotherMachineCardFront shipId={vessel.id} rarita={rarita}/>
+  {onSelect&&<span className="ship-card-selection" aria-hidden="true">{selected?'✓':'+'}</span>}
+  {status&&<span className="ship-card-status">{status}</span>}
+ </Tag>;
  const engines=Object.keys(vessel.engines);
  const effectiveLevel=fleetProgression?getShipProgression(vessel.id,level||vessel.level)?.level:vessel.level;
  const progression=fleetProgression?getShipProgression(vessel.id,effectiveLevel):null;

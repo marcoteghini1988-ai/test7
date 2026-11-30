@@ -2,7 +2,7 @@
 // Le 5 vecchie varianti sono escluse e documentate in docs/APPUNTO_VARIANTI_ESCLUSE_NON_GIOCABILI_2026-11-18.md.
 export const PHASE1_CATALOG = {
  ships:[
-  {"id":"N00","nome":"Aurora-0","rarita":"Comune","ruolo":"Universale iniziale","motori_iniziali":2,"motori_massimi":2,"sblocco_motore_livello":0,"hp_motore_L1":55,"hp_motore_L5":78,"n_armi":1,"unica":true,"costo_base_punti":30},
+  {"id":"N00","nome":"Voltillery","rarita":"Comune","ruolo":"Universale iniziale","motori_iniziali":2,"motori_massimi":2,"sblocco_motore_livello":0,"hp_motore_L1":55,"hp_motore_L5":78,"n_armi":1,"unica":true,"costo_base_punti":30},
   {"id":"C01","nome":"Lince Solare","rarita":"Comune","ruolo":"Assalto rapido","motori_iniziali":2,"motori_massimi":2,"sblocco_motore_livello":0,"hp_motore_L1":65,"hp_motore_L5":98,"n_armi":1,"unica":false,"costo_base_punti":65},
   {"id":"C02","nome":"Vespa di Vetro","rarita":"Comune","ruolo":"Carica tattica","motori_iniziali":2,"motori_massimi":2,"sblocco_motore_livello":0,"hp_motore_L1":61,"hp_motore_L5":95,"n_armi":1,"unica":false,"costo_base_punti":65},
   {"id":"C03","nome":"Corvo a Impulsi","rarita":"Comune","ruolo":"Doppio seme","motori_iniziali":2,"motori_massimi":3,"sblocco_motore_livello":4,"hp_motore_L1":70,"hp_motore_L5":105,"n_armi":2,"unica":false,"costo_base_punti":65},

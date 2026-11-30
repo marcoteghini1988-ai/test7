@@ -1,5 +1,19 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Voltillery: carte della Macchina Madre N00 — 30/11/2026
+
+L'autore ha approvato con «ok procediamo» le quattro anteprime corrette e il
+loro inserimento come carte collezionabili. Shop e Hangar usano i PNG senza
+testo `public/assets/mother-cards/voltillery/` con testi EN/IT separati;
+il nome pubblico di N00 è Voltillery, elemento Fulmine. La Leggendaria conserva
+la cornice ufficiale in cristallo prismatico. Le soglie del Generatore sono
+due/quattro **Carte Energia fisiche di qualsiasi elemento**: la scritta
+«Lightning Energy» delle vecchie anteprime non è una regola del motore.
+L'attacco laterale Epico, la scarica combinata Leggendaria, i loro effetti in
+battaglia e la sostituzione del modello fronte/retro in arena sono lavoro
+successivo: non descriverli come già giocabili. Stato e sorgenti:
+`docs/VOLTILLERY_CARTE_MADRE_2026-11-30.md`.
+
 ## Smontaggio accantonato — 30/11/2026
 
 Su richiesta dell'autore, le quattro rarità di Smontaggio Forzato non sono
@@ -10,40 +24,28 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
-## Sei fronti Torretta / Abissale / Gemellata — effetti in collaudo, 30/11/2026
+## Prossime sei carte — anteprime pronte, 30/11/2026
 
-Dopo i sei fronti completi e il chiarimento sulla Torretta Leggendaria,
-l'autore ha chiesto «ok, procedi con gli effetti». Il lotto è autorizzato
-per l'inserimento; non chiedere ancora la stessa conferma.
-Pyroclastic Targeting Turret L (102 HP, +35% solo con Artificiere attivo),
-Abyssal Compression Cannon C/R/E/L (16/40/95/133 HP, un colpo) e
-Twin Hydroballistic Battery R (due colpi indipendenti da 18 HP):
-sei fronti originali, dodici PNG nativi conservati byte per byte,
-testi EN/IT separati, registro attivo 88 (82 precedenti invariati).
-Il Personaggio Artificiere resta proposto e non giocabile.
+«ok procediamo» approva i sei effetti Nucleo/Torretta revisione 2 mostrati
+nel video precedente e autorizza il passaggio al lotto successivo.
+Nuove anteprime: Pyroclastic Targeting Turret Legendary (102 HP, +35% con
+Artificiere realmente attivo); Abyssal Compression Cannon C/R/E/L
+(16/40/95/133 HP, un colpo); Twin Hydroballistic Battery Rare
+(due colpi indipendenti da 18 HP). Tutte durano un turno, senza costo Energia.
+Il Personaggio Artificiere resta proposto/non giocabile.
 
-Effetti realizzati: cilindro di acqua compressa trasparente, cavitazione,
-gocce e spruzzo a corona per il Cannone; due creste liquide ripiegate,
-lanci sfalsati e contatti a lamina per la Batteria. Le quattro rarità
-del Cannone mantengono la stessa materia e aggiungono pieghe, cavitazione
-e dettagli della sequenza. Torretta L sviluppa la cresta Fuoco r2
-con due riccioli di combustione, senza aggiungere colpi o Bruciatura.
-Suoni originali di pressione/acqua e pattern aptici seguono gli eventi.
-Gli eventi pluricolpo ora espongono emissione/blocco/distruzione anche
-quando un colpo arriva alla Difesa; nessuna modifica al danno o alle regole.
-La seconda onda segue il vero nuovo bersaglio se il primo è distrutto.
+I sei nuovi fronti non sono ancora approvati: il registro attivo resta a
+82. Non confondere il loro salvataggio con un inserimento nelle carte
+attive. Sono state mostrate le schede complete in cornici originali PNG
+3072×4608; testi EN/IT separati, componenti aggiuntivi nelle evoluzioni.
+Effetti Acqua proposti: cilindro di acqua compressa con cavitazione e
+spruzzo a corona; due creste liquide indipendenti per la Batteria.
+La Torretta L continua la cresta Fuoco della famiglia r2 approvata.
+Queste nuove animazioni non sono ancora implementate o collaudate.
 
-Implementazione e verifica software non equivalgono all'approvazione
-del risultato visivo: i nuovi effetti aspettano la valutazione dell'autore.
-Il collaudo StackBlitz di questa versione è in corso. Non attribuirgli
-i precedenti video Fuoco. La vibrazione fisica sul telefono resta da provare.
-La precedente approvazione r2 riguarda Nucleo C/R/E/L e Torretta R/E.
-
-Stato e hash: src/fleetNext/abyssTwinIntegrationReview.json.
-Identità: docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json (31 famiglie, 88 varianti).
-Ripristino esatto dei PNG: scripts/restore-abyss-twin-fronts.mjs;
-ricetta originale asset-sources/card-reviews/turret-abyss-twin-20261130.
-Rapporto del lotto: docs/LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.md.
+Sorgenti: asset-sources/card-reviews/turret-abyss-twin-20261130.
+Stato e immagini: docs/PROSSIMO_LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.json.
+Pacchetto HD: https://chatgpt.com/library?file_id=libfile_ab6eab5ca3888191b4d0b2c99d65615f&account_id=personal
 
 ## Effetti unici per ogni famiglia — correzione prioritaria 30/11/2026
 

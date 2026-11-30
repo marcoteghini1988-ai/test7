@@ -1,6 +1,6 @@
 // Hangar madri: quattro rarità collezionabili, nessun livello numerico esposto.
 // I livelli del motore sono proiezioni interne per non rifare la plancia 3D.
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {getShipDefinition,PHASE1_SHIPS} from './fleetNext/shipCore.js';
 import {ShipCard} from './ShipPresentation.jsx';
 import FleetCollectionWorkshop from './FleetCollectionWorkshop.jsx';
@@ -15,7 +15,29 @@ import {SHIP_RARITIES,rarityIndex,rarityPurchaseCost,rarityEvolutionCost,
 import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {readFleetInventory} from './fleetNext/collection.js';
 import {purchaseMotherCopy,evolveMotherCopy} from './shipRarityShop.js';
+import {motherMachineCardFields} from './motherMachineCards.js';
 import './ShipCollectionPanels.css';
+
+function MotherCardDialog({preview,onClose}){
+ const ref=useRef(null);
+ useEffect(()=>{
+  const dialog=ref.current;
+  if(dialog&&!dialog.open)dialog.showModal();
+  return ()=>{if(dialog?.open)dialog.close();};
+ },[]);
+ const spec=motherMachineCardFields(preview.shipId,preview.rarita);
+ return <dialog className="mother-card-dialog es-math-scope" ref={ref} onClose={onClose}
+  aria-label={'Carta '+spec.name+' '+spec.rarity}>
+  <button type="button" className="mother-card-close" onClick={()=>ref.current?.close()}>Chiudi</button>
+  <ShipCard shipId={preview.shipId} rarita={preview.rarita}
+   level={combatLevelForRarity(preview.shipId,preview.rarita)} fleetProgression/>
+  <p><b>{spec.name} · {spec.element}</b><br/>
+   {spec.fields.slice(4,-1).map(field=>field.text).join(' · ')}</p>
+  {['Epica','Leggendaria'].includes(preview.rarita)&&<p>
+   Gli emettitori laterali sono nel progetto della carta. Il loro attacco in battaglia
+   sarà collegato nella fase dedicata agli effetti delle Macchine Madri.</p>}
+ </dialog>;
+}
 
 function readCollection(){try{return readShipCollection();}catch{return null;}}
 function useShipCollection(){
@@ -45,6 +67,7 @@ export function ShipShopPanel(){
  const [progress,setProgress]=useState(()=>{try{return readRarityCampaign();}catch{return {highestSector:1,rarity:'Comune'};}});
  const [message,setMessage]=useState('');
  const [busy,setBusy]=useState(false);
+ const [openedMother,setOpenedMother]=useState(null);
  useEffect(()=>{
   const reload=()=>{
    setCollection(readCollection());
@@ -69,8 +92,8 @@ export function ShipShopPanel(){
   if(busy)return;setBusy(true);
   try{refresh(evolveMotherCopy(instanceId));}finally{setBusy(false);}
  };
- return <section className="ship-collection-panel es-math-scope" aria-label="Catalogo navicelle per rarità">
-  <h4>Catalogo madri · Comune, Rara, Epica, Leggendaria</h4>
+ return <section className="ship-collection-panel es-math-scope" aria-label="Catalogo Macchine Madri per rarità">
+  <h4>Macchine Madri · Comune, Rara, Epica, Leggendaria</h4>
   <p>Ogni copia possiede la propria rarità. Le prime madri possono diventare Leggendarie
    e competere con le ultime: il vantaggio reale dipende da elementi e abilità.</p>
   <p>Rarità sbloccata dalla campagna: <b>{progress.rarity}</b>
@@ -89,6 +112,8 @@ export function ShipShopPanel(){
      <ShipCard shipId={ship.id} rarita={preview} level={combatLevelForRarity(ship.id,preview)}
       status={owned.length?owned.length+' copie possedute · rarità massima '+preview:
        campaign?'Sblocco modello · settore '+campaign.sector:'Madre iniziale'} fleetProgression/>
+     {ship.id==='N00'&&<button type="button" className="mother-card-open"
+      onClick={()=>setOpenedMother({shipId:ship.id,rarita:preview})}>Ingrandisci carta</button>}
      <ShipProgressionDetails shipId={ship.id} rarita={preview}/>
      <p>Copie: {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))
       .map(r=>r+' '+owned.filter(c=>c.rarita===r).length).join(' · ')}</p>
@@ -122,6 +147,7 @@ export function ShipShopPanel(){
   </div>
   <p>L'evoluzione consuma due copie della stessa rarità, ne conserva una per la
    collezione e crea la carta successiva. Prezzi provvisori, nessun acquisto con denaro reale.</p>
+  {openedMother&&<MotherCardDialog preview={openedMother} onClose={()=>setOpenedMother(null)}/>}
  </section>;
 }
 export function ShipHangarPanel({onOpenCatalog}){
@@ -129,6 +155,7 @@ export function ShipHangarPanel({onOpenCatalog}){
  const [draft,setDraft]=useState(null);
  const [saving,setSaving]=useState(false);
  const [message,setMessage]=useState('');
+ const [openedMother,setOpenedMother]=useState(null);
  const loadout=(draft??collection?.loadout??[]).slice(0,1);
  const changed=draft!==null&&loadout[0]!==collection?.loadout[0];
  const toggle=id=>{
@@ -144,7 +171,7 @@ export function ShipHangarPanel({onOpenCatalog}){
   finally{setSaving(false);}
  };
  return <section className="ship-collection-panel ship-hangar es-math-scope" aria-label="Flotta Hangar">
-  <h4>Hangar · collezione delle madri</h4>
+  <h4>Hangar · Macchine Madri</h4>
   {collection?<><p>Seleziona UNA carta madre posseduta. Due copie dello stesso modello possono
    avere rarità differenti. I due supporti si scelgono separatamente.</p>
    <ol className="ship-collection-formation" aria-label="Madre equipaggiata">
@@ -157,6 +184,8 @@ export function ShipHangarPanel({onOpenCatalog}){
       fleetProgression selected={loadout.includes(c.instanceId)}
       onSelect={()=>toggle(c.instanceId)} disabled={saving}
       status={c.rarita+' · '+c.instanceId}/>
+     {c.shipId==='N00'&&<button type="button" className="mother-card-open"
+      onClick={()=>setOpenedMother({shipId:c.shipId,rarita:c.rarita})}>Ingrandisci carta</button>}
      <ShipProgressionDetails shipId={c.shipId} rarita={c.rarita}/>
     </div>)}
    </div></>:<p role="alert">Impossibile leggere la collezione.</p>}
@@ -164,9 +193,10 @@ export function ShipHangarPanel({onOpenCatalog}){
   <SupportHangarPanel/>
   <FleetCollectionWorkshop initialTab="generic"/>
   <div className="ship-collection-actions">
-   <button type="button" className="cyber-btn" onClick={onOpenCatalog} disabled={saving}>Catalogo madri</button>
+   <button type="button" className="cyber-btn" onClick={onOpenCatalog} disabled={saving}>Catalogo Macchine Madri</button>
    <button type="button" className="cyber-btn cyber-btn-primary" onClick={save}
     disabled={!collection||!loadout.length||!changed||saving}>Salva flotta</button>
   </div>
+  {openedMother&&<MotherCardDialog preview={openedMother} onClose={()=>setOpenedMother(null)}/>}
  </section>;
 }
