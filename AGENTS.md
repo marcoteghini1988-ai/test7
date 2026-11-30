@@ -1,5 +1,28 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Armi complete e varietà di struttura — correzione dell'autore 30/11/2026
+
+L'autore ha osservato «perche le crei tutte con una base o attacate a una
+parete», poi ha corretto la revisione: «ma cosa è, devi creare carte armi,
+non dei pezzi di metallo».
+
+Il requisito di modellabilità 3D richiede un'arma completa e riconoscibile:
+corpo funzionale, alimentazione, condotti e parte offensiva coerente con la
+carta. Non impone una parete, un piedistallo o lo stesso supporto a ogni
+famiglia. Variare davvero forma e configurazione. Togliere i sostegni non
+autorizza a ridurre l'arma a una piastra, un emettitore isolato, una sfera o
+un componente astratto. Il soggetto deve leggersi a prima vista come
+armamento completo, mantenendo l'identità attraverso le evoluzioni.
+
+Le prime prove Ventaglio/Frammenti fissate alla parete e le successive prove
+con corpi autonomi semplificati sono state respinte: non usarle come immagini
+approvate o inserirle nei fronti giocabili. Le due direzioni dei colpi e i
+valori già confermati restano conservati. Una nuova prova dell'arma completa
+deve essere mostrata prima di ripetere il lotto intero.
+Stato: docs/REVISIONE_GRAFICA_ARMI_COMPLETE_2026-11-30.md.
+
+
+
 ## Sei fronti Batteria / Condensatore confermati — 29/11/2026
 
 Dopo aver ricevuto il video della battaglia ufficiale e la proposta GitHub #3,

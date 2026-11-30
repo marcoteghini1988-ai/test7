@@ -1,5 +1,16 @@
 # PROCEDURA OBBLIGATORIA — "crea la carta" (22 novembre 2026)
 
+## Armi complete — correzione prioritaria del 30/11/2026
+
+L'autore richiede armi complete e immediatamente riconoscibili, con corpo,
+alimentazione e parte offensiva coerenti. Non ripetere una parete o un
+piedistallo per ogni famiglia. Non compensare la rimozione dei sostegni
+riducendo l'arma a un emettitore o a un pezzo di metallo isolato.
+Le prime prove Ventaglio/Frammenti in entrambe le interpretazioni sono
+respinte; rifare una prova dell'arma completa prima di ripetere tutte le
+rarità. Effetti e statistiche già confermati restano invariati.
+
+
 ## Lingua e localizzazione — regola permanente del 26/11/2026
 
 **Tutti i testi delle carte sono in inglese come lingua predefinita.**

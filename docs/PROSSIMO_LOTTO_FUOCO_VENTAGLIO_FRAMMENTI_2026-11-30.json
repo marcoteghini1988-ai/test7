@@ -1,9 +1,9 @@
 {
   "date": "2026-11-30",
   "sourceCommit": "0cf81e0b9bb02bf0ffe7949b8d14d3892e055d07",
-  "status": "awaiting-direction-review",
+  "status": "directions-approved-artwork-revision-required",
   "visualApprovalReceived": false,
-  "artworkGenerated": false,
+  "artworkGenerated": true,
   "liveEffectsImplemented": false,
   "integrated": false,
   "approvedFrontCountUnchanged": 70,
@@ -92,5 +92,11 @@
       "discardFireEnergyMultiplier": 2,
       "discardsConsumed": false
     }
-  ]
+  ],
+  "directionsApprovalReceived": true,
+  "directionsApprovalQuote": "procedi",
+  "artworkApproved": false,
+  "artworkGenerationBlocked": true,
+  "artworkRejectionReason": "Author rejected repeated walls/bases and then simplified isolated components; requires complete recognizable weapons.",
+  "revisionNotes": "Corrected complete-weapon illustration generation returned HTTP 400 moderation_blocked on two attempts; no successful corrected front."
 }
