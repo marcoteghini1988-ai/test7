@@ -7,8 +7,8 @@ export const isCoreTargetingKind=kind=>Object.values(CORE_TARGETING_KINDS).inclu
 export function coreTargetingEffectProfile(id,shot){
  const c=coreTargetingVariant(id);if(!c)return null;
  const core=c.kind==='core',boosted=!core&&shot?.characterBonusActive===true;
- return {...c,kind:CORE_TARGETING_KINDS[c.kind],approved:true,visualReviewPending:true,
-  effectRevision:2,authorEffectApproval:'awaiting-review',elementNature:'fire-combustion',
+ return {...c,kind:CORE_TARGETING_KINDS[c.kind],approved:true,visualReviewPending:false,
+  effectRevision:2,authorEffectApproval:'approved',elementNature:'fire-combustion',
   chargeMs:core?200+c.tier*30:130+c.tier*20,
   flightMs:core?1250+c.tier*35:1150+c.tier*45,
   impactMs:core?1000+c.tier*60:820+c.tier*45,scale:1,impactScale:1,

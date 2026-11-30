@@ -3,8 +3,8 @@
   "sourceCommit": "878e3142305c07c3c60c65c8ca98aef30eb216b2",
   "defaultLocale": "en",
   "frontsApproved": true,
-  "directionsApproved": false,
-  "status": "effect-revision-2-live-tested-awaiting-user-review",
+  "directionsApproved": true,
+  "status": "approved-integrated-live-verified",
   "cards": [
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -245,6 +245,7 @@
   "runtimeSourceCommit": "55cde2db1908dd4440beddf00f8b7858f665acfc",
   "verificationReport": "docs/collaudi/core-targeting-r2-2026-11-30/verifica.json",
   "effectRevision": 2,
-  "effectUserApproved": false,
-  "effectReworkAuthorized": true
+  "effectUserApproved": true,
+  "effectReworkAuthorized": true,
+  "effectApprovalQuote": "ok procediamo"
 }

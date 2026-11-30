@@ -8,7 +8,7 @@
   "variants": 6,
   "normalShotContacts": 12,
   "oldEffectsRejected": true,
-  "effectUserApproved": false,
+  "effectUserApproved": true,
   "characterPairingActivated": false,
   "mechanicsModified": false,
   "frontPixelsModified": false,
@@ -471,9 +471,9 @@
     }
   },
   "limits": [
-    "The author has not yet accepted revision 2's visual appearance.",
     "Physical vibration on the phone remains unverified.",
     "Artificer Character pairing remains proposed and unplayable.",
     "General preflight and historical Hangar mobile checks are outside this FX correction; do not claim all CI is green."
-  ]
+  ],
+  "approvalQuote": "ok procediamo"
 }

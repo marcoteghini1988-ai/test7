@@ -1,0 +1,13 @@
+SEI NUOVE CARTE - ANTEPRIMA NON ANCORA ATTIVA
+
+Fronti inglesi PNG HD 3072x4608: cards-en/
+Basi prive di scritte: bases/
+Testi separati traducibili: text/en/ e text/it/, texts.*.json
+Illustrazioni originali: art/
+Cornici, font e simboli originali verificati: reference/
+Ricomposizione: npm install, poi node compose.mjs
+Valori e ID: cards.json; verifiche e hash: verification.json
+
+Nessuna carta del nuovo lotto è già attivata dal solo salvataggio di questa anteprima.
+Gli effetti delle armi Acqua sono direzioni proposte, ancora da realizzare nella partita dopo approvazione.
+I sei effetti Nucleo/Torretta della revisione 2 precedente sono approvati con «ok procediamo».

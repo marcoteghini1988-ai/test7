@@ -1,0 +1,12 @@
+{
+  "name": "turret-abyss-twin-card-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node prepare.mjs",
+    "build": "node compose.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "canvas": [
+    3072,
+    4608
+  ],
+  "sourceCommit": "06924e26992dd1ef9f86b92a6dd241c0f42edb9e",
+  "defaultLocale": "en",
+  "directionsApproved": false,
+  "frontsApproved": false,
+  "assetHashesVerified": true,
+  "officialFont": true,
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
+      "key": "turret-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-plasma-torretta-piroclastica-rarity-l.png",
+        "sha256": "fe7d70eb31041966b35ee0e01e28dbd24e872f4c67879dee4a6ac4750ff96760",
+        "bytes": 13685151
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-plasma-torretta-piroclastica-rarity-l.png",
+          "sha256": "da711d5681fc92015f1356d4cb94009dcee185b0d941acbd9974c7be4e09e111",
+          "bytes": 13935911,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-plasma-torretta-piroclastica-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression",
+      "key": "abyss-common",
+      "rarity": "Comune",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-confirmed-refrigerant-compression.png",
+        "sha256": "0ec1ca45620302a18cedcdeb292d7254fd1338ff7892a3a191855fcac537c331",
+        "bytes": 11395629
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-confirmed-refrigerant-compression.png",
+          "sha256": "7bf76eef77f773d791ce934dded6395df9cc5f4b64b0ded3f9357e7e30866b3f",
+          "bytes": 11687139,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-confirmed-refrigerant-compression.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-r",
+      "key": "abyss-rare",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-confirmed-refrigerant-compression-rarity-r.png",
+        "sha256": "4e26216f328df0df0473f25ec4677bbbaae5e85fe971d2f8219c37cfb5905655",
+        "bytes": 11525914
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-confirmed-refrigerant-compression-rarity-r.png",
+          "sha256": "5e6491487701b412410a065ba57fc6bf8da48a8b9df9e3a0d6905d5e87af6524",
+          "bytes": 11823256,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-confirmed-refrigerant-compression-rarity-r.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-e",
+      "key": "abyss-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-confirmed-refrigerant-compression-rarity-e.png",
+        "sha256": "b87ea9b8a020d6c59683e7ebd0ce4a1992a1953cdbae6d24594a4c7949cdef9f",
+        "bytes": 12017542
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-confirmed-refrigerant-compression-rarity-e.png",
+          "sha256": "c22a64189e63212a88fb78d8402794fbd3a76024662592c248bd25250dbbaa50",
+          "bytes": 12325974,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-confirmed-refrigerant-compression-rarity-e.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-l",
+      "key": "abyss-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-confirmed-refrigerant-compression-rarity-l.png",
+        "sha256": "250e8bcce78775f965ed6db0d3e3ef7398c2c4b86a84d09c7291c40d1e00c88f",
+        "bytes": 13428996
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-confirmed-refrigerant-compression-rarity-l.png",
+          "sha256": "0611251409e76c28346fbc979e9eb75f48d1538f742157f50392791dae787393",
+          "bytes": 13689078,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-confirmed-refrigerant-compression-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata",
+      "key": "twin-rare",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-confirmed-refrigerant-gemellata.png",
+        "sha256": "31b9288bf24adc6080a4b9a725a259f1c1973152c32b8e9d029be6fbab016994",
+        "bytes": 12197212
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-confirmed-refrigerant-gemellata.png",
+          "sha256": "643db8b62aa8b085be0e59dc12dae27a373cb4e7b0ce1c63a1d97f74d642cb47",
+          "bytes": 12488522,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-confirmed-refrigerant-gemellata.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    }
+  ]
+}

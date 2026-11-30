@@ -161,8 +161,8 @@
   },
   "previousRuntimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
   "effectRevision": 2,
-  "effectUserApproved": false,
-  "effectReviewStatus": "revision-2-live-tested-awaiting-user-review",
+  "effectUserApproved": true,
+  "effectReviewStatus": "revision-2-approved",
   "identityCatalog": "docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json",
   "effectReworkAuthorized": true,
   "runtimeSourceCommit": "55cde2db1908dd4440beddf00f8b7858f665acfc",
@@ -174,5 +174,7 @@
     "videoUrl": "https://chatgpt.com/library?file_id=libfile_167ddf0421c4819183b6ee5f896b4569&account_id=personal",
     "report": "docs/collaudi/core-targeting-r2-2026-11-30/verifica.json",
     "physicalVibrationVerified": false
-  }
+  },
+  "effectApprovalQuote": "ok procediamo",
+  "effectApprovalDate": "2026-11-30"
 }

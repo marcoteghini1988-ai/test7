@@ -1,0 +1,81 @@
+{
+  "sourceCommit": "06924e26992dd1ef9f86b92a6dd241c0f42edb9e",
+  "frontsApproved": false,
+  "reviewOnly": true,
+  "activeFrontCountUnchanged": 82,
+  "referenceHashesVerified": 13,
+  "checkedOriginalFramePixels": 24874,
+  "allPrintedValuesFromLiveCatalog": true,
+  "locales": [
+    "en",
+    "it"
+  ],
+  "cards": [
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
+      "sha256": "da711d5681fc92015f1356d4cb94009dcee185b0d941acbd9974c7be4e09e111",
+      "bytes": 13935911,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 1597,
+      "minimumTextPx": 57
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression",
+      "sha256": "7bf76eef77f773d791ce934dded6395df9cc5f4b64b0ded3f9357e7e30866b3f",
+      "bytes": 11687139,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 7239,
+      "minimumTextPx": 57
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-r",
+      "sha256": "5e6491487701b412410a065ba57fc6bf8da48a8b9df9e3a0d6905d5e87af6524",
+      "bytes": 11823256,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 5304,
+      "minimumTextPx": 57
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-e",
+      "sha256": "c22a64189e63212a88fb78d8402794fbd3a76024662592c248bd25250dbbaa50",
+      "bytes": 12325974,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 3833,
+      "minimumTextPx": 57
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-l",
+      "sha256": "0611251409e76c28346fbc979e9eb75f48d1538f742157f50392791dae787393",
+      "bytes": 13689078,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 1597,
+      "minimumTextPx": 57
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata",
+      "sha256": "643db8b62aa8b085be0e59dc12dae27a373cb4e7b0ce1c63a1d97f74d642cb47",
+      "bytes": 12488522,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "unchangedFramePixels": 5304,
+      "minimumTextPx": 57
+    }
+  ]
+}

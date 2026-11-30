@@ -33,7 +33,7 @@ test('The identity catalog covers every created variant and separates the reject
  assert.deepEqual(new Set(ids),new Set(registry.cards.map(c=>c.id)));
  for(const f of identities.families){assert.ok(f.identity.motionAndShape&&f.identity.contact&&f.identity.material);}
  assert.equal(new Set(identities.families.map(f=>f.identity.motionAndShape)).size,identities.families.length);
- for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id);assert.equal(p.effectRevision,2);assert.equal(p.authorEffectApproval,'awaiting-review');assert.equal(p.elementNature,'fire-combustion');assert.ok(p.visualReviewPending);}
+ for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id);assert.equal(p.effectRevision,2);assert.equal(p.authorEffectApproval,'approved');assert.equal(p.elementNature,'fire-combustion');assert.equal(p.visualReviewPending,false);}
 });
 test('Pyroclastic steering is curved while the Core is direct, and both hit the exact engine target on A/B',()=>{
  for(const who of ['A','B'])for(const c of CORE_TARGETING_VARIANTS){

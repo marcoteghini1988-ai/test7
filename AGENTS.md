@@ -10,6 +10,29 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
+## Prossime sei carte — anteprime pronte, 30/11/2026
+
+«ok procediamo» approva i sei effetti Nucleo/Torretta revisione 2 mostrati
+nel video precedente e autorizza il passaggio al lotto successivo.
+Nuove anteprime: Pyroclastic Targeting Turret Legendary (102 HP, +35% con
+Artificiere realmente attivo); Abyssal Compression Cannon C/R/E/L
+(16/40/95/133 HP, un colpo); Twin Hydroballistic Battery Rare
+(due colpi indipendenti da 18 HP). Tutte durano un turno, senza costo Energia.
+Il Personaggio Artificiere resta proposto/non giocabile.
+
+I sei nuovi fronti non sono ancora approvati: il registro attivo resta a
+82. Non confondere il loro salvataggio con un inserimento nelle carte
+attive. Sono state mostrate le schede complete in cornici originali PNG
+3072×4608; testi EN/IT separati, componenti aggiuntivi nelle evoluzioni.
+Effetti Acqua proposti: cilindro di acqua compressa con cavitazione e
+spruzzo a corona; due creste liquide indipendenti per la Batteria.
+La Torretta L continua la cresta Fuoco della famiglia r2 approvata.
+Queste nuove animazioni non sono ancora implementate o collaudate.
+
+Sorgenti: asset-sources/card-reviews/turret-abyss-twin-20261130.
+Stato e immagini: docs/PROSSIMO_LOTTO_TORRETTA_ABISSALE_GEMELLATA_2026-11-30.json.
+Pacchetto HD: https://chatgpt.com/library?file_id=libfile_ab6eab5ca3888191b4d0b2c99d65615f&account_id=personal
+
 ## Effetti unici per ogni famiglia — correzione prioritaria 30/11/2026
 
 L'autore ha rifiutato gli effetti Nucleo/Torretta revisione 1 perché simili
@@ -34,8 +57,8 @@ Collaudo revisione 2 concluso sul sorgente 55cde2db1908dd4440beddf00f8b7858f665a
 882 sorgenti salvati/ricaricati: sei varianti, dodici colpi A/B, due slot,
 0/1/2 supporti, Difesa A/B e fuoco impedito. Video nuovo con audio, 1:04:
 https://chatgpt.com/library?file_id=libfile_167ddf0421c4819183b6ee5f896b4569&account_id=personal
-455 test mirati, TypeScript, build e struttura passati. La nuova resa
-attende la valutazione dell'autore; vibrazione fisica non verificata.
+455 test mirati, TypeScript, build e struttura passati. Revisione 2 approvata dall'autore con «ok procediamo».
+Vibrazione fisica non verificata.
 Rapporto: docs/collaudi/core-targeting-r2-2026-11-30/VERIFICA.md.
 
 ## Sei fronti Nucleo / Torretta approvati — 30/11/2026
