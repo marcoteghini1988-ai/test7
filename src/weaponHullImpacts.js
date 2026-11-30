@@ -11,8 +11,8 @@ import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
- 'incandescent-core-orb':{kind:'round-incandescent-hull-bloom',radius:1,sparks:14,smoke:false},
- 'pyroclastic-targeting-bolt':{kind:'focused-pyroclastic-hull-contact',radius:.7,sparks:10,smoke:false},
+ 'incandescent-core-orb':{kind:'rising-furnace-deflagration',radius:1,sparks:15,smoke:true},
+ 'pyroclastic-targeting-bolt':{kind:'tangential-pyroclastic-flame-crest',radius:.7,sparks:11,smoke:true},
  'continuous-fire-curtain':{kind:'continuous-flame-hull-wash',radius:.85,sparks:12,smoke:false},
  'hollow-fire-vortex':{kind:'hollow-vortex-contraction',radius:1,sparks:16,smoke:false},
  'thermal-triple-bolt':{kind:'directional-fire-fan',radius:.85,sparks:12,smoke:false},

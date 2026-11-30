@@ -2,8 +2,8 @@
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
- 'incandescent-core-orb':['graphite-incandescent-sphere','bronze-finned-fire-corona','silver-layered-furnace-orb','prismatic-refracted-furnace-orb'],
- 'pyroclastic-targeting-bolt':[null,'bronze-targeted-flame-dart','silver-stabilized-flame-dart',null],
+ 'incandescent-core-orb':['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'],
+ 'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest',null],
  'continuous-fire-curtain':['graphite-fire-curtain','bronze-stabilized-fire-curtain','silver-layered-fire-curtain','prismatic-braided-fire-curtain'],
  'hollow-fire-vortex':[null,null,'silver-hollow-fire-vortex','prismatic-braided-hollow-fire-vortex'],
  'thermal-triple-bolt':[null,'three-distinct-fire-lobes','three-corkscrew-flame-bolts','three-braided-prismatic-fire-bolts'],

@@ -1,5 +1,23 @@
 # Regole permanenti per gli effetti delle carte
 
+## Regola prioritaria — catalogo e identità uniche (30/11/2026)
+
+Prima di creare o rifare un effetto Arma aprire
+[Catalogo delle identità degli effetti](CATALOGO_IDENTITA_EFFETTI_ARMI.json),
+poi confrontare la proposta con le famiglie esistenti nel codice. Verificare
+sagoma, movimento, scia, impatto, ritmo e timbro: il nome diverso non basta.
+Ogni Arma deve avere una propria identità; le rarità della stessa Arma
+mantengono quella identità e la sviluppano. L'elemento si riconosce dal
+comportamento della materia: fiamme e combustione per Fuoco, fluido per
+Acqua, scariche per Fulmine, e così via. Una tinta differente sopra uno
+sparo generico non soddisfa la regola. Aggiornare il catalogo a ogni nuova
+famiglia o revisione. La valutazione richiede un video nella partita vera:
+test e descrizioni non sostituiscono la differenza visiva.
+
+Gli effetti Nucleo/Torretta revisione 1 sono respinti. Il rifacimento è
+autorizzato; la revisione 2 è una nuova resa da mostrare, senza attribuirle
+preventivamente approvazione. I fronti approvati e le meccaniche restano.
+
 ## Regola prioritaria — due fasi del turno: effetti immediati e combattimento sequenziale (27/11/2026)
 
 Decisione esplicita dell'utente. Vale per entrambi i lati e tutte le carte attuali e future; prevale sulle vecchie istruzioni incompatibili che rinviavano indiscriminatamente le carte a ESEGUI. Non modifica le meccaniche specifiche, i costi, il numero di giocate, i bersagli o le durate già approvati.

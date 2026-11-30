@@ -4,7 +4,7 @@
   "defaultLocale": "en",
   "frontsApproved": true,
   "directionsApproved": true,
-  "status": "approved-integrated-live-verified",
+  "status": "effect-revision-2-created-live-verification-pending",
   "cards": [
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -204,9 +204,9 @@
     }
   ],
   "effectDirections": {
-    "status": "accepted-implemented-live-verified",
-    "core": "One compact spherical incandescent fire projectile, short flame tail, one round heat burst on actual contact. Same one-hit mechanic at every rarity.",
-    "turret": "One pointed elongated fire bolt formed by two flame ribbons. One concentrated fire contact; show the Artificer card only if a compatible Character is actually active. Character pairing remains pending."
+    "status": "revision-1-rejected-revision-2-authorized",
+    "core": "A rolling irregular combustion front with turbulent tongues, embers, soot and one rising deflagration.",
+    "turret": "One asymmetric pyroclastic flame crest with ash wake, shallow S steering and one tangential flame splash."
   },
   "characterPairingPending": true,
   "artworkVisualProgression": {
@@ -238,8 +238,10 @@
   "mainIntegrationAuthorized": true,
   "liveEffectsImplemented": true,
   "activeFrontCount": 82,
-  "stackblitzVerified": true,
+  "stackblitzVerified": false,
   "previousActiveFrontCount": 76,
   "runtimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
-  "verificationReport": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json"
+  "verificationReport": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json",
+  "effectRevision": 2,
+  "effectUserApproved": false
 }

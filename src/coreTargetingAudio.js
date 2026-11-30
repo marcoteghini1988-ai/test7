@@ -2,11 +2,13 @@ import {synthesizeCoreAudio} from './coreThunderAudio.js';
 import {CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 export function coreTargetingCue(kind,phase,tier=0){
  const v=(wave,from,to,duration,gain,delay=0)=>({wave,from,to,duration,gain,delay});
- if(phase==='block')return {haptic:[6,18,4],voices:[v('noise',4500,1700,.12,.045),v('sine',1300,620,.16,.02)]};
- if(phase==='contact')return {haptic:[3],voices:[v('triangle',360,190,.07,.012)]};
- if(phase==='charge')return kind==='core'?{haptic:[4+tier,35,5+tier],voices:[v('sine',75,220+tier*50,.22+tier*.025,.024),v('noise',400,1600,.18,.012)]}:{haptic:[3,18,4],voices:[v('triangle',640,1700,.16,.014),v('noise',3200,5100,.08,.009,.07)]};
- if(kind==='core')return phase==='fire'?{haptic:[13+tier*3],voices:[v('sine',155,60,.19,.042),v('noise',800,2700,.24+tier*.025,.041),...(tier>1?[v('triangle',480,170,.15,.014,.035)]:[])]}:{haptic:[[20],[25,20,7],[31,20,10],[36,18,12,22,5]][tier],voices:[v('sine',105,27,.35+tier*.035,.065),v('noise',2900,280,.3+tier*.035,.075),...(tier>0?[v('triangle',620,120,.2,.017,.04)]:[]),...(tier===3?[v('noise',5600,900,.18,.018,.13)]:[])]};
- return phase==='fire'?{haptic:[6+tier*2],voices:[v('noise',1800,6800,.13+tier*.015,.035),v('triangle',1500,430,.12,.021),...(tier>=2?[v('sine',2100,900,.08,.009,.025)]:[])]}:{haptic:tier===1?[13,14,5]:[17,14,7],voices:[v('noise',5200,1500,.15+tier*.02,.058),v('sine',270,85,.13,.027),...(tier>=2?[v('triangle',1800,600,.13,.012,.035)]:[])]};
+ // Combustion and ash: broad turbulent noise, low pressure and tiny crackles.
+ // No ascending oscillator chirps that make a Fire shot sound electric.
+ if(phase==='block')return {haptic:[6,18,4],voices:[v('noise',4100,900,.2,.047),v('noise',1700,440,.14,.025,.035)]};
+ if(phase==='contact')return {haptic:[3],voices:[v('noise',2300,900,.055,.012)]};
+ if(phase==='charge')return kind==='core'?{haptic:[5+tier,24,4],voices:[v('noise',540,1200,.19+tier*.015,.035),v('sine',55,63,.18,.014)]}:{haptic:[3,17,3],voices:[v('noise',2600,4200,.14,.024)]};
+ if(kind==='core')return phase==='fire'?{haptic:[16+tier*3],voices:[v('noise',1700,410,.62+tier*.04,.095),v('sine',86,39,.31,.04),v('noise',3600,650,.22,.025,.15)]}:{haptic:[[29],[33,12,5],[37,12,7],[42,12,8,18,4]][tier],voices:[v('noise',1900,310,.6+tier*.055,.12),v('sine',78,26,.44+tier*.025,.065),v('noise',4800,1700,.1,.025,.09),v('noise',3800,950,.16,.022,.25),...(tier>=2?[v('noise',2900,630,.21,.025,.36)]:[])]};
+ return phase==='fire'?{haptic:[7+tier,14,3],voices:[v('noise',5900,1500,.48+tier*.035,.074),v('noise',3200,840,.29,.035,.075)]}:{haptic:tier===1?[15,12,4]:[19,12,5],voices:[v('noise',6500,1700,.22,.085),v('noise',2600,580,.27+tier*.02,.055),v('sine',150,63,.12,.018),v('noise',7400,2100,.055,.024,.17),...(tier>=2?[v('noise',4800,1500,.08,.023,.23)]:[])]};
 }
 export function coreTargetingSoundPlan(type){const m=/^core-targeting-(core|turret)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;const tier=Number(m[3]),cue=coreTargetingCue(m[1],m[2],tier);return {family:CORE_TARGETING_KINDS[m[1]],phase:m[2],tier,cue,layers:cue.voices};}
 const buffers=new WeakMap(),sources=new Set();

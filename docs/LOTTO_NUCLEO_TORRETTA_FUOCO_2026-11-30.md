@@ -1,5 +1,12 @@
 # Sei carte Fuoco Nucleo / Torretta — 30/11/2026
 
+> **Revisione effetti 1 respinta dall’autore il 30/11/2026.** Il video e
+> il collaudo qui sotto documentano quella versione, non l’approvazione degli
+> effetti. I fronti restano approvati. Rifacimento autorizzato: revisione 2
+> con massa di fiamme turbolente e cresta piroclastica; confronto delle 29
+> famiglie nel [catalogo](CATALOGO_IDENTITA_EFFETTI_ARMI.json). Il nuovo
+> collaudo e il nuovo video saranno registrati separatamente.
+
 Approvazione dell'autore dopo i sei fronti singoli: «ok, gli effetti?».
 Incandescent Core Cannon C/R/E/L e Pyroclastic Targeting Turret R/E
 sono inseriti nel registro: 82 fronti, conservando i 76 record precedenti.

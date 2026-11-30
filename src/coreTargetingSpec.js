@@ -7,11 +7,12 @@ export const isCoreTargetingKind=kind=>Object.values(CORE_TARGETING_KINDS).inclu
 export function coreTargetingEffectProfile(id,shot){
  const c=coreTargetingVariant(id);if(!c)return null;
  const core=c.kind==='core',boosted=!core&&shot?.characterBonusActive===true;
- return {...c,kind:CORE_TARGETING_KINDS[c.kind],approved:true,visualReviewPending:false,
-  chargeMs:core?260+c.tier*40:180+c.tier*30,
-  flightMs:core?1120+c.tier*50:880+c.tier*40,
-  impactMs:core?780+c.tier*80:650+c.tier*40,scale:1,impactScale:1,
-  sequence:core?['graphite-incandescent-sphere','bronze-finned-fire-corona','silver-layered-furnace-orb','prismatic-refracted-furnace-orb'][c.tier]:c.tier===1?'bronze-targeted-flame-dart':'silver-stabilized-flame-dart',
+ return {...c,kind:CORE_TARGETING_KINDS[c.kind],approved:true,visualReviewPending:true,
+  effectRevision:2,authorEffectApproval:'awaiting-review',elementNature:'fire-combustion',
+  chargeMs:core?200+c.tier*30:130+c.tier*20,
+  flightMs:core?1250+c.tier*35:1150+c.tier*45,
+  impactMs:core?1000+c.tier*60:820+c.tier*45,scale:1,impactScale:1,
+  sequence:core?['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'][c.tier]:c.tier===1?'steering-pyroclastic-flame-crest':'steering-pyroclastic-layered-crest',
   core:'#fff3bb',glow:'#ff7617',secondary:'#ffbc48',boosted,
   sound:Object.fromEntries(['charge','fire','impact','block','contact'].map(phase=>[phase,'core-targeting-'+c.kind+'_'+phase+'_'+c.tier]))};
 }

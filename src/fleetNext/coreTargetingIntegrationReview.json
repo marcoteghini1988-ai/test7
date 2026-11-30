@@ -146,15 +146,22 @@
       }
     }
   ],
-  "stackblitzVerified": true,
-  "runtimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
-  "finalVerification": {
-    "sourceFiles": 878,
-    "variants": 6,
-    "contacts": 12,
-    "focusedTestsPassed": 453,
-    "videoUrl": "https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal",
-    "report": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json",
-    "physicalVibrationVerified": false
-  }
+  "stackblitzVerified": false,
+  "previousVerification": {
+    "status": "revision-1-rejected-by-author",
+    "verification": {
+      "sourceFiles": 878,
+      "variants": 6,
+      "contacts": 12,
+      "focusedTestsPassed": 453,
+      "videoUrl": "https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal",
+      "report": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json",
+      "physicalVibrationVerified": false
+    }
+  },
+  "previousRuntimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
+  "effectRevision": 2,
+  "effectUserApproved": false,
+  "effectReviewStatus": "revision-2-awaiting-live-test-and-author-review",
+  "identityCatalog": "docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json"
 }

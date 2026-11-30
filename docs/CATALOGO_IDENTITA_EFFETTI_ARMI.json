@@ -1,0 +1,761 @@
+{
+  "date": "2026-11-30",
+  "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
+  "activeVariants": 82,
+  "families": [
+    {
+      "familyId": "weapon-confirmed-metallic-maglio",
+      "kind": "gravity-maul",
+      "label": "Martelli gravitazionali meccanici",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-confirmed-metallic-maglio",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-confirmed-metallic-maglio-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-confirmed-metallic-maglio-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-confirmed-metallic-maglio-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "martelli rotanti in serie",
+        "contact": "impatti di compressione",
+        "material": "metallo e massa"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-confirmed-metallic-slitta",
+      "kind": "steel-rail",
+      "label": "Palla metallica su slitta",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-confirmed-metallic-slitta",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-confirmed-metallic-slitta-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-confirmed-metallic-slitta-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-confirmed-metallic-slitta-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "colpo assiale",
+        "contact": "punzonatura corazza",
+        "material": "acciaio"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-recuperatore-termobalistico",
+      "kind": "thermal-reclaimer",
+      "label": "Granate termobalistiche di recupero",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-recuperatore-termobalistico",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-recuperatore-termobalistico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "parabole di tre o sei granate",
+        "contact": "detonazioni con schegge solide",
+        "material": "metallo caldo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-frantumatore-induzione",
+      "kind": "induction",
+      "label": "Lame del Frantumatore",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-frantumatore-induzione",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-frantumatore-induzione-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "taglio su più piani",
+        "contact": "frattura da induzione",
+        "material": "lame metalliche"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-perforatore-cascata",
+      "kind": "cascade-piercer",
+      "label": "Perforatore a cascata",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-perforatore-cascata",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-perforatore-cascata-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "trapano assiale e trasferimento residuo reale",
+        "contact": "apertura della corazza",
+        "material": "metallo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-artiglieria-schegge",
+      "kind": "wandering-shrapnel",
+      "label": "Artiglieria delle schegge",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-artiglieria-schegge",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-metallic-artiglieria-schegge-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-artiglieria-schegge-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "raffica di frammenti orientati",
+        "contact": "frammentazione locale",
+        "material": "metallo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-base-ionic-01",
+      "kind": "ionic-comb",
+      "label": "Pettine ionico",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-base-ionic-01",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-ionic-01-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-ionic-01-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-ionic-01-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "cinque archi di una scarica",
+        "contact": "griglia elettrica",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-base-ionic-02",
+      "kind": "ionic-dart",
+      "label": "Dardi ionici a spirale",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-base-ionic-02",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-ionic-02-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-ionic-02-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-ionic-02-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "doppia elica elettrica",
+        "contact": "scarica elicoidale",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-base-ionic-03",
+      "kind": "ionic-whip",
+      "label": "Frusta ionica",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-base-ionic-03",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-ionic-03-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-ionic-03-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-ionic-03-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "frusta a zigzag",
+        "contact": "schiocco elettrico",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-base-ionic-04",
+      "kind": "ionic-flash",
+      "label": "Lampo bianco",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-base-ionic-04",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-ionic-04-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-ionic-04-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "lampo diritto",
+        "contact": "scarica bianca",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-ganasce-magnetiche",
+      "kind": "magnetic-grapple",
+      "label": "Ganasce magnetiche",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-ganasce-magnetiche",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-metallic-ganasce-magnetiche-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-ganasce-magnetiche-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "aggancio e catene persistenti",
+        "contact": "morso, strappo o collisione reale",
+        "material": "metallo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-metallic-collassatore-lega",
+      "kind": "alloy-collision",
+      "label": "Collassatore di lega",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-collassatore-lega",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-collassatore-lega-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "trazione e accelerazione dei veri scafi",
+        "contact": "un solo schianto della coppia",
+        "material": "metallo e massa"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-nucleo-folgore",
+      "kind": "growing-thunder-core",
+      "label": "Nucleo folgore crescente",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-nucleo-folgore",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-ionic-nucleo-folgore-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-ionic-nucleo-folgore-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "nucleo elettrico in precessione",
+        "contact": "fioritura di scariche",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-sonda-ionica",
+      "kind": "ionic-probe",
+      "label": "Sonda ionica",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-sonda-ionica",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-designed-ionic-sonda-ionica-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-ionic-sonda-ionica-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-ionic-sonda-ionica-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "impulso di precisione con reticolo",
+        "contact": "contatto elettrico marcato",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-martello-tuono",
+      "kind": "thunder-hammer",
+      "label": "Martello del tuono",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-martello-tuono",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-ionic-martello-tuono-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-ionic-martello-tuono-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "fendente elettrico a mezzaluna",
+        "contact": "taglio e detonazione elettrica",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-lancia-comando-ionico",
+      "kind": "ionic-command-lance",
+      "label": "Lancia del comando ionico",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-lancia-comando-ionico",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-ionic-lancia-comando-ionico-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-ionic-lancia-comando-ionico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "lancia e ramificazioni",
+        "contact": "conduzione elettrica",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-condensatore-tempesta",
+      "kind": "storm-capacitor-cloud",
+      "label": "Condensatore della tempesta",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-condensatore-tempesta",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-ionic-condensatore-tempesta-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "nube volumetrica con correnti",
+        "contact": "compressione di nube e fulmini",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-ionic-giudizio-temporale",
+      "kind": "temporal-judgment",
+      "label": "Giudizio temporale",
+      "elementId": "ionic",
+      "cards": [
+        {
+          "id": "weapon-designed-ionic-giudizio-temporale",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "tre anelli allineati, una scarica",
+        "contact": "scarica concentrata",
+        "material": "elettricità"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-mortaio-magmatico",
+      "kind": "magmatic-mortar",
+      "label": "Mortaio magmatico",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-mortaio-magmatico",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-mortaio-magmatico-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-mortaio-magmatico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "sfere di magma in parabola",
+        "contact": "spruzzi di magma e crosta basaltica",
+        "material": "magma incandescente"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-inceneritore-rotante",
+      "kind": "rotating-incinerator",
+      "label": "Inceneritore rotante",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-inceneritore-rotante",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-inceneritore-rotante-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "getto elicoidale continuo",
+        "contact": "contatto elicoidale, Bruciatura solo da evento reale",
+        "material": "plasma caldo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-sistema-binario",
+      "kind": "binary-overload-plasma",
+      "label": "Sistema binario",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-sistema-binario",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "due lobi di plasma controrotanti",
+        "contact": "getto di pressione bilaterale",
+        "material": "plasma caldo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-accoppiatore-termofagico",
+      "kind": "thermophagic-needle",
+      "label": "Accoppiatore termofagico",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-accoppiatore-termofagico",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "ago lungo e veloce, ritorni da eventi reali",
+        "contact": "punto termico concentrato",
+        "material": "plasma caldo"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-obice-crogiolo",
+      "kind": "crucible-shell",
+      "label": "Obice a crogiolo",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-obice-crogiolo",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "capsula solida in arco balistico",
+        "contact": "esplosione della capsula e detriti",
+        "material": "involucro solido e fuoco"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-batteria-tre-ugelli",
+      "kind": "thermal-triple-bolt",
+      "label": "Batteria a tre ugelli",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-batteria-tre-ugelli",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "tre lobi o dardi indipendenti",
+        "contact": "tre ventagli direzionali",
+        "material": "fuoco"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-condensatore-pirobalistico",
+      "kind": "pyroballistic-spindle",
+      "label": "Condensatore pirobalistico",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-condensatore-pirobalistico",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "fuso compresso e contorni di pressione",
+        "contact": "collasso assiale della pressione",
+        "material": "fuoco compresso"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "kind": "continuous-fire-curtain",
+      "label": "Lanciafiamme a ventaglio",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "cortina larga continua",
+        "contact": "lavaggio di fuoco sui bersagli reali",
+        "material": "fuoco"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-memory-plasma",
+      "kind": "hollow-fire-vortex",
+      "label": "Cannone alimentato dai frammenti",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-memory-plasma",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-memory-plasma-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "vortice di fuoco cavo alimentato dagli scarti",
+        "contact": "contrazione del vortice",
+        "material": "fuoco"
+      },
+      "status": "existing-reference"
+    },
+    {
+      "familyId": "weapon-confirmed-plasma-nucleo",
+      "kind": "incandescent-core-orb",
+      "label": "Incandescent Core Cannon",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-confirmed-plasma-nucleo",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-confirmed-plasma-nucleo-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-confirmed-plasma-nucleo-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-confirmed-plasma-nucleo-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "massa irregolare di fiamme a convezione, scia di brace corta",
+        "contact": "una deflagrazione a lobi che sale dal contatto",
+        "material": "combustione giallo-arancio, gas caldi e fuliggine"
+      },
+      "status": "revision-2-awaiting-user-review"
+    },
+    {
+      "familyId": "weapon-designed-plasma-torretta-piroclastica",
+      "kind": "pyroclastic-targeting-bolt",
+      "label": "Pyroclastic Targeting Turret",
+      "elementId": "plasma",
+      "cards": [
+        {
+          "id": "weapon-designed-plasma-torretta-piroclastica",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
+          "rarity": "Epica"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "cresta asimmetrica di fiamma e cenere, traiettoria a S poco profonda",
+        "contact": "una cresta tangenziale che si disperde in cenere",
+        "material": "gas piroclastici, fiamme e brace"
+      },
+      "status": "revision-2-awaiting-user-review"
+    }
+  ],
+  "workflow": [
+    "Open this catalog and the live card and event definitions before each new weapon effect.",
+    "Compare shape, motion, trail, impact and sound against all existing families, especially the same element.",
+    "Design one recognisable identity for each weapon family; its rarities evolve that identity.",
+    "Use the physical behaviour of the actual element, not an energy shot recoloured to match it.",
+    "Judge the difference in an actual battle video; distinct labels, IDs or passing tests do not prove visual uniqueness.",
+    "Update this catalog whenever a family is created, revised or rejected."
+  ],
+  "rejected": {
+    "coreTargetingRevision1": "Smooth glowing sphere and two-ribbon pointed dart were rejected as too similar to existing families. Do not restore them."
+  },
+  "reviewedSources": [
+    "src/weaponCinematicStyle.js",
+    "src/weaponHullImpacts.js",
+    "src/fireWeaponRenderer.js",
+    "src/fireOverloadRenderer.js",
+    "src/thermalFireRenderer.js",
+    "src/fanFragmentRenderer.js",
+    "src/coreTargetingRenderer.js"
+  ]
+}

@@ -1,5 +1,28 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Effetti unici per ogni famiglia — correzione prioritaria 30/11/2026
+
+L'autore ha rifiutato gli effetti Nucleo/Torretta revisione 1 perché simili
+ad altre carte. I fronti restano approvati; la precedente accettazione
+delle forme non certifica più i due effetti rifiutati.
+Prima di ogni nuovo effetto aprire `docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json`,
+il catalogo giocabile e i renderer delle famiglie già create. Confrontare
+sagoma, movimento, scia, contatto e suono prima di scegliere la nuova identità.
+Una diversa etichetta, colore, grandezza o test superato non dimostra unicità.
+Ogni famiglia deve distinguersi dalle altre; le sue evoluzioni devono invece
+restare riconoscibili come evoluzioni dello stesso effetto.
+La natura fisica dell'elemento deve essere evidente: per il Fuoco vere fiamme
+mobili, combustione, gas caldi, brace e fumo quando pertinenti, senza ridurlo
+ad aghi laser, poligoni luminosi o sfere energetiche ricolorate.
+Aggiornare il catalogo anche quando una versione viene respinta.
+
+Rifacimento autorizzato con «queste rifalle». Revisione 2 Nucleo: fiamma a
+convezione e deflagrazione ascendente; Torretta: cresta piroclastica curva e
+contatto tangenziale. Suoni di combustione e aptica sincronizzati.
+Un solo colpo reale per carta; danni, costi e condizioni invariati.
+Mostrare un nuovo video della partita ufficiale, senza riutilizzare quello
+della revisione respinta. La nuova resa attende la valutazione dell'autore.
+
 ## Sei carte Nucleo / Torretta integrate — collaudo concluso, 30/11/2026
 
 Dopo aver visto i sei fronti singolarmente l'autore ha risposto

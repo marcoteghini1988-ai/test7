@@ -2,7 +2,7 @@
 import {writeFileSync} from 'node:fs';
 writeFileSync('.maglio-review.html',`<!doctype html><html lang="it"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Armi Metallo — plancia ufficiale</title><style>
+<title>Armi — battaglia ufficiale</title><style>
 .maglio-review-host .es-math-scope.live-viewport{position:absolute;width:100%;height:100%}
 .maglio-review-controls{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px;flex-wrap:wrap;color:#dce7ec;font:12px system-ui}
 </style></head><body style="margin:0"><div id="root"></div><script type="module" src="/.maglio-review.jsx"></script></body></html>`);
@@ -103,7 +103,7 @@ function Review(){
     {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
    {coreTargetingVariant(setup.cardId)&&<>
-    <span>Core sphere / Targeted fire dart — official battle</span>
+    <span>Furnace flame / Pyroclastic crest — Fire FX revision 2</span>
     <label>Enemy support count <select aria-label="Core Targeting support count" value={setup.supports?(setup.supportCount??2):0} onChange={e=>reset({supports:Number(e.target.value)>0,supportCount:Number(e.target.value)})}>{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
     <label><input type="checkbox" aria-label="Core Targeting Defense" checked={setup.withDefense||false} onChange={e=>reset({withDefense:e.target.checked})}/>Defense</label>
    </>}

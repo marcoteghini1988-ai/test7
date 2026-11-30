@@ -18,6 +18,7 @@ import {coreTargetingFlightPoint} from './coreTargetingRenderer.js';
 import {coreTargetingSoundPlan} from './coreTargetingAudio.js';
 import {synthesizeCoreAudio} from './coreThunderAudio.js';
 import {weaponHapticPattern} from './weaponHaptics.js';
+import identities from '../docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json' with {type:'json'};
 import {cardTextBasePath,cardTextFields,localizedCardText,cardTextSvgContents} from './cardTextPresentation.js';
 function run(c,options={},who='A'){
  let b=createMaglioReviewBattle({cardId:c.id,...options});
@@ -27,6 +28,22 @@ function run(c,options={},who='A'){
  assert.ok(r.ok,r.reason);assert.equal(r.invalidPrepared,undefined);
  return {...r,before,shots:fleetWeaponProjectiles(r.events).filter(s=>s.cardId===c.id&&s.who===who)};
 }
+test('The identity catalog covers every created variant and separates the rejected effects from the new review',()=>{
+ const ids=identities.families.flatMap(f=>f.cards.map(c=>c.id));assert.equal(ids.length,82);assert.equal(new Set(ids).size,82);
+ assert.deepEqual(new Set(ids),new Set(registry.cards.map(c=>c.id)));
+ for(const f of identities.families){assert.ok(f.identity.motionAndShape&&f.identity.contact&&f.identity.material);}
+ assert.equal(new Set(identities.families.map(f=>f.identity.motionAndShape)).size,identities.families.length);
+ for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id);assert.equal(p.effectRevision,2);assert.equal(p.authorEffectApproval,'awaiting-review');assert.equal(p.elementNature,'fire-combustion');assert.ok(p.visualReviewPending);}
+});
+test('Pyroclastic steering is curved while the Core is direct, and both hit the exact engine target on A/B',()=>{
+ for(const who of ['A','B'])for(const c of CORE_TARGETING_VARIANTS){
+  const p=weaponEffectProfile(c.id),from={x:100,y:who==='A'?840:-40},to={x:215,y:who==='A'?210:590},h=coreTargetingVisualHit(p,{cardId:c.id,who},from);
+  const a=coreTargetingFlightPoint(h,p.flightMs*.25,to),dx=to.x-from.x,dy=to.y-from.y,distance=Math.abs(dx*(a.y-from.y)-dy*(a.x-from.x))/Math.hypot(dx,dy);
+  assert.ok(c.kind==='core'?distance<1e-8:distance>10);
+  assert.deepEqual(coreTargetingFlightPoint(h,0,to),from);assert.deepEqual(coreTargetingFlightPoint(h,p.flightMs,to),to);
+  assert.deepEqual(coreTargetingFlightPoint(h,p.flightMs*.25,to),a);
+ }
+});
 for(const c of CORE_TARGETING_VARIANTS)for(const who of ['A','B'])for(const slot of [0,1])for(const supportCount of [0,1,2])test(c.key+' '+who+' slot '+slot+' / '+supportCount+' supports: one real projectile and dedicated effect',()=>{
  const r=run(c,{slot,supports:supportCount>0,supportCount},who);assert.equal(r.shots.length,1);const s=r.shots[0],p=weaponEffectProfile(c.id,s),from=weaponLaunchOrigin(s),to={x:210,y:who==='A'?230:570};
  assert.ok(s.fires&&s.projectileEmitted&&s.actualDamage>0);assert.equal(s.machineSlot,slot);assert.equal(s.targetKind,supportCount?'escort':'part');
@@ -50,7 +67,7 @@ test('Core and turret actions finish charge, flight and contact before the next 
  const r=resolvePreparedFleetTurn(b,'A',{cards:[0,1],pass:false,targetKind:'escort',targetId:b.sides.B.escorts[0].id},b.turnStartedAtMs+1000);assert.ok(r.ok);const shots=fleetWeaponProjectiles(r.events).filter(s=>s.fires);assert.equal(shots.length,2);assert.deepEqual(new Set(shots.map(s=>s.cardId)),new Set([core.id,turret.id]));const engineOrder=r.events.filter(e=>[core.id,turret.id].includes(e.cardId)&&['weapon-designed-shot','weapon-base-shot'].includes(e.kind)).map(e=>e.cardId);assert.deepEqual(shots.map(s=>s.cardId),engineOrder);
  const p=weaponEffectProfile(shots[0].cardId,shots[0]),q=weaponEffectProfile(shots[1].cardId,shots[1]);assert.ok(shots[1].delayMs-q.chargeMs>=shots[0].delayMs+p.flightMs+p.impactMs);
 });
-test('Two Core cards remain two independent spheres, never an invented salvo or combined vortex',()=>{
+test('Two Core cards remain two independent combustion fronts, never an invented salvo or combined vortex',()=>{
  const c=CORE_TARGETING_VARIANTS[0],b=createMaglioReviewBattle({cardId:c.id,supports:true});b.sides.A.hand=[c.id,c.id];const r=resolvePreparedFleetTurn(b,'A',{cards:[0,1],pass:false,targetKind:'escort',targetId:b.sides.B.escorts[0].id},b.turnStartedAtMs+1000);assert.ok(r.ok);const shots=fleetWeaponProjectiles(r.events).filter(s=>s.cardId===c.id);assert.equal(shots.length,2);assert.ok(shots.every(s=>!s.projectileHits&&!s.salvoCount));
 });
 test('Real zero-HP rounds keep an armor contact; prevented fire remains suppressed',()=>{
