@@ -41,19 +41,50 @@ slot e contatto bloccato del Cannone. Se una Difesa impedisce il danno,
 il renderer mostra lo scudo e non una ferita. Danni, condizioni, copertura,
 scarti, costi, durata e regole dell'attacco non sono stati cambiati.
 
-## Verifica e stato del collaudo
+## Verifica e collaudo conclusi
 
-330 test mirati passati: 92 del nuovo lotto e 238 di regressione su copertura,
-colpi, salve, traiettorie e registrazione dei renderer. TypeScript, build Vite
-e controllo della struttura passati.
+**332 test mirati passati**: 94 del nuovo lotto e 238 di regressione su
+copertura, colpi, salve, traiettorie e registrazione dei renderer. TypeScript,
+build Vite e controllo della struttura passati. Compresi il primo bersaglio
+con danno zero e la coda mista cortina/attacco combinato precedente.
 
-La verifica visiva dal vivo e il video della battaglia ufficiale sono ancora
-in esecuzione. `scripts/capture-fan-fragment.mjs` guida l'interfaccia reale,
-registra la pagina e cattura l'audio effettivo del browser; non simula danni.
-Il rapporto e le acquisizioni, quando prodotti, saranno in
-`docs/collaudi/fan-fragment-2026-11-30`.
+La copia StackBlitz esistente `github-edu2s6xy` è stata sincronizzata al
+sorgente `5203f4e3d8a80c467afbb2e53586a1bea8819753`: 862 sorgenti verificati,
+avvio salvato e controllato dopo il reload. Il video è registrato direttamente
+dalla sua scheda di anteprima, usando `OfficialFleetBattle3D` e il motore reale.
 
-StackBlitz resta il monitor della copia esistente Test7, da sincronizzare
-con il commit verificato. Non presentare una registrazione locale/CI come
-registrazione effettuata su StackBlitz. La vibrazione fisica sul telefono
-non è provata dalle richieste aptiche del browser.
+- [Video della battaglia con audio, 1:02](https://chatgpt.com/library?file_id=libfile_df379de5d35881919612d7e495c9b05c&account_id=personal), H.264/AAC, 900×1600, 6,9 MB.
+- [Registrazione originale WebM](https://chatgpt.com/library?file_id=libfile_d353e7c94bc88191a499e25fb57ebccd&account_id=personal), VP9/Opus, 900×1600, 40,1 MB.
+- [Rapporto verificabile](collaudi/fan-fragment-2026-11-30/verifica-stackblitz.json).
+- [Contatti e danni letti dalla partita](collaudi/fan-fragment-2026-11-30/registrazione-stackblitz.json).
+
+Il video breve rimuove soltanto i primi 23 secondi di preparazione. Conserva
+velocità e audio della scheda; non aggiunge suoni o danni al montaggio.
+Tutte le sei varianti compaiono da entrambi i lati: 28 contatti reali
+(24 del Lanciafiamme e 4 del Cannone). Slot 1 e 2 alternati; Cannone Epic
+con due Strategie ed Energia Fuoco Comune negli scarti, Legendary con otto
+Strategie ed Energia Fuoco Legendary. Controllati inoltre due contatti
+bloccati dalla Difesa a danno zero e arma disattivata con zero proiettili.
+Anteprima nativa 3072×4608 e cambio EN→IT→EN verificati.
+
+| Variante | Inizio indicativo nel video |
+| --- | --- |
+| Lanciafiamme Common | 0:00 |
+| Lanciafiamme Rare | 0:09 |
+| Lanciafiamme Epic | 0:18 |
+| Lanciafiamme Legendary | 0:33 |
+| Cannone Epic | 0:42 |
+| Cannone Legendary | 0:52 |
+
+Il preflight generale resta fermo agli stessi due controlli testuali già
+falliti sul commit di partenza `4e06810c02f83777e8017d5ce32d5dd726991909`:
+Bazar/Hangar ed esecuzione delle regole esplicite. Confrontati i run
+46391276622 e 46399726632; le build di produzione passano. Non è quindi
+certificata l'intera suite generale. Il recorder CI temporaneo, che scadeva
+nell'osservazione della breve fase animata, è stato rimosso dopo il collaudo
+reale su StackBlitz; nessun suo video è presentato come prova StackBlitz.
+
+La fluidità della registrazione varia con il browser remoto. Le richieste
+aptiche e la loro cancellazione sono collaudate nel codice; la vibrazione
+fisica su un telefono resta da verificare. StackBlitz resta il monitor;
+sorgenti e asset ufficiali sono su `test7/main`.

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
-  "sourceCommit": "0cf81e0b9bb02bf0ffe7949b8d14d3892e055d07",
-  "status": "integrated-awaiting-live-review",
+  "sourceCommit": "5203f4e3d8a80c467afbb2e53586a1bea8819753",
+  "status": "integrated-and-live-verified",
   "visualApprovalReceived": true,
   "artworkGenerated": true,
   "liveEffectsImplemented": true,
@@ -144,6 +144,11 @@
   "approvalQuote": "ok",
   "approvedFrontCountPrevious": 70,
   "approvedFrontCount": 76,
-  "stackblitzVerified": false,
-  "integrationReport": "docs/LOTTO_VENTAGLIO_FRAMMENTI_FUOCO_2026-11-30.md"
+  "stackblitzVerified": true,
+  "integrationReport": "docs/LOTTO_VENTAGLIO_FRAMMENTI_FUOCO_2026-11-30.md",
+  "designSourceCommit": "0cf81e0b9bb02bf0ffe7949b8d14d3892e055d07",
+  "liveReviewCompleted": true,
+  "recordedVariantCount": 6,
+  "videoUrl": "https://chatgpt.com/library?file_id=libfile_df379de5d35881919612d7e495c9b05c&account_id=personal",
+  "verificationReport": "docs/collaudi/fan-fragment-2026-11-30/verifica-stackblitz.json"
 }

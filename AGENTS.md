@@ -10,6 +10,9 @@ Il registro passa da 70 a 76 fronti. Quattro Lanciafiamme r3 invariati;
 due Cannoni r4 senza impugnatura. Effetti: una cortina continua e un vortice
 singolo alimentato dai veri scarti. Conservare valori, costi e meccaniche.
 Stato, verifica e collaudo: docs/LOTTO_VENTAGLIO_FRAMMENTI_FUOCO_2026-11-30.md.
+Collaudo reale StackBlitz concluso sul sorgente 5203f4e: sei varianti,
+entrambi i lati, 28 contatti e video con audio. 332 test mirati passati;
+i due errori del preflight generale sono precedenti al lotto e documentati.
 
 
 ## Cannone dei Frammenti: sagoma da cannone — correzione 30/11/2026

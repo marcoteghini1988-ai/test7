@@ -150,5 +150,15 @@
   "locales": [
     "en",
     "it"
-  ]
+  ],
+  "verification": {
+    "status": "completed",
+    "runtimeSourceCommit": "5203f4e3d8a80c467afbb2e53586a1bea8819753",
+    "stackblitzVerified": true,
+    "recordedVariantCount": 6,
+    "recordedNormalContacts": 28,
+    "focusedTestsPassed": 332,
+    "report": "docs/collaudi/fan-fragment-2026-11-30/verifica-stackblitz.json",
+    "videoUrl": "https://chatgpt.com/library?file_id=libfile_df379de5d35881919612d7e495c9b05c&account_id=personal"
+  }
 }

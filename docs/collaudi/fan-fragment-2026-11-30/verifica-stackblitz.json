@@ -1,32 +1,285 @@
 {
   "date": "2026-11-30",
   "repository": "marcoteghini1988-ai/test7",
-  "sourceCommit": "914a511652da8d089871ebac29c2d0eeeb71391f",
+  "sourceCommit": "5203f4e3d8a80c467afbb2e53586a1bea8819753",
   "stackblitzProject": "https://stackblitz.com/edit/github-edu2s6xy?file=package.json",
   "savedBootstrapVerifiedAfterReload": true,
-  "verifiedSourceFiles": 861,
+  "verifiedSourceFiles": 862,
   "officialComponent": "OfficialFleetBattle3D",
   "selectorIncludesAllSixNewVariants": true,
-  "manualCases": [
-    {"cardId":"weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e","side":"A","contacts":3,"actualDamage":[30,41,39],"sharedImpactAtMs":2860,"origin":"player-launch-band","kind":"continuous-fire-curtain"},
-    {"cardId":"weapon-memory-plasma","side":"A","machineSlot":1,"ownDiscardCount":3,"strategyCount":2,"fireEnergyCounted":true,"contacts":1,"actualDamage":125,"energySpent":0,"kind":"hollow-fire-vortex"},
-    {"cardId":"weapon-memory-plasma","side":"A","defenseBlocked":true,"actualDamage":0,"origin":"player-launch-band"},
-    {"cardId":"weapon-memory-plasma","side":"B","defenseBlocked":true,"actualDamage":0,"origin":"opponent-launch-band"},
-    {"cardId":"weapon-memory-plasma","firingDisabled":true,"emittedProjectiles":0}
-  ],
-  "nativePreview": {"cardId":"weapon-memory-plasma","complete":true,"width":3072,"height":4608,"artwork":"heavy-cannon-r4","languageSwitchObserved":["en","it","en"],"sameImageForBothLocales":true},
-  "automatedFocusedTests": {"passed":330,"failed":0},
-  "typecheckPassed":true,
-  "productionBuildPassed":true,
-  "structureCheckPassed":true,
-  "physicalPhoneVibrationVerified":false,
-  "generalPreflight": {
-    "status":"pre-existing-failure",
-    "baselineCommit":"4e06810c02f83777e8017d5ce32d5dd726991909",
-    "baselineRun":46391276622,
-    "integrationRun":46397389738,
-    "sameFailures":["Bazar e Hangar mantengono esclusive e Personaggi, ora con il nuovo mazzo da 40 nel motore HP","Il motore attivo deve eseguire le regole esplicite, con bersaglio proprio e testi del grado corretto"],
-    "productionBuildPassedInBothRuns":true
+  "nativePreview": {
+    "cardId": "weapon-memory-plasma",
+    "complete": true,
+    "width": 3072,
+    "height": 4608,
+    "artwork": "heavy-cannon-r4",
+    "languageSwitchObserved": [
+      "en",
+      "it",
+      "en"
+    ],
+    "sameImageForBothLocales": true
   },
-  "video": {"captureSurface":"official component in CI browser","stackblitzRecording":false,"status":"retrying-capture-observation-after-still-frame-delay"}
+  "automatedFocusedTests": {
+    "passed": 332,
+    "failed": 0,
+    "newLotPassed": 94,
+    "regressionPassed": 238
+  },
+  "typecheckPassed": true,
+  "productionBuildPassed": true,
+  "structureCheckPassed": true,
+  "physicalPhoneVibrationVerified": false,
+  "generalPreflight": {
+    "status": "pre-existing-failure",
+    "baselineCommit": "4e06810c02f83777e8017d5ce32d5dd726991909",
+    "baselineRun": 46391276622,
+    "integrationRun": 46399726632,
+    "sameFailures": [
+      "Bazar e Hangar mantengono esclusive e Personaggi, ora con il nuovo mazzo da 40 nel motore HP",
+      "Il motore attivo deve eseguire le regole esplicite, con bersaglio proprio e testi del grado corretto"
+    ],
+    "productionBuildPassedInBothRuns": true
+  },
+  "video": {
+    "status": "completed",
+    "captureSurface": "actual StackBlitz preview tab, current-tab capture with tab audio",
+    "stackblitzRecording": true,
+    "sourceCommit": "5203f4e3d8a80c467afbb2e53586a1bea8819753",
+    "playbackSpeed": 1,
+    "trimmedLeadingSeconds": 23,
+    "addedAudio": false,
+    "width": 900,
+    "height": 1600,
+    "audioSampleRate": 48000,
+    "durationSeconds": 62.49,
+    "audioMeanVolumeDb": -26.5,
+    "audioMaxVolumeDb": -0.1,
+    "mp4": {
+      "libraryFileId": "libfile_df379de5d35881919612d7e495c9b05c",
+      "url": "https://chatgpt.com/library?file_id=libfile_df379de5d35881919612d7e495c9b05c&account_id=personal",
+      "bytes": 6877699,
+      "sha256": "bbf07cbd6855144cf33a04a7a541087d21024ab5e68e44ed9fb854740f4142f3",
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "original": {
+      "libraryFileId": "libfile_d353e7c94bc88191a499e25fb57ebccd",
+      "url": "https://chatgpt.com/library?file_id=libfile_d353e7c94bc88191a499e25fb57ebccd&account_id=personal",
+      "bytes": 40055629,
+      "sha256": "ca46f715fdcda710150fab25f82f87337b6dfb612c92cc27fe4f91cfdde31154",
+      "videoCodec": "vp9",
+      "audioCodec": "opus"
+    }
+  },
+  "previousManualChecks": [
+    {
+      "cardId": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+      "side": "A",
+      "contacts": 3,
+      "actualDamage": [
+        30,
+        41,
+        39
+      ],
+      "sharedImpactAtMs": 2860,
+      "origin": "player-launch-band",
+      "kind": "continuous-fire-curtain"
+    },
+    {
+      "cardId": "weapon-memory-plasma",
+      "side": "A",
+      "machineSlot": 1,
+      "ownDiscardCount": 3,
+      "strategyCount": 2,
+      "fireEnergyCounted": true,
+      "contacts": 1,
+      "actualDamage": 125,
+      "energySpent": 0,
+      "kind": "hollow-fire-vortex"
+    },
+    {
+      "cardId": "weapon-memory-plasma",
+      "side": "A",
+      "defenseBlocked": true,
+      "actualDamage": 0,
+      "origin": "player-launch-band"
+    },
+    {
+      "cardId": "weapon-memory-plasma",
+      "side": "B",
+      "defenseBlocked": true,
+      "actualDamage": 0,
+      "origin": "opponent-launch-band"
+    },
+    {
+      "cardId": "weapon-memory-plasma",
+      "firingDisabled": true,
+      "emittedProjectiles": 0
+    }
+  ],
+  "previousManualChecksSourceCommit": "914a511652da8d089871ebac29c2d0eeeb71391f",
+  "recordedCases": [
+    {
+      "label": "Fan-Shaped Flamethrower · Comune",
+      "machineSlot": 1,
+      "strategies": 0,
+      "fireEnergyInDiscard": "none",
+      "playerContacts": 3,
+      "opponentContacts": 3,
+      "playerActualDamage": [
+        5,
+        7,
+        7
+      ],
+      "opponentActualDamage": [
+        5,
+        7,
+        7
+      ]
+    },
+    {
+      "label": "Fan-Shaped Flamethrower · Rara",
+      "machineSlot": 2,
+      "strategies": 0,
+      "fireEnergyInDiscard": "none",
+      "playerContacts": 3,
+      "opponentContacts": 3,
+      "playerActualDamage": [
+        12,
+        17,
+        16
+      ],
+      "opponentActualDamage": [
+        12,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "Fan-Shaped Flamethrower · Epica",
+      "machineSlot": 1,
+      "strategies": 0,
+      "fireEnergyInDiscard": "none",
+      "playerContacts": 3,
+      "opponentContacts": 3,
+      "playerActualDamage": [
+        30,
+        41,
+        39
+      ],
+      "opponentActualDamage": [
+        30,
+        41,
+        37
+      ]
+    },
+    {
+      "label": "Fan-Shaped Flamethrower · Leggendaria",
+      "machineSlot": 2,
+      "strategies": 0,
+      "fireEnergyInDiscard": "none",
+      "playerContacts": 3,
+      "opponentContacts": 3,
+      "playerActualDamage": [
+        42,
+        57,
+        54
+      ],
+      "opponentActualDamage": [
+        42,
+        57,
+        51
+      ]
+    },
+    {
+      "label": "Fragment-Fed Cannon · Epica",
+      "machineSlot": 1,
+      "strategies": 2,
+      "fireEnergyInDiscard": "common",
+      "playerContacts": 1,
+      "opponentContacts": 1,
+      "playerActualDamage": [
+        125
+      ],
+      "opponentActualDamage": [
+        76
+      ]
+    },
+    {
+      "label": "Fragment-Fed Cannon · Leggendaria",
+      "machineSlot": 2,
+      "strategies": 8,
+      "fireEnergyInDiscard": "legendary",
+      "playerContacts": 1,
+      "opponentContacts": 1,
+      "playerActualDamage": [
+        174
+      ],
+      "opponentActualDamage": [
+        174
+      ]
+    }
+  ],
+  "recordedNormalContacts": 28,
+  "recordedVariantCount": 6,
+  "recordingAudit": "docs/collaudi/fan-fragment-2026-11-30/registrazione-stackblitz.json",
+  "extraChecks": {
+    "defense": {
+      "scenario": "defense",
+      "player": [
+        {
+          "actualDamage": "0",
+          "cascadeIndex": "0",
+          "defenseBlocked": "true",
+          "energySpent": "0",
+          "flightMs": "1480",
+          "impactAtMs": "3620",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Leggendaria",
+          "sequence": "prismatic-braided-hollow-fire-vortex",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "hollow-fire-vortex"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "0",
+          "cascadeIndex": "0",
+          "defenseBlocked": "true",
+          "energySpent": "0",
+          "flightMs": "1480",
+          "impactAtMs": "3620",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Leggendaria",
+          "sequence": "prismatic-braided-hollow-fire-vortex",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "hollow-fire-vortex"
+        }
+      ]
+    },
+    "disabledProjectiles": 0
+  },
+  "temporaryCiRecorder": {
+    "status": "removed-after-actual-StackBlitz-recording",
+    "lastRun": 46399726655,
+    "lastConclusion": "failure",
+    "reason": "Timed out observing short-lived UI playback in the auxiliary CI recorder; replaced by verified capture from the actual StackBlitz tab."
+  }
 }
