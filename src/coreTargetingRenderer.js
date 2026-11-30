@@ -95,6 +95,11 @@ export function drawCoreTargetingFlight(ctx,h,age,to,{reduced=false}={}){
    burningLobe(ctx,x,y,7*(1-u*.55),w*(.65-u*.33),phase+i,.9,i===0);
    if(!reduced)tongue(ctx,x,y+w*.35,15+u*11,w*.4,Math.PI+.5+Math.sin(phase+i)*.17,phase-i,.7);
   }
+  if(tier===3&&!reduced)for(const side of [-1,1]){
+   const curl=phase*.6+side;
+   for(let j=0;j<4;j++){const a=curl+j*.5;burningLobe(ctx,-13-j*3,side*(5+Math.sin(a)*4),5-j*.6,3.5,phase+j,.75,j===0);}
+   tongue(ctx,-9,side*7,24,3.5,Math.PI+side*.5,phase+side,.85);
+  }
  }
  if(!reduced)for(let i=0;i<5+tier*2;i++){
   const t=(age*.0015+seededUnit(seed,i+50))%1;

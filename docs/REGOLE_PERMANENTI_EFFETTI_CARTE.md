@@ -15,8 +15,10 @@ famiglia o revisione. La valutazione richiede un video nella partita vera:
 test e descrizioni non sostituiscono la differenza visiva.
 
 Gli effetti Nucleo/Torretta revisione 1 sono respinti. Il rifacimento è
-autorizzato; la revisione 2 è una nuova resa da mostrare, senza attribuirle
-preventivamente approvazione. I fronti approvati e le meccaniche restano.
+autorizzato; la revisione 2 di Nucleo C/R/E/L e Torretta R/E è stata poi
+approvata con «ok procediamo». La nuova Torretta Leggendaria e i due effetti
+Acqua sono autorizzati con «ok, procedi con gli effetti» e attendono la
+valutazione del nuovo video. I fronti approvati e le meccaniche restano.
 
 ## Regola prioritaria — due fasi del turno: effetti immediati e combattimento sequenziale (27/11/2026)
 

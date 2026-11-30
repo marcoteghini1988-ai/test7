@@ -29,11 +29,11 @@ function run(c,options={},who='A'){
  return {...r,before,shots:fleetWeaponProjectiles(r.events).filter(s=>s.cardId===c.id&&s.who===who)};
 }
 test('The identity catalog covers every created variant and separates the rejected effects from the new review',()=>{
- const ids=identities.families.flatMap(f=>f.cards.map(c=>c.id));assert.equal(ids.length,82);assert.equal(new Set(ids).size,82);
+ const ids=identities.families.flatMap(f=>f.cards.map(c=>c.id));assert.equal(ids.length,88);assert.equal(new Set(ids).size,88);
  assert.deepEqual(new Set(ids),new Set(registry.cards.map(c=>c.id)));
  for(const f of identities.families){assert.ok(f.identity.motionAndShape&&f.identity.contact&&f.identity.material);}
  assert.equal(new Set(identities.families.map(f=>f.identity.motionAndShape)).size,identities.families.length);
- for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id);assert.equal(p.effectRevision,2);assert.equal(p.authorEffectApproval,'approved');assert.equal(p.elementNature,'fire-combustion');assert.equal(p.visualReviewPending,false);}
+ for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id);assert.equal(p.effectRevision,2);assert.equal(p.authorEffectApproval,c.effectUserApproved===false?'awaiting-review':'approved');assert.equal(p.elementNature,'fire-combustion');assert.equal(p.visualReviewPending,c.effectUserApproved===false);}
 });
 test('Pyroclastic steering is curved while the Core is direct, and both hit the exact engine target on A/B',()=>{
  for(const who of ['A','B'])for(const c of CORE_TARGETING_VARIANTS){
@@ -78,13 +78,13 @@ test('Real zero-HP rounds keep an armor contact; prevented fire remains suppress
 test('Strategy-emitted weapon events retain their dedicated family when emission metadata is absent',()=>{
  const c=CORE_TARGETING_VARIANTS[0],s=fleetWeaponProjectiles([{kind:'strategy-weapon-shot',who:'B',cardId:c.id,machineSlot:1,targetKind:'part',targetId:'weapons',actualDamage:4}])[0];assert.ok(s.fires);assert.equal(weaponEffectProfile(c.id,s).kind,CORE_TARGETING_KINDS.core);
 });
-test('Unapproved turret Legendary and the pending Artificer do not become playable through effect registration',()=>{
- assert.equal(weaponEffectProfile('weapon-designed-plasma-torretta-piroclastica-rarity-l').approved,false);
- assert.equal(CORE_TARGETING_VARIANTS.length,6);assert.equal(review.characterPairingPending,true);
+test('Turret Legendary is integrated while the pending Artificer remains unplayable',()=>{
+ assert.equal(weaponEffectProfile('weapon-designed-plasma-torretta-piroclastica-rarity-l').approved,true);
+ assert.equal(CORE_TARGETING_VARIANTS.length,7);assert.equal(review.characterPairingPending,true);
  const c=CORE_TARGETING_VARIANTS.find(c=>c.kind==='turret');assert.equal(weaponEffectProfile(c.id,{characterBonusActive:true}).boosted,true);assert.equal(weaponEffectProfile(c.id,{characterBonusActive:false}).boosted,false);
 });
 test('The twelve exact approved PNGs, printed values and separate EN/IT layers are wired to six active IDs',()=>{
- assert.equal(registry.cards.length,82);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok, gli effetti?');
+ assert.equal(registry.cards.length,88);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok, gli effetti?');
  for(const row of review.cards){const c=CORE_TARGETING_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}
   const spec=WEAPON_NEAR_FINAL_BY_ID[c.id].effectSpec;assert.equal(c.baseDamage,spec.baseDamage??spec.weaponProfile.baseDamage);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'WEAPON');
   for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.equal(fields[10].text,String(c.baseDamage));assert.match(cardTextSvgContents(c.id,lang),/<text/);}
@@ -97,5 +97,5 @@ test('Every family and rarity renders finite geometry, with shield, zero damage,
 test('Both sound families produce finite non-silent original PCM and keep distinct body and attack',()=>{
  const fingerprints=[];
  for(const c of CORE_TARGETING_VARIANTS){const p=weaponEffectProfile(c.id),plan=coreTargetingSoundPlan(p.sound.impact),duration=Math.max(...plan.layers.map(v=>v.duration+(v.delay||0))),pcm=synthesizeCoreAudio([{...plan.cue,at:0}],duration,{sampleRate:16000});let peak=0,power=0;for(const sample of pcm.channels[0]){assert.ok(Number.isFinite(sample));peak=Math.max(peak,Math.abs(sample));power+=sample*sample;}assert.ok(peak>0&&peak<=1);assert.ok(power>0);fingerprints.push([pcm.channels[0].length,power]);}
- assert.equal(new Set(fingerprints.map(v=>JSON.stringify(v))).size,6);
+ assert.equal(new Set(fingerprints.map(v=>JSON.stringify(v))).size,7);
 });

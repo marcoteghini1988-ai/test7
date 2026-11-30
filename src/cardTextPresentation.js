@@ -1,3 +1,4 @@
+import {waterWeaponVariant} from './waterWeaponSpec.js';
 import {coreTargetingVariant} from './coreTargetingSpec.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
 import {thermalFireVariant} from './thermalFireSpec.js';
@@ -42,7 +43,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {name:format(text.name,{number:String(n).padStart(2,'0')}),
    description,category:text.category,rarity:dictionary.rarities[definition.rarita]};
  }
- if(coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id)){const w=batchWords(coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
+ if(waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id)){const w=batchWords(waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  const dictionary=dictionaries[normalizeCardTextLocale(locale)];
  if(definition.id==='weapon-designed-plasma-condensatore-pirobalistico'||
   definition.weaponFamilyId==='weapon-designed-plasma-condensatore-pirobalistico'){
@@ -102,7 +103,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
  if(!hasCardTextLayer(id))return null;
- if(coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchFields(coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
+ if(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchFields(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
  if(stormCapacitorVariant(id))return stormFields(stormCard(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
  if(commandLanceVariant(id))return lanceFields(lanceCard(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
  if(probeHammerVariant(id))return textFields(probeCard(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
@@ -125,7 +126,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
- if(coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchSvg(coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+ if(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchSvg(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(stormCapacitorVariant(id))return stormCardTextSvg(stormCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  const fields=cardTextFields(id,locale);if(!fields)return '';
  const c=WEAPON_NEAR_FINAL_BY_ID[id],p=colors[c.rarita],prism=c.rarita==='Leggendaria';

@@ -2,8 +2,10 @@
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 const motifs=Object.freeze({
+ 'abyssal-compressed-water':['laminar-water-plug','sheared-water-skin','cavitating-water-mantle','double-fold-refractive-water'],
+ 'twin-folded-water-crest':[null,'two-staggered-folded-water-crests',null,null],
  'incandescent-core-orb':['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'],
- 'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest',null],
+ 'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest','steering-pyroclastic-double-curl-crest'],
  'continuous-fire-curtain':['graphite-fire-curtain','bronze-stabilized-fire-curtain','silver-layered-fire-curtain','prismatic-braided-fire-curtain'],
  'hollow-fire-vortex':[null,null,'silver-hollow-fire-vortex','prismatic-braided-hollow-fire-vortex'],
  'thermal-triple-bolt':[null,'three-distinct-fire-lobes','three-corkscrew-flame-bolts','three-braided-prismatic-fire-bolts'],
@@ -34,6 +36,7 @@ const motifs=Object.freeze({
  'wandering-shrapnel':[null,'indexed-fragment','recoil-splinter','prismatic-fracture']
 });
 const weights=Object.freeze({
+ 'abyssal-compressed-water':.8,'twin-folded-water-crest':.5,
  'incandescent-core-orb':.95,'pyroclastic-targeting-bolt':.55,
  'continuous-fire-curtain':.6,'hollow-fire-vortex':1,
  'thermal-triple-bolt':.65,'pyroballistic-spindle':1,

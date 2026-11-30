@@ -3538,6 +3538,8 @@ function resolveMultiWeaponShots(b,ctx,events,order){
     shot.targets.push({kind,id:unit.id,damage:hit.damage,destroyed:unit.destroyed});
    }
    impacts.push({index:n+1,nominalDamage:raw,appliedPower:power,
+    projectileEmitted:!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&power>0,
+    defenseBlocked:!!hit.blocked,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed,
     actualDamage:hit.damage||0,targetKind:kind||null,targetId:unit?.id||null});
   }
   if(m.deployedPly===b.ply)shot.played.push(m.sourceCardId);

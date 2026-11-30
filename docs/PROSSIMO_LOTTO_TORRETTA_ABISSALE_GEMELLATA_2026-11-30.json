@@ -2,9 +2,9 @@
   "date": "2026-11-30",
   "sourceCommit": "06924e26992dd1ef9f86b92a6dd241c0f42edb9e",
   "defaultLocale": "en",
-  "frontsApproved": false,
-  "directionsApproved": false,
-  "reviewOnly": true,
+  "frontsApproved": true,
+  "directionsApproved": true,
+  "reviewOnly": false,
   "cards": [
     {
       "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
@@ -103,7 +103,6 @@
     "twin": "Two distinct folded liquid-water crests, staggered launches and separate broad water-sheet splashes from the real two engine impacts. No extra hits, bypass or status."
   },
   "existingCatalogCompared": "docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json",
-  "activeFrontCountUnchanged": 82,
   "characterPairingPending": true,
   "deliverables": {
     "weapon-designed-plasma-torretta-piroclastica-rarity-l.png": "https://chatgpt.com/library?file_id=libfile_0cfaa2625178819187832e667a3b6a3f&account_id=personal",
@@ -117,9 +116,9 @@
     "Sei_Carte_Torretta_Abissale_Gemellata_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_ab6eab5ca3888191b4d0b2c99d65615f&account_id=personal"
   },
   "artworkCreated": true,
-  "liveEffectsImplemented": false,
+  "liveEffectsImplemented": true,
   "stackblitzVerified": false,
-  "proposedOnly": true,
+  "proposedOnly": false,
   "artistProgression": {
     "abyss": [
       "graphite hydraulic body and water pressure tank",
@@ -129,5 +128,11 @@
     ],
     "turret": "retains Epic body, silver sight and fuel cells; adds articulated diamond-prism bridge",
     "twin": "complete graphite/bronze U body with two connected reservoirs and two launchers"
-  }
+  },
+  "effectUserApproved": false,
+  "effectCreationAuthorized": true,
+  "approvalQuote": "ok, procedi con gli effetti",
+  "activeFrontCount": 88,
+  "integrationState": "implemented-testing-in-progress",
+  "integrationReview": "src/fleetNext/abyssTwinIntegrationReview.json"
 }

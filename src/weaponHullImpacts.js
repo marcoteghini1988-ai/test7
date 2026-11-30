@@ -1,4 +1,5 @@
 import {isCoreTargetingKind,coreTargetingHullFrame} from './coreTargetingSpec.js';
+import {isWaterWeaponKind,waterWeaponHullFrame} from './waterWeaponSpec.js';
 import {isFanFragmentKind,fanFragmentHullFrame} from './fanFragmentSpec.js';
 import {isThermalFireKind,thermalFireHullFrame} from './thermalFireSpec.js';
 // A hit is an action on a real hull, not just camera shake. These profiles
@@ -11,6 +12,8 @@ import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
+ 'abyssal-compressed-water':{kind:'hydraulic-water-crown',radius:1,sparks:0,smoke:false},
+ 'twin-folded-water-crest':{kind:'folded-liquid-sheet-slap',radius:.85,sparks:0,smoke:false},
  'incandescent-core-orb':{kind:'rising-furnace-deflagration',radius:1,sparks:15,smoke:true},
  'pyroclastic-targeting-bolt':{kind:'tangential-pyroclastic-flame-crest',radius:.7,sparks:11,smoke:true},
  'continuous-fire-curtain':{kind:'continuous-flame-hull-wash',radius:.85,sparks:12,smoke:false},
@@ -50,7 +53,7 @@ export function weaponHullImpactProfile(profile,shot){
  const damaging=shot.actualDamage>0;
  return {...material,tier:profile.tier,damaging,intermediate,
   radius:material.radius*(intermediate?.72:1)*(shot.finisher?1.12:1)*(damaging?1:.40),
-  sparks:damaging?(intermediate?8:material.sparks+profile.tier*3):4,
+  sparks:isWaterWeaponKind(profile.kind)?0:damaging?(intermediate?8:material.sparks+profile.tier*3):4,
   smoke:material.smoke&&damaging,
   durationMs:profile.impactMs,
   flashMs:profile.kind==='gravity-maul'?95:profile.kind==='thermal-reclaimer'?165:80,
@@ -59,6 +62,7 @@ export function weaponHullImpactProfile(profile,shot){
 // Live ship motion and the contact canvas consume the same pose, including
 // the smaller intermediate salvo kicks. Passing light cannot erase a recoil.
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
+ if(isWaterWeaponKind(profile.kind))return waterWeaponHullFrame(profile,shot,age,{reduced});
  if(isCoreTargetingKind(profile.kind))return coreTargetingHullFrame(profile,shot,age,{reduced});
  if(isFanFragmentKind(profile.kind))return fanFragmentHullFrame(profile,shot,age,{reduced});
  if(isThermalFireKind(profile.kind))return thermalFireHullFrame(profile,shot,age,{reduced});

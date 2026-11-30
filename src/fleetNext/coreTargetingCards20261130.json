@@ -70,5 +70,22 @@
     "durationTurns": 1,
     "bonusPercent": 35,
     "tier": 2
+  },
+  {
+    "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
+    "key": "turret-legendary",
+    "kind": "turret",
+    "elementId": "plasma",
+    "rarity": "Leggendaria",
+    "raritySlug": "leggendaria",
+    "label": "LEGENDARY",
+    "baseDamage": 102,
+    "durationTurns": 1,
+    "bonusPercent": 35,
+    "shotCount": 1,
+    "nameEnProposed": "Pyroclastic Targeting Turret",
+    "artPath": "art/turret-legendary.png",
+    "tier": 3,
+    "effectUserApproved": false
   }
 ]

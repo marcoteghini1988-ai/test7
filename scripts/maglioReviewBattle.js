@@ -1,3 +1,4 @@
+import {configureWaterWeaponReview} from './waterWeaponReviewBattle.js';
 import {configureCoreTargetingReview} from './coreTargetingReviewBattle.js';
 import {configureFanFragmentReview} from './fanFragmentReviewBattle.js';
 import {configureBatchWeaponReview} from './batchWeaponReviewBattle.js';
@@ -132,6 +133,7 @@ export function createMaglioReviewBattle({nowMs=Date.now(),slot=0,blocked=false,
  state=configureCommandLanceReview(state,{cardId,lanceReviewMode,blocked,withDefense,nowMs});
  state=configureStormCapacitorReview(state,{cardId,stormMode,ownStage,blocked,withDefense,nowMs});
  state=configureCoreTargetingReview(state,{cardId,blocked});
+ state=configureWaterWeaponReview(state,{cardId,blocked});
  state=configureFanFragmentReview(state,{cardId,discardedStrategies,discardFireEnergy,enemyDiscardedStrategies,blocked});
  state=configureBatchWeaponReview(state,{cardId,ownStage,batchMode,energyCards,discardedStrategies,blocked,withDefense,nowMs});
  return fireReview?configureFireOverloadReview(state,{cardId,slot,ownStage,fireMode,blocked,withDefense}):state;

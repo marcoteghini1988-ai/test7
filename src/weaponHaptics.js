@@ -1,4 +1,6 @@
 import {isCoreTargetingKind,CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
+import {isWaterWeaponKind,WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
+import {waterWeaponCue} from './waterWeaponAudio.js';
 import {coreTargetingCue} from './coreTargetingAudio.js';
 import {isFanFragmentKind,FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {fanFragmentCue} from './fanFragmentAudio.js';
@@ -17,6 +19,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(isWaterWeaponKind(kind))return waterWeaponCue(Object.keys(WATER_WEAPON_KINDS).find(k=>WATER_WEAPON_KINDS[k]===kind),phase,tier).haptic;
  if(isCoreTargetingKind(kind))return coreTargetingCue(Object.keys(CORE_TARGETING_KINDS).find(k=>CORE_TARGETING_KINDS[k]===kind),phase,tier).haptic;
  if(isFanFragmentKind(kind))return fanFragmentCue(Object.keys(FAN_FRAGMENT_KINDS).find(k=>FAN_FRAGMENT_KINDS[k]===kind),phase,tier).haptic;
  if(isThermalFireKind(kind))return thermalFireCue(Object.keys(THERMAL_FIRE_KINDS).find(k=>THERMAL_FIRE_KINDS[k]===kind),phase,tier).haptic;
