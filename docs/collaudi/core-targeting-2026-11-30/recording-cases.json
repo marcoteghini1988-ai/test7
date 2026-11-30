@@ -1,0 +1,358 @@
+{
+  "recordedOn": "2026-11-30",
+  "sourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
+  "sourceFiles": 878,
+  "tabAudio": true,
+  "normalSpeed": true,
+  "captureStartEpochMs": 1796047398896,
+  "cases": [
+    {
+      "label": "Incandescent Core Cannon · Comune",
+      "slot": 1,
+      "supportCount": "2",
+      "startSeconds": 29.713,
+      "endSeconds": 39.025,
+      "player": [
+        {
+          "actualDamage": "12",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1120",
+          "impactAtMs": "2880",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Comune",
+          "sequence": "graphite-incandescent-sphere",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "12",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1120",
+          "impactAtMs": "2880",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Comune",
+          "sequence": "graphite-incandescent-sphere",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Rara",
+      "slot": 2,
+      "supportCount": "2",
+      "startSeconds": 39.025,
+      "endSeconds": 48.985,
+      "player": [
+        {
+          "actualDamage": "32",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1170",
+          "impactAtMs": "2970",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Rara",
+          "sequence": "bronze-finned-fire-corona",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "32",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1170",
+          "impactAtMs": "2970",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Rara",
+          "sequence": "bronze-finned-fire-corona",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Epica",
+      "slot": 1,
+      "supportCount": "1",
+      "startSeconds": 54.561,
+      "endSeconds": 64.957,
+      "player": [
+        {
+          "actualDamage": "76",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1220",
+          "impactAtMs": "3060",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Epica",
+          "sequence": "silver-layered-furnace-orb",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "76",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1220",
+          "impactAtMs": "3060",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Epica",
+          "sequence": "silver-layered-furnace-orb",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Leggendaria",
+      "slot": 2,
+      "supportCount": "0",
+      "startSeconds": 64.962,
+      "endSeconds": 75.45,
+      "player": [
+        {
+          "actualDamage": "137",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1270",
+          "impactAtMs": "3150",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Leggendaria",
+          "sequence": "prismatic-refracted-furnace-orb",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "weapons",
+          "targetKind": "part",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "128",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "1270",
+          "impactAtMs": "3150",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Leggendaria",
+          "sequence": "prismatic-refracted-furnace-orb",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "command",
+          "targetKind": "part",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "incandescent-core-orb"
+        }
+      ]
+    },
+    {
+      "label": "Pyroclastic Targeting Turret · Rara",
+      "slot": 1,
+      "supportCount": "2",
+      "startSeconds": 82.338,
+      "endSeconds": 91.209,
+      "player": [
+        {
+          "actualDamage": "22",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "920",
+          "impactAtMs": "2630",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Rara",
+          "sequence": "bronze-targeted-flame-dart",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "pyroclastic-targeting-bolt"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "22",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "920",
+          "impactAtMs": "2630",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Rara",
+          "sequence": "bronze-targeted-flame-dart",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "pyroclastic-targeting-bolt"
+        }
+      ]
+    },
+    {
+      "label": "Pyroclastic Targeting Turret · Epica",
+      "slot": 2,
+      "supportCount": "2",
+      "startSeconds": 91.21,
+      "endSeconds": 100.577,
+      "player": [
+        {
+          "actualDamage": "53",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "960",
+          "impactAtMs": "2700",
+          "originEdge": "player-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Epica",
+          "sequence": "silver-stabilized-flame-dart",
+          "shooter": "A",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-B-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "rear",
+          "weaponKind": "pyroclastic-targeting-bolt"
+        }
+      ],
+      "opponent": [
+        {
+          "actualDamage": "53",
+          "cascadeIndex": "0",
+          "defenseBlocked": "false",
+          "energySpent": "0",
+          "flightMs": "960",
+          "impactAtMs": "2700",
+          "originEdge": "opponent-launch-band",
+          "projectiles": "1",
+          "projection": "perspective-3d",
+          "rarity": "Epica",
+          "sequence": "silver-stabilized-flame-dart",
+          "shooter": "B",
+          "sourceTargetId": "",
+          "stage": "1",
+          "targetId": "escort:maglio-review-A-0",
+          "targetKind": "escort",
+          "transferEnergy": "0",
+          "visibleEnd": "front",
+          "weaponKind": "pyroclastic-targeting-bolt"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Italiano",
+      "image": [
+        {
+          "alt": "Torretta di Puntamento Piroclastico",
+          "height": 4608,
+          "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/bbed585b7aa818b042c573de7fcd432d049e25fc/public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e-text-base.png",
+          "width": 3072
+        }
+      ],
+      "text": "Card language EnglishItalianoClose cardTORRETTA DI PUNTAMENTOPIROCLASTICOARMAEPICAELEMENTOFUOCODURATA1TURNODANNO NOMINALE71HP / COLPOARTIFICIERE ATTIVOBONUS DANNO: 35 PERCENTODIFESE E COPERTURANESSUN COSTO ENERGIABERSAGLIO VALIDO1 COLPO"
+    },
+    {
+      "language": "English",
+      "image": [
+        {
+          "alt": "Pyroclastic Targeting Turret",
+          "height": 4608,
+          "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/bbed585b7aa818b042c573de7fcd432d049e25fc/public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e-text-base.png",
+          "width": 3072
+        }
+      ],
+      "text": "Card language EnglishItalianoClose cardPYROCLASTICTARGETING TURRETWEAPONEPICELEMENTFIREDURATION1TURNNOMINAL DAMAGE71HP / SHOTARTIFICER ACTIVEDAMAGE BONUS: 35 PERCENTDEFENSES AND COVERNO ENERGY COSTVALID TARGET1 SHOT"
+    }
+  ],
+  "notes": [
+    "Early idle prefix and failed observer wait omitted from final cut; all six final cases were observed through the opponent visual node detaching.",
+    "No Character pairing activated."
+  ]
+}

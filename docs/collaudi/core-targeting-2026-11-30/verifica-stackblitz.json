@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-30",
+  "repository": "marcoteghini1988-ai/test7",
+  "branch": "main",
+  "runtimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
+  "stackblitz": {
+    "url": "https://stackblitz.com/edit/github-edu2s6xy?file=package.json",
+    "savedBootstrap": true,
+    "reloadedAndObserved": true,
+    "sourceFiles": 878,
+    "renderer": "OfficialFleetBattle3D",
+    "engine": "fleetNext/combat.js",
+    "previewPath": "/.maglio-review.html"
+  },
+  "variants": 6,
+  "shotContacts": 12,
+  "normalSpeed": true,
+  "mutatedGameplayRules": false,
+  "characterPairingActivated": false,
+  "observedCases": [
+    {
+      "label": "Incandescent Core Cannon · Comune",
+      "slot": 1,
+      "enemySupports": 2,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-B-0",
+          "actualDamage": 12,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "graphite-incandescent-sphere"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-A-0",
+          "actualDamage": 12,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "graphite-incandescent-sphere"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Rara",
+      "slot": 2,
+      "enemySupports": 2,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-B-0",
+          "actualDamage": 32,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "bronze-finned-fire-corona"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-A-0",
+          "actualDamage": 32,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "bronze-finned-fire-corona"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Epica",
+      "slot": 1,
+      "enemySupports": 1,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-B-0",
+          "actualDamage": 76,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "silver-layered-furnace-orb"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-A-0",
+          "actualDamage": 76,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "silver-layered-furnace-orb"
+        }
+      ]
+    },
+    {
+      "label": "Incandescent Core Cannon · Leggendaria",
+      "slot": 2,
+      "enemySupports": 0,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "part",
+          "targetId": "weapons",
+          "actualDamage": 137,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "prismatic-refracted-furnace-orb"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "part",
+          "targetId": "command",
+          "actualDamage": 128,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "prismatic-refracted-furnace-orb"
+        }
+      ]
+    },
+    {
+      "label": "Pyroclastic Targeting Turret · Rara",
+      "slot": 1,
+      "enemySupports": 2,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-B-0",
+          "actualDamage": 22,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "bronze-targeted-flame-dart"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-A-0",
+          "actualDamage": 22,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "bronze-targeted-flame-dart"
+        }
+      ]
+    },
+    {
+      "label": "Pyroclastic Targeting Turret · Epica",
+      "slot": 2,
+      "enemySupports": 2,
+      "sides": [
+        {
+          "shooter": "A",
+          "origin": "player-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-B-0",
+          "actualDamage": 53,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "silver-stabilized-flame-dart"
+        },
+        {
+          "shooter": "B",
+          "origin": "opponent-launch-band",
+          "target": "escort",
+          "targetId": "escort:maglio-review-A-0",
+          "actualDamage": 53,
+          "projectiles": 1,
+          "energySpent": 0,
+          "sequence": "silver-stabilized-flame-dart"
+        }
+      ]
+    }
+  ],
+  "extraLiveChecks": {
+    "defense": {
+      "side": "A",
+      "card": "Pyroclastic Targeting Turret · Epica",
+      "phase": "shield-contact",
+      "actualDamage": 0,
+      "defenseBlocked": true
+    },
+    "disabled": {
+      "observedShots": 0,
+      "allSixHpMetersUnchanged": true
+    },
+    "language": {
+      "card": "Pyroclastic Targeting Turret · Epica",
+      "switch": "EN → IT → EN",
+      "sameImageAsset": true,
+      "nativeDimensions": [
+        3072,
+        4608
+      ]
+    }
+  },
+  "tests": {
+    "focusedPassed": 453,
+    "newPassed": 104,
+    "regressionPassed": 349,
+    "strategyPassed": 17,
+    "typeScript": "passed",
+    "viteBuild": "passed",
+    "structure": "passed"
+  },
+  "generalCi": {
+    "allGreen": false,
+    "preflight": {
+      "runId": 46432470541,
+      "status": "failed",
+      "reasons": [
+        "Historical source-text assertion for Bazar/Hangar exclusives/Characters",
+        "Historical source-text assertion for active engine explicit rules"
+      ],
+      "build": "passed"
+    },
+    "mobile": {
+      "runId": 46432470561,
+      "status": "failed",
+      "reason": "Hangar/Bazar navigation timed out waiting for old .trophy-pedestal-container; initial official battle passed; browser log had no JavaScript errors."
+    }
+  },
+  "physicalVibrationVerified": false,
+  "video": {
+    "url": "https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal",
+    "originalUrl": "https://chatgpt.com/library?file_id=libfile_b10a8454c6248191ab0132d60c09bf30&account_id=personal",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 900,
+        "height": 1600
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "59.853000",
+      "size": "5915763"
+    },
+    "audio": {
+      "meanDb": -25.2,
+      "maxDb": -0.7,
+      "source": "captured game tab audio; no replacement track"
+    },
+    "edit": {
+      "operation": "Remove idle setup/wait intervals only; keep normal speed",
+      "rawIntervalsSeconds": [
+        [
+          29.3,
+          49.25
+        ],
+        [
+          54.3,
+          75.75
+        ],
+        [
+          82.08,
+          100.533
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "Artificer Character pairing remains proposed, not playable.",
+    "Physical phone vibration not verified.",
+    "Core/Turret live Defense observed on player side only; focused tests also cover both sides.",
+    "No live destruction case included in this recording; real destruction is covered by focused engine/renderer tests."
+  ]
+}

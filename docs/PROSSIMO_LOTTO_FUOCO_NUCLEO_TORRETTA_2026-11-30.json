@@ -4,7 +4,7 @@
   "defaultLocale": "en",
   "frontsApproved": true,
   "directionsApproved": true,
-  "status": "approved-integrated-awaiting-live-verification",
+  "status": "approved-integrated-live-verified",
   "cards": [
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -204,12 +204,11 @@
     }
   ],
   "effectDirections": {
-    "status": "proposed-not-approved",
+    "status": "accepted-implemented-live-verified",
     "core": "One compact spherical incandescent fire projectile, short flame tail, one round heat burst on actual contact. Same one-hit mechanic at every rarity.",
     "turret": "One pointed elongated fire bolt formed by two flame ribbons. One concentrated fire contact; show the Artificer card only if a compatible Character is actually active. Character pairing remains pending."
   },
   "characterPairingPending": true,
-  "activeFrontCountUnchanged": 76,
   "artworkVisualProgression": {
     "core": [
       "graphite furnace, breech, recoil cylinders and long barrel",
@@ -226,16 +225,21 @@
     "Sei_Carte_Fuoco_Nucleo_Torretta_EN.png": "https://chatgpt.com/library?file_id=libfile_abbc29064190819193933c91cf6b3fa9&account_id=personal",
     "Cannone_Nucleo_Quattro_Rarita_EN.png": "https://chatgpt.com/library?file_id=libfile_e231416206388191ad3bd6a0fed7e1a4&account_id=personal",
     "Torretta_Piroclastica_Due_Rarita_EN.png": "https://chatgpt.com/library?file_id=libfile_ef45661ac390819187ac4763d0d08db5&account_id=personal",
-    "Sei_Carte_Fuoco_Nucleo_Torretta_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_4b0053db80208191a2422db7000c7cf2&account_id=personal"
+    "Sei_Carte_Fuoco_Nucleo_Torretta_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_4b0053db80208191a2422db7000c7cf2&account_id=personal",
+    "Core_Targeting_StackBlitz_Battle_EN_mp4": "https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal",
+    "Core_Targeting_StackBlitz_Original_webm": "https://chatgpt.com/library?file_id=libfile_b10a8454c6248191ab0132d60c09bf30&account_id=personal"
   },
   "sourceRecipe": "asset-sources/card-reviews/core-targeting-20261130",
   "frontApprovalRequiredBeforeActivation": true,
   "directionsApprovalRequiredBeforeImplementation": true,
-  "reviewOnly": true,
+  "reviewOnly": false,
   "visualApprovalReceived": true,
   "approvalQuote": "ok, gli effetti?",
   "mainIntegrationAuthorized": true,
   "liveEffectsImplemented": true,
   "activeFrontCount": 82,
-  "stackblitzVerified": false
+  "stackblitzVerified": true,
+  "previousActiveFrontCount": 76,
+  "runtimeSourceCommit": "bbed585b7aa818b042c573de7fcd432d049e25fc",
+  "verificationReport": "docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json"
 }

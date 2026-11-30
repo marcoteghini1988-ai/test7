@@ -1,6 +1,6 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
-## Sei carte Nucleo / Torretta approvate — effetti in collaudo, 30/11/2026
+## Sei carte Nucleo / Torretta integrate — collaudo concluso, 30/11/2026
 
 Dopo aver visto i sei fronti singolarmente l'autore ha risposto
 «ok, gli effetti?». I fronti e le forme dei colpi illustrate sono accettati:
@@ -22,9 +22,16 @@ La Torretta Legendary resta per il prossimo lotto. Il Personaggio Artificiere
 associato è ancora proposto e non giocabile; non abilitarlo implicitamente.
 Il suo eventuale contributo visivo segue soltanto il bonus vero del motore.
 453 test mirati passati (104 nuovi e 349 di regressione), TypeScript,
-build Vite e controllo struttura passati. Collaudo dal vivo e video ancora
-in esecuzione: non confonderli con i test. Riferimento aggiornato:
-docs/LOTTO_NUCLEO_TORRETTA_FUOCO_2026-11-30.md.
+build Vite e controllo struttura passati. Collaudo reale StackBlitz concluso
+sul sorgente bbed585b7aa818b042c573de7fcd432d049e25fc, 878 sorgenti salvati e ricaricati.
+Sei varianti, entrambi i lati, due slot e 0/1/2 supporti; dodici colpi
+registrati con audio. Difesa, arma disattivata e EN/IT verificati dal vivo.
+Video di circa un minuto: https://chatgpt.com/library?file_id=libfile_b7e0395630548191b3431a35c0aeb25e&account_id=personal
+Vibrazione fisica ancora da verificare. I due controlli testuali storici del
+preflight e la vecchia attesa mobile dell'Hangar non sono passati: vedere
+il rapporto, senza dichiarare verde l'intera CI.
+Riferimenti: docs/LOTTO_NUCLEO_TORRETTA_FUOCO_2026-11-30.md e
+docs/collaudi/core-targeting-2026-11-30/verifica-stackblitz.json.
 
 
 ## Carte Strategia numerate integrate — 30/11/2026
