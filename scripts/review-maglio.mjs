@@ -104,7 +104,7 @@ function Review(){
     {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
    {waterWeaponVariant(setup.cardId)&&<>
-    <span>Liquid water — pressure crown / two folded wave crests</span>
+    <span>Liquid water R2 — turbulent stream / breaking whitewater fronts</span>
     <label>Enemy support count <select aria-label="Water support count" value={setup.supports?(setup.supportCount??2):0} onChange={e=>reset({supports:Number(e.target.value)>0,supportCount:Number(e.target.value),wounded:false})}>{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
     <label><input type="checkbox" aria-label="Water Defense" checked={setup.withDefense||false} onChange={e=>reset({withDefense:e.target.checked})}/>Defense</label>
     <label><input type="checkbox" aria-label="Water first support wounded" checked={setup.wounded||false} onChange={e=>reset({supports:true,wounded:e.target.checked})}/>First support at 1 HP</label>

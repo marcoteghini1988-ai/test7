@@ -84,39 +84,48 @@ function pressureStream(ctx,h,age,reduced){
 // A moving broad sheet, seen from above: the lip overturns, tears open and sheds
 // foam. Unlike the cannon it spreads across the path instead of a narrow stream.
 function breakingWave(ctx,h,age,reduced){
- const seed=weaponVisualSeed(h),time=age*.009,flip=h.impactIndex%2?-1:1,width=37;
+ const seed=weaponVisualSeed(h),time=age*.012,flip=h.impactIndex%2?-1:1,width=39;
  ctx.save();ctx.scale(1,flip);
- const rim=[],back=[];
- for(let i=0;i<=26;i++){
-  const v=i/26*2-1,w=width*(.87+.13*Math.cos(v*2));
-  rim.push({x:3+7*Math.cos(v*2)+Math.sin(v*10-time*1.8)*3.2,y:v*w});
-  back.push({x:-42+13*v*v+7*Math.sin(v*5-time),y:v*w*.78});
- }
- const body=ctx.createLinearGradient(-48,0,15,0);body.addColorStop(0,'rgba(40,119,150,.05)');body.addColorStop(.38,'rgba(40,132,165,.56)');body.addColorStop(.74,'rgba(99,191,212,.7)');body.addColorStop(1,'rgba(177,229,234,.5)');
- ctx.beginPath();smoothPath(ctx,back);smoothPath(ctx,[...rim].reverse(),true);ctx.closePath();ctx.fillStyle=body;ctx.fill();
- // One continuous, irregular foamy lip, with a transparent overturning sheet.
- ribbon(ctx,rim,u=>1.3+Math.sin(u*22-time)*.6,'214,245,242',.75);
- const fold=rim.map((p,i)=>({x:p.x-6-Math.sin(i*.47-time)*2,y:p.y+2}));
- ribbon(ctx,fold,u=>2+Math.sin(u*18-time)*.9,'17,85,115',.42);
- const bands=reduced?4:9;
- for(let j=0;j<bands;j++){
-  const v=j/(bands-1)*2-1,pts=[],curl=Math.sin(v*2.1+time*.7)*3;
-  for(let i=0;i<=14;i++){
-   const u=i/14,edge=Math.sin(v*9-time*2+u*5)*(2+u*2),roll=10*Math.sin(u*Math.PI*.85+v*.7-time*.6);
-   pts.push({x:-51+u*49+roll+curl,y:v*width*(.66+.34*u)+edge});
+ // Crosswise, overturning ribs of moving water, separated by open tears. There
+ // is no closed panel silhouette: the rear dissolves into free liquid fingers.
+ const rows=reduced?5:12;
+ for(let j=rows-1;j>=0;j--){
+  const lag=j/(rows-1),pts=[];
+  for(let i=0;i<=26;i++){
+   const v=i/26*2-1,taper=Math.sin((v+1)*Math.PI/2)**.3;
+   pts.push({x:8-lag*63+Math.cos(v*2.7-time*.6)*6+Math.sin(v*13-time*2-lag*7)*(3+lag*3),y:v*width*(1-lag*.24)+Math.sin(v*11-time-lag*9)*2*taper});
   }
-  ribbon(ctx,pts,u=>(1.1+Math.sin(u*Math.PI)*2.1)*(1-.55*Math.abs(v)),j%3===0?'26,100,130':j%3===1?'89,183,206':'180,228,234',.19);
-  const lip=rim[Math.round(j/(bands-1)*26)];
-  foam(ctx,lip.x,lip.y,.8+(j%3)*.4,.78);
+  if(j>0&&j<7)ribbon(ctx,pts,u=>(3.1+Math.sin(u*17-time+j)*1.3)*(1-lag*.45),'49,143,176',.2*(1-lag));
+  const waterAlpha=(1-lag)**1.2*(j%3===0?.57:.37);
+  ribbon(ctx,pts,u=>(1.2+Math.sin(u*19-time*1.9+j)*.75)*(1-lag*.6),j%3===0?'55,149,180':'125,205,222',waterAlpha);
+  if(j===0||j===2)for(let k=0;k<4;k++){
+   const from=(k*6+Math.floor(time*1.4))%21;
+   ribbon(ctx,pts.slice(from,from+5),u=>1.5+Math.sin(u*Math.PI)*1.3,'217,246,242',.7-j*.12);
+  }
  }
- if(!reduced)for(let i=0;i<37;i++){
-  const life=(seededUnit(seed,i+10)+age*.0018)%1,v=seededUnit(seed,i+80)*2-1;
-  const x=6-life*38+Math.sin(v*6+time)*4,y=v*width+Math.sin(time+i)*2+v*life*12;
-  droplet(ctx,x,y,.6+seededUnit(seed,i+160)*1.4,(1-life)*.9,1+life*.8,v*.8);
-  if(i%3===0)foam(ctx,x-8,y,.65+seededUnit(seed,i+200),.65*(1-life));
+ // Curved trailing ligaments stretch away from the rolling front and break.
+ for(let j=0;j<(reduced?4:9);j++){
+  const v=(j/8-.5)*2,pts=[];
+  for(let i=0;i<14;i++){const u=i/13;pts.push({x:1-u*(37+seededUnit(seed,j+5)*30),y:v*width+Math.sin(u*7-time*1.3+j)*u*5});}
+  ribbon(ctx,pts,u=>(1-u)**1.4*(2.2+Math.sin(time+j)*.9),'108,197,219',.45);
+ }
+ // Dense but broken whitewater is carried BACK from the curling lip; the
+ // surrounding larger drops continue forward and sideways. No repeated teeth.
+ const count=reduced?16:105;
+ for(let i=0;i<count;i++){
+  const life=(seededUnit(seed,i+10)+age*(.0012+seededUnit(seed,i+41)*.001))%1,v=seededUnit(seed,i+80)*2-1;
+  const x=8-life*(i%4?18:63)+Math.cos(v*2.7-time*.6)*6+Math.sin(v*13-time*2-life*4)*3;
+  const y=v*width+Math.sin(v*11-time)*2+v*life*6;
+  const size=.6+seededUnit(seed,i+160)*(i%4?1.6:.9),alpha=(1-life)*.85;
+  if(i%4)foam(ctx,x,y,size,alpha);else droplet(ctx,x,y,size,alpha,1+life*1.8,v*.8);
+ }
+ if(!reduced)for(let i=0;i<24;i++){
+  const life=(seededUnit(seed,i+330)+age*.0022)%1,v=seededUnit(seed,i+370)*2-1;
+  droplet(ctx,17+life*15+Math.sin(i+time)*2,v*(width+life*19),.7+seededUnit(seed,i+400)*1.25,(1-life)*.8,1.3,v);
  }
  ctx.restore();
 }
+
 export function drawWaterWeaponFlight(ctx,h,age,to,{reduced=false}={}){
  if(age<-(h.chargeMs||0)||age>=h.flightMs)return;
  ctx.save();ctx.globalCompositeOperation='source-over';
@@ -138,7 +147,7 @@ function splash(ctx,h,age,r,fade,reduced,blocked){
   const root={x:side*r*.14,y:Math.sin(a)*r*.07},tip={x,y:blocked?y*.55:y};
   if(seconds<.52){
    const pts=Array.from({length:9},(_,j)=>{const u=j/8;return {x:root.x+(tip.x-root.x)*u,y:root.y+(tip.y-root.y)*u-Math.sin(u*Math.PI)*(7+seededUnit(seed,i+130)*11)*spread+Math.sin(u*8+seconds*13+i)*early*1.1};});
-   ribbon(ctx,pts,u=>(1-u)**1.35*(2.2+h.tier*.2)*early+(u>.75?.25:0),'88,179,204',fade*.6);
+   ribbon(ctx,pts,u=>(1-u)**1.35*(3.7+h.tier*.3)*early+(u>.75?.3:0),'88,179,204',fade*.6);
    if(i%2===0)ribbon(ctx,pts.slice(3),u=>(1-u)*.65,'224,249,248',fade*.75);
   }
   droplet(ctx,tip.x,tip.y,(.75+seededUnit(seed,i+170)*1.8)*(1-seconds*.3),fade*.9,1+early*.5,a);
