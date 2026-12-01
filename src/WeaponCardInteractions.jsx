@@ -42,7 +42,7 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    schedule(at,()=>mark(slot,'character','command-lance'));
    schedule(at+600,()=>mark(slot,'character','idle'));
   }
-  for(const p of paths.filter(p=>p.profile.kind===WATER_WEAPON_KINDS.tracking&&p.shot.characterBonus&&p.shot.characterBonusActive&&p.shot.characterCardId)){
+  for(const p of paths.filter(p=>[WATER_WEAPON_KINDS.tracking,WATER_WEAPON_KINDS.isobar].includes(p.profile.kind)&&p.shot.characterBonus&&p.shot.characterBonusActive&&p.shot.characterCardId)){
    const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId),at=Math.max(0,p.start-p.profile.chargeMs);
    schedule(at,()=>mark(slot,'character','water-tracking'));schedule(p.start+420,()=>mark(slot,'character','idle'));
   }

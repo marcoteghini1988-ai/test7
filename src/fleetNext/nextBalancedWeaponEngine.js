@@ -148,8 +148,16 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
   const hit=(raw,t=target(),bypass=false)=>{
    const r=directHit(b,ctx,events,m,raw,t,order,h,{bypass});
    record(out,r);
-   if(t)impacts.push({nominalDamage:raw,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
-    targetKind:r.target?.kind||t.kind,targetId:r.target?.unit.id||t.unit.id});
+   if(t){
+    const struck=r.target||t;
+    const impact={nominalDamage:raw,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
+     targetKind:struck.kind,targetId:struck.unit.id};
+    if(p.slug==='marea-laterale'||p.slug==='pressione-isobarica'){
+     impact.projectileEmitted=raw>0;
+     impact.destroyed=struck.kind==='part'?enemy.ships[0].hp<=0:!!struck.unit.destroyed;
+    }
+    impacts.push(impact);
+   }
    return r;
   };
   const allHit=raw=>{for(const t of all(enemy,h))hit(raw,t,t.kind==='part');};
@@ -174,7 +182,10 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
      const characterActive=!!side.commander?.id&&side.commander.untilPly>ply;
      if(characterActive&&firstId){
       const second=ordinary(enemy,order,ply,h,[firstId]);
-      if(second){hit(p.baseDamage,second);m.nextIsobarTargets.push(identity(second));}
+      if(second){
+       hit(p.baseDamage,second);m.nextIsobarTargets.push(identity(second));
+       Object.assign(impacts.at(-1),{characterBonus:true,characterCardId:side.commander.id});
+      }
      }
      event(b,ctx.who,events,m,h,'next-weapon-character',{
       characterCardId:characterActive?side.commander.id:null,

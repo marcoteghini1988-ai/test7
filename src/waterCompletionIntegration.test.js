@@ -5,12 +5,33 @@ import {WATER_REVIEW_CHARACTER_ID} from '../scripts/waterWeaponReviewBattle.js';
 import {resolvePreparedFleetTurn,advanceFleetCombatTime} from './fleetNext/combat.js';
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {card} from './fleetNext/rules.js';
-import {WATER_COMPLETION_VARIANTS,WATER_WEAPON_KINDS,waterWeaponVisualHit} from './waterWeaponSpec.js';
+import {WATER_COMPLETION_VARIANTS,WATER_WEAPON_KINDS,WATER_WEAPON_VARIANTS,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {weaponEffectProfile,fleetWeaponProjectiles} from './maglioBattleVisuals.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {waterWeaponFlightPoint,drawWaterWeaponFlight,drawWaterWeaponContact} from './waterWeaponRenderer.js';
 import {waterWeaponSoundPlan,synthesizeWaterAudio} from './waterWeaponAudio.js';
 import {weaponHapticPattern} from './weaponHaptics.js';
+
+import {prepareCinematicEntry} from './weaponCinematicRenderer.js';
+import {createProjectileCamera} from './maglioProjectile3D.js';
+import {weaponHullImpactProfile} from './weaponHullImpacts.js';
+
+test('The official arena builds a liquid flight and hull contact for every Water front',()=>{
+ const camera=createProjectileCamera();
+ for(const c of WATER_WEAPON_VARIANTS){
+  const profile=weaponEffectProfile(c.id);
+  const shot={cardId:c.id,who:'A',fires:true,actualDamage:30,impactIndex:0};
+  const from=weaponLaunchOrigin(shot),to={x:180,y:220};
+  const entry=prepareCinematicEntry({profile,shot,from,to,start:1500},camera);
+  assert.equal(entry?.style.motif,profile.sequence,c.key);
+  const contact=weaponHullImpactProfile(profile,shot);
+  assert.ok(contact?.damaging,c.key);
+  assert.equal(contact.sparks,0);
+  assert.equal(weaponHullImpactProfile(profile,{...shot,defenseBlocked:true}),null);
+ }
+ const motifs=WATER_COMPLETION_VARIANTS.map(c=>weaponEffectProfile(c.id).sequence);
+ assert.equal(new Set(motifs).size,motifs.length);
+});
 
 const find=(kind,rarity)=>WATER_COMPLETION_VARIANTS.find(c=>c.kind===kind&&c.rarity===rarity);
 function act(b,who,cards=[]){
@@ -61,6 +82,23 @@ test('Bassa Marea stores discard power; Alta Marea follows on the next own turn'
  const shot=r.events.find(e=>e.cardId===high.id&&Array.isArray(e.impacts));
  assert.ok(shot);assert.equal(shot.impacts[0].nominalDamage,Math.min(high.maxDamage,4*base));
  assert.equal(r.battle.sides.A.provisionalWeaponStatus.lowTide,null);
+});
+test('Next-weapon Water events reach both sides of the official arena with their actual targets',()=>{
+ for(const c of WATER_COMPLETION_VARIANTS.filter(c=>c.kind==='isobar'||c.kind==='lateral')){
+  for(const who of ['A','B']){
+   let battle=createMaglioReviewBattle({cardId:c.id,supports:true,waterCharacter:'active'});
+   if(who==='B')battle=act(battle,'A',[]).battle;
+   const turn=act(battle,who,[0]);
+   const event=turn.events.find(e=>e.kind==='next-weapon-shot'&&e.cardId===c.id);
+   assert.ok(event,c.key);
+   const shots=fleetWeaponProjectiles(turn.events).filter(hit=>hit.cardId===c.id);
+   assert.equal(shots.length,c.kind==='isobar'?2:1,c.key);
+   assert.deepEqual(shots.map(hit=>[hit.who,hit.targetId,hit.actualDamage]),
+    event.impacts.map(hit=>[who,hit.targetId,hit.actualDamage]));
+   assert.ok(shots.every(hit=>hit.fires&&hit.projectileEmitted));
+   if(c.kind==='isobar')assert.equal(shots[1].characterCardId,WATER_REVIEW_CHARACTER_ID);
+  }
+ }
 });
 test('Isobaric Character synergy follows both actual targets into the second own turn',()=>{
  const c=find('isobar','Rara');let b=createMaglioReviewBattle({cardId:c.id,supports:true,waterCharacter:'active'});

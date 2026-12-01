@@ -243,6 +243,18 @@ function recedingSheet(ctx,h,age,reduced){
   ribbon(ctx,pts,u=>Math.sin(Math.PI*u)**.45*(1.9+(1-lag)*1.9),'44,137,171',.28+(1-lag)*.19);
   if(row%3===0)ribbon(ctx,pts.slice(8,21),.55,'223,249,245',.63);
  }
+ // The returning water rolls under its own leading edge.
+ if(h.tier>=2){
+  const edges=h.tier===3?[-1,1]:[1];
+  for(const sign of edges){
+   const lip=Array.from({length:24},(_,j)=>{
+    const u=j/23,fold=Math.sin(u*Math.PI);
+    return {x:4-u*len*.86,y:sign*(span*(.62+fold)+Math.sin(u*11+time)*2.5)};
+   });
+   ribbon(ctx,lip,u=>Math.sin(Math.PI*u)*(h.tier===3?3.5:2.7),'106,194,210',.78);
+   if(h.tier===3)for(const start of [3,11,18])ribbon(ctx,lip.slice(start,start+4),.9,'221,248,244',.85);
+  }
+ }
  for(let i=0;i<(reduced?8:45+h.tier*9);i++){
   const life=(seededUnit(seed,i+1700)+age*.0015)%1,v=(seededUnit(seed,i+1750)-.5)*2;
   droplet(ctx,-len*life-10*life,v*span*(1+life*1.8)+Math.sin(time+i)*1.4,.65+seededUnit(seed,i+1780)*1.3,(1-life)*.76,1.5,v*.3);
@@ -257,6 +269,16 @@ function floodgateSurge(ctx,h,age,reduced){
   ribbon(ctx,pts,u=>Math.sin(Math.PI*u)**.55*(2.5+(1-lag)*4),'27,119,155',.24+(1-lag)*.25);
   if(j<3)ribbon(ctx,pts.slice(4,23),1.1,'221,248,244',.66);
  }
+ if(h.tier===3){
+  // Water spills back from the single overhanging crest in a broken curtain.
+  for(let j=0;j<(reduced?4:9);j++){
+   const falling=Array.from({length:15},(_,i)=>{
+    const u=i/14;
+    return {x:8-j*4-u*(15+j)+Math.sin(u*5+time+j)*2,y:-30+u*u*(36+j*2)};
+   });
+   ribbon(ctx,falling,u=>(1-u)*2.8+.35,j%2?'114,203,218':'190,233,234',.72);
+  }
+ }
  for(let i=0;i<(reduced?9:90+h.tier*16);i++){
   const life=(seededUnit(seed,i+1800)+age*.0016)%1,x=17-life*69,y=-33+life*43+(seededUnit(seed,i+1850)-.5)*25;
   i%3?foam(ctx,x,y,.6+seededUnit(seed,i+1880)*1.5,(1-life)*.65):droplet(ctx,x,y,.8+seededUnit(seed,i+1910)*1.5,(1-life)*.75,1.3);
@@ -268,6 +290,16 @@ function sideChannel(ctx,h,age,reduced){
   const v=(j/(n-1)-.5)*2,pts=Array.from({length:26},(_,i)=>{const u=i/25;return {x:-len*(1-u),y:v*(4+h.tier)+Math.sin(u*7.5-time*.7)*8*(1-u*.35)+Math.sin(u*21-time*2+j)*1.2};});
   ribbon(ctx,pts,u=>(1.1+Math.sin(Math.PI*u)*1.7)*(1-.3*Math.abs(v)),j%3?'55,149,180':'123,210,226',.3);
   if(j%4===0)ribbon(ctx,pts.slice(10,21),.45,'225,249,247',.7);
+ }
+ if(h.tier>=2){
+  const banks=h.tier===3?[-1,1]:[1];
+  for(const bank of banks){
+   const current=Array.from({length:30},(_,j)=>{
+    const u=j/29,curve=h.tier===3?Math.sin(u*9-time*.68):.85;
+    return {x:-len*(1-u),y:Math.sin(u*7.5-time*.7)*8*(1-u*.35)+bank*Math.sin(u*Math.PI)*curve*12};
+   });
+   ribbon(ctx,current,u=>Math.sin(u*Math.PI)*2.4+.4,'132,216,224',.82);
+  }
  }
  for(let i=0;i<(reduced?5:42+h.tier*7);i++){
   const life=(seededUnit(seed,i+1950)+age*.0018)%1,x=-len*life,y=Math.sin(life*7.5-time*.7)*8+(seededUnit(seed,i+1980)-.5)*(8+life*13);
@@ -281,6 +313,16 @@ function isobaricPulse(ctx,h,age,reduced){
   const lag=j/(reduced?4:11),pts=Array.from({length:27},(_,i)=>{const v=i/26*2-1;return {x:9-lag*len+Math.cos(v*2.6-time*1.8)*6+Math.sin(v*11-time*3-lag*8)*3,y:v*(15+h.tier*1.4)*(1-lag*.3)+Math.sin(v*12-time*2+j)*1.7};});
   ribbon(ctx,pts,u=>(1.4+Math.sin(Math.PI*u)*2.3)*(1-lag*.4),j%3?'53,147,178':'148,219,229',.25+(1-lag)*.22);
   if(j<2)for(let k=3;k<25;k+=4)foam(ctx,pts[k].x,pts[k].y,.7+(k%3)*.25,.78);
+ }
+ if(h.tier>=2){
+  const folds=h.tier===3?4:2;
+  for(let j=0;j<folds;j++){
+   const pleat=Array.from({length:21},(_,i)=>{
+    const v=i/10-1,bulge=1-v*v;
+    return {x:6-j*11+bulge*Math.sin(time*.82+j*(h.tier===3?1.8:.65))*11,y:v*(18+3*j)};
+   });
+   ribbon(ctx,pleat,u=>.8+Math.sin(Math.PI*u)*2.2,j%2?'98,197,214':'171,227,233',.77);
+  }
  }
  for(let i=0;i<(reduced?7:57+h.tier*8);i++){
   const life=(seededUnit(seed,i+2060)+age*.002)%1,v=seededUnit(seed,i+2090)*2-1;

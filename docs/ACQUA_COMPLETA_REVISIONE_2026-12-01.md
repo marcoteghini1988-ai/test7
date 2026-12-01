@@ -27,24 +27,49 @@ livelli testo EN/IT separati. Le rarità superiori aggiungono parti fisiche
 alla stessa arma. In battaglia compare il fronte attivato e il colpo liquido
 entra dal bordo inferiore per A o superiore per B, senza proiettili metallici.
 
-La prova usa `OfficialFleetBattle3D` e `resolvePreparedFleetTurn`, con i valori
-del catalogo e i bersagli/HP reali; la pagina `water-review.html` è solo una
-fixture di revisione. Il video di GitHub Actions registra le selezioni e i
-colpi reali; la traccia AAC è composta dai medesimi PCM delle cue Acqua del
-gioco, sincronizzata con le durate del renderer. Non sostituisce la verifica
-aptica sul dispositivo Android.
+## Replay verificato il 1° dicembre 2026
 
-Verifiche locali iniziali: `tsc -b` e build principale riusciti; build della
-pagina di revisione riuscita; sei test mirati sulle 13 varianti, timer della
-Centralina, combo Bassa/Alta e inseguimento Isobarico riusciti. I test ora
-controllano anche che il danno effettivo della partita corrisponda ai fronti:
-Bassa/Alta Marea e l'Ariete evoluto usavano valori provvisori inferiori;
-il ramo di revisione è stato corretto. Due test
-legacy che leggono PNG approvati non erano eseguibili nel checkout parziale
-locale perché quegli asset non erano materializzati; gli altri 294 casi della
-selezione Acqua risultavano superati. Il job `water-complete-review.yml`
-materializza i 13 PNG HD, controlla bordi e aree testo, poi registra la
-battaglia. Il rapporto finale va aggiornato con l'esito effettivo del job.
+Le 13 varianti si attivano nella plancia `OfficialFleetBattle3D`. Il collaudo usa
+il bundle di produzione del ramo di revisione in Chromium e situazioni preparate
+con `resolvePreparedFleetTurn`. Il secondo turno dell’Isobarico riprende dalla
+risoluzione del primo turno e dal successivo passaggio dell’avversario.
+L’Ariete Leggendario conclude il filmato con due turni consecutivi della stessa
+partita, prima dal bordo del giocatore e poi da quello dell’avversario.
+
+Durante il collaudo il danno e il suono di Bassa Marea si attivavano anche
+con il canvas vuoto. Il registro delle animazioni ora legge le sequenze delle
+rarità direttamente dai profili Acqua. Il Condotto e il Disgregatore inviano
+al renderer anche i veri impatti `next-weapon-shot`. L’Isobarico conserva
+bersagli e HP del motore e illumina il Personaggio quando assegna il secondo
+bersaglio. Un test ripercorre il passaggio dagli eventi di combattimento alla
+presentazione sui lati A e B.
+
+I 393 test delle suite Acqua e delle animazioni sono passati, insieme a
+TypeScript e alle build Vite della partita e della pagina di revisione. Nel
+replay sono stati controllati il fronte attivato, i pixel del getto durante
+il volo e l’impatto, la reazione dello scafo e i danni effettivi. La Rara
+Isobarica colpisce i due supporti per 30 HP ciascuno al primo turno e per
+60 HP ciascuno al secondo. L’Ariete Leggendario ha colpito da entrambi i lati.
+La registrazione esporta i fotogrammi della plancia a intervalli di 1/24 di
+secondo. L’audio riproduce i campioni avviati dalla partita con gli stessi
+tempi, volumi, altezze e posizioni stereo. La vibrazione fisica richiede
+una prova sul dispositivo.
+
+Il filmato `Acqua_13_Evoluzioni_Battaglia.mp4` dura 79 secondi, ha 1.896
+fotogrammi a 720 × 1280, video H.264 Main, audio AAC stereo e 15 capitoli.
+Il PDF di revisione mostra un fronte per pagina nell’ordine della tabella
+di riproduzione qui sotto. I 13 PNG inglesi originali da 3072 × 4608 sono
+in `asset-sources/card-reviews/water-complete-20261201/cards-en/`.
+
+| Inizio | Famiglia | Varianti mostrate |
+| --- | --- | --- |
+| 0:00 | Cannone di Bassa Marea | Rara, Epica, Leggendaria |
+| 0:16 | Cannone di Alta Marea | Epica, Leggendaria |
+| 0:27 | Condotto di Marea Laterale | Rara, Epica, Leggendaria |
+| 0:42 | Disgregatore di Pressione Isobarica | Rara ai turni 1 e 2, Epica, Leggendaria |
+| 1:03 | Ariete delle Fosse Abissali | Epica, Leggendaria e risposta dell’avversario |
+
+Il controllo visivo dell’autore è aperto per le 13 varianti.
 
 Per l'integrazione successiva all'approvazione: copiare i fronti EN e le basi
 senza testo nel percorso ufficiale; iscrivere le 13 varianti nel registro

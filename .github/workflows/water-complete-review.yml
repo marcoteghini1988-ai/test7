@@ -70,6 +70,13 @@ jobs:
             !/*/
             /src/**
             /scripts/**
+            /docs/*.json
+            /docs/riferimenti-carte/font/**
+            /public/assets/mother-machines/lince-solare/**
+            /public/assets/fleet-next-cards/*.svg
+            /public/assets/fleet-weapons/**
+            /public/assets/mathfleet/views/*/C02_complete.png
+            /public/assets/mathfleet/views/*/C03_complete.png
             /public/water-review/**
             /public/assets/mathduel/**
             /public/assets/mathfleet/views/player_to_enemy/N00_complete.png
@@ -88,16 +95,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm install --no-save --package-lock=false playwright-core
-      - run: npx playwright-core install ffmpeg
       - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - name: Start official battle review page
+      - name: Test water combat and the cinematic rendering path
+        run: node --test src/waterCompletionIntegration.test.js src/weaponCinematicStyle.test.js
+      - name: Build and serve the official battle with its review controls
         run: |
-          ./node_modules/.bin/vite --host 127.0.0.1 > /tmp/water-vite.log 2>&1 &
+          ./node_modules/.bin/vite build --config vite.water-review.config.mjs
+          cp -R dist-water-review/. public/
+          python3 -m http.server 5173 --bind 127.0.0.1 --directory public >/tmp/water-static.log 2>&1 &
           for attempt in {1..25}; do
-            if curl -fsS 'http://127.0.0.1:5173/water-review.html' > /dev/null; then exit 0; fi
+            if curl -fsS 'http://127.0.0.1:5173/water-review.html' >/dev/null; then exit 0; fi
             sleep 1
           done
-          cat /tmp/water-vite.log
+          cat /tmp/water-static.log
           exit 1
       - name: Record thirteen card evolutions and the second Isobaric turn in the official arena
         run: node scripts/capture-water-complete.mjs
@@ -105,5 +115,8 @@ jobs:
         if: always()
         with:
           name: acqua-completa-battaglia-ufficiale
-          path: artifacts/water-complete-review/
+          path: |
+            artifacts/water-complete-review/Acqua_13_Evoluzioni_Battaglia.mp4
+            artifacts/water-complete-review/results.json
+            artifacts/water-complete-review/*-error.jpg
           if-no-files-found: warn
