@@ -745,6 +745,114 @@
       ],
       "redSha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "da711d5681fc92015f1356d4cb94009dcee185b0d941acbd9974c7be4e09e111",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "7bf76eef77f773d791ce934dded6395df9cc5f4b64b0ded3f9357e7e30866b3f",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "5e6491487701b412410a065ba57fc6bf8da48a8b9df9e3a0d6905d5e87af6524",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "c22a64189e63212a88fb78d8402794fbd3a76024662592c248bd25250dbbaa50",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-compression-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "0611251409e76c28346fbc979e9eb75f48d1538f742157f50392791dae787393",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "643db8b62aa8b085be0e59dc12dae27a373cb4e7b0ce1c63a1d97f74d642cb47",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "113e0f13c687921901ec1a8f5b7b78a74744ef242ded9adf9144156d1e0675c8",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "dfb069d2982b2e613fe681d3dd1779337dc9d49b660dd38da96a092755f2ff70",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "32862a9c2f42bf629af1b989efd7af9bf7185f94ff1c9e7634485237f01b1912",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "94f44d539f42358ec85c192ca4f1ecac5667e757db226c9e84f99257fadc7e6d",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "f01e8b78a1566a6b0fa5742fa683cf0cb37e9cd79a77bbc6971b4df9897e9b6a",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "7b9a5c65eeb97b3d8747bac5d7975bbe1340218790c7f43e59d7ee2b71734a71",
+      "preservedApprovedRevision": true
     }
   ]
 }
