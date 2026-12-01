@@ -36,8 +36,16 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install ffmpeg
       - name: Avvia la plancia reale del progetto
         run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/strategy-vite.log 2>&1 &
+          ./node_modules/.bin/vite --host 127.0.0.1 > /tmp/strategy-vite.log 2>&1 &
           echo $! > /tmp/strategy-vite.pid
+          for attempt in {1..20}; do
+            if curl -fsS 'http://127.0.0.1:5173/strategy-review.html?case=1' > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/strategy-vite.log
+          exit 1
       - name: Gioca dieci Strategie e registra gli effetti
         run: node scripts/capture-strategy-review.mjs
       - uses: actions/upload-artifact@v4
