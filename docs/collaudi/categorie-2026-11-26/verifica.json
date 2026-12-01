@@ -907,6 +907,393 @@
       ],
       "redSha256": "185936bc85ff5649e8aca206eff69bac8a43a7b5d52dac32e1f52de8c2bc3657",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "993406e95c9cafd6607d50d9158226d3176ec131d52cab7a7ac4262db3f3ab98",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "9173375b8ea9c87774be5fce71bb1c9829769f68996a19bf91e6165cf242a89e",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "06db2b9b4c1587d4c5d0c23e746322dcbbd58b6199fecc2c42d326e8468e98b5",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "4f0afea4317c647473a489382d66bae8100a46158a1d94f21879002806b7820b",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "2cf8fa0068c9870cc537c0f930f6a3c6a554e740fed25e5a7d0d19a4a5f61702",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "b94e04e0c3a14833ba429caf92875f85a552de2e87a00335f79ba9be67f7d10b",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "1a81dae701cf0fc8dc9fbe6700c06b2d4fdc35a72de6227312a28a9ed711600e",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "04779f7d21e7dcec612d3a62e4b922db28cc921a2ece2ebeed3dc630a792566b",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "4cd4de7203b375284f415954b9b6906882330c608579f92da97d97fbb72908cb",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "cf13ae273607cde636a335acfd2fe7735275b37a19481219e63888d45db81e8a",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "9b695476ae22462595199d56739698c54673a4c899fa73fe7d03656a5baf8346",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6375d5f0db7f391a42e5eb80e20dd030f1dacb467f185399b2272df27e72afb7",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "096d5d296f38d2643df76a3afe24b0b6b291a524abff34e02952bfee6a1f3819",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6610c405f3f817bf91cda5e48664a34956d4fcee5e920b67e4bfd424e3b0cc85",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "edc40b43282ac4c224c79c9f7184b6579702e69071fc5f146e2eab97aa3e0878",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-scarica-brina",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "b26b34729a1ee6636a363a2f491425f8e8049c5c212f98934a7f3a4dcf0bca2c",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-scarica-brina-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "60f75404cebca16b113a2938e3646c281f48c1c4732fba7adba0b8f0873917b6",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "456f1f96cde12b40736d3b3d6d10b20d8e6d6d2e679c2d1074332b6acf3fa3ed",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "2200e02a9fbe709aca5798d59ce0cccb16f40b28abc7e94c07d065ee5a3ad2a4",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "8b28ace9512e5a201a31d96a1689049bb65d7ea76142ad0d856134918ed4dc0f",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "00ad85738eb491706312bd5baebdfa54f25a7f89d8aa25125a1a67f6528672ab",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "664312934493f25222772b58f2179f161fc4ae92a93717673f532c03a3a2892d",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "705124a9fb2ae68eae5da718f63304889e63574e58198e778fbc988c20ddd06d",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "3e16d26f70238b7f4199ef05b2cb96527f1c0dda4b2f52b64a8b581ad9b7d77f",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "d56184695afd8a629729a722fa2ef32dbf1d015ea7d7998f77422316e3b756d9",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "5e32a25234f890b9664484a8dc4910ab215e41f9e7b99db886c53fb1f8bbab1f",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-r",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "a47e99117c53ad1105d61668c21a8f6912b07e2c89250fd3df53d9b099812666",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "b2e2e3bbf9f07405857a9d4b793bef696e33d469fc941d39fda78a844f1e3e24",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "eeea31dd4a9e185162da922ca09d2ae1bb3c051865106739b0a8f14bbdc3f9b2",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "c4cf340fa36833ed6d7f77e4ee5362e293fe7d0462e7fa88fc4eeeb0434fdedd",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "b2d8a6b74dec8774d9f1a7d965bbda2a5d688ba39809005d7b62aefbb8e10eae",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "5456a4799677eaed10f9a77c8b0c6ec894f7a39e986a0a69e2a276ebf248c7dd",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "e579f099e976cb32423c66174a950d2b2b7327abceca39cfcb144b426fd8e252",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "b9bb02efad671ba5bab58096990c83f0a8e3725749b69280c7bef9f11a97880c",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "ed87566c7a1d0dacbd4100772d5373ae864d96dec1d591a1e5b983ba6b166407",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-base-aerial-01",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "fb6d4a9987753c34b1e7181ce2a3e35a5cca8a92fc707c0cec944d35be211fbf",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-base-aerial-02",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "9e75bc743c4d74bb16df5c0a6d505500834979e33dfe2ab33398cd14f74dfe1b",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-base-aerial-03",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "3e698f6c2e9de0d1ae2a593254c66586372af519e3a5e8b91e1c87fc87907556",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-transferred-aerial-cicloreattore",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "5d3a4b1400bf19d0a1a95545af76c80ed5dcb5e4b5d5efc4178aceb49460a084",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-vortici-ciclonici",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "43d45c6ae897eff453ddf8fe8a91ea21137fb008c3521b6043acbddaef8eb753",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-spinta-eolica",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "ed9ef1df611609a40281d8e71f2c125250816d18f779f6364000b91b143f4e59",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-boato-cosmico",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "9fbda3f86e65059d5a1c8cfcde8130dcab52a12c4e39034adacbf688d11618db",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-convertitore-cinetico",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "df7ea478afee1b20b913219db1d06112720d2b7eff8a799d3b7235978a487160",
+      "preservedApprovedRevision": true
     }
   ]
 }
