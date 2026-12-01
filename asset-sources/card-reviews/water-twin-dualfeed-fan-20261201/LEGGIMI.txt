@@ -1,0 +1,11 @@
+SIX WATER WEAPON CARD PREVIEWS — 1 DECEMBER 2026
+
+Six English PNG fronts, 3072 x 4608 each. Exact official rarity frames and symbols; original AI illustrations.
+
+Twin Hydroballistic Battery: Epic 2 x 43 nominal HP, Legendary 2 x 61, one own turn.
+Dual-Feed Water Cannon: Rare/Epic/Legendary 21/49/70 nominal HP once on each of two consecutive own turns.
+Tidal Fan Diffuser: with 0/1/2 physical Water Energy cards present, up to 1/2/3 targets at 24/18/16 nominal HP each. Energy is not spent. Mother cover bypassed if the mother is among the targets; Defenses still apply.
+
+These six fronts await author visual approval. They are not yet among the 88 approved fronts. Their new battle effects are proposed and await implementation and testing after front approval. The previous five Water R2 effects were approved separately.
+
+Editable text-free bases, EN/IT dictionaries and SVG layers, original illustrations and exact composition recipe are preserved on test7 in asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/.

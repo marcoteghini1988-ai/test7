@@ -1,0 +1,37 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "Central illustrations only; exact official frame composition is separate and deterministic.",
+  "commonConstraints": [
+    "Original complete functional-looking science fantasy game weapon, no real-world engineering diagram.",
+    "Whole connected three-dimensional structure, no handgun, no wall or separate pedestal.",
+    "Landscape 4:3 dark navy studio scene, no text, icons or card border.",
+    "Visible emitted liquid water: moving transparent sheets, white foam, thin fluid ligaments and droplets; not glass, solid blue plates, ice or energy beams.",
+    "Maintain physical previous components through rarity evolution; graphite and bronze Rare, added silver functional pumps/sleeves Epic, added articulated diamond-prism supports Legendary."
+  ],
+  "assets": [
+    {
+      "key": "twin-epic",
+      "prompt": "Edit the approved Rare Twin: preserve both upright reservoirs, bronze/graphite U frame, two articulated barrels and two liquid wave shots; add a substantial silver twin-stage booster pump cassette, silver feeding pipes and silver finned sleeves. Same composition."
+    },
+    {
+      "key": "twin-legendary",
+      "prompt": "Edit that Epic Twin: retain all earlier parts; add an articulated diamond-prism external support truss around the U and tanks with physical metal hinges. Keep two barrels and two fluid wave shots."
+    },
+    {
+      "key": "dualfeed-rare",
+      "prompt": "New original Dual-Feed Water Cannon: one long broad graphite launch tube, two horizontal water cylinders stacked at rear-left, bronze curved inlet conduits joining a single bronze junction, compact integral attachment. One hollow rolling corkscrew stream of foamy liquid water."
+    },
+    {
+      "key": "dualfeed-epic",
+      "prompt": "Edit that Rare cannon: keep both horizontal water tanks, graphite and bronze body and single barrel/stream; add a substantial silver booster pump between reservoirs and junction, silver pipes and a long ribbed silver barrel sleeve."
+    },
+    {
+      "key": "dualfeed-legendary",
+      "prompt": "Edit that Epic cannon: keep the complete earlier body; add articulated clear diamond-prism supports along the long barrel and diagonal strengthening struts from rear to muzzle, with open gaps leaving the silver sleeve visible. Still one water stream."
+    },
+    {
+      "key": "fan-rare",
+      "prompt": "New original Tidal Fan Diffuser: broad squat graphite pressure distributor with a bronze segmented flared mouth, three adjustable hydraulic outlet vanes, an enclosed centrifugal pump at rear-left, rounded clear tank and braided hoses connected into one complete device. One broad fan of flowing water with three lobes, froth and fine spray."
+    }
+  ]
+}

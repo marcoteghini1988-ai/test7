@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-01",
+  "sourceCommit": "c92e27e2979bb32210e8574e43d10c252e8982fe",
+  "status": "preview-only-awaiting-author-approval",
+  "officialReferencesHashVerified": 11,
+  "nativeCardDimensions": [
+    3072,
+    4608
+  ],
+  "art": [
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "key": "twin-epic",
+      "path": "art/twin-epic.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "50838476a79ca8e69973edfa5f7f57ba0e0b5caae3772eaefa30f400b92c20c2"
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "key": "twin-legendary",
+      "path": "art/twin-legendary.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "9d2d9510a5bab7f7ec54580d71c89e6bd9bfb97b36a7ea0581915555d0d19783"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "key": "dualfeed-rare",
+      "path": "art/dualfeed-rare.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "d4691204744c6b7c92e1a446ade555709c144878c98524ec7d11b590ae71db7d"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "key": "dualfeed-epic",
+      "path": "art/dualfeed-epic.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "3e8bc783c51c67a629efee56d6ed251b8d1c20dea0348871a4726adf0d7b5b44"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "key": "dualfeed-legendary",
+      "path": "art/dualfeed-legendary.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "e5114f5e3d978388fd75211471249cf706fc4f9e1b4c75245b1b324e7bd75900"
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea",
+      "key": "fan-rare",
+      "path": "art/fan-rare.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "590516da08c88f9f8e4b8fc996a94adef21bc3914c8001a16ad4fac8f4066c6e"
+    }
+  ],
+  "catalogAndNominalCardsVerified": 6,
+  "localeLayoutsValidated": 12,
+  "minimumFont": 57,
+  "realEnglishAndItalianTextLayers": true,
+  "activeApprovedFronts": 88,
+  "newFrontsActivated": 0,
+  "battleEffectsImplemented": false,
+  "newBattleRecordingCreated": false,
+  "priorFiveWaterR2EffectsApproved": true,
+  "physicalHapticsVerified": false,
+  "nameScreening": {
+    "date": "2026-12-01",
+    "proposedEnglishNames": [
+      "Dual-Feed Water Cannon",
+      "Tidal Fan Diffuser"
+    ],
+    "queries": [
+      "\"Dual-Feed Water Cannon\" game",
+      "\"Tidal Fan Diffuser\" game"
+    ],
+    "result": "No exact complete card-name match observed in the returned search results; descriptive proposals only. Not a trademark registration search or exclusive-availability guarantee."
+  }
+}

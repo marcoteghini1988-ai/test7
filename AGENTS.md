@@ -31,10 +31,17 @@ Dopo il video R2 di 1:13 con i cinque effetti Acqua l’autore ha risposto
 senza rigenerare fronti o effetti. Il loro profilo non è più in review.
 Torretta Fuoco L esclusa dalla ripresa: resta in attesa di giudizio.
 La revisione 1 Acqua resta respinta. Nessun test fisico dell’aptica.
-Prossimo lotto di sei fronti Acqua: Gemellata E/L, Idrocannone a Doppia
-Mandata R/E/L, Diffusore di Marea a Ventaglio R. Recuperare valori e
-meccaniche reali, mostrare anteprime complete prima dell’attivazione;
-registro approvato ancora a 88. Effetti unici fra famiglie; evoluzioni coerenti.
+Pronte sei anteprime Acqua: Gemellata E/L (2×43/61 HP), Idrocannone a Doppia
+Mandata R/E/L (21/49/70 HP in ciascuno di due turni propri), Diffusore di Marea
+R (24/18/16 HP su fino a 1/2/3 bersagli con 0/1/2 Carte Energia Acqua fisiche,
+non consumate; Difese valide, copertura madre ignorata quando bersagliata).
+PNG 3072×4608 nelle cornici originali, arte AI distinta e progressiva,
+SVG/JSON EN/IT separati. Queste sei immagini aspettano il giudizio dell’autore:
+nessun fronte nuovo attivato, registro ancora a 88. Gli effetti delle nuove
+varianti sono proposti, non creati o collaudati; dopo i fronti realizzare e
+mostrare le animazioni nella battaglia ufficiale. Ricetta e originali:
+asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/.
+Stato: docs/LOTTO_ACQUA_GEMELLATA_MANDATA_DIFFUSORE_2026-12-01.md.
 
 ## Acqua: revisione 1 respinta, revisione 2 collaudata — 30/11/2026
 

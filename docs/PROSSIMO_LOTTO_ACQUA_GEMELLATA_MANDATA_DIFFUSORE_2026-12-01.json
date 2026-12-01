@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-01",
+  "sourceCommit": "c92e27e2979bb32210e8574e43d10c252e8982fe",
+  "defaultLocale": "en",
+  "frontsApproved": false,
+  "directionsApproved": false,
+  "reviewOnly": true,
+  "cards": [
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "key": "twin-epic",
+      "kind": "twin",
+      "elementId": "refrigerant",
+      "rarity": "Epica",
+      "raritySlug": "epica",
+      "label": "EPIC",
+      "baseDamage": 43,
+      "durationTurns": 1,
+      "shotCount": 2,
+      "nameEnProposed": "Twin Hydroballistic Battery",
+      "artPath": "art/twin-epic.png"
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "key": "twin-legendary",
+      "kind": "twin",
+      "elementId": "refrigerant",
+      "rarity": "Leggendaria",
+      "raritySlug": "leggendaria",
+      "label": "LEGENDARY",
+      "baseDamage": 61,
+      "durationTurns": 1,
+      "shotCount": 2,
+      "nameEnProposed": "Twin Hydroballistic Battery",
+      "artPath": "art/twin-legendary.png"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "key": "dualfeed-rare",
+      "kind": "dualfeed",
+      "elementId": "refrigerant",
+      "rarity": "Rara",
+      "raritySlug": "rara",
+      "label": "RARE",
+      "baseDamage": 21,
+      "durationTurns": 2,
+      "shotCount": 1,
+      "nameEnProposed": "Dual-Feed Water Cannon",
+      "artPath": "art/dualfeed-rare.png"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "key": "dualfeed-epic",
+      "kind": "dualfeed",
+      "elementId": "refrigerant",
+      "rarity": "Epica",
+      "raritySlug": "epica",
+      "label": "EPIC",
+      "baseDamage": 49,
+      "durationTurns": 2,
+      "shotCount": 1,
+      "nameEnProposed": "Dual-Feed Water Cannon",
+      "artPath": "art/dualfeed-epic.png"
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "key": "dualfeed-legendary",
+      "kind": "dualfeed",
+      "elementId": "refrigerant",
+      "rarity": "Leggendaria",
+      "raritySlug": "leggendaria",
+      "label": "LEGENDARY",
+      "baseDamage": 70,
+      "durationTurns": 2,
+      "shotCount": 1,
+      "nameEnProposed": "Dual-Feed Water Cannon",
+      "artPath": "art/dualfeed-legendary.png"
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea",
+      "key": "fan-rare",
+      "kind": "fan",
+      "elementId": "refrigerant",
+      "rarity": "Rara",
+      "raritySlug": "rara",
+      "label": "RARE",
+      "baseDamage": 24,
+      "durationTurns": 1,
+      "shotCount": 1,
+      "nameEnProposed": "Tidal Fan Diffuser",
+      "artPath": "art/fan-rare.png",
+      "damageTiers": [
+        24,
+        18,
+        16
+      ],
+      "energyPhysicalCardCounts": [
+        0,
+        1,
+        2
+      ],
+      "energyConsumed": false,
+      "maxTargets": 3
+    }
+  ],
+  "existingCatalogCompared": "docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json",
+  "effectDirections": {
+    "twin": "Extend the approved Rare breaking whitewater fronts without changing the two real hits. Epic adds aerated rolling folds; Legendary counter-rolling whitewater skins, not new impacts.",
+    "dualfeed": "One helically rolling hollow water stream on each of two own turns, then a short twisting hydraulic splash. Different from narrow Abyssal stream and broad Twin waves.",
+    "fan": "A spreading water sheet with 1/2/3 distinct lobes following only actual engine targets at the real 0/1/2 physical Water Energy card tiers. No invented cost."
+  },
+  "activeFrontCount": 88,
+  "effectUserApproved": false,
+  "liveEffectsImplemented": false,
+  "stackblitzVerified": false,
+  "artworkCreated": true,
+  "effectDirectionsStatus": "proposed-only",
+  "deliverables": {
+    "Sei_Carte_Acqua_EN.png": "https://chatgpt.com/library?file_id=libfile_201f6647967c8191bd3c3b1f49155ccc&account_id=personal",
+    "weapon-confirmed-refrigerant-gemellata-rarity-e.png": "https://chatgpt.com/library?file_id=libfile_3061208b2ad081918847701f9ef2ddf1&account_id=personal",
+    "weapon-confirmed-refrigerant-gemellata-rarity-l.png": "https://chatgpt.com/library?file_id=libfile_6dbead9863b88191b028137efb53f8c7&account_id=personal",
+    "weapon-designed-refrigerant-idrocannone-doppia-mandata.png": "https://chatgpt.com/library?file_id=libfile_d95e76ff2bcc8191a7330c8d9bf576a6&account_id=personal",
+    "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png": "https://chatgpt.com/library?file_id=libfile_5f67ed1988f48191a59763e90bfde2cd&account_id=personal",
+    "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png": "https://chatgpt.com/library?file_id=libfile_31bde70db48481919f4aa4e46a067ecc&account_id=personal",
+    "weapon-designed-refrigerant-diffusore-marea.png": "https://chatgpt.com/library?file_id=libfile_8b96d64757e88191ac1b5976c61d53fd&account_id=personal",
+    "Sei_Carte_Acqua_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_41943fdbeb6881919108b93775658ec3&account_id=personal"
+  },
+  "integrationState": "six-front-previews-awaiting-author-review",
+  "englishNamesStatus": "descriptive-proposals-pending-author-review"
+}
