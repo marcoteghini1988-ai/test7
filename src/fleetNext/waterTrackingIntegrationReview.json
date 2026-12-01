@@ -5,8 +5,8 @@
   "frontsApproved": true,
   "mainIntegrationAuthorized": true,
   "effectCreationAuthorized": true,
-  "effectUserApproved": false,
-  "effectReviewStatus": "implemented-live-verified-awaiting-author-review",
+  "effectUserApproved": true,
+  "effectReviewStatus": "author-approved",
   "stackblitzVerified": true,
   "activeFronts": 100,
   "cards": [
@@ -139,6 +139,37 @@
       "libraryFileId": "libfile_f1b028fc7db081919dbd6574b2f0d402",
       "url": "https://chatgpt.com/library?file_id=libfile_f1b028fc7db081919dbd6574b2f0d402&account_id=personal",
       "filename": "Acqua_Diffusore_Torretta_Ariete_Originale_20261201.webm"
+    },
+    "compatibilityVideo": {
+      "libraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+      "url": "https://chatgpt.com/library?file_id=libfile_2cfc4c7ce3388191960c3450225b70cf&account_id=personal",
+      "filename": "Effetti_Acqua_Compatibile_20261201.mp4",
+      "width": 720,
+      "height": 1280,
+      "videoCodec": "H.264 Constrained Baseline 3.1",
+      "audioCodec": "AAC LC",
+      "durationSeconds": 187.335011
     }
+  },
+  "effectApproval": {
+    "date": "2026-12-01",
+    "quote": "ok",
+    "reviewedVideoLibraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+    "reviewedSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+    "derivedFromVideoLibraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+    "scope": [
+      "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "weapon-designed-refrigerant-torretta-crioguidata",
+      "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "weapon-designed-refrigerant-ariete-fosse"
+    ]
+  },
+  "approvalValidation": {
+    "waterProfilesChecked": 17,
+    "reviewScopeChecked": 6,
+    "registryFrontsAtApproval": 135,
+    "passed": true
   }
 }

@@ -1,6 +1,8 @@
 # Collaudo Acqua — Diffusore, Torretta, Ariete — 1 dicembre 2026
 
-I sei fronti approvati con «ok, gli effetti?» sono attivi in test7. I nuovi effetti sono implementati e verificati dal vivo; il giudizio visivo dell’autore resta da ricevere. I precedenti undici effetti Acqua approvati conservano il loro stato.
+I sei fronti approvati con «ok, gli effetti?» sono attivi in test7. I nuovi effetti sono implementati, verificati dal vivo e approvati dall’autore con «ok» dopo il video MP4 compatibile. I precedenti undici effetti Acqua approvati conservano il loro stato.
+
+[Video MP4 compatibile approvato](https://chatgpt.com/library?file_id=libfile_2cfc4c7ce3388191960c3450225b70cf&account_id=personal) — stessa registrazione e stesso audio, ricodificati H.264 Baseline/AAC per la riproduzione.
 
 ## Prova reale
 

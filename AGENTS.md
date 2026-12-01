@@ -18,7 +18,7 @@ fronti approvati con anteprime o forme generiche; StackBlitz resta il monitor
 del codice salvato su GitHub.
 
 
-## Diffusore / Torretta / Ariete — sei fronti approvati, effetti collaudati
+## Diffusore / Torretta / Ariete — fronti ed effetti approvati
 
 L’autore ha risposto «ok, gli effetti?» alle sei anteprime: i fronti sono
 approvati e il loro inserimento è autorizzato. Non rigenerare le immagini,
@@ -32,7 +32,7 @@ vero bonus Personaggio su un altro bersaglio; Ariete R emette un unico
 impulso idraulico largo e deformabile. Risorse e Personaggio coinvolti sono
 rappresentati sulle carte; suoni originali e aptica seguono gli stessi
 contatti degli scafi. Valori, costi, durata e bersagli del motore invariati.
-Gli effetti nuovi sono collaudati dal vivo e in attesa del giudizio dell’autore;
+L’autore ha approvato i sei effetti con «ok» dopo il video MP4 compatibile;
 non confonderli con i precedenti undici Acqua approvati. Nessuna prova fisica
 della vibrazione. Stato: src/fleetNext/waterTrackingIntegrationReview.json.
 
@@ -48,8 +48,14 @@ Video reale con audio, velocità originale, 3:07 e nomi dei casi:
 https://chatgpt.com/library?file_id=libfile_1422184556b48191b85d9b768c9c5f54&account_id=personal
 Originale integrale:
 https://chatgpt.com/library?file_id=libfile_f1b028fc7db081919dbd6574b2f0d402&account_id=personal
-Non chiedere di nuovo approvazione dei fronti. Gli effetti di questo video
-non sono ancora approvati dall’autore; non anticiparne il giudizio.
+Approvazione effetti ricevuta con «ok» il 01/12/2026 sul video compatibile:
+https://chatgpt.com/library?file_id=libfile_2cfc4c7ce3388191960c3450225b70cf&account_id=personal
+Il profilo delle sei varianti non è più in review. Conservare i 17 casi reali
+e gli stessi PNG approvati; nessuna nuova conferma sul medesimo lotto.
+L’Acqua ha ora 17 fronti/effetti approvati; il registro generale, inclusa
+l’integrazione Ghiaccio dell’altra chat, conta 135 fronti.
+Prossime evoluzioni sicuramente mancanti: Ariete Acqua E/L. Bassa/Alta
+Marea hanno ancora profili e rarità da definire: non inventarli nel nuovo lotto.
 
 
 ## Prossime sei anteprime Acqua — 01/12/2026
@@ -70,8 +76,8 @@ Abyssal Hydraulic Ram. Conservare gli ID: la Torretta ha un ID storico
 Sei fronti 3072×4608 nelle cornici originali, arte AI 1448×1086 distinta e
 progressiva, testi EN/IT indipendenti. Undici sorgenti e dodici layout
 verificati; 15 scenari offline confermano i valori stampati. Registro
-attivo a 100 dopo il nuovo inserimento. Gli effetti sono implementati e
-sono collaudati live e attendono il giudizio visivo dell’autore. Non mostrare il video del lotto precedente come prova di
+attivo a 100 dopo il nuovo inserimento. Gli effetti sono implementati,
+collaudati live e approvati dall’autore con «ok» dopo il video compatibile. Non mostrare il video del lotto precedente come prova di
 queste sei carte. Stato e collegamenti alle immagini:
 `docs/LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.md`.
 Ricetta, sei originali AI e prompt:

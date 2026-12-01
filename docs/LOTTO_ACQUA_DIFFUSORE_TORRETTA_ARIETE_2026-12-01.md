@@ -1,4 +1,4 @@
-> Stato corrente: i sei fronti sono approvati con «ok, gli effetti?» e attivi nel registro a 100. Effetti implementati e collaudati live; il giudizio dell’autore sul nuovo video è ancora da ricevere. Stato: `src/fleetNext/waterTrackingIntegrationReview.json`.
+> Stato corrente: i sei fronti sono approvati con «ok, gli effetti?» e attivi nel registro a 100. Effetti implementati, collaudati live e approvati dall’autore con «ok» dopo il video compatibile. Stato: `src/fleetNext/waterTrackingIntegrationReview.json`.
 
 # Sei carte Acqua — Diffusore, Torretta, Ariete — 1 dicembre 2026
 
@@ -23,7 +23,7 @@ I nomi inglesi sono quelli dei fronti approvati; gli ID restano quelli del catal
 
 [Video dei 17 casi, 3:07 con audio](https://chatgpt.com/library?file_id=libfile_1422184556b48191b85d9b768c9c5f54&account_id=personal) · [Registrazione originale](https://chatgpt.com/library?file_id=libfile_f1b028fc7db081919dbd6574b2f0d402&account_id=personal).
 
-915 sorgenti StackBlitz dal commit `ed3eb56de6f7d7bad80109aa310674ea825ca4a9`, sei varianti, 57 proiettili A/B, due slot, veri livelli Energia e Personaggio assente/attivo/scaduto. Difese, madre, bersaglio bonus assente e distruzione del supporto inclusi. Contatti e reazioni degli scafi osservati per le tre famiglie; nessun errore applicativo durante la registrazione. 177 nuovi test e 680 regressioni passati, TypeScript/Vite/struttura riusciti. Esclusioni e limiti del CI generale in `docs/collaudi/water-tracking-2026-12-01/VERIFICA.md`. Nessun giudizio dell’autore sugli effetti nuovi viene anticipato.
+915 sorgenti StackBlitz dal commit `ed3eb56de6f7d7bad80109aa310674ea825ca4a9`, sei varianti, 57 proiettili A/B, due slot, veri livelli Energia e Personaggio assente/attivo/scaduto. Difese, madre, bersaglio bonus assente e distruzione del supporto inclusi. Contatti e reazioni degli scafi osservati per le tre famiglie; nessun errore applicativo durante la registrazione. 177 nuovi test e 680 regressioni passati, TypeScript/Vite/struttura riusciti. Esclusioni e limiti del CI generale in `docs/collaudi/water-tracking-2026-12-01/VERIFICA.md`. L’autore ha approvato i sei effetti con «ok» dopo la consegna del [video MP4 compatibile](https://chatgpt.com/library?file_id=libfile_2cfc4c7ce3388191960c3450225b70cf&account_id=personal).
 
 ## Grafica e verifiche
 

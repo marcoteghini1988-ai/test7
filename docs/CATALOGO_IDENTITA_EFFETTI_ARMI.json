@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 94,
+  "activeVariants": 100,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -934,9 +934,9 @@
       "kind": "tidal-spreading-water-fan",
       "label": "Tidal Fan Diffuser",
       "elementId": "refrigerant",
-      "status": "R-approved-E-L-live-verified-awaiting-author-review",
+      "status": "author-approved",
       "frontsApproved": true,
-      "effectsApproved": false,
+      "effectsApproved": true,
       "cards": [
         {
           "id": "weapon-designed-refrigerant-diffusore-marea",
@@ -946,12 +946,12 @@
         {
           "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
           "rarity": "Epica",
-          "effectApproved": false
+          "effectApproved": true
         },
         {
           "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
           "rarity": "Leggendaria",
-          "effectApproved": false
+          "effectApproved": true
         }
       ],
       "identity": {
@@ -978,39 +978,84 @@
         ]
       },
       "approvedEffectCards": [
-        "weapon-designed-refrigerant-diffusore-marea"
-      ],
-      "pendingEffectCards": [
+        "weapon-designed-refrigerant-diffusore-marea",
         "weapon-designed-refrigerant-diffusore-marea-rarity-e",
         "weapon-designed-refrigerant-diffusore-marea-rarity-l"
       ],
+      "pendingEffectCards": [],
       "newVariantsReview": "src/fleetNext/waterTrackingIntegrationReview.json",
       "newVariantsStackblitzVerified": true,
-      "newVariantsVerification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
+      "newVariantsVerification": "docs/collaudi/water-tracking-2026-12-01/verifica.json",
+      "effectApprovals": [
+        {
+          "date": "2026-12-01",
+          "quote": "ok procedi",
+          "reviewedVideoLibraryFileId": "libfile_39a312c641a8819196495831d2791129",
+          "reviewedSourceCommit": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+          "scope": [
+            "weapon-confirmed-refrigerant-gemellata-rarity-e",
+            "weapon-confirmed-refrigerant-gemellata-rarity-l",
+            "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+            "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+            "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+            "weapon-designed-refrigerant-diffusore-marea"
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "quote": "ok",
+          "reviewedVideoLibraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+          "reviewedSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+          "derivedFromVideoLibraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+          "scope": [
+            "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+            "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+            "weapon-designed-refrigerant-torretta-crioguidata",
+            "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+            "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+            "weapon-designed-refrigerant-ariete-fosse"
+          ]
+        }
+      ],
+      "newVariantsEffectApproval": {
+        "date": "2026-12-01",
+        "quote": "ok",
+        "reviewedVideoLibraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+        "reviewedSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+        "derivedFromVideoLibraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+        "scope": [
+          "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+          "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+          "weapon-designed-refrigerant-torretta-crioguidata",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+          "weapon-designed-refrigerant-ariete-fosse"
+        ]
+      }
     },
     {
       "familyId": "weapon-designed-refrigerant-torretta-crioguidata",
       "kind": "steering-liquid-water-jet",
       "label": "Hydrotracking Turret",
       "elementId": "refrigerant",
-      "status": "implemented-live-verified-awaiting-author-review",
+      "status": "author-approved",
       "frontsApproved": true,
-      "effectsApproved": false,
+      "effectsApproved": true,
       "cards": [
         {
           "id": "weapon-designed-refrigerant-torretta-crioguidata",
           "rarity": "Rara",
-          "effectApproved": false
+          "effectApproved": true
         },
         {
           "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
           "rarity": "Epica",
-          "effectApproved": false
+          "effectApproved": true
         },
         {
           "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
           "rarity": "Leggendaria",
-          "effectApproved": false
+          "effectApproved": true
         }
       ],
       "identity": {
@@ -1021,21 +1066,36 @@
       },
       "review": "src/fleetNext/waterTrackingIntegrationReview.json",
       "stackblitzVerified": true,
-      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
+      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json",
+      "effectApproval": {
+        "date": "2026-12-01",
+        "quote": "ok",
+        "reviewedVideoLibraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+        "reviewedSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+        "derivedFromVideoLibraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+        "scope": [
+          "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+          "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+          "weapon-designed-refrigerant-torretta-crioguidata",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+          "weapon-designed-refrigerant-ariete-fosse"
+        ]
+      }
     },
     {
       "familyId": "weapon-designed-refrigerant-ariete-fosse",
       "kind": "hydraulic-water-ram",
       "label": "Abyssal Hydraulic Ram",
       "elementId": "refrigerant",
-      "status": "implemented-live-verified-awaiting-author-review",
+      "status": "author-approved",
       "frontsApproved": true,
-      "effectsApproved": false,
+      "effectsApproved": true,
       "cards": [
         {
           "id": "weapon-designed-refrigerant-ariete-fosse",
           "rarity": "Rara",
-          "effectApproved": false
+          "effectApproved": true
         }
       ],
       "identity": {
@@ -1046,7 +1106,22 @@
       },
       "review": "src/fleetNext/waterTrackingIntegrationReview.json",
       "stackblitzVerified": true,
-      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
+      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json",
+      "effectApproval": {
+        "date": "2026-12-01",
+        "quote": "ok",
+        "reviewedVideoLibraryFileId": "libfile_2cfc4c7ce3388191960c3450225b70cf",
+        "reviewedSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+        "derivedFromVideoLibraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+        "scope": [
+          "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+          "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+          "weapon-designed-refrigerant-torretta-crioguidata",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+          "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+          "weapon-designed-refrigerant-ariete-fosse"
+        ]
+      }
     }
   ],
   "workflow": [

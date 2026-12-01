@@ -26,7 +26,7 @@ function run(c,options={},who='A'){
 }
 for(const c of WATER_TRACKING_VARIANTS)for(const who of ['A','B'])for(const slot of [0,1])for(const supportCount of [0,1,2])test(`${c.key} ${who}, slot ${slot}, ${supportCount} supports: real target, liquid profile and restored hull`,()=>{
  const r=run(c,{slot,supports:supportCount>0,supportCount},who);assert.equal(r.shots.length,1);
- const s=r.shots[0],p=weaponEffectProfile(c.id,s);assert.ok(s.fires&&s.projectileEmitted&&s.actualDamage>0);assert.equal(s.machineSlot,slot);assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.ok(p.approved&&p.visualReviewPending);assert.equal(p.authorEffectApproval,'awaiting-review');assert.equal(p.elementNature,'liquid-water');assert.equal(s.appliedPower,c.baseDamage);
+ const s=r.shots[0],p=weaponEffectProfile(c.id,s);assert.ok(s.fires&&s.projectileEmitted&&s.actualDamage>0);assert.equal(s.machineSlot,slot);assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.ok(p.approved&&!p.visualReviewPending);assert.equal(p.authorEffectApproval,'approved');assert.equal(p.elementNature,'liquid-water');assert.equal(s.appliedPower,c.baseDamage);
  const from=weaponLaunchOrigin(s),h=waterWeaponVisualHit(p,s,from),to={x:225,y:who==='A'?240:560};assert.ok(who==='A'?from.y>800:from.y<0);assert.deepEqual(waterWeaponFlightPoint(h,0,to),{x:from.x,y:from.y});assert.deepEqual(waterWeaponFlightPoint(h,p.flightMs,to),to);
  assert.ok(Object.values(weaponImpactHullFrame(p,s,p.impactMs+1)).every(n=>n===0));assert.ok(weaponImpactHullFrame(p,s,80).thrust>0);assert.equal(weaponImpactHullFrame(p,s,80,{reduced:true}).thrust,0);assert.deepEqual(r.before.energyPile,r.battle.sides[who].energyPile);assert.ok(weaponResolutionMs(r.events)>2800);
 });
@@ -46,7 +46,7 @@ for(const c of WATER_TRACKING_VARIANTS)for(const who of ['A','B'])test(`${c.key}
  const off=run(c,{blocked:true,energyCards:2,waterCharacter:'active'},who);assert.equal(off.shots.filter(s=>s.fires).length,0);assert.ok(off.shots.every(s=>!s.projectileEmitted));assert.deepEqual(off.before.energyPile,off.battle.sides[who].energyPile);
 });
 test('Approved front/base PNGs are exact originals, with EN/IT layers and the real catalog Character',()=>{
- assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);assert.equal(review.effectUserApproved,false);assert.equal(card(WATER_REVIEW_CHARACTER_ID).kind,'character');
+ assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);assert.equal(review.effectUserApproved,true);assert.deepEqual([...review.effectApproval.scope].sort(),WATER_TRACKING_VARIANTS.map(c=>c.id).sort());assert.equal(card(WATER_REVIEW_CHARACTER_ID).kind,'character');
  for(const c of review.cards){for(const a of [c.front,c.textBase]){const bytes=readFileSync(a.path);assert.equal(bytes.length,a.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256);assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.ok(cardTextFields(c.id,lang).every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}assert.equal(localizedCardText(card(c.id),'en').category,'WEAPON');}
 });
 test('All new Water paths and contacts stay finite and balanced for either side, shields, zero damage and reduced motion',()=>{
