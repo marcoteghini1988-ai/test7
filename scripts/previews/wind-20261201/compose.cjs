@@ -76,7 +76,8 @@ async function compose(c){
  }
 }
 (async()=>{fs.mkdirSync(out,{recursive:true});const chosen=production?null:process.argv[3]?.split(',');
- const cards=manifest.cards.filter(c=>production?c.familyId===c.id:!chosen||chosen.includes(c.id));
+ const cards=manifest.cards.filter(c=>production?c.familyId===c.id:
+  (!chosen||chosen.includes(c.id))&&(chosen||fs.existsSync(path.join(root,c.artPath))));
  if(production&&cards.length!==8)throw Error('Expected exactly eight reviewed, existing Wind families');
  const rows=[];for(const c of cards){const row=await compose(c);if(row)rows.push(row);}
  if(production){

@@ -103,9 +103,10 @@ fornisce l'unica fonte di danni, bersagli, costi e durata.
   La Lancia di Pressione Lamellare ha anche la prima evoluzione Rara illustrata
   con stabilizzatori aggiunti e scia trasparente. Sono dunque **undici fronti
   di revisione**, non dieci famiglie complete nelle quattro rarità.
-  `asset-sources/card-reviews/wind-20261201/` contiene i sorgenti artistici,
-  il manifesto testuale e le anteprime; il compositore produce i PNG HD e
-  gli SVG testuali separati. Dopo «ok inseriamole», **solo i primi fronti
+  Le undici illustrazioni di revisione esistono nel lavoro locale; su GitHub
+  sono pubblicati i sorgenti e le anteprime degli **otto fronti approvati**,
+  insieme al manifesto testuale. Il compositore produce i PNG HD e gli SVG
+  testuali separati. Dopo «ok inseriamole», **solo i primi fronti
   delle otto famiglie già giocabili** sono stati promossi a 3072×4608 in
   `public/assets/fleet-weapon-fronts/` e registrati in
   `src/fleetNext/approvedWeaponIntegration.json`. Ciascuno conserva la base
@@ -124,8 +125,8 @@ fornisce l'unica fonte di danni, bersagli, costi e durata.
   della partita e un mazzo deterministico. Dopo la correzione richiesta,
   il fronte della carta attivata parte dalla mano, appare ingrandito e
   raggiunge lo slot prima del colpo, come per le carte già approvate.
-  Il banco di prova usa ora i fronti ufficiali per le otto carte promosse;
-  `reviewCardFacePath` rimane per le varianti ancora in revisione.
+  Il banco di prova offre ora soltanto gli otto fronti ufficiali promossi;
+  le rarità e le proposte non approvate non compaiono nel selettore.
   Il montaggio verticale H.264/AAC di 40,3 s comprende le otto sequenze,
   identifica i fronti e riproduce i suoni dagli stessi profili del gioco.
   È un montaggio di riprese locali: non è una partita PvP
