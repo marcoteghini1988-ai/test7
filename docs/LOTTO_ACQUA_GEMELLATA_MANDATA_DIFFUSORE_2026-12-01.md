@@ -1,4 +1,4 @@
-> Stato corrente: sei fronti approvati con «ok, gli effetti?», registro a 94. Effetti e audio implementati e collaudati nella battaglia ufficiale StackBlitz; il giudizio visivo dell’autore sui nuovi effetti resta da ricevere. Stato: `src/fleetNext/waterFlowIntegrationReview.json`.
+> Stato corrente: sei fronti approvati con «ok, gli effetti?», registro a 94. Effetti e audio implementati e collaudati nella battaglia ufficiale StackBlitz; i nuovi effetti sono approvati con «ok procedi» sul video da 2:24. Stato: `src/fleetNext/waterFlowIntegrationReview.json`.
 
 # Sei carte Acqua e relativi effetti — 1 dicembre 2026
 
@@ -21,7 +21,7 @@ Gemellata E aggiunge pompa e manicotti in argento alla Rara; L conserva questi e
 
 Cornici Arma rosse originali 3072×4608, simboli originali e font originale. Undici riferimenti verificati per hash. Le sei illustrazioni AI selezionate sono conservate con hash e genealogia; le loro risoluzioni native sono dichiarate in `verification.json`, senza confonderle con il formato dei fronti. Basi senza testo, SVG e dizionari EN/IT separati. Dodici impaginazioni verificate senza overflow, carattere minimo 57. Nessun asset approvato sovrascritto.
 
-## Effetti implementati e collaudati, in attesa del giudizio visivo
+## Effetti implementati, collaudati e approvati
 
 - Gemellata E/L: sviluppano i due fronti di acqua R2 approvati, con pieghe aerate e schiuma più articolata, mantenendo due soli contatti reali.
 - Idrocannone: flusso elicoidale cavo e mobile, con spruzzo torsionale al contatto; un’attivazione per turno, ripetuta soltanto dal vero secondo turno del motore. Diverso dal getto Abissale e dalle due onde Gemellate.
@@ -41,4 +41,4 @@ Collaudo StackBlitz sul commit `6aec5f28461328c54ea6d1dae3191cabbc15fcae`, 907 s
 
 [Confronto delle sei carte](https://chatgpt.com/library?file_id=libfile_201f6647967c8191bd3c3b1f49155ccc&account_id=personal) · [Sei PNG HD](https://chatgpt.com/library?file_id=libfile_41943fdbeb6881919108b93775658ec3&account_id=personal). Ogni PNG individuale è elencato nel manifesto JSON.
 
-Ricetta: `asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/`. Contiene compositore, testi, originali delle illustrazioni, riferimenti e verifiche. La preparazione verificata è `scripts/restore-water-flow-fronts.mjs`; tutti i dodici PNG originali sono già presenti su GitHub e ne sono stati controllati gli hash. I nomi inglesi delle due nuove famiglie sono descrittivi: il controllo web preliminare non ha rilevato identità esatte, senza garanzia di esclusività o certificazione marchi. L’approvazione dei fronti e il collaudo tecnico non equivalgono al giudizio dell’autore sui nuovi effetti.
+Ricetta: `asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/`. Contiene compositore, testi, originali delle illustrazioni, riferimenti e verifiche. La preparazione verificata è `scripts/restore-water-flow-fronts.mjs`; tutti i dodici PNG originali sono già presenti su GitHub e ne sono stati controllati gli hash. I nomi inglesi delle due nuove famiglie sono descrittivi: il controllo web preliminare non ha rilevato identità esatte, senza garanzia di esclusività o certificazione marchi. Il successivo giudizio dell’autore sul video, «ok procedi», approva esplicitamente questi sei effetti.

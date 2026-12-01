@@ -1,6 +1,6 @@
 # Sei nuove varianti Acqua — collaudo del 1 dicembre 2026
 
-Fronti approvati con «ok, gli effetti?». Effetti creati e tecnicamente collaudati; il nuovo risultato visivo attende il giudizio dell’autore. I cinque effetti Acqua R2 precedenti restano approvati. Nessuna modifica a danni, costi, durata, numero di colpi o copertura.
+Fronti approvati con «ok, gli effetti?». Effetti creati, tecnicamente collaudati e poi approvati dall’autore con «ok procedi» sul video da 2:24. I cinque effetti Acqua R2 precedenti restano approvati. Nessuna modifica a danni, costi, durata, numero di colpi o copertura.
 
 ## Risultato osservato
 
@@ -8,7 +8,7 @@ Battaglia ufficiale StackBlitz, codice e immagini del commit `6aec5f28461328c54e
 
 Gemellata E/L: due fronti di acqua aerata, due contatti effettivi. Doppia Mandata R/E/L: un flusso avvolto per turno; il secondo giro è ottenuto continuando realmente A/B, non duplicando una ripresa. Diffusore: uno, due o tre lobi sui veri bersagli con zero, una o due Carte Energia fisiche. Una sola Energia Rara da due cariche produce soltanto due bersagli. Con Difesa il bersaglio protetto riceve zero danni; con un supporto a 1 HP la Gemellata lo distrugge e indirizza il secondo colpo al supporto vivo. Lo slot 2 è incluso.
 
-Le reazioni degli scafi e gli spruzzi usano lo stesso contatto e si ripristinano. Il confronto visivo è stato effettuato sui fotogrammi della registrazione reale; questo è un collaudo tecnico, non una certificazione di realismo né l’approvazione dell’autore.
+Le reazioni degli scafi e gli spruzzi usano lo stesso contatto e si ripristinano. Il confronto visivo è stato effettuato sui fotogrammi della registrazione reale; il collaudo tecnico e il successivo giudizio dell’autore restano registrati separatamente.
 
 ## Valori controllati
 

@@ -1,5 +1,6 @@
 import rows from './fleetNext/abyssTwinCards20261130.json' with {type:'json'};
 import flowRows from './fleetNext/waterFlowCards20261201.json' with {type:'json'};
+import flowReview from './fleetNext/waterFlowIntegrationReview.json' with {type:'json'};
 export const WATER_FLOW_VARIANTS=Object.freeze(flowRows.map(Object.freeze));
 export const WATER_WEAPON_VARIANTS=Object.freeze([...rows,...WATER_FLOW_VARIANTS].map(Object.freeze));
 export const WATER_WEAPON_CARD_IDS=Object.freeze(WATER_WEAPON_VARIANTS.map(c=>c.id));
@@ -9,7 +10,8 @@ export const isWaterWeaponKind=kind=>Object.values(WATER_WEAPON_KINDS).includes(
 export const WATER_TWIN_GAP_MS=430;
 export function waterWeaponEffectProfile(id,shot={}){
  const c=waterWeaponVariant(id);if(!c)return null;
- const abyss=c.kind==='abyss',twin=c.kind==='twin',dual=c.kind==='dualfeed',pending=!!c.batch20261201;
+ const abyss=c.kind==='abyss',twin=c.kind==='twin',dual=c.kind==='dualfeed',
+  pending=!!c.batch20261201&&!(flowReview.effectUserApproved&&flowReview.effectApproval?.scope?.includes(c.id));
  const flowTier=Math.min(2,Math.max(0,shot?.energyCardsSeen||0));
  return {...c,kind:WATER_WEAPON_KINDS[c.kind],approved:true,visualReviewPending:pending,
   effectRevision:abyss||twin?2:1,authorEffectApproval:pending?'awaiting-review':'approved',elementNature:'liquid-water',flowTier,

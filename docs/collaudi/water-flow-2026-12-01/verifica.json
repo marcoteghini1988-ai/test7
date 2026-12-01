@@ -5,8 +5,8 @@
   "syncedSources": 907,
   "stackblitzVerified": true,
   "frontsApproved": true,
-  "effectUserApproved": false,
-  "status": "live-verified-awaiting-author-effect-review",
+  "effectUserApproved": true,
+  "status": "author-approved",
   "activeFronts": 94,
   "families": 33,
   "cases": 14,
@@ -107,5 +107,19 @@
     "editing": "14 actual battle cuts at original speed, captions outside the arena; 30fps output without time scaling",
     "rawRecordingPreserved": true
   },
-  "physicalHapticsVerified": false
+  "physicalHapticsVerified": false,
+  "effectApproval": {
+    "date": "2026-12-01",
+    "quote": "ok procedi",
+    "reviewedVideoLibraryFileId": "libfile_39a312c641a8819196495831d2791129",
+    "reviewedSourceCommit": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+    "scope": [
+      "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "weapon-designed-refrigerant-diffusore-marea"
+    ]
+  }
 }

@@ -20,6 +20,13 @@ approvata con «ok procediamo». La nuova Torretta Leggendaria e i due effetti
 Acqua sono autorizzati con «ok, procedi con gli effetti» e attendono la
 valutazione del nuovo video. I fronti approvati e le meccaniche restano.
 
+Aggiornamento 01/12/2026: gli effetti Acqua R2 Abissale C/R/E/L e Gemellata
+R sono approvati; anche Gemellata E/L, Doppia Mandata R/E/L e Diffusore R
+sono approvati con «ok procedi» sul video da 2:24. La Torretta Fuoco L
+resta fuori da queste approvazioni. Le sei nuove anteprime Diffusore E/L,
+Torretta Acqua R/E/L e Ariete R aspettano il giudizio sui fronti: i loro
+nuovi effetti sono soltanto proposti nel documento del lotto.
+
 ## Regola prioritaria — due fasi del turno: effetti immediati e combattimento sequenziale (27/11/2026)
 
 Decisione esplicita dell'utente. Vale per entrambi i lati e tutte le carte attuali e future; prevale sulle vecchie istruzioni incompatibili che rinviavano indiscriminatamente le carte a ESEGUI. Non modifica le meccaniche specifiche, i costi, il numero di giocate, i bersagli o le durate già approvati.

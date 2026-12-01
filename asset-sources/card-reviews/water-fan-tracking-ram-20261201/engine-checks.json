@@ -1,0 +1,245 @@
+{
+  "note": "Offline checks of existing mechanics, not live effect verification. Character presence isolated; no new pairing defined.",
+  "checks": [
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 34,
+          "appliedPower": 58,
+          "actualDamage": 58,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 25,
+          "appliedPower": 43,
+          "actualDamage": 43,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 25,
+          "appliedPower": 43,
+          "actualDamage": 43,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 1
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "condition": 2,
+      "hits": [
+        {
+          "rawNominal": 22,
+          "appliedPower": 37,
+          "actualDamage": 37,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 22,
+          "appliedPower": 37,
+          "actualDamage": 37,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 22,
+          "appliedPower": 37,
+          "actualDamage": 44,
+          "targetKind": "part"
+        }
+      ],
+      "energyCardsRemaining": 2
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 44,
+          "appliedPower": 81,
+          "actualDamage": 81,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 33,
+          "appliedPower": 61,
+          "actualDamage": 61,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 33,
+          "appliedPower": 61,
+          "actualDamage": 61,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 1
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "condition": 2,
+      "hits": [
+        {
+          "rawNominal": 29,
+          "appliedPower": 54,
+          "actualDamage": 54,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 29,
+          "appliedPower": 54,
+          "actualDamage": 54,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 29,
+          "appliedPower": 54,
+          "actualDamage": 64,
+          "targetKind": "part"
+        }
+      ],
+      "energyCardsRemaining": 2
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 22,
+          "actualDamage": 22,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 22,
+          "actualDamage": 22,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 14,
+          "actualDamage": 14,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 31,
+          "actualDamage": 53,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 31,
+          "actualDamage": 53,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 20,
+          "actualDamage": 34,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 40,
+          "actualDamage": 74,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 40,
+          "actualDamage": 74,
+          "targetKind": "escort"
+        },
+        {
+          "rawNominal": 25,
+          "actualDamage": 46,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "condition": 0,
+      "hits": [
+        {
+          "rawNominal": 22,
+          "appliedPower": 22,
+          "actualDamage": 22,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 0
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "condition": 1,
+      "hits": [
+        {
+          "rawNominal": 36,
+          "appliedPower": 36,
+          "actualDamage": 36,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 1
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "condition": 2,
+      "hits": [
+        {
+          "rawNominal": 48,
+          "appliedPower": 48,
+          "actualDamage": 48,
+          "targetKind": "escort"
+        }
+      ],
+      "energyCardsRemaining": 2
+    }
+  ]
+}

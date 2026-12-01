@@ -1,5 +1,32 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+
+## Prossime sei anteprime Acqua — 01/12/2026
+
+Dopo il video di 2:24 l’autore ha scritto «ok procedi»: i sei effetti del
+lotto Gemellata/Doppia Mandata/Diffusore sono approvati. Nessuna nuova
+richiesta di conferma sul medesimo video.
+
+Il lotto successivo è creato come anteprima, NON ancora approvato:
+Diffusore E/L (58/43/37 e 81/61/54 HP sui reali livelli 0/1/2 Energie),
+Torretta Acqua R/E/L (22/53/74 HP, bonus 14/34/46 HP solo con Personaggio
+attivo e altro bersaglio disponibile), Ariete Abissale R (22/36/48 HP,
+un solo colpo con 0/1/2 Energie Acqua fisiche presenti e non consumate).
+I nomi inglesi proposti sono Tidal Fan Diffuser, Hydrotracking Turret,
+Abyssal Hydraulic Ram. Conservare gli ID: la Torretta ha un ID storico
+“crioguidata” ma è Acqua, senza effetti Ghiaccio.
+
+Sei fronti 3072×4608 nelle cornici originali, arte AI 1448×1086 distinta e
+progressiva, testi EN/IT indipendenti. Undici sorgenti e dodici layout
+verificati; 15 scenari offline confermano i valori stampati. Registro
+attivo ancora a 94: non inserire i nuovi fronti prima del giudizio sulle
+anteprime. Le direzioni degli effetti sono proposte, non già implementate
+o collaudate. Non mostrare il video del lotto precedente come prova di
+queste sei carte. Stato e collegamenti alle immagini:
+`docs/LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.md`.
+Ricetta, sei originali AI e prompt:
+`asset-sources/card-reviews/water-fan-tracking-ram-20261201/`.
+
 ## Voltillery: carte della Macchina Madre N00 — 30/11/2026
 
 L'autore ha approvato con «ok procediamo» le quattro anteprime corrette e il
@@ -24,7 +51,7 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
-## Sei fronti Acqua approvati, effetti collaudati — 01/12/2026
+## Sei fronti Acqua ed effetti approvati — 01/12/2026
 
 Dopo le sei anteprime l’autore ha risposto «ok, gli effetti?». Sono approvati
 Gemellata E/L, Idrocannone a Doppia Mandata R/E/L, Diffusore di Marea R.
@@ -50,7 +77,8 @@ zero errori applicativi nella registrazione. Il CI generale conserva i due
 controlli statici già falliti e il vecchio selettore della home mobile;
 non descrivere l’intero repository come verde. Dettagli:
 docs/collaudi/water-flow-2026-12-01/VERIFICA.md.
-I nuovi effetti aspettano soltanto il giudizio visivo dell’autore;
+L’autore ha approvato il video con «ok procedi» il 01/12/2026.
+I sei nuovi effetti sono ora approvati e non più in review;
 non confonderli con i cinque Acqua R2 già approvati. Nessuna attestazione di
 vibrazione fisica. Torretta Fuoco L resta fuori da questo lotto.
 Stato: src/fleetNext/waterFlowIntegrationReview.json.
@@ -69,7 +97,7 @@ non consumate; Difese valide, copertura madre ignorata quando bersagliata).
 PNG 3072×4608 nelle cornici originali, arte AI distinta e progressiva,
 SVG/JSON EN/IT separati. I sei fronti sono approvati con «ok, gli effetti?»
 e attivi: registro a 94. I nuovi effetti sono implementati e collaudati nella
-battaglia ufficiale, ma attendono il giudizio dell’autore sul nuovo video.
+battaglia ufficiale, e approvati dall’autore con «ok procedi» sul video da 2:24.
 Ricetta e originali:
 asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/.
 Stato: docs/LOTTO_ACQUA_GEMELLATA_MANDATA_DIFFUSORE_2026-12-01.md.

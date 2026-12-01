@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-01",
+  "sourceCommit": "fbfac03e93a0a37f6872810e6969b2bdb9da0177",
+  "defaultLocale": "en",
+  "frontsApproved": false,
+  "directionsApproved": false,
+  "reviewOnly": true,
+  "activeFrontCount": 94,
+  "cards": [
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "key": "fan-epic",
+      "kind": "fan",
+      "nameEnProposed": "Tidal Fan Diffuser",
+      "nameCatalogIt": "Diffusore di Marea a Ventaglio",
+      "elementId": "refrigerant",
+      "rarity": "Epica",
+      "raritySlug": "epica",
+      "label": "EPIC",
+      "baseDamage": 58,
+      "damageTiers": [
+        58,
+        43,
+        37
+      ],
+      "energyPhysicalCardCounts": [
+        0,
+        1,
+        2
+      ],
+      "energyConsumed": false,
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/fan-epic.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "key": "fan-legendary",
+      "kind": "fan",
+      "nameEnProposed": "Tidal Fan Diffuser",
+      "nameCatalogIt": "Diffusore di Marea a Ventaglio",
+      "elementId": "refrigerant",
+      "rarity": "Leggendaria",
+      "raritySlug": "leggendaria",
+      "label": "LEGENDARY",
+      "baseDamage": 81,
+      "damageTiers": [
+        81,
+        61,
+        54
+      ],
+      "energyPhysicalCardCounts": [
+        0,
+        1,
+        2
+      ],
+      "energyConsumed": false,
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/fan-legendary.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "key": "turret-rare",
+      "kind": "tracking",
+      "nameEnProposed": "Hydrotracking Turret",
+      "nameCatalogIt": "Torretta Crioguidata",
+      "elementId": "refrigerant",
+      "rarity": "Rara",
+      "raritySlug": "rara",
+      "label": "RARE",
+      "baseDamage": 22,
+      "extraDamage": 14,
+      "characterCondition": "active character; another target if available; bonus may bypass support cover; Defenses apply",
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/turret-rare.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "key": "turret-epic",
+      "kind": "tracking",
+      "nameEnProposed": "Hydrotracking Turret",
+      "nameCatalogIt": "Torretta Crioguidata",
+      "elementId": "refrigerant",
+      "rarity": "Epica",
+      "raritySlug": "epica",
+      "label": "EPIC",
+      "baseDamage": 53,
+      "extraDamage": 34,
+      "characterCondition": "active character; another target if available; bonus may bypass support cover; Defenses apply",
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/turret-epic.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "key": "turret-legendary",
+      "kind": "tracking",
+      "nameEnProposed": "Hydrotracking Turret",
+      "nameCatalogIt": "Torretta Crioguidata",
+      "elementId": "refrigerant",
+      "rarity": "Leggendaria",
+      "raritySlug": "leggendaria",
+      "label": "LEGENDARY",
+      "baseDamage": 74,
+      "extraDamage": 46,
+      "characterCondition": "active character; another target if available; bonus may bypass support cover; Defenses apply",
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/turret-legendary.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "key": "ram-rare",
+      "kind": "ram",
+      "nameEnProposed": "Abyssal Hydraulic Ram",
+      "nameCatalogIt": "Ariete delle Fosse Abissali",
+      "elementId": "refrigerant",
+      "rarity": "Rara",
+      "raritySlug": "rara",
+      "label": "RARE",
+      "baseDamage": 22,
+      "damageTiers": [
+        22,
+        36,
+        48
+      ],
+      "energyPhysicalCardCounts": [
+        0,
+        1,
+        2
+      ],
+      "energyConsumed": false,
+      "durationTurns": 1,
+      "shotCount": 1,
+      "artPath": "art/ram-rare.png",
+      "frontApproved": false,
+      "effectUserApproved": false
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   "frontsApproved": true,
   "mainIntegrationAuthorized": true,
   "effectCreationAuthorized": true,
-  "effectUserApproved": false,
-  "effectReviewStatus": "live-verified-awaiting-author-effect-review",
+  "effectUserApproved": true,
+  "effectReviewStatus": "author-approved",
   "stackblitzVerified": true,
   "activeFronts": 94,
   "cards": [
@@ -162,5 +162,19 @@
   "media": {
     "Acqua_6_Carte_Effetti_Battaglia_20261201.mp4": "https://chatgpt.com/library?file_id=libfile_39a312c641a8819196495831d2791129&account_id=personal",
     "Acqua_6_Carte_Battaglia_Originale_20261201.webm": "https://chatgpt.com/library?file_id=libfile_8126a906afb08191ab0a064faf13f7e4&account_id=personal"
+  },
+  "effectApproval": {
+    "date": "2026-12-01",
+    "quote": "ok procedi",
+    "reviewedVideoLibraryFileId": "libfile_39a312c641a8819196495831d2791129",
+    "reviewedSourceCommit": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+    "scope": [
+      "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "weapon-designed-refrigerant-diffusore-marea"
+    ]
   }
 }

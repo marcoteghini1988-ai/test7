@@ -1,0 +1,86 @@
+[
+  {
+    "key": "fan-epic",
+    "path": "art/fan-epic.png",
+    "generationOutput": "exec-b37cff46-3802-4511-a8eb-8bc32963d3b7.png",
+    "sha256": "411a45ae5c0b00fe02dae5a439bb3a57d6462cdaa6d253e5ec15f89152b3395e",
+    "bytes": 2540798,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": "approved fan Rare",
+    "gitBlob": "b2f1a3404a71fecb1a34059715fd04c98db2ee6e"
+  },
+  {
+    "key": "fan-legendary",
+    "path": "art/fan-legendary.png",
+    "generationOutput": "exec-e768ef2d-647e-4e05-bafd-f3cdce9ac4e3.png",
+    "sha256": "d897ef05986161b64cbdec771328d8bb784c34226dcf494124ef3e8cc91e020f",
+    "bytes": 2571237,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": "fan-epic",
+    "gitBlob": "8808b0880b3ca9cdd2b267bf8dbfeaf7023b4835"
+  },
+  {
+    "key": "turret-rare",
+    "path": "art/turret-rare.png",
+    "generationOutput": "exec-4fcddd29-f7f8-4fc1-9a52-db37f93b28dc.png",
+    "sha256": "0df7421c61822e72cbfd0c27616d266b75577d7f739383a2f3143de281f3370e",
+    "bytes": 2144309,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": null,
+    "gitBlob": "4344f9bacc5e00f30e17620a0024e0ff90806774"
+  },
+  {
+    "key": "turret-epic",
+    "path": "art/turret-epic.png",
+    "generationOutput": "exec-52682b0d-0e7e-4cee-8862-e950a8955679.png",
+    "sha256": "5d9e5b65e75da019373bcf47bd750d6f589be58f5fc0fe554cf53b2351711d75",
+    "bytes": 2167375,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": "turret-rare",
+    "gitBlob": "99a399ad2c849f4af161e42b040e59fcdaa6edb4"
+  },
+  {
+    "key": "turret-legendary",
+    "path": "art/turret-legendary.png",
+    "generationOutput": "exec-2a36a429-cbef-4fbb-b559-0802e888d04a.png",
+    "sha256": "a84d6276faf1f6803d417f1e4a70c1c8c432f424a5a7aee7d4798a07edf8d528",
+    "bytes": 2174737,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": "turret-epic",
+    "gitBlob": "bef476296d41d3e0f5ee4eaa1790c45d7e965673"
+  },
+  {
+    "key": "ram-rare",
+    "path": "art/ram-rare.png",
+    "generationOutput": "exec-4b269f75-d29b-4c60-9924-8683dba6a851.png",
+    "sha256": "4967f2718d450932d2db93f3f6bb64a1efe96a014fe3d16e9df016a5cc01d399",
+    "bytes": 2248943,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "origin": "image_gen",
+    "parent": null,
+    "gitBlob": "c75fabed0b6a86ecff2a2b89e05d152f776fdb20"
+  }
+]
