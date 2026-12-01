@@ -25,9 +25,11 @@ test('ten recorded turns produce their own real Strategy event and distinct card
  assert.equal(b.after.sides.A.discard.includes(WEAPON),true);
  assert.equal(c.after.sides.A.hand.length,7);
  assert.equal(c.event.seen.length,4);
+ assert.equal(c.event.choiceIndex,0);
  assert.equal(d.after.sides.A.deck[0],d.event.selectedId);
  assert.equal(d.after.sides.A.discard.includes(d.event.selectedId),false);
  assert.equal(e.event.seen.length,3);
+ assert.equal(e.event.choiceIndex,2);
  assert.equal(e.after.sides.A.discard.includes(e.event.seen.at(-1)),true);
  assert.equal(f.after.sides.A.discard.includes(f.event.sacrificed),true);
  assert.equal(f.after.sides.A.hand.includes(f.event.searched),true);

@@ -34,7 +34,7 @@ function Fan({count=5,y=385,selected=0,from=[370,490],delay=.27}){
   to={[first+i*spacing,y+(i%2)*7]} delay={delay+i*.085} duration={.85+i*.045}
   color={i===selected?'#fff0ad':'#e69b4a'} spin={(i-(count-1)/2)*8}/>);
 }
-function EffectShapes({number,event,who}){
+function EffectShapes({number,event,who,machineSlot=0,supportXs=[]}){
  const ownDeck=who==='B'?[370,75]:[370,485],ownDiscard=who==='B'?[80,75]:[80,485];
  const hand=who==='B'?[225,105]:[225,690];
  const enemyHand=who==='B'?[225,690]:[225,112];
@@ -72,15 +72,17 @@ function EffectShapes({number,event,who}){
    <path d="M225 355V454M154 455H296M156 455l-33 38h66ZM294 455l-33 38h66Z" fill="none"
     stroke="#ffd68d" strokeWidth="2.2" className="strategy-fx-scales"/>
    <Fan count={3} y={406} delay={.25}/>
-   {[0,1].map(i=><Flight key={i} from={[160+i*65,408]} to={[hand[0]+(i?18:-18),hand[1]]}
+   {[0,1,2].filter(i=>i!==(event.choiceIndex??2)).map((index,i)=><Flight key={index}
+    from={[162+index*63,408]} to={[hand[0]+(i?18:-18),hand[1]]}
     delay={1.4+i*.18} duration={1.1} color="#ffd98d"/>)}
-   <Flight from={[290,410]} to={ownDiscard} delay={1.62} duration={1.1} color="#ff8867" spin={-95}/>
+   <Flight from={[162+(event.choiceIndex??2)*63,410]} to={ownDiscard}
+    delay={1.62} duration={1.1} color="#ff8867" spin={-95}/>
   </>;
   case 6:return <>
-   <Pulse x={225} y={410} r={18} color="#ffe5a0"/>
+   <Pulse x={ownDiscard[0]} y={ownDiscard[1]} r={24} color="#ff9e74"/>
    <Pulse x={225} y={410} r={74} delay={.55} color="#e0aa64"/>
-   <Trace d={`M${hand[0]} ${hand[1]} Q98 435 225 410`} delay={.12} color="#fba585"/>
-   <Flight from={hand} to={[225,410]} delay={.16} duration={.9} color="#ff8e72" spin={-120}/>
+   <Trace d={`M${hand[0]} ${hand[1]} Q98 435 ${ownDiscard[0]} ${ownDiscard[1]}`} delay={.12} color="#fba585"/>
+   <Flight from={hand} to={ownDiscard} delay={.16} duration={.9} color="#ff8e72" spin={-120}/>
    {[0,1,2].map(i=><path key={i} d={`M${165+i*22} 340l40 140`} stroke="#ffd077"
     strokeWidth="1.4" className="strategy-fx-lattice" style={{animationDelay:`${.9+i*.12}s`}}/>)}
    <Trace d={`M${ownDeck[0]} ${ownDeck[1]} Q330 325 ${hand[0]} ${hand[1]}`} delay={1.22} color="#ffe5a0"/>
@@ -91,21 +93,26 @@ function EffectShapes({number,event,who}){
    <path d="M127 332v134M127 332h196M323 332v134M127 466h196" fill="none" stroke="#ffb85b"
     strokeWidth="2" className="strategy-fx-scanner"/>
    <path d="M128 345H322" className="strategy-fx-scanline" stroke="#fff0ad" strokeWidth="4"/>
-   <Pulse x={270} y={397} r={29} delay={1.14} color="#fff0ad"/>
+   {card(event.seen?.at(-1))?.effectSpec?.type==='deployMachine'&&
+    <Pulse x={170+Math.min(3,event.seen.length)*55-55} y={397} r={29} delay={1.14} color="#fff0ad"/>}
    {Array.from({length:Math.max(1,Math.min(3,event?.seen?.length||3))},(_,i)=><Flight key={i}
     from={[170+i*55,397]} to={[hand[0]+(i-1)*25,hand[1]]} delay={1.55+i*.13}
-    duration={1.05} color={i===2?'#fff0ad':'#ffb957'} kind={i===2?'weapon':'plain'}/>)}
+    duration={1.05} color={card(event.seen?.[i])?.effectSpec?.type==='deployMachine'?'#fff0ad':'#ffb957'}
+    kind={card(event.seen?.[i])?.effectSpec?.type==='deployMachine'?'weapon':'plain'}/>)}
   </>;
-  case 8:return <>
-   <Pulse x={225} y={555} r={33} color="#ffc264"/>
-   <Trace d="M220 542Q150 380 95 230" delay={.35} color="#ffcf80" width={2}/>
-   {[0,90,180,270].map(deg=><path key={deg} d="M-27-12v-15h14M13-27h14v15M27 12v15H13M-13 27h-14V12"
-    transform={`translate(95 230) rotate(${deg})`} fill="none" stroke="#ffca74" strokeWidth="2"
-    className="strategy-fx-lock"/>)}
-   <text x="95" y="235" textAnchor="middle" className="strategy-fx-number">+20</text>
+  case 8:{const weaponX=machineSlot===1?263:187;
+   return <>
+   <Pulse x={weaponX} y={580} r={33} color="#ffc264"/>
+   {supportXs.map((x,index)=><React.Fragment key={x}>
+    <Trace d={`M${weaponX} 565Q${225+(index?90:-90)} 355 ${x} 135`}
+     delay={.35+index*.13} color="#ffcf80" width={2}/>
+    <Pulse x={x} y={135} r={29} delay={.8+index*.16}/>
+   </React.Fragment>)}
+   <text x={weaponX} y="584" textAnchor="middle" className="strategy-fx-number">+20</text>
   </>;
+  }
   case 9:return <>
-   <Flight from={[170,660]} to={[225,445]} delay={.18} duration={.95} color="#ffaf5e" kind="weapon" spin={-120}/>
+   <Flight from={[170,660]} to={ownDiscard} delay={.18} duration={.95} color="#ffaf5e" kind="weapon" spin={-120}/>
    <Flight from={[280,660]} to={[225,445]} delay={.3} duration={.86} color="#ffaf5e" kind="weapon" spin={120}/>
    {[0,45,90,135].map(deg=><path key={deg} d="M0-57L10-21L0-28L-10-21Z"
     transform={`translate(225 445) rotate(${deg})`} fill="#ffcc7b" className="strategy-fx-shard"
@@ -157,6 +164,10 @@ export default function StrategyBattleEffects({fx}){
  },[active,fx?.nonce,events.length]);
  if(!events.length||active>=events.length)return null;
  const event=events[active],number=Number(event.cardId.slice(-2));
+ const side=event.who||'A',opponent=side==='A'?'B':'A';
+ const machineSlot=fx?.resolvedSides?.[side]?.machines?.find(m=>m.id===event.machineId)?.slot||0;
+ const supportXs=(fx?.resolvedSides?.[opponent]?.escorts||[])
+  .filter(e=>e.hp>0&&!e.destroyed).map(e=>e.slot===1?350:100);
  return <div key={fx.nonce+':'+active} className={'strategy-fx strategy-fx--'+number}
   data-strategy-effect={event.cardId} data-strategy-actor={event.who||'A'}
   aria-label={`${name(event.cardId)}: ${outcome(number,event)}`}>
@@ -164,7 +175,8 @@ export default function StrategyBattleEffects({fx}){
    <defs><radialGradient id="strategy-fx-wash"><stop stopColor="#f9b350" stopOpacity=".31"/>
     <stop offset="1" stopColor="#f9b350" stopOpacity="0"/></radialGradient></defs>
    <ellipse cx="225" cy="414" rx="154" ry="125" fill="url(#strategy-fx-wash)" className="strategy-fx-wash"/>
-   <EffectShapes number={number} event={event} who={event.who||'A'}/>
+   <EffectShapes number={number} event={event} who={side}
+    machineSlot={machineSlot} supportXs={supportXs}/>
   </svg>
   <div className="strategy-fx-caption"><small>STRATEGY · {String(number).padStart(2,'0')}</small>
    <strong>{name(event.cardId)}</strong><span>{outcome(number,event)}</span></div>

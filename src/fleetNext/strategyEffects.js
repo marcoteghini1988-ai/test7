@@ -234,10 +234,10 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
   case 1:result=note('draw '+draw(b,side,2).length);break;
   case 2:{const id=selected(choice,'discard',side.hand);if(id)side.discard.push(pluck(side.hand,id));result=note('discard '+id+'; draw '+draw(b,side,3).length);break;}
   case 3:{const seen=side.deck.splice(0,5),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:0;
-   if(seen.length)side.hand.push(seen.splice(at,1)[0]);side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('one of five taken', {seen});break;}
+   const selectedId=seen[at];if(seen.length)side.hand.push(seen.splice(at,1)[0]);side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('one of five taken', {seen,selectedId,choiceIndex:at});break;}
   case 4:{const id=selected(choice,'pick',ownDiscard(isWeapon));side.deck.unshift(pluck(side.discard,id));result=note('Weapon put on top of deck',{selectedId:id});break;}
   case 5:{const seen=draw(b,side,3),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:seen.length-1;
-   if(seen.length){const id=seen[at];pluck(side.hand,id);side.discard.push(id);}result=note('draw three, discard one',{seen});break;}
+   if(seen.length){const id=seen[at];pluck(side.hand,id);side.discard.push(id);}result=note('draw three, discard one',{seen,choiceIndex:at,discardedId:seen[at]});break;}
   case 6:{const sacrificed=selected(choice,'discard',side.hand),searched=selected(choice,'pick',side.deck);
    if(sacrificed)side.discard.push(pluck(side.hand,sacrificed));if(searched)takeFromDeck(b,side,searched);result=note('sacrifice and search',{sacrificed,searched});break;}
   case 7:{const seen=[];for(let i=0;i<3;i++){recycleFleetDiscard(b,side);if(!side.deck.length)break;
