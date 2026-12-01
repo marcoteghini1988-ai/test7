@@ -853,6 +853,60 @@
       ],
       "redSha256": "7b9a5c65eeb97b3d8747bac5d7975bbe1340218790c7f43e59d7ee2b71734a71",
       "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "857210bd8e5e36af1a8339c8c1f14467d0b3587a97a09316f88602f6737c88d0",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "6e8ac4a1778812ee14f7f22909ce1b8550b1f18b84833bc30d6e66cd73245d70",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "66a996637181ecf70d287fe215f9ec06ea82d70092742dbf62487b8f978807fc",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "30a5c0da971e5f0a0cc0e2a30599a019589ce6cf50230e0e72c4b029befdd942",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "1a444a47d3afa765c02b0d03b337428182aa6ed61a5b74eda056f29c3169c9a3",
+      "preservedApprovedRevision": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "redSha256": "185936bc85ff5649e8aca206eff69bac8a43a7b5d52dac32e1f52de8c2bc3657",
+      "preservedApprovedRevision": true
     }
   ]
 }
