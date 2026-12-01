@@ -20,20 +20,43 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            asset-sources/ice-weapons-2026-12-01
-            docs/riferimenti-carte/basi-rarita-ufficiali-2026-11-24/arma-rosso
-            docs/riferimenti-carte/adesivi-slot-2026-11-24
-            docs/riferimenti-carte/font
-            src
+            /*
+            !/*/
+            /asset-sources/ice-weapons-2026-12-01/
+            /docs/riferimenti-carte/basi-rarita-ufficiali-2026-11-24/arma-rosso/
+            /docs/riferimenti-carte/adesivi-slot-2026-11-24/
+            /docs/riferimenti-carte/font/
+            /public/assets/fleet-weapon-fronts/*cryogenic*.png
+            /scripts/
+            /src/
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check published approved PNGs
+        id: assets
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const manifest=JSON.parse(fs.readFileSync('asset-sources/ice-weapons-2026-12-01/manifest.json'));
+          const root='public/assets/fleet-weapon-fronts/';
+          const hash=path=>fs.existsSync(path)&&createHash('sha256').update(fs.readFileSync(path)).digest('hex');
+          const ready=manifest.cards.every(card=>hash(root+card.id+'.png')===card.frontSha256&&
+            hash(root+card.id+'-text-base.png')===card.baseSha256);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'ready='+ready+'\n');
+          console.log(ready?'All 70 approved Ice PNGs already published':'Building approved Ice PNGs');
+          NODE
       - name: Install original image renderer
+        if: steps.assets.outputs.ready != 'true'
         run: npm install --ignore-scripts --no-audit --no-fund --prefix asset-sources/ice-weapons-2026-12-01
       - name: Rebuild and hash-check every approved image
+        if: steps.assets.outputs.ready != 'true'
         run: node asset-sources/ice-weapons-2026-12-01/compose.mjs --build
       - name: Publish exact native PNGs in ten families
+        if: steps.assets.outputs.ready != 'true'
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
@@ -48,6 +71,8 @@ jobs:
       - name: Apply approved code and battle effects
         shell: bash
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch asset-sources/ice-weapons-2026-12-01/approved-ice-code.bundle HEAD
           git cherry-pick FETCH_HEAD
           npm ci --ignore-scripts --no-audit --no-fund
