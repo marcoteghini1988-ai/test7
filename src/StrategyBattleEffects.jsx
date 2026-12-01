@@ -19,7 +19,7 @@ function detail(number,event){
   case 6:return `${name(event.sacrificed)} negli scarti · ${name(event.searched)} in mano`;
   case 7:return `${event.seen?.length||0} carte scoperte e prese in mano`;
   case 8:return `${name(event.weaponCardId)} · prossimo colpo ai supporti +20`;
-  case 9:return `${name(event.selectedId)} → ${name(event.evolvedTo)}`;
+  case 9:return `${name(event.selectedId)} · ${card(event.selectedId)?.rarita||''} → ${card(event.evolvedTo)?.rarita||''}`;
   case 10:return `${name(event.selectedId)} nel mazzo avversario`;
   default:return '';
  }

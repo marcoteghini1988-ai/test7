@@ -63,6 +63,7 @@ import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
+import {isAnimatedStrategyCard} from './strategyBattleTiming.js';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
@@ -1186,6 +1187,7 @@ export default function OfficialFleetBattle3D({
  const myTurn=battle.turn==='A';
  const eclipseChosen=chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.slug==='eclissi-quantistica');
  const eclipseNeedsGuess=enemy.nextEclipsePending?.guess===null;
+ const otherVisualCards=(lastFx?.selectedCards||[]).filter(entry=>!isAnimatedStrategyCard(entry.id));
  return <div className="es-math-scope live-viewport" ref={viewportRef} aria-busy={resolving}>
   <div className="es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
@@ -1229,8 +1231,8 @@ export default function OfficialFleetBattle3D({
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
-   {resolving&&(lastFx?.weaponShots?.length>0||lastFx?.selectedCards?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
-    key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={lastFx.selectedCards}
+   {resolving&&(lastFx?.weaponShots?.length>0||otherVisualCards.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
+    key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={otherVisualCards}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.events}
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}/>}
    <FleetDeckPiles side={player}/>

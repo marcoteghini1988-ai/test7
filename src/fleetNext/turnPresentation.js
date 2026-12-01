@@ -1,12 +1,13 @@
 // La plancia attende la fine degli effetti visivi prima di mostrare il turno seguente.
 import {FLEET_TURN_SECONDS} from './rules.js';
 import {maglioResolutionMs} from '../maglioBattleVisuals.js';
-import {STRATEGY_EFFECT_MS} from '../strategyBattleTiming.js';
+import {STRATEGY_EFFECT_MS,isAnimatedStrategyCard} from '../strategyBattleTiming.js';
 
 export function fleetResolutionFxMs(events=[],selectedCards=[]){
  const shown=Array.isArray(events)?events:[];
  // La scoperta di una Trappola usa un'animazione di 4,2 secondi.
- const weaponMs=maglioResolutionMs(shown,selectedCards);
+ const weaponMs=maglioResolutionMs(shown,selectedCards.filter(c=>
+  !isAnimatedStrategyCard(typeof c==='string'?c:c?.id)));
  const strategyCount=shown.filter(e=>e?.kind==='strategy'&&
   /^strategy-(0[1-9]|10)$/.test(e?.cardId||'')).length;
  const strategyMs=strategyCount*STRATEGY_EFFECT_MS;
