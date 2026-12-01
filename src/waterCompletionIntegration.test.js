@@ -4,6 +4,7 @@ import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {WATER_REVIEW_CHARACTER_ID} from '../scripts/waterWeaponReviewBattle.js';
 import {resolvePreparedFleetTurn,advanceFleetCombatTime} from './fleetNext/combat.js';
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
+import {card} from './fleetNext/rules.js';
 import {WATER_COMPLETION_VARIANTS,WATER_WEAPON_KINDS,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {weaponEffectProfile,fleetWeaponProjectiles} from './maglioBattleVisuals.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
@@ -24,6 +25,9 @@ test('Acqua completes ten families with exact catalog damage, rarities and separ
   const live=WEAPON_NEAR_FINAL_BY_ID[c.id],p=weaponEffectProfile(c.id);
   assert.equal(live.rarita,c.rarity);assert.equal(live.elementId,'refrigerant');
   assert.equal(live.effectSpec.weaponProfile.baseDamage,c.baseDamage);
+  assert.deepEqual(card(c.id)?.effectSpec?.weaponProfile,live.effectSpec.weaponProfile,
+   'Il colpo della partita deve usare i valori stampati su '+c.key);
+  if(c.damageTiers)assert.deepEqual(card(c.id).effectSpec.weaponProfile.damages,c.damageTiers);
   assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.equal(p.elementNature,'liquid-water');
   assert.ok(p.visualReviewPending);assert.ok(p.flightMs>900&&p.impactMs>1100);
  }
