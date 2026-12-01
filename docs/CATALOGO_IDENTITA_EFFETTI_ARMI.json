@@ -752,9 +752,9 @@
       "familyId": "weapon-confirmed-refrigerant-compression",
       "label": "Abyssal Compression Cannon",
       "elementId": "refrigerant",
-      "status": "revision-2-live-verified-awaiting-author-review",
+      "status": "revision-2-approved",
       "frontsApproved": true,
-      "effectsApproved": false,
+      "effectsApproved": true,
       "cards": [
         {
           "id": "weapon-confirmed-refrigerant-compression",
@@ -792,15 +792,21 @@
           "reason": "Cilindro rigido simile a vetro e cresta solida azzurra; materiale liquido non credibile.",
           "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
         }
-      ]
+      ],
+      "effectApproval": {
+        "date": "2026-12-01",
+        "quote": "ok procedi",
+        "revision": 2,
+        "scope": "five Water variants shown in the 72.661-second official battle video"
+      }
     },
     {
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "label": "Twin Hydroballistic Battery",
       "elementId": "refrigerant",
-      "status": "revision-2-live-verified-awaiting-author-review",
+      "status": "revision-2-approved",
       "frontsApproved": true,
-      "effectsApproved": false,
+      "effectsApproved": true,
       "cards": [
         {
           "id": "weapon-confirmed-refrigerant-gemellata",
@@ -826,7 +832,13 @@
           "reason": "Cilindro rigido simile a vetro e cresta solida azzurra; materiale liquido non credibile.",
           "verification": "docs/collaudi/abyss-twin-2026-11-30/verifica.json"
         }
-      ]
+      ],
+      "effectApproval": {
+        "date": "2026-12-01",
+        "quote": "ok procedi",
+        "revision": 2,
+        "scope": "five Water variants shown in the 72.661-second official battle video"
+      }
     }
   ],
   "workflow": [

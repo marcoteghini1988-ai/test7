@@ -28,7 +28,7 @@ for(const c of WATER_WEAPON_VARIANTS)for(const who of ['A','B'])for(const slot o
  const r=run(c,{slot,supports:supportCount>0,supportCount},who);assert.equal(r.shots.length,c.shotCount);
  for(const s of r.shots){const p=weaponEffectProfile(c.id,s),from=weaponLaunchOrigin(s),to={x:225,y:who==='A'?240:560};
   assert.ok(s.fires&&s.projectileEmitted&&s.actualDamage>0);assert.equal(s.machineSlot,slot);assert.equal(s.targetKind,supportCount?'escort':'part');
-  assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.equal(p.elementNature,'liquid-water');assert.equal(p.effectRevision,2);assert.ok(p.approved&&p.visualReviewPending);assert.equal(p.authorEffectApproval,'awaiting-review');assert.ok(who==='A'?from.y>800:from.y<0);
+  assert.equal(p.kind,WATER_WEAPON_KINDS[c.kind]);assert.equal(p.elementNature,'liquid-water');assert.equal(p.effectRevision,2);assert.ok(p.approved&&!p.visualReviewPending);assert.equal(p.authorEffectApproval,'approved');assert.ok(who==='A'?from.y>800:from.y<0);
   const h=waterWeaponVisualHit(p,s,from);assert.deepEqual(waterWeaponFlightPoint(h,0,to),{x:from.x,y:from.y});assert.deepEqual(waterWeaponFlightPoint(h,p.flightMs,to),to);
   assert.deepEqual(r.battle.sides[who].energyPile,r.before.energyPile);
   const zero=weaponImpactHullFrame(p,s,p.impactMs+1);assert.ok(Object.values(zero).every(n=>n===0));

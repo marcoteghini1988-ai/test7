@@ -24,6 +24,18 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
+## Approvazione Acqua R2 e prossimo lotto — 01/12/2026
+
+Dopo il video R2 di 1:13 con i cinque effetti Acqua l’autore ha risposto
+«ok procedi». Cannone Abissale C/R/E/L e Batteria Gemellata Rara approvati,
+senza rigenerare fronti o effetti. Il loro profilo non è più in review.
+Torretta Fuoco L esclusa dalla ripresa: resta in attesa di giudizio.
+La revisione 1 Acqua resta respinta. Nessun test fisico dell’aptica.
+Prossimo lotto di sei fronti Acqua: Gemellata E/L, Idrocannone a Doppia
+Mandata R/E/L, Diffusore di Marea a Ventaglio R. Recuperare valori e
+meccaniche reali, mostrare anteprime complete prima dell’attivazione;
+registro approvato ancora a 88. Effetti unici fra famiglie; evoluzioni coerenti.
+
 ## Acqua: revisione 1 respinta, revisione 2 collaudata — 30/11/2026
 
 L'autore ha detto «e questi li chiami effetti di attacchi acqua?» dopo il video
@@ -49,8 +61,8 @@ https://chatgpt.com/library?file_id=libfile_a888f33a0c88819184cf1a99e2fee1a6&acc
 Originale integrale:
 https://chatgpt.com/library?file_id=libfile_b063844a95448191b2db2560b30382eb&account_id=personal
 
-R2 aspetta il giudizio visivo dell'autore: test e collaudo non sono approvazione
-della resa. Vibrazione fisica sul telefono non verificata. Non mostrare il video
+R2 approvata dall’autore con «ok procedi» il 01/12/2026; il collaudo
+precedente era soltanto prova tecnica. Vibrazione fisica sul telefono non verificata. Non mostrare il video
 R1 come risultato aggiornato. Rapporto e dati: docs/collaudi/water-r2-2026-11-30/.
 
 ## Sei fronti Torretta / Abissale / Gemellata — integrati e collaudati, 30/11/2026

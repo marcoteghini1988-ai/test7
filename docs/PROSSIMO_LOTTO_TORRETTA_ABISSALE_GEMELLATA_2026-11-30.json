@@ -99,8 +99,8 @@
   ],
   "effectDirections": {
     "turret": "Evolution of the approved revision-2 pyroclastic flame crest, one hit; Character bonus only from a genuine active Character.",
-    "abyss": "One short cylindrical plug of compressed transparent water, internal cavitation bubbles and trailing droplets; a crown-shaped hydraulic splash at the actual hull contact. No ice or recoloured energy sphere.",
-    "twin": "Two distinct folded liquid-water crests, staggered launches and separate broad water-sheet splashes from the real two engine impacts. No extra hits, bypass or status."
+    "abyss": "Revision 2 approved: deforming turbulent liquid stream, torn ligaments, aeration and ballistic droplets; collapsing hydraulic splash at real hull contact.",
+    "twin": "Revision 2 Rare approved: two breaking whitewater fronts, open water folds, torn ligaments and spindrift, 430 ms apart; two real engine contacts."
   },
   "existingCatalogCompared": "docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json",
   "characterPairingPending": true,
@@ -133,7 +133,7 @@
   "effectCreationAuthorized": true,
   "approvalQuote": "ok, procedi con gli effetti",
   "activeFrontCount": 88,
-  "integrationState": "integrated-live-verified-awaiting-effect-review",
+  "integrationState": "integrated-water-r2-approved-fire-l-awaiting-effect-review",
   "integrationReview": "src/fleetNext/abyssTwinIntegrationReview.json",
   "runtimeSourceCommit": "f820c35424ef7dfc1125cd16cb6245d58be98c89",
   "finalVerification": {
@@ -144,5 +144,12 @@
     "originalLibraryFileId": "libfile_fd9666b660d88191aead94a6d1fac20d"
   },
   "video": "https://chatgpt.com/library?file_id=libfile_6e59748ca4b08191baf986c90583b130&account_id=personal",
-  "originalVideo": "https://chatgpt.com/library?file_id=libfile_fd9666b660d88191aead94a6d1fac20d&account_id=personal"
+  "originalVideo": "https://chatgpt.com/library?file_id=libfile_fd9666b660d88191aead94a6d1fac20d&account_id=personal",
+  "waterEffectRevision": 2,
+  "waterEffectUserApproved": true,
+  "waterEffectApprovalQuote": "ok procedi",
+  "waterEffectApprovalDate": "2026-12-01",
+  "waterRuntimeSourceCommit": "d75b0d9d598e534c94eaee10d7f158f4d869f908",
+  "waterVerification": "docs/collaudi/water-r2-2026-11-30/verifica.json",
+  "waterVideo": "https://chatgpt.com/library?file_id=libfile_a888f33a0c88819184cf1a99e2fee1a6&account_id=personal"
 }

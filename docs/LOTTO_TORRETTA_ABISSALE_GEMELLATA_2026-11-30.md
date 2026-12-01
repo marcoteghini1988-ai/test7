@@ -1,3 +1,5 @@
+> Aggiornamento 01/12/2026: revisione 1 Acqua respinta, revisione 2 approvata dall’autore con «ok procedi» dopo il nuovo video di 1:13. [Rapporto e prova correnti](collaudi/water-r2-2026-11-30/VERIFICA.md). Torretta Fuoco L ancora in attesa di giudizio. Le descrizioni e il video R1 sotto restano soltanto storici per Acqua.
+
 # Torretta Leggendaria, Cannone Abissale e Batteria Gemellata
 
 L'autore ha chiesto «ok, procedi con gli effetti» dopo le sei anteprime complete. L'inserimento comprende i fronti originali e i livelli EN/IT, senza rigenerazione. Il registro passa da 82 a 88 varianti; le sei nuove animazioni rimangono da valutare nel video.

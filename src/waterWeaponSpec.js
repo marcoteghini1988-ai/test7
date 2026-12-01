@@ -8,8 +8,8 @@ export const WATER_TWIN_GAP_MS=430;
 export function waterWeaponEffectProfile(id){
  const c=waterWeaponVariant(id);if(!c)return null;
  const abyss=c.kind==='abyss';
- return {...c,kind:WATER_WEAPON_KINDS[c.kind],approved:true,visualReviewPending:true,
-  effectRevision:2,authorEffectApproval:'awaiting-review',elementNature:'liquid-water',
+ return {...c,kind:WATER_WEAPON_KINDS[c.kind],approved:true,visualReviewPending:false,
+  effectRevision:2,authorEffectApproval:'approved',elementNature:'liquid-water',
   chargeMs:abyss?235+c.tier*25:160,flightMs:abyss?920+c.tier*25:960,
   impactMs:abyss?1280+c.tier*65:1160,scale:1,impactScale:1,
   sequence:abyss?['turbulent-water-stream','shearing-liquid-ligaments','aerated-cavitating-stream','counter-rolling-torn-water-skins'][c.tier]:'two-staggered-breaking-water-sheets',

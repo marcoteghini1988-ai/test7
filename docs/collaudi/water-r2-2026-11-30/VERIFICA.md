@@ -20,3 +20,8 @@ Filmato di **1:13**, selezione dei sette casi alla velocità originale e con aud
 Un primo avvio aveva interrotto il download per rete; riavviato correttamente. Al successivo caricamento la risposta GitHub del ramo era in cache: aggiunta una query temporale alla ricerca di main, nel package StackBlitz salvato e nel suo generatore. Il riferimento predefinito resta main. La ripresa finale usa il commit verificato sopra.
 
 Dati, intervalli dei tagli, metadati dei 20 colpi, dimensioni e SHA-256 dei video sono in `verifica.json` e `recording-cases.json`. Il video R1 resta storico respinto per Acqua: non mostrarlo come risultato attuale.
+
+
+## Approvazione dell’autore — 1 dicembre 2026
+
+Dopo la ripresa finale dei cinque effetti Acqua l’autore ha risposto «ok procedi». Revisione 2 approvata per Cannone Abissale C/R/E/L e Batteria Gemellata Rara. La Torretta Fuoco Leggendaria era esclusa dalla ripresa: il suo stato resta in attesa di giudizio. Nessuna nuova attestazione della vibrazione fisica.

@@ -5,7 +5,7 @@
   "mainIntegrationAuthorized": true,
   "effectCreationAuthorized": true,
   "effectUserApproved": false,
-  "effectReviewStatus": "water-r2-live-verified-fire-l-historical-live-verified-both-awaiting-author-review",
+  "effectReviewStatus": "water-r2-approved-fire-l-awaiting-author-review",
   "sourceReviewCommit": "2d83cd4ac2237e13c1a50d4fab053999ac6eb92d",
   "characterPairingPending": true,
   "cards": [
@@ -150,7 +150,7 @@
   ],
   "stackblitzVerified": true,
   "waterEffectRevision": 2,
-  "waterEffectReviewStatus": "live-verified-awaiting-author-review",
+  "waterEffectReviewStatus": "revision-2-approved",
   "waterRejection": {
     "revision": 1,
     "quote": "e questi li chiami effetti di attacchi acqua?",
@@ -189,5 +189,19 @@
     "viteBuild": true,
     "structure": true,
     "unchangedPngHashTestsNotRepeatedLocally": 5
+  },
+  "waterEffectUserApproved": true,
+  "waterEffectApproval": {
+    "date": "2026-12-01",
+    "quote": "ok procedi",
+    "revision": 2,
+    "videoLibraryFileId": "libfile_a888f33a0c88819184cf1a99e2fee1a6",
+    "cardIds": [
+      "weapon-confirmed-refrigerant-compression",
+      "weapon-confirmed-refrigerant-compression-rarity-r",
+      "weapon-confirmed-refrigerant-compression-rarity-e",
+      "weapon-confirmed-refrigerant-compression-rarity-l",
+      "weapon-confirmed-refrigerant-gemellata"
+    ]
   }
 }
