@@ -1,83 +1,129 @@
 .es-math-scope .f3d-original-arena .strategy-fx{
  position:absolute;inset:0;z-index:29;pointer-events:none;overflow:hidden;
- animation:strategy-fx-container 3.08s ease-out both;
+ animation:strategy-fx-visibility 3.08s ease-out both;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-stage{
- position:absolute;inset:0;width:450px;height:800px;overflow:visible;
- filter:drop-shadow(0 0 7px #f2a347aa);
+.es-math-scope .f3d-original-arena .strategy-fx-card,
+.es-math-scope .f3d-original-arena .strategy-fx-hidden-card,
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle,
+.es-math-scope .f3d-original-arena .strategy-fx-active-face{
+ width:54px;height:82px;position:absolute;perspective:400px;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-caption{
- position:absolute;left:62px;right:62px;top:296px;min-height:62px;
- padding:8px 11px;text-align:center;border:1px solid #ffc67b;
- border-radius:9px;background:linear-gradient(120deg,#121825ed,#392519ec,#121825ed);
- box-shadow:0 6px 24px #020508da,0 0 19px #e58b3533;
+.es-math-scope .f3d-original-arena .strategy-fx-card{
+ z-index:2;filter:drop-shadow(0 5px 8px #000c);
+ animation:strategy-fx-card-trip var(--fx-duration) cubic-bezier(.36,.1,.54,.99) var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--selected{
+ filter:drop-shadow(0 0 7px #ffe4a3) drop-shadow(0 5px 8px #000c);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--evolved{
+ filter:drop-shadow(0 0 12px #ddb5ff) drop-shadow(0 0 5px #fff);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner{
+ position:absolute;inset:0;transform-style:preserve-3d;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--reveal{
+ animation:strategy-fx-reveal var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--reveal-return{
+ animation:strategy-fx-reveal-return var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--return{
+ animation:strategy-fx-return var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-front,
+.es-math-scope .f3d-original-arena .strategy-fx-card-back{
+ position:absolute;inset:0;display:block;backface-visibility:hidden;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-back{transform:rotateY(180deg)}
+.es-math-scope .f3d-original-arena .strategy-fx-card--selected .fleet-pile-face{
+ box-shadow:0 0 0 2px #ffe8ac,0 0 10px 3px #ffc565;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--evolved .fleet-pile-face{
+ box-shadow:0 0 0 2px #dcaaff,0 0 12px 4px #a962ef;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-buff{
+ position:absolute;right:-11px;top:-12px;z-index:3;
+ min-width:36px;padding:2px;border-radius:4px;background:#1f2c38;
+ border:1px solid #ffca67;color:#fff4d6;text-align:center;
+ font-size:12px;line-height:13px;text-shadow:0 1px 3px #000;
+ animation:strategy-fx-buff-in var(--fx-duration) ease-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-buff small{
+ font-size:5px;line-height:7px;letter-spacing:.3px;display:block;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active{
+ position:absolute;left:15px;top:305px;z-index:4;
+ display:flex;align-items:center;gap:8px;max-width:420px;min-height:84px;
+ animation:strategy-fx-active-in 3.08s ease-out both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-face{
+ position:relative;flex:0 0 54px;
+ filter:drop-shadow(0 0 7px #ffbd5b);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-text{
  display:flex;flex-direction:column;justify-content:center;gap:2px;
- animation:strategy-fx-caption 2.85s both;
+ width:285px;min-height:53px;padding:5px 9px;
+ border:1px solid #f6bd70;border-radius:6px;
+ background:linear-gradient(100deg,#152535ed,#2e2119e9);
+ box-shadow:0 3px 9px #0008;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-caption small{
- color:#ffbb69;font-size:8px;letter-spacing:1.9px;font-weight:800;
+.es-math-scope .f3d-original-arena .strategy-fx-active-text small{
+ color:#ffcb83;font-size:7px;font-weight:800;letter-spacing:1.2px;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-caption strong{
- color:#fff6e8;font-size:16px;line-height:1.1;text-shadow:0 1px 5px #f9b35080;
+.es-math-scope .f3d-original-arena .strategy-fx-active-text strong{
+ color:#fff6e8;font-size:12px;line-height:1.1;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-caption span{
- color:#f7d8ab;font-size:9px;line-height:1.25;
+.es-math-scope .f3d-original-arena .strategy-fx-active-text em{
+ color:#e7d5bb;font-size:8px;font-style:normal;line-height:1.2;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-flight{
- opacity:0;transform-origin:center;animation:strategy-fx-flight 1.4s cubic-bezier(.27,.58,.22,1) both;
- filter:drop-shadow(0 0 5px #ffc979);
+.es-math-scope .f3d-original-arena .strategy-fx-hidden-card{
+ z-index:1;filter:drop-shadow(0 3px 5px #000b);
+ animation:strategy-fx-hidden-hand 3.08s ease-out both;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-pulse{
- opacity:0;transform-box:fill-box;transform-origin:center;
- animation:strategy-fx-pulse .9s ease-out both;
+.es-math-scope .f3d-original-arena .strategy-fx-opponent-label{
+ position:absolute;left:170px;z-index:2;color:#fff1cf;
+ font-size:8px;letter-spacing:1px;text-shadow:0 1px 4px #000;
+ animation:strategy-fx-hidden-hand 3.08s ease-out both;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-trace{
- stroke-dasharray:420;stroke-dashoffset:420;opacity:0;
- animation:strategy-fx-trace 1.4s ease-in-out both;
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle{
+ z-index:3;animation:strategy-fx-shuffle-appear 3.08s both;
 }
-.es-math-scope .f3d-original-arena .strategy-fx-wash{
- animation:strategy-fx-wash 2.95s ease-in-out both;
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span{
+ position:absolute;inset:0;display:block;
+ animation:strategy-fx-shuffle-card .85s ease-in-out 2.03s both;
+ animation-delay:calc(2.03s + var(--shuffle-index) * .1s);
 }
-.es-math-scope .f3d-original-arena .strategy-fx-scanline{
- stroke-dasharray:10 12;animation:strategy-fx-scan 1.5s linear .9s both;
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span:nth-child(2){--shuffle-distance:-23px}
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span:nth-child(3){--shuffle-distance:23px}
+@keyframes strategy-fx-visibility{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+@keyframes strategy-fx-card-trip{
+ 0%{opacity:0;transform:translate(0,0) scale(.7) rotate(-8deg)}
+ 12%{opacity:1}
+ 31%{opacity:1;transform:translate(var(--fx-mid-x),var(--fx-mid-y)) scale(1.06) rotate(0)}
+ 60%{opacity:1;transform:translate(var(--fx-mid-x),var(--fx-mid-y)) scale(1.06) rotate(0)}
+ 92%{opacity:1;transform:translate(var(--fx-end-x),var(--fx-end-y)) scale(.76) rotate(4deg)}
+ 100%{opacity:0;transform:translate(var(--fx-end-x),var(--fx-end-y)) scale(.66) rotate(4deg)}
 }
-.es-math-scope .f3d-original-arena .strategy-fx-rewind{
- stroke-dasharray:550;stroke-dashoffset:550;animation:strategy-fx-reverse 2.1s ease-in-out .2s both;
+@keyframes strategy-fx-reveal{0%,9%{transform:rotateY(180deg)}32%,100%{transform:rotateY(0)}}
+@keyframes strategy-fx-reveal-return{0%,9%{transform:rotateY(180deg)}32%,64%{transform:rotateY(0)}90%,100%{transform:rotateY(180deg)}}
+@keyframes strategy-fx-return{0%,64%{transform:rotateY(0)}90%,100%{transform:rotateY(180deg)}}
+@keyframes strategy-fx-active-in{
+ 0%{opacity:0;transform:translate(12px,var(--fx-enter-y)) scale(.62)}
+ 22%,85%{opacity:1;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translateY(-8px)}
 }
-.es-math-scope .f3d-original-arena .strategy-fx-scales{
- stroke-dasharray:320;stroke-dashoffset:320;animation:strategy-fx-trace 1.3s ease-in-out .2s both;
+@keyframes strategy-fx-buff-in{0%,26%{opacity:0;scale:.5}46%,84%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes strategy-fx-hidden-hand{0%{opacity:0;transform:translateY(-16px)}17%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes strategy-fx-shuffle-appear{0%,59%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
+@keyframes strategy-fx-shuffle-card{
+ 0%{opacity:0;transform:translateX(0) rotate(0)}
+ 30%{opacity:1;transform:translateX(var(--shuffle-distance,0px)) rotate(10deg)}
+ 100%{opacity:1;transform:translateX(0) rotate(0)}
 }
-.es-math-scope .f3d-original-arena .strategy-fx-scanner{
- stroke-dasharray:530;stroke-dashoffset:530;animation:strategy-fx-trace 1s ease-in-out .3s both;
-}
-.es-math-scope .f3d-original-arena .strategy-fx-lattice{
- opacity:0;animation:strategy-fx-lattice 1.25s ease-out both;
-}
-.es-math-scope .f3d-original-arena .strategy-fx-lock{
- transform-origin:95px 230px;animation:strategy-fx-lock 2.4s ease-out .45s both;
-}
-.es-math-scope .f3d-original-arena .strategy-fx-number{
- font-size:17px;font-weight:900;fill:#fff0c1;paint-order:stroke;
- stroke:#301b0c;stroke-width:3px;animation:strategy-fx-number 2.1s ease-out .78s both;
-}
-.es-math-scope .f3d-original-arena .strategy-fx-shard{
- opacity:0;animation:strategy-fx-lattice .8s ease-out both;
-}
-.es-math-scope .f3d-original-arena .strategy-fx-upgrade{
- stroke-dasharray:100;stroke-dashoffset:100;animation:strategy-fx-trace 1s ease-in-out 1.25s both;
-}
-@keyframes strategy-fx-container{0%{opacity:0}7%,83%{opacity:1}100%{opacity:0}}
-@keyframes strategy-fx-caption{0%,9%{opacity:0;transform:translateY(12px) scale(.92)}21%,85%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-13px)}}
-@keyframes strategy-fx-flight{0%{opacity:0;transform:translate(0,0) scale(.62) rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--fx-dx),var(--fx-dy)) scale(.95) rotate(var(--fx-spin))}}
-@keyframes strategy-fx-pulse{0%{opacity:0;transform:scale(.3)}24%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
-@keyframes strategy-fx-trace{0%{opacity:0;stroke-dashoffset:420}12%{opacity:.9}80%{opacity:.8}100%{opacity:0;stroke-dashoffset:0}}
-@keyframes strategy-fx-wash{0%,100%{opacity:0;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
-@keyframes strategy-fx-scan{0%{stroke-dashoffset:280;opacity:0;transform:translateY(-30px)}22%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0;transform:translateY(92px)}}
-@keyframes strategy-fx-reverse{0%{opacity:0;stroke-dashoffset:-550}25%{opacity:1}95%{opacity:.9;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
-@keyframes strategy-fx-lattice{0%{opacity:0;stroke-dashoffset:100}25%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
-@keyframes strategy-fx-lock{0%{opacity:0;scale:1.8;rotate:-25deg}32%{opacity:1;scale:1;rotate:0deg}84%{opacity:1}100%{opacity:0}}
-@keyframes strategy-fx-number{0%{opacity:0;transform:scale(.4);transform-origin:95px 230px}30%,83%{opacity:1;transform:scale(1)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
- .es-math-scope .f3d-original-arena .strategy-fx *{animation-duration:.01ms!important;animation-delay:0ms!important}
- .es-math-scope .f3d-original-arena .strategy-fx-caption{opacity:1}
+ .es-math-scope .f3d-original-arena .strategy-fx-card,
+ .es-math-scope .f3d-original-arena .strategy-fx-active,
+ .es-math-scope .f3d-original-arena .strategy-fx-hidden-card{
+  animation-duration:.01ms!important;animation-delay:0ms!important;opacity:1;
+ }
 }

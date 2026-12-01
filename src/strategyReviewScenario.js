@@ -3,7 +3,7 @@ import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {card} from './fleetNext/rules.js';
 
 const WEAPON='weapon-base-ionic-01';
-const OTHER_WEAPON='weapon-base-mineral-01';
+const OTHER_WEAPON='weapon-base-ionic-02';
 const baseDeck=Array.from({length:40},(_,i)=>[
  'strategy-01','strategy-03',WEAPON,OTHER_WEAPON][i%4]);
 

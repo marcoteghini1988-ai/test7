@@ -12,6 +12,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||
  execFileSync('sh',['-c','command -v google-chrome || command -v chromium-browser || command -v chromium'],
   {encoding:'utf8'}).trim(),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const manifest=[];
+const expectedCards=[2,4,5,1,3,2,3,1,3,1];
 try{
  for(let number=1;number<=10;number++){
   const id=`strategy-${String(number).padStart(2,'0')}`;
@@ -37,7 +38,14 @@ try{
    const effect=page.locator(`[data-strategy-effect="${id}"]`);
    await effect.waitFor({state:'visible',timeout:9000});
    await page.waitForTimeout(1450);
-   const effectTitle=await effect.locator('strong').innerText();
+   const effectTitle=await effect.locator('.strategy-fx-active-text strong').innerText();
+   const cardIds=await effect.locator('[data-strategy-moving-card]')
+    .evaluateAll(cards=>cards.map(node=>node.dataset.strategyMovingCard));
+   if(cardIds.length!==expectedCards[number-1])
+    throw Error(`${id}: ${cardIds.length} carte animate invece di ${expectedCards[number-1]}`);
+   const unloaded=await effect.locator('.strategy-fx-card-front img')
+    .evaluateAll(images=>images.filter(img=>!img.complete||!img.naturalWidth).map(img=>img.src));
+   if(unloaded.length)throw Error(`${id}: fronti non caricati: ${unloaded.join(', ')}`);
    await page.screenshot({path:path.join(output,`${id}.png`)});
    await page.waitForTimeout(1600);
    if(errors.length)throw Error('Errore JavaScript: '+errors.join('; '));
@@ -48,7 +56,7 @@ try{
     '-i',source,'-t','4.0','-an','-c:v','libx264','-preset','veryfast','-crf','22',
     '-pix_fmt','yuv420p',clip]);
    manifest.push({number,id,title:effectTitle,clip,path:`${id}.png`,
-    observedEvent:true,consoleErrors:errors});
+    animatedCardIds:cardIds,observedEvent:true,consoleErrors:errors});
    console.log(`OK ${id}: evento reale e schermata ${effectTitle}`);
   }catch(error){
    await page.screenshot({path:path.join(output,`${id}-error.png`)}).catch(()=>{});

@@ -27,10 +27,12 @@ jobs:
             public/assets/fleet-card-marks
             public/assets/battle-fx
             public/assets/strategy-review
-      - name: Prepara il fronte dell'Arma visibile nella prova
+      - name: Prepara i fronti delle Armi visibili nella prova
         run: |
           mkdir -p public/assets/fleet-weapon-fronts
           git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-01.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-01.png
+          git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-02.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-02.png
+          git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-01-rarity-r.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-01-rarity-r.png
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
