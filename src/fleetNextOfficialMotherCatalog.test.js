@@ -9,7 +9,7 @@ import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
 import {createFleetMother,createFleetSide} from './fleetNext/combat.js';
 import {shipMaxLevel} from './fleetNext/progression.js';
 
-test('Solo 12 madri ufficiali e 120 carte esclusive eseguibili',()=>{
+test('Le 12 madri ufficiali sono giocabili e le 120 esclusive sono archiviate',()=>{
  assert.equal(OFFICIAL_MOTHER_IDS.length,12);
  assert.deepEqual(PHASE1_CATALOG.ships.map(s=>s.id),OFFICIAL_MOTHER_IDS);
  assert.equal(PHASE1_CATALOG.shipLevels.length,60);
@@ -23,9 +23,9 @@ test('Solo 12 madri ufficiali e 120 carte esclusive eseguibili',()=>{
   const all=Object.values(EXCLUSIVE_CARDS).filter(c=>c.shipId===motherId);
   assert.equal(all.length,10,motherId);
   assert.equal(all.filter(c=>c.kind==='character').length,1,motherId);
-  assert.ok(all.every(c=>c.playable!==false),motherId);
+  assert.ok(all.every(c=>c.playable===false),motherId);
   const deck=effectiveDeck([],motherId,shipMaxLevel(motherId),{independentSupports:true});
-  assert.equal(deck.filter(id=>all.some(c=>c.id===id)).length,10,motherId);
+  assert.equal(deck.filter(id=>all.some(c=>c.id===id)).length,0,motherId);
   assert.equal(createFleetMother(motherId,shipMaxLevel(motherId)).id,motherId);
  }
 });

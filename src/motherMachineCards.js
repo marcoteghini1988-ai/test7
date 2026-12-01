@@ -1,13 +1,18 @@
-import {motherCombatStatsForRarity,SHIP_RARITIES} from './fleetNext/shipRarity.js';
+import {motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
 import {STRATEGIC_NO_DRAIN_BALANCE} from './fleetNext/strategicNoDrainBalance.js';
+import {motherMachineModel} from './motherMachineArt.js';
+export {hasMotherMachineCard,motherMachineCardAsset} from './motherMachineArt.js';
 
 // The raster asset contains only art, approved frame geometry and the two
 // emblems. Words and numeric values stay outside it for EN/IT localization.
-const rarityKey=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
 const rarityInk=Object.freeze({Comune:'#C9D8E1',Rara:'#F3D0AA',Epica:'#E7EDF5',Leggendaria:'#F5FAFF'});
-const motherCardModels=Object.freeze({
- N00:Object.freeze({folder:'voltillery',elementId:'ionic'}),
- C01:Object.freeze({folder:'lince-solare',elementId:'plasma'})
+const generatorShots=Object.freeze({
+ en:Object.freeze(['2 ENERGY CARDS  ·  Quick shot, 1 target','4 ENERGY CARDS  ·  Charged shot, 1 target']),
+ it:Object.freeze(['2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio','4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'])
+});
+const statLines=Object.freeze({
+ en:(hp,attack,defense)=>`HP ${hp}   ·   ATK ${attack}   ·   DEF ${defense}%`,
+ it:(hp,attack,defense)=>`HP ${hp}   ·   ATT ${attack}   ·   DIF ${defense}%`
 });
 const translations=Object.freeze({
  en:Object.freeze({
@@ -15,9 +20,7 @@ const translations=Object.freeze({
   rarity:Object.freeze({Comune:'COMMON',Rara:'RARE',Epica:'EPIC',Leggendaria:'LEGENDARY'}),
   stats:(hp,attack,defense)=>`HP ${hp}   •   ATK ${attack}   •   DEF ${defense}%`,
   basic:Object.freeze([
-   'CENTRAL CANNON',
-   '2 ENERGY CARDS  ·  Quick shot, 1 target',
-   '4 ENERGY CARDS  ·  Charged shot, 1 target'
+   'CENTRAL CANNON',...generatorShots.en
   ]),
   epic:Object.freeze([
    'CENTRAL CANNON  ·  1 TARGET',
@@ -36,9 +39,7 @@ const translations=Object.freeze({
   rarity:Object.freeze({Comune:'COMUNE',Rara:'RARA',Epica:'EPICA',Leggendaria:'LEGGENDARIA'}),
   stats:(hp,attack,defense)=>`HP ${hp}   •   ATT ${attack}   •   DIF ${defense}%`,
   basic:Object.freeze([
-   'CANNONE CENTRALE',
-   '2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio',
-   '4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'
+   'CANNONE CENTRALE',...generatorShots.it
   ]),
   epic:Object.freeze([
    'CANNONE CENTRALE  ·  1 BERSAGLIO',
@@ -57,7 +58,7 @@ const linceTranslations=Object.freeze({
  en:Object.freeze({
   name:'LINCE SOLARE',element:'FIRE',category:'MOTHER MACHINE',
   rarity:Object.freeze({Comune:'COMMON',Rara:'RARE',Epica:'EPIC',Leggendaria:'LEGENDARY'}),
-  stats:(hp,attack,defense)=>`HP ${hp}   ·   ATK ${attack}   ·   DEF ${defense}%`,
+  stats:statLines.en,
   basic:Object.freeze([
    'RED PULSE LASER',
    '2 ENERGY CARDS  ·  Quick pulse, 1 target',
@@ -77,7 +78,7 @@ const linceTranslations=Object.freeze({
  it:Object.freeze({
   name:'LINCE SOLARE',element:'FUOCO',category:'MACCHINA MADRE',
   rarity:Object.freeze({Comune:'COMUNE',Rara:'RARA',Epica:'EPICA',Leggendaria:'LEGGENDARIA'}),
-  stats:(hp,attack,defense)=>`HP ${hp}   ·   ATT ${attack}   ·   DIF ${defense}%`,
+  stats:statLines.it,
   basic:Object.freeze([
    'LASER ROSSO PULSATO',
    '2 CARTE ENERGIA  ·  Impulso rapido, 1 bersaglio',
@@ -96,15 +97,26 @@ const linceTranslations=Object.freeze({
  })
 });
 
-export const hasMotherMachineCard=(shipId,rarita)=>!!motherCardModels[shipId]&&SHIP_RARITIES.includes(rarita);
-export const motherMachineCardAsset=(shipId,rarita,assetRoot='/assets')=>
- hasMotherMachineCard(shipId,rarita)?`${assetRoot}/mother-cards/${motherCardModels[shipId].folder}/${rarityKey[rarita]}-text-base.png`:null;
+function vespaText(locale,element,launcher,emitter){
+ const shots=generatorShots[locale];
+ const basic=Object.freeze([launcher,...shots]);
+ const enhanced=Object.freeze([`${launcher} + ${emitter}`,...shots]);
+ return Object.freeze({name:'VESPA DI VETRO',element,category:translations[locale].category,
+  rarity:translations[locale].rarity,stats:statLines[locale],basic,epic:enhanced,legendary:enhanced});
+}
+const cardTexts=Object.freeze({
+ N00:translations,C01:linceTranslations,
+ C02:Object.freeze({
+  en:vespaText('en','WATER','PRISM LAUNCHER','DORSAL EMITTER'),
+  it:vespaText('it','ACQUA','LANCIATORE PRISMA','EMETTITORE DORSALE')
+ })
+});
 
 export function motherMachineCardFields(shipId,rarita,locale='en'){
- if(!hasMotherMachineCard(shipId,rarita))return null;
- const lince=shipId==='C01';
- const catalog=lince?linceTranslations:translations;
- const t=catalog[locale]||catalog.en;
+ const model=motherMachineModel(shipId,rarita);
+ if(!model)return null;
+ const catalog=cardTexts[shipId];
+ const t=Object.hasOwn(catalog,locale)?catalog[locale]:catalog.en;
  const baseStats=motherCombatStatsForRarity(rarita,shipId);
  // The official no-drain battle grants Common mothers 15% more HP. Print
  // the HP the player actually sees in that battle, without changing damage.
@@ -113,23 +125,21 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
  const color=rarityInk[rarita];
  const field=(text,y,size,normal=false,maxWidth=2600)=>({text,y,size,color,normal,maxWidth});
  const lines=rarita==='Leggendaria'?t.legendary:rarita==='Epica'?t.epic:t.basic;
- const effect=lince?
-  [field(lines[0],3500,rarita==='Epica'?77:rarita==='Leggendaria'?77:91),
-   field(lines[1],3712,rarita==='Comune'||rarita==='Rara'?66:67,true),
-   field(lines[2],3880,rarita==='Comune'||rarita==='Rara'?66:67,true)]:
-  rarita==='Leggendaria'?
+ const upgraded=rarita==='Epica'||rarita==='Leggendaria';
+ const shotSize=shipId==='C01'&&upgraded?67:66;
+ const effect=shipId==='N00'&&rarita==='Leggendaria'?
   [field(lines[0],3465,76),field(lines[1],3666,69),field(lines[2],3868,62,true)]:
-  rarita==='Epica'?
+  shipId==='N00'&&rarita==='Epica'?
    [field(lines[0],3465,78),field(lines[1],3608,63,true),
     field(lines[2],3770,73),field(lines[3],3896,62,true)]:
-   [field(lines[0],3500,91),field(lines[1],3712,66,true),
-    field(lines[2],3880,66,true)];
- return Object.freeze({name:t.name,elementId:motherCardModels[shipId].elementId,element:t.element,
+   [field(lines[0],3500,upgraded?77:91),field(lines[1],3712,shotSize,true),
+    field(lines[2],3880,shotSize,true)];
+ return Object.freeze({name:t.name,elementId:model.elementId,element:t.element,
   rarity:t.rarity[rarita],category:t.category,
   stats,
   fields:Object.freeze([
    field(t.name,452,132,false,1600),
-   {...field(t.element,726,74,false,1250),color:lince?'#FFBD76':'#9CEFFF'},
+   {...field(t.element,726,74,false,1250),color:model.elementInk},
    field(t.category,2928,83,false,970),
    field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),3250,94),
    ...effect,

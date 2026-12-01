@@ -7,8 +7,7 @@ import {shipEvolution} from './shipEvolution.js';
 import {getShipProgression,shipProgressionProfile} from './fleetNext/progression.js';
 import {motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
 import MotherMachineCardFront from './MotherMachineCardFront.jsx';
-import {hasMotherMachineCard} from './motherMachineCards.js';
-import {linceSolareBattleArt} from './linceSolareBattleArt.js';
+import {motherMachineBattleArt,motherMachineModel} from './motherMachineArt.js';
 
 export const ASSET_ROOT=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export const SHIP_GLOW={N00:'#48cfff',C01:'#ff4059',C02:'#3ecfff',C03:'#5dff61',R01:'#ffb269',R02:'#63ffce',R04:'#9dffd4',E01:'#b097ff',E02:'#8cff83',L01:'#ffca63',L03:'#ff914e',L04:'#9df4ff'};
@@ -46,9 +45,9 @@ function HullPlating({side,vessel,upgrade}){
 
 export function ShipArtwork({side,vessel,onLoad,...props}){
  const facing=side==='player'?'player_to_enemy':'enemy_to_player';
- const linceArt=linceSolareBattleArt(vessel.id,vessel.rarita||vessel.rarity,side,ASSET_ROOT);
- if(linceArt)return <g {...props}>
-  <image href={linceArt} width="1000" height="1000" onLoad={onLoad}/>
+ const machineArt=motherMachineBattleArt(vessel.id,vessel.rarita||vessel.rarity,side,ASSET_ROOT);
+ if(machineArt)return <g {...props}>
+  <image href={machineArt} width="1000" height="1000" onLoad={onLoad}/>
  </g>;
  const format=WEBP_HULLS.has(vessel.id)?'webp':'png',upgrade=shipEvolution(vessel.id,vessel.level);
  return <g {...props}>
@@ -132,10 +131,11 @@ function ShipCardModel({vessel,engines}){
 export function ShipCard({shipId,level,rarita=null,vessel=newVessel(shipId,level),selected,onSelect,status,disabled,compact=false,fleetProgression=false}){
  const Tag=onSelect?'button':'article';
  const interactive=onSelect?{type:'button','aria-pressed':selected,onClick:onSelect,disabled}:{};
- if(fleetProgression&&hasMotherMachineCard(vessel.id,rarita))return <Tag
+ const model=fleetProgression&&motherMachineModel(vessel.id,rarita);
+ if(model)return <Tag
   className={`ship-card mother-machine-card${selected?' on':''}`}
   data-ship-card={vessel.id} data-rarity={rarita}
-  data-element-id={vessel.id==='C01'?'plasma':'ionic'} {...interactive}>
+  data-element-id={model.elementId} {...interactive}>
   <MotherMachineCardFront shipId={vessel.id} rarita={rarita}/>
   {onSelect&&<span className="ship-card-selection" aria-hidden="true">{selected?'✓':'+'}</span>}
   {status&&<span className="ship-card-status">{status}</span>}

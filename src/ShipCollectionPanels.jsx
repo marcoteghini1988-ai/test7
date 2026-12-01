@@ -1,6 +1,7 @@
 // Hangar madri: quattro rarità collezionabili, nessun livello numerico esposto.
 // I livelli del motore sono proiezioni interne per non rifare la plancia 3D.
 import React,{useEffect,useRef,useState} from 'react';
+import {useCardTextLocale} from './CardTextLayer.jsx';
 import {getShipDefinition,PHASE1_SHIPS} from './fleetNext/shipCore.js';
 import {ShipCard} from './ShipPresentation.jsx';
 import FleetCollectionWorkshop from './FleetCollectionWorkshop.jsx';
@@ -25,8 +26,11 @@ function MotherCardDialog({preview,onClose}){
   if(dialog&&!dialog.open)dialog.showModal();
   return ()=>{if(dialog?.open)dialog.close();};
  },[]);
- const spec=motherMachineCardFields(preview.shipId,preview.rarita);
- return <dialog className="mother-card-dialog es-math-scope" ref={ref} onClose={onClose}
+ const locale=useCardTextLocale();
+ const spec=motherMachineCardFields(preview.shipId,preview.rarita,locale);
+ // A close event is queued. In StrictMode the dialog may already have reopened.
+ return <dialog className="mother-card-dialog es-math-scope" ref={ref}
+  onClose={event=>{if(!event.currentTarget.open)onClose();}}
   aria-label={'Carta '+spec.name+' '+spec.rarity}>
   <button type="button" className="mother-card-close" onClick={()=>ref.current?.close()}>Chiudi</button>
   <ShipCard shipId={preview.shipId} rarita={preview.rarita}

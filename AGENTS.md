@@ -1,5 +1,18 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Vespa di Vetro C02 — terza Macchina Madre ufficiale, 01/12/2026
+
+L’autore ha approvato la manta Acqua nelle quattro rarità. Catalogo, Shop e
+Hangar usano le basi HD in `public/assets/mother-cards/vespa-di-vetro/` con
+testi EN/IT separati. La Rara apre le lamelle in bronzo e vetro. L’Epica
+mostra l’emettitore dorsale. La Leggendaria ha tre pinne opalescenti per lato.
+In battaglia la copia equipaggiata sceglie il retro per il giocatore e il
+fronte per l’avversario tra gli otto PNG in `public/assets/mother-machines/vespa-di-vetro/`.
+Le illustrazioni e le tavole originali delle due viste sono in
+`asset-sources/mother-machines/vespa-di-vetro/`. Il Lanciatore Prisma W03
+colpisce un bersaglio con due Carte Energia fisiche per il colpo rapido o
+quattro per il caricato. Le animazioni di movimento dedicate sono da progettare.
+
 ## Ariete Acqua E/L — due anteprime complete da approvare, 01/12/2026
 
 Dopo l’approvazione dei precedenti sei effetti, l’autore ha scritto «procedi»

@@ -34,7 +34,7 @@ test('Le 120 esclusive delle madri restano archiviate ma non sono giocabili',()=
 test('Una vecchia esclusiva non si attiva nemmeno se arriva da una mano storica',()=>{
  const side=createFleetSide('N00',1,[],7,{},[]);
  const archived=EXCLUSIVE_CARDS['nx-n00-02'];
- assert.match(effectUnavailableReason(archived,side),/archiviata/);
+ assert.match(effectUnavailableReason(archived,side),/Componente della madre da riprogettare/);
  assert.equal(effectiveDeck(['nx-n00-02','weapon-base-ionic-01'],'N00',1)
   .includes('nx-n00-02'),false);
  assert.equal(card('weapon-base-ionic-01')?.playable!==false,true);
@@ -65,5 +65,5 @@ test('Shop, Hangar e regole non mostrano il lotto archiviato',()=>{
  assert.doesNotMatch(shop,/\['exclusive'|tab==='exclusive'|Esclusive sospese|120 vecchie esclusive/);
  assert.doesNotMatch(hangar,/initialTab="exclusive"|Le 10 vecchie esclusive/);
  assert.doesNotMatch(rules,/title: 'Esclusive e miglioramenti'|Le vecchie carte esclusive della madre/);
- assert.match(shop,/Carte Navicella Fusione/);
+ assert.match(shop,/FUSION_SHIP_CARDS\.map\(genericCardTile\)/);
 });
