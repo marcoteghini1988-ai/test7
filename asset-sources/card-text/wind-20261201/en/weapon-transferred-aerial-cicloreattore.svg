@@ -4,7 +4,7 @@
  <path d="M655 3482H2417M660 3817H2412" fill="none" stroke="#e4edf4" stroke-width="5" opacity=".57"/>
  <text class="minor" x="1060" y="3202" font-size="85">ELEMENT</text><text class="strong" x="1160" y="3355" font-size="104">WIND</text>
  <text class="minor" x="2024" y="3202" font-size="88">DURATION</text><text class="number" x="2010" y="3355" font-size="128">3 TURNS</text>
- <text class="minor" x="1042" y="3547" font-size="83">DAMAGE / TURN</text><text class="number" x="1130" y="3700" font-size="155">14/20/27 HP</text>
+ <text class="minor" x="1042" y="3547" font-size="83">DAMAGE / TURN</text><text class="number" x="1130" y="3700" font-size="155">14 HP</text>
  <text class="minor" x="2056" y="3547" font-size="78">HAND LOCK</text><text class="strong" x="2056" y="3700" font-size="120">2/3/4 SEC</text>
  <text class="strong" x="1115" y="3933" font-size="111">ENEMY FLEET</text><text class="strong" x="2056" y="3933" font-size="108">3 WAVES</text>
  </g></svg>

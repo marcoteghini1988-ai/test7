@@ -4,7 +4,7 @@
  <path d="M655 3482H2417M660 3817H2412" fill="none" stroke="#f3c393" stroke-width="5" opacity=".57"/>
  <text class="minor" x="1060" y="3202" font-size="85">ELEMENT</text><text class="strong" x="1160" y="3355" font-size="104">WIND</text>
  <text class="minor" x="2024" y="3202" font-size="88">DURATION</text><text class="number" x="2010" y="3355" font-size="128">1 TURN</text>
- <text class="minor" x="1042" y="3547" font-size="83">RECOIL USED</text><text class="number" x="1130" y="3700" font-size="155">100 PCT</text>
+ <text class="minor" x="1042" y="3547" font-size="83">RECOIL USED</text><text class="number" x="1130" y="3700" font-size="155">100% RECOIL</text>
  <text class="minor" x="2056" y="3547" font-size="78">REQUIRES</text><text class="strong" x="2056" y="3700" font-size="120">BOOM (RARE)</text>
  <text class="strong" x="1115" y="3933" font-size="111">1 TARGET</text><text class="strong" x="2056" y="3933" font-size="108">1 AIR PULSE</text>
  </g></svg>
