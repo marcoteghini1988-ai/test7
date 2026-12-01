@@ -139,14 +139,14 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(profile.kind===BATCH_KINDS.judgment&&shot.fires&&!shot.defenseBlocked)cue(profile,'alignment',start+profile.flightMs-220,shot);
    if(profile.kind===BATCH_KINDS.mortar&&shot.impactIndex===0&&shot.energySpent>0)cue(profile,'energy',start-300,shot);
    if(profile.kind===STORM_CAPACITOR_KIND)for(const step of stormContributionPlan(shot,start))cue(profile,step.phase,step.at,shot);
-   if(profile.kind!==STORM_CAPACITOR_KIND&&profile.sound.charge&&(profile.kind!=='growing-thunder-core'||shot.energySpent>0))
+   if((!shot.sharedSweep||shot.sweepLead)&&profile.kind!==STORM_CAPACITOR_KIND&&profile.sound.charge&&(profile.kind!=='growing-thunder-core'||shot.energySpent>0))
     cue(profile,'charge',Math.max(0,start-profile.chargeMs)+(profile.kind==='growing-thunder-core'?20:0),shot);
    if(profile.kind==='growing-thunder-core'){
     if(shot.coreChargeLost)cue(profile,'lost',Math.max(0,start-profile.chargeMs)+20,shot);
     if(shot.fires&&!shot.defenseBlocked)cue(profile,'compression',start+profile.flightMs-240,shot);
    }
    if(!shot.fires&&!shot.defenseBlocked)continue;
-   if(profile.kind!==FAN_FRAGMENT_KINDS.fan||shot.sweepLead)cue(profile,shot.cascadeTransfer?'transfer':'fire',start,shot);
+   if((!shot.sharedSweep||shot.sweepLead)&&(profile.kind!==FAN_FRAGMENT_KINDS.fan||shot.sweepLead))cue(profile,shot.cascadeTransfer?'transfer':'fire',start,shot);
    cue(profile,shot.defenseBlocked?'block':(isWaterWeaponKind(profile.kind)||isCoreTargetingKind(profile.kind))&&shot.actualDamage<=0?'contact':'impact',start+profile.flightMs,shot);
    if(profile.kind==='ionic-probe'&&shot.fires&&!shot.defenseBlocked&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
    if(profile.kind==='alloy-collision')cue(profile,'release',start+profile.flightMs+COLLISION_RELEASE_AFTER_MS,shot);

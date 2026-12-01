@@ -24,6 +24,23 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
+## Sei fronti Acqua approvati, effetti in collaudo — 01/12/2026
+
+Dopo le sei anteprime l’autore ha risposto «ok, gli effetti?». Sono approvati
+Gemellata E/L, Idrocannone a Doppia Mandata R/E/L, Diffusore di Marea R.
+Non rigenerare immagini o richiedere la stessa conferma. Registro a 94 fronti;
+le dodici immagini/basi 3072×4608 conservano esattamente i byte mostrati.
+Gli effetti sono ora implementati: due fronti aerati e pieghe controrotanti
+per Gemellata; un flusso liquido avvolto con spruzzo torsionale per Idrocannone,
+uno per ciascuno dei due turni propri reali; ventaglio di lamina Acqua sui veri
+1/2/3 bersagli del Diffusore. Stesse HP, coperture e Difese del motore.
+Il Diffusore conta Carte Energia fisiche, non cariche, senza consumarle.
+Le carte effettivamente partecipanti sono mostrate nello slot Energia.
+I nuovi effetti aspettano il collaudo reale e il giudizio visivo dell’autore;
+non confonderli con i cinque Acqua R2 già approvati. Nessuna attestazione di
+vibrazione fisica. Torretta Fuoco L resta fuori da questo lotto.
+Stato: src/fleetNext/waterFlowIntegrationReview.json.
+
 ## Approvazione Acqua R2 e prossimo lotto — 01/12/2026
 
 Dopo il video R2 di 1:13 con i cinque effetti Acqua l’autore ha risposto

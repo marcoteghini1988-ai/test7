@@ -60,7 +60,7 @@ test('The curtain also reserves its full duration before an unrelated combined w
  const shots=fleetWeaponProjectiles(events),first=shots[0],next=shots[1],p=weaponEffectProfile(first.cardId);assert.ok(next.delayMs-(weaponEffectProfile(next.cardId).chargeMs||0)>=first.delayMs+p.flightMs+p.impactMs);
 });
 test('Six approved PNGs and text bases keep exact hashes, English defaults and fitting EN/IT layers',()=>{
- assert.equal(registry.cards.length,88);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok');
+ assert.equal(registry.cards.length,94);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok');
  for(const row of review.cards){const c=FAN_FRAGMENT_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'WEAPON');for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}}
 });
 test('Both family renderers handle every phase, side, actual contact and reduced motion with finite geometry',()=>{

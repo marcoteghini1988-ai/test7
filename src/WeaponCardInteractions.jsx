@@ -66,7 +66,7 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
       if(art){const image=document.createElement('img');image.src=art;image.alt='';image.draggable=false;face.append(image);}
       else{const label=document.createElement('span');label.className='weapon-energy-native';
        label.dataset.element=card(c.cardId)?.effectSpec?.elementId||'';
-       const icon=document.createElement('b');icon.textContent=label.dataset.element==='plasma'?'🔥':label.dataset.element==='ionic'?'ϟ':'◆';
+       const icon=document.createElement('b');icon.textContent=label.dataset.element==='plasma'?'🔥':label.dataset.element==='ionic'?'ϟ':label.dataset.element==='refrigerant'?'💧':'◆';
        const name=document.createElement('small');name.textContent=cardTextName(card(c.cardId))||c.cardId;
        label.append(icon,name);face.append(label);}
       if(c.consumed&&c.afterCharges>0){const charges=document.createElement('span');charges.className='weapon-energy-charges';charges.textContent=String(c.afterCharges);face.append(charges);}

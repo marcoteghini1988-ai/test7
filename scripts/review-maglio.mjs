@@ -11,7 +11,7 @@ import {createRoot} from 'react-dom/client';
 import OfficialFleetBattle3D from './src/OfficialFleetBattle3D.jsx';
 import {createMaglioReviewBattle} from './scripts/maglioReviewBattle.js';
 import {fanFragmentVariant,FAN_FRAGMENT_VARIANTS} from './src/fanFragmentSpec.js';
-import {waterWeaponVariant,WATER_WEAPON_VARIANTS} from './src/waterWeaponSpec.js';
+import {waterWeaponVariant,WATER_WEAPON_VARIANTS,WATER_FLOW_VARIANTS} from './src/waterWeaponSpec.js';
 import {coreTargetingVariant,CORE_TARGETING_VARIANTS} from './src/coreTargetingSpec.js';
 import {MAGLIO_CARD_ID,MAGLIO_VARIANTS} from './src/maglioBattleVisuals.js';
 import {METAL_WEAPON_VARIANTS,metalWeaponVariant} from './src/metalWeaponBattleVisuals.js';
@@ -88,8 +88,8 @@ function Review(){
    session.timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},360000);
   }catch(error){setRecordStatus(error.message||'Registrazione non avviata.');}
  };
- const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:WATER_WEAPON_VARIANTS[0].id,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'none',energyCards:0,ownStage:1,jawCombo:false});
- const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:WATER_WEAPON_VARIANTS[0].id,supports:true,cascadeMode:'none',energyCards:0}));
+ const [setup,setSetup]=useState({serial:0,slot:0,blocked:false,cardId:WATER_FLOW_VARIANTS[0].id,supports:true,wounded:false,focus:0,fleetPreset:0,secondTurn:false,cascadeMode:'none',energyCards:0,ownStage:1,jawCombo:false});
+ const [initial,setInitial]=useState(()=>createMaglioReviewBattle({cardId:WATER_FLOW_VARIANTS[0].id,supports:true,cascadeMode:'none',energyCards:0}));
  const reset=(options={})=>{setSetup(s=>({...s,...options,serial:s.serial+1}));setInitial(createMaglioReviewBattle({...setup,...options,fireReview:true}));};
  const capacitorFamily='weapon-designed-plasma-condensatore-pirobalistico';
  const capacitor=setup.cardId===capacitorFamily||setup.cardId.startsWith(capacitorFamily+'-rarity-');
@@ -104,7 +104,12 @@ function Review(){
     {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
    {waterWeaponVariant(setup.cardId)&&<>
-    <span>Liquid water R2 — turbulent stream / breaking whitewater fronts</span>
+    <span>Water — breaking fronts / rolling stream / spreading liquid fan</span>
+    {waterWeaponVariant(setup.cardId)?.kind==='fan'&&<>
+     <label>Physical Water Energy cards <select aria-label="Water Energy cards" value={setup.energyCards||0} onChange={e=>reset({energyCards:Number(e.target.value)})}>{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+     <label>Water Energy rarity <select aria-label="Water Energy rarity" value={setup.waterEnergyRarity||'common'} onChange={e=>reset({waterEnergyRarity:e.target.value})}><option value="common">Common — 1 charge</option><option value="rare">Rare — 2 charges</option></select></label>
+    </>}
+    {waterWeaponVariant(setup.cardId)?.kind==='dualfeed'&&<label>Own turn <select aria-label="Water own turn" value={setup.ownStage||1} onChange={e=>reset({ownStage:Number(e.target.value)})}>{[1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
     <label>Enemy support count <select aria-label="Water support count" value={setup.supports?(setup.supportCount??2):0} onChange={e=>reset({supports:Number(e.target.value)>0,supportCount:Number(e.target.value),wounded:false})}>{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
     <label><input type="checkbox" aria-label="Water Defense" checked={setup.withDefense||false} onChange={e=>reset({withDefense:e.target.checked})}/>Defense</label>
     <label><input type="checkbox" aria-label="Water first support wounded" checked={setup.wounded||false} onChange={e=>reset({supports:true,wounded:e.target.checked})}/>First support at 1 HP</label>

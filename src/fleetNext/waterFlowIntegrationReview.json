@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-01",
+  "approvalQuote": "ok, gli effetti?",
+  "sourceReviewCommit": "8bf57a8b036b0bbc9041150ac0ffbce83b3cbdad",
+  "frontsApproved": true,
+  "mainIntegrationAuthorized": true,
+  "effectCreationAuthorized": true,
+  "effectUserApproved": false,
+  "effectReviewStatus": "implemented-awaiting-live-and-author-review",
+  "stackblitzVerified": false,
+  "activeFronts": 94,
+  "cards": [
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
+      "kind": "twin",
+      "rarity": "Epica",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-e.png",
+        "sha256": "113e0f13c687921901ec1a8f5b7b78a74744ef242ded9adf9144156d1e0675c8",
+        "bytes": 13040476,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-e-text-base.png",
+        "sha256": "a7fef43b192059c7c487d82cb511e64817e46a03b46146784e478e95c94ee596",
+        "bytes": 12745652,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
+      "kind": "twin",
+      "rarity": "Leggendaria",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-l.png",
+        "sha256": "dfb069d2982b2e613fe681d3dd1779337dc9d49b660dd38da96a092755f2ff70",
+        "bytes": 15132285,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-l-text-base.png",
+        "sha256": "631fb0131fc064b13c62e0d42477263b2b68599e31e1af196248e9fff26d2696",
+        "bytes": 14888362,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "kind": "dualfeed",
+      "rarity": "Rara",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata.png",
+        "sha256": "32862a9c2f42bf629af1b989efd7af9bf7185f94ff1c9e7634485237f01b1912",
+        "bytes": 11634982,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-text-base.png",
+        "sha256": "14302f5e2ea69b60ee70168b55d6d12fbbde50d81c05c296835099e51ae43ab5",
+        "bytes": 11332658,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+      "kind": "dualfeed",
+      "rarity": "Epica",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png",
+        "sha256": "94f44d539f42358ec85c192ca4f1ecac5667e757db226c9e84f99257fadc7e6d",
+        "bytes": 12325204,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e-text-base.png",
+        "sha256": "f38f81c0374e805f16b1944d5abbe693df8779c1d15802b85a7b45c93aef16d2",
+        "bytes": 12010827,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+      "kind": "dualfeed",
+      "rarity": "Leggendaria",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png",
+        "sha256": "f01e8b78a1566a6b0fa5742fa683cf0cb37e9cd79a77bbc6971b4df9897e9b6a",
+        "bytes": 13636506,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l-text-base.png",
+        "sha256": "828d57db72082c2567b2e8fdf05bfcb988898aae709ef8dd4f435bcf52cad0f2",
+        "bytes": 13374098,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea",
+      "kind": "fan",
+      "rarity": "Rara",
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea.png",
+        "sha256": "7b9a5c65eeb97b3d8747bac5d7975bbe1340218790c7f43e59d7ee2b71734a71",
+        "bytes": 13760262,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      },
+      "textBase": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-text-base.png",
+        "sha256": "0e7b34c714634134fd2882af53b2883aff65ea296d659554dcab1b3ffae4d424",
+        "bytes": 13444989,
+        "dimensions": [
+          3072,
+          4608
+        ]
+      }
+    }
+  ],
+  "softwareValidation": {
+    "newWaterFlowTestsPassed": 115,
+    "existingRegressionTestsPassed": 578,
+    "typescript": true,
+    "viteBuild": true,
+    "structure": true,
+    "physicalHapticsVerified": false
+  }
+}

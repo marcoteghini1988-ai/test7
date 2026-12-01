@@ -1,3 +1,5 @@
+> Aggiornamento: i sei fronti sono approvati con «ok, gli effetti?». Inserimento a 94 fronti, nuove animazioni/audio implementati e in attesa di collaudo live e giudizio sugli effetti. Stato corrente: `src/fleetNext/waterFlowIntegrationReview.json`. La preparazione sotto è storica.
+
 # Sei anteprime Acqua — 1 dicembre 2026
 
 I cinque effetti Acqua R2 precedenti sono stati approvati con «ok procedi». Queste sono **sei nuove anteprime di fronte**, da mostrare prima di attivarle: il registro definitivo resta a 88. Le meccaniche e gli ID esistono già nel catalogo; non sono stati modificati.

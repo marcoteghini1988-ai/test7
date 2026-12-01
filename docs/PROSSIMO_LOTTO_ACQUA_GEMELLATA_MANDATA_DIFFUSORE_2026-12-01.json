@@ -2,9 +2,9 @@
   "date": "2026-12-01",
   "sourceCommit": "c92e27e2979bb32210e8574e43d10c252e8982fe",
   "defaultLocale": "en",
-  "frontsApproved": false,
+  "frontsApproved": true,
   "directionsApproved": false,
-  "reviewOnly": true,
+  "reviewOnly": false,
   "cards": [
     {
       "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
@@ -109,9 +109,9 @@
     "dualfeed": "One helically rolling hollow water stream on each of two own turns, then a short twisting hydraulic splash. Different from narrow Abyssal stream and broad Twin waves.",
     "fan": "A spreading water sheet with 1/2/3 distinct lobes following only actual engine targets at the real 0/1/2 physical Water Energy card tiers. No invented cost."
   },
-  "activeFrontCount": 88,
+  "activeFrontCount": 94,
   "effectUserApproved": false,
-  "liveEffectsImplemented": false,
+  "liveEffectsImplemented": true,
   "stackblitzVerified": false,
   "artworkCreated": true,
   "effectDirectionsStatus": "proposed-only",
@@ -125,6 +125,9 @@
     "weapon-designed-refrigerant-diffusore-marea.png": "https://chatgpt.com/library?file_id=libfile_8b96d64757e88191ac1b5976c61d53fd&account_id=personal",
     "Sei_Carte_Acqua_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_41943fdbeb6881919108b93775658ec3&account_id=personal"
   },
-  "integrationState": "six-front-previews-awaiting-author-review",
-  "englishNamesStatus": "descriptive-proposals-pending-author-review"
+  "integrationState": "implemented-awaiting-live-and-effect-review",
+  "englishNamesStatus": "descriptive-proposals-pending-author-review",
+  "effectCreationAuthorized": true,
+  "approvalQuote": "ok, gli effetti?",
+  "integrationReview": "src/fleetNext/waterFlowIntegrationReview.json"
 }

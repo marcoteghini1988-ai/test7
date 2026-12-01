@@ -3696,7 +3696,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
     if(field)shot[field]+=hit.damage;
     shot.targets.push({kind,id:unit.id,damage:hit.damage,destroyed:unit.destroyed});
    }
-   impacts.push({shot:n+1,nominalDamage:raw,actualDamage:hit.damage||0,projectileEmitted:!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&power>0,defenseBlocked:!!hit.blocked,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed,
+   impacts.push({shot:n+1,nominalDamage:raw,appliedPower:power,actualDamage:hit.damage||0,projectileEmitted:!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&power>0,defenseBlocked:!!hit.blocked,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed,
     targetKind:kind||null,targetId:unit?.id||null});
    if(pattern==='weapon-slot-freeze'&&hit.damage>0){
     const requested=ctx.order?.weaponFreezeSlot;
@@ -3722,6 +3722,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
    ...(paidTier?{energyTier:tier,energySpent:energyConsumed}:{}),
    ...(pattern==='induction'?{inductionMode,inductionBonusPercent}:{}),
    energyContributions:energyConsumed?paidEnergyContributions:
+    pattern==='energy-fan'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,machine.weaponElementId,{physicalCount:Math.min(energy,2)},card):
     pattern==='induction'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,'metallic',{physicalCount:Math.min(energy,2)},card):[],
    repeatTurn:pattern==='repeat'&&machine.deployedPly!==b.ply
   }));

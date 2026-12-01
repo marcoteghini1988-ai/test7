@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 88,
+  "activeVariants": 94,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -804,13 +804,23 @@
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "label": "Twin Hydroballistic Battery",
       "elementId": "refrigerant",
-      "status": "revision-2-approved",
+      "status": "revision-2-R-approved-E-L-implemented-awaiting-author-review",
       "frontsApproved": true,
-      "effectsApproved": true,
+      "effectsApproved": false,
       "cards": [
         {
           "id": "weapon-confirmed-refrigerant-gemellata",
           "rarity": "Rara"
+        },
+        {
+          "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
+          "rarity": "Epica",
+          "effectApproved": false
+        },
+        {
+          "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
+          "rarity": "Leggendaria",
+          "effectApproved": false
         }
       ],
       "identity": {
@@ -838,7 +848,66 @@
         "quote": "ok procedi",
         "revision": 2,
         "scope": "five Water variants shown in the 72.661-second official battle video"
-      }
+      },
+      "approvedEffectCards": [
+        "weapon-confirmed-refrigerant-gemellata"
+      ],
+      "pendingEffectCards": [
+        "weapon-confirmed-refrigerant-gemellata-rarity-e",
+        "weapon-confirmed-refrigerant-gemellata-rarity-l"
+      ]
+    },
+    {
+      "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "kind": "dual-feed-helical-water",
+      "label": "Dual-Feed Water Cannon",
+      "elementId": "refrigerant",
+      "status": "implemented-awaiting-live-and-author-review",
+      "frontsApproved": true,
+      "effectsApproved": false,
+      "cards": [
+        {
+          "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "one hollow rolling stream of broad turbulent water membranes; one emission on each real own turn",
+        "contact": "water unwraps into open twisting sheets and ballistic droplets",
+        "material": "deforming liquid water, white foam, thin ligaments and droplets",
+        "sound": "original turbulent liquid rush and short damped bubble resonances"
+      },
+      "review": "src/fleetNext/waterFlowIntegrationReview.json"
+    },
+    {
+      "familyId": "weapon-designed-refrigerant-diffusore-marea",
+      "kind": "tidal-spreading-water-fan",
+      "label": "Tidal Fan Diffuser",
+      "elementId": "refrigerant",
+      "status": "implemented-awaiting-live-and-author-review",
+      "frontsApproved": true,
+      "effectsApproved": false,
+      "cards": [
+        {
+          "id": "weapon-designed-refrigerant-diffusore-marea",
+          "rarity": "Rara"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "a spreading torn liquid sheet divided into exactly the actual target lobes, one shared varying edge origin",
+        "contact": "lateral water wash and froth on each actual hull, shield-only if blocked",
+        "material": "deforming liquid water, white foam, thin ligaments and droplets",
+        "sound": "original turbulent liquid rush and short damped bubble resonances"
+      },
+      "review": "src/fleetNext/waterFlowIntegrationReview.json"
     }
   ],
   "workflow": [
