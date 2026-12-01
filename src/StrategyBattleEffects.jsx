@@ -101,14 +101,15 @@ function OpponentHand({hand}){
  </div>;
 }
 
+const componentLabel={weapons:'Arsenale',command:'Centralina',bridge:'Plancia'};
 function TimedComponents({changes,position}){
  if(!changes?.length)return null;
  return <div className="strategy-fx-timers" data-strategy-timers={changes.length}>
   {changes.map(({side,component,seconds},i)=><span key={side+component+i}
    style={{left:`${(side==='A'?position.ownSlots:position.enemySlots)[i%2][0]-45}px`,
-    top:`${(side==='A'?position.enemySlots:position.ownSlots)[i%2][1]-100}px`}}
+    top:`${(side==='A'?position.ownSlots:position.enemySlots)[i%2][1]-100}px`}}
    data-strategy-timer={side+':'+component}>
-   {side==='A'?'TU':'AVVERSARIO'} · {component}<strong>−{seconds}s</strong>
+   {side==='A'?'TU':'AVVERSARIO'} · {componentLabel[component]||component}<strong>−{seconds}s</strong>
   </span>)}
  </div>;
 }
