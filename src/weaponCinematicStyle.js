@@ -47,6 +47,8 @@ const motifs=Object.freeze({
  , 'wind-crosswind-push':[null,'lateral-pressure-sheet','lateral-pressure-sheet','lateral-pressure-sheet']
  , 'wind-pressure-collision':[null,'wind-driven-real-hull-collision','wind-driven-real-hull-collision','wind-driven-real-hull-collision']
  , 'wind-recoil-wake':[null,'compressed-recoil-air-wake','compressed-recoil-air-wake','compressed-recoil-air-wake']
+ , 'wind-harmonic-pressure':[null,'single-standing-air-wave','single-standing-air-wave','single-standing-air-wave']
+ , 'wind-venturi-collapse':[null,'two-lane-air-suction-collapse','two-lane-air-suction-collapse','two-lane-air-suction-collapse']
 });
 const weights=Object.freeze({
  'abyssal-compressed-water':.8,'twin-folded-water-crest':.5,'dual-feed-helical-water':.75,'tidal-spreading-water-fan':.45,
@@ -66,7 +68,8 @@ const weights=Object.freeze({
  'cascade-piercer':.8,'wandering-shrapnel':.85,
  'wind-air-shear':.43,'wind-counter-vortex':.68,'wind-air-spike':.56,
  'wind-squall-pulse':.74,'wind-discard-cyclone':.9,'wind-crosswind-push':.72,
- 'wind-pressure-collision':1.32,'wind-recoil-wake':.65
+ 'wind-pressure-collision':1.32,'wind-recoil-wake':.65,
+ 'wind-harmonic-pressure':.7,'wind-venturi-collapse':.76
 });
 export const clamp01=n=>Math.max(0,Math.min(1,n));
 export function weaponTravelProgress(kind,progress){

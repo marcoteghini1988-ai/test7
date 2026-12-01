@@ -1,6 +1,6 @@
 // Original rarity frames and slot stickers are never edited.
 // Review: node scripts/previews/wind-20261201/compose.cjs [output-directory] [comma-separated-card-ids]
-// Approved first rarities: node scripts/previews/wind-20261201/compose.cjs public/assets/fleet-weapon-fronts production
+// Full Wind production: node scripts/previews/wind-20261201/compose.cjs public/assets/fleet-weapon-fronts production
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
@@ -65,7 +65,7 @@ async function compose(c){
   return {id:c.id,familyId:c.familyId,rarity:{comune:'Comune',rara:'Rara',epica:'Epica',leggendaria:'Leggendaria'}[c.raritySlug],
    elementId:'aerial',path:path.relative(root,front),bytes:fs.statSync(front).size,sha256:sha(front),
    dimensions:[W,H],defaultLocale:'en',textBase:path.relative(root,bare),textBaseSha256:sha(bare),
-   sourceArtSha256:sha(artwork),frameSha256:sha(base),visualApprovalQuote:'ok inseriamole',battleEffectApproved:true};
+   sourceArtSha256:sha(artwork),frameSha256:sha(base),integrationRequested:true,battleEffectApproved:true};
  }
  for(const locale of ['en','it']){
   const textLayer=layer(c,locale),name=`${c.id}-${locale}`;
@@ -76,22 +76,36 @@ async function compose(c){
  }
 }
 (async()=>{fs.mkdirSync(out,{recursive:true});const chosen=production?null:process.argv[3]?.split(',');
- const cards=manifest.cards.filter(c=>production?c.familyId===c.id:
+ const cards=manifest.cards.filter(c=>production?true:
   (!chosen||chosen.includes(c.id))&&(chosen||fs.existsSync(path.join(root,c.artPath))));
- if(production&&cards.length!==8)throw Error('Expected exactly eight reviewed, existing Wind families');
- const rows=[];for(const c of cards){const row=await compose(c);if(row)rows.push(row);}
+ if(production&&(cards.length!==30||new Set(cards.map(c=>c.familyId)).size!==10))
+  throw Error('Expected thirty fronts in ten Wind weapon families');
+ const old=production?JSON.parse(fs.readFileSync(path.join(root,'src/fleetNext/windFrontIntegration.json'),'utf8')).cards:[];
+ const rows=[];for(const c of cards){
+  const prior=old.find(x=>x.id===c.id),art=path.join(root,c.artPath),base=path.join(frames,c.raritySlug+'.png');
+  const reusable=production&&prior&&fs.existsSync(art)&&fs.existsSync(base)&&
+   prior.sourceArtSha256===sha(art)&&prior.frameSha256===sha(base)&&
+   fs.existsSync(path.join(root,prior.path))&&fs.existsSync(path.join(root,prior.textBase))&&
+   sha(path.join(root,prior.path))===prior.sha256&&sha(path.join(root,prior.textBase))===prior.textBaseSha256&&
+   ['en','it'].every(locale=>{const svg=path.join(root,'asset-sources/card-text/wind-20261201',locale,c.id+'.svg');
+    return fs.existsSync(svg)&&fs.readFileSync(svg).equals(layer(c,locale));});
+  const row=reusable?prior:await compose(c);if(row)rows.push(row);
+  if(production)console.log(`${rows.length}/${cards.length} ${c.id} ${reusable?'reused':'rendered'}`);
+ }
  if(production){
-  const result={approvalDate:'2026-12-01',scope:'eight first rarities shown in battle',cards:rows};
+  const result={integrationDate:'2026-12-01',scope:'ten Wind weapon families, all thirty rarity fronts',cards:rows};
   fs.writeFileSync(path.join(root,'src/fleetNext/windFrontIntegration.json'),JSON.stringify(result,null,2)+'\n');
   fs.writeFileSync(path.join(root,'src/fleetNext/windCardTexts.json'),JSON.stringify(
    Object.fromEntries(cards.map(c=>[c.id,c.texts])),null,2)+'\n');
   const registryPath=path.join(root,'src/fleetNext/approvedWeaponIntegration.json');
   const registry=JSON.parse(fs.readFileSync(registryPath,'utf8'));
+  const familyKinds=['air-shear','counter-vortex','air-spike','squall-pulse',
+   'discard-cyclone','crosswind-push','pressure-collision','recoil-wake',
+   'harmonic-pressure','venturi-collapse'];
+  const kindByFamily=Object.fromEntries([...new Set(cards.map(c=>c.familyId))].map((id,i)=>[id,'wind-'+familyKinds[i]]));
   const generatedIds=new Set(rows.map(row=>row.id));
   registry.cards=registry.cards.filter(row=>!generatedIds.has(row.id));
-  registry.cards.push(...rows.map(({sourceArtSha256,frameSha256,...row},i)=>({...row,
-   kind:['wind-air-shear','wind-counter-vortex','wind-air-spike','wind-squall-pulse',
-    'wind-discard-cyclone','wind-crosswind-push','wind-pressure-collision','wind-recoil-wake'][i]})));
+  registry.cards.push(...rows.map(({sourceArtSha256,frameSha256,...row})=>({...row,kind:kindByFamily[row.familyId]})));
   fs.writeFileSync(registryPath,JSON.stringify(registry,null,2)+'\n');
   console.log(`Integrated ${rows.length} exact 3072x4608 Wind fronts with separate text bases`);
  }

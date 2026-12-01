@@ -1,5 +1,5 @@
 {
-  "status": "review-only; no playable fronts replaced",
+  "status": "integration requested; values 9–10 provisional",
   "source": "WEAPON_NEAR_FINAL_BY_ID",
   "cards": [
     {
@@ -95,6 +95,98 @@
       }
     },
     {
+      "id": "weapon-base-aerial-01-rarity-e",
+      "familyId": "weapon-base-aerial-01",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/lamellar-pressure-lance-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "LAMELLAR",
+            "PRESSURE LANCE"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "70 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 AIR SHEAR"
+        },
+        "it": {
+          "title": [
+            "LANCIA DI PRESSIONE",
+            "LAMELLARE"
+          ],
+          "titleSize": 91,
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "70 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 TAGLIO D'ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-base-aerial-01-rarity-l",
+      "familyId": "weapon-base-aerial-01",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/lamellar-pressure-lance-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "LAMELLAR",
+            "PRESSURE LANCE"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "98 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 AIR SHEAR"
+        },
+        "it": {
+          "title": [
+            "LANCIA DI PRESSIONE",
+            "LAMELLARE"
+          ],
+          "titleSize": 91,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "98 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 TAGLIO D'ARIA"
+        }
+      }
+    },
+    {
       "id": "weapon-base-aerial-02",
       "familyId": "weapon-base-aerial-02",
       "elementId": "aerial",
@@ -133,6 +225,144 @@
           "duration": "1 TURNO",
           "damageLabel": "DANNO BASE",
           "damage": "15 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 VORTICE"
+        }
+      }
+    },
+    {
+      "id": "weapon-base-aerial-02-rarity-r",
+      "familyId": "weapon-base-aerial-02",
+      "elementId": "aerial",
+      "raritySlug": "rara",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/twin-turbine-rare.png",
+      "texts": {
+        "en": {
+          "title": [
+            "TWIN TURBINE",
+            "VORTEX CANNON"
+          ],
+          "category": "WEAPON",
+          "rarity": "RARE",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "38 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 VORTEX"
+        },
+        "it": {
+          "title": [
+            "CANNONE VORTICATORE",
+            "A DOPPIA TURBINA"
+          ],
+          "titleSize": 87,
+          "category": "ARMA",
+          "rarity": "RARA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "38 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 VORTICE"
+        }
+      }
+    },
+    {
+      "id": "weapon-base-aerial-02-rarity-e",
+      "familyId": "weapon-base-aerial-02",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/twin-turbine-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "TWIN TURBINE",
+            "VORTEX CANNON"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "90 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 VORTEX"
+        },
+        "it": {
+          "title": [
+            "CANNONE VORTICATORE",
+            "A DOPPIA TURBINA"
+          ],
+          "titleSize": 87,
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "90 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 VORTICE"
+        }
+      }
+    },
+    {
+      "id": "weapon-base-aerial-02-rarity-l",
+      "familyId": "weapon-base-aerial-02",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/twin-turbine-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "TWIN TURBINE",
+            "VORTEX CANNON"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "128 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 VORTEX"
+        },
+        "it": {
+          "title": [
+            "CANNONE VORTICATORE",
+            "A DOPPIA TURBINA"
+          ],
+          "titleSize": 87,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "128 HP",
           "defenseLabel": "DIFESE / TERRENO",
           "defense": "APPLICABILI",
           "target": "1 BERSAGLIO",
@@ -187,6 +417,98 @@
       }
     },
     {
+      "id": "weapon-base-aerial-03-rarity-e",
+      "familyId": "weapon-base-aerial-03",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/boreal-airspike-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "BOREAL AIRSPIKE",
+            "LAUNCHER"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "78 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 AIR SPIKE"
+        },
+        "it": {
+          "title": [
+            "EMETTITORE A PUNTA",
+            "DI BORA"
+          ],
+          "titleSize": 89,
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "78 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 PUNTA D’ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-base-aerial-03-rarity-l",
+      "familyId": "weapon-base-aerial-03",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/boreal-airspike-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "BOREAL AIRSPIKE",
+            "LAUNCHER"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "BASE DAMAGE",
+          "damage": "111 HP",
+          "defenseLabel": "DEFENSE / TERRAIN",
+          "defense": "APPLY",
+          "target": "1 TARGET",
+          "shot": "1 AIR SPIKE"
+        },
+        "it": {
+          "title": [
+            "EMETTITORE A PUNTA",
+            "DI BORA"
+          ],
+          "titleSize": 89,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO BASE",
+          "damage": "111 HP",
+          "defenseLabel": "DIFESE / TERRENO",
+          "defense": "APPLICABILI",
+          "target": "1 BERSAGLIO",
+          "shot": "1 PUNTA D’ARIA"
+        }
+      }
+    },
+    {
       "id": "weapon-transferred-aerial-cicloreattore",
       "familyId": "weapon-transferred-aerial-cicloreattore",
       "elementId": "aerial",
@@ -205,7 +527,7 @@
           "durationLabel": "DURATION",
           "duration": "3 TURNS",
           "damageLabel": "DAMAGE / TURN",
-          "damage": "14/20/27 HP",
+          "damage": "14 HP",
           "defenseLabel": "HAND LOCK",
           "defense": "2/3/4 SEC",
           "target": "ENEMY FLEET",
@@ -224,7 +546,53 @@
           "durationLabel": "DURATA",
           "duration": "3 TURNI",
           "damageLabel": "DANNO / TURNO",
-          "damage": "14/20/27 HP",
+          "damage": "14 HP",
+          "defenseLabel": "BLOCCO MANO",
+          "defense": "2/3/4 SEC",
+          "target": "FLOTTA NEMICA",
+          "shot": "3 ONDE"
+        }
+      }
+    },
+    {
+      "id": "weapon-transferred-aerial-cicloreattore-rarity-l",
+      "familyId": "weapon-transferred-aerial-cicloreattore",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/cycloreactor-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "SQUALL",
+            "CYCLOREACTOR"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "3 TURNS",
+          "damageLabel": "DAMAGE / TURN",
+          "damage": "19 HP",
+          "defenseLabel": "HAND LOCK",
+          "defense": "2/3/4 SEC",
+          "target": "ENEMY FLEET",
+          "shot": "3 WAVES"
+        },
+        "it": {
+          "title": [
+            "CANNONE CICLOREATTORE",
+            "DI BORA"
+          ],
+          "titleSize": 84,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "3 TURNI",
+          "damageLabel": "DANNO / TURNO",
+          "damage": "19 HP",
           "defenseLabel": "BLOCCO MANO",
           "defense": "2/3/4 SEC",
           "target": "FLOTTA NEMICA",
@@ -279,6 +647,52 @@
       }
     },
     {
+      "id": "weapon-design-20261126-aerial-vortici-ciclonici-rarity-l",
+      "familyId": "weapon-design-20261126-aerial-vortici-ciclonici",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/vortex-generator-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "CYCLONIC VORTEX",
+            "GENERATOR"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "PER DISCARD",
+          "damage": "4 HP / CARD",
+          "defenseLabel": "WIND COST",
+          "defense": "4 CHARGES",
+          "target": "ENEMY FLEET",
+          "shot": "1 CYCLONE"
+        },
+        "it": {
+          "title": [
+            "GENERATORE DI",
+            "VORTICI CICLONICI"
+          ],
+          "titleSize": 90,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "PER SCARTO",
+          "damage": "4 HP / CARTA",
+          "defenseLabel": "COSTO VENTO",
+          "defense": "4 CARICHE",
+          "target": "FLOTTA NEMICA",
+          "shot": "1 CICLONE"
+        }
+      }
+    },
+    {
       "id": "weapon-design-20261126-aerial-spinta-eolica",
       "familyId": "weapon-design-20261126-aerial-spinta-eolica",
       "elementId": "aerial",
@@ -316,6 +730,96 @@
           "duration": "1 TURNO",
           "damageLabel": "PER SUPPORTO",
           "damage": "12 HP",
+          "defenseLabel": "COSTO VENTO",
+          "defense": "1 CARICA",
+          "target": "SUPPORTI",
+          "shot": "1 RAFFICA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-aerial-spinta-eolica-rarity-e",
+      "familyId": "weapon-design-20261126-aerial-spinta-eolica",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/thrust-turbine-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "WIND THRUST",
+            "TURBINE"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "PER SUPPORT",
+          "damage": "20 HP",
+          "defenseLabel": "WIND COST",
+          "defense": "1 CHARGE",
+          "target": "SUPPORTS",
+          "shot": "1 CROSSWIND"
+        },
+        "it": {
+          "title": [
+            "TURBINA A",
+            "SPINTA EOLICA"
+          ],
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "PER SUPPORTO",
+          "damage": "20 HP",
+          "defenseLabel": "COSTO VENTO",
+          "defense": "1 CARICA",
+          "target": "SUPPORTI",
+          "shot": "1 RAFFICA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-aerial-spinta-eolica-rarity-l",
+      "familyId": "weapon-design-20261126-aerial-spinta-eolica",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/thrust-turbine-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "WIND THRUST",
+            "TURBINE"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "PER SUPPORT",
+          "damage": "30 HP",
+          "defenseLabel": "WIND COST",
+          "defense": "1 CHARGE",
+          "target": "SUPPORTS",
+          "shot": "1 CROSSWIND"
+        },
+        "it": {
+          "title": [
+            "TURBINA A",
+            "SPINTA EOLICA"
+          ],
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "PER SUPPORTO",
+          "damage": "30 HP",
           "defenseLabel": "COSTO VENTO",
           "defense": "1 CARICA",
           "target": "SUPPORTI",
@@ -369,6 +873,96 @@
       }
     },
     {
+      "id": "weapon-design-20261126-aerial-boato-cosmico-rarity-e",
+      "familyId": "weapon-design-20261126-aerial-boato-cosmico",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/cosmic-shockwave-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "COSMIC PRESSURE",
+            "BOOM"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "PER COLLISION",
+          "damage": "85 HP",
+          "defenseLabel": "ALLY RECOIL",
+          "defense": "25 PCT",
+          "target": "MATCHED SHIPS",
+          "shot": "1 CHARGE"
+        },
+        "it": {
+          "title": [
+            "BOATO",
+            "COSMICO"
+          ],
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "PER SCONTRO",
+          "damage": "85 HP",
+          "defenseLabel": "CONTRACCOLPO",
+          "defense": "25 PCT",
+          "target": "NAVI OPPOSTE",
+          "shot": "1 CARICA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-aerial-boato-cosmico-rarity-l",
+      "familyId": "weapon-design-20261126-aerial-boato-cosmico",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/cosmic-shockwave-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "COSMIC PRESSURE",
+            "BOOM"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "PER COLLISION",
+          "damage": "120 HP",
+          "defenseLabel": "ALLY RECOIL",
+          "defense": "25 PCT",
+          "target": "MATCHED SHIPS",
+          "shot": "1 CHARGE"
+        },
+        "it": {
+          "title": [
+            "BOATO",
+            "COSMICO"
+          ],
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "PER SCONTRO",
+          "damage": "120 HP",
+          "defenseLabel": "CONTRACCOLPO",
+          "defense": "25 PCT",
+          "target": "NAVI OPPOSTE",
+          "shot": "1 CARICA"
+        }
+      }
+    },
+    {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico",
       "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
       "elementId": "aerial",
@@ -387,7 +981,7 @@
           "durationLabel": "DURATION",
           "duration": "1 TURN",
           "damageLabel": "RECOIL USED",
-          "damage": "100 PCT",
+          "damage": "100% RECOIL",
           "defenseLabel": "REQUIRES",
           "defense": "BOOM (RARE)",
           "target": "1 TARGET",
@@ -406,7 +1000,7 @@
           "durationLabel": "DURATA",
           "duration": "1 TURNO",
           "damageLabel": "CONTRACCOLPO",
-          "damage": "100 PCT",
+          "damage": "100% RINCULO",
           "defenseLabel": "RICHIEDE",
           "defense": "BOATO (R)",
           "target": "1 BERSAGLIO",
@@ -415,11 +1009,102 @@
       }
     },
     {
-      "id": "proposal-harmonic-pressure-harp",
-      "familyId": null,
+      "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e",
+      "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/kinetic-converter-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "KINETIC WAKE",
+            "CONVERTER"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "RECOIL USED",
+          "damage": "100% RECOIL",
+          "defenseLabel": "REQUIRES",
+          "defense": "BOOM (RARE)",
+          "target": "1 TARGET",
+          "shot": "1 AIR PULSE"
+        },
+        "it": {
+          "title": [
+            "CONVERTITORE DI",
+            "ENERGIA CINETICA"
+          ],
+          "titleSize": 87,
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "CONTRACCOLPO",
+          "damage": "100% RINCULO",
+          "defenseLabel": "RICHIEDE",
+          "defense": "BOATO (R)",
+          "target": "1 BERSAGLIO",
+          "shot": "1 IMPULSO"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l",
+      "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/kinetic-converter-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "KINETIC WAKE",
+            "CONVERTER"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "RECOIL USED",
+          "damage": "100% RECOIL",
+          "defenseLabel": "REQUIRES",
+          "defense": "BOOM (RARE)",
+          "target": "1 TARGET",
+          "shot": "1 AIR PULSE"
+        },
+        "it": {
+          "title": [
+            "CONVERTITORE DI",
+            "ENERGIA CINETICA"
+          ],
+          "titleSize": 87,
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "CONTRACCOLPO",
+          "damage": "100% RINCULO",
+          "defenseLabel": "RICHIEDE",
+          "defense": "BOATO (R)",
+          "target": "1 BERSAGLIO",
+          "shot": "1 IMPULSO"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261201-aerial-harmonic-pressure-harp",
+      "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
       "elementId": "aerial",
       "raritySlug": "rara",
-      "reviewStatus": "unapproved-proposal",
       "artPath": "asset-sources/card-reviews/wind-20261201/art/harmonic-pressure-harp-rare.png",
       "texts": {
         "en": {
@@ -434,9 +1119,9 @@
           "durationLabel": "DURATION",
           "duration": "1 TURN",
           "damageLabel": "DAMAGE",
-          "damage": "TO DEFINE",
-          "defenseLabel": "CHARACTER",
-          "defense": "TO DEFINE",
+          "damage": "30 HP",
+          "defenseLabel": "CHARACTER BONUS",
+          "defense": "15 HP",
           "target": "1 TARGET",
           "shot": "1 AIR WAVE"
         },
@@ -452,20 +1137,109 @@
           "durationLabel": "DURATA",
           "duration": "1 TURNO",
           "damageLabel": "DANNO",
-          "damage": "DA DEFINIRE",
-          "defenseLabel": "PERSONAGGIO",
-          "defense": "DA DEFINIRE",
+          "damage": "30 HP",
+          "defenseLabel": "BONUS PERSON.",
+          "defense": "15 HP",
           "target": "1 BERSAGLIO",
           "shot": "1 ONDA D'ARIA"
         }
       }
     },
     {
-      "id": "proposal-venturi-wake-shear",
-      "familyId": null,
+      "id": "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e",
+      "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/harmonic-pressure-harp-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "HARMONIC PRESSURE",
+            "HARP"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "DAMAGE",
+          "damage": "72 HP",
+          "defenseLabel": "CHARACTER BONUS",
+          "defense": "30 HP",
+          "target": "1 TARGET",
+          "shot": "1 AIR WAVE"
+        },
+        "it": {
+          "title": [
+            "ARPA DI PRESSIONE",
+            "ARMONICA"
+          ],
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO",
+          "damage": "72 HP",
+          "defenseLabel": "BONUS PERSON.",
+          "defense": "30 HP",
+          "target": "1 BERSAGLIO",
+          "shot": "1 ONDA D'ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l",
+      "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/harmonic-pressure-harp-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "HARMONIC PRESSURE",
+            "HARP"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "DAMAGE",
+          "damage": "105 HP",
+          "defenseLabel": "CHARACTER BONUS",
+          "defense": "45 HP",
+          "target": "1 TARGET",
+          "shot": "1 AIR WAVE"
+        },
+        "it": {
+          "title": [
+            "ARPA DI PRESSIONE",
+            "ARMONICA"
+          ],
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO",
+          "damage": "105 HP",
+          "defenseLabel": "BONUS PERSON.",
+          "defense": "45 HP",
+          "target": "1 BERSAGLIO",
+          "shot": "1 ONDA D'ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261201-aerial-venturi-wake-shear",
+      "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
       "elementId": "aerial",
       "raritySlug": "rara",
-      "reviewStatus": "unapproved-proposal",
       "artPath": "asset-sources/card-reviews/wind-20261201/art/venturi-wake-shear-rare.png",
       "texts": {
         "en": {
@@ -480,11 +1254,11 @@
           "durationLabel": "DURATION",
           "duration": "1 TURN",
           "damageLabel": "DAMAGE",
-          "damage": "TO DEFINE",
-          "defenseLabel": "CHARACTER",
-          "defense": "TO DEFINE",
-          "target": "1 TARGET",
-          "shot": "1 AIR SHEAR"
+          "damage": "28 HP",
+          "defenseLabel": "HIT 2 (CHAR.)",
+          "defense": "14 HP",
+          "target": "1/2 TARGETS",
+          "shot": "AIR SHEAR"
         },
         "it": {
           "title": [
@@ -498,11 +1272,101 @@
           "durationLabel": "DURATA",
           "duration": "1 TURNO",
           "damageLabel": "DANNO",
-          "damage": "DA DEFINIRE",
-          "defenseLabel": "PERSONAGGIO",
-          "defense": "DA DEFINIRE",
-          "target": "1 BERSAGLIO",
-          "shot": "1 TAGLIO D'ARIA"
+          "damage": "28 HP",
+          "defenseLabel": "COLPO 2 (PERS.)",
+          "defense": "14 HP",
+          "target": "1/2 BERSAGLI",
+          "shot": "TAGLIO D'ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261201-aerial-venturi-wake-shear-rarity-e",
+      "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
+      "elementId": "aerial",
+      "raritySlug": "epica",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/venturi-wake-shear-epic.png",
+      "texts": {
+        "en": {
+          "title": [
+            "VENTURI WAKE",
+            "SHEAR"
+          ],
+          "category": "WEAPON",
+          "rarity": "EPIC",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "DAMAGE",
+          "damage": "65 HP",
+          "defenseLabel": "HIT 2 (CHAR.)",
+          "defense": "32 HP",
+          "target": "1/2 TARGETS",
+          "shot": "AIR SHEAR"
+        },
+        "it": {
+          "title": [
+            "TAGLIO DI SCIA",
+            "VENTURI"
+          ],
+          "category": "ARMA",
+          "rarity": "EPICA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO",
+          "damage": "65 HP",
+          "defenseLabel": "COLPO 2 (PERS.)",
+          "defense": "32 HP",
+          "target": "1/2 BERSAGLI",
+          "shot": "TAGLIO D'ARIA"
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261201-aerial-venturi-wake-shear-rarity-l",
+      "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
+      "elementId": "aerial",
+      "raritySlug": "leggendaria",
+      "artPath": "asset-sources/card-reviews/wind-20261201/art/venturi-wake-shear-legendary.png",
+      "texts": {
+        "en": {
+          "title": [
+            "VENTURI WAKE",
+            "SHEAR"
+          ],
+          "category": "WEAPON",
+          "rarity": "LEGENDARY",
+          "elementLabel": "ELEMENT",
+          "element": "WIND",
+          "durationLabel": "DURATION",
+          "duration": "1 TURN",
+          "damageLabel": "DAMAGE",
+          "damage": "95 HP",
+          "defenseLabel": "HIT 2 (CHAR.)",
+          "defense": "48 HP",
+          "target": "1/2 TARGETS",
+          "shot": "AIR SHEAR"
+        },
+        "it": {
+          "title": [
+            "TAGLIO DI SCIA",
+            "VENTURI"
+          ],
+          "category": "ARMA",
+          "rarity": "LEGGENDARIA",
+          "elementLabel": "ELEMENTO",
+          "element": "VENTO",
+          "durationLabel": "DURATA",
+          "duration": "1 TURNO",
+          "damageLabel": "DANNO",
+          "damage": "95 HP",
+          "defenseLabel": "COLPO 2 (PERS.)",
+          "defense": "48 HP",
+          "target": "1/2 BERSAGLI",
+          "shot": "TAGLIO D'ARIA"
         }
       }
     }

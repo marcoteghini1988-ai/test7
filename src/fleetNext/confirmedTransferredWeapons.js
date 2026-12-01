@@ -23,7 +23,7 @@ export const CONFIRMED_TRANSFER_WEAPONS=Object.freeze([
  }),
  Object.freeze({
   id:'weapon-transferred-aerial-cicloreattore',
-  name:'Cannone Cicloreattore Grandinifero',nome:'Cannone Cicloreattore Grandinifero',
+  name:'Cannone Cicloreattore di Bora',nome:'Cannone Cicloreattore di Bora',
   category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
   kind:'support',playable:true,designOnly:false,reviewRequired:false,nativeFace:true,
   rarita:WIND_DRAFT.rarita,rarityPending:false,acquisitionPending:false,balancePending:true,

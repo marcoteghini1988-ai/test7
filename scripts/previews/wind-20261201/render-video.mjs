@@ -10,24 +10,22 @@ const source=path.resolve(process.argv[2]||'wind-review-captures');
 const output=path.resolve(process.argv[3]||'wind-review-video');
 fs.mkdirSync(output,{recursive:true});
 const font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
-const cases=[
- ['Lamellar Pressure Lance','air-shear',0,1],
- ['Twin Turbine Vortex Cannon','counter-vortex',0,1],
- ['Boreal Airspike Launcher','air-spike',1,1],
- ['Squall Cycloreactor','squall-pulse',2,3],
- ['Cyclonic Vortex Generator','discard-cyclone',2,3],
- ['Wind Thrust Turbine','crosswind-push',1,2],
- ['Cosmic Pressure Boom','pressure-collision',1,3],
- ['Kinetic Wake Converter + Boom','recoil-wake',1,1]
-];
+const manifest=JSON.parse(fs.readFileSync(new URL('../../../asset-sources/card-reviews/wind-20261201/cards.json',import.meta.url)));
+const slugs=['air-shear','counter-vortex','air-spike','squall-pulse','discard-cyclone',
+ 'crosswind-push','pressure-collision','recoil-wake','harmonic-pressure','venturi-collapse'];
+const familySlugs=Object.fromEntries([...new Set(manifest.cards.map(c=>c.familyId))].map((id,i)=>[id,slugs[i]]));
+const cases=manifest.cards.map(c=>[c.texts.en.title.join(' '),familySlugs[c.familyId],
+ ({comune:0,rara:1,epica:2,leggendaria:3})[c.raritySlug],
+ ({'squall-pulse':3,'discard-cyclone':3,'crosswind-push':2,'pressure-collision':3,
+  'venturi-collapse':2})[familySlugs[c.familyId]]||1]);
 function run(bin,args){const r=spawnSync(bin,args,{encoding:'utf8'});if(r.status!==0)throw Error(`${bin}: ${r.stderr?.slice(-1800)}`);}
 // Capture startup varies with asset loading. Locate the red lower panel of
 // the enlarged weapon front so every clip starts before its real reveal.
 function revealStart(file){
  const width=250,height=160,frameBytes=width*height*3;
  const r=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-i',file,
-  '-vf','fps=10,crop=250:160:560:530','-t','5','-f','rawvideo','-pix_fmt','rgb24','-'],
- {maxBuffer:10*1024*1024});
+  '-vf','fps=10,crop=250:160:560:530','-t','15','-f','rawvideo','-pix_fmt','rgb24','-'],
+ {maxBuffer:25*1024*1024});
  if(r.status!==0)throw Error(`Cannot inspect card reveal: ${r.stderr?.toString().slice(-800)}`);
  for(let frame=0;frame<r.stdout.length/frameBytes;frame++){
   let red=0;const offset=frame*frameBytes;
@@ -74,15 +72,14 @@ function audioFor(slug,tier,targets,duration,combo){
  return wav(mix,rate);
 }
 const assembled=[];
-const durations=[4.5,4.5,4.5,5,4.9,4.9,5,7];
 for(let i=0;i<cases.length;i++){
- const [name,slug,tier,targets]=cases[i],combo=i===7,duration=durations[i];
+ const [name,slug,tier,targets]=cases[i],combo=slug==='recoil-wake',duration=combo?7:5;
  const raw=fs.readdirSync(source).find(file=>file.startsWith(`${String(i+1).padStart(2,'0')}-`)&&file.endsWith('.webm'));
  if(!raw)throw Error('Missing capture '+(i+1));
  const recording=path.join(source,raw),revealAt=revealStart(recording),trim=Math.max(.5,revealAt-.7);
- const label=`${i+1}/8  ${name}`;
+ const label=`${i+1}/${cases.length}  ${name}  [${manifest.cards[i].texts.en.rarity}]`;
  const vf=`crop=575:1024:395:0,scale=648:1152:flags=lanczos,pad=720:1280:36:80:color=0x060e18,`+
-  `drawtext=fontfile=${font}:text='${label}':fontcolor=white:fontsize=24:x=36:y=24,`+
+  `drawtext=fontfile=${font}:text='${label}':fontcolor=white:fontsize=18:x=36:y=24,`+
   `drawtext=fontfile=${font}:text='VENTO  |  PROVA LOCALE':fontcolor=0x9ecbd9:fontsize=16:x=36:y=1247`;
  const silent=path.join(output,`${i+1}-silent.mp4`),audio=path.join(output,`${i+1}.wav`),clip=path.join(output,`${i+1}.mp4`);
  run('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(trim),'-t',String(duration),'-i',recording,'-vf',vf,
@@ -91,7 +88,7 @@ for(let i=0;i<cases.length;i++){
  run('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',silent,'-i',audio,'-c:v','copy','-c:a','aac',
   '-b:a','160k','-af','volume=6dB,alimiter=limit=0.88','-shortest',clip]);
  assembled.push(clip);
- console.log(`${i+1}/8 reveal at ${revealAt.toFixed(1)}s; clip begins at ${trim.toFixed(1)}s`);
+ console.log(`${i+1}/${cases.length} reveal at ${revealAt.toFixed(1)}s; clip begins at ${trim.toFixed(1)}s`);
 }
 const concat=path.join(output,'list.txt');fs.writeFileSync(concat,assembled.map(file=>`file '${file}'`).join('\n')+'\n');
 const movie=path.join(output,'Vento_Effetti_Battaglia_Anteprima.mp4');

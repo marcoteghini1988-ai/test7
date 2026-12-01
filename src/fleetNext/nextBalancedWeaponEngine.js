@@ -234,6 +234,22 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
      token.used=true;hit(token.value);event(b,ctx.who,events,m,h,'next-weapon-recoil-convert',{recoilDamage:token.value});
     }break;
    }
+   case 'harmonic-pressure-harp':{
+    const active=!!side.commander?.id&&side.commander.untilPly>ply;
+    hit(p.baseDamage+(active?p.characterBonusDamage:0));
+    event(b,ctx.who,events,m,h,'next-weapon-character',{characterCardId:active?side.commander.id:null,
+     characterBonusActive:active});
+    break;
+   }
+   case 'venturi-wake-shear':{
+    const first=target(),active=!!side.commander?.id&&side.commander.untilPly>ply;
+    if(first)hit(p.baseDamage,first);
+    if(active&&first){const second=ordinary(enemy,order,ply,h,[identity(first)]);
+     if(second)hit(p.secondDamage,second);}
+    event(b,ctx.who,events,m,h,'next-weapon-character',{characterCardId:active?side.commander.id:null,
+     characterBonusActive:active,secondImpact:impacts.length>1});
+    break;
+   }
    case 'concentrazione-solare':hit(p.damages[Math.max(0,Math.min(2,3-ctx.cards.length))]);break;
    case 'fotoni-riflessi':{
     const start=events.length,r=hit(p.baseDamage);

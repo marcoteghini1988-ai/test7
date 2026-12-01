@@ -127,7 +127,7 @@ test('Inceneritore: applica bruciatura e mantiene i danni per il numero di turni
  assert.ok(b.sides.B.ships[0].hp<hp);
 });
 test('Cicloreattore: la mano si sblocca dopo i secondi mentre il turno prosegue',()=>{
- const b=game(true),id=lookup('Cannone Cicloreattore Grandinifero');
+ const b=game(true),id=lookup('Cannone Cicloreattore di Bora');
  const r=play(b,'A',[id]);
  assert.ok(r.battle.sides.B.provisionalHandFrozenUntilMs>r.battle.turnStartedAtMs);
  const next=r.battle;

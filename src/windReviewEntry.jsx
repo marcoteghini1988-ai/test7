@@ -4,7 +4,7 @@ import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import OfficialFleetBattle3D from './OfficialFleetBattle3D.jsx';
 import {createFleetNextBattle} from './fleetNext/combat.js';
-import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
+import {WEAPON_NEAR_FINAL_BY_ID,weaponAtRarity} from './fleetNext/weaponRarityEvolutions.js';
 import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {WIND_WEAPON_FAMILIES} from './windWeaponSpec.js';
@@ -27,8 +27,12 @@ function makeBattle(id){
   side.energyPile=Array(8).fill('energy-aerial');side.elementalCharges={aerial:8};
   side.deck=Array(20).fill('energy-aerial');
  }
- b.sides.A.hand=[id,'weapon-base-aerial-01','weapon-base-aerial-02','energy-aerial',
-  'weapon-design-20261126-aerial-boato-cosmico','weapon-design-20261126-aerial-convertitore-cinetico','energy-aerial'];
+ const rarity=WEAPON_NEAR_FINAL_BY_ID[id]?.rarita;
+ const boom=weaponAtRarity('weapon-design-20261126-aerial-boato-cosmico',rarity)?.id||'weapon-design-20261126-aerial-boato-cosmico';
+ const converter=weaponAtRarity('weapon-design-20261126-aerial-convertitore-cinetico',rarity)?.id||'weapon-design-20261126-aerial-convertitore-cinetico';
+ b.sides.A.hand=[id,'weapon-base-aerial-01','weapon-base-aerial-02','energy-aerial',boom,converter,'energy-aerial'];
+ if(id.includes('harmonic-pressure-harp')||id.includes('venturi-wake-shear'))
+  b.sides.A.commander={id:'gen-216',source:'gen-216',untilPly:100};
  b.sides.B.hand=['weapon-base-aerial-02','weapon-base-aerial-01','energy-aerial'];
  b.sides.B.discard=['gen-216','gen-216','gen-216'];
  return b;
@@ -39,14 +43,14 @@ function App(){
  const c=WEAPON_NEAR_FINAL_BY_ID[id],preview=cardFacePath(id);
  return <><aside style={{position:'fixed',left:8,top:8,zIndex:2147483647,width:205,padding:10,
    color:'#f1faff',background:'#0a1723ef',font:'12px system-ui',border:'1px solid #6fa7bd',borderRadius:8}}>
-   <b>VENTO · PROVA NELLA BATTAGLIA</b><p style={{margin:'8px 0'}}>Scegli l’arma e gioca la carta nella plancia ufficiale. Gli otto fronti approvati sono quelli del gioco.</p>
+   <b>VENTO · PROVA NELLA BATTAGLIA</b><p style={{margin:'8px 0'}}>Scegli una delle dieci armi e la sua evoluzione. Gioca la carta nella plancia ufficiale.</p>
   <label>Arma<br/><select value={family} onChange={e=>chooseFamily(e.target.value)} style={{width:'100%'}}>
    {families.map((f,i)=><option value={f} key={f}>{i+1}. {WEAPON_NEAR_FINAL_BY_ID[f]?.name||f}</option>)}</select></label>
   <label>Rarità<br/><select value={id} onChange={e=>setId(e.target.value)} style={{width:'100%'}}>
    {illustratedVariants(family).map(v=><option key={v.id} value={v.id}>{v.rarita}</option>)}</select></label>
   <button onClick={()=>setScene(n=>n+1)} style={{width:'100%',marginTop:8}}>AVVIA PROVA</button>
   <img src={preview} alt="Fronte Vento approvato" style={{width:130,display:'block',margin:'8px auto'}}/>
-  <small>{c?.name} · {c?.rarita} · ID {id}<br/>Questa prova mostra gli otto fronti HD approvati. Le altre evoluzioni grafiche sono ancora da approvare.</small>
+  <small>{c?.name} · {c?.rarita} · ID {id}<br/>Fronte HD e attacco della variante selezionata.</small>
  </aside><OfficialFleetBattle3D key={scene} nickname="PROVA VENTO" opponentNickname="AVVERSARIO"
   gameMode="pvp" initialBattle={makeBattle(id)}/></>;
 }

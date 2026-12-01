@@ -57,7 +57,9 @@ const contacts=Object.freeze({
  'wind-discard-cyclone':{kind:'cyclone-pressure',radius:1,sparks:0,smoke:false},
  'wind-crosswind-push':{kind:'sideways-air-push',radius:.8,sparks:0,smoke:false},
  'wind-pressure-collision':{kind:'wind-driven-hull-collision',radius:1,sparks:0,smoke:false},
- 'wind-recoil-wake':{kind:'recovered-air-pressure',radius:.7,sparks:0,smoke:false}
+ 'wind-recoil-wake':{kind:'recovered-air-pressure',radius:.7,sparks:0,smoke:false},
+ 'wind-harmonic-pressure':{kind:'standing-pressure-node',radius:.72,sparks:0,smoke:false},
+ 'wind-venturi-collapse':{kind:'suction-pressure-collapse',radius:.73,sparks:0,smoke:false}
 });
 export function weaponHullImpactProfile(profile,shot){
  const material=contacts[profile?.kind];

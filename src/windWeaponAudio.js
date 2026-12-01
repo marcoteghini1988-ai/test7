@@ -8,10 +8,12 @@ const timbres=Object.freeze({
  'discard-cyclone':{hz:430,length:.7,texture:.48,pulses:1},
  'crosswind-push':{hz:1350,length:.48,texture:.36,pulses:1},
  'pressure-collision':{hz:350,length:.65,texture:.55,pulses:1},
- 'recoil-wake':{hz:1080,length:.37,texture:.20,pulses:1}
+ 'recoil-wake':{hz:1080,length:.37,texture:.20,pulses:1},
+ 'harmonic-pressure':{hz:540,length:.64,texture:.11,pulses:5},
+ 'venturi-collapse':{hz:1750,length:.43,texture:.27,pulses:2}
 });
 export function windWeaponSoundPlan(type){
- const match=/^wind-(air-shear|counter-vortex|air-spike|squall-pulse|discard-cyclone|crosswind-push|pressure-collision|recoil-wake)_(charge|fire|impact|block|contact)_([0-3])$/.exec(type||'');
+ const match=/^wind-(air-shear|counter-vortex|air-spike|squall-pulse|discard-cyclone|crosswind-push|pressure-collision|recoil-wake|harmonic-pressure|venturi-collapse)_(charge|fire|impact|block|contact)_([0-3])$/.exec(type||'');
  if(!match)return null;
  const [,slug,phase,level]=match,tier=Number(level),timbre=timbres[slug];
  const duration=phase==='charge'?.20:phase==='fire'?timbre.length:phase==='impact'?.28:phase==='block'?.23:.12;

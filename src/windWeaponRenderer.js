@@ -12,7 +12,8 @@ export function windWeaponFlightPoint(profile,elapsed,from,to){
  const t=clamp01(elapsed/profile.flightMs),u=ease(t);
  if(t===1)return {...to};
  const perp=(profile.kind===WIND_KINDS['air-spike']?Math.sin(t*TAU*1.6)*5:
-  profile.kind===WIND_KINDS['recoil-wake']?Math.sin(t*Math.PI)*11:0);
+  profile.kind===WIND_KINDS['recoil-wake']?Math.sin(t*Math.PI)*11:
+  profile.kind===WIND_KINDS['venturi-collapse']?Math.sin(t*Math.PI)*19:0);
  const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy)||1;
  return {x:from.x+dx*u-dy/len*perp,y:from.y+dy*u+dx/len*perp};
 }
@@ -42,7 +43,8 @@ function pressureWake(ctx,profile,shot,from,front,elapsed,seed){
  if(kind===WIND_KINDS['discard-cyclone']||kind===WIND_KINDS['pressure-collision'])return;
  const broad=kind===WIND_KINDS['crosswind-push']?35:kind===WIND_KINDS['pressure-collision']?29:
   kind===WIND_KINDS['discard-cyclone']?24:kind===WIND_KINDS['squall-pulse']?23:
-  kind===WIND_KINDS['counter-vortex']?16:kind===WIND_KINDS['air-spike']?8:11;
+  kind===WIND_KINDS['counter-vortex']?16:kind===WIND_KINDS['harmonic-pressure']?29:
+  kind===WIND_KINDS['venturi-collapse']?19:kind===WIND_KINDS['air-spike']?8:11;
  const lanes=kind===WIND_KINDS['air-shear']?3:kind===WIND_KINDS['air-spike']?4:5;
  ctx.save();ctx.globalCompositeOperation='screen';
  for(let lane=0;lane<lanes;lane++){
@@ -136,6 +138,23 @@ export function drawWindWeaponFlight(ctx,profile,shot,elapsed,from,to,{reduced=f
    arc(ctx,x,0,8+i*5,36+i*3,0,-Math.PI/2,Math.PI/2,.50-i*.10,2.4);
   }
   wisp(ctx,-24,0,47,.23);
+ }else if(kind===WIND_KINDS['harmonic-pressure']){
+  // Standing nodes travel as one pressure wave, never multiple damage events.
+  for(let n=0;n<5+tier;n++){
+   const x=-n*13+8,amp=17+n*2;
+   airLine(ctx,Array.from({length:25},(_,j)=>{const u=j/24;return [x+Math.sin(u*TAU*2+flow)*3,(u-.5)*amp*2];}),
+    n===0?2:1.1,.48-n*.045);
+   if(n%2===0)arc(ctx,x,0,3+n,amp*.4,0,0,TAU,.2,1);
+  }
+  wisp(ctx,-25,0,34,.18);
+ }else if(kind===WIND_KINDS['venturi-collapse']){
+  // Two transparent suction lanes narrow into a single pressure contact.
+  for(const sign of [-1,1]){
+   airLine(ctx,Array.from({length:22},(_,j)=>{const u=j/21;return [11-u*77,sign*(23*(1-u)+2)+Math.sin(flow+u*11)*2];}),
+    1.7,.45);
+   for(let j=0;j<4;j++)arc(ctx,-j*17,sign*(17-j*4),5+j*2,3,sign*.15,0,Math.PI,.17,1);
+  }
+  wisp(ctx,-50,0,25,.25);
  }else if(kind===WIND_KINDS['recoil-wake']){
   // Recoil folds into one rarefied pulse. No metallic round or second shot.
   for(let i=0;i<4+tier;i++){
@@ -166,5 +185,7 @@ export function drawWindWeaponContact(ctx,profile,shot,ms,point,{reduced=false}=
  else if(kind===WIND_KINDS['pressure-collision'])arc(ctx,0,0,size*(.3+t),size*(.15+t*.8),0,0,TAU,.45*fade,2);
  else if(kind===WIND_KINDS['crosswind-push'])airLine(ctx,[[-size*(1+t),-12],[size*(1+t),12]],2,.4*fade);
  else if(kind===WIND_KINDS['discard-cyclone'])for(let i=0;i<3;i++)arc(ctx,0,0,size*(.2+t*.5+i*.1),size*(.12+t*.3),t*4+i,0,Math.PI*1.5,.32*fade,1);
+ else if(kind===WIND_KINDS['harmonic-pressure'])for(let i=-1;i<=1;i++)arc(ctx,i*7,0,size*(.23+t*.45),size*(.16+t*.31),0,0,TAU,.25*fade,1);
+ else if(kind===WIND_KINDS['venturi-collapse'])for(const sign of [-1,1])airLine(ctx,[[sign*size*.7,-size*.5],[sign*size*.18,0],[0,size*.14]],1.5,.4*fade);
  wisp(ctx,0,0,size*.9,.27*fade);ctx.restore();
 }

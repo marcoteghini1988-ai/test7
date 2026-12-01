@@ -29,9 +29,11 @@ function game(){
 }
 function play(b,who,ids=[]){b.sides[who].hand=[...ids];const r=resolveFleetNextTurn(b,who,{pass:true,cards:ids.map((_,i)=>i)},b.turnStartedAtMs+1000);assert.equal(r.ok,true,r.reason);return r;}
 
-test('eight approved Wind fronts use exact HD art and independent English/Italian text in the live catalog',()=>{
+test('thirty Wind fronts use exact HD art and independent English/Italian text in the live catalog',()=>{
  assert.deepEqual(windIntegration.cards.map(row=>row.id),WIND_APPROVED_CARD_IDS);
- assert.equal(approved.cards.filter(row=>row.elementId==='aerial').length,8);
+ assert.equal(windIntegration.cards.length,30);
+ assert.equal(new Set(windIntegration.cards.map(row=>row.familyId)).size,10);
+ assert.equal(approved.cards.filter(row=>row.elementId==='aerial').length,30);
  for(const row of windIntegration.cards){
   const active=approved.cards.find(a=>a.id===row.id);assert.ok(active,row.id);
   for(const [path,hash] of [[row.path,row.sha256],[row.textBase,row.textBaseSha256]]){
@@ -48,12 +50,14 @@ test('eight approved Wind fronts use exact HD art and independent English/Italia
    assert.match(cardTextSvgContents(row.id,locale),/<text /);
   }
  }
- assert.equal(cardFacePath('weapon-base-aerial-01-rarity-r'),null);
+ assert.ok(cardFacePath('weapon-base-aerial-01-rarity-r'));
 });
 
-test('eight real families, 24 variants: different moving-air motifs and no metal body in presentation',()=>{
+test('ten real families, thirty variants: different moving-air motifs and no metal body in presentation',()=>{
  const ids=['weapon-base-aerial-01','weapon-base-aerial-02','weapon-base-aerial-03','weapon-transferred-aerial-cicloreattore',
-  ...['vortici-ciclonici','spinta-eolica','boato-cosmico','convertitore-cinetico'].map(slug=>next(slug,slug==='vortici-ciclonici'?'Epica':'Rara'))];
+  ...['vortici-ciclonici','spinta-eolica','boato-cosmico','convertitore-cinetico'].map(slug=>next(slug,slug==='vortici-ciclonici'?'Epica':'Rara')),
+  'weapon-design-20261201-aerial-harmonic-pressure-harp',
+  'weapon-design-20261201-aerial-venturi-wake-shear'];
  const motifs=new Set();for(const id of ids){const profile=weaponEffectProfile(id),origin=weaponLaunchOrigin({cardId:id,who:'A'});
   assert.ok(isWindWeaponKind(profile.kind));assert.ok(cinematicStyle(profile));assert.equal(profile.elementNature,'moving-air');
   assert.equal(profile.authorEffectApproval,'approved');assert.equal(profile.visualReviewPending,false);
@@ -61,7 +65,30 @@ test('eight real families, 24 variants: different moving-air motifs and no metal
   assert.ok(origin.y>800);assert.ok(weaponLaunchOrigin({cardId:id,who:'B'}).y<0);
   assert.equal(windWeaponSoundPlan(profile.sound.fire).kind,profile.kind);
  }
- assert.equal(motifs.size,8);assert.equal(windWeaponVariant('weapon-base-metallic-01'),null);
+ assert.equal(motifs.size,10);assert.equal(windWeaponVariant('weapon-base-metallic-01'),null);
+});
+
+test('the two new Wind families use active Character and actual legal targets',()=>{
+ const supports=SUPPORT_CATALOG.slice(0,2).map((s,slot)=>({supportId:s.id,instanceId:'wind-special-'+slot,slot,rarita:'Leggendaria'}));
+ const b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',
+  supportRosterA:[],supportRosterB:supports,mode:'pvp',ruleset:HP_SYNC_RULESET,
+  deckA:[],deckB:[],seed:251201,nowMs:0});
+ for(const side of Object.values(b.sides)){side.ships[0].hp=5000;side.ships[0].maxHp=5000;side.deck=Array(20).fill('gen-216');}
+ b.sides.A.commander={id:'gen-216',source:'gen-216',untilPly:100};
+ const harp='weapon-design-20261201-aerial-harmonic-pressure-harp';
+ const venturi='weapon-design-20261201-aerial-venturi-wake-shear';
+ const r=play(b,'A',[harp,venturi]);
+ const harpShot=r.events.find(e=>e.kind==='next-weapon-shot'&&e.cardId===harp);
+ const venturiShot=r.events.find(e=>e.kind==='next-weapon-shot'&&e.cardId===venturi);
+ assert.equal(harpShot.impacts.length,1);
+ assert.equal(harpShot.impacts[0].nominalDamage,45);
+ assert.equal(venturiShot.impacts.length,2);
+ assert.deepEqual(venturiShot.impacts.map(x=>x.nominalDamage),[28,14]);
+ assert.equal(new Set(venturiShot.impacts.map(x=>x.targetId)).size,2);
+ assert.ok(r.events.filter(e=>e.kind==='next-weapon-character').every(e=>e.characterBonusActive));
+ const noSupport=game();noSupport.sides.A.commander={id:'gen-216',source:'gen-216',untilPly:100};
+ const lone=play(noSupport,'A',[venturi]);
+ assert.equal(lone.events.find(e=>e.kind==='next-weapon-shot'&&e.cardId===venturi).impacts.length,1);
 });
 
 test('actual engine Wind hits drive the visible shot packet, without extra HP or targets',()=>{

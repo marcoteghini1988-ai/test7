@@ -88,10 +88,10 @@ const DESIGNS=[
     "id": "weapon-base-aerial-03",
     "designId": "draft-base-aerial-03-20261120",
     "elementId": "aerial",
-    "name": "Arpione di Bora Astrale",
+    "name": "Emettitore a Punta di Bora",
     "rarita": "Rara",
     "baseDamage": 33,
-    "visualBrief": "Una punta aerodinamica si avvita in una scia argentata con spirali di vapore freddo, senza trascinare la nave"
+    "visualBrief": "L'ugello comprime l'aria in una punta conica trasparente avvolta da spirali di condensa, senza proiettili solidi"
   },
   {
     "id": "weapon-base-radiant-01",

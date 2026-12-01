@@ -298,7 +298,7 @@ const RAW=[
   },
   {
     "id": "weapon-transferred-aerial-cicloreattore",
-    "name": "Cannone Cicloreattore Grandinifero",
+    "name": "Cannone Cicloreattore di Bora",
     "rarita": "Epica",
     "profile": {
       "pattern": "wind-cycloreactor",
@@ -316,7 +316,7 @@ const RAW=[
       "durationTurns": 3,
       "provisional": true
     },
-    "description": "Per 3 tuoi turni colpisce ogni nave nemica da 8/12/16 HP e congela la mano del rivale per 2/3/4 secondi mentre il timer continua."
+    "description": "Per 3 tuoi turni colpisce ogni nave nemica da 8/12/16 HP e blocca temporaneamente la mano del rivale per 2/3/4 secondi mentre il timer continua."
   }
 ];
 export const PROVISIONAL_ADVANCED_WEAPONS=Object.freeze(RAW.map(r=>Object.freeze({
