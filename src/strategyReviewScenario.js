@@ -19,7 +19,7 @@ const baseDeck=Array.from({length:40},(_,i)=>[
 // renderer alternativo: i click passano da OfficialFleetBattle3D e dal motore.
 export function strategyReviewBattle(number){
  if(!STRATEGY_REVIEW_CASES.includes(number))throw Error('Strategia sconosciuta');
- const battle=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,
+ const battle=createFleetNextBattle({shipA:'N00',shipB:'C02',levelA:1,levelB:1,
   raritaA:'Comune',raritaB:'Comune',deckA:baseDeck,deckB:baseDeck,
   supportRosterB:number===8?[
    {supportId:'support-model-n00',instanceId:'strategy-review-support-0',slot:0},
