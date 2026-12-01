@@ -1,0 +1,167 @@
+{
+  "sourceCatalogCommit": "0418ecb804d62dc4ea5d0e5264b520e50e8a86a9",
+  "runtimeBaseline": "Water mechanics from the existing ed3eb56 integration checkout; no new runtime effects or playable fronts installed.",
+  "note": "Offline value and condition checks, not a live battle video. Both actors; zero/one/two physical cards; one Rare card with two charges remains one physical card.",
+  "checks": [
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "A",
+      "physicalEnergyCards": 0,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 53,
+      "actualDamage": 53,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "A",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 85,
+      "actualDamage": 85,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "A",
+      "physicalEnergyCards": 2,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 114,
+      "actualDamage": 114,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "A",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant-r",
+      "printedNominal": 85,
+      "actualDamage": 85,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "B",
+      "physicalEnergyCards": 0,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 53,
+      "actualDamage": 53,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "B",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 85,
+      "actualDamage": 85,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "B",
+      "physicalEnergyCards": 2,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 114,
+      "actualDamage": 114,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "who": "B",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant-r",
+      "printedNominal": 85,
+      "actualDamage": 85,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "A",
+      "physicalEnergyCards": 0,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 74,
+      "actualDamage": 74,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "A",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 120,
+      "actualDamage": 120,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "A",
+      "physicalEnergyCards": 2,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 161,
+      "actualDamage": 161,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "A",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant-r",
+      "printedNominal": 120,
+      "actualDamage": 120,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "B",
+      "physicalEnergyCards": 0,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 74,
+      "actualDamage": 74,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "B",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 120,
+      "actualDamage": 120,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "B",
+      "physicalEnergyCards": 2,
+      "energyCardId": "energy-refrigerant",
+      "printedNominal": 161,
+      "actualDamage": 161,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "who": "B",
+      "physicalEnergyCards": 1,
+      "energyCardId": "energy-refrigerant-r",
+      "printedNominal": 120,
+      "actualDamage": 120,
+      "hitCount": 1,
+      "energyRemainsUnchanged": true
+    }
+  ]
+}

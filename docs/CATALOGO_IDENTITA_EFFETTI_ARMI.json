@@ -1146,5 +1146,30 @@
     "src/coreTargetingRenderer.js"
   ],
   "proposedFamilies": [],
-  "pendingVariants": []
+  "pendingVariants": [
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "familyId": "weapon-designed-refrigerant-ariete-fosse",
+      "elementId": "refrigerant",
+      "rarity": "Epica",
+      "kind": "hydraulic-water-ram",
+      "frontStatus": "preview-awaiting-author-review",
+      "effectStatus": "proposed-not-implemented",
+      "reviewOnly": true,
+      "review": "docs/LOTTO_ACQUA_ARIETE_EVOLUZIONI_2026-12-01.json",
+      "identityProposal": "Develop the approved Rare single hydraulic Water shove with a denser aerated soft front and two torn lateral wet skins on the same body. One real hit, no extra shots, no rigid cylinder, ice or crystal projectile."
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "familyId": "weapon-designed-refrigerant-ariete-fosse",
+      "elementId": "refrigerant",
+      "rarity": "Leggendaria",
+      "kind": "hydraulic-water-ram",
+      "frontStatus": "preview-awaiting-author-review",
+      "effectStatus": "proposed-not-implemented",
+      "reviewOnly": true,
+      "review": "docs/LOTTO_ACQUA_ARIETE_EVOLUZIONI_2026-12-01.json",
+      "identityProposal": "Preserve all Epic liquid structure and add rolling, torn return folds and detached heavy drops; a stronger broad hydraulic collapse at the one actual hull contact. Crystal armor belongs only to the weapon illustration and is never fired. Real physical Energy presence and unchanged reserve remain visible."
+    }
+  ]
 }

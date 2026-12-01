@@ -1,5 +1,27 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Ariete Acqua E/L — due anteprime complete da approvare, 01/12/2026
+
+Dopo l’approvazione dei precedenti sei effetti, l’autore ha scritto «procedi»
+per le evoluzioni Epica e Leggendaria dell’Ariete. Le due nuove anteprime
+sono complete nelle cornici PNG originali, con simboli e font verificati;
+nomi e testi EN/IT sono strati indipendenti. Non sono ancora approvate né
+inserite nei fronti giocabili. Il registro sorgente resta a 135, Acqua a 17.
+
+Epica: 53/85/114 HP. Leggendaria: 74/120/161 HP. Livelli per zero/una/due
+Carte Energia Acqua fisiche presenti e non consumate, un solo colpo e un
+turno proprio. Giogo e due attuatori d’argento aggiunti all’Epica; quattro
+piastre prismatiche articolate aggiunte alla Leggendaria conservando i
+pezzi precedenti. Nessuna nuova abilità nasce da questi dettagli.
+
+13 sorgenti originali verificate, 16 scenari del motore e quattro layout
+EN/IT controllati. Illustrazioni AI native 1448×1086; fronti 3072×4608.
+Gli effetti E/L sono soltanto proposti: il video della Rara già approvato
+non attesta le due nuove varianti. Dopo il giudizio sui fronti integrare
+soltanto queste due e creare/collaudare gli effetti nella plancia ufficiale.
+Non rigenerare la Rara o le altre 17 carte Acqua approvate.
+Stato, immagini e ricetta: docs/LOTTO_ACQUA_ARIETE_EVOLUZIONI_2026-12-01.json.
+
 ## Dieci famiglie Ghiaccio, 35 varianti approvate — 01/12/2026
 
 L'autore ha confermato con «ok» le 35 carte mostrate nelle cornici ufficiali
