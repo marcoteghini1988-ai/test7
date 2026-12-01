@@ -13,10 +13,14 @@ const cards=require('../../../asset-sources/card-reviews/wind-20261201/cards.jso
  const server=await createServer({root,server:{host:'127.0.0.1',port:4174,strictPort:true}});
  await server.listen();let browser;
  try{
-  browser=await chromium.launch({executablePath:process.env.WIND_REVIEW_CHROMIUM||'/tmp/chromium',
+  const launch=()=>chromium.launch({executablePath:process.env.WIND_REVIEW_CHROMIUM||'/tmp/chromium',
    headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  browser=await launch();let sinceLaunch=0;
   for(let i=0;i<cards.length;i++){
    const {id,familyId}=cards[i],combo=familyId.endsWith('convertitore-cinetico');
+   const destination=path.join(output,`${String(i+1).padStart(2,'0')}-${id}.webm`);
+   if(fs.existsSync(destination)){console.log(i+1,id,'capture already complete');continue;}
+   if(sinceLaunch>=3){await browser.close();browser=await launch();sinceLaunch=0;}
    const context=await browser.newContext({viewport:{width:1365,height:1024},
     recordVideo:{dir:output,size:{width:1365,height:1024}}});
    const page=await context.newPage(),errors=[];
@@ -32,7 +36,7 @@ const cards=require('../../../asset-sources/card-reviews/wind-20261201/cards.jso
    const active=await page.locator('[data-active-weapon]').evaluateAll(els=>[...new Set(els.map(e=>e.dataset.activeWeapon).filter(Boolean))]);
    const result=(await page.locator('body').innerText()).match(/VELO RISANESTRO\s*\d+\s*\/\s*\d+/)?.[0]||'';
    await page.close();const raw=await page.video().path();await context.close();
-   fs.copyFileSync(raw,path.join(output,`${String(i+1).padStart(2,'0')}-${id}.webm`));
+   fs.renameSync(raw,destination);sinceLaunch++;
    console.log(i+1,id,active,result,'errors',errors.length);
    if(errors.length)throw Error(errors.join('\n'));
   }
