@@ -7,7 +7,7 @@ export const NEXT_WEAPON_BALANCE_REVISION=balance.revision;
 export const NEXT_WEAPON_BALANCE_ROWS=Object.freeze(balance.profiles);
 const textFor=(slug,p,t)=>{switch(slug){
  case 'marea-laterale':return p.baseDamage+' HP a un bersaglio.'+(p.commandRate?' Centralina nemica: consumo ×'+(p.commandRate+1)+' per 15 secondi effettivi dei suoi turni.':'');
- case 'pressione-isobarica':return 'Due turni: '+p.baseDamage+' HP, poi '+2*p.baseDamage+' sul medesimo bersaglio se vivo, oppure '+p.baseDamage+' su un altro. Sinergia Personaggio da collegare alla scheda compatibile.';
+ case 'pressione-isobarica':return 'Due turni: '+p.baseDamage+' HP al primo bersaglio, e a un secondo se hai un Personaggio attivo. Poi '+2*p.baseDamage+' HP su ciascun bersaglio sopravvissuto; '+3*p.baseDamage+' HP sull’unico superstite della coppia. Senza Personaggio, il secondo turno ripete il colpo sul bersaglio iniziale con danno doppio; se distrutto, un colpo base su un altro.';
  case 'sismico-tettonico':return 'Tre turni: terremoto '+p.baseDamage+' HP a ogni nave avversaria (2 cariche di Terra); due assestamenti da '+p.secondDamage+' HP (1 carica di Terra ciascuno), solo se il terremoto è riuscito.';
  case 'tempeste-silicee':return 'Tre turni, stadi '+[p.baseDamage,2*p.baseDamage,3*p.baseDamage].join('/')+' HP a ogni nave nemica, con 1/2/3 cariche di Terra. Riprende dallo stadio non eseguito; scade comunque. Durante la tempesta protezione supporti sospesa.';
  case 'macigni-tettonici':return 'Due turni, '+p.baseDamage+' HP a un bersaglio; frammenti di ritorno '+p.recoilDamage+' HP totali divisi fra alleati vivi. Collettore di pari rarità li intercetta.';
@@ -46,7 +46,7 @@ export const NEXT_BALANCED_ALL=Object.freeze(balance.profiles.flatMap(row=>{
    playable:!row.blocked,acquisitionPending:!!row.blocked,reviewRequired:!!row.blocked,
    maxCopiesPerDeck:copyLimit[rarita],balancePending:true,weaponValuesNearFinal:false,
    balanceRevision:balance.revision,balanceStatus:'FIXED_NOMINALS_COMBAT_VALIDATION_PENDING',
-   blockedReason:row.blocked,characterSynergyPending:row.slug==='pressione-isobarica',
+   blockedReason:row.blocked,characterSynergyPending:false,
    effectSpec:Object.freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',
     elementId:design.elementId,durationTurns:row.turns,weaponProfile:profile}),effectProposed,
    visualBrief:design.name+' · Illustrazione ed effetti distintivi da approvare.'});
