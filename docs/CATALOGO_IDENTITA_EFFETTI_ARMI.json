@@ -934,14 +934,24 @@
       "kind": "tidal-spreading-water-fan",
       "label": "Tidal Fan Diffuser",
       "elementId": "refrigerant",
-      "status": "author-approved",
+      "status": "R-approved-E-L-implemented-awaiting-live-and-author-review",
       "frontsApproved": true,
-      "effectsApproved": true,
+      "effectsApproved": false,
       "cards": [
         {
           "id": "weapon-designed-refrigerant-diffusore-marea",
           "rarity": "Rara",
           "effectApproved": true
+        },
+        {
+          "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+          "rarity": "Epica",
+          "effectApproved": false
+        },
+        {
+          "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+          "rarity": "Leggendaria",
+          "effectApproved": false
         }
       ],
       "identity": {
@@ -966,7 +976,71 @@
           "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
           "weapon-designed-refrigerant-diffusore-marea"
         ]
-      }
+      },
+      "approvedEffectCards": [
+        "weapon-designed-refrigerant-diffusore-marea"
+      ],
+      "pendingEffectCards": [
+        "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+        "weapon-designed-refrigerant-diffusore-marea-rarity-l"
+      ],
+      "newVariantsReview": "src/fleetNext/waterTrackingIntegrationReview.json"
+    },
+    {
+      "familyId": "weapon-designed-refrigerant-torretta-crioguidata",
+      "kind": "steering-liquid-water-jet",
+      "label": "Hydrotracking Turret",
+      "elementId": "refrigerant",
+      "status": "implemented-awaiting-live-and-author-review",
+      "frontsApproved": true,
+      "effectsApproved": false,
+      "cards": [
+        {
+          "id": "weapon-designed-refrigerant-torretta-crioguidata",
+          "rarity": "Rara",
+          "effectApproved": false
+        },
+        {
+          "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+          "rarity": "Epica",
+          "effectApproved": false
+        },
+        {
+          "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+          "rarity": "Leggendaria",
+          "effectApproved": false
+        }
+      ],
+      "identity": {
+        "motionAndShape": "narrow deforming water cord with a steering bend and advecting tail; second independent jet only from the actual Character bonus",
+        "contact": "oblique sliding water sheets and detached drops at each actual target",
+        "material": "deforming liquid water, mobile foam and detached droplets; no rigid glass or energy sphere",
+        "sound": "original synthesized turbulent liquid rush; steered jet hiss / low hydraulic pressure thump"
+      },
+      "review": "src/fleetNext/waterTrackingIntegrationReview.json"
+    },
+    {
+      "familyId": "weapon-designed-refrigerant-ariete-fosse",
+      "kind": "hydraulic-water-ram",
+      "label": "Abyssal Hydraulic Ram",
+      "elementId": "refrigerant",
+      "status": "implemented-awaiting-live-and-author-review",
+      "frontsApproved": true,
+      "effectsApproved": false,
+      "cards": [
+        {
+          "id": "weapon-designed-refrigerant-ariete-fosse",
+          "rarity": "Rara",
+          "effectApproved": false
+        }
+      ],
+      "identity": {
+        "motionAndShape": "one short dense hydraulic water shove with a soft blunt turbulent front and an aerated, tearing body",
+        "contact": "front squashes at the actual hull and opens into lateral sheets and heavy ballistic drops",
+        "material": "deforming liquid water, mobile foam and detached droplets; no rigid glass or energy sphere",
+        "sound": "original synthesized turbulent liquid rush; steered jet hiss / low hydraulic pressure thump"
+      },
+      "review": "src/fleetNext/waterTrackingIntegrationReview.json"
     }
   ],
   "workflow": [
@@ -990,40 +1064,6 @@
     "src/fanFragmentRenderer.js",
     "src/coreTargetingRenderer.js"
   ],
-  "proposedFamilies": [
-    {
-      "familyId": "weapon-designed-refrigerant-torretta-crioguidata",
-      "label": "Hydrotracking Turret",
-      "elementId": "refrigerant",
-      "status": "front-preview-awaiting-author",
-      "effectsImplemented": false,
-      "review": "docs/PROSSIMO_LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.json",
-      "identity": "narrow deforming steering water jet, oblique sliding liquid contact; conditional second jet only with actual Character bonus"
-    },
-    {
-      "familyId": "weapon-designed-refrigerant-ariete-fosse",
-      "label": "Abyssal Hydraulic Ram",
-      "elementId": "refrigerant",
-      "status": "front-preview-awaiting-author",
-      "effectsImplemented": false,
-      "review": "docs/PROSSIMO_LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.json",
-      "identity": "one broad short hydraulic Water shove with soft blunt turbulent front, lateral collapse and heavy drops; never a rigid glass projectile"
-    }
-  ],
-  "pendingVariants": [
-    {
-      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
-      "familyId": "weapon-designed-refrigerant-diffusore-marea",
-      "status": "front-preview-awaiting-author",
-      "effectsImplemented": false,
-      "review": "docs/PROSSIMO_LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.json"
-    },
-    {
-      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
-      "familyId": "weapon-designed-refrigerant-diffusore-marea",
-      "status": "front-preview-awaiting-author",
-      "effectsImplemented": false,
-      "review": "docs/PROSSIMO_LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.json"
-    }
-  ]
+  "proposedFamilies": [],
+  "pendingVariants": []
 }

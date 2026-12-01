@@ -3722,7 +3722,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
    ...(paidTier?{energyTier:tier,energySpent:energyConsumed}:{}),
    ...(pattern==='induction'?{inductionMode,inductionBonusPercent}:{}),
    energyContributions:energyConsumed?paidEnergyContributions:
-    pattern==='energy-fan'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,machine.weaponElementId,{physicalCount:Math.min(energy,2)},card):
+    (pattern==='energy-fan'||pattern==='energy-tier'&&machine.sourceCardId==='weapon-designed-refrigerant-ariete-fosse')&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,machine.weaponElementId,{physicalCount:Math.min(energy,2)},card):
     pattern==='induction'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)?weaponEnergyContributions(side,'metallic',{physicalCount:Math.min(energy,2)},card):[],
    repeatTurn:pattern==='repeat'&&machine.deployedPly!==b.ply
   }));

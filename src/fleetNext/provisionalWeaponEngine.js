@@ -120,6 +120,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    shot.targets.push({kind,id:unit.id,damage,destroyed:!!unit.destroyed});
   }
   impacts.push({index:n+1,nominalDamage:nominal,actualDamage:damage,defenseBlocked:!!actual.blocked,
+   ...(m.weaponProfile?.pattern==='character-turret'?{appliedPower:power,
+    projectileEmitted:!(side.fireBlocked||side.fireDisabledUntil>b.ply||power<=0),characterBonus:n>0}:{}),
    targetKind:kind,targetId:unit?.id||null,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed});
   return {damage,target:actual.target||target,beforeHp,excessDamage:actual.excessDamage||0};
  };
@@ -170,6 +172,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    planned=[{target:ordinary(),base:p.baseDamage+p.secondDamage}];
   }else if(pattern==='character-turret'){
    const first=ordinary(),extra=side.commander?.id&&side.commander.untilPly>b.ply;
+   commandFeedback={characterBonusActive:!!extra,characterCardId:extra?side.commander.id:null};
    planned=[{target:first,base:p.baseDamage}];
    if(extra){
     const second=opposite(first?.unit?.id);

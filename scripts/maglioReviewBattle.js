@@ -21,7 +21,7 @@ export function createMaglioReviewBattle({nowMs=Date.now(),slot=0,blocked=false,
  cardId=MAGLIO_CARD_ID,supports=false,wounded=false,focus=0,boost=false,
  shipA='N00',shipB='C01',supportModels=['C02','C03'],fused=false,secondTurn=false,
  supportCount=2,energyCards=0,withDefense=false,expiredCombo=false,lanceReviewMode='active',
- cascadeMode='none',ownStage=1,jawCombo=false,coreMode='charged',probeHammerMode='single',stormMode='fed',batchMode='normal',discardedStrategies=0,discardFireEnergy='none',enemyDiscardedStrategies=null,fireMode='normal',fireReview=false,capacitorFuel='rare',waterEnergyRarity='common'}={}){
+ cascadeMode='none',ownStage=1,jawCombo=false,coreMode='charged',probeHammerMode='single',stormMode='fed',batchMode='normal',discardedStrategies=0,discardFireEnergy='none',enemyDiscardedStrategies=null,fireMode='normal',fireReview=false,capacitorFuel='rare',waterEnergyRarity='common',waterCharacter='none'}={}){
  const capacitor=cardId==='weapon-designed-plasma-condensatore-pirobalistico'||cardId.startsWith('weapon-designed-plasma-condensatore-pirobalistico-rarity-');
  const chain=chainWeaponVariant(cardId),collision=chain?.kind==='alloy-collision'&&jawCombo;
  const precision=precisionWeaponVariant(cardId);
@@ -133,7 +133,7 @@ export function createMaglioReviewBattle({nowMs=Date.now(),slot=0,blocked=false,
  state=configureCommandLanceReview(state,{cardId,lanceReviewMode,blocked,withDefense,nowMs});
  state=configureStormCapacitorReview(state,{cardId,stormMode,ownStage,blocked,withDefense,nowMs});
  state=configureCoreTargetingReview(state,{cardId,blocked});
- state=configureWaterWeaponReview(state,{cardId,blocked,energyCards,waterEnergyRarity,ownStage,nowMs});
+ state=configureWaterWeaponReview(state,{cardId,blocked,energyCards,waterEnergyRarity,waterCharacter,ownStage,nowMs});
  state=configureFanFragmentReview(state,{cardId,discardedStrategies,discardFireEnergy,enemyDiscardedStrategies,blocked});
  state=configureBatchWeaponReview(state,{cardId,ownStage,batchMode,energyCards,discardedStrategies,blocked,withDefense,nowMs});
  return fireReview?configureFireOverloadReview(state,{cardId,slot,ownStage,fireMode,blocked,withDefense}):state;

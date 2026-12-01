@@ -1,13 +1,32 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
 
+## Diffusore / Torretta / Ariete — sei fronti approvati, effetti in collaudo
+
+L’autore ha risposto «ok, gli effetti?» alle sei anteprime: i fronti sono
+approvati e il loro inserimento è autorizzato. Non rigenerare le immagini,
+non chiedere di nuovo conferma. Registro a 100 fronti; dodici PNG originali
+3072×4608 esatti, con testi EN/IT indipendenti. Il workflow 46610201022 ha
+materializzato i PNG con hash verificati nel commit 8d756c30a65a69e72e79c1476c9b6a463b42e820.
+
+Effetti implementati: Diffusore E/L sviluppa il ventaglio liquido R approvato;
+Torretta R/E/L usa un getto liquido curvo con secondo getto soltanto dal
+vero bonus Personaggio su un altro bersaglio; Ariete R emette un unico
+impulso idraulico largo e deformabile. Risorse e Personaggio coinvolti sono
+rappresentati sulle carte; suoni originali e aptica seguono gli stessi
+contatti degli scafi. Valori, costi, durata e bersagli del motore invariati.
+Gli effetti nuovi sono in attesa del collaudo live e del giudizio dell’autore;
+non confonderli con i precedenti undici Acqua approvati. Nessuna prova fisica
+della vibrazione. Stato: src/fleetNext/waterTrackingIntegrationReview.json.
+
+
 ## Prossime sei anteprime Acqua — 01/12/2026
 
 Dopo il video di 2:24 l’autore ha scritto «ok procedi»: i sei effetti del
 lotto Gemellata/Doppia Mandata/Diffusore sono approvati. Nessuna nuova
 richiesta di conferma sul medesimo video.
 
-Il lotto successivo è creato come anteprima, NON ancora approvato:
+Le sei anteprime sotto sono poi approvate con «ok, gli effetti?»:
 Diffusore E/L (58/43/37 e 81/61/54 HP sui reali livelli 0/1/2 Energie),
 Torretta Acqua R/E/L (22/53/74 HP, bonus 14/34/46 HP solo con Personaggio
 attivo e altro bersaglio disponibile), Ariete Abissale R (22/36/48 HP,
@@ -19,9 +38,8 @@ Abyssal Hydraulic Ram. Conservare gli ID: la Torretta ha un ID storico
 Sei fronti 3072×4608 nelle cornici originali, arte AI 1448×1086 distinta e
 progressiva, testi EN/IT indipendenti. Undici sorgenti e dodici layout
 verificati; 15 scenari offline confermano i valori stampati. Registro
-attivo ancora a 94: non inserire i nuovi fronti prima del giudizio sulle
-anteprime. Le direzioni degli effetti sono proposte, non già implementate
-o collaudate. Non mostrare il video del lotto precedente come prova di
+attivo a 100 dopo il nuovo inserimento. Gli effetti sono implementati e
+attendono il collaudo live e il giudizio visivo dell’autore. Non mostrare il video del lotto precedente come prova di
 queste sei carte. Stato e collegamenti alle immagini:
 `docs/LOTTO_ACQUA_DIFFUSORE_TORRETTA_ARIETE_2026-12-01.md`.
 Ricetta, sei originali AI e prompt:

@@ -1,14 +1,23 @@
 import {waterWeaponVariant} from '../src/waterWeaponSpec.js';
 import {chargeElementalEnergy} from '../src/fleetNext/elementalAbilities.js';
 import {resolvePreparedFleetTurn} from '../src/fleetNext/combat.js';
-export function configureWaterWeaponReview(b,{cardId,blocked=false,energyCards=0,waterEnergyRarity='common',ownStage=1,nowMs=Date.now()}={}){
+import {card} from '../src/fleetNext/rules.js';
+export const WATER_REVIEW_CHARACTER_ID='gen-216';
+export function configureWaterWeaponReview(b,{cardId,blocked=false,energyCards=0,waterEnergyRarity='common',waterCharacter='none',ownStage=1,nowMs=Date.now()}={}){
  const variant=waterWeaponVariant(cardId);if(!variant)return b;
  for(const side of Object.values(b.sides)){
   side.hand=[cardId];side.deck=Array(30).fill('energy-refrigerant');side.energyPile=[];side.elementalCharges={};side.generatorReadyAtTurn=999;side.discard=[];
-  if(variant.kind==='fan')for(let i=0;i<Math.max(0,Math.min(2,energyCards));i++){
+  if(variant.kind==='fan'||variant.kind==='ram')for(let i=0;i<Math.max(0,Math.min(2,energyCards));i++){
    const id=waterEnergyRarity==='rare'?'energy-refrigerant-r':'energy-refrigerant';
    // Existing reserve at fixture start; normal physical card/charge objects.
    if(!chargeElementalEnergy(side,'refrigerant',id,{allowAnyElement:true}))throw Error('Invalid Water review Energy');
+  }
+  if(variant.kind==='tracking'&&waterCharacter!=='none'){
+   // Real catalog card in the initial fixture; no new Character or pairing.
+   const definition=card(WATER_REVIEW_CHARACTER_ID);
+   side.commander={id:definition.id,effectSpec:definition.effectSpec,source:'water-review-character',
+    kind:'simple',power:definition.effectSpec.amount||0,untilPly:waterCharacter==='active'?b.ply+4:b.ply-1,
+    repeatAtPly:999,repeatsRemaining:0,ownPartId:'weapons'};
   }
   if(blocked)side.fireDisabledUntil=b.ply+99;
   for(const e of side.escorts){e.skill={requires:[],action:'none'};e.supportSkillIds=[];e.supportSkillId=null;}

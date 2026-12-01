@@ -1,3 +1,5 @@
+> Aggiornamento: i sei fronti sono approvati con «ok, gli effetti?». Registro a 100; effetti implementati, in attesa di collaudo live e giudizio sul risultato. Stato corrente: `src/fleetNext/waterTrackingIntegrationReview.json`. La preparazione sotto è storica.
+
 # Prossime sei carte Acqua — 1 dicembre 2026
 
 Il precedente lotto Gemellata E/L, Doppia Mandata R/E/L e Diffusore R è approvato anche negli effetti con «ok procedi» dopo il video da 2:24. Il suo stato non è più in review.

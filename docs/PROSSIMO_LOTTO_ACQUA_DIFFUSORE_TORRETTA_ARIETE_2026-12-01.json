@@ -2,10 +2,10 @@
   "date": "2026-12-01",
   "sourceCommit": "fbfac03e93a0a37f6872810e6969b2bdb9da0177",
   "defaultLocale": "en",
-  "frontsApproved": false,
+  "frontsApproved": true,
   "effectUserApproved": false,
-  "reviewOnly": true,
-  "activeFrontCount": 94,
+  "reviewOnly": false,
+  "activeFrontCount": 100,
   "previousBatch": {
     "frontsApproved": true,
     "effectsApproved": true,
@@ -22,7 +22,7 @@
     "tracking": "One narrow, deforming liquid jet with a steering bend and an oblique sliding splash. If and only if a Character is active and another actual target exists, emit the distinct second jet toward that target. Character contribution, both real impacts, watery hiss, wet contact and short haptic cues must share the engine events. No ice, laser, new damage or immobilization.",
     "ram": "One broad short hydraulic Water shove: a soft blunt turbulent front that squashes on the hull, opens into lateral sheets and heavy droplets. No rigid glass cylinder or smooth energy sphere. Real 0/1/2 physical Water Energy cards alter the nominal power, not the hit count, and remain in the pile. A low wet pressure thump and matching haptic pulse accompany the actual contact."
   },
-  "effectDirectionsStatus": "proposed-not-implemented",
+  "effectDirectionsStatus": "implemented-awaiting-live-and-author-review",
   "stackblitzVerified": false,
   "englishNamesStatus": "descriptive-proposals-pending-author-review",
   "deliverables": {
@@ -43,5 +43,8 @@
   "frontCanvas": [
     3072,
     4608
-  ]
+  ],
+  "approvalQuote": "ok, gli effetti?",
+  "effectCreationAuthorized": true,
+  "integrationReview": "src/fleetNext/waterTrackingIntegrationReview.json"
 }

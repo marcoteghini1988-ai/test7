@@ -29,7 +29,7 @@ function run(c,options={},who='A'){
  return {...r,before,shots:fleetWeaponProjectiles(r.events).filter(s=>s.cardId===c.id&&s.who===who)};
 }
 test('The identity catalog covers every created variant and separates the rejected effects from the new review',()=>{
- const ids=identities.families.flatMap(f=>f.cards.map(c=>c.id));assert.equal(ids.length,94);assert.equal(new Set(ids).size,94);
+ const ids=identities.families.flatMap(f=>f.cards.map(c=>c.id));assert.equal(ids.length,100);assert.equal(new Set(ids).size,100);
  assert.deepEqual(new Set(ids),new Set(registry.cards.map(c=>c.id)));
  for(const f of identities.families){assert.ok(f.identity.motionAndShape&&f.identity.contact&&f.identity.material);}
  assert.equal(new Set(identities.families.map(f=>f.identity.motionAndShape)).size,identities.families.length);
@@ -84,7 +84,7 @@ test('Turret Legendary is integrated while the pending Artificer remains unplaya
  const c=CORE_TARGETING_VARIANTS.find(c=>c.kind==='turret');assert.equal(weaponEffectProfile(c.id,{characterBonusActive:true}).boosted,true);assert.equal(weaponEffectProfile(c.id,{characterBonusActive:false}).boosted,false);
 });
 test('The twelve exact approved PNGs, printed values and separate EN/IT layers are wired to six active IDs',()=>{
- assert.equal(registry.cards.length,94);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok, gli effetti?');
+ assert.equal(registry.cards.length,100);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok, gli effetti?');
  for(const row of review.cards){const c=CORE_TARGETING_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}
   const spec=WEAPON_NEAR_FINAL_BY_ID[c.id].effectSpec;assert.equal(c.baseDamage,spec.baseDamage??spec.weaponProfile.baseDamage);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'WEAPON');
   for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.equal(fields[10].text,String(c.baseDamage));assert.match(cardTextSvgContents(c.id,lang),/<text/);}

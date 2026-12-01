@@ -30,9 +30,9 @@ function ribbon(ctx,points,width,color,alpha=1){
 }
 export function waterWeaponFlightPoint(h,age,to){
  const t=clamp01(age/h.flightMs);if(t===1)return {x:to.x,y:to.y};
- const u=h.family==='abyss'?.12*t+.88*t**1.08:t;
+ const u=h.family==='abyss'?.12*t+.88*t**1.08:h.family==='ram'?.24*t+.76*t**1.3:t;
  const dx=to.x-h.originX,dy=to.y-h.originY,n=Math.hypot(dx,dy)||1;
- const bend=h.family==='twin'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*21:0;
+ const bend=h.family==='twin'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*21:h.family==='tracking'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*(32+h.tier*4)*(.55+.45*t):0;
  return {x:h.originX+dx*u-dy/n*bend,y:h.originY+dy*u+dx/n*bend};
 }
 // Convecting turbulent stream: a broken water mass and connected thin ligaments.
@@ -180,6 +180,82 @@ function spreadingFan(ctx,h,age,reduced){
   if(i%3)foam(ctx,x,y,.55+seededUnit(seed,i+620)*1.25,(1-life)*.76);
   else droplet(ctx,x,y,.8+seededUnit(seed,i+650),.68*(1-life),1+life*1.7,v*.55);
  }
+ // The approved Rare surface stays intact. Epic aeration and Legendary
+ // torn return folds evolve this same ONE lobe without extra damage events.
+ if(h.tier>=2&&!reduced){
+  for(let i=0;i<18+(h.tier-2)*12;i++){
+   const u=(seededUnit(seed,i+940)+age*.0021)%1,v=(seededUnit(seed,i+970)-.5)*2;
+   foam(ctx,-len*u,v*span*(1-u*.68),.6+seededUnit(seed,i+1000)*.9,(1-u)*.55);
+  }
+  if(h.tier===3)for(const side of [-1,1]){
+   const pts=Array.from({length:18},(_,i)=>{const u=i/17;return {x:-len*(1-u),y:side*span*(.2+.65*u)+Math.sin(u*12-time*1.6+side)*4*u};});
+   ribbon(ctx,pts,u=>Math.sin(Math.PI*u)*1.5,'178,232,238',.48);
+  }
+ }
+}
+
+// A slender steered jet keeps a real curved, advecting tail. Broken highlights
+// and detached drops express water; no glowing beam or solid projectile cap.
+function trackingJet(ctx,h,age,to,reduced){
+ const seed=weaponVisualSeed(h),time=age*.012,n=reduced?10:28;
+ const make=(offset=0)=>Array.from({length:n},(_,i)=>{
+  const u=i/(n-1),ms=Math.max(0,age-(1-u)*(240+h.tier*25)),p=waterWeaponFlightPoint(h,ms,to),q=waterWeaponFlightPoint(h,Math.max(0,ms-8),to),dx=p.x-q.x,dy=p.y-q.y,l=Math.hypot(dx,dy)||1;
+  const wave=Math.sin(u*25-time*2)*(.6+u*.6)+Math.sin(u*49-time*3.1)*.4+offset;
+  return {x:p.x-dy/l*wave,y:p.y+dx/l*wave};
+ });
+ const spine=make();ribbon(ctx,spine,u=>(1.4+u*1.5)*(1+.25*Math.sin(u*27-time*2)),'39,130,165',.5);
+ for(const side of [-1,1]){
+  const pts=make(side*(1.1+h.tier*.2));
+  ribbon(ctx,pts,u=>.55+Math.sin(u*24-time*2.7)**2*.7,'139,214,228',.4);
+  for(let j=0;j<(reduced?1:4);j++){const at=(Math.floor(age*.018)+j*5+(side+1))%(n-4);ribbon(ctx,pts.slice(at,at+4),.48,'229,250,247',.72);}
+ }
+ if(h.tier>=2&&!reduced){
+  const film=make(3+Math.sin(time)*.7);ribbon(ctx,film,u=>Math.sin(Math.PI*u)*1.2,'86,177,204',.38);
+  if(h.tier===3){const torn=make(-3.2);for(let j=0;j<3;j++)ribbon(ctx,torn.slice(3+j*7,8+j*7),.8,'198,239,239',.55);}
+ }
+ for(let i=0;i<(reduced?4:24+h.tier*5);i++){
+  const life=(seededUnit(seed,i+1100)+age*.0018)%1,index=Math.min(n-1,Math.floor(life*(n-1))),p=spine[index],side=seededUnit(seed,i+1130)>.5?1:-1;
+  droplet(ctx,p.x+side*(1-life)*(2+seededUnit(seed,i+1160)*5),p.y+Math.sin(i)*3,.55+seededUnit(seed,i+1190),.7,1.3);
+ }
+ const nose=spine.at(-1);for(let i=0;i<(reduced?3:9);i++)foam(ctx,nose.x+Math.sin(time+i)*1.8,nose.y+Math.cos(time+i)*2,.6+(i%3)*.2,.7);
+}
+// A dense short hydraulic shove with a blunt SOFT front. Open turbulent ribs
+// shear off into sheets and heavy drops; no smooth sphere, ring or glass tube.
+function hydraulicRam(ctx,h,age,reduced){
+ const seed=weaponVisualSeed(h),time=age*.012,span=21+h.flowTier*3,len=40+h.flowTier*5,n=reduced?5:12;
+ for(let j=n-1;j>=0;j--){
+  const lag=j/(n-1),pts=Array.from({length:22},(_,i)=>{const v=i/21*2-1;return {x:4-lag*len+Math.sin(v*9-time*1.4-lag*5)*(2+lag*2)+Math.cos(v*2.6)*5,y:v*span*(.78+.22*(1-lag))+Math.sin(v*15-time*2+lag*4)*1.7};});
+  ribbon(ctx,pts,u=>(2.5+Math.sin(u*16-time+j)*.9)*(1-lag*.55),j%3?'42,136,168':'135,207,222',.48*(1-lag*.5));
+  if(j<3)for(let k=0;k<(reduced?2:5);k++){const at=(k*4+Math.floor(time))%17;ribbon(ctx,pts.slice(at,at+4),.75,'227,248,244',.8-lag*.2);}
+ }
+ for(let i=0;i<(reduced?12:82+h.flowTier*19);i++){
+  const life=(seededUnit(seed,i+1230)+age*.0014)%1,v=seededUnit(seed,i+1270)*2-1,x=5-life*len+Math.sin(v*9-time*1.4-life*5)*3,y=v*span+Math.sin(v*15-time*2)*1.7;
+  if(i%3)foam(ctx,x,y,.7+seededUnit(seed,i+1300)*1.35,(1-life*.7)*.8);
+  else droplet(ctx,x-life*8,y+v*life*12,1+seededUnit(seed,i+1330)*1.7,(1-life)*.85,1.2+life,v*.4);
+ }
+}
+function trackingContact(ctx,h,age,r,fade,reduced){
+ const t=age/1000,k=1-Math.exp(-t*18),side=h.impactIndex%2?-1:1,early=Math.exp(-t*5),seed=weaponVisualSeed(h);
+ for(let j=0;j<(reduced?2:5);j++){
+  const pts=Array.from({length:20},(_,i)=>{const u=i/19;return {x:side*(u-.3)*r*1.9*k,y:(u-.5)*r*.55*k-Math.sin(u*Math.PI)*9*early+Math.sin(u*18-t*24+j)*1.4};});
+  ribbon(ctx,pts,u=>Math.sin(u*Math.PI)*(2.1+j*.2)*early,j%2?'119,204,221':'39,132,168',fade*.55);
+  if(!reduced)for(let i=2;i<19;i+=3)foam(ctx,pts[i].x,pts[i].y,.7+(i%2)*.4,early*.8);
+ }
+ for(let i=0;i<(reduced?5:25+h.tier*4);i++){
+  const v=seededUnit(seed,i+1400)*2-1;droplet(ctx,side*t*(25+seededUnit(seed,i+1430)*55),v*t*35-t*45+t*t*85,.65+seededUnit(seed,i+1460)*1.35,fade*.9,1.5,side*.4);
+ }
+}
+function ramContact(ctx,h,age,r,fade,reduced){
+ const t=age/1000,k=1-Math.exp(-t*20),early=Math.exp(-t*4.4),seed=weaponVisualSeed(h);
+ for(const side of [-1,1])for(let j=0;j<(reduced?2:5);j++){
+  const pts=Array.from({length:19},(_,i)=>{const u=i/18;return {x:side*u*r*(1.2+h.flowTier*.12)*k,y:-Math.sin(u*Math.PI)*(9+j*2)*early+Math.sin(u*14-t*16+j)*2};});
+  ribbon(ctx,pts,u=>(1-u)**.7*(4.8+h.flowTier*.7)*early,j%2?'127,211,224':'31,121,160',fade*.55);
+  if(!reduced)for(let i=1;i<18;i+=3)foam(ctx,pts[i].x,pts[i].y,1+(i%3)*.3,early*.83);
+ }
+ for(let i=0;i<(reduced?8:43+h.flowTier*8);i++){
+  const a=seededUnit(seed,i+1500)*TAU,speed=40+seededUnit(seed,i+1530)*55;
+  droplet(ctx,Math.cos(a)*speed*t,Math.sin(a)*speed*t*.48-(32+seededUnit(seed,i+1560)*28)*t+t*t*83,1+seededUnit(seed,i+1590)*2.1,fade*.92,1.1+early*.5,a);
+ }
 }
 function torsionalContact(ctx,h,age,r,fade,reduced){
  const t=age/1000,expand=1-Math.exp(-t*14),early=Math.exp(-t*4.5),phase=t*6+(h.repeatTurn?Math.PI:0),seed=weaponVisualSeed(h);
@@ -210,10 +286,11 @@ export function drawWaterWeaponFlight(ctx,h,age,to,{reduced=false}={}){
  if(age<-(h.chargeMs||0)||age>=h.flightMs)return;
  ctx.save();ctx.globalCompositeOperation='source-over';
  if(age<0){const q=clamp01(1+age/h.chargeMs);for(let i=0;i<(reduced?2:6);i++)droplet(ctx,h.originX+(i-2.5)*3,h.originY,1+q*2,q*.55,1.7);ctx.restore();return;}
+ if(h.family==='tracking'){trackingJet(ctx,h,age,to,reduced);ctx.restore();return;}
  const p=waterWeaponFlightPoint(h,age,to),prior=waterWeaponFlightPoint(h,Math.max(0,age-8),to),dx=p.x-prior.x,dy=p.y-prior.y;
  const angle=dx||dy?Math.atan2(dy,dx):Math.atan2(to.y-h.originY,to.x-h.originX),depth=.64+.43*clamp01(p.y/800);
  ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.scale(depth,depth);
- h.family==='abyss'?pressureStream(ctx,h,age,reduced):h.family==='twin'?breakingWave(ctx,h,age,reduced):h.family==='dualfeed'?helicalStream(ctx,h,age,reduced):spreadingFan(ctx,h,age,reduced);
+ h.family==='abyss'?pressureStream(ctx,h,age,reduced):h.family==='twin'?breakingWave(ctx,h,age,reduced):h.family==='dualfeed'?helicalStream(ctx,h,age,reduced):h.family==='ram'?hydraulicRam(ctx,h,age,reduced):spreadingFan(ctx,h,age,reduced);
  ctx.restore();
 }
 function splash(ctx,h,age,r,fade,reduced,blocked){
@@ -250,7 +327,7 @@ export function drawWaterWeaponContact(ctx,h,age,p,{reduced=false}={}){
  ctx.save();ctx.translate(p.x,p.y);ctx.globalCompositeOperation='source-over';
  if(h.blocked){splash(ctx,{...h,tier:0},age,r,fade*.8,reduced,true);ctx.restore();return;}
  if(h.actualDamage<=0){for(let i=0;i<3;i++)droplet(ctx,(i-1)*3,age*.004,1.3,fade*.65);ctx.restore();return;}
- h.family==='dualfeed'?torsionalContact(ctx,h,age,r,fade,reduced):h.family==='fan'?fanContact(ctx,h,age,r,fade,reduced):splash(ctx,h,age,r,fade,reduced,false);
+ h.family==='dualfeed'?torsionalContact(ctx,h,age,r,fade,reduced):h.family==='fan'?fanContact(ctx,h,age,r,fade,reduced):h.family==='tracking'?trackingContact(ctx,h,age,r,fade,reduced):h.family==='ram'?ramContact(ctx,h,age,r,fade,reduced):splash(ctx,h,age,r,fade,reduced,false);
  // A short-lived wet sheen follows the actual hull contact, never a new status.
  ctx.beginPath();ctx.ellipse(0,4,r*.65,r*.18,0,0,TAU);ctx.fillStyle=rgba('86,165,185',fade*.15);ctx.fill();ctx.restore();
 }

@@ -1,36 +1,38 @@
 import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 export function waterWeaponCue(kind,phase,tier=0){
  const v=(wave,from,to,duration,gain,delay=0)=>({wave,from,to,duration,gain,delay});
+ if(kind==='tracking')return phase==='charge'?{haptic:[3,9,3+tier],voices:[v('noise',1800,2900,.19,.025)]}:phase==='fire'?{haptic:[5+tier,11,3],voices:[v('noise',4200,1600,.34,.06)]}:phase==='contact'?{haptic:[3],voices:[v('noise',2100,700,.09,.015)]}:phase==='block'?{haptic:[5,13,3],voices:[v('noise',4800,1000,.22,.06)]}:{haptic:[9+tier*2,9,4],voices:[v('noise',3800,700,.42,.08),v('noise',1600,480,.18,.025,.08)]};
+ if(kind==='ram')return phase==='charge'?{haptic:[8,23,5],voices:[v('noise',260,920,.32,.035),v('sine',62,70,.21,.014)]}:phase==='fire'?{haptic:[16,21,6],voices:[v('noise',1300,280,.46,.085)]}:phase==='contact'?{haptic:[4],voices:[v('noise',700,260,.11,.02)]}:phase==='block'?{haptic:[9,17,5],voices:[v('noise',2500,530,.29,.07)]}:{haptic:[27,18,10],voices:[v('noise',1700,220,.61,.09),v('sine',76,44,.2,.04)]};
  // Pressure release and liquid slaps with small damped bubble resonances.
  // Water has neither the Fire crackle nor a Lightning oscillator sweep.
  if(phase==='contact')return {haptic:[3],voices:[v('noise',950,320,.07,.015),v('sine',310,285,.05,.007)]};
  if(phase==='block')return {haptic:[6,17,3],voices:[v('noise',3700,850,.21,.065),v('sine',390,310,.08,.015,.04),v('noise',2100,500,.11,.02,.13)]};
  if(phase==='charge')return kind==='abyss'?{haptic:[4+tier,19,3],voices:[v('noise',240,720,.21+tier*.015,.026),v('sine',68,75,.17,.013)]}:{haptic:[3,15,3],voices:[v('noise',1700,900,.15,.025),v('sine',280,245,.06,.01,.07)]};
  if(kind==='dualfeed')return {haptic:phase==='fire'?[11+tier*2,9,4]:[18+tier*3,14,7],voices:[v('noise',1400,320,.5,.08),v('noise',900,240,.3,.03,.13)]};
- if(kind==='fan')return {haptic:phase==='fire'?[7,12,4]:[9,13,5],voices:[v('noise',3800,900,.37,.07),v('noise',1800,450,.28,.03,.08)]};
+ if(kind==='fan')return {haptic:phase==='fire'?[7+Math.max(0,tier-1)*2,12,4]:[9+Math.max(0,tier-1)*3,13,5],voices:[v('noise',3800,900,.37,.07),v('noise',1800,450,.28,.03,.08)]};
  if(kind==='abyss')return phase==='fire'?{haptic:[12+tier*3],voices:[v('noise',2100,380,.29+tier*.035,.085),v('sine',88,58,.18,.035),v('sine',520,420,.055,.012,.09)]}:{haptic:[[20],[24,12,4],[28,12,5],[32,12,6,18,3]][tier],voices:[v('noise',2800,440,.34+tier*.045,.096),v('sine',92,46,.24,.052),v('sine',430,350,.07,.017,.08),v('sine',660,540,.06,.013,.17),v('noise',1500,270,.19,.022,.24),...(tier>=2?[v('sine',770,670,.05,.01,.28)]:[])]};
  return phase==='fire'?{haptic:[6,12,3],voices:[v('noise',3600,850,.24,.061),v('noise',950,310,.18,.024),v('sine',340,270,.075,.014,.055)]}:{haptic:[13,10,4],voices:[v('noise',4600,900,.23,.081),v('noise',1900,480,.25,.039,.06),v('sine',190,125,.12,.026),v('sine',620,505,.065,.013,.12)]};
 }
 export function waterWeaponSoundPlan(type){
- const m=/^water-flow2-(abyss|twin|dualfeed|fan)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
+ const m=/^water-flow2-(abyss|twin|dualfeed|fan|tracking|ram)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
  const tier=Number(m[3]),cue=waterWeaponCue(m[1],m[2],tier);return {family:WATER_WEAPON_KINDS[m[1]],phase:m[2],tier,cue,layers:cue.voices};
 }
 // Water-specific PCM: turbulent broadband rush, short liquid resonances and
 // granular spray. No sustained oscillator or laser-like frequency sweep.
 export function synthesizeWaterAudio(plan,{sampleRate=48000}={}){
- const impact=plan.phase==='impact',launch=plan.phase==='fire',twin=plan.family===WATER_WEAPON_KINDS.twin,dual=plan.family===WATER_WEAPON_KINDS.dualfeed,fan=plan.family===WATER_WEAPON_KINDS.fan;
- const duration=plan.phase==='contact'?.12:plan.phase==='charge'?.25:impact?(dual?.9:fan?.78:.72)+plan.tier*.045:launch?(dual?.62:fan?.53:.43): .42;
+ const impact=plan.phase==='impact',launch=plan.phase==='fire',twin=plan.family===WATER_WEAPON_KINDS.twin,dual=plan.family===WATER_WEAPON_KINDS.dualfeed,fan=plan.family===WATER_WEAPON_KINDS.fan,tracking=plan.family===WATER_WEAPON_KINDS.tracking,ram=plan.family===WATER_WEAPON_KINDS.ram;
+ const duration=plan.phase==='contact'?.12:plan.phase==='charge'?(ram?.36:.25):impact?(tracking?.61:ram?.94:dual?.9:fan?.78:.72)+plan.tier*.045:launch?(tracking?.38:ram?.59:dual?.62:fan?.53:.43): .42;
  const count=Math.ceil(duration*sampleRate),channels=[new Float32Array(count),new Float32Array(count)];
- let seed=38127+plan.tier*177+(twin?1731:dual?6587:fan?11321:0)+['charge','fire','impact','block','contact'].indexOf(plan.phase)*983,low=0,mid=0;
+ let seed=38127+plan.tier*177+(tracking?16127:ram?21371:twin?1731:dual?6587:fan?11321:0)+['charge','fire','impact','block','contact'].indexOf(plan.phase)*983,low=0,mid=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const gain=plan.phase==='contact'?.045:plan.phase==='charge'?.09:impact?.34:launch?.25:.2;
  for(let n=0;n<count;n++){
   const t=n/sampleRate,u=t/duration,raw=rnd()*2-1;
-  low+=(raw-low)*.042;mid+=(raw-mid)*Math.min(.8,(twin?.31:fan?.42:dual?.15:.21)*(1-u*.65));
+  low+=(raw-low)*(ram?.025:.042);mid+=(raw-mid)*Math.min(.8,(tracking?.58:ram?.12:twin?.31:fan?.42:dual?.15:.21)*(1-u*.65));
   const attack=1-Math.exp(-t/(impact?.003:.012)),tail=Math.exp(-u*(impact?4.7:3.3));
-  const grain=dual?.58+.42*Math.sin(t*35+Math.sin(t*83)*2.1)**2:fan?.72+.28*Math.sin(t*97+Math.sin(t*171))**2:.55+.45*Math.sin(t*53+Math.sin(t*127)*2)**2;
+  const grain=tracking?.78+.22*Math.sin(t*143+Math.sin(t*231))**2:ram?.5+.5*Math.sin(t*28+Math.sin(t*61))**2:dual?.58+.42*Math.sin(t*35+Math.sin(t*83)*2.1)**2:fan?.72+.28*Math.sin(t*97+Math.sin(t*171))**2:.55+.45*Math.sin(t*53+Math.sin(t*127)*2)**2;
   const water=(mid*.75+low*1.6)*grain*attack*tail*gain;
-  const thump=(impact&&!twin&&!fan?Math.sin(TAU*(dual?74:62)*t)*Math.exp(-t*32)*.09:0);
+  const thump=(impact&&!twin&&!fan&&!tracking?Math.sin(TAU*(ram?54:dual?74:62)*t)*Math.exp(-t*(ram?24:32))*(ram?.13:.09):0);
   channels[0][n]=water+thump;channels[1][n]=water*.94+thump;
  }
  const bubbles=plan.phase==='charge'?6:plan.phase==='contact'?3:impact?30+plan.tier*5:16;

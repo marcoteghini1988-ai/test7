@@ -9,6 +9,7 @@ import {COMMAND_LANCE_KIND} from './commandLanceSpec.js';
 import {STORM_CAPACITOR_KIND,STORM_TIMING,stormContributionPlan} from './stormCapacitorSpec.js';
 import {FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {BATCH_KINDS} from './weaponBatchSpec.js';
+import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 
 export default function WeaponCardInteractions({events,paths,startedAt}){
  const host=useRef(null);
@@ -40,6 +41,10 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    const at=Math.max(0,p.start-p.profile.chargeMs);
    schedule(at,()=>mark(slot,'character','command-lance'));
    schedule(at+600,()=>mark(slot,'character','idle'));
+  }
+  for(const p of paths.filter(p=>p.profile.kind===WATER_WEAPON_KINDS.tracking&&p.shot.characterBonus&&p.shot.characterBonusActive&&p.shot.characterCardId)){
+   const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId),at=Math.max(0,p.start-p.profile.chargeMs);
+   schedule(at,()=>mark(slot,'character','water-tracking'));schedule(p.start+420,()=>mark(slot,'character','idle'));
   }
   for(const event of events){
    const sourceId=event.sourceWeaponCardId||event.cardId,profile=weaponEffectProfile(sourceId);

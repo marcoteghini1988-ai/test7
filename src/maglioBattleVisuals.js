@@ -1,5 +1,5 @@
 import {coreTargetingEffectProfile,coreTargetingVariant} from './coreTargetingSpec.js';
-import {waterWeaponEffectProfile,waterWeaponVariant,WATER_TWIN_GAP_MS} from './waterWeaponSpec.js';
+import {waterWeaponEffectProfile,waterWeaponVariant,WATER_TWIN_GAP_MS,WATER_TRACKING_GAP_MS} from './waterWeaponSpec.js';
 import {fanFragmentEffectProfile,fanFragmentVariant} from './fanFragmentSpec.js';
 import {thermalFireEffectProfile,thermalFireVariant} from './thermalFireSpec.js';
 // I colpi visualizzati provengono dal motore: la rarità cambia la finitura,
@@ -139,9 +139,9 @@ function weaponEventPresentation(events=[]){
     defenseBlocked:!!hit.defenseBlocked||event.pattern==='induction'&&hit.actualDamage===0&&
      events[eventIndex-1]?.kind==='block'&&events[eventIndex-1]?.who===event.who,
     targetKind:hit.targetKind,targetId:hit.targetId,actualDamage:hit.actualDamage,
-    nominalDamage:hit.nominalDamage,appliedPower:hit.appliedPower,projectileEmitted:hit.projectileEmitted,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
+    nominalDamage:hit.nominalDamage,appliedPower:hit.appliedPower,characterBonus:!!hit.characterBonus,projectileEmitted:hit.projectileEmitted,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
     sharedSweep:fanFragmentVariant(event.cardId)?.kind==='fan'||waterWeaponVariant(event.cardId)?.kind==='fan',sweepLead:impactIndex===0,
-    delayMs:waterWeaponVariant(event.cardId)?.kind==='twin'?groupStart+impactIndex*WATER_TWIN_GAP_MS:waterWeaponVariant(event.cardId)?groupStart:coreTargetingVariant(event.cardId)?groupStart:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
+    delayMs:waterWeaponVariant(event.cardId)?.kind==='twin'?groupStart+impactIndex*WATER_TWIN_GAP_MS:waterWeaponVariant(event.cardId)?.kind==='tracking'?groupStart+impactIndex*WATER_TRACKING_GAP_MS:waterWeaponVariant(event.cardId)?groupStart:coreTargetingVariant(event.cardId)?groupStart:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
     ...cascadeImpactPresentation(event,impactIndex,events,groupStart),
     fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&hit.projectileEmitted!=null?!!hit.projectileEmitted:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(event.kind==='weapon-burn'&&batchWeaponVariant(event.cardId)){

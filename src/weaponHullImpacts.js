@@ -16,6 +16,8 @@ const contacts=Object.freeze({
  'twin-folded-water-crest':{kind:'folded-liquid-sheet-slap',radius:.85,sparks:0,smoke:false},
  'dual-feed-helical-water':{kind:'torsional-water-collapse',radius:1,sparks:0,smoke:false},
  'tidal-spreading-water-fan':{kind:'lateral-fanning-water-wash',radius:.9,sparks:0,smoke:false},
+ 'steering-liquid-water-jet':{kind:'oblique-steering-water-shear',radius:.78,sparks:0,smoke:false},
+ 'hydraulic-water-ram':{kind:'blunt-hydraulic-sheet-collapse',radius:1.04,sparks:0,smoke:false},
  'incandescent-core-orb':{kind:'rising-furnace-deflagration',radius:1,sparks:15,smoke:true},
  'pyroclastic-targeting-bolt':{kind:'tangential-pyroclastic-flame-crest',radius:.7,sparks:11,smoke:true},
  'continuous-fire-curtain':{kind:'continuous-flame-hull-wash',radius:.85,sparks:12,smoke:false},
