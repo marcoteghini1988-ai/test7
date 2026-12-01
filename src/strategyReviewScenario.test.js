@@ -4,6 +4,7 @@ import {strategyReviewBattle} from './strategyReviewScenario.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 import {weaponNextEvolution} from './fleetNext/weaponRarityEvolutions.js';
 import {strategyCardScene} from './strategyCardRoutes.js';
+import {fleetResolutionFxMs} from './fleetNext/turnPresentation.js';
 
 const WEAPON='weapon-base-ionic-01';
 function play(number){
@@ -60,4 +61,48 @@ test('ten recorded turns produce their own real Strategy event and distinct card
  assert.equal(strategyCardScene(h.event).routes[0].id,h.event.weaponCardId);
  assert.equal(strategyCardScene(i.event).routes.at(-1).id,i.event.evolvedTo);
  assert.equal(strategyCardScene(j.event).routes[0].id,j.event.selectedId);
+});
+
+test('second lot animates the actual cards and private opponent draws stay face down',()=>{
+ const numbers=[11,12,14,21,22,23,24,25,26,27];
+ const expected=[1,2,1,1,7,4,1,2,1,1];
+ const outcomes=numbers.map(play);
+ outcomes.forEach(({event},index)=>{
+  const scene=strategyCardScene(event);
+  assert.equal(scene.routes.length,expected[index],`Strategy ${numbers[index]}`);
+  assert.ok(scene.routes.every(route=>route.id&&route.from&&route.via&&route.to));
+  assert.ok(fleetResolutionFxMs([event],[])>=4200);
+ });
+ const [character,exchange,terrain,weapon,seven,mutual,generic,swapped,borrowed,deployed]=outcomes;
+ assert.equal(character.event.selectedId,'ex-c01-01');
+ assert.equal(weapon.event.selectedId,WEAPON);
+ assert.notEqual(exchange.event.ownCard,exchange.event.opponentCard);
+ assert.deepEqual(strategyCardScene(exchange.event).routes.map(r=>r.id),
+  [exchange.event.ownCard,exchange.event.opponentCard]);
+ assert.equal(terrain.event.recovered[0],'ET-PLASMA-ATT-C');
+ assert.equal(generic.event.recovered.length,1);
+ assert.equal(seven.event.revealed.length,7);
+ assert.equal(seven.event.selected.length,2);
+ assert.deepEqual(strategyCardScene(seven.event).routes.map(r=>r.id),seven.event.revealed);
+ assert.equal(strategyCardScene(seven.event).routes.filter(r=>r.selected).length,2);
+ assert.deepEqual(strategyCardScene(mutual.event).routes.slice(0,2).map(r=>r.id),
+  mutual.event.recovered);
+ assert.deepEqual(strategyCardScene(mutual.event).routes.slice(2).map(r=>r.id),
+  mutual.event.opponentDrawnIds);
+ assert.ok(strategyCardScene(mutual.event).routes.slice(2).every(r=>r.hidden));
+ assert.deepEqual(strategyCardScene(swapped.event).routes.map(r=>r.id),
+  [swapped.event.ownWeaponId,swapped.event.opponentWeaponId]);
+ assert.equal(borrowed.event.selectedId,'weapon-base-ionic-02');
+ assert.equal(deployed.after.terrain.cardId,deployed.event.selectedId);
+ assert.equal(strategyCardScene(deployed.event).terrainDeploy,deployed.event.selectedId);
+ const opponentTurn=resolvePreparedFleetTurn(swapped.after,'B',{
+  cards:[],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'
+ },Date.now()+1000);
+ assert.equal(opponentTurn.ok,true,opponentTurn.reason);
+ const returned=opponentTurn.events.find(e=>e.kind==='strategy-return');
+ assert.equal(returned.cardId,'strategy-25');
+ assert.deepEqual(returned.returnCards.map(x=>x.cardId),
+  [swapped.event.ownWeaponId,swapped.event.opponentWeaponId]);
+ assert.equal(strategyCardScene(returned).routes.length,2);
+ assert.equal(opponentTurn.battle.sides.A.machines[0].sourceCardId,swapped.event.ownWeaponId);
 });

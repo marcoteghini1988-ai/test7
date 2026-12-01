@@ -11,7 +11,17 @@
     "7": "Hidden Armament Recon",
     "8": "Supportbreaker Mark",
     "9": "Ascending Imprint",
-    "10": "Reshuffle Mandate"
+    "10": "Reshuffle Mandate",
+    "11": "Beacon of the Distant Ally",
+    "12": "Concord of Crossed Palms",
+    "14": "Stratum Memory Coil",
+    "21": "Compass of the Sealed Arsenal",
+    "22": "Seven Trace Accord",
+    "23": "Mutual Salvage Ledger",
+    "24": "Chosen Relic Retrieval",
+    "25": "Opposing Armament Lease",
+    "26": "Borrowed Ruin Claim",
+    "27": "Shared Ground Ignition"
   },
   "descriptions": {
     "1": "Draw two cards.",

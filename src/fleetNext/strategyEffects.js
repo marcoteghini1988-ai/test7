@@ -146,7 +146,7 @@ function suspendZone(b,who,zone,tier){
   returnAtPly:b.ply+2*tier,suspendedAtPly:b.ply});
  return cards.length;
 }
-export function restoreStrategyStates(b,who){
+export function restoreStrategyStates(b,who,{events,emit}={}){
  const side=b.sides[who];
  for(const entry of side.strategySuspensions||[]){
   if(entry.returnAtPly>b.ply)continue;
@@ -186,6 +186,10 @@ export function restoreStrategyStates(b,who){
  side.strategySuspensions=(side.strategySuspensions||[]).filter(entry=>entry.returnAtPly>b.ply);
  if(side.strategySwappedWeapons?.returnAtPly<=b.ply){
   const exchange=side.strategySwappedWeapons;
+  const returnCards=exchange.cards.map(({owner,machine,slot})=>({
+   owner,cardId:machine.sourceCardId,slot,
+   borrowedSlot:machine.slot,destroyed:!!(machine.destroyed||machine.hp<=0||machine.cardDiscarded)
+  }));
   const originals=exchange.cards.map(entry=>{
    const carrier=Object.entries(b.sides).find(([,s])=>s.machines.some(m=>m.id===entry.machine.id));
    return {...entry,carrier:carrier?.[1]||null,
@@ -211,6 +215,8 @@ export function restoreStrategyStates(b,who){
    live.slot=slot;live.strategyOriginalOwner=null;current.machines.push(live);
   }
   for(const s of Object.values(b.sides))s.strategySwappedWeapons=null;
+  if(events&&emit)events.push(emit(b,who,'strategy-return',
+   'Le Armi scambiate tornano ai proprietari',{cardId:'strategy-25',returnCards}));
  }
  for(const s of Object.values(b.sides))for(const loan of [...(s.strategyBorrowed||[])]){
   const index=s.discard.indexOf(loan.id);
@@ -253,20 +259,22 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    const handCount=foe.hand.length,[id]=foe.hand.splice(at,1);if(id)foe.deck=shuffleFleetCards([...foe.deck,id],b);result=note('opponent card returned to deck',{selectedId:id,choiceIndex:at,handCount});break;}
   case 11:{const id=selected(choice,'pick',side.deck.filter(isCharacter));takeFromDeck(b,side,id);result=note('Character searched',{selectedId:id});break;}
   case 12:{const mine=selected(choice,'discard',side.hand),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<foe.hand.length?choice.index:0;
-   const theirs=foe.hand[at],mineAt=side.hand.indexOf(mine);
+   const opponentHandCount=foe.hand.length,theirs=foe.hand[at],mineAt=side.hand.indexOf(mine);
    if(mineAt>=0&&theirs){side.hand[mineAt]=theirs;foe.hand[at]=mine;
     (side.strategyBorrowed??=[]).push({id:theirs,owner:opponent(who)});
-    (foe.strategyBorrowed??=[]).push({id:mine,owner:who});}result=note('hand cards exchanged',{ownCard:mine,opponentCard:theirs});break;}
+    (foe.strategyBorrowed??=[]).push({id:mine,owner:who});}result=note('hand cards exchanged',{ownCard:mine,opponentCard:theirs,opponentHandCount,choiceIndex:at});break;}
   case 14:case 24:case 23:{const candidates=n===14?ownDiscard(isTerrain):[...side.discard];
    const ids=[];for(let i=0;i<(n===23?2:1);i++){
     const selectedId=selected(choice,i?'second':'pick',candidates.filter(id=>side.discard.includes(id)));
     if(selectedId){side.hand.push(pluck(side.discard,selectedId));ids.push(selectedId);}}
-   const foeDraw=n===23?draw(b,foe,2):[];result=note('cards recovered',{recovered:ids,opponentDrawn:foeDraw.length});break;}
+   const foeDraw=n===23?draw(b,foe,2):[];result=note('cards recovered',{
+    recovered:ids,opponentDrawn:foeDraw.length,opponentDrawnIds:foeDraw,
+    discardChoices:candidates.slice(0,4)});break;}
   case 21:{const id=selected(choice,'pick',side.deck.filter(isWeapon));takeFromDeck(b,side,id);result=note('Weapon searched',{selectedId:id});break;}
-  case 22:{const seen=side.deck.splice(0,7),pairs=seen.flatMap(w=>isWeapon(w)?seen.filter(e=>isEnergy(e)&&element(e)===element(w)).map(e=>[w,e]):[]);
+  case 22:{const seen=side.deck.splice(0,7),revealed=[...seen],pairs=seen.flatMap(w=>isWeapon(w)?seen.filter(e=>isEnergy(e)&&element(e)===element(w)).map(e=>[w,e]):[]);
    const pair=pairs.find(([w,e])=>w===choice.weapon&&e===choice.energy)||pairs[0];
    if(pair){for(const id of pair){side.hand.push(pluck(seen,id));}}
-   side.deck.push(...seen);result=note(pair?'matching Weapon and Energy found':'no matching pair',{seen,selected:pair||[]});break;}
+   side.deck.push(...seen);result=note(pair?'matching Weapon and Energy found':'no matching pair',{seen,revealed,selected:pair||[]});break;}
   case 25:{const my=side.machines.find(m=>m.id===choice.machine)||side.machines[0],their=foe.machines.find(m=>m.id===choice.opponentMachine)||foe.machines[0];
    const firstSlot=my.slot,secondSlot=their.slot;
    side.machines=side.machines.filter(m=>m!==my);foe.machines=foe.machines.filter(m=>m!==their);
@@ -274,7 +282,10 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    my.untilPly=(my.untilPly||b.ply+2)+2;their.untilPly=(their.untilPly||b.ply+2)+2;
    side.machines.push(their);foe.machines.push(my);
    side.strategySwappedWeapons={returnAtPly:b.ply+2,cards:[{owner:who,machine:my,slot:firstSlot},{owner:opponent(who),machine:their,slot:secondSlot}]};
-   result=note('active Weapons exchanged until after opponent turn',{ownMachineId:my.id,opponentMachineId:their.id});break;}
+   result=note('active Weapons exchanged until after opponent turn',{
+    ownMachineId:my.id,opponentMachineId:their.id,
+    ownWeaponId:my.sourceCardId,opponentWeaponId:their.sourceCardId,
+    ownSlot:firstSlot,opponentSlot:secondSlot});break;}
   case 26:{const id=selected(choice,'pick',foe.discard);if(id){pluck(foe.discard,id);side.hand.push(id);
     (side.strategyBorrowed??=[]).push({id,owner:opponent(who)});}result=note('borrowed opponent discard',{selectedId:id});break;}
   case 27:{const id=selected(choice,'pick',ownDiscard(isTerrain));
