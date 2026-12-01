@@ -26,7 +26,9 @@ test('ten recorded turns produce their own real Strategy event and distinct card
  assert.equal(c.after.sides.A.hand.length,7);
  assert.equal(c.event.seen.length,4);
  assert.equal(c.event.choiceIndex,0);
- assert.equal(d.after.sides.A.deck[0],d.event.selectedId);
+ assert.equal(d.event.selectedId,WEAPON);
+ // La pescata automatica di fine turno prende subito l'Arma appena posta in cima.
+ assert.equal(d.after.sides.A.deck[0],d.before.sides.A.deck[0]);
  assert.equal(d.after.sides.A.discard.includes(d.event.selectedId),false);
  assert.equal(e.event.seen.length,3);
  assert.equal(e.event.choiceIndex,2);

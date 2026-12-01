@@ -28,7 +28,7 @@ export function strategyReviewBattle(number){
  foe.hand=[WEAPON,'strategy-01',OTHER_WEAPON,'strategy-03',
   WEAPON,'strategy-02','strategy-05'];
  foe.deck=[...baseDeck.slice(0,25)];
- if(number===4)me.discard=[OTHER_WEAPON];
+ if(number===4)me.discard=[WEAPON];
  if(number===7)me.deck=['strategy-03','strategy-01',WEAPON,...baseDeck.slice(0,20)];
  if(number===9)me.hand=[id,WEAPON,WEAPON,'strategy-01','strategy-03',OTHER_WEAPON,'strategy-05'];
  if(number===8){
