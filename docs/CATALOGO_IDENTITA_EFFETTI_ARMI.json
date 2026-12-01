@@ -934,7 +934,7 @@
       "kind": "tidal-spreading-water-fan",
       "label": "Tidal Fan Diffuser",
       "elementId": "refrigerant",
-      "status": "R-approved-E-L-implemented-awaiting-live-and-author-review",
+      "status": "R-approved-E-L-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -984,14 +984,16 @@
         "weapon-designed-refrigerant-diffusore-marea-rarity-e",
         "weapon-designed-refrigerant-diffusore-marea-rarity-l"
       ],
-      "newVariantsReview": "src/fleetNext/waterTrackingIntegrationReview.json"
+      "newVariantsReview": "src/fleetNext/waterTrackingIntegrationReview.json",
+      "newVariantsStackblitzVerified": true,
+      "newVariantsVerification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
     },
     {
       "familyId": "weapon-designed-refrigerant-torretta-crioguidata",
       "kind": "steering-liquid-water-jet",
       "label": "Hydrotracking Turret",
       "elementId": "refrigerant",
-      "status": "implemented-awaiting-live-and-author-review",
+      "status": "implemented-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -1017,14 +1019,16 @@
         "material": "deforming liquid water, mobile foam and detached droplets; no rigid glass or energy sphere",
         "sound": "original synthesized turbulent liquid rush; steered jet hiss / low hydraulic pressure thump"
       },
-      "review": "src/fleetNext/waterTrackingIntegrationReview.json"
+      "review": "src/fleetNext/waterTrackingIntegrationReview.json",
+      "stackblitzVerified": true,
+      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
     },
     {
       "familyId": "weapon-designed-refrigerant-ariete-fosse",
       "kind": "hydraulic-water-ram",
       "label": "Abyssal Hydraulic Ram",
       "elementId": "refrigerant",
-      "status": "implemented-awaiting-live-and-author-review",
+      "status": "implemented-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -1040,7 +1044,9 @@
         "material": "deforming liquid water, mobile foam and detached droplets; no rigid glass or energy sphere",
         "sound": "original synthesized turbulent liquid rush; steered jet hiss / low hydraulic pressure thump"
       },
-      "review": "src/fleetNext/waterTrackingIntegrationReview.json"
+      "review": "src/fleetNext/waterTrackingIntegrationReview.json",
+      "stackblitzVerified": true,
+      "verification": "docs/collaudi/water-tracking-2026-12-01/verifica.json"
     }
   ],
   "workflow": [

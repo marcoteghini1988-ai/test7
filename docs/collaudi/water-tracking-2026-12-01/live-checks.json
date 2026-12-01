@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+  "stackSourceCount": 915,
+  "url": "https://githubedu2s6xy-bno4--5173--343e849c.local-credentialless.webcontainer.io/.maglio-review.html",
+  "recordEpoch": 1796115794741,
+  "recordedAt": "2026-12-01T09:07:56.937Z",
+  "caseCount": 17,
+  "appErrors": [],
+  "currentImages": [
+    {
+      "complete": true,
+      "h": 4608,
+      "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ed3eb56de6f7d7bad80109aa310674ea825ca4a9/public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-l-text-base.png",
+      "w": 3072
+    },
+    {
+      "complete": true,
+      "h": 4608,
+      "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ed3eb56de6f7d7bad80109aa310674ea825ca4a9/public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-slitta.png",
+      "w": 3072
+    }
+  ],
+  "selectedCard": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+  "hullContactChecks": [
+    {
+      "label": "Ariete Raro · 2 carte Energia",
+      "cinema": [
+        {
+          "active": "1",
+          "activeWeapon": "hydraulic-water-ram",
+          "comboContact": "false",
+          "contacts": "[\"blunt-hydraulic-sheet-collapse\"]",
+          "frames": "73",
+          "impactIndex": "0",
+          "maxFrameMs": "133.3",
+          "motif": "single-soft-front-hydraulic-shove",
+          "motifs": "[\"single-soft-front-hydraulic-shove\"]",
+          "phase": "contact",
+          "presentation": "hull-impacts-v4",
+          "targetId": "escort:maglio-review-B-0"
+        }
+      ],
+      "ships": [
+        {
+          "motion": "hydraulic-water-ram",
+          "style": "--flight-phase: -2.9s; --weapon-x: 0.0000px; --weapon-y: -7.5581px; --weapon-roll: 0.4674deg; --weapon-pitch: -2.7787deg; --weapon-lift: 0.0000px; --weapon-light: 0.1241; --weapon-thrust: 0.2334; --weapon-color: #63c5de;"
+        }
+      ]
+    },
+    {
+      "label": "Diffusore Leggendario · 2 carte Energia",
+      "cinema": [
+        {
+          "active": "3",
+          "activeWeapon": "tidal-spreading-water-fan",
+          "comboContact": "false",
+          "contacts": "[\"lateral-fanning-water-wash\",\"lateral-fanning-water-wash\",\"lateral-fanning-water-wash\"]",
+          "frames": "81",
+          "impactIndex": "2",
+          "maxFrameMs": "66.7",
+          "motif": "torn-return-fold-water-fan",
+          "motifs": "[\"torn-return-fold-water-fan\",\"torn-return-fold-water-fan\",\"torn-return-fold-water-fan\"]",
+          "phase": "contact",
+          "presentation": "hull-impacts-v4",
+          "targetId": "weapons"
+        }
+      ],
+      "ships": [
+        {
+          "motion": "tidal-spreading-water-fan",
+          "style": "left: 50%; top: 0px; width: 316px; height: 206px; z-index: 3; --flight-phase: -2.4s; --weapon-x: 0.0000px; --weapon-y: -2.3195px; --weapon-roll: 1.5183deg; --weapon-pitch: -1.3254deg; --weapon-lift: 0.0000px; --weapon-light: 0.0852; --weapon-thrust: 0.1591; --weapon-color: #63c5de;"
+        },
+        {
+          "motion": "tidal-spreading-water-fan",
+          "style": "--flight-phase: -2.9s; --weapon-x: 0.0000px; --weapon-y: -2.3195px; --weapon-roll: 1.5183deg; --weapon-pitch: -1.3254deg; --weapon-lift: 0.0000px; --weapon-light: 0.0852; --weapon-thrust: 0.1591; --weapon-color: #63c5de;"
+        },
+        {
+          "motion": "tidal-spreading-water-fan",
+          "style": "--flight-phase: -3.8s; --weapon-x: 0.0000px; --weapon-y: -2.3195px; --weapon-roll: 1.5183deg; --weapon-pitch: -1.3254deg; --weapon-lift: 0.0000px; --weapon-light: 0.0852; --weapon-thrust: 0.1591; --weapon-color: #63c5de;"
+        }
+      ]
+    }
+  ],
+  "trackingContactObserved": true
+}

@@ -1,0 +1,126 @@
+{
+  "speed": 1,
+  "fps": 30,
+  "durationExpected": 187.27300000000005,
+  "cases": [
+    {
+      "label": "Diffusore Epico · 0 carte Energia",
+      "inputStart": 0.46399999999999997,
+      "inputEnd": 10.677999999999999,
+      "outputStart": 0,
+      "outputEnd": 10.214
+    },
+    {
+      "label": "Diffusore Epico · 1 carta Energia",
+      "inputStart": 10.94,
+      "inputEnd": 21.216,
+      "outputStart": 10.214,
+      "outputEnd": 20.49
+    },
+    {
+      "label": "Diffusore Epico · 2 carte Energia",
+      "inputStart": 29.87,
+      "inputEnd": 40.096999999999994,
+      "outputStart": 20.49,
+      "outputEnd": 30.717
+    },
+    {
+      "label": "Diffusore Leggendario · 2 carte Energia",
+      "inputStart": 40.744,
+      "inputEnd": 50.891999999999996,
+      "outputStart": 30.717,
+      "outputEnd": 40.865
+    },
+    {
+      "label": "Torretta Rara · senza Personaggio",
+      "inputStart": 58.213,
+      "inputEnd": 72.345,
+      "outputStart": 40.865,
+      "outputEnd": 54.997
+    },
+    {
+      "label": "Torretta Rara · Personaggio attivo",
+      "inputStart": 72.61999999999999,
+      "inputEnd": 83.805,
+      "outputStart": 54.997,
+      "outputEnd": 66.182
+    },
+    {
+      "label": "Torretta Epica · Personaggio attivo",
+      "inputStart": 93.609,
+      "inputEnd": 104.921,
+      "outputStart": 66.182,
+      "outputEnd": 77.494
+    },
+    {
+      "label": "Torretta Leggendaria · Personaggio attivo",
+      "inputStart": 105.46199999999999,
+      "inputEnd": 116.742,
+      "outputStart": 77.494,
+      "outputEnd": 88.774
+    },
+    {
+      "label": "Ariete Raro · 0 carte Energia",
+      "inputStart": 124.25999999999999,
+      "inputEnd": 135.558,
+      "outputStart": 88.774,
+      "outputEnd": 100.072
+    },
+    {
+      "label": "Ariete Raro · 1 carta Energia",
+      "inputStart": 135.858,
+      "inputEnd": 146.91400000000002,
+      "outputStart": 100.072,
+      "outputEnd": 111.128
+    },
+    {
+      "label": "Ariete Raro · 2 carte Energia",
+      "inputStart": 154.697,
+      "inputEnd": 165.998,
+      "outputStart": 111.128,
+      "outputEnd": 122.429
+    },
+    {
+      "label": "Diffusore Leggendario · 1 Energia Rara vale 1 carta",
+      "inputStart": 167.037,
+      "inputEnd": 177.407,
+      "outputStart": 122.429,
+      "outputEnd": 132.799
+    },
+    {
+      "label": "Torretta Leggendaria · Personaggio scaduto",
+      "inputStart": 187.50199999999998,
+      "inputEnd": 197.719,
+      "outputStart": 132.799,
+      "outputEnd": 143.016
+    },
+    {
+      "label": "Torretta Leggendaria · nessun secondo bersaglio",
+      "inputStart": 198.16,
+      "inputEnd": 208.711,
+      "outputStart": 143.016,
+      "outputEnd": 153.567
+    },
+    {
+      "label": "Torretta Leggendaria · Difesa e bonus sulla madre",
+      "inputStart": 220.823,
+      "inputEnd": 232.177,
+      "outputStart": 153.567,
+      "outputEnd": 164.921
+    },
+    {
+      "label": "Ariete Raro · 2 carte Energia contro Difesa",
+      "inputStart": 233.251,
+      "inputEnd": 244.317,
+      "outputStart": 164.921,
+      "outputEnd": 175.987
+    },
+    {
+      "label": "Torretta Leggendaria · supporto distrutto e secondo bersaglio",
+      "inputStart": 255.74599999999998,
+      "inputEnd": 267.032,
+      "outputStart": 175.987,
+      "outputEnd": 187.273
+    }
+  ]
+}

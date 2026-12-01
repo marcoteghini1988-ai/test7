@@ -6,8 +6,8 @@
   "mainIntegrationAuthorized": true,
   "effectCreationAuthorized": true,
   "effectUserApproved": false,
-  "effectReviewStatus": "implemented-awaiting-live-and-author-review",
-  "stackblitzVerified": false,
+  "effectReviewStatus": "implemented-live-verified-awaiting-author-review",
+  "stackblitzVerified": true,
   "activeFronts": 100,
   "cards": [
     {
@@ -122,5 +122,23 @@
     "typescript": true,
     "viteBuild": true,
     "structure": true
+  },
+  "liveSourceCommit": "ed3eb56de6f7d7bad80109aa310674ea825ca4a9",
+  "liveSourceCount": 915,
+  "liveVerification": "docs/collaudi/water-tracking-2026-12-01/verifica.json",
+  "liveCases": 17,
+  "liveProjectiles": 57,
+  "applicationErrorsDuringRecording": 0,
+  "media": {
+    "reviewVideo": {
+      "libraryFileId": "libfile_1422184556b48191b85d9b768c9c5f54",
+      "url": "https://chatgpt.com/library?file_id=libfile_1422184556b48191b85d9b768c9c5f54&account_id=personal",
+      "filename": "Effetti_Acqua_Diffusore_Torretta_Ariete_20261201.mp4"
+    },
+    "originalRecording": {
+      "libraryFileId": "libfile_f1b028fc7db081919dbd6574b2f0d402",
+      "url": "https://chatgpt.com/library?file_id=libfile_f1b028fc7db081919dbd6574b2f0d402&account_id=personal",
+      "filename": "Acqua_Diffusore_Torretta_Ariete_Originale_20261201.webm"
+    }
   }
 }
