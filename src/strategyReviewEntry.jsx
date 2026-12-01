@@ -4,6 +4,7 @@ import OfficialFleetBattle3D from './OfficialFleetBattle3D.jsx';
 import {strategyReviewBattle} from './strategyReviewScenario.js';
 import {card} from './fleetNext/rules.js';
 import {cardTextName} from './cardTextPresentation.js';
+import './index.css';
 
 const query=new URLSearchParams(location.search);
 const selected=Math.max(1,Math.min(10,Number(query.get('case'))||1));

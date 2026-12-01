@@ -11,6 +11,22 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            docs
+            public/assets/mathduel
+            public/assets/mathfleet
+            public/assets/deck-backs
+            public/assets/deck-stacks
+            public/assets/special-cards
+            public/assets/fleet-ui
+            public/assets/mother-cards
+            public/assets/escorts
+            public/assets/fleet-card-marks
+            public/assets/battle-fx
+            public/assets/strategy-review
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
