@@ -1,5 +1,7 @@
 import {isCoreTargetingKind,CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
+import {isWindWeaponKind} from './windWeaponSpec.js';
+import {windWeaponSoundPlan} from './windWeaponAudio.js';
 import {waterWeaponCue} from './waterWeaponAudio.js';
 import {isIceWeaponKind} from './iceWeaponSpec.js';
 import {iceWeaponHaptic} from './iceWeaponAudio.js';
@@ -21,6 +23,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(isWindWeaponKind(kind))return windWeaponSoundPlan(`${kind}_${phase}_${tier}`)?.haptic||[];
  if(isIceWeaponKind(kind))return iceWeaponHaptic(kind,phase,tier);
  if(isWaterWeaponKind(kind))return waterWeaponCue(Object.keys(WATER_WEAPON_KINDS).find(k=>WATER_WEAPON_KINDS[k]===kind),phase,tier).haptic;
  if(isCoreTargetingKind(kind))return coreTargetingCue(Object.keys(CORE_TARGETING_KINDS).find(k=>CORE_TARGETING_KINDS[k]===kind),phase,tier).haptic;
@@ -68,7 +71,7 @@ export function requestWeaponHaptic(kind,phase,tier,{nav=globalThis.navigator,
   if(['fire','transfer'].includes(phase))pattern=[6+tier];
   if(phase==='impact')pattern=finisher?[40,25,14]:salvoLast?[28,22,10]:[9+tier*2];
  }
- if(destroyed&&!isFanFragmentKind(kind)&&!isFireOverloadKind(kind)&&!isBatchWeaponKind(kind)&&!isProbeHammerKind(kind)&&kind!=='storm-capacitor-cloud'&&kind!=='ionic-command-lance'&&kind!=='alloy-collision'&&phase==='impact'&&(salvoCount<=1||salvoLast))pattern=[45,20,16];
+ if(destroyed&&!isWindWeaponKind(kind)&&!isFanFragmentKind(kind)&&!isFireOverloadKind(kind)&&!isBatchWeaponKind(kind)&&!isProbeHammerKind(kind)&&kind!=='storm-capacitor-cloud'&&kind!=='ionic-command-lance'&&kind!=='alloy-collision'&&phase==='impact'&&(salvoCount<=1||salvoLast))pattern=[45,20,16];
  if(jawPhase==='tear'&&phase==='impact')pattern=[38,22,15];
  if(inductionBonusPercent&&phase==='impact'&&pattern.length)pattern=[Math.min(60,pattern[0]+Math.round(inductionBonusPercent/5)),...pattern.slice(1)];
  const result=status=>({status,pattern,physicalVerified:false});

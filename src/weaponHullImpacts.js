@@ -10,6 +10,7 @@ import {COMMAND_LANCE_KIND,commandLanceBattleHullFrame} from './commandLanceSpec
 import {STORM_CAPACITOR_KIND,stormBattleHullFrame} from './stormCapacitorSpec.js';
 import {isBatchWeaponKind,batchBattleHullFrame} from './weaponBatchSpec.js';
 import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
+import {isWindWeaponKind,windWeaponHullFrame} from './windWeaponSpec.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
@@ -48,7 +49,15 @@ const contacts=Object.freeze({
  'magnetic-grapple':{kind:'jaw-bite',radius:.73,sparks:14,smoke:false},
  induction:{kind:'induction-rupture',radius:.96,sparks:15,smoke:false},
  'cascade-piercer':{kind:'drill-breach',radius:.84,sparks:17,smoke:true},
- 'wandering-shrapnel':{kind:'fragmentation-burst',radius:1.04,sparks:20,smoke:true}
+ 'wandering-shrapnel':{kind:'fragmentation-burst',radius:1.04,sparks:20,smoke:true},
+ 'wind-air-shear':{kind:'localized-air-cut',radius:.55,sparks:0,smoke:false},
+ 'wind-counter-vortex':{kind:'hollow-air-collapse',radius:.75,sparks:0,smoke:false},
+ 'wind-air-spike':{kind:'compressed-air-punch',radius:.6,sparks:0,smoke:false},
+ 'wind-squall-pulse':{kind:'staged-pressure-squall',radius:.9,sparks:0,smoke:false},
+ 'wind-discard-cyclone':{kind:'cyclone-pressure',radius:1,sparks:0,smoke:false},
+ 'wind-crosswind-push':{kind:'sideways-air-push',radius:.8,sparks:0,smoke:false},
+ 'wind-pressure-collision':{kind:'wind-driven-hull-collision',radius:1,sparks:0,smoke:false},
+ 'wind-recoil-wake':{kind:'recovered-air-pressure',radius:.7,sparks:0,smoke:false}
 });
 export function weaponHullImpactProfile(profile,shot){
  const material=contacts[profile?.kind];
@@ -59,7 +68,7 @@ export function weaponHullImpactProfile(profile,shot){
  const damaging=shot.actualDamage>0;
  return {...material,tier:profile.tier,damaging,intermediate,
   radius:material.radius*(intermediate?.72:1)*(shot.finisher?1.12:1)*(damaging?1:.40),
-  sparks:isWaterWeaponKind(profile.kind)?0:damaging?(intermediate?8:material.sparks+profile.tier*3):4,
+  sparks:isWaterWeaponKind(profile.kind)||isWindWeaponKind(profile.kind)?0:damaging?(intermediate?8:material.sparks+profile.tier*3):4,
   smoke:material.smoke&&damaging,
   durationMs:profile.impactMs,
   flashMs:profile.kind==='gravity-maul'?95:profile.kind==='thermal-reclaimer'?165:80,
@@ -70,6 +79,7 @@ export function weaponHullImpactProfile(profile,shot){
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
  if(isIceWeaponKind(profile.kind))return iceWeaponHullFrame(profile,shot,age,{reduced});
  if(isWaterWeaponKind(profile.kind))return waterWeaponHullFrame(profile,shot,age,{reduced});
+ if(isWindWeaponKind(profile.kind))return windWeaponHullFrame(profile,shot,age,{reduced});
  if(isCoreTargetingKind(profile.kind))return coreTargetingHullFrame(profile,shot,age,{reduced});
  if(isFanFragmentKind(profile.kind))return fanFragmentHullFrame(profile,shot,age,{reduced});
  if(isThermalFireKind(profile.kind))return thermalFireHullFrame(profile,shot,age,{reduced});

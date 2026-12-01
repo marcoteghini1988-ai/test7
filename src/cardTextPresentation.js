@@ -1,5 +1,6 @@
 import {waterWeaponVariant} from './waterWeaponSpec.js';
 import {iceWeaponVariant} from './iceWeaponSpec.js';
+import {windCardWords,windCardFields,windCardSvgContents} from './windCardText.js';
 import {coreTargetingVariant} from './coreTargetingSpec.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
 import {thermalFireVariant} from './thermalFireSpec.js';
@@ -32,6 +33,9 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ const wind=windCardWords(definition.id,normalizeCardTextLocale(locale));
+ if(wind)return {name:wind.title.join(' '),category:wind.category,rarity:wind.rarity,
+  description:`${wind.duration} · ${wind.damageLabel}: ${wind.damage} · ${wind.defenseLabel}: ${wind.defense} · ${wind.target}`};
  if(definition.effectSpec?.type==='approvedStrategy'){
   const text=normalizeCardTextLocale(locale)==='it'?strategyIt:strategyEn;
   const n=definition.effectSpec.number,tier=definition.effectSpec.tier;
@@ -108,6 +112,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
  if(!hasCardTextLayer(id))return null;
+ if(windCardWords(id))return windCardFields(id,normalizeCardTextLocale(locale));
  if(iceWeaponVariant(id)||waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchFields(iceCard(id)||waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
  if(stormCapacitorVariant(id))return stormFields(stormCard(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
  if(commandLanceVariant(id))return lanceFields(lanceCard(id),normalizeCardTextLocale(locale)).map(f=>({...f,size:Number(f.size.toFixed(3))}));
@@ -131,6 +136,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
+ if(windCardWords(id))return windCardSvgContents(id,normalizeCardTextLocale(locale),unique);
  if(iceWeaponVariant(id))return icePanelDividers+batchSvg(iceCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchSvg(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(stormCapacitorVariant(id))return stormCardTextSvg(stormCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');

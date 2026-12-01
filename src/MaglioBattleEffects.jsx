@@ -1,6 +1,8 @@
 import {coreTargetingVariant,isCoreTargetingKind} from './coreTargetingSpec.js';
 import {waterWeaponVariant,isWaterWeaponKind} from './waterWeaponSpec.js';
 import {cancelWaterWeaponSounds} from './waterWeaponAudio.js';
+import {cancelWindWeaponSounds} from './windWeaponAudio.js';
+import {windWeaponVariant} from './windWeaponSpec.js';
 import {iceWeaponVariant} from './iceWeaponSpec.js';
 import {cancelIceWeaponSounds} from './iceWeaponAudio.js';
 import {cancelCoreTargetingSounds} from './coreTargetingAudio.js';
@@ -70,7 +72,7 @@ function placementTarget(root,side,ply,cardIds,id){
 }
 
 // Le tre carte percorrono la distanza reale fra mano e slot della plancia.
-function measurePlacements(root,selectedCards,playerSide,ply,board){
+function measurePlacements(root,selectedCards,playerSide,ply,board,faceFor=cardFacePath){
  if(!playerSide)return [];
  const already=[];
  return selectedCards.flatMap((entry,index)=>{
@@ -80,12 +82,12 @@ function measurePlacements(root,selectedCards,playerSide,ply,board){
   if(!source||!target)return [];
   const a=point(source.getBoundingClientRect(),board);
   const b=point(target.getBoundingClientRect(),board);
-  return [{...entry,index,from:a,to:b,art:cardFacePath(entry.id,entry.grade)}];
+  return [{...entry,index,from:a,to:b,art:faceFor(entry.id,entry.grade)}];
  });
 }
 
-const visualCards=(shots,selectedCards,events)=>{
- return weaponVisualCards(shots,selectedCards,events).filter(c=>cardFacePath(c.id,c.grade));
+const visualCards=(shots,selectedCards,events,faceFor=cardFacePath)=>{
+ return weaponVisualCards(shots,selectedCards,events).filter(c=>faceFor(c.id,c.grade));
 };
 
 function WeaponProjectile(){
@@ -93,21 +95,24 @@ function WeaponProjectile(){
    <path d="M0-18 L6 5 L0 15 L-6 5 Z" fill="#9deaff" stroke="#f1ffff" strokeWidth="1.2"/></>;
 }
 
-export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,originalSides,resolvedSides,startedAt:effectStartedAt}){
+export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,originalSides,resolvedSides,startedAt:effectStartedAt,reviewCardFacePath=null}){
  const ref=useRef(null),[paths,setPaths]=useState([]),[placements,setPlacements]=useState([]);
  const startedAt=useRef(effectStartedAt??performance.now()).current;
  const projectilePaths=useMemo(()=>paths.filter(p=>p.profile.kind==='gravity-maul'),[paths]);
  const metalPaths=useMemo(()=>paths.filter(p=>['steel-rail','thermal-reclaimer'].includes(p.profile.kind)),[paths]);
  const ionicPaths=useMemo(()=>paths.filter(p=>p.profile.kind==='ionic-dart'),[paths]);
- const reveals=visualCards(shots,selectedCards,events);
+ // The review match can show unapproved fronts without registering them as
+ // playable art. Normal battles always use the official approved path.
+ const faceFor=(id,grade)=>reviewCardFacePath?.(id,grade)||cardFacePath(id,grade);
+ const reveals=visualCards(shots,selectedCards,events,faceFor);
  const shotStart=weaponShotStartMs(reveals.length);
  // Il suono segue l'evento reale e gli stessi tempi della traiettoria visiva.
  // La chiave nonce rimonta il componente a ogni risoluzione: nessun doppio audio
  // durante i ricalcoli delle coordinate del ResizeObserver.
  useEffect(()=>{
   const timers=[],collisionKeys=new Set();let requested=false;
-  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
-  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWeaponHaptics();}};
+  const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||windWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
+  const visibility=()=>{if(document.visibilityState!=='visible'){cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();cancelWeaponHaptics();}};
   if(lance||storm||batch||fire)document.addEventListener('visibilitychange',visibility);
   const schedule=(delay,callback)=>timers.push(window.setTimeout(callback,
    Math.max(0,delay-(performance.now()-startedAt))));
@@ -160,7 +165,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   }
   for(const event of events.filter(e=>e.kind==='weapon-core-expired'))
    cue(weaponEffectProfile(event.cardId),'release',weaponExpiryStartMs(shots,shotStart),event);
-  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();}};
+  return ()=>{timers.forEach(id=>window.clearTimeout(id));if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();}};
  },[nonce,shots,shotStart]);
  useLayoutEffect(()=>{
   const root=ref.current?.closest('.f3d-approved-layout');
@@ -169,7 +174,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   const measure=()=>{
    const board=root.getBoundingClientRect();
    if(!board.width||!board.height)return;
-   setPlacements(measurePlacements(root,selectedCards,playerSide,ply,board));
+   setPlacements(measurePlacements(root,selectedCards,playerSide,ply,board,faceFor));
    const collisionShots=collisionGroups(shots).flat();
    setPaths(shots.filter(s=>s.fires||s.defenseBlocked||s.coreChargeLost||s.energySpent||collisionShots.includes(s)).flatMap(shot=>{
     const profile=weaponEffectProfile(shot.cardId,shot);
@@ -201,7 +206,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     target.style.removeProperty('--ship-hit-delay');
    }
   };
- },[shots,selectedCards,playerSide,ply,nonce,shotStart]);
+ },[shots,selectedCards,playerSide,ply,nonce,shotStart,reviewCardFacePath]);
 
  return <div ref={ref} className="maglio-battle-stage" aria-hidden="true"
   data-weapon-effects={paths.length} data-card-flights={placements.length}>
@@ -219,13 +224,13 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
      '--reveal-x':(destination?.x??225)-225+'px',
      '--reveal-y':(destination?.y??379.5)-379.5+'px'};
    return <React.Fragment key={nonce+'-reveal-'+index+'-'+id}>
-    <img className="maglio-card-reveal" src={cardFacePath(id,grade)} alt="" draggable={false} style={style}/>
+    <img className="maglio-card-reveal" src={faceFor(id,grade)} alt="" draggable={false} style={style}/>
     <WeaponSalvoCardMarks cardId={id} className="maglio-card-reveal" style={style}/>
    </React.Fragment>;
   })}
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
-  <CinematicWeaponEffects paths={paths} startedAt={startedAt}/>
+  <CinematicWeaponEffects paths={paths} events={events} originalSides={originalSides} shotStart={shotStart} startedAt={startedAt}/>
   <FireOverloadTransfers events={events} shots={shots} shotStart={shotStart} startedAt={startedAt} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <IonicWeaponProjectileScene paths={ionicPaths} startedAt={startedAt}/>
   <MaglioProjectileScene paths={projectilePaths} startedAt={startedAt} cinematic/>

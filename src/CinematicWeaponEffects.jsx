@@ -3,6 +3,8 @@ import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {isIceWeaponKind} from './iceWeaponSpec.js';
 import {iceFlightPoint} from './iceWeaponRenderer.js';
 import {waterWeaponFlightPoint} from './waterWeaponRenderer.js';
+import {isWindWeaponKind} from './windWeaponSpec.js';
+import {windWeaponFlightPoint} from './windWeaponRenderer.js';
 import {coreTargetingFlightPoint} from './coreTargetingRenderer.js';
 import {isFanFragmentKind,fanFragmentVisualHit} from './fanFragmentSpec.js';
 import {fanFragmentFlightPoint} from './fanFragmentRenderer.js';
@@ -34,14 +36,16 @@ import './CinematicWeaponEffects.css';
 const properties={x:'px',y:'px',roll:'deg',pitch:'deg',lift:'px',light:'',thrust:'',color:''};
 // Both canvases share the model camera: floor light / wake below the meshes,
 // chips / vapor above them. No replacement of the approved 3D projectiles.
-export default function CinematicWeaponEffects({paths,startedAt}){
+export default function CinematicWeaponEffects({paths,events=[],originalSides,shotStart=0,startedAt}){
  const host=useRef(null),floorRef=useRef(null),airRef=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
   const camera=createProjectileCamera();
   const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision')
    .map(p=>prepareCinematicEntry(p,camera)).filter(Boolean);
-  if(!entries.length)return;
+  const recoils=events.filter(event=>event.kind==='next-weapon-recoil'&&
+   event.cardId?.includes('aerial-boato-cosmico')&&event.loss?.some(item=>item.damage>0));
+  if(!entries.length&&!recoils.length)return;
   const floor=floorRef.current.getContext('2d'),air=airRef.current.getContext('2d');
   floor.setTransform(2,0,0,2,0,0);air.setTransform(2,0,0,2,0,0);
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,7 +55,24 @@ export default function CinematicWeaponEffects({paths,startedAt}){
     [k,target.style.getPropertyValue('--weapon-'+k)]),
    motion:target.getAttribute('data-weapon-motion'),light:target.getAttribute('data-weapon-light'),
    hull:target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target,opacity:(target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target).style.opacity}));
-  for(const entry of entries){entry.target=combatTargetElement(root,entry.shot);if(isFanFragmentKind(entry.profile.kind)){entry.sweepTargets=entries.filter(e=>e.shot.visualGroupId===entry.shot.visualGroupId).map(e=>e.to);const pile=entry.shot.who==='A'?root.querySelector('.fleet-card-pile--discard'):null;entry.discardOrigin=pile?boardHullPoint(pile,board):{x:425,y:entry.shot.who==='A'?760:40};}}
+  for(const entry of entries){entry.target=combatTargetElement(root,entry.shot);
+   if(entry.profile.kind==='wind-pressure-collision'&&entry.shot.allyShipId){
+    const side=root.querySelector(`[data-fleet-side="${entry.shot.who}"]`);
+    entry.ally=ships.find(ship=>side?.contains(ship.target)&&
+     (ship.target.dataset.combatId===entry.shot.allyShipId||
+      ship.target.classList.contains('official-mother')&&entry.shot.targetKind==='part'));
+   }
+   if(isFanFragmentKind(entry.profile.kind)){entry.sweepTargets=entries.filter(e=>e.shot.visualGroupId===entry.shot.visualGroupId).map(e=>e.to);const pile=entry.shot.who==='A'?root.querySelector('.fleet-card-pile--discard'):null;entry.discardOrigin=pile?boardHullPoint(pile,board):{x:425,y:entry.shot.who==='A'?760:40};}}
+  const recoilFrames=recoils.flatMap(event=>{
+   const hit=entries.find(entry=>entry.shot.cardId===event.cardId&&entry.shot.who===event.who),
+    profile=hit?.profile,when=hit?hit.start+profile.flightMs:shotStart+1290,
+    side=root.querySelector(`[data-fleet-side="${event.who}"]`),motherId=originalSides?.[event.who]?.ships?.[0]?.id;
+   return event.loss.filter(item=>item.damage>0).flatMap(item=>{
+    const ship=ships.find(s=>side?.contains(s.target)&&
+     (s.target.dataset.combatId===item.id||item.id===motherId&&s.target.classList.contains('official-mother')));
+    return ship?[{ship,when,who:event.who,paired:entries.some(e=>e.shot.cardId===event.cardId&&e.shot.allyShipId===item.id)}]:[];
+   });
+  });
   const restore=ship=>{
    if(!ship.active)return;
    for(const [key,value]of ship.previous)value?ship.target.style.setProperty('--weapon-'+key,value):
@@ -81,10 +102,10 @@ export default function CinematicWeaponEffects({paths,startedAt}){
     element.dataset.motif=entry.style.motif;element.dataset.targetId=shot.targetId;
     element.dataset.activeWeapon=p.kind;element.dataset.impactIndex=String(shot.impactIndex||0);
     element.dataset.comboContact=String(p.kind==='thunder-hammer'&&shot.impactIndex===1&&hitAge>=0&&shot.fires&&!shot.defenseBlocked);
-    const water=isWaterWeaponKind(p.kind),coreTargeting=isCoreTargetingKind(p.kind),fanFragment=isFanFragmentKind(p.kind),thermal=isThermalFireKind(p.kind),fire=isFireOverloadKind(p.kind),batch=isBatchWeaponKind(p.kind),batchHit=batch?batchVisualHit(p,shot,entry.from):null,
-     ice=isIceWeaponKind(p.kind),pair=isProbeHammerKind(p.kind),lance=p.kind===COMMAND_LANCE_KIND,storm=p.kind===STORM_CAPACITOR_KIND,moving=ice?iceFlightPoint(entry.from,entry.to,elapsed,p,shot):water?waterWeaponFlightPoint(waterWeaponVisualHit(p,shot,entry.from),elapsed,entry.to):coreTargeting?coreTargetingFlightPoint(coreTargetingVisualHit(p,shot,entry.from),elapsed,entry.to):fanFragment?fanFragmentFlightPoint(fanFragmentVisualHit(p,shot,entry.from),elapsed,entry.to):thermal?thermalFireFlightPoint(thermalFireVisualHit(p,shot,entry.from),elapsed,entry.to):fire?overloadFlightPoint(fireOverloadVisualHit(p,shot,entry.from),elapsed,entry.to):batch?(shot.burnTick?entry.to:batchHit.kind==='mortar'?magmaFlight(batchHit,elapsed,entry.to).point:judgmentFlight(batchHit,elapsed,entry.to).point):storm?stormFlight(stormVisualHit(p,shot,entry.from),elapsed,entry.to).point:lance?commandLanceFlight(commandLanceVisualHit(p,shot,entry.from),elapsed,entry.to).point:pair?probeHammerFlightPosition(probeHammerVisualHit(p,shot,entry.from),elapsed,entry.to).point:(p.kind===CORE_KIND?coreScenicPose(coreFrame(p,shot),elapsed,entry.from,entry.to,p.flightMs).point:
+    const water=isWaterWeaponKind(p.kind),wind=isWindWeaponKind(p.kind),coreTargeting=isCoreTargetingKind(p.kind),fanFragment=isFanFragmentKind(p.kind),thermal=isThermalFireKind(p.kind),fire=isFireOverloadKind(p.kind),batch=isBatchWeaponKind(p.kind),batchHit=batch?batchVisualHit(p,shot,entry.from):null,
+     ice=isIceWeaponKind(p.kind),pair=isProbeHammerKind(p.kind),lance=p.kind===COMMAND_LANCE_KIND,storm=p.kind===STORM_CAPACITOR_KIND,moving=ice?iceFlightPoint(entry.from,entry.to,elapsed,p,shot):wind?windWeaponFlightPoint(p,elapsed,entry.from,entry.to):water?waterWeaponFlightPoint(waterWeaponVisualHit(p,shot,entry.from),elapsed,entry.to):coreTargeting?coreTargetingFlightPoint(coreTargetingVisualHit(p,shot,entry.from),elapsed,entry.to):fanFragment?fanFragmentFlightPoint(fanFragmentVisualHit(p,shot,entry.from),elapsed,entry.to):thermal?thermalFireFlightPoint(thermalFireVisualHit(p,shot,entry.from),elapsed,entry.to):fire?overloadFlightPoint(fireOverloadVisualHit(p,shot,entry.from),elapsed,entry.to):batch?(shot.burnTick?entry.to:batchHit.kind==='mortar'?magmaFlight(batchHit,elapsed,entry.to).point:judgmentFlight(batchHit,elapsed,entry.to).point):storm?stormFlight(stormVisualHit(p,shot,entry.from),elapsed,entry.to).point:lance?commandLanceFlight(commandLanceVisualHit(p,shot,entry.from),elapsed,entry.to).point:pair?probeHammerFlightPosition(probeHammerVisualHit(p,shot,entry.from),elapsed,entry.to).point:(p.kind===CORE_KIND?coreScenicPose(coreFrame(p,shot),elapsed,entry.from,entry.to,p.flightMs).point:
      weaponFlightFrame(entry.from,entry.to,elapsed/p.flightMs,camera,0,{shot,kind:p.kind}).nose).project(camera);
-    if(!ice&&!water&&!coreTargeting&&!pair&&!lance&&!storm&&!batch&&!fire&&!thermal&&!fanFragment){moving.x=(moving.x+1)*225;moving.y=(1-moving.y)*400;}
+    if(!ice&&!wind&&!water&&!coreTargeting&&!pair&&!lance&&!storm&&!batch&&!fire&&!thermal&&!fanFragment){moving.x=(moving.x+1)*225;moving.y=(1-moving.y)*400;}
     for(const ship of ships){
      if(ship.target.dataset.collisionMotion)continue;
      const hit=entry.target===ship.target&&shot.fires&&!shot.defenseBlocked;
@@ -105,6 +126,22 @@ export default function CinematicWeaponEffects({paths,startedAt}){
        color:brighter?p.glow:current.color,kind:motion?p.kind:current.kind,motion:motion||current.motion});
      }
     }
+   for(const recoil of recoilFrames){
+    if(age<recoil.when+620)pending=true;
+    if(age<recoil.when||age>=recoil.when+620||recoil.paired)continue;
+    active++;element.dataset.phase='recoil';element.dataset.activeWeapon='wind-pressure-collision';
+    const t=age-recoil.when,k=(1-Math.exp(-t/18))*Math.exp(-t/150);
+    reactions.set(recoil.ship.target,{x:Math.sin(t*.023)*k*3,y:(recoil.who==='A'?1:-1)*k*10,
+     roll:Math.sin(t*.021)*k*4,pitch:0,lift:0,light:.16*k,thrust:.22*k,
+     color:'#a5d6e1',kind:'wind-pressure-collision',motion:true});
+   }
+    if(entry.ally&&elapsed>=0&&hitAge<p.impactMs){
+     const drive=clamp01(elapsed/p.flightMs),rebound=hitAge<0?1:(1-clamp01(hitAge/Math.min(600,p.impactMs)))**2;
+     const extent=(drive*drive*(3-2*drive))*rebound;
+     const own=entry.ally,dx=entry.to.x-own.point.x,dy=entry.to.y-own.point.y;
+     reactions.set(own.target,{x:dx*extent*.82,y:dy*extent*.82,roll:0,pitch:0,lift:0,
+      light:.16*rebound,thrust:.4*rebound,color:p.glow,kind:p.kind,motion:true});
+    }
    }
    // Resolve the common hull pose before drawing its contacts. Several
    // rounds can overlap: every burst follows the same actual moving hull.
@@ -115,7 +152,7 @@ export default function CinematicWeaponEffects({paths,startedAt}){
     if(destroyed.length){
      const death=Math.max(...destroyed.map(e=>e.start+e.profile.flightMs)),ms=age-death;
      if(ms>=0){const pose=reactions.get(ship.target)||{x:0,y:0,lift:0};
-      kineticImpact(air,{x:ship.point.x+pose.x,y:ship.point.y+pose.y+pose.lift},ms,{power:1.5,destroy:true});
+      if(!destroyed.some(e=>isWindWeaponKind(e.profile.kind)))kineticImpact(air,{x:ship.point.x+pose.x,y:ship.point.y+pose.y+pose.lift},ms,{power:1.5,destroy:true});
       ship.hull.style.opacity=String(1-clamp01(ms/320));
      }
     }

@@ -1,0 +1,166 @@
+{
+  "approvalDate": "2026-12-01",
+  "scope": "eight first rarities shown in battle",
+  "cards": [
+    {
+      "id": "weapon-base-aerial-01",
+      "familyId": "weapon-base-aerial-01",
+      "rarity": "Comune",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01.png",
+      "bytes": 17508407,
+      "sha256": "fb6d4a9987753c34b1e7181ce2a3e35a5cca8a92fc707c0cec944d35be211fbf",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-text-base.png",
+      "textBaseSha256": "8d66ac54fe45c0f633884e0bf3b52ab33efeeddb5776ed704700953a6db03656",
+      "sourceArtSha256": "2ab2ad6f6e33cefc2ac24ae11ebe0884da7b34acfc69d8fe1345d2345ecf9c78",
+      "frameSha256": "c940c368be11c5b1b38d744cb490a93e3f453482c58f4b9fcbb4e36b79798000",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-base-aerial-02",
+      "familyId": "weapon-base-aerial-02",
+      "rarity": "Comune",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02.png",
+      "bytes": 20651032,
+      "sha256": "9e75bc743c4d74bb16df5c0a6d505500834979e33dfe2ab33398cd14f74dfe1b",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-text-base.png",
+      "textBaseSha256": "393a41122675af9e5ec8543707d6bd95ad2b3444d942ea934ed46c6d4320d0c9",
+      "sourceArtSha256": "13ebdbb6ac19a58ae898a37b51238793be12bf4630148a077e96a03ed192538e",
+      "frameSha256": "c940c368be11c5b1b38d744cb490a93e3f453482c58f4b9fcbb4e36b79798000",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-base-aerial-03",
+      "familyId": "weapon-base-aerial-03",
+      "rarity": "Rara",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03.png",
+      "bytes": 22704822,
+      "sha256": "3e698f6c2e9de0d1ae2a593254c66586372af519e3a5e8b91e1c87fc87907556",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-text-base.png",
+      "textBaseSha256": "a5fac1994f4514da66c25306a81ca16335bb6afb440e2520f808d669edc0f600",
+      "sourceArtSha256": "be6ebaded1b7c9d3d12350b8037ddf046ab6a2763a54fefde7414b4327879b31",
+      "frameSha256": "71a198d184fd4bfe73c46424ce8f3c7c85c0ca4ecb618c71453fe989900db1c4",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-transferred-aerial-cicloreattore",
+      "familyId": "weapon-transferred-aerial-cicloreattore",
+      "rarity": "Epica",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore.png",
+      "bytes": 22548947,
+      "sha256": "5d3a4b1400bf19d0a1a95545af76c80ed5dcb5e4b5d5efc4178aceb49460a084",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore-text-base.png",
+      "textBaseSha256": "b2d2b4446b5519c4c572df7d6c94cd5578f540613f4728b67dba8607e5c0f9c8",
+      "sourceArtSha256": "ce4ed2f21e887fc6014cf64e8808c472f3e276e123f1eca48413d88d4612e9d8",
+      "frameSha256": "cca9396d313962d5841a48abeccabcb5d2c7eec1d182c21314a10b5d085f7de9",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-vortici-ciclonici",
+      "familyId": "weapon-design-20261126-aerial-vortici-ciclonici",
+      "rarity": "Epica",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici.png",
+      "bytes": 22877389,
+      "sha256": "43d45c6ae897eff453ddf8fe8a91ea21137fb008c3521b6043acbddaef8eb753",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici-text-base.png",
+      "textBaseSha256": "5873dac85f8d044ae8e98d9665bcd396c7dd73df6ee5f17c4261fb981a6fd252",
+      "sourceArtSha256": "6b3122b5378b043fb0ede744e9e89e37e707edb328e7ac68b78ddd84f5fe3b7b",
+      "frameSha256": "cca9396d313962d5841a48abeccabcb5d2c7eec1d182c21314a10b5d085f7de9",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-spinta-eolica",
+      "familyId": "weapon-design-20261126-aerial-spinta-eolica",
+      "rarity": "Rara",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica.png",
+      "bytes": 21008221,
+      "sha256": "ed9ef1df611609a40281d8e71f2c125250816d18f779f6364000b91b143f4e59",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-text-base.png",
+      "textBaseSha256": "481f5f62e4a53d4ab069c52767610664802016d669977b30442584d9fd3bde6b",
+      "sourceArtSha256": "e641b14bb0a9fc7064cdc98c4470c5d7d456efe0640e3b4eb4a056aed9f20e4e",
+      "frameSha256": "71a198d184fd4bfe73c46424ce8f3c7c85c0ca4ecb618c71453fe989900db1c4",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-boato-cosmico",
+      "familyId": "weapon-design-20261126-aerial-boato-cosmico",
+      "rarity": "Rara",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico.png",
+      "bytes": 22990547,
+      "sha256": "9fbda3f86e65059d5a1c8cfcde8130dcab52a12c4e39034adacbf688d11618db",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-text-base.png",
+      "textBaseSha256": "7e68bb4b20abe722e1a2e1f62ef0a69b078d152ceffebb1e66609bf7c3b09471",
+      "sourceArtSha256": "a52d5b161281dbae27a1585ba0120eaf86f614b02f3ec3b0a0127a957f875311",
+      "frameSha256": "71a198d184fd4bfe73c46424ce8f3c7c85c0ca4ecb618c71453fe989900db1c4",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-design-20261126-aerial-convertitore-cinetico",
+      "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
+      "rarity": "Rara",
+      "elementId": "aerial",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico.png",
+      "bytes": 21936895,
+      "sha256": "df7ea478afee1b20b913219db1d06112720d2b7eff8a799d3b7235978a487160",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-text-base.png",
+      "textBaseSha256": "ee27d7b676030a2b35b4d46e34a6482def34dbaa39dab92aa635ea4e0c9e0dee",
+      "sourceArtSha256": "3867c6081bc9295c0f442ad8af8215f4045c5c6cab3871f6db19b968cf6ecae6",
+      "frameSha256": "71a198d184fd4bfe73c46424ce8f3c7c85c0ca4ecb618c71453fe989900db1c4",
+      "visualApprovalQuote": "ok inseriamole",
+      "battleEffectApproved": true
+    }
+  ]
+}

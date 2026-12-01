@@ -483,7 +483,7 @@ function TrapReveal({event}){
   </div>
  </div>;
 }
-function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,grade=1,motherLevel=1,unavailableReason='',modernBalance=false}){
+function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,grade=1,motherLevel=1,unavailableReason='',modernBalance=false,reviewCardFacePath=null}){
  const def=displayedCard(type,modernBalance);
  const rarity=exclusiveRarityAtLevel(def,motherLevel);
  const description=def?cardTextDescription(def,describeEffect(def,grade)):'Carta tattica';
@@ -494,7 +494,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
   {weapon:'⚔',strategy:'◎',attack:'◎',defense:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
  const name=cardTextName(def)||type;
  const categoryLabel=localizedCardText(def)?.category||cardCategoryLabel(def,role);
- const art=type&&def?cardFacePath(type,grade):officialSpecialArtPath(type);
+ const art=type&&def?(reviewCardFacePath?.(type,grade)||cardFacePath(type,grade)):officialSpecialArtPath(type);
  const fallbackImages={
  weapon:'/assets/special-cards/shot-ion.png',
  strategy:'/assets/special-cards/tactic-suppress.png',
@@ -534,7 +534,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null
+ bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null
 }){
  useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
@@ -1230,12 +1230,13 @@ export default function OfficialFleetBattle3D({
    {resolving&&(lastFx?.weaponShots?.length>0||lastFx?.selectedCards?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={lastFx.selectedCards}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.events}
-    originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}/>}
+    originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
+    reviewCardFacePath={reviewCardFacePath}/>}
    <FleetDeckPiles side={player}/>
    <div className="f3d-weapon-card-slots" role="group" aria-label="Due slot Carte Arma">
     {projectMachineBerths(player,chosenTypes,battle.ply).map((machine,slot)=>{
      const faceId=machine?.sourceCardId||(machine?.pending?machine.id:null);
-     const artwork=faceId?cardFacePath(faceId):null;
+     const artwork=faceId?(reviewCardFacePath?.(faceId)||cardFacePath(faceId)):null;
      return <button type="button" key={slot} className="f3d-weapon-card" data-fleet-weapon-slot={slot}
       title={machine?(cardTextName(card(faceId))||machine.name||'Arma'):'Slot ARMA '+(slot+1)}
       aria-label={machine?(cardTextName(card(faceId))||machine.name||'Arma'):'Slot ARMA '+(slot+1)}
@@ -1256,6 +1257,7 @@ export default function OfficialFleetBattle3D({
      selected={chosenCards.includes(index)} disabled={ended||!myTurn||resolving||(player.provisionalHandFrozenUntilMs||0)>now}
      grade={player.exclusiveUpgrades?.[type]||1} motherLevel={player.ships[0].level}
      modernBalance={!!player.newGeneratorCombat}
+     reviewCardFacePath={reviewCardFacePath}
      unavailableReason={unavailable(type,index)}
      onClick={()=>chooseCard(index)}/>)}
    </div>

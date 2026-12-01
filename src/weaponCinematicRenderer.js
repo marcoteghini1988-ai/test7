@@ -3,6 +3,8 @@ import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {isIceWeaponKind} from './iceWeaponSpec.js';
 import {drawIceWeapon} from './iceWeaponRenderer.js';
 import {drawWaterWeaponFlight,drawWaterWeaponContact} from './waterWeaponRenderer.js';
+import {isWindWeaponKind} from './windWeaponSpec.js';
+import {drawWindWeaponFlight,drawWindWeaponContact} from './windWeaponRenderer.js';
 import {drawCoreTargetingFlight,drawCoreTargetingContact} from './coreTargetingRenderer.js';
 import {isFanFragmentKind,fanFragmentVisualHit} from './fanFragmentSpec.js';
 import {drawFanFragmentFlight,drawFanFragmentContact} from './fanFragmentRenderer.js';
@@ -619,6 +621,9 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(isWindWeaponKind(p.kind)){const point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});
+  drawWindWeaponFlight(air,p,e.shot,elapsed,e.from,e.to,{reduced});
+  drawWindWeaponContact(air,p,e.shot,elapsed-p.flightMs,point,{reduced});return;}
  if(isIceWeaponKind(p.kind)){drawIceWeapon(floor,air,e,age,{reduced,contactPose});return;}
  if(isWaterWeaponKind(p.kind)){const h=waterWeaponVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawWaterWeaponFlight(air,h,elapsed,e.to,{reduced});drawWaterWeaponContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isCoreTargetingKind(p.kind)){const h=coreTargetingVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawCoreTargetingFlight(air,h,elapsed,e.to,{reduced});drawCoreTargetingContact(air,h,elapsed-p.flightMs,point,{reduced});return;}

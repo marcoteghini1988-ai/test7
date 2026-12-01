@@ -220,7 +220,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
      const opposite=own===side.ships[0]?mother(enemy,h):
       enemy.escorts.find(u=>alive(u)&&u.slot===own.slot);
      const t=own===side.ships[0]?opposite:opposite?{kind:'escort',unit:opposite}:null;
-     if(t)hit(p.baseDamage,t,t.kind==='part');
+     if(t){hit(p.baseDamage,t,t.kind==='part');impacts[impacts.length-1].allyShipId=own.id;}
      collision.push({id:own.id,damage:rawLoss(side,own,Math.round(p.baseDamage*.25))});
     }
     const value=collision.reduce((n,x)=>n+x.damage,0);

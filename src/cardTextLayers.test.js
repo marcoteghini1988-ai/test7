@@ -45,7 +45,7 @@ test('Both languages fit the fixed text sectors with actual font advances and ha
   assert.match(a,/id="card-text-first-material"/);assert.match(b,/id="card-text-second-material"/);
   const fields=cardTextFields(id,lang);
   assert.equal((a.match(/<text /g)||[]).length,fields.length+
-   (fireOverloadVariant(id)||batchWeaponVariant(id)?fields.filter(f=>f.text.includes('%')).length:0)+
+   (fireOverloadVariant(id)||batchWeaponVariant(id)&&batchWeaponVariant(id).kind!=='judgment'?fields.filter(f=>f.text.includes('%')).length:0)+
    (batchWeaponVariant(id)?.kind==='judgment'?1:0));assert.doesNotMatch(a,/<image|<script/);
  }
 });

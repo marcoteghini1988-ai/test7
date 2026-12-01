@@ -6,7 +6,8 @@ import {thermalFireEffectProfile,thermalFireVariant} from './thermalFireSpec.js'
 // I colpi visualizzati provengono dal motore: la rarità cambia la finitura,
 // mai il numero di danni o di bersagli deciso dalla Carta Arma.
 import {projectMachineBerths} from './fleetNext/battlePresentation.js';
-import {ALL_WEAPON_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
+import {ALL_WEAPON_BY_ID,WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
+import {windWeaponVariant,windWeaponEffectProfile} from './windWeaponSpec.js';
 import {metalWeaponEffectProfile} from './metalWeaponBattleVisuals.js';
 import {chainWeaponEffectProfile} from './chainWeaponBattleVisuals.js';
 import {precisionWeaponEffectProfile,cascadeImpactPresentation} from './precisionWeaponBattleVisuals.js';
@@ -50,7 +51,7 @@ const MAGLIO_FINISH=Object.freeze([
  {core:'#fff5ff',glow:'#b38aff',secondary:'#7fdfff'}
 ]);
 export function weaponEffectProfile(id,shot){
- const definition=ALL_WEAPON_BY_ID[id];
+ const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
  const maglio=!!maglioVariant(id);
@@ -71,7 +72,7 @@ export function weaponEffectProfile(id,shot){
    sound:{charge:'maglio_charge_'+['common','rare','epic','legendary'][tier],
    fire:'maglio_fire_'+['common','rare','epic','legendary'][tier],
    impact:'maglio_impact_'+['common','rare','epic','legendary'][tier]}}:{sound:null}),
-  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id),...coreTargetingEffectProfile(id,shot),...waterWeaponEffectProfile(id),...iceWeaponEffectProfile(id,tier)
+  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id),...coreTargetingEffectProfile(id,shot),...waterWeaponEffectProfile(id,shot),...windWeaponEffectProfile(id,shot,definition),...iceWeaponEffectProfile(id,tier)
  };
  const salvo=approvedWeaponSalvo(id);
  const flight=salvo?.count>1?salvo.flightMs:profile.flightMs;
@@ -108,7 +109,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
+ const sequential=events.some(e=>iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -121,8 +122,18 @@ function weaponEventPresentation(events=[]){
   if(['weapon-base-shot','weapon-cryo-shot','strategy-weapon-shot'].includes(event.kind)){
    shots.push({...event,delayMs:sequential?nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0):shots.length*MAGLIO_SHOT_GAP_MS,
     fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&event.projectileEmitted!=null?!!event.projectileEmitted:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
+  }else if(event.kind==='next-weapon-shot'&&windWeaponVariant(event.cardId)){
+   const groupStart=nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0);
+   const count=events.find(e=>e.kind==='next-weapon-vortex'&&e.cardId===event.cardId&&e.who===event.who)?.discardCount||0;
+   const area=['squall-pulse','discard-cyclone','crosswind-push','pressure-collision'].includes(windWeaponVariant(event.cardId).slug);
+   for(const [impactIndex,hit] of (event.impacts||[]).entries())shots.push({...event,
+    visualGroupId:event.who+':'+eventIndex,impactIndex,discardCount:count,sharedSweep:area,
+    targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
+    actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
+    delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(['weapon-multi-shot','weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){
    let groupStart=sequential?nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0):shots.length*MAGLIO_SHOT_GAP_MS;
+   const windArea=!!windWeaponVariant(event.cardId)&&['squall-pulse','discard-cyclone','crosswind-push','pressure-collision'].includes(windWeaponVariant(event.cardId).slug);
    const pair=probeHammerVariant(event.cardId),lance=commandLanceVariant(event.cardId),preceding=shots.filter(s=>pair||lance||probeHammerVariant(s.cardId)||commandLanceVariant(s.cardId));
    if(preceding.length)groupStart=Math.max(groupStart,...preceding.map(s=>(s.delayMs||0)+(weaponEffectProfile(s.cardId,s)?.flightMs||470)+(s.projectileHits?.at(-1)?.delayMs||0)+PROBE_HAMMER_TIMING.betweenActivations));
    const storm=stormCapacitorVariant(event.cardId)||batchWeaponVariant(event.cardId),stormPreceding=shots.filter(s=>storm||stormCapacitorVariant(s.cardId)||batchWeaponVariant(s.cardId));
@@ -141,8 +152,8 @@ function weaponEventPresentation(events=[]){
      events[eventIndex-1]?.kind==='block'&&events[eventIndex-1]?.who===event.who,
     targetKind:hit.targetKind,targetId:hit.targetId,actualDamage:hit.actualDamage,
     nominalDamage:hit.nominalDamage,appliedPower:hit.appliedPower,characterBonus:!!hit.characterBonus,projectileEmitted:hit.projectileEmitted,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
-    sharedSweep:fanFragmentVariant(event.cardId)?.kind==='fan'||waterWeaponVariant(event.cardId)?.kind==='fan',sweepLead:impactIndex===0,
-    delayMs:waterWeaponVariant(event.cardId)?.kind==='twin'?groupStart+impactIndex*WATER_TWIN_GAP_MS:waterWeaponVariant(event.cardId)?.kind==='tracking'?groupStart+impactIndex*WATER_TRACKING_GAP_MS:waterWeaponVariant(event.cardId)?groupStart:coreTargetingVariant(event.cardId)?groupStart:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
+    sharedSweep:windArea||fanFragmentVariant(event.cardId)?.kind==='fan'||waterWeaponVariant(event.cardId)?.kind==='fan',sweepLead:impactIndex===0,
+    delayMs:windArea?groupStart:waterWeaponVariant(event.cardId)?.kind==='twin'?groupStart+impactIndex*WATER_TWIN_GAP_MS:waterWeaponVariant(event.cardId)?.kind==='tracking'?groupStart+impactIndex*WATER_TRACKING_GAP_MS:waterWeaponVariant(event.cardId)?groupStart:coreTargetingVariant(event.cardId)?groupStart:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
     ...cascadeImpactPresentation(event,impactIndex,events,groupStart),
     fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&hit.projectileEmitted!=null?!!hit.projectileEmitted:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(event.kind==='weapon-burn'&&batchWeaponVariant(event.cardId)){
@@ -213,7 +224,8 @@ export function weaponResolutionMs(events=[],selectedCards=[]){
  const coreExpiry=events.some(e=>e.kind==='weapon-core-expired');
  const coreFeedback=allShots.some(s=>s.coreChargeLost||s.energySpent>0&&coreThunderEffectProfile(s.cardId));
  const transfers=fleetWeaponTransfers(events);
- if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback&&!transfers.length)return 0;
+ const windRecoil=events.some(e=>e.kind==='next-weapon-recoil'&&windWeaponVariant(e.cardId)?.slug==='pressure-collision'&&e.selfDamage>0);
+ if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback&&!transfers.length&&!windRecoil)return 0;
  const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events).length);
  const end=Math.max(0,...shots.map(shot=>{
   const profile=weaponEffectProfile(shot.cardId,shot);
@@ -222,7 +234,7 @@ export function weaponResolutionMs(events=[],selectedCards=[]){
  // Conserva l'attesa precedente degli effetti provvisori delle altre Armi.
  const legacy=shots.some(s=>!weaponEffectProfile(s.cardId)?.approved)?4850+(shots.length-1)*MAGLIO_SHOT_GAP_MS:0;
  // La rimozione di una Difesa è un evento autonomo, anche se lo sparo è bloccato.
- return Math.max(legacy,end,...transfers.map(t=>start+t.delayMs+t.durationMs+150),breaks.length?start+1100:0,coreFeedback?start+150:0,
+ return Math.max(legacy,end,...transfers.map(t=>start+t.delayMs+t.durationMs+150),windRecoil?start+1290+620:0,breaks.length?start+1100:0,coreFeedback?start+150:0,
   coreExpiry?weaponExpiryStartMs(allShots,start)+720:0);
 }
 export function weaponExpiryStartMs(shots=[],start=0){
@@ -239,7 +251,7 @@ export function maglioPresentationBerths(unit,chosenCards,ply,shots=[],resolvedU
   if(!weaponEffectProfile(shot.cardId)?.approved)continue;
   const machine=resolvedUnit?.machines?.find(m=>m.id===shot.machineId);
   berths[shot.machineSlot]={...(machine||berths[shot.machineSlot]),
-   id:shot.machineId,sourceCardId:shot.cardId,name:ALL_WEAPON_BY_ID[shot.cardId].name,
+   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId].name,
    pending:false,maglioShot:shot};
  }
  return berths;

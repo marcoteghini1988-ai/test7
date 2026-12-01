@@ -39,6 +39,14 @@ const motifs=Object.freeze({
  induction:[null,null,'three-plane-shear','crystal-interference'],
  'cascade-piercer':[null,null,'residual-drill','prismatic-relay'],
  'wandering-shrapnel':[null,'indexed-fragment','recoil-splinter','prismatic-fracture']
+ , 'wind-air-shear':['single-refractive-shear','single-refractive-shear','single-refractive-shear','single-refractive-shear']
+ , 'wind-counter-vortex':Array(4).fill('two-streams-one-hollow-vortex')
+ , 'wind-air-spike':[null,'compressed-air-cone','compressed-air-cone','compressed-air-cone']
+ , 'wind-squall-pulse':[null,null,'three-turn-pressure-front','three-turn-pressure-front']
+ , 'wind-discard-cyclone':[null,null,'discard-scaled-air-column','discard-scaled-air-column']
+ , 'wind-crosswind-push':[null,'lateral-pressure-sheet','lateral-pressure-sheet','lateral-pressure-sheet']
+ , 'wind-pressure-collision':[null,'wind-driven-real-hull-collision','wind-driven-real-hull-collision','wind-driven-real-hull-collision']
+ , 'wind-recoil-wake':[null,'compressed-recoil-air-wake','compressed-recoil-air-wake','compressed-recoil-air-wake']
 });
 const weights=Object.freeze({
  'abyssal-compressed-water':.8,'twin-folded-water-crest':.5,'dual-feed-helical-water':.75,'tidal-spreading-water-fan':.45,
@@ -55,7 +63,10 @@ const weights=Object.freeze({
  'ionic-comb':.48,'ionic-dart':.48,'ionic-whip':.48,'ionic-flash':.48,
  'gravity-maul':1.3,'steel-rail':.62,'thermal-reclaimer':.95,
  'magnetic-grapple':.5,'alloy-collision':1.6,induction:.7,
- 'cascade-piercer':.8,'wandering-shrapnel':.85
+ 'cascade-piercer':.8,'wandering-shrapnel':.85,
+ 'wind-air-shear':.43,'wind-counter-vortex':.68,'wind-air-spike':.56,
+ 'wind-squall-pulse':.74,'wind-discard-cyclone':.9,'wind-crosswind-push':.72,
+ 'wind-pressure-collision':1.32,'wind-recoil-wake':.65
 });
 export const clamp01=n=>Math.max(0,Math.min(1,n));
 export function weaponTravelProgress(kind,progress){
