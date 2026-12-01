@@ -1,3 +1,4 @@
+import ShadowBatchBattleEffects,{AttachedShadowDrones} from './ShadowBatchBattleEffects.jsx';
 // Eclissi Stellare: nuovo motore tattico, PLANCIA 3D ORIGINALE invariata.
 // Usa i medesimi pezzi, hardpoint, scudiere SVG, arena e geometria del
 // renderer OfficialLiveBattle3D. NON usa FleetCardBattle.css né cards-site.
@@ -56,14 +57,13 @@ import {strategyChoicePrompts} from './fleetNext/strategyEffects.js';
 import {buildCampaignNpcDeck} from './fleetNext/npcDeck.js';
 import {readSupportCollection,equippedSupportRoster} from './fleetNext/supportCollection.js';
 import {advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
-import {fleetResolutionFxMs,releaseFleetTurnAfterEffects} from './fleetNext/turnPresentation.js';
+import {fleetResolutionSequence,releaseFleetTurnAfterEffects} from './fleetNext/turnPresentation.js';
 import {npcSupportRoster} from './fleetNext/supportCampaign.js';
 import {fleetImpactVisual} from './fleetBattleVisuals.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
-import {isAnimatedStrategyCard} from './strategyBattleTiming.js';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
@@ -655,9 +655,12 @@ export default function OfficialFleetBattle3D({
   const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
-  setLastFx({nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
+  const flow=fleetResolutionSequence(result.events,selectedCards);
+  const shots=fleetWeaponProjectiles(flow.ordinaryEvents);
+  setLastFx({shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+   ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
    selectedCards,
-   weaponShots:fleetWeaponProjectiles(result.events),
+   weaponShots:shots,berthShots:[...shots,...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
    resolvedSides:result.battle.sides});
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
@@ -670,7 +673,7 @@ export default function OfficialFleetBattle3D({
    setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
    setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
    resolutionInProgress.current=false;setResolving(false);
-  },Math.max(fleetResolutionFxMs(result.events,selectedCards),selectedIndexes.length?2450:0));
+  },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
  useEffect(()=>{
@@ -1188,7 +1191,8 @@ export default function OfficialFleetBattle3D({
  const myTurn=battle.turn==='A';
  const eclipseChosen=chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.slug==='eclissi-quantistica');
  const eclipseNeedsGuess=enemy.nextEclipsePending?.guess===null;
- const otherVisualCards=(lastFx?.selectedCards||[]).filter(entry=>!isAnimatedStrategyCard(entry.id));
+ const otherVisualCards=lastFx?.ordinaryCards||[];
+ const otherShots=lastFx?.weaponShots||[];
  return <div className="es-math-scope live-viewport" ref={viewportRef} aria-busy={resolving}>
   <div className="es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
@@ -1204,7 +1208,7 @@ export default function OfficialFleetBattle3D({
    <FleetOpponentConsole unit={enemy} ply={battle.ply} nickname={opponentNickname||battle.bossName||enemy.ships?.[0]?.name||'Avversario'}
     onInspect={vital=>setHelp({vital})}/>
    <OriginalFleetFighter side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
-    weaponShots={resolving?lastFx?.weaponShots?.filter(s=>s.who==='B'):[]}
+    weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
     selectedTarget={actualTarget} onSelectTarget={setSelectedTarget}
     canTarget={!ended&&myTurn&&!resolving} ply={battle.ply}
@@ -1212,7 +1216,7 @@ export default function OfficialFleetBattle3D({
      if(protectors.length&&!directBypass&&id!==routePartId){setMessage('Prima elimina i supporti e le macchine, oppure gioca Aggiramento.');return;}
      setSelectedVital(id);setSelectedTarget({kind:'part',id});setMessage('');
     }}}
-    impact={resolving&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
+    impact={resolving&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='A')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='A'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
@@ -1221,20 +1225,22 @@ export default function OfficialFleetBattle3D({
     <OriginalSpecialSlots side="A" contents={playerSlots} upgrades={player.exclusiveUpgrades} inspectTrap={setHelp} unit={player}/>
    </div>
    <OriginalFleetFighter side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
-    weaponShots={resolving?lastFx?.weaponShots?.filter(s=>s.who==='A'):[]}
+    weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='A'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
     onSelectVital={id=>{if(ownTargets.some(p=>p.id===id)){setSelectedOwnVital(id);setMessage('');}}}
-    impact={resolving&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
+    impact={resolving&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='B')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='B'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
+   <AttachedShadowDrones battle={battle} resolving={resolving} fx={lastFx}/>
+   {resolving&&lastFx?.shadowActions?.length>0&&<ShadowBatchBattleEffects key={lastFx.nonce} actions={lastFx.shadowActions} fx={lastFx} original={battle.sides} ply={battle.ply}/>}
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
-   {resolving&&(lastFx?.weaponShots?.length>0||otherVisualCards.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
-    key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={otherVisualCards}
-    playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.events}
+   {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
+    key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards}
+    playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.ordinaryEvents}
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
     reviewCardFacePath={reviewCardFacePath}/>}
    <FleetDeckPiles side={player}/>

@@ -1,3 +1,4 @@
+import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {card,cardRole} from './rules.js';
 import {isTrapCard} from './simpleEffects.js';
 import {supportWeaponCharge,arsenalBonus} from './newCardEffects.js';
@@ -123,8 +124,9 @@ export function projectMachineBerths(side,chosenCards=[],ply=0){
  const slots=Array(2).fill(null);
  for(const unit of side.machines||[])if(unit.hp>0&&!unit.destroyed&&unit.slot>=0&&unit.slot<2){
   const charge=supportWeaponCharge(side,unit,cardRole);
+  const displayed=shadowBaseMachine(unit,side.newGeneratorCombat&&side.componentDeteriorationFraction===0);
   const baseShot=['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot'].includes(unit.damageMode)?
-   arsenalBonus(side,unit,ply,unit.baseDamage):null;
+   arsenalBonus(side,displayed,ply,displayed.baseDamage):null;
   const designedPreview=unit.damageMode==='designed-shot'?designedWeaponPreview(side,unit,ply):null;
   slots[unit.slot]={...unit,pending:false,
    ...(baseShot!==null?{nominalDamage:baseShot}:{}),

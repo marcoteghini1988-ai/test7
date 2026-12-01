@@ -1,3 +1,5 @@
+import {playShadowBatchSound} from './shadowBatchAudio.js';
+import {playAntilightSound} from './antilightAudio.js';
 import {playCoreTargetingSound} from './coreTargetingAudio.js';
 import {playWaterWeaponSound} from './waterWeaponAudio.js';
 import {playWindWeaponSound} from './windWeaponAudio.js';
@@ -455,6 +457,8 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
 
     if(playIceWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playWaterWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
+    if(playShadowBatchSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
+    if(playAntilightSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playWindWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playCoreTargetingSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playFanFragmentSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;

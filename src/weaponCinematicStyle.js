@@ -1,3 +1,4 @@
+import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
 // Thermal Fire: six family-specific sequences, driven by real engine shots.
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
@@ -51,6 +52,7 @@ const motifs=Object.freeze({
  , 'wind-venturi-collapse':[null,'two-lane-air-suction-collapse','two-lane-air-suction-collapse','two-lane-air-suction-collapse']
 });
 const weights=Object.freeze({
+ [ANTILIGHT_KIND]:.62,
  'abyssal-compressed-water':.8,'twin-folded-water-crest':.5,'dual-feed-helical-water':.75,'tidal-spreading-water-fan':.45,
  'steering-liquid-water-jet':.42,'hydraulic-water-ram':1.05,
  'incandescent-core-orb':.95,'pyroclastic-targeting-bolt':.55,
@@ -83,9 +85,9 @@ export function weaponTravelProgress(kind,progress){
  return t;
 }
 export function cinematicStyle(profile){
- const motif=profile.kind==='magnetic-grapple'&&profile.jawRole==='b'?
+ const motif=profile.kind===ANTILIGHT_KIND?profile.sequence:profile.kind==='magnetic-grapple'&&profile.jawRole==='b'?
   profile.tier===3?'three-finger-prismatic-grip':'three-finger-steel-grip':isIceWeaponKind(profile.kind)?ICE_MOTIFS[profile.kind]:motifs[profile.kind]?.[profile.tier];
- if(!profile.approved||!motif)return null;
+ if(!profile?.approved||!motif)return null;
  return Object.freeze({motif,weight:weights[profile.kind]||1,
   // Particle budget is bounded even in a three-card resolution.
   fragments:14+profile.tier*5,smoke:7+profile.tier*2,
@@ -102,7 +104,10 @@ export function weaponHullFrame(kind,age,duration,{tier=0,direction=1,reduced=fa
   return {...zero,y:direction*k*(9+coreStage*3.6),roll:Math.sin(age*.028)*k*.068*180/Math.PI,
    pitch:direction*k*(4+coreStage),light:Math.exp(-age/135)*.85,thrust:k*(.7+coreStage*.15)};
  }
- if(kind.startsWith('ionic-')){
+ if(kind===ANTILIGHT_KIND){
+  r.x=Math.sin(t*Math.PI)*kick*2; r.y=direction*kick*5; r.roll=direction*kick*2.7;
+  r.light=.18*Math.exp(-age/130); r.lift=0;
+ }else if(kind.startsWith('ionic-')){
   r.y=direction*3.2*kick;r.roll=Math.sin(age*.023)*kick*5;r.pitch=kick*6;r.light=Math.exp(-age/95)*.6;
  }else if(kind==='gravity-maul'){
   r.y=direction*(10*kick-3*Math.sin(age/65)*tail);r.pitch=-direction*12*kick;

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 100,
+  "activeVariants": 127,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -1122,6 +1122,234 @@
           "weapon-designed-refrigerant-ariete-fosse"
         ]
       }
+    },
+    {
+      "familyId": "weapon-base-void-01",
+      "kind": "antilight-needle",
+      "label": "Ago di antiluce",
+      "elementId": "void",
+      "status": "approved",
+      "cards": [
+        {
+          "id": "weapon-base-void-01",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-void-01-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-void-01-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-void-01-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un ago nero rettilineo esce dal bordo del tiratore e oscura localmente la traiettoria. La sagoma singola acquista due veli, pieghe e infine piani prismatici.",
+        "contact": "Un solo punto di assorbimento sul bersaglio. Contro una Difesa i veli si ripiegano sullo scudo prima dello scafo.",
+        "material": "Ombra assorbente con margine sottile e velature traslucide.",
+        "sound": "Aspirazione crescente, taglio d’aria teso, chiusura grave sullo scafo o breve timbro secco sulla Difesa."
+      }
+    },
+    {
+      "familyId": "weapon-base-void-02",
+      "kind": "shadow-ash",
+      "label": "Cannone di Cenere Nera",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-base-void-02",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-void-02-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-void-02-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-void-02-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Scoria nera in rotazione dal bordo del tiratore e cenere a scia.",
+        "contact": "All’impatto il nucleo si sfalda in fiocchi e brace violetta.",
+        "material": "Scoria e cenere.",
+        "sound": "Crepitio granulare e colpo basso."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-base-void-03",
+      "kind": "shadow-blade",
+      "label": "Lama d’Eclisse Franta",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-base-void-03",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-void-03-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-void-03-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-void-03-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una mezzaluna dentata percorre un arco diagonale.",
+        "contact": "La falce si frattura in schegge curve sul bersaglio.",
+        "material": "Ombra opaca con taglienti chiari.",
+        "sound": "Taglio metallico con armoniche sfalsate."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-base-void-04",
+      "kind": "shadow-rifle",
+      "label": "Fucile del Crepuscolo Profondo",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-base-void-04",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-void-04-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-void-04-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un sottile fronte ottico attraversa la plancia.",
+        "contact": "Una lente locale inverte lo sfondo reale del bersaglio.",
+        "material": "Rifrazione e negativo ottico.",
+        "sound": "Impulso sottile ad alta frequenza."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-design-20261126-void-eclissi-quantistica",
+      "kind": "shadow-eclipse",
+      "label": "Lanciatore a Eclissi Quantistica",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-void-eclissi-quantistica",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Il disco oscurante entra dal bordo, scompare varcando la soglia e ritorna al turno segreto.",
+        "contact": "Al ritorno si richiude sul bersaglio scelto. La previsione determina il danno.",
+        "material": "Disco opaco e orbite violetto-argento.",
+        "sound": "Risonanza che si spegne alla scomparsa e ritorna al colpo."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-design-20261126-void-inversione-vitale",
+      "kind": "shadow-inversion",
+      "label": "Disgregatore a Inversione Vitale",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-void-inversione-vitale",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-design-20261126-void-inversione-vitale-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-void-inversione-vitale-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Due flussi opposti viaggiano intrecciati e cambiano ampiezza in funzione del divario reale.",
+        "contact": "I due lobi si scambiano attorno al punto d’impatto.",
+        "material": "Ombra e corrente pallida in controfase.",
+        "sound": "Due toni con variazioni di frequenza opposte."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-design-20261126-void-drone-parassita",
+      "kind": "shadow-drone",
+      "label": "Drone Parassita",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-void-drone-parassita",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-design-20261126-void-drone-parassita-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-void-drone-parassita-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Il Drone si aggancia al primo turno e rimane sul medesimo bersaglio.",
+        "contact": "Ogni prelievo realmente risolto riempie la riserva.",
+        "material": "Carapace articolato e sacca traslucida.",
+        "sound": "Ronzii e impulsi brevi scandiscono i prelievi."
+      },
+      "status": "approved"
+    },
+    {
+      "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "kind": "shadow-extractor",
+      "label": "Estrattore di Materia Oscura",
+      "elementId": "void",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-void-estrattore-materia-oscura",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un’iride raccoglie la materia. In combinazione la riserva viaggia dal Drone all’alleato.",
+        "contact": "Impulso verso l’interno nell’attacco autonomo oppure flusso di cura verso l’alleato vivo con meno HP in percentuale.",
+        "material": "Iride e gocce di materia oscura.",
+        "sound": "Tono avvolgente e risonanza ascendente in cura."
+      },
+      "status": "approved"
     }
   ],
   "workflow": [

@@ -1,5 +1,17 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Armi Ombra approvate il 1 dicembre 2026
+
+L’autore ha approvato il Perforatore dell’Antiluce e le altre sette Armi
+Ombra con tutte le 27 varianti mostrate in battaglia. I fronti esatti e
+le basi HD senza testo sono registrati in `src/fleetNext/approvedWeaponIntegration.json`
+con gli hash SHA-256. I quattro fronti del Perforatore sono WebP senza perdita.
+Sharp con `png({compressionLevel: 5})` restituisce i PNG approvati verificati
+con `approvedPngSha256`. Le scritte EN/IT sono strati indipendenti. Le due Armi
+legate ai Personaggi restano da definire. Le identità degli effetti sono in
+`docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json`.
+
+
 ## Vespa di Vetro C02 — terza Macchina Madre ufficiale, 01/12/2026
 
 L’autore ha approvato la manta Acqua nelle quattro rarità. Catalogo, Shop e

@@ -1,3 +1,4 @@
+import {SHADOW_WEAPON_FRONTS} from './shadowWeaponArt.js';
 import {WATER_WEAPON_CARD_IDS} from '../waterWeaponSpec.js';
 import {ICE_WEAPON_CARD_IDS} from '../iceWeaponSpec.js';
 import {WIND_APPROVED_CARD_IDS} from '../windCardText.js';
@@ -23,6 +24,7 @@ const METAL_FRONT_ROOT=(import.meta.env?.VITE_METAL_FRONT_ROOT||ASSET_ROOT).repl
 const CHAIN_FRONT_ROOT=(import.meta.env?.VITE_CHAIN_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 const PRECISION_FRONT_ROOT=(import.meta.env?.VITE_PRECISION_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
+ ...SHADOW_WEAPON_FRONTS,
  ...Object.fromEntries(ICE_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(WIND_APPROVED_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(WATER_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),

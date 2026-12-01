@@ -1,3 +1,4 @@
+import {SHADOW_TEXT_BASES} from './fleetNext/shadowWeaponArt.js';
 import {WATER_WEAPON_CARD_IDS} from './waterWeaponSpec.js';
 import {ICE_WEAPON_CARD_IDS} from './iceWeaponSpec.js';
 import {WIND_APPROVED_CARD_IDS} from './windCardText.js';
@@ -10,12 +11,12 @@ import {PROBE_HAMMER_CARD_IDS} from './probeHammerSpec.js';
 import {CORE_FAMILY} from './coreThunderSpec.js';
 import {STORM_CAPACITOR_CARD_IDS} from './stormCapacitorSpec.js';
 import {COMMAND_LANCE_CARD_IDS} from './commandLanceSpec.js';
-export const LOCALIZED_WEAPON_CARD_IDS=Object.freeze([CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l',...PROBE_HAMMER_CARD_IDS,...COMMAND_LANCE_CARD_IDS,...STORM_CAPACITOR_CARD_IDS,...BATCH_WEAPON_CARD_IDS,...FIRE_OVERLOAD_CARD_IDS,...THERMAL_FIRE_CARD_IDS,...FAN_FRAGMENT_CARD_IDS,...CORE_TARGETING_CARD_IDS,...WATER_WEAPON_CARD_IDS,...ICE_WEAPON_CARD_IDS,...WIND_APPROVED_CARD_IDS]);
+export const LOCALIZED_WEAPON_CARD_IDS=Object.freeze([CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l',...PROBE_HAMMER_CARD_IDS,...COMMAND_LANCE_CARD_IDS,...STORM_CAPACITOR_CARD_IDS,...BATCH_WEAPON_CARD_IDS,...FIRE_OVERLOAD_CARD_IDS,...THERMAL_FIRE_CARD_IDS,...FAN_FRAGMENT_CARD_IDS,...CORE_TARGETING_CARD_IDS,...WATER_WEAPON_CARD_IDS,...ICE_WEAPON_CARD_IDS,...WIND_APPROVED_CARD_IDS,...Object.keys(SHADOW_TEXT_BASES)]);
 export const APPROVED_STRATEGY_CARD_IDS=Object.freeze(Array.from({length:10},(_,i)=>'strategy-'+String(i+1).padStart(2,'0')));
 export const hasCardTextLayer=id=>LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
-export const cardTextBasePath=id=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/'+id+'-text-base.jpg':LOCALIZED_WEAPON_CARD_IDS.includes(id)?ASSET_ROOT+'/fleet-weapon-fronts/'+id+'-text-base.png':null;
+export const cardTextBasePath=id=>Object.hasOwn(SHADOW_TEXT_BASES,id)?SHADOW_TEXT_BASES[id]:APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/'+id+'-text-base.jpg':LOCALIZED_WEAPON_CARD_IDS.includes(id)?ASSET_ROOT+'/fleet-weapon-fronts/'+id+'-text-base.png':null;
 export const CARD_TEXT_REGIONS=Object.freeze([{left:680,top:350,width:1710,height:210},{left:1090,top:2855,width:892,height:140},
  {left:440,top:3140,width:2195,height:930},{left:1110,top:4180,width:852,height:140}]);
 

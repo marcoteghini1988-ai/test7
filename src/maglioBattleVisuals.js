@@ -1,3 +1,5 @@
+import {shadowEffectProfile} from './shadowBatchSpec.js';
+import {antilightEffectProfile,antilightVariant} from './antilightPiercerSpec.js';
 import {coreTargetingEffectProfile,coreTargetingVariant} from './coreTargetingSpec.js';
 import {waterWeaponEffectProfile,waterWeaponVariant,WATER_TWIN_GAP_MS,WATER_TRACKING_GAP_MS} from './waterWeaponSpec.js';
 import {iceWeaponEffectProfile,iceWeaponVariant} from './iceWeaponSpec.js';
@@ -72,7 +74,7 @@ export function weaponEffectProfile(id,shot){
    sound:{charge:'maglio_charge_'+['common','rare','epic','legendary'][tier],
    fire:'maglio_fire_'+['common','rare','epic','legendary'][tier],
    impact:'maglio_impact_'+['common','rare','epic','legendary'][tier]}}:{sound:null}),
-  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id),...coreTargetingEffectProfile(id,shot),...waterWeaponEffectProfile(id,shot),...windWeaponEffectProfile(id,shot,definition),...iceWeaponEffectProfile(id,tier)
+  ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id),...coreTargetingEffectProfile(id,shot),...waterWeaponEffectProfile(id,shot),...windWeaponEffectProfile(id,shot,definition),...iceWeaponEffectProfile(id,tier),...antilightEffectProfile(id),...shadowEffectProfile(id)
  };
  const salvo=approvedWeaponSalvo(id);
  const flight=salvo?.count>1?salvo.flightMs:profile.flightMs;
@@ -109,7 +111,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));

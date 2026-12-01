@@ -1,3 +1,6 @@
+import {shadowHaptic} from './shadowBatchAudio.js';
+import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
+import {antilightHaptics} from './antilightAudio.js';
 import {isCoreTargetingKind,CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 import {isWindWeaponKind} from './windWeaponSpec.js';
@@ -23,6 +26,8 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(kind?.startsWith('shadow-'))return shadowHaptic(kind.slice(7),phase,tier);
+ if(kind===ANTILIGHT_KIND)return antilightHaptics(phase,tier);
  if(isWindWeaponKind(kind))return windWeaponSoundPlan(`${kind}_${phase}_${tier}`)?.haptic||[];
  if(isIceWeaponKind(kind))return iceWeaponHaptic(kind,phase,tier);
  if(isWaterWeaponKind(kind))return waterWeaponCue(Object.keys(WATER_WEAPON_KINDS).find(k=>WATER_WEAPON_KINDS[k]===kind),phase,tier).haptic;

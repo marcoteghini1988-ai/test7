@@ -3009,6 +3009,523 @@
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "wind-venturi-collapse"
+    },
+    {
+      "id": "weapon-base-void-01",
+      "familyId": "weapon-base-void-01",
+      "rarity": "Comune",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01.webp",
+      "bytes": 8283906,
+      "sha256": "f0d567e5f14140bc40cb93c3e90cea2ff6fc3f46fd443a8b10c6d63a59b8969e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-text-base.webp",
+      "textBaseSha256": "07ef177cc5c93f3648041042b3bed445a16004a922f750d3e0a627757d1f9217",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "antilight-needle",
+      "approvedPngSha256": "2ff517dabceeba25c94edf85c066fcb0e707ae2df5c76e0e380f2b2dd3d82687"
+    },
+    {
+      "id": "weapon-base-void-01-rarity-r",
+      "familyId": "weapon-base-void-01",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-r.webp",
+      "bytes": 8650086,
+      "sha256": "60187fb486b2df721595b100b7c8fa902cf0d1dfea212824ba920c8cf80edbb7",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-r-text-base.webp",
+      "textBaseSha256": "599e00d624c93d721f657495b92700428d1e21ef3c72f9aa1e3f4d5097346067",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "antilight-needle",
+      "approvedPngSha256": "00c1a60b481a3ab0aaa6a606649965264b350e80d49ed79f3c7aabdc7a4a9dc3"
+    },
+    {
+      "id": "weapon-base-void-01-rarity-e",
+      "familyId": "weapon-base-void-01",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-e.webp",
+      "bytes": 8490518,
+      "sha256": "87d90f0e555e774877d6999de96a013d4531919cb8f3b75f6dc97af7f1acde75",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-e-text-base.webp",
+      "textBaseSha256": "3183733e0b06873db1294488390c4c54d8493397ca30d10f3f14532c7448a22c",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "antilight-needle",
+      "approvedPngSha256": "0543db4544787178d956f64bdfbb7861e94c46a5420864a0fd87223aa0cf8f4b"
+    },
+    {
+      "id": "weapon-base-void-01-rarity-l",
+      "familyId": "weapon-base-void-01",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-l.webp",
+      "bytes": 9379704,
+      "sha256": "c37cf8088506f3715debce88b632e1822768d2241b666b41a024732fb47cfeb4",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-l-text-base.webp",
+      "textBaseSha256": "a37d1907723add70c5ca477e8a68f7fce830be4fc36341b0a1a7b1918ed1572b",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "antilight-needle",
+      "approvedPngSha256": "3177d4e2a234d8f4b933ff3afcd3dd6941e8beb0e0ae5966be6d80017ad27ffb"
+    },
+    {
+      "id": "weapon-base-void-02",
+      "familyId": "weapon-base-void-02",
+      "rarity": "Comune",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02.webp",
+      "bytes": 2499770,
+      "sha256": "7b603d068658c046aa3c64fda4c899f6a46c4e745a28971414842d1eabdd54e4",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-text-base.webp",
+      "textBaseSha256": "21a6f10f4e19e0d99cf75b1ace9f5b0e70f2e7b2cf6214bb7a5d3c23455b853b",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-ash"
+    },
+    {
+      "id": "weapon-base-void-02-rarity-r",
+      "familyId": "weapon-base-void-02",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-r.webp",
+      "bytes": 2789436,
+      "sha256": "367c949310a4394756ce53a40baaaf14eca77108a8befedf62b4415e4a659a80",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-r-text-base.webp",
+      "textBaseSha256": "1d9c1f21a52d30a282b83af644e549740e377bb3af1993eff29ea2f76eb43807",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-ash"
+    },
+    {
+      "id": "weapon-base-void-02-rarity-e",
+      "familyId": "weapon-base-void-02",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-e.webp",
+      "bytes": 3037054,
+      "sha256": "bf2c142afa2dd066933f79912ef1c940c4f8378d523562496fa5ec53ddd8005f",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-e-text-base.webp",
+      "textBaseSha256": "e6e9d96f71fb778024d7f67c3c009370c300dcfa0b7ef766e15ef2d1d31013fa",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-ash"
+    },
+    {
+      "id": "weapon-base-void-02-rarity-l",
+      "familyId": "weapon-base-void-02",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-l.webp",
+      "bytes": 3184462,
+      "sha256": "07f1c0a2bf552fc80b8710c710990428611eae5783d67758c2ed557300c8704d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-l-text-base.webp",
+      "textBaseSha256": "3de82b1d25242d2eb453750fb61ab1beaf737fa7b078b8b09bf297dd9baba8f0",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-ash"
+    },
+    {
+      "id": "weapon-base-void-03",
+      "familyId": "weapon-base-void-03",
+      "rarity": "Comune",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03.webp",
+      "bytes": 2493376,
+      "sha256": "e0673c78471ad4d070f618ea639c3e80a36721c77ff476604b9daf4a925b498d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-text-base.webp",
+      "textBaseSha256": "a95556421c566d80a526ba1fcc54abe662a4471161b0868c21ebb83587cf1aab",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-blade"
+    },
+    {
+      "id": "weapon-base-void-03-rarity-r",
+      "familyId": "weapon-base-void-03",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-r.webp",
+      "bytes": 2886960,
+      "sha256": "cf1cf05c00a04f7057e6446a931b97b4ff33cac64b9b80cb034fe9bd7d9fb251",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-r-text-base.webp",
+      "textBaseSha256": "109c393d02beead05acf99dbcecca003d3a1f2e565fecc7251fba6f99d9d86e1",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-blade"
+    },
+    {
+      "id": "weapon-base-void-03-rarity-e",
+      "familyId": "weapon-base-void-03",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-e.webp",
+      "bytes": 2825592,
+      "sha256": "728654ebe05471b6eb4c7adaab5a4f5a937733e3cb54e4f7a4cf7a0ac123cc6a",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-e-text-base.webp",
+      "textBaseSha256": "f30959abe2d45b598da6d1cb6e9caab83b81d418d7165142de8a69b913e3dfe9",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-blade"
+    },
+    {
+      "id": "weapon-base-void-03-rarity-l",
+      "familyId": "weapon-base-void-03",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-l.webp",
+      "bytes": 3163730,
+      "sha256": "32b891cbe1e896ba8f8bde66c6981c78c913155ad0c49991c96e76b7399d1c07",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-l-text-base.webp",
+      "textBaseSha256": "f2ff2d1b8766cfb40c61c990c3f43470b2855456255340d34b75882279a9890a",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-blade"
+    },
+    {
+      "id": "weapon-base-void-04",
+      "familyId": "weapon-base-void-04",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04.webp",
+      "bytes": 2407960,
+      "sha256": "f7ffbb26db5e2b141177f3243bb7d74ec6a5bafb4ab665490e4d0679191ed28d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-text-base.webp",
+      "textBaseSha256": "2ddd93f23bd910c44ce2666c08a9c540bece8ab99eec1f45c696af3de60f05aa",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-rifle"
+    },
+    {
+      "id": "weapon-base-void-04-rarity-e",
+      "familyId": "weapon-base-void-04",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-e.webp",
+      "bytes": 2649712,
+      "sha256": "2e29f4d7ffa79be32c88eb4a29339d2f9df2bcad3285e29d25ae95cb966ac91f",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-e-text-base.webp",
+      "textBaseSha256": "96e66e32f2a19222f868565f6f56934068cc0faf23f35673b094ba5b4d40152c",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-rifle"
+    },
+    {
+      "id": "weapon-base-void-04-rarity-l",
+      "familyId": "weapon-base-void-04",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-l.webp",
+      "bytes": 3225494,
+      "sha256": "c698eb43b7545d13045f14261cc044de18f5d4883c62df484ef76de3cadfe6d2",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-l-text-base.webp",
+      "textBaseSha256": "d59fddc26e60feb11a0e634ff54f4f2aa805194f7dc8e47cf8dc04a55a07dc36",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-rifle"
+    },
+    {
+      "id": "weapon-design-20261126-void-eclissi-quantistica",
+      "familyId": "weapon-design-20261126-void-eclissi-quantistica",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica.webp",
+      "bytes": 2620262,
+      "sha256": "6f737070cda9fb4943715288fc6fed73919499077e66ba07b456a6fc685794bb",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-text-base.webp",
+      "textBaseSha256": "c26e6760052c0e703e9b48ee989c8c3cdbbf27e964ccc428c4c07853102cdcd1",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-eclipse"
+    },
+    {
+      "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-e",
+      "familyId": "weapon-design-20261126-void-eclissi-quantistica",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-e.webp",
+      "bytes": 2842514,
+      "sha256": "fa0dcf5cc69001687ea9b71d0d9063a1e09a7afb6617a90fa4f9cb92f6a1862d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-e-text-base.webp",
+      "textBaseSha256": "83a48465db0e096f8fe72443835d655b826b2ecd4c87bc091f2861dec9a7c7cb",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-eclipse"
+    },
+    {
+      "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-l",
+      "familyId": "weapon-design-20261126-void-eclissi-quantistica",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-l.webp",
+      "bytes": 3416736,
+      "sha256": "fe071995185ec05c9a5b834e894c9c30739a5a7dd1fd9af19756935278159679",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-l-text-base.webp",
+      "textBaseSha256": "c65153b2157bfd32e15d736be62b31a615c9a0605e95500a2aa2c25f955c3344",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-eclipse"
+    },
+    {
+      "id": "weapon-design-20261126-void-inversione-vitale",
+      "familyId": "weapon-design-20261126-void-inversione-vitale",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale.webp",
+      "bytes": 2825304,
+      "sha256": "26f6f403e63ee5c7e24ca1a889a66aa8df3d665d208a0e748b0b79edc0373d62",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-text-base.webp",
+      "textBaseSha256": "dadc8720d426dc7d68607d2811646d01868b63b17709e70d15bfe8c4adf76b77",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-inversion"
+    },
+    {
+      "id": "weapon-design-20261126-void-inversione-vitale-rarity-e",
+      "familyId": "weapon-design-20261126-void-inversione-vitale",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-e.webp",
+      "bytes": 3106002,
+      "sha256": "b183b6650c03c4b776d73add5cfbf349acfa53c51448fae4e33f5c14e5a531ab",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-e-text-base.webp",
+      "textBaseSha256": "77c81304d63aa6446700825ec835c735684efc2c87db6ca6a5e48b1d4ec4612b",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-inversion"
+    },
+    {
+      "id": "weapon-design-20261126-void-inversione-vitale-rarity-l",
+      "familyId": "weapon-design-20261126-void-inversione-vitale",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-l.webp",
+      "bytes": 3492936,
+      "sha256": "87ba3bb899b8b2c443033ec16c550bb50f0863f8e8280b307b652f8ff288dec5",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-l-text-base.webp",
+      "textBaseSha256": "9795e395955e97b59f6d09b559fa2626584214126c3efa023f14b3edb0171feb",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-inversion"
+    },
+    {
+      "id": "weapon-design-20261126-void-drone-parassita",
+      "familyId": "weapon-design-20261126-void-drone-parassita",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita.webp",
+      "bytes": 2457936,
+      "sha256": "0de98e8ecae5679a182a396e97b0ccbef1324c065e363c30ecfd0959716baa94",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-text-base.webp",
+      "textBaseSha256": "062605b53d9a536777b16335a77014d4f562752aa5b90d9649312333abc05786",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-drone"
+    },
+    {
+      "id": "weapon-design-20261126-void-drone-parassita-rarity-e",
+      "familyId": "weapon-design-20261126-void-drone-parassita",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-e.webp",
+      "bytes": 2830058,
+      "sha256": "ef88656554804492d2a2cf7af4fc982db361e6ea8cf828fc409b16a5263288bd",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-e-text-base.webp",
+      "textBaseSha256": "e0cf5b9a108088e174fa21c8487b115faadc91207eed89aecb08a71cb0d85107",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-drone"
+    },
+    {
+      "id": "weapon-design-20261126-void-drone-parassita-rarity-l",
+      "familyId": "weapon-design-20261126-void-drone-parassita",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-l.webp",
+      "bytes": 3301776,
+      "sha256": "41dfc43dd609f23089cef38b982b0fbb72ccbf42a09b61cfa7c5548e62ba630b",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-l-text-base.webp",
+      "textBaseSha256": "633b7ca6ed441c4ad28db9626addd97c54f6737dc5aa3ae2e274143089f56269",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-drone"
+    },
+    {
+      "id": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "rarity": "Rara",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura.webp",
+      "bytes": 2454504,
+      "sha256": "21fb48af1dc8bef0b59b20a9302c0761012872e24b65fadb0a71e7ef67f1a936",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-text-base.webp",
+      "textBaseSha256": "30f5df1eb9a45d01f154408cbb3324360e5ff8dd992d8f48bfedc349f2ebac9f",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-extractor"
+    },
+    {
+      "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-e",
+      "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "rarity": "Epica",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e.webp",
+      "bytes": 3089240,
+      "sha256": "03cba219467d978c572ab4e6f4d4c270560437c59cefa8feb27aea265156c0bc",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e-text-base.webp",
+      "textBaseSha256": "4716139fe8e9c12de33c269c6498556bccf8e98bedcb0ffd6ffe291e4ea9c60a",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-extractor"
+    },
+    {
+      "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-l",
+      "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "rarity": "Leggendaria",
+      "elementId": "void",
+      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l.webp",
+      "bytes": 3449172,
+      "sha256": "33f14b7b8fc53c7293db2f1d3c9e72568509c2922bc984855705db14f8d38224",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l-text-base.webp",
+      "textBaseSha256": "ff8e12c83980c085c6a046d360f0a77ab4a695bb56470f59fd0f06588cb298a9",
+      "integrationRequested": true,
+      "battleEffectApproved": true,
+      "kind": "shadow-extractor"
     }
   ],
   "rulesConfirmed": {

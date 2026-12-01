@@ -289,7 +289,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     const unit=selfFleet(side).filter(u=>alive(u)&&u.hp<u.maxHp).sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0];
     if(unit&&stored>0){
      const amount=Math.min(stored,unit.maxHp-unit.hp);unit.hp+=amount;
-     event(b,ctx.who,events,m,h,'next-weapon-heal',{targetId:unit.id,actualHealing:amount,storedHp:stored});
+     event(b,ctx.who,events,m,h,'next-weapon-heal',{targetId:unit.id,actualHealing:amount,storedHp:stored,droneTarget:drone.nextDroneTarget});
     }break;
    }
    case 'massa-inerziale':
@@ -381,6 +381,6 @@ export function releaseNextEclipse(b,ctx,events,order,h){
  event(b,ctx.who,events,m,h,'next-weapon-eclipse-reveal',{chosenDelay:pending.chosenDelay,guess:pending.guess,
   correct,nominalDamage:nominal,actualDamage:r.damage||0,targetId:r.target?.unit.id});
  event(b,ctx.who,events,m,h,'next-weapon-shot',{pattern:profile(m).pattern,stage:1,actualDamage:r.damage||0,
-  impacts:target?[{targetKind:r.target?.kind,targetId:r.target?.unit.id,nominalDamage:nominal,actualDamage:r.damage||0}]:[]});
+  impacts:target?[{targetKind:r.target?.kind,targetId:r.target?.unit.id,nominalDamage:nominal,actualDamage:r.damage||0,defenseBlocked:!!r.blocked}]:[]});
  return out;
 }

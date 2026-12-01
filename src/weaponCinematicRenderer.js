@@ -1,3 +1,5 @@
+import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
+import {drawAntilight} from './antilightPiercerRenderer.js';
 import {isCoreTargetingKind,coreTargetingVisualHit} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {isIceWeaponKind} from './iceWeaponSpec.js';
@@ -621,6 +623,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(p.kind===ANTILIGHT_KIND){drawAntilight(air,e,elapsed,reduced,contactPose);return;}
  if(isWindWeaponKind(p.kind)){const point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});
   drawWindWeaponFlight(air,p,e.shot,elapsed,e.from,e.to,{reduced});
   drawWindWeaponContact(air,p,e.shot,elapsed-p.flightMs,point,{reduced});return;}

@@ -1,3 +1,4 @@
+import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {rememberLastWeapon,prepareHolographicReplica,restoreHolographicReplica,prepareHolographicProjection,
  hologramDisplayEscorts,hologramSelectedEscort,hologramGuardUnits,hologramCombatEscorts,interceptHologramHit} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
@@ -3441,12 +3442,16 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
    selected&&(!guards.length||!['part','module'].includes(selected.kind))?selected:
    guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
    selectedEnemyTarget(enemy,{targetKind:'part',targetId:'weapons'},b.ply);
-  const nominal=Number(machine.baseDamage)||0;
-  const effective=arsenalBonus(side,machine,b.ply,nominal);
+  const printed=shadowBaseMachine(machine,b.strategicNoDeterioration);
+  const nominal=Number(printed.baseDamage)||0;
+  const effective=arsenalBonus(side,printed,b.ply,nominal);
   const blocked=side.fireBlocked||side.fireDisabledUntil>b.ply;
   const old=ctx.attackElement;ctx.attackElement=machine.weaponElementId;
+  const previousVisualSource=ctx.visualWeaponCardId;
+  if (printed!==machine) ctx.visualWeaponCardId=machine.sourceCardId;
   const hit=!target||!effective||blocked?{damage:0,target,blocked:true}:
    linceHit(b,ctx,events,target,effective,machine.sourceCardId,order,polar,0);
+  if(printed!==machine)ctx.visualWeaponCardId=previousVisualSource;
   record(hit);
   const prior=enemy.cryoCrystal;
   const opposed=polar&&prior&&prior.owner===ctx.who&&
