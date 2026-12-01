@@ -7,7 +7,8 @@ import {cardTextName} from './cardTextPresentation.js';
 import './index.css';
 
 const query=new URLSearchParams(location.search);
-const selected=STRATEGY_REVIEW_CASES.includes(Number(query.get('case')))?Number(query.get('case')):1;
+const requested=query.get('case');
+const selected=STRATEGY_REVIEW_CASES.find(i=>String(i)===requested)??1;
 const capture=query.has('capture');
 document.body.style.cssText='margin:0;background:#050a12;color:#f7d8af;font-family:system-ui;';
 const root=document.querySelector('#root');

@@ -2,10 +2,10 @@
 // Le coordinate sono quelle della plancia ufficiale (450 × 800).
 const position=who=>who==='B'?{
  deck:[370,140],discard:[80,140],hand:[225,115],enemyDeck:[370,548],enemyDiscard:[80,548],enemyHand:[225,650],
- ownSlots:[[185,217],[266,217]],enemySlots:[[185,583],[266,583]],terrain:[225,400]
+ ownSlots:[[185,217],[266,217]],enemySlots:[[185,583],[266,583]],terrain:[225,400],energy:[395,308]
 }:{
  deck:[370,548],discard:[80,548],hand:[225,714],enemyDeck:[370,140],enemyDiscard:[80,140],enemyHand:[225,215],
- ownSlots:[[185,583],[266,583]],enemySlots:[[185,217],[266,217]],terrain:[225,400]
+ ownSlots:[[185,583],[266,583]],enemySlots:[[185,217],[266,217]],terrain:[225,400],energy:[395,492]
 };
 const route=(id,from,via,to,options={})=>id?{
  id,from,via,to,delay:0,duration:2.7,origin:'face',destination:'face',...options
@@ -16,11 +16,13 @@ const fan=(count,y)=>Array.from({length:count},(_,i)=>[
 ]);
 
 export function strategyCardScene(event){
- const number=Number(event?.cardId?.slice(-2));
+ const parsed=/^strategy-(\d{2})(?:-([crel]))?$/.exec(event?.cardId||'');
+ const number=Number(parsed?.[1]),tier=parsed?.[2]||null;
  const who=event?.who||'A',p=position(who);
  const f=(count,y=430)=>fan(count,y);
  let routes=[];
  let opponentHand=null,shuffle=null,terrainDeploy=null,discardSpread=null;
+ let timerChanges=null,turnMarkers=0,suspendedCards=null;
  switch(number){
   case 1:{const drawn=event.drawn||[];
    routes=drawn.map((id,i)=>route(id,p.deck,f(drawn.length,430)[i],
@@ -129,7 +131,70 @@ export function strategyCardScene(event){
   case 27:routes=[route(event.selectedId,p.discard,[180,420],p.terrain,
    {key:'deploy-shared-terrain',selected:true,duration:3.3})];
    terrainDeploy=event.selectedId;break;
+  case 28:{const recycled=event.recycledIds||[];
+   const places=fan(recycled.length,405).map(([x,y],i)=>[
+    225+(i-(recycled.length-1)/2)*Math.min(50,280/Math.max(1,recycled.length-1)),y]);
+   routes=[...recycled.map((id,i)=>route(id,p.discard,places[i],p.deck,
+    {key:`recycle-${i}`,destination:'deck',delay:i*.045,duration:2.9})),
+    ...(event.drawn||[]).map((id,i)=>route(id,p.deck,[225,415],p.hand,
+     {key:`recycled-draw-${i}`,origin:'deck',selected:true,delay:2.45,duration:2.25}))];
+   shuffle=p.deck;break;}
+  case 29:routes=[route(event.selectedId,p.deck,[225,410],p.hand,
+   {key:'fusion-support-search',origin:'deck',selected:true,duration:3.85})];
+   shuffle=p.deck;break;
+  case 30:routes=[route(event.terrainCardId,p.terrain,[225,370],
+   event.terrainOwner===who?p.discard:p.enemyDiscard,
+   {key:'shared-terrain-removal',selected:true,duration:3.7})];break;
+  case 31:{const active=event.activeWeapons||[];
+   routes=active.map((entry,i)=>{
+    const at=p.ownSlots[entry.slot]||p.ownSlots[i%2];
+    return route(entry.cardId,at,[175+i*95,434],at,
+     {key:`first-shot-boost-${i}`,selected:true,boost:true,
+      boostLabel:'+20',boostSubtitle:'PRIMO COLPO · 3 TURNI',delay:i*.2,duration:3.5});
+   });turnMarkers=event.turns||3;break;}
+  case 32:{const seen=event.seen||[],energies=[...(event.energy||[])],
+    weapons=[...(event.Weapons||[])],active=energies.length>0;
+   let weaponIndex=0,energyIndex=0;
+   routes=seen.map((id,i)=>{
+    const e=active?energies.indexOf(id):-1,w=active?weapons.indexOf(id):-1;
+    if(e>=0){energies.splice(e,1);const at=energyIndex++;
+     return route(id,p.deck,fan(seen.length,406)[i],
+      [p.energy[0]-at*19,p.energy[1]],
+      {key:`charge-${i}`,origin:'deck',selected:true,delay:i*.07,duration:3.55});}
+    if(w>=0){weapons.splice(w,1);const at=weaponIndex++;
+     return route(id,p.deck,fan(seen.length,406)[i],p.ownSlots[at%2],
+      {key:`fire-setup-${i}`,origin:'deck',selected:true,delay:i*.07,duration:3.2});}
+    return route(id,p.deck,fan(seen.length,406)[i],p.deck,
+     {key:`shuffle-back-${i}`,origin:'deck',destination:'deck',
+      delay:i*.07,duration:3.55});
+   });
+   if(active)routes.push(...(event.Weapons||[]).map((id,i)=>route(id,
+    p.ownSlots[i%2],[225,425],p.discard,
+    {key:`fired-to-discard-${i}`,selected:true,delay:2.75+i*.15,duration:2.25})));
+   shuffle=p.deck;break;}
+  case 33:{const ids=event.discardedEnergyIds||{};
+   const all=[...(ids[who]||[]).map((id,i)=>({id,i,own:true})),
+    ...(ids[who==='A'?'B':'A']||[]).map((id,i)=>({id,i,own:false}))];
+   routes=all.map(({id,i,own},index)=>{
+    const from=own?p.discard:p.enemyDiscard;
+    return route(id,from,[205+(index%4)*27,395+(i%2)*18],from,
+     {key:`energy-count-${index}`,selected:true,delay:index*.07,duration:3.8});
+   });timerChanges=(event.affected||[]).map(x=>({...x,seconds:event.seconds}));break;}
+  case 34:{if(event.kind==='strategy-return'){
+    routes=(event.returnCards||[]).map((entry,i)=>route(entry.cardId,
+     [185+i*80,388],[185+i*80,360],p.enemySlots[entry.slot]||p.enemySlots[i%2],
+     {key:`weapon-restore-${i}`,selected:true,duration:3.25}));
+   }else{
+    const affected=event.affectedCards||[];
+    routes=affected.map((entry,i)=>route(entry.cardId,
+     p.enemySlots[entry.slot]||p.enemySlots[i%2],[185+i*80,385],
+     tier==='l'?p.enemyDiscard:[185+i*80,385],
+     {key:`weapon-${tier==='l'?'discard':'suspend'}-${i}`,selected:true,
+      duration:3.75}));
+    suspendedCards=tier==='l'?null:affected.map(x=>x.cardId);
+   }break;}
   default:break;
  }
- return {number,who,p,routes:valid(routes),opponentHand,shuffle,terrainDeploy,discardSpread};
+ return {number,tier,who,p,routes:valid(routes),opponentHand,shuffle,
+  terrainDeploy,discardSpread,timerChanges,turnMarkers,suspendedCards};
 }

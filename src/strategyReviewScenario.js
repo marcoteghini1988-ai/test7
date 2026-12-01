@@ -9,7 +9,8 @@ const ENERGY='energy-plasma';
 const TERRAIN='ET-PLASMA-ATT-C';
 const CHARACTER='ex-c01-01';
 export const STRATEGY_REVIEW_CASES=Object.freeze([
- 1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27
+ 1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27,
+ 28,29,30,31,32,33,'34-c','34-r','34-e','34-l'
 ]);
 const baseDeck=Array.from({length:40},(_,i)=>[
  'strategy-01','strategy-03',WEAPON,OTHER_WEAPON][i%4]);
@@ -18,13 +19,13 @@ const baseDeck=Array.from({length:40},(_,i)=>[
 // renderer alternativo: i click passano da OfficialFleetBattle3D e dal motore.
 export function strategyReviewBattle(number){
  if(!STRATEGY_REVIEW_CASES.includes(number))throw Error('Strategia sconosciuta');
- const battle=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,
+ const battle=createFleetNextBattle({shipA:'N00',shipB:'C02',levelA:1,levelB:1,
   raritaA:'Comune',raritaB:'Comune',deckA:baseDeck,deckB:baseDeck,
   supportRosterB:number===8?[
    {supportId:'support-model-n00',instanceId:'strategy-review-support-0',slot:0},
    {supportId:'support-model-c01',instanceId:'strategy-review-support-1',slot:1}
   ]:null,
-  mode:'pvp',seed:20261201+number,nowMs:Date.now(),
+  mode:'pvp',seed:20261201+STRATEGY_REVIEW_CASES.indexOf(number),nowMs:Date.now(),
   ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true});
  const me=battle.sides.A,foe=battle.sides.B;
  const id=`strategy-${String(number).padStart(2,'0')}`;
@@ -66,5 +67,41 @@ export function strategyReviewBattle(number){
   foe.machines.push(slotted(OTHER_WEAPON,'review:opponent-weapon'));
  }
  if(number===26)foe.discard=[OTHER_WEAPON,ENERGY];
+ const slotted=(cardId,slot,label)=>{
+  const w=card(cardId),spec=w.effectSpec;return {
+   id:label,slot,name:w.name,sourceCardId:cardId,source:label,
+   hp:spec.hp||80,maxHp:spec.hp||80,power:spec.power||0,
+   damageMode:spec.damageMode||null,weaponElementId:spec.elementId,
+   baseDamage:spec.baseDamage||null,weaponProfile:spec.weaponProfile||null,
+   shotCount:spec.shotCount||1,deployedPly:-2,untilPly:99,destroyed:false
+  };
+ };
+ if(number===28)me.discard=[WEAPON,OTHER_WEAPON,TERRAIN];
+ if(number===29){
+  me.deck=['fusion-ship-n00',...me.deck];
+  me.escorts=[{id:'review:legendary-support',slot:0,hp:100,maxHp:100,
+   supportRarity:'Leggendaria',supportLevel:5,linked:true,destroyed:false,fused:false}];
+ }
+ if(number===30)battle.terrain={id:TERRAIN,cardId:TERRAIN,owner:'B',startedPly:-1};
+ if(number===31)me.machines=[
+  slotted(WEAPON,0,'review:boost-weapon-a'),
+  slotted(OTHER_WEAPON,1,'review:boost-weapon-b')];
+ if(number===32){
+  me.machines=[];
+  me.deck=[ENERGY,WEAPON,OTHER_WEAPON,TERRAIN,CHARACTER,...baseDeck.slice(0,20)];
+ }
+ if(number===33){
+  me.discard=[ENERGY,ENERGY,ENERGY];
+  foe.discard=[ENERGY,ENERGY,ENERGY];
+  for(const side of [me,foe]){
+   side.componentElapsedSeconds=0;
+   side.componentTimers=Object.fromEntries(['weapons','command','bridge'].map((part,i)=>
+    [part,{running:true,initialSeconds:100+i*20,
+     remainingSeconds:100+i*20,expired:false}]));
+  }
+ }
+ if(typeof number==='string'&&number.startsWith('34-'))foe.machines=[
+  slotted(WEAPON,0,'review:suspended-weapon-a'),
+  slotted(OTHER_WEAPON,1,'review:suspended-weapon-b')];
  return battle;
 }

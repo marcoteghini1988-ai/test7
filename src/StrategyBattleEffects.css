@@ -153,3 +153,20 @@
   animation-duration:.01ms!important;animation-delay:0ms!important;opacity:1;
  }
 }
+
+.es-math-scope .f3d-original-arena .strategy-fx--31 .strategy-fx-buff{min-width:76px}
+.es-math-scope .f3d-original-arena .strategy-fx--31 .strategy-fx-buff small{font-size:6px;line-height:8px}
+.es-math-scope .f3d-original-arena .strategy-fx-timers>span{
+ position:absolute;z-index:3;min-width:88px;padding:4px 5px;
+ border:1px solid #dcb0ff;border-radius:4px;background:#1a2039ee;
+ color:#f6e8ff;font-size:7px;line-height:11px;text-align:center;
+ box-shadow:0 3px 9px #000b;animation:strategy-fx-timer-drop var(--strategy-total,4.88s) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-timers strong{
+ display:block;color:#ffdd73;font-size:12px;
+}
+@keyframes strategy-fx-timer-drop{
+ 0%,28%{opacity:0;transform:translateY(-13px)}
+ 40%,82%{opacity:1;transform:translateY(0)}
+ 100%{opacity:0;transform:translateY(8px)}
+}

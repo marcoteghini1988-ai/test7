@@ -34,6 +34,18 @@ function detail(number,event){
    'Le due Armi negli slot si scambiano fino alla fine del turno avversario';
   case 26:return `${name(event.selectedId)} dagli scarti avversari alla tua mano`;
   case 27:return `${name(event.selectedId)} dagli scarti allo slot Terreno condiviso`;
+  case 28:return `${event.recycledIds?.length||0} carte dagli scarti nel mazzo · una pescata`;
+  case 29:return `${name(event.selectedId)} dal mazzo alla mano per la fusione`;
+  case 30:return `${name(event.terrainCardId)} dallo slot condiviso agli scarti del proprietario`;
+  case 31:return `Primo colpo di ogni Arma +${event.amount||20} HP per ${event.turns||3} turni`;
+  case 32:return event.energy?.length?
+   `${event.energy.length} Energia attivata · ${event.Weapons?.length||0} Armi sparano e vanno negli scarti`:
+   'Nessuna Energia: cinque carte rimischiate nel mazzo';
+  case 33:return `${event.energyCards||0} Energie negli scarti · −${event.seconds||0}s ai componenti attivi`;
+  case 34:return event.kind==='strategy-return'?
+   `${event.returnCards?.length||0} Armi tornano negli slot dopo i turni di sospensione`:
+   event.tier===4?`${event.count||0} Armi negli scarti dell’avversario`:
+   `${event.count||0} Armi sospese per ${event.tier||1} turno/i avversari`;
   default:return '';
  }
 }
@@ -56,7 +68,7 @@ function TravelingCard({route}){
    <span className="strategy-fx-card-front">{route.hidden?<FleetPileCardBack/>:<FleetPileCardFace id={route.id}/>}</span>
    <span className="strategy-fx-card-back"><FleetPileCardBack/></span>
   </div>
-  {route.boost&&<strong className="strategy-fx-buff">+20<br/><small>SUPPORTI</small></strong>}
+  {route.boost&&<strong className="strategy-fx-buff">{route.boostLabel||'+20'}<br/><small>{route.boostSubtitle||'SUPPORTI'}</small></strong>}
  </div>;
 }
 
@@ -86,6 +98,19 @@ function OpponentHand({hand}){
   <span className="strategy-fx-opponent-label" style={{top:`${hand.places[0][1]+50}px`}}>
    MANO AVVERSARIA
   </span>
+ </div>;
+}
+
+const componentLabel={weapons:'Arsenale',command:'Centralina',bridge:'Plancia'};
+function TimedComponents({changes,position}){
+ if(!changes?.length)return null;
+ return <div className="strategy-fx-timers" data-strategy-timers={changes.length}>
+  {changes.map(({side,component,seconds},i)=><span key={side+component+i}
+   style={{left:`${(side==='A'?position.ownSlots:position.enemySlots)[i%2][0]-45}px`,
+    top:`${(side==='A'?position.ownSlots:position.enemySlots)[i%2][1]-100}px`}}
+   data-strategy-timer={side+':'+component}>
+   {side==='A'?'TU':'AVVERSARIO'} · {componentLabel[component]||component}<strong>−{seconds}s</strong>
+  </span>)}
  </div>;
 }
 
@@ -119,6 +144,7 @@ export default function StrategyBattleEffects({fx}){
   <ShufflingCards at={scene.shuffle}/>
   {scene.routes.map((route,i)=><TravelingCard key={route.key+':'+i} route={route}/>)}
   <TerrainDeployment id={scene.terrainDeploy} at={scene.p.terrain}/>
+  <TimedComponents changes={scene.timerChanges} position={scene.p}/>
   <div className="strategy-fx-active" data-strategy-active-card={event.cardId}
    style={{'--fx-enter-y':scene.who==='B'?'-170px':'360px'}}>
    <span className="strategy-fx-active-face"><FleetPileCardFace id={event.cardId}/></span>

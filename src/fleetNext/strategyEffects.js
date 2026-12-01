@@ -119,7 +119,7 @@ function asVirtualWeapon(b,who,id,index){
   shotCount:s.shotCount||1,extraDamage:s.extraDamage||0,maxExtraShots:s.maxExtraShots||0,
   weaponProfile:s.weaponProfile||null,deployedPly:b.ply,untilPly:b.ply+1,destroyed:false};
 }
-function suspendZone(b,who,zone,tier){
+function suspendZone(b,who,zone,tier,sourceCardId=null){
  const foe=b.sides[opponent(who)];
  const cards=zone==='weapons'?(foe.machines||[]).filter(m=>m.hp>0&&!m.destroyed):
   zone==='character'?(foe.commander?[foe.commander]:[]):
@@ -142,7 +142,7 @@ function suspendZone(b,who,zone,tier){
   }
  }return cards.length;}
  foe.strategySuspensions??=[];
- foe.strategySuspensions.push({zone,cards,protections,reactions,
+ foe.strategySuspensions.push({zone,cards,protections,reactions,sourceCardId,originActor:who,
   returnAtPly:b.ply+2*tier,suspendedAtPly:b.ply});
  return cards.length;
 }
@@ -182,6 +182,10 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
    if(effect.untilPly!=null)effect.untilPly+=paused;
   side.protections.push(...(entry.protections||[]));
   side.reactions.push(...(entry.reactions||[]));
+  if(entry.zone==='weapons'&&/^strategy-34-[cre]$/.test(entry.sourceCardId||'')&&events&&emit)
+   events.push(emit(b,entry.originActor||who,'strategy-return',
+    'Le Armi sospese tornano negli slot',{cardId:entry.sourceCardId,
+     returnCards:entry.cards.map(item=>({cardId:item.sourceCardId||item.id,slot:item.slot,owner:who}))}));
  }
  side.strategySuspensions=(side.strategySuspensions||[]).filter(entry=>entry.returnAtPly>b.ply);
  if(side.strategySwappedWeapons?.returnAtPly<=b.ply){
@@ -296,12 +300,19 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     }else side.discard.push(id);}result=note('Terrain replayed',{selectedId:id});break;}
   case 28:{const cards=[...side.discard];side.discard=[];side.deck=shuffleFleetCards([...side.deck,...cards],b);
    side.deckShuffle={serial:(side.deckShuffle?.serial||0)+1,cards,ply:b.ply,round:b.round};
-   result=note('discard shuffled and one drawn',{recycled:cards.length,drawn:draw(b,side,1)});break;}
+   result=note('discard shuffled and one drawn',{recycled:cards.length,recycledIds:cards,
+    drawn:draw(b,side,1)});break;}
   case 29:{const ids=side.deck.filter(isFusion),id=selected(choice,'pick',ids);
-   takeFromDeck(b,side,id);result=note('Fusion Support searched',{selectedId:id});break;}
+   takeFromDeck(b,side,id);result=note('Fusion Support searched',{selectedId:id,
+    eligibleSupportId:side.escorts?.find(e=>e.hp>0&&!e.destroyed&&!e.fused&&
+     (e.supportRarity==='Leggendaria'||e.supportLevel>=5))?.id||null});break;}
   case 30:{const old=b.terrain;if(old?.cardId&&['A','B'].includes(old.owner))b.sides[old.owner].discard.push(old.cardId);
-   b.terrain=old?.underlying||{id:null};result=note('shared Terrain removed',{terrainId:old?.id||null});break;}
-  case 31:side.strategyWeaponBoost={untilPly:b.ply+6,amount:20,used:{}};result=note('Weapons gain 20 HP on first firing for three own turns');break;
+   b.terrain=old?.underlying||{id:null};result=note('shared Terrain removed',{
+    terrainId:old?.id||null,terrainCardId:old?.cardId||null,terrainOwner:old?.owner||null});break;}
+  case 31:side.strategyWeaponBoost={untilPly:b.ply+6,amount:20,used:{}};
+   result=note('Weapons gain 20 HP on first firing for three own turns',{
+    activeWeapons:side.machines.filter(m=>m.hp>0&&!m.destroyed&&!m.strategyVirtual)
+     .map(m=>({cardId:m.sourceCardId,slot:m.slot})),turns:3,amount:20});break;
   case 32:{const seen=side.deck.splice(0,5),energy=seen.filter(isEnergy);
    if(energy.length){const fired=seen.filter(isWeapon);
     for(const id of energy)chargeElementalEnergy(side,element(id),id,{allowAnyElement:true});
@@ -309,7 +320,10 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     side.deck=shuffleFleetCards([...side.deck,...seen.filter(id=>!isEnergy(id)&&!isWeapon(id))],b);
     result=note('Energy activated; revealed Weapons fire',{seen,energy,Weapons:fired});
    }else{side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('no Energy; five cards shuffled back',{seen});}break;}
-  case 33:{const energy=[...side.discard,...foe.discard].filter(isEnergy).length,seconds=Math.min(30,energy*5),affected=[];
+  case 33:{const discardedEnergyIds={A:b.sides.A.discard.filter(isEnergy),
+    B:b.sides.B.discard.filter(isEnergy)};
+   const energy=discardedEnergyIds.A.length+discardedEnergyIds.B.length;
+   const seconds=Math.min(30,energy*5),affected=[];
    for(const [key,target] of Object.entries(b.sides)){
     const active=Object.entries(target.componentTimers||{}).filter(([,t])=>!t.expired&&t.remainingSeconds>0)
      .sort((a,z)=>a[1].remainingSeconds-z[1].remainingSeconds)[0];
@@ -317,10 +331,14 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     active[1].initialSeconds=Math.max(0,active[1].initialSeconds-seconds);
     advanceTimedComponents(target,target.componentElapsedSeconds||0,{drainFraction:0});
     affected.push({side:key,component:active[0],seconds});
-   }result=note('timed components struck',{energyCards:energy,seconds,affected});break;}
-  case 34:case 35:case 36:case 37:{const count=suspendZone(b,who,def.effectSpec.zone,def.effectSpec.tier);
+   }result=note('timed components struck',{energyCards:energy,discardedEnergyIds,seconds,affected});break;}
+  case 34:case 35:case 36:case 37:{
+   const affectedCards=def.effectSpec.zone==='weapons'?
+    foe.machines.filter(m=>m.hp>0&&!m.destroyed).map(m=>({
+     cardId:m.sourceCardId||m.id,slot:m.slot,owner:m.strategyOriginalOwner||opponent(who)})):[];
+   const count=suspendZone(b,who,def.effectSpec.zone,def.effectSpec.tier,def.id);
    result=note(def.effectSpec.tier===4?'cards sent to discard':'cards temporarily suspended',
-    {zone:def.effectSpec.zone,tier:def.effectSpec.tier,count});break;}
+    {zone:def.effectSpec.zone,tier:def.effectSpec.tier,count,affectedCards});break;}
   case 38:{const count=def.effectSpec.tier===4?foe.energyPile.length:Math.min(def.effectSpec.tier,foe.energyPile.length);
    const removed=foe.energyPile.splice(0,count);
    for(const item of removed){const id=typeof item==='string'?item:item.id;
