@@ -5241,14 +5241,14 @@ function finishTurn(b,ctx,events){
   enforceDestroyedSystems(side,b.ply);
  }
  side.lastPlayed=visiblePlayed(ctx.cards);b.ply++;b.round=1+Math.floor(b.ply/2);b.turn=other(ctx.who);
- for(const key of ['A','B'])restoreStrategyStates(b,key);
+ for(const key of ['A','B'])restoreStrategyStates(b,key,{events,emit});
  b.terrain=activeTerrain(b.terrain,b.ply);
  tickProvisionalBurns(b,events,{limitedMotherDamage,emit});
  b.turnStartedAtMs=ctx.nowMs;b.supportSecondsProcessed=0;
  for(const [id,side] of Object.entries(b.sides)){
   expireSide(side,b.ply,b,events,id);corvoSafetySwitch(b,id,events);
  }
- for(const key of ['A','B'])restoreStrategyStates(b,key);
+ for(const key of ['A','B'])restoreStrategyStates(b,key,{events,emit});
  const modern=b.ruleset===HP_SYNC_RULESET;
  const deadA=modern?b.sides.A.ships[0].hp<=0:allVitalsDestroyed(b.sides.A.ships[0]);
  const deadB=modern?b.sides.B.ships[0].hp<=0:allVitalsDestroyed(b.sides.B.ships[0]);

@@ -1,13 +1,13 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import OfficialFleetBattle3D from './OfficialFleetBattle3D.jsx';
-import {strategyReviewBattle} from './strategyReviewScenario.js';
+import {strategyReviewBattle,STRATEGY_REVIEW_CASES} from './strategyReviewScenario.js';
 import {card} from './fleetNext/rules.js';
 import {cardTextName} from './cardTextPresentation.js';
 import './index.css';
 
 const query=new URLSearchParams(location.search);
-const selected=Math.max(1,Math.min(10,Number(query.get('case'))||1));
+const selected=STRATEGY_REVIEW_CASES.includes(Number(query.get('case')))?Number(query.get('case')):1;
 const capture=query.has('capture');
 document.body.style.cssText='margin:0;background:#050a12;color:#f7d8af;font-family:system-ui;';
 const root=document.querySelector('#root');
@@ -16,7 +16,7 @@ const title=document.createElement('header');
 title.style.cssText='box-sizing:border-box;width:min(100%,900px);padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;';
 title.innerHTML=`<strong>OFFICIAL BATTLE · STRATEGY ${String(selected).padStart(2,'0')}</strong>`;
 if(!capture){const picker=document.createElement('select');picker.setAttribute('aria-label','Strategy to review');
- for(let i=1;i<=10;i++){const o=document.createElement('option');o.value=i;o.textContent=`${i}. ${cardTextName(card(`strategy-${String(i).padStart(2,'0')}`))}`;picker.append(o);}
+ for(const i of STRATEGY_REVIEW_CASES){const o=document.createElement('option');o.value=i;o.textContent=`${i}. ${cardTextName(card(`strategy-${String(i).padStart(2,'0')}`))}`;picker.append(o);}
  picker.value=selected;picker.onchange=()=>location.assign('?case='+picker.value);title.append(picker);}
 root.append(title);
 const view=document.createElement('div');

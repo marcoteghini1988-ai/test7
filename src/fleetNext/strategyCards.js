@@ -3,7 +3,8 @@
 import en from './strategyTexts.en.json' with {type:'json'};
 const rarities=['Comune','Rara','Epica','Leggendaria'];
 const copyLimit={Comune:5,Rara:4,Epica:3,Leggendaria:2};
-const firstTenRarities={2:'Rara',3:'Rara',5:'Rara',6:'Leggendaria',7:'Epica',8:'Rara',9:'Epica',10:'Epica'};
+const firstTenRarities={2:'Rara',3:'Rara',5:'Rara',6:'Leggendaria',7:'Epica',8:'Rara',9:'Epica',10:'Epica',
+ 11:'Rara',12:'Leggendaria',21:'Rara',22:'Epica',23:'Rara',24:'Epica',25:'Leggendaria',26:'Epica',27:'Rara'};
 const format=(value,fields)=>value.replace(/\{(\w+)\}/g,(_,key)=>String(fields[key]??''));
 const zones={34:'weapons',35:'defenses',36:'traps',37:'character'};
 const definitions=Object.entries(en.descriptions).map(([number,description])=>({number:Number(number),description,rarity:firstTenRarities[number]||'Comune'}));
