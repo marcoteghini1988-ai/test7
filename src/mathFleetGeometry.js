@@ -103,7 +103,7 @@ export const GUN_POINTS={
 // firing rules remain in the fleet catalog; these only anchor the visuals.
 export const WEAPON_MOUNTS={
  W01:{shipId:'N00',profile:'adaptive',width:.075,length:.09,enemy:[.495,.81],player:[.495,.125]},
- W02:{shipId:'C01',profile:'laser',width:.07,length:.105,enemy:[.50,.84],player:[.50,.13]},
+ W02:{shipId:'C01',profile:'laser',width:.07,length:.105,enemy:[.50,.39],player:[.50,.13]},
  W03:{shipId:'C02',profile:'prism',width:.105,length:.14,enemy:[.50,.80],player:[.50,.17]},
  W04:{shipId:'C03',profile:'gatling',width:.11,length:.14,enemy:[.29,.73],player:[.31,.245]},
  W05:{shipId:'C03',profile:'arc',width:.105,length:.14,enemy:[.72,.73],player:[.69,.245]},

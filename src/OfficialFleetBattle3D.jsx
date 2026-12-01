@@ -163,7 +163,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    style={{left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
    <ShipFlightSurface shipId={mother.id} side={side} layer="ground" alive={mother.hp>0}/>
    <div className="f3d-craft-hover">
-   <ShipPhysicalVitals side={side} vessel={{...vessel,defense}} defense={defense}
+   <ShipPhysicalVitals side={side} vessel={{...vessel,rarita:mother.rarita||unit.motherCardRarity,defense}} defense={defense}
     selectedVital={selectedVital==='generator'?'shieldGenerator':selectedVital==='bridge'?'engine':selectedVital}
     canTarget={canTarget||canSelectOwn} allowOwnTarget={canSelectOwn}
     onSelectVital={id=>onSelectVital?.(FLEET_PHYSICAL_VITALS[id])}

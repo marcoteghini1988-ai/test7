@@ -12,7 +12,9 @@ function EngineArea({surface,fill}){
 export function ShipSkin({side,vessel,imageRef}){
  const id=`hull-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`,[loaded,setLoaded]=useState(false);
  const damaged=Object.entries(vessel.engines).map(([op,engine])=>({op,state:engineVisualState(engine),surface:engineSurface(side,vessel.id,op)})).filter(e=>e.state!=='intact');
- return <svg ref={imageRef} className="fleet-ship-img" viewBox="0 0 1000 1000" role="img" aria-label={`${vessel.name}, livello ${vessel.level}`} data-loaded={loaded}>
+ return <svg ref={imageRef} className="fleet-ship-img" viewBox="0 0 1000 1000"
+  preserveAspectRatio={vessel.id==='C01'?'none':undefined}
+  role="img" aria-label={`${vessel.name}, livello ${vessel.level}`} data-loaded={loaded}>
   <defs>
    <mask id={`${id}-healthy`} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="white"/>{damaged.map(e=><EngineArea key={e.op} surface={e.surface} fill="black"/>)}</mask>
    {damaged.map(e=><React.Fragment key={e.op}>

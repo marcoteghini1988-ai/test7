@@ -22,6 +22,25 @@ soltanto queste due e creare/collaudare gli effetti nella plancia ufficiale.
 Non rigenerare la Rara o le altre 17 carte Acqua approvate.
 Stato, immagini e ricetta: docs/LOTTO_ACQUA_ARIETE_EVOLUZIONI_2026-12-01.json.
 
+## Lince Solare C01: seconda Macchina Madre ufficiale — 01/12/2026
+
+L'autore ha approvato le quattro carte e le viste fronte/retro della seconda
+Macchina Madre, C01 Lince Solare (Fuoco). Le carte nel Catalogo, Shop e Hangar
+usano i quattro fronti originali senza testo in `public/assets/mother-cards/lince-solare/`
+con scritte EN/IT sovrapposte. Le cornici ufficiali restano grafite, bronzo,
+argento e cristallo prismatico; la Leggendaria non diventa interamente rossa.
+Le viste della battaglia sono otto PNG separati in
+`public/assets/mother-machines/lince-solare/`: fronte al nemico, retro al
+giocatore, una coppia per rarità. Comune/Rara hanno un laser centrale;
+Epica/Leggendaria mostrano anche un emettitore laterale. Non usare flip CSS o
+le precedenti immagini di profilo. I nuovi effetti di movimento e l'eventuale
+azione distinta del secondo emettitore restano da progettare; il Generatore
+risolve ancora un solo colpo prenotato alle soglie di 2/4 Carte Energia.
+La DEF stampata è la percentuale sottratta ai danni diretti alla madre dopo
+limiti per colpo/turno; l'HP delle Comuni include il moltiplicatore 1,15
+della battaglia ufficiale (C01: 339). Ricetta e stato:
+`docs/LINCE_SOLARE_CARTE_MADRE_2026-12-01.md`.
+
 ## Dieci famiglie Ghiaccio, 35 varianti approvate — 01/12/2026
 
 L'autore ha confermato con «ok» le 35 carte mostrate nelle cornici ufficiali

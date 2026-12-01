@@ -15,7 +15,7 @@ import {SHIP_RARITIES,rarityIndex,rarityPurchaseCost,rarityEvolutionCost,
 import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {readFleetInventory} from './fleetNext/collection.js';
 import {purchaseMotherCopy,evolveMotherCopy} from './shipRarityShop.js';
-import {motherMachineCardFields} from './motherMachineCards.js';
+import {hasMotherMachineCard,motherMachineCardFields} from './motherMachineCards.js';
 import './ShipCollectionPanels.css';
 
 function MotherCardDialog({preview,onClose}){
@@ -34,8 +34,9 @@ function MotherCardDialog({preview,onClose}){
   <p><b>{spec.name} · {spec.element}</b><br/>
    {spec.fields.slice(4,-1).map(field=>field.text).join(' · ')}</p>
   {['Epica','Leggendaria'].includes(preview.rarita)&&<p>
-   Gli emettitori laterali sono nel progetto della carta. Il loro attacco in battaglia
-   sarà collegato nella fase dedicata agli effetti delle Macchine Madri.</p>}
+   Il secondo emettitore è visibile sulla macchina. La battaglia usa ancora
+   un colpo del Generatore per prenotazione; il suo effetto visivo dedicato
+   sarà collegato nella fase successiva.</p>}
  </dialog>;
 }
 
@@ -112,7 +113,7 @@ export function ShipShopPanel(){
      <ShipCard shipId={ship.id} rarita={preview} level={combatLevelForRarity(ship.id,preview)}
       status={owned.length?owned.length+' copie possedute · rarità massima '+preview:
        campaign?'Sblocco modello · settore '+campaign.sector:'Madre iniziale'} fleetProgression/>
-     {ship.id==='N00'&&<button type="button" className="mother-card-open"
+     {hasMotherMachineCard(ship.id,preview)&&<button type="button" className="mother-card-open"
       onClick={()=>setOpenedMother({shipId:ship.id,rarita:preview})}>Ingrandisci carta</button>}
      <ShipProgressionDetails shipId={ship.id} rarita={preview}/>
      <p>Copie: {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))
@@ -184,7 +185,7 @@ export function ShipHangarPanel({onOpenCatalog}){
       fleetProgression selected={loadout.includes(c.instanceId)}
       onSelect={()=>toggle(c.instanceId)} disabled={saving}
       status={c.rarita+' · '+c.instanceId}/>
-     {c.shipId==='N00'&&<button type="button" className="mother-card-open"
+     {hasMotherMachineCard(c.shipId,c.rarita)&&<button type="button" className="mother-card-open"
       onClick={()=>setOpenedMother({shipId:c.shipId,rarita:c.rarita})}>Ingrandisci carta</button>}
      <ShipProgressionDetails shipId={c.shipId} rarita={c.rarita}/>
     </div>)}
