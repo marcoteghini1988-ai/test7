@@ -1,0 +1,234 @@
+{
+  "sourceCommit": "0418ecb804d62dc4ea5d0e5264b520e50e8a86a9",
+  "frontsApproved": false,
+  "reviewOnly": true,
+  "canvas": [
+    3072,
+    4608
+  ],
+  "verifiedReferences": 13,
+  "verifiedCards": 13,
+  "results": [
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea",
+      "officialBorderPixels": 1061,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-e",
+      "officialBorderPixels": 1921,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-l",
+      "officialBorderPixels": 1020,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea",
+      "officialBorderPixels": 1921,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea-rarity-l",
+      "officialBorderPixels": 1020,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale",
+      "officialBorderPixels": 1061,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-e",
+      "officialBorderPixels": 1921,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-l",
+      "officialBorderPixels": 1020,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "officialBorderPixels": 1061,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e",
+      "officialBorderPixels": 1921,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l",
+      "officialBorderPixels": 1020,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "officialBorderPixels": 1921,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "officialBorderPixels": 1020,
+      "textOutsideEditableAreas": false,
+      "locales": [
+        {
+          "lang": "en",
+          "fields": 18,
+          "minFont": 57
+        },
+        {
+          "lang": "it",
+          "fields": 18,
+          "minFont": 57
+        }
+      ]
+    }
+  ]
+}

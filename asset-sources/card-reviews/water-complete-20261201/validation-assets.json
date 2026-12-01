@@ -1,0 +1,353 @@
+{
+  "canvas": [
+    3072,
+    4608
+  ],
+  "sourceCommit": "0418ecb804d62dc4ea5d0e5264b520e50e8a86a9",
+  "defaultLocale": "en",
+  "directionsApproved": false,
+  "frontsApproved": false,
+  "previewOnly": false,
+  "assetHashesVerified": true,
+  "officialFont": true,
+  "cards": [
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea",
+      "key": "low-rare",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-bassa-marea.png",
+        "sha256": "eb0f72ac04ccef6d7f9e06123eb06bd21e72077ead26a6f419bced4dd7db9328",
+        "bytes": 11102228
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-bassa-marea.png",
+          "sha256": "343c6542ce79e346fb68641a7afcdf917f309808e914d40b8ffa4b177b7c1254",
+          "bytes": 11397940,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-bassa-marea.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-e",
+      "key": "low-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-bassa-marea-rarity-e.png",
+        "sha256": "68b053bf6076d3569cd5e474304136e5e724540d634b894a9ad1dcb67a25418a",
+        "bytes": 12006544
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-bassa-marea-rarity-e.png",
+          "sha256": "acba34b862559278f72534abb9b45cdb2bda139a94b3a64a10215cb80eaf1463",
+          "bytes": 12313488,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-bassa-marea-rarity-e.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-l",
+      "key": "low-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-bassa-marea-rarity-l.png",
+        "sha256": "c5d565c6993679ce9b4787dc71dcf26ce81647c8b23db52538447a1088a6be66",
+        "bytes": 13719386
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-bassa-marea-rarity-l.png",
+          "sha256": "fd5c4f6fef37c0a532d36cc79ac86d897d8ec67d515261e677029f720f43af23",
+          "bytes": 13975442,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-bassa-marea-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea",
+      "key": "high-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-alta-marea.png",
+        "sha256": "6c075c9bdc26ccdae75ab3737990f50e9232adbf4b088b705a62ee7dbd356887",
+        "bytes": 13749072
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-alta-marea.png",
+          "sha256": "053dd6f713ffbf4418305806338f9ef498b60cfb197ad34302dbc3eea1e1ac2e",
+          "bytes": 14027086,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-alta-marea.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea-rarity-l",
+      "key": "high-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-alta-marea-rarity-l.png",
+        "sha256": "cf9041d7d27c0eebebaeadeff667f12285f87109d9ecb21f57392cae40ea2e5f",
+        "bytes": 15271082
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-alta-marea-rarity-l.png",
+          "sha256": "e8186cdcc7ff397db4ac3710a4a8b28a06cdbb07606ecea13baee87fdd0cae48",
+          "bytes": 15501655,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-alta-marea-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale",
+      "key": "lateral-rare",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-marea-laterale.png",
+        "sha256": "433eb90c6e2bce036a903bfb950702a3b85542d80e31ea11397a83eac7493f6f",
+        "bytes": 11501289
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-marea-laterale.png",
+          "sha256": "497c48f16f7c5611c9ddf385da810b9657265020766c7a122ad70c87ce35bf58",
+          "bytes": 11769098,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-marea-laterale.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-e",
+      "key": "lateral-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-marea-laterale-rarity-e.png",
+        "sha256": "fa28c653cf836a858a2274d6eb692fb360968873a3d226cdd614c1f58f0f3ec9",
+        "bytes": 12016669
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-marea-laterale-rarity-e.png",
+          "sha256": "c9a4174b96ffa6671ef2040b150be2c5c8658dfa33b442704c1a9929df847cfc",
+          "bytes": 12310458,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-marea-laterale-rarity-e.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-l",
+      "key": "lateral-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-marea-laterale-rarity-l.png",
+        "sha256": "cae5eb3bd51808ac24d6980318845ad67a4bac45367510aaadde05a1206118bf",
+        "bytes": 14298884
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-marea-laterale-rarity-l.png",
+          "sha256": "ef14d511cd863c442574b519ff94b57dd3fe10c0bbb064f4b90ae3e173d9507d",
+          "bytes": 14542955,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-marea-laterale-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "key": "isobar-rare",
+      "rarity": "Rara",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-pressione-isobarica.png",
+        "sha256": "7555c9d1df99ae799a131f3e1440f492bfb0425b750704dc5bb393ad679350a4",
+        "bytes": 12382322
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-pressione-isobarica.png",
+          "sha256": "486ede3441e81dd1ad2d5a79d3bab805d5890a2667d752a950d0f79a618b46bc",
+          "bytes": 12715794,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-pressione-isobarica.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e",
+      "key": "isobar-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e.png",
+        "sha256": "bf8c43a3e59235f932a5ace1d4af6bed2aabb3953bcdc163fe4b2d2494e77542",
+        "bytes": 13435279
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e.png",
+          "sha256": "bbb158dab91c040b3fb843ba82ec23f3f88752bfc992261a25dd68d59b39b5d5",
+          "bytes": 13779699,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l",
+      "key": "isobar-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l.png",
+        "sha256": "8e3e55ffce2bbd512b3cacecadfaf1325a76608734e32bf87d4b02ffd01d6936",
+        "bytes": 14957685
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l.png",
+          "sha256": "33e0380fabeb08879fc5780c293e05e252fff3c61ae28d794614d7c4a86325b7",
+          "bytes": 15249471,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "key": "ram-epic",
+      "rarity": "Epica",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-ariete-fosse-rarity-e.png",
+        "sha256": "0d4f333f864ab5d5a2a3f951ed327a87071d0c61b440e94455f7128104a2e180",
+        "bytes": 12787015
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-ariete-fosse-rarity-e.png",
+          "sha256": "07ead3610b530170fa680588cdb9d9e661154d0f95def0fede75eee4c332e1c3",
+          "bytes": 13106865,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-ariete-fosse-rarity-e.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "key": "ram-legendary",
+      "rarity": "Leggendaria",
+      "width": 3072,
+      "height": 4608,
+      "frontApproved": false,
+      "textBase": {
+        "path": "bases/weapon-designed-refrigerant-ariete-fosse-rarity-l.png",
+        "sha256": "263894056903765538f8afc176b0b08a4c5b03ba5153bfcb990981708f2b65ac",
+        "bytes": 14366670
+      },
+      "locales": {
+        "en": {
+          "path": "cards-en/weapon-designed-refrigerant-ariete-fosse-rarity-l.png",
+          "sha256": "a08f26a26e287a3aea09aab52ffb74f31797e177ae817d576c1362010b0eaebf",
+          "bytes": 14633862,
+          "minFont": 57
+        },
+        "it": {
+          "textPath": "text/it/weapon-designed-refrigerant-ariete-fosse-rarity-l.svg",
+          "minFont": 57,
+          "rasterExported": false
+        }
+      }
+    }
+  ]
+}
