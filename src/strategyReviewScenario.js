@@ -13,6 +13,10 @@ export function strategyReviewBattle(number){
  if(!Number.isInteger(number)||number<1||number>10)throw Error('Strategia sconosciuta');
  const battle=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,
   raritaA:'Comune',raritaB:'Comune',deckA:baseDeck,deckB:baseDeck,
+  supportRosterB:number===8?[
+   {supportId:'support-model-n00',instanceId:'strategy-review-support-0',slot:0},
+   {supportId:'support-model-c01',instanceId:'strategy-review-support-1',slot:1}
+  ]:null,
   mode:'pvp',seed:20261201+number,nowMs:Date.now(),
   ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true});
  const me=battle.sides.A,foe=battle.sides.B;

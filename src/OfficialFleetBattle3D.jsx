@@ -1261,7 +1261,7 @@ export default function OfficialFleetBattle3D({
      unavailableReason={unavailable(type,index)}
      onClick={()=>chooseCard(index)}/>)}
    </div>
-   {((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
+   {!resolving&&((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
     chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
     (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>setEclipseDelay(e.target.value)}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
