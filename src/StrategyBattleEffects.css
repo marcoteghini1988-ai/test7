@@ -1,0 +1,129 @@
+.es-math-scope .f3d-original-arena .strategy-fx{
+ position:absolute;inset:0;z-index:29;pointer-events:none;overflow:hidden;
+ animation:strategy-fx-visibility 3.08s ease-out both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card,
+.es-math-scope .f3d-original-arena .strategy-fx-hidden-card,
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle,
+.es-math-scope .f3d-original-arena .strategy-fx-active-face{
+ width:54px;height:82px;position:absolute;perspective:400px;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card{
+ z-index:2;filter:drop-shadow(0 5px 8px #000c);
+ animation:strategy-fx-card-trip var(--fx-duration) cubic-bezier(.36,.1,.54,.99) var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--selected{
+ filter:drop-shadow(0 0 7px #ffe4a3) drop-shadow(0 5px 8px #000c);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--evolved{
+ filter:drop-shadow(0 0 12px #ddb5ff) drop-shadow(0 0 5px #fff);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner{
+ position:absolute;inset:0;transform-style:preserve-3d;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--reveal{
+ animation:strategy-fx-reveal var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--reveal-return{
+ animation:strategy-fx-reveal-return var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-inner--return{
+ animation:strategy-fx-return var(--fx-duration) ease-in-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-front,
+.es-math-scope .f3d-original-arena .strategy-fx-card-back{
+ position:absolute;inset:0;display:block;backface-visibility:hidden;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card-back{transform:rotateY(180deg)}
+.es-math-scope .f3d-original-arena .strategy-fx-card--selected .fleet-pile-face{
+ box-shadow:0 0 0 2px #ffe8ac,0 0 10px 3px #ffc565;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-card--evolved .fleet-pile-face{
+ box-shadow:0 0 0 2px #dcaaff,0 0 12px 4px #a962ef;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-buff{
+ position:absolute;right:-11px;top:-12px;z-index:3;
+ min-width:36px;padding:2px;border-radius:4px;background:#1f2c38;
+ border:1px solid #ffca67;color:#fff4d6;text-align:center;
+ font-size:12px;line-height:13px;text-shadow:0 1px 3px #000;
+ animation:strategy-fx-buff-in var(--fx-duration) ease-out var(--fx-delay) both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-buff small{
+ font-size:5px;line-height:7px;letter-spacing:.3px;display:block;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active{
+ position:absolute;left:15px;top:305px;z-index:4;
+ display:flex;align-items:center;gap:8px;max-width:420px;min-height:84px;
+ animation:strategy-fx-active-in 3.08s ease-out both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-face{
+ position:relative;flex:0 0 54px;
+ filter:drop-shadow(0 0 7px #ffbd5b);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-text{
+ display:flex;flex-direction:column;justify-content:center;gap:2px;
+ width:285px;min-height:53px;padding:5px 9px;
+ border:1px solid #f6bd70;border-radius:6px;
+ background:linear-gradient(100deg,#152535ed,#2e2119e9);
+ box-shadow:0 3px 9px #0008;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-text small{
+ color:#ffcb83;font-size:7px;font-weight:800;letter-spacing:1.2px;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-text strong{
+ color:#fff6e8;font-size:12px;line-height:1.1;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-active-text em{
+ color:#e7d5bb;font-size:8px;font-style:normal;line-height:1.2;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-hidden-card{
+ z-index:1;filter:drop-shadow(0 3px 5px #000b);
+ animation:strategy-fx-hidden-hand 3.08s ease-out both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-opponent-label{
+ position:absolute;left:170px;z-index:2;color:#fff1cf;
+ font-size:8px;letter-spacing:1px;text-shadow:0 1px 4px #000;
+ animation:strategy-fx-hidden-hand 3.08s ease-out both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle{
+ z-index:3;animation:strategy-fx-shuffle-appear 3.08s both;
+}
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span{
+ position:absolute;inset:0;display:block;
+ animation:strategy-fx-shuffle-card .85s ease-in-out 2.03s both;
+ animation-delay:calc(2.03s + var(--shuffle-index) * .1s);
+}
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span:nth-child(2){--shuffle-distance:-23px}
+.es-math-scope .f3d-original-arena .strategy-fx-shuffle>span:nth-child(3){--shuffle-distance:23px}
+@keyframes strategy-fx-visibility{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+@keyframes strategy-fx-card-trip{
+ 0%{opacity:0;transform:translate(0,0) scale(.7) rotate(-8deg)}
+ 12%{opacity:1}
+ 31%{opacity:1;transform:translate(var(--fx-mid-x),var(--fx-mid-y)) scale(1.06) rotate(0)}
+ 60%{opacity:1;transform:translate(var(--fx-mid-x),var(--fx-mid-y)) scale(1.06) rotate(0)}
+ 92%{opacity:1;transform:translate(var(--fx-end-x),var(--fx-end-y)) scale(.76) rotate(4deg)}
+ 100%{opacity:0;transform:translate(var(--fx-end-x),var(--fx-end-y)) scale(.66) rotate(4deg)}
+}
+@keyframes strategy-fx-reveal{0%,9%{transform:rotateY(180deg)}32%,100%{transform:rotateY(0)}}
+@keyframes strategy-fx-reveal-return{0%,9%{transform:rotateY(180deg)}32%,64%{transform:rotateY(0)}90%,100%{transform:rotateY(180deg)}}
+@keyframes strategy-fx-return{0%,64%{transform:rotateY(0)}90%,100%{transform:rotateY(180deg)}}
+@keyframes strategy-fx-active-in{
+ 0%{opacity:0;transform:translate(12px,var(--fx-enter-y)) scale(.62)}
+ 22%,85%{opacity:1;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translateY(-8px)}
+}
+@keyframes strategy-fx-buff-in{0%,26%{opacity:0;scale:.5}46%,84%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes strategy-fx-hidden-hand{0%{opacity:0;transform:translateY(-16px)}17%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes strategy-fx-shuffle-appear{0%,59%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
+@keyframes strategy-fx-shuffle-card{
+ 0%{opacity:0;transform:translateX(0) rotate(0)}
+ 30%{opacity:1;transform:translateX(var(--shuffle-distance,0px)) rotate(10deg)}
+ 100%{opacity:1;transform:translateX(0) rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){
+ .es-math-scope .f3d-original-arena .strategy-fx-card,
+ .es-math-scope .f3d-original-arena .strategy-fx-active,
+ .es-math-scope .f3d-original-arena .strategy-fx-hidden-card{
+  animation-duration:.01ms!important;animation-delay:0ms!important;opacity:1;
+ }
+}

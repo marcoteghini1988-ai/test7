@@ -8,6 +8,8 @@ import {HP_SYNC_RULESET} from './hpSynchronization.js';
 import {fleetWeaponProjectiles} from '../maglioBattleVisuals.js';
 import {CURRENT_WEAPON_CARDS} from './weaponRarityEvolutions.js';
 import {localizedCardText} from '../cardTextPresentation.js';
+import strategyEn from './strategyTexts.en.json' with {type:'json'};
+import strategyIt from './strategyTexts.it.json' with {type:'json'};
 
 const weapon='weapon-base-ionic-01';
 const otherWeapon='weapon-base-ionic-02';
@@ -82,7 +84,9 @@ test('all Strategy names, effects, categories and rarities are readable in Engli
    assert.ok(text?.name&&text?.description&&text?.category&&text?.rarity,
     `${def.id} / ${locale}`);
    assert.ok(!text.description.includes('{'),`${def.id} / ${locale}`);
-   assert.equal(text.name.startsWith(locale==='en'?'Strategy':'Strategia'),true);
+   const source=locale==='en'?strategyEn:strategyIt;
+   assert.equal(text.name,source.names?.[def.effectSpec.number]||
+    source.name.replace('{number}',String(def.effectSpec.number).padStart(2,'0')));
   }
  }
  assert.match(localizedCardText(card('strategy-38-c'),'en').description,/1 physical Energy card /);

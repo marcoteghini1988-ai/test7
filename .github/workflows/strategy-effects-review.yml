@@ -1,0 +1,65 @@
+name: Dieci Strategie sulla plancia ufficiale
+on:
+  push:
+    branches:
+      - strategy-effects-review-20261201
+      - strategy-effects-integration-20261201
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            docs
+            public/assets/mathduel
+            public/assets/mathfleet
+            public/assets/deck-backs
+            public/assets/deck-stacks
+            public/assets/special-cards
+            public/assets/fleet-ui
+            public/assets/mother-cards
+            public/assets/escorts
+            public/assets/fleet-card-marks
+            public/assets/battle-fx
+            public/assets/strategy-review
+            public/assets/strategy-cards
+      - name: Prepara i fronti delle Armi visibili nella prova
+        run: |
+          mkdir -p public/assets/fleet-weapon-fronts
+          git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-01.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-01.png
+          git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-02.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-02.png
+          git show HEAD:public/assets/fleet-weapon-fronts/weapon-base-ionic-01-rarity-r.png > public/assets/fleet-weapon-fronts/weapon-base-ionic-01-rarity-r.png
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright-core
+      - run: node node_modules/playwright-core/cli.js install ffmpeg
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Avvia la plancia reale del progetto
+        run: |
+          ./node_modules/.bin/vite --host 127.0.0.1 > /tmp/strategy-vite.log 2>&1 &
+          echo $! > /tmp/strategy-vite.pid
+          for attempt in {1..20}; do
+            if curl -fsS 'http://127.0.0.1:5173/strategy-review.html?case=1' > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/strategy-vite.log
+          exit 1
+      - name: Gioca dieci Strategie e registra gli effetti
+        run: node scripts/capture-strategy-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strategy-effects-official-battle
+          path: artifacts/strategy-review/
+          if-no-files-found: warn
