@@ -231,25 +231,26 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
  const ownDiscard=filter=>side.discard.filter(filter);
  let result=null;
  switch(n){
-  case 1:result=note('draw '+draw(b,side,2).length);break;
-  case 2:{const id=selected(choice,'discard',side.hand);if(id)side.discard.push(pluck(side.hand,id));result=note('discard '+id+'; draw '+draw(b,side,3).length);break;}
+  case 1:{const drawn=draw(b,side,2);result=note('draw '+drawn.length,{drawn});break;}
+  case 2:{const id=selected(choice,'discard',side.hand);if(id)side.discard.push(pluck(side.hand,id));
+   const drawn=draw(b,side,3);result=note('discard '+id+'; draw '+drawn.length,{discardedId:id,drawn});break;}
   case 3:{const seen=side.deck.splice(0,5),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:0;
-   if(seen.length)side.hand.push(seen.splice(at,1)[0]);side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('one of five taken', {seen});break;}
+   const revealed=[...seen],selectedId=seen[at];if(seen.length)side.hand.push(seen.splice(at,1)[0]);side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('one of five taken', {seen,revealed,selectedId,choiceIndex:at});break;}
   case 4:{const id=selected(choice,'pick',ownDiscard(isWeapon));side.deck.unshift(pluck(side.discard,id));result=note('Weapon put on top of deck',{selectedId:id});break;}
   case 5:{const seen=draw(b,side,3),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:seen.length-1;
-   if(seen.length){const id=seen[at];pluck(side.hand,id);side.discard.push(id);}result=note('draw three, discard one',{seen});break;}
+   if(seen.length){const id=seen[at];pluck(side.hand,id);side.discard.push(id);}result=note('draw three, discard one',{seen,choiceIndex:at,discardedId:seen[at]});break;}
   case 6:{const sacrificed=selected(choice,'discard',side.hand),searched=selected(choice,'pick',side.deck);
    if(sacrificed)side.discard.push(pluck(side.hand,sacrificed));if(searched)takeFromDeck(b,side,searched);result=note('sacrifice and search',{sacrificed,searched});break;}
   case 7:{const seen=[];for(let i=0;i<3;i++){recycleFleetDiscard(b,side);if(!side.deck.length)break;
    const id=side.deck.shift();side.hand.push(id);seen.push(id);if(isWeapon(id))break;}result=note('revealed '+seen.length,{seen});break;}
   case 8:{const machine=side.machines.find(m=>m.id===choice.machine)||side.machines[0];
-   if(machine)side.strategySupportBoost={machineId:machine.id,untilPly:b.ply+1,amount:20,used:false};result=note('Weapon gains 20 HP against Support',{machineId:machine?.id});break;}
+   if(machine)side.strategySupportBoost={machineId:machine.id,untilPly:b.ply+1,amount:20,used:false};result=note('Weapon gains 20 HP against Support',{machineId:machine?.id,machineSlot:machine?.slot,weaponCardId:machine?.sourceCardId});break;}
   case 9:{const candidates=side.hand.filter(id=>isWeapon(id)&&side.hand.filter(x=>x===id).length>=2&&weaponNextEvolution(id));
    const id=selected(choice,'pick',candidates),up=weaponNextEvolution(id);
    if(id&&up){pluck(side.hand,id);side.discard.push(id);const target=side.hand.indexOf(id);side.hand[target]=up.id;
     (side.strategyEvolutions??=[]).push({from:id,to:up.id});}result=note('duplicate sacrificed; Weapon evolved',{selectedId:id,evolvedTo:up?.id});break;}
   case 10:{const at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<foe.hand.length?choice.index:0;
-   const [id]=foe.hand.splice(at,1);if(id)foe.deck=shuffleFleetCards([...foe.deck,id],b);result=note('opponent card returned to deck',{selectedId:id});break;}
+   const handCount=foe.hand.length,[id]=foe.hand.splice(at,1);if(id)foe.deck=shuffleFleetCards([...foe.deck,id],b);result=note('opponent card returned to deck',{selectedId:id,choiceIndex:at,handCount});break;}
   case 11:{const id=selected(choice,'pick',side.deck.filter(isCharacter));takeFromDeck(b,side,id);result=note('Character searched',{selectedId:id});break;}
   case 12:{const mine=selected(choice,'discard',side.hand),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<foe.hand.length?choice.index:0;
    const theirs=foe.hand[at],mineAt=side.hand.indexOf(mine);

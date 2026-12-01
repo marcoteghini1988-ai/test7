@@ -1,16 +1,21 @@
 // La plancia attende la fine degli effetti visivi prima di mostrare il turno seguente.
 import {FLEET_TURN_SECONDS} from './rules.js';
 import {maglioResolutionMs} from '../maglioBattleVisuals.js';
+import {STRATEGY_EFFECT_MS,isAnimatedStrategyCard} from '../strategyBattleTiming.js';
 
 export function fleetResolutionFxMs(events=[],selectedCards=[]){
  const shown=Array.isArray(events)?events:[];
  // La scoperta di una Trappola usa un'animazione di 4,2 secondi.
- const weaponMs=maglioResolutionMs(shown,selectedCards);
- if(shown.some(e=>e?.kind==='trap-reveal'))return Math.max(4200,weaponMs);
+ const weaponMs=maglioResolutionMs(shown,selectedCards.filter(c=>
+  !isAnimatedStrategyCard(typeof c==='string'?c:c?.id)));
+ const strategyCount=shown.filter(e=>e?.kind==='strategy'&&
+  /^strategy-(0[1-9]|10)$/.test(e?.cardId||'')).length;
+ const strategyMs=strategyCount*STRATEGY_EFFECT_MS;
+ if(shown.some(e=>e?.kind==='trap-reveal'))return Math.max(4200,weaponMs,strategyMs);
  // Il punto d'impatto attuale resta visibile per 1,5 secondi.
- if(shown.some(e=>e?.kind==='impact'))return Math.max(1600,weaponMs);
+ if(shown.some(e=>e?.kind==='impact'))return Math.max(1600,weaponMs,strategyMs);
  // Gli effetti passivi e le carte non offensive hanno una breve risoluzione.
- return Math.max(650,weaponMs);
+ return Math.max(650,weaponMs,strategyMs);
 }
 
 export function releaseFleetTurnAfterEffects(battle,nowMs){

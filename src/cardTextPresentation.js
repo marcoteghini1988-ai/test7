@@ -13,7 +13,7 @@ import strategyEn from './fleetNext/strategyTexts.en.json' with {type:'json'};
 import strategyIt from './fleetNext/strategyTexts.it.json' with {type:'json'};
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {getCardTextLocale,normalizeCardTextLocale} from './cardTextLocale.js';
-import {LOCALIZED_WEAPON_CARD_IDS,hasCardTextLayer,cardTextBasePath,CARD_TEXT_REGIONS} from './cardTextAssets.js';
+import {LOCALIZED_WEAPON_CARD_IDS,APPROVED_STRATEGY_CARD_IDS,hasCardTextLayer,cardTextBasePath,strategyCardTextPath,CARD_TEXT_REGIONS} from './cardTextAssets.js';
 export {LOCALIZED_WEAPON_CARD_IDS,hasCardTextLayer,cardTextBasePath} from './cardTextAssets.js';
 import fontMetrics from './fleetNext/cardTextFontMetrics.json' with {type:'json'};
 import {probeHammerVariant} from './probeHammerSpec.js';
@@ -49,7 +49,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
      (tier===1?'turn':'turns')})):
    text.descriptions[n];
   const dictionary=dictionaries[normalizeCardTextLocale(locale)];
-  return {name:format(text.name,{number:String(n).padStart(2,'0')}),
+  return {name:text.names?.[n]||format(text.name,{number:String(n).padStart(2,'0')}),
    description,category:text.category,rarity:dictionary.rarities[definition.rarita]};
  }
  if(iceWeaponVariant(definition.id)||waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id)){const w=batchWords(iceCard(definition.id)||waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
@@ -136,6 +136,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
+ if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;
  if(windCardWords(id))return windCardSvgContents(id,normalizeCardTextLocale(locale),unique);
  if(iceWeaponVariant(id))return icePanelDividers+batchSvg(iceCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchSvg(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');

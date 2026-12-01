@@ -3,9 +3,10 @@
 import en from './strategyTexts.en.json' with {type:'json'};
 const rarities=['Comune','Rara','Epica','Leggendaria'];
 const copyLimit={Comune:5,Rara:4,Epica:3,Leggendaria:2};
+const firstTenRarities={2:'Rara',3:'Rara',5:'Rara',6:'Leggendaria',7:'Epica',8:'Rara',9:'Epica',10:'Epica'};
 const format=(value,fields)=>value.replace(/\{(\w+)\}/g,(_,key)=>String(fields[key]??''));
 const zones={34:'weapons',35:'defenses',36:'traps',37:'character'};
-const definitions=Object.entries(en.descriptions).map(([number,description])=>({number:Number(number),description,rarity:'Comune'}));
+const definitions=Object.entries(en.descriptions).map(([number,description])=>({number:Number(number),description,rarity:firstTenRarities[number]||'Comune'}));
 for(const [number,zone] of Object.entries(zones))for(let tier=0;tier<4;tier++){
  const rarity=rarities[tier];
  definitions.push({number:Number(number),rarity,zone,
@@ -19,7 +20,8 @@ for(let tier=0;tier<4;tier++){
 }
 export const APPROVED_STRATEGY_CARDS=Object.freeze(definitions.map(({number,description,rarity,zone})=>{
  const id=`strategy-${String(number).padStart(2,'0')}${[34,35,36,37,38].includes(number)?'-'+rarity[0].toLowerCase():''}`;
- return Object.freeze({id,name:`Strategy ${String(number).padStart(2,'0')}`,nome:`Strategy ${String(number).padStart(2,'0')}`,
+ return Object.freeze({id,name:en.names?.[number]||`Strategy ${String(number).padStart(2,'0')}`,
+  nome:en.names?.[number]||`Strategy ${String(number).padStart(2,'0')}`,
   category:'Strategia',categoria:'Strategia',kind:'attack',rarita:rarity,
   playable:true,nativeFace:true,maxCopiesPerDeck:copyLimit[rarity],
   effectProposed:description,effectSpec:Object.freeze({type:'approvedStrategy',number,
