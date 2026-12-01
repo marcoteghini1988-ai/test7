@@ -27,7 +27,6 @@ jobs:
             public/assets/fleet-card-marks
             public/assets/battle-fx
             public/assets/strategy-cards
-            public/assets/strategy-third-review
       - name: Prepara i fronti delle Armi visibili nella prova
         run: |
           mkdir -p public/assets/fleet-weapon-fronts

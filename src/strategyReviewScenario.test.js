@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {strategyReviewBattle} from './strategyReviewScenario.js';
+import {cardFacePath} from './fleetNext/rules.js';
+import {existsSync} from 'node:fs';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 import {weaponNextEvolution} from './fleetNext/weaponRarityEvolutions.js';
 import {strategyCardScene} from './strategyCardRoutes.js';
@@ -171,5 +173,14 @@ test('suspended Weapons return after 1, 2 and 3 opposing turns; legendary discar
    }
    after=result.battle;
   }
+ }
+});
+
+test('approved third lot fronts are served by the official card asset path',()=>{
+ for(const id of ['strategy-28','strategy-29','strategy-30','strategy-31',
+  'strategy-32','strategy-33','strategy-34-c','strategy-34-r','strategy-34-e','strategy-34-l']){
+  assert.equal(cardFacePath(id),`/assets/strategy-cards/${id}.jpg`);
+  assert.equal(existsSync(new URL(`../public/assets/strategy-cards/${id}.jpg`,import.meta.url)),
+   true,`${id} must have its approved front in the official catalog`);
  }
 });
