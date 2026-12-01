@@ -1,5 +1,22 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Dieci famiglie Ghiaccio, 35 varianti approvate — 01/12/2026
+
+L'autore ha confermato con «ok» le 35 carte mostrate nelle cornici ufficiali
+rosse e gli effetti Ghiaccio già visti nella battaglia ufficiale. Le immagini
+originali approvate e le 35 basi senza scritte sono in
+`public/assets/fleet-weapon-fronts/`; non rigenerarle. Nome, numeri, rarità,
+simboli e regole sono nel registro
+`docs/GHIACCIO_35_CARTE_APPROVATE_2026-12-01.json`. I testi sono livelli
+EN/IT separati, con inglese predefinito. Il registro attivo conta 135 fronti.
+
+I dieci effetti visivi hanno motivi, suoni e contatti distinti, prendono i
+colpi reali del motore e partono dal lato del giocatore o dell'avversario.
+Il Compressore somma fino a due cariche Ghiaccio disponibili in un solo
+colpo, una verifica Difesa e nessun consumo di Energia. Non sostituire i
+fronti approvati con anteprime o forme generiche; StackBlitz resta il monitor
+del codice salvato su GitHub.
+
 
 ## Diffusore / Torretta / Ariete — sei fronti approvati, effetti collaudati
 

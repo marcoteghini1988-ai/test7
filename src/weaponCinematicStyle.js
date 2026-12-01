@@ -1,6 +1,7 @@
 // Thermal Fire: six family-specific sequences, driven by real engine shots.
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
+import {ICE_MOTIFS,isIceWeaponKind} from './iceWeaponSpec.js';
 const motifs=Object.freeze({
  'abyssal-compressed-water':['turbulent-water-stream','shearing-liquid-ligaments','aerated-cavitating-stream','counter-rolling-torn-water-skins'],
  'twin-folded-water-crest':[null,'two-staggered-breaking-water-sheets','two-aerated-rolling-water-fronts','two-counter-rolling-whitewater-fronts'],
@@ -69,9 +70,9 @@ export function weaponTravelProgress(kind,progress){
 }
 export function cinematicStyle(profile){
  const motif=profile.kind==='magnetic-grapple'&&profile.jawRole==='b'?
-  profile.tier===3?'three-finger-prismatic-grip':'three-finger-steel-grip':motifs[profile.kind]?.[profile.tier];
+  profile.tier===3?'three-finger-prismatic-grip':'three-finger-steel-grip':isIceWeaponKind(profile.kind)?ICE_MOTIFS[profile.kind]:motifs[profile.kind]?.[profile.tier];
  if(!profile.approved||!motif)return null;
- return Object.freeze({motif,weight:weights[profile.kind],
+ return Object.freeze({motif,weight:weights[profile.kind]||1,
   // Particle budget is bounded even in a three-card resolution.
   fragments:14+profile.tier*5,smoke:7+profile.tier*2,
   prism:profile.tier===3,version:3});

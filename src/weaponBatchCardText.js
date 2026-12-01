@@ -1,5 +1,7 @@
 import waterEn from './fleetNext/abyssTwinTexts.en.json' with {type:'json'};
 import waterIt from './fleetNext/abyssTwinTexts.it.json' with {type:'json'};
+import iceEn from './fleetNext/iceWeaponTexts.en.json' with {type:'json'};
+import iceIt from './fleetNext/iceWeaponTexts.it.json' with {type:'json'};
 import coreTargetingEn from './fleetNext/coreTargetingTexts.en.json' with {type:'json'};
 import coreTargetingIt from './fleetNext/coreTargetingTexts.it.json' with {type:'json'};
 import fanFragmentEn from './fleetNext/fanFragmentTexts.en.json' with {type:'json'};
@@ -13,7 +15,7 @@ import en from './fleetNext/weaponBatchTexts.en.json' with {type:'json'};
 import it from './fleetNext/weaponBatchTexts.it.json' with {type:'json'};
 import fireEn from './fleetNext/fireOverloadTexts.en.json' with {type:'json'};
 import fireIt from './fleetNext/fireOverloadTexts.it.json' with {type:'json'};
-const dictionaries={en:{...en,...fireEn,...thermalEn,...fanFragmentEn,...coreTargetingEn,...waterEn},it:{...it,...fireIt,...thermalIt,...fanFragmentIt,...coreTargetingIt,...waterIt}};
+const dictionaries={en:{...en,...fireEn,...thermalEn,...fanFragmentEn,...coreTargetingEn,...waterEn,...iceEn},it:{...it,...fireIt,...thermalIt,...fanFragmentIt,...coreTargetingIt,...waterIt,...iceIt}};
 export function cardWords(c,locale='en'){
  const row=(dictionaries[locale]||dictionaries.en)[c.id];if(!row)throw Error('Missing card text: '+c.id);return row;
 }

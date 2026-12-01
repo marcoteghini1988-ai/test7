@@ -47,7 +47,7 @@ test('Every live renderer handles both edges, every phase, blocked contacts and 
 });
 
 test('Approved assets match the active registry, native PNG hashes and both locales fit the official sectors',()=>{
- assert.equal(manifest.visualApprovalReceived,true);assert.equal(manifest.mainIntegrationAuthorized,true);assert.equal(manifest.cards.length,6);assert.equal(approvedIntegration.cards.length,100);
+ assert.equal(manifest.visualApprovalReceived,true);assert.equal(manifest.mainIntegrationAuthorized,true);assert.equal(manifest.cards.length,6);assert.equal(approvedIntegration.cards.length,135);
  for(const row of manifest.cards){const active=approvedIntegration.cards.find(c=>c.id===row.id);assert.ok(active,row.id);assert.equal(active.path,row.front.path);assert.equal(active.sha256,row.front.sha256);assert.equal(active.bytes,row.front.bytes);assert.equal(weaponEffectProfile(row.id).visualReviewPending,false);}
  for(const row of manifest.cards){for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);}for(const lang of ['en','it'])for(const f of textFields(THERMAL_FIRE_VARIANTS.find(c=>c.id===row.id),lang)){assert.ok(f.size>=44,f.text);assert.ok(f.advance*f.size+f.spacing*(f.text.length-1)+f.stroke*2<=f.maxWidth+.01,f.text);}}
 });

@@ -43,7 +43,10 @@ test('Both languages fit the fixed text sectors with actual font advances and ha
   }
   const a=cardTextSvgContents(id,lang,'first'),b=cardTextSvgContents(id,lang,'second');
   assert.match(a,/id="card-text-first-material"/);assert.match(b,/id="card-text-second-material"/);
-  assert.equal((a.match(/<text /g)||[]).length,fireOverloadVariant(id)?18+cardTextFields(id,lang).filter(f=>f.text.includes('%')).length:batchWeaponVariant(id)?(batchWeaponVariant(id).kind==='judgment'?19:18):stormCapacitorVariant(id)?18:17);assert.doesNotMatch(a,/<image|<script/);
+  const fields=cardTextFields(id,lang);
+  assert.equal((a.match(/<text /g)||[]).length,fields.length+
+   (fireOverloadVariant(id)||batchWeaponVariant(id)?fields.filter(f=>f.text.includes('%')).length:0)+
+   (batchWeaponVariant(id)?.kind==='judgment'?1:0));assert.doesNotMatch(a,/<image|<script/);
  }
 });
 test('Migration backgrounds are verified RGBA HD assets and original approved card bytes remain intact',()=>{

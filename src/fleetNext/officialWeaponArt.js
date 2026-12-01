@@ -1,4 +1,5 @@
 import {WATER_WEAPON_CARD_IDS} from '../waterWeaponSpec.js';
+import {ICE_WEAPON_CARD_IDS} from '../iceWeaponSpec.js';
 import {CORE_TARGETING_CARD_IDS} from '../coreTargetingSpec.js';
 import {FAN_FRAGMENT_CARD_IDS} from '../fanFragmentSpec.js';
 import {THERMAL_FIRE_CARD_IDS} from '../thermalFireSpec.js';
@@ -21,6 +22,7 @@ const METAL_FRONT_ROOT=(import.meta.env?.VITE_METAL_FRONT_ROOT||ASSET_ROOT).repl
 const CHAIN_FRONT_ROOT=(import.meta.env?.VITE_CHAIN_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 const PRECISION_FRONT_ROOT=(import.meta.env?.VITE_PRECISION_FRONT_ROOT||ASSET_ROOT).replace(/\/+$/,'');
 export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
+ ...Object.fromEntries(ICE_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(WATER_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(CORE_TARGETING_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(FAN_FRAGMENT_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),

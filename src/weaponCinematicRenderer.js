@@ -1,5 +1,7 @@
 import {isCoreTargetingKind,coreTargetingVisualHit} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
+import {isIceWeaponKind} from './iceWeaponSpec.js';
+import {drawIceWeapon} from './iceWeaponRenderer.js';
 import {drawWaterWeaponFlight,drawWaterWeaponContact} from './waterWeaponRenderer.js';
 import {drawCoreTargetingFlight,drawCoreTargetingContact} from './coreTargetingRenderer.js';
 import {isFanFragmentKind,fanFragmentVisualHit} from './fanFragmentSpec.js';
@@ -617,6 +619,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(isIceWeaponKind(p.kind)){drawIceWeapon(floor,air,e,age,{reduced,contactPose});return;}
  if(isWaterWeaponKind(p.kind)){const h=waterWeaponVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawWaterWeaponFlight(air,h,elapsed,e.to,{reduced});drawWaterWeaponContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isCoreTargetingKind(p.kind)){const h=coreTargetingVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawCoreTargetingFlight(air,h,elapsed,e.to,{reduced});drawCoreTargetingContact(air,h,elapsed-p.flightMs,point,{reduced});return;}
  if(isFanFragmentKind(p.kind)){const h=fanFragmentVisualHit(p,e.shot,e.from),point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});drawFanFragmentFlight(air,h,elapsed,e.to,{reduced,sweepTargets:e.sweepTargets,discardOrigin:e.discardOrigin});drawFanFragmentContact(air,h,elapsed-p.flightMs,point,{reduced});return;}

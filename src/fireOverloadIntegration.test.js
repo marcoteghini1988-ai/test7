@@ -21,7 +21,7 @@ const BINARY='weapon-designed-plasma-sistema-binario';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 test('Six approved English fronts and neutral bases are exact originals; EN/IT share one native image',()=>{
  const registry=JSON.parse(readFileSync('src/fleetNext/approvedWeaponIntegration.json'));
- assert.equal(registry.cards.length,82);assert.equal(registry.cards.filter(c=>c.elementId==='plasma').length,29);
+ assert.equal(registry.cards.length,135);assert.equal(registry.cards.filter(c=>c.elementId==='plasma').length,29);
  const m=JSON.parse(readFileSync('asset-sources/card-text/lotto-binario-fuoco/manifest.json'));
  assert.equal(m.cards.length,6);assert.equal(m.approvalQuote,'ok');assert.equal(m.artworkRegenerated,false);
  for(const c of m.cards){

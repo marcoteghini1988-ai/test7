@@ -1774,6 +1774,671 @@
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse-text-base.png",
       "visualApprovalQuote": "ok, gli effetti?"
+    },
+    {
+      "id": "weapon-new-cryogenic-03",
+      "familyId": "weapon-new-cryogenic-03",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-mist",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03.png",
+      "bytes": 18047298,
+      "sha256": "993406e95c9cafd6607d50d9158226d3176ec131d52cab7a7ac4262db3f3ab98",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-text-base.png",
+      "textBaseSha256": "14985ed9fb4482643b1f9520089605a698d59f162025a541e0ef53ef33c5b6c9",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-r",
+      "familyId": "weapon-new-cryogenic-03",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-mist",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-r.png",
+      "bytes": 19172456,
+      "sha256": "9173375b8ea9c87774be5fce71bb1c9829769f68996a19bf91e6165cf242a89e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-r-text-base.png",
+      "textBaseSha256": "736289c393758f6a3db24ddab1eeb66db3ba4cb0d6ae7bad7f5edc764534334d",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-e",
+      "familyId": "weapon-new-cryogenic-03",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-mist",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-e.png",
+      "bytes": 20078043,
+      "sha256": "06db2b9b4c1587d4c5d0c23e746322dcbbd58b6199fecc2c42d326e8468e98b5",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-e-text-base.png",
+      "textBaseSha256": "ed7b84bfa1793bce41903aa2a2ac694c7f151bc75d66c7dce0d31e966f06158b",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-03-rarity-l",
+      "familyId": "weapon-new-cryogenic-03",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-mist",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-l.png",
+      "bytes": 21993900,
+      "sha256": "4f0afea4317c647473a489382d66bae8100a46158a1d94f21879002806b7820b",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-03-rarity-l-text-base.png",
+      "textBaseSha256": "7c4148972b4f11fa94254b6424956e9ac63fa62a7dee93de020607edf35eb730",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05",
+      "familyId": "weapon-new-cryogenic-05",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-inverse",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05.png",
+      "bytes": 19353532,
+      "sha256": "2cf8fa0068c9870cc537c0f930f6a3c6a554e740fed25e5a7d0d19a4a5f61702",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05-text-base.png",
+      "textBaseSha256": "3874747d672189c49576de3c81b76940ae9027869d312dde8f008907bd0f3049",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05-rarity-e",
+      "familyId": "weapon-new-cryogenic-05",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-inverse",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05-rarity-e.png",
+      "bytes": 20101726,
+      "sha256": "b94e04e0c3a14833ba429caf92875f85a552de2e87a00335f79ba9be67f7d10b",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05-rarity-e-text-base.png",
+      "textBaseSha256": "df68e495d3b952c35f3e21d9e85cddfd96d849ffbe7fd53e6548073653a3519b",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-new-cryogenic-05-rarity-l",
+      "familyId": "weapon-new-cryogenic-05",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-inverse",
+      "path": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05-rarity-l.png",
+      "bytes": 22011733,
+      "sha256": "1a81dae701cf0fc8dc9fbe6700c06b2d4fdc35a72de6227312a28a9ed711600e",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-new-cryogenic-05-rarity-l-text-base.png",
+      "textBaseSha256": "608ac51e04f18855ae42090b9ad7d80bf596dd9af0d58aee14a8949d86911064",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni",
+      "familyId": "weapon-confirmed-cryogenic-pistoni",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-piston",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni.png",
+      "bytes": 19958517,
+      "sha256": "04779f7d21e7dcec612d3a62e4b922db28cc921a2ece2ebeed3dc630a792566b",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-text-base.png",
+      "textBaseSha256": "d50d9f6bb3abe85dad3eac6c297015a67ca95ead8c8d0f3d0a4a01573588e58c",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-r",
+      "familyId": "weapon-confirmed-cryogenic-pistoni",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-piston",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-r.png",
+      "bytes": 20857406,
+      "sha256": "4cd4de7203b375284f415954b9b6906882330c608579f92da97d97fbb72908cb",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-r-text-base.png",
+      "textBaseSha256": "2eef3f6a1e536dc7e167144514b701d9b3db390745adda5d87631fa5c72d3437",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-e",
+      "familyId": "weapon-confirmed-cryogenic-pistoni",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-piston",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-e.png",
+      "bytes": 22754872,
+      "sha256": "cf13ae273607cde636a335acfd2fe7735275b37a19481219e63888d45db81e8a",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-e-text-base.png",
+      "textBaseSha256": "aeef78136a6bb9921b174ff4a51ff6af6ba7351a93a62c289a848cf3e1896e5d",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-pistoni-rarity-l",
+      "familyId": "weapon-confirmed-cryogenic-pistoni",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-piston",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-l.png",
+      "bytes": 25193224,
+      "sha256": "9b695476ae22462595199d56739698c54673a4c899fa73fe7d03656a5baf8346",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-pistoni-rarity-l-text-base.png",
+      "textBaseSha256": "f86dffb434dc2a2868631b3e3f8de31bb98662de999fbfa04058bfc739ca2bab",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare",
+      "familyId": "weapon-confirmed-cryogenic-obice-polare",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-howitzer",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare.png",
+      "bytes": 22646569,
+      "sha256": "6375d5f0db7f391a42e5eb80e20dd030f1dacb467f185399b2272df27e72afb7",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-text-base.png",
+      "textBaseSha256": "799ec463e20164320acca7edf1a9f56bd15e8b4ea3b467e6f28a822723a4de5f",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-r",
+      "familyId": "weapon-confirmed-cryogenic-obice-polare",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-howitzer",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-r.png",
+      "bytes": 23603517,
+      "sha256": "096d5d296f38d2643df76a3afe24b0b6b291a524abff34e02952bfee6a1f3819",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-r-text-base.png",
+      "textBaseSha256": "2c69b323ed894f66eea1a86ff49b68d6ce049c1d807f2e48210a10f28a93f297",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-e",
+      "familyId": "weapon-confirmed-cryogenic-obice-polare",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-howitzer",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-e.png",
+      "bytes": 25059460,
+      "sha256": "6610c405f3f817bf91cda5e48664a34956d4fcee5e920b67e4bfd424e3b0cc85",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-e-text-base.png",
+      "textBaseSha256": "d748cddc1b361ea42cc1a4ce467cea7bd8b29e58605df6ff111c2efee8c089c1",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-obice-polare-rarity-l",
+      "familyId": "weapon-confirmed-cryogenic-obice-polare",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-howitzer",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-l.png",
+      "bytes": 26722960,
+      "sha256": "edc40b43282ac4c224c79c9f7184b6579702e69071fc5f146e2eab97aa3e0878",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-obice-polare-rarity-l-text-base.png",
+      "textBaseSha256": "2383d0df562c8aaa7fddf95ff035d397da93103402fe9cc0ed48abbb2e4259a9",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-scarica-brina",
+      "familyId": "weapon-confirmed-cryogenic-scarica-brina",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-rime",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-scarica-brina.png",
+      "bytes": 21715024,
+      "sha256": "b26b34729a1ee6636a363a2f491425f8e8049c5c212f98934a7f3a4dcf0bca2c",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-scarica-brina-text-base.png",
+      "textBaseSha256": "5bd4484897a9cbc024081bf03abbddab59136bc50e3886f6f20e68fc64434ad6",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-confirmed-cryogenic-scarica-brina-rarity-l",
+      "familyId": "weapon-confirmed-cryogenic-scarica-brina",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-rime",
+      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-scarica-brina-rarity-l.png",
+      "bytes": 23768494,
+      "sha256": "60f75404cebca16b113a2938e3646c281f48c1c4732fba7adba0b8f0873917b6",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-confirmed-cryogenic-scarica-brina-rarity-l-text-base.png",
+      "textBaseSha256": "fb2fad4e6068622143af4d9546528f75fb889a9b666656890e62e8d95db6b8e8",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero",
+      "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-needle",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero.png",
+      "bytes": 16927541,
+      "sha256": "456f1f96cde12b40736d3b3d6d10b20d8e6d6d2e679c2d1074332b6acf3fa3ed",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-text-base.png",
+      "textBaseSha256": "ca22aa14ff3cea0ecab60cc222e1db6c365500cbbc6fcee7abb9371ad8e79299",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-r",
+      "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-needle",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-r.png",
+      "bytes": 17828205,
+      "sha256": "2200e02a9fbe709aca5798d59ce0cccb16f40b28abc7e94c07d065ee5a3ad2a4",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-r-text-base.png",
+      "textBaseSha256": "679fc9a37ac5bb9013a2ecadab0f9c238e0b48d64598b93c25ea79687d3c8c17",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-e",
+      "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-needle",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-e.png",
+      "bytes": 20571522,
+      "sha256": "8b28ace9512e5a201a31d96a1689049bb65d7ea76142ad0d856134918ed4dc0f",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-e-text-base.png",
+      "textBaseSha256": "4f36fe7305c23019b312940898451b9aba58cc6386b1819a68ff2ec4d09929c5",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-l",
+      "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-needle",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-l.png",
+      "bytes": 22294296,
+      "sha256": "00ad85738eb491706312bd5baebdfa54f25a7f89d8aa25125a1a67f6528672ab",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-ago-inverno-nero-rarity-l-text-base.png",
+      "textBaseSha256": "e66857194fac55f031bcdfc5bd59268d919c734ff2b590f725f49430a4aacb3f",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione",
+      "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-condensation",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione.png",
+      "bytes": 18656981,
+      "sha256": "664312934493f25222772b58f2179f161fc4ae92a93717673f532c03a3a2892d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-text-base.png",
+      "textBaseSha256": "9402dc63ec62b4e7702c5ee39b0d389e3f048a9920ade73848cd88c81d0441d8",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-r",
+      "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-condensation",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-r.png",
+      "bytes": 20000239,
+      "sha256": "705124a9fb2ae68eae5da718f63304889e63574e58198e778fbc988c20ddd06d",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-r-text-base.png",
+      "textBaseSha256": "d842e0b64947441c865edc0595f2415514928c63fd31cd640890192830801fd4",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-e",
+      "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-condensation",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-e.png",
+      "bytes": 23216395,
+      "sha256": "3e16d26f70238b7f4199ef05b2cb96527f1c0dda4b2f52b64a8b581ad9b7d77f",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-e-text-base.png",
+      "textBaseSha256": "20f0d3c37138c24abc0f5c1f507ebae51de131a19380b88f3ae7fe69219fdb2c",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-l",
+      "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-condensation",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-l.png",
+      "bytes": 25024894,
+      "sha256": "d56184695afd8a629729a722fa2ef32dbf1d015ea7d7998f77422316e3b756d9",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-cannone-condensazione-rarity-l-text-base.png",
+      "textBaseSha256": "2dafa5003f5c8ae3afbc4b72e6029603529b0ea55c51230d2a601f18683fc04c",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "rarity": "Comune",
+      "elementId": "cryogenic",
+      "kind": "ice-darts",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari.png",
+      "bytes": 16962980,
+      "sha256": "5e32a25234f890b9664484a8dc4910ab215e41f9e7b99db886c53fb1f8bbab1f",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-text-base.png",
+      "textBaseSha256": "1847deb3f6e7f7b08322334dcf4376e62ddf2f7cafa9e2837f8b3ec37b9720d8",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-r",
+      "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-darts",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-r.png",
+      "bytes": 17997040,
+      "sha256": "a47e99117c53ad1105d61668c21a8f6912b07e2c89250fd3df53d9b099812666",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-r-text-base.png",
+      "textBaseSha256": "488dcb4b598abeefe812902e55356db941e2e64253d5d62ed3a9d3d546afd9bb",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-e",
+      "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-darts",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-e.png",
+      "bytes": 20422590,
+      "sha256": "b2e2e3bbf9f07405857a9d4b793bef696e33d469fc941d39fda78a844f1e3e24",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-e-text-base.png",
+      "textBaseSha256": "441d3ff4b8255b51802d1022488efc4b7ebcfc5b93d2fb0593f4158220d78f94",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-l",
+      "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-darts",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-l.png",
+      "bytes": 22080346,
+      "sha256": "eeea31dd4a9e185162da922ca09d2ae1bb3c051865106739b0a8f14bbdc3f9b2",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-batteria-dardi-polari-rarity-l-text-base.png",
+      "textBaseSha256": "7466e855e79c9235e3b1ed73bfdf74fa885f30958996dc238911516aef256663",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale",
+      "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-boreal",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale.png",
+      "bytes": 19643627,
+      "sha256": "c4cf340fa36833ed6d7f77e4ee5362e293fe7d0462e7fa88fc4eeeb0434fdedd",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale-text-base.png",
+      "textBaseSha256": "aa54d67e14316e58794a6fcf8932875d1d2cc04ee3048b6c192bf3514e0f688c",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-e",
+      "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-boreal",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale-rarity-e.png",
+      "bytes": 20100381,
+      "sha256": "b2d8a6b74dec8774d9f1a7d965bbda2a5d688ba39809005d7b62aefbb8e10eae",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale-rarity-e-text-base.png",
+      "textBaseSha256": "dda960649255bb14a654e07028f9242b25f27b6d41cbec370a0e244134bdc041",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-l",
+      "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-boreal",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale-rarity-l.png",
+      "bytes": 21890998,
+      "sha256": "5456a4799677eaed10f9a77c8b0c6ec894f7a39e986a0a69e2a276ebf248c7dd",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-acceleratore-boreale-rarity-l-text-base.png",
+      "textBaseSha256": "3588b7f984db186caab90fc84cbb8389fa0c7d290b3b7ce7c38f381d9f0020a6",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso",
+      "familyId": "weapon-designed-cryogenic-compressore-impulso",
+      "rarity": "Rara",
+      "elementId": "cryogenic",
+      "kind": "ice-compressor",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso.png",
+      "bytes": 21444323,
+      "sha256": "e579f099e976cb32423c66174a950d2b2b7327abceca39cfcb144b426fd8e252",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso-text-base.png",
+      "textBaseSha256": "d285b8831007b5e98886540a83994bace8fb4de2a4f1b91806c307fbdfad97b4",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso-rarity-e",
+      "familyId": "weapon-designed-cryogenic-compressore-impulso",
+      "rarity": "Epica",
+      "elementId": "cryogenic",
+      "kind": "ice-compressor",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso-rarity-e.png",
+      "bytes": 22308220,
+      "sha256": "b9bb02efad671ba5bab58096990c83f0a8e3725749b69280c7bef9f11a97880c",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso-rarity-e-text-base.png",
+      "textBaseSha256": "a22ab5d985437e0d517137104f3c3f6db385ee1386742e00356e1ec7cd99b423",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
+    },
+    {
+      "id": "weapon-designed-cryogenic-compressore-impulso-rarity-l",
+      "familyId": "weapon-designed-cryogenic-compressore-impulso",
+      "rarity": "Leggendaria",
+      "elementId": "cryogenic",
+      "kind": "ice-compressor",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso-rarity-l.png",
+      "bytes": 24075836,
+      "sha256": "ed87566c7a1d0dacbd4100772d5373ae864d96dec1d591a1e5b983ba6b166407",
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "defaultLocale": "en",
+      "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-cryogenic-compressore-impulso-rarity-l-text-base.png",
+      "textBaseSha256": "a5c4ea38a98624555d20a0e75f3d2a4a29efa290aa43f16629c7d82ef48d5068",
+      "visualApprovalQuote": "ok",
+      "battleEffectApproved": true
     }
   ],
   "rulesConfirmed": {
@@ -1844,6 +2509,16 @@
       ],
       "usesRealEngineEvents": true,
       "officialBattleVerified": true
+    },
+    "iceWeapons": {
+      "visualApprovalReceived": true,
+      "approvalQuote": "ok",
+      "cardCount": 35,
+      "familyCount": 10,
+      "defaultLocale": "en",
+      "effectRevision": 1,
+      "officialBattleVisuals": true,
+      "artworkRegenerated": false
     }
   },
   "lastIntegrationDate": "2026-12-01",

@@ -61,7 +61,7 @@ test('Zero-HP emitted water makes a small armor contact while prevented water ne
  assert.equal(fleetWeaponProjectiles([{...e,projectileEmitted:false}])[0].fires,false);
 });
 test('Six exact approved fronts and textless bases are registered with independent EN/IT text',()=>{
- assert.equal(registry.cards.length,100);assert.equal(review.cards.length,6);assert.equal(review.effectUserApproved,false);assert.equal(review.characterPairingPending,true);
+ assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.equal(review.effectUserApproved,false);assert.equal(review.characterPairingPending,true);
  for(const row of review.cards){
   assert.ok(registry.cards.some(c=>c.id===row.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}
   assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));

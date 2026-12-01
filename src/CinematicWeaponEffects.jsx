@@ -1,5 +1,7 @@
 import {isCoreTargetingKind,coreTargetingVisualHit} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
+import {isIceWeaponKind} from './iceWeaponSpec.js';
+import {iceFlightPoint} from './iceWeaponRenderer.js';
 import {waterWeaponFlightPoint} from './waterWeaponRenderer.js';
 import {coreTargetingFlightPoint} from './coreTargetingRenderer.js';
 import {isFanFragmentKind,fanFragmentVisualHit} from './fanFragmentSpec.js';
@@ -80,9 +82,9 @@ export default function CinematicWeaponEffects({paths,startedAt}){
     element.dataset.activeWeapon=p.kind;element.dataset.impactIndex=String(shot.impactIndex||0);
     element.dataset.comboContact=String(p.kind==='thunder-hammer'&&shot.impactIndex===1&&hitAge>=0&&shot.fires&&!shot.defenseBlocked);
     const water=isWaterWeaponKind(p.kind),coreTargeting=isCoreTargetingKind(p.kind),fanFragment=isFanFragmentKind(p.kind),thermal=isThermalFireKind(p.kind),fire=isFireOverloadKind(p.kind),batch=isBatchWeaponKind(p.kind),batchHit=batch?batchVisualHit(p,shot,entry.from):null,
-     pair=isProbeHammerKind(p.kind),lance=p.kind===COMMAND_LANCE_KIND,storm=p.kind===STORM_CAPACITOR_KIND,moving=water?waterWeaponFlightPoint(waterWeaponVisualHit(p,shot,entry.from),elapsed,entry.to):coreTargeting?coreTargetingFlightPoint(coreTargetingVisualHit(p,shot,entry.from),elapsed,entry.to):fanFragment?fanFragmentFlightPoint(fanFragmentVisualHit(p,shot,entry.from),elapsed,entry.to):thermal?thermalFireFlightPoint(thermalFireVisualHit(p,shot,entry.from),elapsed,entry.to):fire?overloadFlightPoint(fireOverloadVisualHit(p,shot,entry.from),elapsed,entry.to):batch?(shot.burnTick?entry.to:batchHit.kind==='mortar'?magmaFlight(batchHit,elapsed,entry.to).point:judgmentFlight(batchHit,elapsed,entry.to).point):storm?stormFlight(stormVisualHit(p,shot,entry.from),elapsed,entry.to).point:lance?commandLanceFlight(commandLanceVisualHit(p,shot,entry.from),elapsed,entry.to).point:pair?probeHammerFlightPosition(probeHammerVisualHit(p,shot,entry.from),elapsed,entry.to).point:(p.kind===CORE_KIND?coreScenicPose(coreFrame(p,shot),elapsed,entry.from,entry.to,p.flightMs).point:
+     ice=isIceWeaponKind(p.kind),pair=isProbeHammerKind(p.kind),lance=p.kind===COMMAND_LANCE_KIND,storm=p.kind===STORM_CAPACITOR_KIND,moving=ice?iceFlightPoint(entry.from,entry.to,elapsed,p,shot):water?waterWeaponFlightPoint(waterWeaponVisualHit(p,shot,entry.from),elapsed,entry.to):coreTargeting?coreTargetingFlightPoint(coreTargetingVisualHit(p,shot,entry.from),elapsed,entry.to):fanFragment?fanFragmentFlightPoint(fanFragmentVisualHit(p,shot,entry.from),elapsed,entry.to):thermal?thermalFireFlightPoint(thermalFireVisualHit(p,shot,entry.from),elapsed,entry.to):fire?overloadFlightPoint(fireOverloadVisualHit(p,shot,entry.from),elapsed,entry.to):batch?(shot.burnTick?entry.to:batchHit.kind==='mortar'?magmaFlight(batchHit,elapsed,entry.to).point:judgmentFlight(batchHit,elapsed,entry.to).point):storm?stormFlight(stormVisualHit(p,shot,entry.from),elapsed,entry.to).point:lance?commandLanceFlight(commandLanceVisualHit(p,shot,entry.from),elapsed,entry.to).point:pair?probeHammerFlightPosition(probeHammerVisualHit(p,shot,entry.from),elapsed,entry.to).point:(p.kind===CORE_KIND?coreScenicPose(coreFrame(p,shot),elapsed,entry.from,entry.to,p.flightMs).point:
      weaponFlightFrame(entry.from,entry.to,elapsed/p.flightMs,camera,0,{shot,kind:p.kind}).nose).project(camera);
-    if(!water&&!coreTargeting&&!pair&&!lance&&!storm&&!batch&&!fire&&!thermal&&!fanFragment){moving.x=(moving.x+1)*225;moving.y=(1-moving.y)*400;}
+    if(!ice&&!water&&!coreTargeting&&!pair&&!lance&&!storm&&!batch&&!fire&&!thermal&&!fanFragment){moving.x=(moving.x+1)*225;moving.y=(1-moving.y)*400;}
     for(const ship of ships){
      if(ship.target.dataset.collisionMotion)continue;
      const hit=entry.target===ship.target&&shot.fires&&!shot.defenseBlocked;

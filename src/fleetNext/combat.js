@@ -3629,7 +3629,9 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
     ignoreCover:target.kind==='part'}));
    if(!planned.length)planned=[{base:p.damages[tier]}];
   }else if(pattern==='energy-charge-burst'){
-   planned=[{base:p.baseDamage},...Array.from({length:extra},()=>({base:p.bonusDamage}))];
+   // Il Compressore somma le cariche disponibili prima della risoluzione:
+   // un solo impatto, una sola verifica Difesa e nessun consumo di Energia.
+   planned=[{base:p.baseDamage+extra*p.bonusDamage}];
   }else{
    let base=p.baseDamage||0;
    if(pattern==='energy-tier')base=p.damages[tier];

@@ -1,5 +1,6 @@
 import {isCoreTargetingKind,coreTargetingHullFrame} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,waterWeaponHullFrame} from './waterWeaponSpec.js';
+import {isIceWeaponKind,iceWeaponHullFrame,ICE_KINDS} from './iceWeaponSpec.js';
 import {isFanFragmentKind,fanFragmentHullFrame} from './fanFragmentSpec.js';
 import {isThermalFireKind,thermalFireHullFrame} from './thermalFireSpec.js';
 // A hit is an action on a real hull, not just camera shake. These profiles
@@ -12,6 +13,7 @@ import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
 
 const contacts=Object.freeze({
+ ...Object.fromEntries(ICE_KINDS.map(kind=>[kind,{kind:kind+'-hull-ice-contact',radius:1.15,sparks:0,smoke:false}])),
  'abyssal-compressed-water':{kind:'hydraulic-water-crown',radius:1,sparks:0,smoke:false},
  'twin-folded-water-crest':{kind:'folded-liquid-sheet-slap',radius:.85,sparks:0,smoke:false},
  'dual-feed-helical-water':{kind:'torsional-water-collapse',radius:1,sparks:0,smoke:false},
@@ -66,6 +68,7 @@ export function weaponHullImpactProfile(profile,shot){
 // Live ship motion and the contact canvas consume the same pose, including
 // the smaller intermediate salvo kicks. Passing light cannot erase a recoil.
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
+ if(isIceWeaponKind(profile.kind))return iceWeaponHullFrame(profile,shot,age,{reduced});
  if(isWaterWeaponKind(profile.kind))return waterWeaponHullFrame(profile,shot,age,{reduced});
  if(isCoreTargetingKind(profile.kind))return coreTargetingHullFrame(profile,shot,age,{reduced});
  if(isFanFragmentKind(profile.kind))return fanFragmentHullFrame(profile,shot,age,{reduced});
