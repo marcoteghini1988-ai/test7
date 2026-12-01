@@ -20,7 +20,8 @@ const cards=require('../../../asset-sources/card-reviews/wind-20261201/cards.jso
    const {id,familyId}=cards[i],combo=familyId.endsWith('convertitore-cinetico');
    const destination=path.join(output,`${String(i+1).padStart(2,'0')}-${id}.webm`);
    if(fs.existsSync(destination)){console.log(i+1,id,'capture already complete');continue;}
-   if(sinceLaunch>=3){await browser.close();browser=await launch();sinceLaunch=0;}
+   // HD fronts can exhaust a browser's decoded-image cache across matches.
+   if(sinceLaunch>=1){await browser.close();browser=await launch();sinceLaunch=0;}
    const context=await browser.newContext({viewport:{width:1365,height:1024},
     recordVideo:{dir:output,size:{width:1365,height:1024}}});
    const page=await context.newPage(),errors=[];

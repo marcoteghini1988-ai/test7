@@ -30,7 +30,9 @@ function makeBattle(id){
  const rarity=WEAPON_NEAR_FINAL_BY_ID[id]?.rarita;
  const boom=weaponAtRarity('weapon-design-20261126-aerial-boato-cosmico',rarity)?.id||'weapon-design-20261126-aerial-boato-cosmico';
  const converter=weaponAtRarity('weapon-design-20261126-aerial-convertitore-cinetico',rarity)?.id||'weapon-design-20261126-aerial-convertitore-cinetico';
- b.sides.A.hand=[id,'weapon-base-aerial-01','weapon-base-aerial-02','energy-aerial',boom,converter,'energy-aerial'];
+ // Keep the selected HD front and the real Boato/Convertitore pair in hand;
+ // the review browser need not decode several unrelated 3072px fronts.
+ b.sides.A.hand=[id,'energy-aerial','energy-aerial','energy-aerial',boom,converter,'energy-aerial'];
  if(id.includes('harmonic-pressure-harp')||id.includes('venturi-wake-shear'))
   b.sides.A.commander={id:'gen-216',source:'gen-216',untilPly:100};
  b.sides.B.hand=['weapon-base-aerial-02','weapon-base-aerial-01','energy-aerial'];
