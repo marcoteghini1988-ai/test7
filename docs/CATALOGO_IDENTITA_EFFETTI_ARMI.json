@@ -804,7 +804,7 @@
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "label": "Twin Hydroballistic Battery",
       "elementId": "refrigerant",
-      "status": "revision-2-R-approved-E-L-implemented-awaiting-author-review",
+      "status": "revision-2-R-approved-E-L-live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -855,14 +855,15 @@
       "pendingEffectCards": [
         "weapon-confirmed-refrigerant-gemellata-rarity-e",
         "weapon-confirmed-refrigerant-gemellata-rarity-l"
-      ]
+      ],
+      "newVariantsVerification": "docs/collaudi/water-flow-2026-12-01/verifica.json"
     },
     {
       "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
       "kind": "dual-feed-helical-water",
       "label": "Dual-Feed Water Cannon",
       "elementId": "refrigerant",
-      "status": "implemented-awaiting-live-and-author-review",
+      "status": "live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -885,14 +886,16 @@
         "material": "deforming liquid water, white foam, thin ligaments and droplets",
         "sound": "original turbulent liquid rush and short damped bubble resonances"
       },
-      "review": "src/fleetNext/waterFlowIntegrationReview.json"
+      "review": "src/fleetNext/waterFlowIntegrationReview.json",
+      "verification": "docs/collaudi/water-flow-2026-12-01/verifica.json",
+      "stackblitzVerified": true
     },
     {
       "familyId": "weapon-designed-refrigerant-diffusore-marea",
       "kind": "tidal-spreading-water-fan",
       "label": "Tidal Fan Diffuser",
       "elementId": "refrigerant",
-      "status": "implemented-awaiting-live-and-author-review",
+      "status": "live-verified-awaiting-author-review",
       "frontsApproved": true,
       "effectsApproved": false,
       "cards": [
@@ -907,7 +910,9 @@
         "material": "deforming liquid water, white foam, thin ligaments and droplets",
         "sound": "original turbulent liquid rush and short damped bubble resonances"
       },
-      "review": "src/fleetNext/waterFlowIntegrationReview.json"
+      "review": "src/fleetNext/waterFlowIntegrationReview.json",
+      "verification": "docs/collaudi/water-flow-2026-12-01/verifica.json",
+      "stackblitzVerified": true
     }
   ],
   "workflow": [

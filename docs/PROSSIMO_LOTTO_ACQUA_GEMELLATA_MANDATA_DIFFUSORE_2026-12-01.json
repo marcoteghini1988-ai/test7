@@ -112,9 +112,9 @@
   "activeFrontCount": 94,
   "effectUserApproved": false,
   "liveEffectsImplemented": true,
-  "stackblitzVerified": false,
+  "stackblitzVerified": true,
   "artworkCreated": true,
-  "effectDirectionsStatus": "proposed-only",
+  "effectDirectionsStatus": "implemented-live-verified-awaiting-author-review",
   "deliverables": {
     "Sei_Carte_Acqua_EN.png": "https://chatgpt.com/library?file_id=libfile_201f6647967c8191bd3c3b1f49155ccc&account_id=personal",
     "weapon-confirmed-refrigerant-gemellata-rarity-e.png": "https://chatgpt.com/library?file_id=libfile_3061208b2ad081918847701f9ef2ddf1&account_id=personal",
@@ -123,11 +123,15 @@
     "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png": "https://chatgpt.com/library?file_id=libfile_5f67ed1988f48191a59763e90bfde2cd&account_id=personal",
     "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png": "https://chatgpt.com/library?file_id=libfile_31bde70db48481919f4aa4e46a067ecc&account_id=personal",
     "weapon-designed-refrigerant-diffusore-marea.png": "https://chatgpt.com/library?file_id=libfile_8b96d64757e88191ac1b5976c61d53fd&account_id=personal",
-    "Sei_Carte_Acqua_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_41943fdbeb6881919108b93775658ec3&account_id=personal"
+    "Sei_Carte_Acqua_PNG_HD.zip": "https://chatgpt.com/library?file_id=libfile_41943fdbeb6881919108b93775658ec3&account_id=personal",
+    "Acqua_6_Carte_Effetti_Battaglia_20261201.mp4": "https://chatgpt.com/library?file_id=libfile_39a312c641a8819196495831d2791129&account_id=personal",
+    "Acqua_6_Carte_Battaglia_Originale_20261201.webm": "https://chatgpt.com/library?file_id=libfile_8126a906afb08191ab0a064faf13f7e4&account_id=personal"
   },
-  "integrationState": "implemented-awaiting-live-and-effect-review",
+  "integrationState": "integrated-live-verified-awaiting-author-effect-review",
   "englishNamesStatus": "descriptive-proposals-pending-author-review",
   "effectCreationAuthorized": true,
   "approvalQuote": "ok, gli effetti?",
-  "integrationReview": "src/fleetNext/waterFlowIntegrationReview.json"
+  "integrationReview": "src/fleetNext/waterFlowIntegrationReview.json",
+  "liveSourceCommit": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+  "verification": "docs/collaudi/water-flow-2026-12-01/verifica.json"
 }

@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+  "localeEN": [
+    {
+      "alt": "Tidal Fan Diffuser",
+      "h": 4608,
+      "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/6aec5f28461328c54ea6d1dae3191cabbc15fcae/public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-text-base.png",
+      "w": 3072
+    }
+  ],
+  "localeIT": [
+    {
+      "alt": "Diffusore di Marea a Ventaglio",
+      "h": 4608,
+      "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/6aec5f28461328c54ea6d1dae3191cabbc15fcae/public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-text-base.png",
+      "w": 3072
+    }
+  ],
+  "appErrors": []
+}

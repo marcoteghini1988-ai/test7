@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-01",
+  "sourceCommit": "6aec5f28461328c54ea6d1dae3191cabbc15fcae",
+  "stackblitzProject": "https://stackblitz.com/edit/github-edu2s6xy?file=package.json",
+  "syncedSources": 907,
+  "stackblitzVerified": true,
+  "frontsApproved": true,
+  "effectUserApproved": false,
+  "status": "live-verified-awaiting-author-effect-review",
+  "activeFronts": 94,
+  "families": 33,
+  "cases": 14,
+  "projectilesAB": 46,
+  "blockedProjectiles": 2,
+  "positiveDamageProjectiles": 44,
+  "energySpentValues": [
+    "0"
+  ],
+  "casesFile": "recording-cases.json",
+  "liveChecksFile": "live-checks.json",
+  "applicationErrors": [],
+  "softwareValidation": {
+    "newWaterFlowTestsPassed": 115,
+    "existingRegressionTestsPassed": 578,
+    "unchangedPngHashChecksNotRepeatedInSparseCheckout": 5,
+    "newApprovedPngHashChecks": 12,
+    "typescript": true,
+    "viteBuild": true,
+    "structure": true
+  },
+  "ci": {
+    "generalRun": 46601048732,
+    "generalStatus": "failed-existing-static-checks",
+    "staticFailures": [
+      "Bazar e Hangar mantengono esclusive e Personaggi, ora con il nuovo mazzo da 40 nel motore HP",
+      "Il motore attivo deve eseguire le regole esplicite, con bersaglio proprio e testi del grado corretto"
+    ],
+    "buildOnRunner": "success",
+    "mobileRun": 46601048757,
+    "mobileStatus": "failed-existing-home-selector",
+    "mobileFailure": "timeout waiting for .trophy-pedestal-container; no JavaScript page errors",
+    "sameMobileFailureBeforeThisBatch": 46592850382,
+    "newWeaponWorkflow": 46601048654,
+    "newWeaponWorkflowStatus": "success",
+    "pngWorkflow": 46600389443,
+    "pngWorkflowStatus": "success"
+  },
+  "media": {
+    "files": [
+      {
+        "local_path": "/workspace/scratch/ad10feaaa3c4/water-flow-delivery/Acqua_6_Carte_Effetti_Battaglia_20261201.mp4",
+        "purpose": "create_library_file",
+        "status": "succeeded",
+        "file_id": "file_00000000fe5081f6a1ab9499021643ad",
+        "library_file_id": "libfile_39a312c641a8819196495831d2791129",
+        "file_name": "Acqua_6_Carte_Effetti_Battaglia_20261201.mp4",
+        "local_metadata_applied": true,
+        "path": "/Acqua_6_Carte_Effetti_Battaglia_20261201.mp4",
+        "current_version_number": 0,
+        "bytes": 20402716,
+        "sha256": "b54b02383490719ab0974120a7e868b67c0fd37682df8b89619f9a2054fd4138",
+        "url": "https://chatgpt.com/library?file_id=libfile_39a312c641a8819196495831d2791129&account_id=personal"
+      },
+      {
+        "local_path": "/workspace/scratch/ad10feaaa3c4/water-flow-delivery/Acqua_6_Carte_Battaglia_Originale_20261201.webm",
+        "purpose": "create_library_file",
+        "status": "succeeded",
+        "file_id": "file_0000000005b881f69c2a1abc0d57a1bc",
+        "library_file_id": "libfile_8126a906afb08191ab0a064faf13f7e4",
+        "file_name": "Acqua_6_Carte_Battaglia_Originale_20261201.webm",
+        "local_metadata_applied": true,
+        "path": "/Acqua_6_Carte_Battaglia_Originale_20261201.webm",
+        "current_version_number": 0,
+        "bytes": 95665221,
+        "sha256": "1053162e699245495271eb4fb99c62a16fec892a98eb99bbdecc9aea6d160bfc",
+        "url": "https://chatgpt.com/library?file_id=libfile_8126a906afb08191ab0a064faf13f7e4&account_id=personal"
+      }
+    ],
+    "videoProbe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 900,
+          "height": 1600,
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 1,
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "144.400000",
+        "size": "20402716"
+      }
+    },
+    "audio": {
+      "meanVolumeDb": -25.2,
+      "maxVolumeDb": 0,
+      "nonSilent": true,
+      "source": "actual tab audio, no external soundtrack"
+    },
+    "editing": "14 actual battle cuts at original speed, captions outside the arena; 30fps output without time scaling",
+    "rawRecordingPreserved": true
+  },
+  "physicalHapticsVerified": false
+}

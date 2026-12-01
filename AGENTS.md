@@ -24,7 +24,7 @@ per una futura revisione. Scarica Sifone Epica e Leggendaria resta attiva.
 Il catalogo Strategia giocabile passa da 100 a 96 versioni; il gruppo di questa
 chat resta a 61 carte (48 numerate più 13 Fusioni).
 
-## Sei fronti Acqua approvati, effetti in collaudo — 01/12/2026
+## Sei fronti Acqua approvati, effetti collaudati — 01/12/2026
 
 Dopo le sei anteprime l’autore ha risposto «ok, gli effetti?». Sono approvati
 Gemellata E/L, Idrocannone a Doppia Mandata R/E/L, Diffusore di Marea R.
@@ -36,7 +36,21 @@ uno per ciascuno dei due turni propri reali; ventaglio di lamina Acqua sui veri
 1/2/3 bersagli del Diffusore. Stesse HP, coperture e Difese del motore.
 Il Diffusore conta Carte Energia fisiche, non cariche, senza consumarle.
 Le carte effettivamente partecipanti sono mostrate nello slot Energia.
-I nuovi effetti aspettano il collaudo reale e il giudizio visivo dell’autore;
+I nuovi effetti sono stati collaudati nella battaglia ufficiale StackBlitz
+sul commit 6aec5f28461328c54ea6d1dae3191cabbc15fcae: 907 sorgenti,
+sei varianti, 14 casi e 46 proiettili A/B. Secondo turno reale delle tre
+Idrocannone, Diffusore con 0/1/2 Energie e con una sola Energia Rara da due
+cariche, Difesa e cambio bersaglio dopo distruzione, anche nello slot 2.
+Video con audio della scheda, 2:24, velocità originale e nomi dei casi:
+https://chatgpt.com/library?file_id=libfile_39a312c641a8819196495831d2791129&account_id=personal
+Originale integrale:
+https://chatgpt.com/library?file_id=libfile_8126a906afb08191ab0a064faf13f7e4&account_id=personal
+115 nuovi test e 578 regressioni passati, TypeScript/Vite/struttura riusciti;
+zero errori applicativi nella registrazione. Il CI generale conserva i due
+controlli statici già falliti e il vecchio selettore della home mobile;
+non descrivere l’intero repository come verde. Dettagli:
+docs/collaudi/water-flow-2026-12-01/VERIFICA.md.
+I nuovi effetti aspettano soltanto il giudizio visivo dell’autore;
 non confonderli con i cinque Acqua R2 già approvati. Nessuna attestazione di
 vibrazione fisica. Torretta Fuoco L resta fuori da questo lotto.
 Stato: src/fleetNext/waterFlowIntegrationReview.json.
@@ -48,15 +62,15 @@ Dopo il video R2 di 1:13 con i cinque effetti Acqua l’autore ha risposto
 senza rigenerare fronti o effetti. Il loro profilo non è più in review.
 Torretta Fuoco L esclusa dalla ripresa: resta in attesa di giudizio.
 La revisione 1 Acqua resta respinta. Nessun test fisico dell’aptica.
-Pronte sei anteprime Acqua: Gemellata E/L (2×43/61 HP), Idrocannone a Doppia
+Lotto successivo ora integrato e collaudato: Gemellata E/L (2×43/61 HP), Idrocannone a Doppia
 Mandata R/E/L (21/49/70 HP in ciascuno di due turni propri), Diffusore di Marea
 R (24/18/16 HP su fino a 1/2/3 bersagli con 0/1/2 Carte Energia Acqua fisiche,
 non consumate; Difese valide, copertura madre ignorata quando bersagliata).
 PNG 3072×4608 nelle cornici originali, arte AI distinta e progressiva,
-SVG/JSON EN/IT separati. Queste sei immagini aspettano il giudizio dell’autore:
-nessun fronte nuovo attivato, registro ancora a 88. Gli effetti delle nuove
-varianti sono proposti, non creati o collaudati; dopo i fronti realizzare e
-mostrare le animazioni nella battaglia ufficiale. Ricetta e originali:
+SVG/JSON EN/IT separati. I sei fronti sono approvati con «ok, gli effetti?»
+e attivi: registro a 94. I nuovi effetti sono implementati e collaudati nella
+battaglia ufficiale, ma attendono il giudizio dell’autore sul nuovo video.
+Ricetta e originali:
 asset-sources/card-reviews/water-twin-dualfeed-fan-20261201/.
 Stato: docs/LOTTO_ACQUA_GEMELLATA_MANDATA_DIFFUSORE_2026-12-01.md.
 
