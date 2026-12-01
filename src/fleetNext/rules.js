@@ -143,10 +143,8 @@ const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
- if(typeof window!=='undefined'&&window.location.pathname.endsWith('/strategy-review.html')&&
-  /^(?:strategy-(?:11|12|14|2[1-7]))$/.test(id))
-  return CARD_ASSET_ROOT+'/strategy-second-review/'+id+'.jpg';
- if(/^strategy-(0[1-9]|10)$/.test(id))return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
+ if(/^strategy-(?:0[1-9]|10|11|12|14|2[1-7])$/.test(id))
+  return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
  const approvedWeaponArt=officialWeaponFacePath(id);
  if(approvedWeaponArt)return approvedWeaponArt;
  if(definition.nativeFace)return null;
