@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "approvalQuote": "ok, gli effetti?",
+  "frontsApproved": true,
+  "sourceReviewCommit": "3f1b7d340b9b290d3bf6c30525998f8bd82407ea",
+  "recipe": "asset-sources/card-reviews/water-fan-tracking-ram-20261201",
+  "canvas": [
+    3072,
+    4608
+  ],
+  "cards": [
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-e.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-diffusore-marea-rarity-e.png",
+      "sha256": "857210bd8e5e36af1a8339c8c1f14467d0b3587a97a09316f88602f6737c88d0",
+      "bytes": 13839015,
+      "gitBlob": "13f5331c278785f22680be358cf9f78fd5c1cbad"
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-e-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-diffusore-marea-rarity-e.png",
+      "sha256": "8d0676c6935360d5687f05665ccdae6639c461fd695c451d7245f6083625c371",
+      "bytes": 13515001,
+      "gitBlob": "3b699fbc8756b4ea40d682b10f3ab9abe2016bda"
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-l.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-diffusore-marea-rarity-l.png",
+      "sha256": "6e8ac4a1778812ee14f7f22909ce1b8550b1f18b84833bc30d6e66cd73245d70",
+      "bytes": 15029127,
+      "gitBlob": "f32d135229e0ee52541af97b2f941cc54c7bca5e"
+    },
+    {
+      "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-l-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-diffusore-marea-rarity-l.png",
+      "sha256": "550eb12d27368f4de1d6cbdfd627547d2a3901fc2a98295283fade84a6c664d1",
+      "bytes": 14758286,
+      "gitBlob": "5ed457b2f89e2edc2088c8c0b66da7aaf41e550b"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-torretta-crioguidata.png",
+      "sha256": "66a996637181ecf70d287fe215f9ec06ea82d70092742dbf62487b8f978807fc",
+      "bytes": 12457111,
+      "gitBlob": "bada7f13db5ba0e2b27d5ad23e2e278f817141dc"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-torretta-crioguidata.png",
+      "sha256": "5e7e16843fa4461eede0cdfc63dbe61eca71bd33da44c35f568ef451257ad4d6",
+      "bytes": 12160485,
+      "gitBlob": "8b09d6f2b451124ae468a50de7a17bd6cd8ef80b"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.png",
+      "sha256": "30a5c0da971e5f0a0cc0e2a30599a019589ce6cf50230e0e72c4b029befdd942",
+      "bytes": 12708923,
+      "gitBlob": "42d9b1d1170b10a06abb1796af68f4644314aa5a"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-e-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.png",
+      "sha256": "d4efbcd62c08a14ada3c725116a73c553e9234cb1cc12996633de719a604541a",
+      "bytes": 12403077,
+      "gitBlob": "ccf847d1fdae0e34eac8ede144da31b0e23933f7"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.png",
+      "sha256": "1a444a47d3afa765c02b0d03b337428182aa6ed61a5b74eda056f29c3169c9a3",
+      "bytes": 13773288,
+      "gitBlob": "5887dd4fe4300e09bf28f07e73e1a6960fb71dfb"
+    },
+    {
+      "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-l-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.png",
+      "sha256": "6a58566328563a76515469c47acdf07f95eb9931d8f73906e49ed73b0792ad3b",
+      "bytes": 13518400,
+      "gitBlob": "5bd6a230e40872c5d6457f14be06232da04269d9"
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "type": "front",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse.png",
+      "recipePath": "cards-en/weapon-designed-refrigerant-ariete-fosse.png",
+      "sha256": "185936bc85ff5649e8aca206eff69bac8a43a7b5d52dac32e1f52de8c2bc3657",
+      "bytes": 12665641,
+      "gitBlob": "16575931aab4a8f5aaf0ac8fccc30adc2ce6796f"
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse",
+      "type": "text-base",
+      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse-text-base.png",
+      "recipePath": "bases/weapon-designed-refrigerant-ariete-fosse.png",
+      "sha256": "d3180fd757f04ce154c453ecfb9562567e48833e00cbb65fc1ce6794b0c9546c",
+      "bytes": 12356215,
+      "gitBlob": "a42d68340b095924b04f29ee9ad77a5fece44b0b"
+    }
+  ]
+}
