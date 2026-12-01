@@ -12,7 +12,7 @@ export function configureWaterWeaponReview(b,{cardId,blocked=false,energyCards=0
    // Existing reserve at fixture start; normal physical card/charge objects.
    if(!chargeElementalEnergy(side,'refrigerant',id,{allowAnyElement:true}))throw Error('Invalid Water review Energy');
   }
-  if(variant.kind==='tracking'&&waterCharacter!=='none'){
+  if((variant.kind==='tracking'||variant.kind==='isobar')&&waterCharacter!=='none'){
    // Real catalog card in the initial fixture; no new Character or pairing.
    const definition=card(WATER_REVIEW_CHARACTER_ID);
    side.commander={id:definition.id,effectSpec:definition.effectSpec,source:'water-review-character',
@@ -22,7 +22,7 @@ export function configureWaterWeaponReview(b,{cardId,blocked=false,energyCards=0
   if(blocked)side.fireDisabledUntil=b.ply+99;
   for(const e of side.escorts){e.skill={requires:[],action:'none'};e.supportSkillIds=[];e.supportSkillId=null;}
  }
- if(variant.kind==='dualfeed'&&ownStage>1){
+ if(['dualfeed','isobar'].includes(variant.kind)&&ownStage>1){
   for(const who of ['A','B']){
    const r=resolvePreparedFleetTurn(b,who,{cards:[0],pass:true,targetKind:b.sides[who==='A'?'B':'A'].escorts.some(e=>e.hp>0)?'escort':'part',targetId:b.sides[who==='A'?'B':'A'].escorts.find(e=>e.hp>0)?.id||'weapons',partId:'weapons'},nowMs);
    if(!r.ok)throw Error('Water second-turn preparation: '+r.reason);b=r.battle;

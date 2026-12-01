@@ -1,0 +1,108 @@
+name: Acqua complete card and battle review
+on:
+  push:
+    branches:
+      - codex/water-complete-20261201
+    paths:
+      - '.github/workflows/water-complete-review.yml'
+      - 'asset-sources/card-reviews/water-complete-20261201/**'
+      - 'scripts/capture-water-complete.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /asset-sources/card-reviews/water-complete-20261201/**
+            /asset-sources/card-reviews/water-ram-evolutions-20261201/art/**
+            /asset-sources/card-text/nucleo-folgore/legacy-text/**
+            /docs/riferimenti-carte/**
+            /src/fleetNext/**
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install original image composer
+        run: npm install --ignore-scripts --no-audit --no-fund --prefix asset-sources/card-reviews/water-complete-20261201
+      - name: Compose thirteen HD card fronts and check official borders and both languages
+        run: |
+          node asset-sources/card-reviews/water-complete-20261201/prepare.mjs
+          node asset-sources/card-reviews/water-complete-20261201/compose.mjs
+          node asset-sources/card-reviews/water-complete-20261201/verify.mjs
+          mkdir -p public/water-review
+          cp asset-sources/card-reviews/water-complete-20261201/thumbs/*.jpg public/water-review/
+      - name: Save review-only HD art on this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f asset-sources/card-reviews/water-complete-20261201/bases/*.png
+          git add --sparse -f asset-sources/card-reviews/water-complete-20261201/cards-en/*.png
+          git add --sparse -f asset-sources/card-reviews/water-complete-20261201/validation-assets.json
+          git add --sparse -f asset-sources/card-reviews/water-complete-20261201/verification.json
+          git add --sparse -f asset-sources/card-reviews/water-complete-20261201/italian-proof.png
+          git add --sparse -f public/water-review/*.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m '[skip ci] Materialize thirteen Water review fronts without enabling cards'
+          git push origin HEAD:codex/water-complete-20261201
+  capture:
+    needs: materialize
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/water-complete-20261201
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/**
+            /scripts/**
+            /public/water-review/**
+            /public/assets/mathduel/**
+            /public/assets/mathfleet/views/player_to_enemy/N00_complete.png
+            /public/assets/mathfleet/views/enemy_to_player/C01_complete.png
+            /public/assets/fleet-ui/**
+            /public/assets/hud/**
+            /public/assets/deck-backs/**
+            /public/assets/deck-stacks/**
+            /public/assets/special-cards/**
+            /public/assets/mother-cards/**
+            /public/assets/escorts/**
+            /public/assets/battle-fx/**
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright-core
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Start official battle review page
+        run: |
+          ./node_modules/.bin/vite --host 127.0.0.1 > /tmp/water-vite.log 2>&1 &
+          for attempt in {1..25}; do
+            if curl -fsS 'http://127.0.0.1:5173/water-review.html' > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/water-vite.log
+          exit 1
+      - name: Record thirteen card evolutions and the second Isobaric turn in the official arena
+        run: node scripts/capture-water-complete.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acqua-completa-battaglia-ufficiale
+          path: artifacts/water-complete-review/
+          if-no-files-found: warn

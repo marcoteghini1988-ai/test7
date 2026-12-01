@@ -168,10 +168,25 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     }break;
    }
    case 'pressione-isobarica':{
-    if(s===1){const r=hit(p.baseDamage);m.nextIsobarTarget=identity(r.target);}
-    else{
-     const t=all(enemy,h).find(t=>identity(t)===m.nextIsobarTarget);
-     if(legal(t,enemy,ply,h))hit(2*p.baseDamage,t);else hit(p.baseDamage);
+    if(s===1){
+     const first=hit(p.baseDamage),firstId=identity(first.target);
+     m.nextIsobarTargets=firstId?[firstId]:[];
+     const characterActive=!!side.commander?.id&&side.commander.untilPly>ply;
+     if(characterActive&&firstId){
+      const second=ordinary(enemy,order,ply,h,[firstId]);
+      if(second){hit(p.baseDamage,second);m.nextIsobarTargets.push(identity(second));}
+     }
+     event(b,ctx.who,events,m,h,'next-weapon-character',{
+      characterCardId:characterActive?side.commander.id:null,
+      characterBonusActive:characterActive,secondImpact:m.nextIsobarTargets.length>1});
+    }else{
+     const survivors=(m.nextIsobarTargets||[m.nextIsobarTarget]).map(id=>
+      all(enemy,h).find(t=>identity(t)===id)).filter(t=>legal(t,enemy,ply,h));
+     if(survivors.length===2){
+      for(const t of survivors)hit(2*p.baseDamage,t);
+     }else if(survivors.length===1){
+      hit((m.nextIsobarTargets?.length===2?3:2)*p.baseDamage,survivors[0]);
+     }else hit(p.baseDamage);
     }break;
    }
    case 'sismico-tettonico':

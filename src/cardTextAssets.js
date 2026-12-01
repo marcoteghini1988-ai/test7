@@ -1,4 +1,4 @@
-import {WATER_WEAPON_CARD_IDS} from './waterWeaponSpec.js';
+import {WATER_APPROVED_CARD_IDS} from './waterWeaponSpec.js';
 import {ICE_WEAPON_CARD_IDS} from './iceWeaponSpec.js';
 import {WIND_APPROVED_CARD_IDS} from './windCardText.js';
 import {CORE_TARGETING_CARD_IDS} from './coreTargetingSpec.js';
@@ -10,7 +10,7 @@ import {PROBE_HAMMER_CARD_IDS} from './probeHammerSpec.js';
 import {CORE_FAMILY} from './coreThunderSpec.js';
 import {STORM_CAPACITOR_CARD_IDS} from './stormCapacitorSpec.js';
 import {COMMAND_LANCE_CARD_IDS} from './commandLanceSpec.js';
-export const LOCALIZED_WEAPON_CARD_IDS=Object.freeze([CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l',...PROBE_HAMMER_CARD_IDS,...COMMAND_LANCE_CARD_IDS,...STORM_CAPACITOR_CARD_IDS,...BATCH_WEAPON_CARD_IDS,...FIRE_OVERLOAD_CARD_IDS,...THERMAL_FIRE_CARD_IDS,...FAN_FRAGMENT_CARD_IDS,...CORE_TARGETING_CARD_IDS,...WATER_WEAPON_CARD_IDS,...ICE_WEAPON_CARD_IDS,...WIND_APPROVED_CARD_IDS]);
+export const LOCALIZED_WEAPON_CARD_IDS=Object.freeze([CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l',...PROBE_HAMMER_CARD_IDS,...COMMAND_LANCE_CARD_IDS,...STORM_CAPACITOR_CARD_IDS,...BATCH_WEAPON_CARD_IDS,...FIRE_OVERLOAD_CARD_IDS,...THERMAL_FIRE_CARD_IDS,...FAN_FRAGMENT_CARD_IDS,...CORE_TARGETING_CARD_IDS,...WATER_APPROVED_CARD_IDS,...ICE_WEAPON_CARD_IDS,...WIND_APPROVED_CARD_IDS]);
 export const APPROVED_STRATEGY_CARD_IDS=Object.freeze(Array.from({length:10},(_,i)=>'strategy-'+String(i+1).padStart(2,'0')));
 export const hasCardTextLayer=id=>LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
