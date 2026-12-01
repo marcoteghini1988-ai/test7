@@ -40,7 +40,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
      (tier===1?'turn':'turns')})):
    text.descriptions[n];
   const dictionary=dictionaries[normalizeCardTextLocale(locale)];
-  return {name:format(text.name,{number:String(n).padStart(2,'0')}),
+  return {name:text.names?.[n]||format(text.name,{number:String(n).padStart(2,'0')}),
    description,category:text.category,rarity:dictionary.rarities[definition.rarita]};
  }
  if(waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id)){const w=batchWords(waterWeaponVariant(definition.id)||coreTargetingVariant(definition.id)||fanFragmentVariant(definition.id)||thermalFireVariant(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}

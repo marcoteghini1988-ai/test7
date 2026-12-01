@@ -1,5 +1,17 @@
 {
   "name": "Strategia {number}",
+  "names": {
+    "1": "Apertura a Due Sigilli",
+    "2": "Ricambio delle Tre Sorti",
+    "3": "Cernita dei Cinque Riflessi",
+    "4": "Riavvolgimento d’Arsenale",
+    "5": "Bilancia del Terzo Scarto",
+    "6": "Pedaggio della Scelta Totale",
+    "7": "Ricognizione dell’Arma Nascosta",
+    "8": "Marcatura Spezzascorta",
+    "9": "Ricalco Ascendente",
+    "10": "Mandato di Rimescolamento"
+  },
   "category": "STRATEGIA",
   "descriptions": {
     "1": "Pesca due carte.",

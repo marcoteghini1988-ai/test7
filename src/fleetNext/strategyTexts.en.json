@@ -1,6 +1,18 @@
 {
   "name": "Strategy {number}",
   "category": "STRATEGY",
+  "names": {
+    "1": "Twofold Seal Release",
+    "2": "Threefold Fortune Exchange",
+    "3": "Sifting Five Reflections",
+    "4": "Armory Rewind",
+    "5": "Third Card on the Scales",
+    "6": "Price of Unrestricted Choice",
+    "7": "Hidden Armament Recon",
+    "8": "Supportbreaker Mark",
+    "9": "Ascending Imprint",
+    "10": "Reshuffle Mandate"
+  },
   "descriptions": {
     "1": "Draw two cards.",
     "2": "Discard one chosen card from your hand, then draw three.",

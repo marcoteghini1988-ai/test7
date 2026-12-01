@@ -1,0 +1,31 @@
+name: Dieci Strategie sulla plancia ufficiale
+on:
+  push:
+    branches:
+      - strategy-effects-review-20261201
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright-core
+      - name: Avvia la plancia reale del progetto
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/strategy-vite.log 2>&1 &
+          echo $! > /tmp/strategy-vite.pid
+      - name: Gioca dieci Strategie e registra gli effetti
+        run: node scripts/capture-strategy-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strategy-effects-official-battle
+          path: artifacts/strategy-review/
+          if-no-files-found: warn

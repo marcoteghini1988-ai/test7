@@ -1,0 +1,1 @@
+export const STRATEGY_EFFECT_MS=3100;

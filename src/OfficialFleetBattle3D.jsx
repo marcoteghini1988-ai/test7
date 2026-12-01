@@ -62,6 +62,7 @@ import {fleetImpactVisual} from './fleetBattleVisuals.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
+import StrategyBattleEffects from './StrategyBattleEffects.jsx';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
@@ -1227,6 +1228,7 @@ export default function OfficialFleetBattle3D({
     inspectEscort={setHelp}/>
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
+   {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    {resolving&&(lastFx?.weaponShots?.length>0||lastFx?.selectedCards?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={lastFx.weaponShots} selectedCards={lastFx.selectedCards}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.events}

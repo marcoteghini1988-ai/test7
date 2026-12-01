@@ -143,6 +143,10 @@ const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ // I fronti approvati appaiono solo nella pagina di collaudo, finché
+ // l'autore non approva anche gli effetti e l'inserimento nel gioco.
+ if(typeof window!=='undefined'&&window.location.pathname.endsWith('/strategy-review.html')&&
+  /^strategy-(0[1-9]|10)$/.test(id))return '/assets/strategy-review/'+id+'.jpg';
  const approvedWeaponArt=officialWeaponFacePath(id);
  if(approvedWeaponArt)return approvedWeaponArt;
  if(definition.nativeFace)return null;
