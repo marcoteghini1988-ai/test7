@@ -4,9 +4,9 @@ import {WEAPON_NEAR_FINAL_VALUES} from '../../../src/fleetNext/weaponRarityEvolu
 import {cardWords,textFields} from './card-text.mjs';
 export const PROBE='weapon-designed-ionic-sonda-ionica',HAMMER='weapon-designed-ionic-martello-tuono';
 export function previewCards(root=path.resolve('.')){
- const slug={Comune:'comune',Rara:'rara',Epica:'epica',Leggendaria:'leggendaria'},english={Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'};
+ const slug={Comune:'comune',Rara:'rara',Epica:'epica',Leggendaria:'leggendaria'};
  const cards=WEAPON_NEAR_FINAL_VALUES.filter(c=>[PROBE,HAMMER].includes(c.weaponFamilyId||c.id)).map(c=>{const p=c.effectSpec.weaponProfile,kind=c.id.startsWith(PROBE)?'probe':'hammer';
-  const row={id:c.id,familyId:c.weaponFamilyId||c.id,kind,rarity:c.rarita,raritySlug:slug[c.rarita],duration:p.durationTurns,damage:p.baseDamage,bonus:p.comboBonusDamage||0,elementId:'ionic',artPath:path.join(root,'asset-sources/weapon-previews/sonda-martello-2026-11-27/art',kind+'-'+english[c.rarita]+'.png'),reviewOnly:false,inGame:true};
+  const row={id:c.id,familyId:c.weaponFamilyId||c.id,kind,rarity:c.rarita,raritySlug:slug[c.rarita],duration:p.durationTurns,damage:p.baseDamage,bonus:p.comboBonusDamage||0,elementId:'ionic',artPath:path.join(root,'public/assets/fleet-weapon-fronts/robot-attack',c.id+'.webp'),reviewOnly:false,inGame:true};
   row.name=cardWords(row).name;row.effect=cardWords(row).description;for(const lang of ['en','it'])textFields(row,lang);return row;});
  if(cards.length!==7||cards.some(c=>!fs.existsSync(c.artPath)||c.duration!==1))throw Error('Catalogo o illustrazioni non completi');
  return cards;

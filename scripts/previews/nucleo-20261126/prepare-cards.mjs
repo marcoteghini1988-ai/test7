@@ -5,7 +5,7 @@ import {WEAPON_NEAR_FINAL_VALUES} from '../../../src/fleetNext/weaponRarityEvolu
 import {localizedCardText,cardTextFields} from '../../../src/cardTextPresentation.js';
 export const FAMILY='weapon-designed-ionic-nucleo-folgore';
 const out=path.resolve(process.argv[2]);
-const inputs=JSON.parse(fs.readFileSync(path.join(out,'art-inputs.json')));
+fs.mkdirSync(out,{recursive:true});
 const cards=WEAPON_NEAR_FINAL_VALUES.filter(c=>(c.weaponFamilyId||c.id)===FAMILY).map(c=>{
  const raritySlug={Rara:'rara',Epica:'epica',Leggendaria:'leggendaria'}[c.rarita];
  const p=c.effectSpec.weaponProfile;
@@ -15,16 +15,16 @@ const cards=WEAPON_NEAR_FINAL_VALUES.filter(c=>(c.weaponFamilyId||c.id)===FAMILY
   titleLines:fields.slice(0,2).map(f=>f.text),
   elementId:'ionic',elementText:'LIGHTNING',elementIcon:'fulmine',
   duration:p.durationTurns,damage:p.baseDamage,damageStages:p.damageStages,
-  freshEnergyCost:p.freshEnergyCost,artPath:inputs[raritySlug],neutralBackdrop:true,
+  freshEnergyCost:p.freshEnergyCost,artPath:path.resolve('public/assets/fleet-weapon-fronts/robot-attack',c.id+'.webp'),neutralBackdrop:true,
   panel:{damageLabel:'TURN DAMAGE / HP',damageValue:p.damageStages.join(' / '),
    damageValueSize:80,damageValueX:1190,targets:'1 TARGET',action:'1 / TURN',
    rightLabel:'RECHARGE T2 / T3',rightLabelSize:64,
    rightLines:fields.slice(12,15).map(f=>f.text),rightValueSize:64},
-  effect:text.description,reviewOnly:true,inGame:false};
+  effect:text.description,reviewOnly:false,inGame:true};
 });
 if(cards.length!==3||cards.some(c=>!c.artPath))throw Error('Servono le tre illustrazioni Rara, Epica e Leggendaria.');
 fs.writeFileSync(path.join(out,'manifest-carte.json'),JSON.stringify({
- status:'anteprime complete in attesa di approvazione grafica',
- familyId:FAMILY,directionApproved:true,finalVisualApproval:false,inGame:false,
+ status:'Robot Attack',
+ familyId:FAMILY,directionApproved:true,finalVisualApproval:true,inGame:true,
  canvas:[3072,4608],cards},null,2)+'\n');
 console.log(JSON.stringify({cards:cards.length,values:cards.map(c=>({rarity:c.rarity,damage:c.damageStages}))}));

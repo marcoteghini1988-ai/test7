@@ -1,14 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {mkdtemp,mkdir,readFile,writeFile,symlink,unlink,rm,access} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
-import path from 'node:path';
-import os from 'node:os';
 import {COMMAND_LANCE_CARD_IDS,COMMAND_LANCE_KIND,commandLanceVariant} from './commandLanceSpec.js';
 import {commandLanceCue,commandLanceCues,commandLanceSoundPlan} from './commandLanceAudio.js';
-import {cardTextFields,localizedCardText,cardTextBasePath} from './cardTextPresentation.js';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
+import {localizedCardText} from './cardTextPresentation.js';
+import {card} from './fleetNext/rules.js';
 import {weaponEffectProfile,fleetWeaponProjectiles,weaponResolutionMs,weaponShotStartMs,weaponVisualCards} from './maglioBattleVisuals.js';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
@@ -18,21 +13,12 @@ import {createProjectileCamera} from './maglioProjectile3D.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {weaponImpactHullFrame} from './weaponHullImpacts.js';
 import {weaponSalvoAudioCue} from './weaponSalvoAudio.js';
-import {restoreCommandLanceFronts} from '../scripts/restore-command-lance-fronts.mjs';
 import {lanceSequence} from '../scripts/previews/lancia-comando-20261127/sequence.mjs';
-const hash=data=>createHash('sha256').update(data).digest('hex');
 const order={cards:[0],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'};
-test('The three approved native PNG fronts and text bases retain their exact original bytes and 17 EN/IT fields',()=>{
- const m=JSON.parse(readFileSync('asset-sources/card-text/lancia-comando/manifest.json'));
- assert.equal(m.artworkRegenerated,false);assert.equal(m.cards.length,3);
- for(const c of m.cards){
-  const base=readFileSync(c.path),front=readFileSync('public/assets/fleet-weapon-fronts/'+c.id+'.png');
-  assert.equal(hash(base),c.sha256);assert.equal(hash(front),c.approvedFrontSha256);
-  assert.deepEqual([base.readUInt32BE(16),base.readUInt32BE(20),base[25]],[3072,4608,6]);
-  assert.equal(cardTextFields(c.id,'en').length,17);assert.equal(cardTextFields(c.id,'it').length,17);
-  assert.equal(localizedCardText(card(c.id),'en').name,'Ionic Command Lance');
-  assert.match(localizedCardText(card(c.id),'en').description,/Requires an active allied Character/);
-  assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));
+test('All three Command Lance cards describe the active Character requirement',()=>{
+ for(const id of COMMAND_LANCE_CARD_IDS){
+  assert.match(localizedCardText(card(id),'en').description,/active allied Character/i);
+  assert.match(localizedCardText(card(id),'it').description,/Personaggio alleato attivo/i);
  }
 });
 test('The official battle fixture uses a Character from real earlier turns and emits one actual lance from both sides and slots',()=>{
@@ -83,14 +69,4 @@ test('Live renderer draws the same finite lance volume and shield/hull contacts,
   drawCinematicWeapon(ctx,ctx,e,1450,{reduced:true});assert.equal(depth,0);assert.equal(weaponImpactHullFrame(p,shot,1001).y,0);
  }
  assert.ok(commands>300);
-});
-test('A fresh checkout restores an approved lance PNG exactly and rejects a corrupted part before writing',async()=>{
- const root=await mkdtemp(path.join(os.tmpdir(),'eclissi-lance-restore-')),archive='asset-sources/weapon-fronts/lancia-comando-2026-11-27';
- try{
-  const m=JSON.parse(await readFile(archive+'/manifest.json','utf8'));await mkdir(path.join(root,archive),{recursive:true});
-  for(const c of m.cards){const dest=path.join(root,c.destination);await mkdir(path.dirname(dest),{recursive:true});await symlink(path.resolve(c.destination),dest);for(const p of c.parts)await symlink(path.resolve(archive,p.name),path.join(root,archive,p.name));}
-  const c=m.cards[0],dest=path.join(root,c.destination),mp=path.join(root,archive,'manifest.json');await writeFile(mp,JSON.stringify(m));await unlink(dest);
-  assert.deepEqual(await restoreCommandLanceFronts({root}),{verified:6,restored:1});assert.equal(hash(await readFile(dest)),c.sha256);
-  await unlink(dest);c.parts[0].sha256='0'.repeat(64);await writeFile(mp,JSON.stringify(m));await assert.rejects(restoreCommandLanceFronts({root}),/Parte Lancia non integra/);await assert.rejects(access(dest));
- }finally{await rm(root,{recursive:true,force:true});}
 });

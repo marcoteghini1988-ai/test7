@@ -1,3 +1,4 @@
+import {exportRobotFront} from '../export-robot-front.mjs';
 // Compone solo anteprime; basi, illustrazioni e testi restano asset separati.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,8 +21,8 @@ async function scene(c){
  return sharp(art).composite([{input:path.join(out,'maschere',c.raritySlug+'.png'),blend:'dest-in'}]).png().toBuffer();
 }
 function decoration(c){
- const suffix={Comune:'',Rara:'',Epica:'-rarity-e',Leggendaria:'-rarity-l'}[c.rarity];
- let svg=fs.readFileSync(path.join(root,'asset-sources/card-text/nucleo-folgore/legacy-text/weapon-designed-ionic-nucleo-folgore'+suffix+'.svg'),'utf8').replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,'');
+ const panel=c.rarity==='Comune'?'rara':c.rarity.toLowerCase();
+ let svg=fs.readFileSync(path.join(root,'asset-sources/card-text/shared-panels',panel+'.svg'),'utf8');
  if(c.rarity==='Comune')for(const [a,b]of [['#fff0d6','#e5edf1'],['#d38c5b','#a9b9c4'],['#f3c393','#d0dce2']])svg=svg.replaceAll(a,b);
  svg=svg.replace('translate(754 3700)','translate(754 3648) scale(.60)');
  return Buffer.from(svg);
@@ -31,6 +32,7 @@ const only=process.argv.find(a=>a.startsWith('--only='))?.slice(7);
 const cards=manifest.cards.filter(c=>!only||c.kind===only);
 if(!cards.length)throw Error('No matching cards');
 for(const c of cards){
+ if(c.elementId==='ionic'){await exportRobotFront(root,out,c.id);continue;}
  if(!c.directionApproved)throw Error('Direction still awaiting approval: '+c.kind);
  if(!fs.existsSync(c.artPath))throw Error('Original illustration missing: '+c.id);
  const icon=c.elementId==='plasma'?'fuoco':'fulmine',element=await sharp(path.join(stickers,'elementi',icon+'.png')).resize(300,300).toBuffer(),statElement=await sharp(path.join(stickers,'elementi',icon+'.png')).resize(170,170).toBuffer();

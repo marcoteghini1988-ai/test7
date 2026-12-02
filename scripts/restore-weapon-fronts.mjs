@@ -5,11 +5,8 @@ import {restoreAbyssTwinFronts} from './restore-abyss-twin-fronts.mjs';
 // Ricompone i PNG approvati dalle parti binarie versionate. Nessuna modifica
 // a risoluzione, colori, trasparenza o compressione del file originale.
 import {restoreFanFragmentFronts} from './restore-fan-fragment-fronts.mjs';
-import {restoreProbeHammerFronts} from './restore-probe-hammer-fronts.mjs';
-import {restoreStormCapacitorFronts} from './restore-storm-capacitor-fronts.mjs';
 import {restoreJudgmentFireFronts} from './restore-judgment-fire-fronts.mjs';
 import {restoreFireOverloadFronts} from './restore-fire-overload-fronts.mjs';
-import {restoreCommandLanceFronts} from './restore-command-lance-fronts.mjs';
 import {readFile,writeFile,mkdir,access,rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -72,31 +69,10 @@ for(const card of approved.cards){
 }
 console.log('Fronti confermati HD verificati: '+approved.cards.length+'; ricomposti: '+approvedRestored+'.');
 
-// Basi senza scritte delle carte localizzabili. Gli originali approvati
-// rimangono intatti; il livello SVG della lingua viene disegnato nell'app.
-const textSources=path.join(root,'asset-sources/card-text/nucleo-folgore');
-const textManifest=JSON.parse(await readFile(path.join(textSources,'manifest.json'),'utf8'));
-let textRestored=0;
-for(const card of textManifest.cards){
- const target=path.join(root,card.path);
- try{const current=await readFile(target);if(current.length===card.bytes&&hash(current)===card.sha256)continue;}catch{/* Checkout nuovo. */}
- const parts=[];
- for(const part of card.parts){const bytes=await readFile(path.join(textSources,part.name));
-  if(bytes.length!==part.bytes||hash(bytes)!==part.sha256)throw Error('Parte base traducibile non integra: '+part.name);parts.push(bytes);}
- const png=Buffer.concat(parts);
- if(png.length!==card.bytes||hash(png)!==card.sha256)throw Error('Base traducibile non integra: '+card.id);
- await mkdir(path.dirname(target),{recursive:true});const temporary=target+'.restoring-'+process.pid;
- await writeFile(temporary,png);await rename(temporary,target);textRestored++;
-}
-console.log('Basi traducibili HD verificate: '+textManifest.cards.length+'; ricomposte: '+textRestored+'.');
-
 await restoreCoreTargetingFronts({root,remoteAssets});
 await restoreAbyssTwinFronts({root,remoteAssets});
 await restoreFanFragmentFronts({root,remoteAssets});
-await restoreProbeHammerFronts({root,remoteAssets});
-await restoreCommandLanceFronts({root});
 
-await restoreStormCapacitorFronts({root});
 await restoreJudgmentFireFronts({root});
 await restoreFireOverloadFronts({root});
 

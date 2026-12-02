@@ -4,9 +4,9 @@ import {WEAPON_NEAR_FINAL_VALUES} from '../../../src/fleetNext/weaponRarityEvolu
 import {COMMAND_LANCE_FAMILY} from '../../../src/commandLanceSpec.js';
 import {cardWords,textFields} from '../../../src/commandLanceCardText.js';
 export function previewCards(root=path.resolve('.')){
- const slug={Rara:'rara',Epica:'epica',Leggendaria:'leggendaria'},english={Rara:'rare',Epica:'epic',Leggendaria:'legendary'};
+ const slug={Rara:'rara',Epica:'epica',Leggendaria:'leggendaria'};
  const cards=WEAPON_NEAR_FINAL_VALUES.filter(c=>(c.weaponFamilyId||c.id)===COMMAND_LANCE_FAMILY).map(c=>{
-  const p=c.effectSpec.weaponProfile,row={id:c.id,familyId:COMMAND_LANCE_FAMILY,kind:'lance',rarity:c.rarita,raritySlug:slug[c.rarita],duration:p.durationTurns,damage:p.baseDamage,bonus:p.characterBonusDamage,elementId:'ionic',artPath:path.join(root,'asset-sources/weapon-previews/lancia-comando-2026-11-27/art/lance-'+english[c.rarita]+'.png'),reviewOnly:false,inGame:true};
+  const p=c.effectSpec.weaponProfile,row={id:c.id,familyId:COMMAND_LANCE_FAMILY,kind:'lance',rarity:c.rarita,raritySlug:slug[c.rarita],duration:p.durationTurns,damage:p.baseDamage,bonus:p.characterBonusDamage,elementId:'ionic',artPath:path.join(root,'public/assets/fleet-weapon-fronts/robot-attack',c.id+'.webp'),reviewOnly:false,inGame:true};
   row.name=cardWords(row).name;row.effect=cardWords(row).description;for(const lang of ['en','it'])textFields(row,lang);return row;
  });
  if(cards.length!==3||cards.some(c=>!fs.existsSync(c.artPath)||c.duration!==1))throw Error('Missing source or catalog variant');

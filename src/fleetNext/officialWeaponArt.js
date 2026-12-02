@@ -14,9 +14,6 @@ import {FIRE_OVERLOAD_CARD_IDS} from '../fireOverloadSpec.js';
 // Nessuna modifica a HP, danni, rarità, costi o meccaniche del combattimento.
 // La copia salvata di StackBlitz usa VITE_ASSET_ROOT per leggere gli asset
 // pubblici da test7/main; la versione GitHub conserva i PNG nel repository.
-import {PROBE_HAMMER_CARD_IDS} from '../probeHammerSpec.js';
-import {STORM_CAPACITOR_CARD_IDS} from '../stormCapacitorSpec.js';
-import {COMMAND_LANCE_CARD_IDS} from '../commandLanceSpec.js';
 import redWeaponFronts from './redWeaponFronts.json' with {type:'json'};
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 // In StackBlitz è possibile aggiornare i nuovi fronti senza ricaricare tutte
@@ -33,10 +30,7 @@ export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
  ...Object.fromEntries(FAN_FRAGMENT_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(THERMAL_FIRE_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(FIRE_OVERLOAD_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(BATCH_WEAPON_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(STORM_CAPACITOR_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(COMMAND_LANCE_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(PROBE_HAMMER_CARD_IDS.map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
+ ...Object.fromEntries(BATCH_WEAPON_CARD_IDS.filter(id=>!Object.hasOwn(ROBOT_ATTACK_FRONTS,id)).map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  'weapon-confirmed-metallic-maglio':`${ASSET_ROOT}/fleet-weapon-fronts/weapon-confirmed-metallic-maglio.png`,
  'weapon-confirmed-metallic-maglio-rarity-r':`${ASSET_ROOT}/fleet-weapon-fronts/weapon-confirmed-metallic-maglio-rarity-r.png`,
  'weapon-confirmed-metallic-maglio-rarity-e':`${ASSET_ROOT}/fleet-weapon-fronts/weapon-confirmed-metallic-maglio-rarity-e.png`,
@@ -65,8 +59,6 @@ export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
   'weapon-designed-metallic-artiglieria-schegge-rarity-e',
   'weapon-designed-metallic-artiglieria-schegge-rarity-l'
  ].map(id=>[id,`${PRECISION_FRONT_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(["weapon-base-ionic-01", "weapon-base-ionic-01-rarity-r", "weapon-base-ionic-01-rarity-e", "weapon-base-ionic-01-rarity-l", "weapon-base-ionic-02", "weapon-base-ionic-02-rarity-r", "weapon-base-ionic-02-rarity-e", "weapon-base-ionic-02-rarity-l", "weapon-base-ionic-03", "weapon-base-ionic-03-rarity-r", "weapon-base-ionic-03-rarity-e", "weapon-base-ionic-03-rarity-l", "weapon-base-ionic-04", "weapon-base-ionic-04-rarity-e", "weapon-base-ionic-04-rarity-l"].map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(["weapon-designed-ionic-nucleo-folgore", "weapon-designed-ionic-nucleo-folgore-rarity-e", "weapon-designed-ionic-nucleo-folgore-rarity-l"].map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...ROBOT_ATTACK_FRONTS
 });
 export const officialWeaponFacePath=id=>OFFICIAL_WEAPON_FRONT_BY_ID[id]||null;

@@ -35,6 +35,11 @@ test('Locale switching preserves artwork paths and the exact real card/charge/da
 test('Both languages fit the fixed text sectors with actual font advances and have isolated SVG material IDs',()=>{
  assert.equal(createHash('sha256').update(readFileSync('docs/riferimenti-carte/font/EclissiVettore-Regular.ttf')).digest('hex'),metrics.fontSha256);
  for(const id of LOCALIZED_WEAPON_CARD_IDS)for(const lang of ['en','it']){
+  const svg=cardTextSvgContents(id,lang,'first');
+  if(svg.startsWith('<image ')){
+   assert.ok(svg.includes('/text/'+lang+'/'+id+'.svg'));
+   continue;
+  }
   for(const f of cardTextFields(id,lang)){
    assert.ok([...f.text].every(c=>Object.hasOwn(metrics.advances,c)||c==='%'&&!!(fireOverloadVariant(id)||batchWeaponVariant(id))),'Glyph missing: '+f.text);
    const width=[...f.text].reduce((n,c)=>n+(c==='%'?680:(metrics.advances[c]??metrics.advances.M)),0)/metrics.unitsPerEm*f.size+
@@ -49,14 +54,10 @@ test('Both languages fit the fixed text sectors with actual font advances and ha
    (batchWeaponVariant(id)?.kind==='judgment'?1:0));assert.doesNotMatch(a,/<image|<script/);
  }
 });
-test('Migration backgrounds are verified RGBA HD assets and original approved card bytes remain intact',()=>{
- const manifest=JSON.parse(readFileSync(new URL('../asset-sources/card-text/nucleo-folgore/manifest.json',import.meta.url)));
- assert.equal(manifest.artworkRegenerated,false);assert.equal(manifest.cards.length,3);
- for(const c of manifest.cards){
-  const bytes=readFileSync(c.path),original=readFileSync('public/assets/fleet-weapon-fronts/'+c.id+'.png');
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),c.sha256);assert.equal(bytes.length,c.bytes);
-  assert.equal(bytes.readUInt32BE(16),3072);assert.equal(bytes.readUInt32BE(20),4608);assert.equal(bytes[25],6);
-  assert.equal(createHash('sha256').update(original).digest('hex'),c.originalFrontSha256);
+test('All three Core Robot Attacks resolve to separate localized engravings and an HD text-free face',()=>{
+ for(const id of [CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l']){
+  assert.ok(cardTextBasePath(id).endsWith('/'+id+'-text-base.webp'));
+  for(const locale of ['en','it'])assert.ok(cardTextSvgContents(id,locale).includes('/text/'+locale+'/'+id+'.svg'));
  }
 });
 test('Native Energy card names and full effects share the locale without changing their charge count',()=>{

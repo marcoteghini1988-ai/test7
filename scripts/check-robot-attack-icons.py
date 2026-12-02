@@ -33,11 +33,12 @@ def main():
     cards = json.loads((ROOT / "src/fleetNext/approvedWeaponIntegration.json").read_text())["cards"]
     centers = json.loads((REFERENCES / "manifest.json").read_text())["rendering"]["centersPxAt3072Frame"]
     elements = {}
-    for element_id, name in {"plasma": "fuoco", "mineral": "terra"}.items():
+    for element_id, name in {"plasma": "fuoco", "mineral": "terra", "ionic": "fulmine"}.items():
         with Image.open(REFERENCES / "elementi" / f"{name}.png") as original:
             icon = original.convert("RGBA").resize((300, 300), Image.Resampling.LANCZOS)
         opaque = icon.getchannel("A").point(lambda alpha: 255 if alpha >= 247 else 0)
-        elements[element_id] = (icon.convert("RGB"), opaque)
+        # WebP subsamples chroma. Test luminance and both chroma channels independently.
+        elements[element_id] = (icon.convert("YCbCr"), opaque)
     checked = 0
     for card in cards:
         if not card.get("robotAttack"):
@@ -51,7 +52,7 @@ def main():
                 if card["elementId"] in elements:
                     expected, opaque = elements[card["elementId"]]
                     x, y = slots["destra"]
-                    actual = face.crop((x - 150, y - 150, x + 150, y + 150)).convert("RGB")
+                    actual = face.crop((x - 150, y - 150, x + 150, y + 150)).convert("YCbCr")
                     difference = ImageChops.difference(actual, expected)
                     if max(ImageStat.Stat(difference, opaque).mean) > 12:
                         raise ValueError(f"{path.name}: element medallion differs from the official symbol")

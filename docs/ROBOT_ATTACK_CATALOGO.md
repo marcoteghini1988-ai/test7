@@ -10,11 +10,11 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Ombra | 8 | 27 | 27 | 0 | 27 |
 | Acqua | 10 | 30 | 17 | 0 | 30 |
 | Metallo | 11 | 33 | 22 | 0 | 33 |
-| Fulmine | 13 | 40 | 31 | 0 | 40 |
+| Fulmine | 13 | 40 | 40 | 40 | 0 |
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **247** | **85** | **219** |
+| **Totale** | **99** | **304** | **256** | **125** | **179** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -116,19 +116,19 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Cannone a Pettine Ionico di Vega | `weapon-base-ionic-01` | Fronte | Fronte | Fronte | Fronte |
-| Lanciadardi a Spirale di Tesla | `weapon-base-ionic-02` | Fronte | Fronte | Fronte | Fronte |
-| Sferzatore Ionico di Rame Lunare | `weapon-base-ionic-03` | Fronte | Fronte | Fronte | Fronte |
-| Cannone del Lampo Bianco | `weapon-base-ionic-04` | — | Fronte | Fronte | Fronte |
-| Growing Thunder Core Cannon | `weapon-designed-ionic-nucleo-folgore` | — | Fronte | Fronte | Fronte |
-| Ionic Assault Probe | `weapon-designed-ionic-sonda-ionica` | Fronte | Fronte | Fronte | Fronte |
-| Fulminant Impactor | `weapon-designed-ionic-martello-tuono` | — | Fronte | Fronte | Fronte |
-| Ionic Command Lance | `weapon-designed-ionic-lancia-comando-ionico` | — | Fronte | Fronte | Fronte |
-| Stellar Storm Capacitor Cannon | `weapon-designed-ionic-condensatore-tempesta` | — | — | Fronte | Fronte |
-| QUERVALDISSIO CANNON | `weapon-designed-ionic-giudizio-temporale` | — | — | — | Fronte |
-| Cannone Acceleratore Trifase I (nome provvisorio) | `weapon-sequence-1` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Cannone Acceleratore Trifase II (nome provvisorio) | `weapon-sequence-2` | — | Catalogo | Catalogo | Catalogo |
-| Cannone Acceleratore Trifase III (nome provvisorio) | `weapon-sequence-3` | — | — | Catalogo | Catalogo |
+| Cannone a Pettine Ionico di Vega | `weapon-base-ionic-01` | Robot | Robot | Robot | Robot |
+| Lanciadardi a Spirale di Tesla | `weapon-base-ionic-02` | Robot | Robot | Robot | Robot |
+| Sferzatore Ionico di Rame Lunare | `weapon-base-ionic-03` | Robot | Robot | Robot | Robot |
+| Cannone del Lampo Bianco | `weapon-base-ionic-04` | — | Robot | Robot | Robot |
+| Growing Thunder Core Cannon | `weapon-designed-ionic-nucleo-folgore` | — | Robot | Robot | Robot |
+| Ionic Assault Probe | `weapon-designed-ionic-sonda-ionica` | Robot | Robot | Robot | Robot |
+| Fulminant Impactor | `weapon-designed-ionic-martello-tuono` | — | Robot | Robot | Robot |
+| Ionic Command Lance | `weapon-designed-ionic-lancia-comando-ionico` | — | Robot | Robot | Robot |
+| Stellar Storm Capacitor Cannon | `weapon-designed-ionic-condensatore-tempesta` | — | — | Robot | Robot |
+| QUERVALDISSIO CANNON | `weapon-designed-ionic-giudizio-temporale` | — | — | — | Robot |
+| Cannone Acceleratore Trifase I (nome provvisorio) | `weapon-sequence-1` | Robot | Robot | Robot | Robot |
+| Cannone Acceleratore Trifase II (nome provvisorio) | `weapon-sequence-2` | — | Robot | Robot | Robot |
+| Cannone Acceleratore Trifase III (nome provvisorio) | `weapon-sequence-3` | — | — | Robot | Robot |
 
 ## Terra
 

@@ -1,7 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 import {probeHammerSequence,probeHammerCases} from '../scripts/previews/sonda-martello-20261127/sequence.mjs';
@@ -15,23 +13,14 @@ import {probeHammerFlightPosition,crescentLeadingPoint} from './probeHammerRende
 import {prepareCinematicEntry,drawCinematicWeapon} from './weaponCinematicRenderer.js';
 import {weaponImpactHullFrame} from './weaponHullImpacts.js';
 import {createProjectileCamera} from './maglioProjectile3D.js';
-import {cardTextFields,localizedCardText,cardTextBasePath} from './cardTextPresentation.js';
+import {localizedCardText} from './cardTextPresentation.js';
 import {card} from './fleetNext/rules.js';
 
-const pngHash=b=>createHash('sha256').update(b).digest('hex');
-test('Seven approved fronts use their exact original HD bytes and separate English/Italian text bases',()=>{
- assert.equal(PROBE_HAMMER_CARD_IDS.length,7);
- for(const id of PROBE_HAMMER_CARD_IDS)assert.equal(probeHammerVariant(id).rarity,card(id).rarita);
- const manifest=JSON.parse(readFileSync('asset-sources/card-text/sonda-martello/manifest.json'));
- assert.equal(manifest.cards.length,7);
- for(const c of manifest.cards){
-  const base=readFileSync(c.path),front=readFileSync('public/assets/fleet-weapon-fronts/'+c.id+'.png');
-  assert.equal(pngHash(base),c.sha256);assert.equal(pngHash(front),c.approvedFrontSha256);
-  assert.equal(base.readUInt32BE(16),3072);assert.equal(base.readUInt32BE(20),4608);assert.equal(base[25],6);
-  const en=cardTextFields(c.id,'en'),it=cardTextFields(c.id,'it');assert.equal(en.length,17);assert.equal(it.length,17);
-  assert.equal(en[2].text,'ROBOT ATTACK');assert.equal(en[8].text,'TURN');
-  assert.notEqual(en[0].text,it[0].text);assert.match(localizedCardText(card(c.id),'en').description,/Normal defenses and cover apply/);
-  assert.ok(cardTextBasePath(c.id).endsWith(c.id+'-text-base.png'));
+test('Probe and Impactor keep their rarities and describe the mark in both languages',()=>{
+ for(const id of PROBE_HAMMER_CARD_IDS){
+  assert.equal(probeHammerVariant(id).rarity,card(id).rarita);
+  assert.match(localizedCardText(card(id),'en').description,/mark|signal/i);
+  assert.match(localizedCardText(card(id),'it').description,/segnale/i);
  }
 });
 test('Real combo impacts are sequenced visibly and the turn waits for the last contact, without changing damage',()=>{

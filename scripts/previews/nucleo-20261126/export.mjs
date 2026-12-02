@@ -16,7 +16,7 @@ const {build}=await import('esbuild');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const out=path.resolve(process.argv[2]),stills=process.argv.includes('--stills'),audioOnly=process.argv.includes('--audio-only');
 const showcase=process.argv.includes('--showcase');
-const cardsFolder=process.argv.find(arg=>arg.startsWith('--cards-dir='))?.slice(12)||path.join(out,'carte-hd');
+const cardsFolder=process.argv.find(arg=>arg.startsWith('--cards-dir='))?.slice(12);
 const manifest=JSON.parse(fs.readFileSync(path.join(out,'manifest-carte.json')));
 const all=coreReviewCases();
 const titles=c=>c.mode==='broken'?'Epica · ricarica interrotta':c.mode==='old-only'?'Rara · solo Energie precedenti':c.mode==='blocked'?'Rara · colpo bloccato':c.who==='B'?'Rara · lato avversario':c.rarity+' · crescita completa';
@@ -32,7 +32,7 @@ async function asset(key,file,resize=null){
 await asset('arena',path.join(root,'public/assets/mathduel/arena_titanio_9x16.webp'));
 await asset('lightning',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-11-24/elementi/fulmine.png'));
 await asset('defense',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-11-24/categorie/difesa.png'));
-for(const c of manifest.cards)await asset('card:'+c.id,path.join(cardsFolder,c.id+'.png'),[600,900]);
+for(const c of manifest.cards)await asset('card:'+c.id,cardsFolder?path.join(cardsFolder,c.id+'.png'):c.artPath,[600,900]);
 for(const side of ['A','B'])for(const id of ['N00','R02','C02','C03']){
  const base=path.join(root,'public/assets/mathfleet/views',side==='A'?'player_to_enemy':'enemy_to_player',id+'_complete');
  await asset('hull:'+side+':'+id,fs.existsSync(base+'.webp')?base+'.webp':base+'.png',[400,400]);

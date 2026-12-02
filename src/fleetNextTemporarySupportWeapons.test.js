@@ -42,7 +42,7 @@ test('Tre carte Acceleratore registrate, testo valido, non distribuite e non acq
  for(const def of TEMP_SUPPORT_WEAPONS){
   assert.equal(card(def.id),def);
   assert.equal(cardRole(def.id),'support');
-  assert.equal(cardFacePath(def.id),null);
+  assert.equal(cardFacePath(def.id),'/assets/fleet-weapon-fronts/robot-attack/'+def.id+'.webp');
   assert.equal(cardCopyLimit(def.id),1);
   assert.equal(def.rarita,{
    'weapon-sequence-1':'Comune','weapon-sequence-2':'Rara',

@@ -124,7 +124,14 @@ def main():
     integrated={c['id']:c for c in revisions['cards']}
     for id in ids:
         if id in integrated:
-            item=integrated[id];destination=ROOT/item['path'];current,_=read_png(destination)
+            item = integrated[id]
+            destination = ROOT / item['path']
+            if item.get('robotAttack'):
+                with Image.open(destination) as image:
+                    if image.format != 'WEBP' or image.size != SIZE:
+                        raise ValueError(f'Fronte Robot Attack inatteso: {id}')
+            else:
+                read_png(destination)
             if item.get('sha256') and sha(destination)!=item['sha256']:raise ValueError('Revisione approvata diversa: '+id)
             report.append({'id':id,'dimensions':list(SIZE),'redSha256':sha(destination),'preservedApprovedRevision':True})
             continue

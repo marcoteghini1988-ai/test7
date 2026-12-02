@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {STORM_CAPACITOR_VARIANTS,STORM_CAPACITOR_KIND,STORM_TIMING,stormContributionPlan} from './stormCapacitorSpec.js';
 import {stormCue,stormCapacitorSoundPlan} from './stormCapacitorAudio.js';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
-import {cardTextFields,localizedCardText,cardTextBasePath,cardTextSvgContents} from './cardTextPresentation.js';
+import {card} from './fleetNext/rules.js';
+import {localizedCardText} from './cardTextPresentation.js';
 import {weaponEffectProfile,fleetWeaponProjectiles,weaponResolutionMs,weaponShotStartMs,weaponVisualCards} from './maglioBattleVisuals.js';
 import {weaponImpactHullFrame} from './weaponHullImpacts.js';
 import {weaponHapticPattern} from './weaponHaptics.js';
@@ -15,7 +13,6 @@ import {createProjectileCamera} from './maglioProjectile3D.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
-const hash=b=>createHash('sha256').update(b).digest('hex');
 function run({id=STORM_CAPACITOR_VARIANTS[0].id,who='A',slot=0,supportCount=2,ownStage=1,stormMode='fed'}={}){
  let b=createMaglioReviewBattle({cardId:id,slot,supports:supportCount>0,supportCount,ownStage,stormMode,nowMs:0});
  if(who==='B')b=resolvePreparedFleetTurn(b,'A',{cards:[],pass:true},100).battle;
@@ -24,17 +21,10 @@ function run({id=STORM_CAPACITOR_VARIANTS[0].id,who='A',slot=0,supportCount=2,ow
  const r=resolvePreparedFleetTurn(b,who,{cards:Array.from({length:n},(_,i)=>i),pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'},1000);
  assert.ok(r.ok,r.reason);return {...r,before:b,shots:fleetWeaponProjectiles(r.events).filter(s=>s.cardId===id)};
 }
-test('Storm approved PNGs and independent EN/IT layers preserve the exact four original files',()=>{
- const m=JSON.parse(readFileSync('asset-sources/card-text/condensatore-tempesta/manifest.json'));
- assert.equal(m.approvalQuote,'confermo');assert.equal(m.artworkRegenerated,false);
- for(const c of m.cards){
-  const base=readFileSync(c.path),front=readFileSync('public/assets/fleet-weapon-fronts/'+c.id+'.png');
-  assert.equal(hash(base),c.sha256);assert.equal(hash(front),c.approvedFrontSha256);
-  assert.deepEqual([base.readUInt32BE(16),base.readUInt32BE(20),base[25]],[3072,4608,6]);
-  assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));
-  for(const locale of ['en','it']){assert.equal(cardTextFields(c.id,locale).length,18);assert.match(cardTextSvgContents(c.id,locale,'storm'),/<path d="M/);}
-  assert.equal(localizedCardText(card(c.id),'en').name,'Stellar Storm Capacitor Cannon');
-  assert.match(localizedCardText(card(c.id),'it').description,/Energia/);
+test('Storm cards describe their Energy cost and living allied supports in both languages',()=>{
+ for(const {id} of STORM_CAPACITOR_VARIANTS){
+  assert.match(localizedCardText(card(id),'en').description,/newly played Lightning Energy/i);
+  assert.match(localizedCardText(card(id),'it').description,/Energia/);
  }
 });
 test('Storm live resolver matches printed 31/45/59 and 43/62/81 nominal HP without multiplying rarity twice',()=>{

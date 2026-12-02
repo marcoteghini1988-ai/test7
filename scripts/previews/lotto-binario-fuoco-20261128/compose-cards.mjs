@@ -20,8 +20,8 @@ async function scene(c){
  return sharp(art).composite([{input:path.join(out,'maschere',c.raritySlug+'.png'),blend:'dest-in'}]).png().toBuffer();
 }
 function decoration(c){
- const suffix={Comune:'',Rara:'',Epica:'-rarity-e',Leggendaria:'-rarity-l'}[c.rarity];
- let svg=fs.readFileSync(path.join(root,'asset-sources/card-text/nucleo-folgore/legacy-text/weapon-designed-ionic-nucleo-folgore'+suffix+'.svg'),'utf8').replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,'');
+ const panel=c.rarity==='Comune'?'rara':c.rarity.toLowerCase();
+ let svg=fs.readFileSync(path.join(root,'asset-sources/card-text/shared-panels',panel+'.svg'),'utf8');
  if(c.rarity==='Comune')for(const [a,b]of [['#fff0d6','#e5edf1'],['#d38c5b','#a9b9c4'],['#f3c393','#d0dce2']])svg=svg.replaceAll(a,b);
  svg=svg.replace('translate(754 3700)','translate(754 3648) scale(.60)');
  return Buffer.from(svg);

@@ -22,7 +22,7 @@ jobs:
           sparse-checkout: |
             asset-sources/card-reviews/water-twin-dualfeed-fan-20261201
             asset-sources/weapon-fronts/water-flow-2026-12-01
-            asset-sources/card-text/nucleo-folgore/legacy-text
+            asset-sources/card-text/shared-panels
             docs/riferimenti-carte/basi-rarita-ufficiali-2026-11-24/arma-rosso
             docs/riferimenti-carte/adesivi-slot-2026-11-24
             docs/riferimenti-carte/font

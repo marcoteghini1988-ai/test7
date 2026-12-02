@@ -21,7 +21,7 @@ export function previewCards(root=path.resolve('.')){
    duration:c.effectSpec.durationTurns,damage:p.baseDamage||0,extra:p.extraDamage||0,second:p.secondDamage||0,percent:p.damagePercent||0,burn,
    maxExtraShots:p.maxExtraShots||0,ammoMode:p.ammoMode||null,
    directionApproved:directions[kind].approved,frontApproved:directions.frontsApproved,inGame:directions.inGame,
-   artPath:path.join(root,'asset-sources/weapon-previews/lotto-giudizio-fuoco-2026-11-27/art',kind+'-'+slug[c.rarita]+'.png'),
+   artPath:kind==='judgment'?path.join(root,'public/assets/fleet-weapon-fronts/robot-attack',c.id+'.webp'):path.join(root,'asset-sources/weapon-previews/lotto-giudizio-fuoco-2026-11-27/art',kind+'-'+slug[c.rarita]+'.png'),
    catalogProfile:p,executedLegacyProfile:live,
    numericSource:kind==='incinerator'?'Strategic direct-hit values; locked burn fields from the executable burn path.':'WEAPON_NEAR_FINAL_VALUES',
    slug:(kind==='judgment'?'giudizio-temporale':kind==='mortar'?'mortaio-magmatico':'inceneritore-plasma')+'-'+slug[c.rarita]};
