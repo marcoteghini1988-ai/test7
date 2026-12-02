@@ -3,13 +3,9 @@ import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
 // Coreografia di presentazione: nessun evento HP viene creato qui.
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 import {ICE_MOTIFS,isIceWeaponKind} from './iceWeaponSpec.js';
+import {WATER_MOTIFS} from './waterWeaponSpec.js';
 const motifs=Object.freeze({
- 'abyssal-compressed-water':['turbulent-water-stream','shearing-liquid-ligaments','aerated-cavitating-stream','counter-rolling-torn-water-skins'],
- 'twin-folded-water-crest':[null,'two-staggered-breaking-water-sheets','two-aerated-rolling-water-fronts','two-counter-rolling-whitewater-fronts'],
- 'dual-feed-helical-water':[null,'hollow-rolling-water-stream','aerated-rolling-water-stream','counter-rolling-water-sheath'],
- 'tidal-spreading-water-fan':[null,'target-split-water-fan','aerated-target-split-water-fan','torn-return-fold-water-fan'],
- 'steering-liquid-water-jet':[null,'steering-water-cord','steering-water-ribbed-sheath','steering-water-torn-return-skins'],
- 'hydraulic-water-ram':[null,'single-soft-front-hydraulic-shove',null,null],
+ ...WATER_MOTIFS,
  'incandescent-core-orb':['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'],
  'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest','steering-pyroclastic-double-curl-crest'],
  'continuous-fire-curtain':['graphite-fire-curtain','bronze-stabilized-fire-curtain','silver-layered-fire-curtain','prismatic-braided-fire-curtain'],
@@ -55,6 +51,8 @@ const weights=Object.freeze({
  [ANTILIGHT_KIND]:.62,
  'abyssal-compressed-water':.8,'twin-folded-water-crest':.5,'dual-feed-helical-water':.75,'tidal-spreading-water-fan':.45,
  'steering-liquid-water-jet':.42,'hydraulic-water-ram':1.05,
+ 'receding-low-tide-water':.65,'floodgate-high-tide-water':1.15,
+ 'side-channel-water-jet':.58,'isobaric-water-pressure-pulse':.85,
  'incandescent-core-orb':.95,'pyroclastic-targeting-bolt':.55,
  'continuous-fire-curtain':.6,'hollow-fire-vortex':1,
  'thermal-triple-bolt':.65,'pyroballistic-spindle':1,

@@ -1,3 +1,4 @@
+import waterRobotWords from './fleetNext/waterCardTexts.json' with {type:'json'};
 import waterEn from './fleetNext/abyssTwinTexts.en.json' with {type:'json'};
 import waterIt from './fleetNext/abyssTwinTexts.it.json' with {type:'json'};
 import iceEn from './fleetNext/iceWeaponTexts.en.json' with {type:'json'};
@@ -17,7 +18,7 @@ import fireEn from './fleetNext/fireOverloadTexts.en.json' with {type:'json'};
 import fireIt from './fleetNext/fireOverloadTexts.it.json' with {type:'json'};
 const dictionaries={en:{...en,...fireEn,...thermalEn,...fanFragmentEn,...coreTargetingEn,...waterEn,...iceEn},it:{...it,...fireIt,...thermalIt,...fanFragmentIt,...coreTargetingIt,...waterIt,...iceIt}};
 export function cardWords(c,locale='en'){
- const row=(dictionaries[locale]||dictionaries.en)[c.id];if(!row)throw Error('Missing card text: '+c.id);return row;
+ const row=waterRobotWords[c.id]?.[locale]||(dictionaries[locale]||dictionaries.en)[c.id];if(!row)throw Error('Missing card text: '+c.id);return row;
 }
 export function textFields(c,locale='en'){
  const values=cardWords(c,locale).values;

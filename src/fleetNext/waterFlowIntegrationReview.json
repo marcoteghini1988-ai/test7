@@ -15,18 +15,18 @@
       "kind": "twin",
       "rarity": "Epica",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-e.png",
-        "sha256": "113e0f13c687921901ec1a8f5b7b78a74744ef242ded9adf9144156d1e0675c8",
-        "bytes": 13040476,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-e.webp",
+        "sha256": "28e8b6784daa18f8fcfef26c5813f217db913ffaf8cf21ccd7e41f626bb07311",
+        "bytes": 2120746,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-e-text-base.png",
-        "sha256": "a7fef43b192059c7c487d82cb511e64817e46a03b46146784e478e95c94ee596",
-        "bytes": 12745652,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-e-text-base.webp",
+        "sha256": "aec8bede8cd34a7a9482c030412a23deffb3c5547f51f05127ad6e7ecc6062e1",
+        "bytes": 1929812,
         "dimensions": [
           3072,
           4608
@@ -38,18 +38,18 @@
       "kind": "twin",
       "rarity": "Leggendaria",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-l.png",
-        "sha256": "dfb069d2982b2e613fe681d3dd1779337dc9d49b660dd38da96a092755f2ff70",
-        "bytes": 15132285,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-l.webp",
+        "sha256": "c9a5592af51f1c90e7b460fa10452499065178ef1b97875b5d986c967b2eb807",
+        "bytes": 2273690,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-l-text-base.png",
-        "sha256": "631fb0131fc064b13c62e0d42477263b2b68599e31e1af196248e9fff26d2696",
-        "bytes": 14888362,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-l-text-base.webp",
+        "sha256": "9786603ef179607d11bbf5c899829c8ea7d939d1d0f90e19f32c5574affdb54d",
+        "bytes": 2111700,
         "dimensions": [
           3072,
           4608
@@ -61,18 +61,18 @@
       "kind": "dualfeed",
       "rarity": "Rara",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata.png",
-        "sha256": "32862a9c2f42bf629af1b989efd7af9bf7185f94ff1c9e7634485237f01b1912",
-        "bytes": 11634982,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata.webp",
+        "sha256": "0c9dcf0c2b8b6e6c31851edc4be8aad9a7cf4555e4be7a4d86d233ebd1e5c8b7",
+        "bytes": 1690680,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-text-base.png",
-        "sha256": "14302f5e2ea69b60ee70168b55d6d12fbbde50d81c05c296835099e51ae43ab5",
-        "bytes": 11332658,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-text-base.webp",
+        "sha256": "99a9d8f5f3188861e68eb3a26a5e5c36937f4e3f9b1fdabdb260716cc0ef83f1",
+        "bytes": 1525142,
         "dimensions": [
           3072,
           4608
@@ -84,18 +84,18 @@
       "kind": "dualfeed",
       "rarity": "Epica",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png",
-        "sha256": "94f44d539f42358ec85c192ca4f1ecac5667e757db226c9e84f99257fadc7e6d",
-        "bytes": 12325204,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.webp",
+        "sha256": "ef1c9b646aa596f3bdaf88f7d0a7092304969619a20e401c9acaece8054be4ce",
+        "bytes": 1656358,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e-text-base.png",
-        "sha256": "f38f81c0374e805f16b1944d5abbe693df8779c1d15802b85a7b45c93aef16d2",
-        "bytes": 12010827,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e-text-base.webp",
+        "sha256": "a8fc5177cb4ece7b9fbce27975d43ad714fc73c63bd361a60daedb2b4a3e65a8",
+        "bytes": 1550638,
         "dimensions": [
           3072,
           4608
@@ -107,18 +107,18 @@
       "kind": "dualfeed",
       "rarity": "Leggendaria",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png",
-        "sha256": "f01e8b78a1566a6b0fa5742fa683cf0cb37e9cd79a77bbc6971b4df9897e9b6a",
-        "bytes": 13636506,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.webp",
+        "sha256": "329be7da2748483da4af4f9a25bb7c478af48cc5e7020a06dacd76be2874c0bd",
+        "bytes": 1853158,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l-text-base.png",
-        "sha256": "828d57db72082c2567b2e8fdf05bfcb988898aae709ef8dd4f435bcf52cad0f2",
-        "bytes": 13374098,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l-text-base.webp",
+        "sha256": "209a711ddaf942b1b15ccda2347e0feaf730b2afc3b19dad52954ef7973674e3",
+        "bytes": 1692692,
         "dimensions": [
           3072,
           4608
@@ -130,18 +130,18 @@
       "kind": "fan",
       "rarity": "Rara",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea.png",
-        "sha256": "7b9a5c65eeb97b3d8747bac5d7975bbe1340218790c7f43e59d7ee2b71734a71",
-        "bytes": 13760262,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-diffusore-marea.webp",
+        "sha256": "6c6bc3ff2508c83700be22cc458c16d713cc5f69d253231bdc638962a02ff8ce",
+        "bytes": 2273374,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-text-base.png",
-        "sha256": "0e7b34c714634134fd2882af53b2883aff65ea296d659554dcab1b3ffae4d424",
-        "bytes": 13444989,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-diffusore-marea-text-base.webp",
+        "sha256": "3f45dbe18ada52c9ad13966110b63530e31214c5016989e11bae0d02f70b5d47",
+        "bytes": 2093176,
         "dimensions": [
           3072,
           4608

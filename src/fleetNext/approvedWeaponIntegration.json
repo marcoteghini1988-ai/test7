@@ -1695,13 +1695,22 @@
       "rarity": "Comune",
       "elementId": "refrigerant",
       "kind": "abyssal-compressed-water",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression.png",
-      "sha256": "7bf76eef77f773d791ce934dded6395df9cc5f4b64b0ded3f9357e7e30866b3f",
-      "bytes": 11687139,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression.webp",
+      "sha256": "b1b1be6dd6a0d5a92f009b657ec170e62bca98602e2abad185b5da054e0722d1",
+      "bytes": 1581230,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "b1b1be6dd6a0d5a92f009b657ec170e62bca98602e2abad185b5da054e0722d1",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b1b1be6dd6a0d5a92f009b657ec170e62bca98602e2abad185b5da054e0722d1",
+        "baseSha256": "9ba0c2e4e54412f5a9f647da57659c43533ac7ce8b65c5b631b3e99f5fc71d04",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression.png",
+        "sourceSha256": "6ff2c270dd28be753a304602f29e6315b73122f4ad411abaf4e04c325d6129ac",
+        "previewSha256": "0c4e6c475488ed8d9fbab1aebb62b72feb996876399a74a63bb35f4be8c992bb"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-compression-rarity-r",
@@ -1709,13 +1718,22 @@
       "rarity": "Rara",
       "elementId": "refrigerant",
       "kind": "abyssal-compressed-water",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-r.png",
-      "sha256": "5e6491487701b412410a065ba57fc6bf8da48a8b9df9e3a0d6905d5e87af6524",
-      "bytes": 11823256,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-r.webp",
+      "sha256": "382201754858b69e7a180694f87e200b1ce620583b6706d4ded487c489ab804b",
+      "bytes": 1680480,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "382201754858b69e7a180694f87e200b1ce620583b6706d4ded487c489ab804b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "382201754858b69e7a180694f87e200b1ce620583b6706d4ded487c489ab804b",
+        "baseSha256": "8532e8c298d725c62e338ae61ef47c836330fec3127af2f8c13998653db3621e",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-r.png",
+        "sourceSha256": "7133605e875ddee859aab600afa39a0388f35f7665af57ab23c75c5c046cbbe9",
+        "previewSha256": "0ee676e8bc48723566378455f0500fed16ea570246998e434e22a143a120238e"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-compression-rarity-e",
@@ -1723,13 +1741,22 @@
       "rarity": "Epica",
       "elementId": "refrigerant",
       "kind": "abyssal-compressed-water",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-e.png",
-      "sha256": "c22a64189e63212a88fb78d8402794fbd3a76024662592c248bd25250dbbaa50",
-      "bytes": 12325974,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-e.webp",
+      "sha256": "d68541c01a16c709a0fb03cf8878bd880bf3359e83567c694aeb332a38f5e9e2",
+      "bytes": 1671564,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "d68541c01a16c709a0fb03cf8878bd880bf3359e83567c694aeb332a38f5e9e2",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "d68541c01a16c709a0fb03cf8878bd880bf3359e83567c694aeb332a38f5e9e2",
+        "baseSha256": "35d82b3ea03f5fabbf1bee6cba3fe415c8b5b040a982cab85170f93d5dc57521",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-e.png",
+        "sourceSha256": "74c1cf8f79e9882ecb400c38d32ac5c623839a8ed3f2ddcc4ceb5126f07ca1d7",
+        "previewSha256": "f5d2412ba6bb33c73ff805636c9cd2a8ed3647dc0dbe0eba8965177fa510c76e"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-compression-rarity-l",
@@ -1737,13 +1764,22 @@
       "rarity": "Leggendaria",
       "elementId": "refrigerant",
       "kind": "abyssal-compressed-water",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-l.png",
-      "sha256": "0611251409e76c28346fbc979e9eb75f48d1538f742157f50392791dae787393",
-      "bytes": 13689078,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-l.webp",
+      "sha256": "68c3f56bc7a072feb1d28136eae5d7986d3bc90b6628787f2f7c5541aa614927",
+      "bytes": 1885204,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "68c3f56bc7a072feb1d28136eae5d7986d3bc90b6628787f2f7c5541aa614927",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "68c3f56bc7a072feb1d28136eae5d7986d3bc90b6628787f2f7c5541aa614927",
+        "baseSha256": "f699d2da9585ddb08d749acffd49c4b2d914ba238b0ee0388fd629c1482b2d32",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-l.png",
+        "sourceSha256": "1a9ec0b99b2e291da3ab95ab204d7393dc62f5bca2d52a0e896ed1fd51d6be21",
+        "previewSha256": "356ddab8dbb7f92381dae4a20a09486bae4f5914a9d77bb3de6144bcf7bd25aa"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-gemellata",
@@ -1751,109 +1787,172 @@
       "rarity": "Rara",
       "elementId": "refrigerant",
       "kind": "twin-folded-water-crest",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata.png",
-      "sha256": "643db8b62aa8b085be0e59dc12dae27a373cb4e7b0ce1c63a1d97f74d642cb47",
-      "bytes": 12488522,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata.webp",
+      "sha256": "f07c0546fd78e3f74c5fe59d7a7178d0ca303d8ea722d37017c99428437f6ebd",
+      "bytes": 2118620,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "f07c0546fd78e3f74c5fe59d7a7178d0ca303d8ea722d37017c99428437f6ebd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f07c0546fd78e3f74c5fe59d7a7178d0ca303d8ea722d37017c99428437f6ebd",
+        "baseSha256": "a3adb9e8c1c09187d4ab9ded4e8ec4b114dd65a9508652357dc7a24b9a2db50d",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata.png",
+        "sourceSha256": "b6628667e86be58275e6c03bbab2fecd69082b243ebe346870d8afa4c906c8a6",
+        "previewSha256": "9ab87ee2c77152217c8b83fb3211ebccdc0f4e6827aca772ec5fd0b06aa6357b"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-gemellata-rarity-e",
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "rarity": "Epica",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-e.png",
-      "sha256": "113e0f13c687921901ec1a8f5b7b78a74744ef242ded9adf9144156d1e0675c8",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-e.webp",
+      "sha256": "28e8b6784daa18f8fcfef26c5813f217db913ffaf8cf21ccd7e41f626bb07311",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "twin-folded-water-crest",
-      "bytes": 13040476,
+      "bytes": 2120746,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "28e8b6784daa18f8fcfef26c5813f217db913ffaf8cf21ccd7e41f626bb07311",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "28e8b6784daa18f8fcfef26c5813f217db913ffaf8cf21ccd7e41f626bb07311",
+        "baseSha256": "aec8bede8cd34a7a9482c030412a23deffb3c5547f51f05127ad6e7ecc6062e1",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata-rarity-e.png",
+        "sourceSha256": "093abe653b2cb525ba9373593631d807561d21c14d6c0e1a8a2fd391d1a57cd3",
+        "previewSha256": "c915ec5d117070eaf788d51aa94d7c6608a5ecb0f3a80aa92cad10f20355a6f9"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-gemellata-rarity-l",
       "familyId": "weapon-confirmed-refrigerant-gemellata",
       "rarity": "Leggendaria",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-rarity-l.png",
-      "sha256": "dfb069d2982b2e613fe681d3dd1779337dc9d49b660dd38da96a092755f2ff70",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-rarity-l.webp",
+      "sha256": "c9a5592af51f1c90e7b460fa10452499065178ef1b97875b5d986c967b2eb807",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "twin-folded-water-crest",
-      "bytes": 15132285,
+      "bytes": 2273690,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "c9a5592af51f1c90e7b460fa10452499065178ef1b97875b5d986c967b2eb807",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c9a5592af51f1c90e7b460fa10452499065178ef1b97875b5d986c967b2eb807",
+        "baseSha256": "9786603ef179607d11bbf5c899829c8ea7d939d1d0f90e19f32c5574affdb54d",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata-rarity-l.png",
+        "sourceSha256": "5dffe69e43c2150b9166266a6496ec990fa9aa539e44a566b9f0f7a4d10e75f9",
+        "previewSha256": "8527514f90650a9d905efa5dc4a89593db3e9aa7caea031e79e352bc45b958e0"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
       "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
       "rarity": "Rara",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata.png",
-      "sha256": "32862a9c2f42bf629af1b989efd7af9bf7185f94ff1c9e7634485237f01b1912",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata.webp",
+      "sha256": "0c9dcf0c2b8b6e6c31851edc4be8aad9a7cf4555e4be7a4d86d233ebd1e5c8b7",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "dual-feed-helical-water",
-      "bytes": 11634982,
+      "bytes": 1690680,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "0c9dcf0c2b8b6e6c31851edc4be8aad9a7cf4555e4be7a4d86d233ebd1e5c8b7",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0c9dcf0c2b8b6e6c31851edc4be8aad9a7cf4555e4be7a4d86d233ebd1e5c8b7",
+        "baseSha256": "99a9d8f5f3188861e68eb3a26a5e5c36937f4e3f9b1fdabdb260716cc0ef83f1",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata.png",
+        "sourceSha256": "7c93ff0fe2d583d510a5531a458bf18601241ac452c0f41f64b9a6ac497975dc",
+        "previewSha256": "49c7f208b18fd58c124dfc95a61250b8c1e93a8a0053028afcb883ba38a93be3"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e",
       "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
       "rarity": "Epica",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png",
-      "sha256": "94f44d539f42358ec85c192ca4f1ecac5667e757db226c9e84f99257fadc7e6d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.webp",
+      "sha256": "ef1c9b646aa596f3bdaf88f7d0a7092304969619a20e401c9acaece8054be4ce",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "dual-feed-helical-water",
-      "bytes": 12325204,
+      "bytes": 1656358,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "ef1c9b646aa596f3bdaf88f7d0a7092304969619a20e401c9acaece8054be4ce",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ef1c9b646aa596f3bdaf88f7d0a7092304969619a20e401c9acaece8054be4ce",
+        "baseSha256": "a8fc5177cb4ece7b9fbce27975d43ad714fc73c63bd361a60daedb2b4a3e65a8",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png",
+        "sourceSha256": "ec31c94ea208cc58b182ff0ad836785cbf0b56b263fb090cd808e60922dbaee6",
+        "previewSha256": "bcac4c4fb7c8e6072fc8d042e699b8858c7436002f6143ce5e0e9580800ecb88"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l",
       "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
       "rarity": "Leggendaria",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png",
-      "sha256": "f01e8b78a1566a6b0fa5742fa683cf0cb37e9cd79a77bbc6971b4df9897e9b6a",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.webp",
+      "sha256": "329be7da2748483da4af4f9a25bb7c478af48cc5e7020a06dacd76be2874c0bd",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "dual-feed-helical-water",
-      "bytes": 13636506,
+      "bytes": 1853158,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "329be7da2748483da4af4f9a25bb7c478af48cc5e7020a06dacd76be2874c0bd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "329be7da2748483da4af4f9a25bb7c478af48cc5e7020a06dacd76be2874c0bd",
+        "baseSha256": "209a711ddaf942b1b15ccda2347e0feaf730b2afc3b19dad52954ef7973674e3",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png",
+        "sourceSha256": "dcab2824ab2fb00ce2426a0ce4a6489a66114cf39e3c585ca0fa5695964c0782",
+        "previewSha256": "59359fe6d3ea08ecf441becbcc2dd5ce3ea728714bc4243a2aacc4209f89f3bd"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-diffusore-marea",
       "familyId": "weapon-designed-refrigerant-diffusore-marea",
       "rarity": "Rara",
       "elementId": "refrigerant",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea.png",
-      "sha256": "7b9a5c65eeb97b3d8747bac5d7975bbe1340218790c7f43e59d7ee2b71734a71",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-diffusore-marea.webp",
+      "sha256": "6c6bc3ff2508c83700be22cc458c16d713cc5f69d253231bdc638962a02ff8ce",
       "sourceApproval": "ok, gli effetti?",
       "approvedDate": "2026-12-01",
       "kind": "tidal-spreading-water-fan",
-      "bytes": 13760262,
+      "bytes": 2273374,
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "sourceApprovalSha256": "6c6bc3ff2508c83700be22cc458c16d713cc5f69d253231bdc638962a02ff8ce",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6c6bc3ff2508c83700be22cc458c16d713cc5f69d253231bdc638962a02ff8ce",
+        "baseSha256": "3f45dbe18ada52c9ad13966110b63530e31214c5016989e11bae0d02f70b5d47",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-diffusore-marea.png",
+        "sourceSha256": "d1c4a38a9c9a92db4c6e3368727d6548edab39528b2e5e129b2a516ddd90eee0",
+        "previewSha256": "70c821c1cea902692ef69390d14352607a44496f62b3b78d3471ec31e9b4c0f0"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-diffusore-marea-rarity-e",
@@ -1861,16 +1960,25 @@
       "rarity": "Epica",
       "elementId": "refrigerant",
       "kind": "tidal-spreading-water-fan",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-e.png",
-      "bytes": 13839015,
-      "sha256": "857210bd8e5e36af1a8339c8c1f14467d0b3587a97a09316f88602f6737c88d0",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-diffusore-marea-rarity-e.webp",
+      "bytes": 2174706,
+      "sha256": "e92c4c24fd1791a4f1a0a8048dee7c654b67f5e6df03cee3877425e85fc32bf8",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-e-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "e92c4c24fd1791a4f1a0a8048dee7c654b67f5e6df03cee3877425e85fc32bf8",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e92c4c24fd1791a4f1a0a8048dee7c654b67f5e6df03cee3877425e85fc32bf8",
+        "baseSha256": "f5d8be7483973f038b5c58553bc830eef420cfb3b4a580f8f8c0188dbc630bd6",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-diffusore-marea-rarity-e.png",
+        "sourceSha256": "202ac81769a470fc89b2ad29f103d673c1661f5d2b2ee390a9e683de314b6ed5",
+        "previewSha256": "c20a56a608c7d1308215f37b413bfb812080fe1a9624cc160d08761e4d95d06a"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-diffusore-marea-rarity-l",
@@ -1878,16 +1986,25 @@
       "rarity": "Leggendaria",
       "elementId": "refrigerant",
       "kind": "tidal-spreading-water-fan",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-l.png",
-      "bytes": 15029127,
-      "sha256": "6e8ac4a1778812ee14f7f22909ce1b8550b1f18b84833bc30d6e66cd73245d70",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-diffusore-marea-rarity-l.webp",
+      "bytes": 2281060,
+      "sha256": "136f1285d32c2dd474dee9151039acee5d4339870ad927866866cd7eef722122",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-diffusore-marea-rarity-l-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "136f1285d32c2dd474dee9151039acee5d4339870ad927866866cd7eef722122",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "136f1285d32c2dd474dee9151039acee5d4339870ad927866866cd7eef722122",
+        "baseSha256": "b685124316bed442447002a452a1ddee91d5fce66c0ebd0058f739e64ca3476a",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-diffusore-marea-rarity-l.png",
+        "sourceSha256": "e5e3eae7d855136c6c5454f4aaf173cc86f22e012a1a9b2bf8ba201a62753784",
+        "previewSha256": "541aff293a771488bdc8daa712de77aa382319470f819fddb2036b3f94c603ea"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-torretta-crioguidata",
@@ -1895,16 +2012,25 @@
       "rarity": "Rara",
       "elementId": "refrigerant",
       "kind": "steering-liquid-water-jet",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata.png",
-      "bytes": 12457111,
-      "sha256": "66a996637181ecf70d287fe215f9ec06ea82d70092742dbf62487b8f978807fc",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-torretta-crioguidata.webp",
+      "bytes": 2080534,
+      "sha256": "1c397d36fe0e64ec4cea424c2d119d6ff44fe166285979793c5b857bcaff64c5",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "1c397d36fe0e64ec4cea424c2d119d6ff44fe166285979793c5b857bcaff64c5",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1c397d36fe0e64ec4cea424c2d119d6ff44fe166285979793c5b857bcaff64c5",
+        "baseSha256": "47f700c8dc5117d9a938937d037171bf98a73dff1c420988bdfc422e748337b6",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-torretta-crioguidata.png",
+        "sourceSha256": "8ad57d78b47787c906743b3c22475b221b841d0044db80501887a033662560cf",
+        "previewSha256": "88d453d8fdce54e64b1088229bcb69eb30f0ad42b7e7052e8c920dd6451a7d2f"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-e",
@@ -1912,16 +2038,25 @@
       "rarity": "Epica",
       "elementId": "refrigerant",
       "kind": "steering-liquid-water-jet",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.png",
-      "bytes": 12708923,
-      "sha256": "30a5c0da971e5f0a0cc0e2a30599a019589ce6cf50230e0e72c4b029befdd942",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.webp",
+      "bytes": 2061894,
+      "sha256": "368b2ea8ae54c2b32ee4351cf1b0f4f132c3b62860f983daccc3ad1acb57d3c3",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-e-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "368b2ea8ae54c2b32ee4351cf1b0f4f132c3b62860f983daccc3ad1acb57d3c3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "368b2ea8ae54c2b32ee4351cf1b0f4f132c3b62860f983daccc3ad1acb57d3c3",
+        "baseSha256": "80704b4594a70c3636efbf07bd2084eb79effa38b849262c7e46f22e9e168f49",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-torretta-crioguidata-rarity-e.png",
+        "sourceSha256": "7aa6e9fa0568234c7fd7ee5e615dc5c3b98eaab6ab39749b7af0d3013a1e6ffb",
+        "previewSha256": "821467b74cfa48f4dcd143370ff94d36bea5416db339db2fedd2b98ff8f05757"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-torretta-crioguidata-rarity-l",
@@ -1929,16 +2064,25 @@
       "rarity": "Leggendaria",
       "elementId": "refrigerant",
       "kind": "steering-liquid-water-jet",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.png",
-      "bytes": 13773288,
-      "sha256": "1a444a47d3afa765c02b0d03b337428182aa6ed61a5b74eda056f29c3169c9a3",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.webp",
+      "bytes": 2309642,
+      "sha256": "446b94f01d9ecc636914867a8ebc3bdadf1f3920dc71f96c6b9dc8f35618e83a",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-torretta-crioguidata-rarity-l-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "446b94f01d9ecc636914867a8ebc3bdadf1f3920dc71f96c6b9dc8f35618e83a",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "446b94f01d9ecc636914867a8ebc3bdadf1f3920dc71f96c6b9dc8f35618e83a",
+        "baseSha256": "c2a05d1b7709321744b7eccb7ac8789a171593ca9f0b81b914aa595142dc12a8",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-torretta-crioguidata-rarity-l.png",
+        "sourceSha256": "46c4940ae460ca11100cdbf1c87092ee9445aa1abb1bfc7351b4a7257e8fceda",
+        "previewSha256": "35656bc6c6783e0c8fad8609a4f5db3fec0ffe6b4496cc671719ba9ad43cc356"
+      }
     },
     {
       "id": "weapon-designed-refrigerant-ariete-fosse",
@@ -1946,16 +2090,25 @@
       "rarity": "Rara",
       "elementId": "refrigerant",
       "kind": "hydraulic-water-ram",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse.png",
-      "bytes": 12665641,
-      "sha256": "185936bc85ff5649e8aca206eff69bac8a43a7b5d52dac32e1f52de8c2bc3657",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse.webp",
+      "bytes": 1990352,
+      "sha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse-text-base.png",
-      "visualApprovalQuote": "ok, gli effetti?"
+      "visualApprovalQuote": "ok, gli effetti?",
+      "sourceApprovalSha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
+        "baseSha256": "d7141f1ffc31bf5054542f6bbba3df5e310284edd402db3077ac5d399fafda32",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse.png",
+        "sourceSha256": "907327a349fa627741471d9af53bf012aa6fb6584c6015d180219f36b26794ed",
+        "previewSha256": "3029c8dca52f4dca404960a7fecaf67abe072ca15b587591c520b59dda795a67"
+      }
     },
     {
       "id": "weapon-new-cryogenic-03",
@@ -5029,6 +5182,305 @@
         "frontSha256": "732564fb4cf29e67e4f9f9a4e441777b4bc5191e6d61d4f4f857969e079dabd9",
         "baseSha256": "978ba0021fe979d9cb5a47f3494e17017f0d552854f9005530eb991fd7877c86",
         "previewSha256": "8edfb3366979b899965e6749a1f47b124c1c461e775a3ed91ebc28ec8fad4885"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea",
+      "familyId": "weapon-designed-refrigerant-bassa-marea",
+      "rarity": "Rara",
+      "elementId": "refrigerant",
+      "kind": "receding-low-tide-water",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-bassa-marea.webp",
+      "sha256": "a76bb9961f50102344f1826025429e0ff14f713c3cea4d304d5d902bafb01c89",
+      "bytes": 1947544,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "a76bb9961f50102344f1826025429e0ff14f713c3cea4d304d5d902bafb01c89",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "a76bb9961f50102344f1826025429e0ff14f713c3cea4d304d5d902bafb01c89",
+        "baseSha256": "baadd78278a076931f9f736397ca7a74486ea1b56af54c077bd6736cf4226870",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-bassa-marea.png",
+        "sourceSha256": "88f7174cb1c363cfd72f040911abf9ec704f58d24b53d603ae3e015a113421cf",
+        "previewSha256": "ce4be68797b98ccf9b1a108cb06c205cf0149ef2ea108ca0ce965e9c32609d40"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-e",
+      "familyId": "weapon-designed-refrigerant-bassa-marea",
+      "rarity": "Epica",
+      "elementId": "refrigerant",
+      "kind": "receding-low-tide-water",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-bassa-marea-rarity-e.webp",
+      "sha256": "b86f4c1e84f2c28bc15a9e02120e25ced360f14059573938fdd2db321a70d16e",
+      "bytes": 1969586,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b86f4c1e84f2c28bc15a9e02120e25ced360f14059573938fdd2db321a70d16e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b86f4c1e84f2c28bc15a9e02120e25ced360f14059573938fdd2db321a70d16e",
+        "baseSha256": "88a04590b1fd4351ddfcf7142800044727453c866f37d272d8ad9fbbd9c396ed",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-bassa-marea-rarity-e.png",
+        "sourceSha256": "87baef63e9938c0f41f5ec8bb1a960323e1c8d4975b70f299754e8868df232c7",
+        "previewSha256": "41fbe5e8fcbb39e18505ee551e64ae808448a6b55cd9d04a3be7fc2349b6c449"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-bassa-marea-rarity-l",
+      "familyId": "weapon-designed-refrigerant-bassa-marea",
+      "rarity": "Leggendaria",
+      "elementId": "refrigerant",
+      "kind": "receding-low-tide-water",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-bassa-marea-rarity-l.webp",
+      "sha256": "87d7a2ebaafba6da77ef6fd5576c83bed178c0f8b53376fcb4ab1deed82e0cc1",
+      "bytes": 2101114,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "87d7a2ebaafba6da77ef6fd5576c83bed178c0f8b53376fcb4ab1deed82e0cc1",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "87d7a2ebaafba6da77ef6fd5576c83bed178c0f8b53376fcb4ab1deed82e0cc1",
+        "baseSha256": "71334312026718c9dcb384e6a92119be40dc1b91ef75237e1ece3a5298799770",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-bassa-marea-rarity-l.png",
+        "sourceSha256": "7ed8a5ece878fb233d4a7bcb429cbc182ee6f58418e2ddbb1e20ed4fca6f8775",
+        "previewSha256": "4b343b563eaaaa817cba0863aaf2e18e7220ab62c891e15f040fa272ab3dc9e3"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea",
+      "familyId": "weapon-designed-refrigerant-alta-marea",
+      "rarity": "Epica",
+      "elementId": "refrigerant",
+      "kind": "floodgate-high-tide-water",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-alta-marea.webp",
+      "sha256": "0bd2ebfa9e5dd82b7e9b85502f6f479bf5b10a18bd7082b8043aba61f38ca031",
+      "bytes": 1999606,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0bd2ebfa9e5dd82b7e9b85502f6f479bf5b10a18bd7082b8043aba61f38ca031",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0bd2ebfa9e5dd82b7e9b85502f6f479bf5b10a18bd7082b8043aba61f38ca031",
+        "baseSha256": "78b61afb3a3250755d2908f9ec95487c96c349d56e01ef9d8b44c9e356474157",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-alta-marea.png",
+        "sourceSha256": "a94ec106c1079d2c54f5ee08fe6fddd6732563cebbf9fa9471c083c60668953b",
+        "previewSha256": "4ea538c39526e130d29e4a4727e4cc79ae9ec2de31ade6c173466ba7d3d7b76f"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-alta-marea-rarity-l",
+      "familyId": "weapon-designed-refrigerant-alta-marea",
+      "rarity": "Leggendaria",
+      "elementId": "refrigerant",
+      "kind": "floodgate-high-tide-water",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-alta-marea-rarity-l.webp",
+      "sha256": "a0954c2a060ed5b9e9342565baf1131682c9760bba751f37ae4a039b44c0c769",
+      "bytes": 2155932,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "a0954c2a060ed5b9e9342565baf1131682c9760bba751f37ae4a039b44c0c769",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "a0954c2a060ed5b9e9342565baf1131682c9760bba751f37ae4a039b44c0c769",
+        "baseSha256": "739dd3ac4ea65a66bdd4d24c12bb80fafd2e5fe68e09ed06a9a3554a458d23a7",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-alta-marea-rarity-l.png",
+        "sourceSha256": "fba91949b7b2e59325e7aeef0e48110b8239c106dc4df44cd2bbb7be8a0661c2",
+        "previewSha256": "cd0addd921f625ac969764fb328d8ac1d2e323e3d66fbd37c8714bf445fd1ccb"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+      "familyId": "weapon-designed-refrigerant-ariete-fosse",
+      "rarity": "Epica",
+      "elementId": "refrigerant",
+      "kind": "hydraulic-water-ram",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
+      "sha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
+      "bytes": 1864108,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
+        "baseSha256": "d7c3e06676a22253cf54a331ea245ade68780d23f212ad07a6a6c6d088391bbb",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse-rarity-e.png",
+        "sourceSha256": "ae723f5e6aa19b234781d7e86cdd8e4d593ad988ed1003bb43b597a5d511f4f3",
+        "previewSha256": "9d52065d8562f5d82232535b4e59aa1b33ae759e60b2c004a1fb3127812dda39"
+      }
+    },
+    {
+      "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+      "familyId": "weapon-designed-refrigerant-ariete-fosse",
+      "rarity": "Leggendaria",
+      "elementId": "refrigerant",
+      "kind": "hydraulic-water-ram",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
+      "sha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
+      "bytes": 2002438,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
+        "baseSha256": "e18c36a912ea14e6694a8bdde324ef7c9a4d9b4da8e3082bbbc20eac2a9d1791",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse-rarity-l.png",
+        "sourceSha256": "9a3cc5e633ebfe93d7e007c202410bcd737cfeb3573775d5f852c1dd5095b781",
+        "previewSha256": "a15e501ad22849ed278c4f3b8993f9a54444061e8b32e860c3a4a0d448881782"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale",
+      "familyId": "weapon-design-20261126-refrigerant-marea-laterale",
+      "rarity": "Rara",
+      "elementId": "refrigerant",
+      "kind": "side-channel-water-jet",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-marea-laterale.webp",
+      "sha256": "77fffea91516efeaba5963e2ffa34e6fccce71738c094ee2ec809ad5c1cd7dd3",
+      "bytes": 1823064,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "77fffea91516efeaba5963e2ffa34e6fccce71738c094ee2ec809ad5c1cd7dd3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "77fffea91516efeaba5963e2ffa34e6fccce71738c094ee2ec809ad5c1cd7dd3",
+        "baseSha256": "c591bf0973ff73a41cec4ab406aebab8db391aa3c481887719b480fd1dd6b0b6",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-marea-laterale.png",
+        "sourceSha256": "507957fcbe78f53602276f3b097ca09e636bfbbcf96a325ead89ef16176eccea",
+        "previewSha256": "8b07f773019c7ad064036f7508c8f737401a4a3a437c5544afbe5dd120e29764"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-e",
+      "familyId": "weapon-design-20261126-refrigerant-marea-laterale",
+      "rarity": "Epica",
+      "elementId": "refrigerant",
+      "kind": "side-channel-water-jet",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-marea-laterale-rarity-e.webp",
+      "sha256": "39e03d33be958b4dc3ad8aeb90c28833c54e2b28afb7bdc0be6504b9747c7df8",
+      "bytes": 1791530,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "39e03d33be958b4dc3ad8aeb90c28833c54e2b28afb7bdc0be6504b9747c7df8",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "39e03d33be958b4dc3ad8aeb90c28833c54e2b28afb7bdc0be6504b9747c7df8",
+        "baseSha256": "c31398ef7b0c62b0e27af7eec8ce86d84aa1d8d9e9ab7f94a4f53384b4e8631e",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-marea-laterale-rarity-e.png",
+        "sourceSha256": "b6369bd331db3398ad35f40e3f2c8c4ea15f4cad3a6946fd1ade53c069fad90e",
+        "previewSha256": "688699095724d979eeff63303fa8394dca3e3d2ac275f3bc63be40fbec718ef8"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-marea-laterale-rarity-l",
+      "familyId": "weapon-design-20261126-refrigerant-marea-laterale",
+      "rarity": "Leggendaria",
+      "elementId": "refrigerant",
+      "kind": "side-channel-water-jet",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-marea-laterale-rarity-l.webp",
+      "sha256": "746e5a26df7e32a6626484d7e6ed380066a8e88d1fd39de27dffe4e7be0e9d58",
+      "bytes": 2031316,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "746e5a26df7e32a6626484d7e6ed380066a8e88d1fd39de27dffe4e7be0e9d58",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "746e5a26df7e32a6626484d7e6ed380066a8e88d1fd39de27dffe4e7be0e9d58",
+        "baseSha256": "8e4dd6c0bdc5e3a6dde9acbfd438226a8b550096bb66c726dd5b53ffa2a328fb",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-marea-laterale-rarity-l.png",
+        "sourceSha256": "45a6304034851b8a089c4279731b1009ded61888d68cb737634fba91265f0ea0",
+        "previewSha256": "ed842f431ff0bdde86d06997295f5b13bfcd0b7a4c98207b4fc1c8fe5a5fe212"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "familyId": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "rarity": "Rara",
+      "elementId": "refrigerant",
+      "kind": "isobaric-water-pressure-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-pressione-isobarica.webp",
+      "sha256": "700f4e3f697b999a4cc7c20b40ba3c0e6070af0053cf0d019e6f217b500882ee",
+      "bytes": 1875818,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "700f4e3f697b999a4cc7c20b40ba3c0e6070af0053cf0d019e6f217b500882ee",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "700f4e3f697b999a4cc7c20b40ba3c0e6070af0053cf0d019e6f217b500882ee",
+        "baseSha256": "7f6089fc9b4e3677e88f2bb8c0a66bbf8412de4fa6ae1c0d672634952e425a06",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-pressione-isobarica.png",
+        "sourceSha256": "7c262ab7079289ddef9368413d86718d73e2a073eb8e8b67d8f8036c6d796902",
+        "previewSha256": "a79d9ce3b67bac3314bfa0b57fe604e4228d32946e78a4c9edd30c24bedce273"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e",
+      "familyId": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "rarity": "Epica",
+      "elementId": "refrigerant",
+      "kind": "isobaric-water-pressure-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e.webp",
+      "sha256": "067d67d1031ab10b88205144725eede067aabf2de185a7d8f3de5ab87a43e121",
+      "bytes": 1822296,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "067d67d1031ab10b88205144725eede067aabf2de185a7d8f3de5ab87a43e121",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "067d67d1031ab10b88205144725eede067aabf2de185a7d8f3de5ab87a43e121",
+        "baseSha256": "14dcb4677e192a9208fe227a2aeb7e05d4f17af65d605773b8fbaf10ae73e27d",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e.png",
+        "sourceSha256": "7e509e2e007ec70a31a69c176329101b624d3edc6de2b376ffca34bdef6590d1",
+        "previewSha256": "9b00eb661b426ebf997a48e65fc194c8fb5bea9f3eccea2bd82d8b0d7d7ef356"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l",
+      "familyId": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "rarity": "Leggendaria",
+      "elementId": "refrigerant",
+      "kind": "isobaric-water-pressure-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l.webp",
+      "sha256": "8a8fbb5fc785e02b6d0ae30419f1fd520f103f88952508dfe1b23b2862415351",
+      "bytes": 2181712,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "8a8fbb5fc785e02b6d0ae30419f1fd520f103f88952508dfe1b23b2862415351",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "8a8fbb5fc785e02b6d0ae30419f1fd520f103f88952508dfe1b23b2862415351",
+        "baseSha256": "4b6a28d11c022f2d82c90dd0a1185099d2c5d72ddfed86446c8a214d76a55f52",
+        "sourcePath": "asset-sources/robot-attack/water/weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l.png",
+        "sourceSha256": "ef63789260485a5cfca180425b6a34f73963e58f2bedf87be9ea9efaa1c09c69",
+        "previewSha256": "d7eb3c16cb25888f1f32d088c7d6770b304db387367a4e62e3a7133fcce5cade"
       }
     }
   ],

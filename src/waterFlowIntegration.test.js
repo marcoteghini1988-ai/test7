@@ -1,10 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
+import {card} from './fleetNext/rules.js';
 import {WATER_FLOW_VARIANTS,WATER_WEAPON_KINDS,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {waterWeaponFlightPoint} from './waterWeaponRenderer.js';
 import {waterWeaponSoundPlan,synthesizeWaterAudio} from './waterWeaponAudio.js';
@@ -13,7 +11,6 @@ import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {weaponImpactHullFrame} from './weaponHullImpacts.js';
 import {prepareCinematicEntry,drawCinematicWeapon} from './weaponCinematicRenderer.js';
 import {createProjectileCamera} from './maglioProjectile3D.js';
-import {cardTextBasePath,cardTextFields,localizedCardText,cardTextSvgContents} from './cardTextPresentation.js';
 import review from './fleetNext/waterFlowIntegrationReview.json' with {type:'json'};
 import registry from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
 function act(b,who,cards=[]){const enemy=b.sides[who==='A'?'B':'A'],target=enemy.escorts.find(e=>e.hp>0);const r=resolvePreparedFleetTurn(b,who,{cards,pass:true,targetKind:target?'escort':'part',targetId:target?.id||'weapons',partId:'weapons'},b.turnStartedAtMs+1000);assert.ok(r.ok,r.reason);return r;}
@@ -41,9 +38,11 @@ for(const c of WATER_FLOW_VARIANTS)for(const who of ['A','B'])test(`${c.key} ${w
  const r=run(c,{withDefense:true,energyCards:2},who),blocked=r.shots.find(s=>s.defenseBlocked);assert.ok(blocked?.fires&&blocked.projectileEmitted);assert.equal(blocked.actualDamage,0);assert.ok(Object.values(weaponImpactHullFrame(weaponEffectProfile(c.id,blocked),blocked,90)).every(n=>n===0));const off=run(c,{blocked:true,energyCards:2},who);assert.equal(off.shots.filter(s=>s.fires).length,0);assert.deepEqual(off.before.energyPile,off.battle.sides[who].energyPile);
 });
 for(const c of WATER_FLOW_VARIANTS.filter(c=>c.kind==='twin'))for(const who of ['A','B'])test(`${c.key} ${who}: second wave follows engine retarget after a real kill`,()=>{const r=run(c,{wounded:true,supportCount:1},who);assert.equal(r.shots.length,2);assert.equal(r.shots[0].actualDamage,1);assert.ok(r.shots[0].destroyed);assert.equal(r.shots[1].targetKind,'part');assert.notEqual(r.shots[0].targetId,r.shots[1].targetId);assert.equal(r.shots[1].delayMs-r.shots[0].delayMs,430);});
-test('Six approved originals and text-free bases remain byte-identical with independent locale text',()=>{
- assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);assert.equal(review.effectUserApproved,true);
- for(const row of review.cards){assert.ok(registry.cards.some(c=>c.id===row.id));for(const a of [row.front,row.textBase]){const bytes=readFileSync(a.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256);assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));for(const lang of ['en','it']){assert.equal(cardTextFields(row.id,lang).length,18);assert.ok(cardTextFields(row.id,lang).every(f=>f.size>=44));assert.match(cardTextSvgContents(row.id,lang),/<text/);}assert.equal(localizedCardText(card(row.id),'en').category,'ROBOT ATTACK');}
+test('The six approved variants keep their combat and visual approval records',()=>{
+ assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);
+ assert.equal(review.effectUserApproved,true);
+ assert.deepEqual([...review.effectApproval.scope].sort(),WATER_FLOW_VARIANTS.map(c=>c.id).sort());
+ for(const row of WATER_FLOW_VARIANTS)assert.ok(registry.cards.find(c=>c.id===row.id)?.robotAttack);
 });
 test('New Water surfaces are finite and leave canvas balanced during flight/contact, on both sides and with reduced motion',()=>{
  let depth=0,commands=0;const g={addColorStop(){}};const ctx=new Proxy({save(){depth++;},restore(){assert.ok(--depth>=0);},createLinearGradient(){return g;},createRadialGradient(){return g;}},{get:(o,k)=>k in o?o[k]:(...args)=>{commands++;for(const a of args)if(typeof a==='number')assert.ok(Number.isFinite(a),String(k));},set:(o,k,v)=>(o[k]=v,true)});

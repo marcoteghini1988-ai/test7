@@ -37,18 +37,18 @@
       "kind": "abyssal-compressed-water",
       "rarity": "Comune",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression.png",
-        "sha256": "7bf76eef77f773d791ce934dded6395df9cc5f4b64b0ded3f9357e7e30866b3f",
-        "bytes": 11687139,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression.webp",
+        "sha256": "b1b1be6dd6a0d5a92f009b657ec170e62bca98602e2abad185b5da054e0722d1",
+        "bytes": 1581230,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-text-base.png",
-        "sha256": "0ec1ca45620302a18cedcdeb292d7254fd1338ff7892a3a191855fcac537c331",
-        "bytes": 11395629,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-text-base.webp",
+        "sha256": "9ba0c2e4e54412f5a9f647da57659c43533ac7ce8b65c5b631b3e99f5fc71d04",
+        "bytes": 1430454,
         "dimensions": [
           3072,
           4608
@@ -60,18 +60,18 @@
       "kind": "abyssal-compressed-water",
       "rarity": "Rara",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-r.png",
-        "sha256": "5e6491487701b412410a065ba57fc6bf8da48a8b9df9e3a0d6905d5e87af6524",
-        "bytes": 11823256,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-r.webp",
+        "sha256": "382201754858b69e7a180694f87e200b1ce620583b6706d4ded487c489ab804b",
+        "bytes": 1680480,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-r-text-base.png",
-        "sha256": "4e26216f328df0df0473f25ec4677bbbaae5e85fe971d2f8219c37cfb5905655",
-        "bytes": 11525914,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-r-text-base.webp",
+        "sha256": "8532e8c298d725c62e338ae61ef47c836330fec3127af2f8c13998653db3621e",
+        "bytes": 1557342,
         "dimensions": [
           3072,
           4608
@@ -83,18 +83,18 @@
       "kind": "abyssal-compressed-water",
       "rarity": "Epica",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-e.png",
-        "sha256": "c22a64189e63212a88fb78d8402794fbd3a76024662592c248bd25250dbbaa50",
-        "bytes": 12325974,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-e.webp",
+        "sha256": "d68541c01a16c709a0fb03cf8878bd880bf3359e83567c694aeb332a38f5e9e2",
+        "bytes": 1671564,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-e-text-base.png",
-        "sha256": "b87ea9b8a020d6c59683e7ebd0ce4a1992a1953cdbae6d24594a4c7949cdef9f",
-        "bytes": 12017542,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-e-text-base.webp",
+        "sha256": "35d82b3ea03f5fabbf1bee6cba3fe415c8b5b040a982cab85170f93d5dc57521",
+        "bytes": 1524828,
         "dimensions": [
           3072,
           4608
@@ -106,18 +106,18 @@
       "kind": "abyssal-compressed-water",
       "rarity": "Leggendaria",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-l.png",
-        "sha256": "0611251409e76c28346fbc979e9eb75f48d1538f742157f50392791dae787393",
-        "bytes": 13689078,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-l.webp",
+        "sha256": "68c3f56bc7a072feb1d28136eae5d7986d3bc90b6628787f2f7c5541aa614927",
+        "bytes": 1885204,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-compression-rarity-l-text-base.png",
-        "sha256": "250e8bcce78775f965ed6db0d3e3ef7398c2c4b86a84d09c7291c40d1e00c88f",
-        "bytes": 13428996,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-compression-rarity-l-text-base.webp",
+        "sha256": "f699d2da9585ddb08d749acffd49c4b2d914ba238b0ee0388fd629c1482b2d32",
+        "bytes": 1758944,
         "dimensions": [
           3072,
           4608
@@ -129,18 +129,18 @@
       "kind": "twin-folded-water-crest",
       "rarity": "Rara",
       "front": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata.png",
-        "sha256": "643db8b62aa8b085be0e59dc12dae27a373cb4e7b0ce1c63a1d97f74d642cb47",
-        "bytes": 12488522,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata.webp",
+        "sha256": "f07c0546fd78e3f74c5fe59d7a7178d0ca303d8ea722d37017c99428437f6ebd",
+        "bytes": 2118620,
         "dimensions": [
           3072,
           4608
         ]
       },
       "textBase": {
-        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-refrigerant-gemellata-text-base.png",
-        "sha256": "31b9288bf24adc6080a4b9a725a259f1c1973152c32b8e9d029be6fbab016994",
-        "bytes": 12197212,
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-refrigerant-gemellata-text-base.webp",
+        "sha256": "a3adb9e8c1c09187d4ab9ded4e8ec4b114dd65a9508652357dc7a24b9a2db50d",
+        "bytes": 1945970,
         "dimensions": [
           3072,
           4608

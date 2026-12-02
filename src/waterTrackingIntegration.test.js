@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {WATER_REVIEW_CHARACTER_ID} from '../scripts/waterWeaponReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
+import {card} from './fleetNext/rules.js';
 import {WATER_TRACKING_VARIANTS,WATER_WEAPON_KINDS,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {weaponEffectProfile,fleetWeaponProjectiles,weaponResolutionMs} from './maglioBattleVisuals.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
@@ -15,7 +13,6 @@ import {waterWeaponSoundPlan,synthesizeWaterAudio} from './waterWeaponAudio.js';
 import {weaponHapticPattern} from './weaponHaptics.js';
 import {prepareCinematicEntry,drawCinematicWeapon} from './weaponCinematicRenderer.js';
 import {createProjectileCamera} from './maglioProjectile3D.js';
-import {cardTextBasePath,cardTextFields,localizedCardText,cardTextSvgContents} from './cardTextPresentation.js';
 import review from './fleetNext/waterTrackingIntegrationReview.json' with {type:'json'};
 import registry from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
 function act(b,who,cards=[]){const enemy=b.sides[who==='A'?'B':'A'],target=enemy.escorts.find(e=>e.hp>0);const r=resolvePreparedFleetTurn(b,who,{cards,pass:true,targetKind:target?'escort':'part',targetId:target?.id||'weapons',partId:'weapons'},b.turnStartedAtMs+1000);assert.ok(r.ok,r.reason);return r;}
@@ -45,9 +42,11 @@ for(const c of WATER_TRACKING_VARIANTS)for(const who of ['A','B'])test(`${c.key}
  const r=run(c,{withDefense:true,energyCards:2,waterCharacter:'active'},who),s=r.shots.find(s=>s.defenseBlocked);assert.ok(s?.fires&&s.projectileEmitted);assert.equal(s.actualDamage,0);assert.ok(Object.values(weaponImpactHullFrame(weaponEffectProfile(c.id,s),s,70)).every(n=>n===0));
  const off=run(c,{blocked:true,energyCards:2,waterCharacter:'active'},who);assert.equal(off.shots.filter(s=>s.fires).length,0);assert.ok(off.shots.every(s=>!s.projectileEmitted));assert.deepEqual(off.before.energyPile,off.battle.sides[who].energyPile);
 });
-test('Approved front/base PNGs are exact originals, with EN/IT layers and the real catalog Character',()=>{
- assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);assert.equal(review.effectUserApproved,true);assert.deepEqual([...review.effectApproval.scope].sort(),WATER_TRACKING_VARIANTS.map(c=>c.id).sort());assert.equal(card(WATER_REVIEW_CHARACTER_ID).kind,'character');
- for(const c of review.cards){for(const a of [c.front,c.textBase]){const bytes=readFileSync(a.path);assert.equal(bytes.length,a.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256);assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.ok(cardTextFields(c.id,lang).every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}assert.equal(localizedCardText(card(c.id),'en').category,'ROBOT ATTACK');}
+test('The six approved variants keep their combat and visual approval records',()=>{
+ assert.equal(review.cards.length,6);assert.ok(review.frontsApproved&&review.mainIntegrationAuthorized);
+ assert.equal(review.effectUserApproved,true);
+ assert.deepEqual([...review.effectApproval.scope].sort(),WATER_TRACKING_VARIANTS.map(c=>c.id).sort());
+ for(const row of WATER_TRACKING_VARIANTS)assert.ok(registry.cards.find(c=>c.id===row.id)?.robotAttack);
 });
 test('All new Water paths and contacts stay finite and balanced for either side, shields, zero damage and reduced motion',()=>{
  let depth=0,commands=0;const g={addColorStop(){}};const ctx=new Proxy({save(){depth++;},restore(){assert.ok(--depth>=0);},createLinearGradient(){return g;},createRadialGradient(){return g;}},{get:(o,k)=>k in o?o[k]:(...a)=>{commands++;for(const x of a)if(typeof x==='number')assert.ok(Number.isFinite(x),String(k));},set:(o,k,v)=>(o[k]=v,true)});

@@ -1,6 +1,14 @@
 import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 export function waterWeaponCue(kind,phase,tier=0){
  const v=(wave,from,to,duration,gain,delay=0)=>({wave,from,to,duration,gain,delay});
+ if(['low','high','lateral','isobar'].includes(kind)){
+  const shape={low:[680,170,7,18],high:[2100,120,21,34],lateral:[2600,440,9,16],isobar:[1150,240,13,24]}[kind], [from,to,launchHaptic,impactHaptic]=shape;
+  if(phase==='charge')return {haptic:[3+tier,14,3],voices:[v('noise',to,from,.27,.03)]};
+  if(phase==='fire')return {haptic:[launchHaptic+tier,10,3],voices:[v('noise',from,to,.38+(.06*tier),.07),v('sine',kind==='isobar'?90:62,48,.12,.02)]};
+  if(phase==='impact')return {haptic:[impactHaptic+tier*2,15,7],voices:[v('noise',from*1.2,to,.58+(.09*tier),.085),v('noise',900,190,.19,.035,.06)]};
+  if(phase==='block')return {haptic:[6,14,4],voices:[v('noise',from,360,.32,.06)]};
+  return {haptic:[3],voices:[v('noise',850,240,.12,.014)]};
+ }
  if(kind==='tracking')return phase==='charge'?{haptic:[3,9,3+tier],voices:[v('noise',1800,2900,.19,.025)]}:phase==='fire'?{haptic:[5+tier,11,3],voices:[v('noise',4200,1600,.34,.06)]}:phase==='contact'?{haptic:[3],voices:[v('noise',2100,700,.09,.015)]}:phase==='block'?{haptic:[5,13,3],voices:[v('noise',4800,1000,.22,.06)]}:{haptic:[9+tier*2,9,4],voices:[v('noise',3800,700,.42,.08),v('noise',1600,480,.18,.025,.08)]};
  if(kind==='ram')return phase==='charge'?{haptic:[8,23,5],voices:[v('noise',260,920,.32,.035),v('sine',62,70,.21,.014)]}:phase==='fire'?{haptic:[16,21,6],voices:[v('noise',1300,280,.46,.085)]}:phase==='contact'?{haptic:[4],voices:[v('noise',700,260,.11,.02)]}:phase==='block'?{haptic:[9,17,5],voices:[v('noise',2500,530,.29,.07)]}:{haptic:[27,18,10],voices:[v('noise',1700,220,.61,.09),v('sine',76,44,.2,.04)]};
  // Pressure release and liquid slaps with small damped bubble resonances.
@@ -14,23 +22,23 @@ export function waterWeaponCue(kind,phase,tier=0){
  return phase==='fire'?{haptic:[6,12,3],voices:[v('noise',3600,850,.24,.061),v('noise',950,310,.18,.024),v('sine',340,270,.075,.014,.055)]}:{haptic:[13,10,4],voices:[v('noise',4600,900,.23,.081),v('noise',1900,480,.25,.039,.06),v('sine',190,125,.12,.026),v('sine',620,505,.065,.013,.12)]};
 }
 export function waterWeaponSoundPlan(type){
- const m=/^water-flow2-(abyss|twin|dualfeed|fan|tracking|ram)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
+ const m=/^water-flow2-(abyss|twin|dualfeed|fan|tracking|ram|low|high|lateral|isobar)_(charge|fire|impact|block|contact)_([0123])$/.exec(type||'');if(!m)return null;
  const tier=Number(m[3]),cue=waterWeaponCue(m[1],m[2],tier);return {family:WATER_WEAPON_KINDS[m[1]],phase:m[2],tier,cue,layers:cue.voices};
 }
 // Water-specific PCM: turbulent broadband rush, short liquid resonances and
 // granular spray. No sustained oscillator or laser-like frequency sweep.
 export function synthesizeWaterAudio(plan,{sampleRate=48000}={}){
- const impact=plan.phase==='impact',launch=plan.phase==='fire',twin=plan.family===WATER_WEAPON_KINDS.twin,dual=plan.family===WATER_WEAPON_KINDS.dualfeed,fan=plan.family===WATER_WEAPON_KINDS.fan,tracking=plan.family===WATER_WEAPON_KINDS.tracking,ram=plan.family===WATER_WEAPON_KINDS.ram;
- const duration=plan.phase==='contact'?.12:plan.phase==='charge'?(ram?.36:.25):impact?(tracking?.61:ram?.94:dual?.9:fan?.78:.72)+plan.tier*.045:launch?(tracking?.38:ram?.59:dual?.62:fan?.53:.43): .42;
+ const impact=plan.phase==='impact',launch=plan.phase==='fire',twin=plan.family===WATER_WEAPON_KINDS.twin,dual=plan.family===WATER_WEAPON_KINDS.dualfeed,fan=plan.family===WATER_WEAPON_KINDS.fan,tracking=plan.family===WATER_WEAPON_KINDS.tracking,ram=plan.family===WATER_WEAPON_KINDS.ram,lowTide=plan.family===WATER_WEAPON_KINDS.low,highTide=plan.family===WATER_WEAPON_KINDS.high,lateral=plan.family===WATER_WEAPON_KINDS.lateral,isobar=plan.family===WATER_WEAPON_KINDS.isobar;
+ const duration=plan.phase==='contact'?.12:plan.phase==='charge'?(ram?.36:highTide?.42:.25):impact?(tracking?.61:ram?.94:highTide?1.12:lowTide?.73:isobar?.84:dual?.9:fan?.78:.72)+plan.tier*.045:launch?(tracking?.38:ram?.59:highTide?.69:lowTide?.5:isobar?.49:dual?.62:fan?.53:.43): .42;
  const count=Math.ceil(duration*sampleRate),channels=[new Float32Array(count),new Float32Array(count)];
- let seed=38127+plan.tier*177+(tracking?16127:ram?21371:twin?1731:dual?6587:fan?11321:0)+['charge','fire','impact','block','contact'].indexOf(plan.phase)*983,low=0,mid=0;
+ let seed=38127+plan.tier*177+(tracking?16127:ram?21371:lowTide?23511:highTide?27281:lateral?28371:isobar?29123:twin?1731:dual?6587:fan?11321:0)+['charge','fire','impact','block','contact'].indexOf(plan.phase)*983,low=0,mid=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const gain=plan.phase==='contact'?.045:plan.phase==='charge'?.09:impact?.34:launch?.25:.2;
  for(let n=0;n<count;n++){
   const t=n/sampleRate,u=t/duration,raw=rnd()*2-1;
-  low+=(raw-low)*(ram?.025:.042);mid+=(raw-mid)*Math.min(.8,(tracking?.58:ram?.12:twin?.31:fan?.42:dual?.15:.21)*(1-u*.65));
+  low+=(raw-low)*(ram?.025:highTide?.03:lowTide?.05:.042);mid+=(raw-mid)*Math.min(.8,(tracking?.58:lateral?.48:highTide?.35:isobar?.2:lowTide?.23:ram?.12:twin?.31:fan?.42:dual?.15:.21)*(1-u*.65));
   const attack=1-Math.exp(-t/(impact?.003:.012)),tail=Math.exp(-u*(impact?4.7:3.3));
-  const grain=tracking?.78+.22*Math.sin(t*143+Math.sin(t*231))**2:ram?.5+.5*Math.sin(t*28+Math.sin(t*61))**2:dual?.58+.42*Math.sin(t*35+Math.sin(t*83)*2.1)**2:fan?.72+.28*Math.sin(t*97+Math.sin(t*171))**2:.55+.45*Math.sin(t*53+Math.sin(t*127)*2)**2;
+  const grain=tracking?.78+.22*Math.sin(t*143+Math.sin(t*231))**2:lowTide?.68+.32*Math.sin(t*34+Math.sin(t*91))**2:highTide?.35+.65*Math.sin(t*19+Math.sin(t*49))**2:lateral?.73+.27*Math.sin(t*117+Math.sin(t*177))**2:isobar?.44+.56*Math.sin(t*43+Math.sin(t*86))**2:ram?.5+.5*Math.sin(t*28+Math.sin(t*61))**2:dual?.58+.42*Math.sin(t*35+Math.sin(t*83)*2.1)**2:fan?.72+.28*Math.sin(t*97+Math.sin(t*171))**2:.55+.45*Math.sin(t*53+Math.sin(t*127)*2)**2;
   const water=(mid*.75+low*1.6)*grain*attack*tail*gain;
   const thump=(impact&&!twin&&!fan&&!tracking?Math.sin(TAU*(ram?54:dual?74:62)*t)*Math.exp(-t*(ram?24:32))*(ram?.13:.09):0);
   channels[0][n]=water+thump;channels[1][n]=water*.94+thump;

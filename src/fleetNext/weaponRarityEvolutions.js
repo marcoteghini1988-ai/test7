@@ -15,6 +15,7 @@ import {DISCARD_WEAPONS} from './discardWeapon.js';
 import {TEMP_SUPPORT_WEAPONS} from './temporarySupportWeapons.js';
 import {SHIP_RARITIES} from './shipRarity.js';
 import {MOTHER_RARITY_SCALING} from './motherBalance.js';
+import waterCompletionRows from './waterCompletionCards20261201.json' with {type:'json'};
 import {withApprovedWeaponSalvo} from './approvedWeaponSalvos.js';
 import {scaleObject,description,weaponPrintCandidate,weaponStrategicPrintCandidate}
  from './weaponBalanceCalibration.js';
@@ -62,9 +63,6 @@ export const EVOLVED_WEAPON_CARDS=Object.freeze(WEAPON_BASE_CARDS.flatMap(base=>
 }));
 export const ALL_WEAPON_CARDS=Object.freeze([...WEAPON_BASE_CARDS,...EVOLVED_WEAPON_CARDS]);
 export const ALL_WEAPON_BY_ID=Object.freeze(Object.fromEntries(ALL_WEAPON_CARDS.map(c=>[c.id,c])));
-// La matrice storica 235 resta riproducibile; il catalogo corrente include il nuovo registro.
-export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS,...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS]);
-export const CURRENT_WEAPON_BY_ID=Object.freeze({...ALL_WEAPON_BY_ID,...NEXT_BALANCED_BY_ID,...WIND_SPECIAL_BY_ID,...EARTH_WEAPONS_BY_ID});
  // Un catalogo separato di valori candidati da mostrare prima della grafica.
  // Non altera ALL_WEAPON_CARDS, usato dagli attuali combattimenti e test.
  export const WEAPON_PRINT_CANDIDATES=Object.freeze(ALL_WEAPON_CARDS.map(weaponPrintCandidate));
@@ -81,10 +79,15 @@ export const WEAPON_STRATEGIC_PRINT_BY_ID=Object.freeze(Object.fromEntries(
 // Alias ufficiale: la plancia usa gia' questi valori per visualizzare i numeri.
 export const WEAPON_NEAR_FINAL_VALUES=WEAPON_STRATEGIC_PRINT_CANDIDATES;
 export const WEAPON_NEAR_FINAL_BY_ID=Object.freeze({...WEAPON_STRATEGIC_PRINT_BY_ID,...NEXT_BALANCED_BY_ID,...WIND_SPECIAL_BY_ID,...EARTH_WEAPONS_BY_ID});
+// These Water editions use the combat values printed on their approved faces.
+const waterCompletionIds=new Set(waterCompletionRows.map(row=>row.id));
+const printedWaterValues=weapon=>waterCompletionIds.has(weapon.id)?WEAPON_NEAR_FINAL_BY_ID[weapon.id]:weapon;
+export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS.map(printedWaterValues),...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS]);
+export const CURRENT_WEAPON_BY_ID=Object.freeze(Object.fromEntries(CURRENT_WEAPON_CARDS.map(c=>[c.id,c])));
 export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  WEAPON_BASE_CARDS.map(base=>[base.id,Object.freeze([
   base,...EVOLVED_WEAPON_CARDS.filter(c=>c.weaponFamilyId===base.id)
- ])])
+ ].map(printedWaterValues))])
 ));
 export const weaponFamily=id=>{
  const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;

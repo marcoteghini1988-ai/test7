@@ -8,13 +8,13 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Ghiaccio | 10 | 35 | 35 | 0 | 35 |
 | Vento | 10 | 30 | 30 | 0 | 30 |
 | Ombra | 8 | 27 | 27 | 0 | 27 |
-| Acqua | 10 | 30 | 17 | 0 | 30 |
+| Acqua | 10 | 30 | 30 | 30 | 0 |
 | Metallo | 11 | 33 | 22 | 0 | 33 |
 | Fulmine | 13 | 40 | 40 | 40 | 0 |
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **256** | **125** | **179** |
+| **Totale** | **99** | **304** | **269** | **155** | **149** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -85,16 +85,16 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Abyssal Compression Cannon | `weapon-confirmed-refrigerant-compression` | Fronte | Fronte | Fronte | Fronte |
-| Twin Hydroballistic Battery | `weapon-confirmed-refrigerant-gemellata` | — | Fronte | Fronte | Fronte |
-| Dual-Feed Water Cannon | `weapon-designed-refrigerant-idrocannone-doppia-mandata` | — | Fronte | Fronte | Fronte |
-| Hydrotracking Turret | `weapon-designed-refrigerant-torretta-crioguidata` | — | Fronte | Fronte | Fronte |
-| Cannone di Bassa Marea | `weapon-designed-refrigerant-bassa-marea` | — | Catalogo | Catalogo | Catalogo |
-| Cannone di Alta Marea | `weapon-designed-refrigerant-alta-marea` | — | — | Catalogo | Catalogo |
-| Tidal Fan Diffuser | `weapon-designed-refrigerant-diffusore-marea` | — | Fronte | Fronte | Fronte |
-| Abyssal Hydraulic Ram | `weapon-designed-refrigerant-ariete-fosse` | — | Fronte | Catalogo | Catalogo |
-| Condotto di Marea Laterale | `weapon-design-20261126-refrigerant-marea-laterale` | — | Catalogo | Catalogo | Catalogo |
-| Disgregatore di Pressione Isobarica | `weapon-design-20261126-refrigerant-pressione-isobarica` | — | Catalogo | Catalogo | Catalogo |
+| Abyssal Compression Cannon | `weapon-confirmed-refrigerant-compression` | Robot | Robot | Robot | Robot |
+| Twin Hydroballistic Battery | `weapon-confirmed-refrigerant-gemellata` | — | Robot | Robot | Robot |
+| Dual-Feed Water Cannon | `weapon-designed-refrigerant-idrocannone-doppia-mandata` | — | Robot | Robot | Robot |
+| Hydrotracking Turret | `weapon-designed-refrigerant-torretta-crioguidata` | — | Robot | Robot | Robot |
+| Low Tide Cannon | `weapon-designed-refrigerant-bassa-marea` | — | Robot | Robot | Robot |
+| High Tide Cannon | `weapon-designed-refrigerant-alta-marea` | — | — | Robot | Robot |
+| Tidal Fan Diffuser | `weapon-designed-refrigerant-diffusore-marea` | — | Robot | Robot | Robot |
+| Abyssal Hydraulic Ram | `weapon-designed-refrigerant-ariete-fosse` | — | Robot | Robot | Robot |
+| Lateral Tide Conduit | `weapon-design-20261126-refrigerant-marea-laterale` | — | Robot | Robot | Robot |
+| Isobaric Pressure Disruptor | `weapon-design-20261126-refrigerant-pressione-isobarica` | — | Robot | Robot | Robot |
 
 ## Metallo
 

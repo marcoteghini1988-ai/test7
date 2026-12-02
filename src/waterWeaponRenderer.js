@@ -32,7 +32,7 @@ export function waterWeaponFlightPoint(h,age,to){
  const t=clamp01(age/h.flightMs);if(t===1)return {x:to.x,y:to.y};
  const u=h.family==='abyss'?.12*t+.88*t**1.08:h.family==='ram'?.24*t+.76*t**1.3:t;
  const dx=to.x-h.originX,dy=to.y-h.originY,n=Math.hypot(dx,dy)||1;
- const bend=h.family==='twin'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*21:h.family==='tracking'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*(32+h.tier*4)*(.55+.45*t):0;
+ const bend=h.family==='twin'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*21:h.family==='tracking'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*(32+h.tier*4)*(.55+.45*t):h.family==='lateral'?Math.sin(t*Math.PI)*(44+h.tier*7):h.family==='low'?Math.sin(t*Math.PI)*9:0;
  return {x:h.originX+dx*u-dy/n*bend,y:h.originY+dy*u+dx/n*bend};
 }
 // Convecting turbulent stream: a broken water mass and connected thin ligaments.
@@ -222,18 +222,127 @@ function trackingJet(ctx,h,age,to,reduced){
 // A dense short hydraulic shove with a blunt SOFT front. Open turbulent ribs
 // shear off into sheets and heavy drops; no smooth sphere, ring or glass tube.
 function hydraulicRam(ctx,h,age,reduced){
- const seed=weaponVisualSeed(h),time=age*.012,span=21+h.flowTier*3,len=40+h.flowTier*5,n=reduced?5:12;
+ const seed=weaponVisualSeed(h),time=age*.012,span=21+h.flowTier*3+(h.tier-1)*2,len=40+h.flowTier*5+(h.tier-1)*4,n=reduced?5:12+(h.tier-1)*2;
  for(let j=n-1;j>=0;j--){
   const lag=j/(n-1),pts=Array.from({length:22},(_,i)=>{const v=i/21*2-1;return {x:4-lag*len+Math.sin(v*9-time*1.4-lag*5)*(2+lag*2)+Math.cos(v*2.6)*5,y:v*span*(.78+.22*(1-lag))+Math.sin(v*15-time*2+lag*4)*1.7};});
   ribbon(ctx,pts,u=>(2.5+Math.sin(u*16-time+j)*.9)*(1-lag*.55),j%3?'42,136,168':'135,207,222',.48*(1-lag*.5));
   if(j<3)for(let k=0;k<(reduced?2:5);k++){const at=(k*4+Math.floor(time))%17;ribbon(ctx,pts.slice(at,at+4),.75,'227,248,244',.8-lag*.2);}
  }
- for(let i=0;i<(reduced?12:82+h.flowTier*19);i++){
+ for(let i=0;i<(reduced?12:82+h.flowTier*19+(h.tier-1)*15);i++){
   const life=(seededUnit(seed,i+1230)+age*.0014)%1,v=seededUnit(seed,i+1270)*2-1,x=5-life*len+Math.sin(v*9-time*1.4-life*5)*3,y=v*span+Math.sin(v*15-time*2)*1.7;
   if(i%3)foam(ctx,x,y,.7+seededUnit(seed,i+1300)*1.35,(1-life*.7)*.8);
   else droplet(ctx,x-life*8,y+v*life*12,1+seededUnit(seed,i+1330)*1.7,(1-life)*.85,1.2+life,v*.4);
  }
 }
+// Bassa Marea is one shallow, retreating lamina: its edge pulls backward as
+// droplets peel off. It never splits into the target fan's separate fingers.
+function recedingSheet(ctx,h,age,reduced){
+ const seed=weaponVisualSeed(h),time=age*.012,len=95+h.tier*5,span=7+h.tier*1.3;
+ for(let row=0;row<(reduced?4:9);row++){
+  const lag=row/(reduced?3:8),pts=Array.from({length:25},(_,i)=>{const u=i/24;return {x:-len*(1-u)-lag*13+Math.sin(u*19-time*1.3+row)*2,y:(lag-.5)*span*2+Math.sin(u*15-time*2+row)*1.6};});
+  ribbon(ctx,pts,u=>Math.sin(Math.PI*u)**.45*(1.9+(1-lag)*1.9),'44,137,171',.28+(1-lag)*.19);
+  if(row%3===0)ribbon(ctx,pts.slice(8,21),.55,'223,249,245',.63);
+ }
+ // The returning water rolls under its own leading edge.
+ if(h.tier>=2){
+  const edges=h.tier===3?[-1,1]:[1];
+  for(const sign of edges){
+   const lip=Array.from({length:24},(_,j)=>{
+    const u=j/23,fold=Math.sin(u*Math.PI);
+    return {x:4-u*len*.86,y:sign*(span*(.62+fold)+Math.sin(u*11+time)*2.5)};
+   });
+   ribbon(ctx,lip,u=>Math.sin(Math.PI*u)*(h.tier===3?3.5:2.7),'106,194,210',.78);
+   if(h.tier===3)for(const start of [3,11,18])ribbon(ctx,lip.slice(start,start+4),.9,'221,248,244',.85);
+  }
+ }
+ for(let i=0;i<(reduced?8:45+h.tier*9);i++){
+  const life=(seededUnit(seed,i+1700)+age*.0015)%1,v=(seededUnit(seed,i+1750)-.5)*2;
+  droplet(ctx,-len*life-10*life,v*span*(1+life*1.8)+Math.sin(time+i)*1.4,.65+seededUnit(seed,i+1780)*1.3,(1-life)*.76,1.5,v*.3);
+ }
+}
+// Alta Marea has ONE tall advancing bore, curling in the direction of travel.
+// A collapsing rear waterfall distinguishes it from the two transverse twins.
+function floodgateSurge(ctx,h,age,reduced){
+ const seed=weaponVisualSeed(h),time=age*.009,n=reduced?6:15+h.tier*2;
+ for(let j=n-1;j>=0;j--){
+  const lag=j/(n-1),pts=Array.from({length:27},(_,i)=>{const u=i/26,arch=Math.sin(Math.PI*u)**.8;return {x:-58*lag+u*30+Math.sin(u*12-time+lag*5)*3,y:(u-.48)*(22+h.tier*3)-arch*(29+h.tier*4)*(1-lag*.46)+Math.sin(u*20-time*2+j)*1.5};});
+  ribbon(ctx,pts,u=>Math.sin(Math.PI*u)**.55*(2.5+(1-lag)*4),'27,119,155',.24+(1-lag)*.25);
+  if(j<3)ribbon(ctx,pts.slice(4,23),1.1,'221,248,244',.66);
+ }
+ if(h.tier===3){
+  // Water spills back from the single overhanging crest in a broken curtain.
+  for(let j=0;j<(reduced?4:9);j++){
+   const falling=Array.from({length:15},(_,i)=>{
+    const u=i/14;
+    return {x:8-j*4-u*(15+j)+Math.sin(u*5+time+j)*2,y:-30+u*u*(36+j*2)};
+   });
+   ribbon(ctx,falling,u=>(1-u)*2.8+.35,j%2?'114,203,218':'190,233,234',.72);
+  }
+ }
+ for(let i=0;i<(reduced?9:90+h.tier*16);i++){
+  const life=(seededUnit(seed,i+1800)+age*.0016)%1,x=17-life*69,y=-33+life*43+(seededUnit(seed,i+1850)-.5)*25;
+  i%3?foam(ctx,x,y,.6+seededUnit(seed,i+1880)*1.5,(1-life)*.65):droplet(ctx,x,y,.8+seededUnit(seed,i+1910)*1.5,(1-life)*.75,1.3);
+ }
+}
+function sideChannel(ctx,h,age,reduced){
+ const seed=weaponVisualSeed(h),time=age*.014,len=95+h.tier*4,n=reduced?6:18;
+ for(let j=0;j<n;j++){
+  const v=(j/(n-1)-.5)*2,pts=Array.from({length:26},(_,i)=>{const u=i/25;return {x:-len*(1-u),y:v*(4+h.tier)+Math.sin(u*7.5-time*.7)*8*(1-u*.35)+Math.sin(u*21-time*2+j)*1.2};});
+  ribbon(ctx,pts,u=>(1.1+Math.sin(Math.PI*u)*1.7)*(1-.3*Math.abs(v)),j%3?'55,149,180':'123,210,226',.3);
+  if(j%4===0)ribbon(ctx,pts.slice(10,21),.45,'225,249,247',.7);
+ }
+ if(h.tier>=2){
+  const banks=h.tier===3?[-1,1]:[1];
+  for(const bank of banks){
+   const current=Array.from({length:30},(_,j)=>{
+    const u=j/29,curve=h.tier===3?Math.sin(u*9-time*.68):.85;
+    return {x:-len*(1-u),y:Math.sin(u*7.5-time*.7)*8*(1-u*.35)+bank*Math.sin(u*Math.PI)*curve*12};
+   });
+   ribbon(ctx,current,u=>Math.sin(u*Math.PI)*2.4+.4,'132,216,224',.82);
+  }
+ }
+ for(let i=0;i<(reduced?5:42+h.tier*7);i++){
+  const life=(seededUnit(seed,i+1950)+age*.0018)%1,x=-len*life,y=Math.sin(life*7.5-time*.7)*8+(seededUnit(seed,i+1980)-.5)*(8+life*13);
+  droplet(ctx,x,y,.55+seededUnit(seed,i+2010)*1.5,(1-life)*.72,1.7);
+ }
+}
+function isobaricPulse(ctx,h,age,reduced){
+ const seed=weaponVisualSeed(h),time=age*.014+(h.repeatTurn?Math.PI*.6:0),len=58+h.tier*3;
+ // Compressible water folds are open, ragged and oscillating, never a hard ring.
+ for(let j=0;j<(reduced?5:12);j++){
+  const lag=j/(reduced?4:11),pts=Array.from({length:27},(_,i)=>{const v=i/26*2-1;return {x:9-lag*len+Math.cos(v*2.6-time*1.8)*6+Math.sin(v*11-time*3-lag*8)*3,y:v*(15+h.tier*1.4)*(1-lag*.3)+Math.sin(v*12-time*2+j)*1.7};});
+  ribbon(ctx,pts,u=>(1.4+Math.sin(Math.PI*u)*2.3)*(1-lag*.4),j%3?'53,147,178':'148,219,229',.25+(1-lag)*.22);
+  if(j<2)for(let k=3;k<25;k+=4)foam(ctx,pts[k].x,pts[k].y,.7+(k%3)*.25,.78);
+ }
+ if(h.tier>=2){
+  const folds=h.tier===3?4:2;
+  for(let j=0;j<folds;j++){
+   const pleat=Array.from({length:21},(_,i)=>{
+    const v=i/10-1,bulge=1-v*v;
+    return {x:6-j*11+bulge*Math.sin(time*.82+j*(h.tier===3?1.8:.65))*11,y:v*(18+3*j)};
+   });
+   ribbon(ctx,pleat,u=>.8+Math.sin(Math.PI*u)*2.2,j%2?'98,197,214':'171,227,233',.77);
+  }
+ }
+ for(let i=0;i<(reduced?7:57+h.tier*8);i++){
+  const life=(seededUnit(seed,i+2060)+age*.002)%1,v=seededUnit(seed,i+2090)*2-1;
+  droplet(ctx,8-life*len,v*(14+life*12)+Math.sin(time+i)*2,.65+seededUnit(seed,i+2120)*1.6,(1-life)*.8,1.2+life);
+ }
+}
+function tidalContact(ctx,h,age,r,fade,reduced){
+ const t=age/1000,early=Math.exp(-t*(h.family==='high'?3.2:5.4)),seed=weaponVisualSeed(h),high=h.family==='high',lateral=h.family==='lateral',isobar=h.family==='isobar';
+ const n=reduced?3:high?13:isobar?9:7;
+ for(let j=0;j<n;j++){
+  const v=(j/(n-1)-.5)*2,pts=Array.from({length:16},(_,i)=>{const u=i/15;return {x:(lateral?u*2-.25:u-.5)*r*(high?3.1:lateral?2.3:1.9)*(1-Math.exp(-t*12)),y:v*(high?15:isobar?11:6)+Math.sin(u*13-t*22+j)*2-u*(high?15:4)*t};});
+  ribbon(ctx,pts,u=>Math.sin(Math.PI*u)*(high?4.6:isobar?3.5:2.1)*early,'67,163,193',fade*.48);
+  if(!reduced&&j%2===0)for(let k=2;k<15;k+=4)foam(ctx,pts[k].x,pts[k].y,1+(k%3)*.2,early*.7);
+ }
+ for(let i=0;i<(reduced?9:high?70:lowContactCount(h));i++){
+  const a=seededUnit(seed,i+2150)*TAU,travel=high?100:lateral?75:isobar?52:39;
+  droplet(ctx,(lateral?Math.abs(Math.cos(a)):Math.cos(a))*t*travel,Math.sin(a)*t*(high?41:22)-t*(high?65:29)+t*t*88,.65+seededUnit(seed,i+2180)*(high?2.2:1.5),fade*.84,1.3,a);
+ }
+}
+const lowContactCount=h=>h.family==='low'?28:43;
 function trackingContact(ctx,h,age,r,fade,reduced){
  const t=age/1000,k=1-Math.exp(-t*18),side=h.impactIndex%2?-1:1,early=Math.exp(-t*5),seed=weaponVisualSeed(h);
  for(let j=0;j<(reduced?2:5);j++){
@@ -252,7 +361,7 @@ function ramContact(ctx,h,age,r,fade,reduced){
   ribbon(ctx,pts,u=>(1-u)**.7*(4.8+h.flowTier*.7)*early,j%2?'127,211,224':'31,121,160',fade*.55);
   if(!reduced)for(let i=1;i<18;i+=3)foam(ctx,pts[i].x,pts[i].y,1+(i%3)*.3,early*.83);
  }
- for(let i=0;i<(reduced?8:43+h.flowTier*8);i++){
+ for(let i=0;i<(reduced?8:43+h.flowTier*8+(h.tier-1)*12);i++){
   const a=seededUnit(seed,i+1500)*TAU,speed=40+seededUnit(seed,i+1530)*55;
   droplet(ctx,Math.cos(a)*speed*t,Math.sin(a)*speed*t*.48-(32+seededUnit(seed,i+1560)*28)*t+t*t*83,1+seededUnit(seed,i+1590)*2.1,fade*.92,1.1+early*.5,a);
  }
@@ -290,7 +399,7 @@ export function drawWaterWeaponFlight(ctx,h,age,to,{reduced=false}={}){
  const p=waterWeaponFlightPoint(h,age,to),prior=waterWeaponFlightPoint(h,Math.max(0,age-8),to),dx=p.x-prior.x,dy=p.y-prior.y;
  const angle=dx||dy?Math.atan2(dy,dx):Math.atan2(to.y-h.originY,to.x-h.originX),depth=.64+.43*clamp01(p.y/800);
  ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.scale(depth,depth);
- h.family==='abyss'?pressureStream(ctx,h,age,reduced):h.family==='twin'?breakingWave(ctx,h,age,reduced):h.family==='dualfeed'?helicalStream(ctx,h,age,reduced):h.family==='ram'?hydraulicRam(ctx,h,age,reduced):spreadingFan(ctx,h,age,reduced);
+ h.family==='low'?recedingSheet(ctx,h,age,reduced):h.family==='high'?floodgateSurge(ctx,h,age,reduced):h.family==='lateral'?sideChannel(ctx,h,age,reduced):h.family==='isobar'?isobaricPulse(ctx,h,age,reduced):h.family==='abyss'?pressureStream(ctx,h,age,reduced):h.family==='twin'?breakingWave(ctx,h,age,reduced):h.family==='dualfeed'?helicalStream(ctx,h,age,reduced):h.family==='ram'?hydraulicRam(ctx,h,age,reduced):spreadingFan(ctx,h,age,reduced);
  ctx.restore();
 }
 function splash(ctx,h,age,r,fade,reduced,blocked){
@@ -327,7 +436,7 @@ export function drawWaterWeaponContact(ctx,h,age,p,{reduced=false}={}){
  ctx.save();ctx.translate(p.x,p.y);ctx.globalCompositeOperation='source-over';
  if(h.blocked){splash(ctx,{...h,tier:0},age,r,fade*.8,reduced,true);ctx.restore();return;}
  if(h.actualDamage<=0){for(let i=0;i<3;i++)droplet(ctx,(i-1)*3,age*.004,1.3,fade*.65);ctx.restore();return;}
- h.family==='dualfeed'?torsionalContact(ctx,h,age,r,fade,reduced):h.family==='fan'?fanContact(ctx,h,age,r,fade,reduced):h.family==='tracking'?trackingContact(ctx,h,age,r,fade,reduced):h.family==='ram'?ramContact(ctx,h,age,r,fade,reduced):splash(ctx,h,age,r,fade,reduced,false);
+ ['low','high','lateral','isobar'].includes(h.family)?tidalContact(ctx,h,age,r,fade,reduced):h.family==='dualfeed'?torsionalContact(ctx,h,age,r,fade,reduced):h.family==='fan'?fanContact(ctx,h,age,r,fade,reduced):h.family==='tracking'?trackingContact(ctx,h,age,r,fade,reduced):h.family==='ram'?ramContact(ctx,h,age,r,fade,reduced):splash(ctx,h,age,r,fade,reduced,false);
  // A short-lived wet sheen follows the actual hull contact, never a new status.
  ctx.beginPath();ctx.ellipse(0,4,r*.65,r*.18,0,0,TAU);ctx.fillStyle=rgba('86,165,185',fade*.15);ctx.fill();ctx.restore();
 }

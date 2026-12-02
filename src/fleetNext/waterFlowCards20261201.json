@@ -11,7 +11,7 @@
     "durationTurns": 1,
     "shotCount": 2,
     "nameEnProposed": "Twin Hydroballistic Battery",
-    "artPath": "art/twin-epic.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata-rarity-e.png",
     "tier": 2,
     "batch20261201": true,
     "frontsApproved": true
@@ -28,7 +28,7 @@
     "durationTurns": 1,
     "shotCount": 2,
     "nameEnProposed": "Twin Hydroballistic Battery",
-    "artPath": "art/twin-legendary.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata-rarity-l.png",
     "tier": 3,
     "batch20261201": true,
     "frontsApproved": true
@@ -45,7 +45,7 @@
     "durationTurns": 2,
     "shotCount": 1,
     "nameEnProposed": "Dual-Feed Water Cannon",
-    "artPath": "art/dualfeed-rare.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata.png",
     "tier": 1,
     "batch20261201": true,
     "frontsApproved": true
@@ -62,7 +62,7 @@
     "durationTurns": 2,
     "shotCount": 1,
     "nameEnProposed": "Dual-Feed Water Cannon",
-    "artPath": "art/dualfeed-epic.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e.png",
     "tier": 2,
     "batch20261201": true,
     "frontsApproved": true
@@ -79,7 +79,7 @@
     "durationTurns": 2,
     "shotCount": 1,
     "nameEnProposed": "Dual-Feed Water Cannon",
-    "artPath": "art/dualfeed-legendary.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l.png",
     "tier": 3,
     "batch20261201": true,
     "frontsApproved": true
@@ -96,7 +96,7 @@
     "durationTurns": 1,
     "shotCount": 1,
     "nameEnProposed": "Tidal Fan Diffuser",
-    "artPath": "art/fan-rare.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-diffusore-marea.png",
     "damageTiers": [
       24,
       18,

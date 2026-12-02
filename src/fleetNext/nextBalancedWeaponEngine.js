@@ -148,8 +148,16 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
   const hit=(raw,t=target(),bypass=false)=>{
    const r=directHit(b,ctx,events,m,raw,t,order,h,{bypass});
    record(out,r);
-   if(t)impacts.push({nominalDamage:raw,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
-    targetKind:r.target?.kind||t.kind,targetId:r.target?.unit.id||t.unit.id});
+   if(t){
+    const struck=r.target||t;
+    const impact={nominalDamage:raw,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
+     targetKind:struck.kind,targetId:struck.unit.id};
+    if(p.slug==='marea-laterale'||p.slug==='pressione-isobarica'){
+     impact.projectileEmitted=raw>0;
+     impact.destroyed=struck.kind==='part'?enemy.ships[0].hp<=0:!!struck.unit.destroyed;
+    }
+    impacts.push(impact);
+   }
    return r;
   };
   const allHit=raw=>{for(const t of all(enemy,h))hit(raw,t,t.kind==='part');};

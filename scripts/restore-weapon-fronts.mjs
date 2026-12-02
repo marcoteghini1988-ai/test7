@@ -1,5 +1,3 @@
-import {restoreWaterTrackingFronts} from './restore-water-tracking-fronts.mjs';
-import {restoreWaterFlowFronts} from './restore-water-flow-fronts.mjs';
 import {restoreCoreTargetingFronts} from './restore-core-targeting-fronts.mjs';
 import {restoreAbyssTwinFronts} from './restore-abyss-twin-fronts.mjs';
 // Ricompone i PNG approvati dalle parti binarie versionate. Nessuna modifica
@@ -75,7 +73,3 @@ await restoreFanFragmentFronts({root,remoteAssets});
 
 await restoreJudgmentFireFronts({root});
 await restoreFireOverloadFronts({root});
-
-console.log('Water Flow fronts:',await restoreWaterFlowFronts({root,remoteAssets}));
-
-console.log('Water Tracking fronts:',await restoreWaterTrackingFronts({root,remoteAssets}));

@@ -3,11 +3,7 @@
   "assetType": "central weapon illustration, composed with exact official PNG frame and separate text",
   "baseBrief": "Complete futuristic Water artillery, graphite hydraulic compression cannon, one short cylindrical transparent liquid-water plug with cavitation bubbles. No ice, blue laser, pedestal, wall or pistol grip.",
   "evolutionEdits": {
-    "abyss-rare": "Retain Common; add bronze pressure yoke and braces.",
-    "abyss-epic": "Retain Rare; add two silver booster pumps and a finned silver barrel sleeve.",
-    "abyss-legendary": "Retain Epic; add articulated diamond-prism pressure truss.",
-    "turret-legendary": "Retain existing Epic turret; add articulated diamond-prism armour bridge and show the approved revision-2 flame crest.",
-    "twin-rare": "New complete U-shaped graphite/bronze twin water launcher with two tall connected reservoirs; exactly two separate folded liquid-water crests, no cylindrical plugs."
+    "turret-legendary": "Retain existing Epic turret; add articulated diamond-prism armour bridge and show the approved revision-2 flame crest."
   },
   "invariants": [
     "Same camera and recognizable previous components in each evolution",

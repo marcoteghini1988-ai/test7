@@ -12,7 +12,7 @@
     "bonusPercent": 0,
     "shotCount": 1,
     "nameEnProposed": "Abyssal Compression Cannon",
-    "artPath": "art/abyss-common.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression.png",
     "tier": 0
   },
   {
@@ -28,7 +28,7 @@
     "bonusPercent": 0,
     "shotCount": 1,
     "nameEnProposed": "Abyssal Compression Cannon",
-    "artPath": "art/abyss-rare.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-r.png",
     "tier": 1
   },
   {
@@ -44,7 +44,7 @@
     "bonusPercent": 0,
     "shotCount": 1,
     "nameEnProposed": "Abyssal Compression Cannon",
-    "artPath": "art/abyss-epic.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-e.png",
     "tier": 2
   },
   {
@@ -60,7 +60,7 @@
     "bonusPercent": 0,
     "shotCount": 1,
     "nameEnProposed": "Abyssal Compression Cannon",
-    "artPath": "art/abyss-legendary.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-compression-rarity-l.png",
     "tier": 3
   },
   {
@@ -76,7 +76,7 @@
     "bonusPercent": 0,
     "shotCount": 2,
     "nameEnProposed": "Twin Hydroballistic Battery",
-    "artPath": "art/twin-rare.png",
+    "artPath": "asset-sources/robot-attack/water/weapon-confirmed-refrigerant-gemellata.png",
     "tier": 1
   }
 ]
