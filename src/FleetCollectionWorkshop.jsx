@@ -11,7 +11,7 @@ import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription} from './cardTextPresentation.js';
 import {useCardTextLocale} from './CardTextLayer.jsx';
 import {FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
-import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
+import {ROBOT_ATTACK_ICON,robotAttackPreviewPath} from './robotAttackArt.js';
 import {cardVisualFamily,cardCategoryColor,cardCategoryLabel} from './fleetNext/cardCategory.js';
 import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
 const box={padding:'9px',background:'#071a2de9',border:'1px solid #36678c',borderRadius:'8px',color:'#e3f2ff'};
@@ -24,7 +24,8 @@ const locale=n=>Number(n||0).toLocaleString('it-IT');
 function FleetCardArt({id,name,grade=1,large=false}){
  name=cardTextName(WEAPON_NEAR_FINAL_BY_ID[id]||card(id))||name;
  const width=large?114:38;
- if(!cardFacePath(id,grade)){
+ const front=cardFacePath(id,grade),preview=robotAttackPreviewPath(id);
+ if(!front){
   const definition=WEAPON_NEAR_FINAL_BY_ID[id]||card(id),text=definition?cardTextDescription(definition,describeEffect(definition,grade)):name;
   return <div role="img" aria-label={'Carta '+name+' · '+text}
    style={{width,minHeight:width*1.5,aspectRatio:'2 / 3',flexShrink:0,boxSizing:'border-box',
@@ -38,7 +39,8 @@ function FleetCardArt({id,name,grade=1,large=false}){
     {large&&<span style={{fontSize:9,lineHeight:1.3}}>{text}</span>}
    </div>;
  }
- return <span className="weapon-salvo-gallery" style={{width,margin:large?'0 auto 7px':undefined}}><img src={cardFacePath(id,grade)}
+ return <span className="weapon-salvo-gallery" style={{width,margin:large?'0 auto 7px':undefined}}><img src={front}
+   srcSet={preview?preview+' 768w, '+front+' 3072w':undefined} sizes={preview?width+'px':undefined}
   width={width} height={width*1.5} loading="lazy" decoding="async"
   alt={'Carta '+name} style={{width,aspectRatio:'2 / 3',height:'auto',display:'block',
    objectFit:'contain',flexShrink:0}}/><WeaponSalvoCardMarks cardId={id}/></span>;

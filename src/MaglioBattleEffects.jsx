@@ -13,7 +13,7 @@ import {cancelFanFragmentSounds} from './fanFragmentAudio.js';
 import {thermalFireVariant} from './thermalFireSpec.js';
 import {cancelThermalFireSounds} from './thermalFireAudio.js';
 import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {card,cardDisplayFacePath as cardFacePath,cardRole} from './fleetNext/rules.js';
+import {card,cardPreviewFacePath as cardFacePath,cardRole} from './fleetNext/rules.js';
 import {projectFleetSlots,projectMachineBerths} from './fleetNext/battlePresentation.js';
 import {weaponEffectProfile,weaponPortalOrigin,weaponVisualCards,weaponShotStartMs,weaponExpiryStartMs} from './maglioBattleVisuals.js';
 import CoreThunderCardState from './CoreThunderCardState.jsx';

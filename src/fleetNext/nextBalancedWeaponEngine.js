@@ -174,6 +174,18 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
      if(legal(t,enemy,ply,h))hit(2*p.baseDamage,t);else hit(p.baseDamage);
     }break;
    }
+   case 'stratal-clamp':{
+    if(s===1){
+     const first=hit(p.baseDamage);
+     if(first.target)m.stratalTarget={targetKind:first.target.kind,targetId:first.target.unit.id};
+    }else if(m.stratalTarget){
+     const pinned=h.selectedEnemyTarget(enemy,m.stratalTarget,ply);
+     if(legal(pinned,enemy,ply,h)&&pinned.kind===m.stratalTarget.targetKind&&pinned.unit.id===m.stratalTarget.targetId)
+      hit(p.secondDamage,pinned);
+    }
+    break;
+   }
+   case 'quartz-fault-loom':hit(p.baseDamage);break;
    case 'sismico-tettonico':
     if(s===1){m.nextQuake=spend(b,ctx,events,m,2,h);if(m.nextQuake)allHit(p.baseDamage);}
     else if(m.nextQuake&&spend(b,ctx,events,m,1,h))allHit(p.secondDamage);

@@ -15,6 +15,7 @@ import {DESIGNED_WEAPON_BY_ID} from './designedWeaponCards.js';
 import {CONFIRMED_TRANSFER_WEAPON_BY_ID} from './confirmedTransferredWeapons.js';
 import {CURRENT_WEAPON_BY_ID} from './weaponRarityEvolutions.js';
 import {officialWeaponFacePath,officialWeaponDisplayFacePath} from './officialWeaponArt.js';
+import {robotAttackPreviewPath} from '../robotAttackArt.js';
 import {cardTextBasePath} from '../cardTextAssets.js';
 export {ALL_WEAPON_CARDS,ALL_WEAPON_BY_ID,CURRENT_WEAPON_CARDS,CURRENT_WEAPON_BY_ID,WEAPON_BASE_CARDS,EVOLVED_WEAPON_CARDS,
  WEAPON_EVOLUTION_FAMILIES,weaponAtRarity,weaponNextEvolution} from './weaponRarityEvolutions.js';
@@ -159,6 +160,9 @@ export function cardDisplayFacePath(id,level=1){
  const source=cardFacePath(id,level);
  return source?(cardTextBasePath(id)||officialWeaponDisplayFacePath(id)||source):null;
 }
+// The hand, slots and battle reveals use small textures. The full face stays
+// available to callers that display or export the original card.
+export const cardPreviewFacePath=(id,level=1)=>robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
 export const shipConfig = id => SHIP_CONFIGS[id]||null;
 export function cardCopyLimit(id){
  const c=card(id);

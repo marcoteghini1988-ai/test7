@@ -4086,6 +4086,699 @@
         "frontSha256": "03c7fc96f123bd53877eadb55b65f810ab4a38720a9b4e5d000d895f012d3dbc",
         "baseSha256": "af5d481b540be0ae395a2b1c35f14a951d12a089c90c914a27872256dcfa7347"
       }
+    },
+    {
+      "id": "weapon-base-mineral-01",
+      "familyId": "weapon-base-mineral-01",
+      "rarity": "Comune",
+      "elementId": "mineral",
+      "kind": "flint-cluster",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01.webp",
+      "sha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
+      "bytes": 1877996,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
+        "baseSha256": "06086da5bce68d4a2edc3b5a29630dd23776b87edaaaf38f82f492cab2b177af",
+        "previewSha256": "9ca3ce8c24e8de1167621c75a1f665a41754f08178ed9f681c245f275781515b"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-01-rarity-r",
+      "familyId": "weapon-base-mineral-01",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "flint-cluster",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-r.webp",
+      "sha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
+      "bytes": 1864972,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
+        "baseSha256": "077e9722f2e9ffce888a9a23fd029bfcf99a1952cba5616e1c8e95676ef078aa",
+        "previewSha256": "acd7ba091cdc8d1b1661f18c1b80545a628239745e74d1cd229219e374ffaed4"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-01-rarity-e",
+      "familyId": "weapon-base-mineral-01",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "flint-cluster",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-e.webp",
+      "sha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
+      "bytes": 1888062,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
+        "baseSha256": "1834dd526e0523786bb059a494d3327a22bc42264163bf690a1f714c5e40f80b",
+        "previewSha256": "ed17873a0e74878ca0909e9acee89e2fbe4cab53bec31f90345795bf7f10d06c"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-01-rarity-l",
+      "familyId": "weapon-base-mineral-01",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "flint-cluster",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-l.webp",
+      "sha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
+      "bytes": 2289706,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
+        "baseSha256": "069a10080c683b6aa6b96262729009035a2c9e5b98c6522ff2fcd6c883d140f1",
+        "previewSha256": "ea9804f7b1334e9e9bf64cfb1ae7699cd2472c211105237bea735eed4bb38fe4"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-02",
+      "familyId": "weapon-base-mineral-02",
+      "rarity": "Comune",
+      "elementId": "mineral",
+      "kind": "magnetite-pile",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-02.webp",
+      "sha256": "4b2393df03deb193fb0954dbde210654c278b7ca21dfd012dac39d1edb187419",
+      "bytes": 2032418,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "4b2393df03deb193fb0954dbde210654c278b7ca21dfd012dac39d1edb187419",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "4b2393df03deb193fb0954dbde210654c278b7ca21dfd012dac39d1edb187419",
+        "baseSha256": "7a17e5ce7940a61764fa5f6132e4ccffff60b0ea85646076229c9bb7e084d763",
+        "previewSha256": "0ca3c1b9654e9e62f5f605030811c129904c8f306877dd2674575bfde36e7fc1"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-02-rarity-r",
+      "familyId": "weapon-base-mineral-02",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "magnetite-pile",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-02-rarity-r.webp",
+      "sha256": "680853fa50a2351141a64eb2fa3616e3ad6f7425ab323466f85b282c7df39e0b",
+      "bytes": 2039954,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "680853fa50a2351141a64eb2fa3616e3ad6f7425ab323466f85b282c7df39e0b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "680853fa50a2351141a64eb2fa3616e3ad6f7425ab323466f85b282c7df39e0b",
+        "baseSha256": "115a11a291a7b8805b8369d0f107f40ec679a96259f1f291459b23b9ab3e3ced",
+        "previewSha256": "cf844bfa32f416d52b36b550a738a451d1b11a29e226276526cba68d2d77938b"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-02-rarity-e",
+      "familyId": "weapon-base-mineral-02",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "magnetite-pile",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-02-rarity-e.webp",
+      "sha256": "a73ccec553d364dfc92b8feeef3140b59fc4015584bb10b69ca65245220d1f8d",
+      "bytes": 1954228,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "a73ccec553d364dfc92b8feeef3140b59fc4015584bb10b69ca65245220d1f8d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "a73ccec553d364dfc92b8feeef3140b59fc4015584bb10b69ca65245220d1f8d",
+        "baseSha256": "06e7830bf5be0cd4747864468c10f8832f8c16634edab867560f963bcce6a6d1",
+        "previewSha256": "df775dc8f7d0949ec955904b684200bc92856fa3557677df60f5c08daacbef5f"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-02-rarity-l",
+      "familyId": "weapon-base-mineral-02",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "magnetite-pile",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-02-rarity-l.webp",
+      "sha256": "b898ccadf238328b759e391e0a8b9916f7984c2aa72625e2ea9f20e669fe2542",
+      "bytes": 2387740,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b898ccadf238328b759e391e0a8b9916f7984c2aa72625e2ea9f20e669fe2542",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b898ccadf238328b759e391e0a8b9916f7984c2aa72625e2ea9f20e669fe2542",
+        "baseSha256": "0ac682024329b426bfaa723ed904a7aa4dfe6070cf916c917a325c3e2af48174",
+        "previewSha256": "b6c294b1b53d298501418ae6887619ff76416ec8307eb2de81805960f55d11bc"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-03",
+      "familyId": "weapon-base-mineral-03",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "strata-shell",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-03.webp",
+      "sha256": "83da22d4394ef731e20b00307ec4049e54cf5a2b411719b760990f1699003bfb",
+      "bytes": 2315630,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "83da22d4394ef731e20b00307ec4049e54cf5a2b411719b760990f1699003bfb",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "83da22d4394ef731e20b00307ec4049e54cf5a2b411719b760990f1699003bfb",
+        "baseSha256": "2eb7fc511c5750fdc7b3a991b110026a4610188c8f219e80225f572187b2dd80",
+        "previewSha256": "bec2a0d456039fb26e8110c2f84a0ea18abbc39a1410c578dc5ec32f5b810cfc"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-03-rarity-e",
+      "familyId": "weapon-base-mineral-03",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "strata-shell",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-03-rarity-e.webp",
+      "sha256": "d89f520701c387b6e0c004bb44459d1e2ead3ade8a8b510f99882e5ae0c39301",
+      "bytes": 2261924,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "d89f520701c387b6e0c004bb44459d1e2ead3ade8a8b510f99882e5ae0c39301",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "d89f520701c387b6e0c004bb44459d1e2ead3ade8a8b510f99882e5ae0c39301",
+        "baseSha256": "b84ae80db2ebdd4c5c879bcf8da4261febcdebfef733fe0f73378a8a10daf083",
+        "previewSha256": "9db5a9106400ca0224255980993064a9b169743d53019bad0fbb8013cc41c508"
+      }
+    },
+    {
+      "id": "weapon-base-mineral-03-rarity-l",
+      "familyId": "weapon-base-mineral-03",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "strata-shell",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-03-rarity-l.webp",
+      "sha256": "486b68f3bae9646df6e5cde3c30b6878d6cd4adb5d06e3a0c5c57b616038f1d3",
+      "bytes": 2485774,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "486b68f3bae9646df6e5cde3c30b6878d6cd4adb5d06e3a0c5c57b616038f1d3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "486b68f3bae9646df6e5cde3c30b6878d6cd4adb5d06e3a0c5c57b616038f1d3",
+        "baseSha256": "71e23bdfa83663baeb349f2cbe6a82e680e7660398df77088d272c2fe05fbba5",
+        "previewSha256": "be72bdd940584e2d138939d092b5614d1ccdaa13b67c2052dac0b23bb44d59c9"
+      }
+    },
+    {
+      "id": "weapon-transferred-mineral-sirio",
+      "familyId": "weapon-transferred-mineral-sirio",
+      "rarity": "Comune",
+      "elementId": "mineral",
+      "kind": "sirio-crystals",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-mineral-sirio.webp",
+      "sha256": "a2eeb6d81bd4b3a798f5054fef2f3da382180677edeb43084d0c6b9f61614bc1",
+      "bytes": 2052848,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "a2eeb6d81bd4b3a798f5054fef2f3da382180677edeb43084d0c6b9f61614bc1",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "a2eeb6d81bd4b3a798f5054fef2f3da382180677edeb43084d0c6b9f61614bc1",
+        "baseSha256": "c0e73ff3f8c12c8f93bd55e416b53fe92ee382589fe210cc3698ba191c324bcd",
+        "previewSha256": "e45564c534e6a88d052a4c302575ce3c8187a3ce6998b83ad6f45c1c55a9704f"
+      }
+    },
+    {
+      "id": "weapon-transferred-mineral-sirio-rarity-r",
+      "familyId": "weapon-transferred-mineral-sirio",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "sirio-crystals",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-mineral-sirio-rarity-r.webp",
+      "sha256": "e7333981c6e30e150902841bb41aeb9b6258a63e3313ff85b6974562ca3a3202",
+      "bytes": 2057380,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "e7333981c6e30e150902841bb41aeb9b6258a63e3313ff85b6974562ca3a3202",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e7333981c6e30e150902841bb41aeb9b6258a63e3313ff85b6974562ca3a3202",
+        "baseSha256": "9bf6b04752d875d75f6c286fa96fa983db42c5e6848be7b227ca8ba7d706c57d",
+        "previewSha256": "46c06009d60900ef11b05ae08435fd3e9ad790a9e5869f07e26d7f5388b8ba21"
+      }
+    },
+    {
+      "id": "weapon-transferred-mineral-sirio-rarity-e",
+      "familyId": "weapon-transferred-mineral-sirio",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "sirio-crystals",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-mineral-sirio-rarity-e.webp",
+      "sha256": "948d501c80039899f8e3f21cded90be61855a68d425b7a243e105bef6c9c1ce8",
+      "bytes": 2034394,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "948d501c80039899f8e3f21cded90be61855a68d425b7a243e105bef6c9c1ce8",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "948d501c80039899f8e3f21cded90be61855a68d425b7a243e105bef6c9c1ce8",
+        "baseSha256": "1e770a0be66e92a8703260a68f7985ff309b2972c5cb3507e96ee7ac4146ce10",
+        "previewSha256": "3ecb3ecbbc27e13875d827718d539807bbe498cd1f63578d592ea046685a118a"
+      }
+    },
+    {
+      "id": "weapon-transferred-mineral-sirio-rarity-l",
+      "familyId": "weapon-transferred-mineral-sirio",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "sirio-crystals",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-mineral-sirio-rarity-l.webp",
+      "sha256": "c339419502da988cd0f5d261539e6e6c880a1239b54ec1176c4927fbb53b2748",
+      "bytes": 2448856,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "c339419502da988cd0f5d261539e6e6c880a1239b54ec1176c4927fbb53b2748",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c339419502da988cd0f5d261539e6e6c880a1239b54ec1176c4927fbb53b2748",
+        "baseSha256": "161129a1c255beae2606fd26f82c6da9f183928e31a4b914c7f54e2ce1b0792e",
+        "previewSha256": "671e8bf2ba4a95dbc8cb9f2b260d4f2accc0f1ab379e3fbfe672b72a7f40ed58"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-sismico-tettonico",
+      "familyId": "weapon-design-20261126-mineral-sismico-tettonico",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "seismic-fault",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-sismico-tettonico.webp",
+      "sha256": "ef42f0c027cb7bf9e1b0da7a8357afd1e021cd95035032a853f734ff81810301",
+      "bytes": 1985338,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "ef42f0c027cb7bf9e1b0da7a8357afd1e021cd95035032a853f734ff81810301",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ef42f0c027cb7bf9e1b0da7a8357afd1e021cd95035032a853f734ff81810301",
+        "baseSha256": "88e8c3fc681e92270546bc3a69c62a129f263f85dc01e2eb6903a800b3246b54",
+        "previewSha256": "5f1312ffa130bd3b06e3f643f80230ffb57aeea0c820ae44dc6c1f41ab4f8d81"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-sismico-tettonico-rarity-e",
+      "familyId": "weapon-design-20261126-mineral-sismico-tettonico",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "seismic-fault",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-sismico-tettonico-rarity-e.webp",
+      "sha256": "ee4663411eb338f6e16f77c3ce8accd803d7b03b7b9d4af1ec6fd99cd0ff6e97",
+      "bytes": 1990242,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "ee4663411eb338f6e16f77c3ce8accd803d7b03b7b9d4af1ec6fd99cd0ff6e97",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ee4663411eb338f6e16f77c3ce8accd803d7b03b7b9d4af1ec6fd99cd0ff6e97",
+        "baseSha256": "d639870c346b5565b9e38ff2bdfd9e28b8c86ab47237b3a2eccd7de8a5886a9e",
+        "previewSha256": "f55be89391c3aba2bda2d4d7fceb0d7367e757e919a3565cbc5be1af8a9863f3"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-sismico-tettonico-rarity-l",
+      "familyId": "weapon-design-20261126-mineral-sismico-tettonico",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "seismic-fault",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-sismico-tettonico-rarity-l.webp",
+      "sha256": "d18436769977d57c645ad62b6a6c37e342764a7c84628ab3aade4b57aa494147",
+      "bytes": 2309442,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "d18436769977d57c645ad62b6a6c37e342764a7c84628ab3aade4b57aa494147",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "d18436769977d57c645ad62b6a6c37e342764a7c84628ab3aade4b57aa494147",
+        "baseSha256": "dcc4385fde7c4116fc9610e144ba175e087c7831d03a5377364b0275aa150a07",
+        "previewSha256": "7e92c88f6c74e7e18ceafe17e34bfd9cfc0dcf221204aef21de5d87959134f50"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-tempeste-silicee",
+      "familyId": "weapon-design-20261126-mineral-tempeste-silicee",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "silica-storm",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-tempeste-silicee.webp",
+      "sha256": "ac48c581d43f1590805c72489e45d9dde2b5c03865b5b0c98d83ddf6dfbbf263",
+      "bytes": 2261590,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "ac48c581d43f1590805c72489e45d9dde2b5c03865b5b0c98d83ddf6dfbbf263",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ac48c581d43f1590805c72489e45d9dde2b5c03865b5b0c98d83ddf6dfbbf263",
+        "baseSha256": "21d8778a82f30c22a5fd5408b04ef2d4202f74b6ce5fb3a59941961369001021",
+        "previewSha256": "83fe2e34dc88f2c492d5f00c71ba88a6a55a890e0fc361820124139a470b7983"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-tempeste-silicee-rarity-e",
+      "familyId": "weapon-design-20261126-mineral-tempeste-silicee",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "silica-storm",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-tempeste-silicee-rarity-e.webp",
+      "sha256": "82a7b497e60024c9fd5f7920fc3f3e2a2bbbc6ab6803842004f59ee8f376f077",
+      "bytes": 2054650,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "82a7b497e60024c9fd5f7920fc3f3e2a2bbbc6ab6803842004f59ee8f376f077",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "82a7b497e60024c9fd5f7920fc3f3e2a2bbbc6ab6803842004f59ee8f376f077",
+        "baseSha256": "d6e7a86aabd1adcb5154a10bec3ff798a56c70097887295584d44e5c9400f3af",
+        "previewSha256": "a746eb89919669e7222cd2816c0b78af4473b946ad6e4846f3c0c03adf0a3a1a"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-tempeste-silicee-rarity-l",
+      "familyId": "weapon-design-20261126-mineral-tempeste-silicee",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "silica-storm",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-tempeste-silicee-rarity-l.webp",
+      "sha256": "6c250bc143d7f2bd2db26f824d0957f032f598578a4a244013265d5eb9a1afe7",
+      "bytes": 2474362,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "6c250bc143d7f2bd2db26f824d0957f032f598578a4a244013265d5eb9a1afe7",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6c250bc143d7f2bd2db26f824d0957f032f598578a4a244013265d5eb9a1afe7",
+        "baseSha256": "679e80e3a71f7617aa55a7dd30bdda48e0bb4dc0c5d737112192d8ca84e7c365",
+        "previewSha256": "55a1e0c2d2d2f7a8707960305575aed2e08f9b825f331e93e7ec835bcbde957c"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-macigni-tettonici",
+      "familyId": "weapon-design-20261126-mineral-macigni-tettonici",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "tectonic-boulder",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-macigni-tettonici.webp",
+      "sha256": "3d6aca3883abac4e573eb67b9cc332dbbe50dce9e5b28ecede975c7e2538c470",
+      "bytes": 1875274,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "3d6aca3883abac4e573eb67b9cc332dbbe50dce9e5b28ecede975c7e2538c470",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "3d6aca3883abac4e573eb67b9cc332dbbe50dce9e5b28ecede975c7e2538c470",
+        "baseSha256": "79920579d7612c22ada4f7920d3f60aadbc3214099e30eeac6e8a522a00911da",
+        "previewSha256": "387cd5edaeeb4b0d032b36068c356dcfd472305b7dcfffbf925f43efc01d1e7a"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-macigni-tettonici-rarity-e",
+      "familyId": "weapon-design-20261126-mineral-macigni-tettonici",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "tectonic-boulder",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-macigni-tettonici-rarity-e.webp",
+      "sha256": "f762a23755f893c60a2efc0d2147844e0c96a015a25ecefe5790fd3578f62a1a",
+      "bytes": 1931636,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "f762a23755f893c60a2efc0d2147844e0c96a015a25ecefe5790fd3578f62a1a",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f762a23755f893c60a2efc0d2147844e0c96a015a25ecefe5790fd3578f62a1a",
+        "baseSha256": "b0e5708db739d64b184e5c5aed886db112655879f0a615a244ac80b60ea664ae",
+        "previewSha256": "9bc6800a407e6cb856649feb2a5eae6b28725fc94e3c606bb3e0f049d4090beb"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-macigni-tettonici-rarity-l",
+      "familyId": "weapon-design-20261126-mineral-macigni-tettonici",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "tectonic-boulder",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-macigni-tettonici-rarity-l.webp",
+      "sha256": "877fc9c3ee084ef4980a259092962aabeb840b422d875814b921e83a47062888",
+      "bytes": 2429536,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "877fc9c3ee084ef4980a259092962aabeb840b422d875814b921e83a47062888",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "877fc9c3ee084ef4980a259092962aabeb840b422d875814b921e83a47062888",
+        "baseSha256": "a4df6eb9b7b34b49e3d76ed80844f0d84e642483e55336c4a93a865dac6b96ca",
+        "previewSha256": "a8c6b97aec64e0ad8716b5ba3cb981d64d8a59e951d30f9da13a528781265ccd"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-collettore-frammenti",
+      "familyId": "weapon-design-20261126-mineral-collettore-frammenti",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "fragment-collector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti.webp",
+      "sha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
+      "bytes": 2175050,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
+        "baseSha256": "63ee17f3993151fe8e71b9ef0f3476a452354801e96b610722b730af25b1cc29",
+        "previewSha256": "45c4abfd49d898593d206884ca9836df9b340793dc33b02a3e33048123cd7fc3"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-collettore-frammenti-rarity-e",
+      "familyId": "weapon-design-20261126-mineral-collettore-frammenti",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "fragment-collector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
+      "sha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
+      "bytes": 2125668,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
+        "baseSha256": "65b4cf0a78a27ff74743eb0131df17f1bde02f8eb5aa471d2b4ab728fcca275e",
+        "previewSha256": "65323697528cb73c1faac10f003814c069f4c7be8fcac147fb6111b0277998d6"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-mineral-collettore-frammenti-rarity-l",
+      "familyId": "weapon-design-20261126-mineral-collettore-frammenti",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "fragment-collector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
+      "sha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
+      "bytes": 2599850,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
+        "baseSha256": "166f8d4b9a9f81d8482637df4adcd6882a7aaece2d026aebee4e934cbe19d880",
+        "previewSha256": "7fa326d27996b3e8d8aa365c389949368b22246f0808957b90fe98f217cca397"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-stratal-clamp",
+      "familyId": "weapon-design-20261202-mineral-stratal-clamp",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "stratal-clamp",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-stratal-clamp.webp",
+      "sha256": "bc27093749bf13bc4fb59d84dd1cf7e023ea88d1a4a0a2bc1f3666639050ab94",
+      "bytes": 1979036,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "3deaa1b73f7705c5ec673b1bd40a7ace382f8d46bd2aacf83acb4dc4f834b189",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "bc27093749bf13bc4fb59d84dd1cf7e023ea88d1a4a0a2bc1f3666639050ab94",
+        "baseSha256": "1a33152a84850f0727be4c512607d063a129ee768e2be8088e90b4b92d1326d1",
+        "previewSha256": "cf416f1272ebbc8f855b92893fdb6735f3e8cfda6aedfed728149128f39c9809"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-stratal-clamp-rarity-e",
+      "familyId": "weapon-design-20261202-mineral-stratal-clamp",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "stratal-clamp",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-stratal-clamp-rarity-e.webp",
+      "sha256": "bccf8ad46dd2e3be038ffdc18765033d51795189a48e651c355d893ff94ddf82",
+      "bytes": 1926238,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "16f6fbac579a03d32d0d32ec48de5903cd834e03be3e5d923331161d92d1562b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "bccf8ad46dd2e3be038ffdc18765033d51795189a48e651c355d893ff94ddf82",
+        "baseSha256": "53d57881d6a90fe9fac3e753ce4a1c08c019d57524336a64e48670936213c343",
+        "previewSha256": "3506c53e7da1a614113c26c9fd97423785cb975996a914d58481557ed9e58a1c"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-stratal-clamp-rarity-l",
+      "familyId": "weapon-design-20261202-mineral-stratal-clamp",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "stratal-clamp",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-stratal-clamp-rarity-l.webp",
+      "sha256": "5e2af4bfd31830b8fd13a33bb7fc25fee62ba5541dcbae8abe657f48d993a4cc",
+      "bytes": 2194134,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "7d7e35a117d5b31d29d467919e63e8c6b7705e22b2188531ab84141a7affdb59",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "5e2af4bfd31830b8fd13a33bb7fc25fee62ba5541dcbae8abe657f48d993a4cc",
+        "baseSha256": "63d9b5801d62c5f59edbe4c1c6a8bddd78c47b0e3ca05f7a1ff1641427740930",
+        "previewSha256": "c43e386479010a607503d2a202b6df7e84bf20d4a874b374ba3c55d75f96517d"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-quartz-fault-loom",
+      "familyId": "weapon-design-20261202-mineral-quartz-fault-loom",
+      "rarity": "Rara",
+      "elementId": "mineral",
+      "kind": "quartz-fault-loom",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-quartz-fault-loom.webp",
+      "sha256": "ff6b7bf26a4f098348fa17e2792eaa53c46bd307e911647399d9496b51e39d7f",
+      "bytes": 1921878,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "34394be067a1c3f958780304931338b6849ef289067035a3cb38f089cc7b941e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ff6b7bf26a4f098348fa17e2792eaa53c46bd307e911647399d9496b51e39d7f",
+        "baseSha256": "3539307c9ff8161e17e053780d949cc6091fd45aca52aa251d3c7fee74ff4781",
+        "previewSha256": "bd87d5b4f51cfb8a2052bdf43d61d908fea75e6af5019688b3a156c3f7358c92"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-quartz-fault-loom-rarity-e",
+      "familyId": "weapon-design-20261202-mineral-quartz-fault-loom",
+      "rarity": "Epica",
+      "elementId": "mineral",
+      "kind": "quartz-fault-loom",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-quartz-fault-loom-rarity-e.webp",
+      "sha256": "ddec1367dd00bc82d398ae7553a169041b17267e243e22f00600400a11d27645",
+      "bytes": 1752242,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "ff5192b293b6a76b967cbe3f63b4b61dfbfdb5b415180d3661b3ece8c6702525",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ddec1367dd00bc82d398ae7553a169041b17267e243e22f00600400a11d27645",
+        "baseSha256": "f61a0f32ef6ce482f6a7d8d97c4fd0634454550885e98ff872a8437cbd749393",
+        "previewSha256": "c2d692f2d78655dbc94a179418a45b4306c72cf217f09c0ba955f8d08819df0d"
+      }
+    },
+    {
+      "id": "weapon-design-20261202-mineral-quartz-fault-loom-rarity-l",
+      "familyId": "weapon-design-20261202-mineral-quartz-fault-loom",
+      "rarity": "Leggendaria",
+      "elementId": "mineral",
+      "kind": "quartz-fault-loom",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261202-mineral-quartz-fault-loom-rarity-l.webp",
+      "sha256": "998d80cad0ed8e716e67ef330b01341ffbed5c1efba5502795b07c8d7f1d9462",
+      "bytes": 2194712,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "7db53b4b8877984e9befc04f8f87e6d8a23a519d9fbabc91e1a2080e48175032",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "998d80cad0ed8e716e67ef330b01341ffbed5c1efba5502795b07c8d7f1d9462",
+        "baseSha256": "04f85ef81adeee5ed9b29520961c583ff530048525328d4d4f0e6c9fdb9881b4",
+        "previewSha256": "be80421778743312e0700a70e76354676c163570ef8c557cf210b44f43abede6"
+      }
     }
   ],
   "rulesConfirmed": {

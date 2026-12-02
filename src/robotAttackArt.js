@@ -14,6 +14,11 @@ export function robotAttackBasePath(id) {
   return `${frontFolder}${id}-text-base.webp`;
 }
 
+const previewIds = new Set(registry.cards.filter(card => card.robotAttack?.previewSha256).map(card => card.id));
+export function robotAttackPreviewPath(id) {
+  return previewIds.has(id) ? `${frontFolder}preview/${id}.webp` : null;
+}
+
 // Positions on the 3072 × 4608 original frames for earlier illustrated families.
 const medallionCenters = {
   Comune: [384, 519],

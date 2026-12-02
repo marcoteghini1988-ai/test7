@@ -19,7 +19,7 @@ import {officialEarlyCampaignRivalShip} from './officialEarlyCampaignRivals.js';
 import {officialCampaignRivalLevel} from './officialCampaignRivalScaling.js';
 import {chooseCampaignMotherRival} from './campaignMotherRival.js';
 import {claimOfficialLiveVictoryRewards} from './officialLiveRewardClaims.js';
-import {card,cardRole,cardDisplayFacePath as cardFacePath,FLEET_TURN_SECONDS} from './fleetNext/rules.js';
+import {card,cardRole,cardPreviewFacePath as cardFacePath,FLEET_TURN_SECONDS} from './fleetNext/rules.js';
 import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
 import {cardVisualFamily,cardCategoryLabel} from './fleetNext/cardCategory.js';
 import {WEAPON_PRINT_CANDIDATE_BY_ID,WEAPON_STRATEGIC_PRINT_BY_ID}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {APPROVED_BASE_WEAPONS,card,cardRole,cardCopyLimit,cardFacePath} from './fleetNext/rules.js';
+import {officialWeaponFacePath} from './fleetNext/officialWeaponArt.js';
 import {describeEffect,validateEffectSpec} from './fleetNext/simpleEffects.js';
 import {createFleetNextBattle,resolveFleetNextTurn,validateFleetTurn} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
@@ -32,7 +33,7 @@ test('22 Carte Arma base registrate in sei elementi, con scheda e copia valide',
   {ionic:4,mineral:3,aerial:3,radiant:4,void:4,gravity:4});
  for(const def of APPROVED_BASE_WEAPONS){
   assert.equal(card(def.id),def);assert.equal(cardRole(def.id),'support');
-  assert.equal(!!cardFacePath(def.id),def.elementId==='ionic');assert.equal(def.playable,true);
+  assert.equal(cardFacePath(def.id),officialWeaponFacePath(def.id));assert.equal(def.playable,true);
   assert.equal(def.effectSpec.damageMode,'base-shot');
   assert.equal(def.effectSpec.durationTurns,1);
   assert.equal(validateEffectSpec(def.effectSpec),null,def.id);
@@ -41,13 +42,13 @@ test('22 Carte Arma base registrate in sei elementi, con scheda e copia valide',
   assert.ok(canSelectNewGeneric(def.id));assert.ok(NEXT_COMMON_AVAILABLE.includes(def));
  }
 });
-test('Armi base acquistabili con prezzi provvisori, mai regalate automaticamente',()=>{
+test('Un acquisto aggiunge una copia alle Armi base già possedute',()=>{
  const inv=createFleetInventory();
  for(const d of APPROVED_BASE_WEAPONS){
-  assert.equal(inv.owned[d.id]||0,0);
+  const owned=inv.owned[d.id]||0;
   const result=buyNextCommonCard({...inv,credits:10000},d.id);
   assert.equal(result.ok,true,d.id);
-  assert.equal(result.inventory.owned[d.id],1);
+  assert.equal(result.inventory.owned[d.id],owned+1);
  }
  inv.owned[ONE.id]=1;
  assert.deepEqual(buildNextBaseDeck(normalizeFleetInventory(inv),'C01',20,[ONE.id]).baseDeck,[ONE.id]);

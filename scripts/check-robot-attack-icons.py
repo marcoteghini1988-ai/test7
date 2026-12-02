@@ -32,10 +32,12 @@ def has_one_central_lens(face, center):
 def main():
     cards = json.loads((ROOT / "src/fleetNext/approvedWeaponIntegration.json").read_text())["cards"]
     centers = json.loads((REFERENCES / "manifest.json").read_text())["rendering"]["centersPxAt3072Frame"]
-    with Image.open(REFERENCES / "elementi/fuoco.png") as original:
-        flame = original.convert("RGBA").resize((300, 300), Image.Resampling.LANCZOS)
-    opaque = flame.getchannel("A").point(lambda alpha: 255 if alpha >= 247 else 0)
-    flame_rgb = flame.convert("RGB")
+    elements = {}
+    for element_id, name in {"plasma": "fuoco", "mineral": "terra"}.items():
+        with Image.open(REFERENCES / "elementi" / f"{name}.png") as original:
+            icon = original.convert("RGBA").resize((300, 300), Image.Resampling.LANCZOS)
+        opaque = icon.getchannel("A").point(lambda alpha: 255 if alpha >= 247 else 0)
+        elements[element_id] = (icon.convert("RGB"), opaque)
     checked = 0
     for card in cards:
         if not card.get("robotAttack"):
@@ -46,12 +48,13 @@ def main():
             with Image.open(path) as face:
                 if not has_one_central_lens(face, slots["sinistra"]):
                     raise ValueError(f"{path.name}: the category medallion needs one central lens")
-                if card["elementId"] == "plasma":
+                if card["elementId"] in elements:
+                    expected, opaque = elements[card["elementId"]]
                     x, y = slots["destra"]
                     actual = face.crop((x - 150, y - 150, x + 150, y + 150)).convert("RGB")
-                    difference = ImageChops.difference(actual, flame_rgb)
+                    difference = ImageChops.difference(actual, expected)
                     if max(ImageStat.Stat(difference, opaque).mean) > 12:
-                        raise ValueError(f"{path.name}: Fire medallion differs from the original flame")
+                        raise ValueError(f"{path.name}: element medallion differs from the official symbol")
             checked += 1
     if not checked:
         raise ValueError("No Robot Attack faces found")

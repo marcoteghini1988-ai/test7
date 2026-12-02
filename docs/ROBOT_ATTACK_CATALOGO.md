@@ -11,10 +11,10 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Acqua | 10 | 30 | 17 | 0 | 30 |
 | Metallo | 11 | 33 | 22 | 0 | 33 |
 | Fulmine | 13 | 40 | 31 | 0 | 40 |
-| Terra | 8 | 27 | 0 | 0 | 27 |
+| Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **97** | **298** | **214** | **52** | **246** |
+| **Totale** | **99** | **304** | **247** | **85** | **219** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -134,14 +134,18 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Lanciagruppi di Selce | `weapon-base-mineral-01` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Battipalo di Magnetite | `weapon-base-mineral-02` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Obice della Crosta Spaccata | `weapon-base-mineral-03` | — | Catalogo | Catalogo | Catalogo |
-| Sputacristalli di Sirio | `weapon-transferred-mineral-sirio` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Generatore Sismico Tettonico | `weapon-design-20261126-mineral-sismico-tettonico` | — | Catalogo | Catalogo | Catalogo |
-| Generatore di Tempeste Silicee | `weapon-design-20261126-mineral-tempeste-silicee` | — | Catalogo | Catalogo | Catalogo |
-| Lanciatore di Macigni Tettonici | `weapon-design-20261126-mineral-macigni-tettonici` | — | Catalogo | Catalogo | Catalogo |
-| Collettore di Frammenti Minerali | `weapon-design-20261126-mineral-collettore-frammenti` | — | Catalogo | Catalogo | Catalogo |
+| Lanciagruppi di Selce | `weapon-base-mineral-01` | Robot | Robot | Robot | Robot |
+| Battipalo di Magnetite | `weapon-base-mineral-02` | Robot | Robot | Robot | Robot |
+| Obice della Crosta Spaccata | `weapon-base-mineral-03` | — | Robot | Robot | Robot |
+| Sputacristalli di Sirio | `weapon-transferred-mineral-sirio` | Robot | Robot | Robot | Robot |
+| Generatore Sismico Tettonico | `weapon-design-20261126-mineral-sismico-tettonico` | — | Robot | Robot | Robot |
+| Generatore di Tempeste Silicee | `weapon-design-20261126-mineral-tempeste-silicee` | — | Robot | Robot | Robot |
+| Lanciatore di Macigni Tettonici | `weapon-design-20261126-mineral-macigni-tettonici` | — | Robot | Robot | Robot |
+| Collettore di Frammenti Minerali | `weapon-design-20261126-mineral-collettore-frammenti` | — | Robot | Robot | Robot |
+| Morsa degli Strati | `weapon-design-20261202-mineral-stratal-clamp` | — | Robot | Robot | Robot |
+| Trama delle Faglie di Quarzo | `weapon-design-20261202-mineral-quartz-fault-loom` | — | Robot | Robot | Robot |
+
+La famiglia 7 usa la vipera di basalto nelle tre rarità. La Morsa colpisce lo stesso bersaglio in due turni propri. I danni nominali dei due colpi sono **24/16**, **34/22** e **44/29 HP**. La Trama colpisce una volta per **28**, **39** o **51 HP**. Epica e Leggendaria seguono la progressione HP delle armi rispetto alla Rara. Il bilanciamento PvP e la sinergia con i Personaggi restano aperti.
 
 ## Luce
 

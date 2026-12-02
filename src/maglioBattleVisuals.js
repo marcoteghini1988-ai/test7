@@ -128,6 +128,13 @@ function weaponEventPresentation(events=[]){
   if(['weapon-base-shot','weapon-cryo-shot','strategy-weapon-shot'].includes(event.kind)){
    shots.push({...event,delayMs:sequential?nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0):shots.length*MAGLIO_SHOT_GAP_MS,
     fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&event.projectileEmitted!=null?!!event.projectileEmitted:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
+  }else if(event.kind==='next-weapon-shot'&&event.elementId==='mineral'){
+   // One activation per machine. Area attacks report the actual targets together;
+   // unpaid stages and a clamp whose target has disappeared produce no projectile.
+   const start=nextAction();
+   for(const [impactIndex,impact] of (event.impacts||[]).entries())shots.push({...event,...impact,
+    impactIndex,visualGroupId:event.who+':'+eventIndex,delayMs:start,
+    fires:impact.actualDamage>0&&!!impact.targetKind&&!!impact.targetId});
   }else if(event.kind==='next-weapon-shot'&&windWeaponVariant(event.cardId)){
    const groupStart=nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0);
    const count=events.find(e=>e.kind==='next-weapon-vortex'&&e.cardId===event.cardId&&e.who===event.who)?.discardCount||0;
