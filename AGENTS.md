@@ -7,6 +7,23 @@ La categoria delle precedenti Carte Arma ora si chiama **Robot Attack** in entra
 Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Le quattro nuove illustrazioni del Glacial Condensation Cannon sono in revisione prima dell’inserimento.
 
 
+## Falco Binario R01 — Macchina Madre, 02/12/2026
+
+Il modello approvato è il rapace meccanico con le due lenti cremisi della
+Batteria Gemella alle radici delle ali e la Canna Diamante nel petto.
+Parte dalla Rara con elemento Metallo. L’Epica aggiunge Vento e le superfici
+alari d’argento. La Leggendaria ha le punte alari divise e il diaframma
+d’ottone attorno alla Canna Diamante.
+Catalogo, negozio e Hangar usano le tre basi HD in
+`public/assets/mother-cards/falco-binario/` con testo EN/IT separato.
+La plancia mostra il retro al giocatore e il fronte all’avversario per la
+rarità di ciascuna copia. Le sei viste sono in
+`public/assets/mother-machines/falco-binario/` e le sei immagini sorgenti
+in `asset-sources/mother-machines/falco-binario/`.
+La base Leggendaria usa una compressione PNG senza perdita. Con Pillow
+13.0.0, `save(..., format='PNG', compress_level=5)` riproduce il PNG
+approvato (SHA-256 `8c935741af1364b23134f3223736511dfa677934252a22f2f02e357f2bfa2c22`).
+
 ## Corvo a Impulsi C03 — quarta Macchina Madre, 02/12/2026
 
 L’autore ha approvato le quattro carte e le otto viste di battaglia. Catalogo,

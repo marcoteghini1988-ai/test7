@@ -107,9 +107,9 @@ function vespaText(locale,element,launcher,emitter){
  return Object.freeze({name:'VESPA DI VETRO',element,category:translations[locale].category,
   rarity:translations[locale].rarity,stats:statLines[locale],basic,epic:enhanced,legendary:enhanced});
 }
-function corvoText(locale,elementNames,rotary,arc){
- const effects=Object.freeze([rotary,arc,...generatorShots[locale]]);
- return Object.freeze({name:'CORVO A IMPULSI',elementNames,
+function dualWeaponText(locale,name,elementNames,firstWeapon,secondWeapon){
+ const effects=Object.freeze([firstWeapon,secondWeapon,...generatorShots[locale]]);
+ return Object.freeze({name,elementNames,dualWeaponLayout:true,
   category:translations[locale].category,rarity:translations[locale].rarity,stats:statLines[locale],
   basic:effects,epic:effects,legendary:effects});
 }
@@ -120,8 +120,14 @@ const cardTexts=Object.freeze({
   it:vespaText('it','ACQUA','LANCIATORE PRISMA','EMETTITORE DORSALE')
  }),
  C03:Object.freeze({
-  en:corvoText('en',cardTextEn.elements,'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS'),
-  it:corvoText('it',cardTextIt.elements,'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO')
+  en:dualWeaponText('en','CORVO A IMPULSI',cardTextEn.elements,'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS'),
+  it:dualWeaponText('it','CORVO A IMPULSI',cardTextIt.elements,'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO')
+ }),
+ R01:Object.freeze({
+  en:dualWeaponText('en','FALCO BINARIO',cardTextEn.elements,
+   'TWIN BATTERY  ·  ALTERNATING CRIMSON LASERS','DIAMOND BARREL  ·  CHARGED PRISMATIC SHOT'),
+  it:dualWeaponText('it','FALCO BINARIO',cardTextIt.elements,
+   'BATTERIA GEMELLA  ·  LASER CREMISI ALTERNATI','CANNA DIAMANTE  ·  PROIETTILE PRISMATICO')
  })
 });
 
@@ -142,7 +148,7 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
   .map(id=>t.elementNames[id].toUpperCase()).join(' · '):t.element;
  const upgraded=rarita==='Epica'||rarita==='Leggendaria';
  const shotSize=shipId==='C01'&&upgraded?67:66;
- const effect=shipId==='C03'?
+ const effect=t.dualWeaponLayout?
   [field(lines[0],3472,75,false,2350),field(lines[1],3630,75,false,2350),
    field(lines[2],3803,66,true,2400),field(lines[3],3938,66,true,2400)]:
   shipId==='N00'&&rarita==='Leggendaria'?

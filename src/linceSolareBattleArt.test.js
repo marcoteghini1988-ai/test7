@@ -2,13 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {SHIP_RARITIES} from './fleetNext/shipRarity.js';
+import {nativeMotherRarity,rarityIndex,SHIP_RARITIES} from './fleetNext/shipRarity.js';
 import {motherMachineBattleArt} from './motherMachineArt.js';
 
-for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['C03','corvo-a-impulsi']]){
+for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['C03','corvo-a-impulsi'],['R01','falco-binario']]){
  test(`${shipId} battle uses a distinct front and rear PNG at every rarity`,()=>{
   const hashes=new Set();
-  for(const rarity of SHIP_RARITIES){
+  const native=nativeMotherRarity(shipId);
+  const rarities=SHIP_RARITIES.slice(rarityIndex(native));
+  for(const rarity of rarities){
    const front=motherMachineBattleArt(shipId,rarity,'enemy');
    const rear=motherMachineBattleArt(shipId,rarity,'player');
    assert.match(front,/-front\.png$/);
@@ -23,13 +25,14 @@ for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['
     hashes.add(createHash('sha256').update(png).digest('hex'));
    }
   }
-  assert.equal(hashes.size,8);
-  assert.equal(motherMachineBattleArt(shipId,'Comune','left'),null);
+  assert.equal(hashes.size,2*rarities.length);
+  assert.equal(motherMachineBattleArt(shipId,native,'left'),null);
   assert.equal(motherMachineBattleArt(shipId,'invalid','enemy'),null);
  });
 }
 
 test('models without approved battle art keep their original hull',()=>{
  assert.equal(motherMachineBattleArt('N00','Comune','enemy'),null);
- assert.equal(motherMachineBattleArt('R01','Rara','player'),null);
+ assert.equal(motherMachineBattleArt('R01','Comune','player'),null);
+ assert.equal(motherMachineBattleArt('R02','Rara','player'),null);
 });
