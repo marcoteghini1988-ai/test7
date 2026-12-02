@@ -4,7 +4,8 @@ const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggend
 const models=Object.freeze({
  N00:Object.freeze({folder:'voltillery',elementId:'ionic',elementInk:'#9CEFFF',battleViews:false}),
  C01:Object.freeze({folder:'lince-solare',elementId:'plasma',elementInk:'#FFBD76',battleViews:true}),
- C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true})
+ C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true}),
+ C03:Object.freeze({folder:'corvo-a-impulsi',elementId:'void',elementInk:'#EBDCFB',battleViews:true})
 });
 
 export function motherMachineModel(shipId,rarita){

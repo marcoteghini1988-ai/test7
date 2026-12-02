@@ -37,7 +37,7 @@ function MotherCardDialog({preview,onClose}){
    level={combatLevelForRarity(preview.shipId,preview.rarita)} fleetProgression/>
   <p><b>{spec.name} · {spec.element}</b><br/>
    {spec.fields.slice(4,-1).map(field=>field.text).join(' · ')}</p>
-  {['Epica','Leggendaria'].includes(preview.rarita)&&<p>
+  {['N00','C01','C02'].includes(preview.shipId)&&['Epica','Leggendaria'].includes(preview.rarita)&&<p>
    Il secondo emettitore è visibile sulla macchina. La battaglia usa ancora
    un colpo del Generatore per prenotazione; il suo effetto visivo dedicato
    sarà collegato nella fase successiva.</p>}

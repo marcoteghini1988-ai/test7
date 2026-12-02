@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {SHIP_RARITIES} from './fleetNext/shipRarity.js';
 import {motherMachineBattleArt} from './motherMachineArt.js';
 
-for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro']]){
+for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['C03','corvo-a-impulsi']]){
  test(`${shipId} battle uses a distinct front and rear PNG at every rarity`,()=>{
   const hashes=new Set();
   for(const rarity of SHIP_RARITIES){
@@ -31,5 +31,5 @@ for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro']]){
 
 test('models without approved battle art keep their original hull',()=>{
  assert.equal(motherMachineBattleArt('N00','Comune','enemy'),null);
- assert.equal(motherMachineBattleArt('C03','Comune','player'),null);
+ assert.equal(motherMachineBattleArt('R01','Rara','player'),null);
 });

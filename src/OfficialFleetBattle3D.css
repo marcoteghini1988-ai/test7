@@ -519,10 +519,9 @@
 .es-math-scope .f3d-approved-layout .live-fighter .live-escort.f3d-hologram-position{left:var(--holo-left);right:auto;transform:translateX(-50%);width:74px;height:60px;z-index:5}
 .es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort.f3d-hologram-position{top:105px}
 .es-math-scope .f3d-approved-layout .live-fighter--player .live-escort.f3d-hologram-position{top:-22px}
-/* The prism and propulsion surfaces are already part of C02's approved hulls.
-   Keep the ground shadow and the mounted muzzle's position for combat. */
-.official-mother[data-mother-model="C02"] .integrated-mount,
-.official-mother[data-mother-model="C02"] .f3d-flight-reactors,
-.official-mother[data-mother-model="C02"] .f3d-flight-floor-light{
+/* These hulls include their own weapons and propulsion. Keep the mounted
+   muzzle anchors in the layout and the flight shadow on the arena. */
+.official-mother:is([data-mother-model="C02"],[data-mother-model="C03"])
+ :is(.integrated-mount,.f3d-flight-reactors,.f3d-flight-floor-light){
  visibility:hidden;
 }

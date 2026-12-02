@@ -1,4 +1,7 @@
-import {motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
+import {combatLevelForRarity,motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
+import {activeFleetElements} from './fleetNext/elementalAffinities.js';
+import cardTextEn from './fleetNext/cardTexts.en.json' with {type:'json'};
+import cardTextIt from './fleetNext/cardTexts.it.json' with {type:'json'};
 import {STRATEGIC_NO_DRAIN_BALANCE} from './fleetNext/strategicNoDrainBalance.js';
 import {motherMachineModel} from './motherMachineArt.js';
 export {hasMotherMachineCard,motherMachineCardAsset} from './motherMachineArt.js';
@@ -104,11 +107,21 @@ function vespaText(locale,element,launcher,emitter){
  return Object.freeze({name:'VESPA DI VETRO',element,category:translations[locale].category,
   rarity:translations[locale].rarity,stats:statLines[locale],basic,epic:enhanced,legendary:enhanced});
 }
+function corvoText(locale,elementNames,rotary,arc){
+ const effects=Object.freeze([rotary,arc,...generatorShots[locale]]);
+ return Object.freeze({name:'CORVO A IMPULSI',elementNames,
+  category:translations[locale].category,rarity:translations[locale].rarity,stats:statLines[locale],
+  basic:effects,epic:effects,legendary:effects});
+}
 const cardTexts=Object.freeze({
  N00:translations,C01:linceTranslations,
  C02:Object.freeze({
   en:vespaText('en','WATER','PRISM LAUNCHER','DORSAL EMITTER'),
   it:vespaText('it','ACQUA','LANCIATORE PRISMA','EMETTITORE DORSALE')
+ }),
+ C03:Object.freeze({
+  en:corvoText('en',cardTextEn.elements,'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS'),
+  it:corvoText('it',cardTextIt.elements,'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO')
  })
 });
 
@@ -125,21 +138,26 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
  const color=rarityInk[rarita];
  const field=(text,y,size,normal=false,maxWidth=2600)=>({text,y,size,color,normal,maxWidth});
  const lines=rarita==='Leggendaria'?t.legendary:rarita==='Epica'?t.epic:t.basic;
+ const element=t.elementNames?activeFleetElements(shipId,combatLevelForRarity(shipId,rarita))
+  .map(id=>t.elementNames[id].toUpperCase()).join(' · '):t.element;
  const upgraded=rarita==='Epica'||rarita==='Leggendaria';
  const shotSize=shipId==='C01'&&upgraded?67:66;
- const effect=shipId==='N00'&&rarita==='Leggendaria'?
+ const effect=shipId==='C03'?
+  [field(lines[0],3472,75,false,2350),field(lines[1],3630,75,false,2350),
+   field(lines[2],3803,66,true,2400),field(lines[3],3938,66,true,2400)]:
+  shipId==='N00'&&rarita==='Leggendaria'?
   [field(lines[0],3465,76),field(lines[1],3666,69),field(lines[2],3868,62,true)]:
   shipId==='N00'&&rarita==='Epica'?
    [field(lines[0],3465,78),field(lines[1],3608,63,true),
     field(lines[2],3770,73),field(lines[3],3896,62,true)]:
    [field(lines[0],3500,upgraded?77:91),field(lines[1],3712,shotSize,true),
     field(lines[2],3880,shotSize,true)];
- return Object.freeze({name:t.name,elementId:model.elementId,element:t.element,
+ return Object.freeze({name:t.name,elementId:model.elementId,element,
   rarity:t.rarity[rarita],category:t.category,
   stats,
   fields:Object.freeze([
    field(t.name,452,132,false,1600),
-   {...field(t.element,726,74,false,1250),color:model.elementInk},
+   {...field(element,726,74,false,1250),color:model.elementInk},
    field(t.category,2928,83,false,970),
    field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),3250,94),
    ...effect,

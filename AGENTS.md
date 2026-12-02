@@ -1,5 +1,21 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Corvo a Impulsi C03 — quarta Macchina Madre, 02/12/2026
+
+L’autore ha approvato le quattro carte e le otto viste di battaglia. Catalogo,
+Shop e Hangar usano le basi HD in `public/assets/mother-cards/corvo-a-impulsi/`
+con scritte EN/IT separate. La Mitraglia Verde e l’Arco Crepuscolo sono visibili
+dalla Comune. La Rara aggiunge le alette di bronzo. L’Epica aggiunge l’affinità
+Fulmine a Ombra e le penne conduttrici d’argento. Sulla Leggendaria si aprono
+cinque piastre di opale nero. La battaglia usa il retro della madre equipaggiata
+e il fronte di quella avversaria in `public/assets/mother-machines/corvo-a-impulsi/`.
+Le basi Rara, Epica e Leggendaria hanno una compressione PNG senza perdita.
+Pillow 13.0.0 con `convert('RGB')` e `save(..., format='PNG', compress_level=5)`
+ricostruisce da ciascuna base i byte del corrispondente PNG approvato.
+Illustrazioni e tavole fronte/retro originali sono in
+`asset-sources/mother-machines/corvo-a-impulsi/`. Il Generatore prenota
+un colpo su un bersaglio con due o quattro Carte Energia fisiche.
+
 ## Armi Ombra approvate il 1 dicembre 2026
 
 L’autore ha approvato il Perforatore dell’Antiluce e le altre sette Armi

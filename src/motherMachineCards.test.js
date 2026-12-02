@@ -28,8 +28,8 @@ test('Voltillery collection cards use the four real frames, N00 lightning and co
   assert.ok(spec.fields.some(field=>field.text===spec.rarity));
   assert.ok(spec.fields.some(field=>field.text===spec.category));
  }
- assert.equal(hasMotherMachineCard('C03','Comune'),false);
- assert.equal(motherMachineCardAsset('C03','Comune'),null);
+ assert.equal(hasMotherMachineCard('R01','Rara'),false);
+ assert.equal(motherMachineCardAsset('R01','Rara'),null);
 });
 
 test('Energy wording follows physical-card thresholds; EN and IT use the same image',()=>{
@@ -107,5 +107,34 @@ test('C02 collects four approved Water fronts with one physical-energy shot in e
   assert.match(en.fields[5].text,/2 ENERGY CARDS.*1 target/);
   assert.match(it.fields[6].text,/4 CARTE ENERGIA.*1 bersaglio/);
   assert.deepEqual(en.fields.map(f=>[f.y,f.size]),it.fields.map(f=>[f.y,f.size]));
+ }
+});
+
+test('C03 shows both weapons from Common and unlocks Lightning alongside Shadow at Epic',()=>{
+ const variants=[
+  ['Comune','common',393,29,3],['Rara','rare',523,57,5],
+  ['Epica','epic',732,126,6],['Leggendaria','legendary',950,130,7]
+ ];
+ for(const [rarity,key,hp,attack,defense] of variants){
+  const asset=motherMachineCardAsset('C03',rarity);
+  assert.equal(asset,`/assets/mother-cards/corvo-a-impulsi/${key}-text-base.png`);
+  const png=readFileSync(new URL('../public'+asset,import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[3072,4608]);
+  const en=motherMachineCardFields('C03',rarity);
+  const it=motherMachineCardFields('C03',rarity,'it');
+  const dual=['Epica','Leggendaria'].includes(rarity);
+  assert.equal(en.name,'CORVO A IMPULSI');
+  assert.equal(en.elementId,'void');
+  assert.equal(en.element,dual?'SHADOW · LIGHTNING':'SHADOW');
+  assert.equal(it.element,dual?'OMBRA · FULMINE':'OMBRA');
+  assert.deepEqual([en.stats.maxHp,en.stats.attackPower,en.stats.defensePercent],[hp,attack,defense]);
+  assert.deepEqual(en.fields.slice(4,-1).map(f=>f.text),[
+   'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS',
+   '2 ENERGY CARDS  ·  Quick shot, 1 target','4 ENERGY CARDS  ·  Charged shot, 1 target'
+  ]);
+  assert.deepEqual(it.fields.slice(4,-1).map(f=>f.text),[
+   'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO',
+   '2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio','4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'
+  ]);
  }
 });
