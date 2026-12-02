@@ -2,6 +2,8 @@
 
 ## Robot Attack dal 2 dicembre 2026
 
+Per lavorare su un elemento, seguire la [guida alla sostituzione o creazione delle carte Robot Attack](SOSTITUZIONE_O_CREAZIONE_CARTE_ROBOT_ATTACK_DALLA_VECCHIA_CATEGORIA_CARTE_ARMA.md). La guida copre le dieci famiglie e le loro evoluzioni, l’approvazione del lotto e la rimozione delle vecchie immagini per le sole varianti sostituite.
+
 La categoria si chiama **Robot Attack** su fronte, collezione, mazzo, guida di gioco e due slot della plancia. Il simbolo condiviso è il volto meccanico frontale con una sola lente luminosa al centro. Sulla carta occupa il medaglione di sinistra. Usare il simbolo di `public/assets/fleet-ui/robot-attack.svg` anche per le esportazioni. Il medaglione di destra identifica l’elemento. La maschera della finestra illustrata deve proteggere per intero entrambi i medaglioni, inclusi il fondo e il bordo inferiore. Strategia conserva la propria identità, anche quando il suo effetto usa carte Robot Attack.
 
 1. Recuperare l’ID e tutte le rarità della famiglia nel [catalogo di conversione](ROBOT_ATTACK_CATALOGO.md). Leggere la carta giocabile, il profilo dei colpi e il suo effetto in battaglia. Annotare bersagli, numero di colpi, materiale, traiettoria, durata, condizioni, Energia ed eventuali sinergie.

@@ -2,6 +2,8 @@
 
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026
 
+Quando una chat riceve un elemento, seguire la [guida alla sostituzione o creazione delle carte Robot Attack dalla vecchia categoria Carte Arma](docs/SOSTITUZIONE_O_CREAZIONE_CARTE_ROBOT_ATTACK_DALLA_VECCHIA_CATEGORIA_CARTE_ARMA.md) per preparare il lotto completo e integrare le varianti approvate.
+
 La categoria delle precedenti Carte Arma ora si chiama **Robot Attack** in entrambe le lingue. La stessa dicitura e il volto meccanico con una sola lente identificano i due slot in battaglia. Le precedenti carte Attacco classificate Strategia conservano la loro categoria.
 
 Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Le quattro nuove illustrazioni del Glacial Condensation Cannon sono in revisione prima dell’inserimento.
