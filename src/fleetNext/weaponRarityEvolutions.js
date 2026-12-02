@@ -28,11 +28,11 @@ const HP_SCALE=Object.freeze(Object.fromEntries(SHIP_RARITIES.map((r,i)=>
 const COPIES=Object.freeze({Comune:5,Rara:4,Epica:3,Leggendaria:2});
 const SUFFIX=Object.freeze({Rara:'r',Epica:'e',Leggendaria:'l'});
 const withApprovedSalvo=withApprovedWeaponSalvo;
-export const WEAPON_BASE_CARDS=Object.freeze([
+const baseSources=[
  ...APPROVED_BASE_WEAPONS,...CONFIRMED_WEAPON_CARDS,...MULTI_WEAPON_CARDS,
  ...DESIGNED_WEAPON_CARDS,...CONFIRMED_TRANSFER_WEAPONS,
  ...DISCARD_WEAPONS,...TEMP_SUPPORT_WEAPONS
-].map(withApprovedSalvo));
+].map(withApprovedSalvo);
 function evolveOne(base,rarita,previousId){
  const index=SHIP_RARITIES.indexOf(base.rarita),next=SHIP_RARITIES.indexOf(rarita);
  if(index<0||next<=index)throw Error('Evoluzione arma non valida '+base.id);
@@ -53,26 +53,24 @@ function evolveOne(base,rarita,previousId){
    ' Evoluzione '+rarita+': armamento piu potente, stessa funzione e stesso elemento.'
  });
 }
-export const EVOLVED_WEAPON_CARDS=Object.freeze(WEAPON_BASE_CARDS.flatMap(base=>{
+const evolvedSources=baseSources.flatMap(base=>{
  const start=SHIP_RARITIES.indexOf(base.rarita);
  if(start<0)throw Error('Rarita di origine non valida: '+base.id);
  let previousId=base.id;
  return SHIP_RARITIES.slice(start+1).map(r=>{
   const evolved=evolveOne(base,r,previousId);previousId=evolved.id;return evolved;
  });
-}));
-export const ALL_WEAPON_CARDS=Object.freeze([...WEAPON_BASE_CARDS,...EVOLVED_WEAPON_CARDS]);
-export const ALL_WEAPON_BY_ID=Object.freeze(Object.fromEntries(ALL_WEAPON_CARDS.map(c=>[c.id,c])));
- // Un catalogo separato di valori candidati da mostrare prima della grafica.
- // Non altera ALL_WEAPON_CARDS, usato dagli attuali combattimenti e test.
- export const WEAPON_PRINT_CANDIDATES=Object.freeze(ALL_WEAPON_CARDS.map(weaponPrintCandidate));
- export const WEAPON_PRINT_CANDIDATE_BY_ID=Object.freeze(Object.fromEntries(
-  WEAPON_PRINT_CANDIDATES.map(card=>[card.id,card])
- ));
+});
+// Le due tarature partono entrambe dai valori di origine di ogni rarità.
+export const WEAPON_CALIBRATION_SOURCES=Object.freeze([...baseSources,...evolvedSources]);
+export const WEAPON_PRINT_CANDIDATES=Object.freeze(WEAPON_CALIBRATION_SOURCES.map(weaponPrintCandidate));
+export const WEAPON_PRINT_CANDIDATE_BY_ID=Object.freeze(Object.fromEntries(
+ WEAPON_PRINT_CANDIDATES.map(card=>[card.id,card])
+));
 // Numeri nominali quasi definitivi delle 235 Armi per la battaglia strategica.
 // Identita' e vecchi salvataggi restano intatti, la grafica non viene cambiata.
 export const WEAPON_STRATEGIC_PRINT_CANDIDATES=Object.freeze(
- ALL_WEAPON_CARDS.map(weaponStrategicPrintCandidate));
+ WEAPON_CALIBRATION_SOURCES.map(weaponStrategicPrintCandidate));
 export const WEAPON_STRATEGIC_PRINT_BY_ID=Object.freeze(Object.fromEntries(
  WEAPON_STRATEGIC_PRINT_CANDIDATES.map(c=>[c.id,c])
 ));
@@ -82,12 +80,16 @@ export const WEAPON_NEAR_FINAL_BY_ID=Object.freeze({...WEAPON_STRATEGIC_PRINT_BY
 // These Water editions use the combat values printed on their approved faces.
 const waterCompletionIds=new Set(waterCompletionRows.map(row=>row.id));
 const printedWaterValues=weapon=>waterCompletionIds.has(weapon.id)?WEAPON_NEAR_FINAL_BY_ID[weapon.id]:weapon;
-export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS.map(printedWaterValues),...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS]);
+export const WEAPON_BASE_CARDS=Object.freeze(baseSources.map(printedWaterValues));
+export const EVOLVED_WEAPON_CARDS=Object.freeze(evolvedSources.map(printedWaterValues));
+export const ALL_WEAPON_CARDS=Object.freeze([...WEAPON_BASE_CARDS,...EVOLVED_WEAPON_CARDS]);
+export const ALL_WEAPON_BY_ID=Object.freeze(Object.fromEntries(ALL_WEAPON_CARDS.map(c=>[c.id,c])));
+export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS,...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS]);
 export const CURRENT_WEAPON_BY_ID=Object.freeze(Object.fromEntries(CURRENT_WEAPON_CARDS.map(c=>[c.id,c])));
 export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  WEAPON_BASE_CARDS.map(base=>[base.id,Object.freeze([
   base,...EVOLVED_WEAPON_CARDS.filter(c=>c.weaponFamilyId===base.id)
- ].map(printedWaterValues))])
+ ])])
 ));
 export const weaponFamily=id=>{
  const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;

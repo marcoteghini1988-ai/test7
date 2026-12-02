@@ -3,7 +3,7 @@
 // personaggi, terreni o timer. Il motore in partita usa i fattori attivi.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ALL_WEAPON_CARDS,WEAPON_BASE_CARDS,EVOLVED_WEAPON_CARDS,
+import {ALL_WEAPON_CARDS,WEAPON_CALIBRATION_SOURCES,WEAPON_BASE_CARDS,EVOLVED_WEAPON_CARDS,
  WEAPON_NEAR_FINAL_VALUES,WEAPON_NEAR_FINAL_BY_ID}
  from './fleetNext/weaponRarityEvolutions.js';
 import {STRATEGIC_NO_DRAIN_BALANCE}
@@ -59,7 +59,7 @@ test('LOCK_235_WEAPON_VALUES: ogni Arma ha numeri quasi definitivi senza doppio 
  assert.equal(STRATEGIC_NO_DRAIN_BALANCE.printValuesStillProvisional,false);
  assert.deepEqual(Object.keys(STRATEGIC_NO_DRAIN_BALANCE.weaponNominalMultiplier).sort(),[...RARITIES].sort());
  const rows=[];
- for(const raw of ALL_WEAPON_CARDS){
+ for(const raw of WEAPON_CALIBRATION_SOURCES){
   const shown=WEAPON_NEAR_FINAL_BY_ID[raw.id],factor=STRATEGIC_NO_DRAIN_BALANCE.weaponNominalMultiplier[raw.rarita];
   assert.ok(shown,'Manca carta '+raw.id);
   assert.equal(raw.balancePending,false,raw.id);

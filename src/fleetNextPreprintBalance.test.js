@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ALL_WEAPON_CARDS,WEAPON_BASE_CARDS,WEAPON_EVOLUTION_FAMILIES,
+import {ALL_WEAPON_BY_ID,WEAPON_CALIBRATION_SOURCES,WEAPON_BASE_CARDS,WEAPON_EVOLUTION_FAMILIES,
  WEAPON_PRINT_CANDIDATES,WEAPON_PRINT_CANDIDATE_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {PACING_BALANCE_CANDIDATE} from './fleetNext/pacingBalanceCandidate.js';
 import {WEAPON_RARITY_POWER} from './fleetNext/weaponBalanceCalibration.js';
@@ -25,16 +25,18 @@ test('Catalogo stampa candidato per 235 Armi, senza modificare alcuna carta atti
  assert.equal(PACING_BALANCE_CANDIDATE.status,'ACTIVE_NEW_COMBAT_MODE_PENDING_FINAL_BALANCE');
  assert.deepEqual(WEAPON_RARITY_POWER,PACING_BALANCE_CANDIDATE.weaponNominalMultiplier);
  let commonCount=0,diffCount=0;
- for(const source of ALL_WEAPON_CARDS){
+ for(const source of WEAPON_CALIBRATION_SOURCES){
+  const live=card(source.id);
   const proposal=WEAPON_PRINT_CANDIDATE_BY_ID[source.id];
   assert.ok(proposal&&proposal!==source);
+  assert.notEqual(proposal,live,source.id);
   assert.equal(proposal.rarita,source.rarita);
   assert.equal(proposal.name,source.name);
   assert.equal(proposal.effectSpec.durationTurns,source.effectSpec.durationTurns);
   assert.equal(proposal.effectSpec.damageMode,source.effectSpec.damageMode);
   assert.equal(proposal.elementId,source.elementId);
   assert.equal(proposal.balanceStatus,'PRINT_PREVIEW_ONLY_NOT_LIVE');
-  assert.equal(card(source.id),source,'La carta in partita deve restare quella esistente');
+  assert.equal(live,ALL_WEAPON_BY_ID[source.id],source.id);
   if(source.rarita==='Comune'){
    commonCount++;
    const before=damagingValues(source.effectSpec),after=damagingValues(proposal.effectSpec);
