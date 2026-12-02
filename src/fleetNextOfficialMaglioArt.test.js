@@ -26,6 +26,11 @@ test('All 33 Metal Robot Attack cards use their approved assets, printed rules a
     assert.equal(card(id).id,id);
     assert.equal(row.rarity,definition.rarita);
     assert.equal('public'+cardFacePath(id),row.path);
+    const front=asset(row.path);
+    assert.equal(front.toString('ascii',12,16),'VP8L',id);
+    const dimensions=front.readUInt32LE(21);
+    assert.deepEqual([(dimensions&0x3fff)+1,((dimensions>>>14)&0x3fff)+1],[3072,4608],id);
+    assert.equal((dimensions>>>28)&1,1,'Missing transparency on '+id);
     for(const [path,digest] of [[cardFacePath(id),row.robotAttack.frontSha256],
       [cardDisplayFacePath(id),row.robotAttack.baseSha256],[cardPreviewFacePath(id),row.robotAttack.previewSha256]]){
       const bytes=asset('public'+path);

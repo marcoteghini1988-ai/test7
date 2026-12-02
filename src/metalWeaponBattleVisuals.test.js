@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {Vector3,Box3} from 'three';
 import {METAL_WEAPON_VARIANTS,RECLAIMER_CARD_ID,thermalChargeForShot} from './metalWeaponBattleVisuals.js';
 import {weaponEffectProfile,fleetWeaponShots,weaponResolutionMs,weaponShotStartMs,weaponVisualCards,
@@ -16,9 +15,7 @@ const order={cards:[0],targetKind:'part',targetId:'weapons',partId:'weapons'};
 const other=who=>who==='A'?'B':'A';
 for(const v of METAL_WEAPON_VARIANTS){
  test(v.id+' · fronte HD RGBA e sequenza sonora propria',()=>{
-  const path=cardFacePath(v.id);assert.equal(path,'/assets/fleet-weapon-fronts/'+v.id+'.png');
-  const png=readFileSync('public'+path);assert.equal(png.readUInt32BE(16),3072);
-  assert.equal(png.readUInt32BE(20),4608);assert.equal(png[25],6);
+  assert.equal(cardFacePath(v.id),'/assets/fleet-weapon-fronts/robot-attack/'+v.id+'.webp');
   const p=weaponEffectProfile(v.id);assert.ok(p.approved);assert.equal(p.kind,v.kind);
   assert.equal(p.flightMs,v.kind==='steel-rail'?1030:1250);assert.ok(p.impactMs>=850);
   for(const phase of ['charge','fire','impact']){

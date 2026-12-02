@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {CHAIN_WEAPON_VARIANTS,GRAPPLE_ID,COLLISION_ID,INDUCTION_ID,chainWeaponEffectProfile,
  collisionGroups,collisionFrame,collisionMotionPlan,collisionHullFrame,activeGrappleLinks} from './chainWeaponBattleVisuals.js';
 import {fleetWeaponShots,weaponEffectProfile,weaponResolutionMs,weaponShotStartMs,weaponVisualCards} from './maglioBattleVisuals.js';
@@ -16,8 +15,7 @@ import {requestWeaponHaptic,weaponHapticPattern,HAPTICS_KEY} from './weaponHapti
 const order={cards:[0],targetKind:'part',targetId:'weapons',partId:'weapons'};
 for(const v of CHAIN_WEAPON_VARIANTS){
  test(v.id+' · fronte approvato HD, sequenza e suoni dedicati',()=>{
-  const art=cardFacePath(v.id);assert.equal(art,'/assets/fleet-weapon-fronts/'+v.id+'.png');
-  const png=readFileSync('public'+art);assert.equal(png.readUInt32BE(16),3072);assert.equal(png.readUInt32BE(20),4608);
+  assert.equal(cardFacePath(v.id),'/assets/fleet-weapon-fronts/robot-attack/'+v.id+'.webp');
   const p=weaponEffectProfile(v.id);assert.equal(p.kind,v.kind==='induction'?'induction':'magnetic-grapple');assert.ok(p.approved);
   for(const phase of ['charge','fire','impact']){
    const plan=metalWeaponSoundPlan(p.sound[phase]);assert.ok(plan?.layers.length);

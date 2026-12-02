@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {Vector3} from 'three';
 import {PRECISION_WEAPON_VARIANTS,CASCADE_ID,SHARD_ARTILLERY_ID,CASCADE_CONTACT_MS} from './precisionWeaponBattleVisuals.js';
 import {INDUCTION_ID} from './chainWeaponBattleVisuals.js';
@@ -20,9 +19,7 @@ const pass={cards:[],pass:true};
 const other=who=>who==='A'?'B':'A';
 for(const v of PRECISION_WEAPON_VARIANTS){
  test(v.id+' · fronte esatto approvato e sequenza audiovisiva completa',()=>{
-  const art=cardFacePath(v.id),png=readFileSync('public'+art);
-  assert.equal(art,'/assets/fleet-weapon-fronts/'+v.id+'.png');
-  assert.equal(png.readUInt32BE(16),3072);assert.equal(png.readUInt32BE(20),4608);assert.equal(png[25],6);
+  assert.equal(cardFacePath(v.id),'/assets/fleet-weapon-fronts/robot-attack/'+v.id+'.webp');
   const p=weaponEffectProfile(v.id);assert.equal(p.kind,v.kind);assert.ok(p.approved);
   for(const phase of ['charge','fire','impact']){
    const sound=metalWeaponSoundPlan(p.sound[phase]);assert.ok(sound?.layers.length);
