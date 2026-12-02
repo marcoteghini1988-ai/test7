@@ -9,12 +9,12 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Vento | 10 | 30 | 30 | 30 | 0 |
 | Ombra | 8 | 27 | 27 | 27 | 0 |
 | Acqua | 10 | 30 | 30 | 30 | 0 |
-| Metallo | 11 | 33 | 22 | 0 | 33 |
+| Metallo | 11 | 33 | 33 | 33 | 0 |
 | Fulmine | 13 | 40 | 40 | 40 | 0 |
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 10 | 30 | 30 | 30 | 0 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **101** | **310** | **299** | **277** | **33** |
+| **Totale** | **101** | **310** | **310** | **310** | **0** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Le dieci famiglie Ghiaccio usano i 35 fronti Robot Attack approvati il 2 dicembre e le dieci animazioni di battaglia approvate il 1° dicembre. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -98,19 +98,21 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 ## Metallo
 
+Le 11 famiglie comprendono 33 fronti approvati, con scritte in inglese e in italiano. Le animazioni dedicate coprono 22 varianti. Le 11 varianti di Rivetti Magnetici, Obice a Pioggia di Schegge e Impattatore di Arqevrasto usano ancora l’effetto visivo generico.
+
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Maglio Ferrogravitazionale | `weapon-confirmed-metallic-maglio` | Fronte | Fronte | Fronte | Fronte |
-| Cannone a Slitta d'Acciaio | `weapon-confirmed-metallic-slitta` | Fronte | Fronte | Fronte | Fronte |
-| Artiglieria delle Schegge Erranti | `weapon-designed-metallic-artiglieria-schegge` | — | Fronte | Fronte | Fronte |
-| Artiglieria Termobalistica di Recupero | `weapon-designed-metallic-recuperatore-termobalistico` | — | — | Fronte | Fronte |
-| Batteria di Rivetti Magnetici | `weapon-designed-metallic-rivetti-magnetici` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Obice a Pioggia di Schegge | `weapon-designed-metallic-obice-pioggia-schegge` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Arpioni a Ganasce Magnetiche | `weapon-designed-metallic-ganasce-magnetiche` | — | Fronte | Fronte | Fronte |
-| Cannone Collassatore di Lega | `weapon-designed-metallic-collassatore-lega` | — | — | Fronte | Fronte |
-| Frantumatore a Induzione | `weapon-designed-metallic-frantumatore-induzione` | — | — | Fronte | Fronte |
-| Perforatore a Cascata | `weapon-designed-metallic-perforatore-cascata` | — | — | Fronte | Fronte |
-| Impattatore di Arqevrasto | `weapon-designed-metallic-impatto-comandante` | — | Catalogo | Catalogo | Catalogo |
+| Maglio Ferrogravitazionale | `weapon-confirmed-metallic-maglio` | Robot | Robot | Robot | Robot |
+| Cannone a Slitta d'Acciaio | `weapon-confirmed-metallic-slitta` | Robot | Robot | Robot | Robot |
+| Artiglieria delle Schegge Erranti | `weapon-designed-metallic-artiglieria-schegge` | — | Robot | Robot | Robot |
+| Artiglieria Termobalistica di Recupero | `weapon-designed-metallic-recuperatore-termobalistico` | — | — | Robot | Robot |
+| Batteria di Rivetti Magnetici | `weapon-designed-metallic-rivetti-magnetici` | Robot | Robot | Robot | Robot |
+| Obice a Pioggia di Schegge | `weapon-designed-metallic-obice-pioggia-schegge` | Robot | Robot | Robot | Robot |
+| Arpioni a Ganasce Magnetiche | `weapon-designed-metallic-ganasce-magnetiche` | — | Robot | Robot | Robot |
+| Cannone Collassatore di Lega | `weapon-designed-metallic-collassatore-lega` | — | — | Robot | Robot |
+| Frantumatore a Induzione | `weapon-designed-metallic-frantumatore-induzione` | — | — | Robot | Robot |
+| Perforatore a Cascata | `weapon-designed-metallic-perforatore-cascata` | — | — | Robot | Robot |
+| Impattatore di Arqevrasto | `weapon-designed-metallic-impatto-comandante` | — | Robot | Robot | Robot |
 
 ## Fulmine
 

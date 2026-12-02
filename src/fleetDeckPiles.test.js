@@ -135,8 +135,8 @@ test('Il renderer mostra il dorso configurato e le facce vere degli ultimi scart
  assert.match(fallback,/data-custom-back="false"/);
  assert.doesNotMatch(fallback,/src="null"|src="undefined"/);
 });
-test('The discard uses the complete approved red Slitta face without obsolete salvo overlays',()=>{
+test('The discard uses the approved Robot Attack Slitta artwork',()=>{
  const html=renderToStaticMarkup(React.createElement(FleetDeckPiles,{side:{deck:[],discard:['weapon-confirmed-metallic-slitta']}}));
  assert.doesNotMatch(html,/data-salvo-count|3 SHOTS|TOTAL DAMAGE/);
- assert.match(html,/fleet-weapon-fronts-red\/weapon-confirmed-metallic-slitta\.png/);
+ assert.match(html,/fleet-weapon-fronts\/robot-attack\/(?:preview\/)?weapon-confirmed-metallic-slitta(?:-text-base)?\.webp/);
 });

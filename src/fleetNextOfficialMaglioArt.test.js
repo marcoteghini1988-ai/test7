@@ -1,48 +1,75 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
-import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {card,cardFacePath} from './fleetNext/rules.js';
-import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
-import {OFFICIAL_WEAPON_FRONT_BY_ID} from './fleetNext/officialWeaponArt.js';
+import {readFileSync} from 'node:fs';
+import registry from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
+import {NEXT_WEAPON_COLLECTION_CARDS} from './fleetNext/nextDeckLoadout.js';
+import {card,cardFacePath,cardDisplayFacePath,cardPreviewFacePath,weaponNextEvolution} from './fleetNext/rules.js';
+import {cardTextFields,cardTextSvgContents,localizedCardText} from './cardTextPresentation.js';
+import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
+import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
+import {fleetWeaponProjectiles,weaponVisualCards} from './maglioBattleVisuals.js';
 
-const CURRENT=[
- ['Comune','weapon-confirmed-metallic-maglio',18,'5e5d3d80a11ed8e791c9a4c969379b8829e6fb10'],
- ['Rara','weapon-confirmed-metallic-maglio-rarity-r',46,'d8d849d2b3130b9ed0c58d08e2d16b1056be4616'],
- ['Epica','weapon-confirmed-metallic-maglio-rarity-e',109,'2100bcf562b5f770e9fe3fd6442a25948d35baa6'],
- ['Leggendaria','weapon-confirmed-metallic-maglio-rarity-l',154,'242c7dbe3cb58a0682d7f54682d4e8a75c1e29bc']
-];
+const metal=NEXT_WEAPON_COLLECTION_CARDS.filter(c=>c.elementId==='metallic');
+const entries=new Map(registry.cards.filter(c=>c.elementId==='metallic').map(c=>[c.id,c]));
+const asset=path=>readFileSync(new URL('../'+path,import.meta.url));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-test('Maglio Ferrogravitazionale: quattro fronti HD montati, uno per rarità',()=>{
- assert.equal(Object.keys(OFFICIAL_WEAPON_FRONT_BY_ID).length,82);
- for(const [rarita,id,damage,expectedBlob] of CURRENT){
-  const definition=card(id);
-  assert.ok(definition,id);
-  assert.equal(definition.rarita,rarita,id);
-  assert.equal(WEAPON_NEAR_FINAL_BY_ID[id]?.effectSpec?.baseDamage,damage,id);
-  assert.equal(WEAPON_NEAR_FINAL_BY_ID[id]?.effectSpec?.durationTurns,1,id);
-  const art=cardFacePath(id);
-  assert.equal(art,OFFICIAL_WEAPON_FRONT_BY_ID[id],id);
-  assert.equal(art,'/assets/fleet-weapon-fronts/'+id+'.png');
-  const file=resolve(process.cwd(),'public'+art);
-  assert.ok(existsSync(file),'File ufficiale mancante: '+file);
-  const data=readFileSync(file);
-  assert.ok(data.length>100000,'Immagine troppo piccola: '+id);
-  assert.equal(data.toString('hex',0,8),'89504e470d0a1a0a');
-  assert.equal(data.readUInt32BE(16),3072);
-  assert.equal(data.readUInt32BE(20),4608);
-  const hash=createHash('sha1').update(Buffer.from('blob '+data.length+'\\0'.replace('\\0','\0')))
-   .update(data).digest('hex');
-  assert.equal(hash,expectedBlob,'Il fronte è diverso dalla versione HD corrente: '+id);
- }
+test('All 33 Metal Robot Attack cards use their approved assets, printed rules and collectible IDs',()=>{
+  assert.equal(metal.length,33);
+  assert.equal(entries.size,33);
+  assert.equal(new Set(metal.map(c=>c.weaponFamilyId||c.id)).size,11);
+  for(const definition of metal){
+    const {id}=definition;
+    const row=entries.get(id);
+    assert.ok(row?.robotAttack,id);
+    assert.equal(card(id).id,id);
+    assert.equal(row.rarity,definition.rarita);
+    assert.equal('public'+cardFacePath(id),row.path);
+    for(const [path,digest] of [[cardFacePath(id),row.robotAttack.frontSha256],
+      [cardDisplayFacePath(id),row.robotAttack.baseSha256],[cardPreviewFacePath(id),row.robotAttack.previewSha256]]){
+      const bytes=asset('public'+path);
+      assert.equal(bytes.toString('ascii',8,12),'WEBP',id);
+      assert.equal(sha(bytes),digest,path);
+    }
+    assert.equal(sha(asset(row.robotAttack.sourcePath)),row.robotAttack.sourceSha256);
+    for(const lang of ['en','it']){
+      const words=localizedCardText(definition,lang);
+      assert.ok(words.name && words.description && words.rarity,id);
+      assert.equal(words.category,'ROBOT ATTACK');
+      const path=cardTextSvgContents(id,lang).match(/href="([^"]+)"/)[1];
+      assert.ok(path.endsWith('/'+lang+'/'+id+'.svg'));
+      const bytes=asset('public'+path);
+      assert.equal(sha(bytes),row.robotAttack.textSha256[lang]);
+      const fields=cardTextFields(id,lang);
+      assert.ok(fields.some(f=>f.text==='ROBOT ATTACK'),id);
+      assert.ok(fields.some(f=>f.text===(lang==='en'?'DURATION':'DURATA')),id);
+      assert.match(bytes.toString(),/M655 3482 H2417 M660 3817 H2412/);
+    }
+    const next=weaponNextEvolution(id);
+    if(definition.rarita==='Leggendaria')assert.equal(next,null);
+    else assert.equal(next.evolutionOf,id);
+  }
+  const maul=metal.filter(c=>c.id.startsWith('weapon-confirmed-metallic-maglio'));
+  assert.deepEqual(maul.map(c=>c.effectSpec.baseDamage),[30,46,64,83]);
+  assert.deepEqual(maul.map(c=>c.effectSpec.salvoCount),[2,3,5,7]);
 });
-test('Le altre Carte Arma non cambiano immagine o meccaniche',()=>{
- for(const id of ['weapon-confirmed-plasma-nucleo',
-                   'weapon-base-mineral-01']){
-  assert.ok(card(id),id);
-  assert.equal(officialWeaponFacePathForTest(id),null,id);
-  assert.equal(cardFacePath(id),null,id);
- }
+
+test('Metal cards from the hand deploy to either Robot Attack slot and are revealed by the real turn',()=>{
+  for(const definition of metal){
+    const {id}=definition;
+    for(const who of ['A','B'])for(const slot of [0,1]){
+      const battle=createMaglioReviewBattle({cardId:id,slot,supports:true,nowMs:1000});
+      battle.turn=who;
+      assert.equal(battle.sides[who].hand[0],id);
+      const enemy=battle.sides[who==='A'?'B':'A'];
+      const order={cards:[0],targetKind:'escort',targetId:enemy.escorts[0].id,escortSlot:0};
+      const result=resolvePreparedFleetTurn(battle,who,order,1200);
+      assert.equal(result.ok,true,result.reason);
+      assert.ok(result.events.some(e=>e.kind==='machine-deploy' && e.cardId===id && e.machineSlot===slot),id);
+      const shots=fleetWeaponProjectiles(result.events);
+      assert.ok(shots.some(s=>s.cardId===id && s.actualDamage>0),id);
+      assert.ok(weaponVisualCards(shots,[{id,grade:1}],result.events).some(c=>c.id===id),id);
+    }
+  }
 });
-function officialWeaponFacePathForTest(id){return OFFICIAL_WEAPON_FRONT_BY_ID[id]||null;}

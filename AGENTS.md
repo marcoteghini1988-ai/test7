@@ -9,6 +9,10 @@ La categoria delle precedenti Carte Arma ora si chiama **Robot Attack** in entra
 Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Tutte e 35 usano i fronti Robot Attack approvati il 2 dicembre e le dieci animazioni Ghiaccio già presenti in battaglia.
 
 
+## Robot Attack Metallo approvate il 2 dicembre 2026
+
+Le 11 famiglie Metallo usano i 33 fronti approvati, con scritte EN/IT nel pannello ufficiale a tre fasce. Il registro delle integrazioni associa a ogni ID fronte HD, base senza testo, miniatura e illustrazione. Le 8 famiglie con animazioni dedicate comprendono 22 carte. Per Rivetti Magnetici, Obice a Pioggia di Schegge e Impattatore di Arqevrasto resta da approvare un’animazione dedicata.
+
 ## Falco Binario R01 — Macchina Madre, 02/12/2026
 
 Il modello approvato è il rapace meccanico con le due lenti cremisi della

@@ -22,10 +22,9 @@ test('Robot Attack rossa e Strategia arancione, ruoli del motore invariati',()=>
 });
 test('Lettura sorgente e percorso di visualizzazione restano separati',()=>{
  const id='weapon-confirmed-metallic-maglio';
- assert.equal(cardFacePath(id),'/assets/fleet-weapon-fronts/'+id+'.png');
- assert.match(cardDisplayFacePath(id),/fleet-weapon-fronts(?:-red)?\//);
+ assert.equal(cardFacePath(id),'/assets/fleet-weapon-fronts/robot-attack/'+id+'.webp');
+ assert.equal(cardDisplayFacePath(id),'/assets/fleet-weapon-fronts/robot-attack/'+id+'-text-base.webp');
  if(redFronts.length){
-  assert.equal(redFronts.length,22);
   for(const id of redFronts){
    assert.equal(cardDisplayFacePath(id),'/assets/fleet-weapon-fronts-red/'+id+'.png');
    assert.ok(existsSync('public'+cardDisplayFacePath(id)),id);

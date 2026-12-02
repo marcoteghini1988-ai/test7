@@ -7,327 +7,461 @@
     {
       "id": "weapon-confirmed-metallic-maglio",
       "familyId": "weapon-confirmed-metallic-maglio",
-      "rarity": "Comune",
       "elementId": "metallic",
+      "rarity": "Comune",
       "kind": "gravity-maul",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-maglio.png",
-      "sha256": "e26528fab8a5fcd0e690a3cf354c3c47d878dbe43a6bb9a6aabc1f998c999784",
-      "bytes": 13222268,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-maglio.webp",
+      "sha256": "f81306e3f6c01b4a20d933e2affe935cceaf02f9e4c75df68cd87b0365abade3",
+      "bytes": 8746338,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "cf0dba706687683a1d1fcd1e479e566adbcb5caa2f2715f310011002ae601d8f",
-      "previousActiveSha256": "ac5b9a8f15ca8f378e186d66e46a796f827e95548dbd2052f970f9063de9bd4e",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "f81306e3f6c01b4a20d933e2affe935cceaf02f9e4c75df68cd87b0365abade3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f81306e3f6c01b4a20d933e2affe935cceaf02f9e4c75df68cd87b0365abade3",
+        "baseSha256": "ca7c175642d9b9e9b17e7f6022bb1794205558e4b5ea5e71bc4be3c54b580b97",
+        "previewSha256": "07ec6e1d88ffa19b86a430299ea059e92959f8f08b4e13693514075c669eb9cb",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-maglio.webp",
+        "sourceSha256": "81be330bbde62a3d3e3b3192297bef0db8efd91b4725429dabdf8ffaa376674e",
+        "textSha256": {
+          "en": "17c45f3d9b3613d53f37f27610308b0b8127f0f4c82d03ccd67297d05e9a7343",
+          "it": "ee158a12741b5e22f5b54ce0cd6d0b06223ecc414d1a7ccafd916fa80b3dac15"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-maglio-rarity-r",
       "familyId": "weapon-confirmed-metallic-maglio",
-      "rarity": "Rara",
       "elementId": "metallic",
+      "rarity": "Rara",
       "kind": "gravity-maul",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-maglio-rarity-r.png",
-      "sha256": "1ae6760cb688501b86fc84b848b41f45cad2300ade05ff15d6d0212ddd2a2814",
-      "bytes": 13711557,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-maglio-rarity-r.webp",
+      "sha256": "9ac2568f2bfbeb224b58b1a5371d24e6b89acf84caf78b9b48305c953fe00003",
+      "bytes": 9585390,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "25a57470dfeb2b276f9935af487210b194edeb07b7ddf9d9bfd22aab33aa19ff",
-      "previousActiveSha256": "208ed17eea496af5b06895ec32d283812fe6439368f5d430155e2665f8772e2f",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "9ac2568f2bfbeb224b58b1a5371d24e6b89acf84caf78b9b48305c953fe00003",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "9ac2568f2bfbeb224b58b1a5371d24e6b89acf84caf78b9b48305c953fe00003",
+        "baseSha256": "a00ea6cd1d42477225fe000f8d206ae90ed77c37ec84c8dbdadfa5ed1017faf1",
+        "previewSha256": "640b7d3b9442c95eb8fef49d94fe88c80218c79ea9de6ac49845836919116a3a",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-maglio-rarity-r.webp",
+        "sourceSha256": "4f76b318e47071b9cec66c85fc3e31ca44b44abf6ff8ce6eeaba1806b78a2b88",
+        "textSha256": {
+          "en": "c07accf1eff3e6998112b0c6ecf1e2992fe6d28f7cab590a692419449597a747",
+          "it": "eb64c336859da2123d207372ddc2ac49514c81120bc12fb334f16220fdde825c"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-maglio-rarity-e",
       "familyId": "weapon-confirmed-metallic-maglio",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "gravity-maul",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-maglio-rarity-e.png",
-      "sha256": "d286cb01eee3359aa28856e8faac5a75b0366fa3716aed971a2cd779312c1061",
-      "bytes": 14214264,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-maglio-rarity-e.webp",
+      "sha256": "b4adfad518220622dca0231ed5509e99e27bfaf1e1b81cba414b38a4e61d978e",
+      "bytes": 9379804,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "c4888e8ae84d3bcab837dd45669af4f2de1b106372c5b6fc0f9b0e4b00a298b9",
-      "previousActiveSha256": "e42cc251f1b447f9b8ee73e9653dff829a4d4800388d4a4066052a5d3c27be8f",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "b4adfad518220622dca0231ed5509e99e27bfaf1e1b81cba414b38a4e61d978e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b4adfad518220622dca0231ed5509e99e27bfaf1e1b81cba414b38a4e61d978e",
+        "baseSha256": "16d22d04a5ffd02588e678e04fa5cc0a5c15f8cd89f32e14a2987faab9e13afd",
+        "previewSha256": "c1cba1acbd8fe96ac02d5bc11e00c906e939246acb0c4eb189d3a04ea89b80cd",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-maglio-rarity-e.webp",
+        "sourceSha256": "8bfb44b415e927614adc4c9b9dd74cbadf0d796d5146bfd0d283b5537f3bfb80",
+        "textSha256": {
+          "en": "0a1a1af2995703464961404046584df494d2ee9e955c3a6831d7a3715276e895",
+          "it": "06bd1a27874d5f1f202a288c42d2dd7574830b347150e36c694304c1f7745a0d"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-maglio-rarity-l",
       "familyId": "weapon-confirmed-metallic-maglio",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "gravity-maul",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-maglio-rarity-l.png",
-      "sha256": "8dd0f26ad478a0bf7f0d21077669d41507ef4fa025358bab87ca96bfcd0537e1",
-      "bytes": 15758537,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-maglio-rarity-l.webp",
+      "sha256": "191d9f1f4aa82d46b8a91a08943069394ae7bfd47faf3c0847157aed21ac28da",
+      "bytes": 10089902,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "363777008677abbf5a077124876863da016166d8dfa3af13b48d7d467abf637c",
-      "previousActiveSha256": "ac836ab14868db34ce895129dbacba1ae741d8f23bf2fc5589cf813172e139ee",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "191d9f1f4aa82d46b8a91a08943069394ae7bfd47faf3c0847157aed21ac28da",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "191d9f1f4aa82d46b8a91a08943069394ae7bfd47faf3c0847157aed21ac28da",
+        "baseSha256": "ddecc006bc23217afad5f1ddcfa48ed8f3e8c2386b8c61cff6023a3c83f48588",
+        "previewSha256": "29ba4f31a47eb0ea877f6cebbb97d75da657f44a03d3dc824863c7e948b7d3ce",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-maglio-rarity-l.webp",
+        "sourceSha256": "d78fb25714574db878df5cd63888c4fd311ba23dc848fd3b4a00083025b3120a",
+        "textSha256": {
+          "en": "79f76770bbefe132691e77fc6aca1f022b723fa4f785283603e97b5393c33a00",
+          "it": "1dcddaf121871cd745d4180c6b9f9b47e5b9f940662aec846600078c92453818"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-slitta",
       "familyId": "weapon-confirmed-metallic-slitta",
-      "rarity": "Comune",
       "elementId": "metallic",
+      "rarity": "Comune",
       "kind": "steel-rail",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-slitta.png",
-      "sha256": "d55491129875505a1fd37af1b40937adadb1617a03050e2b6ac472357627bfd9",
-      "bytes": 12378830,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-slitta.webp",
+      "sha256": "3f5646841c1fd6c73394044a22d06ae7e5479db2a8d3a93d611fdfcf9f99234d",
+      "bytes": 8733404,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "812b0f1618e3d740ddaaaeb2e45ec1d1cb9b6b573326329eb66f7441b76488c9",
-      "previousActiveSha256": "017b59e4fa74ab850b8ee06cbb4cfe837afbccee283ebcfaf5dbf9bda8873765",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "3f5646841c1fd6c73394044a22d06ae7e5479db2a8d3a93d611fdfcf9f99234d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "3f5646841c1fd6c73394044a22d06ae7e5479db2a8d3a93d611fdfcf9f99234d",
+        "baseSha256": "4ce5800fab73b4d58fd3ac5306ba5df97a52361490a3c9c31df879b913585519",
+        "previewSha256": "7e7c45a7fe03c8e60ac26661902128c00cf68582690fb5856781450e0d2447a8",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-slitta.webp",
+        "sourceSha256": "22de1f18355ef9dcfb26caf9463fb27f79f8f9141d46c88175ab7e1f067d79bf",
+        "textSha256": {
+          "en": "4c32ad4c7532aaa4e7e8e7da4c60e14852efc3294a56e8e0b08bee84a735ace3",
+          "it": "9f9dd32609233ffc89f749504e3e23b7baa3bfa3243be0b9815de4e44cf49bd6"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-slitta-rarity-r",
       "familyId": "weapon-confirmed-metallic-slitta",
-      "rarity": "Rara",
       "elementId": "metallic",
+      "rarity": "Rara",
       "kind": "steel-rail",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-slitta-rarity-r.png",
-      "sha256": "a9c099477e48e010aaa2bb74c3763265778ad04e8b1c13a7674776c0e13646bd",
-      "bytes": 12771831,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-slitta-rarity-r.webp",
+      "sha256": "a823ea7178fbd0ee1bda5f5fe4dcb71a81da7680a5a9dedfe6f333d74d75186c",
+      "bytes": 9246392,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "d87504ce0ef3fc88d75096ae5a0c9cc002d17b5cce4074376aa29ddf4a080889",
-      "previousActiveSha256": "b545e549f20eb362eb582c3882204fefcd549c4c75ffc3455902a1597de8034e",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "a823ea7178fbd0ee1bda5f5fe4dcb71a81da7680a5a9dedfe6f333d74d75186c",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "a823ea7178fbd0ee1bda5f5fe4dcb71a81da7680a5a9dedfe6f333d74d75186c",
+        "baseSha256": "7249fe5cf06766e44e6554601a99ed47e99375bc0f5fc876c6d7bb8389ff7eda",
+        "previewSha256": "5e394cea04e63bd1d2a2922f84dec98d693a09cd5eba383331fa95edbacddac1",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-slitta-rarity-r.webp",
+        "sourceSha256": "cc8d6393a5a58c598e4dd4a467a7029d83b39009496b0e2bdb261677922a1a7a",
+        "textSha256": {
+          "en": "1adfc295a24ed87f6c0eb4b58857f0944612840733840f4544606335a692ed1f",
+          "it": "e672035226897997483725deb981a6a21f8fd412a59359e1da5aedf2e55af7f7"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-slitta-rarity-e",
       "familyId": "weapon-confirmed-metallic-slitta",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "steel-rail",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-slitta-rarity-e.png",
-      "sha256": "c5d4946cc87756090b004f3a9f2fd58277ad51595166822b05c90b991fc4c33a",
-      "bytes": 13158140,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-slitta-rarity-e.webp",
+      "sha256": "25cf42a844508b69054fa665af75276e95a91412be1c5e3a33e248cb8d17d5b1",
+      "bytes": 9794814,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "1fff5becc0413616fb22ebdc05f869aaee88eb1b054d7947d32f1477cb909c4d",
-      "previousActiveSha256": "86336f71dd31d68ecdb7219646cbc876b0ee5fa0f9d0fb399dc3cfa4cb451226",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "25cf42a844508b69054fa665af75276e95a91412be1c5e3a33e248cb8d17d5b1",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "25cf42a844508b69054fa665af75276e95a91412be1c5e3a33e248cb8d17d5b1",
+        "baseSha256": "154cd964e9845b6f4f7e78a79dbd66612538ec895b49c74d42968fce3c35e7c0",
+        "previewSha256": "0a5ffe6f2b1a36a470d160740d4395e84c0fe4d4530977455e759cb468d0554c",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-slitta-rarity-e.webp",
+        "sourceSha256": "5bdd8c2b9ab344dd4783564a261da3851aa0e17bfd0c6e9e53f7a3d1b4e0469d",
+        "textSha256": {
+          "en": "3f51d435063c4941d238c415e6fee1e1d8d7b40e61464e3c88ae0c71657f2beb",
+          "it": "6ba7457d39fe821e26f452f90d9df5a55816acd41ae392b15d9c69c6597c0126"
+        }
+      }
     },
     {
       "id": "weapon-confirmed-metallic-slitta-rarity-l",
       "familyId": "weapon-confirmed-metallic-slitta",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "steel-rail",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-confirmed-metallic-slitta-rarity-l.png",
-      "sha256": "37d6e7fb3d79de5c24409cda2c9e43ec7a992a61ed642b60765e4932ac079e8e",
-      "bytes": 13962728,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-metallic-slitta-rarity-l.webp",
+      "sha256": "53c8d505cfa614b0b72a1598ccd09095e054145ec6681f6285a73ae86bf3249e",
+      "bytes": 10551202,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "1544e3c9781d328cd3a0b0c9269f2bef800fd4ceaf23664810ddc7d3325fce13",
-      "previousActiveSha256": "50dc4af3670b6993afd2ef988c3dff8db46187bf31bcd2d1ad7d52fa669e6654",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "53c8d505cfa614b0b72a1598ccd09095e054145ec6681f6285a73ae86bf3249e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "53c8d505cfa614b0b72a1598ccd09095e054145ec6681f6285a73ae86bf3249e",
+        "baseSha256": "a28c217f2d44d3ca5b39a5817f6a7a28c5924fd245f761c7d86a108cb16a77de",
+        "previewSha256": "56ab6ada11bc19b4b9557984c8738cfa8882a79843685e3bd110416a79b29174",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-confirmed-metallic-slitta-rarity-l.webp",
+        "sourceSha256": "ca5630536aba18080517b8748629944fb89db1a1f1332a89ab744e54e90a923c",
+        "textSha256": {
+          "en": "23dcfcb7640ff27f9cb5dee54bec1bec95d6b5759f061ce41ecabdeb3cb41de0",
+          "it": "04357f5aa1d5f37c227ebe067ef306252e2bc67fa04c3c535a30c3af9a445c94"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-recuperatore-termobalistico",
       "familyId": "weapon-designed-metallic-recuperatore-termobalistico",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "thermal-reclaimer",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-recuperatore-termobalistico.png",
-      "sha256": "cc66315dd6e31b141912768abb1143fd5900865e1be04fd0b5b208241723cda9",
-      "bytes": 13509008,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-recuperatore-termobalistico.webp",
+      "sha256": "eb57c356fef67883cda58da27594a491732d8531d0df7787810bcfc21ed26501",
+      "bytes": 9118750,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "4e6a4577ce383d3c174457bc60e9eeb314d279fd8b3c9d419f07543d86a87e39",
-      "previousActiveSha256": "87b2137364be4a15ea812495d415f3b9ad8990be0d43565daf24780b4c3d9860",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "eb57c356fef67883cda58da27594a491732d8531d0df7787810bcfc21ed26501",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "eb57c356fef67883cda58da27594a491732d8531d0df7787810bcfc21ed26501",
+        "baseSha256": "de2a9e7868cb59e844e9e80699790b73186140e08064be86aff0b93908cf6597",
+        "previewSha256": "ae5599df17b587b72f91e5629855b14aac3a123491371fb784e9731bf3b87a17",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-recuperatore-termobalistico.webp",
+        "sourceSha256": "bcc233b10d89556966c0d04241b5e6810ef6f27dc887664791f886b6bc267b08",
+        "textSha256": {
+          "en": "14fe1a4bd8e098cb12249079a1a3f4a0f6afc82c5d8dcfd6725be1c9af956164",
+          "it": "2df7bcf2a4ced1d09b9a6d878340dd4f9d4c6e8ed9fdec26f89ea9efd5c637fd"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-recuperatore-termobalistico-rarity-l",
       "familyId": "weapon-designed-metallic-recuperatore-termobalistico",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "thermal-reclaimer",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-recuperatore-termobalistico-rarity-l.png",
-      "sha256": "56dedfefd2d8b46ee81eb31c241e2d8cda9853cd4bb0acf0793b194021ff163b",
-      "bytes": 14436692,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-recuperatore-termobalistico-rarity-l.webp",
+      "sha256": "0b6c1cd7dcea652a75eb6f4712379ee160070f80ebd415922ba57b7f9aad36c6",
+      "bytes": 10435980,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "e05c407e1e6d0735b055834d683e6c101e07ca9673e2b90154b6d2c741a61c59",
-      "previousActiveSha256": "10777a569f3c2aa14be30d4081d3fca76cec2cd4588778805ff6e0e5515596a4",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "0b6c1cd7dcea652a75eb6f4712379ee160070f80ebd415922ba57b7f9aad36c6",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0b6c1cd7dcea652a75eb6f4712379ee160070f80ebd415922ba57b7f9aad36c6",
+        "baseSha256": "5ed6687ee812b6b3177b7f24ae2ffc4ff681059a2ccf09dad246d0dd0251bb31",
+        "previewSha256": "10923464bf1c836368a1f8867647e3d4219d053897730494ec21484b704dbeb8",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-recuperatore-termobalistico-rarity-l.webp",
+        "sourceSha256": "c0311f419d046cb5b5c5411f98b6eb88e9f5f010b1bf1cbae9d7719253200589",
+        "textSha256": {
+          "en": "2d98691dba668f852c8b970b70c528a9b2452023ba6620ac0fc6118ece86fc2f",
+          "it": "41825053788da6b4c3a54571173c67ecab0801d35025dd168ab8f48e849a0d0c"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-frantumatore-induzione",
       "familyId": "weapon-designed-metallic-frantumatore-induzione",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "induction",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-frantumatore-induzione.png",
-      "sha256": "34d44479729d88b1d1c87eaea4bde9301bc2e0af3f06236ae576bf91831cf718",
-      "bytes": 13557135,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-frantumatore-induzione.webp",
+      "sha256": "2401dc7774c0c1e2ef801e5bbfa9657c1fbc1d469eaa1538d318134af2022168",
+      "bytes": 9421994,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "e0c6ec711e72f6d31f174adbf5595b7d9b89291315ee888981666183ffc49d10",
-      "previousActiveSha256": "e0c6ec711e72f6d31f174adbf5595b7d9b89291315ee888981666183ffc49d10",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "2401dc7774c0c1e2ef801e5bbfa9657c1fbc1d469eaa1538d318134af2022168",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2401dc7774c0c1e2ef801e5bbfa9657c1fbc1d469eaa1538d318134af2022168",
+        "baseSha256": "816e21aff22d55a5142e852467aa892bc4f794db38a5fd51d5a3e0eab7c32f43",
+        "previewSha256": "ded5c3779ad63b58d65c70a115724c287db63e9f56b16663ce779151bad605b8",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-frantumatore-induzione.webp",
+        "sourceSha256": "91aa8226381f46b052122be51006041232c69ae7b0c06713437c8c955b7a8612",
+        "textSha256": {
+          "en": "da089fdf6ef68d9c998d7e1dc76db3e8439f2a9f25c01e21b52f17f481cf2589",
+          "it": "43fe5b807e53a3f83fd033dd91be3b95dd117cbc6bd26916c4a27376041d2ea4"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-frantumatore-induzione-rarity-l",
       "familyId": "weapon-designed-metallic-frantumatore-induzione",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "induction",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-frantumatore-induzione-rarity-l.png",
-      "sha256": "c1c07b1703c6aa401dfd8152358cbb84ea4545c898719adb0a667186949f5444",
-      "bytes": 15290074,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-frantumatore-induzione-rarity-l.webp",
+      "sha256": "495a0779f86fa6960e47e4678f62a0f7ae4452d49e1f0a792439b91df33cd2c6",
+      "bytes": 11006498,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "801e92251c24e693b823ec037c87dfd84ebb3a92f24f96da76a488f5f86ec19f",
-      "previousActiveSha256": "801e92251c24e693b823ec037c87dfd84ebb3a92f24f96da76a488f5f86ec19f",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "495a0779f86fa6960e47e4678f62a0f7ae4452d49e1f0a792439b91df33cd2c6",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "495a0779f86fa6960e47e4678f62a0f7ae4452d49e1f0a792439b91df33cd2c6",
+        "baseSha256": "0796de5e40cbf14c72ec6ca8b48acbc386aeb050f9d716d91efc87f4bc5366ce",
+        "previewSha256": "d4311aa4c87d28d34d1956fd186c82df2d5315ee815b82e676c843c49f3e174d",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-frantumatore-induzione-rarity-l.webp",
+        "sourceSha256": "0ea9699a872b98c7163dc6dbdc0f40aac3bfc7fd29db22f1c61d7f9922601628",
+        "textSha256": {
+          "en": "43f168d5b561a2996f852d764009ffe949b810b78b6a7594b98ea7a5b0e7a79e",
+          "it": "a376bb6062e956fc21099c506ecb0510637b1f4b5586b1e36e15031effbbe34a"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-perforatore-cascata",
       "familyId": "weapon-designed-metallic-perforatore-cascata",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "cascade-piercer",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-perforatore-cascata.png",
-      "sha256": "fcab9211245b08dcc1ccd06bca23c55c2bb4d2c3e1bd64ac84b8f04fcd9a29ae",
-      "bytes": 13628088,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-perforatore-cascata.webp",
+      "sha256": "58ceabcbd324b3d76890c1b0b2dfc9037c2d72d4a2508dba5c14da9085da2b32",
+      "bytes": 10125844,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "340dd39222bb4502d90c2036626b08cf2a3b5700c028e1cbb63226eca1d0fb96",
-      "previousActiveSha256": "a21550e3fd16bec75eb571699681e6fe414897617ef91c185e3ad5db316f89fd",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "58ceabcbd324b3d76890c1b0b2dfc9037c2d72d4a2508dba5c14da9085da2b32",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "58ceabcbd324b3d76890c1b0b2dfc9037c2d72d4a2508dba5c14da9085da2b32",
+        "baseSha256": "692fbeabf1f9967a5243b89c3dce1e5cc01afa936a1aae4d5f1b9b33def76e68",
+        "previewSha256": "2b39d4691b5e54f6840320373c6f1e24175a8da0dc8c4a5d3ed44a9b16095618",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-perforatore-cascata.webp",
+        "sourceSha256": "8c9c10eac619a9741bdd712f3b4c3f3f7ae262272444e533a9ac942db8bb42ff",
+        "textSha256": {
+          "en": "ecc519a0fd5b568e6b0d193c99d63a37bf70d7ca77e30006994d706bfdd52f33",
+          "it": "9966a0794b85597574890d3e0cf87e333256c9b8c6eff9845c41789f9cd5f038"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-perforatore-cascata-rarity-l",
       "familyId": "weapon-designed-metallic-perforatore-cascata",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "cascade-piercer",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-perforatore-cascata-rarity-l.png",
-      "sha256": "411a38c336b4ec45820cdec70ed4376c715c5779364a55f35b33c86ac247cb4a",
-      "bytes": 14987663,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-perforatore-cascata-rarity-l.webp",
+      "sha256": "da788d400cce10023cecb0191a0a40cbe73ef6a3ff884e6a33d563f525245b5f",
+      "bytes": 10928294,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "826da909341ed22a5d46b6c5afbc35b10cdb440be5f2c72987a9a3b7592bde99",
-      "previousActiveSha256": "4faf5438560757e7e47fd7ec19c77fb50207a18a797fe570a6e6e5ccd8de48bb",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "da788d400cce10023cecb0191a0a40cbe73ef6a3ff884e6a33d563f525245b5f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "da788d400cce10023cecb0191a0a40cbe73ef6a3ff884e6a33d563f525245b5f",
+        "baseSha256": "e34f8832644c49b112b10a4e56ea953700260f5fa0574006f5749e46073e177e",
+        "previewSha256": "34ebc5b43f24e26041236d82fcb1056c7d9609a19974347fb4be20a10c1ee386",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-perforatore-cascata-rarity-l.webp",
+        "sourceSha256": "53a69176729f255cc376bacd0161bc966a093889dac9195b548858a0ea8462ca",
+        "textSha256": {
+          "en": "a98a24dffeee044cd581e911df4c09f7a5bd04a9c32d76fd4f34d010fc7db487",
+          "it": "651e34235e3f17f64454badeaef2c91a2e0ec33a2ff430c8790047f1d6978421"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-artiglieria-schegge",
       "familyId": "weapon-designed-metallic-artiglieria-schegge",
-      "rarity": "Rara",
       "elementId": "metallic",
+      "rarity": "Rara",
       "kind": "wandering-shrapnel",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-artiglieria-schegge.png",
-      "sha256": "b13bd1311a596e45654fa2c3ee5c9338d3cea829559c4e98bc9acf65a056412a",
-      "bytes": 13000663,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-artiglieria-schegge.webp",
+      "sha256": "35c0bdedb71b81045effcde849dfd3a6019b86a2cb0c4ae407319bcfe9639cde",
+      "bytes": 9276066,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "054e693be67fcf9c89e97891800d2494015159e019063a4ffc5e251e449fd3a2",
-      "previousActiveSha256": "9fd65ad7423c1e8a13e6a2fd2bf1f1710fefb5d0c79a7bd8b923856232e2736a",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "35c0bdedb71b81045effcde849dfd3a6019b86a2cb0c4ae407319bcfe9639cde",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "35c0bdedb71b81045effcde849dfd3a6019b86a2cb0c4ae407319bcfe9639cde",
+        "baseSha256": "b892be43177b75632329779fe83b28f239d213009e43678b3a09cd6168dc3ebf",
+        "previewSha256": "60cbdb614b928eeefb3ffbae88111901e317f52dee3224c1d9b58512c7f9ad5e",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-artiglieria-schegge.webp",
+        "sourceSha256": "db578ee881827abd809403be6b1c0f11030c8ac8719950b9c0e1914fed85c01e",
+        "textSha256": {
+          "en": "319ec0ddebd87f17c2ebc5db37e7ca412e33c766243711adcb984e672a642150",
+          "it": "5cde3e60524ce58d2ca5a7d6bd5e27dd109ded003b6593a28383651c8f7b6541"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-artiglieria-schegge-rarity-e",
       "familyId": "weapon-designed-metallic-artiglieria-schegge",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "wandering-shrapnel",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-artiglieria-schegge-rarity-e.png",
-      "sha256": "426162d0351d3d4e87aed476f4c427119b6f87dec807643a077d8dcc7667dbfe",
-      "bytes": 13844880,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-artiglieria-schegge-rarity-e.webp",
+      "sha256": "157ef3df19c32eead72cfd96d1f2c011ca463acfaa2196dea5c0990019b973dc",
+      "bytes": 9210498,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "eec51cb13410b2ba87461b5a5fb2eb73f588f5cd8e5e6450fd688f3c5365cdb0",
-      "previousActiveSha256": "b9b019fb9736bde670e29b817e654abfe86c2204d0764fe14e8df8ea8dbc67b1",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "157ef3df19c32eead72cfd96d1f2c011ca463acfaa2196dea5c0990019b973dc",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "157ef3df19c32eead72cfd96d1f2c011ca463acfaa2196dea5c0990019b973dc",
+        "baseSha256": "edab06534772c0b606b656594c520aa48f15cd4449a3bccf12cc70581e2ce09d",
+        "previewSha256": "1009a58331a86550e896416ee4b8f53e07d6efc4013f68119568577e1cf0bf10",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-artiglieria-schegge-rarity-e.webp",
+        "sourceSha256": "60c4fcbc1b8990208fb3455bbd1c222bbe345f5a5096be6c1f59e0f04f497e53",
+        "textSha256": {
+          "en": "51c9c42b62ffe27102c44a4dcb20be1dca59bdce95b4aa2487abb34cd7453897",
+          "it": "236f02752d3c80604bf1fc7a11615835cd9a79b5f703ba9cf96504a64cdb8362"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-artiglieria-schegge-rarity-l",
       "familyId": "weapon-designed-metallic-artiglieria-schegge",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "wandering-shrapnel",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-artiglieria-schegge-rarity-l.png",
-      "sha256": "25c91e51c41b33dae870c44281588621a5664cc16e6b2f33d7b5b299a180e82a",
-      "bytes": 15328965,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-artiglieria-schegge-rarity-l.webp",
+      "sha256": "04983010de975d220884fc8577cb61d592196f13faeafcd7eb14211313b76074",
+      "bytes": 10244262,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "582a6d224049a94ef3013408a3e6235363de36fa876bc72af8139997b3222044",
-      "previousActiveSha256": "d39be6c972cd6ba350c02c13afc1987dbdd514ac564b3704f085a65985ea142a",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true
+      "sourceApprovalSha256": "04983010de975d220884fc8577cb61d592196f13faeafcd7eb14211313b76074",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "04983010de975d220884fc8577cb61d592196f13faeafcd7eb14211313b76074",
+        "baseSha256": "9ad73223f080c3a4e08cdb0f87608f4cfe5d4161a545d13fecb2db028146a2e6",
+        "previewSha256": "b6cff435f82657889abfa7e7ca971ea915955e784682c298df14229e4c298cb2",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-artiglieria-schegge-rarity-l.webp",
+        "sourceSha256": "a371f375b5291430730c2aab22045d9c98a18a6484ea9e7d5fc0b31d261263d1",
+        "textSha256": {
+          "en": "e41086616b0a0783bc15a66844a42ad8ae967f5a5d77dd339c79efdabe5f6dc5",
+          "it": "e6ae7621959c166d5e60f43b8bd390cae12c05cf0fac30b47b92380f0341cc8c"
+        }
+      }
     },
     {
       "id": "weapon-base-ionic-01",
@@ -647,102 +781,137 @@
     {
       "id": "weapon-designed-metallic-ganasce-magnetiche",
       "familyId": "weapon-designed-metallic-ganasce-magnetiche",
-      "rarity": "Rara",
       "elementId": "metallic",
+      "rarity": "Rara",
       "kind": "magnetic-grapple",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-ganasce-magnetiche.png",
-      "sha256": "8caef243d481eaddb725b0480da64baf8220517ebbe080fa778c8ef48b1dcd16",
-      "bytes": 12968890,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-ganasce-magnetiche.webp",
+      "sha256": "212b0bfb4f4a693e23b25cd81e360e4cb74687a23b18a82e6cbe1abfd9d36945",
+      "bytes": 8847840,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "63bf615665a0ed18aecb90377d4e1746145114ad1057f992195ae040f2815c91",
-      "previousActiveSha256": "31b35cbc188291c60b016344f15f7a7893691c33022fe5addc0876310d6d1351",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "212b0bfb4f4a693e23b25cd81e360e4cb74687a23b18a82e6cbe1abfd9d36945",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "212b0bfb4f4a693e23b25cd81e360e4cb74687a23b18a82e6cbe1abfd9d36945",
+        "baseSha256": "dfcc9c9935f9549bdc12e41e12239a1f8eee64a82444d9bec31afcedeb0f5ec0",
+        "previewSha256": "1bf29da89457692222c93cface58878ed20a5336b30093e2d1a2c42baf5af7e1",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-ganasce-magnetiche.webp",
+        "sourceSha256": "dee8b7117a376d2f37490e78d18a640c2dfd8c836e1a3a96b1a65db5c3b8fec4",
+        "textSha256": {
+          "en": "4a808b2e84a4c6de50a481eb7c7ed3d303505d78f64103395e09f0736d4a6606",
+          "it": "c7e491db6946a4e5d6272c66e3adeabacfc4c2e902ed9cb516c9f70b6a2b2418"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-ganasce-magnetiche-rarity-e",
       "familyId": "weapon-designed-metallic-ganasce-magnetiche",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "magnetic-grapple",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-ganasce-magnetiche-rarity-e.png",
-      "sha256": "5bad23f99c29dd6f6bf74dae9e27c1e027d50f452fb8d9d4589f06c32ef614ce",
-      "bytes": 13095385,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-ganasce-magnetiche-rarity-e.webp",
+      "sha256": "b4d8a5f40ff427e855ae5391da08523fb158faf2999bee5d93244aaf95e40784",
+      "bytes": 9225096,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "0281e4fc0963274e629b7dc04c084e9121747aafc8b8405d2c748d4531687f10",
-      "previousActiveSha256": "ff276d21376dd6f9581d87ec8746a2577ef98aab7c5389cf0c7110111b6c9d38",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "b4d8a5f40ff427e855ae5391da08523fb158faf2999bee5d93244aaf95e40784",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b4d8a5f40ff427e855ae5391da08523fb158faf2999bee5d93244aaf95e40784",
+        "baseSha256": "0fc4313e4fea42f0581e5022c96314e1ea743f1e5cdafa04205050289025d6d3",
+        "previewSha256": "0e6b794fbd66b8dd87d0799d9f9c83df3649d429e20ba7a39f731f67ca7606d6",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-ganasce-magnetiche-rarity-e.webp",
+        "sourceSha256": "2ccd57ac7604e8da6ef6b16fce1f43f94d7b5c889080890d8b2c7ae89fd4df4f",
+        "textSha256": {
+          "en": "845dc8e53694bfe1feca40106d65343bae49b15e3ce8bfe1af01c87ede9edf5c",
+          "it": "13676b7bd7570d25cffc5ac40bf43dafb6f2d0494b25eae0d579d2dd2efbb210"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-ganasce-magnetiche-rarity-l",
       "familyId": "weapon-designed-metallic-ganasce-magnetiche",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "magnetic-grapple",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-ganasce-magnetiche-rarity-l.png",
-      "sha256": "8725fbaa5eea6a57ec7bffe70dee68244b4e2e39054d22afa6a80489936cd0af",
-      "bytes": 13872715,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-ganasce-magnetiche-rarity-l.webp",
+      "sha256": "139367053649824881e87e58bc8f2fa73c6687e72ae6d4c42f7e80f430862a5b",
+      "bytes": 10103898,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "28d39c1be0cea4ac16cd28b79a81c5686e4eb6aade2d90780b8b8387852c02ef",
-      "previousActiveSha256": "11c2bb857e62921ea197984060916d9feffb9c282b5badf37de3bba870a19c36",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "139367053649824881e87e58bc8f2fa73c6687e72ae6d4c42f7e80f430862a5b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "139367053649824881e87e58bc8f2fa73c6687e72ae6d4c42f7e80f430862a5b",
+        "baseSha256": "33df4a9309152d9e8e912fc71b4000ed971eb9b922b11f1b52c3058eafcaa51a",
+        "previewSha256": "d93f6ab6085b7ece9dc92b4f2ac32ac9cc340144f7ed7340839afaaa9823de1d",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-ganasce-magnetiche-rarity-l.webp",
+        "sourceSha256": "edca8210fbd532f9653518a8163f620e0c2a5e3b2b518bdf5c44bb97e29ce8e7",
+        "textSha256": {
+          "en": "8b7dab00df191652816d04edf92b81a3a30fc107cb39e875bee7d91e5adab07d",
+          "it": "fcc08a2c3cc76a2e3060b749127cd6c1ac7166d9713644edea89056cbffc5438"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-collassatore-lega",
       "familyId": "weapon-designed-metallic-collassatore-lega",
-      "rarity": "Epica",
       "elementId": "metallic",
+      "rarity": "Epica",
       "kind": "alloy-collision",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-collassatore-lega.png",
-      "sha256": "e00a00b1081fe124f616c028476c04beda7cf3903c4c02a94a1dd09f23ad03e6",
-      "bytes": 12631680,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-collassatore-lega.webp",
+      "sha256": "67f06fdff61534af453c225351472ac45c1de35a9222e6c2b03132bd883d6838",
+      "bytes": 10110032,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "2fb36f456d80ddb230eb7da8aa938d84aa332e7817cd9a0c7234aaad587e403b",
-      "previousActiveSha256": "d423110bc47b9d81db66e55572402337e3679e7cc56517695dca93748fc628c1",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "67f06fdff61534af453c225351472ac45c1de35a9222e6c2b03132bd883d6838",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "67f06fdff61534af453c225351472ac45c1de35a9222e6c2b03132bd883d6838",
+        "baseSha256": "9423c0ef8ea6ba31886efd1fe128f8420a18c259ed8caa6b425827ed2ee27f73",
+        "previewSha256": "2020b8644be4f14d2f50e75affa6ff7c63aaabca310ba271a34ddede15901eed",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-collassatore-lega.webp",
+        "sourceSha256": "e3ae9d9dd9521dbe317cec0dbac110ea8c5b9a537eec8a8c063010bf5ad5275b",
+        "textSha256": {
+          "en": "727208dfdb700ef0a1980686efbd5a3e3397452193907e428786628dad484d31",
+          "it": "4758413e8898534d31cae7f23421aaeef890a466b8a6021bd112906b08a92fe1"
+        }
+      }
     },
     {
       "id": "weapon-designed-metallic-collassatore-lega-rarity-l",
       "familyId": "weapon-designed-metallic-collassatore-lega",
-      "rarity": "Leggendaria",
       "elementId": "metallic",
+      "rarity": "Leggendaria",
       "kind": "alloy-collision",
-      "path": "public/assets/fleet-weapon-fronts-red/weapon-designed-metallic-collassatore-lega-rarity-l.png",
-      "sha256": "fb4f077e8f77529f4ef8119bbb01f5267564756c9103abc51c543105be1ea02d",
-      "bytes": 13737850,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-collassatore-lega-rarity-l.webp",
+      "sha256": "151d7b0d2b5298812b50f5a838bec1aee070b64b576c4413688dd308e25c591f",
+      "bytes": 11325208,
       "dimensions": [
         3072,
         4608
       ],
-      "sourceApprovalSha256": "5c24afde21d7a423835c595bfdea4d1d98cc335318f3b99b1f7b6caf6b4b23fa",
-      "previousActiveSha256": "f82aefb3921f631f6d158e533c7427cc1b35ae7134fa530e99e82b82f2348e89",
-      "outsidePanelUnchanged": true,
-      "alphaUnchanged": true,
-      "protectedTextAndSymbolsUnchanged": true,
-      "mechanicsConfirmed": "3 own turns A/B; induction 20/40 cap"
+      "sourceApprovalSha256": "151d7b0d2b5298812b50f5a838bec1aee070b64b576c4413688dd308e25c591f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "151d7b0d2b5298812b50f5a838bec1aee070b64b576c4413688dd308e25c591f",
+        "baseSha256": "3771ba168279ccdf617ade5d8bd24b254a79343c9a35f7f031b49b03886055f5",
+        "previewSha256": "d5be1a8015dc4584f2496c2ac38241a28aadf241a9f5ecfbcf3981fa028c06d8",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-collassatore-lega-rarity-l.webp",
+        "sourceSha256": "ac25ac6b769d272e8129449f60ab5d5e831caad8fd63ee209de8139a40ed178e",
+        "textSha256": {
+          "en": "cc6af89f2f09acbac68bf7d83bf456f947efd36628e571017e459a6bc4eaacea",
+          "it": "100c2113709f6790af3d5589b6a913255dcffc87fac50b9445243b433687c6ab"
+        }
+      }
     },
     {
       "id": "weapon-designed-ionic-nucleo-folgore",
@@ -6878,6 +7047,303 @@
         "previewSha256": "21f101f1a0be9d6272fe741dd2c2a7ec08dc6b6060684789916726f515b0a438",
         "sourcePath": "asset-sources/robot-attack/light/light-photon-weave-rarity-l.webp",
         "sourceSha256": "a153c8d98a63487e3ed8abc6688828f7c0da4575f47322a494eec2085c5083ec"
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-rivetti-magnetici",
+      "familyId": "weapon-designed-metallic-rivetti-magnetici",
+      "elementId": "metallic",
+      "rarity": "Comune",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-rivetti-magnetici.webp",
+      "sha256": "1ce7a211990ba5bfd244a1b8a1a1efde4b5b2d73f42e395f63ecf9ca3f1e2845",
+      "bytes": 7727664,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "1ce7a211990ba5bfd244a1b8a1a1efde4b5b2d73f42e395f63ecf9ca3f1e2845",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1ce7a211990ba5bfd244a1b8a1a1efde4b5b2d73f42e395f63ecf9ca3f1e2845",
+        "baseSha256": "2e5d7fc571216150689053af586d1914da09a79271e787d3f6d757d91e07f056",
+        "previewSha256": "8af3cb7d2cc2dc5bfeeed00fc136a8f3252dcd2174ea1476810507814a15bbc1",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-rivetti-magnetici.webp",
+        "sourceSha256": "37dc600852b6a0e95b58c2b7fdfdbe11364250bd6980d61f84034c0ad848bcbe",
+        "textSha256": {
+          "en": "6c30d88385e1fe5262d652f7fbe180f04ab98d4641dbd45c1b6714f77c06ba1d",
+          "it": "a730fcc369c3bcdf4a913187980b21b7698b57356053a9be20dee50effb48b71"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-rivetti-magnetici-rarity-r",
+      "familyId": "weapon-designed-metallic-rivetti-magnetici",
+      "elementId": "metallic",
+      "rarity": "Rara",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-rivetti-magnetici-rarity-r.webp",
+      "sha256": "250d110c300d9aec8aa55e199f4dac3b4ab44655c53df3f7064359b51bb07811",
+      "bytes": 8823336,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "250d110c300d9aec8aa55e199f4dac3b4ab44655c53df3f7064359b51bb07811",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "250d110c300d9aec8aa55e199f4dac3b4ab44655c53df3f7064359b51bb07811",
+        "baseSha256": "18398f6495abf600daecca223d258d07cf77e9d7fd198688420df93bb66e99a4",
+        "previewSha256": "a9444c97b7845da2c00dc9b588f5d16bd1a733edbe7d028cdd76c02131dc318d",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-rivetti-magnetici-rarity-r.webp",
+        "sourceSha256": "f65abc9b8c1079ff431f791a10c775a7a027ea5c8f45c3fa3eb505e354ddbcba",
+        "textSha256": {
+          "en": "538940b95a8b4890b7c6a1affa19ce27aa92398cc9f24d9c7d7210461db5129d",
+          "it": "522dcbace906dc42f5f6b8497c478d4cfcc0bf9b611b7a41df425f9814cf7b78"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-rivetti-magnetici-rarity-e",
+      "familyId": "weapon-designed-metallic-rivetti-magnetici",
+      "elementId": "metallic",
+      "rarity": "Epica",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-rivetti-magnetici-rarity-e.webp",
+      "sha256": "62c7d97d9e6a3e47f14c3fe1e1e2394b34dcd84274f4eca069ea48a12d74ed09",
+      "bytes": 8491790,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "62c7d97d9e6a3e47f14c3fe1e1e2394b34dcd84274f4eca069ea48a12d74ed09",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "62c7d97d9e6a3e47f14c3fe1e1e2394b34dcd84274f4eca069ea48a12d74ed09",
+        "baseSha256": "a0c0a07a86006326c8b49b5659986a0df2b59750e5833eb9d6b6bdc00421a2da",
+        "previewSha256": "2a7d44831350e6437fa44fa048b26424f1b27c8430552f2af70ff2b244e52f38",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-rivetti-magnetici-rarity-e.webp",
+        "sourceSha256": "4f5306bbc2c4dbd2117445dad10e6c3d231b83f80abde6222757f095a9da97fa",
+        "textSha256": {
+          "en": "9f0de2e15bb5218e4d6af5bded4688e5493bb3e21d74e070fe178ce35452d4ac",
+          "it": "08df338b0f5a199cc03422e1868aa00d48ce0cd35edcaaf90eb496e85ff365a9"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-rivetti-magnetici-rarity-l",
+      "familyId": "weapon-designed-metallic-rivetti-magnetici",
+      "elementId": "metallic",
+      "rarity": "Leggendaria",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-rivetti-magnetici-rarity-l.webp",
+      "sha256": "860a54fa00ad9c350d1e5109dd4e729308deeb3d5c0623066577316acda9f76f",
+      "bytes": 9492906,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "860a54fa00ad9c350d1e5109dd4e729308deeb3d5c0623066577316acda9f76f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "860a54fa00ad9c350d1e5109dd4e729308deeb3d5c0623066577316acda9f76f",
+        "baseSha256": "2c307cf1ebfda61173fafc5745355f7213efca7861a44c533babdee69ab2b24a",
+        "previewSha256": "30b62c190628af0e7f93efb3e67dda3ac4072a74c5175ad12dfde2f77a78da97",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-rivetti-magnetici-rarity-l.webp",
+        "sourceSha256": "25b43e0c22d310fec23bb240d6c84b94a7006aef166ce5078e8903be8634e95c",
+        "textSha256": {
+          "en": "1ef955493d5f468c5a16ae3d70def46aadfc01b47309b4fd43acd2c16367ab95",
+          "it": "13886b9d5ee75864df83e269e22470a9ed2483c1053034125e53283bcba19915"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-obice-pioggia-schegge",
+      "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "elementId": "metallic",
+      "rarity": "Comune",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-obice-pioggia-schegge.webp",
+      "sha256": "b3ee435b9216601837a5387f3585f21ed6737077842f63d8d3364d6d3c8d6ccf",
+      "bytes": 9525776,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b3ee435b9216601837a5387f3585f21ed6737077842f63d8d3364d6d3c8d6ccf",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b3ee435b9216601837a5387f3585f21ed6737077842f63d8d3364d6d3c8d6ccf",
+        "baseSha256": "a573bdf3135e7a3be8fcec4cfbeb85a1ae92746390264d5d1499ce9ef1e2c43e",
+        "previewSha256": "292440a448ae09800687f69aaff58500bb993ce5f02f6cf2c604801e9b83ee20",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-obice-pioggia-schegge.webp",
+        "sourceSha256": "6dfa63d3bf6a2abe8d8942e09efc6a680df3e61a8dc498feb44dc955c5c3a491",
+        "textSha256": {
+          "en": "1adee7e9d6ac25d7d60756fa1a4228bc397343abee3d9a96119d4620ba387128",
+          "it": "3cc80d2c9516b3f6754585819c8b54cdbb87316105b2ee5e1c27ba4800da666c"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-r",
+      "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "elementId": "metallic",
+      "rarity": "Rara",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-obice-pioggia-schegge-rarity-r.webp",
+      "sha256": "2983e1cbc0631bfba2be2bd3974ea4e450d1df8f02bd1a086d9b2540535df70e",
+      "bytes": 9980516,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "2983e1cbc0631bfba2be2bd3974ea4e450d1df8f02bd1a086d9b2540535df70e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2983e1cbc0631bfba2be2bd3974ea4e450d1df8f02bd1a086d9b2540535df70e",
+        "baseSha256": "fe5f4c036cf7ed05354c4149e19abe63721e9f4a2401cbfadf857dda898acb69",
+        "previewSha256": "8b637bf808f4d7f67c5b8bc00b27b950faa93aeb515563e348f45c05e2072c30",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-obice-pioggia-schegge-rarity-r.webp",
+        "sourceSha256": "d1525aa44103fbf4f62592367ecd2beed450f7576e42199d6a7117735b1378c1",
+        "textSha256": {
+          "en": "561250956f661a4989c194dc5004b8c990c921b9e2fe398aafaccb3880a7db30",
+          "it": "118987106c2d82c37475dc75f2a4d00ea4a7712f764a6741547d30f59e2a054d"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-e",
+      "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "elementId": "metallic",
+      "rarity": "Epica",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-obice-pioggia-schegge-rarity-e.webp",
+      "sha256": "4b5170af1ed3445ac276afcee08afb420287698d15e323c1a5dea24f79393fb2",
+      "bytes": 9742532,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "4b5170af1ed3445ac276afcee08afb420287698d15e323c1a5dea24f79393fb2",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "4b5170af1ed3445ac276afcee08afb420287698d15e323c1a5dea24f79393fb2",
+        "baseSha256": "3ce3823f10a712a6a3ae6134475ac855749e90206be5fc3078423a8d3a725e91",
+        "previewSha256": "22ba440977c4f56e70c11173e1c8a5a83215a6df381cf068993058b0828e5950",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-obice-pioggia-schegge-rarity-e.webp",
+        "sourceSha256": "f0a2621e2598e1ff62aef4dd0ae641380bdb49994b2d64e01ffdee8ae60789c9",
+        "textSha256": {
+          "en": "0f0740d90f1e9ce6ee1fb60b9e383798b3c1d46b62017b522aa108d6bd074008",
+          "it": "1fa7738b76d230fc659de6308c7db30338a95216c31cc6576412587ea8169e48"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-l",
+      "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "elementId": "metallic",
+      "rarity": "Leggendaria",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-obice-pioggia-schegge-rarity-l.webp",
+      "sha256": "d05efa8a8a1ccdf78a9b08c2903bfdbfa86eafdfc189d82a3a0261f2744dfd5d",
+      "bytes": 10878050,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "d05efa8a8a1ccdf78a9b08c2903bfdbfa86eafdfc189d82a3a0261f2744dfd5d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "d05efa8a8a1ccdf78a9b08c2903bfdbfa86eafdfc189d82a3a0261f2744dfd5d",
+        "baseSha256": "4ac52c935f2b98e9a5ae9f0b131475f6b50fb19e92c6863ab18ad066be0a6001",
+        "previewSha256": "7a587e67f752ad3932d5a14682e374aa5d2987f638f3db9a29f1ac34bd4ca923",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-obice-pioggia-schegge-rarity-l.webp",
+        "sourceSha256": "f9f6462a123c21d1b7ff981ad6a9048d06979a30665f0e74b0cafefacfe0394d",
+        "textSha256": {
+          "en": "d0176636da5a03bda889c8cbd046e199bd2efd1db304ec0dda0d54240e92df67",
+          "it": "d6012d5ce24a3a4536aae9518a61dee377c938fae6d30b23d5a2fb2db4e675aa"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-impatto-comandante",
+      "familyId": "weapon-designed-metallic-impatto-comandante",
+      "elementId": "metallic",
+      "rarity": "Rara",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-impatto-comandante.webp",
+      "sha256": "ab17b5822e43f836c46adf68c6c5f1fade7494b2a214d0b4ff24369739b75417",
+      "bytes": 9108574,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "ab17b5822e43f836c46adf68c6c5f1fade7494b2a214d0b4ff24369739b75417",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ab17b5822e43f836c46adf68c6c5f1fade7494b2a214d0b4ff24369739b75417",
+        "baseSha256": "dbbaa5f015077c819a9e4b1f8276502d6da916609295d236a4220265cacd4b4b",
+        "previewSha256": "e3dcbfff17969472a451b21dc1aff9e3e082d0e920e49e279a6f487a9ae15207",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-impatto-comandante.webp",
+        "sourceSha256": "d0eceecb6b790b5e3b83f9291d6474e25c25a4b5943d32f1ec6938a85d56526e",
+        "textSha256": {
+          "en": "5d15d325c38c7b3014470eb688261b618c0988f2285914f362936629c635e903",
+          "it": "c1f5b70af9e52eb515c52c865c2e45251713c9f20a3ddabce59d6aec209fccfa"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-impatto-comandante-rarity-e",
+      "familyId": "weapon-designed-metallic-impatto-comandante",
+      "elementId": "metallic",
+      "rarity": "Epica",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-impatto-comandante-rarity-e.webp",
+      "sha256": "9fdf45f0224bb9f537a00e0b7cd880323314d8996bcc44569c92e64f1e3eec89",
+      "bytes": 10013010,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "9fdf45f0224bb9f537a00e0b7cd880323314d8996bcc44569c92e64f1e3eec89",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "9fdf45f0224bb9f537a00e0b7cd880323314d8996bcc44569c92e64f1e3eec89",
+        "baseSha256": "a574e50b1c2e6847bd774289f4c9cb1a22971c75c4cd834866cc5334987ecdd3",
+        "previewSha256": "d856441ed31102c106b2812fd122f1cc83e8c7703a9a6dcc3e2321b4dfe4f652",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-impatto-comandante-rarity-e.webp",
+        "sourceSha256": "defb114cc2219e671679670c1ce691f9e5b062112cd064e29969bad920b6189a",
+        "textSha256": {
+          "en": "9a9ceb9c91d9e68d6f8f6160741d2885e468d065efd6bdd1c51502fe48428df8",
+          "it": "6a30218db3b7ca66040946ee6ea808f104d9befc404efa12d341d7d287142e2e"
+        }
+      }
+    },
+    {
+      "id": "weapon-designed-metallic-impatto-comandante-rarity-l",
+      "familyId": "weapon-designed-metallic-impatto-comandante",
+      "elementId": "metallic",
+      "rarity": "Leggendaria",
+      "kind": "legacy-pulse",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-metallic-impatto-comandante-rarity-l.webp",
+      "sha256": "db9728ba1a2eb3bc90a1af948e07f31599dff3e68e83b78f72a771f3a09e609d",
+      "bytes": 10000086,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "db9728ba1a2eb3bc90a1af948e07f31599dff3e68e83b78f72a771f3a09e609d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "db9728ba1a2eb3bc90a1af948e07f31599dff3e68e83b78f72a771f3a09e609d",
+        "baseSha256": "94eed4350cc172f428b23fb42a98844778274289cf67d050a189446a1ccc2728",
+        "previewSha256": "fae4dd3bc7fcb1f58ec639fb0373317cbf564294a6a4c13f9ced4f3364f0d120",
+        "sourcePath": "asset-sources/robot-attack/metal/weapon-designed-metallic-impatto-comandante-rarity-l.webp",
+        "sourceSha256": "c9e263f5cd3175ccbee36aaea6e140cc7fbe5c4c2448a19352b1b623c41e7734",
+        "textSha256": {
+          "en": "d9b667028cce7f93d5227f0b64a0e3a88240eb2887692e236ecdd2258fe2e472",
+          "it": "6b9f807d6282771d1e09810d9d6c4551ea1d9cea9ce6913dde691b2d4e8fe50e"
+        }
       }
     }
   ],

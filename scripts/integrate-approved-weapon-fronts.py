@@ -11,7 +11,12 @@ BOX=(300,3050,2772,4140)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     work=Path(sys.argv[1]);manifest=json.loads((work/'manifest-carte.json').read_text());rows=[]
+    assert len(manifest['cards']) == 32
+    registry = json.loads((ROOT/'src/fleetNext/approvedWeaponIntegration.json').read_text())
+    converted = {c['id'] for c in registry['cards'] if c['elementId'] == 'metallic' and c.get('robotAttack')}
     for c in manifest['cards']:
+        if c['id'] in converted:
+            continue
         assert c['kind'] not in ('magnetic-grapple','alloy-collision')
         name=c['id']+'.png';metal=c['elementId']=='metallic'
         if metal:source=work/'fronti-arancio'/name
@@ -48,7 +53,6 @@ def main():
             assert np.array_equal(check[:,:,3],a[:,:,3])
         rows.append({'id':c['id'],'familyId':c['familyId'],'rarity':c['rarity'],'elementId':c['elementId'],'kind':c['kind'],'path':str(relative),'sha256':sha(dest),'bytes':dest.stat().st_size,'dimensions':[3072,4608],'sourceApprovalSha256':sha(source),'previousActiveSha256':before_hash,'outsidePanelUnchanged':True,'alphaUnchanged':True,'protectedTextAndSymbolsUnchanged':True})
         print(c['id'],dest.stat().st_size,flush=True)
-    assert len(rows)==32
     (work/'asset-manifest.json').write_text(json.dumps(rows,indent=2))
     print('32 fronti completi inseriti e verificati',flush=True)
 if __name__=='__main__':main()
