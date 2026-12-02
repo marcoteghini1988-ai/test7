@@ -1,0 +1,174 @@
+# Catalogo di conversione Robot Attack
+
+Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie dalle carte giocabili contando separatamente le rarità. Il registro segue gli ID effettivi di `CURRENT_WEAPON_CARDS`, i fronti restituiti da `officialWeaponFacePath` e le conversioni indicate in `approvedWeaponIntegration.json`.
+
+| Elemento | Famiglie | Carte con evoluzioni | Fronti ufficiali disponibili | Fronti robot integrati | Fronti robot da integrare |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fuoco | 11 | 30 | 30 | 30 | 0 |
+| Ghiaccio | 10 | 35 | 35 | 0 | 35 |
+| Vento | 10 | 30 | 30 | 30 | 0 |
+| Ombra | 8 | 27 | 27 | 0 | 27 |
+| Acqua | 10 | 30 | 17 | 0 | 30 |
+| Metallo | 11 | 33 | 22 | 0 | 33 |
+| Fulmine | 13 | 40 | 31 | 0 | 40 |
+| Terra | 10 | 33 | 33 | 33 | 0 |
+| Luce | 8 | 24 | 0 | 0 | 24 |
+| Gravità | 8 | 22 | 22 | 22 | 0 |
+| **Totale** | **99** | **304** | **247** | **115** | **189** |
+
+Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
+
+I nomi delle famiglie riprendono il catalogo. Gli 11 nomi propri dei robot Fuoco sono da concordare, uno per famiglia e condiviso dalle evoluzioni.
+
+Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Fronte** un fronte ufficiale da convertire, **Catalogo** una carta presente solo con la rappresentazione generica. Il trattino indica una rarità assente per quella famiglia.
+
+## Fuoco
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Incandescent Core Cannon | `weapon-confirmed-plasma-nucleo` | Robot | Robot | Robot | Robot |
+| MAGMATIC MORTAR | `weapon-designed-plasma-mortaio-magmatico` | — | Robot | Robot | Robot |
+| SVARQUENDICA TURBINE | `weapon-designed-plasma-inceneritore-rotante` | — | — | Robot | Robot |
+| Binary Overload Cannon | `weapon-designed-plasma-sistema-binario` | — | — | — | Robot |
+| Thermophagic Coupler Cannon | `weapon-designed-plasma-accoppiatore-termofagico` | — | — | Robot | Robot |
+| Pressurized Crucible Howitzer | `weapon-designed-plasma-obice-crogiolo` | — | Robot | Robot | Robot |
+| Three-Nozzle Thermal Battery | `weapon-designed-plasma-batteria-tre-ugelli` | — | Robot | Robot | Robot |
+| Fan-Shaped Flamethrower | `weapon-designed-plasma-lanciafiamme-ventaglio` | Robot | Robot | Robot | Robot |
+| Pyroclastic Targeting Turret | `weapon-designed-plasma-torretta-piroclastica` | — | Robot | Robot | Robot |
+| Pyroballistic Capacitor Cannon | `weapon-designed-plasma-condensatore-pirobalistico` | — | Robot | Robot | Robot |
+| Fragment-Fed Cannon | `weapon-memory-plasma` | — | — | Robot | Robot |
+
+## Ghiaccio
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Frozen Mist Ballista | `weapon-new-cryogenic-03` | Fronte | Fronte | Fronte | Fronte |
+| Inverted Rime Darter | `weapon-new-cryogenic-05` | — | Fronte | Fronte | Fronte |
+| Glacial Piston Turret | `weapon-confirmed-cryogenic-pistoni` | Fronte | Fronte | Fronte | Fronte |
+| Polar Fragment Howitzer | `weapon-confirmed-cryogenic-obice-polare` | Fronte | Fronte | Fronte | Fronte |
+| Rime Discharge Battery | `weapon-confirmed-cryogenic-scarica-brina` | — | — | Fronte | Fronte |
+| Black Winter Piercer | `weapon-designed-cryogenic-ago-inverno-nero` | Fronte | Fronte | Fronte | Fronte |
+| Glacial Condensation Cannon | `weapon-designed-cryogenic-cannone-condensazione` | Fronte | Fronte | Fronte | Fronte |
+| Polar Dart Battery | `weapon-designed-cryogenic-batteria-dardi-polari` | Fronte | Fronte | Fronte | Fronte |
+| Boreal Accelerator Cannon | `weapon-designed-cryogenic-acceleratore-boreale` | — | Fronte | Fronte | Fronte |
+| Cryogenic Pulse Compression Cannon | `weapon-designed-cryogenic-compressore-impulso` | — | Fronte | Fronte | Fronte |
+
+## Vento
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| LAMELLAR PRESSURE LANCE | `weapon-base-aerial-01` | Robot | Robot | Robot | Robot |
+| TWIN TURBINE VORTEX CANNON | `weapon-base-aerial-02` | Robot | Robot | Robot | Robot |
+| BOREAL AIRSPIKE LAUNCHER | `weapon-base-aerial-03` | — | Robot | Robot | Robot |
+| SQUALL CYCLOREACTOR | `weapon-transferred-aerial-cicloreattore` | — | — | Robot | Robot |
+| CYCLONIC VORTEX GENERATOR | `weapon-design-20261126-aerial-vortici-ciclonici` | — | — | Robot | Robot |
+| WIND THRUST TURBINE | `weapon-design-20261126-aerial-spinta-eolica` | — | Robot | Robot | Robot |
+| COSMIC PRESSURE BOOM | `weapon-design-20261126-aerial-boato-cosmico` | — | Robot | Robot | Robot |
+| KINETIC WAKE CONVERTER | `weapon-design-20261126-aerial-convertitore-cinetico` | — | Robot | Robot | Robot |
+| HARMONIC PRESSURE HARP | `weapon-design-20261201-aerial-harmonic-pressure-harp` | — | Robot | Robot | Robot |
+| VENTURI WAKE SHEAR | `weapon-design-20261201-aerial-venturi-wake-shear` | — | Robot | Robot | Robot |
+
+## Ombra
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Antilight Piercer | `weapon-base-void-01` | Fronte | Fronte | Fronte | Fronte |
+| Black Ash Cannon | `weapon-base-void-02` | Fronte | Fronte | Fronte | Fronte |
+| Fractured Eclipse Blade | `weapon-base-void-03` | Fronte | Fronte | Fronte | Fronte |
+| Deep Twilight Rifle | `weapon-base-void-04` | — | Fronte | Fronte | Fronte |
+| Quantum Eclipse Launcher | `weapon-design-20261126-void-eclissi-quantistica` | — | Fronte | Fronte | Fronte |
+| Vital Inversion Disruptor | `weapon-design-20261126-void-inversione-vitale` | — | Fronte | Fronte | Fronte |
+| Parasite Drone | `weapon-design-20261126-void-drone-parassita` | — | Fronte | Fronte | Fronte |
+| Dark Matter Extractor | `weapon-design-20261126-void-estrattore-materia-oscura` | — | Fronte | Fronte | Fronte |
+
+## Acqua
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Abyssal Compression Cannon | `weapon-confirmed-refrigerant-compression` | Fronte | Fronte | Fronte | Fronte |
+| Twin Hydroballistic Battery | `weapon-confirmed-refrigerant-gemellata` | — | Fronte | Fronte | Fronte |
+| Dual-Feed Water Cannon | `weapon-designed-refrigerant-idrocannone-doppia-mandata` | — | Fronte | Fronte | Fronte |
+| Hydrotracking Turret | `weapon-designed-refrigerant-torretta-crioguidata` | — | Fronte | Fronte | Fronte |
+| Cannone di Bassa Marea | `weapon-designed-refrigerant-bassa-marea` | — | Catalogo | Catalogo | Catalogo |
+| Cannone di Alta Marea | `weapon-designed-refrigerant-alta-marea` | — | — | Catalogo | Catalogo |
+| Tidal Fan Diffuser | `weapon-designed-refrigerant-diffusore-marea` | — | Fronte | Fronte | Fronte |
+| Abyssal Hydraulic Ram | `weapon-designed-refrigerant-ariete-fosse` | — | Fronte | Catalogo | Catalogo |
+| Condotto di Marea Laterale | `weapon-design-20261126-refrigerant-marea-laterale` | — | Catalogo | Catalogo | Catalogo |
+| Disgregatore di Pressione Isobarica | `weapon-design-20261126-refrigerant-pressione-isobarica` | — | Catalogo | Catalogo | Catalogo |
+
+## Metallo
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Maglio Ferrogravitazionale | `weapon-confirmed-metallic-maglio` | Fronte | Fronte | Fronte | Fronte |
+| Cannone a Slitta d'Acciaio | `weapon-confirmed-metallic-slitta` | Fronte | Fronte | Fronte | Fronte |
+| Artiglieria delle Schegge Erranti | `weapon-designed-metallic-artiglieria-schegge` | — | Fronte | Fronte | Fronte |
+| Artiglieria Termobalistica di Recupero | `weapon-designed-metallic-recuperatore-termobalistico` | — | — | Fronte | Fronte |
+| Batteria di Rivetti Magnetici | `weapon-designed-metallic-rivetti-magnetici` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Obice a Pioggia di Schegge | `weapon-designed-metallic-obice-pioggia-schegge` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Arpioni a Ganasce Magnetiche | `weapon-designed-metallic-ganasce-magnetiche` | — | Fronte | Fronte | Fronte |
+| Cannone Collassatore di Lega | `weapon-designed-metallic-collassatore-lega` | — | — | Fronte | Fronte |
+| Frantumatore a Induzione | `weapon-designed-metallic-frantumatore-induzione` | — | — | Fronte | Fronte |
+| Perforatore a Cascata | `weapon-designed-metallic-perforatore-cascata` | — | — | Fronte | Fronte |
+| Impattatore di Arqevrasto | `weapon-designed-metallic-impatto-comandante` | — | Catalogo | Catalogo | Catalogo |
+
+## Fulmine
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Cannone a Pettine Ionico di Vega | `weapon-base-ionic-01` | Fronte | Fronte | Fronte | Fronte |
+| Lanciadardi a Spirale di Tesla | `weapon-base-ionic-02` | Fronte | Fronte | Fronte | Fronte |
+| Sferzatore Ionico di Rame Lunare | `weapon-base-ionic-03` | Fronte | Fronte | Fronte | Fronte |
+| Cannone del Lampo Bianco | `weapon-base-ionic-04` | — | Fronte | Fronte | Fronte |
+| Growing Thunder Core Cannon | `weapon-designed-ionic-nucleo-folgore` | — | Fronte | Fronte | Fronte |
+| Ionic Assault Probe | `weapon-designed-ionic-sonda-ionica` | Fronte | Fronte | Fronte | Fronte |
+| Fulminant Impactor | `weapon-designed-ionic-martello-tuono` | — | Fronte | Fronte | Fronte |
+| Ionic Command Lance | `weapon-designed-ionic-lancia-comando-ionico` | — | Fronte | Fronte | Fronte |
+| Stellar Storm Capacitor Cannon | `weapon-designed-ionic-condensatore-tempesta` | — | — | Fronte | Fronte |
+| QUERVALDISSIO CANNON | `weapon-designed-ionic-giudizio-temporale` | — | — | — | Fronte |
+| Cannone Acceleratore Trifase I (nome provvisorio) | `weapon-sequence-1` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Cannone Acceleratore Trifase II (nome provvisorio) | `weapon-sequence-2` | — | Catalogo | Catalogo | Catalogo |
+| Cannone Acceleratore Trifase III (nome provvisorio) | `weapon-sequence-3` | — | — | Catalogo | Catalogo |
+
+## Terra
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Lanciagruppi di Selce | `weapon-base-mineral-01` | Robot | Robot | Robot | Robot |
+| Battipalo di Magnetite | `weapon-base-mineral-02` | Robot | Robot | Robot | Robot |
+| Obice della Crosta Spaccata | `weapon-base-mineral-03` | — | Robot | Robot | Robot |
+| Sputacristalli di Sirio | `weapon-transferred-mineral-sirio` | Robot | Robot | Robot | Robot |
+| Generatore Sismico Tettonico | `weapon-design-20261126-mineral-sismico-tettonico` | — | Robot | Robot | Robot |
+| Generatore di Tempeste Silicee | `weapon-design-20261126-mineral-tempeste-silicee` | — | Robot | Robot | Robot |
+| Lanciatore di Macigni Tettonici | `weapon-design-20261126-mineral-macigni-tettonici` | — | Robot | Robot | Robot |
+| Collettore di Frammenti Minerali | `weapon-design-20261126-mineral-collettore-frammenti` | — | Robot | Robot | Robot |
+| Morsa degli Strati | `weapon-design-20261202-mineral-stratal-clamp` | — | Robot | Robot | Robot |
+| Trama delle Faglie di Quarzo | `weapon-design-20261202-mineral-quartz-fault-loom` | — | Robot | Robot | Robot |
+
+La famiglia 7 usa la vipera di basalto nelle tre rarità. La Morsa colpisce lo stesso bersaglio in due turni propri. I danni nominali dei due colpi sono **24/16**, **34/22** e **44/29 HP**. La Trama colpisce una volta per **28**, **39** o **51 HP**. Epica e Leggendaria seguono la progressione HP delle armi rispetto alla Rara. Il bilanciamento PvP e la sinergia con i Personaggi restano aperti.
+
+## Luce
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Raggio Tracciante di Eliotropio | `weapon-base-radiant-01` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Batteria a Ventaglio di Fotoni Curvi | `weapon-base-radiant-02` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Cannone Incisore dell'Alba | `weapon-base-radiant-03` | Catalogo | Catalogo | Catalogo | Catalogo |
+| Cannone ad Anello del Sole Spezzato | `weapon-base-radiant-04` | — | Catalogo | Catalogo | Catalogo |
+| Cannone a Concentrazione Solare | `weapon-design-20261126-radiant-concentrazione-solare` | — | — | Catalogo | Catalogo |
+| Emettitore di Fotoni Riflessi | `weapon-design-20261126-radiant-fotoni-riflessi` | — | Catalogo | Catalogo | Catalogo |
+| Replicatore Olografico | `weapon-design-20261126-radiant-replicatore-olografico` | — | — | Catalogo | Catalogo |
+| Proiettore Olografico | `weapon-design-20261126-radiant-proiettore-olografico` | — | — | Catalogo | Catalogo |
+
+## Gravità
+
+| Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
+| --- | --- | --- | --- | --- | --- |
+| Martello a Massa Piegata | `weapon-base-gravity-01` | Robot | Robot | Robot | Robot |
+| Cannone Fusore a Orbite Gemelle | `weapon-base-gravity-02` | Robot | Robot | Robot | Robot |
+| Emettitore a Catenaria di Distorsione | `weapon-base-gravity-03` | Robot | Robot | Robot | Robot |
+| Obice a Compressione Assiale | `weapon-base-gravity-04` | — | Robot | Robot | Robot |
+| Generatore di Massa Inerziale | `weapon-design-20261126-gravity-massa-inerziale` | — | — | Robot | Robot |
+| Implosore a Singolarità | `weapon-design-20261126-gravity-implosore-singolarita` | — | — | Robot | Robot |
+| Generatore di Oscurità Gravitazionale | `weapon-design-20261126-gravity-oscurita-gravitazionale` | — | — | Robot | Robot |
+| Amplificatore Ombriscarto | `weapon-design-20261126-gravity-tenebre-infinite` | — | — | — | Robot |

@@ -1,0 +1,1160 @@
+{
+  "weapon-base-aerial-01": {
+    "en": {
+      "title": [
+        "LAMELLAR",
+        "PRESSURE LANCE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "COMMON",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "11 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "LANCIA DI PRESSIONE",
+        "LAMELLARE"
+      ],
+      "titleSize": 91,
+      "category": "ROBOT ATTACK",
+      "rarity": "COMUNE",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "11 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 TAGLIO D'ARIA"
+    }
+  },
+  "weapon-base-aerial-01-rarity-r": {
+    "en": {
+      "title": [
+        "LAMELLAR",
+        "PRESSURE LANCE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "29 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "LANCIA DI PRESSIONE",
+        "LAMELLARE"
+      ],
+      "titleSize": 91,
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "29 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 TAGLIO D'ARIA"
+    }
+  },
+  "weapon-base-aerial-01-rarity-e": {
+    "en": {
+      "title": [
+        "LAMELLAR",
+        "PRESSURE LANCE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "70 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "LANCIA DI PRESSIONE",
+        "LAMELLARE"
+      ],
+      "titleSize": 91,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "70 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 TAGLIO D'ARIA"
+    }
+  },
+  "weapon-base-aerial-01-rarity-l": {
+    "en": {
+      "title": [
+        "LAMELLAR",
+        "PRESSURE LANCE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "98 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "LANCIA DI PRESSIONE",
+        "LAMELLARE"
+      ],
+      "titleSize": 91,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "98 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 TAGLIO D'ARIA"
+    }
+  },
+  "weapon-base-aerial-02": {
+    "en": {
+      "title": [
+        "TWIN TURBINE",
+        "VORTEX CANNON"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "COMMON",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "15 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 VORTEX"
+    },
+    "it": {
+      "title": [
+        "CANNONE VORTICATORE",
+        "A DOPPIA TURBINA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "COMUNE",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "15 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 VORTICE"
+    }
+  },
+  "weapon-base-aerial-02-rarity-r": {
+    "en": {
+      "title": [
+        "TWIN TURBINE",
+        "VORTEX CANNON"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "38 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 VORTEX"
+    },
+    "it": {
+      "title": [
+        "CANNONE VORTICATORE",
+        "A DOPPIA TURBINA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "38 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 VORTICE"
+    }
+  },
+  "weapon-base-aerial-02-rarity-e": {
+    "en": {
+      "title": [
+        "TWIN TURBINE",
+        "VORTEX CANNON"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "90 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 VORTEX"
+    },
+    "it": {
+      "title": [
+        "CANNONE VORTICATORE",
+        "A DOPPIA TURBINA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "90 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 VORTICE"
+    }
+  },
+  "weapon-base-aerial-02-rarity-l": {
+    "en": {
+      "title": [
+        "TWIN TURBINE",
+        "VORTEX CANNON"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "128 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 VORTEX"
+    },
+    "it": {
+      "title": [
+        "CANNONE VORTICATORE",
+        "A DOPPIA TURBINA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "128 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 VORTICE"
+    }
+  },
+  "weapon-base-aerial-03": {
+    "en": {
+      "title": [
+        "BOREAL AIRSPIKE",
+        "LAUNCHER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "33 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SPIKE"
+    },
+    "it": {
+      "title": [
+        "EMETTITORE A PUNTA",
+        "DI BORA"
+      ],
+      "titleSize": 89,
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "33 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 PUNTA D’ARIA"
+    }
+  },
+  "weapon-base-aerial-03-rarity-e": {
+    "en": {
+      "title": [
+        "BOREAL AIRSPIKE",
+        "LAUNCHER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "78 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SPIKE"
+    },
+    "it": {
+      "title": [
+        "EMETTITORE A PUNTA",
+        "DI BORA"
+      ],
+      "titleSize": 89,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "78 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 PUNTA D’ARIA"
+    }
+  },
+  "weapon-base-aerial-03-rarity-l": {
+    "en": {
+      "title": [
+        "BOREAL AIRSPIKE",
+        "LAUNCHER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "BASE DAMAGE",
+      "damage": "111 HP",
+      "defenseLabel": "DEFENSE / TERRAIN",
+      "defense": "APPLY",
+      "target": "1 TARGET",
+      "shot": "1 AIR SPIKE"
+    },
+    "it": {
+      "title": [
+        "EMETTITORE A PUNTA",
+        "DI BORA"
+      ],
+      "titleSize": 89,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO BASE",
+      "damage": "111 HP",
+      "defenseLabel": "DIFESE / TERRENO",
+      "defense": "APPLICABILI",
+      "target": "1 BERSAGLIO",
+      "shot": "1 PUNTA D’ARIA"
+    }
+  },
+  "weapon-transferred-aerial-cicloreattore": {
+    "en": {
+      "title": [
+        "SQUALL",
+        "CYCLOREACTOR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "3 TURNS",
+      "damageLabel": "DAMAGE / TURN",
+      "damage": "14/20/27 HP",
+      "defenseLabel": "HAND LOCK",
+      "defense": "2/3/4 SEC",
+      "target": "ENEMY FLEET",
+      "shot": "3 WAVES"
+    },
+    "it": {
+      "title": [
+        "CANNONE CICLOREATTORE",
+        "DI BORA"
+      ],
+      "titleSize": 84,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "3 TURNI",
+      "damageLabel": "DANNO / TURNO",
+      "damage": "14/20/27 HP",
+      "defenseLabel": "BLOCCO MANO",
+      "defense": "2/3/4 SEC",
+      "target": "FLOTTA NEMICA",
+      "shot": "3 ONDE"
+    }
+  },
+  "weapon-transferred-aerial-cicloreattore-rarity-l": {
+    "en": {
+      "title": [
+        "SQUALL",
+        "CYCLOREACTOR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "3 TURNS",
+      "damageLabel": "DAMAGE / TURN",
+      "damage": "19/30/39 HP",
+      "defenseLabel": "HAND LOCK",
+      "defense": "2/3/4 SEC",
+      "target": "ENEMY FLEET",
+      "shot": "3 WAVES"
+    },
+    "it": {
+      "title": [
+        "CANNONE CICLOREATTORE",
+        "DI BORA"
+      ],
+      "titleSize": 84,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "3 TURNI",
+      "damageLabel": "DANNO / TURNO",
+      "damage": "19/30/39 HP",
+      "defenseLabel": "BLOCCO MANO",
+      "defense": "2/3/4 SEC",
+      "target": "FLOTTA NEMICA",
+      "shot": "3 ONDE"
+    }
+  },
+  "weapon-design-20261126-aerial-vortici-ciclonici": {
+    "en": {
+      "title": [
+        "CYCLONIC VORTEX",
+        "GENERATOR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER DISCARD",
+      "damage": "3 HP / CARD",
+      "defenseLabel": "WIND COST",
+      "defense": "3 CHARGES",
+      "target": "ENEMY FLEET",
+      "shot": "1 CYCLONE"
+    },
+    "it": {
+      "title": [
+        "GENERATORE DI",
+        "VORTICI CICLONICI"
+      ],
+      "titleSize": 90,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SCARTO",
+      "damage": "3 HP / CARTA",
+      "defenseLabel": "COSTO VENTO",
+      "defense": "3 CARICHE",
+      "target": "FLOTTA NEMICA",
+      "shot": "1 CICLONE"
+    }
+  },
+  "weapon-design-20261126-aerial-vortici-ciclonici-rarity-l": {
+    "en": {
+      "title": [
+        "CYCLONIC VORTEX",
+        "GENERATOR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER DISCARD",
+      "damage": "4 HP / CARD",
+      "defenseLabel": "WIND COST",
+      "defense": "4 CHARGES",
+      "target": "ENEMY FLEET",
+      "shot": "1 CYCLONE"
+    },
+    "it": {
+      "title": [
+        "GENERATORE DI",
+        "VORTICI CICLONICI"
+      ],
+      "titleSize": 90,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SCARTO",
+      "damage": "4 HP / CARTA",
+      "defenseLabel": "COSTO VENTO",
+      "defense": "4 CARICHE",
+      "target": "FLOTTA NEMICA",
+      "shot": "1 CICLONE"
+    }
+  },
+  "weapon-design-20261126-aerial-spinta-eolica": {
+    "en": {
+      "title": [
+        "WIND THRUST",
+        "TURBINE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER SUPPORT",
+      "damage": "12 HP",
+      "defenseLabel": "WIND COST",
+      "defense": "1 CHARGE",
+      "target": "SUPPORTS",
+      "shot": "1 CROSSWIND"
+    },
+    "it": {
+      "title": [
+        "TURBINA A",
+        "SPINTA EOLICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SUPPORTO",
+      "damage": "12 HP",
+      "defenseLabel": "COSTO VENTO",
+      "defense": "1 CARICA",
+      "target": "SUPPORTI",
+      "shot": "1 RAFFICA"
+    }
+  },
+  "weapon-design-20261126-aerial-spinta-eolica-rarity-e": {
+    "en": {
+      "title": [
+        "WIND THRUST",
+        "TURBINE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER SUPPORT",
+      "damage": "20 HP",
+      "defenseLabel": "WIND COST",
+      "defense": "1 CHARGE",
+      "target": "SUPPORTS",
+      "shot": "1 CROSSWIND"
+    },
+    "it": {
+      "title": [
+        "TURBINA A",
+        "SPINTA EOLICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SUPPORTO",
+      "damage": "20 HP",
+      "defenseLabel": "COSTO VENTO",
+      "defense": "1 CARICA",
+      "target": "SUPPORTI",
+      "shot": "1 RAFFICA"
+    }
+  },
+  "weapon-design-20261126-aerial-spinta-eolica-rarity-l": {
+    "en": {
+      "title": [
+        "WIND THRUST",
+        "TURBINE"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER SUPPORT",
+      "damage": "30 HP",
+      "defenseLabel": "WIND COST",
+      "defense": "1 CHARGE",
+      "target": "SUPPORTS",
+      "shot": "1 CROSSWIND"
+    },
+    "it": {
+      "title": [
+        "TURBINA A",
+        "SPINTA EOLICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SUPPORTO",
+      "damage": "30 HP",
+      "defenseLabel": "COSTO VENTO",
+      "defense": "1 CARICA",
+      "target": "SUPPORTI",
+      "shot": "1 RAFFICA"
+    }
+  },
+  "weapon-design-20261126-aerial-boato-cosmico": {
+    "en": {
+      "title": [
+        "COSMIC PRESSURE",
+        "BOOM"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER COLLISION",
+      "damage": "55 HP",
+      "defenseLabel": "ALLY RECOIL",
+      "defense": "25 PCT",
+      "target": "MATCHED SHIPS",
+      "shot": "1 CHARGE"
+    },
+    "it": {
+      "title": [
+        "BOATO",
+        "COSMICO"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SCONTRO",
+      "damage": "55 HP",
+      "defenseLabel": "CONTRACCOLPO",
+      "defense": "25 PCT",
+      "target": "NAVI OPPOSTE",
+      "shot": "1 CARICA"
+    }
+  },
+  "weapon-design-20261126-aerial-boato-cosmico-rarity-e": {
+    "en": {
+      "title": [
+        "COSMIC PRESSURE",
+        "BOOM"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER COLLISION",
+      "damage": "85 HP",
+      "defenseLabel": "ALLY RECOIL",
+      "defense": "25 PCT",
+      "target": "MATCHED SHIPS",
+      "shot": "1 CHARGE"
+    },
+    "it": {
+      "title": [
+        "BOATO",
+        "COSMICO"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SCONTRO",
+      "damage": "85 HP",
+      "defenseLabel": "CONTRACCOLPO",
+      "defense": "25 PCT",
+      "target": "NAVI OPPOSTE",
+      "shot": "1 CARICA"
+    }
+  },
+  "weapon-design-20261126-aerial-boato-cosmico-rarity-l": {
+    "en": {
+      "title": [
+        "COSMIC PRESSURE",
+        "BOOM"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "PER COLLISION",
+      "damage": "120 HP",
+      "defenseLabel": "ALLY RECOIL",
+      "defense": "25 PCT",
+      "target": "MATCHED SHIPS",
+      "shot": "1 CHARGE"
+    },
+    "it": {
+      "title": [
+        "BOATO",
+        "COSMICO"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "PER SCONTRO",
+      "damage": "120 HP",
+      "defenseLabel": "CONTRACCOLPO",
+      "defense": "25 PCT",
+      "target": "NAVI OPPOSTE",
+      "shot": "1 CARICA"
+    }
+  },
+  "weapon-design-20261126-aerial-convertitore-cinetico": {
+    "en": {
+      "title": [
+        "KINETIC WAKE",
+        "CONVERTER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "RECOIL USED",
+      "damage": "100% RECOIL",
+      "defenseLabel": "REQUIRES",
+      "defense": "BOOM (RARE)",
+      "target": "1 TARGET",
+      "shot": "1 AIR PULSE"
+    },
+    "it": {
+      "title": [
+        "CONVERTITORE DI",
+        "ENERGIA CINETICA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "CONTRACCOLPO",
+      "damage": "100% RINCULO",
+      "defenseLabel": "RICHIEDE",
+      "defense": "BOATO (R)",
+      "target": "1 BERSAGLIO",
+      "shot": "1 IMPULSO"
+    }
+  },
+  "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e": {
+    "en": {
+      "title": [
+        "KINETIC WAKE",
+        "CONVERTER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "RECOIL USED",
+      "damage": "100% RECOIL",
+      "defenseLabel": "REQUIRES",
+      "defense": "BOOM (EPIC)",
+      "target": "1 TARGET",
+      "shot": "1 AIR PULSE"
+    },
+    "it": {
+      "title": [
+        "CONVERTITORE DI",
+        "ENERGIA CINETICA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "CONTRACCOLPO",
+      "damage": "100% RINCULO",
+      "defenseLabel": "RICHIEDE",
+      "defense": "BOATO (E)",
+      "target": "1 BERSAGLIO",
+      "shot": "1 IMPULSO"
+    }
+  },
+  "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l": {
+    "en": {
+      "title": [
+        "KINETIC WAKE",
+        "CONVERTER"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "RECOIL USED",
+      "damage": "100% RECOIL",
+      "defenseLabel": "REQUIRES",
+      "defense": "BOOM (LEGENDARY)",
+      "target": "1 TARGET",
+      "shot": "1 AIR PULSE"
+    },
+    "it": {
+      "title": [
+        "CONVERTITORE DI",
+        "ENERGIA CINETICA"
+      ],
+      "titleSize": 87,
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "CONTRACCOLPO",
+      "damage": "100% RINCULO",
+      "defenseLabel": "RICHIEDE",
+      "defense": "BOATO (L)",
+      "target": "1 BERSAGLIO",
+      "shot": "1 IMPULSO"
+    }
+  },
+  "weapon-design-20261201-aerial-harmonic-pressure-harp": {
+    "en": {
+      "title": [
+        "HARMONIC PRESSURE",
+        "HARP"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "30 HP",
+      "defenseLabel": "CHARACTER BONUS",
+      "defense": "15 HP",
+      "target": "1 TARGET",
+      "shot": "1 AIR WAVE"
+    },
+    "it": {
+      "title": [
+        "ARPA DI PRESSIONE",
+        "ARMONICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "30 HP",
+      "defenseLabel": "BONUS PERSON.",
+      "defense": "15 HP",
+      "target": "1 BERSAGLIO",
+      "shot": "1 ONDA D'ARIA"
+    }
+  },
+  "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e": {
+    "en": {
+      "title": [
+        "HARMONIC PRESSURE",
+        "HARP"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "72 HP",
+      "defenseLabel": "CHARACTER BONUS",
+      "defense": "30 HP",
+      "target": "1 TARGET",
+      "shot": "1 AIR WAVE"
+    },
+    "it": {
+      "title": [
+        "ARPA DI PRESSIONE",
+        "ARMONICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "72 HP",
+      "defenseLabel": "BONUS PERSON.",
+      "defense": "30 HP",
+      "target": "1 BERSAGLIO",
+      "shot": "1 ONDA D'ARIA"
+    }
+  },
+  "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l": {
+    "en": {
+      "title": [
+        "HARMONIC PRESSURE",
+        "HARP"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "105 HP",
+      "defenseLabel": "CHARACTER BONUS",
+      "defense": "45 HP",
+      "target": "1 TARGET",
+      "shot": "1 AIR WAVE"
+    },
+    "it": {
+      "title": [
+        "ARPA DI PRESSIONE",
+        "ARMONICA"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "105 HP",
+      "defenseLabel": "BONUS PERSON.",
+      "defense": "45 HP",
+      "target": "1 BERSAGLIO",
+      "shot": "1 ONDA D'ARIA"
+    }
+  },
+  "weapon-design-20261201-aerial-venturi-wake-shear": {
+    "en": {
+      "title": [
+        "VENTURI WAKE",
+        "SHEAR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARE",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "28 HP",
+      "defenseLabel": "HIT 2 (CHAR.)",
+      "defense": "14 HP",
+      "target": "1/2 TARGETS",
+      "shot": "AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "TAGLIO DI SCIA",
+        "VENTURI"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "RARA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "28 HP",
+      "defenseLabel": "COLPO 2 (PERS.)",
+      "defense": "14 HP",
+      "target": "1/2 BERSAGLI",
+      "shot": "TAGLIO D'ARIA"
+    }
+  },
+  "weapon-design-20261201-aerial-venturi-wake-shear-rarity-e": {
+    "en": {
+      "title": [
+        "VENTURI WAKE",
+        "SHEAR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPIC",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "65 HP",
+      "defenseLabel": "HIT 2 (CHAR.)",
+      "defense": "32 HP",
+      "target": "1/2 TARGETS",
+      "shot": "AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "TAGLIO DI SCIA",
+        "VENTURI"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "EPICA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "65 HP",
+      "defenseLabel": "COLPO 2 (PERS.)",
+      "defense": "32 HP",
+      "target": "1/2 BERSAGLI",
+      "shot": "TAGLIO D'ARIA"
+    }
+  },
+  "weapon-design-20261201-aerial-venturi-wake-shear-rarity-l": {
+    "en": {
+      "title": [
+        "VENTURI WAKE",
+        "SHEAR"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGENDARY",
+      "elementLabel": "ELEMENT",
+      "element": "WIND",
+      "durationLabel": "DURATION",
+      "duration": "1 TURN",
+      "damageLabel": "DAMAGE",
+      "damage": "95 HP",
+      "defenseLabel": "HIT 2 (CHAR.)",
+      "defense": "48 HP",
+      "target": "1/2 TARGETS",
+      "shot": "AIR SHEAR"
+    },
+    "it": {
+      "title": [
+        "TAGLIO DI SCIA",
+        "VENTURI"
+      ],
+      "category": "ROBOT ATTACK",
+      "rarity": "LEGGENDARIA",
+      "elementLabel": "ELEMENTO",
+      "element": "VENTO",
+      "durationLabel": "DURATA",
+      "duration": "1 TURNO",
+      "damageLabel": "DANNO",
+      "damage": "95 HP",
+      "defenseLabel": "COLPO 2 (PERS.)",
+      "defense": "48 HP",
+      "target": "1/2 BERSAGLI",
+      "shot": "TAGLIO D'ARIA"
+    }
+  }
+}
