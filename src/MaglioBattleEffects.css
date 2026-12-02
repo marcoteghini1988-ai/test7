@@ -122,3 +122,7 @@
  .es-math-scope .f3d-approved-layout .live-fighter .f3d-ship-hit {animation:none!important}
  @keyframes maglio-card-reduced {0%,100% {opacity:0}25%,75% {opacity:1}}
 }
+
+.es-math-scope .f3d-approved-layout .triphase-battle-effects {
+ position:absolute;inset:0;width:450px;height:800px;z-index:4;pointer-events:none;
+}

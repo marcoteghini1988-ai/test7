@@ -5,6 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {card, cardFacePath, cardPreviewFacePath, cardDisplayFacePath, weaponNextEvolution} from './fleetNext/rules.js';
 import {NEXT_WEAPON_COLLECTION_CARDS} from './fleetNext/nextDeckLoadout.js';
 import {localizedCardText, cardTextSvgContents} from './cardTextPresentation.js';
+import {weaponEffectProfile} from './maglioBattleVisuals.js';
 import registry from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
 
 const cards = NEXT_WEAPON_COLLECTION_CARDS.filter(def => def.elementId === 'ionic');
@@ -43,5 +44,13 @@ test('the 40 collectible Lightning cards load the approved HD art, hand previews
     const next = weaponNextEvolution(id);
     if (def.rarita === 'Leggendaria') assert.equal(next, null);
     else assert.equal(next.evolutionOf, id);
+  }
+});
+
+test('all 40 Lightning variants use the battle effect approved in the catalog', () => {
+  for (const {id} of cards) {
+    const profile = weaponEffectProfile(id);
+    assert.ok(profile?.approved, id);
+    assert.equal(profile.kind, rows.get(id).kind, id);
   }
 });

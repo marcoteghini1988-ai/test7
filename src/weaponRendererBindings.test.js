@@ -5,7 +5,8 @@ import ts from 'typescript';
 // A green combat suite does not execute React's animation effects. Check
 // their real bindings too: an absent import must not crash the live canvas.
 test('Live weapon renderers contain no unbound identifiers',()=>{
- const files=['EarthBattleEffects.jsx','earthBattleSpec.js','earthProjectiles.js','earthFields.js','earthMinerals.js','earthAudio.js','FireOverloadTransfers.jsx','CinematicWeaponEffects.jsx','MaglioBattleEffects.jsx','MaglioProjectileScene.jsx',
+ const files=['TriphaseBattleEffects.jsx','triphaseSpec.js','triphaseRenderer.js','triphaseAudio.js',
+  'EarthBattleEffects.jsx','earthBattleSpec.js','earthProjectiles.js','earthFields.js','earthMinerals.js','earthAudio.js','FireOverloadTransfers.jsx','CinematicWeaponEffects.jsx','MaglioBattleEffects.jsx','MaglioProjectileScene.jsx',
   'MetalWeaponProjectileScene.jsx','MagneticWeaponEffects.jsx','PrecisionWeaponEffects.jsx',
   'WeaponSalvoCardMarks.jsx','WeaponCardInteractions.jsx','IonicWeaponProjectileScene.jsx',
   'approvedProjectileEffects.js','ionicWeaponBattleVisuals.js','ionicWeaponSounds.js',

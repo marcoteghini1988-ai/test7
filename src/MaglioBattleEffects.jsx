@@ -41,6 +41,7 @@ import {batchWeaponVariant,BATCH_KINDS} from './weaponBatchSpec.js';
 import {cancelBatchWeaponSounds} from './weaponBatchAudio.js';
 import {fireOverloadVariant} from './fireOverloadSpec.js';
 import {cancelFireOverloadSounds} from './fireOverloadAudio.js';
+import TriphaseBattleEffects from './TriphaseBattleEffects.jsx';
 import EarthBattleEffects from './EarthBattleEffects.jsx';
 import FireOverloadTransfers from './FireOverloadTransfers.jsx';
 import './MaglioBattleEffects.css';
@@ -60,8 +61,11 @@ function targetForShot(root,shot){
 function placementTarget(root,side,ply,cardIds,id){
  const definition=card(id);
  if(definition?.effectSpec?.type==='deployMachine'){
-  const berth=projectMachineBerths(side,cardIds,ply).findIndex(entry=>!entry);
-  return root.querySelector(`[data-fleet-weapon-slot="${Math.max(0,berth)}"]`);
+  const previous=projectMachineBerths(side,cardIds,ply);
+  const next=projectMachineBerths(side,[...cardIds,id],ply);
+  const berth=next.findIndex((entry,i)=>entry?.pending&&entry.id===id&&
+   (!previous[i]?.pending||previous[i].id!==id));
+  return berth<0?null:root.querySelector(`[data-fleet-weapon-slot="${berth}"]`);
  }
  const current=projectFleetSlots(side,cardIds,'A');
  const next=projectFleetSlots(side,[...cardIds,id],'A');
@@ -233,6 +237,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   })}
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
+  <TriphaseBattleEffects paths={paths} startedAt={startedAt}/>
   <EarthBattleEffects paths={paths} startedAt={startedAt} originalSides={originalSides}/>
   <CinematicWeaponEffects paths={paths} events={events} originalSides={originalSides} shotStart={shotStart} startedAt={startedAt}/>
   <FireOverloadTransfers events={events} shots={shots} shotStart={shotStart} startedAt={startedAt} originalSides={originalSides} resolvedSides={resolvedSides}/>
@@ -252,8 +257,9 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
      data-impact-at-ms={start+profile.flightMs} data-projection="perspective-3d"
      data-visible-end={shot.who==='A'?'rear':'front'} data-weapon-kind={profile.kind}
      data-rarity={profile.rarity} data-sequence={profile.sequence}
+     data-triphase-chained={shot.triphaseChained ?? undefined} data-triphase-slot={shot.triphaseFeeds?.length?shot.machineSlot:undefined}
      data-cascade-index={shot.cascadeIndex||0} data-source-target-id={shot.sourceTargetId||''}
-     data-transfer-energy={shot.transferEnergySpent||0} data-stage={shot.stage||1}
+     data-transfer-energy={shot.transferEnergySpent||0} data-stage={profile.stage??shot.stage??1}
      data-core-charge-stage={shot.coreChargeStage} data-core-broken={shot.coreChargeBroken}
      data-energy-spent={shot.energySpent||0} data-defense-blocked={shot.defenseBlocked||false}/>;
     const impactDelay=start+profile.flightMs;

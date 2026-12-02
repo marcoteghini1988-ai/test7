@@ -114,6 +114,8 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 ## Fulmine
 
+Tutte le 40 varianti hanno un effetto di battaglia approvato. Trifase I comprende quattro rarità, Trifase II tre e Trifase III due. Nella combo, ciascuno stadio sostituisce il precedente nello stesso slot Robot Attack al turno proprio successivo.
+
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
 | Cannone a Pettine Ionico di Vega | `weapon-base-ionic-01` | Robot | Robot | Robot | Robot |

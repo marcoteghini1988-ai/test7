@@ -1,3 +1,4 @@
+import {triphaseSamples,TRIPHASE_SAMPLE_RATE} from './triphaseAudio.js';
 import {synthesizeEarthSound} from './earthAudio.js';
 import {startGravityBuffer} from './gravityAudio.js';
 import {playShadowBatchSound} from './shadowBatchAudio.js';
@@ -1117,15 +1118,22 @@ const playAbilitySFX = (abilityId) => {
   } catch (_) {}
 };
 const earthBuffers=new Map();
+const triphaseBuffers=new Map();
+export function playTriphaseAction(profile,options,offsetMs=0){
+  const key=[profile.cardId,options.chained,options.blocked].join(':');
+  return playCachedBattleSound(triphaseBuffers,key,()=>triphaseSamples(profile,options),TRIPHASE_SAMPLE_RATE,offsetMs);
+}
 export function playEarthAction(profile,stage,offsetMs=0){
+  return playCachedBattleSound(earthBuffers,profile.cardId+':'+stage,()=>synthesizeEarthSound(profile,stage),22050,offsetMs);
+}
+function playCachedBattleSound(cache,key,generate,sampleRate,offsetMs){
   if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;
   initAudio();if(!audioCtx)return;
-  const key=profile.cardId+':'+stage;
-  if(!earthBuffers.has(key)){
-    const samples=synthesizeEarthSound(profile,stage),buffer=audioCtx.createBuffer(1,samples.length,22050);
-    buffer.copyToChannel(samples,0);earthBuffers.set(key,buffer);
+  if(!cache.has(key)){
+    const samples=generate(),buffer=audioCtx.createBuffer(1,samples.length,sampleRate);
+    buffer.copyToChannel(samples,0);cache.set(key,buffer);
   }
-  const buffer=earthBuffers.get(key),start=Math.max(0,offsetMs/1000);if(start>=buffer.duration)return;
+  const buffer=cache.get(key),start=Math.max(0,offsetMs/1000);if(start>=buffer.duration)return;
   const src=audioCtx.createBufferSource();src.buffer=buffer;src.connect(sfxGainNode||audioCtx.destination);src.start(0,start);
   src.onended=()=>src.disconnect();return ()=>{try{src.stop();}catch{}};
 }
