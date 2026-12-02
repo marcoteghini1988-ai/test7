@@ -11,7 +11,7 @@ export const CONFIRMED_TRANSFER_WEAPONS=Object.freeze([
  Object.freeze({
   id:'weapon-transferred-mineral-sirio',
   name:'Sputacristalli di Sirio',nome:'Sputacristalli di Sirio',
-  category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
+  category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',
   kind:'support',playable:true,nativeFace:true,rarita:'Comune',rarityPending:false,
   acquisitionPending:false,balancePending:true,maxCopiesPerDeck:5,
   elementId:'mineral',visualKey:sirioElement.vfx,visualSymbol:sirioElement.symbol,
@@ -19,12 +19,12 @@ export const CONFIRMED_TRANSFER_WEAPONS=Object.freeze([
   effectSpec:Object.freeze({type:'deployMachine',hp:1,power:0,
    damageMode:'designed-shot',elementId:'mineral',durationTurns:1,
    weaponProfile:Object.freeze({pattern:'weapon-slot-freeze',baseDamage:10,freezeTurns:1})}),
-  effectProposed:'Arma Terra: un colpo autonomo da 10 HP nominali. Se causa danno effettivo, congela uno slot Arma nemico per il prossimo turno proprio del rivale: se occupato non spara, se vuoto non accetta una nuova Arma. Poi si sblocca.'
+  effectProposed:'Robot Attack Terra: un colpo autonomo da 10 HP nominali. Se causa danno effettivo, congela uno slot Robot Attack nemico per il prossimo turno proprio del rivale: se occupato non spara, se vuoto non accetta una nuova carta Robot Attack. Poi si sblocca.'
  }),
  Object.freeze({
   id:'weapon-transferred-aerial-cicloreattore',
   name:'Cannone Cicloreattore di Bora',nome:'Cannone Cicloreattore di Bora',
-  category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
+  category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',
   kind:'support',playable:true,designOnly:false,reviewRequired:false,nativeFace:true,
   rarita:WIND_DRAFT.rarita,rarityPending:false,acquisitionPending:false,balancePending:true,
   provisionalBalance:true,

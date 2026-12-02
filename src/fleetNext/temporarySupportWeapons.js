@@ -7,7 +7,7 @@ export const TEMP_SUPPORT_WEAPON_RARITIES=Object.freeze({
  'weapon-sequence-3':'Epica'
 });
 const named=(id,name,spec,effectProposed)=>calibratedWeaponCard(Object.freeze({
- id,name,nome:name,category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
+ id,name,nome:name,category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',
  kind:'support',playable:true,nativeFace:true,
  rarita:TEMP_SUPPORT_WEAPON_RARITIES[id],rarityPending:false,acquisitionPending:true,
  maxCopiesPerDeck:1,copyLimitPending:false,

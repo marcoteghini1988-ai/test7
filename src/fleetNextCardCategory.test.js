@@ -4,9 +4,9 @@ import {existsSync} from 'node:fs';
 import redFronts from './fleetNext/redWeaponFronts.json' with {type:'json'};
 import {cardVisualFamily,cardCategoryLabel,cardCategoryColor} from './fleetNext/cardCategory.js';
 import {card,cardRole,ALL_WEAPON_CARDS,DISMANTLE_CARDS,SIPHON_ATTACKS,NEXT_COMMON_CARDS,cardFacePath,cardDisplayFacePath} from './fleetNext/rules.js';
-test('ARMA rossa e STRATEGIA arancione, ruoli del motore invariati',()=>{
+test('Robot Attack rossa e Strategia arancione, ruoli del motore invariati',()=>{
  for(const def of ALL_WEAPON_CARDS){
-  assert.equal(cardCategoryLabel(def),'ARMA',def.id);
+  assert.equal(cardCategoryLabel(def),'ROBOT ATTACK',def.id);
   assert.equal(cardCategoryColor(def),'#ff594c',def.id);
  }
  for(const def of [...DISMANTLE_CARDS,...SIPHON_ATTACKS,...NEXT_COMMON_CARDS,card('prog-bypass')]){

@@ -33,7 +33,7 @@ export const NEXT_NEW_WEAPON_BY_ID=CURRENT_WEAPON_BY_ID;
 export const MAX_WEAPON_INVENTORY_COPIES=12; // distinti dal limite di copie nel mazzo
 if(NEXT_NEW_WEAPON_CARDS.length!==69||WEAPON_BASE_CARDS.length!==73||
  EVOLVED_WEAPON_CARDS.length!==162||Object.keys(ALL_WEAPON_BY_ID).length!==235)
- throw Error('Progressione delle Carte Arma non disponibile');
+ throw Error('Progressione delle carte Robot Attack non disponibile');
 export const NEXT_DECK_STORAGE_KEY='eclissi_next_cards_40_v1';
 export const NEXT_CARD_COSTS=Object.freeze({
  Comune:50,Rara:110,Epica:220,Leggendaria:440
@@ -137,7 +137,7 @@ export function evolveNextEnergyWithDuplicates(inventory,id){
 }
 export function evolveNextWeaponWithDuplicates(inventory,id){
  const source=CURRENT_WEAPON_BY_ID[id];
- if(!source)return {ok:false,reason:'Carta Arma inesistente'};
+ if(!source)return {ok:false,reason:'Carta Robot Attack inesistente'};
  return evolveCardByRarityWithDuplicates(inventory,source,next=>{
   const destination=weaponNextEvolution(source.id);
   return destination?.rarita===next?destination:null;

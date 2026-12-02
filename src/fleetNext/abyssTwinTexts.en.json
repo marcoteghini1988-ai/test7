@@ -5,7 +5,7 @@
     "values": [
       "PYROCLASTIC",
       "TARGETING TURRET",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",
@@ -29,7 +29,7 @@
     "values": [
       "ABYSSAL COMPRESSION",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "COMMON",
       "ELEMENT",
       "WATER",
@@ -53,7 +53,7 @@
     "values": [
       "ABYSSAL COMPRESSION",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",
@@ -77,7 +77,7 @@
     "values": [
       "ABYSSAL COMPRESSION",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "WATER",
@@ -101,7 +101,7 @@
     "values": [
       "ABYSSAL COMPRESSION",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "WATER",
@@ -125,7 +125,7 @@
     "values": [
       "TWIN HYDROBALLISTIC",
       "BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",
@@ -149,7 +149,7 @@
     "values": [
       "TWIN HYDROBALLISTIC",
       "BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "WATER",
@@ -173,7 +173,7 @@
     "values": [
       "TWIN HYDROBALLISTIC",
       "BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "WATER",
@@ -197,7 +197,7 @@
     "values": [
       "DUAL-FEED",
       "WATER CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",
@@ -221,7 +221,7 @@
     "values": [
       "DUAL-FEED",
       "WATER CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "WATER",
@@ -245,7 +245,7 @@
     "values": [
       "DUAL-FEED",
       "WATER CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "WATER",
@@ -269,7 +269,7 @@
     "values": [
       "TIDAL FAN",
       "DIFFUSER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",
@@ -293,7 +293,7 @@
     "values": [
       "TIDAL FAN",
       "DIFFUSER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "WATER",
@@ -317,7 +317,7 @@
     "values": [
       "TIDAL FAN",
       "DIFFUSER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "WATER",
@@ -341,7 +341,7 @@
     "values": [
       "HYDROTRACKING",
       "TURRET",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",
@@ -365,7 +365,7 @@
     "values": [
       "HYDROTRACKING",
       "TURRET",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "WATER",
@@ -389,7 +389,7 @@
     "values": [
       "HYDROTRACKING",
       "TURRET",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "WATER",
@@ -413,7 +413,7 @@
     "values": [
       "ABYSSAL HYDRAULIC",
       "RAM",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "WATER",

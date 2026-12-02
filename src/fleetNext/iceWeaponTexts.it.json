@@ -5,7 +5,7 @@
     "values": [
       "BALESTRA DI NEBBIA",
       "GELATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -29,7 +29,7 @@
     "values": [
       "BALESTRA DI NEBBIA",
       "GELATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -53,7 +53,7 @@
     "values": [
       "BALESTRA DI NEBBIA",
       "GELATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -77,7 +77,7 @@
     "values": [
       "BALESTRA DI NEBBIA",
       "GELATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -101,7 +101,7 @@
     "values": [
       "DARDIERA DELLA BRINA",
       "INVERSA",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -125,7 +125,7 @@
     "values": [
       "DARDIERA DELLA BRINA",
       "INVERSA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -149,7 +149,7 @@
     "values": [
       "DARDIERA DELLA BRINA",
       "INVERSA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -173,7 +173,7 @@
     "values": [
       "TORRETTA A PISTONI",
       "GLACIALI",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -197,7 +197,7 @@
     "values": [
       "TORRETTA A PISTONI",
       "GLACIALI",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -221,7 +221,7 @@
     "values": [
       "TORRETTA A PISTONI",
       "GLACIALI",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -245,7 +245,7 @@
     "values": [
       "TORRETTA A PISTONI",
       "GLACIALI",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -269,7 +269,7 @@
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -293,7 +293,7 @@
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -317,7 +317,7 @@
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -341,7 +341,7 @@
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -365,7 +365,7 @@
     "values": [
       "BATTERIA A SCARICA",
       "DI BRINA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -389,7 +389,7 @@
     "values": [
       "BATTERIA A SCARICA",
       "DI BRINA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -413,7 +413,7 @@
     "values": [
       "PERFORATORE DELL’INVERNO",
       "NERO",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -437,7 +437,7 @@
     "values": [
       "PERFORATORE DELL’INVERNO",
       "NERO",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -461,7 +461,7 @@
     "values": [
       "PERFORATORE DELL’INVERNO",
       "NERO",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -485,7 +485,7 @@
     "values": [
       "PERFORATORE DELL’INVERNO",
       "NERO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -509,7 +509,7 @@
     "values": [
       "CANNONE A CONDENSAZIONE",
       "GLACIALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -533,7 +533,7 @@
     "values": [
       "CANNONE A CONDENSAZIONE",
       "GLACIALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -557,7 +557,7 @@
     "values": [
       "CANNONE A CONDENSAZIONE",
       "GLACIALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -581,7 +581,7 @@
     "values": [
       "CANNONE A CONDENSAZIONE",
       "GLACIALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -605,7 +605,7 @@
     "values": [
       "BATTERIA DI DARDI",
       "POLARI",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "GHIACCIO",
@@ -629,7 +629,7 @@
     "values": [
       "BATTERIA DI DARDI",
       "POLARI",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -653,7 +653,7 @@
     "values": [
       "BATTERIA DI DARDI",
       "POLARI",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -677,7 +677,7 @@
     "values": [
       "BATTERIA DI DARDI",
       "POLARI",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -701,7 +701,7 @@
     "values": [
       "CANNONE ACCELERATORE",
       "BOREALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -725,7 +725,7 @@
     "values": [
       "CANNONE ACCELERATORE",
       "BOREALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -749,7 +749,7 @@
     "values": [
       "CANNONE ACCELERATORE",
       "BOREALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",
@@ -773,7 +773,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "CRIOGENICA D’IMPULSO",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "GHIACCIO",
@@ -797,7 +797,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "CRIOGENICA D’IMPULSO",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "GHIACCIO",
@@ -821,7 +821,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "CRIOGENICA D’IMPULSO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "GHIACCIO",

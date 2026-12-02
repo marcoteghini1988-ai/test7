@@ -1,5 +1,5 @@
 {
- "name":"Cannone Condensatore della Tempesta Stellare","title":["CANNONE CONDENSATORE","DELLA TEMPESTA STELLARE"],"weapon":"ARMA",
+ "name":"Cannone Condensatore della Tempesta Stellare","title":["CANNONE CONDENSATORE","DELLA TEMPESTA STELLARE"],"weapon":"ROBOT ATTACK",
  "rarities":{"Epica":"EPICA","Leggendaria":"LEGGENDARIA"},"energy":"ENERGIA / ATTACCO","cost":"1 FULMINE",
  "duration":"DURATA","turns":"TURNI","damage":"DANNO / HP","base":"BASE","support":"/ SUPPORTO VIVO",
  "requirement":"OGNI TURNO PROPRIO","conditions":["GIOCA NUOVA ENERGIA","SENZA: NESSUN COLPO","ALLEATI: NESSUN COSTO HP"],

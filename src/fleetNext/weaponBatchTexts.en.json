@@ -9,7 +9,7 @@
     "values": [
       "QUERVALDISSIO",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "LIGHTNING",
@@ -37,7 +37,7 @@
     "values": [
       "MAGMATIC",
       "MORTAR",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "COST / EXTRA SHOT",
       "1 FIRE",
@@ -65,7 +65,7 @@
     "values": [
       "MAGMATIC",
       "MORTAR",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "COST / EXTRA SHOT",
       "1 FIRE",
@@ -93,7 +93,7 @@
     "values": [
       "MAGMATIC",
       "MORTAR",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "COST / EXTRA SHOT",
       "1 FIRE",
@@ -121,7 +121,7 @@
     "values": [
       "SVARQUENDICA",
       "TURBINE",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "FIRE",
@@ -149,7 +149,7 @@
     "values": [
       "SVARQUENDICA",
       "TURBINE",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",

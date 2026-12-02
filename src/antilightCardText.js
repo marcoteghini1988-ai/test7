@@ -3,10 +3,10 @@ import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import metrics from './fleetNext/cardTextFontMetrics.json' with {type:'json'};
 
 const localeWords={
-  en:{name:'Antilight Piercer',title:['ANTILIGHT','PIERCER'],category:'WEAPON',element:'SHADOW',
+  en:{name:'Antilight Piercer',title:['ANTILIGHT','PIERCER'],category:'ROBOT ATTACK',element:'SHADOW',
     rarities:['COMMON','RARE','EPIC','LEGENDARY'],elementLabel:'ELEMENT',durationLabel:'DURATION',
     duration:'1 TURN',damageLabel:'BASE DAMAGE',defenseLabel:'DEFENSE',defense:'CAN BLOCK',target:'1 TARGET',shot:'1 SHOT'},
-  it:{name:"Perforatore dell’Antiluce",title:['PERFORATORE', "DELL’ANTILUCE"],category:'ARMA',element:'OMBRA',
+  it:{name:"Perforatore dell’Antiluce",title:['PERFORATORE', "DELL’ANTILUCE"],category:'ROBOT ATTACK',element:'OMBRA',
     rarities:['COMUNE','RARA','EPICA','LEGGENDARIA'],elementLabel:'ELEMENTO',durationLabel:'DURATA',
     duration:'1 TURNO',damageLabel:'DANNO BASE',defenseLabel:'DIFESA',defense:'PUÒ BLOCCARE',target:'1 BERSAGLIO',shot:'1 COLPO'}
 };

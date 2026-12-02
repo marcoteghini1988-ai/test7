@@ -435,7 +435,7 @@ export const DESIGNED_WEAPON_CARDS=Object.freeze(DESIGNS.map(s=>{
   elementId:s.elementId,damageMode:'designed-shot',
   durationTurns:profile.durationTurns||s.durationTurns||1,weaponProfile:profile});
  return calibratedWeaponCard(Object.freeze({id:s.id,name:s.name,nome:s.name,
-  category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
+  category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',
   kind:'support',elementId:s.elementId,visualKey:element.vfx,
   visualSymbol:element.symbol,rarita:rarity,
   rarityPending:!Object.hasOwn(RARITY_LIMIT,rarity),

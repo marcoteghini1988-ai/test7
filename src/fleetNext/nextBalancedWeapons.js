@@ -40,8 +40,8 @@ export const NEXT_BALANCED_ALL=Object.freeze(balance.profiles.flatMap(row=>{
   const effectProposed=textFor(row.slug,profile,row.turns);
   return Object.freeze({id,weaponFamilyId:design.id,originRarity:row.rarities[0],evolutionStage:i,
    isWeaponEvolution:i>0,evolutionOf:i?(i===1?design.id:design.id+'-rarity-'+suffix[row.rarities[i-1]]):undefined,
-   name:design.name,nome:design.name,rarita,rarity:rarita,kind:'support',category:'Arma di supporto',
-   categoria:'Supporto',sottotipo:'Arma temporanea',elementId:design.elementId,
+   name:design.name,nome:design.name,rarita,rarity:rarita,kind:'support',category:'Robot Attack',
+   categoria:'Supporto',sottotipo:'Robot Attack',elementId:design.elementId,
    visualKey:e.vfx,visualSymbol:e.symbol,nativeFace:true,visualPending:true,
    playable:!row.blocked,acquisitionPending:!!row.blocked,reviewRequired:!!row.blocked,
    maxCopiesPerDeck:copyLimit[rarita],balancePending:true,weaponValuesNearFinal:false,

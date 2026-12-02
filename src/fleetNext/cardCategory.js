@@ -1,5 +1,5 @@
 // Categoria editoriale: distinta dal ruolo tecnico usato da motore, IA e salvataggi.
-// 26/11/2026: ARMA rossa, STRATEGIA arancione (ex ATTACCO).
+// La famiglia tecnica weapon conserva gli ID usati da mazzi, Strategie e salvataggi.
 export const CARD_CATEGORY_COLORS=Object.freeze({weapon:'#ff594c',strategy:'#ffb24d'});
 export function cardVisualFamily(def,legacyRole){
  if(!def)return legacyRole||'support';
@@ -15,7 +15,7 @@ export function cardVisualFamily(def,legacyRole){
  return legacyRole||def.kind||'support';
 }
 export const cardCategoryLabel=(def,legacyRole)=>({
- weapon:'ARMA',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
+ weapon:'ROBOT ATTACK',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
  trap:'TRAPPOLA',character:'PERSONAGGIO',terrain:'TERRENO',energy:'ENERGIA',
  support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'
 }[cardVisualFamily(def,legacyRole)]||'SPECIALE');

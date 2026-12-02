@@ -4,6 +4,7 @@ import {FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
 import {OFFICIAL_FLEET_DRAW_BACK} from './officialDeckBackArt.js';
 import {FLEET_DECK_SHUFFLE_MS,fleetPileDepth,fleetPileView} from './fleetDeckPiles.js';
 import './FleetDeckPiles.css';
+import {cardCategoryLabel,cardVisualFamily} from './fleetNext/cardCategory.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,localizedCardText} from './cardTextPresentation.js';
 
@@ -24,7 +25,7 @@ export function FleetPileCardFace({id}){
   <img src={art||fallback} alt="" draggable={false}
    onError={e=>{if(e.currentTarget.getAttribute('src')!==fallback)e.currentTarget.src=fallback;}}/>
   {art&&<WeaponSalvoCardMarks cardId={id}/>}
-  {!art&&<><small>{FLEET_ELEMENTS[def?.elementId]?.symbol||'✦'} {localizedCardText(def)?.category||ROLE_LABELS[role]||'SPECIALE'}</small>
+  {!art&&<><small>{FLEET_ELEMENTS[def?.elementId]?.symbol||'✦'} {localizedCardText(def)?.category||(cardVisualFamily(def)==='weapon'?cardCategoryLabel(def):ROLE_LABELS[role])||'SPECIALE'}</small>
    <b>{name}</b></>}
  </span>;
 }

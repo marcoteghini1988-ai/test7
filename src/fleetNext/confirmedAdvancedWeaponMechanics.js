@@ -8,7 +8,7 @@ if(PENDING_ADVANCED_WEAPON_COUNT!==21)throw Error('Missing advanced weapon decis
 export const pendingAdvancedWeaponRule=id=>PENDING_ADVANCED_WEAPON_RULES[id]||null;
 export function pendingWeaponReason(id,values={}){
  const rule=pendingAdvancedWeaponRule(id);
- if(!rule)return 'Carta Arma sconosciuta';
+ if(!rule)return 'Carta Robot Attack sconosciuta';
  for(const field of rule.missing)
   if(values[field]==null||typeof values[field]==='number'&&!Number.isFinite(values[field]))
    return 'Parametro non ancora deciso: '+field;

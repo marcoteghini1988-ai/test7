@@ -1,4 +1,5 @@
 import integratedFronts from './fleetNext/approvedWeaponIntegration.json';
+import {robotAttackMarks} from './robotAttackArt.js';
 import React,{useId} from 'react';
 import {approvedWeaponSalvo} from './fleetNext/approvedWeaponSalvos.js';
 import './WeaponSalvoCardMarks.css';
@@ -12,8 +13,16 @@ const colors=[['#e5edf1','#a9b9c4','#d0dce2'],['#fff0d6','#d38c5b','#f3c393'],
 // Clean pixels copied from the original HD frame, plus scalable text from
 // the same live catalog. Approved art, frame and symbols remain intact.
 export default function WeaponSalvoCardMarks({cardId,className='',style}){
- const unique=useId().replace(/[^a-zA-Z0-9]/g,''),p=approvedWeaponSalvo(cardId);
  if(hasCardTextLayer(cardId))return <CardTextLayer cardId={cardId} className={className} style={style}/>;
+ const marks=robotAttackMarks(cardId,true);
+ return <>
+  <SalvoMarks cardId={cardId} className={className} style={style}/>
+  {marks&&<svg className={'weapon-salvo-marks '+className} style={style} viewBox="0 0 3072 4608"
+   preserveAspectRatio="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:marks}}/>}
+ </>;
+}
+function SalvoMarks({cardId,className,style}){
+ const unique=useId().replace(/[^a-zA-Z0-9]/g,''),p=approvedWeaponSalvo(cardId);
  if(!p||p.count<=1||integratedIds.has(cardId))return null;
  const c=colors[p.tier],matte='/assets/fleet-card-marks/salvo-'+slugs[p.tier]+'.png',gradient='salvo-material-'+unique;
  return <svg className={'weapon-salvo-marks '+className} style={style}

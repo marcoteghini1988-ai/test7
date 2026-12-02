@@ -34,7 +34,7 @@ const blackHole=freezeCard({
  id:'sys-black-hole',name:'Collasso dei Due Campi',nome:'Collasso dei Due Campi',category:'Strategia',categoria:'Strategia',
  sottotipo:'Controllo campo',rarita:'Leggendaria',kind:'attack',
  playable:true,nativeFace:true,maxCopiesPerDeck:3,
- effectProposed:'Risucchia tutte le carte attive sul campo di entrambi i giocatori, comprese le due Armi temporanee e il Terreno. Le navi e i loro HP restano invariati.',
+ effectProposed:'Risucchia tutte le carte attive sul campo di entrambi i giocatori, comprese le carte nei due slot Robot Attack e il Terreno. Le navi e i loro HP restano invariati.',
  effectSpec:{type:'fieldReset',scope:'both',discardFieldCards:true,
   includes:['attacks','defenses','traps','characters','terrain','temporaryWeapons'],
   excludes:['mother','escorts','hp','hand','deck','unlockedSystems']}

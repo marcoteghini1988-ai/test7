@@ -41,13 +41,13 @@ export function strategyUnavailable(def,side,battle){
  if([6,9,12].includes(n)&&!side.hand.some(id=>id!==def.id))return 'Serve un’altra carta in mano';
  if([11,21,29].includes(n)&&!side.deck.some(id=>n===11?isCharacter(id):n===21?isWeapon(id):isFusion(id)))
   return 'Nessuna carta compatibile nel mazzo';
- if(n===8&&!(side.machines||[]).some(m=>m.hp>0&&!m.destroyed))return 'Nessuna Arma attiva';
+ if(n===8&&!(side.machines||[]).some(m=>m.hp>0&&!m.destroyed))return 'Nessuna carta Robot Attack attiva';
  if(n===9&&!side.hand.some(id=>isWeapon(id)&&side.hand.filter(x=>x===id).length>=2&&weaponNextEvolution(id)))
-  return 'Servono due Armi identiche evolvibili nella mano';
+  return 'Servono due carte Robot Attack identiche evolvibili nella mano';
  if([10,12].includes(n)&&!foe.hand.length)return 'La mano avversaria è vuota';
  if(n===22&&side.deck.length===0)return 'Il mazzo è vuoto';
  if(n===25&&(!(side.machines||[]).some(m=>m.hp>0&&!m.destroyed)||
-  !(foe.machines||[]).some(m=>m.hp>0&&!m.destroyed)))return 'Servono due Armi già negli slot';
+  !(foe.machines||[]).some(m=>m.hp>0&&!m.destroyed)))return 'Servono due carte Robot Attack già negli slot';
  if(n===26&&!foe.discard.length)return 'Gli scarti avversari sono vuoti';
  if(n===27&&battle?.terrain?.source==='boss_override')return 'Il Terreno è temporaneamente bloccato';
  if(n===29&&!side.escorts?.some(e=>e.hp>0&&!e.destroyed&&!e.fused&&
@@ -82,24 +82,24 @@ export function strategyChoicePrompts(b,who,def,selectedCards=[]){
   case 2:case 6:return [from(remaining,'discard','Carta da sacrificare'),
    ...(n===6?[from(side.deck,'pick','Carta da prendere dal mazzo')]:[])];
   case 3:return [top(5,'index','Scegli una delle prime cinque carte')];
-  case 4:return [from(side.discard.filter(isWeapon),'pick','Arma dagli scarti')];
+  case 4:return [from(side.discard.filter(isWeapon),'pick','Carta Robot Attack dagli scarti')];
   case 5:return [top(3,'index','Tra le tre carte pescate, quale scartare')];
-  case 8:return [machines(side,'machine','Arma da potenziare')];
+  case 8:return [machines(side,'machine','Carta Robot Attack da potenziare')];
   case 9:return [from(remaining.filter(id=>isWeapon(id)&&side.hand.filter(x=>x===id).length>=2&&weaponNextEvolution(id)),
-   'pick','Arma da evolvere sacrificando una copia')];
+   'pick','Carta Robot Attack da evolvere sacrificando una copia')];
   case 10:return [enemyHand()];
   case 11:return [from(side.deck.filter(isCharacter),'pick','Personaggio da cercare')];
   case 12:return [from(remaining,'discard','Tua carta da scambiare'),enemyHand()];
   case 14:case 27:return [from(side.discard.filter(isTerrain),'pick','Terreno dagli scarti')];
-  case 21:return [from(side.deck.filter(isWeapon),'pick','Arma dal mazzo')];
+  case 21:return [from(side.deck.filter(isWeapon),'pick','Carta Robot Attack dal mazzo')];
   case 22:{const seen=side.deck.slice(0,7);return [
-   from(seen.filter(isWeapon),'weapon','Arma fra le prime sette'),
+   from(seen.filter(isWeapon),'weapon','Carta Robot Attack fra le prime sette'),
    from(seen.filter(isEnergy),'energy','Energia dello stesso elemento')];}
   case 23:return [from(side.discard,'pick','Prima carta dagli scarti'),
    from(side.discard,'second','Seconda carta dagli scarti')];
   case 24:return [from(side.discard,'pick','Carta dagli scarti')];
-  case 25:return [machines(side,'machine','Tua Arma nello slot'),
-   machines(foe,'opponentMachine','Arma avversaria nello slot')];
+  case 25:return [machines(side,'machine','Tua carta Robot Attack nello slot'),
+   machines(foe,'opponentMachine','Carta Robot Attack avversaria nello slot')];
   case 26:return [from(foe.discard,'pick','Carta negli scarti avversari')];
   case 29:return [from(side.deck.filter(isFusion),'pick','Fusione da cercare')];
   default:return [];
@@ -184,7 +184,7 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
   side.reactions.push(...(entry.reactions||[]));
   if(entry.zone==='weapons'&&/^strategy-34-[cre]$/.test(entry.sourceCardId||'')&&events&&emit)
    events.push(emit(b,entry.originActor||who,'strategy-return',
-    'Le Armi sospese tornano negli slot',{cardId:entry.sourceCardId,
+    'Le carte Robot Attack sospese tornano negli slot',{cardId:entry.sourceCardId,
      returnCards:entry.cards.map(item=>({cardId:item.sourceCardId||item.id,slot:item.slot,owner:who}))}));
  }
  side.strategySuspensions=(side.strategySuspensions||[]).filter(entry=>entry.returnAtPly>b.ply);
@@ -220,7 +220,7 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
   }
   for(const s of Object.values(b.sides))s.strategySwappedWeapons=null;
   if(events&&emit)events.push(emit(b,who,'strategy-return',
-   'Le Armi scambiate tornano ai proprietari',{cardId:'strategy-25',returnCards}));
+   'Le carte Robot Attack scambiate tornano ai proprietari',{cardId:'strategy-25',returnCards}));
  }
  for(const s of Object.values(b.sides))for(const loan of [...(s.strategyBorrowed||[])]){
   const index=s.discard.indexOf(loan.id);
@@ -246,7 +246,7 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    const drawn=draw(b,side,3);result=note('discard '+id+'; draw '+drawn.length,{discardedId:id,drawn});break;}
   case 3:{const seen=side.deck.splice(0,5),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:0;
    const revealed=[...seen],selectedId=seen[at];if(seen.length)side.hand.push(seen.splice(at,1)[0]);side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('one of five taken', {seen,revealed,selectedId,choiceIndex:at});break;}
-  case 4:{const id=selected(choice,'pick',ownDiscard(isWeapon));side.deck.unshift(pluck(side.discard,id));result=note('Weapon put on top of deck',{selectedId:id});break;}
+  case 4:{const id=selected(choice,'pick',ownDiscard(isWeapon));side.deck.unshift(pluck(side.discard,id));result=note('Robot Attack card put on top of deck',{selectedId:id});break;}
   case 5:{const seen=draw(b,side,3),at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<seen.length?choice.index:seen.length-1;
    if(seen.length){const id=seen[at];pluck(side.hand,id);side.discard.push(id);}result=note('draw three, discard one',{seen,choiceIndex:at,discardedId:seen[at]});break;}
   case 6:{const sacrificed=selected(choice,'discard',side.hand),searched=selected(choice,'pick',side.deck);
@@ -254,11 +254,11 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
   case 7:{const seen=[];for(let i=0;i<3;i++){recycleFleetDiscard(b,side);if(!side.deck.length)break;
    const id=side.deck.shift();side.hand.push(id);seen.push(id);if(isWeapon(id))break;}result=note('revealed '+seen.length,{seen});break;}
   case 8:{const machine=side.machines.find(m=>m.id===choice.machine)||side.machines[0];
-   if(machine)side.strategySupportBoost={machineId:machine.id,untilPly:b.ply+1,amount:20,used:false};result=note('Weapon gains 20 HP against Support',{machineId:machine?.id,machineSlot:machine?.slot,weaponCardId:machine?.sourceCardId});break;}
+   if(machine)side.strategySupportBoost={machineId:machine.id,untilPly:b.ply+1,amount:20,used:false};result=note('Robot Attack card gains 20 HP against Support',{machineId:machine?.id,machineSlot:machine?.slot,weaponCardId:machine?.sourceCardId});break;}
   case 9:{const candidates=side.hand.filter(id=>isWeapon(id)&&side.hand.filter(x=>x===id).length>=2&&weaponNextEvolution(id));
    const id=selected(choice,'pick',candidates),up=weaponNextEvolution(id);
    if(id&&up){pluck(side.hand,id);side.discard.push(id);const target=side.hand.indexOf(id);side.hand[target]=up.id;
-    (side.strategyEvolutions??=[]).push({from:id,to:up.id});}result=note('duplicate sacrificed; Weapon evolved',{selectedId:id,evolvedTo:up?.id});break;}
+    (side.strategyEvolutions??=[]).push({from:id,to:up.id});}result=note('duplicate sacrificed; Robot Attack card evolved',{selectedId:id,evolvedTo:up?.id});break;}
   case 10:{const at=Number.isInteger(choice.index)&&choice.index>=0&&choice.index<foe.hand.length?choice.index:0;
    const handCount=foe.hand.length,[id]=foe.hand.splice(at,1);if(id)foe.deck=shuffleFleetCards([...foe.deck,id],b);result=note('opponent card returned to deck',{selectedId:id,choiceIndex:at,handCount});break;}
   case 11:{const id=selected(choice,'pick',side.deck.filter(isCharacter));takeFromDeck(b,side,id);result=note('Character searched',{selectedId:id});break;}
@@ -274,11 +274,11 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    const foeDraw=n===23?draw(b,foe,2):[];result=note('cards recovered',{
     recovered:ids,opponentDrawn:foeDraw.length,opponentDrawnIds:foeDraw,
     discardChoices:candidates.slice(0,4)});break;}
-  case 21:{const id=selected(choice,'pick',side.deck.filter(isWeapon));takeFromDeck(b,side,id);result=note('Weapon searched',{selectedId:id});break;}
+  case 21:{const id=selected(choice,'pick',side.deck.filter(isWeapon));takeFromDeck(b,side,id);result=note('Robot Attack card found',{selectedId:id});break;}
   case 22:{const seen=side.deck.splice(0,7),revealed=[...seen],pairs=seen.flatMap(w=>isWeapon(w)?seen.filter(e=>isEnergy(e)&&element(e)===element(w)).map(e=>[w,e]):[]);
    const pair=pairs.find(([w,e])=>w===choice.weapon&&e===choice.energy)||pairs[0];
    if(pair){for(const id of pair){side.hand.push(pluck(seen,id));}}
-   side.deck.push(...seen);result=note(pair?'matching Weapon and Energy found':'no matching pair',{seen,revealed,selected:pair||[]});break;}
+   side.deck.push(...seen);result=note(pair?'matching Robot Attack and Energy cards found':'no matching pair',{seen,revealed,selected:pair||[]});break;}
   case 25:{const my=side.machines.find(m=>m.id===choice.machine)||side.machines[0],their=foe.machines.find(m=>m.id===choice.opponentMachine)||foe.machines[0];
    const firstSlot=my.slot,secondSlot=their.slot;
    side.machines=side.machines.filter(m=>m!==my);foe.machines=foe.machines.filter(m=>m!==their);
@@ -286,7 +286,7 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    my.untilPly=(my.untilPly||b.ply+2)+2;their.untilPly=(their.untilPly||b.ply+2)+2;
    side.machines.push(their);foe.machines.push(my);
    side.strategySwappedWeapons={returnAtPly:b.ply+2,cards:[{owner:who,machine:my,slot:firstSlot},{owner:opponent(who),machine:their,slot:secondSlot}]};
-   result=note('active Weapons exchanged until after opponent turn',{
+   result=note('active Robot Attack cards exchanged until after opponent turn',{
     ownMachineId:my.id,opponentMachineId:their.id,
     ownWeaponId:my.sourceCardId,opponentWeaponId:their.sourceCardId,
     ownSlot:firstSlot,opponentSlot:secondSlot});break;}
@@ -310,7 +310,7 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
    b.terrain=old?.underlying||{id:null};result=note('shared Terrain removed',{
     terrainId:old?.id||null,terrainCardId:old?.cardId||null,terrainOwner:old?.owner||null});break;}
   case 31:side.strategyWeaponBoost={untilPly:b.ply+6,amount:20,used:{}};
-   result=note('Weapons gain 20 HP on first firing for three own turns',{
+   result=note('Robot Attack cards gain 20 HP on first firing for three own turns',{
     activeWeapons:side.machines.filter(m=>m.hp>0&&!m.destroyed&&!m.strategyVirtual)
      .map(m=>({cardId:m.sourceCardId,slot:m.slot})),turns:3,amount:20});break;
   case 32:{const seen=side.deck.splice(0,5),energy=seen.filter(isEnergy);
@@ -318,7 +318,7 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     for(const id of energy)chargeElementalEnergy(side,element(id),id,{allowAnyElement:true});
     fired.forEach((id,i)=>side.machines.push(asVirtualWeapon(b,who,id,i)));
     side.deck=shuffleFleetCards([...side.deck,...seen.filter(id=>!isEnergy(id)&&!isWeapon(id))],b);
-    result=note('Energy activated; revealed Weapons fire',{seen,energy,Weapons:fired});
+    result=note('Energy activated; revealed Robot Attack cards fire',{seen,energy,Weapons:fired});
    }else{side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('no Energy; five cards shuffled back',{seen});}break;}
   case 33:{const discardedEnergyIds={A:b.sides.A.discard.filter(isEnergy),
     B:b.sides.B.discard.filter(isEnergy)};

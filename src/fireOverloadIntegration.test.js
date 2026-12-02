@@ -29,7 +29,7 @@ test('Six approved English fronts and neutral bases are exact originals; EN/IT s
   assert.equal(hash(base),c.sha256);assert.equal(hash(front),c.approvedFrontSha256);
   assert.deepEqual([base.readUInt32BE(16),base.readUInt32BE(20),base[25]],[3072,4608,6]);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));
   for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.equal(cardTextSvg(FIRE_OVERLOAD_VARIANTS.find(v=>v.id===c.id),lang),readFileSync('asset-sources/card-text/lotto-binario-fuoco/'+lang+'/'+c.id+'.svg','utf8'));assert.match(cardTextSvgContents(c.id,lang,'native'),/card-text-native-material/);}
-  const en=localizedCardText(card(c.id),'en');assert.equal(en.category,'WEAPON');assert.ok(en.description.length>100);
+  const en=localizedCardText(card(c.id),'en');assert.equal(en.category,'ROBOT ATTACK');assert.ok(en.description.length>100);
  }
 });
 test('Actual firing, defense and expiry events use approved per-family visuals, sounds and haptics',()=>{

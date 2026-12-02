@@ -1033,7 +1033,11 @@
       ],
       "sourceApprovalSha256": "99c4e89fac4099decf0c7d55011486f40865a9332198df8592e1b19c5d0e9b91",
       "approvalQuote": "procedi",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "614fc488e049ce17d457a4db0031ad0110be71fce6b10197e4afa5e84fa123c0",
+        "frontSha256": "a17ccd868ef908cc43d1570de066cd499ad4aa01f7dcba80a3361cd804cacf1d"
+      }
     },
     {
       "id": "weapon-designed-plasma-mortaio-magmatico-rarity-e",
@@ -1050,7 +1054,11 @@
       ],
       "sourceApprovalSha256": "ac488a8e823f45e6a768c447cb268796ffd6ed9b580749e83df892da5f2777ed",
       "approvalQuote": "procedi",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "222a7be8fc0b150b332c5eb52ead67a13b8cae5f4369160290cf6de44807009e",
+        "frontSha256": "6c60362b4deda40b7e6dfadd7e5460b2c2419eccc12f9c0dd5a17dcd4049e0ad"
+      }
     },
     {
       "id": "weapon-designed-plasma-mortaio-magmatico-rarity-l",
@@ -1067,7 +1075,11 @@
       ],
       "sourceApprovalSha256": "3821e0f2c622f25d17dc0c161ee9fb7e103f5d7869c1770ebdfb70a3fd9e0f1c",
       "approvalQuote": "procedi",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "4e991fe488337ce79dc49c2495b2a1114a53efdbb5b2892a25fb042071540957",
+        "frontSha256": "cf8c7be05a997009e326500e685e8cd4ab2a3e381b321febee70bebc83e4f2e5"
+      }
     },
     {
       "id": "weapon-designed-plasma-inceneritore-rotante",
@@ -1084,7 +1096,11 @@
       ],
       "sourceApprovalSha256": "ad16e1ed415bdc99480e5d533cd834b4b68e677f27d7785a14c28c49a1a76e63",
       "approvalQuote": "procedi",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "82d011b45bee4a2aee1a944f726cd9ad152825b8fc9a3b309e29b2b464b9928f",
+        "frontSha256": "e656c15d537d52966b198befe190e5a858f0b689b29dc60cb94471d8e7792584"
+      }
     },
     {
       "id": "weapon-designed-plasma-inceneritore-rotante-rarity-l",
@@ -1101,7 +1117,11 @@
       ],
       "sourceApprovalSha256": "44142b9930efb505bc5b8b1fa48148024ed3737deb2f9f4d3ad2c140461f70a2",
       "approvalQuote": "procedi",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "cbea31cbb42c74b8558fad29c76f56d339c8a83ac5a66f946b144d80f957c9ee",
+        "frontSha256": "413b3cac7db5782cd1a5906c5330921c11fcad5890e3135c5256b14a174965cf"
+      }
     },
     {
       "id": "weapon-designed-plasma-sistema-binario",
@@ -1118,7 +1138,11 @@
       ],
       "sourceApprovalSha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "b3cd0271a2104f3c968ab3b101ebe22f103f6862695ef845a07bf663167ecddd",
+        "frontSha256": "9537a21e5b33f01fb43c16d987260de07986b8afa0e367e6bd514bfa2fae5975"
+      }
     },
     {
       "id": "weapon-designed-plasma-accoppiatore-termofagico",
@@ -1135,7 +1159,11 @@
       ],
       "sourceApprovalSha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "5ec8ffef0ecb3c90785a7c1a998261f7db8bb08f339faf2542fcc9943720c9a7",
+        "frontSha256": "2fe687f6bde578cb60b9246c9d7ef26edae0dcfe0dca06ff9d06abae30484326"
+      }
     },
     {
       "id": "weapon-designed-plasma-accoppiatore-termofagico-rarity-l",
@@ -1152,7 +1180,11 @@
       ],
       "sourceApprovalSha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "2f3fe79751fbfa356b464d1c9baea2160e4496d93d914c42109bd0eea944c85f",
+        "frontSha256": "de05daf3ba16db67082c0422ce5d866e1710c33b87904bec6e409dd4ad263fd3"
+      }
     },
     {
       "id": "weapon-designed-plasma-obice-crogiolo",
@@ -1169,7 +1201,11 @@
       ],
       "sourceApprovalSha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "ccaf9dd5843b075b9b9c4e667cd7b561f9798c81b4a90a23ae443900cd4d645e",
+        "frontSha256": "663cc709729ba8989bce65cae75c045dbc848debb25affe8693f91c824955a8c"
+      }
     },
     {
       "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
@@ -1186,7 +1222,11 @@
       ],
       "sourceApprovalSha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "80ef7c765d5fe7eec907ddf27d962fb79a78abefba620a90ef911bc2382dc9ac",
+        "frontSha256": "c64ae096e4c27eab89b00297e925fdb8ed1f0983f4d0f8b31e22764462ec1976"
+      }
     },
     {
       "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
@@ -1203,7 +1243,11 @@
       ],
       "sourceApprovalSha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
       "approvalQuote": "ok",
-      "artworkRegenerated": false
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "baseSha256": "d234c8cde9ae624dc5b048681bde5ea3eb6c55dcb1d396df4917f2a8b86f3bb9",
+        "frontSha256": "2bfa999331b610bb84d05c3638bd25ec2c97e5463f19e5d33638e6ad72ef55f5"
+      }
     },
     {
       "id": "weapon-designed-plasma-batteria-tre-ugelli",
@@ -1219,7 +1263,11 @@
         4608
       ],
       "sourceApprovalSha256": "3e71325c722b0dbdc9cc9614d29241208a88852865a6096aa347db93fd613cf0",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "00d56a56680e6612c5c51c4a598b2c453b2545a4a7254d482a85f123f2dbed3b",
+        "frontSha256": "30213ae260196b39b79f2df2535bdf21d8ec2ca97033d861ab20d12366068b57"
+      }
     },
     {
       "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-e",
@@ -1235,7 +1283,11 @@
         4608
       ],
       "sourceApprovalSha256": "7772aa62153de9c5e1c1f53e704b406a2f6646f181e0c786c05e214d47790945",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "e5e6381c793641ebabac6762469b34ad3d377be5bd5a46dd392fa7d883252b81",
+        "frontSha256": "a5ccf37a84accb9840de9599a94ed041db84f67063ff1a400fbedd33874cddff"
+      }
     },
     {
       "id": "weapon-designed-plasma-batteria-tre-ugelli-rarity-l",
@@ -1251,7 +1303,11 @@
         4608
       ],
       "sourceApprovalSha256": "eb1e4a7b8b64bc13cddf1f58632c3bdcf906e76003079332d0a37c8792df5302",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "df7a7cb46b360c285bac7b3d61ddea41c065fd523e0a73cbd3876b8d797a2937",
+        "frontSha256": "74beb69d0c8bce672cd2c7d7babc24356f08c7cd85e03d87b4f04f8892d16803"
+      }
     },
     {
       "id": "weapon-designed-plasma-condensatore-pirobalistico",
@@ -1267,7 +1323,11 @@
         4608
       ],
       "sourceApprovalSha256": "93e89c32b99b65bce908a719040e0cbca9c0fec6d068b28cdacb3843a1f50396",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "4053c5233ae879b92b9514611178de2128a3f24ee1a0a7648b1986dbbd79d458",
+        "frontSha256": "a0dac11d1b9d6dc1a52034a201324bc64f3cd2b325db030301f2a89277ecf308"
+      }
     },
     {
       "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-e",
@@ -1283,7 +1343,11 @@
         4608
       ],
       "sourceApprovalSha256": "dfc7ae205812a9d26dbbe601f039ad04e362afeb8e1b595620f399672edd1a65",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "5d58cc2fa3dbfbb6bdbb8cca9a5fd221fa27ed2d6fbe78d532eebb98ed71e642",
+        "frontSha256": "76ff04aeb029178bb7c4a59f289a9859755dff1d58f908943cfd854ed60da221"
+      }
     },
     {
       "id": "weapon-designed-plasma-condensatore-pirobalistico-rarity-l",
@@ -1299,7 +1363,11 @@
         4608
       ],
       "sourceApprovalSha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
-      "approvalQuote": "confermo"
+      "approvalQuote": "confermo",
+      "robotAttack": {
+        "baseSha256": "1800a36c1d0a63ed19ae283a2fb5e1c4749e7556e0e1bd3799217e68f5c24952",
+        "frontSha256": "561bbc301e7585b67e9c7467653c1c576a4627ad41e59c50915401d36d5f1326"
+      }
     },
     {
       "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
@@ -1317,7 +1385,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "complete-weapons-r3",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "fbebcf3996428b24bdaa655f0e1e77358342500212932178a36782889884cf75",
+        "frontSha256": "caade5ec8563cc77332c2bf80fb2322984e1b3d81924ca56feacbf3807197a5b"
+      }
     },
     {
       "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
@@ -1335,7 +1407,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "complete-weapons-r3",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "e5f4c8a0934a98cb5806f43b8881d05f0476c0a4610af1090b23b03a00e4ccc7",
+        "frontSha256": "3dc04f3f9929b3db50fb08bdfde41860b976515eaceb1cda3ab6579c6aea41ed"
+      }
     },
     {
       "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
@@ -1353,7 +1429,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "complete-weapons-r3",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "a67854caa7e015b1c449d0b1a8532ca868cb917998aa1199243f33d7592b0df4",
+        "frontSha256": "8d1a7f1a6ea1e14b7d62ea147219c803843fad57e357b36153a9ae06ed9344e4"
+      }
     },
     {
       "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
@@ -1371,7 +1451,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "complete-weapons-r3",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "e7dab8282843959043665009ed81889e530aff42b7c62d87c8a92aa2cae61939",
+        "frontSha256": "2556b42ae4329b39822f888930ca7222c2b9358b171d3ad99ba38c509d35e294"
+      }
     },
     {
       "id": "weapon-memory-plasma",
@@ -1389,7 +1473,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "heavy-cannon-r4",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "bd804f50d622ff22eb264844c51a38ea2a7711cb013d2c9963299ee84d1b2aca",
+        "frontSha256": "3aa1dd2a6dbcf301d2a82e555f70456fd0ffa0a68ec299353eb1262957aae2ae"
+      }
     },
     {
       "id": "weapon-memory-plasma-rarity-l",
@@ -1407,7 +1495,11 @@
       "approvalDate": "2026-11-30",
       "approvalQuote": "ok",
       "sourceArtworkRevision": "heavy-cannon-r4",
-      "localizable": true
+      "localizable": true,
+      "robotAttack": {
+        "baseSha256": "07a00b66d6a8e0c4243f678e6b01b8b97fdf8c63853bfeff5f99b631cabd5ee7",
+        "frontSha256": "0704be29464430386bb5edfc9dce4d336918fe1209dbda7b88c452db7b38b340"
+      }
     },
     {
       "id": "weapon-confirmed-plasma-nucleo",
@@ -1421,7 +1513,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "3b6c5806e81e56be2ef915f06386351f6a1a820ae10dad5195a3ffbef8ecdca1",
+        "frontSha256": "88e2a2b8e90ae6dadc2aed62a36a2e860cb9ed41be6c7cac3d0a3f06cef02436"
+      }
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-r",
@@ -1435,7 +1531,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "f06d55d7dbc587541ed8cd97d4d8ab39863ee44eb258ede08c5b2d2b63f8e14b",
+        "frontSha256": "350c0876d07033e544b8b48806fd4ac29877db08e39c037bbf37039fc03f0f86"
+      }
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-e",
@@ -1449,7 +1549,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "c8b280b12f0e4d50ed2a672a6a6d932b1ede9f385f65ac4f9651f403c31d6362",
+        "frontSha256": "8dc9eb63958ed535593383ed858cabc9b445645cfda79ccb7828181644c74d60"
+      }
     },
     {
       "id": "weapon-confirmed-plasma-nucleo-rarity-l",
@@ -1463,7 +1567,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "e378bad8a8dc4d78103056a991b4d254ea6b536a9469719feb8ea28daf400d27",
+        "frontSha256": "ca5787b7e8eebaac9a58e2036e9af20180931cdfc9fc291c218da83c61e4dd17"
+      }
     },
     {
       "id": "weapon-designed-plasma-torretta-piroclastica",
@@ -1477,7 +1585,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "8012531dfaba2238ed112d4bf47317f45806a7a73034a65bb42fca48ceb7313c",
+        "frontSha256": "6cc4cf0c111da2187672ad47220cdf50772d860c2ed29311487e2ea25a9b6b82"
+      }
     },
     {
       "id": "weapon-designed-plasma-torretta-piroclastica-rarity-e",
@@ -1491,7 +1603,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "961505129e700107a483300c48d6519d4e55fb5c1ae95c1983714405cc202745",
+        "frontSha256": "5e2b70162710286e99e9b6f4e8e71c2481e8de4e283439df69812fab69f7a490"
+      }
     },
     {
       "id": "weapon-designed-plasma-torretta-piroclastica-rarity-l",
@@ -1505,7 +1621,11 @@
       "dimensions": [
         3072,
         4608
-      ]
+      ],
+      "robotAttack": {
+        "baseSha256": "b886e12518e55648641024793404e9886655b4b662bc6bfb72c7afa5a1644943",
+        "frontSha256": "99f0d68f36a120dad9a8fa815f3efd69288fd487a50c624208e2d8df85eeb320"
+      }
     },
     {
       "id": "weapon-confirmed-refrigerant-compression",

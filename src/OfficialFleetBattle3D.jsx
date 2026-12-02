@@ -20,6 +20,7 @@ import {officialCampaignRivalLevel} from './officialCampaignRivalScaling.js';
 import {chooseCampaignMotherRival} from './campaignMotherRival.js';
 import {claimOfficialLiveVictoryRewards} from './officialLiveRewardClaims.js';
 import {card,cardRole,cardDisplayFacePath as cardFacePath,FLEET_TURN_SECONDS} from './fleetNext/rules.js';
+import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
 import {cardVisualFamily,cardCategoryLabel} from './fleetNext/cardCategory.js';
 import {WEAPON_PRINT_CANDIDATE_BY_ID,WEAPON_STRATEGIC_PRINT_BY_ID}
  from './fleetNext/weaponRarityEvolutions.js';
@@ -90,12 +91,13 @@ const MODERN_GENERATOR_RULES=Object.freeze([
  'Prepara fino a tre carte. Il turno termina soltanto premendo ESEGUI o allo scadere dei 30 secondi.',
  'La madre non spara gratuitamente. Tocca UNA volta la barra del Generatore per prenotare il colpo quando sono disponibili almeno due Carte Energia fisiche.',
  'Con quattro Carte Energia fisiche il colpo prenotato diventa automaticamente potente. Se non prenoti, il Generatore conserva le Carte Energia.',
- 'Le Carte Arma consumano prima la propria Energia. Le carte residue rimangono in pila durante il raffreddamento del Generatore.',
+ 'Gioca ogni carta Robot Attack in uno dei due slot con il volto meccanico. La carta indica bersagli, durata ed eventuale costo in Energia.',
+ 'Le carte Robot Attack consumano prima la propria Energia. Le carte residue rimangono in pila durante il raffreddamento del Generatore.',
  'Arsenale, Centralina e Plancia consumano 20 secondi strategici per ogni turno proprio, indipendentemente da quanto rapidamente giochi. L\'ultimo si esaurisce dopo 3:30 strategici. Nessun danno automatico da timer.',
- 'Arsenale esaurito: danno Carte Arma ridotto del 30% e massimo due slot Strategia. Centralina esaurita: 25% dei colpi ai supporti raggiunge la madre. Plancia esaurita: primo supporto scelto automaticamente, slot Personaggio disattivato.',
+ 'Arsenale esaurito: danno delle carte Robot Attack ridotto del 30% e massimo due slot Strategia. Centralina esaurita: 25% dei colpi ai supporti raggiunge la madre. Plancia esaurita: primo supporto scelto automaticamente, slot Personaggio disattivato.',
  'Quando la mano e\' piena e con ESEGUI non giochi nessuna carta ne\' infliggi danni, scarti una carta reale e la sostituisci con una pescata autentica. Il turno viene consumato.'
 ]);
-const MODERN_OUTDATED_RULE=/PASSA|terza carta|tiro di emergenza|Armi temporanee aumentano|attacchi normali|fine preparazione/iu;
+const MODERN_OUTDATED_RULE=/PASSA|terza carta|tiro di emergenza|Robot Attack aumentano|attacchi normali|fine preparazione/iu;
 function activeEscort(e){return e.hp>0&&!e.destroyed;}
 function findMother(ships){
  const available=new Map(ships.cards.map(card=>[card.shipId,card]));
@@ -274,7 +276,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    <b>{card(unit.falco.pending.cardId)?.nome||'COLPO IN CARICA'}</b>
    <small>{unit.falco.pending.held?'CONSERVATO · ':''}RILASCIO AL PROSSIMO TURNO</small>
   </div>}
-  <div className="f3d-machine-berths" aria-label={player?'Le tue due Armi temporanee':'Le due Armi temporanee avversarie'}>
+  <div className="f3d-machine-berths" aria-label={player?'Le tue due carte Robot Attack':'Le due carte Robot Attack avversarie'}>
    {berths.map((machine,slot)=>{
     const enabled=machine&&!machine.pending;
     const hit=impact?.machineSlot===slot&&impact?.machineDamage>0;
@@ -285,9 +287,9 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      data-weapon-actor={player?'A':'B'} data-weapon-slot={slot}
      data-combat-id={machine.id} data-combat-kind="machine"
      disabled={!machine||(!player&&(!canTarget||!enabled||unit.ruleset===HP_SYNC_RULESET))}
-     aria-label={machine?(unit.ruleset===HP_SYNC_RULESET?(player?'Consulta Arma temporanea ':'Arma temporanea ')+machine.name+' · supporto non bersagliabile':
+     aria-label={machine?(unit.ruleset===HP_SYNC_RULESET?(player?'Consulta carta Robot Attack ':'Carta Robot Attack ')+machine.name+' · supporto non bersagliabile':
        (player?'Consulta ':'Attacca ')+machine.name+' · '+machine.hp+'/'+machine.maxHp+' punti'):
-       (unit.ruleset===HP_SYNC_RULESET?'Arma temporanea ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
+       (unit.ruleset===HP_SYNC_RULESET?'Carta Robot Attack ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
      aria-pressed={!player&&selected}
      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
      <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
@@ -304,7 +306,7 @@ const FLEET_RARITY_FRAMES=Object.freeze({
 });
 const FLEET_VITAL_DESCRIPTIONS=Object.freeze({
  bridge:'Plancia: controlla il sistema Personaggio.',
- weapons:'Arsenale: mantiene operativi gli slot Attacco e il sistema d’armi.',
+ weapons:'Arsenale: controlla il sistema d’armi della madre.',
  generator:'Generatore: alimenta i sistemi difensivi e le trappole.',
  command:'Centralina: coordina i sistemi di flotta e i collegamenti.'
 });
@@ -494,7 +496,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
  const isTrap=def?.effectSpec?.type==='trap'||def?.kind==='trap';
  const role=isEnergy?'energy':isTrap?'trap':cardVisualFamily(def,cardRole(type));
  const familyGlyph=isEnergy?FLEET_ELEMENTS[def.effectSpec.elementId]?.symbol||'ϟ':
-  {weapon:'⚔',strategy:'◎',attack:'◎',defense:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
+  {strategy:'◎',attack:'◎',defense:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
  const name=cardTextName(def)||type;
  const categoryLabel=localizedCardText(def)?.category||cardCategoryLabel(def,role);
  const art=type&&def?(reviewCardFacePath?.(type,grade)||cardFacePath(type,grade)):officialSpecialArtPath(type);
@@ -528,7 +530,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
     }
    }}/>:<span className="live-card-pending-art" aria-hidden="true">CARTA IN PREPARAZIONE</span>}
   {art&&<WeaponSalvoCardMarks cardId={type}/>}
-  <span className="live-card-emblem">{familyGlyph}</span>
+  <span className="live-card-emblem">{role==='weapon'?<img src={ROBOT_ATTACK_ICON} alt=""/>:familyGlyph}</span>
   <span className="live-card-rarity" title={localizedCardText(def)?.rarity||'Rarità '+rarity}>{categoryLabel}</span>
   <span className="live-card-caption"><b>{name}</b>
    <small>{description}</small></span>
@@ -1244,17 +1246,19 @@ export default function OfficialFleetBattle3D({
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
     reviewCardFacePath={reviewCardFacePath}/>}
    <FleetDeckPiles side={player}/>
-   <div className="f3d-weapon-card-slots" role="group" aria-label="Due slot Carte Arma">
+   <div className="f3d-weapon-card-slots" role="group" aria-label="Due slot Robot Attack">
     {projectMachineBerths(player,chosenTypes,battle.ply).map((machine,slot)=>{
      const faceId=machine?.sourceCardId||(machine?.pending?machine.id:null);
      const artwork=faceId?(reviewCardFacePath?.(faceId)||cardFacePath(faceId)):null;
+     const slotLabel='Slot Robot Attack '+(slot+1);
+     const name=cardTextName(card(faceId))||machine?.name;
      return <button type="button" key={slot} className="f3d-weapon-card" data-fleet-weapon-slot={slot}
-      title={machine?(cardTextName(card(faceId))||machine.name||'Arma'):'Slot ARMA '+(slot+1)}
-      aria-label={machine?(cardTextName(card(faceId))||machine.name||'Arma'):'Slot ARMA '+(slot+1)}
+      title={name?slotLabel+' · '+name:slotLabel}
+      aria-label={name?slotLabel+' · '+name:slotLabel}
       onClick={()=>machine&&setHelp({machine})}>
       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
-       <span className="f3d-weapon-icon" aria-hidden="true">⚔</span>}
-      <span className="f3d-weapon-label">ARMA {slot+1}</span>
+       <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
+      <span className="f3d-weapon-label">Robot Attack {slot+1}</span>
      </button>;
     })}
    </div>
@@ -2122,7 +2126,7 @@ export default function OfficialFleetBattle3D({
      {help.machine.nominalDamage!=null&&<p>Danno nominale attuale: {help.machine.nominalDamage} HP (prima di difese e modificatori).</p>}
      {help.machine.damagePercent!=null&&<p>Danno nominale: {help.machine.damagePercent}% degli HP massimi del bersaglio.</p>}
      {help.machine.damageFormula&&<p>{help.machine.damageFormula}</p>}
-     <small>Arma temporanea · non intercetta colpi e non è bersagliabile · slot {help.machine.slot+1}</small>
+     <small>Robot Attack · non intercetta colpi e non è bersagliabile · slot {help.machine.slot+1}</small>
     </>:<>
      <p>Protegge la madre finché è operativa. Potenza di supporto: {help.machine.power||0}.</p>
      <small>{help.machine.hp}/{help.machine.maxHp} punti · alloggiamento {help.machine.slot+1}</small>

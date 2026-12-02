@@ -23,7 +23,7 @@ export function batchShadowWords(id,locale='en'){
   fields=it?['DURATA','1 TURNO','DANNO BASE',d+' HP','DIFESA','BLOCCABILE']:['DURATION','1 TURN','BASE DAMAGE',d+' HP','DEFENSE','CAN BLOCK'];
   description=it?'Un colpo a un bersaglio per '+d+' HP.':'Hit one target for '+d+' HP.';
  }
- return {title,name:title.join(' '),category:it?'ARMA':'WEAPON',element:it?'OMBRA':'SHADOW',rarity:rarities[it?'it':'en'][v.tier],fields,description};
+ return {title,name:title.join(' '),category:'ROBOT ATTACK',element:it?'OMBRA':'SHADOW',rarity:rarities[it?'it':'en'][v.tier],fields,description};
 }
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
 export function batchShadowTextFields(id,locale){

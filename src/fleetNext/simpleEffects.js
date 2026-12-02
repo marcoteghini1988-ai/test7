@@ -41,7 +41,7 @@ export const TERRAIN_EFFECT_TEXT=Object.freeze({
 export const SIMPLE_RULES=Object.freeze([
  'Un colpo riuscito riduce gli HP della nave madre o di una navicella di supporto. Un colpo bloccato non attiva gli effetti.',
  'La potenza determina il danno alle navicelle; i sabotaggi e le protezioni possono modificarlo. A potenza zero l’attacco fallisce. Si vince portando a zero gli HP della nave madre.',
- 'Le navicelle di supporto operative proteggono la madre. Le due Armi temporanee aumentano l’attacco ma non sono bersagliabili né intercettano colpi.',
+ 'Le navicelle di supporto operative proteggono la madre. Le due carte Robot Attack aumentano l’attacco ma non sono bersagliabili né intercettano colpi.',
  'Attacco diretto può aggirare le navicelle di supporto per un attacco alla barra HP della madre. Difese e Trappole continuano a funzionare.',
  'Un turno avversario termina quando inizia il tuo prossimo turno. Un round comprende un turno per giocatore.',
  'Le riparazioni non superano gli HP massimi e non ricostruiscono navicelle di supporto distrutte.',
@@ -51,7 +51,7 @@ export const SIMPLE_RULES=Object.freeze([
  'Le reazioni si attivano solo con i danni degli attacchi normali. Costi delle abilità e contrattacchi non attivano altre reazioni.',
  'Dopo 50 round la partita termina in pareggio. Con l’Arsenale distrutto resta un tiro di emergenza da 1 potenza.',
  'Le Trappole sono carte Difesa: si preparano coperte nel proprio turno e si rivelano solo quando scattano. Altrimenti restano in campo.',
- 'Puoi preparare fino a 3 carte per turno. Hai 3 slot Strategia, 1 Difesa scoperta, 1 Trappola coperta, 1 Personaggio e 2 alloggiamenti per Armi temporanee.',
+ 'Puoi preparare fino a 3 carte per turno. Hai 3 slot Strategia, 1 Difesa scoperta, 1 Trappola coperta, 1 Personaggio e 2 slot Robot Attack.',
  'Le carte preparate non producono effetti prima della risoluzione. Alla terza carta o a PASSA puoi scegliere quale dei due supporti nemici colpire.',
  'Con uno o nessun supporto, la scelta è automatica. Se i 30 secondi scadono prima della scelta, l’attacco non parte: le altre carte valide si risolvono, poi inizia il turno avversario.',
  'Il Sacrificio volontario può essere preparato senza consumare una delle tre carte. Si esegue alla risoluzione solo se il supporto possiede ancora almeno l’80% degli HP; il danno applica i limiti esistenti.',
@@ -265,10 +265,10 @@ export function describeEffect(card,level=1){
     if(s.sequenceStage===2)return 'Sequenza II ('+FLEET_ELEMENTS[s.elementId].name+'): giocata da sola aggiunge '+s.soloDamage+' HP per un turno e si scarta. Se sovrapposta a Sequenza I nel turno successivo, aggiunge '+s.chainDamage+' HP e rimane per un turno in attesa di Sequenza III.';
     return 'Sequenza III ('+FLEET_ELEMENTS[s.elementId].name+'): giocata da sola aggiunge '+s.soloDamage+' HP per un turno. Se sovrapposta a Sequenza II concatenata nel turno successivo, aggiunge '+s.chainDamage+' HP e poi si scarta.';
    }
-   if(s.damageMode==='escort-count')return 'Arma '+FLEET_ELEMENTS[s.elementId].name+' per due tuoi turni: '+s.baseDamage+' HP di base +'+s.perEscort+' HP per ogni tua navicella di supporto ancora attiva in uno dei due slot. Le Fusioni contano come una sola navicella nello stesso slot.';
-   if(s.damageMode==='discard-attacks')return 'Arma '+FLEET_ELEMENTS[s.elementId].name+' per un turno: '+s.baseDamage+' HP di danno base, +'+s.perDiscardAttack+' HP per ogni tua Carta Strategia negli scarti. Se nei tuoi scarti è presente almeno una Carta Energia '+FLEET_ELEMENTS[s.elementId].name+', raddoppia il danno totale una sola volta. Gli scarti avversari non contano.'+
+   if(s.damageMode==='escort-count')return 'Carta Robot Attack '+FLEET_ELEMENTS[s.elementId].name+' per due tuoi turni: '+s.baseDamage+' HP di base +'+s.perEscort+' HP per ogni tua navicella di supporto ancora attiva in uno dei due slot. Le Fusioni contano come una sola navicella nello stesso slot.';
+   if(s.damageMode==='discard-attacks')return 'Carta Robot Attack '+FLEET_ELEMENTS[s.elementId].name+' per un turno: '+s.baseDamage+' HP di danno base, +'+s.perDiscardAttack+' HP per ogni tua Carta Strategia negli scarti. Se nei tuoi scarti è presente almeno una Carta Energia '+FLEET_ELEMENTS[s.elementId].name+', raddoppia il danno totale una sola volta. Gli scarti avversari non contano.'+
     (s.maxNominalDamage?' Danno base massimo '+s.maxNominalDamage+' HP nominali prima dei modificatori di Arsenale, elementi e Terreno.':'');
-   return 'Arma temporanea: aumenta di 1 la potenza del tuo attacco per '+(card.id==='prog-machine-guard'?'2 tuoi turni':'1 tuo turno')+'. Non protegge la madre e non è bersagliabile.';
+   return 'Carta Robot Attack: aumenta di 1 la potenza del tuo attacco per '+(card.id==='prog-machine-guard'?'2 tuoi turni':'1 tuo turno')+'. Non protegge la madre e non è bersagliabile.';
   }
   case 'prisma':return card.effectProposed;
   case 'lince':return card.effectProposed;

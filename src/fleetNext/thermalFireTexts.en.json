@@ -5,7 +5,7 @@
     "values": [
       "THREE-NOZZLE",
       "THERMAL BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "FIRE",
@@ -29,7 +29,7 @@
     "values": [
       "THREE-NOZZLE",
       "THERMAL BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "FIRE",
@@ -53,7 +53,7 @@
     "values": [
       "THREE-NOZZLE",
       "THERMAL BATTERY",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",
@@ -77,7 +77,7 @@
     "values": [
       "PYROBALLISTIC",
       "CAPACITOR CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "FIRE",
@@ -101,7 +101,7 @@
     "values": [
       "PYROBALLISTIC",
       "CAPACITOR CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "FIRE",
@@ -125,7 +125,7 @@
     "values": [
       "PYROBALLISTIC",
       "CAPACITOR CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",

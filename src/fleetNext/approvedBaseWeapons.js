@@ -209,14 +209,14 @@ export const APPROVED_BASE_WEAPONS=Object.freeze(DESIGNS.map(s=>{
   throw Error('Carta Arma base non valida: '+s.id);
  return calibratedWeaponCard(Object.freeze({
   id:s.id,designId:s.designId,name:s.name,nome:s.name,
-  category:'Arma di supporto',categoria:'Supporto',sottotipo:'Arma temporanea',
+  category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',
   kind:'support',playable:true,nativeFace:true,rarita:s.rarita,
   rarityPending:false,acquisitionPending:false,maxCopiesPerDeck:COPIES[s.rarita],
   elementId:s.elementId,visualKey:element.vfx,visualSymbol:element.symbol,
   visualBrief:s.visualBrief+' · Modello 3D finale ancora da realizzare.',
   effectSpec:Object.freeze({type:'deployMachine',hp:1,power:0,
    damageMode:'base-shot',elementId:s.elementId,baseDamage:s.baseDamage,durationTurns:1}),
-  effectProposed:'Arma '+element.name+': infligge un colpo autonomo da '+s.baseDamage+
+  effectProposed:'Carta Robot Attack '+element.name+': infligge un colpo autonomo da '+s.baseDamage+
    ' HP nominali a un bersaglio avversario. Un solo impatto alla risoluzione del turno; Difese, Trappole, supporti e Terreni si applicano normalmente.'
  }));
 }));

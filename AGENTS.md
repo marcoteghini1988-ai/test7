@@ -1,5 +1,12 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026
+
+La categoria delle precedenti Carte Arma ora si chiama **Robot Attack** in entrambe le lingue. La stessa dicitura e il volto meccanico con una sola lente identificano i due slot in battaglia. Le precedenti carte Attacco classificate Strategia conservano la loro categoria.
+
+Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Le quattro nuove illustrazioni del Glacial Condensation Cannon sono in revisione prima dell’inserimento.
+
+
 ## Corvo a Impulsi C03 — quarta Macchina Madre, 02/12/2026
 
 L’autore ha approvato le quattro carte e le otto viste di battaglia. Catalogo,

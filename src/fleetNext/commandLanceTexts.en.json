@@ -1,5 +1,5 @@
 {
- "name":"Ionic Command Lance","title":["IONIC COMMAND","LANCE"],"weapon":"WEAPON",
+ "name":"Ionic Command Lance","title":["IONIC COMMAND","LANCE"],"weapon":"ROBOT ATTACK",
  "rarities":{"Rara":"RARE","Epica":"EPIC","Leggendaria":"LEGENDARY"},
  "element":"ELEMENT","lightning":"LIGHTNING","duration":"DURATION","turn":"TURN",
  "damage":"TOTAL DAMAGE","requires":"REQUIRES","requirement":["ACTIVE CHARACTER","NO ENERGY COST","NORMAL DEFENSES"],

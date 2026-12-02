@@ -18,7 +18,7 @@ test('English is the default for every core text, including name, full effect an
   const fields=cardTextFields(id),text=localizedCardText(card(id));
   assert.deepEqual(fields.slice(0,2).map(f=>f.text),['GROWING THUNDER','CORE CANNON']);
   assert.equal(text.name,'Growing Thunder Core Cannon');assert.match(text.description,/play a new Lightning Energy card/);
-  assert.equal(fields[2].text,'WEAPON');assert.equal(fields[5].text,'LIGHTNING');
+  assert.equal(fields[2].text,'ROBOT ATTACK');assert.equal(fields[5].text,'LIGHTNING');
   assert.equal(fields[10].text,WEAPON_NEAR_FINAL_BY_ID[id].effectSpec.weaponProfile.damageStages.join(' / '));
  }
 });

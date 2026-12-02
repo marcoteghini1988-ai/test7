@@ -530,14 +530,14 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  if(!def||!side)return 'Carta non disponibile';
  if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
  if(def.playable===false)return def.designOnly?
-  'Carta Arma progettata: danni, costo o sequenza non ancora determinati':
+  'Carta Robot Attack progettata: danni, costo o sequenza non ancora determinati':
   'Esclusiva registrata: effetto di battaglia ancora da implementare';
  if(def.effectSpec?.type==='approvedStrategy'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Strategie numerate richiedono la modalità HP';
   return strategyUnavailable(def,side,battle);
  }
  if(['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','designed-shot'].includes(def.effectSpec?.damageMode)&&side.ruleset!==HP_SYNC_RULESET)
-  return 'Carta Arma base richiede la modalità HP';
+  return 'La carta Robot Attack richiede la modalità HP';
  if(def.effectSpec?.type==='energy'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Carte Energia richiedono la modalità HP';
   if(!canChargeElementalEnergy(side,def.effectSpec.elementId))
@@ -668,11 +668,11 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   // Le due Ganasce sono autonome; gli agganci limitano soltanto la combo.
   const upgrade=sequenceUpgradeTarget(side,def,ply);
   if(upgrade&&weaponSlotLocked(side,upgrade.slot,ply))
-   return 'Alloggiamenti Arma temporaneamente congelati';
+   return 'Alloggiamenti Robot Attack temporaneamente congelati';
   if(!upgrade&&!availableWeaponSlots(side,ply).length)
    return (side.machines||[]).filter(unitAlive).length>=2?
-    'I due alloggiamenti delle macchine d’assalto sono occupati':
-    'Alloggiamenti Arma temporaneamente congelati';
+    'I due alloggiamenti Robot Attack sono occupati':
+    'Alloggiamenti Robot Attack temporaneamente congelati';
  }
  if(s.type==='repair'&&!character){
   const unit=s.target==='escort'?weakest(livingEscorts(side)):
@@ -937,11 +937,11 @@ export function validateFleetTurn(b,who,order){
   return 'Un solo proiettile a Eclissi Quantistica per volta';
  for(const n of [order.nextEclipseTurn,order.nextEclipseGuess])if(n!=null&&(!Number.isInteger(n)||n<1||n>3))return 'Scegli un turno da 1 a 3';
  if(machineCards.filter(c=>c.effectSpec.damageMode==='sequence').length>1)
-  return 'Puoi giocare solo una Carta Arma Sequenza per turno';
+  return 'Puoi giocare una sola carta Robot Attack della Sequenza per turno';
  const upgrades=machineCards.filter(c=>sequenceUpgradeTarget(side,c,b.ply));
  if(upgrades.some(c=>weaponSlotLocked(side,sequenceUpgradeTarget(side,c,b.ply).slot,b.ply))||
   machineCards.length-upgrades.length>availableWeaponSlots(side,b.ply).length)
-  return 'Servono alloggiamenti Arma liberi e non congelati';
+  return 'Servono alloggiamenti Robot Attack liberi e non congelati';
  const fusions=chosen.filter(c=>c.effectSpec.type==='fusion').length;
  const fusionShips=chosen.filter(c=>c.effectSpec.type==='shipFusion');
  if(fusionShips.length>1)return 'Puoi giocare una Carta Navicella Fusione per turno';
@@ -3106,7 +3106,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    const duration=sequence&&s.sequenceStage===2&&!previous?1:
     (TEMP_WEAPON_DURATION[def.id]||s.durationTurns||1);
    const machine={id:saved?.id||'machine:'+who+':'+token,slot,
-    name:modern?'Arma temporanea · '+(def.nome||def.name):def.nome||def.name,
+    name:modern?'Robot Attack · '+(def.nome||def.name):def.nome||def.name,
     sourceCardId:def.id,source:token,hp:saved?.hp??s.hp,
     maxHp:saved?.maxHp??s.hp,power:modern?Math.max(1,s.power||0):s.power||0,
     damageMode:s.damageMode||null,weaponElementId:s.elementId||null,
@@ -3285,7 +3285,7 @@ function resolveModernGeneratorActivation(b,who,order,ctx,events){
  if(!ready.ready){
   events.push(emit(b,who,'generator-skip',
    ready.reason==='cooling'?'Generatore in raffreddamento':
-   'Energia insufficiente dopo la risoluzione delle Carte Arma',
+   'Energia insufficiente dopo la risoluzione delle carte Robot Attack',
    {remainingPhysicalCards:generatorCardCount(side),reason:ready.reason}));
   return;
  }
@@ -3714,7 +3714,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
     enemy.weaponSlotLocks[freezeSlot]=Math.max(enemy.weaponSlotLocks[freezeSlot]||0,
      b.ply+2*p.freezeTurns);
     events.push(emit(b,ctx.who,'weapon-slot-frozen',
-     machine.name+' · slot Arma '+(freezeSlot+1)+' congelato per un turno',
+     machine.name+' · slot Robot Attack '+(freezeSlot+1)+' congelato per un turno',
      {cardId:machine.sourceCardId,machineSlot:freezeSlot,
       untilPly:enemy.weaponSlotLocks[freezeSlot],actualDamage:hit.damage}));
    }

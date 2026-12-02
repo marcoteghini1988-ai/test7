@@ -1,3 +1,4 @@
+import {ROBOT_ATTACK_FRONTS} from '../robotAttackArt.js';
 import {SHADOW_WEAPON_FRONTS} from './shadowWeaponArt.js';
 import {WATER_WEAPON_CARD_IDS} from '../waterWeaponSpec.js';
 import {ICE_WEAPON_CARD_IDS} from '../iceWeaponSpec.js';
@@ -65,12 +66,15 @@ export const OFFICIAL_WEAPON_FRONT_BY_ID=Object.freeze({
   'weapon-designed-metallic-artiglieria-schegge-rarity-l'
  ].map(id=>[id,`${PRECISION_FRONT_ROOT}/fleet-weapon-fronts/${id}.png`])),
  ...Object.fromEntries(["weapon-base-ionic-01", "weapon-base-ionic-01-rarity-r", "weapon-base-ionic-01-rarity-e", "weapon-base-ionic-01-rarity-l", "weapon-base-ionic-02", "weapon-base-ionic-02-rarity-r", "weapon-base-ionic-02-rarity-e", "weapon-base-ionic-02-rarity-l", "weapon-base-ionic-03", "weapon-base-ionic-03-rarity-r", "weapon-base-ionic-03-rarity-e", "weapon-base-ionic-03-rarity-l", "weapon-base-ionic-04", "weapon-base-ionic-04-rarity-e", "weapon-base-ionic-04-rarity-l"].map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
- ...Object.fromEntries(["weapon-designed-ionic-nucleo-folgore", "weapon-designed-ionic-nucleo-folgore-rarity-e", "weapon-designed-ionic-nucleo-folgore-rarity-l"].map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`]))
+ ...Object.fromEntries(["weapon-designed-ionic-nucleo-folgore", "weapon-designed-ionic-nucleo-folgore-rarity-e", "weapon-designed-ionic-nucleo-folgore-rarity-l"].map(id=>[id,`${ASSET_ROOT}/fleet-weapon-fronts/${id}.png`])),
+ ...ROBOT_ATTACK_FRONTS
 });
 export const officialWeaponFacePath=id=>OFFICIAL_WEAPON_FRONT_BY_ID[id]||null;
 // Gli originali restano verificabili; si usa una variante PNG solo dopo che
 // la pipeline ha materializzato e verificato il fronte con pannello rosso.
 const redFrontIds=new Set(redWeaponFronts);
-export const officialWeaponDisplayFacePath=id=>redFrontIds.has(id)&&OFFICIAL_WEAPON_FRONT_BY_ID[id]?
- `${ASSET_ROOT}/fleet-weapon-fronts-red/${id}.png`:officialWeaponFacePath(id);
+export function officialWeaponDisplayFacePath(id){
+ if(Object.hasOwn(ROBOT_ATTACK_FRONTS,id))return ROBOT_ATTACK_FRONTS[id];
+ return redFrontIds.has(id)&&officialWeaponFacePath(id)?`${ASSET_ROOT}/fleet-weapon-fronts-red/${id}.png`:officialWeaponFacePath(id);
+}
 

@@ -5,7 +5,7 @@
     "values": [
       "TORRETTA DI PUNTAMENTO",
       "PIROCLASTICO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "FUOCO",
@@ -29,7 +29,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "ABISSALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "COMUNE",
       "ELEMENTO",
       "ACQUA",
@@ -53,7 +53,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "ABISSALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",
@@ -77,7 +77,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "ABISSALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "ACQUA",
@@ -101,7 +101,7 @@
     "values": [
       "CANNONE A COMPRESSIONE",
       "ABISSALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "ACQUA",
@@ -125,7 +125,7 @@
     "values": [
       "BATTERIA IDROBALISTICA",
       "GEMELLATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",
@@ -149,7 +149,7 @@
     "values": [
       "BATTERIA IDROBALISTICA",
       "GEMELLATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "ACQUA",
@@ -173,7 +173,7 @@
     "values": [
       "BATTERIA IDROBALISTICA",
       "GEMELLATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "ACQUA",
@@ -197,7 +197,7 @@
     "values": [
       "IDROCANNONE A",
       "DOPPIA MANDATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",
@@ -221,7 +221,7 @@
     "values": [
       "IDROCANNONE A",
       "DOPPIA MANDATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "ACQUA",
@@ -245,7 +245,7 @@
     "values": [
       "IDROCANNONE A",
       "DOPPIA MANDATA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "ACQUA",
@@ -269,7 +269,7 @@
     "values": [
       "DIFFUSORE DI MAREA",
       "A VENTAGLIO",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",
@@ -293,7 +293,7 @@
     "values": [
       "DIFFUSORE DI MAREA",
       "A VENTAGLIO",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "ACQUA",
@@ -317,7 +317,7 @@
     "values": [
       "DIFFUSORE DI MAREA",
       "A VENTAGLIO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "ACQUA",
@@ -341,7 +341,7 @@
     "values": [
       "TORRETTA",
       "IDROINSEGUITRICE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",
@@ -365,7 +365,7 @@
     "values": [
       "TORRETTA",
       "IDROINSEGUITRICE",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "ACQUA",
@@ -389,7 +389,7 @@
     "values": [
       "TORRETTA",
       "IDROINSEGUITRICE",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "ACQUA",
@@ -413,7 +413,7 @@
     "values": [
       "ARIETE IDRAULICO",
       "ABISSALE",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "ELEMENTO",
       "ACQUA",

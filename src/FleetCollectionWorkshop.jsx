@@ -10,7 +10,9 @@ import {readShipCollection} from './shipCollection.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription} from './cardTextPresentation.js';
 import {useCardTextLocale} from './CardTextLayer.jsx';
-import {cardCategoryColor,cardCategoryLabel} from './fleetNext/cardCategory.js';
+import {FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
+import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
+import {cardVisualFamily,cardCategoryColor,cardCategoryLabel} from './fleetNext/cardCategory.js';
 import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
 const box={padding:'9px',background:'#071a2de9',border:'1px solid #36678c',borderRadius:'8px',color:'#e3f2ff'};
 const btn={background:'#17496b',color:'white',border:'1px solid #79a9c9',borderRadius:'6px',padding:'7px 9px',fontSize:'11px',fontWeight:700};
@@ -32,7 +34,7 @@ function FleetCardArt({id,name,grade=1,large=false}){
     margin:large?'0 auto 7px':undefined,overflow:'hidden'}}>
     <strong style={{fontSize:large?12:7,lineHeight:1.2}}>{name}</strong>
     <span aria-hidden="true" style={{fontSize:large?28:17,textAlign:'center'}}>
-     {definition?.visualSymbol|| (definition?.effectSpec?.type==='fusion'?'⟐':definition?.effectSpec?.type==='bypass'?'➶':'⬡')}</span>
+     {cardVisualFamily(definition)==='weapon'?<img src={ROBOT_ATTACK_ICON} width={large?36:20} alt=""/>:definition?.visualSymbol|| (definition?.effectSpec?.type==='fusion'?'⟐':definition?.effectSpec?.type==='bypass'?'➶':'⬡')}</span>
     {large&&<span style={{fontSize:9,lineHeight:1.3}}>{text}</span>}
    </div>;
  }
@@ -205,20 +207,20 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {ENERGY_CARDS.filter(c=>c.elementId===energyElement&&c.rarita===energyRarity).map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>73 famiglie di Carte Arma · 235 versioni per rarita</h3>
+   <h3 style={{fontSize:13}}>{new Set(NEXT_WEAPON_COLLECTION_CARDS.map(c=>c.weaponFamilyId||c.id)).size} famiglie Robot Attack · {NEXT_WEAPON_COLLECTION_CARDS.length} carte comprese le evoluzioni</h3>
    <p style={small}>Comune → Rara → Epica → Leggendaria. Il tempo di attivazione
     non cresce automaticamente: gli effetti conservano la propria identita.
     Tre copie identiche consentono l'evoluzione, due vengono consumate.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:8}}>
     <label style={small}>Elemento
-     <select aria-label="Elemento dell'Arma" value={weaponElement}
+     <select aria-label="Elemento della carta Robot Attack" value={weaponElement}
       style={{...box,marginLeft:5}} onChange={e=>setWeaponElement(e.target.value)}>
       {[...new Map(NEXT_WEAPON_COLLECTION_CARDS.map(c=>[c.elementId,c.elementId]))].map(([id])=>
-       <option key={id} value={id}>{id}</option>)}
+       <option key={id} value={id}>{FLEET_ELEMENTS[id]?.name||id}</option>)}
      </select>
     </label>
     <label style={small}>Rarita
-     <select aria-label="Rarita dell'Arma" value={weaponRarity}
+     <select aria-label="Rarità della carta Robot Attack" value={weaponRarity}
       style={{...box,marginLeft:5}} onChange={e=>setWeaponRarity(e.target.value)}>
       {['Comune','Rara','Epica','Leggendaria'].map(r=><option key={r} value={r}>{r}</option>)}
      </select>
@@ -254,7 +256,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {SIPHON_ATTACKS.map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>Armi temporanee, Personaggi e Boss posseduti</h3>
+   <h3 style={{fontSize:13}}>Robot Attack, Personaggi e Boss posseduti</h3>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {extraCards.filter(c=>inventory.owned[c.id]>0).map(genericCardTile)}
    </div>

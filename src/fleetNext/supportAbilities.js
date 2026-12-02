@@ -5,7 +5,7 @@ import {limitedMotherDamage} from './motherBalance.js';
 // La progressione delle singole scudiere e i valori numerici sono provvisori.
 // Nessuna scudiera spara autonomamente: l'unica scarica offensiva è una passiva.
 export const SUPPORT_SKILL_LABELS=Object.freeze({
- 'weapon-double':'Carte Arma potenziate',
+ 'weapon-double':'Carte Robot Attack potenziate',
  'regeneration':'Rigenerazione continua',
  'last-shield':'Super-scudiera',
  'trap-silence':'Soppressione Trappole',
@@ -22,7 +22,7 @@ export const SUPPORT_SKILL_LABELS=Object.freeze({
  'death-energy':'Conversione Energetica'
 });
 export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
- 'weapon-double':'Raddoppia il danno delle Carte Arma. Nella nuova modalita due scudiere uguali insieme hanno un bonus totale ×2,5, non ×4.',
+ 'weapon-double':'Raddoppia il danno delle carte Robot Attack. Nella nuova modalita due scudiere uguali insieme hanno un bonus totale ×2,5, non ×4.',
  'regeneration':'Recupera gradualmente HP della madre durante i secondi del turno avversario.',
  'last-shield':'Possiede molti HP e alla distruzione restituisce HP alla madre.',
  'trap-silence':'Le Trappole nemiche si possono piazzare ma non si attivano finché questo supporto è operativo.',
@@ -32,7 +32,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'extra-draw':'Pesca una carta aggiuntiva a fine turno; massimo tre giocate resta invariato.',
  'sacrifice':'Se possiede almeno l’80% degli HP, puoi sacrificarla per danneggiare direttamente la madre avversaria.',
  'reactive-poison':'Quando viene colpita avvelena la madre e i supporti nemici: −0,1 HP al secondo durante il successivo turno di chi l’ha colpita.',
- 'normal-boost':'Aumenta del 25% i colpi delle Carte Arma nella nuova modalità; nelle partite storiche rafforza il tiro normale.',
+ 'normal-boost':'Aumenta del 25% i colpi delle carte Robot Attack nella nuova modalità; nelle partite storiche rafforza il tiro normale.',
  'special-boost':'Aumenta percentualmente la potenza dell’Attacco Speciale della madre.',
  'energy-discount':'Nella nuova modalità riduce di un turno il raffreddamento dell’attacco potente (minimo un turno). Nelle vecchie partite riduce il costo speciale di una carica.',
  'death-storm':'Alla distruzione scatena fulmini che eliminano le Carte Personaggio e Attacco attive sul campo nemico.',
@@ -99,7 +99,7 @@ export const supportSpecialBoost=(side,power,ply=0)=>
 export const supportNormalBoost=(side,power,ply=0)=>
  Math.max(0,Math.round(power*(1+.25*skillCount(side,'normal-boost',ply))));
 // Nella nuova modalita' le Armi sparano da sole: la vecchia passiva
-// "attacco normale +25%" potenzia invece il danno delle Carte Arma.
+// "attacco normale +25%" potenzia invece il danno delle carte Robot Attack.
 // Due bonus di raddoppio sono progressivi e limitati a x2.5 (non x4):
 // l'identita' delle scudiere resta forte senza rendere inutili le difensive.
 export const supportWeaponCardBoost=(side,amount,ply=0)=>{

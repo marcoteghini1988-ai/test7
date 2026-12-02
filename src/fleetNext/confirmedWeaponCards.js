@@ -8,7 +8,7 @@ export const CONFIRMED_WEAPON_CARDS=Object.freeze(RAW.map(([id,name,elementId,ra
  const element=FLEET_ELEMENTS[elementId],cryo=mode==='polarity-shot';
  if(!element||!COPIES[rarita]||!Number.isInteger(damage)||damage<1)throw Error('Arma errata: '+id);
  return calibratedWeaponCard(Object.freeze({id,name,nome:name,kind:'support',categoria:'Supporto',
-  category:'Arma di supporto',sottotipo:'Arma temporanea',playable:true,nativeFace:true,
+  category:'Robot Attack',sottotipo:'Robot Attack',playable:true,nativeFace:true,
   rarita,maxCopiesPerDeck:COPIES[rarita],elementId,visualKey:element.vfx,
   visualSymbol:element.symbol,acquisitionPending:false,balancePending:true,
   effectSpec:Object.freeze({type:'deployMachine',hp:1,power:0,damageMode:mode,elementId,

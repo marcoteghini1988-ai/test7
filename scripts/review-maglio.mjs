@@ -2,7 +2,7 @@
 import {writeFileSync} from 'node:fs';
 writeFileSync('.maglio-review.html',`<!doctype html><html lang="it"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Armi — battaglia ufficiale</title><style>
+<title>Robot Attack — battaglia ufficiale</title><style>
 .maglio-review-host .es-math-scope.live-viewport{position:absolute;width:100%;height:100%}
 .maglio-review-controls{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px;flex-wrap:wrap;color:#dce7ec;font:12px system-ui}
 </style></head><body style="margin:0"><div id="root"></div><script type="module" src="/.maglio-review.jsx"></script></body></html>`);
@@ -100,7 +100,7 @@ function Review(){
     onChange={e=>{const index=Number(e.target.value);reset({...fleets[index],fleetPreset:index,supports:true,fused:false});}}>
     {fleets.map((fleet,index)=><option key={fleet.name} value={index}>{fleet.name}</option>)}
    </select></label>
-   <label>Carta Arma <select aria-label="Carta Arma" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,waterCharacter:'none',secondTurn:false,supports:!!waterWeaponVariant(e.target.value)||!!coreTargetingVariant(e.target.value)||!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value)||!!fanFragmentVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
+   <label>Robot Attack <select aria-label="Robot Attack" value={setup.cardId} onChange={e=>reset({cardId:e.target.value,waterCharacter:'none',secondTurn:false,supports:!!waterWeaponVariant(e.target.value)||!!coreTargetingVariant(e.target.value)||!!chainWeaponVariant(e.target.value)||!!precisionWeaponVariant(e.target.value)||!!fanFragmentVariant(e.target.value),supportCount:2,cascadeMode:'none',ownStage:1,coreMode:'charged',energyCards:0,withDefense:false,expiredCombo:false,jawCombo:false,wounded:false,blocked:false,slot:0,probeHammerMode:'single',stormMode:'fed',batchMode:'normal',discardedStrategies:0})}>
     {reviewCardIds.map(id=><option key={id} value={id}>{cardTextName(WEAPON_NEAR_FINAL_BY_ID[id])+' · '+WEAPON_NEAR_FINAL_BY_ID[id].rarita}</option>)}
    </select></label>
    {waterWeaponVariant(setup.cardId)&&<>
@@ -153,7 +153,7 @@ function Review(){
    <label><input type="checkbox" aria-label="Supporti in campo" checked={setup.supports} onChange={e=>reset({supports:e.target.checked,wounded:false})}/>Supporti in campo</label>
    <button onClick={()=>reset({slot:0,blocked:false,expiredCombo:false,wounded:false})}>Riprova slot 1</button>
    <button onClick={()=>reset({slot:1,blocked:false})}>Riprova slot 2</button>
-   <button onClick={()=>reset({slot:0,blocked:true})}>Verifica arma bloccata</button>
+   <button onClick={()=>reset({slot:0,blocked:true})}>Verifica slot Robot Attack bloccato</button>
    <button onClick={()=>reset({supports:true,wounded:true,focus:1,blocked:false})}>Supporto con 1 HP</button>
    <button onClick={()=>reset({supports:true,fused:true,wounded:false,blocked:false})}>Supporto fuso</button>
    {metalWeaponVariant(setup.cardId)?.kind==='thermal-reclaimer'&&<button onClick={()=>reset({secondTurn:true,blocked:false})}>Secondo turno con recupero reale</button>}
@@ -188,10 +188,10 @@ function Review(){
     </>}
    </>}
    {batchWeaponVariant(setup.cardId)&&<>
-    <label>Turno Arma <select aria-label="Turno Arma" value={setup.ownStage||1} onChange={e=>reset({ownStage:Number(e.target.value),blocked:false})}>
+    <label>Turno Robot Attack <select aria-label="Turno Robot Attack" value={setup.ownStage||1} onChange={e=>reset({ownStage:Number(e.target.value),blocked:false})}>
      {[1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}
     </select></label>
-    <label>Scenario Arma <select aria-label="Scenario Arma" value={setup.batchMode||'normal'} onChange={e=>reset({batchMode:e.target.value,blocked:false,withDefense:false})}>
+    <label>Scenario Robot Attack <select aria-label="Scenario Robot Attack" value={setup.batchMode||'normal'} onChange={e=>reset({batchMode:e.target.value,blocked:false,withDefense:false})}>
      <option value="normal">Normale</option><option value="defense">Difesa bloccante</option><option value="disabled">Arma disabilitata</option>
     </select></label>
     {batchWeaponVariant(setup.cardId).kind==='mortar'&&<label>Cariche Fuoco <select aria-label="Cariche Fuoco" value={setup.energyCards||0} onChange={e=>reset({energyCards:Number(e.target.value),ownStage:1})}>

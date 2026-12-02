@@ -9,7 +9,7 @@
     "values": [
       "CANNONE",
       "QUERVALDISSIO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "FULMINE",
@@ -37,7 +37,7 @@
     "values": [
       "MORTAIO",
       "MAGMATICO",
-      "ARMA",
+      "ROBOT ATTACK",
       "RARA",
       "COSTO / COLPO EXTRA",
       "1 FUOCO",
@@ -65,7 +65,7 @@
     "values": [
       "MORTAIO",
       "MAGMATICO",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "COSTO / COLPO EXTRA",
       "1 FUOCO",
@@ -93,7 +93,7 @@
     "values": [
       "MORTAIO",
       "MAGMATICO",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "COSTO / COLPO EXTRA",
       "1 FUOCO",
@@ -121,7 +121,7 @@
     "values": [
       "TURBINA",
       "SVARQUENDICA",
-      "ARMA",
+      "ROBOT ATTACK",
       "EPICA",
       "ELEMENTO",
       "FUOCO",
@@ -149,7 +149,7 @@
     "values": [
       "TURBINA",
       "SVARQUENDICA",
-      "ARMA",
+      "ROBOT ATTACK",
       "LEGGENDARIA",
       "ELEMENTO",
       "FUOCO",

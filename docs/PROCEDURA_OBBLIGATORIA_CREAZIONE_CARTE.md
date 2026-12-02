@@ -1,5 +1,16 @@
 # PROCEDURA OBBLIGATORIA — "crea la carta" (22 novembre 2026)
 
+## Robot Attack dal 2 dicembre 2026
+
+La categoria si chiama **Robot Attack** su fronte, collezione, mazzo, guida di gioco e due slot della plancia. Il simbolo condiviso è il volto meccanico frontale con una lente luminosa. Sulla carta occupa il medaglione di sinistra. Il medaglione di destra identifica l’elemento. Strategia conserva la propria identità, anche quando il suo effetto usa carte Robot Attack.
+
+1. Recuperare l’ID e tutte le rarità della famiglia nel [catalogo di conversione](ROBOT_ATTACK_CATALOGO.md). Leggere la carta giocabile, il profilo dei colpi e il suo effetto in battaglia. Annotare bersagli, numero di colpi, materiale, traiettoria, durata, condizioni, Energia ed eventuali sinergie.
+2. Progettare un robot riconoscibile anche alla dimensione della carta sul telefono. La sagoma, il volto, gli appoggi e l’emettitore devono caratterizzare quella famiglia. Mostrare l’attacco reale nel momento in cui esce dal robot. Per esempio, il Mortaio Magmatico lancia una massa di magma in parabola, l’Obice espelle una capsula solida e il Condensatore concentra il fuoco in un colpo.
+3. Per ogni rarità conservare l’identità del robot e aggiungere un dettaglio meccanico leggibile. Una corazza, una serpentina o uno scambiatore può distinguere l’evoluzione. Il numero di colpi e gli effetti corrispondono sempre a quelli previsti dal motore.
+4. Comporre nelle quattro cornici HD originali, con pannello rosso, fonte e simboli del progetto. Tenere il testo separato dall’illustrazione. La carta si apre in inglese e usa la stessa base per l’italiano. Un nuovo nome di famiglia richiede una decisione dedicata e vale per tutte le evoluzioni.
+5. Verificare fronte intero, posizione del colpo, leggibilità e progressione delle rarità. Mostrare all’autore le carte della famiglia prima di collegarne l’illustrazione al gioco. Per le varianti approvate registrare i fronti ed entrambe le impronte SHA-256 nel registro delle integrazioni, mantenendo identificatori, disponibilità in collezione ed effetto originario. Verificare la carta in mano, nei due slot e durante l’attivazione.
+
+
 ## Cannone dei Frammenti: sagoma da cannone — correzione 30/11/2026
 
 L'autore ha rifiutato le due illustrazioni con impugnatura da pistola.

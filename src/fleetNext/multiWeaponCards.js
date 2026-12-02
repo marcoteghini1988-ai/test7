@@ -62,7 +62,7 @@ export const MULTI_WEAPON_CARDS=Object.freeze(DESIGNS.map(s=>{
   s.mode==='sweep-shot'?'un colpo da '+s.baseDamage+' HP a ciascuna nave nemica':
   'un colpo da '+s.baseDamage+' HP, più fino a '+s.maxExtraShots+' colpi da '+s.extraDamage+' HP con altrettante Carte Energia '+elem.name+' fisiche nella pila, senza consumarle';
  return calibratedWeaponCard(Object.freeze({id:s.id,name:s.name,nome:s.name,
-  categoria:'Supporto',category:'Arma di supporto',sottotipo:'Arma temporanea',
+  categoria:'Supporto',category:'Robot Attack',sottotipo:'Robot Attack',
   kind:'support',playable:true,nativeFace:true,rarita:s.rarita,
   elementId:s.elementId,visualKey:elem.vfx,visualSymbol:elem.symbol,
   acquisitionPending:false,balancePending:true,maxCopiesPerDeck:COPIES[s.rarita],
@@ -70,7 +70,7 @@ export const MULTI_WEAPON_CARDS=Object.freeze(DESIGNS.map(s=>{
    damageMode:s.mode,elementId:s.elementId,baseDamage:s.baseDamage,
    durationTurns:s.durationTurns,...(s.shots?{shotCount:s.shots}:{}),
    ...(s.extraDamage?{extraDamage:s.extraDamage,maxExtraShots:s.maxExtraShots}:{})}),
-  effectProposed:'Arma '+elem.name+': '+detail+'. Difese, Terreni e relazioni elementali applicabili.'
+  effectProposed:'Carta Robot Attack '+elem.name+': '+detail+'. Difese, Terreni e relazioni elementali applicabili.'
  }));
 }));
 export const MULTI_WEAPON_BY_ID=Object.freeze(Object.fromEntries(MULTI_WEAPON_CARDS.map(c=>[c.id,c])));

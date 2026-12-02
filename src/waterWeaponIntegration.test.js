@@ -66,7 +66,7 @@ test('Six exact approved fronts and textless bases are registered with independe
   assert.ok(registry.cards.some(c=>c.id===row.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}
   assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));
   for(const lang of ['en','it']){assert.equal(cardTextFields(row.id,lang).length,18);assert.ok(cardTextFields(row.id,lang).every(f=>f.size>=44));assert.match(cardTextSvgContents(row.id,lang),/<text/);}
-  assert.equal(localizedCardText(card(row.id),'en').category,'WEAPON');
+  assert.equal(localizedCardText(card(row.id),'en').category,'ROBOT ATTACK');
  }
 });
 test('All liquid geometries render finite positions and restore canvas state for both sides, reduced motion, shield and zero damage',()=>{

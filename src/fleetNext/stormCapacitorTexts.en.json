@@ -1,5 +1,5 @@
 {
- "name":"Stellar Storm Capacitor Cannon","title":["STELLAR STORM","CAPACITOR CANNON"],"weapon":"WEAPON",
+ "name":"Stellar Storm Capacitor Cannon","title":["STELLAR STORM","CAPACITOR CANNON"],"weapon":"ROBOT ATTACK",
  "rarities":{"Epica":"EPIC","Leggendaria":"LEGENDARY"},"energy":"ENERGY / ATTACK","cost":"1 LIGHTNING",
  "duration":"DURATION","turns":"TURNS","damage":"DAMAGE / HP","base":"BASE","support":"/ LIVE SUPPORT",
  "requirement":"EACH OWN TURN","conditions":["PLAY NEW LIGHTNING","NO ENERGY: NO SHOT","ALLIES LOSE NO HP"],

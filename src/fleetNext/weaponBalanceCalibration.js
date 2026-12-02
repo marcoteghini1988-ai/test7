@@ -36,9 +36,9 @@ function scaleObject(spec,factor){
 }
 const fmt=list=>list.join('/');
 function description(source,s){
- const salvo=salvoCardDescription(source,s);if(salvo)return 'Arma Metallo · '+salvo;
+ const salvo=salvoCardDescription(source,s);if(salvo)return 'Carta Robot Attack Metallo · '+salvo;
  const e=FLEET_ELEMENTS[source.elementId]?.name||source.elementId;
- const prefix='Arma '+e+' · ';
+ const prefix='Carta Robot Attack '+e+' · ';
  const base=s.baseDamage||0;
  const t=s.durationTurns||1;
  switch(s.damageMode){
@@ -55,7 +55,7 @@ function description(source,s){
   case 'energy-burst-shot':return prefix+base+' HP e fino a '+s.maxExtraShots+
    ' colpi supplementari da '+s.extraDamage+' HP con Energie '+e+
    ' in pila, non consumate.';
-  case 'discard-attacks':return 'Arma '+e+' per un turno: '+base+
+  case 'discard-attacks':return 'Carta Robot Attack '+e+' per un turno: '+base+
    ' HP di danno base, +'+s.perDiscardAttack+
    ' HP per ogni tua Carta Strategia negli scarti. Se nei tuoi scarti è presente almeno una Carta Energia '+
    e+', raddoppia il danno totale una sola volta. Gli scarti avversari non contano.'+
@@ -145,7 +145,7 @@ function description(source,s){
    fmt(p.damageStages)+' HP; congela la mano per '+fmt(p.freezeSeconds)+
    ' secondi a ogni stadio.';
   case 'weapon-slot-freeze':return prefix+b+
-   ' HP; se ferisce congela uno slot Arma avversario per '+p.freezeTurns+' turno proprio.';
+   ' HP; se ferisce congela uno slot Robot Attack avversario per '+p.freezeTurns+' turno proprio.';
   case 'percent':return prefix+p.damagePercent+'% degli HP massimi del bersaglio, Difese valide.';
   default:throw Error('Schema evolutivo assente per '+source.id+': '+p.pattern);
  }

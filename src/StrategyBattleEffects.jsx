@@ -27,25 +27,25 @@ function detail(number,event){
   case 21:return `${name(event.selectedId)} dal mazzo alla mano`;
   case 22:return event.selected?.length===2?
    `${name(event.selected[0])} e ${name(event.selected[1])} in mano · le altre in fondo al mazzo`:
-   'Nessuna coppia Arma + Energia dello stesso elemento';
+   'Nessuna coppia Robot Attack + Energia dello stesso elemento';
   case 23:return `Due carte dagli scarti alla mano · ${event.opponentDrawn||0} pescate avversarie`;
   case 24:return `${name(event.recovered?.[0])} dagli scarti alla mano`;
-  case 25:return event.kind==='strategy-return'?'Armi nei loro slot dopo il turno avversario':
-   'Le due Armi negli slot si scambiano fino alla fine del turno avversario';
+  case 25:return event.kind==='strategy-return'?'Carte Robot Attack nei loro slot dopo il turno avversario':
+   'Le due carte Robot Attack negli slot si scambiano fino alla fine del turno avversario';
   case 26:return `${name(event.selectedId)} dagli scarti avversari alla tua mano`;
   case 27:return `${name(event.selectedId)} dagli scarti allo slot Terreno condiviso`;
   case 28:return `${event.recycledIds?.length||0} carte dagli scarti nel mazzo · una pescata`;
   case 29:return `${name(event.selectedId)} dal mazzo alla mano per la fusione`;
   case 30:return `${name(event.terrainCardId)} dallo slot condiviso agli scarti del proprietario`;
-  case 31:return `Primo colpo di ogni Arma +${event.amount||20} HP per ${event.turns||3} turni`;
+  case 31:return `Primo colpo di ogni carta Robot Attack +${event.amount||20} HP per ${event.turns||3} turni`;
   case 32:return event.energy?.length?
-   `${event.energy.length} Energia attivata · ${event.Weapons?.length||0} Armi sparano e vanno negli scarti`:
+   `${event.energy.length} Energia attivata · ${event.Weapons?.length||0} carte Robot Attack sparano e vanno negli scarti`:
    'Nessuna Energia: cinque carte rimischiate nel mazzo';
   case 33:return `${event.energyCards||0} Energie negli scarti · −${event.seconds||0}s ai componenti attivi`;
   case 34:return event.kind==='strategy-return'?
-   `${event.returnCards?.length||0} Armi tornano negli slot dopo i turni di sospensione`:
-   event.tier===4?`${event.count||0} Armi negli scarti dell’avversario`:
-   `${event.count||0} Armi sospese per ${event.tier||1} turno/i avversari`;
+   `${event.returnCards?.length||0} carte Robot Attack tornano negli slot dopo i turni di sospensione`:
+   event.tier===4?`${event.count||0} carte Robot Attack negli scarti dell’avversario`:
+   `${event.count||0} carte Robot Attack sospese per ${event.tier||1} turno/i avversari`;
   default:return '';
  }
 }

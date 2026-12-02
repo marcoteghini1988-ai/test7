@@ -1,5 +1,5 @@
 {
- "name":"Lancia del Comando Ionico","title":["LANCIA DEL","COMANDO IONICO"],"weapon":"ARMA",
+ "name":"Lancia del Comando Ionico","title":["LANCIA DEL","COMANDO IONICO"],"weapon":"ROBOT ATTACK",
  "rarities":{"Rara":"RARA","Epica":"EPICA","Leggendaria":"LEGGENDARIA"},
  "element":"ELEMENTO","lightning":"FULMINE","duration":"DURATA","turn":"TURNO",
  "damage":"DANNO TOTALE","requires":"RICHIEDE","requirement":["PERSONAGGIO ATTIVO","NESSUN COSTO ENERGIA","DIFESE NORMALI"],

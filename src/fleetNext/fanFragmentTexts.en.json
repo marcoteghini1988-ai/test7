@@ -5,7 +5,7 @@
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "COMMON",
       "ELEMENT",
       "FIRE",
@@ -29,7 +29,7 @@
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "RARE",
       "ELEMENT",
       "FIRE",
@@ -53,7 +53,7 @@
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "FIRE",
@@ -77,7 +77,7 @@
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",
@@ -101,7 +101,7 @@
     "values": [
       "FRAGMENT-FED",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "EPIC",
       "ELEMENT",
       "FIRE",
@@ -125,7 +125,7 @@
     "values": [
       "FRAGMENT-FED",
       "CANNON",
-      "WEAPON",
+      "ROBOT ATTACK",
       "LEGENDARY",
       "ELEMENT",
       "FIRE",
