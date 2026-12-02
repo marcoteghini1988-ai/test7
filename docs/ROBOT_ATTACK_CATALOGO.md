@@ -7,14 +7,14 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Fuoco | 11 | 30 | 30 | 30 | 0 |
 | Ghiaccio | 10 | 35 | 35 | 0 | 35 |
 | Vento | 10 | 30 | 30 | 30 | 0 |
-| Ombra | 8 | 27 | 27 | 0 | 27 |
+| Ombra | 8 | 27 | 27 | 27 | 0 |
 | Acqua | 10 | 30 | 30 | 30 | 0 |
 | Metallo | 11 | 33 | 22 | 0 | 33 |
 | Fulmine | 13 | 40 | 40 | 40 | 0 |
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **269** | **185** | **119** |
+| **Totale** | **99** | **304** | **269** | **212** | **92** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -72,14 +72,14 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Antilight Piercer | `weapon-base-void-01` | Fronte | Fronte | Fronte | Fronte |
-| Black Ash Cannon | `weapon-base-void-02` | Fronte | Fronte | Fronte | Fronte |
-| Fractured Eclipse Blade | `weapon-base-void-03` | Fronte | Fronte | Fronte | Fronte |
-| Deep Twilight Rifle | `weapon-base-void-04` | — | Fronte | Fronte | Fronte |
-| Quantum Eclipse Launcher | `weapon-design-20261126-void-eclissi-quantistica` | — | Fronte | Fronte | Fronte |
-| Vital Inversion Disruptor | `weapon-design-20261126-void-inversione-vitale` | — | Fronte | Fronte | Fronte |
-| Parasite Drone | `weapon-design-20261126-void-drone-parassita` | — | Fronte | Fronte | Fronte |
-| Dark Matter Extractor | `weapon-design-20261126-void-estrattore-materia-oscura` | — | Fronte | Fronte | Fronte |
+| Antilight Piercer | `weapon-base-void-01` | Robot | Robot | Robot | Robot |
+| Black Ash Cannon | `weapon-base-void-02` | Robot | Robot | Robot | Robot |
+| Fractured Eclipse Blade | `weapon-base-void-03` | Robot | Robot | Robot | Robot |
+| Deep Twilight Rifle | `weapon-base-void-04` | — | Robot | Robot | Robot |
+| Quantum Eclipse Launcher | `weapon-design-20261126-void-eclissi-quantistica` | — | Robot | Robot | Robot |
+| Vital Inversion Disruptor | `weapon-design-20261126-void-inversione-vitale` | — | Robot | Robot | Robot |
+| Parasite Drone | `weapon-design-20261126-void-drone-parassita` | — | Robot | Robot | Robot |
+| Dark Matter Extractor | `weapon-design-20261126-void-estrattore-materia-oscura` | — | Robot | Robot | Robot |
 
 ## Acqua
 

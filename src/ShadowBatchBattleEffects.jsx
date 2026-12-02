@@ -5,7 +5,7 @@ import {resolvedShadowTiming as timing,shadowVariant} from './shadowBatchSpec.js
 import {paintShadowAction,drawAttachedShadowDrone} from './shadowBatchCanvas.js';
 import {playSound} from './audio.js';
 import {requestWeaponHaptic} from './weaponHaptics.js';
-import {cardDisplayFacePath} from './fleetNext/rules.js';
+import {cardPreviewFacePath} from './fleetNext/rules.js';
 import CardTextLayer from './CardTextLayer.jsx';
 import './ShadowBatchBattleEffects.css';
 const opposite=who=>who==='A'?'B':'A';
@@ -70,7 +70,7 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
  },[fx,actions,original,ply]);
  return <div className="shadow-battle-layer" aria-hidden="true"><div className="shadow-negative-lens" ref={negative}/><canvas ref={ref} width="900" height="1600"/><div ref={spot} className="shadow-card-spot">
   {actions.map((a,i)=><div className="shadow-card-front" key={i} hidden>
-   <img src={cardDisplayFacePath(a.cardId)} alt={a.variant.en.join(' ')} draggable="false"/>
+   <img src={cardPreviewFacePath(a.cardId)} alt={a.variant.en.join(' ')} draggable="false"/>
    <CardTextLayer cardId={a.cardId}/>
   </div>)}
  </div></div>;

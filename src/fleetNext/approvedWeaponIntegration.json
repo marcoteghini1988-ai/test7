@@ -3500,517 +3500,864 @@
       "familyId": "weapon-base-void-01",
       "rarity": "Comune",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01.webp",
-      "bytes": 8283906,
-      "sha256": "f0d567e5f14140bc40cb93c3e90cea2ff6fc3f46fd443a8b10c6d63a59b8969e",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01.webp",
+      "bytes": 2267074,
+      "sha256": "547ad62f015b19fe23ea8dee454042d0a89d3d9eee47c99aab19119ed5e63583",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-text-base.webp",
-      "textBaseSha256": "07ef177cc5c93f3648041042b3bed445a16004a922f750d3e0a627757d1f9217",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-text-base.webp",
+      "textBaseSha256": "7ff67e6e7278420ac3823281e92107d86a0fee28714cefffde725ee65dcb3076",
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "antilight-needle",
-      "approvedPngSha256": "2ff517dabceeba25c94edf85c066fcb0e707ae2df5c76e0e380f2b2dd3d82687"
+      "sourceApprovalSha256": "547ad62f015b19fe23ea8dee454042d0a89d3d9eee47c99aab19119ed5e63583",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "547ad62f015b19fe23ea8dee454042d0a89d3d9eee47c99aab19119ed5e63583",
+        "baseSha256": "7ff67e6e7278420ac3823281e92107d86a0fee28714cefffde725ee65dcb3076",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-01.png",
+        "sourceSha256": "a02660bcce127f064cc77019ce12643591e5c3ae10ce86cf5d1fe9b67c5c29d2",
+        "previewSha256": "2da30e257831bfd519a9840b660bdef4acbcffaeeac9b71db034e3acda2cd037",
+        "textSha256": {
+          "en": "e2a1e7d8e9c90da288de6ef9dd3127858be4ed73952e339a4b47823292bcadad",
+          "it": "fa87326b60db3cf576d61b4bc6cb1441afa667eacc93b95691c17c5be55ad358"
+        }
+      }
     },
     {
       "id": "weapon-base-void-01-rarity-r",
       "familyId": "weapon-base-void-01",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-r.webp",
-      "bytes": 8650086,
-      "sha256": "60187fb486b2df721595b100b7c8fa902cf0d1dfea212824ba920c8cf80edbb7",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-r.webp",
+      "bytes": 2400992,
+      "sha256": "374599b34d8a476f6bb3ebc07bca4cd2b31bb50613f959e27f104da18c0e4295",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-r-text-base.webp",
-      "textBaseSha256": "599e00d624c93d721f657495b92700428d1e21ef3c72f9aa1e3f4d5097346067",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-r-text-base.webp",
+      "textBaseSha256": "85f3a4ea13c0ad92deefc121387735f33c759b21690c554f2293b43badf61ccb",
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "antilight-needle",
-      "approvedPngSha256": "00c1a60b481a3ab0aaa6a606649965264b350e80d49ed79f3c7aabdc7a4a9dc3"
+      "sourceApprovalSha256": "374599b34d8a476f6bb3ebc07bca4cd2b31bb50613f959e27f104da18c0e4295",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "374599b34d8a476f6bb3ebc07bca4cd2b31bb50613f959e27f104da18c0e4295",
+        "baseSha256": "85f3a4ea13c0ad92deefc121387735f33c759b21690c554f2293b43badf61ccb",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-01-rarity-r.png",
+        "sourceSha256": "130017e0f60b50a6c6df324686284d16d829dd8c98a15c78204d26a0f485b37a",
+        "previewSha256": "c9c1189a74b4097052b1fb294114991219f85a5376162ab44f3a06ed4040490d",
+        "textSha256": {
+          "en": "c16fd6572413e670d4be73cb954b98a7a6d6528ccf6595050b5251693f605d54",
+          "it": "793920896a747d9ce3a41671f62eb31ac58323b0c5c4ffdec63b4515224ae62a"
+        }
+      }
     },
     {
       "id": "weapon-base-void-01-rarity-e",
       "familyId": "weapon-base-void-01",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-e.webp",
-      "bytes": 8490518,
-      "sha256": "87d90f0e555e774877d6999de96a013d4531919cb8f3b75f6dc97af7f1acde75",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-e.webp",
+      "bytes": 2446306,
+      "sha256": "4dac53a6e7fbdf3fb2de197f742c72c6698e5a7f6c9456bcc6ceebfa1b678eb1",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-e-text-base.webp",
-      "textBaseSha256": "3183733e0b06873db1294488390c4c54d8493397ca30d10f3f14532c7448a22c",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-e-text-base.webp",
+      "textBaseSha256": "bc32ab54aad696e88918223becf431ffe1aa4d12429991e39c99660c879b8c86",
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "antilight-needle",
-      "approvedPngSha256": "0543db4544787178d956f64bdfbb7861e94c46a5420864a0fd87223aa0cf8f4b"
+      "sourceApprovalSha256": "4dac53a6e7fbdf3fb2de197f742c72c6698e5a7f6c9456bcc6ceebfa1b678eb1",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "4dac53a6e7fbdf3fb2de197f742c72c6698e5a7f6c9456bcc6ceebfa1b678eb1",
+        "baseSha256": "bc32ab54aad696e88918223becf431ffe1aa4d12429991e39c99660c879b8c86",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-01-rarity-e.png",
+        "sourceSha256": "fb4be46dd44a0351561e7a0705be58116b030fb0801f048548fca9acae79d2a6",
+        "previewSha256": "5812182a987114f0e0c51e3e5500eb9ad14d605d7374eb9ddbff74cc84c44cc3",
+        "textSha256": {
+          "en": "16929d791f9c14a7491c366969b12069416457fb62fdb4f5e548f1fb60a3b2c4",
+          "it": "dc4fe0846fb99677e1a1cd3dc622165661ce132a129ad8e4f7b3feaf1e887bda"
+        }
+      }
     },
     {
       "id": "weapon-base-void-01-rarity-l",
       "familyId": "weapon-base-void-01",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-l.webp",
-      "bytes": 9379704,
-      "sha256": "c37cf8088506f3715debce88b632e1822768d2241b666b41a024732fb47cfeb4",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-l.webp",
+      "bytes": 2647204,
+      "sha256": "811b92e15cba33bbeac98ff2383d72b628f3e0d734a03d9425b43c1428000a53",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-01-rarity-l-text-base.webp",
-      "textBaseSha256": "a37d1907723add70c5ca477e8a68f7fce830be4fc36341b0a1a7b1918ed1572b",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-01-rarity-l-text-base.webp",
+      "textBaseSha256": "5f46ddf0eb349d9257c9817869607c6389d5b530fb16655cc84af8c1348efbd8",
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "antilight-needle",
-      "approvedPngSha256": "3177d4e2a234d8f4b933ff3afcd3dd6941e8beb0e0ae5966be6d80017ad27ffb"
+      "sourceApprovalSha256": "811b92e15cba33bbeac98ff2383d72b628f3e0d734a03d9425b43c1428000a53",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "811b92e15cba33bbeac98ff2383d72b628f3e0d734a03d9425b43c1428000a53",
+        "baseSha256": "5f46ddf0eb349d9257c9817869607c6389d5b530fb16655cc84af8c1348efbd8",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-01-rarity-l.png",
+        "sourceSha256": "f181d32de1400ba193117f32a50a9bc163ac58adb3cb6f39d2a60d6dc19c64cc",
+        "previewSha256": "7c36218bceb2a18fcad8f64c3331bbd745b062ef7bf2d9496f8b438c6b604832",
+        "textSha256": {
+          "en": "266e10ea06259fef7f70a780c6af8e879cdd08a7592bd97c99b97e1131f975e3",
+          "it": "6880ae158e8195e756bf70ff40600287d126b8f18c5266f0dbc551b1c3482251"
+        }
+      }
     },
     {
       "id": "weapon-base-void-02",
       "familyId": "weapon-base-void-02",
       "rarity": "Comune",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02.webp",
-      "bytes": 2499770,
-      "sha256": "7b603d068658c046aa3c64fda4c899f6a46c4e745a28971414842d1eabdd54e4",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02.webp",
+      "bytes": 2635912,
+      "sha256": "ae18cee39da5af4c957ab2b843f70d27315312b40d4f01c76e11d34eb7198685",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-text-base.webp",
-      "textBaseSha256": "21a6f10f4e19e0d99cf75b1ace9f5b0e70f2e7b2cf6214bb7a5d3c23455b853b",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-text-base.webp",
+      "textBaseSha256": "10cd6cdf55a7326ea544335baad0f8c6dcdaa1df6fd7043082a3062dcee1dfe8",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-ash"
+      "kind": "shadow-ash",
+      "sourceApprovalSha256": "ae18cee39da5af4c957ab2b843f70d27315312b40d4f01c76e11d34eb7198685",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "ae18cee39da5af4c957ab2b843f70d27315312b40d4f01c76e11d34eb7198685",
+        "baseSha256": "10cd6cdf55a7326ea544335baad0f8c6dcdaa1df6fd7043082a3062dcee1dfe8",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-02.png",
+        "sourceSha256": "31378ff9b2c52e5499f7c360aa4c4b19b48c5cf353307df7214a6801561fd8a2",
+        "previewSha256": "160e34285982aac5353134a071f40d286a1f04cd5438ffa79b2e693143aecb11",
+        "textSha256": {
+          "en": "a7745ead926fe67826911aa04ce56ea503803090f0758a7c0ad9915a6d7b9636",
+          "it": "4d16f87c8530625640a6647da5d7d197c05ae91a152512e389bf19898b15e1e9"
+        }
+      }
     },
     {
       "id": "weapon-base-void-02-rarity-r",
       "familyId": "weapon-base-void-02",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-r.webp",
-      "bytes": 2789436,
-      "sha256": "367c949310a4394756ce53a40baaaf14eca77108a8befedf62b4415e4a659a80",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-r.webp",
+      "bytes": 2743012,
+      "sha256": "b3abea7c547ead06ecc351c1e3d428c6c3be9a5ad5e823ae3b3fa75a71170848",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-r-text-base.webp",
-      "textBaseSha256": "1d9c1f21a52d30a282b83af644e549740e377bb3af1993eff29ea2f76eb43807",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-r-text-base.webp",
+      "textBaseSha256": "786cdd35fd635c6692e829854bbedd1528c21753a1c3277b98bf09f78d76b40b",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-ash"
+      "kind": "shadow-ash",
+      "sourceApprovalSha256": "b3abea7c547ead06ecc351c1e3d428c6c3be9a5ad5e823ae3b3fa75a71170848",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b3abea7c547ead06ecc351c1e3d428c6c3be9a5ad5e823ae3b3fa75a71170848",
+        "baseSha256": "786cdd35fd635c6692e829854bbedd1528c21753a1c3277b98bf09f78d76b40b",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-02-rarity-r.png",
+        "sourceSha256": "9c07f00ac1d9d9b7341f557fbba3416c2cb2360b342a101a8b7ad693241c75f9",
+        "previewSha256": "ad8d5d99a110520f3e9cb31678cf6fe5e1ee25a5f9300719a210d9d424894b27",
+        "textSha256": {
+          "en": "664b174ef7811a3bd74057346069f096afdd773f541ed66d913ea9cfcda9cae9",
+          "it": "048ae648e78da169bf42e4f7dcae131f3cc5ba129efb98df662d04de53b4deec"
+        }
+      }
     },
     {
       "id": "weapon-base-void-02-rarity-e",
       "familyId": "weapon-base-void-02",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-e.webp",
-      "bytes": 3037054,
-      "sha256": "bf2c142afa2dd066933f79912ef1c940c4f8378d523562496fa5ec53ddd8005f",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-e.webp",
+      "bytes": 2711224,
+      "sha256": "1f9bed98c4603288cee5901c30cd89fa7887483f6998a073b4b2f1b9301d42c4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-e-text-base.webp",
-      "textBaseSha256": "e6e9d96f71fb778024d7f67c3c009370c300dcfa0b7ef766e15ef2d1d31013fa",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-e-text-base.webp",
+      "textBaseSha256": "8ec8efa2cc7999f27b5fd13c3491faa19b8d1241107b49379151a895ad61623e",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-ash"
+      "kind": "shadow-ash",
+      "sourceApprovalSha256": "1f9bed98c4603288cee5901c30cd89fa7887483f6998a073b4b2f1b9301d42c4",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1f9bed98c4603288cee5901c30cd89fa7887483f6998a073b4b2f1b9301d42c4",
+        "baseSha256": "8ec8efa2cc7999f27b5fd13c3491faa19b8d1241107b49379151a895ad61623e",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-02-rarity-e.png",
+        "sourceSha256": "df91737d459856b1471469195ec50c7b64c9f546cab7773f0a2f080e8397ec7a",
+        "previewSha256": "c5f42a1dded15ccc9ba6afc3739c277332e4157b48e4b8f9908572059b35668e",
+        "textSha256": {
+          "en": "437e36766fb584cdfe34e4fc6444cf664bcb0b9eec1e09847e8af5b099fd4544",
+          "it": "92b29ac9078edeebbb94a7c0394f5e18a9d8b2a85cada2c96c75e18c7a73c1d4"
+        }
+      }
     },
     {
       "id": "weapon-base-void-02-rarity-l",
       "familyId": "weapon-base-void-02",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-l.webp",
-      "bytes": 3184462,
-      "sha256": "07f1c0a2bf552fc80b8710c710990428611eae5783d67758c2ed557300c8704d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-l.webp",
+      "bytes": 2892354,
+      "sha256": "c7527ef7ae9068f159e9e5ffbc5e4264fa9f2c23a1eca6befdf46dfe124887d0",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-02-rarity-l-text-base.webp",
-      "textBaseSha256": "3de82b1d25242d2eb453750fb61ab1beaf737fa7b078b8b09bf297dd9baba8f0",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-02-rarity-l-text-base.webp",
+      "textBaseSha256": "320c77e98bbcfc914c6c9d878966b110a605bbcf905dbb22b21dfdc733304e6c",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-ash"
+      "kind": "shadow-ash",
+      "sourceApprovalSha256": "c7527ef7ae9068f159e9e5ffbc5e4264fa9f2c23a1eca6befdf46dfe124887d0",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c7527ef7ae9068f159e9e5ffbc5e4264fa9f2c23a1eca6befdf46dfe124887d0",
+        "baseSha256": "320c77e98bbcfc914c6c9d878966b110a605bbcf905dbb22b21dfdc733304e6c",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-02-rarity-l.png",
+        "sourceSha256": "8f1521e00a7fe68ad72bde7f890118d5b83d500cfc7a1e2e3f7fc5fbc9c64d2e",
+        "previewSha256": "f29ddac942c48e669bc244a2e9375707856c02d7f505c38f37ccab5575c01256",
+        "textSha256": {
+          "en": "e8877dd5464aa064a5f3d6a4d06458cf780392f0de91e04b500f138cc581ba4e",
+          "it": "77ca6cc63ff695052942665d06779f80d105de12e4584e2c1d9fc9722422bf61"
+        }
+      }
     },
     {
       "id": "weapon-base-void-03",
       "familyId": "weapon-base-void-03",
       "rarity": "Comune",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03.webp",
-      "bytes": 2493376,
-      "sha256": "e0673c78471ad4d070f618ea639c3e80a36721c77ff476604b9daf4a925b498d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03.webp",
+      "bytes": 2075128,
+      "sha256": "bdfb83c4866e570ca78a010790316f8596b613e8c89ad440a5ba676868697ad9",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-text-base.webp",
-      "textBaseSha256": "a95556421c566d80a526ba1fcc54abe662a4471161b0868c21ebb83587cf1aab",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-text-base.webp",
+      "textBaseSha256": "f895e8f7535d2f598550e27813a2645af3f6d9eeb10d35e2c75dbaf37ce2114f",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-blade"
+      "kind": "shadow-blade",
+      "sourceApprovalSha256": "bdfb83c4866e570ca78a010790316f8596b613e8c89ad440a5ba676868697ad9",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "bdfb83c4866e570ca78a010790316f8596b613e8c89ad440a5ba676868697ad9",
+        "baseSha256": "f895e8f7535d2f598550e27813a2645af3f6d9eeb10d35e2c75dbaf37ce2114f",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-03.png",
+        "sourceSha256": "de98ff2516f1d91d1f49ba737665de8fd76a65b749685f43bcdc8176a7cd3ccb",
+        "previewSha256": "1d005a9ce4cb11e0bf5fdf57a29a1675729b4536c87e7311c3aa43a730a647c0",
+        "textSha256": {
+          "en": "449f48d2736c055061a21e6b49c460b2bb7037eb9dc24a3cd82e9c8829e0440c",
+          "it": "81f6bc9eb96ea01a0ee1df016a8929e3700f01e4e7971d518dbe39c169aa80ed"
+        }
+      }
     },
     {
       "id": "weapon-base-void-03-rarity-r",
       "familyId": "weapon-base-void-03",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-r.webp",
-      "bytes": 2886960,
-      "sha256": "cf1cf05c00a04f7057e6446a931b97b4ff33cac64b9b80cb034fe9bd7d9fb251",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-r.webp",
+      "bytes": 2296746,
+      "sha256": "0830d3c2cf766d1ddac7f5338b88598c3a0320b7cf33a81ce10e99b85f09d7c7",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-r-text-base.webp",
-      "textBaseSha256": "109c393d02beead05acf99dbcecca003d3a1f2e565fecc7251fba6f99d9d86e1",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-r-text-base.webp",
+      "textBaseSha256": "7529c38424211b4906353206579ac66f3c5fef390be73e2ded03d334efbfc7d5",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-blade"
+      "kind": "shadow-blade",
+      "sourceApprovalSha256": "0830d3c2cf766d1ddac7f5338b88598c3a0320b7cf33a81ce10e99b85f09d7c7",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0830d3c2cf766d1ddac7f5338b88598c3a0320b7cf33a81ce10e99b85f09d7c7",
+        "baseSha256": "7529c38424211b4906353206579ac66f3c5fef390be73e2ded03d334efbfc7d5",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-03-rarity-r.png",
+        "sourceSha256": "66ef63801020159c06b2e6c2509d82a09b99e3043cbe4a77936c83a9d126e5b9",
+        "previewSha256": "b9a3ef00eafbb1e1eef32ccafe8137ca88b29684a12981fb4b4266c62b129e7f",
+        "textSha256": {
+          "en": "ef8b662060978dc5f086d131c018dae07829829a2c28fd43b736f9d5fb47be96",
+          "it": "dd411430f1485ad9956f18fded4697febea7797d84dd3e18f73e87993d7a6f1d"
+        }
+      }
     },
     {
       "id": "weapon-base-void-03-rarity-e",
       "familyId": "weapon-base-void-03",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-e.webp",
-      "bytes": 2825592,
-      "sha256": "728654ebe05471b6eb4c7adaab5a4f5a937733e3cb54e4f7a4cf7a0ac123cc6a",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-e.webp",
+      "bytes": 2309838,
+      "sha256": "f3960ef0f4209eb00020e49feda7a948020de4882ea343d438f0d8c4518e088b",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-e-text-base.webp",
-      "textBaseSha256": "f30959abe2d45b598da6d1cb6e9caab83b81d418d7165142de8a69b913e3dfe9",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-e-text-base.webp",
+      "textBaseSha256": "bed1e9b10c950d876977c1ac6e2786d80c0ce128c3431c3172431ad824907c87",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-blade"
+      "kind": "shadow-blade",
+      "sourceApprovalSha256": "f3960ef0f4209eb00020e49feda7a948020de4882ea343d438f0d8c4518e088b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f3960ef0f4209eb00020e49feda7a948020de4882ea343d438f0d8c4518e088b",
+        "baseSha256": "bed1e9b10c950d876977c1ac6e2786d80c0ce128c3431c3172431ad824907c87",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-03-rarity-e.png",
+        "sourceSha256": "7c893d65f8fc87868d629fd1e7e362131a147df60931b48ab1729b88ecc6d4bc",
+        "previewSha256": "309290a1c8a92403c7a8fee33361a7db6fc002b1ce78a5ce70d26f3bcf8e1730",
+        "textSha256": {
+          "en": "6295bf8e58402c7a5aae077bfc78cccdcd63e7b669254a0d5b387e47495da251",
+          "it": "6f3c13e20fe9258b7227a44415d64f1667614d448a7e783466cc2a4c89e7d322"
+        }
+      }
     },
     {
       "id": "weapon-base-void-03-rarity-l",
       "familyId": "weapon-base-void-03",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-l.webp",
-      "bytes": 3163730,
-      "sha256": "32b891cbe1e896ba8f8bde66c6981c78c913155ad0c49991c96e76b7399d1c07",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-l.webp",
+      "bytes": 2704660,
+      "sha256": "09f0578cc215de8a8808e13fc5c4040c2f4c2c1402f1de39470f9a8ccea119eb",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-03-rarity-l-text-base.webp",
-      "textBaseSha256": "f2ff2d1b8766cfb40c61c990c3f43470b2855456255340d34b75882279a9890a",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-03-rarity-l-text-base.webp",
+      "textBaseSha256": "bba843c2a4f0b1122406479aa39a3867465b49b1dfd8bf6621426f3073ac6671",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-blade"
+      "kind": "shadow-blade",
+      "sourceApprovalSha256": "09f0578cc215de8a8808e13fc5c4040c2f4c2c1402f1de39470f9a8ccea119eb",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "09f0578cc215de8a8808e13fc5c4040c2f4c2c1402f1de39470f9a8ccea119eb",
+        "baseSha256": "bba843c2a4f0b1122406479aa39a3867465b49b1dfd8bf6621426f3073ac6671",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-03-rarity-l.png",
+        "sourceSha256": "0986915661cae388618fe286642ae2f4b3f6eff4d0ffe982c76c96d65800de97",
+        "previewSha256": "3020cf45c3cb0d030bacfcb115621a2ac918d45ae09ce0a9989369d259b2c0fa",
+        "textSha256": {
+          "en": "9d81ac89014551ff2b18f323b5af42656393a239f449ef7088383d23da56d08d",
+          "it": "31127bfca5626a4f95356632b129b22b1db5d37651ecf29061a1d47bc9565f9d"
+        }
+      }
     },
     {
       "id": "weapon-base-void-04",
       "familyId": "weapon-base-void-04",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04.webp",
-      "bytes": 2407960,
-      "sha256": "f7ffbb26db5e2b141177f3243bb7d74ec6a5bafb4ab665490e4d0679191ed28d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04.webp",
+      "bytes": 2502758,
+      "sha256": "0613b199f34447e9cd8c206520ec2202fba0b421896815ddd6d32a29370e3ab5",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-text-base.webp",
-      "textBaseSha256": "2ddd93f23bd910c44ce2666c08a9c540bece8ab99eec1f45c696af3de60f05aa",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04-text-base.webp",
+      "textBaseSha256": "625b9d05b00e3c9f63bdc655470a378ae51d611971551100c7c96b7b8f1d6980",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-rifle"
+      "kind": "shadow-rifle",
+      "sourceApprovalSha256": "0613b199f34447e9cd8c206520ec2202fba0b421896815ddd6d32a29370e3ab5",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0613b199f34447e9cd8c206520ec2202fba0b421896815ddd6d32a29370e3ab5",
+        "baseSha256": "625b9d05b00e3c9f63bdc655470a378ae51d611971551100c7c96b7b8f1d6980",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-04.png",
+        "sourceSha256": "b5bfc23032af0d4ad84feb290c0e94a3cd6e793cdb34dde77f3a8a63be567532",
+        "previewSha256": "43094799e57c7ff0a91b06ca4873f697c21509e896fa3293bd77a367a61ee995",
+        "textSha256": {
+          "en": "c850c32ef9177caca34e5f277a8518516aaa3a9aa905402bfad553ecc8188c49",
+          "it": "088fd71d7e49bad52b95b3453e7892ed1dff54b139189e0cf28d75d7aedfe6e6"
+        }
+      }
     },
     {
       "id": "weapon-base-void-04-rarity-e",
       "familyId": "weapon-base-void-04",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-e.webp",
-      "bytes": 2649712,
-      "sha256": "2e29f4d7ffa79be32c88eb4a29339d2f9df2bcad3285e29d25ae95cb966ac91f",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04-rarity-e.webp",
+      "bytes": 2477086,
+      "sha256": "e42b21197d046237c89fa56b707464c4f65d81fa7e32c4a055b5583d8e69b23d",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-e-text-base.webp",
-      "textBaseSha256": "96e66e32f2a19222f868565f6f56934068cc0faf23f35673b094ba5b4d40152c",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04-rarity-e-text-base.webp",
+      "textBaseSha256": "15a33181e0fad5c1f36a1c7b98974645e785b1bafb8afc81cbcfa917d0d10e98",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-rifle"
+      "kind": "shadow-rifle",
+      "sourceApprovalSha256": "e42b21197d046237c89fa56b707464c4f65d81fa7e32c4a055b5583d8e69b23d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e42b21197d046237c89fa56b707464c4f65d81fa7e32c4a055b5583d8e69b23d",
+        "baseSha256": "15a33181e0fad5c1f36a1c7b98974645e785b1bafb8afc81cbcfa917d0d10e98",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-04-rarity-e.png",
+        "sourceSha256": "cfff4727c693ef6ef8a4f9a02edc08d650be4ab4a58821378e8925aa23a6410e",
+        "previewSha256": "48081b4a4ebb9f2cd25431e8165654ad1718a8555a62730dbd87d000b53fcf20",
+        "textSha256": {
+          "en": "7c200fd517d0a0773a600a85569b939d3fac7d23cb0d6d439a6289aa1ecaf756",
+          "it": "497bc1def573d97fdba4a0a5f18d1a528e4b41fd8a231079196a6a7d294d131d"
+        }
+      }
     },
     {
       "id": "weapon-base-void-04-rarity-l",
       "familyId": "weapon-base-void-04",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-l.webp",
-      "bytes": 3225494,
-      "sha256": "c698eb43b7545d13045f14261cc044de18f5d4883c62df484ef76de3cadfe6d2",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04-rarity-l.webp",
+      "bytes": 2780534,
+      "sha256": "801ee6fe4280e077a1ecaddbb17119970b3680cfd78c44459db44d41d327503b",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-void-04-rarity-l-text-base.webp",
-      "textBaseSha256": "d59fddc26e60feb11a0e634ff54f4f2aa805194f7dc8e47cf8dc04a55a07dc36",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-void-04-rarity-l-text-base.webp",
+      "textBaseSha256": "d9d310f7f9787637bbc953fc421b64ff53aa1b83dffe4bd72bd14ea8b2c27875",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-rifle"
+      "kind": "shadow-rifle",
+      "sourceApprovalSha256": "801ee6fe4280e077a1ecaddbb17119970b3680cfd78c44459db44d41d327503b",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "801ee6fe4280e077a1ecaddbb17119970b3680cfd78c44459db44d41d327503b",
+        "baseSha256": "d9d310f7f9787637bbc953fc421b64ff53aa1b83dffe4bd72bd14ea8b2c27875",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-base-void-04-rarity-l.png",
+        "sourceSha256": "d84c7f1e154603a2178cfdfe924078a7b955ba9336dce703b6066a2dc2e01ada",
+        "previewSha256": "56d6e7575d004fcc61ffa8712aa0b34d7268bafba41d5278b52f5d6aa07c2cc8",
+        "textSha256": {
+          "en": "d612f0bd40bd6ff82b6225cf0c0f8aa139e7c4ca2851a1490cb55b7a6f60a218",
+          "it": "5646c93c7be737d635cd0d6c62aeb6b3edc556d21332a137f5304fb6cf5e6b3b"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-eclissi-quantistica",
       "familyId": "weapon-design-20261126-void-eclissi-quantistica",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica.webp",
-      "bytes": 2620262,
-      "sha256": "6f737070cda9fb4943715288fc6fed73919499077e66ba07b456a6fc685794bb",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica.webp",
+      "bytes": 2363348,
+      "sha256": "909aac576aef0e4ff15bed26cddf9bb0ec295e6d63b7d5bb58705aa5b8f7dc85",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-text-base.webp",
-      "textBaseSha256": "c26e6760052c0e703e9b48ee989c8c3cdbbf27e964ccc428c4c07853102cdcd1",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica-text-base.webp",
+      "textBaseSha256": "a1397375657b870b4afb37338f019022f862a92a6f9179f09f11cc831e98dc02",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-eclipse"
+      "kind": "shadow-eclipse",
+      "sourceApprovalSha256": "909aac576aef0e4ff15bed26cddf9bb0ec295e6d63b7d5bb58705aa5b8f7dc85",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "909aac576aef0e4ff15bed26cddf9bb0ec295e6d63b7d5bb58705aa5b8f7dc85",
+        "baseSha256": "a1397375657b870b4afb37338f019022f862a92a6f9179f09f11cc831e98dc02",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-eclissi-quantistica.png",
+        "sourceSha256": "61050a299f1f5eed93b68908db931971c91b55fabece51878158a9748d67574d",
+        "previewSha256": "e1a6dc05ae45e09b73af41624f347794068866567f22efd53f6dfc4d03e9de29",
+        "textSha256": {
+          "en": "361ad61743d79a8126d61fabae548279a1570c88f8ae046661cac4e90ac08109",
+          "it": "421318ff5b2d58a501c711379e0376d151fde2903521186f95d4647ce0887984"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-e",
       "familyId": "weapon-design-20261126-void-eclissi-quantistica",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-e.webp",
-      "bytes": 2842514,
-      "sha256": "fa0dcf5cc69001687ea9b71d0d9063a1e09a7afb6617a90fa4f9cb92f6a1862d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica-rarity-e.webp",
+      "bytes": 2517662,
+      "sha256": "bc89e7415b230d8bea4bf2c080daf583f3082afb91145b95b8a066d9a7ff4021",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-e-text-base.webp",
-      "textBaseSha256": "83a48465db0e096f8fe72443835d655b826b2ecd4c87bc091f2861dec9a7c7cb",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica-rarity-e-text-base.webp",
+      "textBaseSha256": "ee48825451f11b18da22e29e189b812de48e7f704f18be3efccc2fa7de8fedbd",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-eclipse"
+      "kind": "shadow-eclipse",
+      "sourceApprovalSha256": "bc89e7415b230d8bea4bf2c080daf583f3082afb91145b95b8a066d9a7ff4021",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "bc89e7415b230d8bea4bf2c080daf583f3082afb91145b95b8a066d9a7ff4021",
+        "baseSha256": "ee48825451f11b18da22e29e189b812de48e7f704f18be3efccc2fa7de8fedbd",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-eclissi-quantistica-rarity-e.png",
+        "sourceSha256": "50c86ac3323e31ce049dac5218c9d149cb3195f3f0effe3190e8e77aa45bf887",
+        "previewSha256": "65e7d5db89c07038cc27fa3e1fd6c4bc95da81f93b77cddc3c3c7eb2289a2ec0",
+        "textSha256": {
+          "en": "f01911a037c70e532099359b39fc89bfa37d22b003a761e643a7662437ff6d75",
+          "it": "8b58b1f44b920f075578a603f96a7a40eff5982450e3dd35c1186d5917f605bc"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-eclissi-quantistica-rarity-l",
       "familyId": "weapon-design-20261126-void-eclissi-quantistica",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-l.webp",
-      "bytes": 3416736,
-      "sha256": "fe071995185ec05c9a5b834e894c9c30739a5a7dd1fd9af19756935278159679",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica-rarity-l.webp",
+      "bytes": 2730528,
+      "sha256": "6bc3fbb0ee9a413b47f8799ec0f0a98b39d642d1e4dfa3cef089ba8f663a71aa",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-eclissi-quantistica-rarity-l-text-base.webp",
-      "textBaseSha256": "c65153b2157bfd32e15d736be62b31a615c9a0605e95500a2aa2c25f955c3344",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-eclissi-quantistica-rarity-l-text-base.webp",
+      "textBaseSha256": "fd336b63318394e7d3811a65502cf59d0e0b7f06a5a9e9dee09ca18d0b8ea40a",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-eclipse"
+      "kind": "shadow-eclipse",
+      "sourceApprovalSha256": "6bc3fbb0ee9a413b47f8799ec0f0a98b39d642d1e4dfa3cef089ba8f663a71aa",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6bc3fbb0ee9a413b47f8799ec0f0a98b39d642d1e4dfa3cef089ba8f663a71aa",
+        "baseSha256": "fd336b63318394e7d3811a65502cf59d0e0b7f06a5a9e9dee09ca18d0b8ea40a",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-eclissi-quantistica-rarity-l.png",
+        "sourceSha256": "87b888f0c283ef0f7f81917547387f4624aeb2427903c2abfab296d15e6cacf6",
+        "previewSha256": "56bc20117bd24a955179f9975ecb8d13436d26ec831eae76b0349d7ddf1677d8",
+        "textSha256": {
+          "en": "fd8e9236a64acda0aa27dfbe274e7ce9928fd99476037f59b69b879615e91398",
+          "it": "f4d9610db6bbcf6507bfc12ee6a2f837ac66eea37d7579ec61d090100e9d5803"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-inversione-vitale",
       "familyId": "weapon-design-20261126-void-inversione-vitale",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale.webp",
-      "bytes": 2825304,
-      "sha256": "26f6f403e63ee5c7e24ca1a889a66aa8df3d665d208a0e748b0b79edc0373d62",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale.webp",
+      "bytes": 2375654,
+      "sha256": "d7dbf33c59f376972eae40abafbf76468cdd743e94d70f4e0372d97549c36578",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-text-base.webp",
-      "textBaseSha256": "dadc8720d426dc7d68607d2811646d01868b63b17709e70d15bfe8c4adf76b77",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale-text-base.webp",
+      "textBaseSha256": "cb72a86ee80a653771c552fc81b4af2b903691af6175f301320d339555081097",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-inversion"
+      "kind": "shadow-inversion",
+      "sourceApprovalSha256": "d7dbf33c59f376972eae40abafbf76468cdd743e94d70f4e0372d97549c36578",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "d7dbf33c59f376972eae40abafbf76468cdd743e94d70f4e0372d97549c36578",
+        "baseSha256": "cb72a86ee80a653771c552fc81b4af2b903691af6175f301320d339555081097",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-inversione-vitale.png",
+        "sourceSha256": "8667f0970d3e128e9bf4754013a4d0b5a750d006ca0f6947d3dd691a17dfbd5d",
+        "previewSha256": "0c4aa926545efd0330384706d89430e1f9db7354a995a9a7a815f156784d43ff",
+        "textSha256": {
+          "en": "4138133be7b3ebfd57514d142a534fe71edbe5ae6c4892607a6d27c2fd1c7836",
+          "it": "ef8781a8d723c0b9e1a77131fd4a39db8a978e7ecc80fe5733a802bb20b5d7a7"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-inversione-vitale-rarity-e",
       "familyId": "weapon-design-20261126-void-inversione-vitale",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-e.webp",
-      "bytes": 3106002,
-      "sha256": "b183b6650c03c4b776d73add5cfbf349acfa53c51448fae4e33f5c14e5a531ab",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale-rarity-e.webp",
+      "bytes": 2571850,
+      "sha256": "6df1dc1264db1c061dc7c2ed8e7a48b057f98fac86f602b34bdf1357258d1a82",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-e-text-base.webp",
-      "textBaseSha256": "77c81304d63aa6446700825ec835c735684efc2c87db6ca6a5e48b1d4ec4612b",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale-rarity-e-text-base.webp",
+      "textBaseSha256": "4c5fa15883376fa755eed1105d5a3539bc3c10065084c1a662544ace1b67995d",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-inversion"
+      "kind": "shadow-inversion",
+      "sourceApprovalSha256": "6df1dc1264db1c061dc7c2ed8e7a48b057f98fac86f602b34bdf1357258d1a82",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6df1dc1264db1c061dc7c2ed8e7a48b057f98fac86f602b34bdf1357258d1a82",
+        "baseSha256": "4c5fa15883376fa755eed1105d5a3539bc3c10065084c1a662544ace1b67995d",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-inversione-vitale-rarity-e.png",
+        "sourceSha256": "0927acd78b6d28639c7582e4070649edd7412d4b9fa240d78c57972fa64a470a",
+        "previewSha256": "951097422ceb9f7031bc1b2cc88f9227f21c92b3a973045bcff098403d40fbd7",
+        "textSha256": {
+          "en": "b7a7e6daa8de302cacff5192c44f569e6a1b2148242ae0eebd3f4f40016e58f6",
+          "it": "12aad47c28fb689754bf8d26821dca1f241afb0d3803719ab3e219bed85e2412"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-inversione-vitale-rarity-l",
       "familyId": "weapon-design-20261126-void-inversione-vitale",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-l.webp",
-      "bytes": 3492936,
-      "sha256": "87ba3bb899b8b2c443033ec16c550bb50f0863f8e8280b307b652f8ff288dec5",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale-rarity-l.webp",
+      "bytes": 2735232,
+      "sha256": "7a04e509432557c5a266afa67472024063ef37f333d9e9d62ed1df36730f4780",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-inversione-vitale-rarity-l-text-base.webp",
-      "textBaseSha256": "9795e395955e97b59f6d09b559fa2626584214126c3efa023f14b3edb0171feb",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-inversione-vitale-rarity-l-text-base.webp",
+      "textBaseSha256": "96a43c87ecf1875eb7bc50585f8aa21568c854d5732dbf7a0266f6981af1be63",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-inversion"
+      "kind": "shadow-inversion",
+      "sourceApprovalSha256": "7a04e509432557c5a266afa67472024063ef37f333d9e9d62ed1df36730f4780",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "7a04e509432557c5a266afa67472024063ef37f333d9e9d62ed1df36730f4780",
+        "baseSha256": "96a43c87ecf1875eb7bc50585f8aa21568c854d5732dbf7a0266f6981af1be63",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-inversione-vitale-rarity-l.png",
+        "sourceSha256": "82cf2b7434cda272bcf9c97c7d45248288aaa330286d2ae26cd957a7e85299cb",
+        "previewSha256": "e32752064d8eda0cbecad001fdffcd2fcecdcb50327a756342310e07ddb74e11",
+        "textSha256": {
+          "en": "7fdeb641a6f4e5ade214f22a862bab8e7171151530f7b66f61d54602e3ba8b46",
+          "it": "33601c20bd2ebf47bbf85e09dcce5e1b42d8140e5d272cd0494974c6da09fff6"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-drone-parassita",
       "familyId": "weapon-design-20261126-void-drone-parassita",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita.webp",
-      "bytes": 2457936,
-      "sha256": "0de98e8ecae5679a182a396e97b0ccbef1324c065e363c30ecfd0959716baa94",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita.webp",
+      "bytes": 2349822,
+      "sha256": "3c82d1217e2697c32ebb903c6accf60488b07f904c6a5958a166c70ed76fcae6",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-text-base.webp",
-      "textBaseSha256": "062605b53d9a536777b16335a77014d4f562752aa5b90d9649312333abc05786",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita-text-base.webp",
+      "textBaseSha256": "96c7fcd60edc9a2a2bb60af14124ac72c4e0058666b31df85b0ec63f44e9520c",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-drone"
+      "kind": "shadow-drone",
+      "sourceApprovalSha256": "3c82d1217e2697c32ebb903c6accf60488b07f904c6a5958a166c70ed76fcae6",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "3c82d1217e2697c32ebb903c6accf60488b07f904c6a5958a166c70ed76fcae6",
+        "baseSha256": "96c7fcd60edc9a2a2bb60af14124ac72c4e0058666b31df85b0ec63f44e9520c",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-drone-parassita.png",
+        "sourceSha256": "dcfe78a098a126dac69000fb22574a86d6de4a6af5ffad2e74ff36f81861bc73",
+        "previewSha256": "e00b18ce89b75b45a20c508a041023b24aaffc3fc2184907d7a52cd6a7331647",
+        "textSha256": {
+          "en": "5361a2b06ebfffdd7ee5cf4320f556431ad798ea2491cfefaaa0ca0a6cf5327f",
+          "it": "87c02a6029c75c9510ffc38adcf732893c2d948d89e074feb529c748ca2a6c07"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-drone-parassita-rarity-e",
       "familyId": "weapon-design-20261126-void-drone-parassita",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-e.webp",
-      "bytes": 2830058,
-      "sha256": "ef88656554804492d2a2cf7af4fc982db361e6ea8cf828fc409b16a5263288bd",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita-rarity-e.webp",
+      "bytes": 2563948,
+      "sha256": "b1b6f226f1061618b2d0f7a3eb857128740b4b9920c53b90697099b9fda61bd7",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-e-text-base.webp",
-      "textBaseSha256": "e0cf5b9a108088e174fa21c8487b115faadc91207eed89aecb08a71cb0d85107",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita-rarity-e-text-base.webp",
+      "textBaseSha256": "64117c47e7d0538b9da57ca179f4929df5bc6d20e2d9ef8c0f0641e6659e3751",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-drone"
+      "kind": "shadow-drone",
+      "sourceApprovalSha256": "b1b6f226f1061618b2d0f7a3eb857128740b4b9920c53b90697099b9fda61bd7",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b1b6f226f1061618b2d0f7a3eb857128740b4b9920c53b90697099b9fda61bd7",
+        "baseSha256": "64117c47e7d0538b9da57ca179f4929df5bc6d20e2d9ef8c0f0641e6659e3751",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-drone-parassita-rarity-e.png",
+        "sourceSha256": "760e25de6610f1a8622a3248585f42759da7373d0f69ef878ffda32ef8c5831e",
+        "previewSha256": "2663082be8428a831ae2917548852b09b5b9a8542e0c845ff6760b6370dd4e28",
+        "textSha256": {
+          "en": "9d140b14722e481c4267ba419ae4b6dc6b517d77aed3f41fa3d548cc8247ca93",
+          "it": "c76e1d1a8d766551f9ce2fbc6c501cd9976685e20742f46feeab6aaaf513e9de"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-drone-parassita-rarity-l",
       "familyId": "weapon-design-20261126-void-drone-parassita",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-l.webp",
-      "bytes": 3301776,
-      "sha256": "41dfc43dd609f23089cef38b982b0fbb72ccbf42a09b61cfa7c5548e62ba630b",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita-rarity-l.webp",
+      "bytes": 2800708,
+      "sha256": "5d16eec8f2434f781658bf8b4b03903106d18c521c642a9559905f7e5fb4891c",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-drone-parassita-rarity-l-text-base.webp",
-      "textBaseSha256": "633b7ca6ed441c4ad28db9626addd97c54f6737dc5aa3ae2e274143089f56269",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-drone-parassita-rarity-l-text-base.webp",
+      "textBaseSha256": "40e24a91355dc43ca7ab0511b7842704d105644c75158db3be0af284a4655968",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-drone"
+      "kind": "shadow-drone",
+      "sourceApprovalSha256": "5d16eec8f2434f781658bf8b4b03903106d18c521c642a9559905f7e5fb4891c",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "5d16eec8f2434f781658bf8b4b03903106d18c521c642a9559905f7e5fb4891c",
+        "baseSha256": "40e24a91355dc43ca7ab0511b7842704d105644c75158db3be0af284a4655968",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-drone-parassita-rarity-l.png",
+        "sourceSha256": "fe30a0bc7b90de408c907a3e7181ecef92905be65862347704cf282dd2dbeea3",
+        "previewSha256": "cba26d8ca812c770f1cffb00001a46333e9e1798636ee341571cd33978fa69d7",
+        "textSha256": {
+          "en": "1e6a1a465b57adc992d60de315df75c627c0040793e27d0edb637522b8619d5e",
+          "it": "67671f9ff9dd8c4b888e3f9265ed475da64229f7aa21c6a0193d5a2e17800278"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-estrattore-materia-oscura",
       "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
       "rarity": "Rara",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura.webp",
-      "bytes": 2454504,
-      "sha256": "21fb48af1dc8bef0b59b20a9302c0761012872e24b65fadb0a71e7ef67f1a936",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura.webp",
+      "bytes": 2512568,
+      "sha256": "37dc7eae0acaebbacbddb49c8aa20fc25ccd6f987cad1d8723a81a5a3d84be0f",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-text-base.webp",
-      "textBaseSha256": "30f5df1eb9a45d01f154408cbb3324360e5ff8dd992d8f48bfedc349f2ebac9f",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura-text-base.webp",
+      "textBaseSha256": "59c3bbb1ffc02408b3e3a2e64dab248697f75ccf69ee7f6090073184acb7acf7",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-extractor"
+      "kind": "shadow-extractor",
+      "sourceApprovalSha256": "37dc7eae0acaebbacbddb49c8aa20fc25ccd6f987cad1d8723a81a5a3d84be0f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "37dc7eae0acaebbacbddb49c8aa20fc25ccd6f987cad1d8723a81a5a3d84be0f",
+        "baseSha256": "59c3bbb1ffc02408b3e3a2e64dab248697f75ccf69ee7f6090073184acb7acf7",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-estrattore-materia-oscura.png",
+        "sourceSha256": "ca6eff643bf1669edd54ed451c9b885a755fd0adaeceea654a8ca25acb43a5ca",
+        "previewSha256": "20bc911fd078f05a8e12194020f497013549bce335000d0ae3404c68814d85d5",
+        "textSha256": {
+          "en": "64659636af4c38fa0fe57cd3d2f56e0e2ce772b1c18f1e76dc4ff9acabd2b4e7",
+          "it": "8a4f72824695345f967a8da8e73281a6a4196b1b633217effd6049c83a4121ef"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-e",
       "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
       "rarity": "Epica",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e.webp",
-      "bytes": 3089240,
-      "sha256": "03cba219467d978c572ab4e6f4d4c270560437c59cefa8feb27aea265156c0bc",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e.webp",
+      "bytes": 2804314,
+      "sha256": "08176d0910660235cc4fe84baab3f41dfdb53b02f0e63f0fbd897c212d337d2d",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e-text-base.webp",
-      "textBaseSha256": "4716139fe8e9c12de33c269c6498556bccf8e98bedcb0ffd6ffe291e4ea9c60a",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e-text-base.webp",
+      "textBaseSha256": "b53dac8a3df27e7c2e41664cf396657c3d3bea1229bdaf90a5407dcd4269978f",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-extractor"
+      "kind": "shadow-extractor",
+      "sourceApprovalSha256": "08176d0910660235cc4fe84baab3f41dfdb53b02f0e63f0fbd897c212d337d2d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "08176d0910660235cc4fe84baab3f41dfdb53b02f0e63f0fbd897c212d337d2d",
+        "baseSha256": "b53dac8a3df27e7c2e41664cf396657c3d3bea1229bdaf90a5407dcd4269978f",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-estrattore-materia-oscura-rarity-e.png",
+        "sourceSha256": "14ebd1a9c67e34aeaad4db4b73384787a70329a77ee3792f80187fdf7e645081",
+        "previewSha256": "f79bebf0e8d6032267678b46e0913cd8b00a2fa5cf784a155cf7cb6e85024825",
+        "textSha256": {
+          "en": "8661bcd04101e3dec53dc6b7d304e5ede0c930460127e6367dc39387924a7161",
+          "it": "71e624a940fea833f8e8858cbd3fec50bea209444b57c395cb0122e182550f86"
+        }
+      }
     },
     {
       "id": "weapon-design-20261126-void-estrattore-materia-oscura-rarity-l",
       "familyId": "weapon-design-20261126-void-estrattore-materia-oscura",
       "rarity": "Leggendaria",
       "elementId": "void",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l.webp",
-      "bytes": 3449172,
-      "sha256": "33f14b7b8fc53c7293db2f1d3c9e72568509c2922bc984855705db14f8d38224",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l.webp",
+      "bytes": 2807326,
+      "sha256": "696c5bb9e76bf7458d4973c6cc84d0b33d76a7a32dcc303f3057e8b31a34b50d",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l-text-base.webp",
-      "textBaseSha256": "ff8e12c83980c085c6a046d360f0a77ab4a695bb56470f59fd0f06588cb298a9",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l-text-base.webp",
+      "textBaseSha256": "da49f87b0cb14c73dea3908c685f027c77ad5db26ec0f732fbec988045a5a3eb",
       "integrationRequested": true,
       "battleEffectApproved": true,
-      "kind": "shadow-extractor"
+      "kind": "shadow-extractor",
+      "sourceApprovalSha256": "696c5bb9e76bf7458d4973c6cc84d0b33d76a7a32dcc303f3057e8b31a34b50d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "696c5bb9e76bf7458d4973c6cc84d0b33d76a7a32dcc303f3057e8b31a34b50d",
+        "baseSha256": "da49f87b0cb14c73dea3908c685f027c77ad5db26ec0f732fbec988045a5a3eb",
+        "sourcePath": "asset-sources/robot-attack/shadow/weapon-design-20261126-void-estrattore-materia-oscura-rarity-l.png",
+        "sourceSha256": "0241ef443a211d9953d662e3c56a0c36fd2c1f892bbbac0909181b4409c61fc6",
+        "previewSha256": "e8f02abe58eef2885cba8e235d8fa164a166d33e5a9d72a4bf648ba3d8172346",
+        "textSha256": {
+          "en": "23e8fe245faaaff6cfc518c8d4e894ef6cd309269cd2f3ae4e32d2e643ee7fb0",
+          "it": "be50db358e6ef83a2922bde3d7a9a67cb55ff1426b1b9e0559678942e71bdffc"
+        }
+      }
     },
     {
       "id": "weapon-base-gravity-01",

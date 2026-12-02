@@ -42,16 +42,15 @@ Illustrazioni e tavole fronte/retro originali sono in
 `asset-sources/mother-machines/corvo-a-impulsi/`. Il Generatore prenota
 un colpo su un bersaglio con due o quattro Carte Energia fisiche.
 
-## Armi Ombra approvate il 1 dicembre 2026
+## Robot Attack Ombra approvate il 2 dicembre 2026
 
-L’autore ha approvato il Perforatore dell’Antiluce e le altre sette Armi
-Ombra con tutte le 27 varianti mostrate in battaglia. I fronti esatti e
-le basi HD senza testo sono registrati in `src/fleetNext/approvedWeaponIntegration.json`
-con gli hash SHA-256. I quattro fronti del Perforatore sono WebP senza perdita.
-Sharp con `png({compressionLevel: 5})` restituisce i PNG approvati verificati
-con `approvedPngSha256`. Le scritte EN/IT sono strati indipendenti. Le due Armi
-legate ai Personaggi restano da definire. Le identità degli effetti sono in
-`docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json`.
+Le 8 famiglie Ombra giocabili comprendono 27 carte con evoluzioni. Il registro
+`src/fleetNext/approvedWeaponIntegration.json` collega ciascun ID al fronte HD
+approvato, alla base senza testo, alla miniatura e all’illustrazione originale.
+Le scritte inglesi e italiane sono in `fleet-weapon-fronts/robot-attack/text/`.
+Gli stessi ID conservano mazzi, costi e animazioni di battaglia. Le identità
+degli effetti sono in `docs/CATALOGO_IDENTITA_EFFETTI_ARMI.json`.
+Le due famiglie Ombra legate ai Personaggi restano da progettare.
 
 
 ## Vespa di Vetro C02 — terza Macchina Madre ufficiale, 01/12/2026

@@ -25,7 +25,8 @@ export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...li
 export const hasCardTextLayer=id=>Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export function robotAttackTextPath(id,locale){
- if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id))
+ if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id)||
+  (Object.hasOwn(SHADOW_TEXT_BASES,id)&&robotAttackBasePath(id)))
   return ASSET_ROOT+'/fleet-weapon-fronts/robot-attack/text/'+locale+'/'+id+'.svg';
  return null;
 }
