@@ -62,6 +62,8 @@ import {fleetResolutionSequence,releaseFleetTurnAfterEffects} from './fleetNext/
 import {npcSupportRoster} from './fleetNext/supportCampaign.js';
 import {fleetImpactVisual} from './fleetBattleVisuals.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
+import {hasGravityField} from './gravityBattleSequence.js';
+import GravityBattleEffects,{GravityResidue} from './GravityBattleEffects.jsx';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
@@ -657,12 +659,12 @@ export default function OfficialFleetBattle3D({
   const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
-  const flow=fleetResolutionSequence(result.events,selectedCards);
+  const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
   const shots=fleetWeaponProjectiles(flow.ordinaryEvents);
-  setLastFx({shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+  setLastFx({gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
    selectedCards,
-   weaponShots:shots,berthShots:[...shots,...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
+   weaponShots:shots,berthShots:[...shots,...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
    resolvedSides:result.battle.sides});
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
@@ -1212,13 +1214,13 @@ export default function OfficialFleetBattle3D({
    <OriginalFleetFighter side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
-    selectedTarget={actualTarget} onSelectTarget={setSelectedTarget}
+    selectedTarget={resolving&&lastFx?.gravityActions?.length?null:actualTarget} onSelectTarget={setSelectedTarget}
     canTarget={!ended&&myTurn&&!resolving} ply={battle.ply}
     onSelectVital={id=>{if(!ended&&myTurn){
      if(protectors.length&&!directBypass&&id!==routePartId){setMessage('Prima elimina i supporti e le macchine, oppure gioca Aggiramento.');return;}
      setSelectedVital(id);setSelectedTarget({kind:'part',id});setMessage('');
     }}}
-    impact={resolving&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
+    impact={resolving&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='A')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='A'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
@@ -1231,17 +1233,19 @@ export default function OfficialFleetBattle3D({
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
     onSelectVital={id=>{if(ownTargets.some(p=>p.id===id)){setSelectedOwnVital(id);setMessage('');}}}
-    impact={resolving&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
+    impact={resolving&&!lastFx?.gravityActions?.some(a=>a.who==='B')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='B')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='B'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
+   {hasGravityField(battle)&&<GravityResidue battle={battle} active={resolving?lastFx?.gravityActions:null}/>}
+   {resolving&&lastFx?.gravityActions?.length>0&&<GravityBattleEffects key={'gravity-'+lastFx.nonce} fx={lastFx} ply={battle.ply}/>}
    <AttachedShadowDrones battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&lastFx?.shadowActions?.length>0&&<ShadowBatchBattleEffects key={lastFx.nonce} actions={lastFx.shadowActions} fx={lastFx} original={battle.sides} ply={battle.ply}/>}
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
-   {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
-    key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards}
+   {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.extraRevealIds?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
+    key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.ordinaryEvents}
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
     reviewCardFacePath={reviewCardFacePath}/>}

@@ -13,8 +13,8 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Fulmine | 13 | 40 | 31 | 0 | 40 |
 | Terra | 8 | 27 | 0 | 0 | 27 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
-| Gravità | 8 | 22 | 0 | 0 | 22 |
-| **Totale** | **97** | **298** | **192** | **30** | **268** |
+| Gravità | 8 | 22 | 22 | 22 | 0 |
+| **Totale** | **97** | **298** | **214** | **52** | **246** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -160,11 +160,11 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Martello a Massa Piegata | `weapon-base-gravity-01` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Cannone Fusore a Orbite Gemelle | `weapon-base-gravity-02` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Emettitore a Catenaria di Distorsione | `weapon-base-gravity-03` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Obice a Compressione Assiale | `weapon-base-gravity-04` | — | Catalogo | Catalogo | Catalogo |
-| Generatore di Massa Inerziale | `weapon-design-20261126-gravity-massa-inerziale` | — | — | Catalogo | Catalogo |
-| Implosore a Singolarità | `weapon-design-20261126-gravity-implosore-singolarita` | — | — | Catalogo | Catalogo |
-| Generatore di Oscurità Gravitazionale | `weapon-design-20261126-gravity-oscurita-gravitazionale` | — | — | Catalogo | Catalogo |
-| Amplificatore Ombriscarto | `weapon-design-20261126-gravity-tenebre-infinite` | — | — | — | Catalogo |
+| Martello a Massa Piegata | `weapon-base-gravity-01` | Robot | Robot | Robot | Robot |
+| Cannone Fusore a Orbite Gemelle | `weapon-base-gravity-02` | Robot | Robot | Robot | Robot |
+| Emettitore a Catenaria di Distorsione | `weapon-base-gravity-03` | Robot | Robot | Robot | Robot |
+| Obice a Compressione Assiale | `weapon-base-gravity-04` | — | Robot | Robot | Robot |
+| Generatore di Massa Inerziale | `weapon-design-20261126-gravity-massa-inerziale` | — | — | Robot | Robot |
+| Implosore a Singolarità | `weapon-design-20261126-gravity-implosore-singolarita` | — | — | Robot | Robot |
+| Generatore di Oscurità Gravitazionale | `weapon-design-20261126-gravity-oscurita-gravitazionale` | — | — | Robot | Robot |
+| Amplificatore Ombriscarto | `weapon-design-20261126-gravity-tenebre-infinite` | — | — | — | Robot |

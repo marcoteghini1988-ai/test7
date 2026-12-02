@@ -1,3 +1,4 @@
+import gravityWords from './fleetNext/gravityCardTexts.json' with {type:'json'};
 import {shadowVariant} from './shadowBatchSpec.js';
 import {batchShadowWords,batchShadowTextFields,batchShadowSvg} from './shadowBatchCardText.js';
 import {antilightVariant} from './antilightPiercerSpec.js';
@@ -17,7 +18,7 @@ import strategyEn from './fleetNext/strategyTexts.en.json' with {type:'json'};
 import strategyIt from './fleetNext/strategyTexts.it.json' with {type:'json'};
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {getCardTextLocale,normalizeCardTextLocale} from './cardTextLocale.js';
-import {LOCALIZED_WEAPON_CARD_IDS,APPROVED_STRATEGY_CARD_IDS,hasCardTextLayer,cardTextBasePath,strategyCardTextPath,CARD_TEXT_REGIONS} from './cardTextAssets.js';
+import {LOCALIZED_WEAPON_CARD_IDS,APPROVED_STRATEGY_CARD_IDS,hasCardTextLayer,cardTextBasePath,strategyCardTextPath,gravityCardTextPath,CARD_TEXT_REGIONS} from './cardTextAssets.js';
 export {LOCALIZED_WEAPON_CARD_IDS,hasCardTextLayer,cardTextBasePath} from './cardTextAssets.js';
 import fontMetrics from './fleetNext/cardTextFontMetrics.json' with {type:'json'};
 import {probeHammerVariant} from './probeHammerSpec.js';
@@ -37,6 +38,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(Object.hasOwn(gravityWords,definition.id))return {...gravityWords[definition.id][normalizeCardTextLocale(locale)],category:'ROBOT ATTACK'};
  if(shadowVariant(definition.id))return batchShadowWords(definition.id,normalizeCardTextLocale(locale));
  if(antilightVariant(definition.id))return shadowCardText(definition.id,normalizeCardTextLocale(locale));
  const wind=windCardWords(definition.id,normalizeCardTextLocale(locale));
@@ -144,6 +146,8 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
+ const gravity=gravityCardTextPath(id,normalizeCardTextLocale(locale));
+ if(gravity)return `<image href="${gravity}" x="0" y="0" width="3072" height="4608"/>`;
  if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;
  if(antilightVariant(id)||shadowVariant(id)){
   const draw=antilightVariant(id)?shadowTextSvg:batchShadowSvg;

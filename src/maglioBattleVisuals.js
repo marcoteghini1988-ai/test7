@@ -1,3 +1,4 @@
+import {gravityEffectKinds,gravityFamily,gravityTimings} from './gravityBattleSequence.js';
 import {shadowEffectProfile} from './shadowBatchSpec.js';
 import {antilightEffectProfile,antilightVariant} from './antilightPiercerSpec.js';
 import {coreTargetingEffectProfile,coreTargetingVariant} from './coreTargetingSpec.js';
@@ -56,6 +57,9 @@ export function weaponEffectProfile(id,shot){
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
+ const gravity=gravityFamily(id);
+ if(gravity)return Object.freeze({cardId:id,familyId:definition.weaponFamilyId||id,elementId:definition.elementId,rarity:definition.rarita,
+  kind:gravityEffectKinds[gravity-1],tier,approved:true,flightMs:gravityTimings.flight*gravityTimings.hit,impactMs:gravityTimings.tail,chargeMs:0,sound:null});
  const maglio=!!maglioVariant(id);
  const finish=maglio?MAGLIO_FINISH[tier]:LEGACY_EFFECT;
  const profile={
@@ -207,20 +211,21 @@ export function fleetWeaponProjectiles(events=[]){
    fires:shot.fires,defenseBlocked:shot.defenseBlocked}));
  });
 }
-export function maglioResolutionMs(events=[],selectedCards=[]){
- return weaponResolutionMs(events,selectedCards);
+export function maglioResolutionMs(events=[],selectedCards=[],extraRevealIds=[]){
+ return weaponResolutionMs(events,selectedCards,extraRevealIds);
 }
 
 // La stessa lista serve a calcolare i tempi e a mostrare le carte. I doppioni
 // scelti restano due carte; un'Arma già sul tavolo aggiunge una sola anteprima.
-export function weaponVisualCards(shots=[],selectedCards=[],events=[]){
+export function weaponVisualCards(shots=[],selectedCards=[],events=[],extraRevealIds=[]){
  const cards=selectedCards.map(c=>typeof c==='string'?{id:c,grade:1}:c);
  const sources=[...shots,...events.filter(e=>e.kind==='weapon-self-cost'&&e.selfDamage>0&&fireOverloadVariant(e.cardId))];
  for(const shot of sources)if(!shot.burnTick&&!cards.some(c=>c.id===shot.cardId))
   cards.push({id:shot.cardId,grade:1});
+ for(const id of extraRevealIds)if(id&&!cards.some(c=>c.id===id))cards.push({id,grade:1});
  return cards;
 }
-export function weaponResolutionMs(events=[],selectedCards=[]){
+export function weaponResolutionMs(events=[],selectedCards=[],extraRevealIds=[]){
  const allShots=fleetWeaponProjectiles(events),shots=allShots.filter(shot=>shot.fires||shot.defenseBlocked);
  const breaks=events.filter(e=>e.kind==='weapon-break-defense'&&chainWeaponEffectProfile(e.cardId));
  const coreExpiry=events.some(e=>e.kind==='weapon-core-expired');
@@ -228,7 +233,7 @@ export function weaponResolutionMs(events=[],selectedCards=[]){
  const transfers=fleetWeaponTransfers(events);
  const windRecoil=events.some(e=>e.kind==='next-weapon-recoil'&&windWeaponVariant(e.cardId)?.slug==='pressure-collision'&&e.selfDamage>0);
  if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback&&!transfers.length&&!windRecoil)return 0;
- const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events).length);
+ const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events,extraRevealIds).length);
  const end=Math.max(0,...shots.map(shot=>{
   const profile=weaponEffectProfile(shot.cardId,shot);
   return start+(shot.delayMs||0)+(profile?.flightMs||470)+(profile?.impactMs||700)+150;

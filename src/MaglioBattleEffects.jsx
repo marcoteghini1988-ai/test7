@@ -88,8 +88,8 @@ function measurePlacements(root,selectedCards,playerSide,ply,board,faceFor=cardF
  });
 }
 
-const visualCards=(shots,selectedCards,events,faceFor=cardFacePath)=>{
- return weaponVisualCards(shots,selectedCards,events).filter(c=>faceFor(c.id,c.grade));
+const visualCards=(shots,selectedCards,events,faceFor=cardFacePath,extraRevealIds=[])=>{
+ return weaponVisualCards(shots,selectedCards,events,extraRevealIds).filter(c=>faceFor(c.id,c.grade));
 };
 
 function WeaponProjectile(){
@@ -97,7 +97,7 @@ function WeaponProjectile(){
    <path d="M0-18 L6 5 L0 15 L-6 5 Z" fill="#9deaff" stroke="#f1ffff" strokeWidth="1.2"/></>;
 }
 
-export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,originalSides,resolvedSides,startedAt:effectStartedAt,reviewCardFacePath=null}){
+export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[],playerSide,ply,nonce,originalSides,resolvedSides,startedAt:effectStartedAt,reviewCardFacePath=null,extraRevealIds=[]}){
  const ref=useRef(null),[paths,setPaths]=useState([]),[placements,setPlacements]=useState([]);
  const startedAt=useRef(effectStartedAt??performance.now()).current;
  const projectilePaths=useMemo(()=>paths.filter(p=>p.profile.kind==='gravity-maul'),[paths]);
@@ -106,7 +106,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
  // The review match can show unapproved fronts without registering them as
  // playable art. Normal battles always use the official approved path.
  const faceFor=(id,grade)=>reviewCardFacePath?.(id,grade)||cardFacePath(id,grade);
- const reveals=visualCards(shots,selectedCards,events,faceFor);
+ const reveals=visualCards(shots,selectedCards,events,faceFor,extraRevealIds);
  const shotStart=weaponShotStartMs(reveals.length);
  // Il suono segue l'evento reale e gli stessi tempi della traiettoria visiva.
  // La chiave nonce rimonta il componente a ogni risoluzione: nessun doppio audio

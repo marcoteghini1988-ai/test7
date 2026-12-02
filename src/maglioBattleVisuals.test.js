@@ -120,13 +120,19 @@ test('Rarità Maglio: una attivazione HP per rarità, rifiniture visive progress
  assert.equal(fleetWeaponShots([{...shot,blocked:true,actualDamage:0}])[0].fires,false);
  assert.equal(maglioResolutionMs([{...shot,blocked:true,actualDamage:0}]),0);
 });
-test('Le altre Armi attendono un profilo approvato; i due spari partono dai bordi centrali',()=>{
- const ids=['weapon-confirmed-plasma-nucleo','weapon-confirmed-refrigerant-compression',
-  'weapon-new-cryogenic-03','weapon-base-mineral-01',
-  'weapon-base-aerial-01','weapon-base-radiant-01','weapon-base-void-01',
-  'weapon-base-gravity-01'];
- const profiles=ids.map(weaponEffectProfile);
- assert.ok(profiles.every(p=>p.kind==='legacy-pulse'&&!p.approved&&p.sound===null));
+test('I profili delle famiglie e l’origine del tiro corrispondono alla battaglia',()=>{
+ const expected={
+  'weapon-confirmed-plasma-nucleo':'incandescent-core-orb',
+  'weapon-confirmed-refrigerant-compression':'abyssal-compressed-water',
+  'weapon-new-cryogenic-03':'ice-mist','weapon-base-mineral-01':'legacy-pulse',
+  'weapon-base-aerial-01':'wind-air-shear','weapon-base-radiant-01':'legacy-pulse',
+  'weapon-base-void-01':'antilight-needle','weapon-base-gravity-01':'folded-mass-hammer'
+ };
+ for(const [id,kind] of Object.entries(expected)){
+  const profile=weaponEffectProfile(id);assert.equal(profile.kind,kind,id);
+  assert.equal(profile.approved,kind!=='legacy-pulse',id);
+  if(!profile.approved)assert.equal(profile.sound,null,id);
+ }
  assert.deepEqual(weaponPortalOrigin('A'),{x:225,y:812,edge:'bottom-usb'});
  assert.deepEqual(weaponPortalOrigin('B'),{x:225,y:-12,edge:'top-opponent'});
  assert.equal(weaponPortalOrigin('C'),null);

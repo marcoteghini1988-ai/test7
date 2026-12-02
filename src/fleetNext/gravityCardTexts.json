@@ -1,0 +1,266 @@
+{
+  "weapon-base-gravity-01": {
+    "en": {
+      "name": "Folded-Mass Hammer",
+      "rarity": "Common",
+      "description": "Suspended scrap gathers into one hammer that strikes the target. At turn resolution, deal 13 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Martello a Massa Piegata",
+      "rarity": "Comune",
+      "description": "I rottami sospesi si uniscono in un martello che si abbatte sul bersaglio. Alla risoluzione del turno, infligge 13 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-01-rarity-r": {
+    "en": {
+      "name": "Folded-Mass Hammer",
+      "rarity": "Rare",
+      "description": "Suspended scrap gathers into one hammer that strikes the target. At turn resolution, deal 34 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Martello a Massa Piegata",
+      "rarity": "Rara",
+      "description": "I rottami sospesi si uniscono in un martello che si abbatte sul bersaglio. Alla risoluzione del turno, infligge 34 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-01-rarity-e": {
+    "en": {
+      "name": "Folded-Mass Hammer",
+      "rarity": "Epic",
+      "description": "Suspended scrap gathers into one hammer that strikes the target. At turn resolution, deal 80 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Martello a Massa Piegata",
+      "rarity": "Epica",
+      "description": "I rottami sospesi si uniscono in un martello che si abbatte sul bersaglio. Alla risoluzione del turno, infligge 80 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-01-rarity-l": {
+    "en": {
+      "name": "Folded-Mass Hammer",
+      "rarity": "Legendary",
+      "description": "Suspended scrap gathers into one hammer that strikes the target. At turn resolution, deal 113 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Martello a Massa Piegata",
+      "rarity": "Leggendaria",
+      "description": "I rottami sospesi si uniscono in un martello che si abbatte sul bersaglio. Alla risoluzione del turno, infligge 113 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-02": {
+    "en": {
+      "name": "Twin-Orbit Fusion Cannon",
+      "rarity": "Common",
+      "description": "Two orbiting cores fuse into one impact sphere. At turn resolution, deal 16 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Cannone Fusore a Orbite Gemelle",
+      "rarity": "Comune",
+      "description": "Due nuclei in orbita si fondono in una sola sfera d’urto. Alla risoluzione del turno, infligge 16 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-02-rarity-r": {
+    "en": {
+      "name": "Twin-Orbit Fusion Cannon",
+      "rarity": "Rare",
+      "description": "Two orbiting cores fuse into one impact sphere. At turn resolution, deal 40 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Cannone Fusore a Orbite Gemelle",
+      "rarity": "Rara",
+      "description": "Due nuclei in orbita si fondono in una sola sfera d’urto. Alla risoluzione del turno, infligge 40 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-02-rarity-e": {
+    "en": {
+      "name": "Twin-Orbit Fusion Cannon",
+      "rarity": "Epic",
+      "description": "Two orbiting cores fuse into one impact sphere. At turn resolution, deal 95 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Cannone Fusore a Orbite Gemelle",
+      "rarity": "Epica",
+      "description": "Due nuclei in orbita si fondono in una sola sfera d’urto. Alla risoluzione del turno, infligge 95 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-02-rarity-l": {
+    "en": {
+      "name": "Twin-Orbit Fusion Cannon",
+      "rarity": "Legendary",
+      "description": "Two orbiting cores fuse into one impact sphere. At turn resolution, deal 133 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Cannone Fusore a Orbite Gemelle",
+      "rarity": "Leggendaria",
+      "description": "Due nuclei in orbita si fondono in una sola sfera d’urto. Alla risoluzione del turno, infligge 133 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-03": {
+    "en": {
+      "name": "Distortion Catenary Emitter",
+      "rarity": "Common",
+      "description": "A line of distorted space travels as a wave and closes at one point. At turn resolution, deal 19 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Emettitore a Catenaria di Distorsione",
+      "rarity": "Comune",
+      "description": "Una linea di spazio incurvato avanza come un’onda e si chiude in un punto. Alla risoluzione del turno, infligge 19 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-03-rarity-r": {
+    "en": {
+      "name": "Distortion Catenary Emitter",
+      "rarity": "Rare",
+      "description": "A line of distorted space travels as a wave and closes at one point. At turn resolution, deal 47 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Emettitore a Catenaria di Distorsione",
+      "rarity": "Rara",
+      "description": "Una linea di spazio incurvato avanza come un’onda e si chiude in un punto. Alla risoluzione del turno, infligge 47 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-03-rarity-e": {
+    "en": {
+      "name": "Distortion Catenary Emitter",
+      "rarity": "Epic",
+      "description": "A line of distorted space travels as a wave and closes at one point. At turn resolution, deal 112 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Emettitore a Catenaria di Distorsione",
+      "rarity": "Epica",
+      "description": "Una linea di spazio incurvato avanza come un’onda e si chiude in un punto. Alla risoluzione del turno, infligge 112 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-03-rarity-l": {
+    "en": {
+      "name": "Distortion Catenary Emitter",
+      "rarity": "Legendary",
+      "description": "A line of distorted space travels as a wave and closes at one point. At turn resolution, deal 159 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Emettitore a Catenaria di Distorsione",
+      "rarity": "Leggendaria",
+      "description": "Una linea di spazio incurvato avanza come un’onda e si chiude in un punto. Alla risoluzione del turno, infligge 159 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-04": {
+    "en": {
+      "name": "Axial Compression Howitzer",
+      "rarity": "Rare",
+      "description": "A gravity cone compresses its target and releases one circular wave. At turn resolution, deal 38 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Obice a Compressione Assiale",
+      "rarity": "Rara",
+      "description": "Un cono gravitazionale comprime il bersaglio e rilascia una sola onda circolare. Alla risoluzione del turno, infligge 38 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-04-rarity-e": {
+    "en": {
+      "name": "Axial Compression Howitzer",
+      "rarity": "Epic",
+      "description": "A gravity cone compresses its target and releases one circular wave. At turn resolution, deal 90 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Obice a Compressione Assiale",
+      "rarity": "Epica",
+      "description": "Un cono gravitazionale comprime il bersaglio e rilascia una sola onda circolare. Alla risoluzione del turno, infligge 90 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-base-gravity-04-rarity-l": {
+    "en": {
+      "name": "Axial Compression Howitzer",
+      "rarity": "Legendary",
+      "description": "A gravity cone compresses its target and releases one circular wave. At turn resolution, deal 128 nominal damage to one enemy target. Defenses, Traps, support protection and Terrain apply normally."
+    },
+    "it": {
+      "name": "Obice a Compressione Assiale",
+      "rarity": "Leggendaria",
+      "description": "Un cono gravitazionale comprime il bersaglio e rilascia una sola onda circolare. Alla risoluzione del turno, infligge 128 danni nominali a un bersaglio avversario. Difese, Trappole, protezione dei supporti e Terreno si applicano normalmente."
+    }
+  },
+  "weapon-design-20261126-gravity-massa-inerziale": {
+    "en": {
+      "name": "Inertial Mass Generator",
+      "rarity": "Epic",
+      "description": "For three turns, lock onto one enemy ship. At the end of each opposing turn, deal 19 HP of pressure damage to that ship per card the opponent actually played that turn. Zero cards deal zero damage."
+    },
+    "it": {
+      "name": "Generatore di Massa Inerziale",
+      "rarity": "Epica",
+      "description": "Per tre turni aggancia una nave avversaria. Alla fine di ogni turno avversario, la nave subisce 19 HP di danno da pressione per ogni carta effettivamente giocata dall’avversario in quel turno. Con zero carte il danno è zero."
+    }
+  },
+  "weapon-design-20261126-gravity-massa-inerziale-rarity-l": {
+    "en": {
+      "name": "Inertial Mass Generator",
+      "rarity": "Legendary",
+      "description": "For three turns, lock onto one enemy ship. At the end of each opposing turn, deal 29 HP of pressure damage to that ship per card the opponent actually played that turn. Zero cards deal zero damage."
+    },
+    "it": {
+      "name": "Generatore di Massa Inerziale",
+      "rarity": "Leggendaria",
+      "description": "Per tre turni aggancia una nave avversaria. Alla fine di ogni turno avversario, la nave subisce 29 HP di danno da pressione per ogni carta effettivamente giocata dall’avversario in quel turno. Con zero carte il danno è zero."
+    }
+  },
+  "weapon-design-20261126-gravity-implosore-singolarita": {
+    "en": {
+      "name": "Singularity Imploder",
+      "rarity": "Epic",
+      "description": "For two of your turns, the singularity absorbs shots from your other Robot Attack cards and stores their damage. At the end of the second turn it releases one hit on a valid enemy target for the stored total plus 20%."
+    },
+    "it": {
+      "name": "Implosore a Singolarità",
+      "rarity": "Epica",
+      "description": "Per due tuoi turni la singolarità assorbe i colpi delle tue altre Robot Attack e ne accumula il danno. Alla fine del secondo turno colpisce una volta un bersaglio avversario valido, infliggendo il totale accumulato più il 20%."
+    }
+  },
+  "weapon-design-20261126-gravity-implosore-singolarita-rarity-l": {
+    "en": {
+      "name": "Singularity Imploder",
+      "rarity": "Legendary",
+      "description": "For two of your turns, the singularity absorbs shots from your other Robot Attack cards and stores their damage. At the end of the second turn it releases one hit on a valid enemy target for the stored total plus 30%."
+    },
+    "it": {
+      "name": "Implosore a Singolarità",
+      "rarity": "Leggendaria",
+      "description": "Per due tuoi turni la singolarità assorbe i colpi delle tue altre Robot Attack e ne accumula il danno. Alla fine del secondo turno colpisce una volta un bersaglio avversario valido, infliggendo il totale accumulato più il 30%."
+    }
+  },
+  "weapon-design-20261126-gravity-oscurita-gravitazionale": {
+    "en": {
+      "name": "Gravitational Darkness Generator",
+      "rarity": "Epic",
+      "description": "Cover 33%, 66% and 100% of the field over three of your turns. Each turn, deal 3 HP to one valid enemy target for every card in the shadow on either side. The covered cards stay in play. On turn 3, Ombriscarto Amplifier can add both discard piles to the count."
+    },
+    "it": {
+      "name": "Generatore di Oscurità Gravitazionale",
+      "rarity": "Epica",
+      "description": "Nei tre turni propri l’ombra copre il 33%, il 66% e il 100% del campo. Ogni turno infligge 3 HP a un bersaglio nemico valido per ogni carta in ombra su entrambi i lati. Le carte coperte restano in gioco. Al terzo turno l’Amplificatore Ombriscarto può aggiungere al calcolo entrambi gli scarti."
+    }
+  },
+  "weapon-design-20261126-gravity-oscurita-gravitazionale-rarity-l": {
+    "en": {
+      "name": "Gravitational Darkness Generator",
+      "rarity": "Legendary",
+      "description": "Cover 33%, 66% and 100% of the field over three of your turns. Each turn, deal 4 HP to one valid enemy target for every card in the shadow on either side. The covered cards stay in play. On turn 3, Ombriscarto Amplifier can add both discard piles to the count."
+    },
+    "it": {
+      "name": "Generatore di Oscurità Gravitazionale",
+      "rarity": "Leggendaria",
+      "description": "Nei tre turni propri l’ombra copre il 33%, il 66% e il 100% del campo. Ogni turno infligge 4 HP a un bersaglio nemico valido per ogni carta in ombra su entrambi i lati. Le carte coperte restano in gioco. Al terzo turno l’Amplificatore Ombriscarto può aggiungere al calcolo entrambi gli scarti."
+    }
+  },
+  "weapon-design-20261126-gravity-tenebre-infinite": {
+    "en": {
+      "name": "Ombriscarto Amplifier",
+      "rarity": "Legendary",
+      "description": "Play only on turn 3 of your active Gravitational Darkness Generator. Add every card in both discard piles to its covered-card count for this hit. The cards stay in their discard piles. The Amplifier has no attack of its own."
+    },
+    "it": {
+      "name": "Amplificatore Ombriscarto",
+      "rarity": "Leggendaria",
+      "description": "Giocabile solo al terzo turno del proprio Generatore di Oscurità Gravitazionale attivo. Per questo colpo, somma tutte le carte di entrambi gli scarti alle carte coperte. Le carte restano negli scarti. L’Amplificatore non spara autonomamente."
+    }
+  }
+}

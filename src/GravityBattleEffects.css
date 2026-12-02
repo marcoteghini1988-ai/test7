@@ -1,0 +1,3 @@
+.gravity-vfx,.gravity-residue{position:absolute!important;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;z-index:480;line-height:1.16;font-family:Inter,Arial,sans-serif;color:#f4efe6;text-shadow:none}
+.gravity-residue{z-index:36}.gravity-vfx canvas,.gravity-residue canvas{position:absolute!important;display:block;inset:0;width:450px!important;height:800px!important;max-width:none!important}
+.gravity-impact-label{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);border:1px solid #d5bc8fb8;border-radius:4px;padding:3px 7px;background:#141724ed;box-shadow:0 2px 6px #0008;color:#fff4d6;font:700 13px/1.1 Inter,Arial,sans-serif;letter-spacing:.1px}.gravity-vfx [hidden]{display:none!important}

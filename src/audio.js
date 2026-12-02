@@ -1,3 +1,4 @@
+import {startGravityBuffer} from './gravityAudio.js';
 import {playShadowBatchSound} from './shadowBatchAudio.js';
 import {playAntilightSound} from './antilightAudio.js';
 import {playCoreTargetingSound} from './coreTargetingAudio.js';
@@ -1114,5 +1115,11 @@ const playAbilitySFX = (abilityId) => {
     osc.stop(now + 0.35);
   } catch (_) {}
 };
+export function playGravityAction(action){
+  if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;
+  initAudio();
+  return startGravityBuffer(action,audioCtx,sfxGainNode||audioCtx?.destination);
+}
+
 export { initAudio, playBGM, stopBGM, playSound, playAbilitySFX, toggleMuteBGM, toggleMuteSFX, setMuteBGM, setMuteSFX };
 

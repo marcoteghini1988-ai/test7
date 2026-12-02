@@ -3646,6 +3646,446 @@
       "integrationRequested": true,
       "battleEffectApproved": true,
       "kind": "shadow-extractor"
+    },
+    {
+      "id": "weapon-base-gravity-01",
+      "familyId": "weapon-base-gravity-01",
+      "rarity": "Comune",
+      "elementId": "gravity",
+      "kind": "folded-mass-hammer",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-01.webp",
+      "sha256": "09502114cf2e5964d3ffe792689ca54733b76d58ac39856de885678f334aa451",
+      "bytes": 2218168,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "09502114cf2e5964d3ffe792689ca54733b76d58ac39856de885678f334aa451",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "09502114cf2e5964d3ffe792689ca54733b76d58ac39856de885678f334aa451",
+        "baseSha256": "c715c1dc231e4ce8880ba039bcac3d63eeb58b01517261821fd743a822e4c702"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-01-rarity-r",
+      "familyId": "weapon-base-gravity-01",
+      "rarity": "Rara",
+      "elementId": "gravity",
+      "kind": "folded-mass-hammer",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-01-rarity-r.webp",
+      "sha256": "c494e5a7171235c15fb35f6f3c5013aa8fa521997f07cce99a7f6d67d69b84bd",
+      "bytes": 2398630,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "c494e5a7171235c15fb35f6f3c5013aa8fa521997f07cce99a7f6d67d69b84bd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c494e5a7171235c15fb35f6f3c5013aa8fa521997f07cce99a7f6d67d69b84bd",
+        "baseSha256": "d66fbe8697b9d5512b151bf692add2ab6d3a5bf798720fa8f83590d8dcfa8e82"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-01-rarity-e",
+      "familyId": "weapon-base-gravity-01",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "folded-mass-hammer",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-01-rarity-e.webp",
+      "sha256": "1b18ec0cfb47bb577a0c4899fdde9d00a3610a2156409929740983e14f3ab1f6",
+      "bytes": 2447386,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "1b18ec0cfb47bb577a0c4899fdde9d00a3610a2156409929740983e14f3ab1f6",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1b18ec0cfb47bb577a0c4899fdde9d00a3610a2156409929740983e14f3ab1f6",
+        "baseSha256": "e384bfdb3e7da03ae63d5073c617b832af0e7f2f8aa68e3e4096a2d101e1e371"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-01-rarity-l",
+      "familyId": "weapon-base-gravity-01",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "folded-mass-hammer",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-01-rarity-l.webp",
+      "sha256": "e9ef92a9049449175a5dcbb1fcf41cad9b4a815e738ed2aeae9537c8169ea12e",
+      "bytes": 2628752,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "e9ef92a9049449175a5dcbb1fcf41cad9b4a815e738ed2aeae9537c8169ea12e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e9ef92a9049449175a5dcbb1fcf41cad9b4a815e738ed2aeae9537c8169ea12e",
+        "baseSha256": "78da8de43ff1f8fa4f74ab65124baf946ad2a1edd1bb58faf2d5060fc4065a17"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-02",
+      "familyId": "weapon-base-gravity-02",
+      "rarity": "Comune",
+      "elementId": "gravity",
+      "kind": "twin-orbit-fusion",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-02.webp",
+      "sha256": "aafbd4b4ba0573a1040b3262f74804af06cf402652b040f8db73125ef35b0c42",
+      "bytes": 1845610,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "aafbd4b4ba0573a1040b3262f74804af06cf402652b040f8db73125ef35b0c42",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "aafbd4b4ba0573a1040b3262f74804af06cf402652b040f8db73125ef35b0c42",
+        "baseSha256": "c1ee98d382efd1cb324271b1cfd15faf04fc0bbf999134b4dd8c0af5ce2a2b36"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-02-rarity-r",
+      "familyId": "weapon-base-gravity-02",
+      "rarity": "Rara",
+      "elementId": "gravity",
+      "kind": "twin-orbit-fusion",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-02-rarity-r.webp",
+      "sha256": "205239ae9d8b32ff338a407d75dbf5aa15deb672b68cc7a8c784c463b51af8a5",
+      "bytes": 2008988,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "205239ae9d8b32ff338a407d75dbf5aa15deb672b68cc7a8c784c463b51af8a5",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "205239ae9d8b32ff338a407d75dbf5aa15deb672b68cc7a8c784c463b51af8a5",
+        "baseSha256": "21d86a876fcc56b4107f22d3102bff6e35bdfd66bc1fc3cb01c5c1357c6cbf95"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-02-rarity-e",
+      "familyId": "weapon-base-gravity-02",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "twin-orbit-fusion",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-02-rarity-e.webp",
+      "sha256": "772e66346b867bdbb3210660faaadfeea466e419b9477ae753917d8746f3e372",
+      "bytes": 1986634,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "772e66346b867bdbb3210660faaadfeea466e419b9477ae753917d8746f3e372",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "772e66346b867bdbb3210660faaadfeea466e419b9477ae753917d8746f3e372",
+        "baseSha256": "b73520f95360b5961f7aa50c4abacbf71870e0292438ff0beb32e8e706532ece"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-02-rarity-l",
+      "familyId": "weapon-base-gravity-02",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "twin-orbit-fusion",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-02-rarity-l.webp",
+      "sha256": "afd80415c2cf3e54a0436e23d1ffac0d28e938515f27fc6c90a1b90f1b52cf6f",
+      "bytes": 2198342,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "afd80415c2cf3e54a0436e23d1ffac0d28e938515f27fc6c90a1b90f1b52cf6f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "afd80415c2cf3e54a0436e23d1ffac0d28e938515f27fc6c90a1b90f1b52cf6f",
+        "baseSha256": "bbf9bba34b4606b57e262d6fcc44b4a4f929b078cff7d67cc4c997c063d71f7d"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-03",
+      "familyId": "weapon-base-gravity-03",
+      "rarity": "Comune",
+      "elementId": "gravity",
+      "kind": "distortion-catenary",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-03.webp",
+      "sha256": "146f702d2c3a6522ba7df9d3e13040dc1c66127e75205d31a1ce272b506f1455",
+      "bytes": 1773766,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "146f702d2c3a6522ba7df9d3e13040dc1c66127e75205d31a1ce272b506f1455",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "146f702d2c3a6522ba7df9d3e13040dc1c66127e75205d31a1ce272b506f1455",
+        "baseSha256": "aec42534ee84f32fd02c12b9c17ec13d5efb86ad229750032095afdf0c8b0a53"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-03-rarity-r",
+      "familyId": "weapon-base-gravity-03",
+      "rarity": "Rara",
+      "elementId": "gravity",
+      "kind": "distortion-catenary",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-03-rarity-r.webp",
+      "sha256": "952d61ecb8ed65a0cc960031445e02e62dd174f8a34835d24536af9861223f99",
+      "bytes": 2013920,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "952d61ecb8ed65a0cc960031445e02e62dd174f8a34835d24536af9861223f99",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "952d61ecb8ed65a0cc960031445e02e62dd174f8a34835d24536af9861223f99",
+        "baseSha256": "61ad894214df9cb37e87da1599b6d68423c3376eb9cfec382ae29e861202d33f"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-03-rarity-e",
+      "familyId": "weapon-base-gravity-03",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "distortion-catenary",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-03-rarity-e.webp",
+      "sha256": "98e42a136fedea7ece731e432ca2ce1598e580e1c2db25d8ae9712fa5222f015",
+      "bytes": 1978378,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "98e42a136fedea7ece731e432ca2ce1598e580e1c2db25d8ae9712fa5222f015",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "98e42a136fedea7ece731e432ca2ce1598e580e1c2db25d8ae9712fa5222f015",
+        "baseSha256": "17f34e0b4ba09c37384fafd9b3890561c70970a387d3a94fa1ea0ca88ac92cad"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-03-rarity-l",
+      "familyId": "weapon-base-gravity-03",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "distortion-catenary",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-03-rarity-l.webp",
+      "sha256": "321c619ad14f48c26d74cdfe99c8994da13b65802a37f4355efd1b340e5b996e",
+      "bytes": 2369570,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "321c619ad14f48c26d74cdfe99c8994da13b65802a37f4355efd1b340e5b996e",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "321c619ad14f48c26d74cdfe99c8994da13b65802a37f4355efd1b340e5b996e",
+        "baseSha256": "7082b2e8d9fc0d8a9fd9fb052486f39ec79005513af99e8e6c773a46c2cb3461"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-04",
+      "familyId": "weapon-base-gravity-04",
+      "rarity": "Rara",
+      "elementId": "gravity",
+      "kind": "axial-compression",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-04.webp",
+      "sha256": "dc21d94271c965b5f78c37dd22b4b9d43460b589e224cae52eed6f7950faf81f",
+      "bytes": 2439898,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "dc21d94271c965b5f78c37dd22b4b9d43460b589e224cae52eed6f7950faf81f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "dc21d94271c965b5f78c37dd22b4b9d43460b589e224cae52eed6f7950faf81f",
+        "baseSha256": "0331d41476afb97efd1ca307e697c83fff8fb504ec3a49e64a00620825a32127"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-04-rarity-e",
+      "familyId": "weapon-base-gravity-04",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "axial-compression",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-04-rarity-e.webp",
+      "sha256": "2eaec597bf5c1509022af4ccb0507cbb596ee9ce945e0fa5128a9bf001d84258",
+      "bytes": 2296792,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "2eaec597bf5c1509022af4ccb0507cbb596ee9ce945e0fa5128a9bf001d84258",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2eaec597bf5c1509022af4ccb0507cbb596ee9ce945e0fa5128a9bf001d84258",
+        "baseSha256": "8a3c678254848ea5932ab2a6d66060bff46f80dab9aa084e659dfaaabb3f01db"
+      }
+    },
+    {
+      "id": "weapon-base-gravity-04-rarity-l",
+      "familyId": "weapon-base-gravity-04",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "axial-compression",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-gravity-04-rarity-l.webp",
+      "sha256": "55b381c8ed93ac7e7d7afbecf9299d4ff31bc5e1be5336faacf723187d3221e6",
+      "bytes": 2550248,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "55b381c8ed93ac7e7d7afbecf9299d4ff31bc5e1be5336faacf723187d3221e6",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "55b381c8ed93ac7e7d7afbecf9299d4ff31bc5e1be5336faacf723187d3221e6",
+        "baseSha256": "607b124f8060b9669a4cb47bf63d0b46c9b40c95411ef3aa4c2cf0c20987b5aa"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-massa-inerziale",
+      "familyId": "weapon-design-20261126-gravity-massa-inerziale",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "inertial-mass",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-massa-inerziale.webp",
+      "sha256": "6b282f08ea7a5c297af67e7f957cd3b5e033c7b6b145c75a2ca69118a2aa778d",
+      "bytes": 2032756,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "6b282f08ea7a5c297af67e7f957cd3b5e033c7b6b145c75a2ca69118a2aa778d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6b282f08ea7a5c297af67e7f957cd3b5e033c7b6b145c75a2ca69118a2aa778d",
+        "baseSha256": "241a402d4460b79159a3a91d2e537572799884e98a85d3ef8b8b4b6be8e59e78"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-massa-inerziale-rarity-l",
+      "familyId": "weapon-design-20261126-gravity-massa-inerziale",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "inertial-mass",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-massa-inerziale-rarity-l.webp",
+      "sha256": "0cff9c6659459a02ce2a35470fe89d1b7201c815b195787ee6cd4562e2bbd848",
+      "bytes": 2499204,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0cff9c6659459a02ce2a35470fe89d1b7201c815b195787ee6cd4562e2bbd848",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0cff9c6659459a02ce2a35470fe89d1b7201c815b195787ee6cd4562e2bbd848",
+        "baseSha256": "30c0dc69b0132f350fd9a809633ecdfb60ae43ea112daa79fdeb2bd34f385d35"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-implosore-singolarita",
+      "familyId": "weapon-design-20261126-gravity-implosore-singolarita",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "singularity-imploder",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-implosore-singolarita.webp",
+      "sha256": "b556697c8be739616f7ced91dfbd82afe6a3e26ff8b5fdd26697dcafe35024fb",
+      "bytes": 2140656,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b556697c8be739616f7ced91dfbd82afe6a3e26ff8b5fdd26697dcafe35024fb",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b556697c8be739616f7ced91dfbd82afe6a3e26ff8b5fdd26697dcafe35024fb",
+        "baseSha256": "a9fe1da6970dcebc22952bdb95fd2c4a5aaa84dcbabc2a14b2cb5a7ef4686638"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-implosore-singolarita-rarity-l",
+      "familyId": "weapon-design-20261126-gravity-implosore-singolarita",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "singularity-imploder",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-implosore-singolarita-rarity-l.webp",
+      "sha256": "dd37303285a85fe8dd933a5efab150c06305ad8b20de0019ae3b1a13e2ea53d9",
+      "bytes": 2461926,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "dd37303285a85fe8dd933a5efab150c06305ad8b20de0019ae3b1a13e2ea53d9",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "dd37303285a85fe8dd933a5efab150c06305ad8b20de0019ae3b1a13e2ea53d9",
+        "baseSha256": "0ce224091c887888e2f4843c0e9bb019ac6fa7abe0e7acc19ad8fe09af9c5e36"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-oscurita-gravitazionale",
+      "familyId": "weapon-design-20261126-gravity-oscurita-gravitazionale",
+      "rarity": "Epica",
+      "elementId": "gravity",
+      "kind": "gravitational-darkness",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-oscurita-gravitazionale.webp",
+      "sha256": "6c9389c44dfc27b0cfc32feb33fe9263618fe39a84118b1b2dcf6f29da02aa75",
+      "bytes": 2013468,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "6c9389c44dfc27b0cfc32feb33fe9263618fe39a84118b1b2dcf6f29da02aa75",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6c9389c44dfc27b0cfc32feb33fe9263618fe39a84118b1b2dcf6f29da02aa75",
+        "baseSha256": "f1536be3c88755ec03fd8ec08165d211d814b5a70760b8043b945db087ad3280"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-oscurita-gravitazionale-rarity-l",
+      "familyId": "weapon-design-20261126-gravity-oscurita-gravitazionale",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "gravitational-darkness",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-oscurita-gravitazionale-rarity-l.webp",
+      "sha256": "c0bda08f1d9a1bcf963e8fb5b7375195831e12b4f9389ab97487919bb762e043",
+      "bytes": 2011912,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "c0bda08f1d9a1bcf963e8fb5b7375195831e12b4f9389ab97487919bb762e043",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c0bda08f1d9a1bcf963e8fb5b7375195831e12b4f9389ab97487919bb762e043",
+        "baseSha256": "1ca37a0a5fb3fe1463468c0038527dec5077b442060a527d5602969c87aec667"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-gravity-tenebre-infinite",
+      "familyId": "weapon-design-20261126-gravity-tenebre-infinite",
+      "rarity": "Leggendaria",
+      "elementId": "gravity",
+      "kind": "discard-shadow-amplifier",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-gravity-tenebre-infinite.webp",
+      "sha256": "03c7fc96f123bd53877eadb55b65f810ab4a38720a9b4e5d000d895f012d3dbc",
+      "bytes": 2150374,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "03c7fc96f123bd53877eadb55b65f810ab4a38720a9b4e5d000d895f012d3dbc",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "03c7fc96f123bd53877eadb55b65f810ab4a38720a9b4e5d000d895f012d3dbc",
+        "baseSha256": "af5d481b540be0ae395a2b1c35f14a951d12a089c90c914a27872256dcfa7347"
+      }
     }
   ],
   "rulesConfirmed": {
@@ -3728,6 +4168,6 @@
       "artworkRegenerated": false
     }
   },
-  "lastIntegrationDate": "2026-12-01",
+  "lastIntegrationDate": "2026-12-02",
   "date": "2026-12-01"
 }

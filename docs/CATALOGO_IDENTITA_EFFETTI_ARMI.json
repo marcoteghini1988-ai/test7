@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 127,
+  "activeVariants": 149,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -1350,6 +1350,206 @@
         "sound": "Tono avvolgente e risonanza ascendente in cura."
       },
       "status": "approved"
+    },
+    {
+      "familyId": "weapon-base-gravity-01",
+      "kind": "folded-mass-hammer",
+      "label": "Martello a Massa Piegata",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-base-gravity-01",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-gravity-01-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-gravity-01-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-gravity-01-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Rottami sospesi si assemblano e ruotano in un solo martello.",
+        "contact": "Un solo impatto meccanico con frammenti.",
+        "material": "rottami, metallo e zavorra"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-base-gravity-02",
+      "kind": "twin-orbit-fusion",
+      "label": "Cannone Fusore a Orbite Gemelle",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-base-gravity-02",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-gravity-02-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-gravity-02-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-gravity-02-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Due nuclei si avvolgono a spirale e si fondono prima del bersaglio.",
+        "contact": "Un solo impatto del corpo fuso.",
+        "material": "nuclei orbitali caldi e freddi"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-base-gravity-03",
+      "kind": "distortion-catenary",
+      "label": "Emettitore a Catenaria di Distorsione",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-base-gravity-03",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-gravity-03-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-gravity-03-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-gravity-03-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un nastro a catenaria rifrange realmente la superficie della plancia.",
+        "contact": "La piega collassa sullo scafo.",
+        "material": "vetro ottico e spazio rifratto"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-base-gravity-04",
+      "kind": "axial-compression",
+      "label": "Obice a Compressione Assiale",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-base-gravity-04",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-gravity-04-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-gravity-04-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un cono converge lungo l’asse del bersaglio.",
+        "contact": "Una sola onda si libera dalla compressione.",
+        "material": "sfaccettature di pressione"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-design-20261126-gravity-massa-inerziale",
+      "kind": "inertial-mass",
+      "label": "Generatore di Massa Inerziale",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-gravity-massa-inerziale",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-gravity-massa-inerziale-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Zavorre sovrapposte restano agganciate al medesimo scafo.",
+        "contact": "Pressione proporzionale alle carte giocate nel turno avversario.",
+        "material": "contrappesi metallici"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-design-20261126-gravity-implosore-singolarita",
+      "kind": "singularity-imploder",
+      "label": "Implosore a Singolarità",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-gravity-implosore-singolarita",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-gravity-implosore-singolarita-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Il pozzo frantuma il corpo del colpo alleato, trascina i frammenti oltre il bordo e al secondo turno espelle una massa condensata.",
+        "contact": "Un solo impatto al rilascio, dopo avere accumulato il danno.",
+        "material": "disco di accrescimento, frammenti del proiettile alleato e nucleo compresso"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-design-20261126-gravity-oscurita-gravitazionale",
+      "kind": "gravitational-darkness",
+      "label": "Generatore di Oscurità Gravitazionale",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-gravity-oscurita-gravitazionale",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-gravity-oscurita-gravitazionale-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un fronte di oscuramento investe il 33, 66 e 100% del campo.",
+        "contact": "Un bersaglio secondo il conteggio effettivo delle carte coperte.",
+        "material": "luce del campo piegata"
+      },
+      "status": "integrated"
+    },
+    {
+      "familyId": "weapon-design-20261126-gravity-tenebre-infinite",
+      "kind": "discard-shadow-amplifier",
+      "label": "Amplificatore Ombriscarto",
+      "elementId": "gravity",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-gravity-tenebre-infinite",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "I due ricevitori illuminano entrambe le pile con il loro conteggio reale.",
+        "contact": "Amplifica solo il colpo del Generatore al terzo turno.",
+        "material": "eco ottica delle carte scartate"
+      },
+      "status": "integrated"
     }
   ],
   "workflow": [
@@ -1371,7 +1571,9 @@
     "src/fireOverloadRenderer.js",
     "src/thermalFireRenderer.js",
     "src/fanFragmentRenderer.js",
-    "src/coreTargetingRenderer.js"
+    "src/coreTargetingRenderer.js",
+    "src/gravityShots.js",
+    "src/gravityFields.js"
   ],
   "proposedFamilies": [],
   "pendingVariants": [

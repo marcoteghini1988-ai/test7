@@ -26,6 +26,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false){
+ if(kind==='gravity-attack')return phase==='impact'?[14+4*tier]:[];
  if(kind?.startsWith('shadow-'))return shadowHaptic(kind.slice(7),phase,tier);
  if(kind===ANTILIGHT_KIND)return antilightHaptics(phase,tier);
  if(isWindWeaponKind(kind))return windWeaponSoundPlan(`${kind}_${phase}_${tier}`)?.haptic||[];
