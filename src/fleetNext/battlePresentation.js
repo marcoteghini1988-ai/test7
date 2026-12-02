@@ -1,7 +1,7 @@
 import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {card,cardRole} from './rules.js';
 import {isTrapCard} from './simpleEffects.js';
-import {supportWeaponCharge,arsenalBonus} from './newCardEffects.js';
+import {supportWeaponCharge,arsenalBonus,sequenceUpgradeTarget} from './newCardEffects.js';
 import {stormCapacitorNominal,withFinalStormNominal} from './stormCapacitorNominals.js';
 import {approvedBatchNominal,withFinalBatchNominal} from './approvedBatchNominals.js';
 import {hasBalancedMother} from './confirmedCardBalance.js';
@@ -140,8 +140,9 @@ export function projectMachineBerths(side,chosenCards=[],ply=0){
  for(const id of chosenCards){
   const def=card(id);
   if(def?.effectSpec?.type!=='deployMachine')continue;
-  const index=slots.findIndex(slot=>!slot);
-  if(index<0)break;
+  const previous=sequenceUpgradeTarget(side,def,ply);
+  const index=previous?.slot??slots.findIndex(slot=>!slot);
+  if(index<0)continue;
   slots[index]={id,slot:index,name:def.nome||def.name,pending:true,hp:def.effectSpec.hp,maxHp:def.effectSpec.hp};
  }
  return slots;

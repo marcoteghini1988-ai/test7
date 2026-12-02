@@ -1,3 +1,4 @@
+import {triphaseProfile,triphaseContributions} from './triphaseSpec.js';
 import {earthEffectProfile,earthShotDetails} from './earthBattleSpec.js';
 import {gravityEffectKinds,gravityFamily,gravityTimings} from './gravityBattleSequence.js';
 import {shadowEffectProfile} from './shadowBatchSpec.js';
@@ -58,6 +59,8 @@ export function weaponEffectProfile(id,shot){
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
+ const triphase=triphaseProfile(id);
+ if(triphase)return triphase;
  const earth=earthEffectProfile(id);
  if(earth)return earth;
  const gravity=gravityFamily(id);
@@ -118,7 +121,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -182,14 +185,23 @@ function weaponEventPresentation(events=[]){
   }else if(event.kind==='impact'&&event.independentWeaponShot&&event.weaponContributors?.length){
    // Le Armi storiche sommano il danno in un solo impatto: una traiettoria
    // per ogni bersaglio reale, senza inventare proiettili o danni separati.
-   const selected=event.weaponContributors.find(id=>fanFragmentVariant(id))||event.weaponContributors[0],specific=fanFragmentVariant(selected),detail=event.weaponChargeContributions?.find(c=>c.cardId===selected),groupStart=specific||sequential?nextAction()+(weaponEffectProfile(selected)?.chargeMs||0):0;
+   const feeds=triphaseContributions(event,events.slice(0,eventIndex)),first=event.weaponContributors[0];
+   const lead=feeds.reduce((best,c)=>!best||triphaseProfile(c.cardId).stage>triphaseProfile(best.cardId).stage?c:best,null);
+   const selected=event.weaponContributors.find(id=>fanFragmentVariant(id))||
+    (lead&&(!weaponEffectProfile(first)?.approved||triphaseProfile(first))?lead.cardId:first);
+   const triphase=triphaseProfile(selected),specific=fanFragmentVariant(selected)||triphase;
+   const detail=event.weaponChargeContributions?.find(c=>c.cardId===selected);
+   const leadFeed=feeds.find(c=>c.cardId===selected);
+   const charge=Math.max(weaponEffectProfile(selected)?.chargeMs||0,...feeds.map(c=>triphaseProfile(c.cardId).chargeMs));
+   const groupStart=specific||sequential?nextAction()+charge:0;
    for(const hit of (specific?event.weaponContacts||event.targets:event.targets)||[])shots.push({
     who:event.who,kind:'weapon-combined-shot',cardId:selected,
-    contributors:event.weaponContributors,machineSlot:detail?.machineSlot??0,machineId:detail?.machineId,
+    ...(feeds.length?{triphaseFeeds:feeds,triphaseChained:triphase&&leadFeed?.chained===true}:{}),
+    contributors:event.weaponContributors,machineSlot:detail?.machineSlot??leadFeed?.machineSlot??0,machineId:detail?.machineId??leadFeed?.machineId,
     discardCharge:detail?.charge,nominalDamage:detail?.nominalDamage,visualGroupId:event.who+':'+eventIndex,defenseBlocked:!!hit.defenseBlocked,destroyed:!!hit.destroyed,
     targetKind:hit.kind,targetId:hit.id,actualDamage:hit.damage,
     delayMs:specific||sequential?groupStart:shots.length*MAGLIO_SHOT_GAP_MS,
-    fires:hit.damage>0&&!!hit.kind&&!!hit.id
+    fires:(triphase?!hit.defenseBlocked:hit.damage>0)&&!!hit.kind&&!!hit.id
    });
   }
  }
