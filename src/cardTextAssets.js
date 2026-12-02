@@ -1,3 +1,4 @@
+import lightWords from './fleetNext/lightCardTexts.json' with {type:'json'};
 import waterWords from './fleetNext/waterCardTexts.json' with {type:'json'};
 import lightningWords from './fleetNext/lightningCardTexts.json' with {type:'json'};
 import earthWords from './fleetNext/earthCardTexts.json' with {type:'json'};
@@ -21,7 +22,7 @@ export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
  ...Array.from({length:10},(_,i)=>'strategy-'+String(i+1).padStart(2,'0')),
  ...['21','22','25','31','32','34-c','34-r','34-e','34-l'].map(number=>'strategy-'+number)
 ]);
-export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords});
+export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords,...lightWords});
 export const hasCardTextLayer=id=>Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export function robotAttackTextPath(id,locale){

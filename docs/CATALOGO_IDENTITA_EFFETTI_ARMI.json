@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 149,
+  "activeVariants": 179,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -1550,6 +1550,266 @@
         "material": "eco ottica delle carte scartate"
       },
       "status": "integrated"
+    },
+    {
+      "familyId": "weapon-base-radiant-01",
+      "kind": "light-tracking",
+      "label": "Heliotropic Tracking Ray",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-base-radiant-01",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-radiant-01-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-radiant-01-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-radiant-01-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una punta dorata lascia un tracciante sottile che corregge la rotta.",
+        "contact": "Quattro tacche si stringono intorno al solo punto colpito.",
+        "sound": "Brevi impulsi ascendenti e contatto acuto."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-base-radiant-02",
+      "kind": "light-fan",
+      "label": "Curved Photon Fan Array",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-base-radiant-02",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-radiant-02-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-radiant-02-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-radiant-02-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Tre lame fotoniche curve si separano su archi ampi.",
+        "contact": "I tre fronti si riuniscono nello stesso punto; un solo impatto a tre petali.",
+        "sound": "Tre voci convergono su una nota."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-base-radiant-03",
+      "kind": "light-engraving",
+      "label": "Dawn Engraving Cannon",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-base-radiant-03",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-base-radiant-03-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-radiant-03-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-radiant-03-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un cuneo di luce ambra porta un fronte triangolare.",
+        "contact": "Una punta incandescente scava in successione i tre lati di un unico solco nello scafo.",
+        "sound": "Salita ruvida e tre brevi suoni di incisione."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-base-radiant-04",
+      "kind": "light-aperture",
+      "label": "Solar Aperture Ring Cannon",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-base-radiant-04",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-base-radiant-04-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-base-radiant-04-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un impulso toroidale vuoto al centro avanza con archi in rotazione.",
+        "contact": "Il toro si chiude in un lampo sul punto colpito.",
+        "sound": "Brevi impulsi rotanti, poi una sola chiusura."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-design-20261126-radiant-concentrazione-solare",
+      "kind": "light-solar",
+      "label": "Solar Focus Cannon",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-radiant-concentrazione-solare",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-radiant-concentrazione-solare-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una fotosfera granulata con protuberanze solari viaggia come nucleo pieno. La dimensione segue la potenza effettiva del turno.",
+        "contact": "Il nucleo si schiaccia sullo scafo e lascia una chiazza incandescente.",
+        "sound": "Accordo grave che si concentra in un colpo sordo."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "kind": "light-reflection",
+      "label": "Reflected Photon Emitter",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-radiant-fotoni-riflessi",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-design-20261126-radiant-fotoni-riflessi-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-radiant-fotoni-riflessi-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Tre fronti lenticolari collegati formano un solo pacchetto di fotoni.",
+        "contact": "Una Difesa intercetta il pacchetto; una o due cariche esagonali rientrano singolarmente nello slot Energia reale.",
+        "sound": "Onde armoniche, blocco metallico e una nota per ogni carica ricevuta."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-design-20261126-radiant-replicatore-olografico",
+      "kind": "light-replica",
+      "label": "Holographic Replicator",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-radiant-replicatore-olografico",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-radiant-replicatore-olografico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una lamina di scansione raggiunge lo slot della carta avversaria memorizzata.",
+        "contact": "Il fronte della carta viene letto dall’alto al basso e una copia torna allo slot alleato; poi parte la vera animazione della carta copiata.",
+        "sound": "Scansione scalare e acquisizione in due note."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "weapon-design-20261126-radiant-proiettore-olografico",
+      "kind": "light-projector",
+      "label": "Prismatic Decoy Projector",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "weapon-design-20261126-radiant-proiettore-olografico",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-design-20261126-radiant-proiettore-olografico-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una tenda puntinata entra dal bordo e duplica un supporto presente.",
+        "contact": "La copia si stacca e tutte le sagome si mescolano; colpire l’esca la frantuma, poi un contrattacco autonomo entra dal bordo del proprietario.",
+        "sound": "Scansione ritmica, separazione morbida e frattura digitale sull’esca."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "light-prism-deflector",
+      "kind": "light-deflector",
+      "label": "Prism Deflection Lance",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "light-prism-deflector",
+          "rarity": "Rara"
+        },
+        {
+          "id": "light-prism-deflector-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "light-prism-deflector-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una lancia rigida sfaccettata si muove in linea retta.",
+        "contact": "Con Difesa, Personaggio e secondo bersaglio valido, si vede un angolo sul punto di blocco e la lancia devia sul secondo bersaglio.",
+        "sound": "Sibilo, blocco metallico, nuovo accento sul secondo scafo."
+      },
+      "status": "approved-in-game"
+    },
+    {
+      "familyId": "light-photon-weave",
+      "kind": "light-weave",
+      "label": "Photon Weave Lance",
+      "elementId": "radiant",
+      "cards": [
+        {
+          "id": "light-photon-weave",
+          "rarity": "Rara"
+        },
+        {
+          "id": "light-photon-weave-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "light-photon-weave-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un nastro fotonico intrecciato avanza con trama e ordito visibili.",
+        "contact": "Dopo il colpo e con Personaggio attivo, una navetta torna al supporto vivo con meno HP e vi tesse una rete. I fili si spezzano al successivo assorbimento.",
+        "sound": "Corde intrecciate, nota di ritorno e breve strappo quando la rete assorbe."
+      },
+      "status": "approved-in-game"
     }
   ],
   "workflow": [
@@ -1562,7 +1822,8 @@
     "Abyss/Twin and Turret Legendary created by request ‘ok, procedi con gli effetti’; creation authorization is distinct from acceptance of the final battle video."
   ],
   "rejected": {
-    "coreTargetingRevision1": "Smooth glowing sphere and two-ribbon pointed dart were rejected as too similar to existing families. Do not restore them."
+    "coreTargetingRevision1": "Smooth glowing sphere and two-ribbon pointed dart were rejected as too similar to existing families. Do not restore them.",
+    "lightReviewRevision1": "Lenti, diaframmi ed emettitori già nella plancia, fasci con la stessa sagoma e lampo generico sul bersaglio."
   },
   "reviewedSources": [
     "src/weaponCinematicStyle.js",

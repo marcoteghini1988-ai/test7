@@ -42,6 +42,12 @@ export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=fal
  if(isProbeHammerKind(kind))return probeHammerCue(kind==='ionic-probe'?'probe':'hammer',phase,{bonus:comboBonus}).haptic;
  if(kind==='growing-thunder-core')return coreThunderSoundPlan('thunder-core_'+phase+'_'+['common','rare','epic','legendary'][tier]+'_'+coreStage)?.cue.haptic||[];
  if(kind?.startsWith('ionic-'))return phase==='charge'?[7]:phase==='fire'?[9]:phase==='impact'?[12]:phase==='block'?[7,15,7]:[];
+ if(kind?.startsWith('light-')&&phase==='impact')return [12+tier*3];
+ if(kind?.startsWith('light-')&&phase==='block')return [8,20,7];
+ if(kind?.startsWith('light-')&&phase==='fire'){
+  const taps={tracking:[8],fan:[5,23,5,23,5],engraving:[14,32,7],aperture:[6,25,14],solar:[16,45,14],reflection:[8,28,8],replica:[4,24,5],projector:[4,16,4,24,4],deflector:[8,40,10],weave:[5,18,5,24,7]};
+  const pattern=taps[kind.slice(6)];return pattern?pattern.map((v,i)=>i%2?v:v+tier):[];
+ }
  if(kind==='gravity-maul')return phase==='charge'?[8,65,12]:phase==='fire'?[24+tier*3]:
   phase==='impact'?[[42],[50,28,12],[58,24,18,38,8],[64,25,22,32,12]][tier]||[42]:[];
  if(kind==='steel-rail')return phase==='charge'?[6,45,8]:phase==='fire'?[12]:

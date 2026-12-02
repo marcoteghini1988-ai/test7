@@ -64,6 +64,7 @@ import {npcSupportRoster} from './fleetNext/supportCampaign.js';
 import {fleetImpactVisual} from './fleetBattleVisuals.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import {hasGravityField} from './gravityBattleSequence.js';
+import LightBattleEffects from './LightBattleEffects.jsx';
 import GravityBattleEffects,{GravityResidue} from './GravityBattleEffects.jsx';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
@@ -201,6 +202,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
      kind="escort" layer="ground" alive={activeEscort(escort)}/>
     <div className="f3d-craft-hover f3d-escort-visual">
+    {escort.photonVeils?.some(v=>v.untilPly>ply&&v.amount>0)&&<span className="f3d-photon-veil" aria-label="Velo fotonico attivo"/>}
     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
      alt={cardTextName(escort)} draggable={false}/>
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
@@ -664,10 +666,10 @@ export default function OfficialFleetBattle3D({
   })).filter(entry=>entry.id):[];
   const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
   const shots=fleetWeaponProjectiles(flow.ordinaryEvents);
-  setLastFx({gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+  setLastFx({lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
    selectedCards,
-   weaponShots:shots,berthShots:[...shots,...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
+   weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
    resolvedSides:result.battle.sides});
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
@@ -1217,13 +1219,13 @@ export default function OfficialFleetBattle3D({
    <OriginalFleetFighter side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
-    selectedTarget={resolving&&lastFx?.gravityActions?.length?null:actualTarget} onSelectTarget={setSelectedTarget}
+    selectedTarget={resolving&&(lastFx?.gravityActions?.length||lastFx?.lightActions?.length)?null:actualTarget} onSelectTarget={setSelectedTarget}
     canTarget={!ended&&myTurn&&!resolving} ply={battle.ply}
     onSelectVital={id=>{if(!ended&&myTurn){
      if(protectors.length&&!directBypass&&id!==routePartId){setMessage('Prima elimina i supporti e le macchine, oppure gioca Aggiramento.');return;}
      setSelectedVital(id);setSelectedTarget({kind:'part',id});setMessage('');
     }}}
-    impact={resolving&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
+    impact={resolving&&!lastFx?.lightActions?.some(a=>a.who==='A')&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='A')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='A'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
@@ -1236,10 +1238,12 @@ export default function OfficialFleetBattle3D({
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
     onSelectVital={id=>{if(ownTargets.some(p=>p.id===id)){setSelectedOwnVital(id);setMessage('');}}}
-    impact={resolving&&!lastFx?.gravityActions?.some(a=>a.who==='B')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
+    impact={resolving&&!lastFx?.lightActions?.some(a=>a.who==='B')&&!lastFx?.gravityActions?.some(a=>a.who==='B')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='B')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='B'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
+   {resolving&&lastFx?.lightActions?.length>0&&<LightBattleEffects key={'light-'+lastFx.nonce}
+    fx={lastFx} battle={battle} faceFor={reviewCardFacePath}/>}
    {hasGravityField(battle)&&<GravityResidue battle={battle} active={resolving?lastFx?.gravityActions:null}/>}
    {resolving&&lastFx?.gravityActions?.length>0&&<GravityBattleEffects key={'gravity-'+lastFx.nonce} fx={lastFx} ply={battle.ply}/>}
    <AttachedShadowDrones battle={battle} resolving={resolving} fx={lastFx}/>

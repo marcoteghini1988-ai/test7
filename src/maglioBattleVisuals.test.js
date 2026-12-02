@@ -124,8 +124,8 @@ test('I profili delle famiglie e l’origine del tiro corrispondono alla battagl
  const expected={
   'weapon-confirmed-plasma-nucleo':'incandescent-core-orb',
   'weapon-confirmed-refrigerant-compression':'abyssal-compressed-water',
-  'weapon-new-cryogenic-03':'ice-mist','weapon-base-mineral-01':'legacy-pulse',
-  'weapon-base-aerial-01':'wind-air-shear','weapon-base-radiant-01':'legacy-pulse',
+  'weapon-new-cryogenic-03':'ice-mist','weapon-base-mineral-01':'flint-cluster',
+  'weapon-base-aerial-01':'wind-air-shear','weapon-base-radiant-01':'light-tracking',
   'weapon-base-void-01':'antilight-needle','weapon-base-gravity-01':'folded-mass-hammer'
  };
  for(const [id,kind] of Object.entries(expected)){

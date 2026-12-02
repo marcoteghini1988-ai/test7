@@ -1,3 +1,5 @@
+import {lightDescriptor} from './lightBattleSequence.js';
+import {lightContactMs} from './lightTimings.js';
 import {triphaseProfile,triphaseContributions} from './triphaseSpec.js';
 import {earthEffectProfile,earthShotDetails} from './earthBattleSpec.js';
 import {gravityEffectKinds,gravityFamily,gravityTimings} from './gravityBattleSequence.js';
@@ -59,6 +61,9 @@ export function weaponEffectProfile(id,shot){
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
+ const light=lightDescriptor(id);
+ if(light)return {cardId:id,familyId:definition.weaponFamilyId||id,elementId:definition.elementId,rarity:definition.rarita,
+  kind:'light-'+light.kind,tier,approved:true,flightMs:lightContactMs[light.kind],impactMs:950,chargeMs:0,sound:null};
  const triphase=triphaseProfile(id);
  if(triphase)return triphase;
  const earth=earthEffectProfile(id);

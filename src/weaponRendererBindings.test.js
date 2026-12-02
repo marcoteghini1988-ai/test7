@@ -6,6 +6,8 @@ import ts from 'typescript';
 // their real bindings too: an absent import must not crash the live canvas.
 test('Live weapon renderers contain no unbound identifiers',()=>{
  const files=['TriphaseBattleEffects.jsx','triphaseSpec.js','triphaseRenderer.js','triphaseAudio.js',
+  'LightBattleEffects.jsx','lightOptics.js','lightCanvasPrimitives.js','lightProjectiles.js','lightContacts.js',
+  'lightHolography.js','lightAudio.js','lightBattleSequence.js','lightTimings.js',
   'EarthBattleEffects.jsx','earthBattleSpec.js','earthProjectiles.js','earthFields.js','earthMinerals.js','earthAudio.js','FireOverloadTransfers.jsx','CinematicWeaponEffects.jsx','MaglioBattleEffects.jsx','MaglioProjectileScene.jsx',
   'MetalWeaponProjectileScene.jsx','MagneticWeaponEffects.jsx','PrecisionWeaponEffects.jsx',
   'WeaponSalvoCardMarks.jsx','WeaponCardInteractions.jsx','IonicWeaponProjectileScene.jsx',

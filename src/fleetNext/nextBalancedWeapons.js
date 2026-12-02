@@ -2,6 +2,8 @@
 import designs from './confirmedNextWeaponDesigns.json' with {type:'json'};
 import balance from './nextWeaponBalance20261126.json' with {type:'json'};
 import {FLEET_ELEMENTS} from './elementalAffinities.js';
+import artwork from './approvedWeaponIntegration.json' with {type:'json'};
+const illustratedLightIds=new Set(artwork.cards.filter(c=>c.elementId==='radiant'&&c.robotAttack).map(c=>c.id));
 const copyLimit={Rara:4,Epica:3,Leggendaria:2},suffix={Rara:'r',Epica:'e',Leggendaria:'l'};
 export const NEXT_WEAPON_BALANCE_REVISION=balance.revision;
 export const NEXT_WEAPON_BALANCE_ROWS=Object.freeze(balance.profiles);
@@ -18,8 +20,8 @@ const textFor=(slug,p,t)=>{switch(slug){
  case 'convertitore-cinetico':return 'Solo con Boato Cosmico di pari rarità nello stesso turno o nel proprio successivo. Converte il 100% del contraccolpo realmente subito in un colpo su un bersaglio valido. Nessuna cura.';
  case 'concentrazione-solare':return 'Un colpo: '+p.damages.join('/')+' HP se giochi rispettivamente 3/2/1 carte, quest’arma inclusa.';
  case 'fotoni-riflessi':return p.baseDamage+' HP a un bersaglio. Se una Carta Difesa blocca il colpo, genera '+p.energyGain+' cariche Luce, non nuove carte fisiche.';
- case 'replicatore-olografico':return 'Tre turni: replica l’ultima arma realmente giocata dall’avversario nello stesso slot, con le proprie risorse e condizioni. Danno 70%, oppure 100% con Proiettore attivo. Nessuna copia fisica né auto-replica.';
- case 'proiettore-olografico':return 'Tre turni: replica HP attuali di un supporto, rigenera e rimescola l’ologramma a ogni turno. Se colpito, contrattacco 70% degli HP copiati, 100% con Replicatore attivo; protezione rispettata.';
+ case 'replicatore-olografico':return 'Tre turni: replica l’ultima arma realmente giocata dall’avversario nello stesso slot, con le proprie risorse e condizioni. Danno '+Math.round(p.soloMultiplier*100)+'%, oppure 100% con Proiettore attivo. Nessuna copia fisica né auto-replica.';
+ case 'proiettore-olografico':return 'Tre turni: replica HP attuali di un supporto, rigenera e rimescola l’ologramma a ogni turno. Se colpito, contrattacco '+Math.round(p.soloMultiplier*100)+'% degli HP copiati, 100% con Replicatore attivo; protezione rispettata.';
  case 'eclissi-quantistica':return 'Scelta segreta di uno dei prossimi tre turni propri. Se l’avversario indovina: '+p.baseDamage+' HP; altrimenti '+(p.baseDamage+p.bonusDamage)+' HP. Un solo colpo, lo slot si libera al lancio. Il bersaglio viene scelto alla riapparizione.';
  case 'inversione-vitale':return p.baseDamage+' HP + '+p.gapPercent+'% della differenza positiva fra HP attuali delle due madri (max bonus '+p.maxExtraDamage+' HP).';
  case 'drone-parassita':return 'Tre turni, '+p.baseDamage+' HP sul bersaglio agganciato. Accumula gli HP realmente sottratti; cessa se il bersaglio è distrutto.';
@@ -42,7 +44,7 @@ export const NEXT_BALANCED_ALL=Object.freeze(balance.profiles.flatMap(row=>{
    isWeaponEvolution:i>0,evolutionOf:i?(i===1?design.id:design.id+'-rarity-'+suffix[row.rarities[i-1]]):undefined,
    name:design.name,nome:design.name,rarita,rarity:rarita,kind:'support',category:'Robot Attack',
    categoria:'Supporto',sottotipo:'Robot Attack',elementId:design.elementId,
-   visualKey:e.vfx,visualSymbol:e.symbol,nativeFace:true,visualPending:true,
+   visualKey:e.vfx,visualSymbol:e.symbol,nativeFace:true,visualPending:!illustratedLightIds.has(id),
    playable:!row.blocked,acquisitionPending:!!row.blocked,reviewRequired:!!row.blocked,
    maxCopiesPerDeck:copyLimit[rarita],balancePending:true,weaponValuesNearFinal:false,
    balanceRevision:balance.revision,balanceStatus:'FIXED_NOMINALS_COMBAT_VALIDATION_PENDING',

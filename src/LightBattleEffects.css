@@ -1,0 +1,6 @@
+.f3d-light-vfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;z-index:480}
+.f3d-light-vfx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important}
+.f3d-light-vfx output{position:absolute;transform:translateX(-50%);color:#fff8db;background:#141e2ef2;border:1px solid #e8d59b;border-radius:4px;padding:3px 7px;font:700 13px/1.1 Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0009}
+.f3d-light-vfx output[hidden]{display:none}
+[data-light-concealed]{visibility:hidden!important}
+.f3d-photon-veil{position:absolute;inset:4% 1%;z-index:3;pointer-events:none;border:1.6px solid #aaffed;border-radius:50%;background:repeating-linear-gradient(40deg,#86ffe734 0 1px,transparent 1px 8px),repeating-linear-gradient(-40deg,#86ffe734 0 1px,transparent 1px 8px);box-shadow:inset 0 0 7px #afffeeaa,0 0 7px #42ffde88}

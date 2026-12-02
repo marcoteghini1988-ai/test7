@@ -12,9 +12,9 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Metallo | 11 | 33 | 22 | 0 | 33 |
 | Fulmine | 13 | 40 | 40 | 40 | 0 |
 | Terra | 10 | 33 | 33 | 33 | 0 |
-| Luce | 8 | 24 | 0 | 0 | 24 |
+| Luce | 10 | 30 | 30 | 30 | 0 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **269** | **247** | **57** |
+| **Totale** | **101** | **310** | **299** | **277** | **33** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Le dieci famiglie Ghiaccio usano i 35 fronti Robot Attack approvati il 2 dicembre e le dieci animazioni di battaglia approvate il 1° dicembre. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -155,14 +155,16 @@ La famiglia 7 usa la vipera di basalto nelle tre rarità. La Morsa colpisce lo s
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Raggio Tracciante di Eliotropio | `weapon-base-radiant-01` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Batteria a Ventaglio di Fotoni Curvi | `weapon-base-radiant-02` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Cannone Incisore dell'Alba | `weapon-base-radiant-03` | Catalogo | Catalogo | Catalogo | Catalogo |
-| Cannone ad Anello del Sole Spezzato | `weapon-base-radiant-04` | — | Catalogo | Catalogo | Catalogo |
-| Cannone a Concentrazione Solare | `weapon-design-20261126-radiant-concentrazione-solare` | — | — | Catalogo | Catalogo |
-| Emettitore di Fotoni Riflessi | `weapon-design-20261126-radiant-fotoni-riflessi` | — | Catalogo | Catalogo | Catalogo |
-| Replicatore Olografico | `weapon-design-20261126-radiant-replicatore-olografico` | — | — | Catalogo | Catalogo |
-| Proiettore Olografico | `weapon-design-20261126-radiant-proiettore-olografico` | — | — | Catalogo | Catalogo |
+| Raggio Tracciante di Eliotropio | `weapon-base-radiant-01` | Robot | Robot | Robot | Robot |
+| Batteria a Ventaglio di Fotoni Curvi | `weapon-base-radiant-02` | Robot | Robot | Robot | Robot |
+| Cannone Incisore dell'Alba | `weapon-base-radiant-03` | Robot | Robot | Robot | Robot |
+| Cannone ad Anello del Sole Spezzato | `weapon-base-radiant-04` | — | Robot | Robot | Robot |
+| Cannone a Concentrazione Solare | `weapon-design-20261126-radiant-concentrazione-solare` | — | — | Robot | Robot |
+| Emettitore di Fotoni Riflessi | `weapon-design-20261126-radiant-fotoni-riflessi` | — | Robot | Robot | Robot |
+| Replicatore Olografico | `weapon-design-20261126-radiant-replicatore-olografico` | — | — | Robot | Robot |
+| Proiettore Olografico | `weapon-design-20261126-radiant-proiettore-olografico` | — | — | Robot | Robot |
+| Prism Deflection Lance | `light-prism-deflector` | — | Robot | Robot | Robot |
+| Photon Weave Lance | `light-photon-weave` | — | Robot | Robot | Robot |
 
 ## Gravità
 

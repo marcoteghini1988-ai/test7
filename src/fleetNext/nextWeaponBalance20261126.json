@@ -286,7 +286,7 @@
           "comboMultiplier": 1
         },
         {
-          "soloMultiplier": 0.7,
+          "soloMultiplier": 0.85,
           "comboMultiplier": 1
         }
       ],
@@ -305,7 +305,7 @@
           "comboMultiplier": 1
         },
         {
-          "soloMultiplier": 0.7,
+          "soloMultiplier": 0.85,
           "comboMultiplier": 1
         }
       ],

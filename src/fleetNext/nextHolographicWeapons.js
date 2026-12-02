@@ -1,3 +1,4 @@
+import {NEXT_BALANCED_BY_ID} from './nextBalancedWeapons.js';
 // Armi Luce. L'ologramma non entra in side.escorts né nel mazzo.
 const alive=u=>!!u&&u.hp>0&&!u.destroyed;
 const other=who=>who==='A'?'B':'A';
@@ -10,7 +11,12 @@ const ready=(side,m,ply,h)=>active(side,m,ply)&&h.unitEnabled(m,ply)&&!h.unitSil
  !h.weaponSlotLocked(side,m.slot,ply)&&(ply-m.deployedPly)%2===0&&ply>=m.deployedPly;
 const realA=(side,ply)=>side.machines.some(m=>active(side,m,ply)&&(isA(m)||m.holoOwnerCardId));
 const realB=(side,ply)=>side.machines.some(m=>active(side,m,ply)&&isB(m)&&!m.holoOwnerCardId);
-const factor=(side,ply)=>realA(side,ply)&&realB(side,ply)?1:.7;
+function factor(side,ply,m){
+ if(realA(side,ply)&&realB(side,ply))return 1;
+ // Resolve the live definition for a machine retained in an older save.
+ const current=NEXT_BALANCED_BY_ID[m?.sourceCardId]?.effectSpec.weaponProfile;
+ return current?.soloMultiplier??m?.weaponProfile?.soloMultiplier??.7;
+}
 const draw=(b,n)=>{b.rng=(Math.imul(1664525,b.rng>>>0)+1013904223)>>>0;return (b.rng>>>8)%n;};
 const clone=x=>JSON.parse(JSON.stringify(x));
 export function rememberLastWeapon(side,m,ply){
@@ -72,7 +78,7 @@ export function prepareHolographicReplica(b,ctx,events,h){
  // Una replica nuova deve assorbire con un proprio colpo: la carica nemica
  // non è una proprietà strutturale dell'arma. Conserva invece la sua carica già guadagnata.
  if(!previous&&spec?.pattern==='thermal-coupler')delete copy.enemyRechargeHp;
- const multiplier=factor(side,b.ply);
+ const multiplier=factor(side,b.ply,real);
  Object.assign(copy,{id:real.id,slot:real.slot,source:real.source,hp:real.hp,maxHp:real.maxHp,destroyed:false,
   disabledUntilPly:real.disabledUntilPly||0,jammedUntilPly:real.jammedUntilPly||0,cardDiscarded:true,
   holoOwnerCardId:real.sourceCardId,holoMultiplier:multiplier,holoSourceBalanceFactor:source.balanceFactor,holoOwnerUntilPly:real.untilPly});
@@ -112,14 +118,14 @@ export function prepareHolographicProjection(b,ctx,events,h){
   destroyed:false,nextHoloDecoy:true,nextHoloSourceId:original.id};
  side.nextHologram={sourceMachineId:m.id,sourceCardId:m.holoOwnerCardId||m.sourceCardId,untilPly:ply+2,positions,decoy};
  events.push(h.emit(b,ctx.who,'next-weapon-holo-shuffle','Proiezione olografica · posizioni rimescolate',
-  {cardId:side.nextHologram.sourceCardId,machineId:m.id,positions:positions.map(p=>p.key),visibleSupports:positions.length}));
+  {cardId:side.nextHologram.sourceCardId,machineId:m.id,machineSlot:m.slot,positions:positions.map(p=>p.key),visibleSupports:positions.length}));
 }
 export function interceptHologramHit(b,ctx,events,target,amount,h){
  if(!target?.unit?.nextHoloDecoy||!(amount>0))return false;
  const owner=other(ctx.who),side=b.sides[owner],attacker=b.sides[ctx.who],p=hologramProjection(side,b.ply);
  if(!p||p.decoy.id!==target.unit.id||!alive(p.decoy))return true;
  const hp=p.decoy.hp;p.decoy.hp=0;p.decoy.destroyed=true;target.unit.hp=0;target.unit.destroyed=true;
- const multiplier=factor(side,b.ply),nominal=Math.round(hp*multiplier);
+ const multiplier=factor(side,b.ply,side.machines.find(m=>m.id===p.sourceMachineId)),nominal=Math.round(hp*multiplier);
  const guards=h.protectingFleetUnits(attacker,b.ply).filter(g=>!g.unit.nextHoloDecoy);
  const chosen=guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
   h.motherPart(attacker.ships[0],'weapons')?{kind:'part',unit:h.motherPart(attacker.ships[0],'weapons')}:null;

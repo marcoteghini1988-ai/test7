@@ -1,3 +1,4 @@
+import {lightSequence,lightDescriptor} from '../lightBattleSequence.js';
 import {FLEET_TURN_SECONDS} from './rules.js';
 import {gravitySequence} from '../gravityBattleSequence.js';
 import {fleetWeaponProjectiles,weaponVisualCards,weaponShotStartMs,maglioResolutionMs} from '../maglioBattleVisuals.js';
@@ -12,11 +13,14 @@ export function fleetResolutionSequence(events=[],selectedCards=[],battle=null,r
  const extraRevealIds=[...new Set(gravity.actions.filter(a=>a.type!=='hold').flatMap(a=>
   [a.shownId,a.absorbedCardId].filter(Boolean)))];
  const shadow=shadowActions(other),hasShadow=shadow.length>0;
- const ordinaryEvents=hasShadow?other.filter(e=>!shadowVariant(e?.cardId)):other;
+ const light=lightSequence(other);
+ const remaining=other.filter(e=>!light.used.has(e));
+ const ordinaryEvents=hasShadow?remaining.filter(e=>!shadowVariant(e?.cardId)):remaining;
  const ordinaryCards=selectedCards.filter(entry=>{
   const id=typeof entry==='string'?entry:entry?.id;
   return !isAnimatedStrategyCard(id)&&!(hasShadow&&shadowVariant(id));
  });
+ for(const a of light.actions)if(!extraRevealIds.includes(a.cardId))extraRevealIds.push(a.cardId);
  const weaponMs=maglioResolutionMs(ordinaryEvents,ordinaryCards,extraRevealIds);
  const strategyMs=shown.filter(e=>['strategy','strategy-return'].includes(e?.kind)&&isAnimatedStrategyCard(e?.cardId))
   .reduce((ms,event)=>ms+strategyAnimationMs(event),0);
@@ -28,8 +32,18 @@ export function fleetResolutionSequence(events=[],selectedCards=[],battle=null,r
  const shadowEnd=shadowOffsetMs+shadow.length*resolvedShadowTiming.end;
  const reveals=gravity.actions.length?weaponVisualCards(fleetWeaponProjectiles(ordinaryEvents),ordinaryCards,ordinaryEvents,extraRevealIds):[];
  const gravityOffset=gravity.actions.length?Math.max(ordinaryMs,shadowEnd,reveals.length?weaponShotStartMs(reveals.length):0):0;
- const durationMs=Math.max(minimum,ordinaryMs,shadowEnd,gravityOffset+gravity.duration);
- return {durationMs,shadow,shadowOffsetMs,ordinaryCards,ordinaryEvents,extraRevealIds,gravityOffset,gravityActions:gravity.actions};
+ const otherEnd=Math.max(ordinaryMs,shadowEnd,gravityOffset+gravity.duration);
+ const lightCards=light.actions.length?weaponVisualCards(fleetWeaponProjectiles(ordinaryEvents),ordinaryCards,ordinaryEvents,extraRevealIds):[];
+ const lightOffset=light.actions.length?Math.max(otherEnd,weaponShotStartMs(lightCards.length)+100):0;
+ let tail=0,prelude=0;
+ for(const a of light.actions){
+  if(a.phase==='copy'&&!lightDescriptor(a.copiedCardId)){
+   a.at=prelude-lightOffset;
+   prelude+=a.duration;
+  }else{a.at=tail;tail+=a.duration;}
+ }
+ const durationMs=Math.max(minimum,otherEnd,prelude,lightOffset+tail);
+ return {durationMs,lightActions:light.actions,lightOffset,shadow,shadowOffsetMs,ordinaryCards,ordinaryEvents,extraRevealIds,gravityOffset,gravityActions:gravity.actions};
 }
 export function fleetResolutionFxMs(events=[],selectedCards=[]){
  return fleetResolutionSequence(events,selectedCards).durationMs;

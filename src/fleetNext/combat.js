@@ -1095,6 +1095,8 @@ function expireSide(side,ply,battle=null,events=null,who=null){
   if(m.weaponProfile?.pattern==='growing-thunder-core')events.push(emit(battle,who,
    'weapon-core-expired',m.name+' · fine dei tre turni',{cardId:m.sourceCardId,
     machineId:m.id,machineSlot:m.slot,elementId:'ionic',reason:'expired'}));
+ for(const escort of side.escorts||[])if(escort.photonVeils)
+  escort.photonVeils=escort.photonVeils.filter(v=>v.amount>0&&v.untilPly>ply);
  if(side.cryoCrystal?.expiresPly<=ply)side.cryoCrystal=null;
  for(const entry of [...side.defenses])if(entry.untilPly!=null&&entry.untilPly<=ply)discardDefense(side,entry.source);
  if(side.auroraVeil&&side.auroraVeil.untilPly<=ply)side.auroraVeil=null;
@@ -1953,7 +1955,7 @@ function sharkCounterShot(b,who,events,kind,id,sourceCard){
  if(blockHit(b,defender,redirected.kind,redirected.unit,ctx,events))return 0;
  const amount=sharkCapDamage(b,defender,redirected.kind,redirected.unit,1,events);
  const adjusted=adjustedElementalHit(b,ctx,events,defender,redirected.kind,redirected.unit,amount);
- const actual=adjusted>0?damageFleetUnit(defender,redirected.kind,redirected.unit,adjusted,b.ply):0;
+ const actual=adjusted>0?damageFleetUnit(defender,redirected.kind,redirected.unit,adjusted,b.ply,null,{b,events,who:other(who)}):0;
  if(actual)events.push(emit(b,who,'shark-counter',
   'Ritorsione Squalo: '+redirected.unit.name+' −'+actual,{
    cardId:sourceCard,targetKind:redirected.kind,targetId:redirected.unit.id,
@@ -2531,17 +2533,17 @@ function royalDistributeDamage(b,ctx,events,defender,kind,unit,amount){
  amount=adjustedElementalHit(b,ctx,events,defender,kind,unit,amount);
  if(amount<=0)return 0;
  if(kind!=='escort'||amount<=0||defender.ships[0].id!=='L01')
-  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null);
+  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null,{b,events,who:other(ctx.who)});
  const d=defender.defenses.find(d=>d.id==='nx-l01-08'&&!d.hidden&&
   d.untilPly>b.ply&&d.royalBastionEscortId===unit.id);
  const supports=royalSupports(defender,b.ply);
  const second=d&&supports.find(e=>e.id!==unit.id);
  if(!second||!supports.some(e=>e.id===unit.id))
-  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null);
+  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null,{b,events,who:other(ctx.who)});
  discardDefense(defender,d.source);
  const firstAmount=Math.ceil(amount/2),secondAmount=Math.floor(amount/2);
- const first=damageFleetUnit(defender,kind,unit,firstAmount,b.ply);
- const extra=secondAmount?damageFleetUnit(defender,'escort',second,secondAmount,b.ply):0;
+ const first=damageFleetUnit(defender,kind,unit,firstAmount,b.ply,null,{b,events,who:other(ctx.who)});
+ const extra=secondAmount?damageFleetUnit(defender,'escort',second,secondAmount,b.ply,null,{b,events,who:other(ctx.who)}):0;
  ctx.royalSplitExtra=(ctx.royalSplitExtra||0)+extra;
  events.push(emit(b,other(ctx.who),'royal-split',
   'Bastione reale: '+unit.name+' −'+first+', '+second.name+' −'+extra,{
@@ -4105,7 +4107,7 @@ function blockHit(b,defender,targetKind,target,ctx,events){
  }
  return false;
 }
-function damageFleetUnit(side,kind,unit,amount,ply,overflow=null){
+function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
  const fleetHp=()=>Math.max(0,side.ships[0].hp)+(side.escorts||[])
   .reduce((n,e)=>n+Math.max(0,e.hp||0),0);
  const before=fleetHp();
@@ -4127,6 +4129,15 @@ function damageFleetUnit(side,kind,unit,amount,ply,overflow=null){
  if(kind==='module'&&unit.cardId==='nx-c02-09'&&amount>0&&
   unit.hp>0&&!unit.destroyed&&unit.lastCappedPly!==ply){
   unit.lastCappedPly=ply;amount=Math.min(1,amount);
+ }
+ if(kind==='escort'&&amount>0&&unit.photonVeils?.length){
+  for(const v of unit.photonVeils){
+   if(v.untilPly<=ply||v.amount<=0||amount<=0)continue;
+   const absorbed=Math.min(v.amount,amount);amount-=absorbed;v.amount-=absorbed;
+   if(feedback)feedback.events.push(emit(feedback.b,feedback.who,'light-weave-absorb','Velo fotonico: assorbiti '+absorbed+' HP',
+    {cardId:v.cardId,amount:absorbed,remaining:v.amount,targetKind:'escort',targetId:unit.id}));
+  }
+  unit.photonVeils=unit.photonVeils.filter(v=>v.amount>0&&v.untilPly>ply);
  }
  if(overflow&&kind==='escort')overflow.weaponExcess=Math.max(0,amount-unit.hp);
  const damage=applyDamage(unit,amount);
@@ -4157,7 +4168,7 @@ function triggerReactions(b,attackerWho,damage,events){
     const blocked=target&&blockHit(b,attacker,kind,target,{who,pierceLeft:0},events);
     const counterCtx={who,order:{},elementalShot:false};
     const adjusted=!target||blocked?0:adjustedElementalHit(b,counterCtx,events,attacker,kind,target,reaction.amount);
-    const actual=adjusted>0?damageFleetUnit(attacker,kind,target,adjusted,b.ply):0;
+    const actual=adjusted>0?damageFleetUnit(attacker,kind,target,adjusted,b.ply,null,{b,events,who:other(who)}):0;
     if(actual)events.push(emit(b,who,'counter','Contrattacco: '+(guard?.name||'Arsenale avversario')+' −'+actual,
      {cardId:reaction.id,partId:kind==='part'?target.id:null,escortSlot:kind==='escort'?target.slot:null,
       machineSlot:kind==='machine'?target.slot:null,targetKind:kind,damage:actual,destroyed:target.destroyed,noRecursion:true}));
@@ -5406,7 +5417,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  nebulaArchonTerrainTrade(b,ctx,events,order);
  nebulaRevealOnOwnTurn(b,ctx,events);
  processHelios(b,who,ctx,events,order);
- const nextWeaponHooks={ply:b.ply,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,protectingFleetUnits,
+ const nextWeaponHooks={activeLightCharacter:(side,ply)=>!!side.commander?.id&&side.commander.untilPly>ply&&operational(side.ships[0],characterSystem(side)),ply:b.ply,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,protectingFleetUnits,
   selectedEnemyTarget,motherPart,arsenalBonus,linceHit,spendElementalEnergy,card,emit};
  prepareNextSingularity(b,ctx,nextWeaponHooks);
  lockNextEclipseGuess(b,ctx,events,order,nextWeaponHooks);

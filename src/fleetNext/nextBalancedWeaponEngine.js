@@ -270,10 +270,31 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
      characterBonusActive:active,secondImpact:impacts.length>1});
     break;
    }
+   case 'light-prism-deflector':{
+    const first=hit(p.baseDamage);
+    if(first.blocked&&h.activeLightCharacter(side,ply)){
+     const second=ordinary(enemy,order,ply,h,[identity(first.target)]);
+     if(second)hit(Math.round(p.baseDamage*p.redirectFactor),second);
+    }
+    break;
+   }
+   case 'light-photon-weave':{
+    const first=hit(p.baseDamage);
+    if(first.damage>0&&h.activeLightCharacter(side,ply)){
+     const weakest=side.escorts.filter(alive).sort((a,z)=>a.hp-z.hp||a.slot-z.slot)[0];
+     if(weakest){
+      weakest.photonVeils??=[];
+      weakest.photonVeils.push({cardId:m.sourceCardId,amount:p.veilHp,untilPly:ply+2});
+      event(b,ctx.who,events,m,h,'light-weave-grant',{targetKind:'escort',targetId:weakest.id,amount:p.veilHp,untilPly:ply+2});
+     }
+    }
+    break;
+   }
    case 'concentrazione-solare':hit(p.damages[Math.max(0,Math.min(2,3-ctx.cards.length))]);break;
    case 'fotoni-riflessi':{
     const start=events.length,r=hit(p.baseDamage);
-    const defense=events.slice(start).some(e=>e.who===other(ctx.who)&&e.cardId&&h.card(e.cardId)?.kind==='defense');
+    const defense=events.slice(start).some(e=>e.cardId&&h.card(e.cardId)?.kind==='defense'&&
+      (e.kind==='block'||e.kind==='trap-reveal'&&e.who===other(ctx.who)));
     if(r.blocked&&defense){
      side.elementalCharges??={};side.elementalCharges.radiant=(side.elementalCharges.radiant||0)+p.energyGain;
      event(b,ctx.who,events,m,h,'next-weapon-reflected-energy',{energyGain:p.energyGain,virtualCharges:true});

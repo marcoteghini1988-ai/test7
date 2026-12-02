@@ -119,6 +119,8 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
  if(!hasCardTextLayer(id))return null;
+ const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
+ if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));
  if(shadowVariant(id))return batchShadowTextFields(id,normalizeCardTextLocale(locale));
  if(windCardWords(id))return windCardFields(id,normalizeCardTextLocale(locale));

@@ -4,6 +4,7 @@
 // Trifase I/II/III sono tre carte in SEQUENZA di combattimento, ognuna con
 // una sua evoluzione di rarita': i due concetti sono intenzionalmente distinti.
 import {NEXT_BALANCED_WEAPON_CARDS,NEXT_BALANCED_BY_ID,NEXT_BALANCED_FAMILIES} from './nextBalancedWeapons.js';
+import {LIGHT_WEAPONS,LIGHT_WEAPONS_BY_ID,LIGHT_WEAPON_FAMILIES} from './lightWeaponCards.js';
 import {EARTH_WEAPONS,EARTH_WEAPONS_BY_ID,EARTH_WEAPON_FAMILIES} from './earthWeaponCards.js';
 import {WIND_SPECIAL_WEAPONS,WIND_SPECIAL_BY_ID,WIND_SPECIAL_EVOLUTIONS} from './windSpecialWeapons.js';
 import {APPROVED_BASE_WEAPONS} from './approvedBaseWeapons.js';
@@ -76,7 +77,7 @@ export const WEAPON_STRATEGIC_PRINT_BY_ID=Object.freeze(Object.fromEntries(
 ));
 // Alias ufficiale: la plancia usa gia' questi valori per visualizzare i numeri.
 export const WEAPON_NEAR_FINAL_VALUES=WEAPON_STRATEGIC_PRINT_CANDIDATES;
-export const WEAPON_NEAR_FINAL_BY_ID=Object.freeze({...WEAPON_STRATEGIC_PRINT_BY_ID,...NEXT_BALANCED_BY_ID,...WIND_SPECIAL_BY_ID,...EARTH_WEAPONS_BY_ID});
+export const WEAPON_NEAR_FINAL_BY_ID=Object.freeze({...WEAPON_STRATEGIC_PRINT_BY_ID,...NEXT_BALANCED_BY_ID,...WIND_SPECIAL_BY_ID,...EARTH_WEAPONS_BY_ID,...LIGHT_WEAPONS_BY_ID});
 // These Water editions use the combat values printed on their approved faces.
 const waterCompletionIds=new Set(waterCompletionRows.map(row=>row.id));
 const printedWaterValues=weapon=>waterCompletionIds.has(weapon.id)?WEAPON_NEAR_FINAL_BY_ID[weapon.id]:weapon;
@@ -84,7 +85,7 @@ export const WEAPON_BASE_CARDS=Object.freeze(baseSources.map(printedWaterValues)
 export const EVOLVED_WEAPON_CARDS=Object.freeze(evolvedSources.map(printedWaterValues));
 export const ALL_WEAPON_CARDS=Object.freeze([...WEAPON_BASE_CARDS,...EVOLVED_WEAPON_CARDS]);
 export const ALL_WEAPON_BY_ID=Object.freeze(Object.fromEntries(ALL_WEAPON_CARDS.map(c=>[c.id,c])));
-export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS,...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS]);
+export const CURRENT_WEAPON_CARDS=Object.freeze([...ALL_WEAPON_CARDS,...NEXT_BALANCED_WEAPON_CARDS,...WIND_SPECIAL_WEAPONS,...EARTH_WEAPONS,...LIGHT_WEAPONS]);
 export const CURRENT_WEAPON_BY_ID=Object.freeze(Object.fromEntries(CURRENT_WEAPON_CARDS.map(c=>[c.id,c])));
 export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  WEAPON_BASE_CARDS.map(base=>[base.id,Object.freeze([
@@ -92,7 +93,7 @@ export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  ])])
 ));
 export const weaponFamily=id=>{
- const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;
+ const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]||LIGHT_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;
 };
 export const weaponAtRarity=(id,rarita)=>weaponFamily(id)?.find(c=>c.rarita===rarita)||null;
 export const weaponNextEvolution=id=>{

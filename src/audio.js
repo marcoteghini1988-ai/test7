@@ -1,5 +1,6 @@
 import {triphaseSamples,TRIPHASE_SAMPLE_RATE} from './triphaseAudio.js';
 import {synthesizeEarthSound} from './earthAudio.js';
+import {startLightBuffer} from './lightAudio.js';
 import {startGravityBuffer} from './gravityAudio.js';
 import {playShadowBatchSound} from './shadowBatchAudio.js';
 import {playAntilightSound} from './antilightAudio.js';
@@ -1136,6 +1137,11 @@ function playCachedBattleSound(cache,key,generate,sampleRate,offsetMs){
   const buffer=cache.get(key),start=Math.max(0,offsetMs/1000);if(start>=buffer.duration)return;
   const src=audioCtx.createBufferSource();src.buffer=buffer;src.connect(sfxGainNode||audioCtx.destination);src.start(0,start);
   src.onended=()=>src.disconnect();return ()=>{try{src.stop();}catch{}};
+}
+export function playLightAction(action){
+  if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;
+  initAudio();
+  return startLightBuffer(action,audioCtx,sfxGainNode||audioCtx?.destination);
 }
 export function playGravityAction(action){
   if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;

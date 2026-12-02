@@ -6189,6 +6189,696 @@
         "sourceSha256": "ef63789260485a5cfca180425b6a34f73963e58f2bedf87be9ea9efaa1c09c69",
         "previewSha256": "d7eb3c16cb25888f1f32d088c7d6770b304db387367a4e62e3a7133fcce5cade"
       }
+    },
+    {
+      "id": "weapon-base-radiant-01",
+      "familyId": "weapon-base-radiant-01",
+      "rarity": "Comune",
+      "elementId": "radiant",
+      "kind": "light-tracking",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-01.webp",
+      "sha256": "3a043a1ae9471ad7055e3579a1f38230c10c033dddf6839270ee9dc411bb5468",
+      "bytes": 1881538,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "3a043a1ae9471ad7055e3579a1f38230c10c033dddf6839270ee9dc411bb5468",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "3a043a1ae9471ad7055e3579a1f38230c10c033dddf6839270ee9dc411bb5468",
+        "baseSha256": "e3c7cd30d0004a5c633bd8006eaa85273ed803eac01ada68eac316e6acba1e2d",
+        "previewSha256": "b364705727aa2db57915cd5ceb4c1a9725e3beb297c491552f15e60967753700",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-01.webp",
+        "sourceSha256": "e1661e3c02f0d58af2240f132501fd0a231ab261de148cca4b6c32991975b7a0"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-01-rarity-r",
+      "familyId": "weapon-base-radiant-01",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-tracking",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-01-rarity-r.webp",
+      "sha256": "0a7c797b5406c097ea7f12e6ba50fe48afc216a418395dfba070a828e04d0da0",
+      "bytes": 2016954,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0a7c797b5406c097ea7f12e6ba50fe48afc216a418395dfba070a828e04d0da0",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0a7c797b5406c097ea7f12e6ba50fe48afc216a418395dfba070a828e04d0da0",
+        "baseSha256": "fa684269ceaf28eff7a2e70ea2bbea29c3774c57666fe285476868f960dfa174",
+        "previewSha256": "636529ce8abf7902c2c728eef6726a16ef7990a7d1917c5585c0946a77680772",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-01-rarity-r.webp",
+        "sourceSha256": "ed880f06d123a69c969e3bbd63bf7c45b6a91573adfde90bad3455ac22294081"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-01-rarity-e",
+      "familyId": "weapon-base-radiant-01",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-tracking",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-01-rarity-e.webp",
+      "sha256": "484fe2c4ed71c1d726ad91d81d963cdfafeee38702ecfada096380741a8e7b17",
+      "bytes": 2056144,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "484fe2c4ed71c1d726ad91d81d963cdfafeee38702ecfada096380741a8e7b17",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "484fe2c4ed71c1d726ad91d81d963cdfafeee38702ecfada096380741a8e7b17",
+        "baseSha256": "d06a8d73dd9ba190136e24abb0a62b77633b551ca2176c6358f946610c85e121",
+        "previewSha256": "4f4e86afcd123d7c80e7faaca84c7c1b69569ffb1ca469dce20665413c0fc766",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-01-rarity-e.webp",
+        "sourceSha256": "6079b4950d94d62bea82b4f61d8445d397e830d4d6ac3965b798ca5f95f50477"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-01-rarity-l",
+      "familyId": "weapon-base-radiant-01",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-tracking",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-01-rarity-l.webp",
+      "sha256": "6218ccc857e2d0793869fe64c7809172b6f61e3761d2ca8e7f36ea0c667ed945",
+      "bytes": 2258374,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "6218ccc857e2d0793869fe64c7809172b6f61e3761d2ca8e7f36ea0c667ed945",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "6218ccc857e2d0793869fe64c7809172b6f61e3761d2ca8e7f36ea0c667ed945",
+        "baseSha256": "d43c8ecb125e0e912eb17ab9d9da93f28f087ac4a9d006ffcd515d236b41867b",
+        "previewSha256": "55ae08a5bd04f003a437acad73a811e37baaa4dfcb6a31fd0414f440e8460a07",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-01-rarity-l.webp",
+        "sourceSha256": "8fa466e8ca27f76b44e042d5a0851ab7e2a98b0dc8d42ebe3b48c14c6d9a6f9f"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-02",
+      "familyId": "weapon-base-radiant-02",
+      "rarity": "Comune",
+      "elementId": "radiant",
+      "kind": "light-fan",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-02.webp",
+      "sha256": "f7882afc26835dde16e1f9385a241c5ea18ab8a6188208170dd450e7866dc37f",
+      "bytes": 1668668,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "f7882afc26835dde16e1f9385a241c5ea18ab8a6188208170dd450e7866dc37f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "f7882afc26835dde16e1f9385a241c5ea18ab8a6188208170dd450e7866dc37f",
+        "baseSha256": "db75ad79083828f862eb292f00f3a698abd606f88895247cc26493857a28b54a",
+        "previewSha256": "83a1d145d6881e3dc10a76c026877a4abeb227b29c7873ee4f59ef89d741c15d",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-02.webp",
+        "sourceSha256": "33ce4dbe4e41d8238468c0fe05bd527f64a5ddd9e7a97822f81505816b15323c"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-02-rarity-r",
+      "familyId": "weapon-base-radiant-02",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-fan",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-02-rarity-r.webp",
+      "sha256": "465d722357a73d05911e264dfaf767c720e8efc9ff6960058111b2224763729d",
+      "bytes": 1622182,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "465d722357a73d05911e264dfaf767c720e8efc9ff6960058111b2224763729d",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "465d722357a73d05911e264dfaf767c720e8efc9ff6960058111b2224763729d",
+        "baseSha256": "fd9fe2d86dc7ee249f3d5a5d62db1a007bf637a359f677de95a743812ba06fee",
+        "previewSha256": "e1715436f9357f178bb7155da202ccad9c1a946033d9f1803047d645ad5c9647",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-02-rarity-r.webp",
+        "sourceSha256": "97e2dfcf5279c54c12aeaf25de6fc77a0ab2511ae6d1a9c36a4454cfca396255"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-02-rarity-e",
+      "familyId": "weapon-base-radiant-02",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-fan",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-02-rarity-e.webp",
+      "sha256": "7733c1f4b0f025ef8401b9a9c5a16ecb6b2d0b21bb469304eb66281f6021d699",
+      "bytes": 1815496,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "7733c1f4b0f025ef8401b9a9c5a16ecb6b2d0b21bb469304eb66281f6021d699",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "7733c1f4b0f025ef8401b9a9c5a16ecb6b2d0b21bb469304eb66281f6021d699",
+        "baseSha256": "730fb25c5467b3706a8dca6673f441e76107ab8f38a64775b805a51330023716",
+        "previewSha256": "0f971abaf3f80460ff77e0d17139f5527780ae21f1ac8a3b08191f7823cfeeb4",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-02-rarity-e.webp",
+        "sourceSha256": "5666d85c86b75bb8ef5b8d2a4a8e62c35a6b2c0408ca6a7ed2948f2d32976967"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-02-rarity-l",
+      "familyId": "weapon-base-radiant-02",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-fan",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-02-rarity-l.webp",
+      "sha256": "c330d9123ce73099188b1bc134e2a48f2ce4ea4a9c2b2fbecbcf616d02923eb3",
+      "bytes": 2127140,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "c330d9123ce73099188b1bc134e2a48f2ce4ea4a9c2b2fbecbcf616d02923eb3",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c330d9123ce73099188b1bc134e2a48f2ce4ea4a9c2b2fbecbcf616d02923eb3",
+        "baseSha256": "3e8538d9118852dad6d4e3cb24bf650cd02aac0ccf073792ead08a70705ed017",
+        "previewSha256": "249faaa3a07f7fca5ac1310bbc109015e698c5fb92060fc1caa2735fce05ab0d",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-02-rarity-l.webp",
+        "sourceSha256": "dd4504c9438efe7e43bff9f282720712a406348f88137541958390444bfd88ab"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-03",
+      "familyId": "weapon-base-radiant-03",
+      "rarity": "Comune",
+      "elementId": "radiant",
+      "kind": "light-engraving",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-03.webp",
+      "sha256": "5edfe717f1c897fc2e2d53e4830a8ea33487cd0ebbbba97831d545c698b38f1c",
+      "bytes": 1663520,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "5edfe717f1c897fc2e2d53e4830a8ea33487cd0ebbbba97831d545c698b38f1c",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "5edfe717f1c897fc2e2d53e4830a8ea33487cd0ebbbba97831d545c698b38f1c",
+        "baseSha256": "00710e907200b7eade9c09d0ca1089c0c4c5ff491fb657d62c30bb93262de063",
+        "previewSha256": "7a3a1f2ba2aecd219f4637205f1e3c0828632a44c598258e8a92720d965e9d10",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-03.webp",
+        "sourceSha256": "f64249824553415042a5c2bfffa80beb081ee4485960184c23b26e7aa16e15a6"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-03-rarity-r",
+      "familyId": "weapon-base-radiant-03",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-engraving",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-03-rarity-r.webp",
+      "sha256": "b7fab8f8f9c8be7982200bac80740b96a5602219757080fb59da6b50b110763f",
+      "bytes": 1880996,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b7fab8f8f9c8be7982200bac80740b96a5602219757080fb59da6b50b110763f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b7fab8f8f9c8be7982200bac80740b96a5602219757080fb59da6b50b110763f",
+        "baseSha256": "a1eff22bdfb1097c8bbfc3e27cb3ea4c16669762931681098095b14aeb0ef175",
+        "previewSha256": "d36536e94ac1a6b861790dc5f80f2a7833116287bd379a2e03e99dd4683d813f",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-03-rarity-r.webp",
+        "sourceSha256": "4a02f48315cb236489a3fc9be5a616275e52bb00e77a2ff30d57613c99924af1"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-03-rarity-e",
+      "familyId": "weapon-base-radiant-03",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-engraving",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-03-rarity-e.webp",
+      "sha256": "c982e74075bb6c08490404f2f16fa154ab0a771da5caba4526030605a8087fc5",
+      "bytes": 2035210,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "c982e74075bb6c08490404f2f16fa154ab0a771da5caba4526030605a8087fc5",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "c982e74075bb6c08490404f2f16fa154ab0a771da5caba4526030605a8087fc5",
+        "baseSha256": "c1a05a951456eeba2d607ffef84f12895da259efe50533c0bf79f580d1e6ed01",
+        "previewSha256": "8165271ec825657e610a677a663e42948ea100415508692598c8655800184c8c",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-03-rarity-e.webp",
+        "sourceSha256": "3a2e2c17f947c667f46097dcce1e6f2ac04c780d09e0429bc3131e5af933a591"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-03-rarity-l",
+      "familyId": "weapon-base-radiant-03",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-engraving",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-03-rarity-l.webp",
+      "sha256": "0c8ce7a123afbf1734e9550dca35a2554dd1e643ce3e12d3a95144372cb78073",
+      "bytes": 2413330,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0c8ce7a123afbf1734e9550dca35a2554dd1e643ce3e12d3a95144372cb78073",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0c8ce7a123afbf1734e9550dca35a2554dd1e643ce3e12d3a95144372cb78073",
+        "baseSha256": "31c5c105a3d04f0cceb43d46c6f810764b397cc437fd8fb121df172ec1354eef",
+        "previewSha256": "b671958728bcf4c21d614f866b6c51b30aee20f8c1ac939cc3129190f962518f",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-03-rarity-l.webp",
+        "sourceSha256": "f67e537bdf6e5f5110105d46107c7bd831368ea583e503a72328ed6c3f3f7d77"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-04",
+      "familyId": "weapon-base-radiant-04",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-aperture",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-04.webp",
+      "sha256": "58630a5719dbac567c5bbc698984db8670dc15fe11e449ce2feb2322b71c87db",
+      "bytes": 2021190,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "58630a5719dbac567c5bbc698984db8670dc15fe11e449ce2feb2322b71c87db",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "58630a5719dbac567c5bbc698984db8670dc15fe11e449ce2feb2322b71c87db",
+        "baseSha256": "f84cd0a331952798cb3387d850f9ecb176f7225f3722569598f11d733968a169",
+        "previewSha256": "4bfd67e0031ca02d9ed35d07ce8e844f2f169be46b7e164eaa54965a26103d25",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-04.webp",
+        "sourceSha256": "6b738636946134747c515dfdddd22f76386afd358d828ea5beb3baf10a745b97"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-04-rarity-e",
+      "familyId": "weapon-base-radiant-04",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-aperture",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-04-rarity-e.webp",
+      "sha256": "46f730d08c0ee38917056546bf9a76332fbd4f85599d65407c5ca53e0f69d502",
+      "bytes": 2161648,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "46f730d08c0ee38917056546bf9a76332fbd4f85599d65407c5ca53e0f69d502",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "46f730d08c0ee38917056546bf9a76332fbd4f85599d65407c5ca53e0f69d502",
+        "baseSha256": "5b69d63b7568e6a37f27ba141ed25ed8c51716fb318e693340c23bb34435c4a0",
+        "previewSha256": "3c59f4b8270a3bdb7e5931e11a82e7edb10cd66dd766962a6fe73e923128fdfb",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-04-rarity-e.webp",
+        "sourceSha256": "ea119ee4bd625a3ca3c2de52d461c5b38cb96b2af6807a58401d6c2780194f7c"
+      }
+    },
+    {
+      "id": "weapon-base-radiant-04-rarity-l",
+      "familyId": "weapon-base-radiant-04",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-aperture",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-radiant-04-rarity-l.webp",
+      "sha256": "4f2d39faa6baae0a40f42bd9db3f7446353c8dcdba1a9e6354797d13a369eebd",
+      "bytes": 2186104,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "4f2d39faa6baae0a40f42bd9db3f7446353c8dcdba1a9e6354797d13a369eebd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "4f2d39faa6baae0a40f42bd9db3f7446353c8dcdba1a9e6354797d13a369eebd",
+        "baseSha256": "8ec709aec94ef7228c785730f5fdd8bbb1573cb0ae747767a2093f661524ca59",
+        "previewSha256": "037efb06a3445a2b44b0e15d5d2435087031f9e6e881f410c33f37d896eddcf9",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-base-radiant-04-rarity-l.webp",
+        "sourceSha256": "6bc11864129753141adb0eb4e7f68d7f865a5da70aeb746eb116092c46a40f6c"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-concentrazione-solare",
+      "familyId": "weapon-design-20261126-radiant-concentrazione-solare",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-solar",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-concentrazione-solare.webp",
+      "sha256": "53ea43c9b6cfa762b3c2d3422f2f17583f519bedcaa2e9b65d74cb9b8968dccd",
+      "bytes": 1989364,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "53ea43c9b6cfa762b3c2d3422f2f17583f519bedcaa2e9b65d74cb9b8968dccd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "53ea43c9b6cfa762b3c2d3422f2f17583f519bedcaa2e9b65d74cb9b8968dccd",
+        "baseSha256": "b3300bcc3e4204fc4987d2c5170c1d50d1497e53088049a3c177740c3165fa82",
+        "previewSha256": "365e0ebedac1940963c05daa2dfa0cd25e743fad846825c683c2f05b40a9dc4c",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-concentrazione-solare.webp",
+        "sourceSha256": "5ee80919b6b6251d6e630b6d17b7977f7749c9a794ac0d00109e46dde6e79320"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-concentrazione-solare-rarity-l",
+      "familyId": "weapon-design-20261126-radiant-concentrazione-solare",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-solar",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-concentrazione-solare-rarity-l.webp",
+      "sha256": "2302bf1fa4303ff26648dc1c3d9b139ddd0a1115bcfffc930edf70ff2c2e289a",
+      "bytes": 2297452,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "2302bf1fa4303ff26648dc1c3d9b139ddd0a1115bcfffc930edf70ff2c2e289a",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2302bf1fa4303ff26648dc1c3d9b139ddd0a1115bcfffc930edf70ff2c2e289a",
+        "baseSha256": "9ba510c4518ff216a206bef0a9bb7beead2ba4884db22b94c168c1b509783c34",
+        "previewSha256": "7f43d70afec09d8b8f8c098a51cc9be8685c900cdbb57b4b50be727f9cf59760",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-concentrazione-solare-rarity-l.webp",
+        "sourceSha256": "98e079d8b0aab0e297555add8326202136301ae5664734f4aaf2ee997f3f5a90"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "familyId": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-reflection",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-fotoni-riflessi.webp",
+      "sha256": "b9871d28bf4e4fcd6da23d15ee789a210cd42340c314e05547169b45778098f0",
+      "bytes": 1978144,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "b9871d28bf4e4fcd6da23d15ee789a210cd42340c314e05547169b45778098f0",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "b9871d28bf4e4fcd6da23d15ee789a210cd42340c314e05547169b45778098f0",
+        "baseSha256": "d2b37a4165535dc15cd992a898e5852f21a2bfa95e7a7fd1d1e690f5f990e5e0",
+        "previewSha256": "66172c5c37bb1869fc9d662949b4330fb782ab5ee61e2ba64083d9035601aaef",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-fotoni-riflessi.webp",
+        "sourceSha256": "42b96a6a158ed4e672688ac02628bedbee62388e10603311ef4a4a8ecb771d02"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-fotoni-riflessi-rarity-e",
+      "familyId": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-reflection",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-fotoni-riflessi-rarity-e.webp",
+      "sha256": "86ed9896becd37ff0cfce5bc1485b5ee8cc6e067b0bd6d8e2886e308d9fe13fa",
+      "bytes": 1953612,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "86ed9896becd37ff0cfce5bc1485b5ee8cc6e067b0bd6d8e2886e308d9fe13fa",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "86ed9896becd37ff0cfce5bc1485b5ee8cc6e067b0bd6d8e2886e308d9fe13fa",
+        "baseSha256": "0343204d3bcb67d1f1c88a4a01fa07f49710cbb6bcfceab1e658eceb3a9bbe83",
+        "previewSha256": "1bfbca4362abe1c412b746155f90174aca2c364ddcf4ab32b91715f7f7322e4d",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-fotoni-riflessi-rarity-e.webp",
+        "sourceSha256": "6d5794f60f752b212ea7ebf901f5b7fc56e329a995f8650916f165b7959da06c"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-fotoni-riflessi-rarity-l",
+      "familyId": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-reflection",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-fotoni-riflessi-rarity-l.webp",
+      "sha256": "fb6070b5f9052c0e7f9b924c94d4df7a859dc8fa6c4c1a46e71cf51ce770cc2f",
+      "bytes": 2167008,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "fb6070b5f9052c0e7f9b924c94d4df7a859dc8fa6c4c1a46e71cf51ce770cc2f",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "fb6070b5f9052c0e7f9b924c94d4df7a859dc8fa6c4c1a46e71cf51ce770cc2f",
+        "baseSha256": "70eede2456c6b729d24ae059fd452e7993b378eaa329ddf513d038e3b097c897",
+        "previewSha256": "d4abcfa0a47a4ab98890155ce857edb9c1d983d30af6caabf864323d40839c3e",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-fotoni-riflessi-rarity-l.webp",
+        "sourceSha256": "2a9677e0335eafd3e3730ac1f1d25819372a8f38bc2e69ee13b1aa901e82f9a3"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-replicatore-olografico",
+      "familyId": "weapon-design-20261126-radiant-replicatore-olografico",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-replica",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-replicatore-olografico.webp",
+      "sha256": "2ace9089741b963b08530e42ef2f0acaf8a85b7df626385968c9ecc3f87715dd",
+      "bytes": 1701600,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "2ace9089741b963b08530e42ef2f0acaf8a85b7df626385968c9ecc3f87715dd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2ace9089741b963b08530e42ef2f0acaf8a85b7df626385968c9ecc3f87715dd",
+        "baseSha256": "d101e9ab54c6d8508d7e8bcc396f36d7b555835a2a701cf69da6313a3444307f",
+        "previewSha256": "92b66dbfba9988017e87c5186ccb5d6e7e1b4c99ab09b26de586edc53035b6b9",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-replicatore-olografico.webp",
+        "sourceSha256": "0e8deb0d78dfbfa0fa345513e734955d9cbd716a12ce63fead41886378fd1da1"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-replicatore-olografico-rarity-l",
+      "familyId": "weapon-design-20261126-radiant-replicatore-olografico",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-replica",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-replicatore-olografico-rarity-l.webp",
+      "sha256": "1dd262cf2baf577ead7afbdf0d66585fb1a5147b0321ee82e0c9d1d9f584e532",
+      "bytes": 1970634,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "1dd262cf2baf577ead7afbdf0d66585fb1a5147b0321ee82e0c9d1d9f584e532",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1dd262cf2baf577ead7afbdf0d66585fb1a5147b0321ee82e0c9d1d9f584e532",
+        "baseSha256": "997bb414f594af13381701b9b56a61d079770280ec414a63ee44b5820d77df0f",
+        "previewSha256": "85c96ac40dc092e8f261f17969a75223d50d57227b9fdca1cc310e3e795b29ac",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-replicatore-olografico-rarity-l.webp",
+        "sourceSha256": "1ef0515ca1b391587c809a4a3da10083bf9d1606f42a92a761dc8060947dc8c3"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-proiettore-olografico",
+      "familyId": "weapon-design-20261126-radiant-proiettore-olografico",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-projector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-proiettore-olografico.webp",
+      "sha256": "0e4407131f87f74634ed24630608c8e0073eeaf245a042f20b32a58a51d39034",
+      "bytes": 2173318,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "0e4407131f87f74634ed24630608c8e0073eeaf245a042f20b32a58a51d39034",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "0e4407131f87f74634ed24630608c8e0073eeaf245a042f20b32a58a51d39034",
+        "baseSha256": "2bd5b39bcfe7bc05ca0004fdad88204751b9dc77cb3416d64468f2bf22d2fc6b",
+        "previewSha256": "35927e07d60c8879ca18576bb0853bafed1cdbbfc206520a9ec69bbc756c7094",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-proiettore-olografico.webp",
+        "sourceSha256": "db935d3af2e39bd13819e8554f024968c0aa7b8fad376a94687e713f246caec9"
+      }
+    },
+    {
+      "id": "weapon-design-20261126-radiant-proiettore-olografico-rarity-l",
+      "familyId": "weapon-design-20261126-radiant-proiettore-olografico",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-projector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-radiant-proiettore-olografico-rarity-l.webp",
+      "sha256": "22985d17e5ba9c62090e1ea3aecc2aa52d2a3feddd0f3bf19019282d8d1800a2",
+      "bytes": 2453816,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "22985d17e5ba9c62090e1ea3aecc2aa52d2a3feddd0f3bf19019282d8d1800a2",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "22985d17e5ba9c62090e1ea3aecc2aa52d2a3feddd0f3bf19019282d8d1800a2",
+        "baseSha256": "28c7358cf0d46f3844c43831441abb53b25c37cbf76a0823801d72256cc79800",
+        "previewSha256": "86ee091c1e47567a93770f8dcd859000e57b3ad7d8af55a356426d60c0703a45",
+        "sourcePath": "asset-sources/robot-attack/light/weapon-design-20261126-radiant-proiettore-olografico-rarity-l.webp",
+        "sourceSha256": "76d8a00a4b0b91b98a2a5dbad3c6327405e1aafcfb66a4e0f9c17f2d419f3383"
+      }
+    },
+    {
+      "id": "light-prism-deflector",
+      "familyId": "light-prism-deflector",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-deflector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-prism-deflector.webp",
+      "sha256": "476d59b3d87323d22fc0dfccdcd4a3a7684ace0b99ffba54a8cf5ffd0cdeffa2",
+      "bytes": 1961898,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "476d59b3d87323d22fc0dfccdcd4a3a7684ace0b99ffba54a8cf5ffd0cdeffa2",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "476d59b3d87323d22fc0dfccdcd4a3a7684ace0b99ffba54a8cf5ffd0cdeffa2",
+        "baseSha256": "84e8bfb9ddba4fd23461aa501d2676da054ad0f8ba1fdfcaf6cd06633c4692a1",
+        "previewSha256": "e371d1abfac1e4e85b088341961fde7bfcb6409a834cb4d072d51d65f2b05c43",
+        "sourcePath": "asset-sources/robot-attack/light/light-prism-deflector.webp",
+        "sourceSha256": "2d4f342e101d906f7edaeaebb54e6d723dc0b8ce106b6c996d1209b593b14d03"
+      }
+    },
+    {
+      "id": "light-prism-deflector-rarity-e",
+      "familyId": "light-prism-deflector",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-deflector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-prism-deflector-rarity-e.webp",
+      "sha256": "441a7ed58eeac089dae6fb4cbd73b39770d3d5cb387d3b713a415f07c3762c22",
+      "bytes": 1848188,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "441a7ed58eeac089dae6fb4cbd73b39770d3d5cb387d3b713a415f07c3762c22",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "441a7ed58eeac089dae6fb4cbd73b39770d3d5cb387d3b713a415f07c3762c22",
+        "baseSha256": "1d72e4dfa1db7a2420a21118a8a6db2ca103b51f65fca6f7d6b95049933e0698",
+        "previewSha256": "0b041addc0809f556dd795b78d04eade44ae7555c69707be13ccb1453f044a06",
+        "sourcePath": "asset-sources/robot-attack/light/light-prism-deflector-rarity-e.webp",
+        "sourceSha256": "4ee876d8d8a957107e721d9a292aaf1e91ba2f884a6ffaac2a60f78b19180c3b"
+      }
+    },
+    {
+      "id": "light-prism-deflector-rarity-l",
+      "familyId": "light-prism-deflector",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-deflector",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-prism-deflector-rarity-l.webp",
+      "sha256": "56eafd828fc63a989e8cd1ffe5a02e55e73ea87de7833e3c973e186318222ab4",
+      "bytes": 2237500,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "56eafd828fc63a989e8cd1ffe5a02e55e73ea87de7833e3c973e186318222ab4",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "56eafd828fc63a989e8cd1ffe5a02e55e73ea87de7833e3c973e186318222ab4",
+        "baseSha256": "5f4d7a9f01d58ab16b5ebbd9c9eeec0bab9296fe5cfd555c52a629b2b165ba4a",
+        "previewSha256": "49d032cd7fdd9700075121e864eeb00e7676ffaef6fd7272b0ff4042b3c158e3",
+        "sourcePath": "asset-sources/robot-attack/light/light-prism-deflector-rarity-l.webp",
+        "sourceSha256": "d4c1a1e2fa0b9b486b9823e657ff42956a0fa632d44e34620a46e8511751c396"
+      }
+    },
+    {
+      "id": "light-photon-weave",
+      "familyId": "light-photon-weave",
+      "rarity": "Rara",
+      "elementId": "radiant",
+      "kind": "light-weave",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave.webp",
+      "sha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
+      "bytes": 2059010,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
+        "baseSha256": "0bff06b10137e4fd5510b81904e4e7787f28052ec5f1b25b1aa9343cfe19391f",
+        "previewSha256": "26d722850fc59021523fe9b395445704ef98056973de705a0d9e1af95fb54abb",
+        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave.webp",
+        "sourceSha256": "f4a438f6fef4655e5a00d5e5b196c579e5cf7068ad2804ad074db48dec78523c"
+      }
+    },
+    {
+      "id": "light-photon-weave-rarity-e",
+      "familyId": "light-photon-weave",
+      "rarity": "Epica",
+      "elementId": "radiant",
+      "kind": "light-weave",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-e.webp",
+      "sha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
+      "bytes": 2061068,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
+        "baseSha256": "ab78f26f46234a4f3efc36d01e761ba290383fc4fdf44bff0d0d5e8c38e8ccd9",
+        "previewSha256": "382f543de225d397105ce0f4e1e66dba9cf91b76d2b7b3de44e94228a058a58e",
+        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave-rarity-e.webp",
+        "sourceSha256": "a909634e4b640eb28a51f5fa47553f3b1dd87564dde52ce49ad0184a753f616e"
+      }
+    },
+    {
+      "id": "light-photon-weave-rarity-l",
+      "familyId": "light-photon-weave",
+      "rarity": "Leggendaria",
+      "elementId": "radiant",
+      "kind": "light-weave",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-l.webp",
+      "sha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
+      "bytes": 2475578,
+      "dimensions": [
+        3072,
+        4608
+      ],
+      "sourceApprovalSha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
+      "artworkRegenerated": false,
+      "robotAttack": {
+        "frontSha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
+        "baseSha256": "85ca18685599d0097668248aa71dbe2b99ec812a0676bcad90ee9b74d7dc9501",
+        "previewSha256": "21f101f1a0be9d6272fe741dd2c2a7ec08dc6b6060684789916726f515b0a438",
+        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave-rarity-l.webp",
+        "sourceSha256": "a153c8d98a63487e3ed8abc6688828f7c0da4575f47322a494eec2085c5083ec"
+      }
     }
   ],
   "rulesConfirmed": {
