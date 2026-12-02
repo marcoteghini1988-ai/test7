@@ -1,3 +1,4 @@
+import {EarthSlotCrust} from './EarthBattleEffects.jsx';
 import ShadowBatchBattleEffects,{AttachedShadowDrones} from './ShadowBatchBattleEffects.jsx';
 // Eclissi Stellare: nuovo motore tattico, PLANCIA 3D ORIGINALE invariata.
 // Usa i medesimi pezzi, hardpoint, scudiere SVG, arena e geometria del
@@ -283,7 +284,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     const enabled=machine&&!machine.pending;
     const hit=impact?.machineSlot===slot&&impact?.machineDamage>0;
     const selected=selectedTarget?.kind==='machine'&&selectedTarget.id===machine?.id;
-    if(!machine)return null;
+    const crystalLock=Number(unit.weaponSlotLocks?.[slot]||0)>ply;
+    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}><EarthSlotCrust/></span>:null;
     return <button type="button" key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot+(selected?' f3d-unit--selected':'')+(hit?' f3d-machine--hit':'')+' f3d-machine-occupied'+(machine.pending?' f3d-machine-pending':'')}
      data-weapon-card={machine.sourceCardId||machine.id}
      data-weapon-actor={player?'A':'B'} data-weapon-slot={slot}
@@ -294,6 +296,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        (unit.ruleset===HP_SYNC_RULESET?'Carta Robot Attack ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
      aria-pressed={!player&&selected}
      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
+     {!player&&crystalLock&&<EarthSlotCrust/>}
      <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
     </button>;
    })}
@@ -1260,6 +1263,7 @@ export default function OfficialFleetBattle3D({
       title={name?slotLabel+' · '+name:slotLabel}
       aria-label={name?slotLabel+' · '+name:slotLabel}
       onClick={()=>machine&&setHelp({machine})}>
+      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&<EarthSlotCrust/>}
       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
        <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
       <span className="f3d-weapon-label">Robot Attack {slot+1}</span>

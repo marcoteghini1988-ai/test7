@@ -1,3 +1,4 @@
+import {earthEffectProfile,earthShotDetails} from './earthBattleSpec.js';
 import {gravityEffectKinds,gravityFamily,gravityTimings} from './gravityBattleSequence.js';
 import {shadowEffectProfile} from './shadowBatchSpec.js';
 import {antilightEffectProfile,antilightVariant} from './antilightPiercerSpec.js';
@@ -57,6 +58,8 @@ export function weaponEffectProfile(id,shot){
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
+ const earth=earthEffectProfile(id);
+ if(earth)return earth;
  const gravity=gravityFamily(id);
  if(gravity)return Object.freeze({cardId:id,familyId:definition.weaponFamilyId||id,elementId:definition.elementId,rarity:definition.rarita,
   kind:gravityEffectKinds[gravity-1],tier,approved:true,flightMs:gravityTimings.flight*gravityTimings.hit,impactMs:gravityTimings.tail,chargeMs:0,sound:null});
@@ -115,7 +118,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -127,13 +130,13 @@ function weaponEventPresentation(events=[]){
   }
   if(['weapon-base-shot','weapon-cryo-shot','strategy-weapon-shot'].includes(event.kind)){
    shots.push({...event,delayMs:sequential?nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0):shots.length*MAGLIO_SHOT_GAP_MS,
-    fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&event.projectileEmitted!=null?!!event.projectileEmitted:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
+    fires:(earthEffectProfile(event.cardId)||waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&event.projectileEmitted!=null?!!event.projectileEmitted:!event.blocked&&event.actualDamage>0&&!!event.targetKind&&!!event.targetId});
   }else if(event.kind==='next-weapon-shot'&&event.elementId==='mineral'){
    // One activation per machine. Area attacks report the actual targets together;
    // unpaid stages and a clamp whose target has disappeared produce no projectile.
-   const start=nextAction();
+   const start=nextAction(),earth=earthShotDetails(events,event,eventIndex);
    for(const [impactIndex,impact] of (event.impacts||[]).entries())shots.push({...event,...impact,
-    impactIndex,visualGroupId:event.who+':'+eventIndex,delayMs:start,
+    impactIndex,visualGroupId:event.who+':'+eventIndex,delayMs:start,sharedSweep:true,...earth,
     fires:impact.actualDamage>0&&!!impact.targetKind&&!!impact.targetId});
   }else if(event.kind==='next-weapon-shot'&&windWeaponVariant(event.cardId)){
    const groupStart=nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0);
@@ -145,6 +148,7 @@ function weaponEventPresentation(events=[]){
     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(['weapon-multi-shot','weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){
+   const earth=earthEffectProfile(event.cardId)?earthShotDetails(events,event,eventIndex):null;
    let groupStart=sequential?nextAction()+(weaponEffectProfile(event.cardId)?.chargeMs||0):shots.length*MAGLIO_SHOT_GAP_MS;
    const windArea=!!windWeaponVariant(event.cardId)&&['squall-pulse','discard-cyclone','crosswind-push','pressure-collision'].includes(windWeaponVariant(event.cardId).slug);
    const pair=probeHammerVariant(event.cardId),lance=commandLanceVariant(event.cardId),preceding=shots.filter(s=>pair||lance||probeHammerVariant(s.cardId)||commandLanceVariant(s.cardId));
@@ -167,8 +171,8 @@ function weaponEventPresentation(events=[]){
     nominalDamage:hit.nominalDamage,appliedPower:hit.appliedPower,characterBonus:!!hit.characterBonus,projectileEmitted:hit.projectileEmitted,projectileHits:hit.projectileHits,destroyed:!!hit.destroyed,
     sharedSweep:windArea||fanFragmentVariant(event.cardId)?.kind==='fan'||waterWeaponVariant(event.cardId)?.kind==='fan',sweepLead:impactIndex===0,
     delayMs:windArea?groupStart:waterWeaponVariant(event.cardId)?.kind==='twin'?groupStart+impactIndex*WATER_TWIN_GAP_MS:waterWeaponVariant(event.cardId)?.kind==='tracking'?groupStart+impactIndex*WATER_TRACKING_GAP_MS:waterWeaponVariant(event.cardId)?groupStart:coreTargetingVariant(event.cardId)?groupStart:fanFragmentVariant(event.cardId)?.kind==='fan'?groupStart:thermalFireVariant(event.cardId)?.kind==='battery'?groupStart+impactIndex*380:fireOverloadVariant(event.cardId)?groupStart:batchWeaponVariant(event.cardId)?.kind==='mortar'?groupStart+impactIndex*480:pair?groupStart+impactIndex*PROBE_HAMMER_TIMING.betweenSlashes:event.jawCombo?groupStart:Math.max(groupStart,shots.length*MAGLIO_SHOT_GAP_MS),
-    ...cascadeImpactPresentation(event,impactIndex,events,groupStart),
-    fires:(waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&hit.projectileEmitted!=null?!!hit.projectileEmitted:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
+    ...cascadeImpactPresentation(event,impactIndex,events,groupStart),...earth,
+    fires:(earthEffectProfile(event.cardId)||waterWeaponVariant(event.cardId)||coreTargetingVariant(event.cardId))&&hit.projectileEmitted!=null?!!hit.projectileEmitted:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
   }else if(event.kind==='weapon-burn'&&batchWeaponVariant(event.cardId)){
    const delayMs=Math.max(0,...shots.map(s=>{const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+p.flightMs+p.impactMs;}))+150;
    shots.push({...event,who:event.who==='A'?'B':'A',damagedSide:event.who,burnTick:true,targetKind:'part',targetId:'weapons',delayMs,

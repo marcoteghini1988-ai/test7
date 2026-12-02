@@ -41,6 +41,7 @@ import {batchWeaponVariant,BATCH_KINDS} from './weaponBatchSpec.js';
 import {cancelBatchWeaponSounds} from './weaponBatchAudio.js';
 import {fireOverloadVariant} from './fireOverloadSpec.js';
 import {cancelFireOverloadSounds} from './fireOverloadAudio.js';
+import EarthBattleEffects from './EarthBattleEffects.jsx';
 import FireOverloadTransfers from './FireOverloadTransfers.jsx';
 import './MaglioBattleEffects.css';
 
@@ -232,6 +233,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   })}
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
+  <EarthBattleEffects paths={paths} startedAt={startedAt} originalSides={originalSides}/>
   <CinematicWeaponEffects paths={paths} events={events} originalSides={originalSides} shotStart={shotStart} startedAt={startedAt}/>
   <FireOverloadTransfers events={events} shots={shots} shotStart={shotStart} startedAt={startedAt} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <IonicWeaponProjectileScene paths={ionicPaths} startedAt={startedAt}/>
