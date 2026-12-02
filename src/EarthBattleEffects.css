@@ -1,0 +1,4 @@
+.es-math-scope .f3d-approved-layout .earth-battle-materials {position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.earth-battle-materials canvas {display:block;width:450px;height:800px;max-width:none}
+.earth-slot-crust {position:absolute;inset:0;z-index:3;pointer-events:none}
+.earth-slot-crust i {position:absolute;bottom:2px;left:calc(50% - 13px);width:27px;height:31px;background-size:800% 800%;background-position-y:42.857%;filter:drop-shadow(0 1px 2px #190e08)}

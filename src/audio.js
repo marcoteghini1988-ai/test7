@@ -1,3 +1,4 @@
+import {synthesizeEarthSound} from './earthAudio.js';
 import {startGravityBuffer} from './gravityAudio.js';
 import {playShadowBatchSound} from './shadowBatchAudio.js';
 import {playAntilightSound} from './antilightAudio.js';
@@ -1115,6 +1116,19 @@ const playAbilitySFX = (abilityId) => {
     osc.stop(now + 0.35);
   } catch (_) {}
 };
+const earthBuffers=new Map();
+export function playEarthAction(profile,stage,offsetMs=0){
+  if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;
+  initAudio();if(!audioCtx)return;
+  const key=profile.cardId+':'+stage;
+  if(!earthBuffers.has(key)){
+    const samples=synthesizeEarthSound(profile,stage),buffer=audioCtx.createBuffer(1,samples.length,22050);
+    buffer.copyToChannel(samples,0);earthBuffers.set(key,buffer);
+  }
+  const buffer=earthBuffers.get(key),start=Math.max(0,offsetMs/1000);if(start>=buffer.duration)return;
+  const src=audioCtx.createBufferSource();src.buffer=buffer;src.connect(sfxGainNode||audioCtx.destination);src.start(0,start);
+  src.onended=()=>src.disconnect();return ()=>{try{src.stop();}catch{}};
+}
 export function playGravityAction(action){
   if(isMutedSFX||typeof window==='undefined'||document.visibilityState==='hidden')return;
   initAudio();

@@ -145,6 +145,8 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 | Morsa degli Strati | `weapon-design-20261202-mineral-stratal-clamp` | — | Robot | Robot | Robot |
 | Trama delle Faglie di Quarzo | `weapon-design-20261202-mineral-quartz-fault-loom` | — | Robot | Robot | Robot |
 
+Le 33 Robot Attack Terra usano dieci animazioni di battaglia approvate. Ogni famiglia ha un attacco riconoscibile che cambia con la rarità. Quando il Macigno è affiancato da un Collettore di pari rarità, il Collettore intercetta i detriti di ritorno e li ridistribuisce sulle navi nemiche.
+
 La famiglia 7 usa la vipera di basalto nelle tre rarità. La Morsa colpisce lo stesso bersaglio in due turni propri. I danni nominali dei due colpi sono **24/16**, **34/22** e **44/29 HP**. La Trama colpisce una volta per **28**, **39** o **51 HP**. Epica e Leggendaria seguono la progressione HP delle armi rispetto alla Rara. Il bilanciamento PvP e la sinergia con i Personaggi restano aperti.
 
 ## Luce
