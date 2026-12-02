@@ -6,7 +6,7 @@ Quando una chat riceve un elemento, seguire la [guida alla sostituzione o creazi
 
 La categoria delle precedenti Carte Arma ora si chiama **Robot Attack** in entrambe le lingue. La stessa dicitura e il volto meccanico con una sola lente identificano i due slot in battaglia. Le precedenti carte Attacco classificate Strategia conservano la loro categoria.
 
-Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Le quattro nuove illustrazioni del Glacial Condensation Cannon sono in revisione prima dell’inserimento.
+Seguire la [procedura di creazione delle carte](docs/PROCEDURA_OBBLIGATORIA_CREAZIONE_CARTE.md) e il [catalogo delle conversioni per elemento e rarità](docs/ROBOT_ATTACK_CATALOGO.md). Il Fuoco comprende 30 carte ufficiali distribuite in 11 famiglie. Mazzi ed evoluzioni continuano a usare gli ID esistenti. Il Ghiaccio comprende 35 varianti in 10 famiglie. Tutte e 35 usano i fronti Robot Attack approvati il 2 dicembre e le dieci animazioni Ghiaccio già presenti in battaglia.
 
 
 ## Falco Binario R01 — Macchina Madre, 02/12/2026
@@ -110,9 +110,9 @@ della battaglia ufficiale (C01: 339). Ricetta e stato:
 ## Dieci famiglie Ghiaccio, 35 varianti approvate — 01/12/2026
 
 L'autore ha confermato con «ok» le 35 carte mostrate nelle cornici ufficiali
-rosse e gli effetti Ghiaccio già visti nella battaglia ufficiale. Le immagini
-originali approvate e le 35 basi senza scritte sono in
-`public/assets/fleet-weapon-fronts/`; non rigenerarle. Nome, numeri, rarità,
+rosse e gli effetti Ghiaccio già visti nella battaglia ufficiale. Dal 2 dicembre gli stessi ID usano i 35 fronti Robot Attack e le basi senza scritte in
+`public/assets/fleet-weapon-fronts/robot-attack/`. Le illustrazioni approvate sono in
+`asset-sources/robot-attack/ice/`. Nome, numeri, rarità,
 simboli e regole sono nel registro
 `docs/GHIACCIO_35_CARTE_APPROVATE_2026-12-01.json`. I testi sono livelli
 EN/IT separati, con inglese predefinito. Il registro attivo conta 135 fronti.

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
 import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
+import {card,cardFacePath,cardDisplayFacePath,cardPreviewFacePath} from './fleetNext/rules.js';
 import {ICE_WEAPON_CARD_IDS,ICE_KINDS,iceWeaponVariant} from './iceWeaponSpec.js';
 import {iceFlightPoint} from './iceWeaponRenderer.js';
 import {iceWeaponSoundPlan,synthesizeIceAudio} from './iceWeaponAudio.js';
@@ -40,7 +40,17 @@ test('The approved Ice faces are exact HD assets with independent English and It
   const front=readFileSync(row.path),base=readFileSync(row.textBase);
   const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
   assert.equal(sha(front),row.sha256,row.id);assert.equal(sha(base),row.textBaseSha256,row.id);
-  for(const image of [front,base])assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[3072,4608]);
+  assert.equal(card(row.id).category,'Robot Attack',row.id);
+  assert.equal('public'+cardFacePath(row.id),row.path);
+  assert.equal('public'+cardDisplayFacePath(row.id),row.textBase);
+  assert.equal(row.robotAttack.frontSha256,sha(front));
+  assert.equal(row.robotAttack.baseSha256,sha(base));
+  const preview=readFileSync('public'+cardPreviewFacePath(row.id));
+  assert.equal(sha(preview),row.robotAttack.previewSha256,row.id);
+  for(const image of [front,base]){
+   assert.equal(image.toString('ascii',8,16),'WEBPVP8X');
+   assert.deepEqual([image.readUIntLE(24,3)+1,image.readUIntLE(27,3)+1],[3072,4608]);
+  }
   assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));
   for(const locale of ['en','it']){
    const fields=cardTextFields(row.id,locale),name=localizedCardText(card(row.id),locale);

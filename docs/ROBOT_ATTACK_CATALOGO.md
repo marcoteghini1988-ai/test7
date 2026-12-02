@@ -5,7 +5,7 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Elemento | Famiglie | Carte con evoluzioni | Fronti ufficiali disponibili | Fronti robot integrati | Fronti robot da integrare |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Fuoco | 11 | 30 | 30 | 30 | 0 |
-| Ghiaccio | 10 | 35 | 35 | 0 | 35 |
+| Ghiaccio | 10 | 35 | 35 | 35 | 0 |
 | Vento | 10 | 30 | 30 | 30 | 0 |
 | Ombra | 8 | 27 | 27 | 27 | 0 |
 | Acqua | 10 | 30 | 30 | 30 | 0 |
@@ -14,9 +14,9 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **269** | **212** | **92** |
+| **Totale** | **99** | **304** | **269** | **247** | **57** |
 
-Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
+Il Fuoco comprende 11 famiglie e 30 fronti robot. Le dieci famiglie Ghiaccio usano i 35 fronti Robot Attack approvati il 2 dicembre e le dieci animazioni di battaglia approvate il 1° dicembre. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
 I nomi delle famiglie riprendono il catalogo. Gli 11 nomi propri dei robot Fuoco sono da concordare, uno per famiglia e condiviso dalle evoluzioni.
 
@@ -42,16 +42,16 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| Frozen Mist Ballista | `weapon-new-cryogenic-03` | Fronte | Fronte | Fronte | Fronte |
-| Inverted Rime Darter | `weapon-new-cryogenic-05` | — | Fronte | Fronte | Fronte |
-| Glacial Piston Turret | `weapon-confirmed-cryogenic-pistoni` | Fronte | Fronte | Fronte | Fronte |
-| Polar Fragment Howitzer | `weapon-confirmed-cryogenic-obice-polare` | Fronte | Fronte | Fronte | Fronte |
-| Rime Discharge Battery | `weapon-confirmed-cryogenic-scarica-brina` | — | — | Fronte | Fronte |
-| Black Winter Piercer | `weapon-designed-cryogenic-ago-inverno-nero` | Fronte | Fronte | Fronte | Fronte |
-| Glacial Condensation Cannon | `weapon-designed-cryogenic-cannone-condensazione` | Fronte | Fronte | Fronte | Fronte |
-| Polar Dart Battery | `weapon-designed-cryogenic-batteria-dardi-polari` | Fronte | Fronte | Fronte | Fronte |
-| Boreal Accelerator Cannon | `weapon-designed-cryogenic-acceleratore-boreale` | — | Fronte | Fronte | Fronte |
-| Cryogenic Pulse Compression Cannon | `weapon-designed-cryogenic-compressore-impulso` | — | Fronte | Fronte | Fronte |
+| Frozen Mist Ballista | `weapon-new-cryogenic-03` | Robot | Robot | Robot | Robot |
+| Inverted Rime Darter | `weapon-new-cryogenic-05` | — | Robot | Robot | Robot |
+| Glacial Piston Turret | `weapon-confirmed-cryogenic-pistoni` | Robot | Robot | Robot | Robot |
+| Polar Fragment Howitzer | `weapon-confirmed-cryogenic-obice-polare` | Robot | Robot | Robot | Robot |
+| Rime Discharge Battery | `weapon-confirmed-cryogenic-scarica-brina` | — | — | Robot | Robot |
+| Black Winter Piercer | `weapon-designed-cryogenic-ago-inverno-nero` | Robot | Robot | Robot | Robot |
+| Glacial Condensation Cannon | `weapon-designed-cryogenic-cannone-condensazione` | Robot | Robot | Robot | Robot |
+| Polar Dart Battery | `weapon-designed-cryogenic-batteria-dardi-polari` | Robot | Robot | Robot | Robot |
+| Boreal Accelerator Cannon | `weapon-designed-cryogenic-acceleratore-boreale` | — | Robot | Robot | Robot |
+| Cryogenic Pulse Compression Cannon | `weapon-designed-cryogenic-compressore-impulso` | — | Robot | Robot | Robot |
 
 ## Vento
 

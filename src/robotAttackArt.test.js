@@ -41,10 +41,11 @@ test('The eleven Fire families use their thirty original playable IDs for both R
 });
 
 test('Earlier illustrated cards receive the shared category mark in the correct region',()=>{
- const id='weapon-designed-cryogenic-cannone-condensazione';
- assert.ok(robotAttackMarks(id).includes(ROBOT_ATTACK_ICON));
- assert.doesNotMatch(robotAttackMarks(id),/2855/);
- assert.match(robotAttackMarks(id,true),/y="2855"/);
+ for(const {id} of registry.cards.filter(row=>!row.robotAttack)){
+  assert.ok(robotAttackMarks(id).includes(ROBOT_ATTACK_ICON),id);
+  assert.doesNotMatch(robotAttackMarks(id),/2855/);
+  assert.match(robotAttackMarks(id,true),/y="2855"/);
+ }
  for(const other of ['strategy-04','energy-plasma',null])assert.equal(robotAttackMarks(other,true),'');
 });
 
