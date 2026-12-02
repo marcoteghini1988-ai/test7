@@ -45,8 +45,8 @@ function App(){
  const c=WEAPON_NEAR_FINAL_BY_ID[id],preview=cardFacePath(id);
  return <><aside style={{position:'fixed',left:8,top:8,zIndex:2147483647,width:205,padding:10,
    color:'#f1faff',background:'#0a1723ef',font:'12px system-ui',border:'1px solid #6fa7bd',borderRadius:8}}>
-   <b>VENTO · PROVA NELLA BATTAGLIA</b><p style={{margin:'8px 0'}}>Scegli una delle dieci armi e la sua evoluzione. Gioca la carta nella plancia ufficiale.</p>
-  <label>Arma<br/><select value={family} onChange={e=>chooseFamily(e.target.value)} style={{width:'100%'}}>
+   <b>VENTO · PROVA NELLA BATTAGLIA</b><p style={{margin:'8px 0'}}>Scegli una delle dieci Robot Attack Vento e la sua evoluzione. Gioca la carta nella plancia ufficiale.</p>
+  <label>Robot Attack<br/><select value={family} onChange={e=>chooseFamily(e.target.value)} style={{width:'100%'}}>
    {families.map((f,i)=><option value={f} key={f}>{i+1}. {WEAPON_NEAR_FINAL_BY_ID[f]?.name||f}</option>)}</select></label>
   <label>Rarità<br/><select value={id} onChange={e=>setId(e.target.value)} style={{width:'100%'}}>
    {illustratedVariants(family).map(v=><option key={v.id} value={v.id}>{v.rarita}</option>)}</select></label>

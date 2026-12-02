@@ -441,7 +441,7 @@
       "durationLabel": "DURATION",
       "duration": "3 TURNS",
       "damageLabel": "DAMAGE / TURN",
-      "damage": "14 HP",
+      "damage": "14/20/27 HP",
       "defenseLabel": "HAND LOCK",
       "defense": "2/3/4 SEC",
       "target": "ENEMY FLEET",
@@ -460,7 +460,7 @@
       "durationLabel": "DURATA",
       "duration": "3 TURNI",
       "damageLabel": "DANNO / TURNO",
-      "damage": "14 HP",
+      "damage": "14/20/27 HP",
       "defenseLabel": "BLOCCO MANO",
       "defense": "2/3/4 SEC",
       "target": "FLOTTA NEMICA",
@@ -480,7 +480,7 @@
       "durationLabel": "DURATION",
       "duration": "3 TURNS",
       "damageLabel": "DAMAGE / TURN",
-      "damage": "19 HP",
+      "damage": "19/30/39 HP",
       "defenseLabel": "HAND LOCK",
       "defense": "2/3/4 SEC",
       "target": "ENEMY FLEET",
@@ -499,7 +499,7 @@
       "durationLabel": "DURATA",
       "duration": "3 TURNI",
       "damageLabel": "DANNO / TURNO",
-      "damage": "19 HP",
+      "damage": "19/30/39 HP",
       "defenseLabel": "BLOCCO MANO",
       "defense": "2/3/4 SEC",
       "target": "FLOTTA NEMICA",
@@ -866,7 +866,7 @@
       "damageLabel": "RECOIL USED",
       "damage": "100% RECOIL",
       "defenseLabel": "REQUIRES",
-      "defense": "BOOM (RARE)",
+      "defense": "BOOM (EPIC)",
       "target": "1 TARGET",
       "shot": "1 AIR PULSE"
     },
@@ -885,7 +885,7 @@
       "damageLabel": "CONTRACCOLPO",
       "damage": "100% RINCULO",
       "defenseLabel": "RICHIEDE",
-      "defense": "BOATO (R)",
+      "defense": "BOATO (E)",
       "target": "1 BERSAGLIO",
       "shot": "1 IMPULSO"
     }
@@ -905,7 +905,7 @@
       "damageLabel": "RECOIL USED",
       "damage": "100% RECOIL",
       "defenseLabel": "REQUIRES",
-      "defense": "BOOM (RARE)",
+      "defense": "BOOM (LEGENDARY)",
       "target": "1 TARGET",
       "shot": "1 AIR PULSE"
     },
@@ -924,7 +924,7 @@
       "damageLabel": "CONTRACCOLPO",
       "damage": "100% RINCULO",
       "defenseLabel": "RICHIEDE",
-      "defense": "BOATO (R)",
+      "defense": "BOATO (L)",
       "target": "1 BERSAGLIO",
       "shot": "1 IMPULSO"
     }

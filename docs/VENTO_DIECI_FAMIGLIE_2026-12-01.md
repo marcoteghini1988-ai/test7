@@ -94,14 +94,16 @@ l'unica fonte di danni, bersagli, costi e durata.
 | 9 | R ance in bronzo; E camera di risonanza in argento; L traliccio prismatico. |
 | 10 | R ugello Venturi in bronzo; E presa laterale in argento; L corpo di controllo prismatico. |
 
-## Stato verificabile oggi
+## Conversione Robot Attack approvata il 2 dicembre 2026
 
-- **Dieci famiglie, trenta fronti** in tutte le rarità ammesse dalla loro
-  origine. I sorgenti illustrati distinti rispecchiano la progressione fisica;
-  il compositore produce fronte EN e base senza scritte a 3072×4608,
-  più i livelli testuali EN/IT. Le immagini non contengono caratteri generati
-  nell'illustrazione. `windFrontIntegration.json` conserva i percorsi e gli
-  hash delle fonti; `approvedWeaponIntegration.json` espone i fronti giocabili.
+Le 10 famiglie e le 30 varianti usano i nuovi fronti approvati, con gli stessi ID
+giocabili. Il registro `src/fleetNext/windFrontIntegration.json` identifica
+il fronte inglese, la base HD senza scritte, l’illustrazione sorgente e i livelli
+testo inglese e italiano di ogni variante. Il registro di gioco include anche
+l’hash dell’anteprima usata in mano e negli slot. Le carte del Cicloreattore
+riportano i danni di ciascuno dei tre turni. Il Convertitore riporta la rarità
+del Boato richiesta per attivarlo.
+
 - I dieci motivi visivi hanno percorsi d'aria e contatti diversi. Le rarità
   della stessa famiglia mantengono il motivo e ne aumentano la presenza.
   Il colpo entra dal bordo basso per il giocatore A e dall'alto per B;
@@ -109,7 +111,7 @@ l'unica fonte di danni, bersagli, costi e durata.
   raggiunge lo slot prima dell'attacco. Il suono segue gli eventi del motore.
 - Il banco `wind-review.html` usa la plancia ufficiale con mazzo deterministico
   e consente di scegliere le trenta varianti. Le trenta riprese locali sono
-  prive di errori della pagina; i test mirati verificano PNG esatti,
+  prive di errori della pagina; i test mirati verificano i fronti WebP approvati,
   registrazione dei fronti, evoluzioni e motivi, difese, costi e interazione
   con il Personaggio. Il filmato di revisione è montato dalle riprese della
   battaglia locale, con la carta attivata visibile: non è un PvP pubblico

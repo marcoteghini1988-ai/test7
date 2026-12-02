@@ -6,7 +6,7 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Fuoco | 11 | 30 | 30 | 30 | 0 |
 | Ghiaccio | 10 | 35 | 35 | 0 | 35 |
-| Vento | 10 | 30 | 30 | 0 | 30 |
+| Vento | 10 | 30 | 30 | 30 | 0 |
 | Ombra | 8 | 27 | 27 | 0 | 27 |
 | Acqua | 10 | 30 | 30 | 30 | 0 |
 | Metallo | 11 | 33 | 22 | 0 | 33 |
@@ -14,7 +14,7 @@ Situazione del 2 dicembre 2026. Ogni riga del riepilogo distingue le famiglie da
 | Terra | 10 | 33 | 33 | 33 | 0 |
 | Luce | 8 | 24 | 0 | 0 | 24 |
 | Gravità | 8 | 22 | 22 | 22 | 0 |
-| **Totale** | **99** | **304** | **269** | **155** | **149** |
+| **Totale** | **99** | **304** | **269** | **185** | **119** |
 
 Il Fuoco comprende 11 famiglie e 30 fronti robot. Il Ghiaccio è il secondo elemento scelto. La prima famiglia in revisione è *Glacial Condensation Cannon*, con quattro fronti e danni nominali 12, 31, 73 e 104. I successivi elementi seguono l’ordine di lavoro proposto in tabella.
 
@@ -57,16 +57,16 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
-| LAMELLAR PRESSURE LANCE | `weapon-base-aerial-01` | Fronte | Fronte | Fronte | Fronte |
-| TWIN TURBINE VORTEX CANNON | `weapon-base-aerial-02` | Fronte | Fronte | Fronte | Fronte |
-| BOREAL AIRSPIKE LAUNCHER | `weapon-base-aerial-03` | — | Fronte | Fronte | Fronte |
-| SQUALL CYCLOREACTOR | `weapon-transferred-aerial-cicloreattore` | — | — | Fronte | Fronte |
-| CYCLONIC VORTEX GENERATOR | `weapon-design-20261126-aerial-vortici-ciclonici` | — | — | Fronte | Fronte |
-| WIND THRUST TURBINE | `weapon-design-20261126-aerial-spinta-eolica` | — | Fronte | Fronte | Fronte |
-| COSMIC PRESSURE BOOM | `weapon-design-20261126-aerial-boato-cosmico` | — | Fronte | Fronte | Fronte |
-| KINETIC WAKE CONVERTER | `weapon-design-20261126-aerial-convertitore-cinetico` | — | Fronte | Fronte | Fronte |
-| HARMONIC PRESSURE HARP | `weapon-design-20261201-aerial-harmonic-pressure-harp` | — | Fronte | Fronte | Fronte |
-| VENTURI WAKE SHEAR | `weapon-design-20261201-aerial-venturi-wake-shear` | — | Fronte | Fronte | Fronte |
+| LAMELLAR PRESSURE LANCE | `weapon-base-aerial-01` | Robot | Robot | Robot | Robot |
+| TWIN TURBINE VORTEX CANNON | `weapon-base-aerial-02` | Robot | Robot | Robot | Robot |
+| BOREAL AIRSPIKE LAUNCHER | `weapon-base-aerial-03` | — | Robot | Robot | Robot |
+| SQUALL CYCLOREACTOR | `weapon-transferred-aerial-cicloreattore` | — | — | Robot | Robot |
+| CYCLONIC VORTEX GENERATOR | `weapon-design-20261126-aerial-vortici-ciclonici` | — | — | Robot | Robot |
+| WIND THRUST TURBINE | `weapon-design-20261126-aerial-spinta-eolica` | — | Robot | Robot | Robot |
+| COSMIC PRESSURE BOOM | `weapon-design-20261126-aerial-boato-cosmico` | — | Robot | Robot | Robot |
+| KINETIC WAKE CONVERTER | `weapon-design-20261126-aerial-convertitore-cinetico` | — | Robot | Robot | Robot |
+| HARMONIC PRESSURE HARP | `weapon-design-20261201-aerial-harmonic-pressure-harp` | — | Robot | Robot | Robot |
+| VENTURI WAKE SHEAR | `weapon-design-20261201-aerial-venturi-wake-shear` | — | Robot | Robot | Robot |
 
 ## Ombra
 

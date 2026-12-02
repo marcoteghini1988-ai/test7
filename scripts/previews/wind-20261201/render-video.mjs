@@ -4,20 +4,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import windCards from '../../../src/fleetNext/windFrontIntegration.json' with {type:'json'};
+import {windCardWords} from '../../../src/windCardText.js';
+import {WIND_WEAPON_FAMILIES} from '../../../src/windWeaponSpec.js';
 import {windWeaponSoundPlan,synthesizeWindAudio} from '../../../src/windWeaponAudio.js';
 
 const source=path.resolve(process.argv[2]||'wind-review-captures');
 const output=path.resolve(process.argv[3]||'wind-review-video');
 fs.mkdirSync(output,{recursive:true});
 const font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
-const manifest=JSON.parse(fs.readFileSync(new URL('../../../asset-sources/card-reviews/wind-20261201/cards.json',import.meta.url)));
-const slugs=['air-shear','counter-vortex','air-spike','squall-pulse','discard-cyclone',
- 'crosswind-push','pressure-collision','recoil-wake','harmonic-pressure','venturi-collapse'];
-const familySlugs=Object.fromEntries([...new Set(manifest.cards.map(c=>c.familyId))].map((id,i)=>[id,slugs[i]]));
-const cases=manifest.cards.map(c=>[c.texts.en.title.join(' '),familySlugs[c.familyId],
- ({comune:0,rara:1,epica:2,leggendaria:3})[c.raritySlug],
- ({'squall-pulse':3,'discard-cyclone':3,'crosswind-push':2,'pressure-collision':3,
-  'venturi-collapse':2})[familySlugs[c.familyId]]||1]);
+const tiers={Comune:0,Rara:1,Epica:2,Leggendaria:3};
+const targetsByEffect={'squall-pulse':3,'discard-cyclone':3,'crosswind-push':2,'pressure-collision':3,'venturi-collapse':2};
+const cases=windCards.cards.map(card=>{
+ const words=windCardWords(card.id,'en'),slug=WIND_WEAPON_FAMILIES[card.familyId];
+ return [words.title.join(' '),slug,tiers[card.rarity],targetsByEffect[slug]||1,words.rarity];
+});
 function run(bin,args){const r=spawnSync(bin,args,{encoding:'utf8'});if(r.status!==0)throw Error(`${bin}: ${r.stderr?.slice(-1800)}`);}
 // Capture startup varies with asset loading. Locate the red lower panel of
 // the enlarged weapon front so every clip starts before its real reveal.
@@ -73,11 +74,11 @@ function audioFor(slug,tier,targets,duration,combo){
 }
 const assembled=[];
 for(let i=0;i<cases.length;i++){
- const [name,slug,tier,targets]=cases[i],combo=slug==='recoil-wake',duration=combo?7:5;
+ const [name,slug,tier,targets,rarity]=cases[i],combo=slug==='recoil-wake',duration=combo?7:5;
  const raw=fs.readdirSync(source).find(file=>file.startsWith(`${String(i+1).padStart(2,'0')}-`)&&file.endsWith('.webm'));
  if(!raw)throw Error('Missing capture '+(i+1));
  const recording=path.join(source,raw),revealAt=revealStart(recording),trim=Math.max(.5,revealAt-.7);
- const label=`${i+1}/${cases.length}  ${name}  [${manifest.cards[i].texts.en.rarity}]`;
+ const label=`${i+1}/${cases.length}  ${name}  [${rarity}]`;
  const vf=`crop=575:1024:395:0,scale=648:1152:flags=lanczos,pad=720:1280:36:80:color=0x060e18,`+
   `drawtext=fontfile=${font}:text='${label}':fontcolor=white:fontsize=18:x=36:y=24,`+
   `drawtext=fontfile=${font}:text='VENTO  |  PROVA LOCALE':fontcolor=0x9ecbd9:fontsize=16:x=36:y=1247`;

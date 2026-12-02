@@ -7,7 +7,7 @@ const {createServer}=require('../../../node_modules/vite');
 const {chromium}=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','playwright'));
 const root=path.resolve(__dirname,'../../..');
 const output=path.resolve(process.argv[2]||path.join(root,'wind-review-captures'));
-const cards=require('../../../asset-sources/card-reviews/wind-20261201/cards.json').cards;
+const cards=require('../../../src/fleetNext/windFrontIntegration.json').cards;
 (async()=>{
  fs.mkdirSync(output,{recursive:true});
  const server=await createServer({root,server:{host:'127.0.0.1',port:4174,strictPort:true}});

@@ -4,7 +4,7 @@ import {antilightVariant} from './antilightPiercerSpec.js';
 import {shadowCardText,antilightTextFields,shadowTextSvg} from './antilightCardText.js';
 import {waterWeaponVariant} from './waterWeaponSpec.js';
 import {iceWeaponVariant} from './iceWeaponSpec.js';
-import {windCardWords,windCardFields,windCardSvgContents} from './windCardText.js';
+import {windCardWords,windCardFields} from './windCardText.js';
 import {coreTargetingVariant} from './coreTargetingSpec.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
 import {thermalFireVariant} from './thermalFireSpec.js';
@@ -152,7 +152,6 @@ export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card')
   const draw=antilightVariant(id)?shadowTextSvg:batchShadowSvg;
   return draw(id,normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  }
- if(windCardWords(id))return windCardSvgContents(id,normalizeCardTextLocale(locale),unique);
  if(iceWeaponVariant(id))return icePanelDividers+batchSvg(iceCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id))return batchSvg(waterWeaponVariant(id)||coreTargetingVariant(id)||fanFragmentVariant(id)||thermalFireVariant(id)||fireOverloadVariant(id)||batchWeaponVariant(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  if(stormCapacitorVariant(id))return stormCardTextSvg(stormCard(id),normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');

@@ -2,9 +2,6 @@ import texts from './fleetNext/windCardTexts.json' with {type:'json'};
 import fontMetrics from './fleetNext/cardTextFontMetrics.json' with {type:'json'};
 
 export const WIND_APPROVED_CARD_IDS=Object.freeze(Object.keys(texts));
-const colors={comune:['#e5edf1','#a9b9c4','#d0dce2'],rara:['#fff0d6','#d38c5b','#f3c393'],
- epica:['#ffffff','#8799a9','#e4edf4'],leggendaria:['#ffffff','#74dafa','#d99ff3']};
-const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const windCardWords=(id,locale='en')=>texts[id]?.[locale==='it'?'it':'en']||null;
 
 // Positions are the original Wind review layout on the approved HD frame.
@@ -27,15 +24,4 @@ export function windCardFields(id,locale='en'){
   const fitted=Math.min(size,(widths[i]-stroke*2-spacing*Math.max(0,text.length-1))/advance);
   return {x,y,size:Number(fitted.toFixed(3)),text,weight,maxWidth:widths[i]};
  });
-}
-export function windCardSvgContents(id,locale='en',unique='wind'){
- const fields=windCardFields(id,locale);if(!fields)return '';
- const rarity={COMMON:'comune',RARE:'rara',EPIC:'epica',LEGENDARY:'leggendaria'}[texts[id].en.rarity];
- const color=colors[rarity],prefix='card-text-'+unique.replace(/[^a-zA-Z0-9_-]/g,''),gradient=prefix+'-material',shadow=prefix+'-shadow';
- const prism=rarity==='leggendaria',stops=prism?'<stop stop-color="#ffffff"/><stop offset=".2" stop-color="#80e5ff"/><stop offset=".46" stop-color="#ffffff"/><stop offset=".78" stop-color="#e5b4fa"/><stop offset="1" stop-color="#ffffff"/>':
-  `<stop stop-color="${color[0]}"/><stop offset=".52" stop-color="${color[1]}"/><stop offset="1" stop-color="${color[2]}"/>`;
- return `<defs><linearGradient id="${gradient}" x1="0" y1="0" x2=".35" y2="1">${stops}</linearGradient><filter id="${shadow}"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#070e17" flood-opacity=".85"/></filter></defs>`+
-  `<g filter="url(#${shadow})" font-family="Eclissi Vettore, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="middle" fill="url(#${gradient})" stroke="#121a23" stroke-width="7" paint-order="stroke fill" letter-spacing="1px">`+
-  fields.map(f=>`<text x="${f.x}" y="${f.y}" font-size="${f.size}"${f.weight==='minor'?' letter-spacing="4px"':''}${f.weight==='strong'?' stroke-width="9"':''}${f.weight==='number'?' stroke-width="12"':''}>${xml(f.text)}</text>`).join('')+
-  `<path d="M655 3482H2417M660 3817H2412" fill="none" stroke="${color[2]}" stroke-width="5" opacity=".57"/></g>`;
 }

@@ -24,7 +24,11 @@ export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
 export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords});
 export const hasCardTextLayer=id=>Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
-export const robotAttackTextPath=(id,locale)=>Object.hasOwn(robotAttackWords,id)?ASSET_ROOT+'/fleet-weapon-fronts/robot-attack/text/'+locale+'/'+id+'.svg':null;
+export function robotAttackTextPath(id,locale){
+ if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id))
+  return ASSET_ROOT+'/fleet-weapon-fronts/robot-attack/text/'+locale+'/'+id+'.svg';
+ return null;
+}
 export const gravityCardTextPath=(id,locale)=>Object.hasOwn(gravityWords,id)?robotAttackTextPath(id,locale):null;
 export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
 export function cardTextBasePath(id){

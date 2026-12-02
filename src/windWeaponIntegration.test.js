@@ -13,7 +13,7 @@ import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {cinematicStyle} from './weaponCinematicStyle.js';
 import {drawWindWeaponFlight,drawWindWeaponContact} from './windWeaponRenderer.js';
 import {weaponImpactHullFrame,weaponHullImpactProfile} from './weaponHullImpacts.js';
-import {card,cardFacePath,cardDisplayFacePath} from './fleetNext/rules.js';
+import {card,cardFacePath,cardDisplayFacePath,cardPreviewFacePath} from './fleetNext/rules.js';
 import {cardTextBasePath,cardTextFields,cardTextSvgContents,localizedCardText} from './cardTextPresentation.js';
 import {WIND_APPROVED_CARD_IDS,windCardWords} from './windCardText.js';
 import approved from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
@@ -34,23 +34,37 @@ test('thirty Wind fronts use exact HD art and independent English/Italian text i
  assert.equal(windIntegration.cards.length,30);
  assert.equal(new Set(windIntegration.cards.map(row=>row.familyId)).size,10);
  assert.equal(approved.cards.filter(row=>row.elementId==='aerial').length,30);
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const publicBytes=path=>readFileSync(new URL('../public'+path,import.meta.url));
  for(const row of windIntegration.cards){
-  const active=approved.cards.find(a=>a.id===row.id);assert.ok(active,row.id);
-  for(const [path,hash] of [[row.path,row.sha256],[row.textBase,row.textBaseSha256]]){
-   const bytes=readFileSync(path);
-   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,row.id);
-   assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[3072,4608]);
-  }
-  assert.equal(cardFacePath(row.id),'/'+row.path.replace(/^public\//,''));
+  const active=approved.cards.find(a=>a.id===row.id);
+  assert.equal(active.robotAttack.frontSha256,row.sha256,row.id);
+  assert.equal(active.robotAttack.baseSha256,row.textBaseSha256,row.id);
+  assert.equal(cardFacePath(row.id),'/'+row.path.slice('public/'.length));
+  assert.equal(cardDisplayFacePath(row.id),'/'+row.textBase.slice('public/'.length));
   assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));
+  const images=[
+   [cardFacePath(row.id),row.sha256,3072,4608],
+   [cardDisplayFacePath(row.id),row.textBaseSha256,3072,4608],
+   [cardPreviewFacePath(row.id),active.robotAttack.previewSha256,768,1152]
+  ];
+  for(const [path,hash,width,height] of images){
+   const bytes=publicBytes(path);
+   assert.equal(digest(bytes),hash,row.id);
+   assert.equal(bytes.toString('ascii',8,16),'WEBPVP8X');
+   assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[width,height]);
+  }
+  assert.equal(digest(readFileSync(row.sourceArt)),row.sourceArtSha256,row.id);
   for(const locale of ['en','it']){
    const fields=cardTextFields(row.id,locale),words=windCardWords(row.id,locale);
    assert.equal(fields.length,14);assert.ok(fields.every(f=>f.size>=44));
-   assert.equal(localizedCardText(card(row.id),locale).name,words.title.join(' '));
-   assert.match(cardTextSvgContents(row.id,locale),/<text /);
+   const localized=localizedCardText(card(row.id),locale);
+   assert.equal(localized.name,words.title.join(' '));assert.equal(localized.category,'ROBOT ATTACK');
+   const path=row.textLayers[locale].path.slice('public'.length);
+   assert.ok(cardTextSvgContents(row.id,locale).includes('href="'+path+'"'));
+   assert.equal(digest(publicBytes(path)),row.textLayers[locale].sha256);
   }
  }
- assert.ok(cardFacePath('weapon-base-aerial-01-rarity-r'));
 });
 
 test('ten real families, thirty variants: different moving-air motifs and no metal body in presentation',()=>{

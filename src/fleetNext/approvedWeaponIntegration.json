@@ -2780,570 +2780,720 @@
       "familyId": "weapon-base-aerial-01",
       "rarity": "Comune",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01.png",
-      "bytes": 17508407,
-      "sha256": "fb6d4a9987753c34b1e7181ce2a3e35a5cca8a92fc707c0cec944d35be211fbf",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01.webp",
+      "bytes": 1687360,
+      "sha256": "e7c8df7bef19784b35512123960e9b1f02be081416ce9048f0cabb3ada9b1c8f",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-text-base.png",
-      "textBaseSha256": "8d66ac54fe45c0f633884e0bf3b52ab33efeeddb5776ed704700953a6db03656",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-text-base.webp",
+      "textBaseSha256": "e0e37fcd701076fee7c94ab39c475bf74615939c1ce81f2d513d11eab6a3fa8e",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-air-shear"
+      "kind": "wind-air-shear",
+      "robotAttack": {
+        "frontSha256": "e7c8df7bef19784b35512123960e9b1f02be081416ce9048f0cabb3ada9b1c8f",
+        "baseSha256": "e0e37fcd701076fee7c94ab39c475bf74615939c1ce81f2d513d11eab6a3fa8e",
+        "previewSha256": "25820b8992d5306ae957af8aa41731c3ba5ce0600293c6ca41bdfdf069930848"
+      }
     },
     {
       "id": "weapon-base-aerial-01-rarity-r",
       "familyId": "weapon-base-aerial-01",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-r.png",
-      "bytes": 17209934,
-      "sha256": "0342fae0c1f587f9ec1c39cdff408073b554687a5afc230f2420b937575027f2",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-r.webp",
+      "bytes": 1708812,
+      "sha256": "34347db72362e1dc51e8582a2122f87ccfb7355f8352f7d6f180e344d19d87d4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-r-text-base.png",
-      "textBaseSha256": "e98b519c889a62f375d9586a31d34a070cd84f8040f080dd1a602b76f10cedd0",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-r-text-base.webp",
+      "textBaseSha256": "70df6bf2f0f2c4adcb3ac5a2cd333d149466f8d34d3046d9a55562681097ba94",
       "battleEffectApproved": true,
-      "kind": "wind-air-shear"
+      "kind": "wind-air-shear",
+      "robotAttack": {
+        "frontSha256": "34347db72362e1dc51e8582a2122f87ccfb7355f8352f7d6f180e344d19d87d4",
+        "baseSha256": "70df6bf2f0f2c4adcb3ac5a2cd333d149466f8d34d3046d9a55562681097ba94",
+        "previewSha256": "3afc8433f7e4127b5a148ab642f05ea117437d95269947ad20bc7fe82cd5f2d8"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-01-rarity-e",
       "familyId": "weapon-base-aerial-01",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-e.png",
-      "bytes": 18149530,
-      "sha256": "6658e30f87c7b2803f6efae598d914a3e02413a50882c567221344aa282042ee",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-e.webp",
+      "bytes": 1787156,
+      "sha256": "06970de45f8e5ce2205782e936892c49e680dd4d578d142b99927200313ee11a",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-e-text-base.png",
-      "textBaseSha256": "cb119e4de6a0bb20794b8b6b09166502e6cf465529a71866fad6595660e73327",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-e-text-base.webp",
+      "textBaseSha256": "3e153d3c234c0d78b3481cba603173d45f69a50d79624f5265c736788482267c",
       "battleEffectApproved": true,
-      "kind": "wind-air-shear"
+      "kind": "wind-air-shear",
+      "robotAttack": {
+        "frontSha256": "06970de45f8e5ce2205782e936892c49e680dd4d578d142b99927200313ee11a",
+        "baseSha256": "3e153d3c234c0d78b3481cba603173d45f69a50d79624f5265c736788482267c",
+        "previewSha256": "3784c2f512b79abc1a9306a9ae1c5d335618fcff8901efe644e6e564db887964"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-01-rarity-l",
       "familyId": "weapon-base-aerial-01",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-l.png",
-      "bytes": 20952091,
-      "sha256": "2a0575d1a769171db20e5c3d117d64090e3dbc49e8ba72accad2a71959741e45",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-l.webp",
+      "bytes": 1887284,
+      "sha256": "416db034ae5a14500ed671041596f836b41880a352587f195d121d57279f213b",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-01-rarity-l-text-base.png",
-      "textBaseSha256": "99203e249b5a878c899e4682e128d3fbc1384e7a2e2a281daa509a0c78ba5688",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-01-rarity-l-text-base.webp",
+      "textBaseSha256": "250a10dd47ef6972df0e2a61cdd41634e87e3cb8cf606528110466a41be1b318",
       "battleEffectApproved": true,
-      "kind": "wind-air-shear"
+      "kind": "wind-air-shear",
+      "robotAttack": {
+        "frontSha256": "416db034ae5a14500ed671041596f836b41880a352587f195d121d57279f213b",
+        "baseSha256": "250a10dd47ef6972df0e2a61cdd41634e87e3cb8cf606528110466a41be1b318",
+        "previewSha256": "862cf042945b60b3f5f5616b43687944c4ac2c11f133b2603ac49990f380bcfa"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-02",
       "familyId": "weapon-base-aerial-02",
       "rarity": "Comune",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02.png",
-      "bytes": 20651032,
-      "sha256": "9e75bc743c4d74bb16df5c0a6d505500834979e33dfe2ab33398cd14f74dfe1b",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02.webp",
+      "bytes": 1807148,
+      "sha256": "8c253d4b40e5dc00708123e61588daa2690eff99a8bfe4d39c5b581e611b4209",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-text-base.png",
-      "textBaseSha256": "393a41122675af9e5ec8543707d6bd95ad2b3444d942ea934ed46c6d4320d0c9",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-text-base.webp",
+      "textBaseSha256": "fffb3aa7873aa1d9eca30400c25863517f2e47d2faff8dfffe98f93e8730a5c2",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-counter-vortex"
+      "kind": "wind-counter-vortex",
+      "robotAttack": {
+        "frontSha256": "8c253d4b40e5dc00708123e61588daa2690eff99a8bfe4d39c5b581e611b4209",
+        "baseSha256": "fffb3aa7873aa1d9eca30400c25863517f2e47d2faff8dfffe98f93e8730a5c2",
+        "previewSha256": "95dc2b8bc3316b1c0855bb1767a920fd4c1a85c9a13e2a6079ab160d2f10fc0b"
+      }
     },
     {
       "id": "weapon-base-aerial-02-rarity-r",
       "familyId": "weapon-base-aerial-02",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-r.png",
-      "bytes": 21350161,
-      "sha256": "b0038a3f1a482569a6f8414cdfeb603aee294222c916370bc0f6732e1509ca15",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-r.webp",
+      "bytes": 1892944,
+      "sha256": "0912d0c027f17aa8a919ba7e269e295beb53613a89637751a77b1407e0dfed0f",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-r-text-base.png",
-      "textBaseSha256": "19846b0dcfa48ce5f911765cf3e598490df7b543bc98d8133eed35e6f7872038",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-r-text-base.webp",
+      "textBaseSha256": "0eecc4265adfb075f92c5a9fd181647020e533e15df8ed9dee755231c66c9619",
       "battleEffectApproved": true,
-      "kind": "wind-counter-vortex"
+      "kind": "wind-counter-vortex",
+      "robotAttack": {
+        "frontSha256": "0912d0c027f17aa8a919ba7e269e295beb53613a89637751a77b1407e0dfed0f",
+        "baseSha256": "0eecc4265adfb075f92c5a9fd181647020e533e15df8ed9dee755231c66c9619",
+        "previewSha256": "f4ccb8773a945d4a2484c0431c840a99c0cea4463ab86d5a588e424e85f928e4"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-02-rarity-e",
       "familyId": "weapon-base-aerial-02",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-e.png",
-      "bytes": 22385887,
-      "sha256": "6d0d27e4bab01348e3c69d0418a0ed494b1d9e6a2edf6f2d87f53026b2c13d18",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-e.webp",
+      "bytes": 2044556,
+      "sha256": "f29d0fc43f9c831ffdb6f2d10ea3e0e22a6b7c275b175500b7978a9672d10824",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-e-text-base.png",
-      "textBaseSha256": "449b4b737aa72ba334e41ed0adc44ae568c8684d61d3610b16e57d2040dd99c0",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-e-text-base.webp",
+      "textBaseSha256": "d4a7dff0e35b04cd26745678fd29c08b4133725b360a97933307121fa52dc7c4",
       "battleEffectApproved": true,
-      "kind": "wind-counter-vortex"
+      "kind": "wind-counter-vortex",
+      "robotAttack": {
+        "frontSha256": "f29d0fc43f9c831ffdb6f2d10ea3e0e22a6b7c275b175500b7978a9672d10824",
+        "baseSha256": "d4a7dff0e35b04cd26745678fd29c08b4133725b360a97933307121fa52dc7c4",
+        "previewSha256": "a861b099a62a46c0b14629a555a52a5bfb6f1cc2a3a7a1d833ce37af338e2c24"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-02-rarity-l",
       "familyId": "weapon-base-aerial-02",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-l.png",
-      "bytes": 24964216,
-      "sha256": "b97d8a87a9dc86d0cdcdd8d33d1bb399b65ffa09b856bb92709237fb55ae8d72",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-l.webp",
+      "bytes": 2018070,
+      "sha256": "b60a1407cc6cacb6cd361cea911e87b91b381021b8aa8fb95f706ba3b573db34",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-02-rarity-l-text-base.png",
-      "textBaseSha256": "46958fbe4e9ec7f442399e516e2018606154c42e4008e27a168adf70887dd9a8",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-rarity-l-text-base.webp",
+      "textBaseSha256": "caf34b9065f8c4b1ce19ef5fee5ba13e36d47645d785061e86d162dfccebc82c",
       "battleEffectApproved": true,
-      "kind": "wind-counter-vortex"
+      "kind": "wind-counter-vortex",
+      "robotAttack": {
+        "frontSha256": "b60a1407cc6cacb6cd361cea911e87b91b381021b8aa8fb95f706ba3b573db34",
+        "baseSha256": "caf34b9065f8c4b1ce19ef5fee5ba13e36d47645d785061e86d162dfccebc82c",
+        "previewSha256": "ccfb041058cfc606bcea21bd87575e18121988c557ca561f211374e5df128ef8"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-03",
       "familyId": "weapon-base-aerial-03",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03.png",
-      "bytes": 22704822,
-      "sha256": "3e698f6c2e9de0d1ae2a593254c66586372af519e3a5e8b91e1c87fc87907556",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03.webp",
+      "bytes": 1761660,
+      "sha256": "41ec504ca57f47f8e579988efa08e059ec5cc7b9df1cdaedc568d39e880db92a",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-text-base.png",
-      "textBaseSha256": "a5fac1994f4514da66c25306a81ca16335bb6afb440e2520f808d669edc0f600",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-text-base.webp",
+      "textBaseSha256": "3ed12be8aa0c833d1061d6d50bdfb19708dd56bad0deb40f34939ed1be87eec7",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-air-spike"
+      "kind": "wind-air-spike",
+      "robotAttack": {
+        "frontSha256": "41ec504ca57f47f8e579988efa08e059ec5cc7b9df1cdaedc568d39e880db92a",
+        "baseSha256": "3ed12be8aa0c833d1061d6d50bdfb19708dd56bad0deb40f34939ed1be87eec7",
+        "previewSha256": "63ce1e6ed53e3ad53bfe506d995de3e126caaf12dc23b9a82b0cf235910f3cf1"
+      }
     },
     {
       "id": "weapon-base-aerial-03-rarity-e",
       "familyId": "weapon-base-aerial-03",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-rarity-e.png",
-      "bytes": 24087089,
-      "sha256": "d99c147b4ee864983a85d78e958d8cd17424cd6e60274adbd47bc9598a3f7df9",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-e.webp",
+      "bytes": 1703852,
+      "sha256": "4c2845e593ff99ba9c63735c3a8cb4904516cbb13e08ba62ce9ff998156c42b4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-rarity-e-text-base.png",
-      "textBaseSha256": "556834d60cbf05c1fc152f1e2ac87a3b94441f69fae986b981752414e0c3c777",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-e-text-base.webp",
+      "textBaseSha256": "f95b8128e1860c45948fa72b357ed5c2b6eec14a280faf7614f14a74fd30cb74",
       "battleEffectApproved": true,
-      "kind": "wind-air-spike"
+      "kind": "wind-air-spike",
+      "robotAttack": {
+        "frontSha256": "4c2845e593ff99ba9c63735c3a8cb4904516cbb13e08ba62ce9ff998156c42b4",
+        "baseSha256": "f95b8128e1860c45948fa72b357ed5c2b6eec14a280faf7614f14a74fd30cb74",
+        "previewSha256": "82718b3e751253c5bd16e0ed68f11a88e75f1f568c557cf387fa1241957457f9"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-aerial-03-rarity-l",
       "familyId": "weapon-base-aerial-03",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-rarity-l.png",
-      "bytes": 26163702,
-      "sha256": "60b7808bdc8ab4eee13b399090e2f39693b3d68546393710d5e5de3a23bd1811",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-l.webp",
+      "bytes": 1947226,
+      "sha256": "e4ec8acb25e91be97d7f9622f84ba990ea32e1f48f2470f61f11384354fb08d4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-base-aerial-03-rarity-l-text-base.png",
-      "textBaseSha256": "2f380d6347f04300b4b2be9d49166e9e492735be6bae73a167ea00b07ff7a6c4",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-l-text-base.webp",
+      "textBaseSha256": "5a6e1e45959c9f4112591cd9d97f2be57bc5152c17ef09c703c7bb0453e33ae5",
       "battleEffectApproved": true,
-      "kind": "wind-air-spike"
+      "kind": "wind-air-spike",
+      "robotAttack": {
+        "frontSha256": "e4ec8acb25e91be97d7f9622f84ba990ea32e1f48f2470f61f11384354fb08d4",
+        "baseSha256": "5a6e1e45959c9f4112591cd9d97f2be57bc5152c17ef09c703c7bb0453e33ae5",
+        "previewSha256": "da970476aae40a5b4101df6dde66108e20a16c45409634b2467fb20ece5372dc"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-transferred-aerial-cicloreattore",
       "familyId": "weapon-transferred-aerial-cicloreattore",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore.png",
-      "bytes": 22543576,
-      "sha256": "bad68c11378ff0467baa4b49616df4ba0dcc3020021948ab9b410fd0d2872615",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-aerial-cicloreattore.webp",
+      "bytes": 1810028,
+      "sha256": "1a149dd02dd81b6f41ee92ef184bc1cb8ed413ac6e61bbec3ed2c720a5b82abc",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore-text-base.png",
-      "textBaseSha256": "b2d2b4446b5519c4c572df7d6c94cd5578f540613f4728b67dba8607e5c0f9c8",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-aerial-cicloreattore-text-base.webp",
+      "textBaseSha256": "840a0b287c241ba4f0e35034abcb38efaff7f65f4c3244e78b5723677fa3dff3",
       "battleEffectApproved": true,
-      "kind": "wind-squall-pulse"
+      "kind": "wind-squall-pulse",
+      "robotAttack": {
+        "frontSha256": "1a149dd02dd81b6f41ee92ef184bc1cb8ed413ac6e61bbec3ed2c720a5b82abc",
+        "baseSha256": "840a0b287c241ba4f0e35034abcb38efaff7f65f4c3244e78b5723677fa3dff3",
+        "previewSha256": "2c62f03f8e30b2c0964bb8a42b6fb5508f06e7ef832f0179be4d7b3fed891838"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-transferred-aerial-cicloreattore-rarity-l",
       "familyId": "weapon-transferred-aerial-cicloreattore",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore-rarity-l.png",
-      "bytes": 23603337,
-      "sha256": "0b1b822221fc268d20201d56050a22faa848799ff07b7eac14e81e851acdf74e",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-aerial-cicloreattore-rarity-l.webp",
+      "bytes": 1973568,
+      "sha256": "884dbddd02eb1611162e173eeb64f80253ed8c8b3d49f945f1d8fa9fa891accc",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-transferred-aerial-cicloreattore-rarity-l-text-base.png",
-      "textBaseSha256": "5522546ff4f18447bbdf09e8a3637ddcec6748593ad9086a5e7b48ea2e197a94",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-transferred-aerial-cicloreattore-rarity-l-text-base.webp",
+      "textBaseSha256": "59a6399fea200151d9d60abeb1dec533df3b1ec4b5de7ad4a69e216cfe389d32",
       "battleEffectApproved": true,
-      "kind": "wind-squall-pulse"
+      "kind": "wind-squall-pulse",
+      "robotAttack": {
+        "frontSha256": "884dbddd02eb1611162e173eeb64f80253ed8c8b3d49f945f1d8fa9fa891accc",
+        "baseSha256": "59a6399fea200151d9d60abeb1dec533df3b1ec4b5de7ad4a69e216cfe389d32",
+        "previewSha256": "ca94a4602863831159edd3008d72288941c631289f15d80fe809ff9ab8cd56e4"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-vortici-ciclonici",
       "familyId": "weapon-design-20261126-aerial-vortici-ciclonici",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici.png",
-      "bytes": 22877389,
-      "sha256": "43d45c6ae897eff453ddf8fe8a91ea21137fb008c3521b6043acbddaef8eb753",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-vortici-ciclonici.webp",
+      "bytes": 1748198,
+      "sha256": "a47591712e99a43c5b413987e7706cb4ae018e99add1ecc23b6ed37d8ec2b5c4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici-text-base.png",
-      "textBaseSha256": "5873dac85f8d044ae8e98d9665bcd396c7dd73df6ee5f17c4261fb981a6fd252",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-vortici-ciclonici-text-base.webp",
+      "textBaseSha256": "ce9c7711b816e8e548ce8d543d136af6c6bf12798024da95332bc1e27dd6c7a9",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-discard-cyclone"
+      "kind": "wind-discard-cyclone",
+      "robotAttack": {
+        "frontSha256": "a47591712e99a43c5b413987e7706cb4ae018e99add1ecc23b6ed37d8ec2b5c4",
+        "baseSha256": "ce9c7711b816e8e548ce8d543d136af6c6bf12798024da95332bc1e27dd6c7a9",
+        "previewSha256": "50f2b8939f1b60d012afc216cd1343f8d2162b5d2a4f12d4db867d5bdef47d9e"
+      }
     },
     {
       "id": "weapon-design-20261126-aerial-vortici-ciclonici-rarity-l",
       "familyId": "weapon-design-20261126-aerial-vortici-ciclonici",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici-rarity-l.png",
-      "bytes": 24609891,
-      "sha256": "dc5a57eeb2b4a656fcabcb477bbab2bdc08083c214c11fc2e498a05dfd6e0d3c",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-vortici-ciclonici-rarity-l.webp",
+      "bytes": 1911368,
+      "sha256": "7ea8002050a121406ad44a28a08652cd8f6c58c00f06d86e0101c3627be62568",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-vortici-ciclonici-rarity-l-text-base.png",
-      "textBaseSha256": "147885f052a0e11eecc153d97eca5e05ffa53a777e3172ed348dd20562d854b1",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-vortici-ciclonici-rarity-l-text-base.webp",
+      "textBaseSha256": "a1964f8b4906d7e469f39161f4a072fe4192d543b2360b5d85de70fec509ad89",
       "battleEffectApproved": true,
-      "kind": "wind-discard-cyclone"
+      "kind": "wind-discard-cyclone",
+      "robotAttack": {
+        "frontSha256": "7ea8002050a121406ad44a28a08652cd8f6c58c00f06d86e0101c3627be62568",
+        "baseSha256": "a1964f8b4906d7e469f39161f4a072fe4192d543b2360b5d85de70fec509ad89",
+        "previewSha256": "3185923c0f605ee560d28b282c388d013e7f949ca91ee0f7e9c467ffc09fd5a7"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-spinta-eolica",
       "familyId": "weapon-design-20261126-aerial-spinta-eolica",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica.png",
-      "bytes": 21008221,
-      "sha256": "ed9ef1df611609a40281d8e71f2c125250816d18f779f6364000b91b143f4e59",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica.webp",
+      "bytes": 1835100,
+      "sha256": "09cd7f291024a9838d60c067344f46dc912a3bacaa356400020a41d6f8649a07",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-text-base.png",
-      "textBaseSha256": "481f5f62e4a53d4ab069c52767610664802016d669977b30442584d9fd3bde6b",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica-text-base.webp",
+      "textBaseSha256": "a067b46b1da3d8e70e1f62ee0d8534cad5131a9187ce66e13e81a60fca219230",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-crosswind-push"
+      "kind": "wind-crosswind-push",
+      "robotAttack": {
+        "frontSha256": "09cd7f291024a9838d60c067344f46dc912a3bacaa356400020a41d6f8649a07",
+        "baseSha256": "a067b46b1da3d8e70e1f62ee0d8534cad5131a9187ce66e13e81a60fca219230",
+        "previewSha256": "ccfeeed5553e7cad79324f26dc064e8d8fef85597658787525b82c740a651fa6"
+      }
     },
     {
       "id": "weapon-design-20261126-aerial-spinta-eolica-rarity-e",
       "familyId": "weapon-design-20261126-aerial-spinta-eolica",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-rarity-e.png",
-      "bytes": 21551998,
-      "sha256": "651c548472d9ea0b95df756126b3b507d5908e0abb4778c6f1aa6c9d4a1eaac1",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica-rarity-e.webp",
+      "bytes": 1749776,
+      "sha256": "fc6071d8aa58d3668c1b3f51568477fe25ef6ad729858a89b3682efb039887e5",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-rarity-e-text-base.png",
-      "textBaseSha256": "91988cd4c7936a149f3a76d308efda9221e7bbcf1c56a00c7bdd1f5224f57ec7",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica-rarity-e-text-base.webp",
+      "textBaseSha256": "eea2922e3cd09d0e5243926e407e4f015e877f7df9d66c62850b2d7c6c7bf550",
       "battleEffectApproved": true,
-      "kind": "wind-crosswind-push"
+      "kind": "wind-crosswind-push",
+      "robotAttack": {
+        "frontSha256": "fc6071d8aa58d3668c1b3f51568477fe25ef6ad729858a89b3682efb039887e5",
+        "baseSha256": "eea2922e3cd09d0e5243926e407e4f015e877f7df9d66c62850b2d7c6c7bf550",
+        "previewSha256": "8a39638072e1e5361fbdfc6be21df56bc04ca549f48a9086f12c395bb826a303"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-spinta-eolica-rarity-l",
       "familyId": "weapon-design-20261126-aerial-spinta-eolica",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-rarity-l.png",
-      "bytes": 24492349,
-      "sha256": "b8172a7dbf6c04b6de68117198aedf8cada8badbbde1d6e150ce13fc865de339",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica-rarity-l.webp",
+      "bytes": 1925034,
+      "sha256": "b04b61d383ff318f36e8fa8e25d099dc2e9c1558af4e8e179b81303b31d50494",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-spinta-eolica-rarity-l-text-base.png",
-      "textBaseSha256": "cfe2905603d077f3f34c99d5cca2c61f859534d1fb4a0339a140bd54ec42ba2e",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-spinta-eolica-rarity-l-text-base.webp",
+      "textBaseSha256": "af837c773bedd5154b5f382d2ff73cd90b4984124a32e99b7738b28840785125",
       "battleEffectApproved": true,
-      "kind": "wind-crosswind-push"
+      "kind": "wind-crosswind-push",
+      "robotAttack": {
+        "frontSha256": "b04b61d383ff318f36e8fa8e25d099dc2e9c1558af4e8e179b81303b31d50494",
+        "baseSha256": "af837c773bedd5154b5f382d2ff73cd90b4984124a32e99b7738b28840785125",
+        "previewSha256": "36b35ff09f3457856d7558c14e3617461f6d3663f4f4eaf22eee3f417c309f6c"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-boato-cosmico",
       "familyId": "weapon-design-20261126-aerial-boato-cosmico",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico.png",
-      "bytes": 22990547,
-      "sha256": "9fbda3f86e65059d5a1c8cfcde8130dcab52a12c4e39034adacbf688d11618db",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico.webp",
+      "bytes": 1894588,
+      "sha256": "47c9522d720ac20023c9814c316c55e1047748a74da117de7d9ddb6cf5fc0622",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-text-base.png",
-      "textBaseSha256": "7e68bb4b20abe722e1a2e1f62ef0a69b078d152ceffebb1e66609bf7c3b09471",
-      "visualApprovalQuote": "ok inseriamole",
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico-text-base.webp",
+      "textBaseSha256": "ebf262cccb52211bfd2464bfe71467ec5111aaf7f0658acef4b01692e3121baa",
+      "visualApprovalQuote": "approvate",
       "battleEffectApproved": true,
-      "kind": "wind-pressure-collision"
+      "kind": "wind-pressure-collision",
+      "robotAttack": {
+        "frontSha256": "47c9522d720ac20023c9814c316c55e1047748a74da117de7d9ddb6cf5fc0622",
+        "baseSha256": "ebf262cccb52211bfd2464bfe71467ec5111aaf7f0658acef4b01692e3121baa",
+        "previewSha256": "39b771625160537019b65b7c46084231ac72c9606c76c62d48d38d7a1ad9464f"
+      }
     },
     {
       "id": "weapon-design-20261126-aerial-boato-cosmico-rarity-e",
       "familyId": "weapon-design-20261126-aerial-boato-cosmico",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-rarity-e.png",
-      "bytes": 24791813,
-      "sha256": "b449d0916e839bbf2629e482eb2ac863057f597c19370b5858273fca6ad2e0b2",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico-rarity-e.webp",
+      "bytes": 1810714,
+      "sha256": "e1175d0440c68fd5ab09a0c87d4a77f9545518ede74caa38ea0111f3d35d6d25",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-rarity-e-text-base.png",
-      "textBaseSha256": "9c532be903e88291c1222263152d4dee8771aabd9f69d2ecf717c71a84bba5ae",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico-rarity-e-text-base.webp",
+      "textBaseSha256": "aeede17b94746fc094a3ff977f3c7d2221ddec74d95960c1c0c73d641b44ef04",
       "battleEffectApproved": true,
-      "kind": "wind-pressure-collision"
+      "kind": "wind-pressure-collision",
+      "robotAttack": {
+        "frontSha256": "e1175d0440c68fd5ab09a0c87d4a77f9545518ede74caa38ea0111f3d35d6d25",
+        "baseSha256": "aeede17b94746fc094a3ff977f3c7d2221ddec74d95960c1c0c73d641b44ef04",
+        "previewSha256": "0898c77bfff9bb975aabfa6a8b15199d9549ea24350306b7ccec27b328d9b536"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-boato-cosmico-rarity-l",
       "familyId": "weapon-design-20261126-aerial-boato-cosmico",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-rarity-l.png",
-      "bytes": 27085669,
-      "sha256": "4a5b8a15fa46b084685c7e62744fd6546d2d6f48ea7d4aee64012503cd81f5de",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico-rarity-l.webp",
+      "bytes": 1987252,
+      "sha256": "e182f0e6ded33b4cd0159236106e2c28d90c87f546169b5b8a6c87d6eaa3881f",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-boato-cosmico-rarity-l-text-base.png",
-      "textBaseSha256": "b834fdc8c3a688c4d3b5e7e579420109eb90928b9236244f41891066fc8ad3c5",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-boato-cosmico-rarity-l-text-base.webp",
+      "textBaseSha256": "d134b878c21fa0320eb5d22dfcda9d1b5af7483429a7ce877eb40cb7edc09378",
       "battleEffectApproved": true,
-      "kind": "wind-pressure-collision"
+      "kind": "wind-pressure-collision",
+      "robotAttack": {
+        "frontSha256": "e182f0e6ded33b4cd0159236106e2c28d90c87f546169b5b8a6c87d6eaa3881f",
+        "baseSha256": "d134b878c21fa0320eb5d22dfcda9d1b5af7483429a7ce877eb40cb7edc09378",
+        "previewSha256": "7431a35e6daa5c85c4d91e3c1dbc3e284c76d42739d8e1acde89fb74e0079f4e"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico",
       "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico.png",
-      "bytes": 21923402,
-      "sha256": "37e7eedc87a7246062a4d924e7370d443c2c95fae3b6e55064138e5423388468",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico.webp",
+      "bytes": 1858566,
+      "sha256": "5cc319d55c23c0d4512e48d780e14f2123468ebc0572ba7bd059eca08064b1cd",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-text-base.png",
-      "textBaseSha256": "ee27d7b676030a2b35b4d46e34a6482def34dbaa39dab92aa635ea4e0c9e0dee",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-text-base.webp",
+      "textBaseSha256": "f4eded079899b5cbfe34e730f04997e85009962ee1367ee3b2004fcabe8616d0",
       "battleEffectApproved": true,
-      "kind": "wind-recoil-wake"
+      "kind": "wind-recoil-wake",
+      "robotAttack": {
+        "frontSha256": "5cc319d55c23c0d4512e48d780e14f2123468ebc0572ba7bd059eca08064b1cd",
+        "baseSha256": "f4eded079899b5cbfe34e730f04997e85009962ee1367ee3b2004fcabe8616d0",
+        "previewSha256": "a857d2c48496b864b0d8dc102f501909c4b7ca207fac6c7ace3ad1ab2e9ca6f0"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e",
       "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.png",
-      "bytes": 21945163,
-      "sha256": "5e1bf1b4e6e23eee2e3f0ec41340832c6fcdf62c059f2434d6851334419865b3",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
+      "bytes": 1901818,
+      "sha256": "249f683082dc0e6bf3c2faabc2cb7c18760c11aee82d465f8e6c3a987cf5f9f4",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e-text-base.png",
-      "textBaseSha256": "5c24d1edec78bcf6547e92e41bcd5226723b4cced3cb55660d242c2ead0dd191",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e-text-base.webp",
+      "textBaseSha256": "b4325b8e7f36aae62933146ed71150dfa20008d0029253bdbecef43dd70021d9",
       "battleEffectApproved": true,
-      "kind": "wind-recoil-wake"
+      "kind": "wind-recoil-wake",
+      "robotAttack": {
+        "frontSha256": "249f683082dc0e6bf3c2faabc2cb7c18760c11aee82d465f8e6c3a987cf5f9f4",
+        "baseSha256": "b4325b8e7f36aae62933146ed71150dfa20008d0029253bdbecef43dd70021d9",
+        "previewSha256": "4f162f9268d86dfa64328c32e6eef1d136725540e20c9d384150ae0b7a07538c"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l",
       "familyId": "weapon-design-20261126-aerial-convertitore-cinetico",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.png",
-      "bytes": 23401062,
-      "sha256": "8680911a988b926c66e1cfed4dc4ce0ea945f3bf53647281f424ce9ad3d4a185",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
+      "bytes": 2060654,
+      "sha256": "2138ddf736337f350fdfe38703160554d6f93de49f1fa753a7fe3ef5446b3fb8",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l-text-base.png",
-      "textBaseSha256": "4bef158094c7d7edd38f5bf2e4ed9c3e1351b8add96fd48b041edbb9996227b2",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l-text-base.webp",
+      "textBaseSha256": "3741389dcede46b12ba33cb4dbbff1ddbd2abdd9f1a76f0cc51f2bb9b34454ab",
       "battleEffectApproved": true,
-      "kind": "wind-recoil-wake"
+      "kind": "wind-recoil-wake",
+      "robotAttack": {
+        "frontSha256": "2138ddf736337f350fdfe38703160554d6f93de49f1fa753a7fe3ef5446b3fb8",
+        "baseSha256": "3741389dcede46b12ba33cb4dbbff1ddbd2abdd9f1a76f0cc51f2bb9b34454ab",
+        "previewSha256": "fb9393c9a30a96c8f0deae2745fe57c2316cbc0c5431fcea5d2e87f82946994c"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-harmonic-pressure-harp",
       "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp.png",
-      "bytes": 18808082,
-      "sha256": "a16c884205acfdaa3950440390f5c2b7c8a51a602961036824f629319f0ccf6d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp.webp",
+      "bytes": 1813854,
+      "sha256": "6e56660da4f161ca8dbec4c3ec49f475afe4b518cb87d1f3768d1c9079a72a80",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp-text-base.png",
-      "textBaseSha256": "a6042978807b81f946645d3aac816cc92ef60d8e7e293a464f6ac3a9da5eb213",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp-text-base.webp",
+      "textBaseSha256": "ebd9d3f94e6344a0096c1c4070a54726efaa39d2a5a8108c1094a82d4d410409",
       "battleEffectApproved": true,
-      "kind": "wind-harmonic-pressure"
+      "kind": "wind-harmonic-pressure",
+      "robotAttack": {
+        "frontSha256": "6e56660da4f161ca8dbec4c3ec49f475afe4b518cb87d1f3768d1c9079a72a80",
+        "baseSha256": "ebd9d3f94e6344a0096c1c4070a54726efaa39d2a5a8108c1094a82d4d410409",
+        "previewSha256": "f5b053f306cc7497262f7ce0a4418f7623939b0b249166f031d3545effaf30e7"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e",
       "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e.png",
-      "bytes": 19777919,
-      "sha256": "70c6074d7806c9f1fc5982c2384c6ad4103c61c62524beb2b9dfecd37a0a8e2a",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e.webp",
+      "bytes": 1798498,
+      "sha256": "d52245519298ea3029a4c7b780c34a035851f6990850b61819c7b77c4e25be62",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e-text-base.png",
-      "textBaseSha256": "c8014116094610fe1dec3519f525021498fc60eb03416af728cedbe54c49b358",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e-text-base.webp",
+      "textBaseSha256": "2418172afea7ba0ff62ec818b5e70f8ade23570d83134b74b02131bc6872c628",
       "battleEffectApproved": true,
-      "kind": "wind-harmonic-pressure"
+      "kind": "wind-harmonic-pressure",
+      "robotAttack": {
+        "frontSha256": "d52245519298ea3029a4c7b780c34a035851f6990850b61819c7b77c4e25be62",
+        "baseSha256": "2418172afea7ba0ff62ec818b5e70f8ade23570d83134b74b02131bc6872c628",
+        "previewSha256": "e560da5e118cb50fdb89dc7a0831464541c4c74acc84624a30dcd66967d76223"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l",
       "familyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l.png",
-      "bytes": 21276314,
-      "sha256": "e46404e98d7b0f11a909d4e2f0cf4a91639d82c9f9c82a11db021522883b702f",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l.webp",
+      "bytes": 2006788,
+      "sha256": "bace9842a0c89a4f3e715167b8f7f9208d92a920075e5dc61764e334e3bc84b9",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l-text-base.png",
-      "textBaseSha256": "d8d1889b126f0552a6f1d7f2371eccf8e632c035f2f535e346078a460015fb4c",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l-text-base.webp",
+      "textBaseSha256": "1ebeaa54900e50ef1c353f2c99d98ce1143cd5bb09de43208b87f95eb68666eb",
       "battleEffectApproved": true,
-      "kind": "wind-harmonic-pressure"
+      "kind": "wind-harmonic-pressure",
+      "robotAttack": {
+        "frontSha256": "bace9842a0c89a4f3e715167b8f7f9208d92a920075e5dc61764e334e3bc84b9",
+        "baseSha256": "1ebeaa54900e50ef1c353f2c99d98ce1143cd5bb09de43208b87f95eb68666eb",
+        "previewSha256": "b5c381237c0a6c6f3965dd69725a7d2ca6ea6e3c055a6da47288024642fb850b"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-venturi-wake-shear",
       "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
       "rarity": "Rara",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear.png",
-      "bytes": 20564713,
-      "sha256": "9eb8ad961e322cdcade13a0a5ea92a2623fb54e14bc077db2d5fd706491c0d26",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear.webp",
+      "bytes": 1906054,
+      "sha256": "a1d4844a15061802791798c768bf5b6023016cfe9021f142625e101462355bba",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear-text-base.png",
-      "textBaseSha256": "c8da22853ee4e6d49b38522a2e28c525ac26458df498f991a385a354fe1ac043",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear-text-base.webp",
+      "textBaseSha256": "799ee8c0e3aaf0a85a9535e27f7729c655a2937c5f0cd52e583a6f6b999d1f5a",
       "battleEffectApproved": true,
-      "kind": "wind-venturi-collapse"
+      "kind": "wind-venturi-collapse",
+      "robotAttack": {
+        "frontSha256": "a1d4844a15061802791798c768bf5b6023016cfe9021f142625e101462355bba",
+        "baseSha256": "799ee8c0e3aaf0a85a9535e27f7729c655a2937c5f0cd52e583a6f6b999d1f5a",
+        "previewSha256": "df9b450eaaee5a7bf45a7cabcceb532d2582c93d3741587e590afbbf5436f0fa"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-venturi-wake-shear-rarity-e",
       "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
       "rarity": "Epica",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear-rarity-e.png",
-      "bytes": 22189118,
-      "sha256": "349a557e882101ead920db36228af4ea0d508bf421752cc835529a851c6157f2",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear-rarity-e.webp",
+      "bytes": 1916982,
+      "sha256": "c35fe54e18311f42c22c91d9eb20f9cad8d39c4ca60fce415374bc6b260de2a1",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear-rarity-e-text-base.png",
-      "textBaseSha256": "abc7faaa1a1bf3669c720b28cc16a9d44deab80abc0f1a74ed6f5e871f65dabb",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear-rarity-e-text-base.webp",
+      "textBaseSha256": "06bc0c35f77e5966b57c7800b4c1c07a03c7be487c5758bb322e08456f2a5754",
       "battleEffectApproved": true,
-      "kind": "wind-venturi-collapse"
+      "kind": "wind-venturi-collapse",
+      "robotAttack": {
+        "frontSha256": "c35fe54e18311f42c22c91d9eb20f9cad8d39c4ca60fce415374bc6b260de2a1",
+        "baseSha256": "06bc0c35f77e5966b57c7800b4c1c07a03c7be487c5758bb322e08456f2a5754",
+        "previewSha256": "d032a4855854e3cd03e50ad0ac915bca13f9a70c1be50b4ec9652437992512ca"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-design-20261201-aerial-venturi-wake-shear-rarity-l",
       "familyId": "weapon-design-20261201-aerial-venturi-wake-shear",
       "rarity": "Leggendaria",
       "elementId": "aerial",
-      "path": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear-rarity-l.png",
-      "bytes": 23888222,
-      "sha256": "98020c835711809de395d4e025b741ac7a00f57ca1fd6fb7e3d94442278b29f6",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear-rarity-l.webp",
+      "bytes": 2041328,
+      "sha256": "804594c2f8f6fc7112f35c551f152ede88e8d381d0ccf71cf404a0e8b7b3aa22",
       "dimensions": [
         3072,
         4608
       ],
       "defaultLocale": "en",
-      "textBase": "public/assets/fleet-weapon-fronts/weapon-design-20261201-aerial-venturi-wake-shear-rarity-l-text-base.png",
-      "textBaseSha256": "b5e4b4135b5408b13ad5ede19a7341e46e0e098017e83389897f16532963df88",
-      "integrationRequested": true,
+      "textBase": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261201-aerial-venturi-wake-shear-rarity-l-text-base.webp",
+      "textBaseSha256": "e67a703a5df31e9e24ee1a1d5348f84348576fe71f50d7f68dab7b2a601d36c7",
       "battleEffectApproved": true,
-      "kind": "wind-venturi-collapse"
+      "kind": "wind-venturi-collapse",
+      "robotAttack": {
+        "frontSha256": "804594c2f8f6fc7112f35c551f152ede88e8d381d0ccf71cf404a0e8b7b3aa22",
+        "baseSha256": "e67a703a5df31e9e24ee1a1d5348f84348576fe71f50d7f68dab7b2a601d36c7",
+        "previewSha256": "811a65944aa3ca547583726348ec6f06728115da1aa3aa33743b1cfa564fa446"
+      },
+      "visualApprovalQuote": "approvate"
     },
     {
       "id": "weapon-base-void-01",

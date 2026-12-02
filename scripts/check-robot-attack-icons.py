@@ -33,7 +33,7 @@ def main():
     cards = json.loads((ROOT / "src/fleetNext/approvedWeaponIntegration.json").read_text())["cards"]
     centers = json.loads((REFERENCES / "manifest.json").read_text())["rendering"]["centersPxAt3072Frame"]
     elements = {}
-    for element_id, name in {"plasma": "fuoco", "mineral": "terra", "ionic": "fulmine", "refrigerant": "acqua"}.items():
+    for element_id, name in {"plasma": "fuoco", "mineral": "terra", "aerial": "vento", "ionic": "fulmine", "refrigerant": "acqua"}.items():
         with Image.open(REFERENCES / "elementi" / f"{name}.png") as original:
             icon = original.convert("RGBA").resize((300, 300), Image.Resampling.LANCZOS)
         opaque = icon.getchannel("A").point(lambda alpha: 255 if alpha >= 247 else 0)
