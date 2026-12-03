@@ -1,3 +1,4 @@
+import ScoutingDraw from './ScoutingDraw.jsx';
 import LastGuardBurst from './LastGuardBurst.jsx';
 import RegenerationPulse from './RegenerationPulse.jsx';
 import {motherDisplayName} from './motherMachineCards.js';
@@ -50,7 +51,7 @@ import {arkModuleActive,arkEscorts,arkFusedEscorts,arkUnfusedEscorts,
 import {describeEffect,describeEscortEffect,describeBossPassive,effectNeedsOwnTarget,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
 import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle} from './fleetNext/collection.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
-import {createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
+import {chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
 import {generatorCardCount,generatorCoolingOwnTurns} from './fleetNext/motherGeneratorBalance.js';
 import {projectFleetSlots,fleetEventText,fleetTurnNotice,projectFleetDefense,projectMachineBerths,FLEET_PHYSICAL_VITALS,campaignFleetShipId} from './fleetNext/battlePresentation.js';
 import {TERRAIN_CATALOG} from './fleetNext/terrains.js';
@@ -632,6 +633,7 @@ export default function OfficialFleetBattle3D({
  const viewportRef=useRef(null);
  const [message,setMessage]=useState('');
  const [resolving,setResolving]=useState(false);
+ const [scouting,setScouting]=useState(null);
  const [help,setHelp]=useState(null);
  const [lastFx,setLastFx]=useState(null);
  const [trapReveal,setTrapReveal]=useState(null);
@@ -673,6 +675,17 @@ export default function OfficialFleetBattle3D({
   const id=window.setTimeout(()=>setTrapReveal(null),4200);
   return ()=>window.clearTimeout(id);
  },[trapReveal]);
+ function completeResolution(result){
+  if(result.scouting){
+   setLastFx(null);
+   setBattle(result.battle);
+   setScouting(result);
+   return;
+  }
+  setScouting(null);
+  setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
+  resolutionInProgress.current=false;setResolving(false);
+ }
  function showResult(result,selectedIndexes=[]){
   if(resolutionInProgress.current)return;
   resolutionInProgress.current=true;
@@ -696,9 +709,8 @@ export default function OfficialFleetBattle3D({
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
   resolutionTimeout.current=window.setTimeout(()=>{
-   setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
+   completeResolution(result);
    setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
-   resolutionInProgress.current=false;setResolving(false);
   },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
@@ -729,6 +741,7 @@ export default function OfficialFleetBattle3D({
  // Anche dopo la terza carta la preparazione resta aperta:
  // la barra Generatore va prenotata prima di premere ESEGUI.
  function restart(){
+  setScouting(null);
   window.clearTimeout(resolutionTimeout.current);
   resolutionInProgress.current=false;setResolving(false);
   const next=newSession();
@@ -847,7 +860,7 @@ export default function OfficialFleetBattle3D({
   const element=activeFleetElements(battle.sides.A.ships[0].id,
    battle.sides.A.ships[0].level).includes(elementalChoice)?elementalChoice:battle.sides.A.ships[0].element;
   const preparedOrder=
-   {partId,pass:battle.newGeneratorCombat?false:
+   {partId,interactiveScouting:true,pass:battle.newGeneratorCombat?false:
      (!!(elementalPrepared&&ability?.kind==='effect')||(endTurn&&chosenCards.length===0)),
     awaitingTargetSelection:!!(fromTimeout&&awaitingTargetSelection),
     activateElemental:elementalPrepared,elementalElement:element,
@@ -1211,7 +1224,7 @@ export default function OfficialFleetBattle3D({
  const boss=battle.bossId?{name:battle.bossName||'BOSS',ability:'ABILITÀ',
   description:describeBossPassive(battle.bossId)}:null;
  const readableTerrain=terrain?cardTextName(TERRAIN_CATALOG[terrain])||'TERRENO':'NEUTRO';
- const remainingTurnMs=ended?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
+ const remainingTurnMs=ended||scouting?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
  const secondsLeft=Math.ceil(remainingTurnMs/1000);
  const turnProgress=remainingTurnMs/(FLEET_TURN_SECONDS*1000);
  const myTurn=battle.turn==='A';
@@ -1224,7 +1237,10 @@ export default function OfficialFleetBattle3D({
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
     '--official-category-symbols':'url("'+ASSET_ROOT+'/fleet-ui/category-symbols.png")',
     '--live-special-back':'url("'+OFFICIAL_SPECIAL_FIXED_BACK+'")'}}>
-   <div className="space-back metal-arena live-background" aria-hidden="true"
+   {scouting&&<ScoutingDraw key={scouting.scouting.drawn} pick={scouting.scouting}
+    side={scouting.battle.sides.A} displayedCard={displayedCard}
+    onChoose={index=>completeResolution(chooseScoutingCard(scouting,index))}/>}
+   <div className="space-back metal-arena live-background"  aria-hidden="true"
     style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/arena_titanio_9x16.webp)'}}/>
    {terrain&&TERRAIN_CATALOG[terrain]&&<div className="f3d-terrain-environment"
     key={'terrain-'+terrain} data-terrain={terrain} aria-hidden="true"

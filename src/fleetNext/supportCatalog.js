@@ -1,3 +1,4 @@
+import {cartasondaArt} from './cartasonda.js';
 import {silentPrismArt} from './silentPrism.js';
 import {eliovetroArt} from './eliovetro.js';
 import {risanestroArt} from './risanestro.js';
@@ -36,10 +37,11 @@ export const SUPPORT_CATALOG=Object.freeze(SUPPORT_MODEL_DESIGNS.map(design=>{
   id:supportModelIdFor(design.shipId),name:design.name,role:design.role,
   originShipId:design.shipId,originShipName:design.name,originSlot:design.originSlot,
   shipModelId:design.shipId,templateMotherId:template.id,nativeShipModel:true,rarita:design.rarita,
-  category:'Carta navicella',visual:design.shipId==='C02'?silentPrismArt(design.rarita,'front'):
+  category:'Carta navicella',visual:design.shipId==='C03'?cartasondaArt(design.rarita,'front'):
+   design.shipId==='C02'?silentPrismArt(design.rarita,'front'):
    design.shipId==='C01'?eliovetroArt(design.rarita,'front'):
    design.shipId==='N00'?risanestroArt(design.rarita,'front'):'/assets/escorts/'+template.id+'_escort_'+(design.originSlot+1)+'.svg',
-  visualBrief:design.visualBrief,visualPlaceholder:!['N00','C01','C02'].includes(design.shipId),
+  visualBrief:design.visualBrief,visualPlaceholder:!['N00','C01','C02','C03'].includes(design.shipId),
   elementId:design.elementId,inheritedElement:false,
   independentNormalAttack:false,skillId:design.skillId,
   skillName:SUPPORT_SKILL_LABELS[design.skillId],

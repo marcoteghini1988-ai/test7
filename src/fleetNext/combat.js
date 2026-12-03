@@ -1,3 +1,5 @@
+import {scoutingDepth} from './cartasonda.js';
+import {escortRarity} from './risanestro.js';
 import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
 import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {rememberLastWeapon,prepareHolographicReplica,restoreHolographicReplica,prepareHolographicProjection,
@@ -11,7 +13,7 @@ import {strategyUnavailable,applyApprovedStrategy,restoreStrategyStates} from '.
 import {PHASE1_CATALOG} from '../phase1FleetCatalog.js';
 import {buildFleetEscorts,FLEET_ESCORT_TRAITS} from '../fleetEscortSupports.js';
 import {createIndependentFleetEscorts,compatibleLegacyFusionCount} from './supportDeployment.js';
-import {skillCount,trapsSuppressed,terrainImmunity,terrainHalf,
+import {livingSkillSupports,trapsSuppressed,terrainImmunity,terrainHalf,
  supportSkillFor,nativeSupportSlotFor,SUPPORT_SKILL_LABELS,
  effectiveSupportEnergyCost,supportNormalBoost,supportSpecialBoost,
  supportWeaponCardBoost,advanceIndependentSupportTime,
@@ -5245,13 +5247,58 @@ function finishTurn(b,ctx,events){
    {cardId:discarded,paidOwnTurn:true}));
  }
  side.turnCount++;refill(b,side);
- const extra=Math.min(2,skillCount(side,'extra-draw',b.ply));
- let drawn=0;
- for(let i=0;i<extra;i++){
+ const scouts=livingSkillSupports(side,'extra-draw',b.ply).slice(0,2).map(e=>({
+  slot:e.slot,rarity:escortRarity(e)||'Comune'
+ }));
+ const interactive=ctx.order.interactiveScouting&&b.phase==='playing'&&
+  b.sides.A.ships[0].hp>0&&b.sides.B.ships[0].hp>0;
+ return processScouting(b,ctx,events,scouts,0,interactive);
+}
+
+// Never put the candidate IDs in the public events or log.
+function takeScoutingCard(side,count,index){
+ const candidates=side.deck.splice(0,count);
+ side.hand.push(candidates.splice(index,1)[0]);
+ side.deck.push(...candidates);
+}
+function processScouting(b,ctx,events,scouts,drawn,interactive){
+ const side=b.sides[ctx.who];
+ for(let i=0;i<scouts.length;i++){
   recycleFleetDiscard(b,side);
-  if(side.deck.length){side.hand.push(side.deck.shift());drawn++;}
+  const {rarity,slot}=scouts[i];
+  const count=Math.min(side.deck.length,scoutingDepth(rarity));
+  if(!count)break;
+  if(interactive){
+   b.phase='scouting';
+   return {who:ctx.who,played:ctx.cards,nowMs:ctx.nowMs,slot,rarity,count,drawn,
+    remaining:scouts.slice(i+1)};
+  }
+  // For automatic turns prefer the highest rarity, then original deck order.
+  const rank=j=>scoutingDepth(exclusiveRarityAtLevel(card(side.deck[j]),side.ships[0].level));
+  let best=0;
+  for(let j=1;j<count;j++)if(rank(j)>rank(best))best=j;
+  takeScoutingCard(side,count,best);
+  drawn++;
  }
  if(drawn)events.push(emit(b,ctx.who,'support-draw','Pescata aggiuntiva: +'+drawn+' carte'));
+ completeFleetTurn(b,ctx,events);
+ return null;
+}
+
+export function chooseScoutingCard(result,index){
+ const pick=result?.scouting;
+ if(!pick||result.battle.phase!=='scouting'||!Number.isInteger(index)||index<0||index>=pick.count)
+  throw new RangeError('Scelta Cartasonda non valida');
+ const b=clone(result.battle),events=[...result.events];
+ takeScoutingCard(b.sides[pick.who],pick.count,index);
+ b.phase='playing';
+ const ctx={who:pick.who,cards:pick.played,nowMs:pick.nowMs};
+ const scouting=processScouting(b,ctx,events,pick.remaining,pick.drawn+1,true);
+ return {...result,battle:b,events,scouting};
+}
+
+function completeFleetTurn(b,ctx,events){
+ const side=b.sides[ctx.who];
  // La Scarica ha gia' risolto e va negli scarti: lo slot Attacco torna libero.
  side.attackSlots=(side.attackSlots||[]).map(id=>
   card(id)?.effectSpec?.type==='siphonStrike'?null:id);
@@ -5533,8 +5580,8 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage;
  side.discard.push(...ctx.cards.filter(id=>!['character','defense','terrain'].includes(cardRole(id))&&card(id)?.effectSpec?.type!=='energy'&&card(id)?.effectSpec?.type!=='dismantle'&&card(id)?.effectSpec?.type!=='systemModifier'&&card(id)?.effectSpec?.type!=='deployMachine'&&!isAuroraModule(id)&&!isLinceModule(id)&&!isPrismaModule(id)&&!isCorvoModule(id)&&!isFalcoModule(id)&&!isFalcoPreparation(id)&&!isMantaModule(id)&&!isSharkModule(id)&&!isNebulaModule(id)&&!isStormModule(id)&&!isRoyalModule(id)&&!isObsidianModule(id)&&!isObsidianPreparation(id)&&!isArkModule(id)));
  resolveNextOpponentReactions(b,ctx,events,nextWeaponHooks);
- finishTurn(b,ctx,events);
- return {ok:true,battle:b,events,shot};
+ const scouting=finishTurn(b,ctx,events);
+ return {ok:true,battle:b,events,shot,...(scouting?{scouting}:{})};
 }
 export function autoFleetTurn(b,who=b.turn){
  const side=b.sides[who],enemy=b.sides[other(who)],ownPartId=weakestPart(side)?.id;
@@ -5712,7 +5759,7 @@ export function resolvePreparedFleetTurn(battle,who,preparedOrder={},nowMs=0){
    skippedSacrifice:!!order.sacrificeEscortId&&!candidate.sacrificeEscortId};
  }
  // Nessun insieme valido: il turno passa comunque, senza consumare le carte.
- const fallback=resolveFleetNextTurn(battle,who,{partId:null,cards:[],pass:true},nowMs);
+ const fallback=resolveFleetNextTurn(battle,who,{partId:null,cards:[],pass:true,interactiveScouting:order.interactiveScouting},nowMs);
  return fallback.ok?{...fallback,invalidPrepared:full.reason,
   playedPreparedCards:0,droppedPreparedCards:requested.length}:fallback;
 }

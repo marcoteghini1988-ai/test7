@@ -1,3 +1,4 @@
+import {scoutingLines} from './cartasonda.js';
 import {prismLines} from './silentPrism.js';
 import {lastGuard} from './eliovetro.js';
 import {escortRarity,risanestroRate} from './risanestro.js';
@@ -298,7 +299,8 @@ export function describeEscortEffect(escort){
   const skills=escort.supportSkillIds||[escort.supportSkillId];
   const guard=lastGuard(escortRarity(escort));
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
-   (id==='trap-silence'?prismLines(escortRarity(escort),true).join(' '):
+   (id==='extra-draw'?scoutingLines(escortRarity(escort),true).join(' '):
+    id==='trap-silence'?prismLines(escortRarity(escort),true).join(' '):
     id==='last-shield'?'Alla distruzione cura la Madre una sola volta. Recupera '+guard.rate+'% degli HP massimi, fino a '+guard.cap+' HP.':
     id==='regeneration'?'Se attivo, durante il turno avversario cura la Madre dello '+risanestroRate(escortRarity(escort)).toFixed(2).replace('.',',')+'% dei suoi HP massimi al secondo.':SUPPORT_SKILL_DESCRIPTIONS[id]||'')).join(' ');
  }

@@ -1,3 +1,4 @@
+import {cartasondaArt} from './fleetNext/cartasonda.js';
 import {silentPrismArt} from './fleetNext/silentPrism.js';
 import {eliovetroArt} from './fleetNext/eliovetro.js';
 import {risanestroArt,escortRarity} from './fleetNext/risanestro.js';
@@ -11,6 +12,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='N00')return risanestroArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='C01')return eliovetroArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='C02')return silentPrismArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='C03')return cartasondaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);

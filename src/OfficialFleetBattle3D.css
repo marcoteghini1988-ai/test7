@@ -573,3 +573,18 @@
 }
 @keyframes prism-lock-shimmer {50%{filter:drop-shadow(0 0 6px #27ffff) brightness(1.2)}}
 @media (prefers-reduced-motion:reduce){.f3d-escort-visual .prism-lock{animation:none}}
+
+.live-escort:has(.f3d-escort-hull[src*="/cartasonda/"]) .f3d-flight-reactors,
+.live-escort:has(.f3d-escort-hull[src*="/cartasonda/"]) .f3d-flight-floor-light {visibility:hidden}
+.scouting-draw {position:absolute;inset:0;z-index:1000;pointer-events:auto;color:white;text-align:center;
+ background:linear-gradient(transparent 14%,#090521e8 23%,#10062de0 48%,transparent 58%);font-family:Arial,sans-serif}
+.scouting-draw header {position:absolute;top:148px;line-height:1.35;width:100%;font-size:14px;font-weight:bold;color:#dec5ff}
+.scouting-draw header strong,.scouting-draw header small {display:block;padding-top:3px;color:white}
+.scouting-draw header strong {font-size:16px}
+.scouting-options {position:absolute;top:328px;left:0;width:100%;display:flex;gap:9px;justify-content:center;transform:translateY(-50%)}
+.scouting-options button {position:relative;box-sizing:border-box;width:var(--scout-width);height:calc(var(--scout-width)*1.5);
+ padding:0;border:1px solid #b795e7;border-radius:7px;overflow:hidden;color:white;background:#131730;
+ filter:drop-shadow(0 0 7px #9854be);opacity:1;cursor:pointer}
+.scouting-options button>img,.scouting-options button>svg {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scouting-options button:focus-visible {outline:2px solid #ffe4a7}
+.scouting-options button small {display:block;font-size:10px;padding:6px}

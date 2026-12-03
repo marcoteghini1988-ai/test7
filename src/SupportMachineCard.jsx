@@ -1,3 +1,4 @@
+import {cartasondaArt,scoutingLines} from './fleetNext/cartasonda.js';
 import {silentPrismArt,prismLines} from './fleetNext/silentPrism.js';
 import React,{useSyncExternalStore} from 'react';
 import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
@@ -16,8 +17,17 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const guard=lastGuard(rarity);
  const bulwark=model==='C01';
  const prism=model==='C02';
- const art=prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=prism?[
+ const raven=model==='C03';
+ const art=raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=raven?[
+  [451,136,it?'CORVO CARTASONDA':'CARTASONDA RAVEN'],
+  [731,82,it?'OMBRA':'SHADOW','#dfbdff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(4,level)],
+  [3443,92,it?'PESCATA MIRATA':'SCOUTING DRAW','#dfbdff'],
+  ...scoutingLines(rarity,it).map((line,i)=>[[3640,3760,3888][i],i===2?83:85,line,'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:prism?[
   [451,136,it?'PRISMA SILENTE':'SILENT PRISM'],
   [731,82,it?'ACQUA':'WATER','#9beaff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
