@@ -23,6 +23,7 @@ import MaglioProjectileScene from './MaglioProjectileScene.jsx';
 import MetalWeaponProjectileScene from './MetalWeaponProjectileScene.jsx';
 import MetalWeaponShotAccents from './MetalWeaponShotAccents.jsx';
 import {thermalChargeForShot} from './metalWeaponBattleVisuals.js';
+import {isMetalRobotKind} from './metalRobotSpec.js';
 import {playSound} from './audio.js';
 import MagneticWeaponEffects from './MagneticWeaponEffects.jsx';
 import PrecisionWeaponEffects from './PrecisionWeaponEffects.jsx';
@@ -132,7 +133,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     origin?(origin.x-225)/225:0;
    const cue=weaponSalvoAudioCue(profile,shot,phase);
    playSound(cue.type,cue.pitchSemitones,pan,cue.level,cue.timeScale);
-   const result=requestWeaponHaptic(profile.kind,phase,profile.tier,{salvoCount:shot.salvoCount,
+   const result=requestWeaponHaptic(profile.kind,phase,profile.tier,{salvoCount:shot.salvoCount,boost:profile.boost,
     finisher:shot.finisher,salvoLast:shot.salvoLast,destroyed:shot.destroyed,jawPhase:shot.jawPhase,inductionBonusPercent:shot.inductionBonusPercent,coreStage:shot.coreChargeStage||1,comboBonus:profile.kind==='thunder-hammer'&&shot.impactIndex===1});
    if(result.status==='requested')requested=true;
    if(ref.current){ref.current.dataset.hapticStatus=result.status;
@@ -161,7 +162,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    }
    if(!shot.fires&&!shot.defenseBlocked)continue;
    if((!shot.sharedSweep||shot.sweepLead)&&(profile.kind!==FAN_FRAGMENT_KINDS.fan||shot.sweepLead))cue(profile,shot.cascadeTransfer?'transfer':'fire',start,shot);
-   cue(profile,shot.defenseBlocked?'block':(isWaterWeaponKind(profile.kind)||isCoreTargetingKind(profile.kind))&&shot.actualDamage<=0?'contact':'impact',start+profile.flightMs,shot);
+   cue(profile,shot.defenseBlocked?'block':(isMetalRobotKind(profile.kind)||isWaterWeaponKind(profile.kind)||isCoreTargetingKind(profile.kind))&&shot.actualDamage<=0?'contact':'impact',start+profile.flightMs,shot);
    if(profile.kind==='ionic-probe'&&shot.fires&&!shot.defenseBlocked&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
    if(profile.kind==='alloy-collision')cue(profile,'release',start+profile.flightMs+COLLISION_RELEASE_AFTER_MS,shot);
    if(profile.kind==='magnetic-grapple'&&['tear','release'].includes(shot.jawPhase)&&!shot.jawReleaseAfterCombo)

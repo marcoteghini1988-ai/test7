@@ -4,6 +4,7 @@ import {ionicWeaponSoundPlan} from './ionicWeaponSounds.js';
 import {chainWeaponSoundPlan} from './chainWeaponSounds.js';
 import {precisionWeaponSoundPlan} from './precisionWeaponSounds.js';
 import {maglioWeaponSoundPlan} from './maglioWeaponSounds.js';
+import {metalRobotSoundPlan} from './metalRobotAudio.js';
 const rarityNames=['common','rare','epic','legendary'];
 function baseMetalWeaponSoundPlan(type){
  if(type==='weapon_hull_destroyed')return {family:'hull',phase:'impact',tier:0,layers:[{wave:'noise',from:2300,to:230,duration:.55,gain:.13,delay:0},{wave:'sine',from:105,to:36,duration:.34,gain:.20,delay:0},{wave:'triangle',from:460,to:130,duration:.22,gain:.055,delay:.03}]};
@@ -53,6 +54,8 @@ function baseMetalWeaponSoundPlan(type){
  return {family,phase,tier,layers};
 }
 export function metalWeaponSoundPlan(type){
+ const robot=metalRobotSoundPlan(type);
+ if(robot)return robot;
  const plan=baseMetalWeaponSoundPlan(type);if(!plan)return null;
  const layers=[...plan.layers],{family,phase,tier}=plan;
  const add=(wave,from,to,duration,gain,delay=0,extra={})=>layers.push({wave,from,to,duration,gain,delay,...extra});

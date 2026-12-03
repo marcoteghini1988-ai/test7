@@ -2,6 +2,7 @@
 .live-slot[data-weapon-character="water-tracking"]{animation:weapon-energy-feedback .65s ease-out;--weapon-resource-color:#b4f1f3}
 .live-escort[data-weapon-support="storm-capacitor"]{animation:weapon-energy-feedback .65s ease-out;--weapon-resource-color:#8fdcff}
 .live-slot[data-weapon-character="command-lance"]{animation:weapon-energy-feedback .6s ease-out;--weapon-resource-color:#a6d8ff}
+.live-slot[data-weapon-character="arqevrasto"]{animation:weapon-energy-feedback .78s ease-out;--weapon-resource-color:#ffbc4d}
 .weapon-energy-contributor{position:absolute;inset:0;z-index:6;pointer-events:none;transform:translate(var(--contributor-x),-5px) scale(.92);animation:weapon-energy-contributor var(--contributor-duration,.6s) ease-out}
 .weapon-energy-contributor img{display:block;width:100%;height:100%;object-fit:contain}
 .weapon-energy-contributor[data-discarded="true"]{animation:weapon-energy-spent var(--contributor-duration,.6s) ease-in forwards}

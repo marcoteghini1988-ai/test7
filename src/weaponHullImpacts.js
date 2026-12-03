@@ -12,8 +12,12 @@ import {isBatchWeaponKind,batchBattleHullFrame} from './weaponBatchSpec.js';
 import {clamp01,weaponHullFrame} from './weaponCinematicStyle.js';
 import {isWindWeaponKind,windWeaponHullFrame} from './windWeaponSpec.js';
 import {isFireOverloadKind,fireOverloadBattleHullFrame} from './fireOverloadSpec.js';
+import {isMetalRobotKind,metalRobotHullFrame,RIVET,SHELL,IMPACTOR} from './metalRobotSpec.js';
 
 const contacts=Object.freeze({
+ [RIVET]:{kind:'peened-rivet',radius:.76,sparks:14,smoke:false},
+ [SHELL]:{kind:'local-shard-rain',radius:1,sparks:24,smoke:true},
+ [IMPACTOR]:{kind:'crushed-plate',radius:1.1,sparks:21,smoke:true},
  ...Object.fromEntries(ICE_KINDS.map(kind=>[kind,{kind:kind+'-hull-ice-contact',radius:1.15,sparks:0,smoke:false}])),
  'abyssal-compressed-water':{kind:'hydraulic-water-crown',radius:1,sparks:0,smoke:false},
  'twin-folded-water-crest':{kind:'folded-liquid-sheet-slap',radius:.85,sparks:0,smoke:false},
@@ -83,6 +87,7 @@ export function weaponHullImpactProfile(profile,shot){
 // Live ship motion and the contact canvas consume the same pose, including
 // the smaller intermediate salvo kicks. Passing light cannot erase a recoil.
 export function weaponImpactHullFrame(profile,shot,age,{reduced=false}={}){
+ if(isMetalRobotKind(profile.kind))return metalRobotHullFrame(profile,shot,age,reduced);
  if(isIceWeaponKind(profile.kind))return iceWeaponHullFrame(profile,shot,age,{reduced});
  if(isWaterWeaponKind(profile.kind))return waterWeaponHullFrame(profile,shot,age,{reduced});
  if(isWindWeaponKind(profile.kind))return windWeaponHullFrame(profile,shot,age,{reduced});

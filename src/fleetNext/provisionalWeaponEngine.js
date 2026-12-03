@@ -107,7 +107,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   if(hit.ignoreOrdinaryDefenses)ctx.iceNeedlePiercing=true;
   const beforeHp=target.unit.hp,previousOverflow=ctx.trackWeaponOverflow;
   ctx.trackWeaponOverflow=m.weaponProfile?.pattern==='cascade-piercer';
-  const actual=side.fireBlocked||side.fireDisabledUntil>b.ply||power<=0?
+  const inhibited=side.fireBlocked||side.fireDisabledUntil>b.ply||power<=0;
+  const actual=inhibited?
    {damage:0,target}:h.linceHit(b,ctx,events,target,power,m.sourceCardId,order,
     !!hit.ignoreCover,hit.ignoreOrdinaryDefenses?99:0);
   ctx.iceNeedlePiercing=priorPiercing;ctx.attackElement=old;ctx.activeWeaponMachineId=priorMachine;
@@ -121,7 +122,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   }
   impacts.push({index:n+1,nominalDamage:nominal,actualDamage:damage,defenseBlocked:!!actual.blocked,
    ...(m.weaponProfile?.pattern==='character-turret'?{appliedPower:power,
-    projectileEmitted:!(side.fireBlocked||side.fireDisabledUntil>b.ply||power<=0),characterBonus:n>0}:{}),
+    projectileEmitted:!inhibited,characterBonus:n>0}:{}),
+   ...(m.weaponProfile?.pattern==='metal-base-shot'?{projectileEmitted:!inhibited}:{}),
    targetKind:kind,targetId:unit?.id||null,destroyed:kind==='part'?enemy.ships[0].hp<=0:!!unit?.destroyed});
   return {damage,target:actual.target||target,beforeHp,excessDamage:actual.excessDamage||0};
  };

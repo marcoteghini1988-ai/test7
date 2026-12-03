@@ -3727,6 +3727,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
    cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
    pattern,hitCount:impacts.length,impacts,actualDamage:actual,
    ...(pattern==='character'?{characterBonusActive:!!charActive,characterBonusPercent:p.bonusPercent||0,characterCardId:charActive?commander.id:null}:{}),
+   ...(pattern==='character-health'&&charActive?{characterCardId:commander.id}:{}),
    energyCardsSeen:energy,energyChargesSeen:charges,energyConsumed,
    ...(paidTier?{energyTier:tier,energySpent:energyConsumed}:{}),
    ...(pattern==='induction'?{inductionMode,inductionBonusPercent}:{}),

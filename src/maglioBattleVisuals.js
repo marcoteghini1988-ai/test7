@@ -13,9 +13,10 @@ import {thermalFireEffectProfile,thermalFireVariant} from './thermalFireSpec.js'
 // I colpi visualizzati provengono dal motore: la rarità cambia la finitura,
 // mai il numero di danni o di bersagli deciso dalla Carta Arma.
 import {projectMachineBerths} from './fleetNext/battlePresentation.js';
-import {ALL_WEAPON_BY_ID,WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
+import {ALL_WEAPON_BY_ID,CURRENT_WEAPON_BY_ID,WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
 import {windWeaponVariant,windWeaponEffectProfile} from './windWeaponSpec.js';
 import {metalWeaponEffectProfile} from './metalWeaponBattleVisuals.js';
+import {metalRobotKind,metalRobotEffect,RIVET_GAP_MS} from './metalRobotSpec.js';
 import {chainWeaponEffectProfile} from './chainWeaponBattleVisuals.js';
 import {precisionWeaponEffectProfile,cascadeImpactPresentation} from './precisionWeaponBattleVisuals.js';
 import {ionicWeaponEffectProfile} from './ionicWeaponBattleVisuals.js';
@@ -89,6 +90,8 @@ export function weaponEffectProfile(id,shot){
    sound:{charge:'maglio_charge_'+['common','rare','epic','legendary'][tier],
    fire:'maglio_fire_'+['common','rare','epic','legendary'][tier],
    impact:'maglio_impact_'+['common','rare','epic','legendary'][tier]}}:{sound:null}),
+  // Arqevrasto reads the playable HP values, including for older replays.
+  ...metalRobotEffect(CURRENT_WEAPON_BY_ID[id]||definition,tier,shot),
   ...metalWeaponEffectProfile(id),...chainWeaponEffectProfile(id,shot),...precisionWeaponEffectProfile(id,shot),...ionicWeaponEffectProfile(id),...coreThunderEffectProfile(id,shot),...probeHammerEffectProfile(id,shot),...commandLanceEffectProfile(id),...stormCapacitorEffectProfile(id),...batchWeaponEffectProfile(id,shot),...fireOverloadEffectProfile(id,shot),...thermalFireEffectProfile(id,shot),...fanFragmentEffectProfile(id),...coreTargetingEffectProfile(id,shot),...waterWeaponEffectProfile(id,shot),...windWeaponEffectProfile(id,shot,definition),...iceWeaponEffectProfile(id,tier),...antilightEffectProfile(id),...shadowEffectProfile(id)
  };
  const salvo=approvedWeaponSalvo(id);
@@ -126,7 +129,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -155,6 +158,14 @@ function weaponEventPresentation(events=[]){
     targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
+  }else if(metalRobotKind(event.cardId)&&['weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){
+   const start=nextAction()+weaponEffectProfile(event.cardId).chargeMs;
+   for(const [impactIndex,hit] of (event.impacts||[]).entries()){
+    const emitted=hit.projectileEmitted??(hit.actualDamage>0||hit.defenseBlocked);
+    if(!emitted||!hit.targetKind||!hit.targetId)continue;
+    shots.push({...event,...hit,impactIndex,visualGroupId:event.who+':'+eventIndex,
+     delayMs:start+impactIndex*RIVET_GAP_MS,fires:!hit.defenseBlocked});
+   }
   }else if(['weapon-multi-shot','weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)||
    (event.kind==='next-weapon-shot'&&waterWeaponVariant(event.cardId))){
    const earth=earthEffectProfile(event.cardId)?earthShotDetails(events,event,eventIndex):null;

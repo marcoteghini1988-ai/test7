@@ -1836,7 +1836,97 @@
     "src/gravityShots.js",
     "src/gravityFields.js"
   ],
-  "proposedFamilies": [],
+  "proposedFamilies": [
+    {
+      "familyId": "weapon-designed-metallic-rivetti-magnetici",
+      "kind": "magnetic-rivet",
+      "label": "Batteria di Rivetti Magnetici",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-rivetti-magnetici",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-designed-metallic-rivetti-magnetici-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-metallic-rivetti-magnetici-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-rivetti-magnetici-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Tre rivetti con teste flangiate seguono curve magnetiche separate verso i bersagli della salva.",
+        "contact": "La testa si schiaccia e lascia un punto di metallo sulla corazza. Ogni Difesa respinge solo il rivetto intercettato.",
+        "material": "Acciaio tornito e limatura azzurra.",
+        "sound": "Tre scatti a 365 ms di distanza e un tintinnio di acciaio per ogni contatto."
+      },
+      "status": "preview-awaiting-author-review"
+    },
+    {
+      "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "kind": "shrapnel-seed",
+      "label": "Obice a Pioggia di Schegge",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-obice-pioggia-schegge",
+          "rarity": "Comune"
+        },
+        {
+          "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-r",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-obice-pioggia-schegge-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Una capsula scanalata si solleva, apre i petali e libera una pioggia di schegge convergenti.",
+        "contact": "Tutte le schegge arrivano insieme sullo stesso scafo o sullo scudo. Il danno si applica una volta.",
+        "material": "Involucro metallico sfaccettato e schegge incandescenti.",
+        "sound": "Lancio sordo, apertura in quota e crepitio sul singolo impatto."
+      },
+      "status": "preview-awaiting-author-review"
+    },
+    {
+      "familyId": "weapon-designed-metallic-impatto-comandante",
+      "kind": "arqevrasto-impactor",
+      "label": "Impattatore di Arqevrasto",
+      "elementId": "metallic",
+      "cards": [
+        {
+          "id": "weapon-designed-metallic-impatto-comandante",
+          "rarity": "Rara"
+        },
+        {
+          "id": "weapon-designed-metallic-impatto-comandante-rarity-e",
+          "rarity": "Epica"
+        },
+        {
+          "id": "weapon-designed-metallic-impatto-comandante-rarity-l",
+          "rarity": "Leggendaria"
+        }
+      ],
+      "identity": {
+        "motionAndShape": "Un corpo corazzato con due pennoni rossi accelera verso lo scafo. Il bonus del Comandante accende una o due fasce, secondo gli HP persi dalla Madre.",
+        "contact": "Compressione della corazza con un solo rinculo assiale e scaglie di metallo.",
+        "material": "Metallo scuro con superfici avorio, bande dorate e insegne cremisi.",
+        "sound": "Uno o due innesti per il bonus, rombo crescente e colpo basso di metallo pieno."
+      },
+      "status": "preview-awaiting-author-review"
+    }
+  ],
   "pendingVariants": [
     {
       "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",

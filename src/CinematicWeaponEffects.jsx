@@ -3,6 +3,7 @@ import {antilightFlightPoint} from './antilightPiercerRenderer.js';
 import {isCoreTargetingKind,coreTargetingVisualHit} from './coreTargetingSpec.js';
 import {isWaterWeaponKind,waterWeaponVisualHit} from './waterWeaponSpec.js';
 import {isIceWeaponKind} from './iceWeaponSpec.js';
+import {IMPACTOR} from './metalRobotSpec.js';
 import {iceFlightPoint} from './iceWeaponRenderer.js';
 import {waterWeaponFlightPoint} from './waterWeaponRenderer.js';
 import {isWindWeaponKind} from './windWeaponSpec.js';
@@ -58,6 +59,10 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
    motion:target.getAttribute('data-weapon-motion'),light:target.getAttribute('data-weapon-light'),
    hull:target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target,opacity:(target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target).style.opacity}));
   for(const entry of entries){entry.target=combatTargetElement(root,entry.shot);
+   if(entry.profile.kind===IMPACTOR&&entry.profile.boost){
+    const mother=root.querySelector('[data-fleet-side="'+entry.shot.who+'"] .official-mother');
+    entry.chargeHull=mother?boardHullPoint(mother,board):null;
+   }
    if(entry.profile.kind==='wind-pressure-collision'&&entry.shot.allyShipId){
     const side=root.querySelector(`[data-fleet-side="${entry.shot.who}"]`);
     entry.ally=ships.find(ship=>side?.contains(ship.target)&&

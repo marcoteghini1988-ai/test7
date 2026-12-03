@@ -1,4 +1,5 @@
 import {CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
+import {IMPACTOR,isMetalRobotKind} from './metalRobotSpec.js';
 import React,{useEffect,useRef} from 'react';
 import {card,cardDisplayFacePath} from './fleetNext/rules.js';
 import {isTrapCard} from './fleetNext/simpleEffects.js';
@@ -19,6 +20,11 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
   const schedule=(time,fn)=>timers.push(window.setTimeout(fn,Math.max(0,time-(performance.now()-startedAt))));
   const mark=(element,key,value)=>{if(!element)return;const attr='data-weapon-'+key;if(!restore.has(element))restore.set(element,new Map());const old=restore.get(element);if(!old.has(attr))old.set(attr,element.getAttribute(attr));element.setAttribute(attr,value);};
   const slots=[...root.querySelectorAll('[data-fleet-card-slot]')];
+  for(const p of paths.filter(p=>p.profile.kind===IMPACTOR&&p.profile.boost)){
+   const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId);
+   schedule(p.start-p.profile.chargeMs,()=>mark(slot,'character','arqevrasto'));
+   schedule(p.start+160,()=>mark(slot,'character','idle'));
+  }
   for(const p of paths.filter(p=>p.profile.kind===FAN_FRAGMENT_KINDS.fragment&&p.shot.discardCharge)){
    const pile=p.shot.who==='A'?root.querySelector('.fleet-card-pile--discard'):null,charge=p.shot.discardCharge,at=Math.max(0,p.start-p.profile.chargeMs);
    schedule(at,()=>{mark(pile,'discard','counted');mark(pile,'discard-strategies',String(charge.attackCards));mark(pile,'discard-fire',String(!!charge.energyMatched));});
@@ -46,6 +52,7 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId),at=Math.max(0,p.start-p.profile.chargeMs);
    schedule(at,()=>mark(slot,'character','water-tracking'));schedule(p.start+420,()=>mark(slot,'character','idle'));
   }
+  const defendedShots=new Set();
   for(const event of events){
    const sourceId=event.sourceWeaponCardId||event.cardId,profile=weaponEffectProfile(sourceId);
    const paidTier=card(sourceId)?.effectSpec?.weaponProfile?.energyCostPerTier>0;
@@ -84,7 +91,14 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    const defender=event.who==='A'?'B':'A',source=event.defenseSource;
    const slot=slots.find(s=>s.dataset.fleetCardSlot.startsWith(defender+'-')&&source&&s.dataset.cardSource===source)||slots.find(s=>s.dataset.fleetCardSlot.startsWith(defender+'-')&&s.dataset.cardId===(event.defenseCardId||event.cardId))||(isTrapCard(card(event.defenseCardId||event.cardId))?slots.find(s=>s.dataset.fleetCardSlot===defender+'-2'):null);
    const phase=event.kind==='pierce'?'bypassed':event.kind==='block'?'protected':'removed';
-   const at=event.kind==='weapon-break-defense'?first.start-180:first.start+first.profile.flightMs;
+   let contact=first;
+   if(event.kind==='block'&&isMetalRobotKind(profile.kind)){
+    contact=matching.find(p=>p.shot.defenseBlocked&&!defendedShots.has(p)&&
+      (!event.targetId||p.shot.targetId===event.targetId));
+    if(!contact)continue;
+    defendedShots.add(contact);
+   }
+   const at=event.kind==='weapon-break-defense'?first.start-180:contact.start+contact.profile.flightMs;
    schedule(at,()=>mark(slot,'defense',phase));schedule(at+800,()=>mark(slot,'defense','idle'));
   }
   return ()=>{timers.forEach(clearTimeout);contributors.forEach(face=>face.remove());for(const [el,attrs]of restore)for(const [key,old]of attrs)old===null?el.removeAttribute(key):el.setAttribute(key,old);};

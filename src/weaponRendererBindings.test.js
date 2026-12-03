@@ -13,6 +13,7 @@ test('Live weapon renderers contain no unbound identifiers',()=>{
   'WeaponSalvoCardMarks.jsx','WeaponCardInteractions.jsx','IonicWeaponProjectileScene.jsx',
   'approvedProjectileEffects.js','ionicWeaponBattleVisuals.js','ionicWeaponSounds.js',
   'weaponKinematics.js','weaponCinematicRenderer.js',
+  'metalRobotSpec.js','metalRobotAudio.js','metalRobotMeshes.js','metalRobotRenderer.js',
   'weaponCinematicStyle.js','weaponHullImpacts.js','weaponSalvoAudio.js','maglioPerspectiveRenderer.js',
   'metalWeaponSounds.js','weaponHaptics.js','CoreThunderCardState.jsx','coreThunderRenderer.js',
   'coreThunderAudio.js','coreThunderBattleVisuals.js','coreThunderSpec.js','CardTextLayer.jsx',

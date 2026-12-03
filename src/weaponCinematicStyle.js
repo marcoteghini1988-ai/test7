@@ -4,7 +4,9 @@ import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
 // Ogni riga corrisponde a una variante già approvata e a una dinamica diversa.
 import {ICE_MOTIFS,isIceWeaponKind} from './iceWeaponSpec.js';
 import {WATER_MOTIFS} from './waterWeaponSpec.js';
+import {METAL_MOTIFS} from './metalRobotSpec.js';
 const motifs=Object.freeze({
+ ...METAL_MOTIFS,
  ...WATER_MOTIFS,
  'incandescent-core-orb':['rolling-furnace-flame','rolling-furnace-double-fold','rolling-furnace-deep-convection','rolling-furnace-white-heart'],
  'pyroclastic-targeting-bolt':[null,'steering-pyroclastic-flame-crest','steering-pyroclastic-layered-crest','steering-pyroclastic-double-curl-crest'],

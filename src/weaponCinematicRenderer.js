@@ -29,6 +29,8 @@ import {CORE_KIND,coreFrame} from './coreThunderSpec.js';
 import {Vector3} from 'three';
 import {boardPointToWorld,worldPointToBoard} from './maglioProjectile3D.js';
 import {thermalChargeForShot} from './metalWeaponBattleVisuals.js';
+import {isMetalRobotKind} from './metalRobotSpec.js';
+import {drawMetalRobot} from './metalRobotRenderer.js';
 import {cinematicStyle,clamp01,weaponVisualSeed,seededUnit,weaponTravelProgress} from './weaponCinematicStyle.js';
 import {weaponFlightFrame} from './weaponKinematics.js';
 import {weaponHullImpactProfile,weaponImpactHullFrame,weaponHullContactPoint,
@@ -623,6 +625,10 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
+ if(isMetalRobotKind(p.kind)){
+  const contact=contactPose?weaponHullContactPoint(e.to,contactPose):e.to;
+  drawMetalRobot(floor,air,e,elapsed,contact,reduced);return;
+ }
  if(p.kind===ANTILIGHT_KIND){drawAntilight(air,e,elapsed,reduced,contactPose);return;}
  if(isWindWeaponKind(p.kind)){const point=weaponHullContactPoint(e.to,contactPose||{x:0,y:0,lift:0});
   drawWindWeaponFlight(air,p,e.shot,elapsed,e.from,e.to,{reduced});

@@ -2,6 +2,7 @@ import {Vector3} from 'three';
 import {boardPointToWorld} from './maglioProjectile3D.js';
 import {approvedWeaponSalvo} from './fleetNext/approvedWeaponSalvos.js';
 import {weaponTravelProgress,clamp01} from './weaponCinematicStyle.js';
+import {isMetalRobotKind,metalRobotKind,RIVET,SHELL,IMPACTOR} from './metalRobotSpec.js';
 
 function seedOf(shot){
  let n=2166136261;
@@ -16,17 +17,25 @@ export function weaponLaunchOrigin(shot){
  const index=shot.sharedSweep?0:anchor?(shot.impactIndex||0):(shot.salvoIndex??shot.impactIndex??0);
  const port=anchor?(shot.impactIndex||0)===0?0:4:(index*2+(seed%5))%5;
  const x=26+((seed+index*163)%398);
- const y=812;
+ const y=metalRobotKind(shot.cardId)?860:812;
  return {x:shot.who==='A'?x:450-x,y:shot.who==='A'?y:800-y,
   edge:shot.who==='A'?'player-launch-band':'opponent-launch-band',port};
 }
 export function weaponContactPoint(base,shot){
+ if(shot.defenseBlocked&&metalRobotKind(shot.cardId)){
+  return {...base,y:base.y+(shot.who==='A'?1:-1)*Math.max(12,base.radius*.64||12)};
+ }
+ if(metalRobotKind(shot.cardId)===RIVET){
+  const spread=Math.min(9,base.radius*.28||6);
+  return {...base,x:base.x+spread*((shot.impactIndex??1)-1)};
+ }
  if((shot.salvoCount||1)<=1)return base;
  const index=shot.salvoIndex||0,count=shot.salvoCount,angle=index*2.399963,
   radius=Math.min(10,(base.radius||22)*.31)*(shot.finisher?.2:.6+.4*index/Math.max(1,count-1));
  return {...base,x:base.x+Math.cos(angle)*radius,y:base.y+Math.sin(angle)*radius*.65};
 }
 function curvePosition(from,to,shot,t,camera,kind){
+ if(isMetalRobotKind(kind))return metalRobotPosition(from,to,kind,t,camera);
  const u=weaponTravelProgress(kind,t),a=boardPointToWorld(from,camera),b=boardPointToWorld(to,camera);
  const axis=b.clone().sub(a).normalize(),side=new Vector3(axis.z,0,-axis.x),length=a.distanceTo(b);
  const style=shot.salvoStyle||approvedWeaponSalvo(shot.cardId)?.style||'piston';
@@ -52,6 +61,22 @@ function curvePosition(from,to,shot,t,camera,kind){
  }
  p.addScaledVector(side,spread);p.y+=height;
  return p;
+}
+
+// Use the same path for the meshes, the reflected light and the wake.
+// The shell rises clear of the floor, then drops its load on one hull.
+export function metalRobotPosition(from,to,kind,t,camera){
+ const u=kind===IMPACTOR?.59*t+.41*t**3:t;
+ const sign=from.x<225?1:-1;
+ const arc=Math.sin(Math.PI*u);
+ // Curve inward on a flank; take a shallower arc if crossing to the
+ // opposite flank so that even the opened shell stays inside the board.
+ const clearance=(from.x*.4+to.x*.6-225)*sign;
+ const bend=kind===SHELL?Math.min(98,90-clearance):kind===RIVET?64*Math.cos(u*2.5):12;
+ const point=boardPointToWorld({x:from.x+(to.x-from.x)*u+sign*bend*arc,
+  y:from.y+(to.y-from.y)*u},camera);
+ point.y+=(kind===SHELL?2.6:kind===RIVET?.51:.39)*arc;
+ return point;
 }
 // Position, tangent, orientation and nose use ONE curve in every renderer.
 // Rotating the projectile around its own axis cannot move its nose off target.
