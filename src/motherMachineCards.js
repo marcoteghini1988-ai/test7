@@ -135,6 +135,14 @@ const cardTexts=Object.freeze({
   it:multiWeaponText('it','MANTA IONICA',cardTextIt.elements,
    'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO')
  }),
+ L01:Object.freeze({
+  en:multiWeaponText('en','ROYAL ECLIPSE',cardTextEn.elements,
+   'ROYAL CROWN  ·  RED-GOLD PHOTON RAIN','DIAMOND BREAK  ·  CRYSTAL METEOR',
+   'GREEN CYCLONE  ·  SWIRLING GREEN SPARKS','ECLIPSE JUDGMENT  ·  TRIPLE-SPIRAL BEAM'),
+  it:multiWeaponText('it','ECLISSE REALE',cardTextIt.elements,
+   'CORONA REALE  ·  PIOGGIA DI FOTONI ROSSO-ORO','ROTTURA DEI DIAMANTI  ·  METEORITE DI CRISTALLI',
+   'CICLONE VERDE  ·  TURBINE DI SCINTILLE VERDI','GIUDIZIO ECLISSI  ·  RAGGIO A TRE SPIRALI')
+ }),
  E02:Object.freeze({
   en:multiWeaponText('en','VORTILUCE',cardTextEn.elements,
    'DARK RAIN  ·  VIOLET ENERGY STARS','GREEN WAVES  ·  PARALLEL ENERGY WAVES','MAGNETIC RUPTURE  ·  RED-VIOLET BEAM'),
@@ -176,7 +184,10 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
  const r04=shipId==='R04';
  const r04Tier=rarita==='Leggendaria'?[444,738,2865,3210,4375]:
   rarita==='Epica'?[340,660,2795,3165,4370]:[340,660,2815,3165,4370];
- const effect=t.weaponCount===3?
+ const effect=t.weaponCount===4?
+  [...lines.slice(0,4).map((line,i)=>field(line,3344+i*109,73)),
+   field(lines[4],3831,70,true),field(lines[5],3950,70,true)]:
+  t.weaponCount===3?
   [field(lines[0],3410,75),field(lines[1],3540,75),field(lines[2],3670,75),
    field(lines[3],3830,70,true),field(lines[4],3955,70,true)]:
   t.weaponCount===2?
@@ -196,8 +207,14 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
    field(t.name,r04?r04Tier[0]:452,132,false,1600),
    {...field(element,r04?r04Tier[1]:726,74,false,1250),color:model.elementInk},
    field(t.category,r04?r04Tier[2]:2928,83,false,970),
-   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),r04?r04Tier[3]:t.weaponCount===3?3220:3250,94),
+   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),r04?r04Tier[3]:t.weaponCount===4?3185:t.weaponCount===3?3220:3250,94),
    ...effect,
    field(t.rarity[rarita],r04?r04Tier[4]:4249,102,false,850)
   ])});
+}
+
+export function motherDisplayName(ship,locale='en'){
+ if(ship.id!=='L01')return ship.name;
+ const catalog=cardTexts.L01;
+ return (locale==='it'?catalog.it:catalog.en).name;
 }

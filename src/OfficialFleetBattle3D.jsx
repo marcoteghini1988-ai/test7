@@ -1,3 +1,5 @@
+import {motherDisplayName} from './motherMachineCards.js';
+import {getCardTextLocale} from './cardTextLocale.js';
 import {EarthSlotCrust} from './EarthBattleEffects.jsx';
 import ShadowBatchBattleEffects,{AttachedShadowDrones} from './ShadowBatchBattleEffects.jsx';
 // Eclissi Stellare: nuovo motore tattico, PLANCIA 3D ORIGINALE invariata.
@@ -303,7 +305,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     </button>;
    })}
   </div>
-  <span className="live-fleet-caption">{mother.name+' · '+
+  <span className="live-fleet-caption">{motherDisplayName(mother,getCardTextLocale())+' · '+
    unit.escorts.filter(activeEscort).length+' supporti'+
    ((unit.reserveEscorts||[]).length?' · '+unit.reserveEscorts.length+' in riserva':'')}</span>
  </div>;
@@ -427,7 +429,7 @@ function OriginalFleetBar({side,unit,nickname,ply=0}){
     data-rarity={rarity} data-status={hp<=0?'destroyed':hp/max<=.25?'critical':'operational'}
     style={{'--rarity-frame':frame}}
     title={(ship.name||'Navicella')+' · '+hp+'/'+max+' HP · '+rarity}>
-    <span className="f3d-ship-name"><FleetHullMark mother={isMother}/><span className="f3d-ship-title">{ship.name||'Navicella'}</span></span>
+    <span className="f3d-ship-name"><FleetHullMark mother={isMother}/><span className="f3d-ship-title">{(isMother?motherDisplayName(ship,getCardTextLocale()):ship.name)||'Navicella'}</span></span>
     <i className="live-unit-health" role="meter" aria-label={'HP '+(ship.name||'Navicella')}
      aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(hp,max)}>
      <b style={{width:pct(hp,max)+'%'}}/><em>{hp}<span aria-hidden="true"> / </span><span className="f3d-hp-max">{max}</span></em>
@@ -1541,7 +1543,7 @@ export default function OfficialFleetBattle3D({
       Il ritiro delle macchine proprie è disabilitato
      </p>}
     {royalActive&&<p className="f3d-royal-readout">
-     <b>Eclisse Reale</b>{' · '+
+     <b>{motherDisplayName(player.ships[0],getCardTextLocale())}</b>{' · '+
       (player.escorts.some(e=>e.royalCrown&&e.hp>0&&!e.destroyed)?
        'Corona Unita operativa':'Due supporti e ordini coordinati')}
      {player.fusionLimit>0&&' · Fusione '+player.fusionsUsed+'/'+player.fusionLimit}

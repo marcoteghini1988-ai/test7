@@ -43,11 +43,36 @@ function HullPlating({side,vessel,upgrade}){
  </g>;
 }
 
+function RoyalGroundArt({side,src,onLoad}){
+ const id='royal-'+useId().replace(/[^a-z0-9_-]/gi,'');
+ const rear=side==='player';
+ const paws=rear?[[237,861,151],[763,861,151],[151,756,78],[849,756,78]]
+  :[[186,818,145],[814,818,145],[340,723,82],[660,723,82]];
+ return <>
+  <defs>
+   <radialGradient id={id}><stop stopColor="#060410"/><stop offset=".62" stopColor="#070410" stopOpacity=".85"/><stop offset="1" stopOpacity="0"/></radialGradient>
+   <radialGradient id={id+'-flare'}><stop stopColor="#fffceb"/><stop offset=".19" stopColor={rear?'#ffe17e':'#eb7dff'}/><stop offset="1" stopColor={rear?'#f90':'#8c33ff'} stopOpacity="0"/></radialGradient>
+  </defs>
+  <g fill={'url(#'+id+')'}>
+   <ellipse cx="500" cy={rear?774:752} rx="455" ry="113" opacity=".79"/>
+   {paws.map(([x,y,r])=><ellipse key={x} cx={x} cy={y} rx={r} ry="43"/>)}
+  </g>
+  <image href={src} width="1000" height="1000" onLoad={onLoad}/>
+  <g transform={rear?'translate(501 379)':'translate(501 528)'} className="royal-engine">
+   {rear&&<g className="royal-iris">{Array.from({length:8},(_,i)=>
+    <path key={i} d="M0 -42 Q16 -41 27 -32 L11 -26 Q8 -34 0 -42" transform={'rotate('+i*45+')'} fill="#e79a32" stroke="#ffd990" strokeWidth="1.5"/>
+   )}</g>}
+   <circle className="royal-flare" r={rear?76:47} fill={'url(#'+id+'-flare)'}/>
+  </g>
+ </>;
+}
+
 export function ShipArtwork({side,vessel,onLoad,...props}){
  const facing=side==='player'?'player_to_enemy':'enemy_to_player';
  const machineArt=motherMachineBattleArt(vessel.id,vessel.rarita||vessel.rarity,side,ASSET_ROOT);
  if(machineArt)return <g {...props}>
-  <image href={machineArt} width="1000" height="1000" onLoad={onLoad}/>
+  {vessel.id==='L01'?<RoyalGroundArt side={side} src={machineArt} onLoad={onLoad}/>:
+   <image href={machineArt} width="1000" height="1000" onLoad={onLoad}/>}
  </g>;
  const format=WEBP_HULLS.has(vessel.id)?'webp':'png',upgrade=shipEvolution(vessel.id,vessel.level);
  return <g {...props}>
