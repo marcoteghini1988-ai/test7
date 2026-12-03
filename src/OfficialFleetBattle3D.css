@@ -521,7 +521,7 @@
 .es-math-scope .f3d-approved-layout .live-fighter--player .live-escort.f3d-hologram-position{top:-22px}
 /* These hulls include their own weapons and propulsion. Keep the mounted
    muzzle anchors in the layout and the flight shadow on the arena. */
-.official-mother:is([data-mother-model="C02"],[data-mother-model="C03"],[data-mother-model="R01"],[data-mother-model="E01"])
+.official-mother:is([data-mother-model="C02"],[data-mother-model="C03"],[data-mother-model="R01"],[data-mother-model="E01"],[data-mother-model="E02"])
  :is(.integrated-mount,.f3d-flight-reactors,.f3d-flight-floor-light){
  visibility:hidden;
 }

@@ -135,6 +135,12 @@ const cardTexts=Object.freeze({
   it:multiWeaponText('it','MANTA IONICA',cardTextIt.elements,
    'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO')
  }),
+ E02:Object.freeze({
+  en:multiWeaponText('en','VORTILUCE',cardTextEn.elements,
+   'DARK RAIN  ·  VIOLET ENERGY STARS','GREEN WAVES  ·  PARALLEL ENERGY WAVES','MAGNETIC RUPTURE  ·  RED-VIOLET BEAM'),
+  it:multiWeaponText('it','VORTILUCE',cardTextIt.elements,
+   'PIOGGIA SCURA  ·  STELLE DI ENERGIA VIOLA','ONDE VERDI  ·  ONDE DI ENERGIA A PETTINE','ROTTURA MAGNETICA  ·  RAGGIO ROSSO-VIOLA')
+ }),
  E01:Object.freeze({
   en:multiWeaponText('en','NEFELARCA',cardTextEn.elements,
    'SOLAR CORONA  ·  RED PLASMA FAN','PRISMATIC CORE  ·  FACETED LIGHT','VECTOR ARC  ·  GREEN-GOLD LIGHTNING'),
