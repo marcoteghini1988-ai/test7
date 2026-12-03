@@ -37,8 +37,8 @@ la Leggendaria descrive la Scarica Combinata. Il motore attuale applica ancora
 un solo colpo del Generatore per prenotazione: la scelta del secondo bersaglio,
 la risoluzione dei due attacchi e i relativi effetti in battaglia vanno
 progettati e collaudati nella fase successiva concordata con l'autore.
-Le illustrazioni fronte/retro sono conservate, ma le immagini del modello
-in battaglia non sono state sostituite in questo inserimento della carta.
+Dal 3 dicembre 2026 la battaglia usa le otto viste ricavate dalle quattro
+tavole approvate. La Home usa il retro Comune.
 
 ## Verifica
 

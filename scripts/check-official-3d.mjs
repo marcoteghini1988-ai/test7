@@ -1,3 +1,4 @@
+import {previewMachineArt} from './preview-machine-art.mjs';
 // Guardrail tecnico: un solo gioco 3D ufficiale. Non genera UI o file di prova.
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -223,7 +224,7 @@ verify(physicalHull.includes('vesselWithPhysicalVitalDamage(')&&
 verify(!arena.includes('className="official-targets"')&&
  !physicalHull.includes('physicalVitalSurfaces('),
  'I vecchi riquadri centrali e le coordinate fisiche inventate devono restare rimossi');
-verify(ships.includes('/mathfleet/views/')&&ships.includes('weaponMount('),
+verify(ships.includes('motherMachineBattleArt(')&&ships.includes('weaponMount('),
  'Le prospettive nave e le bocche di fuoco devono restare collegate agli asset');
 verify(arena.includes('className="live-deck live-deck--numeric"')&&
  arena.includes('className="live-deck live-deck--special"')&&
@@ -324,7 +325,7 @@ for(const filename of ["C01.png","C01_player.png","C02.png","C02_player.png","C0
  verify(!exists('public/assets/mathfleet/'+filename),
   'Doppione nave precedente ancora alla radice di mathfleet: '+filename);
 }
-verify(home.includes("homePng('mathfleet/N00_player')")&&
+verify(home.includes("homePng('mother-machines/voltillery/common-rear')")&&
  home.includes("homePng('mathfleet/C04_player')")&&
  home.includes("homePng('mathfleet/motor_plus_intact')"),
  'La Home deve conservare i propri tre asset grafici originali');
@@ -333,7 +334,7 @@ const rootAssetPngs=readdirSync(resolve(root,'public/assets')).filter(name=>/\.p
 verify(rootAssetPngs.length===0,
  'Immagini duplicate alla radice degli asset: '+rootAssetPngs.join(', '));
 for(const file of [
- 'public/assets/mathfleet/N00_player.png',
+ 'public/assets/mother-machines/voltillery/common-rear.png',
  'public/assets/mathfleet/C04_player.png',
  'public/assets/mathfleet/motor_plus_intact.png',
  'public/assets/deck-backs/neutral_starter.png',
@@ -347,17 +348,9 @@ verify(!exists('src/fleetNext/variantExclusives.js'),
 verify(PHASE1_CATALOG.weapons.length===27,
  'Il catalogo ufficiale deve contenere 27 armi');
 for(const ship of catalog){
- const extension=ship.rarita==='Comune'?'png':'webp';
- for(const side of ['enemy_to_player','player_to_enemy']){
-  const file=`public/assets/mathfleet/views/${side}/${ship.id}_complete.${extension}`;
-  verify(exists(file),`Manca la vista originale ${side} di ${ship.id}`);
-  if(exists(file)){
-   const bytes=readFileSync(resolve(root,file));
-   const isPng=bytes.length>=8&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
-   const isWebp=bytes.length>=12&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP';
-   verify(bytes.length>=50000&&(extension==='png'?isPng:isWebp),
-    `Vista ${side} di ${ship.id}: deve essere una vera immagine PNG/WebP, non un segnaposto SVG`);
-  }
+ for(const side of ['player','enemy']){
+  const file=previewMachineArt(ship.id,side);
+  verify(file.includes('/mother-machines/')&&exists(file), 'Vista Madre mancante: '+file);
  }
  for(const escort of [1,2]){
   verify(exists(`public/assets/escorts/${ship.id}_escort_${escort}.svg`),

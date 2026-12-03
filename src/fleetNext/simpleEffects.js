@@ -99,7 +99,7 @@ export function validateEffectSpec(spec){
  if(spec.type==='energy'&&(!Object.hasOwn(FLEET_ELEMENTS,spec.elementId)||
    !integer(spec.charges,1,4)||Object.keys(spec).length!==3))return 'Energia elementale non valida';
  if(spec.type==='shipFusion'&&(!/^(N00|[CREL][0-9]{2})$/.test(spec.shipId||'')||Object.keys(spec).length!==2))return 'Navicella Fusione non valida';
- if(spec.type==='aurora'&&!Object.values(AURORA_ACTIONS).includes(spec.action))return 'Azione Aurora non valida';
+ if(spec.type==='aurora'&&!Object.values(AURORA_ACTIONS).includes(spec.action))return 'Azione Voltillery non valida';
  if(spec.type==='lince'&&!Object.values(LINCE_ACTIONS).includes(spec.action))return 'Azione Lince non valida';
  if(spec.type==='prisma'&&!Object.values(PRISMA_ACTIONS).includes(spec.action))return 'Azione Vespa non valida';
  if(spec.type==='corvo'&&!Object.values(CORVO_ACTIONS).includes(spec.action))return 'Azione Corvo non valida';

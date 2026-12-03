@@ -1,3 +1,4 @@
+import {previewMachineArt} from '../../preview-machine-art.mjs';
 // This exported study uses combat events; it is not a StackBlitz match capture.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +23,7 @@ await asset('defense',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-1
 await asset('energy',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-11-24/elementi/fuoco.png'),[100,100]);
 for(const c of manifest.cards){await asset('card:'+c.id,path.join(out,'carte-hd',c.id+'.png'),[520,780]);await asset('base:'+c.id,path.join(out,'basi-senza-testo',c.id+'.png'),[620,930]);}
 const models=new Set(cases.flatMap(s=>Object.values(s.initial.sides).flatMap(side=>[side.ships[0].id,...side.escorts.map(e=>e.shipModelId)])));
-for(const who of ['A','B'])for(const id of models){const base=path.join(root,'public/assets/mathfleet/views',who==='A'?'player_to_enemy':'enemy_to_player',id+'_complete');await asset('hull:'+who+':'+id,fs.existsSync(base+'.png')?base+'.png':base+'.webp',[400,400]);}
+for(const who of ['A','B'])for(const id of models){await asset('hull:'+who+':'+id,path.join(root,previewMachineArt(id,who==='A'?'player':'enemy')),[400,400]);}
 const miniSide=s=>({ships:s.ships.map(x=>({id:x.id,hp:x.hp,maxHp:x.maxHp})),escorts:s.escorts.map(x=>({id:x.id,shipModelId:x.shipModelId,hp:x.hp,maxHp:x.maxHp,destroyed:x.destroyed})),energyPile:s.energyPile,machines:s.machines.map(m=>({id:m.id,sourceCardId:m.sourceCardId,slot:m.slot,hp:m.hp,destroyed:m.destroyed,untilPly:m.untilPly}))});
 const miniBattle=b=>({ply:b.ply,sides:{A:miniSide(b.sides.A),B:miniSide(b.sides.B)}});
 const data={defaultLocale:'en',assets:embedded,cases:cases.map(s=>({...s,initial:miniBattle(s.initial),frames:s.frames.map(f=>({...f,initial:miniBattle(f.initial),battle:undefined}))})),cards:manifest.cards.map(c=>({id:c.id,names:{en:cardWords(c,'en').name,it:cardWords(c,'it').name},text:Object.fromEntries(['en','it'].map(l=>[l,fs.readFileSync(path.join(out,'livelli-testo',l,c.id+'.svg'),'utf8')]))}))};

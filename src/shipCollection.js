@@ -107,7 +107,7 @@ export function evolveMotherWithDuplicates(collection,instanceId){
 export function upgradeShipCard(collection, instanceId, level) {
   const card = collection.cards.find(entry => entry.instanceId === instanceId);
   if (!card || !Number.isInteger(level) || level < card.level || level > shipMaxLevel(card.shipId) || level > card.level + 1) {
-    throw new Error('Potenziamento della navicella non valido');
+    throw new Error('Potenziamento della Macchina Madre non valido');
   }
   if (level === card.level) return collection;
   return {...collection, cards: collection.cards.map(entry =>

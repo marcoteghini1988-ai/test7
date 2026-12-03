@@ -1,3 +1,4 @@
+import {previewMachineArt} from '../../preview-machine-art.mjs';
 // Previsualizzazioni isolate a velocità nativa. NON registrazioni del gioco.
 // node --import ./candidate-loader.mjs render-review.mjs OUTPUT [--stills] [--group=fulmine]
 import fs from 'node:fs';
@@ -48,7 +49,7 @@ const iconDefense=await loadImage(path.resolve('docs/riferimenti-carte/adesivi-s
 const iconEnergy=await loadImage(path.resolve('docs/riferimenti-carte/adesivi-slot-2026-11-24/elementi/metallo.png'));
 const hullCache=new Map(),cardCache=new Map();
 async function hullImage(model,who){const facing=who==='A'?'player_to_enemy':'enemy_to_player',key=model+facing;
- if(!hullCache.has(key)){const p=path.resolve('public/assets/mathfleet/views',facing,model+'_complete');hullCache.set(key,await loadImage(fs.existsSync(p+'.webp')?p+'.webp':p+'.png'));}return hullCache.get(key);}
+ if(!hullCache.has(key)){const p=path.resolve(previewMachineArt(model,facing==='enemy_to_player'?'enemy':'player'));hullCache.set(key,await loadImage(p));}return hullCache.get(key);}
 async function front(c){if(!cardCache.has(c.id))cardCache.set(c.id,await loadImage(path.join(out,'carte-hd',c.id+'.png')));return cardCache.get(c.id);}
 function body(t,pose={},age=0,alpha=1){
  const p=t.p,size=t.size,shift={x:pose.x||0,y:pose.y||0},roll=(pose.roll||0)*Math.PI/180;

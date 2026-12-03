@@ -59,7 +59,7 @@ function Fighter({side,snapshot,onVital,onShip,anchors,weaponEffect}){
  return <div className={'live-fighter live-fighter--'+side} data-live-drop={player?'ship':''}
   onClick={player?e=>onShip?.(e.target.closest('[data-live-drop]')?.dataset.liveDrop??'ship'):undefined}
   role={player?'button':undefined}
-  tabIndex={player?0:undefined} aria-label={player?'Carica la navicella selezionata':undefined}
+  tabIndex={player?0:undefined} aria-label={player?'Carica la macchina selezionata':undefined}
   onKeyDown={player?e=>{
    if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){
     e.preventDefault();onShip?.('ship');

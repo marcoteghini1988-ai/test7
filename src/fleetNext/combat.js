@@ -122,7 +122,7 @@ export function createFleetMother(id,level=1){
 export const shipAlive=ship=>ship.parts.some(p=>!p.destroyed&&p.hp>0);
 export const allVitalsDestroyed=ship=>ship.parts.every(p=>p.destroyed||p.hp<=0);
 // Compatibilità delle carte già possedute: i vecchi Motori sono alimentati
-// dal Generatore. Non si inventa un terzo vitale su Aurora.
+// dal Generatore. Non si inventa un terzo vitale su Voltillery.
 const resolvedPartId=(mother,id)=>id==='engine'&&!mother.parts.some(p=>p.id==='engine')?'generator':id;
 const motherPart=(mother,id)=>mother.parts.find(x=>x.id===resolvedPartId(mother,id));
 const operational=(mother,id)=>{const p=motherPart(mother,id);return !!p&&!p.destroyed&&!p.dismantled&&p.hp>0;};
@@ -1285,7 +1285,7 @@ function cancelShipFusionWithTrap(b,who,fusionCardId,events){
  return true;
 }
 
-// Ogni azione Aurora è eseguita sulla battaglia reale. Gli effetti che richiedono
+// Ogni azione Voltillery è eseguita sulla battaglia reale. Gli effetti che richiedono
 // una scelta accettano il valore selezionato nella plancia, senza alterare i testi.
 function activateAuroraCard(b,who,def,ctx,events,order={},ownPartId=null,source=null){
  const side=b.sides[who],action=def.effectSpec.action;
@@ -1351,7 +1351,7 @@ function activateAuroraCard(b,who,def,ctx,events,order={},ownPartId=null,source=
   note('Riconfigurazione: '+old.name+' sostituito con '+result.entry.name);
   return;
  }
- throw Error('Effetto Aurora mancante: '+action);
+ throw Error('Effetto Voltillery mancante: '+action);
 }
 
 

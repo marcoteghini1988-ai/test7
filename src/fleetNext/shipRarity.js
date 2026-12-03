@@ -38,7 +38,7 @@ export function rarityEvolutionCost(kind,rarity){
  return RARITY_EVOLUTION_COSTS[kind]?.[rarity]??null;
 }
 // Quattro fasce strategiche, non venti livelli visibili. Massima rarità
-// significa tutta la potenzialità del modello, anche per Aurora-0.
+// significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
  const max=shipMaxLevel(shipId);
  if(!max||!isShipRarity(rarity))return null;

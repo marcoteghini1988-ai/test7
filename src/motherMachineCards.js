@@ -226,7 +226,7 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
 }
 
 export function motherDisplayName(ship,locale='en'){
- if(!['L01','L03','L04'].includes(ship.id))return ship.name;
+ if(!Object.hasOwn(cardTexts,ship.id))return ship.name;
  const catalog=cardTexts[ship.id];
  return (locale==='it'?catalog.it:catalog.en).name;
 }

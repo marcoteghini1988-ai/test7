@@ -1,3 +1,4 @@
+import {previewMachineArt} from './preview-machine-art.mjs';
 // Renderer study from REAL combat events. Not a browser/game recording.
 // ECLISSI_CANVAS_MODULE=/.../@napi-rs/canvas/index.js node ... OUTPUT [--all] [--stills]
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
@@ -53,8 +54,8 @@ const hullCache=new Map();
 async function hullImage(model,who){
  const facing=who==='A'?'enemy_to_player':'player_to_enemy',key=model+facing;
  if(!hullCache.has(key)){
-  const base=resolve('public/assets/mathfleet/views/'+facing+'/'+model+'_complete');
-  const path=existsSync(base+'.webp')?base+'.webp':base+'.png';hullCache.set(key,await loadImage(path));
+  const path=resolve(previewMachineArt(model,who==='A'?'enemy':'player'));
+  hullCache.set(key,await loadImage(path));
  }return hullCache.get(key);
 }
 const names={'gravity-maul':'MAGLIO FERROGRAVITAZIONALE','steel-rail':'CANNONE A SLITTA',

@@ -488,3 +488,16 @@
 }
 
 .es-math-scope .live-card-emblem>img {width:1.35em;height:1.35em;object-fit:contain}
+
+/* Catalog SVGs point upward. Rotate enemy supports within the same footprint. */
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort .f3d-escort-hull[src*="/escorts/"] {
+ transform-origin:center top;
+ transform:translateY(72%) scale(-1,-.72);
+}
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort .f3d-escort-fusion[src*="/escorts/"] {
+ transform:rotate(173deg);
+}
+.f3d-escort-hull[src*="/escorts/"] ~ .f3d-flight-surface--escort,
+.f3d-escort-fusion[src*="/escorts/"] ~ .f3d-flight-surface--fusion {
+ visibility:hidden;
+}

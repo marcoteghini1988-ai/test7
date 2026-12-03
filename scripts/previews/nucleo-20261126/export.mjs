@@ -1,3 +1,4 @@
+import {previewMachineArt} from '../../preview-machine-art.mjs';
 // Esporta uno studio isolato, non una registrazione StackBlitz.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,8 +35,7 @@ await asset('lightning',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026
 await asset('defense',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-11-24/categorie/difesa.png'));
 for(const c of manifest.cards)await asset('card:'+c.id,cardsFolder?path.join(cardsFolder,c.id+'.png'):c.artPath,[600,900]);
 for(const side of ['A','B'])for(const id of ['N00','R02','C02','C03']){
- const base=path.join(root,'public/assets/mathfleet/views',side==='A'?'player_to_enemy':'enemy_to_player',id+'_complete');
- await asset('hull:'+side+':'+id,fs.existsSync(base+'.webp')?base+'.webp':base+'.png',[400,400]);
+ await asset('hull:'+side+':'+id,path.join(root,previewMachineArt(id,side==='A'?'player':'enemy')),[400,400]);
 }
 const miniSide=s=>({ships:s.ships.map(x=>({id:x.id,hp:x.hp,maxHp:x.maxHp})),escorts:s.escorts.map(x=>({id:x.id,shipModelId:x.shipModelId,hp:x.hp,maxHp:x.maxHp}))});
 const compactFrame=f=>({...Object.fromEntries(Object.entries(f).filter(([k])=>!['before','after','event','events'].includes(k))),

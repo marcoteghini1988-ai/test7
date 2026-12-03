@@ -1,3 +1,4 @@
+import {previewMachineArt} from '../../preview-machine-art.mjs';
 // Offline study of the proposed effect using actual engine events, not a match recording.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +22,7 @@ await asset('defense',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-1
 await asset('character',path.join(root,'public/assets/fleet-next-cards/gen-216.svg'),[200,300]);
 for(const c of manifest.cards){await asset('card:'+c.id,path.join(out,'carte-hd',c.id+'.png'),[520,780]);await asset('base:'+c.id,path.join(out,'basi-senza-testo',c.id+'.png'),[620,930]);}
 const models=new Set(cases.flatMap(s=>Object.values(s.initial.sides).flatMap(side=>[side.ships[0].id,...side.escorts.map(e=>e.shipModelId)])));
-for(const who of ['A','B'])for(const id of models){const base=path.join(root,'public/assets/mathfleet/views',who==='A'?'player_to_enemy':'enemy_to_player',id+'_complete');await asset('hull:'+who+':'+id,fs.existsSync(base+'.png')?base+'.png':base+'.webp',[400,400]);}
+for(const who of ['A','B'])for(const id of models){await asset('hull:'+who+':'+id,path.join(root,previewMachineArt(id,who==='A'?'player':'enemy')),[400,400]);}
 const miniSide=s=>({ships:s.ships.map(x=>({id:x.id,hp:x.hp,maxHp:x.maxHp})),escorts:s.escorts.map(x=>({id:x.id,shipModelId:x.shipModelId,hp:x.hp,maxHp:x.maxHp})),commander:s.commander});
 const data={assets:embedded,cases:cases.map(s=>({...Object.fromEntries(Object.entries(s).filter(([k])=>!['battle','events','initial'].includes(k))),initial:{ply:s.initial.ply,sides:{A:miniSide(s.initial.sides.A),B:miniSide(s.initial.sides.B)}}})),cards:manifest.cards.map(c=>({id:c.id,names:{en:cardWords(c,'en').name,it:cardWords(c,'it').name},descriptions:{en:cardWords(c,'en').description,it:cardWords(c,'it').description},text:Object.fromEntries(['en','it'].map(l=>[l,fs.readFileSync(path.join(out,'livelli-testo',l,c.id+'.svg'),'utf8')]))}))};
 const bundle=await build({entryPoints:[path.join(root,'scripts/previews/lancia-comando-20261127/browser.mjs')],bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,write:false});

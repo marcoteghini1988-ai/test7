@@ -14,7 +14,7 @@ export const fleetEscortCount=level=>Number(level)>=5?2:Number(level)>=3?1:0;
 // Le due evoluzioni di ciascuna madre sono distinte e hanno comportamenti diversi.
 const TRAITS=Object.freeze({
  N00:[['phase','Velo di salvataggio','generator,command','',2],
-      ['draw','Calcolo Aurora','command,engine','',3]],
+      ['draw','Calcolo Voltillery','command,engine','',3]],
  C01:[['cover','Sentinella in prima linea','generator,engine','',1],
       ['focus','Lama sul propulsore','weapons,engine','engine',2]],
  C02:[['partCover','Prisma di difesa','generator,command','generator',1],

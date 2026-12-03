@@ -1,24 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readdirSync} from 'node:fs';
 import {createFleetMother} from './fleetNext/combat.js';
 import {createIndependentFleetEscorts} from './fleetNext/supportDeployment.js';
 import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
+import {OFFICIAL_MOTHER_IDS} from './fleetNext/officialMotherIds.js';
+import {nativeMotherRarity} from './fleetNext/shipRarity.js';
+import {motherPresentationRarity,motherMachineBattleArt} from './motherMachineArt.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 
-test('every selected support resolves to its own hull facing the right way',()=>{
+test('each support and fusion partner uses independent support art',()=>{
  const mother=createFleetMother('N00',1);
- for(const model of SUPPORT_CATALOG){
-  const [escort]=createIndependentFleetEscorts(mother,[{supportId:model.id,
-   instanceId:'test:'+model.id,slot:0,rarita:model.rarita}]);
-  for(const side of ['enemy','player']){
+ for(const side of ['player','enemy']){
+  const distinct=new Set();
+  for(const model of SUPPORT_CATALOG){
+   const [escort]=createIndependentFleetEscorts(mother,[{supportId:model.id,
+    instanceId:'test:'+model.id,slot:0,rarita:model.rarita}]);
    const art=escortArtwork(escort,side);
-   assert.match(art,new RegExp(`/${model.shipModelId}_complete\\.(png|webp)$`));
-   assert.ok(existsSync('public'+art),`${model.id}: ${art}`);
+   distinct.add(art);
+   assert.ok(existsSync('public'+art),art);
+   if(OFFICIAL_MOTHER_IDS.includes(model.shipModelId))assert.equal(art,model.visual);
+   else assert.ok(art.includes('/'+(side==='enemy'?'enemy_to_player':'player_to_enemy')+'/'+model.shipModelId+'_complete.'));
+   const primary=model.shipModelId==='N00'?'C01':'N00';
+   const fusion={shipModelId:primary,fused:true,fusionModelIds:[primary,model.shipModelId]};
+   assert.equal(fusedEscortArtwork(fusion,side),art);
+   assert.equal(escortArtwork(escort,side,'/custom'),art.replace('/assets','/custom'));
+  }
+  assert.equal(distinct.size,13);
+ }
+});
+
+test('old inventory entries resolve to current models and no retired hull is distributed',()=>{
+ for(const id of OFFICIAL_MOTHER_IDS){
+  for(const missing of [undefined,'invalid']){
+   const rarity=motherPresentationRarity(id,missing);
+   assert.equal(rarity,nativeMotherRarity(id));
+   assert.ok(motherMachineBattleArt(id,rarity,'player').includes('/mother-machines/'));
   }
  }
- const [escort]=createIndependentFleetEscorts(mother,[{supportId:SUPPORT_CATALOG[0].id,
-  instanceId:'fusion:test',slot:0}]);
- escort.fused=true;escort.fusionModelIds=[escort.shipModelId,'C01'];
- assert.match(fusedEscortArtwork(escort,'player'),/C01_complete\.png$/);
+ for(const path of readdirSync('public/assets/mathfleet',{recursive:true})){
+  const id=path.split(/[\\/]/).at(-1).split(/[._]/)[0];
+  assert.ok(!OFFICIAL_MOTHER_IDS.includes(id),path);
+ }
 });

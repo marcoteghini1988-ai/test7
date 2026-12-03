@@ -1,3 +1,4 @@
+import {previewMachineArt} from '../../preview-machine-art.mjs';
 // Studio esportabile con eventi del motore; non è una registrazione StackBlitz.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ await asset('arena',path.join(root,'public/assets/mathduel/arena_titanio_9x16.we
 await asset('defense',path.join(root,'docs/riferimenti-carte/adesivi-slot-2026-11-24/categorie/difesa.png'),[100,100]);
 for(const c of manifest.cards){await asset('card:'+c.id,path.join(out,'carte-hd',c.id+'.png'),[520,780]);await asset('base:'+c.id,path.join(out,'basi-senza-testo',c.id+'.png'),[620,930]);}
 const models=new Set(cases.flatMap(s=>Object.values(s.initial.sides).flatMap(side=>[side.ships[0].id,...side.escorts.map(e=>e.shipModelId)])));
-for(const who of ['A','B'])for(const id of models){const base=path.join(root,'public/assets/mathfleet/views',who==='A'?'player_to_enemy':'enemy_to_player',id+'_complete');await asset('hull:'+who+':'+id,fs.existsSync(base+'.png')?base+'.png':base+'.webp',[400,400]);}
+for(const who of ['A','B'])for(const id of models){await asset('hull:'+who+':'+id,path.join(root,previewMachineArt(id,who==='A'?'player':'enemy')),[400,400]);}
 const miniSide=s=>({ships:s.ships.map(x=>({id:x.id,hp:x.hp,maxHp:x.maxHp})),escorts:s.escorts.map(x=>({id:x.id,shipModelId:x.shipModelId,hp:x.hp,maxHp:x.maxHp}))});
 const compact=s=>({...Object.fromEntries(Object.entries(s).filter(([k])=>!['battle','turns','initial','frames'].includes(k))),initial:{sides:{A:miniSide(s.initial.sides.A),B:miniSide(s.initial.sides.B)}},frames:s.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([k])=>!['before','after'].includes(k))))});
 const data={cases:cases.map(compact),assets:embedded,cards:manifest.cards.map(c=>({id:c.id,names:{en:cardWords(c,'en').name,it:cardWords(c,'it').name},descriptions:{en:cardWords(c,'en').description,it:cardWords(c,'it').description},text:Object.fromEntries(['en','it'].map(l=>[l,fs.readFileSync(path.join(out,'livelli-testo',l,c.id+'.svg'),'utf8')]))}))};

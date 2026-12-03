@@ -165,7 +165,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
      {shipOptions.map(s=><option key={s.shipId} value={s.shipId}>{SHIP_CONFIGS[s.shipId]?.name||s.shipId} · L{s.level||1}</option>)}
     </select>
    </label>
-   {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa navicella o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
+   {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa Macchina Madre o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
    <h3 style={{fontSize:13}}>120 Carte Terreno elementali · 30 modelli e 4 rarità</h3>
    <p style={small}>Tre tipologie per elemento: offensivo, difensivo, equilibrato.
     Bonus continui per entrambe le flotte fino alla sostituzione del Terreno o al suo annullamento.

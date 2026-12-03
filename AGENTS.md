@@ -1,5 +1,14 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Macchine Madri, 3 dicembre 2026
+
+Le 12 Madri e le 32 varianti usano solo le carte e le viste di
+motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
+Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
+I 13 supporti restano indipendenti. Dieci usano temporaneamente i propri
+disegni di catalogo, tre conservano le viste dedicate (C04, E03, L02).
+Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
+
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026
 
 Quando una chat riceve un elemento, seguire la [guida alla sostituzione o creazione delle carte Robot Attack dalla vecchia categoria Carte Arma](docs/SOSTITUZIONE_O_CREAZIONE_CARTE_ROBOT_ATTACK_DALLA_VECCHIA_CATEGORIA_CARTE_ARMA.md) per preparare il lotto completo e integrare le varianti approvate.
@@ -204,7 +213,7 @@ la cornice ufficiale in cristallo prismatico. Le soglie del Generatore sono
 due/quattro **Carte Energia fisiche di qualsiasi elemento**: la scritta
 «Lightning Energy» delle vecchie anteprime non è una regola del motore.
 L'attacco laterale Epico, la scarica combinata Leggendaria, i loro effetti in
-battaglia e la sostituzione del modello fronte/retro in arena sono lavoro
+battaglia sono lavoro
 successivo: non descriverli come già giocabili. Stato e sorgenti:
 `docs/VOLTILLERY_CARTE_MADRE_2026-11-30.md`.
 

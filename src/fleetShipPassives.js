@@ -3,7 +3,7 @@
 import {activeFleetSupportLinks,applyFleetEscortPassives,motherAlive} from './fleetEscortSupports.js';
 
 export const FLEET_SHIP_PASSIVES=Object.freeze({
- N00:{name:'Analisi Aurora',kind:'analysis',parts:['engine','command'],interval:3},
+ N00:{name:'Analisi Voltillery',kind:'analysis',parts:['engine','command'],interval:3},
  C01:{name:'Spinta solare',kind:'assault',parts:['weapons','engine'],interval:2},
  C02:{name:'Fenditura cristallina',kind:'precision',parts:['weapons','engine'],interval:3},
  C03:{name:'Doppio impulso',kind:'ion',parts:['weapons','generator'],interval:3},

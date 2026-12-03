@@ -5,7 +5,7 @@
   "shipConfigurations": [
     {
       "id": "N00",
-      "name": "Aurora-0",
+      "name": "Voltillery",
       "rarity": "Comune",
       "l1Escorts": 0,
       "escort1UnlockLevel": 99,
@@ -580,7 +580,7 @@
       "id": "ex-n00-01",
       "nativeFace": true,
       "shipId": "N00",
-      "shipName": "Aurora-0",
+      "shipName": "Voltillery",
       "rarityDraft": "Comune",
       "name": "Cartografo Aurora",
       "category": "Personaggio",

@@ -94,7 +94,7 @@ export default function SpecialDeckPanel({compact=false,onSaved}){
   finally{setSaving(false);}
  }
  const body=<section className="special-deck-editor" aria-label="Costruzione mazzo speciale">
-  <p>Nel nuovo duello di flotta esiste un solo mazzo da 24 carte speciali: niente numeriche, Poker o formule. Schieri da 1 a 3 navicelle possedute e giochi fino a 2 speciali a round. Puoi equipaggiare fino a 6 copie ordinarie e una per Personaggio Boss, Oggetto Epico o Modulo acquistato. Personaggi e reliquie conservano la loro durata; i moduli si attivano solo quando li giochi.</p>
+  <p>Nel nuovo duello di flotta esiste un solo mazzo da 24 carte speciali: niente numeriche, Poker o formule. Schieri da 1 a 3 Macchine Madri possedute e giochi fino a 2 speciali a round. Puoi equipaggiare fino a 6 copie ordinarie e una per Personaggio Boss, Oggetto Epico o Modulo acquistato. Personaggi e reliquie conservano la loro durata; i moduli si attivano solo quando li giochi.</p>
   {snapshot.error&&<p role="alert">{snapshot.error}</p>}
   {collection&&<>
    <div className="special-deck-summary">

@@ -1,3 +1,4 @@
+import {previewMachineArt} from './preview-machine-art.mjs';
 // Offline renderer study, explicitly NOT a recording of a StackBlitz battle.
 // Optional dependency: @napi-rs/canvas, supplied via ECLISSI_CANVAS_MODULE.
 // node scripts/render-weapon-cinematic-study.mjs /absolute/output [--frames]
@@ -38,8 +39,8 @@ const meshCanvas=createCanvas(1,1),renderer=new MaglioSoftwareRenderer(meshCanva
 renderer.setPixelRatio(2);renderer.setSize(450,800);
 // The approved hull asset is a scale reference, not a reconstructed game UI.
 const hulls={
- A:await loadImage(resolve('public/assets/mathfleet/views/enemy_to_player/C02_complete.png')).catch(()=>null),
- B:await loadImage(resolve('public/assets/mathfleet/views/player_to_enemy/C02_complete.png')).catch(()=>null)
+ A:await loadImage(resolve(previewMachineArt('C02','enemy'))).catch(()=>null),
+ B:await loadImage(resolve(previewMachineArt('C02','player'))).catch(()=>null)
 };
 const frames=process.argv.includes('--frames');
 const onlyArgument=process.argv.find(a=>a.startsWith('--only='));

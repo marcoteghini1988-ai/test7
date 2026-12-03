@@ -2,7 +2,7 @@
 // Dati provvisori: il seme della carta non determina alcun effetto automatico.
 const doctrine=(name,target,attack,intercept)=>Object.freeze({name,target,attack,intercept});
 export const ESCORT_DOCTRINES=Object.freeze({
- N00:doctrine('Scorta Aurora','escortShield',.05,0),
+ N00:doctrine('Scorta Voltillery','escortShield',.05,0),
  C01:doctrine('Fuoco Solare','motherShield',.06,.01),
  C02:doctrine('Taglio di Cristallo','motherShield',.07,.015),
  C03:doctrine('Richiamo del Corvo','escortShield',.08,.012),

@@ -439,7 +439,7 @@ export default function HomeScreen({
           <button
             onClick={() => { try { playSound('click'); } catch (_) {} onOpenAdventure(); }}
             className="cyber-btn cyber-btn-primary home-dock-action"
-            style={{ '--home-action-art': homePng('mathfleet/N00_player') }}
+            style={{ '--home-action-art': homePng('mother-machines/voltillery/common-rear') }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
               <SciFiIcon name="campaign" size={13} color="#fff" /> Campagna

@@ -353,11 +353,11 @@ const RULES_DATABASE = Object.freeze([
   },
   {
     id: 'rule_4', num: '04', title: 'Le scudiere', tag: 'SCORTA', color: '#818cf8',
-    summary: 'Le scudiere collegate proteggono o aiutano la nave madre.',
+    summary: 'Le scudiere collegate proteggono o aiutano la Macchina Madre.',
     details: [
       'La scheda di ogni scudiera indica la sua capacità e i componenti necessari al collegamento.',
-      'Una scudiera che intercetta riceve l’attacco al posto della nave madre.',
-      'Il danno in eccesso di quell’attacco non passa alla nave madre.',
+      'Una scudiera che intercetta riceve l’attacco al posto della Macchina Madre.',
+      'Il danno in eccesso di quell’attacco non passa alla Macchina Madre.',
       'Una scudiera distrutta o scollegata non può usare la propria capacità.'
     ]
   },
@@ -439,7 +439,7 @@ const RULES_DATABASE = Object.freeze([
   },
   {
     id: 'rule_12', num: '12', title: 'Campagna e vittoria', tag: 'OBIETTIVO', color: '#14b8a6',
-    summary: 'Vinci distruggendo tutti i componenti della nave madre avversaria.',
+    summary: 'Vinci distruggendo tutti i componenti della Macchina Madre avversaria.',
     details: [
       'Nella campagna affronti flotte e boss con le capacità mostrate in battaglia.',
       'I duelli di addestramento e di lega sono contro avversari controllati dall’IA.',
@@ -8482,7 +8482,7 @@ function App() {
                 return upgradeShipCard(current,instanceId,targetLevel);
               });
               setStardust(current=>Math.max(0,current-check.cost));
-              triggerPopup('Navicella potenziata al livello '+targetLevel);
+              triggerPopup('Macchina Madre potenziata al livello '+targetLevel);
               return true;
             } catch {
               triggerPopup('Potenziamento annullato: risorse o salvataggio da verificare');

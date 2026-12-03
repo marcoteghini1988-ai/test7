@@ -358,8 +358,8 @@ function FleetSetup({onClose,onEquip,collection}){
  }
  return <div className="modal-shade"><div className="help-card fleet-setup">
   <h2>FLOTTA E COLLEZIONE</h2>
-  {collection?<><p>Carte possedute <b>{collection.cards.length}</b>. Scegli la navicella MADRE da schierare: le scudiere si sbloccano ai livelli 3 e 5. Le altre carte restano nella collezione.</p>
-   <div className="fleet-setup-list">{collection.cards.map(card=><ShipCard key={card.instanceId} shipId={card.shipId} level={card.level}
+  {collection?<><p>Carte possedute <b>{collection.cards.length}</b>. Scegli la Macchina Madre da schierare: le scudiere si sbloccano ai livelli 3 e 5. Le altre carte restano nella collezione.</p>
+   <div className="fleet-setup-list">{collection.cards.map(card=><ShipCard key={card.instanceId} shipId={card.shipId} level={card.level} rarita={card.rarita}
     selected={loadout.includes(card.instanceId)} onSelect={()=>toggleOwned(card.instanceId)}/>)}</div>
    {error&&<p className="fleet-match-warning" role="alert">{error}</p>}
   </>:<p className="fleet-match-warning" role="alert">Il salvataggio della collezione non è leggibile. Nessuna modifica sarà applicata.</p>}
@@ -781,7 +781,7 @@ function LegacyBattleRuntime({nickname,gameMode,sectorNumber=1,displaySector='',
  function selectMother(){
   const b=gameRef.current;
   if(b.phase!=='ready'||!b.vitalPrototype)return;
-  write({...b,targetEscort:null,targetVital:null,notice:'Bersaglio: navicella madre'});
+  write({...b,targetEscort:null,targetVital:null,notice:'Bersaglio: Macchina Madre'});
  }
  function selectVitalPart(id){
   const b=gameRef.current;

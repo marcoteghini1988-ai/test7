@@ -118,7 +118,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
   const ships=readShipCollection(),inventory=readFleetInventory(),
    supportCollection=readSupportCollection();
   const owned=findMother(ships);
-  if(!owned)throw new Error('Nessuna nave madre posseduta.');
+  if(!owned)throw new Error('Nessuna Macchina Madre posseduta.');
   const boss=officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
    sectorLevel:bossSectorLevel});
   const early=officialEarlyCampaignRivalShip({mode,sectorNumber,planetId:bossPlanetId});
@@ -428,9 +428,9 @@ function OriginalFleetBar({side,unit,nickname,ply=0}){
     data-fleet-hp-side={side} data-fleet-hp-unit={isMother?'mother':ship.id}
     data-rarity={rarity} data-status={hp<=0?'destroyed':hp/max<=.25?'critical':'operational'}
     style={{'--rarity-frame':frame}}
-    title={(ship.name||'Navicella')+' · '+hp+'/'+max+' HP · '+rarity}>
-    <span className="f3d-ship-name"><FleetHullMark mother={isMother}/><span className="f3d-ship-title">{(isMother?motherDisplayName(ship,getCardTextLocale()):ship.name)||'Navicella'}</span></span>
-    <i className="live-unit-health" role="meter" aria-label={'HP '+(ship.name||'Navicella')}
+    title={((isMother?motherDisplayName(ship,getCardTextLocale()):ship.name)||'Macchina')+' · '+hp+'/'+max+' HP · '+rarity}>
+    <span className="f3d-ship-name"><FleetHullMark mother={isMother}/><span className="f3d-ship-title">{(isMother?motherDisplayName(ship,getCardTextLocale()):ship.name)||'Macchina'}</span></span>
+    <i className="live-unit-health" role="meter" aria-label={'HP '+((isMother?motherDisplayName(ship,getCardTextLocale()):ship.name)||'Macchina')}
      aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(hp,max)}>
      <b style={{width:pct(hp,max)+'%'}}/><em>{hp}<span aria-hidden="true"> / </span><span className="f3d-hp-max">{max}</span></em>
     </i>
@@ -2037,7 +2037,7 @@ export default function OfficialFleetBattle3D({
     </label>}
    </div>}
    {!ended&&battle.newGeneratorCombat&&<div className="f3d-elemental-control" role="group"
-    aria-label="Generatore e attacco speciale della nave madre">
+    aria-label="Generatore e attacco speciale della Macchina Madre">
     <button type="button" className={'f3d-generator-bar'+(generatorTier?' f3d-generator-bar--'+generatorTier:'')+
      (elementalPrepared?' f3d-generator-bar--reserved':'')}
      aria-label={elementalPrepared?'Attacco prenotato, livello '+(generatorTier==='heavy'?'potente':'rapido'):
@@ -2147,7 +2147,7 @@ export default function OfficialFleetBattle3D({
     </>}
     </>:help.module?<>
      <strong>{help.module.name}</strong>
-     <p>Modulo {help.module.slot==='weapon'?'d’arma':'di utilità'} installato sulla nave madre.</p>
+     <p>Modulo {help.module.slot==='weapon'?'d’arma':'di utilità'} installato sulla Macchina Madre.</p>
      <small>Integrità: {help.module.hp}/{help.module.maxHp} · distruggibile durante il combattimento</small>
     </>:<>
      <strong>{cardTextName(help.escort)}</strong><small>{help.escort.role} · Grado {help.escort.grade||1}{help.escort.fused?' · FUSA':''}</small>

@@ -2,7 +2,7 @@ import {nativeMotherRarity,rarityIndex} from './fleetNext/shipRarity.js';
 
 const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
 const models=Object.freeze({
- N00:Object.freeze({folder:'voltillery',elementId:'ionic',elementInk:'#9CEFFF',battleViews:false}),
+ N00:Object.freeze({folder:'voltillery',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true}),
  C01:Object.freeze({folder:'lince-solare',elementId:'plasma',elementInk:'#FFBD76',battleViews:true}),
  C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true}),
  C03:Object.freeze({folder:'corvo-a-impulsi',elementId:'void',elementInk:'#EBDCFB',battleViews:true}),
@@ -19,6 +19,11 @@ const models=Object.freeze({
 export function motherMachineModel(shipId,rarita){
  if(!Object.hasOwn(models,shipId))return null;
  return rarityIndex(rarita)>=rarityIndex(nativeMotherRarity(shipId))?models[shipId]:null;
+}
+
+// Older saves and level-based previews can omit the rarity.
+export function motherPresentationRarity(id,rarity){
+ return motherMachineModel(id,rarity)?rarity:nativeMotherRarity(id);
 }
 
 export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,rarita);

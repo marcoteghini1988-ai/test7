@@ -202,60 +202,9 @@
 .es-math-scope .ship-card[data-rarity="Epica"] { --rarity-ink: #f5be75; }
 .es-math-scope .ship-card[data-rarity="Leggendaria"] { --rarity-ink: #ffe080; }
 
-.es-math-scope :is(.number-card, .ship-card-face) {
+.es-math-scope .number-card {
   background: url("/assets/mathduel/card_number.png") center / 100% 100% no-repeat;
 }
-.es-math-scope .ship-card-face {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 4px;
-  align-self: center;
-  width: min(100%, 140px);
-  min-height: 146px;
-  padding: 12px 10px;
-  border-radius: 9px;
-  background-color: #08172a;
-  color: #f2fbff;
-  line-height: 1.12;
-  text-align: center;
-}
-.es-math-scope .ship-card-index,
-.es-math-scope .ship-card-meta,
-.es-math-scope .ship-card-stats {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
-.es-math-scope .ship-card-suits {
-  display: flex;
-  gap: 2px;
-  font-size: 17px;
-}
-.es-math-scope .ship-card-level { color: #fff; font-size: 17px; }
-.es-math-scope .ship-card-name {
-  min-height: 2.24em;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 850;
-  overflow-wrap: anywhere;
-}
-.es-math-scope .ship-card-role { color: #b9d6e8; font-size: 10px; }
-.es-math-scope .ship-card-stats { justify-content: center; gap: 8px; font-size: 10px; white-space: nowrap; }
-.es-math-scope .ship-card-stats b { color: #fff; font-size: 13px; }
-.es-math-scope .ship-card-operations { display: flex; justify-content: center; gap: 3px; }
-.es-math-scope .ship-card-operations b {
-  min-width: 14px;
-  border: 1px solid #5584a9;
-  border-radius: 3px;
-  background: #102841;
-  font-size: 11px;
-}
-.es-math-scope .ship-card-meta { color: var(--rarity-ink); font-size: 9px; font-weight: 750; }
 .es-math-scope .ship-card-selection {
   position: absolute;
   top: 5px;
@@ -269,15 +218,6 @@
   color: #a5f4ff;
   font-size: 11px;
 }
-.es-math-scope .ship-card-render {
-  position: relative;
-  display: block;
-  align-self: center;
-  width: min(100%, 84px);
-  aspect-ratio: 1;
-}
-.es-math-scope .ship-card-render>svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.es-math-scope .ship-card-combo { color: var(--rarity-ink); font-size: 10px; }
 .es-math-scope .fleet-level-row{font-size:11px;font-weight:700;display:flex;align-items:center;gap:9px}
 .es-math-scope .fleet-level-row input{flex:1;accent-color:#1cc7ff}
 .es-math-scope .fleet-setup-actions{display:flex;justify-content:center;gap:10px}

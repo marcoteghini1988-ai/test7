@@ -1,4 +1,4 @@
-// Regole reali delle 10 esclusive Aurora-0. Nessun bonus sostitutivo.
+// Regole reali delle 10 esclusive Voltillery. Nessun bonus sostitutivo.
 import {linceModuleSlot,recoveredModuleForMount} from './linceEngine.js';
 import {prismaModuleSlot} from './prismaEngine.js';
 import {corvoModuleSlot} from './corvoEngine.js';
@@ -84,8 +84,8 @@ export function reconfigurationOptions(side,lookup,level=1){
 export function auroraPrecondition(def,side,lookup,level=1){
  const action=AURORA_ACTIONS[def?.id];
  if(!action)return '';
- if(side?.ships?.[0]?.id!=='N00')return 'Esclusiva utilizzabile soltanto con Aurora-0';
- if(level<(def.minShipLevelDraft||1))return 'Livello Aurora insufficiente';
+ if(side?.ships?.[0]?.id!=='N00')return 'Esclusiva utilizzabile soltanto con Voltillery';
+ if(level<(def.minShipLevelDraft||1))return 'Livello Voltillery insufficiente';
  const mother=side.ships[0];
  const alive=id=>mother.parts.some(p=>p.id===id&&p.hp>0&&!p.destroyed);
  if(isAuroraModule(def.id)){
@@ -99,7 +99,7 @@ export function auroraPrecondition(def,side,lookup,level=1){
  if(action==='sacrificial-veil'&&!liveModules(side).length)
   return 'Devi avere un modulo operativo da sacrificare';
  if(action==='adapt'&&!(side.hand||[]).some(id=>id!==def.id&&lookup(id)?.shipId==='N00'))
-  return 'Non hai un’altra esclusiva Aurora da mettere sotto il mazzo';
+  return 'Non hai un’altra esclusiva Voltillery da mettere sotto il mazzo';
  if(action==='reconfigure'&&!reconfigurationOptions(side,lookup,level).length)
   return 'Non hai un modulo alternativo compatibile nel mazzo';
  if(action==='cartographer'&&!alive(mother.parts.some(p=>p.id==='bridge')?'bridge':'generator'))
