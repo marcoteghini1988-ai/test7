@@ -1,3 +1,4 @@
+import RegenerationPulse from './RegenerationPulse.jsx';
 import {motherDisplayName} from './motherMachineCards.js';
 import {getCardTextLocale} from './cardTextLocale.js';
 import {EarthSlotCrust} from './EarthBattleEffects.jsx';
@@ -165,6 +166,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const currentImpact=impact?.escortDamage>0||impact?.machineDamage>0?null:fleetImpactVisual(impact);
  const projection=hologramDisplayEscorts(unit,ply);
  return <div className={'live-fighter live-fighter--'+side} data-fleet-side={player?'A':'B'} data-own-target={canSelectOwn||undefined}>
+  {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
    data-mother-model={mother.id}
    data-flight-alive={mother.hp>0}

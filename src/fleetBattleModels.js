@@ -1,10 +1,12 @@
+import {risanestroArt,escortRarity} from './fleetNext/risanestro.js';
 import {supportDesignFor,officialSupportShipFor} from './fleetNext/supportModelRegistry.js';
 
 // Only these three support-only models have independent raster views.
 const supportFormats=new Map([['C04','png'],['E03','webp'],['L02','webp']]);
 
-function supportArtwork(id,side,assetRoot){
+function supportArtwork(id,side,assetRoot,rarity){
  const model=officialSupportShipFor(id);
+ if(model==='N00')return risanestroArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);
@@ -14,11 +16,11 @@ function supportArtwork(id,side,assetRoot){
 }
 
 export function escortArtwork(escort,side,assetRoot='/assets'){
- return supportArtwork(escort?.shipModelId||escort?.originShipId,side,assetRoot)||escort?.visual||null;
+ return supportArtwork(escort?.shipModelId||escort?.originShipId,side,assetRoot,escortRarity(escort))||escort?.visual||null;
 }
 
 export function fusedEscortArtwork(escort,side,assetRoot='/assets'){
  const primary=escort?.shipModelId||escort?.originShipId;
  const id=escort?.fused&&escort.fusionModelIds?.find(model=>model!==primary);
- return id?supportArtwork(id,side,assetRoot):null;
+ return id?supportArtwork(id,side,assetRoot,'Leggendaria'):null;
 }

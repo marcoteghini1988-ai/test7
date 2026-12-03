@@ -1,9 +1,10 @@
+import {risanestroRate} from './risanestro.js';
 // Eclissi Stellare: prima calibrazione delle carte gia' confermate.
 // Non ridefinisce Personaggi, rarita', costi, energia o fusioni.
 // La scala storica resta valida nei test/duelli senza schede madre con rarita'.
 export const CONFIRMED_CARD_BALANCE=Object.freeze({
  support:Object.freeze({
-  regenerationMotherPercentPerSecond:.06,
+  regenerationMotherPercentPerSecond:risanestroRate(),
   poisonMotherPercentPerSecond:.07,
   poisonSupportPercentPerSecond:.10,
   lastShieldMotherHealPercent:5.5,
@@ -19,10 +20,11 @@ const roundTenth=n=>Math.round(n*10)/10;
 export const hasBalancedMother=mother=>!!mother&&Number.isFinite(mother.defensePercent)&&
  Number.isFinite(mother.maxHp)&&mother.maxHp>0;
 
-export function supportRegenerationPerSecond(mother){
+export function supportRegenerationPerSecond(mother,rarity,second=0){
  if(!hasBalancedMother(mother))return .1;
- return Math.max(.1,roundTenth(mother.maxHp*
-  CONFIRMED_CARD_BALANCE.support.regenerationMotherPercentPerSecond/100));
+ // Difference of rounded totals avoids losing fractions at every tick.
+ const total=n=>roundTenth(n*mother.maxHp*risanestroRate(rarity)/100);
+ return roundTenth(total(second+1)-total(second));
 }
 export function supportPoisonPerSecond(target,mother){
  if(!hasBalancedMother(mother))return .1;

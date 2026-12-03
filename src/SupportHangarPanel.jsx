@@ -1,3 +1,4 @@
+import RisanestroCard from './RisanestroCard.jsx';
 // Hangar dei 13 supporti: una rarità per copia, senza livelli di miglioramento.
 import React,{useEffect,useState} from 'react';
 import {SUPPORT_COLLECTION_KEY,readSupportCollection,writeSupportCollection,
@@ -83,7 +84,7 @@ export default function SupportHangarPanel(){
       <strong>{'SLOT SUPPORTO '+(slot+1)}</strong>
       {!unlocked?<p>Bloccato · completa il settore {milestone.sector}</p>:<>
        <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:76}}>
-        {chosen?<img src={chosen.visual} alt={cardTextName(chosen)} loading="lazy"
+        {chosen?.shipModelId==='N00'?<RisanestroCard rarity={chosen.rarita}/>:chosen?<img src={chosen.visual} alt={cardTextName(chosen)} loading="lazy"
          style={{maxHeight:74,maxWidth:140,objectFit:'contain'}}/>:
          <span>Slot libero</span>}
        </div>
@@ -117,10 +118,12 @@ export default function SupportHangarPanel(){
       <small style={{display:'block'}}>{model.skillName+' · '+FLEET_ELEMENTS[model.elementId]?.name}</small>
       {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(model.rarita)).map(r=>{
        const price=rarityPurchaseCost('support',r),unlocked=rarityMayBeAcquired(r,model.rarita,progress.highestSector);
-       return <button type="button" key={r} style={buttonStyle}
+       return <React.Fragment key={r}>
+        {model.shipModelId==='N00'&&<RisanestroCard rarity={r}/>}
+        <button type="button"  style={buttonStyle}
         disabled={!unlocked||credits<price}
         onClick={()=>buy(model.id,r)}>
-        {unlocked?'COMPRA '+r+' · '+price+' ✦':r+' · bloccata'}</button>;
+        {unlocked?'COMPRA '+r+' · '+price+' ✦':r+' · bloccata'}</button></React.Fragment>;
       })}
      </div>)}
     </div>
@@ -134,6 +137,7 @@ export default function SupportHangarPanel(){
        rarityMayBeAcquired(next,model?.rarita,progress.highestSector);
       const cost=next?rarityEvolutionCost('support',next):null;
       return <div key={unit.instanceId} style={cardStyle}>
+       {model?.shipModelId==='N00'&&<RisanestroCard rarity={unit.rarita}/>}
        <strong style={{display:'block'}}>{cardTextName(model)||unit.supportId}</strong>
        <small style={{display:'block'}}>{unit.instanceId+' · '+unit.rarita+' · '+matching+'/3 copie'}</small>
        {next?<button type="button" style={buttonStyle}

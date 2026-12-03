@@ -1,3 +1,4 @@
+import {escortRarity} from './risanestro.js';
 // Eclissi Stellare — 15 abilità condivise delle scudiere indipendenti.
 import {supportRegenerationPerSecond,supportPoisonPerSecond,
  supportLastShieldHeal,supportCapacitorDamage,hasBalancedMother} from './confirmedCardBalance.js';
@@ -187,8 +188,15 @@ export function advanceIndependentSupportTime(battle,nowMs){
   const activeSide=b.sides[b.turn],opponent=b.sides[b.turn==='A'?'B':'A'];
   for(const e of livingSkillSupports(opponent,'regeneration',b.ply)){
    const m=opponent.ships[0];
-   if(m.hp>0&&m.hp<m.maxHp)m.hp=Math.min(m.maxHp,
-    roundTenth(m.hp+supportRegenerationPerSecond(m)));
+   if(m.hp>0&&m.hp<m.maxHp){
+    const before=m.hp;
+    m.hp=Math.min(m.maxHp,roundTenth(before+supportRegenerationPerSecond(m,escortRarity(e),sec)));
+    if(m.hp>before){
+     const tick=b.ply+'-'+sec;
+     const prior=e.regenerationPulse?.tick===tick?e.regenerationPulse.hp:0;
+     e.regenerationPulse={tick,ply:b.ply,hp:roundTenth(prior+m.hp-before)};
+    }
+   }
   }
   for(const e of livingSkillSupports(opponent,'reactive-poison',b.ply)){
    if(e.poisonReadyPly!==b.ply)continue;

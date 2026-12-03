@@ -5,8 +5,10 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Dieci usano temporaneamente i propri
+I 13 supporti restano indipendenti. Nove usano temporaneamente i propri
 disegni di catalogo, tre conservano le viste dedicate (C04, E03, L02).
+Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
+La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026

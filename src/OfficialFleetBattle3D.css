@@ -544,3 +544,11 @@
 .official-mother[data-flight-alive="false"] .titan-turbine {animation-play-state:paused}
 .es-math-scope:has(.f3d-generator-bar--reserved) .titan-turbine {animation-duration:3s}
 @media (prefers-reduced-motion:reduce){.titan-turbine{animation:none}}
+
+.live-escort:has(.f3d-escort-hull[src*="/risanestro/"]) .f3d-flight-floor-light,
+.f3d-escort-hull[src*="/risanestro/"] ~ .f3d-flight-reactors {visibility:hidden}
+.risanestro-pulse {position:absolute;inset:0;width:100%;height:206px;z-index:9;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 4px #02efbc);animation:risanestro-heal 1s both}
+.risanestro-flow {animation:risanestro-stream .95s linear both}
+@keyframes risanestro-stream {to{stroke-dashoffset:-100}}
+@keyframes risanestro-heal {0%,100%{opacity:0}15%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.risanestro-flow{animation:none}}

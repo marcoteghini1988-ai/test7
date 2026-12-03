@@ -76,7 +76,7 @@ test('Rigenerazione percentuale su una nave Leggendaria, senza superare HP massi
  b.sides.B.ships[0].hp=900;
  const r=advanceIndependentSupportTime(b,10000);
  assert.equal(r.changed,true);
- assert.equal(r.battle.sides.B.ships[0].hp,906);
+ assert.equal(r.battle.sides.B.ships[0].hp,920);
  assert.equal(advanceIndependentSupportTime(r.battle,10000).changed,false);
  assert.equal(b.sides.B.ships[0].hp,900);
 });
@@ -141,7 +141,7 @@ test('Rigenerazione: un incremento per secondo durante preparazione e mai duplic
  const b=battle(null,'regeneration');
  const mother=b.sides.B.ships[0];
  mother.hp=900;
- const rate=supportRegenerationPerSecond(mother);
+ const rate=supportRegenerationPerSecond(mother,'Leggendaria');
  const one=advanceIndependentSupportTime(b,1000);
  assert.equal(one.changed,true);
  assert.equal(one.battle.sides.B.ships[0].hp,Math.round((900+rate)*10)/10);
@@ -184,7 +184,7 @@ test('TEMPO_REALE_20261122: nella partita strategica Rigenerazione segue i secon
   ruleset:HP_SYNC_RULESET,mode:'pvp',seed:221122,nowMs:0,
   newGeneratorCombat:true,strategicNoDeterioration:true});
  const b=create();b.sides.B.ships[0].hp=900;
- const rate=supportRegenerationPerSecond(b.sides.B.ships[0]);
+ const rate=supportRegenerationPerSecond(b.sides.B.ships[0],'Leggendaria');
  const tick=advanceFleetCombatTime(b,3000);
  assert.equal(tick.changed,true,'La rigenerazione deve partire DURANTE preparazione');
  assert.equal(tick.battle.sides.B.ships[0].hp,Math.round((900+3*rate)*10)/10);
@@ -228,4 +228,23 @@ test('TEMPO_REALE_20261122: Veleno avanza al secondo, non duplica tick e rispett
  assert.equal(result.battle.supportSecondsProcessed,30);
  assert.equal(result.battle.sides.A.ships[0].hp,Math.round((initial-30*rate)*10)/10,
   'Non aggiungere danno oltre il limite di preparazione');
+});
+
+test('Risanestro heals by support rarity, with a capped total and no fractional drift',()=>{
+ for(const [rarity,total,hp] of [['Comune',18,71],['Rara',30,102],['Epica',45,134],['Leggendaria',60,186]]){
+  const b=createFleetNextBattle({shipA:'L04',shipB:'L04',raritaA:'Leggendaria',raritaB:'Leggendaria',
+   supportRosterA:[],supportRosterB:[{...roster('regeneration','B')[0],rarita:rarity}],
+   deckA:[],deckB:[],ruleset:HP_SYNC_RULESET,mode:'pvp',seed:1,nowMs:0});
+  const m=b.sides.B.ships[0], e=b.sides.B.escorts[0];
+  assert.equal(e.maxHp,hp);
+  const after=()=>advanceIndependentSupportTime(b,30000).battle.sides.B.ships[0].hp;
+  m.hp=800;
+  assert.equal(after(),800+total);
+  m.maxHp=637;m.hp=500;
+  assert.equal(after(),500+Math.round(637*total/100)/10);
+  e.linked=false;
+  assert.equal(after(),500);
+  e.linked=true;m.hp=636;
+  assert.equal(after(),637);
+ }
 });

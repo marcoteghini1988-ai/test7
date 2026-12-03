@@ -1,3 +1,4 @@
+import {escortRarity,risanestroRate} from './risanestro.js';
 // Regole leggibili e dati eseguibili condividono la stessa definizione.
 // Questo modulo non interpreta nomi, famiglie o descrizioni delle carte.
 import {getShipProgression} from './progression.js';
@@ -294,7 +295,7 @@ export function describeEscortEffect(escort){
  if(escort?.supportSkillId){
   const skills=escort.supportSkillIds||[escort.supportSkillId];
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
-   (SUPPORT_SKILL_DESCRIPTIONS[id]||'')).join(' ');
+   (id==='regeneration'?'Se attivo, durante il turno avversario cura la Madre dello '+risanestroRate(escortRarity(escort)).toFixed(2).replace('.',',')+'% dei suoi HP massimi al secondo.':SUPPORT_SKILL_DESCRIPTIONS[id]||'')).join(' ');
  }
  const skill=escort?.skill;
  if(!skill)return 'Supporto non disponibile.';

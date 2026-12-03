@@ -1,3 +1,4 @@
+import {risanestroArt} from './risanestro.js';
 // Catalogo delle carte-navicella schierabili come supporto, senza legami
 // obbligatori con la nave madre. Gli ID vecchi (due per famiglia) sono alias
 // di sola compatibilita' per non invalidare i salvataggi e i test storici.
@@ -33,8 +34,8 @@ export const SUPPORT_CATALOG=Object.freeze(SUPPORT_MODEL_DESIGNS.map(design=>{
   id:supportModelIdFor(design.shipId),name:design.name,role:design.role,
   originShipId:design.shipId,originShipName:design.name,originSlot:design.originSlot,
   shipModelId:design.shipId,templateMotherId:template.id,nativeShipModel:true,rarita:design.rarita,
-  category:'Carta navicella',visual:'/assets/escorts/'+template.id+'_escort_'+(design.originSlot+1)+'.svg',
-  visualBrief:design.visualBrief,visualPlaceholder:true,
+  category:'Carta navicella',visual:design.shipId==='N00'?risanestroArt(design.rarita,'front'):'/assets/escorts/'+template.id+'_escort_'+(design.originSlot+1)+'.svg',
+  visualBrief:design.visualBrief,visualPlaceholder:design.shipId!=='N00',
   elementId:design.elementId,inheritedElement:false,
   independentNormalAttack:false,skillId:design.skillId,
   skillName:SUPPORT_SKILL_LABELS[design.skillId],
