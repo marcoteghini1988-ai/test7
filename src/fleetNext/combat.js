@@ -1,3 +1,4 @@
+import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
 import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {rememberLastWeapon,prepareHolographicReplica,restoreHolographicReplica,prepareHolographicProjection,
  hologramDisplayEscorts,hologramSelectedEscort,hologramGuardUnits,hologramCombatEscorts,interceptHologramHit} from './nextHolographicWeapons.js';
@@ -1148,8 +1149,18 @@ function exchangeCards(b,side,amount){
  return count;
 }
 
+// Check each matching trap privately. Skipping a trap leaves it armed and face down.
+function findActiveTrap(b,owner,matches){
+ return owner.defenses.find(entry=>{
+  if(!entry.hidden||!matches(entry))return false;
+  const rarity=entry.rarita||entry.rarity||
+   exclusiveRarityAtLevel(card(entry.id),owner.ships[0].level);
+  return !trapsSuppressed(b,owner,rarity);
+ });
+}
+
 function cancelCorvoDisturbance(b,who,defender,events,sourceCardId=null){
- const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.hidden&&d.trigger==='disturbance'&&
+ const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='disturbance'&&
   d.armedAtPly<b.ply);
  if(!trap)return false;
  discardDefense(defender,trap.source);
@@ -1251,7 +1262,7 @@ function addWeaken(b,enemy,amount,source,attackerWho=null,events=null){
 function cancelTerrainWithTrap(b,who,terrainCard,ctx,events){
  const defenderWho=other(who),defender=b.sides[defenderWho];
  if(!operational(defender.ships[0],'generator'))return false;
- const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.hidden&&d.trigger==='terrain'&&d.action==='cancel'&&
+ const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='terrain'&&d.action==='cancel'&&
   (d.armedAtPly??-1)<b.ply);
  if(!trap)return false;
  const name=card(trap.id)?.nome||card(trap.id)?.name||'Trappola';
@@ -1270,8 +1281,8 @@ function cancelTerrainWithTrap(b,who,terrainCard,ctx,events){
 // il controllo avviene solo quando la carta è realmente giocata.
 function cancelShipFusionWithTrap(b,who,fusionCardId,events){
  const defenderWho=other(who),defender=b.sides[defenderWho];
- if(!operational(defender.ships[0],'generator')||trapsSuppressed(b,defender))return false;
- const trap=defender.defenses.find(d=>d.hidden&&d.trigger==='shipFusion'&&
+ if(!operational(defender.ships[0],'generator'))return false;
+ const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='shipFusion'&&
   d.action==='cancel'&&(d.armedAtPly??-1)<b.ply);
  if(!trap)return false;
  const trapName=card(trap.id)?.nome||card(trap.id)?.name||'Trappola';
@@ -1369,7 +1380,7 @@ function cancelLinceBypass(b,who,events,sourceCardId){
 function redirectLinceHit(b,ctx,events,target,alreadyRedirected=false){
  if(alreadyRedirected||target?.kind!=='part')return target;
  const defender=b.sides[other(ctx.who)];
- const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.hidden&&d.trigger==='mother-part-hit'&&
+ const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='mother-part-hit'&&
   d.armedAtPly<b.ply);
  if(!trap)return target;
  const part=activePart(defender,trap.redirectPartId);
@@ -2004,7 +2015,7 @@ function onSharkAttackHit(b,ctx,events,hit){
   }
  }
  if(hit.kind==='machine'&&hit.unit.destroyed){
-  const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-r04-04'&&d.hidden&&
+  const trap=findActiveTrap(b,defender,d=>d.id==='nx-r04-04'&&d.hidden&&
    d.trigger==='shark-machine-destroyed'&&d.armedAtPly<b.ply);
   if(trap){
    const targets=[...(trap.sharkTeethTargets||[])];
@@ -2248,7 +2259,7 @@ function stormNetStops(b,ctx,events,target){
  if(!target||target.kind!=='escort'||!ctx.stormEscortVictims?.size||ctx.stormEscortVictims.has(target.unit.id))
   return false;
  const defender=b.sides[other(ctx.who)];
- const defense=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-e02-08'&&d.hidden&&
+ const defense=findActiveTrap(b,defender,d=>d.id==='nx-e02-08'&&d.hidden&&
   d.armedAtPly<b.ply&&d.trigger==='storm-second-support');
  if(!defense||defender.ships[0].id!=='E02')return false;
  discardDefense(defender,defense.source);
@@ -2470,7 +2481,7 @@ function royalGuardCommand(b,ctx,events,target){
 // Il Decreto agisce sul ritiro, mai sulla Fusione o su sacrifici volontari.
 function royalCancelWithdrawal(b,actor,events,unit,targetKind){
  const defender=b.sides[other(actor)];
- const decree=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-l01-04'&&d.hidden&&
+ const decree=findActiveTrap(b,defender,d=>d.id==='nx-l01-04'&&d.hidden&&
   d.trigger==='unit-withdrawal'&&d.armedAtPly<b.ply);
  if(!decree)return false;
  discardDefense(defender,decree.source);
@@ -2591,7 +2602,7 @@ function obsidianChosenTarget(enemy,kind,id){
 }
 function obsidianOnPreparation(b,who,releasePly,events,cardId){
  const defender=b.sides[other(who)],attacker=b.sides[who];
- const d=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-l03-07'&&d.hidden&&
+ const d=findActiveTrap(b,defender,d=>d.id==='nx-l03-07'&&d.hidden&&
   d.trigger==='obsidian-preparing'&&d.armedAtPly<b.ply);
  if(!d)return;
  const machine=attacker.machines?.find(m=>unitAlive(m)&&m.id===d.obsidianMachineId);
@@ -3925,7 +3936,7 @@ function cancelPrismaSecondaryHit(b,ctx,events,target,primary){
   return true;
  }
  if(ctx.mantaGrounded)return true;
- const grounding=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.hidden&&d.trigger==='manta-secondary'&&
+ const grounding=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='manta-secondary'&&
   d.armedAtPly<b.ply);
  if(grounding&&mantaCapacitorActive(defender,b.ply)&&spendMantaEnergy(defender,b.ply,1)){
   ctx.mantaGrounded=true;discardDefense(defender,grounding.source);
@@ -3934,7 +3945,7 @@ function cancelPrismaSecondaryHit(b,ctx,events,target,primary){
    {cardId:grounding.id,secondaryCancelled:true}));
   return true;
  }
- const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.hidden&&d.trigger==='multi-secondary'&&
+ const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='multi-secondary'&&
   d.armedAtPly<b.ply&&d.protectedKind===target.kind&&
   d.protectedId===target.unit.id);
  if(!trap)return false;
@@ -4076,7 +4087,7 @@ function blockHit(b,defender,targetKind,target,ctx,events){
   }
  }
  if(targetKind==='escort'){
-  const trap=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-l04-08'&&d.hidden&&
+  const trap=findActiveTrap(b,defender,d=>d.id==='nx-l04-08'&&d.hidden&&
    d.trigger==='ark-third-entry'&&d.armedAtPly<b.ply&&
    d.arkReserveId===target.id&&d.untilPly>b.ply);
   if(trap){
@@ -4542,7 +4553,7 @@ function obsidianReleaseAtTurnStart(b,who,ctx,events,order={}){
   return empty;
  };
  const enemy=b.sides[other(who)];
- const fake=!trapsSuppressed(b,enemy)&&enemy.defenses.find(d=>d.id==='nx-e01-04'&&d.hidden&&
+ const fake=findActiveTrap(b,enemy,d=>d.id==='nx-e01-04'&&d.hidden&&
   d.trigger==='prepared-release'&&d.armedAtPly<b.ply);
  if(fake){
   discardDefense(enemy,fake.source);
@@ -4616,7 +4627,7 @@ function falcoReleaseAtTurnStart(b,who,ctx,events,order){
   return result;
  };
  const defender=b.sides[other(who)];
- const falseTarget=!trapsSuppressed(b,defender)&&defender.defenses.find(d=>d.id==='nx-e01-04'&&d.hidden&&
+ const falseTarget=findActiveTrap(b,defender,d=>d.id==='nx-e01-04'&&d.hidden&&
   d.armedAtPly<b.ply&&d.trigger==='prepared-release');
  if(falseTarget){
   discardDefense(defender,falseTarget.source);

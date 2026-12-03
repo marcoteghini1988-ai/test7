@@ -1,3 +1,4 @@
+import {prismBlocks} from './silentPrism.js';
 import {escortRarity} from './risanestro.js';
 // Eclissi Stellare — 15 abilità condivise delle scudiere indipendenti.
 import {supportRegenerationPerSecond,supportPoisonPerSecond,
@@ -26,7 +27,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'weapon-double':'Raddoppia il danno delle carte Robot Attack. Nella nuova modalita due scudiere uguali insieme hanno un bonus totale ×2,5, non ×4.',
  'regeneration':'Recupera gradualmente HP della madre durante i secondi del turno avversario.',
  'last-shield':'Possiede molti HP e alla distruzione restituisce HP alla madre.',
- 'trap-silence':'Le Trappole nemiche si possono piazzare ma non si attivano finché questo supporto è operativo.',
+ 'trap-silence':'Finché è operativo, blocca le trappole avversarie di rarità pari o inferiore alla propria. Restano coperte.',
  'terrain-half':'Dimezza la durata di una Carta Terreno giocata dall’avversario.',
  'terrain-immunity':'La madre ignora gli effetti negativi del Terreno ma conserva quelli positivi.',
  'capacitor':'Accumula cariche a fine turno e rilascia una scarica di fulmini senza spari ordinari.',
@@ -85,10 +86,11 @@ export const livingSkillSupports=(side,skillId,ply=0)=>
   (e.silencedUntilPly||0)<=ply?
   idsFor(e).filter(id=>id===skillId).map(()=>e):[]):[];
 export const skillCount=(side,skillId,ply=0)=>livingSkillSupports(side,skillId,ply).length;
-export const trapsSuppressed=(battle,ownerSide)=>{
+export const trapsSuppressed=(battle,ownerSide,trapRarity)=>{
  const otherSide=battle?.sides?.A===ownerSide?battle?.sides?.B:
   battle?.sides?.B===ownerSide?battle?.sides?.A:null;
- return skillCount(otherSide,'trap-silence',battle?.ply||0)>0;
+ return livingSkillSupports(otherSide,'trap-silence',battle?.ply||0)
+  .some(support=>prismBlocks(escortRarity(support),trapRarity));
 };
 export const terrainImmunity=(side,ply)=>skillCount(side,'terrain-immunity',ply)>0;
 export const terrainHalf=(side,ply)=>skillCount(side,'terrain-half',ply)>0;

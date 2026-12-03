@@ -62,7 +62,7 @@ import {readNextDeckSelection,buildNextBaseDeck} from './fleetNext/nextDeckLoado
 import {strategyChoicePrompts} from './fleetNext/strategyEffects.js';
 import {buildCampaignNpcDeck} from './fleetNext/npcDeck.js';
 import {readSupportCollection,equippedSupportRoster} from './fleetNext/supportCollection.js';
-import {advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
+import {livingSkillSupports,advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
 import {fleetResolutionSequence,releaseFleetTurnAfterEffects} from './fleetNext/turnPresentation.js';
 import {npcSupportRoster} from './fleetNext/supportCampaign.js';
 import {fleetImpactVisual} from './fleetBattleVisuals.js';
@@ -209,6 +209,17 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      kind="escort" layer="ground" alive={activeEscort(escort)}/>
     <div className="f3d-craft-hover f3d-escort-visual">
     {escort.photonVeils?.some(v=>v.untilPly>ply&&v.amount>0)&&<span className="f3d-photon-veil" aria-label="Velo fotonico attivo"/>}
+    {(escort.supportSkillIds||[escort.supportSkillId]).includes('trap-silence')&&
+     livingSkillSupports(unit,'trap-silence',ply).some(e=>e.id===escort.id)&&
+     <svg className="prism-lock" viewBox="0 0 40 48" role="img" aria-label={describeEscortEffect(escort)}>
+      <path d="M10 21V14a10 10 0 1 1 20 0v7" fill="none" stroke="#003656" strokeWidth="8"/>
+      <path d="M10 21V14a10 10 0 1 1 20 0v7" fill="none" stroke="#ccffff" strokeWidth="4"/>
+      <path d="M3 20 20 15 37 20V35L20 45 3 35Z" fill="#06a9d0" stroke="#beffff" strokeWidth="2"/>
+      <path d="M4 21 20 16 20 44Z" fill="#7bffff"/>
+      <path d="M36 21 20 44 36 35Z" fill="#0063aa"/>
+      <circle cx="20" cy="27" r="4" fill="#003454"/>
+      <path d="M18 27h4l1 9h-6Z" fill="#003454"/>
+     </svg>}
     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
      alt={cardTextName(escort)} draggable={false}/>
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"

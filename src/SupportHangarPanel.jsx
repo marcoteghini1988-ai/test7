@@ -84,7 +84,7 @@ export default function SupportHangarPanel(){
       <strong>{'SLOT SUPPORTO '+(slot+1)}</strong>
       {!unlocked?<p>Bloccato · completa il settore {milestone.sector}</p>:<>
        <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:76}}>
-        {['N00','C01'].includes(chosen?.shipModelId)?<SupportMachineCard model={chosen.shipModelId} rarity={chosen.rarita}/>:chosen?<img src={chosen.visual} alt={cardTextName(chosen)} loading="lazy"
+        {['N00','C01','C02'].includes(chosen?.shipModelId)?<SupportMachineCard model={chosen.shipModelId} rarity={chosen.rarita}/>:chosen?<img src={chosen.visual} alt={cardTextName(chosen)} loading="lazy"
          style={{maxHeight:74,maxWidth:140,objectFit:'contain'}}/>:
          <span>Slot libero</span>}
        </div>
@@ -119,7 +119,7 @@ export default function SupportHangarPanel(){
       {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(model.rarita)).map(r=>{
        const price=rarityPurchaseCost('support',r),unlocked=rarityMayBeAcquired(r,model.rarita,progress.highestSector);
        return <React.Fragment key={r}>
-        {['N00','C01'].includes(model.shipModelId)&&<SupportMachineCard model={model.shipModelId} rarity={r}/>}
+        {['N00','C01','C02'].includes(model.shipModelId)&&<SupportMachineCard model={model.shipModelId} rarity={r}/>}
         <button type="button"  style={buttonStyle}
         disabled={!unlocked||credits<price}
         onClick={()=>buy(model.id,r)}>
@@ -137,7 +137,7 @@ export default function SupportHangarPanel(){
        rarityMayBeAcquired(next,model?.rarita,progress.highestSector);
       const cost=next?rarityEvolutionCost('support',next):null;
       return <div key={unit.instanceId} style={cardStyle}>
-       {['N00','C01'].includes(model?.shipModelId)&&<SupportMachineCard model={model.shipModelId} rarity={unit.rarita}/>}
+       {['N00','C01','C02'].includes(model?.shipModelId)&&<SupportMachineCard model={model.shipModelId} rarity={unit.rarita}/>}
        <strong style={{display:'block'}}>{cardTextName(model)||unit.supportId}</strong>
        <small style={{display:'block'}}>{unit.instanceId+' · '+unit.rarita+' · '+matching+'/3 copie'}</small>
        {next?<button type="button" style={buttonStyle}

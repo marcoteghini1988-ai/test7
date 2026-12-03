@@ -21,6 +21,7 @@ test('each support and fusion partner uses independent support art',()=>{
    assert.ok(existsSync('public'+art),art);
    if(model.shipModelId==='N00')assert.match(art,/risanestro\/common-/);
    else if(model.shipModelId==='C01')assert.match(art,/eliovetro\/common-/);
+   else if(model.shipModelId==='C02')assert.match(art,/prisma-silente\/common-/);
    else if(OFFICIAL_MOTHER_IDS.includes(model.shipModelId))assert.equal(art,model.visual);
    else assert.ok(art.includes('/'+(side==='enemy'?'enemy_to_player':'player_to_enemy')+'/'+model.shipModelId+'_complete.'));
    const primary=model.shipModelId==='N00'?'C01':'N00';

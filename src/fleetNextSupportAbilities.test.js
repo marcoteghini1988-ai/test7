@@ -228,3 +228,32 @@ test('La fusione con una carta-navicella conserva entrambe le passive senza somm
  assert.ok(notes.some(event=>event.skillId==='death-energy'));
  assert.equal(side.elementalCharges[side.ships[0].element],2);
 });
+
+test('Prisma: all 16 rarity pairs on either side and the strongest operational copy',()=>{
+ const rarities=['Comune','Rara','Epica','Leggendaria'];
+ const b=battle('trap-silence','trap-silence');
+ for(const owner of ['A','B']){
+  const defender=b.sides[owner], opponent=b.sides[owner==='A'?'B':'A'];
+  const prism=opponent.escorts[0];
+  for(const [i,support] of rarities.entries()){
+   prism.supportRarity=support;
+   for(const [j,trap] of rarities.entries())assert.equal(trapsSuppressed(b,defender,trap),i>=j);
+  }
+  prism.supportRarity='Rara';
+  const extra={...prism,supportRarity:'Epica',slot:1};
+  opponent.escorts.push(extra);
+  assert.equal(trapsSuppressed(b,defender,'Epica'),true);
+  assert.equal(trapsSuppressed(b,defender,'Leggendaria'),false);
+  extra.fused=true;
+  assert.equal(trapsSuppressed(b,defender,'Leggendaria'),true);
+  for(const key of ['jammedUntilPly','silencedUntilPly','disabledUntilPly']){
+   extra[key]=b.ply+1;
+   assert.equal(trapsSuppressed(b,defender,'Epica'),false);
+   delete extra[key];
+  }
+  extra.linked=false;
+  assert.equal(trapsSuppressed(b,defender,'Epica'),false);
+  assert.equal(trapsSuppressed(b,defender,'Rara'),true);
+  opponent.escorts.pop();
+ }
+});

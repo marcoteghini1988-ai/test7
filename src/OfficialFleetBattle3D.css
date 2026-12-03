@@ -558,3 +558,18 @@
 .live-escort:has(.f3d-escort-hull[src*="/eliovetro/"]) .f3d-flight-floor-light,
 .live-escort--lost img[src*="/eliovetro/"] {visibility:hidden}
 .live-escort:has(.f3d-escort-hull[src*="/eliovetro/"]) .f3d-craft-hover {animation:none!important}
+
+.live-escort:has(.f3d-escort-hull[src*="/prisma-silente/"]) .f3d-flight-reactors,
+.live-escort:has(.f3d-escort-hull[src*="/prisma-silente/"]) .f3d-flight-floor-light {visibility:hidden}
+.live-escort:has(.f3d-escort-hull[src*="/prisma-silente/"]) .f3d-craft-hover {animation:none!important}
+.f3d-escort-visual .prism-lock {
+ position:absolute;top:0;left:1px;width:21px;height:26px;z-index:5;pointer-events:none;
+ filter:drop-shadow(0 0 3px #26e8ff);
+ animation:prism-lock-appear .75s ease-out both, prism-lock-shimmer 2.8s ease-in-out .75s infinite;
+}
+@keyframes prism-lock-appear {
+ from {opacity:0;transform:translate(36px,7px) scale(.34) rotate(-32deg)}
+ 65% {opacity:1;transform:scale(1.12)} to {opacity:1;transform:none}
+}
+@keyframes prism-lock-shimmer {50%{filter:drop-shadow(0 0 6px #27ffff) brightness(1.2)}}
+@media (prefers-reduced-motion:reduce){.f3d-escort-visual .prism-lock{animation:none}}

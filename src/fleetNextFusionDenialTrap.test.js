@@ -168,3 +168,20 @@ test('Trappola nemica rivelata anche quando il giocatore che tenta la Fusione è
  assert.equal(blocked.battle.sides.A.discard.includes(TRAP),true);
  assert.ok(blocked.events.some(e=>e.kind==='trap-reveal'&&e.who==='A'));
 });
+
+test('Only legendary Prisma blocks Fusion Denial, without exposing its identity',()=>{
+ for(const rarity of ['Comune','Rara','Epica','Leggendaria']){
+  let b=fresh(['C02','N00']);
+  Object.assign(b.sides.A.escorts[0],{rarita:rarity,supportRarity:rarity});
+  b=play(b,'A').battle;
+  b=play(b,'B',[TRAP]).battle;
+  const hidden={hidden:true,pending:false};
+  assert.deepEqual(projectFleetSlots(b.sides.B,[],'B','A')[2],hidden);
+  const res=play(b,'A',['fusion-ship-r01'],{fusionSlot:1});
+  const blocked=rarity==='Leggendaria';
+  assert.equal(res.battle.sides.A.escorts[1].fused,blocked);
+  assert.equal(res.events.some(e=>e.kind==='trap-reveal'),!blocked);
+  assert.equal(res.battle.sides.B.discard.includes(TRAP),!blocked);
+  if(blocked)assert.deepEqual(projectFleetSlots(res.battle.sides.B,[],'B','A')[2],hidden);
+ }
+});

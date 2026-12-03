@@ -1,3 +1,4 @@
+import {silentPrismArt,prismLines} from './fleetNext/silentPrism.js';
 import React,{useSyncExternalStore} from 'react';
 import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
 import {risanestroArt,risanestroGrade,risanestroRate} from './fleetNext/risanestro.js';
@@ -14,8 +15,17 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const rate=risanestroRate(rarity).toFixed(2);
  const guard=lastGuard(rarity);
  const bulwark=model==='C01';
- const art=bulwark?eliovetroArt:risanestroArt;
- const rows=bulwark?[
+ const prism=model==='C02';
+ const art=prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=prism?[
+  [451,136,it?'PRISMA SILENTE':'SILENT PRISM'],
+  [731,82,it?'ACQUA':'WATER','#9beaff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(4,level)],
+  [3443,92,it?'BLOCCO TRAPPOLE':'TRAP SUPPRESSION','#9beaff'],
+  ...prismLines(rarity,it).map((line,i)=>[[3640,3760,3888][i],i===2?90:88,line,'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:bulwark?[
   [451,126,it?'BALUARDO ELIOVETRO':'ELIOVETRO BULWARK'],
   [731,82,it?'FUOCO':'FIRE','#ffdca6'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
