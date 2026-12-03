@@ -8,7 +8,7 @@ import {limitedMotherDamage} from './motherBalance.js';
 export const SUPPORT_SKILL_LABELS=Object.freeze({
  'weapon-double':'Carte Robot Attack potenziate',
  'regeneration':'Rigenerazione continua',
- 'last-shield':'Super-scudiera',
+ 'last-shield':'Guardia finale',
  'trap-silence':'Soppressione Trappole',
  'terrain-half':'Terreni avversari dimezzati',
  'terrain-immunity':'Protezione ambientale',
@@ -140,8 +140,11 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
    if(e.hp>0&&!e.destroyed||e.supportDeathResolved)continue;
    e.hp=0;e.destroyed=true;e.linked=false;e.supportDeathResolved=true;
    if(idsFor(e).includes('last-shield')){
-    const mother=side.ships[0],healed=Math.min(supportLastShieldHeal(mother),Math.max(0,mother.maxHp-mother.hp));
+    const mother=side.ships[0];
+    const healed=mother.hp<=0?0:Math.min(supportLastShieldHeal(mother,escortRarity(e)),
+     Math.max(0,mother.maxHp-mother.hp));
     mother.hp+=healed;
+    e.lastGuardHealed=roundTenth(healed);
     events.push(note(b,who,'support-death',e.name+
      ' si spegne: +'+healed+' HP alla madre',{skillId:'last-shield',healed}));
    }

@@ -20,11 +20,12 @@ test('each support and fusion partner uses independent support art',()=>{
    distinct.add(art);
    assert.ok(existsSync('public'+art),art);
    if(model.shipModelId==='N00')assert.match(art,/risanestro\/common-/);
+   else if(model.shipModelId==='C01')assert.match(art,/eliovetro\/common-/);
    else if(OFFICIAL_MOTHER_IDS.includes(model.shipModelId))assert.equal(art,model.visual);
    else assert.ok(art.includes('/'+(side==='enemy'?'enemy_to_player':'player_to_enemy')+'/'+model.shipModelId+'_complete.'));
    const primary=model.shipModelId==='N00'?'C01':'N00';
    const fusion={shipModelId:primary,fused:true,fusionModelIds:[primary,model.shipModelId]};
-   assert.equal(fusedEscortArtwork(fusion,side),art.replace('/risanestro/common-','/risanestro/legendary-'));
+   assert.equal(fusedEscortArtwork(fusion,side),art.replace('/common-','/legendary-'));
    assert.equal(escortArtwork(escort,side,'/custom'),art.replace('/assets','/custom'));
   }
   assert.equal(distinct.size,13);

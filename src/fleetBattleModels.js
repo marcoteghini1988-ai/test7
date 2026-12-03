@@ -1,3 +1,4 @@
+import {eliovetroArt} from './fleetNext/eliovetro.js';
 import {risanestroArt,escortRarity} from './fleetNext/risanestro.js';
 import {supportDesignFor,officialSupportShipFor} from './fleetNext/supportModelRegistry.js';
 
@@ -7,6 +8,7 @@ const supportFormats=new Map([['C04','png'],['E03','webp'],['L02','webp']]);
 function supportArtwork(id,side,assetRoot,rarity){
  const model=officialSupportShipFor(id);
  if(model==='N00')return risanestroArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='C01')return eliovetroArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);

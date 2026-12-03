@@ -64,7 +64,7 @@ test('Percentuali e limiti delle 13 passive: calibrazione senza alterare la vers
  assert.equal(supportRegenerationPerSecond(modern),.6);
  assert.equal(supportPoisonPerSecond(modern,modern),.7);
  assert.equal(supportPoisonPerSecond(escort,modern),.2);
- assert.equal(supportLastShieldHeal(modern),55);
+ assert.equal(supportLastShieldHeal(modern),80);
  assert.equal(supportCapacitorDamage(modern,modern),25);
  assert.equal(supportCapacitorDamage(escort,modern),9);
  assert.deepEqual(CONFIRMED_CARD_BALANCE.arsenalTierPercent,[8,12,17,23]);
@@ -105,14 +105,14 @@ test('Veleno e Capacitore crescono con gli HP, ma funzionano una volta per attiv
   'la scarica segue gli HP della madre e la riduzione difensiva');
 });
 
-test('Last Shield a Leggendaria cura circa il 5,5% della madre, senza duplicazione',()=>{
+test('Last Shield a Leggendaria cura il 15% della madre, senza duplicazione',()=>{
  const b=battle('last-shield');
  const side=b.sides.A,mother=side.ships[0],unit=side.escorts[0];
  mother.hp=500;
  unit.hp=0;unit.destroyed=true;
  const event=settleIndependentSupportDamage(b,'B');
  assert.equal(event.filter(x=>x.kind==='support-death').length,1);
- assert.equal(mother.hp,555);
+ assert.equal(mother.hp,650);
  assert.equal(settleIndependentSupportDamage(b,'B').length,0);
 });
 
@@ -247,4 +247,29 @@ test('Risanestro heals by support rarity, with a capped total and no fractional 
   e.linked=true;m.hp=636;
   assert.equal(after(),637);
  }
+});
+
+test('Last Guard respects rarity, missing HP and death on either side',()=>{
+ for(const [rarity,rate,cap] of [['Comune',8,80],['Rara',10,100],['Epica',12,120],['Leggendaria',15,150]]){
+  for(const who of ['A','B']){
+   const b=battle('last-shield','last-shield'),side=b.sides[who];
+   side.escorts[0].supportRarity=rarity;
+   for(const [maxHp,hp,expected] of [[500,100,5*rate],[1200,800,cap],[1000,979,21],[1000,1000,0],[1000,0,0]]){
+    const copy=structuredClone(b),m=copy.sides[who].ships[0],e=copy.sides[who].escorts[0];
+    Object.assign(m,{maxHp,hp});e.hp=0;
+    settleIndependentSupportDamage(copy,null);
+    assert.equal(m.hp,hp+expected);
+    assert.equal(e.lastGuardHealed,expected);
+    assert.equal(settleIndependentSupportDamage(copy,null).length,0);
+   }
+  }
+ }
+});
+
+test('a fused Last Guard uses the legendary cap even as secondary skill',()=>{
+ const b=battle('regeneration'),m=b.sides.A.ships[0],e=b.sides.A.escorts[0];
+ Object.assign(e,{hp:0,fused:true,supportSkillIds:['regeneration','last-shield']});
+ m.hp=500;
+ settleIndependentSupportDamage(b,'B');
+ assert.equal(m.hp,650);
 });

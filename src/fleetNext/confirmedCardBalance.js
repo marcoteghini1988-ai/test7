@@ -1,3 +1,4 @@
+import {lastGuard} from './eliovetro.js';
 import {risanestroRate} from './risanestro.js';
 // Eclissi Stellare: prima calibrazione delle carte gia' confermate.
 // Non ridefinisce Personaggi, rarita', costi, energia o fusioni.
@@ -7,7 +8,7 @@ export const CONFIRMED_CARD_BALANCE=Object.freeze({
   regenerationMotherPercentPerSecond:risanestroRate(),
   poisonMotherPercentPerSecond:.07,
   poisonSupportPercentPerSecond:.10,
-  lastShieldMotherHealPercent:5.5,
+  lastShieldMotherHealPercent:lastGuard().rate,
   capacitorMotherDamagePercent:2.5,
   capacitorSupportDamagePercent:4.5
  }),
@@ -33,10 +34,10 @@ export function supportPoisonPerSecond(target,mother){
   CONFIRMED_CARD_BALANCE.support.poisonSupportPercentPerSecond;
  return Math.max(.1,roundTenth(Math.max(0,numeric(target?.maxHp))*rate/100));
 }
-export function supportLastShieldHeal(mother){
+export function supportLastShieldHeal(mother,rarity){
  if(!hasBalancedMother(mother))return 25;
- return Math.min(80,Math.max(1,
-  Math.round(mother.maxHp*CONFIRMED_CARD_BALANCE.support.lastShieldMotherHealPercent/100)));
+ const {cap,rate}=lastGuard(rarity);
+ return Math.min(cap,Math.max(1,Math.round(mother.maxHp*rate/100)));
 }
 export function supportCapacitorDamage(target,mother){
  if(!hasBalancedMother(mother))return 1;

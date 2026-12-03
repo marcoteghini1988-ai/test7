@@ -1,0 +1,47 @@
+import React,{useSyncExternalStore} from 'react';
+import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
+import {risanestroArt,risanestroGrade,risanestroRate} from './fleetNext/risanestro.js';
+import {supportHpAtLevel} from './fleetNext/supportProgression.js';
+
+import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
+
+const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
+export default function SupportMachineCard({model,rarity='Comune'}){
+ const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const grade=risanestroGrade(rarity);
+ const level={common:1,rare:2,epic:3,legendary:5}[grade];
+ const ink={common:'#e4eff6',rare:'#ffe4c7',epic:'#f0faff',legendary:'#fff'}[grade];
+ const rate=risanestroRate(rarity).toFixed(2);
+ const guard=lastGuard(rarity);
+ const bulwark=model==='C01';
+ const art=bulwark?eliovetroArt:risanestroArt;
+ const rows=bulwark?[
+  [451,126,it?'BALUARDO ELIOVETRO':'ELIOVETRO BULWARK'],
+  [731,82,it?'FUOCO':'FIRE','#ffdca6'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(50,level)],
+  [3443,92,it?'GUARDIA FINALE':'LAST GUARD','#ffdb9f'],
+  [3640,88,it?'Quando questo supporto viene distrutto,':'When this support is destroyed,','#fff'],
+  [3760,88,(it?'la tua Madre recupera '+(guard.rate===8?'l’':'il '):'your Mother Machine recovers ')+guard.rate+'%','#fff'],
+  [3888,90,(it?'dei suoi HP massimi, fino a ':'of its max HP, up to ')+guard.cap+' HP.','#fff'],
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:[
+  [451,136,it?'VELO RISANESTRO':'RISANESTRO VEIL'],
+  [731,82,it?'FULMINE':'LIGHTNING','#a2f5ff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(6,level)],
+  [3443,92,it?'RIGENERAZIONE CONTINUA':'CONTINUOUS REGENERATION','#a7fff2'],
+  [3640,88,it?'Nel turno avversario, se il supporto è attivo,':'While active on your opponent’s turn,','#fff'],
+  [3760,88,it?'la tua Madre recupera ogni secondo':'your Mother Machine recovers','#fff'],
+  [3888,94,it?'lo '+rate.replace('.',',')+'% dei suoi HP massimi.':rate+'% of its max HP each second.','#fff'],
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ];
+ return <svg viewBox="0 0 3072 4608" role="img" aria-label={rows.map(r=>r[2]).join(' ')}
+  style={{display:'block',width:'100%',maxWidth:340,margin:'auto'}}>
+  <image width="3072" height="4608" href={art(rarity,'base',root)}/>
+  <path stroke="#89e7eb" strokeWidth="5" opacity=".65" d="M530 3303H2542"/>
+  <g textAnchor="middle" fontFamily="Liberation Sans, Arial, sans-serif" fontWeight="700">
+   {rows.map(([y,size,title,fill=ink])=><text key={y} x="1536" y={y+.34*size} fontSize={size} fill={fill}>{title}</text>)}
+  </g>
+ </svg>;
+}
