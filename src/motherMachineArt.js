@@ -6,7 +6,8 @@ const models=Object.freeze({
  C01:Object.freeze({folder:'lince-solare',elementId:'plasma',elementInk:'#FFBD76',battleViews:true}),
  C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true}),
  C03:Object.freeze({folder:'corvo-a-impulsi',elementId:'void',elementInk:'#EBDCFB',battleViews:true}),
- R01:Object.freeze({folder:'falco-binario',elementId:'metallic',elementInk:'#EFF7FC',battleViews:true})
+ R01:Object.freeze({folder:'falco-binario',elementId:'metallic',elementInk:'#EFF7FC',battleViews:true}),
+ R02:Object.freeze({folder:'manta-ionica',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true,losslessWebpTiers:Object.freeze(['epic','legendary'])})
 });
 
 export function motherMachineModel(shipId,rarita){
@@ -18,7 +19,9 @@ export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,r
 
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  const model=motherMachineModel(shipId,rarita);
- return model?`${assetRoot}/mother-cards/${model.folder}/${rarityKeys[rarita]}-text-base.png`:null;
+ const key=rarityKeys[rarita];
+ const ext=model?.losslessWebpTiers?.includes(key)?'webp':'png';
+ return model?`${assetRoot}/mother-cards/${model.folder}/${key}-text-base.${ext}`:null;
 }
 
 export function motherMachineBattleArt(shipId,rarita,side,assetRoot='/assets'){

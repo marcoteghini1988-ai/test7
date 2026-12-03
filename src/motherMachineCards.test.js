@@ -28,8 +28,8 @@ test('Voltillery collection cards use the four real frames, N00 lightning and co
   assert.ok(spec.fields.some(field=>field.text===spec.rarity));
   assert.ok(spec.fields.some(field=>field.text===spec.category));
  }
- assert.equal(hasMotherMachineCard('R02','Rara'),false);
- assert.equal(motherMachineCardAsset('R02','Rara'),null);
+ assert.equal(hasMotherMachineCard('R02','Comune'),false);
+ assert.equal(motherMachineCardAsset('R02','Comune'),null);
 });
 
 test('Energy wording follows physical-card thresholds; EN and IT use the same image',()=>{
@@ -162,6 +162,40 @@ test('R01 starts at Rare and uses the approved Metal falcon and both weapon desc
   ]);
   assert.deepEqual(it.fields.slice(4,-1).map(f=>f.text),[
    'BATTERIA GEMELLA  ·  LASER CREMISI ALTERNATI','CANNA DIAMANTE  ·  PROIETTILE PRISMATICO',
+   '2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio','4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'
+  ]);
+ }
+});
+
+test('R02 uses the approved Rare, Epic and Legendary Manta Ionica assets and texts',()=>{
+ assert.equal(motherMachineCardFields('R02','Comune'),null);
+ for(const [rarity,key,hp,attack,defense] of [
+  ['Rara','rare',605,48,7],['Epica','epic',847,105,9],['Leggendaria','legendary',1100,108,11]
+ ]){
+  const asset=motherMachineCardAsset('R02',rarity);
+  const ext=key==='rare'?'png':'webp';
+  assert.equal(asset,'/assets/mother-cards/manta-ionica/'+key+'-text-base.'+ext);
+  const art=readFileSync(new URL('../public'+asset,import.meta.url));
+  if(ext==='png'){
+   assert.deepEqual([art.readUInt32BE(16),art.readUInt32BE(20)],[3072,4608]);
+  }else{
+   assert.equal(art.subarray(8,16).toString(),'WEBPVP8L');
+   assert.equal(art[20],0x2f);
+   const size=art.readUInt32LE(21);
+   assert.deepEqual([(size&0x3fff)+1,((size>>>14)&0x3fff)+1],[3072,4608]);
+  }
+  const en=motherMachineCardFields('R02',rarity,'en');
+  const it=motherMachineCardFields('R02',rarity,'it');
+  assert.equal(en.name,'MANTA IONICA');
+  assert.equal(en.element,rarity==='Rara'?'LIGHTNING':'LIGHTNING · WATER');
+  assert.equal(it.element,rarity==='Rara'?'FULMINE':'FULMINE · ACQUA');
+  assert.deepEqual([en.stats.maxHp,en.stats.attackPower,en.stats.defensePercent],[hp,attack,defense]);
+  assert.deepEqual(en.fields.slice(4,-1).map(f=>f.text),[
+   'ION ARC  ·  BRANCHING GREEN LIGHTNING','INCROCIAVOLTA DISCHARGER  ·  CROSSING VIOLET ARC',
+   '2 ENERGY CARDS  ·  Quick shot, 1 target','4 ENERGY CARDS  ·  Charged shot, 1 target'
+  ]);
+  assert.deepEqual(it.fields.slice(4,-1).map(f=>f.text),[
+   'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO',
    '2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio','4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'
   ]);
  }
