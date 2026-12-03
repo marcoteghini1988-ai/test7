@@ -146,7 +146,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
    shipA:owned.shipId,levelA:playerLevel,raritaA:playerRarity,
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
    deckA:playerDeck.baseDeck,deckB:rivalDeck,
-   supportRosterA:supportRoster,supportRosterB:rivalRoster,
+   supportRosterA:supportRoster,supportRosterB:rivalRoster,scoutingPlayer:'A',
    upgradesA:inventory.exclusiveUpgrades,
    mode,bossName:boss?.name||null,bossId:boss?.planetId??null,planetId:bossPlanetId,
    sectorNumber,seed:battleSeed,
@@ -633,7 +633,7 @@ export default function OfficialFleetBattle3D({
  const viewportRef=useRef(null);
  const [message,setMessage]=useState('');
  const [resolving,setResolving]=useState(false);
- const [scouting,setScouting]=useState(null);
+ const scouting=battle?.phase==='playing'&&battle.turn==='A'?battle.scouting:null;
  const [help,setHelp]=useState(null);
  const [lastFx,setLastFx]=useState(null);
  const [trapReveal,setTrapReveal]=useState(null);
@@ -676,13 +676,7 @@ export default function OfficialFleetBattle3D({
   return ()=>window.clearTimeout(id);
  },[trapReveal]);
  function completeResolution(result){
-  if(result.scouting){
-   setLastFx(null);
-   setBattle(result.battle);
-   setScouting(result);
-   return;
-  }
-  setScouting(null);
+  if(result.battle.scouting)setLastFx(null);
   setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
   resolutionInProgress.current=false;setResolving(false);
  }
@@ -741,7 +735,6 @@ export default function OfficialFleetBattle3D({
  // Anche dopo la terza carta la preparazione resta aperta:
  // la barra Generatore va prenotata prima di premere ESEGUI.
  function restart(){
-  setScouting(null);
   window.clearTimeout(resolutionTimeout.current);
   resolutionInProgress.current=false;setResolving(false);
   const next=newSession();
@@ -827,6 +820,7 @@ export default function OfficialFleetBattle3D({
  }
  function fire({endTurn=false,fromTimeout=false,chosenTarget=null,awaitingTargetSelection=false}={}){
   if(!battle||battle.phase!=='playing'||battle.turn!=='A'||resolutionInProgress.current)return;
+  if(scouting&&!fromTimeout)return;
   const requiresDelay=chosenCards.some(i=>card(battle.sides.A.hand[i])?.effectSpec?.weaponProfile?.slug==='eclissi-quantistica');
    const requiresGuess=battle.sides.B.nextEclipsePending?.guess===null;
    if(!fromTimeout&&requiresDelay&&!eclipseDelay){setMessage('Scegli segretamente il turno di riapparizione (1–3).');return;}
@@ -860,7 +854,7 @@ export default function OfficialFleetBattle3D({
   const element=activeFleetElements(battle.sides.A.ships[0].id,
    battle.sides.A.ships[0].level).includes(elementalChoice)?elementalChoice:battle.sides.A.ships[0].element;
   const preparedOrder=
-   {partId,interactiveScouting:true,pass:battle.newGeneratorCombat?false:
+   {partId,pass:battle.newGeneratorCombat?false:
      (!!(elementalPrepared&&ability?.kind==='effect')||(endTurn&&chosenCards.length===0)),
     awaitingTargetSelection:!!(fromTimeout&&awaitingTargetSelection),
     activateElemental:elementalPrepared,elementalElement:element,
@@ -1224,7 +1218,7 @@ export default function OfficialFleetBattle3D({
  const boss=battle.bossId?{name:battle.bossName||'BOSS',ability:'ABILITÀ',
   description:describeBossPassive(battle.bossId)}:null;
  const readableTerrain=terrain?cardTextName(TERRAIN_CATALOG[terrain])||'TERRENO':'NEUTRO';
- const remainingTurnMs=ended||scouting?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
+ const remainingTurnMs=ended?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
  const secondsLeft=Math.ceil(remainingTurnMs/1000);
  const turnProgress=remainingTurnMs/(FLEET_TURN_SECONDS*1000);
  const myTurn=battle.turn==='A';
@@ -1237,9 +1231,14 @@ export default function OfficialFleetBattle3D({
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
     '--official-category-symbols':'url("'+ASSET_ROOT+'/fleet-ui/category-symbols.png")',
     '--live-special-back':'url("'+OFFICIAL_SPECIAL_FIXED_BACK+'")'}}>
-   {scouting&&<ScoutingDraw key={scouting.scouting.drawn} pick={scouting.scouting}
-    side={scouting.battle.sides.A} displayedCard={displayedCard}
-    onChoose={index=>completeResolution(chooseScoutingCard(scouting,index))}/>}
+   {scouting&&!resolving&&<ScoutingDraw key={battle.ply+'-'+scouting.drawn} pick={scouting}
+    side={battle.sides.A} displayedCard={displayedCard} seconds={secondsLeft}
+    onChoose={index=>{
+     const stamp=Date.now();
+     if(stamp>=battle.deadlineMs||resolutionInProgress.current)return;
+     setBattle(current=>current.phase==='playing'&&current.ply===battle.ply&&
+      current.scouting?.drawn===scouting.drawn?chooseScoutingCard(current,index,stamp):current);
+    }}/>}
    <div className="space-back metal-arena live-background"  aria-hidden="true"
     style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/arena_titanio_9x16.webp)'}}/>
    {terrain&&TERRAIN_CATALOG[terrain]&&<div className="f3d-terrain-environment"

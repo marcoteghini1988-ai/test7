@@ -6,7 +6,7 @@ import {getCardTextLocale} from './cardTextLocale.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {scoutingDepth} from './fleetNext/cartasonda.js';
 
-const CHOICE_SECONDS=10;
+
 function Candidate({def,id,level,onChoose,index,disabled}){
  const [broken,setBroken]=useState(false);
  const face=cardPreviewFacePath(id,level);
@@ -20,12 +20,10 @@ function Candidate({def,id,level,onChoose,index,disabled}){
 }
 
 // This private picker is rendered only for the local player's draw.
-export default function ScoutingDraw({pick,side,displayedCard,onChoose}){
+export default function ScoutingDraw({pick,side,displayedCard,onChoose,seconds}){
  const root=useRef(null),finish=useRef(onChoose);
  finish.current=onChoose;
- const [selected,select]=useState(null);
- const [ready,setReady]=useState(false);
- const [seconds,setSeconds]=useState(CHOICE_SECONDS);
+ const animatePick=useRef(null);
  const it=getCardTextLocale()==='it';
  const count=pick.count;
  const rarity=it?pick.rarity:['Common','Rare','Epic','Legendary'][scoutingDepth(pick.rarity)-1];
@@ -49,47 +47,51 @@ export default function ScoutingDraw({pick,side,displayedCard,onChoose}){
    if(node?.animate)animations.push(node.animate(frames,{duration:reduced?1:duration,
     delay:reduced?0:delay,easing:'ease-in-out',fill:'both'}));
   };
-  if(selected===null&&!reduced)motion(raven,[{filter:'brightness(1)'},{filter:'brightness(1.6) drop-shadow(0 0 8px #c77fff)'},{filter:'brightness(1)'}],1100);
-  buttons.forEach((btn,i)=>{
-   const [cx,cy]=center(btn,[225,328]);
-   const pos=([x,y],size,angle=0)=>'translate('+(x-cx)+'px,'+(y-cy)+'px) scale('+size+') rotate('+angle+'deg)';
-   const start={transform:'none',opacity:1};
-   if(selected===null){
-    motion(btn,[{transform:pos(deck,.35,8),opacity:0},{transform:pos(bird,.55,-12),offset:.53,opacity:1},start],850,i*110);
-   }else if(i===selected){
-    btn.style.zIndex='2';btn.style.filter='drop-shadow(0 0 9px #ffe48b)';
-    const focus={transform:pos([225,334],1.12)};
-    motion(btn,[start,{...focus,offset:.25},{...focus,offset:.6},{transform:pos(hand,.54,10)}],1550);
-   }else motion(btn,[start,{transform:pos(deck,.38,6),opacity:.85,offset:.85},
-    {transform:pos(deck,.26),opacity:0}],640,i*85);
-  });
-  const delay=reduced?100:selected===null?860+(count-1)*110:1560;
-  const timer=setTimeout(()=>selected===null?setReady(true):finish.current(selected),delay);
-  return ()=>{clearTimeout(timer);animations.forEach(a=>a.cancel());};
- },[count,selected,pick.slot]);
+  if(!reduced)motion(raven,[{filter:'brightness(1)'},{filter:'brightness(1.6) drop-shadow(0 0 8px #c77fff)'},{filter:'brightness(1)'}],600);
+  const positions=Array.from(buttons,btn=>center(btn,[225,328]));
+  const pos=(i,[x,y],size,angle=0)=>'translate('+(x-positions[i][0])+'px,'+(y-positions[i][1])+'px) scale('+size+') rotate('+angle+'deg)';
+  buttons.forEach((btn,i)=>motion(btn,[{transform:pos(i,deck,.35,8),opacity:0},
+   {transform:pos(i,bird,.55,-12),offset:.43,opacity:1},{transform:'none',opacity:1}],380,i*35));
+  buttons[0]?.focus({preventScroll:true});
+  // Animate an inert copy so the real hand is usable immediately.
+  animatePick.current=index=>{
+   if(reduced||!host.animate)return;
+   const copy=host.cloneNode(true);
+   copy.querySelector('header').remove();
+   copy.setAttribute('inert','');copy.setAttribute('aria-hidden','true');
+   copy.removeAttribute('role');copy.removeAttribute('aria-modal');
+   Object.assign(copy.style,{pointerEvents:'none',background:'none',zIndex:'999'});
+   arena.appendChild(copy);
+   copy.querySelectorAll('button').forEach((btn,i)=>{
+    btn.removeAttribute('data-scout-index');
+    btn.animate([{transform:'none',opacity:1},
+     {transform:pos(i,i===index?hand:deck,i===index ? .54 : .32),opacity:0}],
+     {duration:420,easing:'ease-in',fill:'forwards'});
+   });
+   window.setTimeout(()=>copy.remove(),450);
+  };
+  return ()=>animations.forEach(a=>a.cancel());
+ },[count,pick.slot]);
+ function select(index){
+  animatePick.current?.(index);
+  finish.current(index);
+ }
  useEffect(()=>{
-  if(!ready||selected!==null)return;
-  root.current.querySelector('button')?.focus({preventScroll:true});
-  const end=Date.now()+(count===1?720:CHOICE_SECONDS*1000);
-  const timer=setInterval(()=>{
-   const left=end-Date.now();
-   if(left<=0)select(old=>old??0);
-   else setSeconds(Math.ceil(left/1000));
-  },100);
-  return ()=>clearInterval(timer);
- },[ready,selected,count]);
- const prompt=selected!==null?(it?'1 in mano · le altre in fondo al mazzo':'1 to hand · the rest to the bottom'):
-  (it?'Scegli 1 carta su ':'Choose 1 of ')+count;
+  if(count!==1)return;
+  const timer=setTimeout(()=>select(0),600);
+  return ()=>clearTimeout(timer);
+ },[count]);
+ const prompt=(it?'Scegli 1 carta su ':'Choose 1 of ')+count;
  return <div className="scouting-draw" ref={root} role="dialog" aria-modal="true"
   aria-label={it?'Pescata mirata':'Scouting draw'}>
   <header>{(it?'Corvo Cartasonda':'Cartasonda Raven')+' · '+rarity}
    <strong>{count===1?(it?'Pesca 1 carta extra':'Draw 1 extra card'):prompt}</strong>
-   {count>1&&selected===null&&<small>{seconds+' s · '+(it?'Alla scadenza prendi la prima':'First card selected on timeout')}</small>}
+   <small>{(it?'Il tuo turno':'Your turn')+' · '+seconds+' s'+(count===1?'':it?' · A 0 prendi la prima':' · At 0 take the first')}</small>
   </header>
   <div className="scouting-options" style={{'--scout-width':width+'px'}}>
    {side.deck.slice(0,count).map((id,i)=><Candidate key={i} index={i} id={id}
     def={displayedCard(id,side.newGeneratorCombat)} level={side.exclusiveUpgrades?.[id]||1}
-    disabled={!ready||selected!==null} onChoose={()=>select(old=>old??i)}/>)}
+    disabled={seconds===0} onChoose={()=>select(i)}/>)}
   </div>
  </div>;
 }

@@ -161,6 +161,7 @@ test('Trappola nemica rivelata anche quando il giocatore che tenta la Fusione è
  b.sides.B.escorts=structuredClone(technical.sides.A.escorts);
  b.sides.B.fusionLimit=2;
  b.sides.B.independentSupportRoster=true;
+ b.sides.A.deck=Array(4).fill('gen-216'); // Cartasonda pesca all’inizio del prossimo turno A senza riciclare la trappola.
  b.sides.B.deck=Array(8).fill('gen-216'); // scarti osservabili prima del riciclo
  const blocked=play(b,'B',['fusion-ship-r01'],{fusionSlot:1});
  assert.equal(blocked.battle.sides.B.fusionsUsed,0);

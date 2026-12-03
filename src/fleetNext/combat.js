@@ -387,12 +387,12 @@ export function createFleetNextBattle({
  upgradesA={},upgradesB={},mode='campaign',bossId=null,planetId=null,sectorNumber=1,
  seed=1988,nowMs=0,bossName=null,ruleset='legacy',
  supportRosterA=null,supportRosterB=null,raritaA=null,raritaB=null,
- newGeneratorCombat=false,strategicNoDeterioration=false
+ newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null
 }={}){
  const terrain=bossId?bossTerrain(bossId):mode==='pvp'?neutralTerrain():campaignTerrain(sectorNumber,planetId);
  const b={version:4,ruleset,newGeneratorCombat:!!(newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
   strategicNoDeterioration:!!(strategicNoDeterioration&&newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
-  phase:'playing',winner:null,round:1,ply:0,turn:'A',
+  phase:'playing',winner:null,round:1,ply:0,turn:'A',scoutingPlayer,
   deadlineMs:nowMs+FLEET_TURN_SECONDS*1000,turnStartedAtMs:nowMs,
   supportSecondsProcessed:0,mode,
   pacingTarget:matchPacingTarget(mode,bossId,FLEET_TURN_SECONDS),
@@ -446,6 +446,7 @@ export function createFleetNextBattle({
  if(bossId!=null&&b.sides.B.ships[0].bossGuardPercent)
   emit(b,'system','boss-guard','Boss: resistenza aggiuntiva '+
    b.sides.B.ships[0].bossGuardPercent+'% contro i danni diretti.');
+ startScouting(b,[]);
  return b;
 }
 export const MAX_FLEET_ROUNDS=50;
@@ -694,6 +695,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
 export function validateFleetTurn(b,who,order){
  if(!b||b.phase!=='playing')return 'Partita non in corso';
  if(!['A','B'].includes(who)||b.turn!==who)return 'Non è il tuo turno';
+ if(b.scouting)return 'Scegli prima la carta del Corvo Cartasonda';
  const side=b.sides[who],indices=order?.cards||[];
  if(order?.sacrificeEscortId!=null){
   // Selezione gratuita in preparazione; nessuna quarta carta.
@@ -5247,12 +5249,18 @@ function finishTurn(b,ctx,events){
    {cardId:discarded,paidOwnTurn:true}));
  }
  side.turnCount++;refill(b,side);
- const scouts=livingSkillSupports(side,'extra-draw',b.ply).slice(0,2).map(e=>({
+ completeFleetTurn(b,ctx,events);
+ startScouting(b,events);
+}
+
+// Called once for the opening turn and once after each change of player.
+// Keep the phase playing so per-second effects continue during the choice.
+function startScouting(b,events){
+ if(b.phase!=='playing')return;
+ const scouts=livingSkillSupports(b.sides[b.turn],'extra-draw',b.ply).slice(0,2).map(e=>({
   slot:e.slot,rarity:escortRarity(e)||'Comune'
  }));
- const interactive=ctx.order.interactiveScouting&&b.phase==='playing'&&
-  b.sides.A.ships[0].hp>0&&b.sides.B.ships[0].hp>0;
- return processScouting(b,ctx,events,scouts,0,interactive);
+ b.scouting=processScouting(b,events,scouts,0);
 }
 
 // Never put the candidate IDs in the public events or log.
@@ -5261,18 +5269,15 @@ function takeScoutingCard(side,count,index){
  side.hand.push(candidates.splice(index,1)[0]);
  side.deck.push(...candidates);
 }
-function processScouting(b,ctx,events,scouts,drawn,interactive){
- const side=b.sides[ctx.who];
+function processScouting(b,events,scouts,drawn){
+ const side=b.sides[b.turn];
  for(let i=0;i<scouts.length;i++){
   recycleFleetDiscard(b,side);
   const {rarity,slot}=scouts[i];
   const count=Math.min(side.deck.length,scoutingDepth(rarity));
   if(!count)break;
-  if(interactive){
-   b.phase='scouting';
-   return {who:ctx.who,played:ctx.cards,nowMs:ctx.nowMs,slot,rarity,count,drawn,
-    remaining:scouts.slice(i+1)};
-  }
+  if(b.scoutingPlayer===b.turn)
+   return {who:b.turn,slot,rarity,count,drawn,remaining:scouts.slice(i+1)};
   // For automatic turns prefer the highest rarity, then original deck order.
   const rank=j=>scoutingDepth(exclusiveRarityAtLevel(card(side.deck[j]),side.ships[0].level));
   let best=0;
@@ -5280,21 +5285,18 @@ function processScouting(b,ctx,events,scouts,drawn,interactive){
   takeScoutingCard(side,count,best);
   drawn++;
  }
- if(drawn)events.push(emit(b,ctx.who,'support-draw','Pescata aggiuntiva: +'+drawn+' carte'));
- completeFleetTurn(b,ctx,events);
+ if(drawn)events.push(emit(b,b.turn,'support-draw','Pescata aggiuntiva: +'+drawn+' carte'));
  return null;
 }
 
-export function chooseScoutingCard(result,index){
- const pick=result?.scouting;
- if(!pick||result.battle.phase!=='scouting'||!Number.isInteger(index)||index<0||index>=pick.count)
+export function chooseScoutingCard(battle,index,nowMs){
+ const pick=battle?.scouting;
+ if(!pick||battle.phase!=='playing'||battle.turn!==pick.who||!Number.isInteger(index)||index<0||index>=pick.count)
   throw new RangeError('Scelta Cartasonda non valida');
- const b=clone(result.battle),events=[...result.events];
- takeScoutingCard(b.sides[pick.who],pick.count,index);
- b.phase='playing';
- const ctx={who:pick.who,cards:pick.played,nowMs:pick.nowMs};
- const scouting=processScouting(b,ctx,events,pick.remaining,pick.drawn+1,true);
- return {...result,battle:b,events,scouting};
+ const b=clone(battle);
+ takeScoutingCard(b.sides[pick.who],pick.count,nowMs>=b.deadlineMs?0:index);
+ b.scouting=processScouting(b,b.lastEvents??=[],pick.remaining,pick.drawn+1);
+ return b;
 }
 
 function completeFleetTurn(b,ctx,events){
@@ -5580,8 +5582,8 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage;
  side.discard.push(...ctx.cards.filter(id=>!['character','defense','terrain'].includes(cardRole(id))&&card(id)?.effectSpec?.type!=='energy'&&card(id)?.effectSpec?.type!=='dismantle'&&card(id)?.effectSpec?.type!=='systemModifier'&&card(id)?.effectSpec?.type!=='deployMachine'&&!isAuroraModule(id)&&!isLinceModule(id)&&!isPrismaModule(id)&&!isCorvoModule(id)&&!isFalcoModule(id)&&!isFalcoPreparation(id)&&!isMantaModule(id)&&!isSharkModule(id)&&!isNebulaModule(id)&&!isStormModule(id)&&!isRoyalModule(id)&&!isObsidianModule(id)&&!isObsidianPreparation(id)&&!isArkModule(id)));
  resolveNextOpponentReactions(b,ctx,events,nextWeaponHooks);
- const scouting=finishTurn(b,ctx,events);
- return {ok:true,battle:b,events,shot,...(scouting?{scouting}:{})};
+ finishTurn(b,ctx,events);
+ return {ok:true,battle:b,events,shot};
 }
 export function autoFleetTurn(b,who=b.turn){
  const side=b.sides[who],enemy=b.sides[other(who)],ownPartId=weakestPart(side)?.id;
@@ -5759,7 +5761,7 @@ export function resolvePreparedFleetTurn(battle,who,preparedOrder={},nowMs=0){
    skippedSacrifice:!!order.sacrificeEscortId&&!candidate.sacrificeEscortId};
  }
  // Nessun insieme valido: il turno passa comunque, senza consumare le carte.
- const fallback=resolveFleetNextTurn(battle,who,{partId:null,cards:[],pass:true,interactiveScouting:order.interactiveScouting},nowMs);
+ const fallback=resolveFleetNextTurn(battle,who,{partId:null,cards:[],pass:true},nowMs);
  return fallback.ok?{...fallback,invalidPrepared:full.reason,
   playedPreparedCards:0,droppedPreparedCards:requested.length}:fallback;
 }
@@ -5767,6 +5769,7 @@ export function resolvePreparedFleetTurn(battle,who,preparedOrder={},nowMs=0){
 export function timeoutFleetTurn(battle,nowMs,preparedOrder=null){
  if(!battle||battle.phase!=='playing'||nowMs<battle.deadlineMs)
   return {ok:false,battle,events:[]};
+ while(battle.scouting)battle=chooseScoutingCard(battle,0,nowMs);
  return resolvePreparedFleetTurn(battle,battle.turn,
   preparedOrder||{partId:null,cards:[],pass:true},nowMs);
 }

@@ -16,9 +16,10 @@ Prisma Silente (support-model-c02) blocca le trappole di rarità pari o inferior
 finché operativo. Il lucchetto indica solo lo stato del supporto e non rivela
 l'identità o la rarità delle carte coperte. Quattro carte EN/IT e otto viste.
 Corvo Cartasonda (support-model-c03) usa quattro carte EN/IT e otto viste.
-A fine turno dopo il ripristino della mano, ogni Corvo operativo sceglie
+All’inizio di ogni turno proprio, incluso il primo, ogni Corvo operativo sceglie
 una carta tra le prime 1/2/3/4 secondo rarità. Le altre vanno in fondo
-in ordine. Fino a due pescate, senza aumentare le giocate.
+in ordine. Le due eventuali scelte condividono i 30 secondi del turno.
+Alla scadenza entra la prima carta per ogni scelta pendente. Giocate invariate.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026

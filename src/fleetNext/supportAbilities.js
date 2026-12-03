@@ -31,7 +31,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'terrain-half':'Dimezza la durata di una Carta Terreno giocata dall’avversario.',
  'terrain-immunity':'La madre ignora gli effetti negativi del Terreno ma conserva quelli positivi.',
  'capacitor':'Accumula cariche a fine turno e rilascia una scarica di fulmini senza spari ordinari.',
- 'extra-draw':'A fine turno pesca una carta extra tra le prime 1, 2, 3 o 4 secondo la rarità. Le altre vanno in fondo al mazzo.',
+ 'extra-draw':'A inizio del tuo turno pesca una carta extra tra le prime 1, 2, 3 o 4 secondo la rarità. Le altre vanno in fondo al mazzo.',
  'sacrifice':'Se possiede almeno l’80% degli HP, puoi sacrificarla per danneggiare direttamente la madre avversaria.',
  'reactive-poison':'Quando viene colpita avvelena la madre e i supporti nemici: −0,1 HP al secondo durante il successivo turno di chi l’ha colpita.',
  'normal-boost':'Aumenta del 25% i colpi delle carte Robot Attack nella nuova modalità; nelle partite storiche rafforza il tiro normale.',

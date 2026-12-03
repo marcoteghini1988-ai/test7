@@ -184,13 +184,15 @@ test('Una scudiera senza Sacrificio non può essere scelta',()=>{
   /non possiede Sacrificio/);
 });
 
-test('Supporto pescata: mano riempita fino a 8 senza usare altre carte del mazzo',()=>{
+test('Supporto pescata: ripristino a sette e carta extra al successivo turno proprio',()=>{
  const b=battle('extra-draw');
  b.sides.A.hand=[];b.sides.A.deck=Array(12).fill('energy-ionic');
  const done=resolveFleetNextTurn(b,'A',{cards:[],pass:true},0);
  assert.equal(done.ok,true,done.reason);
- assert.equal(done.battle.sides.A.hand.length,8);
- assert.equal(done.battle.sides.A.deck.length,4);
+ assert.equal(done.battle.sides.A.hand.length,7);
+ const next=resolveFleetNextTurn(done.battle,'B',{cards:[],pass:true},1);
+ assert.equal(next.battle.sides.A.hand.length,8);
+ assert.equal(next.battle.sides.A.deck.length,4);
 });
 
 test('Plancia ufficiale aggiorna gli HP al secondo e rende il Sacrificio cliccabile',()=>{
