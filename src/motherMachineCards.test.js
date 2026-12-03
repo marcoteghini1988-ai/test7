@@ -200,3 +200,34 @@ test('R02 uses the approved Rare, Epic and Legendary Manta Ionica assets and tex
   ]);
  }
 });
+
+test('R04 uses three approved Shadow/Earth fronts, localized text and official stats',()=>{
+ assert.equal(hasMotherMachineCard('R04','Comune'),false);
+ assert.equal(motherMachineCardFields('R04','Comune'),null);
+ for(const [rarity,key,hp,attack,defense] of [
+  ['Rara','rare',633,44,9],['Epica','epic',886,97,11],['Leggendaria','legendary',1150,100,14]
+ ]){
+  const asset=motherMachineCardAsset('R04',rarity);
+  assert.equal(asset,'/assets/mother-cards/squalo-del-vuoto/'+key+'-text-base.webp');
+  const art=readFileSync(new URL('../public'+asset,import.meta.url));
+  assert.equal(art.subarray(8,16).toString(),'WEBPVP8L');
+  assert.equal(art[20],0x2f);
+  const size=art.readUInt32LE(21);
+  assert.deepEqual([(size&0x3fff)+1,((size>>>14)&0x3fff)+1],[3072,4608]);
+  const en=motherMachineCardFields('R04',rarity,'en');
+  const it=motherMachineCardFields('R04',rarity,'it');
+  assert.equal(en.name,'SQUALO DEL VUOTO');
+  assert.equal(en.element,rarity==='Rara'?'SHADOW':'SHADOW · EARTH');
+  assert.equal(it.element,rarity==='Rara'?'OMBRA':'OMBRA · TERRA');
+  assert.deepEqual([en.stats.maxHp,en.stats.attackPower,en.stats.defensePercent],[hp,attack,defense]);
+  assert.deepEqual(en.fields.slice(4,-1).map(f=>f.text),[
+   'MINERAL LANCE  ·  SILVER CRYSTALS','ABYSSAL CANNON  ·  GREEN ORBIT',
+   '2 ENERGY CARDS  ·  Quick shot, 1 target','4 ENERGY CARDS  ·  Charged shot, 1 target'
+  ]);
+  assert.deepEqual(it.fields.slice(4,-1).map(f=>f.text),[
+   'LANCIA MINERALE  ·  CRISTALLI ARGENTATI','CANNONE ABISSALE  ·  ORBITA VERDE',
+   '2 CARTE ENERGIA  ·  Colpo rapido, 1 bersaglio','4 CARTE ENERGIA  ·  Colpo caricato, 1 bersaglio'
+  ]);
+  assert.deepEqual(en.fields.map(f=>f.y),it.fields.map(f=>f.y));
+ }
+});

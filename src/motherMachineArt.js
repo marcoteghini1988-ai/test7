@@ -7,7 +7,8 @@ const models=Object.freeze({
  C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true}),
  C03:Object.freeze({folder:'corvo-a-impulsi',elementId:'void',elementInk:'#EBDCFB',battleViews:true}),
  R01:Object.freeze({folder:'falco-binario',elementId:'metallic',elementInk:'#EFF7FC',battleViews:true}),
- R02:Object.freeze({folder:'manta-ionica',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true,losslessWebpTiers:Object.freeze(['epic','legendary'])})
+ R02:Object.freeze({folder:'manta-ionica',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true,losslessWebpTiers:Object.freeze(['epic','legendary'])}),
+ R04:Object.freeze({folder:'squalo-del-vuoto',elementId:'void',elementInk:'#EBDCFB',battleViews:true,losslessWebpTiers:Object.freeze(['rare','epic','legendary'])})
 });
 
 export function motherMachineModel(shipId,rarita){

@@ -134,6 +134,12 @@ const cardTexts=Object.freeze({
    'ION ARC  ·  BRANCHING GREEN LIGHTNING','INCROCIAVOLTA DISCHARGER  ·  CROSSING VIOLET ARC'),
   it:dualWeaponText('it','MANTA IONICA',cardTextIt.elements,
    'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO')
+ }),
+ R04:Object.freeze({
+  en:dualWeaponText('en','SQUALO DEL VUOTO',cardTextEn.elements,
+   'MINERAL LANCE  ·  SILVER CRYSTALS','ABYSSAL CANNON  ·  GREEN ORBIT'),
+  it:dualWeaponText('it','SQUALO DEL VUOTO',cardTextIt.elements,
+   'LANCIA MINERALE  ·  CRISTALLI ARGENTATI','CANNONE ABISSALE  ·  ORBITA VERDE')
  })
 });
 
@@ -154,6 +160,10 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
   .map(id=>t.elementNames[id].toUpperCase()).join(' · '):t.element;
  const upgraded=rarita==='Epica'||rarita==='Leggendaria';
  const shotSize=shipId==='C01'&&upgraded?67:66;
+ // R04 uses its approved blank plaques, with slightly different vertical positions.
+ const r04=shipId==='R04';
+ const r04Tier=rarita==='Leggendaria'?[444,738,2865,3210,4375]:
+  rarita==='Epica'?[340,660,2795,3165,4370]:[340,660,2815,3165,4370];
  const effect=t.dualWeaponLayout?
   [field(lines[0],3472,75,false,2350),field(lines[1],3630,75,false,2350),
    field(lines[2],3803,66,true,2400),field(lines[3],3938,66,true,2400)]:
@@ -168,11 +178,11 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
   rarity:t.rarity[rarita],category:t.category,
   stats,
   fields:Object.freeze([
-   field(t.name,452,132,false,1600),
-   {...field(element,726,74,false,1250),color:model.elementInk},
-   field(t.category,2928,83,false,970),
-   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),3250,94),
+   field(t.name,r04?r04Tier[0]:452,132,false,1600),
+   {...field(element,r04?r04Tier[1]:726,74,false,1250),color:model.elementInk},
+   field(t.category,r04?r04Tier[2]:2928,83,false,970),
+   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),r04?r04Tier[3]:3250,94),
    ...effect,
-   field(t.rarity[rarita],4249,102,false,850)
+   field(t.rarity[rarita],r04?r04Tier[4]:4249,102,false,850)
   ])});
 }
