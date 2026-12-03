@@ -8,6 +8,7 @@ const models=Object.freeze({
  C03:Object.freeze({folder:'corvo-a-impulsi',elementId:'void',elementInk:'#EBDCFB',battleViews:true}),
  R01:Object.freeze({folder:'falco-binario',elementId:'metallic',elementInk:'#EFF7FC',battleViews:true}),
  R02:Object.freeze({folder:'manta-ionica',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true,losslessWebpTiers:Object.freeze(['epic','legendary'])}),
+ L04:Object.freeze({folder:'arca-astrale',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true,losslessWebpTiers:Object.freeze(['legendary'])}),
  L03:Object.freeze({folder:'titano-ossidiana',elementId:'mineral',elementInk:'#FFE1AC',battleViews:true,losslessWebpTiers:Object.freeze(['legendary'])}),
  L01:Object.freeze({folder:"eclisse-reale",elementId:"radiant",elementInk:"#FFE9AC",battleViews:true,losslessWebpTiers:Object.freeze(["legendary"])}),
  E02:Object.freeze({folder:'vortiluce',elementId:'aerial',elementInk:'#AFFFE3',battleViews:true,losslessWebpTiers:Object.freeze(['epic','legendary'])}),

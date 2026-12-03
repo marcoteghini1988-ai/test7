@@ -135,6 +135,14 @@ const cardTexts=Object.freeze({
   it:multiWeaponText('it','MANTA IONICA',cardTextIt.elements,
    'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO')
  }),
+ L04:Object.freeze({
+  en:multiWeaponText('en','ASTRAL ARK',cardTextEn.elements,
+   'CRIMSON STAR  ·  CRIMSON FIREBALL','DIAMOND LIGHT  ·  GOLDEN STAR FRAGMENTS',
+   'FLORA ORB  ·  EXPLODING GREEN ORB','VOID ARK  ·  BLACK PORTAL WITH FOUR RAYS'),
+  it:multiWeaponText('it','ARCA ASTRALE',cardTextIt.elements,
+   'STELLA CREMISI  ·  BOLIDE CREMISI','LUCE DI QUADRI  ·  FRAMMENTI STELLARI DORATI',
+   'SFERA FLORA  ·  SFERA VERDE ESPLOSIVA','ARCA DEL VUOTO  ·  PORTALE NERO CON QUATTRO RAGGI')
+ }),
  L03:Object.freeze({
   en:multiWeaponText('en','OBSIDIAN TITAN',cardTextEn.elements,'TITAN CANNON  ·  INCANDESCENT PROJECTILE','BLACK HOWITZER  ·  SHOCK WAVE'),
   it:multiWeaponText('it','TITANO OSSIDIANA',cardTextIt.elements,'CANNONE TITANO  ·  PROIETTILE INCANDESCENTE','OBICE NERO  ·  ONDA D’URTO')
@@ -218,7 +226,7 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
 }
 
 export function motherDisplayName(ship,locale='en'){
- if(!['L01','L03'].includes(ship.id))return ship.name;
+ if(!['L01','L03','L04'].includes(ship.id))return ship.name;
  const catalog=cardTexts[ship.id];
  return (locale==='it'?catalog.it:catalog.en).name;
 }
