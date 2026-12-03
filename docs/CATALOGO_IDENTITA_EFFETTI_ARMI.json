@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "sourceBaselineCommit": "9f4878febbd6757873a76f021b422c7a49d5bc3a",
-  "activeVariants": 179,
+  "activeVariants": 190,
   "families": [
     {
       "familyId": "weapon-confirmed-metallic-maglio",
@@ -1810,33 +1810,7 @@
         "sound": "Corde intrecciate, nota di ritorno e breve strappo quando la rete assorbe."
       },
       "status": "approved-in-game"
-    }
-  ],
-  "workflow": [
-    "Open this catalog and the live card and event definitions before each new weapon effect.",
-    "Compare shape, motion, trail, impact and sound against all existing families, especially the same element.",
-    "Design one recognisable identity for each weapon family; its rarities evolve that identity.",
-    "Use the physical behaviour of the actual element, not an energy shot recoloured to match it.",
-    "Judge the difference in an actual battle video; distinct labels, IDs or passing tests do not prove visual uniqueness.",
-    "Update this catalog whenever a family is created, revised or rejected.",
-    "Abyss/Twin and Turret Legendary created by request ‘ok, procedi con gli effetti’; creation authorization is distinct from acceptance of the final battle video."
-  ],
-  "rejected": {
-    "coreTargetingRevision1": "Smooth glowing sphere and two-ribbon pointed dart were rejected as too similar to existing families. Do not restore them.",
-    "lightReviewRevision1": "Lenti, diaframmi ed emettitori già nella plancia, fasci con la stessa sagoma e lampo generico sul bersaglio."
-  },
-  "reviewedSources": [
-    "src/weaponCinematicStyle.js",
-    "src/weaponHullImpacts.js",
-    "src/fireWeaponRenderer.js",
-    "src/fireOverloadRenderer.js",
-    "src/thermalFireRenderer.js",
-    "src/fanFragmentRenderer.js",
-    "src/coreTargetingRenderer.js",
-    "src/gravityShots.js",
-    "src/gravityFields.js"
-  ],
-  "proposedFamilies": [
+    },
     {
       "familyId": "weapon-designed-metallic-rivetti-magnetici",
       "kind": "magnetic-rivet",
@@ -1866,7 +1840,7 @@
         "material": "Acciaio tornito e limatura azzurra.",
         "sound": "Tre scatti a 365 ms di distanza e un tintinnio di acciaio per ogni contatto."
       },
-      "status": "preview-awaiting-author-review"
+      "status": "approved-in-game"
     },
     {
       "familyId": "weapon-designed-metallic-obice-pioggia-schegge",
@@ -1897,7 +1871,7 @@
         "material": "Involucro metallico sfaccettato e schegge incandescenti.",
         "sound": "Lancio sordo, apertura in quota e crepitio sul singolo impatto."
       },
-      "status": "preview-awaiting-author-review"
+      "status": "approved-in-game"
     },
     {
       "familyId": "weapon-designed-metallic-impatto-comandante",
@@ -1924,9 +1898,38 @@
         "material": "Metallo scuro con superfici avorio, bande dorate e insegne cremisi.",
         "sound": "Uno o due innesti per il bonus, rombo crescente e colpo basso di metallo pieno."
       },
-      "status": "preview-awaiting-author-review"
+      "status": "approved-in-game"
     }
   ],
+  "workflow": [
+    "Open this catalog and the live card and event definitions before each new weapon effect.",
+    "Compare shape, motion, trail, impact and sound against all existing families, especially the same element.",
+    "Design one recognisable identity for each weapon family; its rarities evolve that identity.",
+    "Use the physical behaviour of the actual element, not an energy shot recoloured to match it.",
+    "Judge the difference in an actual battle video; distinct labels, IDs or passing tests do not prove visual uniqueness.",
+    "Update this catalog whenever a family is created, revised or rejected.",
+    "Abyss/Twin and Turret Legendary created by request ‘ok, procedi con gli effetti’; creation authorization is distinct from acceptance of the final battle video."
+  ],
+  "rejected": {
+    "coreTargetingRevision1": "Smooth glowing sphere and two-ribbon pointed dart were rejected as too similar to existing families. Do not restore them.",
+    "lightReviewRevision1": "Lenti, diaframmi ed emettitori già nella plancia, fasci con la stessa sagoma e lampo generico sul bersaglio."
+  },
+  "reviewedSources": [
+    "src/weaponCinematicStyle.js",
+    "src/weaponHullImpacts.js",
+    "src/fireWeaponRenderer.js",
+    "src/fireOverloadRenderer.js",
+    "src/thermalFireRenderer.js",
+    "src/fanFragmentRenderer.js",
+    "src/coreTargetingRenderer.js",
+    "src/gravityShots.js",
+    "src/gravityFields.js",
+    "src/metalRobotSpec.js",
+    "src/metalRobotMeshes.js",
+    "src/metalRobotRenderer.js",
+    "src/metalRobotAudio.js"
+  ],
+  "proposedFamilies": [],
   "pendingVariants": [
     {
       "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",

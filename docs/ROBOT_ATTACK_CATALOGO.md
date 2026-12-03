@@ -98,7 +98,11 @@ Nelle colonne delle rarità, **Robot** indica un fronte robot integrato, **Front
 
 ## Metallo
 
-Le 11 famiglie comprendono 33 fronti approvati, con scritte in inglese e in italiano. Le animazioni dedicate coprono 22 varianti. Le 11 varianti di Rivetti Magnetici, Obice a Pioggia di Schegge e Impattatore di Arqevrasto usano ancora l’effetto visivo generico.
+Tutte le 33 varianti delle 11 famiglie Metallo hanno un fronte approvato in inglese e in italiano e un’animazione di battaglia dedicata. Il 3 dicembre 2026 l’autore ha approvato gli effetti delle ultime tre famiglie.
+
+- **Batteria di Rivetti Magnetici** lancia tre rivetti verso i bersagli assegnati dal gioco. Una Difesa può intercettare ciascun rivetto separatamente.
+- **Obice a Pioggia di Schegge** lancia una capsula che si apre in volo. Le schegge convergono su un bersaglio in un unico impatto.
+- **Impattatore di Arqevrasto** lancia un colpo corazzato. Con il Comandante compatibile attivo, una o due fasce dorate segnalano le soglie del 25% e del 50% di HP persi dalla Madre. Il Comandante Risonante è archiviato, quindi nei mazzi attuali si usa il colpo base.
 
 | Famiglia nel gioco | ID stabile della famiglia | Comune | Rara | Epica | Leggendaria |
 | --- | --- | --- | --- | --- | --- |
