@@ -67,11 +67,31 @@ function RoyalGroundArt({side,src,onLoad}){
  </>;
 }
 
+function TitanGroundArt({side,src,onLoad}){
+ const id='titan-'+useId().replace(/[^a-z0-9_-]/gi,'');
+ const rear=side==='player';
+ return <>
+  <defs><radialGradient id={id}><stop stopColor="#080713"/><stop offset=".65" stopColor="#080713" stopOpacity=".78"/><stop offset="1" stopColor="#080713" stopOpacity="0"/></radialGradient></defs>
+  <g fill={'url(#'+id+')'}>
+   <ellipse cx="500" cy="734" rx="474" ry="117" opacity=".8"/>
+   {[150,850].map(x=><ellipse key={x} cx={x} cy={rear?838:819} rx="144" ry="45"/>)}
+  </g>
+  <image id={id+'-body'} href={src} width="1000" height="1000" onLoad={onLoad}/>
+  {rear&&[326,674].map((x,i)=><g key={x}>
+   <clipPath id={id+x}><circle cx={x} cy="454" r="56"/></clipPath>
+   <g clipPath={'url(#'+id+x+')'}>
+    <use href={'#'+id+'-body'} className="titan-turbine"
+     style={{transformOrigin:x+'px 454px', animationDirection:i?'reverse':'normal'}}/>
+   </g>
+  </g>)}
+ </>;
+}
+
 export function ShipArtwork({side,vessel,onLoad,...props}){
  const facing=side==='player'?'player_to_enemy':'enemy_to_player';
  const machineArt=motherMachineBattleArt(vessel.id,vessel.rarita||vessel.rarity,side,ASSET_ROOT);
  if(machineArt)return <g {...props}>
-  {vessel.id==='L01'?<RoyalGroundArt side={side} src={machineArt} onLoad={onLoad}/>:
+  {vessel.id==='L03'?<TitanGroundArt side={side} src={machineArt} onLoad={onLoad}/>:vessel.id==='L01'?<RoyalGroundArt side={side} src={machineArt} onLoad={onLoad}/>:
    <image href={machineArt} width="1000" height="1000" onLoad={onLoad}/>}
  </g>;
  const format=WEBP_HULLS.has(vessel.id)?'webp':'png',upgrade=shipEvolution(vessel.id,vessel.level);

@@ -521,17 +521,17 @@
 .es-math-scope .f3d-approved-layout .live-fighter--player .live-escort.f3d-hologram-position{top:-22px}
 /* These hulls include their own weapons and propulsion. Keep the mounted
    muzzle anchors in the layout and the flight shadow on the arena. */
-.official-mother:is([data-mother-model="C02"],[data-mother-model="C03"],[data-mother-model="R01"],[data-mother-model="E01"],[data-mother-model="E02"],[data-mother-model="L01"])
+.official-mother:is([data-mother-model="C02"],[data-mother-model="C03"],[data-mother-model="R01"],[data-mother-model="E01"],[data-mother-model="E02"],[data-mother-model="L01"],[data-mother-model="L03"])
  :is(.integrated-mount,.f3d-flight-reactors,.f3d-flight-floor-light){
  visibility:hidden;
 }
 
-/* Royal Eclipse is a ground unit. Its feet stay planted on the arena. */
-.es-math-scope .f3d-approved-layout .official-mother[data-mother-model="L01"] .f3d-craft-hover {
+/* Royal Eclipse and Obsidian Titan are ground units. Their feet stay planted on the arena. */
+.es-math-scope .f3d-approved-layout .official-mother:is([data-mother-model="L01"],[data-mother-model="L03"]) .f3d-craft-hover {
  animation:none;
  transform:none;
 }
-.official-mother[data-mother-model="L01"] .f3d-flight-surface {display:none}
+.official-mother:is([data-mother-model="L01"],[data-mother-model="L03"]) .f3d-flight-surface {display:none}
 .royal-iris {transform-box:fill-box;transform-origin:center;animation:royal-spin 8s linear infinite}
 .royal-flare {opacity:.2;animation:royal-glow 2.8s ease-in-out infinite;mix-blend-mode:screen}
 .es-math-scope:has(.f3d-generator-bar--reserved) .live-fighter--player .royal-iris {animation-duration:1.8s}
@@ -540,3 +540,7 @@
 @keyframes royal-spin {to{transform:rotate(360deg)}}
 @keyframes royal-glow {50%{opacity:.49}}
 @media (prefers-reduced-motion:reduce){.royal-iris,.royal-flare{animation:none}}
+.titan-turbine {animation:royal-spin 9s linear infinite}
+.official-mother[data-flight-alive="false"] .titan-turbine {animation-play-state:paused}
+.es-math-scope:has(.f3d-generator-bar--reserved) .titan-turbine {animation-duration:3s}
+@media (prefers-reduced-motion:reduce){.titan-turbine{animation:none}}
