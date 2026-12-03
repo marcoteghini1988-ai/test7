@@ -221,6 +221,20 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
       <circle cx="20" cy="27" r="4" fill="#003454"/>
       <path d="M18 27h4l1 9h-6Z" fill="#003454"/>
      </svg>}
+    {weaponShots?.length>0&&(escort.shipModelId==='R01'||fusionModel==='R01')&&
+     livingSkillSupports(unit,'weapon-double',ply).some(e=>e.id===escort.id)&&
+     <svg className={'binaria-charge'+(fusionModel==='R01'?' binaria-charge--partner':'')}
+      viewBox="0 0 100 100" aria-hidden="true">
+      {[38,62].map((x,i)=><g key={x} transform={'translate('+x+' 20)'}
+       color={(player?i===0:i===1)?'#ffac36':'#43ddff'}>
+       <g className="binaria-rotor" style={{'--spin':i?'-240deg':'240deg'}}>
+        <circle r="9" fill="none" stroke="currentColor" strokeWidth="2"/>
+        {Array.from({length:8},(_,n)=><path key={n} transform={'rotate('+45*n+')'}
+         fill="currentColor" stroke="#fff" strokeWidth=".5" d="M0 -3L-3 -8L-2 -11H2L3 -9Z"/>)}
+        <circle r="3" fill="#fff"/>
+       </g>
+      </g>)}
+     </svg>}
     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
      alt={cardTextName(escort)} draggable={false}/>
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"

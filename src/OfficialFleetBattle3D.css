@@ -588,3 +588,24 @@
 .scouting-options button>img,.scouting-options button>svg {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .scouting-options button:focus-visible {outline:2px solid #ffe4a7}
 .scouting-options button small {display:block;font-size:10px;padding:6px}
+
+.live-escort:has(.f3d-escort-hull[src*="/binaria/"]) .f3d-flight-reactors,
+.live-escort:has(.f3d-escort-hull[src*="/binaria/"]) .f3d-flight-floor-light {visibility:hidden}
+.live-escort:has(.f3d-escort-hull[src*="/binaria/"]) .f3d-craft-hover {animation:none!important}
+.f3d-escort-visual .binaria-charge {
+ position:absolute;left:0;top:0;width:94px;height:94px;pointer-events:none;
+ transform:scaleY(.72);transform-origin:center top;z-index:4;overflow:visible;
+}
+.f3d-escort-visual .binaria-charge--partner {
+ left:24%;top:7%;width:71%;height:77%;transform:rotate(7deg);transform-origin:center;
+}
+.binaria-rotor {
+ transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px currentColor);
+ animation:binaria-spin 1.5s ease-in-out both;
+}
+@keyframes binaria-spin {
+ 0% {opacity:0;transform:rotate(0deg)}
+ 18%,70% {opacity:1}
+ 100% {opacity:0;transform:rotate(var(--spin))}
+}
+@media (prefers-reduced-motion:reduce){.binaria-rotor{animation:none}}

@@ -1,3 +1,4 @@
+import {binariaPercent,twinChargeRarity} from './binaria.js';
 import {prismBlocks} from './silentPrism.js';
 import {escortRarity} from './risanestro.js';
 // Eclissi Stellare — 15 abilità condivise delle scudiere indipendenti.
@@ -7,7 +8,7 @@ import {limitedMotherDamage} from './motherBalance.js';
 // La progressione delle singole scudiere e i valori numerici sono provvisori.
 // Nessuna scudiera spara autonomamente: l'unica scarica offensiva è una passiva.
 export const SUPPORT_SKILL_LABELS=Object.freeze({
- 'weapon-double':'Carte Robot Attack potenziate',
+ 'weapon-double':'Doppia carica',
  'regeneration':'Rigenerazione continua',
  'last-shield':'Guardia finale',
  'trap-silence':'Soppressione Trappole',
@@ -24,7 +25,7 @@ export const SUPPORT_SKILL_LABELS=Object.freeze({
  'death-energy':'Conversione Energetica'
 });
 export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
- 'weapon-double':'Raddoppia il danno delle carte Robot Attack. Nella nuova modalita due scudiere uguali insieme hanno un bonus totale ×2,5, non ×4.',
+ 'weapon-double':'Armeria Binaria aumenta il danno Robot Attack del 50%, 75% o 100% secondo la rarità. In battaglia con due bonus conta il più alto più metà del secondo.',
  'regeneration':'Recupera gradualmente HP della madre durante i secondi del turno avversario.',
  'last-shield':'Possiede molti HP e alla distruzione restituisce HP alla madre.',
  'trap-silence':'Finché è operativo, blocca le trappole avversarie di rarità pari o inferiore alla propria. Restano coperte.',
@@ -103,12 +104,12 @@ export const supportNormalBoost=(side,power,ply=0)=>
  Math.max(0,Math.round(power*(1+.25*skillCount(side,'normal-boost',ply))));
 // Nella nuova modalita' le Armi sparano da sole: la vecchia passiva
 // "attacco normale +25%" potenzia invece il danno delle carte Robot Attack.
-// Due bonus di raddoppio sono progressivi e limitati a x2.5 (non x4):
-// l'identita' delle scudiere resta forte senza rendere inutili le difensive.
+// In battaglia moderna il bonus maggiore vale per intero, il secondo a metà.
 export const supportWeaponCardBoost=(side,amount,ply=0)=>{
- const doubles=Math.min(2,skillCount(side,'weapon-double',ply));
- if(!side?.newGeneratorCombat)return amount*Math.pow(2,doubles);
- const weaponBoost=doubles===2?2.5:doubles===1?2:1;
+ const [first=0,second=0]=livingSkillSupports(side,'weapon-double',ply)
+  .map(e=>binariaPercent(twinChargeRarity(e))/100).sort((a,b)=>b-a);
+ if(!side?.newGeneratorCombat)return amount*(1+first)*(1+second);
+ const weaponBoost=1+first+second/2;
  const normalBoost=1+.25*Math.min(2,skillCount(side,'normal-boost',ply));
  return amount*weaponBoost*normalBoost;
 };

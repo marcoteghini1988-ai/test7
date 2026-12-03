@@ -1,3 +1,4 @@
+import {binariaArt} from './binaria.js';
 import {cartasondaArt} from './cartasonda.js';
 import {silentPrismArt} from './silentPrism.js';
 import {eliovetroArt} from './eliovetro.js';
@@ -37,11 +38,12 @@ export const SUPPORT_CATALOG=Object.freeze(SUPPORT_MODEL_DESIGNS.map(design=>{
   id:supportModelIdFor(design.shipId),name:design.name,role:design.role,
   originShipId:design.shipId,originShipName:design.name,originSlot:design.originSlot,
   shipModelId:design.shipId,templateMotherId:template.id,nativeShipModel:true,rarita:design.rarita,
-  category:'Carta navicella',visual:design.shipId==='C03'?cartasondaArt(design.rarita,'front'):
+  category:'Carta navicella',visual:design.shipId==='R01'?binariaArt(design.rarita,'front'):
+   design.shipId==='C03'?cartasondaArt(design.rarita,'front'):
    design.shipId==='C02'?silentPrismArt(design.rarita,'front'):
    design.shipId==='C01'?eliovetroArt(design.rarita,'front'):
    design.shipId==='N00'?risanestroArt(design.rarita,'front'):'/assets/escorts/'+template.id+'_escort_'+(design.originSlot+1)+'.svg',
-  visualBrief:design.visualBrief,visualPlaceholder:!['N00','C01','C02','C03'].includes(design.shipId),
+  visualBrief:design.visualBrief,visualPlaceholder:!['N00','C01','C02','C03','R01'].includes(design.shipId),
   elementId:design.elementId,inheritedElement:false,
   independentNormalAttack:false,skillId:design.skillId,
   skillName:SUPPORT_SKILL_LABELS[design.skillId],
@@ -58,7 +60,7 @@ export const LEGACY_SUPPORT_CATALOG=Object.freeze(PHASE1_CATALOG.ships.flatMap(s
    originShipId:ship.id,originShipName:ship.nome,originSlot:index,
    shipModelId:ship.id,nativeShipModel:false,legacySupport:true,
    category:'Navicella di supporto (storica)',
-   visual:'/assets/escorts/'+ship.id+'_escort_'+(index+1)+'.svg',
+   visual:ship.id==='R01'&&index===1?binariaArt('Rara','front'):'/assets/escorts/'+ship.id+'_escort_'+(index+1)+'.svg',
    elementId:fleetElements(ship.id)[0],inheritedElement:false,
    independentNormalAttack:false,skillId,skillName:SUPPORT_SKILL_LABELS[skillId],
    freelyCombinable:true,duplicatesAllowed:true,

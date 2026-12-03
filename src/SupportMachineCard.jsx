@@ -1,3 +1,4 @@
+import {binariaArt,binariaLines,binariaRarity} from './fleetNext/binaria.js';
 import {cartasondaArt,scoutingLines} from './fleetNext/cartasonda.js';
 import {silentPrismArt,prismLines} from './fleetNext/silentPrism.js';
 import React,{useSyncExternalStore} from 'react';
@@ -10,6 +11,8 @@ import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
 const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const bison=model==='R01';
+ if(bison)rarity=binariaRarity(rarity);
  const grade=risanestroGrade(rarity);
  const level={common:1,rare:2,epic:3,legendary:5}[grade];
  const ink={common:'#e4eff6',rare:'#ffe4c7',epic:'#f0faff',legendary:'#fff'}[grade];
@@ -18,8 +21,16 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=raven?[
+ const art=bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=bison?[
+  [451,132,it?'ARMERIA BINARIA':'BINARY ARMORY'],
+  [731,82,it?'METALLO':'METAL','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(4,level)],
+  [3443,92,it?'DOPPIA CARICA':'TWIN CHARGE','#bcefff'],
+  ...binariaLines(rarity,it).map((line,i)=>[[3640,3760,3888][i],85,line,'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:raven?[
   [451,136,it?'CORVO CARTASONDA':'CARTASONDA RAVEN'],
   [731,82,it?'OMBRA':'SHADOW','#dfbdff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

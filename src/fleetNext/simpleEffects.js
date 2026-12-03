@@ -1,3 +1,4 @@
+import {binariaLines,twinChargeRarity} from './binaria.js';
 import {scoutingLines} from './cartasonda.js';
 import {prismLines} from './silentPrism.js';
 import {lastGuard} from './eliovetro.js';
@@ -299,7 +300,9 @@ export function describeEscortEffect(escort){
   const skills=escort.supportSkillIds||[escort.supportSkillId];
   const guard=lastGuard(escortRarity(escort));
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
-   (id==='extra-draw'?scoutingLines(escortRarity(escort),true).join(' '):
+   (id==='weapon-double'?binariaLines(twinChargeRarity(escort),true).join(' ')+
+    ' Con due bonus in battaglia moderna, il maggiore vale per intero e il secondo a metà.':
+    id==='extra-draw'?scoutingLines(escortRarity(escort),true).join(' '):
     id==='trap-silence'?prismLines(escortRarity(escort),true).join(' '):
     id==='last-shield'?'Alla distruzione cura la Madre una sola volta. Recupera '+guard.rate+'% degli HP massimi, fino a '+guard.cap+' HP.':
     id==='regeneration'?'Se attivo, durante il turno avversario cura la Madre dello '+risanestroRate(escortRarity(escort)).toFixed(2).replace('.',',')+'% dei suoi HP massimi al secondo.':SUPPORT_SKILL_DESCRIPTIONS[id]||'')).join(' ');
