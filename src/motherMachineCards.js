@@ -107,9 +107,9 @@ function vespaText(locale,element,launcher,emitter){
  return Object.freeze({name:'VESPA DI VETRO',element,category:translations[locale].category,
   rarity:translations[locale].rarity,stats:statLines[locale],basic,epic:enhanced,legendary:enhanced});
 }
-function dualWeaponText(locale,name,elementNames,firstWeapon,secondWeapon){
- const effects=Object.freeze([firstWeapon,secondWeapon,...generatorShots[locale]]);
- return Object.freeze({name,elementNames,dualWeaponLayout:true,
+function multiWeaponText(locale,name,elementNames,...weapons){
+ const effects=Object.freeze([...weapons,...generatorShots[locale]]);
+ return Object.freeze({name,elementNames,weaponCount:weapons.length,
   category:translations[locale].category,rarity:translations[locale].rarity,stats:statLines[locale],
   basic:effects,epic:effects,legendary:effects});
 }
@@ -120,25 +120,31 @@ const cardTexts=Object.freeze({
   it:vespaText('it','ACQUA','LANCIATORE PRISMA','EMETTITORE DORSALE')
  }),
  C03:Object.freeze({
-  en:dualWeaponText('en','CORVO A IMPULSI',cardTextEn.elements,'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS'),
-  it:dualWeaponText('it','CORVO A IMPULSI',cardTextIt.elements,'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO')
+  en:multiWeaponText('en','CORVO A IMPULSI',cardTextEn.elements,'GREEN GATLING  ·  DART BURSTS','TWILIGHT ARC  ·  CURVING VIOLET SHARDS'),
+  it:multiWeaponText('it','CORVO A IMPULSI',cardTextIt.elements,'MITRAGLIA VERDE  ·  RAFFICHE DI DARDI','ARCO CREPUSCOLO  ·  SCHEGGE VIOLA AD ARCO')
  }),
  R01:Object.freeze({
-  en:dualWeaponText('en','FALCO BINARIO',cardTextEn.elements,
+  en:multiWeaponText('en','FALCO BINARIO',cardTextEn.elements,
    'TWIN BATTERY  ·  ALTERNATING CRIMSON LASERS','DIAMOND BARREL  ·  CHARGED PRISMATIC SHOT'),
-  it:dualWeaponText('it','FALCO BINARIO',cardTextIt.elements,
+  it:multiWeaponText('it','FALCO BINARIO',cardTextIt.elements,
    'BATTERIA GEMELLA  ·  LASER CREMISI ALTERNATI','CANNA DIAMANTE  ·  PROIETTILE PRISMATICO')
  }),
  R02:Object.freeze({
-  en:dualWeaponText('en','MANTA IONICA',cardTextEn.elements,
+  en:multiWeaponText('en','MANTA IONICA',cardTextEn.elements,
    'ION ARC  ·  BRANCHING GREEN LIGHTNING','INCROCIAVOLTA DISCHARGER  ·  CROSSING VIOLET ARC'),
-  it:dualWeaponText('it','MANTA IONICA',cardTextIt.elements,
+  it:multiWeaponText('it','MANTA IONICA',cardTextIt.elements,
    'ARCO IONICO  ·  SAETTE VERDI RAMIFICATE','SCARICATORE INCROCIAVOLTA  ·  LAMPO VIOLA INCROCIATO')
  }),
+ E01:Object.freeze({
+  en:multiWeaponText('en','NEFELARCA',cardTextEn.elements,
+   'SOLAR CORONA  ·  RED PLASMA FAN','PRISMATIC CORE  ·  FACETED LIGHT','VECTOR ARC  ·  GREEN-GOLD LIGHTNING'),
+  it:multiWeaponText('it','NEFELARCA',cardTextIt.elements,
+   'CORONA SOLARE  ·  VENTAGLIO DI PLASMA ROSSO','NUCLEO PRISMATICO  ·  FACCE LUMINOSE','ARCO VETTORIALE  ·  SCARICA VERDE E ORO')
+ }),
  R04:Object.freeze({
-  en:dualWeaponText('en','SQUALO DEL VUOTO',cardTextEn.elements,
+  en:multiWeaponText('en','SQUALO DEL VUOTO',cardTextEn.elements,
    'MINERAL LANCE  ·  SILVER CRYSTALS','ABYSSAL CANNON  ·  GREEN ORBIT'),
-  it:dualWeaponText('it','SQUALO DEL VUOTO',cardTextIt.elements,
+  it:multiWeaponText('it','SQUALO DEL VUOTO',cardTextIt.elements,
    'LANCIA MINERALE  ·  CRISTALLI ARGENTATI','CANNONE ABISSALE  ·  ORBITA VERDE')
  })
 });
@@ -164,7 +170,10 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
  const r04=shipId==='R04';
  const r04Tier=rarita==='Leggendaria'?[444,738,2865,3210,4375]:
   rarita==='Epica'?[340,660,2795,3165,4370]:[340,660,2815,3165,4370];
- const effect=t.dualWeaponLayout?
+ const effect=t.weaponCount===3?
+  [field(lines[0],3410,75),field(lines[1],3540,75),field(lines[2],3670,75),
+   field(lines[3],3830,70,true),field(lines[4],3955,70,true)]:
+  t.weaponCount===2?
   [field(lines[0],3472,75,false,2350),field(lines[1],3630,75,false,2350),
    field(lines[2],3803,66,true,2400),field(lines[3],3938,66,true,2400)]:
   shipId==='N00'&&rarita==='Leggendaria'?
@@ -181,7 +190,7 @@ export function motherMachineCardFields(shipId,rarita,locale='en'){
    field(t.name,r04?r04Tier[0]:452,132,false,1600),
    {...field(element,r04?r04Tier[1]:726,74,false,1250),color:model.elementInk},
    field(t.category,r04?r04Tier[2]:2928,83,false,970),
-   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),r04?r04Tier[3]:3250,94),
+   field(t.stats(stats.maxHp,stats.attackPower,stats.defensePercent),r04?r04Tier[3]:t.weaponCount===3?3220:3250,94),
    ...effect,
    field(t.rarity[rarita],r04?r04Tier[4]:4249,102,false,850)
   ])});

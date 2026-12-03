@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {nativeMotherRarity,rarityIndex,SHIP_RARITIES} from './fleetNext/shipRarity.js';
 import {motherMachineBattleArt} from './motherMachineArt.js';
 
-for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['C03','corvo-a-impulsi'],['R01','falco-binario'],['R02','manta-ionica'],['R04','squalo-del-vuoto']]){
+for(const [shipId,folder] of [['C01','lince-solare'],['C02','vespa-di-vetro'],['C03','corvo-a-impulsi'],['R01','falco-binario'],['R02','manta-ionica'],['R04','squalo-del-vuoto'],['E01','nefelarca']]){
  test(`${shipId} battle uses a distinct front and rear PNG at every rarity`,()=>{
   const hashes=new Set();
   const native=nativeMotherRarity(shipId);
