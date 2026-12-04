@@ -1,3 +1,4 @@
+import {scytheArt} from './fleetNext/windShear.js';
 import {arkArt} from './fleetNext/capacitorArk.js';
 import {titanArt} from './fleetNext/stormTitan.js';
 import {thornArt} from './fleetNext/gravityThorn.js';
@@ -11,9 +12,6 @@ import {silentPrismArt} from './fleetNext/silentPrism.js';
 import {eliovetroArt} from './fleetNext/eliovetro.js';
 import {risanestroArt,escortRarity} from './fleetNext/risanestro.js';
 import {supportDesignFor,officialSupportShipFor} from './fleetNext/supportModelRegistry.js';
-
-// Remaining models with the original support-only raster views.
-const supportFormats=new Map([['C04','png']]);
 
 function supportArtwork(id,side,assetRoot,rarity){
  const model=officialSupportShipFor(id);
@@ -29,8 +27,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='L02')return thornArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='L03')return titanArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='L04')return arkArt(rarity,side==='enemy'?'front':'rear',assetRoot);
- const format=supportFormats.get(model);
- if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
+ if(model==='C04')return scytheArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const design=supportDesignFor(model);
  if(!design)return null;
  // Use the support's own collection illustration, also for the fusion partner.

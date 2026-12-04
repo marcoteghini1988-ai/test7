@@ -1,3 +1,4 @@
+import {scytheArt,shearLines} from './fleetNext/windShear.js';
 import {arkArt,arkLines} from './fleetNext/capacitorArk.js';
 import {titanArt,titanLines} from './fleetNext/stormTitan.js';
 import {thornArt,thornLines} from './fleetNext/gravityThorn.js';
@@ -39,8 +40,17 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=ark?arkArt:titan?titanArt:thorn?thornArt:eclipse?eclipseArt:phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=ark?[
+ const scythe=model==='C04';
+ const art=scythe?scytheArt:ark?arkArt:titan?titanArt:thorn?thornArt:eclipse?eclipseArt:phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=scythe?[
+  [451,113,it?'FALCE SPEZZATERRENI':'TERRAINBREAKER SCYTHE'],
+  [731,82,it?'VENTO':'WIND','#a6ffe5'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(4,level)],
+  [3443,92,it?'LAMA DI VENTO':'WIND SHEAR','#a6ffe5'],
+  ...shearLines(rarity,it).map((line,i)=>[3578+113*i,96,line,i===2?'#ffe0a1':'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:ark?[
   [451,it?115:136,it?'ARCA CONDENSATRICE':'CAPACITOR ARK'],
   [731,82,it?'ACQUA':'WATER','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

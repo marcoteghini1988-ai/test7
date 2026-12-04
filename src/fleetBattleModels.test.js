@@ -23,6 +23,7 @@ test('each support and fusion partner uses independent support art',()=>{
    else if(model.shipModelId==='C01')assert.match(art,/eliovetro\/common-/);
    else if(model.shipModelId==='C02')assert.match(art,/prisma-silente\/common-/);
    else if(model.shipModelId==='C03')assert.match(art,/cartasonda\/common-/);
+   else if(model.shipModelId==='C04')assert.match(art,/terrainbreaker-scythe\/common-/);
    else if(model.shipModelId==='R01')assert.match(art,/binaria\/rare-/);
    else if(model.shipModelId==='R02')assert.match(art,/ion-relay\/rare-/);
    else if(model.shipModelId==='E01')assert.match(art,/nebula-shield\/epic-/);

@@ -5,7 +5,7 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Solo C04 conserva le viste precedenti.
+I 13 supporti restano indipendenti.
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Baluardo Eliovetro (support-model-c01) usa quattro carte EN/IT e otto viste.
@@ -57,8 +57,8 @@ Danno base del 2,5% degli HP massimi della Madre avversaria e del 4,5%
 di quelli di ogni supporto nemico. Non consuma carte Energia.
 Falce Spezzaterreni C04 mantiene l’ID tecnico terrain-half nei salvataggi.
 Lama di vento sottrae 5/10/15/20 secondi alla Centralina avversaria
-alla prima carta Terreno attivata da chiunque in ciascun turno. La durata
-del Terreno resta invariata. Le nuove illustrazioni attendono approvazione.
+all’inizio di ogni turno proprio, incluso il primo, per ogni Falce operativa.
+Il Terreno non influisce. Quattro carte EN/IT e otto viste della mantide di Vento.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026

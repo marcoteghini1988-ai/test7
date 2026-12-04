@@ -79,9 +79,9 @@
     "support-model-c03": "Cartasonda Raven",
     "support-c03-02": "Cartasonda Raven",
     "fusion-ship-c03": "Fusion Ship — Cartasonda Raven",
-    "support-model-c04": "Spezzaterreni Scythe",
-    "support-c04-02": "Spezzaterreni Scythe",
-    "fusion-ship-c04": "Fusion Ship — Spezzaterreni Scythe",
+    "support-model-c04": "Terrainbreaker Scythe",
+    "support-c04-02": "Terrainbreaker Scythe",
+    "fusion-ship-c04": "Fusion Ship — Terrainbreaker Scythe",
     "ET-REFRIGERANT-EQ-C": "Talassofluente Tide",
     "ET-REFRIGERANT-EQ-R": "Talassofluente Tide",
     "ET-REFRIGERANT-EQ-E": "Talassofluente Tide",
@@ -107,7 +107,7 @@
     "nx-l04-10": "With two operational fusions, fires one heavy shot at each of two different enemy units.",
     "fusion-ship-n00": "Fuse Risanestro Veil (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
     "fusion-ship-c03": "Fuse Cartasonda Raven (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-    "fusion-ship-c04": "Fuse Spezzaterreni Scythe (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle."
+    "fusion-ship-c04": "Fuse Terrainbreaker Scythe (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle."
   },
   "catalogCategories": {
     "terrain": "TERRAIN",

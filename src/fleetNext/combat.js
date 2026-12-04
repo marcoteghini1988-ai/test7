@@ -447,7 +447,7 @@ export function createFleetNextBattle({
  if(bossId!=null&&b.sides.B.ships[0].bossGuardPercent)
   emit(b,'system','boss-guard','Boss: resistenza aggiuntiva '+
    b.sides.B.ships[0].bossGuardPercent+'% contro i danni diretti.');
- startScouting(b,[]);
+ startTurnSupports(b,[]);
  return b;
 }
 export const MAX_FLEET_ROUNDS=50;
@@ -2969,10 +2969,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
  const expiry=b.ply+2*(s.turns||1);
  switch(s.type){
   case 'approvedStrategy':{
-   const priorTerrain=b.terrain;
    events.push(applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponents}));
-   if(def.effectSpec.number===27&&b.terrain&&b.terrain!==priorTerrain)
-    applyWindShear(b,events,emit,enforceDestroyedSystems);
    break;
   }
   case 'aurora':activateAuroraCard(b,who,def,ctx,events,order,ownPartId,token);break;
@@ -3232,7 +3229,6 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
     attackPercent:definition.attackPercent||0,defensePercent:definition.defensePercent||0,
     permanent
    }));
-   applyWindShear(b,events,emit,enforceDestroyedSystems);
    break;
   }
   default:throw new Error('Effetto non implementato: '+s.type);
@@ -5252,13 +5248,14 @@ function finishTurn(b,ctx,events){
  }
  side.turnCount++;refill(b,side);
  completeFleetTurn(b,ctx,events);
- startScouting(b,events);
+ startTurnSupports(b,events);
 }
 
 // Called once for the opening turn and once after each change of player.
 // Keep the phase playing so per-second effects continue during the choice.
-function startScouting(b,events){
+function startTurnSupports(b,events){
  if(b.phase!=='playing')return;
+ applyWindShear(b,events,emit,enforceDestroyedSystems);
  const scouts=livingSkillSupports(b.sides[b.turn],'extra-draw',b.ply).slice(0,2).map(e=>({
   slot:e.slot,rarity:escortRarity(e)||'Comune'
  }));

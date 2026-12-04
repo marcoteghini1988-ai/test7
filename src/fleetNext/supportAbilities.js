@@ -36,7 +36,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'regeneration':'Recupera gradualmente HP della madre durante i secondi del turno avversario.',
  'last-shield':'Possiede molti HP e alla distruzione restituisce HP alla madre.',
  'trap-silence':'Finché è operativo, blocca le trappole avversarie di rarità pari o inferiore alla propria. Restano coperte.',
- 'terrain-half':'La prima carta Terreno attivata in ogni turno da chiunque riduce il tempo della Centralina avversaria di 5/10/15/20 secondi secondo la rarità della Falce.',
+ 'terrain-half':'All’inizio di ogni tuo turno, se attiva, la Falce riduce il tempo della Centralina avversaria di 5/10/15/20 secondi secondo la rarità della Falce.',
  'terrain-immunity':'La madre ignora gli effetti negativi del Terreno ma conserva quelli positivi.',
  'capacitor':arkLines(true).join(' ')+' Non usa carte Energia.',
  'extra-draw':'A inizio del tuo turno pesca una carta extra tra le prime 1, 2, 3 o 4 secondo la rarità. Le altre vanno in fondo al mazzo.',
@@ -111,26 +111,24 @@ export function protectedTerrainModifier(raw,side,ply,motherShot=true){
 export const terrainImmunity=(side,ply)=>skillCount(side,'terrain-immunity',ply)>0;
 export const terrainHalf=(side,ply)=>livingSkillSupports(side,'terrain-half',ply).some(e=>!isScythe(e));
 
-// One shared first activation per ply. Snapshot both sides before applying
-// the cuts. Each operational copy contributes its own passive.
+// Trigger only for the incoming player, including the opening turn.
 export function applyWindShear(b,events,emit,onExpired){
- if(b.firstTerrainPly===b.ply)return;
- b.firstTerrainPly=b.ply;
- const cuts=['A','B'].map(who=>[who,livingSkillSupports(b.sides[who],'terrain-half',b.ply)
-  .filter(isScythe).reduce((n,e)=>n+shearSeconds(escortRarity(e)),0)]);
- for(const [who,seconds] of cuts){
-  const victim=who==='A'?'B':'A',side=b.sides[victim],timer=side.componentTimers?.command;
-  if(!seconds||!timer||timer.expired||!(timer.remainingSeconds>0))continue;
-  const cut=Math.min(seconds,timer.remainingSeconds);
-  side.nextCommandExtraSeconds=(side.nextCommandExtraSeconds||0)+cut;
-  timer.remainingSeconds-=cut;
-  timer.expired=timer.remainingSeconds===0;
-  events.push(emit(b,who,'support-wind-shear','Lama di vento · −'+cut+' s alla Centralina avversaria',
-   {targetSide:victim,component:'command',extraSeconds:cut,remainingSeconds:timer.remainingSeconds}));
-  if(timer.expired){
-   events.push(emit(b,victim,'component-expired','Centralina esaurita',{component:'command'}));
-   onExpired(side,b.ply);
-  }
+ if(b.phase!=='playing'||b.windShearPly===b.ply)return;
+ b.windShearPly=b.ply;
+ const who=b.turn;
+ const seconds=livingSkillSupports(b.sides[who],'terrain-half',b.ply)
+  .filter(isScythe).reduce((n,e)=>n+shearSeconds(escortRarity(e)),0);
+ const victim=who==='A'?'B':'A',side=b.sides[victim],timer=side.componentTimers?.command;
+ if(!seconds||!timer||timer.expired||!(timer.remainingSeconds>0))return;
+ const cut=Math.min(seconds,timer.remainingSeconds);
+ side.nextCommandExtraSeconds=(side.nextCommandExtraSeconds||0)+cut;
+ timer.remainingSeconds-=cut;
+ timer.expired=timer.remainingSeconds===0;
+ events.push(emit(b,who,'support-wind-shear','Lama di vento · −'+cut+' s alla Centralina avversaria',
+  {targetSide:victim,component:'command',extraSeconds:cut,remainingSeconds:timer.remainingSeconds}));
+ if(timer.expired){
+  events.push(emit(b,victim,'component-expired','Centralina esaurita',{component:'command'}));
+  onExpired(side,b.ply);
  }
 }
 export const effectiveSupportEnergyCost=(side,ability,ply=0)=>
