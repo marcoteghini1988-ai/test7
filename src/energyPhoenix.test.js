@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {createFleetNextBattle,resolveFleetNextTurn,fuseIndependentSupportWithShip} from './fleetNext/combat.js';
+import {sacrificeIndependentFleetSupport,createFleetNextBattle,resolveFleetNextTurn,fuseIndependentSupportWithShip} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {phoenixArt,phoenixLines} from './fleetNext/energyPhoenix.js';
 import {chargeElementalEnergy,spendElementalEnergy} from './fleetNext/elementalAbilities.js';
@@ -51,7 +51,7 @@ test('Legendary Phoenix as fusion partner converts on voluntary sacrifice',()=>{
  const f=fuseIndependentSupportWithShip(s,'E03',0,0);
  assert.ok(f.ok,f.reason);
  assert.equal(fusedEscortArtwork(f.fused,'player'),phoenixArt('Leggendaria','rear'));
- const result=resolveFleetNextTurn(b,'A',{cards:[],targetKind:'escort',targetId:b.sides.B.escorts[0].id,sacrificeEscortId:f.fused.id},100);
+ const result=sacrificeIndependentFleetSupport(b,'A',f.fused.id,100);
  assert.ok(result.ok,result.reason);
  assert.equal(result.events.find(x=>x.skillId==='death-energy').charge,4);
  assert.deepEqual(result.battle.sides.A.energyPile.slice(-4),Array(4).fill('energy-'+s.ships[0].element));

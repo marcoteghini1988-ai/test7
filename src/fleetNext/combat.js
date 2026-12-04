@@ -698,17 +698,8 @@ export function validateFleetTurn(b,who,order){
  if(!['A','B'].includes(who)||b.turn!==who)return 'Non è il tuo turno';
  if(b.scouting)return 'Scegli prima la carta del Corvo Cartasonda';
  const side=b.sides[who],indices=order?.cards||[];
- if(order?.sacrificeEscortId!=null){
-  // Selezione gratuita in preparazione; nessuna quarta carta.
-  if(b.ruleset!==HP_SYNC_RULESET||!side.independentSupportRoster)
-   return 'Sacrificio disponibile solo con supporti indipendenti';
-  if(typeof order.sacrificeEscortId!=='string'||!order.sacrificeEscortId.trim())
-   return 'Seleziona una navicella da sacrificare';
-  const escort=side.escorts.find(e=>e.id===order.sacrificeEscortId);
-  if(!escort||!(escort.supportSkillIds||[escort.supportSkillId]).includes('sacrifice'))
-   return 'La navicella scelta non possiede Sacrificio volontario';
-  // Gli HP si ricontrollano al rilascio. Il veleno può intanto agire.
- }
+ if(order?.sacrificeEscortId!=null)
+  return 'Il sacrificio si attiva solo durante i tuoi 30 secondi';
  const strategyUnlimited=indices.some(i=>side.hand[i]==='strategy-40');
  if(!uniqueIndexList(indices,side.hand,strategyUnlimited))return strategyUnlimited?
   'Puoi giocare solo carte presenti nella tua mano':'Puoi usare fino a tre carte presenti nella mano';
@@ -5348,20 +5339,19 @@ function completeFleetTurn(b,ctx,events){
  }
  b.deadlineMs=ctx.nowMs+FLEET_TURN_SECONDS*1000;b.lastEvents=events;
 }
-// Si esegue soltanto alla risoluzione del turno, mai mentre si prepara.
-function resolvePreparedSupportSacrifice(b,who,supportId,events){
- if(!supportId)return 0;
+// Instant action. Advance real-time effects before checking HP, never the turn.
+export function sacrificeIndependentFleetSupport(battle,who,supportId,nowMs=Date.now()){
+ if(battle?.phase!=='playing'||battle.turn!==who||battle.ruleset!==HP_SYNC_RULESET||
+  !Number.isFinite(nowMs)||!Number.isFinite(battle.deadlineMs)||
+  nowMs<battle.deadlineMs-FLEET_TURN_SECONDS*1000||nowMs>=battle.deadlineMs)
+  return {ok:false,battle,events:[],reason:'Puoi sacrificare il supporto solo durante i tuoi 30 secondi'};
+ const timed=advanceFleetCombatTime(battle,nowMs);
+ const b=clone(timed.battle),events=[...timed.events];
  const side=b.sides[who],enemy=b.sides[other(who)];
- const e=side.escorts.find(u=>u.id===supportId&&
-  (u.supportSkillIds||[u.supportSkillId]).includes('sacrifice'));
- if(!e||e.destroyed||e.hp<=0||e.hp/e.maxHp<.8){
-  events.push(emit(b,who,'support-sacrifice-skipped',
-   'Sacrificio non attivato: navicella non più disponibile o sotto l’80% HP',
-   {supportId}));
-  return 0;
- }
- // Il giocatore non perde il supporto quando l'attacco ha già vinto.
- if(enemy.ships[0].hp<=0)return 0;
+ const e=livingSkillSupports(side,'sacrifice',b.ply).find(u=>u.id===supportId);
+ if(b.phase!=='playing'||side.ships[0].hp<=0||enemy.ships[0].hp<=0||
+  !e||!(e.maxHp>0)||e.hp<e.maxHp*.8)
+  return {ok:false,battle:timed.battle,events,reason:'Serve un supporto operativo con Sacrificio e almeno l’80% degli HP'};
  e.hp=0;e.destroyed=true;e.linked=false;
  // Una Fenice fusa sacrificata converte Energia come alla distruzione in battaglia.
  e.supportObservedHp=0;e.supportDeathResolved=!phoenixCopies(e);
@@ -5371,7 +5361,15 @@ function resolvePreparedSupportSacrifice(b,who,supportId,events){
  events.push(emit(b,who,'support-sacrifice',
   e.name+' si sacrifica: −'+damage+' HP alla madre avversaria',
   {supportId:e.catalogSupportId,target:'mother',damage}));
- return damage;
+ side.instantSacrificeDamage=(side.instantSacrificeDamage||0)+damage;
+ events.push(...settleIndependentSupportDamage(b,who));
+ if(mother.hp===0){
+  b.phase='finished';b.winner=who;b.finishedAtMs=nowMs;
+  b.finishReason='Nave madre a zero HP.';
+  events.push(emit(b,'system','finish','Partita terminata: '+who));
+ }
+ b.lastEvents=events;
+ return {ok:true,battle:b,events,damage};
 }
 // Una sola funzione per far avanzare i supporti e i tre timer della nuova
 // partita; i test storici senza modalita' Generatore restano invariati.
@@ -5585,8 +5583,8 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
    mergeFalcoShots(releasedShot,ownShot))));
  restoreHolographicReplica(b,ctx);
  if(ctx.royalSplitExtra)shot.escortDamage=(shot.escortDamage||0)+ctx.royalSplitExtra;
- const sacrificeDamage=resolvePreparedSupportSacrifice(b,who,order.sacrificeEscortId,events);
- if(order.sacrificeEscortId)shot.sacrificeDamage=sacrificeDamage;
+ const sacrificeDamage=side.instantSacrificeDamage||0;
+ delete side.instantSacrificeDamage;
  side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage;
  side.discard.push(...ctx.cards.filter(id=>!['character','defense','terrain'].includes(cardRole(id))&&card(id)?.effectSpec?.type!=='energy'&&card(id)?.effectSpec?.type!=='dismantle'&&card(id)?.effectSpec?.type!=='systemModifier'&&card(id)?.effectSpec?.type!=='deployMachine'&&!isAuroraModule(id)&&!isLinceModule(id)&&!isPrismaModule(id)&&!isCorvoModule(id)&&!isFalcoModule(id)&&!isFalcoPreparation(id)&&!isMantaModule(id)&&!isSharkModule(id)&&!isNebulaModule(id)&&!isStormModule(id)&&!isRoyalModule(id)&&!isObsidianModule(id)&&!isObsidianPreparation(id)&&!isArkModule(id)));
  resolveNextOpponentReactions(b,ctx,events,nextWeaponHooks);
@@ -5780,10 +5778,4 @@ export function timeoutFleetTurn(battle,nowMs,preparedOrder=null){
  while(battle.scouting)battle=chooseScoutingCard(battle,0,nowMs);
  return resolvePreparedFleetTurn(battle,battle.turn,
   preparedOrder||{partId:null,cards:[],pass:true},nowMs);
-}
-
-// Vecchi chiamanti: il sacrificio non può più essere applicato immediatamente.
-// Inserire sacrificeEscortId nell'ordine di risoluzione del turno.
-export function sacrificeIndependentFleetSupport(){
- return {ok:false,reason:'Prepara il sacrificio e risolvilo con le carte del turno'};
 }

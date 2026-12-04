@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {SUPPORT_CATALOG,LEGACY_SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {supportHpAtLevel} from './fleetNext/supportProgression.js';
-import {createFleetSide,createFleetNextBattle,resolveFleetNextTurn,
+import {sacrificeIndependentFleetSupport,createFleetSide,createFleetNextBattle,resolveFleetNextTurn,
  fuseIndependentSupportWithShip,timeoutFleetTurn,validateFleetTurn} from './fleetNext/combat.js';
 import {SUPPORT_SKILL_LABELS,SUPPORT_SKILL_ASSIGNMENTS,
  skillCount,trapsSuppressed,terrainHalf,terrainImmunity,
@@ -135,52 +135,60 @@ test('Condensatore: al terzo proprio turno scarica fulmini, mai uno sparo per tu
  assert.equal(b.sides.B.ships[0].hp,before-1);
 });
 
-test('Sacrificio volontario: preparazione senza effetto e soglia 80% alla risoluzione',()=>{
- const b=battle('sacrifice'),escort=b.sides.A.escorts[0];
- const order={cards:[],pass:true,sacrificeEscortId:escort.id};
- escort.hp=escort.maxHp*.79;
- const invalid=resolveFleetNextTurn(b,'A',order,0);
- assert.equal(invalid.ok,true,invalid.reason);
- assert.equal(invalid.battle.sides.A.escorts[0].destroyed,false);
- assert.ok(invalid.events.some(e=>e.kind==='support-sacrifice-skipped'));
- escort.hp=escort.maxHp*.8;
- assert.equal(validateFleetTurn(b,'A',order),null);
- assert.equal(b.sides.A.escorts[0].destroyed,false);
- const result=resolveFleetNextTurn(b,'A',order,0);
- assert.equal(result.ok,true,result.reason);
- assert.equal(result.battle.sides.A.escorts[0].destroyed,true);
- assert.ok(result.shot.sacrificeDamage>0);
- assert.equal(result.battle.turn,'B');
- assert.equal(b.sides.A.escorts[0].destroyed,false);
-});
-
-test('Sacrificio non consuma una delle tre carte e si risolve con i loro effetti',()=>{
- const b=battle('sacrifice'),escort=b.sides.A.escorts[0],hp=b.sides.B.ships[0].hp;
+function eclipseBattle(){
+ const b=createFleetNextBattle({shipA:'N00',shipB:'L04',raritaA:'Leggendaria',raritaB:'Leggendaria',
+  deckA:[],deckB:[],mode:'pvp',ruleset:HP_SYNC_RULESET,seed:8,nowMs:0,
+  newGeneratorCombat:true,strategicNoDeterioration:true,
+  supportRosterA:[{...select('sacrifice'),rarita:'Leggendaria'}],
+  supportRosterB:[{...select('death-energy'),rarita:'Epica'}]});
  b.sides.A.hand=['energy-ionic','sys-weapons-plus-c'];
- const order={cards:[0,1],pass:true,sacrificeEscortId:escort.id};
- assert.equal(validateFleetTurn(b,'A',order),null);
- assert.equal(b.sides.B.ships[0].hp,hp);
- const result=resolveFleetNextTurn(b,'A',order,1000);
- assert.equal(result.ok,true,result.reason);
- assert.equal(result.battle.sides.A.elementalCharges.ionic,1);
- assert.ok(result.battle.sides.A.systemCardEffects.some(e=>e.id==='sys-weapons-plus-c'));
- assert.ok(result.battle.sides.B.ships[0].hp<hp);
- assert.equal(result.battle.sides.A.escorts[0].destroyed,true);
- assert.equal(result.battle.turn,'B');
+ return b;
+}
+test('Sacrifice at 12s bypasses escorts, preserves turn, hand and deadline',()=>{
+ const b=eclipseBattle(),e=b.sides.A.escorts[0];
+ assert.equal(e.maxHp,180);
+ e.hp=143;
+ assert.equal(sacrificeIndependentFleetSupport(b,'A',e.id,12000).ok,false);
+ e.hp=144;
+ const result=sacrificeIndependentFleetSupport(b,'A',e.id,12000);
+ assert.ok(result.ok,result.reason);
+ const after=result.battle;
+ assert.equal(after.sides.B.ships[0].hp,775);
+ assert.equal(after.sides.B.escorts[0].hp,130);
+ assert.equal(after.sides.A.escorts[0].destroyed,true);
+ assert.equal(after.turn,'A');assert.equal(after.ply,b.ply);
+ assert.equal(after.deadlineMs,30000);assert.deepEqual(after.sides.A.hand,b.sides.A.hand);
+ assert.equal(sacrificeIndependentFleetSupport(after,'A',e.id,12500).ok,false);
+ assert.equal(e.destroyed,false);
+ const end=timeoutFleetTurn(after,30000,{cards:[0,1],pass:true});
+ assert.ok(end.ok,end.reason);
+ assert.equal(end.battle.sides.A.elementalCharges.ionic,1);
+ assert.ok(!end.events.some(x=>x.kind==='support-sacrifice'));
 });
-
-test('Sacrificio preparato: al timeout si attiva senza una quarta carta',()=>{
- const b=battle('sacrifice'),escort=b.sides.A.escorts[0];
- const result=timeoutFleetTurn(b,b.deadlineMs,{cards:[],pass:true,sacrificeEscortId:escort.id});
- assert.equal(result.ok,true,result.reason);
- assert.ok(result.events.some(e=>e.kind==='support-sacrifice'));
- assert.equal(result.battle.turn,'B');
+test('Only during the owner’s 30 seconds, never queued or automatic',()=>{
+ const b=eclipseBattle(),id=b.sides.A.escorts[0].id;
+ for(const clock of [-1,30000,30001,NaN])
+  assert.equal(sacrificeIndependentFleetSupport(b,'A',id,clock).ok,false);
+ assert.ok(sacrificeIndependentFleetSupport(b,'A',id,29999).ok);
+ assert.equal(sacrificeIndependentFleetSupport(b,'B',id,1).ok,false);
+ for(const sacrificeEscortId of [id,undefined]){
+  const result=timeoutFleetTurn(b,30000,{cards:[],pass:true,sacrificeEscortId});
+  assert.ok(result.ok,result.reason);
+  assert.equal(result.battle.sides.A.escorts[0].destroyed,false);
+  assert.ok(!result.events.some(e=>e.kind==='support-sacrifice'));
+ }
 });
-
-test('Una scudiera senza Sacrificio non può essere scelta',()=>{
- const b=battle('regeneration'),escort=b.sides.A.escorts[0];
- assert.match(validateFleetTurn(b,'A',{cards:[],pass:true,sacrificeEscortId:escort.id}),
-  /non possiede Sacrificio/);
+test('No sacrifice without the ability, or while disabled',()=>{
+ const b=battle('regeneration');
+ assert.equal(sacrificeIndependentFleetSupport(b,'A',b.sides.A.escorts[0].id,1).ok,false);
+ const a=eclipseBattle(),e=a.sides.A.escorts[0];e.disabledUntilPly=2;
+ assert.equal(sacrificeIndependentFleetSupport(a,'A',e.id,1000).ok,false);
+});
+test('Lethal sacrifice wins immediately',()=>{
+ const b=eclipseBattle();b.sides.B.ships[0].hp=100;
+ const r=sacrificeIndependentFleetSupport(b,'A',b.sides.A.escorts[0].id,15000);
+ assert.equal(r.battle.phase,'finished');assert.equal(r.battle.winner,'A');
+ assert.equal(r.battle.finishedAtMs,15000);
 });
 
 test('Supporto pescata: ripristino a sette e carta extra al successivo turno proprio',()=>{
@@ -198,9 +206,9 @@ test('Plancia ufficiale aggiorna gli HP al secondo e rende il Sacrificio cliccab
  const ui=readFileSync(new URL('./OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
  // La plancia usa un solo orologio per supporti e tre componenti.
  assert.match(ui,/advanceFleetCombatTime\(current,timestamp\)/);
- assert.match(ui,/sacrificeEscortId:preparedSacrifice/);
- assert.match(ui,/PREPARA SACRIFICIO/);
- assert.doesNotMatch(ui,/sacrificeIndependentFleetSupport\(battle,'A'/);
+ assert.doesNotMatch(ui,/preparedSacrifice/);
+ assert.match(ui,/SACRIFICA ORA/);
+ assert.match(ui,/sacrificeIndependentFleetSupport\(battle,'A'/);
  assert.match(ui,/actualEnergyCost=effectiveSupportEnergyCost/);
 });
 

@@ -51,7 +51,7 @@ import {arkModuleActive,arkEscorts,arkFusedEscorts,arkUnfusedEscorts,
 import {describeEffect,describeEscortEffect,describeBossPassive,effectNeedsOwnTarget,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
 import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle} from './fleetNext/collection.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
-import {chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
+import {sacrificeIndependentFleetSupport,chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
 import {generatorCardCount,generatorCoolingOwnTurns} from './fleetNext/motherGeneratorBalance.js';
 import {projectFleetSlots,fleetEventText,fleetTurnNotice,projectFleetDefense,projectMachineBerths,FLEET_PHYSICAL_VITALS,campaignFleetShipId} from './fleetNext/battlePresentation.js';
 import {TERRAIN_CATALOG} from './fleetNext/terrains.js';
@@ -595,7 +595,6 @@ export default function OfficialFleetBattle3D({
  const [eclipseDelay,setEclipseDelay]=useState('');
  const [eclipseGuess,setEclipseGuess]=useState('');
  const [recoverHandCardIndex,setRecoverHandCardIndex]=useState(0);
- const [preparedSacrifice,setPreparedSacrifice]=useState(null);
  const [fusionSlot,setFusionSlot]=useState(0);
  const [elementalPrepared,setElementalPrepared]=useState(false);
  const [elementalChoice,setElementalChoice]=useState('');
@@ -722,7 +721,7 @@ export default function OfficialFleetBattle3D({
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
   setShowBattleCommands(false);
-  setPreparedSacrifice(null);setSelectedTarget(null);
+  setSelectedTarget(null);
   const revealed=result.events.find(event=>event.kind==='trap-reveal');
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
@@ -764,7 +763,7 @@ export default function OfficialFleetBattle3D({
   const next=newSession();
   setLastFx(null);
   setSession(next);setBattle(next.battle);
-  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setPreparedSacrifice(null);setMessage('');
+  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setMessage('');
   setElementalPrepared(false);setElementalChoice('');
   setAuroraOptions({deckTopFlip:false,sacrificeSlot:'',exchangeCardId:'',peekPickId:'',cartographerPickId:'',reconfigureSelection:'',secondarySelection:''});
   setLinceOptions({routePartId:'',sacrificeSlot:'',heliosTrade:false,heliosDiscardId:'',
@@ -892,7 +891,6 @@ export default function OfficialFleetBattle3D({
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
     recoverHandCardIndex:chosenCards.length===0&&battle.strategicNoDeterioration?
      recoverHandCardIndex:undefined,
-    sacrificeEscortId:preparedSacrifice||undefined,
     fusionSlot:actualFusionSlot,
     deckTopFlip:auroraOptions.deckTopFlip,
     sacrificeSlot:selectedActions.includes('crimson-raid')?linceOptions.sacrificeSlot:auroraOptions.sacrificeSlot,
@@ -2133,14 +2131,6 @@ export default function OfficialFleetBattle3D({
     </button>
     <small>{elementalAbilityDef.name}</small>
    </div>}
-   {preparedSacrifice&&<div className="f3d-sacrifice-prepared" role="status">
-    Sacrificio preparato: {player.escorts.find(e=>e.id===preparedSacrifice)?.name||'supporto'}.
-    Non occupa carte e si attiva a fine turno.
-    <button type="button" disabled={ended||!myTurn}
-     onClick={()=>{setPreparedSacrifice(null);setMessage('Sacrificio annullato');}}>
-     ANNULLA SACRIFICIO
-    </button>
-   </div>}
    <button type="button" className="f3d-commands-toggle"
     aria-label={showBattleCommands?'Chiudi comandi':'Apri comandi'}
     aria-expanded={showBattleCommands} onClick={()=>setShowBattleCommands(value=>!value)}>
@@ -2221,17 +2211,15 @@ export default function OfficialFleetBattle3D({
      <small>{help.linked?'COLLEGAMENTO ATTIVO':'COLLEGAMENTO INTERROTTO'}
       {' · '+help.escort.hp+'/'+help.escort.maxHp+' punti'}</small>
      {help.player&&myTurn&&!ended&&help.escort&&
-      player.escorts.some(e=>e.id===help.escort.id&&
-       (e.supportSkillIds||[e.supportSkillId]).includes('sacrifice')&&
-       (preparedSacrifice===e.id||e.hp>0&&e.hp/e.maxHp>=.8))&&
-      <button type="button" onClick={()=>{
-       const id=help.escort.id;
-       const cancelling=preparedSacrifice===id;
-       setPreparedSacrifice(cancelling?null:id);
-       setMessage(cancelling?'Sacrificio annullato':
-        'Sacrificio preparato: verrà eseguito alla risoluzione del turno');
+      livingSkillSupports(player,'sacrifice',battle.ply).some(e=>
+       e.id===help.escort.id&&e.hp>=e.maxHp*.8)&&
+      <button type="button" disabled={resolving||remainingTurnMs<=0} onClick={()=>{
+       if(resolutionInProgress.current)return;
+       const result=sacrificeIndependentFleetSupport(battle,'A',help.escort.id,Date.now());
+       setBattle(result.battle);
+       setMessage(result.ok?'Sacrificio eseguito. Danno alla Madre: '+result.damage:result.reason);
        setHelp(null);
-      }}>{preparedSacrifice===help.escort.id?'ANNULLA SACRIFICIO':'PREPARA SACRIFICIO'}</button>}
+      }}>SACRIFICA ORA</button>}
     </>}
    </div>}
    {ended&&<div className="live-end">
