@@ -1,0 +1,15 @@
+.fleet3d-model-slot {position:relative;display:block;pointer-events:none;overflow:visible;}
+.fleet3d-render-canvas,.fleet3d-model-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.es-math-scope .f3d-approved-layout .live-escort .fleet3d-model-slot--support{position:absolute;left:-9px;top:-14px;width:112px;height:112px;}
+.es-math-scope .f3d-approved-layout .official-mother .fleet3d-model-slot--mother{position:absolute;inset:-9px 0 0;width:100%;height:100%;z-index:2;}
+.fleet3d-model-slot--detail{width:min(94vw,430px);aspect-ratio:1;position:relative;display:block;margin:auto;}
+.fleet3d-model-slot--ready .fleet3d-model-fallback{display:none;}
+/* Keep original pixel geometry for hitboxes, replace ONLY hull art once ready. */
+.official-mother:has(.fleet3d-model-slot--ready) .fleet-ship-img{visibility:hidden;}
+.live-escort:has(.fleet3d-model-slot--ready) .f3d-flight-reactors,.live-escort:has(.fleet3d-model-slot--ready) .f3d-flight-floor-light,
+.official-mother:has(.fleet3d-model-slot--ready) .f3d-flight-reactors,.official-mother:has(.fleet3d-model-slot--ready) .f3d-flight-floor-light{visibility:hidden;}
+.live-escort:has(.fleet3d-model-slot--ready) .f3d-craft-hover,.official-mother:has(.fleet3d-model-slot--ready) .f3d-craft-hover{animation:none!important;}
+/* Real 3D geometry must not inherit the non-uniform flattening of old sprites. */
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.76)!important;}
+.es-math-scope .f3d-approved-layout .live-fighter--player .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.86)!important;}
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort .fleet3d-model-slot--support{width:100px;height:100px;left:-3px;top:-8px;}

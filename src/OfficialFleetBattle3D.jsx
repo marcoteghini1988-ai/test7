@@ -2,6 +2,10 @@ import ScoutingDraw from './ScoutingDraw.jsx';
 import LastGuardBurst from './LastGuardBurst.jsx';
 import RegenerationPulse from './RegenerationPulse.jsx';
 import Risanestro3D from './Risanestro3D.jsx';
+import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
+import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
+import {fleet3DCues} from './fleet3dAbilityCues.js';
+import {motherPresentationRarity} from './motherMachineArt.js';
 import RisanestroHealVfx from './RisanestroHealVfx.jsx';
 import {motherDisplayName} from './motherMachineCards.js';
 import {getCardTextLocale} from './cardTextLocale.js';
@@ -163,7 +167,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
 // nave centrale 316×206 con ShipPhysicalVitals/MountedWeapons,
 // scudiere nelle posizioni originali left:45/right:45, stessa arena.
 function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOwn=false,impact,inspectEscort,
- selectedTarget,onSelectTarget,canTarget=false,chosenCards=[],ply=0,weaponShots=[],resolvedUnit,reviewRisanestro3D=false}){
+ selectedTarget,onSelectTarget,canTarget=false,chosenCards=[],ply=0,weaponShots=[],resolvedUnit,reviewRisanestro3D=false,reviewFleet3D=false,fleetCues=[],fleetCueNonce=null}){
  const player=side==='player';
  const mother=unit.ships[0];
  const vessel=useMemo(()=>newVessel(mother.id,mother.level),[mother.id,mother.level]);
@@ -173,7 +177,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const projection=hologramDisplayEscorts(unit,ply);
  return <div className={'live-fighter live-fighter--'+side} data-fleet-side={player?'A':'B'} data-own-target={canSelectOwn||undefined}>
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
-  {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&(reviewRisanestro3D&&e.shipModelId==='N00'&&!e.fused&&e.supportRarity==='Comune'?(<RisanestroHealVfx key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>):<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>))}
+  {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&((reviewRisanestro3D&&e.supportRarity==='Comune'||reviewFleet3D)&&e.shipModelId==='N00'&&!e.fused?(<RisanestroHealVfx key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>):<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>))}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
    data-mother-model={mother.id}
    data-flight-alive={mother.hp>0}
@@ -188,6 +192,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
+   {reviewFleet3D&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={motherPresentationRarity(mother.id,mother.rarita||unit.motherCardRarity)} side={side} name={mother.name} pulse={fleetCues.some(q=>q.kind==='generator')?fleetCueNonce:null}/>}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
@@ -240,7 +245,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        </g>
       </g>)}
      </svg>}
-    {reviewRisanestro3D&&escort.shipModelId==='N00'&&!escort.fused&&escort.supportRarity==='Comune'&&activeEscort(escort)?<Risanestro3D side={side} art={escortArtwork(escort,side,ASSET_ROOT)} name={cardTextName(escort)} healingPulse={escort.regenerationPulse?.ply===ply?escort.regenerationPulse:null}/>:<img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)} alt={cardTextName(escort)} draggable={false}/> }
+    {reviewFleet3D&&!escort.fused&&activeEscort(escort)?<Fleet3DModelSlot kind="support" id={escort.shipModelId||escort.originShipId} rarity={escort.supportRarity||escort.rarita||'Comune'} side={side} art={escortArtwork(escort,side,ASSET_ROOT)} name={cardTextName(escort)} pulse={escort.regenerationPulse?.ply===ply?escort.regenerationPulse.tick:fleetCues.some(q=>q.model===escort.shipModelId)?fleetCueNonce:weaponShots?.some(s=>s.fires)&&escort.shipModelId==='R01'?fleetCueNonce:escort.supportCharge}/>:reviewRisanestro3D&&escort.shipModelId==='N00'&&!escort.fused&&escort.supportRarity==='Comune'&&activeEscort(escort)?<Risanestro3D side={side} art={escortArtwork(escort,side,ASSET_ROOT)} name={cardTextName(escort)} healingPulse={escort.regenerationPulse?.ply===ply?escort.regenerationPulse:null}/>:<img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)} alt={cardTextName(escort)} draggable={false}/> }
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
     <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
@@ -583,7 +588,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,reviewRisanestro3D=false,reviewEnemyDelayMs=680
+ bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,reviewRisanestro3D=false,reviewEnemyDelayMs=680,reviewFleet3D=false,reviewAutoSacrifice=false
 }){
  useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
@@ -736,6 +741,13 @@ export default function OfficialFleetBattle3D({
    setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
   },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
  }
+ // In isolated review only: exercise the genuine opponent sacrifice API so
+ // its animation can be recorded from the affected player's perspective.
+ useEffect(()=>{
+  if(!initialBattle||!reviewAutoSacrifice||battle?.turn!=='B'||battle?.phase!=='playing')return;
+  const candidate=livingSkillSupports(battle.sides.B,'sacrifice',battle.ply).find(e=>e.hp>=e.maxHp*.8);
+  if(!candidate)return;const timer=window.setTimeout(()=>{setBattle(current=>{const result=sacrificeIndependentFleetSupport(current,'B',candidate.id,Date.now());return result.ok?result.battle:current;});},12000);return()=>window.clearTimeout(timer);
+ },[battle?.ply,battle?.turn,battle?.phase,reviewAutoSacrifice]);
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
  useEffect(()=>{
   if(!battle||battle.phase!=='playing'||(battle.turn!=='B'&&!(initialBattle&&reviewAutoPlayer))||resolving)return;
@@ -1279,7 +1291,7 @@ export default function OfficialFleetBattle3D({
      'url("/assets/fleet-terrain-scenes/'+terrain+'.svg")'}}/>}
    <FleetOpponentConsole unit={enemy} ply={battle.ply} nickname={opponentNickname||battle.bossName||enemy.ships?.[0]?.name||'Avversario'}
     onInspect={vital=>setHelp({vital})}/>
-   <OriginalFleetFighter reviewRisanestro3D={reviewRisanestro3D} side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
+   <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='B'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
     selectedTarget={resolving&&(lastFx?.gravityActions?.length||lastFx?.lightActions?.length)?null:actualTarget} onSelectTarget={setSelectedTarget}
@@ -1296,7 +1308,7 @@ export default function OfficialFleetBattle3D({
     <OriginalSpecialSlots side="B" contents={enemySlots} upgrades={enemy.exclusiveUpgrades} unit={enemy}/>
     <OriginalSpecialSlots side="A" contents={playerSlots} upgrades={player.exclusiveUpgrades} inspectTrap={setHelp} unit={player}/>
    </div>
-   <OriginalFleetFighter reviewRisanestro3D={reviewRisanestro3D} side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
+   <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='A'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='A'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
@@ -1315,6 +1327,7 @@ export default function OfficialFleetBattle3D({
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>
+   {reviewFleet3D&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
    {resolving&&lastFx?.counterActions?.length>0&&<CounterBattleEffects key={'counter-'+lastFx.nonce} fx={lastFx}/>}
    {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.extraRevealIds?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}

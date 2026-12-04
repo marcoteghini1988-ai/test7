@@ -1,0 +1,924 @@
+{
+  "formations": [
+    {
+      "id": "N00",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "N00",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 14,
+          "triangles": 4292,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "N00",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "false",
+          "drawCalls": 13,
+          "triangles": 69220,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C01",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 19590,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "N00",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 14,
+          "triangles": 4292,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "N00",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "false",
+          "drawCalls": 13,
+          "triangles": 69220,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C01",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 19590,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator",
+        "B:generator,A:last-guard"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "C01",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "C01",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 48,
+          "triangles": 12452,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C02",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 32,
+          "triangles": 8794,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C03",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 17,
+          "triangles": 6890,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "C01",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 48,
+          "triangles": 12452,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C02",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 32,
+          "triangles": 8794,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C03",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 17,
+          "triangles": 6890,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,B:scout",
+        "B:generator,A:scout"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "C02",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "C02",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 10000,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C04",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 5186,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R01",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 33,
+          "triangles": 21912,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "C02",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 10000,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C04",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 5186,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R01",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 33,
+          "triangles": 21912,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator",
+        "B:generator"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "C03",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "C03",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 11,
+          "triangles": 5744,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R02",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 21,
+          "triangles": 18942,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E01",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 27,
+          "triangles": 48448,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "C03",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 11,
+          "triangles": 5744,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R02",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 21,
+          "triangles": 18942,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E01",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 27,
+          "triangles": 48448,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,A:relay",
+        "B:generator,B:relay"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "R01",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "R01",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 19,
+          "triangles": 6352,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E03",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 61412,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L01",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 28,
+          "triangles": 56028,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "R01",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 19,
+          "triangles": 6352,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E03",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 61412,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L01",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 28,
+          "triangles": 56028,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,B:phoenix",
+        "B:generator,A:phoenix"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "R02",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "R02",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 23,
+          "triangles": 8216,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L02",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 55,
+          "triangles": 59676,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L03",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 75048,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "R02",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 23,
+          "triangles": 8216,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L02",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 55,
+          "triangles": 59676,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L03",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 75048,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,B:poison-cast",
+        "B:generator,A:storm"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "R04",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "R04",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 22138,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L04",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 41,
+          "triangles": 160032,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "N00",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "false",
+          "drawCalls": 13,
+          "triangles": 69220,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "R04",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 22138,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L04",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 41,
+          "triangles": 160032,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "N00",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "false",
+          "drawCalls": 13,
+          "triangles": 69220,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,A:ark",
+        "B:generator,B:ark"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "E01",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "E01",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 18,
+          "triangles": 11970,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C01",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 19590,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C02",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 32,
+          "triangles": 8794,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "E01",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 18,
+          "triangles": 11970,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C01",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 25,
+          "triangles": 19590,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C02",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 32,
+          "triangles": 8794,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,B:last-guard",
+        "B:generator,A:last-guard"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "E02",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "E02",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 39,
+          "triangles": 7286,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C03",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 17,
+          "triangles": 6890,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C04",
+          "side": "enemy",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 5186,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "E02",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 39,
+          "triangles": 7286,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C03",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 17,
+          "triangles": 6890,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "C04",
+          "side": "player",
+          "rarity": "Comune",
+          "surfaceArt": "true",
+          "drawCalls": 29,
+          "triangles": 5186,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,B:wind",
+        "B:generator,A:wind"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "L01",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "L01",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 53,
+          "triangles": 17920,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R01",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 33,
+          "triangles": 21912,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R02",
+          "side": "enemy",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 21,
+          "triangles": 18942,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "L01",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 53,
+          "triangles": 17920,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R01",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 33,
+          "triangles": 21912,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "R02",
+          "side": "player",
+          "rarity": "Rara",
+          "surfaceArt": "true",
+          "drawCalls": 21,
+          "triangles": 18942,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator,A:relay",
+        "B:generator,B:relay"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "L03",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "L03",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 59,
+          "triangles": 35466,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E01",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 27,
+          "triangles": 48448,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E03",
+          "side": "enemy",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 61412,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "L03",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 59,
+          "triangles": 35466,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E01",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 27,
+          "triangles": 48448,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "E03",
+          "side": "player",
+          "rarity": "Epica",
+          "surfaceArt": "true",
+          "drawCalls": 20,
+          "triangles": 61412,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator",
+        "B:generator,A:phoenix"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "L04",
+      "verified": true,
+      "models": [
+        {
+          "kind": "mother",
+          "id": "L04",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 37,
+          "triangles": 41138,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L01",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 28,
+          "triangles": 56028,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L02",
+          "side": "enemy",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 55,
+          "triangles": 59676,
+          "frames": 0
+        },
+        {
+          "kind": "mother",
+          "id": "L04",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 37,
+          "triangles": 41138,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L01",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 28,
+          "triangles": 56028,
+          "frames": 0
+        },
+        {
+          "kind": "support",
+          "id": "L02",
+          "side": "player",
+          "rarity": "Leggendaria",
+          "surfaceArt": "true",
+          "drawCalls": 55,
+          "triangles": 59676,
+          "frames": 0
+        }
+      ],
+      "contexts": 1,
+      "animated": true,
+      "attackEvents": [
+        "A:generator",
+        "B:generator"
+      ],
+      "pageErrors": [],
+      "missingAssets": []
+    }
+  ],
+  "specialAbilities": [
+    {
+      "ability": "sacrifice",
+      "owner": "A",
+      "verified": true,
+      "events": [
+        "A:sacrifice"
+      ],
+      "pageErrors": []
+    },
+    {
+      "ability": "sacrifice",
+      "owner": "B",
+      "verified": true,
+      "events": [
+        "B:sacrifice"
+      ],
+      "pageErrors": []
+    },
+    {
+      "ability": "binaria",
+      "owner": "A",
+      "verified": true,
+      "events": [
+        "B:wind",
+        "A:binaria",
+        "B:generator",
+        "B:binaria"
+      ],
+      "pageErrors": []
+    }
+  ]
+}

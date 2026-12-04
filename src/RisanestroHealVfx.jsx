@@ -8,7 +8,7 @@ function soft(c,x,y,rx,ry,color,intensity){if(intensity<.005)return;
 export default function RisanestroHealVfx({slot,hp}){
  const ref=useRef(null),[target,setTarget]=useState(null);
  useLayoutEffect(()=>{
-  const cv=ref.current,fighter=cv?.parentElement,from=fighter?.querySelector('.live-escort--'+slot+' .risanestro-three-hull'),to=fighter?.querySelector('.official-mother .fleet-ship-img');if(!cv||!from||!to)return;
+  const cv=ref.current,fighter=cv?.parentElement,from=fighter?.querySelector('.live-escort--'+slot+' :is(.risanestro-three-hull,.fleet3d-model-slot--support)'),to=fighter?.querySelector('.official-mother .fleet-ship-img');if(!cv||!from||!to)return;
   const box=cv.getBoundingClientRect(),r=from.getBoundingClientRect(),m=to.getBoundingClientRect();if(!box.width||!box.height)return;
   const W=450,H=206,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');
   const x=(r.left+r.width*.5-box.left)*W/box.width,y=(r.top+r.height*.58-box.top)*H/box.height,tx=(m.left+m.width*.5-box.left)*W/box.width,ty=(m.top+m.height*.55-box.top)*H/box.height;
