@@ -46,6 +46,14 @@ function detail(number,event){
    `${event.returnCards?.length||0} carte Robot Attack tornano negli slot dopo i turni di sospensione`:
    event.tier===4?`${event.count||0} carte Robot Attack negli scarti dell’avversario`:
    `${event.count||0} carte Robot Attack sospese per ${event.tier||1} turno/i avversari`;
+  case 35:case 36:case 37:{
+   const target={35:'Difese',36:'Trappole coperte',37:'Personaggio'}[number];
+   if(event.kind==='strategy-return')return target+' · rientro con durata residua';
+   if(event.tier===4)return target+' · negli scarti del proprietario';
+   return target+' · sospensione per '+event.tier+(event.tier===1?' turno avversario':' turni avversari');}
+  case 38:return event.count+' '+(event.count===1?'Energia scartata':'Energie scartate')+' · cariche residue perse';
+  case 39:return 'Danno elementale neutro tra le Madri fino a fine turno avversario';
+  case 40:return 'Limite di tre rimosso per questo turno · requisiti degli slot invariati';
   default:return '';
  }
 }
@@ -63,7 +71,7 @@ function TravelingCard({route}){
   (route.evolved?' strategy-fx-card--evolved':'')}
   style={style} data-strategy-moving-card={route.id} data-strategy-motion={route.key}
   data-strategy-from={route.origin} data-strategy-to={route.destination}
-  aria-label={`${name(route.id)}: ${route.key}`}>
+  aria-label={route.hidden?'Carta coperta':`${name(route.id)}: ${route.key}`}>
   <div className={'strategy-fx-card-inner strategy-fx-card-inner--'+flip}>
    <span className="strategy-fx-card-front">{route.hidden?<FleetPileCardBack/>:<FleetPileCardFace id={route.id}/>}</span>
    <span className="strategy-fx-card-back"><FleetPileCardBack/></span>
@@ -142,6 +150,11 @@ export default function StrategyBattleEffects({fx}){
   <OpponentHand hand={scene.opponentHand}/>
   <DiscardSpread ids={scene.discardSpread} at={scene.p.discard}/>
   <ShufflingCards at={scene.shuffle}/>
+  {scene.number===39&&['A','B'].map(side=>
+   <strong key={side} className="strategy-parity" style={{top:side==='A'?510:146}}>NEUTRO</strong>)}
+  {scene.number===40&&<strong className="strategy-release" style={{top:scene.who==='A'?632:180}}>
+   <s>MAX 3</s> {event.selectedCount} {event.selectedCount===1?'CARTA SCELTA':'CARTE SCELTE'}
+  </strong>}
   {scene.routes.map((route,i)=><TravelingCard key={route.key+':'+i} route={route}/>)}
   <TerrainDeployment id={scene.terrainDeploy} at={scene.p.terrain}/>
   <TimedComponents changes={scene.timerChanges} position={scene.p}/>

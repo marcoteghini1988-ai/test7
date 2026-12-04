@@ -193,6 +193,24 @@ export function strategyCardScene(event){
       duration:3.75}));
     suspendedCards=tier==='l'?null:affected.map(x=>x.cardId);
    }break;}
+  case 35:case 36:case 37:case 38:{
+   const returning=event.kind==='strategy-return';
+   const entries=number===38?(event.ids||[]).map(cardId=>({cardId})):
+    (returning?event.returnCards:event.affectedCards)||[];
+   const discarding=tier==='l'||number===38;
+   // Centers of the projected rows, from Character (0) to Energy (5).
+   const slot={35:1,36:2,37:0,38:5}[number];
+   const source=[225+(slot-2.5)*(who==='A'?60:64),who==='A'?255:318];
+   routes=entries.map(({cardId,owner},i)=>{
+    const mid=[225+(i-(entries.length-1)/2)*Math.min(86,290/Math.max(1,entries.length-1)),441];
+    const target=discarding?(owner===who?p.discard:p.enemyDiscard):mid;
+    return route(cardId,returning?mid:source,mid,returning?source:target,{
+     key:(returning?'restore':discarding?'discard':'suspend')+'-'+i,
+     hidden:number===36,selected:true,duration:2.85,
+     delay:i*Math.min(.14,.53/Math.max(1,entries.length-1))
+    });
+   });
+   break;}
   default:break;
  }
  return {number,tier,who,p,routes:valid(routes),opponentHand,shuffle,

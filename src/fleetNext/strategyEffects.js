@@ -127,7 +127,7 @@ function suspendZone(b,who,zone,tier,sourceCardId=null){
  if(zone==='weapons')foe.machines=foe.machines.filter(x=>!cards.includes(x));
  else if(zone==='character')foe.commander=null;
  else {foe.defenses=foe.defenses.filter(x=>!cards.includes(x));foe.defenseSlots=foe.defenses.map(d=>d.id);}
- const sources=new Set(cards.map(item=>item.source));
+ const sources=new Set(cards.map(item=>item.source).filter(Boolean));
  const protections=foe.protections.filter(x=>sources.has(x.source));
  const reactions=foe.reactions.filter(x=>sources.has(x.source));
  foe.protections=foe.protections.filter(x=>!sources.has(x.source));
@@ -136,15 +136,18 @@ function suspendZone(b,who,zone,tier,sourceCardId=null){
   const owner=item.strategyOriginalOwner||opponent(who);
   const id=item.sourceCardId||item.id;
   if(id&&!item.cardDiscarded)b.sides[owner].discard.push(id);
-  if(zone==='defenses'||zone==='traps'){
-   foe.protections=foe.protections.filter(x=>x.source!==item.source);
-   foe.reactions=foe.reactions.filter(x=>x.source!==item.source);
-  }
- }return cards.length;}
+ }return cards;}
  foe.strategySuspensions??=[];
  foe.strategySuspensions.push({zone,cards,protections,reactions,sourceCardId,originActor:who,
   returnAtPly:b.ply+2*tier,suspendedAtPly:b.ply});
- return cards.length;
+ return cards;
+}
+// A set trap must not expose its identity through the replay or the DOM.
+function movedCards(cards,owner){
+ return cards.map(item=>({
+  cardId:item.hidden?'covered-trap':item.sourceCardId||item.id,
+  slot:item.slot,owner:item.strategyOriginalOwner||owner
+ }));
 }
 export function restoreStrategyStates(b,who,{events,emit}={}){
  const side=b.sides[who];
@@ -169,7 +172,7 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
     }
     side.commander=item;
    }else{
-    for(const occupying of side.defenses.filter(d=>!!d.hidden===!!item.hidden)){
+    for(const occupying of side.defenses.filter(d=>!!d.hidden===!!item.hidden&&!entry.cards.includes(d))){
      side.defenses=side.defenses.filter(d=>d!==occupying);
      side.protections=side.protections.filter(x=>x.source!==occupying.source);
      side.reactions=side.reactions.filter(x=>x.source!==occupying.source);
@@ -182,10 +185,10 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
    if(effect.untilPly!=null)effect.untilPly+=paused;
   side.protections.push(...(entry.protections||[]));
   side.reactions.push(...(entry.reactions||[]));
-  if(entry.zone==='weapons'&&/^strategy-34-[cre]$/.test(entry.sourceCardId||'')&&events&&emit)
+  if(/^strategy-3[4-7]-[cre]$/.test(entry.sourceCardId||'')&&events&&emit)
    events.push(emit(b,entry.originActor||who,'strategy-return',
-    'Le carte Robot Attack sospese tornano negli slot',{cardId:entry.sourceCardId,
-     returnCards:entry.cards.map(item=>({cardId:item.sourceCardId||item.id,slot:item.slot,owner:who}))}));
+    'Le carte sospese tornano negli slot',{cardId:entry.sourceCardId,
+     returnCards:movedCards(entry.cards,who)}));
  }
  side.strategySuspensions=(side.strategySuspensions||[]).filter(entry=>entry.returnAtPly>b.ply);
  if(side.strategySwappedWeapons?.returnAtPly<=b.ply){
@@ -333,21 +336,19 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     affected.push({side:key,component:active[0],seconds});
    }result=note('timed components struck',{energyCards:energy,discardedEnergyIds,seconds,affected});break;}
   case 34:case 35:case 36:case 37:{
-   const affectedCards=def.effectSpec.zone==='weapons'?
-    foe.machines.filter(m=>m.hp>0&&!m.destroyed).map(m=>({
-     cardId:m.sourceCardId||m.id,slot:m.slot,owner:m.strategyOriginalOwner||opponent(who)})):[];
-   const count=suspendZone(b,who,def.effectSpec.zone,def.effectSpec.tier,def.id);
+   const moved=suspendZone(b,who,def.effectSpec.zone,def.effectSpec.tier,def.id);
+   const affectedCards=movedCards(moved,opponent(who)),count=moved.length;
    result=note(def.effectSpec.tier===4?'cards sent to discard':'cards temporarily suspended',
     {zone:def.effectSpec.zone,tier:def.effectSpec.tier,count,affectedCards});break;}
   case 38:{const count=def.effectSpec.tier===4?foe.energyPile.length:Math.min(def.effectSpec.tier,foe.energyPile.length);
    const removed=foe.energyPile.splice(0,count);
    for(const item of removed){const id=typeof item==='string'?item:item.id;
     const remaining=typeof item==='string'?1:item.remaining;
-    const e=element(id);foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-remaining);
+    const e=item.elementId||element(id);foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-remaining);
     if(!foe.elementalCharges[e])delete foe.elementalCharges[e];foe.discard.push(id);}
    result=note('physical Energy cards discarded',{count:removed.length,ids:removed.map(x=>typeof x==='string'?x:x.id)});break;}
   case 39:side.strategyNeutralMatchupUntilPly=b.ply+2;result=note('both mother machines neutral to each other until next turn ends');break;
-  case 40:result=note('three-card limit lifted this turn');break;
+  case 40:result=note('three-card limit lifted this turn',{selectedCount:order.cards?.length||1});break;
   default:throw Error('Strategia non implementata: '+n);
  }
  return result;

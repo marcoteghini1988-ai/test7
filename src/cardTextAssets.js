@@ -19,7 +19,9 @@ import {CORE_FAMILY} from './coreThunderSpec.js';
 import {STORM_CAPACITOR_CARD_IDS} from './stormCapacitorSpec.js';
 import {COMMAND_LANCE_CARD_IDS} from './commandLanceSpec.js';
 export const LOCALIZED_WEAPON_CARD_IDS=Object.freeze([CORE_FAMILY,CORE_FAMILY+'-rarity-e',CORE_FAMILY+'-rarity-l',...PROBE_HAMMER_CARD_IDS,...COMMAND_LANCE_CARD_IDS,...STORM_CAPACITOR_CARD_IDS,...BATCH_WEAPON_CARD_IDS,...FIRE_OVERLOAD_CARD_IDS,...THERMAL_FIRE_CARD_IDS,...FAN_FRAGMENT_CARD_IDS,...CORE_TARGETING_CARD_IDS,...WATER_WEAPON_CARD_IDS,...ICE_WEAPON_CARD_IDS,...WIND_APPROVED_CARD_IDS,...Object.keys(SHADOW_TEXT_BASES)]);
+import {FOURTH_STRATEGY_IDS} from './strategyBattleTiming.js';
 export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
+ ...FOURTH_STRATEGY_IDS,
  ...Array.from({length:10},(_,i)=>'strategy-'+String(i+1).padStart(2,'0')),
  ...['21','22','25','31','32','34-c','34-r','34-e','34-l'].map(number=>'strategy-'+number)
 ]);
