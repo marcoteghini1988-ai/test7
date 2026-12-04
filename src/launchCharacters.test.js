@@ -128,14 +128,15 @@ test('Hydra and Odelio recover once per lost support',()=>{
 test('fixed Boss suspension, AI turns and no consecutive Chaos repeats',()=>{
  for(const d of Object.values(bosses)){
   let b=game({mode:'campaign',bossId:d.planetId,deckB:[E,E,E,E],deckA:[E,E,E,E]});
-  assert.equal(b.sides.B.commander.id,d.id);
+  assert.equal(b.sides.B.commander.id,d.id);const until=b.sides.B.commander.untilPly;
   suspendZone(b,'A','character',4);
   assert.equal(activeNumber(b.sides.B),0);
+
   for(let i=0;i<8&&b.phase==='playing';i++){
-   const last=b.sides.B.commander.lastChaos;
+   const last=b.sides.B.commander?.lastChaos;
    const r=resolvePreparedFleetTurn(b,b.turn,autoFleetTurn(b,b.turn),100*(1+b.ply));
    assert.ok(r.ok,r.reason);b=r.battle;
-   assert.equal(b.sides.B.commander.id,d.id);
+   if(Number(d.planetId)===1&&b.ply>=until)assert.equal(b.sides.B.commander,null);else assert.equal(b.sides.B.commander.id,d.id);
    if(b.turn==='A'&&b.sides.A.chaos)assert.notEqual(b.sides.A.chaos.id,last);
   }
  }

@@ -50,7 +50,22 @@ export function robotOwnStage(machine,ply){
 export function robotHasExtendedLifetime(machine,plan=robotPlan(machine?.sourceCardId)){
  return !!(plan?.enabled&&Number.isFinite(machine?.untilPly)&&Number.isFinite(machine?.deployedPly)&&machine.untilPly-machine.deployedPly>=plan.durationTurns*2);
 }
+// Added turns retain the original printed schedule, and only repeat the last ordinary shot.
+export function extendRobotAttackTurns(machine,turns,ply){
+ if(!machine||!Number.isInteger(turns)||turns<1||!Number.isFinite(machine.untilPly)||machine.untilPly<=ply)return false;
+ if(!Number.isFinite(machine.robotBaseDurationTurns)){
+  machine.robotBaseDurationTurns=Math.max(1,Math.ceil((machine.untilPly-(machine.deployedPly??ply))/2));
+ }
+ machine.robotExtraTurns=(machine.robotExtraTurns||0)+turns;
+ machine.untilPly+=turns*2;
+ return true;
+}
+export function robotExtraActivationReady(machine,ply){
+ const stage=robotOwnStage(machine,ply),base=machine?.robotBaseDurationTurns;
+ return stage!==null&&Number.isInteger(base)&&stage>base&&stage<=base+(machine.robotExtraTurns||0)&&ply<machine.untilPly;
+}
 export function robotRepeatReady(machine,ply,legacyReady){
+ if(robotExtraActivationReady(machine,ply))return true;
  const plan=robotPlan(machine?.sourceCardId);
  if(!robotHasExtendedLifetime(machine,plan))return !!legacyReady;
  // Legacy machines lacking the new duration must not silently gain another turn.
@@ -61,11 +76,11 @@ export function robotNominalForTurn(machine,ply,raw){
  const plan=robotPlan(machine?.sourceCardId);
  if(!robotHasExtendedLifetime(machine,plan)||!Number.isFinite(raw)||raw<=0)return raw;
  const stage=robotOwnStage(machine,ply);
- if(stage===null||stage>plan.durationTurns)return 0;
+ if(stage===null||stage>plan.durationTurns&&!robotExtraActivationReady(machine,ply))return 0;
  // Share existing nominal integer over all turns. Normal Arsenal, Terrain,
  // affinity and Defence logic runs afterwards.
  const total=Math.max(0,Math.round(raw)),n=plan.durationTurns;
- return Math.floor(total/n)+(stage<=total%n?1:0);
+ return Math.floor(total/n)+(Math.min(stage,plan.durationTurns)<=total%n?1:0);
 }
 export function robotTurnDamage(raw,turns){
  if(!Number.isFinite(raw)||!Number.isInteger(turns)||turns<1)return [];

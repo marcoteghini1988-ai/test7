@@ -5,6 +5,7 @@ import {robotAttackMarks} from './robotAttackArt.js';
 import './CardTextLayer.css';
 export const useCardTextLocale=()=>useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,()=> 'en');
 const RobotPilotTextContext=createContext(false);
+export const useRobotPilotCardText=()=>useContext(RobotPilotTextContext);
 export function RobotPilotCardTextProvider({enabled=false,children}){return <RobotPilotTextContext.Provider value={!!enabled}>{children}</RobotPilotTextContext.Provider>;}
 export default function CardTextLayer({cardId,className='',style,independentHits}){
  const inherited=useContext(RobotPilotTextContext),pilot=independentHits==null?inherited:!!independentHits;

@@ -5,7 +5,7 @@ Blender headless cycles; image creation can be re-run independently.
 import bpy as b, math, random, os, sys
 from pathlib import Path
 from mathutils import Vector
-P=Path(__file__).resolve().parents[2]/'src/overhaul/counterArt';P.mkdir(exist_ok=True)
+P=Path(os.environ.get('COUNTER_ART_OUTPUT',str(Path(__file__).resolve().parents[2]/'src/overhaul/counterArt')));P.mkdir(exist_ok=True,parents=True)
 size=int(os.environ.get('COUNTER_ART_SIZE','640'));samples=int(os.environ.get('COUNTER_ART_SAMPLES','12'))
 families=['D01','D02','D16','D20','D21','D24','D25']+[f'T{i:02d}' for i in range(1,27)]
 motifs=['absorb','aegis','energy','person','fusion','discard','combo','exchange','absorb','heavy','rebound','fusion','terrain','scan','hand','theft','salvage','discard','false','cut','lock','reflect','imprint','response','boost','time','revive','cancel','terrain-morph','mother-response','advantage','duplicate','clone-boost']
@@ -160,4 +160,5 @@ if os.environ.get('COUNTER_ART_D02_ELEMENTS'):
 else:
  for i,(family,motif) in enumerate(zip(families,motifs)):
   if os.environ.get('COUNTER_ART_ONE') and os.environ['COUNTER_ART_ONE']!=family:continue
+  if os.environ.get('COUNTER_ART_SELECTION') and family not in os.environ['COUNTER_ART_SELECTION'].split(','):continue
   scene(family,motif,i)

@@ -73,7 +73,7 @@ test('Complex intents require actual callbacks and preserve original card identi
  assert.equal(R.counterCloneIntent(copy,'B',played,{isEligibleCopy:()=>({legal:false})},yes),null);
  const q=R.counterCloneIntent(copy,'B',played,{isEligibleCopy:()=>({legal:true,slot:1})},yes);assert.equal(q.damageBoost,30);assert.equal(q.originalStays,true);
  const response=mk('A',['counter-t23-l']);assert.equal(R.motherResponseIntent(response,'B',{tier:'heavy'},()=>({ready:true,tier:'heavy',physicalCardsCost:4}),yes),null);
- assert.ok(R.motherResponseIntent(response,'B',{tier:'heavy'},()=>({ready:true,tier:'quick',physicalCardsCost:2}),yes).normalEnergySpend);
+ assert.ok(R.motherResponseIntent(response,'B',{tier:'heavy'},()=>({ready:true,tier:'quick',physicalCardsCost:2,physicalCards:2}),yes).normalEnergySpend);
 });
 test('18 existing Counter families route exactly to approved VFX/audio, all haptic with privacy gate',async()=>{
  const {COUNTER_FAMILIES}=await import('../../src/counterBattleVisuals.js');const {counterVisualRoute,unifiedCounterSoundType,requestUnifiedCounterHaptic}=await import('../../src/overhaul/counterUnifiedPresentation.js');

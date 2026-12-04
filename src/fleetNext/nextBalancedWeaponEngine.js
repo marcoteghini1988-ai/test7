@@ -1,4 +1,5 @@
 // Risoluzione delle nuove Armi del 26/11; usa l'unica pipeline di danno del combattimento.
+import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
 const alive=u=>!!u&&u.hp>0&&!u.destroyed;
@@ -9,7 +10,7 @@ const is=(m,slug)=>profile(m)?.nextBalanced&&profile(m).slug===slug;
 const compatible=(a,z)=>profile(a)?.rarita===profile(z)?.rarita;
 const ready=(m,side,ply,h)=>profile(m)?.nextBalanced&&h.unitEnabled(m,ply)&&
  !h.unitSilenced(m,ply)&&!h.weaponSlotLocked(side,m.slot,ply)&&
- Number.isInteger(stage(m,ply))&&stage(m,ply)>=1&&stage(m,ply)<=profile(m).durationTurns;
+ Number.isInteger(stage(m,ply))&&stage(m,ply)>=1&&(stage(m,ply)<=profile(m).durationTurns||robotExtraActivationReady(m,ply));
 const liveMachines=(side,ply,h)=>side.machines.filter(m=>ready(m,side,ply,h));
 const empty=()=>({damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,targets:[],played:[]});
 const record=(out,hit)=>{
@@ -108,7 +109,7 @@ export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup){
 }
 export function prepareNextSingularity(b,ctx,h){
  const side=b.sides[ctx.who];
- const machine=liveMachines(side,b.ply,h).find(m=>is(m,'implosore-singolarita'));
+ const machine=liveMachines(side,b.ply,h).find(m=>is(m,'implosore-singolarita')&&stage(m,b.ply)<=profile(m).durationTurns);
  if(machine&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&h.arsenalBonus(side,machine,b.ply,1)>0)ctx.nextAbsorber=machine;
 }
 export function absorbNextWeaponShot(b,ctx,events,cardId,power,h){
@@ -144,7 +145,8 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
  for(const m of machines){
   if(!alive(side.ships[0])||!alive(enemy.ships[0]))break;
   if(side.fireBlocked||side.fireDisabledUntil>ply||h.arsenalBonus(side,m,ply,1)<=0)continue;
-  const p=profile(m),s=stage(m,ply),impacts=[];
+  const p=profile(m),rawStage=stage(m,ply),extra=robotExtraActivationReady(m,ply),s=Math.min(rawStage,p.durationTurns),impacts=[];
+  if(extra&&['tempeste-silicee','implosore-singolarita','eclissi-quantistica','tenebre-infinite'].includes(p.slug))continue;
   const hit=(raw,t=target(),bypass=false)=>{
    const r=directHit(b,ctx,events,m,raw,t,order,h,{bypass});
    record(out,r);

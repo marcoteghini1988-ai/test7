@@ -30,7 +30,7 @@ test('Terreni: 10 elementi, 3 modelli e 4 rarità = 120 carte vere',()=>{
   assert.equal(ELEMENTAL_TERRAIN_BY_ID[c.id],c);
   assert.equal(card(c.id),c);
   assert.equal(cardRole(c.id),'terrain');
-  assert.equal(cardFacePath(c.id),null);
+  assert.ok(cardFacePath(c.id).endsWith('/'+c.id+'.webp'));
   assert.equal(canSelectNewGeneric(c.id),true,c.id);
   assert.ok(cardCopyLimit(c.id)>0);
   assert.equal(validateEffectSpec(c.effectSpec),null,c.id);

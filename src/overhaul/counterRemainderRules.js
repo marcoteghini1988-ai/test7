@@ -132,7 +132,9 @@ export function redirectSupportIntent(b,actor,hit,legalTargets,canTrigger){
  const d=findTrap(b,actor,'T04',canTrigger);if(!d||hit.kind!=='escort'||hit.damage<=0||typeof legalTargets!=='function')return null;
  const list=legalTargets(b,actor,hit).filter(living);if(!list.length)return null;
  // Selection is unresolved; report the legal options, not a fictitious target.
- return {owner:other(actor),candidates:list.map(x=>({id:x.id,slot:x.slot})),requiresTargetSelection:true,source:d.source,damage:hit.damage,originalTargetId:hit.id};
+ const target=[...list].sort((a,z)=>a.hp-z.hp||(a.slot??0)-(z.slot??0)||String(a.id).localeCompare(String(z.id)))[0];
+ return {owner:other(actor),redirectTargetId:target.id,redirectTargetSlot:target.slot,damage:hit.damage,originalTargetId:hit.id,
+  consumed:consume(d,other(actor),'ricochet',{targetWho:actor,targetKind:'escort',targetId:target.id,targetSlot:target.slot,originalTargetId:hit.id,amount:hit.damage})};
 }
 export function energyTheftIntent(b,actor,energyCard,canTrigger){
  const d=findTrap(b,actor,'T09',canTrigger);if(!d||!energyCard||energyCard.effectSpec?.type!=='energy')return null;
@@ -169,7 +171,7 @@ export function temporalCloneIntent(b,actor,enemyDuration,ownHand,power,canTrigg
 }
 export function motherResponseIntent(b,actor,fired,legalRapidPreview,canTrigger){
  const d=findTrap(b,actor,'T23',canTrigger);if(!d||fired?.tier!=='heavy'||typeof legalRapidPreview!=='function')return null;
- const rapid=legalRapidPreview(b,other(actor));if(rapid?.ready!==true||rapid?.tier!=='quick'||rapid?.physicalCardsCost!==2)return null;
+ const rapid=legalRapidPreview(b,other(actor));if(rapid?.ready!==true||rapid?.tier!=='quick'||rapid?.physicalCards<2||!(rapid?.physicalCardsCost>0))return null;
  return {transactionalOnly:true,actor:other(actor),rapid,normalEnergySpend:true,normalCooldown:true,preventRecursion:true,afterIncomingHit:true,consumed:consume(d,other(actor),'mother-response',{targetWho:actor})};
 }
 export function counterCloneIntent(b,actor,played,{isRecursive=false,isEligibleCopy},canTrigger){

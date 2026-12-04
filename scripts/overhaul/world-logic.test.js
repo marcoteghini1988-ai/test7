@@ -11,17 +11,19 @@ test('120 canonical sectors are preserved across historical non-consecutive plan
  assert.deepEqual(global.filter(s=>s.boss).map(s=>s.globalSector),Array.from({length:12},(_,i)=>(i+1)*10));
  assert.equal(worldSector(6,10).globalSector,40);assert.equal(worldSector(4,1),null);assert.equal(worldSector(1,11),null);
 });
-test('portals require both actual prior-boss progression and supplied XP thresholds',()=>{
- assert.equal(regionAccess(6,3,99999,{6:100}).unlocked,false);
- assert.equal(regionAccess(6,6,99,{6:100}).unlocked,false);
- assert.equal(regionAccess(6,6,100,{6:100}).unlocked,true);
+test('portals unlock only through preceding boss progression, first always open',()=>{
+ assert.equal(regionAccess(6,3,[1,2,3]).unlocked,false);
+ assert.equal(regionAccess(6,20,[1,2,3]).unlocked,false);
+ assert.equal(regionAccess(6,20,[1,2,3]).reason,'Sconfiggi il boss di Venere');
+ assert.equal(regionAccess(6,6,[1,2,3,6]).unlocked,true);
  assert.equal(regionAccess(6,6).unlocked,true);
- assert.equal(regionAccess(1,1,undefined,{1:1}).unlocked,false);
+ assert.equal(regionAccess(1,1,[]).unlocked,true);
 });
 test('sector progress and stars remain read-only; locked sectors are never marked complete by default',()=>{
- const stars={'P6_L1':[true,false,true]};assert.deepEqual(sectorAccess(1,2,stars,6),{unlocked:true,completed:true,earned:2,key:'P6_L1'});
+ const stars={'P6_L1':[true,false,true]};assert.deepEqual(sectorAccess(1,2,stars,6),{unlocked:true,completed:true,earned:2,starStates:[true,false,true],key:'P6_L1'});
  assert.equal(sectorAccess(2,2,stars,6).completed,false);
  assert.equal(sectorAccess(3,2,stars,6).unlocked,false);
+ assert.equal(sectorAccess(2,2,{'P6_L2':[false,true,true]},6).completed,false);
  assert.equal(sectorAccess(10,11,stars,6).completed,true);
 });
 function checkRoute(route,from,to,walkable){
@@ -29,9 +31,9 @@ function checkRoute(route,from,to,walkable){
  assert.deepEqual(route.at(-1),to);
  for(const next of route){const length=Math.hypot(next.x-from.x,next.z-from.z);for(let s=0;s<=Math.ceil(length/.1);s++){const f=s/Math.ceil(length/.1)||0;assert(walkable(from.x+(next.x-from.x)*f,from.z+(next.z-from.z)*f),'path through geometry');}from=next;}
 }
-test('all four village buildings and all twelve portals reachable from spawn',()=>{
+test('all five village buildings and all twelve portals reachable from spawn',()=>{
  const start={x:2.6,z:8.3};
- for(const b of WORLD_BUILDINGS){const to={x:b.x,z:b.z+3.8};checkRoute(villageRoute(start,to),start,to,villageWalkable);}
+ for(const b of WORLD_BUILDINGS){const to={x:b.x,z:b.z+(b.walkOffset??3.8)};checkRoute(villageRoute(start,to),start,to,villageWalkable);}
  for(const p of VILLAGE_PORTALS){const to={x:p.x,z:p.z+1.65};checkRoute(villageRoute(start,to),start,to,villageWalkable);}
  assert.equal(villageWalkable(0,3.3),false);assert.equal(villageWalkable(8,7),false);
 });
@@ -60,5 +62,14 @@ test('all twelve region and boss arena mesh worlds are distinct, finite and inde
   titles.add(worldRegion(p.id).title);skies.add(worldRegion(p.id).sky);
  }
  assert.equal(titles.size,12);assert.equal(skies.size,12);
- const village=createVillageWorld(THREE);let draws=0;village.group.traverse(o=>{if(o.isMesh)draws++;});assert(draws<100);village.dispose();
+ const village=createVillageWorld(THREE);let draws=0;village.group.traverse(o=>{if(o.isMesh)draws++;});assert(draws<120);village.dispose();
+});
+
+test('confirmed exploration chest lid animates only after actual claim',()=>{
+ const world=createRegionWorld(THREE,1,{isChestOpened:l=>l===3,animateChestOpened:l=>l===3});
+ assert.deepEqual(world.group.userData.animatedChestLevels,[3]);
+ let lid;world.group.traverse(o=>{if(o.userData.chestAnimating)lid=o;});
+ assert(lid&&lid.rotation.x===0);world.update(4,0);world.update(4.5,0);assert(lid.rotation.x<-.5&&lid.rotation.x>-1.05);world.update(5,0);assert.equal(lid.rotation.x,-1.05);world.dispose();
+ const notClaimed=createRegionWorld(THREE,1,{isChestOpened:()=>false,animateChestOpened:l=>l===3});
+ assert.equal(notClaimed.group.userData.animatedChestLevels,undefined);notClaimed.dispose();
 });

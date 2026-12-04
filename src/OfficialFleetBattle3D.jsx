@@ -1,5 +1,5 @@
 import {starterTutorialOpponent} from './overhaul/starterTutorialCpu.js';
-import {RobotPilotCardTextProvider} from './CardTextLayer.jsx';
+import {RobotPilotCardTextProvider,useRobotPilotCardText} from './CardTextLayer.jsx';
 import {playSound} from './audio.js';
 import {terrainCueSpec} from './overhaul/terrainCues.js';
 import {playFleetCharacter} from './fleetNext/combat.js';
@@ -537,6 +537,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
       aria-label="Consulta la tua trappola coperta"
       onClick={()=>inspectTrap?.({trapId:type,pending:entry.pending})}/>}
     </>:!type&&<small className="live-slot-role">{labels[i]}</small>}
+     {entry?.neutralEnergy&&<small className="f3d-neutral-energy" title="Energia neutra, utilizzabile per ogni elemento">NEUTRA</small>}
      {(entry?.stackCount||0)>1&&<small className="f3d-slot-count" title={'Carte sovrapposte: '+entry.stackCount}>{entry.stackCount}</small>}
    </div>;
   })}
@@ -555,8 +556,9 @@ function TrapReveal({event}){
 }
 function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,grade=1,motherLevel=1,unavailableReason='',modernBalance=false,reviewCardFacePath=null}){
  const def=displayedCard(type,modernBalance);
+ const pilotText=useRobotPilotCardText();
  const rarity=exclusiveRarityAtLevel(def,motherLevel);
- const description=def?cardTextDescription(def,describeEffect(def,grade)):'Carta tattica';
+ const description=def?(localizedCardText(def,getCardTextLocale(),{independentHits:pilotText})?.description||describeEffect(def,grade)):'Carta tattica';
  const isEnergy=def?.effectSpec?.type==='energy'||def?.kind==='energy';
  const isTrap=def?.effectSpec?.type==='trap'||def?.kind==='trap';
  const role=isEnergy?'energy':cardVisualFamily(def,cardRole(type))==='counter'?'counter':isTrap?'trap':cardVisualFamily(def,cardRole(type));

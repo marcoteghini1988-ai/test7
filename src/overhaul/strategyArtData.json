@@ -682,5 +682,23 @@
     },
     "support": "capacitor-ark",
     "element": "refrigerant"
+  },
+  {
+    "id": "strategy-inherit-robot-turns",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Arsenal Turn Inheritance",
+      "description": "Add all original turns of your discarded Robot Attack cards to one chosen active allied Robot Attack card. Each physical copy counts; the cards stay in discard. Required costs and unique phases are unchanged.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Eredità dei Turni",
+      "description": "Somma tutti i turni originali delle tue carte Robot Attack negli scarti e aggiungili a una tua carta Robot Attack attiva a scelta. Ogni copia fisica conta; le carte rimangono negli scarti. Costi e fasi uniche rimangono invariati.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "inheritance",
+    "tier": 3
   }
 ]

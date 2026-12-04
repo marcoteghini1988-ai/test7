@@ -1,5 +1,6 @@
 // Eclissi Stellare — effetti HP delle Carte Arma con bilanciamento PROVVISORIO.
 // Usa i medesimi controlli di Difese, Terreni, copertura e limiti della nave madre.
+import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
 import {stormCapacitorNominal} from './stormCapacitorNominals.js';
@@ -12,7 +13,7 @@ const ownStage=(machine,ply)=>1+(ply-machine.deployedPly)/2;
 const activeMachine=(m,ply,h)=>m.damageMode==='designed-shot'&&
  m.weaponProfile?.provisional&&h.unitEnabled(m,ply)&&!h.unitSilenced(m,ply)&&
  !h.weaponSlotLocked(m.ownerSide||h.side,m.slot,ply)&&
- weaponFiresOnOwnTurn(m.deployedPly,ply,m.weaponProfile.durationTurns||1);
+ (weaponFiresOnOwnTurn(m.deployedPly,ply,m.weaponProfile.durationTurns||1)||robotExtraActivationReady(m,ply));
 const physical=unit=>!!unit&&unit.hp>0&&!unit.destroyed;
 const jawRole=m=>m.weaponProfile?.pattern==='magnetic-grapple'?'a':m.weaponProfile?.pattern==='alloy-collision'?'b':null;
 const money=(percent,maxHp)=>Math.max(1,Math.round(maxHp*percent/100));
@@ -132,7 +133,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   elementId:m.weaponElementId,...data});events.push(e);return e;};
  for(const m of ready){
   if(side.ships[0].hp<=0||enemy.ships[0].hp<=0)break;
-  const p=m.weaponProfile,pattern=p.pattern,stage=ownStage(m,b.ply),hits=[];
+  const p=m.weaponProfile,pattern=p.pattern,rawStage=ownStage(m,b.ply),extra=robotExtraActivationReady(m,b.ply),stage=Math.min(rawStage,p.durationTurns||1),hits=[];
+  if(extra&&['binary-overload','low-tide'].includes(pattern))continue;
   if(!Number.isInteger(stage)||stage<1)continue;
   const comboSide=side.provisionalWeaponStatus??={};
   let planned=[],coreFeedback=null,probeFeedback=null,commandFeedback=null,stormFeedback=null,mortarFeedback=null;

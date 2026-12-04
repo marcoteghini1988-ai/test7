@@ -1,3 +1,4 @@
+import {robotCardFieldsOverride} from './overhaul/robotCardText.js';
 import {batchWeaponVariant} from './weaponBatchSpec.js';
 import {fireOverloadVariant} from './fireOverloadSpec.js';
 import test from 'node:test';
@@ -40,6 +41,8 @@ test('Both languages fit the fixed text sectors with actual font advances and ha
    assert.ok(svg.includes('/text/'+lang+'/'+id+'.svg'));
    continue;
   }
+  const revised=robotCardFieldsOverride(id,lang,localizedCardText(card(id),lang));
+  if(revised){const b=cardTextSvgContents(id,lang,'second');assert.match(svg,/id="first-robot-metal"/);assert.match(b,/id="second-robot-metal"/);assert.equal((svg.match(/<text /g)||[]).length,revised.length);assert.doesNotMatch(svg,/<script|<image/);continue;}
   for(const f of cardTextFields(id,lang)){
    assert.ok([...f.text].every(c=>Object.hasOwn(metrics.advances,c)||c==='%'&&!!(fireOverloadVariant(id)||batchWeaponVariant(id))),'Glyph missing: '+f.text);
    const width=[...f.text].reduce((n,c)=>n+(c==='%'?680:(metrics.advances[c]??metrics.advances.M)),0)/metrics.unitsPerEm*f.size+

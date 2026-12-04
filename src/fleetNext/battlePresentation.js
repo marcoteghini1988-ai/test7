@@ -1,3 +1,4 @@
+import {robotNominalForTurn} from '../overhaul/robotBalance.js';
 import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {card,cardRole} from './rules.js';
 import {isTrapCard} from './simpleEffects.js';
@@ -7,7 +8,7 @@ import {stormCapacitorNominal,withFinalStormNominal} from './stormCapacitorNomin
 import {approvedBatchNominal,withFinalBatchNominal} from './approvedBatchNominals.js';
 import {hasBalancedMother} from './confirmedCardBalance.js';
 import {CAMPAIGN_SHIP_ORDER} from './progression.js';
-import {chargedElementalEnergy} from './elementalAbilities.js';
+import {chargedElementalEnergy,matchingPhysicalEnergyCharges} from './elementalAbilities.js';
 
 // Una carta coperta avversaria non consegna identità o rarità al renderer.
 export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
@@ -27,7 +28,7 @@ export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
  const energyPile=side.energyPile||[];
  const lastEnergy=energyPile[energyPile.length-1];
  const energyId=typeof lastEnergy==='string'?lastEnergy:lastEnergy?.id;
- if(energyId)slots[5]={...visible(energyId),stackCount:energyPile.length};
+ if(energyId)slots[5]={...visible(energyId),stackCount:energyPile.length,neutralEnergy:!!lastEnergy?.counterNeutral||lastEnergy?.types?.includes('neutral')};
  for(const id of chosenCards){
   const definition=card(id),role=cardRole(id);
   const energy=definition?.effectSpec?.type==='energy';
@@ -73,6 +74,7 @@ export function projectFleetDefense(mother){
 }
 function designedWeaponPreview(side,machine,ply){
  const profile=machine.weaponProfile;
+ const nominalPly=ply+Math.abs((ply-(machine.deployedPly??ply))%2);
  if(!profile)return null;
  if(profile.pattern==='percent')return {damagePercent:profile.damagePercent};
  const stage=Math.max(0,Math.floor((ply-machine.deployedPly)/2));
@@ -83,13 +85,9 @@ function designedWeaponPreview(side,machine,ply){
   {damagePercent:profile.damageStages[stage]};
  if(profile.pattern==='low-tide')return {damageFormula:profile.baseDamage+' HP + '+profile.damagePerDiscard+' HP × scarti dei due giocatori'};
  if(profile.pattern==='high-tide')return {damageFormula:'Potenza di Bassa Marea ×'+profile.comboMultiplier+' (massimo '+profile.maxDamage+' HP)'};
- const pile=(side.energyPile||[]).filter(entry=>{
-  const id=typeof entry==='string'?entry:entry?.id;
-  return card(id)?.effectSpec?.type==='energy'&&
-   card(id)?.effectSpec?.elementId===machine.weaponElementId;
- });
+ const pile=(side.energyPile||[]).filter(entry=>matchingPhysicalEnergyCharges(entry,machine.weaponElementId)>0);
  const cost=profile.energyCostPerTier??card(machine.sourceCardId)?.effectSpec?.weaponProfile?.energyCostPerTier??0;
- const charges=pile.reduce((n,entry)=>n+(typeof entry==='string'?1:Math.max(0,Number(entry.remaining)||0)),0);
+ const charges=pile.reduce((n,entry)=>n+matchingPhysicalEnergyCharges(entry,machine.weaponElementId),0);
  const tier=Math.min(2,profile.pattern==='energy-tier'&&cost>0?
   Math.floor(Math.min(charges,chargedElementalEnergy(side,machine.weaponElementId))/cost):pile.length);
  let nominal=profile.baseDamage??profile.motherDamage??profile.damages?.[0]??null;
@@ -117,7 +115,7 @@ function designedWeaponPreview(side,machine,ply){
    100*(1-mother.hp/mother.maxHp):0;
   nominal=profile.damages?.[lost>=50?2:lost>=25?1:0];
  }
- return Number.isFinite(nominal)?{nominalDamage:arsenalBonus(side,machine,ply,nominal)}:{};
+ return Number.isFinite(nominal)?{nominalDamage:arsenalBonus(side,machine,ply,robotNominalForTurn(machine,nominalPly,nominal))}:{};
 }
 export function projectMachineBerths(side,chosenCards=[],ply=0){
  const slots=Array(2).fill(null);
@@ -125,7 +123,7 @@ export function projectMachineBerths(side,chosenCards=[],ply=0){
   const charge=supportWeaponCharge(side,unit,cardRole);
   const displayed=shadowBaseMachine(unit,side.newGeneratorCombat&&side.componentDeteriorationFraction===0);
   const baseShot=['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot'].includes(unit.damageMode)?
-   arsenalBonus(side,displayed,ply,displayed.baseDamage):null;
+   arsenalBonus(side,displayed,ply,robotNominalForTurn(unit,ply+Math.abs((ply-(unit.deployedPly??ply))%2),displayed.baseDamage)):null;
   const designedPreview=unit.damageMode==='designed-shot'?designedWeaponPreview(side,unit,ply):null;
   slots[unit.slot]={...unit,pending:false,
    ...(baseShot!==null?{nominalDamage:baseShot}:{}),

@@ -58,9 +58,9 @@ const play=(b,cards=[0],choices={})=>resolveFleetNextTurn(b,b.turn,
  {cards,pass:true,strategyChoices:choices},b.ply*1000+1000);
 
 test('all approved Strategy variants are registered, collectible and executable in a battle',()=>{
- assert.equal(APPROVED_STRATEGY_FAMILIES.length,33);
- assert.equal(APPROVED_STRATEGY_CARDS.length,48);
- assert.equal(new Set(APPROVED_STRATEGY_CARDS.map(c=>c.id)).size,48);
+ assert.equal(APPROVED_STRATEGY_FAMILIES.length,34);
+ assert.equal(APPROVED_STRATEGY_CARDS.length,49);
+ assert.equal(new Set(APPROVED_STRATEGY_CARDS.map(c=>c.id)).size,49);
  assert.ok(!APPROVED_STRATEGY_CARDS.some(c=>c.id==='strategy-41'));
  for(const def of APPROVED_STRATEGY_CARDS){
   assert.equal(card(def.id),def,def.id);
@@ -84,6 +84,7 @@ test('all Strategy names, effects, categories and rarities are readable in Engli
    assert.ok(text?.name&&text?.description&&text?.category&&text?.rarity,
     `${def.id} / ${locale}`);
    assert.ok(!text.description.includes('{'),`${def.id} / ${locale}`);
+   if(def.id==='strategy-inherit-robot-turns'){assert.equal(text.name,locale==='en'?'Arsenal Turn Inheritance':'Eredità dei Turni');continue;}
    const source=locale==='en'?strategyEn:strategyIt;
    assert.equal(text.name,source.names?.[def.effectSpec.number]||
     source.name.replace('{number}',String(def.effectSpec.number).padStart(2,'0')));

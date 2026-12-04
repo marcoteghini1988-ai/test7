@@ -9,12 +9,12 @@ import {HP_SYNC_RULESET} from '../../src/fleetNext/hpSynchronization.js';
 import {card,weaponNextEvolution,FUSION_SHIP_CARDS} from '../../src/fleetNext/rules.js';
 import {SUPPORT_MAX_LEVEL} from '../../src/fleetNext/supportProgression.js';
 const W='weapon-base-ionic-01',W2='weapon-base-ionic-02',other=s=>s==='A'?'B':'A';
-test('94 existing playable catalog entries covered by visual/audio profiles; pending inheritance not inserted',()=>{
- assert.equal(STRATEGY_CORE_CARDS.length,48);assert.equal(new Set(STRATEGY_CORE_CARDS.map(c=>c.effectSpec.number)).size,33);
+test('95 existing playable catalog entries including inheritance',()=>{
+ assert.equal(STRATEGY_CORE_CARDS.length,49);assert.equal(new Set(STRATEGY_CORE_CARDS.map(c=>c.effectSpec.number)).size,34);
  assert.equal(STRATEGY_FUSION_CARDS.length,13);assert.equal(STRATEGY_SYSTEM_CARDS.length,33);
- assert.equal(OVERHAUL_STRATEGY_CARDS.length,94);assert.equal(new Set(OVERHAUL_STRATEGY_CARDS.map(c=>c.id)).size,94);
+ assert.equal(OVERHAUL_STRATEGY_CARDS.length,95);assert.equal(new Set(OVERHAUL_STRATEGY_CARDS.map(c=>c.id)).size,95);
  for(const c of OVERHAUL_STRATEGY_CARDS){assert(c.playable);assert(strategyEffectProfile(c.id));assert(strategySoundPlan(c.id));assert(strategyEventDuration({cardId:c.id})>0);assert.equal(card(c.id).id,c.id);}
- assert.equal(card(STRATEGY_INHERITANCE_CANDIDATE.id),null);assert.equal(STRATEGY_INHERITANCE_CANDIDATE.playable,false);
+ assert.equal(card(STRATEGY_INHERITANCE_CANDIDATE.id).id,STRATEGY_INHERITANCE_CANDIDATE.id);assert.equal(STRATEGY_INHERITANCE_CANDIDATE.playable,true);
  assert.equal(strategyEffectProfile('atk-dismantle-c'),null);
 });
 test('all existing strategy visual scenes produce valid geometry, even empty/replaced effects',()=>{
@@ -64,4 +64,16 @@ test('fallback system event only reveals, authoritative event supersedes; field-
   const event={kind:'fusion',cardId:id,who:'A',escortSlot:0};
   assert.equal(strategyPresentationEvents([event]).length,1);assert.equal(strategyPresentationPlan(event).profile.motion,'fusion');
  }
+});
+
+import {STRATEGY_OVERHAUL_ART_IDS,strategyOverhaulFacePath,strategyOverhaulBasePath,strategyOverhaulTextlessArtPath,strategyOverhaulText} from '../../src/overhaul/strategyCardArt.js';
+import {readFileSync} from 'node:fs';
+test('38 new preview fronts have their own art, EN/IT faces and textless base, independent of original cards',()=>{
+ assert.equal(STRATEGY_OVERHAUL_ART_IDS.length,39);
+ for(const id of STRATEGY_OVERHAUL_ART_IDS){
+  for(const p of [strategyOverhaulFacePath(id,'en'),strategyOverhaulFacePath(id,'it'),strategyOverhaulBasePath(id),strategyOverhaulTextlessArtPath(id)]){
+   const file=readFileSync(new URL('../../public'+p,import.meta.url));assert.equal(file.toString('ascii',0,4),'RIFF',p);assert.equal(file.toString('ascii',8,12),'WEBP');assert(file.length>10000);
+  }for(const lang of ['en','it']){const text=strategyOverhaulText(id,lang);assert(text?.description.length>20);assert.equal(text.category,lang==='en'?'STRATEGY':'STRATEGIA');}
+ }
+ assert.equal(strategyOverhaulFacePath('strategy-09'),null);assert.equal(strategyEffectProfile('strategy-01-l'),null);
 });

@@ -118,7 +118,21 @@ export const elementalAbility=shipId=>ELEMENTAL_ABILITIES[shipId]||null;
 export function totalElementalEnergy(side){
  return Object.values(side?.elementalCharges||{}).reduce((n,v)=>n+Math.max(0,Math.floor(Number(v)||0)),0);
 }
-export const chargedElementalEnergy=(side,element)=>Math.max(0,Math.floor(Number(side?.elementalCharges?.[element])||0));
+const countEnergy=(side,element)=>Math.max(0,Math.floor(Number(side?.elementalCharges?.[element])||0));
+// Neutral is one conserved pool, usable for every elemental cost without
+// being duplicated into ten different balances.
+export const chargedElementalEnergy=(side,element)=>countEnergy(side,element)+(element==='neutral'?0:countEnergy(side,'neutral'));
+export function matchingPhysicalEnergyCharges(entry,element){
+ const id=typeof entry==='string'?entry:entry?.id,d=ENERGY_CARD_BY_ID[id];if(!d)return 0;
+ if(entry?.types)return entry.types.filter(x=>x===element||x==='neutral').length;
+ if(d.elementId!==element)return 0;return typeof entry==='string'?1:Math.max(0,Math.floor(Number(entry.remaining)||0));
+}
+export function chargeNeutralCounterEnergy(side,cardId){
+ const d=ENERGY_CARD_BY_ID[cardId];if(!d||side?.counterEnergyLocked)return false;
+ const charges=d.charges;side.elementalCharges??={};side.energyPile??=[];
+ side.elementalCharges.neutral=countEnergy(side,'neutral')+charges;
+ side.energyPile.push({id:cardId,elementId:'neutral',remaining:charges,types:Array(charges).fill('neutral'),counterNeutral:true});return true;
+}
 export function canChargeElementalEnergy(side,element){
  return !side?.counterEnergyLocked&&!!side?.ships?.[0]&&activeFleetElements(side.ships[0].id,side.ships[0].level).includes(element);
 }
@@ -136,7 +150,7 @@ export function chargeElementalEnergy(side,element,cardId='energy-'+element,{all
  const charges=definition.charges;
  side.elementalCharges??={};
  side.energyPile??=[];
- side.elementalCharges[element]=chargedElementalEnergy(side,element)+charges;
+ side.elementalCharges[element]=countEnergy(side,element)+charges;
  side.energyPile.push(charges===1?cardId:{id:cardId,elementId:element,remaining:charges});
  return true;
 }
@@ -147,10 +161,11 @@ export function spendElementalEnergy(side,element,cost){
   side.rechargedTurn=side.turnCount;
   if(--cost===0)return true;
  }
- side.elementalCharges[element]-=cost;
- if(side.elementalCharges[element]===0)delete side.elementalCharges[element];
+ const native=Math.min(cost,countEnergy(side,element)),wild=cost-native;
+ if(native){side.elementalCharges[element]=countEnergy(side,element)-native;if(!side.elementalCharges[element])delete side.elementalCharges[element];}
+ if(wild){side.elementalCharges.neutral=countEnergy(side,'neutral')-wild;if(!side.elementalCharges.neutral)delete side.elementalCharges.neutral;}
  const pile=side.energyPile||[];
- let left=cost;
+ let left=native;
  for(let i=0;i<pile.length&&left>0;){
   const entry=pile[i],id=typeof entry==='string'?entry:entry?.id;
   const definition=ENERGY_CARD_BY_ID[id];
@@ -172,6 +187,12 @@ export function spendElementalEnergy(side,element,cost){
    entry.remaining=remaining-used;
    i++;
   }
+ }
+ let neutral=wild;
+ for(let i=0;i<pile.length&&neutral>0;){const entry=pile[i];if(!entry?.types?.includes('neutral')){i++;continue;}
+  while(neutral>0&&entry.types.includes('neutral')){entry.types.splice(entry.types.indexOf('neutral'),1);neutral--;}
+  entry.remaining=entry.types.length;entry.elementId=entry.types[0];
+  if(!entry.remaining){pile.splice(i,1);(side.discard??=[]).push(entry.id);}else i++;
  }
  // Può restare un residuo di cariche virtuali generate dalle passive:
  // non esiste una carta fisica da scartare per quelle cariche.

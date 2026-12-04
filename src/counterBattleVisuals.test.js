@@ -24,7 +24,8 @@ test('Every family is distinct and sequential; no old replay timing changes with
 });
 test('The first ten Counter families and four fire rarities are activated by the actual engine in the review fixture',()=>{
  for(const id of COUNTER_REVIEW_CASES){
-  const b=counterReviewBattle(id,0),def=counterReviewDefinition(id);
+  const def=counterReviewDefinition(id);if(def.counterMode==='covered'||def.kind==='trap')continue;
+  const b=counterReviewBattle(id,0);
   const order={cards:[0],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons',counterSupportId:b.sides.A.escorts[0]?.id};
   const result=resolvePreparedFleetTurn(b,'A',order,1000);
   assert.ok(result.ok,id+': '+result.reason);

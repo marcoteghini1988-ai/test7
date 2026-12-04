@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createFleetNextBattle,resolvePreparedFleetTurn} from './src/fleetNext/combat.js';
-import {HP_SYNC_RULESET} from './src/fleetNext/hpSynchronization.js';
-import {stageRemainderEntry} from './src/overhaul/counterRemainderRules.js';
-import {chargeElementalEnergy} from './src/fleetNext/elementalAbilities.js';
+import {createFleetNextBattle,resolvePreparedFleetTurn} from '../../src/fleetNext/combat.js';
+import {HP_SYNC_RULESET} from '../../src/fleetNext/hpSynchronization.js';
+import {stageRemainderEntry} from '../../src/overhaul/counterRemainderRules.js';
+import {chargeElementalEnergy} from '../../src/fleetNext/elementalAbilities.js';
 const other=w=>w==='A'?'B':'A';
 function make(actor,cardId,n=2){let b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',supportRosterA:[],supportRosterB:[],deckA:[],deckB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,seed:1717,nowMs:0});b.turn=actor;b.ply=1;const atk=b.sides[actor],def=b.sides[other(actor)],el=atk.ships[0].element;for(let i=0;i<n;i++)chargeElementalEnergy(atk,el,'energy-'+el,{allowAnyElement:true});if(cardId){const d=stageRemainderEntry(cardId,'pilot-trap',other(actor),0);d.rarita='Leggendaria';def.defenses=[d];def.defenseSlots=[d.id];}return b;}
 function resolve(b,who){return resolvePreparedFleetTurn(b,who,{cards:[],pass:false,activateElemental:true,targetKind:'part',targetId:'weapons',partId:'weapons'},1000);}

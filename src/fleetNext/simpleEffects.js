@@ -98,7 +98,7 @@ export function validateEffectSpec(spec){
  if(spec.type==='elementalCounter')return isElementalCounterSpec(spec)?null:'Counter elementale non valida';
  if(spec.type==='approvedStrategy'){
   const numbers=[...Array.from({length:12},(_,i)=>i+1),14,...Array.from({length:20},(_,i)=>i+21)];
-  if(!numbers.includes(spec.number)||
+  if(!numbers.includes(spec.number)&&spec.number!=='inherit-robot-turns'||
    ([34,35,36,37,38].includes(spec.number)&&(!integer(spec.tier,1,4)||
     (spec.number!==38&&!['weapons','defenses','traps','character'].includes(spec.zone)))))
    return 'Strategia numerata non valida';

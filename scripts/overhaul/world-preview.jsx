@@ -25,8 +25,8 @@ if(mode==='arena-render'){
  function Demo(){
   const [avatar,setAvatar]=useState('male'),[planet,setPlanet]=useState(mode==='region'?planetId:null),[claimed,setClaimed]=useState({});
   if(mode==='arena')return <div style={{position:'relative',width:'100%',height:'100%',maxWidth:'none'}}><BossArena3DBackdrop planetId={planetId} wide={wide}/><div style={{position:'absolute',inset:'40% 20%',display:'grid',placeContent:'center',background:'#101c2cbb',border:'1px solid #88a8bc',color:'white',font:'700 25px system-ui'}}>BOSS · {planetId}</div></div>;
-  if(planet!=null)return <Region3D planetId={planet} avatar={avatar} unlockedLevel={params.get('locked')==='1'?1:11} stars={{}} isChestClaimed={s=>Boolean(claimed[s.globalSector])} onBattle={s=>log('battle',s)} onOpenChest={s=>{log('chest',s);setClaimed(c=>({...c,[s.globalSector]:true}));}} onBack={()=>{log('back',planet);setPlanet(null);}}/>;
-  return <Village3D avatar={avatar} onAvatarChange={a=>{setAvatar(a);log('avatar',a);}} maxUnlockedPlanet={params.get('all')==='1'?20:1} xp={100} onNavigate={id=>log('building',id)} onEnterRegion={id=>{log('region',id);setPlanet(id);}}/>;
+  if(planet!=null)return <Region3D planetId={planet} avatar={avatar} unlockedLevel={params.get('locked')==='1'?1:11} stars={params.get('stars')==='1'?{['P'+planet+'_L3']:[true,false,true]}:{}} starCelebration={params.get('celebrate')==='1'?{planetId:planet,sectorLevel:3,newStars:[false,false,true],nonce:'qa-star-3'}:null} starObjectives={params.get('stars')==='1'?()=>['Obiettivo QA 1','Obiettivo QA 2','Obiettivo QA 3']:null} isChestClaimed={s=>Boolean(claimed[s.globalSector])} onBattle={s=>log('battle',s)} onOpenChest={s=>{log('chest',s);setClaimed(c=>({...c,[s.globalSector]:true}));}} onBack={()=>{log('back',planet);setPlanet(null);}}/>;
+  return <Village3D avatar={avatar} onAvatarChange={a=>{setAvatar(a);log('avatar',a);}} maxUnlockedPlanet={params.get('all')==='1'?20:1} unlockedPlanetIds={params.has('unlocked')?params.get('unlocked').split(',').map(Number):null} onNavigate={id=>log('building',id)} onEnterRegion={id=>{log('region',id);setPlanet(id);}}/>;
  }
  launch.render(<Demo/>);
 }

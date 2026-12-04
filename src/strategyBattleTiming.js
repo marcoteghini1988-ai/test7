@@ -13,7 +13,7 @@ export const COMMAND_STRATEGY_IDS=Object.freeze(['minus','plus'].flatMap(sign=>
 export const isAnimatedStrategyCard=id=>COMMAND_STRATEGY_IDS.includes(id)||FOURTH_STRATEGY_IDS.includes(id)||/^strategy-(0[1-9]|10)$/.test(id||'')||
  SECOND_STRATEGY_NUMBERS.some(number=>id===`strategy-${number}`)||
  THIRD_STRATEGY_IDS.includes(id);
-export const strategyAnimationMs=event=>FOURTH_STRATEGY_IDS.includes(event?.cardId)?3600:
+export const strategyAnimationMs=event=>event?.cardId==='strategy-inherit-robot-turns'?3900:FOURTH_STRATEGY_IDS.includes(event?.cardId)?3600:
  event?.kind==='strategy-return'?
  (event?.cardId?.startsWith('strategy-34-')?4100:3600):
  THIRD_STRATEGY_IDS.includes(event?.cardId)?

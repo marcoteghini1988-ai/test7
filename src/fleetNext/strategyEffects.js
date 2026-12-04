@@ -1,3 +1,4 @@
+import {strategyInheritanceChoice,strategyInheritanceUnavailable,applyStrategyTurnInheritance} from '../overhaul/strategyInheritance.js';
 import {suspendZone} from './fieldRemoval.js';
 // Esecuzione delle Strategie numerate. Le carte hanno sempre una posizione
 // fisica: mano, mazzo, pila Energia, campo oppure scarti del proprietario.
@@ -35,6 +36,7 @@ export function strategyUnavailable(def,side,battle){
  if(def?.effectSpec?.type!=='approvedStrategy')return '';
  const n=def.effectSpec.number,foe=battle?.sides?.A===side?battle?.sides?.B:battle?.sides?.A;
  if(!foe)return 'Avversario non disponibile';
+ if(n==='inherit-robot-turns')return side.counterDiscardLocked?'Scarti sigillati dalla Counter avversaria':strategyInheritanceUnavailable(battle,battle.sides.A===side?'A':'B');
  if(side.counterDiscardLocked&&[4,14,23,24,26,27,28].includes(n))return 'Scarti sigillati dalla Counter avversaria';
  if(side.counterEnergyLocked&&n===32)return 'Energia bloccata dalla Counter avversaria';
  if([4,14,23,24,27].includes(n)){
@@ -74,6 +76,7 @@ export function strategyUnavailable(def,side,battle){
 export function strategyChoicePrompts(b,who,def,selectedCards=[]){
  if(def?.effectSpec?.type!=='approvedStrategy')return [];
  const n=def.effectSpec.number,side=b.sides[who],foe=b.sides[opponent(who)];
+ if(n==='inherit-robot-turns')return strategyInheritanceChoice(b,who);
  const remaining=side.hand.filter((_,i)=>!selectedCards.includes(i));
  const item=(id,i)=>({value:id,label:`${card(id)?.name||id} · ${i+1}`});
  const from=(ids,key,label)=>({key,label,options:ids.map(item)});
@@ -228,7 +231,8 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
  const note=(detail,extra={})=>emit(b,who,'strategy',def.name+' · '+detail,{cardId:def.id,...extra});
  const ownDiscard=filter=>side.discard.filter(filter);
  let result=null;
- if(side.counterDiscardLocked&&[4,14,23,24,26,27,28].includes(n)||side.counterEnergyLocked&&n===32)return note('blocked by enemy Counter');
+ if(side.counterDiscardLocked&&[4,14,23,24,26,27,28,'inherit-robot-turns'].includes(n)||side.counterEnergyLocked&&n===32)return note('blocked by enemy Counter');
+ if(n==='inherit-robot-turns'){const r=applyStrategyTurnInheritance(b,who,choice.machine,{emit});return r.ok?r.event:note(r.reason);}
  switch(n){
   case 1:{const drawn=draw(b,side,2);result=note('draw '+drawn.length,{drawn});break;}
   case 2:{const id=selected(choice,'discard',side.hand);if(id)side.discard.push(pluck(side.hand,id));
