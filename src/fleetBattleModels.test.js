@@ -26,6 +26,7 @@ test('each support and fusion partner uses independent support art',()=>{
    else if(model.shipModelId==='R01')assert.match(art,/binaria\/rare-/);
    else if(model.shipModelId==='R02')assert.match(art,/ion-relay\/rare-/);
    else if(model.shipModelId==='E01')assert.match(art,/nebula-shield\/epic-/);
+   else if(model.shipModelId==='E03')assert.match(art,/energy-phoenix\/epic-/);
    else if(OFFICIAL_MOTHER_IDS.includes(model.shipModelId))assert.equal(art,model.visual);
    else assert.ok(art.includes('/'+(side==='enemy'?'enemy_to_player':'player_to_enemy')+'/'+model.shipModelId+'_complete.'));
    const primary=model.shipModelId==='N00'?'C01':'N00';

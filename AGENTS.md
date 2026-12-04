@@ -6,7 +6,7 @@ Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
 I 13 supporti restano indipendenti. Tre usano temporaneamente i propri
-disegni di catalogo, tre conservano le viste dedicate (C04, E03, L02).
+disegni di catalogo, due conservano le viste dedicate (C04, L02).
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Baluardo Eliovetro (support-model-c01) usa quattro carte EN/IT e otto viste.
@@ -34,6 +34,9 @@ tartaruga di Ghiaccio. Epica 147 HP, Leggendaria 204 HP. Finché operativa
 annulla i malus del Terreno e conserva i bonus. La Leggendaria converte
 la penalità al danno inflitto dalla Madre in un bonus uguale, una volta sola
 anche con doppioni o fusione. Nessuna inversione sui Robot Attack.
+Fenice Energetica (support-model-e03) usa due carte EN/IT e quattro viste.
+Alla prima distruzione crea carte Energia Comuni dell’elemento primario della
+Madre nello slot unico. Epica 130 HP, 2 carte. Leggendaria 180 HP, 4 carte.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 

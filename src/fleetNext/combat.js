@@ -1,3 +1,4 @@
+import {phoenixCopies} from './energyPhoenix.js';
 import {scoutingDepth} from './cartasonda.js';
 import {escortRarity} from './risanestro.js';
 import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
@@ -5362,7 +5363,8 @@ function resolvePreparedSupportSacrifice(b,who,supportId,events){
  // Il giocatore non perde il supporto quando l'attacco ha già vinto.
  if(enemy.ships[0].hp<=0)return 0;
  e.hp=0;e.destroyed=true;e.linked=false;
- e.supportObservedHp=0;e.supportDeathResolved=true;
+ // Una Fenice fusa sacrificata converte Energia come alla distruzione in battaglia.
+ e.supportObservedHp=0;e.supportDeathResolved=!phoenixCopies(e);
  const mother=enemy.ships[0],rawDamage=Math.max(1,Math.ceil(mother.maxHp*.25));
  const damage=limitedMotherDamage(mother,rawDamage,b.ply);
  mother.hp=Math.max(0,mother.hp-damage);

@@ -115,7 +115,7 @@ test('Pioggia di fulmini alla distruzione elimina Attacchi e Personaggio avversa
  assert.deepEqual(b.sides.B.attackSlots,[]);
 });
 
-test('Conversione alla distruzione crea due cariche anche oltre quattro, senza carte finte',()=>{
+test('La Fenice aggiunge due carte Comuni anche oltre quattro cariche',()=>{
  const b=battle('death-energy'),side=b.sides.A;
  side.elementalCharges={ionic:7};
  side.energyPile=['energy-ionic'];
@@ -123,8 +123,7 @@ test('Conversione alla distruzione crea due cariche anche oltre quattro, senza c
  const events=settleIndependentSupportDamage(b,'B');
  assert.equal(events[0].charge,2);
  assert.equal(side.elementalCharges.ionic,9);
- assert.deepEqual(side.energyPile,['energy-ionic'],
-  'una passiva che genera cariche non inventa Carte Energia fisiche');
+ assert.deepEqual(side.energyPile,Array(3).fill('energy-ionic'));
 });
 
 test('Condensatore: al terzo proprio turno scarica fulmini, mai uno sparo per turno',()=>{

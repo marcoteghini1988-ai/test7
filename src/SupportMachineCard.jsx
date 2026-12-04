@@ -1,3 +1,4 @@
+import {phoenixArt,phoenixLines} from './fleetNext/energyPhoenix.js';
 import {nebulaArt,nebulaLines,nebulaRarity} from './fleetNext/nebulaShield.js';
 import {relayArt,relayLines,relayRarity} from './fleetNext/ionRelay.js';
 import {binariaArt,binariaLines,binariaRarity} from './fleetNext/binaria.js';
@@ -13,6 +14,8 @@ import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
 const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const phoenix=model==='E03';
+ if(phoenix&&rarity!=='Leggendaria')rarity='Epica';
  const nebula=model==='E01';
  if(nebula)rarity=nebulaRarity(rarity);
  const wolf=model==='R02';
@@ -27,8 +30,16 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=nebula?[
+ const art=phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=phoenix?[
+  [451,136,it?'FENICE ENERGETICA':'ENERGY PHOENIX'],
+  [731,82,it?'FUOCO':'FIRE','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(5,level)],
+  [3443,92,it?'CONVERSIONE ENERGETICA':'ENERGY CONVERSION','#bcefff'],
+  ...phoenixLines(rarity,it).map((line,i)=>[3578+113*i,94,line,i===1?'#ffd690':'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:nebula?[
   [451,136,it?'SCUDO NEBULOSO':'NEBULA SHIELD'],
   [731,82,it?'GHIACCIO':'ICE','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

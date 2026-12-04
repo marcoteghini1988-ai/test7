@@ -1,3 +1,5 @@
+import {phoenixCount,phoenixCopies} from './energyPhoenix.js';
+import {chargeElementalEnergy} from './elementalAbilities.js';
 import {legendaryNebula} from './nebulaShield.js';
 import {binariaPercent,twinChargeRarity} from './binaria.js';
 import {prismBlocks} from './silentPrism.js';
@@ -40,7 +42,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'special-boost':'Aumenta percentualmente la potenza dell’Attacco Speciale della madre.',
  'energy-discount':'Nella nuova modalità riduce di un turno il raffreddamento dell’attacco potente (minimo un turno). L’Epica recupera una carta Energia in mano, la Leggendaria nello slot. Vale solo il bonus migliore. Nelle vecchie partite riduce il costo speciale di una carica.',
  'death-storm':'Alla distruzione scatena fulmini che eliminano le Carte Personaggio e Attacco attive sul campo nemico.',
- 'death-energy':'Alla distruzione si converte in cariche per la barra Energia della nave madre.'
+ 'death-energy':'Alla prima distruzione la Fenice crea nello slot Energia 2 carte Energia Comuni se Epica, 4 se Leggendaria, dell’elemento primario della Madre.'
 });
 // Ogni riga corrisponde alle due copie base di una famiglia. Effetti ripetuti
 // sono intenzionali e i giocatori possono montarne anche due uguali.
@@ -175,7 +177,18 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
    if(idsFor(e).includes('death-energy')){
     side.elementalCharges??={};
     const element=side.ships[0].element;
-    // La conversione passiva concede due cariche virtuali, senza tetto.
+    const copies=phoenixCopies(e);
+    if(copies){
+     if(e.phoenixConverted)continue;
+     e.phoenixConverted=true;
+     const charge=copies*phoenixCount(escortRarity(e)),cardId='energy-'+element;
+     for(let i=0;i<charge;i++)chargeElementalEnergy(side,element,cardId,{allowAnyElement:true});
+     events.push(note(b,who,'support-death',e.name+' crea '+charge+
+      ' carte Energia Comuni nello slot Energia',
+      {skillId:'death-energy',element,charge,cardId,supportId:e.catalogSupportId,slot:e.slot}));
+     continue;
+    }
+    // Compatibilità con le vecchie scudiere L04 prive della Fenice.
     // Non crea Carte Energia fisiche fittizie nella pila.
     const charge=2;
     side.elementalCharges[element]=(side.elementalCharges[element]||0)+charge;

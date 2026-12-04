@@ -1,3 +1,4 @@
+import {phoenixArt} from './fleetNext/energyPhoenix.js';
 import {nebulaArt} from './fleetNext/nebulaShield.js';
 import {relayArt} from './fleetNext/ionRelay.js';
 import {binariaArt} from './fleetNext/binaria.js';
@@ -7,8 +8,8 @@ import {eliovetroArt} from './fleetNext/eliovetro.js';
 import {risanestroArt,escortRarity} from './fleetNext/risanestro.js';
 import {supportDesignFor,officialSupportShipFor} from './fleetNext/supportModelRegistry.js';
 
-// Only these three support-only models have independent raster views.
-const supportFormats=new Map([['C04','png'],['E03','webp'],['L02','webp']]);
+// Remaining models with the original support-only raster views.
+const supportFormats=new Map([['C04','png'],['L02','webp']]);
 
 function supportArtwork(id,side,assetRoot,rarity){
  const model=officialSupportShipFor(id);
@@ -19,6 +20,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='R01')return binariaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='R02')return relayArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='E01')return nebulaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='E03')return phoenixArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);
