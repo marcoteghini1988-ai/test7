@@ -1,7 +1,7 @@
 name: Test 18 Strategy cards in official battle
 on:
-  push:
-    branches: [strategy-fourth-verify-20261204]
+  pull_request:
+    branches: [strategy-fourth-lot-20261204]
 permissions:
   contents: read
 jobs:
