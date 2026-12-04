@@ -13,3 +13,7 @@
 .es-math-scope .f3d-approved-layout .live-fighter--enemy .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.76)!important;}
 .es-math-scope .f3d-approved-layout .live-fighter--player .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.86)!important;}
 .es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort .fleet3d-model-slot--support{width:100px;height:100px;left:-3px;top:-8px;}
+
+/* Ground shadows are rendered at y=0 by the shared Three.js scene. */
+.live-escort:has(.fleet3d-model-slot--ready)>.f3d-flight-ground,
+.official-mother:has(.fleet3d-model-slot--ready)>.f3d-flight-ground{visibility:hidden;}

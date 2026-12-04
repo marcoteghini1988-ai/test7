@@ -1307,16 +1307,20 @@ export default function OfficialFleetBattle3D({
     inspectEscort={setHelp}/>
    <div className="f3d-slot-field">
     <OriginalSpecialSlots side="B" contents={enemySlots} upgrades={enemy.exclusiveUpgrades} unit={enemy}/>
+    {reviewFleet3D&&<button type="button" className="live-slot f3d-shared-terrain" data-slot-role="terrain" data-terrain-active={!!terrain}
+     aria-label={terrain?'Terreno condiviso · '+readableTerrain:'Slot Terreno condiviso · libero'} title={terrain?readableTerrain:'Slot Terreno condiviso'}
+     onClick={()=>setHelp({terrainSlot:true})}>
+     <svg className="f3d-slot-frame" viewBox="0 0 58 87" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M5 1H53L57 5V82L53 86H5L1 82V5Z" fill="none" stroke="#77818a" strokeWidth=".8"/>
+      <path d="M15 3H6L3 6V15M43 3H52L55 6V15M55 72V81L52 84H43M15 84H6L3 81V72" fill="none" stroke="currentColor" strokeWidth="1.7"/>
+     </svg>
+     {terrain&&battle.terrain?.cardId&&cardFacePath(battle.terrain.cardId)?
+      <img className="f3d-slot-art" src={cardFacePath(battle.terrain.cardId)} alt="" onError={e=>e.currentTarget.style.visibility='hidden'}/>:
+      <svg className="f3d-terrain-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 46 22 19 33 36 42 24 59 46Z"/><path d="M22 19 25 29 29 27M42 24 46 34M5 51H59M13 57H51"/><circle cx="47" cy="13" r="6"/></svg>}
+     <small className="live-slot-role">{terrain?readableTerrain:'TERRENO'}</small>
+    </button>}
     <OriginalSpecialSlots side="A" contents={playerSlots} upgrades={player.exclusiveUpgrades} inspectTrap={setHelp} unit={player}/>
    </div>
-   {reviewFleet3D&&<button type="button" className="f3d-shared-terrain" data-terrain-active={!!terrain}
-    aria-label={terrain?'Terreno condiviso · '+readableTerrain:'Slot Terreno condiviso · libero'}
-    onClick={()=>setHelp({terrainSlot:true})}>
-    {terrain&&battle.terrain?.cardId&&cardFacePath(battle.terrain.cardId)?
-     <img src={cardFacePath(battle.terrain.cardId)} alt=""/>:<span className="f3d-shared-terrain-icon" aria-hidden="true">◇</span>}
-    <span><small>TERRENO · CONDIVISO</small><strong>{terrain?readableTerrain:'Slot libero'}</strong></span>
-    <b aria-hidden="true">i</b>
-   </button>}
    <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='A'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='A'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}

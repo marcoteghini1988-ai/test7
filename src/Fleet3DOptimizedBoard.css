@@ -1,23 +1,18 @@
 /* Preview: compact control band, continuous stage for the six genuine 3D machines. */
 .es-math-scope .f3d-approved-layout.f3d-optimized-board {
- --enemy-fleet-top:45px;--player-fleet-top:382px;
- --enemy-slot-top:0px;--player-slot-top:172px;
+ --enemy-fleet-top:45px;--player-fleet-top:380px;
+ --enemy-slot-top:0px;--player-slot-top:198px;
 }
-.es-math-scope .f3d-optimized-board .f3d-slot-field{top:98px;height:259px;}
+/* Single shared slot on precisely the same physical plane and card dimensions. */
+.es-math-scope .f3d-optimized-board .f3d-slot-field{top:80px;height:285px;}
 .es-math-scope .f3d-optimized-board .f3d-shared-terrain {
- position:absolute;top:277px;left:50%;transform:translateX(-50%);width:132px;height:31px;
- box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:3px 6px;
- border:1px solid #739b92;border-radius:5px;z-index:16;color:#e4fff7;
- background:linear-gradient(135deg,#233d3c,#0c171c 75%);box-shadow:0 2px 5px #000b,inset 0 0 8px #80d7bd22;text-align:left;
+ position:absolute;top:99px;left:calc(50% - 29px);width:58px;height:87px;z-index:16;
+ color:#89dfbe;--slot-accent:#89dfbe;background:linear-gradient(145deg,#244938,#091a1c);
 }
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain[data-terrain-active=true]{border-color:#9bffce;box-shadow:0 0 8px #69e6b466,inset 0 0 9px #64c6a844}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain>img{width:18px;height:26px;object-fit:cover;border-radius:2px}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain-icon{flex:0 0 20px;font-size:24px;line-height:24px;text-align:center;color:#80d9bb}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain>span:not(.f3d-shared-terrain-icon){flex:1;min-width:0}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain small,.es-math-scope .f3d-optimized-board .f3d-shared-terrain strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain small{font-size:5.8px;color:#8bccb6;line-height:8px;letter-spacing:.12px}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain strong{font-size:8px;line-height:11px}
-.es-math-scope .f3d-optimized-board .f3d-shared-terrain>b{font-size:9px;border:1px solid #91d9c5;border-radius:50%;width:12px;height:12px;line-height:10px;text-align:center;flex:0 0 12px}
+.es-math-scope .f3d-optimized-board .f3d-shared-terrain[data-terrain-active=true]{color:#caffd8;background:linear-gradient(145deg,#316c53,#102d25);}
+.es-math-scope .f3d-optimized-board .f3d-terrain-symbol{position:absolute;inset:10px 5px auto;width:48px;height:51px;filter:drop-shadow(0 0 4px #69d6b9);}
+.es-math-scope .f3d-optimized-board .f3d-shared-terrain .live-slot-role{white-space:normal;overflow:hidden;line-height:8px;bottom:5px;font-size:6.6px}
+.es-math-scope .f3d-optimized-board .f3d-shared-terrain[data-terrain-active=true] .live-slot-role{background:#123027d9;color:#e8ffee;}
 .es-math-scope .f3d-optimized-board .fleet-card-piles{top:504px;left:27px;right:27px;height:108px;--pile-width:54px;--pile-height:81px;--pile-transfer-x:342px}
 .es-math-scope .f3d-optimized-board .fleet-pile-label{top:92px}
 .es-math-scope .f3d-optimized-board .f3d-weapon-card-slots{top:534px}
