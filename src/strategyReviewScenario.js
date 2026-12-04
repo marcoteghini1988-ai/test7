@@ -108,7 +108,7 @@ export function strategyReviewBattle(number){
   const n=Number(id.slice(9,11));
   me.hand=[id,'strategy-39','strategy-01','strategy-39','strategy-07','strategy-05','strategy-28'];
   foe.hand=[];foe.deck=Array(40).fill('strategy-01');
-  if(n===35||n===36)foe.defenses=[{id:n===35?'nx-c01-01':'nx-c01-04',
+  if(n===35||n===36)foe.defenses=[{id:n===35?'nx-c01-01':'trap-fusion-denial',
    hidden:n===36,source:'covered',untilPly:6}];
   if(n===37)foe.commander={id:'gen-216',source:'pilot',untilPly:6};
   if(n===38){foe.energyPile=Array(4).fill(ENERGY);foe.elementalCharges={plasma:4}}

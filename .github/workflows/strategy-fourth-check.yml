@@ -13,6 +13,8 @@ jobs:
         with:
           sparse-checkout: |
             src
+            docs/riferimenti-carte/font
+            public/assets/hud
             scripts
             public/assets/strategy-cards
             public/assets/special-cards
