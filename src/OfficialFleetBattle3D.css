@@ -609,3 +609,35 @@
  100% {opacity:0;transform:rotate(var(--spin))}
 }
 @media (prefers-reduced-motion:reduce){.binaria-rotor{animation:none}}
+
+.live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-flight-reactors,
+.live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-flight-floor-light {visibility:hidden}
+.live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-craft-hover {animation:none!important}
+.ion-relay-effect {
+ position:absolute;inset:0;pointer-events:none;z-index:90;
+ --wolf:80px;--y:450px;--slot-y:319px;--hand-y:706px;
+}
+.ion-relay-effect[data-side=B]{--wolf:101px;--y:121px;--slot-y:253px;--hand-y:25px}
+.ion-relay-effect[data-slot="1"]{--wolf:372px}
+.ion-relay-effect[data-side=B][data-slot="1"]{--wolf:349px}
+.ion-relay-effect b {
+ position:absolute;left:var(--wolf);top:calc(var(--y) - 56px);transform:translateX(-50%);
+ font:bold 13px Arial,sans-serif;color:#cdffff;background:#06213b;border:1px solid #62eaff;
+ border-radius:7px;padding:3px 9px;box-shadow:0 21px 24px #40dfff80;
+}
+.ion-relay-effect span {
+ --x:383px;--end:var(--slot-y);
+ position:absolute;left:var(--x);top:var(--end);width:38px;height:56px;margin:-28px -19px;
+ border:2px solid #ffdc74;border-radius:5px;overflow:hidden;box-shadow:0 0 13px #61dfff;
+ animation:ion-return 1.25s ease-in-out both;
+}
+.ion-relay-effect span[data-to=hand]{--x:225px;--end:var(--hand-y)}
+.ion-relay-effect img{width:100%;height:100%;object-fit:cover}
+.ion-relay-effect strong{position:absolute;inset:auto 0 0;text-align:center;background:#071932;color:white}
+@keyframes ion-return {
+ 0% {left:var(--wolf);top:var(--y);transform:scale(.2);opacity:0}
+ 26% {left:var(--wolf);top:var(--y);transform:scale(1.1);opacity:1}
+ 85% {left:var(--x);top:var(--end);opacity:1}
+ 100% {transform:scale(.65);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.ion-relay-effect span{animation:none}}

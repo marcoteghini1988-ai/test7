@@ -1,3 +1,4 @@
+import {relayArt} from './fleetNext/ionRelay.js';
 import {binariaArt} from './fleetNext/binaria.js';
 import {cartasondaArt} from './fleetNext/cartasonda.js';
 import {silentPrismArt} from './fleetNext/silentPrism.js';
@@ -15,6 +16,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='C02')return silentPrismArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='C03')return cartasondaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='R01')return binariaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='R02')return relayArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);

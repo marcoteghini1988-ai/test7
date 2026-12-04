@@ -1,3 +1,4 @@
+import {relayArt,relayLines,relayRarity} from './fleetNext/ionRelay.js';
 import {binariaArt,binariaLines,binariaRarity} from './fleetNext/binaria.js';
 import {cartasondaArt,scoutingLines} from './fleetNext/cartasonda.js';
 import {silentPrismArt,prismLines} from './fleetNext/silentPrism.js';
@@ -11,6 +12,8 @@ import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
 const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const wolf=model==='R02';
+ if(wolf)rarity=relayRarity(rarity);
  const bison=model==='R01';
  if(bison)rarity=binariaRarity(rarity);
  const grade=risanestroGrade(rarity);
@@ -21,8 +24,19 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=bison?[
+ const art=wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=wolf?[
+  [451,136,it?'RELÈ IONICO':'ION RELAY'],
+  [731,82,it?'FULMINE':'LIGHTNING','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(4,level)],
+  [3443,92,it?'RAFFREDDAMENTO RAPIDO':'RAPID COOLING','#bcefff'],
+  ...relayLines(rarity,it).map((line,i)=>{
+   const size=i===3?91:81;
+   return [(grade==='rare'?3710:3605)+110*i-.34*size,size,line,i===3?'#ffdf92':'#fff'];
+  }),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:bison?[
   [451,132,it?'ARMERIA BINARIA':'BINARY ARMORY'],
   [731,82,it?'METALLO':'METAL','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

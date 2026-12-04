@@ -3313,7 +3313,10 @@ function resolveModernGeneratorActivation(b,who,order,ctx,events){
  const element=mother.element;
  const kind=fired.tier==='heavy'?'potente':'rapido';
  events.push(emit(b,who,'generator-shot','Generatore · attacco '+kind+
-  ' · '+ctx.generatorShotDamage+' HP nominali',{
+  ' · '+ctx.generatorShotDamage+' HP nominali'+
+  (fired.discounted?' · Relè Ionico −1 turno':'')+
+  (fired.recovery?(fired.recovery.destination==='hand'?' · Energia in mano':' · Energia nello slot'):''),{
+  ...(fired.discounted?{relaySlot:fired.relaySlot,relayRecovery:fired.recovery}:{}),
   generatorTier:fired.tier,visualKey:FLEET_ELEMENTS[element]?.vfx,
   elementId:element,nominalDamage:ctx.generatorShotDamage,
   spentPhysicalCards:fired.physicalCardsCost,

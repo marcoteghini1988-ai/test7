@@ -8,7 +8,9 @@
 // L'arma puo' spendere Energia PRIMA che il Generatore scelga la soglia.
 // Nessuna Carte Personaggio e' coinvolta nel bilanciamento qui.
 import {ENERGY_CARD_BY_ID} from './energyCards.js';
-import {skillCount} from './supportAbilities.js';
+import {livingSkillSupports} from './supportAbilities.js';
+import {bestRelay,relayRank} from './ionRelay.js';
+import {escortRarity} from './risanestro.js';
 
 // V0: potenze e raffreddamenti DA COLLAUDARE contro madri, supporti e Armi.
 // Non inserire negli asset grafici fino alla conclusione dei test.
@@ -93,7 +95,8 @@ export function spendGeneratorPhysicalCards(side,count){
   source.splice(index,1);
  }
  side.discard.push(...removed);
- return Object.freeze({count:removed.length,spentIds:Object.freeze(removed)});
+ return Object.freeze({count:removed.length,spentIds:Object.freeze(removed),
+  lastSpent:Object.freeze(selected[selected.length-1].parsed)});
 }
 export function commitGeneratorFiring(side,preview,ply=0){
  if(!side||preview?.ready!==true||!['quick','heavy'].includes(preview.tier))
@@ -104,11 +107,23 @@ export function commitGeneratorFiring(side,preview,ply=0){
  if(!actual.ready)return null;
  const spent=spendGeneratorPhysicalCards(side,actual.physicalCardsCost);
  if(!spent)return null;
- // La vecchia passiva 'sconto Energia' non abbassa le soglie fisiche
- // concordate 2/4: riduce di UN turno il raffreddamento del colpo potente.
- const discounted=!!side.newGeneratorCombat&&actual.tier==='heavy'&&
-  skillCount(side,'energy-discount',ply)>0;
+ // Pay all four cards first. Of the four spent, the last has the most
+ // remaining charges. Its exact discard entry is the one just appended.
+ const relay=side.newGeneratorCombat&&actual.tier==='heavy'?
+  bestRelay(livingSkillSupports(side,'energy-discount',ply)):null;
+ const discounted=!!relay,rank=relayRank(escortRarity(relay));
+ let recovery=null;
+ if(rank){
+  const {id,elementId,remaining}=spent.lastSpent;
+  side.discard.pop();
+  if(rank===1)(side.hand??=[]).push(id);
+  else {
+   side.energyPile.push(remaining===1?id:{id,elementId,remaining});
+   side.elementalCharges[elementId]=(side.elementalCharges[elementId]||0)+remaining;
+  }
+  recovery=Object.freeze({id,destination:rank===1?'hand':'slot'});
+ }
  const coolingOwnTurns=Math.max(1,actual.coolingOwnTurns-(discounted?1:0));
  side.generatorReadyAtTurn=(side.turnCount||0)+coolingOwnTurns+1;
- return Object.freeze({...actual,coolingOwnTurns,discounted,spent});
+ return Object.freeze({...actual,coolingOwnTurns,discounted,spent,recovery,relaySlot:relay?.slot});
 }

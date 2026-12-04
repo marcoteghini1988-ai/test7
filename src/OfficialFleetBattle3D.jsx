@@ -689,7 +689,15 @@ export default function OfficialFleetBattle3D({
   const id=window.setTimeout(()=>setTrapReveal(null),4200);
   return ()=>window.clearTimeout(id);
  },[trapReveal]);
+ const [relayFx,setRelayFx]=useState(null);
+ useEffect(()=>{
+  if(!relayFx)return;
+  const timer=window.setTimeout(()=>setRelayFx(null),1350);
+  return ()=>window.clearTimeout(timer);
+ },[relayFx]);
  function completeResolution(result){
+  const shot=result.events?.find(e=>e.kind==='generator-shot'&&Number.isInteger(e.relaySlot));
+  if(shot)setRelayFx(shot);
   if(result.battle.scouting)setLastFx(null);
   setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
   resolutionInProgress.current=false;setResolving(false);
@@ -1303,6 +1311,14 @@ export default function OfficialFleetBattle3D({
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
     reviewCardFacePath={reviewCardFacePath}/>}
    <FleetDeckPiles side={player}/>
+   {relayFx&&<div key={relayFx.ply+'-'+relayFx.who} className="ion-relay-effect"
+    data-side={relayFx.who} data-slot={relayFx.relaySlot} role="status" aria-label={relayFx.text}>
+    <b>{getCardTextLocale()==='it'?'−1 turno':'−1 turn'}</b>
+    {relayFx.relayRecovery&&<span data-to={relayFx.relayRecovery.destination}>
+     <img alt="" src={reviewCardFacePath?.(relayFx.relayRecovery.id)||cardFacePath(relayFx.relayRecovery.id)||ASSET_ROOT+'/special-cards/shot-ion.png'}/>
+     <strong>{FLEET_ELEMENTS[card(relayFx.relayRecovery.id)?.effectSpec?.elementId]?.symbol||'ϟ'}</strong>
+    </span>}
+   </div>}
    <div className="f3d-weapon-card-slots" role="group" aria-label="Due slot Robot Attack">
     {projectMachineBerths(player,chosenTypes,battle.ply).map((machine,slot)=>{
      const faceId=machine?.sourceCardId||(machine?.pending?machine.id:null);

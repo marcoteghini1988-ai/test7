@@ -5,7 +5,7 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Cinque usano temporaneamente i propri
+I 13 supporti restano indipendenti. Quattro usano temporaneamente i propri
 disegni di catalogo, tre conservano le viste dedicate (C04, E03, L02).
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
@@ -24,6 +24,11 @@ Armeria Binaria (support-model-r01) usa tre carte EN/IT e sei viste del
 bisonte di Metallo. Rara, Epica e Leggendaria hanno 96/125/174 HP.
 Doppia carica aumenta i danni Robot Attack del 50/75/100% finché operativa.
 In battaglia moderna si applica il bonus maggiore più metà del secondo.
+Relè Ionico (support-model-r02) usa le tre carte EN/IT e le sei viste
+del lupo di Fulmine. HP 96/125/174. Il colpo potente spende sempre quattro
+carte. Raffreddamento ridotto di un turno, minimo uno. L’Epica recupera
+l’ultima carta spesa in mano, la Leggendaria nello slot con le cariche
+residue. Conta solo il Relè operativo migliore, anche in fusione.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
