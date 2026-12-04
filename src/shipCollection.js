@@ -1,3 +1,4 @@
+import {isStarterMotherId} from './overhaul/starterMotherData.js';
 import {getShipDefinition, validFleet} from './fleetNext/shipCore.js';
 import {shipMaxLevel} from './fleetNext/progression.js';
 import {nativeMotherRarity,rarityFromLegacyLevel,isShipRarity,
@@ -40,13 +41,14 @@ function normalizeCollection(saved) {
     card.level = Number.isInteger(entry.level) ? Math.max(1, Math.min(shipMaxLevel(entry.shipId), entry.level)) : 1;
     cards.push(card);
   }
-  if (!cards.some(card => card.shipId === STARTER)) cards.unshift(newCard(cards, STARTER));
+  // New accounts explicitly choose their starter. Never remove any existing Mother.
+  if(!cards.length)return {schemaVersion:SCHEMA_VERSION,cards:[],loadout:[]};
 
   const fleet = [];
   for (const card of resolveLoadout(cards, Array.isArray(saved?.loadout) ? saved.loadout : [])) {
     if (card && validFleet([...fleet, card].map(c => c.shipId))) fleet.push(card);
   }
-  if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
+  if (!fleet.length) fleet.push(cards[0]);
   return {schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
 }
 
@@ -74,6 +76,11 @@ export async function updateShipCollection(change, storage = globalThis.localSto
   return locks ? locks.request(SHIP_COLLECTION_KEY, commit) : commit();
 }
 
+export function selectStarterMother(collection,shipId){
+ if(!isStarterMotherId(shipId))throw Error('Madre iniziale non valida');
+ const current=normalizeCollection(collection);if(current.cards.length)throw Error('Madre iniziale già scelta');
+ const chosen=newCard([],shipId,'Comune');return {schemaVersion:SCHEMA_VERSION,cards:[chosen],loadout:[chosen.instanceId]};
+}
 export function grantShipCard(collection, shipId) {
   if (!getShipDefinition(shipId)) throw new Error('Modello di nave sconosciuto');
   if (collection.cards.some(card => card.shipId === shipId)) return collection;

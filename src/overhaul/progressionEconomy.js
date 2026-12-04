@@ -1,19 +1,20 @@
 // Virtual credit economy only. No real-money purchases, cash conversion or wagering.
 // All numeric values below are a provisional, centralized balancing proposal.
 import {SHIP_RARITIES,rarityIndex} from '../fleetNext/shipRarity.js';
+import {packVirtualPrice} from './progressionBalance.js';
 import {PACK_POOL_BY_RARITY,PREBUILT_DECKS,OFFICIAL_CARD_BY_ID,acquisitionFor} from './progressionCatalog.js';
 export const RARITY_PLAYER_LEVELS=Object.freeze({Comune:1,Rara:8,Epica:20,Leggendaria:32});
 export function rarityUnlockedAtPlayerLevel(level=1){
  return [...SHIP_RARITIES].reverse().find(r=>level>=RARITY_PLAYER_LEVELS[r])||'Comune';
 }
-const pack=(id,name,price,rarities)=>Object.freeze({id,name,price,slots:Object.freeze(rarities),
+const pack=(id,name,rarities)=>Object.freeze({id,name,price:packVirtualPrice(rarities),slots:Object.freeze(rarities),
  rarity:SHIP_RARITIES[Math.max(...rarities.map(r=>rarityIndex(r)))],size:rarities.length});
 export const VIRTUAL_PACKS=Object.freeze([
- pack('common-5','Rifornimento Comune',160,Array(5).fill('Comune')),
- pack('rare-5','Dotazione Rara',440,Array(5).fill('Rara')),
- pack('mixed-5','Squadriglia Comune/Rara',280,['Comune','Comune','Comune','Rara','Rara']),
- pack('epic-5','Avanguardia Epica',650,['Comune','Rara','Rara','Comune','Epica']),
- pack('legendary-10','Flotta Leggendaria',1650,['Comune','Comune','Rara','Rara','Rara','Epica','Epica','Rara','Comune','Leggendaria'])
+ pack('common-5','Rifornimento Comune',Array(5).fill('Comune')),
+ pack('rare-5','Dotazione Rara',Array(5).fill('Rara')),
+ pack('mixed-5','Squadriglia Comune/Rara',['Comune','Comune','Comune','Rara','Rara']),
+ pack('epic-5','Avanguardia Epica',['Comune','Rara','Rara','Comune','Epica']),
+ pack('legendary-10','Flotta Leggendaria',['Comune','Comune','Rara','Rara','Rara','Epica','Epica','Rara','Comune','Leggendaria'])
 ]);
 const packById=Object.freeze(Object.fromEntries(VIRTUAL_PACKS.map(p=>[p.id,p])));
 const MAX_OWNED=999;
@@ -29,6 +30,15 @@ export function buyVirtualPack(inventory,packId,playerLevel,{random=Math.random}
  if(!def)return {ok:false,reason:'Pacchetto inesistente',inventory};
  if(!Number.isInteger(playerLevel)||playerLevel<RARITY_PLAYER_LEVELS[def.rarity])return {ok:false,reason:'Rarità non sbloccata con XP',inventory};
  if(wallet(inventory)<def.price)return {ok:false,reason:'Crediti virtuali insufficienti',inventory};
+ return openPack(inventory,def,def.price,'virtual-pack',random);
+}
+// A campaign reward is free and is awarded by a separate single-use ledger;
+// unlike Shop acquisition it does not need the Shop rarity unlock.
+export function grantVirtualRewardPack(inventory,packId,{random=Math.random}={}){
+ const def=packById[packId];if(!def)return {ok:false,inventory,reason:'Pacchetto ricompensa inesistente'};
+ return openPack(inventory,def,0,'star-reward-pack',random);
+}
+function openPack(inventory,def,price,historyAction,random){
  // Every slot is selected independently. Duplicates are intentional. If all
  // candidates of a slot have capped inventory, the whole purchase is rejected.
  const transient={...(inventory.owned||{})},cards=[];
@@ -39,10 +49,10 @@ export function buyVirtualPack(inventory,packId,playerLevel,{random=Math.random}
   if(!Number.isFinite(r)||r<0||r>=1)return {ok:false,reason:'Estrazione non valida',inventory};
   const id=pool[Math.floor(r*pool.length)];cards.push(id);transient[id]=(Number(transient[id])||0)+1;
  }
- const next={...inventory,owned:transient,credits:wallet(inventory)-def.price,
+ const next={...inventory,owned:transient,credits:wallet(inventory)-price,
   packsOpened:Math.max(0,Math.floor(Number(inventory.packsOpened)||0))+1,
-  collectionHistory:appendHistory(inventory,{action:'virtual-pack',note:def.id,cards:[...cards]})};
- return {ok:true,inventory:next,cards,price:def.price,rarities:[...def.slots]};
+  collectionHistory:appendHistory(inventory,{action:historyAction,note:def.id,cards:[...cards]})};
+ return {ok:true,inventory:next,cards,price,rarities:[...def.slots]};
 }
 export function buyVirtualPrebuilt(inventory,rarity,playerLevel){
  const def=PREBUILT_DECKS[rarity];if(!def)return {ok:false,reason:'Mazzo inesistente',inventory};

@@ -6,7 +6,7 @@ export const SUPPORT_SKILL_BY_MODEL=Object.freeze({N00:'regeneration',C01:'last-
 const modelForSkill=Object.fromEntries(Object.entries(SUPPORT_SKILL_BY_MODEL).map(([id,k])=>[k,id]));
 const kinds={'support-wind-shear':'wind','support-draw':'scout','support-poison':'poison-cast','support-lightning':'ark','support-sacrifice':'sacrifice'};
 const skills={'support-wind-shear':'terrain-half','support-draw':'extra-draw','support-poison':'reactive-poison','support-lightning':'capacitor','support-sacrifice':'sacrifice'};
-export const MOTHER_ABILITY_IDS=Object.freeze(['N00','C01','C02','C03','R01','R02','R04','E01','E02','L01','L03','L04']);
+export const MOTHER_ABILITY_IDS=Object.freeze(['N00','C01','C02','C03','R01','R02','R04','E01','E02','L01','L03','L04','S01','S02','S03']);
 export const publicMachineCue=e=>!!e&&['A','B'].includes(e.who)&&!e.privateTo&&!e.private;
 const motherModel=(b,w)=>b?.sides?.[w]?.ships?.[0]?.id;
 export function fleet3DCues(events=[],battle=null){

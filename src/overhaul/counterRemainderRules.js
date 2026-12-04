@@ -8,7 +8,7 @@ const eligible=(d,ply)=>!!spec(d)&&(d.untilPly==null||d.untilPly>ply);
 export function stageRemainderEntry(cardId,source,who,ply){
  const def=REMAINING_COUNTER_BY_ID[cardId];if(!def||!source||!['A','B'].includes(who)||!Number.isInteger(ply))throw new Error('Invalid Counter staging');
  const s=def.effectSpec,covered=s.mode==='covered';
- return {id:cardId,source,ownerWho:who,hidden:covered,armedAtPly:covered?ply:null,activatedPly:ply,untilPly:covered||s.turns==null?null:ply+2*s.turns,counterRemainderFamily:s.family,counterElement:'neutral'};
+ return {id:cardId,source,rarita:def.rarita,ownerWho:who,hidden:covered,armedAtPly:covered?ply:null,activatedPly:ply,untilPly:covered||s.turns==null?null:ply+2*s.turns,counterRemainderFamily:s.family,counterElement:'neutral'};
 }
 export const activeRemainders=(b,w,family,mode='open')=>(b?.sides?.[w]?.defenses||[]).filter(d=>eligible(d,b.ply)&&spec(d).family===family&&spec(d).mode===mode);
 export const enemyRemainderBlocks=(b,actor,family)=>activeRemainders(b,other(actor),family).length>0;
@@ -180,4 +180,13 @@ export function counterCloneIntent(b,actor,played,{isRecursive=false,isEligibleC
   const destination=isEligibleCopy(b,other(actor),played);if(!destination?.legal)continue;
   return {transactionalOnly:true,copyCardId:played.def.id,originalStays:true,battleOnly:true,recursive:false,destination,damageBoost:s.boost||0,consumed:consume(d,other(actor),'counter-clone',{targetWho:other(actor),triggerCardId:played.def.id,amount:s.boost||0})};
  }return null;
+}
+
+export function synchronizeRemainderSuppressions(b){
+ if(!b?.sides)return;
+ for(const w of ['A','B']){const s=b.sides[w];if(!s)continue;
+  for(const [field,locked] of [['counterEnergyLocked',energyLocked(b,w)],['counterDiscardLocked',discardAbilityLocked(b,w)],['counterCharacterSuppressed',characterSuppressed(b,w)]]){
+   if(locked)s[field]=true;else delete s[field];
+  }
+ }
 }

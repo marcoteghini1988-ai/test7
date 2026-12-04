@@ -68,3 +68,5 @@
 .es-math-scope .f3d-optimized-board .live-hand-special:has(>img[src*="/terrain-overhaul/"]) :is(.live-card-emblem,.live-card-rarity,.live-card-caption),
 .es-math-scope .f3d-optimized-board .live-hand-special:has(>img[src*="/launch-characters/"]) :is(.live-card-emblem,.live-card-rarity,.live-card-caption),
 .es-math-scope .f3d-optimized-board .live-hand-special:has(>img[src*="/counter-cards/"]) :is(.live-card-emblem,.live-card-rarity,.live-card-caption){display:none}
+
+.es-math-scope .f3d-optimized-board .live-hand-special:has(>img[src*="/strategy-overhaul/"]) :is(.live-card-emblem,.live-card-rarity,.live-card-caption){display:none;}

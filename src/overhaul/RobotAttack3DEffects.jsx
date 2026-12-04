@@ -1,15 +1,22 @@
 import React,{useEffect,useMemo,useRef} from 'react';
 import * as THREE from 'three';
-import {robotJobsForFx,robotOffscreenOrigin} from './robotVfx.js';
+import {robotPresentationJobs,robotOffscreenOrigin} from './robotVfx.js';
 import {primeRobotAudio,playRobotCue} from './robotAudio.js';
 import './RobotAttack3DEffects.css';
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(h,i)=>((Math.imul(h^(i*0x9e3779b1),2654435761)>>>0)%10000)/10000;
 const seed=id=>Array.from(id).reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0;
 function targetPosition(root,job){
- const side=job.who==='A'?'B':'A',fleet=root?.querySelector('[data-fleet-side="'+side+'"]');
+ const side=job.targetSide||(job.who==='A'?'B':'A'),fleet=root?.querySelector('[data-fleet-side="'+side+'"]');
  if(!fleet)return null;
- let node=job.targetKind==='part'||job.targetKind==='mother'?fleet.querySelector('.official-mother'):Array.from(fleet.querySelectorAll('[data-combat-id]')).find(el=>el.dataset.combatId===job.targetId&&(!job.targetKind||el.dataset.combatKind===job.targetKind));
+ let node=job.targetKind==='part'||job.targetKind==='mother'||job.targetKind==='fleet'?fleet.querySelector('.official-mother'):Array.from(fleet.querySelectorAll('[data-combat-id]')).find(el=>el.dataset.combatId===job.targetId&&(!job.targetKind||el.dataset.combatKind===job.targetKind));
+ if(job.targetKind==='slot'){
+  const slot=Number.isInteger(job.slot)?job.slot:0;
+  node=root.querySelector('[data-weapon-actor="'+side+'"][data-weapon-slot="'+slot+'"]')||
+   Array.from(root.querySelectorAll(side==='A'?'[data-slot-role="attacco"]':'[data-slot-role="robot"]'))[slot];
+ }
+ if(job.targetKind==='support-group'){const nodes=Array.from(fleet.querySelectorAll('.live-escort:not(.live-escort--lost)'));if(!nodes.length)return null;const rects=nodes.map(n=>n.getBoundingClientRect()),b=root.getBoundingClientRect();const x=rects.reduce((n,r)=>n+(r.left+r.width/2),0)/rects.length,y=rects.reduce((n,r)=>n+(r.top+r.height/2),0)/rects.length;return {x:(x-b.left)*450/b.width,y:(y-b.top)*800/b.height,radius:40};}
+ if(job.stateKind==='shadow-heal'&&!node&&/mother/i.test(job.targetId||''))node=fleet.querySelector('.official-mother');
  const actual=node?.querySelector('.fleet3d-model-slot--ready');
  node=actual||node;if(!node)return null;
  const r=node.getBoundingClientRect(),b=root.getBoundingClientRect();
@@ -149,7 +156,17 @@ function animate(g,elapsed,reduced){
  if(!u.target)return false;
  if(elapsed<j.startMs||elapsed>j.contactMs+j.impactMs){g.visible=false;return false;}
  g.visible=true;
- if(!u.fired){u.fired=true;playRobotCue(j.cardId,'launch',{last:j.finalPacket});}
+ if(!u.fired){u.fired=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,'launch',{last:j.finalPacket,physicalHaptic:!j.stateOnly});}
+ if(j.stateOnly){
+  const t=clamp((elapsed-j.startMs)/j.impactMs),pulse=Math.sin(Math.PI*t),radius=Math.min(40,Math.max(16,u.target.radius));
+  u.body.visible=false;u.trail.visible=false;u.impact.visible=true;u.impact.position.set(u.target.x,u.target.y,8);
+  u.sculpt.scale.setScalar(.6+pulse*1.25);u.sculpt.rotation.z=p.spin*t*.8;
+  u.glowSprite.scale.set(radius*2.8,radius*2.8,1);u.glowMaterial.opacity=.45*pulse;
+  for(const [i,r] of u.rings.entries()){r.visible=j.stateKind==='gravity-lock'||j.stateKind==='gravity-absorption';r.scale.setScalar(radius*(.8+i*.25+pulse*.4));r.rotation.set(i*.7,t*.65+i*.3,t*2);}
+  for(const v of u.particles){const a=v.a+t*TAU*.5,r=radius*(.8-.3*pulse);v.part.position.set(Math.cos(a)*r,Math.sin(a)*r,v.depth*r);v.part.scale.setScalar(Math.max(.01,v.size*pulse));}
+  u.materials.blast.opacity=.36*pulse;u.materials.spark.opacity=.52*pulse;u.materials.shadow.opacity=.24*pulse;
+  return true;
+ }
  if(elapsed<j.contactMs){
   const t=clamp((elapsed-j.startMs)/j.flightMs),pos=path(u.origin,u.target,p,t,j.packetIndex);
   u.body.visible=true;u.trail.visible=true;u.impact.visible=false;u.body.position.copy(pos);
@@ -158,17 +175,17 @@ function animate(g,elapsed,reduced){
   for(let i=0;i<u.beads.length;i++){const q=path(u.origin,u.target,p,Math.max(0,t-(i+1)*.025),j.packetIndex),b=u.beads[i],s=p.size*(.46-(i/u.beads.length)*.35);b.position.copy(q);b.scale.setScalar(Math.max(.3,s));}
   return true;
  }
- if(!u.didImpact){u.didImpact=true;playRobotCue(j.cardId,'impact',{blocked:j.blocked,last:j.finalPacket});}
+ if(!u.didImpact){u.didImpact=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,'impact',{blocked:j.blocked,last:j.finalPacket});}
  u.body.visible=false;u.trail.visible=false;u.impact.visible=true;u.impact.position.set(u.target.x,u.target.y,4);
- const t=clamp((elapsed-j.contactMs)/j.impactMs),smooth=1-Math.pow(1-t,2),radius=(10+u.target.radius*.75+p.size*.45)*(j.blocked?.8:1);
- for(let i=0;i<u.rings.length;i++){const r=u.rings[i],q=clamp((t-i*.09)/(1-i*.09));r.scale.setScalar(.8+radius*1.6*q);r.visible=(i!==0||j.blocked)&&(q>0||i===0);r.rotation.z=(i%2?1:-1)*q*TAU*.18;if(p.impact==='compression')r.scale.multiplyScalar(1-q*.53);}
- u.sculpt.scale.setScalar((.5+smooth*1.75)*(p.impact==='compression'?1-t*.55:1));
+ const t=clamp((elapsed-j.contactMs)/j.impactMs),smooth=1-Math.pow(1-t,2),radius=(14+u.target.radius*.92+p.size*.60)*(j.blocked?.8:1);
+ for(let i=0;i<u.rings.length;i++){const r=u.rings[i],q=clamp((t-i*.09)/(1-i*.09));r.scale.setScalar(.8+radius*1.6*q);r.visible=(j.blocked||p.impact==='compression'||p.impact==='eclipse')&&(q>0||i===0);r.rotation.z=(i%2?1:-1)*q*TAU*.18;if(p.impact==='compression')r.scale.multiplyScalar(1-q*.53);}
+ u.sculpt.scale.setScalar((.6+smooth*2.1)*(p.impact==='compression'?1-t*.55:1));
  u.sculpt.rotation.z=(p.impact==='electric'?Math.sin(t*23)*.05:t*p.spin*.25);
  u.glowSprite.scale.set(radius*(1.4+smooth*2.5),radius*(1.4+smooth*2.5),1);u.glowMaterial.opacity=Math.max(0,.88*(1-t)*(1-t));
  for(const v of u.particles){const s=radius*(.15+v.velocity*1.5)*smooth;v.part.position.set(Math.cos(v.a)*s,Math.sin(v.a)*s*.78,v.depth*s);
   if(p.impact==='embers')v.part.position.y-=s*.34;
   if(p.impact==='eclipse'||p.impact==='compression')v.part.position.multiplyScalar(1-.6*t);
-  v.part.rotation.set(t*4+v.phase,t*3,v.a);v.part.scale.setScalar(Math.max(.01,v.size*p.size*.21*(1-t)));
+  v.part.rotation.set(t*4+v.phase,t*3,v.a);v.part.scale.setScalar(Math.max(.01,v.size*p.size*.29*(1-t)));
  }
  u.materials.blast.opacity=.84*(1-t);u.materials.spark.opacity=.94*(1-t);u.materials.shadow.opacity=.35*(1-t);
  return true;
@@ -176,7 +193,7 @@ function animate(g,elapsed,reduced){
 function disposeProjectile(g){g.userData.glowMaterial.dispose();g.userData.glowMap.dispose();g.userData.materials.dispose();g.removeFromParent();}
 export default function RobotAttack3DEffects({fx=null,boardRef,rootSelector='.es-root.official-duel-3d',disabled=false,jobs:providedJobs,reviewElapsedMs=null}){
  const container=useRef(null),rendererRef=useRef(null);
- const jobs=useMemo(()=>providedJobs||robotJobsForFx(fx),[providedJobs,fx]);
+ const jobs=useMemo(()=>providedJobs||robotPresentationJobs(fx),[providedJobs,fx]);
  // Mount once with the battle so an actual tap/click can unlock audio.
  useEffect(()=>{const unlock=()=>primeRobotAudio();document.addEventListener('pointerdown',unlock,{passive:true});return()=>document.removeEventListener('pointerdown',unlock);},[]);
  useEffect(()=>{

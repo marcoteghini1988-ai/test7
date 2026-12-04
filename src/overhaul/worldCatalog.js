@@ -22,10 +22,11 @@ export const WORLD_REGIONS=Object.freeze(PHASE16A_CAMPAIGN_PLANETS.map(p=>{
 }));
 export const worldRegion=id=>WORLD_REGIONS.find(p=>p.id===Number(id))??null;
 export const WORLD_BUILDINGS=Object.freeze([
- Object.freeze({id:'arena',title:'Arena',description:'Scegli una sfida e combatti.',x:8,z:-3,accent:'#ee9bf6'}),
+ Object.freeze({id:'arena',title:'Arena',description:'Accedi alla sfida giornaliera e ai duelli.',x:8,z:-3,accent:'#ee9bf6'}),
  Object.freeze({id:'shop',title:'Shop',description:'Visita il mercato delle carte.',x:8,z:7,accent:'#78dff0'}),
  Object.freeze({id:'hangar',title:'Hangar',description:'Prepara le macchine e il mazzo.',x:-8,z:7,accent:'#fdc773'}),
- Object.freeze({id:'challenges',title:'Centro sfide',description:'Consulta le sfide e i premi.',x:-8,z:-3,accent:'#9fedb3'})
+ Object.freeze({id:'challenges',title:'Centro sfide',description:'Consulta le sfide e i premi.',x:-8,z:-3,accent:'#9fedb3'}),
+ Object.freeze({id:'command',title:'Centro Comando',description:'Consulta gli obiettivi della campagna e le classifiche giornaliere e settimanali.',x:0,z:-5.8,walkOffset:3.3,labelY:6.0,accent:'#f4d78e'})
 ]);
 export const VILLAGE_PORTALS=Object.freeze(WORLD_REGIONS.map((p,i)=>{
  // Four arcs of three, not overlapping the four building entrances.
@@ -58,18 +59,19 @@ export function worldSector(planetId,sectorLevel){
  if(!p||!Number.isInteger(level)||level<1||level>10)return null;
  return Object.freeze({planetId:p.id,sectorLevel:level,globalSector:(p.order-1)*10+level,boss:level===10});
 }
-export function regionAccess(planetId,maxUnlockedPlanet=1,xp,requirements){
+export function regionAccess(planetId,maxUnlockedPlanet=1,unlockedPlanetIds=null){
  const p=worldRegion(planetId);
  if(!p)return {unlocked:false,reason:'Regione sconosciuta'};
- const priorPassed=p.id<=Number(maxUnlockedPlanet);
- const required=Number(requirements?.[p.id]??0);
- const hasRequirement=Number.isFinite(required)&&required>0;
- const xpPassed=!hasRequirement||(Number.isFinite(Number(xp))&&Number(xp)>=required);
- return Object.freeze({unlocked:priorPassed&&xpPassed,required:hasRequirement?required:null,reason:!priorPassed?'Sconfiggi il boss della regione precedente':!xpPassed?'Servono '+required+' XP':''});
+ // Explicit campaign unlocks win over a historical max-ID fallback. Terra
+ // remains accessible, and XP does not grant access to any other portal.
+ const unlocked=p.order===1||(Array.isArray(unlockedPlanetIds)?unlockedPlanetIds.includes(p.id):p.id<=Number(maxUnlockedPlanet));
+ const previous=WORLD_REGIONS[p.order-2];
+ return Object.freeze({unlocked,required:null,reason:unlocked?'':'Sconfiggi il boss di '+previous.name});
 }
 export function sectorAccess(level,unlockedLevel=1,stars={},planetId){
  const n=Math.max(1,Math.min(11,Number(unlockedLevel)||1)),key='P'+planetId+'_L'+level;
  const current=stars?.[key];
- const earned=Array.isArray(current)?current.slice(0,3).filter(Boolean).length:0;
- return Object.freeze({unlocked:level<=n,completed:level<n||earned>0,earned,key});
+ const starStates=Object.freeze(Array.from({length:3},(_,i)=>Array.isArray(current)&&Boolean(current[i])));
+ const earned=starStates.filter(Boolean).length;
+ return Object.freeze({unlocked:level<=n,completed:level<n,earned,starStates,key});
 }

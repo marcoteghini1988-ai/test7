@@ -5,7 +5,7 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const within=(x,z,b)=>x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ;
 export function villageWalkable(x,z){
  if(!within(x,z,VILLAGE_BOUNDS)||Math.hypot(x,z-3.3)<1.95)return false;
- if(WORLD_BUILDINGS.some(b=>Math.abs(x-b.x)<3.10&&Math.abs(z-b.z)<2.95))return false;
+ if(WORLD_BUILDINGS.some(b=>Math.abs(x-b.x)<(b.id==='command'?2.47:3.10)&&Math.abs(z-b.z)<(b.id==='command'?2.42:2.95)))return false;
  if(VILLAGE_PORTALS.some(p=>Math.hypot(x-p.x,z-p.z)<.86))return false;
  for(const sign of [-1,1]){
   for(const gardenZ of [-6.7,3.4,11.8])if(Math.hypot(x-sign*5.2,z-gardenZ)<.86)return false;

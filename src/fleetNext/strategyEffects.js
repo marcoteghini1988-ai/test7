@@ -35,6 +35,8 @@ export function strategyUnavailable(def,side,battle){
  if(def?.effectSpec?.type!=='approvedStrategy')return '';
  const n=def.effectSpec.number,foe=battle?.sides?.A===side?battle?.sides?.B:battle?.sides?.A;
  if(!foe)return 'Avversario non disponibile';
+ if(side.counterDiscardLocked&&[4,14,23,24,26,27,28].includes(n))return 'Scarti sigillati dalla Counter avversaria';
+ if(side.counterEnergyLocked&&n===32)return 'Energia bloccata dalla Counter avversaria';
  if([4,14,23,24,27].includes(n)){
   const valid=side.discard.filter(id=>n===4?isWeapon(id):[14,27].includes(n)?isTerrain(id):true);
   if(valid.length<(n===23?2:1))return 'Carte compatibili insufficienti negli scarti';
@@ -226,6 +228,7 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
  const note=(detail,extra={})=>emit(b,who,'strategy',def.name+' · '+detail,{cardId:def.id,...extra});
  const ownDiscard=filter=>side.discard.filter(filter);
  let result=null;
+ if(side.counterDiscardLocked&&[4,14,23,24,26,27,28].includes(n)||side.counterEnergyLocked&&n===32)return note('blocked by enemy Counter');
  switch(n){
   case 1:{const drawn=draw(b,side,2);result=note('draw '+drawn.length,{drawn});break;}
   case 2:{const id=selected(choice,'discard',side.hand);if(id)side.discard.push(pluck(side.hand,id));

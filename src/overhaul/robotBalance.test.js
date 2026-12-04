@@ -54,3 +54,12 @@ test('real engine events supply targets for both viewpoints',()=>{
  assert.ok(jobs.length);assert.ok(jobs.every(j=>j.who===who));assert.ok(jobs.every(j=>shots.some(s=>s.targetId===j.targetId)));
  }
 });
+test('actual rendered geometry parameters, audio and vibration plans are distinct, not merely IDs',()=>{
+ const ids=ROBOT_CATALOG.map(c=>c.id),profiles=ids.map(id=>robotVfxProfile(id));
+ const geometry=profiles.map(p=>[p.form,p.movement,p.impact,p.colors,p.size,p.segments,p.petals,p.spin,p.twist,p.trail,p.arcBend]);
+ assert.equal(new Set(geometry.map(JSON.stringify)).size,310);
+ const audio=ids.map(id=>Object.fromEntries(Object.entries(robotSoundPlan(id,'impact')).filter(([k])=>k!=='key')));
+ assert.equal(new Set(audio.map(JSON.stringify)).size,310);
+ const haptics=ids.map(id=>[robotHapticPlan(id,'launch'),robotHapticPlan(id,'impact'),robotHapticPlan(id,'impact',{blocked:true})]);
+ assert.equal(new Set(haptics.map(JSON.stringify)).size,310);
+});

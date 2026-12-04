@@ -1,3 +1,5 @@
+import {strategyOverhaulFacePath} from '../overhaul/strategyCardArt.js';
+import {STARTER_MOTHER_BY_ID} from '../overhaul/starterMotherData.js';
 import {crew,characterArt} from './launchCharacters.js';
 // Eclissi Stellare — cataloghi e regole ufficiali del nuovo sistema di flotte.
 // Nessuna dipendenza grafica: i componenti di battaglia e Shop usano gli stessi dati.
@@ -151,6 +153,7 @@ const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ const strategyFace=strategyOverhaulFacePath(id,getCardTextLocale());if(strategyFace)return strategyFace;
  if(ELEMENTAL_TERRAIN_BY_ID[id])return terrainOverhaulFacePath(id,getCardTextLocale());
  if(ENERGY_CARD_BY_ID[id])return energyArtPath(id,getCardTextLocale());
  if(ELEMENTAL_COUNTER_BY_ID[id])return CARD_ASSET_ROOT+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
@@ -168,13 +171,13 @@ export function cardFacePath(id,level=1){
 // I fronti approvati originali conservano percorso e hash; il renderer usa la variante cromatica verificata.
 export function cardDisplayFacePath(id,level=1){
  const source=cardFacePath(id,level);
- return source?(cardTextBasePath(id)||officialWeaponDisplayFacePath(id)||source):null;
+ return source?(strategyOverhaulFacePath(id,getCardTextLocale())||cardTextBasePath(id)||officialWeaponDisplayFacePath(id)||source):null;
 }
 // The hand, slots and battle reveals use small textures. The full face stays
 // available to callers that display or export the original card.
 export const cardPreviewFacePath=(id,level=1)=>ENERGY_CARD_BY_ID[id]?energyArtPath(id,getCardTextLocale(),true):ELEMENTAL_TERRAIN_BY_ID[id]?terrainOverhaulFacePath(id,getCardTextLocale(),true):ELEMENTAL_COUNTER_BY_ID[id]?
  CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
-export const shipConfig = id => SHIP_CONFIGS[id]||null;
+export const shipConfig = id => SHIP_CONFIGS[id]||(STARTER_MOTHER_BY_ID[id]?{id,name:STARTER_MOTHER_BY_ID[id].name,rarity:'Comune',l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,partUnlockLevels:{weapons:1,generator:1,bridge:1,command:1},cardCountProposed:0,supportGradesByLevel:[[]],reserveCountByLevel:[0],fusionLimitByLevel:[0]}:null);
 export function cardCopyLimit(id){
  const c=card(id);
  if(!c)return 0;

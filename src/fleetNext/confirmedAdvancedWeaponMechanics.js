@@ -44,7 +44,7 @@ export function mortarAmmunition(side,mode){
   (typeof e==='string'?1:Math.max(0,Math.floor(Number(e.remaining)||0))),0);
 }
 export function consumeMortarEnergy(side,mode){
- if(!['per-card','per-charge'].includes(mode))return null;
+ if(side?.counterEnergyLocked||!['per-card','per-charge'].includes(mode))return null;
  const pile=side?.energyPile||[];
  const index=pile.findIndex(e=>firePile({energyPile:[e]}).length===1);
  if(index<0)return null;

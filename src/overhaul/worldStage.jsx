@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import * as THREE from 'three';
 import {createWorldAvatar} from './worldAvatar.js';
 import './Village3D.css';
+import {WorldStars} from './worldStars.jsx';
 
 const hypot=(x,z)=>Math.hypot(x,z);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -35,6 +36,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   const world=createWorld(THREE);if(!world){renderer.dispose();renderer.domElement.remove();setFailed(true);callbacks.current.onAvailability?.(false);return;}
   scene.add(world.group);
   if(world.group.userData.bossModelId)renderer.domElement.dataset.bossModel=world.group.userData.bossModelId;
+  if(world.group.userData.animatedChestLevels?.length)renderer.domElement.dataset.animatedChestLevels=world.group.userData.animatedChestLevels.join(',');
   const explorer=createWorldAvatar(THREE,avatar);scene.add(explorer.group);explorer.group.position.set(position.current.x,.18,position.current.z);
   const camera=new THREE.PerspectiveCamera(43,1,.1,180);camera.position.set(10,20,25);camera.lookAt(0,0,4);
   const target=new THREE.Vector3(position.current.x,0,position.current.z),cameraOffset=new THREE.Vector3(),desired=new THREE.Vector3(),look=new THREE.Vector3();
@@ -122,7 +124,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
  },[worldKey,avatar,createWorld,sky,light,bounds.minX,bounds.maxX,bounds.minZ,bounds.maxZ]); // callbacks are held in refs, not renderer lifetime
  function bindKey(key){return {onPointerDown:e=>{e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);control.current.key?.(key,true);},onPointerUp:()=>control.current.key?.(key,false),onPointerCancel:()=>control.current.key?.(key,false),onLostPointerCapture:()=>control.current.key?.(key,false)};}
  return <div className="world3d-stage" ref={hostRef}>
-  {!failed&&destinations.map(d=><button key={d.id} ref={el=>{if(el)labelRefs.current.set(d.id,el);else labelRefs.current.delete(d.id);}} className={'world3d-map-tag'+(selectedId===d.id?' selected':'')+(d.locked?' locked':'')} style={{'--marker':d.accent,visibility:'hidden'}} onClick={()=>onDestination?.(d.id)} aria-label={d.label+(d.locked?' (bloccato)':'')}>{d.locked?'▣ ':d.completed?'✓ ':''}{d.label}</button>)}
+  {!failed&&destinations.map(d=><button key={d.id} ref={el=>{if(el)labelRefs.current.set(d.id,el);else labelRefs.current.delete(d.id);}} className={'world3d-map-tag'+(selectedId===d.id?' selected':'')+(d.locked?' locked':'')} style={{'--marker':d.accent,visibility:'hidden'}} onClick={()=>onDestination?.(d.id)} aria-label={d.label+(d.locked?' (bloccato)':'')}><span>{d.locked?'▣ ':d.completed?'✓ ':''}{d.label}</span>{d.starStates&&<WorldStars states={d.starStates} celebration={d.celebration} compact/>}</button>)}
   {!failed&&<div className="world3d-dpad" aria-label="Movimento"><button aria-label="Cammina verso nord" {...bindKey('up')}>▲</button><button aria-label="Cammina verso ovest" {...bindKey('left')}>◀︎</button><button aria-label="Cammina verso sud" {...bindKey('down')}>▼</button><button aria-label="Cammina verso est" {...bindKey('right')}>▶︎</button></div>}
   {failed&&<div className="world3d-unavailable" role="status">La visualizzazione 3D non è disponibile su questo dispositivo. Puoi usare il menu delle destinazioni.</div>}
  </div>;

@@ -54,14 +54,17 @@ export function robotHapticPlan(id,phase,{blocked=false,last=true}={}){
  if(blocked)return [short,gap,9];
  if(phase==='launch')return [short];
  if(!last)return [Math.max(5,short-3)];
+ let base;
  switch(p.impact){
-  case 'electric':return [short,gap,short,gap,short+5];
-  case 'fracture':case 'spark':return [short+9,12,short,19,6];
-  case 'compression':case 'debris':return [34+p.tier*5,22,short+10];
-  case 'splash':case 'gust':return [short,23,short+11];
-  case 'eclipse':return [short+16,27,short];
-  default:return [short+12,18,short+5];
+  case 'electric':base=[short,gap,short,gap,short+5];break;
+  case 'fracture':case 'spark':base=[short+9,12,short,19,6];break;
+  case 'compression':case 'debris':base=[34+p.tier*5,22,short+10];break;
+  case 'splash':case 'gust':base=[short,23,short+11];break;
+  case 'eclipse':base=[short+16,27,short];break;
+  default:base=[short+12,18,short+5];break;
  }
+ const h=robotPlan(id).hash;
+ return [...base,12+(h%23),5+((h>>>8)%13)];
 }
 export function robotSoundPlan(id,phase,blocked=false){
  const p=robotVfxProfile(id);if(!p)return null;
@@ -78,16 +81,17 @@ export function robotOffscreenOrigin(who,profile,packet=0){
 const isHit=h=>!!h?.targetKind&&!!h?.targetId&&h.projectileEmitted!==false&&
  (h.fires||h.projectileEmitted||h.actualDamage>0||h.defenseBlocked);
 function makeJobs(shot,start,flight,existingPacket=false){
- const p=robotPlan(shot.cardId),v=robotVfxProfile(shot.cardId);
+ const p=robotPlan(shot.cardId),base=robotVfxProfile(shot.appearanceCardId||shot.cardId),assoc=robotVfxProfile(shot.associatedCardId);
+ const v=shot.holographicCopy&&base&&assoc?{...base,colors:[assoc.colors[0],base.colors[1],base.colors[0]],visualSignature:base.visualSignature+':replica:'+assoc.id}:base;
  if(!p||!v||!['A','B'].includes(shot.who)||!isHit(shot))return [];
- const count=existingPacket?1:p.visualPackets;
+ const count=existingPacket||shot.independentOverhaul?1:p.visualPackets;
  // Packets occupy the same existing activation span. One real impact, one
  // defence decision. No additional numbers or engine damage are generated.
  const gap=count>1?Math.min(82,Math.floor(flight*.28/Math.max(1,count-1))):0;
  return Array.from({length:count},(_,i)=>{
  const already=existingPacket?shot.salvoIndex||0:i,at=start+i*gap,span=Math.max(150,flight-i*gap);
- return {profile:v,cardId:shot.cardId,who:shot.who,targetKind:shot.targetKind,targetId:shot.targetId,
-  packetIndex:already,packetCount:existingPacket?shot.salvoCount||1:count,startMs:at,flightMs:span,contactMs:at+span,
+ return {profile:v,cardId:shot.cardId,appearanceCardId:shot.appearanceCardId||shot.cardId,associatedCardId:shot.associatedCardId||null,holographicCopy:!!shot.holographicCopy,who:shot.who,targetKind:shot.targetKind,targetId:shot.targetId,
+  packetIndex:already,packetCount:existingPacket?shot.salvoCount||1:count,realHitIndex:shot.impactIndex??0,realHitCount:shot.hitCount??1,independentOverhaul:!!shot.independentOverhaul,visualOnlyPacket:existingPacket||count>1,startMs:at,flightMs:span,contactMs:at+span,
   impactMs:v.flashMs,blocked:!!shot.defenseBlocked,activationDamage:shot.actualDamage||0,actualDamage:existingPacket?(shot.actualDamage||0):i===count-1?(shot.actualDamage||0):0,
   finalPacket:existingPacket?shot.salvoLast!==false:i===count-1,source:shot.kind||'attack'};
  });
@@ -99,7 +103,8 @@ export function robotJobsForFx(fx){
  for(const s of shots){
   if(s.burnTick||s.cascadeTransfer||s.jawCombo)continue; // retained specialised state/transfer animations
   const p=weaponEffectProfile(s.cardId,s),flight=p?.flightMs||600;
-  jobs.push(...makeJobs(s,prelude+(s.delayMs||0),flight,Number(s.salvoCount)>1));
+  const copy=(fx.lightActions||[]).find(a=>a.phase==='copy'&&a.who===s.who&&a.machineId===s.machineId&&a.copiedCardId===s.cardId);
+  jobs.push(...makeJobs(copy?{...s,associatedCardId:copy.cardId,holographicCopy:true}:s,prelude+(s.delayMs||0),flight,Number(s.salvoCount)>1));
  }
  for(const a of fx.lightActions||[]){
   if(a.phase!=='attack'&&a.phase!=='counter')continue;
@@ -108,7 +113,7 @@ export function robotJobsForFx(fx){
  }
  let offset=fx.gravityOffset||0;
  for(const a of fx.gravityActions||[]){
-  if(['shot','pressure','release','field','amplify'].includes(a.type))jobs.push(...makeJobs(a,offset,Math.floor((a.duration||3060)*.62)));
+  if(['shot','pressure','release','field','amplify'].includes(a.type))jobs.push(...makeJobs(a.type==='amplify'&&a.partnerCardId?{...a,associatedCardId:a.partnerCardId,appearanceCardId:a.partnerCardId}:a,offset,Math.floor((a.duration||3060)*.62)));
   offset+=a.duration||3060;
  }
  for(const [i,a] of (fx.shadowActions||[]).entries()){
@@ -118,7 +123,38 @@ export function robotJobsForFx(fx){
  // when distinct true targets were struck.
  return jobs.map((j,i)=>({...j,key:(fx.nonce||0)+':'+i}));
 }
+/** State transitions are never projectiles or extra damage. They augment the
+ * existing complete card-reveal/state sequence with target-bound 3D cues. */
+export function robotStateJobsForFx(fx){
+ if(!fx)return [];
+ const jobs=[];
+ function add(a,stateKind,start,duration,targetSide,targetKind,targetId,slot=null){
+  const profile=robotVfxProfile(a.cardId);if(!profile||!['A','B'].includes(a.who))return;
+  jobs.push({key:(fx.nonce||0)+':state:'+jobs.length,profile,cardId:a.cardId,who:a.who,
+   stateOnly:true,stateKind,targetSide,targetKind,targetId,slot,startMs:start,flightMs:0,contactMs:start,
+   impactMs:duration,actualDamage:0,finalPacket:true,visualOnlyPacket:false});
+ }
+ let offset=fx.gravityOffset||0;
+ for(const a of fx.gravityActions||[]){
+  const duration=a.duration||3060,who=a.who,enemy=who==='A'?'B':'A';
+  if(a.type==='lock'||a.type==='hold')add(a,'gravity-lock',offset+Math.min(900,duration*.4),Math.floor(duration*.45),enemy,a.targetKind,a.targetId);
+  else if(a.type==='absorb'||a.type==='open')add(a,'gravity-absorption',offset+Math.min(900,duration*.4),Math.floor(duration*.45),who,'slot',a.machineId,a.machineSlot);
+  offset+=duration;
+ }
+ for(const a of fx.lightActions||[]){
+  const start=(fx.lightOffset||0)+(a.at||0)+500,duration=Math.max(500,Math.min(1000,(a.duration||2600)*.45));
+  if(a.phase==='copy')add(a,'holographic-copy',Math.max(0,start),duration,a.who,'slot',a.machineId,a.machineSlot);
+  else if(a.phase==='shuffle')add(a,'hologram-shuffle',Math.max(0,start),duration,a.who,'support-group',null);
+ }
+ for(const [i,a] of (fx.shadowActions||[]).entries()){
+  const start=(fx.shadowOffsetMs||0)+i*resolvedShadowTiming.end+resolvedShadowTiming.launch;
+  if(a.action==='hide')add(a,'eclipse-hide',start,650,a.who,'slot',a.machineId,a.machineSlot);
+  else if(a.action==='heal')add(a,'shadow-heal',start,650,a.who,'escort',a.targetId);
+ }
+ return jobs;
+}
+export function robotPresentationJobs(fx){return [...robotJobsForFx(fx),...robotStateJobsForFx(fx)];}
 export function robotFxDuration(fx){
- const jobs=robotJobsForFx(fx);
+ const jobs=robotPresentationJobs(fx);
  return Math.max(0,...jobs.map(j=>j.contactMs+j.impactMs+100));
 }

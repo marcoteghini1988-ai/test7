@@ -4,6 +4,7 @@
 const P=(name,rate,hoverRate=0,hoverAmplitude=0,phase=0)=>Object.freeze({name,rate,hoverRate,hoverAmplitude,phase});
 export const FLEET_IDLE_MOTION=Object.freeze({
  mother:Object.freeze({
+  S01:P('ember-pistons-and-reactor',.95),S02:P('frost-shield-articulation',.60),S03:P('tide-stabilizer-movement',.78),
   N00:P('reactor-stabilizers',.88,1.15,.032,.2),
   C01:P('hydraulic-weight-shift',.53),
   C02:P('rapid-insect-wings',1.45,3.3,.07,1),

@@ -7,3 +7,6 @@
 .og-notice button{float:right;background:none;border:0;color:white}.og-settings{position:absolute;inset:18% 4% auto;display:grid;gap:15px;background:#071524ee;border:1px solid #6dd9f1;padding:20px;z-index:60;border-radius:10px}
 .og-machine{height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden}.og-machine .fleet3d-model-slot{width:125px;height:125px;aspect-ratio:1}
 .og-battle{width:100vw;height:100dvh;overflow:hidden;background:#02070d}
+.overhaul-game-shell h1,.overhaul-game-shell h2,.overhaul-game-shell h3{color:#e7f5ff!important}.overhaul-game-shell .og-notice{max-width:500px;margin:auto;cursor:pointer}.overhaul-game-shell .og-top strong{max-width:26%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overhaul-game-shell .og-top span{font-variant-numeric:tabular-nums}
+.og-arena{overflow:auto;max-height:100%;min-height:0}.og-arena-mode{display:grid;gap:7px;background:#142f45;border:1px solid #456f8b;border-radius:10px;padding:10px}.og-arena-mode.selected{border-color:#76dce8;box-shadow:0 0 15px #65d8e431 inset}.og-arena-mode h2,.og-arena-mode p{margin:0;font-size:1rem}.og-arena-mode small{color:#b0cbdc;font-size:.78rem}
+.og-repair-lock{color:#ffd089;border:1px solid #bd7945;padding:8px;border-radius:7px;background:#462f25;font-size:.85rem}

@@ -1,3 +1,4 @@
+import {COUNTER_UNIFIED_ASSETS,drawCounterUnified,unifiedCounterSoundType,requestUnifiedCounterHaptic} from './overhaul/counterUnifiedPresentation.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {counterFamilyFromId,COUNTER_FAMILIES,otherSide} from './counterBattleVisuals.js';
 import {FleetPileCardFace} from './FleetDeckPiles.jsx';
@@ -19,7 +20,7 @@ function getImage(url){
  if(!cache.has(url)){const im=new Image();cache.set(url,im);im.decoding='async';im.src=url;}
  const im=cache.get(url);return im.complete&&im.naturalWidth>0?im:null;
 }
-const assets=[...COUNTER_VFX_A_ASSETS,...COUNTER_VFX_B_ASSETS];
+const assets=COUNTER_UNIFIED_ASSETS;
 function preload(){for(const url of assets)getImage(url);}
 const resources={getImage};
 
@@ -61,7 +62,7 @@ function geometry(root,event){
 }
 const asId=e=>e.family+'-'+e.phase+'-'+e.action;
 const isA=id=>['D06','D07','D08','D09','D10'].includes(id);
-const draw=(ctx,e,g,t)=>e.element==='neutral'?drawCounterVfxGeneric(ctx,e,g,t,resources):isA(e.family)?drawCounterVfxA(ctx,e,g,t,resources):drawCounterVfxB(ctx,e,g,t,resources);
+const draw=(ctx,e,g,t)=>drawCounterUnified(ctx,e,g,t,resources,{allowStaged:true});
 
 function CanvasScene({event,persistent=false,onGeometry}){
  const ref=useRef(null),gref=useRef(null),eventRef=useRef(event),rootRef=useRef(null);
@@ -151,7 +152,7 @@ export default function CounterBattleEffects({fx}){
   ]);return ()=>timers.forEach(window.clearTimeout);
  },[fx?.nonce]);
  const raw=events[active];
- useEffect(()=>{if(raw&&stage==='effect')playSound('counter-vfx-'+raw.family+'-'+raw.phase,0,0,.7,(raw.effectDuration||raw.duration)/1400);},[raw,stage]);
+ useEffect(()=>{if(raw&&stage==='effect'){const type=unifiedCounterSoundType(raw,{allowStaged:true});if(type)playSound(type,0,0,.7,(raw.effectDuration||raw.duration)/1400);requestUnifiedCounterHaptic(raw,{allowStaged:true});}},[raw,stage]);
  if(!raw)return null;
  let event=raw;
  if(raw.family==='D12'&&raw.phase==='reveal'&&!Number.isInteger(raw.actualSlot)){

@@ -3,6 +3,7 @@
 // I tre timer decrescono contemporaneamente per entrambi i giocatori.
 // Questa versione e' isolata nei test: non avvia timer nella plancia ufficiale.
 import {SHIP_RARITIES} from './shipRarity.js';
+import {STARTER_MOTHER_COMPONENT_BASE_SECONDS} from '../overhaul/starterMotherData.js';
 
 // Secondi iniziali per modello: piu Arsenale per le navi offensive,
 // piu Centralina/Plancia per le navi difensive o tattiche.
@@ -30,7 +31,7 @@ export const CANDIDATE_DRAIN_FRACTION_PER_SECOND=.009;
 export const COMPONENT_TIMER_STATUS='ACTIVE_NEW_COMBAT_MODE_PENDING_FINAL_BALANCE';
 
 export function componentDurations(shipId,rarity){
- const base=COMPONENT_TIMER_BASE_SECONDS[shipId],bonus=COMPONENT_TIMER_RARITY_BONUS[rarity];
+ const base=COMPONENT_TIMER_BASE_SECONDS[shipId]??STARTER_MOTHER_COMPONENT_BASE_SECONDS[shipId],bonus=COMPONENT_TIMER_RARITY_BONUS[rarity];
  if(!base||!Number.isFinite(bonus))throw Error('Profilo timer mancante '+shipId+'/'+rarity);
  return Object.freeze(Object.fromEntries(TIMED_COMPONENT_IDS.map(id=>[id,base[id]+bonus])));
 }
@@ -38,7 +39,7 @@ export function componentDurations(shipId,rarity){
 // Profili strategici ufficiali: i tre sistemi scadono in ordine diverso
 // secondo il modello della nave; il piu' longevo raggiunge sempre 3:30.
 export function strategicComponentDurations(shipId){
- const raw=COMPONENT_TIMER_BASE_SECONDS[shipId];
+ const raw=COMPONENT_TIMER_BASE_SECONDS[shipId]??STARTER_MOTHER_COMPONENT_BASE_SECONDS[shipId];
  if(!raw)throw Error('Profilo madre senza timer strategici: '+shipId);
  const sorted=[...TIMED_COMPONENT_IDS].sort((a,b)=>
   raw[a]-raw[b]||TIMED_COMPONENT_IDS.indexOf(a)-TIMED_COMPONENT_IDS.indexOf(b));

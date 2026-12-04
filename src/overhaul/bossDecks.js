@@ -108,13 +108,26 @@ export function buildBossDeck(planetId,override={}){
  fill('Strategia',ctx.plan.strategy,strategies,2);
  const terrains=rotateRanked(valid.filter(c=>categoryOf(c)==='Terreno'),c=>affinity(c,ctx.own)+rarityIndex(c.rarita)*5+(c.variant===ctx.plan.terrainMode?11:0),seed);
  fill('Terreno',ctx.plan.terrain,terrains,2);
+ // First boss only: following the printed three-turn Soreno duration,
+ // replace two normally off-element Energy draws with his own ionic RA.
+ // Do not touch HP, damage, the other eleven boss lists or AI score rules.
+ if(ctx.p.id===1&&ctx.rarity==='Comune'){
+  const additions=['weapon-base-ionic-02','weapon-base-ionic-03'];
+  for(const replacement of additions){
+   const at=ids.findIndex(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])==='Energia'&&!ctx.own.includes(OFFICIAL_CARD_BY_ID[id].elementId));
+   if(at<0||(counts[replacement]||0)>=cardCopyLimit(replacement))continue;
+   counts[ids[at]]--;ids[at]=replacement;counts[replacement]=(counts[replacement]||0)+1;
+  }
+ }
  const error=validateOfficialDeck(ids);if(error||ids.length!==40)throw Error('Mazzo boss '+ctx.p.name+': '+error);
  return Object.freeze(ids);
 }
 export function bossDeckIdentity(planetId,override={}){
  const c=characteristics(planetId,override);
+ const cards=buildBossDeck(planetId,override);
+ const composition=Object.fromEntries(['Robot Attack','Energia','Counter','Strategia','Terreno'].map(k=>[k,cards.filter(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])===k).length]));
  return {planetId:c.p.id,shipId:c.shipId,rarity:c.rarity,role:LEGENDARY_MOTHER_PROFILES[c.shipId].role,
-  signature:c.plan.signature,compatibleElements:[...c.own],supportIds:c.supports.map(x=>x.shipModelId),plan:{...c.plan},cards:buildBossDeck(planetId,override)};
+  signature:c.plan.signature,compatibleElements:[...c.own],supportIds:c.supports.map(x=>x.shipModelId),plan:{...c.plan,weapons:composition['Robot Attack'],energy:composition.Energia,counter:composition.Counter,strategy:composition.Strategia,terrain:composition.Terreno},cards};
 }
 // Optional additive scorer for autoFleetTurn: caller has already performed
 // engine availability/turn legality; this NEVER changes the validation order,

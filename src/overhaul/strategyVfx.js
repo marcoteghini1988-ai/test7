@@ -22,6 +22,7 @@ const profiles={
 };
 const sysMeta={command:[0x46f1d8,286],weapons:[0xffac5f,168],generator:[0x4bbdff,237],bridge:[0xa58bff,366]};
 export function strategyEffectProfile(id,event={}){
+ if(!isOverhaulStrategy(id)&&id!==STRATEGY_INHERITANCE_CANDIDATE.id)return null;
  const m=/^strategy-(\d{2})(?:-([crel]))?$/.exec(id||'');
  if(m){const p=profiles[+m[1]];if(!p)return null;return {id,family:p[0],motion:p[1],color:p[2],frequency:p[3],haptic:p[4],number:+m[1],tier:m[2]||null,returning:event.kind==='strategy-return'};}
  if(id===STRATEGY_INHERITANCE_CANDIDATE.id)return {id,family:'turn-inheritance',motion:'inherit',color:0x78e6ed,frequency:372,haptic:[12,20,12,40,28],number:null};
@@ -71,7 +72,6 @@ function privateRoute(route,event,viewer){
   if(n===5&&route.selected)return false;
   return true;
  }
- if(n===23&&route.key.startsWith('opponent-draw-'))return event.who===viewer;
  if(n===28&&route.key.startsWith('recycled-draw-'))return true;
  return false;
 }

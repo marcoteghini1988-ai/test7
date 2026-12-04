@@ -1,3 +1,4 @@
+import {starterMotherStats,isStarterMotherId} from '../overhaul/starterMotherData.js';
 // Griglia di bilanciamento calibrata 21/11/2026: 5-6 minuti a pari rarita'.
 // Nessun livello visibile: le quattro rarita' modulano le statistiche finali.
 // Gli elementi e le abilita' restano specifici e vengono valutati separatamente.
@@ -37,6 +38,7 @@ export const motherBaselinePotential=profile=>
  Math.round(profile.maxHp*profile.attackPower/(1-profile.defensePercent/100));
 
 export function scaledMotherStats(shipId,rarityIndex){
+ if(isStarterMotherId(shipId))return starterMotherStats(shipId,rarityIndex);
  const p=LEGENDARY_MOTHER_PROFILES[shipId],scale=MOTHER_RARITY_SCALING[rarityIndex];
  if(!p||!scale)return null;
  const cap=MOTHER_BALANCE_LIMITS;

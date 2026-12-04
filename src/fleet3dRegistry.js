@@ -1,3 +1,5 @@
+import {createStarterMotherModel} from './overhaul/starterMotherModels.js';
+import {STARTER_MOTHER_IDS} from './overhaul/starterMotherData.js';
 import {createRisanestroModel} from './risanestro3dModelOptimized.js';
 const supportModules=import.meta.glob('./fleet3dSupports*.js',{eager:true});
 const motherModules=import.meta.glob('./fleet3dMothers*.js',{eager:true});
@@ -22,9 +24,10 @@ export function createRisanestroVariant(T,rarity='Comune'){
  const origUpdate=model.update,origDispose=model.dispose;return {...model,update(t,intensity=0){origUpdate(t,intensity);for(const {wing,sign,rank} of arms)wing.rotation.z=sign*(Math.sin(t*1.8+rank*.9)*.035);for(const {ring} of halos)ring.position.y=1.3+(halos.indexOf(halos.find(h=>h.ring===ring))||0)*.10+Math.sin(t*1.1)*.022;glow.emissiveIntensity=1.8+intensity*2.5;},dispose(){origDispose();geo.forEach(g=>g.dispose());metal.dispose();armor.dispose();glow.dispose();for(const {mat} of halos)if(mat!==glow)mat.dispose();}};
 }
 export function createFleet3DModel(THREE,kind,id,rarity){
+ if(kind==='mother'&&STARTER_MOTHER_IDS.includes(id))return createStarterMotherModel(THREE,id,rarity);
  if(kind==='support'&&id==='N00')return createRisanestroVariant(THREE,rarity);
  const modules=kind==='support'?supportModules:motherModules;
  for(const m of Object.values(modules)){const fn=kind==='support'?(m.createSupportA||m.createSupportB):(m.createMotherA||m.createMotherB);if(!fn)continue;const result=fn(THREE,id,rarity);if(result)return result;}
  return null;
 }
-export function fleet3DModelAvailable(kind,id){if(kind==='support'&&id==='N00')return true;return (kind==='support'?SUPPORT_3D_IDS:MOTHER_3D_IDS).includes(id);}
+export function fleet3DModelAvailable(kind,id){if(kind==='mother'&&STARTER_MOTHER_IDS.includes(id))return true;if(kind==='support'&&id==='N00')return true;return (kind==='support'?SUPPORT_3D_IDS:MOTHER_3D_IDS).includes(id);}

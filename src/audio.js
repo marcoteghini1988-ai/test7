@@ -1,3 +1,5 @@
+import {playTerrainCueOnBus} from './overhaul/terrainCues.js';
+import {playRemainderCounterSound} from './overhaul/counterRemainderAudio.js';
 import {playMachineAbilitySound} from './overhaul/machineAudio.js';
 import {triphaseSamples,TRIPHASE_SAMPLE_RATE} from './triphaseAudio.js';
 import {synthesizeEarthSound} from './earthAudio.js';
@@ -461,6 +463,8 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
     const pitchFactor = Math.pow(2, (Number(pitchSemitones) || 0) / 12);
     const applyPitch = (freq) => freq * pitchFactor;
 
+    if(type.startsWith('terrain:')){const [,phase,id]=type.split(':');if(playTerrainCueOnBus(audioCtx,sfxGainNode||audioCtx.destination,id,phase,{volume:level,pitch:pitchFactor,pan,timeScale}))return;}
+    if(playRemainderCounterSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playMachineAbilitySound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playCounterVfxSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playIceWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;

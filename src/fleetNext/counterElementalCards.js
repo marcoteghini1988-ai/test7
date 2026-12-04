@@ -1,3 +1,4 @@
+import {REMAINING_COUNTERS} from '../overhaul/counterRemainderCatalog.js';
 import {GENERIC_COUNTER_CARDS} from './counterGenericCards.js';
 // First approved Counter batch. Numerical balance remains provisional.
 const family = (id, code, element, elementId, name, nome, turns, description, descriptionIt, extra={}) =>
@@ -42,7 +43,10 @@ export const ELEMENTAL_COUNTER_CARDS=Object.freeze([
   'Each of the next 3 enemy turns, an illusion secretly copies a random living allied Support and absorbs its first hit in full.',
   'Per 3 turni avversari, a ogni turno un’illusione copia in segreto un Supporto vivo casuale e assorbe completamente il primo colpo rivolto a esso.')
 ]);
-export const ALL_COUNTER_CARDS=Object.freeze([...ELEMENTAL_COUNTER_CARDS,...GENERIC_COUNTER_CARDS]);
+// Only families with passing real-engine integration enter the preview registry.
+export const IMPLEMENTED_REMAINDER_FAMILIES=Object.freeze(['D02','D16','D20','D24','T02','T03','D21','T05','T06','T07','T08','T12','T13','T14','T20','T21','T22','T24']);
+export const IMPLEMENTED_REMAINDER_COUNTER_CARDS=Object.freeze(REMAINING_COUNTERS.filter(c=>IMPLEMENTED_REMAINDER_FAMILIES.includes(c.counterFamily)&&!(c.counterFamily==='T21'&&c.effectSpec.cancelCategory==='trap')).map(c=>Object.freeze({...c,kind:'defense',playable:true,previewOnly:true})));
+export const ALL_COUNTER_CARDS=Object.freeze([...ELEMENTAL_COUNTER_CARDS,...GENERIC_COUNTER_CARDS,...IMPLEMENTED_REMAINDER_COUNTER_CARDS]);
 export const ELEMENTAL_COUNTER_BY_ID=Object.freeze(Object.fromEntries(ALL_COUNTER_CARDS.map(c=>[c.id,c])));
 export const isElementalCounterSpec=s=>s?.type==='elementalCounter'&&ALL_COUNTER_CARDS.some(c=>
  c.counterFamily===s.family&&c.effectSpec.elementId===s.elementId&&c.effectSpec.turns===s.turns&&

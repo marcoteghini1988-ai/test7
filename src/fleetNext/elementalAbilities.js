@@ -120,7 +120,7 @@ export function totalElementalEnergy(side){
 }
 export const chargedElementalEnergy=(side,element)=>Math.max(0,Math.floor(Number(side?.elementalCharges?.[element])||0));
 export function canChargeElementalEnergy(side,element){
- return !!side?.ships?.[0]&&activeFleetElements(side.ships[0].id,side.ships[0].level).includes(element);
+ return !side?.counterEnergyLocked&&!!side?.ships?.[0]&&activeFleetElements(side.ships[0].id,side.ships[0].level).includes(element);
 }
 // Le Carte Energia sono oggetti fisici nella pila condivisa del giocatore:
 // rimangono fuori dagli scarti finché la relativa carica non viene consumata.
@@ -130,7 +130,7 @@ export function canChargeElementalEnergy(side,element){
 // una Rara/Epica/Leggendaria resta un solo oggetto fisico da 2/3/4 cariche.
 // Consumi parziali non scartano la carta: solo l'ultima carica la scarta.
 export function chargeElementalEnergy(side,element,cardId='energy-'+element,{allowAnyElement=false}={}){
- if(!allowAnyElement&&!canChargeElementalEnergy(side,element))return false;
+ if(side?.counterEnergyLocked||!allowAnyElement&&!canChargeElementalEnergy(side,element))return false;
  const definition=ENERGY_CARD_BY_ID[cardId];
  if(!definition||definition.elementId!==element)return false;
  const charges=definition.charges;
@@ -141,7 +141,7 @@ export function chargeElementalEnergy(side,element,cardId='energy-'+element,{all
  return true;
 }
 export function spendElementalEnergy(side,element,cost){
- if(!Number.isInteger(cost)||cost<1||
+ if(side?.counterEnergyLocked||!Number.isInteger(cost)||cost<1||
   chargedElementalEnergy(side,element)<cost)return false;
  if([9,14].includes(activeNumber(side))&&side.rechargedTurn!==side.turnCount){
   side.rechargedTurn=side.turnCount;

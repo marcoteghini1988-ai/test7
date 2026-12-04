@@ -1,3 +1,4 @@
+import {STARTER_MOTHER_GENERATOR_PROFILES} from '../overhaul/starterMotherData.js';
 import {energyDivisor,activeNumber} from './launchCharacters.js';
 // Eclissi Stellare — modello di bilanciamento del Generatore, versione candidata.
 // Nuova idea approvata: niente colpo base gratuito della madre.
@@ -54,12 +55,13 @@ export function generatorCoolingOwnTurns(side){
  return Math.max(0,readyAt-current);
 }
 export function generatorAttackPreview(side,reserved=false){
- const mother=side?.ships?.[0],profile=MOTHER_GENERATOR_PROFILES[mother?.id];
+ const mother=side?.ships?.[0],profile=MOTHER_GENERATOR_PROFILES[mother?.id]||STARTER_MOTHER_GENERATOR_PROFILES[mother?.id];
  if(!mother||!profile)return Object.freeze({ready:false,reason:'unknown-mother'});
  const cooling=generatorCoolingOwnTurns(side);
  const physicalCards=generatorCardCount(side);
  const factor=energyDivisor(side);
  const tier=physicalCards*factor>=4?'heavy':physicalCards*factor>=2?'quick':null;
+ if(side.counterEnergyLocked)return {ready:false,reason:'counter-energy-lock',physicalCards};
  if(side.chaos?.component==='generator'||(side.chaos?.element&&side.chaos.element===side.ships[0].element))return {ready:false,reason:'chaos',physicalCards};
  if(cooling>0)return Object.freeze({ready:false,reason:'cooling',cooling,physicalCards,tier:null});
  if(!tier)return Object.freeze({ready:false,reason:'charging',cooling:0,physicalCards,tier:null});
@@ -80,7 +82,7 @@ export function generatorAttackPreview(side,reserved=false){
 // sacrificare carte di rarita' alta quando le Comuni bastano. Il risultato
 // e' deterministico: nessun menu e nessun ulteriore clic.
 export function spendGeneratorPhysicalCards(side,count){
- if(!side||!Number.isInteger(count)||count<2/energyDivisor(side)||
+ if(!side||side.counterEnergyLocked||!Number.isInteger(count)||count<2/energyDivisor(side)||
   generatorCardCount(side)<count)return null;
  const source=side.energyPile||[];
  const sorted=source.map((entry,index)=>({index,parsed:physicalEntry(entry)}))

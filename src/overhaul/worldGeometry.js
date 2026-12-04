@@ -132,7 +132,7 @@ function arch(W,x,z,accent,rank=1,locked=false){
 function building(W,b){
  const {mesh,material,animated,part}=W,{id,x,z,accent}=b;const wall=material('#273b4c',{metalness:.5,roughness:.49}),trim=material('#9ba8aa',{metalness:.68}),dark=material('#101c2b',{metalness:.4}),glow=material(accent,{glow:1.1}),glass=material('#346480',{metalness:.4,roughness:.16}),roof=material('#536b78',{metalness:.65});
  const p=part([x,0,z]);
- mesh('box',dark,[0,.13,0],[6,.3,5.5],[0,0,0],p);
+ mesh('box',dark,[0,.13,0],id==='command'?[4.8,.3,4.5]:[6,.3,5.5],[0,0,0],p);
  if(id==='arena'){
   mesh('disc',wall,[0,1.55,0],[2.8,2.85,2.8],[0,0,0],p,10);
   mesh('disc',dark,[0,3.04,0],[2.95,.28,2.95],[0,0,0],p,10);
@@ -152,6 +152,26 @@ function building(W,b){
   for(const s of [-1,1])mesh('box',glow,[s*1.87,1.4,2.6],[.10,2.28,.08],[0,0,0],p);
   for(let i=-2;i<=2;i++)mesh('box',trim,[i*.81,1.3,2.6],[.75,2.0,.09],[0,0,0],p);
   mesh('box',glow,[0,3.48,.75],[2.15,.12,.3],[0,0,0],p);
+ }else if(id==='command'){
+  const bronze=material('#a48a51',{metalness:.73,roughness:.33}),gold=material('#e2c575',{metalness:.54,roughness:.28}),navGlass=material('#406e86',{metalness:.48,roughness:.20});
+  mesh('box',wall,[0,1.20,0],[4.4,2.25,4.1],[0,0,0],p);
+  mesh('box',bronze,[0,2.42,0],[4.65,.34,4.35],[0,0,0],p);
+  mesh('disc',wall,[0,3.03,0],[1.72,1.08,1.72],[0,0,0],p,8);
+  mesh('disc',bronze,[0,3.64,0],[1.93,.25,1.93],[0,0,0],p,8);
+  for(const s of [-1,1]){
+   mesh('box',bronze,[s*1.85,1.37,2.04],[.43,2.42,.46],[0,0,0],p);
+   mesh('box',navGlass,[s*1.19,1.35,2.12],[.72,1.26,.1],[0,0,0],p);
+   mesh('box',glow,[s*1.19,1.94,2.20],[.72,.09,.06],[0,0,0],p);
+   mesh('box',glow,[s*1.58,3.08,.94],[.10,.78,.14],[0,0,0],p);
+  }
+  const orbit=part([0,4.54,0],p);
+  orbit.userData.worldAnimated=true;
+  mesh('sphere',navGlass,[0,0,0],[.69,.69,.69],[0,0,0],orbit,24);
+  mesh('ring',gold,[0,0,0],[1.04,1.04,1.25],[.48,0,.30],orbit,48);
+  mesh('ring',glow,[0,0,0],[.83,.83,.7],[-.6,.7,.08],orbit,40);
+  for(let n=0;n<5;n++){const a=n*TAU/5;mesh('crystal',glow,[Math.sin(a)*1.03,Math.cos(a)*1.03,0],[.12,.18,.12],[0,0,a],orbit);}
+  animated.push(t=>{orbit.rotation.y=t*.16;});
+  mesh('box',glow,[0,2.13,2.12],[1.95,.12,.10],[0,0,0],p);
  }else{
   mesh('box',wall,[0,1.35,0],[5.2,2.7,4.5],[0,0,0],p);
   mesh('cone',roof,[0,3.25,0],[3.15,1.3,2.9],[0,Math.PI/4,0],p,4);
@@ -159,9 +179,10 @@ function building(W,b){
   const emblem=mesh('crystal',glow,[0,4.09,0],[.43,.57,.43],[0,0,.12],p);emblem.userData.worldAnimated=true;animated.push(t=>emblem.rotation.y=t*.9);
  }
  // Entrance and lit threshold, common identifiable navigation affordance.
- mesh('box',dark,[0,1.03,2.75],[1.38,1.95,.16],[0,0,0],p);
- mesh('box',glow,[0,2.1,2.86],[1.60,.14,.11],[0,0,0],p);
- mesh('box',trim,[0,.19,3.19],[2.65,.26,1.25],[0,0,0],p);
+ const doorZ=id==='command'?2.10:2.75;
+ mesh('box',dark,[0,1.03,doorZ],[1.38,1.95,.16],[0,0,0],p);
+ mesh('box',glow,[0,2.10,doorZ+.11],[1.60,.14,.11],[0,0,0],p);
+ mesh('box',trim,[0,.19,doorZ+.44],[2.65,.26,1.25],[0,0,0],p);
 }
 function finishGround(world,extra){const dispose=world.dispose;world.dispose=()=>{dispose();extra.dispose();};return world;}
 
@@ -174,7 +195,9 @@ export function createVillageWorld(T,{isPortalUnlocked=()=>false}={}){
  mesh('box',trim,[0,.01,2],[9.8,.17,14.6]);mesh('box',stone,[0,.1,2],[9.3,.12,14.1]);
  const pavers=[stone,material('#6d8281',{roughness:.88}),material('#627777',{roughness:.88}),material('#748685',{roughness:.9})];
  for(let x=-4;x<=4;x++)for(let z=-4;z<=8;z++)mesh('box',pavers[(x*x+z*z+x*z+25)%4],[x,.171,z],[.95,.045,.95]);
- road(W,[[0,11],[0,-20]],'#798c87','#95dbcb',2.7);
+ road(W,[[0,11],[0,-2.1]],'#798c87','#95dbcb',2.7);
+ for(const s of [-1,1])road(W,[[0,-2.1],[s*3.6,-2.1],[s*3.6,-8.2],[0,-9.5]],'#798c87','#95dbcb',2.15);
+ road(W,[[0,-9.5],[0,-20]],'#798c87','#95dbcb',2.7);
  road(W,[[-8,10],[0,10],[8,10]],'#798c87');road(W,[[-8,0],[0,0],[8,0]],'#798c87');
  for(const z of [-10,-14.25,-18.5])road(W,[[-10,z],[0,z],[10,z]],'#718581','#b8bffb',2.3);
  for(const b of WORLD_BUILDINGS)building(W,b);
@@ -309,16 +332,22 @@ function guardian(W,x,z,p,level,completed){
  if(level===10)for(let i=0;i<5;i++)mesh('crystal',eye,[(i-2)*.26,2.06-Math.abs(i-2)*.18,-.03],[.20,.36,.19],[0,0,(i-2)*-.15],g);
  g.userData.worldAnimated=true;animated.push(t=>{g.rotation.y=Math.PI+Math.sin(t*.7+level)*.16;g.position.y=.15+Math.sin(t*1.8+level)*.025;});
 }
-function chest(W,x,z,p,opened){
+function chest(W,x,z,p,opened,animateOpen=false){
  const {mesh,material,part,animated}=W,g=part([x,0,z]),metal=material('#554531',{metalness:.62}),gold=material('#c7a77a',{metalness:.72,roughness:.24}),light=material(opened?'#72e3a8':p.accent,{glow:.9});
  mesh('box',metal,[0,.27,0],[.79,.48,.53],[0,0,0],g);
  mesh('box',gold,[0,.08,0],[.85,.1,.59],[0,0,0],g);
- const lid=part([0,.52,-.25],g);mesh('box',gold,[0,.05,.25],[.85,.18,.55],[0,0,0],lid);lid.rotation.x=opened?-1.05:0;
+ const lid=part([0,.52,-.25],g);lid.name='Exploration chest lid';lid.userData.chestOpened=opened;lid.userData.chestAnimating=opened&&animateOpen;mesh('box',gold,[0,.05,.25],[.85,.18,.55],[0,0,0],lid);lid.rotation.x=opened&&!animateOpen?-1.05:0;
  mesh('box',light,[0,.27,.285],[.21,.22,.06],[0,0,0],g);
  for(const s of [-1,1])mesh('box',gold,[s*.27,.27,.28],[.08,.46,.08],[0,0,0],g);
  if(!opened){const gem=mesh('crystal',light,[0,1.02,0],[.1,.17,.1],[0,0,0],g);gem.userData.worldAnimated=true;animated.push(t=>{gem.position.y=1.0+.08*Math.sin(t*2);gem.rotation.y=t;});}
+ if(opened&&animateOpen){
+  lid.userData.worldAnimated=true;
+  const gems=part([0,.40,0],g);gems.userData.worldAnimated=true;
+  for(let i=0;i<5;i++){const a=i*TAU/5;mesh('crystal',light,[Math.sin(a)*.11,.08+i*.034,Math.cos(a)*.11],[.065,.095,.065],[0,a,0],gems);}
+  let start=null;animated.push(t=>{if(start==null)start=t;const u=Math.min(1,Math.max(0,(t-start)/.85));lid.rotation.x=-1.05*(1-Math.pow(1-u,3));gems.position.y=.40+u*.75;gems.rotation.y=u*2.5;gems.scale.setScalar(Math.max(0,Math.sin(Math.PI*u)));gems.visible=u<1;});
+ }
 }
-export function createRegionWorld(T,planetId,{isCompleted=()=>false,isChestOpened=()=>false,isUnlocked=()=>false,bossFactory=null}={}){
+export function createRegionWorld(T,planetId,{isCompleted=()=>false,isChestOpened=()=>false,animateChestOpened=()=>false,isUnlocked=()=>false,bossFactory=null}={}){
  const p=worldRegion(planetId);if(!p)return null;
  const W=workshop(T,'Region '+p.name),ground=groundSurface(W,{ground:p.ground,seed:p.id*113,width:60,depth:65,centerZ:-4,flatZone:18});
  const waypoints=worldWaypoints(p.id),points=[[0,13],...waypoints.map(q=>[q.x,q.z])];const extraModels=[];
@@ -340,7 +369,11 @@ export function createRegionWorld(T,planetId,{isCompleted=()=>false,isChestOpene
    W.group.userData.bossModelId=bossModel.id??'official-model';W.group.add(bossModel.group);
    extraModels.push(bossModel);W.animated.push(t=>bossModel.update?.(t,.08));
   }else guardian(W,q.x,q.z-.65,p,n,complete);
-  if([3,6,9].includes(n))chest(W,q.x+1.12,q.z+.85,p,isChestOpened(n));
+  if([3,6,9].includes(n)){
+   const opened=isChestOpened(n),animate=opened&&animateChestOpened(n);
+   chest(W,q.x+1.12,q.z+.85,p,opened,animate);
+   if(animate)(W.group.userData.animatedChestLevels??=[]).push(n);
+  }
   if(n<10)lantern(W,q.x-1.12,q.z+.4,access?p.accent:'#64737c');
  }
  arch(W,0,-18,p.accent,p.order,false);

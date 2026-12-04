@@ -42,6 +42,7 @@ export function installCharacter(b,w,id,choice={},events=[],fixed=false){
  const c={id,source:id+'@'+b.ply,fixed,untilPly:fixed?Number.MAX_SAFE_INTEGER:b.ply+2*def.turns,
   repeatsRemaining:0,kind:'launch',effectSpec:def.effectSpec,part:target,step:0,recovered:[]};
  s.commander=c;
+ if(s.counterCharacterSuppressed){if(!def.turns&&!fixed){s.discard.push(id);s.commander=null;}event(b,w,events,id,'Effetto sospeso');return true;}
  if(n===2)repair(s,target,balance.restart);
  if(n===3){
   const available=keys.filter(k=>s.componentTimers[k].remainingSeconds>0);
@@ -52,7 +53,7 @@ export function installCharacter(b,w,id,choice={},events=[],fixed=false){
    setTime(s,donor,0);setTime(s,to,s.componentTimers[to].remainingSeconds+amount);
   }
  }
- if(n===5){
+ if(n===5&&!s.counterDiscardLocked){
   const ids=s.discard.filter(isStrategy);
   const chosen=ids.includes(choice.strategy)?choice.strategy:ids[0];
   if(chosen)s.hand.push(...s.discard.splice(s.discard.indexOf(chosen),1));
@@ -80,6 +81,7 @@ export function installCharacter(b,w,id,choice={},events=[],fixed=false){
 export const isStrategy=id=>cardVisualFamily(card(id),cardRole(id))==='strategy';
 export function recover(b,w,o,events){
  const s=b.sides[w],n=activeNumber(s),c=s.commander;
+ if(s.counterDiscardLocked)return;
  if(n===10&&wrecks(s).length)c.broken=true;
  if(![38,41].includes(n))return;
  const ids=Array.isArray(o?.recover)?[...o.recover]:[];
@@ -129,14 +131,14 @@ export function beforeAttacks(b,w,order,events){
   const u=pick(s.escorts.filter(live),o.support);
   if(u){u.hp=Math.max(0,u.hp-Math.ceil(balance.sacrifice*u.maxHp));if(!u.hp)u.destroyed=true;c.first=b.ply;}
  }
- if(n===40&&(o.recycle||c.fixed)&&!c.boost&&s.discard.length>=balance.recycle){
+ if(!s.counterDiscardLocked&&n===40&&(o.recycle||c.fixed)&&!c.boost&&s.discard.length>=balance.recycle){
   for(let i=0;i<balance.recycle;i++){
    const ix=s.discard.indexOf(o.recover?.[i]);s.deck.push(...s.discard.splice(ix<0?0:ix,1));
   }
   c.boost=true;
  }
  if(n===42)c.chaosPick=o.chaos;
- if(n===12||n===14)convertEnergy(s,o);
+ if(!s.counterEnergyLocked&&(n===12||n===14))convertEnergy(s,o);
  recover(b,w,o,events);
 }
 export function endCharacterTurn(b,w,o,events){

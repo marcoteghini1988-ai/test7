@@ -1,3 +1,5 @@
+import {isStarterMotherId,starterMotherDefinition} from './overhaul/starterMotherData.js';
+import {starterMotherBattleArt,starterMotherCardBase} from './overhaul/starterMotherArt.js';
 import {nativeMotherRarity,rarityIndex} from './fleetNext/shipRarity.js';
 
 const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
@@ -17,6 +19,7 @@ const models=Object.freeze({
 });
 
 export function motherMachineModel(shipId,rarita){
+ if(isStarterMotherId(shipId)){const d=starterMotherDefinition(shipId);return rarita==='Comune'?{folder:shipId,elementId:d.elementId,elementInk:d.accent,battleViews:true}:null;}
  if(!Object.hasOwn(models,shipId))return null;
  return rarityIndex(rarita)>=rarityIndex(nativeMotherRarity(shipId))?models[shipId]:null;
 }
@@ -30,6 +33,7 @@ export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,r
 
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  const model=motherMachineModel(shipId,rarita);
+ if(isStarterMotherId(shipId))return rarita==='Comune'?starterMotherCardBase(shipId,assetRoot):null;
  const key=rarityKeys[rarita];
  const ext=model?.losslessWebpTiers?.includes(key)?'webp':'png';
  return model?`${assetRoot}/mother-cards/${model.folder}/${key}-text-base.${ext}`:null;
@@ -38,6 +42,7 @@ export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
 export function motherMachineBattleArt(shipId,rarita,side,assetRoot='/assets'){
  const model=motherMachineModel(shipId,rarita);
  if(!model?.battleViews||(side!=='player'&&side!=='enemy'))return null;
+ if(isStarterMotherId(shipId))return starterMotherBattleArt(shipId,side,assetRoot);
  const view=side==='player'?'rear':'front';
  return `${assetRoot}/mother-machines/${model.folder}/${rarityKeys[rarita]}-${view}.png`;
 }

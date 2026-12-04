@@ -1,0 +1,686 @@
+[
+  {
+    "id": "sys-weapons-minus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "Overheated Arsenal",
+      "description": "For 1 enemy turn, reduces the offensive contribution of active temporary Robot Attack cards by one level; does not reduce the Mother’s base hit.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Tubo surriscaldato",
+      "description": "Per 1 turno avversario, riduce di un livello l'apporto offensivo delle carte Robot Attack temporanee attive; non diminuisce direttamente il colpo base della nave madre.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "weapons-minus",
+    "tier": 0
+  },
+  {
+    "id": "sys-weapons-minus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Interfered Arsenal",
+      "description": "For 2 enemy turns, reduces temporary Robot Attack damage. In the first turn, disables one active Robot Attack card.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Munizioni interferite",
+      "description": "Per 2 turni avversari, riduce i danni delle carte Robot Attack temporanee; nel primo turno disattiva una carta Robot Attack già attiva.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "weapons-minus",
+    "tier": 1
+  },
+  {
+    "id": "sys-weapons-minus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Jammed Power Feed",
+      "description": "For 2 enemy turns, reduces temporary Robot Attack damage; in the first turn also cancels one Robot Attack additional effect.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Alimentazione inceppata",
+      "description": "Per 2 turni avversari, riduce il danno delle Robot Attack temporanee; nel primo turno annulla anche un effetto aggiuntivo di una Robot Attack.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "weapons-minus",
+    "tier": 2
+  },
+  {
+    "id": "sys-weapons-minus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Shadowed Arsenal",
+      "description": "For 2 enemy turns, substantially reduces temporary Robot Attack damage, disables one and prevents its reuse during sabotage.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Arsenale in ombra",
+      "description": "Per 2 turni avversari, riduce sensibilmente il danno delle Robot Attack temporanee; ne disattiva una e ne impedisce il riutilizzo finché dura il sabotaggio.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "weapons-minus",
+    "tier": 3
+  },
+  {
+    "id": "sys-weapons-plus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "Rapid Charge",
+      "description": "For 1 own turn, one active temporary Robot Attack gains a small damage bonus without prolonging its duration.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Carica rapida",
+      "description": "Per 1 tuo turno, una carta Robot Attack temporanea attiva aggiunge un piccolo bonus di danno senza prolungare la sua durata.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "weapons-plus",
+    "tier": 0
+  },
+  {
+    "id": "sys-weapons-plus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Twin Chamber",
+      "description": "For 2 own turns, a temporary Robot Attack deals more damage; in the first turn ignores a minor Arsenal reduction.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Doppia camera",
+      "description": "Per 2 tuoi turni, una carta Robot Attack temporanea infligge più danni; nel primo turno ignora una riduzione minima subita dall'Arsenale.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "weapons-plus",
+    "tier": 1
+  },
+  {
+    "id": "sys-weapons-plus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Multiple Overcharge",
+      "description": "For 2 own turns, a temporary Robot Attack deals more damage; in the first turn ignores a moderate target reduction.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Sovralimentazione multipla",
+      "description": "Per 2 tuoi turni, una carta Robot Attack temporanea aumenta i danni; nel primo turno ignora una riduzione media applicata al bersaglio.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "weapons-plus",
+    "tier": 2
+  },
+  {
+    "id": "sys-weapons-plus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Coordinated Fury",
+      "description": "For 2 own turns, a temporary Robot Attack gains substantial damage; in the first turn ignores a moderate reduction, not immunities.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Furia coordinata",
+      "description": "Per 2 tuoi turni, una carta Robot Attack temporanea aumenta sensibilmente i danni; nel primo turno ignora una riduzione media, ma non le immunità.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "weapons-plus",
+    "tier": 3
+  },
+  {
+    "id": "sys-generator-minus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "Voltage Drop",
+      "description": "For 1 enemy turn, limits one nonessential energy capability without removing HP.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Calo di tensione",
+      "description": "Per 1 turno avversario, limita l'uso di una capacità energetica non essenziale, senza togliere HP.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "generator-minus",
+    "tier": 0
+  },
+  {
+    "id": "sys-generator-minus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Flux Loss",
+      "description": "For 2 enemy turns, limits two minor energy capabilities without disabling basic defenses.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Perdita di flusso",
+      "description": "Per 2 turni avversari, limita due capacità energetiche minori, senza disattivare le difese di base.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "generator-minus",
+    "tier": 1
+  },
+  {
+    "id": "sys-generator-minus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Backflow Discharge",
+      "description": "For 2 enemy turns, limits one main energy function. Basic defenses stay operational.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Scarica di ritorno",
+      "description": "Per 2 turni avversari, limita una funzione energetica principale; le difese di base rimangono operative.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "generator-minus",
+    "tier": 2
+  },
+  {
+    "id": "sys-generator-minus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Core Choke",
+      "description": "For 2 enemy turns, limits a main energy function and initially removes a small active energy bonus.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Soffocamento del nucleo",
+      "description": "Per 2 turni avversari, limita una funzione energetica principale e, all'inizio, rimuove un piccolo bonus energetico già attivo.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "generator-minus",
+    "tier": 3
+  },
+  {
+    "id": "sys-generator-plus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "Auxiliary Capacitor",
+      "description": "For 1 own turn, boosts a minor energy capability without altering HP.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Condensatore ausiliario",
+      "description": "Per 1 tuo turno, potenzia una capacità energetica minore senza modificare gli HP.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "generator-plus",
+    "tier": 0
+  },
+  {
+    "id": "sys-generator-plus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Stabilized Flux",
+      "description": "For 2 own turns, boosts an intermediate energy capability and slightly improves defense stability.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Flusso stabilizzato",
+      "description": "Per 2 tuoi turni, potenzia una capacità energetica intermedia e migliora leggermente la stabilità delle difese.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "generator-plus",
+    "tier": 1
+  },
+  {
+    "id": "sys-generator-plus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Empowered Core",
+      "description": "For 2 own turns, boosts a main energy function without altering HP or Supports.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Nucleo potenziato",
+      "description": "Per 2 tuoi turni, potenzia una funzione energetica principale senza modificare gli HP né le navicelle di supporto.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "generator-plus",
+    "tier": 2
+  },
+  {
+    "id": "sys-generator-plus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Generator Resonance",
+      "description": "For 2 own turns, significantly boosts a main energy function and immediately grants a small defense bonus without changing HP or Supports.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Risonanza del Generatore",
+      "description": "Per 2 tuoi turni, potenzia notevolmente una funzione energetica principale e concede subito un piccolo bonus difensivo, senza modificare gli HP o le navicelle di supporto.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "generator-plus",
+    "tier": 3
+  },
+  {
+    "id": "sys-bridge-minus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "False Coordinates",
+      "description": "For 1 enemy turn, the first attack targeting two or more machines is limited to one. Extra hits are lost, not reassigned; the remaining hit keeps its damage.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Coordinate falsate",
+      "description": "Per 1 turno avversario, il primo attacco a due o più bersagli viene limitato a una sola navicella bersaglio. I colpi aggiuntivi non si riassegnano; non riduce il danno del colpo rimasto.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "bridge-minus",
+    "tier": 0
+  },
+  {
+    "id": "sys-bridge-minus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Route Confusion",
+      "description": "For the next 2 enemy turns, the first multi-target attack each turn hits only the initially chosen machine. Other hits are lost; damage of the remaining hit is unchanged.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Confusione della rotta",
+      "description": "Per i prossimi 2 turni dell'avversario, il primo attacco a più bersagli di ciascun turno può colpire una sola navicella, quella inizialmente scelta. Gli altri colpi vanno persi; il colpo rimasto conserva il suo danno.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "bridge-minus",
+    "tier": 1
+  },
+  {
+    "id": "sys-bridge-minus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Phantom Course",
+      "description": "For 2 enemy turns, the first 2 multi-target attacks each turn are limited to one machine per attack. Other hits are lost; the remaining damage is unchanged.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Rotta fantasma",
+      "description": "Per 2 turni dell'avversario, i primi 2 attacchi multibersaglio di ciascun turno vengono limitati a una sola navicella per attacco. Gli altri colpi si perdono; il danno dei colpi rimasti non cambia.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "bridge-minus",
+    "tier": 2
+  },
+  {
+    "id": "sys-bridge-minus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Tactical Short Circuit",
+      "description": "For 3 enemy turns, the first 2 multi-target attacks each turn each hit only one machine. Additional hits are lost without reassignment or reducing the remaining hit.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Cortocircuito tattico",
+      "description": "Per 3 turni dell'avversario, i primi 2 attacchi multibersaglio di ciascun turno colpiscono una sola navicella per attacco. I colpi aggiuntivi si perdono, senza riassegnarli e senza ridurre il colpo rimasto.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "bridge-minus",
+    "tier": 3
+  },
+  {
+    "id": "sys-bridge-plus-c",
+    "rarity": "Comune",
+    "en": {
+      "name": "Target Calculation",
+      "description": "For 1 own turn, split the total damage of the Mother’s first attack between two operational enemy Supports if present (e.g. 8 becomes 5+3). No extra damage or bypass to the enemy Mother.",
+      "category": "STRATEGY",
+      "rarity": "COMMON"
+    },
+    "it": {
+      "name": "Calcolo di tiro",
+      "description": "Per 1 tuo turno, puoi ripartire il danno complessivo del primo attacco della nave madre tra due navicelle di supporto nemiche operative, se presenti. Esempio: 8 danni possono diventare 5+3. Non aggiunge danni e non permette di aggirare i supporti per colpire la madre.",
+      "category": "STRATEGIA",
+      "rarity": "COMUNE"
+    },
+    "family": "bridge-plus",
+    "tier": 0
+  },
+  {
+    "id": "sys-bridge-plus-r",
+    "rarity": "Rara",
+    "en": {
+      "name": "Assisted Navigation",
+      "description": "For 2 own turns, the Mother’s first attack each turn may split its damage between 2 operational enemy Supports. Total damage stays the same; protections apply to each share.",
+      "category": "STRATEGY",
+      "rarity": "RARE"
+    },
+    "it": {
+      "name": "Navigazione assistita",
+      "description": "Per 2 tuoi turni, il primo attacco della nave madre di ogni turno può dividere il proprio danno fra 2 navicelle di supporto avversarie operative. Danno totale invariato; protezioni applicate a ciascuna quota.",
+      "category": "STRATEGIA",
+      "rarity": "RARA"
+    },
+    "family": "bridge-plus",
+    "tier": 1
+  },
+  {
+    "id": "sys-bridge-plus-e",
+    "rarity": "Epica",
+    "en": {
+      "name": "Predictive Analysis",
+      "description": "For 2 own turns, the first 2 Mother attacks each turn may each split their damage between 2 operational enemy Supports. No extra hit, damage or Mother bypass.",
+      "category": "STRATEGY",
+      "rarity": "EPIC"
+    },
+    "it": {
+      "name": "Analisi predittiva",
+      "description": "Per 2 tuoi turni, i primi 2 attacchi della nave madre per turno possono ciascuno distribuire il proprio danno fra 2 navicelle di supporto nemiche operative. Nessun colpo extra, nessun danno aggiuntivo, nessun aggiramento della madre.",
+      "category": "STRATEGIA",
+      "rarity": "EPICA"
+    },
+    "family": "bridge-plus",
+    "tier": 2
+  },
+  {
+    "id": "sys-bridge-plus-l",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Focused Strategy",
+      "description": "For 3 own turns, the first 2 Mother attacks each turn may split damage between 2 operational enemy Supports. No extra hit or damage; defenses apply to each share.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Strategia a fuoco",
+      "description": "Per 3 tuoi turni, i primi 2 attacchi della nave madre di ciascun turno possono suddividere i danni fra 2 navicelle di supporto nemiche operative. Nessun nuovo colpo o danno, e le difese si applicano a ciascuna quota.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "bridge-plus",
+    "tier": 3
+  },
+  {
+    "id": "sys-black-hole",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Collapse of Both Fields",
+      "description": "Pulls all active field cards from both players into discard, including the two Robot Attack slots and shared Terrain. Machines and their HP remain unchanged.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Collasso dei Due Campi",
+      "description": "Risucchia tutte le carte attive sul campo di entrambi i giocatori, comprese le carte nei due slot Robot Attack e il Terreno. Le navi e i loro HP restano invariati.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "family": "black-hole",
+    "tier": 3
+  },
+  {
+    "id": "fusion-ship-n00",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Risanestro Veil",
+      "description": "Fuse Risanestro Veil (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Velo Risanestro",
+      "description": "Fondi Velo Risanestro (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "risanestro",
+    "element": "ionic"
+  },
+  {
+    "id": "fusion-ship-c01",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Baluardo Eliovetro",
+      "description": "Fuse Baluardo Eliovetro (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Baluardo Eliovetro",
+      "description": "Fondi Baluardo Eliovetro (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "eliovetro",
+    "element": "plasma"
+  },
+  {
+    "id": "fusion-ship-c02",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Prisma Silente",
+      "description": "Fuse Prisma Silente (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Prisma Silente",
+      "description": "Fondi Prisma Silente (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "prisma-silente",
+    "element": "refrigerant"
+  },
+  {
+    "id": "fusion-ship-c03",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Cartasonda Raven",
+      "description": "Fuse Cartasonda Raven (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Corvo Cartasonda",
+      "description": "Fondi Corvo Cartasonda (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "cartasonda",
+    "element": "void"
+  },
+  {
+    "id": "fusion-ship-c04",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Terrainbreaker Scythe",
+      "description": "Fuse Terrainbreaker Scythe (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Falce Spezzaterreni",
+      "description": "Fondi Falce Spezzaterreni (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "terrainbreaker-scythe",
+    "element": "aerial"
+  },
+  {
+    "id": "fusion-ship-r01",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Armeria Binaria",
+      "description": "Fuse Armeria Binaria (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Armeria Binaria",
+      "description": "Fondi Armeria Binaria (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "binaria",
+    "element": "metallic"
+  },
+  {
+    "id": "fusion-ship-r02",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Relè Ionico",
+      "description": "Fuse Relè Ionico (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Relè Ionico",
+      "description": "Fondi Relè Ionico (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "ion-relay",
+    "element": "ionic"
+  },
+  {
+    "id": "fusion-ship-e01",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Scudo Nebuloso",
+      "description": "Fuse Scudo Nebuloso (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Scudo Nebuloso",
+      "description": "Fondi Scudo Nebuloso (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "nebula-shield",
+    "element": "cryogenic"
+  },
+  {
+    "id": "fusion-ship-e03",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Energy Phoenix",
+      "description": "Fuse Energy Phoenix (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Fenice Energetica",
+      "description": "Fondi Fenice Energetica (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "energy-phoenix",
+    "element": "plasma"
+  },
+  {
+    "id": "fusion-ship-l01",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Sacrificial Eclipse",
+      "description": "Fuse Sacrificial Eclipse (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Eclisse Sacrificale",
+      "description": "Fondi Eclisse Sacrificale (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "sacrificial-eclipse",
+    "element": "radiant"
+  },
+  {
+    "id": "fusion-ship-l02",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Gravity Thorn",
+      "description": "Fuse Gravity Thorn (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Spina Gravitazionale",
+      "description": "Fondi Spina Gravitazionale (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "gravity-thorn",
+    "element": "gravity"
+  },
+  {
+    "id": "fusion-ship-l03",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Storm Titan",
+      "description": "Fuse Storm Titan (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Titano della Tempesta",
+      "description": "Fondi Titano della Tempesta (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "storm-titan",
+    "element": "mineral"
+  },
+  {
+    "id": "fusion-ship-l04",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion Ship — Capacitor Ark",
+      "description": "Fuse Capacitor Ark (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Navicella Fusione — Arca Condensatrice",
+      "description": "Fondi Arca Condensatrice (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    },
+    "support": "capacitor-ark",
+    "element": "refrigerant"
+  }
+]

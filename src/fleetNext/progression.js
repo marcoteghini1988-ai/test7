@@ -1,3 +1,4 @@
+import {STARTER_MOTHER_BY_ID} from '../overhaul/starterMotherData.js';
 // Progressione estesa: dodici madri ufficiali, livelli massimi L20–L5.
 // I primi cinque livelli storici sono la base dei nuovi percorsi.
 // Gli slot carte non dipendono dal livello. Le riserve entrano solo con Fusione.
@@ -133,7 +134,7 @@ if(SHIP_PROGRESSION_IDS.length!==12||
   SHIP_MAX_LEVELS[id]<5||SHIP_MAX_LEVELS[id]>20))
  throw Error('Livelli massimi della progressione incompleti');
 
-export const shipMaxLevel=id=>SHIP_MAX_LEVELS[id]||null;
+export const shipMaxLevel=id=>STARTER_MOTHER_BY_ID[id]?1:SHIP_MAX_LEVELS[id]||null;
 export const boundedShipLevel=(id,level=1)=>{
  const max=shipMaxLevel(id);
  if(!max)return null;
@@ -148,6 +149,7 @@ const EXTRA_SUPPORT_UNLOCKS=Object.freeze({
  N00:Object.freeze([10,18]),C01:Object.freeze([9,17])
 });
 export function shipEscortUnlockLevels(shipId){
+ if(STARTER_MOTHER_BY_ID[shipId])return Object.freeze([null,null]);
  const p=PROFILES[shipId];
  if(!p)return null;
  if(EXTRA_SUPPORT_UNLOCKS[shipId])return EXTRA_SUPPORT_UNLOCKS[shipId];
@@ -200,6 +202,7 @@ const makeDerivedRow=(id,level,p,unlocks)=>{
   unlocks:Object.freeze(markers)});
 };
 export function shipProgressionProfile(shipId){
+ const starter=STARTER_MOTHER_BY_ID[shipId];if(starter)return {shipId,name:starter.name,role:starter.role,description:starter.descriptionIt,campaignStage:null,variantOf:null,levelCount:1,maxLevel:1,targetPotential:100};
  const p=PROFILES[shipId];
  if(!p)return null;
  const special=shipId==='N00'?'Sblocca Velo Risanestro e Lancia Aurora ai livelli 10 e 18.':
@@ -211,6 +214,7 @@ export function shipProgressionProfile(shipId){
   maxLevel:SHIP_MAX_LEVELS[shipId],targetPotential:100});
 }
 export function getShipProgression(shipId,level=1){
+ const starter=STARTER_MOTHER_BY_ID[shipId];if(starter)return Object.freeze({...shipProgressionProfile(shipId),...step(2,0,vital(4,3,2,2)),level:1,potential:100,masteryPoints:100,escortUnlockLevels:Object.freeze([null,null])});
  const p=PROFILES[shipId];
  if(!p)return null;
  const n=boundedShipLevel(shipId,level),max=SHIP_MAX_LEVELS[shipId];
@@ -222,6 +226,6 @@ export function getShipProgression(shipId,level=1){
   escortUnlockLevels:unlocks});
 }
 export function getShipProgressionLevels(shipId){
- const max=SHIP_MAX_LEVELS[shipId];
+ const max=shipMaxLevel(shipId);
  return max?Object.freeze(Array.from({length:max},(_,i)=>getShipProgression(shipId,i+1))):Object.freeze([]);
 }

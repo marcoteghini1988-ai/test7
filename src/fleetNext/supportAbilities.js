@@ -214,15 +214,17 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
      if(e.phoenixConverted)continue;
      e.phoenixConverted=true;
      const charge=copies*phoenixCount(escortRarity(e)),cardId='energy-'+element;
-     for(let i=0;i<charge;i++)chargeElementalEnergy(side,element,cardId,{allowAnyElement:true});
-     events.push(note(b,who,'support-death',e.name+' crea '+charge+
+     let actual=0;for(let i=0;i<charge;i++)if(chargeElementalEnergy(side,element,cardId,{allowAnyElement:true}))actual++;
+     if(!actual)continue;
+     events.push(note(b,who,'support-death',e.name+' crea '+actual+
       ' carte Energia Comuni nello slot Energia',
-      {skillId:'death-energy',element,charge,cardId,supportId:e.catalogSupportId,slot:e.slot}));
+      {skillId:'death-energy',element,charge:actual,cardId,supportId:e.catalogSupportId,slot:e.slot}));
      continue;
     }
     // Compatibilità con le vecchie scudiere L04 prive della Fenice.
     // Non crea Carte Energia fisiche fittizie nella pila.
     const charge=2;
+    if(side.counterEnergyLocked)continue;
     side.elementalCharges[element]=(side.elementalCharges[element]||0)+charge;
     events.push(note(b,who,'support-death',e.name+' diventa '+charge+
      ' cariche Energia per la madre',
@@ -236,7 +238,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
 // Effetti persistenti: rigenerazione e veleno procedono ogni secondo REALE
 // del turno in corso, anche mentre le tre carte sono soltanto preparate.
 // supportSecondsProcessed impedisce riapplicazioni e il timer si ferma a 30s.
-export function advanceIndependentSupportTime(battle,nowMs){
+export function advanceIndependentSupportTime(battle,nowMs,hooks={}){
  if(!available(battle)||!Number.isFinite(nowMs))return {battle,events:[],changed:false};
  const started=Number.isFinite(battle.turnStartedAtMs)?battle.turnStartedAtMs:
   battle.deadlineMs-30000;
@@ -246,6 +248,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
  const b=JSON.parse(JSON.stringify(battle)),events=[];
  for(let sec=consumed;sec<elapsed&&b.phase==='playing';sec++){
   const activeSide=b.sides[b.turn],opponent=b.sides[b.turn==='A'?'B':'A'];
+  const liveBefore=new Set((activeSide.escorts||[]).filter(x=>x.hp>0&&!x.destroyed).map(x=>x.id));
   for(const e of livingSkillSupports(opponent,'regeneration',b.ply)){
    const m=opponent.ships[0];
    if(m.hp>0&&m.hp<m.maxHp){
@@ -271,6 +274,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
    }
   }
   events.push(...settleIndependentSupportDamage(b,null));
+  if(hooks.onDeath)for(const u of activeSide.escorts||[])if(liveBefore.has(u.id)&&u.hp<=0)hooks.onDeath(b,b.turn,b.turn==='A'?'B':'A',u,events);
   if(b.sides.A.ships[0].hp<=0||b.sides.B.ships[0].hp<=0){
    const deadA=b.sides.A.ships[0].hp<=0,deadB=b.sides.B.ships[0].hp<=0;
    b.phase='finished';b.winner=deadA&&deadB?'draw':deadA?'B':'A';
@@ -290,6 +294,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
 export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
  if(!available(b))return [];
  const side=b.sides[who],enemy=b.sides[who==='A'?'B':'A'],events=[];
+ const liveBefore=new Set((enemy.escorts||[]).filter(x=>x.hp>0&&!x.destroyed).map(x=>x.id));
  for(const e of livingSkillSupports(side,'capacitor',b.ply)){
   e.supportCharge=(e.supportCharge||0)+1;
   if(e.supportCharge<ARK_CHARGES)continue;
@@ -314,5 +319,6 @@ export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
     motherDamage,supportDamage}));
  }
  events.push(...settleIndependentSupportDamage(b,who));
+ if(hooks.onDeath)for(const u of enemy.escorts||[])if(liveBefore.has(u.id)&&u.hp<=0)hooks.onDeath(b,who==='A'?'B':'A',who,u,events);
  return events;
 }

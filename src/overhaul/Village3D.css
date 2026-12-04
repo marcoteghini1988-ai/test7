@@ -46,3 +46,24 @@
 @media(min-width:800px){.world3d{padding:14px;gap:11px}.world3d-header-actions button,.world3d-avatar-switch button{font-size:12px}.world3d-map-tag{font-size:11px!important}.world3d-selection strong{font-size:17px}.world3d-selection span,.world3d-story{font-size:13px}.world3d-destination-strip button{font-size:12px}.world3d-dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px)}}
 @media(max-height:650px){.world3d-frame{min-height:245px;flex-basis:350px}.world3d-stage{min-height:245px}.world3d{gap:6px;padding:7px}.world3d-selection{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.world3d *{scroll-behavior:auto!important}}
+/* Independent objective stars: actual saved state; only confirmed new ones pop. */
+.world3d-star-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;color:#c9dce3;font-size:10px;padding:3px 5px;border-bottom:1px solid #52707870}
+.world3d-star-summary strong{color:#ffd68a;font-size:12px;white-space:nowrap}
+.world3d-stars{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;font-size:21px;line-height:1;white-space:nowrap;color:#72869a}
+.world3d-stars.compact{font-size:11px;gap:1px;justify-content:center}
+.world3d-star{display:inline-block;color:#7a8b9e!important;transform-origin:center}
+.world3d-star.earned{color:#ffd16b!important;text-shadow:0 0 6px #ffb73c88}
+.world3d-star.new{animation:worldStarEarned 1.15s var(--star-delay,0ms) cubic-bezier(.2,.8,.15,1) both}
+@keyframes worldStarEarned{0%{transform:scale(.45) rotate(-40deg);opacity:.30;text-shadow:none}35%{transform:scale(1.75) rotate(14deg);opacity:1;text-shadow:0 0 13px #fff5b0,0 0 24px #ffd16a}70%{transform:scale(.90) rotate(-4deg)}100%{transform:scale(1);opacity:1;text-shadow:0 0 6px #ffb73c88}}
+.world3d-map-tag{display:flex;flex-direction:column;align-items:center;gap:2px}
+.world3d-map-tag .world3d-stars{pointer-events:none}
+.world3d-selection .world3d-stars{font-size:20px;line-height:1.1;color:#ffd16b}
+.world3d-destination-strip.sectors button{min-width:49px}
+.world3d-destination-strip.sectors button .world3d-stars{font-size:12px}
+.world3d-sector-label{color:#e1edf2!important}
+.world3d-objective-list{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:3px;font-size:10px;color:#b8c8d2}
+.world3d-objective-list li{display:flex;align-items:flex-start;gap:5px;line-height:1.25}
+.world3d-objective-list li>span{color:#7892a6;line-height:1}
+.world3d-objective-list .achieved{color:#e9f3ec}
+.world3d-objective-list .achieved>span{color:#ffd16b}
+@media(prefers-reduced-motion:reduce){.world3d-star.new{animation:none}}

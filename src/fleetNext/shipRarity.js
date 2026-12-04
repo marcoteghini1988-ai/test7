@@ -19,7 +19,7 @@ export const rarityIndex=rarity=>SHIP_RARITIES.indexOf(rarity);
 export const nextShipRarity=rarity=>SHIP_RARITIES[rarityIndex(rarity)+1]||null;
 export function nativeMotherRarity(shipId){
  if(typeof shipId!=='string')return null;
- return ({N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
+ return ({S:'Comune',N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
 }
 export const nativeSupportRarity=definition=>definition?.rarita||null;
 export function rarityUnlockedAtSector(sector){
@@ -40,6 +40,7 @@ export function rarityEvolutionCost(kind,rarity){
 // Quattro fasce strategiche, non venti livelli visibili. Massima rarità
 // significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
+ if(/^S0[123]$/.test(shipId))return rarity==='Comune'?1:null;
  const max=shipMaxLevel(shipId);
  if(!max||!isShipRarity(rarity))return null;
  const index=rarityIndex(rarity);
@@ -47,6 +48,7 @@ export function combatLevelForRarity(shipId,rarity){
   Math.max(3,Math.round(max*.7)),max][index];
 }
 export function rarityFromLegacyLevel(shipId,level){
+ if(/^S0[123]$/.test(shipId))return 'Comune';
  const natural=nativeMotherRarity(shipId),max=shipMaxLevel(shipId);
  if(!natural||!max)return null;
  const n=Number.isInteger(level)?Math.max(1,Math.min(max,level)):1;

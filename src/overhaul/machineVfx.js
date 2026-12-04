@@ -7,9 +7,9 @@ const assets={fire:['a/fuel-motion.webp',6,4],jet:['a/fuel-jet.webp',6,4],water:
 export const MACHINE_VFX_ASSETS=Object.freeze(Object.values(assets).map(v=>root+v[0]));
 export const MACHINE_MOTIFS=Object.freeze({
  N00:'ion-orbit',C01:'solar-claws',C02:'prism-fracture',C03:'raven-flock',R01:'golden-lances',R02:'manta-current',R04:'void-collapse',
- E01:'frost-comet',E02:'storm-serpent',L01:'eclipse-crown',L03:'obsidian-hammer',L04:'astral-comet'
+ E01:'frost-comet',E02:'storm-serpent',L01:'eclipse-crown',L03:'obsidian-hammer',L04:'astral-comet',S01:'ember-cascade',S02:'frost-lattice',S03:'tide-spiral'
 });
-const pal={N00:'70,198,255',C01:'255,125,34',C02:'97,234,255',C03:'168,122,231',R01:'255,193,84',R02:'48,221,202',R04:'150,70,248',E01:'156,224,255',E02:'171,197,255',L01:'255,229,143',L03:'255,157,72',L04:'93,174,255'};
+const pal={N00:'70,198,255',C01:'255,125,34',C02:'97,234,255',C03:'168,122,231',R01:'255,193,84',R02:'48,221,202',R04:'150,70,248',E01:'156,224,255',E02:'171,197,255',L01:'255,229,143',L03:'255,157,72',L04:'93,174,255',S01:'255,137,57',S02:'117,222,255',S03:'75,233,210'};
 const T=Math.PI*2,clamp=(u)=>Math.max(0,Math.min(1,u)),mix=(a,b,t)=>a+(b-a)*t,fract=u=>u-Math.floor(u),rng=(i,s=0)=>fract(Math.sin(i*173.17+s*57.19+15.83)*43758.5453),smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)},wave=t=>Math.sin(Math.PI*clamp(t)),env=t=>smooth(0,.10,t)*(1-smooth(.79,1,t));
 function glow(c,x,y,w,h,col,a=1,add=true){if(a<.003||w<=0||h<=0)return;c.save();c.translate(x,y);c.scale(w,h);if(add)c.globalCompositeOperation='screen';let v=c.createRadialGradient(0,0,0,0,0,1);for(const [s,k] of [[0,1],[.13,.65],[.35,.23],[.67,.07],[1,0]])v.addColorStop(s,'rgba('+col+','+clamp(a*k)+')');c.fillStyle=v;c.fillRect(-1,-1,2,2);c.restore();}
 function image(c,r,name,fr,x,y,w,h,a=1,rot=0){if(a<.006||w<=0||h<=0)return;const [url,C,R]=assets[name],im=r.getImage(root+url);if(!im)return;let i=((Math.floor(fr)%(C*R))+C*R)%(C*R),sw=im.width/C,sh=im.height/R;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.globalAlpha*=clamp(a);c.drawImage(im,(i%C)*sw,Math.floor(i/C)*sh,sw,sh,-w/2,-h/2,w,h);c.restore();}
@@ -28,18 +28,24 @@ function flightCloud(c,r,name,a,b,u,width,alpha=1,arc=0,tail=.24){for(let i=0;i<
 function burst(c,r,p,t,col,name='mist',s=1,solid=false){if(t<0||t>1)return;const f=1-t;glow(c,p.x,p.y,42*s*(.45+t),24*s*(.42+t),col,f*.74);for(let i=0;i<29;i++){const a=rng(i,3)*T,L=(9+65*rng(i,8))*s,R=t*L;const x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R*.64+12*t*t;fleck(c,x,y,rng(i,6)*f,(1.2+5*rng(i,4))*f*s,a+t*2,col,f*.96,solid);if(i%4===0)image(c,r,name,i,x,y,(15+33*t)*s,(9+18*t)*s,f*.43,a);}
 }
 function shield(c,r,p,t,col='100,223,255',alpha=1,kind='mist'){glow(c,p.x,p.y+p.h*.08,p.w*.57,p.h*.48,col,alpha*.43);vapor(c,r,kind,p.x,p.y,p.w*.96,t,14,31,col,alpha*.82);}
-function sourceOf(g,key){const d=g.owner==='A'?-1:1,m=g.source,part={N00:[0,.28],C01:[0,.24],C02:[0,.16],C03:[0,.28],R01:[0,.30],R02:[0,.08],R04:[0,.25],E01:[0,.18],E02:[0,.27],L01:[0,.25],L03:[0,.12],L04:[0,.25]}[key]||[0,.2];return {x:m.x+part[0]*m.w,y:m.y+d*part[1]*m.h,w:m.w,h:m.h};}
+function sourceOf(g,key){const d=g.owner==='A'?-1:1,m=g.source,part={N00:[0,.28],C01:[0,.24],C02:[0,.16],C03:[0,.28],R01:[0,.30],R02:[0,.08],R04:[0,.25],E01:[0,.18],E02:[0,.27],L01:[0,.25],L03:[0,.12],L04:[0,.25],S01:[0,.24],S02:[0,.19],S03:[0,.17]}[key]||[0,.2];return {x:m.x+part[0]*m.w,y:m.y+d*part[1]*m.h,w:m.w,h:m.h};}
 function mother(c,q,g,t,r){
  const id=q.model||'N00',motif=MACHINE_MOTIFS[id]||MACHINE_MOTIFS.N00,col=pal[id]||pal.N00,a=sourceOf(g,id),heavy=q.tier==='heavy',S=heavy?1.32:1;
  const charge=1-smooth(.30,.47,t),fire=smooth(.08,.24,t),z=smooth(.18,.66,t),hitU=(t-.66)/.34,scale=env(t);
  glow(c,a.x,a.y,a.w*.43,a.h*.39,col,scale*charge*.98);glow(c,a.x,a.y,10*S,6*S,'240,252,255',charge*scale*.94);vapor(c,r,motif==='raven-flock'?'shadow':motif==='solar-claws'?'fire':motif==='obsidian-hammer'?'dust':'mist',a.x,a.y,34*S,t,12,13,col,charge*scale*.7);
  for(const b of g.targets.length?g.targets:g.attempted?[g.attempted]:[]){
   const u=z,p=point(a,b,u),beamAlpha=fire*(1-smooth(.67,.83,t));if(t<.18)continue;
-  if(z>0&&t<.84){const seed=Object.keys(MACHINE_MOTIFS).indexOf(id)+1,wakeSize=[12,20,10,17,11,23,27,20,24,16,25,17][seed-1]*S;
+  if(z>0&&t<.84){const seed=Object.keys(MACHINE_MOTIFS).indexOf(id)+1,wakeSize=[12,20,10,17,11,23,27,20,24,16,25,17,18,22,15][seed-1]*S;
    for(let k=0;k<27;k++){let v=z-k*.0125;if(v<0)continue;const j=point(a,b,v,Math.sin(seed*2.1)*8),w=wakeSize*(.30+k*.028);glow(c,j.x,j.y,w,w*.48,col,beamAlpha*(1-k/27)**1.9*.31);}
    for(let k=0;k<8;k++){let v=z-k*.038;if(v<0)continue;const j=point(a,b,v);const spread=wakeSize*(.2+.12*k);fleck(c,j.x+Math.sin(k*2.1+t*16)*spread,j.y+Math.cos(k*1.9+t*9)*spread*.45,Math.sin(k),2.7*S,j.ang,col,beamAlpha*(1-k/8));}
   }
   switch(motif){
+   case 'ember-cascade':
+    for(let k=0;k<5;k++){const v=clamp(u-k*.035),j=point(a,b,v,Math.sin(k*2.5)*18*S);image(c,r,'fire',t*32+k,j.x,j.y,40*S,29*S,beamAlpha,j.ang);orb(c,a,b,v,col,{count:13,spread:9*S,arc:Math.sin(k*2.5)*18*S,tail:.17,alpha:beamAlpha*.7});}break;
+   case 'frost-lattice':
+    for(let k=0;k<12;k++){const v=clamp(u-k*.02),j=point(a,b,v,Math.cos(k*1.9)*16*S);fleck(c,j.x,j.y,Math.sin(k),13*S,j.ang+k*.8,'178,240,255',beamAlpha,true);glow(c,j.x,j.y,11*S,7*S,col,beamAlpha*.4);}flightCloud(c,r,'mist',a,b,u,20*S,beamAlpha*.67,0,.28);break;
+   case 'tide-spiral':
+    for(let k=0;k<3;k++){const j=point(a,b,u,Math.sin(t*8+k*2.1)*22*S);image(c,r,'water',0,j.x,j.y,42*S,26*S,beamAlpha*.7,j.ang+k);orb(c,a,b,u,col,{count:20,spread:12*S,orbit:k+1,arc:Math.sin(k*2.1)*14*S,tail:.31,alpha:beamAlpha*.5});}break;
    case 'ion-orbit':
     orb(c,a,b,u,col,{count:52,orbit:2.4,spread:17*S,tail:.35,alpha:beamAlpha});glow(c,p.x,p.y,22*S,14*S,col,beamAlpha);for(let k=0;k<4;k++){const j=point(a,b,clamp(u-.05*k));bolt(c,p,j,t,col,k,beamAlpha*.38);}break;
    case 'solar-claws':

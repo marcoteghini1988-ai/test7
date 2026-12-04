@@ -27,7 +27,7 @@ export const balance=Object.freeze({medic:.03,restart:15,salvage:20,maintenance:
  coordination:.25,heal:.05,sacrifice:.1,firstHit:.3,recycle:3,motherBonus:.2});
 export function activeNumber(side){
  const c=side?.commander;
- if(!c||c.suspendedUntil!=null||side.chaos?.slot==='character'||side.chaos?.component==='bridge')return 0;
+ if(!c||side.counterCharacterSuppressed||c.suspendedUntil!=null||side.chaos?.slot==='character'||side.chaos?.component==='bridge')return 0;
  if(!c.fixed&&(side.componentTimers?.bridge?.expired||side.ships?.[0]?.parts?.some(p=>p.id==='bridge'&&(p.destroyed||p.dismantled||p.hp<=0))))return 0;
  return characters[c.id]?.n||0;
 }
