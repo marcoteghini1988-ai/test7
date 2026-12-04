@@ -19,11 +19,11 @@ import {ROBOT_CATALOG} from './robotBalance.js';
 import {robotSoundPlan,robotHapticPlan} from './robotVfx.js';
 const uniq=a=>new Set(a.map(JSON.stringify)).size;
 const without=(x,...keys)=>Object.fromEntries(Object.entries(x).filter(([k])=>!keys.includes(k)));
-test('66 utility cards have distinct actual sonic parameters and haptic signatures, not IDs',()=>{
- assert.equal(CARD_UTILITY_IDS.length,66);
- const p=CARD_UTILITY_IDS.map(id=>cardUtilityCueSpec(id));assert.equal(uniq(p.map(x=>without(x,'id','seed','vibration'))),66);assert.equal(uniq(p.map(x=>x.vibration)),66);
+test('69 utility cards have distinct actual sonic parameters and haptic signatures, not IDs',()=>{
+ assert.equal(CARD_UTILITY_IDS.length,69);
+ const p=CARD_UTILITY_IDS.map(id=>cardUtilityCueSpec(id));assert.equal(uniq(p.map(x=>without(x,'id','seed','vibration'))),69);assert.equal(uniq(p.map(x=>x.vibration)),69);
  for(const id of CARD_UTILITY_IDS){
-  const phase=ENERGY_CARDS.some(c=>c.id===id)?'charge':'activate',spec=cardUtilityCueSpec(id,phase),type=utilitySoundType(id,phase);
+  const spec=cardUtilityCueSpec(id),phase=spec.phase,type=utilitySoundType(id,phase);
   assert.equal(utilitySoundPlan(type).id,id);const data=synthesizeUtilityCue(spec,8000);
   assert.ok(data.length>600);assert.ok(data.some(v=>Math.abs(v)>.01));assert.ok(data.every(v=>Number.isFinite(v)&&Math.abs(v)<=.70));
   assert.equal(Math.abs(data[0]),0);

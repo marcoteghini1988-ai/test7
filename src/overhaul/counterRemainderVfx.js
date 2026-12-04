@@ -20,18 +20,37 @@ function burst(c,r,p,t,col,a,key='vapor'){if(!p)return;const u=C(t);glow(c,p,42+
 const elementColors={plasma:'255,117,44',refrigerant:'64,211,251',cryogenic:'167,227,255',ionic:'122,219,255',mineral:'229,159,75',aerial:'189,239,215',radiant:'255,239,155',void:'189,111,255',metallic:'218,227,239',gravity:'162,92,240'};
 export function drawRemainderCounterVfx(c,e,g,t,r){const row=REMAINDER_COUNTER_VFX[e?.family];if(!row||!g?.origin||!r?.getImage||e.privateTo)return;const [motif,defaultColor]=row,col=elementColors[e.damageElement]||defaultColor,source=g.origin,to=g.ship||g.weapon||source,slot=g.weapon||to,a=E(0,.1,t)*(1-E(.78,1,t)),u=E(.12,.74,t),idx=Number(e.family.slice(1));c.save();try{
  switch(motif){
- case 'peak-transfer':plume(c,r,to,t,col,a,56,'pressure',idx);if(g.healTarget)flow(c,r,to,g.healTarget,u,col,a,'vapor',20,32);break;
+ case 'peak-transfer':{
+  const pressureSize=Math.max(62,to.w*.85);
+  sprite(c,r,'pressure',t*17,to.x,to.y,to.w*1.6,to.h*1.5,a*.9);
+  plume(c,r,to,t,col,a,pressureSize,'pressure',idx);
+  glow(c,to,to.w*.67,to.h*.53,col,a*.52);
+  if(g.healTarget){
+   const distance=Math.hypot(g.healTarget.x-to.x,g.healTarget.y-to.y);
+   if(distance>7)flow(c,r,to,g.healTarget,u,col,a,'light',22,42);
+   glow(c,g.healTarget,g.healTarget.w*.62,g.healTarget.h*.50,col,a*E(.42,.8,t));
+   if(t>.46)plume(c,r,g.healTarget,t,col,a*E(.42,.8,t),Math.max(34,g.healTarget.w*.5),'vapor',idx+3);
+  }break;
+ }
  case 'element-aegis':sprite(c,r,e.damageElement==='void'?'shadow':e.damageElement==='plasma'?'fire':e.damageElement==='ionic'?'storm':'pressure',t*25,to.x,to.y,to.w*1.5,to.h*1.34,a);plume(c,r,to,t,col,a,to.w*.65,'vapor',idx);break;
  case 'energy-clamp':case 'identity-seal':case 'vault-clasp':case 'terrain-lock':case 'hand-vault':case 'berth-armor':clampShell(c,r,slot,t,col,a,idx);if(motif==='vault-clasp'||motif==='identity-seal')sprite(c,r,'shadow',t*13,slot.x,slot.y,slot.w+32,slot.h+16,a*.67);break;
  case 'fusion-tether':case 'reciprocal-swap':case 'reverse-surge':case 'twin-salvage':case 'paired-discard':
   flow(c,r,source,to,u,col,a,'vapor',idx%2?25:-25,36);flow(c,r,to,source,u,'255,160,94',a,'shadow',idx%2?25:-25,31);break;
- case 'connection-sever':case 'fusion-fracture':case 'scan-stop':case 'early-collapse':case 'category-cut':
+ case 'connection-sever':{
+  const partner=g.partnerWeapon||slot,mid={x:(slot.x+partner.x)/2,y:(slot.y+partner.y)/2,w:40,h:32};
+  flow(c,r,source,mid,u,col,a,'storm',-14,40);
+  flow(c,r,slot,mid,E(.02,.44,t),col,a,'light',10,28);flow(c,r,partner,mid,E(.02,.44,t),col,a,'light',-10,28);
+  if(t>.40){burst(c,r,mid,E(.4,1,t),col,a,'dust');sprite(c,r,'storm',t*24,mid.x,mid.y,76,60,a*.86);}
+  glow(c,slot,32,42,col,a*.54);glow(c,partner,32,42,col,a*.54);break;
+ }
+ case 'fusion-fracture':case 'scan-stop':case 'early-collapse':case 'category-cut':
   flow(c,r,source,slot,u,col,a,'shadow',-14,35);burst(c,r,slot,E(.42,1,t),col,a,'dust');break;
  case 'single-absorb':case 'heavy-break':case 'phantom-target':plume(c,r,to,t,col,a,to.w*.9,motif==='phantom-target'?'shadow':'pressure',idx);if(motif==='heavy-break')burst(c,r,to,E(.29,1,t),col,a,'fire');else if(motif==='phantom-target'&&to.art)echo(c,r,to,{...to,x:to.x+35,y:to.y-24},u,a,col);break;
  case 'ricochet':if(g.redirectTarget)flow(c,r,to,g.redirectTarget,u,col,a,'pressure',44,37);else plume(c,r,to,t,col,a,55,'pressure');break;
  case 'energy-transfer':case 'bonus-siphon':case 'time-copy':flow(c,r,slot,source,u,col,a,motif==='time-copy'?'lens':'vapor',20,32);if(motif==='time-copy')sprite(c,r,'lens',t*31,source.x,source.y,source.w*.82,source.h*.68,a);break;
  case 'data-imprint':case 'solid-copy':case 'boosted-copy':echo(c,r,to,g.copyTarget,u,a,col);if(motif==='boosted-copy')plume(c,r,g.copyTarget||to,t,col,a,55,'fire');break;
- case 'counter-deploy':case 'mother-answer':flow(c,r,source,to,u,col,a,motif==='mother-answer'?'storm':'fire',-17,42);if(t>.64)burst(c,r,to,E(.64,1,t),col,a,'fire');break;
+ case 'counter-deploy':flow(c,r,source,slot,u,col,a,'fire',-22,48);glow(c,slot,36,48,col,a*E(.3,.72,t));if(t>.54)burst(c,r,slot,E(.54,1,t),col,a,'fire');break;
+ case 'mother-answer':flow(c,r,source,to,u,col,a,'storm',-17,42);if(t>.64)burst(c,r,to,E(.64,1,t),col,a,'fire');break;
  case 'restore-reassembly':plume(c,r,to,t,col,a,70,'vapor',idx);clampShell(c,r,to,t,col,a,idx);glow(c,to,to.w*.63,to.h*.54,col,a*.83);break;
  case 'terrain-transmute':sprite(c,r,'lens',t*28,slot.x,slot.y,slot.w*1.4,slot.h*.85,a);burst(c,r,slot,E(.26,1,t),col,a,'dust');break;
  case 'fourth-slot':flow(c,r,source,slot,u,col,a,'light',12,28);for(let i=0;i<4;i++)glow(c,{x:slot.x+(i-1.5)*slot.w*.26,y:slot.y},11,22,col,a*E(i*.10,.6+i*.1,t));break;

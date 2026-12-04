@@ -1,4 +1,4 @@
-import {comboSuppressed} from '../overhaul/counterRemainderRules.js';
+import {comboSuppressed,recordComboSuppression} from '../overhaul/counterRemainderRules.js';
 import {waterHidden} from './counterElementalEffects.js';
 import {NEXT_BALANCED_BY_ID} from './nextBalancedWeapons.js';
 // Armi Luce. L'ologramma non entra in side.escorts né nel mazzo.
@@ -82,6 +82,7 @@ export function prepareHolographicReplica(b,ctx,events,h){
  // non è una proprietà strutturale dell'arma. Conserva invece la sua carica già guadagnata.
  if(!previous&&spec?.pattern==='thermal-coupler')delete copy.enemyRechargeHp;
  const multiplier=factor(b,ctx.who,real);
+ if(comboSuppressed(b,ctx.who)&&realA(side,b.ply)&&realB(side,b.ply))recordComboSuppression(b,ctx,events,h.emit,real,side.machines.find(m=>isB(m)&&active(side,m,b.ply)),'hologram-copy');
  Object.assign(copy,{id:real.id,slot:real.slot,source:real.source,hp:real.hp,maxHp:real.maxHp,destroyed:false,
   disabledUntilPly:real.disabledUntilPly||0,jammedUntilPly:real.jammedUntilPly||0,cardDiscarded:true,
   holoOwnerCardId:real.sourceCardId,holoMultiplier:multiplier,holoSourceBalanceFactor:source.balanceFactor,holoOwnerUntilPly:real.untilPly});
@@ -128,7 +129,8 @@ export function interceptHologramHit(b,ctx,events,target,amount,h){
  const owner=other(ctx.who),side=b.sides[owner],attacker=b.sides[ctx.who],p=hologramProjection(side,b.ply);
  if(!p||p.decoy.id!==target.unit.id||!alive(p.decoy))return true;
  const hp=p.decoy.hp;p.decoy.hp=0;p.decoy.destroyed=true;target.unit.hp=0;target.unit.destroyed=true;
- const multiplier=factor(b,owner,side.machines.find(m=>m.id===p.sourceMachineId)),nominal=Math.round(hp*multiplier);
+ const projector=side.machines.find(m=>m.id===p.sourceMachineId),multiplier=factor(b,owner,projector),nominal=Math.round(hp*multiplier);
+ if(comboSuppressed(b,owner)&&realA(side,b.ply)&&realB(side,b.ply))recordComboSuppression(b,{who:owner},events,h.emit,projector,side.machines.find(m=>isA(m)&&active(side,m,b.ply)),'hologram-counter');
  const guards=h.protectingFleetUnits(attacker,b.ply).filter(g=>!g.unit.nextHoloDecoy);
  const chosen=guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
   h.motherPart(attacker.ships[0],'weapons')?{kind:'part',unit:h.motherPart(attacker.ships[0],'weapons')}:null;

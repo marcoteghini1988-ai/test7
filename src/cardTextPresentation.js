@@ -1,3 +1,4 @@
+import {extraOfficialText} from './overhaul/extraOfficialCardArt.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
 import {robotLocalizedOverride} from './overhaul/robotBalance.js';
@@ -44,6 +45,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 function localizedCardTextOriginal(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ const extraText=extraOfficialText(definition.id,locale);if(extraText)return extraText;
  const strategyText=strategyOverhaulText(definition.id,locale);if(strategyText)return strategyText;
  const terrainText=terrainOverhaulText(definition.id,locale);if(terrainText)return terrainText;
  if(characters[definition.id]){

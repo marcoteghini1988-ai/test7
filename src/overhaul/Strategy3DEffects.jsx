@@ -92,8 +92,8 @@ function StrategyActiveScene({event,viewer,nonce}){
   const revealDuration=Math.min(.24,780/duration);
   const frame=now=>{
    if(stop)return;const elapsed=now-start,t=clamp(elapsed/duration);
-   if(!played){playStrategyCue(plan.eventCardId,'reveal',{haptic:false});played=true;}
-   if(!contact&&t>.36){if(!plan.revealOnly)playStrategyCue(plan.eventCardId,'commit');contact=true;}
+   if(!played&&!plan.profile.utilityAudio){playStrategyCue(plan.eventCardId,'reveal',{haptic:false});played=true;}
+   if(!contact&&t>.36){if(!plan.revealOnly&&!plan.profile.utilityAudio)playStrategyCue(plan.eventCardId,'commit');contact=true;}
    const rg=reduced?Math.min(1,t*1.8):t;
    if(activeRef.current){
     const card=activeRef.current,entry=smooth(rg/(revealDuration*.72)),exit=smooth((rg-revealDuration*.66)/Math.max(.01,.31-revealDuration*.66)),
@@ -125,7 +125,7 @@ function StrategyActiveScene({event,viewer,nonce}){
    {plan.discardSpread?.map((id,i)=><div key={'discard-'+i} className="s3-discard-relic" style={{left:(plan.p.discard[0]+(i-1.5)*15)/4.5+'%',top:(plan.p.discard[1]-i%2*9)/8+'%'}}><CardSurface id={id}/></div>)}
    {plan.opponentHand?.places?.map(([x,y],i)=><div key={'hand-'+i} className="s3-covered-static" style={{left:x/4.5+'%',top:y/8+'%'}}><CardSurface hidden/></div>)}
    {routes.map((route,i)=><Traveling key={route.key+':'+i} route={route} refNode={el=>routeNodes.current[i]=el}/>)}
-   <div className="s3-active" ref={activeRef} data-strategy-active-card={event.cardId}><CardSurface id={event.cardId}/></div>
+   {!plan.profile.suppressCardReveal&&<div className="s3-active" ref={activeRef} data-strategy-active-card={event.cardId}><CardSurface id={event.cardId}/></div>}
   </div>
  </div>;
 }

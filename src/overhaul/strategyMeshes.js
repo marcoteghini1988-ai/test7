@@ -44,13 +44,27 @@ export function createStrategyMeshCue(T,plan,anchors={}){
  const coil=(p,r,h)=>{
   const tor=mesh(own(new T.TorusGeometry(r,h,8,32)),glow,p);tor.rotation.set(.46,.1,.02);rig.push(t=>{tor.scale.setScalar(.65+.40*smooth((t-.2)/.28)+.05*Math.sin(t*16));tor.rotation.z=t*2;tor.visible=t>.19&&t<.83;});
  };
- const bolt=(a,b,salt)=>{
+ const bolt=(a,b,salt,begin=.43,end=.77,radius=1.2)=>{
   const points=[];for(let i=0;i<=13;i++){const t=i/13,w=Math.sin(Math.PI*t);points.push(v([a[0]+(b[0]-a[0])*t+(hash(i+salt)*2-1)*w*11,a[1]+(b[1]-a[1])*t+(hash(i+salt+140)*2-1)*w*13],Math.sin(t*Math.PI)*18));}
-  const geo=own(new T.TubeGeometry(new T.CatmullRomCurve3(points),30,1.2,5,false));
-  const o=new T.Mesh(geo,glow);group.add(o);rig.push(t=>{o.visible=(t>.43&&t<.77)&&Math.sin(t*52+salt)>.12;});
+  const geo=own(new T.TubeGeometry(new T.CatmullRomCurve3(points),30,radius,5,false));
+  const o=new T.Mesh(geo,glow);group.add(o);rig.push(t=>{o.visible=(t>begin&&t<end)&&Math.sin(t*52+salt)>.12;});
  };
  if(!plan.revealOnly){
-  if(ph.motion==='storm'){
+  if(ph.motion==='siphon'){
+   const hub=anchors.mother?.(plan.who)||center,foe=plan.who==='A'?'B':'A';
+   for(const d of plan.donors){const at=anchors.escort?.(plan.who,d.slot);if(!at)continue;const count=2+(d.cost>25?1:0);for(let i=0;i<count;i++)bolt(at,hub,160+d.slot*11+i*7,.22,.51,1.0+i*.35);}
+   for(const [i,hit] of plan.impacts.entries()){
+    const at=hit.kind==='mother'?anchors.mother?.(foe):anchors.escort?.(foe,hit.slot);if(!at||!hit.nominalDamage)continue;
+    const radius=hit.damage>0?Math.min(3.6,1.1+Math.sqrt(hit.damage)*.18):.85;
+    for(let j=0;j<(ph.family==='siphon-each'?3:2);j++)bolt(hub,at,200+i*17+j*5,.49,.82,radius);
+    if(hit.blocked||hit.damage<=0){const shield=mesh(own(new T.SphereGeometry(1,16,10)),mat(0x68b5f2,{emissive:0x4d89bc,emissiveIntensity:.7,metalness:.1,opacity:.15,wireframe:false}),at);rig.push(t=>{shield.scale.set(25+8*t,17+5*t,10);shield.material.opacity=.20*pulse(t,.70,.10);shield.visible=t>.5&&t<.85;});}
+    else animated.push(createShards(24,[at]));
+   }
+  }else if(ph.motion==='fusion-denial'){
+   const foe=plan.who==='A'?'B':'A',source=anchors.slot?.(plan.who,plan.sourceSlot)||center;
+   const target=Number.isInteger(plan.escortSlot)?anchors.escort?.(foe,plan.escortSlot):anchors.mother?.(foe);
+   if(target){bolt(source,target,255,.28,.72,2.1);createBars([target]);animated.push(createShards(36,[target]));}
+  }else if(ph.motion==='storm'){
    const targets=(plan.timerChanges||[]).map(x=>anchors.component?.(x.side,x.component)||anchors.mother?.(x.side)).filter(Boolean);
    targets.forEach((p,i)=>{bolt([225,400],p,121+i*3);bolt([225+(i?18:-18),403],p,88+i*17);coil(p,14,1.8);});
    animated.push(createShards(34,targets.length?targets:[center]));

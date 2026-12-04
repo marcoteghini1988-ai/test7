@@ -1,5 +1,5 @@
 // Risoluzione delle nuove Armi del 26/11; usa l'unica pipeline di danno del combattimento.
-import {comboSuppressed} from '../overhaul/counterRemainderRules.js';
+import {comboSuppressed,recordComboSuppression} from '../overhaul/counterRemainderRules.js';
 import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
@@ -145,7 +145,8 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
   'collettore-frammenti':5,'convertitore-cinetico':5,'estrattore-materia-oscura':5,'tenebre-infinite':5};
  machines.sort((a,z)=>(priorities[profile(a).slug]||0)-(priorities[profile(z).slug]||0)||a.slot-z.slot);
  const blockedCombo=comboSuppressed(b,ctx.who);
- const pair=(m,slug)=>blockedCombo?null:machines.find(x=>is(x,slug)&&compatible(m,x));
+ const actualPair=(m,slug)=>machines.find(x=>is(x,slug)&&compatible(m,x));
+ const pair=(m,slug)=>blockedCombo?null:actualPair(m,slug);
  const target=()=>ordinary(enemy,order,ply,h);
  for(const m of machines){
   if(!alive(side.ships[0])||!alive(enemy.ships[0]))break;
@@ -216,7 +217,9 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
    }
    case 'macigni-tettonici':{
     hit(p.baseDamage);
-    const collector=pair(m,'collettore-frammenti');
+    const actualCollector=actualPair(m,'collettore-frammenti');
+    if(blockedCombo&&actualCollector)recordComboSuppression(b,ctx,events,h.emit,m,actualCollector,'boulder-collector');
+    const collector=blockedCombo?null:actualCollector;
     if(collector){collector.nextFragments=p.recoilDamage;collector.nextFragmentsPly=ply;
      event(b,ctx.who,events,m,h,'next-weapon-fragments-caught',{damageRecovered:p.recoilDamage,collectorCardId:collector.sourceCardId});}
     else recoil(selfFleet(side).filter(alive),p.recoilDamage);
@@ -258,7 +261,8 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
    }
    case 'convertitore-cinetico':{
     const token=side.nextBoato;
-    if(!blockedCombo&&token&&!token.used&&[ply,ply-(ctx.counterImmediateRobot?1:2)].includes(token.ply)&&token.rarita===p.rarita){
+    if(token&&!token.used&&[ply,ply-(ctx.counterImmediateRobot?1:2)].includes(token.ply)&&token.rarita===p.rarita){
+     if(blockedCombo){recordComboSuppression(b,ctx,events,h.emit,m,null,'roar-converter');break;}
      token.used=true;hit(token.value);event(b,ctx.who,events,m,h,'next-weapon-recoil-convert',{recoilDamage:token.value});
     }break;
    }
@@ -332,7 +336,9 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     }break;
    }
    case 'estrattore-materia-oscura':{
-    const drone=pair(m,'drone-parassita');
+    const actualDrone=actualPair(m,'drone-parassita');
+    if(blockedCombo&&actualDrone)recordComboSuppression(b,ctx,events,h.emit,m,actualDrone,'drone-extractor');
+    const drone=blockedCombo?null:actualDrone;
     if(!drone){hit(p.baseDamage);break;}
     const stored=drone.nextDroneStored||0;drone.nextDroneStored=0;
     const unit=selfFleet(side).filter(u=>alive(u)&&u.hp<u.maxHp).sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0];
@@ -348,7 +354,9 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     break;
    case 'implosore-singolarita':break; // Rilascio dopo tutte le altre armi.
    case 'oscurita-gravitazionale':{
-    const partner=blockedCombo?null:machines.find(x=>is(x,'tenebre-infinite')&&s===3);
+    const actualPartner=machines.find(x=>is(x,'tenebre-infinite')&&s===3);
+    if(blockedCombo&&actualPartner)recordComboSuppression(b,ctx,events,h.emit,m,actualPartner,'shadow-tenebre');
+    const partner=blockedCombo?null:actualPartner;
     const field=nextShadowCount(b,s)+(s>=2?ctx.cards.filter(id=>h.card(id)?.kind==='attack'&&
      h.card(id)?.effectSpec?.type!=='shipFusion').length:0);
     const discards=partner?(side.discard||[]).length+(enemy.discard||[]).length:0;

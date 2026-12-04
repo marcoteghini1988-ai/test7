@@ -1,5 +1,5 @@
 import {characterByNumber} from './launchCharacters.js';
-import {isElementalCounterSpec} from './counterElementalCards.js';
+import {isElementalCounterSpec,IMPLEMENTED_REMAINDER_COUNTER_CARDS} from './counterElementalCards.js';
 import {isScythe,shearLines} from './windShear.js';
 import {ARK_CHARGES} from './capacitorArk.js';
 import {legendaryNebula,nebulaLines} from './nebulaShield.js';
@@ -30,7 +30,7 @@ import {ARK_ACTIONS} from './arkEngine.js';
 // Revisione dei testi dei fronti approvati; la progressione ha dati separati.
 export const SIMPLE_RULES_REVISION='simple-effects-v2-traps';
 export const EFFECT_TYPES=Object.freeze(['launchCharacter',
- 'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter',
+ 'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter','counterRemainder',
  'weaken','disarm','cleanse','exchange','recover','charge','energy','terrain','elementalTerrain','trap',
  'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
 ]);
@@ -79,7 +79,7 @@ export const SIMPLE_RULES=Object.freeze([
  'Attacco ed Effetto Elementale sono alternativi: entrambi sostituiscono l’attacco normale di quel turno, e non creano un colpo aggiuntivo.'
 ]);
 export const isCharacterCard=card=>card?.kind==='character'||card?.sottotipo==='Personaggio'||/Personaggio/i.test(card?.category||'');
-export const isTrapCard=card=>card?.effectSpec?.type==='trap'||
+export const isTrapCard=card=>card?.effectSpec?.type==='trap'||card?.effectSpec?.type==='counterRemainder'&&card.counterMode==='covered'||
  card?.effectSpec?.type==='lince'&&card.effectSpec.action==='false-trail'||
  card?.effectSpec?.type==='prisma'&&card.effectSpec.action==='false-reflection'||
  card?.effectSpec?.type==='corvo'&&card.effectSpec.action==='return-echo'||
@@ -96,6 +96,13 @@ export function validateEffectSpec(spec){
  if(spec.type==='launchCharacter')return Number.isInteger(spec.number)&&characterByNumber[spec.number]?null:'Personaggio non valido';
  if(!EFFECT_TYPES.includes(spec.type))return 'Effetto non supportato: '+spec.type;
  if(spec.type==='elementalCounter')return isElementalCounterSpec(spec)?null:'Counter elementale non valida';
+ if(spec.type==='counterRemainder'){
+  // Only exact registered, actually playable Counter definitions qualify.
+  // Reject invented values, extra keys, missing values and unknown families.
+  const keys=Object.keys(spec);
+  return IMPLEMENTED_REMAINDER_COUNTER_CARDS.some(c=>keys.length===Object.keys(c.effectSpec).length&&
+   keys.every(k=>Object.hasOwn(c.effectSpec,k)&&Object.is(c.effectSpec[k],spec[k])))?null:'Counter non valida';
+ }
  if(spec.type==='approvedStrategy'){
   const numbers=[...Array.from({length:12},(_,i)=>i+1),14,...Array.from({length:20},(_,i)=>i+21)];
   if(!numbers.includes(spec.number)&&spec.number!=='inherit-robot-turns'||
@@ -242,7 +249,7 @@ export function describeEffect(card,level=1){
  const repeat=character?'Per 2 tuoi turni: ':'';
  const duration=character?'2 turni avversari':turns(s.turns);
  switch(s.type){
-  case 'elementalCounter':return card.descriptionIt;
+  case 'elementalCounter':case 'counterRemainder':return card.descriptionIt;
   case 'power':return repeat+'Aggiunge '+s.amount+' potenza al tuo attacco.';
   case 'pierce':return repeat+'Il tuo attacco ignora '+s.amount+' '+(s.amount===1?'protezione':'protezioni')+' sui componenti.';
   case 'multishot':return repeat+'Il tuo attacco colpisce fino a '+s.targets+' componenti diversi.';

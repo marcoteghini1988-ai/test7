@@ -766,7 +766,7 @@ export default function OfficialFleetBattle3D({
   for(const reaction of split.reactions){
    phases.push({events:[reaction.reveal],selected:[],wasSelected:0});
    // Only genuine public application discloses the selected Robot Attack.
-   phases.push({events:reaction.events,selected:reaction.confirmed.triggerCardId?[{id:reaction.confirmed.triggerCardId,grade:1}]:[],wasSelected:0});
+   phases.push({events:[...reaction.events,reaction.confirmed],selected:reaction.confirmed.triggerCardId?[{id:reaction.confirmed.triggerCardId,grade:1}]:[],wasSelected:0});
   }
   function buildPhase(item,index){
    const flow=fleetResolutionSequence(item.events,item.selected,battle,result);

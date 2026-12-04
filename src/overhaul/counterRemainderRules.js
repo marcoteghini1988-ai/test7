@@ -17,6 +17,22 @@ export const characterSuppressed=(b,actor)=>enemyRemainderBlocks(b,actor,'D20');
 export const fusionLocked=(b,actor)=>enemyRemainderBlocks(b,actor,'D21');
 export const discardAbilityLocked=(b,actor)=>enemyRemainderBlocks(b,actor,'D24');
 export const comboSuppressed=(b,actor)=>enemyRemainderBlocks(b,actor,'D25');
+// Presentation only: emit only when an actual explicit combination condition
+// was met and D25 prevented its paired benefit. Never invent a blocked shot.
+export function recordComboSuppression(b,ctx,events,emit,m,partner=null,key='pair'){
+ const actor=ctx?.who,owner=other(actor),d=activeRemainders(b,owner,'D25')[0];
+ if(!d||!m?.sourceCardId)return false;
+ const partnerId=partner?.sourceCardId||partner?.cardId||null;
+ const dedup=[key,m.id||m.sourceCardId,partner?.id||partnerId||'token'].join('|');
+ const used=ctx.counterComboVisualKeys??=new Set();if(used.has(dedup))return false;used.add(dedup);
+ events.push(emit(b,owner,'counter-effect','Interferenza combinata · combo interrotta',{
+  family:'D25',element:'neutral',phase:'prevent',action:'combo-suppressed',cardId:d.id,
+  targetWho:actor,targetKind:'robot',targetId:m.id||null,targetSlot:m.slot??null,attackCardId:m.sourceCardId,
+  comboPartnerId:partnerId,comboPartnerSlot:partner?.slot??null,comboKey:key
+ }));
+ return true;
+}
+
 const amount=(n)=>Math.max(0,Number.isFinite(n)?Math.round(n):0);
 const reduce=(n,p)=>Math.max(0,Math.round(n*(1-p/100)));
 // Explicit owner and policy callback required for covered cards. In production

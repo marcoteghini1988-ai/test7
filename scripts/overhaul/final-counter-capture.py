@@ -6,7 +6,7 @@ out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
 result={'family':args.family,'owner':args.owner,'verified':False,'frames':{},'timeline':[],'errors':[],'missingAssets':[]}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
- ctx=b.new_context(viewport={'width':450,'height':800},device_scale_factor=1,locale='en-US',reduced_motion='no-preference')
+ ctx=b.new_context(viewport={'width':450,'height':800},device_scale_factor=1,locale='en-US',reduced_motion='reduce')
  page=ctx.new_page()
  page.on('pageerror',lambda e:result['errors'].append(str(e)))
  page.on('response',lambda r:result['missingAssets'].append(r.url) if r.status>=400 and '/assets/' in r.url else None)
@@ -49,13 +49,13 @@ with sync_playwright() as w:
     key=c['phase']+'-'+c['stage']
     if key not in seen:
      seen.add(key)
-     page.wait_for_timeout(340 if c['stage']=='effect' else 280)
+     page.wait_for_timeout(180 if c['stage']=='effect' else 80)
      capture(key)
    # Real card fronts and real projectiles, not just overlay screenshots.
    for src in state['reveals']:
     cid=src.rsplit('/',1)[-1].split('.')[0]
     key='robot-reveal-'+re.sub('[^a-zA-Z0-9_-]','',cid)
-    if key not in seen:
+    if key not in seen and (args.family=='T17' or len([x for x in seen if x.startswith('robot-reveal-')])<1):
      seen.add(key);capture(key)
    for shot in state['shots']:
     key='projectile-'+shot['who']
@@ -70,7 +70,7 @@ with sync_playwright() as w:
     if not mother or abs(mother['hp']-values['mother'])>.11:same=False
     supports=sorted(x['hp'] for x in rows if x['unit']!='mother')
     if len(supports)!=len(values['supports']) or any(abs(a-v)>.11 for a,v in zip(supports,sorted(values['supports']))):same=False
-   required={'activate-card','activate-effect'} if args.family=='D25' else {'activate-card','activate-effect','prevent-card','prevent-effect'} if args.family=='D01' else {'reveal-card','reveal-effect','apply-card','apply-effect'}
+   required={'activate-card','activate-effect','prevent-card','prevent-effect'} if args.family in ('D01','D25') else {'reveal-card','reveal-effect','apply-card','apply-effect'}
    if required.issubset(seen) and same:
     result['observedFinalHp']=hp;capture('99-final');break
    page.wait_for_timeout(130)

@@ -1,3 +1,4 @@
+import {utilityCuesForEvents} from './overhaul/cardUtilityAudio.js';
 // Collaudo della nuova Trappola anti-Fusione nel motore ufficiale HP.
 // Nessun acquisto, immagine o rarità definitiva vengono aggiunti.
 import test from 'node:test';
@@ -53,7 +54,7 @@ test('Trappola registrata come Difesa coperta Leggendaria, acquisizione ancora d
  assert.equal(isTrapCard(card(TRAP)),true);
  assert.equal(validateEffectSpec(card(TRAP).effectSpec),null);
  assert.equal(describeEffect(card(TRAP)),card(TRAP).effectProposed);
- assert.equal(cardFacePath(TRAP),null);
+ assert.ok(cardFacePath(TRAP).includes('/extra-official-cards/'));
  assert.equal(cardCopyLimit(TRAP),1);
  assert.equal(FUSION_DENIAL_TRAP.acquisitionPending,true);
  assert.equal(FUSION_DENIAL_TRAP.rarityPending,false);
@@ -83,7 +84,7 @@ test('Copertura della Trappola: il nemico non ne vede nome, ID o effetto',()=>{
  assert.equal(projectFleetSlots(b.sides.B,[],'B','B')[2].id,TRAP);
  assert.ok(!fleetEventText(result.events.find(e=>e.kind==='trap-set'),'A')
   .includes('Interdizione'));
- assert.equal(result.events.some(e=>e.kind==='trap-reveal'),false);
+ assert.equal(result.events.some(e=>e.kind==='trap-reveal'),false);assert.equal(utilityCuesForEvents(result.events).filter(j=>j.id===TRAP).length,0);
 });
 
 test('Fusione bloccata: la Trappola si gira, carta Fusione scartata, HP e supporti intatti',()=>{
@@ -101,7 +102,7 @@ test('Fusione bloccata: la Trappola si gira, carta Fusione scartata, HP e suppor
  assert.equal(blocked.battle.sides.A.discard.includes('fusion-ship-r01'),true);
  assert.equal(blocked.battle.sides.B.discard.filter(id=>id===TRAP).length,1);
  assert.equal(blocked.battle.sides.B.defenses.length,0);
- assert.equal(blocked.events.filter(e=>e.kind==='trap-reveal'&&e.cardId===TRAP).length,1);
+ assert.equal(blocked.events.filter(e=>e.kind==='trap-reveal'&&e.cardId===TRAP).length,1);assert.equal(utilityCuesForEvents(blocked.events).filter(j=>j.id===TRAP&&j.phase==='effect').length,1);
  assert.ok(blocked.events.some(e=>e.kind==='fusion-cancelled'&&e.cardId==='fusion-ship-r01'));
  assert.ok(!blocked.events.some(e=>e.kind==='fusion'));
 });

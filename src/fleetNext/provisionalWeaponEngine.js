@@ -1,6 +1,6 @@
 // Eclissi Stellare — effetti HP delle Carte Arma con bilanciamento PROVVISORIO.
 // Usa i medesimi controlli di Difese, Terreni, copertura e limiti della nave madre.
-import {comboSuppressed} from '../overhaul/counterRemainderRules.js';
+import {comboSuppressed,recordComboSuppression} from '../overhaul/counterRemainderRules.js';
 import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
@@ -154,9 +154,11 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
     event(m,'weapon-self-cost',m.name+' · sacrificio HP',{
      stage,loss,selfDamage:loss.reduce((n,v)=>n+v.damage,0)});
    }else if(stage===5){
-    const coupler=!blockedCombo&&(side.machines||[]).some(unit=>physical(unit)&&
+    const activeCoupler=(side.machines||[]).find(unit=>physical(unit)&&
      unit.weaponProfile?.pattern==='thermal-coupler'&&unit.enemyRechargeHp>0&&
      activeMachine(unit,b.ply,{...h,side}));
+    if(blockedCombo&&activeCoupler)recordComboSuppression(b,ctx,events,h.emit,m,activeCoupler,'binary-coupler');
+    const coupler=!blockedCombo&&!!activeCoupler;
     planned=every().map(target=>({target,base:Math.round(
      (target.kind==='part'?enemy.ships[0].maxHp:target.unit.maxHp)*p.damageStages[4]/100)+
       (coupler?p.couplerBonusDamage||30:0),ignoreCover:target.kind==='part'}));
@@ -193,7 +195,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    comboSide.lowTide={ply:b.ply,power:base};
   }else if(pattern==='high-tide'){
    const low=comboSide.lowTide;
-   if(blockedCombo||!low||low.ply!==b.ply-(ctx.counterImmediateRobot?1:2))continue;
+   if(!low||low.ply!==b.ply-(ctx.counterImmediateRobot?1:2))continue;
+   if(blockedCombo){recordComboSuppression(b,ctx,events,h.emit,m,null,'low-high-tide');continue;}
    for(const holder of [side,enemy])
     for(const d of [...holder.defenses])h.discardDefense(holder,d.source);
    planned=[{base:Math.min(p.maxDamage,low.power*p.comboMultiplier)}];
@@ -209,8 +212,11 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   else if(jawRole(m)){
    comboSide.jawRevision=true;
    const locked=m.jawLatch&&byId(m.jawLatch.targetId);
-   const sibling=blockedCombo?null:ready.find(other=>jawRole(other)&&jawRole(other)!==jawRole(m)&&other.jawLatch&&byId(other.jawLatch.targetId));
+   const actualSibling=ready.find(other=>jawRole(other)&&jawRole(other)!==jawRole(m)&&other.jawLatch&&byId(other.jawLatch.targetId));
+   const sibling=blockedCombo?null:actualSibling;
    let target=locked||ordinary();
+   if(blockedCombo&&actualSibling&&((!locked&&every().length>1&&target?.unit.id===actualSibling.jawLatch.targetId)||target?.kind==='part'))
+    recordComboSuppression(b,ctx,events,h.emit,m,actualSibling,'jaw-target');
    if(!locked&&sibling&&every().length>1&&target?.unit.id===sibling.jawLatch.targetId)target=opposite(sibling.jawLatch.targetId);
    m.jawWasLatched=!!locked;
    m.jawPhase=stage===3?(jawRole(m)==='a'?'tear':'release'):locked?'pull':'latch';
@@ -237,11 +243,14 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    // Il segnale segue il vero bersaglio colpito, compresi gli altri
    // componenti della madre. Una presa non più valida lascia il tiro base.
    let marked=null;
-   if(!blockedCombo&&signal&&signal.expiresPly>b.ply){
+   if(signal&&signal.expiresPly>b.ply){
     const candidate=signal.targetKind?
      h.selectedEnemyTarget(enemy,{targetKind:signal.targetKind,targetId:signal.id,partId:signal.id},b.ply):
      byId(signal.id)||h.selectedEnemyTarget(enemy,{targetKind:'part',targetId:signal.id,partId:signal.id},b.ply);
-    if(candidate?.unit?.id===signal.id)marked=candidate;
+    if(candidate?.unit?.id===signal.id){
+     if(blockedCombo)recordComboSuppression(b,ctx,events,h.emit,m,side.machines.find(x=>x.sourceCardId===signal.sourceCardId)||{cardId:signal.sourceCardId},'probe-hammer');
+     else marked=candidate;
+    }
    }
    const target=marked||ordinary();
    planned=[{target,base:p.baseDamage}];
@@ -343,10 +352,11 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
  // attiva un solo urto della coppia, anche se posate nello stesso turno.
  const jaws=ready.filter(m=>jawRole(m)&&m.jawLatch&&!m.jawComboUsed&&byId(m.jawLatch.targetId));
  const a=jaws.find(m=>jawRole(m)==='a'),z=jaws.find(m=>jawRole(m)==='b');
- if(!blockedCombo&&a&&z&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&enemy.ships[0].hp>0){
+ if(a&&z&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&enemy.ships[0].hp>0){
   const targets=[...new Set([a.jawLatch.targetId,z.jawLatch.targetId])].map(byId).filter(Boolean);
   const floor=targets.length===1&&every().length===1;
-  if(targets.length===2||floor){
+  if((targets.length===2||floor)&&blockedCombo)recordComboSuppression(b,ctx,events,h.emit,z,a,'jaw-collision');
+  if((targets.length===2||floor)&&!blockedCombo){
    const impacts=[];
    for(const [i,target]of targets.entries())hitOnce(z,{target,base:z.weaponProfile.comboBonusDamage||z.weaponProfile.baseDamage,
     ignoreCover:target.kind==='part'},i,impacts);

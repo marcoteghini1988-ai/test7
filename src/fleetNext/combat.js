@@ -3,7 +3,7 @@ import {peakEntry,makePeakTrace,choosePeakTrace,openPeakContact,peakLoss,closePe
 import {strategyInheritanceTargets} from '../overhaul/strategyInheritance.js';
 import {ELEMENTAL_TERRAIN_CARDS} from './elementalTerrainCards.js';
 import {STARTER_MOTHERS,STARTER_MOTHER_BY_ID} from '../overhaul/starterMotherData.js';
-import {stageRemainderEntry,elementalProtectionPlan,coveredContactPlan,coveredGeneratorPlan,coveredActivationPlan,coveredRobotPlan,coveredTacticalPlan,tacticalPlayCap,energyLocked,characterSuppressed,fusionLocked,discardAbilityLocked,comboSuppressed,fusionBorrowPlan,terrainMutationPlan,coveredRevivalPlan,remainderCategory,synchronizeRemainderSuppressions,redirectSupportIntent,retaliatoryDiscardIntent,boostTheftIntent,temporalCloneIntent,strategicImprintIntent,reverseSabotageIntent,swapRobotIntent,motherResponseIntent,counterCloneIntent,immediateRobotIntent,energyTheftIntent} from '../overhaul/counterRemainderRules.js';
+import {stageRemainderEntry,elementalProtectionPlan,coveredContactPlan,coveredGeneratorPlan,coveredActivationPlan,coveredRobotPlan,coveredTacticalPlan,tacticalPlayCap,energyLocked,characterSuppressed,fusionLocked,discardAbilityLocked,comboSuppressed,recordComboSuppression,fusionBorrowPlan,terrainMutationPlan,coveredRevivalPlan,remainderCategory,synchronizeRemainderSuppressions,redirectSupportIntent,retaliatoryDiscardIntent,boostTheftIntent,temporalCloneIntent,strategicImprintIntent,reverseSabotageIntent,swapRobotIntent,motherResponseIntent,counterCloneIntent,immediateRobotIntent,energyTheftIntent} from '../overhaul/counterRemainderRules.js';
 import {robotDurationTurns,robotRepeatReady,robotNominalForTurn,extendRobotAttackTurns} from '../overhaul/robotBalance.js';
 import {robotIndependentHitProposal,robotIndependentHitParts} from '../overhaul/robotHitPlan.js';
 import {bossAiScoreAdjustment} from '../overhaul/bossDecks.js';
@@ -122,7 +122,10 @@ function beginPeakContact(b,actor,kind,unit,ctx={}){
  const j=peakJournals.get(b);
  if(!j||j.actor!==actor||b.turn!==actor)return null;
  const entry=peakEntry(b,actor);
- return openPeakContact(j,entry,other(actor),[ctx.activeWeaponMachineId||ctx.counterAttackCardId||ctx.attackElement||'mother',kind,unit?.id].join(':'));
+ const c=openPeakContact(j,entry,other(actor),[ctx.activeWeaponMachineId||ctx.counterAttackCardId||ctx.attackElement||'mother',kind,unit?.id].join(':'));
+ if(c){const source=b.sides[actor].machines.find(m=>m.id===ctx.activeWeaponMachineId);
+  Object.assign(c,{struckKind:kind,struckId:unit?.id||null,struckSlot:unit?.slot??null,attackCardId:source?.sourceCardId||ctx.counterAttackCardId||ctx.visualWeaponCardId||null});}
+ return c;
 }
 function finishPeakContact(b,contact,events){
  if(!contact)return;
@@ -138,7 +141,8 @@ function finishPeakContact(b,contact,events){
  events.push(emit(b,contact.owner,'counter-effect','Assorbimento del picco · '+prevented+' HP protetti',{
   cardId:contact.entry.id,family:'D01',element:'neutral',phase:'prevent',action:'peak-absorption',
   targetWho:contact.owner,targetKind:target===mother?'part':target?'escort':null,targetId:target?.id||null,
-  targetSlot:target?.slot??null,amount:prevented,actualHealing,originalDamage:contact.total,
+  targetSlot:target?.slot??null,struckTargetKind:contact.struckKind,struckTargetId:contact.struckId,struckTargetSlot:contact.struckSlot,
+  attackCardId:contact.attackCardId,amount:prevented,actualHealing,originalDamage:contact.total,
   remainingDamage:Math.round((contact.total-prevented)*10)/10,contactOrdinal:contact.ordinal
  }));
 }
@@ -1391,7 +1395,7 @@ function cancelTerrainWithTrap(b,who,terrainCard,ctx,events){
 // Annullamento automatico prima che il supporto venga sostituito dalla Fusione.
 // Nessuna informazione sulla Trappola viene letta dal giocatore in validazione:
 // il controllo avviene solo quando la carta è realmente giocata.
-function cancelShipFusionWithTrap(b,who,fusionCardId,events){
+function cancelShipFusionWithTrap(b,who,fusionCardId,events,escortSlot=null){
  const defenderWho=other(who),defender=b.sides[defenderWho];
  if(!operational(defender.ships[0],'generator'))return false;
  const trap=findActiveTrap(b,defender,d=>d.hidden&&d.trigger==='shipFusion'&&
@@ -1401,7 +1405,7 @@ function cancelShipFusionWithTrap(b,who,fusionCardId,events){
  const fusionName=card(fusionCardId)?.nome||card(fusionCardId)?.name||'Carta Fusione';
  discardDefense(defender,trap.source);
  events.push(emit(b,defenderWho,'trap-reveal',trapName+' si rivela e annulla '+fusionName+'.',
-  {cardId:trap.id,blockedCardId:fusionCardId}));
+  {cardId:trap.id,blockedCardId:fusionCardId,escortSlot,sourceSlot:trap.slot??null}));
  events.push(emit(b,who,'fusion-cancelled',fusionName+
   ' annullata: la Carta Fusione va negli scarti, il supporto resta invariato.',
   {cardId:fusionCardId,blockedBy:trap.id}));
@@ -3239,7 +3243,8 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    ctx.bypass=true;at('Questo attacco può raggiungere direttamente la madre');break;
   }
   case 'shipFusion':{
-   if(cancelShipFusionWithTrap(b,who,def.id,events))break;
+   const fusionTarget=side.escorts.find(e=>!e.fused&&!e.counterClone&&escortEnabled(side,e,b.ply)&&supportReadyToFuse(e)&&(order?.fusionSlot==null||e.slot===order.fusionSlot));
+   if(cancelShipFusionWithTrap(b,who,def.id,events,fusionTarget?.slot??null))break;
    const result=fuseIndependentSupportWithShip(side,s.shipId,order?.fusionSlot??null,b.ply);
    if(!result.ok)throw Error(result.reason);
    // Ingresso protetto ora segue la fusione nel relativo slot, senza
@@ -3387,7 +3392,9 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
   }
   case 'deployMachine':{
    const modern=side.ruleset===HP_SYNC_RULESET;
-   const previous=modern&&!ctx.counterImmediateRobot?sequenceUpgradeTarget(side,def,b.ply,comboSuppressed(b,who)):null;
+   const potentialPrevious=modern&&!ctx.counterImmediateRobot?sequenceUpgradeTarget(side,def,b.ply,false):null;
+   const comboBlocked=comboSuppressed(b,who);
+   const previous=comboBlocked?null:potentialPrevious;
    const slot=previous?previous.slot:availableWeaponSlots(side,b.ply)[0];
    if(slot==null)throw new Error('Alloggiamenti macchine occupati');
    const saved=recoveredMachineForDeploy(side,def.id);
@@ -3418,6 +3425,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    const pending=side.counterRemainderHandDurations?.[def.id];
    if(Number.isInteger(pending)&&pending>0){extendRobotAttackTurns(machine,pending,b.ply);delete side.counterRemainderHandDurations[def.id];}
    side.machines.push(machine);
+   if(comboBlocked&&potentialPrevious)recordComboSuppression(b,ctx,events,emit,machine,potentialPrevious,'sequence-upgrade');
     rememberLastWeapon(side,machine,b.ply);
    if(previous)events.push(emit(b,who,'weapon-sequence-upgrade',
     'Sequenza: carta precedente scartata e sostituita nello stesso slot',
@@ -3683,7 +3691,8 @@ function tryImmediateRobot(b,actor,hit,events,nowMs){
  const index=Number(plan.instance?.slice(5));
  // A negated trap must not reveal which still-private card would have played.
  const {triggerCardId,...visible}=plan.consumed.event;
- const reveal={...plan.consumed,event:{...visible,incomingDamage:hit.damage,incomingTargetKind:hit.kind,incomingTargetId:hit.id,incomingCardId:hit.sourceCardId||null,afterHit:true}};
+ const sourceSlot=side.defenses.findIndex(d=>d.source===plan.consumed.source)+1;
+ const reveal={...plan.consumed,event:{...visible,sourceSlot,targetKind:'robot',incomingDamage:hit.damage,incomingTargetKind:hit.kind,incomingTargetId:hit.id,incomingCardId:hit.sourceCardId||null,afterHit:true}};
  immediateRobotGuard.add(b);
  try{
   if(!commitRemainderTrap(b,reveal,events))return false;
@@ -3691,7 +3700,7 @@ function tryImmediateRobot(b,actor,hit,events,nowMs){
   if(!r?.played)throw Error('T17 committed legal candidate no longer available');
   events.push(emit(b,owner,'counter-effect','Contrattacco immediato · '+(r.damage||0)+' HP',{
    cardId:plan.consumed.cardId,family:'T17',element:'neutral',phase:'apply',action:'immediate-robot',
-   targetWho:owner,targetKind:'robot',targetSlot:plan.slot,targetId:r.machineId,triggerCardId:plan.cardId,
+   targetWho:owner,targetKind:'robot',targetSlot:plan.slot,targetId:r.machineId,sourceSlot,triggerCardId:plan.cardId,
    amount:r.damage||0,nominalDamage:r.amount||0,projectileCount:r.projectiles||0,retained:!!r.retained,
    incomingDamage:hit.damage,incomingTargetId:hit.id,incomingCardId:hit.sourceCardId||null,afterHit:true
   }));
@@ -4101,6 +4110,7 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
   const matched=polar&&prior&&prior.owner===ctx.who&&
    prior.polarity!==machine.crystalPolarity&&prior.expiresPly>b.ply;
   const blockedCombo=matched&&comboSuppressed(b,ctx.who);
+  if(blockedCombo&&hit.damage&&hit.target?.kind==='part')recordComboSuppression(b,ctx,events,emit,machine,side.machines.find(x=>x.sourceCardId===prior.cardId)||{cardId:prior.cardId},'cryo-crystal');
   const opposed=matched&&!blockedCombo;
   let combo=0;
   if(polar){
@@ -4384,8 +4394,10 @@ function escortPassive(b,side,ctx,events,order){
   !weaponSlotLocked(side,e.slot,b.ply))){
    // Un'Arma base spara da sola, non aggiunge +1 potenza alla madre.
    if(['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','designed-shot'].includes(machine.damageMode))continue;
-   const charge=supportWeaponCharge(side,machine,cardRole,comboSuppressed(b,ctx.who));
-   let power=arsenalBonus(side,machine,b.ply,charge?.damage);const originalPower=power;
+   const blockedSequence=comboSuppressed(b,ctx.who),charge=supportWeaponCharge(side,machine,cardRole,blockedSequence);
+   let power=arsenalBonus(side,machine,b.ply,charge?.damage);
+   if(power>0&&blockedSequence&&machine.damageMode==='sequence'&&machine.sequenceStage>=2&&machine.sequenceEligible)
+    recordComboSuppression(b,ctx,events,emit,machine,null,'sequence');const originalPower=power;
    const strategy=side.strategyWeaponBoost;
    if(power&&strategy?.untilPly>b.ply&&strategy.used?.[machine.id]!==b.ply){
     power+=strategy.amount;(strategy.used??={})[machine.id]=b.ply;

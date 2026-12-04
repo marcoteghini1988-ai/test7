@@ -39,17 +39,27 @@ function measure(root,side,element,{hull=false}={}){
 }
 const fallback=side=>({x:225,y:side==='A'?525:265,w:115,h:90,art:null});
 function geometry(root,event){
- const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D19','D22'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
- const findFleet=who=>root.querySelector('[data-fleet-side="'+who+'"]');
- const fleet=findFleet(side),sourceFleet=findFleet(owner);
- const target=event.targetKind==='escort'?Array.from(fleet?.querySelectorAll('[data-combat-kind="escort"]')||[])
-  .find(el=>el.dataset.combatId===event.targetId)||fleet?.querySelector('.live-escort--'+event.targetSlot):
-  fleet?.querySelector('.official-mother');
- const ship=measure(root,side,target,{hull:true})||fallback(side);
- const origin=measure(root,owner,sourceFleet?.querySelector('.official-mother'),{hull:true})||fallback(owner);
+ const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D19','D22','D25'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
+ const fleetFor=who=>root.querySelector('[data-fleet-side="'+who+'"]');
+ const fleet=fleetFor(side),sourceFleet=fleetFor(owner);
+ const unitAnchor=(who,kind,id,slot)=>{
+  const f=fleetFor(who),target=kind==='escort'?Array.from(f?.querySelectorAll('[data-combat-kind="escort"]')||[])
+   .find(el=>el.dataset.combatId===id)||f?.querySelector('.live-escort--'+slot):f?.querySelector('.official-mother');
+  return measure(root,who,target,{hull:true})||fallback(who);
+ };
+ const berthAnchor=(who,i)=>measure(root,who,root.querySelector('[data-weapon-actor="'+who+'"][data-weapon-slot="'+i+'"]'))
+  ||measure(root,who,root.querySelector(who==='A'?'[data-fleet-weapon-slot="'+i+'"]':'[data-fleet-enemy-weapon-slot="'+i+'"]'))
+  ||measure(root,who,root.querySelector('[data-fleet-card-slot="'+who+'-'+(3+i)+'"]'));
  const slotIndex=Number.isInteger(event.targetSlot)?event.targetSlot:Number.isInteger(event.slot)?event.slot:0;
- const weapon=measure(root,side,root.querySelector('[data-weapon-actor="'+side+'"][data-weapon-slot="'+slotIndex+'"]'))
-  ||measure(root,side,root.querySelector('[data-fleet-card-slot="'+side+'-'+(3+slotIndex)+'"]'))||ship;
+ const ordinaryShip=unitAnchor(side,event.targetKind,event.targetId,event.targetSlot);
+ const weapon=berthAnchor(side,slotIndex)||ordinaryShip;
+ const struck=event.family==='D01'&&event.phase==='prevent'?unitAnchor(side,event.struckTargetKind||event.targetKind,event.struckTargetId||event.targetId,event.struckTargetSlot??event.targetSlot):ordinaryShip;
+ const healTarget=event.family==='D01'&&event.phase==='prevent'&&event.actualHealing>0?unitAnchor(side,event.targetKind,event.targetId,event.targetSlot):null;
+ const ship=event.targetKind==='robot'&&event.family==='T17'?weapon:struck;
+ let origin=measure(root,owner,sourceFleet?.querySelector('.official-mother'),{hull:true})||fallback(owner);
+ if(event.family==='T17'&&Number.isInteger(event.sourceSlot)&&event.sourceSlot>0)
+  origin=measure(root,owner,root.querySelector('[data-fleet-card-slot="'+owner+'-'+event.sourceSlot+'"]'))||origin;
+ const partnerWeapon=event.family==='D25'?berthAnchor(side,Number.isInteger(event.comboPartnerSlot)?event.comboPartnerSlot:1-slotIndex):null;
  const slots=[1,2].map(i=>{
   const el=root.querySelector('[data-fleet-card-slot="'+side+'-'+i+'"]'),r=measure(root,side,el);
   return r?{...r,index:i,covered:el.classList.contains('live-slot--covered')}:null;
@@ -58,7 +68,7 @@ function geometry(root,event){
  const fleetUnits=Array.from(fleet?.querySelectorAll('.official-mother,[data-combat-kind="escort"]')||[])
   .map(el=>{const pos=measure(root,side,el,{hull:true});return pos?{...pos,id:el.dataset.combatId,kind:el.classList.contains('official-mother')?'part':'escort',slot:Number(el.dataset.combatSlot)}:null;}).filter(Boolean);
  const allSlots=Array.from(root.querySelectorAll('[data-fleet-card-slot^="'+side+'-"]')).map(el=>measure(root,side,el)).filter(Boolean);
- return {ship,origin,weapon,slots,allSlots,side,owner,component,fleetUnits,arena:{w:W,h:H}};
+ return {ship,origin,weapon,healTarget,partnerWeapon,slots,allSlots,side,owner,component,fleetUnits,arena:{w:W,h:H}};
 }
 const asId=e=>e.family+'-'+e.phase+'-'+e.action;
 const isA=id=>['D06','D07','D08','D09','D10'].includes(id);

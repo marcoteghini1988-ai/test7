@@ -1,3 +1,4 @@
+import {utilityCuesForEvents} from './overhaul/cardUtilityAudio.js';
 // Regressione: due Carte Attacco a sacrificio, non Armi temporanee.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,7 +45,7 @@ test('Entrambe sono Attacchi generici registrati, non Armi e non esclusive',()=>
  for(const c of SIPHON_ATTACKS){
   assert.equal(card(c.id),c);
   assert.equal(cardRole(c.id),'attack');
-  assert.equal(cardFacePath(c.id),null);
+  assert.ok(cardFacePath(c.id).includes('/extra-official-cards/'));
   assert.equal(validateEffectSpec(c.effectSpec),null);
   assert.equal(describeEffect(c),c.effectProposed);
   assert.equal(c.playable,true);
@@ -81,7 +82,7 @@ test('Epica: 30+30 HP sacrificati, 20/20/20 su due supporti e madre',()=>{
  const b=battle(2,2),before=b.sides.B.ships[0].hp;
  assert.equal(projectFleetSlots(b.sides.A,[E])[3].id,E);
  const r=play(b);assert.equal(r.ok,true,r.reason);
- const e=strike(r);assert.ok(e);
+ const e=strike(r);assert.ok(e);assert.equal(utilityCuesForEvents(r.events).filter(j=>j.id===e.cardId&&j.phase==='effect').length,1);
  assert.equal(e.cardId,E);assert.equal(e.totalSacrificed,60);
  assert.equal(e.nominalDamage,60);
  assert.deepEqual(e.targets.map(x=>x.nominalDamage),[20,20,20]);
@@ -95,7 +96,7 @@ test('Epica: 30+30 HP sacrificati, 20/20/20 su due supporti e madre',()=>{
 test('Leggendaria: 30+30 HP sacrificati, 60/60/60 su tutti',()=>{
  const b=battle(2,2);
  const r=play(b,[L]);assert.equal(r.ok,true,r.reason);
- const e=strike(r);assert.ok(e);assert.equal(e.totalSacrificed,60);
+ const e=strike(r);assert.ok(e);assert.equal(utilityCuesForEvents(r.events).filter(j=>j.id===e.cardId&&j.phase==='effect').length,1);assert.equal(e.totalSacrificed,60);
  assert.deepEqual(e.targets.map(x=>x.nominalDamage),[60,60,60]);
  assert.equal(e.nominalDamage,180);
  assert.deepEqual(r.battle.sides.A.escorts.map(x=>x.hp),[120,120]);

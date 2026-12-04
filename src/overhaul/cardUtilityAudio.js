@@ -20,7 +20,14 @@ const charTones={heal:[395,'sine',.025,1.42],repair:[242,'triangle',.10,1.31],tr
 const hash=value=>Array.from(String(value)).reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619),2166136261)>>>0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TYPES=new Set(['charge','spend','transfer','discard','activate','effect','blocked']);
+const EXTRA_UTILITY_PLANS={
+ 'atk-siphon-e':{category:'strategy',motif:'siphon-split',tier:2,frequency:143,endFrequency:87,wave:'triangle',duration:.46,noise:.16,notes:[1,1.42,2.10],vibration:[19,24,15,28,19]},
+ 'atk-siphon-l':{category:'strategy',motif:'siphon-each',tier:3,frequency:94,endFrequency:58,wave:'sawtooth',duration:.57,noise:.24,notes:[1,1.67,2.31,2.7],vibration:[29,19,31,27,20]},
+ 'trap-fusion-denial':{category:'counter',motif:'fusion-denial',tier:3,frequency:286,endFrequency:72,wave:'triangle',duration:.37,noise:.21,notes:[1,1.11,1.89],vibration:[11,17,31,12,8]}
+};
 const planFor=(id,phase)=>{
+ const extra=EXTRA_UTILITY_PLANS[id];if(extra)return phase==='effect'?Object.freeze({...extra,id,phase,seed:hash(id+':'+phase)}):null;
+
  const en=ENERGY_CARD_BY_ID[id],ch=characters[id];if(!en&&!ch)return null;
  const h=hash(id),tier=Math.max(0,ranks.indexOf((en||ch).rarita)),energy=!!en;
  if(energy&&!['charge','spend','transfer','discard'].includes(phase)||!energy&&!['activate','effect','blocked'].includes(phase))return null;
@@ -35,8 +42,8 @@ const planFor=(id,phase)=>{
  return Object.freeze({id,phase,category:energy?'energy':'character',motif,tier,frequency:pitch,endFrequency:pitch*direction,wave:tone[1],duration,noise,
   notes:Object.freeze(notes),vibration:Object.freeze(haptic),seed:hash(id+':'+phase)});
 };
-export function cardUtilityCueSpec(id,phase=null){return planFor(id,phase||(ENERGY_CARD_BY_ID[id]?'charge':'activate'));}
-export const CARD_UTILITY_IDS=Object.freeze([...ENERGY_CARDS.map(c=>c.id),...characterList.map(c=>c.id)]);
+export function cardUtilityCueSpec(id,phase=null){return planFor(id,phase||(EXTRA_UTILITY_PLANS[id]?'effect':ENERGY_CARD_BY_ID[id]?'charge':'activate'));}
+export const CARD_UTILITY_IDS=Object.freeze([...ENERGY_CARDS.map(c=>c.id),...characterList.map(c=>c.id),...Object.keys(EXTRA_UTILITY_PLANS)]);
 export const utilitySoundType=(id,phase)=>cardUtilityCueSpec(id,phase)?'card-utility:'+phase+':'+id:null;
 export function utilitySoundPlan(type){
  const m=/^card-utility:(charge|spend|transfer|discard|activate|effect|blocked):(.+)$/.exec(type||'');
@@ -97,6 +104,8 @@ export function utilityCuesForEvents(events=[],{viewer='A',directCharacter=false
  };
  for(const [i,e] of events.entries()){
   if(!e||!['A','B'].includes(e.who)||e.privateTo&&e.privateTo!==viewer)continue;
+  if(e.kind==='siphon-strike'&&e.totalSacrificed>0&&EXTRA_UTILITY_PLANS[e.cardId])add(e.cardId,'effect',e,i);
+  if(e.kind==='trap-reveal'&&e.cardId==='trap-fusion-denial'&&e.blockedCardId)add(e.cardId,'effect',e,i);
   if(e.kind==='energy-charge'&&ENERGY_CARD_BY_ID[e.cardId])add(e.cardId,'charge',e,i);
   // Strategy 32 really transfers only the listed revealed Energy cards.
   if(e.kind==='counter-effect'&&e.family==='T09'&&e.phase==='apply'&&e.action==='energy-transfer')add(e.triggerCardId,'transfer',e,i);

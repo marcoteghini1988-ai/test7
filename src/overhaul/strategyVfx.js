@@ -22,6 +22,8 @@ const profiles={
 };
 const sysMeta={command:[0x46f1d8,286],weapons:[0xffac5f,168],generator:[0x4bbdff,237],bridge:[0xa58bff,366]};
 export function strategyEffectProfile(id,event={}){
+ if(id==='atk-siphon-e'||id==='atk-siphon-l'){const each=id.endsWith('-l');return {id,family:each?'siphon-each':'siphon-split',motion:'siphon',color:each?0xff4e63:0xcd89fa,frequency:each?94:143,haptic:[],utilityAudio:true};}
+ if(id==='trap-fusion-denial')return {id,family:'fusion-denial',motion:'fusion-denial',color:0xbf76ff,frequency:286,haptic:[],utilityAudio:true,suppressCardReveal:true};
  if(!isOverhaulStrategy(id)&&id!==STRATEGY_INHERITANCE_CANDIDATE.id)return null;
  const m=/^strategy-(\d{2})(?:-([crel]))?$/.exec(id||'');
  if(m){const p=profiles[+m[1]];if(!p)return null;return {id,family:p[0],motion:p[1],color:p[2],frequency:p[3],haptic:p[4],number:+m[1],tier:m[2]||null,returning:event.kind==='strategy-return'};}
@@ -32,9 +34,11 @@ export function strategyEffectProfile(id,event={}){
  if(system){const [col,f]=sysMeta[system[1]],minus=system[2]==='minus',tier='crel'.indexOf(system[3])+1;return {id,family:system[1]+'-'+system[2],motion:system[1]+'-'+system[2],system:system[1],minus,color:minus?0xff745c:col,frequency:(minus?f*.68:f)*(1+.065*tier),haptic:minus?[18+tier*5,24,10+tier*3]:[10,20,16+tier*5],tier};}
  return null;
 }
-export function isStrategyPresentationCard(id){return !!strategyEffectProfile(id);}
+export function isStrategyPresentationCard(id){return id!=='trap-fusion-denial'&&!!strategyEffectProfile(id);}
 export function isVisualStrategyEvent(event){
  if(!event?.cardId||!strategyEffectProfile(event.cardId,event))return false;
+ if(event.cardId==='trap-fusion-denial')return event.kind==='trap-reveal'&&!!event.blockedCardId?.startsWith('fusion-ship-');
+ if(event.cardId==='atk-siphon-e'||event.cardId==='atk-siphon-l')return event.kind==='siphon-strike'&&event.totalSacrificed>0;
  if(event.kind==='fusion')return event.cardId.startsWith('fusion-ship-');
  if(event.kind==='field-reset')return event.cardId==='sys-black-hole';
  return ['strategy','strategy-return'].includes(event.kind);
@@ -52,6 +56,8 @@ export function strategyPresentationEvents(events=[]){
 }
 export function strategyEventDuration(e){
  if(e?.cardId===STRATEGY_INHERITANCE_CANDIDATE.id)return 3900;
+ if(e?.kind==='siphon-strike')return 3400;
+ if(e?.cardId==='trap-fusion-denial')return 2050;
  if(e?.kind==='fusion')return 3300;
  if(e?.kind==='field-reset')return 3400;
  if(e?.cardId?.startsWith('sys-'))return 2750;
@@ -99,7 +105,7 @@ export function strategyPresentationPlan(event,viewer='A'){
  // Non-command legacy events cannot pretend an effect was applied.
  const targetSide=event.targetSide||((pr.minus)?(who==='A'?'B':'A'):who);
  return {...scene,who,viewer,profile:pr,eventCardId:event.cardId,duration,targetSide,
-  system:pr.system,escortSlot:event.escortSlot,returning:event.kind==='strategy-return',revealOnly:!!event.revealOnly,
+  system:pr.system,escortSlot:event.escortSlot,sourceSlot:event.sourceSlot,donors:pr.motion==='siphon'?(event.sacrifices||[]).filter(s=>s.cost>0):[],impacts:pr.motion==='siphon'?(event.targets||[]):[],blockedFusion:pr.motion==='fusion-denial'?event.blockedCardId:null,returning:event.kind==='strategy-return',revealOnly:!!event.revealOnly,
   routes:routes.filter(r=>r.id).map((r,i)=>{
    const hidden=privateRoute(r,event,viewer);
    return {...r,id:hidden?null:r.id,key:r.key||'move-'+i,hidden,owner:who,ordinal:i};
