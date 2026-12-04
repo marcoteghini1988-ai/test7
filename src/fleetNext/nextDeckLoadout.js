@@ -2,7 +2,7 @@
 // Non riattiva mai le vecchie carte ritirate o il mazzo storico archiviato.
 // La selezione è conservata separatamente dall'inventario schema 4.
 import {card,cardCopyLimit,eligibleExclusives} from './rules.js';
-import {ELEMENTAL_COUNTER_BY_ID,ELEMENTAL_COUNTER_CARDS} from './counterElementalCards.js';
+import {ELEMENTAL_COUNTER_BY_ID,ALL_COUNTER_CARDS} from './counterElementalCards.js';
 import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,energyIdForRarity} from './energyCards.js';
@@ -148,7 +148,7 @@ export function evolveNextWeaponWithDuplicates(inventory,id){
 export const counterNextRarity=id=>{
  const source=ELEMENTAL_COUNTER_BY_ID[id];
  const next={Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[source?.rarita];
- return ELEMENTAL_COUNTER_CARDS.find(c=>c.counterFamily===source?.counterFamily&&c.rarita===next)||null;
+ return ALL_COUNTER_CARDS.find(c=>c.counterFamily===source?.counterFamily&&c.rarita===next)||null;
 };
 export function evolveNextCounterWithDuplicates(inventory,id){
  const source=ELEMENTAL_COUNTER_BY_ID[id];
@@ -159,4 +159,4 @@ export function evolveNextCounterWithDuplicates(inventory,id){
 }
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,...FUSION_SHIP_CARDS,...FUSION_DENIAL_TRAPS,
- ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ELEMENTAL_COUNTER_CARDS]);
+ ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);

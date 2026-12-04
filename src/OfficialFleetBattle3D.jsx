@@ -27,7 +27,7 @@ import {chooseCampaignMotherRival} from './campaignMotherRival.js';
 import {claimOfficialLiveVictoryRewards} from './officialLiveRewardClaims.js';
 import {card,cardRole,cardPreviewFacePath as cardFacePath,FLEET_TURN_SECONDS} from './fleetNext/rules.js';
 import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
-import {cardVisualFamily,cardCategoryLabel} from './fleetNext/cardCategory.js';
+import {cardVisualFamily,cardCategoryLabel,counterRestrictionCategory} from './fleetNext/cardCategory.js';
 import {WEAPON_PRINT_CANDIDATE_BY_ID,WEAPON_STRATEGIC_PRINT_BY_ID}
  from './fleetNext/weaponRarityEvolutions.js';
 import {isMaxSupportLevel} from './fleetNext/supportProgression.js';
@@ -809,6 +809,7 @@ export default function OfficialFleetBattle3D({
    selectedCardIds:chosenCards.map(i=>player.hand[i])});
   if(effectReason)return effectReason;
   if(!chosenCards.includes(index)){
+   if(battle.sides.B.defenses?.some(d=>d.counterFamily==='D22'&&(d.untilPly==null||d.untilPly>battle.ply))&&chosenCards.some(i=>counterRestrictionCategory(card(player.hand[i]),cardRole(player.hand[i]))===counterRestrictionCategory(card(type),role)))return 'Restrizione tattica: una sola carta per categoria';
    const unlimited=type==='strategy-40'||chosenCards.some(i=>player.hand[i]==='strategy-40');
    const due=player.falco?.pending?.releasePly<=battle.ply;
    const cancelling=chosenCards.some(i=>player.hand[i]==='nx-r01-09')||type==='nx-r01-09';

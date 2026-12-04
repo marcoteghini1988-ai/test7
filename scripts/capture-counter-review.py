@@ -16,11 +16,14 @@ cases = [
  ("counter-d07-l","freeze"),("counter-d08-e","restore"),("counter-d09-l","shock"),
  ("counter-d10-l","wall-damage"),("counter-d11-l","deflect"),("counter-d12-e","reveal"),
  ("counter-d13-l","seal"),("counter-d14-c","armor"),("counter-d15-l","illusion-hit"),
+ ("counter-d04-e","adapt"),("counter-d05-e","decay"),("counter-d05-l","decay"),
+ ("counter-d17-c","progressive-deflect"),("counter-d17-r","progressive-deflect"),("counter-d17-e","progressive-deflect"),("counter-d17-l","progressive-deflect"),
+ ("counter-d22-e","restrict"),("counter-d23-c","regenerate"),("counter-d23-r","regenerate"),("counter-d23-e","regenerate"),("counter-d23-l","regenerate"),
 ]
 def shown_card(event, expected):
  face=event.locator('[data-counter-source-card="'+expected+'"]')
  face.wait_for(state="visible",timeout=3000)
- return face.evaluate("""e=>({source:e.dataset.counterSourceCard,trigger:e.querySelector('[data-trigger-card]')?.dataset.triggerCard||null,loaded:[...e.querySelectorAll('img')].every(im=>im.complete&&im.naturalWidth>0)})""")
+ return face.evaluate("""async e=>{const imgs=[...e.querySelectorAll('img')];for(let i=0;i<8&&!imgs.every(im=>im.complete&&im.naturalWidth>0);i++)await new Promise(r=>setTimeout(r,75));return {source:e.dataset.counterSourceCard,trigger:e.querySelector('[data-trigger-card]')?.dataset.triggerCard||null,loaded:imgs.every(im=>im.complete&&im.naturalWidth>0)};}""")
 def main():
  p=argparse.ArgumentParser()
  p.add_argument("--url",default="http://127.0.0.1:5173")
@@ -67,7 +70,7 @@ def main():
     if card=="counter-d08-e":
      hide=page.locator('[data-counter-effect="D08"][data-counter-action="hide"][data-counter-stage="card"]')
      hide.wait_for(state="visible",timeout=20000);extra_capture.append(("hide",time.monotonic()-started))
-    phase={"burn":"apply","freeze":"apply","restore":"release","shock":"apply","wall-damage":"prevent","deflect":"prevent","reveal":"reveal","seal":"apply","armor":"prevent","illusion-hit":"prevent"}[action]
+    phase={"burn":"apply","freeze":"apply","restore":"release","shock":"apply","wall-damage":"prevent","deflect":"prevent","reveal":"reveal","seal":"apply","armor":"prevent","illusion-hit":"prevent","adapt":"prevent","decay":"prevent","progressive-deflect":"prevent","restrict":"apply","regenerate":"apply"}[action]
     reaction=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"]')
     card_stage=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"][data-counter-stage="card"]')
     card_stage.wait_for(state="visible",timeout=50000)
@@ -91,6 +94,15 @@ def main():
     if missing or row["unloadedImages"]:raise Exception("Official assets missing: "+str(list(set(missing+row["unloadedImages"]))[:12]))
     row["verified"]=True
     page.wait_for_timeout(2000 if args.hq else 1100)
+    if family=="D22" and args.opponent:
+     try:
+      first=page.locator('[data-fleet-hand-index="0"]');second=page.locator('[data-fleet-hand-index="1"]')
+      first.wait_for(state="visible",timeout=10000);first.click(timeout=10000)
+      page.wait_for_timeout(300)
+      assert second.is_disabled(), "Second card in same category should be disabled"
+      row["sameCategoryBlocked"]=True
+      extra_capture.append(("restriction",time.monotonic()-started));page.wait_for_timeout(2000)
+     except Exception as e:row["restrictionError"]=str(e);row["verified"]=False
     if family=="D06":
      # After the real reaction has resolved, pass the player's next turn;
      # the burn tick is emitted by the engine at the enemy turn start.

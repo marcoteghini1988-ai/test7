@@ -21,3 +21,5 @@ export const cardCategoryLabel=(def,legacyRole)=>({
  support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'
 }[cardVisualFamily(def,legacyRole)]||'SPECIALE');
 export const cardCategoryColor=(def,legacyRole)=>CARD_CATEGORY_COLORS[cardVisualFamily(def,legacyRole)]||null;
+
+export const counterRestrictionCategory=(def,legacyRole)=>{const family=cardVisualFamily(def,legacyRole);return ['trap','defense','counter'].includes(family)?'counter':family;};

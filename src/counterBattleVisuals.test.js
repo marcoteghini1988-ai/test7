@@ -16,7 +16,7 @@ test('Every family is distinct and sequential; no old replay timing changes with
  const events=Object.entries(COUNTER_FAMILIES).map(([family,element])=>({kind:'counter-effect',family,element,phase:'activate',action:'activate',who:'A'}));
  assert.ok(events.every(isCounterEvent));
  const plain=fleetResolutionSequence([],[]);const flow=fleetResolutionSequence(events,[]);
- assert.equal(flow.counterActions.length,10);
+ assert.equal(flow.counterActions.length,Object.keys(COUNTER_FAMILIES).length);
  assert.equal(flow.counterActions[0].at,plain.durationMs);
  for(let i=1;i<flow.counterActions.length;i++)assert.ok(flow.counterActions[i].at>=flow.counterActions[i-1].at+flow.counterActions[i-1].duration);
  assert.ok(flow.durationMs>=flow.counterActions.at(-1).at+flow.counterActions.at(-1).duration);

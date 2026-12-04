@@ -17,7 +17,7 @@ export function activateElementalCounter(b,who,d,spec,order,events,emit){
  const side=b.sides[who],enemy=b.sides[other(who)];
  Object.assign(d,{counterFamily:spec.family,counterElement:spec.element,
   untilPly:spec.family==='D10'?null:spec.family==='D13'?b.ply+1:b.ply+2*spec.turns,
-  ownerWho:who});
+  ownerWho:who,activatedPly:b.ply});
  if(spec.family==='D08'){
   const candidates=(side.escorts||[]).filter(alive).filter(u=>!waterHidden(side,u,b.ply));
   const target=candidates.find(u=>u.id===order?.counterSupportId)||candidates[0];
@@ -34,11 +34,14 @@ export function activateElementalCounter(b,who,d,spec,order,events,emit){
  }else if(spec.family==='D06')d.burn=spec.burn;
  else if(spec.family==='D09')d.seconds=spec.seconds;
  else if(spec.family==='D11')d.threshold=spec.threshold;
+ else if(['D05','D17'].includes(spec.family))Object.assign(d,{reduction:spec.reduction,decay:spec.decay});
+ else if(spec.family==='D23')d.heal=spec.heal;
  event(b,events,emit,who,d,'activate','activate',{targetWho:who,targetId:d.targetId,
   targetKind:d.targetKind,targetSlot:d.targetSlot,remainingHp:d.wallHp,remaining:d.untilPly});
  if(spec.family==='D08'&&d.targetId)event(b,events,emit,who,d,'apply','hide',
   {targetWho:who,...supportFields(side.escorts.find(u=>u.id===d.targetId))});
  if(spec.family==='D13')event(b,events,emit,who,d,'apply','seal',{targetWho:other(who)});
+ if(spec.family==='D22')event(b,events,emit,who,d,'apply','restrict',{targetWho:other(who)});
  if(spec.family==='D14'&&d.targetId)event(b,events,emit,who,d,'apply','armor',
   {targetWho:who,targetId:d.targetId,targetKind:d.targetKind,targetSlot:d.targetSlot,amount:d.reduction});
  synchronizeRevealedTraps(b,events,emit);
@@ -114,6 +117,18 @@ export function counterPreventImpact(b,ctx,events,emit,defender,kind,unit,amount
   targetSlot:unit.slot,attackCardId:data.attackCardId};
  for(const d of activeElementalCounters(defender,b.ply)){
   if(amount<=0)break;
+  if(['D04','D05','D17'].includes(d.counterFamily)){
+   const before=amount,enemyTurn=Math.floor((b.ply-d.activatedPly+1)/2);
+   if(d.impactPly!==b.ply){d.impactPly=b.ply;d.impactCounts={};}
+   const targetKey=kind+':'+info.targetId;
+   const previous=d.impactCounts[targetKey]||0;
+   d.impactCounts[targetKey]=previous+1;
+   const reduction=d.counterFamily==='D04'?(previous>0?50:0):d.counterFamily==='D05'?Math.max(0,d.reduction-(Math.max(1,enemyTurn)-1)*d.decay):kind==='part'&&previous<enemyTurn?d.reduction:0;
+   if(reduction){
+    amount=Math.max(0,Math.round(amount*(100-reduction)/100));
+    if(before!==amount)event(b,events,emit,who,d,'prevent',d.counterFamily==='D04'?'adapt':d.counterFamily==='D05'?'decay':'progressive-deflect',{...info,amount:before-amount,reduction,enemyTurn,hitNumber:previous+1});
+   }
+  }
   if(d.counterFamily==='D11'&&amount<=d.threshold){
    event(b,events,emit,who,d,'prevent','deflect',{...info,amount});return 0;
   }
@@ -155,5 +170,20 @@ export function counterAfterImpact(b,ctx,events,emit,advanceTimedComponents,defe
    if(before>after)event(b,events,emit,who,d,'apply','shock',{targetWho:ctx.who,targetKind:'component',
     targetId:'command',amount:before-after,remaining:after,attackCardId:data.attackCardId});
   }
+ }
+}
+
+// Generic Counter D23 triggers once per successfully played Robot Attack, never per projectile.
+export function counterRobotPlayed(b,who,id,events,emit){
+ const owner=other(who),side=b.sides[owner];
+ for(const d of activeElementalCounters(side,b.ply,'D23')){
+  const units=[{kind:'part',unit:side.ships[0]},...(side.escorts||[]).map(unit=>({kind:'escort',unit}))],healedUnits=[];
+  for(const {kind,unit} of units){
+   if(!alive(unit)||waterHidden(side,unit,b.ply))continue;
+   const amount=Math.max(0,Math.min(unit.maxHp-unit.hp,Math.round(unit.maxHp*d.heal/100)));
+   if(!amount)continue;
+   unit.hp+=amount;healedUnits.push({kind,id:unit.id,slot:unit.slot,amount});
+  }
+  if(healedUnits.length)event(b,events,emit,owner,d,'apply','regenerate',{targetWho:owner,targetKind:'fleet',healedUnits,amount:healedUnits.reduce((n,u)=>n+u.amount,0),attackCardId:id});
  }
 }

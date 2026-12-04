@@ -2,9 +2,10 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {counterFamilyFromId,COUNTER_FAMILIES,otherSide} from './counterBattleVisuals.js';
 import {FleetPileCardFace} from './FleetDeckPiles.jsx';
 import {projectFleetSlots} from './fleetNext/battlePresentation.js';
-import {card} from './fleetNext/rules.js';
+import {card,cardPreviewFacePath} from './fleetNext/rules.js';
 import {cardTextName} from './cardTextPresentation.js';
 import {drawCounterVfxA,drawFrozenCounterSlot,COUNTER_VFX_A_ASSETS} from './counterVfxA.js';
+import {drawCounterVfxGeneric} from './counterVfxGeneric.js';
 import {drawCounterVfxB,COUNTER_VFX_B_ASSETS} from './counterVfxB.js';
 import {playSound} from './audio.js';
 import './CounterBattleEffects.css';
@@ -37,7 +38,7 @@ function measure(root,side,element,{hull=false}={}){
 }
 const fallback=side=>({x:225,y:side==='A'?525:265,w:115,h:90,art:null});
 function geometry(root,event){
- const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
+ const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D22'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
  const findFleet=who=>root.querySelector('[data-fleet-side="'+who+'"]');
  const fleet=findFleet(side),sourceFleet=findFleet(owner);
  const target=event.targetKind==='escort'?Array.from(fleet?.querySelectorAll('[data-combat-kind="escort"]')||[])
@@ -54,12 +55,13 @@ function geometry(root,event){
  }).filter(Boolean);
  const component=measure(root,side,root.querySelector('.f3d-vital-strip--'+side+' [data-counter-component="command"]'))||ship;
  const fleetUnits=Array.from(fleet?.querySelectorAll('.official-mother,[data-combat-kind="escort"]')||[])
-  .map(el=>measure(root,side,el,{hull:true})).filter(Boolean);
- return {ship,origin,weapon,slots,side,owner,component,fleetUnits,arena:{w:W,h:H}};
+  .map(el=>{const pos=measure(root,side,el,{hull:true});return pos?{...pos,id:el.dataset.combatId,kind:el.classList.contains('official-mother')?'part':'escort',slot:Number(el.dataset.combatSlot)}:null;}).filter(Boolean);
+ const allSlots=Array.from(root.querySelectorAll('[data-fleet-card-slot^="'+side+'-"]')).map(el=>measure(root,side,el)).filter(Boolean);
+ return {ship,origin,weapon,slots,allSlots,side,owner,component,fleetUnits,arena:{w:W,h:H}};
 }
 const asId=e=>e.family+'-'+e.phase+'-'+e.action;
 const isA=id=>['D06','D07','D08','D09','D10'].includes(id);
-const draw=(ctx,e,g,t)=>isA(e.family)?drawCounterVfxA(ctx,e,g,t,resources):drawCounterVfxB(ctx,e,g,t,resources);
+const draw=(ctx,e,g,t)=>e.element==='neutral'?drawCounterVfxGeneric(ctx,e,g,t,resources):isA(e.family)?drawCounterVfxA(ctx,e,g,t,resources):drawCounterVfxB(ctx,e,g,t,resources);
 
 function CanvasScene({event,persistent=false,onGeometry}){
  const ref=useRef(null),gref=useRef(null),eventRef=useRef(event),rootRef=useRef(null);
@@ -139,6 +141,7 @@ function CounterActivationCard({event}){
 export default function CounterBattleEffects({fx}){
  const events=fx?.counterActions||[],[active,setActive]=useState(-1),[stage,setStage]=useState('card');
  useEffect(()=>{
+  for(const e of events){if(e.cardId)getImage(cardPreviewFacePath(e.cardId));if(e.attackCardId)getImage(cardPreviewFacePath(e.attackCardId));}
   setActive(-1);setStage('card');const stamp=fx?.startedAt??performance.now();
   const elapsed=()=>performance.now()-stamp;
   const timers=events.flatMap((event,index)=>[

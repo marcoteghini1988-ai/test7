@@ -3,11 +3,17 @@ import argparse,json,subprocess,importlib.util
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 spec=importlib.util.spec_from_file_location('review',Path(__file__).with_name('compose-counter-vfx-review.py'));mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-p=argparse.ArgumentParser();p.add_argument('--own',required=True);p.add_argument('--opponent',required=True);p.add_argument('--out',required=True);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--own',required=True);p.add_argument('--opponent',required=True);p.add_argument('--out',required=True);p.add_argument('--generic',action='store_true');args=p.parse_args()
 root=Path(args.out).resolve();root.mkdir(parents=True,exist_ok=True)
 def rows(dir):return {r['id']:r for f in Path(dir).glob('*/results.json') for r in json.loads(f.read_text())}
 a,b=rows(args.own),rows(args.opponent)
-for ix,(card,(title,subtitle)) in enumerate(mod.NAMES.items()):
+names=mod.NAMES
+if args.generic:
+ names={'counter-d04-e':('CORAZZA ADATTIVA - Epica','Metà danno dal secondo impatto'),'counter-d05-e':('CORAZZA A DECADIMENTO - Epica','Riduzione 25 / 20 / 15 / 10 / 5%'),'counter-d05-l':('CORAZZA A DECADIMENTO - Leggendaria','Riduzione 30 / 25 / 20 / 15 / 10%'),'counter-d22-e':('RESTRIZIONE TATTICA - Epica','Una carta per categoria')}
+ for grade,label,reduction,heal in [('c','Comune',10,10),('r','Rara',30,12),('e','Epica',60,15),('l','Leggendaria',100,20)]:
+  names['counter-d17-'+grade]=('DEVIAZIONE PROGRESSIVA - '+label,f'Devia {reduction}% dei primi 1 / 2 / 3 colpi')
+  names['counter-d23-'+grade]=('RIGENERAZIONE REATTIVA - '+label,f'Recupera {heal}% HP per Robot Attack')
+for ix,(card,(title,subtitle)) in enumerate(names.items()):
  if not (a.get(card,{}).get('verified') and b.get(card,{}).get('verified')):continue
  clips=[]
  if (root/(card+".mp4")).exists():continue
