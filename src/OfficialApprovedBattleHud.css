@@ -186,7 +186,7 @@
 .es-math-scope .f3d-approved-layout .live-slot:not(.live-slot--occupied)[data-slot-role="personaggio"] {
  --slot-accent:#ee66e6;border:0;background:linear-gradient(150deg,#2a2031,#0b1019 65%);
 }
-.es-math-scope .f3d-approved-layout .live-slot:not(.live-slot--occupied)[data-slot-role="difesa"] {
+.es-math-scope .f3d-approved-layout .live-slot:not(.live-slot--occupied)[data-slot-role="counter"] {
  --slot-accent:#4de0ff;border:0;background:linear-gradient(150deg,#1b2a38,#0b1019 65%);
 }
 .es-math-scope .f3d-approved-layout .live-slot:not(.live-slot--occupied)[data-slot-role="trappola"] {
@@ -209,7 +209,7 @@
  mask-image:radial-gradient(ellipse at center,#000 54%,#000b 72%,transparent 98%);
 }
 .es-math-scope .f3d-approved-layout .live-slot[data-slot-role="personaggio"] .f3d-slot-category-symbol {background-position-x:61.8828%}
-.es-math-scope .f3d-approved-layout .live-slot[data-slot-role="difesa"] .f3d-slot-category-symbol {background-position-x:42.0013%}
+.es-math-scope .f3d-approved-layout .live-slot[data-slot-role="counter"] .f3d-slot-category-symbol {background-position-x:42.0013%}
 .es-math-scope .f3d-approved-layout .live-slot[data-slot-role="trappola"] .f3d-slot-category-symbol {background-position-x:98.552995%}
 .es-math-scope .f3d-approved-layout .f3d-slot-energy-symbol {
  position:absolute;left:9px;top:26px;width:40px;height:31px;color:#b7b1a8;

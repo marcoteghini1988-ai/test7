@@ -469,7 +469,7 @@ function OriginalFleetBar({side,unit,nickname,ply=0}){
  </div>;
 }
 function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
- const labels=['PERSONAGGIO','DIFESA','TRAPPOLA','STRATEGIA','STRATEGIA','ENERGIA'];
+ const labels=['PERSONAGGIO','COUNTER','COUNTER','STRATEGIA','STRATEGIA','ENERGIA'];
  return <div className={'live-slot-row live-slot-row--'+(side==='A'?'player':'enemy')}>
   {contents.map((entry,i)=>{
    const type=entry?.id,covered=!!entry?.hidden;
@@ -489,7 +489,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
     title={title+(i===5?' · '+cardTextRemainingEnergy(energyCharges):'')+(offline?' · Sistema distrutto':'')} data-offline={offline||undefined}
     data-energy-charge-count={energyCharges??undefined}
     data-fleet-card-slot={side+'-'+i} data-card-id={covered?undefined:type} data-card-source={covered?undefined:unit?.defenses?.find(d=>d.id===type)?.source} data-pending-card={entry?.pending||undefined}
-    data-slot-role={i===0?'personaggio':i===1?'difesa':i===2?'trappola':i===5?'energia':'attacco'}
+    data-slot-role={i===0?'personaggio':i===1||i===2?'counter':i===5?'energia':'attacco'}
      data-family={covered?'defense':type?(['weapon','strategy'].includes(cardVisualFamily(face,cardRole(type)))?cardVisualFamily(face,cardRole(type)):cardRole(type)):undefined}
      data-rarity={face?exclusiveRarityAtLevel(face,unit?.ships?.[0]?.level):undefined}>
     <svg className="f3d-slot-frame" viewBox="0 0 58 87" preserveAspectRatio="none" aria-hidden="true" focusable="false">

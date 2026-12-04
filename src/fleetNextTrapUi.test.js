@@ -31,3 +31,19 @@ test('Falsa scia usa lo slot Trappola coperto anche come carta selezionata',()=>
  assert.deepEqual(enemy[2],{hidden:true,pending:false});
  assert.equal(own[1],null);
 });
+
+test('Due coperte riempiono i Counter senza esporre identità',()=>{
+ const hidden={defenses:[trap,{...trap,id:'second-hidden'}]};
+ const own=projectFleetSlots(hidden,[],'A','A'), publicView=projectFleetSlots(hidden,[],'B','A');
+ assert.equal(own[1].id,'second-hidden');assert.equal(own[2].id,trap.id);
+ assert.deepEqual(publicView.slice(1,3),[{hidden:true,pending:false},{hidden:true,pending:false}]);
+});
+test('Due scoperte riempiono i Counter',()=>{
+ const open={defenses:[{id:'first-open',hidden:false},{id:'second-open',hidden:false}]};
+ assert.deepEqual(projectFleetSlots(open).slice(1,3).map(x=>x.id),['first-open','second-open']);
+});
+test('La rivelazione passiva pubblica il fronte senza mutare la modalità',()=>{
+ const revealed={defenses:[{...trap,publicRevealed:true}]};
+ assert.equal(projectFleetSlots(revealed,[],'B','A')[2].id,trap.id);
+ assert.equal(revealed.defenses[0].hidden,true);
+});

@@ -458,30 +458,20 @@ const livingEscorts=side=>(side.escorts||[]).filter(unitAlive);
 const weakest=items=>[...items].sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0]||null;
 const weakestPart=side=>weakest(side.ships[0].parts.filter(p=>!p.destroyed));
 const visiblePlayed=ids=>ids.filter(id=>!isTrapCard(card(id)));
-const defenseKind=def=>isTrapCard(def)?'trap':'defense';
 const activeDefenses=(side,ply)=>(side?.defenses||[]).filter(d=>d.untilPly==null||d.untilPly>ply);
-export function defenseSlotsAvailable(side,ply=0,kind=null){
+// Counter occupies two interchangeable slots; covered/open is a card mode,
+// not a capacity partition. Historical callers may still pass a mode.
+export function defenseSlotsAvailable(side,ply=0,_kind=null){
  if(!operational(side.ships[0],'generator'))return 0;
- const occupied=activeDefenses(side,ply);
- if(kind)return Math.max(0,1-occupied.filter(d=>(d.hidden?'trap':'defense')===kind).length);
- return Math.max(0,2-occupied.length);
+ return Math.max(0,2-activeDefenses(side,ply).length);
 }
-export function defenseCapacityReason(side,newDefenseCount=1,ply=0,kind=null){
- if(Array.isArray(newDefenseCount)){
-  const counts={defense:0,trap:0};
-  for(const item of newDefenseCount){const def=typeof item==='string'?card(item):item;if(def)counts[defenseKind(def)]++;}
-  for(const key of ['defense','trap']){
-   const error=defenseCapacityReason(side,counts[key],ply,key);if(error)return error;
-  }
-  return '';
- }
+export function defenseCapacityReason(side,newDefenseCount=1,ply=0,_kind=null){
+ if(Array.isArray(newDefenseCount))newDefenseCount=newDefenseCount.length;
  if(newDefenseCount<=0)return '';
- if(!operational(side.ships[0],'generator'))return 'Il Generatore distrutto disattiva Difesa e Trappola';
- const available=defenseSlotsAvailable(side,ply,kind);
+ if(!operational(side.ships[0],'generator'))return 'Il Generatore distrutto disattiva gli slot Counter';
+ const available=defenseSlotsAvailable(side,ply);
  if(newDefenseCount<=available)return '';
- if(kind==='trap')return 'Lo spazio Trappola è occupato: massimo una Trappola coperta';
- if(kind==='defense')return 'Lo spazio Difesa è occupato: massimo una Difesa scoperta';
- return available===0?'Gli spazi Difesa e Trappola sono occupati':'Hai spazio per una sola nuova carta Difesa o Trappola';
+ return available===0?'Entrambi gli slot Counter sono occupati':'Hai spazio per una sola nuova carta Counter';
 }
 function normalizeSide(side){
  for(const key of ['protections','reactions','charges','buffs','defenses','discard','machines','reserveEscorts'])side[key]??=[];
@@ -628,7 +618,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  const character=isCharacterCard(def);
  const terrain=terrainCode===undefined?battle?.terrain?.id:terrainCode;
  if(cardRole(def.id)==='defense'){
-  const capacity=defenseCapacityReason(side,1,battle?.ply??0,defenseKind(def));
+  const capacity=defenseCapacityReason(side,1,battle?.ply??0);
   if(capacity)return capacity;
  }
  if(character&&!characterSlotEnabled(side))return 'Plancia esaurita: slot Personaggio disattivato';

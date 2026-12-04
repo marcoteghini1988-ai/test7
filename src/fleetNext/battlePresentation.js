@@ -17,8 +17,9 @@ export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
  const defenses=side.defenses?.length?side.defenses:
   (side.defenseSlots||[]).map(id=>({id,hidden:isTrapCard(card(id))}));
  defenses.filter(entry=>entry?.id).forEach(entry=>{
-  const index=entry.hidden||isTrapCard(card(entry.id))?2:1;
-  if(!slots[index])slots[index]=visible(entry.id,index===2);
+  const hidden=entry.hidden||isTrapCard(card(entry.id));
+  const index=(hidden?[2,1]:[1,2]).find(i=>!slots[i]);
+  if(index!==undefined)slots[index]=visible(entry.id,hidden&&!entry.publicRevealed);
  });
  // Due slot Attacco e uno Energia; la pila effettiva resta illimitata.
  // Il terzo Attacco esistente si sovrappone al secondo slot senza cambiare le regole.
@@ -32,7 +33,7 @@ export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
  for(const id of chosenCards){
   const definition=card(id),role=cardRole(id);
   const energy=definition?.effectSpec?.type==='energy';
-  const positions=energy?[5]:role==='character'?[0]:role==='defense'?[isTrapCard(definition)?2:1]:
+  const positions=energy?[5]:role==='character'?[0]:role==='defense'?(isTrapCard(definition)?[2,1]:[1,2]):
    role==='terrain'||definition?.effectSpec?.type==='deployMachine'?[]:[3,4];
   const index=positions.find(i=>!slots[i]);
   if(index!==undefined)slots[index]=visible(id,isTrapCard(definition),true);

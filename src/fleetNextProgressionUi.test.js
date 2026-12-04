@@ -103,8 +103,7 @@ test('La plancia approvata mostra Personaggio, Difesa, Trappola, due Attacchi, E
  const slots=projectFleetSlots(side);
  const slotHtml=renderToStaticMarkup(React.createElement(Slots,{side:'A',contents:slots}));
  assert.equal((slotHtml.match(/data-slot-role="personaggio"/g)||[]).length,1);
- assert.equal((slotHtml.match(/data-slot-role="difesa"/g)||[]).length,1);
- assert.equal((slotHtml.match(/data-slot-role="trappola"/g)||[]).length,1);
+ assert.equal((slotHtml.match(/data-slot-role="counter"/g)||[]).length,2);
  assert.equal((slotHtml.match(/data-slot-role="attacco"/g)||[]).length,2);
  assert.equal((slotHtml.match(/data-slot-role="energia"/g)||[]).length,1);
  assert.equal((slotHtml.match(/>STRATEGIA</g)||[]).length,2);

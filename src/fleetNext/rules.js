@@ -124,7 +124,7 @@ export const TOTAL_CARD_COUNT = BASE_CATALOG_COUNT+PROGRESSION_CARD_COUNT+ENERGY
 export const FLEET_TURN_SECONDS = 30;
 export const FLEET_HAND_SIZE = 7;
 export const FLEET_MAX_PLAYED = 3;
-export const FLEET_SLOTS = Object.freeze({attack:3,defense:2,defenseVisible:1,trap:1,character:1,machine:2});
+export const FLEET_SLOTS = Object.freeze({attack:3,counter:2,defense:2,character:1,machine:2});
 // engine rimane riconosciuto per gli effetti storici, ma non è un vitale delle nuove madri.
 export const VITAL_KEYS = Object.freeze(['weapons','generator','bridge','command','engine']);
 export const VITAL_LABELS = Object.freeze({engine:'Motori',weapons:'Arsenale',command:'Centralina',generator:'Generatore',bridge:'Plancia'});
