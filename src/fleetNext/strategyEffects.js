@@ -1,3 +1,4 @@
+import {suspendZone} from './fieldRemoval.js';
 // Esecuzione delle Strategie numerate. Le carte hanno sempre una posizione
 // fisica: mano, mazzo, pila Energia, campo oppure scarti del proprietario.
 import {card,cardRole} from './rules.js';
@@ -118,29 +119,6 @@ function asVirtualWeapon(b,who,id,index){
   crystalPolarity:s.crystalPolarity||null,comboBonus:s.comboBonus||null,
   shotCount:s.shotCount||1,extraDamage:s.extraDamage||0,maxExtraShots:s.maxExtraShots||0,
   weaponProfile:s.weaponProfile||null,deployedPly:b.ply,untilPly:b.ply+1,destroyed:false};
-}
-function suspendZone(b,who,zone,tier,sourceCardId=null){
- const foe=b.sides[opponent(who)];
- const cards=zone==='weapons'?(foe.machines||[]).filter(m=>m.hp>0&&!m.destroyed):
-  zone==='character'?(foe.commander?[foe.commander]:[]):
-  (foe.defenses||[]).filter(d=>!!d.hidden===(zone==='traps'));
- if(zone==='weapons')foe.machines=foe.machines.filter(x=>!cards.includes(x));
- else if(zone==='character')foe.commander=null;
- else {foe.defenses=foe.defenses.filter(x=>!cards.includes(x));foe.defenseSlots=foe.defenses.map(d=>d.id);}
- const sources=new Set(cards.map(item=>item.source).filter(Boolean));
- const protections=foe.protections.filter(x=>sources.has(x.source));
- const reactions=foe.reactions.filter(x=>sources.has(x.source));
- foe.protections=foe.protections.filter(x=>!sources.has(x.source));
- foe.reactions=foe.reactions.filter(x=>!sources.has(x.source));
- if(tier===4){for(const item of cards){
-  const owner=item.strategyOriginalOwner||opponent(who);
-  const id=item.sourceCardId||item.id;
-  if(id&&!item.cardDiscarded)b.sides[owner].discard.push(id);
- }return cards;}
- foe.strategySuspensions??=[];
- foe.strategySuspensions.push({zone,cards,protections,reactions,sourceCardId,originActor:who,
-  returnAtPly:b.ply+2*tier,suspendedAtPly:b.ply});
- return cards;
 }
 // A set trap must not expose its identity through the replay or the DOM.
 function movedCards(cards,owner){

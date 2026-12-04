@@ -1,3 +1,4 @@
+import {suspendZone} from './fieldRemoval.js';
 import {thornLines} from './gravityThorn.js';
 import {phoenixCount,phoenixCopies} from './energyPhoenix.js';
 import {chargeElementalEnergy} from './elementalAbilities.js';
@@ -25,7 +26,7 @@ export const SUPPORT_SKILL_LABELS=Object.freeze({
  'normal-boost':'Aumento attacchi normali',
  'special-boost':'Aumento Attacco Speciale',
  'energy-discount':'Raffreddamento rapido',
- 'death-storm':'Tempesta alla distruzione',
+ 'death-storm':'Tempesta finale',
  'death-energy':'Conversione Energetica'
 });
 export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
@@ -42,7 +43,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'normal-boost':'Aumenta del 25% i colpi delle carte Robot Attack nella nuova modalità; nelle partite storiche rafforza il tiro normale.',
  'special-boost':'Aumenta percentualmente la potenza dell’Attacco Speciale della madre.',
  'energy-discount':'Nella nuova modalità riduce di un turno il raffreddamento dell’attacco potente (minimo un turno). L’Epica recupera una carta Energia in mano, la Leggendaria nello slot. Vale solo il bonus migliore. Nelle vecchie partite riduce il costo speciale di una carica.',
- 'death-storm':'Alla distruzione scatena fulmini che eliminano le Carte Personaggio e Attacco attive sul campo nemico.',
+ 'death-storm':'Alla distruzione i fulmini mandano il Personaggio e tutte le Robot Attack sul campo nemico negli scarti dei proprietari.',
  'death-energy':'Alla prima distruzione la Fenice crea nello slot Energia 2 carte Energia Comuni se Epica, 4 se Leggendaria, dell’elemento primario della Madre.'
 });
 // Ogni riga corrisponde alle due copie base di una famiglia. Effetti ripetuti
@@ -167,12 +168,13 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
     const enemy=b.sides[who==='A'?'B':'A'];
     const previousAttacks=(enemy.attackSlots||[]).filter(Boolean);
     const commander=enemy.commander;
-    if(commander){enemy.discard.push(commander.id);enemy.commander=null;}
+    const robots=suspendZone(b,who,'weapons',4);
+    if(commander)suspendZone(b,who,'character',4);
     enemy.attackSlots=[];
     enemy.stagedComboCards=[];
     events.push(note(b,who,'support-death',e.name+
-     ' scatena una pioggia di fulmini: Personaggio e Attacchi avversari distrutti',
-     {skillId:'death-storm',clearedAttacks:previousAttacks.length,
+     ' scatena Tempesta finale su Personaggio e Robot Attack avversari',
+     {skillId:'death-storm',clearedAttacks:robots.length||previousAttacks.length,
       clearedCharacter:!!commander}));
    }
    if(idsFor(e).includes('death-energy')){

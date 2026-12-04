@@ -1,3 +1,4 @@
+import {titanArt} from './fleetNext/stormTitan.js';
 import {thornArt} from './fleetNext/gravityThorn.js';
 import {eclipseArt} from './fleetNext/sacrificialEclipse.js';
 import {phoenixArt} from './fleetNext/energyPhoenix.js';
@@ -25,6 +26,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='E03')return phoenixArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='L01')return eclipseArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='L02')return thornArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='L03')return titanArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);

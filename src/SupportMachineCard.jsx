@@ -1,3 +1,4 @@
+import {titanArt,titanLines} from './fleetNext/stormTitan.js';
 import {thornArt,thornLines} from './fleetNext/gravityThorn.js';
 import {eclipseArt,eclipseLines} from './fleetNext/sacrificialEclipse.js';
 import {phoenixArt,phoenixLines} from './fleetNext/energyPhoenix.js';
@@ -18,7 +19,8 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
  const eclipse=model==='L01';
  const thorn=model==='L02';
- if(eclipse||thorn)rarity='Leggendaria';
+ const titan=model==='L03';
+ if(eclipse||thorn||titan)rarity='Leggendaria';
  const phoenix=model==='E03';
  if(phoenix&&rarity!=='Leggendaria')rarity='Epica';
  const nebula=model==='E01';
@@ -35,8 +37,16 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=thorn?thornArt:eclipse?eclipseArt:phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=thorn?[
+ const art=titan?titanArt:thorn?thornArt:eclipse?eclipseArt:phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=titan?[
+  [451,it?111:136,it?'TITANO DELLA TEMPESTA':'STORM TITAN'],
+  [731,82,it?'TERRA':'EARTH','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(9,level)],
+  [3443,92,it?'TEMPESTA FINALE':'FINAL STORM','#bcefff'],
+  ...titanLines(it).map((line,i)=>[3578+113*i,96,line,i===2?'#ffd690':'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:thorn?[
   [451,it?115:136,it?'SPINA GRAVITAZIONALE':'GRAVITY THORN'],
   [731,82,it?'GRAVITÀ':'GRAVITY','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

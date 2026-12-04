@@ -5,8 +5,8 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Due usano temporaneamente i propri
-disegni di catalogo, C04 conserva le viste dedicate.
+I 13 supporti restano indipendenti. L04 usa temporaneamente il proprio
+disegno di catalogo. C04 conserva le viste dedicate.
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Baluardo Eliovetro (support-model-c01) usa quattro carte EN/IT e otto viste.
@@ -47,6 +47,10 @@ dello scorpione di Gravità. Leggendaria, 174 HP. Se sopravvive a danni
 nemici, durante il prossimo turno di chi l’ha colpita, finché resta
 operativa, avvelena la Madre (0,07% dei suoi HP massimi al secondo) e
 ciascun supporto (0,10% dei propri). Arrotondamento al decimo ogni secondo.
+Titano della Tempesta (support-model-l03) usa la carta EN/IT e le viste
+del mammut di Terra. Leggendaria, 204 HP. Alla distruzione Tempesta finale
+manda il Personaggio e tutte le Robot Attack attive sul campo nemico
+negli scarti dei proprietari. Non tocca HP, Energie, Terreno o Counter.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 

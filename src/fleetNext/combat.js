@@ -5353,8 +5353,9 @@ export function sacrificeIndependentFleetSupport(battle,who,supportId,nowMs=Date
   !e||!(e.maxHp>0)||e.hp<e.maxHp*.8)
   return {ok:false,battle:timed.battle,events,reason:'Serve un supporto operativo con Sacrificio e almeno l’80% degli HP'};
  e.hp=0;e.destroyed=true;e.linked=false;
- // Una Fenice fusa sacrificata converte Energia come alla distruzione in battaglia.
- e.supportObservedHp=0;e.supportDeathResolved=!phoenixCopies(e);
+ // Sacrificing a fusion also triggers Energy Conversion or Final Storm.
+ e.supportObservedHp=0;
+ e.supportDeathResolved=!phoenixCopies(e)&&!e.supportSkillIds?.includes('death-storm');
  const mother=enemy.ships[0],rawDamage=Math.max(1,Math.ceil(mother.maxHp*.25));
  const damage=limitedMotherDamage(mother,rawDamage,b.ply);
  mother.hp=Math.max(0,mother.hp-damage);
