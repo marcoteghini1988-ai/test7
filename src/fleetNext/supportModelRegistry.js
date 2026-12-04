@@ -16,7 +16,7 @@ export const SUPPORT_MODEL_DESIGNS=Object.freeze([
  Object.freeze({"shipId":"L01","name":"Eclisse Sacrificale","role":"Sacrificio","skillId":"sacrifice","originSlot":1,"visualBrief":"Cervo meccanico di Luce con un’eclissi tra le corna. Può sacrificarsi per colpire subito la Madre avversaria.","templateMotherId":"L01","elementId":"radiant","rarita":"Leggendaria"}),
  Object.freeze({"shipId":"L02","name":"Spina Gravitazionale","role":"Veleno reattivo","skillId":"reactive-poison","originSlot":1,"visualBrief":"Scorpione meccanico di Gravità che avvelena il nemico se sopravvive al danno","templateMotherId":"C03","elementId":"gravity","rarita":"Leggendaria"}),
  Object.freeze({"shipId":"L03","name":"Titano della Tempesta","role":"Tempesta finale","skillId":"death-storm","originSlot":0,"visualBrief":"Mammut di basalto e bronzo che alla distruzione elimina Personaggio e Robot Attack nemici","templateMotherId":"L03","elementId":"mineral","rarita":"Leggendaria"}),
- Object.freeze({"shipId":"L04","name":"Arca Condensatrice","role":"Accumulo Fulmini","skillId":"capacitor","originSlot":1,"visualBrief":"Supporto che accumula cariche e scarica fulmini dopo tre turni","templateMotherId":"L04","elementId":"refrigerant","rarita":"Leggendaria"}),
+ Object.freeze({"shipId":"L04","name":"Arca Condensatrice","role":"Accumulo Fulmini","skillId":"capacitor","originSlot":1,"visualBrief":"Polpo meccanico di Acqua con tre condensatori che scaricano fulmini","templateMotherId":"L04","elementId":"refrigerant","rarita":"Leggendaria"}),
 ]);
 export const SUPPORT_MODEL_BY_SHIP_ID=Object.freeze(Object.fromEntries(
  SUPPORT_MODEL_DESIGNS.map(model=>[model.shipId,model])

@@ -5,8 +5,7 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. L04 usa temporaneamente il proprio
-disegno di catalogo. C04 conserva le viste dedicate.
+I 13 supporti restano indipendenti. Solo C04 conserva le viste precedenti.
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Baluardo Eliovetro (support-model-c01) usa quattro carte EN/IT e otto viste.
@@ -51,6 +50,11 @@ Titano della Tempesta (support-model-l03) usa la carta EN/IT e le viste
 del mammut di Terra. Leggendaria, 204 HP. Alla distruzione Tempesta finale
 manda il Personaggio e tutte le Robot Attack attive sul campo nemico
 negli scarti dei proprietari. Non tocca HP, Energie, Terreno o Counter.
+Arca Condensatrice (support-model-l04) usa la carta EN/IT e le viste
+del polpo di Acqua. Leggendaria, 180 HP. Se operativa accumula una carica
+a fine turno proprio anche con Passa. Alla terza scarica e riparte da zero.
+Danno base del 2,5% degli HP massimi della Madre avversaria e del 4,5%
+di quelli di ogni supporto nemico. Non consuma carte Energia.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 

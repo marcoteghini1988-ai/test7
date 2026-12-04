@@ -1,3 +1,4 @@
+import {ARK_CHARGES,arkLines} from './capacitorArk.js';
 import {suspendZone} from './fieldRemoval.js';
 import {thornLines} from './gravityThorn.js';
 import {phoenixCount,phoenixCopies} from './energyPhoenix.js';
@@ -36,7 +37,7 @@ export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
  'trap-silence':'Finché è operativo, blocca le trappole avversarie di rarità pari o inferiore alla propria. Restano coperte.',
  'terrain-half':'Dimezza la durata di una Carta Terreno giocata dall’avversario.',
  'terrain-immunity':'La madre ignora gli effetti negativi del Terreno ma conserva quelli positivi.',
- 'capacitor':'Accumula cariche a fine turno e rilascia una scarica di fulmini senza spari ordinari.',
+ 'capacitor':arkLines(true).join(' ')+' Non usa carte Energia.',
  'extra-draw':'A inizio del tuo turno pesca una carta extra tra le prime 1, 2, 3 o 4 secondo la rarità. Le altre vanno in fondo al mazzo.',
  'sacrifice':'Durante i tuoi 30 secondi puoi sacrificarla se ha almeno l’80% degli HP. Colpisce subito la Madre avversaria con danno base pari al 25% dei suoi HP massimi.',
  'reactive-poison':thornLines(true).join(' '),
@@ -263,7 +264,7 @@ export function resolveIndependentSupportOwnTurn(b,who){
  const side=b.sides[who],enemy=b.sides[who==='A'?'B':'A'],events=[];
  for(const e of livingSkillSupports(side,'capacitor',b.ply)){
   e.supportCharge=(e.supportCharge||0)+1;
-  if(e.supportCharge<3)continue;
+  if(e.supportCharge<ARK_CHARGES)continue;
   e.supportCharge=0;
   let motherDamage=0,supportDamage=0;
   for(const target of [enemy.ships[0],...(enemy.escorts||[])])

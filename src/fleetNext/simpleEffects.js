@@ -1,3 +1,4 @@
+import {ARK_CHARGES} from './capacitorArk.js';
 import {legendaryNebula,nebulaLines} from './nebulaShield.js';
 import {relayLines} from './ionRelay.js';
 import {binariaLines,twinChargeRarity} from './binaria.js';
@@ -303,6 +304,7 @@ export function describeEscortEffect(escort){
   const guard=lastGuard(escortRarity(escort));
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
    (id==='terrain-immunity'?nebulaLines(legendaryNebula(escort)?'Leggendaria':'Epica',true).join(' '):
+    id==='capacitor'?SUPPORT_SKILL_DESCRIPTIONS[id]+' Cariche accumulate '+(escort.supportCharge||0)+'/'+ARK_CHARGES+'.':
     id==='energy-discount'?relayLines(escortRarity(escort),true).join(' ')+
     ' Vale solo il Relè attivo di rarità più alta. Nelle partite storiche riduce il costo speciale di una carica.':
     id==='weapon-double'?binariaLines(twinChargeRarity(escort),true).join(' ')+
