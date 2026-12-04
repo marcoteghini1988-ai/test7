@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ENERGY_CARDS,
+import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ELEMENTAL_COUNTER_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
-import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,
+import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,evolveNextCounterWithDuplicates,counterNextRarity,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
  MAX_WEAPON_INVENTORY_COPIES} from './fleetNext/nextDeckLoadout.js';
 import {describeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
@@ -82,7 +82,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   }catch(e){setNotice('Acquisto non salvato: '+(e?.message||'Errore'));}
  }
  function evolveTerrain(id){
-  const result=NEXT_NEW_WEAPON_BY_ID[id]?
+  const result=card(id)?.counterMode?evolveNextCounterWithDuplicates(inventory,id):NEXT_NEW_WEAPON_BY_ID[id]?
    evolveNextWeaponWithDuplicates(inventory,id):
    card(id)?.effectSpec?.type==='energy'?
     evolveNextEnergyWithDuplicates(inventory,id):evolveNextTerrainWithDuplicates(inventory,id);
@@ -121,10 +121,10 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const isEnergy=c.effectSpec?.type==='energy';
   const isWeapon=!!NEXT_NEW_WEAPON_BY_ID[c.id];
   const maxOwned=isWeapon?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
-  const nextTerrainRarity=isElementalTerrain||isEnergy||isWeapon?
+  const nextTerrainRarity=c.counterMode?counterNextRarity(c.id)?.rarita:isElementalTerrain||isEnergy||isWeapon?
    {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
   const price=isEnergy&&c.rarita!=='Comune'?null:
-   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
+   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ELEMENTAL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={c.nome||c.name} large/>
    <strong>{cardTextName(c)}</strong>
@@ -248,8 +248,13 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {FUSION_SHIP_CARDS.map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>Trappola generica confermata · Interdizione di Fusione</h3>
-   <p style={small}>Coperta nello slot Trappola: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità Leggendaria confermata; acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>
+   <h3 style={{fontSize:13}}>COUNTER · categoria unica</h3>
+   <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Primo lotto approvato: 13 carte elementali. Prezzi e valori soggetti al bilanciamento finale.</p>
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:7}}>
+     {ELEMENTAL_COUNTER_CARDS.map(genericCardTile)}
+   </div>
+   <h4 style={{fontSize:12}}>Counter coperte · precedente carta ancora attiva</h4>
+   <p style={small}>Coperta in uno dei due slot Counter: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità Leggendaria confermata; acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {FUSION_DENIAL_TRAPS.map(genericCardTile)}
    </div>

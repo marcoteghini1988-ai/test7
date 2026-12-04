@@ -43,6 +43,10 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {...commandTexts[definition.id][lang],category:(lang==='it'?strategyIt:strategyEn).category,
    rarity:dictionaries[lang].rarities[definition.rarita]};
  }
+ if(definition.counterMode){
+  const lang=normalizeCardTextLocale(locale);
+  return {name:lang==='it'?definition.nome:definition.name,description:lang==='it'?definition.descriptionIt:definition.description,category:'COUNTER',rarity:dictionaries[lang].rarities[definition.rarita]};
+ }
  if(Object.hasOwn(robotAttackWords,definition.id))return {...robotAttackWords[definition.id][normalizeCardTextLocale(locale)],category:'ROBOT ATTACK'};
  if(shadowVariant(definition.id))return batchShadowWords(definition.id,normalizeCardTextLocale(locale));
  if(antilightVariant(definition.id))return shadowCardText(definition.id,normalizeCardTextLocale(locale));

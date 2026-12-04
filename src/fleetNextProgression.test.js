@@ -152,7 +152,7 @@ test('Configurazioni storiche e prerequisiti esclusivi seguono la stessa progres
 });
 
 test('Tutti gli slot esistono da subito; le carte tecniche restano coperte dai test, non equipaggiate in un mazzo manuale',()=>{
- assert.deepEqual(FLEET_SLOTS,{attack:3,defense:2,defenseVisible:1,trap:1,character:1,machine:2});
+ assert.deepEqual(FLEET_SLOTS,{attack:3,counter:2,defense:2,character:1,machine:2});
  const deck=deckFromCounts(TEST_DECK.carteGenerali);
  assert.equal(deck.length,40);
 

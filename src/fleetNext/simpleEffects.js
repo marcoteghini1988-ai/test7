@@ -1,3 +1,4 @@
+import {isElementalCounterSpec} from './counterElementalCards.js';
 import {isScythe,shearLines} from './windShear.js';
 import {ARK_CHARGES} from './capacitorArk.js';
 import {legendaryNebula,nebulaLines} from './nebulaShield.js';
@@ -28,7 +29,7 @@ import {ARK_ACTIONS} from './arkEngine.js';
 // Revisione dei testi dei fronti approvati; la progressione ha dati separati.
 export const SIMPLE_RULES_REVISION='simple-effects-v2-traps';
 export const EFFECT_TYPES=Object.freeze([
- 'power','pierce','multishot','protect','dodge','repair','regenerate','counter',
+ 'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter',
  'weaken','disarm','cleanse','exchange','recover','charge','energy','terrain','elementalTerrain','trap',
  'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
 ]);
@@ -92,6 +93,7 @@ const integer=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
 export function validateEffectSpec(spec){
  if(!spec||typeof spec!=='object'||Array.isArray(spec))return 'Effetto mancante';
  if(!EFFECT_TYPES.includes(spec.type))return 'Effetto non supportato: '+spec.type;
+ if(spec.type==='elementalCounter')return isElementalCounterSpec(spec)?null:'Counter elementale non valida';
  if(spec.type==='approvedStrategy'){
   const numbers=[...Array.from({length:12},(_,i)=>i+1),14,...Array.from({length:20},(_,i)=>i+21)];
   if(!numbers.includes(spec.number)||
@@ -237,6 +239,7 @@ export function describeEffect(card,level=1){
  const repeat=character?'Per 2 tuoi turni: ':'';
  const duration=character?'2 turni avversari':turns(s.turns);
  switch(s.type){
+  case 'elementalCounter':return card.descriptionIt;
   case 'power':return repeat+'Aggiunge '+s.amount+' potenza al tuo attacco.';
   case 'pierce':return repeat+'Il tuo attacco ignora '+s.amount+' '+(s.amount===1?'protezione':'protezioni')+' sui componenti.';
   case 'multishot':return repeat+'Il tuo attacco colpisce fino a '+s.targets+' componenti diversi.';

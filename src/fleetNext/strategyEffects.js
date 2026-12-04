@@ -150,7 +150,12 @@ export function restoreStrategyStates(b,who,{events,emit}={}){
     }
     side.commander=item;
    }else{
-    for(const occupying of side.defenses.filter(d=>!!d.hidden===!!item.hidden&&!entry.cards.includes(d))){
+    // Returning Counter cards have priority, but only evict if both shared
+    // slots are occupied. Prefer the newest non-returning card of the same mode.
+    while(side.defenses.length>=2){
+     const candidates=side.defenses.filter(d=>!entry.cards.includes(d));
+     const occupying=[...candidates].reverse().find(d=>!!d.hidden===!!item.hidden)||candidates.at(-1);
+     if(!occupying)break;
      side.defenses=side.defenses.filter(d=>d!==occupying);
      side.protections=side.protections.filter(x=>x.source!==occupying.source);
      side.reactions=side.reactions.filter(x=>x.source!==occupying.source);

@@ -190,14 +190,15 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     const target=special?combatTargetElement(root,shot):targetForShot(root,shot);
     if(!target)return [];
     const measured=special?boardHullPoint(target,board):point(target.getBoundingClientRect(),board);
-    const to=special?weaponContactPoint(measured,shot):measured;
+    const hullContact=special?weaponContactPoint(measured,shot):measured;
+    const to=shot.counterContact?{...hullContact,y:shot.counterContact.owner==='A'?424:218}:hullContact;
     const source=shot.cascadeTransfer?combatTargetElement(root,{...shot,
      targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
     if(shot.cascadeTransfer&&!source)return [];
     const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:weaponLaunchOrigin(shot);
     if(!from||!profile)return [];
     const start=shotStart+(shot.delayMs||0);
-    if(!profile.approved&&!shot.defenseBlocked){
+    if(!profile.approved&&!shot.defenseBlocked&&!shot.counterPrevented){
      target.classList.add('f3d-ship-hit');
      target.style.setProperty('--ship-hit-delay',start+profile.flightMs+'ms');
      hitTargets.add(target);

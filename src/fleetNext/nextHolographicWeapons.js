@@ -1,3 +1,4 @@
+import {waterHidden} from './counterElementalEffects.js';
 import {NEXT_BALANCED_BY_ID} from './nextBalancedWeapons.js';
 // Armi Luce. L'ologramma non entra in side.escorts né nel mazzo.
 const alive=u=>!!u&&u.hp>0&&!u.destroyed;
@@ -31,11 +32,11 @@ export function hologramRows(side,ply){
  const p=hologramProjection(side,ply);if(!p)return null;
  return p.positions.map((pos,slot)=>{
   const unit=pos.decoy?p.decoy:side.escorts.find(e=>e.id===pos.realId);
-  return alive(unit)?{key:pos.key,slot,unit,decoy:!!pos.decoy}:null;
+  return alive(unit)&&!waterHidden(side,unit,ply)?{key:pos.key,slot,unit,decoy:!!pos.decoy}:null;
  }).filter(Boolean);
 }
 export function hologramCombatEscorts(side,ply){
- const rows=hologramRows(side,ply);return rows?rows.map(r=>r.unit):(side.escorts||[]);
+ const rows=hologramRows(side,ply);return rows?rows.map(r=>r.unit):(side.escorts||[]).filter(u=>!waterHidden(side,u,ply));
 }
 export function hologramDisplayEscorts(side,ply){
  const rows=hologramRows(side,ply);if(!rows)return null;

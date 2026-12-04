@@ -59,6 +59,7 @@
 }
 .es-math-scope .fleet-pile-face[data-family="attack"] {--pile-card-color:#ee765d}
 .es-math-scope .fleet-pile-face[data-family="energy"] {--pile-card-color:#e9bd42}
+.es-math-scope .fleet-pile-face[data-family="counter"],
 .es-math-scope .fleet-pile-face[data-family="defense"] {--pile-card-color:#55cced}
 .es-math-scope .fleet-pile-face[data-family="trap"] {--pile-card-color:#ac73df}
 .es-math-scope .fleet-pile-face[data-family="character"] {--pile-card-color:#dc64e2}

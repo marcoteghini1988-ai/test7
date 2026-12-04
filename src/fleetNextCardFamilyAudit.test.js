@@ -175,7 +175,7 @@ test('TRAP_DIRECT_COMBAT_20261121: una trappola coperta occupa uno slot e non in
  assert.equal(result.battle.sides.A.defenses.filter(d=>d.hidden).length,1);
  assert.equal(result.battle.sides.B.ships[0].hp,before);
  const reason=defenseCapacityReason(result.battle.sides.A,1,result.battle.ply,'trap');
- assert.ok(reason,'Il secondo slot Trappola non esiste');
+ assert.equal(reason,'','Il secondo slot Counter accetta una Trappola');
  assert.equal(result.battle.sides.A.componentElapsedSeconds,20);
 });
 
