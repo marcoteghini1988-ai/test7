@@ -6,7 +6,7 @@ Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
 I 13 supporti restano indipendenti. Due usano temporaneamente i propri
-disegni di catalogo, due conservano le viste dedicate (C04, L02).
+disegni di catalogo, C04 conserva le viste dedicate.
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
 Baluardo Eliovetro (support-model-c01) usa quattro carte EN/IT e otto viste.
@@ -42,6 +42,11 @@ cervo di Luce. Leggendaria, 180 HP. SACRIFICA ORA si attiva solo su scelta
 durante i propri 30 secondi con almeno l’80% degli HP al tocco. Danno diretto
 immediato di base pari al 25% degli HP massimi della Madre nemica. Il timer
 prosegue. Passaggio e scadenza non attivano il sacrificio.
+Spina Gravitazionale (support-model-l02) usa la carta EN/IT e le viste
+dello scorpione di Gravità. Leggendaria, 174 HP. Se sopravvive a danni
+nemici, durante il prossimo turno di chi l’ha colpita, finché resta
+operativa, avvelena la Madre (0,07% dei suoi HP massimi al secondo) e
+ciascun supporto (0,10% dei propri). Arrotondamento al decimo ogni secondo.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
