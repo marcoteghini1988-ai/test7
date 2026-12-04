@@ -93,6 +93,7 @@ import './OfficialBattle3D.css';
 import './OfficialLiveBattle3D.css';
 import './OfficialFleetBattle3D.css';
 import './OfficialApprovedBattleHud.css';
+import './Fleet3DOptimizedBoard.css';
 import './FleetFlight.css';
 
 const LOADOUT_KEY='eclissi_card_fleet_v1';
@@ -1270,7 +1271,7 @@ export default function OfficialFleetBattle3D({
  const otherVisualCards=lastFx?.ordinaryCards||[];
  const otherShots=lastFx?.weaponShots||[];
  return <div className="es-math-scope live-viewport" ref={viewportRef} aria-busy={resolving}>
-  <div className="es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"
+  <div className={"es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"+(reviewFleet3D?" f3d-optimized-board":"")}
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
     '--official-category-symbols':'url("'+ASSET_ROOT+'/fleet-ui/category-symbols.png")',
     '--live-special-back':'url("'+OFFICIAL_SPECIAL_FIXED_BACK+'")'}}>
@@ -1308,6 +1309,14 @@ export default function OfficialFleetBattle3D({
     <OriginalSpecialSlots side="B" contents={enemySlots} upgrades={enemy.exclusiveUpgrades} unit={enemy}/>
     <OriginalSpecialSlots side="A" contents={playerSlots} upgrades={player.exclusiveUpgrades} inspectTrap={setHelp} unit={player}/>
    </div>
+   {reviewFleet3D&&<button type="button" className="f3d-shared-terrain" data-terrain-active={!!terrain}
+    aria-label={terrain?'Terreno condiviso · '+readableTerrain:'Slot Terreno condiviso · libero'}
+    onClick={()=>setHelp({terrainSlot:true})}>
+    {terrain&&battle.terrain?.cardId&&cardFacePath(battle.terrain.cardId)?
+     <img src={cardFacePath(battle.terrain.cardId)} alt=""/>:<span className="f3d-shared-terrain-icon" aria-hidden="true">◇</span>}
+    <span><small>TERRENO · CONDIVISO</small><strong>{terrain?readableTerrain:'Slot libero'}</strong></span>
+    <b aria-hidden="true">i</b>
+   </button>}
    <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='A'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='A'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
@@ -2195,7 +2204,7 @@ export default function OfficialFleetBattle3D({
     <button type="button" onClick={()=>setShowLog(false)}>CHIUDI</button>
     {battle.log.slice(-12).map((e,i)=><p key={i}>{fleetEventText(e)}</p>)}
    </div>}
-   {help&&<div className="f3d-escort-overlay" role="dialog" aria-label={help.rules?'Regole delle carte':help.boss?'Abilità del boss':help.trapId?'La tua trappola coperta':help.machine?'Macchina d’assalto':help.module?'Modulo montato':'Abilità scudiera'}>
+   {help&&<div className="f3d-escort-overlay" role="dialog" aria-label={help.terrainSlot?'Terreno condiviso':help.rules?'Regole delle carte':help.boss?'Abilità del boss':help.trapId?'La tua trappola coperta':help.machine?'Macchina d’assalto':help.module?'Modulo montato':'Abilità scudiera'}>
     <button type="button" onClick={()=>setHelp(null)} aria-label="Chiudi">×</button>
     {help.vital?<>
       <strong>{help.vital.name}</strong>
@@ -2206,7 +2215,11 @@ export default function OfficialFleetBattle3D({
        'Surriscaldamento: '+generatorCoolingOwnTurns(player)+' turni propri rimanenti':
       help.vital.status==='absent'?'Non installato':
       (help.vital.status==='off'?'FUORI USO':'ATTIVO')+' · '+help.vital.part?.hp+'/'+help.vital.part?.maxHp+' integrità'}</small>
-     </>:help.rules?<>
+     </>:help.terrainSlot?<>
+     <strong>{terrain?readableTerrain:'Terreno condiviso'}</strong>
+     <p>{terrain?cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description):'Nessuna carta Terreno attiva. Lo slot è unico e condiviso tra i due giocatori.'}</p>
+     {terrain&&<small>{battle.terrain?.expiresPly==null?'Attivo fino alla sostituzione':Math.max(0,battle.terrain.expiresPly-battle.ply)+' turni rimanenti'}</small>}
+    </>:help.rules?<>
      <strong>Regole delle carte</strong>
      {terrain&&<p><b>{readableTerrain}</b><br/>{cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description||TERRAIN_CATALOG[terrain]?.effectText)}</p>}
      {(battle.newGeneratorCombat?
