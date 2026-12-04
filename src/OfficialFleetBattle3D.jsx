@@ -589,7 +589,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,reviewRisanestro3D=false,reviewEnemyDelayMs=680,reviewFleet3D=false,reviewAutoSacrifice=false
+ bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,reviewRisanestro3D=false,reviewEnemyDelayMs=680,reviewFleet3D=false,reviewAutoSacrifice=false,reviewArena="classic"
 }){
  useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
@@ -1284,7 +1284,7 @@ export default function OfficialFleetBattle3D({
       current.scouting?.drawn===scouting.drawn?chooseScoutingCard(current,index,stamp):current);
     }}/>}
    <div className="space-back metal-arena live-background"  aria-hidden="true"
-    style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/arena_titanio_9x16.webp)'}}/>
+    style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/'+(reviewFleet3D&&reviewArena==='wide'?'arena_titanio_wide_preview.webp':'arena_titanio_9x16.webp')+')'}}/>
    {terrain&&TERRAIN_CATALOG[terrain]&&<div className="f3d-terrain-environment"
     key={'terrain-'+terrain} data-terrain={terrain} aria-hidden="true"
     style={{'--f3d-terrain-image':TERRAIN_CATALOG[terrain].kind==='elemental'?

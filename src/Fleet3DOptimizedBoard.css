@@ -18,3 +18,30 @@
 .es-math-scope .f3d-optimized-board .f3d-weapon-card-slots{top:534px}
 .es-math-scope .f3d-optimized-board .f3d-elemental-control:has(.f3d-generator-bar){left:108px;right:108px;bottom:154px;height:22px}
 .es-math-scope .f3d-optimized-board .f3d-elemental-control .f3d-generator-bar{font-size:8px;padding:1px 5px}
+
+/* Step 1: a shallower foreshortening, proportionally sized fleets,
+   and clearance between the front/rear models and card groups. */
+.es-math-scope .f3d-approved-layout.f3d-optimized-board{
+ --enemy-fleet-top:48px;--player-fleet-top:408px;
+ --enemy-slot-top:0px;--player-slot-top:188px;
+}
+.es-math-scope .f3d-optimized-board .f3d-slot-field{
+ top:130px;height:275px;left:28px;right:28px;
+ transform:perspective(2300px) rotateX(40deg);transform-origin:50% 100%;
+}
+.es-math-scope .f3d-optimized-board .f3d-shared-terrain{top:94px}
+.es-math-scope .f3d-optimized-board .live-slot .live-slot-role{transform:scaleY(1.22);font-size:7.1px;line-height:9px}
+.es-math-scope .f3d-optimized-board .live-slot .f3d-slot-category-symbol{top:8px}
+.es-math-scope .f3d-approved-layout.f3d-optimized-board .live-fighter--enemy .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.69)!important}
+.es-math-scope .f3d-approved-layout.f3d-optimized-board .live-fighter--player .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.76)!important}
+.es-math-scope .f3d-optimized-board .official-mother .fleet3d-model-slot--mother{inset:0 auto auto 25px;width:266px;height:162px}
+.es-math-scope .f3d-optimized-board .live-fighter--enemy .live-escort{top:35px}
+.es-math-scope .f3d-optimized-board .live-fighter--player .live-escort{top:19px}
+.es-math-scope .f3d-optimized-board .live-fighter--enemy .live-escort .fleet3d-model-slot--support{width:91px;height:91px;left:1px;top:-3px}
+.es-math-scope .f3d-optimized-board .live-fighter--player .live-escort .fleet3d-model-slot--support{width:104px;height:104px;left:-5px;top:-10px}
+.es-math-scope .f3d-optimized-board .f3d-weapon-card-slots{top:548px}
+.es-math-scope .f3d-optimized-board .fleet-card-piles{top:516px;transform:perspective(2300px) rotateX(40deg);height:90px}
+.es-math-scope .f3d-optimized-board .fleet-pile-label{transform:scaleY(1.22)}
+.es-math-scope .f3d-optimized-board .f3d-elemental-control:has(.f3d-generator-bar){bottom:143px}
+.es-math-scope .f3d-optimized-board .f3d-unit--selected{outline:none;box-shadow:none;}
+.es-math-scope .f3d-optimized-board .f3d-unit--selected:after{content:'';position:absolute;left:12%;right:12%;bottom:-8px;height:10px;border:1px solid #ffdf7a;border-radius:50%;box-shadow:0 0 5px #ffcc6590;pointer-events:none;z-index:1}

@@ -9,7 +9,7 @@ let singleton=null;
 const slots=new Set();const W=512,H=512;
 function createRenderer(){
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:true,powerPreference:'high-performance'});
- renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;
+ renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const room=new RoomEnvironment(),pmrem=new THREE.PMREMGenerator(renderer),env=pmrem.fromScene(room,.05);room.dispose();pmrem.dispose();
  renderer.autoClear=false;renderer.setScissorTest(true);
  let raf=0,last=0,frame=0;
@@ -24,7 +24,7 @@ function createRenderer(){
    s.bounds.setFromObject(s.model.group);
    const altitude=s.airborne?s.lift*(1+(s.reduced?0:Math.sin(t*1.9)*.11)):0;
    s.carrier.position.y=-s.bounds.min.y+altitude;
-   s.shadow.material.opacity=s.airborne?.60-(s.reduced?0:Math.sin(t*1.9)*.06):.86;
+   s.shadow.material.opacity=s.airborne?.35-(s.reduced?0:Math.sin(t*1.9)*.035):.52;
    s.shadow.scale.setScalar(s.airborne?1.05+(s.reduced?0:Math.sin(t*1.9)*.045):1);
    const angle=(s.side==='player'?Math.PI:0)+(s.detail?Math.sin(t*.48)*.72:Math.sin(t*.64)*.16+.035);
    const c=s.center,r=s.radius,dist=Math.max(5,r*4.7),pitch=Math.tan(s.pitchAngle)*dist;
@@ -39,20 +39,28 @@ function createRenderer(){
  return {renderer,env,destroy(){cancelAnimationFrame(raf);env.dispose();renderer.dispose();renderer.forceContextLoss();}};
 }
 export function registerFleet3DSlot(canvas,{kind,id,rarity,side,detail=false,onReady,onError,paused}){
- let model;try{model=createFleet3DModel(THREE,kind,id,rarity);if(!model)throw Error('Model not available');if(!singleton)singleton=createRenderer();const scene=new THREE.Scene();scene.environment=singleton.env.texture;scene.environmentIntensity=.63;
- scene.add(new THREE.HemisphereLight(0xc5deff,0x112637,.92));const key=new THREE.DirectionalLight(0xe7f3ff,1.85);key.position.set(-4,5,7);scene.add(key);const rim=new THREE.DirectionalLight(side==='enemy'?0xffb076:0x51d1ff,1.65);rim.position.set(4,2,-6);scene.add(rim);const fill=new THREE.DirectionalLight(0x4aa9e5,.45);fill.position.set(-2,-2,3);scene.add(fill);const carrier=new THREE.Group();carrier.add(model.group);scene.add(carrier);
+ let model;try{model=createFleet3DModel(THREE,kind,id,rarity);if(!model)throw Error('Model not available');if(!singleton)singleton=createRenderer();const scene=new THREE.Scene();scene.environment=singleton.env.texture;scene.environmentIntensity=.50;
+ scene.add(new THREE.HemisphereLight(0xc5deff,0x28323e,.82));const key=new THREE.DirectionalLight(side==='enemy'?0xffd8b7:0xd0eaff,1.65);scene.add(key);scene.add(key.target);
+ const rim=new THREE.DirectionalLight(side==='enemy'?0x82b6ff:0xf6c58e,.95);rim.position.set(4,3,-6);scene.add(rim);const fill=new THREE.DirectionalLight(0x7896bf,.32);fill.position.set(-2,1,3);scene.add(fill);const carrier=new THREE.Group();carrier.add(model.group);scene.add(carrier);
  model.update(0,0);model.group.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model.group),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
  if(!Number.isFinite(size.x)||size.length()<=0)throw Error('Empty geometry');const radius=size.length()/2,airborne=fleet3DMobility(kind,id)==='airborne',lift=airborne&&!detail?Math.max(size.y*.24,Math.max(size.x,size.z)*.14):0;
  const pitchAngle=kind==='mother'?(airborne?.43:.31):airborne?.24:.31;
  const originalCenter=center.clone();center.y-=b.min.y;center.y+=lift*.43;
+ // Coordinated single arena light in screen space, with true projected geometry shadows.
+ const mirror=side==='player'?-1:1;
+ key.position.set(center.x-mirror*radius*1.65,center.y+radius*3.8,center.z+mirror*radius*1.8);key.target.position.set(center.x,0,center.z);
+ key.castShadow=!detail;key.shadow.mapSize.set(512,512);key.shadow.camera.left=-radius*1.75;key.shadow.camera.right=radius*1.75;key.shadow.camera.top=radius*1.75;key.shadow.camera.bottom=-radius*1.75;key.shadow.camera.near=.01;key.shadow.camera.far=radius*12;key.shadow.bias=-.0007;key.shadow.normalBias=radius*.009;key.shadow.camera.updateProjectionMatrix();
+ model.group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=128;const g=shadowCanvas.getContext('2d'),gradient=g.createRadialGradient(64,64,0,64,64,64);
  gradient.addColorStop(0,'rgba(0,3,8,0.95)');gradient.addColorStop(airborne?.32:.66,'rgba(0,3,8,0.72)');gradient.addColorStop(1,'rgba(0,3,8,0)');g.fillStyle=gradient;g.fillRect(0,0,128,128);
  const shadowTexture=new THREE.CanvasTexture(shadowCanvas),shadowGeometry=new THREE.PlaneGeometry(size.x*(airborne?.98:.88),size.z*(airborne?1.03:.90)),shadowMaterial=new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,opacity:.8});
  const shadow=new THREE.Mesh(shadowGeometry,shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(originalCenter.x,-.008,originalCenter.z);shadow.renderOrder=-1;shadow.visible=!detail;scene.add(shadow);
 
+ const castGeometry=new THREE.PlaneGeometry(Math.max(size.x,size.z)*3.1,Math.max(size.x,size.z)*3.1),castMaterial=new THREE.ShadowMaterial({opacity:.56,depthWrite:false,transparent:true});
+ const castPlane=new THREE.Mesh(castGeometry,castMaterial);castPlane.rotation.x=-Math.PI/2;castPlane.position.set(originalCenter.x,-.003,originalCenter.z);castPlane.receiveShadow=true;castPlane.visible=!detail;castPlane.renderOrder=-2;scene.add(castPlane);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,Math.max(100,radius*20));
  const s={scene,model,carrier,airborne,lift,shadow,bounds:new THREE.Box3(),camera,canvas,ctx:canvas.getContext('2d'),kind,side,detail,size,center,radius,pitchAngle,span:size.y,ready:false,texturesReady:false,onReady,onError,paused,start:performance.now(),frames:0,reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,pulse:0};slots.add(s);applyFleetSurfaceArt(model,kind,id,rarity,b,side,kind==='mother'?(['C01','L01','L03'].includes(id)?.22:.57):id==='N00'?.10:.20).then(ok=>{s.texturesReady=true;canvas.parentElement.dataset.surfaceArt=String(ok);}).catch(()=>{s.texturesReady=true;});
- return {pulse(){s.pulse=performance.now();},dispose(){slots.delete(s);model.dispose();shadowGeometry.dispose();shadowMaterial.dispose();shadowTexture.dispose();if(!slots.size&&singleton){singleton.destroy();singleton=null;disposeFleetSurfaceArt();}}};
+ return {pulse(){s.pulse=performance.now();},dispose(){slots.delete(s);model.dispose();shadowGeometry.dispose();shadowMaterial.dispose();shadowTexture.dispose();castGeometry.dispose();castMaterial.dispose();key.shadow.map?.dispose();if(!slots.size&&singleton){singleton.destroy();singleton=null;disposeFleetSurfaceArt();}}};
  }catch(e){model?.dispose();canvas.parentElement.dataset.model3d='fallback';canvas.parentElement.dataset.modelError=String(e);onError?.(e);return {pulse(){},dispose(){}};}
 }
 export function fleet3DRendererStats(){return {contexts:singleton?1:0,slots:slots.size};}
