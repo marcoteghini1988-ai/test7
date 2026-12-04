@@ -1,0 +1,11 @@
+.es-math-scope .f3d-approved-layout .live-escort .risanestro-three-hull{position:absolute;left:-9px;top:-14px;width:112px;height:112px;display:block;pointer-events:none;transform:none!important;filter:none!important;overflow:visible;}
+.risanestro-three-host,.risanestro-webgl-canvas,.risanestro-three-fallback{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;object-fit:contain;}
+.risanestro-three-hull--detail{width:min(94vw,430px);aspect-ratio:1;position:relative;display:block;margin:auto;}
+.risanestro-three-fallback{filter:drop-shadow(0 4px 4px #0009);}
+/* The arena still has its native shadows and hover positioning; no flattening
+   is applied to the volumetric reconstruction. */
+.live-escort:has(.risanestro-three-hull) .f3d-craft-hover{animation:none!important;}
+.live-escort:has(.risanestro-three-hull) .f3d-flight-reactors,.live-escort:has(.risanestro-three-hull) .f3d-flight-floor-light{visibility:hidden;}
+.risanestro-heal-canvas{position:absolute;inset:0;width:100%;height:206px;z-index:9;pointer-events:none;overflow:visible;}
+.risanestro-heal-caption{position:absolute;z-index:10;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:800;color:#b1ffe8;text-shadow:0 0 8px #22ebc3,0 2px 2px #061d23;animation:risanestro-caption .95s ease-out both;}
+@keyframes risanestro-caption{0%{opacity:0;transform:translate(-50%,0)}25%{opacity:1}70%{opacity:.95}100%{opacity:0;transform:translate(-50%,-70%)}}

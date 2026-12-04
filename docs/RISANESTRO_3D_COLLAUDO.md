@@ -1,0 +1,11 @@
+# Prova Risanestro · vero modello 3D nella plancia ufficiale
+
+Il design delle carte e delle immagini fronte/retro approvate non è cambiato. Ricostruzione volumetrica originale: otto scocche in titanio perlato, nervature e bulloni, core sfaccettato anteriore, turbina posteriore rotante, sei tentacoli articolati con punta emissiva. La scena usa Three.js, materiali PBR e luce ambientale/direzionale; oscillazione e articolazioni sono realmente animate. Il modello è visibile da fronte/retro e in prospettiva obliqua. GLB statico della geometria di base incluso, modulo ottimizzato per il runtime con instancing.
+
+La prova si limita alla versione Comune di Risanestro. Nella plancia ufficiale, il flag di anteprima sostituisce l’immagine solo in questa prova; l'immagine approvata resta fallback. GPU: 14 draw call complessive incl. piano d'ombra, 120 istanze, 69.222 triangoli. Il carico sulla GPU reale del telefono va misurato prima della produzione generalizzata; il collaudo software non equivale a un benchmark mobile. Per l'estensione a tutte le unità, valutare un renderer unico condiviso per contenere le risorse invece di un renderer per macchina.
+
+L'abilità mantiene identica la meccanica ufficiale: quando il motore produce `regenerationPulse`, il core aumenta emissione, le particelle di riparazione fluiscono dal supporto alla Madre, si vede il valore HP realmente recuperato. No tick inventati o modifiche alle statistiche. I collaudi sono due partite controllate eseguite nel motore: A possiede Risanestro durante turno B e viceversa. Il turno avversario simulato resta aperto il tempo necessario per osservare i tick. Fronte/retro dettagliati registrati nello stesso modello runtime. Quattro registrazioni verificate, nessun errore pagina o asset, più build del progetto.
+
+Solo prototipo per approvazione visuale. Non pubblicare su main fino a conferma. Fusioni e Counter sospese non modificate. Prima di estendere, stabilire design dei modelli, qualità visiva, compatibilità telefono e metodo per ricostruire le future fusioni.
+
+Avvio: `npx vite --config vite.risanestro-review.config.mjs` e `/risanestro-review.html?view=own` / `?view=opponent`. Aggiungere `&detail=1` per il modello ravvicinato.
