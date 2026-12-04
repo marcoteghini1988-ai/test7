@@ -14,7 +14,7 @@ import {strategyUnavailable,applyApprovedStrategy,restoreStrategyStates} from '.
 import {PHASE1_CATALOG} from '../phase1FleetCatalog.js';
 import {buildFleetEscorts,FLEET_ESCORT_TRAITS} from '../fleetEscortSupports.js';
 import {createIndependentFleetEscorts,compatibleLegacyFusionCount} from './supportDeployment.js';
-import {livingSkillSupports,trapsSuppressed,terrainImmunity,protectedTerrainModifier,terrainHalf,
+import {livingSkillSupports,trapsSuppressed,terrainImmunity,protectedTerrainModifier,terrainHalf,applyWindShear,
  supportSkillFor,nativeSupportSlotFor,SUPPORT_SKILL_LABELS,
  effectiveSupportEnergyCost,supportNormalBoost,supportSpecialBoost,
  supportWeaponCardBoost,advanceIndependentSupportTime,
@@ -2969,7 +2969,10 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
  const expiry=b.ply+2*(s.turns||1);
  switch(s.type){
   case 'approvedStrategy':{
+   const priorTerrain=b.terrain;
    events.push(applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponents}));
+   if(def.effectSpec.number===27&&b.terrain&&b.terrain!==priorTerrain)
+    applyWindShear(b,events,emit,enforceDestroyedSystems);
    break;
   }
   case 'aurora':activateAuroraCard(b,who,def,ctx,events,order,ownPartId,token);break;
@@ -3223,12 +3226,13 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    }
    const definition=TERRAIN_CATALOG[b.terrain.id];
    const permanent=b.terrain.expiresPly==null;
-   at(definition.description+(permanent?' Effetto continuo finché viene sostituito o annullato.':' Vale per 3 round (o metà con supporto).'));
+   at(definition.description+(permanent?' Effetto continuo finché viene sostituito o annullato.':' Durata limitata.'));
    events.push(emit(b,who,'terrain-activate',definition.name+' entra in campo',{
     cardId:terrainCard,terrainId:b.terrain.id,elementId:definition.elementId||null,
     attackPercent:definition.attackPercent||0,defensePercent:definition.defensePercent||0,
     permanent
    }));
+   applyWindShear(b,events,emit,enforceDestroyedSystems);
    break;
   }
   default:throw new Error('Effetto non implementato: '+s.type);

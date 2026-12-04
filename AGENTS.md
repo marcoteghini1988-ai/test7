@@ -55,7 +55,10 @@ del polpo di Acqua. Leggendaria, 180 HP. Se operativa accumula una carica
 a fine turno proprio anche con Passa. Alla terza scarica e riparte da zero.
 Danno base del 2,5% degli HP massimi della Madre avversaria e del 4,5%
 di quelli di ogni supporto nemico. Non consuma carte Energia.
-Falce Spezzaterreni resta in sospeso.
+Falce Spezzaterreni C04 mantiene l’ID tecnico terrain-half nei salvataggi.
+Lama di vento sottrae 5/10/15/20 secondi alla Centralina avversaria
+alla prima carta Terreno attivata da chiunque in ciascun turno. La durata
+del Terreno resta invariata. Le nuove illustrazioni attendono approvazione.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
 ## Robot Attack, conversione delle carte Fuoco del 2 dicembre 2026

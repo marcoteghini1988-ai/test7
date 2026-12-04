@@ -1,3 +1,4 @@
+import {isScythe,shearLines} from './windShear.js';
 import {ARK_CHARGES} from './capacitorArk.js';
 import {legendaryNebula,nebulaLines} from './nebulaShield.js';
 import {relayLines} from './ionRelay.js';
@@ -304,6 +305,8 @@ export function describeEscortEffect(escort){
   const guard=lastGuard(escortRarity(escort));
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
    (id==='terrain-immunity'?nebulaLines(legendaryNebula(escort)?'Leggendaria':'Epica',true).join(' '):
+    id==='terrain-half'?(isScythe(escort)?shearLines(escortRarity(escort),true).join(' '):
+     'Dimezza la durata dei Terreni avversari a tempo.'):
     id==='capacitor'?SUPPORT_SKILL_DESCRIPTIONS[id]+' Cariche accumulate '+(escort.supportCharge||0)+'/'+ARK_CHARGES+'.':
     id==='energy-discount'?relayLines(escortRarity(escort),true).join(' ')+
     ' Vale solo il Relè attivo di rarità più alta. Nelle partite storiche riduce il costo speciale di una carica.':

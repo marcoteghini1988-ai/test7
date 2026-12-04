@@ -63,7 +63,7 @@ test('Trappole nemiche piazzabili ma inattive; immunità terreni e dimezzamento 
  assert.equal(trapsSuppressed(b,b.sides.B),false);
  assert.equal(b.sides.B.defenses.length,1);
  const half=battle('terrain-half'),immune=battle('terrain-immunity');
- assert.equal(terrainHalf(half.sides.A,0),true);
+ assert.equal(terrainHalf(half.sides.A,0),false);
  assert.equal(terrainImmunity(half.sides.A,0),false);
  assert.equal(terrainImmunity(immune.sides.A,0),true);
 });
