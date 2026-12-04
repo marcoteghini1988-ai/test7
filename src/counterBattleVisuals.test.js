@@ -39,3 +39,14 @@ test('Counter mitigation is synchronized with the corresponding real weapon cont
  assert.equal(s.actions[0].at,2950);
  assert.equal(s.actions[0].contact,2950);
 });
+
+test('Mixed activation and contact events never overwrite one another in the VFX lane',()=>{
+ const events=[
+  {kind:'counter-effect',family:'D06',element:'fire',phase:'activate',action:'activate',who:'A'},
+  {kind:'counter-effect',family:'D11',element:'wind',phase:'prevent',action:'deflect',who:'A',attackCardId:'robot'},
+  {kind:'counter-effect',family:'D10',element:'earth',phase:'prevent',action:'wall-damage',who:'A',attackCardId:'robot-2'},
+ ];
+ const s=counterVisualSequence(events,1000,[{cardId:'robot',who:'B',at:900},{cardId:'robot-2',who:'B',at:1400}]);
+ for(let i=1;i<s.actions.length;i++)assert.ok(s.actions[i].at>=s.actions[i-1].at+s.actions[i-1].duration);
+ assert.ok(s.durationMs>=s.actions.at(-1).at+s.actions.at(-1).duration);
+});

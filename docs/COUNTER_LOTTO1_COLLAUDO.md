@@ -3,6 +3,12 @@
 Non distribuire su main o rendere acquistabili le carte prima dell'approvazione dell'autore.
 Fonte: main al commit a6dffab185718d7b6fb1984f85489ffdf37636d3, più le modifiche isolate del ramo counter-preview.
 
+## Seconda revisione visuale - 4 dicembre 2026
+
+La prima versione sintetica delle animazioni è stata respinta dall’autore perché troppo schematica. Questa revisione sostituisce tutti e dieci gli effetti con compositing raster a particelle, materiali originali, texture di movimento, geometria ancorata alle sagome/slot reali, riflessi, luce di contatto e profondità. Fuoco: bruciatura volumetrica limitata sotto l’HUD; Ghiaccio: cristalli e brina sullo slot; Acqua: immersione della vera sagoma del Supporto; Fulmine: filamenti ramificati e luce sulla Centralina; Terra: barriera di basalto realistica con HP; Vento: turbolenza e deviazione del proiettile; Luce: scansione e vera carta rivelata; Gravità: lente e pressione sullo slot; Metallo: piastre in titanio renderizzate in 3D; Ombra: foschia e copia della vera sagoma che si dissolve al contatto. Le regole già confermate non cambiano. Il motore SFX usa il bus audio esistente e rispetta il mute.
+
+La nuova registrazione ad alta risoluzione usa sempre viewport e video 720×1352, con verifica del canvas effettivamente dipinto. Non presentare le vecchie animazioni come approvate.
+
 ## Contenuto
 
 - D06–D15: 10 famiglie di Counter scoperte, 13 carte (Fuoco C/R/E/L, nove altre famiglie).
@@ -12,14 +18,14 @@ Fonte: main al commit a6dffab185718d7b6fb1984f85489ffdf37636d3, più le modifich
 
 ## Riproduzione del collaudo
 
-- `node --test src/counterSharedSlots.test.js src/fleetNextTrapUi.test.js src/counterCardPresentation.test.js src/counterElementalEffects.test.js src/counterBattleVisuals.test.js src/fleetNextFusionDenialTrap.test.js src/fleetNextOfficialGeneratorCombat.test.js`: 55 test passati, 0 falliti.
+- `node --test src/counterSharedSlots.test.js src/fleetNextTrapUi.test.js src/counterCardPresentation.test.js src/counterElementalEffects.test.js src/counterBattleVisuals.test.js src/counterVfxAudio.test.js src/fleetNextFusionDenialTrap.test.js src/fleetNextOfficialGeneratorCombat.test.js`: 57 test mirati passati, 0 falliti (aggiunti test sequenzialità VFX e Foley).
 - `tsc -b`: superato.
 - `vite build` (build diretta): superato, 452 moduli; avviso preesistente di bundle grande. Il collaudo completo su main dopo il merge resta obbligatorio.
 - Anteprima browser: `vite --config vite.counter-review.config.mjs`, entry counter-review.html; scenario usa il motore e la vera plancia 3D mobile. `scripts/capture-counter-review.py` registra effettive giocate e reazioni del motore, non una simulazione grafica separata. Richiede Chromium/Playwright/ffmpeg e gli asset ufficiali nel checkout.
 
 ## Collaudo visivo 9:16
 
-13/13 casi verificati nel browser sulla plancia ufficiale; tutte le reazioni osservate, 0 errori JavaScript, 0 immagini mancanti/non caricate nei casi filmati. Video montato da 18 sequenze effettive, 40,88 secondi, inclusi tick Fuoco e immersione/riemersione Acqua. Il video e il PDF delle carte sono stati consegnati all’autore per approvazione.
+Seconda revisione: 13/13 casi verificati nel browser sulla plancia ufficiale, tutte le reazioni osservate e canvas effettivamente dipinto, 0 errori JavaScript e 0 immagini mancanti/non caricate. Video di 18 sequenze reali (49,91 secondi), 720×1418 a 30 fps con intestazione esterna alla plancia. Include i quattro tick Fuoco e immersione/riemersione Acqua. La registrazione è stata ripetuta con viewport/video coincidenti per eliminare problemi tecnici del primo tentativo ad alta risoluzione. Video consegnato all’autore per nuova approvazione; PDF dei fronti invariato.
 
 ## Regole di bilanciamento ancora aperte
 

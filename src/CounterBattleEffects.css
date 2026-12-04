@@ -1,74 +1,53 @@
-/* All visuals live inside the real official 450×800 arena. */
-.f3d-original-arena .counter-fx-event,.f3d-original-arena .counter-fx-scene{
+/* Textured, real-time raster VFX composited on the existing official arena.
+   Gameplay geometry is untouched. No decorative SVG or icon animations. */
+.f3d-original-arena .counter-fx-event,.f3d-original-arena .counter-scene,.f3d-original-arena .counter-real-canvas{
  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
 }
-.f3d-original-arena .counter-fx-event{z-index:30;animation:counter-visibility var(--counter-ms,.95s) ease both}
-.f3d-original-arena .counter-fx-scene{overflow:visible}
-.f3d-original-arena .counter-fx-persistent{z-index:18}
-.counter-fire-flame{filter:drop-shadow(0 0 2px #fa8c28);transform-box:fill-box;transform-origin:50% 100%;animation:counter-flame .42s alternate infinite ease-in-out;animation-delay:calc(var(--counter-index)*-.061s)}
-.counter-return-embers{stroke-dasharray:12 19;animation:counter-embers .8s linear both}
-.counter-ice-shard{transform-box:fill-box;transform-origin:50% 100%;animation:counter-crystal .5s both;animation-delay:calc(var(--counter-index)*.048s)}
-.counter-thaw .counter-ice-shard{animation:counter-thaw .6s both}
-.counter-wave{animation:counter-ripple .6s ease-in-out alternate infinite;animation-delay:calc(var(--counter-index)*-.13s)}
-.counter-submerge .counter-water-hull{animation:counter-submerge .88s ease both}
-.counter-emerge .counter-water-hull{animation:counter-emerge .88s ease both}
-.counter-bolt{animation:counter-bolt .12s steps(2,end) infinite alternate}
-.counter-lightning-branch{animation:counter-bolt .19s steps(2,end) infinite alternate;animation-delay:calc(var(--counter-index)*-.07s)}
-.counter-lightning-spark{animation:counter-bolt .24s steps(2,end) infinite alternate;animation-delay:calc(var(--counter-index)*-.04s)}
-.counter-stone-wall.counter-wall-raising .counter-stone-block{animation:counter-wall-rise .4s both;animation-delay:calc(var(--counter-index)*.016s)}
-.counter-stone-wall.counter-wall-collapse .counter-stone-block{animation:counter-wall-collapse .83s both;animation-delay:calc(var(--counter-index)*.007s)}
-.counter-wall-crack{animation:counter-crack .7s both}
-.counter-wind-streak{stroke-dasharray:50 30;animation:counter-air .44s linear both infinite;animation-delay:calc(var(--counter-index)*-.045s)}
-.counter-wind-projectile{animation:counter-deflect .95s linear both}
-.counter-light-scan{animation:counter-scan .82s both}
-.counter-gravity-press{animation:counter-press .52s ease both;animation-delay:calc(var(--counter-index)*.08s)}
-.counter-metal:not(.counter-metal-persistent) .counter-armor-plate{animation:counter-armor .55s cubic-bezier(.2,.5,.4,1) both;animation-delay:calc(var(--counter-index)*.09s)}
-.counter-metal-persistent{opacity:.65}
-.counter-shadow-image{transform-box:fill-box;transform-origin:center;animation:counter-shadow-image 1.15s both}
-.counter-shadow-persistent{opacity:.60}
-.counter-shadow-fog{animation:counter-shadow-fog 2.8s alternate infinite ease-in-out;animation-delay:calc(var(--counter-index)*-.39s)}
-.counter-shadow-smoke{animation:counter-shadow-smoke 1.05s both;animation-delay:calc(var(--counter-index)*.04s)}
-.counter-shadow-fragment{animation:counter-shadow-fragment .9s both;animation-delay:calc(var(--counter-index)*.012s)}
-.counter-reveal-slot{animation:counter-reveal-in .95s ease both;filter:drop-shadow(0 0 6px #ffe5a4)}
-.counter-reveal-slot .fleet-pile-face{width:100%;height:100%;position:relative;display:block}
+.f3d-original-arena .counter-fx-event{z-index:30}
+.f3d-original-arena .counter-residue{z-index:18}
+.f3d-original-arena .counter-real-canvas{display:block;image-rendering:auto}
+.f3d-original-arena .counter-ice-slot{position:absolute;inset:-4%;width:108%;height:108%;z-index:5;pointer-events:none}
 .f3d-original-arena .counter-submerged-support .f3d-craft-hover{visibility:hidden}
 .f3d-original-arena .counter-submerged-support .f3d-unit-target{display:none}
-.f3d-original-arena .counter-submerged-support::before{content:"";position:absolute;left:4%;right:4%;top:40%;height:40%;border-radius:50%;border:2px solid #51d3e8;background:radial-gradient(ellipse,#55d9ff60,#046f9c80);box-shadow:0 0 12px #23b9dd88;pointer-events:none}
-@keyframes counter-visibility{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
-@keyframes counter-flame{from{scale:.8 .8;opacity:.72}to{scale:1.1 1.15;opacity:1}}
-@keyframes counter-embers{from{stroke-dashoffset:70;opacity:.3}to{stroke-dashoffset:-20;opacity:1}}
-@keyframes counter-crystal{0%{scale:.2;opacity:0}100%{scale:1;opacity:1}}
-@keyframes counter-thaw{0%{opacity:1}100%{scale:1.3;opacity:0}}
-@keyframes counter-ripple{from{translate:0 -4px;opacity:.55}to{translate:0 8px;opacity:.9}}
-@keyframes counter-submerge{0%{translate:0 -13px;opacity:1}100%{translate:0 40px;opacity:0}}
-@keyframes counter-emerge{0%{translate:0 40px;opacity:0}100%{translate:0 -13px;opacity:1}}
-@keyframes counter-bolt{from{opacity:.48}to{opacity:1}}
-@keyframes counter-wall-rise{0%{translate:0 34px;opacity:0}100%{translate:0 0;opacity:1}}
-@keyframes counter-wall-collapse{0%{opacity:1;translate:0 0}35%{rotate:-5deg}100%{opacity:0;translate:0 calc(var(--collapse-dir)*43px);rotate:9deg}}
-@keyframes counter-crack{0%{opacity:0}45%{opacity:1}100%{opacity:.85}}
-@keyframes counter-air{from{stroke-dashoffset:120;opacity:.35}to{stroke-dashoffset:0;opacity:.85}}
-@keyframes counter-deflect{0%{transform:translate(var(--counter-wind-x),var(--counter-wind-y))}45%{transform:translate(calc(var(--counter-wind-x) + 80px),calc(var(--counter-wind-y) - var(--counter-wind-dir)*12px)) rotate(75deg)}100%{transform:translate(480px,calc(var(--counter-wind-y) - var(--counter-wind-dir)*25px)) rotate(90deg)}}
-@keyframes counter-scan{0%{translate:0 0;opacity:.2}80%{translate:0 var(--counter-slot-height);opacity:1}100%{opacity:0}}
-@keyframes counter-press{0%{translate:0 -18px;opacity:0}100%{translate:0 6px;opacity:1}}
-@keyframes counter-armor{0%{translate:calc((var(--counter-index) - 1.5)*17px) -22px;opacity:0}100%{translate:0 0;opacity:1}}
-@keyframes counter-shadow-image{0%{opacity:.98;translate:0 -2px}45%{opacity:.95;translate:8px -8px;scale:1.09}78%{opacity:.34;translate:13px -21px;scale:1.12}100%{opacity:0;translate:18px -37px;scale:1.2}}
-@keyframes counter-shadow-smoke{0%,16%{opacity:0}42%{opacity:.7}100%{opacity:0;translate:0 var(--dy)}}
-@keyframes counter-shadow-fog{from{translate:-9px -2px;opacity:.2}to{translate:10px 4px;opacity:.7}}
-@keyframes counter-shadow-fragment{0%{opacity:0;translate:0 0}27%{opacity:1}100%{opacity:0;translate:var(--dx) var(--dy);rotate:36deg}}
-@keyframes counter-reveal-flip{0%{opacity:0;transform:rotateY(90deg)}25%,80%{opacity:1;transform:rotateY(0)}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){
- .f3d-original-arena .counter-fx-event,.f3d-original-arena .counter-fx-scene *,.f3d-original-arena .counter-revealed-face{animation:none!important}
-}
-
-.f3d-original-arena .counter-ice-slot{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-
-@keyframes counter-reveal-in{0%{opacity:0}30%,90%{opacity:1}100%{opacity:0}}
+/* During a real hide/restore event the raster VFX animates the exact hull.
+   Do not display a second motionless hull underneath that animation. */
 .f3d-original-arena:has(.counter-fx-event[data-counter-action="hide"][data-counter-target-side="A"][data-counter-target-slot="0"]) [data-fleet-side="A"] .live-escort--0 .f3d-craft-hover,
 .f3d-original-arena:has(.counter-fx-event[data-counter-action="hide"][data-counter-target-side="A"][data-counter-target-slot="1"]) [data-fleet-side="A"] .live-escort--1 .f3d-craft-hover,
 .f3d-original-arena:has(.counter-fx-event[data-counter-action="hide"][data-counter-target-side="B"][data-counter-target-slot="0"]) [data-fleet-side="B"] .live-escort--0 .f3d-craft-hover,
-.f3d-original-arena:has(.counter-fx-event[data-counter-action="hide"][data-counter-target-side="B"][data-counter-target-slot="1"]) [data-fleet-side="B"] .live-escort--1 .f3d-craft-hover{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-action="hide"][data-counter-target-side="B"][data-counter-target-slot="1"]) [data-fleet-side="B"] .live-escort--1 .f3d-craft-hover,
+.f3d-original-arena:has(.counter-fx-event[data-counter-action="restore"][data-counter-target-side="A"][data-counter-target-slot="0"]) [data-fleet-side="A"] .live-escort--0 .f3d-craft-hover,
+.f3d-original-arena:has(.counter-fx-event[data-counter-action="restore"][data-counter-target-side="A"][data-counter-target-slot="1"]) [data-fleet-side="A"] .live-escort--1 .f3d-craft-hover,
+.f3d-original-arena:has(.counter-fx-event[data-counter-action="restore"][data-counter-target-side="B"][data-counter-target-slot="0"]) [data-fleet-side="B"] .live-escort--0 .f3d-craft-hover,
+.f3d-original-arena:has(.counter-fx-event[data-counter-action="restore"][data-counter-target-side="B"][data-counter-target-slot="1"]) [data-fleet-side="B"] .live-escort--1 .f3d-craft-hover{visibility:hidden}
+.f3d-original-arena .counter-revealed-face{
+ position:absolute;z-index:4;perspective:260px;transform-origin:center;overflow:hidden;
+ animation:counter-real-reveal var(--counter-ms,1400ms) cubic-bezier(.18,.75,.25,1) both
+}
+.counter-revealed-face .fleet-pile-face{width:100%;height:100%;position:relative;display:block}
+@keyframes counter-real-reveal{0%,18%{transform:rotateY(91deg);opacity:0;filter:brightness(1.8)}34%{transform:rotateY(-5deg);opacity:1;filter:brightness(1.45)}65%,100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
+/* Gravity physically settles the real covered card into its berth. */
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D13"][data-counter-action="seal"][data-counter-target-side="A"]) .live-slot[data-fleet-card-slot^="A-"].live-slot--covered,
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D13"][data-counter-action="seal"][data-counter-target-side="B"]) .live-slot[data-fleet-card-slot^="B-"].live-slot--covered{animation:counter-real-press var(--counter-ms,1400ms) cubic-bezier(.24,.82,.4,1) both}
+@keyframes counter-real-press{0%{translate:0 0;scale:1}25%{translate:0 2px;scale:1 .92;filter:brightness(.72)}45%,100%{translate:0 3px;scale:1 .87;filter:brightness(.74);box-shadow:inset 0 0 10px #000d}}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D08"][data-counter-owner="A"]) .counter-residue[data-counter-residue-family="D08"][data-counter-residue-owner="A"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D08"][data-counter-owner="B"]) .counter-residue[data-counter-residue-family="D08"][data-counter-residue-owner="B"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D10"][data-counter-owner="A"]) .counter-residue[data-counter-residue-family="D10"][data-counter-residue-owner="A"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D10"][data-counter-owner="B"]) .counter-residue[data-counter-residue-family="D10"][data-counter-residue-owner="B"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-owner="A"]) .counter-residue[data-counter-residue-family="D14"][data-counter-residue-owner="A"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-owner="B"]) .counter-residue[data-counter-residue-family="D14"][data-counter-residue-owner="B"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D15"][data-counter-owner="A"]) .counter-residue[data-counter-residue-family="D15"][data-counter-residue-owner="A"]{visibility:hidden}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D15"][data-counter-owner="B"]) .counter-residue[data-counter-residue-family="D15"][data-counter-residue-owner="B"]{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.counter-revealed-face,.live-slot{animation:none!important}}
 
-.counter-fire-glow{animation:counter-fire-glow .45s alternate infinite ease-in-out}
-.counter-fire-ember{animation:counter-ember-flight .55s both;animation-delay:calc(var(--counter-index)*.016s)}
-@keyframes counter-fire-glow{from{opacity:.64;scale:.95}to{opacity:1;scale:1.02}}
-@keyframes counter-ember-flight{0%,15%{opacity:0;scale:.6}40%,78%{opacity:1;scale:1.1}100%{opacity:0}}
+/* Contact illumination affects the actual hull/HUD rather than a free-floating
+   overlay alone. These filters are restrained so machine art remains legible. */
+.f3d-original-arena .counter-submerged-support > .f3d-flight-ground{visibility:hidden}
+.f3d-original-arena [data-weapon-actor]:has(.counter-ice-slot) .f3d-weapon-hull{filter:saturate(.58) brightness(1.04) drop-shadow(0 0 3px #a0edff66)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D06"][data-counter-action="burn"][data-counter-target-side="A"]) [data-fleet-side="A"] .official-mother .fleet-ship-img{filter:brightness(1.13) saturate(1.18) drop-shadow(0 0 9px #ff761f99)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D09"][data-counter-action="shock"][data-counter-target-side="A"]) .f3d-vital-strip--A [data-counter-component="command"]{filter:brightness(1.6) drop-shadow(0 0 6px #8de9ff)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="A"][data-counter-target-slot="0"]) [data-fleet-side="A"] .live-escort--0 .f3d-escort-hull{filter:brightness(1.17) contrast(1.08) drop-shadow(0 0 4px #c8f5ff70)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="A"][data-counter-target-slot="1"]) [data-fleet-side="A"] .live-escort--1 .f3d-escort-hull{filter:brightness(1.17) contrast(1.08) drop-shadow(0 0 4px #c8f5ff70)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D06"][data-counter-action="burn"][data-counter-target-side="B"]) [data-fleet-side="B"] .official-mother .fleet-ship-img{filter:brightness(1.13) saturate(1.18) drop-shadow(0 0 9px #ff761f99)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D09"][data-counter-action="shock"][data-counter-target-side="B"]) .f3d-vital-strip--B [data-counter-component="command"]{filter:brightness(1.6) drop-shadow(0 0 6px #8de9ff)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="B"][data-counter-target-slot="0"]) [data-fleet-side="B"] .live-escort--0 .f3d-escort-hull{filter:brightness(1.17) contrast(1.08) drop-shadow(0 0 4px #c8f5ff70)}
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="B"][data-counter-target-slot="1"]) [data-fleet-side="B"] .live-escort--1 .f3d-escort-hull{filter:brightness(1.17) contrast(1.08) drop-shadow(0 0 4px #c8f5ff70)}

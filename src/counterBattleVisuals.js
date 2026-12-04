@@ -6,9 +6,9 @@ export const COUNTER_FAMILIES=Object.freeze({
 });
 const knownFamily=e=>COUNTER_FAMILIES[e?.family]&&e.element===COUNTER_FAMILIES[e.family];
 export const isCounterEvent=e=>e?.kind==='counter-effect'&&knownFamily(e)&&!e.privateTo;
-export const counterEventDuration=e=>e?.phase==='activate'?920:e?.phase==='release'?800:
- e.family==='D10'&&['destroy','wall-damage'].includes(e.phase)?1050:
- e.family==='D08'||e.family==='D15'?1250:950;
+export const counterEventDuration=e=>e?.phase==='activate'?1050:e?.phase==='release'?1450:
+ e.family==='D10'&&['destroy','prevent'].includes(e.phase)?1550:
+ e.family==='D08'||e.family==='D15'?1850:e.family==='D06'?1500:1400;
 export function counterVisualSequence(events=[],offset=0,contacts=[]){
  let at=Math.max(0,offset),contactEnd=0;
  const used=new Map();
@@ -26,7 +26,10 @@ export function counterVisualSequence(events=[],offset=0,contacts=[]){
   if(!contact)at+=duration+90;
   return {...event,at:start,duration,contact:contact?.at};
  }).sort((a,b)=>a.at-b.at);
- return {actions,durationMs:actions.length?Math.max(at,contactEnd):0};
+ // Never let two independent Counter reactions overwrite the same visible
+ // canvas. Preserve exact contact timing whenever no earlier reaction occupies it.
+ let end=0;for(const action of actions){action.at=Math.max(action.at,end);end=action.at+action.duration+45;}
+ return {actions,durationMs:actions.length?Math.max(at,contactEnd,end):0};
 }
 // Full wall/wind mitigation stops the visual projectile at the barrier,
 // not at the undamaged hull. Shadow still contacts the replica at the hull.
