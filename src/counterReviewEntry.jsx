@@ -6,6 +6,7 @@ import './index.css';
 const query=new URLSearchParams(location.search);
 const selected=COUNTER_REVIEW_CASES.includes(query.get('case'))?query.get('case'):COUNTER_REVIEW_CASES[0];
 const capture=query.has('capture');
+const opponent=query.get('view')==='opponent';
 document.body.style.cssText='margin:0;background:#050a12;color:#d5f5ff;font-family:system-ui;';
 const root=document.querySelector('#root');
 root.style.cssText='display:flex;flex-direction:column;align-items:center;min-height:100vh;';
@@ -20,5 +21,5 @@ const view=document.createElement('div');
 view.style.cssText='width:min(100vw,900px);height:min(calc(100vh - 45px),1600px);min-height:700px;';
 root.append(view);
 createRoot(view).render(<OfficialFleetBattle3D key={selected} nickname="Player" opponentNickname="Opponent" gameMode="pvp"
- initialBattle={counterReviewBattle(selected)}
+ initialBattle={counterReviewBattle(selected,Date.now(),opponent)} reviewAutoPlayer={opponent}
  onExit={()=>{}} onResult={()=>{}}/>);

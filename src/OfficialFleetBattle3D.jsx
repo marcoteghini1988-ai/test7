@@ -582,7 +582,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null
+ bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false
 }){
  useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
@@ -737,14 +737,15 @@ export default function OfficialFleetBattle3D({
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
  useEffect(()=>{
-  if(!battle||battle.phase!=='playing'||battle.turn!=='B'||resolving)return;
+  if(!battle||battle.phase!=='playing'||(battle.turn!=='B'&&!(initialBattle&&reviewAutoPlayer))||resolving)return;
   const id=window.setTimeout(()=>{
-   const ai=autoFleetTurn(battle,'B');
-   const result=resolvePreparedFleetTurn(battle,'B',ai,Date.now());
+   const who=battle.turn;
+   const ai=autoFleetTurn(battle,who);
+   const result=resolvePreparedFleetTurn(battle,who,ai,Date.now());
    if(result.ok){
     showResult(result);
    }else setMessage(result.reason);
-  },Math.max(680,(battle.sides.B.provisionalHandFrozenUntilMs||0)-Date.now()+30));
+  },Math.max(680,(battle.sides[battle.turn].provisionalHandFrozenUntilMs||0)-Date.now()+30));
   return ()=>window.clearTimeout(id);
  },[battle?.ply,battle?.turn,battle?.phase,resolving]);
  useEffect(()=>{

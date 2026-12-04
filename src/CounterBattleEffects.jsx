@@ -128,10 +128,10 @@ function CounterActivationCard({event}){
  return <div className={'counter-activation-spotlight'+(trigger?' counter-activation-spotlight--pair':'')}
   data-counter-source-card={source.id} role="img" aria-label={'Counter attivata: '+cardTextName(source)}>
   <div className="counter-activation-heading">{reaction?'COUNTER ATTIVATA':'COUNTER GIOCATA'} · {event.who==='B'?'AVVERSARIO':'GIOCATORE'}</div>
-  {event.family==='D06'&&event.phase==='apply'&&!trigger&&<div className="counter-activation-context">ATTACCO DELLA MACCHINA MADRE AVVERSARIA</div>}
+  {event.family==='D06'&&event.phase==='apply'&&!trigger&&<div className="counter-activation-context">ATTACCO DELLA MACCHINA MADRE {event.who==='B'?'DEL GIOCATORE':'AVVERSARIA'}</div>}
   {event.family==='D06'&&event.phase==='tick'&&<div className="counter-activation-context">BRUCIATURA · {event.amount} HP</div>}
   <div className="counter-activation-cards">
-   {trigger&&<div className="counter-activation-figure" data-trigger-card={trigger.id}><small>CARTA AVVERSARIA</small><div className="counter-activation-front"><FleetPileCardFace id={trigger.id}/></div><b>{cardTextName(trigger)}</b></div>}
+   {trigger&&<div className="counter-activation-figure" data-trigger-card={trigger.id}><small>{event.who==='B'?'CARTA GIOCATORE':'CARTA AVVERSARIA'}</small><div className="counter-activation-front"><FleetPileCardFace id={trigger.id}/></div><b>{cardTextName(trigger)}</b></div>}
    <div className="counter-activation-figure"><small>{reaction?'RISPOSTA COUNTER':'CARTA COUNTER'}</small><div className="counter-activation-front"><FleetPileCardFace id={source.id}/></div><b>{cardTextName(source)}</b></div>
   </div>
  </div>;

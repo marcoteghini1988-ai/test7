@@ -26,6 +26,7 @@ def main():
  p.add_argument("--url",default="http://127.0.0.1:5173")
  p.add_argument("--out",default="artifacts/counter-review")
  p.add_argument("--case")
+ p.add_argument("--opponent",action="store_true")
  p.add_argument("--no-video",action="store_true")
  p.add_argument("--hq",action="store_true",help="Record high resolution and full VFX timing")
  args=p.parse_args()
@@ -45,17 +46,19 @@ def main():
    row={"id":card,"reaction":action,"observed":False}
    extra_capture=[]
    try:
-    page.goto(args.url+"/counter-review.html?case="+card+"&capture=1",wait_until="domcontentloaded",timeout=30000)
+    page.goto(args.url+"/counter-review.html?case="+card+"&capture=1"+("&view=opponent" if args.opponent else ""),wait_until="domcontentloaded",timeout=30000)
     hand=page.locator("[data-fleet-hand-index=\"0\"]")
     hand.wait_for(timeout=30000)
     if args.hq:page.locator('[data-counter-vfx-ready="true"]').wait_for(state="attached",timeout=30000)
-    assert hand.is_enabled(), "Counter disabled"
-    hand.click()
-    if card=="counter-d13-l":page.locator("[data-fleet-hand-index=\"1\"]").click()
-    page.get_by_role("button",name="ESEGUI",exact=True).click()
+    if not args.opponent:
+     assert hand.is_enabled(), "Counter disabled"
+     hand.click()
+     if card=="counter-d13-l":page.locator("[data-fleet-hand-index=\"1\"]").click()
+     page.get_by_role("button",name="ESEGUI",exact=True).click()
     family=card.split("-")[1].upper()
     active=page.locator('[data-counter-effect="'+family+'"][data-counter-action="activate"][data-counter-stage="card"]')
     active.wait_for(state="visible",timeout=30000)
+    assert active.get_attribute("data-counter-owner")==("B" if args.opponent else "A")
     activate_at=time.monotonic()-started
     page.wait_for_timeout(150)
     row["activationCardShown"]=shown_card(active,card)
@@ -68,6 +71,7 @@ def main():
     reaction=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"]')
     card_stage=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"][data-counter-stage="card"]')
     card_stage.wait_for(state="visible",timeout=50000)
+    assert card_stage.get_attribute("data-counter-owner")==("B" if args.opponent else "A")
     reaction_at=time.monotonic()-started
     page.wait_for_timeout(150)
     row["reactionCardShown"]=shown_card(card_stage,card)
@@ -92,7 +96,7 @@ def main():
      # the burn tick is emitted by the engine at the enemy turn start.
      try:
       page.locator(".f3d-original-arena").wait_for(state="visible",timeout=5000)
-      page.get_by_role("button",name=re.compile("^(ESEGUI|PASSA)$")).click(timeout=9000)
+      if not args.opponent:page.get_by_role("button",name=re.compile("^(ESEGUI|PASSA)$")).click(timeout=9000)
       tick=page.locator('[data-counter-effect="D06"][data-counter-action="burn"][data-counter-phase="tick"][data-counter-stage="card"]')
       tick.wait_for(state="visible",timeout=20000);extra_capture.append(("tick",time.monotonic()-started))
       page.wait_for_timeout(3500)

@@ -14,12 +14,12 @@ const supportRoster=(side)=>[
 ];
 export const COUNTER_REVIEW_CASES=Object.freeze(ELEMENTAL_COUNTER_CARDS.map(card=>card.id));
 export const counterReviewDefinition=id=>ELEMENTAL_COUNTER_CARDS.find(card=>card.id===id);
-export function counterReviewBattle(id,nowMs=Date.now()){
+export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
  const def=counterReviewDefinition(id);
  if(!def)throw Error('Unknown Counter preview '+id);
- const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,
+ const b=createFleetNextBattle({shipA:opponent?'C01':'N00',shipB:opponent?'N00':'C01',levelA:1,levelB:1,
   raritaA:'Comune',raritaB:'Comune',deckA:fallbackDeck,deckB:fallbackDeck,
-  supportRosterA:def.counterFamily==='D13'?supportRoster('A').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('A'),supportRosterB:supportRoster('B'),
+  supportRosterA:!opponent&&def.counterFamily==='D13'?supportRoster('A').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('A'),supportRosterB:opponent&&def.counterFamily==='D13'?supportRoster('B').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('B'),
   mode:'pvp',seed:20261204+COUNTER_REVIEW_CASES.indexOf(id),nowMs,
   ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true});
  b.sides.A.hand=[id,RA,'strategy-01','strategy-03','strategy-05','strategy-04','strategy-07'];
@@ -36,6 +36,14 @@ export function counterReviewBattle(id,nowMs=Date.now()){
    hidden:true,armedAtPly:-2,untilPly:null,trigger:'shipFusion',action:'cancel'}];
   b.sides.B.defenseSlots=[FUSION_DENIAL_TRAP.id];
   if(def.counterFamily==='D13')b.sides.A.hand[1]='fusion-ship-r01';
+ }
+ if(opponent){
+  const own=b.sides.A,enemy=b.sides.B;
+  const hand=own.hand,deck=own.deck,defenses=own.defenses,slots=own.defenseSlots;
+  own.hand=enemy.hand;own.deck=enemy.deck;own.defenses=enemy.defenses;own.defenseSlots=enemy.defenseSlots;
+  enemy.hand=def.counterFamily==='D13'?[id,'fusion-ship-r01']:[id];enemy.deck=deck;
+  enemy.defenses=defenses;enemy.defenseSlots=slots;
+  b.turn='B';
  }
  return b;
 }
