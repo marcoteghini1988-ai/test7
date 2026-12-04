@@ -447,7 +447,7 @@ function arca(T){
    const k=.26+j*.24;
    path([[s*k,.15-.21*k,.04-.31*k],[s*(k+.12),-.11-.27*k,.03-.28*k],[s*(k-.05),-.28-.18*k,-.02-.22*k]],.010,gold,fin);
   }
-  animated.push((t,a)=>{fin.rotation.z=s*Math.sin(t*1.35+.3)*(.06+a*.04);fin.rotation.y=s*Math.sin(t*.9)*.024;});
+  animated.push((t,a)=>{fin.rotation.z=s*Math.sin(t*1.35+.3)*(.13+a*.04);fin.rotation.y=s*Math.sin(t*.9)*.024;});
   // Small amber/cyan side pods visible from both directions.
   ell(s*.73,.51,-.35,.47,.33,.41,gold);
   ell(s*.73,.54,-.31,.40,.23,.36,navy);
@@ -472,7 +472,7 @@ function arca(T){
   path([[s*.15,.04,-.08],[s*.66,.05,-.22],[s*1.30,-.11,-.39],[s*1.65,-.28,-.47]],.012,gold,fluke);
   animated.push((t,a)=>{fluke.rotation.z=s*Math.sin(t*1.55-.5)*.035;});
  }
- animated.push((t,a)=>{tail.rotation.x=Math.sin(t*1.38+.9)*(.05+a*.03);});
+ animated.push((t,a)=>{tail.rotation.x=Math.sin(t*1.38+.9)*(.095+a*.03);});
  // Prominent gold orrery: real nested rings with four colored star jewels.
  const crown=part(body,0,1.04,-.45,'four-color astrolabe');
  torus(0,0,0,.77,.060,gold,crown,'xy');torus(0,0,.08,.69,.021,gold,crown,'xy');

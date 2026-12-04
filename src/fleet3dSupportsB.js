@@ -98,7 +98,7 @@ export function createSupportB(T,id,rarity='Leggendaria'){
    const leg=joint(V(s*.25,.97,0),body,'x',.08,s,1.2);
    axis(V(0,0,0),V(s*.11,-.55,.06),.14,.07,dark,leg);armor(leg,V(0,.05,0),V(s*.11,-.48,.06),.155,.12);
    for(let j=0;j<3;j++){const x=(j-1)*.11;taper(leg,[V(s*.11,-.55,.04),V(s*.11+x,-.66,.29),V(s*.11+x*1.3,-.73,.37)],[.075,.049,.006],[.084,.044,.006],edge);}
-   const w=joint(V(s*.30,1.85,-.05),body,'z',legendary?.10:.12,s*.7,1.85);
+   const w=joint(V(s*.30,1.85,-.05),body,'z',legendary?.23:.25,s*.7,1.85);
    const n=legendary?12:9;
    for(let i=0;i<n;i++){
     const u=i/(n-1),ang=legendary?(-.68+u*1.93):(-1.30+u*1.15);

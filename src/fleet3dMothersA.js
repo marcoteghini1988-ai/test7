@@ -216,10 +216,10 @@ function lince(T,g,k,t){
  }
  torso.userData.animated=true;for(const {hip,upper,knee} of legs){hip.userData.animated=true;upper.userData.animated=true;knee.userData.animated=true;}disks.forEach(o=>o.userData.animated=true);
  return (time,a)=>{
-  const gait=time*2.0;torso.position.y=1.59+Math.sin(gait*2)*.028;
+  const gait=time*1.4;torso.position.y=1.59+Math.sin(gait)*.012;
   for(const l of legs){const phase=gait+(l.fore===l.side?0:Math.PI);
-   l.hip.rotation.x=(.045+.05*a)*Math.sin(phase);l.upper.rotation.x=.07*Math.sin(phase);
-   l.knee.rotation.x=.08*Math.cos(phase);}
+   l.hip.rotation.x=(.015+.035*a)*Math.sin(phase);l.upper.rotation.x=.025*Math.sin(phase);
+   l.knee.rotation.x=.022*Math.cos(phase);}
   disks.forEach((v,i)=>v.rotation.z=time*(i?-1.2:1.2)*(1+a));
  };
 }
@@ -285,7 +285,7 @@ function vespa(T,g,k,t){
  wings.forEach(({w})=>w.userData.animated=true);tail.forEach(o=>o.userData.animated=true);
  return (time,a)=>{
   g.position.y=.14+.08*Math.sin(time*2.4);g.rotation.x=.035*Math.sin(time*1.7);
-  for(const {w,s} of wings){w.rotation.z=s*(.13*Math.sin(time*3.2)+.12*a);w.rotation.x=.055*Math.cos(time*3.2);}
+  for(const {w,s} of wings){w.rotation.z=s*(.18*Math.sin(time*3.2)+.12*a);w.rotation.x=.055*Math.cos(time*3.2);}
   tail.forEach((v,i)=>{v.rotation.y=Math.sin(time*3.3-i*.34)*.12;v.rotation.x=Math.cos(time*2.7-i*.25)*.07;});
  };
 }
@@ -345,7 +345,7 @@ function corvo(T,g,k,t){
  body.userData.animated=true;wings.forEach(({w})=>w.userData.animated=true);crown.forEach(o=>o.userData.animated=true);
  return (time,a)=>{
   body.position.y=.69+.08*Math.sin(time*2.2);body.rotation.x=.02*Math.cos(time*2.2);
-  for(const {w,s} of wings){w.rotation.z=s*(-.40+.12*Math.sin(time*3.4)+a*.15);w.rotation.y=s*.08*Math.cos(time*3.4);}
+  for(const {w,s} of wings){w.rotation.z=s*(-.40+.20*Math.sin(time*3.4)+a*.15);w.rotation.y=s*.08*Math.cos(time*3.4);}
   crown.forEach((x,i)=>x.rotation.x=.85+.12*Math.sin(time*2.2+i*.3)+a*.15);
  };
 }
@@ -404,7 +404,7 @@ function falco(T,g,k,t){
  legs.forEach(({leg,knee})=>{leg.userData.animated=true;knee.userData.animated=true;});if(rotor)rotor.userData.animated=true;
  return (time,a)=>{
   body.position.y=baseline+(t===1?.035:.09)*Math.sin(time*2.5);
-  for(const {w,s} of wings){w.rotation.z=s*(-.30+.10*Math.sin(time*2.4)+.13*a);w.rotation.y=s*.08*Math.cos(time*2.4);}
+  for(const {w,s} of wings){w.rotation.z=s*(-.30+.16*Math.sin(time*2.4)+.13*a);w.rotation.y=s*.08*Math.cos(time*2.4);}
   for(const {leg,knee,s} of legs){leg.rotation.x=.07*Math.sin(time*2+s);knee.rotation.x=.11*Math.cos(time*2+s);}
   if(rotor)rotor.rotation.z=time*.8;
  };
@@ -465,7 +465,7 @@ function manta(T,g,k,t){
  wings.forEach(({w})=>w.userData.animated=true);tail.forEach(o=>o.userData.animated=true);
  return (time,a)=>{
   g.position.y=.14+.07*Math.sin(time*2.1);g.rotation.x=.035*Math.sin(time*1.35);
-  for(const {w,s} of wings)w.rotation.z=s*(-.19+.075*Math.sin(time*2.8)+.08*a);
+  for(const {w,s} of wings)w.rotation.z=s*(-.19+.15*Math.sin(time*2.8)+.08*a);
   for(const [i,c] of coilRotors.entries()){c.rotation.x=time*(1+i*.4);}
   tail.forEach((seg,i)=>{seg.rotation.y=.065*Math.sin(time*2.6-i*.4);seg.rotation.x=.045*Math.cos(time*2-i*.3);});
  };

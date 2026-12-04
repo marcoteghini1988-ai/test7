@@ -2,7 +2,7 @@
 import argparse,os,json,time,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('--id',required=True);p.add_argument('--out',required=True);p.add_argument('--url',default='http://127.0.0.1:5173');p.add_argument('--attack',action='store_true');a=p.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=True);row={'id':a.id,'verified':False};errors=[];missing=[]
+p=argparse.ArgumentParser();p.add_argument('--id',required=True);p.add_argument('--out',required=True);p.add_argument('--url',default='http://127.0.0.1:5173');p.add_argument('--attack',action='store_true');p.add_argument('--idle-seconds',type=int,default=5);a=p.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=True);row={'id':a.id,'verified':False};errors=[];missing=[]
 with sync_playwright() as w:
  browser=w.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  ctx=browser.new_context(viewport={'width':720,'height':1352},device_scale_factor=1.25,record_video_dir=str(out),record_video_size={'width':720,'height':1352},locale='en-US',reduced_motion='no-preference');page=ctx.new_page();started=time.monotonic();page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' and ('WebGL' in m.text or 'Shader Error' in m.text) else None);page.on('response',lambda r:missing.append(r.url) if r.status>=400 and '/assets/' in r.url else None)
@@ -19,7 +19,8 @@ with sync_playwright() as w:
     page.wait_for_timeout(500);cue=page.locator('.fleet3d-ability-canvas').get_attribute('data-support-effect-sides')
     if cue and cue not in row['attackEvents']:row['attackEvents'].append(cue)
    assert any('generator' in e for e in row['attackEvents']),'No actual generator event'
-  else:page.wait_for_timeout(1200)
+  else:
+   page.wait_for_timeout(max(1200,(a.idle_seconds-3)*1000));row['idleMotion']=models.evaluate_all("xs=>xs.map(e=>({kind:e.dataset.modelKind,id:e.dataset.modelId,profile:e.dataset.idleMotion,cameraAngle:e.dataset.cameraAngle,altitude:e.dataset.idleAltitude,side:e.dataset.modelSide}))");assert all(x['profile'] and x['cameraAngle']==('3.14159' if x['side']=='player' else '0.00000') for x in row['idleMotion']),'Camera moved or idle profile missing'
   page.screenshot(path=str(out/'end.png'));row['verified']=True
  except Exception as e:row['error']=str(e);page.screenshot(path=str(out/'error.png'))
  finally:
@@ -27,6 +28,6 @@ with sync_playwright() as w:
   if errors or missing:row['verified']=False
   video=page.video;ctx.close();
   if row['verified']:
-   subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(max(0,begin-.2)),'-i',video.path(),'-t','15' if a.attack else '5','-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',str(out/'review.mp4')],check=True)
+   subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(max(0,begin-.2)),'-i',video.path(),'-t','15' if a.attack else str(a.idle_seconds),'-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',str(out/'review.mp4')],check=True)
   (out/'results.json').write_text(json.dumps(row,indent=2));print(row,flush=True);browser.close()
 if not row['verified']:raise SystemExit(1)

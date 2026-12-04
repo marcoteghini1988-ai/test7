@@ -202,7 +202,7 @@ function cartasonda(k){
  // Feathered wings have articulated shoulders. Five layered fans of
  // individually tapered, beveled metal feathers reproduce the approved corvid.
  for(const s of [-1,1]){
-  const g=pivot(s*.26,.25,-.06,(o,t,a)=>{const spread=rank>=2?.13:-.07;o.rotation.z=s*(spread+.09*Math.sin(t*2.1)+a*.12);o.rotation.y=s*.06*Math.sin(t*2.2);});
+  const g=pivot(s*.26,.25,-.06,(o,t,a)=>{const spread=rank>=2?.13:-.07;o.rotation.z=s*(spread+.21*Math.sin(t*2.1)+a*.12);o.rotation.y=s*.06*Math.sin(t*2.2);});
   ell(s*.30,.07,0,.41,.23,.22,indigo,g);bar([0,0,0],[s*.78,.14,-.05],.12,joint,g);
   const rise=rank>=2?.53:-.18;
   for(let j=0;j<10;j++){
