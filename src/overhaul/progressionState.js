@@ -92,7 +92,7 @@ export function normalizeProgression(value,now=Date.now()){
   if(!Object.hasOwn(MOTHER_REPAIR_MINUTES,motherId)||!Number.isFinite(startedAt)||!Number.isFinite(readyAt)||readyAt<startedAt)throw Error('Riparazione non valida: conservata');
   // User device clock moved backwards: preserve duration and clamp start, never
   // unlock early by resetting/reselecting another machine.
-  if(startedAt>stamp)next.repair={motherId,startedAt:stamp,readyAt:stamp+repairDurationMs(motherId)};
+  if(startedAt>stamp)next.repair={...next.repair,motherId,startedAt:stamp,readyAt:stamp+repairDurationMs(motherId)};
   if(stamp>=next.repair.readyAt){next.repair=null;next.integrity=cap;}
  }
  const today=dayKeyRome(new Date(stamp));
@@ -150,7 +150,7 @@ export function beginProgressionBattle(state,options={}){
  const comp=options.mode==='pvp'?(options.competition||'weekly'):null;
  const mode=options.mode||'campaign';
  const activeBattle={token,motherId:options.motherId,mode,planetId:CAMPAIGN_MODES.has(mode)?Number(options.planetId):null,sectorLevel:CAMPAIGN_MODES.has(mode)?Number(options.sectorLevel):null,startedAt:stamp,confirmed:false,
-  competition:comp,competitionPeriod:comp==='daily'?competitionDay(stamp):comp==='weekly'?competitionWeek(stamp):null};
+  motherInstanceId:typeof options.motherInstanceId==='string'?options.motherInstanceId:null,motherRarity:typeof options.motherRarity==='string'?options.motherRarity:null,competition:comp,competitionPeriod:comp==='daily'?competitionDay(stamp):comp==='weekly'?competitionWeek(stamp):null};
  return {ok:true,token,state:{...s,battleSerial:serial,integrity:s.integrity-1,activeBattle}};
 }
 export function confirmProgressionBattle(state,token){
@@ -186,7 +186,7 @@ function advanceDaily(s,b,result,telemetry){
 function startRepairIfExhausted(s,b,now){
  if(s.integrity>0)return s;
  const duration=repairDurationMs(b.motherId);
- return {...s,repair:{motherId:b.motherId,startedAt:now,readyAt:now+duration}};
+ return {...s,repair:{motherId:b.motherId,motherInstanceId:b.motherInstanceId||null,motherRarity:b.motherRarity||null,startedAt:now,readyAt:now+duration}};
 }
 export function completeProgressionBattle(state,token,{winner='draw',telemetry={},now=Date.now()}={}){
  let s=normalizeProgression(state,now);

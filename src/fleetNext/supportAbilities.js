@@ -1,4 +1,5 @@
 import {supportFactor} from './launchCharacters.js';
+import {recordCharacterSupportBoost} from '../overhaul/characterPresentationEvents.js';
 import {waterHidden} from './counterElementalEffects.js';
 import {isScythe,shearSeconds} from './windShear.js';
 import {ARK_CHARGES,arkLines} from './capacitorArk.js';
@@ -120,11 +121,13 @@ export function applyWindShear(b,events,emit,onExpired){
  if(b.phase!=='playing'||b.windShearPly===b.ply)return;
  b.windShearPly=b.ply;
  const who=b.turn;
- const seconds=livingSkillSupports(b.sides[who],'terrain-half',b.ply)
-  .filter(isScythe).reduce((n,e)=>n+Math.round(supportFactor(b.sides[who])*shearSeconds(escortRarity(e))),0);
+ const shears=livingSkillSupports(b.sides[who],'terrain-half',b.ply).filter(isScythe);
+ const seconds=shears.reduce((n,e)=>n+Math.round(supportFactor(b.sides[who])*shearSeconds(escortRarity(e))),0);
+ const baseSeconds=shears.reduce((n,e)=>n+Math.round(shearSeconds(escortRarity(e))),0);
  const victim=who==='A'?'B':'A',side=b.sides[victim],timer=side.componentTimers?.command;
  if(!seconds||!timer||timer.expired||!(timer.remainingSeconds>0))return;
- const cut=Math.min(seconds,timer.remainingSeconds);
+ const cut=Math.min(seconds,timer.remainingSeconds),baseCut=Math.min(baseSeconds,timer.remainingSeconds);
+ recordCharacterSupportBoost(b,who,events,cut,baseCut,{component:'command',targetWho:victim});
  side.nextCommandExtraSeconds=(side.nextCommandExtraSeconds||0)+cut;
  timer.remainingSeconds-=cut;
  timer.expired=timer.remainingSeconds===0;
@@ -252,9 +255,10 @@ export function advanceIndependentSupportTime(battle,nowMs,hooks={}){
   for(const e of livingSkillSupports(opponent,'regeneration',b.ply)){
    const m=opponent.ships[0];
    if(m.hp>0&&m.hp<m.maxHp){
-    const before=m.hp;
-    m.hp=Math.min(m.maxHp,roundTenth(before+supportFactor(opponent)*supportRegenerationPerSecond(m,escortRarity(e),sec)));
+    const before=m.hp,base=supportRegenerationPerSecond(m,escortRarity(e),sec),baseline=Math.min(m.maxHp,roundTenth(before+base));
+    m.hp=Math.min(m.maxHp,roundTenth(before+supportFactor(opponent)*base));
     if(m.hp>before){
+     recordCharacterSupportBoost(b,b.turn==='A'?'B':'A',events,m.hp,baseline,{targetId:m.id});
      const tick=b.ply+'-'+sec;
      const prior=e.regenerationPulse?.tick===tick?e.regenerationPulse.hp:0;
      e.regenerationPulse={tick,ply:b.ply,hp:roundTenth(prior+m.hp-before)};
@@ -266,7 +270,9 @@ export function advanceIndependentSupportTime(battle,nowMs,hooks={}){
    const victims=[activeSide.ships[0],...(activeSide.escorts||[])];
    for(const target of victims){
     if(target.hp>0&&!target.destroyed&&!waterHidden(activeSide,target,b.ply)){
-     target.hp=roundTenth(Math.max(0,target.hp-supportFactor(opponent)*supportPoisonPerSecond(target,activeSide.ships[0])));
+     const before=target.hp,base=supportPoisonPerSecond(target,activeSide.ships[0]),baseline=roundTenth(Math.max(0,before-base));
+     target.hp=roundTenth(Math.max(0,before-supportFactor(opponent)*base));
+     recordCharacterSupportBoost(b,b.turn==='A'?'B':'A',events,baseline,target.hp,{targetId:target.id,targetWho:b.turn});
      if(target!==activeSide.ships[0]&&target.hp===0){
       target.destroyed=true;target.linked=false;
      }
@@ -301,16 +307,18 @@ export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
   e.supportCharge=0;
   let motherDamage=0,supportDamage=0;
   for(const target of [enemy.ships[0],...(enemy.escorts||[])])
-   if(target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
-    const raw=supportFactor(b.sides[who])*supportCapacitorDamage(target,enemy.ships[0]);
+   if(side.ships[0].hp>0&&enemy.ships[0].hp>0&&target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
+    const base=supportCapacitorDamage(target,enemy.ships[0]),raw=supportFactor(b.sides[who])*base;
     const actual=hooks.hit?hooks.hit(e,target,raw,events):target===enemy.ships[0]?
      limitedMotherDamage(target,raw,b.ply):Math.min(target.hp,raw);
     target.hp=roundTenth(Math.max(0,target.hp-actual));
+    if(actual>0)recordCharacterSupportBoost(b,who,events,raw,base,{targetId:target.id,targetWho:who==='A'?'B':'A',nominalBonus:Math.max(0,Math.round(raw-base))});
     if(target===enemy.ships[0])motherDamage+=actual;
     else{
      supportDamage+=actual;
      if(target.hp===0){target.destroyed=true;target.linked=false;}
     }
+    hooks.postHit?.(e,target,actual,events);
    }
   events.push(note(b,who,'support-lightning',e.name+
    ' scarica fulmini sulle unità nemiche (−'+motherDamage+' HP alla madre)',

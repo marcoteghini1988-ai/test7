@@ -1,7 +1,9 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import Village3D from './Village3D.jsx';
 import Region3D from './Region3D.jsx';
-import ProgressionHub from './ProgressionHub.jsx';
+import ProgressionHub,{CardTile} from './ProgressionHub.jsx';
+import ProgressionRewardAnimation,{rewardCue} from './ProgressionRewardAnimation.jsx';
+import {rewardPresentation} from './progressionRewardPresentation.js';
 import ProgressionCommandCenter,{STAR_OBJECTIVE_LABELS} from './ProgressionCommandCenter.jsx';
 import {normalizeCampaignStars} from './progressionStars.js';
 import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
@@ -22,8 +24,10 @@ import {setCardTextLocale} from '../cardTextLocale.js';
 import {hapticsEnabled,setHapticsEnabled} from '../weaponHaptics.js';
 import {validateOfficialDeck} from './starterDecks.js';
 import {machineEvolutionAvailability,evolveMachineWithCredits} from './progressionMachineEvolution.js';
-import {setMuteSFX} from '../audio.js';
+import {setMuteSFX,setMuteBGM,playWorldScene,stopWorldScene} from '../audio.js';
 import './OverhaulGameShell.css';
+const readReviewFlag=()=>new URLSearchParams(window.location.search).get('review')==='1';
+const allPlanetIds=PHASE16A_CAMPAIGN_PLANETS.map(p=>p.id);
 const getJson=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch{return fallback;}};
 const selectedMother=()=>{const s=readShipCollection();return s.cards.find(c=>c.instanceId===s.loadout[0])||s.cards[0];};
 const legacy=()=>{
@@ -39,7 +43,7 @@ const legacy=()=>{
  }
  return {legacyLevel:Number(localStorage.getItem('eclissi_level')||1),legacyLevelXp:Number(localStorage.getItem('eclissi_xp')||0),legacyCampaignStars:stars,legacyUnlockedPlanet:lastPortal,legacyHighestSector:highest};
 };
-function initialProgress(){
+function initialProgress(review=false){
  const old=legacy(),previous=getJson(OVERHAUL_PROGRESSION_KEY,null);
  let s=readProgression(localStorage,{legacy:old});
  if(previous&&!previous.campaignStars){
@@ -54,7 +58,7 @@ function initialProgress(){
  if(ships.cards.length&&!s.starterMotherChoice)s={...s,starterMotherChoice:'existing'};
  if(!ships.cards.length&&s.starterMotherChoice==='existing')s={...s,starterMotherChoice:null};
  if(s.starterMotherChoice&&!s.starterChoice){const adopted=adoptExistingStarter(s,readNextDeckSelection(),readFleetInventory());if(adopted.ok)s=adopted.state;}
- if(s.activeBattle){const recovery=abandonProgressionBattle(s,s.activeBattle.token);if(recovery.ok)s=recovery.state;}
+ if(s.activeBattle&&!review){const recovery=abandonProgressionBattle(s,s.activeBattle.token);if(recovery.ok)s=recovery.state;}
  return s;
 }
 const starterMothers=()=>STARTER_MOTHERS.map(m=>({...m,shipId:m.id,elementLabel:m.elementIt,roleLabel:m.roleIt,
@@ -71,40 +75,52 @@ function machinePreview({kind,model}){
  return id?<div className="og-machine"><Fleet3DModelSlot kind={kind} id={id} rarity={model.rarita} side="enemy" name={model.name||id} art={art} detail/></div>:null;
 }
 function GameShell({nickname='Pilota',lang='en'}){
- const [state,setState]=useState(initialProgress),stateRef=useRef(state);stateRef.current=state;
+ const [reviewMode,setReviewMode]=useState(readReviewFlag);
+ const [state,setState]=useState(()=>initialProgress(reviewMode)),stateRef=useRef(state);stateRef.current=state;
  const [inventory,setInventory]=useState(readFleetInventory),[deck,setDeck]=useState(()=>readNextDeckSelection()||[]);
  const [ships,setShips]=useState(readShipCollection),[supports,setSupports]=useState(readSupportCollection);
  const [avatar,setAvatar]=useState(()=>localStorage.getItem('eclissi_avatar_3d')==='female'?'female':'male');
- const [page,setPage]=useState('village'),[region,setRegion]=useState(1),[hub,setHub]=useState('hangar'),[battleInfo,setBattleInfo]=useState(null),[notice,setNotice]=useState(''),[settings,setSettings]=useState(false),[starCelebration,setStarCelebration]=useState(null),[arenaFocus,setArenaFocus]=useState('weekly');
- const [language,setLanguage]=useState(()=>localStorage.getItem('eclissi_lang')||lang||'en'),[mute,setMute]=useState(()=>localStorage.getItem('eclissi_muted_sfx')==='true'),[haptics,setHaptics]=useState(hapticsEnabled);
- const committingRef=useRef(false),battleRef=useRef(null),[now,setNow]=useState(Date.now()),[saving,setSaving]=useState(false);
+ const [page,setPage]=useState('village'),[region,setRegion]=useState(1),[hub,setHub]=useState('hangar'),[battleInfo,setBattleInfo]=useState(null),[notice,setNotice]=useState(''),[settings,setSettings]=useState(false),[starCelebration,setStarCelebration]=useState(null),[arenaFocus,setArenaFocus]=useState('weekly'),[regionReward,setRegionReward]=useState(null);
+ const [language,setLanguage]=useState(()=>localStorage.getItem('eclissi_lang')||lang||'en'),[mute,setMute]=useState(()=>localStorage.getItem('eclissi_muted_sfx')==='true'),[muteMusic,setMuteMusic]=useState(()=>localStorage.getItem('eclissi_muted_bgm')==='true'),[haptics,setHaptics]=useState(hapticsEnabled);
+ const committingRef=useRef(false),battleRef=useRef(null),regionRewardLock=useRef(false),regionRewardTimer=useRef(null),[now,setNow]=useState(Date.now()),[saving,setSaving]=useState(false);
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
  useEffect(()=>{if(!starCelebration)return;const timer=setTimeout(()=>setStarCelebration(null),5500);return()=>clearTimeout(timer);},[starCelebration]);
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),5000);return()=>clearTimeout(timer);},[notice]);
- useEffect(()=>{setCardTextLocale(language);localStorage.setItem('eclissi_lang',language);},[language]);
- useEffect(()=>{setMuteSFX(mute);localStorage.setItem('eclissi_muted_sfx',String(mute));},[mute]);
- useEffect(()=>{localStorage.setItem('eclissi_avatar_3d',avatar);},[avatar]);
- function saveState(next){const safe=writeProgression(next);stateRef.current=safe;setState(safe);return safe;}
+ useEffect(()=>{setCardTextLocale(language);if(!reviewMode)localStorage.setItem('eclissi_lang',language);},[language,reviewMode]);
+ useEffect(()=>{setMuteSFX(mute);},[mute]);
+ useEffect(()=>{setMuteBGM(muteMusic);},[muteMusic]);
+ useEffect(()=>{if(!reviewMode)localStorage.setItem('eclissi_avatar_3d',avatar);},[avatar,reviewMode]);
+ const worldScene=page==='region'?'region:'+region:page==='battle'&&battleInfo?(battleInfo.mode==='pvp'?'pvp':battleInfo.sector?.sectorLevel===10?'boss:'+battleInfo.sector.planetId:'battle'):'village';
+ useEffect(()=>{try{playWorldScene(worldScene);}catch{}},[worldScene]);
+ useEffect(()=>()=>{try{stopWorldScene();}catch{}clearTimeout(regionRewardTimer.current);},[]);
+ function saveState(next,{audio=false}={}){
+  if(reviewMode)throw Error('Anteprima: salvataggio disattivato');
+  const previous=stateRef.current;
+  const safe=writeProgression(next);stateRef.current=safe;setState(safe);
+  if(audio&&!previous.repair&&safe.repair)rewardCue('reward:repair-start');
+  if(audio&&previous.repair&&!safe.repair)rewardCue('reward:repair-complete');
+  return safe;
+ }
  function refresh(){setInventory(readFleetInventory());setDeck(readNextDeckSelection()||[]);setShips(readShipCollection());setSupports(readSupportCollection());}
- useEffect(()=>{try{saveState(stateRef.current);}catch(e){setNotice(e.message);}},[]);
+ useEffect(()=>{if(reviewMode)return;try{saveState(stateRef.current);}catch(e){setNotice(e.message);}},[]);
  const view=progressView(state,now);
  useEffect(()=>{
-  if(state.repair&&!view.repair||state.daily.day!==view.daily.day){
-   try{saveState(normalizeProgression(stateRef.current,now));}catch(e){setNotice(e.message);}
+  if(!reviewMode&&(state.repair&&!view.repair||state.daily.day!==view.daily.day)){
+   try{saveState(normalizeProgression(stateRef.current,now),{audio:true});}catch(e){setNotice(e.message);}
   }
  },[now]);
  const stars=useMemo(()=>Object.fromEntries(Object.entries(state.campaignStars||{}).map(([k,v])=>{const [p,l]=k.split(':');return ['P'+p+'_L'+l,v];})),[state.campaignStars]);
  const unlockedLevel=Array.from({length:10},(_,i)=>i+1).find(i=>!state.campaignWins[region+':'+i])||11;
- function saveDeck(next,inv=readFleetInventory()){const m=selectedMother();const result=saveNextDeckSelection(inv,m.shipId,combatLevelForRarity(m.shipId,m.rarita),next);if(!result.ok)throw Error(result.reason);setDeck(result.deck);}
+ function saveDeck(next,inv=readFleetInventory()){if(reviewMode)throw Error('Anteprima: salvataggio disattivato');const m=selectedMother();const result=saveNextDeckSelection(inv,m.shipId,combatLevelForRarity(m.shipId,m.rarita),next);if(!result.ok)throw Error(result.reason);setDeck(result.deck);}
  function onCommit(result){
-  if(!result.ok||committingRef.current)return false;
+  if(reviewMode||!result.ok||committingRef.current)return false;
   committingRef.current=true;setSaving(true);
   const keys=[FLEET_INVENTORY_KEY,NEXT_DECK_STORAGE_KEY,OVERHAUL_PROGRESSION_KEY],raw=keys.map(k=>localStorage.getItem(k));
   try{
    const oldChoice=stateRef.current.starterChoice;
    const inv=result.inventory?writeFleetInventory(result.inventory):readFleetInventory();
    if(!oldChoice&&result.state?.starterChoice&&result.deck)saveDeck(result.deck,inv);
-   if(result.state)saveState(result.state);
+   if(result.state)saveState(result.state,{audio:true});
    setInventory(inv);setNotice('Operazione completata');return true;
   }catch(e){
    // Restore exact previous snapshots if a multi-key local write fails.
@@ -114,7 +130,7 @@ function GameShell({nickname='Pilota',lang='en'}){
   }finally{committingRef.current=false;setSaving(false);}
  }
  function pickMother(id){
-  if(committingRef.current)return;
+  if(reviewMode||committingRef.current)return;
   const choice=chooseStarterMother(stateRef.current,id);if(!choice.ok){setNotice(choice.reason);return;}
   if(typeof ShipCollection.selectStarterMother!=='function'){setNotice('Selezione Madre non disponibile');return;}
   committingRef.current=true;
@@ -129,7 +145,8 @@ function GameShell({nickname='Pilota',lang='en'}){
   }finally{committingRef.current=false;}
  }
  function evolveMachine(kind,id){
-  if(committingRef.current)return false;
+  if(reviewMode||committingRef.current)return false;
+  if(kind==='mother'&&stateRef.current.repair&&readShipCollection().cards.find(m=>m.instanceId===id)?.shipId===stateRef.current.repair.motherId){setNotice('Completa la riparazione della Madre prima di evolverla');return false;}
   const collection=kind==='mother'?readShipCollection():readSupportCollection();
   const r=evolveMachineWithCredits(kind,collection,readFleetInventory(),id,progressView(stateRef.current).level);
   if(!r.ok){setNotice(r.reason);return false;}
@@ -146,26 +163,49 @@ function GameShell({nickname='Pilota',lang='en'}){
    setNotice(e.message);return false;
   }finally{committingRef.current=false;}
  }
- function begin(mode,sector=null,competition=null){if(battleRef.current)return;try{const mother=selectedMother();if(!mother){setNotice('Seleziona una Macchina Madre');return;}const deckError=validateOfficialDeck(readNextDeckSelection(),{owned:readFleetInventory().owned});if(deckError){setNotice(deckError+' Modifica il mazzo nell’Hangar.');return;}const r=beginProgressionBattle(stateRef.current,{mode,motherId:mother.shipId,planetId:sector?.planetId,sectorLevel:sector?.sectorLevel,competition});if(!r.ok){setNotice(r.reason);return;}saveState(r.state);const info={mode,token:r.token,sector,competition,returnPage:page};battleRef.current=info;setBattleInfo(info);setPage('battle');setNotice('');}catch(e){setNotice(e.message);}}
+ function begin(mode,sector=null,competition=null){if(reviewMode){setNotice('Anteprima mappe: nessun combattimento o premio reale');return;}if(battleRef.current)return;try{const mother=selectedMother();if(!mother){setNotice('Seleziona una Macchina Madre');return;}const deckError=validateOfficialDeck(readNextDeckSelection(),{owned:readFleetInventory().owned});if(deckError){setNotice(deckError+' Modifica il mazzo nell’Hangar.');return;}const r=beginProgressionBattle(stateRef.current,{mode,motherId:mother.shipId,motherInstanceId:mother.instanceId,motherRarity:mother.rarita,planetId:sector?.planetId,sectorLevel:sector?.sectorLevel,competition});if(!r.ok){setNotice(r.reason);return;}saveState(r.state);const info={mode,token:r.token,sector,competition,returnPage:page};battleRef.current=info;setBattleInfo(info);setPage('battle');setNotice('');}catch(e){setNotice(e.message);}}
  function ready(){const info=battleRef.current;if(!info)return;const r=confirmProgressionBattle(stateRef.current,info.token);if(r.ok)saveState(r.state);}
- function result(winner,meta){const info=battleRef.current;if(!info)return;const r=completeProgressionBattle(stateRef.current,info.token,{winner,telemetry:{...meta,...meta?.matchStats}});if(!r.ok){if(stateRef.current.settled.includes(info.token))return;throw Error(r.reason);}let progressed=r.state,inv=readFleetInventory();if(r.creditsEarned>0){const reward=claimFleetReward(inv,'progression:'+info.token,r.creditsEarned);if(reward.ok)inv=writeFleetInventory(reward.inventory);}if(r.bossVictory){const reward=claimBossCard(progressed,inv,r.bossVictory);if(reward.ok){progressed=reward.state;inv=writeFleetInventory(reward.inventory);}}saveState(progressed);
+ function result(winner,meta){const info=battleRef.current;if(!info)return;const r=completeProgressionBattle(stateRef.current,info.token,{winner,telemetry:{...meta,...meta?.matchStats}});if(!r.ok){if(stateRef.current.settled.includes(info.token))return;throw Error(r.reason);}let progressed=r.state,inv=readFleetInventory();if(r.creditsEarned>0){const reward=claimFleetReward(inv,'progression:'+info.token,r.creditsEarned);if(reward.ok)inv=writeFleetInventory(reward.inventory);}if(r.bossVictory){const reward=claimBossCard(progressed,inv,r.bossVictory);if(reward.ok){progressed=reward.state;inv=writeFleetInventory(reward.inventory);}}saveState(progressed,{audio:true});
  if(r.starDelta?.count>0)setStarCelebration({...r.starDelta,nonce:Date.now()});
  setNotice('+'+r.xpEarned+' XP · +'+r.creditsEarned+' crediti'+(r.starDelta?.count?' · +'+r.starDelta.count+' ★':''));
  refresh();
  }
- function exitBattle(){const info=battleRef.current;const active=stateRef.current.activeBattle;if(active&&info&&active.token===info.token){const r=abandonProgressionBattle(stateRef.current,info.token);if(r.ok)saveState(r.state);}battleRef.current=null;setBattleInfo(null);refresh();setPage(info?.returnPage==='region'?'region':info?.returnPage==='arena'?'arena':'village');}
+ function exitBattle(){const info=battleRef.current;const active=stateRef.current.activeBattle;if(active&&info&&active.token===info.token){const r=abandonProgressionBattle(stateRef.current,info.token);if(r.ok)saveState(r.state,{audio:true});}battleRef.current=null;setBattleInfo(null);refresh();setPage(info?.returnPage==='region'?'region':info?.returnPage==='arena'?'arena':'village');}
  function navigate(id){if(id==='arena'){setArenaFocus('weekly');setPage('arena');return;}if(id==='command'){refresh();setPage('command');return;}setHub(id==='shop'?'shop':id==='challenges'?'daily':'hangar');refresh();setPage('hub');}
  function enterRegion(p){
-  if(!regionUnlocked(stateRef.current,p)){setNotice('Portale bloccato: sconfiggi il boss precedente');return;}
-  setRegion(p);setPage('region');
+  if(!allPlanetIds.includes(Number(p))||!reviewMode&&!regionUnlocked(stateRef.current,p)){setNotice('Portale bloccato: sconfiggi il boss precedente');return;}
+  setRegion(Number(p));setPage('region');
  }
- const hubProps={state,inventory,deck,mothers:shipDisplay(ships,inventory,view.level),supports:supportDisplay(supports,inventory,view.level),onEvolveMachine:evolveMachine,starterMothers:starterMothers(),onChooseMother:pickMother,onCommit,onSaveDeck:d=>{try{saveDeck(d);}catch(e){setNotice(e.message);}},onEquipMother:id=>{try{setShips(writeShipCollection(equipShipCards(readShipCollection(),[id])));}catch(e){setNotice(e.message);}},onEquipSupport:(id,slot)=>{try{setSupports(writeSupportCollection(equipSupportInstance(readSupportCollection(),slot,id)));}catch(e){setNotice(e.message);}},renderMachine:machinePreview,onBack:()=>setPage('village'),initialTab:hub};
+ function toggleReview(enabled){
+  if(battleRef.current||reviewMode===enabled)return;
+  const url=new URL(window.location.href);if(enabled)url.searchParams.set('review','1');else url.searchParams.delete('review');
+  window.history.replaceState(window.history.state,'',url.toString());
+  clearTimeout(regionRewardTimer.current);regionRewardLock.current=false;setRegionReward(null);setStarCelebration(null);
+  setReviewMode(enabled);setPage('village');setNotice('');
+  if(!enabled){
+   try{const live=initialProgress(false);const safe=writeProgression(live);stateRef.current=safe;setState(safe);refresh();}
+   catch(e){setNotice(e.message);}
+  }
+ }
+ function openRegionChest(sector){
+  if(reviewMode||regionRewardLock.current)return;
+  const before=readFleetInventory(),r=claimRegionChest(stateRef.current,before,sector);
+  if(!r.ok){setNotice(r.reason);return;}
+  const receipt=rewardPresentation(r,before,{mode:'chest',title:'Forziere · settore '+sector.sectorLevel,sourceId:'region:'+sector.planetId+':'+sector.sectorLevel});
+  regionRewardLock.current=true;
+  if(!onCommit(r)){regionRewardLock.current=false;return;}
+  rewardCue('reward:chest');
+  regionRewardTimer.current=setTimeout(()=>setRegionReward(receipt),window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:650);
+ }
+ const hubProps={state,inventory,deck,mothers:shipDisplay(ships,inventory,view.level).map(m=>view.repair?.motherId===m.shipId&&m.evolution&&!m.evolution.fixed?{...m,evolution:{...m.evolution,ok:false,reason:'Riparazione in corso'}}:m),supports:supportDisplay(supports,inventory,view.level),onEvolveMachine:evolveMachine,starterMothers:starterMothers(),onChooseMother:pickMother,onCommit,onSaveDeck:d=>{try{saveDeck(d);}catch(e){setNotice(e.message);}},onEquipMother:id=>{if(reviewMode)return;try{setShips(writeShipCollection(equipShipCards(readShipCollection(),[id])));}catch(e){setNotice(e.message);}},onEquipSupport:(id,slot)=>{if(reviewMode)return;try{setSupports(writeSupportCollection(equipSupportInstance(readSupportCollection(),slot,id)));}catch(e){setNotice(e.message);}},renderMachine:machinePreview,onBack:()=>setPage('village'),readOnly:reviewMode,initialTab:hub};
  if(page==='battle'&&battleInfo){const s=battleInfo.sector;return <div className="og-battle"><OfficialFleetBattle3D key={battleInfo.token} nickname={nickname} opponentNickname={battleInfo.mode==='pvp'?(battleInfo.competition==='daily'?'CPU · Sfida del giorno':'CPU · Sfida simulata'):''} gameMode={battleInfo.mode} sectorNumber={s?.globalSector||Math.max(1,Math.min(120,view.level))} bossPlanetId={s?.planetId??null} bossSectorLevel={s?.sectorLevel??null} displaySector={s?'Regione '+s.planetId+' · '+s.sectorLevel:battleInfo.competition==='daily'?'Sfida del giorno':''} onBattleReady={ready} onResult={result} onExit={exitBattle}/></div>}
  return <main className="overhaul-game-shell">
-  <div className="og-top"><strong>{nickname}</strong><span>LV {view.level} · {state.xp} XP</span><span>Integrità {view.integrity}/{view.capacity}{view.repair?' · riparazione':''}</span><span>◈ {inventory.credits||0}</span><button onClick={()=>setSettings(true)} aria-label="Impostazioni">⚙</button></div>
-  {!state.starterMotherChoice||!state.starterChoice||page==='hub'?<ProgressionHub key={!state.starterMotherChoice?'mother-starter':!state.starterChoice?'starter':hub} {...hubProps}/>:page==='region'?<Region3D planetId={region} avatar={avatar} unlockedLevel={unlockedLevel} stars={stars} starCelebration={starCelebration} starObjectives={()=>STAR_OBJECTIVE_LABELS} isChestClaimed={s=>state.claimed.includes('chest:'+s.planetId+':'+s.sectorLevel)} onBattle={s=>begin('adventure',s)} onOpenChest={s=>{const r=claimRegionChest(stateRef.current,readFleetInventory(),s);if(r.ok)onCommit(r);else setNotice(r.reason);}} onBack={()=>setPage('village')}/>:page==='command'?<ProgressionCommandCenter state={state} inventory={inventory} nickname={nickname} starCelebration={starCelebration} onCommit={onCommit} onBack={()=>setPage('village')} onEnterRegion={enterRegion} onChallenge={kind=>{setArenaFocus(kind);setPage('arena');}}/>:page==='arena'?<div className="og-arena"><h1>Arena</h1><p>Duelli contro il computer. Ogni incontro usa una integrità, nessun ingresso in crediti.</p>{view.repair&&<p role="status" className="og-repair-lock">Integrità esaurita · riparazione Madre {view.repair.motherId}: {Math.ceil(view.repairRemainingMs/1000)} s</p>}<article className={'og-arena-mode '+(arenaFocus==='weekly'?'selected':'')}><h2>PvP settimanale</h2><small>Classifica locale simulata · {view.competition.weeklyRecord.points} punti</small><button disabled={view.integrity<1||!!view.repair} onClick={()=>begin('pvp',null,'weekly')}>Sfida PvP simulata</button></article><article className={'og-arena-mode '+(arenaFocus==='daily'?'selected':'')}><small>Obiettivo del {view.competition.day}</small><h2>{view.competition.dailyChallenge.name}</h2><p>{view.competition.dailyChallenge.description}</p><small>Miglior risultato {view.competition.dailyRecord.best}/1000 · premi primi 3 a fine giorno</small><button disabled={view.integrity<1||!!view.repair} onClick={()=>begin('pvp',null,'daily')}>Affronta la sfida giornaliera</button></article><button onClick={()=>setPage('command')}>Classifiche al Centro Comando</button><button disabled title="Modalità in revisione; nessuna puntata reale">Scommesse virtuali · bilanciamento in corso</button><button onClick={()=>setPage('village')}>Torna al villaggio</button></div>:<Village3D nickname={nickname} avatar={avatar} onAvatarChange={setAvatar} maxUnlockedPlanet={view.lastUnlockedPlanet} xp={state.xp} unlockedPlanetIds={view.unlockedPlanetIds} portalPreviousBoss={view.portalPreviousBoss} onNavigate={navigate} onEnterRegion={enterRegion}/>}
+  <div className="og-top"><strong>{nickname}</strong><span>LV {view.level} · {state.xp} XP</span><span>Integrità {view.integrity}/{view.capacity}{view.repair?' · riparazione':''}</span><span>◈ {inventory.credits||0}</span><button className="og-review-toggle" aria-pressed={reviewMode} aria-label={reviewMode?'Esci da anteprima mappe':'Attiva anteprima mappe'} onClick={()=>toggleReview(!reviewMode)} title="Visita libera delle mappe">◎</button><button onClick={()=>setSettings(true)} aria-label="Impostazioni">⚙</button></div>
+  {reviewMode&&<div className="og-review-banner"><span>ANTEPRIMA MAPPE · 12 luoghi visitabili · progressione invariata</span><button onClick={()=>toggleReview(false)}>Esci anteprima</button></div>}
+  {(!reviewMode&&(!state.starterMotherChoice||!state.starterChoice))||page==='hub'?<ProgressionHub key={!reviewMode&&!state.starterMotherChoice?'mother-starter':!reviewMode&&!state.starterChoice?'starter':hub} {...hubProps}/>:page==='region'?<Region3D reviewMode={reviewMode} planetId={region} avatar={avatar} unlockedLevel={unlockedLevel} stars={stars} starCelebration={starCelebration} starObjectives={()=>STAR_OBJECTIVE_LABELS} isChestClaimed={s=>state.claimed.includes('chest:'+s.planetId+':'+s.sectorLevel)} onBattle={s=>begin('adventure',s)} onOpenChest={openRegionChest} onBack={()=>setPage('village')}/>:page==='command'?<ProgressionCommandCenter readOnly={reviewMode} state={state} inventory={inventory} nickname={nickname} starCelebration={starCelebration} onCommit={onCommit} onBack={()=>setPage('village')} onEnterRegion={enterRegion} onChallenge={kind=>{setArenaFocus(kind);setPage('arena');}}/>:page==='arena'?<div className="og-arena"><h1>Arena</h1><p>Duelli contro il computer. Ogni incontro usa una integrità, nessun ingresso in crediti.</p>{view.repair&&<p role="status" className="og-repair-lock">Integrità esaurita · riparazione Madre {view.repair.motherId}: {Math.ceil(view.repairRemainingMs/1000)} s</p>}<article className={'og-arena-mode '+(arenaFocus==='weekly'?'selected':'')}><h2>PvP settimanale</h2><small>Classifica locale simulata · {view.competition.weeklyRecord.points} punti</small><button disabled={reviewMode||view.integrity<1||!!view.repair} onClick={()=>begin('pvp',null,'weekly')}>Sfida PvP simulata</button></article><article className={'og-arena-mode '+(arenaFocus==='daily'?'selected':'')}><small>Obiettivo del {view.competition.day}</small><h2>{view.competition.dailyChallenge.name}</h2><p>{view.competition.dailyChallenge.description}</p><small>Miglior risultato {view.competition.dailyRecord.best}/1000 · premi primi 3 a fine giorno</small><button disabled={reviewMode||view.integrity<1||!!view.repair} onClick={()=>begin('pvp',null,'daily')}>Affronta la sfida giornaliera</button></article><button onClick={()=>setPage('command')}>Classifiche al Centro Comando</button><article className="og-arena-mode"><h2>Modalità Banco in revisione</h2><p>Modalità sospesa: le vecchie risorse del Banco e il costo di ingresso non sono compatibili con i nuovi crediti e l’integrità condivisa.</p><button disabled title="Disponibile solo dopo la revisione delle regole di gioco">Non disponibile</button><small>Nessuna puntata, pagamento o ricompensa attiva.</small></article><button onClick={()=>setPage('village')}>Torna al villaggio</button></div>:<Village3D reviewMode={reviewMode} nickname={nickname} avatar={avatar} onAvatarChange={setAvatar} maxUnlockedPlanet={reviewMode?allPlanetIds.at(-1):view.lastUnlockedPlanet} xp={state.xp} unlockedPlanetIds={reviewMode?allPlanetIds:view.unlockedPlanetIds} portalPreviousBoss={view.portalPreviousBoss} onNavigate={navigate} onEnterRegion={enterRegion}/>}
+  {regionReward&&<ProgressionRewardAnimation receipt={regionReward} renderCard={(id,count)=><CardTile id={id} count={count}/>} onClose={()=>{regionRewardLock.current=false;setRegionReward(null);}}/>}
   {notice&&<div role="status" className="og-notice" onClick={()=>setNotice('')}>{notice} <button aria-label="Chiudi">×</button></div>}
-  {settings&&<div className="og-settings" role="dialog" aria-label="Impostazioni"><h2>Impostazioni</h2><label>Lingua carte <select value={language} onChange={e=>setLanguage(e.target.value)}><option value="it">Italiano</option><option value="en">English</option>{!['it','en'].includes(language)&&<option value={language}>{language} · testi carte in English</option>}</select></label><label><input type="checkbox" checked={!mute} onChange={e=>setMute(!e.target.checked)}/> Audio effetti</label><label><input type="checkbox" checked={haptics} onChange={e=>setHaptics(setHapticsEnabled(e.target.checked))}/> Vibrazione</label><button onClick={()=>setSettings(false)}>Chiudi</button></div>}
+  {settings&&<div className="og-settings" role="dialog" aria-label="Impostazioni"><h2>Impostazioni</h2><label>Lingua carte <select value={language} onChange={e=>setLanguage(e.target.value)}><option value="it">Italiano</option><option value="en">English</option>{!['it','en'].includes(language)&&<option value={language}>{language} · testi carte in English</option>}</select></label><label><input type="checkbox" checked={!muteMusic} onChange={e=>setMuteMusic(!e.target.checked)}/> Audio musica</label><label><input type="checkbox" checked={!mute} onChange={e=>setMute(!e.target.checked)}/> Audio effetti</label><label><input type="checkbox" checked={haptics} onChange={e=>setHaptics(reviewMode?e.target.checked:setHapticsEnabled(e.target.checked))}/> Vibrazione</label><button onClick={()=>{setSettings(false);toggleReview(!reviewMode);}}>{reviewMode?'Esci da anteprima mappe':'Attiva anteprima mappe'}</button><button onClick={()=>setSettings(false)}>Chiudi</button></div>}
  </main>
 }
 

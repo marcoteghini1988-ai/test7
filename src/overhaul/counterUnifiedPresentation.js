@@ -5,7 +5,8 @@ import {drawCounterVfxB,COUNTER_VFX_B_ASSETS} from '../counterVfxB.js';
 import {drawCounterVfxGeneric} from '../counterVfxGeneric.js';
 import {counterVfxSoundPlan} from '../counterVfxAudio.js';
 import {drawRemainderCounterVfx,REMAINDER_COUNTER_VFX,REMAINDER_VFX_ASSETS} from './counterRemainderVfx.js';
-import {requestRemainderCounterHaptic,remainderCounterSoundPlan} from './counterRemainderAudio.js';
+import {remainderCounterSoundPlan} from './counterRemainderAudio.js';
+import {personalizeCardVibration,cardVariantPitchSemitones} from './cardUtilityAudio.js';
 import {COUNTER_FAMILIES} from '../counterBattleVisuals.js';
 export const COUNTER_UNIFIED_ASSETS=Object.freeze([...new Set([...COUNTER_VFX_A_ASSETS,...COUNTER_VFX_B_ASSETS,...REMAINDER_VFX_ASSETS])]);
 const officialA=new Set(['D06','D07','D08','D09','D10']),officialB=new Set(['D11','D12','D13','D14','D15']);
@@ -29,8 +30,11 @@ export function unifiedCounterSoundType(e,{allowStaged=false}={}){
  return null;
 }
 export function requestUnifiedCounterHaptic(e,{allowStaged=false,nav=globalThis.navigator,doc=globalThis.document,storage=globalThis.localStorage}={}){
- const type=unifiedCounterSoundType(e,{allowStaged});if(type?.startsWith('counter-remainder-'))return requestRemainderCounterHaptic(type,{nav,doc,storage});
- const pair=type?OFFICIAL_HAPTICS[e.family]:null,pattern=pair?[...pair[['prevent','destroy','tick','reveal'].includes(e.phase)?1:0]]:[],reply=status=>({status,pattern,physicalVerified:false});
+ const type=unifiedCounterSoundType(e,{allowStaged});
+ const pair=type?OFFICIAL_HAPTICS[e.family]:null,base=type?.startsWith('counter-remainder-')?remainderCounterSoundPlan(type)?.pattern||[]:pair?[...pair[['prevent','destroy','tick','reveal'].includes(e.phase)?1:0]]:[];
+ const pattern=personalizeCardVibration(e?.cardId,e?.phase,base),reply=status=>({status,pattern,physicalVerified:false});
  if(!pattern.length)return reply('none');try{if(storage?.getItem('eclissi_haptics_enabled')==='false')return reply('muted');}catch{}
  if(doc?.visibilityState!=='visible')return reply('hidden');if(!nav?.vibrate)return reply('unsupported');if(nav.userActivation?.hasBeenActive===false)return reply('needs-activation');try{return reply(nav.vibrate(pattern)?'requested':'rejected');}catch{return reply('unsupported');}
 }
+
+export const unifiedCounterPitch=e=>e?.privateTo?0:cardVariantPitchSemitones(e?.cardId,e?.phase);

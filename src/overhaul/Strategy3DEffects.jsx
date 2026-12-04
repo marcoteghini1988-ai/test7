@@ -93,7 +93,7 @@ function StrategyActiveScene({event,viewer,nonce}){
   const frame=now=>{
    if(stop)return;const elapsed=now-start,t=clamp(elapsed/duration);
    if(!played){playStrategyCue(plan.eventCardId,'reveal',{haptic:false});played=true;}
-   if(!contact&&t>.36){playStrategyCue(plan.eventCardId,'commit');contact=true;}
+   if(!contact&&t>.36){if(!plan.revealOnly)playStrategyCue(plan.eventCardId,'commit');contact=true;}
    const rg=reduced?Math.min(1,t*1.8):t;
    if(activeRef.current){
     const card=activeRef.current,entry=smooth(rg/(revealDuration*.72)),exit=smooth((rg-revealDuration*.66)/Math.max(.01,.31-revealDuration*.66)),

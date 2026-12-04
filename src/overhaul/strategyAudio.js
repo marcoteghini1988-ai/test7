@@ -1,4 +1,5 @@
 import {strategyEffectProfile} from './strategyVfx.js';
+import {strategyUtilityCueVariant} from './cardUtilityAudio.js';
 let ctx=null,mix=null;
 const muted=key=>{try{return localStorage.getItem(key)==='true';}catch{return false;}};
 export function primeStrategyAudio(){
@@ -12,10 +13,10 @@ export function strategySoundPlan(id,phase='commit'){
  const p=strategyEffectProfile(id);if(!p)return null;
  const heavy=['fracture','storm','collapse','fusion','stasis','boost'].includes(p.motion),mechanical=['draw','return','choose','recycle','swap','sacrifice','search'].includes(p.motion);
  const base=p.frequency*(phase==='reveal'?.78:phase==='resolve'?1.22:1);
- return {frequency:base,end:base*(phase==='reveal'?1.16:p.motion==='drain'||p.motion==='collapse'?.52:1.24),
+ return strategyUtilityCueVariant(id,phase,{frequency:base,end:base*(phase==='reveal'?1.16:p.motion==='drain'||p.motion==='collapse'?.52:1.24),
   duration:phase==='reveal'?.25:heavy?.60:mechanical?.29:.42,
   noise:heavy?.21:mechanical?.14:.06,type:heavy?'triangle':mechanical?'sine':'triangle',
-  motif:1+(Math.abs(hash(p.family))%7)*.098,haptic:phase==='reveal'?[11]:p.haptic};
+  motif:1+(Math.abs(hash(p.family))%7)*.098,haptic:phase==='reveal'?[11]:p.haptic});
 }
 export function playStrategyCue(id,phase='commit',{haptic=true}={}){
  if(typeof document==='undefined'||document.visibilityState!=='visible')return;

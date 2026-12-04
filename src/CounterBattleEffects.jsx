@@ -1,4 +1,4 @@
-import {COUNTER_UNIFIED_ASSETS,drawCounterUnified,unifiedCounterSoundType,requestUnifiedCounterHaptic} from './overhaul/counterUnifiedPresentation.js';
+import {COUNTER_UNIFIED_ASSETS,drawCounterUnified,unifiedCounterSoundType,unifiedCounterPitch,requestUnifiedCounterHaptic} from './overhaul/counterUnifiedPresentation.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {counterFamilyFromId,COUNTER_FAMILIES,otherSide} from './counterBattleVisuals.js';
 import {FleetPileCardFace} from './FleetDeckPiles.jsx';
@@ -152,7 +152,7 @@ export default function CounterBattleEffects({fx}){
   ]);return ()=>timers.forEach(window.clearTimeout);
  },[fx?.nonce]);
  const raw=events[active];
- useEffect(()=>{if(raw&&stage==='effect'){const type=unifiedCounterSoundType(raw,{allowStaged:true});if(type)playSound(type,0,0,.7,(raw.effectDuration||raw.duration)/1400);requestUnifiedCounterHaptic(raw,{allowStaged:true});}},[raw,stage]);
+ useEffect(()=>{if(raw&&stage==='effect'){const type=unifiedCounterSoundType(raw,{allowStaged:true});if(type)playSound(type,unifiedCounterPitch(raw),0,.7,(raw.effectDuration||raw.duration)/1400);requestUnifiedCounterHaptic(raw,{allowStaged:true});}},[raw,stage]);
  if(!raw)return null;
  let event=raw;
  if(raw.family==='D12'&&raw.phase==='reveal'&&!Number.isInteger(raw.actualSlot)){

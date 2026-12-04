@@ -1,6 +1,7 @@
 // Short, restrained cues for Terrain activation/release, with distinct
 // per-element timbres and per-style pitch/envelope. No network or media fetch.
 import {terrainOverhaulProfile} from './terrainOverhaul.js';
+import {terrainRarityCueVariant} from './cardUtilityAudio.js';
 const tones={
  plasma:{hz:78,wave:'sawtooth',noise:.22},
  refrigerant:{hz:290,wave:'sine',noise:.14},
@@ -20,9 +21,9 @@ const pattern={
 export function terrainCueSpec(id,phase='enter'){
  const p=terrainOverhaulProfile(id);if(!p)return null;
  const c=tones[p.elementId],mode=p.index;
- return Object.freeze({phase,element:p.elementId,mode:p.mode,wave:c.wave,frequency:Math.round(c.hz*[1.15,.84,1][mode]),
+ return Object.freeze(terrainRarityCueVariant(id,phase,{phase,element:p.elementId,mode:p.mode,wave:c.wave,frequency:Math.round(c.hz*[1.15,.84,1][mode]),
   harmonic:[1.5,2,1.25][mode],duration:phase==='exit'?.32:[.55,.7,.64][mode],
-  noise:c.noise,vibration:phase==='exit'?[10,14,10]:[...pattern[p.elementId],...([[],[20,18],[32]][mode])]});
+  noise:c.noise,vibration:phase==='exit'?[10,14,10]:[...pattern[p.elementId],...([[],[20,18],[32]][mode])]}));
 }
 // Compatible with the game's existing AudioContext and master gain bus.
 // The caller owns mute, routing and lifecycle; this helper never creates a

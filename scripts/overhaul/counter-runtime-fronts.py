@@ -24,6 +24,7 @@ def wrap(txt,d,f,lim):
    line=word
  if line:result.append(line)
  return result
+runtime_face_count=len(cards)*2
 cards=[c for c in cards if not all((output/sub/lang/(c["id"]+".webp")).exists() for sub in ["","preview"] for lang in ["en","it"])]
 for c in cards:
  fname=c['counterFamily']+('-'+c['elementId'] if c['counterFamily']=='D02' else '')+'.webp'
@@ -45,7 +46,7 @@ for c in cards:
   title=c['name'] if lang=='en' else c['nome'];text=c['description'] if lang=='en' else c['descriptionIt'];text=text.replace('%',' percent' if lang=='en' else ' per cento').replace('’',"'").replace('–','-').replace('—','-');title=title.replace('’',"'");turn=c['effectSpec']['turns'];opened=c['counterMode']=='open'
   center(d,title.upper(),74,20,(230,246,253,255),303)
   subtitle=('OPEN' if opened else 'COVERED') if lang=='en' else ('SCOPERTA' if opened else 'COPERTA')
-  if opened and turn:subtitle+=(' - '+str(turn)+' ENEMY TURN(S)') if lang=='en' else (' - '+str(turn)+' TURNI AVV.')
+  if opened and turn:subtitle+=(' - '+str(turn)+' ENEMY TURN'+('S' if turn!=1 else '')) if lang=='en' else (' - '+str(turn)+(' TURNO AVV.' if turn==1 else ' TURNI AVV.'))
   center(d,subtitle,527,17,(168,229,248,255),420)
   size=19
   while True:
@@ -58,5 +59,5 @@ for c in cards:
   center(d,grade[c['rarita']] if lang=='en' else c['rarita'].upper(),707,15,(230,246,253,255),160)
   path=output/lang;path.mkdir(exist_ok=True);im.save(path/(c['id']+'.webp'),quality=85,method=4)
   preview=output/'preview'/lang;preview.mkdir(parents=True,exist_ok=True);im.resize((512,768),Image.Resampling.LANCZOS).save(preview/(c['id']+'.webp'),quality=82,method=3)
-(output/'overhaul-preview-manifest.json').write_text(json.dumps({'status':'preview-only-live-tested','count':len(cards)*2,'catalog':'src/overhaul/counterRemainderCatalog.js','art':'src/overhaul/counterArt/manifest.json'},indent=2))
+(output/'overhaul-preview-manifest.json').write_text(json.dumps({'status':'preview-only-live-tested','count':runtime_face_count,'catalog':'src/overhaul/counterRemainderCatalog.js','art':'src/overhaul/counterArt/manifest.json'},indent=2))
 print(len(cards)*2,'draft fronts')

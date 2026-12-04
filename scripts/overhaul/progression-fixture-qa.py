@@ -43,11 +43,15 @@ with sync_playwright() as p:
  old=inv();page.get_by_role('button',name='160 crediti',exact=True).click()
  page.get_by_role('dialog',name='Carte ottenute').wait_for(timeout=6000)
  assert inv()['credits']==old['credits']-160 and sum(inv()['owned'].values())==sum(old['owned'].values())+5
+ page.get_by_role('button',name='Apri pacchetto',exact=True).click(timeout=6000)
+ page.get_by_role('button',name='Continua',exact=True).wait_for(timeout=12000)
  shot('qa-shop-open-pack.png')
  page.get_by_role('button',name='Continua',exact=True).click()
  old=inv();page.get_by_role('button',name='1375 crediti',exact=True).click()
  page.get_by_role('dialog',name='Carte ottenute').wait_for(timeout=6000)
  assert inv()['credits']==old['credits']-1375 and sum(inv()['owned'].values())==sum(old['owned'].values())+10
+ page.get_by_role('button',name='Apri pacchetto',exact=True).click(timeout=6000)
+ page.get_by_role('button',name='Continua',exact=True).wait_for(timeout=15000)
  shot('qa-shop-legendary-pack.png')
  page.get_by_role('button',name='Continua',exact=True).click()
  page.get_by_role('button',name='Evoluzioni',exact=True).click()
@@ -61,6 +65,7 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Riscatta',exact=True).first.click()
  assert inv()['credits']==before+daily['credits'] and save()['xp']==oldXp+daily['xp']
  assert page.get_by_role('button',name='Riscattata',exact=True).first.is_disabled()
+ page.get_by_role('button',name='Continua',exact=True).click(timeout=8000)
  shot('qa-daily-claimed.png')
  page.get_by_role('button',name='‹ Villaggio').click()
  travel('Dodici regioni','Terra')
@@ -70,6 +75,7 @@ with sync_playwright() as p:
  assert 'chest:1:3' in save()['claimed']
  assert sum(inv()['owned'].values())==sum(before['owned'].values())+1
  assert page.get_by_role('button',name='Forziere aperto',exact=True).is_disabled()
+ page.get_by_role('button',name='Continua',exact=True).click(timeout=10000)
  shot('qa-chest-claimed.png')
  print('PASS synthetic fixture: previous boss portal chain despite high XP; actual shop 5+10 guaranteed cards; persisted virtual credits; evolution consumed 2 duplicates/25 credits + one Rare; daily and chest claimed one time.',flush=True)
  assert errors==[],errors

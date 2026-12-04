@@ -158,3 +158,23 @@ const weekState={...dailyPrize.state,competition:comp};const weekPrize=P.claimCo
 assert(!P.claimCompetitionReward(weekPrize.state,weekPrize.inventory,'weekly',week,dayStamp+8*86400000).ok);
 assert.equal(localRanking(comp,'weekly',week).filter(r=>r.isAi&&r.name.includes('IA')).length,9);
 console.log('PASS actual settlement stars conditions/union/per-level/no duplicates, 360 max, mixed one-time chests; deterministic daily and weekly local simulated rankings, period gating/prizes/idempotence.');
+import {rewardPresentation} from '../../src/overhaul/progressionRewardPresentation.js';
+const rewardBefore={...createFleetInventory(),credits:1000};const realPack=buyVirtualPack(rewardBefore,'common-5',1,{random:()=>0});
+const receipt=rewardPresentation(realPack,rewardBefore,{mode:'purchase',title:'Rifornimento Comune',rarity:'Comune'});
+assert.equal(receipt.debit,160);assert.equal(receipt.beforeCredits,1000);assert.equal(receipt.afterCredits,840);
+assert.deepEqual(receipt.cards.map(c=>c.id),realPack.cards);assert.deepEqual(receipt.cards.map(c=>c.duplicate),[false,true,true,true,true]);
+assert.deepEqual(receipt.cards.map(c=>c.copies),[1,2,3,4,5]);assert.equal(rewardBefore.credits,1000);assert.deepEqual(rewardBefore.owned,{});
+assert.equal(rewardPresentation(realPack,rewardBefore).cards.length,5);assert.equal(realPack.inventory.credits,840);
+let repairState=P.createProgression({now,starterChosen:true});
+for(let i=0;i<4;i++){
+ const r=P.beginProgressionBattle(repairState,{mode:'pvp',motherId:'S02',motherInstanceId:'ship:S02:actual-copy',motherRarity:'Comune',now});
+ const confirmed=P.confirmProgressionBattle(r.state,r.token);
+ repairState=P.abandonProgressionBattle(confirmed.state,r.token,now).state;
+}
+assert.equal(repairState.repair.motherInstanceId,'ship:S02:actual-copy');assert.equal(repairState.repair.motherRarity,'Comune');
+assert.equal(repairState.repair.readyAt,now+300000);
+const repairReload=P.normalizeProgression(JSON.parse(JSON.stringify(repairState)),now+91000);
+assert.equal(repairReload.repair.readyAt,repairState.repair.readyAt);assert.equal(P.progressView(repairReload,now+91000).repairRemainingMs,209000);
+assert.equal(P.canBeginBattle(repairReload,{mode:'pvp',motherId:'S01',now:now+91000}).ok,false);
+assert.equal(P.progressView(repairReload,now+300000).integrity,4);assert.equal(P.progressView(repairReload,now+300000).repair,null);
+console.log('PASS visual receipt exact real card IDs/rarities, duplicate ordering, single debit no mutation; exact repair instance/rarity persists and reload countdown does not reset.');

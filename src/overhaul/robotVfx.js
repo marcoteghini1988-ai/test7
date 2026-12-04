@@ -48,12 +48,14 @@ function createProfile(p){
 }
 export const ROBOT_VFX_PROFILES=Object.freeze(Object.fromEntries(Object.values(ROBOT_BALANCE_PLANS).map(p=>[p.cardId,createProfile(p)])));
 export const robotVfxProfile=id=>ROBOT_VFX_PROFILES[id]||null;
+const ROBOT_HAPTIC_ORDINAL=Object.freeze(Object.fromEntries(Object.keys(ROBOT_VFX_PROFILES).sort().map((id,i)=>[id,i])));
 export function robotHapticPlan(id,phase,{blocked=false,last=true}={}){
  const p=robotVfxProfile(id);if(!p)return [];
- const short=8+p.tier*2+(p.rhythm%7),gap=14+(p.rhythm%13);
- if(blocked)return [short,gap,9];
- if(phase==='launch')return [short];
- if(!last)return [Math.max(5,short-3)];
+ const short=8+p.tier*2+(p.rhythm%7),gap=14+(p.rhythm%13),ordinal=ROBOT_HAPTIC_ORDINAL[id],signature=[10+(ordinal%16)*2,5+Math.floor(ordinal/16)*2];
+ if(blocked)return [short,gap,9,...signature];
+ if(phase==='launch')return [short,...signature];
+ if(phase==='state')return [Math.max(5,short-2),...signature];
+ if(!last)return [Math.max(5,short-3),...signature];
  let base;
  switch(p.impact){
   case 'electric':base=[short,gap,short,gap,short+5];break;
@@ -63,14 +65,13 @@ export function robotHapticPlan(id,phase,{blocked=false,last=true}={}){
   case 'eclipse':base=[short+16,27,short];break;
   default:base=[short+12,18,short+5];break;
  }
- const h=robotPlan(id).hash;
- return [...base,12+(h%23),5+((h>>>8)%13)];
+ return [...base,...signature];
 }
 export function robotSoundPlan(id,phase,blocked=false){
  const p=robotVfxProfile(id);if(!p)return null;
- return Object.freeze({key:id+':'+phase+':'+Number(blocked),frequency:p.frequency*(phase==='launch'?1.7:blocked?1.15:.68),
-  endFrequency:p.frequency*(phase==='launch'?.52:blocked?.9:.35),tone:blocked?'sine':p.tone,
-  duration:phase==='launch'?.14+p.rhythm/500:.20+p.tier*.035,noise:blocked?.05:p.noise,
+ return Object.freeze({key:id+':'+phase+':'+Number(blocked),frequency:p.frequency*(phase==='launch'?1.7:phase==='state'?1.03:blocked?1.15:.68),
+  endFrequency:p.frequency*(phase==='launch'?.52:phase==='state'?1.22:blocked?.9:.35),tone:blocked?'sine':p.tone,
+  duration:phase==='launch'?.14+p.rhythm/500:phase==='state'?.19+p.tier*.025:.20+p.tier*.035,noise:blocked?.05:p.noise,
   amplitude:p.amplitude,interval:1.2+mix(robotPlan(id).hash,11)*.8});
 }
 export function robotOffscreenOrigin(who,profile,packet=0){

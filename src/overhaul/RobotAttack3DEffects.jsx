@@ -156,7 +156,7 @@ function animate(g,elapsed,reduced){
  if(!u.target)return false;
  if(elapsed<j.startMs||elapsed>j.contactMs+j.impactMs){g.visible=false;return false;}
  g.visible=true;
- if(!u.fired){u.fired=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,'launch',{last:j.finalPacket,physicalHaptic:!j.stateOnly});}
+ if(!u.fired){u.fired=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,j.stateOnly?'state':'launch',{last:j.finalPacket,physicalHaptic:j.stateOnly||j.independentOverhaul||j.finalPacket});}
  if(j.stateOnly){
   const t=clamp((elapsed-j.startMs)/j.impactMs),pulse=Math.sin(Math.PI*t),radius=Math.min(40,Math.max(16,u.target.radius));
   u.body.visible=false;u.trail.visible=false;u.impact.visible=true;u.impact.position.set(u.target.x,u.target.y,8);
@@ -175,7 +175,7 @@ function animate(g,elapsed,reduced){
   for(let i=0;i<u.beads.length;i++){const q=path(u.origin,u.target,p,Math.max(0,t-(i+1)*.025),j.packetIndex),b=u.beads[i],s=p.size*(.46-(i/u.beads.length)*.35);b.position.copy(q);b.scale.setScalar(Math.max(.3,s));}
   return true;
  }
- if(!u.didImpact){u.didImpact=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,'impact',{blocked:j.blocked,last:j.finalPacket});}
+ if(!u.didImpact){u.didImpact=true;playRobotCue(j.associatedCardId||j.appearanceCardId||j.cardId,'impact',{blocked:j.blocked,last:j.finalPacket,physicalHaptic:j.independentOverhaul||j.finalPacket});}
  u.body.visible=false;u.trail.visible=false;u.impact.visible=true;u.impact.position.set(u.target.x,u.target.y,4);
  const t=clamp((elapsed-j.contactMs)/j.impactMs),smooth=1-Math.pow(1-t,2),radius=(14+u.target.radius*.92+p.size*.60)*(j.blocked?.8:1);
  for(let i=0;i<u.rings.length;i++){const r=u.rings[i],q=clamp((t-i*.09)/(1-i*.09));r.scale.setScalar(.8+radius*1.6*q);r.visible=(j.blocked||p.impact==='compression'||p.impact==='eclipse')&&(q>0||i===0);r.rotation.z=(i%2?1:-1)*q*TAU*.18;if(p.impact==='compression')r.scale.multiplyScalar(1-q*.53);}

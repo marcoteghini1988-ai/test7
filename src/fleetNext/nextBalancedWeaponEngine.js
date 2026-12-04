@@ -1,4 +1,5 @@
 // Risoluzione delle nuove Armi del 26/11; usa l'unica pipeline di danno del combattimento.
+import {comboSuppressed} from '../overhaul/counterRemainderRules.js';
 import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
@@ -88,11 +89,14 @@ export function nextShadowCount(b,stage){
  if(stage>=3&&b.terrain?.cardId)count++;
  return count;
 }
-export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup){
+export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup,{immediateRobotReaction=false}={}){
  const p=def.effectSpec?.weaponProfile;if(!p?.nextBalanced)return '';
  if(!def.playable)return def.blockedReason||'Arma non ancora disponibile';
  if(side.ruleset!=='hp-sync-v2')return 'Richiede la partita con HP sincronizzati';
  const ply=b?.ply??0;
+ const actor=b?.sides?.A===side?'A':b?.sides?.B===side?'B':null;
+ if(actor&&comboSuppressed(b,actor)&&['convertitore-cinetico','tenebre-infinite'].includes(p.slug))
+  return 'Combo Robot Attack bloccate dalla Counter avversaria';
  if(['replicatore-olografico','proiettore-olografico'].includes(p.slug)&&((side.machines||[]).some(m=>m.weaponProfile?.slug===p.slug&&alive(m)&&(m.untilPly==null||m.untilPly>ply))||selectedCardIds.filter(id=>lookup(id)?.effectSpec?.weaponProfile?.slug===p.slug).length>1))
   return 'Una sola arma olografica per famiglia contemporaneamente';
  if(p.slug==='eclissi-quantistica'&&side.nextEclipsePending&&side.nextEclipsePending.releasePly>ply)
@@ -100,7 +104,7 @@ export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup){
  if(p.slug==='convertitore-cinetico'){
   const present=selectedCardIds.some(id=>{const q=lookup(id)?.effectSpec?.weaponProfile;return q?.slug==='boato-cosmico'&&q.rarita===p.rarita;});
   const token=side.nextBoato;
-  if(!present&&!(token&&!token.used&&token.ply===ply-2&&token.rarita===p.rarita))
+  if(!present&&!(token&&!token.used&&token.ply===ply-(immediateRobotReaction?1:2)&&token.rarita===p.rarita))
    return 'Serve Boato Cosmico di pari rarità in questo turno o nel proprio precedente';
  }
  if(p.slug==='tenebre-infinite'&&!(side.machines||[]).some(m=>is(m,'oscurita-gravitazionale')&&alive(m)&&stage(m,ply)===3))
@@ -109,7 +113,7 @@ export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup){
 }
 export function prepareNextSingularity(b,ctx,h){
  const side=b.sides[ctx.who];
- const machine=liveMachines(side,b.ply,h).find(m=>is(m,'implosore-singolarita')&&stage(m,b.ply)<=profile(m).durationTurns);
+ const machine=liveMachines(side,b.ply,h).find(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&is(m,'implosore-singolarita')&&stage(m,b.ply)<=profile(m).durationTurns);
  if(machine&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&h.arsenalBonus(side,machine,b.ply,1)>0)ctx.nextAbsorber=machine;
 }
 export function absorbNextWeaponShot(b,ctx,events,cardId,power,h){
@@ -133,14 +137,15 @@ export function finishNextSingularity(b,ctx,events,order,h){
 }
 export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)],ply=b.ply;
- const machines=liveMachines(side,ply,h);
+ const machines=liveMachines(side,ply,h).filter(m=>!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId);
  if(!machines.length)return null;
  const out=empty();h.startNebulaVolley(ctx);
  // A prima di B e spinta prima delle altre armi; nessuna dipendenza dall'ordine dei due slot.
  const priorities={'spinta-eolica':-10,'macigni-tettonici':-5,'boato-cosmico':-5,'drone-parassita':-5,'oscurita-gravitazionale':-5,
   'collettore-frammenti':5,'convertitore-cinetico':5,'estrattore-materia-oscura':5,'tenebre-infinite':5};
  machines.sort((a,z)=>(priorities[profile(a).slug]||0)-(priorities[profile(z).slug]||0)||a.slot-z.slot);
- const pair=(m,slug)=>machines.find(x=>is(x,slug)&&compatible(m,x));
+ const blockedCombo=comboSuppressed(b,ctx.who);
+ const pair=(m,slug)=>blockedCombo?null:machines.find(x=>is(x,slug)&&compatible(m,x));
  const target=()=>ordinary(enemy,order,ply,h);
  for(const m of machines){
   if(!alive(side.ships[0])||!alive(enemy.ships[0]))break;
@@ -148,14 +153,15 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
   const p=profile(m),rawStage=stage(m,ply),extra=robotExtraActivationReady(m,ply),s=Math.min(rawStage,p.durationTurns),impacts=[];
   if(extra&&['tempeste-silicee','implosore-singolarita','eclissi-quantistica','tenebre-infinite'].includes(p.slug))continue;
   const hit=(raw,t=target(),bypass=false)=>{
+   const emitted=!!t&&alive(t.unit)&&alive(side.ships[0])&&alive(enemy.ships[0])&&!side.fireBlocked&&!(side.fireDisabledUntil>ply)&&raw>0&&h.arsenalBonus(side,m,ply,Math.round(raw))>0;
    const r=directHit(b,ctx,events,m,raw,t,order,h,{bypass});
    record(out,r);
    if(t){
     const struck=r.target||t;
-    const impact={nominalDamage:raw,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
+    const impact={nominalDamage:raw,projectileEmitted:emitted,actualDamage:r.damage||0,defenseBlocked:!!r.blocked,
      targetKind:struck.kind,targetId:struck.unit.id};
     if(p.slug==='marea-laterale'||p.slug==='pressione-isobarica'){
-     impact.projectileEmitted=raw>0;
+     impact.projectileEmitted=emitted;
      impact.destroyed=struck.kind==='part'?enemy.ships[0].hp<=0:!!struck.unit.destroyed;
     }
     impacts.push(impact);
@@ -217,7 +223,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     break;
    }
    case 'collettore-frammenti':
-    if(m.nextFragmentsPly===ply){
+    if(!blockedCombo&&m.nextFragmentsPly===ply){
      const targets=all(enemy,h),total=p.baseDamage+m.nextFragments;
      const portions=split(total,targets.length);targets.forEach((t,i)=>hit(portions[i],t,t.kind==='part'));
      m.nextFragments=0;m.nextFragmentsPly=-1;
@@ -252,7 +258,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
    }
    case 'convertitore-cinetico':{
     const token=side.nextBoato;
-    if(token&&!token.used&&[ply,ply-2].includes(token.ply)&&token.rarita===p.rarita){
+    if(!blockedCombo&&token&&!token.used&&[ply,ply-(ctx.counterImmediateRobot?1:2)].includes(token.ply)&&token.rarita===p.rarita){
      token.used=true;hit(token.value);event(b,ctx.who,events,m,h,'next-weapon-recoil-convert',{recoilDamage:token.value});
     }break;
    }
@@ -342,7 +348,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     break;
    case 'implosore-singolarita':break; // Rilascio dopo tutte le altre armi.
    case 'oscurita-gravitazionale':{
-    const partner=machines.find(x=>is(x,'tenebre-infinite')&&s===3);
+    const partner=blockedCombo?null:machines.find(x=>is(x,'tenebre-infinite')&&s===3);
     const field=nextShadowCount(b,s)+(s>=2?ctx.cards.filter(id=>h.card(id)?.kind==='attack'&&
      h.card(id)?.effectSpec?.type!=='shipFusion').length:0);
     const discards=partner?(side.discard||[]).length+(enemy.discard||[]).length:0;

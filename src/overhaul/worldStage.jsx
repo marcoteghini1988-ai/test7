@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {createWorldAvatar} from './worldAvatar.js';
 import './Village3D.css';
 import {WorldStars} from './worldStars.jsx';
+import {WorldJoystick} from './worldJoystick.jsx';
 
 const hypot=(x,z)=>Math.hypot(x,z);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -41,7 +42,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   const camera=new THREE.PerspectiveCamera(43,1,.1,180);camera.position.set(10,20,25);camera.lookAt(0,0,4);
   const target=new THREE.Vector3(position.current.x,0,position.current.z),cameraOffset=new THREE.Vector3(),desired=new THREE.Vector3(),look=new THREE.Vector3();
   const ground=new THREE.Plane(new THREE.Vector3(0,1,0),-.15),ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),hit=new THREE.Vector3();
-  const keys=new Set();let path=[],arriveId=null,nearbyId=null,raf=0,previous=performance.now(),gesture=null,size={width:1,height:1},stop=false;
+  const keys=new Set();let analog={x:0,z:0},manualAnalog=false,path=[],arriveId=null,nearbyId=null,raf=0,previous=performance.now(),gesture=null,size={width:1,height:1},stop=false;
   const initial=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;size={width:w,height:h};renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};initial();
   const ro=new ResizeObserver(initial);ro.observe(host);
   function inBounds(x,z){return {x:clamp(x,bounds.minX,bounds.maxX),z:clamp(z,bounds.minZ,bounds.maxZ)};}
@@ -50,6 +51,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
    position.current=v;return true;
   }
   function travel(req){
+   analog={x:0,z:0};manualAnalog=false;keys.clear();
    if(!req||req.id==null)return;
    const destination=callbacks.current.destinations.find(d=>d.id===req.id);if(!destination)return;
    const to={x:destination.walkX??destination.x,z:destination.walkZ??destination.z};
@@ -61,8 +63,11 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   const keyMap={'w':'up','ArrowUp':'up','s':'down','ArrowDown':'down','a':'left','ArrowLeft':'left','d':'right','ArrowRight':'right'};
   function keydown(e){const k=keyMap[e.key]||keyMap[e.key?.toLowerCase()];if(!k||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;e.preventDefault();keys.add(k);path=[];arriveId=null;}
   function keyup(e){const k=keyMap[e.key]||keyMap[e.key?.toLowerCase()];if(k)keys.delete(k);}
-  function blur(){keys.clear();}
+  function blur(){keys.clear();analog={x:0,z:0};manualAnalog=false;}
   window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);window.addEventListener('blur',blur);
+  control.current.analogStart=()=>{keys.clear();manualAnalog=true;path=[];arriveId=null;};
+  control.current.analog=(x,z)=>{if(manualAnalog)analog={x,z};};
+  control.current.analogStop=()=>{analog={x:0,z:0};manualAnalog=false;};
   control.current.key=(key,on)=>{if(on){keys.add(key);path=[];arriveId=null;}else keys.delete(key);};
   function pointerDown(e){if(e.target!==renderer.domElement)return;gesture={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture?.(e.pointerId);}
   function pointerUp(e){
@@ -80,23 +85,26 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   const onLost=e=>{e.preventDefault();setFailed(true);callbacks.current.onAvailability?.(false);stop=true;};renderer.domElement.addEventListener('webglcontextlost',onLost);
   function frame(now){
    if(stop)return;const dt=Math.max(0,Math.min(.25,(now-previous)/1000));previous=now;const t=now/1000;
-   let remaining=4.5*dt,moved=false,heading=null;
+   const analogMagnitude=manualAnalog?Math.min(1,hypot(analog.x,analog.z)):1;
+   const manual=manualAnalog||keys.size>0;
+   let remaining=4.5*dt*analogMagnitude,moved=false,heading=null;
    // Consume time in small collision-safe substeps. This keeps movement
    // responsive on slower mobile GPUs without skipping tight path corners.
    while(remaining>.001){
     const current=position.current;let dx=0,dz=0;
-    if(keys.size){dx=(keys.has('right')?1:0)-(keys.has('left')?1:0);dz=(keys.has('down')?1:0)-(keys.has('up')?1:0);}
+    if(manualAnalog){dx=analog.x;dz=analog.z;}
+    else if(keys.size){dx=(keys.has('right')?1:0)-(keys.has('left')?1:0);dz=(keys.has('down')?1:0)-(keys.has('up')?1:0);}
     else if(path.length){const next=path[0];dx=next.x-current.x;dz=next.z-current.z;
      if(hypot(dx,dz)<.008){if(tryMove(next.x,next.z)){path.shift();continue;}path=[];arriveId=null;break;}
     }else break;
     const length=hypot(dx,dz);if(length<.001)break;
     const step=Math.min(length,remaining,.10),mx=dx/length*step,mz=dz/length*step;
-    const ok=tryMove(current.x+mx,current.z+mz)||(keys.size&&(tryMove(current.x+mx,current.z)||tryMove(current.x,current.z+mz)));
-    if(!ok){if(!keys.size){path=[];arriveId=null;}break;}
+    const ok=tryMove(current.x+mx,current.z+mz)||(manual&&((Math.abs(mx)>1e-6&&tryMove(current.x+mx,current.z))||(Math.abs(mz)>1e-6&&tryMove(current.x,current.z+mz))));
+    if(!ok){if(!manual){path=[];arriveId=null;}break;}
     moved=true;heading=Math.atan2(dx,dz);remaining-=step;
    }
    if(heading!=null)explorer.group.rotation.y=heading;
-   const p=position.current;renderer.domElement.dataset.avatarPosition=p.x.toFixed(2)+','+p.z.toFixed(2);renderer.domElement.dataset.pathRemaining=String(path.length);explorer.group.position.set(p.x,.18,p.z);explorer.update(t,moved);world.update(t,moved?.25:0);
+   const p=position.current;renderer.domElement.dataset.avatarPosition=p.x.toFixed(2)+','+p.z.toFixed(2);renderer.domElement.dataset.pathRemaining=String(path.length);renderer.domElement.dataset.joystickMagnitude=String(analogMagnitude===1&&!manualAnalog?0:analogMagnitude.toFixed(3));explorer.group.position.set(p.x,.18,p.z);explorer.update(t,moved);world.update(t,moved?.25:0);
    let near=null,min=1.9;
    for(const d of callbacks.current.destinations){const distance=hypot((d.walkX??d.x)-p.x,(d.walkZ??d.z)-p.z);if(distance<min){near=d.id;min=distance;}}
    if(arriveId!=null&&path.length===0){const id=arriveId;arriveId=null;if(near===id)callbacks.current.onNearby?.(id);}
@@ -125,7 +133,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
  function bindKey(key){return {onPointerDown:e=>{e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);control.current.key?.(key,true);},onPointerUp:()=>control.current.key?.(key,false),onPointerCancel:()=>control.current.key?.(key,false),onLostPointerCapture:()=>control.current.key?.(key,false)};}
  return <div className="world3d-stage" ref={hostRef}>
   {!failed&&destinations.map(d=><button key={d.id} ref={el=>{if(el)labelRefs.current.set(d.id,el);else labelRefs.current.delete(d.id);}} className={'world3d-map-tag'+(selectedId===d.id?' selected':'')+(d.locked?' locked':'')} style={{'--marker':d.accent,visibility:'hidden'}} onClick={()=>onDestination?.(d.id)} aria-label={d.label+(d.locked?' (bloccato)':'')}><span>{d.locked?'▣ ':d.completed?'✓ ':''}{d.label}</span>{d.starStates&&<WorldStars states={d.starStates} celebration={d.celebration} compact/>}</button>)}
-  {!failed&&<div className="world3d-dpad" aria-label="Movimento"><button aria-label="Cammina verso nord" {...bindKey('up')}>▲</button><button aria-label="Cammina verso ovest" {...bindKey('left')}>◀︎</button><button aria-label="Cammina verso sud" {...bindKey('down')}>▼</button><button aria-label="Cammina verso est" {...bindKey('right')}>▶︎</button></div>}
+  {!failed&&<WorldJoystick bindKey={bindKey} onStart={()=>control.current.analogStart?.()} onVector={(x,z)=>control.current.analog?.(x,z)} onStop={()=>control.current.analogStop?.()}/> }
   {failed&&<div className="world3d-unavailable" role="status">La visualizzazione 3D non è disponibile su questo dispositivo. Puoi usare il menu delle destinazioni.</div>}
  </div>;
 }

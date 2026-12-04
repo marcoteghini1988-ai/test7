@@ -113,8 +113,8 @@ export function terrainMutationPlan(b,actor,terrainDef,terrainCatalog,canTrigger
  if(!next||next.id===terrainDef.id)return null;
  return {id:next.id,consumed:consume(d,owner,'terrain-mutation',{targetWho:actor,targetKind:'terrain',targetId:next.id,triggerCardId:terrainDef.id})};
 }
-export const HOOK_READY_FAMILIES=Object.freeze(['D02','D16','D24','T02','T03','T05','T06','T07','T08','T12','T13','T14','T20','T21','T24']);
-export const TRANSACTION_GATED_FAMILIES=Object.freeze(['D01','D20','D21','D25','T01','T04','T09','T10','T11','T15','T16','T17','T18','T19','T22','T23','T25','T26']);
+export const HOOK_READY_FAMILIES=Object.freeze(['D01','D02','D16','D24','D25','T02','T03','T05','T06','T07','T08','T12','T13','T14','T17','T20','T21','T24']);
+export const TRANSACTION_GATED_FAMILIES=Object.freeze(['D20','D21','T01','T04','T09','T10','T11','T15','T16','T18','T19','T22','T23','T25','T26']);
 
 // The complex families deliberately return intents, never mutate card zones.
 // Each caller must use the existing legal play/fusion/target resolver and
@@ -156,7 +156,7 @@ export function strategicImprintIntent(b,actor,def,completed,canTrigger){
 export function immediateRobotIntent(b,actor,hit,ownHand,freeSlots,power,isLegalPlay,canTrigger){
  const d=findTrap(b,actor,'T17',canTrigger);if(!d||hit?.damage<=0||!freeSlots?.length||typeof power!=='function'||typeof isLegalPlay!=='function')return null;
  const legal=(ownHand||[]).filter(x=>remainderCategory(x.def||x)==='weapon'&&isLegalPlay(b,other(actor),x,freeSlots[0])===true);
- const picked=weakest(legal,power);if(!picked)return null;
+ const picked=legal.filter(x=>Number.isFinite(power(x))).slice().sort((a,z)=>power(a)-power(z)||(a.handIndex??0)-(z.handIndex??0))[0];if(!picked)return null;
  return {transactionalOnly:true,afterHit:true,cardId:picked.cardId||picked.id,instance:picked.instanceId||null,slot:freeSlots[0],useNormalCostAndDuration:true,preventRecursion:true,consumed:consume(d,other(actor),'immediate-robot',{targetWho:other(actor),targetSlot:freeSlots[0],triggerCardId:picked.cardId||picked.id})};
 }
 export function boostTheftIntent(b,actor,bonus,ownActive,power,canTrigger){
@@ -187,7 +187,7 @@ export function counterCloneIntent(b,actor,played,{isRecursive=false,isEligibleC
 export function synchronizeRemainderSuppressions(b){
  if(!b?.sides)return;
  for(const w of ['A','B']){const s=b.sides[w];if(!s)continue;
-  for(const [field,locked] of [['counterEnergyLocked',energyLocked(b,w)],['counterDiscardLocked',discardAbilityLocked(b,w)],['counterCharacterSuppressed',characterSuppressed(b,w)]]){
+  for(const [field,locked] of [['counterEnergyLocked',energyLocked(b,w)],['counterDiscardLocked',discardAbilityLocked(b,w)],['counterCharacterSuppressed',characterSuppressed(b,w)],['counterComboSuppressed',comboSuppressed(b,w)]]){
    if(locked)s[field]=true;else delete s[field];
   }
  }

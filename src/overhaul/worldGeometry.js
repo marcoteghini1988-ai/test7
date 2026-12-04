@@ -1,3 +1,4 @@
+import {enrichVillage,enrichBiome} from './worldDetails.js';
 import {WORLD_BUILDINGS,VILLAGE_PORTALS,worldWaypoints,worldRegion} from './worldCatalog.js';
 
 const TAU=Math.PI*2;
@@ -69,13 +70,13 @@ function workshop(T,name){
  return {T,group,material,geom,object,mesh,part,custom,animated,finalize};
 }
 function groundSurface(W,{ground,seed=42,width=60,depth=65,centerZ=-5,flatZone=20}){
- const {T,custom}=W,rng=random(seed),g=new T.PlaneGeometry(width,depth,40,44);g.rotateX(-Math.PI/2);
+ const {T,custom}=W,rng=random(seed),g=new T.PlaneGeometry(width,depth,56,60);g.rotateX(-Math.PI/2);
  const a=g.attributes.position,c=[];const base=new T.Color(ground);
  for(let i=0;i<a.count;i++){
   const x=a.getX(i),z=a.getZ(i)+centerZ; a.setZ(i,z);
   const edge=Math.max(0,Math.abs(x)-flatZone,Math.abs(z-centerZ)-flatZone);
   const y=-.14+clamp(edge/7,0,1)*(Math.sin(x*.65+z*.27)*1.35+Math.cos(z*.45)*.8-1.1);
-  a.setY(i,y);const p=base.clone().multiplyScalar(.83+rng()*.28+edge*.006);c.push(p.r,p.g,p.b);
+  a.setY(i,y);const stratum=.07*Math.sin(x*.67+z*.49)+.045*Math.cos(x*1.58-z*.74)+.035*Math.sin(z*2.1);const p=base.clone().multiplyScalar(.92+stratum+rng()*.085+edge*.006);c.push(p.r,p.g,p.b);
  }
  g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.97,metalness:.02});
@@ -223,6 +224,7 @@ export function createVillageWorld(T,{isPortalUnlocked=()=>false}={}){
  for(let i=0;i<31;i++){const x=(r()<.5?-1:1)*(18+r()*9),z=-31+r()*54;mesh('rock',material(i%3===0?'#79918a':'#5a6d69'),[x,.0,z],[2+r()*2,2.5+r()*4,2+r()*3],[r(),r()*TAU,r()]);}
  // Outer rail with columns encircles the accessible settlement.
  for(const sx of [-1,1])for(let i=0;i<13;i++){const z=-23+i*3;mesh('box',trim,[sx*12.6,.44,z],[.19,.9,.19]);mesh('box',trim,[sx*12.6,.70,z+1.4],[.11,.15,2.8]);}
+ enrichVillage(W,WORLD_BUILDINGS);
  return finishGround(W.finalize(),ground);
 }
 
@@ -351,7 +353,7 @@ export function createRegionWorld(T,planetId,{isCompleted=()=>false,isChestOpene
  const p=worldRegion(planetId);if(!p)return null;
  const W=workshop(T,'Region '+p.name),ground=groundSurface(W,{ground:p.ground,seed:p.id*113,width:60,depth:65,centerZ:-4,flatZone:18});
  const waypoints=worldWaypoints(p.id),points=[[0,13],...waypoints.map(q=>[q.x,q.z])];const extraModels=[];
- biomeLandmarks(W,p,points);
+ biomeLandmarks(W,p,points);enrichBiome(W,p,points,nearRoute);
  road(W,points,'#637281',p.accent,2.0);
  for(const q of waypoints){
   const n=q.sectorLevel,access=isUnlocked(n),complete=isCompleted(n);
@@ -430,7 +432,7 @@ function arenaMonument(W,p){
 export function createBossArenaWorld(T,planetId){
  const p=worldRegion(planetId);if(!p)return null;
  const W=workshop(T,'Boss arena base: '+p.name),ground=groundSurface(W,{ground:p.ground,seed:p.id*113,width:66,depth:66,centerZ:0,flatZone:13});
- biomeLandmarks(W,p,[],{arena:true});arenaMonument(W,p);
+ biomeLandmarks(W,p,[],{arena:true});arenaMonument(W,p);enrichBiome(W,p,[],nearRoute,{arena:true});
  const {mesh,material}=W,structure=material('#233444',{metalness:.8,roughness:.38}),deck=material('#697d87',{metalness:.6,roughness:.46}),seam=material(p.accent,{glow:.66}),mark=material('#324650',{metalness:.7});
  const sides={forest:8,canyon:6,toxic:24,clock:16,ionic:8,ocean:32,shadow:4,glacier:6,solar:24,salvage:10,lava:7,prismatic:12}[p.biome];
  mesh('disc',structure,[0,.05,0],[10,.45,10],[0,0,0],undefined,sides);

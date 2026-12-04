@@ -1,3 +1,6 @@
+import {playUtilityCueOnBus} from './overhaul/cardUtilityAudio.js';
+import {playRewardCue} from './overhaul/rewardAudio.js';
+import {createWorldAudio,worldAudioProfile} from './overhaul/worldAudio.js';
 import {playTerrainCueOnBus} from './overhaul/terrainCues.js';
 import {playRemainderCounterSound} from './overhaul/counterRemainderAudio.js';
 import {playMachineAbilitySound} from './overhaul/machineAudio.js';
@@ -27,6 +30,7 @@ let masterLimiterNode = null;
 let bgmGainNode = null;
 let sfxGainNode = null;
 let delayBusNode = null;
+let worldAudioController = null;
 
 let currentBgmTrack = null;
 let bgmSchedulerTimer = null;
@@ -36,7 +40,7 @@ let bgmNextStepTime = 0;
 let isMutedBGM = typeof window !== 'undefined' ? localStorage.getItem('eclissi_muted_bgm') === 'true' : false;
 let isMutedSFX = typeof window !== 'undefined' ? localStorage.getItem('eclissi_muted_sfx') === 'true' : false;
 
-const initAudio = () => {
+const initAudio = ({resume=true}={}) => {
   if (typeof window === 'undefined') return;
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -76,11 +80,12 @@ const initAudio = () => {
       bgmGainNode.connect(masterLimiterNode);
       sfxGainNode.connect(masterLimiterNode);
       masterLimiterNode.connect(audioCtx.destination);
+      worldAudioController=createWorldAudio(audioCtx,bgmGainNode,sfxGainNode);
     }
   }
 
   // Risveglio immediato se sospeso dalle policy browser
-  if (audioCtx && audioCtx.state === 'suspended') {
+  if (resume && audioCtx && audioCtx.state === 'suspended') {
     audioCtx.resume().catch(() => {});
   }
 };
@@ -426,8 +431,18 @@ const bgmSchedulerLoop = () => {
   bgmSchedulerTimer = requestAnimationFrame(bgmSchedulerLoop);
 };
 
+// Original world score and ambience use the shared volume buses. Setting
+// a scene while suspended registers it; the existing gesture unlock resumes.
+const playWorldScene=(scene)=>{
+ if(typeof window==='undefined'||!worldAudioProfile(scene))return false;
+ initAudio({resume:false});
+ if(!worldAudioController)return false;
+ stopBGM();return worldAudioController.setScene(scene);
+};
+const stopWorldScene=()=>worldAudioController?.stop();
 const playBGM = (theme = 'menu') => {
   if (isMutedBGM || typeof window === 'undefined') return;
+  stopWorldScene();
   initAudio();
   if (!audioCtx) return;
 
@@ -463,6 +478,8 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
     const pitchFactor = Math.pow(2, (Number(pitchSemitones) || 0) / 12);
     const applyPitch = (freq) => freq * pitchFactor;
 
+    if(playUtilityCueOnBus(audioCtx,sfxGainNode||audioCtx.destination,type,{pitch:pitchFactor,volume:level,pan,timeScale}))return;
+    if(playRewardCue(audioCtx,sfxGainNode||audioCtx.destination,type,{pitch:pitchFactor,volume:level,pan,timeScale}))return;
     if(type.startsWith('terrain:')){const [,phase,id]=type.split(':');if(playTerrainCueOnBus(audioCtx,sfxGainNode||audioCtx.destination,id,phase,{volume:level,pitch:pitchFactor,pan,timeScale}))return;}
     if(playRemainderCounterSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playMachineAbilitySound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
@@ -1157,5 +1174,5 @@ export function playGravityAction(action){
   return startGravityBuffer(action,audioCtx,sfxGainNode||audioCtx?.destination);
 }
 
-export { initAudio, playBGM, stopBGM, playSound, playAbilitySFX, toggleMuteBGM, toggleMuteSFX, setMuteBGM, setMuteSFX };
+export { initAudio, playBGM, stopBGM, playWorldScene, stopWorldScene, playSound, playAbilitySFX, toggleMuteBGM, toggleMuteSFX, setMuteBGM, setMuteSFX };
 

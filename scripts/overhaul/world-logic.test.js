@@ -73,3 +73,24 @@ test('confirmed exploration chest lid animates only after actual claim',()=>{
  const notClaimed=createRegionWorld(THREE,1,{isChestOpened:()=>false,animateChestOpened:l=>l===3});
  assert.equal(notClaimed.group.userData.animatedChestLevels,undefined);notClaimed.dispose();
 });
+test('360-degree analog stick has circular clamp, deadzone and proportional speed',async()=>{
+ const {joystickVector}=await import('../../src/overhaul/worldJoystick.js');
+ assert.deepEqual(joystickVector(1,1,30),{x:0,z:0,knobX:1,knobZ:1});
+ const half=joystickVector(15,0,30);assert(half.x>0&&half.x<.5&&half.z===0);
+ const diagonal=joystickVector(100,-100,30);assert(Math.abs(Math.hypot(diagonal.x,diagonal.z)-1)<1e-9);
+ assert(diagonal.x>0&&diagonal.z<0);assert(Math.abs(Math.hypot(diagonal.knobX,diagonal.knobZ)-30)<1e-9);
+});
+test('designed scenery has twelve distinct identities, route clearance and mobile mesh budgets',()=>{
+ const identities=new Set();
+ for(const p of WORLD_REGIONS){
+  const r=createRegionWorld(THREE,p.id),a=createBossArenaWorld(THREE,p.id);
+  const d=r.group.userData.domainDetails;
+  assert.equal(d.sites.length,3);assert.equal(a.group.userData.domainDetails.sites.length,4);
+  assert.equal(d.animatedSites,1);identities.add(d.identity);
+  const nav=regionNavigation(p.id);
+  for(const s of d.sites)assert.equal(nav.walkable(s.x,s.z),false);
+  for(const w of [r,a]){let calls=0,tris=0;w.group.traverse(o=>{if(o.isMesh){calls++;tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});assert(calls<125);assert(tris<90000);const moving=[];w.group.traverse(o=>{if(o.userData.detailMotion)moving.push(o)});w.update(1);const pose=moving.map(o=>[...o.position.toArray(),...o.rotation.toArray().slice(0,3)]);w.update(2);if(moving.length)assert(moving.some((o,i)=>[...o.position.toArray(),...o.rotation.toArray().slice(0,3)].some((v,j)=>v!==pose[i][j])));w.dispose();}
+ }
+ assert.equal(identities.size,12);
+ const v=createVillageWorld(THREE);assert.equal(v.group.userData.villageDetails.buildings.length,5);assert(v.group.userData.villageDetails.systems.length>=8);v.dispose();
+});

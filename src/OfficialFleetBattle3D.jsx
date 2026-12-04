@@ -1,3 +1,5 @@
+import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
+import {utilityCuesForFx,scheduleUtilityJobs,utilityCuesForEvents,playUtilityJob} from './overhaul/cardUtilityAudio.js';
 import {starterTutorialOpponent} from './overhaul/starterTutorialCpu.js';
 import {RobotPilotCardTextProvider,useRobotPilotCardText} from './CardTextLayer.jsx';
 import {playSound} from './audio.js';
@@ -634,6 +636,7 @@ export default function OfficialFleetBattle3D({
   if(resolving||!myTurn||resolutionInProgress.current)return;
   const r=playFleetCharacter(battle,'A',i,character,Date.now());
   if(!r.ok){setMessage('Personaggio non giocabile');return;}
+  scheduleUtilityJobs(utilityCuesForEvents(r.events,{directCharacter:true,beforeBattle:battle}).map((j,i)=>({...j,atMs:i*100})),{playSound});
   setBattle(r.battle);
   setChosenCards(chosenCards.filter(j=>j!==i).map(j=>j>i?j-1:j));
   setShowBattleCommands(!!r.battle.sides.A.commander);
@@ -695,6 +698,7 @@ export default function OfficialFleetBattle3D({
  const scouting=battle?.phase==='playing'&&battle.turn==='A'?battle.scouting:null;
  const [help,setHelp]=useState(null);
  const [lastFx,setLastFx]=useState(null);
+ useEffect(()=>{if(!lastFx)return;return scheduleUtilityJobs(utilityCuesForFx(lastFx,{beforeBattle:battle}),{playSound,elapsedMs:Math.max(0,performance.now()-lastFx.startedAt)});},[lastFx?.nonce]);
  const [trapReveal,setTrapReveal]=useState(null);
  const [busy,setBusy]=useState(false);
  const [showLog,setShowLog]=useState(false);
@@ -757,28 +761,37 @@ export default function OfficialFleetBattle3D({
   const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
-  const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
-  const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
-  const fx={counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
-   ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
-   selectedCards,
-   weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
-   resolvedSides:result.battle.sides};
-  const robotMs=reviewFleet3D?robotFxDuration(fx):0;
-  const strategyMs=strategyPresentationEvents(result.events).reduce((sum,e)=>sum+strategyEventDuration(e),0);
-  const machineTail=reviewFleet3D?machineTailMs(result.events):0;
-  fx.machineStartAt=machineTail?Math.max(flow.durationMs,robotMs,strategyMs):0;setLastFx(fx);
-  // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
-  setMessage('');
-  setShowBattleCommands(false);
-  setSelectedTarget(null);
-  const revealed=result.events.find(event=>event.kind==='trap-reveal');
+  const split=splitImmediateCounterVisualPhases(result.events);
+  const phases=[{events:split.ordinary,selected:selectedCards,wasSelected:selectedIndexes.length}];
+  for(const reaction of split.reactions){
+   phases.push({events:[reaction.reveal],selected:[],wasSelected:0});
+   // Only genuine public application discloses the selected Robot Attack.
+   phases.push({events:reaction.events,selected:reaction.confirmed.triggerCardId?[{id:reaction.confirmed.triggerCardId,grade:1}]:[],wasSelected:0});
+  }
+  function buildPhase(item,index){
+   const flow=fleetResolutionSequence(item.events,item.selected,battle,result);
+   const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
+   const fx={counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+index,startedAt:performance.now(),round:battle.round,events:item.events,selectedCards:item.selected,
+    weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides};
+   const robotMs=reviewFleet3D?robotFxDuration(fx):0;
+   const strategyMs=strategyPresentationEvents(item.events).reduce((sum,e)=>sum+strategyEventDuration(e),0);
+   const machineTail=reviewFleet3D?machineTailMs(item.events):0;
+   fx.machineStartAt=machineTail?Math.max(flow.durationMs,robotMs,strategyMs):0;
+   return {fx,duration:Math.max(flow.durationMs,robotMs,strategyMs,item.wasSelected?2450:0,fx.machineStartAt+machineTail)};
+  }
+  // One committed engine result, sequential visual phases only. No additional
+  // turn or damage is applied; the hand stays hidden until the actual reveal.
+  setMessage('');setShowBattleCommands(false);setSelectedTarget(null);
+  const revealed=split.ordinary.find(event=>event.kind==='trap-reveal');
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
-  resolutionTimeout.current=window.setTimeout(()=>{
-   completeResolution(result);
-   setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
-  },Math.max(flow.durationMs,robotMs,strategyMs,selectedIndexes.length?2450:0,fx.machineStartAt+machineTail));
+  function nextPhase(i){
+   if(i>=phases.length){completeResolution(result);setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);return;}
+   const p=buildPhase(phases[i],i);setLastFx(p.fx);
+   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),p.duration);
+  }
+  nextPhase(0);
  }
  // In isolated review only: exercise the genuine opponent sacrifice API so
  // its animation can be recorded from the affected player's perspective.

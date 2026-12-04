@@ -6491,6 +6491,7 @@ function App() {
   // EFFETTI GLOBALI & SINCRONIZZAZIONE STORAGE
   // =========================================================================
   useEffect(() => {
+    if(step==='home'&&new URLSearchParams(window.location.search).get('legacy')!=='1')return;
     if (typeof playBGM === 'function') {
       if (['home', 'welcome', 'decks', 'abilities', 'environments', 'epic_items'].includes(step)) playBGM('menu');
       else if (step === 'adv') playBGM('adventure');

@@ -53,11 +53,13 @@ with sync_playwright() as p:
  old=inv()['credits'];page.get_by_role('button',name='Riscatta',exact=True).click()
  assert inv()['credits']==old+500
  assert page.get_by_role('button',name='Riscatta',exact=True).count()==0
+ page.get_by_role('button',name='Continua',exact=True).click(timeout=8000)
  page.get_by_role('button',name='Sfida giornaliera',exact=True).click()
  shot('qa-command-daily.png')
  old=inv()['credits'];page.get_by_role('button',name='Riscatta',exact=True).click()
  assert inv()['credits']==old+200
  assert page.get_by_role('button',name='Riscatta',exact=True).count()==0
+ page.get_by_role('button',name='Continua',exact=True).click(timeout=8000)
  page.get_by_role('button',name='Vai alla sfida nell’Arena',exact=True).click()
  page.get_by_role('heading',name='Arena',exact=True).wait_for(timeout=6000)
  shot('qa-arena-competition.png')
