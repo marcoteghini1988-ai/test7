@@ -691,8 +691,10 @@ export default function OfficialFleetBattle3D({
  },[trapReveal]);
  const [relayFx,setRelayFx]=useState(null);
  useEffect(()=>{
-  if(!relayFx)return;
-  const timer=window.setTimeout(()=>setRelayFx(null),1350);
+  // Only the cooldown badge is timed. A returning card finishes on its own
+  // animation clock, even if rendering the next turn delays the first frame.
+  if(!relayFx||relayFx.relayRecovery)return;
+  const timer=window.setTimeout(()=>setRelayFx(current=>current===relayFx?null:current),1350);
   return ()=>window.clearTimeout(timer);
  },[relayFx]);
  function completeResolution(result){
@@ -1314,7 +1316,11 @@ export default function OfficialFleetBattle3D({
    {relayFx&&<div key={relayFx.ply+'-'+relayFx.who} className="ion-relay-effect"
     data-side={relayFx.who} data-slot={relayFx.relaySlot} role="status" aria-label={relayFx.text}>
     <b>{getCardTextLocale()==='it'?'−1 turno':'−1 turn'}</b>
-    {relayFx.relayRecovery&&<span data-to={relayFx.relayRecovery.destination}>
+    {relayFx.relayRecovery&&<span data-to={relayFx.relayRecovery.destination}
+     onAnimationEnd={event=>{
+      if(event.target===event.currentTarget)
+       setRelayFx(current=>current===relayFx?null:current);
+     }}>
      <img alt="" src={reviewCardFacePath?.(relayFx.relayRecovery.id)||cardFacePath(relayFx.relayRecovery.id)||ASSET_ROOT+'/special-cards/shot-ion.png'}/>
      <strong>{FLEET_ELEMENTS[card(relayFx.relayRecovery.id)?.effectSpec?.elementId]?.symbol||'ϟ'}</strong>
     </span>}

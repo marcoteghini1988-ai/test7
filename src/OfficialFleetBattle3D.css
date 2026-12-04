@@ -629,15 +629,22 @@
  --x:383px;--end:var(--slot-y);
  position:absolute;left:var(--x);top:var(--end);width:38px;height:56px;margin:-28px -19px;
  border:2px solid #ffdc74;border-radius:5px;overflow:hidden;box-shadow:0 0 13px #61dfff;
- animation:ion-return 1.25s ease-in-out both;
+ --from:translate(calc(var(--wolf) - var(--x)),calc(var(--y) - var(--end)));
+ animation:ion-return 1.65s ease-in-out both;
 }
 .ion-relay-effect span[data-to=hand]{--x:225px;--end:var(--hand-y)}
 .ion-relay-effect img{width:100%;height:100%;object-fit:cover}
 .ion-relay-effect strong{position:absolute;inset:auto 0 0;text-align:center;background:#071932;color:white}
 @keyframes ion-return {
- 0% {left:var(--wolf);top:var(--y);transform:scale(.2);opacity:0}
- 26% {left:var(--wolf);top:var(--y);transform:scale(1.1);opacity:1}
- 85% {left:var(--x);top:var(--end);opacity:1}
- 100% {transform:scale(.65);opacity:0}
+ 0% {transform:var(--from) scale(.2);opacity:0}
+ 18% {transform:var(--from) scale(1.1);opacity:1}
+ 64%,88% {transform:translate(0,0) scale(1);opacity:1}
+ 100% {transform:translate(0,0) scale(.65);opacity:0}
 }
-@media (prefers-reduced-motion:reduce){.ion-relay-effect span{animation:none}}
+@keyframes ion-return-still {
+ 0%,88% {opacity:1}
+ 100% {opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+ .ion-relay-effect span{animation:ion-return-still 1.35s linear both}
+}
