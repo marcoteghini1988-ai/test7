@@ -1,0 +1,28 @@
+.command-fx .command-reveal{
+ position:absolute;left:50%;top:50%;width:130px;height:195px;
+ filter:drop-shadow(0 8px 16px #000);animation:command-show 1.2s both;
+}
+.command-fx>svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--signal);fill:none}
+.command-link,.command-chip{filter:drop-shadow(0 0 5px var(--signal))}
+.command-link polyline{stroke-linejoin:round;stroke-dasharray:100;
+ animation:command-flash .75s 1.12s both}
+.command-spark{fill:white;animation:command-burst .65s 1.45s both}
+.command-chip{animation:command-chip 1.95s .94s both}
+.command-result{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ background:linear-gradient(#162937,#050e1a);border:1px solid var(--signal);
+ border-radius:8px;color:var(--signal);padding:8px 16px;min-width:190px;text-align:center;
+ box-shadow:0 6px 15px #0009;animation:command-read .24s 1.22s both}
+.command-result small{display:block;font:700 10px/1.4 sans-serif;letter-spacing:.7px;color:white}
+.command-result strong{font:800 23px/1.25 sans-serif}
+@keyframes command-show{
+ 0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.48)}
+ 20%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes command-flash{0%{stroke-dashoffset:100;opacity:0}40%,65%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes command-burst{0%{opacity:0}15%{opacity:1}100%{opacity:0;transform:translateY(42px)}}
+@keyframes command-chip{0%,100%{opacity:0}20%,86%{opacity:1}36%{filter:brightness(2) drop-shadow(0 0 14px var(--signal))}}
+@keyframes command-read{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .command-link,.command-reveal{display:none}
+ .command-chip,.command-result{animation:none}
+}

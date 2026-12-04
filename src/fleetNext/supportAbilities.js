@@ -87,11 +87,13 @@ if(Object.keys(SUPPORT_SKILL_ASSIGNMENTS).length!==12||
 
 const idsFor=e=>Array.isArray(e?.supportSkillIds)?e.supportSkillIds:
  e?.supportSkillId?[e.supportSkillId]:[];
+const commandSuspends=(side,e,ply)=>side.commandSuspended?.ply===ply&&
+ side.commandSuspended.slots.includes(e.slot);
 export const livingSkillSupports=(side,skillId,ply=0)=>
  side?.independentSupportRoster?
  (side.escorts||[]).flatMap(e=>e.hp>0&&!e.destroyed&&
   e.linked!==false&&(e.disabledUntilPly||0)<=ply&&(e.jammedUntilPly||0)<=ply&&
-  (e.silencedUntilPly||0)<=ply?
+  (e.silencedUntilPly||0)<=ply&&(skillId==='sacrifice'||!commandSuspends(side,e,ply))?
   idsFor(e).filter(id=>id===skillId).map(()=>e):[]):[];
 export const skillCount=(side,skillId,ply=0)=>livingSkillSupports(side,skillId,ply).length;
 export const trapsSuppressed=(battle,ownerSide,trapRarity)=>{
@@ -168,7 +170,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
  for(const [who,side] of Object.entries(b.sides)){
   for(const e of side.escorts||[]){
    const last=Number.isFinite(e.supportObservedHp)?e.supportObservedHp:e.maxHp;
-   if(e.hp<last&&idsFor(e).includes('reactive-poison')&&e.hp>0&&
+   if(!commandSuspends(side,e,b.ply)&&e.hp<last&&idsFor(e).includes('reactive-poison')&&e.hp>0&&
     attackerWho!==null&&who!==attackerWho){
     e.poisonReadyPly=b.ply+2;
     events.push(note(b,who,'support-poison',e.name+
@@ -178,6 +180,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
    e.supportObservedHp=e.hp;
    if(e.hp>0&&!e.destroyed||e.supportDeathResolved)continue;
    e.hp=0;e.destroyed=true;e.linked=false;e.supportDeathResolved=true;
+   if(commandSuspends(side,e,b.ply))continue;
    if(idsFor(e).includes('last-shield')){
     const mother=side.ships[0];
     const healed=mother.hp<=0?0:Math.min(supportLastShieldHeal(mother,escortRarity(e)),

@@ -8,7 +8,9 @@ export const FOURTH_STRATEGY_IDS=Object.freeze([
  ...[35,36,37,38].flatMap(n=>['c','r','e','l'].map(t=>'strategy-'+n+'-'+t)),
  'strategy-39','strategy-40'
 ]);
-export const isAnimatedStrategyCard=id=>FOURTH_STRATEGY_IDS.includes(id)||/^strategy-(0[1-9]|10)$/.test(id||'')||
+export const COMMAND_STRATEGY_IDS=Object.freeze(['minus','plus'].flatMap(sign=>
+ ['c','r','e','l'].map(tier=>'sys-command-'+sign+'-'+tier)));
+export const isAnimatedStrategyCard=id=>COMMAND_STRATEGY_IDS.includes(id)||FOURTH_STRATEGY_IDS.includes(id)||/^strategy-(0[1-9]|10)$/.test(id||'')||
  SECOND_STRATEGY_NUMBERS.some(number=>id===`strategy-${number}`)||
  THIRD_STRATEGY_IDS.includes(id);
 export const strategyAnimationMs=event=>FOURTH_STRATEGY_IDS.includes(event?.cardId)?3600:

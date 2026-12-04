@@ -13,6 +13,7 @@ import {fireOverloadVariant} from './fireOverloadSpec.js';
 import {cardWords as batchWords,textFields as batchFields,cardTextSvg as batchSvg} from './weaponBatchCardText.js';
 import en from './fleetNext/cardTexts.en.json' with {type:'json'};
 import it from './fleetNext/cardTexts.it.json' with {type:'json'};
+import commandTexts from './fleetNext/commandTexts.json' with {type:'json'};
 import strategyEn from './fleetNext/strategyTexts.en.json' with {type:'json'};
 import strategyIt from './fleetNext/strategyTexts.it.json' with {type:'json'};
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
@@ -37,6 +38,11 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(Object.hasOwn(commandTexts,definition.id)){
+  const lang=normalizeCardTextLocale(locale);
+  return {...commandTexts[definition.id][lang],category:(lang==='it'?strategyIt:strategyEn).category,
+   rarity:dictionaries[lang].rarities[definition.rarita]};
+ }
  if(Object.hasOwn(robotAttackWords,definition.id))return {...robotAttackWords[definition.id][normalizeCardTextLocale(locale)],category:'ROBOT ATTACK'};
  if(shadowVariant(definition.id))return batchShadowWords(definition.id,normalizeCardTextLocale(locale));
  if(antilightVariant(definition.id))return shadowCardText(definition.id,normalizeCardTextLocale(locale));

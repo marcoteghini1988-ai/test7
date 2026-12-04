@@ -1,5 +1,6 @@
 // Transazioni fisiche delle Strategie sulla vera plancia di battaglia.
 // I fronti sono quelli delle carte effettivamente coinvolte nell'evento.
+import CommandStrategyEffect from './CommandStrategyEffect.jsx';
 import React,{useEffect,useState} from 'react';
 import {card} from './fleetNext/rules.js';
 import {cardTextName} from './cardTextPresentation.js';
@@ -141,7 +142,9 @@ export default function StrategyBattleEffects({fx}){
   return ()=>window.clearTimeout(timer);
  },[active,fx?.nonce,events.length]);
  if(!events.length||active>=events.length)return null;
- const event=events[active],scene=strategyCardScene(event);
+ const event=events[active];
+ if(event.cardId.startsWith('sys-command-'))return <CommandStrategyEffect key={fx.nonce+':'+active} event={event}/>;
+ const scene=strategyCardScene(event);
  return <div key={fx.nonce+':'+active} className={'strategy-fx strategy-fx--'+scene.number}
   style={{'--strategy-total':`${(strategyAnimationMs(event)-20)/1000}s`}}
   data-strategy-effect={event.cardId} data-strategy-actor={scene.who}

@@ -191,10 +191,13 @@ function counters(side,ply){
  return side.systemCardCounters;
 }
 export function consumeCommandGuard(side,ply=0){
- const c=counters(side,ply);
- if(c.commandGuardUsed>=1)return 0;
  const amount=supportDamageGuard(side,ply);
- if(amount)c.commandGuardUsed++;
+ if(!amount)return 0;
+ // One own turn and the following enemy turn, also for player B.
+ const start=activeSystemCard(side,'command','amplify',ply).appliedPly;
+ const cycle=ply-((ply-start)%2);
+ if(side.commandGuardCycle===cycle)return 0;
+ side.commandGuardCycle=cycle;
  return amount;
 }
 export function consumePlanciaRestriction(side,ply=0){
@@ -257,6 +260,7 @@ export function resetFieldWithBlackHole(b){
   side.protections=[];side.reactions=[];side.charges=[];side.buffs=[];
   side.systemCardEffects=[];side.synchronizationEffects=[];
   side.systemCardCounters=null;
+  delete side.commandSuspended;
   side.auroraVeil=null;
   if(side.falco)side.falco.pending=null;
   if(side.obsidian)side.obsidian.pending=null;

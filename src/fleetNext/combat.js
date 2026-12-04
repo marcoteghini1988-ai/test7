@@ -3021,7 +3021,17 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
   }
   case 'systemModifier':{
    const target=s.operation==='disable'?enemy:side;
+   const before=s.system==='command'?100-commandPenalty(target,b.ply):null;
    const result=applySystemCard(target,def,b.ply,who);
+   if(result.replaced&&s.system==='command'){
+    const after=100-commandPenalty(target,b.ply);
+    if(s.operation==='amplify'&&target.commandSuspended?.ply===b.ply)
+     target.commandSuspended.slots=target.commandSuspended.slots.slice(0,commandPassiveSuspensions(target,b.ply));
+    events.push(emit(b,who,'strategy',def.nome+' · '+before+'% → '+after+'%',
+     {cardId:def.id,targetSide:target===side?who:other(who),before,after,
+      supportSlots:target.escorts.filter(e=>e.hp>0&&!e.destroyed).map(e=>e.slot),
+      turns:s.turns,tier:s.tier,operation:s.operation}));
+   }
    if(result.replacedEffect){
     const owner=b.sides[result.replacedEffect.owner]||target;
     owner.discard.push(result.replacedEffect.id);
@@ -4133,7 +4143,7 @@ function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
   if(kind==='escort'){
    const split=splitSynchronizedDamage(amount,commandPenalty(side,ply));
    mother.hp=Math.max(0,mother.hp-limitedMotherDamage(mother,split.mother,ply));
-   amount=Math.max(0,split.support-consumeCommandGuard(side,ply));
+   amount=split.support>0?Math.max(0,split.support-consumeCommandGuard(side,ply)):0;
   }
  }
  // Specchio segmentato limita soltanto il primo danno subito dal modulo nel turno.
@@ -5255,6 +5265,20 @@ function finishTurn(b,ctx,events){
 // Keep the phase playing so per-second effects continue during the choice.
 function startTurnSupports(b,events){
  if(b.phase!=='playing')return;
+ const side=b.sides[b.turn];
+ // Select living slots once, before wind shear and scouting. A destruction
+ // cannot move an Epic suspension onto the other slot later in the turn.
+ delete side.commandSuspended;
+ if(side.independentSupportRoster&&side.ruleset===HP_SYNC_RULESET){
+  const count=commandPassiveSuspensions(side,b.ply);
+  const affected=count?side.escorts.filter(e=>e.hp>0&&!e.destroyed&&e.linked!==false&&
+   (e.silencedUntilPly||0)<=b.ply&&(e.disabledUntilPly||0)<=b.ply&&(e.jammedUntilPly||0)<=b.ply&&
+   (e.supportSkillIds||[e.supportSkillId]).some(id=>id&&id!=='sacrifice'))
+   .sort((a,z)=>a.slot-z.slot).slice(0,count):[];
+  if(affected.length)side.commandSuspended={ply:b.ply,slots:affected.map(e=>e.slot)};
+  for(const e of affected)events.push(emit(b,b.turn,'escort',
+   e.name+' · bonus passivo sospeso dalla Centralina',{escortSlot:e.slot,component:'command'}));
+ }
  applyWindShear(b,events,emit,enforceDestroyedSystems);
  const scouts=livingSkillSupports(b.sides[b.turn],'extra-draw',b.ply).slice(0,2).map(e=>({
   slot:e.slot,rarity:escortRarity(e)||'Comune'
