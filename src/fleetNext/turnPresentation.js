@@ -1,8 +1,9 @@
 import {lightSequence,lightDescriptor} from '../lightBattleSequence.js';
 import {FLEET_TURN_SECONDS} from './rules.js';
 import {gravitySequence} from '../gravityBattleSequence.js';
-import {fleetWeaponProjectiles,weaponVisualCards,weaponShotStartMs,maglioResolutionMs} from '../maglioBattleVisuals.js';
+import {fleetWeaponProjectiles,weaponVisualCards,weaponShotStartMs,maglioResolutionMs,weaponEffectProfile} from '../maglioBattleVisuals.js';
 import {strategyAnimationMs,isAnimatedStrategyCard} from '../strategyBattleTiming.js';
+import {counterVisualSequence} from '../counterBattleVisuals.js';
 import {shadowActions,shadowVariant,resolvedShadowTiming} from '../shadowBatchSpec.js';
 
 export function fleetResolutionSequence(events=[],selectedCards=[],battle=null,result=null){
@@ -42,8 +43,15 @@ export function fleetResolutionSequence(events=[],selectedCards=[],battle=null,r
    prelude+=a.duration;
   }else{a.at=tail;tail+=a.duration;}
  }
- const durationMs=Math.max(minimum,otherEnd,prelude,lightOffset+tail);
- return {durationMs,lightActions:light.actions,lightOffset,shadow,shadowOffsetMs,ordinaryCards,ordinaryEvents,extraRevealIds,gravityOffset,gravityActions:gravity.actions};
+ const baseDuration=Math.max(minimum,otherEnd,prelude,lightOffset+tail);
+ const ordinaryShots=fleetWeaponProjectiles(ordinaryEvents);
+ const shotPrelude=weaponShotStartMs(weaponVisualCards(ordinaryShots,ordinaryCards,ordinaryEvents,extraRevealIds).length);
+ const contacts=ordinaryShots.map(shot=>({
+  cardId:shot.cardId,who:shot.who,at:shotPrelude+(shot.delayMs||0)+(weaponEffectProfile(shot.cardId,shot)?.flightMs||470)
+ }));
+ const counter=counterVisualSequence(shown,baseDuration,contacts);
+ const durationMs=Math.max(baseDuration,counter.durationMs);
+ return {durationMs,counterActions:counter.actions,lightActions:light.actions,lightOffset,shadow,shadowOffsetMs,ordinaryCards,ordinaryEvents,extraRevealIds,gravityOffset,gravityActions:gravity.actions};
 }
 export function fleetResolutionFxMs(events=[],selectedCards=[]){
  return fleetResolutionSequence(events,selectedCards).durationMs;

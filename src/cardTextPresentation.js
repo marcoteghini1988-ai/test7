@@ -37,6 +37,10 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(definition.counterMode){
+  const lang=normalizeCardTextLocale(locale);
+  return {name:lang==='it'?definition.nome:definition.name,description:lang==='it'?definition.descriptionIt:definition.description,category:'COUNTER',rarity:dictionaries[lang].rarities[definition.rarita]};
+ }
  if(Object.hasOwn(robotAttackWords,definition.id))return {...robotAttackWords[definition.id][normalizeCardTextLocale(locale)],category:'ROBOT ATTACK'};
  if(shadowVariant(definition.id))return batchShadowWords(definition.id,normalizeCardTextLocale(locale));
  if(antilightVariant(definition.id))return shadowCardText(definition.id,normalizeCardTextLocale(locale));

@@ -2,6 +2,9 @@
 // Nessuna dipendenza grafica: i componenti di battaglia e Shop usano gli stessi dati.
 // Ogni effetto è esplicito: catalogo, testo e combattimento condividono la stessa regola.
 import generalData from './catalogGeneral.json' with {type:'json'};
+import {getCardTextLocale} from '../cardTextLocale.js';
+import {ELEMENTAL_COUNTER_BY_ID} from './counterElementalCards.js';
+export {ELEMENTAL_COUNTER_BY_ID,ELEMENTAL_COUNTER_CARDS} from './counterElementalCards.js';
 import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {DISMANTLE_BY_ID,DISMANTLE_CARDS} from './dismantleCards.js';
@@ -135,7 +138,7 @@ if(GENERAL_COUNT!==12||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS
  throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
-export const generalCard = id => APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
+export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const exclusiveCard = id => EXCLUSIVE_CARDS[id]||(PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
@@ -144,6 +147,7 @@ const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ if(ELEMENTAL_COUNTER_BY_ID[id])return CARD_ASSET_ROOT+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
  if(/^strategy-(?:0[1-9]|10|11|12|14|2[1-9]|3[0-3]|3[4-8]-[crel]|39|40)$/.test(id))
   return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
  const approvedWeaponArt=officialWeaponFacePath(id);
@@ -162,7 +166,8 @@ export function cardDisplayFacePath(id,level=1){
 }
 // The hand, slots and battle reveals use small textures. The full face stays
 // available to callers that display or export the original card.
-export const cardPreviewFacePath=(id,level=1)=>robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
+export const cardPreviewFacePath=(id,level=1)=>ELEMENTAL_COUNTER_BY_ID[id]?
+ CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
 export const shipConfig = id => SHIP_CONFIGS[id]||null;
 export function cardCopyLimit(id){
  const c=card(id);

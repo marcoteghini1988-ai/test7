@@ -1,9 +1,10 @@
 // Categoria editoriale: distinta dal ruolo tecnico usato da motore, IA e salvataggi.
 // La famiglia tecnica weapon conserva gli ID usati da mazzi, Strategie e salvataggi.
-export const CARD_CATEGORY_COLORS=Object.freeze({weapon:'#ff594c',strategy:'#ffb24d'});
+export const CARD_CATEGORY_COLORS=Object.freeze({weapon:'#ff594c',strategy:'#ffb24d',counter:'#45cfe5'});
 export function cardVisualFamily(def,legacyRole){
  if(!def)return legacyRole||'support';
  const spec=def.effectSpec||{};
+ if(def.counterMode||def.category==='Counter'||def.categoria==='Counter')return 'counter';
  if(spec.type==='deployMachine'||def.id?.startsWith('weapon-'))return 'weapon';
  if(spec.type==='shipFusion')return 'strategy';
  if(spec.type==='energy'||def.kind==='energy')return 'energy';
@@ -15,7 +16,7 @@ export function cardVisualFamily(def,legacyRole){
  return legacyRole||def.kind||'support';
 }
 export const cardCategoryLabel=(def,legacyRole)=>({
- weapon:'ROBOT ATTACK',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
+ weapon:'ROBOT ATTACK',counter:'COUNTER',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
  trap:'TRAPPOLA',character:'PERSONAGGIO',terrain:'TERRENO',energy:'ENERGIA',
  support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'
 }[cardVisualFamily(def,legacyRole)]||'SPECIALE');

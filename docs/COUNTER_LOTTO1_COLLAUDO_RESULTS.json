@@ -1,0 +1,125 @@
+{
+  "source": "Official mobile battle preview; engine-driven cases; captures in review deliverable.",
+  "verified": 13,
+  "total": 13,
+  "videoSeconds": 40.88,
+  "cases": [
+    {
+      "id": "counter-d06-c",
+      "reaction": "burn",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d06-e",
+      "reaction": "burn",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d06-l",
+      "reaction": "burn",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d06-r",
+      "reaction": "burn",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d07-l",
+      "reaction": "freeze",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d08-e",
+      "reaction": "restore",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d09-l",
+      "reaction": "shock",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d10-l",
+      "reaction": "wall-damage",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d11-l",
+      "reaction": "deflect",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d12-e",
+      "reaction": "reveal",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d13-l",
+      "reaction": "seal",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d14-c",
+      "reaction": "armor",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    },
+    {
+      "id": "counter-d15-l",
+      "reaction": "illusion-hit",
+      "observed": true,
+      "unloadedImages": [],
+      "verified": true,
+      "pageErrors": [],
+      "missingAssets": []
+    }
+  ]
+}

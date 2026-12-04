@@ -1,3 +1,4 @@
+import {waterHidden} from './counterElementalEffects.js';
 import {isScythe,shearSeconds} from './windShear.js';
 import {ARK_CHARGES,arkLines} from './capacitorArk.js';
 import {suspendZone} from './fieldRemoval.js';
@@ -90,7 +91,7 @@ const idsFor=e=>Array.isArray(e?.supportSkillIds)?e.supportSkillIds:
 export const livingSkillSupports=(side,skillId,ply=0)=>
  side?.independentSupportRoster?
  (side.escorts||[]).flatMap(e=>e.hp>0&&!e.destroyed&&
-  e.linked!==false&&(e.disabledUntilPly||0)<=ply&&(e.jammedUntilPly||0)<=ply&&
+  e.linked!==false&&!waterHidden(side,e,ply)&&(e.disabledUntilPly||0)<=ply&&(e.jammedUntilPly||0)<=ply&&
   (e.silencedUntilPly||0)<=ply?
   idsFor(e).filter(id=>id===skillId).map(()=>e):[]):[];
 export const skillCount=(side,skillId,ply=0)=>livingSkillSupports(side,skillId,ply).length;
@@ -258,7 +259,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
    if(e.poisonReadyPly!==b.ply)continue;
    const victims=[activeSide.ships[0],...(activeSide.escorts||[])];
    for(const target of victims){
-    if(target.hp>0&&!target.destroyed){
+    if(target.hp>0&&!target.destroyed&&!waterHidden(activeSide,target,b.ply)){
      target.hp=roundTenth(Math.max(0,target.hp-supportPoisonPerSecond(target,activeSide.ships[0])));
      if(target!==activeSide.ships[0]&&target.hp===0){
       target.destroyed=true;target.linked=false;
@@ -283,7 +284,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
 
 // Il condensatore accumula senza armi ordinarie: solo alla terza carica
 // rilascia una scarica alle unità nemiche.
-export function resolveIndependentSupportOwnTurn(b,who){
+export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
  if(!available(b))return [];
  const side=b.sides[who],enemy=b.sides[who==='A'?'B':'A'],events=[];
  for(const e of livingSkillSupports(side,'capacitor',b.ply)){
@@ -292,9 +293,9 @@ export function resolveIndependentSupportOwnTurn(b,who){
   e.supportCharge=0;
   let motherDamage=0,supportDamage=0;
   for(const target of [enemy.ships[0],...(enemy.escorts||[])])
-   if(target.hp>0&&!target.destroyed){
+   if(target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
     const raw=supportCapacitorDamage(target,enemy.ships[0]);
-    const actual=target===enemy.ships[0]?
+    const actual=hooks.hit?hooks.hit(e,target,raw,events):target===enemy.ships[0]?
      limitedMotherDamage(target,raw,b.ply):Math.min(target.hp,raw);
     target.hp=roundTenth(Math.max(0,target.hp-actual));
     if(target===enemy.ships[0])motherDamage+=actual;

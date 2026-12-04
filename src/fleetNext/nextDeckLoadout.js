@@ -2,6 +2,7 @@
 // Non riattiva mai le vecchie carte ritirate o il mazzo storico archiviato.
 // La selezione è conservata separatamente dall'inventario schema 4.
 import {card,cardCopyLimit,eligibleExclusives} from './rules.js';
+import {ELEMENTAL_COUNTER_BY_ID,ELEMENTAL_COUNTER_CARDS} from './counterElementalCards.js';
 import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,energyIdForRarity} from './energyCards.js';
@@ -60,7 +61,7 @@ export function readNextDeckSelection(storage=globalThis.localStorage){
 export function canSelectNewGeneric(id){
  const def=card(id);
  return !!def&&!def.shipId&&def.playable!==false&&
-  ((Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
+  ((Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
   Object.hasOwn(ENERGY_CARD_BY_ID,id)||Object.hasOwn(FUSION_SHIP_CARD_BY_ID,id)||
    Object.hasOwn(FUSION_DENIAL_TRAP_BY_ID,id)||Object.hasOwn(DISCARD_WEAPON_BY_ID,id)||
    Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||
@@ -146,4 +147,4 @@ export function evolveNextWeaponWithDuplicates(inventory,id){
 
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,...FUSION_SHIP_CARDS,...FUSION_DENIAL_TRAPS,
- ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS]);
+ ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ELEMENTAL_COUNTER_CARDS]);

@@ -1,6 +1,7 @@
 import {shadowBaseMachine} from '../antilightPiercerSpec.js';
 import {card,cardRole} from './rules.js';
 import {isTrapCard} from './simpleEffects.js';
+import {counterSlotAssignments} from './counterSlotPlacement.js';
 import {supportWeaponCharge,arsenalBonus,sequenceUpgradeTarget} from './newCardEffects.js';
 import {stormCapacitorNominal,withFinalStormNominal} from './stormCapacitorNominals.js';
 import {approvedBatchNominal,withFinalBatchNominal} from './approvedBatchNominals.js';
@@ -16,11 +17,8 @@ export function projectFleetSlots(side,chosenCards=[],owner='A',viewer='A'){
  if(side.commander?.id)slots[0]=visible(side.commander.id);
  const defenses=side.defenses?.length?side.defenses:
   (side.defenseSlots||[]).map(id=>({id,hidden:isTrapCard(card(id))}));
- defenses.filter(entry=>entry?.id).forEach(entry=>{
-  const hidden=entry.hidden||isTrapCard(card(entry.id));
-  const index=(hidden?[2,1]:[1,2]).find(i=>!slots[i]);
-  if(index!==undefined)slots[index]=visible(entry.id,hidden&&!entry.publicRevealed);
- });
+ for(const {entry,slot,hidden} of counterSlotAssignments(defenses,e=>e.hidden||isTrapCard(card(e.id))))
+  slots[slot]=visible(entry.id,hidden&&!entry.publicRevealed);
  // Due slot Attacco e uno Energia; la pila effettiva resta illimitata.
  // Il terzo Attacco esistente si sovrappone al secondo slot senza cambiare le regole.
  const attacks=(side.attackSlots||[]).filter(Boolean);

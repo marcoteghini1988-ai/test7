@@ -649,3 +649,6 @@
 @media (prefers-reduced-motion:reduce){
  .ion-relay-effect span{animation:ion-return-still 1.35s linear both}
 }
+
+.es-math-scope .f3d-original-arena .live-hand-special[data-family="counter"],
+.es-math-scope .f3d-original-arena .live-slot[data-family="counter"]{--family:#37ceff}

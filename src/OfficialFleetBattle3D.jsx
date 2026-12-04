@@ -74,6 +74,8 @@ import GravityBattleEffects,{GravityResidue} from './GravityBattleEffects.jsx';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
+import CounterBattleEffects,{CounterResidue,CounterIceSlot} from './CounterBattleEffects.jsx';
+import {counterContactShots} from './counterBattleVisuals.js';
 import {fleetWeaponProjectiles,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
@@ -195,11 +197,12 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    const slot=escort.slot??i;
    const tookHit=impact?.escortSlot===slot&&impact?.escortDamage>0;
    const linked=escort.linked!==false;
+   const counterSubmerged=unit.defenses?.some(d=>d.counterFamily==='D08'&&d.targetId===escort.id&&(d.untilPly==null||d.untilPly>ply));
    const fusionModel=escort.fused&&escort.fusionModelIds?.find(id=>id!==escort.shipModelId);
    const signature=FLEET_ELEMENTS[escort.element];
    const weaknesses=signature?.weakTo?.map(id=>FLEET_ELEMENTS[id].name).join(' e ');
    return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
-    (escort.hp===0?' live-escort--lost':'')+(escort.fused?' f3d-escort--fused':'')+
+    (counterSubmerged?' counter-submerged-support':'')+(escort.hp===0?' live-escort--lost':'')+(escort.fused?' f3d-escort--fused':'')+
     ((escort.nebulaHiddenUntilPly||0)>ply&&escort.hp>0&&!escort.destroyed?
      ' f3d-escort--veiled':'')+
     (selectedTarget?.kind==='escort'&&selectedTarget.id===escort.id?' f3d-unit--selected':'')}
@@ -250,7 +253,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     {tookHit&&<img key={impact.round+'-hit-'+i} className="f3d-impact f3d-impact--escort"
      src={ASSET_ROOT+'/battle-fx/shield-contact.png'} alt="" aria-hidden="true"/>}
     {!player&&<button type="button" className="f3d-unit-target"
-     disabled={!canTarget||!activeEscort(escort)}
+     disabled={!canTarget||!activeEscort(escort)||counterSubmerged}
      aria-label={'Attacca '+cardTextName(escort)+' · '+escort.hp+'/'+escort.maxHp+' punti'}
      aria-pressed={selectedTarget?.kind==='escort'&&selectedTarget.id===escort.id}
      onClick={()=>onSelectTarget?.({kind:'escort',id:escort.id,slot})}/> }
@@ -319,7 +322,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     const hit=impact?.machineSlot===slot&&impact?.machineDamage>0;
     const selected=selectedTarget?.kind==='machine'&&selectedTarget.id===machine?.id;
     const crystalLock=Number(unit.weaponSlotLocks?.[slot]||0)>ply;
-    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}><EarthSlotCrust/></span>:null;
+    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}>{Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>}</span>:null;
     return <button type="button" key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot+(selected?' f3d-unit--selected':'')+(hit?' f3d-machine--hit':'')+' f3d-machine-occupied'+(machine.pending?' f3d-machine-pending':'')}
      data-weapon-card={machine.sourceCardId||machine.id}
      data-weapon-actor={player?'A':'B'} data-weapon-slot={slot}
@@ -330,7 +333,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        (unit.ruleset===HP_SYNC_RULESET?'Carta Robot Attack ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
      aria-pressed={!player&&selected}
      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
-     {!player&&crystalLock&&<EarthSlotCrust/>}
+     {!player&&crystalLock&&(Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
      <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
     </button>;
    })}
@@ -385,7 +388,7 @@ function FleetVitalStrip({side,unit,onInspect,consoleMode=false}){
     (seconds===0?'00:00':String(Math.floor(seconds/60)).padStart(2,'0')+':'+
      String(seconds%60).padStart(2,'0')):
     unit?.newGeneratorCombat&&id==='generator'?(cooling?'PAUSA '+cooling:'PRONTO'):null;
-   return <button type="button" className="f3d-vital" key={id} data-status={status}
+   return <button type="button" className="f3d-vital" key={id} data-status={status} data-counter-component={id}
     title={name+' · '+detail+(timerLabel?' · '+timerLabel:part?' · '+part.hp+'/'+part.maxHp+' integrità':'')}
     aria-label={name+' · '+detail+(timerLabel?' · '+timerLabel:'')}
     onClick={()=>onInspect?.({id,name,part,status,timer,remainingSeconds:seconds})}>
@@ -490,7 +493,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
     data-energy-charge-count={energyCharges??undefined}
     data-fleet-card-slot={side+'-'+i} data-card-id={covered?undefined:type} data-card-source={covered?undefined:unit?.defenses?.find(d=>d.id===type)?.source} data-pending-card={entry?.pending||undefined}
     data-slot-role={i===0?'personaggio':i===1||i===2?'counter':i===5?'energia':'attacco'}
-     data-family={covered?'defense':type?(['weapon','strategy'].includes(cardVisualFamily(face,cardRole(type)))?cardVisualFamily(face,cardRole(type)):cardRole(type)):undefined}
+     data-family={covered?(i===1||i===2?'counter':'defense'):type?cardVisualFamily(face,cardRole(type)):undefined}
      data-rarity={face?exclusiveRarityAtLevel(face,unit?.ships?.[0]?.level):undefined}>
     <svg className="f3d-slot-frame" viewBox="0 0 58 87" preserveAspectRatio="none" aria-hidden="true" focusable="false">
      <path d="M5 1H53L57 5V82L53 86H5L1 82V5Z" fill="none" stroke="#05090e" strokeWidth="2"/>
@@ -533,9 +536,9 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
  const description=def?cardTextDescription(def,describeEffect(def,grade)):'Carta tattica';
  const isEnergy=def?.effectSpec?.type==='energy'||def?.kind==='energy';
  const isTrap=def?.effectSpec?.type==='trap'||def?.kind==='trap';
- const role=isEnergy?'energy':isTrap?'trap':cardVisualFamily(def,cardRole(type));
+ const role=isEnergy?'energy':cardVisualFamily(def,cardRole(type))==='counter'?'counter':isTrap?'trap':cardVisualFamily(def,cardRole(type));
  const familyGlyph=isEnergy?FLEET_ELEMENTS[def.effectSpec.elementId]?.symbol||'ϟ':
-  {strategy:'◎',attack:'◎',defense:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
+  {strategy:'◎',attack:'◎',defense:'⬡',counter:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
  const name=cardTextName(def)||type;
  const categoryLabel=localizedCardText(def)?.category||cardCategoryLabel(def,role);
  const art=type&&def?(reviewCardFacePath?.(type,grade)||cardFacePath(type,grade)):officialSpecialArtPath(type);
@@ -544,6 +547,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
  strategy:'/assets/special-cards/tactic-suppress.png',
  attack:'/assets/special-cards/shot-ion.png',
  defense:'/assets/special-cards/tactical-cover.png',
+ counter:'/assets/special-cards/tactical-cover.png',
  trap:'/assets/special-cards/tactic-reactive.png',
  character:'/assets/special-cards/module-card-planet_char_1.png',
  terrain:'/assets/special-cards/tactic-vulnerability-rift.png',
@@ -590,6 +594,7 @@ export default function OfficialFleetBattle3D({
  const [selectedVital,setSelectedVital]=useState('weapons');
  const [selectedTarget,setSelectedTarget]=useState(null);
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
+ const [counterSupportId,setCounterSupportId]=useState('');
  const [chosenCards,setChosenCards]=useState([]);
  const [strategyChoices,setStrategyChoices]=useState({});
  const [eclipseDelay,setEclipseDelay]=useState('');
@@ -712,8 +717,8 @@ export default function OfficialFleetBattle3D({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
   const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
-  const shots=fleetWeaponProjectiles(flow.ordinaryEvents);
-  setLastFx({lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+  const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
+  setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
    selectedCards,
    weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
@@ -887,6 +892,7 @@ export default function OfficialFleetBattle3D({
     machineSlot:attackTarget?.kind==='machine'?attackTarget.slot:undefined,
     moduleSlot:attackTarget?.kind==='module'?attackTarget.slot:undefined,
     ownPartId:actualOwnVital,cards:chosenCards,strategyChoices,
+    counterSupportId:battle.sides.A.escorts?.find(e=>e.id===counterSupportId&&e.hp>0&&!e.destroyed)?.id||battle.sides.A.escorts?.find(e=>e.hp>0&&!e.destroyed)?.id,
      nextEclipseTurn:eclipseDelay?Number(eclipseDelay):undefined,
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
     recoverHandCardIndex:chosenCards.length===0&&battle.strategicNoDeterioration?
@@ -1305,6 +1311,8 @@ export default function OfficialFleetBattle3D({
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
+   <CounterResidue battle={battle}/>
+   {resolving&&lastFx?.counterActions?.length>0&&<CounterBattleEffects key={'counter-'+lastFx.nonce} fx={lastFx}/>}
    {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.extraRevealIds?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.ordinaryEvents}
@@ -1333,7 +1341,7 @@ export default function OfficialFleetBattle3D({
       title={name?slotLabel+' · '+name:slotLabel}
       aria-label={name?slotLabel+' · '+name:slotLabel}
       onClick={()=>machine&&setHelp({machine})}>
-      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&<EarthSlotCrust/>}
+      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Number(player.counterFrozenSlots?.[slot]||0)>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
        <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
       <span className="f3d-weapon-label">Robot Attack {slot+1}</span>
@@ -1355,7 +1363,7 @@ export default function OfficialFleetBattle3D({
      onClick={()=>chooseCard(index)}/>)}
    </div>
    {!resolving&&((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
-    chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
+    chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
     (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>setEclipseDelay(e.target.value)}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
@@ -1383,6 +1391,12 @@ export default function OfficialFleetBattle3D({
        {prompt.options.map((option,i)=><option key={option.value+':'+i} value={option.value}>{option.label}</option>)}
       </select>
      </label>))}
+    {chosenTypes.includes('counter-d08-e')&&<label className="f3d-own-target">Supporto da immergere:
+     <select aria-label="Supporto da immergere" value={player.escorts.find(e=>e.id===counterSupportId&&e.hp>0&&!e.destroyed)?.id||player.escorts.find(e=>e.hp>0&&!e.destroyed)?.id||''}
+      onChange={e=>setCounterSupportId(e.target.value)} disabled={!myTurn}>
+      {player.escorts.filter(e=>e.hp>0&&!e.destroyed).map(e=><option key={e.id} value={e.id}>{cardTextName(e)} · {e.hp}/{e.maxHp} HP</option>)}
+     </select>
+    </label>}
     {needsOwnTarget&&<label className="f3d-own-target">Tuo componente:
      <select value={actualOwnVital||''} onChange={e=>setSelectedOwnVital(e.target.value)} aria-label="Componente da proteggere o riparare">
       {ownTargets.map(p=><option key={p.id} value={p.id}>{VITAL_LABELS[p.id]} · {p.hp}/{p.maxHp}</option>)}

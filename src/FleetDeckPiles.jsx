@@ -8,15 +8,15 @@ import {cardCategoryLabel,cardVisualFamily} from './fleetNext/cardCategory.js';
 import WeaponSalvoCardMarks from './WeaponSalvoCardMarks.jsx';
 import {cardTextName,localizedCardText} from './cardTextPresentation.js';
 
-const FALLBACK_ART={attack:'shot-ion',energy:'shot-ion',defense:'tactical-cover',
+const FALLBACK_ART={attack:'shot-ion',energy:'shot-ion',defense:'tactical-cover',counter:'tactical-cover',
  trap:'tactic-reactive',character:'module-card-planet_char_1',
  terrain:'tactic-vulnerability-rift',support:'support-shield-repair',control:'tactic-suppress'};
-const ROLE_LABELS={attack:'STRATEGIA',energy:'ENERGIA',defense:'DIFESA',trap:'TRAPPOLA',
+const ROLE_LABELS={attack:'STRATEGIA',energy:'ENERGIA',defense:'DIFESA',counter:'COUNTER',trap:'TRAPPOLA',
  character:'PERSONAGGIO',terrain:'TERRENO',support:'SUPPORTO',control:'CONTROLLO'};
 
 export function FleetPileCardFace({id}){
  const def=card(id),role=def?.effectSpec?.type==='energy'?'energy':
-  def?.kind==='trap'?'trap':cardRole(id)||'support';
+  def?.counterMode?'counter':def?.kind==='trap'?'trap':cardRole(id)||'support';
  const art=cardFacePath(id);
  const fallback='/assets/special-cards/'+(FALLBACK_ART[role]||FALLBACK_ART.support)+'.png';
  const name=cardTextName(def)||id;
@@ -25,7 +25,7 @@ export function FleetPileCardFace({id}){
   <img src={art||fallback} alt="" draggable={false}
    onError={e=>{if(e.currentTarget.getAttribute('src')!==fallback)e.currentTarget.src=fallback;}}/>
   {art&&<WeaponSalvoCardMarks cardId={id}/>}
-  {!art&&<><small>{FLEET_ELEMENTS[def?.elementId]?.symbol||'✦'} {localizedCardText(def)?.category||(cardVisualFamily(def)==='weapon'?cardCategoryLabel(def):ROLE_LABELS[role])||'SPECIALE'}</small>
+  {!art&&<><small>{FLEET_ELEMENTS[def?.elementId]?.symbol||'✦'} {localizedCardText(def)?.category||(['weapon','counter'].includes(cardVisualFamily(def))?cardCategoryLabel(def):ROLE_LABELS[role])||'SPECIALE'}</small>
    <b>{name}</b></>}
  </span>;
 }

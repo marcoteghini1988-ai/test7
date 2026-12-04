@@ -1,4 +1,5 @@
 import {phoenixCopies} from './energyPhoenix.js';
+import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact} from './counterElementalEffects.js';
 import {scoutingDepth} from './cartasonda.js';
 import {escortRarity} from './risanestro.js';
 import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
@@ -133,7 +134,7 @@ const operational=(mother,id)=>{const p=motherPart(mother,id);return !!p&&!p.des
 const unitAlive=unit=>!!unit&&unit.hp>0&&!unit.destroyed&&
  (!unit.dismantled||VITAL_KEYS.includes(unit.id));
 const unitEnabled=(unit,ply)=>unitAlive(unit)&&(unit.disabledUntilPly||0)<=ply&&(unit.jammedUntilPly||0)<=ply;
-const escortEnabled=(side,escort,ply)=>unitEnabled(escort,ply)&&!nebulaHidden(escort,ply)&&
+const escortEnabled=(side,escort,ply)=>unitEnabled(escort,ply)&&!nebulaHidden(escort,ply)&&!waterHidden(side,escort,ply)&&
  (escort.skill?.requires||['command']).every(id=>operational(side.ships[0],id));
 const characterSystem=side=>side.ships[0].parts.some(p=>p.id==='bridge')?'bridge':'generator';
 export function createFleetSide(shipId,level,baseDeck,seed,upgrades={},supportRoster=null){
@@ -278,7 +279,7 @@ export function refreshEscortLinks(side,ply=0){
 }
 export function protectingFleetUnits(side,ply=0){
  if(side.nextCoverSuppressedPly===ply)return [];
- const escortRows=hologramGuardUnits(side,ply,(side.escorts||[]).filter(e=>escortEnabled(side,e,ply))).map(unit=>({kind:'escort',unit}));
+ const escortRows=hologramGuardUnits(side,ply,(side.escorts||[]).filter(e=>escortEnabled(side,e,ply))).filter(u=>!waterHidden(side,u,ply)).map(unit=>({kind:'escort',unit}));
  const machineRows=side.ruleset===HP_SYNC_RULESET?[]:
   (side.machines||[]).filter(e=>unitEnabled(e,ply)).map(unit=>({kind:'machine',unit}));
  return [...escortRows,...machineRows].map(({kind,unit})=>({kind,id:unit.id,slot:unit.slot,
@@ -287,7 +288,7 @@ export function protectingFleetUnits(side,ply=0){
 export function availableFleetTargets(side,ply=0,masked=true){
  const guards=protectingFleetUnits(side,ply);
  const escorts=(masked?hologramDisplayEscorts(side,ply):null)||side.escorts||[];
- const units=[...escorts.filter(unitAlive).map(unit=>({kind:'escort',unit})),
+ const units=[...escorts.filter(u=>unitAlive(u)&&!waterHidden(side,u,ply)).map(unit=>({kind:'escort',unit})),
   ...(side.ruleset===HP_SYNC_RULESET?[]:(side.machines||[]).filter(unitAlive))
    .map(unit=>({kind:'machine',unit}))];
  return [...units.map(({kind,unit})=>({kind,id:unit.id,slot:unit.slot,name:unit.name,
@@ -527,6 +528,10 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  if(def.playable===false)return def.designOnly?
   'Carta Robot Attack progettata: danni, costo o sequenza non ancora determinati':
   'Esclusiva registrata: effetto di battaglia ancora da implementare';
+ if(def.effectSpec?.type==='elementalCounter'){
+  if(side.ruleset!==HP_SYNC_RULESET)return 'Le Counter elementali richiedono la modalità HP';
+  if(def.effectSpec.family==='D08'&&!(side.escorts||[]).some(e=>unitAlive(e)&&!waterHidden(side,e,battle?.ply||0)))return 'Nessun Supporto vivo da immergere';
+ }
  if(def.effectSpec?.type==='approvedStrategy'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Strategie numerate richiedono la modalità HP';
   return strategyUnavailable(def,side,battle);
@@ -697,6 +702,8 @@ export function validateFleetTurn(b,who,order){
   return 'Colpo Titano prenotato: resta spazio per due altre carte in questo turno';
  const chosen=indices.map(i=>card(side.hand[i]));
  if(chosen.some(c=>!c))return 'Carta non riconosciuta';
+ if(chosen.filter(c=>c.effectSpec?.family==='D08').length>1)return 'Scegli un solo Rifugio di marea per turno';
+ if(chosen.some(c=>c.effectSpec?.family==='D08')&&order.counterSupportId&&!side.escorts.some(e=>e.id===order.counterSupportId&&unitAlive(e)&&!waterHidden(side,e,b.ply)))return 'Scegli un Supporto vivo da immergere';
  const remainingHand=side.hand.filter((_,i)=>!indices.includes(i));
  if(chosen.some(c=>c.effectSpec?.type==='approvedStrategy'&&[2,6,12].includes(c.effectSpec.number))&&
   remainingHand.length===0)return 'Questa Strategia richiede una carta della mano da sacrificare o scambiare';
@@ -1039,11 +1046,11 @@ function selectedEnemyTarget(side,order={},ply=0){
  if(kind==='escort'||kind==='machine'||kind==='module'){
   if(kind==='machine'&&side.ruleset===HP_SYNC_RULESET)return null;
   if(kind==='module'&&obsidianSealed(side,ply))return null;
-  if(kind==='escort'){const projected=hologramSelectedEscort(side,ply,order);if(projected)return {kind,unit:projected};}
+  if(kind==='escort'){const projected=hologramSelectedEscort(side,ply,order);if(projected&&!waterHidden(side,projected,ply))return {kind,unit:projected};}
   const list=kind==='escort'?side.escorts:kind==='machine'?side.machines||[]:liveModules(side);
   const slot=kind==='escort'?order.escortSlot:kind==='machine'?order.machineSlot:order.moduleSlot;
   const unit=list.find(e=>order.targetId?e.id===order.targetId:e.slot===slot);
-  return unitAlive(unit)?{kind,unit}:null;
+  return unitAlive(unit)&&!(kind==='escort'&&waterHidden(side,unit,ply))?{kind,unit}:null;
  }
  if(kind!=='part')return null;
  const unit=motherPart(side.ships[0],order.targetId||order.partId);
@@ -1085,7 +1092,10 @@ function expireSide(side,ply,battle=null,events=null,who=null){
  for(const escort of side.escorts||[])if(escort.photonVeils)
   escort.photonVeils=escort.photonVeils.filter(v=>v.amount>0&&v.untilPly>ply);
  if(side.cryoCrystal?.expiresPly<=ply)side.cryoCrystal=null;
- for(const entry of [...side.defenses])if(entry.untilPly!=null&&entry.untilPly<=ply)discardDefense(side,entry.source);
+ for(const entry of [...side.defenses])if(entry.untilPly!=null&&entry.untilPly<=ply){
+  if(battle&&events&&who)releaseElementalCounter(battle,who,entry,events,emit);
+  discardDefense(side,entry.source);
+ }
  if(side.auroraVeil&&side.auroraVeil.untilPly<=ply)side.auroraVeil=null;
  if(side.lince?.route&&side.lince.route.usePly<ply)side.lince.route=null;
  if(side.prisma?.shard&&side.prisma.shard.ply<ply)side.prisma.shard=null;
@@ -1137,6 +1147,7 @@ function exchangeCards(b,side,amount){
 
 // Check each matching trap privately. Skipping a trap leaves it armed and face down.
 function findActiveTrap(b,owner,matches){
+ if(enemyTrapSealed(b,owner))return null;
  return owner.defenses.find(entry=>{
   if(!entry.hidden||!matches(entry))return false;
   const rarity=entry.rarita||entry.rarity||
@@ -2527,20 +2538,30 @@ function royalDistributeDamage(b,ctx,events,defender,kind,unit,amount){
  // Gli ultimi boss non accorciano la sfida solo grazie a danni sproporzionati.
  if(b.bossId!=null&&ctx.who==='B'&&balanced)
   amount=Math.max(1,Math.round(amount*bossAttackMultiplier(b.bossId)));
+ amount=counterWallImpact(b,ctx,events,emit,discardDefense,defender,kind,unit,amount);
  amount=adjustedElementalHit(b,ctx,events,defender,kind,unit,amount);
+ amount=counterPreventImpact(b,ctx,events,emit,defender,kind,unit,amount);
  if(amount<=0)return 0;
+ const hpTotal=()=>defender.ships[0].hp+(defender.escorts||[]).reduce((n,e)=>n+e.hp,0);
+ const hpBefore=hpTotal();
+ const applyCounterDamage=(kind,unit,amount,overflow)=>{
+  const result=damageFleetUnit(defender,kind,unit,amount,b.ply,overflow,{b,events,who:other(ctx.who)});
+  counterAfterImpact(b,ctx,events,emit,advanceTimedComponents,defender,Math.max(result,hpBefore-hpTotal()));
+  return result;
+ };
  if(kind!=='escort'||amount<=0||defender.ships[0].id!=='L01')
-  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null,{b,events,who:other(ctx.who)});
+  return applyCounterDamage(kind,unit,amount,ctx.trackWeaponOverflow?ctx:null);
  const d=defender.defenses.find(d=>d.id==='nx-l01-08'&&!d.hidden&&
   d.untilPly>b.ply&&d.royalBastionEscortId===unit.id);
  const supports=royalSupports(defender,b.ply);
  const second=d&&supports.find(e=>e.id!==unit.id);
  if(!second||!supports.some(e=>e.id===unit.id))
-  return damageFleetUnit(defender,kind,unit,amount,b.ply,ctx.trackWeaponOverflow?ctx:null,{b,events,who:other(ctx.who)});
+  return applyCounterDamage(kind,unit,amount,ctx.trackWeaponOverflow?ctx:null);
  discardDefense(defender,d.source);
  const firstAmount=Math.ceil(amount/2),secondAmount=Math.floor(amount/2);
  const first=damageFleetUnit(defender,kind,unit,firstAmount,b.ply,null,{b,events,who:other(ctx.who)});
  const extra=secondAmount?damageFleetUnit(defender,'escort',second,secondAmount,b.ply,null,{b,events,who:other(ctx.who)}):0;
+ counterAfterImpact(b,ctx,events,emit,advanceTimedComponents,defender,Math.max(first+extra,hpBefore-hpTotal()));
  ctx.royalSplitExtra=(ctx.royalSplitExtra||0)+extra;
  events.push(emit(b,other(ctx.who),'royal-split',
   'Bastione reale: '+unit.name+' −'+first+', '+second.name+' −'+extra,{
@@ -2958,9 +2979,17 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
  const at=text=>events.push(emit(b,who,'card',(def.nome||def.name||'Effetto')+' · '+text,{cardId:def.id}));
  const expiry=b.ply+2*(s.turns||1);
  switch(s.type){
+  case 'elementalCounter':{
+   const d=side.defenses.find(d=>d.source===token);
+   activateElementalCounter(b,who,d,s,order,events,emit);
+   refreshEscortLinks(side,b.ply);
+   break;
+  }
   case 'approvedStrategy':{
    const priorTerrain=b.terrain;
+   const hadWater=activeElementalCounters(enemy,b.ply,'D08').length>0;
    events.push(applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponents}));
+   if(hadWater&&!activeElementalCounters(enemy,b.ply,'D08').length)refreshEscortLinks(enemy,b.ply);
    if(def.effectSpec.number===27&&b.terrain&&b.terrain!==priorTerrain)
     applyWindShear(b,events,emit,enforceDestroyedSystems);
    break;
@@ -3373,6 +3402,7 @@ function applyCard(b,who,id,ctx,events,order){
   side.defenseSlots=side.defenses.map(d=>d.id);
  }
  applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order});
+ synchronizeRevealedTraps(b,events,emit);
  return true;
 }
 function applyCharacterRepeat(b,who,ctx,events){
@@ -4113,6 +4143,7 @@ function blockHit(b,defender,targetKind,target,ctx,events){
  return false;
 }
 function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
+ if(kind==='escort'&&waterHidden(side,unit,ply))return 0;
  const fleetHp=()=>Math.max(0,side.ships[0].hp)+(side.escorts||[])
   .reduce((n,e)=>n+Math.max(0,e.hp||0),0);
  const before=fleetHp();
@@ -5217,7 +5248,9 @@ function resolveSalvo(b,ctx,events,order){
 function finishTurn(b,ctx,events){
  if(b.ruleset===HP_SYNC_RULESET){
   events.push(...settleIndependentSupportDamage(b,ctx.who));
-  events.push(...resolveIndependentSupportOwnTurn(b,ctx.who));
+  events.push(...resolveIndependentSupportOwnTurn(b,ctx.who,{
+   hit:(support,target,raw,localEvents)=>counterDirectSupportImpact(b,ctx.who,support,target,raw,localEvents)
+  }));
  }
  arkCustodianTurn(b,ctx,events);
  royalSovereignTurn(b,ctx,events);
@@ -5318,6 +5351,7 @@ function completeFleetTurn(b,ctx,events){
   expireSide(side,b.ply,b,events,id);corvoSafetySwitch(b,id,events);
  }
  for(const key of ['A','B'])restoreStrategyStates(b,key,{events,emit});
+ if(b.sides.A.ships[0].hp>0&&b.sides.B.ships[0].hp>0)startElementalCounterTurn(b,events,{emit,roll});
  const modern=b.ruleset===HP_SYNC_RULESET;
  const deadA=modern?b.sides.A.ships[0].hp<=0:allVitalsDestroyed(b.sides.A.ships[0]);
  const deadB=modern?b.sides.B.ships[0].hp<=0:allVitalsDestroyed(b.sides.B.ships[0]);
@@ -5332,6 +5366,19 @@ function completeFleetTurn(b,ctx,events){
   b.finishedAtMs=ctx.nowMs;events.push(emit(b,'system','finish','Partita terminata: '+b.winner));
  }
  b.deadlineMs=ctx.nowMs+FLEET_TURN_SECONDS*1000;b.lastEvents=events;
+}
+// Direct Support impacts are already calibrated outside the Mother/Robot
+// attack pipeline. Counter defenses can still intercept them, without adding
+// elemental modifiers or triggering the Mother-only burn/Robot-only freeze.
+function counterDirectSupportImpact(b,who,support,target,raw,events){
+ const defender=b.sides[other(who)],kind=target===defender.ships[0]?'part':'escort';
+ const ctx={who,attackElement:support.element||b.sides[who].ships[0].element,
+  counterAttackCardId:support.catalogSupportId};
+ let amount=counterWallImpact(b,ctx,events,emit,discardDefense,defender,kind,target,raw);
+ amount=counterPreventImpact(b,ctx,events,emit,defender,kind,target,amount);
+ const actual=kind==='part'?limitedMotherDamage(target,amount,b.ply):Math.min(target.hp,amount);
+ counterAfterImpact(b,ctx,events,emit,advanceTimedComponents,defender,actual);
+ return actual;
 }
 // Instant action. Advance real-time effects before checking HP, never the turn.
 export function sacrificeIndependentFleetSupport(battle,who,supportId,nowMs=Date.now()){
@@ -5351,7 +5398,7 @@ export function sacrificeIndependentFleetSupport(battle,who,supportId,nowMs=Date
  e.supportObservedHp=0;
  e.supportDeathResolved=!phoenixCopies(e)&&!e.supportSkillIds?.includes('death-storm');
  const mother=enemy.ships[0],rawDamage=Math.max(1,Math.ceil(mother.maxHp*.25));
- const damage=limitedMotherDamage(mother,rawDamage,b.ply);
+ const damage=counterDirectSupportImpact(b,who,e,mother,rawDamage,events);
  mother.hp=Math.max(0,mother.hp-damage);
  events.push(emit(b,who,'support-sacrifice',
   e.name+' si sacrifica: −'+damage+' HP alla madre avversaria',
@@ -5451,7 +5498,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  for(const charge of side.charges.filter(c=>c.atPly===b.ply))ctx.power+=charge.amount;
  side.charges=side.charges.filter(c=>c.atPly>b.ply);
  // Il Caricatore annulla una carica prima del suo rilascio automatico.
- const priority=id=>card(id)?.effectSpec?.type==='falco'&&
+ const priority=id=>card(id)?.effectSpec?.family==='D13'||card(id)?.effectSpec?.type==='falco'&&
   card(id).effectSpec.action==='emergency-loader';
  for(const id of cards.filter(priority))if(applyCard(b,who,id,ctx,events,order))ctx.cards.push(id);
  const releasedShot=falcoReleaseAtTurnStart(b,who,ctx,events,order);
@@ -5544,7 +5591,9 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  for(const machine of revealed)
   if(machine.sourceCardId&&!machine.cardDiscarded)side.discard.push(machine.sourceCardId);
  side.machines=side.machines.filter(m=>!m.strategyVirtual);
+ ctx.activeWeaponMachineId=null;ctx.counterAttackCardId=null;
  if(b.newGeneratorCombat)resolveModernGeneratorActivation(b,who,order,ctx,events);
+ ctx.counterMotherShot=!b.newGeneratorCombat||ctx.generatorShotDamage!=null;
  const ownShot=order.pass||side.ships[0].hp<=0?{damage:0,played:visiblePlayed(ctx.cards)}:
   ctx.generatorShotDamage!=null?resolveSalvo(b,ctx,events,order):
   ctx.elementalShot?resolveSalvo(b,ctx,events,order):
@@ -5567,6 +5616,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
     resolveSalvo(b,ctx,events,order));
  // Le Armi degli alloggiamenti che prima aggiungevano solo potenza allo
  // sparo gratuito adesso effettuano il proprio colpo autonomo.
+ ctx.counterMotherShot=false;
  const independentShot=b.newGeneratorCombat&&!order.pass&&
   ctx.independentWeaponPower>0&&side.ships[0].hp>0?
   resolveSalvo(b,{...ctx,power:0,generatorShotDamage:null,
