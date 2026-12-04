@@ -2514,7 +2514,7 @@ function adjustedElementalHit(b,ctx,events,defender,kind,unit,amount){
   b.terrain.id+':'+(b.terrain.startedPly??'start'):'none';
  const terrainAttackBase=attackBonus&&ctx.terrainNormalSalvo?
   Math.max(0,amount-(ctx.terrainOtherElementPower||0)):null;
- const neutralMatchup=kind==='part'&&attackingElement===mother.element&&
+ const neutralMatchup=kind==='part'&&ctx.royalMotherShot&&!ctx.independentWeaponShot&&
   (b.sides[ctx.who]?.strategyNeutralMatchupUntilPly>b.ply||
    defender.strategyNeutralMatchupUntilPly>b.ply);
  const result=applyElementalDamage(defender,attackingElement,defendingElement,amount,{

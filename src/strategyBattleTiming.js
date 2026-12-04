@@ -4,10 +4,15 @@ export const THIRD_STRATEGY_IDS=Object.freeze([
  ...[28,29,30,31,32,33].map(n=>`strategy-${n}`),
  ...['c','r','e','l'].map(t=>`strategy-34-${t}`)
 ]);
-export const isAnimatedStrategyCard=id=>/^strategy-(0[1-9]|10)$/.test(id||'')||
+export const FOURTH_STRATEGY_IDS=Object.freeze([
+ ...[35,36,37,38].flatMap(n=>['c','r','e','l'].map(t=>'strategy-'+n+'-'+t)),
+ 'strategy-39','strategy-40'
+]);
+export const isAnimatedStrategyCard=id=>FOURTH_STRATEGY_IDS.includes(id)||/^strategy-(0[1-9]|10)$/.test(id||'')||
  SECOND_STRATEGY_NUMBERS.some(number=>id===`strategy-${number}`)||
  THIRD_STRATEGY_IDS.includes(id);
-export const strategyAnimationMs=event=>event?.kind==='strategy-return'?
+export const strategyAnimationMs=event=>FOURTH_STRATEGY_IDS.includes(event?.cardId)?3600:
+ event?.kind==='strategy-return'?
  (event?.cardId?.startsWith('strategy-34-')?4100:3600):
  THIRD_STRATEGY_IDS.includes(event?.cardId)?
  (event.cardId==='strategy-32'?5400:4900):

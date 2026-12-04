@@ -170,3 +170,22 @@
  40%,82%{opacity:1;transform:translateY(0)}
  100%{opacity:0;transform:translateY(8px)}
 }
+
+.strategy-fx .strategy-parity,.strategy-fx .strategy-release{
+ position:absolute;left:50%;z-index:3;white-space:nowrap;
+ transform:translateX(-50%);padding:9px 20px;letter-spacing:1px;
+ font-size:14px;color:white;text-shadow:0 2px 3px #111;
+ background:linear-gradient(105deg,#622428,#30253c 48%,#064866);
+ border:1px solid #d6ecff;border-radius:7px;
+ animation:strategy-parity 3.3s ease both;
+}
+.strategy-fx .strategy-release{background:#311c10;border-color:#ffe4a3;color:#ffe4a3}
+.strategy-release s{display:inline-block;margin-right:8px;color:white;animation:strategy-unlock 1.3s ease both}
+@keyframes strategy-parity{
+ 0%,100%{opacity:0;transform:translateX(-50%) scale(.8)}
+ 24%,85%{opacity:1;transform:translateX(-50%);box-shadow:0 0 18px #e9fcff80}
+}
+@keyframes strategy-unlock{0%,45%{text-decoration:none}100%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){
+ .strategy-fx .strategy-parity,.strategy-fx .strategy-release,.strategy-release s{animation:none}
+}

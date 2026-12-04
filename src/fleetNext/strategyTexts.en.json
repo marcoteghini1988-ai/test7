@@ -28,7 +28,13 @@
     "31": "Three-Turn Overgear",
     "32": "Fivefold Ignition Array",
     "33": "Spent Charge Tempest",
-    "34": "Arsenal Groundshift"
+    "34": "Arsenal Groundshift",
+    "35": "Bastion Skyclamp",
+    "36": "Snarelock Seal",
+    "37": "Stasis Shutter",
+    "38": "Charge Siphon",
+    "39": "Prism of Parity",
+    "40": "Triple Latch Release"
   },
   "descriptions": {
     "1": "Draw two cards.",
