@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
-const assetRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/b21b801e89ae8b5734339473d3b4393c87fddd68/public/assets';
+const assetRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/4b282b4fce3bcbe18ccd2362605ddfbb34934930/public/assets';
 export default defineConfig({
   plugins:[{name:'review-remote-art', enforce:'pre',transform(code,id){
     if(!id.includes('/src/')||!(/\.(?:css|jsx?|tsx?)$/.test(id)))return;
