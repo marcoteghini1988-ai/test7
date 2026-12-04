@@ -1,3 +1,4 @@
+import {energyDivisor,activeNumber} from './launchCharacters.js';
 // Eclissi Stellare — modello di bilanciamento del Generatore, versione candidata.
 // Nuova idea approvata: niente colpo base gratuito della madre.
 // La barra si tocca una sola volta per PRENOTARE. A fine turno legge le
@@ -39,7 +40,7 @@ const physicalEntry=entry=>{
  const id=typeof entry==='string'?entry:entry?.id;
  const def=ENERGY_CARD_BY_ID[id];
  const remaining=typeof entry==='string'?1:Math.max(0,Math.floor(Number(entry?.remaining)||0));
- return def&&remaining>0?{id,elementId:def.elementId,remaining,charges:def.charges}:null;
+ return def&&remaining>0?{id,elementId:entry?.types?.[0]||def.elementId,remaining,charges:def.charges,...(entry?.types?{types:entry.types}: {})}:null;
 };
 export function physicalGeneratorEnergy(side){
  return (side?.energyPile||[]).map(physicalEntry).filter(Boolean);
@@ -57,13 +58,15 @@ export function generatorAttackPreview(side,reserved=false){
  if(!mother||!profile)return Object.freeze({ready:false,reason:'unknown-mother'});
  const cooling=generatorCoolingOwnTurns(side);
  const physicalCards=generatorCardCount(side);
- const tier=physicalCards>=4?'heavy':physicalCards>=2?'quick':null;
+ const factor=energyDivisor(side);
+ const tier=physicalCards*factor>=4?'heavy':physicalCards*factor>=2?'quick':null;
+ if(side.chaos?.component==='generator'||(side.chaos?.element&&side.chaos.element===side.ships[0].element))return {ready:false,reason:'chaos',physicalCards};
  if(cooling>0)return Object.freeze({ready:false,reason:'cooling',cooling,physicalCards,tier:null});
  if(!tier)return Object.freeze({ready:false,reason:'charging',cooling:0,physicalCards,tier:null});
  if(!reserved)return Object.freeze({ready:false,reason:'not-reserved',cooling:0,physicalCards,tier});
  const chosen=profile[tier];
  return Object.freeze({ready:true,reason:'reserved',cooling:0,physicalCards,tier,
-  physicalCardsCost:chosen.physicalCards,
+  physicalCardsCost:chosen.physicalCards/factor,
   coolingOwnTurns:chosen.coolingOwnTurns,
   // La potenza e' un numero di HP nominali proprio della nave, da stampare
   // SOLO dopo il bilanciamento. Il ruolo e' dato dal profilo della madre.
@@ -77,7 +80,7 @@ export function generatorAttackPreview(side,reserved=false){
 // sacrificare carte di rarita' alta quando le Comuni bastano. Il risultato
 // e' deterministico: nessun menu e nessun ulteriore clic.
 export function spendGeneratorPhysicalCards(side,count){
- if(!side||!Number.isInteger(count)||count<2||
+ if(!side||!Number.isInteger(count)||count<2/energyDivisor(side)||
   generatorCardCount(side)<count)return null;
  const source=side.energyPile||[];
  const sorted=source.map((entry,index)=>({index,parsed:physicalEntry(entry)}))
@@ -88,6 +91,10 @@ export function spendGeneratorPhysicalCards(side,count){
  side.elementalCharges??={};side.discard??=[];
  for(const e of [...selected].sort((a,b)=>b.index-a.index)){
   const {parsed,index}=e;
+  if(parsed.types){
+   for(const t of parsed.types)side.elementalCharges[t]=Math.max(0,(side.elementalCharges[t]||0)-1);
+   source.splice(index,1);continue;
+  }
   const before=Math.max(0,Number(side.elementalCharges[parsed.elementId])||0);
   const after=Math.max(0,before-parsed.remaining);
   if(after)side.elementalCharges[parsed.elementId]=after;
@@ -117,13 +124,22 @@ export function commitGeneratorFiring(side,preview,ply=0){
   const {id,elementId,remaining}=spent.lastSpent;
   side.discard.pop();
   if(rank===1)(side.hand??=[]).push(id);
-  else {
+  else if(spent.lastSpent.types){
+   side.energyPile.push({...spent.lastSpent});
+   for(const t of spent.lastSpent.types)side.elementalCharges[t]=(side.elementalCharges[t]||0)+1;
+  }else {
    side.energyPile.push(remaining===1?id:{id,elementId,remaining});
    side.elementalCharges[elementId]=(side.elementalCharges[elementId]||0)+remaining;
   }
   recovery=Object.freeze({id,destination:rank===1?'hand':'slot'});
  }
- const coolingOwnTurns=Math.max(1,actual.coolingOwnTurns-(discounted?1:0));
+ if(!recovery&&[9,14].includes(activeNumber(side))&&side.rechargedTurn!==side.turnCount){
+  const {id,elementId}=spent.lastSpent;
+  side.discard.pop();side.energyPile.push({id,remaining:1,elementId,types:[elementId]});
+  side.elementalCharges[elementId]=(side.elementalCharges[elementId]||0)+1;
+  side.rechargedTurn=side.turnCount;
+ }
+ const coolingOwnTurns=Math.max(activeNumber(side)===36?0:1,actual.coolingOwnTurns-(discounted?1:0)-(activeNumber(side)===36?1:0));
  side.generatorReadyAtTurn=(side.turnCount||0)+coolingOwnTurns+1;
  return Object.freeze({...actual,coolingOwnTurns,discounted,spent,recovery,relaySlot:relay?.slot});
 }

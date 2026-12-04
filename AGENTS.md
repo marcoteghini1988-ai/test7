@@ -1,5 +1,17 @@
 # AGENT INSTRUCTIONS — ECLISSI STELLARE / test7
 
+## Personaggi di lancio, 4 dicembre 2026
+
+Approvati i 14 Operativi 01–14 e i 12 Boss 31–42. Il Tecnico di recupero
+06 usa il secondo ritratto alieno. Le schede 15–30 restano fuori dal lancio.
+Per la battaglia ufficiale prevalgono launchCharacters.json e characterEffects.js
+in src/fleetNext. Le bozze di novembre e i vecchi effetti semplificati non
+vanno ripristinati. I 12 Boss restano premi di vittoria con ID invariati.
+Le basi HD senza testo e le miniature EN/IT sono in public/assets/launch-characters.
+I 10 record con test=true conservano valori o durate da bilanciare. Aggiornare
+insieme regole, testi, livelli SVG e miniature quando cambiano questi numeri.
+Verifica dedicata con node --test src/launchCharacters.test.js.
+
 ## Macchine Madri, 3 dicembre 2026
 
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di

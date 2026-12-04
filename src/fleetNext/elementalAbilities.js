@@ -1,3 +1,4 @@
+import {activeNumber} from './launchCharacters.js';
 // Una e una sola abilità elementale per ognuna delle 12 madri ufficiali.
 // L'abilità è una proprietà della madre, NON una undicesima carta esclusiva.
 // Le Energie si ottengono solo dalle Carte Energia realmente giocate.
@@ -142,6 +143,10 @@ export function chargeElementalEnergy(side,element,cardId='energy-'+element,{all
 export function spendElementalEnergy(side,element,cost){
  if(!Number.isInteger(cost)||cost<1||
   chargedElementalEnergy(side,element)<cost)return false;
+ if([9,14].includes(activeNumber(side))&&side.rechargedTurn!==side.turnCount){
+  side.rechargedTurn=side.turnCount;
+  if(--cost===0)return true;
+ }
  side.elementalCharges[element]-=cost;
  if(side.elementalCharges[element]===0)delete side.elementalCharges[element];
  const pile=side.energyPile||[];
@@ -149,6 +154,12 @@ export function spendElementalEnergy(side,element,cost){
  for(let i=0;i<pile.length&&left>0;){
   const entry=pile[i],id=typeof entry==='string'?entry:entry?.id;
   const definition=ENERGY_CARD_BY_ID[id];
+  if(entry?.types){
+   while(left>0&&entry.types.includes(element)){entry.types.splice(entry.types.indexOf(element),1);left--;}
+   entry.remaining=entry.types.length;entry.elementId=entry.types[0];
+   if(!entry.remaining){pile.splice(i,1);side.discard.push(id);}else i++;
+   continue;
+  }
   if(!definition||definition.elementId!==element){i++;continue;}
   const remaining=typeof entry==='string'?1:Math.max(0,Math.floor(Number(entry.remaining)||0));
   if(!remaining){i++;continue;}

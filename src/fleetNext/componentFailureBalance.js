@@ -9,7 +9,7 @@ export const COMPONENT_FAILURE_BALANCE=Object.freeze({
 });
 export const componentTimerExpired=(side,id)=>{
  const state=side?.componentTimers?.[id];
- return state===true||state?.expired===true||
+ return side?.chaos?.component===id||state===true||state?.expired===true||
   !!state?.running&&Number.isFinite(state.remainingSeconds)&&state.remainingSeconds<=0;
 };
 export const attackCardCapacity=side=>componentTimerExpired(side,'weapons')?

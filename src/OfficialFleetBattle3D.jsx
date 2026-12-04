@@ -1,3 +1,6 @@
+import {playFleetCharacter} from './fleetNext/combat.js';
+import {turnLimit,chaosBlocks,hiddenMother} from './fleetNext/characterEffects.js';
+import {HydraChoice,CharacterChoices} from './CharacterControls.jsx';
 import ScoutingDraw from './ScoutingDraw.jsx';
 import LastGuardBurst from './LastGuardBurst.jsx';
 import RegenerationPulse from './RegenerationPulse.jsx';
@@ -18,7 +21,7 @@ import {readShipCollection} from './shipCollection.js';
 import {nativeMotherRarity,rarityUnlockedAtSector,rarityIndex,
  SHIP_RARITIES,combatLevelForRarity} from './fleetNext/shipRarity.js';
 import {officialSpecialArtPath} from './officialSpecialCardArt.js';
-import {isBossCharacterCard} from './bossCharacterCards.js';
+import {readPriority,energyDivisor,characters} from './fleetNext/launchCharacters.js';
 import {OFFICIAL_SPECIAL_FIXED_BACK} from './officialDeckBackArt.js';
 import {officialBossEncounter} from './officialBossEncounter.js';
 import {officialEarlyCampaignRivalShip} from './officialEarlyCampaignRivals.js';
@@ -99,9 +102,9 @@ const pct=(n,d)=>d>0?Math.round(Math.max(0,Math.min(1,n/d))*100):0;
 const displayedCard=(id,modern=false)=>modern?
  (WEAPON_STRATEGIC_PRINT_BY_ID[id]||WEAPON_PRINT_CANDIDATE_BY_ID[id]||card(id)):card(id);
 const MODERN_GENERATOR_RULES=Object.freeze([
- 'Prepara fino a tre carte. Il turno termina soltanto premendo ESEGUI o allo scadere dei 30 secondi.',
- 'La madre non spara gratuitamente. Tocca UNA volta la barra del Generatore per prenotare il colpo quando sono disponibili almeno due Carte Energia fisiche.',
- 'Con quattro Carte Energia fisiche il colpo prenotato diventa automaticamente potente. Se non prenoti, il Generatore conserva le Carte Energia.',
+ 'Di norma puoi giocare tre carte. Per attivare subito un Personaggio tocca Gioca ora. Apri i comandi per le sue scelte nei turni successivi. Il turno termina soltanto premendo ESEGUI o allo scadere dei 30 secondi.',
+ 'La madre non spara gratuitamente. Tocca UNA volta la barra del Generatore per prenotare il colpo quando sono disponibili almeno due Carte Energia fisiche, o una con il costo dimezzato.',
+ 'Con quattro Carte Energia fisiche (due con costo dimezzato) il colpo prenotato diventa automaticamente potente. Se non prenoti, il Generatore conserva le Carte Energia.',
  'Gioca ogni carta Robot Attack in uno dei due slot con il volto meccanico. La carta indica bersagli, durata ed eventuale costo in Energia.',
  'Le carte Robot Attack consumano prima la propria Energia. Le carte residue rimangono in pila durante il raffreddamento del Generatore.',
  'Arsenale, Centralina e Plancia consumano 20 secondi strategici per ogni turno proprio, indipendentemente da quanto rapidamente giochi. L\'ultimo si esaurisce dopo 3:30 strategici. Nessun danno automatico da timer.',
@@ -147,7 +150,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
   return {battle:createFleetNextBattle({
    shipA:owned.shipId,levelA:playerLevel,raritaA:playerRarity,
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
-   deckA:playerDeck.baseDeck,deckB:rivalDeck,
+   priorityA:readPriority(),deckA:playerDeck.baseDeck,deckB:rivalDeck,
    supportRosterA:supportRoster,supportRosterB:rivalRoster,scoutingPlayer:'A',
    upgradesA:inventory.exclusiveUpgrades,
    mode,bossName:boss?.name||null,bossId:boss?.planetId??null,planetId:bossPlanetId,
@@ -176,7 +179,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    data-mother-model={mother.id}
    data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
-   style={{left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
+   style={{opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
    <ShipFlightSurface shipId={mother.id} side={side} layer="ground" alive={mother.hp>0}/>
    <div className="f3d-craft-hover">
    <ShipPhysicalVitals side={side} vessel={{...vessel,rarita:mother.rarita||unit.motherCardRarity,defense}} defense={defense}
@@ -478,7 +481,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
    const type=entry?.id,covered=!!entry?.hidden;
    const parts=unit?.ships?.[0]?.parts||[];
    const controller=i===0?(parts.some(p=>p.id==='bridge')?'bridge':'generator'):i<=2||i===5?'generator':'weapons';
-   const offline=!!unit?.componentTimers?.[controller]?.expired||
+   const offline=(i===0&&unit?.commander?.fixed)?!!unit.commander.suspendedUntil:!!unit?.componentTimers?.[controller]?.expired||
     (controller==='bridge'&&!!unit?.componentTimers?.bridge?.expired)||
     parts.some(p=>p.id===controller&&(p.hp<=0||p.destroyed));
    const face=!covered&&type?displayedCard(type,unit?.newGeneratorCombat):null;
@@ -556,7 +559,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
  control:'/assets/special-cards/tactic-suppress.png'
 };
  const fallbackArt=fallbackImages[role]||fallbackImages.support;
- const displayArt=isBossCharacterCard(type)?null:art||fallbackArt;
+ const displayArt=art||fallbackArt;
  return <button type="button" disabled={disabled}
   className={'live-hand-special'+(selected?' live-chosen':'')}
   data-fleet-hand-index={index}
@@ -597,6 +600,20 @@ export default function OfficialFleetBattle3D({
  const [counterSupportId,setCounterSupportId]=useState('');
  const [chosenCards,setChosenCards]=useState([]);
  const [strategyChoices,setStrategyChoices]=useState({});
+ const [character,setCharacter]=useState({});
+ const [hydraPending,setHydraPending]=useState(false);
+ function remainingPlays(indices=chosenCards){
+  const s=battle.sides.A;
+  return turnLimit(s,indices.map(i=>s.hand[i]),{cards:indices,character});
+ }
+ function playNow(i){
+  if(resolving||!myTurn||resolutionInProgress.current)return;
+  const r=playFleetCharacter(battle,'A',i,character,Date.now());
+  if(!r.ok){setMessage('Personaggio non giocabile');return;}
+  setBattle(r.battle);
+  setChosenCards(chosenCards.filter(j=>j!==i).map(j=>j>i?j-1:j));
+  setShowBattleCommands(!!r.battle.sides.A.commander);
+ }
  const [eclipseDelay,setEclipseDelay]=useState('');
  const [eclipseGuess,setEclipseGuess]=useState('');
  const [recoverHandCardIndex,setRecoverHandCardIndex]=useState(0);
@@ -732,7 +749,7 @@ export default function OfficialFleetBattle3D({
   window.clearTimeout(resolutionTimeout.current);
   resolutionTimeout.current=window.setTimeout(()=>{
    completeResolution(result);
-   setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
+   setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
   },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
@@ -769,7 +786,7 @@ export default function OfficialFleetBattle3D({
   const next=newSession();
   setLastFx(null);
   setSession(next);setBattle(next.battle);
-  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setMessage('');
+  setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setMessage('');
   setElementalPrepared(false);setElementalChoice('');
   setAuroraOptions({deckTopFlip:false,sacrificeSlot:'',exchangeCardId:'',peekPickId:'',cartographerPickId:'',reconfigureSelection:'',secondarySelection:''});
   setLinceOptions({routePartId:'',sacrificeSlot:'',heliosTrade:false,heliosDiscardId:'',
@@ -802,8 +819,7 @@ export default function OfficialFleetBattle3D({
    return 'Mano congelata: attendi lo sblocco, il timer continua';
   if(!type||!card(type))return 'Carta non riconosciuta';
   const role=cardRole(type);
-  if(role==='character'&&!chosenCards.includes(index)&&
-   player.commander?.untilPly>battle.ply)return 'Personaggio già attivo';
+  if(chaosBlocks(player,type,index))return 'Blocco del Caos';
   const terrainCode=chosenCards.map(i=>card(player.hand[i])?.effectSpec).find(s=>s?.type==='terrain')?.code;
   const effectReason=effectUnavailableReason(card(type),player,battle,{terrainCode,
    selectedCardIds:chosenCards.map(i=>player.hand[i])});
@@ -816,7 +832,7 @@ export default function OfficialFleetBattle3D({
    if(due&&!unlimited&&!falcoOptions.hold&&!cancelling&&chosenCards.length>=2)
     return 'Falco: il rilascio occupa una giocata, massimo due altre carte';
    const roles=chosenCards.map(i=>cardRole(player.hand[i]));
-   if(chosenCards.length>=3&&!unlimited)return 'Puoi giocare al massimo 3 carte per turno';
+   if(chosenCards.length>=remainingPlays([...chosenCards,index])&&!unlimited)return 'Limite di giocate raggiunto';
    if(role==='attack'&&player.componentTimers?.weapons?.expired&&
     roles.filter(x=>x==='attack').length>=2)
     return 'Arsenale esaurito: massimo due Carte Strategia per turno';
@@ -846,9 +862,9 @@ export default function OfficialFleetBattle3D({
    if(!parts.some(p=>p.id===selectedOwnVital))setSelectedOwnVital([...parts].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]?.id||'');
   }
   setChosenCards(old=>old.includes(index)?old.filter(i=>i!==index):
-   old.length<3||type==='strategy-40'||old.some(i=>battle.sides.A.hand[i]==='strategy-40')?[...old,index]:old);
+   old.length<remainingPlays([...old,index])||type==='strategy-40'||old.some(i=>battle.sides.A.hand[i]==='strategy-40')?[...old,index]:old);
  }
- function fire({endTurn=false,fromTimeout=false,chosenTarget=null,awaitingTargetSelection=false}={}){
+ function fire({hydraSlot,endTurn=false,fromTimeout=false,chosenTarget=null,awaitingTargetSelection=false}={}){
   if(!battle||battle.phase!=='playing'||battle.turn!=='A'||resolutionInProgress.current)return;
   if(scouting&&!fromTimeout)return;
   const requiresDelay=chosenCards.some(i=>card(battle.sides.A.hand[i])?.effectSpec?.weaponProfile?.slug==='eclissi-quantistica');
@@ -883,8 +899,13 @@ export default function OfficialFleetBattle3D({
   const ability=elementalAbility(battle.sides.A.ships[0].id);
   const element=activeFleetElements(battle.sides.A.ships[0].id,
    battle.sides.A.ships[0].level).includes(elementalChoice)?elementalChoice:battle.sides.A.ships[0].element;
+  if(hiddenMother(battle.sides.B)&&hydraSlot==null){
+   if(!hydraPending)setHydraPending({endTurn,fromTimeout});
+   return;
+  }
+  setHydraPending(false);
   const preparedOrder=
-   {partId,pass:battle.newGeneratorCombat?false:
+   {partId,hydraSlot,character,pass:battle.newGeneratorCombat?false:
      (!!(elementalPrepared&&ability?.kind==='effect')||(endTurn&&chosenCards.length===0)),
     awaitingTargetSelection:!!(fromTimeout&&awaitingTargetSelection),
     activateElemental:elementalPrepared,elementalElement:element,
@@ -1062,7 +1083,9 @@ export default function OfficialFleetBattle3D({
  const generatorPhysicalCards=generatorCardCount(player)+
   chosenCards.filter(i=>card(player.hand[i])?.effectSpec?.type==='energy').length;
  const generatorCooling=generatorCoolingOwnTurns(player);
- const generatorTier=generatorPhysicalCards>=4?'heavy':generatorPhysicalCards>=2?'quick':null;
+ const pendingCrew=chosenCards.map(i=>characters[player.hand[i]]).find(Boolean);
+ const costFactor=pendingCrew?([8,14].includes(pendingCrew.n)?2:1):energyDivisor(player);
+ const generatorTier=generatorPhysicalCards*costFactor>=4?'heavy':generatorPhysicalCards*costFactor>=2?'quick':null;
  const actualEnergyCost=effectiveSupportEnergyCost(player,elementalAbilityDef,battle.ply);
  const chargesAvailable=chargedElementalEnergy(player,selectedElement)+
   chosenCards.filter(i=>card(player.hand[i])?.effectSpec?.type==='energy'&&
@@ -1245,8 +1268,9 @@ export default function OfficialFleetBattle3D({
  const forkActive=installedModule(player,'weapon')?.cardId==='nx-n00-09'&&
   !selectedActions.some(a=>['burst','dismantle'].includes(a));
  const terrain=battle.terrain?.id;
- const boss=battle.bossId?{name:battle.bossName||'BOSS',ability:'ABILITÀ',
-  description:describeBossPassive(battle.bossId)}:null;
+ const bossDef=characters['boss-character-'+battle.bossId]?.[getCardTextLocale()];
+ const boss=battle.bossId?{name:bossDef?.name||battle.bossName||'BOSS',ability:'ABILITÀ',
+  description:bossDef?('Per tutto lo scontro · '+bossDef.body):describeBossPassive(battle.bossId)}:null;
  const readableTerrain=terrain?cardTextName(TERRAIN_CATALOG[terrain])||'TERRENO':'NEUTRO';
  const remainingTurnMs=ended?0:Math.max(0,Math.min(FLEET_TURN_SECONDS*1000,battle.deadlineMs-now));
  const secondsLeft=Math.ceil(remainingTurnMs/1000);
@@ -1364,8 +1388,8 @@ export default function OfficialFleetBattle3D({
      unavailableReason={unavailable(type,index)}
      onClick={()=>chooseCard(index)}/>)}
    </div>
-   {!resolving&&((showBattleCommands&&(selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
-    chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
+   {!resolving&&((showBattleCommands&&(player.commander||selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
+    pendingCrew||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
     (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>setEclipseDelay(e.target.value)}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
@@ -1378,6 +1402,7 @@ export default function OfficialFleetBattle3D({
      </option>)}
     </select>:<span>Serve un supporto al livello massimo del suo modello.</span>}
    </label>}
+    {myTurn&&<CharacterChoices battle={battle} indices={chosenCards} choice={character} set={setCharacter} play={playNow}/>}
     <div className="f3d-selected-effects">{chosenTypes.map((type,i)=><p key={type+'-'+i}>
      <b>{card(type)?.nome||card(type)?.name||type}</b>
      {' — '+describeEffect(displayedCard(type,player.newGeneratorCombat),player.exclusiveUpgrades?.[type]||1)}
@@ -2124,10 +2149,10 @@ export default function OfficialFleetBattle3D({
       'Generatore '+generatorPhysicalCards+' carte energia, tocca per prenotare'}
      aria-pressed={elementalPrepared}
      disabled={!myTurn||resolving||!canPrepareElemental||elementalPrepared}
-     title={elementalPrepared?'Attacco prenotato: alla risoluzione usa automaticamente 4 carte se disponibili, altrimenti 2':
+     title={elementalPrepared?'Attacco prenotato · potente '+4/costFactor+' carte, rapido '+2/costFactor:
       'Tocca una volta per prenotare. Non spara se non prenotato.'}
      onClick={()=>setElementalPrepared(true)}>
-     <span>ϟ {generatorPhysicalCards}/4</span>
+     <span>ϟ {generatorPhysicalCards}/{4/costFactor}</span>
      <span>{generatorCooling>0?'RAFFREDDAMENTO '+generatorCooling:
       elementalPrepared?(generatorTier==='heavy'?'POTENTE PRENOTATO':'ATTACCO PRENOTATO'):
       generatorTier==='heavy'?'POTENTE PRONTO':generatorTier==='quick'?'RAPIDO PRONTO':'IN CARICA'}</span>
@@ -2147,13 +2172,14 @@ export default function OfficialFleetBattle3D({
     </button>
     <small>{elementalAbilityDef.name}</small>
    </div>}
+   {hydraPending&&myTurn&&<HydraChoice select={slot=>fire({...hydraPending,hydraSlot:slot})}/>}
    <button type="button" className="f3d-commands-toggle"
     aria-label={showBattleCommands?'Chiudi comandi':'Apri comandi'}
     aria-expanded={showBattleCommands} onClick={()=>setShowBattleCommands(value=>!value)}>
-    <span aria-hidden="true">⋯</span><small>{chosenCards.length}/{unlimitedStrategies?player.hand.length:3}</small>
+    <span aria-hidden="true">⋯</span><small>{chosenCards.length+(player.characterPlayed?1:0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)}</small>
    </button>
    <div className={'live-actions f3d-actions'+(showBattleCommands?' f3d-actions-open':'')}>
-    <span>CARTE {chosenCards.length}/{unlimitedStrategies?player.hand.length:3}</span>
+    <span>CARTE {chosenCards.length+(player.characterPlayed?1:0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)}</span>
     {battle.strategicNoDeterioration&&!ended&&myTurn&&
      player.hand.length>=7&&chosenCards.length===0&&
      <label title="Scegli una carta da scartare. Se confermi ESEGUI senza usare carte e non infliggi danni, ne peschi una reale e consumi il turno.">

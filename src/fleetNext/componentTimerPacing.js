@@ -76,7 +76,7 @@ export function advanceTimedComponents(side,elapsedSeconds,{drainFraction=CANDID
  const now=Math.max(0,Math.floor(elapsedSeconds));
  const before=Math.min(now,Math.max(0,Math.floor(side.componentElapsedSeconds||0)));
  const previouslyExpired=TIMED_COMPONENT_IDS.filter(id=>side.componentTimers[id]?.expired);
- const extraFor=id=>id==='command'?Math.max(0,side.nextCommandExtraSeconds||0):0;
+ const extraFor=id=>(id==='command'?Math.max(0,side.nextCommandExtraSeconds||0):0)-(side.componentTimers[id].adjustment||0);
  const expiries=TIMED_COMPONENT_IDS.map(id=>Math.max(0,side.componentTimers[id].initialSeconds-extraFor(id)));
  const allExpiredAt=Math.max(...expiries);
  for(const id of TIMED_COMPONENT_IDS){

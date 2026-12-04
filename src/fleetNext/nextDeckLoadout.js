@@ -1,3 +1,4 @@
+import {characters,crew} from './launchCharacters.js';
 // Eclissi Stellare — selezione delle nuove carte generiche del mazzo da 40.
 // Non riattiva mai le vecchie carte ritirate o il mazzo storico archiviato.
 // La selezione è conservata separatamente dall'inventario schema 4.
@@ -55,7 +56,7 @@ export function readNextDeckSelection(storage=globalThis.localStorage){
   const value=JSON.parse(raw);
   if(!Array.isArray(value)||value.length>NEXT_DECK_LIMIT||
    value.some(id=>typeof id!=='string'||id.length>120))return null;
-  return value;
+  return value.map(id=>id==='gen-216'?'character-general-01':id);
  } catch{return null;}
 }
 export function canSelectNewGeneric(id){
@@ -66,7 +67,7 @@ export function canSelectNewGeneric(id){
    Object.hasOwn(FUSION_DENIAL_TRAP_BY_ID,id)||Object.hasOwn(DISCARD_WEAPON_BY_ID,id)||
    Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||
    Object.hasOwn(ELEMENTAL_TERRAIN_BY_ID,id))||
-  NEXT_TEMP_WEAPON_IDS.includes(id)||def.kind==='character');
+  NEXT_TEMP_WEAPON_IDS.includes(id)||!!characters[id]);
 }
 export function buildNextBaseDeck(inventory,shipId,level,selection=null){
  const owned=inventory?.owned||{},capacity=nextGenericCapacity(shipId,level);
@@ -101,7 +102,7 @@ export function saveNextDeckSelection(inventory,shipId,level,ids,storage=globalT
  }catch(e){return {ok:false,reason:e?.message||'Impossibile salvare il mazzo'};}
 }
 export function buyNextCommonCard(inventory,id){
- const def=ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
+ const def=crew[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
  if(!def)return {ok:false,reason:'Carta non acquistabile'};
  // La disponibilità nello Shop delle Energie superiori è ancora da decidere.
  if(ENERGY_CARD_BY_ID[id]&&def.rarita!=='Comune')

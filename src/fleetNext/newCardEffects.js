@@ -234,7 +234,7 @@ export function resetFieldWithBlackHole(b){
   const side=b.sides[key];
   const out=removed[key];
   for(const d of side.defenses||[])if(d.id)out.push(d.id);
-  if(side.commander?.id)out.push(side.commander.id);
+  if(side.commander?.id&&!side.commander.fixed)out.push(side.commander.id);
   for(const m of Object.values(side.modules||{}))if(m?.cardId)out.push(m.cardId);
   for(const m of side.machines||[])if(m.sourceCardId&&!m.cardDiscarded)out.push(m.sourceCardId);
   // Un attacco preparato è una carta fisicamente sul tavolo: Collasso dei Due Campi
@@ -255,7 +255,7 @@ export function resetFieldWithBlackHole(b){
   // Gli effetti lanciati dall'avversario restano di proprietà dell'avversario.
   // Le carte sono trasferite negli scarti dei rispettivi proprietari al termine del reset.
   side.defenses=[];side.defenseSlots=[];
-  side.commander=null;side.modules={weapon:null,utility:null};side.machines=[];
+  if(!side.commander?.fixed)side.commander=null;side.modules={weapon:null,utility:null};side.machines=[];
   side.attackSlots=[null,null,null];side.stagedComboCards=[];
   side.protections=[];side.reactions=[];side.charges=[];side.buffs=[];
   side.systemCardEffects=[];side.synchronizationEffects=[];

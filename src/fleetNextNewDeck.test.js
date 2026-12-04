@@ -16,7 +16,7 @@ test('Nuovo mazzo separato dall’archivio storico, conserva la scelta in modo e
  const st=storage(),inv=createFleetInventory();
  assert.equal(readNextDeckSelection(st),null);
  inv.owned['sys-command-minus-c']=2;
- const ids=['gen-216','sys-command-minus-c','sys-command-minus-c'];
+ const ids=['character-general-01','sys-command-minus-c','sys-command-minus-c'];
  assert.equal(saveNextDeckSelection(inv,'N00',1,ids,st).ok,true);
  assert.deepEqual(readNextDeckSelection(st),ids);
  assert.ok(st.getItem(NEXT_DECK_STORAGE_KEY));
@@ -29,7 +29,7 @@ test('Limiti di 40 carte totali e limite di tre copie per Collasso dei Due Campi
  inv.owned=Object.fromEntries(NEXT_COMMON_CARDS.map(c=>[c.id,3]));
  const max=nextGenericCapacity('L01',5);
  assert.equal(max+nextExclusiveCount('L01',5),40);
- const choice=NEXT_COMMON_CARDS.map(c=>c.id).slice(0,max);
+ const choice=NEXT_COMMON_CARDS.flatMap(c=>[c.id,c.id]).slice(0,max);
  const built=buildNextBaseDeck(inv,'L01',5,choice);
  assert.equal(built.discarded.length,0);
  assert.equal(built.total,40);

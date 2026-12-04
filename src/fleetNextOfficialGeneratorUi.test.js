@@ -12,7 +12,7 @@ test('ESEGUI: la terza carta non conferma automaticamente il turno',()=>{
 });
 test('La barra Generatore richiede una sola prenotazione a 2 o 4 Carte fisiche',()=>{
  assert.match(ui,/generatorCardCount\(player\)/);
- assert.match(ui,/generatorPhysicalCards>=4\?'heavy':generatorPhysicalCards>=2\?'quick':null/);
+ assert.match(ui,/generatorPhysicalCards\*costFactor>=4\?'heavy':generatorPhysicalCards\*costFactor>=2\?'quick':null/);
  assert.match(ui,/onClick=\{\(\)=>setElementalPrepared\(true\)\}/);
  assert.match(ui,/elementalPrepared\?\' f3d-generator-bar--reserved\'/);
  assert.match(css,/\.f3d-generator-bar--quick/);

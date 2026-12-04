@@ -1,3 +1,6 @@
+import {characters,activeNumber,energyDivisor,supportFactor} from './launchCharacters.js';
+import {elementalRelation as characterRelation} from './elementalAffinities.js';
+import {installCharacter,beginCharacterTurn,endCharacterTurn,beforeAttacks,extendDefense,turnLimit,chaosBlocks,characterDamage,clearPriority} from './characterEffects.js';
 import {cardVisualFamily,counterRestrictionCategory} from './cardCategory.js';
 import {phoenixCopies} from './energyPhoenix.js';
 import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact,counterRobotPlayed,crossGuardTarget,counterCloneCandidate,counterSuppresses} from './counterElementalEffects.js';
@@ -387,7 +390,7 @@ function refill(b,side){
 }
 export function createFleetNextBattle({
  shipA='N00',levelA=1,shipB='C01',levelB=1,deckA,deckB,
- upgradesA={},upgradesB={},mode='campaign',bossId=null,planetId=null,sectorNumber=1,
+ priorityA=[],priorityB=[],upgradesA={},upgradesB={},mode='campaign',bossId=null,planetId=null,sectorNumber=1,
  seed=1988,nowMs=0,bossName=null,ruleset='legacy',
  supportRosterA=null,supportRosterB=null,raritaA=null,raritaB=null,
  newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null
@@ -449,6 +452,11 @@ export function createFleetNextBattle({
  if(bossId!=null&&b.sides.B.ships[0].bossGuardPercent)
   emit(b,'system','boss-guard','Boss: resistenza aggiuntiva '+
    b.sides.B.ships[0].bossGuardPercent+'% contro i danni diretti.');
+ b.sides.A.priority=[...priorityA];b.sides.B.priority=[...priorityB];
+ if(b.newGeneratorCombat&&characters['boss-character-'+bossId]){
+  b.bossName=characters['boss-character-'+bossId].nome;
+  installCharacter(b,'B','boss-character-'+bossId,{},[],true);
+ }
  startTurnSupports(b,[]);
  return b;
 }
@@ -489,7 +497,7 @@ function normalizeSide(side){
 }
 function enforceDestroyedSystems(side,ply=0){
  // Plancia a zero: anche il Personaggio gia' attivo perde lo slot.
- if(!characterSlotEnabled(side)&&side.commander){
+ if(!characterSlotEnabled(side)&&side.chaos?.component!=='bridge'&&side.commander&&!side.commander.fixed){
   side.discard.push(side.commander.id);
   removeSource(side,side.commander.source);
   side.commander=null;
@@ -501,7 +509,7 @@ function enforceDestroyedSystems(side,ply=0){
   for(const entry of [...side.defenses])discardDefense(side,entry.source);
  }
  if(!unitAlive(motherPart(side.ships[0],characterSystem(side)))&&
-  !motherPart(side.ships[0],characterSystem(side))?.dismantled&&side.commander){
+  !motherPart(side.ships[0],characterSystem(side))?.dismantled&&side.commander&&!side.commander.fixed){
   side.discard.push(side.commander.id);removeSource(side,side.commander.source);side.commander=null;
  }
  refreshEscortLinks(side,ply);
@@ -525,6 +533,7 @@ function availableWeaponSlots(side,ply=0){
 }
 export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainCode,selectedCardIds=[]}={}){
  if(!def||!side)return 'Carta non disponibile';
+ if(chaosBlocks(side,def.id))return 'Blocco del Caos';
  if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
  if(def.playable===false)return def.designOnly?
   'Carta Robot Attack progettata: danni, costo o sequenza non ancora determinati':
@@ -631,7 +640,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  }
  if(character&&!characterSlotEnabled(side))return 'Plancia esaurita: slot Personaggio disattivato';
  if(character&&!operational(side.ships[0],characterSystem(side)))return 'Il sistema del Personaggio è distrutto';
- if(character&&side.commander&&side.commander.untilPly>(battle?.ply??0))return 'È già attivo un Personaggio';
+ if(character&&(side.characterPlayed||side.commander?.fixed))return 'Personaggio già giocato o Boss fisso';
  if(def.shipId&&s.type!=='fusion'&&!exclusiveOperational(def.id,side.ships[0],side.escorts))return 'Nave o componenti richiesti non disponibili';
  if(VITAL_KEYS.includes(s.target)&&!activePart(side,s.target))return VITAL_LABELS[s.target]+' non disponibili';
  if(s.target==='escort'&&!livingEscorts(side).length)return 'Nessuna scudiera disponibile';
@@ -699,7 +708,8 @@ export function validateFleetTurn(b,who,order){
  if(order?.sacrificeEscortId!=null)
   return 'Il sacrificio si attiva solo durante i tuoi 30 secondi';
  const strategyUnlimited=indices.some(i=>side.hand[i]==='strategy-40');
- if(!uniqueIndexList(indices,side.hand,strategyUnlimited))return strategyUnlimited?
+ if(!Array.isArray(indices)||indices.some(i=>chaosBlocks(side,side.hand[i],i)))return 'Selezione non valida o bloccata dal Caos';
+ if(!uniqueIndexList(indices,side.hand,true)||(!strategyUnlimited&&indices.length>turnLimit(side,indices.map(i=>side.hand[i]),order)))return strategyUnlimited?
   'Puoi giocare solo carte presenti nella tua mano':'Puoi usare fino a tre carte presenti nella mano';
  if(!strategyUnlimited&&obsidianPending(side)?.releasePly<=b.ply&&indices.length>=FLEET_MAX_PLAYED)
   return 'Colpo Titano prenotato: resta spazio per due altre carte in questo turno';
@@ -2515,7 +2525,7 @@ function adjustedElementalHit(b,ctx,events,defender,kind,unit,amount){
   b.terrain.id+':'+(b.terrain.startedPly??'start'):'none';
  const terrainAttackBase=attackBonus&&ctx.terrainNormalSalvo?
   Math.max(0,amount-(ctx.terrainOtherElementPower||0)):null;
- const neutralMatchup=kind==='part'&&ctx.royalMotherShot&&!ctx.independentWeaponShot&&
+ const neutralMatchup=(activeNumber(defender)===33&&characterRelation(attackingElement,defendingElement)>0)||kind==='part'&&ctx.royalMotherShot&&!ctx.independentWeaponShot&&
   (b.sides[ctx.who]?.strategyNeutralMatchupUntilPly>b.ply||
    defender.strategyNeutralMatchupUntilPly>b.ply);
  const result=applyElementalDamage(defender,attackingElement,defendingElement,amount,{
@@ -2535,10 +2545,11 @@ function adjustedElementalHit(b,ctx,events,defender,kind,unit,amount){
    terrainId:attackBonus||defenseBonus?b.terrain.id:null,
    terrainAttackPercent:attackBonus,terrainDefensePercent:defenseBonus
   }));
- return result.damage;
+ return characterDamage(b,ctx,defender,result.damage);
 }
 // L'impatto iniziale ha già superato le Difese; il Bastione non ricontrolla né devia.
 function royalDistributeDamage(b,ctx,events,defender,kind,unit,amount){
+ if(defender.hydraMiss===b.ply)return 0;
  if(interceptHologramHit(b,ctx,events,{kind,unit},amount,{protectingFleetUnits,motherPart,linceHit,startNebulaVolley,emit}))return 0;
  const balanced=Number.isFinite(defender?.ships?.[0]?.defensePercent)&&
   b.ruleset===HP_SYNC_RULESET;
@@ -3372,6 +3383,10 @@ function applyCard(b,who,id,ctx,events,order){
    {cardId:id}));
   return false;
  }
+ if(characters[id]){
+  if(side.commander)removeSource(side,side.commander.source);
+  return installCharacter(b,who,id,order.character,events);
+ }
  if(role==='character'){
   side.commander={id,untilPly:b.ply+4,repeatAtPly:b.ply+2,repeatsRemaining:['aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'].includes(spec.type)?0:1,
    effectSpec:spec,source,ownPartId,kind:'simple',power:spec.amount||0};
@@ -3416,6 +3431,7 @@ function applyCard(b,who,id,ctx,events,order){
   side.defenseSlots=side.defenses.map(d=>d.id);
  }
  applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order});
+ if(role==='defense')extendDefense(side,source);
  synchronizeRevealedTraps(b,events,emit);
  return true;
 }
@@ -3428,7 +3444,7 @@ function applyCharacterRepeat(b,who,ctx,events){
 }
 function addTemporaryGuard(side,ply,power=1){side.buffs.push({kind:'guard',power,untilPly:ply+2});}
 function applyBossPassive(b,ctx,events){
- if(!b.bossId||ctx.who!=='B')return;
+ if(b.sides.B.commander?.fixed||!b.bossId||ctx.who!=='B')return;
  const side=b.sides.B,enemy=b.sides.A,n=Number(b.bossId),mother=side.ships[0];
  const note=t=>events.push(emit(b,'B','boss',t));
  if(n===1&&side.turnCount===0){addTemporaryGuard(side,b.ply);note('Gaia: prossimo attacco avversario −1 potenza');}
@@ -5288,7 +5304,9 @@ function finishTurn(b,ctx,events){
    'Mano bloccata: una carta scartata per il ricambio di fine turno',
    {cardId:discarded,paidOwnTurn:true}));
  }
+ endCharacterTurn(b,ctx.who,ctx.order?.character,events);
  side.turnCount++;refill(b,side);
+ if(side.priorityPending&&side.commander?.untilPly<=b.ply+2)clearPriority(b,side);
  completeFleetTurn(b,ctx,events);
  startTurnSupports(b,events);
 }
@@ -5297,6 +5315,7 @@ function finishTurn(b,ctx,events){
 // Keep the phase playing so per-second effects continue during the choice.
 function startTurnSupports(b,events){
  if(b.phase!=='playing')return;
+ beginCharacterTurn(b,events);
  const side=b.sides[b.turn];
  // Select living slots once, before wind shear and scouting. A destruction
  // cannot move an Epic suspension onto the other slot later in the turn.
@@ -5329,7 +5348,7 @@ function processScouting(b,events,scouts,drawn){
  for(let i=0;i<scouts.length;i++){
   recycleFleetDiscard(b,side);
   const {rarity,slot}=scouts[i];
-  const count=Math.min(side.deck.length,scoutingDepth(rarity));
+  const count=Math.min(side.deck.length,Math.round(supportFactor(side)*scoutingDepth(rarity)));
   if(!count)break;
   if(b.scoutingPlayer===b.turn)
    return {who:b.turn,slot,rarity,count,drawn,remaining:scouts.slice(i+1)};
@@ -5500,6 +5519,12 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
   expireSide(s,b.ply,b,events,id);corvoSafetySwitch(b,id,events);
  }
  const cards=takeCards(side,order.cards||[]);
+ const playedCharacter=side.characterPlayed;
+ if(!cards.includes('strategy-40')&&cards.length+(playedCharacter?1:0)>3&&
+  (characters[cards.find(id=>characters[id])]?.n||activeNumber(side))===34){
+  const index=side.hand.indexOf(order.character?.sacrifice);
+  side.discard.push(...side.hand.splice(index<0?0:index,1));
+ }
  const ctx={who,nowMs,order,cards:[],auroraAttacks:[],linceAttacks:[],prismaAttacks:[],corvoAttacks:[],
   falcoReleased:false,falcoPrepared:false,falcoCalibration:null,mantaAttacks:[],mantaSilence:false,
   sharkAttacks:[],sharkPierceLeft:0,sharkBypass:false,sharkLureUsed:false,sharkPrimary:null,
@@ -5546,6 +5571,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  // Collasso dei Due Campi risolve dopo le altre carte preparate nel medesimo turno.
  after.sort((x,y)=>Number(card(x)?.effectSpec?.type==='fieldReset')-Number(card(y)?.effectSpec?.type==='fieldReset'));
  for(const id of after)if(applyCard(b,who,id,ctx,events,order)){ctx.cards.push(id);if(cardVisualFamily(card(id),cardRole(id))==='weapon')counterRobotPlayed(b,who,id,events,emit);}
+ beforeAttacks(b,who,order,events);
  const holoHooks={unitEnabled,unitSilenced,weaponSlotLocked,arsenalBonus,emit};
  prepareHolographicReplica(b,ctx,events,holoHooks);
  prepareHolographicProjection(b,ctx,events,holoHooks);
@@ -5663,6 +5689,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage;
  side.discard.push(...ctx.cards.filter(id=>!['character','defense','terrain'].includes(cardRole(id))&&card(id)?.effectSpec?.type!=='energy'&&card(id)?.effectSpec?.type!=='dismantle'&&card(id)?.effectSpec?.type!=='systemModifier'&&card(id)?.effectSpec?.type!=='deployMachine'&&!isAuroraModule(id)&&!isLinceModule(id)&&!isPrismaModule(id)&&!isCorvoModule(id)&&!isFalcoModule(id)&&!isFalcoPreparation(id)&&!isMantaModule(id)&&!isSharkModule(id)&&!isNebulaModule(id)&&!isStormModule(id)&&!isRoyalModule(id)&&!isObsidianModule(id)&&!isObsidianPreparation(id)&&!isArkModule(id)));
  resolveNextOpponentReactions(b,ctx,events,nextWeaponHooks);
+ if(playedCharacter)ctx.cards.unshift(playedCharacter);
  finishTurn(b,ctx,events);
  return {ok:true,battle:b,events,shot};
 }
@@ -5683,7 +5710,7 @@ export function autoFleetTurn(b,who=b.turn){
   return chargedElementalEnergy(side,element)+handCount>=effectiveSupportEnergyCost(side,ability,b.ply);
  }):null;
  const candidates=side.hand.map((id,i)=>({id,i,role:cardRole(id),def:card(id)}))
-  .filter(x=>!effectUnavailableReason(x.def,side,b,{ownPartId}))
+  .filter(x=>!chaosBlocks(side,x.id,x.i)&&!effectUnavailableReason(x.def,side,b,{ownPartId}))
   .filter(x=>!promisingElement||x.role!=='attack');
  const score=x=>x.def.effectSpec.type==='energy'?9:x.def.effectSpec.type==='dismantle'?11:
   x.def.effectSpec.type==='ark'&&x.def.effectSpec.action==='ark-fusion'?12:
@@ -5698,7 +5725,7 @@ export function autoFleetTurn(b,who=b.turn){
   (side.ark?.archiveUsedPly??-999)!==b.ply;
  for(const c of candidates){
   if(arkArchiveOpportunity&&side.hand.length-cards.length<=1)break;
-  if(cards.length>=FLEET_MAX_PLAYED-(obsidianPending(side)?.releasePly<=b.ply?1:0))break;
+  if(cards.length>=turnLimit(side,cards.map(i=>side.hand[i]),{cards})-(obsidianPending(side)?.releasePly<=b.ply?1:0))break;
   const attack=c.def.effectSpec;
   const direct=attack?.type==='lince'&&LINCE_BYPASS_ACTIONS.includes(attack.action)||
    attack?.type==='shark'&&attack.action==='ruthless-response';
@@ -5745,7 +5772,7 @@ export function autoFleetTurn(b,who=b.turn){
    .reduce((sum,i)=>sum+card(side.hand[i]).effectSpec.charges,0)>=effectiveSupportEnergyCost(side,ability,b.ply));
  const modernPhysicalCards=generatorCardCount(side)+cards.filter(i=>
   card(side.hand[i])?.effectSpec?.type==='energy').length;
- const modernReady=!!(b.newGeneratorCombat&&!generatorCoolingOwnTurns(side)&&modernPhysicalCards>=2);
+ const modernReady=!!(b.newGeneratorCombat&&!generatorCoolingOwnTurns(side)&&modernPhysicalCards*energyDivisor(side)>=2);
  const activateElemental=b.newGeneratorCombat?modernReady:
   !!readyElement&&b.ruleset===HP_SYNC_RULESET&&
   !cards.some(i=>cardRole(side.hand[i])==='attack')&&
@@ -5807,7 +5834,7 @@ export function resolvePreparedFleetTurn(battle,who,preparedOrder={},nowMs=0){
  if(full.ok)return full;
  const side=battle.sides[who],requested=Array.isArray(order.cards)?order.cards:[];
  const indices=[...new Set(requested.filter(i=>Number.isInteger(i)&&i>=0&&i<side.hand.length))]
-  .slice(0,requested.some(i=>side.hand[i]==='strategy-40')?side.hand.length:FLEET_MAX_PLAYED);
+  .slice(0,requested.some(i=>side.hand[i]==='strategy-40')?side.hand.length:turnLimit(side,requested.map(i=>side.hand[i]),order));
  // Gli effetti non offensivi possono risolversi anche quando la mira non è valida.
  const available=awaiting?indices.filter(i=>{
   const id=side.hand[i],spec=card(id)?.effectSpec;
@@ -5853,4 +5880,22 @@ export function timeoutFleetTurn(battle,nowMs,preparedOrder=null){
  while(battle.scouting)battle=chooseScoutingCard(battle,0,nowMs);
  return resolvePreparedFleetTurn(battle,battle.turn,
   preparedOrder||{partId:null,cards:[],pass:true},nowMs);
+}
+
+// Commit one character without advancing the turn, the timer or the draw.
+export function playFleetCharacter(battle,who,index,choice={},nowMs=0){
+ const s=battle.sides[who],id=s?.hand[index];
+ if(battle.phase!=='playing'||battle.turn!==who||battle.scouting||nowMs>=battle.deadlineMs||
+  !Number.isInteger(index)||!characters[id]||s.characterPlayed||
+  (s.provisionalHandFrozenUntilMs||0)>nowMs||chaosBlocks(s,id,index))return {ok:false,battle};
+ const timed=advanceFleetCombatTime(battle,nowMs);
+ const b=clone(timed.battle),side=b.sides[who],events=[...timed.events];
+ if(b.phase!=='playing'||effectUnavailableReason(card(id),side,b))return {ok:false,battle:timed.battle};
+ side.hand.splice(index,1);
+ if(side.chaos?.index>index)side.chaos.index--;
+ if(side.commander)removeSource(side,side.commander.source);
+ installCharacter(b,who,id,choice,events);
+ side.characterPlayed=id;enforceDestroyedSystems(side,b.ply);
+ b.lastEvents=events;
+ return {ok:true,battle:b,events};
 }

@@ -1,3 +1,4 @@
+import {crew,characterArt} from './launchCharacters.js';
 // Eclissi Stellare — cataloghi e regole ufficiali del nuovo sistema di flotte.
 // Nessuna dipendenza grafica: i componenti di battaglia e Shop usano gli stessi dati.
 // Ogni effetto è esplicito: catalogo, testo e combattimento condividono la stessa regola.
@@ -67,7 +68,8 @@ function definedCard(card,kind,source){
  return Object.freeze(normalized);
 }
 
-export const GENERAL_CARDS = Object.freeze(Object.fromEntries(generalData.carte.map(card =>
+export const GENERAL_CARDS=crew;
+const legacyCharacters = Object.freeze(Object.fromEntries(generalData.carte.map(card =>
  [card.id, definedCard(card,card.sottotipo==='Terreno'?'terrain':
   card.sottotipo==='Personaggio'?'character':card.sottotipo==='Difesa'?'defense':
   ['Attacco','Strategia'].includes(card.categoria)?'attack':card.categoria==='Controllo'?'control':'support','general')]
@@ -134,11 +136,11 @@ export const VITAL_LABELS = Object.freeze({engine:'Motori',weapons:'Arsenale',co
 export const RARITY_COPY_LIMIT = Object.freeze({Comune:5,Rara:4,Epica:3,Leggendaria:2});
 export const MAX_EXCLUSIVE_UPGRADE = 3;
 
-if(GENERAL_COUNT!==12||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS_COUNT!==12||ENERGY_COUNT!==40||Object.keys(SHIP_CONFIGS).length!==12||COMBO_RECIPES.length!==0)
+if(GENERAL_COUNT!==14||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS_COUNT!==12||ENERGY_COUNT!==40||Object.keys(SHIP_CONFIGS).length!==12||COMBO_RECIPES.length!==0)
  throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
-export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
+export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const exclusiveCard = id => EXCLUSIVE_CARDS[id]||(PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
@@ -153,7 +155,7 @@ export function cardFacePath(id,level=1){
  const approvedWeaponArt=officialWeaponFacePath(id);
  if(approvedWeaponArt)return approvedWeaponArt;
  if(definition.nativeFace)return null;
- if(bossCard(id))return null; // Personaggi Boss: carte complete ancora da approvare.
+ if(characterArt(id))return characterArt(id);
  const grade=Math.max(1,Math.min(3,Math.floor(Number(level)||1)));
  return exclusiveCard(id)&&grade>1?
   CARD_ASSET_ROOT+'/fleet-next-card-upgrades/'+id+'-g'+grade+'.svg':

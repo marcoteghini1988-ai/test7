@@ -1,10 +1,11 @@
 import React from 'react';
-import {bossCharacterDefinition} from './bossCharacterCards.js';
-// Le carte Personaggio Boss complete non sono ancora state composte e approvate.
+import {bosses,characterArt} from './fleetNext/launchCharacters.js';
+import {useCardTextLocale} from './CardTextLayer.jsx';
+
 export default function BossCharacterPortrait({type,className=''}) {
- const character=bossCharacterDefinition(type);
+ const lang=useCardTextLocale(),character=bosses[type];
  if(!character)return null;
  return <span className={'boss-character-portrait '+className} aria-hidden="true">
-  <span className="boss-character-portrait-fallback">CARTA IN PREPARAZIONE</span>
+  <img src={characterArt(type,false,lang)} alt={character[lang].name} style={{width:"100%",height:"100%",objectFit:"contain"}}/>
  </span>;
 }

@@ -1,3 +1,4 @@
+import {supportFactor} from './launchCharacters.js';
 import {waterHidden} from './counterElementalEffects.js';
 import {isScythe,shearSeconds} from './windShear.js';
 import {ARK_CHARGES,arkLines} from './capacitorArk.js';
@@ -120,7 +121,7 @@ export function applyWindShear(b,events,emit,onExpired){
  b.windShearPly=b.ply;
  const who=b.turn;
  const seconds=livingSkillSupports(b.sides[who],'terrain-half',b.ply)
-  .filter(isScythe).reduce((n,e)=>n+shearSeconds(escortRarity(e)),0);
+  .filter(isScythe).reduce((n,e)=>n+Math.round(supportFactor(b.sides[who])*shearSeconds(escortRarity(e))),0);
  const victim=who==='A'?'B':'A',side=b.sides[victim],timer=side.componentTimers?.command;
  if(!seconds||!timer||timer.expired||!(timer.remainingSeconds>0))return;
  const cut=Math.min(seconds,timer.remainingSeconds);
@@ -138,15 +139,15 @@ export const effectiveSupportEnergyCost=(side,ability,ply=0)=>
  ability?Math.max(1,ability.cost-(ability.kind==='attack'?
  skillCount(side,'energy-discount',ply):0)):null;
 export const supportSpecialBoost=(side,power,ply=0)=>
- Math.max(0,Math.round(power*(1+.25*skillCount(side,'special-boost',ply))));
+ Math.max(0,Math.round(power*(1+.25*supportFactor(side)*skillCount(side,'special-boost',ply))));
 export const supportNormalBoost=(side,power,ply=0)=>
- Math.max(0,Math.round(power*(1+.25*skillCount(side,'normal-boost',ply))));
+ Math.max(0,Math.round(power*(1+.25*supportFactor(side)*skillCount(side,'normal-boost',ply))));
 // Nella nuova modalita' le Armi sparano da sole: la vecchia passiva
 // "attacco normale +25%" potenzia invece il danno delle carte Robot Attack.
 // In battaglia moderna il bonus maggiore vale per intero, il secondo a metà.
 export const supportWeaponCardBoost=(side,amount,ply=0)=>{
  const [first=0,second=0]=livingSkillSupports(side,'weapon-double',ply)
-  .map(e=>binariaPercent(twinChargeRarity(e))/100).sort((a,b)=>b-a);
+  .map(e=>supportFactor(side)*binariaPercent(twinChargeRarity(e))/100).sort((a,b)=>b-a);
  if(!side?.newGeneratorCombat)return amount*(1+first)*(1+second);
  const weaponBoost=1+first+second/2;
  const normalBoost=1+.25*Math.min(2,skillCount(side,'normal-boost',ply));
@@ -181,6 +182,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
    e.supportObservedHp=e.hp;
    if(e.hp>0&&!e.destroyed||e.supportDeathResolved)continue;
    e.hp=0;e.destroyed=true;e.linked=false;e.supportDeathResolved=true;
+   if(side.commander?.effectSpec?.number===10)side.commander.broken=true;
    if(commandSuspends(side,e,b.ply))continue;
    if(idsFor(e).includes('last-shield')){
     const mother=side.ships[0];
@@ -248,7 +250,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
    const m=opponent.ships[0];
    if(m.hp>0&&m.hp<m.maxHp){
     const before=m.hp;
-    m.hp=Math.min(m.maxHp,roundTenth(before+supportRegenerationPerSecond(m,escortRarity(e),sec)));
+    m.hp=Math.min(m.maxHp,roundTenth(before+supportFactor(opponent)*supportRegenerationPerSecond(m,escortRarity(e),sec)));
     if(m.hp>before){
      const tick=b.ply+'-'+sec;
      const prior=e.regenerationPulse?.tick===tick?e.regenerationPulse.hp:0;
@@ -261,7 +263,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
    const victims=[activeSide.ships[0],...(activeSide.escorts||[])];
    for(const target of victims){
     if(target.hp>0&&!target.destroyed&&!waterHidden(activeSide,target,b.ply)){
-     target.hp=roundTenth(Math.max(0,target.hp-supportPoisonPerSecond(target,activeSide.ships[0])));
+     target.hp=roundTenth(Math.max(0,target.hp-supportFactor(opponent)*supportPoisonPerSecond(target,activeSide.ships[0])));
      if(target!==activeSide.ships[0]&&target.hp===0){
       target.destroyed=true;target.linked=false;
      }
@@ -295,7 +297,7 @@ export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
   let motherDamage=0,supportDamage=0;
   for(const target of [enemy.ships[0],...(enemy.escorts||[])])
    if(target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
-    const raw=supportCapacitorDamage(target,enemy.ships[0]);
+    const raw=supportFactor(b.sides[who])*supportCapacitorDamage(target,enemy.ships[0]);
     const actual=hooks.hit?hooks.hit(e,target,raw,events):target===enemy.ships[0]?
      limitedMotherDamage(target,raw,b.ply):Math.min(target.hp,raw);
     target.hp=roundTenth(Math.max(0,target.hp-actual));

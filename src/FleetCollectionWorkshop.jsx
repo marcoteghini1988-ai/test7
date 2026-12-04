@@ -1,3 +1,5 @@
+import {characters} from './fleetNext/launchCharacters.js';
+import {CharacterZoom,PriorityList} from './CharacterControls.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ALL_COUNTER_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
@@ -24,6 +26,7 @@ const locale=n=>Number(n||0).toLocaleString('it-IT');
 function FleetCardArt({id,name,grade=1,large=false}){
  name=cardTextName(WEAPON_NEAR_FINAL_BY_ID[id]||card(id))||name;
  const width=large?114:38;
+ if(characters[id])return <CharacterZoom id={id} width={width}/>;
  const front=cardFacePath(id,grade),preview=robotAttackPreviewPath(id);
  if(!front){
   const definition=WEAPON_NEAR_FINAL_BY_ID[id]||card(id),text=definition?cardTextDescription(definition,describeEffect(definition,grade)):name;
@@ -124,7 +127,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const nextTerrainRarity=c.counterMode?counterNextRarity(c.id)?.rarita:isElementalTerrain||isEnergy||isWeapon?
    {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
   const price=isEnergy&&c.rarita!=='Comune'?null:
-   ([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
+   ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={c.nome||c.name} large/>
    <strong>{cardTextName(c)}</strong>
@@ -268,20 +271,18 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     {extraCards.filter(c=>inventory.owned[c.id]>0).map(genericCardTile)}
    </div>
   </>}
-  {tab==='characters'&&<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-   {Object.values(GENERAL_CARDS).map(c=><div key={c.id} style={box}>
-    <FleetCardArt id={c.id} name={c.nome} large/><strong>{c.nome}</strong>
-    <p style={small}>{c.effetto}</p>
-    <small style={small}>{inventory.owned[c.id]?'Posseduto · incluso automaticamente':'Non posseduto'}</small>
-   </div>)}
-  </div>}
+  {tab==='characters'&&<>
+   <PriorityList deck={deckInfo.baseDeck}/>
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
+   {Object.values(GENERAL_CARDS).map(genericCardTile)}
+   </div></>}
   {tab==='boss'&&<>
    <p style={small}>I Personaggi Boss si ottengono solo sconfiggendo il Boss corrispondente, poi entrano automaticamente tra le carte disponibili.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {Object.values(BOSS_CARDS).map(c=><div key={c.id} style={box}>
-     <FleetCardArt id={c.id} name={c.nome} large/><strong>{c.nome}</strong>
-     <p style={small}>{c.effetto}</p>
-     <small style={small}>{inventory.owned[c.id]?'Ottenuto · incluso automaticamente':'Da ottenere sconfiggendo il Boss'}</small>
+     <FleetCardArt id={c.id} name={c.nome} large/><strong>{cardTextName(c)}</strong>
+     <p style={small}>{cardTextDescription(c,c.effetto)}</p>
+     <small style={small}>{inventory.owned[c.id]?'Ottenuto · disponibile per il mazzo':'Da ottenere sconfiggendo il Boss'}</small>
     </div>)}
    </div>
   </>}

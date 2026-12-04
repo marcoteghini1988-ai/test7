@@ -1,6 +1,10 @@
 const opponent=who=>who==='A'?'B':'A';
 export function suspendZone(b,who,zone,tier,sourceCardId=null){
  const foe=b.sides[opponent(who)];
+ if(zone==='character'&&foe.commander?.fixed){
+  foe.commander.suspendedUntil=b.ply+2;
+  return [foe.commander];
+ }
  foe.machines??=[];foe.protections??=[];foe.reactions??=[];
  const cards=zone==='weapons'?(foe.machines||[]).filter(m=>m.hp>0&&!m.destroyed):
   zone==='character'?(foe.commander?[foe.commander]:[]):

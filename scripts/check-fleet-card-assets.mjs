@@ -1,3 +1,4 @@
+import {characterList} from '../src/fleetNext/launchCharacters.js';
 // Fonte verificabile dei progressi grafici: nessuno stato basato sulle chat.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -84,7 +85,11 @@ if(existsSync(bossRoot)||existsSync(resolve(ROOT,'public/assets/boss-characters'
  fail('Fronti Personaggio Boss provvisori ancora presenti');
 if(assets.some(f=>!src.has(f.slice(0,-5))))fail('WebP orfana');
 if(hdIds.length!==assets.length)fail('Conteggio HD divergente');
-const state={total:cards.length,hd:hdIds.length,approved:0,pending:missing.length,upgradeFaces:upgradeFiles.length,bossFaces:0,bossArtworkPending:bossCards.length,rulesChecked:cards.length+upgradeFiles.length,perFunction,
+for(const c of characterList)for(const suffix of ['','-en','-it']){
+ const name=String(c.n).padStart(2,'0')+suffix+'.webp';
+ if(!existsSync(resolve(ROOT,'public/assets/launch-characters',name)))fail('Personaggio mancante '+name);
+}
+const state={total:cards.length,hd:hdIds.length,approved:0,pending:missing.length,upgradeFaces:upgradeFiles.length,characterFaces:26,bossFaces:bossCards.length,bossArtworkPending:0,rulesChecked:cards.length+upgradeFiles.length,perFunction,
  next:missing.slice(0,15),updatedFrom:'repository'};
 if(process.argv.includes('--json'))console.log(JSON.stringify(state,null,2));
 else console.log('CARTE: '+state.hd+'/'+state.total+' HD, '+state.pending+' ancora vettoriali; '+Object.entries(perFunction).map(([k,v])=>k+':'+v.hd+'/'+v.total).join(' | '));

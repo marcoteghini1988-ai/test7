@@ -1,3 +1,4 @@
+import {characters} from './fleetNext/launchCharacters.js';
 import {shadowVariant} from './shadowBatchSpec.js';
 import {batchShadowWords,batchShadowTextFields,batchShadowSvg} from './shadowBatchCardText.js';
 import {antilightVariant} from './antilightPiercerSpec.js';
@@ -38,6 +39,10 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(characters[definition.id]){
+  const l=normalizeCardTextLocale(locale),d=characters[definition.id][l];
+  return {name:d.name,description:d.duration+' · '+d.body,rarity:d.rar,category:l==='it'?'PERSONAGGIO':'CHARACTER'};
+ }
  if(Object.hasOwn(commandTexts,definition.id)){
   const lang=normalizeCardTextLocale(locale);
   return {...commandTexts[definition.id][lang],category:(lang==='it'?strategyIt:strategyEn).category,

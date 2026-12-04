@@ -10,7 +10,7 @@ test('Nuovo inventario senza mazzo manuale, acquisti dismessi e addebiti',()=>{
  const inv=createFleetInventory();
  assert.equal(inv.schema,4);
  assert.deepEqual(inv.deck,[]);
- assert.equal(inv.owned['gen-216'],1);
+ assert.equal(inv.owned['character-general-01'],1);
  for(const method of ['equipFleetBaseDeck','buyPrebuiltDeck','buyGeneralCard','buyFleetPack'])
   assert.equal(Object.hasOwn(inventoryExports,method),false,method);
  assert.equal(inv.credits,0);
@@ -31,15 +31,12 @@ test('La partita ufficiale usa solo il nuovo mazzo da 40, non l’archivio delle
  assert.match(view,/ruleset:HP_SYNC_RULESET/);
  assert.doesNotMatch(view,/deckA:inventory\.deck|STARTER_DECK/);
  assert.doesNotMatch(shop,/Il mio mazzo|Mazzi pronti|buyGeneralCard|equipFleetBaseDeck|buyPrebuiltDeck/);
- assert.match(shop,/eligibleExclusives/);assert.match(shop,/BOSS_CARDS/);
+ assert.match(shop,/buildNextBaseDeck/);assert.match(shop,/BOSS_CARDS/);
 });
 test('La battaglia non introduce carte ritirate nel mazzo delle dodici madri',()=>{
  const b=createFleetNextBattle({shipA:'N00',levelA:1,shipB:'C01',levelB:1,
-  deckA:['gen-216'],deckB:['gen-216'],seed:20261117});
+  deckA:['character-general-01'],deckB:['character-general-01'],seed:20261117});
  for(const side of Object.values(b.sides)){
-  const ids=[...side.deck,...side.hand];
-  assert.ok(ids.length>=5,'una comune più almeno quattro esclusive della madre');
-  assert.ok(ids.some(id=>id.startsWith('ex-')||id.startsWith('nx-')));
-  assert.ok(ids.every(id=>id.startsWith('nx-')||id.startsWith('ex-')||id==='gen-216'));
+  assert.deepEqual([...side.deck,...side.hand],['character-general-01']);
  }
 });
