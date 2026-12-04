@@ -1,3 +1,4 @@
+import {legendaryNebula} from './nebulaShield.js';
 import {binariaPercent,twinChargeRarity} from './binaria.js';
 import {prismBlocks} from './silentPrism.js';
 import {escortRarity} from './risanestro.js';
@@ -93,6 +94,14 @@ export const trapsSuppressed=(battle,ownerSide,trapRarity)=>{
  return livingSkillSupports(otherSide,'trap-silence',battle?.ply||0)
   .some(support=>prismBlocks(escortRarity(support),trapRarity));
 };
+// Only the owner's outgoing Mother salvo can invert. Independent Robot
+// Attacks retain their previous immunity. Never modify the shared terrain.
+export function protectedTerrainModifier(raw,side,ply,motherShot=true){
+ if(raw.value>=0)return raw;
+ const shields=livingSkillSupports(side,'terrain-immunity',ply);
+ if(!shields.length)return raw;
+ return {...raw,value:motherShot&&shields.some(legendaryNebula)?-raw.value:0};
+}
 export const terrainImmunity=(side,ply)=>skillCount(side,'terrain-immunity',ply)>0;
 export const terrainHalf=(side,ply)=>skillCount(side,'terrain-half',ply)>0;
 export const effectiveSupportEnergyCost=(side,ability,ply=0)=>

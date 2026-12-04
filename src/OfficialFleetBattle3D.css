@@ -612,6 +612,7 @@
 
 .live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-flight-reactors,
 .live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-flight-floor-light {visibility:hidden}
+.live-escort:has(.f3d-escort-hull[src*="/nebula-shield/"]) .f3d-craft-hover,
 .live-escort:has(.f3d-escort-hull[src*="/ion-relay/"]) .f3d-craft-hover {animation:none!important}
 .ion-relay-effect {
  position:absolute;inset:0;pointer-events:none;z-index:90;

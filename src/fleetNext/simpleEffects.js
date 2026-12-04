@@ -1,3 +1,4 @@
+import {legendaryNebula,nebulaLines} from './nebulaShield.js';
 import {relayLines} from './ionRelay.js';
 import {binariaLines,twinChargeRarity} from './binaria.js';
 import {scoutingLines} from './cartasonda.js';
@@ -301,7 +302,8 @@ export function describeEscortEffect(escort){
   const skills=escort.supportSkillIds||[escort.supportSkillId];
   const guard=lastGuard(escortRarity(escort));
   return skills.map(id=>'Abilità: '+SUPPORT_SKILL_LABELS[id]+'. '+
-   (id==='energy-discount'?relayLines(escortRarity(escort),true).join(' ')+
+   (id==='terrain-immunity'?nebulaLines(legendaryNebula(escort)?'Leggendaria':'Epica',true).join(' '):
+    id==='energy-discount'?relayLines(escortRarity(escort),true).join(' ')+
     ' Vale solo il Relè attivo di rarità più alta. Nelle partite storiche riduce il costo speciale di una carica.':
     id==='weapon-double'?binariaLines(twinChargeRarity(escort),true).join(' ')+
     ' Con due bonus in battaglia moderna, il maggiore vale per intero e il secondo a metà.':

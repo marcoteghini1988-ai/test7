@@ -1,3 +1,4 @@
+import {nebulaArt,nebulaLines,nebulaRarity} from './fleetNext/nebulaShield.js';
 import {relayArt,relayLines,relayRarity} from './fleetNext/ionRelay.js';
 import {binariaArt,binariaLines,binariaRarity} from './fleetNext/binaria.js';
 import {cartasondaArt,scoutingLines} from './fleetNext/cartasonda.js';
@@ -12,6 +13,8 @@ import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
 const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const nebula=model==='E01';
+ if(nebula)rarity=nebulaRarity(rarity);
  const wolf=model==='R02';
  if(wolf)rarity=relayRarity(rarity);
  const bison=model==='R01';
@@ -24,8 +27,18 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=wolf?[
+ const art=nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=nebula?[
+  [451,136,it?'SCUDO NEBULOSO':'NEBULA SHIELD'],
+  [731,82,it?'GHIACCIO':'ICE','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(9,level)],
+  [3443,92,grade==='epic'?(it?'IMMUNITÀ AL TERRENO':'TERRAIN IMMUNITY'):
+   (it?'INVERSIONE DEL MALUS':'TERRAIN REVERSAL'),'#bcefff'],
+  ...nebulaLines(rarity,it).map((line,i)=>grade==='epic'?
+   [3600+139*i,103,line,'#fff']:[3578+112*i,91,line,'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:wolf?[
   [451,136,it?'RELÈ IONICO':'ION RELAY'],
   [731,82,it?'FULMINE':'LIGHTNING','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

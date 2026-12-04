@@ -5,7 +5,7 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Quattro usano temporaneamente i propri
+I 13 supporti restano indipendenti. Tre usano temporaneamente i propri
 disegni di catalogo, tre conservano le viste dedicate (C04, E03, L02).
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
@@ -29,6 +29,11 @@ del lupo di Fulmine. HP 96/125/174. Il colpo potente spende sempre quattro
 carte. Raffreddamento ridotto di un turno, minimo uno. L’Epica recupera
 l’ultima carta spesa in mano, la Leggendaria nello slot con le cariche
 residue. Conta solo il Relè operativo migliore, anche in fusione.
+Scudo Nebuloso (support-model-e01) usa due carte EN/IT e quattro viste della
+tartaruga di Ghiaccio. Epica 147 HP, Leggendaria 204 HP. Finché operativa
+annulla i malus del Terreno e conserva i bonus. La Leggendaria converte
+la penalità al danno inflitto dalla Madre in un bonus uguale, una volta sola
+anche con doppioni o fusione. Nessuna inversione sui Robot Attack.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 

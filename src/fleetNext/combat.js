@@ -13,7 +13,7 @@ import {strategyUnavailable,applyApprovedStrategy,restoreStrategyStates} from '.
 import {PHASE1_CATALOG} from '../phase1FleetCatalog.js';
 import {buildFleetEscorts,FLEET_ESCORT_TRAITS} from '../fleetEscortSupports.js';
 import {createIndependentFleetEscorts,compatibleLegacyFusionCount} from './supportDeployment.js';
-import {livingSkillSupports,trapsSuppressed,terrainImmunity,terrainHalf,
+import {livingSkillSupports,trapsSuppressed,terrainImmunity,protectedTerrainModifier,terrainHalf,
  supportSkillFor,nativeSupportSlotFor,SUPPORT_SKILL_LABELS,
  effectiveSupportEnergyCost,supportNormalBoost,supportSpecialBoost,
  supportWeaponCardBoost,advanceIndependentSupportTime,
@@ -4396,7 +4396,7 @@ function resolveLinceShots(b,ctx,events,order){
  side.buffs=side.buffs.filter(x=>x.kind!=='jam');
  const guard=enemy.buffs.filter(x=>x.kind==='guard'&&(x.untilPly==null||x.untilPly>b.ply))
   .reduce((n,x)=>n+(x.power||0),0);
- const terrain=terrainSalvoModifier(b.terrain,side.ships[0].id);
+ const terrain=motherTerrainModifier(b,side);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-enemy.ships[0].defensePower)+
   ctx.power+terrain.value-jam-guard);
  if(power===0){events.push(emit(b,ctx.who,'block','Potenza zero: comando Lince fallito'));return shot;}
@@ -4449,7 +4449,7 @@ function resolveCorvoShots(b,ctx,events,order){
  side.buffs=side.buffs.filter(x=>x.kind!=='jam');
  const guard=enemy.buffs.filter(x=>x.kind==='guard'&&(x.untilPly==null||x.untilPly>b.ply))
   .reduce((sum,x)=>sum+(x.power||0),0);
- const terrain=terrainSalvoModifier(b.terrain,side.ships[0].id);
+ const terrain=motherTerrainModifier(b,side);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-enemy.ships[0].defensePower)+
   ctx.power+terrain.value-jam-guard);
  if(!power){
@@ -4503,7 +4503,7 @@ function resolvePrismaShots(b,ctx,events,order){
  side.buffs=side.buffs.filter(x=>x.kind!=='jam');
  const guard=defender.buffs.filter(x=>x.kind==='guard'&&(x.untilPly==null||x.untilPly>b.ply))
   .reduce((sum,x)=>sum+(x.power||0),0);
- const terrain=terrainSalvoModifier(b.terrain,side.ships[0].id);
+ const terrain=motherTerrainModifier(b,side);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   defender.ships[0].defensePower)+ctx.power+terrain.value-jam-guard);
  if(power===0){
@@ -4653,7 +4653,7 @@ function falcoReleaseAtTurnStart(b,who,ctx,events,order){
   return lose('Colpo preparato annullato dal blocco delle Armi');
  }
  const enemy=b.sides[other(who)];
- const power=terrainSalvoModifier(b.terrain,side.ships[0].id).value+
+ const power=motherTerrainModifier(b,side).value+
   Math.max(1,side.ships[0].attackPower-enemy.ships[0].defensePower)-
   side.buffs.filter(x=>x.kind==='jam').reduce((n,x)=>n+x.power,0)-
   enemy.buffs.filter(x=>x.kind==='guard'&&x.untilPly>b.ply)
@@ -4765,7 +4765,7 @@ function resolveStormShots(b,ctx,events,order){
   (x.untilPly==null||x.untilPly>b.ply)).reduce((v,x)=>v+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side).value-jam-guard);
  if(!power){
   events.push(emit(b,ctx.who,'block','Vortiluce: potenza zero, nessun colpo'));return result;
  }
@@ -4850,7 +4850,7 @@ function resolveObsidianShots(b,ctx,events,order={}){
   (x.untilPly==null||x.untilPly>b.ply)).reduce((n,x)=>n+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side).value-jam-guard);
  if(!power){
   events.push(emit(b,ctx.who,'block','Frattura Ossidiana senza potenza sufficiente'));
   return result;
@@ -4943,7 +4943,7 @@ function resolveRoyalShots(b,ctx,events,order={}){
   (x.untilPly==null||x.untilPly>b.ply)).reduce((n,x)=>n+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side,command.action==='royal-rain'&&!ctx.royalRelay).value-jam-guard);
  if(power<=0){
   events.push(emit(b,ctx.who,'block','Comando regale senza potenza sufficiente',
    {cardId:command.id}));
@@ -4997,7 +4997,7 @@ function resolveSharkShots(b,ctx,events,order){
   .reduce((n,x)=>n+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side).value-jam-guard);
  if(power<=0){
   events.push(emit(b,ctx.who,'block','Attacco Squalo fermato dai disturbi'));
   return result;
@@ -5036,7 +5036,7 @@ function resolveNebulaShots(b,ctx,events,order){
   .reduce((n,x)=>n+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side).value-jam-guard);
  if(!power){
   events.push(emit(b,ctx.who,'block','Attacco Nefelarca annullato dai disturbi'));
   return shot;
@@ -5077,7 +5077,7 @@ function resolveMantaShots(b,ctx,events,order){
   .reduce((n,x)=>n+(x.power||0),0);
  const power=Math.max(0,Math.max(1,side.ships[0].attackPower-
   enemy.ships[0].defensePower)+ctx.power+
-  terrainSalvoModifier(b.terrain,side.ships[0].id).value-jam-guard);
+  motherTerrainModifier(b,side).value-jam-guard);
  if(!power){events.push(emit(b,ctx.who,'block','Attacco ionico fermato dai disturbi'));return shot;}
  const amount=command.action==='total-discharge'?3:power;
  const hit=linceHit(b,ctx,events,target,amount,command.id,order,false,0);
@@ -5091,6 +5091,10 @@ function resolveMantaShots(b,ctx,events,order){
  if(command.action==='total-discharge'&&!hit.target.unit.destroyed)
   applyCorvoUnitBlock(b,ctx.who,'machine',hit.target.unit,events,command.id);
  return shot;
+}
+
+function motherTerrainModifier(b,side,motherShot=true){
+ return protectedTerrainModifier(terrainSalvoModifier(b.terrain,side.ships[0].id),side,b.ply,motherShot);
 }
 
 function resolveSalvo(b,ctx,events,order){
@@ -5110,8 +5114,7 @@ function resolveSalvo(b,ctx,events,order){
  const jam=side.buffs.filter(x=>x.kind==='jam').reduce((sum,x)=>sum+(x.power||0),0);
  side.buffs=side.buffs.filter(x=>x.kind!=='jam');
  const guardPower=defender.buffs.filter(x=>x.kind==='guard'&&(x.untilPly==null||x.untilPly>b.ply)).reduce((sum,x)=>sum+(x.power||0),0);
- const rawTerrain=terrainSalvoModifier(b.terrain,mother.id);
- const terrain=rawTerrain.value<0&&terrainImmunity(side,b.ply)?{...rawTerrain,value:0}:rawTerrain;
+ const terrain=motherTerrainModifier(b,side,!ctx.independentWeaponShot);
  const modernShot=Number.isFinite(ctx.generatorShotDamage)||
   Number.isFinite(ctx.independentWeaponPowerShot);
  const emergency=!modernShot&&!operational(mother,'weapons');
