@@ -2,7 +2,7 @@
 // combat state, choose a target, or reveal the hidden D15 selection here.
 export const COUNTER_FAMILIES=Object.freeze({
  D06:'fire',D07:'ice',D08:'water',D09:'lightning',D10:'earth',
- D11:'wind',D12:'light',D13:'gravity',D14:'metal',D15:'shadow',D04:'neutral',D05:'neutral',D17:'neutral',D22:'neutral',D23:'neutral'
+ D11:'wind',D12:'light',D13:'gravity',D14:'metal',D15:'shadow',D03:'neutral',D04:'neutral',D05:'neutral',D17:'neutral',D18:'neutral',D19:'neutral',D21:'neutral',D22:'neutral',D23:'neutral'
 });
 const knownFamily=e=>COUNTER_FAMILIES[e?.family]&&e.element===COUNTER_FAMILIES[e.family];
 export const isCounterEvent=e=>e?.kind==='counter-effect'&&knownFamily(e)&&!e.privateTo;
@@ -46,5 +46,5 @@ export function counterContactShots(shots=[],actions=[]){
   return {...shot,counterContact:{family:event.family,owner:event.who},counterPrevented:true};
  });
 }
-export const counterFamilyFromId=id=>/^counter-(d(?:0[4-9]|1[0-57]|2[23]))-[crel]$/.exec(id||'')?.[1]?.toUpperCase()||null;
+export const counterFamilyFromId=id=>/^counter-(d(?:0[3-9]|1[0-5789]|2[123]))-[crel]$/.exec(id||'')?.[1]?.toUpperCase()||null;
 export const otherSide=side=>side==='A'?'B':'A';

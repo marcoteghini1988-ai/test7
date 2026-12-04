@@ -1,6 +1,10 @@
 // Protected by the existing battle SFX bus (master limiter, mute and volume).
 // Original procedural Foley, not a melody or reused weapon beep.
 const profiles={
+ D03:{low:132,mid:1100,hiss:4200,crackle:.08,body:.18,air:.21,dur:1.32},
+ D18:{low:94,mid:850,hiss:3800,crackle:.18,body:.22,air:.16,dur:1.51},
+ D19:{low:65,mid:620,hiss:2100,crackle:.10,body:.25,air:.11,dur:1.3},
+ D21:{low:147,mid:965,hiss:5100,crackle:.19,body:.19,air:.12,dur:1.4},
  D04:{low:160,mid:1200,hiss:5200,crackle:.24,body:.15,air:.10,dur:1.2},
  D05:{low:83,mid:710,hiss:4300,crackle:.18,body:.21,air:.15,dur:1.46},
  D17:{low:120,mid:1100,hiss:6800,crackle:.06,body:.12,air:.22,dur:1.38},
@@ -18,7 +22,7 @@ const profiles={
  D15:{low:71,mid:550,hiss:2400,crackle:.045,body:.12,air:.24,dur:1.55}
 };
 export function counterVfxSoundPlan(type){
- const m=/^counter-vfx-(D(?:0[4-9]|1[0-57]|2[23]))-(activate|apply|prevent|tick|destroy|release|reveal)$/.exec(type||'');
+ const m=/^counter-vfx-(D(?:0[3-9]|1[0-5789]|2[123]))-(activate|apply|prevent|tick|destroy|release|reveal)$/.exec(type||'');
  if(!m)return null;return {family:m[1],phase:m[2],...profiles[m[1]]};
 }
 const clamp=x=>Math.min(1,Math.max(0,x));

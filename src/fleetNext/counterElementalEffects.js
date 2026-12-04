@@ -2,6 +2,25 @@
 import {counterSlotAssignments} from './counterSlotPlacement.js';
 const other=who=>who==='A'?'B':'A';
 const alive=u=>!!u&&u.hp>0&&!u.destroyed&&!u.dismantled;
+export const counterSuppresses=(b,side,family)=>!!b&&['A','B'].some(who=>b.sides[who]!==side&&activeElementalCounters(b.sides[who],b.ply,family).length);
+export function crossGuardTarget(side,ply){
+ if(!activeElementalCounters(side,ply,'D03').length)return null;
+ const supports=(side.escorts||[]).filter(alive).filter(e=>!waterHidden(side,e,ply));
+ return supports.length===2?[...supports].sort((a,z)=>a.hp-z.hp||a.slot-z.slot)[0]:null;
+}
+export function counterCloneCandidate(side,ply){
+ const live=(side.escorts||[]).filter(alive);
+ return live.length===1&&!live[0].counterClone&&!waterHidden(side,live[0],ply)?live[0]:null;
+}
+const cloneSupport=(source,slot,id)=>({id,instanceId:id,slot,sourceIndices:[slot],counterClone:true,
+ catalogSupportId:source.catalogSupportId,originShipId:source.originShipId,originSlot:source.originSlot,parentShipId:null,
+ shipModelId:source.shipModelId,visual:source.visual,name:source.name+' · Clone',role:source.role,
+ supportLevel:source.supportLevel,supportMaxLevel:source.supportMaxLevel,grade:source.grade,rarita:source.rarita,supportRarity:source.supportRarity,
+ supportSkillIds:[],supportSkillId:null,supportSkillName:'No passive ability',skill:{name:'No passive ability',action:'none',requires:[]},
+ hp:source.maxHp,maxHp:source.maxHp,supportObservedHp:source.maxHp,supportDeathResolved:true,
+ destroyed:false,reserve:false,linked:true,fused:!!source.fused,fusionModelIds:source.fusionModelIds?[...source.fusionModelIds]:undefined,
+ element:source.element,elements:[...(source.elements||[source.element])],elementInheritedFrom:null});
+
 export const activeElementalCounters=(side,ply,family=null)=>(side?.defenses||[])
  .filter(d=>d.counterFamily&&(!family||d.counterFamily===family)&&(d.untilPly==null||d.untilPly>ply));
 export const waterHidden=(side,unit,ply)=>!!unit&&activeElementalCounters(side,ply,'D08')
@@ -16,7 +35,7 @@ function supportFields(unit){return {targetKind:'escort',targetId:unit?.id,targe
 export function activateElementalCounter(b,who,d,spec,order,events,emit){
  const side=b.sides[who],enemy=b.sides[other(who)];
  Object.assign(d,{counterFamily:spec.family,counterElement:spec.element,
-  untilPly:spec.family==='D10'?null:spec.family==='D13'?b.ply+1:b.ply+2*spec.turns,
+  untilPly:spec.family==='D10'?null:['D13','D18'].includes(spec.family)?b.ply+1:b.ply+2*spec.turns,
   ownerWho:who,activatedPly:b.ply});
  if(spec.family==='D08'){
   const candidates=(side.escorts||[]).filter(alive).filter(u=>!waterHidden(side,u,b.ply));
@@ -38,6 +57,24 @@ export function activateElementalCounter(b,who,d,spec,order,events,emit){
  else if(spec.family==='D23')d.heal=spec.heal;
  event(b,events,emit,who,d,'activate','activate',{targetWho:who,targetId:d.targetId,
   targetKind:d.targetKind,targetSlot:d.targetSlot,remainingHp:d.wallHp,remaining:d.untilPly});
+ if(spec.family==='D03'){
+  const guarded=crossGuardTarget(side,b.ply);
+  if(guarded)event(b,events,emit,who,d,'apply','cross-guard',{targetWho:who,...supportFields(guarded)});
+ }
+ if(spec.family==='D18'){
+  const original=counterCloneCandidate(side,b.ply);
+  if(original){const slot=1-original.slot,copy=cloneSupport(original,slot,'counter-clone:' + d.source);
+   side.escorts=side.escorts.filter(e=>e.slot!==slot);side.escorts.push(copy);side.escorts.sort((a,z)=>a.slot-z.slot);
+   event(b,events,emit,who,d,'apply','replicate',{targetWho:who,...supportFields(copy),originalId:original.id,originalSlot:original.slot,amount:copy.hp});
+  }
+ }
+ if(spec.family==='D19')event(b,events,emit,who,d,'apply','terrain-interdict',{targetWho:other(who),targetKind:'terrain',terrainCardId:b.terrain?.cardId||null});
+ if(spec.family==='D21'){
+  event(b,events,emit,who,d,'apply','fusion-lock',{targetWho:other(who)});
+  const index=enemy.discard.findLastIndex(id=>id.startsWith('fusion-ship-'));
+  if(index>=0){const id=enemy.discard.splice(index,1)[0];side.hand.push(id);(side.strategyBorrowed??=[]).push({id,owner:other(who)});
+   event(b,events,emit,who,d,'apply','steal-fusion',{targetWho:who,borrowedCardId:id,fromWho:other(who)});}
+ }
  if(spec.family==='D08'&&d.targetId)event(b,events,emit,who,d,'apply','hide',
   {targetWho:who,...supportFields(side.escorts.find(u=>u.id===d.targetId))});
  if(spec.family==='D13')event(b,events,emit,who,d,'apply','seal',{targetWho:other(who)});
@@ -62,7 +99,7 @@ export function synchronizeRevealedTraps(b,events,emit){
  }
 }
 export function releaseElementalCounter(b,who,d,events,emit){
- if(!d.counterFamily)return;
+ if(!d.counterFamily||d.counterFamily==='D18')return;
  if(d.counterFamily==='D08'&&d.targetId)event(b,events,emit,who,d,'release','restore',
   {targetWho:who,targetId:d.targetId,targetKind:'escort',targetSlot:d.targetSlot});
  else event(b,events,emit,who,d,'release','release',{targetWho:who});

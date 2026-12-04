@@ -2,6 +2,7 @@
 // play selection and turn resolution. No fabricated visual event is generated.
 import {createFleetNextBattle} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
+import {activateTerrain} from './fleetNext/terrains.js';
 import {FUSION_DENIAL_TRAP} from './fleetNext/rules.js';
 import {ALL_COUNTER_CARDS,ELEMENTAL_COUNTER_CARDS} from './fleetNext/counterElementalCards.js';
 
@@ -19,7 +20,7 @@ export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
  if(!def)throw Error('Unknown Counter preview '+id);
  const b=createFleetNextBattle({shipA:opponent?'C01':'N00',shipB:opponent?'N00':'C01',levelA:1,levelB:1,
   raritaA:'Comune',raritaB:'Comune',deckA:fallbackDeck,deckB:fallbackDeck,
-  supportRosterA:!opponent&&def.counterFamily==='D13'?supportRoster('A').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('A'),supportRosterB:opponent&&def.counterFamily==='D13'?supportRoster('B').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('B'),
+  supportRosterA:(def.counterFamily==='D21'||!opponent&&def.counterFamily==='D13')?supportRoster('A').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('A'),supportRosterB:(def.counterFamily==='D21'||opponent&&def.counterFamily==='D13')?supportRoster('B').map(s=>({...s,rarita:'Leggendaria'})):supportRoster('B'),
   mode:'pvp',seed:20261204+COUNTER_REVIEW_CASES.indexOf(id),nowMs,
   ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true});
  b.sides.A.hand=[id,RA,'strategy-01','strategy-03','strategy-05','strategy-04','strategy-07'];
@@ -45,6 +46,10 @@ export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
   const defenders=opponent?b.sides.B:b.sides.A;
   defenders.escorts=[];
  }
+ if(def.counterFamily==='D03'){const owner=opponent?b.sides.B:b.sides.A;owner.escorts[0].hp=10;}
+ if(def.counterFamily==='D18'){const owner=opponent?b.sides.B:b.sides.A;owner.escorts=owner.escorts.slice(0,1);owner.escorts[0].hp=Math.round(owner.escorts[0].maxHp*.45);}
+ if(def.counterFamily==='D19'){b.terrain=activateTerrain(b.terrain,'ET-PLASMA-ATT-C',-1,opponent?'A':'B').terrain;}
+ if(def.counterFamily==='D21'){const foe=opponent?b.sides.A:b.sides.B;foe.discard=['fusion-ship-r01'];b.sides.B.hand=['fusion-ship-c01',RA];}
  if(def.counterFamily==='D23'){
   const defenders=opponent?b.sides.B:b.sides.A;
   for(const z of [defenders.ships[0],...defenders.escorts])z.hp=Math.round(z.maxHp*.65);

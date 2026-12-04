@@ -303,6 +303,7 @@ case 'ark':return card.effectProposed;
 }
 import {SUPPORT_SKILL_DESCRIPTIONS,SUPPORT_SKILL_LABELS} from './supportAbilities.js';
 export function describeEscortEffect(escort){
+ if(escort?.counterClone)return 'Clone fisico: HP e copertura normali, nessuna abilità passiva; non può essere fuso né clonato.';
  if(escort?.supportSkillId){
   const skills=escort.supportSkillIds||[escort.supportSkillId];
   const guard=lastGuard(escortRarity(escort));

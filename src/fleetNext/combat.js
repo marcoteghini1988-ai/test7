@@ -1,6 +1,6 @@
 import {cardVisualFamily,counterRestrictionCategory} from './cardCategory.js';
 import {phoenixCopies} from './energyPhoenix.js';
-import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact,counterRobotPlayed} from './counterElementalEffects.js';
+import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact,counterRobotPlayed,crossGuardTarget,counterCloneCandidate,counterSuppresses} from './counterElementalEffects.js';
 import {scoutingDepth} from './cartasonda.js';
 import {escortRarity} from './risanestro.js';
 import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
@@ -217,7 +217,7 @@ export function fusionShipUnavailableReason(side,shipId,slot=null,ply=0){
   return 'Le due fusioni disponibili sono già state utilizzate';
  if(slot!==null&&(!Number.isInteger(slot)||slot<0||slot>1))
   return 'Seleziona uno dei due slot supporto';
- const candidates=(side.escorts||[]).filter(e=>!e.fused&&escortEnabled(side,e,ply)&&
+ const candidates=(side.escorts||[]).filter(e=>!e.fused&&!e.counterClone&&escortEnabled(side,e,ply)&&
   (slot===null||e.slot===slot));
  if(!candidates.length)return 'Non esiste un supporto operativo non ancora fuso nello slot selezionato';
  if(!candidates.some(supportReadyToFuse)){
@@ -231,7 +231,7 @@ export function fusionShipUnavailableReason(side,shipId,slot=null,ply=0){
 export function fuseIndependentSupportWithShip(side,shipId,slot=null,ply=0){
  const reason=fusionShipUnavailableReason(side,shipId,slot,ply);
  if(reason)return {ok:false,reason};
- const index=side.escorts.findIndex(e=>!e.fused&&escortEnabled(side,e,ply)&&
+ const index=side.escorts.findIndex(e=>!e.fused&&!e.counterClone&&escortEnabled(side,e,ply)&&
   supportReadyToFuse(e)&&
   (slot===null||e.slot===slot));
  const original=side.escorts[index];
@@ -289,7 +289,7 @@ export function protectingFleetUnits(side,ply=0){
 export function availableFleetTargets(side,ply=0,masked=true){
  const guards=protectingFleetUnits(side,ply);
  const escorts=(masked?hologramDisplayEscorts(side,ply):null)||side.escorts||[];
- const units=[...escorts.filter(u=>unitAlive(u)&&!waterHidden(side,u,ply)).map(unit=>({kind:'escort',unit})),
+ const units=[...escorts.filter(u=>unitAlive(u)&&!waterHidden(side,u,ply)&&crossGuardTarget(side,ply)?.id!==u.id).map(unit=>({kind:'escort',unit})),
   ...(side.ruleset===HP_SYNC_RULESET?[]:(side.machines||[]).filter(unitAlive))
    .map(unit=>({kind:'machine',unit}))];
  return [...units.map(({kind,unit})=>({kind,id:unit.id,slot:unit.slot,name:unit.name,
@@ -531,8 +531,11 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   'Esclusiva registrata: effetto di battaglia ancora da implementare';
  if(def.effectSpec?.type==='elementalCounter'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Counter elementali richiedono la modalità HP';
+  if(def.effectSpec.family==='D18'&&!counterCloneCandidate(side,battle?.ply||0))return 'Serve esattamente un Supporto originale vivo e uno slot libero';
+  if(def.effectSpec.family==='D03'&&(side.escorts||[]).filter(e=>unitAlive(e)&&!waterHidden(side,e,battle?.ply||0)).length!==2)return 'Servono due Supporti vivi';
   if(def.effectSpec.family==='D08'&&!(side.escorts||[]).some(e=>unitAlive(e)&&!waterHidden(side,e,battle?.ply||0)))return 'Nessun Supporto vivo da immergere';
  }
+ if(def.effectSpec?.type==='shipFusion'&&counterSuppresses(battle,side,'D21'))return 'Fusione bloccata dalla Counter avversaria';
  if(def.effectSpec?.type==='approvedStrategy'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Strategie numerate richiedono la modalità HP';
   return strategyUnavailable(def,side,battle);
@@ -810,7 +813,7 @@ export function validateFleetTurn(b,who,order){
    ensureMantaState(side).lastForkPly===b.ply)
    return 'Forcella ionica richiede i due moduli operativi, una energia e un uso disponibile';
   if(order.pass||mantaCommands.length||chosen.some(c=>c.effectSpec?.type==='multishot')||
-   b.terrain?.id==='T10')return 'Forcella converte soltanto un attacco normale singolo';
+   b.terrain?.id==='T10'&&!counterSuppresses(b,side,'D19'))return 'Forcella converte soltanto un attacco normale singolo';
   const primary=selectedEnemyTarget(enemy,order,b.ply),units=mantaEnemyUnits(enemy);
   if(!primary||!['escort','machine'].includes(primary.kind)||
    !units.some(t=>t.unit.id===primary.unit.id&&t.kind===primary.kind)||
@@ -893,6 +896,7 @@ export function validateFleetTurn(b,who,order){
   const roles=chosen.map(c=>counterRestrictionCategory(c,cardRole(c.id)));
   if(new Set(roles).size!==roles.length)return 'Restrizione tattica: massimo una nuova carta per categoria';
  }
+ if(chosen.filter(c=>c.effectSpec?.family==='D18').length>1)return 'Una sola clonazione del supporto per turno';
  const defenseCapacity=defenseCapacityReason(side,chosen.filter(c=>cardRole(c.id)==='defense'),b.ply);
  if(defenseCapacity)return defenseCapacity;
  const selectedTerrain=chosen.find(c=>['terrain','elementalTerrain'].includes(c.effectSpec?.type));
@@ -1051,11 +1055,11 @@ function selectedEnemyTarget(side,order={},ply=0){
  if(kind==='escort'||kind==='machine'||kind==='module'){
   if(kind==='machine'&&side.ruleset===HP_SYNC_RULESET)return null;
   if(kind==='module'&&obsidianSealed(side,ply))return null;
-  if(kind==='escort'){const projected=hologramSelectedEscort(side,ply,order);if(projected&&!waterHidden(side,projected,ply))return {kind,unit:projected};}
+  if(kind==='escort'){const projected=hologramSelectedEscort(side,ply,order);if(projected&&!waterHidden(side,projected,ply)&&crossGuardTarget(side,ply)?.id!==projected.id)return {kind,unit:projected};}
   const list=kind==='escort'?side.escorts:kind==='machine'?side.machines||[]:liveModules(side);
   const slot=kind==='escort'?order.escortSlot:kind==='machine'?order.machineSlot:order.moduleSlot;
   const unit=list.find(e=>order.targetId?e.id===order.targetId:e.slot===slot);
-  return unitAlive(unit)&&!(kind==='escort'&&waterHidden(side,unit,ply))?{kind,unit}:null;
+  return unitAlive(unit)&&!(kind==='escort'&&(waterHidden(side,unit,ply)||crossGuardTarget(side,ply)?.id===unit.id))?{kind,unit}:null;
  }
  if(kind!=='part')return null;
  const unit=motherPart(side.ships[0],order.targetId||order.partId);
@@ -1126,7 +1130,7 @@ function heal(b,side,amount,target='weakest',ownPartId=null){
  const escort=target==='escort';
  const unit=escort?weakest(livingEscorts(side)):selectedOwnPart(side,target,ownPartId);
  if(!unit||unit.hp>=unit.maxHp)return null;
- const extra=escort&&b.terrain?.id==='T09'?1:0;
+ const extra=escort&&b.terrain?.id==='T09'&&!counterSuppresses(b,side,'D19')?1:0;
  const previous=unit.hp;unit.hp=Math.min(unit.maxHp,unit.hp+amount+extra);
  if(!escort)unit.damage=unit.hp<unit.maxHp?1:0;
  arkMarkRepair(b,side,escort?'escort':'mother',unit.hp-previous);
@@ -1258,7 +1262,7 @@ function onCorvoDamage(b,ctx,events,hit,sourceCardId){
 
 function addWeaken(b,enemy,amount,source,attackerWho=null,events=null){
  if(attackerWho&&cancelCorvoDisturbance(b,attackerWho,enemy,events,source))return false;
- enemy.buffs.push({kind:'jam',power:amount+(b.terrain?.id==='T03'&&!terrainImmunity(enemy,b.ply)?1:0),source});
+ enemy.buffs.push({kind:'jam',power:amount+(b.terrain?.id==='T03'&&!terrainImmunity(enemy,b.ply)&&!(attackerWho&&counterSuppresses(b,b.sides[attackerWho],'D19'))?1:0),source});
  return true;
 }
 function cancelTerrainWithTrap(b,who,terrainCard,ctx,events){
@@ -2506,8 +2510,8 @@ function adjustedElementalHit(b,ctx,events,defender,kind,unit,amount){
  const defenseAffinity=kind==='escort'?(unit?.element||enemy.element):
   kind==='part'?enemy.element:unit?.element||null;
  const terrain=b.terrain?.id&&TERRAIN_CATALOG[b.terrain.id];
- const attackBonus=terrain?.elementId===attackingElement?terrain.attackPercent||0:0;
- const defenseBonus=terrain?.elementId===defenseAffinity?terrain.defensePercent||0:0;
+ const attackBonus=terrain?.elementId===attackingElement&&!counterSuppresses(b,b.sides[ctx.who],'D19')?terrain.attackPercent||0:0;
+ const defenseBonus=terrain?.elementId===defenseAffinity&&!counterSuppresses(b,defender,'D19')?terrain.defensePercent||0:0;
  const terrainKey=attackBonus||defenseBonus?
   b.terrain.id+':'+(b.terrain.startedPly??'start'):'none';
  const terrainAttackBase=attackBonus&&ctx.terrainNormalSalvo?
@@ -3446,7 +3450,7 @@ function applyBossPassive(b,ctx,events){
 function terrainWeaponExtraPower(b,side,ctx,machine,power){
  const terrain=b.terrain?.id&&TERRAIN_CATALOG[b.terrain.id];
  const attackerElement=(ctx.elementalShot&&ctx.order?.elementalElement)||side.ships[0]?.element;
- if(b.ruleset!==HP_SYNC_RULESET||ctx.order?.pass||power<=0||!terrain?.attackPercent||
+ if(b.ruleset!==HP_SYNC_RULESET||ctx.order?.pass||power<=0||!terrain?.attackPercent||counterSuppresses(b,side,'D19')||
   !machine.weaponElementId||machine.weaponElementId!==terrain.elementId||
   machine.weaponElementId===attackerElement)return 0;
  const key=String(terrain.code)+':'+(b.terrain.startedPly??'init')+':'+machine.id;
@@ -4222,7 +4226,7 @@ function triggerReactions(b,attackerWho,damage,events){
    }
   }
  }
- if(b.terrain?.id==='T07'&&attacker.terrainHitPly!==b.ply){
+ if(b.terrain?.id==='T07'&&attacker.terrainHitPly!==b.ply&&!counterSuppresses(b,attacker,'D19')){
   attacker.terrainHitPly=b.ply;
   const h=heal(b,attacker,1);
   if(h)events.push(emit(b,attackerWho,'repair','Foresta Ionizzata: '+h.name+' +'+h.amount));
@@ -5122,7 +5126,8 @@ function resolveMantaShots(b,ctx,events,order){
 }
 
 function motherTerrainModifier(b,side,motherShot=true){
- return protectedTerrainModifier(terrainSalvoModifier(b.terrain,side.ships[0].id),side,b.ply,motherShot);
+ const raw=protectedTerrainModifier(terrainSalvoModifier(b.terrain,side.ships[0].id),side,b.ply,motherShot);
+ return raw.value>0&&counterSuppresses(b,side,'D19')?{...raw,value:0,environment:0,affinity:0}:raw;
 }
 
 function resolveSalvo(b,ctx,events,order){
@@ -5175,7 +5180,7 @@ function resolveSalvo(b,ctx,events,order){
  // Aggiramento abilita un solo componente dietro le unità: multicolpo non
  // moltiplica un'eccezione di accesso in un attacco all'intera madre.
  const count=mantaFork?2:guards.length&&selected.kind==='part'&&ctx.bypass?1:
-  Math.min(4,(emergency?1:ctx.multiTargets)+(b.terrain?.id==='T10'?1:0));
+  Math.min(4,(emergency?1:ctx.multiTargets)+(b.terrain?.id==='T10'&&!counterSuppresses(b,side,'D19')?1:0));
  const forkUnits=mantaFork?mantaEnemyUnits(defender):[];
  const otherFork=forkUnits.find(x=>x.kind===order.mantaSecondTargetKind&&
   x.unit.id===order.mantaSecondTargetId&&x.unit.id!==selected.unit.id)||
@@ -5213,7 +5218,7 @@ function resolveSalvo(b,ctx,events,order){
    planned.splitAmount!=null?planned.splitAmount:mantaFork?1:
    (planned.kind==='part'&&side.ruleset!==HP_SYNC_RULESET)||
    planned.kind==='module'||redirected.royalSameDamage?1:
-   power+(kind==='escort'&&redirected.stormOriginKind!=='machine'&&b.terrain?.id==='T04'?1:0));
+   power+(kind==='escort'&&redirected.stormOriginKind!=='machine'&&b.terrain?.id==='T04'&&!counterSuppresses(b,side,'D19')?1:0));
   if(hitIndex===0&&!mantaFork&&['escort','machine'].includes(kind)&&
    arkModuleActive(side,'nx-l04-07',b.ply)&&
    side.ark?.repairedPly===b.ply&&side.ark.launcherUsedPly!==b.ply){
@@ -5666,7 +5671,7 @@ export function autoFleetTurn(b,who=b.turn){
  const side=b.sides[who],enemy=b.sides[other(who)],ownPartId=weakestPart(side)?.id;
  const part=enemy.ships[0].parts.filter(unitAlive).sort((a,z)=>a.hp-z.hp)[0];
  const projected=hologramDisplayEscorts(enemy,b.ply);
- const guard=projected&&protectingFleetUnits(enemy,b.ply).length?availableFleetTargets(enemy,b.ply).filter(t=>t.kind==='escort').sort((a,z)=>a.hp-z.hp)[0]:protectingFleetUnits(enemy,b.ply).sort((a,z)=>a.hp-z.hp)[0];
+ const guard=projected&&protectingFleetUnits(enemy,b.ply).length?availableFleetTargets(enemy,b.ply).filter(t=>t.kind==='escort').sort((a,z)=>a.hp-z.hp)[0]:protectingFleetUnits(enemy,b.ply).filter(t=>crossGuardTarget(enemy,b.ply)?.id!==t.id).sort((a,z)=>a.hp-z.hp)[0];
  const defaultOrder=guard?{targetKind:guard.kind,targetId:guard.id,partId:part?.id,
   ...(guard.kind==='escort'?{escortSlot:guard.slot}:{machineSlot:guard.slot})}:
   {targetKind:'part',targetId:part?.id,partId:part?.id};

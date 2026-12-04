@@ -1,0 +1,164 @@
+[
+  {
+    "side": "own",
+    "id": "counter-d03-e",
+    "reaction": "cross-guard",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d03-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d03-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "canvasPainted": 443,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "own",
+    "id": "counter-d18-l",
+    "reaction": "replicate",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d18-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d18-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "canvasPainted": 1689,
+    "verified": true,
+    "physicalCloneVisible": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "own",
+    "id": "counter-d19-e",
+    "reaction": "terrain-interdict",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d19-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d19-e",
+      "trigger": "ET-PLASMA-ATT-C",
+      "loaded": true
+    },
+    "canvasPainted": 13524,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "own",
+    "id": "counter-d21-l",
+    "reaction": "steal-fusion",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d21-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d21-l",
+      "trigger": "fusion-ship-r01",
+      "loaded": true
+    },
+    "canvasPainted": 578,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "opponent",
+    "id": "counter-d03-e",
+    "reaction": "cross-guard",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d03-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d03-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "canvasPainted": 464,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "opponent",
+    "id": "counter-d18-l",
+    "reaction": "replicate",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d18-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d18-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "canvasPainted": 1674,
+    "verified": true,
+    "physicalCloneVisible": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "opponent",
+    "id": "counter-d19-e",
+    "reaction": "terrain-interdict",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d19-e",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d19-e",
+      "trigger": "ET-PLASMA-ATT-C",
+      "loaded": true
+    },
+    "canvasPainted": 13677,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  {
+    "side": "opponent",
+    "id": "counter-d21-l",
+    "reaction": "steal-fusion",
+    "observed": true,
+    "activationCardShown": {
+      "source": "counter-d21-l",
+      "trigger": null,
+      "loaded": true
+    },
+    "reactionCardShown": {
+      "source": "counter-d21-l",
+      "trigger": "fusion-ship-r01",
+      "loaded": true
+    },
+    "canvasPainted": 578,
+    "verified": true,
+    "pageErrors": [],
+    "missingAssets": []
+  }
+]
