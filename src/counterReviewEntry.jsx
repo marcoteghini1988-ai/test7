@@ -21,5 +21,5 @@ const view=document.createElement('div');
 view.style.cssText='width:min(100vw,900px);height:min(calc(100vh - 45px),1600px);min-height:700px;';
 root.append(view);
 createRoot(view).render(<OfficialFleetBattle3D key={selected} nickname="Player" opponentNickname="Opponent" gameMode="pvp"
- initialBattle={counterReviewBattle(selected,Date.now(),opponent)} reviewAutoPlayer={opponent}
+ initialBattle={counterReviewBattle(selected,Date.now(),opponent)} reviewAutoPlayer={opponent&&counterReviewDefinition(selected).counterFamily!=='D22'}
  onExit={()=>{}} onResult={()=>{}}/>);

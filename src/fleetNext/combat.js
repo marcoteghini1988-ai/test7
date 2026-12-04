@@ -1,5 +1,6 @@
+import {cardVisualFamily,counterRestrictionCategory} from './cardCategory.js';
 import {phoenixCopies} from './energyPhoenix.js';
-import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact} from './counterElementalEffects.js';
+import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact,counterRobotPlayed} from './counterElementalEffects.js';
 import {scoutingDepth} from './cartasonda.js';
 import {escortRarity} from './risanestro.js';
 import {exclusiveRarityAtLevel} from './exclusiveEvolution.js';
@@ -887,6 +888,10 @@ export function validateFleetTurn(b,who,order){
     new Set(order.dismantleTargets).size!==order.dismantleTargets.length||
     order.dismantleTargets.some(key=>!valid.includes(key))))
    return 'Selezione dei componenti di Smontaggio Forzato non valida';
+ }
+ if(activeElementalCounters(b.sides[other(who)],b.ply,'D22').length){
+  const roles=chosen.map(c=>counterRestrictionCategory(c,cardRole(c.id)));
+  if(new Set(roles).size!==roles.length)return 'Restrizione tattica: massimo una nuova carta per categoria';
  }
  const defenseCapacity=defenseCapacityReason(side,chosen.filter(c=>cardRole(c.id)==='defense'),b.ply);
  if(defenseCapacity)return defenseCapacity;
@@ -5536,7 +5541,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  after.sort((x,y)=>Number(isFalcoPreparation(y))-Number(isFalcoPreparation(x)));
  // Collasso dei Due Campi risolve dopo le altre carte preparate nel medesimo turno.
  after.sort((x,y)=>Number(card(x)?.effectSpec?.type==='fieldReset')-Number(card(y)?.effectSpec?.type==='fieldReset'));
- for(const id of after)if(applyCard(b,who,id,ctx,events,order))ctx.cards.push(id);
+ for(const id of after)if(applyCard(b,who,id,ctx,events,order)){ctx.cards.push(id);if(cardVisualFamily(card(id),cardRole(id))==='weapon')counterRobotPlayed(b,who,id,events,emit);}
  const holoHooks={unitEnabled,unitSilenced,weaponSlotLocked,arsenalBonus,emit};
  prepareHolographicReplica(b,ctx,events,holoHooks);
  prepareHolographicProjection(b,ctx,events,holoHooks);

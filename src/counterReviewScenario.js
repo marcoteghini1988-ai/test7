@@ -3,7 +3,7 @@
 import {createFleetNextBattle} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {FUSION_DENIAL_TRAP} from './fleetNext/rules.js';
-import {ELEMENTAL_COUNTER_CARDS} from './fleetNext/counterElementalCards.js';
+import {ALL_COUNTER_CARDS,ELEMENTAL_COUNTER_CARDS} from './fleetNext/counterElementalCards.js';
 
 const RA='weapon-confirmed-plasma-nucleo';
 const ENERGY='energy-plasma';
@@ -12,8 +12,8 @@ const supportRoster=(side)=>[
  {supportId:'support-model-n00',instanceId:'counter-review-'+side+'-0',slot:0},
  {supportId:'support-model-c01',instanceId:'counter-review-'+side+'-1',slot:1}
 ];
-export const COUNTER_REVIEW_CASES=Object.freeze(ELEMENTAL_COUNTER_CARDS.map(card=>card.id));
-export const counterReviewDefinition=id=>ELEMENTAL_COUNTER_CARDS.find(card=>card.id===id);
+export const COUNTER_REVIEW_CASES=Object.freeze(ALL_COUNTER_CARDS.map(card=>card.id));
+export const counterReviewDefinition=id=>ALL_COUNTER_CARDS.find(card=>card.id===id);
 export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
  const def=counterReviewDefinition(id);
  if(!def)throw Error('Unknown Counter preview '+id);
@@ -36,6 +36,18 @@ export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
    hidden:true,armedAtPly:-2,untilPly:null,trigger:'shipFusion',action:'cancel'}];
   b.sides.B.defenseSlots=[FUSION_DENIAL_TRAP.id];
   if(def.counterFamily==='D13')b.sides.A.hand[1]='fusion-ship-r01';
+ }
+ if(def.counterFamily==='D22')b.sides.B.hand=[RA,RA,'strategy-01'];
+ if(def.counterFamily==='D04'||def.counterFamily==='D17'){
+  b.sides.B.hand=['weapon-confirmed-refrigerant-gemellata-rarity-e'];
+ }
+ if(def.counterFamily==='D17'){
+  const defenders=opponent?b.sides.B:b.sides.A;
+  defenders.escorts=[];
+ }
+ if(def.counterFamily==='D23'){
+  const defenders=opponent?b.sides.B:b.sides.A;
+  for(const z of [defenders.ships[0],...defenders.escorts])z.hp=Math.round(z.maxHp*.65);
  }
  if(opponent){
   const own=b.sides.A,enemy=b.sides.B;
