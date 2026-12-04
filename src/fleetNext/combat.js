@@ -1,3 +1,5 @@
+import {robotDurationTurns,robotRepeatReady,robotNominalForTurn} from '../overhaul/robotBalance.js';
+import {bossAiScoreAdjustment} from '../overhaul/bossDecks.js';
 import {characters,activeNumber,energyDivisor,supportFactor} from './launchCharacters.js';
 import {elementalRelation as characterRelation} from './elementalAffinities.js';
 import {installCharacter,beginCharacterTurn,endCharacterTurn,beforeAttacks,extendDefense,turnLimit,chaosBlocks,characterDamage,clearPriority} from './characterEffects.js';
@@ -393,10 +395,10 @@ export function createFleetNextBattle({
  priorityA=[],priorityB=[],upgradesA={},upgradesB={},mode='campaign',bossId=null,planetId=null,sectorNumber=1,
  seed=1988,nowMs=0,bossName=null,ruleset='legacy',
  supportRosterA=null,supportRosterB=null,raritaA=null,raritaB=null,
- newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null
+ newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null,robotAttackOverhaul=false
 }={}){
  const terrain=bossId?bossTerrain(bossId):mode==='pvp'?neutralTerrain():campaignTerrain(sectorNumber,planetId);
- const b={version:4,ruleset,newGeneratorCombat:!!(newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
+ const b={version:4,ruleset,robotAttackOverhaul:!!robotAttackOverhaul,newGeneratorCombat:!!(newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
   strategicNoDeterioration:!!(strategicNoDeterioration&&newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
   phase:'playing',winner:null,round:1,ply:0,turn:'A',scoutingPlayer,
   deadlineMs:nowMs+FLEET_TURN_SECONDS*1000,turnStartedAtMs:nowMs,
@@ -3160,8 +3162,9 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    if(previous?.sourceCardId&&!previous.cardDiscarded)side.discard.push(previous.sourceCardId);
    side.machines=side.machines.filter(m=>m.slot!==slot);
    const sequence=s.damageMode==='sequence';
-   const duration=sequence&&s.sequenceStage===2&&!previous?1:
+   const legacyDuration=sequence&&s.sequenceStage===2&&!previous?1:
     (TEMP_WEAPON_DURATION[def.id]||s.durationTurns||1);
+   const duration=b.robotAttackOverhaul?robotDurationTurns(def,legacyDuration):legacyDuration;
    const machine={id:saved?.id||'machine:'+who+':'+token,slot,
     name:modern?'Robot Attack · '+(def.nome||def.name):def.nome||def.name,
     sourceCardId:def.id,source:token,hp:saved?.hp??s.hp,
@@ -3486,7 +3489,7 @@ function recordTerrainWeaponShare(side,ctx,machine,power,extra){
 function resolveApprovedBaseWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
  const ready=(side.machines||[]).filter(m=>['base-shot','polarity-shot'].includes(m.damageMode)&&
-  m.deployedPly===b.ply&&unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&
+  (b.robotAttackOverhaul?robotRepeatReady(m,b.ply,m.deployedPly===b.ply):m.deployedPly===b.ply)&&unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&
   !weaponSlotLocked(side,m.slot,b.ply));
  if(!ready.length)return null;
  const shot={damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,targets:[],played:[]};
@@ -3509,7 +3512,7 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
    guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
    selectedEnemyTarget(enemy,{targetKind:'part',targetId:'weapons'},b.ply);
   const printed=shadowBaseMachine(machine,b.strategicNoDeterioration);
-  const nominal=Number(printed.baseDamage)||0;
+  const nominal=b.robotAttackOverhaul?robotNominalForTurn(machine,b.ply,Number(printed.baseDamage)||0):Number(printed.baseDamage)||0;
   const effective=arsenalBonus(side,printed,b.ply,nominal);
   const blocked=side.fireBlocked||side.fireDisabledUntil>b.ply;
   const old=ctx.attackElement;ctx.attackElement=machine.weaponElementId;
@@ -3537,7 +3540,7 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
    }
   }
   ctx.attackElement=old;
-  shot.played.push(machine.sourceCardId);
+  if(machine.deployedPly===b.ply)shot.played.push(machine.sourceCardId);
   const kind=hit.target?.kind,unit=hit.target?.unit;
   events.push(emit(b,ctx.who,polar?'weapon-cryo-shot':'weapon-base-shot',
    machine.name+' · '+((hit.damage||0)+combo)+' HP',{
@@ -3566,7 +3569,7 @@ function resolveMultiWeaponShots(b,ctx,events,order){
  const modes=['double-shot','repeat-shot','sweep-shot','energy-burst-shot'];
  const ready=(side.machines||[]).filter(m=>modes.includes(m.damageMode)&&
   unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
-  (m.deployedPly===b.ply||m.damageMode==='repeat-shot'&&m.deployedPly===b.ply-2));
+  (b.robotAttackOverhaul?robotRepeatReady(m,b.ply,m.deployedPly===b.ply||m.damageMode==='repeat-shot'&&m.deployedPly===b.ply-2):(m.deployedPly===b.ply||m.damageMode==='repeat-shot'&&m.deployedPly===b.ply-2)));
  if(!ready.length)return null;
  const shot={damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,targets:[],played:[]};
  const motherTarget=()=>selectedEnemyTarget(enemy,{targetKind:'part',targetId:'weapons'},b.ply);
@@ -3595,7 +3598,8 @@ function resolveMultiWeaponShots(b,ctx,events,order){
    if(enemy.ships[0].hp<=0)break;
    const target=targets[n]||chosenTarget();
    if(!target)continue;
-   const raw=n>0&&m.damageMode==='energy-burst-shot'?m.extraDamage:m.baseDamage;
+   const rawOriginal=n>0&&m.damageMode==='energy-burst-shot'?m.extraDamage:m.baseDamage;
+   const raw=b.robotAttackOverhaul?robotNominalForTurn(m,b.ply,rawOriginal):rawOriginal;
    const power=arsenalBonus(side,m,b.ply,raw);
    const bypass=m.damageMode==='sweep-shot'&&target.kind==='part';
    const prior=ctx.attackElement;ctx.attackElement=m.weaponElementId;
@@ -3634,8 +3638,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
  const ready=(side.machines||[]).filter(m=>m.damageMode==='designed-shot'&&
   !m.weaponProfile?.provisional&&!m.weaponProfile?.nextBalanced&&unitEnabled(m,b.ply)&&
   !unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
-  (m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||
-  m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3)));
+  (b.robotAttackOverhaul?robotRepeatReady(m,b.ply,(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))):(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))));
  if(!ready.length)return null;
  startNebulaVolley(ctx);
  const shot={damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,
@@ -3728,6 +3731,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
     raw=Math.max(1,Math.round(hpMax*p.damagePercent/100));
    }
    if(pattern==='target-dependent')raw=target.kind==='part'?p.motherDamage:p.supportDamage;
+   if(b.robotAttackOverhaul)raw=robotNominalForTurn(machine,b.ply,raw);
    const power=arsenalBonus(side,machine,b.ply,raw);
    const ignoreCover=!!planned[n].ignoreCover;
    // Il Condensatore paga una volta per il colpo realmente lanciato, anche
@@ -5718,7 +5722,7 @@ export function autoFleetTurn(b,who=b.turn){
   x.def.effectSpec.action==='crown-fusion'?12:x.def.effectSpec.type==='fusion'?10:x.def.effectSpec.type==='shipFusion'?10:x.def.effectSpec.type==='deployMachine'?8:
   x.def.effectSpec.type==='bypass'&&guard?7:x.def.effectSpec.type==='repair'?6:
   x.role==='attack'?5:x.role==='character'?4:x.role==='defense'?3:x.role==='terrain'?1:2;
- candidates.sort((a,z)=>score(z)-score(a)||a.i-z.i);
+ candidates.sort((a,z)=>score(z)+bossAiScoreAdjustment(b,who,z.def)-score(a)-bossAiScoreAdjustment(b,who,a.def)||a.i-z.i);
  const cards=[];
  const arkArchiveOpportunity=side.ships[0].id==='L04'&&
   arkModuleActive(side,'nx-l04-01',b.ply)&&arkModulesInDiscard(side).length>0&&

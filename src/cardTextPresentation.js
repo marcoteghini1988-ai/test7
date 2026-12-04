@@ -1,4 +1,7 @@
 import {characters} from './fleetNext/launchCharacters.js';
+import {robotLocalizedOverride} from './overhaul/robotBalance.js';
+import {robotCardSvgOverride} from './overhaul/robotCardText.js';
+import {terrainOverhaulText} from './overhaul/terrainOverhaul.js';
 import {shadowVariant} from './shadowBatchSpec.js';
 import {batchShadowWords,batchShadowTextFields,batchShadowSvg} from './shadowBatchCardText.js';
 import {antilightVariant} from './antilightPiercerSpec.js';
@@ -37,8 +40,9 @@ const icePanelDividers='<g stroke="#080d14" stroke-width="12" opacity=".8"><path
 const probeCard=id=>{const v=probeHammerVariant(id),c=WEAPON_NEAR_FINAL_BY_ID[id],p=c?.effectSpec.weaponProfile;return v&&{...v,duration:p.durationTurns,damage:p.baseDamage,bonus:p.comboBonusDamage||0};};
 const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[id]?.effectSpec.weaponProfile;return v&&{...v,duration:p.durationTurns,damage:p.baseDamage,bonus:p.characterBonusDamage};};
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
-export function localizedCardText(definition,locale=getCardTextLocale()){
+function localizedCardTextOriginal(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ const terrainText=terrainOverhaulText(definition.id,locale);if(terrainText)return terrainText;
  if(characters[definition.id]){
   const l=normalizeCardTextLocale(locale),d=characters[definition.id][l];
   return {name:d.name,description:d.duration+' · '+d.body,rarity:d.rar,category:l==='it'?'PERSONAGGIO':'CHARACTER'};
@@ -126,6 +130,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
  }
  return null;
 }
+export function localizedCardText(definition,locale=getCardTextLocale()){const original=localizedCardTextOriginal(definition,locale);return definition?robotLocalizedOverride(definition.id,locale,original):original;}
 export const cardTextName=definition=>localizedCardText(definition)?.name||definition?.nome||definition?.name;
 export const cardTextDescription=(definition,fallback)=>localizedCardText(definition)?.description||fallback;
 export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
@@ -162,6 +167,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
+ const revised=robotCardSvgOverride(id,locale,unique,localizedCardTextOriginal(WEAPON_NEAR_FINAL_BY_ID[id],locale));if(revised)return revised;
  const engraving=robotAttackTextPath(id,normalizeCardTextLocale(locale));
  if(engraving)return `<image href="${engraving}" x="0" y="0" width="3072" height="4608"/>`;
  if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;

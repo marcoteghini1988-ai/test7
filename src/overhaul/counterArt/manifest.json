@@ -1,0 +1,393 @@
+{
+  "status": "preview-only",
+  "generatedBy": "scripts/overhaul/counter-art.py",
+  "images": [
+    {
+      "family": "D01",
+      "element": null,
+      "file": "src/overhaul/counterArt/D01.webp",
+      "sha256": "4e052d8d6586acf038dd19fed10083b6d04411b38f9bada60694f4b77ebbb834",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "aerial",
+      "file": "src/overhaul/counterArt/D02-aerial.webp",
+      "sha256": "74a3d25e62d778af25ca8c5222d256761249d7a191a1f4066eb8b10f5fa1f827",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "cryogenic",
+      "file": "src/overhaul/counterArt/D02-cryogenic.webp",
+      "sha256": "d5e2c35f2ac83c5f13c578224831a7d1a4688052bab3f7ade2b55d632c598333",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "gravity",
+      "file": "src/overhaul/counterArt/D02-gravity.webp",
+      "sha256": "f00ca44d2653a6f8e3766a15b6af826697c75a5cda3741e1d8fb2950d02dcc58",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "ionic",
+      "file": "src/overhaul/counterArt/D02-ionic.webp",
+      "sha256": "bd77e8d935f30d3e0cb8edb097995a34fdd5b79b535858559f807a2fcf90387f",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "metallic",
+      "file": "src/overhaul/counterArt/D02-metallic.webp",
+      "sha256": "f8162b23ba748a71dc0749b47a4f271baf7a05b0c84e4792cc973b64e158335e",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "mineral",
+      "file": "src/overhaul/counterArt/D02-mineral.webp",
+      "sha256": "3ce923e354f4df44d61d0a9a7126948df03ee0589a4517b45f20fedb7d3d76ac",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "plasma",
+      "file": "src/overhaul/counterArt/D02-plasma.webp",
+      "sha256": "b449b2c98e7a75475ee37ce374b0d282ba15a95c33d282ad298c6ecc459f741e",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "radiant",
+      "file": "src/overhaul/counterArt/D02-radiant.webp",
+      "sha256": "bda387332c5a01ad87aa5cb70e8650f67435f020e4ef57d9664d94b4800b5542",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "refrigerant",
+      "file": "src/overhaul/counterArt/D02-refrigerant.webp",
+      "sha256": "0bca81d0c4e7b8950db8aea7b91bc564c697c5ad4c8ec7587536c321e7f68c08",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": "void",
+      "file": "src/overhaul/counterArt/D02-void.webp",
+      "sha256": "5b09f67ca0f6ae3bc49a984c868a91b27e3a42b42082eacf1d6f0549905350d6",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D02",
+      "element": null,
+      "file": "src/overhaul/counterArt/D02.webp",
+      "sha256": "de97f4076d7616b4c330b363e9cdf3b5dc7fbce7c0a826c4af64dc4878cbedeb",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D16",
+      "element": null,
+      "file": "src/overhaul/counterArt/D16.webp",
+      "sha256": "5691af42f97993c24b7e8c7924fe07c56b256ea5dd45681a4f27e002b361a9b1",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D20",
+      "element": null,
+      "file": "src/overhaul/counterArt/D20.webp",
+      "sha256": "7222a4054acb7d27271eec43bf27c00105b10383416c679c3ab4cd4e705fb84a",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D21",
+      "element": null,
+      "file": "src/overhaul/counterArt/D21.webp",
+      "sha256": "05fdffb35d846bd2f143870db983ae370e98c9f954f57153d8977a60567ac290",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D24",
+      "element": null,
+      "file": "src/overhaul/counterArt/D24.webp",
+      "sha256": "b0c4f6cff993403e3debf12182cfe554521d2093bc333374a18254eb09352f9b",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "D25",
+      "element": null,
+      "file": "src/overhaul/counterArt/D25.webp",
+      "sha256": "afc33a39d1fa83e3056174c02b315c8df600f634de639f21067edb884382655c",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T01",
+      "element": null,
+      "file": "src/overhaul/counterArt/T01.webp",
+      "sha256": "3146fe89158e5e65d51b5ba41cb60bdb30b6d783d0c4c9d74ceb09e39aea0000",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T02",
+      "element": null,
+      "file": "src/overhaul/counterArt/T02.webp",
+      "sha256": "c3c13d024c1ce13217c045a14dbf1ed34a9ccaf863456d5b4e0e7f7ba3f36ea1",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T03",
+      "element": null,
+      "file": "src/overhaul/counterArt/T03.webp",
+      "sha256": "7a27d3d3a16fbe3f502080002d34dbe0915ca4818427f200509ed6cdb27de1e8",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T04",
+      "element": null,
+      "file": "src/overhaul/counterArt/T04.webp",
+      "sha256": "e0c130da525c2459c0055c04e8112f89fc6438fbc2dc1ba62c676c1cbb9b6851",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T05",
+      "element": null,
+      "file": "src/overhaul/counterArt/T05.webp",
+      "sha256": "1b5f3080b5d4269b21877d63d93c14be1941aa7a8ef1da7e0d6b153f9614943f",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T06",
+      "element": null,
+      "file": "src/overhaul/counterArt/T06.webp",
+      "sha256": "d25fa11caa2dcd944c82718e239b2cc427d2760184c048382000efaf8f08f7a3",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T07",
+      "element": null,
+      "file": "src/overhaul/counterArt/T07.webp",
+      "sha256": "b828f43f6e9cfbf5993958d9ee3a794fdbac6bfdd6e70842223d814417760194",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T08",
+      "element": null,
+      "file": "src/overhaul/counterArt/T08.webp",
+      "sha256": "244cf948d6dc871f5adfe548371aad03cab8ba5a07cdec79dd3cd233e59ce857",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T09",
+      "element": null,
+      "file": "src/overhaul/counterArt/T09.webp",
+      "sha256": "bc767bf52c4508ed5005a4834bde91e61c46e0cae3b8c0a8b941ecc0b24c5efb",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T10",
+      "element": null,
+      "file": "src/overhaul/counterArt/T10.webp",
+      "sha256": "8200762d5a0710b66079bfd29c8d8f0a3cb247239d6021d7b12fde91583902bc",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T11",
+      "element": null,
+      "file": "src/overhaul/counterArt/T11.webp",
+      "sha256": "5ad9e357da5e803b5869a0082787e2fc822d203c20760c772643f3405382a942",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T12",
+      "element": null,
+      "file": "src/overhaul/counterArt/T12.webp",
+      "sha256": "73a0ad101c305ac877180a511e76055cd96f493a73ef0de2d873f701e7f751dd",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T13",
+      "element": null,
+      "file": "src/overhaul/counterArt/T13.webp",
+      "sha256": "b065d5664d620bb7e36db8fb0033351115706efe89974f88e84270cdccb964bc",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T14",
+      "element": null,
+      "file": "src/overhaul/counterArt/T14.webp",
+      "sha256": "f01ab01327ff1bf5b2aede83e4c6f5c67243a69b1464a6063e66c55eb325edd1",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T15",
+      "element": null,
+      "file": "src/overhaul/counterArt/T15.webp",
+      "sha256": "c578be13c5cbf00d2c1b738dcbf97fcb6a53d41030b7f32c3308e6aeba572f39",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T16",
+      "element": null,
+      "file": "src/overhaul/counterArt/T16.webp",
+      "sha256": "b01aa767c76d702b11f618292ffabc2691922ce76e14fd7370106d2fec2c572f",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T17",
+      "element": null,
+      "file": "src/overhaul/counterArt/T17.webp",
+      "sha256": "8ed074e366a5e86f644dd9a2aab7618ed5ca847caa9698d8ae40d432cc474cc0",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T18",
+      "element": null,
+      "file": "src/overhaul/counterArt/T18.webp",
+      "sha256": "9f5e740a0b74e9b71da95c65cc6643c32b02201c7d4cf5779b72cdc15702a06e",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T19",
+      "element": null,
+      "file": "src/overhaul/counterArt/T19.webp",
+      "sha256": "5fa084c5ff622959cfc9d34f3cfe5cb547c46e6269bf7fce9cfb36144ebd9b56",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T20",
+      "element": null,
+      "file": "src/overhaul/counterArt/T20.webp",
+      "sha256": "b5f6a06d3ea7205e228ad7e119b81e00b2ec1ef7bb0793c5a5ab8a03bd2789a7",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T21",
+      "element": null,
+      "file": "src/overhaul/counterArt/T21.webp",
+      "sha256": "de68b56ca10eb2a3bca7119074ae81e658049cb32c8e31da1176f4e9e80525de",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T22",
+      "element": null,
+      "file": "src/overhaul/counterArt/T22.webp",
+      "sha256": "a6b78f5a255abf8ab449d78b594103f78feec4058443f1f51edd68b723850fd8",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T23",
+      "element": null,
+      "file": "src/overhaul/counterArt/T23.webp",
+      "sha256": "7ecc14e8dc38a54974239c19b635b79ffc1a8453e1a46affe32a27a0e308d502",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T24",
+      "element": null,
+      "file": "src/overhaul/counterArt/T24.webp",
+      "sha256": "231d8a9e90d8e0477a508137822388bdaf94a653e38f23effdbf77c3e02fdb56",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T25",
+      "element": null,
+      "file": "src/overhaul/counterArt/T25.webp",
+      "sha256": "0884f4211e5cdb6e5411e004566153725c4c89fda90ed98760f2467d7ed108b4",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    },
+    {
+      "family": "T26",
+      "element": null,
+      "file": "src/overhaul/counterArt/T26.webp",
+      "sha256": "2bcf4e25bf4e10a2b8621164f3ce3ced2b41c6310de3cd92297def53160647e6",
+      "width": 512,
+      "height": 573,
+      "status": "concept-draft-not-approved"
+    }
+  ]
+}

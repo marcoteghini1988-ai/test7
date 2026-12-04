@@ -1,0 +1,22 @@
+.f3d-original-arena .strategy3d-effect{position:absolute;inset:0;z-index:32;pointer-events:none;overflow:hidden;isolation:isolate}
+.strategy3d-effect .s3-volumetric{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.strategy3d-effect .s3-card-stage{position:absolute;inset:0;perspective:820px;transform-style:preserve-3d}
+.strategy3d-effect .s3-moving,.strategy3d-effect .s3-active,.strategy3d-effect .s3-discard-relic,.strategy3d-effect .s3-covered-static{position:absolute;aspect-ratio:2/3;transform:translate(-50%,-50%);transform-style:preserve-3d;overflow:visible;will-change:transform,opacity,top,left;box-sizing:border-box}
+.strategy3d-effect .s3-moving{width:12.7%;opacity:0;filter:drop-shadow(1px 10px 5px #000b)}
+.strategy3d-effect .s3-moving-tilt,.strategy3d-effect .s3-card-volume{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.strategy3d-effect .s3-side{position:absolute;inset:0;display:block;overflow:hidden;border-radius:6%;border:1px solid #ced3d8a0;box-sizing:border-box;backface-visibility:hidden;transform:translateZ(1.5px);box-shadow:inset 0 0 1px #ffffff9c;background:#050f1a}
+.strategy3d-effect .s3-back{transform:rotateY(180deg) translateZ(1.5px)}
+.strategy3d-effect .s3-card-edge{position:absolute;top:1%;left:-1%;width:3%;height:98%;background:linear-gradient(100deg,#283442,#bfc0c5,#505963);transform:rotateY(90deg) translateZ(2px)}
+.strategy3d-effect .s3-card-volume .fleet-pile-face,.strategy3d-effect .s3-card-volume .fleet-pile-back{width:100%;height:100%;display:block;position:absolute;inset:0;transform:none}
+.strategy3d-effect .s3-card-volume img{width:100%;height:100%;object-fit:fill;display:block}
+.strategy3d-effect .s3-selected{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--s3-accent) 70%,transparent)) drop-shadow(2px 8px 6px #010209d0)}
+.strategy3d-effect .s3-active{left:50%;top:50%;width:29%;z-index:4;opacity:0;filter:drop-shadow(0 10px 14px #000f) drop-shadow(0 0 8px color-mix(in srgb,var(--s3-accent) 45%,transparent))}
+.strategy3d-effect .s3-active .s3-side{border-color:var(--s3-accent);border-width:1.2px}
+.strategy3d-effect .s3-discard-relic,.strategy3d-effect .s3-covered-static{width:11.5%;opacity:.64;animation:s3-accent-fade 1400ms ease both;filter:drop-shadow(1px 6px 4px #000b)}
+.strategy3d-effect .s3-discard-relic{transform:translate(-50%,-50%) rotateX(22deg) rotateZ(-12deg)}
+.strategy3d-effect .s3-covered-static{transform:translate(-50%,-50%) rotateX(-18deg)}
+.strategy3d-effect .s3-value{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);font:700 12px/1.1 system-ui;color:#fff;text-shadow:1px 2px 3px #000;letter-spacing:.02em}
+.strategy3d-effect .s3-evolved .s3-front{animation:s3-rarity 550ms ease both}
+@keyframes s3-rarity{0%{filter:brightness(1.7) saturate(1.5)}100%{filter:brightness(1)}}
+@keyframes s3-accent-fade{0%{opacity:0}17%,67%{opacity:.64}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.strategy3d-effect .s3-evolved .s3-front{animation:none}}

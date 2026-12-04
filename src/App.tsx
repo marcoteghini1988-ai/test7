@@ -72,6 +72,7 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 // The original HomeScreen remains in the repository and in the pre-exploration
 // backup branch; the live home now uses the walking world.
 import HomeScreen from './ExplorationHome';
+import OverhaulGameShell from './overhaul/OverhaulGameShell.jsx';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
 
@@ -6574,16 +6575,9 @@ function App() {
       const savedProfile = localStorage.getItem('eclissi_profile');
 
       if (!savedProfile) {
-        // Primo avvio: lancia subito Terra Settore 1
+        // New player starts with a Mother and chooses a Common deck at the hub.
         setNickname('Cadetto');
-        const modifier = typeof getPlanetLevelModifier === 'function' ? getPlanetLevelModifier(1, 1) : null;
-        const aiPower = typeof getAdventureAiPower === 'function' ? getAdventureAiPower(1, 1) : 0.65;
-        setGameMode('adventure');
-        setPvpMeta(null);
-        setActiveAdventure({ planet: 1, level: 1, modifier, aiPower });
-        if (typeof playBGM === 'function') playBGM('battle');
-        setBattleSessionId(s => s + 1);
-        setStep('game');
+        setStep('lang');
       } else {
         try {
           const p = JSON.parse(savedProfile);
@@ -7174,6 +7168,7 @@ function App() {
   // --------------------------------------------------------------------------
   // 5. RENDER PRINCIPALE APP & SCHERMATE DI GIOCO
   // --------------------------------------------------------------------------
+  if(step==='home' && new URLSearchParams(window.location.search).get('legacy')!=='1') return <OverhaulGameShell nickname={nickname||'Pilota'} lang={lang}/>;
   return (
     <div className="app-viewport-916">
       {step !== 'game' && <DeepSpaceUniverseCanvas currentEnvironmentId={equippedEnvironment} />}

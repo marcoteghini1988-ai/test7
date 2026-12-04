@@ -37,6 +37,8 @@ export {SIPHON_ATTACK_IDS,SIPHON_ATTACKS,SIPHON_ATTACK_BY_ID} from './siphonAtta
 export {FUSION_DENIAL_TRAP,FUSION_DENIAL_TRAPS,FUSION_DENIAL_TRAP_BY_ID} from './fusionDenialTrap.js';
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,ENERGY_CARD_COUNT} from './energyCards.js';
 import {ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './elementalTerrainCards.js';
+import {terrainOverhaulFacePath} from '../overhaul/terrainOverhaul.js';
+import {energyArtPath} from '../overhaul/energyArt.js';
 export {ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './elementalTerrainCards.js';
 import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_SHIP_CARD_COUNT} from './fusionShipCards.js';
 export {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_SHIP_CARD_COUNT} from './fusionShipCards.js';
@@ -149,6 +151,8 @@ const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ if(ELEMENTAL_TERRAIN_BY_ID[id])return terrainOverhaulFacePath(id,getCardTextLocale());
+ if(ENERGY_CARD_BY_ID[id])return energyArtPath(id,getCardTextLocale());
  if(ELEMENTAL_COUNTER_BY_ID[id])return CARD_ASSET_ROOT+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
  if(/^sys-command-(minus|plus)-[crel]$/.test(id)||/^strategy-(?:0[1-9]|10|11|12|14|2[1-9]|3[0-3]|3[4-8]-[crel]|39|40)$/.test(id))
   return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
@@ -168,7 +172,7 @@ export function cardDisplayFacePath(id,level=1){
 }
 // The hand, slots and battle reveals use small textures. The full face stays
 // available to callers that display or export the original card.
-export const cardPreviewFacePath=(id,level=1)=>ELEMENTAL_COUNTER_BY_ID[id]?
+export const cardPreviewFacePath=(id,level=1)=>ENERGY_CARD_BY_ID[id]?energyArtPath(id,getCardTextLocale(),true):ELEMENTAL_TERRAIN_BY_ID[id]?terrainOverhaulFacePath(id,getCardTextLocale(),true):ELEMENTAL_COUNTER_BY_ID[id]?
  CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
 export const shipConfig = id => SHIP_CONFIGS[id]||null;
 export function cardCopyLimit(id){

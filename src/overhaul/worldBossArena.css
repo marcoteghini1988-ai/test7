@@ -1,0 +1,3 @@
+.world-boss-arena-backdrop{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;isolation:isolate;z-index:0;background:#172335}
+.world-boss-arena-backdrop>img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:saturate(.88) brightness(.81)}
+.world-boss-arena-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,#07102044 72%,#0409118c 100%);pointer-events:none}

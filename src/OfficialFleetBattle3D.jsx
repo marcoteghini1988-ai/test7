@@ -4,6 +4,12 @@ import {HydraChoice,CharacterChoices} from './CharacterControls.jsx';
 import ScoutingDraw from './ScoutingDraw.jsx';
 import LastGuardBurst from './LastGuardBurst.jsx';
 import RegenerationPulse from './RegenerationPulse.jsx';
+import Risanestro3D from './Risanestro3D.jsx';
+import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
+import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
+import {fleet3DCues} from './fleet3dAbilityCues.js';
+import {motherPresentationRarity} from './motherMachineArt.js';
+import RisanestroHealVfx from './RisanestroHealVfx.jsx';
 import {motherDisplayName} from './motherMachineCards.js';
 import {getCardTextLocale} from './cardTextLocale.js';
 import {EarthSlotCrust} from './EarthBattleEffects.jsx';
@@ -90,6 +96,14 @@ import './OfficialBattle3D.css';
 import './OfficialLiveBattle3D.css';
 import './OfficialFleetBattle3D.css';
 import './OfficialApprovedBattleHud.css';
+import './Fleet3DOptimizedBoard.css';
+import Terrain3D from './overhaul/Terrain3D.jsx';
+import RobotAttack3DEffects from './overhaul/RobotAttack3DEffects.jsx';
+import {robotFxDuration} from './overhaul/robotVfx.js';
+import {machineTailMs} from './fleet3dAbilityCues.js';
+import BossArena3DBackdrop from './overhaul/BossArena3DBackdrop.jsx';
+import {buildBossDeck} from './overhaul/bossDecks.js';
+import {terrainOverhaulProfile} from './overhaul/terrainOverhaul.js';
 import './FleetFlight.css';
 
 const LOADOUT_KEY='eclissi_card_fleet_v1';
@@ -146,7 +160,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
   const supportRoster=equippedSupportRoster(supportCollection);
   const rivalRoster=npcSupportRoster(motherEnemy,mode,sectorNumber,supportCollection.unlockedSlots);
   const battleSeed=Math.floor(Math.random()*0x7fffffff)+1;
-  const rivalDeck=buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
+  const rivalDeck=boss?buildBossDeck(boss.planetId,{shipId:motherEnemy,level:levelEnemy,rarity:rivalRarity,supportRoster:rivalRoster,seed:battleSeed}):buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
   return {battle:createFleetNextBattle({
    shipA:owned.shipId,levelA:playerLevel,raritaA:playerRarity,
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
@@ -156,7 +170,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
    mode,bossName:boss?.name||null,bossId:boss?.planetId??null,planetId:bossPlanetId,
    sectorNumber,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
-   strategicNoDeterioration:true
+   strategicNoDeterioration:true,robotAttackOverhaul:true
   }),error:''};
  }catch(e){return {battle:null,error:e?.message||'Battaglia non disponibile'};}
 }
@@ -164,7 +178,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
 // nave centrale 316×206 con ShipPhysicalVitals/MountedWeapons,
 // scudiere nelle posizioni originali left:45/right:45, stessa arena.
 function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOwn=false,impact,inspectEscort,
- selectedTarget,onSelectTarget,canTarget=false,chosenCards=[],ply=0,weaponShots=[],resolvedUnit}){
+ selectedTarget,onSelectTarget,canTarget=false,chosenCards=[],ply=0,weaponShots=[],resolvedUnit,reviewRisanestro3D=false,reviewFleet3D=false,fleetCues=[],fleetCueNonce=null}){
  const player=side==='player';
  const mother=unit.ships[0];
  const vessel=useMemo(()=>newVessel(mother.id,mother.level),[mother.id,mother.level]);
@@ -174,7 +188,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const projection=hologramDisplayEscorts(unit,ply);
  return <div className={'live-fighter live-fighter--'+side} data-fleet-side={player?'A':'B'} data-own-target={canSelectOwn||undefined}>
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
-  {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
+  {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&((reviewRisanestro3D&&e.supportRarity==='Comune'||reviewFleet3D)&&e.shipModelId==='N00'&&!e.fused?(<RisanestroHealVfx key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>):<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>))}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
    data-mother-model={mother.id}
    data-flight-alive={mother.hp>0}
@@ -189,6 +203,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
+   {reviewFleet3D&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={motherPresentationRarity(mother.id,mother.rarita||unit.motherCardRarity)} side={side} name={mother.name} pulse={fleetCues.some(q=>q.kind==='generator')?fleetCueNonce:null}/>}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
@@ -201,7 +216,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    const tookHit=impact?.escortSlot===slot&&impact?.escortDamage>0;
    const linked=escort.linked!==false;
    const counterSubmerged=unit.defenses?.some(d=>d.counterFamily==='D08'&&d.targetId===escort.id&&(d.untilPly==null||d.untilPly>ply));
-   const fusionModel=escort.fused&&escort.fusionModelIds?.find(id=>id!==escort.shipModelId);
+   const fusionModel=escort.fused&&(escort.fusionModelIds?.[1]||escort.fusionShipId);
    const signature=FLEET_ELEMENTS[escort.element];
    const weaknesses=signature?.weakTo?.map(id=>FLEET_ELEMENTS[id].name).join(' e ');
    return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" data-counter-clone={escort.counterClone?'true':undefined} className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
@@ -241,9 +256,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        </g>
       </g>)}
      </svg>}
-    <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
-     alt={cardTextName(escort)} draggable={false}/>
-    {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
+    {reviewFleet3D&&activeEscort(escort)?<Fleet3DModelSlot kind="support" fusionPartner={fusionModel||null} id={escort.shipModelId||escort.originShipId} rarity={escort.supportRarity||escort.rarita||'Comune'} side={side} art={escortArtwork(escort,side,ASSET_ROOT)} name={cardTextName(escort)} pulse={escort.regenerationPulse?.ply===ply?escort.regenerationPulse.tick:fleetCues.some(q=>q.model===escort.shipModelId)?fleetCueNonce:weaponShots?.some(s=>s.fires)&&escort.shipModelId==='R01'?fleetCueNonce:escort.supportCharge}/>:reviewRisanestro3D&&escort.shipModelId==='N00'&&!escort.fused&&escort.supportRarity==='Comune'&&activeEscort(escort)?<Risanestro3D side={side} art={escortArtwork(escort,side,ASSET_ROOT)} name={cardTextName(escort)} healingPulse={escort.regenerationPulse?.ply===ply?escort.regenerationPulse:null}/>:<img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)} alt={cardTextName(escort)} draggable={false}/> }
+    {!reviewFleet3D&&fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
     <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
      kind="escort" alive={activeEscort(escort)}/>
@@ -585,7 +599,7 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false
+ bossPlanetId=null,bossSectorLevel=null,onResult,onExit,onBattleReady,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,reviewRisanestro3D=false,reviewEnemyDelayMs=680,reviewFleet3D=true,reviewAutoSacrifice=false,reviewArena="wide"
 }){
  useCardTextLocale();
  const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
@@ -594,6 +608,7 @@ export default function OfficialFleetBattle3D({
   structuredClone(initialBattle),Date.now()),error:''}:startSession(opts);
  const [session,setSession]=useState(newSession);
  const [battle,setBattle]=useState(session.battle);
+ const readyReported=useRef(false);useEffect(()=>{if(session.battle&&!readyReported.current){readyReported.current=true;onBattleReady?.();}},[session.battle]);
  const [selectedVital,setSelectedVital]=useState('weapons');
  const [selectedTarget,setSelectedTarget]=useState(null);
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
@@ -735,11 +750,14 @@ export default function OfficialFleetBattle3D({
   })).filter(entry=>entry.id):[];
   const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
   const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
-  setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+  const fx={counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
    selectedCards,
    weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
-   resolvedSides:result.battle.sides});
+   resolvedSides:result.battle.sides};
+  const robotMs=reviewFleet3D?robotFxDuration(fx):0;
+  const machineTail=reviewFleet3D?machineTailMs(result.events):0;
+  fx.machineStartAt=machineTail?Math.max(flow.durationMs,robotMs):0;setLastFx(fx);
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
   setShowBattleCommands(false);
@@ -750,8 +768,15 @@ export default function OfficialFleetBattle3D({
   resolutionTimeout.current=window.setTimeout(()=>{
    completeResolution(result);
    setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
-  },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
+  },Math.max(flow.durationMs,robotMs,selectedIndexes.length?2450:0,fx.machineStartAt+machineTail));
  }
+ // In isolated review only: exercise the genuine opponent sacrifice API so
+ // its animation can be recorded from the affected player's perspective.
+ useEffect(()=>{
+  if(!initialBattle||!reviewAutoSacrifice||battle?.turn!=='B'||battle?.phase!=='playing')return;
+  const candidate=livingSkillSupports(battle.sides.B,'sacrifice',battle.ply).find(e=>e.hp>=e.maxHp*.8);
+  if(!candidate)return;const timer=window.setTimeout(()=>{setBattle(current=>{const result=sacrificeIndependentFleetSupport(current,'B',candidate.id,Date.now());return result.ok?result.battle:current;});},12000);return()=>window.clearTimeout(timer);
+ },[battle?.ply,battle?.turn,battle?.phase,reviewAutoSacrifice]);
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
  useEffect(()=>{
   if(!battle||battle.phase!=='playing'||(battle.turn!=='B'&&!(initialBattle&&reviewAutoPlayer))||resolving)return;
@@ -762,7 +787,7 @@ export default function OfficialFleetBattle3D({
    if(result.ok){
     showResult(result);
    }else setMessage(result.reason);
-  },Math.max(680,(battle.sides[battle.turn].provisionalHandFrozenUntilMs||0)-Date.now()+30));
+  },Math.max(initialBattle?reviewEnemyDelayMs:680,(battle.sides[battle.turn].provisionalHandFrozenUntilMs||0)-Date.now()+30));
   return ()=>window.clearTimeout(id);
  },[battle?.ply,battle?.turn,battle?.phase,resolving]);
  useEffect(()=>{
@@ -1064,7 +1089,7 @@ export default function OfficialFleetBattle3D({
     }
    };
    setRewardDone(true);
-   if(gameMode!=='pvp')onResult?.(result,meta);
+   onResult?.(result,meta);
    onExit?.();
   }catch(e){submitting.current=false;setMessage('Ricompense non salvate: '+(e.message||'Riprova'));}
   finally{setBusy(false);}
@@ -1281,7 +1306,7 @@ export default function OfficialFleetBattle3D({
  const otherVisualCards=lastFx?.ordinaryCards||[];
  const otherShots=lastFx?.weaponShots||[];
  return <div className="es-math-scope live-viewport" ref={viewportRef} aria-busy={resolving}>
-  <div className="es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"
+  <div className={"es-root official-duel-3d live-root f3d-original-arena f3d-approved-layout"+(reviewFleet3D?" f3d-optimized-board":"")}
    style={{transform:'translate(-50%,-50%) scale('+scale+')',
     '--official-category-symbols':'url("'+ASSET_ROOT+'/fleet-ui/category-symbols.png")',
     '--live-special-back':'url("'+OFFICIAL_SPECIAL_FIXED_BACK+'")'}}>
@@ -1294,15 +1319,17 @@ export default function OfficialFleetBattle3D({
       current.scouting?.drawn===scouting.drawn?chooseScoutingCard(current,index,stamp):current);
     }}/>}
    <div className="space-back metal-arena live-background"  aria-hidden="true"
-    style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/arena_titanio_9x16.webp)'}}/>
-   {terrain&&TERRAIN_CATALOG[terrain]&&<div className="f3d-terrain-environment"
+    style={{backgroundImage:'url('+ASSET_ROOT+'/mathduel/'+(reviewFleet3D&&reviewArena==='wide'?'arena_titanio_wide_preview.webp':'arena_titanio_9x16.webp')+')'}}/>
+   {reviewFleet3D&&battle.bossId&&<BossArena3DBackdrop planetId={battle.bossId} wide={false}/>}
+   {reviewFleet3D&&<Terrain3D terrainId={terrain} active={!!terrainOverhaulProfile(terrain)}/>}
+   {terrain&&TERRAIN_CATALOG[terrain]&&(!reviewFleet3D||!terrainOverhaulProfile(terrain))&&<div className="f3d-terrain-environment"
     key={'terrain-'+terrain} data-terrain={terrain} aria-hidden="true"
     style={{'--f3d-terrain-image':TERRAIN_CATALOG[terrain].kind==='elemental'?
      'radial-gradient(ellipse at center, rgba(43,112,170,.18), transparent 75%)':
      'url("/assets/fleet-terrain-scenes/'+terrain+'.svg")'}}/>}
    <FleetOpponentConsole unit={enemy} ply={battle.ply} nickname={opponentNickname||battle.bossName||enemy.ships?.[0]?.name||'Avversario'}
     onInspect={vital=>setHelp({vital})}/>
-   <OriginalFleetFighter side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
+   <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='B'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
     selectedTarget={resolving&&(lastFx?.gravityActions?.length||lastFx?.lightActions?.length)?null:actualTarget} onSelectTarget={setSelectedTarget}
@@ -1317,9 +1344,39 @@ export default function OfficialFleetBattle3D({
     inspectEscort={setHelp}/>
    <div className="f3d-slot-field">
     <OriginalSpecialSlots side="B" contents={enemySlots} upgrades={enemy.exclusiveUpgrades} unit={enemy}/>
+    {reviewFleet3D&&<div className="f3d-enemy-robot-slots" role="group" aria-label="Robot Attack avversarie attive">
+     {projectMachineBerths(enemy,[],battle.ply).map((machine,slot)=>{
+      const faceId=machine?.sourceCardId,artwork=faceId?cardFacePath(faceId):null;
+      const turns=machine?.untilPly==null?null:Math.max(0,Math.ceil((machine.untilPly-battle.ply)/2));
+      return <button type="button" key={slot} className={'live-slot f3d-enemy-robot-slot'+(machine?' live-slot--occupied':'')} data-slot-role="robot"
+       data-fleet-enemy-weapon-slot={slot} data-fleet-weapon-side="B" data-card-id={faceId} data-remaining-turns={turns??undefined}
+       title={machine?(cardTextName(card(faceId))||machine.name)+(turns!=null?' · '+turns+' turni':''):'Robot Attack avversaria · slot '+(slot+1)}
+       aria-label={machine?(cardTextName(card(faceId))||machine.name)+(turns!=null?' · '+turns+' turni':''):'Robot Attack avversaria · slot '+(slot+1)}
+       onClick={()=>machine&&setHelp({machine,enemy:true})}>
+       <svg className="f3d-slot-frame" viewBox="0 0 58 87" preserveAspectRatio="none" aria-hidden="true">
+        <path className="f3d-slot-frame-corners" d="M15 3H6L3 6V15M43 3H52L55 6V15M55 72V81L52 84H43M15 84H6L3 81V72" fill="none" stroke="currentColor" strokeWidth="1.7"/>
+       </svg>
+       {artwork?<><img className="f3d-slot-art" src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:machine?<span className="f3d-card-fallback">{cardTextName(card(faceId))||machine.name}</span>:null}
+       {machine&&turns!=null&&<span className="f3d-robot-turns" aria-label={turns+' turni residui'}>{turns}T</span>}
+      </button>;
+     })}
+    </div>}
+
+    {reviewFleet3D&&<button type="button" className="live-slot f3d-shared-terrain" data-slot-role="terrain" data-terrain-active={!!terrain}
+     aria-label={terrain?'Terreno condiviso · '+readableTerrain:'Slot Terreno condiviso · libero'} title={terrain?readableTerrain:'Slot Terreno condiviso'}
+     onClick={()=>setHelp({terrainSlot:true})}>
+     <svg className="f3d-slot-frame" viewBox="0 0 58 87" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M5 1H53L57 5V82L53 86H5L1 82V5Z" fill="none" stroke="#77818a" strokeWidth=".8"/>
+      <path d="M15 3H6L3 6V15M43 3H52L55 6V15M55 72V81L52 84H43M15 84H6L3 81V72" fill="none" stroke="currentColor" strokeWidth="1.7"/>
+     </svg>
+     {terrain&&battle.terrain?.cardId&&cardFacePath(battle.terrain.cardId)?
+      <img className="f3d-slot-art" src={cardFacePath(battle.terrain.cardId)} alt="" onError={e=>e.currentTarget.style.visibility='hidden'}/>:
+      <svg className="f3d-terrain-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 46 22 19 33 36 42 24 59 46Z"/><path d="M22 19 25 29 29 27M42 24 46 34M5 51H59M13 57H51"/><circle cx="47" cy="13" r="6"/></svg>}
+     <small className="live-slot-role">{terrain?readableTerrain:'TERRENO'}</small>
+    </button>}
     <OriginalSpecialSlots side="A" contents={playerSlots} upgrades={player.exclusiveUpgrades} inspectTrap={setHelp} unit={player}/>
    </div>
-   <OriginalFleetFighter side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
+   <OriginalFleetFighter reviewFleet3D={reviewFleet3D} fleetCues={resolving?fleet3DCues(lastFx?.events,battle).filter(q=>q.who==='A'):[]} fleetCueNonce={lastFx?.nonce} reviewRisanestro3D={reviewRisanestro3D} side="player" unit={player} chosenCards={chosenTypes} ply={battle.ply}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='A'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
@@ -1338,9 +1395,11 @@ export default function OfficialFleetBattle3D({
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>
+   {reviewFleet3D&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
+   {reviewFleet3D&&<RobotAttack3DEffects fx={resolving?lastFx:null}/>}
    {resolving&&lastFx?.counterActions?.length>0&&<CounterBattleEffects key={'counter-'+lastFx.nonce} fx={lastFx}/>}
    {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.extraRevealIds?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
-    key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}
+    key={lastFx.nonce} shots={reviewFleet3D?[]:otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.ordinaryEvents}
     originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
     reviewCardFacePath={reviewCardFacePath}/>}
@@ -1363,14 +1422,15 @@ export default function OfficialFleetBattle3D({
      const artwork=faceId?(reviewCardFacePath?.(faceId)||cardFacePath(faceId)):null;
      const slotLabel='Slot Robot Attack '+(slot+1);
      const name=cardTextName(card(faceId))||machine?.name;
-     return <button type="button" key={slot} className="f3d-weapon-card" data-fleet-weapon-slot={slot}
+     return <button type="button" key={slot} className={'f3d-weapon-card'+(machine?' f3d-weapon-card--occupied':'')} data-fleet-weapon-slot={slot} data-fleet-weapon-side="A"
       title={name?slotLabel+' · '+name:slotLabel}
       aria-label={name?slotLabel+' · '+name:slotLabel}
       onClick={()=>machine&&setHelp({machine})}>
       {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Number(player.counterFrozenSlots?.[slot]||0)>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
        <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
-      <span className="f3d-weapon-label">Robot Attack {slot+1}</span>
+      {machine&&!machine.pending&&machine.untilPly!=null&&<span className="f3d-robot-turns">{Math.max(0,Math.ceil((machine.untilPly-battle.ply)/2))}T</span>}
+      {machine&&!artwork&&<span className="f3d-weapon-label">Robot Attack {slot+1}</span>}
      </button>;
     })}
    </div>
@@ -2207,7 +2267,7 @@ export default function OfficialFleetBattle3D({
     <button type="button" onClick={()=>setShowLog(false)}>CHIUDI</button>
     {battle.log.slice(-12).map((e,i)=><p key={i}>{fleetEventText(e)}</p>)}
    </div>}
-   {help&&<div className="f3d-escort-overlay" role="dialog" aria-label={help.rules?'Regole delle carte':help.boss?'Abilità del boss':help.trapId?'La tua trappola coperta':help.machine?'Macchina d’assalto':help.module?'Modulo montato':'Abilità scudiera'}>
+   {help&&<div className="f3d-escort-overlay" role="dialog" aria-label={help.terrainSlot?'Terreno condiviso':help.rules?'Regole delle carte':help.boss?'Abilità del boss':help.trapId?'La tua trappola coperta':help.machine?'Macchina d’assalto':help.module?'Modulo montato':'Abilità scudiera'}>
     <button type="button" onClick={()=>setHelp(null)} aria-label="Chiudi">×</button>
     {help.vital?<>
       <strong>{help.vital.name}</strong>
@@ -2218,7 +2278,11 @@ export default function OfficialFleetBattle3D({
        'Surriscaldamento: '+generatorCoolingOwnTurns(player)+' turni propri rimanenti':
       help.vital.status==='absent'?'Non installato':
       (help.vital.status==='off'?'FUORI USO':'ATTIVO')+' · '+help.vital.part?.hp+'/'+help.vital.part?.maxHp+' integrità'}</small>
-     </>:help.rules?<>
+     </>:help.terrainSlot?<>
+     <strong>{terrain?readableTerrain:'Terreno condiviso'}</strong>
+     <p>{terrain?cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description):'Nessuna carta Terreno attiva. Lo slot è unico e condiviso tra i due giocatori.'}</p>
+     {terrain&&<small>{battle.terrain?.expiresPly==null?'Attivo fino alla sostituzione':Math.max(0,battle.terrain.expiresPly-battle.ply)+' turni rimanenti'}</small>}
+    </>:help.rules?<>
      <strong>Regole delle carte</strong>
      {terrain&&<p><b>{readableTerrain}</b><br/>{cardTextDescription(TERRAIN_CATALOG[terrain],TERRAIN_CATALOG[terrain]?.description||TERRAIN_CATALOG[terrain]?.effectText)}</p>}
      {(battle.newGeneratorCombat?
