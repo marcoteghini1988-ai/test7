@@ -1,0 +1,40 @@
+name: Test 18 Strategy cards in official battle
+on:
+  push:
+    branches: [strategy-fourth-verify-20261204]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            public/assets/strategy-cards
+            public/assets/special-cards
+            public/assets/mathfleet
+            public/assets/mathduel
+            public/assets/deck-backs
+            public/assets/fleet-ui
+            public/assets/mother-machines/falco-binario
+            public/assets/mother-machines/vespa-di-vetro
+            public/assets/fleet-next-cards
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --test src/fleetNext/strategy*test.js src/strategyReviewScenario.test.js
+      - run: npm install --no-save --package-lock=false playwright-core
+      - run: |
+          ./node_modules/.bin/vite --host 127.0.0.1 > /tmp/vite.log 2>&1 &
+          sleep 3
+          node check-fourth.mjs || { tail -60 /tmp/vite.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Strategie-18-in-battaglia
+          path: shots

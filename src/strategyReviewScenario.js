@@ -1,3 +1,4 @@
+import {FOURTH_STRATEGY_IDS} from './strategyBattleTiming.js';
 import {createFleetNextBattle} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {card} from './fleetNext/rules.js';
@@ -10,7 +11,7 @@ const TERRAIN='ET-PLASMA-ATT-C';
 const CHARACTER='ex-c01-01';
 export const STRATEGY_REVIEW_CASES=Object.freeze([
  1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27,
- 28,29,30,31,32,33,'34-c','34-r','34-e','34-l'
+ 28,29,30,31,32,33,'34-c','34-r','34-e','34-l',...FOURTH_STRATEGY_IDS.map(id=>id.slice(9))
 ]);
 const baseDeck=Array.from({length:40},(_,i)=>[
  'strategy-01','strategy-03',WEAPON,OTHER_WEAPON][i%4]);
@@ -103,5 +104,14 @@ export function strategyReviewBattle(number){
  if(typeof number==='string'&&number.startsWith('34-'))foe.machines=[
   slotted(WEAPON,0,'review:suspended-weapon-a'),
   slotted(OTHER_WEAPON,1,'review:suspended-weapon-b')];
+ if(FOURTH_STRATEGY_IDS.includes(id)){
+  const n=Number(id.slice(9,11));
+  me.hand=[id,'strategy-39','strategy-01','strategy-39','strategy-07','strategy-05','strategy-28'];
+  foe.hand=[];foe.deck=Array(40).fill('strategy-01');
+  if(n===35||n===36)foe.defenses=[{id:n===35?'nx-c01-01':'nx-c01-04',
+   hidden:n===36,source:'covered',untilPly:6}];
+  if(n===37)foe.commander={id:'gen-216',source:'pilot',untilPly:6};
+  if(n===38){foe.energyPile=Array(4).fill(ENERGY);foe.elementalCharges={plasma:4}}
+ }
  return battle;
 }
