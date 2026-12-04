@@ -1,3 +1,4 @@
+import {eclipseArt,eclipseLines} from './fleetNext/sacrificialEclipse.js';
 import {phoenixArt,phoenixLines} from './fleetNext/energyPhoenix.js';
 import {nebulaArt,nebulaLines,nebulaRarity} from './fleetNext/nebulaShield.js';
 import {relayArt,relayLines,relayRarity} from './fleetNext/ionRelay.js';
@@ -14,6 +15,8 @@ import {lastGuard,eliovetroArt} from './fleetNext/eliovetro.js';
 const root=(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export default function SupportMachineCard({model,rarity='Comune'}){
  const it=useSyncExternalStore(subscribeCardTextLocale,getCardTextLocale,getCardTextLocale)==='it';
+ const eclipse=model==='L01';
+ if(eclipse)rarity='Leggendaria';
  const phoenix=model==='E03';
  if(phoenix&&rarity!=='Leggendaria')rarity='Epica';
  const nebula=model==='E01';
@@ -30,8 +33,16 @@ export default function SupportMachineCard({model,rarity='Comune'}){
  const bulwark=model==='C01';
  const prism=model==='C02';
  const raven=model==='C03';
- const art=phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
- const rows=phoenix?[
+ const art=eclipse?eclipseArt:phoenix?phoenixArt:nebula?nebulaArt:wolf?relayArt:bison?binariaArt:raven?cartasondaArt:prism?silentPrismArt:bulwark?eliovetroArt:risanestroArt;
+ const rows=eclipse?[
+  [451,122,it?'ECLISSE SACRIFICALE':'SACRIFICIAL ECLIPSE'],
+  [731,82,it?'LUCE':'LIGHT','#bcefff'],
+  [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
+  [3180,114,'HP '+supportHpAtLevel(5,level)],
+  [3443,92,it?'SACRIFICIO VOLONTARIO':'VOLUNTARY SACRIFICE','#bcefff'],
+  ...eclipseLines(it).map((line,i)=>[3578+113*i,93,line,i===3?'#ffd690':'#fff']),
+  [4248,102,(it?rarity:grade).toUpperCase()]
+ ]:phoenix?[
   [451,136,it?'FENICE ENERGETICA':'ENERGY PHOENIX'],
   [731,82,it?'FUOCO':'FIRE','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],

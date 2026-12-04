@@ -1,3 +1,4 @@
+import {eclipseArt} from './fleetNext/sacrificialEclipse.js';
 import {phoenixArt} from './fleetNext/energyPhoenix.js';
 import {nebulaArt} from './fleetNext/nebulaShield.js';
 import {relayArt} from './fleetNext/ionRelay.js';
@@ -21,6 +22,7 @@ function supportArtwork(id,side,assetRoot,rarity){
  if(model==='R02')return relayArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='E01')return nebulaArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  if(model==='E03')return phoenixArt(rarity,side==='enemy'?'front':'rear',assetRoot);
+ if(model==='L01')return eclipseArt(rarity,side==='enemy'?'front':'rear',assetRoot);
  const format=supportFormats.get(model);
  if(format)return `${assetRoot}/mathfleet/views/${side==='enemy'?'enemy_to_player':'player_to_enemy'}/${model}_complete.${format}`;
  const design=supportDesignFor(model);

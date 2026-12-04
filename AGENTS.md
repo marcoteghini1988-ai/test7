@@ -5,7 +5,7 @@
 Le 12 Madri e le 32 varianti usano solo le carte e le viste di
 motherMachineArt.js. Voltillery usa le viste approvate per tutte le rarità.
 Non ripristinare le vecchie scocche, nemmeno nei supporti o nella Home.
-I 13 supporti restano indipendenti. Tre usano temporaneamente i propri
+I 13 supporti restano indipendenti. Due usano temporaneamente i propri
 disegni di catalogo, due conservano le viste dedicate (C04, L02).
 Velo Risanestro (support-model-n00) usa le quattro carte e le otto viste approvate.
 La cura al secondo nel turno avversario è 0,06%, 0,10%, 0,15%, 0,20% degli HP massimi della Madre.
@@ -37,6 +37,11 @@ anche con doppioni o fusione. Nessuna inversione sui Robot Attack.
 Fenice Energetica (support-model-e03) usa due carte EN/IT e quattro viste.
 Alla prima distruzione crea carte Energia Comuni dell’elemento primario della
 Madre nello slot unico. Epica 130 HP, 2 carte. Leggendaria 180 HP, 4 carte.
+Eclisse Sacrificale (support-model-l01) usa la carta EN/IT e le viste del
+cervo di Luce. Leggendaria, 180 HP. SACRIFICA ORA si attiva solo su scelta
+durante i propri 30 secondi con almeno l’80% degli HP al tocco. Danno diretto
+immediato di base pari al 25% degli HP massimi della Madre nemica. Il timer
+prosegue. Passaggio e scadenza non attivano il sacrificio.
 Falce Spezzaterreni resta in sospeso.
 Conservare gli ID per i salvataggi e la sospensione delle 120 esclusive.
 
