@@ -3,6 +3,10 @@
 Non distribuire su main o rendere acquistabili le carte prima dell'approvazione dell'autore.
 Fonte: main al commit a6dffab185718d7b6fb1984f85489ffdf37636d3, più le modifiche isolate del ramo counter-preview.
 
+## Terza revisione - carta attivata sempre visibile
+
+L’autore ha approvato la direzione realistica degli effetti, ma ha richiesto di mostrare chiaramente ogni carta giocata/attivata. La sequenza pubblica mostra il fronte autentico della Counter per 1,5 secondi prima dell’effetto; quando il motore fornisce un ID pubblico di Robot Attack avversaria, il suo fronte reale è affiancato a quello Counter. Le coperte non si rivelano prima del trigger pubblico. Le pose e tutte le reazioni sono registrate nuovamente nella vera battaglia senza modificare i VFX approvati o le regole. I test browser verificano il caricamento delle carte reali e il canvas dipinto. Risultato: 13/13 pose e 13/13 reazioni con fronte reale caricato, sei reazioni accompagnate anche dal fronte della Robot Attack avversaria, 0 errori JavaScript o immagini mancanti. Tre video di revisione con 31 sequenze reali complessive: Fuoco (48,54 s), Ghiaccio–Terra (36,81 s), Vento–Ombra (41,21 s).
+
 ## Seconda revisione visuale - 4 dicembre 2026
 
 La prima versione sintetica delle animazioni è stata respinta dall’autore perché troppo schematica. Questa revisione sostituisce tutti e dieci gli effetti con compositing raster a particelle, materiali originali, texture di movimento, geometria ancorata alle sagome/slot reali, riflessi, luce di contatto e profondità. Fuoco: bruciatura volumetrica limitata sotto l’HUD; Ghiaccio: cristalli e brina sullo slot; Acqua: immersione della vera sagoma del Supporto; Fulmine: filamenti ramificati e luce sulla Centralina; Terra: barriera di basalto realistica con HP; Vento: turbolenza e deviazione del proiettile; Luce: scansione e vera carta rivelata; Gravità: lente e pressione sullo slot; Metallo: piastre in titanio renderizzate in 3D; Ombra: foschia e copia della vera sagoma che si dissolve al contatto. Le regole già confermate non cambiano. Il motore SFX usa il bus audio esistente e rispetta il mute.
@@ -18,7 +22,7 @@ La nuova registrazione ad alta risoluzione usa sempre viewport e video 720×1352
 
 ## Riproduzione del collaudo
 
-- `node --test src/counterSharedSlots.test.js src/fleetNextTrapUi.test.js src/counterCardPresentation.test.js src/counterElementalEffects.test.js src/counterBattleVisuals.test.js src/counterVfxAudio.test.js src/fleetNextFusionDenialTrap.test.js src/fleetNextOfficialGeneratorCombat.test.js`: 57 test mirati passati, 0 falliti (aggiunti test sequenzialità VFX e Foley).
+- `node --test src/counterSharedSlots.test.js src/fleetNextTrapUi.test.js src/counterCardPresentation.test.js src/counterElementalEffects.test.js src/counterBattleVisuals.test.js src/counterVfxAudio.test.js src/fleetNextFusionDenialTrap.test.js src/fleetNextOfficialGeneratorCombat.test.js`: 58 test mirati passati, 0 falliti (aggiunti test sequenzialità VFX e Foley).
 - `tsc -b`: superato.
 - `vite build` (build diretta): superato, 452 moduli; avviso preesistente di bundle grande. Il collaudo completo su main dopo il merge resta obbligatorio.
 - Anteprima browser: `vite --config vite.counter-review.config.mjs`, entry counter-review.html; scenario usa il motore e la vera plancia 3D mobile. `scripts/capture-counter-review.py` registra effettive giocate e reazioni del motore, non una simulazione grafica separata. Richiede Chromium/Playwright/ffmpeg e gli asset ufficiali nel checkout.

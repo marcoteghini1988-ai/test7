@@ -50,3 +50,12 @@ test('Mixed activation and contact events never overwrite one another in the VFX
  for(let i=1;i<s.actions.length;i++)assert.ok(s.actions[i].at>=s.actions[i-1].at+s.actions[i-1].duration);
  assert.ok(s.durationMs>=s.actions.at(-1).at+s.actions.at(-1).duration);
 });
+
+test('A public Counter source has a readable reveal before the material reaction; hidden/private events do not',()=>{
+ const e={kind:'counter-effect',family:'D15',element:'shadow',phase:'prevent',action:'illusion-hit',cardId:'counter-d15-l',who:'A',attackCardId:'robot'};
+ const s=counterVisualSequence([e,{...e,privateTo:'A'}],2400,[{cardId:'robot',who:'B',at:1200}]);
+ assert.equal(s.actions.length,1);
+ const a=s.actions[0];assert.equal(a.at,1200);assert.equal(a.revealMs,1500);
+ assert.equal(a.duration,a.revealMs+a.effectDuration);assert.equal(a.attackCardId,'robot');
+ assert.ok(s.durationMs>=a.at+a.duration);
+});

@@ -17,6 +17,10 @@ cases = [
  ("counter-d10-l","wall-damage"),("counter-d11-l","deflect"),("counter-d12-e","reveal"),
  ("counter-d13-l","seal"),("counter-d14-c","armor"),("counter-d15-l","illusion-hit"),
 ]
+def shown_card(event, expected):
+ face=event.locator('[data-counter-source-card="'+expected+'"]')
+ face.wait_for(state="visible",timeout=3000)
+ return face.evaluate("""e=>({source:e.dataset.counterSourceCard,trigger:e.querySelector('[data-trigger-card]')?.dataset.triggerCard||null,loaded:[...e.querySelectorAll('img')].every(im=>im.complete&&im.naturalWidth>0)})""")
 def main():
  p=argparse.ArgumentParser()
  p.add_argument("--url",default="http://127.0.0.1:5173")
@@ -50,22 +54,31 @@ def main():
     if card=="counter-d13-l":page.locator("[data-fleet-hand-index=\"1\"]").click()
     page.get_by_role("button",name="ESEGUI",exact=True).click()
     family=card.split("-")[1].upper()
-    active=page.locator('[data-counter-effect="'+family+'"][data-counter-action="activate"]')
+    active=page.locator('[data-counter-effect="'+family+'"][data-counter-action="activate"][data-counter-stage="card"]')
     active.wait_for(state="visible",timeout=30000)
-    page.wait_for_timeout(100)
+    activate_at=time.monotonic()-started
+    page.wait_for_timeout(150)
+    row["activationCardShown"]=shown_card(active,card)
+    extra_capture.append(("activation",activate_at))
     if not args.hq:page.screenshot(path=str(caseout/"activate.png"))
     if card=="counter-d08-e":
-     hide=page.locator('[data-counter-effect="D08"][data-counter-action="hide"]')
+     hide=page.locator('[data-counter-effect="D08"][data-counter-action="hide"][data-counter-stage="card"]')
      hide.wait_for(state="visible",timeout=20000);extra_capture.append(("hide",time.monotonic()-started))
     phase={"burn":"apply","freeze":"apply","restore":"release","shock":"apply","wall-damage":"prevent","deflect":"prevent","reveal":"reveal","seal":"apply","armor":"prevent","illusion-hit":"prevent"}[action]
     reaction=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"]')
-    reaction.wait_for(state="visible",timeout=50000)
+    card_stage=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"][data-counter-stage="card"]')
+    card_stage.wait_for(state="visible",timeout=50000)
     reaction_at=time.monotonic()-started
-    actual_canvas=reaction.locator("canvas.counter-real-canvas").element_handle(timeout=1800) if args.hq else None
+    page.wait_for_timeout(150)
+    row["reactionCardShown"]=shown_card(card_stage,card)
+    if not row["reactionCardShown"]["loaded"] or not row["activationCardShown"]["loaded"]:raise Exception("Actual Counter card image not loaded")
+    effect_stage=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"][data-counter-stage="effect"]')
+    effect_stage.wait_for(state="visible",timeout=5000)
+    actual_canvas=effect_stage.locator("canvas.counter-real-canvas").element_handle(timeout=1800) if args.hq else None
     page.wait_for_timeout(250 if args.hq else 100)
     if args.hq:
      # Do this before a high-DPI screenshot (encoding that can take longer than a reaction).
-     row["canvasPainted"]=actual_canvas.evaluate("""cv=>{const x=cv.getContext("2d"),d=x.getImageData(0,0,cv.width,cv.height).data; let n=0;for(let i=3;i<d.length;i+=64)if(d[i]>12)n++;return n;}""")
+     row["canvasPainted"]=actual_canvas.evaluate("""async cv=>{const x=cv.getContext("2d");let n=0;for(let frame=0;frame<9;frame++){const d=x.getImageData(0,0,cv.width,cv.height).data;n=0;for(let i=3;i<d.length;i+=64)if(d[i]>12)n++;if(n>=12)return n;await new Promise(r=>setTimeout(r,80));}return n;}""")
      if row["canvasPainted"]<12:raise Exception("Counter canvas did not paint a visible effect")
     page.screenshot(path=str(caseout/"reaction.png"))
     row["observed"]=True
@@ -80,9 +93,9 @@ def main():
      try:
       page.locator(".f3d-original-arena").wait_for(state="visible",timeout=5000)
       page.get_by_role("button",name=re.compile("^(ESEGUI|PASSA)$")).click(timeout=9000)
-      tick=page.locator('[data-counter-effect="D06"][data-counter-action="burn"][data-counter-phase="tick"]')
+      tick=page.locator('[data-counter-effect="D06"][data-counter-action="burn"][data-counter-phase="tick"][data-counter-stage="card"]')
       tick.wait_for(state="visible",timeout=20000);extra_capture.append(("tick",time.monotonic()-started))
-      page.wait_for_timeout(1000)
+      page.wait_for_timeout(3500)
      except Exception as e:row["tickCaptureError"]=str(e)
 
    except Exception as e:
@@ -95,15 +108,15 @@ def main():
     if video and row.get("verified"):
      source=video.path()
      clip=caseout/"reaction.mp4"
-     begin=max(0,reaction_at-(.65 if args.hq else 1.1))
+     begin=max(0,reaction_at-.25)
      try:
-      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(begin),"-i",source,"-t",("3.0" if args.hq else "2.5"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(clip)],check=True)
+      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(begin),"-i",source,"-t",("4.4" if args.hq else "4.0"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(clip)],check=True)
       row["clip"]=str(clip)
       # The video frame is captured while the actual effect is visible.
-      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",("1.25" if args.hq else "1.45"),"-i",str(clip),"-frames:v","1",str(caseout/"reaction-frame.png")],check=True)
+      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",("2.2" if args.hq else "2.1"),"-i",str(clip),"-frames:v","1",str(caseout/"reaction-frame.png")],check=True)
       for label,at in extra_capture:
        target=caseout/(label+".mp4")
-       subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(max(0,at-.45)),"-i",source,"-t",("2.5" if args.hq else "1.65"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(target)],check=True)
+       subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(max(0,at-.25)),"-i",source,"-t",("3.9" if args.hq else "3.5"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(target)],check=True)
        row[label+"Clip"]=str(target)
      except Exception as e:row["videoError"]=str(e)
     manifest.append(row)

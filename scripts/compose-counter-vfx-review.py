@@ -22,8 +22,8 @@ NAMES={
 def run(args):
  subprocess.run(args,check=True)
 def main():
- p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--out',default='Counter_Lotto1_VFX_realistici.mp4');args=p.parse_args()
- root=Path(args.directory).resolve();parts=root/'montage-hq';parts.mkdir(exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--out',default='Counter_Lotto1_VFX_realistici.mp4');p.add_argument('--part',choices=['all','1','2'],default='all');p.add_argument('--show-activation',action='store_true');args=p.parse_args()
+ root=Path(args.directory).resolve();parts=root/('montage-hq-'+args.part);parts.mkdir(exist_ok=True)
  rows=[]
  for f in root.glob('*/results.json'):rows+=json.loads(f.read_text())
  by={r['id']:r for r in rows}
@@ -32,13 +32,18 @@ def main():
  font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',25)
  small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17)
  clips=[];counter=0
- for cid,(title,subtitle) in NAMES.items():
+ for ix,(cid,(title,subtitle)) in enumerate(NAMES.items()):
+  if args.part=='1' and ix>=8:continue
+  if args.part=='2' and ix<8:continue
   r=by[cid]
   if not r.get('verified') or r.get('canvasPainted',0)<12 or r.get('pageErrors') or r.get('missingAssets') or r.get('unloadedImages'):
    raise RuntimeError(f'{cid} not fully validated: {r}')
   sequence=[]
+  if args.show_activation:
+   if not r.get('activationCardShown',{}).get('loaded') or not r.get('reactionCardShown',{}).get('loaded'):raise RuntimeError('Card face not verified: '+cid)
+   sequence.append(('activationClip','Carta giocata e primo effetto'))
   if 'hideClip' in r:sequence.append(('hideClip','Immersione del supporto'))
-  sequence.append(('clip',subtitle))
+  sequence.append(('clip','Attivazione: '+subtitle if args.show_activation else subtitle))
   if 'tickClip' in r:sequence.append(('tickClip','Danno al turno successivo'))
   for key,sub in sequence:
    path=Path(r[key]).resolve()

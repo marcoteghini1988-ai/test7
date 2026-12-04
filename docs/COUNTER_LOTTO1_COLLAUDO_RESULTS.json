@@ -1,8 +1,17 @@
 {
-  "source": "Official mobile battle preview, complete real raster VFX revision, live engine reactions. Not approved for main.",
+  "source": "Official mobile arena, realistic VFX approved direction, actual source card reveal revision pending approval.",
   "verified": 13,
   "total": 13,
-  "videoSeconds": 49.906667,
+  "allActivationCardsShown": true,
+  "allReactionCardsShown": true,
+  "pairedAttackCards": 6,
+  "revealMs": 1500,
+  "videoSeconds": [
+    48.54,
+    36.806667,
+    41.206667
+  ],
+  "actualSequences": 31,
   "sourceViewport": [
     720,
     1352
@@ -11,16 +20,22 @@
     720,
     1418
   ],
-  "fps": 30,
-  "actualSequences": 18,
-  "tickClips": 4,
-  "waterHideClips": 1,
   "cases": [
     {
       "id": "counter-d06-c",
       "reaction": "burn",
       "observed": true,
-      "canvasPainted": 3380,
+      "activationCardShown": {
+        "source": "counter-d06-c",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d06-c",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 3270,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -30,7 +45,17 @@
       "id": "counter-d06-r",
       "reaction": "burn",
       "observed": true,
-      "canvasPainted": 3598,
+      "activationCardShown": {
+        "source": "counter-d06-r",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d06-r",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 3474,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -40,7 +65,17 @@
       "id": "counter-d06-e",
       "reaction": "burn",
       "observed": true,
-      "canvasPainted": 3776,
+      "activationCardShown": {
+        "source": "counter-d06-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d06-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 3649,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -50,7 +85,17 @@
       "id": "counter-d06-l",
       "reaction": "burn",
       "observed": true,
-      "canvasPainted": 3922,
+      "activationCardShown": {
+        "source": "counter-d06-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d06-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 3896,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -60,7 +105,17 @@
       "id": "counter-d07-l",
       "reaction": "freeze",
       "observed": true,
-      "canvasPainted": 1464,
+      "activationCardShown": {
+        "source": "counter-d07-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d07-l",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 1411,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -70,7 +125,17 @@
       "id": "counter-d08-e",
       "reaction": "restore",
       "observed": true,
-      "canvasPainted": 2256,
+      "activationCardShown": {
+        "source": "counter-d08-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d08-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 2183,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -80,7 +145,17 @@
       "id": "counter-d09-l",
       "reaction": "shock",
       "observed": true,
-      "canvasPainted": 3449,
+      "activationCardShown": {
+        "source": "counter-d09-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d09-l",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 5527,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -90,7 +165,17 @@
       "id": "counter-d10-l",
       "reaction": "wall-damage",
       "observed": true,
-      "canvasPainted": 8851,
+      "activationCardShown": {
+        "source": "counter-d10-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d10-l",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 8853,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -100,7 +185,17 @@
       "id": "counter-d11-l",
       "reaction": "deflect",
       "observed": true,
-      "canvasPainted": 3851,
+      "activationCardShown": {
+        "source": "counter-d11-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d11-l",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 3609,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -110,7 +205,17 @@
       "id": "counter-d12-e",
       "reaction": "reveal",
       "observed": true,
-      "canvasPainted": 2386,
+      "activationCardShown": {
+        "source": "counter-d12-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d12-e",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 2376,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -120,7 +225,17 @@
       "id": "counter-d13-l",
       "reaction": "seal",
       "observed": true,
-      "canvasPainted": 2083,
+      "activationCardShown": {
+        "source": "counter-d13-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d13-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "canvasPainted": 2087,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -130,7 +245,17 @@
       "id": "counter-d14-c",
       "reaction": "armor",
       "observed": true,
-      "canvasPainted": 661,
+      "activationCardShown": {
+        "source": "counter-d14-c",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d14-c",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 606,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],
@@ -140,7 +265,17 @@
       "id": "counter-d15-l",
       "reaction": "illusion-hit",
       "observed": true,
-      "canvasPainted": 31783,
+      "activationCardShown": {
+        "source": "counter-d15-l",
+        "trigger": null,
+        "loaded": true
+      },
+      "reactionCardShown": {
+        "source": "counter-d15-l",
+        "trigger": "weapon-confirmed-plasma-nucleo",
+        "loaded": true
+      },
+      "canvasPainted": 31446,
       "unloadedImages": [],
       "verified": true,
       "pageErrors": [],

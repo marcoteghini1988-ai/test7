@@ -118,18 +118,37 @@ function MeasuredScene({event,persistent=false}){
   {!persistent&&<RevealedFace event={event} g={g}/>}
  </div>;
 }
+// Use the actual card face from the shared catalog, never a drawn substitute.
+// The opposing source is shown only when the authoritative event supplies a
+// public attackCardId. Never inspect the enemy hand or a face-down trap.
+function CounterActivationCard({event}){
+ const source=card(event.cardId),trigger=event.attackCardId&&event.attackCardId!==event.cardId?card(event.attackCardId):null;
+ if(!source)return null;
+ const reaction=event.phase!=='activate';
+ return <div className={'counter-activation-spotlight'+(trigger?' counter-activation-spotlight--pair':'')}
+  data-counter-source-card={source.id} role="img" aria-label={'Counter attivata: '+cardTextName(source)}>
+  <div className="counter-activation-heading">{reaction?'COUNTER ATTIVATA':'COUNTER GIOCATA'} · {event.who==='B'?'AVVERSARIO':'GIOCATORE'}</div>
+  {event.family==='D06'&&event.phase==='apply'&&!trigger&&<div className="counter-activation-context">ATTACCO DELLA MACCHINA MADRE AVVERSARIA</div>}
+  {event.family==='D06'&&event.phase==='tick'&&<div className="counter-activation-context">BRUCIATURA · {event.amount} HP</div>}
+  <div className="counter-activation-cards">
+   {trigger&&<div className="counter-activation-figure" data-trigger-card={trigger.id}><small>CARTA AVVERSARIA</small><div className="counter-activation-front"><FleetPileCardFace id={trigger.id}/></div><b>{cardTextName(trigger)}</b></div>}
+   <div className="counter-activation-figure"><small>{reaction?'RISPOSTA COUNTER':'CARTA COUNTER'}</small><div className="counter-activation-front"><FleetPileCardFace id={source.id}/></div><b>{cardTextName(source)}</b></div>
+  </div>
+ </div>;
+}
 export default function CounterBattleEffects({fx}){
- const events=fx?.counterActions||[],[active,setActive]=useState(-1);
+ const events=fx?.counterActions||[],[active,setActive]=useState(-1),[stage,setStage]=useState('card');
  useEffect(()=>{
-  setActive(-1);const stamp=fx?.startedAt??performance.now();
+  setActive(-1);setStage('card');const stamp=fx?.startedAt??performance.now();
   const elapsed=()=>performance.now()-stamp;
   const timers=events.flatMap((event,index)=>[
-   window.setTimeout(()=>setActive(index),Math.max(0,event.at-elapsed())),
+   window.setTimeout(()=>{setStage(event.revealMs?'card':'effect');setActive(index);},Math.max(0,event.at-elapsed())),
+   ...(event.revealMs?[window.setTimeout(()=>setStage('effect'),Math.max(0,event.at+event.revealMs-elapsed()))]:[]),
    window.setTimeout(()=>setActive(current=>current===index?-1:current),Math.max(0,event.at+event.duration-elapsed()))
   ]);return ()=>timers.forEach(window.clearTimeout);
  },[fx?.nonce]);
  const raw=events[active];
- useEffect(()=>{if(raw)playSound('counter-vfx-'+raw.family+'-'+raw.phase,0,0,.7,raw.duration/1400);},[raw]);
+ useEffect(()=>{if(raw&&stage==='effect')playSound('counter-vfx-'+raw.family+'-'+raw.phase,0,0,.7,(raw.effectDuration||raw.duration)/1400);},[raw,stage]);
  if(!raw)return null;
  let event=raw;
  if(raw.family==='D12'&&raw.phase==='reveal'&&!Number.isInteger(raw.actualSlot)){
@@ -137,11 +156,11 @@ export default function CounterBattleEffects({fx}){
   if(side&&id){const actualSlot=projectFleetSlots(side,[],owner,owner).findIndex(s=>s?.id===id);if(actualSlot>0)event={...raw,actualSlot};}
  }
  return <div key={fx.nonce+':'+active} className="counter-fx-event"
-  style={{'--counter-ms':event.duration+'ms'}}
-  data-counter-effect={event.family} data-counter-action={event.action} data-counter-phase={event.phase}
+  style={{'--counter-ms':(event.effectDuration||event.duration)+'ms','--counter-reveal-ms':(event.revealMs||0)+'ms'}}
+  data-counter-effect={event.family} data-counter-action={event.action} data-counter-phase={event.phase} data-counter-stage={stage}
   data-counter-owner={event.who} data-counter-target-side={event.targetWho} data-counter-target-kind={event.targetKind} data-counter-target-slot={event.targetSlot}
   role="status" aria-label={event.text||event.family+' '+event.action}>
-  <MeasuredScene event={event}/>
+  {stage==='card'?<CounterActivationCard event={event}/>:<MeasuredScene event={{...event,duration:event.effectDuration||event.duration}}/>}
  </div>;
 }
 // Persistent effects show only public state. Shadow never indicates the secret

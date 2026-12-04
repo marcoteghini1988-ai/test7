@@ -13,7 +13,9 @@ export function counterVisualSequence(events=[],offset=0,contacts=[]){
  let at=Math.max(0,offset),contactEnd=0;
  const used=new Map();
  const actions=events.filter(isCounterEvent).map(event=>{
-  const duration=counterEventDuration(event);
+  const effectDuration=counterEventDuration(event);
+  // Show the real source card before each public activation/reaction.
+  const revealMs=event.cardId?1500:0,duration=effectDuration+revealMs;
   let start=at,contact=null;
   if(event.attackCardId&&['apply','prevent','destroy'].includes(event.phase)){
    const list=contacts.filter(c=>c.cardId===event.attackCardId&&c.who===otherSide(event.who));
@@ -24,7 +26,7 @@ export function counterVisualSequence(events=[],offset=0,contacts=[]){
    }
   }
   if(!contact)at+=duration+90;
-  return {...event,at:start,duration,contact:contact?.at};
+  return {...event,at:start,duration,revealMs,effectDuration,contact:contact?.at};
  }).sort((a,b)=>a.at-b.at);
  // Never let two independent Counter reactions overwrite the same visible
  // canvas. Preserve exact contact timing whenever no earlier reaction occupies it.
