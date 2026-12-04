@@ -249,7 +249,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     {FUSION_SHIP_CARDS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>COUNTER · categoria unica</h3>
-   <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Primi due lotti approvati: 25 carte, 15 famiglie. Prezzi e valori soggetti al bilanciamento finale.</p>
+   <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Primi tre lotti approvati: 28 carte, 18 famiglie. Prezzi e valori soggetti al bilanciamento finale.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:7}}>
      {ALL_COUNTER_CARDS.map(genericCardTile)}
    </div>

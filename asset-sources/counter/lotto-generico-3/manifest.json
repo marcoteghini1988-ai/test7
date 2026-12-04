@@ -1,0 +1,20 @@
+{
+  "lot": "Generic Counter 3",
+  "illustrations": [
+    {
+      "name": "crossguard.png",
+      "sha256": "95b8737da7baf3955cfb6d1d26d71ed59c7407bbde199c6cf20f9b9e62a33458",
+      "description": "Original generated illustration, no text or logo."
+    },
+    {
+      "name": "replication.png",
+      "sha256": "c852881ecbcf01ef4068e790ca250d47434719c8461b8e582412c3a873a0a2e3",
+      "description": "Original generated illustration, no text or logo."
+    },
+    {
+      "name": "terraininterdiction.png",
+      "sha256": "9eeb59b7c9ce0a7569c751eae222c436dff65c643a39c6e5546d7da622033ef5",
+      "description": "Original generated illustration, no text or logo."
+    }
+  ]
+}

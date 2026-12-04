@@ -16,6 +16,7 @@ cases = [
  ("counter-d07-l","freeze"),("counter-d08-e","restore"),("counter-d09-l","shock"),
  ("counter-d10-l","wall-damage"),("counter-d11-l","deflect"),("counter-d12-e","reveal"),
  ("counter-d13-l","seal"),("counter-d14-c","armor"),("counter-d15-l","illusion-hit"),
+ ("counter-d03-e","cross-guard"),("counter-d18-l","replicate"),("counter-d19-e","terrain-interdict"),
  ("counter-d04-e","adapt"),("counter-d05-e","decay"),("counter-d05-l","decay"),
  ("counter-d17-c","progressive-deflect"),("counter-d17-r","progressive-deflect"),("counter-d17-e","progressive-deflect"),("counter-d17-l","progressive-deflect"),
  ("counter-d22-e","restrict"),("counter-d23-c","regenerate"),("counter-d23-r","regenerate"),("counter-d23-e","regenerate"),("counter-d23-l","regenerate"),
@@ -70,7 +71,7 @@ def main():
     if card=="counter-d08-e":
      hide=page.locator('[data-counter-effect="D08"][data-counter-action="hide"][data-counter-stage="card"]')
      hide.wait_for(state="visible",timeout=20000);extra_capture.append(("hide",time.monotonic()-started))
-    phase={"burn":"apply","freeze":"apply","restore":"release","shock":"apply","wall-damage":"prevent","deflect":"prevent","reveal":"reveal","seal":"apply","armor":"prevent","illusion-hit":"prevent","adapt":"prevent","decay":"prevent","progressive-deflect":"prevent","restrict":"apply","regenerate":"apply"}[action]
+    phase={"burn":"apply","freeze":"apply","restore":"release","shock":"apply","wall-damage":"prevent","deflect":"prevent","reveal":"reveal","seal":"apply","armor":"prevent","illusion-hit":"prevent","adapt":"prevent","decay":"prevent","progressive-deflect":"prevent","restrict":"apply","regenerate":"apply","cross-guard":"apply","replicate":"apply","terrain-interdict":"apply","steal-fusion":"apply"}[action]
     reaction=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"]')
     card_stage=page.locator('[data-counter-effect="'+family+'"][data-counter-action="'+action+'"][data-counter-phase="'+phase+'"][data-counter-stage="card"]')
     card_stage.wait_for(state="visible",timeout=50000)
@@ -94,6 +95,12 @@ def main():
     if missing or row["unloadedImages"]:raise Exception("Official assets missing: "+str(list(set(missing+row["unloadedImages"]))[:12]))
     row["verified"]=True
     page.wait_for_timeout(2000 if args.hq else 1100)
+    if family=="D18":
+     try:
+      page.locator('[data-counter-clone="true"]').wait_for(state="visible",timeout=10000)
+      row["physicalCloneVisible"]=True
+      page.wait_for_timeout(800)
+     except Exception as e:row["cloneError"]=str(e);row["verified"]=False
     if family=="D22" and args.opponent:
      try:
       first=page.locator('[data-fleet-hand-index="0"]');second=page.locator('[data-fleet-hand-index="1"]')
@@ -126,7 +133,7 @@ def main():
      clip=caseout/"reaction.mp4"
      begin=max(0,reaction_at-.25)
      try:
-      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(begin),"-i",source,"-t",("4.4" if args.hq else "4.0"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(clip)],check=True)
+      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(begin),"-i",source,"-t",("5.2" if family=="D18" else "4.4" if args.hq else "4.0"),"-an","-c:v","libx264","-preset","veryfast","-crf",("20" if args.hq else "23"),"-pix_fmt","yuv420p",str(clip)],check=True)
       row["clip"]=str(clip)
       # The video frame is captured while the actual effect is visible.
       subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",("2.2" if args.hq else "2.1"),"-i",str(clip),"-frames:v","1",str(caseout/"reaction-frame.png")],check=True)

@@ -201,7 +201,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    const fusionModel=escort.fused&&escort.fusionModelIds?.find(id=>id!==escort.shipModelId);
    const signature=FLEET_ELEMENTS[escort.element];
    const weaknesses=signature?.weakTo?.map(id=>FLEET_ELEMENTS[id].name).join(' e ');
-   return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
+   return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" data-counter-clone={escort.counterClone?'true':undefined} className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
     (counterSubmerged?' counter-submerged-support':'')+(escort.hp===0?' live-escort--lost':'')+(escort.fused?' f3d-escort--fused':'')+
     ((escort.nebulaHiddenUntilPly||0)>ply&&escort.hp>0&&!escort.destroyed?
      ' f3d-escort--veiled':'')+
@@ -1080,7 +1080,7 @@ export default function OfficialFleetBattle3D({
   target.parts.find(p=>!p.destroyed)?.id;
  const chosenTypes=chosenCards.map(i=>player.hand[i]).filter(Boolean);
  const unlimitedStrategies=chosenTypes.includes('strategy-40');
- const fusionCandidates=player.escorts.filter(e=>e.hp>0&&!e.destroyed&&!e.fused&&
+ const fusionCandidates=player.escorts.filter(e=>e.hp>0&&!e.destroyed&&!e.fused&&!e.counterClone&&
   (e.supportRarity?e.supportRarity==='Leggendaria':isMaxSupportLevel(e.supportLevel)));
  const actualFusionSlot=fusionCandidates.some(e=>e.slot===fusionSlot)?
   fusionSlot:fusionCandidates[0]?.slot??0;
@@ -1102,7 +1102,7 @@ export default function OfficialFleetBattle3D({
   targetChoices.find(t=>selectedTarget&&t.kind===selectedTarget.kind&&t.id===selectedTarget.id)||
   (bypass||!protectors.length?
    targetChoices.find(t=>t.kind==='part'&&t.id===(routePartId||actualVital)):null)||
-  (hologramDisplayEscorts(enemy,battle.ply)?targetChoices.find(t=>t.kind==='escort'):protectors[0])||targetChoices[0];
+  (hologramDisplayEscorts(enemy,battle.ply)?targetChoices.find(t=>t.kind==='escort'):protectors.find(t=>targetChoices.some(u=>u.id===t.id)))||targetChoices[0];
  const ownTargets=player.ships[0].parts.filter(p=>!p.destroyed&&p.hp>0);
  const actualOwnVital=ownTargets.find(p=>p.id===selectedOwnVital)?.id||
   [...ownTargets].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]?.id;

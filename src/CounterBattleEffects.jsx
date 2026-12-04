@@ -38,7 +38,7 @@ function measure(root,side,element,{hull=false}={}){
 }
 const fallback=side=>({x:225,y:side==='A'?525:265,w:115,h:90,art:null});
 function geometry(root,event){
- const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D22'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
+ const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D19','D22'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
  const findFleet=who=>root.querySelector('[data-fleet-side="'+who+'"]');
  const fleet=findFleet(side),sourceFleet=findFleet(owner);
  const target=event.targetKind==='escort'?Array.from(fleet?.querySelectorAll('[data-combat-kind="escort"]')||[])
@@ -124,7 +124,7 @@ function MeasuredScene({event,persistent=false}){
 // The opposing source is shown only when the authoritative event supplies a
 // public attackCardId. Never inspect the enemy hand or a face-down trap.
 function CounterActivationCard({event}){
- const source=card(event.cardId),trigger=event.attackCardId&&event.attackCardId!==event.cardId?card(event.attackCardId):null;
+ const source=card(event.cardId),trigger=event.borrowedCardId?card(event.borrowedCardId):event.attackCardId&&event.attackCardId!==event.cardId?card(event.attackCardId):event.terrainCardId?card(event.terrainCardId):null;
  if(!source)return null;
  const reaction=event.phase!=='activate';
  return <div className={'counter-activation-spotlight'+(trigger?' counter-activation-spotlight--pair':'')}
@@ -133,7 +133,7 @@ function CounterActivationCard({event}){
   {event.family==='D06'&&event.phase==='apply'&&!trigger&&<div className="counter-activation-context">ATTACCO DELLA MACCHINA MADRE {event.who==='B'?'DEL GIOCATORE':'AVVERSARIA'}</div>}
   {event.family==='D06'&&event.phase==='tick'&&<div className="counter-activation-context">BRUCIATURA · {event.amount} HP</div>}
   <div className="counter-activation-cards">
-   {trigger&&<div className="counter-activation-figure" data-trigger-card={trigger.id}><small>{event.who==='B'?'CARTA GIOCATORE':'CARTA AVVERSARIA'}</small><div className="counter-activation-front"><FleetPileCardFace id={trigger.id}/></div><b>{cardTextName(trigger)}</b></div>}
+   {trigger&&<div className="counter-activation-figure" data-trigger-card={trigger.id}><small>{event.borrowedCardId?'FUSIONE DAGLI SCARTI':event.terrainCardId?'TERRENO PRESENTE':event.who==='B'?'CARTA GIOCATORE':'CARTA AVVERSARIA'}</small><div className="counter-activation-front"><FleetPileCardFace id={trigger.id}/></div><b>{cardTextName(trigger)}</b></div>}
    <div className="counter-activation-figure"><small>{reaction?'RISPOSTA COUNTER':'CARTA COUNTER'}</small><div className="counter-activation-front"><FleetPileCardFace id={source.id}/></div><b>{cardTextName(source)}</b></div>
   </div>
  </div>;
@@ -141,7 +141,7 @@ function CounterActivationCard({event}){
 export default function CounterBattleEffects({fx}){
  const events=fx?.counterActions||[],[active,setActive]=useState(-1),[stage,setStage]=useState('card');
  useEffect(()=>{
-  for(const e of events){if(e.cardId)getImage(cardPreviewFacePath(e.cardId));if(e.attackCardId)getImage(cardPreviewFacePath(e.attackCardId));}
+  for(const e of events){if(e.cardId)getImage(cardPreviewFacePath(e.cardId));if(e.attackCardId)getImage(cardPreviewFacePath(e.attackCardId));if(e.borrowedCardId)getImage(cardPreviewFacePath(e.borrowedCardId));if(e.terrainCardId)getImage(cardPreviewFacePath(e.terrainCardId));}
   setActive(-1);setStage('card');const stamp=fx?.startedAt??performance.now();
   const elapsed=()=>performance.now()-stamp;
   const timers=events.flatMap((event,index)=>[

@@ -10,9 +10,9 @@ const fresh=()=>createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Epica',r
 const emit=(b,who,kind,text,detail)=>({who,kind,text,...detail});
 function activate(b,id){const d={id,source:id};b.sides.A.defenses.push(d);activateElementalCounter(b,'A',d,card(id).effectSpec,{},[],emit);return d;}
 function hit(b,unit,kind='part',amount=100){return counterPreventImpact(b,{who:'B'},[],emit,b.sides.A,kind,unit,amount);}
-test('12 approved variants across five generic families are catalogued correctly',()=>{
- assert.equal(GENERIC_COUNTER_CARDS.length,12);
- for(const c of GENERIC_COUNTER_CARDS){assert.equal(card(c.id),c);assert.equal(cardRole(c.id),'defense');assert.equal(validateEffectSpec(c.effectSpec),null);assert.equal(c.previewOnly,undefined);}
+test('15 approved variants across eight generic families are catalogued correctly',()=>{
+ const approved=GENERIC_COUNTER_CARDS.filter(c=>!c.previewOnly);assert.equal(approved.length,15);
+ for(const c of approved){assert.equal(card(c.id),c);assert.equal(cardRole(c.id),'defense');assert.equal(validateEffectSpec(c.effectSpec),null);assert.equal(c.previewOnly,undefined);}
 });
 test('Adaptive plating distinguishes targets and leaves each first hit unmodified',()=>{
  const b=fresh();activate(b,'counter-d04-e');b.ply=1;
