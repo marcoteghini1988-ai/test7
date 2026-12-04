@@ -33,9 +33,12 @@ test('Progressive deflection works only for the Mother, 1/2/3 hits, even with no
  }
 });
 test('Reactive regeneration heals every living machine once per new Robot Attack, capped at max',()=>{
- const b=fresh();activate(b,'counter-d23-c');b.ply=1;const m=b.sides.A.ships[0];m.hp=m.maxHp-100;
+ for(const [grade,heal] of [['c',10],['r',12],['e',15],['l',20]]){
+ const b=fresh();activate(b,'counter-d23-'+grade);b.ply=1;const m=b.sides.A.ships[0];m.hp=Math.round(m.maxHp/2);
  const before=m.hp;const events=[];counterRobotPlayed(b,'B','weapon-base-ionic-01',events,emit);
- assert.equal(m.hp,Math.min(m.maxHp,before+Math.round(m.maxHp*.1)));assert.equal(events[0].healedUnits.filter(e=>e.kind==='part').length,1);
+ assert.equal(m.hp,Math.min(m.maxHp,before+Math.round(m.maxHp*heal/100)));assert.equal(events[0].healedUnits.filter(e=>e.kind==='part').length,1);
+ m.hp=m.maxHp-1;counterRobotPlayed(b,'B','weapon-base-ionic-01',events,emit);assert.equal(m.hp,m.maxHp);
+ }
 });
 test('Restriction counts real editorial category (Energy, Strategy and Robot Attack differ)',()=>{
  let b=fresh();b.sides.A.hand=['counter-d22-e'];let r=resolveFleetNextTurn(b,'A',{cards:[0],pass:true},100);assert.ok(r.ok,r.reason);b=r.battle;

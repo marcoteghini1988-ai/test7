@@ -2,7 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {counterFamilyFromId,COUNTER_FAMILIES,otherSide} from './counterBattleVisuals.js';
 import {FleetPileCardFace} from './FleetDeckPiles.jsx';
 import {projectFleetSlots} from './fleetNext/battlePresentation.js';
-import {card} from './fleetNext/rules.js';
+import {card,cardPreviewFacePath} from './fleetNext/rules.js';
 import {cardTextName} from './cardTextPresentation.js';
 import {drawCounterVfxA,drawFrozenCounterSlot,COUNTER_VFX_A_ASSETS} from './counterVfxA.js';
 import {drawCounterVfxGeneric} from './counterVfxGeneric.js';
@@ -141,6 +141,7 @@ function CounterActivationCard({event}){
 export default function CounterBattleEffects({fx}){
  const events=fx?.counterActions||[],[active,setActive]=useState(-1),[stage,setStage]=useState('card');
  useEffect(()=>{
+  for(const e of events){if(e.cardId)getImage(cardPreviewFacePath(e.cardId));if(e.attackCardId)getImage(cardPreviewFacePath(e.attackCardId));}
   setActive(-1);setStage('card');const stamp=fx?.startedAt??performance.now();
   const elapsed=()=>performance.now()-stamp;
   const timers=events.flatMap((event,index)=>[

@@ -23,7 +23,7 @@ cases = [
 def shown_card(event, expected):
  face=event.locator('[data-counter-source-card="'+expected+'"]')
  face.wait_for(state="visible",timeout=3000)
- return face.evaluate("""e=>({source:e.dataset.counterSourceCard,trigger:e.querySelector('[data-trigger-card]')?.dataset.triggerCard||null,loaded:[...e.querySelectorAll('img')].every(im=>im.complete&&im.naturalWidth>0)})""")
+ return face.evaluate("""async e=>{const imgs=[...e.querySelectorAll('img')];for(let i=0;i<8&&!imgs.every(im=>im.complete&&im.naturalWidth>0);i++)await new Promise(r=>setTimeout(r,75));return {source:e.dataset.counterSourceCard,trigger:e.querySelector('[data-trigger-card]')?.dataset.triggerCard||null,loaded:imgs.every(im=>im.complete&&im.naturalWidth>0)};}""")
 def main():
  p=argparse.ArgumentParser()
  p.add_argument("--url",default="http://127.0.0.1:5173")

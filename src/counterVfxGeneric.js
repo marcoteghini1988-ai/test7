@@ -27,6 +27,23 @@ function progress(c,e,g,t,r){const z=g.ship,a=fade(t),sign=g.owner==='A'?-1:1;co
  if(e.action==='progressive-deflect'){const u=smooth(t),direction=z.x>225?-1:1;for(let i=0;i<30;i++){const v=clamp(u-i*.014);const x=z.x+direction*(v*v*160),y=z.y+sign*(z.h*.4+20*Math.sin(v*3.14)-55*v);const alpha=a*(1-i/30)*Math.max(.15,strength/100);glow(c,x,y,7+(1-v)*10,3,'174,207,255',alpha);}for(let i=0;i<28;i++)spark(c,z.x,z.y+sign*z.h*.4,t,'148,202,255',i,45);}
 }
 function restriction(c,e,g,t,r){const slots=g.allSlots?.length?g.allSlots:g.slots,a=fade(t);for(const [i,z] of slots.entries()){const u=smooth((t-i*.045)*3.5),w=z.w*.93,h=z.h*.18;plate(c,z.x-z.w*.25*(1-u),z.y-z.h*.39,w,h,-.04,'#efad61',a);plate(c,z.x+z.w*.25*(1-u),z.y+z.h*.39,w,h,.04,'#efad61',a);glow(c,z.x,z.y,13,9,'248,152,61',a*u*.55);}}
-function regen(c,e,g,t,r){const nodes=e.phase==='activate'?g.fleetUnits:e.healedUnits?g.fleetUnits.filter(z=>e.healedUnits.some(u=>u.kind===z.kind&&(u.kind==='part'||u.id===z.id))):[g.ship],a=fade(t),beam=asset(r,'photonic-volume');for(const z of nodes){const u=smooth(t),w=z.w*1.12,h=z.h*1.2;cell(c,beam,4,4,t*16,z.x,z.y+h*.38-h*u,w,h,Math.PI/2,a*.7);glow(c,z.x,z.y+h*.35-h*u,w*.52,h*.15,'64,255,134',a*.92);for(let i=0;i<46;i++){const life=(t*1.2+rnd(i,1))%1,x=z.x+(rnd(i,2)-.5)*w,y=z.y+h*.48-life*h;glow(c,x,y,2+rnd(i,4)*2,3,'74,255,148',a*Math.sin(life*Math.PI)*.85);}}}
+function regen(c,e,g,t,r){
+ const nodes=e.phase==='activate'?g.fleetUnits:e.healedUnits?g.fleetUnits.filter(z=>e.healedUnits.some(u=>u.kind===z.kind&&(u.kind==='part'||u.id===z.id))):[g.ship],a=fade(t);
+ for(const z of nodes){const u=smooth(t),w=z.w*1.10,h=z.h*1.14,scan=z.y+h*.45-h*u;
+  // Soft volumetric light, not an opaque rectangular sprite. Repair motes
+  // gather on material seams, rise and disappear into the actual hull.
+  glow(c,z.x,scan,w*.58,h*.23,'28,190,103',a*.72);
+  glow(c,z.x,scan,w*.48,4,'88,255,153',a*.92);
+  glow(c,z.x,z.y,w*.45,h*.46,'28,133,91',a*.35);
+  for(let i=0;i<90;i++){
+   const life=(t*1.2+rnd(i,1))%1,rad=(.14+.39*rnd(i,2))*(1-life*.45),angle=rnd(i,3)*Math.PI*2+life*.4;
+   const x=z.x+Math.cos(angle)*w*rad,y=z.y+h*.45-life*h+Math.sin(angle)*h*.12;
+   const v=a*Math.sin(life*Math.PI)**1.8;
+   glow(c,x,y,1.2+rnd(i,4)*2.2,2+rnd(i,8)*2,'64,255,140',v*.82);
+   if(i%5===0)glow(c,x,y,.75,1.1,'227,255,231',v*.95);
+  }
+  for(let i=0;i<9;i++){const q=smooth((t-i*.04)*1.55);glow(c,z.x+(rnd(i,4)-.5)*w*.62,z.y+(rnd(i,8)-.5)*h*.58,5,2.2,'173,255,198',a*Math.sin(q*Math.PI)*.9);}
+ }
+}
 const paints={D04:adaptive,D05:degrading,D17:progress,D22:restriction,D23:regen};
 export function drawCounterVfxGeneric(c,e,g,t,r){const fn=paints[e.family];if(fn&&g?.ship){c.save();try{fn(c,e,g,clamp(t),r);}finally{c.restore();}}}
