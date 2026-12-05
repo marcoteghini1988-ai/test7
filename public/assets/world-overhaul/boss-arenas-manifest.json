@@ -3,168 +3,264 @@
     "planetId": 1,
     "aspect": "wide",
     "file": "boss-1-wide.webp",
-    "calls": 29,
-    "tris": 15066
+    "calls": 106,
+    "tris": 245734,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "8444fd1a91b39d9662787ab4c799578781ed1fdc5abbf0e7580d9234538469a8"
   },
   {
     "planetId": 1,
     "aspect": "portrait",
     "file": "boss-1-portrait.webp",
-    "calls": 26,
-    "tris": 14562
+    "calls": 103,
+    "tris": 245230,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "dfd9e7ea9af04a32350cf4d2cc7aad09012771c2e439ca178a7e6fd9749d675f"
   },
   {
     "planetId": 2,
     "aspect": "wide",
     "file": "boss-2-wide.webp",
-    "calls": 24,
-    "tris": 15444
+    "calls": 85,
+    "tris": 259444,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "fd9f6d9ff250db8893cf8aa104f8079382c8b915b0a667362eb25c17f65d68d4"
   },
   {
     "planetId": 2,
     "aspect": "portrait",
     "file": "boss-2-portrait.webp",
-    "calls": 24,
-    "tris": 15444
+    "calls": 85,
+    "tris": 259444,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "9be416514107d2c881960e7d70d184b3731888ce136051af1a032bad2c6057aa"
   },
   {
     "planetId": 3,
     "aspect": "wide",
     "file": "boss-3-wide.webp",
-    "calls": 64,
-    "tris": 33232
+    "calls": 188,
+    "tris": 145728,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "33f64d9cfdf1f58eb145b86e9e198849904eacb5a5fb79cb06b97b4382251b87"
   },
   {
     "planetId": 3,
     "aspect": "portrait",
     "file": "boss-3-portrait.webp",
-    "calls": 44,
-    "tris": 30712
+    "calls": 166,
+    "tris": 142968,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "278d9af9fbf36c18d2c7e9a838bb954d42de2a1dce1ed7d19ac9e8ff5a4b38b7"
   },
   {
     "planetId": 6,
     "aspect": "wide",
     "file": "boss-6-wide.webp",
-    "calls": 38,
-    "tris": 54936
+    "calls": 128,
+    "tris": 187046,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "723ee88a07d6f6b8ad73736a3a57819657b514ffaf1332691db4a40316c129b0"
   },
   {
     "planetId": 6,
     "aspect": "portrait",
     "file": "boss-6-portrait.webp",
-    "calls": 27,
-    "tris": 53184
+    "calls": 117,
+    "tris": 185294,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "3f65fad033484deb868f05c80fdb85dbbcc516809402b1f1428386abee3661e7"
   },
   {
     "planetId": 7,
     "aspect": "wide",
     "file": "boss-7-wide.webp",
-    "calls": 24,
-    "tris": 81660
+    "calls": 103,
+    "tris": 329322,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "6bfdac8cb7c27ab5698c0b2ffd9bf1146a16eacd20a0dcb603408ba9c6495313"
   },
   {
     "planetId": 7,
     "aspect": "portrait",
     "file": "boss-7-portrait.webp",
-    "calls": 22,
-    "tris": 81528
+    "calls": 101,
+    "tris": 329190,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "86c6c9814e6fc624a5f3e8b5b9941089390bd53d315239d86733b627e7a9b148"
   },
   {
     "planetId": 8,
     "aspect": "wide",
     "file": "boss-8-wide.webp",
-    "calls": 37,
-    "tris": 29848
+    "calls": 126,
+    "tris": 171186,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "6ad44ca58cae35891a3abaa09bc500b469bedb7fbe8b767b8eaface1c7b0c7e3"
   },
   {
     "planetId": 8,
     "aspect": "portrait",
     "file": "boss-8-portrait.webp",
-    "calls": 32,
-    "tris": 28336
+    "calls": 121,
+    "tris": 169674,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "2d062facc279d1472a958fc821778517e562a9a905a73df80716b7929ef494cd"
   },
   {
     "planetId": 9,
     "aspect": "wide",
     "file": "boss-9-wide.webp",
-    "calls": 19,
-    "tris": 12804
+    "calls": 75,
+    "tris": 123446,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "4497175e27a370636748dd0c472d603cc9d8e959f2deb3eb0c84855782cc63d9"
   },
   {
     "planetId": 9,
     "aspect": "portrait",
     "file": "boss-9-portrait.webp",
-    "calls": 17,
-    "tris": 12508
+    "calls": 73,
+    "tris": 123150,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "176e692c144bdea043bbf42f89c36bed74f70e26b604e2fbe0c5af891ec0cdc7"
   },
   {
     "planetId": 11,
     "aspect": "wide",
     "file": "boss-11-wide.webp",
-    "calls": 24,
-    "tris": 14180
+    "calls": 87,
+    "tris": 118292,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "c08c45cc363465da35ae31d77cc4cacb5b65dc18cca293ada5c0576ad50bdb41"
   },
   {
     "planetId": 11,
     "aspect": "portrait",
     "file": "boss-11-portrait.webp",
-    "calls": 22,
-    "tris": 13884
+    "calls": 85,
+    "tris": 117996,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "a18536f7649eb0d30354b2d3b4c5b5568d60e01fbffab48d63b29637cc8b64c2"
   },
   {
     "planetId": 14,
     "aspect": "wide",
     "file": "boss-14-wide.webp",
-    "calls": 26,
-    "tris": 47616
+    "calls": 106,
+    "tris": 171422,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "398fcd57477ec2994c5f7f13e3734800d96294aa31dce81757fafe14155de7a6"
   },
   {
     "planetId": 14,
     "aspect": "portrait",
     "file": "boss-14-portrait.webp",
-    "calls": 23,
-    "tris": 47484
+    "calls": 103,
+    "tris": 171290,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "5de3a7a4534095aa3658f06a1c4fca0ecb4e20d91b27640b6e5dbc3181a05b48"
   },
   {
     "planetId": 17,
     "aspect": "wide",
     "file": "boss-17-wide.webp",
-    "calls": 25,
-    "tris": 28212
+    "calls": 100,
+    "tris": 202656,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "08d511869ab4416ecba3a21c27cb653ef5a09a0fb04d6cd8913ab834495b852e"
   },
   {
     "planetId": 17,
     "aspect": "portrait",
     "file": "boss-17-portrait.webp",
-    "calls": 22,
-    "tris": 27708
+    "calls": 97,
+    "tris": 202152,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "25ba8b83dabf5805ab798821fe45be9d34e2028c67c320159f07cdaebd473ce7"
   },
   {
     "planetId": 19,
     "aspect": "wide",
     "file": "boss-19-wide.webp",
-    "calls": 23,
-    "tris": 15550
+    "calls": 92,
+    "tris": 171170,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "9e1c5630a82583ea837b6c7898afefc67d6ceac4c4d9ac6fa78bad9d873711c9"
   },
   {
     "planetId": 19,
     "aspect": "portrait",
     "file": "boss-19-portrait.webp",
-    "calls": 22,
-    "tris": 15518
+    "calls": 91,
+    "tris": 171138,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "9e5f0b1467055e78b3d582bd6cbfe3f0ec319ab562209a4ce3e8300c32aca2ba"
   },
   {
     "planetId": 20,
     "aspect": "wide",
     "file": "boss-20-wide.webp",
-    "calls": 29,
-    "tris": 12344
+    "calls": 105,
+    "tris": 109436,
+    "upgrade": 2,
+    "width": 1400,
+    "height": 900,
+    "sha256": "157668893db6c29d29cb540a8a272eea50973d16d4a15af274fe2b62b9b865c5"
   },
   {
     "planetId": 20,
     "aspect": "portrait",
     "file": "boss-20-portrait.webp",
-    "calls": 27,
-    "tris": 12048
+    "calls": 103,
+    "tris": 109140,
+    "upgrade": 2,
+    "width": 840,
+    "height": 1493,
+    "sha256": "e9d0dfbc6d57ac676683f02d1d3a09e0bd0389ce73b069048b65307d56b103e0"
   }
 ]

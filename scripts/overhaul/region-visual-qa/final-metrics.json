@@ -1,0 +1,914 @@
+[
+  {
+    "calls": 180,
+    "triangles": 393842,
+    "detail": {
+      "version": 2,
+      "biome": "forest",
+      "identity": "loam",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 5,
+      "drawBatches": 8,
+      "arena": false
+    },
+    "planetId": 1,
+    "capture": "1-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 5.05
+  },
+  {
+    "calls": 198,
+    "triangles": 395158,
+    "detail": {
+      "version": 2,
+      "biome": "forest",
+      "identity": "loam",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 5,
+      "drawBatches": 8,
+      "arena": false
+    },
+    "planetId": 1,
+    "capture": "1-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 4.55
+  },
+  {
+    "calls": 106,
+    "triangles": 245734,
+    "detail": {
+      "version": 2,
+      "biome": "forest",
+      "identity": "loam",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 5,
+      "drawBatches": 26,
+      "arena": true
+    },
+    "planetId": 1,
+    "capture": "1-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 4.96
+  },
+  {
+    "calls": 103,
+    "triangles": 245230,
+    "detail": {
+      "version": 2,
+      "biome": "forest",
+      "identity": "loam",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 5,
+      "drawBatches": 26,
+      "arena": true
+    },
+    "planetId": 1,
+    "capture": "1-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 3.79
+  },
+  {
+    "calls": 167,
+    "triangles": 355644,
+    "detail": {
+      "version": 2,
+      "biome": "canyon",
+      "identity": "sandstone",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 4,
+      "drawBatches": 6,
+      "arena": false
+    },
+    "planetId": 2,
+    "capture": "2-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 4.57
+  },
+  {
+    "calls": 185,
+    "triangles": 356984,
+    "detail": {
+      "version": 2,
+      "biome": "canyon",
+      "identity": "sandstone",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 4,
+      "drawBatches": 6,
+      "arena": false
+    },
+    "planetId": 2,
+    "capture": "2-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 4.23
+  },
+  {
+    "calls": 85,
+    "triangles": 259444,
+    "detail": {
+      "version": 2,
+      "biome": "canyon",
+      "identity": "sandstone",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 4,
+      "drawBatches": 20,
+      "arena": true
+    },
+    "planetId": 2,
+    "capture": "2-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 5.42
+  },
+  {
+    "calls": 85,
+    "triangles": 259444,
+    "detail": {
+      "version": 2,
+      "biome": "canyon",
+      "identity": "sandstone",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 4,
+      "drawBatches": 20,
+      "arena": true
+    },
+    "planetId": 2,
+    "capture": "2-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 5.89
+  },
+  {
+    "calls": 213,
+    "triangles": 226242,
+    "detail": {
+      "version": 2,
+      "biome": "toxic",
+      "identity": "sludge",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 10,
+      "arena": false
+    },
+    "planetId": 3,
+    "capture": "3-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 6.17
+  },
+  {
+    "calls": 240,
+    "triangles": 229002,
+    "detail": {
+      "version": 2,
+      "biome": "toxic",
+      "identity": "sludge",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 10,
+      "arena": false
+    },
+    "planetId": 3,
+    "capture": "3-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 6.13
+  },
+  {
+    "calls": 188,
+    "triangles": 145728,
+    "detail": {
+      "version": 2,
+      "biome": "toxic",
+      "identity": "sludge",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 28,
+      "arena": true
+    },
+    "planetId": 3,
+    "capture": "3-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 3.57
+  },
+  {
+    "calls": 166,
+    "triangles": 142968,
+    "detail": {
+      "version": 2,
+      "biome": "toxic",
+      "identity": "sludge",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 28,
+      "arena": true
+    },
+    "planetId": 3,
+    "capture": "3-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 3.66
+  },
+  {
+    "calls": 185,
+    "triangles": 284814,
+    "detail": {
+      "version": 2,
+      "biome": "clock",
+      "identity": "slate",
+      "landmarks": 13,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 6,
+    "capture": "6-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 6.73
+  },
+  {
+    "calls": 216,
+    "triangles": 289438,
+    "detail": {
+      "version": 2,
+      "biome": "clock",
+      "identity": "slate",
+      "landmarks": 13,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 6,
+    "capture": "6-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.91
+  },
+  {
+    "calls": 128,
+    "triangles": 187046,
+    "detail": {
+      "version": 2,
+      "biome": "clock",
+      "identity": "slate",
+      "landmarks": 13,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 6,
+    "capture": "6-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 3.46
+  },
+  {
+    "calls": 117,
+    "triangles": 185294,
+    "detail": {
+      "version": 2,
+      "biome": "clock",
+      "identity": "slate",
+      "landmarks": 13,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 6,
+    "capture": "6-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.59
+  },
+  {
+    "calls": 176,
+    "triangles": 459612,
+    "detail": {
+      "version": 2,
+      "biome": "ionic",
+      "identity": "mineral",
+      "landmarks": 17,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 7,
+    "capture": "7-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 4.12
+  },
+  {
+    "calls": 197,
+    "triangles": 461148,
+    "detail": {
+      "version": 2,
+      "biome": "ionic",
+      "identity": "mineral",
+      "landmarks": 17,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 7,
+    "capture": "7-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 4.74
+  },
+  {
+    "calls": 103,
+    "triangles": 329322,
+    "detail": {
+      "version": 2,
+      "biome": "ionic",
+      "identity": "mineral",
+      "landmarks": 17,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 7,
+    "capture": "7-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 3.49
+  },
+  {
+    "calls": 101,
+    "triangles": 329190,
+    "detail": {
+      "version": 2,
+      "biome": "ionic",
+      "identity": "mineral",
+      "landmarks": 17,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 7,
+    "capture": "7-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.43
+  },
+  {
+    "calls": 178,
+    "triangles": 264420,
+    "detail": {
+      "version": 2,
+      "biome": "ocean",
+      "identity": "ocean",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 1,
+      "drawBatches": 8,
+      "arena": false
+    },
+    "planetId": 8,
+    "capture": "8-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.11
+  },
+  {
+    "calls": 211,
+    "triangles": 270260,
+    "detail": {
+      "version": 2,
+      "biome": "ocean",
+      "identity": "ocean",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 1,
+      "drawBatches": 8,
+      "arena": false
+    },
+    "planetId": 8,
+    "capture": "8-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.5
+  },
+  {
+    "calls": 126,
+    "triangles": 171186,
+    "detail": {
+      "version": 2,
+      "biome": "ocean",
+      "identity": "ocean",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 1,
+      "drawBatches": 26,
+      "arena": true
+    },
+    "planetId": 8,
+    "capture": "8-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.54
+  },
+  {
+    "calls": 121,
+    "triangles": 169674,
+    "detail": {
+      "version": 2,
+      "biome": "ocean",
+      "identity": "ocean",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 1,
+      "drawBatches": 26,
+      "arena": true
+    },
+    "planetId": 8,
+    "capture": "8-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 1.96
+  },
+  {
+    "calls": 162,
+    "triangles": 280580,
+    "detail": {
+      "version": 2,
+      "biome": "shadow",
+      "identity": "obsidian",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 6,
+      "arena": false
+    },
+    "planetId": 9,
+    "capture": "9-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.41
+  },
+  {
+    "calls": 181,
+    "triangles": 282180,
+    "detail": {
+      "version": 2,
+      "biome": "shadow",
+      "identity": "obsidian",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 6,
+      "arena": false
+    },
+    "planetId": 9,
+    "capture": "9-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.42
+  },
+  {
+    "calls": 75,
+    "triangles": 123446,
+    "detail": {
+      "version": 2,
+      "biome": "shadow",
+      "identity": "obsidian",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 20,
+      "arena": true
+    },
+    "planetId": 9,
+    "capture": "9-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.38
+  },
+  {
+    "calls": 73,
+    "triangles": 123150,
+    "detail": {
+      "version": 2,
+      "biome": "shadow",
+      "identity": "obsidian",
+      "landmarks": 18,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 20,
+      "arena": true
+    },
+    "planetId": 9,
+    "capture": "9-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 1.99
+  },
+  {
+    "calls": 171,
+    "triangles": 269360,
+    "detail": {
+      "version": 2,
+      "biome": "glacier",
+      "identity": "ice",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 11,
+    "capture": "11-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.83
+  },
+  {
+    "calls": 191,
+    "triangles": 271000,
+    "detail": {
+      "version": 2,
+      "biome": "glacier",
+      "identity": "ice",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 11,
+    "capture": "11-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.08
+  },
+  {
+    "calls": 87,
+    "triangles": 118292,
+    "detail": {
+      "version": 2,
+      "biome": "glacier",
+      "identity": "ice",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 21,
+      "arena": true
+    },
+    "planetId": 11,
+    "capture": "11-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.36
+  },
+  {
+    "calls": 85,
+    "triangles": 117996,
+    "detail": {
+      "version": 2,
+      "biome": "glacier",
+      "identity": "ice",
+      "landmarks": 22,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 21,
+      "arena": true
+    },
+    "planetId": 11,
+    "capture": "11-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.24
+  },
+  {
+    "calls": 172,
+    "triangles": 278746,
+    "detail": {
+      "version": 2,
+      "biome": "solar",
+      "identity": "sandstone",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 14,
+    "capture": "14-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.87
+  },
+  {
+    "calls": 196,
+    "triangles": 281222,
+    "detail": {
+      "version": 2,
+      "biome": "solar",
+      "identity": "sandstone",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 14,
+    "capture": "14-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.76
+  },
+  {
+    "calls": 106,
+    "triangles": 171422,
+    "detail": {
+      "version": 2,
+      "biome": "solar",
+      "identity": "sandstone",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 14,
+    "capture": "14-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.18
+  },
+  {
+    "calls": 103,
+    "triangles": 171290,
+    "detail": {
+      "version": 2,
+      "biome": "solar",
+      "identity": "sandstone",
+      "landmarks": 14,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 0,
+      "drawBatches": 29,
+      "arena": true
+    },
+    "planetId": 14,
+    "capture": "14-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.47
+  },
+  {
+    "calls": 181,
+    "triangles": 312988,
+    "detail": {
+      "version": 2,
+      "biome": "salvage",
+      "identity": "scrap",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 17,
+    "capture": "17-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.89
+  },
+  {
+    "calls": 200,
+    "triangles": 314328,
+    "detail": {
+      "version": 2,
+      "biome": "salvage",
+      "identity": "scrap",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 11,
+      "arena": false
+    },
+    "planetId": 17,
+    "capture": "17-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.74
+  },
+  {
+    "calls": 100,
+    "triangles": 202656,
+    "detail": {
+      "version": 2,
+      "biome": "salvage",
+      "identity": "scrap",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 27,
+      "arena": true
+    },
+    "planetId": 17,
+    "capture": "17-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 3.25
+  },
+  {
+    "calls": 97,
+    "triangles": 202152,
+    "detail": {
+      "version": 2,
+      "biome": "salvage",
+      "identity": "scrap",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 27,
+      "arena": true
+    },
+    "planetId": 17,
+    "capture": "17-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.78
+  },
+  {
+    "calls": 164,
+    "triangles": 327932,
+    "detail": {
+      "version": 2,
+      "biome": "lava",
+      "identity": "basalt",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 19,
+    "capture": "19-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.97
+  },
+  {
+    "calls": 186,
+    "triangles": 329360,
+    "detail": {
+      "version": 2,
+      "biome": "lava",
+      "identity": "basalt",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 19,
+    "capture": "19-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.97
+  },
+  {
+    "calls": 92,
+    "triangles": 171170,
+    "detail": {
+      "version": 2,
+      "biome": "lava",
+      "identity": "basalt",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 25,
+      "arena": true
+    },
+    "planetId": 19,
+    "capture": "19-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.71
+  },
+  {
+    "calls": 91,
+    "triangles": 171138,
+    "detail": {
+      "version": 2,
+      "biome": "lava",
+      "identity": "basalt",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 25,
+      "arena": true
+    },
+    "planetId": 19,
+    "capture": "19-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.56
+  },
+  {
+    "calls": 178,
+    "triangles": 269910,
+    "detail": {
+      "version": 2,
+      "biome": "prismatic",
+      "identity": "slate",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 20,
+    "capture": "20-region-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 3.01
+  },
+  {
+    "calls": 197,
+    "triangles": 271538,
+    "detail": {
+      "version": 2,
+      "biome": "prismatic",
+      "identity": "slate",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 7,
+      "arena": false
+    },
+    "planetId": 20,
+    "capture": "20-overview-upgraded",
+    "width": 560,
+    "height": 960,
+    "seconds": 2.73
+  },
+  {
+    "calls": 105,
+    "triangles": 109436,
+    "detail": {
+      "version": 2,
+      "biome": "prismatic",
+      "identity": "slate",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 25,
+      "arena": true
+    },
+    "planetId": 20,
+    "capture": "20-arena-wide",
+    "width": 1400,
+    "height": 900,
+    "seconds": 2.28
+  },
+  {
+    "calls": 103,
+    "triangles": 109140,
+    "detail": {
+      "version": 2,
+      "biome": "prismatic",
+      "identity": "slate",
+      "landmarks": 16,
+      "groundSurfaces": 1,
+      "upgradedSilhouettes": 2,
+      "drawBatches": 25,
+      "arena": true
+    },
+    "planetId": 20,
+    "capture": "20-arena-portrait",
+    "width": 840,
+    "height": 1493,
+    "seconds": 2.03
+  }
+]

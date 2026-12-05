@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import Village3D from '../../src/overhaul/Village3D.jsx';
 import Region3D from '../../src/overhaul/Region3D.jsx';
 import BossArena3DBackdrop from '../../src/overhaul/BossArena3DBackdrop.jsx';
-import {createBossArenaWorld} from '../../src/overhaul/worldGeometry.js';
+import {createBossArenaWorld} from '../../src/overhaul/worldBossArenas.js';
 const params=new URLSearchParams(location.search),mode=params.get('mode')||'village',planetId=Number(params.get('planetId')||1),wide=params.get('wide')!=='0';
 window.WORLD_QA_EVENTS=[];
 if(mode==='arena-render'){

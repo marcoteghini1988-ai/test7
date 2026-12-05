@@ -1,5 +1,6 @@
 {
   "usage": "Optional studio preview art only; in game character is GPU-skinned 3D model",
+  "sourceSHA256": "5e4b9150c5e65c8abc5afa153bb996b8c4bd328bd680cfa15deb07a4e1cc8823",
   "files": [
     {
       "file": "male-front.webp",
@@ -7,8 +8,8 @@
         660,
         920
       ],
-      "sha256": "8264d3c4df94c7989a50f605e28ee340c494338ebef38453b0e21725f0776c8e",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "23acfc4558a96a98b43adef157699ce358386f2a684203d6df69a47db2505cc1",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "male-rear.webp",
@@ -16,8 +17,8 @@
         660,
         920
       ],
-      "sha256": "dea1735c2c48d006a60ed107dd75172b1df0e973053c7ba2121b6081c51fc610",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "09fa5c947a351dbb6369a35f35d06e7687b46de0d0021e6647b2cdc68a1668ac",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "male-three-quarter.webp",
@@ -25,8 +26,8 @@
         660,
         920
       ],
-      "sha256": "3578edf9041f07314e1f44abc482fe453f255f747182c338dd07593ebaba062f",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "d989fc6571d82a5fb0eb8ef8f1bb4d4016ec16741bbc1bca4cb65daf6d720bee",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "male-portrait.webp",
@@ -34,8 +35,8 @@
         660,
         920
       ],
-      "sha256": "a3474ca9e469fb15523ae539428e75550d750f2517c9289903cefd5f883063ab",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "a3e42e227b68bab02777fc5d6f4f5cd2fa6ea9ae4a68c1c47ecfdc679b774c1d",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "female-front.webp",
@@ -43,8 +44,8 @@
         660,
         920
       ],
-      "sha256": "1adc7b0f4cf4812e331174264fd57ad9ae6fc01c024e40cb1ada224b7c90a73a",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "3e1e60a98a6ba70004d4e75ddaac2dddbec610c8586fa90c30520340a7dcd70c",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "female-rear.webp",
@@ -52,8 +53,8 @@
         660,
         920
       ],
-      "sha256": "b37de0ac01de3c91832f3b6a7cdf1e784bf09d1840499f43cadf6699eaad0c75",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "50c5ffb5e11c6a2b8037a976691878884cc6c494565d49ca204898f4ca1c645f",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "female-three-quarter.webp",
@@ -61,8 +62,8 @@
         660,
         920
       ],
-      "sha256": "8c6ae41958a3910d162b0dc48584bb12c1a91cc7f3938b35f95164840f9705ed",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "b61d9a9875e6410258fcdb094d23514693ab214dc3c140f8bef0ea5bf73166c2",
+      "source": "actual final WebGL 3D rig capture"
     },
     {
       "file": "female-portrait.webp",
@@ -70,8 +71,8 @@
         660,
         920
       ],
-      "sha256": "2fe3a94fb369249d851a5407c408faf48e1ccbb20213baab28fe48abe1fd94ee",
-      "source": "actual WebGL 3D rig capture"
+      "sha256": "d9b532690baf8e01fc3c38c83bb426e1f297c769a437f6ec5e6b4d248ae829fc",
+      "source": "actual final WebGL 3D rig capture"
     }
   ]
 }

@@ -28,6 +28,19 @@ export function createWorldAvatar(T,appearance='male'){
   t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;ownedTex.add(t);return t;
  }
  const weave=grain('woven',31),hide=grain('leather',82),brushed=grain('metal',17),pores=grain('skin',54);
+ // Neutral reflection gradient for alloy even in worlds without an HDRI.
+ // Small local procedural texture; only three metallic materials sample it.
+ function reflection(){
+  const w=64,h=32,d=new Uint8Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const v=y/(h-1),u=x/w,sky=Math.pow(Math.max(0,1-v),.65);
+   const soft=Math.exp(-Math.pow((u-.27)/.13,2)-Math.pow((v-.20)/.20,2));
+   const i=(y*w+x)*4;d[i]=Math.round(65+sky*114+soft*55);d[i+1]=Math.round(72+sky*129+soft*38);d[i+2]=Math.round(82+sky*132+soft*30);d[i+3]=255;
+  }
+  const tex=new T.DataTexture(d,w,h,T.RGBAFormat);tex.mapping=T.EquirectangularReflectionMapping;tex.colorSpace=T.SRGBColorSpace;tex.minFilter=T.LinearFilter;tex.magFilter=T.LinearFilter;tex.needsUpdate=true;ownedTex.add(tex);return tex;
+ }
+ const alloyEnvironment=reflection();
+
  function mat(name,color,metalness=.05,roughness=.75,other={}){
   const m=new T.MeshStandardMaterial({color,metalness,roughness,...other});m.name=name;ownedM.add(m);return m;
  }
@@ -38,12 +51,12 @@ export function createWorldAvatar(T,appearance='male'){
  iris=mat('Iris',female?'#455b4b':'#563c2b',0,.79),pupil=mat('Pupil','#191d1b',0,.77),
  hair=mat('Sculpted hair',female?'#2f1c1b':'#251f1b',.03,.81,{bumpMap:brushed,bumpScale:.0008}),
  hairHigh=mat('Hair strand highlights',female?'#482c28':'#39302a',.03,.83),
- cloth=mat('Woven expedition undersuit',female?'#17222c':'#132429',.02,.96,{bumpMap:weave,bumpScale:.0025,roughnessMap:weave}),
+ cloth=mat('Woven expedition undersuit',female?'#17222c':'#132429',.02,.96,{bumpMap:weave,bumpScale:.0025,roughnessMap:weave,emissive:female?'#17222c':'#132429',emissiveIntensity:.055}),
  clothShade=mat('Dark fabric panels',female?'#171b29':'#13202a',.02,.96,{bumpMap:weave,bumpScale:.0022}),
- fabric=mat('Tailored coat',female?'#3f2b48':'#244544',.04,.88,{bumpMap:weave,bumpScale:.0031,roughnessMap:weave}),
- armor=mat('Enamelled alloy armour',female?'#544661':'#2f5557',.66,.43,{roughnessMap:brushed,bumpMap:brushed,bumpScale:.001}),
- armorDark=mat('Armour bevel',female?'#352b48':'#223e43',.66,.48,{roughnessMap:brushed}),
- trim=mat('Brushed decorative metal',female?'#92794e':'#8d897c',.78,.50,{roughnessMap:brushed,bumpMap:brushed,bumpScale:.0006}),
+ fabric=mat('Tailored coat',female?'#3f2b48':'#244544',.04,.88,{bumpMap:weave,bumpScale:.0031,roughnessMap:weave,emissive:female?'#3f2b48':'#244544',emissiveIntensity:.055}),
+ armor=mat('Enamelled alloy armour',female?'#544661':'#2f5557',.66,.43,{roughnessMap:brushed,bumpMap:brushed,bumpScale:.001,envMap:alloyEnvironment,envMapIntensity:.8}),
+ armorDark=mat('Armour bevel',female?'#352b48':'#223e43',.66,.48,{roughnessMap:brushed,envMap:alloyEnvironment,envMapIntensity:.7}),
+ trim=mat('Brushed decorative metal',female?'#92794e':'#8d897c',.78,.50,{roughnessMap:brushed,bumpMap:brushed,bumpScale:.0006,envMap:alloyEnvironment,envMapIntensity:.8}),
  leather=mat('Utility leather',female?'#36262b':'#34271c',.04,.85,{bumpMap:hide,bumpScale:.0030,roughnessMap:hide}),
  rubber=mat('Boot sole', '#1b222a',.05,.92),
  seam=mat('Stitched piping',female?'#76616e':'#69817f',.05,.88,{bumpMap:weave,bumpScale:.001}),
