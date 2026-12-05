@@ -1,0 +1,77 @@
+{
+  "usage": "Optional studio preview art only; in game character is GPU-skinned 3D model",
+  "files": [
+    {
+      "file": "male-front.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "8264d3c4df94c7989a50f605e28ee340c494338ebef38453b0e21725f0776c8e",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "male-rear.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "dea1735c2c48d006a60ed107dd75172b1df0e973053c7ba2121b6081c51fc610",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "male-three-quarter.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "3578edf9041f07314e1f44abc482fe453f255f747182c338dd07593ebaba062f",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "male-portrait.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "a3474ca9e469fb15523ae539428e75550d750f2517c9289903cefd5f883063ab",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "female-front.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "1adc7b0f4cf4812e331174264fd57ad9ae6fc01c024e40cb1ada224b7c90a73a",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "female-rear.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "b37de0ac01de3c91832f3b6a7cdf1e784bf09d1840499f43cadf6699eaad0c75",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "female-three-quarter.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "8c6ae41958a3910d162b0dc48584bb12c1a91cc7f3938b35f95164840f9705ed",
+      "source": "actual WebGL 3D rig capture"
+    },
+    {
+      "file": "female-portrait.webp",
+      "dimensions": [
+        660,
+        920
+      ],
+      "sha256": "2fe3a94fb369249d851a5407c408faf48e1ccbb20213baab28fe48abe1fd94ee",
+      "source": "actual WebGL 3D rig capture"
+    }
+  ]
+}

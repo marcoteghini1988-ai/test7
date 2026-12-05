@@ -78,3 +78,26 @@
 @media(min-width:800px){.world3d-joystick{width:110px;height:110px;flex-basis:110px}.world3d-controls .world3d-dpad{bottom:118px}}
 
 .world3d-avatar-switch{right:auto;left:9px;bottom:9px}
+
+/* Full-screen world. Navigation belongs to the world, with contextual controls only. */
+.world3d.world3d-immersive{position:absolute;inset:0;padding:0;gap:0;height:100%;overflow:hidden;background:#182d35;isolation:isolate}
+.world3d-immersive .world3d-frame{position:absolute;inset:0;min-height:0;flex:none;border:none;border-radius:0;box-shadow:none}
+.world3d-immersive .world3d-stage{min-height:0}
+.world3d-immersive .world3d-header{position:absolute;top:var(--world-hud-top,49px);left:0;right:0;padding:15px 17px 22px;z-index:6;background:linear-gradient(#152529c9,#15252942 70%,transparent);pointer-events:none;color:#fff4d9}
+.world3d-immersive .world3d-header h1{font-family:Georgia,serif;font-size:clamp(22px,5vw,32px);text-shadow:0 2px 8px #000}
+.world3d-immersive .world3d-header small{color:#e7d4a4;text-shadow:0 1px 6px #000}
+.world3d-immersive .world3d-header-actions{pointer-events:auto}
+.world3d-immersive .world3d-header-actions button{background:#172e2ece;border-color:#d5bf8d;color:#fff0d2;font-size:12px}
+.world3d-immersive .world3d-tip{z-index:6;left:17px;top:calc(var(--world-hud-top,49px) + 82px);background:#182323a8;border-color:#dcc99b55;color:#fff5dc;max-width:75%;padding:6px 9px;font-size:11px}
+.world3d-immersive .world3d-avatar-switch{z-index:9;left:16px;bottom:max(20px,env(safe-area-inset-bottom));gap:5px}
+.world3d-immersive .world3d-avatar-switch button{background:#172e2ed9;border-color:#bda881;color:#fff3da;font-size:12px}
+.world3d-immersive .world3d-controls{bottom:max(20px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}
+.world3d-immersive .world3d-map-tag{font-size:11px!important;background:#192a27c7;border-color:var(--marker,#cfb175);min-height:26px;padding:5px 8px;text-shadow:0 1px 4px #000}
+.world3d-proximity{position:absolute;bottom:142px;left:50%;transform:translateX(-50%);z-index:9;max-width:90%;padding:10px 16px;border-radius:12px;background:#182a29e9;border:1px solid #ccb785;display:grid;gap:5px;color:#fff1d6;text-align:center;box-shadow:0 5px 20px #0005}
+.world3d-proximity small{font-size:11px;line-height:1.3}.world3d-proximity button{border:1px solid #cbb480;background:#6c5d3e;color:#fff2d8;font-size:12px;padding:8px;border-radius:8px}
+.world3d-map-overlay{position:absolute;z-index:10;left:12px;right:12px;bottom:138px;background:#172b2be8;backdrop-filter:blur(10px);border:1px solid #b29d70;border-radius:12px;padding:11px;display:grid;gap:7px;max-width:800px;margin:0 auto;box-shadow:0 5px 20px #0009}
+.world3d-map-overlay .world3d-destination-strip{max-width:100%;overflow-x:auto}
+.world3d-immersive .world3d-story{position:absolute;left:16px;top:calc(var(--world-hud-top,49px) + 95px);z-index:6;background:#192927cc;padding:7px 10px;max-width:min(75%,420px);border-radius:6px;pointer-events:none}
+.world3d-immersive .world3d-star-summary{position:absolute;right:16px;top:calc(var(--world-hud-top,49px) + 70px);z-index:7;background:#192927cc;padding:6px 9px;border-radius:6px;pointer-events:none}
+.world3d-immersive .world3d-star-summary span{display:none}
+.world3d-immersive .world3d-selection{position:absolute;bottom:141px;left:14px;right:14px;z-index:8;margin:0 auto;max-width:480px;min-height:0;max-height:28%;overflow:auto;background:#192927e8;border-color:#b29d70}

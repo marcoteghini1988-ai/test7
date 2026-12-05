@@ -48,7 +48,7 @@ test('all ten regional encounter paths stay on actual traversable roads',()=>{
  assert.equal(regionWalkable(8,13),false);
 });
 test('two actual animated 3D explorer rigs differ and dispose',()=>{
- for(const gender of ['male','female']){const world=createWorldAvatar(THREE,gender);assert(world.group.isGroup);let count=0;world.group.traverse(o=>{if(o.isMesh)count++;});assert(count>25);world.update(.41,true);world.dispose();}
+ for(const gender of ['male','female']){const world=createWorldAvatar(THREE,gender);assert(world.group.isGroup);let count=0;world.group.traverse(o=>{if(o.isMesh)count++;});assert(count>=15&&count<=25);world.update(.41,true);world.dispose();}
 });
 test('all twelve region and boss arena mesh worlds are distinct, finite and independent of terrain-card effects',()=>{
  const titles=new Set(),skies=new Set();

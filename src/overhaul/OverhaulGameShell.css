@@ -11,3 +11,19 @@
 .og-arena{overflow:auto;max-height:100%;min-height:0}.og-arena-mode{display:grid;gap:7px;background:#142f45;border:1px solid #456f8b;border-radius:10px;padding:10px}.og-arena-mode.selected{border-color:#76dce8;box-shadow:0 0 15px #65d8e431 inset}.og-arena-mode h2,.og-arena-mode p{margin:0;font-size:1rem}.og-arena-mode small{color:#b0cbdc;font-size:.78rem}
 .og-repair-lock{color:#ffd089;border:1px solid #bd7945;padding:8px;border-radius:7px;background:#462f25;font-size:.85rem}
 .og-review-toggle{padding:5px!important;font-size:15px!important;color:#ffd78d!important;border-color:#cfae6d!important}.og-review-banner{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 9px;background:#473b2a;border-bottom:1px solid #deba75;color:#ffe7ab;font-size:9px;font-weight:700;line-height:1.25;z-index:6}.og-review-banner button{font:inherit;color:#fff4d3;background:#746043;border:1px solid #e4c689;border-radius:5px;padding:5px;white-space:nowrap}.og-top{gap:4px!important}.og-top span{font-size:10px}.og-top button{padding:6px!important}
+
+.overhaul-game-shell.og-immersive{display:block;overflow:hidden;background:#203339}
+.og-immersive>.og-top{position:absolute;inset:0 0 auto;min-height:45px;z-index:18;background:linear-gradient(#102221ed,#102221a6);border:none;box-shadow:0 2px 12px #0002;padding:max(7px,env(safe-area-inset-top)) 12px 7px;gap:7px}
+.og-immersive>.og-review-banner{display:none}
+.og-immersive>.world3d{height:100%;overflow:hidden}
+.og-immersive .og-notice{bottom:148px;z-index:40}
+.og-world-modal{position:absolute;inset:0;z-index:25;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));background:#11201bb0;backdrop-filter:blur(5px);overscroll-behavior:contain}
+.og-world-modal-inner{position:relative;width:min(100%,680px);height:min(91dvh,850px);overflow:auto;background:#142728;border:1px solid #ccaf7a;border-radius:18px;box-shadow:0 12px 60px #0009}
+.og-world-modal-inner .ph-hub{height:auto;min-height:100%;max-height:none}
+.og-world-modal-inner .og-arena{max-height:none;margin:0 auto}
+.og-world-modal-inner>.og-modal-close{position:sticky;top:7px;left:calc(100% - 88px);z-index:15;background:#223f3f;color:#fff3d7;border:1px solid #bda978;border-radius:9px;font-size:12px;padding:8px 12px}
+.og-machine-inspect{min-height:70%;display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;padding:20px 22px;color:#e8d4b3}
+.og-machine-inspect small{letter-spacing:.12em;color:#ddb987;font-weight:750}.og-machine-inspect h1{margin:0;font-family:Georgia,serif}
+.og-inspect-model{width:min(100%,330px);height:min(43dvh,340px);display:grid;place-items:center;background:radial-gradient(ellipse,#486d65aa,#162e2c11 72%);border:1px solid #d1b98166;border-radius:17px}
+.og-inspect-model .fleet3d-model-slot{width:100%;height:100%}
+.og-machine-inspect button{background:#674f2d;color:#ffecd0;border:1px solid #ccab70;padding:12px 16px;border-radius:9px;font-weight:700}

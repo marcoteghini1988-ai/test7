@@ -1,5 +1,5 @@
-import {enrichVillage,enrichBiome} from './worldDetails.js';
-import {WORLD_BUILDINGS,VILLAGE_PORTALS,worldWaypoints,worldRegion} from './worldCatalog.js';
+import {enrichVillage,enrichBiome,createWarmVillageMaterials,buildWarmVillageLandmark,buildWarmVillagePortal,buildWarmVillageCottage,buildWarmVillageFountain,buildWarmVillageGarden,buildWarmVillageFurniture} from './worldDetails.js';
+import {WORLD_BUILDINGS,VILLAGE_PORTALS,VILLAGE_COTTAGES,VILLAGE_GARDENS,VILLAGE_FOUNTAINS,VILLAGE_FURNITURE,worldWaypoints,worldRegion} from './worldCatalog.js';
 
 const TAU=Math.PI*2;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -14,7 +14,7 @@ function workshop(T,name){
  }
  function geom(kind,segments=12){
   const key=kind+'/'+segments;if(geometries.has(key))return geometries.get(key);
-  const g=kind==='box'?new T.BoxGeometry(1,1,1):kind==='sphere'?new T.SphereGeometry(1,segments,Math.max(5,Math.floor(segments/2))):kind==='rock'?new T.IcosahedronGeometry(1,0):kind==='crystal'?new T.OctahedronGeometry(1,0):kind==='cone'?new T.ConeGeometry(1,1,segments):kind==='ring'?new T.TorusGeometry(1,.07,6,segments):kind==='disc'?new T.CylinderGeometry(1,1,1,segments):new T.CylinderGeometry(1,1,1,segments);
+  const g=kind==='gable'?new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-.5,0),new T.Vector2(.5,0),new T.Vector2(0,1)]),{depth:1,bevelEnabled:false,curveSegments:1}):kind==='box'?new T.BoxGeometry(1,1,1):kind==='sphere'?new T.SphereGeometry(1,segments,Math.max(5,Math.floor(segments/2))):kind==='rock'?new T.IcosahedronGeometry(1,0):kind==='crystal'?new T.OctahedronGeometry(1,0):kind==='cone'?new T.ConeGeometry(1,1,segments):kind==='ring'?new T.TorusGeometry(1,.07,6,segments):kind==='disc'?new T.CylinderGeometry(1,1,1,segments):new T.CylinderGeometry(1,1,1,segments);
   geometries.set(key,g);return g;
  }
  function object(g,m,parent=group){
@@ -130,102 +130,50 @@ function arch(W,x,z,accent,rank=1,locked=false){
  const co=mesh('crystal',glow,[0,3.48,0],[.27,.45,.27],[0,0,.12],p);co.userData.worldAnimated=true;animated.push(t=>{co.rotation.y=t*.8+rank;});
  for(let i=0;i<(rank-1)%3+1;i++)mesh('box',trim,[(i-(rank-1)%3/2)*.30,3.03,.18],[.18,.12,.15],[0,0,0],p);
 }
-function building(W,b){
- const {mesh,material,animated,part}=W,{id,x,z,accent}=b;const wall=material('#273b4c',{metalness:.5,roughness:.49}),trim=material('#9ba8aa',{metalness:.68}),dark=material('#101c2b',{metalness:.4}),glow=material(accent,{glow:1.1}),glass=material('#346480',{metalness:.4,roughness:.16}),roof=material('#536b78',{metalness:.65});
- const p=part([x,0,z]);
- mesh('box',dark,[0,.13,0],id==='command'?[4.8,.3,4.5]:[6,.3,5.5],[0,0,0],p);
- if(id==='arena'){
-  mesh('disc',wall,[0,1.55,0],[2.8,2.85,2.8],[0,0,0],p,10);
-  mesh('disc',dark,[0,3.04,0],[2.95,.28,2.95],[0,0,0],p,10);
-  mesh('cone',roof,[0,3.65,0],[2.65,1.2,2.65],[0,0,0],p,10);
-  mesh('ring',glow,[0,3.1,0],[2.7,2.7,1.9],[Math.PI/2,0,0],p,40);
-  for(let i=0;i<10;i++){const a=i*TAU/10;mesh('box',trim,[Math.cos(a)*2.65,1.55,Math.sin(a)*2.65],[.25,2.65,.25],[0,a,0],p);}
- }else if(id==='shop'){
-  mesh('box',wall,[0,1.5,0],[5.3,2.8,4.6],[0,0,0],p);
-  mesh('box',roof,[0,3.06,0],[5.6,.35,4.8],[0,0,0],p);
-  for(let i=-2;i<=2;i++){mesh('box',glass,[i*.89,1.65,2.33],[.75,1.48,.12],[0,0,0],p);mesh('box',glow,[i*.89,2.5,2.43],[.76,.10,.09],[0,0,0],p);}
-  for(let i=-2;i<=2;i++)mesh('box',i%2===0?glow:trim,[i*.94,2.83,2.62],[.93,.12,.70],[.2,0,0],p);
-  const card=mesh('box',glow,[0,3.85,0],[.86,1.17,.1],[0,.4,.21],p);card.userData.worldAnimated=true;animated.push(t=>card.rotation.y=t*.6);
- }else if(id==='hangar'){
-  mesh('box',wall,[0,1.4,0],[5.5,2.7,4.9],[0,0,0],p);
-  mesh('disc',roof,[0,2.72,0],[2.45,5.5,1.25],[0,0,Math.PI/2],p,10);
-  mesh('box',dark,[0,1.34,2.49],[3.6,2.15,.16],[0,0,0],p);
-  for(const s of [-1,1])mesh('box',glow,[s*1.87,1.4,2.6],[.10,2.28,.08],[0,0,0],p);
-  for(let i=-2;i<=2;i++)mesh('box',trim,[i*.81,1.3,2.6],[.75,2.0,.09],[0,0,0],p);
-  mesh('box',glow,[0,3.48,.75],[2.15,.12,.3],[0,0,0],p);
- }else if(id==='command'){
-  const bronze=material('#a48a51',{metalness:.73,roughness:.33}),gold=material('#e2c575',{metalness:.54,roughness:.28}),navGlass=material('#406e86',{metalness:.48,roughness:.20});
-  mesh('box',wall,[0,1.20,0],[4.4,2.25,4.1],[0,0,0],p);
-  mesh('box',bronze,[0,2.42,0],[4.65,.34,4.35],[0,0,0],p);
-  mesh('disc',wall,[0,3.03,0],[1.72,1.08,1.72],[0,0,0],p,8);
-  mesh('disc',bronze,[0,3.64,0],[1.93,.25,1.93],[0,0,0],p,8);
-  for(const s of [-1,1]){
-   mesh('box',bronze,[s*1.85,1.37,2.04],[.43,2.42,.46],[0,0,0],p);
-   mesh('box',navGlass,[s*1.19,1.35,2.12],[.72,1.26,.1],[0,0,0],p);
-   mesh('box',glow,[s*1.19,1.94,2.20],[.72,.09,.06],[0,0,0],p);
-   mesh('box',glow,[s*1.58,3.08,.94],[.10,.78,.14],[0,0,0],p);
-  }
-  const orbit=part([0,4.54,0],p);
-  orbit.userData.worldAnimated=true;
-  mesh('sphere',navGlass,[0,0,0],[.69,.69,.69],[0,0,0],orbit,24);
-  mesh('ring',gold,[0,0,0],[1.04,1.04,1.25],[.48,0,.30],orbit,48);
-  mesh('ring',glow,[0,0,0],[.83,.83,.7],[-.6,.7,.08],orbit,40);
-  for(let n=0;n<5;n++){const a=n*TAU/5;mesh('crystal',glow,[Math.sin(a)*1.03,Math.cos(a)*1.03,0],[.12,.18,.12],[0,0,a],orbit);}
-  animated.push(t=>{orbit.rotation.y=t*.16;});
-  mesh('box',glow,[0,2.13,2.12],[1.95,.12,.10],[0,0,0],p);
- }else{
-  mesh('box',wall,[0,1.35,0],[5.2,2.7,4.5],[0,0,0],p);
-  mesh('cone',roof,[0,3.25,0],[3.15,1.3,2.9],[0,Math.PI/4,0],p,4);
-  for(const s of [-1,1]){mesh('box',trim,[s*1.92,1.38,2.28],[.55,2.68,.45],[0,0,0],p);mesh('box',glass,[s*1.1,1.55,2.29],[.66,1.12,.1],[0,0,0],p);}
-  const emblem=mesh('crystal',glow,[0,4.09,0],[.43,.57,.43],[0,0,.12],p);emblem.userData.worldAnimated=true;animated.push(t=>emblem.rotation.y=t*.9);
- }
- // Entrance and lit threshold, common identifiable navigation affordance.
- const doorZ=id==='command'?2.10:2.75;
- mesh('box',dark,[0,1.03,doorZ],[1.38,1.95,.16],[0,0,0],p);
- mesh('box',glow,[0,2.10,doorZ+.11],[1.60,.14,.11],[0,0,0],p);
- mesh('box',trim,[0,.19,doorZ+.44],[2.65,.26,1.25],[0,0,0],p);
-}
 function finishGround(world,extra){const dispose=world.dispose;world.dispose=()=>{dispose();extra.dispose();};return world;}
 
 export function createVillageWorld(T,{isPortalUnlocked=()=>false}={}){
- const W=workshop(T,'Village: Nexus of the twelve regions'),r=random(20261204);
- const ground=groundSurface(W,{ground:'#4e6d5a',seed:18,width:58,depth:70,centerZ:-5,flatZone:21});
- const {mesh,material,part,animated}=W;
- const stone=material('#667d7b',{roughness:.84}),trim=material('#334c4e',{metalness:.4}),glow=material('#92e1d4',{glow:.6});
- // Navigable central terrace and branching paved roads.
- mesh('box',trim,[0,.01,2],[9.8,.17,14.6]);mesh('box',stone,[0,.1,2],[9.3,.12,14.1]);
- const pavers=[stone,material('#6d8281',{roughness:.88}),material('#627777',{roughness:.88}),material('#748685',{roughness:.9})];
- for(let x=-4;x<=4;x++)for(let z=-4;z<=8;z++)mesh('box',pavers[(x*x+z*z+x*z+25)%4],[x,.171,z],[.95,.045,.95]);
- road(W,[[0,11],[0,-2.1]],'#798c87','#95dbcb',2.7);
- for(const s of [-1,1])road(W,[[0,-2.1],[s*3.6,-2.1],[s*3.6,-8.2],[0,-9.5]],'#798c87','#95dbcb',2.15);
- road(W,[[0,-9.5],[0,-20]],'#798c87','#95dbcb',2.7);
- road(W,[[-8,10],[0,10],[8,10]],'#798c87');road(W,[[-8,0],[0,0],[8,0]],'#798c87');
- for(const z of [-10,-14.25,-18.5])road(W,[[-10,z],[0,z],[10,z]],'#718581','#b8bffb',2.3);
- for(const b of WORLD_BUILDINGS)building(W,b);
- for(const p of VILLAGE_PORTALS)arch(W,p.x,p.z,p.accent,p.order,!isPortalUnlocked(p.id));
- // Fountain in central plaza: stone basins, sculpted water sphere and luminous falling jets.
- const basin=material('#263b49',{metalness:.67}),water=material('#4fcae6',{roughness:.12,metalness:.28,opacity:.68});
- mesh('disc',basin,[0,.27,3.3],[1.75,.48,1.75],[0,0,0],undefined,32);
- mesh('disc',water,[0,.53,3.3],[1.45,.09,1.45],[0,0,0],undefined,32);
- const fp=part([0,.62,3.3]);mesh('cone',stone,[0,.5,0],[.46,1.0,.46],[0,0,Math.PI],fp);
- mesh('sphere',water,[0,1.17,0],[.58,.58,.58],[0,0,0],fp,18);
- for(let i=0;i<8;i++){const a=i*TAU/8;const jet=mesh('sphere',glow,[Math.cos(a)*.65,.82,Math.sin(a)*.65],[.05,.36,.05],[.35*Math.cos(a),0,-.35*Math.sin(a)],fp,8);jet.userData.worldAnimated=true;animated.push(t=>{jet.position.y=.76+.14*Math.sin(t*4+i);});}
- for(let i=0;i<14;i++){const z=-20+i*2.5;lantern(W,-3.8,z,'#91e3d9');lantern(W,3.8,z,'#91e3d9');}
- // Pocket gardens are outside collision-safe roads and soften the steel plaza.
- const soil=material('#273d34',{roughness:.98}),bench=material('#9c7951',{roughness:.82});
- for(const s of [-1,1])for(const z of [-6.7,3.4,11.8]){
-  const x=s*5.2;
-  mesh('disc',trim,[x,.15,z],[.72,.32,.72],[0,0,0],undefined,8);
-  mesh('disc',soil,[x,.335,z],[.60,.07,.60],[0,0,0],undefined,8);
-  trees(W,x,z,1.15,'#3c7750',Math.round(z*10)+64);
- }
- for(const s of [-1,1]){mesh('box',bench,[s*2.75,.38,5.05],[1.65,.13,.42]);mesh('box',trim,[s*2.75,.15,5.05],[1.45,.38,.29]);mesh('box',bench,[s*2.75,.65,4.85],[1.65,.39,.10]);}
- for(let i=0;i<76;i++){const x=(r()<.5?-1:1)*(12.8+r()*10),z=-23+r()*43;trees(W,x,z,1.0+r()*1.25,i%4===0?'#497a63':'#305640',i+15);}
- for(let i=0;i<31;i++){const x=(r()<.5?-1:1)*(18+r()*9),z=-31+r()*54;mesh('rock',material(i%3===0?'#79918a':'#5a6d69'),[x,.0,z],[2+r()*2,2.5+r()*4,2+r()*3],[r(),r()*TAU,r()]);}
- // Outer rail with columns encircles the accessible settlement.
- for(const sx of [-1,1])for(let i=0;i<13;i++){const z=-23+i*3;mesh('box',trim,[sx*12.6,.44,z],[.19,.9,.19]);mesh('box',trim,[sx*12.6,.70,z+1.4],[.11,.15,2.8]);}
- enrichVillage(W,WORLD_BUILDINGS);
- return finishGround(W.finalize(),ground);
+ const W=workshop(T,'Village: Warm artisan borough'),r=random(2911),A=createWarmVillageMaterials(W);
+ const {mesh,custom,part}=W;
+ // Original approved warm ground texture extends underneath the entire place.
+ const groundGeo=new T.PlaneGeometry(70,70,24,24);groundGeo.rotateX(-Math.PI/2);groundGeo.translate(0,-.15,-7.5);
+ const gp=groundGeo.attributes.position,uv=groundGeo.attributes.uv;
+ for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i);const edge=Math.max(0,Math.abs(x)-24,Math.abs(z+7.5)-26);gp.setY(i,-.15+Math.min(1,edge*.13)*(Math.sin(x*.44+z*.21)*.5-.45));uv.setXY(i,x/5,z/5);}
+ groundGeo.computeVertexNormals();custom(groundGeo,A.ground);
+ // One merged road geometry with softly rounded masonry courts. UVs remain
+ // continuous in world-space; no glowing strips or rectangular road grid.
+ const paths=[{w:3.1,pts:[[0,18],[.1,12],[-.1,7.0],[0,-2.1],[-.6,-5.5]]},{w:2.65,pts:[[-24,13],[-15,13.2],[-10,13.45],[-4,10.6],[1,10.8],[9,10.85],[16.5,12],[24,11.5]]},{w:2.6,pts:[[-24,-.1],[-12,-.1],[-6,1.1],[-1.8,1],[4.5,-.8],[12,-2.35],[18.5,-1.8],[24,-2.4]]},{w:2.7,pts:[[-12,-.1],[-7,-3],[-5.0,-7.0],[-5,-13],[0,-15.6],[5,-13],[5,-7],[9,-3],[12,-2.35]]},{w:3.1,pts:[[0,-15.6],[0,-19.2],[1,-25.3],[0,-32.2]]},{w:2.9,pts:[[-19,-16.35],[-13.5,-16.35],[-4.5,-16.35],[4.5,-16.35],[13.5,-16.35],[19,-16.35]]},{w:2.9,pts:[[-19,-22.35],[-13.5,-22.35],[-4.5,-22.35],[4.5,-22.35],[13.5,-22.35],[19,-22.35]]},{w:2.9,pts:[[-19,-28.35],[-13.5,-28.35],[-4.5,-28.35],[4.5,-28.35],[13.5,-28.35],[19,-28.35]]},{w:2.1,pts:[[-13.5,-16.35],[-13.5,-22.35],[-13.5,-28.35]]},{w:2.1,pts:[[13.5,-16.35],[13.5,-22.35],[13.5,-28.35]]},{w:1.8,pts:[[-20,16],[-16.0,12.8],[-16,5.8],[-17,-4],[-17.4,-11.6],[-19,-16.35]]},{w:1.8,pts:[[20,17],[18.5,11],[17,4],[18,-4],[18,-12],[19,-16.35],[19,-27]]}];
+ const courts=[{x:0,z:3.3,rx:4.8,rz:5.6},{x:0,z:-5.0,rx:3.1,rz:2.0},{x:-10,z:13.45,rx:3.1,rz:1.7},{x:9,z:10.85,rx:3.0,rz:1.7},{x:-12,z:-.1,rx:3.2,rz:1.65},{x:12,z:-2.35,rx:3.2,rz:1.85},{x:-15.7,z:6.6,rx:2.3,rz:2.25},{x:15.7,z:-11.7,rx:2.1,rz:2.1}];
+ const dist=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);};
+ // Seamless rounded alpha masks (bilinear sampling), not grid-step polygons.
+ // The old approved texture is still tiled in world-space along the road.
+ const masks=[],layerMaterials=[],texCount=512,maskRGBA=fn=>{const data=new Uint8Array(texCount*texCount*4);for(let py=0;py<texCount;py++)for(let px=0;px<texCount;px++){const x=-24+48*px/(texCount-1),z=18-51*py/(texCount-1),val=Math.round(clamp(fn(x,z),0,1)*255),idx=(py*texCount+px)*4;data[idx]=data[idx+1]=data[idx+2]=val;data[idx+3]=255;}const tx=new T.DataTexture(data,texCount,texCount,T.RGBAFormat);tx.minFilter=tx.magFilter=T.LinearFilter;tx.needsUpdate=true;masks.push(tx);return tx;};
+ const segs=paths.flatMap(p=>p.pts.slice(1).map((b,i)=>({a:p.pts[i],b,r:p.w*.5}))).map(s=>({...s,minX:Math.min(s.a[0],s.b[0])-s.r-.6,maxX:Math.max(s.a[0],s.b[0])+s.r+.6,minZ:Math.min(s.a[1],s.b[1])-s.r-.6,maxZ:Math.max(s.a[1],s.b[1])+s.r+.6}));
+ function signed(x,z){let d=8;for(const s of segs)if(x>=s.minX&&x<=s.maxX&&z>=s.minZ&&z<=s.maxZ)d=Math.min(d,dist(x,z,s.a,s.b)-s.r);for(const c of courts)if(Math.abs(x-c.x)<c.rx+.6&&Math.abs(z-c.z)<c.rz+.6)d=Math.min(d,(Math.hypot((x-c.x)/c.rx,(z-c.z)/c.rz)-1)*Math.min(c.rx,c.rz));return d;}
+ function planeLayer(mat,mask,y,repeat=22){const g=new T.PlaneGeometry(48,51);g.rotateX(-Math.PI/2);g.translate(0,y,-7.5);const a=mat.clone();a.alphaMap=mask;a.transparent=true;a.depthWrite=false;a.polygonOffset=true;a.polygonOffsetFactor=-1;a.opacity=1;a.needsUpdate=true;
+  if(a.map){a.map=a.map.clone();a.map.repeat.set(repeat,repeat*51/48);a.map.needsUpdate=true;a.bumpMap=a.map;layerMaterials.push(a.map);}layerMaterials.push(a);const o=custom(g,a);o.castShadow=false;o.receiveShadow=true;}
+ const grassPatches=[...VILLAGE_GARDENS.map(g=>({x:g.x,z:g.z,rx:1.65,rz:1.45})),...VILLAGE_COTTAGES.map(g=>({x:g.x,z:g.z,rx:g.halfX+1.25,rz:g.halfZ+1.12})),{x:-20,z:-30,rx:3.5,rz:3.2},{x:21,z:5.0,rx:2.3,rz:9.4},{x:-22,z:9.4,rx:2.0,rz:12}];
+ const grassMask=maskRGBA((x,z)=>{let d=10;for(const g of grassPatches){const wave=.2*Math.sin(x*2.3+z*.7)+.17*Math.sin(z*1.4-x*.8);d=Math.min(d,(Math.hypot((x-g.x)/g.rx,(z-g.z)/g.rz)-1)*Math.min(g.rx,g.rz)+wave);}return clamp((.37-d)/.70,0,1)*clamp((signed(x,z)-.05)/.45,0,1);});
+ planeLayer(A.grass,grassMask,-.095,30);
+ planeLayer(A.roadEdge,maskRGBA((x,z)=>clamp((.24-signed(x,z))/.29,0,1)*.64),-.068,1);
+ planeLayer(A.pave,maskRGBA((x,z)=>clamp((.09-signed(x,z))/.23,0,1)),-.028,23);
+ for(const b of WORLD_BUILDINGS)buildWarmVillageLandmark(W,A,b);
+ for(const c of VILLAGE_COTTAGES)buildWarmVillageCottage(W,A,c);
+ for(const p of VILLAGE_PORTALS)buildWarmVillagePortal(W,A,p,isPortalUnlocked(p.id));
+ for(const f of VILLAGE_FOUNTAINS)buildWarmVillageFountain(W,A,f);
+ for(const g of VILLAGE_GARDENS)buildWarmVillageGarden(W,A,g);
+ for(const f of VILLAGE_FURNITURE)buildWarmVillageFurniture(W,A,f);
+ enrichVillage(W,WORLD_BUILDINGS,A);
+ // Subtle realistic contact shadows even on mobile devices without full dynamic
+ // shadow maps. A single instanced textured plane covers foundations/props.
+ const n=96,rgba=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4,d=Math.hypot((x-(n-1)*.5)/(n*.5),(y-(n-1)*.5)/(n*.5));rgba[i]=48;rgba[i+1]=33;rgba[i+2]=20;rgba[i+3]=Math.round(105*Math.pow(Math.max(0,1-d),.85));}
+ const tex=new T.DataTexture(rgba,n,n,T.RGBAFormat);tex.needsUpdate=true;const sm=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});const shadowGeo=new T.PlaneGeometry(1,1);shadowGeo.rotateX(-Math.PI/2);
+ const contact=[...WORLD_BUILDINGS,...VILLAGE_COTTAGES,...VILLAGE_PORTALS.map(p=>({...p,halfX:1.3,halfZ:1.3})),...VILLAGE_FOUNTAINS.map(f=>({...f,halfX:f.r,halfZ:f.r})),...VILLAGE_GARDENS.map(f=>({...f,halfX:f.r,halfZ:f.r})),...VILLAGE_FURNITURE];const shadows=new T.InstancedMesh(shadowGeo,sm,contact.length),dummy=new T.Object3D();contact.forEach((p,i)=>{dummy.position.set(p.x-.15,-.016,p.z-.12);dummy.scale.set(p.halfX*2.9,1,p.halfZ*2.9);dummy.updateMatrix();shadows.setMatrixAt(i,dummy.matrix);});shadows.computeBoundingSphere();W.group.add(shadows);
+ // Warm landscaped edge beyond the walkable map: logs, varied cypresses and
+ // natural boulders frame the settlement without making invisible obstacles.
+ for(let i=0;i<40;i++){const x=(r()<.5?-1:1)*(25+r()*5),z=-34+r()*53,size=.9+r()*1.05;mesh('disc',A.wood,[x,.35,z],[.12,.9,.12],[0,0,0],undefined,8);for(let q=0;q<5;q++)mesh('sphere',q%2?A.leaf:A.leafDark,[x+.10*Math.sin(q+i),.6+q*.29*size,z],[size*(.46-q*.06),.47*size,size*(.41-q*.05)],[0,0,0],undefined,12);}
+ for(let i=0;i<35;i++){const x=(r()<.5?-1:1)*(25+r()*7),z=-37+r()*59;mesh('rock',i%3?A.stone:A.basalt,[x,-.15,z],[.7+r()*1.9,.5+r()*.9,.8+r()*1.2],[r(),r()*TAU,r()]);}
+ const world=W.finalize(),dispose=world.dispose;world.dispose=()=>{dispose();A.dispose();tex.dispose();sm.dispose();shadowGeo.dispose();for(const t of masks)t.dispose();for(const m of layerMaterials)m.dispose();};return world;
 }
 
 function nearRoute(x,z,points,distance=3){
