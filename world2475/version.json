@@ -1,8 +1,7 @@
 {
-  "version": "V8-cpu1",
-  "sourceRevision": "d8ba47f6c9f5aed7ca659badea63a865168895a2",
-  "runtimeRevision": "ece5cb68152342f1c28af7368023e22299f56d86",
+  "version": "V8-cpu2",
+  "profile": "original-graphics",
   "assets": 1500,
-  "graphics": "original",
-  "tests": "10/10 navigation-query checks"
+  "tests": "13/13",
+  "changes": "spatial descriptor index and batched marker DOM updates"
 }
