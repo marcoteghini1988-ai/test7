@@ -1,0 +1,56 @@
+[
+  {
+    "id": "weapon-designed-plasma-lanciafiamme-ventaglio",
+    "key": "fan-common",
+    "kind": "fan",
+    "rarity": "Comune",
+    "raritySlug": "comune",
+    "label": "COMMON",
+    "tier": 0
+  },
+  {
+    "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r",
+    "key": "fan-rare",
+    "kind": "fan",
+    "rarity": "Rara",
+    "raritySlug": "rara",
+    "label": "RARE",
+    "tier": 1
+  },
+  {
+    "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e",
+    "key": "fan-epic",
+    "kind": "fan",
+    "rarity": "Epica",
+    "raritySlug": "epica",
+    "label": "EPIC",
+    "tier": 2
+  },
+  {
+    "id": "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l",
+    "key": "fan-legendary",
+    "kind": "fan",
+    "rarity": "Leggendaria",
+    "raritySlug": "leggendaria",
+    "label": "LEGENDARY",
+    "tier": 3
+  },
+  {
+    "id": "weapon-memory-plasma",
+    "key": "fragment-epic",
+    "kind": "fragment",
+    "rarity": "Epica",
+    "raritySlug": "epica",
+    "label": "EPIC",
+    "tier": 2
+  },
+  {
+    "id": "weapon-memory-plasma-rarity-l",
+    "key": "fragment-legendary",
+    "kind": "fragment",
+    "rarity": "Leggendaria",
+    "raritySlug": "leggendaria",
+    "label": "LEGENDARY",
+    "tier": 3
+  }
+]

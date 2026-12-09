@@ -1,0 +1,212 @@
+[
+  {
+    "id": "weapon-new-cryogenic-03",
+    "familyId": "weapon-new-cryogenic-03",
+    "artKey": "frozen-mist-ballista",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-r",
+    "familyId": "weapon-new-cryogenic-03",
+    "artKey": "frozen-mist-ballista",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-e",
+    "familyId": "weapon-new-cryogenic-03",
+    "artKey": "frozen-mist-ballista",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-l",
+    "familyId": "weapon-new-cryogenic-03",
+    "artKey": "frozen-mist-ballista",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-new-cryogenic-05",
+    "familyId": "weapon-new-cryogenic-05",
+    "artKey": "inverted-rime-darter",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-new-cryogenic-05-rarity-e",
+    "familyId": "weapon-new-cryogenic-05",
+    "artKey": "inverted-rime-darter",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-new-cryogenic-05-rarity-l",
+    "familyId": "weapon-new-cryogenic-05",
+    "artKey": "inverted-rime-darter",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-pistoni",
+    "familyId": "weapon-confirmed-cryogenic-pistoni",
+    "artKey": "glacial-piston-turret",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-pistoni-rarity-r",
+    "familyId": "weapon-confirmed-cryogenic-pistoni",
+    "artKey": "glacial-piston-turret",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-pistoni-rarity-e",
+    "familyId": "weapon-confirmed-cryogenic-pistoni",
+    "artKey": "glacial-piston-turret",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-pistoni-rarity-l",
+    "familyId": "weapon-confirmed-cryogenic-pistoni",
+    "artKey": "glacial-piston-turret",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-obice-polare",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare",
+    "artKey": "polar-fragment-howitzer",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-obice-polare-rarity-r",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare",
+    "artKey": "polar-fragment-howitzer",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-obice-polare-rarity-e",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare",
+    "artKey": "polar-fragment-howitzer",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-obice-polare-rarity-l",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare",
+    "artKey": "polar-fragment-howitzer",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-scarica-brina",
+    "familyId": "weapon-confirmed-cryogenic-scarica-brina",
+    "artKey": "rime-discharge-battery",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-confirmed-cryogenic-scarica-brina-rarity-l",
+    "familyId": "weapon-confirmed-cryogenic-scarica-brina",
+    "artKey": "rime-discharge-battery",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-designed-cryogenic-ago-inverno-nero",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+    "artKey": "black-winter-piercer",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-r",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+    "artKey": "black-winter-piercer",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-e",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+    "artKey": "black-winter-piercer",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-designed-cryogenic-ago-inverno-nero-rarity-l",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero",
+    "artKey": "black-winter-piercer",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-designed-cryogenic-cannone-condensazione",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+    "artKey": "glacial-condensation-cannon",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-r",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+    "artKey": "glacial-condensation-cannon",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-e",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+    "artKey": "glacial-condensation-cannon",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-designed-cryogenic-cannone-condensazione-rarity-l",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione",
+    "artKey": "glacial-condensation-cannon",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-designed-cryogenic-batteria-dardi-polari",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+    "artKey": "polar-dart-battery",
+    "rarity": "Comune"
+  },
+  {
+    "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-r",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+    "artKey": "polar-dart-battery",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-e",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+    "artKey": "polar-dart-battery",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-designed-cryogenic-batteria-dardi-polari-rarity-l",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+    "artKey": "polar-dart-battery",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-designed-cryogenic-acceleratore-boreale",
+    "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+    "artKey": "boreal-accelerator",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-e",
+    "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+    "artKey": "boreal-accelerator",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-designed-cryogenic-acceleratore-boreale-rarity-l",
+    "familyId": "weapon-designed-cryogenic-acceleratore-boreale",
+    "artKey": "boreal-accelerator",
+    "rarity": "Leggendaria"
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso",
+    "familyId": "weapon-designed-cryogenic-compressore-impulso",
+    "artKey": "cryogenic-pulse-compressor",
+    "rarity": "Rara"
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso-rarity-e",
+    "familyId": "weapon-designed-cryogenic-compressore-impulso",
+    "artKey": "cryogenic-pulse-compressor",
+    "rarity": "Epica"
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso-rarity-l",
+    "familyId": "weapon-designed-cryogenic-compressore-impulso",
+    "artKey": "cryogenic-pulse-compressor",
+    "rarity": "Leggendaria"
+  }
+]

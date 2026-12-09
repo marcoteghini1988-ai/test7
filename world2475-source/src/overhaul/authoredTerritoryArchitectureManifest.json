@@ -1,0 +1,314 @@
+{
+  "1": [
+    {
+      "name": "Casa dei circuiti",
+      "url": "/assets/territory-architecture/compact/region-01-building-01.glb"
+    },
+    {
+      "name": "Piazza delle lanterne",
+      "url": "/assets/territory-architecture/compact/region-01-building-02.glb"
+    },
+    {
+      "name": "Officina dei circuiti",
+      "url": "/assets/territory-architecture/compact/region-01-building-03.glb"
+    },
+    {
+      "name": "Residenza dei fari",
+      "url": "/assets/territory-architecture/compact/region-01-building-04.glb"
+    },
+    {
+      "name": "Torre dei fari",
+      "url": "/assets/territory-architecture/compact/region-01-building-05.glb"
+    },
+    {
+      "name": "Centrale del Guardiano",
+      "url": "/assets/territory-architecture/compact/region-01-building-06.glb"
+    }
+  ],
+  "2": [
+    {
+      "name": "Casa della forgia",
+      "url": "/assets/territory-architecture/compact/region-02-building-01.glb"
+    },
+    {
+      "name": "Mercato dei fabbri",
+      "url": "/assets/territory-architecture/compact/region-02-building-02.glb"
+    },
+    {
+      "name": "Officina delle braci",
+      "url": "/assets/territory-architecture/compact/region-02-building-03.glb"
+    },
+    {
+      "name": "Residenze delle terrazze",
+      "url": "/assets/territory-architecture/compact/region-02-building-04.glb"
+    },
+    {
+      "name": "Torre delle fornaci",
+      "url": "/assets/territory-architecture/compact/region-02-building-05.glb"
+    },
+    {
+      "name": "Fornace del Guardiano",
+      "url": "/assets/territory-architecture/compact/region-02-building-06.glb"
+    }
+  ],
+  "3": [
+    {
+      "name": "Casa dei canali",
+      "url": "/assets/territory-architecture/compact/region-03-building-01.glb"
+    },
+    {
+      "name": "Vivaio della piazza",
+      "url": "/assets/territory-architecture/compact/region-03-building-02.glb"
+    },
+    {
+      "name": "Serra di depurazione",
+      "url": "/assets/territory-architecture/compact/region-03-building-03.glb"
+    },
+    {
+      "name": "Residenza sulle acque",
+      "url": "/assets/territory-architecture/compact/region-03-building-04.glb"
+    },
+    {
+      "name": "Torre delle cascate",
+      "url": "/assets/territory-architecture/compact/region-03-building-05.glb"
+    },
+    {
+      "name": "Sorgente della Matriarca",
+      "url": "/assets/territory-architecture/compact/region-03-building-06.glb"
+    }
+  ],
+  "6": [
+    {
+      "name": "Casa delle orbite",
+      "url": "/assets/territory-architecture/compact/region-04-building-01.glb"
+    },
+    {
+      "name": "Piazza delle meridiane",
+      "url": "/assets/territory-architecture/compact/region-04-building-02.glb"
+    },
+    {
+      "name": "Officina degli orologi",
+      "url": "/assets/territory-architecture/compact/region-04-building-03.glb"
+    },
+    {
+      "name": "Casa delle eclissi",
+      "url": "/assets/territory-architecture/compact/region-04-building-04.glb"
+    },
+    {
+      "name": "Torre degli anelli",
+      "url": "/assets/territory-architecture/compact/region-04-building-05.glb"
+    },
+    {
+      "name": "Osservatorio di Tavren",
+      "url": "/assets/territory-architecture/compact/region-04-building-06.glb"
+    }
+  ],
+  "7": [
+    {
+      "name": "Casa delle leghe",
+      "url": "/assets/territory-architecture/compact/region-05-building-01.glb"
+    },
+    {
+      "name": "Mercato delle leghe",
+      "url": "/assets/territory-architecture/compact/region-05-building-02.glb"
+    },
+    {
+      "name": "Officina magnetica",
+      "url": "/assets/territory-architecture/compact/region-05-building-03.glb"
+    },
+    {
+      "name": "Residenza d’acciaio",
+      "url": "/assets/territory-architecture/compact/region-05-building-04.glb"
+    },
+    {
+      "name": "Torre dei ponti",
+      "url": "/assets/territory-architecture/compact/region-05-building-05.glb"
+    },
+    {
+      "name": "Fonderia della Sentinella",
+      "url": "/assets/territory-architecture/compact/region-05-building-06.glb"
+    }
+  ],
+  "8": [
+    {
+      "name": "Casa a cupola",
+      "url": "/assets/territory-architecture/compact/region-06-building-01.glb"
+    },
+    {
+      "name": "Mercato della marea",
+      "url": "/assets/territory-architecture/compact/region-06-building-02.glb"
+    },
+    {
+      "name": "Officina delle immersioni",
+      "url": "/assets/territory-architecture/compact/region-06-building-03.glb"
+    },
+    {
+      "name": "Residenza delle conchiglie",
+      "url": "/assets/territory-architecture/compact/region-06-building-04.glb"
+    },
+    {
+      "name": "Torre delle correnti",
+      "url": "/assets/territory-architecture/compact/region-06-building-05.glb"
+    },
+    {
+      "name": "Camera di Narevo",
+      "url": "/assets/territory-architecture/compact/region-06-building-06.glb"
+    }
+  ],
+  "9": [
+    {
+      "name": "Casa dei cavatori",
+      "url": "/assets/territory-architecture/compact/region-07-building-01.glb"
+    },
+    {
+      "name": "Cortile delle lanterne",
+      "url": "/assets/territory-architecture/compact/region-07-building-02.glb"
+    },
+    {
+      "name": "Archivio delle memorie",
+      "url": "/assets/territory-architecture/compact/region-07-building-03.glb"
+    },
+    {
+      "name": "Residenza nella roccia",
+      "url": "/assets/territory-architecture/compact/region-07-building-04.glb"
+    },
+    {
+      "name": "Torre minerale",
+      "url": "/assets/territory-architecture/compact/region-07-building-05.glb"
+    },
+    {
+      "name": "Santuario di Talviro",
+      "url": "/assets/territory-architecture/compact/region-07-building-06.glb"
+    }
+  ],
+  "11": [
+    {
+      "name": "Casa dei cristalli",
+      "url": "/assets/territory-architecture/compact/region-08-building-01.glb"
+    },
+    {
+      "name": "Rifugio del mercato",
+      "url": "/assets/territory-architecture/compact/region-08-building-02.glb"
+    },
+    {
+      "name": "Officina del gelo",
+      "url": "/assets/territory-architecture/compact/region-08-building-03.glb"
+    },
+    {
+      "name": "Residenza del ghiacciaio",
+      "url": "/assets/territory-architecture/compact/region-08-building-04.glb"
+    },
+    {
+      "name": "Torre criogenica",
+      "url": "/assets/territory-architecture/compact/region-08-building-05.glb"
+    },
+    {
+      "name": "Caverna dell’Idra",
+      "url": "/assets/territory-architecture/compact/region-08-building-06.glb"
+    }
+  ],
+  "14": [
+    {
+      "name": "Casa delle vele",
+      "url": "/assets/territory-architecture/compact/region-09-building-01.glb"
+    },
+    {
+      "name": "Mercato dei velai",
+      "url": "/assets/territory-architecture/compact/region-09-building-02.glb"
+    },
+    {
+      "name": "Officina del vento",
+      "url": "/assets/territory-architecture/compact/region-09-building-03.glb"
+    },
+    {
+      "name": "Residenza delle correnti",
+      "url": "/assets/territory-architecture/compact/region-09-building-04.glb"
+    },
+    {
+      "name": "Torre dei venti",
+      "url": "/assets/territory-architecture/compact/region-09-building-05.glb"
+    },
+    {
+      "name": "Faro di Averin",
+      "url": "/assets/territory-architecture/compact/region-09-building-06.glb"
+    }
+  ],
+  "17": [
+    {
+      "name": "Casa dei riflessi",
+      "url": "/assets/territory-architecture/compact/region-10-building-01.glb"
+    },
+    {
+      "name": "Mercato dei recuperatori",
+      "url": "/assets/territory-architecture/compact/region-10-building-02.glb"
+    },
+    {
+      "name": "Officina dei frammenti",
+      "url": "/assets/territory-architecture/compact/region-10-building-03.glb"
+    },
+    {
+      "name": "Residenza del sole",
+      "url": "/assets/territory-architecture/compact/region-10-building-04.glb"
+    },
+    {
+      "name": "Torre dei prismi",
+      "url": "/assets/territory-architecture/compact/region-10-building-05.glb"
+    },
+    {
+      "name": "Deposito di Vamor",
+      "url": "/assets/territory-architecture/compact/region-10-building-06.glb"
+    }
+  ],
+  "19": [
+    {
+      "name": "Casa di basalto",
+      "url": "/assets/territory-architecture/compact/region-11-building-01.glb"
+    },
+    {
+      "name": "Piazza delle rocce",
+      "url": "/assets/territory-architecture/compact/region-11-building-02.glb"
+    },
+    {
+      "name": "Officina geologica",
+      "url": "/assets/territory-architecture/compact/region-11-building-03.glb"
+    },
+    {
+      "name": "Case sulle terrazze",
+      "url": "/assets/territory-architecture/compact/region-11-building-04.glb"
+    },
+    {
+      "name": "Torre sismica",
+      "url": "/assets/territory-architecture/compact/region-11-building-05.glb"
+    },
+    {
+      "name": "Cuore di Odelio",
+      "url": "/assets/territory-architecture/compact/region-11-building-06.glb"
+    }
+  ],
+  "20": [
+    {
+      "name": "Casa dei sigilli",
+      "url": "/assets/territory-architecture/compact/region-12-building-01.glb"
+    },
+    {
+      "name": "Piazza delle testimonianze",
+      "url": "/assets/territory-architecture/compact/region-12-building-02.glb"
+    },
+    {
+      "name": "Archivio dei sigilli",
+      "url": "/assets/territory-architecture/compact/region-12-building-03.glb"
+    },
+    {
+      "name": "Residenza delle reliquie",
+      "url": "/assets/territory-architecture/compact/region-12-building-04.glb"
+    },
+    {
+      "name": "Torre radiante",
+      "url": "/assets/territory-architecture/compact/region-12-building-05.glb"
+    },
+    {
+      "name": "Santuario di Irelvo",
+      "url": "/assets/territory-architecture/compact/region-12-building-06.glb"
+    }
+  ]
+}

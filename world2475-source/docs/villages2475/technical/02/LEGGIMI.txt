@@ -1,0 +1,1 @@
+Pianificazione locale indipendente. Estrarre e usare python3 verifica.py territorio02.json. I flag dei test indicano varchi a fine corsa. Nessun collegamento a runtime. Percorsi futuri riservati al coordinatore: src/overhaul/regions2475/region02/ e public/assets/regions2475/02/.

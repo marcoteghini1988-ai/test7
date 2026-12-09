@@ -1,0 +1,171 @@
+{
+  "boss-character-1": {
+    "name": "Soreno Nerqavol",
+    "url": "/assets/character-art-compact/boss-character-1.glb",
+    "worldSpeed": 0.4510989473684211,
+    "height": 1.44
+  },
+  "boss-character-11": {
+    "url": "/assets/character-art-compact/boss-character-11.glb",
+    "worldSpeed": 0.3916,
+    "height": 1.78,
+    "locomotionKind": "serpentine",
+    "name": "Idra Criogenica"
+  },
+  "boss-character-14": {
+    "url": "/assets/character-art-compact/boss-character-14.glb",
+    "worldSpeed": 0.444,
+    "height": 1.48,
+    "name": "Averin Qarvenoth"
+  },
+  "boss-character-17": {
+    "url": "/assets/character-art-compact/boss-character-17.glb",
+    "worldSpeed": 0.34425,
+    "height": 1.53,
+    "name": "Vamor Vemarquil"
+  },
+  "boss-character-19": {
+    "url": "/assets/character-art-compact/boss-character-19.glb",
+    "worldSpeed": 0.2772,
+    "height": 1.54,
+    "name": "Odelio Vencaril"
+  },
+  "boss-character-2": {
+    "url": "/assets/character-art-compact/boss-character-2.glb",
+    "worldSpeed": 0.40319999999999995,
+    "height": 1.68,
+    "name": "Colosso di Tharsis"
+  },
+  "boss-character-20": {
+    "url": "/assets/character-art-compact/boss-character-20.glb",
+    "worldSpeed": 0.40669999999999995,
+    "height": 1.66,
+    "name": "Irelvo Gernavul"
+  },
+  "boss-character-3": {
+    "url": "/assets/character-art-compact/boss-character-3.glb",
+    "worldSpeed": 0.41040000000000004,
+    "height": 1.52,
+    "name": "Matriarca Tossica"
+  },
+  "boss-character-6": {
+    "url": "/assets/character-art-compact/boss-character-6.glb",
+    "worldSpeed": 0.39,
+    "height": 1.5,
+    "name": "Tavren Qordelis"
+  },
+  "boss-character-7": {
+    "url": "/assets/character-art-compact/boss-character-7.glb",
+    "worldSpeed": 0.3875,
+    "height": 1.55,
+    "name": "Sentinella Ionica"
+  },
+  "boss-character-8": {
+    "url": "/assets/character-art-compact/boss-character-8.glb",
+    "worldSpeed": 0.42840000000000006,
+    "height": 1.53,
+    "name": "Narevo Taqrenis"
+  },
+  "boss-character-9": {
+    "url": "/assets/character-art-compact/boss-character-9.glb",
+    "worldSpeed": 0.43740000000000007,
+    "height": 1.62,
+    "name": "Talviro Merqasin"
+  },
+  "character-general-01": {
+    "url": "/assets/character-art-compact/character-general-01.glb",
+    "worldSpeed": 0.44639999999999996,
+    "height": 1.44,
+    "name": "Juqelvessa"
+  },
+  "character-general-02": {
+    "url": "/assets/character-art-compact/character-general-02.glb",
+    "worldSpeed": 0.44999999999999996,
+    "height": 1.5,
+    "name": "Ingegnere dei sistemi"
+  },
+  "character-general-03": {
+    "url": "/assets/character-art-compact/character-general-03.glb",
+    "worldSpeed": 0.44639999999999996,
+    "height": 1.44,
+    "name": "Tecnico del sacrificio"
+  },
+  "character-general-04": {
+    "url": "/assets/character-art-compact/character-general-04.glb",
+    "worldSpeed": 0.4828,
+    "height": 1.42,
+    "name": "Operatrice degli scudi"
+  },
+  "character-general-05": {
+    "url": "/assets/character-art-compact/character-general-05.glb",
+    "worldSpeed": 0.41759999999999997,
+    "height": 1.44,
+    "name": "Lirena Vessalun"
+  },
+  "character-general-06": {
+    "url": "/assets/character-art-compact/character-general-06.glb",
+    "worldSpeed": 0.2501,
+    "height": 1.22,
+    "name": "Tecnico di recupero"
+  },
+  "character-general-07": {
+    "url": "/assets/character-art-compact/character-general-07.glb",
+    "worldSpeed": 0.3408,
+    "height": 1.42,
+    "name": "Capomeccanico"
+  },
+  "character-general-08": {
+    "url": "/assets/character-art-compact/character-general-08.glb",
+    "worldSpeed": 0.49915000000000004,
+    "height": 1.49,
+    "name": "Ingegnere energetico"
+  },
+  "character-general-09": {
+    "url": "/assets/character-art-compact/character-general-09.glb",
+    "worldSpeed": 0.447,
+    "height": 1.49,
+    "name": "Ufficiale del reattore"
+  },
+  "character-general-10": {
+    "url": "/assets/character-art-compact/character-general-10.glb",
+    "worldSpeed": 0.48,
+    "height": 1.5,
+    "name": "Coordinatore dei supporti"
+  },
+  "character-general-11": {
+    "url": "/assets/character-art-compact/character-general-11.glb",
+    "worldSpeed": 0.31079999999999997,
+    "height": 1.48,
+    "name": "Stratega di flotta"
+  },
+  "character-general-12": {
+    "url": "/assets/character-art-compact/character-general-12.glb",
+    "worldSpeed": 0.4392,
+    "height": 1.44,
+    "name": "Tecnico di conversione energetica"
+  },
+  "character-general-13": {
+    "url": "/assets/character-art-compact/character-general-13.glb",
+    "worldSpeed": 0.38955,
+    "height": 1.59,
+    "name": "Ingegnere di ricostruzione"
+  },
+  "character-general-14": {
+    "url": "/assets/character-art-compact/character-general-14.glb",
+    "worldSpeed": 0.3666,
+    "height": 1.56,
+    "name": "Maestro dell'energia"
+  },
+  "female": {
+    "url": "/assets/character-art-compact/female.glb",
+    "worldSpeed": 0.44639999999999996,
+    "height": 1.44,
+    "name": "Pilota"
+  },
+  "male": {
+    "url": "/assets/character-art-compact/male.glb",
+    "worldSpeed": 0.44639999999999996,
+    "height": 1.44,
+    "name": "Pilota"
+  }
+}

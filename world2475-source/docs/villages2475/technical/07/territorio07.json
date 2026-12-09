@@ -1,0 +1,799 @@
+{
+  "region": "07",
+  "year": 2475,
+  "nodes": {
+    "ingresso": [
+      0,
+      0,
+      0
+    ],
+    "molo_O": [
+      127,
+      -34,
+      -12
+    ],
+    "molo_E": [
+      133,
+      17,
+      -12
+    ],
+    "spalla_S": [
+      178,
+      34,
+      -7
+    ],
+    "spalla_N": [
+      188,
+      29,
+      -7
+    ],
+    "corte": [
+      231,
+      30,
+      -4
+    ],
+    "porta_A": [
+      241,
+      17,
+      -4
+    ],
+    "nicchie": [
+      254,
+      17,
+      0
+    ],
+    "porta_O": [
+      240,
+      45,
+      -4
+    ],
+    "banco": [
+      260,
+      51,
+      -4
+    ],
+    "calco": [
+      255,
+      44,
+      -4
+    ],
+    "arena": [
+      392,
+      -12,
+      -3
+    ],
+    "lastre": [
+      424,
+      -10,
+      -3
+    ],
+    "registro": [
+      408,
+      -32,
+      -3
+    ]
+  },
+  "routes": {
+    "cenge": {
+      "start": "ingresso",
+      "end": "molo_O",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          -4,
+          -1
+        ],
+        [
+          35,
+          -16,
+          -3
+        ],
+        [
+          45,
+          -37,
+          -5
+        ],
+        [
+          58,
+          -52,
+          -7
+        ],
+        [
+          73,
+          -49,
+          -8
+        ],
+        [
+          84,
+          -31,
+          -10
+        ],
+        [
+          99,
+          -20,
+          -11
+        ],
+        [
+          115,
+          -25,
+          -12
+        ],
+        [
+          127,
+          -34,
+          -12
+        ]
+      ],
+      "width_m": 2.2,
+      "length_m": 169.61,
+      "kind": "walk",
+      "gate": null
+    },
+    "traino_andata": {
+      "start": "molo_O",
+      "end": "molo_E",
+      "points": [
+        [
+          127,
+          -34,
+          -12
+        ],
+        [
+          135,
+          -31,
+          -12
+        ],
+        [
+          140,
+          -23,
+          -12
+        ],
+        [
+          137,
+          -12,
+          -12
+        ],
+        [
+          130,
+          0,
+          -12
+        ],
+        [
+          128,
+          10,
+          -12
+        ],
+        [
+          133,
+          17,
+          -12
+        ]
+      ],
+      "width_m": 3,
+      "length_m": 62.07,
+      "kind": "boat",
+      "gate": "R02"
+    },
+    "traino_ritorno": {
+      "start": "molo_E",
+      "end": "molo_O",
+      "points": [
+        [
+          133,
+          17,
+          -12
+        ],
+        [
+          145,
+          12,
+          -12
+        ],
+        [
+          149,
+          4,
+          -12
+        ],
+        [
+          144,
+          -6,
+          -12
+        ],
+        [
+          135,
+          -16,
+          -12
+        ],
+        [
+          127,
+          -24,
+          -12
+        ],
+        [
+          127,
+          -34,
+          -12
+        ]
+      ],
+      "width_m": 3,
+      "length_m": 67.89,
+      "kind": "boat",
+      "gate": "R02"
+    },
+    "riva": {
+      "start": "molo_E",
+      "end": "spalla_S",
+      "points": [
+        [
+          133,
+          17,
+          -12
+        ],
+        [
+          141,
+          26,
+          -11
+        ],
+        [
+          151,
+          40,
+          -9
+        ],
+        [
+          165,
+          43,
+          -8
+        ],
+        [
+          178,
+          34,
+          -7
+        ]
+      ],
+      "width_m": 2,
+      "length_m": 59.6,
+      "kind": "walk",
+      "gate": null
+    },
+    "ponte": {
+      "start": "spalla_S",
+      "end": "spalla_N",
+      "points": [
+        [
+          178,
+          34,
+          -7
+        ],
+        [
+          183,
+          31,
+          -6.8
+        ],
+        [
+          188,
+          29,
+          -7
+        ]
+      ],
+      "width_m": 1.8,
+      "length_m": 11.22,
+      "kind": "walk",
+      "gate": null
+    },
+    "quartiere": {
+      "start": "spalla_N",
+      "end": "corte",
+      "points": [
+        [
+          188,
+          29,
+          -7
+        ],
+        [
+          198,
+          18,
+          -6
+        ],
+        [
+          212,
+          15,
+          -5
+        ],
+        [
+          225,
+          21,
+          -4
+        ],
+        [
+          231,
+          30,
+          -4
+        ]
+      ],
+      "width_m": 2.3,
+      "length_m": 54.42,
+      "kind": "walk",
+      "gate": null
+    },
+    "archivio_est": {
+      "start": "corte",
+      "end": "porta_A",
+      "points": [
+        [
+          231,
+          30,
+          -4
+        ],
+        [
+          237,
+          24,
+          -4
+        ],
+        [
+          241,
+          17,
+          -4
+        ]
+      ],
+      "width_m": 2,
+      "length_m": 16.55,
+      "kind": "walk",
+      "gate": null
+    },
+    "archivio_int": {
+      "start": "porta_A",
+      "end": "nicchie",
+      "points": [
+        [
+          241,
+          17,
+          -4
+        ],
+        [
+          247,
+          13,
+          -4
+        ],
+        [
+          251,
+          4,
+          -3
+        ],
+        [
+          259,
+          1,
+          -2
+        ],
+        [
+          265,
+          7,
+          -1
+        ],
+        [
+          262,
+          14,
+          0
+        ],
+        [
+          254,
+          17,
+          0
+        ]
+      ],
+      "width_m": 2.4,
+      "length_m": 50.48,
+      "kind": "walk",
+      "gate": "porta_A"
+    },
+    "officina_est": {
+      "start": "corte",
+      "end": "porta_O",
+      "points": [
+        [
+          231,
+          30,
+          -4
+        ],
+        [
+          234,
+          39,
+          -4
+        ],
+        [
+          240,
+          45,
+          -4
+        ]
+      ],
+      "width_m": 2,
+      "length_m": 17.97,
+      "kind": "walk",
+      "gate": null
+    },
+    "officina_int": {
+      "start": "porta_O",
+      "end": "banco",
+      "points": [
+        [
+          240,
+          45,
+          -4
+        ],
+        [
+          245,
+          49,
+          -4
+        ],
+        [
+          248,
+          56,
+          -4
+        ],
+        [
+          255,
+          57,
+          -4
+        ],
+        [
+          260,
+          51,
+          -4
+        ]
+      ],
+      "width_m": 2.2,
+      "length_m": 28.9,
+      "kind": "walk",
+      "gate": "porta_O"
+    },
+    "nicchia": {
+      "start": "banco",
+      "end": "calco",
+      "points": [
+        [
+          260,
+          51,
+          -4
+        ],
+        [
+          259,
+          46,
+          -4
+        ],
+        [
+          255,
+          44,
+          -4
+        ]
+      ],
+      "width_m": 1.8,
+      "length_m": 9.57,
+      "kind": "walk",
+      "gate": null
+    },
+    "sperone": {
+      "start": "corte",
+      "end": "arena",
+      "points": [
+        [
+          231,
+          30,
+          -4
+        ],
+        [
+          248,
+          31,
+          -3
+        ],
+        [
+          267,
+          24,
+          -2
+        ],
+        [
+          282,
+          9,
+          0
+        ],
+        [
+          287,
+          -11,
+          1
+        ],
+        [
+          300,
+          -26,
+          2
+        ],
+        [
+          317,
+          -29,
+          2
+        ],
+        [
+          334,
+          -20,
+          1
+        ],
+        [
+          345,
+          -4,
+          0
+        ],
+        [
+          361,
+          2,
+          -1
+        ],
+        [
+          378,
+          -3,
+          -2
+        ],
+        [
+          392,
+          -12,
+          -3
+        ]
+      ],
+      "width_m": 2.2,
+      "length_m": 206.66,
+      "kind": "walk",
+      "gate": null
+    },
+    "deposito": {
+      "start": "arena",
+      "end": "lastre",
+      "points": [
+        [
+          392,
+          -12,
+          -3
+        ],
+        [
+          402,
+          -7,
+          -3
+        ],
+        [
+          416,
+          -5,
+          -3
+        ],
+        [
+          424,
+          -10,
+          -3
+        ]
+      ],
+      "width_m": 2.2,
+      "length_m": 34.76,
+      "kind": "walk",
+      "gate": "R04"
+    },
+    "portico": {
+      "start": "arena",
+      "end": "registro",
+      "points": [
+        [
+          392,
+          -12,
+          -3
+        ],
+        [
+          394,
+          -22,
+          -3
+        ],
+        [
+          400,
+          -30,
+          -3
+        ],
+        [
+          408,
+          -32,
+          -3
+        ]
+      ],
+      "width_m": 2,
+      "length_m": 28.44,
+      "kind": "walk",
+      "gate": "L03"
+    },
+    "servizio": {
+      "start": "registro",
+      "end": "arena",
+      "points": [
+        [
+          408,
+          -32,
+          -3
+        ],
+        [
+          402,
+          -40,
+          -3
+        ],
+        [
+          390,
+          -39,
+          -3
+        ],
+        [
+          385,
+          -29,
+          -3
+        ],
+        [
+          387,
+          -18,
+          -3
+        ],
+        [
+          392,
+          -12,
+          -3
+        ]
+      ],
+      "width_m": 2,
+      "length_m": 52.21,
+      "kind": "walk",
+      "gate": "L03"
+    }
+  },
+  "footprints": {
+    "archivio": [
+      [
+        240,
+        17
+      ],
+      [
+        242,
+        3
+      ],
+      [
+        250,
+        -3
+      ],
+      [
+        264,
+        -3
+      ],
+      [
+        271,
+        5
+      ],
+      [
+        269,
+        18
+      ],
+      [
+        258,
+        21
+      ],
+      [
+        246,
+        21
+      ]
+    ],
+    "officina": [
+      [
+        239,
+        45
+      ],
+      [
+        245,
+        40
+      ],
+      [
+        257,
+        40
+      ],
+      [
+        264,
+        46
+      ],
+      [
+        264,
+        55
+      ],
+      [
+        257,
+        61
+      ],
+      [
+        246,
+        60
+      ],
+      [
+        240,
+        53
+      ]
+    ],
+    "arena": [
+      [
+        392,
+        -12
+      ],
+      [
+        396,
+        -23
+      ],
+      [
+        406,
+        -26
+      ],
+      [
+        419,
+        -23
+      ],
+      [
+        429,
+        -16
+      ],
+      [
+        431,
+        -8
+      ],
+      [
+        425,
+        1
+      ],
+      [
+        412,
+        5
+      ],
+      [
+        399,
+        2
+      ],
+      [
+        394,
+        -4
+      ]
+    ]
+  },
+  "collisions": {
+    "archivio": "Scaffali pieni. Rampa con parapetto sul bordo interno.",
+    "officina": "Pressa piena centrata a (252,50), raggio 2.5 m.",
+    "arena": "Fondo continuo a quota -3. Parete piena salvo gli accessi.",
+    "porte": "Valve laterali A e serranda verticale O. Soglia bloccata fino a fine apertura, richiusura solo a soglia libera.",
+    "fiume": "Acqua non pedonale fra i moli. Avatar vincolato alla chiatta durante il traino.",
+    "ponte": "Affluente sotto la campata a (183,31), alveo largo 6 m, pelo acqua a -10 m. Parapetti laterali."
+  },
+  "inhabitants": [
+    [
+      "Neria",
+      "molo_O",
+      "Argano a sei ruote",
+      "La scia piega prima della bitta.",
+      "The wake bends before it reaches the bollard."
+    ],
+    [
+      "Odo",
+      "nicchie",
+      "Leggio cingolato",
+      "Inclina la lastra. Vedi il segno sotto il nome?",
+      "Tilt the tablet. See the mark beneath the name?"
+    ],
+    [
+      "Sima",
+      "banco",
+      "Pressa a zampe articolate",
+      "Accosta i bordi. Il solco continua.",
+      "Put the edges together. The groove carries on."
+    ],
+    [
+      "Eren",
+      "arena",
+      "Carrello batticunei",
+      "Guarda il filo. Tocca ancora il pilastro.",
+      "Watch the plumb line. It still touches the pillar."
+    ]
+  ],
+  "machine_rules": "Macchine personali da lavoro, comuni, distinte dai Guardiani. Nessuna evoluzione, capacità esplorativa o ricompensa assegnata."
+}

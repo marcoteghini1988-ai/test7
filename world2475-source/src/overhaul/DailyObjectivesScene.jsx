@@ -1,0 +1,16 @@
+import React from 'react';
+import {claimDailyReward,claimLevelReward} from './progressionState.js';
+import {LEVEL_CARD_REWARDS} from './progressionCatalog.js';
+import {card,cardDisplayFacePath} from '../fleetNext/rules.js';
+import {cardTextName} from '../cardTextPresentation.js';
+import {useWorldLocale} from './worldUiLocale.js';
+import './StarterSelectionScene.css';
+const labels={matches:'Complete two battles',campaign:'Complete a campaign battle',pvp:'Complete a simulated PvP duel',wins:'Win one battle',survival:'Win with at least 65% fleet HP',damage:'Deal 220 HP to the opposing Mother',rounds:'Complete 8 battle rounds'};
+export default function DailyObjectivesScene({state,inventory,view,now,readOnly,reveal,commit,onBack,inWorld=false,initialObjectiveIndex=null}){
+ const {t}=useWorldLocale();return <section className={'ds-scene ds-daily-scene '+(inWorld?'ds-daily-scene--inworld':'')} aria-label={t('Contratti giornalieri','Daily contracts')}>
+ <header className="ds-scene-head ds-workbench-head"><button className="ds-round" onClick={onBack} aria-label={t('Indietro','Back')}>‹</button><div><small>{inWorld?t('CENTRO DELLE SFIDE','CHALLENGE CENTER'):t('ARENA · BACHECA','ARENA · NOTICE BOARD')}</small><h1>{t('Sfide giornaliere','Daily challenges')}</h1></div><strong className="ds-credits">◈ {inventory.credits||0}</strong></header>
+ <div className="ds-info"><small>{view.daily.day}</small><h2>{inWorld?t('Contratto ','Contract ')+(initialObjectiveIndex+1):t('Tre contratti','Three contracts')}</h2><p>{t('Completa gli obiettivi nelle battaglie e riscuoti il premio una sola volta.','Complete the objectives in battles and claim each reward once.')}</p></div>
+ <div className="ds-contracts">{view.daily.objectives.map((o,i)=>({o,i})).filter(({i})=>!inWorld||i===initialObjectiveIndex).map(({o,i})=><article className="ds-contract" data-objective={o.id} data-claimed={o.claimed} key={o.id}><span className="ds-contract-index">{i+1}</span><div><strong>{t(o.label,labels[o.id]||o.label)}</strong><progress max={o.target} value={o.progress}/><small>{o.progress}/{o.target} · {o.xp} XP · ◈ {o.credits}</small></div><button disabled={readOnly||!!reveal||o.claimed||o.progress<o.target} onClick={()=>commit(claimDailyReward(state,inventory,o.id),{mode:'reward',title:t('Sfida completata','Challenge complete'),sourceId:'daily:'+o.id})}>{o.claimed?'✓':t('Riscatta','Claim')}</button></article>)}</div>
+ <div className="ds-rail-title"><span>{t('Ricompense del percorso','Progression rewards')}</span><span>LV {view.level}</span></div><div className="ds-card-rail ds-level-rewards">{LEVEL_CARD_REWARDS.map(r=>{const claimed=state.claimed.includes('level:'+r.level);return <article className="ds-level-reward" data-level-reward={r.level} key={r.level}><img src={cardDisplayFacePath(r.cardId)} alt={cardTextName(card(r.cardId))}/><strong>LV {r.level}</strong><button disabled={readOnly||!!reveal||view.level<r.level||claimed} onClick={()=>commit(claimLevelReward(state,inventory,r.level,now),{mode:'reward',title:t('Premio livello ','Level reward ')+r.level,sourceId:'level:'+r.level})}>{claimed?'✓':view.level<r.level?'🔒':t('Riscatta','Claim')}</button></article>})}</div>
+ {readOnly&&<small className="ds-validation">{t('Anteprima: nessun premio reale','Preview: no saved reward')}</small>}</section>
+}

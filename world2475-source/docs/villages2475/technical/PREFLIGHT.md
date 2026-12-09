@@ -1,0 +1,7 @@
+# Preflight tecnico dei tredici territori (non approvazione grafica)
+I tredici cantieri hanno consegnato schede e coordinate locali separate. Il coordinatore ha rieseguito i verificatori disponibili e normalizzato tutte le polilinee senza alterare la scala.
+- Tutte le lunghezze dichiarate delle 189 polilinee sono confrontate con la lunghezza tridimensionale reale, per 3421 punti totali. Nessuna discrepanza oltre 8 cm.
+- Tutti i 12 territori visibili possono essere disposti in settori distinti mantenendo i metri proposti, con raggio mondiale massimo circa 1094 m. I connettori iniziano dalle bocche esistenti nella città e raggiungono fisicamente le entrate; separazione minima delle mezzerie ~15.63 m, non si sovrappongono.
+- Il tredicesimo territorio non è nello schema dei dodici sentieri visibili: si collega solamente a L04 alla fine del percorso segreto.
+- Due pendenze elevate sono intenzionali e non vanno trattate come camminata: Giardini Tossici, ramo R02 (immersione/corrente), e Osservatorio, requisito C02 (trasporto sommerso). Nel motore devono usare una vera modalità di traversata dalla Madre e collisione chiusa prima dell'abilità; l'avatar non deve saltare, scendere a piedi su pareti o attraversare acqua senza azione.
+- I dati sono una base tecnica. Quote, scale, grafica, azioni locali, NPC, premi e collegamenti restano da approvare e collaudare in gioco, non sono stati inseriti nel ramo ufficiale.

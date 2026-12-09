@@ -1,0 +1,640 @@
+{
+  "territorio": "04 · Osservatorio degli Anelli · 2475",
+  "madre": "Corvo a Impulsi C03, Ombra",
+  "stato": "Progetto isolato, in attesa di Marco",
+  "unita": "[a,b,z] metri. Origine ingresso, +a verso il cuore, +b a destra, +z in alto. Vista frontale rialzata fissa.",
+  "nodi": {
+    "ingresso": [
+      0,
+      0,
+      0
+    ],
+    "sbarco": [
+      30,
+      4,
+      0
+    ],
+    "riva": [
+      67,
+      -8,
+      2
+    ],
+    "ponte": [
+      75,
+      -7,
+      2
+    ],
+    "data": [
+      80,
+      -16,
+      0.8
+    ],
+    "terrazza": [
+      111,
+      16,
+      5
+    ],
+    "corte": [
+      154,
+      0,
+      8
+    ],
+    "lastre": [
+      163,
+      -15,
+      8.5
+    ],
+    "ora": [
+      167,
+      15,
+      8.5
+    ],
+    "cisterna": [
+      182,
+      1,
+      9
+    ],
+    "bivio": [
+      213,
+      -15,
+      12
+    ],
+    "lastra": [
+      218,
+      -32,
+      13
+    ],
+    "officina": [
+      246,
+      10,
+      16
+    ],
+    "vestibolo": [
+      281,
+      -4,
+      19
+    ],
+    "arena": [
+      289,
+      -3,
+      19
+    ],
+    "servizio": [
+      287,
+      8,
+      19
+    ]
+  },
+  "tratti": [
+    {
+      "da": "ingresso",
+      "a": "sbarco",
+      "larghezza_m": 2.6,
+      "condizione": "C02",
+      "linea": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          -2,
+          -2
+        ],
+        [
+          14,
+          -4,
+          -4
+        ],
+        [
+          23,
+          2,
+          -3
+        ],
+        [
+          30,
+          4,
+          0
+        ]
+      ],
+      "lunghezza_m": 33.92
+    },
+    {
+      "da": "sbarco",
+      "a": "riva",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          30,
+          4,
+          0
+        ],
+        [
+          39,
+          12,
+          1
+        ],
+        [
+          48,
+          10,
+          1.3
+        ],
+        [
+          56,
+          -6,
+          1.6
+        ],
+        [
+          67,
+          -8,
+          2
+        ]
+      ],
+      "lunghezza_m": 50.39
+    },
+    {
+      "da": "riva",
+      "a": "ponte",
+      "larghezza_m": 1.8,
+      "condizione": null,
+      "linea": [
+        [
+          67,
+          -8,
+          2
+        ],
+        [
+          71,
+          -8,
+          2
+        ],
+        [
+          75,
+          -7,
+          2
+        ]
+      ],
+      "lunghezza_m": 8.12
+    },
+    {
+      "da": "ponte",
+      "a": "data",
+      "larghezza_m": 1.6,
+      "condizione": null,
+      "linea": [
+        [
+          75,
+          -7,
+          2
+        ],
+        [
+          83,
+          -10,
+          1.5
+        ],
+        [
+          80,
+          -16,
+          0.8
+        ]
+      ],
+      "lunghezza_m": 15.3
+    },
+    {
+      "da": "ponte",
+      "a": "terrazza",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          75,
+          -7,
+          2
+        ],
+        [
+          85,
+          7,
+          3
+        ],
+        [
+          93,
+          22,
+          4
+        ],
+        [
+          101,
+          24,
+          4.4
+        ],
+        [
+          111,
+          16,
+          5
+        ]
+      ],
+      "lunghezza_m": 55.34
+    },
+    {
+      "da": "terrazza",
+      "a": "corte",
+      "larghezza_m": 2.1,
+      "condizione": null,
+      "linea": [
+        [
+          111,
+          16,
+          5
+        ],
+        [
+          116,
+          -2,
+          6
+        ],
+        [
+          125,
+          -12,
+          6.5
+        ],
+        [
+          136,
+          -10,
+          7
+        ],
+        [
+          142,
+          2,
+          7.4
+        ],
+        [
+          154,
+          0,
+          8
+        ]
+      ],
+      "lunghezza_m": 68.97
+    },
+    {
+      "da": "corte",
+      "a": "lastre",
+      "larghezza_m": 1.8,
+      "condizione": null,
+      "linea": [
+        [
+          154,
+          0,
+          8
+        ],
+        [
+          154,
+          -8,
+          8.2
+        ],
+        [
+          163,
+          -15,
+          8.5
+        ]
+      ],
+      "lunghezza_m": 19.41
+    },
+    {
+      "da": "lastre",
+      "a": "cisterna",
+      "larghezza_m": 1.9,
+      "condizione": null,
+      "linea": [
+        [
+          163,
+          -15,
+          8.5
+        ],
+        [
+          172,
+          -16,
+          8.7
+        ],
+        [
+          179,
+          -8,
+          8.8
+        ],
+        [
+          182,
+          1,
+          9
+        ]
+      ],
+      "lunghezza_m": 29.18
+    },
+    {
+      "da": "corte",
+      "a": "ora",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          154,
+          0,
+          8
+        ],
+        [
+          158,
+          10,
+          8.3
+        ],
+        [
+          167,
+          15,
+          8.5
+        ]
+      ],
+      "lunghezza_m": 21.07
+    },
+    {
+      "da": "ora",
+      "a": "cisterna",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          167,
+          15,
+          8.5
+        ],
+        [
+          175,
+          14,
+          8.7
+        ],
+        [
+          182,
+          1,
+          9
+        ]
+      ],
+      "lunghezza_m": 22.83
+    },
+    {
+      "da": "cisterna",
+      "a": "bivio",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          182,
+          1,
+          9
+        ],
+        [
+          190,
+          8,
+          9.7
+        ],
+        [
+          198,
+          3,
+          10.4
+        ],
+        [
+          203,
+          -10,
+          11.2
+        ],
+        [
+          213,
+          -15,
+          12
+        ]
+      ],
+      "lunghezza_m": 45.27
+    },
+    {
+      "da": "bivio",
+      "a": "lastra",
+      "larghezza_m": 1.7,
+      "condizione": null,
+      "linea": [
+        [
+          213,
+          -15,
+          12
+        ],
+        [
+          210,
+          -22,
+          12.4
+        ],
+        [
+          212,
+          -29,
+          12.8
+        ],
+        [
+          218,
+          -32,
+          13
+        ]
+      ],
+      "lunghezza_m": 21.63
+    },
+    {
+      "da": "bivio",
+      "a": "officina",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          213,
+          -15,
+          12
+        ],
+        [
+          221,
+          -18,
+          13
+        ],
+        [
+          229,
+          -10,
+          14
+        ],
+        [
+          235,
+          5,
+          15
+        ],
+        [
+          246,
+          10,
+          16
+        ]
+      ],
+      "lunghezza_m": 48.27
+    },
+    {
+      "da": "officina",
+      "a": "vestibolo",
+      "larghezza_m": 2.2,
+      "condizione": null,
+      "linea": [
+        [
+          246,
+          10,
+          16
+        ],
+        [
+          251,
+          22,
+          16.8
+        ],
+        [
+          259,
+          24,
+          17.4
+        ],
+        [
+          268,
+          12,
+          18
+        ],
+        [
+          272,
+          0,
+          18.6
+        ],
+        [
+          281,
+          -4,
+          19
+        ]
+      ],
+      "lunghezza_m": 58.82
+    },
+    {
+      "da": "vestibolo",
+      "a": "arena",
+      "larghezza_m": 2.4,
+      "condizione": null,
+      "linea": [
+        [
+          281,
+          -4,
+          19
+        ],
+        [
+          284,
+          -6,
+          19
+        ],
+        [
+          289,
+          -3,
+          19
+        ]
+      ],
+      "lunghezza_m": 9.44
+    },
+    {
+      "da": "arena",
+      "a": "servizio",
+      "larghezza_m": 2,
+      "condizione": "C03_locale",
+      "linea": [
+        [
+          289,
+          -3,
+          19
+        ],
+        [
+          285,
+          1,
+          19
+        ],
+        [
+          285,
+          5,
+          19
+        ],
+        [
+          287,
+          8,
+          19
+        ]
+      ],
+      "lunghezza_m": 13.26
+    },
+    {
+      "da": "servizio",
+      "a": "vestibolo",
+      "larghezza_m": 2,
+      "condizione": null,
+      "linea": [
+        [
+          287,
+          8,
+          19
+        ],
+        [
+          281,
+          7,
+          19
+        ],
+        [
+          279,
+          1,
+          19
+        ],
+        [
+          281,
+          -4,
+          19
+        ]
+      ],
+      "lunghezza_m": 17.79
+    }
+  ],
+  "collisioni": "Navmesh limitata alla fascia dei tratti e ai pavimenti descritti. Bordo acqua, parapetti, murature, pozzo e strumenti solidi. Nessun salto. Porte con collider fino al passaggio libero di 1 m; riapertura su occupazione. Percorsi bidirezionali.",
+  "sifone": "Acqua a z=-0.4, volta sommersa centrale a z=-1.2, fondo a -6. Indizio: due scie di bolle. Senza C02 il ciglio termina; con C02 la Vespa accosta, aggancia il passeggero, segue la linea immersa e sgancia solo alla banchina opposta. Richiamo da entrambe le rive, stesso tragitto inverso. Nessuna modifica permanente al terreno.",
+  "ponte": "Unica campata riva–ponte. Torrente tra a=69 e 73 sotto la campata, pelo acqua z=0, tavolato z=2. Il ramo data corre sulla sponda di arrivo.",
+  "interni": {
+    "lastre": "Guscio in rame 18 × 15 m a sinistra della soglia; due ante curve scorrono lateralmente. Laboratorio, rampa perimetrale di 28 m larga 1.8 m con dislivello 2 m, balcone per confrontare le lastre; rientro dalla stessa porta.",
+    "ora": "Guscio concavo 16 × 12 m a destra della soglia; anta a ventaglio. Anello pedonale largo 2 m attorno allo stilo, registro sul lato opposto; ritorno per entrambi gli archi.",
+    "arena": "Cupola separata oltre il vestibolo; centro [301,-3,19], raggio esterno 13 m, pozzo centrale raggio 7 m. Doppia anta contrappesata. Tre strumenti solidi a 120° sul giro offrono riparo. Il riflesso con il dente mancante preannuncia il settore colpito. Impulso C03 sul ricevitore, fermo rilasciato, contrappeso sceso, persiana sollevata e bloccata. Allora si apre la balconata di ritorno; la soglia principale resta percorribile a incontro concluso."
+  },
+  "archivio": "Ramo indipendente e reversibile fino alla lastra inclinata, tacca visibile. Oltre la soglia stato chiuso; requisito, azione e premio da studiare con Marco.",
+  "preboss": {
+    "luogo": "Officina aperta sul tornante, due piazzole laterali di sosta",
+    "macchine": [
+      "Pettine di fuliggine: carrello su cremagliera curva; una spazzola attraversa il sentiero dopo tre scatti udibili. Fessura di sosta prima del binario.",
+      "Tenditore di lastre: argano fisso che cala un telaio trasversale. L’ombra del telaio anticipa la chiusura. Passare quando il telaio torna sopra la guida."
+    ],
+    "regole": "Macchine ordinarie di manutenzione, distinte dai Guardiani. Cicli sfasati e piazzola intermedia sempre libera. Nessuna evoluzione, potere o ricompensa assegnata."
+  },
+  "abitanti": [
+    [
+      "Nerea",
+      "astronoma di riva",
+      "ingresso",
+      "Le bolle tornano sempre, anche quando il mare è fermo.",
+      "The bubbles always come back, even when the sea is still."
+    ],
+    [
+      "Elio",
+      "molatore astronomico",
+      "lastre",
+      "Guarda il dente mancante. Questa lastra è di ieri. L’anello è stato smontato nove anni fa.",
+      "Look at the missing tooth. This plate is from yesterday. We took the ring down nine years ago."
+    ],
+    [
+      "Ada",
+      "custode dell’ora",
+      "ora",
+      "Appoggia il dito sulla tacca. Quando l’ombra si spezza, il tuo dito resta al sole.",
+      "Put your finger on the notch. When the shadow breaks, your finger stays in the sun."
+    ]
+  ],
+  "premi": null,
+  "abilitaPermanenti": []
+}

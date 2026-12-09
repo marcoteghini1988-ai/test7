@@ -1,0 +1,462 @@
+{
+  "territorio": "09 · Reattore Crepuscolare · 2475",
+  "stato": "proposta",
+  "assi": [
+    "a verso il cuore",
+    "b verso destra",
+    "quota in metri"
+  ],
+  "nodi": {
+    "ingresso": [
+      0,
+      0,
+      0
+    ],
+    "riva": [
+      45,
+      -12,
+      1
+    ],
+    "approdo": [
+      56,
+      -12,
+      1
+    ],
+    "tintori": [
+      85,
+      10,
+      4
+    ],
+    "veleria": [
+      122,
+      -24,
+      11
+    ],
+    "reattore": [
+      175,
+      5,
+      18
+    ],
+    "arena": [
+      265,
+      12,
+      31
+    ],
+    "loggia": [
+      115,
+      65,
+      10
+    ]
+  },
+  "vie": [
+    {
+      "da": "ingresso",
+      "a": "riva",
+      "larghezza": 2,
+      "stato": "libero",
+      "asse": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          7,
+          0
+        ],
+        [
+          27,
+          5,
+          1
+        ],
+        [
+          36,
+          -6,
+          1
+        ],
+        [
+          45,
+          -12,
+          1
+        ]
+      ],
+      "metri": 54.09
+    },
+    {
+      "da": "riva",
+      "a": "approdo",
+      "larghezza": 2.2,
+      "stato": "ghiaccio",
+      "asse": [
+        [
+          45,
+          -12,
+          1
+        ],
+        [
+          56,
+          -12,
+          1
+        ]
+      ],
+      "metri": 11
+    },
+    {
+      "da": "approdo",
+      "a": "tintori",
+      "larghezza": 2,
+      "stato": "libero",
+      "asse": [
+        [
+          56,
+          -12,
+          1
+        ],
+        [
+          65,
+          -20,
+          2
+        ],
+        [
+          75,
+          -13,
+          3
+        ],
+        [
+          85,
+          10,
+          4
+        ]
+      ],
+      "metri": 49.43
+    },
+    {
+      "da": "tintori",
+      "a": "veleria",
+      "larghezza": 1.9,
+      "stato": "libero",
+      "asse": [
+        [
+          85,
+          10,
+          4
+        ],
+        [
+          95,
+          19,
+          5
+        ],
+        [
+          100,
+          8,
+          7
+        ],
+        [
+          103,
+          -23,
+          9
+        ],
+        [
+          111,
+          -37,
+          10
+        ],
+        [
+          122,
+          -24,
+          11
+        ]
+      ],
+      "metri": 90.16
+    },
+    {
+      "da": "veleria",
+      "a": "reattore",
+      "larghezza": 2,
+      "stato": "libero",
+      "asse": [
+        [
+          122,
+          -24,
+          11
+        ],
+        [
+          131,
+          -48,
+          12
+        ],
+        [
+          145,
+          -55,
+          14
+        ],
+        [
+          153,
+          -43,
+          15
+        ],
+        [
+          159,
+          -9,
+          17
+        ],
+        [
+          175,
+          5,
+          18
+        ]
+      ],
+      "metri": 111.76
+    },
+    {
+      "da": "tintori",
+      "a": "reattore",
+      "larghezza": 2,
+      "stato": "libero",
+      "asse": [
+        [
+          85,
+          10,
+          4
+        ],
+        [
+          97,
+          32,
+          6
+        ],
+        [
+          126,
+          41,
+          10
+        ],
+        [
+          152,
+          32,
+          15
+        ],
+        [
+          175,
+          5,
+          18
+        ]
+      ],
+      "metri": 119.33
+    },
+    {
+      "da": "reattore",
+      "a": "arena",
+      "larghezza": 2.3,
+      "stato": "libero",
+      "asse": [
+        [
+          175,
+          5,
+          18
+        ],
+        [
+          185,
+          -18,
+          20
+        ],
+        [
+          195,
+          -33,
+          22
+        ],
+        [
+          211,
+          -30,
+          24
+        ],
+        [
+          222,
+          -9,
+          26
+        ],
+        [
+          230,
+          18,
+          28
+        ],
+        [
+          243,
+          31,
+          29
+        ],
+        [
+          255,
+          25,
+          30
+        ],
+        [
+          265,
+          12,
+          31
+        ]
+      ],
+      "metri": 160.02
+    },
+    {
+      "da": "arena",
+      "a": "reattore",
+      "larghezza": 1.8,
+      "stato": "cengia",
+      "asse": [
+        [
+          265,
+          12,
+          31
+        ],
+        [
+          256,
+          43,
+          30
+        ],
+        [
+          233,
+          50,
+          27
+        ],
+        [
+          211,
+          39,
+          24
+        ],
+        [
+          191,
+          28,
+          20
+        ],
+        [
+          175,
+          5,
+          18
+        ]
+      ],
+      "metri": 132.57
+    },
+    {
+      "da": "tintori",
+      "a": "loggia",
+      "larghezza": 1.8,
+      "stato": "loggia",
+      "asse": [
+        [
+          85,
+          10,
+          4
+        ],
+        [
+          80,
+          28,
+          5
+        ],
+        [
+          86,
+          46,
+          7
+        ],
+        [
+          101,
+          54,
+          9
+        ],
+        [
+          115,
+          65,
+          10
+        ]
+      ],
+      "metri": 72.74
+    }
+  ],
+  "superfici": "Strisce centrate sui campioni, interpolazione lineare di quota, raccordi arrotondati ai vertici. Fondo solido, margini invalicabili, nessun salto. Tutti gli archi sono bidirezionali.",
+  "acqua": "fascia 45<a<56, quota -1; corrente continua sotto la campata",
+  "edifici": [
+    {
+      "id": "veleria",
+      "soglia": [
+        122,
+        -24,
+        11
+      ],
+      "locale": "u verso +a, v verso +b; pavimento u=0..profondità, v=±larghezza/2",
+      "profondita": 15,
+      "larghezza": 22,
+      "porta": "luce 2 m, scorrimento 1.2 s, collider segue anta",
+      "solidi": "banco u=5..9,v=-2..2; rampa laterale larga 2 m, dislivello 1.5 m, nicchia sotto ballatoio"
+    },
+    {
+      "id": "reattore",
+      "soglia": [
+        175,
+        5,
+        18
+      ],
+      "locale": "u verso +a, v verso +b; pavimento u=0..profondità, v=±larghezza/2",
+      "profondita": 16,
+      "larghezza": 18,
+      "porta": "luce 2 m, scorrimento 1.2 s, collider segue anta",
+      "solidi": "tamburo centro (8,0), raggio 3 m; camminamento anulare largo 2 m"
+    }
+  ],
+  "arena": {
+    "forma": "semidisco da soglia arena, a crescente, raggio 16 m, quota 31",
+    "rinvii": [
+      [
+        270,
+        2,
+        31
+      ],
+      [
+        278,
+        12,
+        31
+      ],
+      [
+        270,
+        22,
+        31
+      ]
+    ],
+    "azione": "Tre rinvii liberati a piedi tra le centine. Vortiluce gira le ali e solleva la tela dalla cengia. Persistenza al rientro."
+  },
+  "stati": {
+    "ghiaccio": "Tacche sulle due rive. Prima: campata assente. Nefelarca E01 forma ghiaccio tra le spalle; abilitare il calpestio solo a posa completa, persistente.",
+    "cengia": "Prima: vela solida a tutta larghezza alla bocca sul crinale, selciato visibile sotto. Dopo rotazione di Vortiluce: alzare vela e liberare il varco.",
+    "loggia": "Rastrelliera solida alla biforcazione di tintori, targhetta visibile. Predisporre scorrimento laterale, requisito futuro da concordare. Ritorno sullo stesso ramo."
+  },
+  "abitanti": [
+    {
+      "nome": "Iria",
+      "interno": "veleria",
+      "uv": [
+        4,
+        4
+      ],
+      "macchina": "tendiferzi a doppia ganascia",
+      "it": "La cucitura ha tenuto. Tocca qui: la pietra ha segnato entrambi i lembi.",
+      "en": "The seam held. Feel here: the stone marked both edges."
+    },
+    {
+      "nome": "Sedo",
+      "interno": "reattore",
+      "uv": [
+        4,
+        4
+      ],
+      "macchina": "comparatore a tamburo",
+      "it": "La banderuola gira. L'indice della vela è fermo da tre sere.",
+      "en": "The vane turns. The sail gauge hasn't moved for three evenings."
+    }
+  ],
+  "approvazione": [
+    "tavola A–E già sottoposta",
+    "ingombri e macchine di lavoro proposti",
+    "incontro dei rinvii",
+    "requisito fisico futuro della loggia"
+  ],
+  "regole": "Macchine personali ordinarie, distinte dai Guardiani, prive di evoluzione e poteri esplorativi. Nessun premio assegnato.",
+  "verifica": "5 verifiche di raggiungibilità superate sul grafo bidirezionale"
+}

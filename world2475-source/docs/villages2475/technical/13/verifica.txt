@@ -1,0 +1,2 @@
+OK: continuita, lunghezze 3D, larghezze, anello indipendente, ponte, riserva, soglie, dialoghi e macchine.
+Principale 169.92 m; deviazione 25.45 m

@@ -1,0 +1,731 @@
+{
+  "titolo": "Cripta dei Quattro Sigilli | preparazione 0.1",
+  "anno": 2475,
+  "guardian": 12,
+  "stato": "Bozza per Marco",
+  "destinazioniFuture": [
+    "src/overhaul/regions2475/region12/",
+    "public/assets/regions2475/12/"
+  ],
+  "coordinate": "Metri [a,b,z]. Ingresso origine, +a verso cuore, +b destra, z verticale. Polilinee di collisione con giunzioni arrotondate. Lunghezze misurate sugli assi 3D.",
+  "camera": "Frontale leggermente rialzata a orientamento fisso. In interno dissolvere solo la parete che copre l’avatar.",
+  "nodes": {
+    "ingresso": [
+      0,
+      0,
+      0
+    ],
+    "frana": [
+      10,
+      -3,
+      1
+    ],
+    "riva": [
+      88,
+      0,
+      6
+    ],
+    "ponte": [
+      100,
+      0,
+      6
+    ],
+    "borgo": [
+      170,
+      -6,
+      9
+    ],
+    "casa": [
+      172,
+      -16,
+      9
+    ],
+    "banco": [
+      179,
+      -22,
+      9
+    ],
+    "deposito": [
+      184,
+      -29,
+      10
+    ],
+    "archivio": [
+      236,
+      0,
+      13
+    ],
+    "leggio": [
+      247,
+      5,
+      13
+    ],
+    "balconata": [
+      259,
+      10,
+      14.5
+    ],
+    "cancello": [
+      250,
+      -15,
+      12
+    ],
+    "officina": [
+      299,
+      -20,
+      8
+    ],
+    "arena": [
+      348,
+      0,
+      5
+    ],
+    "centro": [
+      360,
+      1,
+      5
+    ],
+    "nicchia": [
+      109,
+      17,
+      4
+    ],
+    "nomi": [
+      114,
+      20,
+      4
+    ],
+    "testimone": [
+      169,
+      -39,
+      8
+    ]
+  },
+  "edges": [
+    {
+      "u": "ingresso",
+      "v": "frana",
+      "width": 2.2,
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          -2,
+          0.4
+        ],
+        [
+          10,
+          -3,
+          1
+        ]
+      ],
+      "metres": 10.6,
+      "gate": "stabile"
+    },
+    {
+      "u": "frana",
+      "v": "riva",
+      "width": 2.2,
+      "points": [
+        [
+          10,
+          -3,
+          1
+        ],
+        [
+          24,
+          -20,
+          2
+        ],
+        [
+          38,
+          -26,
+          3
+        ],
+        [
+          53,
+          -9,
+          4
+        ],
+        [
+          62,
+          8,
+          5
+        ],
+        [
+          72,
+          16,
+          5.5
+        ],
+        [
+          81,
+          13,
+          6
+        ],
+        [
+          88,
+          0,
+          6
+        ]
+      ],
+      "metres": 116.35,
+      "gate": null
+    },
+    {
+      "u": "riva",
+      "v": "ponte",
+      "width": 2,
+      "points": [
+        [
+          88,
+          0,
+          6
+        ],
+        [
+          100,
+          0,
+          6
+        ]
+      ],
+      "metres": 12,
+      "gate": null
+    },
+    {
+      "u": "ponte",
+      "v": "borgo",
+      "width": 2.1,
+      "points": [
+        [
+          100,
+          0,
+          6
+        ],
+        [
+          115,
+          -10,
+          7
+        ],
+        [
+          125,
+          -23,
+          8
+        ],
+        [
+          138,
+          -26,
+          9
+        ],
+        [
+          153,
+          -12,
+          9
+        ],
+        [
+          170,
+          -6,
+          9
+        ]
+      ],
+      "metres": 86.41,
+      "gate": null
+    },
+    {
+      "u": "ponte",
+      "v": "borgo",
+      "width": 1.8,
+      "points": [
+        [
+          100,
+          0,
+          6
+        ],
+        [
+          118,
+          9,
+          7
+        ],
+        [
+          136,
+          15,
+          8
+        ],
+        [
+          150,
+          12,
+          9
+        ],
+        [
+          170,
+          -6,
+          9
+        ]
+      ],
+      "metres": 80.41,
+      "gate": null
+    },
+    {
+      "u": "borgo",
+      "v": "casa",
+      "width": 2,
+      "points": [
+        [
+          170,
+          -6,
+          9
+        ],
+        [
+          169,
+          -11,
+          9
+        ],
+        [
+          172,
+          -16,
+          9
+        ]
+      ],
+      "metres": 10.93,
+      "gate": null
+    },
+    {
+      "u": "casa",
+      "v": "banco",
+      "width": 2.4,
+      "points": [
+        [
+          172,
+          -16,
+          9
+        ],
+        [
+          175,
+          -17,
+          9
+        ],
+        [
+          179,
+          -22,
+          9
+        ]
+      ],
+      "metres": 9.57,
+      "gate": "portaCasa"
+    },
+    {
+      "u": "banco",
+      "v": "deposito",
+      "width": 2,
+      "points": [
+        [
+          179,
+          -22,
+          9
+        ],
+        [
+          183,
+          -23,
+          9.4
+        ],
+        [
+          184,
+          -29,
+          10
+        ]
+      ],
+      "metres": 10.25,
+      "gate": null
+    },
+    {
+      "u": "casa",
+      "v": "testimone",
+      "width": 1.8,
+      "points": [
+        [
+          172,
+          -16,
+          9
+        ],
+        [
+          166,
+          -20,
+          9
+        ],
+        [
+          164,
+          -32,
+          8.4
+        ],
+        [
+          169,
+          -39,
+          8
+        ]
+      ],
+      "metres": 28,
+      "gate": null
+    },
+    {
+      "u": "borgo",
+      "v": "archivio",
+      "width": 2.2,
+      "points": [
+        [
+          170,
+          -6,
+          9
+        ],
+        [
+          184,
+          8,
+          10
+        ],
+        [
+          197,
+          17,
+          11
+        ],
+        [
+          209,
+          15,
+          12
+        ],
+        [
+          222,
+          5,
+          12.5
+        ],
+        [
+          236,
+          0,
+          13
+        ]
+      ],
+      "metres": 79.16,
+      "gate": null
+    },
+    {
+      "u": "archivio",
+      "v": "leggio",
+      "width": 2.5,
+      "points": [
+        [
+          236,
+          0,
+          13
+        ],
+        [
+          240,
+          4,
+          13
+        ],
+        [
+          247,
+          5,
+          13
+        ]
+      ],
+      "metres": 12.73,
+      "gate": "portaArchivio"
+    },
+    {
+      "u": "leggio",
+      "v": "balconata",
+      "width": 2,
+      "points": [
+        [
+          247,
+          5,
+          13
+        ],
+        [
+          250,
+          11,
+          13.5
+        ],
+        [
+          255,
+          13,
+          14
+        ],
+        [
+          259,
+          10,
+          14.5
+        ]
+      ],
+      "metres": 17.16,
+      "gate": null
+    },
+    {
+      "u": "archivio",
+      "v": "cancello",
+      "width": 2,
+      "points": [
+        [
+          236,
+          0,
+          13
+        ],
+        [
+          239,
+          -9,
+          12.5
+        ],
+        [
+          250,
+          -15,
+          12
+        ]
+      ],
+      "metres": 22.04,
+      "gate": null
+    },
+    {
+      "u": "cancello",
+      "v": "officina",
+      "width": 2.1,
+      "points": [
+        [
+          250,
+          -15,
+          12
+        ],
+        [
+          260,
+          -30,
+          11
+        ],
+        [
+          271,
+          -38,
+          10
+        ],
+        [
+          281,
+          -36,
+          9
+        ],
+        [
+          291,
+          -28,
+          8.5
+        ],
+        [
+          299,
+          -20,
+          8
+        ]
+      ],
+      "metres": 66.08,
+      "gate": "argano"
+    },
+    {
+      "u": "officina",
+      "v": "arena",
+      "width": 2.4,
+      "points": [
+        [
+          299,
+          -20,
+          8
+        ],
+        [
+          308,
+          -9,
+          7
+        ],
+        [
+          319,
+          -6,
+          6
+        ],
+        [
+          330,
+          -11,
+          5.5
+        ],
+        [
+          340,
+          -8,
+          5
+        ],
+        [
+          348,
+          0,
+          5
+        ]
+      ],
+      "metres": 59.55,
+      "gate": "macchine"
+    },
+    {
+      "u": "arena",
+      "v": "centro",
+      "width": 3,
+      "points": [
+        [
+          348,
+          0,
+          5
+        ],
+        [
+          353,
+          -2,
+          5
+        ],
+        [
+          360,
+          1,
+          5
+        ]
+      ],
+      "metres": 13,
+      "gate": null
+    },
+    {
+      "u": "ponte",
+      "v": "nicchia",
+      "width": 1.9,
+      "points": [
+        [
+          100,
+          0,
+          6
+        ],
+        [
+          103,
+          6,
+          5.4
+        ],
+        [
+          105,
+          13,
+          4.6
+        ],
+        [
+          109,
+          17,
+          4
+        ]
+      ],
+      "metres": 19.75,
+      "gate": null
+    },
+    {
+      "u": "nicchia",
+      "v": "nomi",
+      "width": 1.8,
+      "points": [
+        [
+          109,
+          17,
+          4
+        ],
+        [
+          114,
+          20,
+          4
+        ]
+      ],
+      "metres": 5.83,
+      "gate": "luce"
+    }
+  ],
+  "collisioni": "Ritagliare superfici percorribili ai nastri indicati e ai pavimenti interni. Pareti, banco, scaffali, pale e parapetti solidi. Capsula proposta raggio 0,32 m. Bordi invalicabili, rampe continue, nessun salto. Porte attraversabili solo a fine corsa, riapribili da entrambi i lati, blocco chiusura con capsula in soglia.",
+  "ponte": {
+    "impalcato": "riva → ponte; z=6",
+    "alveo": "fascia trasversale 90≤a≤98 sul tratto del ponte; acqua z=2.8",
+    "spalle": "a=88,100",
+    "protezione": "parapetti continui su entrambi i lati lunghi"
+  },
+  "edifici": [
+    {
+      "soglia": "casa",
+      "pianta": "a 172..188, b -40..-16; fronte tagliato alla soglia",
+      "uso": "sala copie, banco centrale e deposito su rampa",
+      "porta": "persiana laterale, luce libera 2 m in 1.4 s"
+    },
+    {
+      "soglia": "archivio",
+      "pianta": "a 236..270, b -3..19; ingresso sul lato a minimo",
+      "uso": "sala rilievi, leggio, scaffali curvi, balconata",
+      "porta": "due battenti contrappesati, luce libera 2.5 m in 2 s"
+    }
+  ],
+  "stati": {
+    "stabile": "Possesso Titano Ossidiana L03 + azione di stabilizzazione all’ingresso. Ghiaia mobile diventa banco continuo, cordolo opposto visibile. Persistente nei due versi.",
+    "argano": "Savel al leggio verifica undici abilità canoniche distinte e aziona argano. Cancellata curva aperta persistente. Dal belvedere è visibile la catena.",
+    "macchine": "Due macchine d’officina in serie liberano fisicamente il piano di passaggio. Arresti meccanici persistenti.",
+    "luce": "Dopo i quattro sigilli, Arca Astrale L04 orienta il fascio nella guida; contrappeso alza imposta. Tornare al ponte e scendere a nicchia. Prima, traccia luminosa interrotta; dopo, nomi leggibili. Persistente."
+  },
+  "ramoIndipendente": "casa → testimone: vicolo esterno dietro il banco dei resi, accessibile prima del pre-boss, testimonianza facoltativa, nessun flag richiesto o assegnato.",
+  "preboss": [
+    {
+      "nome": "Pettine di registro",
+      "punto": "officina",
+      "funzione": "Allinea casse di lastre su rotaia. Dalla piazzola seguire il suono dei denti e premere il fermo durante la pausa. Il pettine si ritrae; un errore ripete il ciclo."
+    },
+    {
+      "nome": "Culla basculante",
+      "punto": "officina",
+      "funzione": "Riceve le casse dal pettine. Sul lato pedonale girare il volantino finché il piano torna a filo. Il chiavistello impedisce una nuova inclinazione. Ritorno sempre libero."
+    }
+  ],
+  "classePreboss": "Macchinari industriali fissi, non leggendari, privi di evoluzioni e poteri esplorativi.",
+  "arena": {
+    "soglia": "arena",
+    "pianta": "Conca 38 × 29 m, a 348..386 e b -14..15. Suolo a quota 5, bordo di roccia, accesso unico reversibile.",
+    "leve": [
+      [
+        355,
+        -7,
+        5
+      ],
+      [
+        364,
+        9,
+        5
+      ],
+      [
+        376,
+        4,
+        5
+      ],
+      [
+        370,
+        -9,
+        5
+      ]
+    ],
+    "meccanica": "Quattro pale con incisioni diverse. Azionare le leve alla coincidenza delle ombre; l’errore ripete il ciclo, l’allineamento resta acquisito. Al quarto, Arca orienta la luce verso la nicchia."
+  },
+  "abitanti": [
+    [
+      "Neme",
+      "custode del ponte",
+      "ponte",
+      "La tacca più vecchia gira sotto il parapetto. L’acqua arrivava fin lassù.",
+      "The oldest notch runs under the parapet. The water used to reach that high."
+    ],
+    [
+      "Iria",
+      "copista",
+      "banco",
+      "Tieni ferma la lastra scura. Fai scorrere l’altra finché ritrovi il tornante.",
+      "Hold the dark plate still. Slide the other one until you find the bend."
+    ],
+    [
+      "Savel",
+      "rilevatore",
+      "leggio",
+      "Undici rilievi. Quando il registro è completo, posso alzare la cancellata.",
+      "Eleven surveys. Once the record is complete, I can raise the gate."
+    ]
+  ],
+  "premi": null,
+  "abilitaPermanenti": []
+}

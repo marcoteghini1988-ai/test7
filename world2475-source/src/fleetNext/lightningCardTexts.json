@@ -1,0 +1,482 @@
+{
+  "weapon-base-ionic-01": {
+    "en": {
+      "name": "Ionic Comb of Vega",
+      "rarity": "Common",
+      "description": "Five filaments converge into a single blue-white zigzag discharge. Deals 12 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone a Pettine Ionico di Vega",
+      "rarity": "Comune",
+      "description": "Cinque filamenti convergono in una sola scarica a zigzag. Infligge 12 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-01-rarity-r": {
+    "en": {
+      "name": "Ionic Comb of Vega",
+      "rarity": "Rare",
+      "description": "Five filaments converge into a single blue-white zigzag discharge. Deals 31 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone a Pettine Ionico di Vega",
+      "rarity": "Rara",
+      "description": "Cinque filamenti convergono in una sola scarica a zigzag. Infligge 31 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-01-rarity-e": {
+    "en": {
+      "name": "Ionic Comb of Vega",
+      "rarity": "Epic",
+      "description": "Five filaments converge into a single blue-white zigzag discharge. Deals 73 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone a Pettine Ionico di Vega",
+      "rarity": "Epica",
+      "description": "Cinque filamenti convergono in una sola scarica a zigzag. Infligge 73 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-01-rarity-l": {
+    "en": {
+      "name": "Ionic Comb of Vega",
+      "rarity": "Legendary",
+      "description": "Five filaments converge into a single blue-white zigzag discharge. Deals 104 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone a Pettine Ionico di Vega",
+      "rarity": "Leggendaria",
+      "description": "Cinque filamenti convergono in una sola scarica a zigzag. Infligge 104 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-02": {
+    "en": {
+      "name": "Tesla Spiral Dart Launcher",
+      "rarity": "Common",
+      "description": "The launcher fires one blue-violet dart wrapped in two spirals of sparks. Deals 14 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Lanciadardi a Spirale di Tesla",
+      "rarity": "Comune",
+      "description": "Spara un dardo blu-viola avvolto da due spirali di scintille. Infligge 14 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-02-rarity-r": {
+    "en": {
+      "name": "Tesla Spiral Dart Launcher",
+      "rarity": "Rare",
+      "description": "The launcher fires one blue-violet dart wrapped in two spirals of sparks. Deals 37 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Lanciadardi a Spirale di Tesla",
+      "rarity": "Rara",
+      "description": "Spara un dardo blu-viola avvolto da due spirali di scintille. Infligge 37 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-02-rarity-e": {
+    "en": {
+      "name": "Tesla Spiral Dart Launcher",
+      "rarity": "Epic",
+      "description": "The launcher fires one blue-violet dart wrapped in two spirals of sparks. Deals 87 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Lanciadardi a Spirale di Tesla",
+      "rarity": "Epica",
+      "description": "Spara un dardo blu-viola avvolto da due spirali di scintille. Infligge 87 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-02-rarity-l": {
+    "en": {
+      "name": "Tesla Spiral Dart Launcher",
+      "rarity": "Legendary",
+      "description": "The launcher fires one blue-violet dart wrapped in two spirals of sparks. Deals 124 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Lanciadardi a Spirale di Tesla",
+      "rarity": "Leggendaria",
+      "description": "Spara un dardo blu-viola avvolto da due spirali di scintille. Infligge 124 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-03": {
+    "en": {
+      "name": "Lunar Copper Ionic Whip",
+      "rarity": "Common",
+      "description": "A copper electrical whip lashes the hull once. Deals 17 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Sferzatore Ionico di Rame Lunare",
+      "rarity": "Comune",
+      "description": "La frusta elettrica color rame sferza una volta la corazza. Infligge 17 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-03-rarity-r": {
+    "en": {
+      "name": "Lunar Copper Ionic Whip",
+      "rarity": "Rare",
+      "description": "A copper electrical whip lashes the hull once. Deals 43 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Sferzatore Ionico di Rame Lunare",
+      "rarity": "Rara",
+      "description": "La frusta elettrica color rame sferza una volta la corazza. Infligge 43 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-03-rarity-e": {
+    "en": {
+      "name": "Lunar Copper Ionic Whip",
+      "rarity": "Epic",
+      "description": "A copper electrical whip lashes the hull once. Deals 102 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Sferzatore Ionico di Rame Lunare",
+      "rarity": "Epica",
+      "description": "La frusta elettrica color rame sferza una volta la corazza. Infligge 102 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-03-rarity-l": {
+    "en": {
+      "name": "Lunar Copper Ionic Whip",
+      "rarity": "Legendary",
+      "description": "A copper electrical whip lashes the hull once. Deals 144 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Sferzatore Ionico di Rame Lunare",
+      "rarity": "Leggendaria",
+      "description": "La frusta elettrica color rame sferza una volta la corazza. Infligge 144 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-04": {
+    "en": {
+      "name": "White Flash Cannon",
+      "rarity": "Rare",
+      "description": "The narrow emitter fires one instantaneous, straight white flash. Deals 34 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone del Lampo Bianco",
+      "rarity": "Rara",
+      "description": "L’emettitore libera un unico lampo bianco e rettilineo. Infligge 34 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-04-rarity-e": {
+    "en": {
+      "name": "White Flash Cannon",
+      "rarity": "Epic",
+      "description": "The narrow emitter fires one instantaneous, straight white flash. Deals 82 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone del Lampo Bianco",
+      "rarity": "Epica",
+      "description": "L’emettitore libera un unico lampo bianco e rettilineo. Infligge 82 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-base-ionic-04-rarity-l": {
+    "en": {
+      "name": "White Flash Cannon",
+      "rarity": "Legendary",
+      "description": "The narrow emitter fires one instantaneous, straight white flash. Deals 115 nominal HP to one target in one own turn. Defenses and cover apply. No additional Energy is required."
+    },
+    "it": {
+      "name": "Cannone del Lampo Bianco",
+      "rarity": "Leggendaria",
+      "description": "L’emettitore libera un unico lampo bianco e rettilineo. Infligge 115 HP nominali a un bersaglio in un turno proprio. Si applicano difese e copertura. Non richiede Energia aggiuntiva."
+    }
+  },
+  "weapon-designed-ionic-nucleo-folgore": {
+    "en": {
+      "name": "Growing Thunder Core Cannon",
+      "rarity": "Rare",
+      "description": "Deals 24 / 36 / 54 HP over 3 of your turns, one shot at one target per turn. On turns 2 and 3, play a new Lightning Energy card and spend 1 charge to increase power. Missing a recharge permanently returns this card to minimum damage until it expires. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Cannone a Nucleo di Folgore Crescente",
+      "rarity": "Rara",
+      "description": "Infligge 24 / 36 / 54 HP in 3 tuoi turni, un colpo a un bersaglio per turno. Nei turni 2 e 3 gioca una nuova Carta Energia Fulmine e spendi una carica per aumentare la potenza. Saltare una ricarica riporta definitivamente questa carta al danno minimo fino alla scadenza. Si applicano le normali Difese e coperture."
+    }
+  },
+  "weapon-designed-ionic-nucleo-folgore-rarity-e": {
+    "en": {
+      "name": "Growing Thunder Core Cannon",
+      "rarity": "Epic",
+      "description": "Deals 58 / 85 / 129 HP over 3 of your turns, one shot at one target per turn. On turns 2 and 3, play a new Lightning Energy card and spend 1 charge to increase power. Missing a recharge permanently returns this card to minimum damage until it expires. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Cannone a Nucleo di Folgore Crescente",
+      "rarity": "Epica",
+      "description": "Infligge 58 / 85 / 129 HP in 3 tuoi turni, un colpo a un bersaglio per turno. Nei turni 2 e 3 gioca una nuova Carta Energia Fulmine e spendi una carica per aumentare la potenza. Saltare una ricarica riporta definitivamente questa carta al danno minimo fino alla scadenza. Si applicano le normali Difese e coperture."
+    }
+  },
+  "weapon-designed-ionic-nucleo-folgore-rarity-l": {
+    "en": {
+      "name": "Growing Thunder Core Cannon",
+      "rarity": "Legendary",
+      "description": "Deals 81 / 120 / 181 HP over 3 of your turns, one shot at one target per turn. On turns 2 and 3, play a new Lightning Energy card and spend 1 charge to increase power. Missing a recharge permanently returns this card to minimum damage until it expires. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Cannone a Nucleo di Folgore Crescente",
+      "rarity": "Leggendaria",
+      "description": "Infligge 81 / 120 / 181 HP in 3 tuoi turni, un colpo a un bersaglio per turno. Nei turni 2 e 3 gioca una nuova Carta Energia Fulmine e spendi una carica per aumentare la potenza. Saltare una ricarica riporta definitivamente questa carta al danno minimo fino alla scadenza. Si applicano le normali Difese e coperture."
+    }
+  },
+  "weapon-designed-ionic-sonda-ionica": {
+    "en": {
+      "name": "Ionic Assault Probe",
+      "rarity": "Common",
+      "description": "Deals 8 HP to one target. Only dealing actual damage marks that target for Fulminant Impactor in this turn or your next turn. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Sonda Ionica d’Assalto",
+      "rarity": "Comune",
+      "description": "Infligge 8 HP a un bersaglio. Solo un danno effettivo lascia il segnale per l’Impattatore Folgorico, valido in questo turno o nel tuo prossimo turno. Si applicano Difese e copertura ordinarie."
+    }
+  },
+  "weapon-designed-ionic-sonda-ionica-rarity-r": {
+    "en": {
+      "name": "Ionic Assault Probe",
+      "rarity": "Rare",
+      "description": "Deals 21 HP to one target. Only dealing actual damage marks that target for Fulminant Impactor in this turn or your next turn. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Sonda Ionica d’Assalto",
+      "rarity": "Rara",
+      "description": "Infligge 21 HP a un bersaglio. Solo un danno effettivo lascia il segnale per l’Impattatore Folgorico, valido in questo turno o nel tuo prossimo turno. Si applicano Difese e copertura ordinarie."
+    }
+  },
+  "weapon-designed-ionic-sonda-ionica-rarity-e": {
+    "en": {
+      "name": "Ionic Assault Probe",
+      "rarity": "Epic",
+      "description": "Deals 51 HP to one target. Only dealing actual damage marks that target for Fulminant Impactor in this turn or your next turn. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Sonda Ionica d’Assalto",
+      "rarity": "Epica",
+      "description": "Infligge 51 HP a un bersaglio. Solo un danno effettivo lascia il segnale per l’Impattatore Folgorico, valido in questo turno o nel tuo prossimo turno. Si applicano Difese e copertura ordinarie."
+    }
+  },
+  "weapon-designed-ionic-sonda-ionica-rarity-l": {
+    "en": {
+      "name": "Ionic Assault Probe",
+      "rarity": "Legendary",
+      "description": "Deals 72 HP to one target. Only dealing actual damage marks that target for Fulminant Impactor in this turn or your next turn. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Sonda Ionica d’Assalto",
+      "rarity": "Leggendaria",
+      "description": "Infligge 72 HP a un bersaglio. Solo un danno effettivo lascia il segnale per l’Impattatore Folgorico, valido in questo turno o nel tuo prossimo turno. Si applicano Difese e copertura ordinarie."
+    }
+  },
+  "weapon-designed-ionic-martello-tuono": {
+    "en": {
+      "name": "Fulminant Impactor",
+      "rarity": "Rare",
+      "description": "Deals 28 HP with one hit. A valid Ionic Assault Probe mark adds a separate 18 HP hit on that target if it remains alive, consuming the mark. Works independently without a mark. Normal defenses and cover apply to each hit."
+    },
+    "it": {
+      "name": "Impattatore Folgorico",
+      "rarity": "Rara",
+      "description": "Infligge 28 HP con un colpo. Un segnale valido della Sonda aggiunge un secondo impatto distinto da 18 HP sul bersaglio ancora vivo e viene consumato. Funziona da solo senza segnale. Difese e copertura si applicano a ogni impatto."
+    }
+  },
+  "weapon-designed-ionic-martello-tuono-rarity-e": {
+    "en": {
+      "name": "Fulminant Impactor",
+      "rarity": "Epic",
+      "description": "Deals 66 HP with one hit. A valid Ionic Assault Probe mark adds a separate 43 HP hit on that target if it remains alive, consuming the mark. Works independently without a mark. Normal defenses and cover apply to each hit."
+    },
+    "it": {
+      "name": "Impattatore Folgorico",
+      "rarity": "Epica",
+      "description": "Infligge 66 HP con un colpo. Un segnale valido della Sonda aggiunge un secondo impatto distinto da 43 HP sul bersaglio ancora vivo e viene consumato. Funziona da solo senza segnale. Difese e copertura si applicano a ogni impatto."
+    }
+  },
+  "weapon-designed-ionic-martello-tuono-rarity-l": {
+    "en": {
+      "name": "Fulminant Impactor",
+      "rarity": "Legendary",
+      "description": "Deals 94 HP with one hit. A valid Ionic Assault Probe mark adds a separate 61 HP hit on that target if it remains alive, consuming the mark. Works independently without a mark. Normal defenses and cover apply to each hit."
+    },
+    "it": {
+      "name": "Impattatore Folgorico",
+      "rarity": "Leggendaria",
+      "description": "Infligge 94 HP con un colpo. Un segnale valido della Sonda aggiunge un secondo impatto distinto da 61 HP sul bersaglio ancora vivo e viene consumato. Funziona da solo senza segnale. Difese e copertura si applicano a ogni impatto."
+    }
+  },
+  "weapon-designed-ionic-lancia-comando-ionico": {
+    "en": {
+      "name": "Ionic Command Lance",
+      "rarity": "Rare",
+      "description": "Requires an active allied Character. One shot deals 38 nominal HP including the Character bonus. Lasts one own turn; no dedicated Energy cost. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Lancia del Comando Ionico",
+      "rarity": "Rara",
+      "description": "Richiede un Personaggio alleato attivo. Un colpo da 38 HP nominali, compreso il bonus Personaggio. Dura un turno proprio, senza costo Energia dedicato. Difese e copertura si applicano normalmente."
+    }
+  },
+  "weapon-designed-ionic-lancia-comando-ionico-rarity-e": {
+    "en": {
+      "name": "Ionic Command Lance",
+      "rarity": "Epic",
+      "description": "Requires an active allied Character. One shot deals 92 nominal HP including the Character bonus. Lasts one own turn; no dedicated Energy cost. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Lancia del Comando Ionico",
+      "rarity": "Epica",
+      "description": "Richiede un Personaggio alleato attivo. Un colpo da 92 HP nominali, compreso il bonus Personaggio. Dura un turno proprio, senza costo Energia dedicato. Difese e copertura si applicano normalmente."
+    }
+  },
+  "weapon-designed-ionic-lancia-comando-ionico-rarity-l": {
+    "en": {
+      "name": "Ionic Command Lance",
+      "rarity": "Legendary",
+      "description": "Requires an active allied Character. One shot deals 127 nominal HP including the Character bonus. Lasts one own turn; no dedicated Energy cost. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Lancia del Comando Ionico",
+      "rarity": "Leggendaria",
+      "description": "Richiede un Personaggio alleato attivo. Un colpo da 127 HP nominali, compreso il bonus Personaggio. Dura un turno proprio, senza costo Energia dedicato. Difese e copertura si applicano normalmente."
+    }
+  },
+  "weapon-designed-ionic-condensatore-tempesta": {
+    "en": {
+      "name": "Stellar Storm Capacitor Cannon",
+      "rarity": "Epic",
+      "description": "Lasts 3 of your turns. Each shot requires a newly played Lightning Energy card and spends 1 charge. Deals 31 nominal HP plus 14 HP per living allied support, without sacrificing ally HP. Skipping an energy payment skips that turn's shot; it may fire again in remaining turns. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Cannone Condensatore della Tempesta Stellare",
+      "rarity": "Epica",
+      "description": "Dura 3 tuoi turni. Ogni colpo richiede una nuova carta Energia Fulmine giocata e consuma 1 carica. Infligge 31 HP nominali più 14 HP per ogni supporto alleato vivo, senza sacrificare HP alleati. Saltare un pagamento salta il colpo di quel turno; può riprendere nei turni rimasti. Difese e copertura si applicano normalmente."
+    }
+  },
+  "weapon-designed-ionic-condensatore-tempesta-rarity-l": {
+    "en": {
+      "name": "Stellar Storm Capacitor Cannon",
+      "rarity": "Legendary",
+      "description": "Lasts 3 of your turns. Each shot requires a newly played Lightning Energy card and spends 1 charge. Deals 43 nominal HP plus 19 HP per living allied support, without sacrificing ally HP. Skipping an energy payment skips that turn's shot; it may fire again in remaining turns. Normal defenses and cover apply."
+    },
+    "it": {
+      "name": "Cannone Condensatore della Tempesta Stellare",
+      "rarity": "Leggendaria",
+      "description": "Dura 3 tuoi turni. Ogni colpo richiede una nuova carta Energia Fulmine giocata e consuma 1 carica. Infligge 43 HP nominali più 19 HP per ogni supporto alleato vivo, senza sacrificare HP alleati. Saltare un pagamento salta il colpo di quel turno; può riprendere nei turni rimasti. Difese e copertura si applicano normalmente."
+    }
+  },
+  "weapon-designed-ionic-giudizio-temporale": {
+    "en": {
+      "name": "QUERVALDISSIO CANNON",
+      "rarity": "Legendary",
+      "description": "One attack on the deployment turn for 20% of the target maximum HP before modifiers. Holds its slot for three own turns. No Energy cost. A mother-machine component uses the mother machine’s maximum HP."
+    },
+    "it": {
+      "name": "CANNONE QUERVALDISSIO",
+      "rarity": "Leggendaria",
+      "description": "Un attacco nel turno di posa, pari al 20% degli HP massimi del bersaglio prima dei modificatori. Occupa lo slot per tre turni propri. Nessun costo Energia. Per un componente si considerano gli HP massimi della Macchina Madre."
+    }
+  },
+  "weapon-sequence-1": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon I",
+      "rarity": "Common",
+      "description": "Adds 6 nominal HP to the mother machine’s attack for two own turns. On the very next own turn, II can replace I in the same slot. Otherwise I repeats its bonus and is discarded."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase I",
+      "rarity": "Comune",
+      "description": "La Macchina Madre aggiunge 6 HP nominali al proprio attacco per due tuoi turni. Nel turno immediatamente successivo puoi sostituire I con II nello stesso slot. Se tieni I, ripete il bonus e va negli scarti."
+    }
+  },
+  "weapon-sequence-1-rarity-r": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon I",
+      "rarity": "Rare",
+      "description": "Adds 15 nominal HP to the mother machine’s attack for two own turns. On the very next own turn, II can replace I in the same slot. Otherwise I repeats its bonus and is discarded."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase I",
+      "rarity": "Rara",
+      "description": "La Macchina Madre aggiunge 15 HP nominali al proprio attacco per due tuoi turni. Nel turno immediatamente successivo puoi sostituire I con II nello stesso slot. Se tieni I, ripete il bonus e va negli scarti."
+    }
+  },
+  "weapon-sequence-1-rarity-e": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon I",
+      "rarity": "Epic",
+      "description": "Adds 36 nominal HP to the mother machine’s attack for two own turns. On the very next own turn, II can replace I in the same slot. Otherwise I repeats its bonus and is discarded."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase I",
+      "rarity": "Epica",
+      "description": "La Macchina Madre aggiunge 36 HP nominali al proprio attacco per due tuoi turni. Nel turno immediatamente successivo puoi sostituire I con II nello stesso slot. Se tieni I, ripete il bonus e va negli scarti."
+    }
+  },
+  "weapon-sequence-1-rarity-l": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon I",
+      "rarity": "Legendary",
+      "description": "Adds 52 nominal HP to the mother machine’s attack for two own turns. On the very next own turn, II can replace I in the same slot. Otherwise I repeats its bonus and is discarded."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase I",
+      "rarity": "Leggendaria",
+      "description": "La Macchina Madre aggiunge 52 HP nominali al proprio attacco per due tuoi turni. Nel turno immediatamente successivo puoi sostituire I con II nello stesso slot. Se tieni I, ripete il bonus e va negli scarti."
+    }
+  },
+  "weapon-sequence-2": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon II",
+      "rarity": "Rare",
+      "description": "Alone, adds 10 HP to the mother machine’s shot for one turn. Replacing I in its slot on the very next own turn adds 30 HP and opens the link to III on the following own turn."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase II",
+      "rarity": "Rara",
+      "description": "Da sola aggiunge 10 HP al colpo della Macchina Madre per un turno. Se sostituisce I nello stesso slot al turno proprio successivo, aggiunge 30 HP e permette di giocare III nel turno proprio seguente."
+    }
+  },
+  "weapon-sequence-2-rarity-e": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon II",
+      "rarity": "Epic",
+      "description": "Alone, adds 24 HP to the mother machine’s shot for one turn. Replacing I in its slot on the very next own turn adds 71 HP and opens the link to III on the following own turn."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase II",
+      "rarity": "Epica",
+      "description": "Da sola aggiunge 24 HP al colpo della Macchina Madre per un turno. Se sostituisce I nello stesso slot al turno proprio successivo, aggiunge 71 HP e permette di giocare III nel turno proprio seguente."
+    }
+  },
+  "weapon-sequence-2-rarity-l": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon II",
+      "rarity": "Legendary",
+      "description": "Alone, adds 33 HP to the mother machine’s shot for one turn. Replacing I in its slot on the very next own turn adds 102 HP and opens the link to III on the following own turn."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase II",
+      "rarity": "Leggendaria",
+      "description": "Da sola aggiunge 33 HP al colpo della Macchina Madre per un turno. Se sostituisce I nello stesso slot al turno proprio successivo, aggiunge 102 HP e permette di giocare III nel turno proprio seguente."
+    }
+  },
+  "weapon-sequence-3": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon III",
+      "rarity": "Epic",
+      "description": "Alone, adds 34 HP to the mother machine’s shot. Replacing a linked II on the very next own turn adds 119 HP. Discard after the attack."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase III",
+      "rarity": "Epica",
+      "description": "Da sola aggiunge 34 HP al colpo della Macchina Madre. Se sostituisce II già concatenata nel turno proprio immediatamente successivo, aggiunge 119 HP. Va negli scarti dopo l’attacco."
+    }
+  },
+  "weapon-sequence-3-rarity-l": {
+    "en": {
+      "name": "Three-Phase Accelerator Cannon III",
+      "rarity": "Legendary",
+      "description": "Alone, adds 48 HP to the mother machine’s shot. Replacing a linked II on the very next own turn adds 168 HP. Discard after the attack."
+    },
+    "it": {
+      "name": "Cannone Acceleratore Trifase III",
+      "rarity": "Leggendaria",
+      "description": "Da sola aggiunge 48 HP al colpo della Macchina Madre. Se sostituisce II già concatenata nel turno proprio immediatamente successivo, aggiunge 168 HP. Va negli scarti dopo l’attacco."
+    }
+  }
+}

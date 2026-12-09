@@ -1,0 +1,920 @@
+{
+  "title": "Personaggi esclusivi preservati",
+  "date": "2026-11-16",
+  "status": "12 madri e 120 esclusive, cinque varianti storiche escluse. Le 13 Carte Fusione dei supporti sono separate.",
+  "shipConfigurations": [
+    {
+      "id": "N00",
+      "name": "Voltillery",
+      "rarity": "Comune",
+      "l1Escorts": 0,
+      "escort1UnlockLevel": 99,
+      "escort2UnlockLevel": 99,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1
+      },
+      "cardCountProposed": 5,
+      "supportGradesByLevel": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "Lince Solare",
+      "rarity": "Comune",
+      "l1Escorts": 0,
+      "escort1UnlockLevel": 99,
+      "escort2UnlockLevel": 99,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 3
+      },
+      "cardCountProposed": 6,
+      "supportGradesByLevel": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Vespa di Vetro",
+      "rarity": "Comune",
+      "l1Escorts": 0,
+      "escort1UnlockLevel": 3,
+      "escort2UnlockLevel": 5,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 3
+      },
+      "cardCountProposed": 6,
+      "supportGradesByLevel": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Corvo a Impulsi",
+      "rarity": "Comune",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 6,
+      "supportGradesByLevel": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "R01",
+      "name": "Falco Binario",
+      "rarity": "Rara",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 7,
+      "supportGradesByLevel": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Manta Ionica",
+      "rarity": "Rara",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 7,
+      "supportGradesByLevel": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Squalo del Vuoto",
+      "rarity": "Rara",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 7,
+      "supportGradesByLevel": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "Nefelarca",
+      "rarity": "Epica",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 8,
+      "supportGradesByLevel": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Vortiluce",
+      "rarity": "Epica",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 8,
+      "supportGradesByLevel": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L01",
+      "name": "Eclisse Reale",
+      "rarity": "Leggendaria",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 10,
+      "supportGradesByLevel": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "Titano Ossidiana",
+      "rarity": "Leggendaria",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 10,
+      "supportGradesByLevel": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fusionLimitByLevel": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "Arca Astrale",
+      "rarity": "Leggendaria",
+      "l1Escorts": 2,
+      "escort1UnlockLevel": 1,
+      "escort2UnlockLevel": 1,
+      "partUnlockLevels": {
+        "weapons": 1,
+        "generator": 1,
+        "bridge": 1,
+        "command": 1
+      },
+      "cardCountProposed": 10,
+      "supportGradesByLevel": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reserveCountByLevel": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "fusionLimitByLevel": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "ex-n00-01",
+      "nativeFace": true,
+      "shipId": "N00",
+      "shipName": "Voltillery",
+      "rarityDraft": "Comune",
+      "name": "Cartografo Aurora",
+      "category": "Personaggio",
+      "families": [
+        "adattamento",
+        "mobilità",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Scarta 1 carta casuale dalla mano e ne pesca altrettante.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Le carte da scartare sono casuali.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "exchange",
+        "amount": 1
+      }
+    },
+    {
+      "id": "ex-c01-01",
+      "shipId": "C01",
+      "shipName": "Lince Solare",
+      "rarityDraft": "Comune",
+      "name": "Pilota Helios",
+      "category": "Personaggio",
+      "families": [
+        "mobilità",
+        "pressione",
+        "personaggio"
+      ],
+      "effectProposed": "Una volta per tuo turno, dopo aver giocato un Aggiramento, scarta una carta e pescane una.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Richiede Motori operativi.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "lince",
+        "action": "helios"
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-c02-01",
+      "shipId": "C02",
+      "shipName": "Vespa di Vetro",
+      "rarityDraft": "Comune",
+      "name": "Artigiana Prisma",
+      "category": "Personaggio",
+      "families": [
+        "precisione",
+        "protezione",
+        "personaggio"
+      ],
+      "effectProposed": "Quando una tua protezione blocca un colpo, sposta una sua carica residua su un altro bersaglio valido. Una volta per turno.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Le scudiere possono ancora intercettare l’attacco.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "prisma",
+        "action": "prisma-artisan"
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-c03-01",
+      "nativeFace": true,
+      "shipId": "C03",
+      "shipName": "Corvo a Impulsi",
+      "rarityDraft": "Comune",
+      "name": "Comandante Risonante",
+      "category": "Personaggio",
+      "families": [
+        "interferenza",
+        "sincronia",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Il prossimo attacco avversario ha 1 potenza in meno.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Il disturbo vale per il prossimo attacco avversario.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "weaken",
+        "amount": 1
+      }
+    },
+    {
+      "id": "ex-r01-01",
+      "shipId": "R01",
+      "shipName": "Falco Binario",
+      "rarityDraft": "Rara",
+      "name": "Artigliere Binario",
+      "category": "Personaggio",
+      "families": [
+        "carica",
+        "protezione",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Aggiunge 1 potenza al tuo attacco.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Le scudiere possono intercettare l’attacco.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "power",
+        "amount": 1
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-r02-01",
+      "shipId": "R02",
+      "shipName": "Manta Ionica",
+      "rarityDraft": "Rara",
+      "name": "Navigatrice Manta",
+      "category": "Personaggio",
+      "families": [
+        "interferenza",
+        "protezione",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Il prossimo attacco avversario ha 1 potenza in meno.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Il disturbo vale per il prossimo attacco avversario.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "weaken",
+        "amount": 1
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-r04-01",
+      "shipId": "R04",
+      "shipName": "Squalo del Vuoto",
+      "rarityDraft": "Rara",
+      "name": "Ammiraglio Abissale",
+      "category": "Personaggio",
+      "families": [
+        "protezione",
+        "contrattacco",
+        "personaggio"
+      ],
+      "effectProposed": "Al primo danno subito per turno, infligge 1 danno alle Armi avversarie. Dura 2 turni avversari.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Si attiva solo quando subisci danni.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "counter",
+        "amount": 1,
+        "turns": 1
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-e01-01",
+      "shipId": "E01",
+      "shipName": "Nefelarca",
+      "rarityDraft": "Epica",
+      "name": "Arconte della Bruma",
+      "category": "Personaggio",
+      "families": [
+        "interferenza",
+        "protezione",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Il prossimo attacco avversario ha 1 potenza in meno.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Il disturbo vale per il prossimo attacco avversario.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "weaken",
+        "amount": 1
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-e02-01",
+      "shipId": "E02",
+      "shipName": "Vortiluce",
+      "rarityDraft": "Epica",
+      "name": "Capitano di Vortiluce",
+      "category": "Personaggio",
+      "families": [
+        "mobilità",
+        "interferenza",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Il tuo attacco colpisce fino a 2 componenti diversi.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Ogni componente può essere colpito una sola volta.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "multishot",
+        "targets": 2
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-l01-01",
+      "shipId": "L01",
+      "shipName": "Eclisse Reale",
+      "rarityDraft": "Leggendaria",
+      "name": "Sovrano dell’Eclisse",
+      "category": "Personaggio",
+      "families": [
+        "protezione",
+        "pressione",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Aggiunge 2 potenza al tuo attacco.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Le scudiere possono intercettare l’attacco.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "power",
+        "amount": 2
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-l03-01",
+      "shipId": "L03",
+      "shipName": "Titano Ossidiana",
+      "rarityDraft": "Leggendaria",
+      "name": "Magistro Ossidiana",
+      "category": "Personaggio",
+      "families": [
+        "carica",
+        "protezione",
+        "personaggio"
+      ],
+      "effectProposed": "Per 2 tuoi turni: Il tuo attacco ignora 1 protezione sui componenti.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Le scudiere possono ancora intercettare l’attacco.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "pierce",
+        "amount": 1
+      },
+      "nativeFace": true
+    },
+    {
+      "id": "ex-l04-01",
+      "shipId": "L04",
+      "shipName": "Arca Astrale",
+      "rarityDraft": "Leggendaria",
+      "name": "Vegliatore delle Rotte Celesti",
+      "category": "Personaggio",
+      "families": [
+        "riparazione",
+        "sincronia",
+        "personaggio"
+      ],
+      "effectProposed": "Ripara 1 punto al tuo componente più danneggiato, ora e al tuo prossimo turno.",
+      "minShipLevelDraft": 1,
+      "requiredOwnParts": [],
+      "requiredEscortCount": 0,
+      "counterplay": "Non ripara componenti o scudiere distrutti.",
+      "vfxIntent": "character-activate",
+      "maxCopiesInAutoPackageDraft": 1,
+      "upgradeType": "manual_only_ship_exclusive",
+      "comboRecipeId": null,
+      "status": "semplificata_implementata",
+      "effectSpec": {
+        "type": "repair",
+        "target": "weakest",
+        "amount": 1
+      },
+      "nativeFace": true
+    }
+  ],
+  "comboRecipes": [],
+  "sharedFusionsDraft": []
+}
