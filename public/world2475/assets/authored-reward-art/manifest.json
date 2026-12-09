@@ -1,0 +1,183 @@
+{
+  "kind": "original-reward-art-source-illustrations",
+  "style": "Warm Borgo honey wood, bronze artisan metalwork, antique parchment, teal glass and ornamental fantasy motifs.",
+  "status": "All 11 separately generated, original sources and optimized alpha WebP visually checked and individually durably backed; source artwork only, not implemented gameplay.",
+  "records": [
+    {
+      "id": "chest-closed",
+      "asset": "chest-closed.webp",
+      "source": "chest-closed-original.png",
+      "assetLibraryId": "libfile_4793c4dae0848191af4d739fa95b7b4d",
+      "sourceLibraryId": "libfile_a63c4d4fe3048191ab87bfd4c90b7d7c",
+      "visualQA": true,
+      "size": [
+        1100,
+        733
+      ],
+      "mode": "RGBA",
+      "sha256": "0042bf7f8df2f10d85ed32da403c110524338105cc8d00c76b2062f410acb4c6",
+      "sourceSha256": "f21a68bda6907d20ed2755137268d1e45699610d9e26a9bacf90332e41645080",
+      "bytes": 250620
+    },
+    {
+      "id": "chest-open",
+      "asset": "chest-open.webp",
+      "source": "chest-open-original.png",
+      "assetLibraryId": "libfile_b1cf720d3f7c8191a9d00ab1123efe4c",
+      "sourceLibraryId": "libfile_2170337c62b88191b967da6110df6a40",
+      "visualQA": true,
+      "size": [
+        1005,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "fc765493d57e5d5d3eae224adf7b0328de128c57ecf5e77e6cf585b2e237bf1a",
+      "sourceSha256": "b8571f43800ed48b08d2206e529c8bdd4a087f879e0aa996ebb25773ddbdd850",
+      "bytes": 309516
+    },
+    {
+      "id": "pack-common-back",
+      "asset": "pack-common-back.webp",
+      "source": "pack-common-back-original.png",
+      "assetLibraryId": "libfile_efa9512cc2c081919c0daf894551009c",
+      "sourceLibraryId": "libfile_6cb75a5510b48191b09bae0919ffc3f5",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "88a04cdc1a21c20e4dd047c30789244f4e1261460890ea3cb7d13b662aab2a7f",
+      "sourceSha256": "de19bc44ee1d4e3dcb0bb69d1e991ad6cd0a1d5fbc323f1ef8f4db129d820f15",
+      "bytes": 248216
+    },
+    {
+      "id": "pack-common-front",
+      "asset": "pack-common-front.webp",
+      "source": "pack-common-front-original.png",
+      "assetLibraryId": "libfile_0782cb86ae448191aaf853f96a32fab0",
+      "sourceLibraryId": "libfile_7ab30a391f048191b18d175781dc72fb",
+      "visualQA": true,
+      "size": [
+        776,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "0cee17a9d22f86b220a400a27e432ec7bc3c964ff159fd3376990044cab35585",
+      "sourceSha256": "68860f3e227cc703d9be35b9b17c6904d4be6b3a09f38599504010b9fc1d6eb4",
+      "bytes": 303934
+    },
+    {
+      "id": "pack-epic-back",
+      "asset": "pack-epic-back.webp",
+      "source": "pack-epic-back-original.png",
+      "assetLibraryId": "libfile_fe94311ae598819189bc540adfba809f",
+      "sourceLibraryId": "libfile_cc82c728d20c8191b32931c40f3a196a",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "97ee12d37d762bd57c7e5c876d0cd1dd08a16f0f941e9c01dc54be35803b9f85",
+      "sourceSha256": "d2174de423535b9f39774ebe49f12a38407c1df9713e217adf2c5a30333b8893",
+      "bytes": 261592
+    },
+    {
+      "id": "pack-epic-front",
+      "asset": "pack-epic-front.webp",
+      "source": "pack-epic-front-original.png",
+      "assetLibraryId": "libfile_227bcb16281c8191a07356f7069779d0",
+      "sourceLibraryId": "libfile_04e2d7f8852881919f80811e7aeb76f9",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "2b88df60e70934c31e74ab8007f07efb7e84eb3fb798c99d30ad6bd89829bca8",
+      "sourceSha256": "f3160815506f794d3f0a7a97b815517d391a169ba0a118f46493cad7e76cbb78",
+      "bytes": 276584
+    },
+    {
+      "id": "pack-legendary-back",
+      "asset": "pack-legendary-back.webp",
+      "source": "pack-legendary-back-original.png",
+      "assetLibraryId": "libfile_5d6e9d2d94e88191a0272746bc1eccc3",
+      "sourceLibraryId": "libfile_45d2fdc7b3c881919b5cf01e27a790ba",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "8e02f32c6f8829a5ddcf357719a42c7edf48bc646fdb77041df61acde77f98de",
+      "sourceSha256": "e2efa51390c957ebe9aa7a89bcfb046687bea8d7ece27288ece08f8bfa5abe3f",
+      "bytes": 242972
+    },
+    {
+      "id": "pack-legendary-front",
+      "asset": "pack-legendary-front.webp",
+      "source": "pack-legendary-front-original.png",
+      "assetLibraryId": "libfile_2cb2ad742e288191ba05525e184fc437",
+      "sourceLibraryId": "libfile_3f4812f88df08191bd8590b1eb19e64e",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "c3462edc4bd5052cb02f28f9342af1505f64de24aa609694c838e87f0b54cea4",
+      "sourceSha256": "277aebd2497751d28cc38a1d9670244021c3f37206228fb6b70947bd4901befb",
+      "bytes": 266394
+    },
+    {
+      "id": "pack-rare-back",
+      "asset": "pack-rare-back.webp",
+      "source": "pack-rare-back-original.png",
+      "assetLibraryId": "libfile_13a1c3eb00ac81919e6b9024d54fac38",
+      "sourceLibraryId": "libfile_274ce4d95224819188fd24948a523901",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "8e425da4d0734464b80c3c4bce136c7f6d773eded30328d26a7bb25f3d68aa15",
+      "sourceSha256": "2cf86ad3c17329153aa0663d973edac70883ebd3a65914c08297335e78ecd6c4",
+      "bytes": 262514
+    },
+    {
+      "id": "pack-rare-front",
+      "asset": "pack-rare-front.webp",
+      "source": "pack-rare-front-original.png",
+      "assetLibraryId": "libfile_2f279777f5c88191b93e8f22ea06c4df",
+      "sourceLibraryId": "libfile_3bf1952e48388191bc3c8ed0cddd86ff",
+      "visualQA": true,
+      "size": [
+        777,
+        1100
+      ],
+      "mode": "RGBA",
+      "sha256": "f86fe52f221a819593c1a46a14b2865bc75ab1d6afb43c4bac9ac4848a4c090f",
+      "sourceSha256": "35c82b51ff407f6442e181b7848ee262f6eb2761c0e4dc886c425fdb50871152",
+      "bytes": 302644
+    },
+    {
+      "id": "reward-glow",
+      "asset": "reward-glow.webp",
+      "source": "reward-glow-original.png",
+      "assetLibraryId": "libfile_a03112e5a4a48191b5c37b6fb08976b2",
+      "sourceLibraryId": "libfile_a45956b819248191999489893cc073c7",
+      "visualQA": true,
+      "size": [
+        1100,
+        1005
+      ],
+      "mode": "RGBA",
+      "sha256": "410d67cace04a9fb276327951f0d867ac4e43ad4d50081491496881506f2ca8f",
+      "sourceSha256": "9fe57bcd070cf229eb2a04f3dd23af645e533a6a3f3c9b5b3e82b3881e20cc13",
+      "bytes": 495346
+    }
+  ]
+}

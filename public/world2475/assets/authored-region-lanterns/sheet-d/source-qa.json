@@ -1,0 +1,52 @@
+{
+  "sheet": "d",
+  "originalSha256": "42118717b3b329e920057f1c0a9ef489b5073fb49f10b6e436b814126ffe9a18",
+  "originalDimensions": [
+    2172,
+    724
+  ],
+  "assets": [
+    {
+      "regionId": 17,
+      "name": "Haumea",
+      "biome": "salvage",
+      "file": "sheet-d/region-17-lantern.webp",
+      "dimensions": [
+        213,
+        512
+      ],
+      "sha256": "f7ed14a258c5a055e018cd0a05190fd62fb227099d5efb3705871aa0636ebd48",
+      "bytes": 37130,
+      "alphaTransparentFraction": 0.5623,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 19,
+      "name": "Io",
+      "biome": "lava",
+      "file": "sheet-d/region-19-lantern.webp",
+      "dimensions": [
+        203,
+        512
+      ],
+      "sha256": "f77582cc8fb5e8286f6bb57334d8a07c5e06dbc1347d335492bc13534c1abb38",
+      "bytes": 36568,
+      "alphaTransparentFraction": 0.5101,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 20,
+      "name": "Encelado",
+      "biome": "prismatic",
+      "file": "sheet-d/region-20-lantern.webp",
+      "dimensions": [
+        200,
+        512
+      ],
+      "sha256": "9c886c95001a64b7cc631faf901bf1632080d4eca32ad7086747d8ad6685e0ef",
+      "bytes": 34926,
+      "alphaTransparentFraction": 0.559,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

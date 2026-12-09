@@ -1,0 +1,52 @@
+{
+  "sheet": "c",
+  "originalSha256": "6f0fde48dcbac9ff9397d4c5689afe2dc51c10033dc2a9de02d9e21102798edd",
+  "originalDimensions": [
+    2172,
+    724
+  ],
+  "assets": [
+    {
+      "regionId": 9,
+      "name": "Plutone",
+      "biome": "shadow",
+      "file": "sheet-c/region-9-lantern.webp",
+      "dimensions": [
+        183,
+        512
+      ],
+      "sha256": "d689b701a8acc2a5c01b8f28c725998f4e4b465064d6f72dac5a8d340701925a",
+      "bytes": 36524,
+      "alphaTransparentFraction": 0.4785,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 11,
+      "name": "Europa",
+      "biome": "glacier",
+      "file": "sheet-c/region-11-lantern.webp",
+      "dimensions": [
+        207,
+        512
+      ],
+      "sha256": "5de8f36f8219145fc10c752f5abcc00eebf95397ddba2ed1232cd94b8b763b44",
+      "bytes": 40940,
+      "alphaTransparentFraction": 0.4987,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 14,
+      "name": "Proxima b",
+      "biome": "solar",
+      "file": "sheet-c/region-14-lantern.webp",
+      "dimensions": [
+        221,
+        512
+      ],
+      "sha256": "11496b0f2b28eb845ee405fb3f1018ac2591fe42913052b0ad840006ddc912a0",
+      "bytes": 42468,
+      "alphaTransparentFraction": 0.5343,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "sheet": "technicians",
+  "originalSha256": "c66909dffe0153f03882c8ba059037c0ff52f81ab155c56976097abcafa11f41",
+  "originalDimensions": [
+    1774,
+    887
+  ],
+  "props": [
+    {
+      "assetId": "artisan-lantern-kneeling",
+      "file": "technicians/artisan-lantern-kneeling.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "0cdcd5c3fd576c304bdc2b5abf6a01a582aa0a3c06293836f94559b45ad43d8f",
+      "bytes": 104598,
+      "alphaTransparentFraction": 0.7326,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "assetId": "artisan-clipboard-standing",
+      "file": "technicians/artisan-clipboard-standing.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "820427b80d6b07f3bd457956f129849fd9209cd30225d9a05da80f07c4da8e06",
+      "bytes": 75694,
+      "alphaTransparentFraction": 0.7964,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

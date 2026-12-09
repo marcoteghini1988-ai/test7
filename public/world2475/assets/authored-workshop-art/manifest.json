@@ -1,0 +1,65 @@
+{
+  "artType": "Original decorative 2.5D fantasy reference illustrations; no physical geometry or actual gameplay verification.",
+  "props": [
+    {
+      "assetId": "artisan-lantern-kneeling",
+      "file": "technicians/artisan-lantern-kneeling.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "0cdcd5c3fd576c304bdc2b5abf6a01a582aa0a3c06293836f94559b45ad43d8f",
+      "bytes": 104598,
+      "alphaTransparentFraction": 0.7326,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "assetId": "artisan-clipboard-standing",
+      "file": "technicians/artisan-clipboard-standing.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "820427b80d6b07f3bd457956f129849fd9209cd30225d9a05da80f07c4da8e06",
+      "bytes": 75694,
+      "alphaTransparentFraction": 0.7964,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "assetId": "reward-chest-closed",
+      "file": "chest/reward-chest-closed.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "f511b182f0cd8fede7d7e36ef06c6adccb3c7164037997cb190d63fa20dabd31",
+      "bytes": 107366,
+      "alphaTransparentFraction": 0.6538,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "assetId": "reward-chest-open",
+      "file": "chest/reward-chest-open.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "2f2cd7c813c78a419a9f7574e38f00746385203913aef4b03b57644b5ce3603f",
+      "bytes": 125966,
+      "alphaTransparentFraction": 0.5582,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ],
+  "rewardBackground": {
+    "assetId": "borgo-reward-stage",
+    "file": "reward/borgo-reward-stage.webp",
+    "dimensions": [
+      960,
+      1200
+    ],
+    "sha256": "4c6a0a4e0f2fda2deba4f8c032619be54d727504c8ddbf1762d72aa171eac7cf",
+    "originalSha256": "908e1a67083bb689bc9afa583dae6329feab3b13dca59cc5169deae3fbb5b645",
+    "bytes": 153820,
+    "opaqueBackground": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "sheet": "a",
+  "originalSha256": "94a5615ea5a47cb6f34f9d8e005a790e68d842f3946b913c6af6afe3ddddb0a2",
+  "originalDimensions": [
+    2172,
+    724
+  ],
+  "assets": [
+    {
+      "regionId": 1,
+      "name": "Terra",
+      "biome": "forest",
+      "file": "sheet-a/region-1-lantern.webp",
+      "dimensions": [
+        198,
+        512
+      ],
+      "sha256": "76ebfee75ba589a8ebd75bff985570c084395ade5c5896339a3d7dbf9b4708e0",
+      "bytes": 41256,
+      "alphaTransparentFraction": 0.5102,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 2,
+      "name": "Marte",
+      "biome": "canyon",
+      "file": "sheet-a/region-2-lantern.webp",
+      "dimensions": [
+        215,
+        512
+      ],
+      "sha256": "23c23f93fb5285183f090c2e64558425377ff7d92294de604b7a36b2e809b6f2",
+      "bytes": 39424,
+      "alphaTransparentFraction": 0.4901,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 3,
+      "name": "Venere",
+      "biome": "toxic",
+      "file": "sheet-a/region-3-lantern.webp",
+      "dimensions": [
+        209,
+        512
+      ],
+      "sha256": "be2d17f181c2bb3e711ae93ccb41ba1d6d5015b45e7ad1a002bc04a41a1e7aee",
+      "bytes": 45932,
+      "alphaTransparentFraction": 0.5148,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

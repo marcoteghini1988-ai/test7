@@ -1,0 +1,34 @@
+{
+  "sheet": "chest",
+  "originalSha256": "9845eaa0052da6517975812137949609878026245bb5829bb99412fc2c511e72",
+  "originalDimensions": [
+    1774,
+    887
+  ],
+  "props": [
+    {
+      "assetId": "reward-chest-closed",
+      "file": "chest/reward-chest-closed.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "f511b182f0cd8fede7d7e36ef06c6adccb3c7164037997cb190d63fa20dabd31",
+      "bytes": 107366,
+      "alphaTransparentFraction": 0.6538,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "assetId": "reward-chest-open",
+      "file": "chest/reward-chest-open.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "sha256": "2f2cd7c813c78a419a9f7574e38f00746385203913aef4b03b57644b5ce3603f",
+      "bytes": 125966,
+      "alphaTransparentFraction": 0.5582,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

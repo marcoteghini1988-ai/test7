@@ -1,0 +1,52 @@
+{
+  "sheet": "b",
+  "originalSha256": "6f54093195c6c2432079f20bc19f02ee4254dfbe64cdcf8161e027175b0ce825",
+  "originalDimensions": [
+    2172,
+    724
+  ],
+  "assets": [
+    {
+      "regionId": 6,
+      "name": "Saturno",
+      "biome": "clock",
+      "file": "sheet-b/region-6-lantern.webp",
+      "dimensions": [
+        211,
+        512
+      ],
+      "sha256": "2db5dffac3bc85cac31ab42867407c7d92db45d7cf73a731e192655c79ab39ab",
+      "bytes": 41200,
+      "alphaTransparentFraction": 0.5488,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 7,
+      "name": "Urano",
+      "biome": "ionic",
+      "file": "sheet-b/region-7-lantern.webp",
+      "dimensions": [
+        194,
+        512
+      ],
+      "sha256": "3921eab9c8570e39d2998bf3c1a3d11e0a707237516e2c6ff29b9ff49714995a",
+      "bytes": 39988,
+      "alphaTransparentFraction": 0.4915,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 8,
+      "name": "Nettuno",
+      "biome": "ocean",
+      "file": "sheet-b/region-8-lantern.webp",
+      "dimensions": [
+        242,
+        512
+      ],
+      "sha256": "cbf590fc0b001aeeed22797186345a9c42965c4f3ae0df9aacf7185e5816945f",
+      "bytes": 48308,
+      "alphaTransparentFraction": 0.5146,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}

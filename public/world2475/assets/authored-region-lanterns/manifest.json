@@ -1,0 +1,174 @@
+{
+  "artType": "Original decorative 2.5D scenic lantern references, nonfunctional, not gameplay tested.",
+  "count": 12,
+  "regions": [
+    {
+      "regionId": 1,
+      "name": "Terra",
+      "biome": "forest",
+      "file": "sheet-a/region-1-lantern.webp",
+      "dimensions": [
+        198,
+        512
+      ],
+      "sha256": "76ebfee75ba589a8ebd75bff985570c084395ade5c5896339a3d7dbf9b4708e0",
+      "bytes": 41256,
+      "alphaTransparentFraction": 0.5102,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 2,
+      "name": "Marte",
+      "biome": "canyon",
+      "file": "sheet-a/region-2-lantern.webp",
+      "dimensions": [
+        215,
+        512
+      ],
+      "sha256": "23c23f93fb5285183f090c2e64558425377ff7d92294de604b7a36b2e809b6f2",
+      "bytes": 39424,
+      "alphaTransparentFraction": 0.4901,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 3,
+      "name": "Venere",
+      "biome": "toxic",
+      "file": "sheet-a/region-3-lantern.webp",
+      "dimensions": [
+        209,
+        512
+      ],
+      "sha256": "be2d17f181c2bb3e711ae93ccb41ba1d6d5015b45e7ad1a002bc04a41a1e7aee",
+      "bytes": 45932,
+      "alphaTransparentFraction": 0.5148,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 6,
+      "name": "Saturno",
+      "biome": "clock",
+      "file": "sheet-b/region-6-lantern.webp",
+      "dimensions": [
+        211,
+        512
+      ],
+      "sha256": "2db5dffac3bc85cac31ab42867407c7d92db45d7cf73a731e192655c79ab39ab",
+      "bytes": 41200,
+      "alphaTransparentFraction": 0.5488,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 7,
+      "name": "Urano",
+      "biome": "ionic",
+      "file": "sheet-b/region-7-lantern.webp",
+      "dimensions": [
+        194,
+        512
+      ],
+      "sha256": "3921eab9c8570e39d2998bf3c1a3d11e0a707237516e2c6ff29b9ff49714995a",
+      "bytes": 39988,
+      "alphaTransparentFraction": 0.4915,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 8,
+      "name": "Nettuno",
+      "biome": "ocean",
+      "file": "sheet-b/region-8-lantern.webp",
+      "dimensions": [
+        242,
+        512
+      ],
+      "sha256": "cbf590fc0b001aeeed22797186345a9c42965c4f3ae0df9aacf7185e5816945f",
+      "bytes": 48308,
+      "alphaTransparentFraction": 0.5146,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 9,
+      "name": "Plutone",
+      "biome": "shadow",
+      "file": "sheet-c/region-9-lantern.webp",
+      "dimensions": [
+        183,
+        512
+      ],
+      "sha256": "d689b701a8acc2a5c01b8f28c725998f4e4b465064d6f72dac5a8d340701925a",
+      "bytes": 36524,
+      "alphaTransparentFraction": 0.4785,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 11,
+      "name": "Europa",
+      "biome": "glacier",
+      "file": "sheet-c/region-11-lantern.webp",
+      "dimensions": [
+        207,
+        512
+      ],
+      "sha256": "5de8f36f8219145fc10c752f5abcc00eebf95397ddba2ed1232cd94b8b763b44",
+      "bytes": 40940,
+      "alphaTransparentFraction": 0.4987,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 14,
+      "name": "Proxima b",
+      "biome": "solar",
+      "file": "sheet-c/region-14-lantern.webp",
+      "dimensions": [
+        221,
+        512
+      ],
+      "sha256": "11496b0f2b28eb845ee405fb3f1018ac2591fe42913052b0ad840006ddc912a0",
+      "bytes": 42468,
+      "alphaTransparentFraction": 0.5343,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 17,
+      "name": "Haumea",
+      "biome": "salvage",
+      "file": "sheet-d/region-17-lantern.webp",
+      "dimensions": [
+        213,
+        512
+      ],
+      "sha256": "f7ed14a258c5a055e018cd0a05190fd62fb227099d5efb3705871aa0636ebd48",
+      "bytes": 37130,
+      "alphaTransparentFraction": 0.5623,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 19,
+      "name": "Io",
+      "biome": "lava",
+      "file": "sheet-d/region-19-lantern.webp",
+      "dimensions": [
+        203,
+        512
+      ],
+      "sha256": "f77582cc8fb5e8286f6bb57334d8a07c5e06dbc1347d335492bc13534c1abb38",
+      "bytes": 36568,
+      "alphaTransparentFraction": 0.5101,
+      "decodedBoundaryAlphaMax": 0
+    },
+    {
+      "regionId": 20,
+      "name": "Encelado",
+      "biome": "prismatic",
+      "file": "sheet-d/region-20-lantern.webp",
+      "dimensions": [
+        200,
+        512
+      ],
+      "sha256": "9c886c95001a64b7cc631faf901bf1632080d4eca32ad7086747d8ad6685e0ef",
+      "bytes": 34926,
+      "alphaTransparentFraction": 0.559,
+      "decodedBoundaryAlphaMax": 0
+    }
+  ]
+}
