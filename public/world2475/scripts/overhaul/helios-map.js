@@ -1,3 +1,4 @@
+import {paintScroll} from './helios-scroll.js';
 const open = document.querySelector('#mapOpen');
 const dialog = document.querySelector('#mapDialog');
 const close = document.querySelector('#mapClose');
@@ -7,14 +8,14 @@ const roller = document.querySelector('#roller');
 let position = 0, target = 0, frame = 0, last = 0;
 
 function animate(time) {
-  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1200;
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 2250;
   const delta = Math.min(64, time - last) / duration;
   last = time;
   position += Math.sign(target - position) * Math.min(delta, Math.abs(target - position));
   const eased = position * position * (3 - 2 * position);
-  sheet.style.setProperty('--edge', (4.8 + 90 * eased) + '%');
-  art.style.clipPath = position === 1 ? "none" : "";
+  paintScroll(roller, art, eased);
   roller.hidden = position === 1;
+  art.style.visibility = position === 1 ? 'visible' : 'hidden';
   if (position !== target) frame = requestAnimationFrame(animate);
   else {
     frame = 0;
@@ -35,6 +36,9 @@ open.addEventListener('click', async () => {
     await art.decode();
     sheet.style.setProperty('--ratio', art.naturalWidth / art.naturalHeight);
     dialog.showModal();
+    art.style.visibility = 'hidden';
+    roller.hidden = false;
+    paintScroll(roller, art, 0);
     close.focus();
     move(1);
   } catch {
