@@ -1,0 +1,177 @@
+[
+  {
+    "id": "R04",
+    "rarity": "Rara",
+    "name": "Squalo del Vuoto"
+  },
+  {
+    "id": "R02",
+    "rarity": "Rara",
+    "name": "Manta Ionica"
+  },
+  {
+    "id": "S01",
+    "rarity": "Comune",
+    "name": "Ember Vantage"
+  },
+  {
+    "id": "S02",
+    "rarity": "Comune",
+    "name": "Frost Aegis"
+  },
+  {
+    "id": "S03",
+    "rarity": "Comune",
+    "name": "Tide Harrier"
+  },
+  {
+    "id": "C01",
+    "rarity": "Comune",
+    "name": "Lince Solare"
+  },
+  {
+    "id": "C02",
+    "rarity": "Comune",
+    "name": "Vespa di Vetro"
+  },
+  {
+    "id": "C03",
+    "rarity": "Comune",
+    "name": "Corvo a Impulsi"
+  },
+  {
+    "id": "R01",
+    "rarity": "Rara",
+    "name": "Falco Binario"
+  },
+  {
+    "id": "E01",
+    "rarity": "Epica",
+    "name": "Nefelarca"
+  },
+  {
+    "id": "E02",
+    "rarity": "Epica",
+    "name": "Vortiluce"
+  },
+  {
+    "id": "L01",
+    "rarity": "Leggendaria",
+    "name": "Eclisse Reale"
+  },
+  {
+    "id": "L03",
+    "rarity": "Leggendaria",
+    "name": "Titano Ossidiana"
+  },
+  {
+    "id": "R02",
+    "rarity": "Epica",
+    "name": "Manta Ionica"
+  },
+  {
+    "id": "R02",
+    "rarity": "Leggendaria",
+    "name": "Manta Ionica"
+  },
+  {
+    "id": "R04",
+    "rarity": "Epica",
+    "name": "Squalo del Vuoto"
+  },
+  {
+    "id": "R04",
+    "rarity": "Leggendaria",
+    "name": "Squalo del Vuoto"
+  },
+  {
+    "id": "N00",
+    "rarity": "Comune",
+    "name": "Voltillery"
+  },
+  {
+    "id": "C01",
+    "rarity": "Rara",
+    "name": "Lince Solare"
+  },
+  {
+    "id": "C01",
+    "rarity": "Epica",
+    "name": "Lince Solare"
+  },
+  {
+    "id": "C01",
+    "rarity": "Leggendaria",
+    "name": "Lince Solare"
+  },
+  {
+    "id": "C03",
+    "rarity": "Rara",
+    "name": "Corvo a Impulsi"
+  },
+  {
+    "id": "C03",
+    "rarity": "Epica",
+    "name": "Corvo a Impulsi"
+  },
+  {
+    "id": "C03",
+    "rarity": "Leggendaria",
+    "name": "Corvo a Impulsi"
+  },
+  {
+    "id": "R01",
+    "rarity": "Epica",
+    "name": "Falco Binario"
+  },
+  {
+    "id": "R01",
+    "rarity": "Leggendaria",
+    "name": "Falco Binario"
+  },
+  {
+    "id": "E01",
+    "rarity": "Leggendaria",
+    "name": "Nefelarca"
+  },
+  {
+    "id": "E02",
+    "rarity": "Leggendaria",
+    "name": "Vortiluce"
+  },
+  {
+    "id": "C02",
+    "rarity": "Rara",
+    "name": "Vespa di Vetro"
+  },
+  {
+    "id": "C02",
+    "rarity": "Epica",
+    "name": "Vespa di Vetro"
+  },
+  {
+    "id": "C02",
+    "rarity": "Leggendaria",
+    "name": "Vespa di Vetro"
+  },
+  {
+    "id": "L04",
+    "rarity": "Leggendaria",
+    "name": "Arca Astrale"
+  },
+  {
+    "id": "N00",
+    "rarity": "Rara",
+    "name": "Voltillery"
+  },
+  {
+    "id": "N00",
+    "rarity": "Epica",
+    "name": "Voltillery"
+  },
+  {
+    "id": "N00",
+    "rarity": "Leggendaria",
+    "name": "Voltillery"
+  }
+]
