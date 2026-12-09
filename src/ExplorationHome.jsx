@@ -331,6 +331,9 @@ export default function ExplorationHome({
             <div className="exploration-menu" role="dialog" aria-label={t.menu} onClick={(event) => event.stopPropagation()}>
               <div className="exploration-menu-head"><h2>{t.menu}</h2><button type="button" onClick={() => setMenuOpen(false)} aria-label={t.close}>×</button></div>
               <div className="exploration-menu-grid">
+                <button type="button" onClick={() => { window.location.assign(`/world2475/scripts/overhaul/region2475-assembly-preview.html?regionalArt=4&regionalInterior=1&museum=1&campaign=1&finalValley=1&lang=${locale}`); }}>
+                  <span aria-hidden="true">◈</span><span>{locale === 'it' ? 'Mondo 2475 · visita completa' : 'World 2475 · full exploration'}</span>
+                </button>
                 {menuItems.map(([label, icon, action]) => (
                   <button type="button" key={action} onClick={() => openAction(action)}>
                     <span aria-hidden="true">{icon}</span><span>{label}</span>
