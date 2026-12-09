@@ -38,6 +38,19 @@ function spatialIndex(tileSize){
   items,byTile
  };
 }
+// Preserve the original descriptor order and exact Euclidean load radius.
+// Index only spatial candidates; the original geometry, gates and load budget remain authoritative.
+export function createInterconnectDescriptorIndex(descriptors,tileSize){
+ const index=spatialIndex(tileSize);
+ descriptors.forEach((descriptor,order)=>index.add({descriptor,order},descriptor.bounds));
+ return function nearby(position,radius){
+  const p=asPoint(position),neighbors=Math.ceil(radius/tileSize)+1;
+  const candidates=index.at(p[0],p[1],neighbors),matches=[];
+  for(const entry of candidates){const distance=distanceBounds(p,entry.descriptor.bounds);if(distance<=radius)matches.push({descriptor:entry.descriptor,order:entry.order,distance});}
+  matches.sort((a,b)=>a.order-b.order);
+  return {matches,examined:candidates.length};
+ };
+}
 function meshBuffers(geometry){
  const a=geometry.attributes;return {positions:a.position.array,normals:a.normal?.array,uv:a.uv?.array,indices:geometry.index.array};
 }
@@ -192,7 +205,8 @@ export function createRegion2475InterconnectWorld(T,network,blueprints,options={
   descriptors.push(joinDescriptor(T,n,Math.min(...incident.map(e=>e.width)),incident.map(e=>e.id)));
  }
  if(includeTerrain)descriptors.push(...terrainDescriptors(T,network,blueprints,rawPlans,tileSize,terrainMargin,terrainGridStep,options.region01CompositionC));
- const resident=new Map(),walkSurfaces=[],foundationSurfaces=[],junctionSurfaces=[],terrainSurfaces=[],byEdge=new Map(),stats={loads:0,unloads:0,terrainBuilds:0,emptyTerrainTiles:0,peakRoadChunks:0,peakFoundationChunks:0,peakTerrainChunks:0};
+ const nearbyDescriptors=createInterconnectDescriptorIndex(descriptors,tileSize);
+ const resident=new Map(),walkSurfaces=[],foundationSurfaces=[],junctionSurfaces=[],terrainSurfaces=[],byEdge=new Map(),stats={loads:0,unloads:0,terrainBuilds:0,emptyTerrainTiles:0,peakRoadChunks:0,peakFoundationChunks:0,peakTerrainChunks:0,totalDescriptors:descriptors.length,lastExaminedDescriptors:0};
  let currentState={},currentPosition=null,disposed=false;
  const isOpen=(e,state=currentState)=>!!e&&interconnectEdgeOpen(network,e,blueprints,state,{allowTransport:false});
  const descriptorOpen=d=>d.kind==='terrain'?!d.empty:['road','foundation'].includes(d.kind)?isOpen(edges.get(d.edgeId)):d.incidentIds.every(id=>isOpen(edges.get(id)));
@@ -217,9 +231,10 @@ export function createRegion2475InterconnectWorld(T,network,blueprints,options={
   for(const [id,x] of resident)if(!descriptorOpen(x.descriptor)||distanceBounds(p,x.descriptor.bounds)>unloadRadius)detach(id);
   // Pedestrian meshes attach synchronously before the movement raycast.
   // Nonwalking scenery is streamed nearest-first with a bounded per-update budget.
-  for(const d of descriptors)if(d.kind!=='terrain'&&!resident.has(d.id)&&descriptorOpen(d)&&distanceBounds(p,d.bounds)<=loadRadius)attach(d);
-  const nearby=descriptors.filter(d=>d.kind==='terrain'&&!resident.has(d.id)&&descriptorOpen(d)&&distanceBounds(p,d.bounds)<=loadRadius).sort((a,b)=>distanceBounds(p,a.bounds)-distanceBounds(p,b.bounds));
-  for(const d of nearby.slice(0,maxTerrainBuildsPerUpdate))attach(d);
+  const {matches,examined}=nearbyDescriptors(p,loadRadius);stats.lastExaminedDescriptors=examined;
+  for(const {descriptor:d} of matches)if(d.kind!=='terrain'&&!resident.has(d.id)&&descriptorOpen(d))attach(d);
+  const nearby=matches.filter(({descriptor:d})=>d.kind==='terrain'&&!resident.has(d.id)&&descriptorOpen(d)).sort((a,b)=>a.distance-b.distance||a.order-b.order);
+  for(const {descriptor:d} of nearby.slice(0,maxTerrainBuildsPerUpdate))attach(d);
   stats.peakRoadChunks=Math.max(stats.peakRoadChunks,walkSurfaces.length);stats.peakFoundationChunks=Math.max(stats.peakFoundationChunks,foundationSurfaces.length);stats.peakTerrainChunks=Math.max(stats.peakTerrainChunks,terrainSurfaces.length);
   group.updateMatrixWorld(true);
  }

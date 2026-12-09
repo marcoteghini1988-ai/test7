@@ -187,9 +187,10 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
    }
    renderer.domElement.dataset.cameraObstructed=String(cameraObstructed);if(fixedMapCamera||(naturalVillage&&cameraObstructed))camera.position.copy(desired);else camera.position.lerp(desired,1-Math.exp(-dt*5));
    look.copy(target);camera.lookAt(look);
-   for(const d of callbacks.current.destinations){
+   // Read all marker layout metrics before writing any style values.
+   const markerUpdates=[];for(const d of callbacks.current.destinations){
     const label=labelRefs.current.get(d.id);if(!label)continue;
-    if(activeView?.containsWorldPoint&&!activeView.containsWorldPoint(new THREE.Vector3(d.x,0,d.z))){label.style.visibility='hidden';continue;}
+    if(activeView?.containsWorldPoint&&!activeView.containsWorldPoint(new THREE.Vector3(d.x,0,d.z))){markerUpdates.push([label,null,'hidden']);continue;}
     const v=projectPoint(d,activeCamera,size.width,size.height);
     const half=d.clampLabel?Math.min(size.width/2,label.offsetWidth/2+7):0;
     const x=d.clampLabel?Math.max(half,Math.min(size.width-half,v.x)):v.x;
@@ -198,8 +199,13 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
     const near=d.hiddenDiscovery?chosen||explore&&hypot((d.nearApproach?d.walkX:d.x)-p.x,(d.nearApproach?d.walkZ:d.z)-p.z)<=(d.nearApproach?3.8:2.7):!(d.exploreCull&&explore)||chosen||hypot(d.x-p.x,d.z-p.z)<=10.5;
     const safeTop=d.exploreCull&&explore?Math.max(88,v.y):v.y;
     const overviewY=fullOverview&&!explore&&d.clampLabel?Math.max(label.offsetHeight+76,Math.min(size.height-8,v.y)):v.y;
-    label.style.transform='translate('+Math.round(x)+'px,'+Math.round(chosen?safeTop:overviewY)+'px) translate(-50%,-100%)';
-    label.style.visibility=!d.labelHidden&&(explore||!d.overviewHidden||chosen)&&v.visible&&near&&(!d.exploreCull||!explore||chosen||(withinView&&v.y>=80&&v.y<=size.height-35))?'visible':'hidden';
+    const transform='translate('+Math.round(x)+'px,'+Math.round(chosen?safeTop:overviewY)+'px) translate(-50%,-100%)';
+    const visibility=!d.labelHidden&&(explore||!d.overviewHidden||chosen)&&v.visible&&near&&(!d.exploreCull||!explore||chosen||(withinView&&v.y>=80&&v.y<=size.height-35))?'visible':'hidden';
+    markerUpdates.push([label,transform,visibility]);
+   }
+   for(const [label,transform,visibility] of markerUpdates){
+    if(transform!==null&&label.style.transform!==transform)label.style.transform=transform;
+    if(label.style.visibility!==visibility)label.style.visibility=visibility;
    }
    if((naturalVillage||museumLighting)&&sun.castShadow&&t-lastShadow>(coarse?.17:.10)){lastShadow=t;sun.target.position.set(p.x,0,p.z);sun.position.set(p.x-12,23,p.z+15);sun.shadow.needsUpdate=true;renderer.domElement.dataset.realVillageShadows='true';}const fog=scene.fog;try{if(activeView)scene.fog=null;const restore=activeView?.beginPass?.();try{renderer.render(scene,activeCamera);}finally{restore?.();}}finally{scene.fog=fog;}raf=requestAnimationFrame(frame);
   }
