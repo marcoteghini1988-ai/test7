@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {createHeliosWater} from './heliosWater.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeExterior, makeInterior, makeOrrery, prepareSurfaces } from './heliosArchitecture.js';
 import { civicDoorTick, civicDoorPositions } from './city2475DoorMotion.js';
@@ -169,7 +170,14 @@ const terrainMesh = new T.Mesh(terrain, new T.MeshBasicMaterial({
   toneMapped: false
 }));
 city.add(terrainMesh);
-place(makeOrrery(), .500, .522, .083, 0);
+const fountain = makeOrrery();
+place(fountain, .500, .522, .083, 0);
+const water = createHeliosWater(renderer, camera, valley, rows, fountain, (u,v) => {
+  ray.setFromCamera(new T.Vector2(2*u-1,1-2*v),camera);
+  const point = new T.Vector3();
+  ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-terrainHeight(u,v)),point);
+  return point;
+});
 const shadows = new T.Mesh(new T.PlaneGeometry(125, 150), new T.ShadowMaterial({
   opacity: .30
 }));
@@ -254,8 +262,12 @@ renderer.setAnimationLoop(ms => {
     if (progress === 1) inside();
   }
   previous = t;
+  const exterior = phase !== 'inside';
+  const changed = dirty;
   if (dirty) {
     renderer.render(scene, phase === 'inside' && active?.id === 'hangar' ? hangarCamera : camera);
+    if (exterior) water.capture();
     dirty = false;
   }
+  if (exterior) water.render(t, changed);
 });
