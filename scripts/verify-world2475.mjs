@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const root = resolve('public/world2475');
 const manifest = JSON.parse(await readFile('docs/world2475/runtime-assets.json', 'utf8'));
 if (manifest.asset_count !== 1499 || manifest.glb_count !== 702) throw new Error('V8 inventory changed');
-for (const asset of manifest.assets) {
+for (const asset of [...manifest.assets, ...(manifest.official_fallbacks || [])]) {
   const path = resolve(root, asset.path);
   if (!path.startsWith(root + '/')) throw new Error('Invalid asset path');
   const bytes = await readFile(path);

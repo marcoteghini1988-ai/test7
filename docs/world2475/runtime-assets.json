@@ -7540,5 +7540,13 @@
     "static/world-DkE54924.js",
     "static/world-finale-BrpruZkT.js",
     "static/region2475-assembly-preview-CgvHivBN.css"
+  ],
+  "official_fallbacks": [
+    {
+      "path": "assets/mathduel/arena_titanio_9x16.webp",
+      "bytes": 560038,
+      "sha256": "dd52d1cdcae66ca4aa5275f27da1190b1ee5fe79756e824c3665597bc243b7ac",
+      "source": "public/assets/mathduel/arena_titanio_9x16.webp (official main)"
+    }
   ]
 }
