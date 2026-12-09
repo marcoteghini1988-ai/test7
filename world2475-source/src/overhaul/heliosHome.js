@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {seatBuildings} from './heliosFoundations.js';
 import {createHeliosWater} from './heliosWater.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeExterior, makeInterior, makeOrrery, prepareSurfaces } from './heliosArchitecture.js';
@@ -170,19 +171,21 @@ const terrainMesh = new T.Mesh(terrain, new T.MeshBasicMaterial({
   toneMapped: false
 }));
 city.add(terrainMesh);
-const fountain = makeOrrery();
+seatBuildings(sites, terrainMesh);
+const fountain = makeOrrery(true);
 place(fountain, .500, .522, .083, 0);
+const windMask = await new T.TextureLoader().loadAsync(new URL('./helios-wind-mask.png',location.href).href);
 const water = createHeliosWater(renderer, camera, valley, rows, fountain, (u,v) => {
   ray.setFromCamera(new T.Vector2(2*u-1,1-2*v),camera);
   const point = new T.Vector3();
   ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-terrainHeight(u,v)),point);
   return point;
-});
-const shadows = new T.Mesh(new T.PlaneGeometry(125, 150), new T.ShadowMaterial({
+}, scene, [...sites.map(site=>site.root),fountain], windMask);
+const shadows = new T.Mesh(terrain, new T.ShadowMaterial({
   opacity: .30
 }));
-shadows.rotation.x = -Math.PI / 2;
-shadows.position.y = -.02;
+shadows.material.side = T.DoubleSide;
+shadows.position.y = .004;
 shadows.receiveShadow = true;
 city.add(shadows);
 function select(site) {
@@ -196,6 +199,7 @@ canvas.onpointerup = e => {
   if (phase !== 'outside') return;
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new T.Vector2(2 * (e.clientX - r.left) / r.width - 1, 1 - 2 * (e.clientY - r.top) / r.height), camera);
+  city.updateMatrixWorld(true);
   let o = ray.intersectObjects(sites.map(s => s.root), true)[0]?.object;
   while (o && !o.userData.site) o = o.parent;
   select(sites.find(s => s.id === o?.userData.site));

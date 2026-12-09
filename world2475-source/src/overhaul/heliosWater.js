@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createAmbientMotion, staticDepthCapture, windBackdropShader } from './heliosAmbient.js';
 
 // Each row follows the two banks in the original 941 × 1672 valley artwork.
 // Separate reaches leave the bridge deck, boulders and dry banks untouched.
@@ -175,22 +175,6 @@ function fountainWater(source, clock) {
   root.position.copy(source.position);
   root.scale.copy(source.scale);
   root.quaternion.copy(source.quaternion);
-  // The existing sculpture still occludes water travelling behind its crystal and rings.
-  const occluders = [];
-  source.traverse(o => {
-    if (!o.isMesh) return;
-    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-    geo.applyMatrix4(new T.Matrix4().copy(source.matrixWorld).invert().multiply(o.matrixWorld));
-    for (const name of Object.keys(geo.attributes)) if (name !== 'position') geo.deleteAttribute(name);
-    occluders.push(geo);
-  });
-  const shield = new T.Mesh(mergeGeometries(occluders), new T.MeshBasicMaterial({
-    colorWrite: false,
-    depthWrite: true
-  }));
-  shield.renderOrder = -1;
-  root.add(shield);
-  occluders.forEach(g => g.dispose());
   const basin = new T.Mesh(new T.CircleGeometry(1.32, 64), new T.ShaderMaterial({
     uniforms: {
       uTime: clock
@@ -279,21 +263,17 @@ function fountainWater(source, clock) {
   root.add(spray);
   return root;
 }
-export function createHeliosWater(renderer, camera, valley, projectionRows, fountain, onTerrain) {
+export function createHeliosWater(renderer, camera, valley, projectionRows, fountain, onTerrain, baseScene, roots, windMask) {
   const scene = new T.Scene(),
     clock = {
       value: 0
     };
+  const updateAmbient = createAmbientMotion(baseScene, roots, scene, clock);
+  const captureDepth = staticDepthCapture(renderer,baseScene,camera);
   const material = new T.ShaderMaterial({
-    depthTest: false,
-    depthWrite: false,
-    uniforms: {
-      frame: {
-        value: null
-      }
-    },
-    vertexShader: passThrough,
-    fragmentShader: 'uniform sampler2D frame;varying vec2 vUv;void main(){gl_FragColor=texture2D(frame,vUv);}'
+    depthTest:true, depthWrite:true, depthFunc:T.AlwaysDepth,
+    uniforms:{frame:{value:null},opaqueDepth:{value:null},time:clock,windMask:{value:windMask},valleyMap:{value:valley}},
+    vertexShader:passThrough,fragmentShader:windBackdropShader(projectionRows)
   });
   const backdrop = new T.Mesh(new T.PlaneGeometry(2, 2), material);
   backdrop.frustumCulled = false;
@@ -315,11 +295,15 @@ export function createHeliosWater(renderer, camera, valley, projectionRows, foun
         material.uniforms.frame.value = frame;
       }
       renderer.copyFramebufferToTexture(frame);
+      material.uniforms.opaqueDepth.value = captureDepth(width,height);
     },
     render(t, force = false) {
       if (!frame || document.hidden || !force && t - last < 1 / 30 - .001) return;
       clock.value = t;
-      renderer.render(scene, camera);
+      updateAmbient(t);
+      const autoShadow = renderer.shadowMap.autoUpdate;
+      renderer.shadowMap.autoUpdate = false;
+      try {renderer.render(scene,camera);} finally {renderer.shadowMap.autoUpdate=autoShadow;}
       last = t;
     }
   };

@@ -207,8 +207,9 @@ function crystal(g, x, y, z, size) {
   return gem;
 }
 function stair(g, w, z, y = .02, count = 6) {
+  g.userData.steps = {w, z, count};
   for (let i = 0; i < count; i++) {
-    const h = .08 + (count - i) * .085;
+    const h = .052 + (count - i) * .053;
     box(g, w + .08 * i, h, .36, 0, y + h / 2, z + .29 * i, m.ivory);
     box(g, w + .08 * i, .034, .045, 0, y + h, z + .29 * i + .17, m.gold);
   }
@@ -223,15 +224,20 @@ function planter(g, x, z, length = 1) {
   for (let i = 0; i < 9; i++) {
     const t = mesh(base, new T.IcosahedronGeometry(.145 + random() * .09, 1), i % 3 ? leaf : lighter, (random() - .5) * length * .86, .32 + random() * .09, (random() - .5) * .20);
     t.scale.set(1, .65, 1);
+    t.userData.ambient = "shrub";
   }
   const stem = mesh(base, new T.SphereGeometry(.165, 10, 12), leaf, -length * .37, .68, 0);
   stem.scale.set(.73, 2.34, .74);
+  stem.userData.ambient = "sapling";
 }
 function pennant(g, x, z, h, mat) {
   beam(g, V(x, .3, z), V(x, h, z), .026, m.gold);
   beam(g, V(x - .01, h - .09, z), V(x + .49, h - .09, z), .03, m.brass);
-  polygon(g, [[0, 0], [.42, 0], [.42, -.71], [.21, -.55], [0, -.73]], .016, mat, x + .04, h - .12, z, .008);
-  crystal(g, x + .26, h - .39, z + .035, .065);
+  const cloth = group(g);
+  cloth.position.set(x+.04,h-.12,z);
+  cloth.userData.ambient = 'pennant';
+  polygon(cloth, [[0, 0], [.42, 0], [.42, -.71], [.21, -.55], [0, -.73]], .016, mat, 0, 0, 0, .008);
+  crystal(cloth, .22, -.27, .035, .065);
 }
 function footing(g, r) {
   drum(g, r * 1.035, r, .23, .115, m.slate);
@@ -277,7 +283,7 @@ function command(g) {
     box(p, .58, 1.4, .16, 0, .72, 0, i % 2 ? m.glass : m.slate);
     box(p, .045, 1.2, .12, .29, .7, .14, m.brass);
   });
-  ring(g, 2.62, .1, 2.39, m.gold);
+  ring(g, 2.62, .1, 2.39, m.gold).userData.ambient = "commandBand";
   drum(g, 2.35, 1.0, .51, 2.55, m.slate);
   for (const a of [-1.29, 1.29, 2.52, -2.52]) spire(g, 2.42 * Math.sin(a), 2.42 * Math.cos(a), 3.95, .76);
   spire(g, 0, .12, 5.82, 1.12);
@@ -285,13 +291,15 @@ function command(g) {
   spire(g, .7, -.35, 4.05, .63);
   const halo = mesh(g, new T.TorusGeometry(1.68, .075, 12, 80), m.gold, 0, 3.76, -.27);
   halo.rotation.y = .20;
+  halo.userData.ambient = "commandHalo";
   ribs(g, 2.72, .43, 9, (p, i) => {
     if (i === 0) return;
     polygon(p, [[-.48, 0], [.37, 0], [.38, .62], [.19, 1.78], [.03, 2.34], [-.20, 1.90], [-.38, .75]], .73, m.ivory, 0, 0, .08);
     beam(p, V(-.18, .63, .5), V(-.07, 1.7, .5), .047, m.window);
   });
   const crest = mesh(g, new T.TorusGeometry(.44, .073, 10, 50), m.gold, 0, 3.13, .80);
-  crystal(g, 0, 3.13, .85, .21);
+  crest.userData.ambient = "commandCrest";
+  crystal(g, 0, 3.13, .85, .21).userData.ambient = "commandCrystal";
   portal(g, 0, 2.68, 1.13, 1.68);
   for (const side of [-1, 1]) {
     planter(g, side * 1.67, 2.6, 1.06);
@@ -443,6 +451,7 @@ function museum(g) {
         z = 2.12 + j * .14;
       const leaf = mesh(p, new T.IcosahedronGeometry(.105 + random() * .05, 0), m.moss, x, 2.96 - j * .049, z);
       leaf.scale.y = .45;
+      leaf.userData.ambient = "ivy";
     }
   });
   drum(g, 1.12, .85, .2, 3.47, m.ivory);
@@ -481,7 +490,7 @@ function consolidate(root) {
     remove = [];
   root.traverse(o => {
     if (!o.isMesh) return;
-    for (let p = o; p && p !== root; p = p.parent) if (p.name.startsWith('Door_')) return;
+    for (let p = o; p && p !== root; p = p.parent) if (p.name.startsWith('Door_') || p.userData.ambient) return;
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     g.applyMatrix4(o.matrixWorld);
     for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
@@ -512,14 +521,16 @@ export function makeExterior(id) {
   consolidate(g);
   return g;
 }
-export function makeOrrery() {
+export function makeOrrery(animate = false) {
   const g = group();
   footing(g, 1.05);
   drum(g, .69, .28, .49, .61, m.gold);
-  crystal(g, 0, 1.49, 0, .48);
+  const gem = crystal(g, 0, 1.49, 0, .48);
+  if (animate) gem.userData.ambient = "fountainCrystal";
   for (const [a, b] of [[.32, .52], [-.47, -.33]]) {
     const r = mesh(g, new T.TorusGeometry(.89, .047, 10, 72), m.gold, 0, 1.49, 0);
     r.rotation.set(a, b, b);
+    if (animate) r.userData.ambient = a > 0 ? "fountainEast" : "fountainWest";
   }
   consolidate(g);
   return g;
@@ -708,3 +719,5 @@ export function makeInterior(id, level) {
     }
   };
 }
+
+export const foundationStone = m.ivory;
