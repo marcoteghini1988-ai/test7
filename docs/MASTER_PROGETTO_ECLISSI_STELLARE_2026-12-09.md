@@ -12,7 +12,7 @@ Verifica dei riferimenti Git prima di salvare questo documento:
 - **overhaul-review-light:** `46aaf4188aaaaeb37808d86a6f5c7f8891182687`, ramo di revisione separato.
 - **V8 privata, successive revisioni 2475:** gran parte del lavoro del 5–9 dicembre si trova in copie di prova e archivi della Libreria ChatGPT, non nel main verificato. Il pacchetto `core-2475-current-source-v8-light.tar.gz` contiene 768 percorsi sotto `src/overhaul/`, oltre ai progetti tecnici delle 13 aree. È un archivio sorgente leggero, non una build autonoma contenente tutte le risorse. La build V8-456 è suddivisa in dieci volumi; il relativo indice documenta 3.983 file di build/risorse e otto file di istruzioni/prove.
 - Il ramo di revisione precedente non va scambiato con il candidato V8 più recente. Anche le prove e gli archivi cumulativi delle singole fasi non equivalgono a un commit ufficiale.
-- Le 1.369 voci sotto le risorse Robot Attack e il registro corrispondono esattamente tra i due commit main/overhaul-integration-preview sopra; la revisione grafica delle 32 carte approvate oggi è in preparazione, non ancora pubblicata all'ora di questo documento.
+- Le 1.369 voci sotto le risorse Robot Attack e il registro corrispondono esattamente tra i due commit main/overhaul-integration-preview sopra; le 32 nuove carte approvate oggi sono state esportate con 96 risorse di gioco (fronte, base, miniatura), 32 illustrazioni e verifica ufficiale di 64 medaglioni. Il pacchetto è pronto; la pubblicazione sul main non è stata eseguita (richiede conferma specifica).
 
 **Conseguenza:** il main contiene sistemi e cataloghi ufficialmente introdotti in precedenza, ma non contiene l'intero lavoro 2475 del mondo, dell'esplorazione e delle successive revisioni V8. Occorre recuperare i sorgenti e le risorse degli archivi, confrontare le versioni, integrare in modo cumulativo e verificare prima di dichiarare chiuso il progetto. Non sovrascrivere i progressi con archivi anteriori.
 
@@ -28,7 +28,7 @@ La master storica conserva la numerazione di 53 punti e le decisioni del novembr
 
 ## 1. Principi non negoziabili della produzione
 
-- Gioco originale futuristico di carte collezionabili, macchine, esplorazione e combattimenti. Rilascio previsto su Android/Play Store quando completo; nessuna pubblicazione commerciale anticipata.
+- Gioco originale di carte collezionabili ambientato nel 2475, macchine, esplorazione e combattimenti. Rilascio previsto su Android/Play Store quando completo; nessuna pubblicazione commerciale anticipata.
 - Grafica creata appositamente per il gioco: immagini originali, personalizzate e riconoscibili; asset grafici tridimensionali nella plancia e nel mondo, non sagome, sfere generiche o adesivi piatti. Il codice muove e coordina asset; non deve sostituire indiscriminatamente la loro creazione artistica.
 - Diversificare le silhouette e l'inventiva: non trasformare ogni entità in un animale robotizzato; conservare le identità più riuscite e modificare soltanto quelle ripetitive. Nessun riferimento riconoscibile a personaggi o marchi di terzi.
 - Cornici HD autentiche, pannello specifico per categoria, rarità Comune/Rara/Epica/Leggendaria. L'illustrazione riempie la finestra e resta dietro la cornice. Simboli originali, alto sinistra categoria, alto destra elemento soltanto se previsto. Robot Attack: volto robotico con una lente. Madri: simbolo proprio; Supporti: tre esagoni. Strategie e Counter non hanno elemento.
@@ -46,7 +46,7 @@ Legenda: **approvato** = decisione o grafica accettata; **candidato** = prodotto
 - Due attacchi per Madre principale: rapido e potenziato, con Energia e raffreddamento previsti dal regolamento. Attacchi e impatti devono essere distinti e coerenti con l'identità. Sono state riportate 24 sequenze e 48 prove A/B nel candidato V8, ma il controllo artistico è riaperto perché alcune rappresentazioni sono procedurali. Non considerare dimostrato il volume o il suono da immagini fisse.
 - Supporti: due slot, abilità passive proprie, non attaccano autonomamente. Crescita per rarità, riconoscibilità, HP e funzioni differenti. Non alterare le abilità già concordate.
 - Macchina iniziale del giocatore: distinta da Madri dei Boss e macchine pre-boss; comune, progetto Trailforge. Immagine 2D giudicata/approvata come riferimento; prove 3D procedurali non accettate. Restano il modello coerente con la carta e la prova in battaglia, attacchi e bilanciamento. La scelta iniziale di macchina/mazzo è da riconciliare con la più recente decisione di una Madre comune dedicata.
-- Audit visivo del 7 dicembre: confronto di 11 Madri leggendarie con i render effettivi conservato; il dodicesimo modello aveva percorso distinto. Proposta del 9 dicembre: ridisegnare Vespa di Vetro, Falco Binario e Arca Astrale per varietà, mantenendo rispettive identità, funzioni e corrispondenza con il mondo. Non sono ancora approvate modifiche a queste tre. Per il Titano Ossidiana esiste una correzione 3D precedente, da recuperare e verificare anziché rifarla.
+- Audit visivo del 7 dicembre: confronto di 11 Madri leggendarie con i render effettivi conservato; il dodicesimo modello aveva percorso distinto. Proposta del 9 dicembre: ridisegnare Vespa di Vetro, Falco Binario e Arca Astrale per varietà, mantenendo rispettive identità, funzioni e corrispondenza con il mondo. L'autore ha approvato il ridisegno delle tre; sono state realizzate e mostrate otto anteprime 2D nelle cornici originali. Il modello 3D e il collaudo non sono conclusi. Per il Titano Ossidiana esiste una correzione 3D precedente, da recuperare e verificare anziché rifarla.
 - **Stato:** grafica principale precedente approvata; revisione selettiva e collaudo visivo finale aperti.
 
 ### 2 — Fusione Supporti
@@ -67,7 +67,7 @@ Legenda: **approvato** = decisione o grafica accettata; **candidato** = prodotto
 - Le vecchie carte Arma sono sostituite, non duplicate, nella categoria Robot Attack. I valori e la meccanica di ogni carta sono preservati. I colpi devono corrispondere all'illustrazione della carta e variare per famiglia, numero di colpi e rarità. Distinguere asset originali e animazione da codice.
 - Revisione approvata il 9 dicembre: 10 famiglie, 32 edizioni: Flint Cluster Launcher (4), Frozen Mist Ballista (4), Kinetic Wake Converter, Boreal Airspike Launcher, White Flash Cannon, Pressurized Crucible Howitzer, Cryogenic Pulse Compression Cannon, Mineral Fragment Collector, Abyssal Hydraulic Ram, Photon Weave Lance (3 ciascuna). Sono state realizzate e approvate tutte le immagini. Le altre famiglie non vanno modificate senza ragione.
 - Le basi e i fronti 3072×4608 partono dai file ufficiali, con nuova illustrazione, fonti separate e testo localizzabile. Le illustrazioni native hanno risoluzione inferiore e sono adattate al contenitore HD. Impaginazione Kinetic leggendaria: sovrapposizione preesistente corretta nella revisione.
-- **Stato:** 32 immagini approvate; sostituzione in corso, non certificata come pubblicata; restano audit di effetti/impatti originali e collaudo effettivo.
+- **Stato:** 32 immagini approvate; risorse di sostituzione complete e verificate nei medaglioni, non ancora pubblicate; restano audit di effetti/impatti originali e collaudo effettivo.
 
 ### 5 — Strategie
 - Carte strategiche prive di elemento, riconoscibili visivamente per funzione. Pesca, scarti, cambi slot, interazioni con carte e componenti devono mostrare gli oggetti reali del gioco, non semplici righe o cerchi.
@@ -77,7 +77,7 @@ Legenda: **approvato** = decisione o grafica accettata; **candidato** = prodotto
 ### 6 — Counter
 - Categoria unica di difese scoperte/trappole coperte, due slot totali; nessun elemento della carta. Almeno 25 funzioni differenti per ciascun tipo, evitando variazioni ridondanti. Effetti coerenti: muri reali, barriere leggibili, deviazioni, annullamenti, sigilli Energia, resurrezioni, contraccolpi e scambi secondo motore.
 - 138 edizioni nel candidato tecnico. Le animazioni devono mostrare attivazione, bersaglio, conseguenza e durata; reazione effettiva anche dal lato avversario.
-- **Stato:** candidato tecnico documentato, controllo artistico e audio/suono riaperti. Le 549 edizioni complessive precedentemente riportate (310 Robot Attack + 101 Strategie + 138 Counter) corrispondono a 1.098 combinazioni A/B nella matrice V8: non sono prova che tutte le animazioni siano originali o definitivamentre approvate.
+- **Stato:** candidato tecnico documentato, controllo artistico e audio/suono riaperti. Le 549 edizioni complessive precedentemente riportate (310 Robot Attack + 101 Strategie + 138 Counter) corrispondono a 1.098 combinazioni A/B nella matrice V8: non sono prova che tutte le animazioni siano originali o definitivamente approvate.
 
 ### 7 — Energia
 - Slot Energia unico; le carte Energia sono oggetti reali in plancia. La presenza, non necessariamente il consumo, determina gli effetti previsti dal singolo caso. Non inventare costi per giustificare un effetto.
@@ -156,7 +156,7 @@ Fonte recuperata: `territory-story-elemental-source.zip`, `src/overhaul/territor
 |---|---|---|---|
 | 1 / 1 | Bastione Verde | Voltillery — Riaccensione | Fari spenti, circuiti, foreste; Soreno custodisce la scintilla. Piazza delle lanterne, Officina dei circuiti, Bosco dei fari, Centrale del Guardiano. |
 | 2 / 2 | Forgia Rossa | Lince Solare — Calore solare | Fornaci spente, fabbri e calore perduto. Mercato dei fabbri, Terrazze della forgia, Gola delle braci, Fornace del Guardiano. |
-| 3 / 3 | Giardini Tossici | Vespa di Vetro — Immersione | Canali allagati, serre isolate, acqua pura e semi. Vivai della piazza, Serre chiuse, Canali di depurazione, Sorgente della Matriarca. |
+| 3 / 3 | Giardini Tossici (denominato Giardini di Vetro nelle chat di lavoro) | Vespa di Vetro — Immersione | Canali allagati, serre isolate, acqua pura e semi. Vivai della piazza, Serre chiuse, Canali di depurazione, Sorgente della Matriarca. |
 | 4 / 6 | Osservatorio degli Anelli | Corvo a Impulsi — Passaggio d'ombra | Ombre e meridiane, astronomi e riflessi di Tavren. Piazza delle meridiane, Officina degli orologi, Giardino delle orbite, Osservatorio di Tavren. |
 | 5 / 7 | Cittadella Ionica | Falco Binario — Richiamo magnetico | Passerelle magnetiche disallineate, tecnici e fonderia. Piazza delle leghe, Officine magnetiche, Ponti d'acciaio, Fonderia della Sentinella. |
 | 6 / 8 | Trincea Abissale | Manta Ionica — Corrente profonda | Strade sommerse e cupole, Narevo. Banchina delle cupole, Case sommerse, Giardino delle conchiglie, Camera di Narevo. |
@@ -193,9 +193,16 @@ I seguenti nomi sono stati reperiti nella Libreria del proprietario e/o negli ar
 | Madri | `V8-Madri-delta-privato.zip`, `V8-Madri-48-prove.zip`, `Madri-impatti-prove-finali.zip`, `mother-silhouette-audit-20261207.tar.gz`; confronto fronte/retro e modello effettivo. |
 | Pre-boss e fronti ufficiali | `V8-30-preboss-privata.zip`, `V8-30-fronti-ufficiali.zip`. |
 | Fusioni | `V8-Fusione-universale-delta.zip` (precedente regola della lista, da non confondere con la regola finale); archivio delle 91 fusioni artistiche e precedenti 91 modelli da recuperare. |
-| Robot Attack revisione 9 dicembre | `Robot_Attack_32_Revisione_Grafica.zip`: 32 immagini originali e 32 fronti, dieci famiglie, manifest con hash. Nuove basi/fronti HD di produzione in lavorazione, non ancora nel main. |
+| Robot Attack revisione 9 dicembre | `Robot_Attack_32_Revisione_Grafica.zip`: 32 immagini originali e 32 fronti, dieci famiglie, manifest con hash. Pacchetto successivo verificato: Robot_Attack_32_HD_Overlay_64_medaglioni_OK.zip. Non ancora nel main. |
 | Hangar, Shop, Album e progressione | `hangar-prototype-source.zip`, `shop-scene-qa-v8.tar.gz`, `album-mazzi-V8-audit.tar.gz`, moduli `src/overhaul/progression*.js` e scene del candidato. |
 | Quattro carte finali | `Decisioni-quattro-Madri-Leggendarie.md`, `Decisioni-quattro-Madri-source.tar.gz` e immagini di prova. |
+
+### Checkpoint recupero del mondo aggiornato (9 dicembre)
+
+- Il sito [Villaggio dei Dodici Sentieri, visita libera](https://dodici-sentieri-visita-libera.blushroadrunner2.chatgpt.site) è una pubblicazione precedente, aggiornata il 7 dicembre alle 14:35 UTC. La sottopagina /first-world/ contiene la prima prova della città 2475 e /secret-first/ le prime due abilità. Non è la build più recente chiesta dall'autore.
+- Dopo quell'ora sono state lavorate le tredici aree, i percorsi con anello esterno e raccordi interni, il passaggio fisico fra città e Crypta e la sequenza delle dodici abilità. I rapporti della sera del 7 dicembre descrivono 189 tracciati tecnici verificati nelle 13 aree, una prova continua delle dodici abilità, 24 indizi nelle 12 sale e due finali con ritorno fisico e conservazione dei progressi; sono risultati riportati dai collaudi di allora, da ricontrollare nella build recuperata.
+- L'ordine dei livelli di recupero è documentato in `game2475-ordered-recovery-manifest-v3.json` (versione 3, 7 dicembre, staging). Il core V8-light è successivo a quel manifest; applicare l'ultima versione sorgente preservando le risorse e gli aggiornamenti regionali più recenti come indicato. Altri riferimenti: `shell-2475-campaign-complete-proof-2025.tar.gz` (incontro e rientro), `common-campaign-models-2475-2020.tar.gz`, `root-2475-late-sources.tar.gz`, `crypt2475-v9-source.tar.gz`. La versione più recente non risulta pubblicata; non inviare il vecchio sito presentandolo come nuovo.
+- Nuove immagini Madri (9 dicembre): `Madri_8_anteprime_revisionate.zip` contiene 8 illustrazioni, basi e fronti di anteprima con dati originali C02/R01/L04. Non contiene nuovi modelli 3D. Le viste fronte/retro e il collaudo sono aperti.
 
 ## 5. Piano di recupero e chiusura
 
