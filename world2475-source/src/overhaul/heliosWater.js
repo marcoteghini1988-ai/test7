@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { createAmbientMotion, staticDepthCapture, windBackdropShader } from './heliosAmbient.js';
+import { createAmbientMotion, staticDepthCapture, backdropShader } from './heliosAmbient.js';
 
 // Each row follows the two banks in the original 941 × 1672 valley artwork.
 // Separate reaches leave the bridge deck, boulders and dry banks untouched.
@@ -263,7 +263,7 @@ function fountainWater(source, clock) {
   root.add(spray);
   return root;
 }
-export function createHeliosWater(renderer, camera, valley, projectionRows, fountain, onTerrain, baseScene, roots, windMask) {
+export function createHeliosWater(renderer, camera, valley, projectionRows, fountain, onTerrain, baseScene, roots) {
   const scene = new T.Scene(),
     clock = {
       value: 0
@@ -272,8 +272,8 @@ export function createHeliosWater(renderer, camera, valley, projectionRows, foun
   const captureDepth = staticDepthCapture(renderer,baseScene,camera);
   const material = new T.ShaderMaterial({
     depthTest:true, depthWrite:true, depthFunc:T.AlwaysDepth,
-    uniforms:{frame:{value:null},opaqueDepth:{value:null},time:clock,windMask:{value:windMask},valleyMap:{value:valley}},
-    vertexShader:passThrough,fragmentShader:windBackdropShader(projectionRows)
+    uniforms:{frame:{value:null},opaqueDepth:{value:null}},
+    vertexShader:passThrough,fragmentShader:backdropShader
   });
   const backdrop = new T.Mesh(new T.PlaneGeometry(2, 2), material);
   backdrop.frustumCulled = false;

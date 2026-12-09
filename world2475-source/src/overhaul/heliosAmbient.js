@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 // This layer contains only the architecture in front of the painted relief.
 // It is rendered to a depth texture when the static colour cache is refreshed.
 const STATIC_DEPTH_LAYER=2;
-const plantFlex={shrub:.058,sapling:.115,ivy:.054};
+const plantFlex={shrub:.010,sapling:.019,ivy:.008};
 
 function collectFoliage(mesh,batches){
   const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();
@@ -72,11 +72,6 @@ export function createAmbientMotion(baseScene,roots,scene,clock){
     for(const {object,live,kind,start,phase} of moving){
       const r=live.rotation;
       switch(kind){
-        case 'fountainEast':r.y=start.y+t*.64;r.x=start.x+.12*Math.sin(t*.53);break;
-        case 'fountainWest':r.y=start.y-t*.43;r.x=start.x+.14*Math.sin(t*.41);break;
-        case 'commandHalo':r.y=start.y+t*.29;r.z=start.z+.085*Math.sin(t*.42);break;
-        case 'commandCrest':r.z=start.z-t*.45;r.y=start.y+.39*Math.sin(t*.61);break;
-        case 'commandBand':r.z=start.z+t*.19;break;
         case 'pennant':r.x=start.x+.095*Math.sin(phase-t*1.47)+.042*Math.sin(t*2.6-phase*1.83);r.z=start.z+.024*Math.sin(t*1.73+phase);break;
         case 'fountainCrystal':
         case 'commandCrystal':live.material.emissiveIntensity=.55+.11*Math.sin(t*1.38+phase);break;
@@ -104,38 +99,10 @@ export function staticDepthCapture(renderer,baseScene,camera){
   };
 }
 
-// Coordinates are top-down in the original painting and in the portrait camera.
-// Supply the existing terrain rows, so roots stay registered on every screen size.
-export function windBackdropShader(rows){
-  const points=rows.map(([y,s])=>[Number(y).toFixed(6),Number(s).toFixed(6)]);
-  const remap=points.slice(1).map(([endY,endS],i)=>{
-    const [y,s]=points[i];return `if(v<=${endY})return mix(${s},${endS},(v-${y})/(${endY}-${y}));`;
-  }).join('\n');
-  return `uniform sampler2D frame, opaqueDepth, valleyMap, windMask;
-    uniform float time;varying vec2 vUv;
-    float sourceY(float v){${remap}return 1.;}
-    vec3 displayColor(vec3 c){return sRGBTransferOETF(vec4(c,1.)).rgb;}
-    void main(){
-      vec4 base=texture2D(frame,vUv);
-      float depth=texture2D(opaqueDepth,vUv).x;
-      gl_FragDepth=depth;
-      if(depth>=.999999){
-        vec2 st=vec2(vUv.x,1.-sourceY(1.-vUv.y));
-        vec3 mask=texture2D(windMask,st).rgb;
-        if(max(mask.r,max(mask.g,mask.b))>.016){
-          vec2 p=vec2(st.x,1.-st.y);
-          float gust=sin(time*1.47-p.x*12.-p.y*7.)+.38*sin(time*2.6-p.x*20.-p.y*9.);
-          float fine=sin(time*3.1+p.x*139.+p.y*57.);
-          float branch=mask.r*4.1,flower=mask.g*2.45,grass=mask.b*1.75;
-          float lean=gust*(branch+flower+grass)+fine*(flower*.30+grass*.40);
-          float lift=sin(time*1.73+p.x*10.-p.y*4.)*(branch*.28+flower*.20)+fine*grass*.15;
-          vec2 shift=vec2(-lean/941.,lift/1672.);
-          vec3 before=displayColor(texture2D(valleyMap,st).rgb);
-          vec3 after=displayColor(texture2D(valleyMap,st+shift).rgb);
-          base.rgb+=after-before;
-        }
-      }
-      gl_FragColor=base;
-    }`;
-}
-
+// Composite the unmodified colour and depth before rendering the live geometry.
+export const backdropShader = `uniform sampler2D frame, opaqueDepth;
+varying vec2 vUv;
+void main(){
+  gl_FragDepth=texture2D(opaqueDepth,vUv).x;
+  gl_FragColor=texture2D(frame,vUv);
+}`;

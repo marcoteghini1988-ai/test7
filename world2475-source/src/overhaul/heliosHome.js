@@ -174,13 +174,12 @@ city.add(terrainMesh);
 seatBuildings(sites, terrainMesh);
 const fountain = makeOrrery(true);
 place(fountain, .500, .522, .083, 0);
-const windMask = await new T.TextureLoader().loadAsync(new URL('./helios-wind-mask.png',location.href).href);
 const water = createHeliosWater(renderer, camera, valley, rows, fountain, (u,v) => {
   ray.setFromCamera(new T.Vector2(2*u-1,1-2*v),camera);
   const point = new T.Vector3();
   ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-terrainHeight(u,v)),point);
   return point;
-}, scene, [...sites.map(site=>site.root),fountain], windMask);
+}, scene, [...sites.map(site=>site.root),fountain]);
 const shadows = new T.Mesh(terrain, new T.ShadowMaterial({
   opacity: .30
 }));
