@@ -13,7 +13,17 @@ const $ = id => document.getElementById(id),
   canvas = document.querySelector('canvas');
 $('back').href = './region2475-assembly-preview.html' + location.search;
 const assets = new URL('../../assets/', location.href).href;
-const url = p => p.startsWith('/assets/') ? assets + p.slice(8) : p;
+const marketFaces = new Set([
+  '/assets/terrain-overhaul/fronts/en/ET-CRYOGENIC-ATT-C.webp',
+  '/assets/strategy-cards/strategy-01-text-base.jpg',
+  '/assets/counter-cards/en/counter-d02-aerial-c.webp',
+  '/assets/energy-overhaul/fronts/en/energy-aerial.webp',
+  '/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-02-text-base.webp'
+]);
+function url(path) {
+  if (marketFaces.has(path)) return assets + 'city-home-market/' + path.split('/').pop();
+  return path.startsWith('/assets/') ? assets + path.slice(8) : path;
+}
 T.DefaultLoadingManager.setURLModifier(url);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const settings = [['museum', 'Museo', -6, -21, .18], ['command', 'Centro di comando', 5.9, -16, -.19], ['arena', 'Arena', -6, -4, .16], ['challenges', 'Centro sfide', 6.1, 2, -.21], ['hangar', 'Hangar', -5.9, 13, .22], ['shop', 'Mercato', 6.1, 19, -.22]];
