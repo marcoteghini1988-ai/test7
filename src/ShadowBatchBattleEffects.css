@@ -1,9 +1,0 @@
-.f3d-approved-layout .shadow-battle-layer,.f3d-approved-layout .shadow-docked-drone {position:absolute;inset:0;width:450px;height:800px;overflow:hidden;pointer-events:none;z-index:39}
-.f3d-approved-layout .shadow-docked-drone{z-index:37}
-.shadow-battle-layer canvas{position:absolute;inset:0;width:450px;height:800px}
-.shadow-battle-layer .shadow-card-spot{position:absolute;left:122px;top:222px;width:206px;height:309px;object-fit:contain;opacity:0;filter:drop-shadow(0 3px 11px #120c1c) drop-shadow(0 0 4px #b8a9c5)}
-.shadow-battle-layer .shadow-negative-lens{position:absolute;opacity:0;border-radius:48% 35% 51% 42%;backdrop-filter:invert(1) hue-rotate(15deg);-webkit-backdrop-filter:invert(1) hue-rotate(15deg);border:1px solid #dce1ecb0}
-
-.shadow-card-spot .shadow-card-front{position:absolute;inset:0}
-.shadow-card-front[hidden]{display:none}
-.shadow-card-front img{display:block;width:100%;height:100%;object-fit:contain}
