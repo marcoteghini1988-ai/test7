@@ -35,10 +35,16 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
  useEffect(()=>{control.current.overview=overview;},[overview]);
  useEffect(()=>{
   const host=hostRef.current;if(!host)return;
+  const coarse=window.matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&host.clientWidth<1100);
+  // Keep all authored meshes/textures; tune only the rendering cost. Desktop and ?quality=high retain original quality.
+  const mobileQuality=coarse&&new URLSearchParams(window.location.search).get('quality')!=='high';
   let renderer;
-  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch(_){setFailed(true);callbacks.current.onAvailability?.(false);return;}
+  try{renderer=new THREE.WebGLRenderer({antialias:!mobileQuality,alpha:false,powerPreference:'high-performance'});}catch(_){setFailed(true);callbacks.current.onAvailability?.(false);return;}
   setFailed(false);callbacks.current.onAvailability?.(true);
-  const coarse=window.matchMedia('(pointer: coarse)').matches;renderer.setPixelRatio(Math.min(coarse?1.1:1.4,window.devicePixelRatio||1));renderer.shadowMap.enabled=!coarse||naturalVillage||museumLighting;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const maxDpr=Math.min(coarse?1.1:1.4,window.devicePixelRatio||1);let renderDpr=mobileQuality?Math.min(.9,maxDpr):maxDpr,qualityStart=0,qualityFrames=0,qualityTotal=0,goodWindows=0;
+  renderer.setPixelRatio(renderDpr);renderer.domElement.dataset.mobileQuality=mobileQuality?'adaptive':'original';renderer.domElement.dataset.renderDpr=renderDpr.toFixed(2);
+  function adjustMobileQuality(now,ms){if(!mobileQuality||document.hidden||ms>1000){qualityStart=0;qualityFrames=0;qualityTotal=0;return;}if(!qualityStart)qualityStart=now;qualityFrames++;qualityTotal+=Math.min(100,Math.max(0,ms));if(now-qualityStart<1500||qualityFrames<8)return;const average=qualityTotal/qualityFrames;let next=renderDpr;if(average>34){next=Math.min(maxDpr,Math.max(.68,renderDpr-.10));goodWindows=0;}else if(average<22){if(++goodWindows>=3){next=Math.min(maxDpr,renderDpr+.05);goodWindows=0;}}else goodWindows=0;if(Math.abs(next-renderDpr)>.005){renderDpr=next;renderer.setPixelRatio(renderDpr);}renderer.domElement.dataset.renderDpr=renderDpr.toFixed(2);renderer.domElement.dataset.frameTimeMs=average.toFixed(1);qualityStart=now;qualityFrames=0;qualityTotal=0;}
+  renderer.shadowMap.enabled=!coarse||naturalVillage||museumLighting;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=naturalLighting?.94:1.14;
   host.prepend(renderer.domElement);renderer.domElement.className='world3d-canvas';
   renderer.domElement.setAttribute('aria-label',worldT('Ambiente 3D esplorabile','Explorable 3D environment'));
@@ -60,7 +66,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   if(world.group.userData.bossModelId)renderer.domElement.dataset.bossModel=world.group.userData.bossModelId;
   if(world.group.userData.animatedChestLevels?.length)renderer.domElement.dataset.animatedChestLevels=world.group.userData.animatedChestLevels.join(',');
   const explorer=createStageAvatar(THREE,avatar,error=>{renderer.domElement.dataset.avatarError=String(error);});scene.add(explorer.group);explorer.group.position.set(position.current.x,.18,position.current.z);
-  if(explorer.authored&&(!coarse||naturalVillage||museumLighting)){sun.castShadow=true;sun.shadow.mapSize.set(768,768);sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;sun.shadow.normalBias=.018;sun.shadow.bias=-.00015;if(naturalVillage||museumLighting){sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;}scene.add(sun.target);world.group.traverse(o=>{if(o.isMesh)o.receiveShadow=true;});}
+  if(explorer.authored&&(!coarse||naturalVillage||museumLighting)){sun.castShadow=true;sun.shadow.mapSize.set(mobileQuality?512:768,mobileQuality?512:768);sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;sun.shadow.normalBias=.018;sun.shadow.bias=-.00015;if(naturalVillage||museumLighting){sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;}scene.add(sun.target);world.group.traverse(o=>{if(o.isMesh)o.receiveShadow=true;});}
   const groundRay=new THREE.Raycaster(),groundOrigin=new THREE.Vector3(),groundDown=new THREE.Vector3(0,-1,0),groundHits=[];
   let cachedGround=null;function heightAt(x,z,exact=false){const authority=world.group.userData.authoritativeHeightAt;if(typeof authority==='function'){const y=authoritativeSurfaceHeight(authority,x,z,cachedGround?.y);if(y!==null){cachedGround={x,z,y};return y;}return cachedGround?.y??.18;}if(!exact&&cachedGround&&Math.hypot(x-cachedGround.x,z-cachedGround.z)<.30)return cachedGround.y;groundOrigin.set(x,1.4,z);groundRay.set(groundOrigin,groundDown);groundRay.near=0;groundRay.far=2.8;groundHits.length=0;const surfaces=world.group.userData.walkSurfaces; if(surfaces?.length)groundRay.intersectObjects(surfaces,false,groundHits);else groundRay.intersectObject(world.group,true,groundHits);const y=groundHits.find(h=>h.point.y<.65&&h.point.y>-.9)?.point.y??.18;cachedGround={x,z,y};return y;}
   let avatarHeading=0,avatarVelocity=0,lastShadow=-100;
@@ -96,7 +102,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   control.current.analog=(x,z)=>{if(manualAnalog)analog={x,z};};
   control.current.analogStop=()=>{analog={x:0,z:0};manualAnalog=false;};
   control.current.key=(key,on)=>{if(on){keys.add(key);path=[];arriveId=null;}else keys.delete(key);};
-  const activePointers=new Map();let pinch=null;
+  const activePointers=new Map(),labelMetricCache=new WeakMap();let pinch=null,lastLabelUpdate=-100;
   function pointerDown(e){if(e.target!==renderer.domElement)return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!activeView&&(fixedMapCamera||naturalVillage)&&!control.current.overview&&activePointers.size===2){const [a,b]=[...activePointers.values()];pinch={distance:Math.max(1,hypot(a.x-b.x,a.y-b.y)),zoom:cameraZoom};gesture=null;}else if(!pinch)gesture={x:e.clientX,y:e.clientY,yaw:orbitYaw,pitch:orbitPitch,dragged:false};renderer.domElement.setPointerCapture?.(e.pointerId);}
   function pointerMove(e){if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(control.current.overview||activeView){if(gesture&&Math.hypot(gesture.x-e.clientX,gesture.y-e.clientY)>13)gesture.dragged=true;return;}if(pinch&&activePointers.size>=2){const [a,b]=[...activePointers.values()],d=Math.max(1,hypot(a.x-b.x,a.y-b.y));cameraZoom=clamp(pinch.zoom*pinch.distance/d,.52,1.35);zoomRef.current=cameraZoom;return;}if(!gesture)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(Math.hypot(dx,dy)>13){gesture.dragged=true;if(fixedMapCamera)return;orbitYaw=gesture.yaw-dx/Math.max(200,size.width)*Math.PI*1.65;orbitPitch=clamp(gesture.pitch+dy/Math.max(300,size.height)*1.5,naturalVillage?.22:.55,1.18);orbitRef.current={yaw:orbitYaw,pitch:orbitPitch};}}
   function pointerUp(e){
@@ -114,7 +120,7 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
   renderer.domElement.addEventListener('pointerdown',pointerDown);renderer.domElement.addEventListener('pointermove',pointerMove);renderer.domElement.addEventListener('pointerup',pointerUp);renderer.domElement.addEventListener('pointercancel',pointerCancel);renderer.domElement.addEventListener('wheel',wheel,{passive:false});
   const onLost=e=>{e.preventDefault();setFailed(true);callbacks.current.onAvailability?.(false);stop=true;};renderer.domElement.addEventListener('webglcontextlost',onLost);
   function frame(now){
-   if(stop)return;const dt=Math.max(0,Math.min(.5,(now-previous)/1000));previous=now;const t=now/1000;
+   if(stop)return;const elapsed=now-previous;const dt=Math.max(0,Math.min(mobileQuality?.10:.5,elapsed/1000));previous=now;adjustMobileQuality(now,elapsed);const t=now/1000;
    // Authored machine transport emits individually verified physical samples.
    // Only the explicit staging transport controller may supply them.
    for(const sample of world.group.userData.takeDrivenSamples?.()||[]){
@@ -185,21 +191,22 @@ export function WorldStage({worldKey,createWorld,avatar='male',destinations=[],s
    }
    renderer.domElement.dataset.cameraObstructed=String(cameraObstructed);if(fixedMapCamera||(naturalVillage&&cameraObstructed))camera.position.copy(desired);else camera.position.lerp(desired,1-Math.exp(-dt*5));
    look.copy(target);camera.lookAt(look);
-   for(const d of callbacks.current.destinations){
+   if(!mobileQuality||t-lastLabelUpdate>=.032){lastLabelUpdate=t;for(const d of callbacks.current.destinations){
     const label=labelRefs.current.get(d.id);if(!label)continue;
     if(activeView?.containsWorldPoint&&!activeView.containsWorldPoint(new THREE.Vector3(d.x,0,d.z))){label.style.visibility='hidden';continue;}
     const v=projectPoint(d,activeCamera,size.width,size.height);
-    const half=d.clampLabel?Math.min(size.width/2,label.offsetWidth/2+7):0;
+    let metrics=mobileQuality?labelMetricCache.get(label):null;if(d.clampLabel&&(!metrics||t-metrics.time>.6)){metrics={width:label.offsetWidth,height:label.offsetHeight,time:t};if(mobileQuality)labelMetricCache.set(label,metrics);}
+    const half=d.clampLabel?Math.min(size.width/2,(metrics?.width??label.offsetWidth)/2+7):0;
     const x=d.clampLabel?Math.max(half,Math.min(size.width-half,v.x)):v.x;
     const chosen=callbacks.current.selectedId===d.id,explore=!control.current.overview;
     const withinView=v.x>=0&&v.x<=size.width&&v.y>=0&&v.y<=size.height;
     const near=d.hiddenDiscovery?chosen||explore&&hypot((d.nearApproach?d.walkX:d.x)-p.x,(d.nearApproach?d.walkZ:d.z)-p.z)<=(d.nearApproach?3.8:2.7):!(d.exploreCull&&explore)||chosen||hypot(d.x-p.x,d.z-p.z)<=10.5;
     const safeTop=d.exploreCull&&explore?Math.max(88,v.y):v.y;
-    const overviewY=fullOverview&&!explore&&d.clampLabel?Math.max(label.offsetHeight+76,Math.min(size.height-8,v.y)):v.y;
-    label.style.transform='translate('+Math.round(x)+'px,'+Math.round(chosen?safeTop:overviewY)+'px) translate(-50%,-100%)';
-    label.style.visibility=!d.labelHidden&&(explore||!d.overviewHidden||chosen)&&v.visible&&near&&(!d.exploreCull||!explore||chosen||(withinView&&v.y>=80&&v.y<=size.height-35))?'visible':'hidden';
-   }
-   if((naturalVillage||museumLighting)&&sun.castShadow&&t-lastShadow>(coarse?.17:.10)){lastShadow=t;sun.target.position.set(p.x,0,p.z);sun.position.set(p.x-12,23,p.z+15);sun.shadow.needsUpdate=true;renderer.domElement.dataset.realVillageShadows='true';}const fog=scene.fog;try{if(activeView)scene.fog=null;const restore=activeView?.beginPass?.();try{renderer.render(scene,activeCamera);}finally{restore?.();}}finally{scene.fog=fog;}raf=requestAnimationFrame(frame);
+    const overviewY=fullOverview&&!explore&&d.clampLabel?Math.max((metrics?.height??label.offsetHeight)+76,Math.min(size.height-8,v.y)):v.y;
+    const transform='translate('+Math.round(x)+'px,'+Math.round(chosen?safeTop:overviewY)+'px) translate(-50%,-100%)';if(label.style.transform!==transform)label.style.transform=transform;
+    const visibility=!d.labelHidden&&(explore||!d.overviewHidden||chosen)&&v.visible&&near&&(!d.exploreCull||!explore||chosen||(withinView&&v.y>=80&&v.y<=size.height-35))?'visible':'hidden';if(label.style.visibility!==visibility)label.style.visibility=visibility;
+   }}
+   if((naturalVillage||museumLighting)&&sun.castShadow&&t-lastShadow>(mobileQuality?.26:coarse?.17:.10)){lastShadow=t;sun.target.position.set(p.x,0,p.z);sun.position.set(p.x-12,23,p.z+15);sun.shadow.needsUpdate=true;renderer.domElement.dataset.realVillageShadows='true';}const fog=scene.fog;try{if(activeView)scene.fog=null;const restore=activeView?.beginPass?.();try{renderer.render(scene,activeCamera);}finally{restore?.();}}finally{scene.fog=fog;}raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
   return ()=>{
