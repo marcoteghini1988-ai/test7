@@ -183,6 +183,8 @@ export function createRegion2475AssemblyWorld(T,{network,blueprints,rawPlans},{s
  group.userData.takeDrivenSamples=()=>drivenSamples.splice(0);
  group.userData.drivenTransportError=()=>drivenFailure;
  if(navigation){
+  group.userData.beginPhysicalStepQueries=()=>navigation.beginStepQueries();
+  group.userData.endPhysicalStepQueries=scope=>navigation.endStepQueries(scope);
   group.userData.authoritativeHeightAt=(x,z,h)=>navigation.authoritativeHeightAt(x,z,h);
   if(region01CompositionC)group.userData.waitingForDoor=(from,to)=>{
    if(navigation.snapshot()?.edgeId!=='local-edge:01|01:corte_officina@11')return false;

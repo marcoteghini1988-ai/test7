@@ -17,7 +17,7 @@ export function createRegion2475AssemblyNavigation({
 }){
  if(!network||!cityAccess?.querySurface||!interconnect?.querySurface||!interconnect?.projectPoint)throw Error('authoritative providers required');
  const edges=new Map(network.edges.map(e=>[e.id,e])),nodes=new Map(network.nodes.map(n=>[n.id,n])),newIds=new Set(network.newEdges.map(e=>e.id));
- let current=null, itinerary=null,legIndex=-1,currentState=state,driven=null,pendingMount=null;
+ let current=null, itinerary=null,legIndex=-1,currentState=state,driven=null,pendingMount=null,stepQueryScope=null;
  const activeTransport=e=>!!e&&e.mode!=='walk'&&typeof transportQuery==='function'&&transportEnabled(e,currentState)===true;
  const open=e=>!!e&&interconnectEdgeOpen(network,e,blueprints,currentState,{allowTransport:activeTransport(e)});
  function validate(q,p,{heightTolerance=tolerance}={}){
@@ -60,7 +60,20 @@ export function createRegion2475AssemblyNavigation({
   if(!result||!equal(result.point,p,.0002))return null;
   return result;
  }
+ // Exact results are shared only inside one synchronous physical substep. No results
+ // survive a step, change of selected surface, state identity, or transport.
+ function beginStepQueries(){const scope={current,state:currentState,cache:new Map()};stepQueryScope=scope;return scope;}
+ function endStepQueries(scope){if(stepQueryScope===scope)stepQueryScope=null;}
  function querySelected(position,opts={}){
+  const scope=stepQueryScope;
+  if(!scope||!current||scope.current!==current||scope.state!==currentState||(current.mode!=='city'&&current.mode!=='edge'))return querySelectedUncached(position,opts);
+  const p=p3(position);
+  if(!finite(p)||Object.keys(opts).some(k=>k!=='avatarRadius'&&k!=='heightTolerance')||[opts.avatarRadius,opts.heightTolerance].some(v=>v!==undefined&&!Number.isFinite(v)))return querySelectedUncached(position,opts);
+  const key=[p[0],p[1],p[2],opts.avatarRadius??'u',opts.heightTolerance??'u'].join('|');
+  if(scope.cache.has(key))return scope.cache.get(key);
+  const result=querySelectedUncached(position,opts);scope.cache.set(key,result);return result;
+ }
+ function querySelectedUncached(position,opts={}){
   if(current?.mode==='city')return queryCity(position,opts);
   if(current?.mode==='edge'){
    const road=queryEdge(current.edgeId,position,opts);
@@ -349,6 +362,6 @@ export function createRegion2475AssemblyNavigation({
   if(next.edgeId!==current.edgeId&&!selectEdge(next.edgeId,{nodeId:old.to}))return null;
   legIndex++;return {done:false,legIndex,leg:next,point:[...current.point]};
  }
- return {initialize,setState,snapshot,queryEdge,queryCity,selectedSurfaceAt,authoritativeHeightAt,canCommitStep,commitStep,selectEdge,availableTransitions,prepareDrivenMount,cancelDrivenMount,mountDrivenTransport,commitDrivenSample,availableDismountEdges,finishDrivenTransport,resumeDockToWalk,leaveGraphToCity,route,routeFromCurrent,routeCityFree,beginRoute,advanceLeg,
+ return {initialize,setState,snapshot,beginStepQueries,endStepQueries,queryEdge,queryCity,selectedSurfaceAt,authoritativeHeightAt,canCommitStep,commitStep,selectEdge,availableTransitions,prepareDrivenMount,cancelDrivenMount,mountDrivenTransport,commitDrivenSample,availableDismountEdges,finishDrivenTransport,resumeDockToWalk,leaveGraphToCity,route,routeFromCurrent,routeCityFree,beginRoute,advanceLeg,
   clearRoute(){itinerary=null;legIndex=-1;},get activeLeg(){return itinerary?.legs[legIndex]??null;},get state(){return currentState;},get drivenTransport(){return driven?{...driven}:null;}};
 }
