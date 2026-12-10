@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createFleetNextBattle,resolvePreparedFleetTurn} from '../../src/fleetNext/combat.js';
+import {createFleetNextBattle,resolvePreparedFleetTurn,playImmediateFleetCard} from '../../src/fleetNext/combat.js';
 import {HP_SYNC_RULESET} from '../../src/fleetNext/hpSynchronization.js';
 import {stageRemainderEntry} from '../../src/overhaul/counterRemainderRules.js';
 import {chargeElementalEnergy} from '../../src/fleetNext/elementalAbilities.js';
@@ -31,8 +31,8 @@ for(const actor of ['A','B']){
   assert.ok(r.events.some(e=>e.family==='T06'));assert.equal(r.battle.terrain?.cardId,old?.cardId);assert.ok(r.battle.sides[actor].discard.includes('ET-PLASMA-ATT-C'));
  });
  test(actor+' T07 cancels targeted search; T08 cancels hand strategy',()=>{
-  let b=make(actor);setTrap(b,owner,'counter-t07-e');b.sides[actor].deck=['strategy-01','fusion-ship-r01','strategy-02',...Array(12).fill('strategy-01')];b.sides[actor].hand=['strategy-06','strategy-02'];
-  const r=resolvePreparedFleetTurn(b,actor,{cards:[0],strategyChoices:{'strategy-06':{discard:'strategy-02',pick:'fusion-ship-r01'}},targetKind:'part',targetId:'weapons'},1000);assert.ok(r.events.some(e=>e.family==='T07'));assert.ok(r.battle.sides[actor].deck.includes('fusion-ship-r01')||r.battle.sides[actor].hand.includes('fusion-ship-r01'));assert.ok(r.battle.sides[actor].discard.includes('strategy-06'));assert.ok(!r.events.some(e=>e.kind==='strategy'&&e.cardId==='strategy-06'));
+  let b=make(actor);setTrap(b,owner,'counter-t07-e');b.sides[actor].deck=['strategy-01','fusion-ship-universal','strategy-02',...Array(12).fill('strategy-01')];b.sides[actor].hand=['strategy-06','strategy-02'];
+  const r=resolvePreparedFleetTurn(b,actor,{cards:[0],strategyChoices:{'strategy-06':{discard:'strategy-02',pick:'fusion-ship-universal'}},targetKind:'part',targetId:'weapons'},1000);assert.ok(r.events.some(e=>e.family==='T07'));assert.ok(r.battle.sides[actor].deck.includes('fusion-ship-universal')||r.battle.sides[actor].hand.includes('fusion-ship-universal'));assert.ok(r.battle.sides[actor].discard.includes('strategy-06'));assert.ok(!r.events.some(e=>e.kind==='strategy'&&e.cardId==='strategy-06'));
   b=make(actor);setTrap(b,owner,'counter-t08-e');b.sides[owner].hand=['strategy-02'];const q=play(b,actor,['strategy-10']);assert.ok(q.events.some(e=>e.family==='T08'));assert.ok(!q.events.some(e=>e.kind==='strategy'&&e.cardId==='strategy-10'));assert.ok(q.battle.sides[owner].hand.includes('strategy-02'));
  });
  test(actor+' T21 actual Strategy/Open Counter/Terrain cancel by rarity',()=>{
@@ -53,17 +53,17 @@ for(const actor of ['A','B']){
 }
 const fusionBattle=actor=>{
  const roster=[{id:'support-model-n00',instanceId:'test-n00',slot:0,rarita:'Leggendaria',level:1},{id:'support-model-c03',instanceId:'test-c03',slot:1,rarita:'Leggendaria',level:1}];
- let b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',supportRosterA:roster,supportRosterB:roster.map(x=>({...x,instanceId:x.instanceId+'-B'})),deckA:[],deckB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,seed:1717,nowMs:0});
+ let b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',supportRosterA:roster,supportRosterB:roster.map(x=>({...x,instanceId:x.instanceId+'-B'})),preparedFusionsA:[{slot:0,instanceId:'test-n00',primary:'N00',donor:'C01',pairId:'fusion-pair-c01-n00'}],preparedFusionsB:[{slot:0,instanceId:'test-n00-B',primary:'N00',donor:'C01',pairId:'fusion-pair-c01-n00'}],fusionUnlockedA:['N00','C01'],fusionUnlockedB:['N00','C01'],deckA:[],deckB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,seed:1717,nowMs:0});
  b.turn=actor;b.ply=1;for(const side of Object.values(b.sides))side.deck=Array(16).fill('strategy-01');return b;
 };
 for(const actor of ['A','B']){
  const owner=other(actor);
  test(actor+' T05 cancels genuine compatible fusion, original support not replaced',()=>{
-  const b=fusionBattle(actor);setTrap(b,owner,'counter-t05-l');const ids=b.sides[actor].escorts.map(e=>e.id),r=play(b,actor,['fusion-ship-r01'],{fusionSlot:0});assert.equal(r.ok,true,r.reason);assert.ok(r.events.some(e=>e.family==='T05'),JSON.stringify(r.events));assert.deepEqual(r.battle.sides[actor].escorts.map(e=>e.id),ids);assert.ok(!r.events.some(e=>e.kind==='fusion'));
+  const b=fusionBattle(actor);setTrap(b,owner,'counter-t05-l');const ids=b.sides[actor].escorts.map(e=>e.id);b.sides[actor].hand=['fusion-ship-universal','fusion-pair-c01-n00'];const r=playImmediateFleetCard(b,actor,0,{},1000);assert.equal(r.ok,true,r.reason);assert.ok(r.events.some(e=>e.family==='T05'),JSON.stringify(r.events));assert.deepEqual(r.battle.sides[actor].escorts.map(e=>e.id),ids);assert.ok(!r.events.some(e=>e.kind==='fusion'));
  });
  test(actor+' D21 borrows exactly one compatible Fusion and rejects enemy Fusion',()=>{
-  const b=fusionBattle(actor);b.sides[owner].discard=['fusion-ship-r01','fusion-ship-c02'];const r=play(b,actor,['counter-d21-l']);assert.ok(r.ok,r.reason);assert.ok(r.events.some(e=>e.family==='D21'&&e.action==='fusion-borrow'),JSON.stringify(r.events));assert.equal(r.battle.sides[actor].hand.filter(id=>id.startsWith('fusion-ship-')).length,1);assert.ok(r.battle.sides[actor].strategyBorrowed?.some(x=>x.id==='fusion-ship-c02'&&x.owner===owner));assert.ok(r.battle.sides[owner].discard.includes('fusion-ship-r01'));
-  const bb=r.battle;bb.sides[owner].hand=['fusion-ship-r01'];assert.match(validateFleetTurn(bb,owner,{cards:[0],fusionSlot:0,targetKind:'escort',targetId:bb.sides[actor].escorts[0].id})||'',/Fusione bloccata/);
+  const b=fusionBattle(actor);b.sides[owner].discard=['fusion-ship-universal','fusion-ship-universal'];b.sides[actor].hand=['counter-d21-l'];b.sides[actor].deck.push('fusion-pair-c01-n00');const r=playImmediateFleetCard(b,actor,0,{},1000);assert.ok(r.ok,r.reason);assert.ok(r.events.some(e=>e.family==='D21'&&e.action==='fusion-borrow'),JSON.stringify(r.events));assert.equal(r.battle.sides[actor].hand.filter(id=>id.startsWith('fusion-ship-')).length,1);assert.ok(r.battle.sides[actor].strategyBorrowed?.some(x=>x.id==='fusion-ship-universal'&&x.owner===owner));assert.ok(r.battle.sides[owner].discard.includes('fusion-ship-universal'));
+  const bb=r.battle;bb.turn=owner;bb.ply++;bb.sides[owner].hand=['fusion-ship-universal','fusion-pair-c01-n00'];assert.match(validateFleetTurn(bb,owner,{cards:[0],fusionSlot:0,targetKind:'escort',targetId:bb.sides[actor].escorts[0].id})||'',/Fusione bloccata/);
  });
  test(actor+' T21 character and Robot Attack variants cancel genuine activation',()=>{
   for(const [cat,id] of [['character','character-general-01'],['weapon',ALL_WEAPON_CARDS.find(c=>c.effectSpec.elementId===make(actor).sides[actor].ships[0].element&&c.effectSpec.type==='deployMachine').id]]){

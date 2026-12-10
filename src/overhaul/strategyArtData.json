@@ -450,240 +450,6 @@
     "tier": 3
   },
   {
-    "id": "fusion-ship-n00",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Risanestro Veil",
-      "description": "Fuse Risanestro Veil (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Velo Risanestro",
-      "description": "Fondi Velo Risanestro (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "risanestro",
-    "element": "ionic"
-  },
-  {
-    "id": "fusion-ship-c01",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Baluardo Eliovetro",
-      "description": "Fuse Baluardo Eliovetro (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Baluardo Eliovetro",
-      "description": "Fondi Baluardo Eliovetro (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "eliovetro",
-    "element": "plasma"
-  },
-  {
-    "id": "fusion-ship-c02",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Prisma Silente",
-      "description": "Fuse Prisma Silente (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Prisma Silente",
-      "description": "Fondi Prisma Silente (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "prisma-silente",
-    "element": "refrigerant"
-  },
-  {
-    "id": "fusion-ship-c03",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Cartasonda Raven",
-      "description": "Fuse Cartasonda Raven (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Corvo Cartasonda",
-      "description": "Fondi Corvo Cartasonda (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "cartasonda",
-    "element": "void"
-  },
-  {
-    "id": "fusion-ship-c04",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Terrainbreaker Scythe",
-      "description": "Fuse Terrainbreaker Scythe (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Falce Spezzaterreni",
-      "description": "Fondi Falce Spezzaterreni (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "terrainbreaker-scythe",
-    "element": "aerial"
-  },
-  {
-    "id": "fusion-ship-r01",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Armeria Binaria",
-      "description": "Fuse Armeria Binaria (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Armeria Binaria",
-      "description": "Fondi Armeria Binaria (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "binaria",
-    "element": "metallic"
-  },
-  {
-    "id": "fusion-ship-r02",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Relè Ionico",
-      "description": "Fuse Relè Ionico (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Relè Ionico",
-      "description": "Fondi Relè Ionico (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "ion-relay",
-    "element": "ionic"
-  },
-  {
-    "id": "fusion-ship-e01",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Scudo Nebuloso",
-      "description": "Fuse Scudo Nebuloso (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Scudo Nebuloso",
-      "description": "Fondi Scudo Nebuloso (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "nebula-shield",
-    "element": "cryogenic"
-  },
-  {
-    "id": "fusion-ship-e03",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Energy Phoenix",
-      "description": "Fuse Energy Phoenix (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Fenice Energetica",
-      "description": "Fondi Fenice Energetica (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "energy-phoenix",
-    "element": "plasma"
-  },
-  {
-    "id": "fusion-ship-l01",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Sacrificial Eclipse",
-      "description": "Fuse Sacrificial Eclipse (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Eclisse Sacrificale",
-      "description": "Fondi Eclisse Sacrificale (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "sacrificial-eclipse",
-    "element": "radiant"
-  },
-  {
-    "id": "fusion-ship-l02",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Gravity Thorn",
-      "description": "Fuse Gravity Thorn (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Spina Gravitazionale",
-      "description": "Fondi Spina Gravitazionale (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "gravity-thorn",
-    "element": "gravity"
-  },
-  {
-    "id": "fusion-ship-l03",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Storm Titan",
-      "description": "Fuse Storm Titan (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Titano della Tempesta",
-      "description": "Fondi Titano della Tempesta (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "storm-titan",
-    "element": "mineral"
-  },
-  {
-    "id": "fusion-ship-l04",
-    "rarity": "Leggendaria",
-    "en": {
-      "name": "Machine Fusion — Capacitor Ark",
-      "description": "Fuse Capacitor Ark (Legendary) with one of your Legendary supports that has not fused yet. Keeps the support's HP and wounds; combines elements and abilities. Maximum two fusions per battle.",
-      "category": "STRATEGY",
-      "rarity": "LEGENDARY"
-    },
-    "it": {
-      "name": "Fusione Macchina — Arca Condensatrice",
-      "description": "Fondi Arca Condensatrice (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.",
-      "category": "STRATEGIA",
-      "rarity": "LEGGENDARIA"
-    },
-    "support": "capacitor-ark",
-    "element": "refrigerant"
-  },
-  {
     "id": "strategy-inherit-robot-turns",
     "rarity": "Leggendaria",
     "en": {
@@ -700,5 +466,21 @@
     },
     "family": "inheritance",
     "tier": 3
+  },
+  {
+    "id": "fusion-ship-universal",
+    "rarity": "Leggendaria",
+    "en": {
+      "name": "Fusion",
+      "description": "With the prepared pair card in hand, automatically fuse the Legendary Support in the preselected slot with the unlocked Legendary model. Keep the base Support’s current and max HP; combine both abilities and elements. The other Support is unchanged. Maximum two fusions per battle.",
+      "category": "STRATEGY",
+      "rarity": "LEGENDARY"
+    },
+    "it": {
+      "name": "Fusione",
+      "description": "Con la carta della coppia preparata in mano, fondi automaticamente il Supporto Leggendario nello slot scelto prima della battaglia con il modello Leggendario già sbloccato. Conserva gli HP attuali e massimi del Supporto base; unisci le due abilità e gli elementi. L’altro Supporto resta invariato. Massimo due fusioni per battaglia.",
+      "category": "STRATEGIA",
+      "rarity": "LEGGENDARIA"
+    }
   }
 ]

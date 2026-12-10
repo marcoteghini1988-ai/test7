@@ -1,32 +1,24 @@
-// Carte Strategia con effetto Fusione: ogni carta identifica il modello che si aggiunge
-// a UN supporto già schierato. Non rappresenta una fusione universale.
-// Ogni Carta Fusione è Leggendaria e rappresenta il modello alla rarità massima.
-// Le immagini e i prezzi saranno definiti nella fase dedicata.
-// Le 13 schede provengono dai supporti indipendenti; le madri ufficiali
-// sono 12 e hanno un catalogo separato di 120 carte esclusive.
 import {SUPPORT_CATALOG} from './supportCatalog.js';
 import {SUPPORT_MAX_LEVEL} from './supportProgression.js';
-
-export const FUSION_SHIP_CARDS=Object.freeze(SUPPORT_CATALOG.map(ship=>{
- const nome='Navicella Fusione — '+ship.name;
- return Object.freeze({
-  id:'fusion-ship-'+ship.shipModelId.toLowerCase(),
-  nome,name:nome,category:'Strategia',categoria:'Strategia',
-  sottotipo:'Fusione',kind:'attack',rarita:'Leggendaria',
-  raritySource:'fusion-max',nativeFace:true,playable:true,
-  requiresMaxSupportLevel:true,requiredSupportRarity:'Leggendaria',fusionShipLevel:SUPPORT_MAX_LEVEL,
-  maxCopiesPerDeck:2,acquisitionPending:true,
-  fusionShipId:ship.shipModelId,fusionShipName:ship.name,
-  fusionElementId:ship.elementId,
-  fusionSkillId:ship.skillId,
-  fusionTemplateShipId:ship.templateMotherId,
-  fusionTemplateSlot:ship.originSlot,
-  effectProposed:'Fondi '+ship.name+' (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.',
-  effectSpec:Object.freeze({type:'shipFusion',shipId:ship.shipModelId})
- });
-}));
-export const FUSION_SHIP_CARD_BY_ID=Object.freeze(Object.fromEntries(
- FUSION_SHIP_CARDS.map(def=>[def.id,def])
-));
+import pairRows from './fusionPairRegistry.json' with {type:'json'};
+export const FUSION_CARD_ID='fusion-ship-universal';
+export const FUSION_DESCRIPTION_IT='Con la carta della coppia preparata in mano, fondi automaticamente il Supporto Leggendario nello slot scelto prima della battaglia con il modello Leggendario già sbloccato. Conserva gli HP attuali e massimi del Supporto base; unisci le due abilità e gli elementi. L’altro Supporto resta invariato. Massimo due fusioni per battaglia.';
+export const FUSION_DESCRIPTION_EN='With the prepared pair card in hand, automatically fuse the Legendary Support in the preselected slot with the unlocked Legendary model. Keep the base Support’s current and max HP; combine both abilities and elements. The other Support is unchanged. Maximum two fusions per battle.';
+export const FUSION_DONOR_BY_ID=Object.freeze(Object.fromEntries(SUPPORT_CATALOG.map(ship=>[ship.shipModelId,Object.freeze({fusionShipId:ship.shipModelId,fusionShipName:ship.name,fusionElementId:ship.elementId,fusionSkillId:ship.skillId,fusionTemplateShipId:ship.templateMotherId,fusionTemplateSlot:ship.originSlot})])));
+export const LEGACY_FUSION_CARD_IDS=Object.freeze(SUPPORT_CATALOG.map(ship=>'fusion-ship-'+ship.shipModelId.toLowerCase()));
+export const LEGACY_FUSION_BY_ID=Object.freeze(Object.fromEntries(SUPPORT_CATALOG.map(ship=>{const id='fusion-ship-'+ship.shipModelId.toLowerCase();return [id,Object.freeze({id,name:'Fusion — '+ship.name,nome:'Fusione — '+ship.name,category:'Strategia',kind:'attack',rarita:'Leggendaria',playable:false,archiveOnly:true,archiveReason:'Sostituita dalla Strategia Fusione universale',effectSpec:Object.freeze({type:'shipFusion',shipId:ship.shipModelId})})];})));
+export const canonicalFusionCardId=id=>Object.hasOwn(LEGACY_FUSION_BY_ID,id)?FUSION_CARD_ID:id;
+export const FUSION_SHIP_CARDS=Object.freeze([Object.freeze({id:FUSION_CARD_ID,nome:'Fusione',name:'Fusion',category:'Strategia',categoria:'Strategia',sottotipo:'Fusione',kind:'attack',rarita:'Leggendaria',nativeFace:true,playable:true,requiredSupportRarity:'Leggendaria',fusionShipLevel:SUPPORT_MAX_LEVEL,maxCopiesPerDeck:2,acquisitionPending:true,effectProposed:FUSION_DESCRIPTION_IT,description:FUSION_DESCRIPTION_EN,effectSpec:Object.freeze({type:'shipFusion'})})]);
+export const FUSION_SHIP_CARD_BY_ID=Object.freeze({[FUSION_CARD_ID]:FUSION_SHIP_CARDS[0]});
 export const FUSION_SHIP_CARD_COUNT=FUSION_SHIP_CARDS.length;
 export const fusionShipCard=id=>FUSION_SHIP_CARD_BY_ID[id]||null;
+export const fusionPairKey=(a,b)=>[a,b].sort().join('-');
+export const fusionPairId=(a,b)=>'fusion-pair-'+fusionPairKey(a,b).toLowerCase();
+const byModel=Object.freeze(Object.fromEntries(SUPPORT_CATALOG.map(c=>[c.shipModelId,c])));
+export const FUSION_PAIR_CARDS=Object.freeze(pairRows.map(row=>{const [a,b]=row.pair,x=byModel[a],y=byModel[b],key=fusionPairKey(a,b);if(!x||!y)throw Error('Unknown Fusion pair '+key);return Object.freeze({id:fusionPairId(a,b),pairKey:key,pair:Object.freeze([a,b]),number:row.number,name:x.name+' + '+y.name,nome:x.name+' + '+y.name,category:'Macchina fusa',categoria:'Macchina fusa',kind:'support',rarita:'Leggendaria',nativeFace:true,playable:true,collectible:true,acquisitionPending:true,ordinaryPack:false,maxCopiesPerDeck:2,artSha256:row.artSha256,frontSha256:row.frontSha256,description:'Prepared fused Support. Use only together with the Fusion Strategy and its preselected Legendary Support.',descriptionIt:'Macchina fusa preparata. Si usa soltanto insieme alla Strategia Fusione e al Supporto Leggendario selezionato prima della battaglia.',effectSpec:Object.freeze({type:'fusionMaterial',pair:Object.freeze([a,b])})});}));
+export const FUSION_PAIR_BY_ID=Object.freeze(Object.fromEntries(FUSION_PAIR_CARDS.map(c=>[c.id,c])));
+if(FUSION_PAIR_CARDS.length!==91||Object.keys(FUSION_PAIR_BY_ID).length!==91)throw Error('Incomplete 91-pair Fusion catalog');
+export const fusionPairCard=id=>FUSION_PAIR_BY_ID[id]||null;
+const root=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'')+'/fusion-pair-cards/';
+export const fusionPairFacePath=id=>FUSION_PAIR_BY_ID[id]?root+'en/'+FUSION_PAIR_BY_ID[id].pairKey+'.jpg':null;
+export const fusionPairArtPath=id=>FUSION_PAIR_BY_ID[id]?root+'art/'+FUSION_PAIR_BY_ID[id].pairKey+'.webp':null;

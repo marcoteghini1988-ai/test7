@@ -226,23 +226,13 @@ test('turn-dependent effects are prepared instantly and resolve only when the co
  assert.equal(r.events.filter(e=>e.kind==='next-weapon-shot'&&e.cardId===rock).length,1);
  assert.equal(r.events.filter(e=>e.kind==='next-weapon-shot'&&e.cardId===collector).length,1);
 });
-test('support fusion commits immediately and respects slot choice',async()=>{
- const {FUSION_SHIP_CARDS}=await import('./rules.js');
+test('support fusion commits immediately in slot prepared before battle',async()=>{
+ const {FUSION_CARD_ID,fusionPairId}=await import('./fusionShipCards.js');
  const {supportModelIdFor}=await import('./supportCatalog.js');
  const roster=['N00','C03'].map((m,slot)=>({id:supportModelIdFor(m),instanceId:'test'+slot,slot,rarita:'Leggendaria',level:1}));
- for(const def of FUSION_SHIP_CARDS){
-  const b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp',supportRosterA:roster,supportRosterB:roster,seed:4032});
-  for(const who of ['A','B']){
-   let state=structuredClone(b);state.turn=who;state.sides[who].hand=[def.id];
-   let r=playImmediateFleetCard(state,who,0,{},1000);
-   assert.equal(r.ok,false,def.id);assert.match(r.reason,/Scelta necessaria/,def.id);
-   r=playImmediateFleetCard(state,who,0,{fusionSlot:1},1000);
-   assert.equal(r.ok,true,def.id+' '+who+': '+r.reason);
-   assert.equal(r.battle.turn,who);
-   assert.equal(r.battle.deadlineMs,state.deadlineMs);
-   assert.ok(r.battle.sides[who].escorts.find(e=>e.slot===1)?.fused,def.id);
-  }
- }
+ const pairId=fusionPairId('C03','C01'),plan={slot:1,instanceId:'test1',primary:'C03',donor:'C01',pairId};
+ const b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp',supportRosterA:roster,supportRosterB:roster,preparedFusionsA:[plan],preparedFusionsB:[plan],fusionUnlockedA:['C03','C01'],fusionUnlockedB:['C03','C01'],seed:4032});
+ for(const who of ['A','B']){const state=structuredClone(b);state.turn=who;state.sides[who].hand=[FUSION_CARD_ID,pairId];const r=playImmediateFleetCard(state,who,0,{},1000);assert.ok(r.ok,r.reason);assert.equal(r.battle.turn,who);assert.equal(r.battle.deadlineMs,state.deadlineMs);assert.ok(r.battle.sides[who].escorts.find(e=>e.slot===1)?.fused);assert.equal(r.battle.sides[who].escorts.find(e=>e.slot===0)?.fused,false);}
 });
 test('every active system Strategy commits immediately; field reset does not undo resolved damage',async()=>{
  const {NEXT_COMMON_CARDS}=await import('./rules.js');

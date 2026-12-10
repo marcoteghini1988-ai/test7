@@ -6,6 +6,7 @@ export function cardVisualFamily(def,legacyRole){
  const spec=def.effectSpec||{};
  if(def.counterMode||def.category==='Counter'||def.categoria==='Counter')return 'counter';
  if(spec.type==='deployMachine'||def.id?.startsWith('weapon-'))return 'weapon';
+ if(spec.type==='fusionMaterial')return 'fused-support';
  if(spec.type==='shipFusion')return 'strategy';
  if(spec.type==='energy'||def.kind==='energy')return 'energy';
  if(spec.type==='trap'||def.kind==='trap'||def.sottotipo==='Trappola coperta'||def.category==='Trappola')return 'trap';
@@ -18,7 +19,7 @@ export function cardVisualFamily(def,legacyRole){
 export const cardCategoryLabel=(def,legacyRole)=>({
  weapon:'ROBOT ATTACK',counter:'COUNTER',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
  trap:'TRAPPOLA',character:'PERSONAGGIO',terrain:'TERRENO',energy:'ENERGIA',
- support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'
+ 'fused-support':'MACCHINA FUSA',support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'
 }[cardVisualFamily(def,legacyRole)]||'SPECIALE');
 export const cardCategoryColor=(def,legacyRole)=>CARD_CATEGORY_COLORS[cardVisualFamily(def,legacyRole)]||null;
 

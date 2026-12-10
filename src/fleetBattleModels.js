@@ -1,3 +1,4 @@
+import {fusionPairArtPath} from './fleetNext/fusionShipCards.js';
 import {scytheArt} from './fleetNext/windShear.js';
 import {arkArt} from './fleetNext/capacitorArk.js';
 import {titanArt} from './fleetNext/stormTitan.js';
@@ -35,10 +36,12 @@ function supportArtwork(id,side,assetRoot,rarity){
 }
 
 export function escortArtwork(escort,side,assetRoot='/assets'){
+ if(escort?.fusionPairCardId)return fusionPairArtPath(escort.fusionPairCardId);
  return supportArtwork(escort?.shipModelId||escort?.originShipId,side,assetRoot,escortRarity(escort))||escort?.visual||null;
 }
 
 export function fusedEscortArtwork(escort,side,assetRoot='/assets'){
+ if(escort?.fusionPairCardId)return null;
  const primary=escort?.shipModelId||escort?.originShipId;
  const id=escort?.fused&&escort.fusionModelIds?.find(model=>model!==primary);
  return id?supportArtwork(id,side,assetRoot,'Leggendaria'):null;

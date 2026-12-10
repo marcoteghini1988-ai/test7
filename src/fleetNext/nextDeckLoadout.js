@@ -8,7 +8,7 @@ import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,energyIdForRarity} from './energyCards.js';
 import {evolveCardByRarityWithDuplicates} from './rarityDuplicateEvolution.js';
-import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID} from './fusionShipCards.js';
+import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_PAIR_BY_ID,canonicalFusionCardId} from './fusionShipCards.js';
 import {FUSION_DENIAL_TRAPS,FUSION_DENIAL_TRAP_BY_ID} from './fusionDenialTrap.js';
 import {DISCARD_WEAPONS,DISCARD_WEAPON_BY_ID} from './discardWeapon.js';
 import {TEMP_SUPPORT_WEAPONS,TEMP_SUPPORT_WEAPON_BY_ID} from './temporarySupportWeapons.js';
@@ -56,14 +56,14 @@ export function readNextDeckSelection(storage=globalThis.localStorage){
   const value=JSON.parse(raw);
   if(!Array.isArray(value)||value.length>NEXT_DECK_LIMIT||
    value.some(id=>typeof id!=='string'||id.length>120))return null;
-  return value.map(id=>id==='gen-216'?'character-general-01':id);
+  return value.map(id=>id==='gen-216'?'character-general-01':id==='trap-fusion-denial'?'counter-t05-l':canonicalFusionCardId(id));
  } catch{return null;}
 }
 export function canSelectNewGeneric(id){
  const def=card(id);
  return !!def&&!def.shipId&&def.playable!==false&&
   ((Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
-  Object.hasOwn(ENERGY_CARD_BY_ID,id)||Object.hasOwn(FUSION_SHIP_CARD_BY_ID,id)||
+  Object.hasOwn(ENERGY_CARD_BY_ID,id)||Object.hasOwn(FUSION_SHIP_CARD_BY_ID,id)||Object.hasOwn(FUSION_PAIR_BY_ID,id)||
    Object.hasOwn(FUSION_DENIAL_TRAP_BY_ID,id)||Object.hasOwn(DISCARD_WEAPON_BY_ID,id)||
    Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||
    Object.hasOwn(ELEMENTAL_TERRAIN_BY_ID,id))||
@@ -102,6 +102,7 @@ export function saveNextDeckSelection(inventory,shipId,level,ids,storage=globalT
  }catch(e){return {ok:false,reason:e?.message||'Impossibile salvare il mazzo'};}
 }
 export function buyNextCommonCard(inventory,id){
+ if(FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id])return {ok:false,reason:'Acquisizione Fusione ancora da definire'};
  const def=crew[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
  if(!def)return {ok:false,reason:'Carta non acquistabile'};
  // La disponibilità nello Shop delle Energie superiori è ancora da decidere.
@@ -159,5 +160,5 @@ export function evolveNextCounterWithDuplicates(inventory,id){
  });
 }
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
- ...ENERGY_CARDS,...FUSION_SHIP_CARDS,...FUSION_DENIAL_TRAPS,
+ ...ENERGY_CARDS,
  ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);

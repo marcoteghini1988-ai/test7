@@ -99,6 +99,8 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {name:format(dictionary.energyName,{element}),description:format(dictionary.energyDescription,{element,charges:spec.charges||1,chargeWord:(spec.charges||1)===1?dictionary.charge:dictionary.charges}),
    category:dictionary.energy,rarity:dictionary.rarities[definition.rarita]};
  }
+ if(definition.effectSpec?.type==='fusionMaterial')return {name:definition.name,description:locale==='en'?definition.description:definition.descriptionIt,category:locale==='en'?'FUSED SUPPORT':'MACCHINA FUSA',rarity:dictionary.rarities[definition.rarita]};
+ if(definition.id==='fusion-ship-universal')return {name:locale==='en'?definition.name:definition.nome,description:locale==='en'?definition.description:definition.effectProposed,category:dictionary.catalogCategories.shipFusion,rarity:dictionary.rarities[definition.rarita]};
  if(definition.effectSpec?.type==='shipFusion'){
   const knownName=dictionary.catalogNames?.[definition.id];
   const ship=knownName?.split(' — ')[1]||definition.fusionShipName;

@@ -37,7 +37,7 @@ import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
 import {cardVisualFamily,cardCategoryLabel,counterRestrictionCategory} from './fleetNext/cardCategory.js';
 import {WEAPON_PRINT_CANDIDATE_BY_ID,WEAPON_STRATEGIC_PRINT_BY_ID}
  from './fleetNext/weaponRarityEvolutions.js';
-import {isMaxSupportLevel} from './fleetNext/supportProgression.js';
+import {prepareFusionPlans,readPreparedFusion,unlockedLegendaryModels} from './fleetNext/preparedFusion.js';
 import {isAuroraModule,installedModule,liveModules,reconfigurationOptions} from './fleetNext/auroraEngine.js';
 import {LINCE_BYPASS_ACTIONS,linceMarkedRouteReady} from './fleetNext/linceEngine.js';
 import {PRISMA_ATTACK_ACTIONS,livePrismaUnits} from './fleetNext/prismaEngine.js';
@@ -157,6 +157,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
    priorityA:readPriority(),deckA:playerDeck.baseDeck,deckB:rivalDeck,
    supportRosterA:supportRoster,supportRosterB:rivalRoster,scoutingPlayer:'A',
+   preparedFusionsA:prepareFusionPlans(supportCollection,playerDeck.baseDeck,inventory,readPreparedFusion()),fusionUnlockedA:unlockedLegendaryModels(supportCollection),
    upgradesA:inventory.exclusiveUpgrades,
    mode,bossName:boss?.name||null,bossId:boss?.planetId??null,planetId:bossPlanetId,
    sectorNumber,seed:battleSeed,
@@ -252,9 +253,9 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      alt={cardTextName(escort)} draggable={false}/>
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
-    <ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
-     kind="escort" alive={activeEscort(escort)}/>
-    {fusionModel&&<ShipFlightSurface shipId={fusionModel} side={side}
+    {!escort.fusionPairCardId&&<ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
+     kind="escort" alive={activeEscort(escort)}/>}
+    {fusionModel&&!escort.fusionPairCardId&&<ShipFlightSurface shipId={fusionModel} side={side}
      kind="fusion" alive={activeEscort(escort)}/>}
     </div>
     <span className="f3d-escort-health" aria-label={'Resistenza '+escort.hp+' di '+escort.maxHp}>
@@ -623,7 +624,6 @@ export default function OfficialFleetBattle3D({
  const [eclipseDelay,setEclipseDelay]=useState('');
  const [eclipseGuess,setEclipseGuess]=useState('');
  const [recoverHandCardIndex,setRecoverHandCardIndex]=useState(0);
- const [fusionSlot,setFusionSlot]=useState(0);
  const [elementalPrepared,setElementalPrepared]=useState(false);
  const [elementalChoice,setElementalChoice]=useState('');
  const [prismaOptions,setPrismaOptions]=useState({
@@ -954,7 +954,6 @@ export default function OfficialFleetBattle3D({
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
     recoverHandCardIndex:chosenCards.length===0&&battle.strategicNoDeterioration?
      recoverHandCardIndex:undefined,
-    fusionSlot:actualFusionSlot,
     deckTopFlip:auroraOptions.deckTopFlip,
     sacrificeSlot:selectedActions.includes('crimson-raid')?linceOptions.sacrificeSlot:auroraOptions.sacrificeSlot,
     exchangeCardId:auroraOptions.exchangeCardId,peekPickId:auroraOptions.peekPickId,
@@ -1152,11 +1151,6 @@ export default function OfficialFleetBattle3D({
   target.parts.find(p=>!p.destroyed)?.id;
  const chosenTypes=chosenCards.map(i=>player.hand[i]).filter(Boolean);
  const unlimitedStrategies=chosenTypes.includes('strategy-40')||player.sequentialPlayed?.includes('strategy-40');
- const fusionCandidates=player.escorts.filter(e=>e.hp>0&&!e.destroyed&&!e.fused&&!e.counterClone&&
-  (e.supportRarity?e.supportRarity==='Leggendaria':isMaxSupportLevel(e.supportLevel)));
- const actualFusionSlot=fusionCandidates.some(e=>e.slot===fusionSlot)?
-  fusionSlot:fusionCandidates[0]?.slot??0;
- const fusionSelected=chosenTypes.some(id=>card(id)?.effectSpec?.type==='shipFusion');
  const directBypass=!!player.sequentialBypass||chosenTypes.some(id=>{
   const spec=card(id)?.effectSpec;
   return spec?.type==='bypass'||spec?.type==='lince'&&LINCE_BYPASS_ACTIONS.includes(spec.action)||
@@ -1439,19 +1433,10 @@ export default function OfficialFleetBattle3D({
      onClick={()=>chooseCard(index)}/>)}
    </div>
    {!resolving&&((showBattleCommands&&(player.commander||selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
-    pendingCrew||fusionSelected||chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.pattern==='weapon-slot-freeze')||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
+    pendingCrew||chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.pattern==='weapon-slot-freeze')||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
     (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>{setEclipseDelay(e.target.value);if(e.target.value)commitPendingImmediate({nextEclipseTurn:Number(e.target.value)});}}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
-   {!ended&&fusionSelected&&<label className="f3d-fusion-choice">
-    <span>FONDI CON IL SUPPORTO MAX · </span>
-    {fusionCandidates.length?<select aria-label="Supporto da fondere" value={pendingImmediateOrder.current.fusionSlot??''}
-     disabled={!myTurn} onChange={event=>{if(event.target.value!==''){setFusionSlot(Number(event.target.value));commitPendingImmediate({fusionSlot:Number(event.target.value)});}}}>
-     <option value="">Scegli supporto</option>{fusionCandidates.map(escort=><option key={escort.id} value={escort.slot}>
-      {cardTextName(escort)} · {escort.supportRarity||'Supporto al massimo'} · {escort.hp}/{escort.maxHp} HP
-     </option>)}
-    </select>:<span>Serve un supporto al livello massimo del suo modello.</span>}
-   </label>}
     {myTurn&&<CharacterChoices battle={battle} indices={chosenCards} choice={character} set={next=>{setCharacter(next);if(chosenCards.some(i=>characters[battle.sides.A.hand[i]]))commitPendingImmediate({character:next});}} play={playNow}/>}
     <div className="f3d-selected-effects">{chosenTypes.map((type,i)=><p key={type+'-'+i}>
      <b>{card(type)?.nome||card(type)?.name||type}</b>

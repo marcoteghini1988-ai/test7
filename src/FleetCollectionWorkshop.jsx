@@ -1,3 +1,4 @@
+import FusionPreparationPanel from './overhaul/FusionPreparationPanel.jsx';
 import {characters} from './fleetNext/launchCharacters.js';
 import {CharacterZoom,PriorityList} from './CharacterControls.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
@@ -126,7 +127,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const maxOwned=isWeapon?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
   const nextTerrainRarity=c.counterMode?counterNextRarity(c.id)?.rarita:isElementalTerrain||isEnergy||isWeapon?
    {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
-  const price=isEnergy&&c.rarita!=='Comune'?null:
+  const price=c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
    ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={c.nome||c.name} large/>
@@ -244,22 +245,13 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {APPROVED_STRATEGY_CARDS.map(genericCardTile)}
    </div>
-   <h4 style={{fontSize:12}}>Fusioni · 13 Carte Strategia, una per modello di supporto</h4>
-   <p style={small}>Ogni carta fonde il proprio modello con uno dei due supporti in campo.
-    Sono acquistabili con Crediti Stellari al prezzo provvisorio Leggendario. Sono tutte L5
-    e richiedono un supporto L5. Le immagini definitive arriveranno dopo.</p>
-   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {FUSION_SHIP_CARDS.map(genericCardTile)}
-   </div>
+   <h4>Fusione · una Strategia Leggendaria</h4>
+   {FUSION_SHIP_CARDS.map(genericCardTile)}
+   <FusionPreparationPanel inventory={inventory} deck={deckInfo.baseDeck} editDeck={editDeck}/>
    <h3 style={{fontSize:13}}>COUNTER · categoria unica</h3>
    <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Catalogo ufficiale: {ALL_COUNTER_CARDS.length} carte. Prezzi e valori soggetti al bilanciamento finale.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:7}}>
      {ALL_COUNTER_CARDS.map(genericCardTile)}
-   </div>
-   <h4 style={{fontSize:12}}>Counter coperte · precedente carta ancora attiva</h4>
-   <p style={small}>Coperta in uno dei due slot Counter: si rivela alla prima Fusione avversaria valida e la annulla. La carta Fusione va negli scarti; il supporto non cambia. Rarità Leggendaria confermata; acquisizione e limite definitivo di copie da stabilire, senza prezzi introdotti.</p>
-   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {FUSION_DENIAL_TRAPS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>2 carte Strategia · Scarica Sifone</h3>
    <p style={small}>Epica e Leggendaria: consumano il 20% degli HP attuali di ciascun tuo supporto operativo. Con due supporti a 150 HP, ne consumano 30 per ciascuno: 60 HP in totale. Se il nemico ha due supporti e la madre, l’Epica infligge 20 HP a ciascuno; la Leggendaria 60 HP a ciascuno, prima delle Difese. Occupano uno slot Strategia solo nel turno corrente. Acquisizione e immagini da definire.</p>

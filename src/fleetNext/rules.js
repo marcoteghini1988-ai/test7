@@ -40,7 +40,7 @@ export {FUSION_DENIAL_TRAP,FUSION_DENIAL_TRAPS,FUSION_DENIAL_TRAP_BY_ID} from '.
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,ENERGY_CARD_COUNT} from './energyCards.js';
 import {ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './elementalTerrainCards.js';
 export {ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './elementalTerrainCards.js';
-import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_SHIP_CARD_COUNT} from './fusionShipCards.js';
+import {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_SHIP_CARD_COUNT,FUSION_PAIR_CARDS,FUSION_PAIR_BY_ID,LEGACY_FUSION_BY_ID,fusionPairFacePath} from './fusionShipCards.js';
 export {FUSION_SHIP_CARDS,FUSION_SHIP_CARD_BY_ID,FUSION_SHIP_CARD_COUNT} from './fusionShipCards.js';
 export {ENERGY_CARDS,ENERGY_CARD_BY_ID} from './energyCards.js';
 export {DISMANTLE_CARDS,DISMANTLE_BY_ID} from './dismantleCards.js';
@@ -127,7 +127,7 @@ export const BOSS_COUNT = Object.keys(BOSS_CARDS).length;
 export const BASE_CATALOG_COUNT = GENERAL_COUNT+EXCLUSIVE_COUNT+BOSS_COUNT;
 export const PROGRESSION_CARD_COUNT = Object.keys(PROGRESSION_CARDS).length;
 export const ENERGY_COUNT = ENERGY_CARD_COUNT;
-export const TOTAL_CARD_COUNT = BASE_CATALOG_COUNT+PROGRESSION_CARD_COUNT+ENERGY_COUNT+FUSION_SHIP_CARD_COUNT+ELEMENTAL_TERRAIN_CARDS.length;
+export const TOTAL_CARD_COUNT = BASE_CATALOG_COUNT+PROGRESSION_CARD_COUNT+ENERGY_COUNT+FUSION_SHIP_CARD_COUNT+FUSION_PAIR_CARDS.length+ELEMENTAL_TERRAIN_CARDS.length;
 export const FLEET_TURN_SECONDS = 30;
 export const FLEET_HAND_SIZE = 7;
 export const FLEET_MAX_PLAYED = 3;
@@ -142,7 +142,7 @@ if(GENERAL_COUNT!==14||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS
  throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
-export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
+export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id]||LEGACY_FUSION_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const exclusiveCard = id => EXCLUSIVE_CARDS[id]||(PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
@@ -153,6 +153,8 @@ const RESTORED_COUNTER_HD=new Set(["counter-d03-e", "counter-d04-e", "counter-d0
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ if(FUSION_PAIR_BY_ID[id])return fusionPairFacePath(id);
+ if(id==='fusion-ship-universal')return strategyOverhaulFacePath(id,getCardTextLocale());
  if(id==='strategy-inherit-robot-turns')return strategyOverhaulFacePath(id,getCardTextLocale());
  if(ELEMENTAL_COUNTER_BY_ID[id])return (RESTORED_COUNTER_HD.has(id)?'/assets':CARD_ASSET_ROOT)+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
  if(/^sys-command-(minus|plus)-[crel]$/.test(id)||/^strategy-(?:0[1-9]|10|11|12|14|2[1-9]|3[0-3]|3[4-8]-[crel]|39|40)$/.test(id))
@@ -184,6 +186,7 @@ export function cardCopyLimit(id){
  const c=card(id);
  if(!c)return 0;
  if(c.archiveOnly)return 0;
+ if(FUSION_PAIR_BY_ID[id])return c.maxCopiesPerDeck;
  if(bossCard(id))return 1;
  if(CURRENT_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
  if(ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
@@ -281,5 +284,5 @@ export function generalCatalogStats(){
   archivedExclusives:ARCHIVED_EXCLUSIVE_COUNT,boss:BOSS_COUNT,
   baseCatalog:BASE_CATALOG_COUNT,progression:PROGRESSION_CARD_COUNT,energy:ENERGY_COUNT,
   total:TOTAL_CARD_COUNT,elementalTerrains:ELEMENTAL_TERRAIN_CARDS.length,
-  fusionShipCards:FUSION_SHIP_CARD_COUNT,ships:12,recipes:COMBO_RECIPES.filter(c=>c.active===true).length,archivedRecipes:COMBO_RECIPES.length};
+  fusionShipCards:FUSION_SHIP_CARD_COUNT,fusedSupportCards:FUSION_PAIR_CARDS.length,ships:12,recipes:COMBO_RECIPES.filter(c=>c.active===true).length,archivedRecipes:COMBO_RECIPES.length};
 }

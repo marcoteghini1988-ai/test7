@@ -1,3 +1,4 @@
+import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
 import {PREBOSS_BY_ID} from '../overhaul/prebossCatalog.js';
 // Eclissi Stellare — inventario ufficiale: storico esclusive e Personaggi.
 // I mazzi manuali sono dismessi; i vecchi dati restano nell'archivio di migrazione.
@@ -26,12 +27,16 @@ export function normalizeFleetInventory(value){
  for(const [id,n] of Object.entries(value.retiredOwned||{})){
   if(PREBOSS_BY_ID.has(id)&&Number.isInteger(n)&&n>=0&&n<=999)owned[id]=Math.max(owned[id]||0,n);else store(id,n);
  }
+ let migratedFusion=0;
  for(const [id,n] of Object.entries(value.owned||{})){
+  if(LEGACY_FUSION_BY_ID[id]){store(id,n);if(Number.isInteger(n)&&n>0&&n<=999)migratedFusion+=n;continue;}
+  if(id==='trap-fusion-denial'){store(id,n);if(Number.isInteger(n)&&n>0)owned['counter-t05-l']=Math.max(owned['counter-t05-l']||0,Math.min(n,2));continue;}
   if(/^gen-/.test(id)&&generalCard(id)?.kind==='character'){store(id,n);continue;}
   if((generalCard(id)&&!generalCard(id).archiveOnly||bossCard(id)||PREBOSS_BY_ID.has(id))&&Number.isInteger(n)&&n>=0&&n<=999)
    owned[id]=bossCard(id)?Math.min(1,n):Math.max(owned[id]||0,n);
   else store(id,n);
  }
+ if(migratedFusion)owned[FUSION_CARD_ID]=Math.min(2,(owned[FUSION_CARD_ID]||0)+migratedFusion);
  const candidate={...starter,owned,retiredOwned};
  const oldDeck=Array.isArray(value.deck)?value.deck:[];
  candidate.deck=[]; // il mazzo manuale non è usato dalle partite nuove

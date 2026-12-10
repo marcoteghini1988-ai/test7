@@ -32,7 +32,7 @@ export const SIMPLE_RULES_REVISION='simple-effects-v2-traps';
 export const EFFECT_TYPES=Object.freeze(['launchCharacter',
  'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter','counterRemainder',
  'weaken','disarm','cleanse','exchange','recover','charge','energy','terrain','elementalTerrain','trap',
- 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','guardianCombo','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
+ 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','fusionMaterial','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','guardianCombo','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
 ]);
 const PARTS=['engine','weapons','command','generator','bridge'];
 const LABELS={engine:'i Motori',weapons:'le Armi',command:'la Centralina',generator:'il Generatore',bridge:'la Plancia'};
@@ -118,7 +118,8 @@ export function validateEffectSpec(spec){
  if(spec.type==='blueprint'&&!/^nx-[a-z0-9]+-[0-9]{2}$/.test(spec.code||''))return 'Codice di scheda esclusiva non valido';
  if(spec.type==='energy'&&(!Object.hasOwn(FLEET_ELEMENTS,spec.elementId)||
    !integer(spec.charges,1,4)||Object.keys(spec).length!==3))return 'Energia elementale non valida';
- if(spec.type==='shipFusion'&&(!/^(N00|[CREL][0-9]{2})$/.test(spec.shipId||'')||Object.keys(spec).length!==2))return 'Fusione Macchina non valida';
+ if(spec.type==='fusionMaterial'&&(!Array.isArray(spec.pair)||spec.pair.length!==2))return 'Coppia Fusione non valida';
+ if(spec.type==='shipFusion'&&Object.keys(spec).length!==1&&(!/^(N00|[CREL][0-9]{2})$/.test(spec.shipId||'')||Object.keys(spec).length!==2))return 'Fusione Macchina non valida';
  if(spec.type==='aurora'&&!Object.values(AURORA_ACTIONS).includes(spec.action))return 'Azione Voltillery non valida';
  if(spec.type==='lince'&&!Object.values(LINCE_ACTIONS).includes(spec.action))return 'Azione Lince non valida';
  if(spec.type==='prisma'&&!Object.values(PRISMA_ACTIONS).includes(spec.action))return 'Azione Vespa non valida';
@@ -312,7 +313,8 @@ case 'ark':return card.effectProposed;
   case 'blueprint':return card.effectProposed;
   case 'systemModifier':case 'fieldReset':case 'dismantle':case 'approvedStrategy':return card.effectProposed;
   case 'fusion':return 'Fonde due supporti operativi. Richiama la riserva sbloccata; la seconda fusione unisce terzo e quarto supporto. Massimo due unità in campo.';
-  case 'shipFusion':return 'Fondi '+(card.fusionShipName||'questa navicella')+' (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.';
+  case 'fusionMaterial':return card.descriptionIt||'Coppia preparata';
+  case 'shipFusion':if(!s.shipId)return card.effectProposed;return 'Fondi '+(card.fusionShipName||'questa navicella')+' (Leggendaria) con un tuo supporto Leggendario non ancora fuso. Conserva HP e ferite del supporto; unisce elementi e abilità. Massimo due fusioni per battaglia.';
   default:throw new Error('Effetto privo di descrizione: '+s.type);
  }
 }

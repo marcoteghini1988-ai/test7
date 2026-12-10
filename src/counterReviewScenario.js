@@ -36,7 +36,7 @@ export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
   b.sides.B.defenses=[{id:FUSION_DENIAL_TRAP.id,source:'counter-review:covered',
    hidden:true,armedAtPly:-2,untilPly:null,trigger:'shipFusion',action:'cancel'}];
   b.sides.B.defenseSlots=[FUSION_DENIAL_TRAP.id];
-  if(def.counterFamily==='D13')b.sides.A.hand[1]='fusion-ship-r01';
+  if(def.counterFamily==='D13')b.sides.A.hand[1]='fusion-ship-universal';
  }
  if(def.counterFamily==='D22')b.sides.B.hand=[RA,RA,'strategy-01'];
  if(def.counterFamily==='D04'||def.counterFamily==='D17'){
@@ -57,7 +57,7 @@ export function counterReviewBattle(id,nowMs=Date.now(),opponent=false){
   const own=b.sides.A,enemy=b.sides.B;
   const hand=own.hand,deck=own.deck,defenses=own.defenses,slots=own.defenseSlots;
   own.hand=enemy.hand;own.deck=enemy.deck;own.defenses=enemy.defenses;own.defenseSlots=enemy.defenseSlots;
-  enemy.hand=def.counterFamily==='D13'?[id,'fusion-ship-r01']:[id];enemy.deck=deck;
+  enemy.hand=def.counterFamily==='D13'?[id,'fusion-ship-universal']:[id];enemy.deck=deck;
   enemy.defenses=defenses;enemy.defenseSlots=slots;
   b.turn='B';
  }

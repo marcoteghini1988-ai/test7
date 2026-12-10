@@ -49,7 +49,7 @@ import {exclusiveAttackCardDamage} from './confirmedCardBalance.js';
 import {bossExtraDamageResistance,bossAttackMultiplier} from './battlePacing.js';
 import {matchPacingTarget} from './battlePacing.js';
 import {SUPPORT_MAX_LEVEL,isMaxSupportLevel} from './supportProgression.js';
-import {FUSION_SHIP_CARD_BY_ID} from './fusionShipCards.js';
+import {FUSION_CARD_ID,FUSION_DONOR_BY_ID,FUSION_PAIR_BY_ID,fusionPairId} from './fusionShipCards.js';
 import {weaponNextEvolution} from './weaponRarityEvolutions.js';
 import {supportDefinition} from './supportCatalog.js';
 import {fleetElements,activeFleetElements,FLEET_ELEMENTS} from './elementalAffinities.js';
@@ -250,7 +250,7 @@ export function inheritFleetEscortElements(side){
  for(const escort of [...(side.escorts||[]),...(side.reserveEscorts||[])]){
   if(side.independentSupportRoster){
    const own=supportDefinition(escort.catalogSupportId)?.elementId||escort.element;
-   const fusion=FUSION_SHIP_CARD_BY_ID['fusion-ship-'+String(escort.fusionShipId).toLowerCase()]?.fusionElementId;
+   const fusion=FUSION_DONOR_BY_ID[escort.fusionShipId]?.fusionElementId;
    escort.element=own;
    escort.elements=[...new Set([own,...(escort.fused?[fusion]:[])].filter(Boolean))].slice(0,2);
    escort.elementInheritedFrom=null;
@@ -269,7 +269,7 @@ const supportReadyToFuse=e=>e?.supportRarity?
  e.supportLevel>=SUPPORT_MAX_LEVEL;
 export function fusionShipUnavailableReason(side,shipId,slot=null,ply=0){
  if(!side?.independentSupportRoster)return 'Serve una flotta di carte-navicella indipendenti';
- if(!Object.hasOwn(FUSION_SHIP_CARD_BY_ID,'fusion-ship-'+String(shipId).toLowerCase()))
+ if(!Object.hasOwn(FUSION_DONOR_BY_ID,shipId))
   return 'Modello della Carta Fusione Macchina sconosciuto';
  if((side.fusionsUsed||0)>=(side.fusionLimit||0))
   return 'Le due fusioni disponibili sono già state utilizzate';
@@ -286,6 +286,15 @@ export function fusionShipUnavailableReason(side,shipId,slot=null,ply=0){
  }
  return '';
 }
+export function preparedFusionForActivation(side,ply=0,requireHand=true){
+ for(const p of side?.preparedFusionPlans||[]){
+  const base=side.escorts.find(e=>e.slot===p.slot&&e.instanceId===p.instanceId&&(e.shipModelId||e.originShipId)===p.primary);
+  if(!base||p.pairId!==fusionPairId(p.primary,p.donor)||!FUSION_PAIR_BY_ID[p.pairId]||!side.fusionUnlocked?.includes(p.donor)||!side.fusionUnlocked?.includes(p.primary)||fusionShipUnavailableReason(side,p.donor,p.slot,ply))continue;
+  if(requireHand?!side.hand.includes(p.pairId):![...side.hand,...side.deck,...side.discard].includes(p.pairId))continue;
+  return p;
+ }
+ return null;
+}
 export function fuseIndependentSupportWithShip(side,shipId,slot=null,ply=0){
  const reason=fusionShipUnavailableReason(side,shipId,slot,ply);
  if(reason)return {ok:false,reason};
@@ -300,7 +309,7 @@ export function fuseIndependentSupportWithShip(side,shipId,slot=null,ply=0){
    if(d.id==='nx-l04-03'&&d.arkCustodyEscortId===original.id)
     discardDefense(side,d.source);
  }
- const fusionCard=FUSION_SHIP_CARD_BY_ID['fusion-ship-'+shipId.toLowerCase()];
+ const fusionCard=FUSION_DONOR_BY_ID[shipId];
  const skillId=fusionCard.fusionSkillId,newElement=fusionCard.fusionElementId;
  // Due copie della stessa passiva restano due fonti effettive dopo la fusione.
  // skillCount conta entrambe; la seconda copia non va cancellata con Set.
@@ -448,6 +457,7 @@ export function createFleetNextBattle({
  priorityA=[],priorityB=[],upgradesA={},upgradesB={},mode='campaign',bossId=null,planetId=null,sectorNumber=1,
  seed=1988,nowMs=0,bossName=null,ruleset='legacy',
  supportRosterA=null,supportRosterB=null,raritaA=null,raritaB=null,
+ preparedFusionsA=[],preparedFusionsB=[],fusionUnlockedA=[],fusionUnlockedB=[],
  newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null,robotAttackOverhaul=false,robotIndependentHits=false
 }={}){
  const terrain=bossId?bossTerrain(bossId):mode==='pvp'?neutralTerrain():campaignTerrain(sectorNumber,planetId);
@@ -469,6 +479,8 @@ export function createFleetNextBattle({
  for(const [who,side] of Object.entries(b.sides)){
   side.ruleset=ruleset;
   side.synchronizationEffects=[];
+  side.fusionUnlocked=[...(who==='A'?fusionUnlockedA:fusionUnlockedB)];
+  side.preparedFusionPlans=(who==='A'?preparedFusionsA:preparedFusionsB).filter(p=>p&&[0,1].includes(p.slot)&&FUSION_PAIR_BY_ID[p.pairId]&&p.pairId===fusionPairId(p.primary,p.donor)&&side.fusionUnlocked.includes(p.primary)&&side.fusionUnlocked.includes(p.donor)).map(p=>({...p}));
   // La rarita' scala i 12 modelli, ognuno con difesa, HP e attacco propri.
   // Nessun modello ha un vantaggio di potenziale assoluto.
   const rarity=who==='A'?raritaA:raritaB;
@@ -715,10 +727,8 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   if(def.shipId&&def.shipId!==side.ships[0].id)return 'La Fusione appartiene a un’altra nave';
   const reason=fusionUnavailableReason(side,battle?.ply??0);if(reason)return reason;
  }
- if(s.type==='shipFusion'){
-  const reason=fusionShipUnavailableReason(side,s.shipId,null,battle?.ply??0);
-  if(reason)return reason;
- }
+ if(s.type==='fusionMaterial')return 'La carta coppia si usa soltanto con la Strategia Fusione';
+ if(s.type==='shipFusion'&&!preparedFusionForActivation(side,battle?.ply??0))return 'Serve la coppia preparata in mano e il Supporto Leggendario disponibile';
  if(s.type==='siphonStrike'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Scarica Sifone richiede la modalità HP';
   const plan=siphonSacrificePlan(side,s.sacrificePercent);
@@ -1025,9 +1035,7 @@ export function validateFleetTurn(b,who,order){
  if(fusionShips.length>1)return 'Puoi giocare una Carta Fusione Macchina per turno';
  if(fusionShips.length){
   if(fusionLocked(b,who))return 'Fusione bloccata dalla Counter avversaria';
-  const slot=order?.fusionSlot??null;
-  const result=fusionShipUnavailableReason(side,fusionShips[0].effectSpec.shipId,slot,b.ply);
-  if(result)return result;
+  if(!preparedFusionForActivation(side,b.ply))return 'Serve la coppia preparata in mano e il Supporto Leggendario disponibile';
  }
  const linceTrap=chosen.find(c=>c.effectSpec.type==='lince'&&c.effectSpec.action==='false-trail');
  if(linceTrap&&order.ownPartId&&!activePart(side,order.ownPartId))
@@ -3278,10 +3286,12 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    ctx.bypass=true;at('Questo attacco può raggiungere direttamente la madre');break;
   }
   case 'shipFusion':{
-   const fusionTarget=side.escorts.find(e=>!e.fused&&!e.counterClone&&escortEnabled(side,e,b.ply)&&supportReadyToFuse(e)&&(order?.fusionSlot==null||e.slot===order.fusionSlot));
-   if(cancelShipFusionWithTrap(b,who,def.id,events,fusionTarget?.slot??null))break;
-   const result=fuseIndependentSupportWithShip(side,s.shipId,order?.fusionSlot??null,b.ply);
+   const plan=preparedFusionForActivation(side,b.ply);if(!plan)throw Error('Coppia Fusione preparata non disponibile');
+   if(cancelShipFusionWithTrap(b,who,def.id,events,plan.slot))break;
+   const result=fuseIndependentSupportWithShip(side,plan.donor,plan.slot,b.ply);
    if(!result.ok)throw Error(result.reason);
+   side.hand.splice(side.hand.indexOf(plan.pairId),1);
+   result.fused.fusionPairCardId=plan.pairId;result.fused.fusionCardId=plan.pairId;result.fused.fusionStrategyCardId=FUSION_CARD_ID;
    // Ingresso protetto ora segue la fusione nel relativo slot, senza
    // creare il vecchio terzo supporto o ripristinare HP.
    if(side.ships[0].id==='L04'){
@@ -3290,7 +3300,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
     if(armed){armed.arkReserveId=result.fused.id;armed.untilPly=b.ply+2;}
    }
    events.push(emit(b,who,'fusion',result.fused.name+' · elementi e abilità combinate',
-    {cardId:def.id,escortSlot:result.fused.slot,stage:result.stage,
+    {cardId:def.id,pairCardId:plan.pairId,escortSlot:result.fused.slot,stage:result.stage,
      elements:result.fused.elements,skills:result.fused.supportSkillIds,
      hp:result.fused.hp,maxHp:result.fused.maxHp}));
    break;
@@ -3933,7 +3943,7 @@ function applyCardCore(b,who,id,ctx,events,order){
   const d=stageRemainderEntry(id,source,who,b.ply);side.defenses.push(d);side.defenseSlots=side.defenses.map(x=>x.id);synchronizeRemainderSuppressions(b);
   if(!d.hidden){const extended=extendDefense(side,source);if(extended)characterEffectEvent(b,who,events,extended.cardId,'defense-extended',extended);}
   if(spec.family==='D21'&&!discardAbilityLocked(b,who)){
-   const borrow=fusionBorrowPlan(b,who,d,card,(bb,w,f)=>!fusionShipUnavailableReason(bb.sides[w],f.effectSpec.shipId,null,bb.ply));
+   const borrow=fusionBorrowPlan(b,who,d,card,(bb,w,f)=>!!preparedFusionForActivation(bb.sides[w],bb.ply,false));
    if(borrow){const foe=b.sides[borrow.from],id=foe.discard[borrow.discardIndex];if(id===borrow.id){
     foe.discard.splice(borrow.discardIndex,1);side.hand.push(id);(side.strategyBorrowed??=[]).push({id,owner:borrow.from});Object.assign(d,borrow.entryPatch);
     events.push(emit(b,who,'counter-effect',d.id+' · fusion borrow',{cardId:d.id,family:'D21',element:'neutral',phase:'apply',action:'fusion-borrow',targetWho:who,triggerCardId:id,borrowedCardId:id}));}}
@@ -6506,11 +6516,7 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
  if(activeElementalCounters(b.sides[other(who)],b.ply,'D22').length&&
   previous.some(c=>counterRestrictionCategory(card(c),cardRole(c))===counterRestrictionCategory(def,cardRole(id))))
   return fail('Restrizione tattica: massimo una nuova carta per categoria',timed.battle,timed.events);
- if(spec.type==='shipFusion'){
-  const slots=[0,1].filter(slot=>!fusionShipUnavailableReason(side,spec.shipId,slot,b.ply));
-  if(slots.length===1)selected.fusionSlot=slots[0];
-  else if(slots.length>1&&!slots.includes(selected.fusionSlot))return fail('Scelta necessaria: supporto da fondere',timed.battle,timed.events);
- }
+
  if(spec.type==='elementalCounter'&&spec.family==='D08'){
   if(previous.some(c=>card(c)?.effectSpec?.family==='D08'))return fail('Scegli un solo Rifugio di marea per turno',timed.battle,timed.events);
   const candidates=side.escorts.filter(u=>unitAlive(u)&&!waterHidden(side,u,b.ply));
@@ -6651,7 +6657,7 @@ export function autoImmediateFleetAction(b,who=b.turn,nowMs=0){
  }
  if(def.effectSpec.weaponProfile?.slug==='eclissi-quantistica')order.nextEclipseTurn=2;
  if(def.effectSpec.weaponProfile?.pattern==='weapon-slot-freeze')order.weaponFreezeSlot=[0,1].find(i=>!weaponSlotLocked(b.sides[other(who)],i,b.ply));
- if(def.effectSpec.type==='shipFusion')order.fusionSlot=[0,1].find(slot=>!fusionShipUnavailableReason(side,def.effectSpec.shipId,slot,b.ply));
+
  if(hiddenMother(b.sides[other(who)]))order.hydraSlot=0;
  if(def.effectSpec.family==='D08')order.counterSupportId=side.escorts.find(u=>unitAlive(u)&&!waterHidden(side,u,b.ply))?.id;
  const result=playImmediateFleetCard(b,who,index,order,nowMs);

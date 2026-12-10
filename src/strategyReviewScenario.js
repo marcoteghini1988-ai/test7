@@ -78,7 +78,7 @@ export function strategyReviewBattle(number){
  };
  if(number===28)me.discard=[WEAPON,OTHER_WEAPON,TERRAIN];
  if(number===29){
-  me.deck=['fusion-ship-n00',...me.deck];
+  me.deck=['fusion-ship-universal',...me.deck];
   me.escorts=[{id:'review:legendary-support',slot:0,hp:100,maxHp:100,
    supportRarity:'Leggendaria',supportLevel:5,linked:true,destroyed:false,fused:false}];
  }

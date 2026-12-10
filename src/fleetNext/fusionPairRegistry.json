@@ -1,0 +1,821 @@
+[
+  {
+    "number": 1,
+    "pair": [
+      "N00",
+      "N00"
+    ],
+    "artSha256": "b5950284595ea39a22d0ba8d7da92773ed9e23dfcaf6fb2bc85401c08e16fbe7",
+    "frontSha256": "56862da07916273808de836d9352538e00d0725bd0eec4407539b20ee33d2985"
+  },
+  {
+    "number": 2,
+    "pair": [
+      "N00",
+      "C01"
+    ],
+    "artSha256": "7a4fb83e92c6c18fd4b97aa9f6461017b8f303e4336c6ab6a4834d8608a86d1b",
+    "frontSha256": "7ed647ce71e53de98804be0f0302a65c5160aed7bdc83cc989ccd7ff2935e27e"
+  },
+  {
+    "number": 3,
+    "pair": [
+      "N00",
+      "C02"
+    ],
+    "artSha256": "b82d0c9f51192161db4070661f6b2ee0b24ac13bcc1391128f9880f29803f3bf",
+    "frontSha256": "dac433817d39112130604564921f3965bdce47ee363c1909a9557e0f6f2efb2b"
+  },
+  {
+    "number": 4,
+    "pair": [
+      "N00",
+      "C03"
+    ],
+    "artSha256": "a64eb6891dbd0d9ae44e6ee22a3f6d24fc7dfbbc25a80f75d486a661a3057bd5",
+    "frontSha256": "acb95a48e695579e0fa947e8aac13cc4fe46bb1c0d478ae6290bff98b5ce22c1"
+  },
+  {
+    "number": 5,
+    "pair": [
+      "N00",
+      "C04"
+    ],
+    "artSha256": "321a5b7d430746e5d04cd89f19de7aa5f6ab947baae15356c6ba7a20d1cae498",
+    "frontSha256": "891e56e6e8496433bdd9971a2b8f4735fe8d991fdfb2992102368407ac4b258a"
+  },
+  {
+    "number": 6,
+    "pair": [
+      "N00",
+      "R01"
+    ],
+    "artSha256": "6ae59244257fc93672d40bce0afd0b9cfebef31e24881e90543aeefcf3b0f3c1",
+    "frontSha256": "70de0890cd48eeea28809ab093e0d79f2c066d47d6967934036a874b739e9958"
+  },
+  {
+    "number": 7,
+    "pair": [
+      "N00",
+      "R02"
+    ],
+    "artSha256": "334bf0869217b9f13288b0b635ea67c561ece70ce3b3a54b6813e3f1b6d50ba8",
+    "frontSha256": "d28791f42d2143cdf26f19fd604502aa5f557f253fb1c225e46c3e411c3e3cae"
+  },
+  {
+    "number": 8,
+    "pair": [
+      "N00",
+      "E01"
+    ],
+    "artSha256": "2615acf0704623d56925aab317678424214520ae49b3eeb801e28a7a06a2eb96",
+    "frontSha256": "925b00098955f7a0fb7c941638a76ba51ac39c81bcbabdf109dfb93d2b70d8e3"
+  },
+  {
+    "number": 9,
+    "pair": [
+      "N00",
+      "E03"
+    ],
+    "artSha256": "f9980c41b587219cd1990b2b688ad39b51508da23c0aff5e092c392cf6dda0ff",
+    "frontSha256": "bd6c207b46ed9e4806ce8ba1af79f035cc761d4d7e8e93b9df04e01d37923457"
+  },
+  {
+    "number": 10,
+    "pair": [
+      "N00",
+      "L01"
+    ],
+    "artSha256": "ee21055ed63d9f66171712d507db6a75df0eae5ad993180e672d8ee2aadbb1c8",
+    "frontSha256": "53a89320f467f44ff5cbc4b15b1645260f6b5c73c6b83d6c250ed57d6016e279"
+  },
+  {
+    "number": 11,
+    "pair": [
+      "N00",
+      "L02"
+    ],
+    "artSha256": "96f81d71c799733188b7b493b74febdb1be7c5e4fee9564b997e1370386da6f1",
+    "frontSha256": "71e29631d0d8fee3a41efc39537cc7ffe3fbf5a23777f2c023bc048a18f92a30"
+  },
+  {
+    "number": 12,
+    "pair": [
+      "N00",
+      "L03"
+    ],
+    "artSha256": "eb997969c29e37aa539b78e0871cdbfcba2576c9240b5c48ec6cb97998887c62",
+    "frontSha256": "6ea74975d19a6417258db85e12c68fab5afa720378c85d7a46f5c188420ab324"
+  },
+  {
+    "number": 13,
+    "pair": [
+      "N00",
+      "L04"
+    ],
+    "artSha256": "13615ee07e189da31ad8c599229f51fb93bf229dc376e8ac3f247dd5bf333379",
+    "frontSha256": "2fca2af11f2b042330db90bf50c8289963fe4e5b83de6dc462da93af9a54c4ae"
+  },
+  {
+    "number": 14,
+    "pair": [
+      "C01",
+      "C01"
+    ],
+    "artSha256": "49fb55fa83e16036d511ce194b7c2d08e6e56b2bf6eb6fa95f5fab41972a0345",
+    "frontSha256": "ab395dc6781da10aa3f2f1e9d3f33cf3fd0c5b717678fb8d55b3aec434d0f05c"
+  },
+  {
+    "number": 15,
+    "pair": [
+      "C01",
+      "C02"
+    ],
+    "artSha256": "5c187f5750afe0055ecbd49ced004ac90d74cf4df37d8ebc4426babd2d50c59e",
+    "frontSha256": "73121212c90659a199e5da30965384bbc6d86cf9c244258fc4fd8deaaebafb66"
+  },
+  {
+    "number": 16,
+    "pair": [
+      "C01",
+      "C03"
+    ],
+    "artSha256": "636ed9cda450fabaadaa17187f4a585dfe75ea6207ae333055a1655a53ffc292",
+    "frontSha256": "8bade8dbf632f09d3ac07bb66a4001feb70bef8323561d46574c8c9af2959473"
+  },
+  {
+    "number": 17,
+    "pair": [
+      "C01",
+      "C04"
+    ],
+    "artSha256": "435e20be9b191cbcd7f3985daa277ec0816e0bfe9be2ac855d50b50788f0a308",
+    "frontSha256": "59c91348cfb0d96194d6617bd917e2a38b91387a2f52cdad2a941187f142559a"
+  },
+  {
+    "number": 18,
+    "pair": [
+      "C01",
+      "R01"
+    ],
+    "artSha256": "4a5df3cd53dbb6d54ba984db0b7641e9590392d913f6a0b411d9bb19224f96a9",
+    "frontSha256": "024ad4339a495ddfa8939cd7f7f506ac855d1c361ce9e528814e78b7ff085ebb"
+  },
+  {
+    "number": 19,
+    "pair": [
+      "C01",
+      "R02"
+    ],
+    "artSha256": "73b87de9967a8b6d74c2f40f6faf8ac49574c712873db0f0a62024594563ad94",
+    "frontSha256": "99e7ed749c0ff7ddc897ec115892ade092df848dbd13f97f1a4c70b9b72c7ee0"
+  },
+  {
+    "number": 20,
+    "pair": [
+      "C01",
+      "E01"
+    ],
+    "artSha256": "93febfe0ef70434caad655d21ccb53633af645960015206001409ed8a4df14b6",
+    "frontSha256": "44ad1c15154b2406d3776edc0131eb52c5a5eb1381baf320f24c78aa5e18f700"
+  },
+  {
+    "number": 21,
+    "pair": [
+      "C01",
+      "E03"
+    ],
+    "artSha256": "15e10384e63e4ac342e02c52ab189930c092383f5500d62feb3000cfdd22f331",
+    "frontSha256": "5f56bcb2f13ff60bb0a1e00547e675fc71b00776898e3b612b02a71dc15a99e3"
+  },
+  {
+    "number": 22,
+    "pair": [
+      "C01",
+      "L01"
+    ],
+    "artSha256": "3276e0e767480e049bc216923ffbaeea7674f44e19044905cea04f64e5a08ae2",
+    "frontSha256": "438eab054c15a7f4c59330e81df3ec797e8db43f747b1541dff33d5ba629d60f"
+  },
+  {
+    "number": 23,
+    "pair": [
+      "C01",
+      "L02"
+    ],
+    "artSha256": "ed7e4abef4bb3e3fc20ef0edc8d02eda0f6371f0b64a50c180fcbccc0fa958d5",
+    "frontSha256": "0723754dccb3fa2b9ede357e00b578a34a37a0149eeafb9d63f16ba91ff4c689"
+  },
+  {
+    "number": 24,
+    "pair": [
+      "C01",
+      "L03"
+    ],
+    "artSha256": "a1ff497296c8c714c097e7dd190d5e86eef663ee4fdb0777f43ccd2f165b047e",
+    "frontSha256": "922ac8e4e419de0f56a19ea9ad0c71d3a7e6b99e9543e5aeb62d325b9e3ee472"
+  },
+  {
+    "number": 25,
+    "pair": [
+      "C01",
+      "L04"
+    ],
+    "artSha256": "e6d49a10d8296274ba5ca3a75e8dd735c296eb8e45f62d485e702b1f8f43a6ec",
+    "frontSha256": "04e0d062a3bfbd43c081e5e5d4655058b055a103ea170cf518ece7e9ccf095cb"
+  },
+  {
+    "number": 26,
+    "pair": [
+      "C02",
+      "C02"
+    ],
+    "artSha256": "a3c2dafa5003fbdb76339924befddbf706c0b3de168303c3f34708e59430eb4a",
+    "frontSha256": "ceada214445de0b40cf2d6b57a457a6d6f3b127496c0a28776a7a26802fa7611"
+  },
+  {
+    "number": 27,
+    "pair": [
+      "C02",
+      "C03"
+    ],
+    "artSha256": "1b821bebd98664e2e080a8c712142f90c05f75294011b731857d1e9f402a5ebc",
+    "frontSha256": "cbb3676c85191150b762d15ff997ffa894e5c355c682a24ebcf1b58dad73dfb2"
+  },
+  {
+    "number": 28,
+    "pair": [
+      "C02",
+      "C04"
+    ],
+    "artSha256": "5595b8cadb61a1b1de321a52a2325d61a4c49baec7e1fa45e9423175dd3f0209",
+    "frontSha256": "f38ed8f93c6a91161eaab4100168957599322045688d55f8dd22390422594504"
+  },
+  {
+    "number": 29,
+    "pair": [
+      "C02",
+      "R01"
+    ],
+    "artSha256": "a6cdebab36746f6629c4d1a455847aafc5db748f3f106b68880d030d925c2793",
+    "frontSha256": "47d3894d0142a50d1564604b5aa5077aadfe523a645463fa1dc36f006fd624c0"
+  },
+  {
+    "number": 30,
+    "pair": [
+      "C02",
+      "R02"
+    ],
+    "artSha256": "bdef942e5cf7c1f8b1adae18c585ebf1213a4e9c2444db8ab67a386570f8c800",
+    "frontSha256": "a32517be5350d180981cc0fb704bbcd11030ce57ecfcd9761b1bed4090156cec"
+  },
+  {
+    "number": 31,
+    "pair": [
+      "C02",
+      "E01"
+    ],
+    "artSha256": "4cfdd2c092b3f19e2d2a148fde7c9251f947c9dd8680369bffdd14a37cecbd65",
+    "frontSha256": "57de895b664e7615fd9f544f0f3b7e9bfc14263a3538442e50d883c2ef88c9fa"
+  },
+  {
+    "number": 32,
+    "pair": [
+      "C02",
+      "E03"
+    ],
+    "artSha256": "80450b314e9b65a0fbe75d31ae2be9c985234c8c81b33db1d43c5f6f88432707",
+    "frontSha256": "8ae20ba345f1e7b54ea52fa2e51dd3a50048202c4d76b525a47e9c5c602321bc"
+  },
+  {
+    "number": 33,
+    "pair": [
+      "C02",
+      "L01"
+    ],
+    "artSha256": "2db7503f28a9478e0579d0dc84b7672141e171f705363da98d9ee61f81b835db",
+    "frontSha256": "f1fe0775becf144efb5374dd97865898a99be79aa207d0640fd7f447c1445cfa"
+  },
+  {
+    "number": 34,
+    "pair": [
+      "C02",
+      "L02"
+    ],
+    "artSha256": "76e34f2d27295f13d6776a2cb6e57895e933d9e30eb057be8b850b89f613647c",
+    "frontSha256": "71092e319264bc892d4ac75dbce6f0f9e3d4e9d496bfa28dc45a71e748c07ef1"
+  },
+  {
+    "number": 35,
+    "pair": [
+      "C02",
+      "L03"
+    ],
+    "artSha256": "c4c421bac6bf2ad3a9b107f759baed21323e083ed076b55d25800f5f7e317e06",
+    "frontSha256": "02f43dec4cd939afa3a820199f802111b5bd3ef0af430e75c8de092c6d041d8e"
+  },
+  {
+    "number": 36,
+    "pair": [
+      "C02",
+      "L04"
+    ],
+    "artSha256": "cfddc24a1b5f2895f0bc593183b95557c7196a34e07c213bba78089623ad76f5",
+    "frontSha256": "79d0bede6e8b83d22fde78b750aba5186fcca65e34e2feab09b8ee0924cdf9b0"
+  },
+  {
+    "number": 37,
+    "pair": [
+      "C03",
+      "C03"
+    ],
+    "artSha256": "0dd770a3226d9325662097e9ff1d751ef481d04c6931f43914967419bc47ff99",
+    "frontSha256": "17fcccac17b20a20779d7206fd548464d3e79cfc7786787e0ba1ff91c4ab86cc"
+  },
+  {
+    "number": 38,
+    "pair": [
+      "C03",
+      "C04"
+    ],
+    "artSha256": "b66c239556a57c18cdc4be5338249b531d7dcaf703ab61bdb288937d72e2360e",
+    "frontSha256": "1699fa3d1d64a076072d112051ed1e0d4ee152c5ee541a34d3ecc3c660f205b5"
+  },
+  {
+    "number": 39,
+    "pair": [
+      "C03",
+      "R01"
+    ],
+    "artSha256": "9318b7a4b9804d0818535c32f2d7cbf88982265dbded049a533848f19e5d9dc3",
+    "frontSha256": "42cf7660b4760ee4f8b2e7511bdc125a20ebf01235a087a7974385920f1cf140"
+  },
+  {
+    "number": 40,
+    "pair": [
+      "C03",
+      "R02"
+    ],
+    "artSha256": "1ba90caea1882b57c17143e00658f47229b42d10105ab7ceef24d047b6ff3319",
+    "frontSha256": "7531437be3f29060a2f6b0ac0e449dfcbb5be61e453d80ef101fc99a249c4e86"
+  },
+  {
+    "number": 41,
+    "pair": [
+      "C03",
+      "E01"
+    ],
+    "artSha256": "28854e26cd4a93894c3b4298f59fb1ce773c545aef7ae3f58338f001e94b1a50",
+    "frontSha256": "b8b98ab58387abca1ca3e5b4bd648a3673b9046472d597dd95876de0fc15c88d"
+  },
+  {
+    "number": 42,
+    "pair": [
+      "C03",
+      "E03"
+    ],
+    "artSha256": "3ce09f6463714b6ca6a40e6219f3751e8bc19f0ba3fcd6922809420eb3fadb6b",
+    "frontSha256": "03edd175162d18a0497d86e01efe193a15b74d789488da25e0b922ece38eaba5"
+  },
+  {
+    "number": 43,
+    "pair": [
+      "C03",
+      "L01"
+    ],
+    "artSha256": "860f4797abe0b9f62aafc8b9590ae3185fcddafe5ef9f5968ebfb2b39d5efc7e",
+    "frontSha256": "87a2019c33dd3c16ae37e966aec8f1afcd4bbee7cb03d07f25086d5136f84ff9"
+  },
+  {
+    "number": 44,
+    "pair": [
+      "C03",
+      "L02"
+    ],
+    "artSha256": "7cd34677487ee98c3c5dac734a5ce3920f18183c47687d7102e5373810e1582c",
+    "frontSha256": "911a6c00d4117f72292a90faddaf6505731c98e946c1814e88bcbecd76e5c82b"
+  },
+  {
+    "number": 45,
+    "pair": [
+      "C03",
+      "L03"
+    ],
+    "artSha256": "6ccdd04dbc021166b39730102a42bb77e1d2fcf3bf4fdc0134323e8eb51ff203",
+    "frontSha256": "c10bccd1fd8de4398765c20845f5f2ea31120bb7211af9549ce3b50297d42539"
+  },
+  {
+    "number": 46,
+    "pair": [
+      "C03",
+      "L04"
+    ],
+    "artSha256": "0328b47a73395191682194ba8b40ffc5705578e3ef1e43150b389918de7b4179",
+    "frontSha256": "ef38f9d687f385bac3253d801e3af8790bf4ac6969ee8f05faa72cfb1f013b83"
+  },
+  {
+    "number": 47,
+    "pair": [
+      "C04",
+      "C04"
+    ],
+    "artSha256": "6c443069952fe0e790f00da7e7adabaa97da6a911f52d64a6cd0bc66635a8fae",
+    "frontSha256": "73752ae9feb9c99159bc34e8ed740f48af9683f90e6d6c3d82131db12c620bdb"
+  },
+  {
+    "number": 48,
+    "pair": [
+      "C04",
+      "R01"
+    ],
+    "artSha256": "cccea6659acd30286ed64c831adf0aad2a86bc3fdd949330305832e90a98bdf3",
+    "frontSha256": "e00d39b7da26e7406fd80018124bbc4b50ac52dfbc6acde707be3ca17d97a61d"
+  },
+  {
+    "number": 49,
+    "pair": [
+      "C04",
+      "R02"
+    ],
+    "artSha256": "152ca7bd6d125c852fb5bb28cb37bc68039e92fb66877a7715c381a6eb81d1dd",
+    "frontSha256": "9ab0f5fe350609d64131cd23a6915fabfb48337f7fc55f481c1efef5fdfe9cbd"
+  },
+  {
+    "number": 50,
+    "pair": [
+      "C04",
+      "E01"
+    ],
+    "artSha256": "866ff15efda1a6771348b80886041369396945b12edd85d99539bde221f8ed11",
+    "frontSha256": "084dcc4c81cad25240bc94810a60840b4d096fe72f54d24e17162ab9cb905a0d"
+  },
+  {
+    "number": 51,
+    "pair": [
+      "C04",
+      "E03"
+    ],
+    "artSha256": "3d70c51812fdf01b3b7b1919ff0d58904869c58fb03e22d0704f71ebfe82a3f6",
+    "frontSha256": "0c9ed31612833f703c3af774efd845cade9636d048c1d40c8d74633b4d26bf62"
+  },
+  {
+    "number": 52,
+    "pair": [
+      "C04",
+      "L01"
+    ],
+    "artSha256": "1770a97fdb0692730f672f2f3c3c9ff2100c61ce41b38c2073dc65998883f70c",
+    "frontSha256": "451e9eca310255d091ab14b3c85e3ad1151ecf1614a2f55394c5642ba6d454a7"
+  },
+  {
+    "number": 53,
+    "pair": [
+      "C04",
+      "L02"
+    ],
+    "artSha256": "58d4146cbde22c21538f7c800fd8f284a86b71e4f0d904bdb7d5b952065f10e3",
+    "frontSha256": "74b275592653f34c3365bc53750ac70408ae1b30403534ecde9ec1682d4b95c6"
+  },
+  {
+    "number": 54,
+    "pair": [
+      "C04",
+      "L03"
+    ],
+    "artSha256": "440005069f6800b2c4012cf3109498a53a291e740ec349e75a501c180cc24603",
+    "frontSha256": "0101778ca76e0f6e14ce82948d79be223d4b53c9c017fdfb67a0d388f4a5f37a"
+  },
+  {
+    "number": 55,
+    "pair": [
+      "C04",
+      "L04"
+    ],
+    "artSha256": "78a156364d2d1c5ef76b9dc1798ac769fb3db7621a95eb47412a070deb30efaf",
+    "frontSha256": "b17ebc726a2ffd83ceb1e3c35efcde92e3481ba3e00a89b6e66871d6456e4f51"
+  },
+  {
+    "number": 56,
+    "pair": [
+      "R01",
+      "R01"
+    ],
+    "artSha256": "d31ed0a505fd345428fe1282b210ba94b066a055d843672094251dbe589e84cc",
+    "frontSha256": "4f9c6b0abe284d9ea6376c1b8d8477eb9033f11bc8f19683fc281367b4bf5c43"
+  },
+  {
+    "number": 57,
+    "pair": [
+      "R01",
+      "R02"
+    ],
+    "artSha256": "5578e86a07ac18dda6193a783dfbc4ef0b5c4c1b8514bfba1465aadaac5afc96",
+    "frontSha256": "dadfe94f1536d1b7df00c3017ef6c6983526042401cc878deef940c69cbbbf3a"
+  },
+  {
+    "number": 58,
+    "pair": [
+      "R01",
+      "E01"
+    ],
+    "artSha256": "1369b8e359ac630b27702b1b73d1457bf858a910616a7ce5ffc36181ccac47ad",
+    "frontSha256": "a45c214e7458e4a3ba1269f5dcdb65237cc5592a866f565a8734f33c04e192d9"
+  },
+  {
+    "number": 59,
+    "pair": [
+      "R01",
+      "E03"
+    ],
+    "artSha256": "a0c3579b3e81f233c27e1bdf9704fd07cfbc8fb70b7014da2897aeb5671b8ceb",
+    "frontSha256": "1479ce35f21efb8449bc5957adafc68c54ab084ec0ac54e7c6f8b2d0beafa34e"
+  },
+  {
+    "number": 60,
+    "pair": [
+      "R01",
+      "L01"
+    ],
+    "artSha256": "953fa5a7001872efacc21aa463754d5610db242f220438b59bfed6955f20fc9c",
+    "frontSha256": "c7e42d1050f5782949d22758dfffdab636caaf94b6ed96b55ce41ee38c898013"
+  },
+  {
+    "number": 61,
+    "pair": [
+      "R01",
+      "L02"
+    ],
+    "artSha256": "17b8a6bacaf16a30cd892ed8e91bd399c3f502232f6301d434e75ef621e82f09",
+    "frontSha256": "bbbcf309922b8e0cb9779f85349891b34c9bb690d74bec2c26b361da742915e6"
+  },
+  {
+    "number": 62,
+    "pair": [
+      "R01",
+      "L03"
+    ],
+    "artSha256": "22ea28543783f2b1f41304200148a31acde0f5fb293bd9005fb95d70df21e94a",
+    "frontSha256": "124a2ff922e9103190f3fc7a0c0ce3a96507ae84635673ec4fd1ed720de20664"
+  },
+  {
+    "number": 63,
+    "pair": [
+      "R01",
+      "L04"
+    ],
+    "artSha256": "5100e91bec904f72182d2eacf60f419837ecdf7398c90ef081c89fbef427f02e",
+    "frontSha256": "9cc879d019492b73d1ee33262d56755013fc5c94e90e3501c8347b42df4af4e0"
+  },
+  {
+    "number": 64,
+    "pair": [
+      "R02",
+      "R02"
+    ],
+    "artSha256": "7ac3b59b51829c8ccfa3b7445bf3456cf7c50369ebb2e8db8bac20197aa42b94",
+    "frontSha256": "2550ca6838164aa519f895e000fcc65f1b7d98c46c05cc390bcd2187591742cd"
+  },
+  {
+    "number": 65,
+    "pair": [
+      "R02",
+      "E01"
+    ],
+    "artSha256": "75fe2347ce62fe5ebd29364dee0cdc22740a0fe8dd9dc37af02a80d8c6e6fe23",
+    "frontSha256": "35aa5ce0e1f3b5505cf4b1014df0574d5421baea0812a92a2ec86a764a4f9111"
+  },
+  {
+    "number": 66,
+    "pair": [
+      "R02",
+      "E03"
+    ],
+    "artSha256": "01cca8d47a84e904b14d35b400b9b8f3e570c2af9f824e0487cbf09fbdbda100",
+    "frontSha256": "0cda1d73124f95a8325133bc9ffe3cda912a5011be951b044c91f4f1ac9f8bb6"
+  },
+  {
+    "number": 67,
+    "pair": [
+      "R02",
+      "L01"
+    ],
+    "artSha256": "9366e3eb1fe22ffa01ba5ad0cb70bea378acf2d5bb3c973e407d1fafa56e8351",
+    "frontSha256": "67d0b48a666cdddf4246b75c4784337a62ed64384ae371657218e6ff207bd08d"
+  },
+  {
+    "number": 68,
+    "pair": [
+      "R02",
+      "L02"
+    ],
+    "artSha256": "a01d9c5f1afc314a5102ed2fb3c0fba54dba9dd384fb44868a6ed7faedaf24ce",
+    "frontSha256": "b21d81bb010124bce924fcd37fe8965df994a6e4e846df1522883a22e4780dbd"
+  },
+  {
+    "number": 69,
+    "pair": [
+      "R02",
+      "L03"
+    ],
+    "artSha256": "caaa3b802c8a741b9c73639f29c75a84eda5f9384e62b3d8e15794a55894f1a8",
+    "frontSha256": "7591d44cbb6fd2708a52ed341e6c9cdce1af91b5561ba2697898f55957a1a597"
+  },
+  {
+    "number": 70,
+    "pair": [
+      "R02",
+      "L04"
+    ],
+    "artSha256": "143d4240f2cf64ed67072a849e23de0c1b80f3b4abf2f2d4015be1b20cd77fcd",
+    "frontSha256": "5a1b38e8e23b4fde6a965a5bf9e28710e9c01308030f47b5886ac2e4b3abf326"
+  },
+  {
+    "number": 71,
+    "pair": [
+      "E01",
+      "E01"
+    ],
+    "artSha256": "cc55969d7a2d780de3aa7c5da7c6dfdde7e8969aba012d03ac7348ee7ba8a35f",
+    "frontSha256": "d384294b822ade7fc2f6347d7bc1934876f54962de0a416e8066c30cbed567c4"
+  },
+  {
+    "number": 72,
+    "pair": [
+      "E01",
+      "E03"
+    ],
+    "artSha256": "0d861f8f82c6d9002951b0f1dd410b275d0de9334361e1a081b9e49a71f6ed5e",
+    "frontSha256": "022f88b7a6a9c7be2c9c5841c942032022330d347b31fcc9139401ffcd7546fb"
+  },
+  {
+    "number": 73,
+    "pair": [
+      "E01",
+      "L01"
+    ],
+    "artSha256": "dab10ec858888f0f428dbf9db5fc24a3ad5665becd2403bef4da61513bcee992",
+    "frontSha256": "cf783747bd5ac5875807557a64e9a5605c4c3efdaafbaed7ff2a2db35a61c263"
+  },
+  {
+    "number": 74,
+    "pair": [
+      "E01",
+      "L02"
+    ],
+    "artSha256": "f53a090b273ead617eab78129bd6d8746b6a4108bf0990a71e94c8c78a429628",
+    "frontSha256": "98b0b071b94963000170eaefa397d8b6e7e7dd3a4628c6477452616bef868ad6"
+  },
+  {
+    "number": 75,
+    "pair": [
+      "E01",
+      "L03"
+    ],
+    "artSha256": "60163e8517ecb92dae2a66c99a917a49e01356f624ec7d4dcbbdb74ec0382873",
+    "frontSha256": "e116cf7ebbe449dbdb5fef73f6100d7e05fe842ee44046d2c96a5a9b209f4ee7"
+  },
+  {
+    "number": 76,
+    "pair": [
+      "E01",
+      "L04"
+    ],
+    "artSha256": "c50be89e6e9cf81195e6fa3913d1e2edf394f6139678e1493f4aaa1f216bb1b1",
+    "frontSha256": "5110965db764d9da90a0b1534f48e6e8bd2271959ab2d6737de001fd200752b8"
+  },
+  {
+    "number": 77,
+    "pair": [
+      "E03",
+      "E03"
+    ],
+    "artSha256": "9201465ca7e822a0938f579ab4e6f7d9a5f252d7d84d323fb9751450dbe4bae8",
+    "frontSha256": "08286003b105265add01ad89bfd18c176dcf084fe002cedfc54bd4af6683cfec"
+  },
+  {
+    "number": 78,
+    "pair": [
+      "E03",
+      "L01"
+    ],
+    "artSha256": "80e6c760267cad859e404cc490330fa4be9c70a0183402d0097454d6873af61d",
+    "frontSha256": "55c838613012d7fa4dcf464f2c13895aede7174850d56708e8a3c82c0b4a2d07"
+  },
+  {
+    "number": 79,
+    "pair": [
+      "E03",
+      "L02"
+    ],
+    "artSha256": "49502257f5c57549f12e5de79193e20c0171eb2864c54ea672e5347bcb64d662",
+    "frontSha256": "6885c441e0dff7d5a03dc6bda2373217e18e4a0a653a44934437f06673c92b2a"
+  },
+  {
+    "number": 80,
+    "pair": [
+      "E03",
+      "L03"
+    ],
+    "artSha256": "d52111083f7f1b2be8f8f07842c1ee85cc213c2d222614ad5a920286f5d896b7",
+    "frontSha256": "1189d033bea1ed5619ab69aba3a07cffbe71c90e071a9e3df8eae550b717885b"
+  },
+  {
+    "number": 81,
+    "pair": [
+      "E03",
+      "L04"
+    ],
+    "artSha256": "d0482daed4f81eaf973f8e35fd53a7642a3494da4ce02ea2836839b53843f914",
+    "frontSha256": "03f2daa18ab3e099ed262ed7a1c43af5e1e9e4227cc63d2938b7a7011def3c6b"
+  },
+  {
+    "number": 82,
+    "pair": [
+      "L01",
+      "L01"
+    ],
+    "artSha256": "d598b76c84921ce6bff546b04da74659a65ca3ffa86f66e02ff8aa2a96a4a556",
+    "frontSha256": "83faf0f0d6eb1645f7bb47ef2d96561f88e7b41e0b370c4f8a1a6a369d712d24"
+  },
+  {
+    "number": 83,
+    "pair": [
+      "L01",
+      "L02"
+    ],
+    "artSha256": "d29137d0b775c6af94114f74bfe954eef3c293405c13999d1a617664ed7ae1e4",
+    "frontSha256": "52ef25640c43bd01ada59109e68ef253a5ffc8350cdf649fb5888fc7d6635dcb"
+  },
+  {
+    "number": 84,
+    "pair": [
+      "L01",
+      "L03"
+    ],
+    "artSha256": "f34f7897de43e67ab2690cf565d99d4ab9a29ce87109836df2f7ce40671b40fd",
+    "frontSha256": "0656b00821aecdc1793a19f00848dff97a06339582b65abc53c5b8d375395b5f"
+  },
+  {
+    "number": 85,
+    "pair": [
+      "L01",
+      "L04"
+    ],
+    "artSha256": "1b09d2dd62c39bd77a5c33a52ee1aff46eea78fdec4795b8c9c5c089adefb398",
+    "frontSha256": "2d598a1506aa49a0cfabdea62742c969d1c538286077dd637ca800ccd12dbf2e"
+  },
+  {
+    "number": 86,
+    "pair": [
+      "L02",
+      "L02"
+    ],
+    "artSha256": "22c624da4388ed5495146259ecadf4dfac70ee89f109ddbf1b9e6c3e435c13a6",
+    "frontSha256": "44ca0a864b2ecda1cc6de6358a66d6423ecc5af490711e5302de74437fa550db"
+  },
+  {
+    "number": 87,
+    "pair": [
+      "L02",
+      "L03"
+    ],
+    "artSha256": "ef2e8a6d0a316a3500f8e7652093af88ff3b5b1bf4902c39d19494db1b645ab6",
+    "frontSha256": "eeb5464da0cd53d011429bc39310f1e9641d7ab67f9d5897e0d8d867afe35f57"
+  },
+  {
+    "number": 88,
+    "pair": [
+      "L02",
+      "L04"
+    ],
+    "artSha256": "72f1ad38d9c7969a6c9d7cbc54532695d21607f20f028e4314e83e4c1f979f54",
+    "frontSha256": "4e1d047847bbe4c7be45fe4a5048ccb618ce1a0f996af158cdf8b9e8e8edae22"
+  },
+  {
+    "number": 89,
+    "pair": [
+      "L03",
+      "L03"
+    ],
+    "artSha256": "6c60b6cd8725d9c69290c98e5b82184102f4c80749542651726098621a651580",
+    "frontSha256": "e09fe976dfbde820ca8f60e795bab031221541cb851b596e707b59051327e38b"
+  },
+  {
+    "number": 90,
+    "pair": [
+      "L03",
+      "L04"
+    ],
+    "artSha256": "7148140a7d19d23ba33af1f38bcdf009ec53411e28c8790401efba94d43d3f72",
+    "frontSha256": "5c269d80ad79f1fd647129c1c00ea3fd29ce674a4fd93139fed065348047afaf"
+  },
+  {
+    "number": 91,
+    "pair": [
+      "L04",
+      "L04"
+    ],
+    "artSha256": "6c53890b0637fd49ef91fe2478f51c78c73714fe4ce60c035f2dceb41054872d",
+    "frontSha256": "1f84287e47c763d24188bd63b7c132640db4937d809ff675295182b086bb3649"
+  }
+]
