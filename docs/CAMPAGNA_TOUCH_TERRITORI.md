@@ -43,5 +43,19 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato; struttura 3D, percorsi, animazioni, collegamento e collaudo da realizzare.
 
-## Altri 9 territori
+## Ombra — Castello dei segreti (concept approvato)
+
+- All'esterno del castello si trovano i due guardiani d'ingresso: entrambi devono essere sconfitti prima che il portone si apra. Sono due dei nove sfidanti canonici, non incontri aggiuntivi.
+- All'interno si esplorano sette sfidanti tra stanze, saloni, sotterranei, porte e passaggi nascosti, scegliendo fisicamente i percorsi con tap; niente avatar. Il giocatore può tornare alle stanze precedenti e scoprire bauli e segreti. Nona vittoria distinta: si sblocca il percorso verso la sala del trono del boss, prima nascosta. Toccare il boss apre la battaglia ufficiale.
+- I fasci di luce possono valorizzare la scoperta dei passaggi; meccanica precisa, planimetria, bauli, risorse grafiche e animazioni da definire e collaudare.
+
+**Stato:** concept approvato, grafica 3D, percorso, runtime e collaudo da realizzare.
+
+## Segreti trasversali a tutti i territori (criterio approvato)
+- In ogni ambientazione esistono luoghi segreti da scoprire tramite indizi nel diario illustrato oppure mappe nascoste da trovare durante l'esplorazione. Non mostrarli come caselle o icone già visibili all'inizio.
+- Consentire di tornare successivamente nei territori e seguire gli indizi, anche con abilità delle Madri acquisite più avanti quando previsto dalle regole esistenti. Diario e mappe persistono; nessun azzeramento dei progressi.
+- I segreti sono distinti dai nove incontri obbligatori del territorio e non aggiungono requisiti arbitrari al boss. Definire disposizione, indizi, ricompense e condizioni specifiche per ciascun territorio; non inventare un'economia parallela.
+- Per i percorsi ramificati usare le vittorie distinte effettivamente persistite (prima stella di ogni incontro), non il massimo indice di livello o il numero di bauli, per sbloccare il boss. L'eventuale ordine non lineare va raccordato alla progressione e alle ricompense esistenti senza indebolire i controlli.
+
+## Altri 8 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
