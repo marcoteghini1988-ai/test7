@@ -47,3 +47,13 @@ export function starterMotherStrategicTimers(id){
  return Object.freeze({[short]:earliest,[middle]:median,[long]:210});
 }
 export const starterMotherPotential=p=>Math.round(p.maxHp*p.attackPower/(1-p.defensePercent/100));
+
+// Decisione approvata: la singola Madre iniziale dedicata. Non attivare
+// prima del modello 3D coerente e del bilanciamento esplicitamente rinviato.
+export const APPROVED_STARTER_MOTHER=Object.freeze({
+ id:'trailforge',name:'Trailforge',elementId:'metallic',rarita:'Comune',
+ starterOnly:true,boss:false,preBoss:false,attacks:1,
+ approval:'2d-reference-approved',playable:false,model3d:null,
+ maxHp:null,attackPower:null,defensePercent:null,componentBaseSeconds:null,
+ reference:Object.freeze({card:'docs/riferimenti-carte/trailforge/carta-common-en.png',concept:'docs/riferimenti-carte/trailforge/concept.png',views:'docs/riferimenti-carte/trailforge/fronte-retro.png'})
+});

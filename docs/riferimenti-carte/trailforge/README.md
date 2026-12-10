@@ -1,0 +1,2 @@
+# Trailforge — riferimento artistico approvato
+Madre iniziale comune, Metallo, attacco singolo, distinta dalle macchine pre-boss e da tutte le Madri dei Boss. Tre originali approvati: concept, viste fronte/retro, carta inglese con valori non definiti. Nessun valore inventato, nessun modello 3D procedurale non approvato. Non sostituisce ancora il modello giocabile: richiede nuova geometria coerente e collaudo visivo, attacco definitivo e bilanciamento.
