@@ -1,5 +1,5 @@
 import {characterByNumber} from './launchCharacters.js';
-import {isElementalCounterSpec} from './counterElementalCards.js';
+import {isElementalCounterSpec,IMPLEMENTED_REMAINDER_COUNTER_CARDS} from './counterElementalCards.js';
 import {isScythe,shearLines} from './windShear.js';
 import {ARK_CHARGES} from './capacitorArk.js';
 import {legendaryNebula,nebulaLines} from './nebulaShield.js';
@@ -30,9 +30,9 @@ import {ARK_ACTIONS} from './arkEngine.js';
 // Revisione dei testi dei fronti approvati; la progressione ha dati separati.
 export const SIMPLE_RULES_REVISION='simple-effects-v2-traps';
 export const EFFECT_TYPES=Object.freeze(['launchCharacter',
- 'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter',
+ 'power','pierce','multishot','protect','dodge','repair','regenerate','counter','elementalCounter','counterRemainder',
  'weaken','disarm','cleanse','exchange','recover','charge','energy','terrain','elementalTerrain','trap',
- 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
+ 'bypass','deployMachine','plannedWeapon','siphonStrike','fusion','shipFusion','blueprint','systemModifier','fieldReset','dismantle','approvedStrategy','guardianCombo','aurora','lince','prisma','corvo','falco','manta','shark','nebula','storm','royal','obsidian','ark'
 ]);
 const PARTS=['engine','weapons','command','generator','bridge'];
 const LABELS={engine:'i Motori',weapons:'le Armi',command:'la Centralina',generator:'il Generatore',bridge:'la Plancia'};
@@ -67,19 +67,19 @@ export const SIMPLE_RULES=Object.freeze([
  'Con uno o nessun supporto, la scelta è automatica. Se i 30 secondi scadono prima della scelta, l’attacco non parte: le altre carte valide si risolvono, poi inizia il turno avversario.',
  'Il Sacrificio volontario può essere preparato senza consumare una delle tre carte. Si esegue alla risoluzione solo se il supporto possiede ancora almeno l’80% degli HP; il danno applica i limiti esistenti.',
  'Una Trappola contro i Terreni annulla il prossimo Terreno avversario prima che si attivi. Il Terreno precedente resta; entrambe le carte usate vanno negli scarti.',
- 'Interdizione di Fusione è una Trappola coperta: si rivela alla giocata di una Carta Navicella Fusione nemica, la annulla e la manda agli scarti. Il supporto non cambia e non viene consumato uno dei due usi Fusione.',
+ 'Interdizione di Fusione è una Trappola coperta: si rivela alla giocata di una Carta Fusione Macchina nemica, la annulla e la manda agli scarti. Il supporto non cambia e non viene consumato uno dei due usi Fusione.',
  'Se hai più Trappole con lo stesso annullamento, ne scatta una sola. Le altre restano coperte.',
  'Dopo un Terreno annullato, le altre carte scelte che il Terreno rimasto impedisce tornano in mano.',
  'Il Cannone della Memoria Stellare (Fuoco) si attiva per un turno: 10 HP base, +10 per ogni tua carta Strategia negli scarti. Almeno una Energia Fuoco nei tuoi scarti raddoppia il totale una sola volta; gli scarti avversari non contano.',
  'Le due posizioni di supporto si sbloccano avanzando nella campagna: una nave madre e fino a due carte-navicella scelte nell’Hangar indipendentemente dalla madre.',
  'I componenti interni non sono più bersagli distruttibili: carte Sabotaggio e Amplificazione ne modificano temporaneamente sincronizzazione, Armi, energia e comandi tattici.',
- 'Una Carta Navicella Fusione Leggendaria nel mazzo da 40 unisce un modello L5 al supporto L5 scelto nell’Hangar. Ogni slot supporto si può fondere una sola volta.',
+ 'Una Carta Fusione Macchina Leggendaria nel mazzo da 40 unisce un modello L5 al supporto L5 scelto nell’Hangar. Ogni slot supporto si può fondere una sola volta.',
  'La nave fusa conserva gli HP attuali, gli HP massimi e le ferite del supporto scelto. Acquisisce l’elemento e la passiva della nave della carta Fusione, senza sommare HP o occupare nuovi slot.',
  'Le Carte Energia occupano una giocata. Ogni carta aggiunge da 1 a 4 cariche secondo la rarità a una pila senza limite; una sola abilità elementale per nave consuma da 1 a 4 cariche dello stesso elemento.',
  'Attacco ed Effetto Elementale sono alternativi: entrambi sostituiscono l’attacco normale di quel turno, e non creano un colpo aggiuntivo.'
 ]);
 export const isCharacterCard=card=>card?.kind==='character'||card?.sottotipo==='Personaggio'||/Personaggio/i.test(card?.category||'');
-export const isTrapCard=card=>card?.effectSpec?.type==='trap'||
+export const isTrapCard=card=>card?.effectSpec?.type==='trap'||card?.effectSpec?.type==='counterRemainder'&&card.counterMode==='covered'||
  card?.effectSpec?.type==='lince'&&card.effectSpec.action==='false-trail'||
  card?.effectSpec?.type==='prisma'&&card.effectSpec.action==='false-reflection'||
  card?.effectSpec?.type==='corvo'&&card.effectSpec.action==='return-echo'||
@@ -96,9 +96,16 @@ export function validateEffectSpec(spec){
  if(spec.type==='launchCharacter')return Number.isInteger(spec.number)&&characterByNumber[spec.number]?null:'Personaggio non valido';
  if(!EFFECT_TYPES.includes(spec.type))return 'Effetto non supportato: '+spec.type;
  if(spec.type==='elementalCounter')return isElementalCounterSpec(spec)?null:'Counter elementale non valida';
+ if(spec.type==='counterRemainder'){
+  // Only exact registered, actually playable Counter definitions qualify.
+  // Reject invented values, extra keys, missing values and unknown families.
+  const keys=Object.keys(spec);
+  return IMPLEMENTED_REMAINDER_COUNTER_CARDS.some(c=>keys.length===Object.keys(c.effectSpec).length&&
+   keys.every(k=>Object.hasOwn(c.effectSpec,k)&&Object.is(c.effectSpec[k],spec[k])))?null:'Counter non valida';
+ }
  if(spec.type==='approvedStrategy'){
   const numbers=[...Array.from({length:12},(_,i)=>i+1),14,...Array.from({length:20},(_,i)=>i+21)];
-  if(!numbers.includes(spec.number)||
+  if(!numbers.includes(spec.number)&&spec.number!=='inherit-robot-turns'||
    ([34,35,36,37,38].includes(spec.number)&&(!integer(spec.tier,1,4)||
     (spec.number!==38&&!['weapons','defenses','traps','character'].includes(spec.zone)))))
    return 'Strategia numerata non valida';
@@ -111,7 +118,7 @@ export function validateEffectSpec(spec){
  if(spec.type==='blueprint'&&!/^nx-[a-z0-9]+-[0-9]{2}$/.test(spec.code||''))return 'Codice di scheda esclusiva non valido';
  if(spec.type==='energy'&&(!Object.hasOwn(FLEET_ELEMENTS,spec.elementId)||
    !integer(spec.charges,1,4)||Object.keys(spec).length!==3))return 'Energia elementale non valida';
- if(spec.type==='shipFusion'&&(!/^(N00|[CREL][0-9]{2})$/.test(spec.shipId||'')||Object.keys(spec).length!==2))return 'Navicella Fusione non valida';
+ if(spec.type==='shipFusion'&&(!/^(N00|[CREL][0-9]{2})$/.test(spec.shipId||'')||Object.keys(spec).length!==2))return 'Fusione Macchina non valida';
  if(spec.type==='aurora'&&!Object.values(AURORA_ACTIONS).includes(spec.action))return 'Azione Voltillery non valida';
  if(spec.type==='lince'&&!Object.values(LINCE_ACTIONS).includes(spec.action))return 'Azione Lince non valida';
  if(spec.type==='prisma'&&!Object.values(PRISMA_ACTIONS).includes(spec.action))return 'Azione Vespa non valida';
@@ -140,6 +147,10 @@ export function validateEffectSpec(spec){
   !integer(spec.attackPercent,0,16)||!integer(spec.defensePercent,0,16)||
   spec.attackPercent===0&&spec.defensePercent===0))return 'Terreno elementale non valido';
  if(spec.type==='trap'&&(spec.action!=='cancel'||!['terrain','shipFusion'].includes(spec.trigger)))return 'Trappola non supportata';
+ if(spec.type==='guardianCombo'&&(!Array.isArray(spec.summons)||spec.summons.length!==(spec.mythic?10:3)||
+  new Set(spec.summons.map(m=>m.element)).size!==spec.summons.length||
+  spec.summons.some(m=>!FLEET_ELEMENTS[m.element]||!integer(m.attackPower,1,1000))||
+  spec.energyCost!==0||spec.nominalDamage!==spec.summons.reduce((n,m)=>n+m.attackPower,0)))return 'Evocazione dei Guardiani non valida';
  if(spec.type==='siphonStrike'&&(spec.sacrificePercent!==20||
   !['split','each'].includes(spec.distribution)||Object.keys(spec).length!==3))
   return 'Scarica Sifone non valida';
@@ -242,7 +253,7 @@ export function describeEffect(card,level=1){
  const repeat=character?'Per 2 tuoi turni: ':'';
  const duration=character?'2 turni avversari':turns(s.turns);
  switch(s.type){
-  case 'elementalCounter':return card.descriptionIt;
+  case 'elementalCounter':case 'counterRemainder':return card.descriptionIt;
   case 'power':return repeat+'Aggiunge '+s.amount+' potenza al tuo attacco.';
   case 'pierce':return repeat+'Il tuo attacco ignora '+s.amount+' '+(s.amount===1?'protezione':'protezioni')+' sui componenti.';
   case 'multishot':return repeat+'Il tuo attacco colpisce fino a '+s.targets+' componenti diversi.';
@@ -267,9 +278,10 @@ export function describeEffect(card,level=1){
   case 'terrain':return TERRAIN_EFFECT_TEXT[s.code]+' Vale per entrambi i giocatori per 3 round.';
   case 'elementalTerrain':return card.description||'Terreno elementale permanente: '+FLEET_ELEMENTS[s.elementId].name;
   case 'trap':return s.trigger==='shipFusion'?
-   'Trappola coperta. Annulla la prossima Carta Navicella Fusione giocata dall’avversario: la carta viene scartata e il supporto resta invariato.':
+   'Trappola coperta. Annulla la prossima Carta Fusione Macchina giocata dall’avversario: la carta viene scartata e il supporto resta invariato.':
    'Trappola coperta. Annulla il prossimo Terreno giocato dall’avversario.';
   case 'bypass':return 'Permette di superare supporti e macchine per colpire un solo componente della madre. Difese e Trappole restano valide.';
+  case 'guardianCombo':return 'Evoca '+s.summons.length+' Madri indipendenti: un unico attacco combinato da '+s.nominalDamage+' HP nominali, senza Energia.';
   case 'siphonStrike':return siphonAttackDescription(s);
   case 'plannedWeapon':return card.effectProposed;
    case 'deployMachine':{

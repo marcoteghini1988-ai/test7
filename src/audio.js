@@ -1,3 +1,5 @@
+import {playRemainderCounterSound} from './overhaul/counterRemainderAudio.js';
+import {playUtilityCueOnBus} from './overhaul/cardUtilityAudio.js';
 import {triphaseSamples,TRIPHASE_SAMPLE_RATE} from './triphaseAudio.js';
 import {synthesizeEarthSound} from './earthAudio.js';
 import {startLightBuffer} from './lightAudio.js';
@@ -460,6 +462,8 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
     const pitchFactor = Math.pow(2, (Number(pitchSemitones) || 0) / 12);
     const applyPitch = (freq) => freq * pitchFactor;
 
+    if(playUtilityCueOnBus(audioCtx,sfxGainNode||audioCtx.destination,type,{pitch:pitchFactor,volume:level,pan,timeScale}))return;
+    if(playRemainderCounterSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playCounterVfxSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playIceWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playWaterWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;

@@ -1,3 +1,4 @@
+import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Progressione ufficiale: nessun livello numerico per le carte navicella.
 // I vecchi livelli restano SOLO una proiezione tecnica per il motore legacy.
 import {shipMaxLevel} from './progression.js';
@@ -19,7 +20,8 @@ export const rarityIndex=rarity=>SHIP_RARITIES.indexOf(rarity);
 export const nextShipRarity=rarity=>SHIP_RARITIES[rarityIndex(rarity)+1]||null;
 export function nativeMotherRarity(shipId){
  if(typeof shipId!=='string')return null;
- return ({N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
+ const encounter=campaignEncounterMotherById(shipId);if(encounter)return encounter.rarity;
+ return ({S:'Comune',N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
 }
 export const nativeSupportRarity=definition=>definition?.rarita||null;
 export function rarityUnlockedAtSector(sector){
@@ -40,6 +42,8 @@ export function rarityEvolutionCost(kind,rarity){
 // Quattro fasce strategiche, non venti livelli visibili. Massima rarità
 // significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
+ const encounter=campaignEncounterMotherById(shipId);if(encounter)return rarity===encounter.rarity?1:null;
+ if(/^S0[123]$/.test(shipId))return rarity==='Comune'?1:null;
  const max=shipMaxLevel(shipId);
  if(!max||!isShipRarity(rarity))return null;
  const index=rarityIndex(rarity);
@@ -47,6 +51,8 @@ export function combatLevelForRarity(shipId,rarity){
   Math.max(3,Math.round(max*.7)),max][index];
 }
 export function rarityFromLegacyLevel(shipId,level){
+ const encounter=campaignEncounterMotherById(shipId);if(encounter)return encounter.rarity;
+ if(/^S0[123]$/.test(shipId))return 'Comune';
  const natural=nativeMotherRarity(shipId),max=shipMaxLevel(shipId);
  if(!natural||!max)return null;
  const n=Number.isInteger(level)?Math.max(1,Math.min(max,level)):1;
@@ -60,6 +66,7 @@ export function legendaryMotherCombatStats(shipId='L04'){
 // Il modello determina il ruolo, la rarita' ne determina la scala.
 // Per vecchie chiamate senza ID si usa solo l'Arca Astrale di riferimento.
 export function motherCombatStatsForRarity(rarity,shipId='L04'){
+ const e=campaignEncounterMotherById(shipId);if(e)return rarity===e.rarity?{maxHp:e.maxHp,attackPower:e.attackPower,defensePower:Math.round(e.defensePercent/8),defensePercent:e.defensePercent}:null;
  const idx=rarityIndex(rarity);
  return idx<0?null:scaledMotherStats(shipId,idx);
 }

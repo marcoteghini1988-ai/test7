@@ -18,5 +18,9 @@
 - Regressione sorgenti: 264 test mirati alla compatibilità eseguiti a parità di asset locali; 253 passano sia sul riferimento, sia sulla candidata; gli 11 non passanti sono gli stessi. La suite più ampia con asset incompleti restituisce errori preesistenti e non costituisce collaudo finale di rilascio.
 
 ## Ancora aperto
-- Recupero e integrazione nel ramo ufficiale degli ampliamenti approvati (101 Strategie, 138 Counter, fusione universale), conservando le meccaniche già verificate.
+- Recupero e integrazione nel ramo ufficiale delle restanti Strategie e delle fusioni secondo la regola definitiva, conservando le meccaniche già verificate. Trasferimento della revisione HD delle 28 Counter già presenti ancora in corso.
 - Verifica grafica, audio e interazione con gli asset esatti della versione destinata al rilascio. Il collaudo integrale del rilascio resta aperto.
+
+## Integrazione delle Counter e Eredità dei Turni
+- 138 Counter e 49 Strategie numerate nel flusso sequenziale del main; verifica su entrambi i lati e 80 interazioni di annullamento dei Terreni. I 144 test mirati sono passati. Bundle della plancia compilato.
+- 110 nuove Counter con fronti e anteprime originali IT/EN; 28 Counter precedenti mantengono le immagini già disponibili nel main finché le revisioni HD esatte non vengono trasferite. Il collaudo visivo/audio completo non è concluso.

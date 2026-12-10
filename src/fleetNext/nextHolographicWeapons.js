@@ -1,3 +1,4 @@
+import {comboSuppressed,recordComboSuppression} from '../overhaul/counterRemainderRules.js';
 import {waterHidden} from './counterElementalEffects.js';
 import {NEXT_BALANCED_BY_ID} from './nextBalancedWeapons.js';
 // Armi Luce. L'ologramma non entra in side.escorts né nel mazzo.
@@ -12,8 +13,9 @@ const ready=(side,m,ply,h)=>active(side,m,ply)&&h.unitEnabled(m,ply)&&!h.unitSil
  !h.weaponSlotLocked(side,m.slot,ply)&&(ply-m.deployedPly)%2===0&&ply>=m.deployedPly;
 const realA=(side,ply)=>side.machines.some(m=>active(side,m,ply)&&(isA(m)||m.holoOwnerCardId));
 const realB=(side,ply)=>side.machines.some(m=>active(side,m,ply)&&isB(m)&&!m.holoOwnerCardId);
-function factor(side,ply,m){
- if(realA(side,ply)&&realB(side,ply))return 1;
+function factor(b,who,m){
+ const side=b.sides[who],ply=b.ply;
+ if(!comboSuppressed(b,who)&&realA(side,ply)&&realB(side,ply))return 1;
  // Resolve the live definition for a machine retained in an older save.
  const current=NEXT_BALANCED_BY_ID[m?.sourceCardId]?.effectSpec.weaponProfile;
  return current?.soloMultiplier??m?.weaponProfile?.soloMultiplier??.7;
@@ -56,7 +58,7 @@ export function hologramGuardUnits(side,ply,realGuards){
 }
 export function prepareHolographicReplica(b,ctx,events,h){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
- const real=side.machines.find(m=>isA(m)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&ready(side,m,b.ply,h));
+ const real=side.machines.find(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&isA(m)&&ready(side,m,b.ply,h));
  if(!real||side.fireBlocked||side.fireDisabledUntil>b.ply||h.arsenalBonus(side,real,b.ply,1)<=0)return null;
  const source=enemy.nextLastWeapon;
  if(!source||isA(source.machine)){
@@ -79,7 +81,8 @@ export function prepareHolographicReplica(b,ctx,events,h){
  // Una replica nuova deve assorbire con un proprio colpo: la carica nemica
  // non è una proprietà strutturale dell'arma. Conserva invece la sua carica già guadagnata.
  if(!previous&&spec?.pattern==='thermal-coupler')delete copy.enemyRechargeHp;
- const multiplier=factor(side,b.ply,real);
+ const multiplier=factor(b,ctx.who,real);
+ if(comboSuppressed(b,ctx.who)&&realA(side,b.ply)&&realB(side,b.ply))recordComboSuppression(b,ctx,events,h.emit,real,side.machines.find(m=>isB(m)&&active(side,m,b.ply)),'hologram-copy');
  Object.assign(copy,{id:real.id,slot:real.slot,source:real.source,hp:real.hp,maxHp:real.maxHp,destroyed:false,
   disabledUntilPly:real.disabledUntilPly||0,jammedUntilPly:real.jammedUntilPly||0,cardDiscarded:true,
   holoOwnerCardId:real.sourceCardId,holoMultiplier:multiplier,holoSourceBalanceFactor:source.balanceFactor,holoOwnerUntilPly:real.untilPly});
@@ -104,7 +107,7 @@ export function restoreHolographicReplica(b,ctx){
 }
 export function prepareHolographicProjection(b,ctx,events,h){
  const side=b.sides[ctx.who],ply=b.ply;
- const projectors=side.machines.filter(m=>isB(m)&&m.immediateShotPly!==ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&ready(side,m,ply,h));
+ const projectors=side.machines.filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&isB(m)&&ready(side,m,ply,h));
  const m=projectors.find(m=>!m.holoOwnerCardId)||projectors[0];
  if(side.nextHologram?.untilPly<=ply)side.nextHologram=null;
  if(!m||side.fireBlocked||side.fireDisabledUntil>ply||h.arsenalBonus(side,m,ply,1)<=0)return;
@@ -126,7 +129,8 @@ export function interceptHologramHit(b,ctx,events,target,amount,h){
  const owner=other(ctx.who),side=b.sides[owner],attacker=b.sides[ctx.who],p=hologramProjection(side,b.ply);
  if(!p||p.decoy.id!==target.unit.id||!alive(p.decoy))return true;
  const hp=p.decoy.hp;p.decoy.hp=0;p.decoy.destroyed=true;target.unit.hp=0;target.unit.destroyed=true;
- const multiplier=factor(side,b.ply,side.machines.find(m=>m.id===p.sourceMachineId)),nominal=Math.round(hp*multiplier);
+ const projector=side.machines.find(m=>m.id===p.sourceMachineId),multiplier=factor(b,owner,projector),nominal=Math.round(hp*multiplier);
+ if(comboSuppressed(b,owner)&&realA(side,b.ply)&&realB(side,b.ply))recordComboSuppression(b,{who:owner},events,h.emit,projector,side.machines.find(m=>isA(m)&&active(side,m,b.ply)),'hologram-counter');
  const guards=h.protectingFleetUnits(attacker,b.ply).filter(g=>!g.unit.nextHoloDecoy);
  const chosen=guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
   h.motherPart(attacker.ships[0],'weapons')?{kind:'part',unit:h.motherPart(attacker.ships[0],'weapons')}:null;

@@ -1,4 +1,5 @@
 import {supportFactor} from './launchCharacters.js';
+import {recordCharacterSupportBoost} from '../overhaul/characterPresentationEvents.js';
 import {waterHidden} from './counterElementalEffects.js';
 import {isScythe,shearSeconds} from './windShear.js';
 import {ARK_CHARGES,arkLines} from './capacitorArk.js';
@@ -120,11 +121,13 @@ export function applyWindShear(b,events,emit,onExpired){
  if(b.phase!=='playing'||b.windShearPly===b.ply)return;
  b.windShearPly=b.ply;
  const who=b.turn;
- const seconds=livingSkillSupports(b.sides[who],'terrain-half',b.ply)
-  .filter(isScythe).reduce((n,e)=>n+Math.round(supportFactor(b.sides[who])*shearSeconds(escortRarity(e))),0);
+ const shears=livingSkillSupports(b.sides[who],'terrain-half',b.ply).filter(isScythe);
+ const seconds=shears.reduce((n,e)=>n+Math.round(supportFactor(b.sides[who])*shearSeconds(escortRarity(e))),0);
+ const baseSeconds=shears.reduce((n,e)=>n+Math.round(shearSeconds(escortRarity(e))),0);
  const victim=who==='A'?'B':'A',side=b.sides[victim],timer=side.componentTimers?.command;
  if(!seconds||!timer||timer.expired||!(timer.remainingSeconds>0))return;
- const cut=Math.min(seconds,timer.remainingSeconds);
+ const cut=Math.min(seconds,timer.remainingSeconds),baseCut=Math.min(baseSeconds,timer.remainingSeconds);
+ recordCharacterSupportBoost(b,who,events,cut,baseCut,{component:'command',targetWho:victim});
  side.nextCommandExtraSeconds=(side.nextCommandExtraSeconds||0)+cut;
  timer.remainingSeconds-=cut;
  timer.expired=timer.remainingSeconds===0;
@@ -214,15 +217,17 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
      if(e.phoenixConverted)continue;
      e.phoenixConverted=true;
      const charge=copies*phoenixCount(escortRarity(e)),cardId='energy-'+element;
-     for(let i=0;i<charge;i++)chargeElementalEnergy(side,element,cardId,{allowAnyElement:true});
-     events.push(note(b,who,'support-death',e.name+' crea '+charge+
+     let actual=0;for(let i=0;i<charge;i++)if(chargeElementalEnergy(side,element,cardId,{allowAnyElement:true}))actual++;
+     if(!actual)continue;
+     events.push(note(b,who,'support-death',e.name+' crea '+actual+
       ' carte Energia Comuni nello slot Energia',
-      {skillId:'death-energy',element,charge,cardId,supportId:e.catalogSupportId,slot:e.slot}));
+      {skillId:'death-energy',element,charge:actual,cardId,supportId:e.catalogSupportId,slot:e.slot}));
      continue;
     }
     // Compatibilità con le vecchie scudiere L04 prive della Fenice.
     // Non crea Carte Energia fisiche fittizie nella pila.
     const charge=2;
+    if(side.counterEnergyLocked)continue;
     side.elementalCharges[element]=(side.elementalCharges[element]||0)+charge;
     events.push(note(b,who,'support-death',e.name+' diventa '+charge+
      ' cariche Energia per la madre',
@@ -236,7 +241,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
 // Effetti persistenti: rigenerazione e veleno procedono ogni secondo REALE
 // del turno in corso, anche mentre le tre carte sono soltanto preparate.
 // supportSecondsProcessed impedisce riapplicazioni e il timer si ferma a 30s.
-export function advanceIndependentSupportTime(battle,nowMs){
+export function advanceIndependentSupportTime(battle,nowMs,hooks={}){
  if(!available(battle)||!Number.isFinite(nowMs))return {battle,events:[],changed:false};
  const started=Number.isFinite(battle.turnStartedAtMs)?battle.turnStartedAtMs:
   battle.deadlineMs-30000;
@@ -246,12 +251,14 @@ export function advanceIndependentSupportTime(battle,nowMs){
  const b=JSON.parse(JSON.stringify(battle)),events=[];
  for(let sec=consumed;sec<elapsed&&b.phase==='playing';sec++){
   const activeSide=b.sides[b.turn],opponent=b.sides[b.turn==='A'?'B':'A'];
+  const liveBefore=new Set((activeSide.escorts||[]).filter(x=>x.hp>0&&!x.destroyed).map(x=>x.id));
   for(const e of livingSkillSupports(opponent,'regeneration',b.ply)){
    const m=opponent.ships[0];
    if(m.hp>0&&m.hp<m.maxHp){
-    const before=m.hp;
-    m.hp=Math.min(m.maxHp,roundTenth(before+supportFactor(opponent)*supportRegenerationPerSecond(m,escortRarity(e),sec)));
+    const before=m.hp,base=supportRegenerationPerSecond(m,escortRarity(e),sec),baseline=Math.min(m.maxHp,roundTenth(before+base));
+    m.hp=Math.min(m.maxHp,roundTenth(before+supportFactor(opponent)*base));
     if(m.hp>before){
+     recordCharacterSupportBoost(b,b.turn==='A'?'B':'A',events,m.hp,baseline,{targetId:m.id});
      const tick=b.ply+'-'+sec;
      const prior=e.regenerationPulse?.tick===tick?e.regenerationPulse.hp:0;
      e.regenerationPulse={tick,ply:b.ply,hp:roundTenth(prior+m.hp-before)};
@@ -263,7 +270,9 @@ export function advanceIndependentSupportTime(battle,nowMs){
    const victims=[activeSide.ships[0],...(activeSide.escorts||[])];
    for(const target of victims){
     if(target.hp>0&&!target.destroyed&&!waterHidden(activeSide,target,b.ply)){
-     target.hp=roundTenth(Math.max(0,target.hp-supportFactor(opponent)*supportPoisonPerSecond(target,activeSide.ships[0])));
+     const before=target.hp,base=supportPoisonPerSecond(target,activeSide.ships[0]),baseline=roundTenth(Math.max(0,before-base));
+     target.hp=roundTenth(Math.max(0,before-supportFactor(opponent)*base));
+     recordCharacterSupportBoost(b,b.turn==='A'?'B':'A',events,baseline,target.hp,{targetId:target.id,targetWho:b.turn});
      if(target!==activeSide.ships[0]&&target.hp===0){
       target.destroyed=true;target.linked=false;
      }
@@ -271,6 +280,7 @@ export function advanceIndependentSupportTime(battle,nowMs){
    }
   }
   events.push(...settleIndependentSupportDamage(b,null));
+  if(hooks.onDeath)for(const u of activeSide.escorts||[])if(liveBefore.has(u.id)&&u.hp<=0)hooks.onDeath(b,b.turn,b.turn==='A'?'B':'A',u,events);
   if(b.sides.A.ships[0].hp<=0||b.sides.B.ships[0].hp<=0){
    const deadA=b.sides.A.ships[0].hp<=0,deadB=b.sides.B.ships[0].hp<=0;
    b.phase='finished';b.winner=deadA&&deadB?'draw':deadA?'B':'A';
@@ -290,22 +300,25 @@ export function advanceIndependentSupportTime(battle,nowMs){
 export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
  if(!available(b))return [];
  const side=b.sides[who],enemy=b.sides[who==='A'?'B':'A'],events=[];
+ const liveBefore=new Set((enemy.escorts||[]).filter(x=>x.hp>0&&!x.destroyed).map(x=>x.id));
  for(const e of livingSkillSupports(side,'capacitor',b.ply)){
   e.supportCharge=(e.supportCharge||0)+1;
   if(e.supportCharge<ARK_CHARGES)continue;
   e.supportCharge=0;
   let motherDamage=0,supportDamage=0;
   for(const target of [enemy.ships[0],...(enemy.escorts||[])])
-   if(target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
-    const raw=supportFactor(b.sides[who])*supportCapacitorDamage(target,enemy.ships[0]);
+   if(side.ships[0].hp>0&&enemy.ships[0].hp>0&&target.hp>0&&!target.destroyed&&!waterHidden(enemy,target,b.ply)){
+    const base=supportCapacitorDamage(target,enemy.ships[0]),raw=supportFactor(b.sides[who])*base;
     const actual=hooks.hit?hooks.hit(e,target,raw,events):target===enemy.ships[0]?
      limitedMotherDamage(target,raw,b.ply):Math.min(target.hp,raw);
     target.hp=roundTenth(Math.max(0,target.hp-actual));
+    if(actual>0)recordCharacterSupportBoost(b,who,events,raw,base,{targetId:target.id,targetWho:who==='A'?'B':'A',nominalBonus:Math.max(0,Math.round(raw-base))});
     if(target===enemy.ships[0])motherDamage+=actual;
     else{
      supportDamage+=actual;
      if(target.hp===0){target.destroyed=true;target.linked=false;}
     }
+    hooks.postHit?.(e,target,actual,events);
    }
   events.push(note(b,who,'support-lightning',e.name+
    ' scarica fulmini sulle unità nemiche (−'+motherDamage+' HP alla madre)',
@@ -314,5 +327,6 @@ export function resolveIndependentSupportOwnTurn(b,who,hooks={}){
     motherDamage,supportDamage}));
  }
  events.push(...settleIndependentSupportDamage(b,who));
+ if(hooks.onDeath)for(const u of enemy.escorts||[])if(liveBefore.has(u.id)&&u.hp<=0)hooks.onDeath(b,who==='A'?'B':'A',who,u,events);
  return events;
 }

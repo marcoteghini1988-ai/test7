@@ -118,9 +118,23 @@ export const elementalAbility=shipId=>ELEMENTAL_ABILITIES[shipId]||null;
 export function totalElementalEnergy(side){
  return Object.values(side?.elementalCharges||{}).reduce((n,v)=>n+Math.max(0,Math.floor(Number(v)||0)),0);
 }
-export const chargedElementalEnergy=(side,element)=>Math.max(0,Math.floor(Number(side?.elementalCharges?.[element])||0));
+const countEnergy=(side,element)=>Math.max(0,Math.floor(Number(side?.elementalCharges?.[element])||0));
+// Neutral is one conserved pool, usable for every elemental cost without
+// being duplicated into ten different balances.
+export const chargedElementalEnergy=(side,element)=>countEnergy(side,element)+(element==='neutral'?0:countEnergy(side,'neutral'));
+export function matchingPhysicalEnergyCharges(entry,element){
+ const id=typeof entry==='string'?entry:entry?.id,d=ENERGY_CARD_BY_ID[id];if(!d)return 0;
+ if(entry?.types)return entry.types.filter(x=>x===element||x==='neutral').length;
+ if(d.elementId!==element)return 0;return typeof entry==='string'?1:Math.max(0,Math.floor(Number(entry.remaining)||0));
+}
+export function chargeNeutralCounterEnergy(side,cardId){
+ const d=ENERGY_CARD_BY_ID[cardId];if(!d||side?.counterEnergyLocked)return false;
+ const charges=d.charges;side.elementalCharges??={};side.energyPile??=[];
+ side.elementalCharges.neutral=countEnergy(side,'neutral')+charges;
+ side.energyPile.push({id:cardId,elementId:'neutral',remaining:charges,types:Array(charges).fill('neutral'),counterNeutral:true});return true;
+}
 export function canChargeElementalEnergy(side,element){
- return !!side?.ships?.[0]&&activeFleetElements(side.ships[0].id,side.ships[0].level).includes(element);
+ return !side?.counterEnergyLocked&&!!side?.ships?.[0]&&!!FLEET_ELEMENTS[element]&&(side.newGeneratorCombat===true||activeFleetElements(side.ships[0].id,side.ships[0].level).includes(element));
 }
 // Le Carte Energia sono oggetti fisici nella pila condivisa del giocatore:
 // rimangono fuori dagli scarti finché la relativa carica non viene consumata.
@@ -130,48 +144,62 @@ export function canChargeElementalEnergy(side,element){
 // una Rara/Epica/Leggendaria resta un solo oggetto fisico da 2/3/4 cariche.
 // Consumi parziali non scartano la carta: solo l'ultima carica la scarta.
 export function chargeElementalEnergy(side,element,cardId='energy-'+element,{allowAnyElement=false}={}){
- if(!allowAnyElement&&!canChargeElementalEnergy(side,element))return false;
+ if(side?.counterEnergyLocked||!allowAnyElement&&!canChargeElementalEnergy(side,element))return false;
  const definition=ENERGY_CARD_BY_ID[cardId];
  if(!definition||definition.elementId!==element)return false;
  const charges=definition.charges;
  side.elementalCharges??={};
  side.energyPile??=[];
- side.elementalCharges[element]=chargedElementalEnergy(side,element)+charges;
+ side.elementalCharges[element]=countEnergy(side,element)+charges;
  side.energyPile.push(charges===1?cardId:{id:cardId,elementId:element,remaining:charges});
  return true;
 }
-export function spendElementalEnergy(side,element,cost){
- if(!Number.isInteger(cost)||cost<1||
+export function spendElementalEnergy(side,element,cost,{contributions=null}={}){
+ if(side?.counterEnergyLocked||!Number.isInteger(cost)||cost<1||
   chargedElementalEnergy(side,element)<cost)return false;
  if([9,14].includes(activeNumber(side))&&side.rechargedTurn!==side.turnCount){
   side.rechargedTurn=side.turnCount;
   if(--cost===0)return true;
  }
- side.elementalCharges[element]-=cost;
- if(side.elementalCharges[element]===0)delete side.elementalCharges[element];
+ const native=Math.min(cost,countEnergy(side,element)),wild=cost-native;
+ if(native){side.elementalCharges[element]=countEnergy(side,element)-native;if(!side.elementalCharges[element])delete side.elementalCharges[element];}
+ if(wild){side.elementalCharges.neutral=countEnergy(side,'neutral')-wild;if(!side.elementalCharges.neutral)delete side.elementalCharges.neutral;}
  const pile=side.energyPile||[];
- let left=cost;
+ // Optional presentation journal records exact physical changes from the same
+ // spending transaction, including mixed and stolen neutral cards.
+ const indices=contributions?pile.map((_,i)=>i):null;
+ const record=(i,id,before,used)=>{if(!contributions||!used)return;const pileIndex=indices[i],previous=contributions.find(x=>x.pileIndex===pileIndex);if(previous){previous.consumed+=used;previous.afterCharges=before-used;previous.discarded=previous.afterCharges===0;}else contributions.push({cardId:id,pileIndex,beforeCharges:before,afterCharges:before-used,consumed:used,discarded:before===used});};
+ const remove=i=>{pile.splice(i,1);indices?.splice(i,1);};
+ let left=native;
  for(let i=0;i<pile.length&&left>0;){
   const entry=pile[i],id=typeof entry==='string'?entry:entry?.id;
   const definition=ENERGY_CARD_BY_ID[id];
   if(entry?.types){
+   const before=entry.types.length;
    while(left>0&&entry.types.includes(element)){entry.types.splice(entry.types.indexOf(element),1);left--;}
-   entry.remaining=entry.types.length;entry.elementId=entry.types[0];
-   if(!entry.remaining){pile.splice(i,1);side.discard.push(id);}else i++;
+   entry.remaining=entry.types.length;entry.elementId=entry.types[0];record(i,id,before,before-entry.remaining);
+   if(!entry.remaining){remove(i);(side.discard??=[]).push(id);}else i++;
    continue;
   }
   if(!definition||definition.elementId!==element){i++;continue;}
   const remaining=typeof entry==='string'?1:Math.max(0,Math.floor(Number(entry.remaining)||0));
   if(!remaining){i++;continue;}
   const used=Math.min(left,remaining);
-  left-=used;
+  left-=used;record(i,id,remaining,used);
   if(used===remaining){
-   pile.splice(i,1);
+   remove(i);
    (side.discard??=[]).push(id);
   }else{
    entry.remaining=remaining-used;
    i++;
   }
+ }
+ let neutral=wild;
+ for(let i=0;i<pile.length&&neutral>0;){const entry=pile[i];if(!entry?.types?.includes('neutral')){i++;continue;}
+  const before=entry.types.length;
+  while(neutral>0&&entry.types.includes('neutral')){entry.types.splice(entry.types.indexOf('neutral'),1);neutral--;}
+  entry.remaining=entry.types.length;entry.elementId=entry.types[0];record(i,entry.id,before,before-entry.remaining);
+  if(!entry.remaining){remove(i);(side.discard??=[]).push(entry.id);}else i++;
  }
  // Può restare un residuo di cariche virtuali generate dalle passive:
  // non esiste una carta fisica da scartare per quelle cariche.

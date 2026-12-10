@@ -1,5 +1,7 @@
 // Eclissi Stellare — effetti HP delle Carte Arma con bilanciamento PROVVISORIO.
 // Usa i medesimi controlli di Difese, Terreni, copertura e limiti della nave madre.
+import {comboSuppressed,recordComboSuppression} from '../overhaul/counterRemainderRules.js';
+import {robotExtraActivationReady} from '../overhaul/robotBalance.js';
 import {hologramCombatEscorts} from './nextHolographicWeapons.js';
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
 import {stormCapacitorNominal} from './stormCapacitorNominals.js';
@@ -12,7 +14,7 @@ const ownStage=(machine,ply)=>1+(ply-machine.deployedPly)/2;
 const activeMachine=(m,ply,h)=>m.damageMode==='designed-shot'&&
  m.weaponProfile?.provisional&&h.unitEnabled(m,ply)&&!h.unitSilenced(m,ply)&&
  !h.weaponSlotLocked(m.ownerSide||h.side,m.slot,ply)&&
- weaponFiresOnOwnTurn(m.deployedPly,ply,m.weaponProfile.durationTurns||1);
+ (weaponFiresOnOwnTurn(m.deployedPly,ply,m.weaponProfile.durationTurns||1)||robotExtraActivationReady(m,ply));
 const physical=unit=>!!unit&&unit.hp>0&&!unit.destroyed;
 const jawRole=m=>m.weaponProfile?.pattern==='magnetic-grapple'?'a':m.weaponProfile?.pattern==='alloy-collision'?'b':null;
 const money=(percent,maxHp)=>Math.max(1,Math.round(maxHp*percent/100));
@@ -34,15 +36,16 @@ function spendOwnHp(side,percent,{allAllies=false}={}){
 export function reserveProvisionalMortarFuel(b,ctx,h){
  const side=b.sides[ctx.who],result={};
  for(const m of side.machines||[]){
+  if(ctx.onlyWeaponMachineId&&m.id!==ctx.onlyWeaponMachineId)continue;
   const p=m.weaponProfile;
   if((ctx.onlyVirtualWeapons&&!m.strategyVirtual)||m.immediateShotPly===b.ply||(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine)||p?.pattern!=='magma-mortar'||!activeMachine(m,b.ply,{...h,side})||
    side.fireBlocked||side.fireDisabledUntil>b.ply)continue;
   const count=Math.min(p.maxExtraShots||0,mortarAmmunition(side,p.ammoMode));
-  const before=structuredClone(side.energyPile||[]);let consumed=0;
-  for(let i=0;i<count;i++)if(consumeMortarEnergy(side,p.ammoMode))consumed++;
+  const indices=(side.energyPile||[]).map((_,i)=>i),energyContributions=[];let consumed=0;
+  const report=e=>{const pileIndex=indices[e.pileIndex],prior=energyContributions.find(x=>x.pileIndex===pileIndex);if(prior){prior.consumed+=e.consumed;prior.afterCharges=e.afterCharges;prior.discarded=e.discarded;}else energyContributions.push({...e,pileIndex});if(e.discarded)indices.splice(e.pileIndex,1);};
+  for(let i=0;i<count;i++)if(consumeMortarEnergy(side,p.ammoMode,report))consumed++;
   result[m.id]=consumed;
-  (ctx.provisionalMortarFeedback??={})[m.id]={energySpent:consumed,
-   energyContributions:weaponEnergyContributions({energyPile:before},'plasma',{cost:consumed},h.card)};
+  (ctx.provisionalMortarFeedback??={})[m.id]={energySpent:consumed,energyContributions};
  }
  ctx.provisionalMortarShots=result;
  return result;
@@ -68,8 +71,8 @@ export function tickProvisionalBurns(b,events,{limitedMotherDamage,emit}){
  }
 }
 export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
- const side=b.sides[ctx.who],enemy=b.sides[h.other(ctx.who)];
- const ready=(side.machines||[]).filter(m=>(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&activeMachine(m,b.ply,{...h,side}));
+ const side=b.sides[ctx.who],enemy=b.sides[h.other(ctx.who)],blockedCombo=comboSuppressed(b,ctx.who);
+ const ready=(side.machines||[]).filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&activeMachine(m,b.ply,{...h,side}));
  if(!ready.length)return null;
  h.startNebulaVolley(ctx);
  const status=side.provisionalWeaponStatus??={};
@@ -120,7 +123,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    if(field)shot[field]+=damage;
    shot.targets.push({kind,id:unit.id,damage,destroyed:!!unit.destroyed});
   }
-  impacts.push({index:n+1,nominalDamage:nominal,actualDamage:damage,defenseBlocked:!!actual.blocked,
+  impacts.push({index:n+1,nominalDamage:nominal,appliedPower:power,projectileEmitted:!inhibited,actualDamage:damage,defenseBlocked:!!actual.blocked,
    ...(m.weaponProfile?.pattern==='character-turret'?{appliedPower:power,
     projectileEmitted:!inhibited,characterBonus:n>0}:{}),
    ...(m.weaponProfile?.pattern==='metal-base-shot'?{projectileEmitted:!inhibited}:{}),
@@ -133,7 +136,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
  for(const m of ready){
   if((ctx.onlyVirtualWeapons&&!m.strategyVirtual)||m.immediateShotPly===b.ply||(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine))continue;
   if(side.ships[0].hp<=0||enemy.ships[0].hp<=0)break;
-  const p=m.weaponProfile,pattern=p.pattern,stage=ownStage(m,b.ply),hits=[];
+  const p=m.weaponProfile,pattern=p.pattern,rawStage=ownStage(m,b.ply),extra=robotExtraActivationReady(m,b.ply),stage=Math.min(rawStage,p.durationTurns||1),hits=[];
+  if(extra&&['binary-overload','low-tide'].includes(pattern))continue;
   if(!Number.isInteger(stage)||stage<1)continue;
   const comboSide=side.provisionalWeaponStatus??={};
   let planned=[],coreFeedback=null,probeFeedback=null,commandFeedback=null,stormFeedback=null,mortarFeedback=null;
@@ -151,9 +155,11 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
     event(m,'weapon-self-cost',m.name+' · sacrificio HP',{
      stage,loss,selfDamage:loss.reduce((n,v)=>n+v.damage,0)});
    }else if(stage===5){
-    const coupler=(side.machines||[]).some(unit=>physical(unit)&&
+    const activeCoupler=(side.machines||[]).find(unit=>physical(unit)&&
      unit.weaponProfile?.pattern==='thermal-coupler'&&unit.enemyRechargeHp>0&&
      activeMachine(unit,b.ply,{...h,side}));
+    if(blockedCombo&&activeCoupler)recordComboSuppression(b,ctx,events,h.emit,m,activeCoupler,'binary-coupler');
+    const coupler=!blockedCombo&&!!activeCoupler;
     planned=every().map(target=>({target,base:Math.round(
      (target.kind==='part'?enemy.ships[0].maxHp:target.unit.maxHp)*p.damageStages[4]/100)+
       (coupler?p.couplerBonusDamage||30:0),ignoreCover:target.kind==='part'}));
@@ -190,7 +196,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
    comboSide.lowTide={ply:b.ply,power:base};
   }else if(pattern==='high-tide'){
    const low=comboSide.lowTide;
-   if(!low||low.ply!==b.ply-2)continue;
+   if(!low||low.ply!==b.ply-(ctx.counterImmediateRobot?1:2))continue;
+   if(blockedCombo){recordComboSuppression(b,ctx,events,h.emit,m,null,'low-high-tide');continue;}
    for(const holder of [side,enemy])
     for(const d of [...holder.defenses])h.discardDefense(holder,d.source);
    planned=[{base:Math.min(p.maxDamage,low.power*p.comboMultiplier)}];
@@ -206,8 +213,11 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   else if(jawRole(m)){
    comboSide.jawRevision=true;
    const locked=m.jawLatch&&byId(m.jawLatch.targetId);
-   const sibling=ready.find(other=>jawRole(other)&&jawRole(other)!==jawRole(m)&&other.jawLatch&&byId(other.jawLatch.targetId));
+   const actualSibling=ready.find(other=>jawRole(other)&&jawRole(other)!==jawRole(m)&&other.jawLatch&&byId(other.jawLatch.targetId));
+   const sibling=blockedCombo?null:actualSibling;
    let target=locked||ordinary();
+   if(blockedCombo&&actualSibling&&((!locked&&every().length>1&&target?.unit.id===actualSibling.jawLatch.targetId)||target?.kind==='part'))
+    recordComboSuppression(b,ctx,events,h.emit,m,actualSibling,'jaw-target');
    if(!locked&&sibling&&every().length>1&&target?.unit.id===sibling.jawLatch.targetId)target=opposite(sibling.jawLatch.targetId);
    m.jawWasLatched=!!locked;
    m.jawPhase=stage===3?(jawRole(m)==='a'?'tear':'release'):locked?'pull':'latch';
@@ -230,7 +240,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   }else if(pattern==='ion-probe')planned=[{base:p.baseDamage}];
   else if(pattern==='thunder-hammer'){
    const signal=comboSide.ionProbe;
-   probeFeedback={probeMarkBefore:signal?{...signal}:null,probeMarkConsumed:!!signal};
+   probeFeedback={probeMarkBefore:signal?{...signal}:null,probeMarkConsumed:!!signal&&!blockedCombo};
    // Il segnale segue il vero bersaglio colpito, compresi gli altri
    // componenti della madre. Una presa non più valida lascia il tiro base.
    let marked=null;
@@ -238,12 +248,15 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
     const candidate=signal.targetKind?
      h.selectedEnemyTarget(enemy,{targetKind:signal.targetKind,targetId:signal.id,partId:signal.id},b.ply):
      byId(signal.id)||h.selectedEnemyTarget(enemy,{targetKind:'part',targetId:signal.id,partId:signal.id},b.ply);
-    if(candidate?.unit?.id===signal.id)marked=candidate;
+    if(candidate?.unit?.id===signal.id){
+     if(blockedCombo)recordComboSuppression(b,ctx,events,h.emit,m,side.machines.find(x=>x.sourceCardId===signal.sourceCardId)||{cardId:signal.sourceCardId},'probe-hammer');
+     else marked=candidate;
+    }
    }
    const target=marked||ordinary();
    planned=[{target,base:p.baseDamage}];
    if(marked)planned.push({target:marked,base:p.comboBonusDamage});
-   comboSide.ionProbe=null;
+   if(!blockedCombo)comboSide.ionProbe=null;
   }else if(pattern==='command-lance'){
    if(side.commander?.id&&side.commander.untilPly>b.ply){
     commandFeedback={characterCardId:side.commander.id};
@@ -265,7 +278,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
     ignoreCover:target.kind==='part'}));
   }
   for(let n=0;n<planned.length;n++){
-   if(enemy.ships[0].hp<=0)break;
+   if(enemy.ships[0].hp<=0||side.ships[0].hp<=0)break;
    const instruction=planned[n];
    if(instruction.target===null)continue;
    const r=hitOnce(m,instruction,n,hits);
@@ -343,7 +356,8 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
  if(a&&z&&(!ctx.onlyImmediateMachine||[a.id,z.id].includes(ctx.onlyImmediateMachine))&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&enemy.ships[0].hp>0){
   const targets=[...new Set([a.jawLatch.targetId,z.jawLatch.targetId])].map(byId).filter(Boolean);
   const floor=targets.length===1&&every().length===1;
-  if(targets.length===2||floor){
+  if((targets.length===2||floor)&&blockedCombo)recordComboSuppression(b,ctx,events,h.emit,z,a,'jaw-collision');
+  if((targets.length===2||floor)&&!blockedCombo){
    const impacts=[];
    for(const [i,target]of targets.entries())hitOnce(z,{target,base:z.weaponProfile.comboBonusDamage||z.weaponProfile.baseDamage,
     ignoreCover:target.kind==='part'},i,impacts);

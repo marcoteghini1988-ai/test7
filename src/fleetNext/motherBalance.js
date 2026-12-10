@@ -1,3 +1,4 @@
+import {starterMotherStats,isStarterMotherId} from '../overhaul/starterMotherData.js';
 // Griglia di bilanciamento calibrata 21/11/2026: 5-6 minuti a pari rarita'.
 // Nessun livello visibile: le quattro rarita' modulano le statistiche finali.
 // Gli elementi e le abilita' restano specifici e vengono valutati separatamente.
@@ -37,6 +38,7 @@ export const motherBaselinePotential=profile=>
  Math.round(profile.maxHp*profile.attackPower/(1-profile.defensePercent/100));
 
 export function scaledMotherStats(shipId,rarityIndex){
+ if(isStarterMotherId(shipId))return starterMotherStats(shipId,rarityIndex);
  const p=LEGENDARY_MOTHER_PROFILES[shipId],scale=MOTHER_RARITY_SCALING[rarityIndex];
  if(!p||!scale)return null;
  const cap=MOTHER_BALANCE_LIMITS;
@@ -55,7 +57,7 @@ export function scaledMotherStats(shipId,rarityIndex){
 // Un singolo colpo non deve abbattere istantaneamente una madre integra.
 // Il vincolo del turno si applica alla somma dei danni diretti e degli
 // eventuali passaggi di danno dalle navicelle di supporto.
-export function limitedMotherDamage(mother,rawDamage,ply=0){
+export function limitedMotherDamage(mother,rawDamage,ply=0,limits=null){
  const incoming=Math.max(0,Math.floor(Number(rawDamage)||0));
  if(!incoming||!mother||mother.hp<=0)return 0;
  // Le partite storiche senza rarita' e difesa percentuale conservano la
@@ -63,8 +65,11 @@ export function limitedMotherDamage(mother,rawDamage,ply=0){
  if(!Number.isFinite(mother.defensePercent))
   return Math.min(mother.hp,incoming);
  const cap=MOTHER_BALANCE_LIMITS;
- const perHit=Math.max(1,Math.ceil(mother.maxHp*cap.maxSingleMotherHitPercent/100));
- const perPly=Math.max(1,Math.ceil(mother.maxHp*cap.maxMotherDamagePerPlyPercent/100));
+ // Only a specifically authorised special attack may pass a higher review cap.
+ const single=limits?.mythicGuardian===true?85:cap.maxSingleMotherHitPercent;
+ const perTurn=limits?.mythicGuardian===true?85:cap.maxMotherDamagePerPlyPercent;
+ const perHit=Math.max(1,Math.ceil(mother.maxHp*single/100));
+ const perPly=Math.max(1,Math.ceil(mother.maxHp*perTurn/100));
  const already=mother.damageReceivedPly===ply?
   Math.max(0,Math.floor(mother.damageReceivedOnPly||0)):0;
  const available=Math.max(0,perPly-already);

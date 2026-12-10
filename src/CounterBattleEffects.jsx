@@ -1,8 +1,11 @@
+import {drawCounterDecorativeArt} from './overhaul/authoredCounterArt.js';
+import {COUNTER_UNIFIED_ASSETS,drawCounterUnified,unifiedCounterSoundType,unifiedCounterPitch,requestUnifiedCounterHaptic} from './overhaul/counterUnifiedPresentation.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {counterFamilyFromId,COUNTER_FAMILIES,otherSide} from './counterBattleVisuals.js';
 import {FleetPileCardFace} from './FleetDeckPiles.jsx';
 import {projectFleetSlots} from './fleetNext/battlePresentation.js';
 import {card,cardPreviewFacePath} from './fleetNext/rules.js';
+import {getCardTextLocale} from './cardTextLocale.js';
 import {cardTextName} from './cardTextPresentation.js';
 import {drawCounterVfxA,drawFrozenCounterSlot,COUNTER_VFX_A_ASSETS} from './counterVfxA.js';
 import {drawCounterVfxGeneric} from './counterVfxGeneric.js';
@@ -19,7 +22,7 @@ function getImage(url){
  if(!cache.has(url)){const im=new Image();cache.set(url,im);im.decoding='async';im.src=url;}
  const im=cache.get(url);return im.complete&&im.naturalWidth>0?im:null;
 }
-const assets=[...COUNTER_VFX_A_ASSETS,...COUNTER_VFX_B_ASSETS];
+const assets=COUNTER_UNIFIED_ASSETS;
 function preload(){for(const url of assets)getImage(url);}
 const resources={getImage};
 
@@ -38,17 +41,27 @@ function measure(root,side,element,{hull=false}={}){
 }
 const fallback=side=>({x:225,y:side==='A'?525:265,w:115,h:90,art:null});
 function geometry(root,event){
- const owner=event.who||'A',side=event.phase==='activate'&&['D12','D13','D19','D22'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
- const findFleet=who=>root.querySelector('[data-fleet-side="'+who+'"]');
- const fleet=findFleet(side),sourceFleet=findFleet(owner);
- const target=event.targetKind==='escort'?Array.from(fleet?.querySelectorAll('[data-combat-kind="escort"]')||[])
-  .find(el=>el.dataset.combatId===event.targetId)||fleet?.querySelector('.live-escort--'+event.targetSlot):
-  fleet?.querySelector('.official-mother');
- const ship=measure(root,side,target,{hull:true})||fallback(side);
- const origin=measure(root,owner,sourceFleet?.querySelector('.official-mother'),{hull:true})||fallback(owner);
+ const owner=event.who||'A',side=event.family==='D19'&&event.phase==='release'?otherSide(owner):event.phase==='activate'&&['D12','D13','D19','D22','D25'].includes(event.family)?otherSide(owner):(event.targetWho||owner);
+ const fleetFor=who=>root.querySelector('[data-fleet-side="'+who+'"]');
+ const fleet=fleetFor(side),sourceFleet=fleetFor(owner);
+ const unitAnchor=(who,kind,id,slot)=>{
+  const f=fleetFor(who),target=kind==='escort'?Array.from(f?.querySelectorAll('[data-combat-kind="escort"]')||[])
+   .find(el=>el.dataset.combatId===id)||f?.querySelector('.live-escort--'+slot):f?.querySelector('.official-mother');
+  return measure(root,who,target,{hull:true})||fallback(who);
+ };
+ const berthAnchor=(who,i)=>measure(root,who,root.querySelector('[data-weapon-actor="'+who+'"][data-weapon-slot="'+i+'"]'))
+  ||measure(root,who,root.querySelector(who==='A'?'[data-fleet-weapon-slot="'+i+'"]':'[data-fleet-enemy-weapon-slot="'+i+'"]'))
+  ||measure(root,who,root.querySelector('[data-fleet-card-slot="'+who+'-'+(3+i)+'"]'));
  const slotIndex=Number.isInteger(event.targetSlot)?event.targetSlot:Number.isInteger(event.slot)?event.slot:0;
- const weapon=measure(root,side,root.querySelector('[data-weapon-actor="'+side+'"][data-weapon-slot="'+slotIndex+'"]'))
-  ||measure(root,side,root.querySelector('[data-fleet-card-slot="'+side+'-'+(3+slotIndex)+'"]'))||ship;
+ const ordinaryShip=unitAnchor(side,event.targetKind,event.targetId,event.targetSlot);
+ const weapon=berthAnchor(side,slotIndex)||ordinaryShip;
+ const struck=event.family==='D01'&&event.phase==='prevent'?unitAnchor(side,event.struckTargetKind||event.targetKind,event.struckTargetId||event.targetId,event.struckTargetSlot??event.targetSlot):ordinaryShip;
+ const healTarget=event.family==='D01'&&event.phase==='prevent'&&event.actualHealing>0?unitAnchor(side,event.targetKind,event.targetId,event.targetSlot):null;
+ const ship=event.targetKind==='robot'&&event.family==='T17'?weapon:struck;
+ let origin=measure(root,owner,sourceFleet?.querySelector('.official-mother'),{hull:true})||fallback(owner);
+ if(event.family==='T17'&&Number.isInteger(event.sourceSlot)&&event.sourceSlot>0)
+  origin=measure(root,owner,root.querySelector('[data-fleet-card-slot="'+owner+'-'+event.sourceSlot+'"]'))||origin;
+ const partnerWeapon=event.family==='D25'?berthAnchor(side,Number.isInteger(event.comboPartnerSlot)?event.comboPartnerSlot:1-slotIndex):null;
  const slots=[1,2].map(i=>{
   const el=root.querySelector('[data-fleet-card-slot="'+side+'-'+i+'"]'),r=measure(root,side,el);
   return r?{...r,index:i,covered:el.classList.contains('live-slot--covered')}:null;
@@ -57,11 +70,19 @@ function geometry(root,event){
  const fleetUnits=Array.from(fleet?.querySelectorAll('.official-mother,[data-combat-kind="escort"]')||[])
   .map(el=>{const pos=measure(root,side,el,{hull:true});return pos?{...pos,id:el.dataset.combatId,kind:el.classList.contains('official-mother')?'part':'escort',slot:Number(el.dataset.combatSlot)}:null;}).filter(Boolean);
  const allSlots=Array.from(root.querySelectorAll('[data-fleet-card-slot^="'+side+'-"]')).map(el=>measure(root,side,el)).filter(Boolean);
- return {ship,origin,weapon,slots,allSlots,side,owner,component,fleetUnits,arena:{w:W,h:H}};
+ const terrain=event.family==='D19'?measure(root,side,root.querySelector(event.terrainCardId?'[data-slot-role="terrain"]':'[data-slot-role="terrain"][data-terrain-active="true"]')):null;
+ const handName=event.family==='T19'&&owner==='A'&&event.targetId?cardTextName(card(event.targetId)):null;
+ const handCard=handName&&Array.from(root.querySelectorAll('.live-special-hand [data-fleet-hand-index]')).find(el=>el.title.split(' · ')[0]===handName);
+ const handReceiver=handCard?measure(root,owner,handCard):null;
+ const copyOrigin=event.family==='T19'?measure(root,owner,root.querySelector('[data-fleet-card-slot="'+owner+'-2"]')):null;
+ const characterSlot=event.cancelCategory==='character'?measure(root,side,root.querySelector('[data-fleet-card-slot="'+side+'-0"]')):null;
+ const searchDeck=event.family==='T07'?(side==='A'?measure(root,side,root.querySelector('.fleet-card-pile--draw')):{x:W*.82,y:H*.15}):null;
+ const strategySlot=event.cancelCategory==='strategy'?{x:W/2,y:side==='A'?H*.57:H*.34}:null;
+ return {searchDeck,strategySlot,strategyLabel:getCardTextLocale()==='it'?'STRATEGIA':'STRATEGY',handReceiver,copyOrigin,characterSlot,characterLabel:getCardTextLocale()==='it'?'PERSONAGGIO':'CHARACTER',ship,origin,weapon,healTarget,partnerWeapon,slots,allSlots,side,owner,component,fleetUnits,terrain,arena:{w:W,h:H}};
 }
 const asId=e=>e.family+'-'+e.phase+'-'+e.action;
 const isA=id=>['D06','D07','D08','D09','D10'].includes(id);
-const draw=(ctx,e,g,t)=>e.element==='neutral'?drawCounterVfxGeneric(ctx,e,g,t,resources):isA(e.family)?drawCounterVfxA(ctx,e,g,t,resources):drawCounterVfxB(ctx,e,g,t,resources);
+const draw=(ctx,e,g,t)=>drawCounterUnified(ctx,e,g,t,resources,{allowStaged:true});
 
 function CanvasScene({event,persistent=false,onGeometry}){
  const ref=useRef(null),gref=useRef(null),eventRef=useRef(event),rootRef=useRef(null);
@@ -90,9 +111,14 @@ function CanvasScene({event,persistent=false,onGeometry}){
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
    if(g){
     const progress=persistent?((now-start)%4200)/4200:Math.min(1,Math.max(0,(now-start)/duration));
+    const shown={...eventRef.current,elapsedMs:now-start,persistent};
     ctx.save();
-    try{draw(ctx,{...eventRef.current,elapsedMs:now-start,persistent},g,reduced ? .58 : progress);}
+    try{draw(ctx,shown,g,reduced ? .58 : progress);}
     finally{ctx.restore();}
+    // Isolate the decorative motif from every existing effect's transforms and blending.
+    const visible=drawCounterDecorativeArt(ctx,shown,g,reduced ? .58 : progress,resources);
+    if(visible&&canvas.dataset.counterAuthoredDecor!=='true')canvas.dataset.counterAuthoredDecor='true';
+    else if(!visible&&canvas.dataset.counterAuthoredDecor)delete canvas.dataset.counterAuthoredDecor;
    }
    if(persistent||now-start<duration+80)id=requestAnimationFrame(frame);
   }
@@ -139,7 +165,7 @@ function CounterActivationCard({event}){
  </div>;
 }
 export default function CounterBattleEffects({fx}){
- const events=fx?.counterActions||[],[active,setActive]=useState(-1),[stage,setStage]=useState('card');
+ const events=(fx?.counterActions||[]).filter(e=>!e.privateTo&&!e.secretReplica&&!e.hidden&&!e.covered),[active,setActive]=useState(-1),[stage,setStage]=useState('card');
  useEffect(()=>{
   for(const e of events){if(e.cardId)getImage(cardPreviewFacePath(e.cardId));if(e.attackCardId)getImage(cardPreviewFacePath(e.attackCardId));if(e.borrowedCardId)getImage(cardPreviewFacePath(e.borrowedCardId));if(e.terrainCardId)getImage(cardPreviewFacePath(e.terrainCardId));}
   setActive(-1);setStage('card');const stamp=fx?.startedAt??performance.now();
@@ -151,7 +177,10 @@ export default function CounterBattleEffects({fx}){
   ]);return ()=>timers.forEach(window.clearTimeout);
  },[fx?.nonce]);
  const raw=events[active];
- useEffect(()=>{if(raw&&stage==='effect')playSound('counter-vfx-'+raw.family+'-'+raw.phase,0,0,.7,(raw.effectDuration||raw.duration)/1400);},[raw,stage]);
+ useEffect(()=>{if(raw&&stage==='effect'){const type=unifiedCounterSoundType(raw,{allowStaged:true});if(type)playSound(type,unifiedCounterPitch(raw),0,.7,(raw.effectDuration||raw.duration)/1400);requestUnifiedCounterHaptic(raw,{allowStaged:true});if(raw.action==='peak-absorption'&&raw.actualHealing>0){
+   const timer=window.setTimeout(()=>playSound('heal',0,0,.45,1),(raw.effectDuration||raw.duration)*.54);
+   return ()=>window.clearTimeout(timer);
+  }}},[raw,stage]);
  if(!raw)return null;
  let event=raw;
  if(raw.family==='D12'&&raw.phase==='reveal'&&!Number.isInteger(raw.actualSlot)){

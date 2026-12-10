@@ -1,3 +1,5 @@
+import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
+import {STARTER_MOTHER_GENERATOR_PROFILES} from '../overhaul/starterMotherData.js';
 import {energyDivisor,activeNumber} from './launchCharacters.js';
 // Eclissi Stellare — modello di bilanciamento del Generatore, versione candidata.
 // Nuova idea approvata: niente colpo base gratuito della madre.
@@ -53,19 +55,21 @@ export function generatorCoolingOwnTurns(side){
  const readyAt=Math.max(0,Math.floor(Number(side?.generatorReadyAtTurn)||0));
  return Math.max(0,readyAt-current);
 }
-export function generatorAttackPreview(side,reserved=false){
- const mother=side?.ships?.[0],profile=MOTHER_GENERATOR_PROFILES[mother?.id];
+export function generatorAttackPreview(side,reserved=false,{forceQuick=false}={}){
+ const mother=side?.ships?.[0],encounter=campaignEncounterMotherById(mother?.id),profile=encounter?{quick:{physicalCards:2,maxHpPercent:encounter.order===1?12:15,coolingOwnTurns:1}}:MOTHER_GENERATOR_PROFILES[mother?.id]||STARTER_MOTHER_GENERATOR_PROFILES[mother?.id];
+ if(encounter)forceQuick=true;
  if(!mother||!profile)return Object.freeze({ready:false,reason:'unknown-mother'});
  const cooling=generatorCoolingOwnTurns(side);
  const physicalCards=generatorCardCount(side);
  const factor=energyDivisor(side);
- const tier=physicalCards*factor>=4?'heavy':physicalCards*factor>=2?'quick':null;
+ const tier=!forceQuick&&physicalCards*factor>=4?'heavy':physicalCards*factor>=2?'quick':null;
+ if(side.counterEnergyLocked)return {ready:false,reason:'counter-energy-lock',physicalCards};
  if(side.chaos?.component==='generator'||(side.chaos?.element&&side.chaos.element===side.ships[0].element))return {ready:false,reason:'chaos',physicalCards};
  if(cooling>0)return Object.freeze({ready:false,reason:'cooling',cooling,physicalCards,tier:null});
  if(!tier)return Object.freeze({ready:false,reason:'charging',cooling:0,physicalCards,tier:null});
  if(!reserved)return Object.freeze({ready:false,reason:'not-reserved',cooling:0,physicalCards,tier});
  const chosen=profile[tier];
- return Object.freeze({ready:true,reason:'reserved',cooling:0,physicalCards,tier,
+ return Object.freeze({ready:true,reason:'reserved',cooling:0,physicalCards,tier,...(forceQuick?{forceQuick:true}:{}),
   physicalCardsCost:chosen.physicalCards/factor,
   coolingOwnTurns:chosen.coolingOwnTurns,
   // La potenza e' un numero di HP nominali proprio della nave, da stampare
@@ -80,7 +84,7 @@ export function generatorAttackPreview(side,reserved=false){
 // sacrificare carte di rarita' alta quando le Comuni bastano. Il risultato
 // e' deterministico: nessun menu e nessun ulteriore clic.
 export function spendGeneratorPhysicalCards(side,count){
- if(!side||!Number.isInteger(count)||count<2/energyDivisor(side)||
+ if(!side||side.counterEnergyLocked||!Number.isInteger(count)||count<2/energyDivisor(side)||
   generatorCardCount(side)<count)return null;
  const source=side.energyPile||[];
  const sorted=source.map((entry,index)=>({index,parsed:physicalEntry(entry)}))
@@ -92,7 +96,7 @@ export function spendGeneratorPhysicalCards(side,count){
  for(const e of [...selected].sort((a,b)=>b.index-a.index)){
   const {parsed,index}=e;
   if(parsed.types){
-   for(const t of parsed.types)side.elementalCharges[t]=Math.max(0,(side.elementalCharges[t]||0)-1);
+   for(const t of parsed.types){side.elementalCharges[t]=Math.max(0,(side.elementalCharges[t]||0)-1);if(!side.elementalCharges[t])delete side.elementalCharges[t];}
    source.splice(index,1);continue;
   }
   const before=Math.max(0,Number(side.elementalCharges[parsed.elementId])||0);
@@ -110,7 +114,7 @@ export function commitGeneratorFiring(side,preview,ply=0){
   return null;
  // Ricontrolla la soglia al rilascio dopo le Carte Arma: niente attacco
  // gratuito con Carte Energia gia' consumate.
- const actual=generatorAttackPreview(side,true);
+ const actual=generatorAttackPreview(side,true,{forceQuick:preview.forceQuick===true});
  if(!actual.ready)return null;
  const spent=spendGeneratorPhysicalCards(side,actual.physicalCardsCost);
  if(!spent)return null;

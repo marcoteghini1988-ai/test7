@@ -1,3 +1,4 @@
+import {REMAINDER_COUNTER_VFX} from './overhaul/counterRemainderVfx.js';
 // Presentation-only planning for authoritative Counter events. Never compute
 // combat state, choose a target, or reveal the hidden D15 selection here.
 export const COUNTER_FAMILIES=Object.freeze({
@@ -5,7 +6,7 @@ export const COUNTER_FAMILIES=Object.freeze({
  D11:'wind',D12:'light',D13:'gravity',D14:'metal',D15:'shadow',D03:'neutral',D04:'neutral',D05:'neutral',D17:'neutral',D18:'neutral',D19:'neutral',D22:'neutral',D23:'neutral'
 });
 const knownFamily=e=>COUNTER_FAMILIES[e?.family]&&e.element===COUNTER_FAMILIES[e.family];
-export const isCounterEvent=e=>e?.kind==='counter-effect'&&knownFamily(e)&&!e.privateTo;
+export const isCounterEvent=e=>e?.kind==='counter-effect'&&(knownFamily(e)||!!REMAINDER_COUNTER_VFX[e.family])&&!e.privateTo;
 export const counterEventDuration=e=>e?.phase==='activate'?1050:e?.phase==='release'?1450:
  e.family==='D10'&&['destroy','prevent'].includes(e.phase)?1550:
  e.family==='D08'||e.family==='D15'?1850:e.family==='D06'?1500:1400;

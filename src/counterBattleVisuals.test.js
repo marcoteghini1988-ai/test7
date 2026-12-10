@@ -22,14 +22,14 @@ test('Every family is distinct and sequential; no old replay timing changes with
  assert.ok(flow.durationMs>=flow.counterActions.at(-1).at+flow.counterActions.at(-1).duration);
  assert.equal(plain.counterActions.length,0);
 });
-test('The first ten Counter families and four fire rarities are activated by the actual engine in the review fixture',()=>{
+test('All Counter variants are activated or armed without exposing covered cards in the review fixture',()=>{
  for(const id of COUNTER_REVIEW_CASES){
   const b=counterReviewBattle(id,0),def=counterReviewDefinition(id);
   const order={cards:[0],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons',counterSupportId:b.sides.A.escorts[0]?.id};
   const result=resolvePreparedFleetTurn(b,'A',order,1000);
   assert.ok(result.ok,id+': '+result.reason);
   const sequence=fleetResolutionSequence(result.events,[{id}],b,result);
-  assert.ok(sequence.counterActions.some(e=>e.cardId===id&&e.family===def.counterFamily&&e.phase==='activate'),id);
+  if(def.counterMode==='covered'){assert.ok(result.events.some(e=>e.kind==='trap-set'),id);assert.ok(!sequence.counterActions.some(e=>e.cardId===id),id);}else assert.ok(sequence.counterActions.some(e=>e.cardId===id&&e.family===def.counterFamily&&e.phase==='activate'),id);
   assert.ok(!sequence.counterActions.some(e=>e.secretReplica),id);
  }
 });

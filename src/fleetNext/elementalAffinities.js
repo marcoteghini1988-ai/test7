@@ -1,3 +1,4 @@
+import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Eclissi Stellare — 10 affinità e profili delle 12 madri.
 // La compatibilità non cambia i danni della modalità HP: le future Carte Energia
 // attiveranno un colpo elementale distinto dagli spari normali già esistenti.
@@ -34,7 +35,8 @@ export const FLEET_ELEMENT_IDENTITIES=Object.freeze({
  L03:Object.freeze(['mineral','metallic']),L04:Object.freeze(['refrigerant','radiant'])
 });
 
-export const fleetElements=id=>FLEET_ELEMENT_IDENTITIES[id]||Object.freeze([]);
+const starterElements=Object.freeze({S01:Object.freeze(['plasma']),S02:Object.freeze(['cryogenic']),S03:Object.freeze(['refrigerant'])});
+export const fleetElements=id=>FLEET_ELEMENT_IDENTITIES[id]||starterElements[id]||(campaignEncounterMotherById(id)?Object.freeze([campaignEncounterMotherById(id).element]):Object.freeze([]));
 export function secondaryElementUnlockLevel(shipId){
  if(fleetElements(shipId).length<2)return null;
  const max=shipMaxLevel(shipId);

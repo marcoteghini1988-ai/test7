@@ -1,5 +1,6 @@
 // Numeri di lavoro: l'autore sceglierà nomi, illustrazioni e bilanciamento finali.
 // I numeri respinti non generano carte; la proposta 41 non è stata approvata.
+import {STRATEGY_TURN_INHERITANCE_CARD,STRATEGY_TURN_INHERITANCE_NUMBER} from '../overhaul/strategyInheritanceCard.js';
 import en from './strategyTexts.en.json' with {type:'json'};
 const rarities=['Comune','Rara','Epica','Leggendaria'];
 const copyLimit={Comune:5,Rara:4,Epica:3,Leggendaria:2};
@@ -20,7 +21,7 @@ for(let tier=0;tier<4;tier++){
  definitions.push({number:38,rarity,
   description:tier===3?en.energyAll:format(en.energy,{count:tier+1,cardWord:tier?'cards':'card'})});
 }
-export const APPROVED_STRATEGY_CARDS=Object.freeze(definitions.map(({number,description,rarity,zone})=>{
+export const APPROVED_STRATEGY_CARDS=Object.freeze([...definitions.map(({number,description,rarity,zone})=>{
  const id=`strategy-${String(number).padStart(2,'0')}${[34,35,36,37,38].includes(number)?'-'+rarity[0].toLowerCase():''}`;
  return Object.freeze({id,name:en.names?.[number]||`Strategy ${String(number).padStart(2,'0')}`,
   nome:en.names?.[number]||`Strategy ${String(number).padStart(2,'0')}`,
@@ -28,8 +29,8 @@ export const APPROVED_STRATEGY_CARDS=Object.freeze(definitions.map(({number,desc
   playable:true,nativeFace:true,maxCopiesPerDeck:copyLimit[rarity],
   effectProposed:description,effectSpec:Object.freeze({type:'approvedStrategy',number,
    ...(zone?{zone}:{}),...([34,35,36,37,38].includes(number)?{tier:rarities.indexOf(rarity)+1}:{})})});
-}));
+}),STRATEGY_TURN_INHERITANCE_CARD]);
 export const APPROVED_STRATEGY_BY_ID=Object.freeze(Object.fromEntries(APPROVED_STRATEGY_CARDS.map(c=>[c.id,c])));
-export const APPROVED_STRATEGY_FAMILIES=Object.freeze([...new Set(definitions.map(d=>d.number))]);
-if(APPROVED_STRATEGY_FAMILIES.length!==33||APPROVED_STRATEGY_CARDS.length!==48||
- new Set(APPROVED_STRATEGY_CARDS.map(c=>c.id)).size!==48)throw Error('Registro Strategie approvate incoerente');
+export const APPROVED_STRATEGY_FAMILIES=Object.freeze([...new Set([...definitions.map(d=>d.number),STRATEGY_TURN_INHERITANCE_NUMBER])]);
+if(APPROVED_STRATEGY_FAMILIES.length!==34||APPROVED_STRATEGY_CARDS.length!==49||
+ new Set(APPROVED_STRATEGY_CARDS.map(c=>c.id)).size!==49)throw Error('Registro Strategie approvate incoerente');

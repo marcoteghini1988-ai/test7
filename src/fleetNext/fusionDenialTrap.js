@@ -9,7 +9,7 @@ export const FUSION_DENIAL_TRAP=Object.freeze({
  rarita:'Leggendaria',rarityPending:false,
  maxCopiesPerDeck:1,copyLimitPending:false,acquisitionPending:true,
  visualBrief:'Un sigillo d’interferenza si attiva attorno a due navicelle che stanno per fondersi; il collegamento si spezza prima di completarsi.',
- effectProposed:'Trappola coperta. Annulla la prossima Carta Navicella Fusione giocata dall’avversario: la carta viene scartata e il supporto resta invariato.',
+ effectProposed:'Trappola coperta. Annulla la prossima Carta Fusione Macchina giocata dall’avversario: la carta viene scartata e il supporto resta invariato.',
  effectSpec:Object.freeze({type:'trap',trigger:'shipFusion',action:'cancel'})
 });
 export const FUSION_DENIAL_TRAPS=Object.freeze([FUSION_DENIAL_TRAP]);

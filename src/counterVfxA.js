@@ -46,8 +46,8 @@ function fire(c,e,g,t,r){
  const base=s.y+h*.15;
  const hudBottom=g.side==='B'&&g.component?g.component.y+g.component.h/2+5:0;
  c.save();c.beginPath();c.rect(0,hudBottom,450,Math.max(1,800-hudBottom));c.clip();
- glow(c,s.x,base+6,w*.83,h*.27,'255,73,4',intensity*.87);
- glow(c,s.x,base-h*.03,w*.53,h*.42,'252,114,10',intensity*(.58+.12*Math.sin(time*16)));
+ glow(c,s.x,base+6,w*.83,h*.27,'255,73,4',intensity*(activated?.87:.23));
+ glow(c,s.x,base-h*.03,w*.53,h*.42,'252,114,10',intensity*(activated?.58:.16));
  // A counter ignites around the owner's hull; a reprisal visibly burns the
  // enemy engine itself. A pulse from the owner isn't a second weapon shot.
  const jet=I(r,'fuel-jet');
@@ -62,13 +62,27 @@ function fire(c,e,g,t,r){
   // One primary vent, with smaller isolated hull seams. The exposed adjacent
   // flame at each end has its own different shape, tilt, heat and elevation.
   const heroX=s.x-w*.095,heroBase=base+h*.025;
-  const tall=Math.min(h*(.52+.39*heat),Math.max(23,(heroBase-hudBottom)*.99)),ww=tall*.82;
-  sheet(c,flame,time+.09,heroX,heroBase-tall*.47,ww,tall,Math.min(1,intensity*1.14));
+  const tall=Math.min(h*(.82+.35*heat),Math.max(32,(heroBase-hudBottom)*.99)),ww=tall*.82;
+  // Wind bends the tips independently while each flame stays rooted on the hull.
+  for(let j=0;j<5;j++){
+   const phase=time*7+j*1.7,rootX=s.x+(j-2)*w*.108,rootY=base-h*.045;
+   const height=Math.min((rootY-hudBottom)*.94,h*(.36+.14*Math.sin(phase)+.18*heat));
+   if(height<4)continue;
+   const width=w*(.068+.009*Math.cos(phase)),bend=width*Math.sin(phase*.87);
+   const tone=c.createLinearGradient(rootX,rootY,rootX,rootY-height);
+   tone.addColorStop(0,'#ffe390');tone.addColorStop(.38,'#ffac28');tone.addColorStop(.78,'#ff6718');tone.addColorStop(1,'rgba(223,43,4,.34)');
+   c.save();c.globalAlpha*=ease(0,.13,t)*(1-ease(.79,1,t))*.90;c.fillStyle=tone;
+   c.beginPath();c.moveTo(rootX-width,rootY);
+   c.bezierCurveTo(rootX-width*1.4,rootY-height*.32,rootX+bend+width*.35,rootY-height*.66,rootX+bend,rootY-height);
+   c.bezierCurveTo(rootX+bend+width*1.3,rootY-height*.6,rootX+width*.42,rootY-height*.46,rootX+width,rootY-height*.25);
+   c.quadraticCurveTo(rootX+width*1.2,rootY,rootX,rootY);c.closePath();c.fill();c.restore();
+  }
+  sheet(c,flame,time+.09,heroX,heroBase-tall*.47,ww,tall,Math.min(1,intensity*1.65));
   for(let i=0;i<2;i++){
    const sign=i===0?-1:1,lean=sign*(i===0?-.26:.19),
-    ht=h*(i===0?.34:.53)*(.62+.42*heat),xx=s.x+sign*w*(i===0?.22:.18),yy=base+(i===0?.02:-.095)*h;
+    ht=h*(i===0?.48:.66)*(.87+.21*heat),xx=s.x+sign*w*(i===0?.22:.18),yy=base+(i===0?.02:-.095)*h;
    c.save();c.translate(xx,yy);c.rotate(lean);
-   sheet(c,jet,time+(i===0?.69:.38),0,-ht*.43,ht*(i===0?.84:.68),ht,intensity*(i===0?.82:1),i===1);c.restore();
+   sheet(c,jet,time+(i===0?.69:.38),0,-ht*.43,ht*(i===0?.84:.68),ht,Math.min(1,intensity*(i===0?1.28:1.5)),i===1);c.restore();
   }
  }
  particles(c,s.x,base,w*(activated?1.25:.8),time,Math.round(24+35*heat),'ember',intensity);

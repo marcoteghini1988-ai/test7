@@ -206,8 +206,9 @@ test('Counter placement is immediate, covered trap remains secret and D08 requir
  assert.equal(r.events.filter(e=>e.kind==='trap-set').length,1);
  assert.ok(!r.events.some(e=>e.cardId===trap));
 });
-test('all 28 active Counter variants arm immediately on both sides',async()=>{
+test('all 138 active Counter variants arm immediately on both sides',async()=>{
  const {ALL_COUNTER_CARDS}=await import('./fleetNext/rules.js');
+ assert.equal(ALL_COUNTER_CARDS.length,138);
  for(const c of ALL_COUNTER_CARDS)for(const who of ['A','B']){
   let b=fresh(c.counterFamily==='D18'?['N00']:['N00','C03']);
   if(who==='B'){[b.sides.A,b.sides.B]=[b.sides.B,b.sides.A];b.turn='B';}

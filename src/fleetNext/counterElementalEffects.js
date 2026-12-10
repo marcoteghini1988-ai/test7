@@ -148,6 +148,8 @@ export function counterPreventImpact(b,ctx,events,emit,defender,kind,unit,amount
   targetSlot:unit.slot,attackCardId:data.attackCardId};
  for(const d of activeElementalCounters(defender,b.ply)){
   if(amount<=0)break;
+  // A T23 retaliation can deal damage outside the attacker's own turn.
+  if(d.counterFamily==='D17'&&b.turn!==ctx.who)continue;
   if(['D04','D05','D17'].includes(d.counterFamily)){
    const before=amount,enemyTurn=Math.floor((b.ply-d.activatedPly+1)/2);
    if(d.impactPly!==b.ply){d.impactPly=b.ply;d.impactCounts={};}

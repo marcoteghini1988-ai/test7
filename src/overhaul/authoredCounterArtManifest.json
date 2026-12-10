@@ -1,0 +1,692 @@
+{
+  "counter-d01-c": {
+    "family": "D01",
+    "id": "D01",
+    "url": "/assets/authored-counter-art/D01.webp"
+  },
+  "counter-d01-r": {
+    "family": "D01",
+    "id": "D01",
+    "url": "/assets/authored-counter-art/D01.webp"
+  },
+  "counter-d01-e": {
+    "family": "D01",
+    "id": "D01",
+    "url": "/assets/authored-counter-art/D01.webp"
+  },
+  "counter-d01-l": {
+    "family": "D01",
+    "id": "D01",
+    "url": "/assets/authored-counter-art/D01.webp"
+  },
+  "counter-d02-plasma-c": {
+    "family": "D02",
+    "id": "D02-plasma",
+    "url": "/assets/authored-counter-art/D02-plasma.webp"
+  },
+  "counter-d02-plasma-r": {
+    "family": "D02",
+    "id": "D02-plasma",
+    "url": "/assets/authored-counter-art/D02-plasma.webp"
+  },
+  "counter-d02-plasma-e": {
+    "family": "D02",
+    "id": "D02-plasma",
+    "url": "/assets/authored-counter-art/D02-plasma.webp"
+  },
+  "counter-d02-plasma-l": {
+    "family": "D02",
+    "id": "D02-plasma",
+    "url": "/assets/authored-counter-art/D02-plasma.webp"
+  },
+  "counter-d02-refrigerant-c": {
+    "family": "D02",
+    "id": "D02-refrigerant",
+    "url": "/assets/authored-counter-art/D02-refrigerant.webp"
+  },
+  "counter-d02-refrigerant-r": {
+    "family": "D02",
+    "id": "D02-refrigerant",
+    "url": "/assets/authored-counter-art/D02-refrigerant.webp"
+  },
+  "counter-d02-refrigerant-e": {
+    "family": "D02",
+    "id": "D02-refrigerant",
+    "url": "/assets/authored-counter-art/D02-refrigerant.webp"
+  },
+  "counter-d02-refrigerant-l": {
+    "family": "D02",
+    "id": "D02-refrigerant",
+    "url": "/assets/authored-counter-art/D02-refrigerant.webp"
+  },
+  "counter-d02-cryogenic-c": {
+    "family": "D02",
+    "id": "D02-cryogenic",
+    "url": "/assets/authored-counter-art/D02-cryogenic.webp"
+  },
+  "counter-d02-cryogenic-r": {
+    "family": "D02",
+    "id": "D02-cryogenic",
+    "url": "/assets/authored-counter-art/D02-cryogenic.webp"
+  },
+  "counter-d02-cryogenic-e": {
+    "family": "D02",
+    "id": "D02-cryogenic",
+    "url": "/assets/authored-counter-art/D02-cryogenic.webp"
+  },
+  "counter-d02-cryogenic-l": {
+    "family": "D02",
+    "id": "D02-cryogenic",
+    "url": "/assets/authored-counter-art/D02-cryogenic.webp"
+  },
+  "counter-d02-ionic-c": {
+    "family": "D02",
+    "id": "D02-ionic",
+    "url": "/assets/authored-counter-art/D02-ionic.webp"
+  },
+  "counter-d02-ionic-r": {
+    "family": "D02",
+    "id": "D02-ionic",
+    "url": "/assets/authored-counter-art/D02-ionic.webp"
+  },
+  "counter-d02-ionic-e": {
+    "family": "D02",
+    "id": "D02-ionic",
+    "url": "/assets/authored-counter-art/D02-ionic.webp"
+  },
+  "counter-d02-ionic-l": {
+    "family": "D02",
+    "id": "D02-ionic",
+    "url": "/assets/authored-counter-art/D02-ionic.webp"
+  },
+  "counter-d02-mineral-c": {
+    "family": "D02",
+    "id": "D02-mineral",
+    "url": "/assets/authored-counter-art/D02-mineral.webp"
+  },
+  "counter-d02-mineral-r": {
+    "family": "D02",
+    "id": "D02-mineral",
+    "url": "/assets/authored-counter-art/D02-mineral.webp"
+  },
+  "counter-d02-mineral-e": {
+    "family": "D02",
+    "id": "D02-mineral",
+    "url": "/assets/authored-counter-art/D02-mineral.webp"
+  },
+  "counter-d02-mineral-l": {
+    "family": "D02",
+    "id": "D02-mineral",
+    "url": "/assets/authored-counter-art/D02-mineral.webp"
+  },
+  "counter-d02-aerial-c": {
+    "family": "D02",
+    "id": "D02-aerial",
+    "url": "/assets/authored-counter-art/D02-aerial.webp"
+  },
+  "counter-d02-aerial-r": {
+    "family": "D02",
+    "id": "D02-aerial",
+    "url": "/assets/authored-counter-art/D02-aerial.webp"
+  },
+  "counter-d02-aerial-e": {
+    "family": "D02",
+    "id": "D02-aerial",
+    "url": "/assets/authored-counter-art/D02-aerial.webp"
+  },
+  "counter-d02-aerial-l": {
+    "family": "D02",
+    "id": "D02-aerial",
+    "url": "/assets/authored-counter-art/D02-aerial.webp"
+  },
+  "counter-d02-radiant-c": {
+    "family": "D02",
+    "id": "D02-radiant",
+    "url": "/assets/authored-counter-art/D02-radiant.webp"
+  },
+  "counter-d02-radiant-r": {
+    "family": "D02",
+    "id": "D02-radiant",
+    "url": "/assets/authored-counter-art/D02-radiant.webp"
+  },
+  "counter-d02-radiant-e": {
+    "family": "D02",
+    "id": "D02-radiant",
+    "url": "/assets/authored-counter-art/D02-radiant.webp"
+  },
+  "counter-d02-radiant-l": {
+    "family": "D02",
+    "id": "D02-radiant",
+    "url": "/assets/authored-counter-art/D02-radiant.webp"
+  },
+  "counter-d02-void-c": {
+    "family": "D02",
+    "id": "D02-void",
+    "url": "/assets/authored-counter-art/D02-void.webp"
+  },
+  "counter-d02-void-r": {
+    "family": "D02",
+    "id": "D02-void",
+    "url": "/assets/authored-counter-art/D02-void.webp"
+  },
+  "counter-d02-void-e": {
+    "family": "D02",
+    "id": "D02-void",
+    "url": "/assets/authored-counter-art/D02-void.webp"
+  },
+  "counter-d02-void-l": {
+    "family": "D02",
+    "id": "D02-void",
+    "url": "/assets/authored-counter-art/D02-void.webp"
+  },
+  "counter-d02-metallic-c": {
+    "family": "D02",
+    "id": "D02-metallic",
+    "url": "/assets/authored-counter-art/D02-metallic.webp"
+  },
+  "counter-d02-metallic-r": {
+    "family": "D02",
+    "id": "D02-metallic",
+    "url": "/assets/authored-counter-art/D02-metallic.webp"
+  },
+  "counter-d02-metallic-e": {
+    "family": "D02",
+    "id": "D02-metallic",
+    "url": "/assets/authored-counter-art/D02-metallic.webp"
+  },
+  "counter-d02-metallic-l": {
+    "family": "D02",
+    "id": "D02-metallic",
+    "url": "/assets/authored-counter-art/D02-metallic.webp"
+  },
+  "counter-d02-gravity-c": {
+    "family": "D02",
+    "id": "D02-gravity",
+    "url": "/assets/authored-counter-art/D02-gravity.webp"
+  },
+  "counter-d02-gravity-r": {
+    "family": "D02",
+    "id": "D02-gravity",
+    "url": "/assets/authored-counter-art/D02-gravity.webp"
+  },
+  "counter-d02-gravity-e": {
+    "family": "D02",
+    "id": "D02-gravity",
+    "url": "/assets/authored-counter-art/D02-gravity.webp"
+  },
+  "counter-d02-gravity-l": {
+    "family": "D02",
+    "id": "D02-gravity",
+    "url": "/assets/authored-counter-art/D02-gravity.webp"
+  },
+  "counter-d03-e": {
+    "family": "D03",
+    "id": "D03",
+    "url": "/assets/authored-counter-art/D03.webp"
+  },
+  "counter-d04-e": {
+    "family": "D04",
+    "id": "D04",
+    "url": "/assets/authored-counter-art/D04.webp"
+  },
+  "counter-d05-e": {
+    "family": "D05",
+    "id": "D05",
+    "url": "/assets/authored-counter-art/D05.webp"
+  },
+  "counter-d05-l": {
+    "family": "D05",
+    "id": "D05",
+    "url": "/assets/authored-counter-art/D05.webp"
+  },
+  "counter-d06-c": {
+    "family": "D06",
+    "id": "D06",
+    "url": "/assets/authored-counter-art/D06.webp"
+  },
+  "counter-d06-r": {
+    "family": "D06",
+    "id": "D06",
+    "url": "/assets/authored-counter-art/D06.webp"
+  },
+  "counter-d06-e": {
+    "family": "D06",
+    "id": "D06",
+    "url": "/assets/authored-counter-art/D06.webp"
+  },
+  "counter-d06-l": {
+    "family": "D06",
+    "id": "D06",
+    "url": "/assets/authored-counter-art/D06.webp"
+  },
+  "counter-d07-l": {
+    "family": "D07",
+    "id": "D07",
+    "url": "/assets/authored-counter-art/D07.webp"
+  },
+  "counter-d08-e": {
+    "family": "D08",
+    "id": "D08",
+    "url": "/assets/authored-counter-art/D08.webp"
+  },
+  "counter-d09-l": {
+    "family": "D09",
+    "id": "D09",
+    "url": "/assets/authored-counter-art/D09.webp"
+  },
+  "counter-d10-l": {
+    "family": "D10",
+    "id": "D10",
+    "url": "/assets/authored-counter-art/D10.webp"
+  },
+  "counter-d11-l": {
+    "family": "D11",
+    "id": "D11",
+    "url": "/assets/authored-counter-art/D11.webp"
+  },
+  "counter-d12-e": {
+    "family": "D12",
+    "id": "D12",
+    "url": "/assets/authored-counter-art/D12.webp"
+  },
+  "counter-d13-l": {
+    "family": "D13",
+    "id": "D13",
+    "url": "/assets/authored-counter-art/D13.webp"
+  },
+  "counter-d14-c": {
+    "family": "D14",
+    "id": "D14",
+    "url": "/assets/authored-counter-art/D14.webp"
+  },
+  "counter-d15-l": {
+    "family": "D15",
+    "id": "D15",
+    "url": "/assets/authored-counter-art/D15.webp"
+  },
+  "counter-d16-e": {
+    "family": "D16",
+    "id": "D16",
+    "url": "/assets/authored-counter-art/D16.webp"
+  },
+  "counter-d17-c": {
+    "family": "D17",
+    "id": "D17",
+    "url": "/assets/authored-counter-art/D17.webp"
+  },
+  "counter-d17-r": {
+    "family": "D17",
+    "id": "D17",
+    "url": "/assets/authored-counter-art/D17.webp"
+  },
+  "counter-d17-e": {
+    "family": "D17",
+    "id": "D17",
+    "url": "/assets/authored-counter-art/D17.webp"
+  },
+  "counter-d17-l": {
+    "family": "D17",
+    "id": "D17",
+    "url": "/assets/authored-counter-art/D17.webp"
+  },
+  "counter-d18-l": {
+    "family": "D18",
+    "id": "D18",
+    "url": "/assets/authored-counter-art/D18.webp"
+  },
+  "counter-d19-e": {
+    "family": "D19",
+    "id": "D19",
+    "url": "/assets/authored-counter-art/D19.webp"
+  },
+  "counter-d20-e": {
+    "family": "D20",
+    "id": "D20",
+    "url": "/assets/authored-counter-art/D20.webp"
+  },
+  "counter-d21-l": {
+    "family": "D21",
+    "id": "D21",
+    "url": "/assets/authored-counter-art/D21.webp"
+  },
+  "counter-d22-e": {
+    "family": "D22",
+    "id": "D22",
+    "url": "/assets/authored-counter-art/D22.webp"
+  },
+  "counter-d23-c": {
+    "family": "D23",
+    "id": "D23",
+    "url": "/assets/authored-counter-art/D23.webp"
+  },
+  "counter-d23-r": {
+    "family": "D23",
+    "id": "D23",
+    "url": "/assets/authored-counter-art/D23.webp"
+  },
+  "counter-d23-e": {
+    "family": "D23",
+    "id": "D23",
+    "url": "/assets/authored-counter-art/D23.webp"
+  },
+  "counter-d23-l": {
+    "family": "D23",
+    "id": "D23",
+    "url": "/assets/authored-counter-art/D23.webp"
+  },
+  "counter-d24-e": {
+    "family": "D24",
+    "id": "D24",
+    "url": "/assets/authored-counter-art/D24.webp"
+  },
+  "counter-d25-e": {
+    "family": "D25",
+    "id": "D25",
+    "url": "/assets/authored-counter-art/D25.webp"
+  },
+  "counter-t01-l": {
+    "family": "T01",
+    "id": "T01",
+    "url": "/assets/authored-counter-art/T01.webp"
+  },
+  "counter-t02-c": {
+    "family": "T02",
+    "id": "T02",
+    "url": "/assets/authored-counter-art/T02.webp"
+  },
+  "counter-t02-r": {
+    "family": "T02",
+    "id": "T02",
+    "url": "/assets/authored-counter-art/T02.webp"
+  },
+  "counter-t02-e": {
+    "family": "T02",
+    "id": "T02",
+    "url": "/assets/authored-counter-art/T02.webp"
+  },
+  "counter-t02-l": {
+    "family": "T02",
+    "id": "T02",
+    "url": "/assets/authored-counter-art/T02.webp"
+  },
+  "counter-t03-l": {
+    "family": "T03",
+    "id": "T03",
+    "url": "/assets/authored-counter-art/T03.webp"
+  },
+  "counter-t04-e": {
+    "family": "T04",
+    "id": "T04",
+    "url": "/assets/authored-counter-art/T04.webp"
+  },
+  "counter-t05-l": {
+    "family": "T05",
+    "id": "T05",
+    "url": "/assets/authored-counter-art/T05.webp"
+  },
+  "counter-t06-l": {
+    "family": "T06",
+    "id": "T06",
+    "url": "/assets/authored-counter-art/T06.webp"
+  },
+  "counter-t07-e": {
+    "family": "T07",
+    "id": "T07",
+    "url": "/assets/authored-counter-art/T07.webp"
+  },
+  "counter-t08-e": {
+    "family": "T08",
+    "id": "T08",
+    "url": "/assets/authored-counter-art/T08.webp"
+  },
+  "counter-t09-l": {
+    "family": "T09",
+    "id": "T09",
+    "url": "/assets/authored-counter-art/T09.webp"
+  },
+  "counter-t10-e": {
+    "family": "T10",
+    "id": "T10",
+    "url": "/assets/authored-counter-art/T10.webp"
+  },
+  "counter-t11-e": {
+    "family": "T11",
+    "id": "T11",
+    "url": "/assets/authored-counter-art/T11.webp"
+  },
+  "counter-t12-e": {
+    "family": "T12",
+    "id": "T12",
+    "url": "/assets/authored-counter-art/T12.webp"
+  },
+  "counter-t13-e": {
+    "family": "T13",
+    "id": "T13",
+    "url": "/assets/authored-counter-art/T13.webp"
+  },
+  "counter-t14-c": {
+    "family": "T14",
+    "id": "T14",
+    "url": "/assets/authored-counter-art/T14.webp"
+  },
+  "counter-t14-r": {
+    "family": "T14",
+    "id": "T14",
+    "url": "/assets/authored-counter-art/T14.webp"
+  },
+  "counter-t14-e": {
+    "family": "T14",
+    "id": "T14",
+    "url": "/assets/authored-counter-art/T14.webp"
+  },
+  "counter-t14-l": {
+    "family": "T14",
+    "id": "T14",
+    "url": "/assets/authored-counter-art/T14.webp"
+  },
+  "counter-t15-l": {
+    "family": "T15",
+    "id": "T15",
+    "url": "/assets/authored-counter-art/T15.webp"
+  },
+  "counter-t16-l": {
+    "family": "T16",
+    "id": "T16",
+    "url": "/assets/authored-counter-art/T16.webp"
+  },
+  "counter-t17-e": {
+    "family": "T17",
+    "id": "T17",
+    "url": "/assets/authored-counter-art/T17.webp"
+  },
+  "counter-t18-e": {
+    "family": "T18",
+    "id": "T18",
+    "url": "/assets/authored-counter-art/T18.webp"
+  },
+  "counter-t19-l": {
+    "family": "T19",
+    "id": "T19",
+    "url": "/assets/authored-counter-art/T19.webp"
+  },
+  "counter-t20-l": {
+    "family": "T20",
+    "id": "T20",
+    "url": "/assets/authored-counter-art/T20.webp"
+  },
+  "counter-t21-character-c": {
+    "family": "T21",
+    "id": "T21-character",
+    "url": "/assets/authored-counter-art/T21-character.webp"
+  },
+  "counter-t21-character-r": {
+    "family": "T21",
+    "id": "T21-character",
+    "url": "/assets/authored-counter-art/T21-character.webp"
+  },
+  "counter-t21-character-e": {
+    "family": "T21",
+    "id": "T21-character",
+    "url": "/assets/authored-counter-art/T21-character.webp"
+  },
+  "counter-t21-character-l": {
+    "family": "T21",
+    "id": "T21-character",
+    "url": "/assets/authored-counter-art/T21-character.webp"
+  },
+  "counter-t21-defense-c": {
+    "family": "T21",
+    "id": "T21-defense",
+    "url": "/assets/authored-counter-art/T21-defense.webp"
+  },
+  "counter-t21-defense-r": {
+    "family": "T21",
+    "id": "T21-defense",
+    "url": "/assets/authored-counter-art/T21-defense.webp"
+  },
+  "counter-t21-defense-e": {
+    "family": "T21",
+    "id": "T21-defense",
+    "url": "/assets/authored-counter-art/T21-defense.webp"
+  },
+  "counter-t21-defense-l": {
+    "family": "T21",
+    "id": "T21-defense",
+    "url": "/assets/authored-counter-art/T21-defense.webp"
+  },
+  "counter-t21-trap-c": {
+    "family": "T21",
+    "id": "T21-trap",
+    "url": "/assets/authored-counter-art/T21-trap.webp"
+  },
+  "counter-t21-trap-r": {
+    "family": "T21",
+    "id": "T21-trap",
+    "url": "/assets/authored-counter-art/T21-trap.webp"
+  },
+  "counter-t21-trap-e": {
+    "family": "T21",
+    "id": "T21-trap",
+    "url": "/assets/authored-counter-art/T21-trap.webp"
+  },
+  "counter-t21-trap-l": {
+    "family": "T21",
+    "id": "T21-trap",
+    "url": "/assets/authored-counter-art/T21-trap.webp"
+  },
+  "counter-t21-strategy-c": {
+    "family": "T21",
+    "id": "T21-strategy",
+    "url": "/assets/authored-counter-art/T21-strategy.webp"
+  },
+  "counter-t21-strategy-r": {
+    "family": "T21",
+    "id": "T21-strategy",
+    "url": "/assets/authored-counter-art/T21-strategy.webp"
+  },
+  "counter-t21-strategy-e": {
+    "family": "T21",
+    "id": "T21-strategy",
+    "url": "/assets/authored-counter-art/T21-strategy.webp"
+  },
+  "counter-t21-strategy-l": {
+    "family": "T21",
+    "id": "T21-strategy",
+    "url": "/assets/authored-counter-art/T21-strategy.webp"
+  },
+  "counter-t21-terrain-c": {
+    "family": "T21",
+    "id": "T21-terrain",
+    "url": "/assets/authored-counter-art/T21-terrain.webp"
+  },
+  "counter-t21-terrain-r": {
+    "family": "T21",
+    "id": "T21-terrain",
+    "url": "/assets/authored-counter-art/T21-terrain.webp"
+  },
+  "counter-t21-terrain-e": {
+    "family": "T21",
+    "id": "T21-terrain",
+    "url": "/assets/authored-counter-art/T21-terrain.webp"
+  },
+  "counter-t21-terrain-l": {
+    "family": "T21",
+    "id": "T21-terrain",
+    "url": "/assets/authored-counter-art/T21-terrain.webp"
+  },
+  "counter-t21-weapon-c": {
+    "family": "T21",
+    "id": "T21-weapon",
+    "url": "/assets/authored-counter-art/T21-weapon.webp"
+  },
+  "counter-t21-weapon-r": {
+    "family": "T21",
+    "id": "T21-weapon",
+    "url": "/assets/authored-counter-art/T21-weapon.webp"
+  },
+  "counter-t21-weapon-e": {
+    "family": "T21",
+    "id": "T21-weapon",
+    "url": "/assets/authored-counter-art/T21-weapon.webp"
+  },
+  "counter-t21-weapon-l": {
+    "family": "T21",
+    "id": "T21-weapon",
+    "url": "/assets/authored-counter-art/T21-weapon.webp"
+  },
+  "counter-t22-l": {
+    "family": "T22",
+    "id": "T22",
+    "url": "/assets/authored-counter-art/T22.webp"
+  },
+  "counter-t23-l": {
+    "family": "T23",
+    "id": "T23",
+    "url": "/assets/authored-counter-art/T23.webp"
+  },
+  "counter-t24-e": {
+    "family": "T24",
+    "id": "T24",
+    "url": "/assets/authored-counter-art/T24.webp"
+  },
+  "counter-t25-c": {
+    "family": "T25",
+    "id": "T25",
+    "url": "/assets/authored-counter-art/T25.webp"
+  },
+  "counter-t25-r": {
+    "family": "T25",
+    "id": "T25",
+    "url": "/assets/authored-counter-art/T25.webp"
+  },
+  "counter-t25-e": {
+    "family": "T25",
+    "id": "T25",
+    "url": "/assets/authored-counter-art/T25.webp"
+  },
+  "counter-t25-l": {
+    "family": "T25",
+    "id": "T25",
+    "url": "/assets/authored-counter-art/T25.webp"
+  },
+  "counter-t26-c": {
+    "family": "T26",
+    "id": "T26",
+    "url": "/assets/authored-counter-art/T26.webp"
+  },
+  "counter-t26-r": {
+    "family": "T26",
+    "id": "T26",
+    "url": "/assets/authored-counter-art/T26.webp"
+  },
+  "counter-t26-e": {
+    "family": "T26",
+    "id": "T26",
+    "url": "/assets/authored-counter-art/T26.webp"
+  },
+  "counter-t26-l": {
+    "family": "T26",
+    "id": "T26",
+    "url": "/assets/authored-counter-art/T26.webp"
+  }
+}

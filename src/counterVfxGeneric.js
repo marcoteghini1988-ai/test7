@@ -24,7 +24,24 @@ function degrading(c,e,g,t,r){const z=g.ship,a=fade(t);const smoke=asset(r,'bill
 }
 function progress(c,e,g,t,r){const z=g.ship,a=fade(t),sign=g.owner==='A'?-1:1;const cloud=asset(r,'pressure-shear');const hits=Math.max(1,e.enemyTurn||1);const strength=e.reduction||100;
  for(let i=0;i<hits;i++){const x=z.x+(i-(hits-1)/2)*z.w*.27,y=z.y+sign*z.h*.44;cell(c,cloud,4,4,t*16,x,y,z.w*.95,z.h*.72,sign*.1,a*.9);glow(c,x,y,29,13,'104,168,255',a*.78);}
- if(e.action==='progressive-deflect'){const u=smooth(t),direction=z.x>225?-1:1;for(let i=0;i<30;i++){const v=clamp(u-i*.014);const x=z.x+direction*(v*v*160),y=z.y+sign*(z.h*.4+20*Math.sin(v*3.14)-55*v);const alpha=a*(1-i/30)*Math.max(.15,strength/100);glow(c,x,y,7+(1-v)*10,3,'174,207,255',alpha);}for(let i=0;i<28;i++)spark(c,z.x,z.y+sign*z.h*.4,t,'148,202,255',i,45);}
+ if(e.action!=='progressive-deflect')return;
+ // Show the shot striking the deflector, then leaving on a different bearing.
+ const x=z.x,y=z.y+sign*z.h*.46,away=x>225?-1:1;
+ const incoming=t<.34,travel=incoming?t/.34:(t-.34)/.66;
+ const angle=incoming?-sign*Math.PI/2:Math.atan2(sign*(8+strength*.5),away*105);
+ const px=incoming?x:x+away*(45+strength*.82)*travel;
+ const py=incoming?y+sign*(1-travel)*79:y+sign*(8+strength*.5)*travel;
+ c.save();c.globalAlpha*=a;plate(c,x,y,z.w*.58,9,away*sign*.32,'#e1edf0',.94);
+ c.translate(px,py);c.rotate(angle);
+ c.strokeStyle='#d2a66b';c.lineWidth=2;c.beginPath();c.moveTo(-19,0);c.lineTo(-6,0);c.stroke();
+ const steel=c.createLinearGradient(0,-3,0,3);steel.addColorStop(0,'#344350');steel.addColorStop(.38,'#edf4fa');steel.addColorStop(1,'#596775');
+ c.fillStyle=steel;c.beginPath();c.moveTo(8,0);c.lineTo(1,-3);c.lineTo(-7,-2);c.lineTo(-7,2);c.lineTo(1,3);c.closePath();c.fill();c.restore();
+ if(t>=.32&&t<.58){const dt=(t-.32)/.26;
+  c.save();c.globalAlpha*=1-dt;c.strokeStyle='#ffe2a5';c.lineWidth=1.2;
+  for(let k=0;k<6;k++){const ang=angle+(k-2.5)*.25,len=4+15*dt;
+   c.beginPath();c.moveTo(x+Math.cos(ang)*len*.4,y+Math.sin(ang)*len*.4);c.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);c.stroke();}
+  c.restore();}
+
 }
 function restriction(c,e,g,t,r){const slots=g.allSlots?.length?g.allSlots:g.slots,a=fade(t);for(const [i,z] of slots.entries()){const u=smooth((t-i*.045)*3.5),w=z.w*.93,h=z.h*.18;plate(c,z.x-z.w*.25*(1-u),z.y-z.h*.39,w,h,-.04,'#efad61',a);plate(c,z.x+z.w*.25*(1-u),z.y+z.h*.39,w,h,.04,'#efad61',a);glow(c,z.x,z.y,13,9,'248,152,61',a*u*.55);}}
 function regen(c,e,g,t,r){
@@ -55,10 +72,23 @@ function replication(c,e,g,t,r){const original=g.fleetUnits.find(u=>u.id===e.ori
  if(im){c.save();c.beginPath();c.rect(z.x-z.w/2,z.y+z.h/2-z.h*u,z.w,z.h*u);c.clip();c.globalAlpha=Math.max(.12,u)*Math.min(1,t*8);c.drawImage(im,z.x-z.w/2,z.y-z.h/2,z.w,z.h);c.restore();}
  for(let i=0;i<70;i++){const p=(t*1.4+rnd(i,2))%1,x=z.x+(rnd(i,1)-.5)*z.w*(1.6-p*.6),y=z.y+(rnd(i,3)-.5)*z.h;glow(c,x,y,1.3+rnd(i,5)*2,2,'103,218,249',a*Math.sin(p*Math.PI));}
 }
-function terraininterdict(c,e,g,t,r){const a=fade(t),cy=g.side==='B'?215:502,sweep=lerp(335,cy,smooth(t));
- c.save();const grad=c.createLinearGradient(0,sweep-70,0,sweep+70);grad.addColorStop(0,'rgba(5,10,16,0)');grad.addColorStop(.5,'rgba(5,10,16,'+a*.76+')');grad.addColorStop(1,'rgba(5,10,16,0)');c.fillStyle=grad;c.fillRect(35,sweep-70,380,140);c.restore();
- for(let i=0;i<48;i++){const x=50+rnd(i,1)*350,y=sweep+(rnd(i,2)-.5)*32;glow(c,x,y,2+3*rnd(i,3),3,'255,169,68',a*(1-t)*.7);}
- for(const z of g.fleetUnits)glow(c,z.x,z.y+z.h*.45,z.w*.65,8,'36,60,73',a*.35);
+function terraininterdict(c,e,g,t,r){
+ if(!g.terrain||!g.ship)return;
+ // The shared terrain stays in place. Only positive transfers towards the affected fleet meet the shutter.
+ const src=g.terrain,dst=g.ship,dx=dst.x-src.x,dy=dst.y-src.y,dist=Math.hypot(dx,dy);
+ if(dist<1)return;
+ const reach=Math.min(dist*.65,140),angle=Math.atan2(dy,dx),a=fade(t);
+ c.save();c.translate(src.x,src.y);c.rotate(angle);c.globalAlpha*=a;
+ const release=e.phase==='release';
+ const opening=18*(release?smooth(t*3.5):1-smooth(t*3.5));
+ for(const sign of [-1,1]){const cy=sign*(8+opening);plate(c,reach,cy,12,18,0,'#dba667',.98);}
+ c.strokeStyle='#4b9688';c.lineWidth=1;c.beginPath();c.moveTo(src.w*.22,0);c.lineTo(reach-7,0);c.stroke();
+ for(let i=0;i<3;i++){const f=clamp((t-i*.17)*2),x=lerp(src.w*.22,release?Math.min(dist,reach+45):reach-8,f);
+  if(t<i*.17||t>i*.17+.62)continue;
+  c.save();c.translate(x,0);c.rotate(-angle);c.globalAlpha*=f>=1?clamp(1-(t-i*.17-.5)*8):1;
+  c.fillStyle='#154a40';c.fillRect(-5,-5,10,10);c.fillStyle='#a6ffbf';c.fillRect(-3,-1,6,2);c.fillRect(-1,-3,2,6);c.restore();}
+ c.restore();
 }
+
 const paints={D03:crossguard,D18:replication,D19:terraininterdict,D04:adaptive,D05:degrading,D17:progress,D22:restriction,D23:regen};
 export function drawCounterVfxGeneric(c,e,g,t,r){const fn=paints[e.family];if(fn&&g?.ship){c.save();try{fn(c,e,g,clamp(t),r);}finally{c.restore();}}}

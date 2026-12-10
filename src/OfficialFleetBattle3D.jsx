@@ -1,3 +1,4 @@
+import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
 import {playImmediateFleetCard,isImmediateFleetCard,autoImmediateFleetAction,playImmediateFleetCharacter} from './fleetNext/combat.js';
 import {turnLimit,chaosBlocks,hiddenMother} from './fleetNext/characterEffects.js';
 import {HydraChoice,CharacterChoices} from './CharacterControls.jsx';
@@ -732,26 +733,32 @@ export default function OfficialFleetBattle3D({
   const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
-  const flow=fleetResolutionSequence(result.events,selectedCards,battle,result);
-  const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
-  setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
-   ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp,startedAt:performance.now(),round:battle.round,events:result.events,
-   selectedCards,
-   weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],
-   resolvedSides:result.battle.sides});
-  // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
+  const split=splitImmediateCounterVisualPhases(result.events);
+  const phases=[{events:split.ordinary,selected:selectedCards,wasSelected:selectedIndexes.length}];
+  for(const reaction of split.reactions){
+   phases.push({events:[reaction.reveal],selected:[],wasSelected:0});
+   phases.push({events:[...reaction.events,reaction.confirmed],selected:reaction.confirmed.triggerCardId?[{id:reaction.confirmed.triggerCardId,grade:1}]:[],wasSelected:0});
+  }
   setMessage('');
   if(result.battle.ply!==battle.ply)setShowBattleCommands(false);
   setSelectedTarget(null);
-  const revealed=result.events.find(event=>event.kind==='trap-reveal');
+  const revealed=split.ordinary.find(event=>event.kind==='trap-reveal');
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
-  resolutionTimeout.current=window.setTimeout(()=>{
-   completeResolution(result);
-   setChosenCards([]);setStrategyChoices({});setHydraPending(false);setEclipseDelay('');
-   if(result.battle.ply!==battle.ply){setCharacter({});setEclipseGuess('');setElementalPrepared(false);}
-   pendingImmediateOrder.current={};
-  },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
+  function nextPhase(i){
+   if(i>=phases.length){
+    completeResolution(result);setChosenCards([]);setStrategyChoices({});setHydraPending(false);setEclipseDelay('');
+    if(result.battle.ply!==battle.ply){setCharacter({});setEclipseGuess('');setElementalPrepared(false);}
+    pendingImmediateOrder.current={};return;
+   }
+   const item=phases[i],flow=fleetResolutionSequence(item.events,item.selected,battle,result);
+   const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
+   setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+    ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
+    selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
+   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0));
+  }
+  nextPhase(0);
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
  useEffect(()=>{
@@ -1164,8 +1171,8 @@ export default function OfficialFleetBattle3D({
  const actualOwnVital=ownTargets.find(p=>p.id===selectedOwnVital)?.id||
   [...ownTargets].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]?.id;
  const needsOwnTarget=chosenTypes.some(type=>effectNeedsOwnTarget(card(type)));
- const playerSlots=projectFleetSlots(player,chosenTypes,'A');
- const enemySlots=projectFleetSlots(enemy,[],'B');
+ const playerSlots=projectFleetSlots(player,chosenTypes,'A','A',battle);
+ const enemySlots=projectFleetSlots(enemy,[],'B','A',battle);
  const selectedType=chosenCards.length?player.hand[chosenCards.at(-1)]:null;
  const selectedActions=chosenTypes.map(id=>card(id)?.effectSpec?.action).filter(Boolean);
  const arkActive=player.ships[0].id==='L04';

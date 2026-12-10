@@ -1,3 +1,4 @@
+import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
 import {shadowVariant} from './shadowBatchSpec.js';
 import {batchShadowWords,batchShadowTextFields,batchShadowSvg} from './shadowBatchCardText.js';
@@ -58,6 +59,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
  const wind=windCardWords(definition.id,normalizeCardTextLocale(locale));
  if(wind)return {name:wind.title.join(' '),category:wind.category,rarity:wind.rarity,
   description:`${wind.duration} · ${wind.damageLabel}: ${wind.damage} · ${wind.defenseLabel}: ${wind.defense} · ${wind.target}`};
+ if(definition.id==='strategy-inherit-robot-turns')return strategyOverhaulText(definition.id,normalizeCardTextLocale(locale));
  if(definition.effectSpec?.type==='approvedStrategy'){
   const text=normalizeCardTextLocale(locale)==='it'?strategyIt:strategyEn;
   const n=definition.effectSpec.number,tier=definition.effectSpec.tier;
