@@ -20,7 +20,7 @@ test('Meccaniche aggiornate: supporti selezionabili direttamente, PASSA senza di
  assert.ok(!board.includes('f3d-support-target-choice'));
  assert.ok(!board.includes('SCEGLI IL SUPPORTO DA COLPIRE'));
  assert.ok(!board.includes('shouldChooseSupportTarget(protectors'));
- assert.ok(board.includes('onSelectTarget={setSelectedTarget}'));
+ assert.ok(board.includes('onSelectTarget={chooseImmediateTarget}'));assert.ok(board.includes('setSelectedTarget(target)'));
  assert.ok(board.includes('fire({endTurn});'));
  assert.ok(board.includes('passDisabled={ended||!myTurn||resolving}'));
  assert.ok(board.includes('f3d-fusion-choice'));

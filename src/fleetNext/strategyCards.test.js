@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {APPROVED_STRATEGY_CARDS,APPROVED_STRATEGY_FAMILIES} from './strategyCards.js';
 import {card,cardRole} from './rules.js';
 import {canSelectNewGeneric,buildNextBaseDeck,buyNextCommonCard} from './nextDeckLoadout.js';
-import {createFleetNextBattle,resolveFleetNextTurn,validateFleetTurn} from './combat.js';
+import {createFleetNextBattle,resolveFleetNextTurn,validateFleetTurn,playImmediateFleetCard} from './combat.js';
 import {HP_SYNC_RULESET} from './hpSynchronization.js';
 import {fleetWeaponProjectiles} from '../maglioBattleVisuals.js';
 import {CURRENT_WEAPON_CARDS} from './weaponRarityEvolutions.js';
@@ -394,4 +394,39 @@ test('shared Terrain can be replayed or removed and borrowed cards return to the
  assert.equal(result.ok,true,result.reason);
  assert.ok(result.battle.sides.B.discard.includes(unique));
  assert.ok(!result.battle.sides.A.discard.includes(unique));
+});
+
+test('automatic strategies resolve without ending the turn for both sides',()=>{
+ const automatic=new Set([1,7,28,30,31,33,34,35,36,37,38,39]);
+ for(const def of APPROVED_STRATEGY_CARDS.filter(c=>automatic.has(c.effectSpec.number))){
+  for(const who of ['A','B']){
+   const b=battleWith(def.id);
+   if(who==='B'){[b.sides.A,b.sides.B]=[b.sides.B,b.sides.A];b.turn='B';}
+   const deadline=b.deadlineMs;
+   const result=playImmediateFleetCard(b,who,0,{},1000);
+   assert.equal(result.ok,true,def.id+' '+who+': '+result.reason);
+   assert.equal(result.battle.turn,who);
+   assert.equal(result.battle.ply,b.ply);
+   assert.equal(result.battle.deadlineMs,deadline);
+   assert.equal(result.events.filter(e=>e.kind==='strategy'&&e.cardId===def.id).length,1,def.id);
+   assert.deepEqual(result.battle.sides[who].sequentialPlayed,[def.id]);
+  }
+ }
+});
+test('all 48 numbered Strategy cards can commit through the immediate transaction',async()=>{
+ const {strategyChoicePrompts}=await import('./strategyEffects.js');
+ for(const def of APPROVED_STRATEGY_CARDS)for(const who of ['A','B']){
+  const b=battleWith(def.id);
+  if(who==='B'){[b.sides.A,b.sides.B]=[b.sides.B,b.sides.A];b.turn='B';}
+  const choice={};
+  for(const key of strategyChoicePrompts(b,who,def,[0],choice).map(p=>p.key)){
+   const p=strategyChoicePrompts(b,who,def,[0],choice).find(p=>p.key===key);
+   if(p?.options.length)choice[key]=p.options[0].value;
+  }
+  const r=playImmediateFleetCard(b,who,0,{strategyChoices:{[def.id]:choice}},1000);
+  assert.equal(r.ok,true,def.id+' '+who+': '+r.reason);
+  assert.equal(r.battle.deadlineMs,b.deadlineMs,def.id);
+  assert.equal(r.battle.turn,who,def.id);
+  assert.equal(r.events.filter(e=>e.kind==='strategy'&&e.cardId===def.id).length,1,def.id);
+ }
 });

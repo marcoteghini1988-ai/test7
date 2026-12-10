@@ -1,6 +1,6 @@
 import {characters,activeNumber,energyDivisor,supportFactor} from './launchCharacters.js';
 import {elementalRelation as characterRelation} from './elementalAffinities.js';
-import {installCharacter,beginCharacterTurn,endCharacterTurn,beforeAttacks,extendDefense,turnLimit,chaosBlocks,characterDamage,clearPriority} from './characterEffects.js';
+import {installCharacter,beginCharacterTurn,endCharacterTurn,beforeAttacks,extendDefense,turnLimit,chaosBlocks,characterDamage,clearPriority,hiddenMother,resolveHydraGuess} from './characterEffects.js';
 import {cardVisualFamily,counterRestrictionCategory} from './cardCategory.js';
 import {phoenixCopies} from './energyPhoenix.js';
 import {activeElementalCounters,waterHidden,enemyTrapSealed,activateElementalCounter,synchronizeRevealedTraps,releaseElementalCounter,startElementalCounterTurn,counterWallImpact,counterPreventImpact,counterAfterImpact,counterRobotPlayed,crossGuardTarget,counterCloneCandidate,counterSuppresses} from './counterElementalEffects.js';
@@ -13,7 +13,7 @@ import {rememberLastWeapon,prepareHolographicReplica,restoreHolographicReplica,p
 import {weaponEnergyContributions} from './weaponEnergyFeedback.js';
 import {shuffleFleetCards as shuffled,recycleFleetDiscard} from './deckCycle.js';
 import {withWeaponSalvoEvent} from './approvedWeaponSalvos.js';
-import {strategyUnavailable,applyApprovedStrategy,restoreStrategyStates} from './strategyEffects.js';
+import {strategyUnavailable,applyApprovedStrategy,restoreStrategyStates,strategyChoicePrompts} from './strategyEffects.js';
 // Eclissi Stellare — progressione strutturale e combattimento delle flotte.
 // Nessuna animazione o audio qui: gli eventi sono emessi per il renderer ufficiale.
 import {PHASE1_CATALOG} from '../phase1FleetCatalog.js';
@@ -707,7 +707,7 @@ export function validateFleetTurn(b,who,order){
  const side=b.sides[who],indices=order?.cards||[];
  if(order?.sacrificeEscortId!=null)
   return 'Il sacrificio si attiva solo durante i tuoi 30 secondi';
- const strategyUnlimited=indices.some(i=>side.hand[i]==='strategy-40');
+ const strategyUnlimited=side.sequentialPlayed?.includes('strategy-40')||indices.some(i=>side.hand[i]==='strategy-40');
  if(!Array.isArray(indices)||indices.some(i=>chaosBlocks(side,side.hand[i],i)))return 'Selezione non valida o bloccata dal Caos';
  if(!uniqueIndexList(indices,side.hand,true)||(!strategyUnlimited&&indices.length>turnLimit(side,indices.map(i=>side.hand[i]),order)))return strategyUnlimited?
   'Puoi giocare solo carte presenti nella tua mano':'Puoi usare fino a tre carte presenti nella mano';
@@ -723,6 +723,7 @@ export function validateFleetTurn(b,who,order){
  if(chosen.some(c=>c.effectSpec?.type==='approvedStrategy'&&c.effectSpec.number===9)&&
   !remainingHand.some(id=>remainingHand.filter(x=>x===id).length>=2&&weaponNextEvolution(id)))
   return 'Per evolvere servono due Armi identiche che restino nella mano';
+ if(chosen.some(c=>cardRole(c.id)==='terrain')&&side.sequentialPlayed?.some(id=>cardRole(id)==='terrain'))return 'Massimo una Carta Terreno per turno';
  const selectedEnergy=chosen.filter(c=>c.effectSpec?.type==='energy');
  if(selectedEnergy.length){
   if(b.ruleset!==HP_SYNC_RULESET)return 'Le Carte Energia richiedono la modalità HP';
@@ -981,7 +982,7 @@ export function validateFleetTurn(b,who,order){
    return 'Portelli sigillati: i moduli non sono bersagliabili in questo turno';
   const selected=selectedEnemyTarget(enemy,order,b.ply);
   if(!selected)return 'Seleziona un bersaglio avversario ancora operativo';
-  const bypass=chosen.some(c=>c.effectSpec.type==='bypass'||c.effectSpec.type==='lince'&&
+  const bypass=side.sequentialBypass===true||chosen.some(c=>c.effectSpec.type==='bypass'||c.effectSpec.type==='lince'&&
    LINCE_BYPASS_ACTIONS.includes(c.effectSpec.action)||
    c.effectSpec.type==='shark'&&c.effectSpec.action==='ruthless-response')||
    selected.kind==='part'&&linceMarkedRouteReady(side,b.ply,selected.unit.id)||
@@ -3486,7 +3487,7 @@ function recordTerrainWeaponShare(side,ctx,machine,power,extra){
 function resolveApprovedBaseWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
  const ready=(side.machines||[]).filter(m=>['base-shot','polarity-shot'].includes(m.damageMode)&&
-  m.deployedPly===b.ply&&unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&
+  m.deployedPly===b.ply&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&
   !weaponSlotLocked(side,m.slot,b.ply));
  if(!ready.length)return null;
  const shot={damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,targets:[],played:[]};
@@ -3564,7 +3565,7 @@ function resolveApprovedBaseWeaponShots(b,ctx,events,order){
 function resolveMultiWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
  const modes=['double-shot','repeat-shot','sweep-shot','energy-burst-shot'];
- const ready=(side.machines||[]).filter(m=>modes.includes(m.damageMode)&&
+ const ready=(side.machines||[]).filter(m=>modes.includes(m.damageMode)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&
   unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
   (m.deployedPly===b.ply||m.damageMode==='repeat-shot'&&m.deployedPly===b.ply-2));
  if(!ready.length)return null;
@@ -3631,7 +3632,7 @@ function resolveMultiWeaponShots(b,ctx,events,order){
 // sottrarle: l'inventario non deve cambiare per un costo non approvato.
 function resolveDesignedWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
- const ready=(side.machines||[]).filter(m=>m.damageMode==='designed-shot'&&
+ const ready=(side.machines||[]).filter(m=>m.damageMode==='designed-shot'&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&
   !m.weaponProfile?.provisional&&!m.weaponProfile?.nextBalanced&&unitEnabled(m,b.ply)&&
   !unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
   (m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||
@@ -3807,7 +3808,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
 function escortPassive(b,side,ctx,events,order){
  refreshEscortLinks(side,b.ply);
  if(side.independentSupportRoster){
-  for(const machine of (side.machines||[]).filter(e=>unitEnabled(e,b.ply)&&!unitSilenced(e,b.ply)&&
+  for(const machine of (side.machines||[]).filter(e=>e.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||e.id===ctx.onlyImmediateMachine)&&unitEnabled(e,b.ply)&&!unitSilenced(e,b.ply)&&
   !weaponSlotLocked(side,e.slot,b.ply))){
    // Un'Arma base spara da sola, non aggiunge +1 potenza alla madre.
    if(['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','designed-shot'].includes(machine.damageMode))continue;
@@ -5291,7 +5292,7 @@ function finishTurn(b,ctx,events){
  // Un turno senza carte risolte e senza danni con mano piena permette
  // ricambio FISICO a costo del turno: una carta scartata, una nuova
  // pescata dal proprio mazzo/scarti. Niente Energia o attacco gratuito.
- if(b.strategicNoDeterioration&&ctx.cards.length===0&&
+ if(b.strategicNoDeterioration&&ctx.cards.length===0&&!side.sequentialPlayed?.length&&
   !ctx.order?.activateElemental&&!(side.lastDamage>0)&&
   side.hand.length>=FLEET_HAND_SIZE){
   const requested=ctx.order?.recoverHandCardIndex;
@@ -5305,6 +5306,9 @@ function finishTurn(b,ctx,events){
    {cardId:discarded,paidOwnTurn:true}));
  }
  endCharacterTurn(b,ctx.who,ctx.order?.character,events);
+ ctx.cards=[...(side.sequentialPlayed||[]),...ctx.cards];
+ delete side.sequentialPlayed;
+ delete side.sequentialBypass;
  side.turnCount++;refill(b,side);
  if(side.priorityPending&&side.commander?.untilPly<=b.ply+2)clearPriority(b,side);
  completeFleetTurn(b,ctx,events);
@@ -5494,6 +5498,76 @@ export function advanceFleetCombatTime(battle,nowMs){
   enforceDestroyedSystems(side,advanced.battle.ply);
  return {battle:advanced.battle,events:[...timed.events,...advanced.events],changed:true};
 }
+// Shared action context. Immediate actions and end of turn must use the
+// same effect implementation; never run a complete turn to apply one card.
+function createFleetActionContext(who,nowMs,order){
+ return {who,nowMs,order,cards:[],auroraAttacks:[],linceAttacks:[],prismaAttacks:[],corvoAttacks:[],
+  falcoReleased:false,falcoPrepared:false,falcoCalibration:null,mantaAttacks:[],mantaSilence:false,
+  sharkAttacks:[],sharkPierceLeft:0,sharkBypass:false,sharkLureUsed:false,sharkPrimary:null,
+  nebulaAttacks:[],nebulaPierceLeft:0,nebulaUnredirectableCardId:null,
+  stormAttacks:[],stormSinglePierceLeft:0,stormEscortVictims:new Set(),
+  royalAttacks:[],royalSupportCommand:false,royalRelay:false,
+  royalMotherShot:false,royalLanceUsed:false,royalSplitExtra:0,
+  obsidianAttacks:[],obsidianPrepared:false,obsidianReleased:false,
+  obsidianFractureDeclared:null,obsidianPierceLeft:0,
+  obsidianNoRedirect:false,obsidianGuardArmed:false,
+  arkAttacks:[],arkRepairEvents:[],arkNormalBoost:false,
+  stormHitIds:new Set(),stormSuppressChain:false,stormFrontUsed:false,stormChainPlan:null,
+  nebulaVolleySerial:0,nebulaSeen:new Map(),
+  bypassPlayed:false,
+  power:0,pierce:0,bypass:false,multiTargets:1,pierceLeft:0,effectSerial:0,
+  independentWeaponPower:0,generatorShotDamage:null};
+}
+function finishRevealedStrategyWeapons(b,ctx,events,order,revealed,weaponEventsStart,weaponShot){
+ const who=ctx.who,side=b.sides[who];
+ // Le Armi rivelate dalla Strategia 32 usano i normali risolutori, poi
+ // quelle che richiedono un turno preparatorio o una combinazione effettuano
+ // un colpo immediato con il danno nominale stampato sulla carta.
+ for(const machine of revealed){
+  const fired=events.slice(weaponEventsStart).some(e=>e.machineId===machine.id&&
+   (e.kind==='next-weapon-shot'||e.kind==='weapon-base-shot'||
+    e.kind==='weapon-cryo-shot'||e.kind==='weapon-multi-shot'||
+    e.kind==='weapon-designed-shot'||e.kind==='weapon-provisional-shot')&&
+   (e.actualDamage>0||e.defenseBlocked||e.blocked||
+    e.impacts?.some(hit=>hit.actualDamage>0||hit.defenseBlocked)));
+  if(fired||side.fireBlocked||side.fireDisabledUntil>b.ply||
+   side.ships[0].hp<=0||b.sides[other(who)].ships[0].hp<=0)continue;
+  const enemy=b.sides[other(who)],guards=protectingFleetUnits(enemy,b.ply),
+   requested=selectedEnemyTarget(enemy,order,b.ply),
+   target=requested&&(!guards.length||!['part','module'].includes(requested.kind))?
+    requested:guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
+    selectedEnemyTarget(enemy,{targetKind:'part',targetId:'weapons'},b.ply);
+  const spec=card(machine.sourceCardId)?.effectSpec;
+  const nominal=machine.baseDamage||machine.weaponProfile?.baseDamage||
+   machine.weaponProfile?.damages?.[0]||machine.soloDamage||machine.chainDamage||
+   Math.max(1,Math.round(side.ships[0].attackPower/3));
+  const power=arsenalBonus(side,machine,b.ply,nominal);
+  const oldElement=ctx.attackElement,oldMachine=ctx.activeWeaponMachineId;
+  ctx.attackElement=machine.weaponElementId;ctx.activeWeaponMachineId=machine.id;
+  const hit=target&&power>0?linceHit(b,ctx,events,target,power,machine.sourceCardId,order,false,0):
+   {damage:0,target};
+  ctx.attackElement=oldElement;ctx.activeWeaponMachineId=oldMachine;
+  // Un'Arma con un proiettile rinviato non può sparare di nuovo dopo essere
+  // stata scartata dalla Strategia.
+  if(side.nextEclipsePending?.machine?.id===machine.id)side.nextEclipsePending=null;
+  events.push(emit(b,who,'strategy-weapon-shot',machine.name+' · colpo rivelato',{
+   cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
+   elementId:machine.weaponElementId,nominalDamage:spec?.baseDamage||nominal,
+   actualDamage:hit.damage||0,targetKind:hit.target?.kind||null,
+   targetId:hit.target?.unit?.id||null}));
+  weaponShot=mergeFalcoShots(weaponShot,{damage:hit.target?.kind==='part'?hit.damage||0:0,
+   escortDamage:hit.target?.kind==='escort'?hit.damage||0:0,
+   machineDamage:hit.target?.kind==='machine'?hit.damage||0:0,
+   moduleDamage:hit.target?.kind==='module'?hit.damage||0:0,
+   targets:hit.damage&&hit.target?[{kind:hit.target.kind,id:hit.target.unit.id,
+    damage:hit.damage,destroyed:!!hit.target.unit.destroyed}]:[],played:[machine.sourceCardId]});
+ }
+ for(const machine of revealed)
+  if(machine.sourceCardId&&!machine.cardDiscarded)side.discard.push(machine.sourceCardId);
+ side.machines=side.machines.filter(m=>!m.strategyVirtual);
+ ctx.activeWeaponMachineId=null;ctx.counterAttackCardId=null;
+ return weaponShot;
+}
 export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  // Risolvi gli effetti temporizzati REALMENTE trascorsi (massimo 30s).
  // I tick gia' elaborati durante la preparazione non si ripetono.
@@ -5520,27 +5594,15 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  }
  const cards=takeCards(side,order.cards||[]);
  const playedCharacter=side.characterPlayed;
- if(!cards.includes('strategy-40')&&cards.length+(playedCharacter?1:0)>3&&
+ if(!cards.includes('strategy-40')&&!side.sequentialPlayed?.includes('strategy-40')&&cards.length+(playedCharacter?1:0)>3&&
   (characters[cards.find(id=>characters[id])]?.n||activeNumber(side))===34){
   const index=side.hand.indexOf(order.character?.sacrifice);
   side.discard.push(...side.hand.splice(index<0?0:index,1));
  }
- const ctx={who,nowMs,order,cards:[],auroraAttacks:[],linceAttacks:[],prismaAttacks:[],corvoAttacks:[],
-  falcoReleased:false,falcoPrepared:false,falcoCalibration:null,mantaAttacks:[],mantaSilence:false,
-  sharkAttacks:[],sharkPierceLeft:0,sharkBypass:false,sharkLureUsed:false,sharkPrimary:null,
-  nebulaAttacks:[],nebulaPierceLeft:0,nebulaUnredirectableCardId:null,
-  stormAttacks:[],stormSinglePierceLeft:0,stormEscortVictims:new Set(),
-  royalAttacks:[],royalSupportCommand:false,royalRelay:false,
-  royalMotherShot:false,royalLanceUsed:false,royalSplitExtra:0,
-  obsidianAttacks:[],obsidianPrepared:false,obsidianReleased:false,
-  obsidianFractureDeclared:null,obsidianPierceLeft:0,
-  obsidianNoRedirect:false,obsidianGuardArmed:false,
-  arkAttacks:[],arkRepairEvents:[],arkNormalBoost:false,
-  stormHitIds:new Set(),stormSuppressChain:false,stormFrontUsed:false,stormChainPlan:null,
-  nebulaVolleySerial:0,nebulaSeen:new Map(),
-  bypassPlayed:false,
-  power:0,pierce:0,bypass:false,multiTargets:1,pierceLeft:0,effectSerial:0,
-  independentWeaponPower:0,generatorShotDamage:null};
+ const ctx=createFleetActionContext(who,nowMs,order);
+ ctx.effectSerial=side.sequentialPlayed?.length||0;
+ ctx.bypass=!!side.sequentialBypass;ctx.bypassPlayed=!!side.sequentialBypass;
+ ctx.provisionalFreshEnergySpent=side.sequentialFreshIonicSpent||0;
  if(!order.pass){
   const planned=selectedEnemyTarget(b.sides[other(who)],order,b.ply);
   ctx.sharkPrimary=planned?{kind:planned.kind,id:planned.unit.id}:null;
@@ -5590,9 +5652,11 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  applyBossPassive(b,ctx,events);escortPassive(b,side,ctx,events,order);
  side.stagedComboCards=[];side.attackSlots=ctx.fieldReset?[]:
   ctx.cards.filter(id=>cardRole(id)==='attack').slice(0,
-   ctx.cards.includes('strategy-40')?ctx.cards.length:attackCardCapacity(side));
+   ctx.cards.includes('strategy-40')||side.sequentialPlayed?.includes('strategy-40')?ctx.cards.length:attackCardCapacity(side));
  const revealed=side.machines.filter(m=>m.strategyVirtual);
  const weaponEventsStart=events.length;
+ ctx.sequentialCards=side.sequentialPlayed||[];
+ ctx.freshEnergyCards=[...ctx.sequentialCards,...ctx.cards];
  const nextShot=resolveNextBalancedWeaponShots(b,ctx,events,order,nextWeaponHooks);
  const legacyWeaponShot=mergeFalcoShots(
   resolveProvisionalWeaponShots(b,ctx,events,order,{other,unitAlive,unitEnabled,unitSilenced,weaponSlotLocked,
@@ -5602,52 +5666,7 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
    mergeFalcoShots(resolveApprovedBaseWeaponShots(b,ctx,events,order),
     resolveMultiWeaponShots(b,ctx,events,order))));
  let weaponShot=mergeFalcoShots(eclipseShot,mergeFalcoShots(nextShot,mergeFalcoShots(legacyWeaponShot,finishNextSingularity(b,ctx,events,order,nextWeaponHooks))));
- // Le Armi rivelate dalla Strategia 32 usano i normali risolutori, poi
- // quelle che richiedono un turno preparatorio o una combinazione effettuano
- // un colpo immediato con il danno nominale stampato sulla carta.
- for(const machine of revealed){
-  const fired=events.slice(weaponEventsStart).some(e=>e.machineId===machine.id&&
-   (e.kind==='next-weapon-shot'||e.kind==='weapon-base-shot'||
-    e.kind==='weapon-cryo-shot'||e.kind==='weapon-multi-shot'||
-    e.kind==='weapon-designed-shot'||e.kind==='weapon-provisional-shot')&&
-   (e.actualDamage>0||e.defenseBlocked||e.blocked||
-    e.impacts?.some(hit=>hit.actualDamage>0||hit.defenseBlocked)));
-  if(fired||side.fireBlocked||side.fireDisabledUntil>b.ply||
-   side.ships[0].hp<=0||b.sides[other(who)].ships[0].hp<=0)continue;
-  const enemy=b.sides[other(who)],guards=protectingFleetUnits(enemy,b.ply),
-   requested=selectedEnemyTarget(enemy,order,b.ply),
-   target=requested&&(!guards.length||!['part','module'].includes(requested.kind))?
-    requested:guards.length?{kind:guards[0].kind,unit:guards[0].unit}:
-    selectedEnemyTarget(enemy,{targetKind:'part',targetId:'weapons'},b.ply);
-  const spec=card(machine.sourceCardId)?.effectSpec;
-  const nominal=machine.baseDamage||machine.weaponProfile?.baseDamage||
-   machine.weaponProfile?.damages?.[0]||machine.soloDamage||machine.chainDamage||
-   Math.max(1,Math.round(side.ships[0].attackPower/3));
-  const power=arsenalBonus(side,machine,b.ply,nominal);
-  const oldElement=ctx.attackElement,oldMachine=ctx.activeWeaponMachineId;
-  ctx.attackElement=machine.weaponElementId;ctx.activeWeaponMachineId=machine.id;
-  const hit=target&&power>0?linceHit(b,ctx,events,target,power,machine.sourceCardId,order,false,0):
-   {damage:0,target};
-  ctx.attackElement=oldElement;ctx.activeWeaponMachineId=oldMachine;
-  // Un'Arma con un proiettile rinviato non può sparare di nuovo dopo essere
-  // stata scartata dalla Strategia.
-  if(side.nextEclipsePending?.machine?.id===machine.id)side.nextEclipsePending=null;
-  events.push(emit(b,who,'strategy-weapon-shot',machine.name+' · colpo rivelato',{
-   cardId:machine.sourceCardId,machineId:machine.id,machineSlot:machine.slot,
-   elementId:machine.weaponElementId,nominalDamage:spec?.baseDamage||nominal,
-   actualDamage:hit.damage||0,targetKind:hit.target?.kind||null,
-   targetId:hit.target?.unit?.id||null}));
-  weaponShot=mergeFalcoShots(weaponShot,{damage:hit.target?.kind==='part'?hit.damage||0:0,
-   escortDamage:hit.target?.kind==='escort'?hit.damage||0:0,
-   machineDamage:hit.target?.kind==='machine'?hit.damage||0:0,
-   moduleDamage:hit.target?.kind==='module'?hit.damage||0:0,
-   targets:hit.damage&&hit.target?[{kind:hit.target.kind,id:hit.target.unit.id,
-    damage:hit.damage,destroyed:!!hit.target.unit.destroyed}]:[],played:[machine.sourceCardId]});
- }
- for(const machine of revealed)
-  if(machine.sourceCardId&&!machine.cardDiscarded)side.discard.push(machine.sourceCardId);
- side.machines=side.machines.filter(m=>!m.strategyVirtual);
- ctx.activeWeaponMachineId=null;ctx.counterAttackCardId=null;
+ weaponShot=finishRevealedStrategyWeapons(b,ctx,events,order,revealed,weaponEventsStart,weaponShot);
  if(b.newGeneratorCombat)resolveModernGeneratorActivation(b,who,order,ctx,events);
  ctx.counterMotherShot=!b.newGeneratorCombat||ctx.generatorShotDamage!=null;
  const ownShot=order.pass||side.ships[0].hp<=0?{damage:0,played:visiblePlayed(ctx.cards)}:
@@ -5686,12 +5705,237 @@ export function resolveFleetNextTurn(battle,who,order={},nowMs=0){
  if(ctx.royalSplitExtra)shot.escortDamage=(shot.escortDamage||0)+ctx.royalSplitExtra;
  const sacrificeDamage=side.instantSacrificeDamage||0;
  delete side.instantSacrificeDamage;
- side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage;
+ side.lastDamage=(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0)+(ctx.siphonDamage||0)+sacrificeDamage+(side.sequentialDamage||0);
+ delete side.sequentialDamage;
+ delete side.sequentialFreshIonicSpent;
  side.discard.push(...ctx.cards.filter(id=>!['character','defense','terrain'].includes(cardRole(id))&&card(id)?.effectSpec?.type!=='energy'&&card(id)?.effectSpec?.type!=='dismantle'&&card(id)?.effectSpec?.type!=='systemModifier'&&card(id)?.effectSpec?.type!=='deployMachine'&&!isAuroraModule(id)&&!isLinceModule(id)&&!isPrismaModule(id)&&!isCorvoModule(id)&&!isFalcoModule(id)&&!isFalcoPreparation(id)&&!isMantaModule(id)&&!isSharkModule(id)&&!isNebulaModule(id)&&!isStormModule(id)&&!isRoyalModule(id)&&!isObsidianModule(id)&&!isObsidianPreparation(id)&&!isArkModule(id)));
  resolveNextOpponentReactions(b,ctx,events,nextWeaponHooks);
  if(playedCharacter)ctx.cards.unshift(playedCharacter);
  finishTurn(b,ctx,events);
  return {ok:true,battle:b,events,shot};
+}
+// Sequential action transaction: supported effects use the same resolution
+// pipeline without advancing the turn. Unsupported effects remain explicit.
+const immediateBalancedSlugs=new Set(['marea-laterale','pressione-isobarica','stratal-clamp','quartz-fault-loom',
+ 'sismico-tettonico','tempeste-silicee','vortici-ciclonici','spinta-eolica','boato-cosmico',
+ 'harmonic-pressure-harp','venturi-wake-shear','light-prism-deflector','light-photon-weave',
+ 'fotoni-riflessi','inversione-vitale','drone-parassita','massa-inerziale','convertitore-cinetico','estrattore-materia-oscura','eclissi-quantistica','implosore-singolarita','proiettore-olografico','replicatore-olografico','macigni-tettonici','collettore-frammenti','concentrazione-solare','oscurita-gravitazionale','tenebre-infinite']);
+const endDependentRobotSlugs=new Set(['macigni-tettonici','collettore-frammenti','concentrazione-solare','oscurita-gravitazionale','tenebre-infinite']);
+const immediateLegacyPatterns=new Set(['target-dependent','multi','sweep','character','energy-tier','single','spread',
+ 'energy-charge-burst','repeat','energy-fan','induction','character-health','percent','weapon-slot-freeze']);
+const immediateProvisionalPatterns=new Set(['incinerator','binary-overload','thermal-coupler','ice-needle','boreal-binary',
+ 'character-turret','low-tide','high-tide','wandering-shrapnel','thermal-reclaimer','metal-base-shot','cascade-piercer',
+ 'ion-probe','thunder-hammer','command-lance','wind-cycloreactor','magma-mortar','growing-thunder-core','storm-capacitor','magnetic-grapple','alloy-collision']);
+const immediateAreaPatterns=new Set(['sweep','spread','energy-fan','ice-needle','wind-cycloreactor']);
+const immediateAreaSlugs=new Set(['sismico-tettonico','tempeste-silicee','vortici-ciclonici','spinta-eolica','boato-cosmico']);
+function immediateRobotSpec(spec){
+ return spec?.type==='deployMachine'&&(['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','discard-attacks','sequence'].includes(spec.damageMode)||
+  spec.weaponProfile?.nextBalanced&&immediateBalancedSlugs.has(spec.weaponProfile.slug)||
+  spec.damageMode==='designed-shot'&&(spec.weaponProfile?.provisional?immediateProvisionalPatterns.has(spec.weaponProfile.pattern):
+   !spec.weaponProfile?.nextBalanced&&immediateLegacyPatterns.has(spec.weaponProfile?.pattern)));
+}
+export function isImmediateFleetCard(id){
+ const spec=card(id)?.effectSpec;
+ return !!spec&&(immediateRobotSpec(spec)||
+  ['energy','terrain','elementalTerrain','elementalCounter','trap','systemModifier','fieldReset','shipFusion','siphonStrike','bypass','fusion'].includes(spec.type)||
+  spec.type==='approvedStrategy'&&[1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40].includes(spec.number));
+}
+export function playImmediateFleetCard(battle,who,index,order={},nowMs=0){
+ const fail=(reason,state=battle,events=[])=>({ok:false,reason,battle:state,events});
+ if(!battle||battle.phase!=='playing'||battle.turn!==who||battle.scouting||
+  nowMs>=battle.deadlineMs)return fail('Turno non disponibile');
+ const id=battle.sides[who]?.hand[index],def=card(id),spec=def?.effectSpec;
+ if(!Number.isInteger(index)||!spec)return fail('Carta non disponibile');
+ const robot=immediateRobotSpec(spec);
+ if(!isImmediateFleetCard(id))
+  return fail('Effetto non ancora collegato alla risoluzione sequenziale');
+ const timed=advanceFleetCombatTime(battle,nowMs);
+ const b=clone(timed.battle),side=b.sides[who],events=[...timed.events];
+ if(b.phase!=='playing'||(side.provisionalHandFrozenUntilMs||0)>nowMs)
+  return fail('Mano non disponibile',timed.battle,timed.events);
+ const previous=side.sequentialPlayed||[];
+ const selected={...order,cards:[index],pass:!robot,activateElemental:false};
+ if(robot){
+  const enemy=b.sides[other(who)];
+  if(hiddenMother(enemy)&&side.hydraGuessPly!==b.ply&&![0,1,2].includes(selected.hydraSlot))
+   return fail('Scelta necessaria: posizione della Madre nascosta',timed.battle,timed.events);
+  if(spec.weaponProfile?.slug==='eclissi-quantistica'){
+   if(![1,2,3].includes(selected.nextEclipseTurn))return fail('Scelta necessaria: turno segreto di riapparizione',timed.battle,timed.events);
+  }
+  if(spec.weaponProfile?.pattern==='weapon-slot-freeze'){
+   const slots=[0,1].filter(i=>!weaponSlotLocked(enemy,i,b.ply));
+   if(slots.length===1)selected.weaponFreezeSlot=slots[0];
+   else if(slots.length>1&&!slots.includes(selected.weaponFreezeSlot))return fail('Scelta necessaria: slot da congelare',timed.battle,timed.events);
+  }
+  const targets=availableFleetTargets(enemy,b.ply).filter(t=>!t.blocked&&t.hp>0);
+  if(['polarity-shot','sweep-shot'].includes(spec.damageMode)||immediateAreaSlugs.has(spec.weaponProfile?.slug)||immediateAreaPatterns.has(spec.weaponProfile?.pattern)||['eclissi-quantistica','implosore-singolarita','proiettore-olografico'].includes(spec.weaponProfile?.slug)){
+   // Area/polarity attacks already determine their own targets.
+   const fallback=targets[0];if(!fallback)return fail('Nessun bersaglio disponibile',timed.battle,timed.events);
+   Object.assign(selected,{targetKind:fallback.kind,targetId:fallback.id});
+  }else if(targets.length===1){
+   Object.assign(selected,{targetKind:targets[0].kind,targetId:targets[0].id});
+  }else if(!targets.some(t=>t.kind===selected.targetKind&&t.id===selected.targetId)){
+   return fail('Scegli un bersaglio avversario',timed.battle,timed.events);
+  }
+ }
+ const reason=validateFleetTurn(b,who,selected);
+ if(reason)return fail(reason,timed.battle,timed.events);
+ if(id!=='strategy-40'&&turnLimit(side,[id],selected)<=0)
+  return fail('Limite di giocate raggiunto',timed.battle,timed.events);
+ if(cardRole(id)==='terrain'&&previous.some(c=>cardRole(c)==='terrain'))
+  return fail('Massimo una Carta Terreno per turno',timed.battle,timed.events);
+ if(cardRole(id)==='attack'&&(!previous.includes('strategy-40')&&id!=='strategy-40'||attackCardCapacity(side)<3)&&previous.filter(c=>cardRole(c)==='attack').length>=attackCardCapacity(side))
+  return fail('Limite Arsenale raggiunto',timed.battle,timed.events);
+ if(activeElementalCounters(b.sides[other(who)],b.ply,'D22').length&&
+  previous.some(c=>counterRestrictionCategory(card(c),cardRole(c))===counterRestrictionCategory(def,cardRole(id))))
+  return fail('Restrizione tattica: massimo una nuova carta per categoria',timed.battle,timed.events);
+ if(spec.type==='shipFusion'){
+  const slots=[0,1].filter(slot=>!fusionShipUnavailableReason(side,spec.shipId,slot,b.ply));
+  if(slots.length===1)selected.fusionSlot=slots[0];
+  else if(slots.length>1&&!slots.includes(selected.fusionSlot))return fail('Scelta necessaria: supporto da fondere',timed.battle,timed.events);
+ }
+ if(spec.type==='elementalCounter'&&spec.family==='D08'){
+  if(previous.some(c=>card(c)?.effectSpec?.family==='D08'))return fail('Scegli un solo Rifugio di marea per turno',timed.battle,timed.events);
+  const candidates=side.escorts.filter(u=>unitAlive(u)&&!waterHidden(side,u,b.ply));
+  if(candidates.length===1&&!selected.counterSupportId)selected.counterSupportId=candidates[0].id;
+  if(!candidates.some(u=>u.id===selected.counterSupportId))return fail('Scegli un Supporto vivo da immergere',timed.battle,timed.events);
+ }
+ if(spec.type==='elementalCounter'&&spec.family==='D18'&&previous.some(c=>card(c)?.effectSpec?.family==='D18'))
+  return fail('Una sola clonazione del supporto per turno',timed.battle,timed.events);
+ if(spec.type==='approvedStrategy'){
+  const choice={...(selected.strategyChoices?.[id]||{})};
+  for(const key of strategyChoicePrompts(b,who,def,[index],choice).map(p=>p.key)){
+   const prompt=strategyChoicePrompts(b,who,def,[index],choice).find(p=>p.key===key);
+   const values=[...new Set(prompt.options.map(o=>o.value))];
+   if(!values.length)return fail('Nessuna scelta disponibile',timed.battle,timed.events);
+   if(choice[prompt.key]===undefined&&values.length===1)choice[prompt.key]=values[0];
+   if(!values.includes(choice[prompt.key]))return fail('Scelta necessaria: '+prompt.label,timed.battle,timed.events);
+  }
+  selected.strategyChoices={...selected.strategyChoices,[id]:choice};
+ }
+ const ctx=createFleetActionContext(who,nowMs,selected);
+ ctx.effectSerial=previous.length;
+ side.hand.splice(index,1);
+ if(side.chaos?.index>index)side.chaos.index--;
+ if(!applyCard(b,who,id,ctx,events,selected))
+  return fail('Carta non risolta',timed.battle,timed.events);
+ if(spec.type==='bypass'&&ctx.bypass)side.sequentialBypass=true;
+ if(spec.type==='fieldReset')for(const target of Object.values(b.sides))delete target.sequentialBypass;
+ if((spec.type==='approvedStrategy'&&spec.number!==32)||['fieldReset','shipFusion','siphonStrike','bypass','fusion'].includes(spec.type))side.discard.push(id);
+ let shot={damage:ctx.siphonDamage||0,played:[id]};
+ if(ctx.siphonDamage)side.sequentialDamage=(side.sequentialDamage||0)+ctx.siphonDamage;
+ if(spec.type==='approvedStrategy'&&spec.number===32){
+  const revealed=side.machines.filter(m=>m.strategyVirtual);
+  ctx.cards.push(id);ctx.onlyVirtualWeapons=true;
+  const nextHooks={activeLightCharacter:(s,ply)=>!!s.commander?.id&&s.commander.untilPly>ply&&operational(s.ships[0],characterSystem(s)),ply:b.ply,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,protectingFleetUnits,
+   selectedEnemyTarget,motherPart,arsenalBonus,linceHit,spendElementalEnergy,card,emit};
+  reserveProvisionalMortarFuel(b,ctx,{unitEnabled,unitSilenced,weaponSlotLocked,card});
+  const start=events.length;
+  shot=mergeFalcoShots(resolveNextBalancedWeaponShots(b,ctx,events,selected,nextHooks),
+   mergeFalcoShots(resolveProvisionalWeaponShots(b,ctx,events,selected,{other,unitAlive,unitEnabled,unitSilenced,weaponSlotLocked,
+    startNebulaVolley,protectingFleetUnits,selectedEnemyTarget,motherPart,arsenalBonus,linceHit,discardDefense,spendElementalEnergy,card,emit,terrainCatalog:TERRAIN_CATALOG}),
+    mergeFalcoShots(resolveDesignedWeaponShots(b,ctx,events,selected),
+     mergeFalcoShots(resolveApprovedBaseWeaponShots(b,ctx,events,selected),resolveMultiWeaponShots(b,ctx,events,selected)))));
+  shot=finishRevealedStrategyWeapons(b,ctx,events,selected,revealed,start,shot);
+  side.discard.push(id);
+  side.sequentialDamage=(side.sequentialDamage||0)+(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0);
+  events.push(...settleIndependentSupportDamage(b,who));
+ }
+ if(robot){
+  const machine=side.machines.find(m=>m.sourceCardId===id&&m.source===id+'@'+b.ply+'-'+previous.length);
+  if(!machine)return fail('Robot Attack non schierata',timed.battle,timed.events);
+  ctx.cards.push(id);ctx.onlyImmediateMachine=machine.id;
+  resolveHydraGuess(b,who,selected,events);
+  if(endDependentRobotSlugs.has(spec.weaponProfile?.slug)){
+   machine.sequentialTarget={kind:selected.targetKind,id:selected.targetId};
+   counterRobotPlayed(b,who,id,events,emit);
+   side.sequentialPlayed=[...previous,id];
+   events.push(emit(b,who,'weapon-pending','Effetto combinato preparato: si risolve quando il conteggio o la combinazione sono determinati',{cardId:id,machineId:machine.id}));
+   b.lastEvents=events;
+   return {ok:true,battle:b,events,shot};
+  }
+  ctx.freshEnergyCards=[...previous,id];
+  ctx.provisionalFreshEnergySpent=side.sequentialFreshIonicSpent||0;
+  reserveProvisionalMortarFuel(b,ctx,{unitEnabled,unitSilenced,weaponSlotLocked,card});
+  counterRobotPlayed(b,who,id,events,emit);
+  const nextHooks={activeLightCharacter:(s,ply)=>!!s.commander?.id&&s.commander.untilPly>ply&&operational(s.ships[0],characterSystem(s)),ply:b.ply,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,protectingFleetUnits,
+   selectedEnemyTarget,motherPart,arsenalBonus,linceHit,spendElementalEnergy,card,emit};
+  prepareNextSingularity(b,ctx,nextHooks);
+  if(spec.weaponProfile?.slug==='replicatore-olografico')prepareHolographicReplica(b,ctx,events,{unitEnabled,unitSilenced,weaponSlotLocked,arsenalBonus,emit});
+  const actualShotMachine=ctx.holoReplica?.copy||machine;
+  if(spec.weaponProfile?.slug==='proiettore-olografico'||actualShotMachine.weaponProfile?.slug==='proiettore-olografico')prepareHolographicProjection(b,ctx,events,{unitEnabled,unitSilenced,weaponSlotLocked,arsenalBonus,emit});
+  shot=mergeFalcoShots(resolveNextBalancedWeaponShots(b,ctx,events,selected,nextHooks),
+   mergeFalcoShots(actualShotMachine.weaponProfile?.provisional?resolveProvisionalWeaponShots(b,ctx,events,selected,{other,unitAlive,unitEnabled,unitSilenced,weaponSlotLocked,
+   startNebulaVolley,protectingFleetUnits,selectedEnemyTarget,motherPart,arsenalBonus,linceHit,discardDefense,spendElementalEnergy,card,emit,terrainCatalog:TERRAIN_CATALOG}):null,
+   mergeFalcoShots(resolveDesignedWeaponShots(b,ctx,events,selected),
+    mergeFalcoShots(resolveApprovedBaseWeaponShots(b,ctx,events,selected),resolveMultiWeaponShots(b,ctx,events,selected)))))||shot;
+  if(['discard-attacks','sequence'].includes(actualShotMachine.damageMode)&&b.newGeneratorCombat&&side.independentSupportRoster){
+   escortPassive(b,side,ctx,events,selected);
+   if(ctx.independentWeaponPower>0)shot=mergeFalcoShots(shot,resolveSalvo(b,{...ctx,power:0,generatorShotDamage:null,
+    independentWeaponPowerShot:ctx.independentWeaponPower,independentWeaponShot:true,elementalShot:true},events,selected));
+  }
+  restoreHolographicReplica(b,ctx);
+  machine.immediateShotPly=b.ply;
+  side.sequentialFreshIonicSpent=ctx.provisionalFreshEnergySpent||0;
+  side.sequentialDamage=(side.sequentialDamage||0)+(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0);
+  events.push(...settleIndependentSupportDamage(b,who));
+ }
+ const deadA=b.sides.A.ships[0].hp<=0,deadB=b.sides.B.ships[0].hp<=0;
+ if(deadA||deadB){b.phase='finished';b.winner=deadA&&deadB?'draw':deadA?'B':'A';b.finishedAtMs=nowMs;b.finishReason='Nave madre a zero HP.';events.push(emit(b,'system','finish','Partita terminata: '+b.winner));}
+ side.sequentialPlayed=[...previous,id];
+ enforceDestroyedSystems(side,b.ply);
+ b.lastEvents=events;
+ return {ok:true,battle:b,events,shot};
+}
+
+export function characterInitialChoices(b,who,id,choice={}){
+ const n=characters[id]?.n,s=b.sides[who];if(!n)return [];
+ const entries=Object.entries(s.componentTimers||{});
+ const keys=entries.map(([k])=>k);
+ const prompts=[];
+ const add=(key,label,values)=>{const distinct=[...new Set(values)];if(distinct.length)prompts.push({key,label,values:distinct});};
+ if([2,3,6,13].includes(n))add('part','componente',keys);
+ if(n===3)add('donor','componente da sacrificare',entries.filter(([k,t])=>k!==choice.part&&t.remainingSeconds>0).map(([k])=>k));
+ if(n===5)add('strategy','Strategia da recuperare',s.discard.filter(id=>cardVisualFamily(card(id),cardRole(id))==='strategy'));
+ if(n===6)add('wreck','relitto',s.escorts.filter(u=>u.hp<=0||u.destroyed).map(u=>u.id));
+ return prompts;
+}
+export function playImmediateFleetCharacter(b,who,index,order={},nowMs=0){
+ const id=b.sides[who]?.hand[index],choice={...(order.character||{})};
+ if(!characters[id])return {ok:false,reason:'Personaggio non disponibile',battle:b,events:[]};
+ for(const key of characterInitialChoices(b,who,id,choice).map(p=>p.key)){
+  const prompt=characterInitialChoices(b,who,id,choice).find(p=>p.key===key);
+  if(!prompt)continue;
+  if(choice[key]===undefined&&prompt.values.length===1)choice[key]=prompt.values[0];
+  if(!prompt.values.includes(choice[key]))return {ok:false,reason:'Scelta necessaria: '+prompt.label,battle:b,events:[]};
+ }
+ const result=playFleetCharacter(b,who,index,choice,nowMs);
+ return result.ok?result:{...result,reason:'Personaggio non giocabile',events:result.events||[]};
+}
+export function autoImmediateFleetAction(b,who=b.turn,nowMs=0){
+ const plan=autoFleetTurn(b,who),index=plan.cards?.[0],side=b.sides[who];
+ if(!Number.isInteger(index))return null;
+ if(characters[side.hand[index]]){
+  const choice={};for(const key of characterInitialChoices(b,who,side.hand[index],choice).map(p=>p.key)){
+   const p=characterInitialChoices(b,who,side.hand[index],choice).find(p=>p.key===key);if(p)choice[key]=p.values[0];
+  }
+  const result=playImmediateFleetCharacter(b,who,index,{character:choice},nowMs);return result.ok?result:null;
+ }
+ if(!isImmediateFleetCard(side.hand[index]))return null;
+ const id=side.hand[index],def=card(id),order={...plan,cards:[index]};
+ if(def.effectSpec.type==='approvedStrategy'){
+  const choices={};for(const key of strategyChoicePrompts(b,who,def,[index],choices).map(p=>p.key)){
+   const p=strategyChoicePrompts(b,who,def,[index],choices).find(p=>p.key===key);if(p?.options.length)choices[key]=p.options[0].value;
+  }
+  order.strategyChoices={...order.strategyChoices,[id]:choices};
+ }
+ if(def.effectSpec.weaponProfile?.slug==='eclissi-quantistica')order.nextEclipseTurn=2;
+ if(def.effectSpec.weaponProfile?.pattern==='weapon-slot-freeze')order.weaponFreezeSlot=[0,1].find(i=>!weaponSlotLocked(b.sides[other(who)],i,b.ply));
+ if(def.effectSpec.type==='shipFusion')order.fusionSlot=[0,1].find(slot=>!fusionShipUnavailableReason(side,def.effectSpec.shipId,slot,b.ply));
+ if(hiddenMother(b.sides[other(who)]))order.hydraSlot=0;
+ if(def.effectSpec.family==='D08')order.counterSupportId=side.escorts.find(u=>unitAlive(u)&&!waterHidden(side,u,b.ply))?.id;
+ const result=playImmediateFleetCard(b,who,index,order,nowMs);
+ return result.ok?result:null;
 }
 export function autoFleetTurn(b,who=b.turn){
  const side=b.sides[who],enemy=b.sides[other(who)],ownPartId=weakestPart(side)?.id;
@@ -5886,7 +6130,7 @@ export function timeoutFleetTurn(battle,nowMs,preparedOrder=null){
 export function playFleetCharacter(battle,who,index,choice={},nowMs=0){
  const s=battle.sides[who],id=s?.hand[index];
  if(battle.phase!=='playing'||battle.turn!==who||battle.scouting||nowMs>=battle.deadlineMs||
-  !Number.isInteger(index)||!characters[id]||s.characterPlayed||
+  !Number.isInteger(index)||!characters[id]||s.characterPlayed||turnLimit(s,[id],{cards:[index]})<=0||
   (s.provisionalHandFrozenUntilMs||0)>nowMs||chaosBlocks(s,id,index))return {ok:false,battle};
  const timed=advanceFleetCombatTime(battle,nowMs);
  const b=clone(timed.battle),side=b.sides[who],events=[...timed.events];

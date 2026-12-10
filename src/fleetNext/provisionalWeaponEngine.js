@@ -35,7 +35,7 @@ export function reserveProvisionalMortarFuel(b,ctx,h){
  const side=b.sides[ctx.who],result={};
  for(const m of side.machines||[]){
   const p=m.weaponProfile;
-  if(p?.pattern!=='magma-mortar'||!activeMachine(m,b.ply,{...h,side})||
+  if((ctx.onlyVirtualWeapons&&!m.strategyVirtual)||m.immediateShotPly===b.ply||(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine)||p?.pattern!=='magma-mortar'||!activeMachine(m,b.ply,{...h,side})||
    side.fireBlocked||side.fireDisabledUntil>b.ply)continue;
   const count=Math.min(p.maxExtraShots||0,mortarAmmunition(side,p.ammoMode));
   const before=structuredClone(side.energyPile||[]);let consumed=0;
@@ -69,7 +69,7 @@ export function tickProvisionalBurns(b,events,{limitedMotherDamage,emit}){
 }
 export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
  const side=b.sides[ctx.who],enemy=b.sides[h.other(ctx.who)];
- const ready=(side.machines||[]).filter(m=>activeMachine(m,b.ply,{...h,side}));
+ const ready=(side.machines||[]).filter(m=>(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&activeMachine(m,b.ply,{...h,side}));
  if(!ready.length)return null;
  h.startNebulaVolley(ctx);
  const status=side.provisionalWeaponStatus??={};
@@ -87,7 +87,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   return mother();
  };
  const opposite=(except)=>every().find(t=>t.unit.id!==except)||null;
- const freshIonic=ctx.cards.reduce((n,id)=>{
+ const freshIonic=(ctx.freshEnergyCards||ctx.cards).reduce((n,id)=>{
   const spec=h.card(id)?.effectSpec;
   return n+(spec?.type==='energy'&&spec.elementId==='ionic'?spec.charges||1:0);
  },0);
@@ -131,6 +131,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   cardId:m.sourceCardId,machineId:m.id,machineSlot:m.slot,
   elementId:m.weaponElementId,...data});events.push(e);return e;};
  for(const m of ready){
+  if((ctx.onlyVirtualWeapons&&!m.strategyVirtual)||m.immediateShotPly===b.ply||(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine))continue;
   if(side.ships[0].hp<=0||enemy.ships[0].hp<=0)break;
   const p=m.weaponProfile,pattern=p.pattern,stage=ownStage(m,b.ply),hits=[];
   if(!Number.isInteger(stage)||stage<1)continue;
@@ -339,7 +340,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
  // attiva un solo urto della coppia, anche se posate nello stesso turno.
  const jaws=ready.filter(m=>jawRole(m)&&m.jawLatch&&!m.jawComboUsed&&byId(m.jawLatch.targetId));
  const a=jaws.find(m=>jawRole(m)==='a'),z=jaws.find(m=>jawRole(m)==='b');
- if(a&&z&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&enemy.ships[0].hp>0){
+ if(a&&z&&(!ctx.onlyImmediateMachine||[a.id,z.id].includes(ctx.onlyImmediateMachine))&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&enemy.ships[0].hp>0){
   const targets=[...new Set([a.jawLatch.targetId,z.jawLatch.targetId])].map(byId).filter(Boolean);
   const floor=targets.length===1&&every().length===1;
   if(targets.length===2||floor){
@@ -360,6 +361,7 @@ export function resolveProvisionalWeaponShots(b,ctx,events,order,h){
   }
  }
  for(const m of ready.filter(jawRole)){
+  if(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine)continue;
   if(ownStage(m,b.ply)>=m.weaponProfile.durationTurns){
    if(m.jawLatch)event(m,'weapon-jaw-release',m.name+' · fine aggancio',{reason:'expired'});
    m.jawLatch=null;

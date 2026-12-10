@@ -106,20 +106,25 @@ export function characterDamage(b,ctx,defender,value){
  return Math.max(0,Math.round(value*defenseFactor(defender)));
 }
 export function turnLimit(s,selected=[],o={}){
+ if(s.sequentialPlayed?.includes('strategy-40'))return s.hand.length;
  let n=activeNumber(s);
  for(const id of selected)if(characters[id])n=characters[id].n;
  const available=s.hand.filter((_,i)=>!(o.cards||[]).includes(i));
  const sacrifice=o.character?.sacrifice;
  const fourth=n===42||(n===34&&available.length>0&&(s.commander?.fixed||available.includes(sacrifice)));
- return (s.chaos?.limit|| (fourth?4:3))-(s.characterPlayed?1:0);
+ return (s.chaos?.limit|| (fourth?4:3))-(s.characterPlayed?1:0)-(s.sequentialPlayed?.length||0);
+}
+export function resolveHydraGuess(b,w,order,events){
+ const s=b.sides[w],foe=b.sides[other(w)];
+ if(!hiddenMother(foe)||s.hydraGuessPly===b.ply)return;
+ const guess=Number(order.hydraSlot);
+ if((Number.isInteger(guess)?guess:rnd(b,3))!==rnd(b,3))foe.hydraMiss=b.ply;
+ s.hydraGuessPly=b.ply;
+ event(b,other(w),events,foe.commander.id,foe.hydraMiss===b.ply?'Slot vuoto':'Madre individuata');
 }
 export function beforeAttacks(b,w,order,events){
  const s=b.sides[w],foe=b.sides[other(w)],c=s.commander,n=activeNumber(s),o=order.character||{};
- if(hiddenMother(foe)&&!order.pass){
-  const guess=Number(order.hydraSlot);
-  if((Number.isInteger(guess)?guess:rnd(b,3))!==rnd(b,3))foe.hydraMiss=b.ply;
-  event(b,other(w),events,foe.commander.id,foe.hydraMiss===b.ply?'Slot vuoto':'Madre individuata');
- }
+ if(!order.pass)resolveHydraGuess(b,w,order,events);
  if(!n)return;
  if(n===31||n===41){
   const units=fleet(s),u=pick(units,o.heal);heal(u,balance.heal);

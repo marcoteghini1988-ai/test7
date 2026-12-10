@@ -69,14 +69,14 @@ export function strategyUnavailable(def,side,battle){
 
 // Scelte visibili nella plancia durante la preparazione. Il numero resta
 // il titolo provvisorio; i nomi commerciali saranno fissati separatamente.
-export function strategyChoicePrompts(b,who,def,selectedCards=[]){
+export function strategyChoicePrompts(b,who,def,selectedCards=[],choice={}){
  if(def?.effectSpec?.type!=='approvedStrategy')return [];
  const n=def.effectSpec.number,side=b.sides[who],foe=b.sides[opponent(who)];
  const remaining=side.hand.filter((_,i)=>!selectedCards.includes(i));
  const item=(id,i)=>({value:id,label:`${card(id)?.name||id} · ${i+1}`});
  const from=(ids,key,label)=>({key,label,options:ids.map(item)});
  const top=(count,key,label)=>({key,label,options:side.deck.slice(0,count).map((id,i)=>({value:i,label:`${i+1}. ${card(id)?.name||id}`}))});
- const enemyHand=(key='index')=>({key,label:'Carta nella mano avversaria',options:foe.hand.map((id,i)=>({value:i,label:`${i+1}. ${card(id)?.name||id}`}))});
+ const enemyHand=(key='index')=>({key,label:'Carta nella mano avversaria',options:foe.hand.map((id,i)=>({value:i,label:`Carta coperta ${i+1}`}))});
  const machines=(owner,key,label)=>({key,label,options:(owner.machines||[]).filter(m=>m.hp>0&&!m.destroyed&&!m.strategyVirtual)
   .map(m=>({value:m.id,label:`Slot ${m.slot+1}: ${m.name}`}))});
  switch(n){
@@ -84,7 +84,8 @@ export function strategyChoicePrompts(b,who,def,selectedCards=[]){
    ...(n===6?[from(side.deck,'pick','Carta da prendere dal mazzo')]:[])];
   case 3:return [top(5,'index','Scegli una delle prime cinque carte')];
   case 4:return [from(side.discard.filter(isWeapon),'pick','Carta Robot Attack dagli scarti')];
-  case 5:return [top(3,'index','Tra le tre carte pescate, quale scartare')];
+  case 5:{const preview=structuredClone(b),seen=draw(preview,preview.sides[who],3);
+   return seen.length?[{key:'index',label:'Tra le carte pescate, quale scartare',options:seen.map((id,i)=>({value:i,label:`${i+1}. ${card(id)?.name||id}`}))}]:[];}
   case 8:return [machines(side,'machine','Carta Robot Attack da potenziare')];
   case 9:return [from(remaining.filter(id=>isWeapon(id)&&side.hand.filter(x=>x===id).length>=2&&weaponNextEvolution(id)),
    'pick','Carta Robot Attack da evolvere sacrificando una copia')];
@@ -93,11 +94,12 @@ export function strategyChoicePrompts(b,who,def,selectedCards=[]){
   case 12:return [from(remaining,'discard','Tua carta da scambiare'),enemyHand()];
   case 14:case 27:return [from(side.discard.filter(isTerrain),'pick','Terreno dagli scarti')];
   case 21:return [from(side.deck.filter(isWeapon),'pick','Carta Robot Attack dal mazzo')];
-  case 22:{const seen=side.deck.slice(0,7);return [
-   from(seen.filter(isWeapon),'weapon','Carta Robot Attack fra le prime sette'),
-   from(seen.filter(isEnergy),'energy','Energia dello stesso elemento')];}
-  case 23:return [from(side.discard,'pick','Prima carta dagli scarti'),
-   from(side.discard,'second','Seconda carta dagli scarti')];
+  case 22:{const seen=side.deck.slice(0,7),pairs=seen.flatMap(w=>isWeapon(w)?seen.filter(e=>isEnergy(e)&&element(e)===element(w)).map(e=>[w,e]):[]);
+   if(!pairs.length)return [];
+   return [from([...new Set(pairs.map(([w])=>w))],'weapon','Carta Robot Attack fra le prime sette'),
+    from([...new Set(pairs.filter(([w])=>!choice.weapon||w===choice.weapon).map(([,e])=>e))],'energy','Energia dello stesso elemento')];}
+  case 23:{const remaining=[...side.discard];if(choice.pick)pluck(remaining,choice.pick);
+   return [from(side.discard,'pick','Prima carta dagli scarti'),from(remaining,'second','Seconda carta dagli scarti')];}
   case 24:return [from(side.discard,'pick','Carta dagli scarti')];
   case 25:return [machines(side,'machine','Tua carta Robot Attack nello slot'),
    machines(foe,'opponentMachine','Carta Robot Attack avversaria nello slot')];

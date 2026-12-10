@@ -99,7 +99,7 @@ export function nextWeaponUnavailableReason(def,side,b,selectedCardIds,lookup){
  if(p.slug==='convertitore-cinetico'){
   const present=selectedCardIds.some(id=>{const q=lookup(id)?.effectSpec?.weaponProfile;return q?.slug==='boato-cosmico'&&q.rarita===p.rarita;});
   const token=side.nextBoato;
-  if(!present&&!(token&&!token.used&&token.ply===ply-2&&token.rarita===p.rarita))
+  if(!present&&!(token&&!token.used&&[ply,ply-2].includes(token.ply)&&token.rarita===p.rarita))
    return 'Serve Boato Cosmico di pari rarità in questo turno o nel proprio precedente';
  }
  if(p.slug==='tenebre-infinite'&&!(side.machines||[]).some(m=>is(m,'oscurita-gravitazionale')&&alive(m)&&stage(m,ply)===3))
@@ -142,10 +142,11 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
  const pair=(m,slug)=>machines.find(x=>is(x,slug)&&compatible(m,x));
  const target=()=>ordinary(enemy,order,ply,h);
  for(const m of machines){
+  if((ctx.onlyVirtualWeapons&&!m.strategyVirtual)||m.immediateShotPly===ply||(ctx.onlyImmediateMachine&&m.id!==ctx.onlyImmediateMachine))continue;
   if(!alive(side.ships[0])||!alive(enemy.ships[0]))break;
   if(side.fireBlocked||side.fireDisabledUntil>ply||h.arsenalBonus(side,m,ply,1)<=0)continue;
   const p=profile(m),s=stage(m,ply),impacts=[];
-  const hit=(raw,t=target(),bypass=false)=>{
+  const hit=(raw,t=m.sequentialTarget&&m.deployedPly===ply?ordinary(enemy,{targetKind:m.sequentialTarget.kind,targetId:m.sequentialTarget.id},ply,h):target(),bypass=false)=>{
    const r=directHit(b,ctx,events,m,raw,t,order,h,{bypass});
    record(out,r);
    if(t){
@@ -290,7 +291,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
     }
     break;
    }
-   case 'concentrazione-solare':hit(p.damages[Math.max(0,Math.min(2,3-ctx.cards.length))]);break;
+   case 'concentrazione-solare':hit(p.damages[Math.max(0,Math.min(2,3-(ctx.cards.length+(ctx.sequentialCards?.length||0))))]);break;
    case 'fotoni-riflessi':{
     const start=events.length,r=hit(p.baseDamage);
     const defense=events.slice(start).some(e=>e.cardId&&h.card(e.cardId)?.kind==='defense'&&
@@ -341,7 +342,7 @@ export function resolveNextBalancedWeaponShots(b,ctx,events,order,h){
    case 'implosore-singolarita':break; // Rilascio dopo tutte le altre armi.
    case 'oscurita-gravitazionale':{
     const partner=machines.find(x=>is(x,'tenebre-infinite')&&s===3);
-    const field=nextShadowCount(b,s)+(s>=2?ctx.cards.filter(id=>h.card(id)?.kind==='attack'&&
+    const field=nextShadowCount(b,s)+(s>=2?[...(ctx.sequentialCards||[]),...ctx.cards].filter(id=>h.card(id)?.kind==='attack'&&
      h.card(id)?.effectSpec?.type!=='shipFusion').length:0);
     const discards=partner?(side.discard||[]).length+(enemy.discard||[]).length:0;
     hit((field+discards)*p.baseDamage);

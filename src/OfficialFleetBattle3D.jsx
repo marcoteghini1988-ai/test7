@@ -1,4 +1,4 @@
-import {playFleetCharacter} from './fleetNext/combat.js';
+import {playImmediateFleetCard,isImmediateFleetCard,autoImmediateFleetAction,playImmediateFleetCharacter} from './fleetNext/combat.js';
 import {turnLimit,chaosBlocks,hiddenMother} from './fleetNext/characterEffects.js';
 import {HydraChoice,CharacterChoices} from './CharacterControls.jsx';
 import ScoutingDraw from './ScoutingDraw.jsx';
@@ -599,6 +599,7 @@ export default function OfficialFleetBattle3D({
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
  const [counterSupportId,setCounterSupportId]=useState('');
  const [chosenCards,setChosenCards]=useState([]);
+ const pendingImmediateOrder=useRef({});
  const [strategyChoices,setStrategyChoices]=useState({});
  const [character,setCharacter]=useState({});
  const [hydraPending,setHydraPending]=useState(false);
@@ -608,11 +609,9 @@ export default function OfficialFleetBattle3D({
  }
  function playNow(i){
   if(resolving||!myTurn||resolutionInProgress.current)return;
-  const r=playFleetCharacter(battle,'A',i,character,Date.now());
-  if(!r.ok){setMessage('Personaggio non giocabile');return;}
-  setBattle(r.battle);
-  setChosenCards(chosenCards.filter(j=>j!==i).map(j=>j>i?j-1:j));
-  setShowBattleCommands(!!r.battle.sides.A.commander);
+  const r=playImmediateFleetCharacter(battle,'A',i,{character},Date.now());
+  if(!r.ok){setMessage(r.reason);return;}
+  showResult(r,[i]);
  }
  const [eclipseDelay,setEclipseDelay]=useState('');
  const [eclipseGuess,setEclipseGuess]=useState('');
@@ -722,7 +721,7 @@ export default function OfficialFleetBattle3D({
   const shot=result.events?.find(e=>e.kind==='generator-shot'&&Number.isInteger(e.relaySlot));
   if(shot)setRelayFx(shot);
   if(result.battle.scouting)setLastFx(null);
-  setBattle(releaseFleetTurnAfterEffects(result.battle,Date.now()));
+  setBattle(result.battle.ply===battle.ply?result.battle:releaseFleetTurnAfterEffects(result.battle,Date.now()));
   resolutionInProgress.current=false;setResolving(false);
  }
  function showResult(result,selectedIndexes=[]){
@@ -742,14 +741,16 @@ export default function OfficialFleetBattle3D({
    resolvedSides:result.battle.sides});
   // Lascia gli eventi nel Registro senza scritte automatiche sopra le navi.
   setMessage('');
-  setShowBattleCommands(false);
+  if(result.battle.ply!==battle.ply)setShowBattleCommands(false);
   setSelectedTarget(null);
   const revealed=result.events.find(event=>event.kind==='trap-reveal');
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
   resolutionTimeout.current=window.setTimeout(()=>{
    completeResolution(result);
-   setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setElementalPrepared(false);
+   setChosenCards([]);setStrategyChoices({});setHydraPending(false);setEclipseDelay('');
+   if(result.battle.ply!==battle.ply){setCharacter({});setEclipseGuess('');setElementalPrepared(false);}
+   pendingImmediateOrder.current={};
   },Math.max(flow.durationMs,selectedIndexes.length?2450:0));
  }
  // Anche il nemico segue l'alternanza dei turni. Nel PvP attuale resta IA simulata.
@@ -757,6 +758,8 @@ export default function OfficialFleetBattle3D({
   if(!battle||battle.phase!=='playing'||(battle.turn!=='B'&&!(initialBattle&&reviewAutoPlayer))||resolving)return;
   const id=window.setTimeout(()=>{
    const who=battle.turn;
+   const immediate=autoImmediateFleetAction(battle,who,Date.now());
+   if(immediate){showResult(immediate);return;}
    const ai=autoFleetTurn(battle,who);
    const result=resolvePreparedFleetTurn(battle,who,ai,Date.now());
    if(result.ok){
@@ -825,8 +828,9 @@ export default function OfficialFleetBattle3D({
    selectedCardIds:chosenCards.map(i=>player.hand[i])});
   if(effectReason)return effectReason;
   if(!chosenCards.includes(index)){
+   if(chosenCards.length===1&&(isImmediateFleetCard(player.hand[chosenCards[0]])||characters[player.hand[chosenCards[0]]]))return 'Completa o annulla prima la scelta in corso';
    if(battle.sides.B.defenses?.some(d=>d.counterFamily==='D22'&&(d.untilPly==null||d.untilPly>battle.ply))&&chosenCards.some(i=>counterRestrictionCategory(card(player.hand[i]),cardRole(player.hand[i]))===counterRestrictionCategory(card(type),role)))return 'Restrizione tattica: una sola carta per categoria';
-   const unlimited=type==='strategy-40'||chosenCards.some(i=>player.hand[i]==='strategy-40');
+   const unlimited=player.sequentialPlayed?.includes('strategy-40')||type==='strategy-40'||chosenCards.some(i=>player.hand[i]==='strategy-40');
    const due=player.falco?.pending?.releasePly<=battle.ply;
    const cancelling=chosenCards.some(i=>player.hand[i]==='nx-r01-09')||type==='nx-r01-09';
    if(due&&!unlimited&&!falcoOptions.hold&&!cancelling&&chosenCards.length>=2)
@@ -848,6 +852,7 @@ export default function OfficialFleetBattle3D({
   return '';
  }
  function chooseCard(index){
+  pendingImmediateOrder.current={};
   if(resolutionInProgress.current)return;
   const type=battle.sides.A.hand[index];
   if(chosenCards.includes(index)){
@@ -857,6 +862,21 @@ export default function OfficialFleetBattle3D({
   const reason=unavailable(type,index);
   if(reason){setMessage(reason);return;}
   setMessage('');
+  if(characters[type]&&chosenCards.length===0){
+   const result=playImmediateFleetCharacter(battle,'A',index,{},Date.now());
+   if(result.ok){showResult(result,[index]);return;}
+   if(!/Scelta necessaria/.test(result.reason)){setMessage(result.reason);return;}
+   setChosenCards([index]);setMessage(result.reason);return;
+  }
+  if(isImmediateFleetCard(type)&&chosenCards.length===0){
+   const result=playImmediateFleetCard(battle,'A',index,{},Date.now());
+   if(result.ok){showResult(result,[index]);return;}
+   // Genuine choices stay prepared; only the selected choice commits them.
+   if(!/Scelta necessaria|Scegli un Supporto|Scegli un bersaglio/.test(result.reason)){
+    setMessage(result.reason);return;
+   }
+   setChosenCards([index]);if(/Madre nascosta/.test(result.reason))setHydraPending({immediate:true});setMessage(result.reason);return;
+  }
   if(!chosenCards.includes(index)&&card(type)?.effectSpec?.type==='repair'&&effectNeedsOwnTarget(card(type))){
    const parts=battle.sides.A.ships[0].parts.filter(p=>!p.destroyed&&p.hp>0&&p.hp<p.maxHp);
    if(!parts.some(p=>p.id===selectedOwnVital))setSelectedOwnVital([...parts].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]?.id||'');
@@ -899,7 +919,7 @@ export default function OfficialFleetBattle3D({
   const ability=elementalAbility(battle.sides.A.ships[0].id);
   const element=activeFleetElements(battle.sides.A.ships[0].id,
    battle.sides.A.ships[0].level).includes(elementalChoice)?elementalChoice:battle.sides.A.ships[0].element;
-  if(hiddenMother(battle.sides.B)&&hydraSlot==null){
+  if(hiddenMother(battle.sides.B)&&battle.sides.A.hydraGuessPly!==battle.ply&&hydraSlot==null&&!fromTimeout){
    if(!hydraPending)setHydraPending({endTurn,fromTimeout});
    return;
   }
@@ -914,7 +934,7 @@ export default function OfficialFleetBattle3D({
     escortSlot:attackTarget?.kind==='escort'?attackTarget.slot:undefined,
     machineSlot:attackTarget?.kind==='machine'?attackTarget.slot:undefined,
     moduleSlot:attackTarget?.kind==='module'?attackTarget.slot:undefined,
-    ownPartId:actualOwnVital,cards:chosenCards,strategyChoices,
+    ownPartId:actualOwnVital,cards:chosenCards.length===1&&(isImmediateFleetCard(battle.sides.A.hand[chosenCards[0]])||characters[battle.sides.A.hand[chosenCards[0]]])?[]:chosenCards,strategyChoices,
     counterSupportId:battle.sides.A.escorts?.find(e=>e.id===counterSupportId&&e.hp>0&&!e.destroyed)?.id||battle.sides.A.escorts?.find(e=>e.hp>0&&!e.destroyed)?.id,
      nextEclipseTurn:eclipseDelay?Number(eclipseDelay):undefined,
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
@@ -1012,6 +1032,20 @@ export default function OfficialFleetBattle3D({
   if(!result.battle.sides.B.ships[0].parts.some(p=>p.id===partId&&!p.destroyed))
    if(nextTarget)setSelectedVital(nextTarget.id);
  }
+ function commitPendingImmediate(options={}){
+  if(chosenCards.length!==1||resolutionInProgress.current)return false;
+  const index=chosenCards[0],id=battle.sides.A.hand[index];
+  if(!isImmediateFleetCard(id)&&!characters[id])return false;
+  pendingImmediateOrder.current={...pendingImmediateOrder.current,...options};
+  const result=characters[id]?playImmediateFleetCharacter(battle,'A',index,pendingImmediateOrder.current,Date.now()):playImmediateFleetCard(battle,'A',index,pendingImmediateOrder.current,Date.now());
+  if(!result.ok){if(/Madre nascosta/.test(result.reason))setHydraPending({immediate:true});setMessage(result.reason);return false;}
+  pendingImmediateOrder.current={};showResult(result,[index]);return true;
+ }
+ function chooseImmediateTarget(target){
+  setSelectedTarget(target);
+  if(chosenCards.length===1&&card(battle.sides.A.hand[chosenCards[0]])?.effectSpec?.type==='deployMachine')
+   commitPendingImmediate({targetKind:target.kind,targetId:target.id});
+ }
  function requestPreparedResolution(endTurn=false){
   if(!battle||battle.phase!=='playing'||battle.turn!=='A'||resolutionInProgress.current)return;
   // Bersaglio scelto sul tavolo o supporto predefinito: nessuna dialog a fine preparazione.
@@ -1102,13 +1136,13 @@ export default function OfficialFleetBattle3D({
  const actualVital=target.parts.find(p=>p.id===selectedVital&&!p.destroyed)?.id||
   target.parts.find(p=>!p.destroyed)?.id;
  const chosenTypes=chosenCards.map(i=>player.hand[i]).filter(Boolean);
- const unlimitedStrategies=chosenTypes.includes('strategy-40');
+ const unlimitedStrategies=chosenTypes.includes('strategy-40')||player.sequentialPlayed?.includes('strategy-40');
  const fusionCandidates=player.escorts.filter(e=>e.hp>0&&!e.destroyed&&!e.fused&&!e.counterClone&&
   (e.supportRarity?e.supportRarity==='Leggendaria':isMaxSupportLevel(e.supportLevel)));
  const actualFusionSlot=fusionCandidates.some(e=>e.slot===fusionSlot)?
   fusionSlot:fusionCandidates[0]?.slot??0;
  const fusionSelected=chosenTypes.some(id=>card(id)?.effectSpec?.type==='shipFusion');
- const directBypass=chosenTypes.some(id=>{
+ const directBypass=!!player.sequentialBypass||chosenTypes.some(id=>{
   const spec=card(id)?.effectSpec;
   return spec?.type==='bypass'||spec?.type==='lince'&&LINCE_BYPASS_ACTIONS.includes(spec.action)||
    spec?.type==='shark'&&spec.action==='ruthless-response';
@@ -1305,11 +1339,11 @@ export default function OfficialFleetBattle3D({
    <OriginalFleetFighter side="enemy" unit={enemy} selectedVital={actualTarget?.kind==='part'?actualTarget.id:null}
     weaponShots={resolving?lastFx?.berthShots?.filter(s=>s.who==='B'):[]}
     resolvedUnit={resolving?lastFx?.resolvedSides?.B:null}
-    selectedTarget={resolving&&(lastFx?.gravityActions?.length||lastFx?.lightActions?.length)?null:actualTarget} onSelectTarget={setSelectedTarget}
+    selectedTarget={resolving&&(lastFx?.gravityActions?.length||lastFx?.lightActions?.length)?null:actualTarget} onSelectTarget={chooseImmediateTarget}
     canTarget={!ended&&myTurn&&!resolving} ply={battle.ply}
     onSelectVital={id=>{if(!ended&&myTurn){
      if(protectors.length&&!directBypass&&id!==routePartId){setMessage('Prima elimina i supporti e le macchine, oppure gioca Aggiramento.');return;}
-     setSelectedVital(id);setSelectedTarget({kind:'part',id});setMessage('');
+     setSelectedVital(id);setMessage('');chooseImmediateTarget({kind:'part',id});
     }}}
     impact={resolving&&!lastFx?.lightActions?.some(a=>a.who==='A')&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='A')&&
@@ -1389,41 +1423,50 @@ export default function OfficialFleetBattle3D({
      onClick={()=>chooseCard(index)}/>)}
    </div>
    {!resolving&&((showBattleCommands&&(player.commander||selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
-    pendingCrew||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
+    pendingCrew||fusionSelected||chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.pattern==='weapon-slot-freeze')||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
     (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
-     {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>setEclipseDelay(e.target.value)}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
+     {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>{setEclipseDelay(e.target.value);if(e.target.value)commitPendingImmediate({nextEclipseTurn:Number(e.target.value)});}}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
    {!ended&&fusionSelected&&<label className="f3d-fusion-choice">
     <span>FONDI CON IL SUPPORTO MAX · </span>
-    {fusionCandidates.length?<select aria-label="Supporto da fondere" value={actualFusionSlot}
-     disabled={!myTurn} onChange={event=>setFusionSlot(Number(event.target.value))}>
-     {fusionCandidates.map(escort=><option key={escort.id} value={escort.slot}>
+    {fusionCandidates.length?<select aria-label="Supporto da fondere" value={pendingImmediateOrder.current.fusionSlot??''}
+     disabled={!myTurn} onChange={event=>{if(event.target.value!==''){setFusionSlot(Number(event.target.value));commitPendingImmediate({fusionSlot:Number(event.target.value)});}}}>
+     <option value="">Scegli supporto</option>{fusionCandidates.map(escort=><option key={escort.id} value={escort.slot}>
       {cardTextName(escort)} · {escort.supportRarity||'Supporto al massimo'} · {escort.hp}/{escort.maxHp} HP
      </option>)}
     </select>:<span>Serve un supporto al livello massimo del suo modello.</span>}
    </label>}
-    {myTurn&&<CharacterChoices battle={battle} indices={chosenCards} choice={character} set={setCharacter} play={playNow}/>}
+    {myTurn&&<CharacterChoices battle={battle} indices={chosenCards} choice={character} set={next=>{setCharacter(next);if(chosenCards.some(i=>characters[battle.sides.A.hand[i]]))commitPendingImmediate({character:next});}} play={playNow}/>}
     <div className="f3d-selected-effects">{chosenTypes.map((type,i)=><p key={type+'-'+i}>
      <b>{card(type)?.nome||card(type)?.name||type}</b>
      {' — '+describeEffect(displayedCard(type,player.newGeneratorCombat),player.exclusiveUpgrades?.[type]||1)}
     </p>)}</div>
     {chosenTypes.filter(id=>card(id)?.effectSpec?.type==='approvedStrategy').map((id,index)=>
-     strategyChoicePrompts(battle,'A',card(id),chosenCards).map(prompt=><label key={id+':'+index+':'+prompt.key}>
+     strategyChoicePrompts(battle,'A',card(id),chosenCards,strategyChoices[id]).map(prompt=><label key={id+':'+index+':'+prompt.key}>
       {card(id).name} · {prompt.label}
       <select aria-label={card(id).name+' '+prompt.label}
        value={strategyChoices[id]?.[prompt.key]??''}
-       onChange={event=>setStrategyChoices(old=>({...old,[id]:{...old[id],
-        [prompt.key]:prompt.key==='index'?Number(event.target.value):event.target.value}}))}>
-       <option value="">Prima opzione disponibile</option>
+       onChange={event=>{
+        if(event.target.value==='')return;
+        const next={...strategyChoices,[id]:{...strategyChoices[id],
+         [prompt.key]:prompt.key==='index'?Number(event.target.value):event.target.value}};
+        setStrategyChoices(next);commitPendingImmediate({strategyChoices:next});
+       }}>
+       <option value="">Scegli</option>
        {prompt.options.map((option,i)=><option key={option.value+':'+i} value={option.value}>{option.label}</option>)}
       </select>
      </label>))}
     {chosenTypes.includes('counter-d08-e')&&<label className="f3d-own-target">Supporto da immergere:
-     <select aria-label="Supporto da immergere" value={player.escorts.find(e=>e.id===counterSupportId&&e.hp>0&&!e.destroyed)?.id||player.escorts.find(e=>e.hp>0&&!e.destroyed)?.id||''}
-      onChange={e=>setCounterSupportId(e.target.value)} disabled={!myTurn}>
+     <select aria-label="Supporto da immergere" value={counterSupportId||''}
+      onChange={e=>{setCounterSupportId(e.target.value);commitPendingImmediate({counterSupportId:e.target.value});}} disabled={!myTurn}>
+      <option value="">Scegli supporto</option>
       {player.escorts.filter(e=>e.hp>0&&!e.destroyed).map(e=><option key={e.id} value={e.id}>{cardTextName(e)} · {e.hp}/{e.maxHp} HP</option>)}
      </select>
     </label>}
+    {chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.pattern==='weapon-slot-freeze')&&<label>Slot da congelare:
+     <select value={pendingImmediateOrder.current.weaponFreezeSlot??''} onChange={e=>{if(e.target.value!=='')commitPendingImmediate({weaponFreezeSlot:Number(e.target.value)});}}>
+      <option value="">Scegli slot</option><option value="0">Robot Attack 1</option><option value="1">Robot Attack 2</option>
+     </select></label>}
     {needsOwnTarget&&<label className="f3d-own-target">Tuo componente:
      <select value={actualOwnVital||''} onChange={e=>setSelectedOwnVital(e.target.value)} aria-label="Componente da proteggere o riparare">
       {ownTargets.map(p=><option key={p.id} value={p.id}>{VITAL_LABELS[p.id]} · {p.hp}/{p.maxHp}</option>)}
@@ -2172,14 +2215,14 @@ export default function OfficialFleetBattle3D({
     </button>
     <small>{elementalAbilityDef.name}</small>
    </div>}
-   {hydraPending&&myTurn&&<HydraChoice select={slot=>fire({...hydraPending,hydraSlot:slot})}/>}
+   {hydraPending&&myTurn&&<HydraChoice select={slot=>{if(hydraPending.immediate){setHydraPending(false);commitPendingImmediate({hydraSlot:slot});}else fire({...hydraPending,hydraSlot:slot});}}/>}
    <button type="button" className="f3d-commands-toggle"
     aria-label={showBattleCommands?'Chiudi comandi':'Apri comandi'}
     aria-expanded={showBattleCommands} onClick={()=>setShowBattleCommands(value=>!value)}>
-    <span aria-hidden="true">⋯</span><small>{chosenCards.length+(player.characterPlayed?1:0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)}</small>
+    <span aria-hidden="true">⋯</span><small>{chosenCards.length+(player.characterPlayed?1:0)+(player.sequentialPlayed?.length||0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)+(player.sequentialPlayed?.length||0)}</small>
    </button>
    <div className={'live-actions f3d-actions'+(showBattleCommands?' f3d-actions-open':'')}>
-    <span>CARTE {chosenCards.length+(player.characterPlayed?1:0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)}</span>
+    <span>CARTE {chosenCards.length+(player.characterPlayed?1:0)+(player.sequentialPlayed?.length||0)}/{(unlimitedStrategies?player.hand.length:remainingPlays())+(player.characterPlayed?1:0)+(player.sequentialPlayed?.length||0)}</span>
     {battle.strategicNoDeterioration&&!ended&&myTurn&&
      player.hand.length>=7&&chosenCards.length===0&&
      <label title="Scegli una carta da scartare. Se confermi ESEGUI senza usare carte e non infliggi danni, ne peschi una reale e consumi il turno.">

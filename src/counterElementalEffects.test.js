@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFleetNextBattle,resolveFleetNextTurn,availableFleetTargets,protectingFleetUnits,validateFleetTurn} from './fleetNext/combat.js';
+import {createFleetNextBattle,resolveFleetNextTurn,playImmediateFleetCard,availableFleetTargets,protectingFleetUnits,validateFleetTurn} from './fleetNext/combat.js';
 import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 import {supportModelIdFor} from './fleetNext/supportCatalog.js';
 import {ELEMENTAL_COUNTER_CARDS,card,cardFacePath,cardPreviewFacePath,cardRole} from './fleetNext/rules.js';
@@ -186,4 +186,36 @@ test('D12 revealed enemy trap still fires on the covered trigger',()=>{
  assert.ok(effects(r,'D12','reveal').length);
  assert.ok(r.events.some(e=>e.kind==='trap-reveal'&&e.cardId===trap));
  assert.equal(r.battle.sides.A.fusionsUsed,0);
+});
+
+test('Counter placement is immediate, covered trap remains secret and D08 requires real choice',()=>{
+ let b=fresh(['N00','C03']);
+ const deadline=b.deadlineMs;
+ b.sides.A.hand=['counter-d08-e',trap];
+ let r=playImmediateFleetCard(b,'A',0,{},100);
+ assert.equal(r.ok,false);assert.equal(r.battle.sides.A.hand.length,2);
+ const id=b.sides.A.escorts[1].id;
+ r=playImmediateFleetCard(b,'A',0,{counterSupportId:id},100);
+ assert.equal(r.ok,true,r.reason);
+ assert.equal(r.battle.deadlineMs,deadline);assert.equal(r.battle.turn,'A');
+ assert.equal(effects(r,'D08','hide')[0].targetId,id);
+ b=r.battle;
+ r=playImmediateFleetCard(b,'A',0,{},200);
+ assert.equal(r.ok,true,r.reason);
+ assert.ok(r.battle.sides.A.defenses.some(d=>d.id===trap&&d.hidden));
+ assert.equal(r.events.filter(e=>e.kind==='trap-set').length,1);
+ assert.ok(!r.events.some(e=>e.cardId===trap));
+});
+test('all 28 active Counter variants arm immediately on both sides',async()=>{
+ const {ALL_COUNTER_CARDS}=await import('./fleetNext/rules.js');
+ for(const c of ALL_COUNTER_CARDS)for(const who of ['A','B']){
+  let b=fresh(c.counterFamily==='D18'?['N00']:['N00','C03']);
+  if(who==='B'){[b.sides.A,b.sides.B]=[b.sides.B,b.sides.A];b.turn='B';}
+  b.sides[who].hand=[c.id];
+  const r=playImmediateFleetCard(b,who,0,{counterSupportId:b.sides[who].escorts[0]?.id},100);
+  assert.equal(r.ok,true,c.id+' '+who+': '+r.reason);
+  assert.equal(r.battle.turn,who,c.id);
+  assert.equal(r.battle.deadlineMs,b.deadlineMs,c.id);
+  assert.ok(r.battle.sides[who].defenses.some(d=>d.id===c.id),c.id);
+ }
 });

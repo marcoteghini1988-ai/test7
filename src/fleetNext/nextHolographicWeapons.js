@@ -56,7 +56,7 @@ export function hologramGuardUnits(side,ply,realGuards){
 }
 export function prepareHolographicReplica(b,ctx,events,h){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
- const real=side.machines.find(m=>isA(m)&&ready(side,m,b.ply,h));
+ const real=side.machines.find(m=>isA(m)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&ready(side,m,b.ply,h));
  if(!real||side.fireBlocked||side.fireDisabledUntil>b.ply||h.arsenalBonus(side,real,b.ply,1)<=0)return null;
  const source=enemy.nextLastWeapon;
  if(!source||isA(source.machine)){
@@ -104,7 +104,7 @@ export function restoreHolographicReplica(b,ctx){
 }
 export function prepareHolographicProjection(b,ctx,events,h){
  const side=b.sides[ctx.who],ply=b.ply;
- const projectors=side.machines.filter(m=>isB(m)&&ready(side,m,ply,h));
+ const projectors=side.machines.filter(m=>isB(m)&&m.immediateShotPly!==ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&ready(side,m,ply,h));
  const m=projectors.find(m=>!m.holoOwnerCardId)||projectors[0];
  if(side.nextHologram?.untilPly<=ply)side.nextHologram=null;
  if(!m||side.fireBlocked||side.fireDisabledUntil>ply||h.arsenalBonus(side,m,ply,1)<=0)return;
