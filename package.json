@@ -15,7 +15,9 @@
     "check:official-3d": "node scripts/check-official-3d.mjs",
     "check:card-art": "node scripts/check-fleet-card-assets.mjs",
     "predev": "node scripts/restore-weapon-fronts.mjs && node scripts/review-maglio.mjs",
-    "prebuild": "node scripts/restore-weapon-fronts.mjs"
+    "prebuild": "node scripts/restore-weapon-fronts.mjs",
+    "build:release": "npm run prebuild && tsc -b && vite build --mode release --outDir dist-release && node scripts/copy-release-public.mjs",
+    "test:release-assets": "node --test scripts/copy-release-public.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
