@@ -122,3 +122,12 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 - Numero di incontri, scala di difficoltà, regole specifiche di composizione e cambio del mazzo tra battaglie da definire con il giocatore. La carta Mitica conserva una modalità di ottenimento separata ancora da decidere.
 
 **Stato:** criteri di modalità finale in progettazione; implementazione, interfaccia, bilanciamento e collaudo non ancora effettuati.
+
+## Carta Mitica — mistero del codice (concept approvato)
+
+- Nell'album appare una carta oscurata con punto interrogativo e scritta MITICA; toccandola compare un campo di riscatto del codice, senza spiegare come ottenerlo. Non è una ricompensa delle tre Escalation.
+- Al lancio, indizi disseminati nei luoghi permettono di ricostruire il codice, senza scrivere direttamente le lettere della soluzione. Indizi e mappe possono collegarsi al diario e ai segreti già approvati. Difficoltà, collocazioni e soluzione da decidere; non pubblicare il codice in asset o sorgenti accessibili al client. Validazione lato servizio, riscatto idempotente per account e protezione da tentativi abusivi da implementare e collaudare.
+- Resta aperta la possibilità futura, se il gioco diventa noto, di una caccia al tesoro nel mondo reale: codici riscattabili scoperti durante eventi o in luoghi sicuri e autorizzati, senza eliminare il percorso di ottenimento nel gioco. Nessun evento o luogo reale è ancora deciso.
+- La Mitica mantiene il concept di evocazione delle dieci Madri elementali; profilo e animazioni effettive di Event Horizon da completare prima del bilanciamento.
+
+**Stato:** modalità segreta di ottenimento approvata; indizi, grafica oscurata, riscatto e collaudo da realizzare.
