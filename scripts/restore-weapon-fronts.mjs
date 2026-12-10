@@ -20,3 +20,7 @@ if(remote){
  }
  console.log('Robot Attack: '+registry.cards.length+' active fronts and bases verified; no legacy PNGs recreated.');
 }
+
+// Counter HD is stored in verified parts only when a single original exceeds the upload limit.
+const {restoreCounterHd}=await import('./restore-counter-hd.mjs');
+await restoreCounterHd(root);

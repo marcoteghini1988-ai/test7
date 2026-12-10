@@ -18,9 +18,11 @@
 - Regressione sorgenti: 264 test mirati alla compatibilità eseguiti a parità di asset locali; 253 passano sia sul riferimento, sia sulla candidata; gli 11 non passanti sono gli stessi. La suite più ampia con asset incompleti restituisce errori preesistenti e non costituisce collaudo finale di rilascio.
 
 ## Ancora aperto
-- Recupero e integrazione nel ramo ufficiale delle restanti Strategie e delle fusioni secondo la regola definitiva, conservando le meccaniche già verificate. Trasferimento della revisione HD delle 28 Counter già presenti ancora in corso.
+- Recupero e integrazione nel ramo ufficiale delle restanti Strategie e delle fusioni secondo la regola definitiva, conservando le meccaniche già verificate. La revisione HD delle 28 Counter già presenti è stata trasferita e verificata, come da manifest.
 - Verifica grafica, audio e interazione con gli asset esatti della versione destinata al rilascio. Il collaudo integrale del rilascio resta aperto.
 
 ## Integrazione delle Counter e Eredità dei Turni
-- 138 Counter e 49 Strategie numerate nel flusso sequenziale del main; verifica su entrambi i lati e 80 interazioni di annullamento dei Terreni. I 144 test mirati sono passati. Bundle della plancia compilato.
-- 110 nuove Counter con fronti e anteprime originali IT/EN; 28 Counter precedenti mantengono le immagini già disponibili nel main finché le revisioni HD esatte non vengono trasferite. Il collaudo visivo/audio completo non è concluso.
+- 138 Counter e 49 Strategie numerate nel flusso sequenziale del main; verifica su entrambi i lati e 80 interazioni di annullamento dei Terreni. I 146 test mirati sono passati. Bundle della plancia compilato.
+- 110 nuove Counter con fronti e anteprime originali IT/EN; 28 Counter precedenti aggiornate con i fronti HD originali IT/EN, ricostruiti byte per byte da parti versionate senza ricodifica, e le 56 anteprime aggiornate. Tutte le 633 risorse corrispondono al manifest approvato. Il collaudo visivo/audio completo non è concluso.
+
+- Prova tecnica browser 450×800: Sigillo dell’Energia attivato nel turno (mano 7→6, giocate 0/3→1/3, cronometro 25→22 s), nessuna eccezione JS o immagine mancante. Non è collaudo estetico/audiovisivo finale.

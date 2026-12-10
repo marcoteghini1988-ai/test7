@@ -147,11 +147,13 @@ export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
 // riferimento degli asset remoti, senza copiarne i fronti nel WebContainer.
 const CARD_ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
+// The HD originals for these 28 cards are restored locally, even in remote-asset previews.
+const RESTORED_COUNTER_HD=new Set(["counter-d03-e", "counter-d04-e", "counter-d05-e", "counter-d05-l", "counter-d06-c", "counter-d06-e", "counter-d06-l", "counter-d06-r", "counter-d07-l", "counter-d08-e", "counter-d09-l", "counter-d10-l", "counter-d11-l", "counter-d12-e", "counter-d13-l", "counter-d14-c", "counter-d15-l", "counter-d17-c", "counter-d17-e", "counter-d17-l", "counter-d17-r", "counter-d18-l", "counter-d19-e", "counter-d22-e", "counter-d23-c", "counter-d23-e", "counter-d23-l", "counter-d23-r"]);
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
  if(id==='strategy-inherit-robot-turns')return strategyOverhaulFacePath(id,getCardTextLocale());
- if(ELEMENTAL_COUNTER_BY_ID[id])return CARD_ASSET_ROOT+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
+ if(ELEMENTAL_COUNTER_BY_ID[id])return (RESTORED_COUNTER_HD.has(id)?'/assets':CARD_ASSET_ROOT)+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
  if(/^sys-command-(minus|plus)-[crel]$/.test(id)||/^strategy-(?:0[1-9]|10|11|12|14|2[1-9]|3[0-3]|3[4-8]-[crel]|39|40)$/.test(id))
   return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
  const approvedWeaponArt=officialWeaponFacePath(id);

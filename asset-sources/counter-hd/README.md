@@ -1,0 +1,2 @@
+# Counter HD originali
+I 56 fronti IT/EN qui elencati superano il limite del trasferimento singolo. Le parti sono il sorgente ufficiale, non un nuovo ramo o una copia grafica: la procedura di avvio/build ricompone esattamente i WebP approvati nella cartella pubblica mediante SHA-256 di ogni parte e del file completo. Non vengono ricampionati o ricodificati. Gli altri fronti e le anteprime restano direttamente in public/assets/counter-cards.
