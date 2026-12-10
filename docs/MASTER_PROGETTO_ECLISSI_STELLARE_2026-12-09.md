@@ -71,6 +71,7 @@ Legenda: **approvato** = decisione o grafica accettata; **candidato** = prodotto
 - **Stato:** 32 immagini approvate; risorse di sostituzione complete e verificate nei medaglioni, non ancora pubblicate; restano audit di effetti/impatti originali e collaudo effettivo.
 
 ### 5 — Strategie
+- **Pulizia del 10 dicembre:** rimosse dal ramo ufficiale le 10 vecchie immagini `public/assets/strategy-review/strategy-01.jpg`–`strategy-10.jpg` (sei duplicati identici, quattro anteprime con dicitura Weapon). Le 10 carte attuali `public/assets/strategy-cards/`, le basi di testo, le meccaniche e il codice restano invariati. Backup `archive-before-cleanup-20261210`; commit `313e3a5606e903e1fb6cc6ac1f03618a26ed96af` verificato con dieci sole rimozioni.
 - Carte strategiche prive di elemento, riconoscibili visivamente per funzione. Pesca, scarti, cambi slot, interazioni con carte e componenti devono mostrare gli oggetti reali del gioco, non semplici righe o cerchi.
 - Catalogo di 101 edizioni secondo il conteggio V8 precedente; correzione fusioni successive: tredici strategie specifiche sostituite dalla strategia unica. Verificare l'inventario effettivo aggiornato, non sommare vecchi e nuovi conteggi.
 - **Stato:** integrazione tecnica V8 e prove A/B documentate; effetti personalizzati e collaudo audiovisivo riaperti, nuova Strategia Fusione da allineare alla regola definitiva.
