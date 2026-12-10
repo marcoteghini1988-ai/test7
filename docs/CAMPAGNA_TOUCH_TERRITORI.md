@@ -66,11 +66,18 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato; grafica, animazioni, collegamento e collaudo da realizzare.
 
+## Terra — Miniera a strati (concept approvato)
+
+- Miniera tridimensionale osservabile in sezione. Attraverso trascinamento o rottura di blocchi di roccia si rivelano gallerie, sfidanti, fossili, tesori e camere segrete. Nove sfidanti canonici distinti.
+- Ogni vittoria libera una sezione della miniera; dopo tutte e nove si rivela un tempio sepolto con l'arena del boss, prima invisibile. Tap sul boss avvia la battaglia ufficiale; sblocco persistente.
+
+**Stato:** concept approvato; grafica, controllo touch, animazioni, collegamento e collaudo da realizzare.
+
 ## Segreti trasversali a tutti i territori (criterio approvato)
 - In ogni ambientazione esistono luoghi segreti da scoprire tramite indizi nel diario illustrato oppure mappe nascoste da trovare durante l'esplorazione. Non mostrarli come caselle o icone già visibili all'inizio.
 - Consentire di tornare successivamente nei territori e seguire gli indizi, anche con abilità delle Madri acquisite più avanti quando previsto dalle regole esistenti. Diario e mappe persistono; nessun azzeramento dei progressi.
 - I segreti sono distinti dai nove incontri obbligatori del territorio e non aggiungono requisiti arbitrari al boss. Definire disposizione, indizi, ricompense e condizioni specifiche per ciascun territorio; non inventare un'economia parallela.
 - Per i percorsi ramificati usare le vittorie distinte effettivamente persistite (prima stella di ogni incontro), non il massimo indice di livello o il numero di bauli, per sbloccare il boss. L'eventuale ordine non lineare va raccordato alla progressione e alle ricompense esistenti senza indebolire i controlli.
 
-## Altri 6 territori
+## Altri 5 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
