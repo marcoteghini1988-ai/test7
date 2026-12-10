@@ -73,11 +73,18 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato; grafica, controllo touch, animazioni, collegamento e collaudo da realizzare.
 
+## Metallo — Fabbrica automatizzata (concept approvato)
+
+- Enorme fabbrica 3D di macchine e ingranaggi; trascinare leve, azionare ingranaggi e spostare sezioni dei nastri trasportatori per rivelare nove sfidanti canonici, bauli e indizi. Interazioni brevi, non un puzzle obbligatorio.
+- Dopo nove vittorie distinte, una gigantesca pressa solleva il pavimento e rivela l'arena del boss, prima nascosta. Tap per la battaglia ufficiale, progresso persistente.
+
+**Stato:** concept approvato; grafica, animazioni, collegamento e collaudo da realizzare.
+
 ## Segreti trasversali a tutti i territori (criterio approvato)
 - In ogni ambientazione esistono luoghi segreti da scoprire tramite indizi nel diario illustrato oppure mappe nascoste da trovare durante l'esplorazione. Non mostrarli come caselle o icone già visibili all'inizio.
 - Consentire di tornare successivamente nei territori e seguire gli indizi, anche con abilità delle Madri acquisite più avanti quando previsto dalle regole esistenti. Diario e mappe persistono; nessun azzeramento dei progressi.
 - I segreti sono distinti dai nove incontri obbligatori del territorio e non aggiungono requisiti arbitrari al boss. Definire disposizione, indizi, ricompense e condizioni specifiche per ciascun territorio; non inventare un'economia parallela.
 - Per i percorsi ramificati usare le vittorie distinte effettivamente persistite (prima stella di ogni incontro), non il massimo indice di livello o il numero di bauli, per sbloccare il boss. L'eventuale ordine non lineare va raccordato alla progressione e alle ricompense esistenti senza indebolire i controlli.
 
-## Altri 5 territori
+## Altri 4 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
