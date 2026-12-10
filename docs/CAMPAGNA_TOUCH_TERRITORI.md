@@ -1,6 +1,6 @@
-# Campagna touch — 12 territori
+# Campagna touch — 10 elementi, 10 boss
 
-Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie: niente personaggio da muovere, niente elenco di caselle. Ogni territorio ha una propria interazione ambientale. Le nove sfide pre-boss e il boss già definiti per territorio restano invariati.
+Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie: niente personaggio da muovere, niente elenco di caselle. Ogni territorio ha una propria interazione ambientale. Il 10 dicembre 2026 è stata approvata la nuova direzione: dieci territori principali, uno per elemento, nove sfide pre-boss e un boss per ognuno. Le dodici Madri originali restano conservate; la scelta delle tre da destinare a contenuti futuri e la migrazione dei progressi esistenti non sono ancora definite. Non eliminare incontri, risorse o carte approvate prima di definire tale migrazione.
 
 ## Fulmine — Generatore centrale (concept approvato 10 dicembre 2026)
 
@@ -87,11 +87,20 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato; grafica, stanze, animazioni, collegamento e collaudo da realizzare.
 
+## Gravità — Città impossibile (concept approvato)
+
+- Una città 3D dove edifici, strade e strutture esistono anche capovolti sulle pareti e sul soffitto. Ruotando con due dita la direzione della gravità, l'architettura cambia orientamento fisicamente e rivela uno dei nove sfidanti, indizi e luoghi segreti. Nessun avatar.
+- Dopo nove vittorie distinte, le strutture si riallineano e formano l'arena prima invisibile del boss. Il tap avvia la battaglia ufficiale; lo sblocco persiste.
+- Nuova Macchina Madre di Gravità: **Event Horizon** (nome di concept). Architettura meccanica originale, non animale: un nucleo gravitazionale sospeso tra tre anelli metallici, volumi solidi, parti meccaniche distinguibili e deformazione visiva dello spazio. Niente somiglianze intenzionali a IP esistenti. Attacchi, rarità, componenti, valori, scheda abilità, fronti HD IT/EN, modello GLB e animazioni da progettare e approvare secondo la procedura ufficiale di creazione carte, senza riutilizzare un vecchio modello bocciato. La Madre diventerà il boss dedicato alla Gravità; non attivare valori o asset provvisori.
+
+**Stato:** concept della città e della Madre approvato; disegno originale, carta, modello, scena, runtime e collaudo ancora da realizzare.
+
 ## Segreti trasversali a tutti i territori (criterio approvato)
 - In ogni ambientazione esistono luoghi segreti da scoprire tramite indizi nel diario illustrato oppure mappe nascoste da trovare durante l'esplorazione. Non mostrarli come caselle o icone già visibili all'inizio.
 - Consentire di tornare successivamente nei territori e seguire gli indizi, anche con abilità delle Madri acquisite più avanti quando previsto dalle regole esistenti. Diario e mappe persistono; nessun azzeramento dei progressi.
 - I segreti sono distinti dai nove incontri obbligatori del territorio e non aggiungono requisiti arbitrari al boss. Definire disposizione, indizi, ricompense e condizioni specifiche per ciascun territorio; non inventare un'economia parallela.
 - Per i percorsi ramificati usare le vittorie distinte effettivamente persistite (prima stella di ogni incontro), non il massimo indice di livello o il numero di bauli, per sbloccare il boss. L'eventuale ordine non lineare va raccordato alla progressione e alle ricompense esistenti senza indebolire i controlli.
 
-## Altri 3 territori
-Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
+## Raccordo alla campagna a dieci territori
+
+Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Acqua/Terra/Luce non rappresentano altri territori principali. Decidere quale delle due Madri per ognuna di queste tre affinità conserva il ruolo di boss; le altre tre Madri originali saranno valorizzate in contenuti futuri da definire. Event Horizon completa la decima affinità. Non cancellare asset, personaggi, macchine, carte, salvataggi o i 108 incontri esistenti fino a definire la migrazione e la destinazione dei contenuti. Adeguare in seguito la mappa, la Cripta, le abilità e i requisiti del villaggio segreto al nuovo criterio di dieci boss; le modalità esatte di accesso sono ancora da riconciliare. Il villaggio segreto rimane nascosto fino al completamento della campagna principale.
