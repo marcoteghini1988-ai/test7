@@ -112,3 +112,13 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 - Prima del completamento dei dieci boss non mostrare il fascio, il portale o un'undicesima destinazione sulla mappa. Evitare anticipazioni esplicite nel diario. Sblocco persistente, niente ripetizione obbligatoria dei boss o perdita dei progressi. La rivelazione sostituisce il vecchio ingresso via masso/tunnel; eventuali nuove prove oltre il portale, ruolo delle abilità e storia finale saranno definiti separatamente.
 
 **Stato:** approvato il concept di Cripta e rivelazione; grafica originale, animazione, logica di progressione e collaudo da realizzare.
+
+## Undicesimo territorio segreto — Escalation (criteri approvati)
+
+- Il territorio segreto non prevede esplorazione o altri luoghi: presenta soltanto tre edifici, Escalation 1, Escalation 2 ed Escalation 3.
+- Ogni edificio contiene una serie consecutiva di battaglie con difficoltà crescente. Il premio al completamento di ciascuna escalation è una delle tre carte Guardiani leggendarie già definite, non la carta Mitica.
+- Il giocatore affronta la sequenza con il limite di quattro punti Integrità (non chiamarli vite). Può proseguire finché non esaurisce l'Integrità; esaurita, l'Escalation va ricominciata dall'inizio. I progressi delle altre Escalation già concluse e le carte conquistate non si perdono. Precisare in seguito riparazioni, riavvio dei tentativi e regole di consumo/recupero nell'ambito del sistema Integrità esistente.
+- Prima di iniziare ogni Escalation, mostrare in anticipo gli elementi degli avversari della sequenza, così da permettere al giocatore di preparare mazzo e macchine. Le tre carte leggendarie ottenute dalle Escalation non possono essere utilizzate negli altri percorsi Escalation, ma rimangono nella collezione.
+- Numero di incontri, scala di difficoltà, regole specifiche di composizione e cambio del mazzo tra battaglie da definire con il giocatore. La carta Mitica conserva una modalità di ottenimento separata ancora da decidere.
+
+**Stato:** criteri di modalità finale in progettazione; implementazione, interfaccia, bilanciamento e collaudo non ancora effettuati.
