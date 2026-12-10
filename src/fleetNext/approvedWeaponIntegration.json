@@ -722,18 +722,20 @@
       "elementId": "ionic",
       "kind": "ionic-flash",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04.webp",
-      "sha256": "b686363046c9eb60ebdfe62b044194a75ae475b06c76fb119b9a84c1921d963b",
-      "bytes": 1522946,
+      "sha256": "ce2dd851a0eb1a4a970edc9db94c49cfa5a58bb1d3143aff2ea140c00bb35a3f",
+      "bytes": 1670916,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "b686363046c9eb60ebdfe62b044194a75ae475b06c76fb119b9a84c1921d963b",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "b686363046c9eb60ebdfe62b044194a75ae475b06c76fb119b9a84c1921d963b",
-        "baseSha256": "bf33bbb614f81a94822b9ff7557a756b12bd588354183f09cfcdb9092c1f4b66",
-        "previewSha256": "6dd6b74cc16cedfc13eed716a4c93c297a2a123d72f8f8181ceaf408f32a75dd"
+        "frontSha256": "ce2dd851a0eb1a4a970edc9db94c49cfa5a58bb1d3143aff2ea140c00bb35a3f",
+        "baseSha256": "d9c87707f7ecf785082041a01e118757ca5db7681d4ef1a668d7e5b8e2239eac",
+        "previewSha256": "b577407e38308ba1538d559ad3e313d550f9721f589e62c95305bdc402205834",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04.webp",
+        "sourceSha256": "63b440262f74a18ac7faf8f997412d2ceb8672f3f5969efcb51f6bd511c578cd"
       }
     },
     {
@@ -743,18 +745,20 @@
       "elementId": "ionic",
       "kind": "ionic-flash",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-e.webp",
-      "sha256": "2048386c15934baf56bf5b8fa569e9bc95bfaae5e157a620b70dc325e16f220a",
-      "bytes": 1509722,
+      "sha256": "9417160914be26351b6cc9312a4dadb54a5084e38ea3734baacd6c7603e39f19",
+      "bytes": 1719302,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "2048386c15934baf56bf5b8fa569e9bc95bfaae5e157a620b70dc325e16f220a",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "2048386c15934baf56bf5b8fa569e9bc95bfaae5e157a620b70dc325e16f220a",
-        "baseSha256": "0426f27ef1efd78735826836c4688241179127355fc8e35797470c364ca6f91d",
-        "previewSha256": "e4129de6302548a9f4eafe72719495d89c940bea98bdb155107692ce1f052f9c"
+        "frontSha256": "9417160914be26351b6cc9312a4dadb54a5084e38ea3734baacd6c7603e39f19",
+        "baseSha256": "6bc4782aa2a3e5b661bff3612383fcb53e53f6b68ccbea67d23533f70e9f4358",
+        "previewSha256": "da5f43a7a49c55c71e8f493612f30fb7d7bca1a03e6dfee9b28b49bed4f440f3",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04-rarity-e.webp",
+        "sourceSha256": "7676eac916a56f866742ea69c8d12849b4795263c616b14a07185c58d129b10a"
       }
     },
     {
@@ -764,18 +768,20 @@
       "elementId": "ionic",
       "kind": "ionic-flash",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-l.webp",
-      "sha256": "0af42bdcd484b0b5baae573ca8279960d9e7cc076896c2d5884b181fa07e7911",
-      "bytes": 1720586,
+      "sha256": "a349f6a017bb6acf62626ff39500192d122f0fdff7aa014747877970c20823b5",
+      "bytes": 2032436,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "0af42bdcd484b0b5baae573ca8279960d9e7cc076896c2d5884b181fa07e7911",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "0af42bdcd484b0b5baae573ca8279960d9e7cc076896c2d5884b181fa07e7911",
-        "baseSha256": "3d2e5e10c4d06f88b9d479b28cf071ee129bb5028ae2c09269459157387ce05d",
-        "previewSha256": "12e77aeec9285dd0e02d298a0fcdff55aecfe6586e3bc3cc432f326df0e66a37"
+        "frontSha256": "a349f6a017bb6acf62626ff39500192d122f0fdff7aa014747877970c20823b5",
+        "baseSha256": "33b448cef4afe413af1bb633fc98cfe82f5ebdf615ea09e45c2935d6ac847958",
+        "previewSha256": "9f739efcccc94b80cd37b4a3dd34b996bc65629aff4bbc52887e7358cf5a861a",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04-rarity-l.webp",
+        "sourceSha256": "d8a08ce0930ffef9d470296d103022b3bdd5c8b0030b4f16812c383cff1da565"
       }
     },
     {
@@ -1472,18 +1478,21 @@
       "elementId": "plasma",
       "kind": "crucible-shell",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo.webp",
-      "sha256": "d660918985dab63eecd9f8a3a5d839b276bf1faed8f87d6a3b6bff23ad4609f6",
-      "bytes": 1757352,
+      "sha256": "59c87861814323cd27e8f3e6131b69b6b292b20d403a332e1111257bb229b05b",
+      "bytes": 1775318,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
       "approvalQuote": "ok",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "baseSha256": "9f088163fc2fae15e0f064ab6f33d57c198be154a4050b51f139305a08060f88",
-        "frontSha256": "d660918985dab63eecd9f8a3a5d839b276bf1faed8f87d6a3b6bff23ad4609f6"
+        "baseSha256": "a3211ed34e2b20d3294cd9a3e2cee4f299dfe466b3907e1bdab0049273a1acb2",
+        "frontSha256": "59c87861814323cd27e8f3e6131b69b6b292b20d403a332e1111257bb229b05b",
+        "previewSha256": "b7c9ae8a7404f79733157702c1b4790b31be4e8c63eb790406a7781141612b46",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo.webp",
+        "sourceSha256": "e4f45664d4a3b3a82eae2bae2e958df09bc2755990a8932a3af02115749f4b69"
       },
       "legacyAsset": {
         "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo.png",
@@ -1499,18 +1508,21 @@
       "elementId": "plasma",
       "kind": "crucible-shell",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
-      "sha256": "5fb3ef52bc6236b94e39f29d9d04cf10a6adb4a611913477d5d06bd0dffb7569",
-      "bytes": 1679512,
+      "sha256": "cb58687529fd814c2d3946d22a2d33e0aefd6a2dba3a29320c37b0c7e5466556",
+      "bytes": 1880528,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
       "approvalQuote": "ok",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "baseSha256": "c21ecf2db8c23d4ef11a42888b6d39a8dbe12caa56adf664bbab98b229cce09a",
-        "frontSha256": "5fb3ef52bc6236b94e39f29d9d04cf10a6adb4a611913477d5d06bd0dffb7569"
+        "baseSha256": "02b2dead70b4dad34eef8c3430711f0c202f824cd944383e8f405c36972950a5",
+        "frontSha256": "cb58687529fd814c2d3946d22a2d33e0aefd6a2dba3a29320c37b0c7e5466556",
+        "previewSha256": "c09de311f76343e359b075c1d2fb3481c5219b5a3a73fa0d2bc2e59eeabb1410",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
+        "sourceSha256": "f213b83d46b13829536031173248860622fce33c34dcf4ae6a87a1c712167455"
       },
       "legacyAsset": {
         "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
@@ -1526,18 +1538,21 @@
       "elementId": "plasma",
       "kind": "crucible-shell",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
-      "sha256": "7a0482988fbc339d05e17c34f2d04324f3d9b068b1a22e52b8d183bb1278eaa9",
-      "bytes": 1901246,
+      "sha256": "df9c87b868665c9b91c5dc0a3a9e086f90fe4558c8f56f91eabb116a315c9a18",
+      "bytes": 2105892,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
       "approvalQuote": "ok",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "baseSha256": "7297ffb6d517eebf1610bc1deb7e2ead2fbf086f391651eb84c360985014fff5",
-        "frontSha256": "7a0482988fbc339d05e17c34f2d04324f3d9b068b1a22e52b8d183bb1278eaa9"
+        "baseSha256": "7a4cf8395e0d23d058cd28726e2c36ecc32e2db92abad73fdc8ed515bde1cd14",
+        "frontSha256": "df9c87b868665c9b91c5dc0a3a9e086f90fe4558c8f56f91eabb116a315c9a18",
+        "previewSha256": "b5e87348a99879b4b6a57403186de931259640719936260d8c3fe43a118aa5fa",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
+        "sourceSha256": "bb3031f4a0cd9d4910283e3a15bbb06ecc832a07a129011f46c86be68e492373"
       },
       "legacyAsset": {
         "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
@@ -2440,8 +2455,8 @@
       "elementId": "refrigerant",
       "kind": "hydraulic-water-ram",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse.webp",
-      "bytes": 1990352,
-      "sha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
+      "bytes": 1800368,
+      "sha256": "b0583a682729132598ac8bf3b2343a1de5a145a871651c2760c1e2e6a60f481c",
       "dimensions": [
         3072,
         4608
@@ -2450,13 +2465,13 @@
       "textBase": "public/assets/fleet-weapon-fronts/weapon-designed-refrigerant-ariete-fosse-text-base.png",
       "visualApprovalQuote": "ok, gli effetti?",
       "sourceApprovalSha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "f0d91700619ea8a94c6e3e6f280b06ec4737975b7b39de39b9727cf8825c1631",
-        "baseSha256": "d7141f1ffc31bf5054542f6bbba3df5e310284edd402db3077ac5d399fafda32",
-        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse.png",
-        "sourceSha256": "907327a349fa627741471d9af53bf012aa6fb6584c6015d180219f36b26794ed",
-        "previewSha256": "3029c8dca52f4dca404960a7fecaf67abe072ca15b587591c520b59dda795a67"
+        "frontSha256": "b0583a682729132598ac8bf3b2343a1de5a145a871651c2760c1e2e6a60f481c",
+        "baseSha256": "3e0652a91488df82ec61805bfc9af81ce6182e41e35fdb153903dd9a5172d261",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse.webp",
+        "sourceSha256": "8be9999eba2a474f754be665f5e63ba0a17df81257a6e25479edfc400b6cb3da",
+        "previewSha256": "8bc727ae883a8dac1d8f39148ce918bed933e1ef800ab8ad3b41f093d2ec2cb7"
       }
     },
     {
@@ -2466,8 +2481,8 @@
       "elementId": "cryogenic",
       "kind": "ice-mist",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03.webp",
-      "bytes": 2032098,
-      "sha256": "97816fc669b94ea51b0b210e8d455c8735a6252cfda6c2497b3bfdebe02fc777",
+      "bytes": 1961940,
+      "sha256": "2263a4f906ce66b5ad8d3b85e190c50bbb23e2607a45cd80d6e127386746c922",
       "dimensions": [
         3072,
         4608
@@ -2478,11 +2493,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "97816fc669b94ea51b0b210e8d455c8735a6252cfda6c2497b3bfdebe02fc777",
-        "baseSha256": "a38796b9c7b6da36b44e147dd8f2ef22a100f89b10e1aa2b8e44bbd1a53ef720",
-        "previewSha256": "d27fd3a64aaaf686789618c6b59076ceec7b7918714d0f3ff6249e2357901a86",
-        "sourceArtSha256": "9d2252b213218912dc6ac2d8ca5ae4213cab3baf8206c59ae5f21dfaf15cf1a6"
-      }
+        "frontSha256": "2263a4f906ce66b5ad8d3b85e190c50bbb23e2607a45cd80d6e127386746c922",
+        "baseSha256": "d6c35708294d0a8106f8748982ba5614172a1b75f2b684a4f3e2ee1cb5180706",
+        "previewSha256": "5d2d261875a21504625f70f069c10ffece5447c8e2bffc6194b866ba0b5e6c2c",
+        "sourceArtSha256": "9d2252b213218912dc6ac2d8ca5ae4213cab3baf8206c59ae5f21dfaf15cf1a6",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03.webp",
+        "sourceSha256": "bedf5dcd1f42ba997a9bc0b9075e9ddcbca329fcdb078f84e87188ce65eb1ec5"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-new-cryogenic-03-rarity-r",
@@ -2491,8 +2509,8 @@
       "elementId": "cryogenic",
       "kind": "ice-mist",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-r.webp",
-      "bytes": 2612846,
-      "sha256": "20890061fd6f4149c3186d294653b98aada00ea1e4ea4223bff85bd4ff279e61",
+      "bytes": 2237864,
+      "sha256": "8c7f0247de1ca2a44bc7667c9db68a10fc598442577c23d1cf6f1346b303a350",
       "dimensions": [
         3072,
         4608
@@ -2503,11 +2521,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "20890061fd6f4149c3186d294653b98aada00ea1e4ea4223bff85bd4ff279e61",
-        "baseSha256": "7131790bf394e0e918b9c8a60709fea6d427067217af04942169a97abc00d20b",
-        "previewSha256": "0a8119b987dc4e7aa801fcde3018f1b3329fe96d1c8041e3a0a347a795fc61e8",
-        "sourceArtSha256": "2c8c9028bcb8992144990a68a02d644944cb42b50c3ab81b2169339510b33ff0"
-      }
+        "frontSha256": "8c7f0247de1ca2a44bc7667c9db68a10fc598442577c23d1cf6f1346b303a350",
+        "baseSha256": "43c108a6677db10e48bd58708111871928d4aacbd5c1acd1bbb7c3d45ee34628",
+        "previewSha256": "171b06e80199fc0c1c5159941bd0a3e0fff881ecb10c344f650228e0a77ea9dd",
+        "sourceArtSha256": "2c8c9028bcb8992144990a68a02d644944cb42b50c3ab81b2169339510b33ff0",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-r.webp",
+        "sourceSha256": "be59659d0f457c6c464b67519822df043d1e46f7bbeceec914e4e5d518b4d5ce"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-new-cryogenic-03-rarity-e",
@@ -2516,8 +2537,8 @@
       "elementId": "cryogenic",
       "kind": "ice-mist",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-e.webp",
-      "bytes": 2588008,
-      "sha256": "907b7b1926bda24026b79c4576b751f909d4fc7056f52f749626e5363fbd6e18",
+      "bytes": 2084192,
+      "sha256": "a4017c963c27cf44c5d1554c0e6c9cf14ccaa2f31ea1eaa9c92e15dd497999e5",
       "dimensions": [
         3072,
         4608
@@ -2528,11 +2549,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "907b7b1926bda24026b79c4576b751f909d4fc7056f52f749626e5363fbd6e18",
-        "baseSha256": "d8356b4d7dbeaef0a3420db8ed96f296bfac4fd9ac78971183a3610256e105b8",
-        "previewSha256": "8f555c83235ee410d62e6ec57cbde15b9a12216ab6f528c7f1efe0d907227ef6",
-        "sourceArtSha256": "408652139294b28c244859e7dae80ca3f2f830eb9e03be6727b525bee481d563"
-      }
+        "frontSha256": "a4017c963c27cf44c5d1554c0e6c9cf14ccaa2f31ea1eaa9c92e15dd497999e5",
+        "baseSha256": "5ad29e0742233ee0bca5ef9be4185582a12e1e253e302e3e76fe234c2a67f372",
+        "previewSha256": "48ca6a49d30a88c7c92424a763debd06f5defec6e78fa8edaa9cd1cc1508f98a",
+        "sourceArtSha256": "408652139294b28c244859e7dae80ca3f2f830eb9e03be6727b525bee481d563",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-e.webp",
+        "sourceSha256": "738292146a1097f600b5f5c3b30ea3dfa2210fa4b3e23fdd0d3249d8dee281c7"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-new-cryogenic-03-rarity-l",
@@ -2541,8 +2565,8 @@
       "elementId": "cryogenic",
       "kind": "ice-mist",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-l.webp",
-      "bytes": 2811940,
-      "sha256": "41bbaeaac458f6ac943706fb6e08091221a37734af63685a3b0119a45e8e9696",
+      "bytes": 2337616,
+      "sha256": "457d55676ebcf3ce1736fdecaba66bc6604723ebed21a7d00a74e054fb6620f5",
       "dimensions": [
         3072,
         4608
@@ -2553,11 +2577,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "41bbaeaac458f6ac943706fb6e08091221a37734af63685a3b0119a45e8e9696",
-        "baseSha256": "cee0538a9917983c66f44454df610f678dc434a8f6f43392e4e54a616e649f2a",
-        "previewSha256": "b1b85cc5498bd04e541b5a0926e00f8601a69579593bb7d96b6779388f6abc73",
-        "sourceArtSha256": "c3d63a19619a1062ba6276ce4b908e41cbaeeefc02f8ce66be6556ddd1fce800"
-      }
+        "frontSha256": "457d55676ebcf3ce1736fdecaba66bc6604723ebed21a7d00a74e054fb6620f5",
+        "baseSha256": "02a4a85926b9579ade75ef88af9e71767322e38afd39915ff81ccb43dc5603be",
+        "previewSha256": "7a7390ffc203191a19cac4e89492152f76f50c9a10e26180255028ba655a5d4a",
+        "sourceArtSha256": "c3d63a19619a1062ba6276ce4b908e41cbaeeefc02f8ce66be6556ddd1fce800",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-l.webp",
+        "sourceSha256": "312fa56914e5a5415600efb636d93966a4bef27ae34352b2f7695ecb11f8438d"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-new-cryogenic-05",
@@ -3266,8 +3293,8 @@
       "elementId": "cryogenic",
       "kind": "ice-compressor",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso.webp",
-      "bytes": 2770126,
-      "sha256": "2656ca4b499a0e336e813d93c1925d0f6836cf11b54e72a452e13142e23c0c5e",
+      "bytes": 2446262,
+      "sha256": "c0fc2fcd79c0231ee067760e87aeb9f483816e1113f0abeff77285b71843c534",
       "dimensions": [
         3072,
         4608
@@ -3278,11 +3305,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "2656ca4b499a0e336e813d93c1925d0f6836cf11b54e72a452e13142e23c0c5e",
-        "baseSha256": "020b602b76ed08bc3705efc54421d6e1b3cd4de7d79a7e319f1778670fe564e4",
-        "previewSha256": "15a71579beb0f1480ae827eb26b614c6849c481538f0a2d01d71b65b148664dc",
-        "sourceArtSha256": "2eac8d84baab13dacaf387c6b707ac8bce4670d6b26c35897c3efb87222f0937"
-      }
+        "frontSha256": "c0fc2fcd79c0231ee067760e87aeb9f483816e1113f0abeff77285b71843c534",
+        "baseSha256": "a20aa8a0cd774e234c2ba88253a193624c29c1c926d033484e55fa7f37e1b20b",
+        "previewSha256": "d6793edb90378578c0cd552cb24fa281699c3715aab3f3f7a02ab163abd60545",
+        "sourceArtSha256": "2eac8d84baab13dacaf387c6b707ac8bce4670d6b26c35897c3efb87222f0937",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso.webp",
+        "sourceSha256": "33e0f83d140a0bb173135546f9ddf0e96d862826a15f0ea125a0fbcb4003f7dd"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-designed-cryogenic-compressore-impulso-rarity-e",
@@ -3291,8 +3321,8 @@
       "elementId": "cryogenic",
       "kind": "ice-compressor",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-e.webp",
-      "bytes": 2782488,
-      "sha256": "0b9ccc72973f8b7fca76c6601ebdc627c6ac0501548e3cf709270af16b698625",
+      "bytes": 2476208,
+      "sha256": "bbfcbfe28191711317a4cf3fddd032436d261ff664ba7add378010ecc72fd5a0",
       "dimensions": [
         3072,
         4608
@@ -3303,11 +3333,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "0b9ccc72973f8b7fca76c6601ebdc627c6ac0501548e3cf709270af16b698625",
-        "baseSha256": "d451c777275d329882d75bb628bba82c4afe0781b467b54fb880d7469573cde9",
-        "previewSha256": "836c866658908f1e3a2cfec9e5dc216809ad9c36542130c1edf358dac2df32bf",
-        "sourceArtSha256": "ef58de504a860b52a0a367834840e2a51136f4d5c3655dd1a850e15bf615276d"
-      }
+        "frontSha256": "bbfcbfe28191711317a4cf3fddd032436d261ff664ba7add378010ecc72fd5a0",
+        "baseSha256": "5eca3b14f9bdcb49590c2b3f7ad91fc1f997031c064d3909489e890dc33f722b",
+        "previewSha256": "43a77f6de18949af8e3b1a2318c46b4ad6b4490029a5617dbf91b83e2613d23a",
+        "sourceArtSha256": "ef58de504a860b52a0a367834840e2a51136f4d5c3655dd1a850e15bf615276d",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso-rarity-e.webp",
+        "sourceSha256": "337ca338ce11b3f05afd5c02125a1f6dfac098d8f4c204890a49ccca4525d2ac"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-designed-cryogenic-compressore-impulso-rarity-l",
@@ -3316,8 +3349,8 @@
       "elementId": "cryogenic",
       "kind": "ice-compressor",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-l.webp",
-      "bytes": 3022834,
-      "sha256": "7577cf28e476514605b35b1c58a771ee4157e1b26e5ba2f69b274ed1cb7cccf6",
+      "bytes": 2658350,
+      "sha256": "eee838041aa7fae4b10d81d3c5f62d476bfd2381d76f7798fe9b22cdbff5c221",
       "dimensions": [
         3072,
         4608
@@ -3328,11 +3361,14 @@
       "visualApprovalQuote": "carte approvate",
       "battleEffectApproved": true,
       "robotAttack": {
-        "frontSha256": "7577cf28e476514605b35b1c58a771ee4157e1b26e5ba2f69b274ed1cb7cccf6",
-        "baseSha256": "8bf7f48332d6f99137cb9c8d8958f899e53e1aee8c244afa8878b6ca8ac3bc08",
-        "previewSha256": "2b09e4b125bf5b33b3fabdfa03c89c4cd852c8782b1dda6a46b0286de55aa34f",
-        "sourceArtSha256": "94e4d4f49435a6f8b19b03ab25cf936f40d9f311ef96cb96b68c6778c9be0e43"
-      }
+        "frontSha256": "eee838041aa7fae4b10d81d3c5f62d476bfd2381d76f7798fe9b22cdbff5c221",
+        "baseSha256": "a22c0dbf61dd4ded1538ffe66c86d70259b0ea270a75a295a3bb0220a687a641",
+        "previewSha256": "a21db64e00a5a89c82deba7751ee26b642e279f33936a5db2320b6b12cc629e1",
+        "sourceArtSha256": "94e4d4f49435a6f8b19b03ab25cf936f40d9f311ef96cb96b68c6778c9be0e43",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso-rarity-l.webp",
+        "sourceSha256": "9d318fc5b149428ac9f8be2506755a04fbf3184ddac2ec96fa42314b67fac1db"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-base-aerial-01",
@@ -3532,8 +3568,8 @@
       "rarity": "Rara",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03.webp",
-      "bytes": 1761660,
-      "sha256": "41ec504ca57f47f8e579988efa08e059ec5cc7b9df1cdaedc568d39e880db92a",
+      "bytes": 1726558,
+      "sha256": "6353fd69d83cdd9bdabc003033d5b5119072303b5ac092018fbbdd8536d1ac22",
       "dimensions": [
         3072,
         4608
@@ -3545,10 +3581,13 @@
       "battleEffectApproved": true,
       "kind": "wind-air-spike",
       "robotAttack": {
-        "frontSha256": "41ec504ca57f47f8e579988efa08e059ec5cc7b9df1cdaedc568d39e880db92a",
-        "baseSha256": "3ed12be8aa0c833d1061d6d50bdfb19708dd56bad0deb40f34939ed1be87eec7",
-        "previewSha256": "63ce1e6ed53e3ad53bfe506d995de3e126caaf12dc23b9a82b0cf235910f3cf1"
-      }
+        "frontSha256": "6353fd69d83cdd9bdabc003033d5b5119072303b5ac092018fbbdd8536d1ac22",
+        "baseSha256": "e9f860ae305a3b159d579dd6529cfd44e4c7a126ab7d0903b20e7414ceaf6038",
+        "previewSha256": "55a4f1535d44ec279b69c4ea77e4f1aae49dc75f15ba94b0e4ddc5bbcf57f0cd",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03.webp",
+        "sourceSha256": "3a53b3bab0330f21418cddaa4fbbfca6a7d96e87bf439f5234733afcbb861cb8"
+      },
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-base-aerial-03-rarity-e",
@@ -3556,8 +3595,8 @@
       "rarity": "Epica",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-e.webp",
-      "bytes": 1703852,
-      "sha256": "4c2845e593ff99ba9c63735c3a8cb4904516cbb13e08ba62ce9ff998156c42b4",
+      "bytes": 1774756,
+      "sha256": "0c9877a285985985b5b3db9745c069a5bfee89b95cdec1a84608be2a5f2df3aa",
       "dimensions": [
         3072,
         4608
@@ -3568,11 +3607,14 @@
       "battleEffectApproved": true,
       "kind": "wind-air-spike",
       "robotAttack": {
-        "frontSha256": "4c2845e593ff99ba9c63735c3a8cb4904516cbb13e08ba62ce9ff998156c42b4",
-        "baseSha256": "f95b8128e1860c45948fa72b357ed5c2b6eec14a280faf7614f14a74fd30cb74",
-        "previewSha256": "82718b3e751253c5bd16e0ed68f11a88e75f1f568c557cf387fa1241957457f9"
+        "frontSha256": "0c9877a285985985b5b3db9745c069a5bfee89b95cdec1a84608be2a5f2df3aa",
+        "baseSha256": "e9f5eb57fefb79317859943d3546e70f6549a0fff05c3ba408984b548bb0737c",
+        "previewSha256": "3794e6ba397f67925ed325f3a198cf56f20c675c584f0706a9813cfb6d65c21f",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03-rarity-e.webp",
+        "sourceSha256": "8b416290c74019b22c4483f251cebdc85e991ad51260ee0b426ceacb589c88e4"
       },
-      "visualApprovalQuote": "approvate"
+      "visualApprovalQuote": "approvate",
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-base-aerial-03-rarity-l",
@@ -3580,8 +3622,8 @@
       "rarity": "Leggendaria",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-l.webp",
-      "bytes": 1947226,
-      "sha256": "e4ec8acb25e91be97d7f9622f84ba990ea32e1f48f2470f61f11384354fb08d4",
+      "bytes": 1965066,
+      "sha256": "1228f3097d53883769efcca203408698bd93069bfeb3f248892d23f4ce60d00b",
       "dimensions": [
         3072,
         4608
@@ -3592,11 +3634,14 @@
       "battleEffectApproved": true,
       "kind": "wind-air-spike",
       "robotAttack": {
-        "frontSha256": "e4ec8acb25e91be97d7f9622f84ba990ea32e1f48f2470f61f11384354fb08d4",
-        "baseSha256": "5a6e1e45959c9f4112591cd9d97f2be57bc5152c17ef09c703c7bb0453e33ae5",
-        "previewSha256": "da970476aae40a5b4101df6dde66108e20a16c45409634b2467fb20ece5372dc"
+        "frontSha256": "1228f3097d53883769efcca203408698bd93069bfeb3f248892d23f4ce60d00b",
+        "baseSha256": "9c19b834f0aa9df202d0828b88486e27763f5bb1a43b5c303b24bea8b0b52b5e",
+        "previewSha256": "da456de934f5ba69eeea4af8ef698b117151008421ece5152ded97c0a3fc2f1a",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03-rarity-l.webp",
+        "sourceSha256": "da7393db425b18567b6c19f6cbab06c0ad54b701ceaac9d322f69f1a009e8c90"
       },
-      "visualApprovalQuote": "approvate"
+      "visualApprovalQuote": "approvate",
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-transferred-aerial-cicloreattore",
@@ -3844,8 +3889,8 @@
       "rarity": "Rara",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico.webp",
-      "bytes": 1858566,
-      "sha256": "5cc319d55c23c0d4512e48d780e14f2123468ebc0572ba7bd059eca08064b1cd",
+      "bytes": 1751550,
+      "sha256": "0f650d67ee3d650d16d7c85d189f2d961942fab01a49be31fe97090e6afbeca2",
       "dimensions": [
         3072,
         4608
@@ -3856,11 +3901,14 @@
       "battleEffectApproved": true,
       "kind": "wind-recoil-wake",
       "robotAttack": {
-        "frontSha256": "5cc319d55c23c0d4512e48d780e14f2123468ebc0572ba7bd059eca08064b1cd",
-        "baseSha256": "f4eded079899b5cbfe34e730f04997e85009962ee1367ee3b2004fcabe8616d0",
-        "previewSha256": "a857d2c48496b864b0d8dc102f501909c4b7ca207fac6c7ace3ad1ab2e9ca6f0"
+        "frontSha256": "0f650d67ee3d650d16d7c85d189f2d961942fab01a49be31fe97090e6afbeca2",
+        "baseSha256": "15cdc983e750a8b0e05d0b7db625be107d52edf45f2ffe61d314bcc95f71ff7c",
+        "previewSha256": "54ab4f536f2af0c8360ae586abee2019b76c92e2a70b6d01f6a46d667f8c62ea",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico.webp",
+        "sourceSha256": "402b1e756283a2fe1856d001870117d9777a40c888d0050ffaab5666f40959a8"
       },
-      "visualApprovalQuote": "approvate"
+      "visualApprovalQuote": "approvate",
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e",
@@ -3868,8 +3916,8 @@
       "rarity": "Epica",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
-      "bytes": 1901818,
-      "sha256": "249f683082dc0e6bf3c2faabc2cb7c18760c11aee82d465f8e6c3a987cf5f9f4",
+      "bytes": 1810044,
+      "sha256": "1d029856c04745bcee305e872777cb9d14ea2c1c39948b5700984dbc79551be2",
       "dimensions": [
         3072,
         4608
@@ -3880,11 +3928,14 @@
       "battleEffectApproved": true,
       "kind": "wind-recoil-wake",
       "robotAttack": {
-        "frontSha256": "249f683082dc0e6bf3c2faabc2cb7c18760c11aee82d465f8e6c3a987cf5f9f4",
-        "baseSha256": "b4325b8e7f36aae62933146ed71150dfa20008d0029253bdbecef43dd70021d9",
-        "previewSha256": "4f162f9268d86dfa64328c32e6eef1d136725540e20c9d384150ae0b7a07538c"
+        "frontSha256": "1d029856c04745bcee305e872777cb9d14ea2c1c39948b5700984dbc79551be2",
+        "baseSha256": "136f7bf93983fe1c75d69021f473b7ddd72cb0689573a85c3b94fc439ef5c725",
+        "previewSha256": "12ea38c013c90e524c614212c9550467c0898f0225674f6520847e17aea05b6e",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
+        "sourceSha256": "93d388ddb619e3c31b788e5ff4d591c35ef2bfbe8e65e925685622eb3ba11f05"
       },
-      "visualApprovalQuote": "approvate"
+      "visualApprovalQuote": "approvate",
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l",
@@ -3892,8 +3943,8 @@
       "rarity": "Leggendaria",
       "elementId": "aerial",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
-      "bytes": 2060654,
-      "sha256": "2138ddf736337f350fdfe38703160554d6f93de49f1fa753a7fe3ef5446b3fb8",
+      "bytes": 1952952,
+      "sha256": "eeed38d2e7a3c593566a60b33a4d9d19bf05d1e254e1448aebb5dd398a0efe66",
       "dimensions": [
         3072,
         4608
@@ -3904,11 +3955,18 @@
       "battleEffectApproved": true,
       "kind": "wind-recoil-wake",
       "robotAttack": {
-        "frontSha256": "2138ddf736337f350fdfe38703160554d6f93de49f1fa753a7fe3ef5446b3fb8",
-        "baseSha256": "3741389dcede46b12ba33cb4dbbff1ddbd2abdd9f1a76f0cc51f2bb9b34454ab",
-        "previewSha256": "fb9393c9a30a96c8f0deae2745fe57c2316cbc0c5431fcea5d2e87f82946994c"
+        "frontSha256": "eeed38d2e7a3c593566a60b33a4d9d19bf05d1e254e1448aebb5dd398a0efe66",
+        "baseSha256": "64c57e4e180de38870311cbbfb2f5d570fe547f07706a1ebf15920d1cfddc6d8",
+        "previewSha256": "109032d2562872c15616b10fa0600bc6bb735d88b89f8bf6a08725850a7e03c9",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
+        "sourceSha256": "e9e5d31998d319d0d9312cab11652ce711dcfa8f8a2b90c330294126eff4831f",
+        "textSha256": {
+          "en": "030889771e1acb2582142d8d3457440d5568a14dee1cc155a46c488cb12cc499",
+          "it": "83d4cf246b635e614e62ecd972a54085366d69397300280dd85f1360788821b7"
+        }
       },
-      "visualApprovalQuote": "approvate"
+      "visualApprovalQuote": "approvate",
+      "artworkRegenerated": true
     },
     {
       "id": "weapon-design-20261201-aerial-harmonic-pressure-harp",
@@ -5365,18 +5423,20 @@
       "elementId": "mineral",
       "kind": "flint-cluster",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01.webp",
-      "sha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
-      "bytes": 1877996,
+      "sha256": "0ce0f6b78368ae28159fa9ffd228c1343f9cddcd15d978ba1aeabbc1eb04d096",
+      "bytes": 1639686,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "e313670a3181f6e27d699af6ecf636fa0c1c1d65d2cd3fdee01c692c26db7026",
-        "baseSha256": "06086da5bce68d4a2edc3b5a29630dd23776b87edaaaf38f82f492cab2b177af",
-        "previewSha256": "9ca3ce8c24e8de1167621c75a1f665a41754f08178ed9f681c245f275781515b"
+        "frontSha256": "0ce0f6b78368ae28159fa9ffd228c1343f9cddcd15d978ba1aeabbc1eb04d096",
+        "baseSha256": "b4ca46adea3d24847659175817d781d63b0454c7b895349ea9a97866e3fb7a49",
+        "previewSha256": "bd1c99d5b33877122a2595fe672aec804d833cad79a4bceee0a98e517dc653a8",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01.webp",
+        "sourceSha256": "ef6066715dcdc8ac0b73b1fec5b321191f1e0a86770fc17ab9d44ca01ce391c6"
       }
     },
     {
@@ -5386,18 +5446,20 @@
       "elementId": "mineral",
       "kind": "flint-cluster",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-r.webp",
-      "sha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
-      "bytes": 1864972,
+      "sha256": "f4a5569de66f97851a72be2d339e21be1617900e9836aea47d81dda71c7ca6a8",
+      "bytes": 1708180,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "675ddd2addb4bda3a59b1bf429d20d01d37700b41b7902fe9d37cc4815ead086",
-        "baseSha256": "077e9722f2e9ffce888a9a23fd029bfcf99a1952cba5616e1c8e95676ef078aa",
-        "previewSha256": "acd7ba091cdc8d1b1661f18c1b80545a628239745e74d1cd229219e374ffaed4"
+        "frontSha256": "f4a5569de66f97851a72be2d339e21be1617900e9836aea47d81dda71c7ca6a8",
+        "baseSha256": "1b4715a09bf024b800478fc8eb4b0fa910a8ca71c51d0f2838c178f521b010c0",
+        "previewSha256": "d319fc94a2b52aa71d39aad49f6b179db1b9a6276ad68ac1224e663ccb271968",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-r.webp",
+        "sourceSha256": "a09c061649d3688501b844eae0f6b09665c1122350b95bf7ce79ceecd68ddc58"
       }
     },
     {
@@ -5407,18 +5469,20 @@
       "elementId": "mineral",
       "kind": "flint-cluster",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-e.webp",
-      "sha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
-      "bytes": 1888062,
+      "sha256": "6ad380cc7908feda956e12a8148f2116a7652f5fc623534d34324e541b62756d",
+      "bytes": 1696414,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "3b4e701f605cff97aa3f2460f58166008a881a72010bd464a910515c95bed3aa",
-        "baseSha256": "1834dd526e0523786bb059a494d3327a22bc42264163bf690a1f714c5e40f80b",
-        "previewSha256": "ed17873a0e74878ca0909e9acee89e2fbe4cab53bec31f90345795bf7f10d06c"
+        "frontSha256": "6ad380cc7908feda956e12a8148f2116a7652f5fc623534d34324e541b62756d",
+        "baseSha256": "838db8e7268d64d641550af4a80207cd1c643e54cfd8f19d715d7c906a39f6e5",
+        "previewSha256": "fa1298d827feb99f4f70d1ac9dbc602feac26d63d0c91c5c7bbfcc1ab72ffb0a",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-e.webp",
+        "sourceSha256": "49f171015cc65a40b14f7060115528a1cffca6ac4a060f5a33585082a726a0b2"
       }
     },
     {
@@ -5428,18 +5492,20 @@
       "elementId": "mineral",
       "kind": "flint-cluster",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-l.webp",
-      "sha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
-      "bytes": 2289706,
+      "sha256": "9bfe1efdea00d82e2d0f872c03a6f7ee7855d5e7d26930b72e65af4daf872862",
+      "bytes": 1991660,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "dd00866b003fd9276d8776935686076930c7812c4673790f0fccfa890634721a",
-        "baseSha256": "069a10080c683b6aa6b96262729009035a2c9e5b98c6522ff2fcd6c883d140f1",
-        "previewSha256": "ea9804f7b1334e9e9bf64cfb1ae7699cd2472c211105237bea735eed4bb38fe4"
+        "frontSha256": "9bfe1efdea00d82e2d0f872c03a6f7ee7855d5e7d26930b72e65af4daf872862",
+        "baseSha256": "5f290c7e4417c42921d82b35beb22e223b5ec7a4cc800b6c8fc334847c3b1924",
+        "previewSha256": "cdf33787077b11114f9ce474c175694a6daf3dfff200fbb53cdf1a164e0308c2",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-l.webp",
+        "sourceSha256": "984bc956f89389b3cf79ad520e1cf4db630424c071b4532b8975155261b74a44"
       }
     },
     {
@@ -5869,18 +5935,20 @@
       "elementId": "mineral",
       "kind": "fragment-collector",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti.webp",
-      "sha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
-      "bytes": 2175050,
+      "sha256": "ed6a476c58a8aa1cdf3b50c3044578135f9c6a9b5b95c3bcb931f14962c46320",
+      "bytes": 1814498,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "534ac43bc690f1e3c6a66717297df0ecd7e49dcfa35c0f0b827fbe531b378f38",
-        "baseSha256": "63ee17f3993151fe8e71b9ef0f3476a452354801e96b610722b730af25b1cc29",
-        "previewSha256": "45c4abfd49d898593d206884ca9836df9b340793dc33b02a3e33048123cd7fc3"
+        "frontSha256": "ed6a476c58a8aa1cdf3b50c3044578135f9c6a9b5b95c3bcb931f14962c46320",
+        "baseSha256": "2264b1ddb03876cdd6e02ca73901d9a8c81512e347941e55886f9d387cc1973c",
+        "previewSha256": "bc99b7fb8e76bbec6521ddc5ae12805c926c0c3e75659ab2dd1926aa65db5a82",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti.webp",
+        "sourceSha256": "e11a508e255c587f8e93d2dc20243bb8273a81edc5e9cb42807166096ab8debc"
       }
     },
     {
@@ -5890,18 +5958,20 @@
       "elementId": "mineral",
       "kind": "fragment-collector",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
-      "sha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
-      "bytes": 2125668,
+      "sha256": "2aa39d8e25da99ca76bd6d3402f05ada541df65ceff3afbc398a4f6c79b7472a",
+      "bytes": 1864642,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "8df8bbc71d78b21a130796a97920f497165a6da0756b45f47051cc47808efde3",
-        "baseSha256": "65b4cf0a78a27ff74743eb0131df17f1bde02f8eb5aa471d2b4ab728fcca275e",
-        "previewSha256": "65323697528cb73c1faac10f003814c069f4c7be8fcac147fb6111b0277998d6"
+        "frontSha256": "2aa39d8e25da99ca76bd6d3402f05ada541df65ceff3afbc398a4f6c79b7472a",
+        "baseSha256": "1ebfd3fd87338d71e87aa751c804e920cc36a0e014514b369d174e81bba8d1be",
+        "previewSha256": "1c4e784867fec913dfdb122d8d410d32483871924ee0f217c92d52052052000f",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
+        "sourceSha256": "f169fe67a4c383b9ff2f77837eaa8326fc7773772b4979bee0a3a8451de30012"
       }
     },
     {
@@ -5911,18 +5981,20 @@
       "elementId": "mineral",
       "kind": "fragment-collector",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
-      "sha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
-      "bytes": 2599850,
+      "sha256": "46dbcbdc173e8ec44db8434e4c7b6e3712f9949878b444b7dde0268c5c6b9261",
+      "bytes": 2233070,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "0ed8ed4b41e3b9a8514740e6879edf3bfd1223f5face00708abaf580cdbfe01d",
-        "baseSha256": "166f8d4b9a9f81d8482637df4adcd6882a7aaece2d026aebee4e934cbe19d880",
-        "previewSha256": "7fa326d27996b3e8d8aa365c389949368b22246f0808957b90fe98f217cca397"
+        "frontSha256": "46dbcbdc173e8ec44db8434e4c7b6e3712f9949878b444b7dde0268c5c6b9261",
+        "baseSha256": "d5fea4044af2edcd81ee495e86c6bfa637d8465bbdf29d23b455bcd2be2377f4",
+        "previewSha256": "2eb45be975e30ecc270d8e29e10d86f764500777365014289d8f7aab31e6ca24",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
+        "sourceSha256": "a3f778c2fecd2d3216c96f7e73f3d3de3e7cee0a26fdc6e5b56470395e542f31"
       }
     },
     {
@@ -6362,20 +6434,20 @@
       "elementId": "refrigerant",
       "kind": "hydraulic-water-ram",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
-      "sha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
-      "bytes": 1864108,
+      "sha256": "a6d2c3d8cb37fec7d170f20b4f4c7221133c80827bdb913603fc3ac1a8ffbc47",
+      "bytes": 1853926,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "b73c94cbf60c891eabeb1198c161bc8115c8752ec13259e4da46eba01cf89360",
-        "baseSha256": "d7c3e06676a22253cf54a331ea245ade68780d23f212ad07a6a6c6d088391bbb",
-        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse-rarity-e.png",
-        "sourceSha256": "ae723f5e6aa19b234781d7e86cdd8e4d593ad988ed1003bb43b597a5d511f4f3",
-        "previewSha256": "9d52065d8562f5d82232535b4e59aa1b33ae759e60b2c004a1fb3127812dda39"
+        "frontSha256": "a6d2c3d8cb37fec7d170f20b4f4c7221133c80827bdb913603fc3ac1a8ffbc47",
+        "baseSha256": "5c43c9f07b8f18cab2ea5484ee407848b42308eb80ecd4d5cb21d9f8b786d962",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
+        "sourceSha256": "8c600c7e7f21932bbc7b8e3091efadf8221042b82e0b3cc1d825aaf55446b29e",
+        "previewSha256": "5094cae688616db631f252fe960f90059813df0ab2f78041ec8e5c52fdc16e16"
       }
     },
     {
@@ -6385,20 +6457,20 @@
       "elementId": "refrigerant",
       "kind": "hydraulic-water-ram",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
-      "sha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
-      "bytes": 2002438,
+      "sha256": "4fe28dd09557a9c6a7c7300b5774da8ac71dbb01b946fa2754e88e6f5517e9fb",
+      "bytes": 2085232,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "842804a9293a48b8965da1449e885245e639cd5214dae45140ca8f08647c379b",
-        "baseSha256": "e18c36a912ea14e6694a8bdde324ef7c9a4d9b4da8e3082bbbc20eac2a9d1791",
-        "sourcePath": "asset-sources/robot-attack/water/weapon-designed-refrigerant-ariete-fosse-rarity-l.png",
-        "sourceSha256": "9a3cc5e633ebfe93d7e007c202410bcd737cfeb3573775d5f852c1dd5095b781",
-        "previewSha256": "a15e501ad22849ed278c4f3b8993f9a54444061e8b32e860c3a4a0d448881782"
+        "frontSha256": "4fe28dd09557a9c6a7c7300b5774da8ac71dbb01b946fa2754e88e6f5517e9fb",
+        "baseSha256": "117a76df7e056415e1d0d89df89d3a2b038c16c2d1ede3aa334f7a7f2a8cef06",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
+        "sourceSha256": "c88221901151fb9ffc96bb9ee355baca3e42d2dd7597c8651353c0ee719342d4",
+        "previewSha256": "81bceb2841f0a127d464e7cdbcc1cd9458079ea3f915f6f65151ed4a411e206c"
       }
     },
     {
@@ -7167,20 +7239,20 @@
       "elementId": "radiant",
       "kind": "light-weave",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave.webp",
-      "sha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
-      "bytes": 2059010,
+      "sha256": "005a1e5e27679378091a6d6fbb364a397d2a2c493811e99d93feb55ad2d89815",
+      "bytes": 1536766,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "e61b0043f477c514f10da62af23355e05c3dd649c6016471e4b4de40b23a2afd",
-        "baseSha256": "0bff06b10137e4fd5510b81904e4e7787f28052ec5f1b25b1aa9343cfe19391f",
-        "previewSha256": "26d722850fc59021523fe9b395445704ef98056973de705a0d9e1af95fb54abb",
-        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave.webp",
-        "sourceSha256": "f4a438f6fef4655e5a00d5e5b196c579e5cf7068ad2804ad074db48dec78523c"
+        "frontSha256": "005a1e5e27679378091a6d6fbb364a397d2a2c493811e99d93feb55ad2d89815",
+        "baseSha256": "94b6cf5d00909152d2198344f03b03630074e9a98d41425d574431b6d71ca178",
+        "previewSha256": "fcf4a4b60228f833dea2f536286a91312c8990dc793c1a536f85b2aac1a3a923",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave.webp",
+        "sourceSha256": "70ed739dac30619084b036728af8964bb9fd84100d23ed0c14e0270c1f80407a"
       }
     },
     {
@@ -7190,20 +7262,20 @@
       "elementId": "radiant",
       "kind": "light-weave",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-e.webp",
-      "sha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
-      "bytes": 2061068,
+      "sha256": "973b0e05768efbc9153f54e503478060f0e3bc28352d560952de0ec1e0eadc17",
+      "bytes": 1477632,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "1fde42e13ac68622b215e3a6dfc1e60d20d7f32e7b74a1aac3b2571c96e68fcb",
-        "baseSha256": "ab78f26f46234a4f3efc36d01e761ba290383fc4fdf44bff0d0d5e8c38e8ccd9",
-        "previewSha256": "382f543de225d397105ce0f4e1e66dba9cf91b76d2b7b3de44e94228a058a58e",
-        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave-rarity-e.webp",
-        "sourceSha256": "a909634e4b640eb28a51f5fa47553f3b1dd87564dde52ce49ad0184a753f616e"
+        "frontSha256": "973b0e05768efbc9153f54e503478060f0e3bc28352d560952de0ec1e0eadc17",
+        "baseSha256": "8f42bd233ed265a50f3d2e25e602bbc873c59589e7f9eeb4694166059a874ccf",
+        "previewSha256": "c4f6cd7b7e987031b09a9705a541e220d4a18af067eb8a9355c389b3f985ae93",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave-rarity-e.webp",
+        "sourceSha256": "a83f9a1444650fb56701ae5cdb96e52ee3af8aa88f53fd2915cc91977883c702"
       }
     },
     {
@@ -7213,20 +7285,20 @@
       "elementId": "radiant",
       "kind": "light-weave",
       "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-l.webp",
-      "sha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
-      "bytes": 2475578,
+      "sha256": "ea28fc30c21d5d53e671fcc4afe24933d25b5379c764234effc4033e01f7e707",
+      "bytes": 1704996,
       "dimensions": [
         3072,
         4608
       ],
       "sourceApprovalSha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
-      "artworkRegenerated": false,
+      "artworkRegenerated": true,
       "robotAttack": {
-        "frontSha256": "2eb36d23289a16ba5363c83497b37623372ce38dd4e31ea13ae925cd30f6ae16",
-        "baseSha256": "85ca18685599d0097668248aa71dbe2b99ec812a0676bcad90ee9b74d7dc9501",
-        "previewSha256": "21f101f1a0be9d6272fe741dd2c2a7ec08dc6b6060684789916726f515b0a438",
-        "sourcePath": "asset-sources/robot-attack/light/light-photon-weave-rarity-l.webp",
-        "sourceSha256": "a153c8d98a63487e3ed8abc6688828f7c0da4575f47322a494eec2085c5083ec"
+        "frontSha256": "ea28fc30c21d5d53e671fcc4afe24933d25b5379c764234effc4033e01f7e707",
+        "baseSha256": "683f1846c3df644571403dc04792c8966aab4c72b924dafe85e35f0b91f418af",
+        "previewSha256": "6ce95a41948dc3ab6d322dfbf3e1b39d60470ed5869db37febcca8b0d62eb860",
+        "sourcePath": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave-rarity-l.webp",
+        "sourceSha256": "e666bdc127b2e8ee6312ed434263014b9c734268d49f87e9958fe58f42a4a714"
       }
     },
     {

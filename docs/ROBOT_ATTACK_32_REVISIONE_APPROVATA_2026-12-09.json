@@ -1,0 +1,706 @@
+[
+  {
+    "id": "weapon-base-mineral-01",
+    "rarity": "comune",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01.webp",
+        "sha256": "0ce0f6b78368ae28159fa9ffd228c1343f9cddcd15d978ba1aeabbc1eb04d096"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-text-base.webp",
+        "sha256": "b4ca46adea3d24847659175817d781d63b0454c7b895349ea9a97866e3fb7a49"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-mineral-01.webp",
+        "sha256": "bd1c99d5b33877122a2595fe672aec804d833cad79a4bceee0a98e517dc653a8"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01.webp",
+        "sha256": "ef6066715dcdc8ac0b73b1fec5b321191f1e0a86770fc17ab9d44ca01ce391c6"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-mineral-01-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-e.webp",
+        "sha256": "6ad380cc7908feda956e12a8148f2116a7652f5fc623534d34324e541b62756d"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-e-text-base.webp",
+        "sha256": "838db8e7268d64d641550af4a80207cd1c643e54cfd8f19d715d7c906a39f6e5"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-mineral-01-rarity-e.webp",
+        "sha256": "fa1298d827feb99f4f70d1ac9dbc602feac26d63d0c91c5c7bbfcc1ab72ffb0a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-e.webp",
+        "sha256": "49f171015cc65a40b14f7060115528a1cffca6ac4a060f5a33585082a726a0b2"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-mineral-01-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-l.webp",
+        "sha256": "9bfe1efdea00d82e2d0f872c03a6f7ee7855d5e7d26930b72e65af4daf872862"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-l-text-base.webp",
+        "sha256": "5f290c7e4417c42921d82b35beb22e223b5ec7a4cc800b6c8fc334847c3b1924"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-mineral-01-rarity-l.webp",
+        "sha256": "cdf33787077b11114f9ce474c175694a6daf3dfff200fbb53cdf1a164e0308c2"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-l.webp",
+        "sha256": "984bc956f89389b3cf79ad520e1cf4db630424c071b4532b8975155261b74a44"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-mineral-01-rarity-r",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-r.webp",
+        "sha256": "f4a5569de66f97851a72be2d339e21be1617900e9836aea47d81dda71c7ca6a8"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-mineral-01-rarity-r-text-base.webp",
+        "sha256": "1b4715a09bf024b800478fc8eb4b0fa910a8ca71c51d0f2838c178f521b010c0"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-mineral-01-rarity-r.webp",
+        "sha256": "d319fc94a2b52aa71d39aad49f6b179db1b9a6276ad68ac1224e663ccb271968"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-mineral-01-rarity-r.webp",
+        "sha256": "a09c061649d3688501b844eae0f6b09665c1122350b95bf7ce79ceecd68ddc58"
+      }
+    }
+  },
+  {
+    "id": "weapon-new-cryogenic-03",
+    "rarity": "comune",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03.webp",
+        "sha256": "2263a4f906ce66b5ad8d3b85e190c50bbb23e2607a45cd80d6e127386746c922"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-text-base.webp",
+        "sha256": "d6c35708294d0a8106f8748982ba5614172a1b75f2b684a4f3e2ee1cb5180706"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-new-cryogenic-03.webp",
+        "sha256": "5d2d261875a21504625f70f069c10ffece5447c8e2bffc6194b866ba0b5e6c2c"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03.webp",
+        "sha256": "bedf5dcd1f42ba997a9bc0b9075e9ddcbca329fcdb078f84e87188ce65eb1ec5"
+      }
+    }
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-e.webp",
+        "sha256": "a4017c963c27cf44c5d1554c0e6c9cf14ccaa2f31ea1eaa9c92e15dd497999e5"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-e-text-base.webp",
+        "sha256": "5ad29e0742233ee0bca5ef9be4185582a12e1e253e302e3e76fe234c2a67f372"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-new-cryogenic-03-rarity-e.webp",
+        "sha256": "48ca6a49d30a88c7c92424a763debd06f5defec6e78fa8edaa9cd1cc1508f98a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-e.webp",
+        "sha256": "738292146a1097f600b5f5c3b30ea3dfa2210fa4b3e23fdd0d3249d8dee281c7"
+      }
+    }
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-l.webp",
+        "sha256": "457d55676ebcf3ce1736fdecaba66bc6604723ebed21a7d00a74e054fb6620f5"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-l-text-base.webp",
+        "sha256": "02a4a85926b9579ade75ef88af9e71767322e38afd39915ff81ccb43dc5603be"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-new-cryogenic-03-rarity-l.webp",
+        "sha256": "7a7390ffc203191a19cac4e89492152f76f50c9a10e26180255028ba655a5d4a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-l.webp",
+        "sha256": "312fa56914e5a5415600efb636d93966a4bef27ae34352b2f7695ecb11f8438d"
+      }
+    }
+  },
+  {
+    "id": "weapon-new-cryogenic-03-rarity-r",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-r.webp",
+        "sha256": "8c7f0247de1ca2a44bc7667c9db68a10fc598442577c23d1cf6f1346b303a350"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-new-cryogenic-03-rarity-r-text-base.webp",
+        "sha256": "43c108a6677db10e48bd58708111871928d4aacbd5c1acd1bbb7c3d45ee34628"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-new-cryogenic-03-rarity-r.webp",
+        "sha256": "171b06e80199fc0c1c5159941bd0a3e0fff881ecb10c344f650228e0a77ea9dd"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-new-cryogenic-03-rarity-r.webp",
+        "sha256": "be59659d0f457c6c464b67519822df043d1e46f7bbeceec914e4e5d518b4d5ce"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
+        "sha256": "1d029856c04745bcee305e872777cb9d14ea2c1c39948b5700984dbc79551be2"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e-text-base.webp",
+        "sha256": "136f7bf93983fe1c75d69021f473b7ddd72cb0689573a85c3b94fc439ef5c725"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
+        "sha256": "12ea38c013c90e524c614212c9550467c0898f0225674f6520847e17aea05b6e"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico-rarity-e.webp",
+        "sha256": "93d388ddb619e3c31b788e5ff4d591c35ef2bfbe8e65e925685622eb3ba11f05"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
+        "sha256": "eeed38d2e7a3c593566a60b33a4d9d19bf05d1e254e1448aebb5dd398a0efe66"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l-text-base.webp",
+        "sha256": "64c57e4e180de38870311cbbfb2f5d570fe547f07706a1ebf15920d1cfddc6d8"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
+        "sha256": "109032d2562872c15616b10fa0600bc6bb735d88b89f8bf6a08725850a7e03c9"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico-rarity-l.webp",
+        "sha256": "e9e5d31998d319d0d9312cab11652ce711dcfa8f8a2b90c330294126eff4831f"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-aerial-convertitore-cinetico",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico.webp",
+        "sha256": "0f650d67ee3d650d16d7c85d189f2d961942fab01a49be31fe97090e6afbeca2"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-aerial-convertitore-cinetico-text-base.webp",
+        "sha256": "15cdc983e750a8b0e05d0b7db625be107d52edf45f2ffe61d314bcc95f71ff7c"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-aerial-convertitore-cinetico.webp",
+        "sha256": "54ab4f536f2af0c8360ae586abee2019b76c92e2a70b6d01f6a46d667f8c62ea"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-aerial-convertitore-cinetico.webp",
+        "sha256": "402b1e756283a2fe1856d001870117d9777a40c888d0050ffaab5666f40959a8"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-aerial-03-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-e.webp",
+        "sha256": "0c9877a285985985b5b3db9745c069a5bfee89b95cdec1a84608be2a5f2df3aa"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-e-text-base.webp",
+        "sha256": "e9f5eb57fefb79317859943d3546e70f6549a0fff05c3ba408984b548bb0737c"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-aerial-03-rarity-e.webp",
+        "sha256": "3794e6ba397f67925ed325f3a198cf56f20c675c584f0706a9813cfb6d65c21f"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03-rarity-e.webp",
+        "sha256": "8b416290c74019b22c4483f251cebdc85e991ad51260ee0b426ceacb589c88e4"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-aerial-03-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-l.webp",
+        "sha256": "1228f3097d53883769efcca203408698bd93069bfeb3f248892d23f4ce60d00b"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-rarity-l-text-base.webp",
+        "sha256": "9c19b834f0aa9df202d0828b88486e27763f5bb1a43b5c303b24bea8b0b52b5e"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-aerial-03-rarity-l.webp",
+        "sha256": "da456de934f5ba69eeea4af8ef698b117151008421ece5152ded97c0a3fc2f1a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03-rarity-l.webp",
+        "sha256": "da7393db425b18567b6c19f6cbab06c0ad54b701ceaac9d322f69f1a009e8c90"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-aerial-03",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03.webp",
+        "sha256": "6353fd69d83cdd9bdabc003033d5b5119072303b5ac092018fbbdd8536d1ac22"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-aerial-03-text-base.webp",
+        "sha256": "e9f860ae305a3b159d579dd6529cfd44e4c7a126ab7d0903b20e7414ceaf6038"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-aerial-03.webp",
+        "sha256": "55a4f1535d44ec279b69c4ea77e4f1aae49dc75f15ba94b0e4ddc5bbcf57f0cd"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-aerial-03.webp",
+        "sha256": "3a53b3bab0330f21418cddaa4fbbfca6a7d96e87bf439f5234733afcbb861cb8"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-ionic-04-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-e.webp",
+        "sha256": "9417160914be26351b6cc9312a4dadb54a5084e38ea3734baacd6c7603e39f19"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-e-text-base.webp",
+        "sha256": "6bc4782aa2a3e5b661bff3612383fcb53e53f6b68ccbea67d23533f70e9f4358"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-ionic-04-rarity-e.webp",
+        "sha256": "da5f43a7a49c55c71e8f493612f30fb7d7bca1a03e6dfee9b28b49bed4f440f3"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04-rarity-e.webp",
+        "sha256": "7676eac916a56f866742ea69c8d12849b4795263c616b14a07185c58d129b10a"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-ionic-04-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-l.webp",
+        "sha256": "a349f6a017bb6acf62626ff39500192d122f0fdff7aa014747877970c20823b5"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-rarity-l-text-base.webp",
+        "sha256": "33b448cef4afe413af1bb633fc98cfe82f5ebdf615ea09e45c2935d6ac847958"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-ionic-04-rarity-l.webp",
+        "sha256": "9f739efcccc94b80cd37b4a3dd34b996bc65629aff4bbc52887e7358cf5a861a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04-rarity-l.webp",
+        "sha256": "d8a08ce0930ffef9d470296d103022b3bdd5c8b0030b4f16812c383cff1da565"
+      }
+    }
+  },
+  {
+    "id": "weapon-base-ionic-04",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04.webp",
+        "sha256": "ce2dd851a0eb1a4a970edc9db94c49cfa5a58bb1d3143aff2ea140c00bb35a3f"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-base-ionic-04-text-base.webp",
+        "sha256": "d9c87707f7ecf785082041a01e118757ca5db7681d4ef1a668d7e5b8e2239eac"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-base-ionic-04.webp",
+        "sha256": "b577407e38308ba1538d559ad3e313d550f9721f589e62c95305bdc402205834"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-base-ionic-04.webp",
+        "sha256": "63b440262f74a18ac7faf8f997412d2ceb8672f3f5969efcb51f6bd511c578cd"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-plasma-obice-crogiolo-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
+        "sha256": "cb58687529fd814c2d3946d22a2d33e0aefd6a2dba3a29320c37b0c7e5466556"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-e-text-base.webp",
+        "sha256": "02b2dead70b4dad34eef8c3430711f0c202f824cd944383e8f405c36972950a5"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
+        "sha256": "c09de311f76343e359b075c1d2fb3481c5219b5a3a73fa0d2bc2e59eeabb1410"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
+        "sha256": "f213b83d46b13829536031173248860622fce33c34dcf4ae6a87a1c712167455"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-plasma-obice-crogiolo-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
+        "sha256": "df9c87b868665c9b91c5dc0a3a9e086f90fe4558c8f56f91eabb116a315c9a18"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-l-text-base.webp",
+        "sha256": "7a4cf8395e0d23d058cd28726e2c36ecc32e2db92abad73fdc8ed515bde1cd14"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
+        "sha256": "b5e87348a99879b4b6a57403186de931259640719936260d8c3fe43a118aa5fa"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
+        "sha256": "bb3031f4a0cd9d4910283e3a15bbb06ecc832a07a129011f46c86be68e492373"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-plasma-obice-crogiolo",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo.webp",
+        "sha256": "59c87861814323cd27e8f3e6131b69b6b292b20d403a332e1111257bb229b05b"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-text-base.webp",
+        "sha256": "a3211ed34e2b20d3294cd9a3e2cee4f299dfe466b3907e1bdab0049273a1acb2"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-plasma-obice-crogiolo.webp",
+        "sha256": "b7c9ae8a7404f79733157702c1b4790b31be4e8c63eb790406a7781141612b46"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-plasma-obice-crogiolo.webp",
+        "sha256": "e4f45664d4a3b3a82eae2bae2e958df09bc2755990a8932a3af02115749f4b69"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-e.webp",
+        "sha256": "bbfcbfe28191711317a4cf3fddd032436d261ff664ba7add378010ecc72fd5a0"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-e-text-base.webp",
+        "sha256": "5eca3b14f9bdcb49590c2b3f7ad91fc1f997031c064d3909489e890dc33f722b"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-cryogenic-compressore-impulso-rarity-e.webp",
+        "sha256": "43a77f6de18949af8e3b1a2318c46b4ad6b4490029a5617dbf91b83e2613d23a"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso-rarity-e.webp",
+        "sha256": "337ca338ce11b3f05afd5c02125a1f6dfac098d8f4c204890a49ccca4525d2ac"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-l.webp",
+        "sha256": "eee838041aa7fae4b10d81d3c5f62d476bfd2381d76f7798fe9b22cdbff5c221"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-rarity-l-text-base.webp",
+        "sha256": "a22c0dbf61dd4ded1538ffe66c86d70259b0ea270a75a295a3bb0220a687a641"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-cryogenic-compressore-impulso-rarity-l.webp",
+        "sha256": "a21db64e00a5a89c82deba7751ee26b642e279f33936a5db2320b6b12cc629e1"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso-rarity-l.webp",
+        "sha256": "9d318fc5b149428ac9f8be2506755a04fbf3184ddac2ec96fa42314b67fac1db"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-cryogenic-compressore-impulso",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso.webp",
+        "sha256": "c0fc2fcd79c0231ee067760e87aeb9f483816e1113f0abeff77285b71843c534"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-cryogenic-compressore-impulso-text-base.webp",
+        "sha256": "a20aa8a0cd774e234c2ba88253a193624c29c1c926d033484e55fa7f37e1b20b"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-cryogenic-compressore-impulso.webp",
+        "sha256": "d6793edb90378578c0cd552cb24fa281699c3715aab3f3f7a02ab163abd60545"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-cryogenic-compressore-impulso.webp",
+        "sha256": "33e0f83d140a0bb173135546f9ddf0e96d862826a15f0ea125a0fbcb4003f7dd"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-mineral-collettore-frammenti-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
+        "sha256": "2aa39d8e25da99ca76bd6d3402f05ada541df65ceff3afbc398a4f6c79b7472a"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-e-text-base.webp",
+        "sha256": "1ebfd3fd87338d71e87aa751c804e920cc36a0e014514b369d174e81bba8d1be"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
+        "sha256": "1c4e784867fec913dfdb122d8d410d32483871924ee0f217c92d52052052000f"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti-rarity-e.webp",
+        "sha256": "f169fe67a4c383b9ff2f77837eaa8326fc7773772b4979bee0a3a8451de30012"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-mineral-collettore-frammenti-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
+        "sha256": "46dbcbdc173e8ec44db8434e4c7b6e3712f9949878b444b7dde0268c5c6b9261"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-rarity-l-text-base.webp",
+        "sha256": "d5fea4044af2edcd81ee495e86c6bfa637d8465bbdf29d23b455bcd2be2377f4"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
+        "sha256": "2eb45be975e30ecc270d8e29e10d86f764500777365014289d8f7aab31e6ca24"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti-rarity-l.webp",
+        "sha256": "a3f778c2fecd2d3216c96f7e73f3d3de3e7cee0a26fdc6e5b56470395e542f31"
+      }
+    }
+  },
+  {
+    "id": "weapon-design-20261126-mineral-collettore-frammenti",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti.webp",
+        "sha256": "ed6a476c58a8aa1cdf3b50c3044578135f9c6a9b5b95c3bcb931f14962c46320"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-design-20261126-mineral-collettore-frammenti-text-base.webp",
+        "sha256": "2264b1ddb03876cdd6e02ca73901d9a8c81512e347941e55886f9d387cc1973c"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-design-20261126-mineral-collettore-frammenti.webp",
+        "sha256": "bc99b7fb8e76bbec6521ddc5ae12805c926c0c3e75659ab2dd1926aa65db5a82"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-design-20261126-mineral-collettore-frammenti.webp",
+        "sha256": "e11a508e255c587f8e93d2dc20243bb8273a81edc5e9cb42807166096ab8debc"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-refrigerant-ariete-fosse-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
+        "sha256": "a6d2c3d8cb37fec7d170f20b4f4c7221133c80827bdb913603fc3ac1a8ffbc47"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-e-text-base.webp",
+        "sha256": "5c43c9f07b8f18cab2ea5484ee407848b42308eb80ecd4d5cb21d9f8b786d962"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
+        "sha256": "5094cae688616db631f252fe960f90059813df0ab2f78041ec8e5c52fdc16e16"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse-rarity-e.webp",
+        "sha256": "8c600c7e7f21932bbc7b8e3091efadf8221042b82e0b3cc1d825aaf55446b29e"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-refrigerant-ariete-fosse-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
+        "sha256": "4fe28dd09557a9c6a7c7300b5774da8ac71dbb01b946fa2754e88e6f5517e9fb"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-rarity-l-text-base.webp",
+        "sha256": "117a76df7e056415e1d0d89df89d3a2b038c16c2d1ede3aa334f7a7f2a8cef06"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
+        "sha256": "81bceb2841f0a127d464e7cdbcc1cd9458079ea3f915f6f65151ed4a411e206c"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse-rarity-l.webp",
+        "sha256": "c88221901151fb9ffc96bb9ee355baca3e42d2dd7597c8651353c0ee719342d4"
+      }
+    }
+  },
+  {
+    "id": "weapon-designed-refrigerant-ariete-fosse",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse.webp",
+        "sha256": "b0583a682729132598ac8bf3b2343a1de5a145a871651c2760c1e2e6a60f481c"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-refrigerant-ariete-fosse-text-base.webp",
+        "sha256": "3e0652a91488df82ec61805bfc9af81ce6182e41e35fdb153903dd9a5172d261"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/weapon-designed-refrigerant-ariete-fosse.webp",
+        "sha256": "8bc727ae883a8dac1d8f39148ce918bed933e1ef800ab8ad3b41f093d2ec2cb7"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/weapon-designed-refrigerant-ariete-fosse.webp",
+        "sha256": "8be9999eba2a474f754be665f5e63ba0a17df81257a6e25479edfc400b6cb3da"
+      }
+    }
+  },
+  {
+    "id": "light-photon-weave-rarity-e",
+    "rarity": "epica",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-e.webp",
+        "sha256": "973b0e05768efbc9153f54e503478060f0e3bc28352d560952de0ec1e0eadc17"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-e-text-base.webp",
+        "sha256": "8f42bd233ed265a50f3d2e25e602bbc873c59589e7f9eeb4694166059a874ccf"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/light-photon-weave-rarity-e.webp",
+        "sha256": "c4f6cd7b7e987031b09a9705a541e220d4a18af067eb8a9355c389b3f985ae93"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave-rarity-e.webp",
+        "sha256": "a83f9a1444650fb56701ae5cdb96e52ee3af8aa88f53fd2915cc91977883c702"
+      }
+    }
+  },
+  {
+    "id": "light-photon-weave-rarity-l",
+    "rarity": "leggendaria",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-l.webp",
+        "sha256": "ea28fc30c21d5d53e671fcc4afe24933d25b5379c764234effc4033e01f7e707"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-rarity-l-text-base.webp",
+        "sha256": "683f1846c3df644571403dc04792c8966aab4c72b924dafe85e35f0b91f418af"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/light-photon-weave-rarity-l.webp",
+        "sha256": "6ce95a41948dc3ab6d322dfbf3e1b39d60470ed5869db37febcca8b0d62eb860"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave-rarity-l.webp",
+        "sha256": "e666bdc127b2e8ee6312ed434263014b9c734268d49f87e9958fe58f42a4a714"
+      }
+    }
+  },
+  {
+    "id": "light-photon-weave",
+    "rarity": "rara",
+    "files": {
+      "front": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave.webp",
+        "sha256": "005a1e5e27679378091a6d6fbb364a397d2a2c493811e99d93feb55ad2d89815"
+      },
+      "base": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/light-photon-weave-text-base.webp",
+        "sha256": "94b6cf5d00909152d2198344f03b03630074e9a98d41425d574431b6d71ca178"
+      },
+      "preview": {
+        "path": "public/assets/fleet-weapon-fronts/robot-attack/preview/light-photon-weave.webp",
+        "sha256": "fcf4a4b60228f833dea2f536286a91312c8990dc793c1a536f85b2aac1a3a923"
+      },
+      "source": {
+        "path": "asset-sources/robot-attack/revisions-2026-12-09/light-photon-weave.webp",
+        "sha256": "70ed739dac30619084b036728af8964bb9fd84100d23ed0c14e0270c1f80407a"
+      }
+    }
+  }
+]
