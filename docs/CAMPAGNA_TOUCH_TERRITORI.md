@@ -131,3 +131,9 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 - La Mitica mantiene il concept di evocazione delle dieci Madri elementali; profilo e animazioni effettive di Event Horizon da completare prima del bilanciamento.
 
 **Stato:** modalità segreta di ottenimento approvata; indizi, grafica oscurata, riscatto e collaudo da realizzare.
+
+## Mazzi strategici e acquisizione delle rarità (criteri approvati)
+
+- 43 mazzi di riferimento: 30 archetipi strategici (3 per elemento), 10 mazzi boss acquistabili dopo la vittoria, 3 iniziali (bilanciato, offensivo, difensivo). Configurazioni degli avversari derivate dai mazzi di riferimento, non necessariamente tutte acquistabili. Composizione e bilanciamento da definire.
+- Eliminare l'evoluzione permanente delle carte mediante tre copie uguali più risorse. Le edizioni di rarità superiore si ottengono nei pacchetti o mediante acquisto, e le carte riservate potranno avere modalità speciali dedicate. Mantenere ID, rarità e carte esistenti; migrazione e collaudo dei flussi di acquisto da realizzare. La Strategia Ascending Imprint (#9) ha un effetto temporaneo per una sola battaglia: la sua sorte va confermata separatamente, senza confonderla con l'evoluzione permanente.
+- Proposta preliminare: riservare 80 carte ad acquisizioni speciali, escludendole dai mazzi preconfezionati. Elenco sottoposto al giocatore il 10 dicembre; non applicare l'esclusione prima della sua approvazione.
