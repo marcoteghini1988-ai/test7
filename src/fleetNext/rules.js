@@ -1,3 +1,4 @@
+import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 import {strategyOverhaulFacePath} from '../overhaul/strategyCardArt.js';
 import {crew,characterArt} from './launchCharacters.js';
 // Eclissi Stellare — cataloghi e regole ufficiali del nuovo sistema di flotte.
@@ -174,7 +175,11 @@ export function cardDisplayFacePath(id,level=1){
 // available to callers that display or export the original card.
 export const cardPreviewFacePath=(id,level=1)=>ELEMENTAL_COUNTER_BY_ID[id]?
  CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
-export const shipConfig = id => SHIP_CONFIGS[id]||null;
+export function shipConfig(id){
+ const npc=campaignEncounterMotherById(id);
+ return SHIP_CONFIGS[id]||(npc?{id,name:npc.nameIt,rarity:npc.rarity,l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,
+  partUnlockLevels:{weapons:1,generator:1,bridge:1,command:1},cardCountProposed:0,supportGradesByLevel:[[]],reserveCountByLevel:[0],fusionLimitByLevel:[0]}:null);
+}
 export function cardCopyLimit(id){
  const c=card(id);
  if(!c)return 0;

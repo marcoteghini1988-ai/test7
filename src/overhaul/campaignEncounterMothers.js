@@ -1,5 +1,6 @@
+import {PREBOSS_CARDS} from './prebossCatalog.js';
 const REGIONS=[{planetId:1,element:'ionic'},{planetId:2,element:'plasma'},{planetId:3,element:'refrigerant'},{planetId:6,element:'void'},{planetId:7,element:'metallic'},{planetId:8,element:'refrigerant'},{planetId:9,element:'mineral'},{planetId:11,element:'cryogenic'},{planetId:14,element:'aerial'},{planetId:17,element:'radiant'},{planetId:19,element:'mineral'},{planetId:20,element:'radiant'}];
-// 108 encounter-only designs, never added to the collectible Mother catalog.
+// 108 encounter records, kept separately from the 30 fixed collectible model identities.
 // The identifiers do not collide with the 12 Guardian relics or 3 player starters.
 const names=[
  ['Muscorango|Mossback','Custode di Fronda|Frond Keeper','Seme Orbitale|Seed Orbiter','Rover di Brughiera|Moor Rover','Scudo Scarabeo|Scarab Shell','Aliante di Felce|Fern Glider','Porta Serra|Glasshaven','Cingolo di Radici|Root Crawler','Sentinella Rameo|Copperroot'],
@@ -17,12 +18,48 @@ const names=[
 ];
 const characterPools=[[1,2,4,5,6,7],[3,8,9,10,12],[13,3,8,9,10,12]];
 const rarityFor=(order,level)=>{const s=(order-1)*10+level;return s<31?'Comune':s<61?'Rara':'Epica';};
-export const CAMPAIGN_ENCOUNTER_MOTHERS=Object.freeze(REGIONS.flatMap((region,i)=>names[i].map((n,j)=>{
+const HISTORICAL_ENCOUNTER_PROFILES=Object.freeze(REGIONS.flatMap((region,i)=>names[i].map((n,j)=>{
  const [it,en]=n.split('|'),sector=j+1,rarity=rarityFor(i+1,sector),tier=['Comune','Rara','Epica'].indexOf(rarity),characterNumber=characterPools[tier][(i*3+j)%characterPools[tier].length];
  return Object.freeze({id:'NPC-'+String(i+1).padStart(2,'0')+'-'+String(sector).padStart(2,'0'),planetId:region.planetId,sectorLevel:sector,order:i+1,nameIt:it,nameEn:en,element:region.element,rarity,collectible:false,canEvolve:false,hasExplorationPower:false,profile:'ordinary',characterId:'character-general-'+String(characterNumber).padStart(2,'0'),singleGeneratorAction:true,maxHp:(i===0?330+sector*5:[390,i===4?505:540,i<9?625+Math.max(0,i-6)*15:710+(i-9)*20][tier]+sector*7),attackPower:[22,30,40][tier]+Math.floor(sector/3),defensePercent:[4,7,10][tier]+Math.floor(sector/4),componentSeconds:{command:100+sector*4,weapons:125+sector*4,bridge:145+sector*4}});
 })));
+// Model choices were approved as thirty fixed cards. Encounter identity, character,
+ // region, difficulty and all numeric profiles remain unchanged. No additional
+ // boss affinity, acquisition or balancing decision is inferred here.
+const modelFor=(element,rarity)=>PREBOSS_CARDS.find(c=>c.element===element&&c.rarity===rarity);
+const sourceById=new Map(HISTORICAL_ENCOUNTER_PROFILES.map(e=>[e.id,e]));
+export const PREBOSS_BATTLE_PROFILES=Object.freeze(PREBOSS_CARDS.map(card=>{
+ const source=sourceById.get(card.modelId);
+ if(!source)throw Error('Missing approved pre-boss model '+card.modelId);
+ return Object.freeze({...source,id:card.id,modelId:card.modelId,modelRarity:source.rarity,
+  cardId:card.id,nameIt:card.name.it,nameEn:card.name.en,element:card.element,rarity:card.rarity,
+  attackName:card.attack,collectible:true});
+}));
+// Repeat the regional model for most encounters. A small number of guests
+// of the same fixed rarity fills the remaining catalog elements in each phase
+// (including Gravity), without changing the boss, territory or terrain theme.
+// This is an opponent assignment, not a new damage/HP balance.
+const assignments=new Map();
+for(const rarity of ['Comune','Rara','Epica']){
+ const phase=HISTORICAL_ENCOUNTER_PROFILES.filter(e=>e.rarity===rarity);
+ const regional=new Set(phase.map(e=>e.element));
+ const guests=PREBOSS_CARDS.filter(c=>c.rarity===rarity&&!regional.has(c.element));
+ let guestIndex=0;
+ for(const e of phase){
+  const local=modelFor(e.element,rarity);
+  const chosen=e.sectorLevel%3===0&&guestIndex<guests.length?guests[guestIndex++]:local;
+  if(!chosen)throw Error('No approved fixed model for '+e.element+'/'+rarity);
+  assignments.set(e.id,chosen);
+ }
+ if(guestIndex!==guests.length)throw Error('Unassigned approved pre-boss models');
+}
+export const CAMPAIGN_ENCOUNTER_MOTHERS=Object.freeze(HISTORICAL_ENCOUNTER_PROFILES.map(e=>{
+ const card=assignments.get(e.id),source=sourceById.get(card.modelId);
+ return Object.freeze({...e,regionElement:e.element,element:card.element,modelId:card.modelId,
+  modelRarity:source.rarity,cardId:card.id,nameIt:card.name.it,nameEn:card.name.en,attackName:card.attack});
+}));
+const profiles=new Map([...CAMPAIGN_ENCOUNTER_MOTHERS,...PREBOSS_BATTLE_PROFILES].map(e=>[e.id,e]));
 export function campaignEncounterMother(planetId,level){return CAMPAIGN_ENCOUNTER_MOTHERS.find(x=>x.planetId===Number(planetId)&&x.sectorLevel===Number(level))||null;}
-export const campaignEncounterMotherById=id=>CAMPAIGN_ENCOUNTER_MOTHERS.find(x=>x.id===id)||null;
+export const campaignEncounterMotherById=id=>profiles.get(id)||null;
 // The route identifies the encounter by the canonical global sector; a stale
 // planet or local level from the UI must not select a different region.
 export function campaignEncounterForSession({mode,sectorNumber,planetId=null,sectorLevel=null}={}){

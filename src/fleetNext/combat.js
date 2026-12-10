@@ -1,5 +1,5 @@
 import {withCounterBlockNotice} from '../overhaul/counterBlockAudio.js';
-import {CAMPAIGN_ENCOUNTER_MOTHERS,campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
+import {PREBOSS_BATTLE_PROFILES,CAMPAIGN_ENCOUNTER_MOTHERS,campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 import {immediateNominal,redactImmediatePreviewTraps,retimeImmediateRobot} from '../overhaul/counterImmediateRobot.js';
 import {peakEntry,makePeakTrace,choosePeakTrace,openPeakContact,peakLoss,closePeakContact} from '../overhaul/counterPeakAbsorption.js';
 import {strategyInheritanceTargets} from '../overhaul/strategyInheritance.js';
@@ -163,7 +163,7 @@ function limitedPeakMotherLoss(mother,amount,ply,contact,limits=null){
 }
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const SHIPS=new Map([...PHASE1_CATALOG.ships,...STARTER_MOTHERS.map(s=>({id:s.id,nome:s.name,rarita:'Comune',hp_motore_L1:55,hp_motore_L5:55})),...CAMPAIGN_ENCOUNTER_MOTHERS.map(e=>({id:e.id,nome:e.nameIt,rarita:e.rarity,hp_motore_L1:55,hp_motore_L5:55}))].map(s=>[s.id,s]));
+const SHIPS=new Map([...PHASE1_CATALOG.ships,...STARTER_MOTHERS.map(s=>({id:s.id,nome:s.name,rarita:'Comune',hp_motore_L1:55,hp_motore_L5:55})),...[...CAMPAIGN_ENCOUNTER_MOTHERS,...PREBOSS_BATTLE_PROFILES].map(e=>({id:e.id,nome:e.nameIt,rarita:e.rarity,hp_motore_L1:55,hp_motore_L5:55}))].map(s=>[s.id,s]));
 const roll=(state,n)=>{
  state.rng=(1664525*(state.rng>>>0)+1013904223)>>>0;
  return n?(state.rng>>>0)%n:0;

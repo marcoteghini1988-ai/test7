@@ -1,3 +1,4 @@
+import {campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {nativeMotherRarity,rarityIndex} from './fleetNext/shipRarity.js';
 
 const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
@@ -17,6 +18,8 @@ const models=Object.freeze({
 });
 
 export function motherMachineModel(shipId,rarita){
+ const npc=campaignEncounterMotherById(shipId);
+ if(npc)return npc.rarity===rarita?{folder:npc.modelId,elementId:npc.element,elementInk:'#DCEFFF',battleViews:true}:null;
  if(!Object.hasOwn(models,shipId))return null;
  return rarityIndex(rarita)>=rarityIndex(nativeMotherRarity(shipId))?models[shipId]:null;
 }
@@ -29,6 +32,7 @@ export function motherPresentationRarity(id,rarity){
 export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,rarita);
 
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
+ if(campaignEncounterMotherById(shipId))return null;
  const model=motherMachineModel(shipId,rarita);
  const key=rarityKeys[rarita];
  const ext=model?.losslessWebpTiers?.includes(key)?'webp':'png';
@@ -36,6 +40,8 @@ export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
 }
 
 export function motherMachineBattleArt(shipId,rarita,side,assetRoot='/assets'){
+ const npc=campaignEncounterMotherById(shipId);
+ if(npc&&npc.rarity===rarita&&['player','enemy'].includes(side))return `${assetRoot}/authored-npc-mothers/concepts/${npc.modelId}${side==='player'?'-rear':''}.webp`;
  const model=motherMachineModel(shipId,rarita);
  if(!model?.battleViews||(side!=='player'&&side!=='enemy'))return null;
  const view=side==='player'?'rear':'front';

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "NPC-01-03",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-01-04",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-01-07",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-02-03",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-02-05",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-02-08",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-03-01",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-03-04",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-03-06",
+    "rarity": "Comune",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-04-04",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-04-05",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-04-06",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-04-08",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-05-02",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-05-03",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-05-07",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-06-04",
+    "rarity": "Rara",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "dual-view + representative board"
+  },
+  {
+    "id": "NPC-07-03",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-07-04",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-08-02",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-08-03",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-08-06",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-09-02",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-09-04",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-09-05",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-09-08",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-10-02",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-10-03",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-10-06",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  },
+  {
+    "id": "NPC-11-05",
+    "rarity": "Epica",
+    "stage": "board-tested",
+    "motion": "verified",
+    "motionQA": "full board both sides"
+  }
+]

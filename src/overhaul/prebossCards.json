@@ -1,0 +1,692 @@
+[
+  {
+    "id": "PB-01-04",
+    "modelId": "NPC-01-04",
+    "element": "ionic",
+    "rarity": "Comune",
+    "name": {
+      "it": "Rover di Brughiera",
+      "en": "Moor Rover"
+    },
+    "attack": {
+      "it": "Tocco voltaico",
+      "en": "Volt Touch"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-01-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-01-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-01-03",
+    "modelId": "NPC-01-03",
+    "element": "ionic",
+    "rarity": "Rara",
+    "name": {
+      "it": "Seme Orbitale",
+      "en": "Seed Orbiter"
+    },
+    "attack": {
+      "it": "Salto di fase",
+      "en": "Phase Hop"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-01-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-01-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-01-07",
+    "modelId": "NPC-01-07",
+    "element": "ionic",
+    "rarity": "Epica",
+    "name": {
+      "it": "Porta Serra",
+      "en": "Glasshaven"
+    },
+    "attack": {
+      "it": "Gabbia di carica",
+      "en": "Charge Cage"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-01-07-it.webp",
+      "en": "/assets/preboss-cards/NPC-01-07-en.webp"
+    }
+  },
+  {
+    "id": "PB-02-03",
+    "modelId": "NPC-02-03",
+    "element": "plasma",
+    "rarity": "Comune",
+    "name": {
+      "it": "Braciere Mobile",
+      "en": "Brazier Runner"
+    },
+    "attack": {
+      "it": "Sbuffo di brace",
+      "en": "Ember Puff"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-02-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-02-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-02-05",
+    "modelId": "NPC-02-05",
+    "element": "plasma",
+    "rarity": "Rara",
+    "name": {
+      "it": "Aliante Magmatico",
+      "en": "Magma Glider"
+    },
+    "attack": {
+      "it": "Vela di magma",
+      "en": "Magma Sail"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-02-05-it.webp",
+      "en": "/assets/preboss-cards/NPC-02-05-en.webp"
+    }
+  },
+  {
+    "id": "PB-02-08",
+    "modelId": "NPC-02-08",
+    "element": "plasma",
+    "rarity": "Epica",
+    "name": {
+      "it": "Ruota di Ossidiana",
+      "en": "Obsidian Wheel"
+    },
+    "attack": {
+      "it": "Cerchio di scoria",
+      "en": "Cinder Ring"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-02-08-it.webp",
+      "en": "/assets/preboss-cards/NPC-02-08-en.webp"
+    }
+  },
+  {
+    "id": "PB-03-01",
+    "modelId": "NPC-03-01",
+    "element": "refrigerant",
+    "rarity": "Comune",
+    "name": {
+      "it": "Medusa di Riva",
+      "en": "Shore Jelly"
+    },
+    "attack": {
+      "it": "Goccia di risacca",
+      "en": "Backwash Drop"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-03-01-it.webp",
+      "en": "/assets/preboss-cards/NPC-03-01-en.webp"
+    }
+  },
+  {
+    "id": "PB-06-04",
+    "modelId": "NPC-06-04",
+    "element": "refrigerant",
+    "rarity": "Rara",
+    "name": {
+      "it": "Pattino di Scintilla",
+      "en": "Spark Skater"
+    },
+    "attack": {
+      "it": "Scia di marea",
+      "en": "Tidal Wake"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-06-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-06-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-03-04",
+    "modelId": "NPC-03-04",
+    "element": "refrigerant",
+    "rarity": "Epica",
+    "name": {
+      "it": "Nautilo Errante",
+      "en": "Nautilus Rover"
+    },
+    "attack": {
+      "it": "Spira profonda",
+      "en": "Deep Spiral"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-03-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-03-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-04-04",
+    "modelId": "NPC-04-04",
+    "element": "void",
+    "rarity": "Comune",
+    "name": {
+      "it": "Vela della Notte",
+      "en": "Night Sail"
+    },
+    "attack": {
+      "it": "Taglio di vespro",
+      "en": "Dusk Slash"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-04-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-04-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-04-06",
+    "modelId": "NPC-04-06",
+    "element": "void",
+    "rarity": "Rara",
+    "name": {
+      "it": "Mosaico di Ombra",
+      "en": "Shadow Mosaic"
+    },
+    "attack": {
+      "it": "Tessera d’ombra",
+      "en": "Shadow Tile"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-04-06-it.webp",
+      "en": "/assets/preboss-cards/NPC-04-06-en.webp"
+    }
+  },
+  {
+    "id": "PB-04-08",
+    "modelId": "NPC-04-08",
+    "element": "void",
+    "rarity": "Epica",
+    "name": {
+      "it": "Cervo di Bruma",
+      "en": "Fog Stag"
+    },
+    "attack": {
+      "it": "Palco di bruma",
+      "en": "Mist Antlers"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-04-08-it.webp",
+      "en": "/assets/preboss-cards/NPC-04-08-en.webp"
+    }
+  },
+  {
+    "id": "PB-05-03",
+    "modelId": "NPC-05-03",
+    "element": "metallic",
+    "rarity": "Comune",
+    "name": {
+      "it": "Cingolo di Acciaio",
+      "en": "Steel Track"
+    },
+    "attack": {
+      "it": "Dente di lega",
+      "en": "Alloy Tooth"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-05-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-05-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-05-02",
+    "modelId": "NPC-05-02",
+    "element": "metallic",
+    "rarity": "Rara",
+    "name": {
+      "it": "Turbina Errante",
+      "en": "Turbine Runner"
+    },
+    "attack": {
+      "it": "Disco tornito",
+      "en": "Turned Disc"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-05-02-it.webp",
+      "en": "/assets/preboss-cards/NPC-05-02-en.webp"
+    }
+  },
+  {
+    "id": "PB-05-07",
+    "modelId": "NPC-05-07",
+    "element": "metallic",
+    "rarity": "Epica",
+    "name": {
+      "it": "Ragno di Bronzo",
+      "en": "Bronze Spider"
+    },
+    "attack": {
+      "it": "Tela di bronzo",
+      "en": "Bronze Web"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-05-07-it.webp",
+      "en": "/assets/preboss-cards/NPC-05-07-en.webp"
+    }
+  },
+  {
+    "id": "PB-11-05",
+    "modelId": "NPC-11-05",
+    "element": "mineral",
+    "rarity": "Comune",
+    "name": {
+      "it": "Cingolo di Giada",
+      "en": "Jade Track"
+    },
+    "attack": {
+      "it": "Grano di giada",
+      "en": "Jade Grain"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-11-05-it.webp",
+      "en": "/assets/preboss-cards/NPC-11-05-en.webp"
+    }
+  },
+  {
+    "id": "PB-07-03",
+    "modelId": "NPC-07-03",
+    "element": "mineral",
+    "rarity": "Rara",
+    "name": {
+      "it": "Colonna Errante",
+      "en": "Wandering Column"
+    },
+    "attack": {
+      "it": "Anello di cava",
+      "en": "Quarry Ring"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-07-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-07-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-07-04",
+    "modelId": "NPC-07-04",
+    "element": "mineral",
+    "rarity": "Epica",
+    "name": {
+      "it": "Guscio di Quarzo",
+      "en": "Quartz Shell"
+    },
+    "attack": {
+      "it": "Geode spezzato",
+      "en": "Split Geode"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-07-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-07-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-08-02",
+    "modelId": "NPC-08-02",
+    "element": "cryogenic",
+    "rarity": "Comune",
+    "name": {
+      "it": "Bolla di Brina",
+      "en": "Frost Bubble"
+    },
+    "attack": {
+      "it": "Seme di brina",
+      "en": "Frost Seed"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-08-02-it.webp",
+      "en": "/assets/preboss-cards/NPC-08-02-en.webp"
+    }
+  },
+  {
+    "id": "PB-08-06",
+    "modelId": "NPC-08-06",
+    "element": "cryogenic",
+    "rarity": "Rara",
+    "name": {
+      "it": "Slitta di Aurora",
+      "en": "Aurora Sled"
+    },
+    "attack": {
+      "it": "Lama d’aurora",
+      "en": "Aurora Blade"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-08-06-it.webp",
+      "en": "/assets/preboss-cards/NPC-08-06-en.webp"
+    }
+  },
+  {
+    "id": "PB-08-03",
+    "modelId": "NPC-08-03",
+    "element": "cryogenic",
+    "rarity": "Epica",
+    "name": {
+      "it": "Cervo dei Ghiacci",
+      "en": "Ice Stag"
+    },
+    "attack": {
+      "it": "Ramo glaciale",
+      "en": "Glacial Branch"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-08-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-08-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-09-04",
+    "modelId": "NPC-09-04",
+    "element": "aerial",
+    "rarity": "Comune",
+    "name": {
+      "it": "Aquilone di Bronzo",
+      "en": "Bronze Kite"
+    },
+    "attack": {
+      "it": "Refolo di tela",
+      "en": "Canvas Gust"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-09-04-it.webp",
+      "en": "/assets/preboss-cards/NPC-09-04-en.webp"
+    }
+  },
+  {
+    "id": "PB-09-02",
+    "modelId": "NPC-09-02",
+    "element": "aerial",
+    "rarity": "Rara",
+    "name": {
+      "it": "Spirale d’Aria",
+      "en": "Air Spiral"
+    },
+    "attack": {
+      "it": "Passo elicoidale",
+      "en": "Helical Step"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-09-02-it.webp",
+      "en": "/assets/preboss-cards/NPC-09-02-en.webp"
+    }
+  },
+  {
+    "id": "PB-09-08",
+    "modelId": "NPC-09-08",
+    "element": "aerial",
+    "rarity": "Epica",
+    "name": {
+      "it": "Girante Celeste",
+      "en": "Sky Rotor"
+    },
+    "attack": {
+      "it": "Occhio della girante",
+      "en": "Rotor Eye"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-09-08-it.webp",
+      "en": "/assets/preboss-cards/NPC-09-08-en.webp"
+    }
+  },
+  {
+    "id": "PB-10-03",
+    "modelId": "NPC-10-03",
+    "element": "radiant",
+    "rarity": "Comune",
+    "name": {
+      "it": "Lanterna di Sole",
+      "en": "Sun Lantern"
+    },
+    "attack": {
+      "it": "Lucerna d’alba",
+      "en": "Dawn Lantern"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-10-03-it.webp",
+      "en": "/assets/preboss-cards/NPC-10-03-en.webp"
+    }
+  },
+  {
+    "id": "PB-10-02",
+    "modelId": "NPC-10-02",
+    "element": "radiant",
+    "rarity": "Rara",
+    "name": {
+      "it": "Ninfea Radiante",
+      "en": "Radiant Lily"
+    },
+    "attack": {
+      "it": "Petalo solare",
+      "en": "Solar Petal"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-10-02-it.webp",
+      "en": "/assets/preboss-cards/NPC-10-02-en.webp"
+    }
+  },
+  {
+    "id": "PB-10-06",
+    "modelId": "NPC-10-06",
+    "element": "radiant",
+    "rarity": "Epica",
+    "name": {
+      "it": "Guglia del Giorno",
+      "en": "Day Spire"
+    },
+    "attack": {
+      "it": "Meridiana",
+      "en": "Sundial"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-10-06-it.webp",
+      "en": "/assets/preboss-cards/NPC-10-06-en.webp"
+    }
+  },
+  {
+    "id": "PB-03-06",
+    "modelId": "NPC-03-06",
+    "element": "gravity",
+    "rarity": "Comune",
+    "name": {
+      "it": "Bolla di Sorgente",
+      "en": "Spring Bubble"
+    },
+    "attack": {
+      "it": "Pozzo lieve",
+      "en": "Shallow Well"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-03-06-it.webp",
+      "en": "/assets/preboss-cards/NPC-03-06-en.webp"
+    }
+  },
+  {
+    "id": "PB-04-05",
+    "modelId": "NPC-04-05",
+    "element": "gravity",
+    "rarity": "Rara",
+    "name": {
+      "it": "Specchio Errante",
+      "en": "Wandering Mirror"
+    },
+    "attack": {
+      "it": "Orbita obliqua",
+      "en": "Tilted Orbit"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-04-05-it.webp",
+      "en": "/assets/preboss-cards/NPC-04-05-en.webp"
+    }
+  },
+  {
+    "id": "PB-09-05",
+    "modelId": "NPC-09-05",
+    "element": "gravity",
+    "rarity": "Epica",
+    "name": {
+      "it": "Rocca Sospesa",
+      "en": "Hovering Bastion"
+    },
+    "attack": {
+      "it": "Pressa orbitale",
+      "en": "Orbital Press"
+    },
+    "collectible": true,
+    "canEvolve": false,
+    "ordinaryPack": false,
+    "explorationPower": false,
+    "acquisition": null,
+    "fronts": {
+      "it": "/assets/preboss-cards/NPC-09-05-it.webp",
+      "en": "/assets/preboss-cards/NPC-09-05-en.webp"
+    }
+  }
+]

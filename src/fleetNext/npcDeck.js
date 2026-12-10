@@ -1,3 +1,4 @@
+import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Mazzo completo e deterministico per l'avversario ufficiale della campagna.
 // Il vecchio deckB:['gen-216'] non alimentava il Generatore e non schierava
 // le Carte Arma necessarie alla meccanica senza tiro gratuito.
@@ -27,7 +28,8 @@ const rolePlan=role=>{
 };
 
 export function buildCampaignNpcDeck(shipId,level,rarity,seed=1){
- const profile=LEGENDARY_MOTHER_PROFILES[shipId];
+ const npc=campaignEncounterMotherById(shipId);
+ const profile=LEGENDARY_MOTHER_PROFILES[shipId]||(npc?{role:'equilibrio'}:null);
  const index=SHIP_RARITIES.indexOf(rarity);
  if(!profile||index<0)throw Error('Nave CPU o rarita non riconosciuta');
  const capacity=nextGenericCapacity(shipId,level);
@@ -77,5 +79,6 @@ export function buildCampaignNpcDeck(shipId,level,rarity,seed=1){
   add(rotating(more,i),1);
  if(selected.length!==capacity)throw Error('Mazzo CPU incompleto: '+shipId+'/'+rarity+
   ' '+selected.length+'/'+capacity);
+ if(npc){const at=selected.findLastIndex(id=>card(id)?.effectSpec?.type!=='energy');if(at>=0&&card(npc.characterId)?.kind==='character')selected[at]=npc.characterId;}
  return Object.freeze(selected);
 }

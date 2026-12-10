@@ -1,3 +1,4 @@
+import {PREBOSS_BY_ID} from '../overhaul/prebossCatalog.js';
 // Eclissi Stellare — inventario ufficiale: storico esclusive e Personaggi.
 // I mazzi manuali sono dismessi; i vecchi dati restano nell'archivio di migrazione.
 import {EXCLUSIVE_CARDS,BOSS_CARDS,bossCard,MAX_EXCLUSIVE_UPGRADE,
@@ -22,10 +23,12 @@ export function normalizeFleetInventory(value){
  const owned={...starter.owned},retiredOwned={};
  const store=(id,n)=>{if(typeof id==='string'&&id.length<120&&Number.isInteger(n)&&n>=0&&n<=999)
   retiredOwned[id]=Math.max(retiredOwned[id]||0,n);};
- for(const [id,n] of Object.entries(value.retiredOwned||{}))store(id,n);
+ for(const [id,n] of Object.entries(value.retiredOwned||{})){
+  if(PREBOSS_BY_ID.has(id)&&Number.isInteger(n)&&n>=0&&n<=999)owned[id]=Math.max(owned[id]||0,n);else store(id,n);
+ }
  for(const [id,n] of Object.entries(value.owned||{})){
   if(/^gen-/.test(id)&&generalCard(id)?.kind==='character'){store(id,n);continue;}
-  if((generalCard(id)&&!generalCard(id).archiveOnly||bossCard(id))&&Number.isInteger(n)&&n>=0&&n<=999)
+  if((generalCard(id)&&!generalCard(id).archiveOnly||bossCard(id)||PREBOSS_BY_ID.has(id))&&Number.isInteger(n)&&n>=0&&n<=999)
    owned[id]=bossCard(id)?Math.min(1,n):Math.max(owned[id]||0,n);
   else store(id,n);
  }

@@ -1,3 +1,4 @@
+import {playMachineAbilitySound} from './overhaul/machineAudio.js';
 import {playRemainderCounterSound} from './overhaul/counterRemainderAudio.js';
 import {playUtilityCueOnBus} from './overhaul/cardUtilityAudio.js';
 import {triphaseSamples,TRIPHASE_SAMPLE_RATE} from './triphaseAudio.js';
@@ -464,6 +465,7 @@ const playSound = (type, pitchSemitones = 0, pan = 0, level = 1, timeScale = 1) 
 
     if(playUtilityCueOnBus(audioCtx,sfxGainNode||audioCtx.destination,type,{pitch:pitchFactor,volume:level,pan,timeScale}))return;
     if(playRemainderCounterSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
+    if(playMachineAbilitySound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playCounterVfxSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playIceWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;
     if(playWaterWeaponSound(audioCtx,sfxGainNode||audioCtx.destination,type,pitchFactor,pan,level,timeScale))return;

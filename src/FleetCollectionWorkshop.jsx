@@ -239,7 +239,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_COMMON_CARDS.map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>Carte Strategia · 48 varianti numerate + 13 Fusioni</h3>
+   <h3 style={{fontSize:13}}>Carte Strategia · {APPROVED_STRATEGY_CARDS.length} varianti numerate + {FUSION_SHIP_CARDS.length} Fusioni</h3>
    <p style={small}>33 funzioni numerate approvate (nomi provvisori).</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {APPROVED_STRATEGY_CARDS.map(genericCardTile)}
@@ -252,7 +252,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     {FUSION_SHIP_CARDS.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>COUNTER · categoria unica</h3>
-   <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Primi tre lotti approvati: 28 carte, 18 famiglie. Prezzi e valori soggetti al bilanciamento finale.</p>
+   <p style={small}>Un'unica categoria, due slot condivisi tra coperte e scoperte. Catalogo ufficiale: {ALL_COUNTER_CARDS.length} carte. Prezzi e valori soggetti al bilanciamento finale.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:7}}>
      {ALL_COUNTER_CARDS.map(genericCardTile)}
    </div>

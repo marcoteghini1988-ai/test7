@@ -1,0 +1,782 @@
+[
+  {
+    "id": "PB-01-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.2679657213079517,
+        0.5602466268756288
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-04.glb",
+    "motion": "NPC-01-04: wheel idle"
+  },
+  {
+    "id": "PB-01-04",
+    "side": "player",
+    "point": [
+      [
+        0.7319938370933681,
+        0.44125479893828007
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-04.glb",
+    "motion": "NPC-01-04: wheel idle"
+  },
+  {
+    "id": "PB-01-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.4998175392844854,
+        0.612694362075973
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-03.glb",
+    "motion": "NPC-01-03: orbit idle"
+  },
+  {
+    "id": "PB-01-03",
+    "side": "player",
+    "point": [
+      [
+        0.5001565717585446,
+        0.45646461713007863
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-03.glb",
+    "motion": "NPC-01-03: orbit idle"
+  },
+  {
+    "id": "PB-01-07",
+    "side": "enemy",
+    "point": [
+      [
+        0.5461474588322656,
+        0.4593266038738434
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-07.glb",
+    "motion": "NPC-01-07: shell idle"
+  },
+  {
+    "id": "PB-01-07",
+    "side": "player",
+    "point": [
+      [
+        0.4538133966629675,
+        0.32098189432987956
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-01-07.glb",
+    "motion": "NPC-01-07: shell idle"
+  },
+  {
+    "id": "PB-02-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.5761051414654605,
+        0.6991827237992057
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-03.glb",
+    "motion": "NPC-02-03: bell idle"
+  },
+  {
+    "id": "PB-02-03",
+    "side": "player",
+    "point": [
+      [
+        0.423871478474163,
+        0.41644736432527074
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-03.glb",
+    "motion": "NPC-02-03: bell idle"
+  },
+  {
+    "id": "PB-02-05",
+    "side": "enemy",
+    "point": [
+      [
+        0.4034345697118355,
+        0.544789275233531
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-05.glb",
+    "motion": "NPC-02-05: wing idle"
+  },
+  {
+    "id": "PB-02-05",
+    "side": "player",
+    "point": [
+      [
+        0.5965358282608182,
+        0.49376755427974955
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-05.glb",
+    "motion": "NPC-02-05: wing idle"
+  },
+  {
+    "id": "PB-02-08",
+    "side": "enemy",
+    "point": [
+      [
+        0.5901238266498088,
+        0.527359930266868
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-08.glb",
+    "motion": "NPC-02-08: wheel idle"
+  },
+  {
+    "id": "PB-02-08",
+    "side": "player",
+    "point": [
+      [
+        0.4098693219210394,
+        0.4870285531001525
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-02-08.glb",
+    "motion": "NPC-02-08: wheel idle"
+  },
+  {
+    "id": "PB-03-01",
+    "side": "enemy",
+    "point": [
+      [
+        0.6415979159282802,
+        0.454089453651949
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-01.glb",
+    "motion": "NPC-03-01: jelly idle"
+  },
+  {
+    "id": "PB-03-01",
+    "side": "player",
+    "point": [
+      [
+        0.3583836833988459,
+        0.23203695661653617
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-01.glb",
+    "motion": "NPC-03-01: jelly idle"
+  },
+  {
+    "id": "PB-06-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.3310650159523223,
+        0.5982783309095784
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-06-04.glb",
+    "motion": "NPC-06-04: float idle"
+  },
+  {
+    "id": "PB-06-04",
+    "side": "player",
+    "point": [
+      [
+        0.6689166881524735,
+        0.45107120383333066
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-06-04.glb",
+    "motion": "NPC-06-04: float idle"
+  },
+  {
+    "id": "PB-03-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.7364738673416822,
+        0.5242578572661886
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-04.glb",
+    "motion": "NPC-03-04: shell idle"
+  },
+  {
+    "id": "PB-03-04",
+    "side": "player",
+    "point": [
+      [
+        0.26350300259702264,
+        0.42210329134115265
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-04.glb",
+    "motion": "NPC-03-04: shell idle"
+  },
+  {
+    "id": "PB-04-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.7845769211038627,
+        0.46910754397566806
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-04.glb",
+    "motion": "NPC-04-04: wing idle"
+  },
+  {
+    "id": "PB-04-04",
+    "side": "player",
+    "point": [
+      [
+        0.21541328519813724,
+        0.3509348024841544
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-04.glb",
+    "motion": "NPC-04-04: wing idle"
+  },
+  {
+    "id": "PB-04-06",
+    "side": "enemy",
+    "point": [
+      [
+        0.49246285303948334,
+        0.32170472963799185
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-06.glb",
+    "motion": "NPC-04-06: shell idle"
+  },
+  {
+    "id": "PB-04-06",
+    "side": "player",
+    "point": [
+      [
+        0.5075221147726434,
+        0.2331892083805427
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-06.glb",
+    "motion": "NPC-04-06: shell idle"
+  },
+  {
+    "id": "PB-04-08",
+    "side": "enemy",
+    "point": [
+      [
+        0.6429845971017871,
+        0.5349131011427437
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-08.glb",
+    "motion": "NPC-04-08: walker idle"
+  },
+  {
+    "id": "PB-04-08",
+    "side": "player",
+    "point": [
+      [
+        0.35699802522616797,
+        0.45769786196624385
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-08.glb",
+    "motion": "NPC-04-08: walker idle"
+  },
+  {
+    "id": "PB-05-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.33680685458394016,
+        0.5348944564781686
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-03.glb",
+    "motion": "NPC-05-03: track idle"
+  },
+  {
+    "id": "PB-05-03",
+    "side": "player",
+    "point": [
+      [
+        0.6631614271101242,
+        0.4229035854400787
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-03.glb",
+    "motion": "NPC-05-03: track idle"
+  },
+  {
+    "id": "PB-05-02",
+    "side": "enemy",
+    "point": [
+      [
+        0.49797140739458484,
+        0.7084757464479456
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-02.glb",
+    "motion": "NPC-05-02: orbit idle"
+  },
+  {
+    "id": "PB-05-02",
+    "side": "player",
+    "point": [
+      [
+        0.5020128420420326,
+        0.6134503788640037
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-02.glb",
+    "motion": "NPC-05-02: orbit idle"
+  },
+  {
+    "id": "PB-05-07",
+    "side": "enemy",
+    "point": [
+      [
+        0.474587230259309,
+        0.5429711183475479
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-07.glb",
+    "motion": "NPC-05-07: walker idle"
+  },
+  {
+    "id": "PB-05-07",
+    "side": "player",
+    "point": [
+      [
+        0.5253992944801831,
+        0.46333805356504887
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-05-07.glb",
+    "motion": "NPC-05-07: walker idle"
+  },
+  {
+    "id": "PB-11-05",
+    "side": "enemy",
+    "point": [
+      [
+        0.5285670097039326,
+        0.5939943336797756
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-11-05.glb",
+    "motion": "NPC-11-05: track idle"
+  },
+  {
+    "id": "PB-11-05",
+    "side": "player",
+    "point": [
+      [
+        0.47139413743867137,
+        0.42251460174456484
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-11-05.glb",
+    "motion": "NPC-11-05: track idle"
+  },
+  {
+    "id": "PB-07-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.5540834978048539,
+        0.22795394992345525
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-07-03.glb",
+    "motion": "NPC-07-03: tower idle"
+  },
+  {
+    "id": "PB-07-03",
+    "side": "player",
+    "point": [
+      [
+        0.44591347341131626,
+        0.20123568611344156
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-07-03.glb",
+    "motion": "NPC-07-03: tower idle"
+  },
+  {
+    "id": "PB-07-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.32966827681555144,
+        0.6446691479280975
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-07-04.glb",
+    "motion": "NPC-07-04: shell idle"
+  },
+  {
+    "id": "PB-07-04",
+    "side": "player",
+    "point": [
+      [
+        0.6703072114024221,
+        0.500352361515819
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-07-04.glb",
+    "motion": "NPC-07-04: shell idle"
+  },
+  {
+    "id": "PB-08-02",
+    "side": "enemy",
+    "point": [
+      [
+        0.3285209861546008,
+        0.6499093153568845
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-02.glb",
+    "motion": "NPC-08-02: shell idle"
+  },
+  {
+    "id": "PB-08-02",
+    "side": "player",
+    "point": [
+      [
+        0.6714426157341999,
+        0.4891076867558734
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-02.glb",
+    "motion": "NPC-08-02: shell idle"
+  },
+  {
+    "id": "PB-08-06",
+    "side": "enemy",
+    "point": [
+      [
+        0.24485941161349928,
+        0.6761343452607844
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-06.glb",
+    "motion": "NPC-08-06: track idle"
+  },
+  {
+    "id": "PB-08-06",
+    "side": "player",
+    "point": [
+      [
+        0.755126025196295,
+        0.5474756498242208
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-06.glb",
+    "motion": "NPC-08-06: track idle"
+  },
+  {
+    "id": "PB-08-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.35573784269178543,
+        0.4473380483835442
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-03.glb",
+    "motion": "NPC-08-03: walker idle"
+  },
+  {
+    "id": "PB-08-03",
+    "side": "player",
+    "point": [
+      [
+        0.6442498949983221,
+        0.374842529270726
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-08-03.glb",
+    "motion": "NPC-08-03: walker idle"
+  },
+  {
+    "id": "PB-09-04",
+    "side": "enemy",
+    "point": [
+      [
+        0.6066940611708095,
+        0.4374100643352836
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-04.glb",
+    "motion": "NPC-09-04: wing idle"
+  },
+  {
+    "id": "PB-09-04",
+    "side": "player",
+    "point": [
+      [
+        0.39329867730581,
+        0.4023696921843415
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-04.glb",
+    "motion": "NPC-09-04: wing idle"
+  },
+  {
+    "id": "PB-09-02",
+    "side": "enemy",
+    "point": [
+      [
+        0.5070359339976057,
+        0.7851829499699048
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-02.glb",
+    "motion": "NPC-09-02: orbit idle"
+  },
+  {
+    "id": "PB-09-02",
+    "side": "player",
+    "point": [
+      [
+        0.49293805444373323,
+        0.6955029683211099
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-02.glb",
+    "motion": "NPC-09-02: orbit idle"
+  },
+  {
+    "id": "PB-09-08",
+    "side": "enemy",
+    "point": [
+      [
+        0.5148114807317992,
+        0.24258795835559321
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-08.glb",
+    "motion": "NPC-09-08: orbit idle"
+  },
+  {
+    "id": "PB-09-08",
+    "side": "player",
+    "point": [
+      [
+        0.48518490564028655,
+        0.2133020600903845
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-08.glb",
+    "motion": "NPC-09-08: orbit idle"
+  },
+  {
+    "id": "PB-10-03",
+    "side": "enemy",
+    "point": [
+      [
+        0.5004690801765517,
+        0.47889667726777463
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-03.glb",
+    "motion": "NPC-10-03: walker idle"
+  },
+  {
+    "id": "PB-10-03",
+    "side": "player",
+    "point": [
+      [
+        0.4995159675287112,
+        0.3904987575046709
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-03.glb",
+    "motion": "NPC-10-03: walker idle"
+  },
+  {
+    "id": "PB-10-02",
+    "side": "enemy",
+    "point": [
+      [
+        0.5093833441654578,
+        0.32828725044006735
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-02.glb",
+    "motion": "NPC-10-02: orbit idle"
+  },
+  {
+    "id": "PB-10-02",
+    "side": "player",
+    "point": [
+      [
+        0.49061601899126306,
+        0.32306668710654707
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-02.glb",
+    "motion": "NPC-10-02: orbit idle"
+  },
+  {
+    "id": "PB-10-06",
+    "side": "enemy",
+    "point": [
+      [
+        0.49116664274544974,
+        0.26541548653370406
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-06.glb",
+    "motion": "NPC-10-06: tower idle"
+  },
+  {
+    "id": "PB-10-06",
+    "side": "player",
+    "point": [
+      [
+        0.50882750632985,
+        0.2396578880288172
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-10-06.glb",
+    "motion": "NPC-10-06: tower idle"
+  },
+  {
+    "id": "PB-03-06",
+    "side": "enemy",
+    "point": [
+      [
+        0.823024169622014,
+        0.5037356532007156
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-06.glb",
+    "motion": "NPC-03-06: orbit idle"
+  },
+  {
+    "id": "PB-03-06",
+    "side": "player",
+    "point": [
+      [
+        0.17696122005415765,
+        0.3862326293148777
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-03-06.glb",
+    "motion": "NPC-03-06: orbit idle"
+  },
+  {
+    "id": "PB-04-05",
+    "side": "enemy",
+    "point": [
+      [
+        0.5222061165119043,
+        0.40302430103580034
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-05.glb",
+    "motion": "NPC-04-05: orbit idle"
+  },
+  {
+    "id": "PB-04-05",
+    "side": "player",
+    "point": [
+      [
+        0.4777776271124541,
+        0.2722983161118142
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-04-05.glb",
+    "motion": "NPC-04-05: orbit idle"
+  },
+  {
+    "id": "PB-09-05",
+    "side": "enemy",
+    "point": [
+      [
+        0.5092294330853226,
+        0.32294187323459966
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-05.glb",
+    "motion": "NPC-09-05: orbit idle"
+  },
+  {
+    "id": "PB-09-05",
+    "side": "player",
+    "point": [
+      [
+        0.49077066874091285,
+        0.323765319028414
+      ]
+    ],
+    "mesh": 3,
+    "path": "/assets/authored-npc-mothers/models/NPC-09-05.glb",
+    "motion": "NPC-09-05: orbit idle"
+  }
+]

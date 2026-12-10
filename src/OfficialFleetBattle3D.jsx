@@ -1,3 +1,6 @@
+import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
+import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
+import {campaignEncounterForSession,campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
 import {playImmediateFleetCard,isImmediateFleetCard,autoImmediateFleetAction,playImmediateFleetCharacter} from './fleetNext/combat.js';
 import {turnLimit,chaosBlocks,hiddenMother} from './fleetNext/characterEffects.js';
@@ -135,17 +138,18 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
    campaignFleetShipId({planetId:boss?.planetId??bossPlanetId,sectorNumber}):null;
   const playerRarity=owned.rarita||nativeMotherRarity(owned.shipId);
   const playerLevel=combatLevelForRarity(owned.shipId,playerRarity);
-  const motherEnemy=campaignMother||boss?.motherShipId||early||
+  const npc=!boss?campaignEncounterForSession({mode,sectorNumber,planetId:bossPlanetId,sectorLevel:bossSectorLevel}):null;
+  const motherEnemy=npc?.id||campaignMother||boss?.motherShipId||early||
    chooseCampaignMotherRival(owned.shipId,playerLevel,sectorNumber,bossPlanetId,bossSectorLevel).shipId;
   const stageRarity=rarityUnlockedAtSector(sectorNumber);
-  const rivalRarity=SHIP_RARITIES[Math.max(rarityIndex(stageRarity),
+  const rivalRarity=npc?.rarity||SHIP_RARITIES[Math.max(rarityIndex(stageRarity),
    rarityIndex(nativeMotherRarity(motherEnemy)))];
   const levelEnemy=combatLevelForRarity(motherEnemy,rivalRarity);
   // Il mazzo resta di massimo 40 carte; le vecchie esclusive sono sospese.
   // Non importa mai il vecchio inventario/mazzo ritirato.
   const playerDeck=buildNextBaseDeck(inventory,owned.shipId,playerLevel,readNextDeckSelection());
   const supportRoster=equippedSupportRoster(supportCollection);
-  const rivalRoster=npcSupportRoster(motherEnemy,mode,sectorNumber,supportCollection.unlockedSlots);
+  const rivalRoster=npcSupportRoster(npc?campaignMother:motherEnemy,mode,sectorNumber,supportCollection.unlockedSlots);
   const battleSeed=Math.floor(Math.random()*0x7fffffff)+1;
   const rivalDeck=buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
   return {battle:createFleetNextBattle({
@@ -170,6 +174,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const mother=unit.ships[0];
  const vessel=useMemo(()=>newVessel(mother.id,mother.level),[mother.id,mother.level]);
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
+ const npc=campaignEncounterMotherById(mother.id);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
  const currentImpact=impact?.escortDamage>0||impact?.machineDamage>0?null:fleetImpactVisual(impact);
  const projection=hologramDisplayEscorts(unit,ply);
@@ -190,6 +195,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
+   {npc&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={npc.rarity} side={side} name={npc.nameIt}/>}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
@@ -756,7 +762,8 @@ export default function OfficialFleetBattle3D({
    setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
-   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0));
+   const prebossShot=item.events.some(e=>e.kind==='generator-shot'&&campaignEncounterMotherById(battle.sides[e.who]?.ships?.[0]?.id));
+   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,prebossShot?1900:0));
   }
   nextPhase(0);
  }
@@ -1126,7 +1133,8 @@ export default function OfficialFleetBattle3D({
  const generatorCooling=generatorCoolingOwnTurns(player);
  const pendingCrew=chosenCards.map(i=>characters[player.hand[i]]).find(Boolean);
  const costFactor=pendingCrew?([8,14].includes(pendingCrew.n)?2:1):energyDivisor(player);
- const generatorTier=generatorPhysicalCards*costFactor>=4?'heavy':generatorPhysicalCards*costFactor>=2?'quick':null;
+ const prebossPlayer=!!campaignEncounterMotherById(player.ships[0].id);
+ const generatorTier=!prebossPlayer&&generatorPhysicalCards*costFactor>=4?'heavy':generatorPhysicalCards*costFactor>=2?'quick':null;
  const actualEnergyCost=effectiveSupportEnergyCost(player,elementalAbilityDef,battle.ply);
  const chargesAvailable=chargedElementalEnergy(player,selectedElement)+
   chosenCards.filter(i=>card(player.hand[i])?.effectSpec?.type==='energy'&&
@@ -1377,6 +1385,7 @@ export default function OfficialFleetBattle3D({
    {resolving&&lastFx?.shadowActions?.length>0&&<ShadowBatchBattleEffects key={lastFx.nonce} actions={lastFx.shadowActions} fx={lastFx} original={battle.sides} ply={battle.ply}/>}
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
+   {(campaignEncounterMotherById(player.ships[0].id)||campaignEncounterMotherById(enemy.ships[0].id))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>
    {resolving&&lastFx?.counterActions?.length>0&&<CounterBattleEffects key={'counter-'+lastFx.nonce} fx={lastFx}/>}
@@ -2199,10 +2208,10 @@ export default function OfficialFleetBattle3D({
       'Generatore '+generatorPhysicalCards+' carte energia, tocca per prenotare'}
      aria-pressed={elementalPrepared}
      disabled={!myTurn||resolving||!canPrepareElemental||elementalPrepared}
-     title={elementalPrepared?'Attacco prenotato · potente '+4/costFactor+' carte, rapido '+2/costFactor:
+     title={elementalPrepared?(prebossPlayer?'Attacco prenotato · rapido '+2/costFactor+' carte':'Attacco prenotato · potente '+4/costFactor+' carte, rapido '+2/costFactor):
       'Tocca una volta per prenotare. Non spara se non prenotato.'}
      onClick={()=>setElementalPrepared(true)}>
-     <span>ϟ {generatorPhysicalCards}/{4/costFactor}</span>
+     <span>ϟ {generatorPhysicalCards}/{(prebossPlayer?2:4)/costFactor}</span>
      <span>{generatorCooling>0?'RAFFREDDAMENTO '+generatorCooling:
       elementalPrepared?(generatorTier==='heavy'?'POTENTE PRENOTATO':'ATTACCO PRENOTATO'):
       generatorTier==='heavy'?'POTENTE PRONTO':generatorTier==='quick'?'RAPIDO PRONTO':'IN CARICA'}</span>

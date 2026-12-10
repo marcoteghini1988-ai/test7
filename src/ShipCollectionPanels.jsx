@@ -1,3 +1,4 @@
+import PrebossCollectionBook from './overhaul/PrebossCollectionBook.jsx';
 // Hangar madri: quattro rarità collezionabili, nessun livello numerico esposto.
 // I livelli del motore sono proiezioni interne per non rifare la plancia 3D.
 import React,{useEffect,useRef,useState} from 'react';
@@ -196,6 +197,7 @@ export function ShipHangarPanel({onOpenCatalog}){
    </div></>:<p role="alert">Impossibile leggere la collezione.</p>}
   {message&&<p role="status">{message}</p>}
   <SupportHangarPanel/>
+  <PrebossCollectionBook/>
   <FleetCollectionWorkshop initialTab="generic"/>
   <div className="ship-collection-actions">
    <button type="button" className="cyber-btn" onClick={onOpenCatalog} disabled={saving}>Catalogo Macchine Madri</button>
