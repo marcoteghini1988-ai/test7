@@ -1,3 +1,4 @@
+import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
 import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
 import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
 import {campaignEncounterForSession,campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
@@ -763,7 +764,7 @@ export default function OfficialFleetBattle3D({
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
    const prebossShot=item.events.some(e=>e.kind==='generator-shot'&&campaignEncounterMotherById(battle.sides[e.who]?.ships?.[0]?.id));
-   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,prebossShot?1900:0));
+   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,prebossShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration)));
   }
   nextPhase(0);
  }
@@ -866,6 +867,7 @@ export default function OfficialFleetBattle3D({
   return '';
  }
  function chooseCard(index){
+  if(card(battle?.sides?.A?.hand[index])?.effectSpec?.type==='guardianCombo')primeGuardianComboAudio();
   pendingImmediateOrder.current={};
   if(resolutionInProgress.current)return;
   const type=battle.sides.A.hand[index];
@@ -1380,6 +1382,7 @@ export default function OfficialFleetBattle3D({
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
    {(campaignEncounterMotherById(player.ships[0].id)||campaignEncounterMotherById(enemy.ships[0].id))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
+   {resolving&&lastFx?.events?.find(isGuardianComboEvent)&&<GuardianComboEffect key={'guardian-'+lastFx.nonce} event={lastFx.events.find(isGuardianComboEvent)} nonce={lastFx.nonce}/>}
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>
    {resolving&&lastFx?.counterActions?.length>0&&<CounterBattleEffects key={'counter-'+lastFx.nonce} fx={lastFx}/>}

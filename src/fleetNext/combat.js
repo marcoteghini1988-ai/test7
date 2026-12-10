@@ -614,7 +614,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   if(def.effectSpec.family==='D03'&&(side.escorts||[]).filter(e=>unitAlive(e)&&!waterHidden(side,e,battle?.ply||0)).length!==2)return 'Servono due Supporti vivi';
   if(def.effectSpec.family==='D08'&&!(side.escorts||[]).some(e=>unitAlive(e)&&!waterHidden(side,e,battle?.ply||0)))return 'Nessun Supporto vivo da immergere';
  }
- if(def.effectSpec?.type==='guardianCombo')return side.ruleset!==HP_SYNC_RULESET?'Le Strategie dei Guardiani richiedono la modalità HP':'';
+ if(def.effectSpec?.type==='guardianCombo'){if(def.balancePending&&battle?.mode!=='guardian-review')return 'Carta Mitica: bilanciamento Gravità ancora da definire';return side.ruleset!==HP_SYNC_RULESET?'Le Strategie dei Guardiani richiedono la modalità HP':'';}
  if(def.effectSpec?.type==='approvedStrategy'){
   if(side.ruleset!==HP_SYNC_RULESET)return 'Le Strategie numerate richiedono la modalità HP';
   return strategyUnavailable(def,side,battle);
@@ -6451,7 +6451,7 @@ function immediateRobotSpec(spec){
 export function isImmediateFleetCard(id){
  const spec=card(id)?.effectSpec;
  return !!spec&&(immediateRobotSpec(spec)||
-  ['energy','terrain','elementalTerrain','elementalCounter','counterRemainder','trap','systemModifier','fieldReset','shipFusion','siphonStrike','bypass','fusion'].includes(spec.type)||
+  ['energy','terrain','elementalTerrain','elementalCounter','counterRemainder','trap','systemModifier','fieldReset','shipFusion','guardianCombo','siphonStrike','bypass','fusion'].includes(spec.type)||
   spec.type==='approvedStrategy'&&[1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,'inherit-robot-turns'].includes(spec.number));
 }
 export function playImmediateFleetCard(battle,who,index,order={},nowMs=0){
@@ -6547,7 +6547,7 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
  }
  if(spec.type==='bypass'&&ctx.bypass)side.sequentialBypass=true;
  if(spec.type==='fieldReset')for(const target of Object.values(b.sides))delete target.sequentialBypass;
- if((spec.type==='approvedStrategy'&&spec.number!==32)||['fieldReset','shipFusion','siphonStrike','bypass','fusion'].includes(spec.type))side.discard.push(id);
+ if((spec.type==='approvedStrategy'&&spec.number!==32)||['fieldReset','shipFusion','guardianCombo','siphonStrike','bypass','fusion'].includes(spec.type))side.discard.push(id);
  let shot={damage:ctx.siphonDamage||0,played:[id]};
  if(ctx.siphonDamage)side.sequentialDamage=(side.sequentialDamage||0)+ctx.siphonDamage;
  if(spec.type==='approvedStrategy'&&spec.number===32){

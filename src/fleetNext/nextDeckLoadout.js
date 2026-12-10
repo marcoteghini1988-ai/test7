@@ -1,3 +1,4 @@
+import {GUARDIAN_COMBO_BY_ID} from '../overhaul/guardianComboCards.js';
 import {characters,crew} from './launchCharacters.js';
 // Eclissi Stellare — selezione delle nuove carte generiche del mazzo da 40.
 // Non riattiva mai le vecchie carte ritirate o il mazzo storico archiviato.
@@ -62,7 +63,7 @@ export function readNextDeckSelection(storage=globalThis.localStorage){
 export function canSelectNewGeneric(id){
  const def=card(id);
  return !!def&&!def.shipId&&def.playable!==false&&
-  ((Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
+  ((!!GUARDIAN_COMBO_BY_ID[id]&&!GUARDIAN_COMBO_BY_ID[id].balancePending||Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
   Object.hasOwn(ENERGY_CARD_BY_ID,id)||Object.hasOwn(FUSION_SHIP_CARD_BY_ID,id)||Object.hasOwn(FUSION_PAIR_BY_ID,id)||
    Object.hasOwn(FUSION_DENIAL_TRAP_BY_ID,id)||Object.hasOwn(DISCARD_WEAPON_BY_ID,id)||
    Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||

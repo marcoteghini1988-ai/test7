@@ -24,7 +24,7 @@ export const GUARDIAN_COMBO_CARDS=Object.freeze(definitions.map(([key,name,nome,
  const summons=Object.freeze(GUARDIAN_COMBO_MOTHERS.slice(start,end)),nominalDamage=summons.reduce((n,m)=>n+m.attackPower,0);
  return Object.freeze({id:'strategy-guardian-combo-'+key,name,nome,kind:'attack',category:'Strategia',categoria:'Strategia',
   rarita:'Leggendaria',displayRarity:mythic?'Mitica':'Leggendaria',mythic,playable:true,nativeFace:true,maxCopiesPerDeck:1,
-  specialAcquisitionPending:true,effectProposed:'Summon '+summons.length+' distinct Mother Machine echoes. One combined attack deals their summed base attack without Energy.',
+  specialAcquisitionPending:true,balancePending:mythic,effectProposed:'Summon '+summons.length+' distinct Mother Machine echoes. One combined attack deals their summed base attack without Energy.',
   effectSpec:Object.freeze({type:'guardianCombo',key,summons,nominalDamage,energyCost:0,mythic})});
 }));
 export const GUARDIAN_COMBO_BY_ID=Object.freeze(Object.fromEntries(GUARDIAN_COMBO_CARDS.map(c=>[c.id,c])));

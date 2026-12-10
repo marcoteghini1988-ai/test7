@@ -1,3 +1,4 @@
+import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
 import {shadowVariant} from './shadowBatchSpec.js';
@@ -99,6 +100,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
   return {name:format(dictionary.energyName,{element}),description:format(dictionary.energyDescription,{element,charges:spec.charges||1,chargeWord:(spec.charges||1)===1?dictionary.charge:dictionary.charges}),
    category:dictionary.energy,rarity:dictionary.rarities[definition.rarita]};
  }
+ if(guardianComboCard(definition.id)){const c=guardianComboCard(definition.id),n=c.effectSpec.summons.length;return {name:locale==='it'?c.nome:c.name,category:locale==='it'?'STRATEGIA':'STRATEGY',rarity:c.mythic?(locale==='it'?'MITICA':'MYTHIC'):(locale==='it'?'LEGGENDARIA':'LEGENDARY'),description:locale==='it'?'Evoca '+n+' Macchine Madri indipendenti. Un solo attacco combinato somma i loro attacchi base senza consumare Energia.':'Summon '+n+' independent Mother Machines. One combined attack sums their base attacks without consuming Energy.'};}
  if(definition.effectSpec?.type==='fusionMaterial')return {name:definition.name,description:locale==='en'?definition.description:definition.descriptionIt,category:locale==='en'?'FUSED SUPPORT':'MACCHINA FUSA',rarity:dictionary.rarities[definition.rarita]};
  if(definition.id==='fusion-ship-universal')return {name:locale==='en'?definition.name:definition.nome,description:locale==='en'?definition.description:definition.effectProposed,category:dictionary.catalogCategories.shipFusion,rarity:dictionary.rarities[definition.rarita]};
  if(definition.effectSpec?.type==='shipFusion'){

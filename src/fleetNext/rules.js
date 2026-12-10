@@ -1,3 +1,4 @@
+import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from '../overhaul/guardianComboCards.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 import {strategyOverhaulFacePath} from '../overhaul/strategyCardArt.js';
 import {crew,characterArt} from './launchCharacters.js';
@@ -127,7 +128,7 @@ export const BOSS_COUNT = Object.keys(BOSS_CARDS).length;
 export const BASE_CATALOG_COUNT = GENERAL_COUNT+EXCLUSIVE_COUNT+BOSS_COUNT;
 export const PROGRESSION_CARD_COUNT = Object.keys(PROGRESSION_CARDS).length;
 export const ENERGY_COUNT = ENERGY_CARD_COUNT;
-export const TOTAL_CARD_COUNT = BASE_CATALOG_COUNT+PROGRESSION_CARD_COUNT+ENERGY_COUNT+FUSION_SHIP_CARD_COUNT+FUSION_PAIR_CARDS.length+ELEMENTAL_TERRAIN_CARDS.length;
+export const TOTAL_CARD_COUNT = BASE_CATALOG_COUNT+PROGRESSION_CARD_COUNT+ENERGY_COUNT+FUSION_SHIP_CARD_COUNT+FUSION_PAIR_CARDS.length+GUARDIAN_COMBO_CARDS.length+ELEMENTAL_TERRAIN_CARDS.length;
 export const FLEET_TURN_SECONDS = 30;
 export const FLEET_HAND_SIZE = 7;
 export const FLEET_MAX_PLAYED = 3;
@@ -142,7 +143,7 @@ if(GENERAL_COUNT!==14||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS
  throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
-export const generalCard = id => ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id]||LEGACY_FUSION_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
+export const generalCard = id => GUARDIAN_COMBO_BY_ID[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id]||LEGACY_FUSION_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const exclusiveCard = id => EXCLUSIVE_CARDS[id]||(PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
@@ -153,6 +154,7 @@ const RESTORED_COUNTER_HD=new Set(["counter-d03-e", "counter-d04-e", "counter-d0
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+ if(GUARDIAN_COMBO_BY_ID[id])return guardianComboFacePath(id,getCardTextLocale());
  if(FUSION_PAIR_BY_ID[id])return fusionPairFacePath(id);
  if(id==='fusion-ship-universal')return strategyOverhaulFacePath(id,getCardTextLocale());
  if(id==='strategy-inherit-robot-turns')return strategyOverhaulFacePath(id,getCardTextLocale());
@@ -175,8 +177,8 @@ export function cardDisplayFacePath(id,level=1){
 }
 // The hand, slots and battle reveals use small textures. The full face stays
 // available to callers that display or export the original card.
-export const cardPreviewFacePath=(id,level=1)=>ELEMENTAL_COUNTER_BY_ID[id]?
- CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level);
+export const cardPreviewFacePath=(id,level=1)=>guardianComboFacePath(id,getCardTextLocale(),true)|| (ELEMENTAL_COUNTER_BY_ID[id]?
+ CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level));
 export function shipConfig(id){
  const npc=campaignEncounterMotherById(id);
  return SHIP_CONFIGS[id]||(npc?{id,name:npc.nameIt,rarity:npc.rarity,l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,
@@ -187,7 +189,7 @@ export function cardCopyLimit(id){
  if(!c)return 0;
  if(c.archiveOnly)return 0;
  if(FUSION_PAIR_BY_ID[id])return c.maxCopiesPerDeck;
- if(bossCard(id))return 1;
+ if(bossCard(id)||GUARDIAN_COMBO_BY_ID[id])return 1;
  if(CURRENT_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
  if(ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
  if(ELEMENTAL_TERRAIN_BY_ID[id])return RARITY_COPY_LIMIT[c.rarita]||0;

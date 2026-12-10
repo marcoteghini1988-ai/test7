@@ -1,0 +1,277 @@
+{
+  "status": "creative-review",
+  "baseATKProvisional": true,
+  "cards": {
+    "strategy-guardian-combo-storm": {
+      "en": "STORM OF THREE",
+      "it": "TEMPESTA DEI TRE",
+      "count": 3,
+      "atk": 417,
+      "elements": {
+        "en": "FIRE / WIND / LIGHTNING",
+        "it": "FUOCO / VENTO / FULMINE"
+      },
+      "rarity": {
+        "en": "LEGENDARY",
+        "it": "LEGGENDARIA"
+      },
+      "mothers": [
+        "C01",
+        "E02",
+        "N00"
+      ]
+    },
+    "strategy-guardian-combo-frost": {
+      "en": "FROZEN CATACLYSM",
+      "it": "CATACLISMA GLACIALE",
+      "count": 3,
+      "atk": 342,
+      "elements": {
+        "en": "WATER / ICE / EARTH",
+        "it": "ACQUA / GHIACCIO / TERRA"
+      },
+      "rarity": {
+        "en": "LEGENDARY",
+        "it": "LEGGENDARIA"
+      },
+      "mothers": [
+        "C02",
+        "E01",
+        "L03"
+      ]
+    },
+    "strategy-guardian-combo-eclipse": {
+      "en": "ECLIPSE OF STEEL",
+      "it": "ECLISSI D’ACCIAIO",
+      "count": 3,
+      "atk": 405,
+      "elements": {
+        "en": "LIGHT / SHADOW / METAL",
+        "it": "LUCE / OMBRA / METALLO"
+      },
+      "rarity": {
+        "en": "LEGENDARY",
+        "it": "LEGGENDARIA"
+      },
+      "mothers": [
+        "L01",
+        "C03",
+        "R01"
+      ]
+    },
+    "strategy-guardian-combo-convergence": {
+      "en": "CONVERGENCE OF TEN",
+      "it": "CONVERGENZA DEI DIECI",
+      "count": 10,
+      "atk": 1289,
+      "elements": {
+        "en": "ALL TEN ELEMENTS",
+        "it": "TUTTI E DIECI GLI ELEMENTI"
+      },
+      "rarity": {
+        "en": "MYTHIC",
+        "it": "MITICA"
+      },
+      "mothers": [
+        "C01",
+        "E02",
+        "N00",
+        "C02",
+        "E01",
+        "L03",
+        "L01",
+        "C03",
+        "R01",
+        "G10"
+      ]
+    }
+  },
+  "gravityEcho": "art/gravity-echo.png",
+  "sourceFrame": "strategy-overhaul/base/fusion-ship-l01.webp",
+  "qa": {
+    "fronts": 8,
+    "facesHD": [
+      1536,
+      2304
+    ],
+    "previewFaces": [
+      768,
+      1152
+    ],
+    "illustrationCount": 4,
+    "artSources": [
+      "Original built-in image generation based on project-approved Mother references"
+    ],
+    "acceptedVisualCounts": [
+      3,
+      3,
+      3,
+      10
+    ],
+    "gravityEchoTransparent": true,
+    "noAcquisitionRulesOnFace": true,
+    "textOverlaysSeparate": true
+  },
+  "files": {
+    "art/gravity-echo.png": {
+      "bytes": 1897306,
+      "sha256": "9d457b7b6fd97aeca728cd14df64538bad0b74b15eb8d7ca9bfea107f1457674"
+    },
+    "art/strategy-guardian-combo-convergence.webp": {
+      "bytes": 726282,
+      "sha256": "e2ba5d5b9d137897ad0456a178351944b42adf8d589cf3029806eafcc6c95adf"
+    },
+    "art/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 701226,
+      "sha256": "70535ad83ecadb361da0aa336489a18f3c2eed84bd5e5bafe00b1ce00158a4a4"
+    },
+    "art/strategy-guardian-combo-frost.webp": {
+      "bytes": 739772,
+      "sha256": "33a17f1f6109df274cc23436dd8b5bd69f306f545d2762e4896676a88d04c4c2"
+    },
+    "art/strategy-guardian-combo-storm.webp": {
+      "bytes": 725254,
+      "sha256": "c7923ec205d8662772cc43fe4b96c1e26c873ce8c963634cf713af7b91b474fe"
+    },
+    "base/strategy-guardian-combo-convergence.webp": {
+      "bytes": 1000898,
+      "sha256": "49abea96e41489deccf3159b19f186d8beaa6e6dcd4dbfccee8548c4bc378e62"
+    },
+    "base/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 978722,
+      "sha256": "88066b0451c176b43c487e132aeb78eff4544f16f0290b2520d587c53406b602"
+    },
+    "base/strategy-guardian-combo-frost.webp": {
+      "bytes": 1010000,
+      "sha256": "a521ca4f8c5ae6951e71a222dbdb97480d6174cf2f424fa260aa1e344a291e88"
+    },
+    "base/strategy-guardian-combo-storm.webp": {
+      "bytes": 985070,
+      "sha256": "12ba4ee00f665d66c643e3ef10f00455048c4c83d3a2650de238e1a628a92c9b"
+    },
+    "en/strategy-guardian-combo-convergence.webp": {
+      "bytes": 1098646,
+      "sha256": "c4cb131f02b10ce4dcdb672f35dd2f1bb882d2a63e119052d408f2b00e9890ba"
+    },
+    "en/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 1078452,
+      "sha256": "858c9bdd675e0e820bfea536333edec470bb1d2963d15fc34cdd42c7a31d1c52"
+    },
+    "en/strategy-guardian-combo-frost.webp": {
+      "bytes": 1129584,
+      "sha256": "2b9a77dfb472e8c335f4078ce15c4062c73a4974bb921e138a1dde909149a4d5"
+    },
+    "en/strategy-guardian-combo-storm.webp": {
+      "bytes": 1085162,
+      "sha256": "80a432b7b5fdca1dd41cda9844a19272c9110a99fb248f5b2bd3cb2df46e16f8"
+    },
+    "it/strategy-guardian-combo-convergence.webp": {
+      "bytes": 1104016,
+      "sha256": "e073aa3d8d9ad0910246ff2aa72091a5f2378066c88968d981f3fa143e41f7f8"
+    },
+    "it/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 1082258,
+      "sha256": "6f5979d75f8cc97895cc4db248dcd543f5733a0e27cd3d435d928322d6edc2b4"
+    },
+    "it/strategy-guardian-combo-frost.webp": {
+      "bytes": 1135722,
+      "sha256": "5cf00f6fdd50be83c23b23dfc76da762b7970571601043c36b53d564d98f1c73"
+    },
+    "it/strategy-guardian-combo-storm.webp": {
+      "bytes": 1087306,
+      "sha256": "20688b269e12dffdc74e3ef33c6272a27ab1f3d2b69da18a507581e5b221ae5d"
+    },
+    "originals/gravity-echo.png": {
+      "bytes": 1897306,
+      "sha256": "9d457b7b6fd97aeca728cd14df64538bad0b74b15eb8d7ca9bfea107f1457674"
+    },
+    "originals/strategy-guardian-combo-convergence.png": {
+      "bytes": 3427019,
+      "sha256": "dda7fbec451d3cca44f6646ed7bf74c8b65d59ae96383fc8b0c5dca35fbe2fb2"
+    },
+    "originals/strategy-guardian-combo-eclipse.png": {
+      "bytes": 3360172,
+      "sha256": "6ee181fb243976997929e06c362cc4f962ab65a0477390476670ece26240c2a7"
+    },
+    "originals/strategy-guardian-combo-frost.png": {
+      "bytes": 3476216,
+      "sha256": "aabf77c96481264aecaaf6b0dfceffec6090292d90e36f949429d00ca3b866a7"
+    },
+    "originals/strategy-guardian-combo-storm.png": {
+      "bytes": 3375508,
+      "sha256": "424341fd9169bba87639a5d7c2b199e176b670f629315c1f410eb04120c40ae7"
+    },
+    "preview/en/strategy-guardian-combo-convergence.webp": {
+      "bytes": 267848,
+      "sha256": "e53b9747073b7a40141df1761f1d0573bfd94661e1f78ee9e6ff086c0865921e"
+    },
+    "preview/en/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 257258,
+      "sha256": "355297720e85aeeca91acbf16d7feeb02dd92e0564a6c211aa7d164de5bd3329"
+    },
+    "preview/en/strategy-guardian-combo-frost.webp": {
+      "bytes": 262798,
+      "sha256": "e829fa8addc3b723815945c7872204b987ab5324a7fd0670b6a27b95c67d6a62"
+    },
+    "preview/en/strategy-guardian-combo-storm.webp": {
+      "bytes": 257420,
+      "sha256": "8eea8b0ac9e3cba299e99f39f880e993917a7b3153ca800ceab0833bac1432cc"
+    },
+    "preview/it/strategy-guardian-combo-convergence.webp": {
+      "bytes": 269336,
+      "sha256": "ef7bbc36d3c6274710a4ef177085a9242e5f1cd8b23075c0cd24be7a3225f7cd"
+    },
+    "preview/it/strategy-guardian-combo-eclipse.webp": {
+      "bytes": 258580,
+      "sha256": "d69e6e06675433b18e1fdb68cf726bb5943cd5689693d76591d5f7576c23bbc9"
+    },
+    "preview/it/strategy-guardian-combo-frost.webp": {
+      "bytes": 262354,
+      "sha256": "cc1337c8d5828c5c0a6ec3b87f8b6f66d7620ba3aafbf6bff48b54bd90ecd000"
+    },
+    "preview/it/strategy-guardian-combo-storm.webp": {
+      "bytes": 258364,
+      "sha256": "089f0ffc5b4b92b9b9ce88c5011eada1c117f46ff3ceb1bd3836d0b35624cf85"
+    },
+    "proof-four-cards-en.jpg": {
+      "bytes": 1239085,
+      "sha256": "269751e6147e9cc60ecdc61db3e8c09e6d9f89dd790211a2cf17f5d1aa6e47b9"
+    },
+    "proof-four-cards-it.jpg": {
+      "bytes": 1247768,
+      "sha256": "3b7181fdd2e5dcc3569793e0157885e669c6cac738dc407639cc8f0239d6abec"
+    },
+    "text/en/strategy-guardian-combo-convergence.svg": {
+      "bytes": 15201,
+      "sha256": "4bff270ab8ff420686529d3cfcc7c171c7d88e0138c3cafb985e59a8879f99c0"
+    },
+    "text/en/strategy-guardian-combo-eclipse.svg": {
+      "bytes": 15206,
+      "sha256": "f9a3fd334338e7319438b131b156f984492e394c1dfabc29c8e7c3ee20a5a7a4"
+    },
+    "text/en/strategy-guardian-combo-frost.svg": {
+      "bytes": 15203,
+      "sha256": "a6fd7030961611f6bea81e7c36af6d533167556ec1203458dd235792d78b3054"
+    },
+    "text/en/strategy-guardian-combo-storm.svg": {
+      "bytes": 15205,
+      "sha256": "f25b7bf8d148af86a0524cc860eeca30e36cf51b7147e49a4c4c1c8a84bb328a"
+    },
+    "text/it/strategy-guardian-combo-convergence.svg": {
+      "bytes": 15227,
+      "sha256": "799e1918f288290fb59abb0a4b7b01c9e567d38e47e6eeb2677db87a7d08043c"
+    },
+    "text/it/strategy-guardian-combo-eclipse.svg": {
+      "bytes": 15224,
+      "sha256": "27db9eacedc563df591b19bd1c024a6535217c7de251f3e1117b1eecb9afb230"
+    },
+    "text/it/strategy-guardian-combo-frost.svg": {
+      "bytes": 15226,
+      "sha256": "72ac4e70f9aebc6ac323b9d3bc3f4367b4a1de05e9a5c613e12cebfb7ff5c85a"
+    },
+    "text/it/strategy-guardian-combo-storm.svg": {
+      "bytes": 15222,
+      "sha256": "e6821bf0fb166f6310cf35db44ebbdf06c33876fe171f3177230823db6a85500"
+    }
+  }
+}
