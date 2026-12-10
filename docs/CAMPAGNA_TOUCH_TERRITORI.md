@@ -24,5 +24,15 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato e documentato; implementazione runtime, modelli originali, sequenza di apertura, collegamento e collaudo non ancora completati. Nessun asset schematico del concept è considerato grafica definitiva.
 
-## Altri 11 territori
+## Acqua — Arcipelago a sentieri ramificati (concept approvato)
+
+- La mappa mostra un arcipelago 3D con due sentieri iniziali tra cui scegliere, ciascuno conduce a un'isola diversa. Il giocatore tocca il sentiero e la telecamera segue il percorso, senza avatar da muovere.
+- Distribuire i nove sfidanti canonici e i bauli di ricompense tra le isole, alternando incontri, biforcazioni e scoperte. Il giocatore può tornare agli incroci e percorrere le diramazioni non visitate, senza perdere i progressi. I bauli usano le ricompense già previste, senza nuovi costi o economia.
+- L'arena del boss è completamente assente dalla mappa iniziale. Soltanto dopo aver sconfitto tutti e nove gli avversari distinti (non dopo l'apertura dei bauli), si accende un nuovo sentiero luminoso sull'acqua e compare l'arena, raggiungibile con un tap. Il percorso e l'arena restano sbloccati al ritorno.
+- Nessuna ripetizione del carosello del Fulmine o meccanica di immersione. La caratteristica touch è la scelta del percorso geografico.
+- Collaudo futuro: entrambe le diramazioni visitabili, nove avversari effettivi senza duplicare vittorie, bauli non obbligatori per il boss, arena invisibile a 0–8 vittorie e rivelata a 9/9, persistenza e accesso alla battaglia ufficiale.
+
+**Stato:** concept approvato e documentato; topologia precisa delle isole, modelli, animazioni, collegamento e collaudo da realizzare. Quantità dei bauli e ricompense da definire.
+
+## Altri 10 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
