@@ -1,3 +1,4 @@
+import {assertFireRobotAttackAssets} from '../scripts/fireRobotAttackAssetAssertions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -36,8 +37,8 @@ for(const c of THERMAL_FIRE_VARIANTS)test(c.key+' Defense blocks real damage and
 test('Independent Battery and Capacitor actions include the windup in the sequential queue',()=>{
  const [battery]=THERMAL_FIRE_VARIANTS.filter(c=>c.kind==='battery'),[capacitor]=THERMAL_FIRE_VARIANTS.filter(c=>c.kind==='capacitor');const b=createMaglioReviewBattle({cardId:capacitor.id,supports:true});b.sides.A.hand=[battery.id,capacitor.id];const r=resolvePreparedFleetTurn(b,'A',{...order,cards:[0,1]},b.turnStartedAtMs+1000);assert.ok(r.ok,r.reason);const shots=fleetWeaponProjectiles(r.events),a=shots.filter(s=>s.cardId===battery.id),z=shots.find(s=>s.cardId===capacitor.id);assert.equal(a.length,3);assert.ok(z);const end=Math.max(...a.map(s=>s.delayMs+weaponEffectProfile(s.cardId,s).flightMs+weaponEffectProfile(s.cardId,s).impactMs));assert.ok(z.delayMs-weaponEffectProfile(z.cardId,z).chargeMs>=end);
 });
-test('Six native PNG fronts keep separate EN/IT overlays and physically different rarity artwork',()=>{
- for(const c of THERMAL_FIRE_VARIANTS){const p='public/assets/fleet-weapon-fronts/'+c.id;for(const path of [p+'.png',p+'-text-base.png']){const b=readFileSync(path);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.match(cardTextSvgContents(c.id,lang),/<text/);}const en=localizedCardText(card(c.id),'en');assert.equal(en.category,'ROBOT ATTACK');assert.match(en.name,/Thermal Battery|Capacitor Cannon/);}
+test('Six active Robot Attack fronts keep separate EN/IT overlays and physically different rarity artwork',()=>{
+ for(const c of THERMAL_FIRE_VARIANTS){assertFireRobotAttackAssets(c.id);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.match(cardTextSvgContents(c.id,lang),/<text/);}const en=localizedCardText(card(c.id),'en');assert.equal(en.category,'ROBOT ATTACK');assert.match(en.name,/Thermal Battery|Capacitor Cannon/);}
  assert.equal(new Set(THERMAL_FIRE_VARIANTS.map(c=>weaponEffectProfile(c.id).sequence)).size,6);
 });
 test('Every live renderer handles both edges, every phase, blocked contacts and reduced motion with finite geometry',()=>{
@@ -46,8 +47,8 @@ test('Every live renderer handles both edges, every phase, blocked contacts and 
  assert.ok(commands>1500);
 });
 
-test('Approved assets match the active registry, native PNG hashes and both locales fit the official sectors',()=>{
- assert.equal(manifest.visualApprovalReceived,true);assert.equal(manifest.mainIntegrationAuthorized,true);assert.equal(manifest.cards.length,6);assert.equal(approvedIntegration.cards.length,135);
- for(const row of manifest.cards){const active=approvedIntegration.cards.find(c=>c.id===row.id);assert.ok(active,row.id);assert.equal(active.path,row.front.path);assert.equal(active.sha256,row.front.sha256);assert.equal(active.bytes,row.front.bytes);assert.equal(weaponEffectProfile(row.id).visualReviewPending,false);}
- for(const row of manifest.cards){for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);}for(const lang of ['en','it'])for(const f of textFields(THERMAL_FIRE_VARIANTS.find(c=>c.id===row.id),lang)){assert.ok(f.size>=44,f.text);assert.ok(f.advance*f.size+f.spacing*(f.text.length-1)+f.stroke*2<=f.maxWidth+.01,f.text);}}
+test('Approved assets match the active registry, active WebP hashes and both locales fit the official sectors',()=>{
+ assert.equal(manifest.visualApprovalReceived,true);assert.equal(manifest.mainIntegrationAuthorized,true);assert.equal(manifest.cards.length,6);assert.equal(approvedIntegration.cards.length,310);
+ for(const row of manifest.cards){const active=approvedIntegration.cards.find(c=>c.id===row.id);assert.ok(active,row.id);assert.equal(active.legacyAsset.path,row.front.path);assert.equal(active.legacyAsset.sha256,row.front.sha256);assert.equal(active.legacyAsset.bytes,row.front.bytes);assert.equal(weaponEffectProfile(row.id).visualReviewPending,false);}
+ for(const row of manifest.cards){assertFireRobotAttackAssets(row.id,row.front.sha256);for(const lang of ['en','it'])for(const f of textFields(THERMAL_FIRE_VARIANTS.find(c=>c.id===row.id),lang)){assert.ok(f.size>=44,f.text);assert.ok(f.advance*f.size+f.spacing*(f.text.length-1)+f.stroke*2<=f.maxWidth+.01,f.text);}}
 });

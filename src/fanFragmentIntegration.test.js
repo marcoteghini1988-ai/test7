@@ -1,3 +1,4 @@
+import {assertFireRobotAttackAssets} from '../scripts/fireRobotAttackAssetAssertions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -59,9 +60,9 @@ test('The curtain also reserves its full duration before an unrelated combined w
 
  const shots=fleetWeaponProjectiles(events),first=shots[0],next=shots[1],p=weaponEffectProfile(first.cardId);assert.ok(next.delayMs-(weaponEffectProfile(next.cardId).chargeMs||0)>=first.delayMs+p.flightMs+p.impactMs);
 });
-test('Six approved PNGs and text bases keep exact hashes, English defaults and fitting EN/IT layers',()=>{
- assert.equal(registry.cards.length,135);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok');
- for(const row of review.cards){const c=FAN_FRAGMENT_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));for(const a of [row.front,row.textBase]){const b=readFileSync(a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[3072,4608]);}assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'ROBOT ATTACK');for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}}
+test('Six active Robot Attack fronts and text bases keep exact hashes, English defaults and fitting EN/IT layers',()=>{
+ assert.equal(registry.cards.length,310);assert.equal(review.cards.length,6);assert.equal(review.approvalQuote,'ok');
+ for(const row of review.cards){const c=FAN_FRAGMENT_VARIANTS.find(c=>c.id===row.id);assert.ok(registry.cards.some(a=>a.id===c.id));assertFireRobotAttackAssets(row.id,row.front.sha256);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));assert.equal(localizedCardText(card(c.id),'en').category,'ROBOT ATTACK');for(const lang of ['en','it']){const fields=cardTextFields(c.id,lang);assert.equal(fields.length,18);assert.ok(fields.every(f=>f.size>=44));assert.match(cardTextSvgContents(c.id,lang),/<text/);}}
 });
 test('Both family renderers handle every phase, side, actual contact and reduced motion with finite geometry',()=>{
  let depth=0,commands=0;const gradient={addColorStop(){}};const ctx=new Proxy({save(){depth++;},restore(){assert.ok(--depth>=0);},createLinearGradient(){return gradient;},createRadialGradient(){return gradient;}},{get(o,k){return k in o?o[k]:(...args)=>{commands++;args.filter(v=>typeof v==='number').forEach(v=>assert.ok(Number.isFinite(v),String(k)));};},set(o,k,v){o[k]=v;return true;}});

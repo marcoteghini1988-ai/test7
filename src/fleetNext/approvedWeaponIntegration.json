@@ -1255,9 +1255,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "magmatic-mortar",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico.png",
-      "sha256": "99c4e89fac4099decf0c7d55011486f40865a9332198df8592e1b19c5d0e9b91",
-      "bytes": 22839411,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-mortaio-magmatico.webp",
+      "sha256": "a193cc8a33b4f3518dcd15a2727c84e8c77df4a1ebd050d334b4067dd4c8312e",
+      "bytes": 1774800,
       "dimensions": [
         3072,
         4608
@@ -1268,6 +1268,12 @@
       "robotAttack": {
         "baseSha256": "5220dc5ea9a8330c56a3fc90e34b2984d2a00a5be9052891894e8f46af58ad85",
         "frontSha256": "a193cc8a33b4f3518dcd15a2727c84e8c77df4a1ebd050d334b4067dd4c8312e"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico.png",
+        "bytes": 22839411,
+        "sha256": "99c4e89fac4099decf0c7d55011486f40865a9332198df8592e1b19c5d0e9b91",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1276,9 +1282,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "magmatic-mortar",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico-rarity-e.png",
-      "sha256": "ac488a8e823f45e6a768c447cb268796ffd6ed9b580749e83df892da5f2777ed",
-      "bytes": 23591446,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-mortaio-magmatico-rarity-e.webp",
+      "sha256": "ed6b8a2ac20aacbabdaaa2cdb3e76e8a38497d3cb970af629c94ae217159fb7e",
+      "bytes": 1647068,
       "dimensions": [
         3072,
         4608
@@ -1289,6 +1295,12 @@
       "robotAttack": {
         "baseSha256": "307d287845bf074cabef6f2a3acd009f15062c53f91c6954acfc34fb435b6d43",
         "frontSha256": "ed6b8a2ac20aacbabdaaa2cdb3e76e8a38497d3cb970af629c94ae217159fb7e"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico-rarity-e.png",
+        "bytes": 23591446,
+        "sha256": "ac488a8e823f45e6a768c447cb268796ffd6ed9b580749e83df892da5f2777ed",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1297,9 +1309,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "magmatic-mortar",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico-rarity-l.png",
-      "sha256": "3821e0f2c622f25d17dc0c161ee9fb7e103f5d7869c1770ebdfb70a3fd9e0f1c",
-      "bytes": 25379845,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-mortaio-magmatico-rarity-l.webp",
+      "sha256": "112b246fc72033fb1fe07c72cd6689111dee021d919045ad48947aa6ae08ffd4",
+      "bytes": 2031770,
       "dimensions": [
         3072,
         4608
@@ -1310,6 +1322,12 @@
       "robotAttack": {
         "baseSha256": "987a4bd3ed1654f8b743e4115179dec700358bb836872bf44cfcfe6c75cee45c",
         "frontSha256": "112b246fc72033fb1fe07c72cd6689111dee021d919045ad48947aa6ae08ffd4"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-mortaio-magmatico-rarity-l.png",
+        "bytes": 25379845,
+        "sha256": "3821e0f2c622f25d17dc0c161ee9fb7e103f5d7869c1770ebdfb70a3fd9e0f1c",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1318,9 +1336,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "rotating-incinerator",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-inceneritore-rotante.png",
-      "sha256": "ad16e1ed415bdc99480e5d533cd834b4b68e677f27d7785a14c28c49a1a76e63",
-      "bytes": 25083774,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-inceneritore-rotante.webp",
+      "sha256": "ddbce65228f3321c5072499ed7ef285cd6119c203e57bd411e0349e3ec42499e",
+      "bytes": 1788750,
       "dimensions": [
         3072,
         4608
@@ -1331,6 +1349,12 @@
       "robotAttack": {
         "baseSha256": "49d4f139408e809b207c1b588147d2d64a5ba4c933a917ea94aa91294c6a0f2c",
         "frontSha256": "ddbce65228f3321c5072499ed7ef285cd6119c203e57bd411e0349e3ec42499e"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-inceneritore-rotante.png",
+        "bytes": 25083774,
+        "sha256": "ad16e1ed415bdc99480e5d533cd834b4b68e677f27d7785a14c28c49a1a76e63",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1339,9 +1363,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "rotating-incinerator",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-inceneritore-rotante-rarity-l.png",
-      "sha256": "44142b9930efb505bc5b8b1fa48148024ed3737deb2f9f4d3ad2c140461f70a2",
-      "bytes": 26647896,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-inceneritore-rotante-rarity-l.webp",
+      "sha256": "05300501b710d25348e9729844639d328f7b74c088668f67823115aaf4af6e7f",
+      "bytes": 2005366,
       "dimensions": [
         3072,
         4608
@@ -1352,6 +1376,12 @@
       "robotAttack": {
         "baseSha256": "87f5abdbdf2c565140df376d824682cdc0a56a81410fc130b4c8078291de4e4d",
         "frontSha256": "05300501b710d25348e9729844639d328f7b74c088668f67823115aaf4af6e7f"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-inceneritore-rotante-rarity-l.png",
+        "bytes": 26647896,
+        "sha256": "44142b9930efb505bc5b8b1fa48148024ed3737deb2f9f4d3ad2c140461f70a2",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1360,9 +1390,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "binary-overload-plasma",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-sistema-binario.png",
-      "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
-      "bytes": 14963720,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-sistema-binario.webp",
+      "sha256": "1ac438e330120d85920f01ab06f2fb4137051359e1bf353bab08f42721b65ab2",
+      "bytes": 1928666,
       "dimensions": [
         3072,
         4608
@@ -1373,6 +1403,12 @@
       "robotAttack": {
         "baseSha256": "a5b9adaaa76701b2886793d0feb5ab9c78adb06e4095789dfa63d19cb25605a0",
         "frontSha256": "1ac438e330120d85920f01ab06f2fb4137051359e1bf353bab08f42721b65ab2"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-sistema-binario.png",
+        "bytes": 14963720,
+        "sha256": "bfbd0a8f437540e0f7f15526edfddb5b2619635549022eb3f280fa4d8baac5fe",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1381,9 +1417,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "thermophagic-needle",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico.png",
-      "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
-      "bytes": 13968754,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-accoppiatore-termofagico.webp",
+      "sha256": "654ffc255266612bf3eb73edd5c646bfe081901169a00445a0760b0569156a59",
+      "bytes": 1558840,
       "dimensions": [
         3072,
         4608
@@ -1394,6 +1430,12 @@
       "robotAttack": {
         "baseSha256": "0424f918165174851a53ba554b19fe69982940dbefb79051525ec0f5c3df4b47",
         "frontSha256": "654ffc255266612bf3eb73edd5c646bfe081901169a00445a0760b0569156a59"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico.png",
+        "bytes": 13968754,
+        "sha256": "707cd94208420a4954544c20a82e3f1f2d0a20bf44270b65e44dd318fab7bc8c",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1402,9 +1444,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "thermophagic-needle",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
-      "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
-      "bytes": 14954384,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.webp",
+      "sha256": "a94ab5e3f5bde6110533e2db08b4f472b9e7cd96cc725247b5d3116099c82567",
+      "bytes": 1738604,
       "dimensions": [
         3072,
         4608
@@ -1415,6 +1457,12 @@
       "robotAttack": {
         "baseSha256": "7fa7aaa777ae5d76892448c55e645f27e30d31083f6512c18df3a2e0515e44de",
         "frontSha256": "a94ab5e3f5bde6110533e2db08b4f472b9e7cd96cc725247b5d3116099c82567"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-accoppiatore-termofagico-rarity-l.png",
+        "bytes": 14954384,
+        "sha256": "3df156f63b553277e28494ccf486a09b265f4f46a6e24b3913f28328016f7438",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1423,9 +1471,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "crucible-shell",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo.png",
-      "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
-      "bytes": 13925974,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo.webp",
+      "sha256": "d660918985dab63eecd9f8a3a5d839b276bf1faed8f87d6a3b6bff23ad4609f6",
+      "bytes": 1757352,
       "dimensions": [
         3072,
         4608
@@ -1436,6 +1484,12 @@
       "robotAttack": {
         "baseSha256": "9f088163fc2fae15e0f064ab6f33d57c198be154a4050b51f139305a08060f88",
         "frontSha256": "d660918985dab63eecd9f8a3a5d839b276bf1faed8f87d6a3b6bff23ad4609f6"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo.png",
+        "bytes": 13925974,
+        "sha256": "d497b6e377f5867d84b72dce574d949d5c6c2c179619bdc0ef0e5db1374ef6b9",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1444,9 +1498,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "crucible-shell",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
-      "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
-      "bytes": 13787143,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-e.webp",
+      "sha256": "5fb3ef52bc6236b94e39f29d9d04cf10a6adb4a611913477d5d06bd0dffb7569",
+      "bytes": 1679512,
       "dimensions": [
         3072,
         4608
@@ -1457,6 +1511,12 @@
       "robotAttack": {
         "baseSha256": "c21ecf2db8c23d4ef11a42888b6d39a8dbe12caa56adf664bbab98b229cce09a",
         "frontSha256": "5fb3ef52bc6236b94e39f29d9d04cf10a6adb4a611913477d5d06bd0dffb7569"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-e.png",
+        "bytes": 13787143,
+        "sha256": "f7e44731fcef134ec8e32334fcc475b54edca5b4cc683138b561a4feef15b72b",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1465,9 +1525,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "crucible-shell",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
-      "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
-      "bytes": 15249781,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-obice-crogiolo-rarity-l.webp",
+      "sha256": "7a0482988fbc339d05e17c34f2d04324f3d9b068b1a22e52b8d183bb1278eaa9",
+      "bytes": 1901246,
       "dimensions": [
         3072,
         4608
@@ -1478,6 +1538,12 @@
       "robotAttack": {
         "baseSha256": "7297ffb6d517eebf1610bc1deb7e2ead2fbf086f391651eb84c360985014fff5",
         "frontSha256": "7a0482988fbc339d05e17c34f2d04324f3d9b068b1a22e52b8d183bb1278eaa9"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-obice-crogiolo-rarity-l.png",
+        "bytes": 15249781,
+        "sha256": "dae6ea2a10a54ee5d934f4b276d7e5faa6be6d984db37f56fd9a93a16eeba3f3",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1486,9 +1552,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "thermal-triple-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli.png",
-      "sha256": "3e71325c722b0dbdc9cc9614d29241208a88852865a6096aa347db93fd613cf0",
-      "bytes": 12116170,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-batteria-tre-ugelli.webp",
+      "sha256": "b78bd55f73aec6d9955976206022f3440034bfa84601deff7c2eeb14e465ad86",
+      "bytes": 1598150,
       "dimensions": [
         3072,
         4608
@@ -1498,6 +1564,12 @@
       "robotAttack": {
         "baseSha256": "ab3d6ad5019f2d61421477ac0c9ca0d86ba0a5537d1085a5fa76932ff3175068",
         "frontSha256": "b78bd55f73aec6d9955976206022f3440034bfa84601deff7c2eeb14e465ad86"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli.png",
+        "bytes": 12116170,
+        "sha256": "3e71325c722b0dbdc9cc9614d29241208a88852865a6096aa347db93fd613cf0",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1506,9 +1578,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "thermal-triple-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-e.png",
-      "sha256": "7772aa62153de9c5e1c1f53e704b406a2f6646f181e0c786c05e214d47790945",
-      "bytes": 12995223,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-batteria-tre-ugelli-rarity-e.webp",
+      "sha256": "e59025bec996d1392369efb66a92497be8b6d338d19b0b948bc1a7cafff6b08b",
+      "bytes": 1499784,
       "dimensions": [
         3072,
         4608
@@ -1518,6 +1590,12 @@
       "robotAttack": {
         "baseSha256": "89366ab0c656fecdb60128dac2fd9bbe45fb610725f85dd3d47099e2ddfbd24e",
         "frontSha256": "e59025bec996d1392369efb66a92497be8b6d338d19b0b948bc1a7cafff6b08b"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-e.png",
+        "bytes": 12995223,
+        "sha256": "7772aa62153de9c5e1c1f53e704b406a2f6646f181e0c786c05e214d47790945",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1526,9 +1604,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "thermal-triple-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-l.png",
-      "sha256": "eb1e4a7b8b64bc13cddf1f58632c3bdcf906e76003079332d0a37c8792df5302",
-      "bytes": 14631985,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-batteria-tre-ugelli-rarity-l.webp",
+      "sha256": "2d60f33b0bced6de1a7e4b636b8387be562ac93a530fc11dd1bb6e2b5a763478",
+      "bytes": 1779914,
       "dimensions": [
         3072,
         4608
@@ -1538,6 +1616,12 @@
       "robotAttack": {
         "baseSha256": "0fb577d3510e6bee3d785e7847ddb3bd2c1aa23db90aee54c5a703125cacbb5b",
         "frontSha256": "2d60f33b0bced6de1a7e4b636b8387be562ac93a530fc11dd1bb6e2b5a763478"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-batteria-tre-ugelli-rarity-l.png",
+        "bytes": 14631985,
+        "sha256": "eb1e4a7b8b64bc13cddf1f58632c3bdcf906e76003079332d0a37c8792df5302",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1546,9 +1630,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "pyroballistic-spindle",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico.png",
-      "sha256": "93e89c32b99b65bce908a719040e0cbca9c0fec6d068b28cdacb3843a1f50396",
-      "bytes": 13587449,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-condensatore-pirobalistico.webp",
+      "sha256": "46a66c1b468a14cd0a52ea27a55261c06b14cf606e7444117b5829e6df730f0a",
+      "bytes": 1774622,
       "dimensions": [
         3072,
         4608
@@ -1558,6 +1642,12 @@
       "robotAttack": {
         "baseSha256": "94a06121255db9cbb0cffbb10c04fc16a7ea69c3a8473f10fd9012070aaa6a34",
         "frontSha256": "46a66c1b468a14cd0a52ea27a55261c06b14cf606e7444117b5829e6df730f0a"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico.png",
+        "bytes": 13587449,
+        "sha256": "93e89c32b99b65bce908a719040e0cbca9c0fec6d068b28cdacb3843a1f50396",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1566,9 +1656,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "pyroballistic-spindle",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-e.png",
-      "sha256": "dfc7ae205812a9d26dbbe601f039ad04e362afeb8e1b595620f399672edd1a65",
-      "bytes": 13890692,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-condensatore-pirobalistico-rarity-e.webp",
+      "sha256": "cd07b13551f98701ad46eaac36ae1b03b42485253d44ec256602559670b80632",
+      "bytes": 1648808,
       "dimensions": [
         3072,
         4608
@@ -1578,6 +1668,12 @@
       "robotAttack": {
         "baseSha256": "0c47bf287509c6639af9262f2d0dcdfa5d1021513845e001dcfea13d74768adc",
         "frontSha256": "cd07b13551f98701ad46eaac36ae1b03b42485253d44ec256602559670b80632"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-e.png",
+        "bytes": 13890692,
+        "sha256": "dfc7ae205812a9d26dbbe601f039ad04e362afeb8e1b595620f399672edd1a65",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1586,9 +1682,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "pyroballistic-spindle",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-l.png",
-      "sha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
-      "bytes": 15292050,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-condensatore-pirobalistico-rarity-l.webp",
+      "sha256": "23a196c3500399e650bde6c5c7c4112edafdaa34610bdb98ff12cbda138ee33b",
+      "bytes": 1960684,
       "dimensions": [
         3072,
         4608
@@ -1598,6 +1694,12 @@
       "robotAttack": {
         "baseSha256": "2813f6d7e337968735ade9ee6c24fffe19cca780241f9ce472343384a6b3ca65",
         "frontSha256": "23a196c3500399e650bde6c5c7c4112edafdaa34610bdb98ff12cbda138ee33b"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-condensatore-pirobalistico-rarity-l.png",
+        "bytes": 15292050,
+        "sha256": "cdfcc8e7ee759e401ebc623e1e8b01136406b610f4d565ebcdd428375a725ccd",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1606,9 +1708,9 @@
       "rarity": "Comune",
       "elementId": "plasma",
       "kind": "continuous-fire-curtain",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio.png",
-      "bytes": 11784149,
-      "sha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-lanciafiamme-ventaglio.webp",
+      "bytes": 1226720,
+      "sha256": "a3283ee3e75534fdbc02707d92d6349619c435197e1a8e2ab3d1d561a780f409",
       "dimensions": [
         3072,
         4608
@@ -1620,6 +1722,12 @@
       "robotAttack": {
         "baseSha256": "ab6ce293b60e286470011647ec1f6ee2d68c6ece24f2f76a57108d044567c6d7",
         "frontSha256": "a3283ee3e75534fdbc02707d92d6349619c435197e1a8e2ab3d1d561a780f409"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio.png",
+        "bytes": 11784149,
+        "sha256": "6b3ba39ef5af03523b5cb1da3e383c4bb55630c210499a7c3435b672e40513f4",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1628,9 +1736,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "continuous-fire-curtain",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r.png",
-      "bytes": 12136128,
-      "sha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r.webp",
+      "bytes": 1350404,
+      "sha256": "c177874c18a043f14b07e959aae8a3122c4ed59083681f0543d422b63b22643e",
       "dimensions": [
         3072,
         4608
@@ -1642,6 +1750,12 @@
       "robotAttack": {
         "baseSha256": "0fee2b19d29fb07f123d85c91612b69e13f095e97c291fc0bf4226522d559a47",
         "frontSha256": "c177874c18a043f14b07e959aae8a3122c4ed59083681f0543d422b63b22643e"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r.png",
+        "bytes": 12136128,
+        "sha256": "8b838b11a1684e46411813d2578256d852eb899502c36252a96e2befe5a0cb48",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1650,9 +1764,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "continuous-fire-curtain",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e.png",
-      "bytes": 12592488,
-      "sha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e.webp",
+      "bytes": 1339302,
+      "sha256": "b86854cc3cfac6be419b65ac068def19dcfaa30d18df11e275e9087ae86c1d7d",
       "dimensions": [
         3072,
         4608
@@ -1664,6 +1778,12 @@
       "robotAttack": {
         "baseSha256": "16e41f6ac1e1f9a3d3a685a4e90f5217b1d3cc8a28ec9408962b5e4da1e36ec1",
         "frontSha256": "b86854cc3cfac6be419b65ac068def19dcfaa30d18df11e275e9087ae86c1d7d"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e.png",
+        "bytes": 12592488,
+        "sha256": "6bf81d30944cdf8c7d062c725ebd586038dfb1d840efacfe6b93de9eeb5d8210",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1672,9 +1792,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "continuous-fire-curtain",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l.png",
-      "bytes": 13879606,
-      "sha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l.webp",
+      "bytes": 1585732,
+      "sha256": "b6136e4ebec6a80b1d29635029870de909298ee873a002d3a15336af0d314013",
       "dimensions": [
         3072,
         4608
@@ -1686,6 +1806,12 @@
       "robotAttack": {
         "baseSha256": "16102bdc5879e50c706ba66db01ca9f58e26eb540544d840017b45f68f35c89b",
         "frontSha256": "b6136e4ebec6a80b1d29635029870de909298ee873a002d3a15336af0d314013"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l.png",
+        "bytes": 13879606,
+        "sha256": "a6b44b72cd482002d5aff75e28b4bbb13205fe2ea2f117494a4b8c35d5bf7d6d",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1694,9 +1820,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "hollow-fire-vortex",
-      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma.png",
-      "bytes": 12449332,
-      "sha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-memory-plasma.webp",
+      "bytes": 1916352,
+      "sha256": "ffb0f913dbbc1efd3d759a6fb6204c2c676c10da000c40c5badf66724e630bac",
       "dimensions": [
         3072,
         4608
@@ -1708,6 +1834,12 @@
       "robotAttack": {
         "baseSha256": "af5c2d67a00402e1d64badee4f9280d4e6dde4ad149bf0c6b4650ebec2f9c89a",
         "frontSha256": "ffb0f913dbbc1efd3d759a6fb6204c2c676c10da000c40c5badf66724e630bac"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma.png",
+        "bytes": 12449332,
+        "sha256": "0f27c9f4ed52b3dcf899a7dfb9eac565ff42610d94d7c387c6c401b11139604f",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1716,9 +1848,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "hollow-fire-vortex",
-      "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l.png",
-      "bytes": 13702338,
-      "sha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-memory-plasma-rarity-l.webp",
+      "bytes": 2178666,
+      "sha256": "eb7fafd7a4aa0b085db138ca24227066424c2ce49638c1db708d3bc206ed7634",
       "dimensions": [
         3072,
         4608
@@ -1730,6 +1862,12 @@
       "robotAttack": {
         "baseSha256": "88e5f1f48e985ab432c425127a81d09fbfe53efac12bb132eb4423d71366b635",
         "frontSha256": "eb7fafd7a4aa0b085db138ca24227066424c2ce49638c1db708d3bc206ed7634"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-memory-plasma-rarity-l.png",
+        "bytes": 13702338,
+        "sha256": "3185eb5a21beca9b55b2df9c0eb7833ee9288ad52b8c14132e2a3ee7c96b6c65",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1738,9 +1876,9 @@
       "rarity": "Comune",
       "elementId": "plasma",
       "kind": "incandescent-core-orb",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo.png",
-      "sha256": "ed975dfb602764202030cb9bea2251180fbf5be9282ac0a099da909b56b62f8d",
-      "bytes": 11487490,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-plasma-nucleo.webp",
+      "sha256": "5976b011ed31468a39d264b4bc9b0b97f234aaf3451807bfed8b21774edda4a5",
+      "bytes": 1353096,
       "dimensions": [
         3072,
         4608
@@ -1748,6 +1886,12 @@
       "robotAttack": {
         "baseSha256": "affea1c037ea1149285398a7b0d7411360d17f77721b7a88d5edaea16504c41c",
         "frontSha256": "5976b011ed31468a39d264b4bc9b0b97f234aaf3451807bfed8b21774edda4a5"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo.png",
+        "bytes": 11487490,
+        "sha256": "ed975dfb602764202030cb9bea2251180fbf5be9282ac0a099da909b56b62f8d",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1756,9 +1900,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "incandescent-core-orb",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-r.png",
-      "sha256": "6666bbb203c43ce2e78b0f001142e4426018875c1b0f7e78e16b6c916004e462",
-      "bytes": 11802350,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-plasma-nucleo-rarity-r.webp",
+      "sha256": "c966395179cf7b10506a69b7f8139af51149623fb88fd4dc8d318b5eb8021c06",
+      "bytes": 1473306,
       "dimensions": [
         3072,
         4608
@@ -1766,6 +1910,12 @@
       "robotAttack": {
         "baseSha256": "69e89a5f2d7c03fb9be736b7d19e0ca64796b792e20218cc75500c34a0d65ca9",
         "frontSha256": "c966395179cf7b10506a69b7f8139af51149623fb88fd4dc8d318b5eb8021c06"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-r.png",
+        "bytes": 11802350,
+        "sha256": "6666bbb203c43ce2e78b0f001142e4426018875c1b0f7e78e16b6c916004e462",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1774,9 +1924,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "incandescent-core-orb",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-e.png",
-      "sha256": "bcf3344f56a166c79745dce3dfec208291cb097bfb7f00093f589253d8cc013c",
-      "bytes": 12285596,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-plasma-nucleo-rarity-e.webp",
+      "sha256": "be0c0c5eef411c56dd35fa1c9b80c67bb3415d0ce71d79a8357281afd49f5f7f",
+      "bytes": 1420878,
       "dimensions": [
         3072,
         4608
@@ -1784,6 +1934,12 @@
       "robotAttack": {
         "baseSha256": "69a603ab3144daaac303cdb1ab8e0af06cff82899139eb7ae3500033fd7533e7",
         "frontSha256": "be0c0c5eef411c56dd35fa1c9b80c67bb3415d0ce71d79a8357281afd49f5f7f"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-e.png",
+        "bytes": 12285596,
+        "sha256": "bcf3344f56a166c79745dce3dfec208291cb097bfb7f00093f589253d8cc013c",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1792,9 +1948,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "incandescent-core-orb",
-      "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-l.png",
-      "sha256": "d3e31b0d540eed918961e2df30410f3449e21ce378272b291ec52ffc0d79fadf",
-      "bytes": 13496484,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-confirmed-plasma-nucleo-rarity-l.webp",
+      "sha256": "014f5369dab59b6003e31950be5124af6ce5936299cfab2be1bfe25556d60044",
+      "bytes": 1613070,
       "dimensions": [
         3072,
         4608
@@ -1802,6 +1958,12 @@
       "robotAttack": {
         "baseSha256": "a58255d6aa69a9fb5defbea60c40d08a25311b6f40331c0eb3de5bf7397e181d",
         "frontSha256": "014f5369dab59b6003e31950be5124af6ce5936299cfab2be1bfe25556d60044"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-confirmed-plasma-nucleo-rarity-l.png",
+        "bytes": 13496484,
+        "sha256": "d3e31b0d540eed918961e2df30410f3449e21ce378272b291ec52ffc0d79fadf",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1810,9 +1972,9 @@
       "rarity": "Rara",
       "elementId": "plasma",
       "kind": "pyroclastic-targeting-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica.png",
-      "sha256": "9e5e320842a7ba759ec64653609e8371473781a7ded5d938fd6e6c97b5364ec3",
-      "bytes": 12083327,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-torretta-piroclastica.webp",
+      "sha256": "68b1e2da279f1330b5d8bd3d184f8c306a7f2453abbdfd794e0bd1e1e5c953e7",
+      "bytes": 1862218,
       "dimensions": [
         3072,
         4608
@@ -1820,6 +1982,12 @@
       "robotAttack": {
         "baseSha256": "65eff7a2ebfd3c57d4e7f15fe0acf635a6ce0731de161bc5c9c592870333ecbb",
         "frontSha256": "68b1e2da279f1330b5d8bd3d184f8c306a7f2453abbdfd794e0bd1e1e5c953e7"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica.png",
+        "bytes": 12083327,
+        "sha256": "9e5e320842a7ba759ec64653609e8371473781a7ded5d938fd6e6c97b5364ec3",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1828,9 +1996,9 @@
       "rarity": "Epica",
       "elementId": "plasma",
       "kind": "pyroclastic-targeting-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e.png",
-      "sha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
-      "bytes": 12490505,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-torretta-piroclastica-rarity-e.webp",
+      "sha256": "a762cce94df751bd8a28a32a1660a568c4d21e99fe40f49e8d9d69750e9059ab",
+      "bytes": 1759546,
       "dimensions": [
         3072,
         4608
@@ -1838,6 +2006,12 @@
       "robotAttack": {
         "baseSha256": "c89796ab5c37ceea861adf069d2f8f2f12f3c823a042a0bee50031b6fd5aa71e",
         "frontSha256": "a762cce94df751bd8a28a32a1660a568c4d21e99fe40f49e8d9d69750e9059ab"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-e.png",
+        "bytes": 12490505,
+        "sha256": "cbd462edbce58c602fe164584f533969283a232d3dae46dddf5d108d71320baa",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {
@@ -1846,9 +2020,9 @@
       "rarity": "Leggendaria",
       "elementId": "plasma",
       "kind": "pyroclastic-targeting-bolt",
-      "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-l.png",
-      "sha256": "da711d5681fc92015f1356d4cb94009dcee185b0d941acbd9974c7be4e09e111",
-      "bytes": 13935911,
+      "path": "public/assets/fleet-weapon-fronts/robot-attack/weapon-designed-plasma-torretta-piroclastica-rarity-l.webp",
+      "sha256": "11bf201607bc3a07db267be286fcf2f617c88f5b15c57b2e5cda0c958e502a26",
+      "bytes": 2037902,
       "dimensions": [
         3072,
         4608
@@ -1856,6 +2030,12 @@
       "robotAttack": {
         "baseSha256": "ca08431784a6618f0142fea8c8df93769e7fe010db82a642df2c6e4347f01a54",
         "frontSha256": "11bf201607bc3a07db267be286fcf2f617c88f5b15c57b2e5cda0c958e502a26"
+      },
+      "legacyAsset": {
+        "path": "public/assets/fleet-weapon-fronts/weapon-designed-plasma-torretta-piroclastica-rarity-l.png",
+        "bytes": 13935911,
+        "sha256": "da711d5681fc92015f1356d4cb94009dcee185b0d941acbd9974c7be4e09e111",
+        "archiveRef": "archive-before-cleanup-20261210"
       }
     },
     {

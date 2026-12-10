@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {card,cardDisplayFacePath} from './fleetNext/rules.js';
+import {card,cardFacePath,cardDisplayFacePath} from './fleetNext/rules.js';
 import {weaponEnergyContributions} from './fleetNext/weaponEnergyFeedback.js';
 import {weaponEffectProfile,fleetWeaponProjectiles} from './maglioBattleVisuals.js';
 import {probeHammerSoundPlan} from './probeHammerAudio.js';
@@ -18,15 +18,20 @@ import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
 
 const integration=JSON.parse(readFileSync(new URL('./fleetNext/approvedWeaponIntegration.json',import.meta.url),'utf8'));
 const order={cards:[0],targetKind:'part',targetId:'weapons',partId:'weapons'};
-test('The 76 active fronts are verified native RGBA files, including the confirmed Ganasce revision',()=>{
- assert.equal(integration.cards.length,82);
+test('All 310 active Robot Attack fronts and bases match the approved WebP registry',()=>{
+ assert.equal(integration.cards.length,310);
  assert.equal(integration.cards.filter(c=>c.elementId==='ionic').length,31);
  for(const c of integration.cards){
-  assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id)||'/'+c.path.replace(/^public\//,''));
-  const png=readFileSync(c.path);
-  assert.equal(png.length,c.bytes,c.id);
-  assert.equal(createHash('sha256').update(png).digest('hex'),c.sha256,c.id);
-  assert.equal(png.readUInt32BE(16),3072);assert.equal(png.readUInt32BE(20),4608);assert.equal(png[25],6);
+  assert.ok(c.robotAttack,c.id);
+  const front=cardFacePath(c.id),base=cardDisplayFacePath(c.id);
+  assert.equal(front,'/assets/fleet-weapon-fronts/robot-attack/'+c.id+'.webp');
+  assert.equal(base,cardTextBasePath(c.id));
+  assert.equal(base,'/assets/fleet-weapon-fronts/robot-attack/'+c.id+'-text-base.webp');
+  for(const [url,digest] of [[front,c.robotAttack.frontSha256],[base,c.robotAttack.baseSha256]]){
+   const image=readFileSync('public'+url);
+   assert.equal(image.toString('ascii',8,12),'WEBP',c.id);
+   assert.equal(createHash('sha256').update(image).digest('hex'),digest,c.id);
+  }
  }
 });
 test('All 31 Fulmine variants use their own approved family, rarity and complete audio sequence',()=>{

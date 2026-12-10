@@ -1,3 +1,4 @@
+import {assertFireRobotAttackAssets} from '../scripts/fireRobotAttackAssetAssertions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -23,9 +24,9 @@ function run(c,{who='A',slot=0,supports=false,ownStage=1,batchMode='normal',ener
  const r=resolvePreparedFleetTurn(b,who,{cards:ownStage===1?[0]:[],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'},1000);
  assert.ok(r.ok,r.reason);return {...r,before:b,shots:fleetWeaponProjectiles(r.events).filter(s=>s.cardId===c.id)};
 }
-test('Five archived Fire fronts and five no-text bases are exact native RGBA originals with separate EN/IT SVGs',()=>{
+test('Five Fire variants retain their approved active Robot Attack fronts and bases with separate EN/IT SVGs',()=>{
  const m=JSON.parse(readFileSync('asset-sources/card-text/lotto-giudizio-fuoco/manifest.json'));assert.equal(m.cards.length,5);assert.equal(m.approvalQuote,'procedi');assert.equal(m.artworkRegenerated,false);
- for(const c of m.cards){const base=readFileSync(c.path),front=readFileSync('public/assets/fleet-weapon-fronts/'+c.id+'.png');assert.equal(hash(base),c.sha256);assert.equal(hash(front),c.approvedFrontSha256);assert.deepEqual([base.readUInt32BE(16),base.readUInt32BE(20),base[25]],[3072,4608,6]);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));
+ for(const c of m.cards){assertFireRobotAttackAssets(c.id,c.approvedFrontSha256);assert.equal(cardDisplayFacePath(c.id),cardTextBasePath(c.id));
   for(const lang of ['en','it']){assert.equal(cardTextFields(c.id,lang).length,18);assert.equal(cardTextSvg(batchWeaponVariant(c.id),lang).replace('>ROBOT ATTACK<',lang==='en'?'>WEAPON<':'>ARMA<'),readFileSync('asset-sources/card-text/lotto-giudizio-fuoco/'+lang+'/'+c.id+'.svg','utf8'));assert.match(cardTextSvgContents(c.id,lang,'unique'),/card-text-unique-material/);}
   assert.ok(localizedCardText(card(c.id),'en').description.length>50);
  }
