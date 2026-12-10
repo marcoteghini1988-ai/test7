@@ -34,5 +34,14 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato e documentato; topologia precisa delle isole, modelli, animazioni, collegamento e collaudo da realizzare. Quantità dei bauli e ricompense da definire.
 
-## Altri 10 territori
+## Fuoco — Vulcano esplorabile (concept approvato)
+
+- Entrata cinematografica nel cratere di un vulcano, senza avatar. Percorsi touch ramificati all'interno: tunnel incandescenti, grotte, ponti sospesi sopra la lava; la camera attraversa fisicamente i passaggi scelti.
+- Distribuire i nove sfidanti canonici e i bauli di ricompensa tra le diramazioni; ritorno agli incroci disponibile. Stesso criterio di progressione dell'Acqua, ambientazione e attraversamento distinti.
+- Solo dopo nove vittorie uniche si apre una parete rocciosa nel cuore del vulcano, rivelando l'arena boss, prima invisibile. Il boss si sfida con un tap e lo sblocco persiste.
+- Nessuna modifica alle regole battaglia, ricompense o economia approvate. Collaudo: tutti gli incontri raggiungibili, bauli non necessari allo sblocco, arena nascosta a 0–8 vittorie, passaggio disponibile a 9/9 e dopo il ritorno.
+
+**Stato:** concept approvato; struttura 3D, percorsi, animazioni, collegamento e collaudo da realizzare.
+
+## Altri 9 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
