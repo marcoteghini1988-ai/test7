@@ -1,3 +1,4 @@
+import HeliosCampaignMap from './overhaul/HeliosCampaignMap.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playSound } from './audio';
 import { SUIT_SIGNS } from './fleetNext/shipCore.js';
@@ -217,7 +218,7 @@ export default function ExplorationHome({
 
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || menuOpen || activePlace) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || menuOpen || activePlace || document.querySelector('.helios-campaign-map[open]')) return;
       const direction = {
         ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
         ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
@@ -298,9 +299,10 @@ export default function ExplorationHome({
             <h1>{t.subtitle}</h1>
             <span className="exploration-goal">{t.goal}</span>
           </div>
-          <button type="button" className="exploration-menu-button" onClick={() => setMenuOpen(true)} aria-label={t.menu}>
-            <span aria-hidden="true">☷</span> {t.map}
-          </button>
+          <div style={{display:'flex',gap:5,pointerEvents:'auto'}}>
+            <HeliosCampaignMap locale={locale} onCampaign={()=>openAction('onOpenAdventure')}/>
+            <button type="button" className="exploration-menu-button" onClick={() => setMenuOpen(true)} aria-label={t.menu}><span aria-hidden="true">☷</span></button>
+          </div>
         </header>
 
         <div className="exploration-bottom-bar">

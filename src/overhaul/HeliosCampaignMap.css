@@ -1,0 +1,9 @@
+.helios-campaign-map{position:fixed;inset:0;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);max-width:none;max-height:none;margin:auto;border:0;padding:0;background:#15140ded;color:#fff0d1;overflow:hidden;font-family:Georgia,serif;box-sizing:border-box}
+.helios-campaign-map[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.helios-campaign-map::backdrop{background:#080806d9}
+.helios-map-sheet{position:relative;flex:none;width:min(93%,calc(var(--ratio,.65) * 81dvh));aspect-ratio:var(--ratio,.65)}
+.helios-map-sheet img{display:block;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.helios-map-roller{position:absolute;left:-4%;top:-10%;width:108%;height:120%;pointer-events:none}
+.helios-map-actions{display:flex;gap:10px;align-items:center;justify-content:center}
+.helios-map-actions button{min-height:44px;padding:8px 16px;border:1px solid #d9bd86;border-radius:10px;background:#392a18;color:#fff0d1;font:700 15px Georgia,serif}
+.helios-map-error{position:absolute;right:12px;top:65px;color:#fff0d1;background:#381719;padding:8px;border-radius:5px}

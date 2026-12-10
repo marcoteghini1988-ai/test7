@@ -224,3 +224,5 @@ I seguenti nomi sono stati reperiti nella Libreria del proprietario e/o negli ar
 7. Collaudo finale completo del gioco e su smartphone; solo dopo preparazione pubblicazione Play Store.
 
 **Regola di manutenzione di questo documento:** aggiornare lo stato di ciascun blocco alla conclusione verificata della fase, con commit o riferimento all'archivio e prova concreta; distinguere approvato, prodotto, integrato, collaudato. Non cancellare la precedente scaletta né alterare i requisiti senza esplicita decisione dell'autore.
+
+**Aggiornamento 10 dicembre — pergamena dalla Home ufficiale:** l’illustrazione approvata delle dodici arene e il renderer di srotolamento già presenti sotto `public/world2475/scripts/overhaul/` sono collegati al pulsante Mappa della Home principale senza duplicare asset. La mappa conserva il dodicesimo limite, non svela il tredicesimo luogo e apre l’accesso alla campagna esistente; il collegamento individuale delle dodici arene e il passaggio alla nuova Home 3D fissa restano aperti.
