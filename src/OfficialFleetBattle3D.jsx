@@ -1,3 +1,5 @@
+import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
+import {escortRarity} from './fleetNext/risanestro.js';
 import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
 import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
 import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
@@ -177,6 +179,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const vessel=useMemo(()=>newVessel(mother.id,mother.level),[mother.id,mother.level]);
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
  const npc=campaignEncounterMotherById(mother.id);
+ const modelRarity=mother.rarita||unit.motherCardRarity||nativeMotherRarity(mother.id);
+ const authoredMother=hasOfficialMachineModel('mother',mother.id,modelRarity);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
  const currentImpact=impact?.escortDamage>0||impact?.machineDamage>0?null:fleetImpactVisual(impact);
  const projection=hologramDisplayEscorts(unit,ply);
@@ -197,7 +201,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
-   {npc&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={npc.rarity} side={side} name={npc.nameIt}/>}
+   {(npc||authoredMother)&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
@@ -211,6 +215,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    const linked=escort.linked!==false;
    const counterSubmerged=unit.defenses?.some(d=>d.counterFamily==='D08'&&d.targetId===escort.id&&(d.untilPly==null||d.untilPly>ply));
    const fusionModel=escort.fused&&escort.fusionModelIds?.find(id=>id!==escort.shipModelId);
+   const modelId=escort.shipModelId||escort.originShipId,modelRarity=escortRarity(escort)||nativeMotherRarity(modelId);
+   const authoredSupport=!escort.fused&&!escort.counterClone&&hasOfficialMachineModel('support',modelId,modelRarity);
    const signature=FLEET_ELEMENTS[escort.element];
    const weaknesses=signature?.weakTo?.map(id=>FLEET_ELEMENTS[id].name).join(' e ');
    return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" data-counter-clone={escort.counterClone?'true':undefined} className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
@@ -252,6 +258,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
      </svg>}
     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
      alt={cardTextName(escort)} draggable={false}/>
+    {authoredSupport&&activeEscort(escort)&&<Fleet3DModelSlot kind="support" id={modelId} rarity={modelRarity} side={side} name={cardTextName(escort)}/>}
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
     {!escort.fusionPairCardId&&<ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
@@ -760,11 +767,12 @@ export default function OfficialFleetBattle3D({
    }
    const item=phases[i],flow=fleetResolutionSequence(item.events,item.selected,battle,result);
    const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
-   setLastFx({counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+   const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{const el=document.querySelector('[data-fleet-side="'+w+'"] .official-mother .fleet3d-model-slot[data-model3d="ready"]');try{return JSON.parse(el?.dataset.emissionPoints||'[]').length>0;}catch{return false;}});
+   setLastFx({modelGeneratorSides,counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
-   const prebossShot=item.events.some(e=>e.kind==='generator-shot'&&campaignEncounterMotherById(battle.sides[e.who]?.ships?.[0]?.id));
-   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,prebossShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration)));
+   const modelShot=item.events.some(e=>{if(e.kind!=='generator-shot')return false;const own=battle.sides[e.who],m=own?.ships?.[0];return campaignEncounterMotherById(m?.id)||hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity);});
+   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,modelShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration)));
   }
   nextPhase(0);
  }
@@ -1356,7 +1364,7 @@ export default function OfficialFleetBattle3D({
      if(protectors.length&&!directBypass&&id!==routePartId){setMessage('Prima elimina i supporti e le macchine, oppure gioca Aggiramento.');return;}
      setSelectedVital(id);setMessage('');chooseImmediateTarget({kind:'part',id});
     }}}
-    impact={resolving&&!lastFx?.lightActions?.some(a=>a.who==='A')&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
+    impact={resolving&&!lastFx?.modelGeneratorSides?.includes('A')&&!lastFx?.lightActions?.some(a=>a.who==='A')&&!lastFx?.gravityActions?.some(a=>a.who==='A')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='A')&&!lastFx?.weaponShots?.some(s=>s.who==='A'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='A')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='A'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
@@ -1369,7 +1377,7 @@ export default function OfficialFleetBattle3D({
     resolvedUnit={resolving?lastFx?.resolvedSides?.A:null}
     selectedVital={needsOwnTarget?actualOwnVital:null} canSelectOwn={needsOwnTarget&&myTurn&&!ended&&!resolving}
     onSelectVital={id=>{if(ownTargets.some(p=>p.id===id)){setSelectedOwnVital(id);setMessage('');}}}
-    impact={resolving&&!lastFx?.lightActions?.some(a=>a.who==='B')&&!lastFx?.gravityActions?.some(a=>a.who==='B')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
+    impact={resolving&&!lastFx?.modelGeneratorSides?.includes('B')&&!lastFx?.lightActions?.some(a=>a.who==='B')&&!lastFx?.gravityActions?.some(a=>a.who==='B')&&!lastFx?.shadowActions?.some(a=>a.action==='hit'&&a.who==='B')&&!lastFx?.weaponShots?.some(s=>s.who==='B'&&s.fires)&&
      lastFx?.events?.find(e=>e.kind==='impact'&&e.who==='B')&&
      {...lastFx.events.find(e=>e.kind==='impact'&&e.who==='B'),round:lastFx.nonce}}
     inspectEscort={setHelp}/>
@@ -1381,7 +1389,7 @@ export default function OfficialFleetBattle3D({
    {resolving&&lastFx?.shadowActions?.length>0&&<ShadowBatchBattleEffects key={lastFx.nonce} actions={lastFx.shadowActions} fx={lastFx} original={battle.sides} ply={battle.ply}/>}
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
-   {(campaignEncounterMotherById(player.ships[0].id)||campaignEncounterMotherById(enemy.ships[0].id))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
+   {([player,enemy].some(s=>campaignEncounterMotherById(s.ships[0].id)||hasOfficialMachineModel('mother',s.ships[0].id,s.ships[0].rarita||s.motherCardRarity)))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
    {resolving&&lastFx?.events?.find(isGuardianComboEvent)&&<GuardianComboEffect key={'guardian-'+lastFx.nonce} event={lastFx.events.find(isGuardianComboEvent)} nonce={lastFx.nonce}/>}
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>

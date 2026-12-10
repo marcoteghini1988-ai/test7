@@ -28,7 +28,7 @@
   },
   "coreDescription": "Deals {stages} HP over {turns} of your turns, one shot at one target per turn. On turns 2 and 3, play a new Lightning Energy card and spend 1 charge to increase power. Missing a recharge permanently returns this card to minimum damage until it expires. Normal defenses and cover apply.",
   "energyName": "{element} Energy",
-  "energyDescription": "Adds {charges} {element} Energy {chargeWord} to the single unlimited pile. The physical card remains until its last charge is spent, then moves to the discard pile. Powers compatible Robot Attack cards and mother ship specials.",
+  "energyDescription": "Add {charges} {element} Energy {chargeWord} to the single unlimited pile. Compatible effects spend charges; when none remain, discard the card. The Generator spends whole physical cards, including any remaining charges.",
   "capacitorName": "Pyroballistic Capacitor Cannon",
   "capacitorDescription": "One shot at one valid enemy ship during this turn. Automatically spends 0 / 1 / 2 Fire Energy charges for {damages} nominal HP, using the highest affordable tier. Charges may come from the same Energy card. Only exhausted cards are discarded. Normal defenses and cover apply.",
   "energyRemaining": "{charges} charges remaining",

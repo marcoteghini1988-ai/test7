@@ -1,0 +1,87 @@
+{
+  "models": [
+    {
+      "idleMotion": "reactor-stabilizers",
+      "modelMobility": "airborne",
+      "modelKind": "mother",
+      "modelId": "N00",
+      "modelRarity": "Comune",
+      "modelSide": "enemy",
+      "model3d": "ready",
+      "surfaceArt": "authored-model",
+      "artAssetPath": "/world2475/assets/mother-art-compact/N00-Comune.glb",
+      "authoredAnimation": "Idle \u2014 silver fin sway",
+      "emissionPoints": "[[0.497078605312444,0.5747985880856367]]",
+      "emissionOccluded": "[false]",
+      "meshCount": "3",
+      "instanceCount": "0",
+      "drawCalls": "4",
+      "triangles": "33164"
+    },
+    {
+      "idleMotion": "hydraulic-weight-shift",
+      "modelMobility": "grounded",
+      "modelKind": "mother",
+      "modelId": "C01",
+      "modelRarity": "Comune",
+      "modelSide": "player",
+      "model3d": "ready",
+      "surfaceArt": "authored-model",
+      "artAssetPath": "/world2475/assets/mother-art-compact/C01-Comune.glb",
+      "authoredAnimation": "Idle \u2014 grounded shell breathing",
+      "emissionPoints": "[[0.5077488046559225,0.3788489930609526]]",
+      "emissionOccluded": "[true]",
+      "meshCount": "3",
+      "instanceCount": "0",
+      "drawCalls": "4",
+      "triangles": "128988"
+    },
+    {
+      "idleMotion": "crab-claws-and-spinning-prism",
+      "modelMobility": "grounded",
+      "modelKind": "support",
+      "modelId": "C02",
+      "modelRarity": "Comune",
+      "modelSide": "player",
+      "model3d": "ready",
+      "surfaceArt": "authored-model",
+      "artAssetPath": "/world2475/assets/support-art-compact/C02-Comune.glb",
+      "authoredAnimation": "Idle",
+      "meshCount": "3",
+      "instanceCount": "0",
+      "drawCalls": "4",
+      "triangles": "65768"
+    },
+    {
+      "idleMotion": "phoenix-wide-wingbeat",
+      "modelMobility": "airborne",
+      "modelKind": "support",
+      "modelId": "E03",
+      "modelRarity": "Epica",
+      "modelSide": "player",
+      "model3d": "ready",
+      "surfaceArt": "authored-model",
+      "artAssetPath": "/world2475/assets/support-art-compact/E03-Epica.glb",
+      "authoredAnimation": "Idle",
+      "meshCount": "3",
+      "instanceCount": "0",
+      "drawCalls": "4",
+      "triangles": "122144"
+    }
+  ],
+  "source": {
+    "who": "A",
+    "model": "C01",
+    "element": "plasma",
+    "visualKey": "C01",
+    "points": [
+      [
+        227.10581522896544,
+        453.19317259304796
+      ]
+    ],
+    "occluded": true
+  },
+  "errors": [],
+  "missingFixtureAssets": []
+}

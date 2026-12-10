@@ -1,0 +1,30 @@
+// Canonical, previously authored battle-model files from the official V8
+// recovery. The newest 8 redesigned Mother card editions are deliberately
+// excluded until their corresponding new 3D models are approved.
+const rarities=['Comune','Rara','Epica','Leggendaria'];
+const motherNative=Object.freeze({N00:0,C01:0,C03:0,R02:1,R04:1,E01:2,E02:2,L01:3,L03:3});
+const supportNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,C04:0,R01:1,R02:1,E01:2,E03:2,L01:3,L02:3,L03:3,L04:3});
+export const MOTHER_REDESIGNS_PENDING=Object.freeze(['C02','R01','L04']);
+export const OFFICIAL_MOTHER_MODEL_KEYS=Object.freeze(Object.entries(motherNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
+export const OFFICIAL_SUPPORT_MODEL_KEYS=Object.freeze(Object.entries(supportNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
+const root=(assetRoot='/assets')=>String(assetRoot).replace(/\/+$/,'').replace(/\/assets$/,'')+'/world2475/assets';
+export const officialModelDirectory=(kind,assetRoot='/assets')=>root(assetRoot)+'/'+(kind==='mother'?'mother-art-compact/':'support-art-compact/');
+export function hasOfficialMachineModel(kind,id,rarity){return (kind==='mother'?OFFICIAL_MOTHER_MODEL_KEYS:kind==='support'?OFFICIAL_SUPPORT_MODEL_KEYS:[]).includes(`${id}-${rarity}`);}
+export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
+ if(!hasOfficialMachineModel(kind,id,rarity))return null;
+ if(kind==='mother'&&id==='N00'&&rarity==='Leggendaria')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
+ return officialModelDirectory(kind,assetRoot)+id+'-'+rarity+'.glb';
+}
+// The 4 Guardian cards retain their already approved visual source, including
+// the old C02/R01 echo models until those redesigns receive new 3D geometry.
+export const GUARDIAN_ECHO_MODEL_IDS=Object.freeze(['C01','E02','N00','C02','E01','L03','L01','C03','R01']);
+export function guardianEchoModelPath(id,assetRoot='/assets'){
+ if(!GUARDIAN_ECHO_MODEL_IDS.includes(id))return null;
+ return officialMachineModelPath('mother',id,'Leggendaria',assetRoot)||officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
+}
+export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
+ 'mother-art-compact/manifest.json','support-art-compact/manifest.json',
+ ...OFFICIAL_MOTHER_MODEL_KEYS.map(k=>{const i=k.indexOf('-');return officialMachineModelPath('mother',k.slice(0,i),k.slice(i+1)).split('/world2475/assets/').at(-1)}),
+ ...OFFICIAL_SUPPORT_MODEL_KEYS.map(k=>'support-art-compact/'+k+'.glb'),
+ ...GUARDIAN_ECHO_MODEL_IDS.map(id=>guardianEchoModelPath(id).split('/world2475/assets/').at(-1))
+])]);

@@ -1,3 +1,4 @@
+import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import React,{useEffect,useRef} from 'react';
 import {fleet3DCues,opponentSide,machineCueStamp,SUPPORT_SKILL_BY_MODEL} from './fleet3dAbilityCues.js';
 import {livingSkillSupports} from './fleetNext/supportAbilities.js';
@@ -77,7 +78,7 @@ export default function Fleet3DAbilityEffects({battle,fx}){
   root.addEventListener('pointerdown',arm,{passive:true});root.addEventListener('keydown',arm,{passive:true});
   let frame,last=0,token=null,active=[],mounted=false;const seen=new Set(),publicStatus=new Map();
   const enqueue=(q,b,stamp,delay=0)=>{
-   if(q?.kind!=='generator'||!q.model?.startsWith('PB-'))return;const g=geometry(root,b,q,state.current.fx?.weaponShots);if(!g)return;
+   if(q?.kind!=='generator')return;const own=b?.sides?.[q.who],m=own?.ships?.[0];if(!q.model?.startsWith('PB-')&&!hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity))return;const g=geometry(root,b,q,state.current.fx?.weaponShots);if(!g)return;
    active.push({q,started:stamp+delay,g,lastGeom:stamp,launched:false,contact:false});
   };
   const add=(events,b,now,machineStart=0)=>{const fresh=[];for(const e of events||[]){const k=stableEvent(e);if(seen.has(k))continue;seen.add(k);fresh.push(e);}for(const q of fleet3DCues(fresh,b))enqueue(q,b,now,(q.kind==='generator'||q.kind==='relay'?machineStart:0)+(q.kind==='relay'?160:0));if(seen.size>350)for(const k of Array.from(seen).slice(0,100))seen.delete(k);};

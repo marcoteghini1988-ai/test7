@@ -12,4 +12,4 @@ for (const asset of [...manifest.assets, ...(manifest.official_fallbacks || [])]
 }
 const index = await readFile(resolve(root, 'index.html'), 'utf8');
 if (!index.includes('/world2475/scripts/overhaul/region2475-assembly-preview.html?regionalArt=4&regionalInterior=1&museum=1&campaign=1&finalValley=1')) throw new Error('Original full staging flags missing');
-console.log('V8 verified: 1499 original assets, 702 GLB, full staging entry.');
+console.log('V8 verified: 1499 verified runtime assets, 702 GLB, full staging entry.');

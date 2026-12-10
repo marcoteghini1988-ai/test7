@@ -1,3 +1,4 @@
+import {guardianEchoModelPath} from './officialMachineModels.js';
 // Presentation-only contract. Every echo is emitted by the battle result;
 // these constants supply the existing authored Mother art, never new units.
 export const GUARDIAN_COMBO_IDS=Object.freeze({
@@ -49,7 +50,7 @@ export function guardianComboPlan(event,viewerWho='A',anchors={}){
   const x=ten?49+88*local:83+142*local;
   const y=400+sign*(ten?(outer?135:35):97);
   return {id,entry,index,name:m?.name||String(id||'Echo'),color:m?.color||family.color,
-   modelPath:m&&!isGravityEcho(entry)?`${ASSET_ROOT}/../world2475/assets/mother-art-compact/${id}-Leggendaria.glb`:null,
+   modelPath:m&&!isGravityEcho(entry)?guardianEchoModelPath(id,ASSET_ROOT):null,
    gravity:isGravityEcho(entry),artOnly:isGravityEcho(entry),spawn:[x,source[1]],hold:[x,y],effect:m?.element||"gravity",size:ten?76:130};
  });
  return {family,who,targetSide,actorNear,targetNear,source,target,center,sign,event,summons,duration:guardianComboDuration(event)};

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "C02",
+    "rarity": "common",
+    "official_card": "public/assets/mother-cards/vespa-di-vetro/common-text-base.png",
+    "card_sha256": "54e4016d62b6c5f6aa7d876e3005364a1b12a7e8f83aac35156dad8561bb4c74",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/common/front.png",
+        "sha256": "5dd6b57874aaf1a95e82700fa9227f083736d1fb1f99314ad8d57ae717fdc168"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/common/rear.png",
+        "sha256": "8c2a8c25766f41c749fed6f49133f5786aa95d0b858ceb6582af36be7b5904fa"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "C02",
+    "rarity": "epic",
+    "official_card": "public/assets/mother-cards/vespa-di-vetro/epic-text-base.png",
+    "card_sha256": "6007c59d5cc7882b2aa268f9a06b72cde9cb019997b23e4fa83275ad283cc1e4",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/epic/front.png",
+        "sha256": "3e444ac1ff88fd9201ae5692b98b3ce82697098e30ed6d819111eac6a8935a46"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/epic/rear.png",
+        "sha256": "c666e6c9e0235d6e310627973290e18dc2805c9b96e83eda9d25c6bc26e043f1"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "C02",
+    "rarity": "legendary",
+    "official_card": "public/assets/mother-cards/vespa-di-vetro/legendary-text-base.png",
+    "card_sha256": "bbb836fa0b90647db5a16dcb2a9b6b6968ee22c81b6469bb6b3e44a7d2a5620f",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/legendary/front.png",
+        "sha256": "5ab3207b413a8f95ea4a56818819936859c3d7f88235d5112a663ea77f6b93ec"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/legendary/rear.png",
+        "sha256": "b2803344a7cff7544fd783cd60415c515d83c41981067a908828d2451933b04d"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "C02",
+    "rarity": "rare",
+    "official_card": "public/assets/mother-cards/vespa-di-vetro/rare-text-base.png",
+    "card_sha256": "3ba2e962570ffa4aaab2a3dea46cee390c481a1ec1952902eea470b2d76299be",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/rare/front.png",
+        "sha256": "983a32959405bfe7ab65d20fcbadf52cb2e7527a3fe0cff0f8444f93e1718bec"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/vespa-di-vetro/rare/rear.png",
+        "sha256": "b9686ab897bf557a700bdd06961114cd1c1b7c1ca03761731388dbc2c846f8d7"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "R01",
+    "rarity": "epic",
+    "official_card": "public/assets/mother-cards/falco-binario/epic-text-base.png",
+    "card_sha256": "adb3a28fbc88874f828e09d3ad98297c6d509c4ec36c3c73219ee113b4989402",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/epic/front.png",
+        "sha256": "6383c528d7070d45c1bc9470aeb648ad121fc0cb825ede1e9618d02aea96a049"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/epic/rear.png",
+        "sha256": "154cfedf7d8b824f855caa40491572ada2dbe3d05d38e617f7a68983ca2900b2"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "R01",
+    "rarity": "legendary",
+    "official_card": "public/assets/mother-cards/falco-binario/legendary-text-base.png",
+    "card_sha256": "3200e0a9e20486aff8d74ada5616f4b6ebb6350e6fdd886aa0645c5344d8e0f7",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/legendary/front.png",
+        "sha256": "b2d7d22de4378a2e5cef62ab0378aadadfe518658f74cef2e5c99c922291f049"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/legendary/rear.png",
+        "sha256": "d8b9fd60e2f1b7a0ab956dcdc67fe87541bf6c4814f49920e02394f66129541a"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "R01",
+    "rarity": "rare",
+    "official_card": "public/assets/mother-cards/falco-binario/rare-text-base.png",
+    "card_sha256": "7331b3eb236ca9f42af2212139d0fdd7209cebb3a390ada13b803051273469b1",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/rare/front.png",
+        "sha256": "451b4acd6dc577fb2514e321027db9fd1f909f925c83a613ea4aa2defe4b8ac2"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/falco-binario/rare/rear.png",
+        "sha256": "25a433189e597d8398e93e2ff8d3bb3548b75bc4e82fbcd0c9e4daeac1cb9bb8"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  },
+  {
+    "id": "L04",
+    "rarity": "legendary",
+    "official_card": "public/assets/mother-cards/arca-astrale/legendary-text-base.webp",
+    "card_sha256": "b84e4c287d090a1112a36c6789c055993361a0150a0978ea1f32c5ba682879ac",
+    "views": [
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/arca-astrale/legendary/front.png",
+        "sha256": "67f0414f200e455546a9cf633690a8c778dd8f6ff9c0c67dd6741970a078c4cb"
+      },
+      {
+        "path": "docs/riferimenti-carte/madri-2026-12-10/arca-astrale/legendary/rear.png",
+        "sha256": "1cc9b9249db474ce2f84df48c0de40da42422831fbcafd85e1221332bd021542"
+      }
+    ],
+    "battle_model_status": "pending_new_3d"
+  }
+]

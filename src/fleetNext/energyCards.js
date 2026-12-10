@@ -1,6 +1,5 @@
 // Eclissi Stellare: dieci elementi di Energia in quattro rarità.
-// Ogni carta FISICA rimane nell'unica pila (senza limite) fino al consumo
-// dell'ultima carica. L'ottenimento delle rarità superiori è da progettare.
+// La pila è unica e senza limite; gli effetti spendono cariche o carte fisiche intere. L'ottenimento delle rarità superiori è da progettare.
 import {FLEET_ELEMENTS} from './elementalAffinities.js';
 export const ENERGY_CAPACITY=Number.POSITIVE_INFINITY; // capienza della pila illimitata
 export const ENERGY_SPECIAL_MAX_COST=4; // costo massimo della singola Speciale, NON capacità
@@ -13,7 +12,7 @@ export const energyIdForRarity=(elementId,rarity)=>FLEET_ELEMENTS[elementId]&&
  Object.hasOwn(ENERGY_RARITY_SUFFIX,rarity)?'energy-'+elementId+ENERGY_RARITY_SUFFIX[rarity]:null;
 export const energyCardDescription=(elementName,charges)=>
  'Aggiungi '+charges+(charges===1?' carica':' cariche')+' Energia '+elementName+
- ' alla pila unica senza limite. La carta resta nella pila fino al consumo dell\'ultima carica; solo allora va negli scarti. Alimenta Speciali e Armi compatibili.';
+ ' alla pila unica senza limite. Quando un effetto spende cariche, scarta la carta dopo l’ultima. Alimenta Speciali e Armi compatibili. Il Generatore spende carte fisiche intere, incluse le cariche residue.';
 export const ENERGY_CARDS=Object.freeze(Object.entries(FLEET_ELEMENTS).flatMap(([elementId,element])=>
  ENERGY_RARITIES.map(rarity=>{
   const charges=ENERGY_CHARGES_BY_RARITY[rarity];

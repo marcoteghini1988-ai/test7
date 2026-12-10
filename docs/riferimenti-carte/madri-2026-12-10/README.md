@@ -1,0 +1,2 @@
+# Otto revisioni approvate, sedici viste
+Vespa di Vetro (quattro rarità), Falco Binario (tre), Arca Astrale (una). I fronti ufficiali già sostituiti sono verificati nel manifest, qui sono conservate esclusivamente le viste originali fronte/retro necessarie alla nuova geometria. Non sono modelli 3D e non sostituiscono le geometrie della plancia prima del collaudo. Nessun duplicato dei fronti già ufficiali.

@@ -17,3 +17,5 @@
 /* Ground shadows are rendered at y=0 by the shared Three.js scene. */
 .live-escort:has(.fleet3d-model-slot--ready)>.f3d-flight-ground,
 .official-mother:has(.fleet3d-model-slot--ready)>.f3d-flight-ground{visibility:hidden;}
+
+.live-escort:has(.fleet3d-model-slot--ready) .f3d-escort-hull{visibility:hidden;}

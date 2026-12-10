@@ -16,7 +16,7 @@ const TABLE={
  'support-L02':[85,210,1800,23,.31,.21,[9,34,10],[15,30,7]],'support-L03':[45,220,6700,24,.65,.43,[20,12,15],[38,16,18]],
  'support-L04':[64,260,5500,25,.52,.37,[10,12,14],[29,14,13]],
 };
-export function machineSoundPlan(type){const m=/^machine-(mother|support)-([A-Z]\d\d)-(launch|contact|charge|ability|block)$/.exec(type||'');if(!m)return null;const row=TABLE[m[1]+'-'+m[2]];if(!row)return null;const [f,metal,hiss,index,body,air,h0,h1]=row;const contact=m[3]==='contact'||m[3]==='block';return {f,metal,hiss,index,body,air,phase:m[3],duration:contact?.72:m[3]==='charge'?.68:1.06,pattern:[...(contact?h1:h0)],kind:m[1]};}
+export function machineSoundPlan(type){const m=/^machine-(mother|support)-([A-Z]\d\d)-(launch|contact|charge|ability|block)(-heavy)?$/.exec(type||'');if(!m)return null;const row=TABLE[m[1]+'-'+m[2]];if(!row)return null;const [f,metal,hiss,index,body,air,h0,h1]=row;const contact=m[3]==='contact'||m[3]==='block';return {powered:!!m[4],f,metal,hiss,index,body,air,phase:m[3],duration:contact?.72:m[3]==='charge'?.68:1.06,pattern:[...(contact?h1:h0)],kind:m[1]};}
 export function synthesizeMachineCue(p,sampleRate=44100){const n=Math.ceil(sampleRate*p.duration),a=new Float32Array(n),b=new Float32Array(n);let seed=9937+p.index*17317,lo=0,hi=0,mid=0,phi=0,phi2=0;
  const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*2-1;};const filter=f=>1-Math.exp(-2*Math.PI*Math.min(f,sampleRate*.43)/sampleRate),al=filter(p.f),am=filter(p.metal),ah=filter(p.hiss),hit=p.phase==='contact'||p.phase==='block';
  for(let i=0;i<n;i++){let t=i/sampleRate,u=t/p.duration,nz=noise();lo+=al*(nz-lo);mid+=am*(nz-mid);hi+=ah*(nz-hi);
@@ -28,6 +28,14 @@ export function synthesizeMachineCue(p,sampleRate=44100){const n=Math.ceil(sampl
   if([3,8,10,13,16,20].includes(p.index))harmonic+=.045*Math.sin(phi2*1.91)*(1-u)**2;
   if([5,9,18,19,24,25].includes(p.index))sheen+=.14*(hi-mid)*Math.max(0,Math.sin(t*(95+p.index*2)))**5;
   if(p.index===4||p.index===7||p.index===23)rumble+=.08*Math.sin(phi*.51+Math.sin(t*13));
+  // The powered generator has a rising subharmonic at launch and a second
+  // resonant transient on contact, mixed before the existing limiter.
+  if(p.powered){
+   const delay=.09+(p.index%4)*.012;
+   const echo=hit&&t>delay?Math.exp(-(t-delay)*13):0;
+   rumble+=.18*Math.sin(phi*.5)*(hit?Math.exp(-u*4):Math.sin(Math.PI*u));
+   harmonic+=echo*(.12*Math.sin(phi2*1.5)+.16*(mid-lo));
+  }
   let out=Math.tanh((rumble+friction+sheen+harmonic)*env*(p.phase==='block'?.54:1.1));a[i]=out*(1+.11*Math.sin(t*4+p.index));b[i]=out*(1-.11*Math.sin(t*4+p.index));
  }return {channels:[a,b],sampleRate,duration:p.duration};}
 const caches=new WeakMap();

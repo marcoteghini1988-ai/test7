@@ -1,3 +1,4 @@
+import {officialModelDirectory,officialMachineModelPath} from './overhaul/officialMachineModels.js';
 // Artist-reconstructed game sculptures. Streaming per equipped rarity avoids
 // loading the entire catalog on mobile. Gameplay rules are unchanged.
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -6,9 +7,9 @@ import {clone} from 'three/addons/utils/SkeletonUtils.js';
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),cache=new Map();
 const manifests=new Map();let clock=0;
 const root=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
-const roots={mother:root+'/mother-art-compact/',support:root+'/support-art-compact/',fusion:root+'/fusion-art-compact/',npc:root+'/authored-npc-mothers/models/'};
+const roots={mother:officialModelDirectory('mother',root),support:officialModelDirectory('support',root),fusion:root+'/fusion-art-compact/',npc:root+'/authored-npc-mothers/models/'};
 function manifest(kind){if(!manifests.has(kind))manifests.set(kind,fetch(roots[kind]+'manifest.json').then(r=>r.ok?r.json():[]).catch(()=>[]));return manifests.get(kind)}
-export const ordinaryArtModelPath=(kind,fileKey)=>kind==='mother'&&fileKey==='N00-Leggendaria'?root+'/voltillery-2475/N00-Leggendaria.glb':roots[kind]+fileKey+'.glb';
+export const ordinaryArtModelPath=(kind,fileKey)=>{if(kind==='mother'||kind==='support'){const i=fileKey.indexOf('-');return officialMachineModelPath(kind,fileKey.slice(0,i),fileKey.slice(i+1),root);}return roots[kind]+fileKey+'.glb';};
 const key=(id,rarity)=>id+'-'+rarity;
 function evict(){const entries=[...cache.entries()].filter(([,e])=>!e.refs&&e.file).sort((a,b)=>a[1].at-b[1].at);while(cache.size>4&&entries.length){const [k,e]=entries.shift();cache.delete(k);const materials=new Set(),geometries=new Set(),textures=new Set();e.file.scene.traverse(o=>{if(!o.isMesh)return;if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});geometries.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());textures.forEach(x=>x.dispose());}}
 export async function loadArtModel(T,kind,id,rarity,fusionPartner=null){
@@ -16,7 +17,7 @@ export async function loadArtModel(T,kind,id,rarity,fusionPartner=null){
  if(isFusion)kind='fusion';
  if(kind==='mother'&&/^NPC-/.test(id))kind='npc';
  if(!roots[kind])return null;
- const fileKey=kind==='npc'?id:isFusion?[id,fusionPartner].sort().join('-'):key(id,rarity),artAssetPath=ordinaryArtModelPath(kind,fileKey),k=kind+':'+artAssetPath,entries=await manifest(kind);
+ const fileKey=kind==='npc'?id:isFusion?[id,fusionPartner].sort().join('-'):key(id,rarity),artAssetPath=ordinaryArtModelPath(kind,fileKey),k=kind+':'+artAssetPath;if(!artAssetPath)return null;const entries=await manifest(kind);
  if(!entries.some(e=>isFusion?e.pair===fileKey:e.id===id&&e.rarity===rarity))return null;
  if(!cache.has(k)){const e={refs:0,at:++clock,file:null};e.promise=loader.loadAsync(artAssetPath).then(file=>(e.file=file,file)).catch(error=>{cache.delete(k);throw error});cache.set(k,e)}
  const e=cache.get(k);e.refs++;e.at=++clock;

@@ -4400,8 +4400,8 @@
     },
     {
       "path": "assets/mother-art-compact/C03-Leggendaria.glb",
-      "bytes": 1004256,
-      "sha256": "0077241a14e0a36c182bcadd73afc34c0e402d430549ef175de196cbba6ac9ad"
+      "bytes": 3945140,
+      "sha256": "6dcf1a06f7f7327b630e57fe319c84656c8a0e4da8bd781527f00719fef6a7c9"
     },
     {
       "path": "assets/mother-art-compact/C03-Rara.glb",
@@ -4415,8 +4415,8 @@
     },
     {
       "path": "assets/mother-art-compact/E01-Leggendaria.glb",
-      "bytes": 1375992,
-      "sha256": "ba2b45ab4787ac45b750ef44334d436a30a8269237a5069a8e89ff1aa37f6569"
+      "bytes": 4938516,
+      "sha256": "70156eb7ece9ab82bc6c6e2670d7eac7b6131a6e1809c0c99e152ebce6d92597"
     },
     {
       "path": "assets/mother-art-compact/E02-Epica.glb",
@@ -4425,18 +4425,18 @@
     },
     {
       "path": "assets/mother-art-compact/E02-Leggendaria.glb",
-      "bytes": 846372,
-      "sha256": "657cdc3e893e66484c6d1375af598e9a1cb391827be404019b8f3eb96f0f9d31"
+      "bytes": 3208588,
+      "sha256": "f99d476d59032eac263b705a814ac35d5f0c30537ecef680ba58a788a1361741"
     },
     {
       "path": "assets/mother-art-compact/L01-Leggendaria.glb",
-      "bytes": 1283268,
-      "sha256": "86959fc9c96c8a6298d2076efff310ef91fb158e42cb747bb9b149a2fbbd6d27"
+      "bytes": 4622272,
+      "sha256": "270015dc02c8a34d5d84c68970f11da1a6c17bcb2fcf7b3a90969ffd9d159129"
     },
     {
       "path": "assets/mother-art-compact/L03-Leggendaria.glb",
-      "bytes": 1268856,
-      "sha256": "13114e8a7553cb6907badba7be00dfd623320364a3e6ce20e6e9edc22b57990a"
+      "bytes": 4939420,
+      "sha256": "39a5f8a99a76501daf6955de9b7589746d17b6dad6c8d0d2eefaceb178d04927"
     },
     {
       "path": "assets/mother-art-compact/L04-Leggendaria.glb",
@@ -7547,6 +7547,33 @@
       "bytes": 560038,
       "sha256": "dd52d1cdcae66ca4aa5275f27da1190b1ee5fe79756e824c3665597bc243b7ac",
       "source": "public/assets/mathduel/arena_titanio_9x16.webp (official main)"
+    }
+  ],
+  "battle_model_revisions_2026_12_10": [
+    {
+      "path": "assets/mother-art-compact/C03-Leggendaria.glb",
+      "prior_sha256": "0077241a14e0a36c182bcadd73afc34c0e402d430549ef175de196cbba6ac9ad",
+      "new_sha256": "6dcf1a06f7f7327b630e57fe319c84656c8a0e4da8bd781527f00719fef6a7c9"
+    },
+    {
+      "path": "assets/mother-art-compact/E01-Leggendaria.glb",
+      "prior_sha256": "ba2b45ab4787ac45b750ef44334d436a30a8269237a5069a8e89ff1aa37f6569",
+      "new_sha256": "70156eb7ece9ab82bc6c6e2670d7eac7b6131a6e1809c0c99e152ebce6d92597"
+    },
+    {
+      "path": "assets/mother-art-compact/E02-Leggendaria.glb",
+      "prior_sha256": "657cdc3e893e66484c6d1375af598e9a1cb391827be404019b8f3eb96f0f9d31",
+      "new_sha256": "f99d476d59032eac263b705a814ac35d5f0c30537ecef680ba58a788a1361741"
+    },
+    {
+      "path": "assets/mother-art-compact/L01-Leggendaria.glb",
+      "prior_sha256": "86959fc9c96c8a6298d2076efff310ef91fb158e42cb747bb9b149a2fbbd6d27",
+      "new_sha256": "270015dc02c8a34d5d84c68970f11da1a6c17bcb2fcf7b3a90969ffd9d159129"
+    },
+    {
+      "path": "assets/mother-art-compact/L03-Leggendaria.glb",
+      "prior_sha256": "13114e8a7553cb6907badba7be00dfd623320364a3e6ce20e6e9edc22b57990a",
+      "new_sha256": "39a5f8a99a76501daf6955de9b7589746d17b6dad6c8d0d2eefaceb178d04927"
     }
   ]
 }
