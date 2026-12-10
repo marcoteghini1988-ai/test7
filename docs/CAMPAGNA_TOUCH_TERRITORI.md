@@ -80,11 +80,18 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 **Stato:** concept approvato; grafica, animazioni, collegamento e collaudo da realizzare.
 
+## Luce — Casa degli specchi (concept approvato)
+
+- Casa tridimensionale di specchi e luci; ogni specchio corrisponde a una stanza. Toccandolo, il riflesso rivela un passaggio attraversabile verso uno dei nove sfidanti canonici, un baule, un indizio o un segreto. La camera attraversa lo specchio senza avatar.
+- Dopo nove vittorie distinte gli specchi rivelano un passaggio luminoso verso l'arena boss, prima nascosta; tap per avviare la battaglia ufficiale, sblocco persistente.
+
+**Stato:** concept approvato; grafica, stanze, animazioni, collegamento e collaudo da realizzare.
+
 ## Segreti trasversali a tutti i territori (criterio approvato)
 - In ogni ambientazione esistono luoghi segreti da scoprire tramite indizi nel diario illustrato oppure mappe nascoste da trovare durante l'esplorazione. Non mostrarli come caselle o icone già visibili all'inizio.
 - Consentire di tornare successivamente nei territori e seguire gli indizi, anche con abilità delle Madri acquisite più avanti quando previsto dalle regole esistenti. Diario e mappe persistono; nessun azzeramento dei progressi.
 - I segreti sono distinti dai nove incontri obbligatori del territorio e non aggiungono requisiti arbitrari al boss. Definire disposizione, indizi, ricompense e condizioni specifiche per ciascun territorio; non inventare un'economia parallela.
 - Per i percorsi ramificati usare le vittorie distinte effettivamente persistite (prima stella di ogni incontro), non il massimo indice di livello o il numero di bauli, per sbloccare il boss. L'eventuale ordine non lineare va raccordato alla progressione e alle ricompense esistenti senza indebolire i controlli.
 
-## Altri 4 territori
+## Altri 3 territori
 Da progettare individualmente con l'utente; non replicare il generatore del Fulmine. Il 13º territorio segreto resta nascosto secondo le regole di campagna già approvate.
