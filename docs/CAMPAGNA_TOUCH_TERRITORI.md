@@ -141,3 +141,12 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
   - 48 Counter: D01 L; D02 L per tutti e dieci gli elementi; D07/D09/D10/D11/D13/D15/D17/D18/D21/D23 L; D16/D19/D22/D24/D25 E; T01/T02/T03/T05/T09/T14/T15/T16/T19/T20/T22/T23/T25/T26 L; T04/T24 E; T21 L per tutte le sei categorie.
   - 15 Robot Attack (solo L): Cannone Binario a Sovraccarico, Cannone Accoppiatore Termofagico, Cannone di Bassa Marea, Cannone di Alta Marea, Perforatore dell’Inverno Nero, Cannone Quervaldissio, Generatore di Tempeste Silicee, Generatore di Vortici Ciclonici, Turbina a Spinta Eolica, Replicatore Olografico, Proiettore Olografico, Lanciatore a Eclissi Quantistica, Disgregatore a Inversione Vitale, Frantumatore a Induzione, Implosore a Singolarità.
   - Le tre Guardiani leggendarie e la Mitica sono ulteriori, con acquisizione dedicata già definita. Energia e Terreni rimangono nei circuiti normali. Il resto delle rarità resta normalmente ottenibile salvo decisioni successive.
+
+## Villaggio base — Arena ed Eventi
+
+- La sezione Eventi del villaggio base ospita le tre sfide giornaliere, con i rispettivi obiettivi, ricompense e classifica giornaliera. Non più accessibili come attività dell'Arena. La sezione sarà la sede naturale degli eventi futuri, incluse eventuali carte riservate; regole dei singoli eventi da definire.
+- Arena: allenamento contro CPU, PvP e classifica settimanale Elite, sfide a scommessa e relativi sblocchi mediante potenziamento Arena, secondo le decisioni precedenti. La campagna accessibile dalla pergamena è separata.
+
+## Robot Attack Combo — progettazione da riprendere
+
+Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbiotiche (attivabili solo insieme), 40 carte di rarità Epica/Leggendaria; combinazioni di due elementi diversi, effetto/animazione distintivi. Lista proposta, non ancora approvata singolarmente, bilanciamento e attivazione da definire senza ritardare arbitrariamente le carte normali. Sinergiche: Mare Elettrico, Vortice Infernale, Prigione Cristallina, Scudo Tellurico, Bufera Artica, Sciame Fantasma, Risveglio Magmatico, Rifrazione Abissale, Vortice Orbitale, Tempesta Crepuscolare. Simbiotiche: Tempesta Magnetica, Collasso Tettonico, Shock Termico, Lama Aurora, Marea Minerale, Eclissi Assoluta, Prisma Orbitale, Sarcofago Cristallino, Nucleo Solare, Singolarità Oscura. Nessuna nuova carta attivata.
