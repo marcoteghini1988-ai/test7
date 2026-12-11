@@ -19,19 +19,17 @@ test('all approved cards can be bought, persisted and equipped with existing rar
   assert.deepEqual(buildNextBaseDeck(inventory,'N00',1,[c.id]).baseDeck,[c.id]);
  }
 });
-test('only approved adjacent grades evolve; two duplicates consumed and original retained',()=>{
- for(const [a,b] of [['c','r'],['r','e'],['e','l']]){
-  const id='counter-d06-'+a,dest='counter-d06-'+b;
+test('Counter rarity editions remain collectible but duplicate crafting is disabled',()=>{
+ for(const f of ['d06','d17','d23'])for(const [a,b] of [['c','r'],['r','e'],['e','l']]){
+  const id='counter-'+f+'-'+a,dest='counter-'+f+'-'+b;
   assert.equal(counterNextRarity(id).id,dest);
-  const result=evolveNextCounterWithDuplicates({credits:0,owned:{[id]:3}},id);
-  assert.ok(result.ok);assert.equal(result.inventory.owned[id],1);assert.equal(result.inventory.owned[dest],1);
+  const inv={credits:0,owned:{[id]:3}},before=structuredClone(inv);
+  assert.equal(evolveNextCounterWithDuplicates(inv,id).ok,false);assert.deepEqual(inv,before);
  }
- for(const f of ['d17','d23'])for(const [a,b] of [['c','r'],['r','e'],['e','l']]){
- const id='counter-'+f+'-'+a,dest='counter-'+f+'-'+b;assert.equal(counterNextRarity(id).id,dest);const r=evolveNextCounterWithDuplicates({credits:0,owned:{[id]:3}},id);assert.ok(r.ok);assert.equal(r.inventory.owned[id],1);assert.equal(r.inventory.owned[dest],1);}
  assert.equal(counterNextRarity('counter-d05-e').id,'counter-d05-l');
  for(const id of ['counter-d04-e','counter-d22-e','counter-d14-c'])assert.equal(counterNextRarity(id),null);
- assert.equal(evolveNextCounterWithDuplicates({owned:{'counter-d14-c':3}},'counter-d14-c').ok,false);
 });
+
 const scythe={supportId:'support-model-c04',instanceId:'falce',rarita:'Leggendaria',slot:0};
 const battle=()=>createFleetNextBattle({shipA:'N00',shipB:'L04',raritaA:'Leggendaria',raritaB:'Leggendaria',deckA:[],deckB:[],supportRosterA:[],supportRosterB:[scythe],newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp',ruleset:HP_SYNC_RULESET,seed:8,nowMs:0});
 test('Wind Shear remains own-turn only, while Lightning Counter separately subtracts from the attacking side',()=>{
