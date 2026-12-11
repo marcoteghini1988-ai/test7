@@ -1,9 +1,10 @@
+import {ROBOT_COMBO_BY_ID} from '../fleetNext/robotComboCards.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from '../officialBossMotherShips.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 // Single public acquisition partition for the playable launch catalog.
 // No new card definitions; archivio legacy and non-playable cards are excluded.
 import {card,cardCopyLimit} from '../fleetNext/rules.js';
-import {NEXT_COMMON_AVAILABLE,canSelectNewGeneric,isApprovedPremadeEligible} from '../fleetNext/nextDeckLoadout.js';
+import {NEXT_COMMON_AVAILABLE,canSelectNewGeneric,isApprovedPremadeEligible,isApprovedReservedPrebuiltCard} from '../fleetNext/nextDeckLoadout.js';
 import {characterList} from '../fleetNext/launchCharacters.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {PHASE16A_CAMPAIGN_PLANETS} from '../newCombat/phase16ACatalog.js';
@@ -147,4 +148,28 @@ export function approvedReferenceDecks(){
  const all=[...starters,...strategic,...boss];
  if(all.length!==43||new Set(all.map(d=>d.id)).size!==43||all.some(d=>d.cards.length!==40||d.cards.some(id=>!isApprovedPremadeEligible(id))))throw Error('Approved 43 deck registry invalid');
  return Object.freeze(all);
+}
+
+// A reserved or Combo edition is never automatically assigned to a channel.
+// Normal cards remain eligible for direct rarity acquisition; channel
+// overrides for the reserved catalogue must be supplied by later decisions.
+export function approvedCardAcquisitionStatus(id){
+ if(isApprovedReservedPrebuiltCard(id)||ROBOT_COMBO_BY_ID[id])return {kind:'pending-special',available:false};
+ if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||OFFICIAL_CARD_BY_ID[id].pool==='boss')return {kind:'dedicated',available:false};
+ return {kind:'ordinary',available:true};
+}
+export function quoteApprovedReferenceDeck(inventory,deckId,{shopRarity='Comune',guardianClaims=[]}={}){
+ const deck=approvedReferenceDecks().find(d=>d.id===deckId);
+ if(!deck||deck.kind==='starter')return {ok:false,reason:'Mazzo non acquistabile'};
+ if(rarityRank(shopRarity)<rarityRank(deck.rarityCap))return {ok:false,reason:'Rarità Shop bloccata'};
+ if(deck.requiresBossEncounterId&&!guardianClaims.includes(deck.requiresBossEncounterId))return {ok:false,reason:'Sconfiggi prima il Guardiano'};
+ // Draft price based on its rarity cap; definitive amounts are not balanced.
+ const price=prebuiltVirtualPrice(deck.rarityCap);
+ if(!Number.isFinite(price)||price<=0||(inventory?.credits||0)<price)return {ok:false,reason:'Crediti insufficienti'};
+ const owned={...inventory.owned};
+ for(const id of deck.cards){
+  if((owned[id]||0)>=999)return {ok:false,reason:'Limite inventario raggiunto'};
+  owned[id]=(owned[id]||0)+1;
+ }
+ return {ok:true,price,deck,inventory:{...inventory,credits:inventory.credits-price,owned}};
 }
