@@ -9,7 +9,7 @@ import {characterList} from '../fleetNext/launchCharacters.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {PHASE16A_CAMPAIGN_PLANETS} from '../newCombat/phase16ACatalog.js';
 import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS} from './starterDecks.js';
-import {prebuiltVirtualPrice,packVirtualPrice} from './progressionBalance.js';
+import {prebuiltVirtualPrice,packVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
 export const OFFICIAL_CARD_CATALOG=Object.freeze(canonical.sort((a,b)=>a.id.localeCompare(b.id)));
@@ -293,7 +293,7 @@ export function drawApprovedProgressionCards(inventory,count,maxRarity,random=Ma
  * No ordinary pack can contain any of the reserved/event-only IDs.
  */
 const shopPack=(id,rarity,kind,slots)=>Object.freeze({
- id,rarity,kind,slots:Object.freeze(slots),count:slots.length,
+ id,rarity,kind,slots:Object.freeze(slots),count:slots.length,dailyLimit:kind==='mixed'||rarity==='Leggendaria'?1:null,
  minShopRarity:slots.reduce((max,r)=>rarityRank(r)>rarityRank(max)?r:max,'Comune'),
  price:packVirtualPrice(slots)
 });
@@ -302,11 +302,13 @@ export const APPROVED_SHOP_PACKS=Object.freeze([
  shopPack('shop-pack-mixed-common','Comune','mixed',['Comune','Comune','Comune','Comune','Rara']),
  shopPack('shop-pack-mixed-rare','Rara','mixed',['Rara','Rara','Rara','Epica','Epica'])
 ]);
-export function quoteApprovedShopPack(inventory,packId,shopRarity){
+export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now()){
  const pack=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
  if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.minShopRarity))
   return {ok:false,reason:pack?'Si sblocca con la rarità '+pack.minShopRarity:'Pacchetto non disponibile',inventory};
  if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return {ok:false,reason:'Crediti insufficienti',inventory};
+ const daily=normalizeApprovedShopPackPurchases(inventory?.village?.shopPackPurchases,now);
+ if(pack.dailyLimit&&(daily.counts[pack.id]||0)>=pack.dailyLimit)return {ok:false,reason:'Limite di oggi raggiunto',inventory};
  const pools={},required={};
  for(const rarity of pack.slots)required[rarity]=(required[rarity]||0)+1;
  for(const [rarity,n] of Object.entries(required)){
@@ -315,10 +317,10 @@ export function quoteApprovedShopPack(inventory,packId,shopRarity){
   if(capacity<n)return {ok:false,reason:'Non ci sono abbastanza carte '+rarity+' disponibili per il pacchetto completo',inventory};
   pools[rarity]=available;
  }
- return {ok:true,pack,pools};
+ return {ok:true,pack,pools,daily};
 }
-export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random){
- const quote=quoteApprovedShopPack(inventory,packId,shopRarity);
+export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random,now=Date.now()){
+ const quote=quoteApprovedShopPack(inventory,packId,shopRarity,now);
  if(!quote.ok)return quote;
  const owned={...inventory.owned},cards=[];
  for(const rarity of quote.pack.slots){
@@ -329,7 +331,8 @@ export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math
   if(!id)return {ok:false,reason:'Pacchetto non disponibile',inventory};
   owned[id]=(owned[id]||0)+1;cards.push(id);
  }
- return {ok:true,pack:quote.pack,cards,inventory:{...inventory,owned,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
+ const village=quote.pack.dailyLimit?{...inventory.village,shopPackPurchases:{day:quote.daily.day,counts:{...quote.daily.counts,[quote.pack.id]:1}}}:inventory.village;
+ return {ok:true,pack:quote.pack,cards,inventory:{...inventory,village,owned,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
 }
 
 /* Separate candidate player Shop templates, never the 40 NPC/boss decks.
