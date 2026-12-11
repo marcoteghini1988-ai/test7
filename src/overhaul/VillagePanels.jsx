@@ -13,7 +13,7 @@ export function useApprovedVillageInventory(){
  const [inventory,setInventory]=useState(()=>readFleetInventory()),[now,setNow]=useState(Date.now);
  useEffect(()=>{const refresh=()=>{setInventory(readFleetInventory());setNow(Date.now());};window.addEventListener('storage',refresh);window.addEventListener('eclissi-shop-changed',refresh);return()=>{window.removeEventListener('storage',refresh);window.removeEventListener('eclissi-shop-changed',refresh);};},[]);
  const view=approvedVillageView(inventory,now);
- const working=Object.values(view.village.tracks).some(t=>t.job)||Object.keys(view.village.repairs.jobs).length>0||view.village.repairs.nextRechargeAt!==null;
+ const working=Object.values(view.village.tracks).some(t=>t.job)||Object.keys(view.village.repairs.jobs).length>0||view.village.repairs.nextRechargeAt!==null||Object.values(view.village.cryptStations).some(s=>s.job);
  useEffect(()=>{if(!working)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[working]);
  return {inventory,view,now};
 }
