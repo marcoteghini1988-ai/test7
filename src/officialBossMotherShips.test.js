@@ -106,3 +106,26 @@ test('La 3D legacy mantiene il proprio algoritmo di compatibilita e non riceve m
  assert.equal(officialBossMotherShip(1),'N00',
   'il boss della Terra mantiene la madre canonica, indipendente dall’algoritmo legacy');
 });
+
+ 
+test('Approved ten-Guardian settlement: true victory grants one Mother, not Support, and persists shop unlock',async()=>{
+ const {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS}=await import('./officialBossMotherShips.js');
+ const {claimApprovedGuardianVictory,approvedGuardianUnlockedSupportModels}=await import('./shipCampaignRewards.js');
+ const {readShipCollection}=await import('./shipCollection.js');
+ const {readSupportCollection}=await import('./fleetNext/supportCollection.js');
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ const guard=APPROVED_TEN_GUARDIAN_ROSTER[1];
+ const stars=Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===2).map(e=>[e.id,1]));
+ const result={mode:'campaign',encounterId:guard.bossEncounterId,motherId:guard.motherId,winner:'A'};
+ assert.equal((await claimApprovedGuardianVictory({...result,winner:'B'},stars,storage)).granted,false);
+ assert.equal((await claimApprovedGuardianVictory(result,{},storage)).granted,false);
+ const first=await claimApprovedGuardianVictory(result,stars,storage);
+ assert.equal(first.granted,true);
+ assert.equal(readShipCollection(storage).cards.filter(c=>c.shipId===guard.motherId).length,1);
+ assert.equal(readSupportCollection(storage).owned.length,0);
+ assert.deepEqual(approvedGuardianUnlockedSupportModels(readShipCollection(storage)),['C01']);
+ assert.equal((await claimApprovedGuardianVictory(result,stars,storage)).granted,false);
+ assert.equal(readShipCollection(storage).cards.filter(c=>c.shipId===guard.motherId).length,1);
+ const pending=APPROVED_TEN_GUARDIAN_ROSTER.at(-1);
+ assert.equal((await claimApprovedGuardianVictory({mode:'campaign',encounterId:pending.bossEncounterId,motherId:pending.motherId,winner:'A'},Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===10).map(e=>[e.id,3])),storage)).granted,false);
+});
