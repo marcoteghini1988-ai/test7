@@ -73,6 +73,7 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 // backup branch; the live home now uses the walking world.
 import HomeScreen from './ExplorationHome';
 import ApprovedVillageHome,{APPROVED_TOUCH_HOME_RELEASE_READY} from './overhaul/ApprovedVillageHome.jsx';
+import {playerXpThresholdForLevel as getXpThresholdForLevel} from './overhaul/progressionBalance.js';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
 
@@ -4212,10 +4213,7 @@ const getLevelReward = (planet, level, isReplay) => {
   };
 };
 
-const getXpThresholdForLevel = (lvl) => {
-  const currentLvl = Number(lvl) || 1;
-  return 120 + (currentLvl * 45) + Math.floor(Math.pow(currentLvl, 1.3) * 15);
-};
+
 
 const getPlanetLevelModifier = (planet, level) => {
   const modPair = PLANET_MODS_TABLE[(planet - 1) % PLANET_MODS_TABLE.length] || [0, 0];
@@ -7276,7 +7274,7 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        APPROVED_TOUCH_HOME_RELEASE_READY ? <ApprovedVillageHome playerLevel={level} locale={lang} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}/> : <HomeScreen
+        APPROVED_TOUCH_HOME_RELEASE_READY ? <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}/> : <HomeScreen
           locale={lang}
           nickname={nickname}
           level={level}
