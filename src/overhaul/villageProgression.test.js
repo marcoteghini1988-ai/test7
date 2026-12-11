@@ -719,6 +719,18 @@ test('Shop packs draw five random cards with the exact base or mixed rarity reci
  }
 });
 
+test('Campaign Mineral pays for the actual Crypt and basic facilities with an evolution budget left over',()=>{
+ let earned=0;
+ for(let order=1;order<=10;order++)for(let sectorLevel=1;sectorLevel<=10;sectorLevel++)
+  earned+=approvedCampaignBattleReward({order,sectorLevel,boss:sectorLevel===10,winner:'A',firstVictory:true}).minerals;
+ const crypt=APPROVED_CRYPT_RESTORATION_CANDIDATES.reduce((sum,p)=>sum+p.minerals,0);
+ const sumTrack=id=>VILLAGE_UPGRADE_CANDIDATES[id].reduce((sum,p)=>sum+p.minerals,0);
+ const facilities=['shop','hangar','deckSlots','motherSlots'].reduce((sum,id)=>sum+sumTrack(id),0);
+ assert.deepEqual([earned,crypt,facilities,earned-crypt-facilities],[500,272,190,38]);
+ assert.ok(earned-crypt-facilities>=approvedMineralConversionCost('mother','Rara')+approvedMineralConversionCost('mother','Epica'));
+ assert.equal(crypt+facilities+sumTrack('arena')-earned,32,'optional competitive upgrades may draw on side rewards');
+});
+
 test('Pack prices preserve a discount for randomness and fit the first-victory Credit budget',()=>{
  const packs=Object.fromEntries(APPROVED_SHOP_PACKS.map(p=>[p.id,p]));
  assert.deepEqual(APPROVED_SHOP_PACKS.map(p=>p.price),[160,375,800,1600,205,545]);
