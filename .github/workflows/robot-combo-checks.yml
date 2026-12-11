@@ -18,6 +18,7 @@ on:
       - 'src/overhaul/progressionCatalog.js'
       - 'src/overhaul/villageProgression.js'
       - 'src/overhaul/territoryNavigation.js'
+      - 'src/overhaul/campaignTreasures.js'
       - 'src/overhaul/ApprovedTerritoryPanel.jsx'
       - 'src/fleetNext/collection.js'
       - 'src/overhaul/villageProgression.test.js'
