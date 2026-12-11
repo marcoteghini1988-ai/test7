@@ -712,7 +712,7 @@ export default function OfficialFleetBattle3D({
  const [busy,setBusy]=useState(false);
  const [showLog,setShowLog]=useState(false);
  const [showBattleCommands,setShowBattleCommands]=useState(false);
- const [rewardDone,setRewardDone]=useState(false);
+ const [rewardDone,setRewardDone]=useState(false),[rewardSummary,setRewardSummary]=useState(null);
  const [now,setNow]=useState(()=>Date.now());
  const submitting=useRef(false);
  const approvedCommitRef=useRef(null),escalationCommitRef=useRef(null);
@@ -858,7 +858,7 @@ export default function OfficialFleetBattle3D({
   setArkOptions({archive:false,archiveDiscard:'',recoverModule:'',rayEscort:'',
    custodyEscort:'',chorusMode:'focus',chorusFirst:'',chorusSecond:'',
    custodian:false,custodianBottom:'',fused:'',resonanceEscort:'',second:''});
-  setLastFx(null);setTrapReveal(null);setRewardDone(false);setHelp(null);
+  setLastFx(null);setTrapReveal(null);setRewardDone(false);setRewardSummary(null);setHelp(null);
   submitting.current=false;
  }
  function unavailable(type,index){
@@ -1133,6 +1133,7 @@ export default function OfficialFleetBattle3D({
   if(!staged.ok)throw Error(staged.reason);
   const promise=settleApprovedFinishedCampaignResult(staged.matchId).then(result=>{
    if(!result.ok)throw Error(result.reason);
+   if(result.reward)setRewardSummary(result.reward);
    window.dispatchEvent(new Event('eclissi-shop-changed'));
    return result;
   }).catch(error=>{if(approvedCommitRef.current?.key===key)approvedCommitRef.current=null;throw error;});
@@ -1152,6 +1153,7 @@ export default function OfficialFleetBattle3D({
   const result=saveApprovedEscalationResult(readShipCollection(),context.seriesId,context.matchId,winner);
   if(!result.ok)throw Error(result.reason);
   escalationCommitRef.current=context.matchId;
+  if(result.rewardCardId)setRewardSummary({rewardCardId:result.rewardCardId});
   window.dispatchEvent(new Event('eclissi-shop-changed'));
  }
  useLayoutEffect(()=>{
@@ -2413,9 +2415,10 @@ export default function OfficialFleetBattle3D({
     <h2>{battle.winner==='A'?'VITTORIA':battle.winner==='B'?'SCONFITTA':'PAREGGIO'}</h2>
     <p>Turni {battle.ply} · {battle.bossName||displaySector||'Duello'}</p>
     {battle.finishReason&&<p>{battle.finishReason}</p>}
+    {rewardSummary&&<p role="status">{rewardSummary.rewardCardId?'Carta Leggendaria ottenuta':`${rewardSummary.xp} XP · ${rewardSummary.credits} Crediti · ${rewardSummary.minerals} Minerale${rewardSummary.specialCurrency?' · '+rewardSummary.specialCurrency+' Valuta speciale':''}${rewardSummary.bonusRepairs?' · '+rewardSummary.bonusRepairs+' unità bonus':''}`}</p>}
     <button type="button" disabled={busy||rewardDone} onClick={leave}>
      {busy?'SALVATAGGIO...':'CONFERMA E TORNA'}</button>
-    <button type="button" onClick={restart}>RIGIOCA</button>
+    {!session.escalationContext&&(!session.approvedEncounterId||battle.winner==='A')&&<button type="button" onClick={restart}>RIGIOCA</button>}
    </div>}
   </div>
  </div>;
