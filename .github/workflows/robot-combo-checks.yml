@@ -16,6 +16,10 @@ on:
       - 'src/fleetNext/npcDeck.js'
       - 'src/fleetNext/rarityDuplicateEvolution.js'
       - 'src/overhaul/progressionCatalog.js'
+      - 'src/overhaul/villageProgression.js'
+      - 'src/overhaul/villageProgression.test.js'
+      - 'src/overhaul/VillagePanels.jsx'
+      - 'src/overhaul/ApprovedVillageHome.jsx'
       - 'src/overhaul/starterDecks.js'
       - 'src/ShipCollectionPanels.jsx'
       - 'src/FleetCollectionWorkshop.jsx'
@@ -42,4 +46,5 @@ jobs:
       - run: node --test src/fleetNextMotherGeneratorBalance.test.js
       - run: node --test --test-name-pattern='Approved ten-Guardian settlement' src/officialBossMotherShips.test.js
       - run: node --test src/fleetNextElementalTerrains.test.js src/fleetNextEnergyRarity.test.js src/fleetNextWeaponEvolutions.test.js src/counterRelease.test.js
+      - run: node --test src/overhaul/villageProgression.test.js
       - run: node --test src/robotComboCards.test.js src/robotComboCombat.test.js
