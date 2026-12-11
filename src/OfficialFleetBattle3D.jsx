@@ -144,6 +144,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const approved=approvedEncounterId?canStartApprovedCampaignEncounter(ships,inventory,approvedEncounterId):null;
   if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
   if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
+  if(approved&&inventory.village.pendingCampaignResults.length)throw new Error('Una battaglia terminata deve essere salvata. Torna al villaggio e riprova.');
   if(approved&&!approvedMotherRepairStatus(inventory,owned.instanceId).available)throw new Error('Madre in riparazione. Aspetta, usa una unità nell’Hangar o scegli un’altra Madre trasportata nell’Assetto.');
   const battleSector=approved?(approved.order-1)*10+approved.sectorLevel:sectorNumber;
   const boss=!approved?officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
