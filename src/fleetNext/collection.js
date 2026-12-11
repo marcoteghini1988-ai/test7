@@ -1,7 +1,7 @@
 import {startApprovedEscalationAttempt,reserveApprovedEscalationMatch,settleApprovedEscalationMatch} from '../overhaul/escalationProgression.js';
 import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
 import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
-import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit,initializeApprovedPlayerProgress} from '../overhaul/villageProgression.js';
+import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit,initializeApprovedPlayerProgress,spendApprovedAcceleration} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
@@ -240,5 +240,11 @@ export function saveApprovedEscalationResult(collection,seriesId,matchId,winner,
 export function ensureApprovedPlayerProgress(legacyLevel,legacyXp,storage=globalThis.localStorage){
  const result=initializeApprovedPlayerProgress(readFleetInventory(storage),legacyLevel,legacyXp);
  if(!result.ok||result.alreadyInitialized)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function redeemApprovedAcceleration(kind,id,storage=globalThis.localStorage){
+ const result=spendApprovedAcceleration(readFleetInventory(storage),kind,id);
+ if(!result.ok)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
