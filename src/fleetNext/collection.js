@@ -15,7 +15,7 @@ export function createFleetInventory(){
  // Sette carte reali di avvio: la mano resta piena senza le vecchie esclusive.
  return {schema:FLEET_INVENTORY_SCHEMA,owned:{'character-general-01':1,'energy-ionic':2,
   'weapon-base-ionic-01':3,
-  'ET-IONIC-ATT-C':1},deck:[],credits:0,packsOpened:0,
+  'ET-IONIC-ATT-C':1},deck:[],credits:0,minerals:0,packsOpened:0,
   equippedMother:'N00',exclusiveUpgrades:{},claimedRewards:[],collectionHistory:[],
   retiredOwned:{},retiredDeck:null,retiredExclusiveUpgrades:{}};
 }
@@ -44,6 +44,7 @@ export function normalizeFleetInventory(value){
  candidate.retiredDeck=Array.isArray(value.retiredDeck)?[...value.retiredDeck]:
   oldDeck.length?[...oldDeck]:null;
  candidate.credits=clampInt(value.credits,0,1e9);
+ candidate.minerals=clampInt(value.minerals,0,1e9);
  candidate.packsOpened=clampInt(value.packsOpened,0,1e7);
  candidate.equippedMother=shipConfig(value.equippedMother)&&(!isEventHorizon(value.equippedMother)||EVENT_HORIZON.releaseReady)?value.equippedMother:'N00';
  const oldUpgrades={},upgrades={};
