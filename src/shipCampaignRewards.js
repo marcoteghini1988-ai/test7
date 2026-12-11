@@ -1,4 +1,6 @@
-import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars} from './officialBossMotherShips.js';
+import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
+import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedDailyMissionStars} from './overhaul/villageProgression.js';
+import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars,approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
 import {unlockedPrebossShopCards} from './overhaul/campaignEncounterMothers.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 // Navicelle ottenibili nella nuova campagna matematica.
@@ -105,4 +107,54 @@ export async function recordApprovedPrebossVictory(result,storage=globalThis.loc
 }
 export function approvedPrebossShopEntitlements(collection){
  return unlockedPrebossShopCards(collection?.approvedEncounterBestStars,APPROVED_TEN_CAMPAIGN_ENCOUNTERS);
+}
+
+/** Stage the actual completed offline battle synchronously before showing the
+ * victory panel. If the app is closed before async rewards finish, the same
+ * journal is resumed on next Home open. Server matches must settle server-side.
+ */
+export function stageApprovedFinishedCampaignBattle(session,battle,storage=globalThis.localStorage,now=Date.now()){
+ if(!session?.approvedEncounterId||!session.approvedMotherInstance||battle?.phase!=='finished'||!['A','B'].includes(battle.winner))
+  return {ok:false,reason:'invalid_battle'};
+ const collection=readShipCollection(storage),approved=approvedCampaignEncounterForBattle(session.approvedEncounterId,collection.approvedEncounterBestStars);
+ if(!approved||battle.sides?.B?.ships?.[0]?.id!==approved.motherId)return {ok:false,reason:'invalid_encounter'};
+ const matchId='campaign:'+session.approvedEncounterId+':'+battle.startedAtMs+':'+battle.seed;
+ const finishedAt=Number.isSafeInteger(battle.finishedAtMs)&&battle.finishedAtMs>=0?Math.min(battle.finishedAtMs,now):now;
+ const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
+ const result={matchId,encounterId:approved.id,enemyMotherId:approved.motherId,...session.approvedMotherInstance,
+  winner:battle.winner,finishedAt,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount)};
+ const queued=queueApprovedCampaignResult(readFleetInventory(storage),result,now);
+ if(!queued.ok)return queued;
+ if(!queued.alreadyQueued)writeFleetInventory(queued.inventory,storage);
+ return {ok:true,matchId};
+}
+export async function settleApprovedFinishedCampaignResult(matchId,storage=globalThis.localStorage){
+ const entry=readFleetInventory(storage).village.pendingCampaignResults.find(r=>r.matchId===matchId);
+ if(!entry)return {ok:true,alreadySettled:true};
+ const collection=readShipCollection(storage),approved=approvedCampaignEncounterForBattle(entry.encounterId,collection.approvedEncounterBestStars);
+ if(!approved||approved.motherId!==entry.enemyMotherId)return {ok:false,reason:'invalid_encounter'};
+ if(entry.winner==='A'){
+  if(approved.kind==='preboss'){
+   const result=await recordApprovedPrebossVictory({mode:'campaign',winner:'A',encounterId:approved.id,enemyMotherId:entry.enemyMotherId,stars:entry.stars},storage);
+   if(!result.ok)return result;
+  }else{
+   const result=await claimApprovedGuardianVictory({mode:'campaign',winner:'A',encounterId:approved.id,motherId:entry.enemyMotherId},collection.approvedEncounterBestStars,storage);
+   if(!result.granted&&result.reason!=='already_claimed')return {ok:false,reason:result.reason};
+  }
+ }
+ // Read latest wallet after ship settlement. Repair and daily completion
+ // and journal removal are one inventory write; retry is idempotent.
+ const current=readFleetInventory(storage);
+ const repair=recordApprovedMotherBattle(current,{mode:'campaign',...entry,won:entry.winner==='A'},entry.finishedAt);
+ if(!repair.ok)return repair;
+ const daily=recordApprovedDailyMissionStars(repair.inventory,entry.dailyStars,entry.finishedAt);
+ if(!daily.ok)return daily;
+ writeFleetInventory(removeApprovedCampaignResult(daily.inventory,matchId),storage);
+ return {ok:true};
+}
+export async function flushApprovedFinishedCampaignResults(storage=globalThis.localStorage){
+ const pending=readFleetInventory(storage).village.pendingCampaignResults;
+ const results=[];
+ for(const r of pending)results.push(await settleApprovedFinishedCampaignResult(r.matchId,storage));
+ return results;
 }
