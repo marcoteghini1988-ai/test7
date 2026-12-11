@@ -31,7 +31,8 @@ export const NEXT_NEW_WEAPON_CARDS=Object.freeze([...APPROVED_BASE_WEAPONS,
  ...CONFIRMED_WEAPON_CARDS,...MULTI_WEAPON_CARDS,...DESIGNED_WEAPON_CARDS,
  ...CONFIRMED_TRANSFER_WEAPONS]);
 // Le Combo sono un catalogo aggiuntivo; nessuna evoluzione o acquisto automatico.
-export const NEXT_WEAPON_COLLECTION_CARDS=Object.freeze([...CURRENT_WEAPON_CARDS,...ROBOT_COMBO_CARDS]);
+export const NEXT_WEAPON_COLLECTION_CARDS=CURRENT_WEAPON_CARDS;
+export const NEXT_ROBOT_COMBO_COLLECTION_CARDS=ROBOT_COMBO_CARDS;
 // L'array storico resta di 69 carte per compatibilita' con i salvataggi.
 // Il registro acquistabile comprende 73 originali e 162 evoluzioni.
 export const NEXT_NEW_WEAPON_BY_ID=CURRENT_WEAPON_BY_ID;
