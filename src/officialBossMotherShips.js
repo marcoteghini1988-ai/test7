@@ -23,3 +23,29 @@ export function officialBossMotherShip(planetId){
  return Number.isInteger(id)&&Object.hasOwn(OFFICIAL_BOSS_MOTHER_SHIPS,id)
   ?OFFICIAL_BOSS_MOTHER_SHIPS[id]:null;
 }
+
+// Roster approved on 11 December: one Guardian per combat element.
+// The previous 12-planet runtime remains intact until Event Horizon and the
+// 10-territory save/encounter migration are implemented together.
+export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
+ {element:'ionic',planetId:1,motherId:'N00',name:'Voltillery'},
+ {element:'plasma',planetId:2,motherId:'C01',name:'Lince Solare'},
+ {element:'refrigerant',planetId:3,motherId:'C02',name:'Vespa di Vetro'},
+ {element:'void',planetId:6,motherId:'C03',name:'Corvo a Impulsi'},
+ {element:'metallic',planetId:7,motherId:'R01',name:'Falco Binario'},
+ {element:'cryogenic',planetId:11,motherId:'E01',name:'Nefelarca'},
+ {element:'aerial',planetId:14,motherId:'E02',name:'Vortiluce'},
+ {element:'radiant',planetId:17,motherId:'L01',name:'Eclisse Reale'},
+ {element:'mineral',planetId:19,motherId:'L03',name:'Titano Ossidiana'},
+ {element:'gravity',planetId:null,motherId:null,name:'Event Horizon',designPending:true}
+].map(Object.freeze));
+// Reserved, not deleted. Their existing assets and player ownership remain.
+// Once the new campaign activates, the album only reveals them when released.
+export const RESERVED_CAMPAIGN_MOTHER_IDS=Object.freeze(['R02','R04','L04']);
+export const approvedGuardianForElement=element=>APPROVED_TEN_GUARDIAN_ROSTER.find(g=>g.element===element)||null;
+export const isReservedCampaignMother=id=>RESERVED_CAMPAIGN_MOTHER_IDS.includes(id);
+if(APPROVED_TEN_GUARDIAN_ROSTER.length!==10||
+ new Set(APPROVED_TEN_GUARDIAN_ROSTER.map(x=>x.element)).size!==10||
+ APPROVED_TEN_GUARDIAN_ROSTER.some(x=>x.motherId&&(!getShipDefinition(x.motherId)||isReservedCampaignMother(x.motherId)))||
+ RESERVED_CAMPAIGN_MOTHER_IDS.some(id=>!getShipDefinition(id)))
+ throw Error('Roster approvato dei dieci Guardiani incoerente');
