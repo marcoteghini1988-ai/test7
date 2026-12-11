@@ -2,6 +2,7 @@ import {approvedVillageView,approvedMotherRepairStatus,approvedMotherRepairMinut
 import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
+import {canStartApprovedCampaignEncounter} from './overhaul/territoryNavigation.js';
 import {recordApprovedPrebossVictory,claimApprovedGuardianVictory} from './shipCampaignRewards.js';
 import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
@@ -140,7 +141,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    supportCollection=readSupportCollection();
   const owned=findMother(ships);
   if(!owned)throw new Error('Nessuna Macchina Madre posseduta.');
-  const approved=approvedEncounterId?approvedCampaignEncounterForBattle(approvedEncounterId,ships.approvedEncounterBestStars):null;
+  const approved=approvedEncounterId?canStartApprovedCampaignEncounter(ships,inventory,approvedEncounterId):null;
   if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
   if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
   if(approved&&!approvedMotherRepairStatus(inventory,owned.instanceId).available)throw new Error('Madre in riparazione. Aspetta, usa una unità nell’Hangar o scegli un’altra Madre trasportata nell’Assetto.');
