@@ -1,3 +1,5 @@
+import {APPROVED_TEN_GUARDIAN_ROSTER,approvedTerritoryVictoryStatus} from './officialBossMotherShips.js';
+import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 // Navicelle ottenibili nella nuova campagna matematica.
 // Progressione esplicita, una carta PERMANENTE per soglia. Le vittorie ripetute
 // non duplicano il modello né generano crediti per altre navicelle.
@@ -57,4 +59,29 @@ export function claimCampaignSupportUnlock(mode,globalSector,storage=globalThis.
  if(freeSlot>=0)next=equipSupportInstance(next,freeSlot,instanceId);
  const collection=writeSupportCollection(next,storage);
  return {granted:true,slot:milestone.slot,instanceId,supportId:milestone.supportId,collection};
+}
+
+// Settlement for the approved ten-Guardian campaign. The caller must pass
+// the committed battle result and verified encounter stars, not client input.
+// Support access is a derived shop entitlement, never an automatic gift.
+export async function claimApprovedGuardianVictory(result,verifiedEncounterStars,storage=globalThis.localStorage){
+ const guardian=APPROVED_TEN_GUARDIAN_ROSTER.find(g=>g.bossEncounterId===result?.encounterId);
+ if(!guardian||result?.mode!=='campaign'||result?.winner!=='A'||result?.motherId!==guardian.motherId||
+  guardian.designPending||!approvedTerritoryVictoryStatus(guardian.order,verifiedEncounterStars).bossRevealed)
+  return {granted:false,reason:'unverified_guardian_victory'};
+ let claimed=false;
+ const collection=await updateShipCollection(current=>{
+  const claims=current.approvedGuardianClaims||[];
+  if(claims.includes(guardian.bossEncounterId))return current;
+  claimed=true;
+  const next=grantShipCard(current,guardian.motherId);
+  return {...next,approvedGuardianClaims:[...claims,guardian.bossEncounterId]};
+ },storage);
+ return {granted:claimed,reason:claimed?'unlocked':'already_claimed',motherId:guardian.motherId,
+  supportModelId:APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[guardian.element],collection};
+}
+export function approvedGuardianUnlockedSupportModels(collection){
+ const claims=new Set(collection?.approvedGuardianClaims||[]);
+ return APPROVED_TEN_GUARDIAN_ROSTER.filter(g=>!g.designPending&&claims.has(g.bossEncounterId))
+  .map(g=>APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[g.element]);
 }
