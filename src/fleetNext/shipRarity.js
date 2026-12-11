@@ -74,7 +74,7 @@ export function motherCombatStatsForRarity(rarity,shipId='L04'){
 // Revised approved ordinary repair policy: per-Mother duration, not a
 // uniform rarity table. Exact durations are pending the individual balance.
 export const APPROVED_MOTHER_REPAIR_POLICY=Object.freeze({
- durationSource:'individual_mother',durationIncreasesWithRarity:true,naturalUnitsCap:4,unitRechargeMinutes:60,
+ durationSource:'individual_mother',durationDecreasesWithRarity:true,naturalUnitsCap:4,unitRechargeMinutes:60,
  rechargeOneAtATime:true,bonusReserve:true
 });
 // Pure calculation using a trusted persisted next recharge time, independently
