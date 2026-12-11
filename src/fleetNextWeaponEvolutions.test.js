@@ -164,3 +164,23 @@ test('Approved point 2: exact 80 reserved IDs and all 43 playable reference deck
  }
  assert.equal(new Set(decks.map(d=>d.cards.slice().sort().join('|'))).size,43);
 });
+
+test('Approved point 2: direct tiers and boss deck purchases enforce exclusions and unlocks',async()=>{
+ const {APPROVED_RESERVED_PREBUILT_IDS}=await import('./fleetNext/nextDeckLoadout.js');
+ const {ROBOT_COMBO_CARDS}=await import('./fleetNext/robotComboCards.js');
+ const {approvedReferenceDecks,approvedOrdinaryPackPool,quoteApprovedSingleCard,quoteApprovedReferenceDeck}=await import('./overhaul/progressionCatalog.js');
+ const inv={...createFleetInventory(),credits:1000000,owned:{}};
+ for(const id of [...APPROVED_RESERVED_PREBUILT_IDS,...ROBOT_COMBO_CARDS.map(c=>c.id)]){
+  assert.equal(quoteApprovedSingleCard(inv,id,'Leggendaria').ok,false,id);
+  assert.ok(!SHIP_RARITIES.some(r=>approvedOrdinaryPackPool(r).includes(id)),id);
+ }
+ assert.equal(quoteApprovedSingleCard(inv,'energy-plasma-l','Comune').ok,false);
+ const single=quoteApprovedSingleCard(inv,'energy-plasma-l','Leggendaria');assert.equal(single.ok,true);assert.equal(single.inventory.owned['energy-plasma-l'],1);
+ const decks=approvedReferenceDecks(),boss=decks.find(d=>d.kind==='boss');
+ assert.equal(quoteApprovedReferenceDeck(inv,boss.id,{shopRarity:'Leggendaria'}).ok,false);
+ const purchase=quoteApprovedReferenceDeck(inv,boss.id,{shopRarity:'Leggendaria',guardianClaims:[boss.requiresBossEncounterId]});
+ assert.equal(purchase.ok,true);assert.equal(Object.values(purchase.inventory.owned).reduce((a,b)=>a+b,0),40);
+ assert.equal(purchase.inventory.credits,inv.credits-purchase.price);
+ assert.equal(quoteApprovedReferenceDeck(inv,decks.find(d=>d.kind==='starter').id,{shopRarity:'Leggendaria'}).ok,false);
+ assert.equal(quoteApprovedReferenceDeck(inv,decks.find(d=>d.kind==='strategic').id,{shopRarity:'Comune'}).ok,false);
+});
