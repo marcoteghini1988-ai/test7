@@ -7,7 +7,7 @@ import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '..
 import {grantStarterDeck} from './starterDecks.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
-import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest} from './campaignTreasures.js';
+import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
@@ -402,7 +402,7 @@ test('Ten fixed cross-territory key holders, three stars only, no map prerequisi
  stars[chests[0].guardianEncounterId]=3;
  assert.deepEqual(approvedSpecialChestKeys(stars),[chests[0].keyId]);
 });
-test('Special chests require real discovery, exact key and configured unique card; one-time open persists',()=>{
+test('Special chests require real discovery and exact key; mixed level-capped rewards persist once',()=>{
  const now=Date.now(),chest=APPROVED_SPECIAL_CAMPAIGN_CHESTS[0],first=APPROVED_TERRITORY_LAYOUTS[0];
  let inv=funded();const collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
  assert.equal(discoverApprovedSpecialChest(inv,collection,chest.chestId,chest.discoveryEncounterId,now).ok,false);
@@ -410,18 +410,25 @@ test('Special chests require real discovery, exact key and configured unique car
  assert.equal(discoverApprovedSpecialChest(inv,collection,chest.chestId,first.nodes[0].id,now).ok,false);
  const discovered=discoverApprovedSpecialChest(inv,collection,chest.chestId,chest.discoveryEncounterId,now);assert.ok(discovered.ok);
  inv=discovered.inventory;
- assert.equal(openApprovedSpecialChest(inv,collection,chest.chestId,now).reason,'missing_key');
+ assert.equal(openApprovedSpecialChest(inv,collection,chest.chestId,{now,playerLevel:30}).reason,'missing_key');
  collection.approvedEncounterBestStars[chest.guardianEncounterId]=3;
- assert.equal(openApprovedSpecialChest(inv,collection,chest.chestId,now).reason,'reward_pending');
  assert.equal(approvedSpecialChestStatus(inv,collection,now)[0].keyOwned,true);
- const reward=APPROVED_RESERVED_PREBUILT_IDS.find(id=>OFFICIAL_CARD_CATALOG.some(c=>c.id===id));
- assert.ok(reward);
- const configured=APPROVED_SPECIAL_CAMPAIGN_CHESTS.map(c=>c.chestId===chest.chestId?{...c,rewardCardId:reward}:c);
- const opened=openApprovedSpecialChest(inv,collection,chest.chestId,now,configured);assert.ok(opened.ok);
- assert.equal(opened.inventory.owned[reward],1);
+ assert.equal(approvedSpecialChestRewardProfile(chest,1).maxRarity,'Comune');
+ assert.equal(approvedSpecialChestRewardProfile(chest,99).maxRarity,'Rara');
+ const configured=APPROVED_SPECIAL_CAMPAIGN_CHESTS;
+ assert.ok(new Set(configured.map(c=>c.rewardKind)).size>=3);
+ assert.ok(configured.every(c=>c.rewardCardId===null));
+ const opened=openApprovedSpecialChest(inv,collection,chest.chestId,{now,playerLevel:99,random:()=>.99});assert.ok(opened.ok);
+ assert.ok(opened.rewards.cards.length>1);
+ assert.ok(opened.rewards.cards.every(id=>!APPROVED_RESERVED_PREBUILT_IDS.includes(id)));
+ assert.ok(opened.rewards.cards.every(id=>['Comune','Rara'].includes(OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita)));
+ assert.ok(opened.inventory.minerals>inv.minerals);
  const s=storage();writeFleetInventory(opened.inventory,s);const reloaded=readFleetInventory(s);
- assert.equal(reloaded.owned[reward],1);assert.ok(reloaded.village.treasures.openedChests.includes(chest.chestId));
- assert.equal(openApprovedSpecialChest(reloaded,collection,chest.chestId,now,configured).reason,'already_opened');
+ assert.ok(opened.rewards.cards.every(id=>reloaded.owned[id]>=1));
+ assert.ok(reloaded.village.treasures.openedChests.includes(chest.chestId));
+ assert.equal(openApprovedSpecialChest(reloaded,collection,chest.chestId,{now,playerLevel:99}).reason,'already_opened');
+ const early=openApprovedSpecialChest(inv,collection,chest.chestId,{now,playerLevel:1,random:()=>.99});
+ assert.ok(early.rewards.cards.every(id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita==='Comune'));
 });
 
 test('Finished campaign journal survives closing before reward settlement and replays exactly once',async()=>{
