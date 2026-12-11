@@ -23,6 +23,7 @@ on:
       - 'src/overhaul/ApprovedCryptPanel.jsx'
       - 'src/overhaul/escalationProgression.js'
       - 'src/overhaul/ApprovedEscalationPanel.jsx'
+      - 'src/overhaul/CollectionBook.jsx'
       - 'src/overhaul/ApprovedTerritoryPanel.jsx'
       - 'src/fleetNext/collection.js'
       - 'src/overhaul/villageProgression.test.js'
