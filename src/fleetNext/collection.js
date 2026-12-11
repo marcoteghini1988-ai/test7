@@ -1,3 +1,4 @@
+import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
 import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
 import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
@@ -199,5 +200,21 @@ export function redeemApprovedNormalChest(collection,chestId,playerLevel=1,stora
 export function saveApprovedTerritorySecret(collection,secretId,encounterId,storage=globalThis.localStorage){
  const result=discoverApprovedTerritorySecret(readFleetInventory(storage),collection,secretId,encounterId);
  if(!result.ok||result.alreadyDiscovered)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function purchaseApprovedCryptRestoration(collection,element,storage=globalThis.localStorage){
+ const result=startApprovedCryptRestoration(readFleetInventory(storage),collection,element);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function installApprovedCryptMother(collection,element,storage=globalThis.localStorage){
+ const result=placeApprovedCryptMother(readFleetInventory(storage),collection,element);
+ if(!result.ok||result.alreadyPlaced)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function openApprovedCryptPortal(collection,storage=globalThis.localStorage){
+ const result=revealApprovedCryptPortal(readFleetInventory(storage),collection);
+ if(!result.ok||result.alreadyRevealed)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
