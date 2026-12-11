@@ -44,3 +44,11 @@ export function approvedCampaignBattleReward({order,sectorLevel,boss=false,winne
   specialCurrency:firstVictory&&boss?1+Math.floor((order-1)/4):0,
   bonusRepairs:firstVictory&&boss&&[3,6,9].includes(order)?1:0};
 }
+
+/* The new campaign pays conversions in universal mineral, not the older
+ * high virtual-credit table. Candidates align with the minimum progression. */
+export const APPROVED_MINERAL_CONVERSION_COSTS=Object.freeze({
+ mother:Object.freeze({Rara:12,Epica:24,Leggendaria:45}),
+ support:Object.freeze({Rara:8,Epica:18,Leggendaria:32})
+});
+export const approvedMineralConversionCost=(kind,rarity)=>APPROVED_MINERAL_CONVERSION_COSTS[kind]?.[rarity]??null;
