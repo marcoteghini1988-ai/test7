@@ -1,3 +1,4 @@
+import {approvedVillageView} from './overhaul/villageProgression.js';
 import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
@@ -74,10 +75,10 @@ import {HP_SYNC_RULESET,activeSynchronizationPenalty} from './fleetNext/hpSynchr
 import {exclusiveRarityAtLevel} from './fleetNext/exclusiveEvolution.js';
 import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
 import {elementalAbility,chargedElementalEnergy,totalElementalEnergy} from './fleetNext/elementalAbilities.js';
-import {readNextDeckSelection,buildNextBaseDeck} from './fleetNext/nextDeckLoadout.js';
+import {readNextDeckSelection,buildNextBaseDeck,approvedBattleDeck} from './fleetNext/nextDeckLoadout.js';
 import {strategyChoicePrompts} from './fleetNext/strategyEffects.js';
 import {buildCampaignNpcDeck,buildApprovedCampaignNpcDeck} from './fleetNext/npcDeck.js';
-import {readSupportCollection,equippedSupportRoster} from './fleetNext/supportCollection.js';
+import {readSupportCollection,equippedSupportRoster,approvedEquippedSupportRoster} from './fleetNext/supportCollection.js';
 import {livingSkillSupports,advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
 import {fleetResolutionSequence,releaseFleetTurnAfterEffects} from './fleetNext/turnPresentation.js';
 import {npcSupportRoster} from './fleetNext/supportCampaign.js';
@@ -159,8 +160,13 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const levelEnemy=combatLevelForRarity(motherEnemy,rivalRarity);
   // Il mazzo resta di massimo 40 carte; le vecchie esclusive sono sospese.
   // Non importa mai il vecchio inventario/mazzo ritirato.
-  const playerDeck=buildNextBaseDeck(inventory,owned.shipId,playerLevel,readNextDeckSelection());
-  const supportRoster=equippedSupportRoster(supportCollection);
+  const view=approved?approvedVillageView(inventory):null;
+  const selection=approved?approvedBattleDeck(inventory):{ok:true,deck:readNextDeckSelection()};
+  if(!selection.ok)throw new Error(selection.reason);
+  const playerDeck=buildNextBaseDeck(inventory,owned.shipId,playerLevel,selection.deck);
+  if(approved&&playerDeck.baseDeck.length!==40)throw new Error('Mazzo Assetto non più valido: ricontrolla le carte possedute.');
+  const supportRoster=approved?approvedEquippedSupportRoster(supportCollection,inventory):equippedSupportRoster(supportCollection);
+  const battleSupports=approved?{...supportCollection,unlockedSlots:view.supportBays,equipped:supportCollection.equipped.map((id,slot)=>slot<view.supportBays?id:null)}:supportCollection;
   const rivalRoster=npcSupportRoster(approved?APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[approved.element]:npc?campaignMother:motherEnemy,mode,battleSector,supportCollection.unlockedSlots);
   const battleSeed=Math.floor(Math.random()*0x7fffffff)+1;
   const rivalDeck=approved?buildApprovedCampaignNpcDeck(approved,levelEnemy,rivalRarity,battleSeed):buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
@@ -169,7 +175,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
    priorityA:readPriority(),deckA:playerDeck.baseDeck,deckB:rivalDeck,
    supportRosterA:supportRoster,supportRosterB:rivalRoster,scoutingPlayer:'A',
-   preparedFusionsA:prepareFusionPlans(supportCollection,playerDeck.baseDeck,inventory,readPreparedFusion()),fusionUnlockedA:unlockedLegendaryModels(supportCollection),
+   preparedFusionsA:prepareFusionPlans(battleSupports,playerDeck.baseDeck,inventory,readPreparedFusion()),fusionUnlockedA:unlockedLegendaryModels(battleSupports),
    upgradesA:inventory.exclusiveUpgrades,
    mode,bossName:approved?.kind==='boss'?approved.name:boss?.name||null,bossId:approved?.kind==='boss'?approved.planetId:boss?.planetId??null,planetId:approved?.planetId??bossPlanetId,
    sectorNumber:battleSector,seed:battleSeed,
