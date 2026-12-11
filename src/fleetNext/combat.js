@@ -4332,7 +4332,7 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
     shot.targets.push({kind,id:unit.id,damage,destroyed:unit.destroyed});
     if(h.phase==='combo')affected.push({kind,unit});
    }
-   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase});
+   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase,elementId:h.elementId});
   }
  }finally{comboRestoreTemporary(b,ctx.who,temporarily);}
  if(plan.combo&&affected.length){
@@ -4361,7 +4361,7 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
   events.push(emit(b,ctx.who,'robot-combo-status',p.name+' · '+effect,{cardId:c.id,pairId:p.id,effect}));
  }
  if(machine.deployedPly===b.ply)shot.played.push(c.id);
- events.push(emit(b,ctx.who,'weapon-designed-shot',machine.name+' · '+p.name,{cardId:c.id,machineId:machine.id,machineSlot:machine.slot,pattern:'elemental-combo',pairId:p.id,combo:plan.combo,actualDamage:impacts.reduce((n,h)=>n+h.actualDamage,0),hitCount:impacts.length,impacts}));
+ events.push(emit(b,ctx.who,'weapon-designed-shot',machine.name+' · '+p.name,{cardId:c.id,machineId:machine.id,machineSlot:machine.slot,pattern:'elemental-combo',pairId:p.id,comboElementId:p.comboElementId,combo:plan.combo,actualDamage:impacts.reduce((n,h)=>n+h.actualDamage,0),hitCount:impacts.length,impacts}));
 }
 function tickElementalComboBurns(b,events){
  const who=b.turn,side=b.sides[who];
