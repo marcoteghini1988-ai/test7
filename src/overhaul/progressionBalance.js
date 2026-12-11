@@ -67,3 +67,13 @@ export function normalizeApprovedMachineEvolution(raw,rarity){
  const safe=startApprovedMachineEvolution(raw.from,raw.to,raw.startedAt);
  return safe&&safe.readyAt===raw.readyAt?safe:null;
 }
+
+// One UTC game day, no renewal from moving the offline clock backwards.
+export function normalizeApprovedShopPackPurchases(raw,now=Date.now()){
+ const today=new Date(now).toISOString().slice(0,10);
+ const stored=typeof raw?.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.day)?raw.day:'';
+ const day=stored>today?stored:today;
+ if(stored!==day||!raw.counts||typeof raw.counts!=='object'||Array.isArray(raw.counts))return {day,counts:{}};
+ const counts=Object.fromEntries(Object.entries(raw.counts).filter(([id,n])=>/^shop-pack-[a-z0-9-]{1,48}$/.test(id)&&n===1));
+ return {day,counts};
+}
