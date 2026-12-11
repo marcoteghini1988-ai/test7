@@ -1,4 +1,4 @@
-import {approvedVillageView} from './overhaul/villageProgression.js';
+import {approvedVillageView,approvedMotherRepairStatus} from './overhaul/villageProgression.js';
 import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
@@ -65,7 +65,7 @@ import {obsidianFusedEscort,obsidianModuleActive,obsidianPending,
 import {arkModuleActive,arkEscorts,arkFusedEscorts,arkUnfusedEscorts,
  arkEnemyUnits,arkDamagedEscorts,arkModulesInDiscard} from './fleetNext/arkEngine.js';
 import {describeEffect,describeEscortEffect,describeBossPassive,effectNeedsOwnTarget,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
-import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle,saveApprovedDailyMissionResult} from './fleetNext/collection.js';
+import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle,saveApprovedDailyMissionResult,saveApprovedMotherBattleResult} from './fleetNext/collection.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
 import {sacrificeIndependentFleetSupport,chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
 import {generatorCardCount,generatorCoolingOwnTurns} from './fleetNext/motherGeneratorBalance.js';
@@ -143,6 +143,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const approved=approvedEncounterId?approvedCampaignEncounterForBattle(approvedEncounterId,ships.approvedEncounterBestStars):null;
   if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
   if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
+  if(approved&&!approvedMotherRepairStatus(inventory,owned.instanceId).available)throw new Error('Madre in riparazione. Aspetta, usa una unità nell’Hangar o scegli un’altra Madre trasportata nell’Assetto.');
   const battleSector=approved?(approved.order-1)*10+approved.sectorLevel:sectorNumber;
   const boss=!approved?officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
    sectorLevel:bossSectorLevel}):null;
@@ -181,7 +182,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    sectorNumber:battleSector,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
    strategicNoDeterioration:true
-  }),approvedEncounterId:approved?.id||null,error:''};
+  }),approvedEncounterId:approved?.id||null,approvedMotherInstance:approved?{instanceId:owned.instanceId,shipId:owned.shipId,rarity:playerRarity}:null,error:''};
  }catch(e){return {battle:null,error:e?.message||'Battaglia non disponibile'};}
 }
 // Questa è esattamente la formazione spaziale 3D precedente:
@@ -1126,6 +1127,11 @@ export default function OfficialFleetBattle3D({
   submitting.current=true;setBusy(true);
   try{
    const won=battle.winner==='A';
+   if(session.approvedEncounterId&&session.approvedMotherInstance&&['A','B'].includes(battle.winner)){
+    const saved=saveApprovedMotherBattleResult({mode:'campaign',...session.approvedMotherInstance,matchId:'campaign:'+session.approvedEncounterId+':'+battle.startedAtMs+':'+battle.seed,won});
+    if(!saved.ok)throw Error(saved.reason);
+    window.dispatchEvent(new Event('eclissi-shop-changed'));
+   }
    if(won&&session.approvedEncounterId){
     const current=readShipCollection();
     const approved=approvedCampaignEncounterForBattle(session.approvedEncounterId,current.approvedEncounterBestStars);
