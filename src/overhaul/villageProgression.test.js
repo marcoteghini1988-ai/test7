@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy,quoteApprovedAcceleration,spendApprovedAcceleration} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -687,4 +687,27 @@ test('Shop decks are 12 distinct tactical player configurations, no NPC deck can
  assert.ok(buy.ok);assert.ok(buy.price>0);assert.equal(buy.inventory.credits,inv.credits-buy.price);
  assert.equal(quoteApprovedShopDeck(buy.inventory,deck.id,'Comune').price,0);
  assert.ok(saveApprovedDeckSlot(buy.inventory,0,[...deck.cards]).ok);
+});
+
+test('Special currency acceleration completes only paid ordinary jobs, never Escalation losses',()=>{
+ const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:5}};
+ const started=startApprovedVillageUpgrade(inv,'hangar',99,now);assert.ok(started.ok);inv=started.inventory;
+ const quote=quoteApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(quote.ok);
+ const accelerated=spendApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(accelerated.ok);
+ assert.equal(approvedVillageView(accelerated.inventory,now).hangarLevel,2);
+ assert.equal(accelerated.inventory.minerals,inv.minerals);
+ inv=accelerated.inventory;
+ const loss=recordApprovedMotherBattle(inv,{mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'accelerate-loss',won:false},now);
+ inv=loss.inventory;
+ const repaired=spendApprovedAcceleration(inv,'motherRepair','ship:N00',now);assert.ok(repaired.ok);
+ assert.equal(approvedMotherRepairStatus(repaired.inventory,'ship:N00',now).available,true);
+ assert.equal(approvedRepairView(repaired.inventory,now).units,4);
+ inv=repaired.inventory;
+ const guardian=APPROVED_TEN_GUARDIAN_ROSTER[0],collection={approvedGuardianClaims:[guardian.bossEncounterId],cards:[{shipId:guardian.motherId}]};
+ const startedCrypt=startApprovedCryptRestoration(inv,collection,guardian.element,now);assert.ok(startedCrypt.ok);
+ const restored=spendApprovedAcceleration(startedCrypt.inventory,'crypt',guardian.element,now);assert.ok(restored.ok);
+ const state=approvedCryptView(restored.inventory,collection,now);
+ assert.equal(state.stations[0].restored,true);assert.equal(state.stations[0].motherPlaced,false);assert.equal(state.stations[1].territoryUnlocked,false);
+ assert.equal(spendApprovedAcceleration(restored.inventory,'escalation','ship:N00',now).ok,false);
+ assert.equal(approvedPlayerProgressView(restored.inventory).specialCurrency,2);
 });
