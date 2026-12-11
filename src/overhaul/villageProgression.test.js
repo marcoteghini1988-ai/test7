@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -237,4 +237,20 @@ test('Daily ranking depends on the configured metric, preserves ties and exclude
  }
  const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
  assert.match(panel,/APPROVED_DAILY_CHALLENGE_ATTEMPTS/);
+});
+
+test('Daily challenge ties compare quality in confirmed order and use it for best attempt',()=>{
+ const fast=dailyOutcome(100,1,50),slow=dailyOutcome(200,1,90);
+ assert.ok(compareApprovedDailyResults(fast,slow,'components')<0);
+ assert.ok(compareApprovedDailyResults(dailyOutcome(100,3,50),dailyOutcome(100,2,90),'time')<0);
+ assert.ok(compareApprovedDailyResults(dailyOutcome(100,2,90),dailyOutcome(100,2,50),'components')<0);
+ assert.ok(compareApprovedDailyResults(dailyOutcome(300,1,90),dailyOutcome(100,3,50),'motherHp')<0);
+ assert.equal(compareApprovedDailyResults(dailyOutcome(100,2,50),dailyOutcome(100,2,50),'time'),0);
+ const now=Date.UTC(2026,11,11,12),challenge=createApprovedDailyChallenge(dailyPreset('components'),now);
+ let p=createApprovedDailyChallengePlayer(challenge);
+ p=reserveApprovedDailyChallengeAttempt(p,challenge,'slow',now).player;
+ p=reserveApprovedDailyChallengeAttempt(p,challenge,'fast',now).player;
+ p=settleApprovedDailyChallengeAttempt(p,challenge,'slow',slow,now+1000).player;
+ p=settleApprovedDailyChallengeAttempt(p,challenge,'fast',fast,now+1000).player;
+ assert.equal(bestApprovedDailyChallengeResult(p,challenge).id,'fast');
 });
