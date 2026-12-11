@@ -13,7 +13,7 @@ import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROV
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
-import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
+import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -656,4 +656,20 @@ test('Candidate full campaign XP and mineral progression covers mandatory Crypt 
  assert.equal(approvedPlayerProgressView(initialized.inventory).xp,50);
  assert.equal(initializeApprovedPlayerProgress(initialized.inventory,1,0).alreadyInitialized,true);
  assert.equal(playerXpThresholdForLevel(1),180);
+});
+
+test('Ordinary Shop packs enforce level rarity, deliver the guaranteed grade and spend only virtual credits',()=>{
+ const inv={...funded(),credits:10000};
+ assert.equal(APPROVED_SHOP_PACKS.length,4);
+ const epic=APPROVED_SHOP_PACKS[2];
+ assert.equal(quoteApprovedShopPack(inv,epic.id,'Rara').ok,false);
+ assert.equal(quoteApprovedShopPack({...inv,credits:0},epic.id,'Epica').ok,false);
+ const bought=purchaseApprovedShopPack(inv,epic.id,'Epica',()=>0);
+ assert.ok(bought.ok,bought.reason);assert.equal(bought.cards.length,epic.count);
+ assert.ok(bought.cards.some(id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita==='Epica'));
+ assert.ok(bought.cards.every(id=>!APPROVED_RESERVED_PREBUILT_IDS.includes(id)&&['Comune','Rara','Epica'].includes(OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita)));
+ assert.equal(bought.inventory.credits,inv.credits-epic.price);
+ assert.equal(bought.inventory.minerals,inv.minerals);
+ assert.equal(bought.inventory.packsOpened,inv.packsOpened+1);
+ const s=storage();writeFleetInventory(bought.inventory,s);assert.equal(readFleetInventory(s).credits,bought.inventory.credits);
 });
