@@ -1,4 +1,4 @@
-import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel} from './progressionBalance.js';
+import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 import {APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
 // Single official progression model for the touch village.
 // Numeric requirements are candidates until the final economy balance.
@@ -36,7 +36,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations),playerProgress:normalizeApprovedPlayerProgress(raw?.playerProgress),specialCurrency:Number.isSafeInteger(raw?.specialCurrency)&&raw.specialCurrency>=0?Math.min(1e9,raw.specialCurrency):0,campaignEconomy:normalizeApprovedCampaignEconomy(raw?.campaignEconomy)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations),playerProgress:normalizeApprovedPlayerProgress(raw?.playerProgress),specialCurrency:Number.isSafeInteger(raw?.specialCurrency)&&raw.specialCurrency>=0?Math.min(1e9,raw.specialCurrency):0,campaignEconomy:normalizeApprovedCampaignEconomy(raw?.campaignEconomy),shopPackPurchases:normalizeApprovedShopPackPurchases(raw?.shopPackPurchases,now)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
