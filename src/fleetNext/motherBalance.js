@@ -1,3 +1,4 @@
+import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {starterMotherStats,isStarterMotherId} from '../overhaul/starterMotherData.js';
 // Griglia di bilanciamento calibrata 21/11/2026: 5-6 minuti a pari rarita'.
 // Nessun livello visibile: le quattro rarita' modulano le statistiche finali.
@@ -39,7 +40,8 @@ export const motherBaselinePotential=profile=>
 
 export function scaledMotherStats(shipId,rarityIndex){
  if(isStarterMotherId(shipId))return starterMotherStats(shipId,rarityIndex);
- const p=LEGENDARY_MOTHER_PROFILES[shipId],scale=MOTHER_RARITY_SCALING[rarityIndex];
+ if(isEventHorizon(shipId)&&rarityIndex!==3)return null;
+ const p=isEventHorizon(shipId)?EVENT_HORIZON.balanceCandidate:LEGENDARY_MOTHER_PROFILES[shipId],scale=MOTHER_RARITY_SCALING[rarityIndex];
  if(!p||!scale)return null;
  const cap=MOTHER_BALANCE_LIMITS;
  const hp=clamp(Math.round(p.maxHp*scale.hp),
