@@ -1,7 +1,8 @@
+import {chargeElementalEnergy} from './fleetNext/elementalAbilities.js';
 import {stageRemainderEntry} from './overhaul/counterRemainderRules.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFleetNextBattle,playImmediateFleetCard,playImmediateFleetComboPair,resolveFleetNextTurn,validateFleetTurn,timeoutFleetTurn} from './fleetNext/combat.js';
+import {createFleetNextBattle,playImmediateFleetCard,playImmediateFleetComboPair,resolveFleetNextTurn,validateFleetTurn,timeoutFleetTurn,autoImmediateFleetAction} from './fleetNext/combat.js';
 import {ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 const target={targetKind:'part',targetId:'weapons'};
 function fixture(p){
@@ -65,4 +66,59 @@ test('incomplete symbiotic pair cannot be consumed by timeout',()=>{
  const r=timeoutFleetTurn(b,b.deadlineMs,{...target,cards:[0],pass:false});
  assert.equal(r.ok,true,r.reason);
  assert.ok(r.battle.sides.A.hand.includes(p.cards[0].id));
+});
+
+function synergy(id,setup=()=>{}){
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id===id),b=fixture(p);setup(b);
+ const r1=playImmediateFleetCard(b,'A',0,target,1);assert.equal(r1.ok,true,r1.reason);
+ const r2=playImmediateFleetCard(r1.battle,'A',0,target,2);assert.equal(r2.ok,true,r2.reason);
+ return r2;
+}
+test('S02 and S07 apply timed burn only to actually damaged enemy',()=>{
+ for(const id of ['s02','s07']){
+  const r=synergy(id),b=r.battle;
+  assert.equal(b.sides.B.robotComboBurns.length,1);
+  const entry=b.sides.B.robotComboBurns[0];
+  assert.equal(entry.kind,'part');assert.ok(entry.damage>0);
+  const done=resolveFleetNextTurn(b,'A',{cards:[],pass:true},3);assert.equal(done.ok,true,done.reason);
+  assert.ok(done.events.some(e=>e.type==='robot-combo-burn'&&e.actualDamage>0));
+ }
+});
+test('S03 freezes one actual Robot Attack slot; S04 grants shield',()=>{
+ const r=synergy('s03');assert.equal(r.battle.sides.B.weaponSlotLocks[0],2);
+ const shield=synergy('s04').battle.sides.A.ships[0].robotComboShield;
+ assert.equal(shield.amount,40);assert.equal(shield.untilPly,2);
+});
+test('S10 temporary open Counter suppression, B06 restores after impact',()=>{
+ const setup=b=>{b.sides.B.defenses=[stageRemainderEntry('counter-d24-e','test-d24','B',0)];};
+ const r=synergy('s10',setup);assert.equal(r.battle.sides.B.defenses.length,0);
+ assert.ok(r.battle.sides.B.strategySuspensions.some(s=>s.cards.some(c=>c.id==='counter-d24-e')));
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b06'),b=fixture(p);setup(b);
+ const pair=playImmediateFleetComboPair(b,'A',[0,1],target,1);assert.equal(pair.ok,true,pair.reason);
+ assert.ok(pair.battle.sides.B.defenses.some(c=>c.id==='counter-d24-e'));
+});
+test('B10 removes two physical Energy cards and exact remaining charges',()=>{
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b10'),b=fixture(p),foe=b.sides.B;
+ assert.equal(chargeElementalEnergy(foe,'plasma','energy-plasma-e',{allowAnyElement:true}),true);
+ assert.equal(chargeElementalEnergy(foe,'ionic','energy-ionic-l',{allowAnyElement:true}),true);
+ assert.equal(chargeElementalEnergy(foe,'ionic','energy-ionic',{allowAnyElement:true}),true);
+ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);assert.equal(r.ok,true,r.reason);
+ assert.deepEqual(r.battle.sides.B.energyPile,['energy-ionic']);
+ assert.equal(r.battle.sides.B.elementalCharges.ionic,1);
+ assert.equal(r.battle.sides.B.elementalCharges.plasma,undefined);
+ assert.ok(r.battle.sides.B.discard.includes('energy-plasma-e'));
+});
+test('IA performs an immediate complete pair without ending its turn',()=>{
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b02'),b=fixture(p);
+ const r=autoImmediateFleetAction(b,'A',1);assert.ok(r?.ok);assert.equal(r.battle.turn,'A');
+ assert.ok(r.events.some(e=>e.pairId===p.id&&e.combo));
+});
+test('synergies can run in reverse order without repeating first attack',()=>{
+ for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='synergy')){
+  const b=fixture(p);b.sides.A.hand.reverse();
+  const r1=playImmediateFleetCard(b,'A',0,target,1);assert.equal(r1.ok,true,r1.reason);
+  const r2=playImmediateFleetCard(r1.battle,'A',0,target,2);assert.equal(r2.ok,true,r2.reason);
+  const shots=r2.events.filter(e=>e.pattern==='elemental-combo'&&e.pairId===p.id);
+  assert.equal(shots.length,1);assert.equal(shots[0].combo,true);
+ }
 });
