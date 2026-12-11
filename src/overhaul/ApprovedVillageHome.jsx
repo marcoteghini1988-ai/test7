@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
 import {approvedMapArchive} from './villageProgression.js';
+import {APPROVED_MAP_REQUIRED_FRAGMENTS,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
+import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 import ApprovedTerritoryPanel from './ApprovedTerritoryPanel.jsx';
@@ -15,10 +17,12 @@ const allowed=new Set(['album','hangar','arena','shop','events','crypt']);
 const labels={assetto:'Assetto',album:'Album',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 function MapArchive({inventory,onOpenCampaign,onOpenMap}){
- const [opened,setOpened]=useState(null);
+ const [opened,setOpened]=useState(null),details=approvedCompletedMapDetails(inventory,opened),diary=approvedTerritoryDiary(inventory);
+ const territoryName=element=>APPROVED_TERRITORY_LAYOUTS.find(r=>r.element===element)?.title||element;
  return <section aria-label="Archivio Mappe"><h2>Mappe</h2>
- {approvedMapArchive(inventory).map(m=><div key={m.id}><button type="button" onClick={()=>{if(m.id==='campaign'&&typeof onOpenCampaign==='function')onOpenCampaign();else if(m.complete&&typeof onOpenMap==='function')onOpenMap(m.id);else setOpened(m.id);}}>{m.name}</button><small>{m.availableAtStart?' · Disponibile':m.required===null?' · Frammenti da configurare':m.complete?' · Completa':' · '+m.collected+'/'+m.required}</small></div>)}
- {opened&&<p role="status">{opened==='campaign'?'I dieci territori avranno la nuova pergamena; collegamento campagna in lavorazione.':'La pergamena si rivela solo con tutti i frammenti effettivi.'}</p>}
+ {approvedMapArchive(inventory,APPROVED_MAP_REQUIRED_FRAGMENTS).map(m=><div key={m.id}><button type="button" onClick={()=>{if(m.id==='campaign'&&typeof onOpenCampaign==='function')onOpenCampaign();else if(m.complete&&typeof onOpenMap==='function')onOpenMap(m.id);else setOpened(m.id);}}>{m.name}</button><small>{m.availableAtStart?' · Disponibile':m.required===null?' · Frammenti da configurare':m.complete?' · Completa':' · '+m.collected+'/'+m.required}</small></div>)}
+ {opened&&(!details?<p role="status">La pergamena si rivela solo con tutti i frammenti effettivi.</p>:<section aria-label="Mappa completa"><h3>Mappa ricostruita</h3>{details.map((item,i)=><p key={item.locationId+':'+i}>{territoryName(item.element)} · {item.label} · {item.locationId}</p>)}</section>)}
+ <section aria-label="Diario delle scoperte"><h3>Diario</h3>{diary.length?diary.map(s=><p key={s.id}>{s.clue}</p>):<p>Ancora nessun indizio scoperto.</p>}</section>
  </section>;
 }
 export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
