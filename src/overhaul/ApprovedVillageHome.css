@@ -1,0 +1,10 @@
+/* Functional panel integration over the existing authored city. Visual styling
+   and original building changes are expressly pending the final asset pass. */
+.approved-village-home{position:relative;width:100%;flex:1;min-height:0;overflow:hidden;background:#0c1720;color:#fff7e3}
+.approved-village-city{position:absolute;inset:0;width:100%;height:100%;border:0}
+.approved-village-hud{position:absolute;z-index:4;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;background:linear-gradient(#091522c9,transparent);pointer-events:none}
+.approved-village-hud>div{pointer-events:auto;display:flex;gap:4px;align-items:center}.approved-village-hud>div:first-child{flex-direction:column;align-items:flex-start;font-size:11px}
+.approved-village-hud button,.approved-village-panel button{min-height:40px;border:1px solid #a88c54;background:#102333;color:#fff5db;border-radius:5px;padding:6px 10px;cursor:pointer}
+.approved-village-panel{position:absolute;inset:5px;z-index:7;background:#081522f5;color:#fff5e1;border:1px solid #967e50;border-radius:7px;display:flex;flex-direction:column}
+.approved-village-panel-head{display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #967e50}.approved-village-panel-scroll{padding:8px;flex:1;min-height:0;overflow:auto}
+.approved-village-panel button:disabled{opacity:.55;cursor:default}
