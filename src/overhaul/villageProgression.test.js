@@ -9,6 +9,7 @@ import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaig
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
+import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
@@ -133,7 +134,7 @@ test('Personal daily reward is earned, persisted, redeemable once and resets nex
  const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
  assert.match(home,/panel==='events'\?<ApprovedDailyMissionsPanel/);
- assert.match(battle,/saveApprovedDailyMissionResult\(battle,initialSupportCount\)/);
+ assert.match(battle,/stageApprovedFinishedCampaignBattle\(session,battle\)/);
 });
 
 test('Elite trophy table and the confirmed 30 weekly attacks, including defeats and abandonment',()=>{
@@ -339,7 +340,7 @@ test('Four repair units recharge one by one; bonus reserve does not change natur
  assert.equal(approvedRepairView(readFleetInventory(s)).units,3);
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8'),panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
  assert.match(battle,/approvedMotherRepairStatus\(inventory,owned.instanceId\)/);
- assert.match(battle,/saveApprovedMotherBattleResult\(/);
+ assert.match(battle,/settleApprovedFinishedCampaignResult\(staged.matchId\)/);
  assert.match(panel,/redeemApprovedRepairUnit\(c.instanceId\)/);
 });
 
@@ -421,4 +422,29 @@ test('Special chests require real discovery, exact key and configured unique car
  const s=storage();writeFleetInventory(opened.inventory,s);const reloaded=readFleetInventory(s);
  assert.equal(reloaded.owned[reward],1);assert.ok(reloaded.village.treasures.openedChests.includes(chest.chestId));
  assert.equal(openApprovedSpecialChest(reloaded,collection,chest.chestId,now,configured).reason,'already_opened');
+});
+
+test('Finished campaign journal survives closing before reward settlement and replays exactly once',async()=>{
+ const now=Date.now(),s=storage(),node=APPROVED_TERRITORY_LAYOUTS[0].nodes[0];
+ writeFleetInventory(funded(),s);
+ const initial=finished(100,3,[100,100]);initial.phase='playing';initial.sides.B={ships:[{id:node.cardId}]};
+ const session={approvedEncounterId:node.id,approvedMotherInstance:{instanceId:'ship:N00',shipId:'N00',rarity:'Comune'},battle:initial};
+ const battle=finished(75,3,[100,100]);battle.sides.B={ships:[{id:node.cardId}]};battle.startedAtMs=now-1000;battle.finishedAtMs=now;battle.seed=42;
+ const staged=stageApprovedFinishedCampaignBattle(session,battle,s,now);assert.ok(staged.ok);
+ assert.equal(readFleetInventory(s).village.pendingCampaignResults.length,1);
+ assert.equal(readShipCollection(s).approvedEncounterBestStars?.[node.id]||0,0);
+ // Simulate closing before asynchronous reward transaction and opening again.
+ const results=await flushApprovedFinishedCampaignResults(s);assert.equal(results.length,1);assert.ok(results[0].ok);
+ assert.equal(readShipCollection(s).approvedEncounterBestStars[node.id],3);
+ const after=readFleetInventory(s);assert.equal(after.village.pendingCampaignResults.length,0);
+ assert.ok(after.village.repairs.settled.includes(staged.matchId));
+ assert.ok(approvedDailyMissionView(after).every(m=>m.completed));
+ assert.equal((await settleApprovedFinishedCampaignResult(staged.matchId,s)).alreadySettled,true);
+ assert.equal(stageApprovedFinishedCampaignBattle(session,battle,s,now).alreadySettled,true);
+ assert.deepEqual(await flushApprovedFinishedCampaignResults(s),[]);
+ const source=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
+ assert.match(source,/useLayoutEffect\(\(\)=>\{/);
+ assert.match(source,/await ensureApprovedFinishedSettlement\(\)/);
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ assert.match(home,/flushApprovedFinishedCampaignResults\(\)/);
 });
