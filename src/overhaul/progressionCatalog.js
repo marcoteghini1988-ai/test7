@@ -9,7 +9,7 @@ import {characterList} from '../fleetNext/launchCharacters.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {PHASE16A_CAMPAIGN_PLANETS} from '../newCombat/phase16ACatalog.js';
 import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS} from './starterDecks.js';
-import {prebuiltVirtualPrice,packVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
+import {prebuiltVirtualPrice,shopPackVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
 export const OFFICIAL_CARD_CATALOG=Object.freeze(canonical.sort((a,b)=>a.id.localeCompare(b.id)));
@@ -295,7 +295,7 @@ export function drawApprovedProgressionCards(inventory,count,maxRarity,random=Ma
 const shopPack=(id,rarity,kind,slots)=>Object.freeze({
  id,rarity,kind,slots:Object.freeze(slots),count:slots.length,dailyLimit:kind==='mixed'||rarity==='Leggendaria'?1:null,
  minShopRarity:slots.reduce((max,r)=>rarityRank(r)>rarityRank(max)?r:max,'Comune'),
- price:packVirtualPrice(slots)
+ price:shopPackVirtualPrice(slots)
 });
 export const APPROVED_SHOP_PACKS=Object.freeze([
  ...SHIP_RARITIES.map((rarity,i)=>shopPack('shop-pack-'+i,rarity,'base',Array(5).fill(rarity))),
