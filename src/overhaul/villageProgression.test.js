@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -157,4 +157,40 @@ test('Elite trophy table and the confirmed 30 weekly attacks, including defeats 
  assert.equal(reserveApprovedEliteMatch(createApprovedEliteWeek(next),'new',next).ok,true);
  const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
  assert.match(panel,/APPROVED_ELITE_WIN_TROPHIES\[n\]/);
+});
+
+test('PvP Arene holds a weekly defense formation and chooses a random distinct eligible opponent',()=>{
+ const now=Date.UTC(2026,11,7,12),next=now+7*86400000;
+ const week=createApprovedArenaWeek(now),formation={mother:'mother-a',supports:['support-a','support-b'],deck:Array(40).fill('card-a')};
+ assert.equal(lockApprovedArenaDefense(week,{...formation,supports:['support-a']},now).ok,false);
+ assert.equal(lockApprovedArenaDefense(week,formation,next).ok,false);
+ const set=lockApprovedArenaDefense(week,formation,now);assert.ok(set.ok);
+ formation.deck[0]='changed';assert.equal(set.week.defense.deck[0],'card-a');
+ assert.equal(lockApprovedArenaDefense(set.week,formation,now).reason,'already_locked');
+ const pool=[{...set.week,playerId:'player-a'},{...set.week,playerId:'player-b'},{...set.week,playerId:'player-c'},{...set.week,playerId:'old',week:'2026-11-30'}];
+ assert.equal(selectApprovedArenaOpponent(pool,'player-a',now,()=>0).playerId,'player-b');
+ assert.equal(selectApprovedArenaOpponent(pool,'player-a',now,()=>.99).playerId,'player-c');
+ assert.equal(selectApprovedArenaOpponent([], 'player-a',now,()=>0),null);
+});
+test('Four exact PvP Arene thresholds and independent offense and defense results',()=>{
+ assert.deepEqual(APPROVED_ARENA_WEEKLY_THRESHOLDS,[25,50,75,90]);
+ assert.deepEqual(approvedArenaThresholds(0,0,1).eligible,[]);
+ assert.deepEqual(approvedArenaThresholds(1,1).eligible,[]);
+ assert.deepEqual(approvedArenaThresholds(1,4,4).eligible,[25]);
+ assert.deepEqual(approvedArenaThresholds(2,4,4).eligible,[25,50]);
+ assert.deepEqual(approvedArenaThresholds(3,4,4).eligible,[25,50,75]);
+ assert.deepEqual(approvedArenaThresholds(9,10,10).eligible,[25,50,75,90]);
+ assert.deepEqual(approvedArenaThresholds(17,19,1).eligible,[25,50,75]);
+ const now=Date.UTC(2026,11,7,12);let week=createApprovedArenaWeek(now);
+ assert.equal(recordApprovedArenaResult(week,'defense',{matchId:'d1',won:true}).ok,false);
+ week=lockApprovedArenaDefense(week,{mother:'a',supports:['b','c'],deck:Array(40).fill('card')},now).week;
+ for(let i=0;i<4;i++){
+  week=recordApprovedArenaResult(week,'offense',{matchId:'o'+i,won:i<3}).week;
+  week=recordApprovedArenaResult(week,'defense',{matchId:'d'+i,won:i<1}).week;
+ }
+ assert.equal(recordApprovedArenaResult(week,'offense',{matchId:'o0',won:true}).reason,'duplicate');
+ assert.deepEqual(approvedArenaWeekSummary(week,4).offense.eligible,[25,50,75]);
+ assert.deepEqual(approvedArenaWeekSummary(week,4).defense.eligible,[25]);
+ const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
+ assert.match(panel,/APPROVED_ARENA_WEEKLY_THRESHOLDS\.map/);
 });
