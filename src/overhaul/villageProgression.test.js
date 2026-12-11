@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -129,4 +129,32 @@ test('Personal daily reward is earned, persisted, redeemable once and resets nex
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
  assert.match(home,/panel==='events'\?<ApprovedDailyMissionsPanel/);
  assert.match(battle,/saveApprovedDailyMissionResult\(battle,initialSupportCount\)/);
+});
+
+test('Elite trophy table and the confirmed 30 weekly attacks, including defeats and abandonment',()=>{
+ assert.equal(APPROVED_ARENA_MODE_RULES.normal.matchBy,'playerLevel');
+ assert.equal(APPROVED_ARENA_MODE_RULES.normal.repairsOnDefeat,true);
+ assert.equal(APPROVED_ARENA_MODE_RULES.elite.repairsOnDefeat,false);
+ assert.equal(APPROVED_ARENA_MODE_RULES.elite.perDayLimit,null);
+ assert.deepEqual([3,2,1,0].map(n=>approvedEliteTrophies(true,n)),[30,20,10,5]);
+ assert.equal(approvedEliteTrophies(false,3),0);
+ assert.throws(()=>approvedEliteTrophies(true,4));
+ const now=Date.UTC(2026,11,7,12),next=now+7*86400000;let week=createApprovedEliteWeek(now);
+ assert.equal(approvedEliteWeekKey(now),'2026-12-07');
+ for(let i=0;i<30;i++){
+  const started=reserveApprovedEliteMatch(week,'m'+i,now);assert.ok(started.ok);
+  week=started.week;
+ }
+ assert.equal(reserveApprovedEliteMatch(week,'m0',now).reason,'duplicate');
+ assert.equal(reserveApprovedEliteMatch(week,'extra',now).reason,'weekly_limit');
+ assert.equal(reserveApprovedEliteMatch(week,'extra',next).ok,false);
+ assert.equal(settleApprovedEliteMatch(week,'m0',{won:true,intactComponents:4}).ok,false);
+ const won=settleApprovedEliteMatch(week,'m0',{won:true,intactComponents:3});assert.ok(won.ok);assert.equal(won.trophies,30);
+ assert.equal(settleApprovedEliteMatch(won.week,'m0',{won:true,intactComponents:3}).ok,false);
+ const lost=settleApprovedEliteMatch(won.week,'m1',{won:false,intactComponents:1});assert.equal(lost.trophies,0);
+ const abandon=settleApprovedEliteMatch(lost.week,'m2',{abandoned:true});assert.equal(abandon.trophies,0);
+ assert.deepEqual(approvedEliteWeekSummary(abandon.week),{attacksUsed:30,remaining:0,settled:3,wins:1,winRate:1/3,trophies:30});
+ assert.equal(reserveApprovedEliteMatch(createApprovedEliteWeek(next),'new',next).ok,true);
+ const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
+ assert.match(panel,/APPROVED_ELITE_WIN_TROPHIES\[n\]/);
 });
