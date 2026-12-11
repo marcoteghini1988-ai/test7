@@ -13,7 +13,7 @@ Fonte unica: ramo `main`. Il gioco resta centrato sulle carte e sulle battaglie:
 
 ### Direzione visiva e interazione
 - Modello 3D originale del generatore con nove punti/condotti distinguibili, basamento e parti mobili; niente sprite piatti presentati come 3D. Gli sfidanti sono presenze fisiche visibili attorno al nucleo, con risorse ufficiali, non pulsanti rettangolari.
-- Rotazione fluida e controllabile con un dito, inerzia breve e arresto leggibile sullo sfidante. Separa tap e swipe; nessun avvio involontario della battaglia durante la rotazione. Usare l'arenа boss e il motore di battaglia ufficiali, senza copiare il gioco.
+- Rotazione fluida e controllabile con un dito, inerzia breve e arresto leggibile sullo sfidante. Separa tap e swipe; nessun avvio involontario della battaglia durante la rotazione. Usare l'arena boss e il motore di battaglia ufficiali, senza copiare il gioco.
 - Fasci di luce progressivi coerenti con l'energia del territorio. La sequenza di apertura deve mostrare il movimento reale dei pezzi e la transizione all'arena, non un cambio di schermata improvviso. Audio e vibrazione da convalidare.
 - Nessun nuovo costo, puzzle obbligatorio, potere, risorsa o modifica al bilanciamento introdotti da questa presentazione.
 
@@ -120,7 +120,7 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 - Ogni edificio contiene una serie consecutiva di battaglie con difficoltà crescente. Il premio al completamento di ciascuna escalation è una delle tre carte Guardiani leggendarie già definite, non la carta Mitica.
 - Il giocatore affronta la sequenza con il limite di quattro punti Integrità (non chiamarli vite). Può proseguire finché non esaurisce l'Integrità; esaurita, l'Escalation va ricominciata dall'inizio. I progressi delle altre Escalation già concluse e le carte conquistate non si perdono. Precisare in seguito riparazioni, riavvio dei tentativi e regole di consumo/recupero nell'ambito del sistema Integrità esistente.
 - Prima di iniziare ogni Escalation, mostrare in anticipo gli elementi degli avversari della sequenza, così da permettere al giocatore di preparare mazzo e macchine. Le tre carte leggendarie ottenute dalle Escalation non possono essere utilizzate negli altri percorsi Escalation, ma rimangono nella collezione.
-- Numero di incontri, scala di difficoltà, regole specifiche di composizione e cambio del mazzo tra battaglie da definire con il giocatore. La carta Mitica conserva una modalità di ottenimento separata ancora da decidere.
+- Numero di incontri, scala di difficoltà, regole specifiche di composizione e cambio del mazzo tra battaglie da definire con il giocatore. La carta Mitica ha una modalità di ottenimento separata, definita nella sezione successiva.
 
 **Stato:** criteri di modalità finale in progettazione; implementazione, interfaccia, bilanciamento e collaudo non ancora effettuati.
 
@@ -145,7 +145,7 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 
 ## Villaggio base — Arena ed Eventi
 
-- Nel villaggio base un cartellone fisico interattivo ospita le tre missioni giornaliere: toccandolo si vedono i rispettivi obiettivi e ricompense individuali (minerali o altre risorse da definire). La classifica della Sfida del Giorno si trova invece nell'Arena e non va confusa con queste tre missioni. Non più accessibili come attività dell'Arena. La sezione sarà la sede naturale degli eventi futuri, incluse eventuali carte riservate; regole dei singoli eventi da definire.
+- Nel villaggio base un cartellone fisico interattivo ospita le tre missioni giornaliere: toccandolo si vedono i rispettivi obiettivi e ricompense individuali (minerali o altre risorse da definire). La classifica della Sfida del Giorno si trova invece nell'Arena e non va confusa con queste tre missioni. Le missioni non sono attività dell'Arena. Il cartellone potrà essere la sede naturale degli eventi futuri, incluse eventuali carte riservate; regole dei singoli eventi da definire.
 - Arena: esattamente quattro livelli totali (decisione 11 dicembre, sostituisce le precedenti ipotesi di sblocco). La campagna accessibile dalla pergamena è separata.
   1. PvP normale (sostituisce l'allenamento): sfide dirette contro giocatori di livello comparabile, senza classifica competitiva. In caso di vittoria ricompense semplici (Crediti e/o pacchetti coerenti col livello); quantità e criteri da definire. Prima dell'accesso al vero multiplayer, eventuale IA di prova va dichiarata chiaramente, non presentata come giocatore reale.
   2. Sfide a puntata esclusivamente con risorse virtuali del gioco: Crediti, Integrità/riparazioni e carte possedute. Nessuno sblocco separato per rarità; la disponibilità delle carte nella collezione è già un limite naturale. In caso di vittoria rientra la puntata più una ricompensa equivalente: es. 4 Integrità → 8 complessive; una o due carte → altrettante carte differenti della stessa rarità e categoria (ad es. Robot Attack Leggendaria), oltre al recupero delle carte puntate. In caso di sconfitta si perde la puntata. Limiti, disponibilità delle carte premio, tutela delle carte esclusive e distinzione tra Integrità accumulata e budget per singola Escalation da definire. Niente denaro reale, cash-out o ricompense convertibili in valore esterno.
@@ -171,3 +171,16 @@ Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbi
 - Tre livelli: livello 1 un solo slot mazzo; livello 2 due slot; livello 3 tre slot. Gli slot aggiuntivi consentono di salvare configurazioni precompilate e cambiare mazzo prima dello scontro. Soglie XP, costo, modalità di potenziamento e criteri di selezione da definire. Non aggiungere quarto slot (sostituisce proposta precedente).
 
 **Stato:** concept approvato; interfaccia, persistenza, collegamento e collaudo da realizzare.
+
+## Scaletta ufficiale di realizzazione — aggiornata 11 dicembre 2026
+
+Le decisioni sopra sono approvate e documentate su main, non dichiarate già implementate. Il [censimento tecnico](CENSIMENTO_INTEGRAZIONE_2026-12-10.md) descrive il materiale precedentemente integrato. Ordine di lavoro:
+
+- [ ] 1. Definire le dieci Madri boss (inclusa Event Horizon), destinazione delle tre Madri extra e roster/ID dei 90 pre-boss; conservare tutti i contenuti precedenti finché non è definita la migrazione.
+- [ ] 2. Completare definizione delle 20 coppie Robot Attack Combo, grafica e regole; fronti e modelli ancora mancanti nel censimento tecnico. Abolire evoluzione permanente e validare distribuzione delle 80 carte riservate; comporre 43 mazzi di riferimento.
+- [ ] 3. Implementare Home 3D touch, pergamena aggiornata, Arena a 4 livelli, Shop a 4, Hangar a 3, Zaino a 3, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
+- [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, mappe e bauli; collegamento alla battaglia esistente.
+- [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
+- [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
+- [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerali, integrità/riparazioni, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
+- [ ] 8. Collaudo completo del main: controlli automatici, regole e flussi, prove visuali originali, audio, touch e prestazioni su mobile, multiplayer e pubblicazione. Non dichiarare il gioco finito prima del collaudo.
