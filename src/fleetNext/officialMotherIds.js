@@ -6,3 +6,21 @@ export const OFFICIAL_MOTHER_IDS=Object.freeze([
 ]);
 export const OFFICIAL_MOTHER_ID_SET=new Set(OFFICIAL_MOTHER_IDS);
 export const isOfficialMotherId=id=>OFFICIAL_MOTHER_ID_SET.has(id);
+
+ 
+// Approved identity for the tenth Guardian. No release until the real card,
+// original model and balance are reviewed. The retained 12 historical IDs
+// above stay intact and are not repurposed. Values here are engine candidates.
+export const EVENT_HORIZON=Object.freeze({
+ id:'L-GRAVITY',name:'Event Horizon',rarity:'Leggendaria',element:'gravity',
+ identity:Object.freeze({id:'L-GRAVITY',nome:'Event Horizon',rarita:'Leggendaria',ruolo:'Controllo gravitazionale',hp_motore_L1:55,hp_motore_L5:55}),
+ elements:Object.freeze(['gravity']),
+ balanceCandidate:Object.freeze({maxHp:1000,attackPower:125,defensePercent:7,role:'tattica'}),
+ generatorCandidate:Object.freeze({
+  quick:Object.freeze({physicalCards:2,maxHpPercent:17,coolingOwnTurns:1}),
+  heavy:Object.freeze({physicalCards:4,maxHpPercent:34,coolingOwnTurns:2})
+ }),
+ componentBaseSeconds:Object.freeze({weapons:262,command:278,bridge:246}),
+ releaseReady:false,artPending:true,balancePending:true
+});
+export const isEventHorizon=id=>id===EVENT_HORIZON.id;
