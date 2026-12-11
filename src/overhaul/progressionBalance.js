@@ -2,6 +2,10 @@
 export const CARD_VIRTUAL_VALUES=Object.freeze({Comune:32,Rara:75,Epica:220,Leggendaria:540});
 const round5=n=>Math.round(n/5)*5;
 export const packVirtualPrice=slots=>round5(slots.reduce((sum,r)=>sum+(CARD_VIRTUAL_VALUES[r]||0),0));
+// Shop packs are random: protect the value of choosing a single card.
+// Separate from strategic prebuilt-deck and legacy card values.
+export const SHOP_PACK_CARD_VALUES=Object.freeze({Comune:32,Rara:75,Epica:160,Leggendaria:320});
+export const shopPackVirtualPrice=slots=>round5(slots.reduce((sum,r)=>sum+(SHOP_PACK_CARD_VALUES[r]||0),0));
 export const prebuiltVirtualPrice=rarity=>round5(40*CARD_VIRTUAL_VALUES[rarity]*.9);
 export const EVOLUTION_CREDIT_COSTS=Object.freeze({Rara:25,Epica:60,Leggendaria:140});
 export const DAILY_REWARD_CREDITS=Object.freeze({matches:75,campaign:55,pvp:55,wins:80,survival:90,damage:85,rounds:80});
