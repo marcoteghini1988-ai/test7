@@ -243,3 +243,26 @@ export function quoteApprovedSingleCard(inventory,id,shopRarity){
  if(copies>=cap)return {ok:false,reason:'Limite inventario raggiunto'};
  return {ok:true,price,cardId:id,inventory:{...inventory,credits:inventory.credits-price,owned:{...inventory.owned,[id]:copies+1}}};
 }
+
+/* Arena card stakes are game-only inventory items, never money or cash value.
+ * Only cards confirmed to be repeatably obtainable qualify. Unique rewards,
+ * Guardian/Mystic cards, one-off rewards, pending reserved cards and combos
+ * remain protected. When acquisition channels are finalized, eligibility may
+ * expand only for explicitly repeatable cards.
+ */
+export function approvedWagerCardEligible(id){
+ const c=OFFICIAL_CARD_BY_ID[id],status=approvedCardAcquisitionStatus(id),acquisition=acquisitionFor(id);
+ return Boolean(c&&status.available&&acquisition?.kind==='pack'&&!c.unique&&!c.oneTime&&!c.archiveOnly&&c.playable!==false);
+}
+const wagerCopyCap=c=>categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
+export function quoteApprovedCardWager(inventory,cardIds){
+ if(!Array.isArray(cardIds)||cardIds.length<1||cardIds.length>2)return {ok:false,reason:'one_or_two_cards'};
+ if(!cardIds.every(approvedWagerCardEligible))return {ok:false,reason:'protected_card'};
+ const cards=cardIds.map(id=>OFFICIAL_CARD_BY_ID[id]),rarity=cards[0].rarita,category=categoryOf(cards[0]);
+ if(!cards.every(c=>c.rarita===rarity&&categoryOf(c)===category))return {ok:false,reason:'same_rarity_and_category'};
+ const counts=Object.fromEntries([...new Set(cardIds)].map(id=>[id,cardIds.filter(x=>x===id).length]));
+ if(!Object.entries(counts).every(([id,n])=>Number.isInteger(inventory?.owned?.[id])&&inventory.owned[id]>=n))return {ok:false,reason:'not_owned'};
+ const rewardCandidates=OFFICIAL_CARD_CATALOG.filter(c=>approvedWagerCardEligible(c.id)&&c.rarita===rarity&&categoryOf(c)===category&&!counts[c.id]&&(inventory?.owned?.[c.id]||0)<wagerCopyCap(c)).map(c=>c.id);
+ if(rewardCandidates.length<cardIds.length)return {ok:false,reason:'insufficient_distinct_rewards'};
+ return {ok:true,rarity,category,stake:[...cardIds],counts,rewardCandidates};
+}
