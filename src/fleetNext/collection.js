@@ -1,3 +1,4 @@
+import {normalizeApprovedVillage,startApprovedVillageUpgrade} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
@@ -17,7 +18,7 @@ export function createFleetInventory(){
  // Sette carte reali di avvio: la mano resta piena senza le vecchie esclusive.
  return {schema:FLEET_INVENTORY_SCHEMA,owned:{'character-general-01':1,'energy-ionic':2,
   'weapon-base-ionic-01':3,
-  'ET-IONIC-ATT-C':1},deck:[],credits:0,minerals:0,packsOpened:0,
+  'ET-IONIC-ATT-C':1},deck:[],credits:0,minerals:0,village:normalizeApprovedVillage(null),packsOpened:0,
   equippedMother:'N00',exclusiveUpgrades:{},claimedRewards:[],collectionHistory:[],
   retiredOwned:{},retiredDeck:null,retiredExclusiveUpgrades:{}};
 }
@@ -47,6 +48,7 @@ export function normalizeFleetInventory(value){
   oldDeck.length?[...oldDeck]:null;
  candidate.credits=clampInt(value.credits,0,1e9);
  candidate.minerals=clampInt(value.minerals,0,1e9);
+ candidate.village=normalizeApprovedVillage(value.village);
  candidate.packsOpened=clampInt(value.packsOpened,0,1e7);
  candidate.equippedMother=shipConfig(value.equippedMother)&&!pendingMother(value.equippedMother)?value.equippedMother:'N00';
  const oldUpgrades={},upgrades={};
@@ -140,4 +142,12 @@ export function usableFleetExclusives(inventory,shipId,level){
 export function inventorySummary(inv){
  return {cards:Object.keys(inv.owned).length,copies:Object.values(inv.owned).reduce((s,x)=>s+x,0),
   credits:inv.credits,deckSize:inv.deck.length,upgradedExclusives:Object.keys(inv.exclusiveUpgrades).length};
+}
+
+export function purchaseApprovedVillageUpgrade(track,playerLevel,storage=globalThis.localStorage){
+ try{
+  const current=readFleetInventory(storage),result=startApprovedVillageUpgrade(current,track,playerLevel);
+  if(!result.ok)return result;
+  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+ }catch(e){return {ok:false,reason:e.message||'Upgrade non salvato'};}
 }
