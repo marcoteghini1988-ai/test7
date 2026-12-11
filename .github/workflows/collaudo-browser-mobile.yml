@@ -121,23 +121,29 @@ jobs:
                 await page.getByRole('region',{name:'Flotta Hangar',exact:true}).waitFor({timeout:15000});
                 assert.equal(await page.locator('section.ship-hangar button.ship-card[data-rarity="Comune"]').count(),1,
                   'l Hangar deve presentare la prima madre Comune');
-                assert.equal((await page.locator('section.ship-hangar .ship-card-level').first().innerText()).trim(),'Comune',
-                  'non mostrare L20 al posto della rarità');
+                const starter=page.getByRole('region',{name:'Flotta Hangar',exact:true}).locator('button.ship-card[data-rarity="Comune"]');
+                await starter.getByRole('img',{name:/· (Comune|Common)$/}).waitFor({timeout:10000});
                 assert.equal(await page.locator('section[aria-label="Navicelle di supporto indipendenti"] select').count(),2);
                 await page.screenshot({path:dir+'/02-hangar-rarita.png',fullPage:true,animations:'disabled'});
                 await page.getByRole('button',{name:'Catalogo Macchine Madri',exact:true}).click({timeout:10000});
                 await page.getByRole('heading',{name:'Bazar Galattico',exact:true}).waitFor({timeout:10000});
                 const firstOffer=page.getByRole('region',{name:'Catalogo Macchine Madri per rarità',exact:true}).locator('.ship-shop-offer').first();
                 await firstOffer.locator('summary').first().click({timeout:10000});
+                const creditsBefore=await page.evaluate(async()=>(await import('/src/fleetNext/collection.js')).readFleetInventory().credits);
                 await firstOffer.getByRole('button',{name:/ACQUISTA Rara/}).click({timeout:10000});
-                assert.ok(await page.evaluate(async()=>{
+                await page.getByRole('status').filter({hasText:'Carta ottenuta: Rara'}).waitFor({timeout:10000});
+                const purchase=await page.evaluate(async()=>{
                   const {readShipCollection}=await import('/src/shipCollection.js');
-                  return readShipCollection().cards.some(c=>c.shipId==='N00'&&c.rarita==='Rara');
-                }),'l acquisto reale deve aggiungere la madre Rara al salvataggio');
+                  const {readFleetInventory}=await import('/src/fleetNext/collection.js');
+                  return {hasRare:readShipCollection().cards.some(c=>c.shipId==='N00'&&c.rarita==='Rara'), credits:readFleetInventory().credits};
+                });
+                assert.ok(purchase.hasRare,'l acquisto deve aggiungere la madre Rara al salvataggio');
+                assert.ok(purchase.credits<creditsBefore,'l acquisto deve sottrarre Crediti');
                 console.log('OK: acquisto carta madre Rara e sottrazione Crediti via UI');
                 await page.getByRole('button',{name:'← Area',exact:true}).click({timeout:10000});
                 await page.locator('section.ship-hangar button.ship-card[data-rarity="Rara"]').click({timeout:10000});
                 await page.getByRole('button',{name:'Salva flotta'}).click({timeout:10000});
+                await page.getByRole('status').filter({hasText:'Madre salvata.'}).waitFor({timeout:10000});
                 const equipped=await page.evaluate(async()=>{
                   const {readShipCollection}=await import('/src/shipCollection.js');
                   const c=readShipCollection();
@@ -166,16 +172,16 @@ jobs:
                 await context.close();
               }
               console.log('COLLAUDO MOBILE COMPLETATO: nessun errore Javascript e salvataggi persistenti');
+            }catch(error){
+              console.error('COLLAUDO BROWSER FALLITO: '+(error.stack||error));
+              console.error('EVENTI BROWSER: '+JSON.stringify(log.slice(-20)));
+              if(lastPage&&!lastPage.isClosed())try{
+                console.error('TESTO SCHERMO: '+(await lastPage.locator('body').innerText({timeout:3000})).slice(0,4500));
+                await lastPage.screenshot({path:dir+'/errore-collaudo.png',fullPage:true,animations:'disabled',timeout:5000});
+              }catch{}
+              throw error;
             }finally{await browser.close();}
-          })().catch(async error=>{
-            console.error('COLLAUDO BROWSER FALLITO: '+(error.stack||error));
-            console.error('EVENTI BROWSER: '+JSON.stringify(log.slice(-20)));
-            if(lastPage)try{
-              console.error('TESTO SCHERMO: '+(await lastPage.locator('body').innerText()).slice(0,4500));
-              await lastPage.screenshot({path:dir+'/errore-collaudo.png',fullPage:true,animations:'disabled'});
-            }catch{}
-            process.exit(1);
-          });
+          })().catch(error=>{console.error(error);process.exitCode=1;});
           JS
       - name: Allega schermate del collaudo
         if: always()
