@@ -225,3 +225,57 @@ export function approvedArenaWeekSummary(week){
  const summarize=matches=>approvedArenaThresholds(matches.filter(m=>m.won).length,matches.length);
  return {offense:summarize(week?.offense||[]),defense:summarize(week?.defenseResults||[])};
 }
+
+/* Competitive daily challenge: fixed daily preset and three attempts per player.
+ * Trusted server owns the preset, match IDs, timestamps and validated outcomes.
+ * This module does not award premium currency or pretend to provide live ranks.
+ */
+export const APPROVED_DAILY_CHALLENGE_ATTEMPTS=3;
+export const APPROVED_DAILY_CHALLENGE_PRIZE_PLACES=3;
+export const APPROVED_DAILY_CHALLENGE_CRITERIA=Object.freeze(['time','components','motherHp']);
+export function createApprovedDailyChallenge(preset,serverNow){
+ if(!timestamp(serverNow))throw Error('Invalid server clock');
+ const {id,deck,opponentPresetId,criterion,seed}=preset||{};
+ if(!validMatchId(id)||!validMatchId(opponentPresetId)||!Array.isArray(deck)||deck.length!==40||!deck.every(validMatchId)||!APPROVED_DAILY_CHALLENGE_CRITERIA.includes(criterion)||!Number.isSafeInteger(seed)||seed<=0)
+  throw Error('Invalid daily preset');
+ const day=dailyKey(serverNow);
+ return Object.freeze({id,day,deck:Object.freeze([...deck]),opponentPresetId,criterion,seed});
+}
+export function createApprovedDailyChallengePlayer(challenge){
+ return {day:challenge.day,challengeId:challenge.id,attempts:[]};
+}
+export function reserveApprovedDailyChallengeAttempt(player,challenge,matchId,serverNow){
+ if(!validMatchId(matchId)||!timestamp(serverNow)||player?.day!==challenge?.day||player?.challengeId!==challenge?.id||challenge?.day!==dailyKey(serverNow)||!Array.isArray(player?.attempts))
+  return {ok:false,reason:'invalid_day_or_challenge',player};
+ if(player.attempts.some(a=>a.id===matchId))return {ok:false,reason:'duplicate',player};
+ if(player.attempts.length>=APPROVED_DAILY_CHALLENGE_ATTEMPTS)return {ok:false,reason:'daily_limit',player};
+ return {ok:true,player:{...player,attempts:[...player.attempts,{id:matchId,status:'pending',startedAt:serverNow}]},preset:challenge};
+}
+export function settleApprovedDailyChallengeAttempt(player,challenge,matchId,outcome,serverNow){
+ const attempt=player?.attempts?.find(a=>a.id===matchId);
+ if(!timestamp(serverNow)||player?.day!==challenge?.day||player?.challengeId!==challenge?.id||!attempt||attempt.status!=='pending')return {ok:false,reason:'not_pending',player};
+ if(serverNow<attempt.startedAt)return {ok:false,reason:'invalid_time',player};
+ const {won,elapsedMs,intactComponents,motherHp,motherMaxHp}=outcome||{};
+ if(typeof won!=='boolean'||!Number.isSafeInteger(elapsedMs)||elapsedMs<0||!Number.isInteger(intactComponents)||intactComponents<0||intactComponents>3||!Number.isFinite(motherHp)||!Number.isFinite(motherMaxHp)||motherMaxHp<=0||motherHp<0||motherHp>motherMaxHp)
+  return {ok:false,reason:'invalid_outcome',player};
+ // Attempts count even on defeat, and only wins completed before the day closes
+ // qualify for that day's leaderboard. A losing result never becomes best.
+ const entry={...attempt,status:'settled',won:won&&dailyKey(serverNow)===challenge.day,elapsedMs,intactComponents,motherHp,motherMaxHp};
+ return {ok:true,player:{...player,attempts:player.attempts.map(a=>a.id===matchId?entry:a)}};
+}
+function compareApprovedDailyResults(a,b,criterion){
+ if(criterion==='time')return a.elapsedMs-b.elapsedMs;
+ if(criterion==='components')return b.intactComponents-a.intactComponents;
+ if(criterion==='motherHp')return b.motherHp/b.motherMaxHp-a.motherHp/a.motherMaxHp;
+ throw Error('Invalid criterion');
+}
+export function bestApprovedDailyChallengeResult(player,challenge){
+ if(player?.day!==challenge?.day||player?.challengeId!==challenge?.id)return null;
+ return (player.attempts||[]).filter(a=>a.status==='settled'&&a.won).sort((a,b)=>compareApprovedDailyResults(a,b,challenge.criterion))[0]||null;
+}
+export function approvedDailyChallengeRanking(players,challenge){
+ const entries=(players||[]).map(({playerId,player})=>({playerId,result:bestApprovedDailyChallengeResult(player,challenge)})).filter(x=>validMatchId(x.playerId)&&x.result);
+ entries.sort((a,b)=>compareApprovedDailyResults(a.result,b.result,challenge.criterion));
+ return entries.map((entry,i)=>({...entry,rank:i===0?1:entries.findIndex(x=>compareApprovedDailyResults(x.result,entry.result,challenge.criterion)===0)+1}));
+ // Ties are explicit. Prize tie-break, amount and currency still need approval.
+}
