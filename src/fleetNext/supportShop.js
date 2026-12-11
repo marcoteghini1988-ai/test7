@@ -1,13 +1,15 @@
+import {readShipCollection} from '../shipCollection.js';
+import {approvedGuardianUnlockedSupportModels} from '../shipCampaignRewards.js';
 // Negozio tecnico navicelle di supporto (13 modelli), SENZA nuove valute.
 // Prezzi esclusivamente provvisori: il bilanciamento sara' fissato a fine design.
 // La fonte unica dei Crediti Stellari e' l'inventario della flotta.
 import {SUPPORT_CATALOG} from './supportCatalog.js';
 import {SUPPORT_MAX_LEVEL} from './supportProgression.js';
 import {SUPPORT_COLLECTION_KEY,readSupportCollection,writeSupportCollection,
- grantSupportInstance,advanceSupportLevel,evolveSupportWithDuplicates} from './supportCollection.js';
+ grantSupportInstance,advanceSupportLevel,evolveSupportWithDuplicates,planSupportRarityConversion} from './supportCollection.js';
 import {FLEET_INVENTORY_KEY,readFleetInventory,writeFleetInventory} from './collection.js';
 import {readRarityCampaign} from './rarityCampaign.js';
-import {rarityMayBeAcquired,rarityPurchaseCost,rarityEvolutionCost,nextShipRarity} from './shipRarity.js';
+import {rarityMayBeAcquired,rarityPurchaseCost,rarityEvolutionCost,nextShipRarity,isShipRarity,rarityIndex} from './shipRarity.js';
 
 const MODEL_BY_ID=new Map(SUPPORT_CATALOG.map(model=>[model.id,model]));
 export const SUPPORT_PRICES_DRAFT=Object.freeze({
@@ -122,4 +124,34 @@ export function evolveSupportCopy(instanceId,storage=globalThis.localStorage){
   return saved.ok?{ok:true,price,rarita:next,
    instanceId:updated.owned.at(-1).instanceId,collection:updated,inventory:nextFleet}:saved;
  }catch(e){return failure(e.message||'Evoluzione non eseguita');}
+}
+
+// Native Support becomes available for individual purchase after Guardian win.
+// Multiple native copies remain allowed for compatible same-family fusion.
+export function purchaseApprovedSupportBase(modelId,shopRarity,storage=globalThis.localStorage){
+ const model=MODEL_BY_ID.get(modelId),price=rarityPurchaseCost('support',model?.rarita);
+ if(!model||price===null)return failure('Supporto non valido');
+ if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(model.rarita))return failure('Rarità Shop bloccata');
+ try{
+  if(!approvedGuardianUnlockedSupportModels(readShipCollection(storage)).includes(model.shipModelId))return failure('Sconfiggi prima il Guardiano corrispondente');
+  const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
+  const {support,fleet}=readBoth(storage);
+  if(fleet.credits<price)return failure('Crediti insufficienti');
+  const updated=grantSupportInstance(support,modelId,model.rarita),wallet={...fleet,credits:fleet.credits-price};
+  const saved=commitBoth(storage,old,updated,wallet);
+  return saved.ok?{ok:true,price,currency:'credits',rarita:model.rarita,instanceId:updated.owned.at(-1).instanceId,collection:updated,inventory:wallet}:saved;
+ }catch(e){return failure(e.message||'Acquisto non riuscito');}
+}
+export function purchaseApprovedSupportConversion(instanceId,shopRarity,storage=globalThis.localStorage){
+ try{
+  const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
+  const {support,fleet}=readBoth(storage),quote=planSupportRarityConversion(support,instanceId,shopRarity);
+  if(!quote.ok)return quote;
+  const price=rarityEvolutionCost('support',quote.to);
+  if(!Number.isInteger(price)||price<1)return failure('Costo da definire');
+  if(fleet.minerals<price)return failure('Minerale insufficiente');
+  const wallet={...fleet,minerals:fleet.minerals-price};
+  const saved=commitBoth(storage,old,quote.collection,wallet);
+  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.to,instanceId,collection:quote.collection,inventory:wallet}:saved;
+ }catch(e){return failure(e.message||'Conversione non riuscita');}
 }
