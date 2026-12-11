@@ -349,3 +349,52 @@ export function quoteApprovedShopDeck(inventory,deckId,shopRarity){
  for(const [id,n] of Object.entries(missing))owned[id]=(owned[id]||0)+n;
  return {ok:true,deck,price,missingCount:slots.length,inventory:{...inventory,credits:inventory.credits-price,owned}};
 }
+
+// Fourth Shop upgrade: only surplus, ordinary cards can be exchanged.
+export const APPROVED_DUPLICATE_EXCHANGE_RECIPES=Object.freeze({
+ Comune:Object.freeze({Comune:2}),
+ Rara:Object.freeze({Comune:2,Rara:1}),
+ Epica:Object.freeze({Rara:2,Epica:1}),
+ Leggendaria:Object.freeze({Epica:2,Leggendaria:1})
+});
+export function approvedDuplicateExchangeSpare(inventory,id){
+ if(!approvedWagerCardEligible(id))return 0;
+ const owned=inventory?.owned?.[id];
+ if(!Number.isSafeInteger(owned)||owned<2)return 0;
+ const decks=Array.isArray(inventory?.village?.savedDecks)?inventory.village.savedDecks:[];
+ const required=Math.max(1,...decks.map(deck=>Array.isArray(deck)?deck.filter(c=>c===id).length:0));
+ return Math.max(0,owned-required);
+}
+export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLevel,rewardPolicy}={}){
+ const fail=reason=>({ok:false,reason,inventory});
+ if(!Number.isSafeInteger(shopLevel)||shopLevel<5)return fail('Sblocca gli scambi al livello 5 dello Shop');
+ if(!['any','unowned'].includes(rewardPolicy))return fail('Criterio di estrazione da definire');
+ if(!Object.hasOwn(APPROVED_DUPLICATE_EXCHANGE_RECIPES,rarity))return fail('Rarità non valida');
+ const recipe=APPROVED_DUPLICATE_EXCHANGE_RECIPES[rarity];
+ if(!Array.isArray(cardIds)||cardIds.length!==Object.values(recipe).reduce((a,b)=>a+b,0))return fail('Completa la ricetta');
+ if(!cardIds.every(approvedWagerCardEligible))return fail('Carta non scambiabile');
+ const inputs=new Map(),types=new Map();
+ for(const id of cardIds){
+  const r=OFFICIAL_CARD_BY_ID[id].rarita;
+  inputs.set(id,(inputs.get(id)||0)+1);types.set(r,(types.get(r)||0)+1);
+ }
+ if(Object.entries(recipe).some(([r,n])=>types.get(r)!==n))return fail('Rarità dei doppioni non valide');
+ if([...inputs].some(([id,n])=>approvedDuplicateExchangeSpare(inventory,id)<n))return fail('Non bastano i doppioni liberi: si conserva l’ultima copia e quelle nei mazzi');
+ const eligible=approvedOrdinaryPackPool(rarity).filter(id=>{
+  if(inputs.has(id)||!approvedWagerCardEligible(id))return false;
+  const copies=inventory.owned?.[id]||0;
+  return (rewardPolicy==='any'||copies===0)&&copies<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]);
+ });
+ if(!eligible.length)return fail('Nessuna carta disponibile per lo scambio');
+ return {ok:true,rarity,inputs:[...inputs],eligible};
+}
+export function exchangeApprovedDuplicateCards(inventory,rarity,cardIds,options={},random=Math.random){
+ const quote=quoteApprovedDuplicateExchange(inventory,rarity,cardIds,options);
+ if(!quote.ok)return quote;
+ const n=random();
+ if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
+ const rewardId=quote.eligible[Math.floor(n*quote.eligible.length)],owned={...inventory.owned};
+ for(const [id,count] of quote.inputs)owned[id]-=count;
+ owned[rewardId]=(owned[rewardId]||0)+1;
+ return {ok:true,rewardId,inventory:{...inventory,owned}};
+}
