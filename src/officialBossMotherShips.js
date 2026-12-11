@@ -38,7 +38,7 @@ export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
  {element:'aerial',planetId:14,motherId:'E02',name:'Vortiluce'},
  {element:'radiant',planetId:17,motherId:'L01',name:'Eclisse Reale'},
  {element:'mineral',planetId:19,motherId:'L03',name:'Titano Ossidiana'},
- {element:'gravity',planetId:null,motherId:null,name:'Event Horizon',designPending:true}
+ {element:'gravity',planetId:null,motherId:null,name:'Event Horizon',nativeRarity:'Leggendaria',designPending:true}
 ].map((entry,index)=>Object.freeze({...entry,order:index+1})));
 // Reserved, not deleted. Their existing assets and player ownership remain.
 // Once the new campaign activates, the album only reveals them when released.
