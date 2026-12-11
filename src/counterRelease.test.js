@@ -11,7 +11,7 @@ import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
 test('all approved cards can be bought, persisted and equipped with existing rarity prices and copies',()=>{
  for(const c of ALL_COUNTER_CARDS.filter(c=>!c.previewOnly)){
   let inventory={...createFleetInventory(),credits:100000};
-  assert.equal(c.previewOnly,undefined);
+  assert.notEqual(c.previewOnly,true); // both absent and explicit false are released Cards
   for(let i=0;i<cardCopyLimit(c.id);i++){
    const result=buyNextCommonCard(inventory,c.id);assert.ok(result.ok,result.reason);assert.equal(result.cost,NEXT_CARD_COSTS[c.rarita]);inventory=normalizeFleetInventory(result.inventory);
   }
