@@ -309,10 +309,11 @@ export function applyApprovedStrategy(b,who,def,order,{emit,advanceTimedComponen
     activeWeapons:side.machines.filter(m=>m.hp>0&&!m.destroyed&&!m.strategyVirtual)
      .map(m=>({cardId:m.sourceCardId,slot:m.slot})),turns:3,amount:20});break;
   case 32:{const seen=side.deck.splice(0,5),energy=seen.filter(isEnergy);
-   if(energy.length){const fired=seen.filter(isWeapon);
+   if(energy.length){const fireable=id=>isWeapon(id)&&card(id)?.comboMode!=='symbiosis'&&card(id)?.playable!==false;
+    const fired=seen.filter(fireable);
     for(const id of energy)chargeElementalEnergy(side,element(id),id,{allowAnyElement:true});
     fired.forEach((id,i)=>side.machines.push(asVirtualWeapon(b,who,id,i)));
-    side.deck=shuffleFleetCards([...side.deck,...seen.filter(id=>!isEnergy(id)&&!isWeapon(id))],b);
+    side.deck=shuffleFleetCards([...side.deck,...seen.filter(id=>!isEnergy(id)&&!fireable(id))],b);
     result=note('Energy activated; revealed Robot Attack cards fire',{seen,energy,Weapons:fired});
    }else{side.deck=shuffleFleetCards([...side.deck,...seen],b);result=note('no Energy; five cards shuffled back',{seen});}break;}
   case 33:{const discardedEnergyIds={A:b.sides.A.discard.filter(isEnergy),
