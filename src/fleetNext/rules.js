@@ -21,6 +21,8 @@ import {MULTI_WEAPON_BY_ID} from './multiWeaponCards.js';
 import {DESIGNED_WEAPON_BY_ID} from './designedWeaponCards.js';
 import {CONFIRMED_TRANSFER_WEAPON_BY_ID} from './confirmedTransferredWeapons.js';
 import {CURRENT_WEAPON_BY_ID} from './weaponRarityEvolutions.js';
+import {ROBOT_COMBO_BY_ID} from './robotComboCards.js';
+export {ROBOT_COMBO_CARDS,ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID,robotComboPairFor} from './robotComboCards.js';
 import {officialWeaponFacePath,officialWeaponDisplayFacePath} from './officialWeaponArt.js';
 import {robotAttackPreviewPath} from '../robotAttackArt.js';
 import {cardTextBasePath} from '../cardTextAssets.js';
@@ -143,7 +145,7 @@ if(GENERAL_COUNT!==14||ARCHIVED_EXCLUSIVE_COUNT!==120||EXCLUSIVE_COUNT!==0||BOSS
  throw new Error('Catalogo ufficiale incompleto: 12 madri, 120 esclusive archiviate e 12 Boss');
 
 export const progressionCard = id => PROGRESSION_CARDS[id]||null;
-export const generalCard = id => GUARDIAN_COMBO_BY_ID[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id]||LEGACY_FUSION_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
+export const generalCard = id => ROBOT_COMBO_BY_ID[id]||GUARDIAN_COMBO_BY_ID[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||CURRENT_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||SIPHON_ATTACK_BY_ID[id]||ELEMENTAL_TERRAIN_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id]||LEGACY_FUSION_BY_ID[id]||ENERGY_CARD_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id]||GENERAL_CARDS[id]||legacyCharacters[id]||(!PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const exclusiveCard = id => EXCLUSIVE_CARDS[id]||(PROGRESSION_CARDS[id]?.shipId?PROGRESSION_CARDS[id]:null)||null;
 export const card = id => generalCard(id)||exclusiveCard(id)||bossCard(id);
 // La copia StackBlitz legge anche Personaggi e Difese dal medesimo
@@ -190,7 +192,7 @@ export function cardCopyLimit(id){
  if(c.archiveOnly)return 0;
  if(FUSION_PAIR_BY_ID[id])return c.maxCopiesPerDeck;
  if(bossCard(id)||GUARDIAN_COMBO_BY_ID[id])return 1;
- if(CURRENT_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
+ if(CURRENT_WEAPON_BY_ID[id]||ROBOT_COMBO_BY_ID[id])return c.maxCopiesPerDeck;
  if(ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||FUSION_DENIAL_TRAP_BY_ID[id]||DISCARD_WEAPON_BY_ID[id]||TEMP_SUPPORT_WEAPON_BY_ID[id]||APPROVED_BASE_WEAPON_BY_ID[id]||CONFIRMED_WEAPON_BY_ID[id]||MULTI_WEAPON_BY_ID[id]||DESIGNED_WEAPON_BY_ID[id]||CONFIRMED_TRANSFER_WEAPON_BY_ID[id])return c.maxCopiesPerDeck;
  if(ELEMENTAL_TERRAIN_BY_ID[id])return RARITY_COPY_LIMIT[c.rarita]||0;
  if(APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||DISMANTLE_BY_ID[id])return c.maxCopiesPerDeck||RARITY_COPY_LIMIT[c.rarita]||0;
