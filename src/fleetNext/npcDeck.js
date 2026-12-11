@@ -1,3 +1,4 @@
+import {approvedOpponentDeckForEncounter} from '../overhaul/progressionCatalog.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Mazzo completo e deterministico per l'avversario ufficiale della campagna.
@@ -84,26 +85,9 @@ export function buildCampaignNpcDeck(shipId,level,rarity,seed=1){
  return Object.freeze(selected);
 }
 
-// Approved mixed rarity progression for the 90 encounters. Exact quantities
-// are conservative balance candidates: no Legendary-only pre-boss deck.
-// A small number of native-element Robot Attack cards vary the existing deck.
-export function buildApprovedCampaignNpcDeck(encounter,level,rarity,seed=1){
- const base=[...buildCampaignNpcDeck(encounter.motherId,level,rarity,seed)];
- if(encounter.kind!=='preboss')return Object.freeze(base);
- const tier=SHIP_RARITIES.indexOf(rarity),target=[];
- if(tier>0)target.push(SHIP_RARITIES[tier-1],SHIP_RARITIES[tier-1]);
- if(tier<2&&encounter.order>=3)target.push(SHIP_RARITIES[tier+1]);
- if(encounter.order>=7)target.push('Leggendaria');
- if(encounter.order>=9)target.push('Leggendaria');
- const slots=base.map((id,i)=>({id,i})).filter(x=>card(x.id)?.kind==='weapon'||cardRole(x.id)==='attack');
- let offset=0;
- for(const wanted of target){
-  const candidates=ALL_WEAPON_CARDS.filter(c=>c.rarita===wanted&&c.elementId===encounter.element&&c.playable!==false&&
-   card(c.id)&&base.filter(id=>id===c.id).length<cardCopyLimit(c.id))
-   .sort((x,y)=>x.id.localeCompare(y.id));
-  if(!candidates.length||offset>=slots.length)continue;
-  const slot=slots[offset++].i;
-  base[slot]=candidates[(Math.max(0,Math.floor(Number(seed)||0))+offset)%candidates.length].id;
- }
- return Object.freeze(base);
+// New campaign uses exactly its designated NPC template, not random selection.
+export function buildApprovedCampaignNpcDeck(encounter,_level,_rarity,_seed=1){
+ const deck=approvedOpponentDeckForEncounter(encounter);
+ if(!deck)throw Error('Mazzo avversario non assegnato: '+encounter?.id);
+ return deck.cards;
 }
