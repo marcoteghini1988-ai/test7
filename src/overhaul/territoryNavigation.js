@@ -1,4 +1,5 @@
-import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedCryptProgress,approvedCampaignEncounterForBattle} from '../officialBossMotherShips.js';
+import {approvedCryptView} from './cryptProgression.js';
+import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedCampaignEncounterForBattle} from '../officialBossMotherShips.js';
 
 // Approved distinct touch interactions. The physical authored scene and
 // animations will dispatch encounter IDs from this graph; no walking avatar.
@@ -27,11 +28,8 @@ export const APPROVED_TERRITORY_LAYOUTS=Object.freeze(layouts.map((layout,i)=>{
  return Object.freeze({order:guardian.order,element:layout.element,title:layout.title,scene:layout.scene,touch:layout.touch,action:layout.action,reveal:layout.reveal,nodes:Object.freeze(nodes),bossEncounterId:guardian.bossEncounterId});
 }));
 export function approvedCampaignAtlas(collection,inventory){
- const claims=new Set(collection?.approvedGuardianClaims||[]),crypt=inventory?.village?.cryptStations||{};
- const progress=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map(g=>[g.element,{
-  bossDefeated:claims.has(g.bossEncounterId),restored:crypt[g.element]?.restored===true,motherPlaced:crypt[g.element]?.motherPlaced===true
- }]));
- const stations=approvedCryptProgress(progress).stations,stars=collection?.approvedEncounterBestStars||{};
+ const claims=new Set(collection?.approvedGuardianClaims||[]);
+ const stations=approvedCryptView(inventory,collection).stations,stars=collection?.approvedEncounterBestStars||{};
  return APPROVED_TERRITORY_LAYOUTS.map(layout=>{
   const station=stations[layout.order-1],status=approvedTerritoryVictoryStatus(layout.order,stars),guardian=APPROVED_TEN_GUARDIAN_ROSTER[layout.order-1];
   const wins=new Set(status.wins);
