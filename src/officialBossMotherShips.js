@@ -133,12 +133,14 @@ export const APPROVED_CAMPAIGN_CHEST_RULES=Object.freeze({normalOpenLimit:1,spec
 // reward choice; never invent a placeholder prize.
 // Rows map chest territory order to [key-holder territory order, encounter].
 const CROSS_TERRITORY_KEY_HOLDERS=Object.freeze([[4,7],[7,5],[1,8],[9,9],[2,6],[10,8],[5,9],[3,5],[6,7],[8,9]]);
+const SPECIAL_CHEST_DISCOVERY_NODES=Object.freeze([4,5,6,8,4,7,6,5,7,9]); // placement candidates until authored scenes
 export const APPROVED_SPECIAL_CAMPAIGN_CHESTS=Object.freeze(APPROVED_TEN_GUARDIAN_ROSTER.map((g,i)=>{
  const [holderOrder,holderSector]=CROSS_TERRITORY_KEY_HOLDERS[i];
  const holder=APPROVED_TEN_CAMPAIGN_ENCOUNTERS.find(e=>e.order===holderOrder&&e.sectorLevel===holderSector);
  if(!holder||holder.element===g.element)throw Error('Invalid cross-territory key guardian');
  return Object.freeze({order:g.order,element:g.element,chestId:'TEN-CHEST-'+g.element.toUpperCase(),keyId:'TEN-KEY-'+g.element.toUpperCase(),
-  requiredStars:3,mapRequired:false,guardianMustBeInDifferentTerritory:true,guardianEncounterId:holder.id,rewardCardId:null});
+  requiredStars:3,mapRequired:false,guardianMustBeInDifferentTerritory:true,guardianEncounterId:holder.id,
+  discoveryEncounterId:APPROVED_TEN_CAMPAIGN_ENCOUNTERS.find(e=>e.order===g.order&&e.sectorLevel===SPECIAL_CHEST_DISCOVERY_NODES[i]).id,rewardCardId:null});
 }));
 
 // Award only configured keys from verified best SINGLE-match three-star wins in a different
