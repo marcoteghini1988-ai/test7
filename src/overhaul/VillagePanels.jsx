@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES} from './villageProgression.js';
-import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission} from '../fleetNext/collection.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus} from './villageProgression.js';
+import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
 import {readSupportCollection,writeSupportCollection,equipApprovedSupportInstance} from '../fleetNext/supportCollection.js';
@@ -13,7 +13,7 @@ export function useApprovedVillageInventory(){
  const [inventory,setInventory]=useState(()=>readFleetInventory()),[now,setNow]=useState(Date.now);
  useEffect(()=>{const refresh=()=>{setInventory(readFleetInventory());setNow(Date.now());};window.addEventListener('storage',refresh);window.addEventListener('eclissi-shop-changed',refresh);return()=>{window.removeEventListener('storage',refresh);window.removeEventListener('eclissi-shop-changed',refresh);};},[]);
  const view=approvedVillageView(inventory,now);
- const working=Object.values(view.village.tracks).some(t=>t.job);
+ const working=Object.values(view.village.tracks).some(t=>t.job)||Object.keys(view.village.repairs.jobs).length>0||view.village.repairs.nextRechargeAt!==null;
  useEffect(()=>{if(!working)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[working]);
  return {inventory,view,now};
 }
@@ -30,7 +30,7 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  </section>;
 }
 export function ApprovedAssettoPanel({playerLevel=1}){
- const {inventory,view}=useApprovedVillageInventory();
+ const {inventory,view,now}=useApprovedVillageInventory();
  const [ships,setShips]=useState(()=>readShipCollection()),[support,setSupport]=useState(()=>readSupportCollection()),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
  const [draft,setDraft]=useState(()=>readShipCollection().loadout.slice(0,view.motherSlots));
  const [active,setActive]=useState(()=>readShipCollection().loadout[0]);
@@ -51,7 +51,7 @@ export function ApprovedAssettoPanel({playerLevel=1}){
   <h2>Assetto</h2><p>{view.motherSlots} Madri trasportabili · una attiva per battaglia · {view.deckSlots} mazzi salvati</p>
   <VillageUpgradeControl track="motherSlots" playerLevel={playerLevel}/><VillageUpgradeControl track="deckSlots" playerLevel={playerLevel}/>
   <h3>Madri da portare con te</h3>
-  {ships.cards.map(c=><div key={c.instanceId}><label><input type="checkbox" checked={draft.includes(c.instanceId)} disabled={!draft.includes(c.instanceId)&&(draft.length>=view.motherSlots||carried.some(x=>x.shipId===c.shipId))} onChange={()=>toggle(c.instanceId)}/>{getShipDefinition(c.shipId)?.nome} · {c.rarita}</label>{draft.includes(c.instanceId)&&<label><input type="radio" name="active-mother" checked={active===c.instanceId} onChange={()=>setActive(c.instanceId)}/>Attiva</label>}</div>)}
+  {ships.cards.map(c=><div key={c.instanceId}><label><input type="checkbox" checked={draft.includes(c.instanceId)} disabled={!draft.includes(c.instanceId)&&(draft.length>=view.motherSlots||carried.some(x=>x.shipId===c.shipId))} onChange={()=>toggle(c.instanceId)}/>{getShipDefinition(c.shipId)?.nome} · {c.rarita}{!approvedMotherRepairStatus(inventory,c.instanceId,now).available?' · In riparazione':''}</label>{draft.includes(c.instanceId)&&<label><input type="radio" name="active-mother" checked={active===c.instanceId} onChange={()=>setActive(c.instanceId)}/>Attiva</label>}</div>)}
   <button type="button" onClick={save} disabled={busy}>SALVA MADRI</button>
   <h3>Supporti · {view.supportBays}/2 postazioni Hangar</h3>
   {Array.from({length:view.supportBays},(_,slot)=><label key={slot}>Postazione {slot+1}<select value={support.equipped[slot]||''} onChange={e=>supportChange(slot,e.target.value)}><option value="">Vuota</option>{support.owned.map(unit=><option key={unit.instanceId} value={unit.instanceId} disabled={support.equipped.some((x,i)=>i!==slot&&x===unit.instanceId)}>{supportDefinition(unit.supportId)?.name} · {unit.rarita}</option>)}</select></label>)}
@@ -61,8 +61,14 @@ export function ApprovedAssettoPanel({playerLevel=1}){
  </section>;
 }
 export function ApprovedHangarPanel({playerLevel=1}){
- const {view}=useApprovedVillageInventory();
- return <section aria-label="Hangar"><h2>Hangar</h2><VillageUpgradeControl track="hangar" playerLevel={playerLevel}/><p>Postazione Madre: disponibile</p><p>Postazioni Supporto: {view.supportBays}/2</p><p>Gestione delle Madri e dei mazzi nell'Assetto; riparazioni individuali nell'Hangar.</p></section>;
+ const {inventory,view,now}=useApprovedVillageInventory(),[notice,setNotice]=useState('');
+ const repairs=view.village.repairs,ships=readShipCollection();
+ return <section aria-label="Hangar"><h2>Hangar</h2><VillageUpgradeControl track="hangar" playerLevel={playerLevel}/><p>Postazione Madre: disponibile</p><p>Postazioni Supporto: {view.supportBays}/2</p><p>Gestione delle Madri e dei mazzi nell'Assetto.</p>
+  <h3>Riparazioni delle Madri</h3><p>Unità ricaricabili: {repairs.units}/{APPROVED_REPAIR_UNIT_CAP} · Riserva bonus: {repairs.bonus}</p>
+  {repairs.nextRechargeAt!==null&&<p>Prossima unità tra {seconds(repairs.nextRechargeAt-now)} s</p>}
+  {ships.cards.map(c=>{const status=approvedMotherRepairStatus(inventory,c.instanceId,now);return <article key={c.instanceId}><h4>{getShipDefinition(c.shipId)?.nome||c.shipId} · {c.rarita}</h4><p>{status.available?'Pronta':'In riparazione · '+seconds(status.remainingMs)+' s'}</p>{!status.available&&<button type="button" disabled={repairs.units+repairs.bonus===0} onClick={()=>{try{const r=redeemApprovedRepairUnit(c.instanceId);setNotice(r.ok?'Madre ripristinata':'Riparazione non disponibile');if(r.ok)changed();}catch{setNotice('Salvataggio non riuscito');}}}>USA 1 UNITÀ</button>}</article>;})}
+  {notice&&<p role="status">{notice}</p>}
+ </section>;
 }
 export function ApprovedShopVillagePanel({playerLevel=1}){
  const {view}=useApprovedVillageInventory();
