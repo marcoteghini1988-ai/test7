@@ -8,7 +8,7 @@ import {saveApprovedSpecialChestDiscovery,redeemApprovedSpecialChest} from '../f
 // Technical navigation component of the actual official Home. Final authored
 // map/scene artwork (10 territories, not the old 12-arena parchment) and
 // animations are pending, so the release remains gated.
-export default function ApprovedTerritoryPanel({order,onSelectTerritory,onBattle,onBack}){
+export default function ApprovedTerritoryPanel({order,playerLevel=1,onSelectTerritory,onBattle,onBack}){
  const {inventory}=useApprovedVillageInventory(),[ships,setShips]=useState(()=>readShipCollection());
  const [selected,setSelected]=useState(0),[explored,setExplored]=useState(null),[notice,setNotice]=useState('');
  const start=useRef(null);
@@ -33,7 +33,7 @@ export default function ApprovedTerritoryPanel({order,onSelectTerritory,onBattle
    {node&&<><div role="status">Sfida accessibile · {node.rarity} · {'★'.repeat(node.stars)}</div><button type="button" onClick={()=>shift(-1)} disabled={visible.length<2} aria-label="Esplora precedente">‹</button><button type="button" onClick={()=>setExplored(node.id)}>{region.action}</button><button type="button" onClick={()=>shift(1)} disabled={visible.length<2} aria-label="Esplora successivo">›</button>
    {explored===node.id&&<><button type="button" onClick={()=>onBattle(node.id)}>Sfida</button>{chest?.discoveryEncounterId===node.id&&!chest.discovered&&<button type="button" onClick={()=>{const r=saveApprovedSpecialChestDiscovery(readShipCollection(),chest.chestId,node.id);if(r.ok){setNotice('Baule speciale scoperto');window.dispatchEvent(new Event('eclissi-shop-changed'));}}}>Esamina il punto nascosto</button>}</>}</>}
   </div>
-  {chest?.discovered&&<section aria-label="Baule speciale scoperto"><h3>Baule speciale</h3><p>{chest.opened?'Già aperto':!chest.keyOwned?'Serve la sua chiave':!chest.rewardConfigured?'Chiave ottenuta · premio da configurare':'Pronto da aprire'}</p>{!chest.opened&&<button type="button" disabled={!chest.keyOwned||!chest.rewardConfigured} onClick={()=>{const r=redeemApprovedSpecialChest(readShipCollection(),chest.chestId);if(r.ok){setNotice('Ricompensa ottenuta');window.dispatchEvent(new Event('eclissi-shop-changed'));}else setNotice('Apertura non disponibile');}}>Apri baule</button>}</section>}
+  {chest?.discovered&&<section aria-label="Baule speciale scoperto"><h3>Baule speciale</h3><p>{chest.opened?'Già aperto':!chest.keyOwned?'Serve la sua chiave':!chest.rewardConfigured?'Chiave ottenuta · premio da configurare':'Pronto da aprire'}</p>{!chest.opened&&<button type="button" disabled={!chest.keyOwned||!chest.rewardConfigured} onClick={()=>{const r=redeemApprovedSpecialChest(readShipCollection(),chest.chestId,playerLevel);if(r.ok){setNotice('Ricompensa ottenuta: '+r.rewards.cards.length+' carte, '+r.rewards.credits+' crediti, '+r.rewards.minerals+' Minerale');window.dispatchEvent(new Event('eclissi-shop-changed'));}else setNotice('Apertura non disponibile');}}>Apri baule</button>}</section>}
   {notice&&<p role="status">{notice}</p>}
   {region.bossVisible&&<section aria-label="Arena rivelata"><p>{region.reveal}</p><button type="button" disabled={!region.bossPlayable} onClick={()=>onBattle(region.bossEncounterId)}>{region.guardianDefeated?'Riaffronta il Guardiano':'Accedi all’arena del Guardiano'}</button>{!region.bossPlayable&&<p>Asset originale del Guardiano ancora da completare.</p>}</section>}
  </section>;
