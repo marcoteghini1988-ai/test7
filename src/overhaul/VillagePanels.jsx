@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus} from './villageProgression.js';
-import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus,quoteApprovedAcceleration} from './villageProgression.js';
+import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit,redeemApprovedAcceleration} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
 import {readSupportCollection,writeSupportCollection,equipApprovedSupportInstance} from '../fleetNext/supportCollection.js';
@@ -17,6 +17,12 @@ export function useApprovedVillageInventory(){
  useEffect(()=>{if(!working)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[working]);
  return {inventory,view,now};
 }
+export function ApprovedAccelerationButton({kind,id}){
+ const {inventory,now}=useApprovedVillageInventory(),[notice,setNotice]=useState('');
+ const quote=quoteApprovedAcceleration(inventory,kind,id,now);
+ if(!quote.cost)return null;
+ return <span><button type="button" disabled={!quote.ok} onClick={()=>{try{const r=redeemApprovedAcceleration(kind,id);if(r.ok){setNotice('Lavoro completato');changed();}else setNotice('Accelerazione non disponibile');}catch{setNotice('Salvataggio non riuscito');}}}>ACCELERA · {quote.cost} Valuta speciale (candidato)</button>{notice&&<small role="status">{notice}</small>}</span>;
+}
 const trackNames={arena:'Arena',shop:'Shop',hangar:'Hangar',deckSlots:'Slot mazzi',motherSlots:'Slot Madri'};
 export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  const {inventory,view,now}=useApprovedVillageInventory(),[message,setMessage]=useState('');
@@ -25,7 +31,7 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  if(!t||!def)return null;
  return <section aria-label={'Potenziamento '+trackNames[track]}>
   <h3>{trackNames[track]} · {t.level}/{def.max}</h3><p>{def.labels[t.level-1]}</p>
-  {t.job?<p role="status">Lavorazione · livello {t.job.target} · {seconds(t.job.readyAt-now)} s</p>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale · {offer.plan.minutes} min (valori candidati)</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{text[offer.reason]||offer.reason}</p>}
+  {t.job?<><p role="status">Lavorazione · livello {t.job.target} · {seconds(t.job.readyAt-now)} s</p><ApprovedAccelerationButton kind="upgrade" id={track}/></>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale · {offer.plan.minutes} min (valori candidati)</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{text[offer.reason]||offer.reason}</p>}
   {message&&<small role="status">{message}</small>}
  </section>;
 }
@@ -66,7 +72,7 @@ export function ApprovedHangarPanel({playerLevel=1}){
  return <section aria-label="Hangar"><h2>Hangar</h2><VillageUpgradeControl track="hangar" playerLevel={playerLevel}/><p>Postazione Madre: disponibile</p><p>Postazioni Supporto: {view.supportBays}/2</p><p>Gestione delle Madri e dei mazzi nell'Assetto.</p>
   <h3>Riparazioni delle Madri</h3><p>Unità ricaricabili: {repairs.units}/{APPROVED_REPAIR_UNIT_CAP} · Riserva bonus: {repairs.bonus}</p>
   {repairs.nextRechargeAt!==null&&<p>Prossima unità tra {seconds(repairs.nextRechargeAt-now)} s</p>}
-  {ships.cards.map(c=>{const status=approvedMotherRepairStatus(inventory,c.instanceId,now);return <article key={c.instanceId}><h4>{getShipDefinition(c.shipId)?.nome||c.shipId} · {c.rarita}</h4><p>{status.available?'Pronta':'In riparazione · '+seconds(status.remainingMs)+' s'}</p>{!status.available&&<button type="button" disabled={repairs.units+repairs.bonus===0} onClick={()=>{try{const r=redeemApprovedRepairUnit(c.instanceId);setNotice(r.ok?'Madre ripristinata':'Riparazione non disponibile');if(r.ok)changed();}catch{setNotice('Salvataggio non riuscito');}}}>USA 1 UNITÀ</button>}</article>;})}
+  {ships.cards.map(c=>{const status=approvedMotherRepairStatus(inventory,c.instanceId,now);return <article key={c.instanceId}><h4>{getShipDefinition(c.shipId)?.nome||c.shipId} · {c.rarita}</h4><p>{status.available?'Pronta':'In riparazione · '+seconds(status.remainingMs)+' s'}</p>{!status.available&&<button type="button" disabled={repairs.units+repairs.bonus===0} onClick={()=>{try{const r=redeemApprovedRepairUnit(c.instanceId);setNotice(r.ok?'Madre ripristinata':'Riparazione non disponibile');if(r.ok)changed();}catch{setNotice('Salvataggio non riuscito');}}}>USA 1 UNITÀ</button>}{!status.available&&<ApprovedAccelerationButton kind="motherRepair" id={c.instanceId}/>}</article>;})}
   {notice&&<p role="status">{notice}</p>}
  </section>;
 }
