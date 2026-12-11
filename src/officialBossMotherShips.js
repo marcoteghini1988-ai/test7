@@ -107,3 +107,17 @@ export function approvedCryptProgress(verifiedProgress){
  });
  return {stations,completedCount:stations.filter(s=>s.completed).length,secretTerritoryUnlocked:stations.every(s=>s.completed)};
 }
+
+// Approved Escalation attempt policy: a fixed roster of three distinct
+// Mother instances, with no repairs or replacements until the attempt ends.
+// The server/persistence caller must verify roster ownership and battle outcomes.
+export const APPROVED_ESCALATION_RULES=Object.freeze({motherCount:3,repairAllowed:false,replaceRosterAllowed:false});
+export function approvedEscalationAttemptStatus(lockedMotherIds,verifiedDestroyedMotherIds=[]){
+ if(!Array.isArray(lockedMotherIds)||lockedMotherIds.length!==APPROVED_ESCALATION_RULES.motherCount||
+  lockedMotherIds.some(id=>typeof id!=='string'||!id.trim())||new Set(lockedMotherIds).size!==3||
+  !Array.isArray(verifiedDestroyedMotherIds)||verifiedDestroyedMotherIds.some(id=>!lockedMotherIds.includes(id)))
+  throw Error('Escalation roster/results invalid');
+ const lost=new Set(verifiedDestroyedMotherIds);
+ const available=lockedMotherIds.filter(id=>!lost.has(id));
+ return {available,destroyed:lockedMotherIds.filter(id=>lost.has(id)),restartRequired:available.length===0,repairAllowed:false};
+}
