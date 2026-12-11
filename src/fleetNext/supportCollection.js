@@ -123,8 +123,8 @@ export function evolveSupportWithDuplicates(collection,instanceId){
 }
 // Sequential conversion projection; the Shop must charge the approved cost
 // before committing. No duplicate cards are spent, and the equipped ID remains.
-export function planSupportRarityConversion(collection,instanceId,shopRarity){
- const current=normalizeSupportCollection(collection);
+export function planSupportRarityConversion(collection,instanceId,shopRarity,now=Date.now()){
+ const current=normalizeSupportCollection(collection,now);
  const chosen=current.owned.find(c=>c.instanceId===instanceId);
  if(!chosen)return {ok:false,reason:'Supporto non posseduto'};
  if(chosen.evolution)return {ok:false,reason:'Evoluzione già in corso'};
