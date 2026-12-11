@@ -141,13 +141,16 @@ function makeApprovedReferenceDeck({id,element,style,rarityCap='Rara',guardian=n
   kind:guardian?'boss':'strategic',requiresBossEncounterId:guardian?.bossEncounterId||null,
   pricePending:true,cards:Object.freeze(cards)});
 }
+let approvedReferenceDeckCache=null;
 export function approvedReferenceDecks(){
+ if(approvedReferenceDeckCache)return approvedReferenceDeckCache;
  const starters=Object.values(APPROVED_TRAILFORGE_STARTER_DECKS).map(d=>Object.freeze({...d,id:'starter-'+d.id,kind:'starter',rarityCap:'Comune',cards:d.cards}));
  const strategic=APPROVED_TEN_GUARDIAN_ROSTER.flatMap(g=>Object.keys(archetypes).map(style=>makeApprovedReferenceDeck({id:'strategic-'+g.element+'-'+style,element:g.element,style})));
  const boss=APPROVED_TEN_GUARDIAN_ROSTER.map((g,i)=>makeApprovedReferenceDeck({id:'guardian-deck-'+g.element,element:g.element,style:bossRoles[i],rarityCap:nativeMotherRarity(g.motherId)||g.nativeRarity||'Leggendaria',guardian:g}));
  const all=[...starters,...strategic,...boss];
  if(all.length!==43||new Set(all.map(d=>d.id)).size!==43||all.some(d=>d.cards.length!==40||d.cards.some(id=>!isApprovedPremadeEligible(id))))throw Error('Approved 43 deck registry invalid');
- return Object.freeze(all);
+ approvedReferenceDeckCache=Object.freeze(all);
+ return approvedReferenceDeckCache;
 }
 
 // A reserved or Combo edition is never automatically assigned to a channel.
@@ -162,7 +165,7 @@ export function quoteApprovedReferenceDeck(inventory,deckId,{shopRarity='Comune'
  const deck=approvedReferenceDecks().find(d=>d.id===deckId);
  if(!deck||deck.kind==='starter')return {ok:false,reason:'Mazzo non acquistabile'};
  if(rarityRank(shopRarity)<rarityRank(deck.rarityCap))return {ok:false,reason:'Rarità Shop bloccata'};
- if(deck.requiresBossEncounterId&&!guardianClaims.includes(deck.requiresBossEncounterId))return {ok:false,reason:'Sconfiggi prima il Guardiano'};
+ if(deck.requiresBossEncounterId&&(!Array.isArray(guardianClaims)||!guardianClaims.includes(deck.requiresBossEncounterId)))return {ok:false,reason:'Sconfiggi prima il Guardiano'};
  // Draft price based on its rarity cap; definitive amounts are not balanced.
  const price=prebuiltVirtualPrice(deck.rarityCap);
  if(!Number.isFinite(price)||price<=0||(inventory?.credits||0)<price)return {ok:false,reason:'Crediti insufficienti'};
@@ -184,7 +187,7 @@ export function quoteApprovedSingleCard(inventory,id,shopRarity){
  if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(c.rarita))return {ok:false,reason:'Rarità Shop bloccata'};
  const price=NEXT_CARD_COSTS[c.rarita],copies=inventory?.owned?.[id]||0;
  const cap=categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(id);
- if(!Number.isInteger(price)||price<1||inventory.credits<price)return {ok:false,reason:'Crediti insufficienti'};
+ if(!Number.isInteger(price)||price<1||!Number.isFinite(inventory?.credits)||inventory.credits<price)return {ok:false,reason:'Crediti insufficienti'};
  if(copies>=cap)return {ok:false,reason:'Limite inventario raggiunto'};
  return {ok:true,price,cardId:id,inventory:{...inventory,credits:inventory.credits-price,owned:{...inventory.owned,[id]:copies+1}}};
 }
