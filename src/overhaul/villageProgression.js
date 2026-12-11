@@ -1,3 +1,4 @@
+import {APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
 // Single official progression model for the touch village.
 // Numeric requirements are candidates until the final economy balance.
 export const APPROVED_VILLAGE_TRACKS=Object.freeze({
@@ -287,8 +288,8 @@ export function approvedDailyChallengeRanking(players,challenge){
  * on the authoritative server. The durations below are balancing candidates
  * specific to each Mother and decrease as that Mother evolves.
  */
-export const APPROVED_REPAIR_UNIT_CAP=4;
-export const APPROVED_REPAIR_RECHARGE_MS=60*60000;
+export const APPROVED_REPAIR_UNIT_CAP=APPROVED_MOTHER_REPAIR_POLICY.naturalUnitsCap;
+export const APPROVED_REPAIR_RECHARGE_MS=APPROVED_MOTHER_REPAIR_POLICY.unitRechargeMinutes*60000;
 const motherRepairRarities=['Comune','Rara','Epica','Leggendaria'];
 export const APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES=Object.freeze(Object.fromEntries(Object.entries({
  trailforge:[5,4,3,2],N00:[9,7,5,3],C01:[12,9,6,4],C02:[10,8,5,3],C03:[14,11,8,5],
@@ -301,13 +302,9 @@ export function approvedMotherRepairMinutes(shipId,rarity){
  return n>=0&&times?times[n]:null;
 }
 function normalizeApprovedRepairs(raw,now){
- let units=Number.isInteger(raw?.units)?clamp(raw.units,0,APPROVED_REPAIR_UNIT_CAP):APPROVED_REPAIR_UNIT_CAP;
+ const savedUnits=Number.isInteger(raw?.units)?clamp(raw.units,0,APPROVED_REPAIR_UNIT_CAP):APPROVED_REPAIR_UNIT_CAP;
  const bonus=Number.isSafeInteger(raw?.bonus)&&raw.bonus>=0?raw.bonus:0;
- let nextRechargeAt=units<APPROVED_REPAIR_UNIT_CAP&&timestamp(raw?.nextRechargeAt)?raw.nextRechargeAt:units<APPROVED_REPAIR_UNIT_CAP?now+APPROVED_REPAIR_RECHARGE_MS:null;
- if(nextRechargeAt!==null&&now>=nextRechargeAt){
-  const restored=Math.min(APPROVED_REPAIR_UNIT_CAP-units, Math.floor((now-nextRechargeAt)/APPROVED_REPAIR_RECHARGE_MS)+1);
-  units+=restored;nextRechargeAt=units===APPROVED_REPAIR_UNIT_CAP?null:nextRechargeAt+restored*APPROVED_REPAIR_RECHARGE_MS;
- }
+ const {naturalUnits:units,nextRechargeAt}=approvedNaturalRepairUnitRecharge(savedUnits,timestamp(raw?.nextRechargeAt)?raw.nextRechargeAt:null,now);
  const jobs=Object.fromEntries(Object.entries(raw?.jobs||{}).filter(([id,j])=>validMatchId(id)&&approvedMotherRepairMinutes(j?.shipId,j?.rarity)!==null&&timestamp(j?.readyAt)&&j.readyAt>now)
   .map(([id,j])=>[id,{shipId:j.shipId,rarity:j.rarity,readyAt:j.readyAt}]));
  const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
