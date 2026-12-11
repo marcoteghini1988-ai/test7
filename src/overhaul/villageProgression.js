@@ -33,7 +33,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -383,4 +383,23 @@ function normalizeApprovedCryptStations(raw,now){
   return [element,{restored:Boolean(restored),motherPlaced:Boolean(restored&&state?.motherPlaced===true),
    job:!restored&&validJob?{startedAt:job.startedAt,readyAt:job.readyAt}:null}];
  }));
+}
+
+function normalizeApprovedEscalations(raw){
+ const result={};
+ for(const series of [1,2,3]){
+  const a=raw?.[series];
+  if(!a||!validMatchId(a.id)||!['active','failed','completed'].includes(a.status)||!Number.isInteger(a.nextIndex)||a.nextIndex<0||a.nextIndex>7||
+   !Array.isArray(a.mothers)||a.mothers.length!==3||!a.mothers.every(m=>validMatchId(m?.instanceId)&&validMatchId(m?.shipId)&&motherRepairRarities.includes(m.rarita))||
+   new Set(a.mothers.map(m=>m.instanceId)).size!==3||new Set(a.mothers.map(m=>m.shipId)).size!==3||
+   !Array.isArray(a.decks)||a.decks.length!==3||!a.decks.every(d=>Array.isArray(d)&&d.length===40&&d.every(validMatchId)))continue;
+  const mothers=a.mothers.map(m=>({instanceId:m.instanceId,shipId:m.shipId,rarita:m.rarita}));
+  const destroyed=[...new Set((Array.isArray(a.destroyed)?a.destroyed:[]).filter(id=>mothers.some(m=>m.instanceId===id)))];
+  if(a.status==='completed'&&a.nextIndex!==7||a.status==='failed'&&destroyed.length!==3||a.status==='active'&&(a.nextIndex===7||destroyed.length===3))continue;
+  const supports=(Array.isArray(a.supports)?a.supports:[]).filter(s=>validMatchId(s?.supportId)&&validMatchId(s?.instanceId)&&motherRepairRarities.includes(s.rarita)&&Number.isInteger(s.level)&&[0,1].includes(s.slot)).slice(0,2).map(s=>({...s}));
+  const serial=Number.isInteger(a.serial)&&a.serial>=0?a.serial:0,p=a.pending;
+  const pending=a.status==='active'&&p&&validMatchId(p.id)&&p.index===a.nextIndex&&mothers.some(m=>m.instanceId===p.motherId)&&!destroyed.includes(p.motherId)&&Number.isInteger(p.deckIndex)&&p.deckIndex>=0&&p.deckIndex<3&&Number.isSafeInteger(p.seed)&&p.seed>0&&timestamp(p.startedAt)?{id:p.id,index:p.index,motherId:p.motherId,deckIndex:p.deckIndex,seed:p.seed,startedAt:p.startedAt}:null;
+  result[series]={id:a.id,series,status:a.status,nextIndex:a.nextIndex,mothers,decks:a.decks.map(d=>[...d]),supports,destroyed,serial,pending};
+ }
+ return result;
 }
