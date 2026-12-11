@@ -40,7 +40,7 @@ export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
  {element:'radiant',planetId:17,motherId:'L01',name:'Eclisse Reale'},
  {element:'mineral',planetId:19,motherId:'L03',name:'Titano Ossidiana'},
  {element:EVENT_HORIZON.element,planetId:null,motherId:EVENT_HORIZON.id,name:EVENT_HORIZON.name,nativeRarity:EVENT_HORIZON.rarity,designPending:!EVENT_HORIZON.releaseReady}
-].map((entry,index)=>Object.freeze({...entry,order:index+1})));
+].map((entry,index)=>Object.freeze({...entry,order:index+1,bossEncounterId:'TEN-BOSS-'+entry.element.toUpperCase()})));
 // Reserved, not deleted. Their existing assets and player ownership remain.
 // Once the new campaign activates, the album only reveals them when released.
 export const RESERVED_CAMPAIGN_MOTHER_IDS=Object.freeze(['R02','R04','L04']);
