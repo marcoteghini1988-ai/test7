@@ -1,3 +1,4 @@
+import {approvedVillageView} from './overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from './overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './fleetNext/officialMotherIds.js';
 import {getShipDefinition, validFleet} from './fleetNext/shipCore.js';
@@ -45,12 +46,13 @@ function normalizeCollection(saved) {
   }
   if (!cards.some(card => card.shipId === STARTER)) cards.unshift(newCard(cards, STARTER));
 
-  const fleet = [];
+  const fleet = [],approvedAssetto=saved?.approvedAssetto===true;
   for (const card of resolveLoadout(cards, Array.isArray(saved?.loadout) ? saved.loadout : [])) {
-    if (card && !pendingMother(card.shipId) && validFleet([...fleet, card].map(c => c.shipId))) fleet.push(card);
+    if (card && !pendingMother(card.shipId) && (approvedAssetto?(fleet.length<3&&!fleet.some(x=>x.shipId===card.shipId)):validFleet([...fleet, card].map(c => c.shipId)))) fleet.push(card);
   }
   if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
   const next={schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
+  if(approvedAssetto)next.approvedAssetto=true;
   if(saved?.approvedEncounterBestStars&&typeof saved.approvedEncounterBestStars==='object'&&!Array.isArray(saved.approvedEncounterBestStars))
     next.approvedEncounterBestStars=Object.fromEntries(Object.entries(saved.approvedEncounterBestStars).filter(([id,stars])=>/^TEN-[A-Z]+-0[1-9]$/.test(id)&&[1,2,3].includes(stars)));
   if(Array.isArray(saved?.approvedGuardianClaims))next.approvedGuardianClaims=[...new Set(saved.approvedGuardianClaims.filter(x=>typeof x==='string'&&/^TEN-BOSS-[A-Z]+$/.test(x)))];
@@ -157,4 +159,12 @@ export function collectionBattleOptions(collection) {
     fleetIds: fleet.map(card => card.shipId),
     shipLevels: Object.fromEntries(fleet.map(card => [card.shipId, card.level])),
   };
+}
+
+export function equipApprovedCarriedMothers(collection,inventory,instanceIds,activeId,now=Date.now()){
+ const {motherSlots}=approvedVillageView(inventory,now);
+ if(!Array.isArray(instanceIds)||instanceIds.length<1||instanceIds.length>motherSlots||new Set(instanceIds).size!==instanceIds.length||!instanceIds.includes(activeId))throw Error('Assetto Madri non valido o slot bloccato');
+ const cards=resolveLoadout(collection.cards,instanceIds);
+ if(cards.some(c=>!c||pendingMother(c.shipId))||new Set(cards.map(c=>c.shipId)).size!==cards.length)throw Error('Seleziona Madri possedute, distinte e rilasciate');
+ return {...collection,approvedAssetto:true,loadout:[activeId,...instanceIds.filter(x=>x!==activeId)]};
 }
