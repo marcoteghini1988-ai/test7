@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS} from './villageProgression.js';
 import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
@@ -73,6 +73,7 @@ export function ApprovedArenaPanel({playerLevel=1,modeActions={}}){
  const {view}=useApprovedVillageInventory();
  return <section aria-label="Arena"><h2>Arena</h2><VillageUpgradeControl track="arena" playerLevel={playerLevel}/>
   {Object.entries(modeLabels).map(([mode,label])=><button type="button" key={mode} disabled={!view.arenaModes.includes(mode)||typeof modeActions[mode]!=='function'} onClick={()=>modeActions[mode]?.()}>{label}{!view.arenaModes.includes(mode)?' · Bloccata':typeof modeActions[mode]!=='function'?' · Servizio da collegare':''}</button>)}
+  {view.arenaModes.includes('arenas')&&<section aria-label="Regole PvP Arene"><h3>Leghe delle Arene</h3><p>Una Madre, due Supporti e un mazzo preparati per la settimana; l'IA difende la formazione. In attacco affronti un'Arena assegnata dal servizio.</p>{['Attacco','Difesa'].map(direction=><div key={direction}><h4>{direction}</h4><ul>{APPROVED_ARENA_WEEKLY_THRESHOLDS.map(p=><li key={p}>{p}% di vittorie</li>)}</ul></div>)}<p>Statistiche indipendenti e premi da definire; la classifica richiede il servizio online.</p></section>}
   {view.arenaModes.includes('elite')&&<section aria-label="Regole Elite"><h3>Classifica Elite settimanale</h3><p>{APPROVED_ELITE_MATCH_LIMIT} incontri per settimana, senza limite giornaliero. Nessuna riparazione consumata o avviata dalla modalità Elite.</p><ul>{[3,2,1,0].map(n=><li key={n}>Vittoria · {n} componenti intatti: {APPROVED_ELITE_WIN_TROPHIES[n]} coppe</li>)}<li>Sconfitta: 0 coppe</li></ul><p>Coppe e percentuale di vittorie verranno mostrate dalla classifica online quando il servizio sarà collegato.</p></section>}
  </section>;
 }
