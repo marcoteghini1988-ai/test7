@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer} from './villageProgression.js';
-import {readFleetInventory,purchaseApprovedVillageUpgrade} from '../fleetNext/collection.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView} from './villageProgression.js';
+import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
 import {readSupportCollection,writeSupportCollection,equipApprovedSupportInstance} from '../fleetNext/supportCollection.js';
@@ -76,3 +76,16 @@ export function ApprovedArenaPanel({playerLevel=1,modeActions={}}){
  </section>;
 }
 export {ApprovedMachineAlbum};
+
+export function ApprovedDailyMissionsPanel(){
+ const {inventory}=useApprovedVillageInventory(),[now,setNow]=useState(Date.now),[message,setMessage]=useState('');
+ useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
+ const missions=approvedDailyMissionView(inventory,now);
+ return <section aria-label="Cartellone delle tre missioni giornaliere">
+  <h2>Missioni giornaliere</h2><p>Tre obiettivi identici per tutti. Ricompense personali, nessuna classifica.</p>
+  {missions.map((m,i)=><article key={m.id}><h3>{'★'.repeat(i+1)} {m.label}</h3>
+   <p>{m.claimed?'Riscattata':m.completed?'Completata':'Da completare'} · {m.minerals} Minerale (valore candidato)</p>
+   <button type="button" disabled={!m.completed||m.claimed} onClick={()=>{try{const result=redeemApprovedDailyMission(m.id);setMessage(result.ok?'Ricompensa riscattata':'Ricompensa non disponibile');if(result.ok)changed();}catch{setMessage('Salvataggio non riuscito');}}}>RISCATTA</button></article>)}
+  {message&&<p role="status">{message}</p>}
+ </section>;
+}
