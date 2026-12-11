@@ -1,6 +1,8 @@
+import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
+import {approvedVillageView} from './overhaul/villageProgression.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
 import {cardDisplayFacePath} from './fleetNext/rules.js';
-import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack} from './overhaul/progressionCatalog.js';
+import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
@@ -289,8 +291,8 @@ export function ApprovedMachineAlbum({onRedeemMythic}={}){
 
  
 function ApprovedCardShopOffers({shopRarity}){
- const [revision,refresh]=useState(0),[rarity,setRarity]=useState('Comune'),[category,setCategory]=useState('Robot Attack'),[notice,setNotice]=useState('');
- const fleet=readFleetInventory();
+ const [revision,refresh]=useState(0),[rarity,setRarity]=useState('Comune'),[category,setCategory]=useState('Robot Attack'),[notice,setNotice]=useState(''),[targetSlot,setTargetSlot]=useState(0);
+ const fleet=readFleetInventory(),view=approvedVillageView(fleet);
  const available=approvedOrdinaryPackPool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
  function commit(quote){
   if(!quote.ok){setNotice(quote.reason);return;}
@@ -298,7 +300,9 @@ function ApprovedCardShopOffers({shopRarity}){
   catch(e){setNotice('Acquisto non salvato: '+(e?.message||'Errore'));}
  }
  function buyPack(packId){try{const result=purchaseApprovedShopPack(readFleetInventory(),packId,shopRarity);if(!result.ok){setNotice(result.reason);return;}writeFleetInventory(result.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Pacchetto aperto: '+result.cards.map(id=>OFFICIAL_CARD_BY_ID[id]?.nome||OFFICIAL_CARD_BY_ID[id]?.name||id).join(', '));}catch(e){setNotice('Apertura non salvata: '+(e?.message||'Errore'));}}
+ function prepareDeck(deck){try{const inventory=readFleetInventory(),saved=approvedVillageView(inventory).village.savedDecks[targetSlot];if(saved?.length&&!window.confirm('Sostituire il mazzo nello slot '+(targetSlot+1)+'?'))return;const result=saveApprovedDeckSlot(inventory,targetSlot,[...deck.cards]);if(!result.ok){setNotice(result.reason);return;}writeFleetInventory(result.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Mazzo preparato nello slot '+(targetSlot+1));}catch(e){setNotice(e.message);}}
  return <section aria-label="Shop carte della campagna" data-revision={revision}>
+  <h4>Mazzi pronti del giocatore</h4><p>Configurazioni strategiche separate dagli avversari. Si acquistano soltanto le copie mancanti.</p><label>Slot Assetto <select value={targetSlot} onChange={e=>setTargetSlot(Number(e.target.value))}>{Array.from({length:view.deckSlots},(_,i)=><option key={i} value={i}>Slot {i+1}</option>)}</select></label>{approvedShopDecks().filter(deck=>deck.rarityCap===rarity).map(deck=>{const offer=quoteApprovedShopDeck(fleet,deck.id,shopRarity);return <article key={deck.id}><b>{deck.name}</b><p>{deck.rarityCap} · 40 carte{offer.missingCount!==undefined?' · Mancanti '+offer.missingCount:''}</p>{offer.ok&&offer.missingCount===0?<button onClick={()=>prepareDeck(deck)}>PREPARA MAZZO</button>:<button disabled={!offer.ok} onClick={()=>commit(quoteApprovedShopDeck(readFleetInventory(),deck.id,shopRarity))}>{offer.ok?'ACQUISTA · '+offer.price+' Crediti':offer.reason}</button>}</article>;})}
   <h4>Pacchetti</h4>
   {APPROVED_SHOP_PACKS.map(pack=>{const offer=quoteApprovedShopPack(fleet,pack.id,shopRarity);return <article key={pack.id}><b>Pacchetto {pack.rarity}</b><p>{pack.count} carte · almeno 1 della rarità indicata · {pack.price} Crediti (candidato)</p><button type="button" disabled={!offer.ok} onClick={()=>buyPack(pack.id)}>{offer.ok?'APRI PACCHETTO':offer.reason}</button></article>;})}
   <h4>Carte singole</h4>
