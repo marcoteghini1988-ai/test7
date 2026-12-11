@@ -14,6 +14,12 @@ on:
       - 'src/officialBossMotherShips.test.js'
       - 'src/officialBossMotherShips.js'
       - 'src/fleetNext/npcDeck.js'
+      - 'src/fleetNext/rarityDuplicateEvolution.js'
+      - 'src/FleetCollectionWorkshop.jsx'
+      - 'src/fleetNextElementalTerrains.test.js'
+      - 'src/fleetNextEnergyRarity.test.js'
+      - 'src/fleetNextWeaponEvolutions.test.js'
+      - 'src/counterRelease.test.js'
       - 'src/shipCampaignRewards.js'
       - 'src/shipCollection.js'
       - 'src/fleetNext/officialMotherIds.js'
@@ -32,4 +38,5 @@ jobs:
       - run: npm ci
       - run: node --test src/fleetNextMotherGeneratorBalance.test.js
       - run: node --test --test-name-pattern='Approved ten-Guardian settlement' src/officialBossMotherShips.test.js
+      - run: node --test src/fleetNextElementalTerrains.test.js src/fleetNextEnergyRarity.test.js src/fleetNextWeaponEvolutions.test.js src/counterRelease.test.js
       - run: node --test src/robotComboCards.test.js src/robotComboCombat.test.js
