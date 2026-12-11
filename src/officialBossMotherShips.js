@@ -24,7 +24,7 @@ export function officialBossMotherShip(planetId){
   ?OFFICIAL_BOSS_MOTHER_SHIPS[id]:null;
 }
 
-// Roster approved on 11 December: one Guardian per combat element.
+// Roster and order approved on 11 December: one Guardian per combat element.
 // The previous 12-planet runtime remains intact until Event Horizon and the
 // 10-territory save/encounter migration are implemented together.
 export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
@@ -38,7 +38,7 @@ export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
  {element:'radiant',planetId:17,motherId:'L01',name:'Eclisse Reale'},
  {element:'mineral',planetId:19,motherId:'L03',name:'Titano Ossidiana'},
  {element:'gravity',planetId:null,motherId:null,name:'Event Horizon',designPending:true}
-].map(Object.freeze));
+].map((entry,index)=>Object.freeze({...entry,order:index+1})));
 // Reserved, not deleted. Their existing assets and player ownership remain.
 // Once the new campaign activates, the album only reveals them when released.
 export const RESERVED_CAMPAIGN_MOTHER_IDS=Object.freeze(['R02','R04','L04']);
