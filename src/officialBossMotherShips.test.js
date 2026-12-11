@@ -129,3 +129,19 @@ test('Approved ten-Guardian settlement: true victory grants one Mother, not Supp
  const pending=APPROVED_TEN_GUARDIAN_ROSTER.at(-1);
  assert.equal((await claimApprovedGuardianVictory({mode:'campaign',encounterId:pending.bossEncounterId,motherId:pending.motherId,winner:'A'},Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===10).map(e=>[e.id,3])),storage)).granted,false);
 });
+
+test('Approved ten-Guardian settlement: persist single-match three-star pre-boss entitlement',async()=>{
+ const {APPROVED_TEN_CAMPAIGN_ENCOUNTERS}=await import('./officialBossMotherShips.js');
+ const {recordApprovedPrebossVictory,approvedPrebossShopEntitlements}=await import('./shipCampaignRewards.js');
+ const {readShipCollection}=await import('./shipCollection.js');
+ const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ const e=APPROVED_TEN_CAMPAIGN_ENCOUNTERS[0],r={mode:'campaign',encounterId:e.id,enemyMotherId:e.cardId,winner:'A'};
+ assert.equal((await recordApprovedPrebossVictory({...r,enemyMotherId:'wrong',stars:[true,true,true]},storage)).ok,false);
+ assert.equal((await recordApprovedPrebossVictory({...r,stars:[true,true,false]},storage)).firstVictory,true);
+ assert.equal((await recordApprovedPrebossVictory({...r,stars:[true,false,true]},storage)).newPerfect,false);
+ assert.deepEqual(approvedPrebossShopEntitlements(readShipCollection(storage)),[]);
+ assert.equal((await recordApprovedPrebossVictory({...r,stars:[true,true,true]},storage)).newPerfect,true);
+ assert.deepEqual(approvedPrebossShopEntitlements(readShipCollection(storage)),[e.cardId]);
+ assert.equal((await recordApprovedPrebossVictory({...r,stars:[true,true,true]},storage)).newPerfect,false);
+ assert.deepEqual(approvedPrebossShopEntitlements(readShipCollection(storage)),[e.cardId]);
+});
