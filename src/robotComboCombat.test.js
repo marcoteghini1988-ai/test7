@@ -6,7 +6,7 @@ import {ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.j
 const target={targetKind:'part',targetId:'weapons'};
 function fixture(p){
  const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,mode:'robot-combo-review',ruleset:'hp-sync-v2',
- newGeneratorCombat:true,robotAttackOverhaul:true,supportRosterA:[],supportRosterB:[],nowMs:0});
+ newGeneratorCombat:true,strategicNoDeterioration:true,raritaA:'Comune',raritaB:'Comune',robotAttackOverhaul:true,supportRosterA:[],supportRosterB:[],nowMs:0});
  b.sides.A.hand=p.cards.map(c=>c.id);b.sides.A.deck=[];b.sides.B.escorts=[];
  // Isolate combo sequencing from early low-HP tutorials: use a durable target.
  for(const side of Object.values(b.sides)){side.ships[0].maxHp=10000;side.ships[0].hp=10000;}
@@ -37,7 +37,7 @@ test('non-review battle rejects unfinished cards',()=>{
 
 test('B08 genuine Support required and disabled when hit',()=>{
  const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b08'),b=fixture(p);
- const support=createFleetNextBattle({shipA:'N00',shipB:'C01',mode:'robot-combo-review',ruleset:'hp-sync-v2',newGeneratorCombat:true,
+ const support=createFleetNextBattle({shipA:'N00',shipB:'C01',mode:'robot-combo-review',ruleset:'hp-sync-v2',newGeneratorCombat:true,strategicNoDeterioration:true,raritaA:'Comune',raritaB:'Comune',
   supportRosterA:[],supportRosterB:[{supportId:'support-model-e03',instanceId:'combo-test',rarita:'Comune'}]}).sides.B.escorts[0];
  support.maxHp=10000;support.hp=10000;b.sides.B.escorts=[support];
  const r=playImmediateFleetComboPair(b,'A',[0,1],{targetKind:'escort',targetId:support.id},1);
