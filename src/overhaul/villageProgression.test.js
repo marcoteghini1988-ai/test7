@@ -13,7 +13,7 @@ import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROV
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
-import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack} from './progressionCatalog.js';
+import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -672,4 +672,19 @@ test('Ordinary Shop packs enforce level rarity, deliver the guaranteed grade and
  assert.equal(bought.inventory.minerals,inv.minerals);
  assert.equal(bought.inventory.packsOpened,inv.packsOpened+1);
  const s=storage();writeFleetInventory(bought.inventory,s);assert.equal(readFleetInventory(s).credits,bought.inventory.credits);
+});
+
+test('Shop decks are 12 distinct tactical player configurations, no NPC deck can be sold',()=>{
+ const decks=approvedShopDecks(),signature=d=>[...d.cards].sort().join('|'),npc=approvedReferenceDecks();
+ assert.equal(decks.length,12);assert.equal(new Set(decks.map(signature)).size,12);
+ assert.ok(decks.every(d=>!d.npcOnly&&d.kind==='shop'&&d.cards.length===40&&!npc.some(n=>signature(n)===signature(d))));
+ assert.ok(decks.every(d=>d.cards.every(id=>!APPROVED_RESERVED_PREBUILT_IDS.includes(id)&&approvedCardAcquisitionStatus(id).available)));
+ const inv={...funded(),credits:100000},deck=decks[0],enemy=npc.find(d=>d.npcOnly);
+ assert.equal(quoteApprovedReferenceDeck(inv,enemy.id).ok,false);
+ assert.equal(quoteApprovedShopDeck(inv,enemy.id,'Leggendaria').ok,false);
+ assert.equal(quoteApprovedShopDeck(inv,decks.find(d=>d.rarityCap==='Leggendaria').id,'Comune').ok,false);
+ const buy=quoteApprovedShopDeck(inv,deck.id,'Comune');
+ assert.ok(buy.ok);assert.ok(buy.price>0);assert.equal(buy.inventory.credits,inv.credits-buy.price);
+ assert.equal(quoteApprovedShopDeck(buy.inventory,deck.id,'Comune').price,0);
+ assert.ok(saveApprovedDeckSlot(buy.inventory,0,[...deck.cards]).ok);
 });
