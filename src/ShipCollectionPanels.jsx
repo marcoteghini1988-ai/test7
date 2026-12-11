@@ -1,3 +1,4 @@
+import {approvedCryptView} from './overhaul/cryptProgression.js';
 import {approvedMineralConversionCost} from './overhaul/progressionBalance.js';
 import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
@@ -110,6 +111,9 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
   if(busy)return;setBusy(true);
   try{refresh(purchaseMotherCopy(shipId,rarita));}finally{setBusy(false);}
  };
+ const nextRestoration=approvedCampaign&&collection
+  ?approvedCryptView(readFleetInventory(),collection).stations.find(s=>!s.restored&&!s.job)
+  :null;
  const evolve=instanceId=>{
   if(busy)return;setBusy(true);
   try{refresh(approvedCampaign?purchaseApprovedMotherConversion(instanceId,shopRarity):evolveMotherCopy(instanceId));}finally{setBusy(false);}
@@ -119,6 +123,10 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
   <p>{approvedCampaign?'Le Madri conquistate evolvono una rarità alla volta usando minerale, senza consumare copie.':'Ogni copia possiede la propria rarità. Le prime madri possono diventare Leggendarie e competere con le ultime.'}</p>
   <p>Rarità sbloccata: <b>{approvedCampaign?shopRarity:progress.rarity}</b>
    {' · Crediti Stellari '+credits.toLocaleString('it-IT')+' ✦'}{approvedCampaign?' · Minerale '+minerals.toLocaleString('it-IT'):' · settore '+progress.highestSector}</p>
+  {nextRestoration&&<p aria-live="polite">
+   Prossimo restauro in Cripta ({nextRestoration.element}): {nextRestoration.plan.minerals} Minerale.
+   {' '+(minerals<nextRestoration.plan.minerals?'Te ne mancano '+(nextRestoration.plan.minerals-minerals)+'.':'Hai già il Minerale necessario.')}
+  </p>}
   {collection?<p>Carte madri possedute: {collection.cards.length} · {approvedCampaign?'10 Guardiani della campagna':'12 modelli ufficiali'}</p>:
    <p role="alert">Il salvataggio non è leggibile; nessuna carta è stata sovrascritta.</p>}
   {message&&<p role="status">{message}</p>}
