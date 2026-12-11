@@ -1,3 +1,4 @@
+import {PREBOSS_CARDS} from './overhaul/prebossCatalog.js';
 // Identita visiva e tattica della MADRE di ciascuno dei dodici boss UFFICIALI.
 // Il modello non deve cambiare con la carta nave scelta dal giocatore:
 // altrimenti cambiano firme dei vitali e armamenti del boss durante un replay.
@@ -52,10 +53,26 @@ if(APPROVED_TEN_GUARDIAN_ROSTER.length!==10||
 
 // Approved mixed difficulty progression. Counts for individual regions are
 // provisional until the final balance pass; no pre-boss is Legendary.
-const prebossDistribution=[[9,0,0],[7,2,0],[5,4,0],[3,6,0],[0,9,0],[0,7,2],[0,5,4],[0,3,6],[0,1,8],[0,0,9]];
+const prebossDistribution=[[7,1,1],[6,2,1],[5,3,1],[4,4,1],[3,5,1],[2,5,2],[1,5,3],[1,4,4],[1,3,5],[1,1,7]];
 export const APPROVED_PREBOSS_RARITY_BY_TERRITORY=Object.freeze(prebossDistribution.map((counts,index)=>Object.freeze({
  order:index+1,element:APPROVED_TEN_GUARDIAN_ROSTER[index].element,
  rarities:Object.freeze(counts.flatMap((count,tier)=>Array(count).fill(['Comune','Rara','Epica'][tier])))
 })));
 export const approvedPrebossRarity=(order,encounterNumber)=>APPROVED_PREBOSS_RARITY_BY_TERRITORY[order-1]?.rarities[encounterNumber-1]||null;
 if(APPROVED_PREBOSS_RARITY_BY_TERRITORY.some(x=>x.rarities.length!==9))throw Error('Ogni territorio deve contenere nove pre-boss');
+
+// Every region uses its three native-element collectible pre-boss designs.
+// Distinct encounter IDs, independent of collectible model IDs and old sector indexes.
+export const APPROVED_TEN_CAMPAIGN_ENCOUNTERS=Object.freeze(APPROVED_PREBOSS_RARITY_BY_TERRITORY.flatMap(region=>
+ region.rarities.map((rarity,index)=>{
+  const model=PREBOSS_CARDS.find(c=>c.element===region.element&&c.rarity===rarity);
+  if(!model)throw Error('Modello pre-boss mancante '+region.element+'/'+rarity);
+  return Object.freeze({id:'TEN-'+region.element.toUpperCase()+'-'+String(index+1).padStart(2,'0'),
+   order:region.order,sectorLevel:index+1,element:region.element,rarity,cardId:model.id,modelId:model.modelId,
+   planetId:APPROVED_TEN_GUARDIAN_ROSTER[region.order-1].planetId});
+ })));
+if(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.length!==90||
+ new Set(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.map(e=>e.id)).size!==90||
+ new Set(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.map(e=>e.cardId)).size!==30||
+ APPROVED_TEN_GUARDIAN_ROSTER.some(g=>new Set(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.element===g.element).map(e=>e.cardId)).size!==3))
+ throw Error('Campagna approvata: 90 incontri e 30 macchine native obbligatori');
