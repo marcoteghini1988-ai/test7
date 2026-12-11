@@ -122,10 +122,10 @@ export function buyNextCommonCard(inventory,id){
   credits:inventory.credits-cost};
  return {ok:true,inventory:next,cost,copies:owned+1};
 }
-// Prezzi rimandati alla progettazione dello Shop: nessun costo inventato.
+// Legacy compatibility: permanent crafting is disabled by rarityDuplicateEvolution.
+// Preserve exported names for old callers and tests; never consume copies.
 export const TERRAIN_EVOLUTION_COSTS=Object.freeze({Rara:null,Epica:null,Leggendaria:null});
-// Stesso sistema delle navicelle: 3 copie identiche alla stessa rarità,
-// 2 consumate, la copia originale preservata e 1 nuova copia superiore.
+// Higher rarity cards are separate editions obtained directly.
 export function evolveNextTerrainWithDuplicates(inventory,id){
  const terrain=ELEMENTAL_TERRAIN_BY_ID[id];
  if(!terrain)return {ok:false,reason:'Terreno inesistente'};
@@ -133,9 +133,7 @@ export function evolveNextTerrainWithDuplicates(inventory,id){
   ELEMENTAL_TERRAIN_CARDS.find(c=>c.elementId===terrain.elementId&&
    c.variant===terrain.variant&&c.rarita===next));
 }
-// Una Energia può nascere Comune oppure essere ottenuta direttamente di
-// rarità superiore in futuro. L'evoluzione conserva una copia del grado base.
-// Nessun costo in Crediti finché non viene definita l'economia dello Shop.
+// Energy editions remain valid; this old acquisition path is disabled.
 export function evolveNextEnergyWithDuplicates(inventory,id){
  const energy=ENERGY_CARD_BY_ID[id];
  if(!energy)return {ok:false,reason:'Carta Energia inesistente'};
