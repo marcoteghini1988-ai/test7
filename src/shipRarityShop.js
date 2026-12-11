@@ -1,3 +1,4 @@
+import {approvedMineralConversionCost} from './overhaul/progressionBalance.js';
 import {PREBOSS_BY_ID} from './overhaul/prebossCatalog.js';
 import {approvedPrebossShopEntitlements} from './shipCampaignRewards.js';
 // Economia delle carte madri: copie fisiche e costo in Crediti Stellari.
@@ -77,7 +78,7 @@ export function purchaseApprovedMotherConversion(instanceId,shopRarity,storage=g
   const {old,ships,fleet}=open(storage);
   const quote=planMotherRarityConversion(ships,instanceId,shopRarity);
   if(!quote.ok)return quote;
-  const price=rarityEvolutionCost('mother',quote.to);
+  const price=approvedMineralConversionCost('mother',quote.to);
   if(!Number.isInteger(price)||price<1)return fail('Costo da definire');
   if(fleet.minerals<price)return fail('Minerale insufficiente');
   const wallet={...fleet,minerals:fleet.minerals-price};
