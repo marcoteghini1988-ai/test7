@@ -126,5 +126,17 @@ export function approvedEscalationAttemptStatus(lockedMotherIds,verifiedDestroye
 // encounter, prize card and placement await approval; no placeholder reward.
 export const APPROVED_SPECIAL_CAMPAIGN_CHESTS=Object.freeze(APPROVED_TEN_GUARDIAN_ROSTER.map(g=>Object.freeze({
  order:g.order,element:g.element,chestId:'TEN-CHEST-'+g.element.toUpperCase(),keyId:'TEN-KEY-'+g.element.toUpperCase(),
- requiredStars:3,mapRequired:false,guardianEncounterId:null,rewardCardId:null
+ requiredStars:3,mapRequired:false,guardianMustBeInDifferentTerritory:true,guardianEncounterId:null,rewardCardId:null
 })));
+
+// Award only configured keys from verified three-star wins in a different
+// territory. Map ownership is intentionally not an input; distinct IDs are
+// returned, for idempotent persistence by the caller.
+export function approvedSpecialChestKeys(verifiedEncounterStars,chests=APPROVED_SPECIAL_CAMPAIGN_CHESTS){
+ const stars=id=>verifiedEncounterStars instanceof Map?verifiedEncounterStars.get(id):verifiedEncounterStars?.[id];
+ const byId=new Map(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.map(e=>[e.id,e]));
+ return [...new Set(chests.filter(c=>{
+  const encounter=byId.get(c.guardianEncounterId);
+  return encounter&&encounter.element!==c.element&&stars(encounter.id)===3;
+ }).map(c=>c.keyId))];
+}
