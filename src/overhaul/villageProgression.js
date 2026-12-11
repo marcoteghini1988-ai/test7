@@ -263,11 +263,13 @@ export function settleApprovedDailyChallengeAttempt(player,challenge,matchId,out
  const entry={...attempt,status:'settled',won:won&&dailyKey(serverNow)===challenge.day,elapsedMs,intactComponents,motherHp,motherMaxHp};
  return {ok:true,player:{...player,attempts:player.attempts.map(a=>a.id===matchId?entry:a)}};
 }
-function compareApprovedDailyResults(a,b,criterion){
- if(criterion==='time')return a.elapsedMs-b.elapsedMs;
- if(criterion==='components')return b.intactComponents-a.intactComponents;
- if(criterion==='motherHp')return b.motherHp/b.motherMaxHp-a.motherHp/a.motherMaxHp;
- throw Error('Invalid criterion');
+export function compareApprovedDailyResults(a,b,criterion){
+ const time=a.elapsedMs-b.elapsedMs,components=b.intactComponents-a.intactComponents,hp=b.motherHp/b.motherMaxHp-a.motherHp/a.motherMaxHp;
+ const primary=criterion==='time'?time:criterion==='components'?components:criterion==='motherHp'?hp:null;
+ if(primary===null)throw Error('Invalid criterion');
+ // The day's primary criterion wins. At equal primary score the confirmed
+ // tie-break order is battle time, surviving components, Mother HP fraction.
+ return primary||time||components||hp;
 }
 export function bestApprovedDailyChallengeResult(player,challenge){
  if(player?.day!==challenge?.day||player?.challengeId!==challenge?.id)return null;
@@ -277,5 +279,6 @@ export function approvedDailyChallengeRanking(players,challenge){
  const entries=(players||[]).map(({playerId,player})=>({playerId,result:bestApprovedDailyChallengeResult(player,challenge)})).filter(x=>validMatchId(x.playerId)&&x.result);
  entries.sort((a,b)=>compareApprovedDailyResults(a.result,b.result,challenge.criterion));
  return entries.map((entry,i)=>({...entry,rank:i===0?1:entries.findIndex(x=>compareApprovedDailyResults(x.result,entry.result,challenge.criterion)===0)+1}));
- // Ties are explicit. Prize tie-break, amount and currency still need approval.
+ // Exact equality across every quality metric remains explicit; final prize
+ // resolution, amounts and currency require the server and final balance.
 }
