@@ -5,6 +5,11 @@ import {readShipCollection} from '../shipCollection.js';
 import {purchaseApprovedCryptRestoration,installApprovedCryptMother,openApprovedCryptPortal} from '../fleetNext/collection.js';
 import {useApprovedVillageInventory,ApprovedAccelerationButton} from './VillagePanels.jsx';
 
+function cryptDuration(ms){
+ const minutes=Math.ceil(Math.max(0,ms)/60000),days=Math.floor(minutes/1440),hours=Math.floor(minutes/60)%24;
+ return [days&&(days===1?'1 giorno':days+' giorni'),hours&&hours+' h',minutes%60&&minutes%60+' min'].filter(Boolean).join(' ')||'0 min';
+}
+
 // Official touch interaction for the ten stations. The authored circular
 // room, original wall graphics, rotating machine pedestals and portal light
 // cinematic are not substituted by this technical view.
@@ -27,7 +32,7 @@ export default function ApprovedCryptPanel({onOpenSecret}){
    <button onClick={()=>rotate(1)} aria-label="Postazione successiva">›</button>
    <p>{layout.scene} · {layout.action}</p>
   </div>
-  {!station.bossDefeated?<p>Sconfiggi il Guardiano di questo territorio.</p>:station.job?<><p>Restauro in corso · {Math.ceil(station.remainingMs/1000)} s</p><ApprovedAccelerationButton kind="crypt" id={station.element}/></>:!station.restored?<><p>Richiede {station.plan.minerals} Minerale · {station.plan.minutes} min (valori candidati)</p><button disabled={inventory.minerals<station.plan.minerals||!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>purchaseApprovedCryptRestoration(c,station.element))}>RESTAURA</button></>:!station.motherPlaced?<button disabled={!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>installApprovedCryptMother(c,station.element))}>INSERISCI {station.guardian.name}</button>:<p>Postazione completata · territorio successivo sbloccato</p>}
+  {!station.bossDefeated?<p>Sconfiggi il Guardiano di questo territorio.</p>:station.job?<><p>Restauro in corso · {cryptDuration(station.remainingMs)}</p><ApprovedAccelerationButton kind="crypt" id={station.element}/></>:!station.restored?<><p>Richiede {station.plan.minerals} Minerale · {cryptDuration(station.plan.minutes*60000)}</p><button disabled={inventory.minerals<station.plan.minerals||!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>purchaseApprovedCryptRestoration(c,station.element))}>RESTAURA</button></>:!station.motherPlaced?<button disabled={!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>installApprovedCryptMother(c,station.element))}>INSERISCI {station.guardian.name}</button>:<p>Postazione completata · territorio successivo sbloccato</p>}
   {view.secretTerritoryUnlocked&&<section aria-label="Portale segreto"><h3>La luce della Cripta</h3>{!view.portalRevealed?<button onClick={()=>perform(c=>openApprovedCryptPortal(c))}>RIVELA IL PORTALE</button>:<><p>Portale sbloccato</p><button disabled={typeof onOpenSecret!=='function'} onClick={()=>onOpenSecret?.()}>ENTRA NEL TERRITORIO SEGRETO</button></>}</section>}
   {notice&&<p role="status">{notice}</p>}
  </section>;
