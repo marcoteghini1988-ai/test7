@@ -32,7 +32,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -74,4 +74,53 @@ export function approvedMapArchive(inventory,requiredFragments={},now=Date.now()
   return {...map,collected:collected.length,required:Array.isArray(required)&&required.length?required.length:null,
    complete:map.availableAtStart||Array.isArray(required)&&required.length>0&&required.every(id=>collected.includes(id))};
  });
+}
+
+/** Tre missioni personali, non la classifica giornaliera dell'Arena.
+ * Clock locale solo per il gioco offline; il servizio online dovrà usare quello server.
+ * Ricompense in minerale: valori candidati da bilanciare, non definitivi.
+ */
+export const APPROVED_DAILY_MISSIONS=Object.freeze([
+ Object.freeze({id:'victory',label:'Vinci una battaglia',minerals:1}),
+ Object.freeze({id:'mother-half',label:'Vinci con almeno il 50% dei PV della Madre',minerals:2}),
+ Object.freeze({id:'half-intact',label:'Vinci con almeno metà dei Supporti schierati e metà dei componenti intatti',minerals:3})
+]);
+const dailyKey=now=>new Date(now).toISOString().slice(0,10);
+function normalizeDailyMissions(raw,now){
+ const day=dailyKey(now);
+ // A rollback of the local clock must not reopen an already claimed day.
+ if(typeof raw?.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.day)&&raw.day>day)
+  return {day:raw.day,completed:APPROVED_DAILY_MISSIONS.filter(m=>raw.completed?.includes(m.id)).map(m=>m.id),claimed:APPROVED_DAILY_MISSIONS.filter(m=>raw.completed?.includes(m.id)&&raw.claimed?.includes(m.id)).map(m=>m.id)};
+ if(raw?.day!==day)return {day,completed:[],claimed:[]};
+ const completed=APPROVED_DAILY_MISSIONS.filter(m=>Array.isArray(raw.completed)&&raw.completed.includes(m.id)).map(m=>m.id);
+ return {day,completed,claimed:completed.filter(id=>Array.isArray(raw.claimed)&&raw.claimed.includes(id))};
+}
+export function approvedDailyMissionStars(battle,initialSupportCount){
+ const side=battle?.sides?.A,mother=side?.ships?.[0];
+ if(battle?.phase!=='finished'||battle.winner!=='A'||!mother)return [false,false,false];
+ const healthy=Number.isFinite(mother.hp)&&Number.isFinite(mother.maxHp)&&mother.maxHp>0&&mother.hp*2>=mother.maxHp;
+ const components=['weapons','command','bridge'];
+ const intactCount=components.filter(id=>{
+  const timer=side.componentTimers?.[id],part=mother.parts?.find(p=>p.id===id);
+  return timer&&timer.expired!==true&&timer.remainingSeconds>0&&(!part||(!part.destroyed&&part.hp>0));
+ }).length;
+ const surviving=(side.escorts||[]).filter(e=>!e.counterClone&&e.hp>0).length;
+ const supportOk=Number.isInteger(initialSupportCount)&&initialSupportCount>=0&&initialSupportCount<=2&&surviving>=Math.ceil(initialSupportCount/2);
+ return [true,!!healthy,supportOk&&intactCount>=Math.ceil(components.length/2)];
+}
+export function recordApprovedDailyMissionBattle(inventory,battle,initialSupportCount,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),state=village.dailyMissions;
+ if(state.day!==dailyKey(now))return {ok:false,reason:'clock',inventory};
+ const stars=approvedDailyMissionStars(battle,initialSupportCount);
+ const completed=APPROVED_DAILY_MISSIONS.filter((m,i)=>state.completed.includes(m.id)||stars[i]).map(m=>m.id);
+ return {ok:true,inventory:{...inventory,village:{...village,dailyMissions:{...state,completed}}},stars};
+}
+export function approvedDailyMissionView(inventory,now=Date.now()){
+ const state=normalizeApprovedVillage(inventory?.village,now).dailyMissions;
+ return APPROVED_DAILY_MISSIONS.map(m=>({...m,completed:state.completed.includes(m.id),claimed:state.claimed.includes(m.id)}));
+}
+export function claimApprovedDailyMission(inventory,id,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),state=village.dailyMissions,mission=APPROVED_DAILY_MISSIONS.find(m=>m.id===id);
+ if(state.day!==dailyKey(now)||!mission||!state.completed.includes(id)||state.claimed.includes(id))return {ok:false,reason:'not_claimable',inventory};
+ return {ok:true,inventory:{...inventory,minerals:Math.min(1e9,(inventory.minerals||0)+mission.minerals),village:{...village,dailyMissions:{...state,claimed:[...state.claimed,id]}}}};
 }
