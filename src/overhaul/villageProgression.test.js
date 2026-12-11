@@ -13,7 +13,7 @@ import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROV
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
-import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
+import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,drawApprovedProgressionCards,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -717,6 +717,29 @@ test('Shop packs draw five random cards with the exact base or mixed rarity reci
   let attempts=0;const bad=purchaseApprovedShopPack(inv,id,unlocked,()=>++attempts===3?1:0);
   assert.equal(bad.ok,false);assert.equal(bad.inventory,inv);
  }
+});
+
+test('Only mixed and base Legendary Shop packs consume an independent daily purchase allowance',()=>{
+ const now=Date.now(),before={...funded(),credits:50000};
+ const take=(inv,id,at=now)=>purchaseApprovedShopPack(inv,id,'Leggendaria',()=>0,at);
+ let inv=before;
+ for(const id of ['shop-pack-mixed-common','shop-pack-mixed-rare','shop-pack-3']){
+  const first=take(inv,id);assert.ok(first.ok,first.reason);
+  const retry=take(first.inventory,id);assert.equal(retry.ok,false);assert.equal(retry.inventory,first.inventory);
+  inv=first.inventory;
+ }
+ const saved=storage();writeFleetInventory(inv,saved);inv=readFleetInventory(saved);
+ for(const id of ['shop-pack-mixed-common','shop-pack-mixed-rare','shop-pack-3']){
+  assert.equal(take(inv,id,now-86400000).ok,false);
+  assert.ok(take(inv,id,now+86400000).ok);
+ }
+ for(const id of ['shop-pack-0','shop-pack-1','shop-pack-2']){
+  const first=take(inv,id);assert.ok(first.ok,first.reason);
+  const repeat=take(first.inventory,id);assert.ok(repeat.ok,repeat.reason);
+ }
+ const earned=drawApprovedProgressionCards(inv,5,'Leggendaria',()=>.99);
+ assert.ok(earned.ok&&earned.cards.length===5);
+ assert.deepEqual(earned.inventory.village.shopPackPurchases,inv.village.shopPackPurchases);
 });
 
 test('Shop decks are 12 distinct tactical player configurations, no NPC deck can be sold',()=>{
