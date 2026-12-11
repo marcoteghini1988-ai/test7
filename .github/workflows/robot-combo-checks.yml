@@ -5,6 +5,9 @@ on:
     paths:
       - 'src/fleetNext/robotComboCards.js'
       - 'src/fleetNext/combat.js'
+      - 'src/fleetNext/strategyEffects.js'
+      - 'src/fleetNext/nextDeckLoadout.js'
+      - 'src/fleetNext/rules.js'
       - 'src/OfficialFleetBattle3D.jsx'
       - 'src/robotCombo*.test.js'
       - '.github/workflows/robot-combo-checks.yml'
