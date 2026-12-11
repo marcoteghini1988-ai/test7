@@ -20,7 +20,7 @@ import {MULTI_WEAPON_CARDS,MULTI_WEAPON_BY_ID} from './multiWeaponCards.js';
 import {DESIGNED_WEAPON_CARDS,DESIGNED_WEAPON_BY_ID} from './designedWeaponCards.js';
 import {CONFIRMED_TRANSFER_WEAPONS,CONFIRMED_TRANSFER_WEAPON_BY_ID} from './confirmedTransferredWeapons.js';
 import {ALL_WEAPON_CARDS,ALL_WEAPON_BY_ID,CURRENT_WEAPON_CARDS,CURRENT_WEAPON_BY_ID,WEAPON_BASE_CARDS,EVOLVED_WEAPON_CARDS,
- weaponNextEvolution} from './weaponRarityEvolutions.js';
+ weaponNextEvolution,weaponAtRarity} from './weaponRarityEvolutions.js';
 import {SIPHON_ATTACKS,SIPHON_ATTACK_BY_ID} from './siphonAttacks.js';
 import {ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID,terrainNextRarity} from './elementalTerrainCards.js';
 
@@ -164,3 +164,28 @@ export function evolveNextCounterWithDuplicates(inventory,id){
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,
  ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
+
+// Exact, user-approved 80 identities excluded from every new premade deck.
+// Acquisition channel assignment is deliberately pending (do not grant them).
+const reservedStrategyIds=[
+ 'strategy-06','strategy-10','strategy-12','strategy-24','strategy-25','strategy-26','strategy-28','strategy-31','strategy-32','strategy-33',
+ 'strategy-34-l','strategy-35-l','strategy-36-l','strategy-37-l','strategy-38-l','strategy-40','strategy-inherit-robot-turns'
+];
+const reservedCounterLegendaries=new Set(['D01','D02','D07','D09','D10','D11','D13','D15','D17','D18','D21','D23','T01','T02','T03','T05','T09','T14','T15','T16','T19','T20','T22','T23','T25','T26','T21']);
+const reservedCounterEpics=new Set(['D16','D19','D22','D24','D25','T04','T24']);
+const reservedCounterIds=ALL_COUNTER_CARDS.filter(c=>c.rarita==='Leggendaria'&&reservedCounterLegendaries.has(c.counterFamily)||c.rarita==='Epica'&&reservedCounterEpics.has(c.counterFamily)).map(c=>c.id);
+const reservedWeaponFamilies=[
+ 'weapon-designed-plasma-sistema-binario','weapon-designed-plasma-accoppiatore-termofagico',
+ 'weapon-designed-refrigerant-bassa-marea','weapon-designed-refrigerant-alta-marea',
+ 'weapon-designed-cryogenic-ago-inverno-nero','weapon-designed-ionic-giudizio-temporale',
+ 'weapon-design-20261126-mineral-tempeste-silicee','weapon-design-20261126-aerial-vortici-ciclonici','weapon-design-20261126-aerial-spinta-eolica',
+ 'weapon-design-20261126-radiant-replicatore-olografico','weapon-design-20261126-radiant-proiettore-olografico',
+ 'weapon-design-20261126-void-eclissi-quantistica','weapon-design-20261126-void-inversione-vitale',
+ 'weapon-designed-metallic-frantumatore-induzione','weapon-design-20261126-gravity-implosore-singolarita'
+];
+const reservedWeaponIds=reservedWeaponFamilies.map(id=>weaponAtRarity(id,'Leggendaria')?.id).filter(Boolean);
+export const APPROVED_RESERVED_PREBUILT_IDS=Object.freeze([...new Set([...reservedStrategyIds,...reservedCounterIds,...reservedWeaponIds])]);
+export const APPROVED_RESERVED_PREBUILT_COUNTS=Object.freeze({strategy:reservedStrategyIds.length,counter:reservedCounterIds.length,robotAttack:reservedWeaponIds.length});
+const reservedPrebuiltSet=new Set(APPROVED_RESERVED_PREBUILT_IDS);
+export const isApprovedReservedPrebuiltCard=id=>reservedPrebuiltSet.has(id);
+export const isApprovedPremadeEligible=id=>canSelectNewGeneric(id)&&!reservedPrebuiltSet.has(id)&&!ROBOT_COMBO_BY_ID[id]&&!GUARDIAN_COMBO_BY_ID[id];
