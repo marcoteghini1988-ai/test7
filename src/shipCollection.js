@@ -93,7 +93,7 @@ export function grantShipCard(collection, shipId) {
 // consumate, una copia rimane nell'album e nasce una carta superiore.
 export function grantShipCopy(collection,shipId,rarita=nativeMotherRarity(shipId)){
   const minimum=nativeMotherRarity(shipId);
-  if(isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady)throw Error('Madre non ancora rilasciata');
+  if(pendingMother(shipId))throw Error('Madre non ancora rilasciata');
   if(!getShipDefinition(shipId)||!isShipRarity(rarita)||
     rarityIndex(rarita)<rarityIndex(minimum))
     throw Error('Modello o rarità della madre non validi');
