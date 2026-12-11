@@ -156,3 +156,10 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 ## Robot Attack Combo — progettazione da riprendere
 
 Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbiotiche (attivabili solo insieme), 40 carte di rarità Epica/Leggendaria; combinazioni di due elementi diversi, effetto/animazione distintivi. Lista proposta, non ancora approvata singolarmente, bilanciamento e attivazione da definire senza ritardare arbitrariamente le carte normali. Sinergiche: Mare Elettrico, Vortice Infernale, Prigione Cristallina, Scudo Tellurico, Bufera Artica, Sciame Fantasma, Risveglio Magmatico, Rifrazione Abissale, Vortice Orbitale, Tempesta Crepuscolare. Simbiotiche: Tempesta Magnetica, Collasso Tettonico, Shock Termico, Lama Aurora, Marea Minerale, Eclissi Assoluta, Prisma Orbitale, Sarcofago Cristallino, Nucleo Solare, Singolarità Oscura. Nessuna nuova carta attivata.
+
+## Villaggio base — Shop e Hangar (criteri approvati)
+
+- Shop: tre categorie (mazzi pronti, carte singole, pacchetti). Quattro livelli: 1 Comune; 2 aggiunge Rara; 3 aggiunge Epica; 4 aggiunge Leggendaria. Il livello XP prestabilito abilita il potenziamento, che il giocatore esegue; soglie e costi da definire. I mazzi boss diventano acquistabili solo dopo il rispettivo boss sconfitto, rispettando le disponibilità per rarità; preservare i canali speciali delle 80 carte.
+- Hangar: tre livelli totali. 1: una postazione Macchina Madre; 2: sblocca la prima postazione Macchina di Supporto; 3: sblocca la seconda postazione di Supporto. Formazione massima: una Madre e due Supporti. Mostrare fisicamente le postazioni e i potenziamenti, compatibili con riparazioni e gestione flotta. Criteri XP, costi e tempi da definire.
+
+**Stato:** struttura approvata; implementazione e collaudo da realizzare.
