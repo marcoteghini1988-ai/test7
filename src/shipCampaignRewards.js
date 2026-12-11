@@ -123,7 +123,9 @@ export function stageApprovedFinishedCampaignBattle(session,battle,storage=globa
  const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
  const result={matchId,encounterId:approved.id,enemyMotherId:approved.motherId,...session.approvedMotherInstance,
   winner:battle.winner,finishedAt,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount)};
- const queued=queueApprovedCampaignResult(readFleetInventory(storage),result,now);
+ const inventory=readFleetInventory(storage);
+ if(inventory.village.repairs.settled.includes(matchId)&&!inventory.village.pendingCampaignResults.some(r=>r.matchId===matchId))return {ok:true,matchId,alreadySettled:true};
+ const queued=queueApprovedCampaignResult(inventory,result,now);
  if(!queued.ok)return queued;
  if(!queued.alreadyQueued)writeFleetInventory(queued.inventory,storage);
  return {ok:true,matchId};
