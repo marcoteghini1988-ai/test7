@@ -1,9 +1,10 @@
+import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
 import {approvedGuardianUnlockedSupportModels,approvedPrebossShopEntitlements} from './shipCampaignRewards.js';
 import {PREBOSS_CARDS} from './overhaul/prebossCatalog.js';
 import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
-import {readSupportCollection} from './fleetNext/supportCollection.js';
+import {readSupportCollection,supportRarityDiscovered} from './fleetNext/supportCollection.js';
 import {purchaseApprovedSupportBase,purchaseApprovedSupportConversion} from './fleetNext/supportShop.js';
 import SupportMachineCard from './SupportMachineCard.jsx';
 import PrebossCollectionBook from './overhaul/PrebossCollectionBook.jsx';
@@ -15,7 +16,7 @@ import {getShipDefinition,PHASE1_SHIPS} from './fleetNext/shipCore.js';
 import {ShipCard} from './ShipPresentation.jsx';
 import FleetCollectionWorkshop from './FleetCollectionWorkshop.jsx';
 import SupportHangarPanel from './SupportHangarPanel.jsx';
-import {SHIP_COLLECTION_KEY,equipShipCards,readShipCollection,updateShipCollection} from './shipCollection.js';
+import {SHIP_COLLECTION_KEY,equipShipCards,readShipCollection,updateShipCollection,motherRarityDiscovered} from './shipCollection.js';
 import {SHIP_CAMPAIGN_UNLOCKS} from './shipCampaignRewards.js';
 import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
 import {elementalAbility} from './fleetNext/elementalAbilities.js';
@@ -241,4 +242,40 @@ function ApprovedMachineShopOffers({shopRarity}){
   })}</div>
   {notice&&<p role="status">{notice}</p>}
  </div>;
+}
+
+ 
+// Actual page-turning Album view used by the approved campaign Home. Reserved
+// identities do not make slots; already-discovered rarities retain their art.
+export function ApprovedMachineAlbum(){
+ const locale=useCardTextLocale(),[revision,refresh]=useState(0),[opened,setOpened]=useState(null);
+ const dialog=useRef(null),root=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
+ useEffect(()=>{const update=()=>refresh(v=>v+1);window.addEventListener('storage',update);window.addEventListener('eclissi-shop-changed',update);return()=>{window.removeEventListener('storage',update);window.removeEventListener('eclissi-shop-changed',update);};},[]);
+ useEffect(()=>{if(opened&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[opened]);
+ const ships=readCollection()||{cards:[]},support=readSupportCollection(),fleet=readFleetInventory();
+ const entries=[];
+ for(const g of APPROVED_TEN_GUARDIAN_ROSTER.filter(x=>!x.designPending)){
+  const native=nativeMotherRarity(g.motherId);
+  for(const rarity of SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))){
+   const owned=ships.cards.filter(x=>x.shipId===g.motherId&&x.rarita===rarity).length;
+   entries.push({id:'mother:'+g.motherId+':'+rarity,kind:'mother',model:g.motherId,rarity,name:g.name,owned,discovered:motherRarityDiscovered(ships,g.motherId,rarity)});
+  }
+ }
+ for(const model of SUPPORT_CATALOG.filter(x=>Object.values(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL).includes(x.shipModelId))){
+  for(const rarity of SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(model.rarita))){
+   const owned=support.owned.filter(x=>x.supportId===model.id&&x.rarita===rarity).length;
+   entries.push({id:'support:'+model.id+':'+rarity,kind:'support',model:model.shipModelId,rarity,name:model.name,owned,discovered:supportRarityDiscovered(support,model.id,rarity)});
+  }
+ }
+ for(const card of PREBOSS_CARDS)entries.push({id:card.id,kind:'preboss',name:card.name[locale==='it'?'it':'en'],front:card.fronts[locale==='it'?'it':'en'].replace(/^\/assets/,root),owned:fleet.owned[card.id]||0});
+ const selected=entries.find(e=>e.id===opened);
+ const show=e=>e.kind==='mother'?<ShipCard shipId={e.model} rarita={e.rarity} level={combatLevelForRarity(e.model,e.rarity)} fleetProgression/>:e.kind==='support'?<SupportMachineCard model={e.model} rarity={e.rarity}/>:<img src={e.front} alt={e.name} draggable={false} style={{maxWidth:'100%',maxHeight:'75vh'}}/>;
+ return <section aria-label="Album macchine della campagna" data-album-revision={revision}>
+  <CollectionBook entries={entries} onInspect={id=>setOpened(id)} renderCard={show}/>
+  {selected&&<dialog ref={dialog} className="mother-card-dialog es-math-scope" onClose={()=>setOpened(null)} aria-label={selected.name}>
+   <button type="button" className="mother-card-close" onClick={()=>dialog.current?.close()}>Chiudi</button>
+   {selected.owned>0||selected.discovered?show(selected):<p>Da scoprire</p>}
+   <p>{selected.name} · {selected.owned>0?'Posseduta':selected.discovered?'Scoperta, rarità precedente':'Non ancora ottenuta'}</p>
+  </dialog>}
+ </section>;
 }
