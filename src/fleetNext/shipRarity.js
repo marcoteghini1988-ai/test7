@@ -71,9 +71,25 @@ export function motherCombatStatsForRarity(rarity,shipId='L04'){
  return idx<0?null:scaledMotherStats(shipId,idx);
 }
 
-// Approved ordinary Mother repair duration by currently equipped rarity.
-// Not a restoration of a destroyed Mother within an Escalation attempt.
-export const APPROVED_MOTHER_REPAIR_MINUTES=Object.freeze({Comune:5,Rara:10,Epica:20,Leggendaria:30});
-export function approvedMotherRepairDurationMs(rarity){
- return Object.hasOwn(APPROVED_MOTHER_REPAIR_MINUTES,rarity)?APPROVED_MOTHER_REPAIR_MINUTES[rarity]*60000:null;
+// Revised approved ordinary repair policy: per-Mother duration, not a
+// uniform rarity table. Exact durations are pending the individual balance.
+export const APPROVED_MOTHER_REPAIR_POLICY=Object.freeze({
+ durationSource:'individual_mother',naturalUnitsCap:4,unitRechargeMinutes:60,
+ rechargeOneAtATime:true,bonusReserve:true
+});
+// Pure calculation using a trusted persisted next recharge time, independently
+// of the earned bonus reserve. A full natural balance stops its timer.
+export function approvedNaturalRepairUnitRecharge(naturalUnits,nextRechargeAt,now){
+ const {naturalUnitsCap:cap,unitRechargeMinutes}=APPROVED_MOTHER_REPAIR_POLICY;
+ const step=unitRechargeMinutes*60000;
+ if(!Number.isInteger(naturalUnits)||naturalUnits<0||naturalUnits>cap||
+  !Number.isSafeInteger(now)||now<0||
+  (nextRechargeAt!==null&&(!Number.isSafeInteger(nextRechargeAt)||nextRechargeAt<0)))
+  throw Error('Invalid repair-unit state');
+ if(naturalUnits===cap)return {naturalUnits,nextRechargeAt:null};
+ if(nextRechargeAt===null)return {naturalUnits,nextRechargeAt:now+step};
+ if(now<nextRechargeAt)return {naturalUnits,nextRechargeAt};
+ const gained=Math.min(cap-naturalUnits,1+Math.floor((now-nextRechargeAt)/step));
+ const balance=naturalUnits+gained;
+ return {naturalUnits:balance,nextRechargeAt:balance===cap?null:nextRechargeAt+gained*step};
 }
