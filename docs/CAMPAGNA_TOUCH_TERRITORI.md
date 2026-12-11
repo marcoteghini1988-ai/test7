@@ -172,14 +172,23 @@ Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbi
 
 **Stato:** concept approvato; interfaccia, persistenza, collegamento e collaudo da realizzare.
 
+## Villaggio base — Archivio Mappe (concept approvato)
+
+- La voce Mappa diventa una sezione Mappe, archivio di pergamene. La prima, Mappa della Campagna, è disponibile dall'inizio e mostra esclusivamente i dieci territori principali; il tap apre la destinazione se sbloccata. L'undicesima area non deve essere anticipata.
+- Mappa della Mitica: pergamena da ricostruire con frammenti. Quando completa indica i luoghi da investigare, non le lettere del codice; eventuali mini-indizi da definire. Il giocatore deve dedurre cosa cercare. Non esporre la soluzione nel client.
+- Mappa dei Tesori: pergamena da ricostruire con frammenti; completata indica i forzieri nascosti. Altre tipologie potranno essere introdotte in futuro.
+- I frammenti sono ottenibili dagli sfidanti sconfitti, segreti o altre ricompense da definire. Visualizzare i pezzi come un puzzle, persistendo ciascun frammento in modo distinto. Solo al completamento si rivela la pergamena intera e la relativa informazione. Quantità dei pezzi, ricompense, ordine e collocazioni da definire; garantire percorsi di acquisizione senza perdite irreversibili.
+
+**Stato:** concept approvato; grafica, frammenti, interfaccia e logica da realizzare.
+
 ## Scaletta ufficiale di realizzazione — aggiornata 11 dicembre 2026
 
 Le decisioni sopra sono approvate e documentate su main, non dichiarate già implementate. Il [censimento tecnico](CENSIMENTO_INTEGRAZIONE_2026-12-10.md) descrive il materiale precedentemente integrato. Ordine di lavoro:
 
 - [ ] 1. Definire le dieci Madri boss (inclusa Event Horizon), destinazione delle tre Madri extra e roster/ID dei 90 pre-boss; conservare tutti i contenuti precedenti finché non è definita la migrazione.
 - [ ] 2. Completare definizione delle 20 coppie Robot Attack Combo, grafica e regole; fronti e modelli ancora mancanti nel censimento tecnico. Abolire evoluzione permanente e validare distribuzione delle 80 carte riservate; comporre 43 mazzi di riferimento.
-- [ ] 3. Implementare Home 3D touch, pergamena aggiornata, Arena a 4 livelli, Shop a 4, Hangar a 3, Zaino a 3, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
-- [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, mappe e bauli; collegamento alla battaglia esistente.
+- [ ] 3. Implementare Home 3D touch, archivio Mappe con pergamena della campagna e puzzle di frammenti, Arena a 4 livelli, Shop a 4, Hangar a 3, Zaino a 3, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
+- [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, frammenti delle mappe Mitica/Tesori e bauli; collegamento alla battaglia esistente.
 - [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
 - [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
 - [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerali, integrità/riparazioni, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
