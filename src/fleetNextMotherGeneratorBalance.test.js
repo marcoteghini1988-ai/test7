@@ -112,3 +112,32 @@ test('Sconto Energia dei supporti toglie un turno al raffreddamento potente, non
  s.turnCount++;
  assert.equal(generatorCoolingOwnTurns(s),1);
 });
+
+ 
+test('Event Horizon: identity, native Gravity, actual combat initialization, 2/4 physical cards',async()=>{
+ const {EVENT_HORIZON}=await import('./fleetNext/officialMotherIds.js');
+ const {getShipDefinition}=await import('./fleetNext/shipCore.js');
+ const {createFleetNextBattle}=await import('./fleetNext/combat.js');
+ const {HP_SYNC_RULESET}=await import('./fleetNext/hpSynchronization.js');
+ const {hasOfficialMachineModel}=await import('./overhaul/officialMachineModels.js');
+ const {id}=EVENT_HORIZON;
+ assert.equal(getShipDefinition(id).nome,'Event Horizon');
+ assert.equal(EVENT_HORIZON.releaseReady,false);
+ assert.equal(hasOfficialMachineModel('mother',id,'Leggendaria'),false);
+ assert.deepEqual(activeFleetElements(id,1),['gravity']);
+ assert.equal(motherCombatStatsForRarity('Epica',id),null);
+ const b=createFleetNextBattle({shipA:id,shipB:id,raritaA:'Leggendaria',raritaB:'Leggendaria',deckA:[],deckB:[],supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp'});
+ for(const s of Object.values(b.sides)){
+  assert.equal(s.ships[0].id,id);
+  assert.equal(s.ships[0].element,'gravity');
+  assert.equal(Object.keys(s.componentTimers).length,3);
+  setCharge(s,['energy-gravity','energy-gravity']);
+  assert.equal(generatorAttackPreview(s,true).tier,'quick');
+  setCharge(s,['energy-gravity','energy-gravity']);
+  const preview=generatorAttackPreview(s,true);
+  assert.equal(preview.tier,'heavy');
+  assert.equal(preview.physicalCardsCost,4);
+  assert.equal(commitGeneratorFiring(s,preview).spent.count,4);
+  assert.equal(generatorCardCount(s),0);
+ }
+});
