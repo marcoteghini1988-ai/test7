@@ -10,6 +10,9 @@ on:
       - 'src/fleetNext/rules.js'
       - 'src/OfficialFleetBattle3D.jsx'
       - 'src/robotCombo*.test.js'
+      - 'src/fleetNextMotherGeneratorBalance.test.js'
+      - 'src/fleetNext/officialMotherIds.js'
+      - 'src/fleetNext/motherGeneratorBalance.js'
       - '.github/workflows/robot-combo-checks.yml'
 permissions:
   contents: read
@@ -22,4 +25,5 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - run: node --test src/fleetNextMotherGeneratorBalance.test.js
       - run: node --test src/robotComboCards.test.js src/robotComboCombat.test.js
