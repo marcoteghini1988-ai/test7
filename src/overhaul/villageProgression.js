@@ -437,3 +437,28 @@ export function settleApprovedCampaignEconomy(inventory,entry,encounter,now=Date
  if(reward.bonusRepairs){const bonus=grantApprovedRepairBonus(next,'campaign-bonus:'+encounter.id,reward.bonusRepairs,now);return {ok:true,inventory:bonus.ok?bonus.inventory:next,reward,firstVictory};}
  return {ok:true,inventory:next,reward,firstVictory};
 }
+
+/* Candidate accelerator price: one special unit per 15 remaining minutes.
+ * Only ordinary persistent jobs can be accelerated; never Escalation losses.
+ */
+export const APPROVED_ACCELERATION_MINUTES_PER_UNIT=15;
+export function quoteApprovedAcceleration(inventory,kind,id,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now);
+ let job;
+ if(kind==='upgrade')job=village.tracks[id]?.job;
+ else if(kind==='crypt')job=village.cryptStations[id]?.job;
+ else if(kind==='motherRepair')job=Object.hasOwn(village.repairs.jobs,id)?village.repairs.jobs[id]:null;
+ else return {ok:false,reason:'invalid_acceleration',inventory};
+ if(!job||job.readyAt<=now)return {ok:false,reason:'no_active_job',inventory};
+ const remainingMs=job.readyAt-now,cost=Math.max(1,Math.ceil(remainingMs/(APPROVED_ACCELERATION_MINUTES_PER_UNIT*60000)));
+ return {ok:village.specialCurrency>=cost,reason:village.specialCurrency>=cost?'':'special_currency',village,cost,remainingMs,job};
+}
+export function spendApprovedAcceleration(inventory,kind,id,now=Date.now()){
+ const quote=quoteApprovedAcceleration(inventory,kind,id,now);
+ if(!quote.ok)return {...quote,inventory};
+ const {village,job,cost}=quote;let next={...village,specialCurrency:village.specialCurrency-cost};
+ if(kind==='upgrade')next.tracks={...village.tracks,[id]:{level:job.target,job:null}};
+ else if(kind==='crypt')next.cryptStations={...village.cryptStations,[id]:{restored:true,motherPlaced:false,job:null}};
+ else{const jobs={...village.repairs.jobs};delete jobs[id];next.repairs={...village.repairs,jobs};}
+ return {ok:true,cost,inventory:{...inventory,village:next}};
+}
