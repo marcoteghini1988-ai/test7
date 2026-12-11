@@ -158,7 +158,7 @@ export function approvedReferenceDecks(){
 // overrides for the reserved catalogue must be supplied by later decisions.
 export function approvedCardAcquisitionStatus(id){
  if(isApprovedReservedPrebuiltCard(id)||ROBOT_COMBO_BY_ID[id])return {kind:'pending-special',available:false};
- if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||OFFICIAL_CARD_BY_ID[id].pool==='boss')return {kind:'dedicated',available:false};
+ if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||(OFFICIAL_CARD_BY_ID[id].pool==='boss'||OFFICIAL_CARD_BY_ID[id].acquisition==='boss_victory'))return {kind:'dedicated',available:false};
  return {kind:'ordinary',available:true};
 }
 export function quoteApprovedReferenceDeck(inventory,deckId,{shopRarity='Comune',guardianClaims=[]}={}){
