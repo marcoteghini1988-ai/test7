@@ -1,10 +1,11 @@
+import {approvedVillageView} from './overhaul/villageProgression.js';
 import FusionPreparationPanel from './overhaul/FusionPreparationPanel.jsx';
 import {characters} from './fleetNext/launchCharacters.js';
 import {CharacterZoom,PriorityList} from './CharacterControls.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ALL_COUNTER_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
-import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,
+import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,saveApprovedDeckSlot,selectApprovedDeckSlot,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_ROBOT_COMBO_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
  MAX_WEAPON_INVENTORY_COPIES} from './fleetNext/nextDeckLoadout.js';
 import {describeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
@@ -51,14 +52,14 @@ function FleetCardArt({id,name,grade=1,large=false}){
 }
 
 
-export default function FleetCollectionWorkshop({initialTab='generic'}){
+export default function FleetCollectionWorkshop({initialTab='generic',approvedCampaign=false,approvedMotherId=null}){
  useCardTextLocale();
  const allowed=['generic','characters','boss'];
  const [inventory,setInventory]=useState(()=>readFleetInventory());
- const [selectedDeck,setSelectedDeck]=useState(()=>readNextDeckSelection());
+ const [selectedDeck,setSelectedDeck]=useState(()=>approvedCampaign?(approvedVillageView(readFleetInventory()).activeDeck||[]):readNextDeckSelection());
  const [tab,setTab]=useState(allowed.includes(initialTab)?initialTab:'generic');
  const [notice,setNotice]=useState('');
- const [motherId,setMotherId]=useState(()=>readFleetInventory().equippedMother);
+ const [motherId,setMotherId]=useState(()=>approvedMotherId||readFleetInventory().equippedMother);
  const [terrainElement,setTerrainElement]=useState('plasma');
  const [terrainRarity,setTerrainRarity]=useState('Comune');
  const [energyElement,setEnergyElement]=useState('ionic');
@@ -66,14 +67,15 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
  const [weaponElement,setWeaponElement]=useState('ionic');
  const [weaponRarity,setWeaponRarity]=useState('Comune');
  useEffect(()=>{
-  const refresh=()=>setInventory(readFleetInventory());
+  const refresh=()=>{const fresh=readFleetInventory();setInventory(fresh);if(approvedCampaign)setSelectedDeck(approvedVillageView(fresh).activeDeck||[]);};
   window.addEventListener('eclissi-shop-changed',refresh);
   return ()=>window.removeEventListener('eclissi-shop-changed',refresh);
- },[]);
+ },[approvedCampaign]);
  const ownedShips=useMemo(()=>{try{return readShipCollection().cards||[];}catch{return [];}},[]);
  const shipOptions=ownedShips.length?ownedShips:[{shipId:motherId,level:1}];
  const motherOwned=shipOptions.find(s=>s.shipId===motherId)||shipOptions[0];
- const activeMother=motherOwned.shipId,motherLevel=motherOwned.level||1;
+ const activeMother=approvedMotherId||motherOwned.shipId,motherLevel=motherOwned.level||1;
+ const villageView=approvedCampaign?approvedVillageView(inventory):null;
  const deckInfo=buildNextBaseDeck(inventory,activeMother,motherLevel,selectedDeck);
  const extraCards=[...NEXT_TEMP_WEAPON_IDS.map(card).filter(Boolean),...Object.values(GENERAL_CARDS),...Object.values(BOSS_CARDS)];
  function buyCommon(id){
@@ -93,9 +95,15 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    if(index<0)return;
    current.splice(index,1);
   }
-  const result=saveNextDeckSelection(inventory,activeMother,motherLevel,current);
-  if(!result.ok){setNotice(result.reason);return;}
-  setSelectedDeck(result.deck);
+  if(approvedCampaign){
+   const result=saveApprovedDeckSlot(readFleetInventory(),villageView.village.activeDeckSlot,current);
+   if(!result.ok){setNotice(result.reason);return;}
+   try{setInventory(writeFleetInventory(result.inventory));setSelectedDeck(current);window.dispatchEvent(new Event('eclissi-shop-changed'));}catch(e){setNotice(e.message);return;}
+  }else{
+   const result=saveNextDeckSelection(inventory,activeMother,motherLevel,current);
+   if(!result.ok){setNotice(result.reason);return;}
+   setSelectedDeck(result.deck);
+  }
   setNotice('Nuovo mazzo salvato · '+current.length+'/40');
  }
  function genericCardTile(c){
@@ -117,7 +125,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     <button style={btn} disabled={equipped>=copies||deckInfo.baseDeck.length>=deckInfo.capacity}
       onClick={()=>editDeck(c.id,true)}>AGGIUNGI</button>
     <button style={btn} disabled={!equipped} onClick={()=>editDeck(c.id,false)}>RIMUOVI</button>
-    {price!=null&&<button style={btn} onClick={()=>buyCommon(c.id)}
+    {!approvedCampaign&&price!=null&&<button style={btn} onClick={()=>buyCommon(c.id)}
       disabled={owned>=maxOwned||inventory.credits<price}>
       ACQUISTA · {locale(price)} ✦</button>}
    </div>
@@ -140,11 +148,11 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   {notice&&<div role="status" style={{...small,color:'#ffe1a7'}}>{notice}</div>}
   {tab==='generic'&&<>
    <p style={small}><strong>NUOVO MAZZO · {deckInfo.total}/40</strong> — {deckInfo.baseDeck.length}/{deckInfo.capacity} carte scelte dalla collezione. Le copie equipaggiate si pescano normalmente. Prezzi provvisori, il bilanciamento arriverà dopo.</p>
-   <label style={small}>Macchina madre:
+   {approvedCampaign?<div aria-label="Slot mazzi salvati">{Array.from({length:villageView.deckSlots},(_,slot)=><button type="button" key={slot} style={btn} aria-pressed={villageView.village.activeDeckSlot===slot} onClick={()=>{const result=selectApprovedDeckSlot(readFleetInventory(),slot);if(result.ok){const saved=writeFleetInventory(result.inventory);setInventory(saved);setSelectedDeck(approvedVillageView(saved).activeDeck||[]);}}}>Mazzo {slot+1}</button>)}</div>:<label style={small}>Macchina madre:
     <select style={{...box,marginLeft:6}} value={activeMother} onChange={e=>setMotherId(e.target.value)}>
      {shipOptions.map(s=><option key={s.shipId} value={s.shipId}>{SHIP_CONFIGS[s.shipId]?.name||s.shipId} · L{s.level||1}</option>)}
     </select>
-   </label>
+   </label>}
    {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa Macchina Madre o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
    <h3 style={{fontSize:13}}>120 Carte Terreno elementali · 30 modelli e 4 rarità</h3>
    <p style={small}>Tre tipologie per elemento: offensivo, difensivo, equilibrato.
