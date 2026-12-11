@@ -1,3 +1,4 @@
+import {approvedVillageView} from '../overhaul/villageProgression.js';
 import {ROBOT_COMBO_CARDS,ROBOT_COMBO_BY_ID} from './robotComboCards.js';
 import {GUARDIAN_COMBO_BY_ID} from '../overhaul/guardianComboCards.js';
 import {characters,crew} from './launchCharacters.js';
@@ -189,3 +190,28 @@ export const APPROVED_RESERVED_PREBUILT_COUNTS=Object.freeze({strategy:reservedS
 const reservedPrebuiltSet=new Set(APPROVED_RESERVED_PREBUILT_IDS);
 export const isApprovedReservedPrebuiltCard=id=>reservedPrebuiltSet.has(id);
 export const isApprovedPremadeEligible=id=>canSelectNewGeneric(id)&&!reservedPrebuiltSet.has(id)&&!ROBOT_COMBO_BY_ID[id]&&!GUARDIAN_COMBO_BY_ID[id];
+
+// Three real saved decks, independent of the three carried Mothers.
+export function saveApprovedDeckSlot(inventory,slot,cards,now=Date.now()){
+ const view=approvedVillageView(inventory,now);
+ if(!Number.isInteger(slot)||slot<0||slot>=view.deckSlots)return {ok:false,reason:'Slot mazzo bloccato'};
+ if(!Array.isArray(cards)||cards.length>NEXT_DECK_LIMIT)return {ok:false,reason:'Massimo 40 carte'};
+ const used={};
+ for(const id of cards){
+  used[id]=(used[id]||0)+1;
+  if(!canSelectNewGeneric(id)||used[id]>cardCopyLimit(id)||used[id]>(inventory.owned?.[id]||0))return {ok:false,reason:'Carta non posseduta o oltre limite: '+id};
+ }
+ const savedDecks=view.village.savedDecks.map((deck,i)=>i===slot?[...cards]:deck);
+ return {ok:true,inventory:{...inventory,village:{...view.village,savedDecks}}};
+}
+export function selectApprovedDeckSlot(inventory,slot,now=Date.now()){
+ const view=approvedVillageView(inventory,now);
+ if(!Number.isInteger(slot)||slot<0||slot>=view.deckSlots)return {ok:false,reason:'Slot mazzo bloccato'};
+ return {ok:true,inventory:{...inventory,village:{...view.village,activeDeckSlot:slot}}};
+}
+export function approvedBattleDeck(inventory,now=Date.now()){
+ const view=approvedVillageView(inventory,now),deck=view.activeDeck;
+ if(!Array.isArray(deck)||deck.length!==NEXT_DECK_LIMIT)return {ok:false,reason:'Completa il mazzo selezionato con 40 carte'};
+ const result=saveApprovedDeckSlot(inventory,view.village.activeDeckSlot,deck,now);
+ return result.ok?{ok:true,deck:[...deck],slot:view.village.activeDeckSlot}:result;
+}
