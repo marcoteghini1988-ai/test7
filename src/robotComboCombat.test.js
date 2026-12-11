@@ -1,12 +1,15 @@
+import {stageRemainderEntry} from './overhaul/counterRemainderRules.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFleetNextBattle,playImmediateFleetCard,resolveFleetNextTurn,validateFleetTurn} from './fleetNext/combat.js';
+import {createFleetNextBattle,playImmediateFleetCard,playImmediateFleetComboPair,resolveFleetNextTurn,validateFleetTurn,timeoutFleetTurn} from './fleetNext/combat.js';
 import {ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 const target={targetKind:'part',targetId:'weapons'};
 function fixture(p){
  const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,mode:'robot-combo-review',ruleset:'hp-sync-v2',
  newGeneratorCombat:true,robotAttackOverhaul:true,supportRosterA:[],supportRosterB:[],nowMs:0});
  b.sides.A.hand=p.cards.map(c=>c.id);b.sides.A.deck=[];b.sides.B.escorts=[];
+ // Isolate combo sequencing from early low-HP tutorials: use a durable target.
+ for(const side of Object.values(b.sides)){side.ships[0].maxHp=10000;side.ships[0].hp=10000;}
  return b;
 }
 for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='synergy'))test(p.id+' solo immediate then same-turn combo',()=>{
@@ -22,12 +25,44 @@ for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='synergy'))test(p.id+' solo 
 for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='symbiosis'&&p.effect!=='disableSupport'))test(p.id+' both cards required and one real combo',()=>{
  const b=fixture(p);
  assert.ok(validateFleetTurn(b,'A',{...target,cards:[0],pass:false}).includes('entrambe'));
- const r=resolveFleetNextTurn(b,'A',{...target,cards:[0,1],pass:false},1);
- assert.equal(r.ok,true,r.reason);
+ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);
+ assert.equal(r.ok,true,r.reason);assert.equal(r.battle.turn,'A');assert.equal(r.battle.ply,0);assert.equal(r.battle.sides.A.hand.length,0);
  assert.equal(r.events.filter(e=>e.pairId===p.id&&e.combo===true).length,1);
 });
 test('non-review battle rejects unfinished cards',()=>{
  const p=ROBOT_COMBO_PAIRS[0],b=fixture(p);b.mode='campaign';
  assert.notEqual(validateFleetTurn(b,'A',{...target,cards:[0],pass:false}),'');
  assert.equal(ROBOT_COMBO_BY_ID[p.cards[0].id].playable,false);
+});
+
+test('B08 genuine Support required and disabled when hit',()=>{
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b08'),b=fixture(p);
+ const support=createFleetNextBattle({shipA:'N00',shipB:'C01',mode:'robot-combo-review',ruleset:'hp-sync-v2',newGeneratorCombat:true,
+  supportRosterA:[],supportRosterB:[{supportId:'support-model-e03',instanceId:'combo-test',rarita:'Comune'}]}).sides.B.escorts[0];
+ support.maxHp=10000;support.hp=10000;b.sides.B.escorts=[support];
+ const r=playImmediateFleetComboPair(b,'A',[0,1],{targetKind:'escort',targetId:support.id},1);
+ assert.equal(r.ok,true,r.reason);
+ assert.ok(r.events.some(e=>e.pairId===p.id&&e.combo===true));
+ assert.ok(r.battle.sides.B.escorts[0].disabledUntilPly>0);
+});
+test('D25 suppresses synergy bonus while preserving the two solo attacks',()=>{
+ const p=ROBOT_COMBO_PAIRS[0],b=fixture(p);
+ b.sides.B.defenses=[stageRemainderEntry('counter-d25-e','d25-test','B',0)];
+ const first=playImmediateFleetCard(b,'A',0,target,1);assert.equal(first.ok,true,first.reason);
+ const second=playImmediateFleetCard(first.battle,'A',0,target,2);assert.equal(second.ok,true,second.reason);
+ assert.ok(second.events.some(e=>e.pairId===p.id&&e.combo===false));
+ assert.ok(second.events.some(e=>e.pattern==='elemental-combo'&&e.actualDamage>0));
+});
+test('D25 suppresses the whole symbiotic attack, no solo damage',()=>{
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b02'),b=fixture(p),hp=b.sides.B.ships[0].hp;
+ b.sides.B.defenses=[stageRemainderEntry('counter-d25-e','d25-test','B',0)];
+ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);
+ assert.equal(r.ok,true,r.reason);assert.equal(r.battle.sides.B.ships[0].hp,hp);
+ assert.ok(!r.events.some(e=>e.pairId===p.id&&e.combo===true));
+});
+test('incomplete symbiotic pair cannot be consumed by timeout',()=>{
+ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b02'),b=fixture(p);
+ const r=timeoutFleetTurn(b,b.deadlineMs,{...target,cards:[0],pass:false});
+ assert.equal(r.ok,true,r.reason);
+ assert.ok(r.battle.sides.A.hand.includes(p.cards[0].id));
 });
