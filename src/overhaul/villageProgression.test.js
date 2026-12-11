@@ -721,3 +721,45 @@ test('Approved mineral conversion uses affordable mineral candidates, not old cr
  assert.match(mother,/approvedMineralConversionCost\('mother',quote.to\)/);
  assert.match(support,/approvedMineralConversionCost\('support',quote.to\)/);
 });
+
+test('Campaign stays recoverable after optional mineral spending without credit conversion or an earmark',()=>{
+ const now=Date.now(),first=APPROVED_TEN_GUARDIAN_ROSTER[0],second=APPROVED_TEN_GUARDIAN_ROSTER[1];
+ const collection={cards:[],approvedGuardianClaims:[],approvedEncounterBestStars:{}};
+ let inv=createFleetInventory(),clock=now;
+ for(const guardian of [first,second]){
+  const encounters=APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===guardian.order)
+   .map(e=>({...e,kind:'preboss',motherId:e.cardId}));
+  encounters.push({...guardian,id:guardian.bossEncounterId,kind:'boss',sectorLevel:10});
+  for(const e of encounters){
+   const won=settleApprovedCampaignEconomy(inv,{matchId:'campaign:'+e.id,encounterId:e.id,enemyMotherId:e.motherId,winner:'A',rounds:8},e,clock);
+   assert.ok(won.ok);inv=won.inventory;
+   if(e.kind==='preboss')collection.approvedEncounterBestStars[e.id]=1;
+  }
+  collection.approvedGuardianClaims.push(guardian.bossEncounterId);
+  collection.cards.push({shipId:guardian.motherId});
+  if(guardian===first){
+   const start=startApprovedCryptRestoration(inv,collection,first.element,clock);assert.ok(start.ok);
+   clock=start.inventory.village.cryptStations[first.element].job.readyAt;
+   const placed=placeApprovedCryptMother(start.inventory,collection,first.element,clock);
+   assert.ok(placed.ok);inv=placed.inventory;
+  }
+ }
+ const level=approvedPlayerProgressView(inv,1,0,clock).level;assert.equal(level,11);
+ for(const track of ['hangar','deckSlots','motherSlots','shop']){
+  const upgrade=startApprovedVillageUpgrade(inv,track,level,clock);
+  assert.ok(upgrade.ok);inv=upgrade.inventory;
+ }
+ assert.equal(inv.minerals,6);
+ assert.equal(startApprovedCryptRestoration(inv,collection,second.element,clock).reason,'minerals');
+ const prior=APPROVED_TEN_CAMPAIGN_ENCOUNTERS[0],encounter={...prior,kind:'preboss',motherId:prior.cardId};
+ const replay=settleApprovedCampaignEconomy(inv,{matchId:'replay-to-recover',encounterId:encounter.id,enemyMotherId:encounter.motherId,winner:'A',rounds:8},encounter,clock);
+ assert.ok(replay.ok);assert.equal(replay.reward.minerals,0);
+ const mission=recordApprovedDailyMissionBattle(replay.inventory,finished(50),2,clock);
+ const redeemed=claimApprovedDailyMission(mission.inventory,'mother-half',clock);
+ assert.ok(redeemed.ok);assert.equal(redeemed.inventory.minerals,8);
+ assert.equal(redeemed.inventory.credits,replay.inventory.credits);
+ const start=startApprovedCryptRestoration(redeemed.inventory,collection,second.element,clock);assert.ok(start.ok);
+ const placed=placeApprovedCryptMother(start.inventory,collection,second.element,start.inventory.village.cryptStations[second.element].job.readyAt);
+ assert.ok(placed.ok);assert.equal(placed.inventory.minerals,0);
+ assert.equal(approvedCampaignAtlas(collection,placed.inventory)[2].unlocked,true);
+});
