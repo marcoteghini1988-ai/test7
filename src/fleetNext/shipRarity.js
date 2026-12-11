@@ -1,3 +1,4 @@
+import {isTrailforge} from '../overhaul/starterMotherData.js';
 import {isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Progressione ufficiale: nessun livello numerico per le carte navicella.
@@ -20,6 +21,7 @@ export const isShipRarity=rarity=>SHIP_RARITIES.includes(rarity);
 export const rarityIndex=rarity=>SHIP_RARITIES.indexOf(rarity);
 export const nextShipRarity=rarity=>SHIP_RARITIES[rarityIndex(rarity)+1]||null;
 export function nativeMotherRarity(shipId){
+ if(isTrailforge(shipId))return 'Comune';
  if(typeof shipId!=='string')return null;
  const encounter=campaignEncounterMotherById(shipId);if(encounter)return encounter.rarity;
  return ({S:'Comune',N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
@@ -43,6 +45,7 @@ export function rarityEvolutionCost(kind,rarity){
 // Quattro fasce strategiche, non venti livelli visibili. Massima rarità
 // significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
+ if(isTrailforge(shipId))return rarity==='Comune'?1:null;
  if(isEventHorizon(shipId))return rarity==='Leggendaria'?1:null;
  const encounter=campaignEncounterMotherById(shipId);if(encounter)return rarity===encounter.rarity?1:null;
  if(/^S0[123]$/.test(shipId))return rarity==='Comune'?1:null;
@@ -53,6 +56,7 @@ export function combatLevelForRarity(shipId,rarity){
   Math.max(3,Math.round(max*.7)),max][index];
 }
 export function rarityFromLegacyLevel(shipId,level){
+ if(isTrailforge(shipId))return 'Comune';
  const encounter=campaignEncounterMotherById(shipId);if(encounter)return encounter.rarity;
  if(/^S0[123]$/.test(shipId))return 'Comune';
  const natural=nativeMotherRarity(shipId),max=shipMaxLevel(shipId);
