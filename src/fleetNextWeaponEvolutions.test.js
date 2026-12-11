@@ -111,7 +111,7 @@ test('Robot Attack: nessuna conversione permanente di tre copie',()=>{
  assert.deepEqual(inventory,before);
 });
 
-test('Il limite di copie del mazzo resta distinto dall'inventario, senza crafting',()=>{
+test("Il limite di copie del mazzo resta distinto dall'inventario, senza crafting",()=>{
  const rare='weapon-sequence-1',legend='weapon-sequence-1-rarity-l';
  assert.equal(card(rare).maxCopiesPerDeck,1);assert.equal(card(legend).maxCopiesPerDeck,1);
  let inv={...createFleetInventory(),credits:50000};
