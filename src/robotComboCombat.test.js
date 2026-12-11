@@ -16,7 +16,7 @@ function fixture(p){
 for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='synergy'))test(p.id+' solo immediate then same-turn combo',()=>{
  let b=fixture(p),r=playImmediateFleetCard(b,'A',0,target,1);
  assert.equal(r.ok,true,r.reason);assert.equal(r.battle.turn,'A');assert.equal(r.battle.ply,0);
- assert.equal(r.events.filter(e=>e.type==='weapon-designed-shot'&&e.pairId===p.id&&e.combo).length,0);
+ assert.equal(r.events.filter(e=>e.kind==='weapon-designed-shot'&&e.pairId===p.id&&e.combo).length,0);
  assert.equal(r.battle.sides.A.hand.length,1);
  r=playImmediateFleetCard(r.battle,'A',0,target,2);
  assert.equal(r.ok,true,r.reason);assert.equal(r.battle.turn,'A');assert.equal(r.battle.ply,0);
@@ -81,7 +81,7 @@ test('S02 and S07 apply timed burn only to actually damaged enemy',()=>{
   const entry=b.sides.B.robotComboBurns[0];
   assert.equal(entry.kind,'part');assert.ok(entry.damage>0);
   const done=resolveFleetNextTurn(b,'A',{cards:[],pass:true},3);assert.equal(done.ok,true,done.reason);
-  assert.ok(done.events.some(e=>e.type==='robot-combo-burn'&&e.actualDamage>0),JSON.stringify({id,ply:done.battle.ply,turn:done.battle.turn,phase:done.battle.phase,burns:done.battle.sides.B.robotComboBurns,events:done.events.filter(e=>e.type.includes('burn')),hp:done.battle.sides.B.ships[0].hp}));
+  assert.ok(done.events.some(e=>e.kind==='robot-combo-burn'&&e.actualDamage>0),JSON.stringify({id,ply:done.battle.ply,turn:done.battle.turn,phase:done.battle.phase,burns:done.battle.sides.B.robotComboBurns,events:done.events.filter(e=>String(e.kind).includes('burn')),hp:done.battle.sides.B.ships[0].hp}));
  }
 });
 test('S03 freezes one actual Robot Attack slot; S04 grants shield',()=>{
