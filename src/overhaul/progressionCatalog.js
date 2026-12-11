@@ -9,7 +9,7 @@ import {characterList} from '../fleetNext/launchCharacters.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {PHASE16A_CAMPAIGN_PLANETS} from '../newCombat/phase16ACatalog.js';
 import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS} from './starterDecks.js';
-import {prebuiltVirtualPrice} from './progressionBalance.js';
+import {prebuiltVirtualPrice,packVirtualPrice} from './progressionBalance.js';
 const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
 export const OFFICIAL_CARD_CATALOG=Object.freeze(canonical.sort((a,b)=>a.id.localeCompare(b.id)));
@@ -286,4 +286,31 @@ export function drawApprovedProgressionCards(inventory,count,maxRarity,random=Ma
   const id=chosen.pool[Math.floor(draw()*chosen.pool.length)];next.owned[id]=(next.owned[id]||0)+1;cards.push(id);
  }
  return {ok:true,inventory:next,cards,undelivered:count-cards.length};
+}
+
+/* Free in-game currency Shop packs. A candidate five-card pack guarantees
+ * one card of its advertised rarity, then mixed draws no higher than that.
+ * No ordinary pack can contain any of the reserved/event-only IDs.
+ */
+const priceSlots=[['Comune','Comune','Comune','Comune','Comune'],['Rara','Comune','Comune','Comune','Comune'],
+ ['Epica','Rara','Rara','Comune','Comune'],['Leggendaria','Epica','Epica','Rara','Rara']];
+export const APPROVED_SHOP_PACKS=Object.freeze(SHIP_RARITIES.map((rarity,i)=>Object.freeze({
+ id:'shop-pack-'+i,rarity,count:5,price:packVirtualPrice(priceSlots[i])
+})));
+export function quoteApprovedShopPack(inventory,packId,shopRarity){
+ const pack=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
+ if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.rarity))return {ok:false,reason:'Rarità Shop bloccata',inventory};
+ if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return {ok:false,reason:'Crediti insufficienti',inventory};
+ const exact=approvedOrdinaryPackPool(pack.rarity).filter(id=>{const card=OFFICIAL_CARD_BY_ID[id];return card&&(inventory.owned?.[id]||0)<wagerCopyCap(card);});
+ if(!exact.length)return {ok:false,reason:'Hai già tutte le copie disponibili di questa rarità',inventory};
+ return {ok:true,pack,exact};
+}
+export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random){
+ const quote=quoteApprovedShopPack(inventory,packId,shopRarity);
+ if(!quote.ok)return quote;
+ const n=random();if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
+ const id=quote.exact[Math.floor(n*quote.exact.length)],base={...inventory,owned:{...inventory.owned,[id]:(inventory.owned?.[id]||0)+1}};
+ const draw=drawApprovedProgressionCards(base,quote.pack.count-1,quote.pack.rarity,random);
+ if(!draw.ok||draw.undelivered)return {ok:false,reason:'Non ci sono abbastanza carte disponibili per il pacchetto completo',inventory};
+ return {ok:true,pack:quote.pack,cards:[id,...draw.cards],inventory:{...draw.inventory,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
 }
