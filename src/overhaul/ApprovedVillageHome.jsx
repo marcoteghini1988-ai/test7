@@ -5,6 +5,7 @@ import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 import ApprovedTerritoryPanel from './ApprovedTerritoryPanel.jsx';
 import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
+import {flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import './ApprovedVillageHome.css';
 // The real App has one Home entry. Activation remains gated until the actual
 // authored village, new map and both unreleased machines have been approved.
@@ -21,7 +22,12 @@ function MapArchive({inventory,onOpenCampaign,onOpenMap}){
  </section>;
 }
 export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
- const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),{inventory}=useApprovedVillageInventory();
+ const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory}=useApprovedVillageInventory();
+ async function recoverPending(){
+  try{const results=await flushApprovedFinishedCampaignResults();setSettlementNotice(results.some(r=>!r.ok)?'Risultato in attesa di salvataggio: riprova.':'');window.dispatchEvent(new Event('eclissi-shop-changed'));}
+  catch{setSettlementNotice('Risultato in attesa di salvataggio: riprova.');}
+ }
+ useEffect(()=>{recoverPending();},[]);
  const openCampaign=()=>{setTerritoryOrder(null);setPanel('campaign');};
  function close(){setPanel(null);frame.current?.contentWindow?.postMessage({type:'eclissi:close-building'},window.location.origin);}
  useEffect(()=>{const receive=event=>{
@@ -36,6 +42,7 @@ export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname=
    <div><small>Livello giocatore</small><strong>{playerLevel}</strong><span>Crediti {inventory.credits} · Minerale {inventory.minerals}</span></div>
    <div><button type="button" onClick={()=>setPanel('maps')}>Mappe</button><button type="button" onClick={()=>setPanel('assetto')}>Assetto</button>{onOpenSettings&&<button onClick={onOpenSettings} aria-label="Impostazioni">⚙</button>}</div>
   </header>
+  {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={labels[panel]}>
    <div className="approved-village-panel-head"><b>{labels[panel]}</b><button onClick={close} aria-label="Torna al villaggio">Chiudi</button></div>
    <div className="approved-village-panel-scroll">{place}</div>
