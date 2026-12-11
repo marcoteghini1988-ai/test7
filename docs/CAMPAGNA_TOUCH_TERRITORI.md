@@ -165,9 +165,9 @@ Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbi
 
 **Stato:** struttura approvata; implementazione e collaudo da realizzare.
 
-## Villaggio base — Zaino e mazzi salvati
+## Villaggio base — Assetto personale e mazzi salvati
 
-- Voce Zaino (nome provvisorio), accessibile con un tap, per preparare, consultare e selezionare i propri mazzi prima delle battaglie. Separare la gestione dei mazzi da Hangar (gestione delle macchine) e Album (collezione).
+- HUD del villaggio: livello del giocatore in alto a sinistra, icona Assetto (ex Zaino) in alto a destra. Aprendola il giocatore sceglie la Macchina Madre, i Supporti disponibili secondo le postazioni Hangar, consulta le proprie carte, costruisce e seleziona i mazzi. L'Hangar resta dedicato alle postazioni fisiche, ai potenziamenti e alle riparazioni; l'Album alla collezione. Nessun edificio Zaino separato.
 - Tre livelli: livello 1 un solo slot mazzo; livello 2 due slot; livello 3 tre slot. Gli slot aggiuntivi consentono di salvare configurazioni precompilate e cambiare mazzo prima dello scontro. Soglie XP, costo, modalità di potenziamento e criteri di selezione da definire. Non aggiungere quarto slot (sostituisce proposta precedente).
 
 **Stato:** concept approvato; interfaccia, persistenza, collegamento e collaudo da realizzare.
@@ -187,7 +187,7 @@ Le decisioni sopra sono approvate e documentate su main, non dichiarate già imp
 
 - [ ] 1. Definire le dieci Madri boss (inclusa Event Horizon), destinazione delle tre Madri extra e roster/ID dei 90 pre-boss; conservare tutti i contenuti precedenti finché non è definita la migrazione.
 - [ ] 2. Completare definizione delle 20 coppie Robot Attack Combo, grafica e regole; fronti e modelli ancora mancanti nel censimento tecnico. Abolire evoluzione permanente e validare distribuzione delle 80 carte riservate; comporre 43 mazzi di riferimento.
-- [ ] 3. Implementare Home 3D touch, archivio Mappe con pergamena della campagna e puzzle di frammenti, Arena a 4 livelli, Shop a 4, Hangar a 3, Zaino a 3, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
+- [ ] 3. Implementare Home 3D touch, archivio Mappe con pergamena della campagna e puzzle di frammenti, Arena a 4 livelli, Shop a 4, Hangar a 3, Assetto personale a 3 slot mazzo, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
 - [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, frammenti delle mappe Mitica/Tesori e bauli; collegamento alla battaglia esistente.
 - [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
 - [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
