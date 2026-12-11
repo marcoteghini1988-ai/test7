@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults} from './villageProgression.js';
-import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus} from './villageProgression.js';
+import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
@@ -279,4 +279,62 @@ test('Virtual card stakes exclude unique, reserved and unresolved cards and awar
  const unique=protectedCards[0];
  assert.equal(quoteApprovedCardWager({owned:{[unique.id]:10}},[unique.id]).reason,'protected_card');
  assert.equal(quoteApprovedCardWager({owned:{'unknown-mythic':1}},['unknown-mythic']).reason,'protected_card');
+});
+
+test('Mother recovery candidates are model-specific and decrease with conversion rarity',()=>{
+ assert.equal(APPROVED_REPAIR_UNIT_CAP,4);assert.equal(APPROVED_REPAIR_RECHARGE_MS,3600000);
+ assert.notEqual(approvedMotherRepairMinutes('N00','Comune'),approvedMotherRepairMinutes('C01','Comune'));
+ for(const times of Object.values(APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES)){
+  assert.ok(times.every((t,i)=>i===0||t<times[i-1]));
+ }
+ assert.equal(approvedMotherRepairMinutes('unknown','Comune'),null);
+});
+test('Individual defeated Mothers wait or repair voluntarily; Elite and Escalation do not touch this state',()=>{
+ const now=Date.now();let inv=funded();
+ const a={mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'match-1',won:false};
+ const b={...a,instanceId:'ship:C01',shipId:'C01',matchId:'match-2'};
+ assert.equal(approvedRepairView(inv,now).units,4);
+ inv=recordApprovedMotherBattle(inv,a,now).inventory;inv=recordApprovedMotherBattle(inv,b,now).inventory;
+ assert.equal(approvedRepairView(inv,now).units,4);
+ assert.equal(approvedMotherRepairStatus(inv,a.instanceId,now).available,false);
+ assert.equal(approvedMotherRepairStatus(inv,b.instanceId,now).available,false);
+ assert.equal(approvedMotherRepairStatus(inv,'ship:C02',now).available,true);
+ const end=now+approvedMotherRepairMinutes('N00','Comune')*60000;
+ assert.equal(approvedMotherRepairStatus(inv,a.instanceId,end).available,true);
+ assert.equal(approvedMotherRepairStatus(inv,b.instanceId,end).available,false);
+ assert.equal(recordApprovedMotherBattle(inv,a,now+1000).duplicate,true);
+ inv=spendApprovedRepairUnit(inv,b.instanceId,now+1000).inventory;
+ assert.equal(approvedMotherRepairStatus(inv,b.instanceId,now+1000).available,true);
+ assert.equal(approvedRepairView(inv,now+1000).units,3);
+ assert.equal(spendApprovedRepairUnit(inv,b.instanceId,now+1000).ok,false);
+ assert.equal(recordApprovedMotherBattle(inv,{...a,mode:'elite',matchId:'e1'},now+1000).ignored,true);
+ assert.equal(recordApprovedMotherBattle(inv,{...a,mode:'escalation',matchId:'e2'},now+1000).ignored,true);
+ const win=recordApprovedMotherBattle(inv,{...a,instanceId:'ship:C02',shipId:'C02',matchId:'win',won:true},now+1000);
+ assert.equal(approvedMotherRepairStatus(win.inventory,'ship:C02',now+1000).available,true);
+});
+test('Four repair units recharge one by one; bonus reserve does not change natural capacity and persists',()=>{
+ const now=Date.now();let inv=funded();
+ for(let i=0;i<4;i++){
+  inv=recordApprovedMotherBattle(inv,{mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'m'+i,won:false},now+i).inventory;
+  inv=spendApprovedRepairUnit(inv,'ship:N00',now+i).inventory;
+ }
+ assert.equal(approvedRepairView(inv,now+4).units,0);
+ assert.equal(approvedRepairView(inv,now+APPROVED_REPAIR_RECHARGE_MS).units,1);
+ assert.equal(approvedRepairView(inv,now+2*APPROVED_REPAIR_RECHARGE_MS).units,2);
+ assert.equal(approvedRepairView(inv,now+5*APPROVED_REPAIR_RECHARGE_MS).units,4);
+ inv=grantApprovedRepairBonus(inv,'chest-one',2,now+4).inventory;
+ assert.equal(grantApprovedRepairBonus(inv,'chest-one',2,now+4).ok,false);
+ inv=recordApprovedMotherBattle(inv,{mode:'normal',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'normal-one',won:false},now+4).inventory;
+ inv=spendApprovedRepairUnit(inv,'ship:N00',now+4).inventory;
+ assert.equal(approvedRepairView(inv,now+4).bonus,1);assert.equal(approvedRepairView(inv,now+4).units,0);
+ const s=storage();writeFleetInventory(funded(),s);
+ assert.ok(saveApprovedMotherBattleResult({mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'persist',won:false},s).ok);
+ assert.equal(approvedMotherRepairStatus(readFleetInventory(s),'ship:N00').available,false);
+ assert.ok(redeemApprovedRepairUnit('ship:N00',s).ok);
+ assert.equal(approvedMotherRepairStatus(readFleetInventory(s),'ship:N00').available,true);
+ assert.equal(approvedRepairView(readFleetInventory(s)).units,3);
+ const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8'),panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
+ assert.match(battle,/approvedMotherRepairStatus\(inventory,owned.instanceId\)/);
+ assert.match(battle,/saveApprovedMotherBattleResult\(/);
+ assert.match(panel,/redeemApprovedRepairUnit\(c.instanceId\)/);
 });
