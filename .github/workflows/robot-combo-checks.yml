@@ -19,6 +19,8 @@ on:
       - 'src/overhaul/villageProgression.js'
       - 'src/overhaul/territoryNavigation.js'
       - 'src/overhaul/campaignTreasures.js'
+      - 'src/overhaul/cryptProgression.js'
+      - 'src/overhaul/ApprovedCryptPanel.jsx'
       - 'src/overhaul/ApprovedTerritoryPanel.jsx'
       - 'src/fleetNext/collection.js'
       - 'src/overhaul/villageProgression.test.js'
