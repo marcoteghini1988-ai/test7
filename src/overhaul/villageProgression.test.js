@@ -6,7 +6,8 @@ import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseAppr
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
-import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
+import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
+import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
@@ -348,7 +349,7 @@ test('Ten distinct territory layouts use the ninety existing encounters and requ
  assert.equal(APPROVED_TERRITORY_LAYOUTS.length,10);
  assert.equal(new Set(APPROVED_TERRITORY_LAYOUTS.flatMap(r=>r.nodes.map(n=>n.id))).size,90);
  assert.equal(new Set(APPROVED_TERRITORY_LAYOUTS.map(r=>r.scene)).size,10);
- const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
+ const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[],cards:[]};
  const first=APPROVED_TERRITORY_LAYOUTS[0],second=APPROVED_TERRITORY_LAYOUTS[1];
  let atlas=approvedCampaignAtlas(collection,inv);
  assert.deepEqual(atlas.filter(r=>r.unlocked).map(r=>r.order),[1]);
@@ -361,6 +362,7 @@ test('Ten distinct territory layouts use the ninety existing encounters and requ
  collection.approvedEncounterBestStars[first.nodes[8].id]=1;
  assert.ok(canStartApprovedCampaignEncounter(collection,inv,first.bossEncounterId));
  collection.approvedGuardianClaims.push(first.bossEncounterId);
+ collection.cards.push({shipId:APPROVED_TEN_GUARDIAN_ROSTER[0].motherId});
  assert.equal(approvedCampaignAtlas(collection,inv)[1].unlocked,false);
  const repaired={...inv,village:{...inv.village,cryptStations:{[first.element]:{restored:true,motherPlaced:true}}}};
  atlas=approvedCampaignAtlas(collection,repaired);assert.equal(atlas[1].unlocked,true);
@@ -371,9 +373,10 @@ test('Ten distinct territory layouts use the ninety existing encounters and requ
  assert.equal(canStartApprovedCampaignEncounter(collection,repaired,second.nodes[2].id),null);
 });
 test('Castle guards jointly gate its rooms and first area remains replayable after unlock',()=>{
- const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
+ const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[],cards:[]};
  for(const territory of APPROVED_TERRITORY_LAYOUTS.slice(0,3)){
   collection.approvedGuardianClaims.push(territory.bossEncounterId);
+  collection.cards.push({shipId:APPROVED_TEN_GUARDIAN_ROSTER[territory.order-1].motherId});
   for(const node of territory.nodes)collection.approvedEncounterBestStars[node.id]=1;
  }
  const cryptStations=Object.fromEntries(APPROVED_TERRITORY_LAYOUTS.slice(0,3).map(t=>[t.element,{restored:true,motherPlaced:true}]));
@@ -501,4 +504,46 @@ test('Three fixed map puzzles require every fragment, mixed sources, no Mythic c
  assert.equal(approvedTerritoryDiary(reopened,now)[0].id,secret.id);
  const settlement=readFileSync(new URL('../shipCampaignRewards.js',import.meta.url),'utf8');
  assert.match(settlement,/grantApprovedMapFragments\(daily.inventory,'battle',approved.id\)/);
+});
+
+test('Crypt restoration requires the actual defeated Guardian and owned Mother, costs mineral once, then placement unlocks next territory',()=>{
+ const now=Date.now(),g=APPROVED_TEN_GUARDIAN_ROSTER[0],collection={approvedGuardianClaims:[],cards:[]};
+ let inv=funded();
+ assert.equal(approvedCryptView(inv,collection,now).completedCount,0);
+ assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now).reason,'guardian_not_defeated');
+ collection.approvedGuardianClaims.push(g.bossEncounterId);
+ assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now).reason,'guardian_not_defeated');
+ collection.cards.push({shipId:g.motherId});
+ const plan=APPROVED_CRYPT_RESTORATION_CANDIDATES[0];
+ assert.equal(startApprovedCryptRestoration({...inv,minerals:0},collection,g.element,now).reason,'minerals');
+ const started=startApprovedCryptRestoration(inv,collection,g.element,now);assert.ok(started.ok);
+ inv=started.inventory;assert.equal(inv.minerals,1000-plan.minerals);
+ assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now+1).reason,'working');
+ assert.equal(placeApprovedCryptMother(inv,collection,g.element,now+1).ok,false);
+ const s=storage();writeFleetInventory(inv,s);inv=readFleetInventory(s);
+ const ready=now+plan.minutes*60000;
+ const v=approvedCryptView(inv,collection,ready);assert.equal(v.stations[0].restored,true);assert.equal(v.stations[1].territoryUnlocked,false);
+ const placed=placeApprovedCryptMother(inv,collection,g.element,ready);
+ assert.ok(placed.ok);assert.equal(placed.inventory.minerals,1000-plan.minerals);
+ assert.equal(approvedCryptView(placed.inventory,collection,ready).stations[1].territoryUnlocked,true);
+ assert.equal(approvedCampaignAtlas(collection,placed.inventory)[1].unlocked,true);
+ assert.equal(placeApprovedCryptMother(placed.inventory,collection,g.element,ready).alreadyPlaced,true);
+ assert.equal(collection.cards.length,1);
+});
+test('Portal cannot appear before all ten restored and installed stations; reveal persists and cannot be repeated',()=>{
+ let now=Date.now(),inv=funded(),collection={approvedGuardianClaims:[],cards:[]};
+ for(const g of APPROVED_TEN_GUARDIAN_ROSTER){
+  assert.equal(revealApprovedCryptPortal(inv,collection,now).ok,false);
+  collection.approvedGuardianClaims.push(g.bossEncounterId);collection.cards.push({shipId:g.motherId});
+  const work=startApprovedCryptRestoration(inv,collection,g.element,now);assert.ok(work.ok);
+  now=work.inventory.village.cryptStations[g.element].job.readyAt;
+  inv=placeApprovedCryptMother(work.inventory,collection,g.element,now).inventory;
+ }
+ const complete=approvedCryptView(inv,collection,now);assert.equal(complete.completedCount,10);assert.equal(complete.secretTerritoryUnlocked,true);assert.equal(complete.portalRevealed,false);
+ const reveal=revealApprovedCryptPortal(inv,collection,now);assert.ok(reveal.ok);
+ const s=storage();writeFleetInventory(reveal.inventory,s);const reopened=readFleetInventory(s);
+ assert.equal(approvedCryptView(reopened,collection,now).portalRevealed,true);
+ assert.equal(revealApprovedCryptPortal(reopened,collection,now).alreadyRevealed,true);
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ assert.match(home,/crypt.secretTerritoryUnlocked/);assert.match(home,/ApprovedCryptPanel/);
 });
