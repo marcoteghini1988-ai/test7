@@ -5,6 +5,7 @@ Fonte unica: `marcoteghini1988-ai/test7`, ramo `main`. Distinguiamo l'integrazio
 | Categoria | Stato verificato nel main | Ancora aperto |
 |---|---|---|
 | Robot Attack | 310 ID con fronte collegato, 32 fronti revisionati sostituiti e verificati | Verifica artistica individuale di tutti gli effetti |
+| Robot Attack Combo (11 dicembre) | 40 ID aggiuntivi, 20 combinazioni, motore e catalogo attivi; 91/91 test mirati, entrambi i lati | Fronti, modelli/animazioni originali, acquisizione, bilanciamento finale, collaudo touch sul dispositivo |
 | Counter | 138, 110 facce dirette + 28 ricostruite byte-per-byte (IT/EN) | Collaudo audiovisivo |
 | Strategie numerate | 49 facce collegate, attivazione immediata | Revisione personalizzata VFX |
 | Strategie dei sistemi | 33 regole attive, 8 facce Centralina | 25 fronti candidati procedurali a convalidare; non pubblicati come definitivi |
