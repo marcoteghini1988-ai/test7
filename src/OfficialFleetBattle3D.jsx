@@ -189,7 +189,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    sectorNumber:battleSector,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
    strategicNoDeterioration:true
-  }),escalationContext:escalation?{seriesId:escalation.seriesId,matchId:escalation.matchId}:null,approvedEncounterId:approved?.id||null,approvedMotherInstance:approved?{instanceId:owned.instanceId,shipId:owned.shipId,rarity:playerRarity}:null,error:''};
+  }),escalationContext:escalation?{seriesId:escalation.seriesId,matchId:escalation.matchId,enemyMotherId:motherEnemy,motherId:owned.shipId}:null,approvedEncounterId:approved?.id||null,approvedMotherInstance:approved?{instanceId:owned.instanceId,shipId:owned.shipId,rarity:playerRarity}:null,error:''};
  }catch(e){return {battle:null,error:e?.message||'Battaglia non disponibile'};}
 }
 // Questa è esattamente la formazione spaziale 3D precedente:
@@ -715,7 +715,7 @@ export default function OfficialFleetBattle3D({
  const [rewardDone,setRewardDone]=useState(false);
  const [now,setNow]=useState(()=>Date.now());
  const submitting=useRef(false);
- const approvedCommitRef=useRef(null);
+ const approvedCommitRef=useRef(null),escalationCommitRef=useRef(null);
  const preparedTimeout=useRef(null);
  const resolutionInProgress=useRef(false);
  const resolutionTimeout=useRef(null);
@@ -834,7 +834,7 @@ export default function OfficialFleetBattle3D({
   window.clearTimeout(resolutionTimeout.current);
   resolutionInProgress.current=false;setResolving(false);
   const next=newSession();
-  approvedCommitRef.current=null;
+  approvedCommitRef.current=null;escalationCommitRef.current=null;
   setLastFx(null);
   setSession(next);setBattle(next.battle);
   setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setMessage('');
@@ -1144,17 +1144,38 @@ export default function OfficialFleetBattle3D({
   try{ensureApprovedFinishedSettlement().catch(e=>setMessage('Salvataggio in attesa: '+(e.message||'Riprova')));}
   catch(e){setMessage('Salvataggio in attesa: '+(e.message||'Riprova'));}
  },[initialBattle,session.approvedEncounterId,battle?.phase,battle?.winner,battle?.startedAtMs]);
+
+ function ensureEscalationSettlement(winner){
+  const context=session.escalationContext;
+  if(!context||battle.sides?.A?.ships?.[0]?.id!==context.motherId||battle.sides?.B?.ships?.[0]?.id!==context.enemyMotherId)throw Error('Identità Escalation non verificata');
+  if(escalationCommitRef.current===context.matchId)return;
+  const result=saveApprovedEscalationResult(readShipCollection(),context.seriesId,context.matchId,winner);
+  if(!result.ok)throw Error(result.reason);
+  escalationCommitRef.current=context.matchId;
+  window.dispatchEvent(new Event('eclissi-shop-changed'));
+ }
+ useLayoutEffect(()=>{
+  if(initialBattle||!session.escalationContext||battle?.phase!=='finished')return;
+  try{ensureEscalationSettlement(battle.winner==='A'?'A':'B');}
+  catch(e){setMessage('Salvataggio Escalation in attesa: '+(e.message||'Riprova'));}
+ },[initialBattle,session.escalationContext,battle?.phase,battle?.winner]);
  async function leave(){
   if(busy||submitting.current)return;
   if(initialBattle){onExit?.();return;}
   if(!battle||battle.phase!=='finished'){
-   if(window.confirm('Abbandonare la battaglia senza ricompense?'))onExit?.();
+   if(session.escalationContext&&battle){
+    if(window.confirm('Abbandonare questo incontro Escalation conta come sconfitta della Madre. Continuare?')){
+     try{ensureEscalationSettlement('B');onExit?.();}catch(e){setMessage('Salvataggio non riuscito: '+e.message);}
+    }
+   }else if(window.confirm('Abbandonare la battaglia senza ricompense?'))onExit?.();
    return;
   }
   submitting.current=true;setBusy(true);
   try{
    const won=battle.winner==='A';
-   if(session.approvedEncounterId&&['A','B'].includes(battle.winner)){
+   if(session.escalationContext){
+    ensureEscalationSettlement(won?'A':'B');
+   }else if(session.approvedEncounterId&&['A','B'].includes(battle.winner)){
     await ensureApprovedFinishedSettlement();
    }else if(won&&gameMode!=='pvp'){
     await claimOfficialLiveVictoryRewards({
