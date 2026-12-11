@@ -119,7 +119,7 @@ Vincere contro il boss assegna la Madre base, e sblocca l'acquisto del Supporto 
 
 ### Acquisizione delle trenta macchine pre-boss (approvato)
 
-Ogni macchina pre-boss, una volta sconfitta in un incontro effettivamente vinto, si sblocca per acquisto singolo nello Shop. Non viene regalata automaticamente, non necessita di tre stelle, non appare nei pacchetti e non può evolvere. Se lo stesso modello compare più volte, una sola vittoria valida ne sblocca l'identità, senza duplicare sblocchi. Il prezzo e le condizioni di vendita sono da bilanciare. Il criterio è registrato nella funzione unlockedPrebossShopCards di campaignEncounterMothers.js; collegamento allo Shop e migrazione dei 90 nuovi incontri ancora da fare. Garantire che tutte le 30 macchine siano effettivamente affrontabili nella campagna o in contenuti futuri dichiarati.
+Ogni macchina pre-boss, una volta sconfitta con tutte e tre le stelle in un singolo incontro, si sblocca per acquisto singolo nello Shop. Una vittoria da una o due stelle consente di progredire ma non sblocca l'acquisto; il giocatore può ripetere la sfida per migliorare il risultato. Non viene regalata automaticamente, non appare nei pacchetti e non può evolvere. Se lo stesso modello compare più volte, una sola vittoria da tre stelle ne sblocca l'identità, senza duplicare sblocchi. Il prezzo e le condizioni di vendita sono da bilanciare. Il criterio è registrato nella funzione unlockedPrebossShopCards di campaignEncounterMothers.js; collegamento allo Shop e migrazione dei 90 nuovi incontri ancora da fare. Garantire che tutte le 30 macchine siano effettivamente affrontabili nella campagna o in contenuti futuri dichiarati.
 
 ## Cripta delle dieci Madri e rivelazione del territorio segreto (concept approvato)
 
