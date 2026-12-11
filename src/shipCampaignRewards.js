@@ -1,4 +1,5 @@
-import {APPROVED_TEN_GUARDIAN_ROSTER,approvedTerritoryVictoryStatus} from './officialBossMotherShips.js';
+import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars} from './officialBossMotherShips.js';
+import {unlockedPrebossShopCards} from './overhaul/campaignEncounterMothers.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 // Navicelle ottenibili nella nuova campagna matematica.
 // Progressione esplicita, una carta PERMANENTE per soglia. Le vittorie ripetute
@@ -84,4 +85,24 @@ export function approvedGuardianUnlockedSupportModels(collection){
  const claims=new Set(collection?.approvedGuardianClaims||[]);
  return APPROVED_TEN_GUARDIAN_ROSTER.filter(g=>!g.designPending&&claims.has(g.bossEncounterId))
   .map(g=>APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[g.element]);
+}
+
+// Record the actual fixed-model encounter separately from historical aggregate
+// stars. One or two stars unlock progress, three in A SINGLE match unlock Shop.
+export async function recordApprovedPrebossVictory(result,storage=globalThis.localStorage){
+ const encounter=APPROVED_TEN_CAMPAIGN_ENCOUNTERS.find(e=>e.id===result?.encounterId);
+ if(!encounter||result?.mode!=='campaign'||result?.winner!=='A'||result?.enemyMotherId!==encounter.cardId||
+  !Array.isArray(result?.stars)||result.stars.length!==3||result.stars.some(s=>typeof s!=='boolean')||result.stars[0]!==true)
+  return {ok:false,reason:'unverified_encounter_victory'};
+ let firstVictory=false,newPerfect=false;
+ const collection=await updateShipCollection(current=>{
+  const old=current.approvedEncounterBestStars||{},previous=old[encounter.id]||0;
+  const best=approvedBestSingleMatchStars(previous,result.stars);
+  firstVictory=previous===0;newPerfect=previous<3&&best===3;
+  return {...current,approvedEncounterBestStars:{...old,[encounter.id]:best}};
+ },storage);
+ return {ok:true,firstVictory,newPerfect,collection,shopCards:approvedPrebossShopEntitlements(collection)};
+}
+export function approvedPrebossShopEntitlements(collection){
+ return unlockedPrebossShopCards(collection?.approvedEncounterBestStars,APPROVED_TEN_CAMPAIGN_ENCOUNTERS);
 }
