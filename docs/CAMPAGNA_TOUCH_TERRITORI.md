@@ -247,6 +247,7 @@ Entrambe le carte devono essere disponibili per la combinazione; nessun attacco 
 - Punto 28: un solo minerale universale, comune a tutti e dieci gli elementi, utilizzabile per restauri della Cripta e potenziamenti delle macchine. Non introdurre dieci minerali elementali. Nome, iconografia, modalità e quantità di acquisizione e costi da definire.
 - Punto 29: risorse separate. Crediti per acquistare carte, macchine acquistabili, mazzi e pacchetti; minerale universale per restauri delle postazioni, potenziamenti e conversioni sequenziali di rarità di Madri e Supporti. Nessun doppio costo crediti più minerale per questi miglioramenti. Importi e implementazione dei flussi da definire.
 - Punto 30: minerale ottenibile da bauli, missioni giornaliere e prima vittoria di ogni incontro della campagna; le vittorie già registrate non duplicano il premio minerale di prima vittoria. Garantire disponibilità sufficiente per il restauro e la progressione senza obbligare ad attendere la classifica o eventi speciali.
+- Punto 31: la valuta speciale guadagnabile nel gioco può essere spesa per premi esclusivi e per accelerare tempi di restauro, miglioramento e riparazione ordinaria. Nessuna accelerazione può ripristinare le Madri distrutte in un tentativo Escalation. Nessun acquisto con denaro reale al lancio. Nome, importi, fonti e catalogo dei premi da definire.
 
 ## Villaggio base — Archivio Mappe (concept approvato)
 
