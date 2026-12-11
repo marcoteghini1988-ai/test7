@@ -1,3 +1,4 @@
+import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import {escortRarity} from './fleetNext/risanestro.js';
 import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
@@ -5,7 +6,7 @@ import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
 import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
 import {campaignEncounterForSession,campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
-import {playImmediateFleetCard,isImmediateFleetCard,autoImmediateFleetAction,playImmediateFleetCharacter} from './fleetNext/combat.js';
+import {playImmediateFleetCard,isImmediateFleetCard,autoImmediateFleetAction,playImmediateFleetCharacter,playImmediateFleetComboPair} from './fleetNext/combat.js';
 import {turnLimit,chaosBlocks,hiddenMother} from './fleetNext/characterEffects.js';
 import {HydraChoice,CharacterChoices} from './CharacterControls.jsx';
 import ScoutingDraw from './ScoutingDraw.jsx';
@@ -851,6 +852,11 @@ export default function OfficialFleetBattle3D({
    selectedCardIds:chosenCards.map(i=>player.hand[i])});
   if(effectReason)return effectReason;
   if(!chosenCards.includes(index)){
+   const pendingCombo=chosenCards.length===1?ROBOT_COMBO_BY_ID[player.hand[chosenCards[0]]]:null;
+   const thisCombo=ROBOT_COMBO_BY_ID[type];
+   if(pendingCombo?.comboMode==='symbiosis'&&pendingCombo.comboMateId!==type)return 'Seleziona la metà compatibile o annulla la selezione';
+   if(thisCombo?.comboMode==='symbiosis'&&!player.hand.includes(thisCombo.comboMateId))return 'Serve la metà compatibile nella mano';
+   if(thisCombo?.comboMode==='symbiosis'&&chosenCards.length===0&&remainingPlays([index])<2)return 'Servono due giocate disponibili';
    if(chosenCards.length===1&&(isImmediateFleetCard(player.hand[chosenCards[0]])||characters[player.hand[chosenCards[0]]]))return 'Completa o annulla prima la scelta in corso';
    if(battle.sides.B.defenses?.some(d=>d.counterFamily==='D22'&&(d.untilPly==null||d.untilPly>battle.ply))&&chosenCards.some(i=>counterRestrictionCategory(card(player.hand[i]),cardRole(player.hand[i]))===counterRestrictionCategory(card(type),role)))return 'Restrizione tattica: una sola carta per categoria';
    const unlimited=player.sequentialPlayed?.includes('strategy-40')||type==='strategy-40'||chosenCards.some(i=>player.hand[i]==='strategy-40');
@@ -886,6 +892,18 @@ export default function OfficialFleetBattle3D({
   const reason=unavailable(type,index);
   if(reason){setMessage(reason);return;}
   setMessage('');
+  const combo=ROBOT_COMBO_BY_ID[type];
+  if(combo?.comboMode==='symbiosis'){
+   if(!chosenCards.length){setChosenCards([index]);setMessage('Seleziona la carta '+(card(combo.comboMateId)?.name||combo.comboMateId));return;}
+   if(chosenCards.length===1&&battle.sides.A.hand[chosenCards[0]]===combo.comboMateId){
+    const indices=[chosenCards[0],index],result=playImmediateFleetComboPair(battle,'A',indices,{},Date.now());
+    if(result.ok){showResult(result,indices);return;}
+    setChosenCards(indices);setMessage(result.reason);
+    if(/Madre nascosta/.test(result.reason))setHydraPending({immediate:true});
+    return;
+   }
+   setMessage('Completa o annulla la selezione della coppia');return;
+  }
   if(characters[type]&&chosenCards.length===0){
    const result=playImmediateFleetCharacter(battle,'A',index,{},Date.now());
    if(result.ok){showResult(result,[index]);return;}
@@ -958,7 +976,7 @@ export default function OfficialFleetBattle3D({
     escortSlot:attackTarget?.kind==='escort'?attackTarget.slot:undefined,
     machineSlot:attackTarget?.kind==='machine'?attackTarget.slot:undefined,
     moduleSlot:attackTarget?.kind==='module'?attackTarget.slot:undefined,
-    ownPartId:actualOwnVital,cards:chosenCards.length===1&&(isImmediateFleetCard(battle.sides.A.hand[chosenCards[0]])||characters[battle.sides.A.hand[chosenCards[0]]])?[]:chosenCards,strategyChoices,
+    ownPartId:actualOwnVital,cards:chosenCards.some(i=>ROBOT_COMBO_BY_ID[battle.sides.A.hand[i]]?.comboMode==='symbiosis')||chosenCards.length===1&&(isImmediateFleetCard(battle.sides.A.hand[chosenCards[0]])||characters[battle.sides.A.hand[chosenCards[0]]])?[]:chosenCards,strategyChoices,
     counterSupportId:battle.sides.A.escorts?.find(e=>e.id===counterSupportId&&e.hp>0&&!e.destroyed)?.id||battle.sides.A.escorts?.find(e=>e.hp>0&&!e.destroyed)?.id,
      nextEclipseTurn:eclipseDelay?Number(eclipseDelay):undefined,
      nextEclipseGuess:eclipseGuess?Number(eclipseGuess):undefined,
@@ -1056,6 +1074,12 @@ export default function OfficialFleetBattle3D({
    if(nextTarget)setSelectedVital(nextTarget.id);
  }
  function commitPendingImmediate(options={}){
+  if(chosenCards.length===2&&chosenCards.every(i=>ROBOT_COMBO_BY_ID[battle.sides.A.hand[i]]?.comboMode==='symbiosis')&&!resolutionInProgress.current){
+   pendingImmediateOrder.current={...pendingImmediateOrder.current,...options};
+   const result=playImmediateFleetComboPair(battle,'A',chosenCards,pendingImmediateOrder.current,Date.now());
+   if(!result.ok){if(/Madre nascosta/.test(result.reason))setHydraPending({immediate:true});setMessage(result.reason);return false;}
+   pendingImmediateOrder.current={};showResult(result,chosenCards);return true;
+  }
   if(chosenCards.length!==1||resolutionInProgress.current)return false;
   const index=chosenCards[0],id=battle.sides.A.hand[index];
   if(!isImmediateFleetCard(id)&&!characters[id])return false;
@@ -1066,7 +1090,7 @@ export default function OfficialFleetBattle3D({
  }
  function chooseImmediateTarget(target){
   setSelectedTarget(target);
-  if(chosenCards.length===1&&card(battle.sides.A.hand[chosenCards[0]])?.effectSpec?.type==='deployMachine')
+  if(chosenCards.length===2&&chosenCards.every(i=>ROBOT_COMBO_BY_ID[battle.sides.A.hand[i]]?.comboMode==='symbiosis')||chosenCards.length===1&&card(battle.sides.A.hand[chosenCards[0]])?.effectSpec?.type==='deployMachine')
    commitPendingImmediate({targetKind:target.kind,targetId:target.id});
  }
  function requestPreparedResolution(endTurn=false){
