@@ -19,8 +19,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+        id: install
       - run: npm run preflight
       - run: npm run verify:logic
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       # Le fixture storiche sono ancora in riallineamento: verifica comunque
       # la compilazione della UI, indipendentemente dall'esito dei test logici.
       - run: npm run build
