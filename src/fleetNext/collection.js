@@ -1,4 +1,4 @@
-import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission} from '../overhaul/villageProgression.js';
+import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
@@ -159,6 +159,17 @@ export function saveApprovedDailyMissionResult(battle,initialSupportCount,storag
 }
 export function redeemApprovedDailyMission(id,storage=globalThis.localStorage){
  const result=claimApprovedDailyMission(readFleetInventory(storage),id);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function saveApprovedMotherBattleResult(outcome,storage=globalThis.localStorage){
+ const result=recordApprovedMotherBattle(readFleetInventory(storage),outcome);
+ if(!result.ok||result.ignored||result.duplicate)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function redeemApprovedRepairUnit(instanceId,storage=globalThis.localStorage){
+ const result=spendApprovedRepairUnit(readFleetInventory(storage),instanceId);
  if(!result.ok)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
