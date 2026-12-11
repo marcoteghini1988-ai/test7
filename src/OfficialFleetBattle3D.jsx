@@ -1,3 +1,5 @@
+import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
+import {recordApprovedPrebossVictory,claimApprovedGuardianVictory} from './shipCampaignRewards.js';
 import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import {escortRarity} from './fleetNext/risanestro.js';
@@ -129,24 +131,27 @@ function findMother(ships){
  const equipped=ships.loadout.map(id=>ships.cards.find(c=>c.instanceId===id)).find(Boolean);
  return equipped||available.get(selectedId)||ships.cards[0]||null;
 }
-function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
+function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId=null}){
  try{
   const ships=readShipCollection(),inventory=readFleetInventory(),
    supportCollection=readSupportCollection();
   const owned=findMother(ships);
   if(!owned)throw new Error('Nessuna Macchina Madre posseduta.');
-  const boss=officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
-   sectorLevel:bossSectorLevel});
+  const approved=approvedEncounterId?approvedCampaignEncounterForBattle(approvedEncounterId,ships.approvedEncounterBestStars):null;
+  if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
+  if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
+  const boss=!approved?officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
+   sectorLevel:bossSectorLevel}):null;
   const early=officialEarlyCampaignRivalShip({mode,sectorNumber,planetId:bossPlanetId});
   const campaignMother=['campaign','adventure'].includes(mode)?
    campaignFleetShipId({planetId:boss?.planetId??bossPlanetId,sectorNumber}):null;
   const playerRarity=owned.rarita||nativeMotherRarity(owned.shipId);
   const playerLevel=combatLevelForRarity(owned.shipId,playerRarity);
-  const npc=!boss?campaignEncounterForSession({mode,sectorNumber,planetId:bossPlanetId,sectorLevel:bossSectorLevel}):null;
-  const motherEnemy=npc?.id||campaignMother||boss?.motherShipId||early||
+  const npc=approved?(approved.kind==='preboss'?campaignEncounterMotherById(approved.motherId):null):!boss?campaignEncounterForSession({mode,sectorNumber,planetId:bossPlanetId,sectorLevel:bossSectorLevel}):null;
+  const motherEnemy=approved?.motherId||npc?.id||campaignMother||boss?.motherShipId||early||
    chooseCampaignMotherRival(owned.shipId,playerLevel,sectorNumber,bossPlanetId,bossSectorLevel).shipId;
   const stageRarity=rarityUnlockedAtSector(sectorNumber);
-  const rivalRarity=npc?.rarity||SHIP_RARITIES[Math.max(rarityIndex(stageRarity),
+  const rivalRarity=approved?(approved.kind==='preboss'?approved.rarity:nativeMotherRarity(approved.motherId)):npc?.rarity||SHIP_RARITIES[Math.max(rarityIndex(stageRarity),
    rarityIndex(nativeMotherRarity(motherEnemy)))];
   const levelEnemy=combatLevelForRarity(motherEnemy,rivalRarity);
   // Il mazzo resta di massimo 40 carte; le vecchie esclusive sono sospese.
@@ -163,11 +168,11 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel}){
    supportRosterA:supportRoster,supportRosterB:rivalRoster,scoutingPlayer:'A',
    preparedFusionsA:prepareFusionPlans(supportCollection,playerDeck.baseDeck,inventory,readPreparedFusion()),fusionUnlockedA:unlockedLegendaryModels(supportCollection),
    upgradesA:inventory.exclusiveUpgrades,
-   mode,bossName:boss?.name||null,bossId:boss?.planetId??null,planetId:bossPlanetId,
+   mode,bossName:approved?.kind==='boss'?approved.name:boss?.name||null,bossId:approved?.kind==='boss'?approved.planetId:boss?.planetId??null,planetId:approved?.planetId??bossPlanetId,
    sectorNumber,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
    strategicNoDeterioration:true
-  }),error:''};
+  }),approvedEncounterId:approved?.id||null,error:''};
  }catch(e){return {battle:null,error:e?.message||'Battaglia non disponibile'};}
 }
 // Questa è esattamente la formazione spaziale 3D precedente:
@@ -602,10 +607,10 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false
+ bossPlanetId=null,bossSectorLevel=null,approvedEncounterId=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false
 }){
  useCardTextLocale();
- const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel};
+ const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId};
  useEffect(()=>{preloadProjectileViews();},[]);
  const newSession=()=>initialBattle?{battle:releaseFleetTurnAfterEffects(
   structuredClone(initialBattle),Date.now()),error:''}:startSession(opts);
@@ -1112,7 +1117,18 @@ export default function OfficialFleetBattle3D({
   submitting.current=true;setBusy(true);
   try{
    const won=battle.winner==='A';
-   if(won&&gameMode!=='pvp'){
+   if(won&&session.approvedEncounterId){
+    const current=readShipCollection();
+    const approved=approvedCampaignEncounterForBattle(session.approvedEncounterId,current.approvedEncounterBestStars);
+    if(!approved||battle.sides.B.ships[0].id!==approved.motherId)throw Error('Identità dell’incontro non verificata');
+    if(approved.kind==='preboss'){
+     const saved=await recordApprovedPrebossVictory({mode:'campaign',winner:'A',encounterId:approved.id,enemyMotherId:battle.sides.B.ships[0].id,stars:approvedCampaignBattleStars(battle)});
+     if(!saved.ok)throw Error(saved.reason);
+    }else{
+     const saved=await claimApprovedGuardianVictory({mode:'campaign',winner:'A',encounterId:approved.id,motherId:battle.sides.B.ships[0].id},current.approvedEncounterBestStars);
+     if(!saved.granted&&saved.reason!=='already_claimed')throw Error(saved.reason);
+    }
+   }else if(won&&gameMode!=='pvp'){
     await claimOfficialLiveVictoryRewards({
      winner:'player',mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel});
     const inventory=readFleetInventory();
@@ -1136,7 +1152,8 @@ export default function OfficialFleetBattle3D({
     turnsElapsed:battle.round,
     activeTimeElapsedMs:Math.max(0,Date.now()-battle.startedAtMs),
     remainingHpPct:health,isPvP:gameMode==='pvp',
-    starsEarned:[won,won&&health>=.65,won&&health>=.9],
+    starsEarned:session.approvedEncounterId?approvedCampaignBattleStars(battle):[won,won&&health>=.65,won&&health>=.9],
+    approvedEncounterId:session.approvedEncounterId||null,
     matchStats:{
      turnsElapsed:battle.round,sectorNumber,
      damageDealt:modern?op.ships[0].maxHp-op.ships[0].hp:op.ships[0].parts.reduce((sum,p)=>sum+p.maxHp-p.hp,0),
