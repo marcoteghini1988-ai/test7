@@ -78,7 +78,7 @@ if(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.length!==90||
  throw Error('Campagna approvata: 90 incontri e 30 macchine native obbligatori');
 
 // Reward policy; amounts for each encounter await final economy balancing.
-export const APPROVED_CAMPAIGN_VICTORY_REWARDS=Object.freeze({repeatCredits:'reduced',repeatExperience:'reduced',repeatUniqueRewards:false,newMilestoneRewards:true,defeatExperience:'small',defeatCredits:0,defeatOtherRewards:false});
+export const APPROVED_CAMPAIGN_VICTORY_REWARDS=Object.freeze({firstVictoryMineral:true,repeatVictoryMineral:false,repeatCredits:'reduced',repeatExperience:'reduced',repeatUniqueRewards:false,newMilestoneRewards:true,defeatExperience:'small',defeatCredits:0,defeatOtherRewards:false});
 
 // Campaign progression counts verified, distinct encounter victories, never the
 // largest sector index; this allows branching paths without premature boss unlock.
