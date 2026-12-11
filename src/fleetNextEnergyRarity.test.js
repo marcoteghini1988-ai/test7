@@ -54,29 +54,13 @@ test('40 Carte Energia: 10 elementi, quattro rarità e cariche 1-2-3-4',()=>{
  }
 });
 
-test('Rarità Energia evolvono solo con tre copie identiche, senza spendere Crediti',()=>{
- assert.equal(CARD_RARITY_EVOLUTION_RULE.requiredCopies,3);
- assert.equal(CARD_RARITY_EVOLUTION_RULE.consumedCopies,2);
- let inv={...createFleetInventory(),owned:{'energy-cryogenic':3,'energy-plasma':3},credits:123};
- for(const [from,to] of [
-  ['energy-cryogenic','energy-cryogenic-r'],
-  ['energy-cryogenic-r','energy-cryogenic-e'],
-  ['energy-cryogenic-e','energy-cryogenic-l']]){
-  const source={...inv,owned:{...inv.owned,[from]:3}};
-  const evolved=evolveNextEnergyWithDuplicates(source,from);
-  assert.equal(evolved.ok,true,evolved.reason);
-  assert.equal(evolved.destinationId,to);
-  assert.equal(evolved.inventory.owned[from],1);
-  assert.equal(evolved.inventory.owned[to],1);
-  assert.equal(evolved.inventory.credits,123);
-  assert.equal(source.owned[from],3,'non mutare l inventario originale');
-  inv=evolved.inventory;
- }
- assert.equal(evolveNextEnergyWithDuplicates(inv,'energy-cryogenic-l').ok,false);
- assert.equal(evolveNextEnergyWithDuplicates({...inv,owned:{'energy-plasma':2,
-  'energy-cryogenic':1}},'energy-plasma').ok,false,
-  'copie di elementi diversi non contano');
- assert.equal(evolveNextEnergyWithDuplicates(inv,'energy-ghost').ok,false);
+test('Le rarità Energia si raccolgono direttamente, senza consumare copie',()=>{
+ assert.equal(CARD_RARITY_EVOLUTION_RULE.enabled,false);
+ assert.equal(CARD_RARITY_EVOLUTION_RULE.consumedCopies,0);
+ const inventory={...createFleetInventory(),owned:{'energy-cryogenic':3,'energy-plasma':3},credits:123};
+ const before=structuredClone(inventory);
+ assert.equal(evolveNextEnergyWithDuplicates(inventory,'energy-cryogenic').ok,false);
+ assert.deepEqual(inventory,before);
 });
 
 test('Una Energia Leggendaria ottenuta direttamente è equipaggiabile ma senza Shop provvisorio',()=>{
