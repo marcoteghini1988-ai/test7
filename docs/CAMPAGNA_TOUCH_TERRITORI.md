@@ -200,7 +200,7 @@ Entrambe le carte devono essere disponibili per la combinazione; nessun attacco 
 - Grafica originale: 40 fronti distinti secondo procedimento ufficiale, simboli e cornici esistenti; 20 animazioni combinate e gli attacchi individuali delle sinergiche. Non spacciare prototipi procedurali per asset finiti. Valori numerici, effetti precisi, durata, acquisizione, compatibilità con affinità, difese, slot e collaudo da approvare.
 - Nessuna modifica alle carte Robot Attack già approvate; non creare evoluzione permanente o nuove carte al di fuori delle due rarità.
 
-**Stato:** elenco di 40 carte progettato, in attesa di approvazione individuale; non ancora creati fronti, modelli, effetti o regole eseguibili.
+**Stato (11 dicembre):** il giocatore ha autorizzato la creazione e integrazione delle 40 carte senza aspettare la grafica. Registro codice [robotComboCards.js](../src/fleetNext/robotComboCards.js) collegato alla risoluzione degli ID nel catalogo ufficiale, con i valori numerici provvisori, i 20 effetti dettagliati e il pianificatore della combinazione; [test del registro](../src/robotComboCards.test.js). Le nuove carte restano `playable:false` finché non sono collegati e collaudati il motore reale, i flussi immediate/timeout/IA e gli effetti. Non dichiarare la partita funzionante sulla sola base del pianificatore. Fronti, modelli e animazioni originali rinviati al ripristino dei limiti.
 
 ## Villaggio base — Shop e Hangar (criteri approvati)
 
