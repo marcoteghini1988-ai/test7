@@ -788,7 +788,13 @@ export function validateFleetTurn(b,who,order){
   return 'Colpo Titano prenotato: resta spazio per due altre carte in questo turno';
  const chosen=indices.map(i=>card(side.hand[i]));
  if(chosen.some(c=>!c))return 'Carta non riconosciuta';
- for(const c of chosen.filter(c=>c.comboMode==='symbiosis'))if(!chosen.some(m=>m.id===c.comboMateId))return 'Robot Combo simbiotica: seleziona entrambe le carte';
+ for(const c of chosen.filter(c=>c.comboMode==='symbiosis')){
+  if(!chosen.some(m=>m.id===c.comboMateId))return 'Robot Combo simbiotica: seleziona entrambe le carte';
+  if(order.pass)return 'Robot Combo simbiotica: conferma un bersaglio prima di passare';
+  const pair=robotComboPairFor(c.id),foe=b.sides[other(who)],target=selectedEnemyTarget(foe,order,b.ply);
+  if(pair.effect==='disableSupport'&&target?.kind!=='escort')return 'La coppia richiede un Supporto avversario operativo';
+  if(pair.effect==='mother'&&(target?.kind!=='part'||protectingFleetUnits(foe,b.ply).length))return 'La coppia richiede la Madre non protetta';
+ }
  const inheritChoice=order?.strategyChoices?.['strategy-inherit-robot-turns']?.machine;
  if(chosen.some(c=>c.id==='strategy-inherit-robot-turns')&&inheritChoice&&!strategyInheritanceTargets(b,who).some(m=>m.id===inheritChoice))return 'Scegli un Robot Attack proprio attivo nello slot';
  if(chosen.filter(c=>c.effectSpec?.family==='D08').length>1)return 'Scegli un solo Rifugio di marea per turno';
