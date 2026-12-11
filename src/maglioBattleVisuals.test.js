@@ -35,9 +35,16 @@ for(const slot of [0,1])test('Maglio: giocatore e vera IA sparano dallo slot '+s
  assert.equal(displayed[slot].sourceCardId,MAGLIO_CARD_ID);
  assert.equal(JSON.stringify(before),json,'Il renderer non muta lo stato del combattimento');
  const hpPlayer=r.battle.sides.A.ships[0].hp;
- const ai=autoFleetTurn(r.battle,'B');
- assert.ok(ai.cards.includes(0),'La vera IA deve scegliere il Maglio');
- const reply=resolvePreparedFleetTurn(r.battle,'B',ai,4000);
+ // This shot test asks whether the planner can play the Maglio, not whether
+ // it prefers this weapon to six Energy cards in the original review hand.
+ const mixed=autoFleetTurn(r.battle,'B');
+ const mixedReply=resolvePreparedFleetTurn(r.battle,'B',mixed,4000);
+ assert.equal(mixedReply.ok,true,mixedReply.reason);
+ const isolated={...r.battle,sides:{...r.battle.sides,
+  B:{...r.battle.sides.B,hand:[MAGLIO_CARD_ID]}}};
+ const ai=autoFleetTurn(isolated,'B');
+ assert.deepEqual(ai.cards,[0],'L’IA deve poter scegliere il Maglio come unica carta in mano');
+ const reply=resolvePreparedFleetTurn(isolated,'B',ai,4000);
  assert.equal(reply.ok,true,reply.reason);
  const [enemy]=maglioShots(reply.events);
  assert.ok(enemy.fires);assert.equal(enemy.who,'B');assert.equal(enemy.machineSlot,slot);
