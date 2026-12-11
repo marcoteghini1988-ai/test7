@@ -1,3 +1,4 @@
+import {normalizeApprovedMachineEvolution} from '../overhaul/progressionBalance.js';
 import {approvedVillageView} from '../overhaul/villageProgression.js';
 // Inventario e schieramento dei supporti, INDIPENDENTI dai livelli delle madri.
 // Non modifica e non migra il salvataggio delle 12 madri o delle loro 120 carte.
@@ -16,12 +17,12 @@ export function createSupportCollection(){
  return {schemaVersion:SUPPORT_COLLECTION_SCHEMA,serial:0,owned:[],
   unlockedSlots:0,claimedMilestones:[],equipped:[null,null]};
 }
-export function normalizeSupportCollection(input){
+export function normalizeSupportCollection(input,now=Date.now()){
  if(input==null)return createSupportCollection();
  if(typeof input!=='object'||Array.isArray(input)||
   input.schemaVersion!==SUPPORT_COLLECTION_SCHEMA)
   throw Error('Versione inventario supporti non compatibile');
- const owned=[],used=new Set();
+ const owned=[],used=new Set(),evolved=[];
  for(const unit of Array.isArray(input.owned)?input.owned:[]){
   if(owned.length===MAX_OWNED_SUPPORT_INSTANCES)break;
   if(!validId(unit?.instanceId)||!supportDefinition(unit?.supportId)||
@@ -35,8 +36,11 @@ export function normalizeSupportCollection(input){
    unit.level>=2?'Rara':minimum;
   const proposed=isShipRarity(unit.rarita)?unit.rarita:historical;
   const rarita=rarityIndex(proposed)>=rarityIndex(minimum)?proposed:minimum;
+  const job=normalizeApprovedMachineEvolution(unit.evolution,rarita);
+  const completed=job&&now>=job.readyAt;
+  if(completed)evolved.push(unit.supportId+':'+job.from);
   owned.push({instanceId:unit.instanceId,supportId:unit.supportId,
-   level:boundedSupportLevel(unit.level),rarita});
+   level:boundedSupportLevel(unit.level),rarita:completed?job.to:rarita,...(job&&!completed?{evolution:job}:{})});
  }
  const slots=Number.isInteger(input.unlockedSlots)?
   Math.max(0,Math.min(SUPPORT_ACTIVE_SLOTS,input.unlockedSlots)):0;
@@ -51,12 +55,12 @@ export function normalizeSupportCollection(input){
  const normalized={schemaVersion:SUPPORT_COLLECTION_SCHEMA,
   serial:Math.max(Number.isSafeInteger(input.serial)&&input.serial>=0?input.serial:0,
    owned.length),owned,unlockedSlots:slots,claimedMilestones,equipped};
- if(Array.isArray(input.discoveredRarities))normalized.discoveredRarities=[...new Set(input.discoveredRarities.filter(validId))];
+ if(Array.isArray(input.discoveredRarities)||evolved.length)normalized.discoveredRarities=[...new Set([...(Array.isArray(input.discoveredRarities)?input.discoveredRarities:[]).filter(validId),...evolved])];
  return normalized;
 }
-export function readSupportCollection(storage=globalThis.localStorage){
+export function readSupportCollection(storage=globalThis.localStorage,now=Date.now()){
  const raw=storage?.getItem(SUPPORT_COLLECTION_KEY);
- return normalizeSupportCollection(raw?JSON.parse(raw):null);
+ return normalizeSupportCollection(raw?JSON.parse(raw):null,now);
 }
 export function writeSupportCollection(collection,storage=globalThis.localStorage){
  const value=normalizeSupportCollection(collection);
@@ -103,6 +107,7 @@ export function evolveSupportWithDuplicates(collection,instanceId){
  const current=normalizeSupportCollection(collection);
  const chosen=current.owned.find(x=>x.instanceId===instanceId);
  if(!chosen)throw Error('Navicella di supporto non posseduta');
+ if(chosen.evolution)throw Error('Evoluzione già in corso');
  const next=nextShipRarity(chosen.rarita);
  if(!next)throw Error('Navicella già Leggendaria');
  const matching=current.owned.filter(x=>x.supportId===chosen.supportId&&
@@ -122,6 +127,7 @@ export function planSupportRarityConversion(collection,instanceId,shopRarity){
  const current=normalizeSupportCollection(collection);
  const chosen=current.owned.find(c=>c.instanceId===instanceId);
  if(!chosen)return {ok:false,reason:'Supporto non posseduto'};
+ if(chosen.evolution)return {ok:false,reason:'Evoluzione già in corso'};
  const next=nextShipRarity(chosen.rarita);
  if(!next)return {ok:false,reason:'Il Supporto è già Leggendario'};
  if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(next))
