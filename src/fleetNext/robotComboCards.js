@@ -37,8 +37,8 @@ export const ROBOT_COMBO_CARDS=freeze(ROBOT_COMBO_PAIRS.flatMap(p=>p.cards.map((
  id:c.id,name:c.name,nome:c.name,elementId:c.elementId,
  rarita:p.rarity,rarity:p.rarity,category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',kind:'support',
  nativeFace:true,visualPending:true,acquisitionPending:true,balancePending:true,
- // Keep disabled until the authoritative battle transaction and its tests are attached.
- playable:false,comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,
+ // Gameplay validated in the authoritative HP engine; art and acquisition remain pending.
+ playable:true,comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,
  maxCopiesPerDeck:p.rarity==='Epica'?3:2,
  effectProposed:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Play the matching card in the same own turn for the combo bonus. ':'No solo attack. Requires the matching card in the same action. ')+'Combo '+p.name+': '+p.description,
  effectSpec:freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',elementId:c.elementId,durationTurns:1,
