@@ -1,4 +1,4 @@
-import {discoverApprovedSpecialChest,openApprovedSpecialChest} from '../overhaul/campaignTreasures.js';
+import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
 import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
@@ -183,5 +183,21 @@ export function saveApprovedSpecialChestDiscovery(collection,chestId,encounterId
 export function redeemApprovedSpecialChest(collection,chestId,playerLevel=1,storage=globalThis.localStorage){
  const result=openApprovedSpecialChest(readFleetInventory(storage),collection,chestId,{playerLevel});
  if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function saveApprovedNormalChestDiscovery(collection,chestId,encounterId,storage=globalThis.localStorage){
+ const result=discoverApprovedNormalChest(readFleetInventory(storage),collection,chestId,encounterId);
+ if(!result.ok||result.alreadyDiscovered)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function redeemApprovedNormalChest(collection,chestId,playerLevel=1,storage=globalThis.localStorage){
+ const result=openApprovedNormalChest(readFleetInventory(storage),collection,chestId,{playerLevel});
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function saveApprovedTerritorySecret(collection,secretId,encounterId,storage=globalThis.localStorage){
+ const result=discoverApprovedTerritorySecret(readFleetInventory(storage),collection,secretId,encounterId);
+ if(!result.ok||result.alreadyDiscovered)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
