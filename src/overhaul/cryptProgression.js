@@ -1,16 +1,19 @@
 import {APPROVED_TEN_GUARDIAN_ROSTER,approvedCryptProgress} from '../officialBossMotherShips.js';
 import {normalizeApprovedVillage} from './villageProgression.js';
 
-// Candidate mineral/time schedule only; final economy balancing is point 7.
-export const APPROVED_CRYPT_RESTORATION_CANDIDATES=Object.freeze([
- [5,2],[8,4],[11,6],[15,10],[20,15],[26,20],[33,30],[42,40],[52,50],[65,60]
-].map(([minerals,minutes])=>Object.freeze({minerals,minutes})));
+// The first pedestal starts ready. The nine paid jobs run from 3 h to 7 d,
+// evenly spaced and rounded to the nearest hour. Mineral costs remain candidates.
+export const APPROVED_CRYPT_RESTORATION_HOURS=Object.freeze([0,3,24,44,65,86,106,127,147,168]);
+export const APPROVED_CRYPT_RESTORATION_CANDIDATES=Object.freeze(
+ [0,8,11,15,20,26,33,42,52,65].map((minerals,i)=>
+  Object.freeze({minerals,minutes:60*APPROVED_CRYPT_RESTORATION_HOURS[i]})));
+
 export function approvedCryptView(inventory,collection,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),claims=new Set(collection?.approvedGuardianClaims||[]);
- const records=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map(g=>{
+ const records=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map((g,index)=>{
   const owned=(collection?.cards||[]).some(c=>c.shipId===g.motherId);
   const state=village.cryptStations[g.element]||{restored:false,motherPlaced:false,job:null};
-  return [g.element,{...state,bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned}];
+  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned}];
  }));
  const progress=approvedCryptProgress(records);
  return {...progress,portalRevealed:progress.secretTerritoryUnlocked&&village.cryptPortalRevealed,
