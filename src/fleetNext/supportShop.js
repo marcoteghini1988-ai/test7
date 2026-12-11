@@ -1,3 +1,4 @@
+import {approvedMineralConversionCost} from '../overhaul/progressionBalance.js';
 import {readShipCollection} from '../shipCollection.js';
 import {approvedGuardianUnlockedSupportModels} from '../shipCampaignRewards.js';
 // Negozio tecnico navicelle di supporto (13 modelli), SENZA nuove valute.
@@ -147,7 +148,7 @@ export function purchaseApprovedSupportConversion(instanceId,shopRarity,storage=
   const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
   const {support,fleet}=readBoth(storage),quote=planSupportRarityConversion(support,instanceId,shopRarity);
   if(!quote.ok)return quote;
-  const price=rarityEvolutionCost('support',quote.to);
+  const price=approvedMineralConversionCost('support',quote.to);
   if(!Number.isInteger(price)||price<1)return failure('Costo da definire');
   if(fleet.minerals<price)return failure('Minerale insufficiente');
   const wallet={...fleet,minerals:fleet.minerals-price};
