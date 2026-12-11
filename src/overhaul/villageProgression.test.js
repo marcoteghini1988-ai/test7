@@ -611,3 +611,14 @@ test('Losing three distinct Mothers ends only that Escalation attempt, restart r
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
  assert.match(home,/gameMode="escalation"/);assert.match(battle,/approvedEscalationBattleContext\(/);assert.match(battle,/ensureEscalationSettlement\(/);
 });
+
+test('Card album includes earned Legendary Guardians and a separately concealed Mythic code service',()=>{
+ assert.ok(!APPROVED_ESCALATION_REWARD_IDS.includes('strategy-guardian-combo-convergence'));
+ const album=readFileSync(new URL('../ShipCollectionPanels.jsx',import.meta.url),'utf8');
+ const book=readFileSync(new URL('./CollectionBook.jsx',import.meta.url),'utf8');
+ assert.match(album,/GUARDIAN_COMBO_CARDS.filter\(x=>!x.mythic\)/);
+ assert.match(album,/includeMystery mysteryEntry=\{mysteryEntry\}/);
+ assert.match(album,/onRedeemMythic\(mythicCode.trim\(\)\)/);
+ assert.match(album,/typeof onRedeemMythic!=='function'/);
+ assert.match(book,/data-mystery-entry=\{mysteryEntry\?\.owned>0\?'revealed':'concealed'\}/);
+});
