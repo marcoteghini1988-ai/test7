@@ -33,7 +33,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -374,4 +374,13 @@ export function recordApprovedDailyMissionStars(inventory,stars,finishedAt,now=D
  if(state.day!==dailyKey(now)||dailyKey(finishedAt)!==state.day)return {ok:true,inventory,expired:true};
  const completed=APPROVED_DAILY_MISSIONS.filter((m,i)=>state.completed.includes(m.id)||stars[i]).map(m=>m.id);
  return {ok:true,inventory:{...inventory,village:{...village,dailyMissions:{...state,completed}}}};
+}
+
+function normalizeApprovedCryptStations(raw,now){
+ return Object.fromEntries(Object.entries(raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}).filter(([element])=>/^[a-z]+$/.test(element)&&element.length<=20).map(([element,state])=>{
+  const job=state?.job,validJob=job&&timestamp(job.startedAt)&&timestamp(job.readyAt)&&job.readyAt>job.startedAt;
+  const restored=state?.restored===true||validJob&&now>=job.readyAt;
+  return [element,{restored:Boolean(restored),motherPlaced:Boolean(restored&&state?.motherPlaced===true),
+   job:!restored&&validJob?{startedAt:job.startedAt,readyAt:job.readyAt}:null}];
+ }));
 }
