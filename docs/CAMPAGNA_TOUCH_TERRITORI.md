@@ -111,7 +111,7 @@ Approvata progressione mista graduale: Comuni all'inizio, poi Rare, infine Epich
 
 ### Ricompensa e conversione delle Madri (approvato)
 
-Il boss sconfitto assegna la sua Madre nella rarità base nativa prevista dal catalogo. Niente pacchetti di Madri e niente necessità di raccogliere copie uguali. Una volta posseduta, il giocatore acquista la conversione alla rarità immediatamente successiva nello Shop, dopo aver sbloccato il relativo livello. Non si può saltare un grado. Il costo in Crediti e/o minerali e le eventuali offerte giornaliere scontate si definiranno durante il bilanciamento. La conversione sostituisce la rarità della stessa istanza, non crea una seconda Madre: la rarità precedente resta registrata come scoperta nell'Album. I progressi e l'assetto non si azzerano. Il [pianificatore della conversione](../src/shipCollection.js) è registrato nel codice; pagamento atomico, UI Shop e sostituzione dei vecchi flussi a copie sono ancora da collegare dopo la definizione dell'economia. Per le altre carte resta la regola di acquisizione diretta delle rarità, senza crafting a copie.
+Il boss sconfitto assegna la sua Madre nella rarità base nativa prevista dal catalogo. Niente pacchetti di Madri e niente necessità di raccogliere copie uguali. Una volta posseduta, il giocatore acquista la conversione alla rarità immediatamente successiva nello Shop, dopo aver sbloccato il relativo livello. Non si può saltare un grado. Il costo in Crediti e/o minerale universale e le eventuali offerte giornaliere scontate si definiranno durante il bilanciamento. La conversione sostituisce la rarità della stessa istanza, non crea una seconda Madre: la rarità precedente resta registrata come scoperta nell'Album. I progressi e l'assetto non si azzerano. Il [pianificatore della conversione](../src/shipCollection.js) è registrato nel codice; pagamento atomico, UI Shop e sostituzione dei vecchi flussi a copie sono ancora da collegare dopo la definizione dell'economia. Per le altre carte resta la regola di acquisizione diretta delle rarità, senza crafting a copie.
 
 ### Supporti e acquisizione (approvato)
 
@@ -242,6 +242,10 @@ Entrambe le carte devono essere disponibili per la combinazione; nessun attacco 
 
 **Stato:** regola approvata; nome, tempi, costi, disponibilità iniziale e interazione con modalità competitive da rifinire.
 
+## Economia — risorse (criteri approvati)
+
+- Punto 28: un solo minerale universale, comune a tutti e dieci gli elementi, utilizzabile per restauri della Cripta e potenziamenti delle macchine. Non introdurre dieci minerali elementali. Nome, iconografia, modalità e quantità di acquisizione e costi da definire.
+
 ## Villaggio base — Archivio Mappe (concept approvato)
 
 - La voce Mappa diventa una sezione Mappe, archivio di pergamene. La prima, Mappa della Campagna, è disponibile dall'inizio e mostra esclusivamente i dieci territori principali; il tap apre la destinazione se sbloccata. L'undicesima area non deve essere anticipata.
@@ -262,5 +266,5 @@ Le decisioni sopra sono approvate e documentate su main, non dichiarate già imp
 - [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, frammenti delle mappe Mitica/Tesori/Chiavi e bauli normali/speciali; collegamento alla battaglia esistente.
 - [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
 - [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
-- [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerali, massimo quattro unità di riparazione e tempi delle Madri, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
+- [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerale universale, massimo quattro unità di riparazione e tempi delle Madri, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
 - [ ] 8. Collaudo completo del main: controlli automatici, regole e flussi, prove visuali originali, audio, touch e prestazioni su mobile, multiplayer e pubblicazione. Non dichiarare il gioco finito prima del collaudo.
