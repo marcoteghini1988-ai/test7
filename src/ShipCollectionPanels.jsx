@@ -317,6 +317,14 @@ export function ApprovedMachineAlbum({onRedeemMythic}={}){
 function ApprovedCardShopOffers({shopRarity}){
  const [revision,refresh]=useState(0),[rarity,setRarity]=useState('Comune'),[category,setCategory]=useState('Robot Attack'),[notice,setNotice]=useState(''),[targetSlot,setTargetSlot]=useState(0);
  const fleet=readFleetInventory(),view=approvedVillageView(fleet);
+ useEffect(()=>{
+  let timer;
+  const refreshAtReset=()=>{
+   const now=new Date(),next=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1);
+   timer=setTimeout(()=>{refresh(v=>v+1);refreshAtReset();},Math.max(1,next-now));
+  };
+  refreshAtReset();return ()=>clearTimeout(timer);
+ },[]);
  const available=approvedOrdinaryPackPool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
  function commit(quote){
   if(!quote.ok){setNotice(quote.reason);return;}
@@ -333,7 +341,7 @@ function ApprovedCardShopOffers({shopRarity}){
    {APPROVED_SHOP_PACKS.filter(pack=>pack.kind===kind).map(pack=>{
     const offer=quoteApprovedShopPack(fleet,pack.id,shopRarity),groups=Object.entries(pack.slots.reduce((counts,r)=>({...counts,[r]:(counts[r]||0)+1}),{}));
     return <article key={pack.id}><b>{pack.rarity}{kind==='mixed'?' · Misto':''}</b>
-     <p>{groups.map(([r,n])=>n+' '+r).join(' + ')} · carte casuali · {pack.price} Crediti</p>
+     <p>{groups.map(([r,n])=>n+' '+r).join(' + ')} · carte casuali · {pack.price} Crediti{pack.dailyLimit?' · 1 al giorno':''}</p>
      <button type="button" disabled={!offer.ok} onClick={()=>buyPack(pack.id)}>{offer.ok?'APRI PACCHETTO':offer.reason}</button>
     </article>;
    })}
