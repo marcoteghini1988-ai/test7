@@ -6,7 +6,8 @@ import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 import './ApprovedVillageHome.css';
 // The real App has one Home entry. Activation remains gated until the actual
 // authored village, new map and both unreleased machines have been approved.
-export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&false);
+const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
+export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&APPROVED_TERRITORY_NAVIGATION_READY);
 const allowed=new Set(['album','hangar','arena','shop','events','crypt']);
 const labels={assetto:'Assetto',album:'Album',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
