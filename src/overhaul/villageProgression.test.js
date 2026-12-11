@@ -7,7 +7,7 @@ import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '..
 import {grantStarterDeck} from './starterDecks.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
-import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile} from './campaignTreasures.js';
+import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
@@ -454,4 +454,51 @@ test('Finished campaign journal survives closing before reward settlement and re
  assert.match(source,/await ensureApprovedFinishedSettlement\(\)/);
  const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
  assert.match(home,/flushApprovedFinishedCampaignResults\(\)/);
+});
+
+test('Normal chests open without keys only once and can grant a fixed map puzzle fragment',()=>{
+ const now=Date.now(),region=APPROVED_TERRITORY_LAYOUTS[0],collection={approvedEncounterBestStars:Object.fromEntries(region.nodes.map(n=>[n.id,1])),approvedGuardianClaims:[]};
+ const chest=APPROVED_NORMAL_CAMPAIGN_CHESTS.find(c=>c.element===region.element&&c.rewardKind==='pack');
+ let inv=funded();
+ assert.equal(APPROVED_NORMAL_CAMPAIGN_CHESTS.length,20);
+ assert.equal(openApprovedNormalChest(inv,collection,chest.chestId,{now,playerLevel:1}).reason,'not_discovered');
+ inv=discoverApprovedNormalChest(inv,collection,chest.chestId,chest.discoveryEncounterId,now).inventory;
+ const opened=openApprovedNormalChest(inv,collection,chest.chestId,{now,playerLevel:99,random:()=>.99});
+ assert.ok(opened.ok);assert.ok(opened.rewards.cards.every(id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita==='Comune'));
+ assert.equal(opened.rewards.fragments.length,1);
+ assert.ok(approvedNormalChestStatus(opened.inventory,collection,now).find(c=>c.chestId===chest.chestId).opened);
+ assert.equal(openApprovedNormalChest(opened.inventory,collection,chest.chestId,{now}).reason,'already_opened');
+});
+test('Three fixed map puzzles require every fragment, mixed sources, no Mythic code, diary survives discovery',()=>{
+ const now=Date.now(),region=APPROVED_TERRITORY_LAYOUTS[0],collection={approvedEncounterBestStars:Object.fromEntries(region.nodes.map(n=>[n.id,1])),approvedGuardianClaims:[]};
+ const secret=APPROVED_TERRITORY_SECRETS[0],initial=funded();
+ assert.equal(APPROVED_MAP_FRAGMENTS.length,30);
+ assert.equal(new Set(APPROVED_MAP_FRAGMENTS.map(p=>p.id)).size,30);
+ for(const map of ['mythic','treasure','keys']){
+  const pieces=APPROVED_MAP_FRAGMENTS.filter(p=>p.map===map);
+  assert.equal(pieces.length,10);
+  assert.equal(new Set(pieces.map(p=>p.sourceKind)).size,3);
+  assert.equal(approvedCompletedMapDetails(initial,map,now),null);
+ }
+ assert.equal(discoverApprovedTerritorySecret(initial,collection,secret.id,'wrong',now).ok,false);
+ const found=discoverApprovedTerritorySecret(initial,collection,secret.id,secret.encounterId,now);
+ assert.ok(found.ok);assert.equal(found.granted.length,1);
+ assert.equal(approvedTerritoryDiary(found.inventory,now)[0].id,secret.id);
+ assert.equal(discoverApprovedTerritorySecret(found.inventory,collection,secret.id,secret.encounterId,now).alreadyDiscovered,true);
+ let inv=found.inventory;
+ for(const part of APPROVED_MAP_FRAGMENTS){
+  inv=grantApprovedMapFragments(inv,part.sourceKind,part.sourceId,now).inventory;
+ }
+ assert.ok(approvedMapArchive(inv,APPROVED_MAP_REQUIRED_FRAGMENTS,now).every(m=>m.complete));
+ assert.equal(approvedCompletedMapDetails(inv,'mythic',now).length,10);
+ assert.ok(approvedCompletedMapDetails(inv,'mythic',now).every(x=>Object.keys(x).sort().join(',')==='element,label,locationId'));
+ assert.equal(approvedCompletedMapDetails(inv,'treasure',now).length,30);
+ assert.equal(approvedCompletedMapDetails(inv,'keys',now).length,10);
+ const part=APPROVED_MAP_FRAGMENTS[0];
+ assert.deepEqual(grantApprovedMapFragments(inv,part.sourceKind,part.sourceId,now).granted,[]);
+ const s=storage();writeFleetInventory(inv,s);const reopened=readFleetInventory(s);
+ assert.ok(approvedMapArchive(reopened,APPROVED_MAP_REQUIRED_FRAGMENTS,now).every(m=>m.complete));
+ assert.equal(approvedTerritoryDiary(reopened,now)[0].id,secret.id);
+ const settlement=readFileSync(new URL('../shipCampaignRewards.js',import.meta.url),'utf8');
+ assert.match(settlement,/grantApprovedMapFragments\(daily.inventory,'battle',approved.id\)/);
 });
