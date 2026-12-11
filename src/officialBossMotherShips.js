@@ -156,3 +156,23 @@ export function approvedBestSingleMatchStars(previousBest,verifiedMatchStars){
  const result=verifiedMatchStars[0]?verifiedMatchStars.filter(Boolean).length:0;
  return Math.max(previousBest,result);
 }
+
+// Explicit entry for the new touch campaign. Encounter ID and collectible
+// battle model are different; the old 120-sector resolver remains untouched.
+export function approvedCampaignEncounterForBattle(encounterId,verifiedStars){
+ const ordinary=APPROVED_TEN_CAMPAIGN_ENCOUNTERS.find(e=>e.id===encounterId);
+ if(ordinary)return {...ordinary,kind:'preboss',motherId:ordinary.cardId};
+ const guardian=APPROVED_TEN_GUARDIAN_ROSTER.find(g=>g.bossEncounterId===encounterId);
+ if(!guardian||guardian.designPending||!approvedTerritoryVictoryStatus(guardian.order,verifiedStars).bossRevealed)return null;
+ return {...guardian,kind:'boss',id:guardian.bossEncounterId,sectorLevel:10};
+}
+// New campaign stars are independent objectives of one actual victory.
+export function approvedCampaignBattleStars(battle){
+ const side=battle?.sides?.A,mother=side?.ships?.[0];
+ const won=battle?.phase==='finished'&&battle.winner==='A'&&!!mother;
+ const intact=won&&['weapons','command','bridge'].every(id=>{
+  const timer=side.componentTimers?.[id],part=mother.parts?.find(p=>p.id===id);
+  return timer&&timer.expired!==true&&timer.remainingSeconds>0&&part&&!part.destroyed&&part.hp>0;
+ });
+ return [won,!!intact,!!(won&&mother.maxHp>0&&mother.hp/mother.maxHp>=.5)];
+}
