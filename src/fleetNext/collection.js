@@ -180,8 +180,8 @@ export function saveApprovedSpecialChestDiscovery(collection,chestId,encounterId
  if(!result.ok||result.alreadyDiscovered)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
-export function redeemApprovedSpecialChest(collection,chestId,storage=globalThis.localStorage){
- const result=openApprovedSpecialChest(readFleetInventory(storage),collection,chestId);
+export function redeemApprovedSpecialChest(collection,chestId,playerLevel=1,storage=globalThis.localStorage){
+ const result=openApprovedSpecialChest(readFleetInventory(storage),collection,chestId,{playerLevel});
  if(!result.ok)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
