@@ -1,3 +1,4 @@
+import {isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Progressione ufficiale: nessun livello numerico per le carte navicella.
 // I vecchi livelli restano SOLO una proiezione tecnica per il motore legacy.
@@ -42,6 +43,7 @@ export function rarityEvolutionCost(kind,rarity){
 // Quattro fasce strategiche, non venti livelli visibili. Massima rarità
 // significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
+ if(isEventHorizon(shipId))return rarity==='Leggendaria'?1:null;
  const encounter=campaignEncounterMotherById(shipId);if(encounter)return rarity===encounter.rarity?1:null;
  if(/^S0[123]$/.test(shipId))return rarity==='Comune'?1:null;
  const max=shipMaxLevel(shipId);
