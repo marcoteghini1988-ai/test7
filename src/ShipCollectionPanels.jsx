@@ -1,3 +1,11 @@
+import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
+import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
+import {approvedGuardianUnlockedSupportModels,approvedPrebossShopEntitlements} from './shipCampaignRewards.js';
+import {PREBOSS_CARDS} from './overhaul/prebossCatalog.js';
+import {SUPPORT_CATALOG} from './fleetNext/supportCatalog.js';
+import {readSupportCollection} from './fleetNext/supportCollection.js';
+import {purchaseApprovedSupportBase,purchaseApprovedSupportConversion} from './fleetNext/supportShop.js';
+import SupportMachineCard from './SupportMachineCard.jsx';
 import PrebossCollectionBook from './overhaul/PrebossCollectionBook.jsx';
 // Hangar madri: quattro rarità collezionabili, nessun livello numerico esposto.
 // I livelli del motore sono proiezioni interne per non rifare la plancia 3D.
@@ -16,7 +24,7 @@ import {SHIP_RARITIES,rarityIndex,rarityPurchaseCost,rarityEvolutionCost,
  combatLevelForRarity,RARITY_DUPLICATE_COPIES} from './fleetNext/shipRarity.js';
 import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {readFleetInventory} from './fleetNext/collection.js';
-import {purchaseMotherCopy,evolveMotherCopy} from './shipRarityShop.js';
+import {purchaseMotherCopy,evolveMotherCopy,purchaseApprovedMotherConversion,purchaseApprovedPrebossCard,approvedPrebossPurchasePrice} from './shipRarityShop.js';
 import {hasMotherMachineCard,motherMachineCardFields} from './motherMachineCards.js';
 import './ShipCollectionPanels.css';
 
@@ -67,9 +75,10 @@ export function ShipProgressionDetails({shipId,rarita=nativeMotherRarity(shipId)
    Vantaggio elementale +25% danni, svantaggio −50%.</p>
  </div>;
 }
-export function ShipShopPanel(){
+export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
  const [collection,setCollection]=useShipCollection();
  const [credits,setCredits]=useState(()=>readFleetInventory().credits);
+ const [minerals,setMinerals]=useState(()=>readFleetInventory().minerals);
  const [progress,setProgress]=useState(()=>{try{return readRarityCampaign();}catch{return {highestSector:1,rarity:'Comune'};}});
  const [message,setMessage]=useState('');
  const [busy,setBusy]=useState(false);
@@ -77,16 +86,16 @@ export function ShipShopPanel(){
  useEffect(()=>{
   const reload=()=>{
    setCollection(readCollection());
-   try{setCredits(readFleetInventory().credits);setProgress(readRarityCampaign());}catch{}
+   try{setCredits(readFleetInventory().credits);setMinerals(readFleetInventory().minerals);setProgress(readRarityCampaign());}catch{}
   };
   window.addEventListener('eclissi-shop-changed',reload);
   window.addEventListener('storage',reload);
   return ()=>{window.removeEventListener('eclissi-shop-changed',reload);window.removeEventListener('storage',reload);};
  },[setCollection]);
  const refresh=result=>{
-  setMessage(result.ok?('Carta ottenuta: '+result.rarita+' · '+result.price+' Crediti spesi'):result.reason);
+  setMessage(result.ok?('Carta ottenuta: '+result.rarita+' · '+result.price+(result.currency==='minerals'?' Minerale speso':' Crediti spesi')):result.reason);
   if(result.ok){
-   setCollection(result.collection);setCredits(result.inventory.credits);
+   setCollection(result.collection);setCredits(result.inventory.credits);setMinerals(result.inventory.minerals);
    window.dispatchEvent(new Event('eclissi-shop-changed'));
   }
  };
@@ -96,34 +105,33 @@ export function ShipShopPanel(){
  };
  const evolve=instanceId=>{
   if(busy)return;setBusy(true);
-  try{refresh(evolveMotherCopy(instanceId));}finally{setBusy(false);}
+  try{refresh(approvedCampaign?purchaseApprovedMotherConversion(instanceId,shopRarity):evolveMotherCopy(instanceId));}finally{setBusy(false);}
  };
  return <section className="ship-collection-panel es-math-scope" aria-label="Catalogo Macchine Madri per rarità">
   <h4>Macchine Madri · Comune, Rara, Epica, Leggendaria</h4>
-  <p>Ogni copia possiede la propria rarità. Le prime madri possono diventare Leggendarie
-   e competere con le ultime: il vantaggio reale dipende da elementi e abilità.</p>
-  <p>Rarità sbloccata dalla campagna: <b>{progress.rarity}</b>
-   {' · settore raggiunto '+progress.highestSector+' · Crediti Stellari '+credits.toLocaleString('it-IT')+' ✦'}</p>
-  {collection?<p>Carte madri possedute: {collection.cards.length} · 12 modelli ufficiali</p>:
+  <p>{approvedCampaign?'Le Madri conquistate evolvono una rarità alla volta usando minerale, senza consumare copie.':'Ogni copia possiede la propria rarità. Le prime madri possono diventare Leggendarie e competere con le ultime.'}</p>
+  <p>Rarità sbloccata: <b>{approvedCampaign?shopRarity:progress.rarity}</b>
+   {' · Crediti Stellari '+credits.toLocaleString('it-IT')+' ✦'}{approvedCampaign?' · Minerale '+minerals.toLocaleString('it-IT'):' · settore '+progress.highestSector}</p>
+  {collection?<p>Carte madri possedute: {collection.cards.length} · {approvedCampaign?'10 Guardiani della campagna':'12 modelli ufficiali'}</p>:
    <p role="alert">Il salvataggio non è leggibile; nessuna carta è stata sovrascritta.</p>}
   {message&&<p role="status">{message}</p>}
   <div className="ship-collection-grid">
-   {PHASE1_SHIPS.map(ship=>{
+   {(approvedCampaign?APPROVED_TEN_GUARDIAN_ROSTER.filter(g=>!g.designPending).map(g=>getShipDefinition(g.motherId)).filter(Boolean):PHASE1_SHIPS).map(ship=>{
     const owned=collection?.cards.filter(c=>c.shipId===ship.id)||[];
     const native=nativeMotherRarity(ship.id);
     const first=owned.find(c=>c.rarita===native)||owned[0];
-    const campaign=SHIP_CAMPAIGN_UNLOCKS.find(x=>x.shipId===ship.id);
+    const campaign=approvedCampaign?APPROVED_TEN_GUARDIAN_ROSTER.find(x=>x.motherId===ship.id):SHIP_CAMPAIGN_UNLOCKS.find(x=>x.shipId===ship.id);
     const preview=owned.reduce((best,c)=>rarityIndex(c.rarita)>rarityIndex(best)?c.rarita:best,native);
     return <div key={ship.id} className="ship-shop-offer">
      <ShipCard shipId={ship.id} rarita={preview} level={combatLevelForRarity(ship.id,preview)}
       status={owned.length?owned.length+' copie possedute · rarità massima '+preview:
-       campaign?'Sblocco modello · settore '+campaign.sector:'Madre iniziale'} fleetProgression/>
+       campaign?(approvedCampaign?'Sconfiggi il Guardiano':'Sblocco modello · settore '+campaign.sector):'Madre iniziale'} fleetProgression/>
      {hasMotherMachineCard(ship.id,preview)&&<button type="button" className="mother-card-open"
       onClick={()=>setOpenedMother({shipId:ship.id,rarita:preview})}>Ingrandisci carta</button>}
      <ShipProgressionDetails shipId={ship.id} rarita={preview}/>
      <p>Copie: {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))
       .map(r=>r+' '+owned.filter(c=>c.rarita===r).length).join(' · ')}</p>
-     {collection&&owned.length>0&&<details><summary>Acquista una copia di questa madre</summary>
+     {!approvedCampaign&&collection&&owned.length>0&&<details><summary>Acquista una copia di questa madre</summary>
       {SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native)).map(r=>{
        const price=rarityPurchaseCost('mother',r);
        const unlocked=rarityMayBeAcquired(r,native,progress.highestSector);
@@ -136,23 +144,21 @@ export function ShipShopPanel(){
      {owned.map(copy=>{
       const next=nextShipRarity(copy.rarita);
       const matching=owned.filter(x=>x.rarita===copy.rarita).length;
-      const ready=next&&matching>=RARITY_DUPLICATE_COPIES&&
-       rarityMayBeAcquired(next,native,progress.highestSector);
+      const ready=next&&(approvedCampaign?rarityIndex(shopRarity)>=rarityIndex(next):matching>=RARITY_DUPLICATE_COPIES&&rarityMayBeAcquired(next,native,progress.highestSector));
       const price=next?rarityEvolutionCost('mother',next):null;
       return <div key={copy.instanceId}>
        <small>{copy.instanceId+' · '+copy.rarita}</small>
        {next&&<button type="button" className="ship-upgrade-button"
-        disabled={!ready||credits<price||busy}
+        disabled={!ready||(approvedCampaign?minerals:credits)<price||busy}
         onClick={()=>evolve(copy.instanceId)}>
-        {'EVOLVI IN '+next+' · 3 copie '+copy.rarita+' + '+price+' ✦'}
+        {approvedCampaign?'CONVERTI IN '+next+' · '+price+' Minerale':'EVOLVI IN '+next+' · 3 copie '+copy.rarita+' + '+price+' ✦'}
        </button>}
       </div>;
      })}
     </div>;
    })}
   </div>
-  <p>L'evoluzione consuma due copie della stessa rarità, ne conserva una per la
-   collezione e crea la carta successiva. Prezzi provvisori, nessun acquisto con denaro reale.</p>
+  {approvedCampaign?<ApprovedMachineShopOffers shopRarity={shopRarity}/>:<p>L'evoluzione consuma due copie della stessa rarità. Prezzi provvisori, nessun acquisto con denaro reale.</p>}
   {openedMother&&<MotherCardDialog preview={openedMother} onClose={()=>setOpenedMother(null)}/>}
  </section>;
 }
@@ -206,4 +212,33 @@ export function ShipHangarPanel({onOpenCatalog}){
   </div>
   {openedMother&&<MotherCardDialog preview={openedMother} onClose={()=>setOpenedMother(null)}/>}
  </section>;
+}
+
+function ApprovedMachineShopOffers({shopRarity}){
+ const locale=useCardTextLocale(),[version,refresh]=useState(0),[notice,setNotice]=useState('');
+ const ships=readCollection(),fleet=readFleetInventory(),support=readSupportCollection();
+ const allowedPreboss=new Set(approvedPrebossShopEntitlements(ships));
+ const allowedSupport=new Set(approvedGuardianUnlockedSupportModels(ships));
+ const buy=fn=>{const result=fn();setNotice(result.ok?'Operazione completata':result.reason);if(result.ok){refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));}};
+ return <div aria-label="Macchine acquistabili" data-transaction={version}>
+  <h4>Macchine pre-boss · 30 modelli</h4>
+  <p>Ogni modello si sblocca con tre stelle in una singola battaglia. Prezzi da bilanciare.</p>
+  <div className="ship-collection-grid">{PREBOSS_CARDS.map(card=>{
+   const unlocked=allowedPreboss.has(card.id),owned=(fleet.owned[card.id]||0)>0,price=approvedPrebossPurchasePrice(card.id);
+   return <div key={card.id} className="ship-shop-offer">
+    <img src={card.fronts[locale==='it'?'it':'en']} alt={card.name[locale==='it'?'it':'en']} loading="lazy" style={{maxWidth:'100%'}}/>
+    <button type="button" disabled={!unlocked||owned||rarityIndex(shopRarity)<rarityIndex(card.rarity)||fleet.credits<price} onClick={()=>buy(()=>purchaseApprovedPrebossCard(card.id,shopRarity))}>{owned?'Posseduta':unlocked?'ACQUISTA · '+price+' Crediti':'Bloccata · 3 stelle'}</button>
+   </div>;
+  })}</div>
+  <h4>Supporti della campagna</h4>
+  <div className="ship-collection-grid">{SUPPORT_CATALOG.filter(model=>Object.values(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL).includes(model.shipModelId)).map(model=>{
+   const unlocked=allowedSupport.has(model.shipModelId),price=rarityPurchaseCost('support',model.rarita);
+   return <div key={model.id} className="ship-shop-offer">
+    <SupportMachineCard model={model.shipModelId} rarity={model.rarita}/>
+    <button type="button" disabled={!unlocked||rarityIndex(shopRarity)<rarityIndex(model.rarita)||fleet.credits<price} onClick={()=>buy(()=>purchaseApprovedSupportBase(model.id,shopRarity))}>{unlocked?'ACQUISTA · '+price+' Crediti':'Sconfiggi il Guardiano'}</button>
+    {support.owned.filter(x=>x.supportId===model.id).map(unit=>{const next=nextShipRarity(unit.rarita),cost=next?rarityEvolutionCost('support',next):null;return <div key={unit.instanceId}>{unit.rarita}{next&&<button type="button" disabled={rarityIndex(shopRarity)<rarityIndex(next)||fleet.minerals<cost} onClick={()=>buy(()=>purchaseApprovedSupportConversion(unit.instanceId,shopRarity))}>CONVERTI IN {next} · {cost} Minerale</button>}</div>;})}
+   </div>;
+  })}</div>
+  {notice&&<p role="status">{notice}</p>}
+ </div>;
 }
