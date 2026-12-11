@@ -141,3 +141,16 @@ export function discoverApprovedTerritorySecret(inventory,collection,secretId,en
  const next={...inventory,village:{...village,treasures:{...treasures,discoveredSecrets:[...treasures.discoveredSecrets,secretId]}}};
  return {ok:true,...grantApprovedMapFragments(next,'secret',secretId,now)};
 }
+
+export function approvedCompletedMapDetails(inventory,map,now=Date.now()){
+ const required=APPROVED_MAP_REQUIRED_FRAGMENTS[map],village=normalizeApprovedVillage(inventory?.village,now);
+ if(!required||!required.every(id=>village.mapFragments[map].includes(id)))return null;
+ if(map==='mythic')return APPROVED_TERRITORY_SECRETS.map(s=>({element:s.element,locationId:s.encounterId,label:s.clue}));
+ if(map==='treasure')return [...APPROVED_NORMAL_CAMPAIGN_CHESTS,...APPROVED_SPECIAL_CAMPAIGN_CHESTS].map(c=>({element:c.element,locationId:c.discoveryEncounterId,label:c.keyId?'Baule speciale':'Baule normale'}));
+ if(map==='keys')return APPROVED_SPECIAL_CAMPAIGN_CHESTS.map(c=>({element:c.element,locationId:c.guardianEncounterId,label:'Custode della chiave · '+c.element}));
+ return null;
+}
+export function approvedTerritoryDiary(inventory,now=Date.now()){
+ const found=normalizeApprovedVillage(inventory?.village,now).treasures.discoveredSecrets;
+ return APPROVED_TERRITORY_SECRETS.filter(s=>found.includes(s.id)).map(s=>({id:s.id,element:s.element,clue:s.clue}));
+}
