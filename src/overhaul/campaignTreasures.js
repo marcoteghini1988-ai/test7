@@ -15,9 +15,11 @@ export function approvedSpecialChestStatus(inventory,collection,now=Date.now(),c
   opened:treasures.openedChests.includes(chest.chestId),keyOwned:grantedKeys.has(chest.keyId),
   rewardConfigured:Boolean(chest.rewardCardId&&isApprovedReservedPrebuiltCard(chest.rewardCardId)&&OFFICIAL_CARD_BY_ID[chest.rewardCardId])}));
 }
-export function discoverApprovedSpecialChest(inventory,collection,chestId,now=Date.now()){
+export function discoverApprovedSpecialChest(inventory,collection,chestId,encounterId,now=Date.now()){
  const status=approvedSpecialChestStatus(inventory,collection,now).find(c=>c.chestId===chestId);
  if(!status?.accessible)return {ok:false,reason:'territory_locked',inventory};
+ const region=approvedCampaignAtlas(collection,inventory).find(t=>t.element===status.element);
+ if(encounterId!==status.discoveryEncounterId||!region?.nodes.some(n=>n.id===encounterId&&n.available))return {ok:false,reason:'not_found_at_location',inventory};
  if(status.discovered)return {ok:true,inventory,alreadyDiscovered:true};
  const village=normalizeApprovedVillage(inventory?.village,now),treasures=village.treasures;
  return {ok:true,inventory:{...inventory,village:{...village,treasures:{...treasures,discoveredChests:[...treasures.discoveredChests,chestId]}}}};
