@@ -1,4 +1,4 @@
-import {normalizeApprovedVillage,startApprovedVillageUpgrade} from '../overhaul/villageProgression.js';
+import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
@@ -150,4 +150,15 @@ export function purchaseApprovedVillageUpgrade(track,playerLevel,storage=globalT
   if(!result.ok)return result;
   return {...result,inventory:writeFleetInventory(result.inventory,storage)};
  }catch(e){return {ok:false,reason:e.message||'Upgrade non salvato'};}
+}
+
+export function saveApprovedDailyMissionResult(battle,initialSupportCount,storage=globalThis.localStorage){
+ const result=recordApprovedDailyMissionBattle(readFleetInventory(storage),battle,initialSupportCount);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function redeemApprovedDailyMission(id,storage=globalThis.localStorage){
+ const result=claimApprovedDailyMission(readFleetInventory(storage),id);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
