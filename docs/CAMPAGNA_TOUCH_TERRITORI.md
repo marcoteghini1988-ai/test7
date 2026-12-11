@@ -107,7 +107,7 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 
 ### Difficoltà dei 90 sfidanti
 
-Approvata progressione mista graduale: Comuni all'inizio, poi Rare, infine Epiche; nessuna Macchina Madre pre-boss Leggendaria; nei mazzi degli sfidanti avanzati possono tuttavia esserci alcune singole carte Leggendarie, non mazzi interamente Leggendari. Quantità e soglie da bilanciare. Distribuzione provvisoria per i dieci territori (Comune/Rara/Epica): 9/0/0, 7/2/0, 5/4/0, 3/6/0, 0/9/0, 0/7/2, 0/5/4, 0/3/6, 0/1/8, 0/0/9. Nove incontri per territorio, 90 totali, usando i 30 modelli già approvati. I valori numerici si collaudano nel bilanciamento; la nuova mappa runtime non è ancora attiva.
+Approvata progressione mista graduale: Comuni all'inizio, poi Rare, infine Epiche; nessuna Macchina Madre pre-boss Leggendaria; nei mazzi degli sfidanti avanzati possono tuttavia esserci alcune singole carte Leggendarie, non mazzi interamente Leggendari. Quantità e soglie da bilanciare. Distribuzione provvisoria per i dieci territori (Comune/Rara/Epica): 7/1/1, 6/2/1, 5/3/1, 4/4/1, 3/5/1, 2/5/2, 1/5/3, 1/4/4, 1/3/5, 1/1/7. Ogni territorio usa esclusivamente i suoi tre modelli per elemento, tutti affrontabili almeno una volta; il piano dati dei 90 incontri è registrato e verificato in officialBossMotherShips.js. Nove incontri per territorio, 90 totali, usando i 30 modelli già approvati. I valori numerici si collaudano nel bilanciamento; la nuova mappa runtime non è ancora attiva.
 
 ### Ricompensa e conversione delle Madri (approvato)
 
@@ -119,7 +119,7 @@ Vincere contro il boss assegna la Madre base, e sblocca l'acquisto del Supporto 
 
 ### Acquisizione delle trenta macchine pre-boss (approvato)
 
-Ogni macchina pre-boss, una volta sconfitta con tutte e tre le stelle in un singolo incontro, si sblocca per acquisto singolo nello Shop. Una vittoria da una o due stelle consente di progredire ma non sblocca l'acquisto; il giocatore può ripetere la sfida per migliorare il risultato. Non viene regalata automaticamente, non appare nei pacchetti e non può evolvere. Se lo stesso modello compare più volte, una sola vittoria da tre stelle ne sblocca l'identità, senza duplicare sblocchi. Il prezzo e le condizioni di vendita sono da bilanciare. Il criterio è registrato nella funzione unlockedPrebossShopCards di campaignEncounterMothers.js; collegamento allo Shop e migrazione dei 90 nuovi incontri ancora da fare. Garantire che tutte le 30 macchine siano effettivamente affrontabili nella campagna o in contenuti futuri dichiarati.
+Ogni macchina pre-boss, una volta sconfitta con tutte e tre le stelle in un singolo incontro, si sblocca per acquisto singolo nello Shop. Una vittoria da una o due stelle consente di progredire ma non sblocca l'acquisto; il giocatore può ripetere la sfida per migliorare il risultato. Non viene regalata automaticamente, non appare nei pacchetti e non può evolvere. Se lo stesso modello compare più volte, una sola vittoria da tre stelle ne sblocca l'identità, senza duplicare sblocchi. Il prezzo e le condizioni di vendita sono da bilanciare. Il criterio è registrato nella funzione unlockedPrebossShopCards di campaignEncounterMothers.js; collegamento allo Shop e migrazione dei 90 nuovi incontri ancora da fare. Tutte le 30 macchine sono affrontabili nella campagna, ciascuna nel proprio territorio elementale; il nuovo piano include 90 ID di incontro indipendenti dal modello collezionabile.
 
 ## Cripta delle dieci Madri e rivelazione del territorio segreto (concept approvato)
 
