@@ -4,7 +4,7 @@ import {CharacterZoom,PriorityList} from './CharacterControls.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ALL_COUNTER_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
-import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,evolveNextCounterWithDuplicates,counterNextRarity,
+import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,
  NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_ROBOT_COMBO_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
  MAX_WEAPON_INVENTORY_COPIES} from './fleetNext/nextDeckLoadout.js';
 import {describeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
@@ -85,26 +85,6 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    setNotice('Carta acquistata. Ora puoi aggiungerla al mazzo.');
   }catch(e){setNotice('Acquisto non salvato: '+(e?.message||'Errore'));}
  }
- function evolveTerrain(id){
-  const result=card(id)?.counterMode?evolveNextCounterWithDuplicates(inventory,id):NEXT_NEW_WEAPON_BY_ID[id]?
-   evolveNextWeaponWithDuplicates(inventory,id):
-   card(id)?.effectSpec?.type==='energy'?
-    evolveNextEnergyWithDuplicates(inventory,id):evolveNextTerrainWithDuplicates(inventory,id);
-  if(!result.ok){setNotice(result.reason);return;}
-  try{
-   const changed=writeFleetInventory(result.inventory);
-   setInventory(changed);
-   const active=[...(selectedDeck||deckInfo.baseDeck)];
-   let kept=0;
-   const adjusted=active.filter(entry=>entry!==id||++kept<=changed.owned[id]);
-   const saved=saveNextDeckSelection(changed,activeMother,motherLevel,adjusted);
-   if(saved.ok)setSelectedDeck(saved.deck);
-   window.dispatchEvent(new Event('eclissi-shop-changed'));
-   setNotice('Evoluzione completata: ottenuta '+(card(result.destinationId)?.name||result.destinationId)+
-    '. Copia originale conservata; Crediti invariati (Shop da definire).'+
-    (saved.ok?'':' Controlla le carte equipaggiate.'));
-  }catch(e){setNotice('Evoluzione non salvata: '+(e?.message||'Errore'));}
- }
  function editDeck(id,add){
   const current=[...deckInfo.baseDeck];
   if(add)current.push(id);
@@ -125,8 +105,6 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
   const isEnergy=c.effectSpec?.type==='energy';
   const isWeapon=!!NEXT_NEW_WEAPON_BY_ID[c.id];
   const maxOwned=isWeapon?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
-  const nextTerrainRarity=c.counterMode?counterNextRarity(c.id)?.rarita:isElementalTerrain||isEnergy||isWeapon?
-   {Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'}[c.rarita]:null;
   const price=c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
    ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
@@ -139,8 +117,6 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
     <button style={btn} disabled={equipped>=copies||deckInfo.baseDeck.length>=deckInfo.capacity}
       onClick={()=>editDeck(c.id,true)}>AGGIUNGI</button>
     <button style={btn} disabled={!equipped} onClick={()=>editDeck(c.id,false)}>RIMUOVI</button>
-    {nextTerrainRarity&&<button style={btn} onClick={()=>evolveTerrain(c.id)}
-      disabled={owned<3}>EVOLVI IN {nextTerrainRarity.toUpperCase()} · 3 COPIE</button>}
     {price!=null&&<button style={btn} onClick={()=>buyCommon(c.id)}
       disabled={owned>=maxOwned||inventory.credits<price}>
       ACQUISTA · {locale(price)} ✦</button>}
@@ -194,7 +170,7 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
      .map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>40 Carte Energia · 10 elementi e 4 rarità</h3>
-   <p style={small}>Comune: 1 carica · Rara: 2 · Epica: 3 · Leggendaria: 4. Le carte restano fisicamente nella stessa pila senza limite fino al consumo dell'ultima carica. Con tre copie identiche dello stesso elemento e rarità puoi ottenere la rarità successiva. L'acquisizione diretta delle rarità superiori si definirà in seguito.</p>
+   <p style={small}>Comune: 1 carica · Rara: 2 · Epica: 3 · Leggendaria: 4. Le carte restano fisicamente nella stessa pila senza limite fino al consumo dell'ultima carica. Le rarità superiori si ottengono direttamente nei pacchetti, nello Shop o attraverso le ricompense approvate.</p>
    <div style={{display:'flex',gap:7,flexWrap:'wrap'}}>
     <label style={small}>Elemento:
      <select aria-label="Elemento dell'Energia" style={{...box,marginLeft:5}}
@@ -213,10 +189,10 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {ENERGY_CARDS.filter(c=>c.elementId===energyElement&&c.rarita===energyRarity).map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>{new Set(NEXT_WEAPON_COLLECTION_CARDS.map(c=>c.weaponFamilyId||c.id)).size} famiglie Robot Attack · {NEXT_WEAPON_COLLECTION_CARDS.length} carte comprese le evoluzioni</h3>
+   <h3 style={{fontSize:13}}>{new Set(NEXT_WEAPON_COLLECTION_CARDS.map(c=>c.weaponFamilyId||c.id)).size} famiglie Robot Attack · {NEXT_WEAPON_COLLECTION_CARDS.length} carte suddivise per rarità</h3>
    <p style={small}>Comune → Rara → Epica → Leggendaria. Il tempo di attivazione
     non cresce automaticamente: gli effetti conservano la propria identita.
-    Tre copie identiche consentono l'evoluzione, due vengono consumate.</p>
+    Le rarità superiori si ottengono direttamente: nessuna fusione permanente di copie.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:8}}>
     <label style={small}>Elemento
      <select aria-label="Elemento della carta Robot Attack" value={weaponElement}
