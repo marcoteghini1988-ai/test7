@@ -1,6 +1,6 @@
 import {grantApprovedMapFragments} from './overhaul/campaignTreasures.js';
 import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
-import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedDailyMissionStars} from './overhaul/villageProgression.js';
+import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedDailyMissionStars,settleApprovedCampaignEconomy} from './overhaul/villageProgression.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars,approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
 import {unlockedPrebossShopCards} from './overhaul/campaignEncounterMothers.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
@@ -123,7 +123,7 @@ export function stageApprovedFinishedCampaignBattle(session,battle,storage=globa
  const finishedAt=Number.isSafeInteger(battle.finishedAtMs)&&battle.finishedAtMs>=0?Math.min(battle.finishedAtMs,now):now;
  const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
  const result={matchId,encounterId:approved.id,enemyMotherId:approved.motherId,...session.approvedMotherInstance,
-  winner:battle.winner,finishedAt,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount)};
+  winner:battle.winner,finishedAt,rounds:battle.round||1,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount)};
  const inventory=readFleetInventory(storage);
  if(inventory.village.repairs.settled.includes(matchId)&&!inventory.village.pendingCampaignResults.some(r=>r.matchId===matchId))return {ok:true,matchId,alreadySettled:true};
  const queued=queueApprovedCampaignResult(inventory,result,now);
@@ -153,8 +153,10 @@ export async function settleApprovedFinishedCampaignResult(matchId,storage=globa
  const daily=recordApprovedDailyMissionStars(repair.inventory,entry.dailyStars,entry.finishedAt);
  if(!daily.ok)return daily;
  const fragments=entry.winner==='A'&&approved.kind==='preboss'?grantApprovedMapFragments(daily.inventory,'battle',approved.id):{inventory:daily.inventory};
- writeFleetInventory(removeApprovedCampaignResult(fragments.inventory,matchId),storage);
- return {ok:true};
+ const economy=settleApprovedCampaignEconomy(fragments.inventory,entry,approved);
+ if(!economy.ok)return economy;
+ writeFleetInventory(removeApprovedCampaignResult(economy.inventory,matchId),storage);
+ return {ok:true,reward:economy.reward,firstVictory:economy.firstVictory};
 }
 export async function flushApprovedFinishedCampaignResults(storage=globalThis.localStorage){
  const pending=readFleetInventory(storage).village.pendingCampaignResults;
