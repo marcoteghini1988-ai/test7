@@ -85,3 +85,24 @@ export function approvedTerritoryVictoryStatus(order,verifiedEncounterStars){
  const wins=encounters.filter(e=>[1,2,3].includes(stars(e.id))).map(e=>e.id);
  return {order,total:encounters.length,won:wins.length,wins,bossRevealed:encounters.length===9&&wins.length===9};
 }
+
+// Approved Crypt progression. The caller supplies persisted, verified progress
+// keyed by native element; owning a Mother alone is not a campaign victory.
+// Restoration is paid with collected in-game resources (costs and time TBD).
+// This is a pure planned-campaign rule, not a live-save migration or payment.
+export const APPROVED_CRYPT_RESTORATION_SOURCE='collected_game_resources';
+export function approvedCryptProgress(verifiedProgress){
+ const read=element=>verifiedProgress instanceof Map?verifiedProgress.get(element):verifiedProgress?.[element];
+ let precedingCompleted=true;
+ const stations=APPROVED_TEN_GUARDIAN_ROSTER.map(guardian=>{
+  const record=read(guardian.element)||{};
+  const territoryUnlocked=precedingCompleted;
+  const bossDefeated=record.bossDefeated===true;
+  const restored=bossDefeated&&record.restored===true;
+  const motherPlaced=restored&&record.motherPlaced===true;
+  const completed=territoryUnlocked&&motherPlaced;
+  precedingCompleted=completed;
+  return {order:guardian.order,element:guardian.element,territoryUnlocked,bossDefeated,restored,motherPlaced,completed};
+ });
+ return {stations,completedCount:stations.filter(s=>s.completed).length,secretTerritoryUnlocked:stations.every(s=>s.completed)};
+}
