@@ -75,7 +75,7 @@ import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinitie
 import {elementalAbility,chargedElementalEnergy,totalElementalEnergy} from './fleetNext/elementalAbilities.js';
 import {readNextDeckSelection,buildNextBaseDeck} from './fleetNext/nextDeckLoadout.js';
 import {strategyChoicePrompts} from './fleetNext/strategyEffects.js';
-import {buildCampaignNpcDeck} from './fleetNext/npcDeck.js';
+import {buildCampaignNpcDeck,buildApprovedCampaignNpcDeck} from './fleetNext/npcDeck.js';
 import {readSupportCollection,equippedSupportRoster} from './fleetNext/supportCollection.js';
 import {livingSkillSupports,advanceIndependentSupportTime,effectiveSupportEnergyCost,terrainImmunity} from './fleetNext/supportAbilities.js';
 import {fleetResolutionSequence,releaseFleetTurnAfterEffects} from './fleetNext/turnPresentation.js';
@@ -162,7 +162,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const supportRoster=equippedSupportRoster(supportCollection);
   const rivalRoster=npcSupportRoster(approved?APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[approved.element]:npc?campaignMother:motherEnemy,mode,battleSector,supportCollection.unlockedSlots);
   const battleSeed=Math.floor(Math.random()*0x7fffffff)+1;
-  const rivalDeck=buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
+  const rivalDeck=approved?buildApprovedCampaignNpcDeck(approved,levelEnemy,rivalRarity,battleSeed):buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
   return {battle:createFleetNextBattle({
    shipA:owned.shipId,levelA:playerLevel,raritaA:playerRarity,
    shipB:motherEnemy,levelB:levelEnemy,raritaB:rivalRarity,
