@@ -1,3 +1,4 @@
+import {canSelectNewGeneric,buildNextBaseDeck,buyNextCommonCard} from './fleetNext/nextDeckLoadout.js';
 import {chargeElementalEnergy} from './fleetNext/elementalAbilities.js';
 import {stageRemainderEntry} from './overhaul/counterRemainderRules.js';
 import test from 'node:test';
@@ -6,7 +7,7 @@ import {createFleetNextBattle,playImmediateFleetCard,playImmediateFleetComboPair
 import {ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 const target={targetKind:'part',targetId:'weapons'};
 function fixture(p){
- const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,mode:'robot-combo-review',ruleset:'hp-sync-v2',
+ const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,mode:ROBOT_COMBO_BY_ID[p.cards[0].id].playable?'campaign':'robot-combo-review',ruleset:'hp-sync-v2',
  newGeneratorCombat:true,strategicNoDeterioration:true,raritaA:'Comune',raritaB:'Comune',robotAttackOverhaul:true,supportRosterA:[],supportRosterB:[],nowMs:0});
  b.sides.A.hand=p.cards.map(c=>c.id);b.sides.A.deck=[];b.sides.B.escorts=[];
  // Isolate combo sequencing from early low-HP tutorials: use a durable target.
@@ -30,10 +31,15 @@ for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.mode==='symbiosis'&&p.effect!=='dis
  assert.equal(r.ok,true,r.reason);assert.equal(r.battle.turn,'A');assert.equal(r.battle.ply,0);assert.equal(r.battle.sides.A.hand.length,0);
  assert.equal(r.events.filter(e=>e.pairId===p.id&&e.combo===true).length,1);
 });
-test('non-review battle rejects unfinished cards',()=>{
- const p=ROBOT_COMBO_PAIRS[0],b=fixture(p);b.mode='campaign';
- assert.notEqual(validateFleetTurn(b,'A',{...target,cards:[0],pass:false}),'');
- assert.equal(ROBOT_COMBO_BY_ID[p.cards[0].id].playable,false);
+test('normal campaign accepts the activated cards; deck requires ownership, acquisition stays reserved',()=>{
+ const p=ROBOT_COMBO_PAIRS[0],b=fixture(p),id=p.cards[0].id,active=ROBOT_COMBO_BY_ID[id].playable;
+ b.mode='campaign';
+ const reason=validateFleetTurn(b,'A',{...target,cards:[0],pass:false});
+ assert.equal(reason==='',active);assert.equal(canSelectNewGeneric(id),active);
+ assert.equal(buildNextBaseDeck({owned:{}},'N00',1,[id]).baseDeck.length,0);
+ assert.equal(buildNextBaseDeck({owned:{[id]:1}},'N00',1,[id]).baseDeck.length,active?1:0);
+ assert.equal(buyNextCommonCard({owned:{},credits:999999},id).ok,false);
+ if(active){const r=playImmediateFleetCard(b,'A',0,target,1);assert.equal(r.ok,true,r.reason);}
 });
 
 test('B08 genuine Support required and disabled when hit',()=>{
