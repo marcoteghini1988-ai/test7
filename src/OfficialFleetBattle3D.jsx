@@ -1,3 +1,4 @@
+import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
 import {recordApprovedPrebossVictory,claimApprovedGuardianVictory} from './shipCampaignRewards.js';
@@ -1185,7 +1186,7 @@ export default function OfficialFleetBattle3D({
  const generatorCooling=generatorCoolingOwnTurns(player);
  const pendingCrew=chosenCards.map(i=>characters[player.hand[i]]).find(Boolean);
  const costFactor=pendingCrew?([8,14].includes(pendingCrew.n)?2:1):energyDivisor(player);
- const prebossPlayer=!!campaignEncounterMotherById(player.ships[0].id);
+ const prebossPlayer=isTrailforge(player.ships[0].id)||!!campaignEncounterMotherById(player.ships[0].id);
  const generatorTier=!prebossPlayer&&generatorPhysicalCards*costFactor>=4?'heavy':generatorPhysicalCards*costFactor>=2?'quick':null;
  const actualEnergyCost=effectiveSupportEnergyCost(player,elementalAbilityDef,battle.ply);
  const chargesAvailable=chargedElementalEnergy(player,selectedElement)+
