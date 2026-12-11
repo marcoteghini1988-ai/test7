@@ -173,3 +173,53 @@ export function approvedEliteWeekSummary(week){
  return {attacksUsed:matches.length,remaining:Math.max(0,APPROVED_ELITE_MATCH_LIMIT-matches.length),settled:settled.length,wins,
   winRate:settled.length?wins/settled.length:0,trophies:settled.reduce((sum,m)=>sum+m.trophies,0)};
 }
+
+/* PvP Arene: two independent weekly statistics; no real live duel.
+ * All snapshot validation, matchmaking, settlement and prize issuance must run
+ * on the authenticated game service. These are domain rules, not local rewards.
+ */
+export const APPROVED_ARENA_WEEKLY_THRESHOLDS=Object.freeze([25,50,75,90]);
+const arenaDirections=Object.freeze(['offense','defense']);
+export function createApprovedArenaWeek(serverNow){
+ return {week:approvedEliteWeekKey(serverNow),defense:null,offense:[],defenseResults:[]};
+}
+export function lockApprovedArenaDefense(week,formation,serverNow){
+ if(!week||week.week!==approvedEliteWeekKey(serverNow))return {ok:false,reason:'wrong_week',week};
+ if(week.defense)return {ok:false,reason:'already_locked',week};
+ // The caller must additionally validate owned instances and legal deck on server.
+ const {mother,supports,deck}=formation||{};
+ const cardId=id=>typeof id==='string'&&id.length>0&&id.length<=120;
+ if(!cardId(mother)||!Array.isArray(supports)||supports.length!==2||!supports.every(cardId)||new Set(supports).size!==2||!Array.isArray(deck)||deck.length!==40||!deck.every(cardId))
+  return {ok:false,reason:'invalid_formation',week};
+ return {ok:true,week:{...week,defense:{mother,supports:[...supports],deck:[...deck],lockedAt:serverNow}}};
+}
+export function selectApprovedArenaOpponent(candidates,attackerId,serverNow,serverRandom){
+ const week=approvedEliteWeekKey(serverNow);
+ const pool=(Array.isArray(candidates)?candidates:[]).filter(c=>validMatchId(c?.playerId)&&c.playerId!==attackerId&&c.week===week&&c.defense);
+ const unique=pool.filter((c,i)=>pool.findIndex(x=>x.playerId===c.playerId)===i);
+ if(!unique.length)return null;
+ // Only server supplies a random draw and a pre-screened eligible pool.
+ if(typeof serverRandom!=='function')throw Error('Server random required');
+ const n=serverRandom();
+ if(!Number.isFinite(n)||n<0||n>=1)throw Error('Invalid server random');
+ return unique[Math.floor(n*unique.length)];
+}
+export function recordApprovedArenaResult(week,direction,{matchId,won}={}){
+ if(!arenaDirections.includes(direction)||!validMatchId(matchId)||typeof won!=='boolean')return {ok:false,reason:'invalid_outcome',week};
+ const key=direction==='offense'?'offense':'defenseResults',matches=week?.[key];
+ if(!Array.isArray(matches)||direction==='defense'&&!week.defense)return {ok:false,reason:'invalid_week',week};
+ // A single match is one result per player; no duplicate credits.
+ if(matches.some(m=>m.id===matchId))return {ok:false,reason:'duplicate',week};
+ return {ok:true,week:{...week,[key]:[...matches,{id:matchId,won}]}};
+}
+export function approvedArenaThresholds(wins,played,minMatches=null){
+ if(!Number.isInteger(played)||played<0||!Number.isInteger(wins)||wins<0||wins>played)throw Error('Invalid arena totals');
+ const reached=played>0?APPROVED_ARENA_WEEKLY_THRESHOLDS.filter(p=>100*wins>=p*played):[];
+ // No prize entitlement until the minimum count is explicitly configured.
+ const eligible=Number.isInteger(minMatches)&&minMatches>0&&played>=minMatches?reached:[];
+ return {wins,played,winPercent:played?100*wins/played:0,reached,eligible};
+}
+export function approvedArenaWeekSummary(week,minMatches=null){
+ const summarize=matches=>approvedArenaThresholds(matches.filter(m=>m.won).length,matches.length,minMatches);
+ return {offense:summarize(week?.offense||[]),defense:summarize(week?.defenseResults||[])};
+}
