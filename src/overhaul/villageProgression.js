@@ -32,7 +32,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -281,4 +281,65 @@ export function approvedDailyChallengeRanking(players,challenge){
  return entries.map((entry,i)=>({...entry,rank:i===0?1:entries.findIndex(x=>compareApprovedDailyResults(x.result,entry.result,challenge.criterion)===0)+1}));
  // Exact equality across every quality metric remains explicit; final prize
  // resolution, amounts and currency require the server and final balance.
+}
+
+/* Offline campaign repair state; online normal PvP must enforce the same rules
+ * on the authoritative server. The durations below are balancing candidates
+ * specific to each Mother and decrease as that Mother evolves.
+ */
+export const APPROVED_REPAIR_UNIT_CAP=4;
+export const APPROVED_REPAIR_RECHARGE_MS=60*60000;
+const motherRepairRarities=['Comune','Rara','Epica','Leggendaria'];
+export const APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES=Object.freeze(Object.fromEntries(Object.entries({
+ trailforge:[5,4,3,2],N00:[9,7,5,3],C01:[12,9,6,4],C02:[10,8,5,3],C03:[14,11,8,5],
+ R01:[18,14,10,7],E01:[22,18,13,9],E02:[20,16,12,8],L01:[28,23,18,13],
+ L03:[30,25,20,15],'L-GRAVITY':[34,28,24,19],
+ R02:[17,13,9,6],R04:[19,15,11,7],L04:[29,24,19,14]
+}).map(([id,times])=>[id,Object.freeze(times)])));
+export function approvedMotherRepairMinutes(shipId,rarity){
+ const n=motherRepairRarities.indexOf(rarity),times=APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES[shipId];
+ return n>=0&&times?times[n]:null;
+}
+function normalizeApprovedRepairs(raw,now){
+ let units=Number.isInteger(raw?.units)?clamp(raw.units,0,APPROVED_REPAIR_UNIT_CAP):APPROVED_REPAIR_UNIT_CAP;
+ const bonus=Number.isSafeInteger(raw?.bonus)&&raw.bonus>=0?raw.bonus:0;
+ let nextRechargeAt=units<APPROVED_REPAIR_UNIT_CAP&&timestamp(raw?.nextRechargeAt)?raw.nextRechargeAt:units<APPROVED_REPAIR_UNIT_CAP?now+APPROVED_REPAIR_RECHARGE_MS:null;
+ if(nextRechargeAt!==null&&now>=nextRechargeAt){
+  const restored=Math.min(APPROVED_REPAIR_UNIT_CAP-units, Math.floor((now-nextRechargeAt)/APPROVED_REPAIR_RECHARGE_MS)+1);
+  units+=restored;nextRechargeAt=units===APPROVED_REPAIR_UNIT_CAP?null:nextRechargeAt+restored*APPROVED_REPAIR_RECHARGE_MS;
+ }
+ const jobs=Object.fromEntries(Object.entries(raw?.jobs||{}).filter(([id,j])=>validMatchId(id)&&approvedMotherRepairMinutes(j?.shipId,j?.rarity)!==null&&timestamp(j?.readyAt)&&j.readyAt>now)
+  .map(([id,j])=>[id,{shipId:j.shipId,rarity:j.rarity,readyAt:j.readyAt}]));
+ const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
+ return {units,bonus,nextRechargeAt,jobs,settled};
+}
+export function approvedRepairView(inventory,now=Date.now()){
+ return normalizeApprovedVillage(inventory?.village,now).repairs;
+}
+export function approvedMotherRepairStatus(inventory,instanceId,now=Date.now()){
+ const repairs=approvedRepairView(inventory,now),job=Object.hasOwn(repairs.jobs,instanceId)?repairs.jobs[instanceId]:null;
+ return {available:!job,remainingMs:job?Math.max(0,job.readyAt-now):0,job};
+}
+export function recordApprovedMotherBattle(inventory,{mode,instanceId,shipId,rarity,matchId,won}={},now=Date.now()){
+ // Elite/Escalation and isolated online Arena modes do not consume ordinary repair units.
+ if(!['campaign','normal'].includes(mode))return {ok:true,inventory,ignored:true};
+ if(!validMatchId(instanceId)||!validMatchId(matchId)||typeof won!=='boolean')return {ok:false,reason:'invalid_outcome',inventory};
+ const minutes=approvedMotherRepairMinutes(shipId,rarity);
+ if(minutes===null)return {ok:false,reason:'duration_pending',inventory};
+ const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
+ if(repairs.settled.includes(matchId))return {ok:true,inventory,duplicate:true};
+ const jobs={...repairs.jobs};
+ if(!won)jobs[instanceId]={shipId,rarity,readyAt:Math.max(Object.hasOwn(jobs,instanceId)?jobs[instanceId].readyAt:0,now+minutes*60000)};
+ // Victory restores the Mother for the next battle; it cannot erase a separate
+ // pre-existing repair job. A new battle may only start when available.
+ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,jobs,settled:[...repairs.settled,matchId].slice(-512)}}}};
+}
+export function spendApprovedRepairUnit(inventory,instanceId,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
+ if(!Object.hasOwn(repairs.jobs,instanceId))return {ok:false,reason:'not_repairing',inventory};
+ if(!repairs.units&&!repairs.bonus)return {ok:false,reason:'no_repair_units',inventory};
+ const natural=repairs.units>0,units=repairs.units-(natural?1:0),bonus=repairs.bonus-(natural?0:1);
+ const jobs={...repairs.jobs};delete jobs[instanceId];
+ const nextRechargeAt=natural&&repairs.nextRechargeAt===null?now+APPROVED_REPAIR_RECHARGE_MS:repairs.nextRechargeAt;
+ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units,bonus,nextRechargeAt,jobs}}}};
 }
