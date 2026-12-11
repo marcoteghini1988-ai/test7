@@ -47,7 +47,9 @@ function normalizeCollection(saved) {
     if (card && validFleet([...fleet, card].map(c => c.shipId))) fleet.push(card);
   }
   if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
-  return {schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
+  const next={schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
+  if(Array.isArray(saved?.discoveredRarities))next.discoveredRarities=[...new Set(saved.discoveredRarities.filter(x=>typeof x==='string'&&x.length<100))];
+  return next;
 }
 
 export function writeShipCollection(collection,storage=globalThis.localStorage){
@@ -103,6 +105,25 @@ export function evolveMotherWithDuplicates(collection,instanceId){
     loadout:collection.loadout.map(id=>consumed.has(id)?chosen.instanceId:id)};
   result=grantShipCopy(result,chosen.shipId,next);
   return result;
+}
+// Approved rule: sequential conversion of the selected owned Mother, not duplicate crafting.
+// A quote is a pure projection; the future Shop must charge its approved cost
+// atomically before persisting the returned collection. Never call this to grant a free upgrade.
+export function planMotherRarityConversion(collection,instanceId,shopRarity){
+  const chosen=collection.cards.find(c=>c.instanceId===instanceId);
+  if(!chosen)return {ok:false,reason:'Madre non posseduta'};
+  const next=nextShipRarity(chosen.rarita);
+  if(!next)return {ok:false,reason:'La Madre è già Leggendaria'};
+  if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(next))
+    return {ok:false,reason:'La rarità successiva non è ancora sbloccata nello Shop'};
+  const discoveredRarities=[...new Set([...(collection.discoveredRarities||[]),
+    chosen.shipId+':'+chosen.rarita,chosen.shipId+':'+next])];
+  return {ok:true,requiresPayment:true,from:chosen.rarita,to:next,instanceId,
+    collection:{...collection,cards:collection.cards.map(c=>c.instanceId===instanceId?{...c,rarita:next}:c),discoveredRarities}};
+}
+export function motherRarityDiscovered(collection,shipId,rarita){
+  return collection.cards.some(c=>c.shipId===shipId&&c.rarita===rarita)||
+    (collection.discoveredRarities||[]).includes(shipId+':'+rarita);
 }
 export function upgradeShipCard(collection, instanceId, level) {
   const card = collection.cards.find(entry => entry.instanceId === instanceId);
