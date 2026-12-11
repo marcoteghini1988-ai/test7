@@ -4370,7 +4370,7 @@ function tickElementalComboBurns(b,events){
 }
 function resolveDesignedWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
- const ready=(side.machines||[]).filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&m.damageMode==='designed-shot'&&
+ const ready=(side.machines||[]).filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&(!ctx.onlyComboPair||m.weaponProfile?.comboPairId===ctx.onlyComboPair)&&m.damageMode==='designed-shot'&&
   !m.weaponProfile?.provisional&&!m.weaponProfile?.nextBalanced&&unitEnabled(m,b.ply)&&
   !unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
   (b.robotAttackOverhaul?robotRepeatReady(m,b.ply,(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))):(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))));
@@ -6721,6 +6721,56 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
  return {ok:true,battle:b,events,shot};
 }
 
+// Paired action is transactional and consumes exactly two plays without ending the turn.
+export function playImmediateFleetComboPair(battle,who,indices,order={},nowMs=0){
+ const once=(journal=null)=>{
+  const fail=(reason,state=battle,events=[])=>({ok:false,reason,battle:state,events});
+  if(!battle||battle.phase!=='playing'||battle.turn!==who||battle.scouting||nowMs>=battle.deadlineMs)return fail('Turno non disponibile');
+  if(!Array.isArray(indices)||indices.length!==2||new Set(indices).size!==2||indices.some(i=>!Number.isInteger(i)))return fail('Seleziona entrambe le carte');
+  const timed=advanceFleetCombatTime(battle,nowMs),b=clone(timed.battle),side=b.sides[who],events=[...timed.events];
+  if(journal)peakJournals.set(b,journal);
+  if(b.phase!=='playing'||(side.provisionalHandFrozenUntilMs||0)>nowMs)return fail('Mano non disponibile',timed.battle,timed.events);
+  const ids=indices.map(i=>side.hand[i]),a=ROBOT_COMBO_BY_ID[ids[0]],pair=robotComboPairFor(ids[0]);
+  if(!a||pair.mode!=='symbiosis'||a.comboMateId!==ids[1])return fail('Seleziona due metà compatibili',timed.battle,timed.events);
+  const prev=side.sequentialPlayed||[],enemy=b.sides[other(who)];
+  synchronizeRemainderSuppressions(b);
+  const selected={...order,cards:indices,pass:false,activateElemental:false};
+  let targets=availableFleetTargets(enemy,b.ply).filter(t=>!t.blocked&&t.hp>0);
+  if(pair.effect==='disableSupport')targets=targets.filter(t=>t.kind==='escort');
+  if(pair.effect==='mother')targets=targets.filter(t=>t.kind==='part');
+  if(!targets.length)return fail('Nessun bersaglio compatibile',timed.battle,timed.events);
+  if(hiddenMother(enemy)&&side.hydraGuessPly!==b.ply&&![0,1,2].includes(selected.hydraSlot))return fail('Scelta necessaria: posizione della Madre nascosta',timed.battle,timed.events);
+  if(targets.length===1||['split','supports'].includes(pair.effect))Object.assign(selected,{targetKind:targets[0].kind,targetId:targets[0].id});
+  else if(!targets.some(t=>t.kind===selected.targetKind&&t.id===selected.targetId))return fail('Scegli un bersaglio avversario',timed.battle,timed.events);
+  const reason=validateFleetTurn(b,who,selected);
+  if(reason)return fail(reason,timed.battle,timed.events);
+  const ctx=createFleetActionContext(who,nowMs,selected);ctx.effectSerial=prev.length;ctx.onlyComboPair=pair.id;
+  resolveHydraGuess(b,who,selected,events);
+  takeCards(side,indices);
+  if(Number.isInteger(side.chaos?.index))side.chaos.index-=indices.filter(i=>i<side.chaos.index).length;
+  for(const id of ids){
+   ctx.activationIntercepted=false;
+   const ok=applyCard(b,who,id,ctx,events,selected);
+   if(!ok&&!ctx.activationIntercepted)return fail('Coppia non risolta',timed.battle,timed.events);
+   if(ok){ctx.cards.push(id);counterRobotPlayed(b,who,id,events,emit);}
+  }
+  const shot=resolveDesignedWeaponShots(b,ctx,events,selected)||{damage:0,played:[]};
+  for(const m of side.machines.filter(m=>m.weaponProfile?.comboPairId===pair.id&&m.deployedPly===b.ply))m.immediateShotPly=b.ply;
+  side.sequentialPlayed=[...prev,...ids];
+  side.sequentialDamage=(side.sequentialDamage||0)+(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0);
+  events.push(...settleIndependentSupportDamage(b,who));
+  const deadA=b.sides.A.ships[0].hp<=0,deadB=b.sides.B.ships[0].hp<=0;
+  if(deadA||deadB){b.phase='finished';b.winner=deadA&&deadB?'draw':deadA?'B':'A';b.finishedAtMs=nowMs;b.finishReason='Nave madre a zero HP.';events.push(emit(b,'system','finish','Partita terminata: '+b.winner));}
+  enforceDestroyedSystems(side,b.ply);b.lastEvents=events;
+  return {ok:true,battle:b,events,shot};
+ };
+ if(battle?.ruleset!==HP_SYNC_RULESET||!peakEntry(battle,who))return once();
+ const trace=makePeakTrace(who),preview=once(trace);if(!preview.ok)return preview;
+ const picked=choosePeakTrace(trace);if(!picked)return preview;
+ const journal=makePeakTrace(who,'commit',picked),result=once(journal);
+ if(!result.ok||journal.applied!==1)throw Error('D01 committed pair mismatch');
+ return result;
+}
 export function characterInitialChoices(b,who,id,choice={}){
  const n=characters[id]?.n,s=b.sides[who];if(!n)return [];
  const entries=Object.entries(s.componentTimers||{});
@@ -6746,6 +6796,14 @@ export function playImmediateFleetCharacter(b,who,index,order={},nowMs=0){
  return result.ok?result:{...result,reason:'Personaggio non giocabile',events:result.events||[]};
 }
 export function autoImmediateFleetAction(b,who=b.turn,nowMs=0){
+ const comboHand=b.sides[who].hand;
+ for(let i=0;i<comboHand.length;i++){
+  const c=ROBOT_COMBO_BY_ID[comboHand[i]];if(c?.comboMode!=='symbiosis'||!c.playable&&b.mode!=='robot-combo-review')continue;
+  const mate=comboHand.indexOf(c.comboMateId);if(mate<=i)continue;
+  const targets=availableFleetTargets(b.sides[other(who)],b.ply).filter(t=>!t.blocked&&t.hp>0);
+  for(const t of targets){const result=playImmediateFleetComboPair(b,who,[i,mate],{targetKind:t.kind,targetId:t.id,hydraSlot:0},nowMs);if(result.ok)return result;}
+ }
+
  const plan=autoFleetTurn(b,who),index=plan.cards?.[0],side=b.sides[who];
  if(!Number.isInteger(index))return null;
  if(characters[side.hand[index]]){
