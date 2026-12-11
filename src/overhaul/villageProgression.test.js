@@ -7,6 +7,7 @@ import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '..
 import {grantStarterDeck} from './starterDecks.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
+import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
@@ -546,4 +547,67 @@ test('Portal cannot appear before all ten restored and installed stations; revea
  assert.equal(revealApprovedCryptPortal(reopened,collection,now).alreadyRevealed,true);
  const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
  assert.match(home,/crypt.secretTerritoryUnlocked/);assert.match(home,/ApprovedCryptPanel/);
+});
+
+function escalationFixture(){
+ const starter=grantStarterDeck(funded(),'balanced',{motherId:'N00'});assert.ok(starter.ok);
+ const iv=starter.inventory,all=APPROVED_TEN_GUARDIAN_ROSTER.map(g=>({instanceId:'ship:'+g.motherId,shipId:g.motherId,rarita:g.nativeRarity||({N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[g.motherId[0]]}));
+ const collection={cards:all,loadout:all.slice(0,3).map(m=>m.instanceId),approvedGuardianClaims:APPROVED_TEN_GUARDIAN_ROSTER.map(g=>g.bossEncounterId)};
+ const tracks={...iv.village.tracks,motherSlots:{level:3,job:null},deckSlots:{level:3,job:null},hangar:{level:3,job:null}};
+ const inv={...iv,village:{...iv.village,tracks,savedDecks:[...Array(3)].map(()=>[...starter.deck]),
+  cryptStations:Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map(g=>[g.element,{restored:true,motherPlaced:true,job:null}])),cryptPortalRevealed:true}};
+ let support=grantSupportInstance(createSupportCollection(),'support-model-n00');
+ support=equipApprovedSupportInstance(support,inv,0,support.owned[0].instanceId);
+ return {inv,collection,support};
+}
+test('All three Escalations unlock together with seven progressive encounters and locked independent selections',()=>{
+ const now=Date.now(),{inv,collection,support}=escalationFixture();
+ assert.equal(APPROVED_ESCALATION_SERIES.length,3);
+ assert.equal(new Set(APPROVED_ESCALATION_SERIES.flatMap(s=>s.encounters.map(e=>e.id))).size,21);
+ assert.equal(new Set(APPROVED_ESCALATION_REWARD_IDS).size,3);
+ assert.ok(APPROVED_ESCALATION_SERIES.every(s=>s.encounters.length===7&&s.encounters[0].rarity==='Comune'&&s.encounters[6].rarity==='Leggendaria'));
+ assert.equal(approvedEscalationView(inv,collection,now).unlocked,true);
+ let started=startApprovedEscalationAttempt(inv,collection,support,1,now);assert.ok(started.ok);
+ const a=started.attempt;assert.equal(a.mothers.length,3);assert.equal(a.decks.length,3);assert.equal(a.supports.length,1);
+ assert.equal(startApprovedEscalationAttempt(started.inventory,collection,support,1,now).resume,true);
+ const selected=reserveApprovedEscalationMatch(started.inventory,collection,1,a.mothers[1].instanceId,2,42,now);assert.ok(selected.ok);
+ const ctx=approvedEscalationBattleContext(selected.inventory,collection,1,selected.pending.id,now);
+ assert.equal(ctx.mother.instanceId,a.mothers[1].instanceId);assert.deepEqual(ctx.deck,a.decks[2]);assert.equal(ctx.supports.length,1);
+ const lost=settleApprovedEscalationMatch(selected.inventory,collection,1,selected.pending.id,'B',now);assert.ok(lost.ok);
+ assert.equal(lost.attempt.nextIndex,0);assert.deepEqual(lost.attempt.destroyed,[a.mothers[1].instanceId]);
+ assert.equal(reserveApprovedEscalationMatch(lost.inventory,collection,1,a.mothers[1].instanceId,0,42,now).ok,false);
+ assert.equal(settleApprovedEscalationMatch(lost.inventory,collection,1,selected.pending.id,'B',now).ok,false);
+ const s=storage();writeFleetInventory(lost.inventory,s);const reopened=readFleetInventory(s);
+ assert.deepEqual(approvedEscalationView(reopened,collection,now).series[0].attempt.destroyed,[a.mothers[1].instanceId]);
+ let current=reopened;
+ for(let i=0;i<7;i++){
+  const reserve=reserveApprovedEscalationMatch(current,collection,1,a.mothers[0].instanceId,i%3,90+i,now+i);assert.ok(reserve.ok);
+  const context=approvedEscalationBattleContext(reserve.inventory,collection,1,reserve.pending.id,now+i);
+  assert.equal(context.supports.length,1);
+  const won=settleApprovedEscalationMatch(reserve.inventory,collection,1,reserve.pending.id,'A',now+i);assert.ok(won.ok);
+  current=won.inventory;
+ }
+ assert.equal(approvedEscalationView(current,collection,now).series[0].attempt.status,'completed');
+ const reward=APPROVED_ESCALATION_SERIES[0].rewardCardId;assert.equal(current.owned[reward],1);
+ assert.equal(approvedRepairView(current,now).units,4);assert.equal(Object.keys(approvedRepairView(current,now).jobs).length,0);
+ assert.equal(startApprovedEscalationAttempt(current,collection,support,1,now).reason,'already_completed');
+ const decks=current.village.savedDecks.map(d=>[...d]);decks[0][0]=reward;
+ assert.equal(startApprovedEscalationAttempt({...current,village:{...current.village,savedDecks:decks}},collection,support,2,now).reason,'three_legal_decks_without_reward_cards');
+ writeFleetInventory(current,s);assert.equal(readFleetInventory(s).owned[reward],1);
+});
+test('Losing three distinct Mothers ends only that Escalation attempt, restart resets it but pause does not',()=>{
+ const now=Date.now(),{inv,collection,support}=escalationFixture();
+ let current=startApprovedEscalationAttempt(inv,collection,support,2,now).inventory;
+ const roster=approvedEscalationView(current,collection,now).series[1].attempt.mothers;
+ for(let i=0;i<3;i++){
+  const r=reserveApprovedEscalationMatch(current,collection,2,roster[i].instanceId,0,20+i,now+i);assert.ok(r.ok);
+  current=settleApprovedEscalationMatch(r.inventory,collection,2,r.pending.id,'B',now+i).inventory;
+ }
+ const ended=approvedEscalationView(current,collection,now).series[1].attempt;
+ assert.equal(ended.status,'failed');assert.equal(ended.destroyed.length,3);assert.equal(ended.nextIndex,0);
+ const restarted=startApprovedEscalationAttempt(current,collection,support,2,now+10);
+ assert.ok(restarted.ok);assert.deepEqual(restarted.attempt.destroyed,[]);assert.equal(restarted.attempt.nextIndex,0);
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
+ assert.match(home,/gameMode="escalation"/);assert.match(battle,/approvedEscalationBattleContext\(/);assert.match(battle,/ensureEscalationSettlement\(/);
 });
