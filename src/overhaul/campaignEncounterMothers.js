@@ -70,12 +70,12 @@ export function campaignEncounterForSession({mode,sectorNumber,planetId=null,sec
  return campaignEncounterMother(region.planetId,level);
 }
 
-// Approved acquisition: a verified victory unlocks the opponent's fixed
-// pre-boss model in the Shop, never awards a free card or an evolution.
-// Pass the persisted authoritative victory IDs, not a client-supplied win flag.
-// The new ten-territory roster will supply its own encounter list after migration.
-export function unlockedPrebossShopCards(verifiedEncounterIds,encounters=CAMPAIGN_ENCOUNTER_MOTHERS){
- const wins=new Set(Array.isArray(verifiedEncounterIds)?verifiedEncounterIds:[]);
+// Approved acquisition: only a verified three-star victory unlocks the fixed
+// pre-boss model in the Shop. Pass authoritative encounterId → star count,
+// not a client-supplied win flag. Replay can improve the best result.
+// The ten-territory roster will supply its encounter list after migration.
+export function unlockedPrebossShopCards(verifiedEncounterStars,encounters=CAMPAIGN_ENCOUNTER_MOTHERS){
  const known=new Set(PREBOSS_CARDS.map(c=>c.id));
- return [...new Set(encounters.filter(e=>wins.has(e.id)&&known.has(e.cardId)).map(e=>e.cardId))];
+ const stars=verifiedEncounterStars instanceof Map?id=>verifiedEncounterStars.get(id):id=>verifiedEncounterStars?.[id];
+ return [...new Set(encounters.filter(e=>stars(e.id)===3&&known.has(e.cardId)).map(e=>e.cardId))];
 }
