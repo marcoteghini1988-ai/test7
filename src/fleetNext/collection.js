@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
 import {PREBOSS_BY_ID} from '../overhaul/prebossCatalog.js';
@@ -9,6 +10,7 @@ import {canUpgradeEffect} from './simpleEffects.js';
 
 export const FLEET_INVENTORY_KEY='eclissi_fleet_collection_v2'; // NON azzerare i salvataggi
 export const FLEET_INVENTORY_SCHEMA=4;
+const pendingMother=id=>(isEventHorizon(id)&&!EVENT_HORIZON.releaseReady)||(isTrailforge(id)&&!APPROVED_STARTER_MOTHER.playable);
 const copy=value=>JSON.parse(JSON.stringify(value));
 const clampInt=(n,min,max)=>Math.max(min,Math.min(max,Math.floor(Number(n)||0)));
 export function createFleetInventory(){
@@ -46,7 +48,7 @@ export function normalizeFleetInventory(value){
  candidate.credits=clampInt(value.credits,0,1e9);
  candidate.minerals=clampInt(value.minerals,0,1e9);
  candidate.packsOpened=clampInt(value.packsOpened,0,1e7);
- candidate.equippedMother=shipConfig(value.equippedMother)&&(!isEventHorizon(value.equippedMother)||EVENT_HORIZON.releaseReady)?value.equippedMother:'N00';
+ candidate.equippedMother=shipConfig(value.equippedMother)&&!pendingMother(value.equippedMother)?value.equippedMother:'N00';
  const oldUpgrades={},upgrades={};
  const keep=(id,n)=>{if(typeof id==='string'&&id.length<120&&Number.isInteger(n)&&n>=1&&n<=MAX_EXCLUSIVE_UPGRADE)oldUpgrades[id]=n;};
  for(const [id,n] of Object.entries(value.retiredExclusiveUpgrades||{}))keep(id,n);
@@ -86,7 +88,7 @@ const record=(inventory,action,note)=>{
  return result;
 };
 export function selectFleetMother(inventory,shipId,ownedShips=[]){
- if(isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady)return {ok:false,reason:'Madre non ancora rilasciata',inventory};
+ if(pendingMother(shipId))return {ok:false,reason:'Madre non ancora rilasciata',inventory};
  if(!shipConfig(shipId))return {ok:false,reason:'Navicella inesistente',inventory};
  if(ownedShips.length&&!ownedShips.includes(shipId))
   return {ok:false,reason:'Navicella non posseduta',inventory};
