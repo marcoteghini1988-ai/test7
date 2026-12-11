@@ -1,4 +1,4 @@
-import {approvedMineralConversionCost} from '../overhaul/progressionBalance.js';
+import {approvedMineralConversionCost,startApprovedMachineEvolution} from '../overhaul/progressionBalance.js';
 import {readShipCollection} from '../shipCollection.js';
 import {approvedGuardianUnlockedSupportModels} from '../shipCampaignRewards.js';
 // Negozio tecnico navicelle di supporto (13 modelli), SENZA nuove valute.
@@ -26,8 +26,8 @@ export function supportUpgradeCost(id,nextLevel){
  return (SUPPORT_UPGRADE_BASE_DRAFT[model.rarita]||0)*(nextLevel-1);
 }
 const failure=(reason)=>({ok:false,reason});
-function readBoth(storage){
- return {support:readSupportCollection(storage),fleet:readFleetInventory(storage)};
+function readBoth(storage,now=Date.now()){
+ return {support:readSupportCollection(storage,now),fleet:readFleetInventory(storage)};
 }
 function commitBoth(storage,oldValue,newSupport,newFleet){
  // Browser localStorage non ha transazioni fra chiavi: si usa il rollback
@@ -143,16 +143,19 @@ export function purchaseApprovedSupportBase(modelId,shopRarity,storage=globalThi
   return saved.ok?{ok:true,price,currency:'credits',rarita:model.rarita,instanceId:updated.owned.at(-1).instanceId,collection:updated,inventory:wallet}:saved;
  }catch(e){return failure(e.message||'Acquisto non riuscito');}
 }
-export function purchaseApprovedSupportConversion(instanceId,shopRarity,storage=globalThis.localStorage){
+export function purchaseApprovedSupportConversion(instanceId,shopRarity,storage=globalThis.localStorage,now=Date.now()){
  try{
   const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
-  const {support,fleet}=readBoth(storage),quote=planSupportRarityConversion(support,instanceId,shopRarity);
+  const {support,fleet}=readBoth(storage,now),quote=planSupportRarityConversion(support,instanceId,shopRarity);
   if(!quote.ok)return quote;
   const price=approvedMineralConversionCost('support',quote.to);
   if(!Number.isInteger(price)||price<1)return failure('Costo da definire');
   if(fleet.minerals<price)return failure('Minerale insufficiente');
+  const evolution=startApprovedMachineEvolution(quote.from,quote.to,now);
+  if(!evolution)return failure('Tempo di evoluzione non valido');
+  const pending={...support,owned:support.owned.map(c=>c.instanceId===instanceId?{...c,evolution}:c)};
   const wallet={...fleet,minerals:fleet.minerals-price};
-  const saved=commitBoth(storage,old,quote.collection,wallet);
-  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.to,instanceId,collection:quote.collection,inventory:wallet}:saved;
+  const saved=commitBoth(storage,old,pending,wallet);
+  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.from,instanceId,evolution,collection:pending,inventory:wallet}:saved;
  }catch(e){return failure(e.message||'Conversione non riuscita');}
 }
