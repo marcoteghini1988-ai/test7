@@ -292,27 +292,44 @@ export function drawApprovedProgressionCards(inventory,count,maxRarity,random=Ma
  * one card of its advertised rarity, then mixed draws no higher than that.
  * No ordinary pack can contain any of the reserved/event-only IDs.
  */
-const priceSlots=[['Comune','Comune','Comune','Comune','Comune'],['Rara','Comune','Comune','Comune','Comune'],
- ['Epica','Rara','Rara','Comune','Comune'],['Leggendaria','Epica','Epica','Rara','Rara']];
-export const APPROVED_SHOP_PACKS=Object.freeze(SHIP_RARITIES.map((rarity,i)=>Object.freeze({
- id:'shop-pack-'+i,rarity,count:5,price:packVirtualPrice(priceSlots[i])
-})));
+const shopPack=(id,rarity,kind,slots)=>Object.freeze({
+ id,rarity,kind,slots:Object.freeze(slots),count:slots.length,
+ minShopRarity:slots.reduce((max,r)=>rarityRank(r)>rarityRank(max)?r:max,'Comune'),
+ price:packVirtualPrice(slots)
+});
+export const APPROVED_SHOP_PACKS=Object.freeze([
+ ...SHIP_RARITIES.map((rarity,i)=>shopPack('shop-pack-'+i,rarity,'base',Array(5).fill(rarity))),
+ shopPack('shop-pack-mixed-common','Comune','mixed',['Comune','Comune','Comune','Comune','Rara']),
+ shopPack('shop-pack-mixed-rare','Rara','mixed',['Rara','Rara','Rara','Epica','Epica'])
+]);
 export function quoteApprovedShopPack(inventory,packId,shopRarity){
  const pack=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
- if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.rarity))return {ok:false,reason:'Rarità Shop bloccata',inventory};
+ if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.minShopRarity))
+  return {ok:false,reason:pack?'Si sblocca con la rarità '+pack.minShopRarity:'Pacchetto non disponibile',inventory};
  if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return {ok:false,reason:'Crediti insufficienti',inventory};
- const exact=approvedOrdinaryPackPool(pack.rarity).filter(id=>{const card=OFFICIAL_CARD_BY_ID[id];return card&&(inventory.owned?.[id]||0)<wagerCopyCap(card);});
- if(!exact.length)return {ok:false,reason:'Hai già tutte le copie disponibili di questa rarità',inventory};
- return {ok:true,pack,exact};
+ const pools={},required={};
+ for(const rarity of pack.slots)required[rarity]=(required[rarity]||0)+1;
+ for(const [rarity,n] of Object.entries(required)){
+  const pool=approvedOrdinaryPackPool(rarity),available=pool.filter(id=>(inventory.owned?.[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
+  const capacity=available.reduce((total,id)=>total+wagerCopyCap(OFFICIAL_CARD_BY_ID[id])-(inventory.owned?.[id]||0),0);
+  if(capacity<n)return {ok:false,reason:'Non ci sono abbastanza carte '+rarity+' disponibili per il pacchetto completo',inventory};
+  pools[rarity]=available;
+ }
+ return {ok:true,pack,pools};
 }
 export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random){
  const quote=quoteApprovedShopPack(inventory,packId,shopRarity);
  if(!quote.ok)return quote;
- const n=random();if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
- const id=quote.exact[Math.floor(n*quote.exact.length)],base={...inventory,owned:{...inventory.owned,[id]:(inventory.owned?.[id]||0)+1}};
- const draw=drawApprovedProgressionCards(base,quote.pack.count-1,quote.pack.rarity,random);
- if(!draw.ok||draw.undelivered)return {ok:false,reason:'Non ci sono abbastanza carte disponibili per il pacchetto completo',inventory};
- return {ok:true,pack:quote.pack,cards:[id,...draw.cards],inventory:{...draw.inventory,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
+ const owned={...inventory.owned},cards=[];
+ for(const rarity of quote.pack.slots){
+  const pool=quote.pools[rarity].filter(id=>(owned[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
+  const n=random();
+  if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
+  const id=pool[Math.floor(n*pool.length)];
+  if(!id)return {ok:false,reason:'Pacchetto non disponibile',inventory};
+  owned[id]=(owned[id]||0)+1;cards.push(id);
+ }
+ return {ok:true,pack:quote.pack,cards,inventory:{...inventory,owned,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
 }
 
 /* Separate candidate player Shop templates, never the 40 NPC/boss decks.
