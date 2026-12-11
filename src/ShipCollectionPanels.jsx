@@ -1,6 +1,6 @@
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
 import {cardDisplayFacePath} from './fleetNext/rules.js';
-import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf} from './overhaul/progressionCatalog.js';
+import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack} from './overhaul/progressionCatalog.js';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
@@ -297,7 +297,10 @@ function ApprovedCardShopOffers({shopRarity}){
   try{writeFleetInventory(quote.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Acquisto completato · '+quote.price+' Crediti');}
   catch(e){setNotice('Acquisto non salvato: '+(e?.message||'Errore'));}
  }
- return <section aria-label="Shop carte singole della campagna" data-revision={revision}>
+ function buyPack(packId){try{const result=purchaseApprovedShopPack(readFleetInventory(),packId,shopRarity);if(!result.ok){setNotice(result.reason);return;}writeFleetInventory(result.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Pacchetto aperto: '+result.cards.map(id=>OFFICIAL_CARD_BY_ID[id]?.nome||OFFICIAL_CARD_BY_ID[id]?.name||id).join(', '));}catch(e){setNotice('Apertura non salvata: '+(e?.message||'Errore'));}}
+ return <section aria-label="Shop carte della campagna" data-revision={revision}>
+  <h4>Pacchetti</h4>
+  {APPROVED_SHOP_PACKS.map(pack=>{const offer=quoteApprovedShopPack(fleet,pack.id,shopRarity);return <article key={pack.id}><b>Pacchetto {pack.rarity}</b><p>{pack.count} carte · almeno 1 della rarità indicata · {pack.price} Crediti (candidato)</p><button type="button" disabled={!offer.ok} onClick={()=>buyPack(pack.id)}>{offer.ok?'APRI PACCHETTO':offer.reason}</button></article>;})}
   <h4>Carte singole</h4>
   <label>Rarità <select value={rarity} onChange={e=>setRarity(e.target.value)}>{SHIP_RARITIES.map(r=><option key={r} value={r}>{r}</option>)}</select></label>
   <label>Categoria <select value={category} onChange={e=>setCategory(e.target.value)}>{['Robot Attack','Energia','Terreno','Counter','Strategia','Personaggio'].map(c=><option key={c}>{c}</option>)}</select></label>
