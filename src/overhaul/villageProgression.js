@@ -33,7 +33,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -352,4 +352,26 @@ export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now(
 function normalizeApprovedTreasures(raw){
  const ids=value=>[...new Set((Array.isArray(value)?value:[]).filter(id=>typeof id==='string'&&id.length>0&&id.length<=120))];
  return {discoveredChests:ids(raw?.discoveredChests),openedChests:ids(raw?.openedChests),discoveredSecrets:ids(raw?.discoveredSecrets)};
+}
+
+const validStars=stars=>Array.isArray(stars)&&stars.length===3&&stars.every(x=>typeof x==='boolean');
+function normalizeApprovedPendingResults(raw){
+ return [...new Map((Array.isArray(raw)?raw:[]).filter(r=>r&&validMatchId(r.matchId)&&validMatchId(r.encounterId)&&validMatchId(r.enemyMotherId)&&validMatchId(r.instanceId)&&['A','B'].includes(r.winner)&&timestamp(r.finishedAt)&&validStars(r.stars)&&validStars(r.dailyStars)&&approvedMotherRepairMinutes(r.shipId,r.rarity)!==null).map(r=>[r.matchId,{matchId:r.matchId,encounterId:r.encounterId,enemyMotherId:r.enemyMotherId,instanceId:r.instanceId,shipId:r.shipId,rarity:r.rarity,winner:r.winner,finishedAt:r.finishedAt,stars:[...r.stars],dailyStars:[...r.dailyStars]}])).values()];
+}
+export function queueApprovedCampaignResult(inventory,result,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),validated=normalizeApprovedPendingResults([result])[0];
+ if(!validated||validated.finishedAt>now)return {ok:false,reason:'invalid_result',inventory};
+ if(village.pendingCampaignResults.some(r=>r.matchId===validated.matchId))return {ok:true,inventory,alreadyQueued:true};
+ return {ok:true,inventory:{...inventory,village:{...village,pendingCampaignResults:[...village.pendingCampaignResults,validated]}}};
+}
+export function removeApprovedCampaignResult(inventory,matchId,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now);
+ return {...inventory,village:{...village,pendingCampaignResults:village.pendingCampaignResults.filter(r=>r.matchId!==matchId)}};
+}
+export function recordApprovedDailyMissionStars(inventory,stars,finishedAt,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),state=village.dailyMissions;
+ if(!validStars(stars)||!timestamp(finishedAt))return {ok:false,reason:'invalid_stars',inventory};
+ if(state.day!==dailyKey(now)||dailyKey(finishedAt)!==state.day)return {ok:true,inventory,expired:true};
+ const completed=APPROVED_DAILY_MISSIONS.filter((m,i)=>state.completed.includes(m.id)||stars[i]).map(m=>m.id);
+ return {ok:true,inventory:{...inventory,village:{...village,dailyMissions:{...state,completed}}}};
 }
