@@ -9,11 +9,13 @@ export const APPROVED_VILLAGE_TRACKS=Object.freeze({
  deckSlots:Object.freeze({max:3,labels:['1 mazzo','2 mazzi','3 mazzi']}),
  motherSlots:Object.freeze({max:3,labels:['1 Madre','2 Madri','3 Madri']})
 });
+export const approvedBuildingUpgradeMinutes=targetLevel=>
+ Number.isInteger(targetLevel)&&targetLevel>=2&&targetLevel<=20?180*2**(targetLevel-2):null;
 const candidate=(xpLevel,minerals,minutes)=>Object.freeze({xpLevel,minerals,minutes});
 export const VILLAGE_UPGRADE_CANDIDATES=Object.freeze({
- arena:Object.freeze([candidate(5,12,5),candidate(10,25,20),candidate(18,50,60)]),
- shop:Object.freeze([candidate(8,15,5),candidate(20,30,20),candidate(32,60,60)]),
- hangar:Object.freeze([candidate(5,12,5),candidate(12,28,20)]),
+ arena:Object.freeze([candidate(5,12,approvedBuildingUpgradeMinutes(2)),candidate(10,25,approvedBuildingUpgradeMinutes(3)),candidate(18,50,approvedBuildingUpgradeMinutes(4))]),
+ shop:Object.freeze([candidate(8,15,approvedBuildingUpgradeMinutes(2)),candidate(20,30,approvedBuildingUpgradeMinutes(3)),candidate(32,60,approvedBuildingUpgradeMinutes(4))]),
+ hangar:Object.freeze([candidate(5,12,approvedBuildingUpgradeMinutes(2)),candidate(12,28,approvedBuildingUpgradeMinutes(3))]),
  deckSlots:Object.freeze([candidate(6,10,3),candidate(14,25,10)]),
  motherSlots:Object.freeze([candidate(7,12,3),candidate(16,28,10)])
 });
