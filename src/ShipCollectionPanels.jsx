@@ -1,5 +1,5 @@
 import {approvedCryptView} from './overhaul/cryptProgression.js';
-import {approvedMineralConversionCost} from './overhaul/progressionBalance.js';
+import {approvedMineralConversionCost,APPROVED_MACHINE_EVOLUTION_MINUTES} from './overhaul/progressionBalance.js';
 import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
@@ -83,6 +83,11 @@ export function ShipProgressionDetails({shipId,rarita=nativeMotherRarity(shipId)
    Vantaggio elementale +25% danni, svantaggio −50%.</p>
  </div>;
 }
+function EvolutionCountdown({job,now}){
+ const remaining=Math.max(0,Math.ceil((job.readyAt-now)/1000));
+ const hh=Math.floor(remaining/3600),mm=Math.floor(remaining/60)%60,ss=remaining%60;
+ return <span> · Verso {job.to} · {hh}h {String(mm).padStart(2,'0')}m {String(ss).padStart(2,'0')}s · utilizzabile</span>;
+}
 export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
  const [collection,setCollection]=useShipCollection();
  const [credits,setCredits]=useState(()=>readFleetInventory().credits);
@@ -91,6 +96,16 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
  const [message,setMessage]=useState('');
  const [busy,setBusy]=useState(false);
  const [openedMother,setOpenedMother]=useState(null);
+ const [now,setClock]=useState(Date.now);
+ const dueAt=approvedCampaign?Math.min(...[
+  ...(collection?.cards||[]),...readSupportCollection().owned
+ ].filter(c=>c.evolution).map(c=>c.evolution.readyAt)):Infinity;
+ useEffect(()=>{
+  if(!Number.isFinite(dueAt))return;
+  const tick=()=>{const t=Date.now();setClock(t);if(t>=dueAt)window.dispatchEvent(new Event('eclissi-shop-changed'));};
+  tick();
+  const id=setInterval(tick,1000);return ()=>clearInterval(id);
+ },[dueAt]);
  useEffect(()=>{
   const reload=()=>{
    setCollection(readCollection());
@@ -101,7 +116,7 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
   return ()=>{window.removeEventListener('eclissi-shop-changed',reload);window.removeEventListener('storage',reload);};
  },[setCollection]);
  const refresh=result=>{
-  setMessage(result.ok?('Carta ottenuta: '+result.rarita+' · '+result.price+(result.currency==='minerals'?' Minerale speso':' Crediti spesi')):result.reason);
+  setMessage(result.ok?(result.evolution?'Evoluzione avviata verso '+result.evolution.to+' · '+result.price+' Minerale speso':('Carta ottenuta: '+result.rarita+' · '+result.price+(result.currency==='minerals'?' Minerale speso':' Crediti spesi'))):result.reason);
   if(result.ok){
    setCollection(result.collection);setCredits(result.inventory.credits);setMinerals(result.inventory.minerals);
    window.dispatchEvent(new Event('eclissi-shop-changed'));
@@ -163,17 +178,17 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
       const price=next?(approvedCampaign?approvedMineralConversionCost('mother',next):rarityEvolutionCost('mother',next)):null;
       return <div key={copy.instanceId}>
        <small>{copy.instanceId+' · '+copy.rarita}</small>
-       {next&&<button type="button" className="ship-upgrade-button"
+       {approvedCampaign&&copy.evolution?<EvolutionCountdown job={copy.evolution} now={now}/>:next&&<button type="button" className="ship-upgrade-button"
         disabled={!ready||(approvedCampaign?minerals:credits)<price||busy}
         onClick={()=>evolve(copy.instanceId)}>
-        {approvedCampaign?'CONVERTI IN '+next+' · '+price+' Minerale':'EVOLVI IN '+next+' · 3 copie '+copy.rarita+' + '+price+' ✦'}
+        {approvedCampaign?'CONVERTI IN '+next+' · '+price+' Minerale · '+APPROVED_MACHINE_EVOLUTION_MINUTES[next]/60+' h':'EVOLVI IN '+next+' · 3 copie '+copy.rarita+' + '+price+' ✦'}
        </button>}
       </div>;
      })}
     </div>;
    })}
   </div>
-  {approvedCampaign?<><ApprovedMachineShopOffers shopRarity={shopRarity}/><ApprovedCardShopOffers shopRarity={shopRarity}/></>:<p>L'evoluzione consuma due copie della stessa rarità. Prezzi provvisori, nessun acquisto con denaro reale.</p>}
+  {approvedCampaign?<><ApprovedMachineShopOffers shopRarity={shopRarity} now={now}/><ApprovedCardShopOffers shopRarity={shopRarity}/></>:<p>L'evoluzione consuma due copie della stessa rarità. Prezzi provvisori, nessun acquisto con denaro reale.</p>}
   {openedMother&&<MotherCardDialog preview={openedMother} onClose={()=>setOpenedMother(null)}/>}
  </section>;
 }
@@ -229,12 +244,12 @@ export function ShipHangarPanel({onOpenCatalog}){
  </section>;
 }
 
-function ApprovedMachineShopOffers({shopRarity}){
+function ApprovedMachineShopOffers({shopRarity,now}){
  const locale=useCardTextLocale(),[version,refresh]=useState(0),[notice,setNotice]=useState('');
  const ships=readCollection(),fleet=readFleetInventory(),support=readSupportCollection();
  const allowedPreboss=new Set(approvedPrebossShopEntitlements(ships));
  const allowedSupport=new Set(approvedGuardianUnlockedSupportModels(ships));
- const buy=fn=>{const result=fn();setNotice(result.ok?'Operazione completata':result.reason);if(result.ok){refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));}};
+ const buy=fn=>{const result=fn();setNotice(result.ok?(result.evolution?'Evoluzione avviata verso '+result.evolution.to:'Operazione completata'):result.reason);if(result.ok){refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));}};
  return <div aria-label="Macchine acquistabili" data-transaction={version}>
   <h4>Macchine pre-boss · 30 modelli</h4>
   <p>Ogni modello si sblocca con tre stelle in una singola battaglia. Prezzi da bilanciare.</p>
@@ -251,7 +266,7 @@ function ApprovedMachineShopOffers({shopRarity}){
    return <div key={model.id} className="ship-shop-offer">
     <SupportMachineCard model={model.shipModelId} rarity={model.rarita}/>
     <button type="button" disabled={!unlocked||rarityIndex(shopRarity)<rarityIndex(model.rarita)||fleet.credits<price} onClick={()=>buy(()=>purchaseApprovedSupportBase(model.id,shopRarity))}>{unlocked?'ACQUISTA · '+price+' Crediti':'Sconfiggi il Guardiano'}</button>
-    {support.owned.filter(x=>x.supportId===model.id).map(unit=>{const next=nextShipRarity(unit.rarita),cost=next?approvedMineralConversionCost('support',next):null;return <div key={unit.instanceId}>{unit.rarita}{next&&<button type="button" disabled={rarityIndex(shopRarity)<rarityIndex(next)||fleet.minerals<cost} onClick={()=>buy(()=>purchaseApprovedSupportConversion(unit.instanceId,shopRarity))}>CONVERTI IN {next} · {cost} Minerale</button>}</div>;})}
+    {support.owned.filter(x=>x.supportId===model.id).map(unit=>{const next=nextShipRarity(unit.rarita),cost=next?approvedMineralConversionCost('support',next):null;return <div key={unit.instanceId}>{unit.rarita}{unit.evolution?<EvolutionCountdown job={unit.evolution} now={now}/>:next&&<button type="button" disabled={rarityIndex(shopRarity)<rarityIndex(next)||fleet.minerals<cost} onClick={()=>buy(()=>purchaseApprovedSupportConversion(unit.instanceId,shopRarity))}>CONVERTI IN {next} · {cost} Minerale · {APPROVED_MACHINE_EVOLUTION_MINUTES[next]/60} h</button>}</div>;})}
    </div>;
   })}</div>
   {notice&&<p role="status">{notice}</p>}
