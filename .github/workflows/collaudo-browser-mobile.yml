@@ -1,4 +1,4 @@
-name: Collaudo mobile reale - Eclissi Stellare
+name: Collaudo browser mobile - Eclissi Stellare
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,10 @@ on:
       - '.github/workflows/collaudo-browser-mobile.yml'
       - 'src/OfficialFleetBattle3D.jsx'
       - 'src/OfficialApprovedBattleHud.css'
+      - 'src/App.tsx'
+      - 'src/ExplorationHome.jsx'
+      - 'src/PersonalLoadoutModal.jsx'
+      - 'src/ShopModal.jsx'
       - 'src/ShipCollectionPanels.jsx'
       - 'src/SupportHangarPanel.jsx'
       - 'src/ShipPresentation.jsx'
@@ -98,7 +102,9 @@ jobs:
                 });
                 await visit(page);
                 await splashClick(page);
-                await page.locator('.trophy-pedestal-container').waitFor({timeout:25000});
+                const menuName=/^(Tutte le modalità|All game modes)$/;
+                const modeMenu=page.getByRole('button',{name:menuName});
+                await modeMenu.waitFor({timeout:25000});
                 await page.evaluate(async()=>{
                   const fleet=await import('/src/fleetNext/collection.js');
                   const rarity=await import('/src/fleetNext/rarityCampaign.js');
@@ -110,17 +116,18 @@ jobs:
                 });
                 await page.reload({waitUntil:'domcontentloaded'});
                 await splashClick(page);
-                await page.locator('.trophy-pedestal-container').click({timeout:12000});
-                await page.locator('section.ship-hangar').waitFor({timeout:15000});
+                await modeMenu.click({timeout:12000});
+                await page.getByRole('dialog',{name:menuName}).getByRole('button',{name:/^(Assetto|Loadout)$/}).click({timeout:12000});
+                await page.getByRole('region',{name:'Flotta Hangar',exact:true}).waitFor({timeout:15000});
                 assert.equal(await page.locator('section.ship-hangar button.ship-card[data-rarity="Comune"]').count(),1,
                   'l Hangar deve presentare la prima madre Comune');
                 assert.equal((await page.locator('section.ship-hangar .ship-card-level').first().innerText()).trim(),'Comune',
                   'non mostrare L20 al posto della rarità');
                 assert.equal(await page.locator('section[aria-label="Navicelle di supporto indipendenti"] select').count(),2);
                 await page.screenshot({path:dir+'/02-hangar-rarita.png',fullPage:true,animations:'disabled'});
-                await page.getByRole('button',{name:'Catalogo madri'}).click({timeout:10000});
-                await page.getByText('Catalogo madri · Comune, Rara, Epica, Leggendaria').waitFor({timeout:10000});
-                const firstOffer=page.locator('section[aria-label="Catalogo navicelle per rarità"] .ship-shop-offer').first();
+                await page.getByRole('button',{name:'Catalogo Macchine Madri',exact:true}).click({timeout:10000});
+                await page.getByRole('heading',{name:'Bazar Galattico',exact:true}).waitFor({timeout:10000});
+                const firstOffer=page.getByRole('region',{name:'Catalogo Macchine Madri per rarità',exact:true}).locator('.ship-shop-offer').first();
                 await firstOffer.locator('summary').first().click({timeout:10000});
                 await firstOffer.getByRole('button',{name:/ACQUISTA Rara/}).click({timeout:10000});
                 assert.ok(await page.evaluate(async()=>{
@@ -128,7 +135,7 @@ jobs:
                   return readShipCollection().cards.some(c=>c.shipId==='N00'&&c.rarita==='Rara');
                 }),'l acquisto reale deve aggiungere la madre Rara al salvataggio');
                 console.log('OK: acquisto carta madre Rara e sottrazione Crediti via UI');
-                await page.getByRole('button',{name:/Area/}).first().click({timeout:10000});
+                await page.getByRole('button',{name:'← Area',exact:true}).click({timeout:10000});
                 await page.locator('section.ship-hangar button.ship-card[data-rarity="Rara"]').click({timeout:10000});
                 await page.getByRole('button',{name:'Salva flotta'}).click({timeout:10000});
                 const equipped=await page.evaluate(async()=>{
