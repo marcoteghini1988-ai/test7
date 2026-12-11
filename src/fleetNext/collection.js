@@ -1,3 +1,4 @@
+import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
 import {PREBOSS_BY_ID} from '../overhaul/prebossCatalog.js';
 // Eclissi Stellare — inventario ufficiale: storico esclusive e Personaggi.
@@ -44,7 +45,7 @@ export function normalizeFleetInventory(value){
   oldDeck.length?[...oldDeck]:null;
  candidate.credits=clampInt(value.credits,0,1e9);
  candidate.packsOpened=clampInt(value.packsOpened,0,1e7);
- candidate.equippedMother=shipConfig(value.equippedMother)?value.equippedMother:'N00';
+ candidate.equippedMother=shipConfig(value.equippedMother)&&(!isEventHorizon(value.equippedMother)||EVENT_HORIZON.releaseReady)?value.equippedMother:'N00';
  const oldUpgrades={},upgrades={};
  const keep=(id,n)=>{if(typeof id==='string'&&id.length<120&&Number.isInteger(n)&&n>=1&&n<=MAX_EXCLUSIVE_UPGRADE)oldUpgrades[id]=n;};
  for(const [id,n] of Object.entries(value.retiredExclusiveUpgrades||{}))keep(id,n);
@@ -84,6 +85,7 @@ const record=(inventory,action,note)=>{
  return result;
 };
 export function selectFleetMother(inventory,shipId,ownedShips=[]){
+ if(isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady)return {ok:false,reason:'Madre non ancora rilasciata',inventory};
  if(!shipConfig(shipId))return {ok:false,reason:'Navicella inesistente',inventory};
  if(ownedShips.length&&!ownedShips.includes(shipId))
   return {ok:false,reason:'Navicella non posseduta',inventory};
