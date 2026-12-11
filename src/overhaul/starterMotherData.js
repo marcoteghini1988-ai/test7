@@ -54,6 +54,12 @@ export const APPROVED_STARTER_MOTHER=Object.freeze({
  id:'trailforge',name:'Trailforge',elementId:'metallic',rarita:'Comune',
  starterOnly:true,boss:false,preBoss:false,attacks:1,
  approval:'2d-reference-approved',playable:false,model3d:null,
+ identity:Object.freeze({id:'trailforge',nome:'Trailforge',rarita:'Comune',ruolo:'Iniziale',hp_motore_L1:55,hp_motore_L5:55}),
+ balanceCandidate:Object.freeze({maxHp:330,attackPower:31,defensePercent:5}),
+ generatorCandidate:Object.freeze({quick:Object.freeze({physicalCards:2,maxHpPercent:15,coolingOwnTurns:1})}),
+ componentCandidate:Object.freeze({weapons:260,command:250,bridge:270}),balancePending:true,
  maxHp:null,attackPower:null,defensePercent:null,componentBaseSeconds:null,
  reference:Object.freeze({card:'docs/riferimenti-carte/trailforge/carta-common-en.png',concept:'docs/riferimenti-carte/trailforge/concept.png',views:'docs/riferimenti-carte/trailforge/fronte-retro.png'})
 });
+
+export const isTrailforge=id=>id===APPROVED_STARTER_MOTHER.id;
