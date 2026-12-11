@@ -328,7 +328,16 @@ function ApprovedCardShopOffers({shopRarity}){
  return <section aria-label="Shop carte della campagna" data-revision={revision}>
   <h4>Mazzi pronti del giocatore</h4><p>Configurazioni strategiche separate dagli avversari. Si acquistano soltanto le copie mancanti.</p><label>Slot Assetto <select value={targetSlot} onChange={e=>setTargetSlot(Number(e.target.value))}>{Array.from({length:view.deckSlots},(_,i)=><option key={i} value={i}>Slot {i+1}</option>)}</select></label>{approvedShopDecks().filter(deck=>deck.rarityCap===rarity).map(deck=>{const offer=quoteApprovedShopDeck(fleet,deck.id,shopRarity);return <article key={deck.id}><b>{deck.name}</b><p>{deck.rarityCap} · 40 carte{offer.missingCount!==undefined?' · Mancanti '+offer.missingCount:''}</p>{offer.ok&&offer.missingCount===0?<button onClick={()=>prepareDeck(deck)}>PREPARA MAZZO</button>:<button disabled={!offer.ok} onClick={()=>commit(quoteApprovedShopDeck(readFleetInventory(),deck.id,shopRarity))}>{offer.ok?'ACQUISTA · '+offer.price+' Crediti':offer.reason}</button>}</article>;})}
   <h4>Pacchetti</h4>
-  {APPROVED_SHOP_PACKS.map(pack=>{const offer=quoteApprovedShopPack(fleet,pack.id,shopRarity);return <article key={pack.id}><b>Pacchetto {pack.rarity}</b><p>{pack.count} carte · almeno 1 della rarità indicata · {pack.price} Crediti (candidato)</p><button type="button" disabled={!offer.ok} onClick={()=>buyPack(pack.id)}>{offer.ok?'APRI PACCHETTO':offer.reason}</button></article>;})}
+  {['base','mixed'].map(kind=><section key={kind} aria-label={kind==='base'?'Pacchetti base':'Pacchetti misti'}>
+   <h5>{kind==='base'?'Pacchetti base':'Pacchetti misti'}</h5>
+   {APPROVED_SHOP_PACKS.filter(pack=>pack.kind===kind).map(pack=>{
+    const offer=quoteApprovedShopPack(fleet,pack.id,shopRarity),groups=Object.entries(pack.slots.reduce((counts,r)=>({...counts,[r]:(counts[r]||0)+1}),{}));
+    return <article key={pack.id}><b>{pack.rarity}{kind==='mixed'?' · Misto':''}</b>
+     <p>{groups.map(([r,n])=>n+' '+r).join(' + ')} · carte casuali · {pack.price} Crediti</p>
+     <button type="button" disabled={!offer.ok} onClick={()=>buyPack(pack.id)}>{offer.ok?'APRI PACCHETTO':offer.reason}</button>
+    </article>;
+   })}
+  </section>)}
   <h4>Carte singole</h4>
   <label>Rarità <select value={rarity} onChange={e=>setRarity(e.target.value)}>{SHIP_RARITIES.map(r=><option key={r} value={r}>{r}</option>)}</select></label>
   <label>Categoria <select value={category} onChange={e=>setCategory(e.target.value)}>{['Robot Attack','Energia','Terreno','Counter','Strategia','Personaggio'].map(c=><option key={c}>{c}</option>)}</select></label>
