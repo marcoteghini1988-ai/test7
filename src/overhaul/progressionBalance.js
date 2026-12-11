@@ -52,3 +52,6 @@ export const APPROVED_MINERAL_CONVERSION_COSTS=Object.freeze({
  support:Object.freeze({Rara:8,Epica:18,Leggendaria:32})
 });
 export const approvedMineralConversionCost=(kind,rarity)=>APPROVED_MINERAL_CONVERSION_COSTS[kind]?.[rarity]??null;
+
+// Shared by Mothers and Supports; distinct from post-defeat recovery timers.
+export const APPROVED_MACHINE_EVOLUTION_MINUTES=Object.freeze({Rara:180,Epica:360,Leggendaria:720});
