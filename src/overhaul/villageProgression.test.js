@@ -688,20 +688,35 @@ test('Candidate full campaign XP and mineral progression covers mandatory Crypt 
  assert.equal(playerXpThresholdForLevel(1),180);
 });
 
-test('Ordinary Shop packs enforce level rarity, deliver the guaranteed grade and spend only virtual credits',()=>{
+test('Shop packs draw five random cards with the exact base or mixed rarity recipe and charge only Credits',()=>{
  const inv={...funded(),credits:10000};
- assert.equal(APPROVED_SHOP_PACKS.length,4);
- const epic=APPROVED_SHOP_PACKS[2];
- assert.equal(quoteApprovedShopPack(inv,epic.id,'Rara').ok,false);
- assert.equal(quoteApprovedShopPack({...inv,credits:0},epic.id,'Epica').ok,false);
- const bought=purchaseApprovedShopPack(inv,epic.id,'Epica',()=>0);
- assert.ok(bought.ok,bought.reason);assert.equal(bought.cards.length,epic.count);
- assert.ok(bought.cards.some(id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita==='Epica'));
- assert.ok(bought.cards.every(id=>!APPROVED_RESERVED_PREBUILT_IDS.includes(id)&&['Comune','Rara','Epica'].includes(OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita)));
- assert.equal(bought.inventory.credits,inv.credits-epic.price);
- assert.equal(bought.inventory.minerals,inv.minerals);
- assert.equal(bought.inventory.packsOpened,inv.packsOpened+1);
- const s=storage();writeFleetInventory(bought.inventory,s);assert.equal(readFleetInventory(s).credits,bought.inventory.credits);
+ const rarities=result=>result.cards.map(id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita);
+ assert.equal(APPROVED_SHOP_PACKS.length,6);
+ for(const pack of APPROVED_SHOP_PACKS.filter(p=>p.kind==='base')){
+  const result=purchaseApprovedShopPack(inv,pack.id,pack.rarity,()=>0);
+  assert.ok(result.ok,result.reason);
+  assert.deepEqual(rarities(result),Array(5).fill(pack.rarity));
+  assert.equal(result.inventory.credits,inv.credits-pack.price);
+  assert.equal(result.inventory.minerals,inv.minerals);
+ }
+ for(const [id,locked,unlocked,slots] of [
+  ['shop-pack-mixed-common','Comune','Rara',['Comune','Comune','Comune','Comune','Rara']],
+  ['shop-pack-mixed-rare','Rara','Epica',['Rara','Rara','Rara','Epica','Epica']]
+ ]){
+  assert.equal(quoteApprovedShopPack(inv,id,locked).ok,false);
+  assert.equal(quoteApprovedShopPack({...inv,credits:0},id,unlocked).ok,false);
+  const a=purchaseApprovedShopPack(inv,id,unlocked,()=>0),b=purchaseApprovedShopPack(inv,id,unlocked,()=>.999);
+  assert.ok(a.ok,a.reason);assert.ok(b.ok,b.reason);
+  assert.deepEqual(rarities(a),slots);assert.deepEqual(rarities(b),slots);assert.notDeepEqual(a.cards,b.cards);
+  assert.ok(a.cards.every(card=>!APPROVED_RESERVED_PREBUILT_IDS.includes(card)));
+  assert.equal(a.inventory.credits,inv.credits-a.pack.price);
+  assert.equal(a.inventory.minerals,inv.minerals);
+  assert.equal(a.inventory.packsOpened,inv.packsOpened+1);
+  assert.ok(a.pack.price>APPROVED_SHOP_PACKS.find(p=>p.kind==='base'&&p.rarity===a.pack.rarity).price);
+  const s=storage();writeFleetInventory(a.inventory,s);assert.equal(readFleetInventory(s).credits,a.inventory.credits);
+  let attempts=0;const bad=purchaseApprovedShopPack(inv,id,unlocked,()=>++attempts===3?1:0);
+  assert.equal(bad.ok,false);assert.equal(bad.inventory,inv);
+ }
 });
 
 test('Shop decks are 12 distinct tactical player configurations, no NPC deck can be sold',()=>{
