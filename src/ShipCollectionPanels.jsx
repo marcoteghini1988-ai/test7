@@ -1,3 +1,4 @@
+import {approvedMineralConversionCost} from './overhaul/progressionBalance.js';
 import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
@@ -151,7 +152,7 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
       const next=nextShipRarity(copy.rarita);
       const matching=owned.filter(x=>x.rarita===copy.rarita).length;
       const ready=next&&(approvedCampaign?rarityIndex(shopRarity)>=rarityIndex(next):matching>=RARITY_DUPLICATE_COPIES&&rarityMayBeAcquired(next,native,progress.highestSector));
-      const price=next?rarityEvolutionCost('mother',next):null;
+      const price=next?(approvedCampaign?approvedMineralConversionCost('mother',next):rarityEvolutionCost('mother',next)):null;
       return <div key={copy.instanceId}>
        <small>{copy.instanceId+' · '+copy.rarita}</small>
        {next&&<button type="button" className="ship-upgrade-button"
@@ -242,7 +243,7 @@ function ApprovedMachineShopOffers({shopRarity}){
    return <div key={model.id} className="ship-shop-offer">
     <SupportMachineCard model={model.shipModelId} rarity={model.rarita}/>
     <button type="button" disabled={!unlocked||rarityIndex(shopRarity)<rarityIndex(model.rarita)||fleet.credits<price} onClick={()=>buy(()=>purchaseApprovedSupportBase(model.id,shopRarity))}>{unlocked?'ACQUISTA · '+price+' Crediti':'Sconfiggi il Guardiano'}</button>
-    {support.owned.filter(x=>x.supportId===model.id).map(unit=>{const next=nextShipRarity(unit.rarita),cost=next?rarityEvolutionCost('support',next):null;return <div key={unit.instanceId}>{unit.rarita}{next&&<button type="button" disabled={rarityIndex(shopRarity)<rarityIndex(next)||fleet.minerals<cost} onClick={()=>buy(()=>purchaseApprovedSupportConversion(unit.instanceId,shopRarity))}>CONVERTI IN {next} · {cost} Minerale</button>}</div>;})}
+    {support.owned.filter(x=>x.supportId===model.id).map(unit=>{const next=nextShipRarity(unit.rarita),cost=next?approvedMineralConversionCost('support',next):null;return <div key={unit.instanceId}>{unit.rarita}{next&&<button type="button" disabled={rarityIndex(shopRarity)<rarityIndex(next)||fleet.minerals<cost} onClick={()=>buy(()=>purchaseApprovedSupportConversion(unit.instanceId,shopRarity))}>CONVERTI IN {next} · {cost} Minerale</button>}</div>;})}
    </div>;
   })}</div>
   {notice&&<p role="status">{notice}</p>}
