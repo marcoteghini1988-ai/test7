@@ -1,4 +1,4 @@
-import {approvedReferenceDecks,approvedOrdinaryPackPool,quoteApprovedReferenceDeck,quoteApprovedSingleCard,OFFICIAL_CARD_BY_ID,categoryOf} from './overhaul/progressionCatalog.js';
+import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_BY_ID,categoryOf} from './overhaul/progressionCatalog.js';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
@@ -283,31 +283,19 @@ export function ApprovedMachineAlbum(){
 
  
 function ApprovedCardShopOffers({shopRarity}){
- const [revision,refresh]=useState(0),[rarity,setRarity]=useState('Comune'),[category,setCategory]=useState('Robot Attack'),[notice,setNotice]=useState(''),[tab,setTab]=useState('decks');
- const fleet=readFleetInventory(),claims=readCollection()?.approvedGuardianClaims||[];
- const decks=approvedReferenceDecks().filter(d=>d.kind!=='starter');
+ const [revision,refresh]=useState(0),[rarity,setRarity]=useState('Comune'),[category,setCategory]=useState('Robot Attack'),[notice,setNotice]=useState('');
+ const fleet=readFleetInventory();
  const available=approvedOrdinaryPackPool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
  function commit(quote){
   if(!quote.ok){setNotice(quote.reason);return;}
   try{writeFleetInventory(quote.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Acquisto completato · '+quote.price+' Crediti');}
   catch(e){setNotice('Acquisto non salvato: '+(e?.message||'Errore'));}
  }
- const deckQuote=d=>quoteApprovedReferenceDeck(fleet,d.id,{shopRarity,guardianClaims:claims});
- return <section aria-label="Shop carte e mazzi della campagna" data-revision={revision}>
-  <h4>Mazzi e carte singole</h4>
-  <button type="button" onClick={()=>setTab('decks')}>Mazzi pronti</button>
-  <button type="button" onClick={()=>setTab('single')}>Carte singole</button>
-  {tab==='decks'?<div className="ship-collection-grid">{decks.map(d=>{
-   const unlocked=!d.requiresBossEncounterId||claims.includes(d.requiresBossEncounterId),quote=deckQuote(d);
-   return <div className="ship-shop-offer" key={d.id}>
-    <h5>{d.name}</h5><p>{d.rarityCap} · 40 carte</p>
-    <details><summary>Composizione</summary><ol>{[...new Set(d.cards)].map(id=><li key={id}>{OFFICIAL_CARD_BY_ID[id]?.nome||OFFICIAL_CARD_BY_ID[id]?.name||id} ×{d.cards.filter(x=>x===id).length}</li>)}</ol></details>
-    <button type="button" disabled={!quote.ok} onClick={()=>commit(quoteApprovedReferenceDeck(readFleetInventory(),d.id,{shopRarity,guardianClaims:readCollection()?.approvedGuardianClaims||[]}))}>{!unlocked?'Sconfiggi il Guardiano':quote.ok?'ACQUISTA · '+quote.price+' Crediti':quote.reason}</button>
-   </div>;
-  })}</div>:<><label>Rarità <select value={rarity} onChange={e=>setRarity(e.target.value)}>{SHIP_RARITIES.map(r=><option key={r} value={r}>{r}</option>)}</select></label>
-   <label>Categoria <select value={category} onChange={e=>setCategory(e.target.value)}>{['Robot Attack','Energia','Terreno','Counter','Strategia','Personaggio'].map(c=><option key={c}>{c}</option>)}</select></label>
-   <div className="ship-collection-grid">{available.map(c=>{const quote=quoteApprovedSingleCard(fleet,c.id,shopRarity);return <div key={c.id} className="ship-shop-offer"><b>{c.nome||c.name||c.id}</b><p>{c.rarita} · possedute {fleet.owned[c.id]||0}</p><button type="button" disabled={!quote.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(),c.id,shopRarity))}>{quote.ok?'ACQUISTA · '+quote.price+' Crediti':quote.reason}</button></div>;})}</div>
-  </>}
+ return <section aria-label="Shop carte singole della campagna" data-revision={revision}>
+  <h4>Carte singole</h4>
+  <label>Rarità <select value={rarity} onChange={e=>setRarity(e.target.value)}>{SHIP_RARITIES.map(r=><option key={r} value={r}>{r}</option>)}</select></label>
+  <label>Categoria <select value={category} onChange={e=>setCategory(e.target.value)}>{['Robot Attack','Energia','Terreno','Counter','Strategia','Personaggio'].map(c=><option key={c}>{c}</option>)}</select></label>
+  <div className="ship-collection-grid">{available.map(c=>{const quote=quoteApprovedSingleCard(fleet,c.id,shopRarity);return <div key={c.id} className="ship-shop-offer"><b>{c.nome||c.name||c.id}</b><p>{c.rarita} · possedute {fleet.owned[c.id]||0}</p><button type="button" disabled={!quote.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(),c.id,shopRarity))}>{quote.ok?'ACQUISTA · '+quote.price+' Crediti':quote.reason}</button></div>;})}</div>
   {notice&&<p role="status">{notice}</p>}
  </section>;
 }
