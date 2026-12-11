@@ -111,7 +111,7 @@ export function approvedCryptProgress(verifiedProgress){
 // Approved Escalation attempt policy: a fixed roster of three distinct
 // Mother instances, with no repairs or replacements until the attempt ends.
 // The server/persistence caller must verify roster ownership and battle outcomes.
-export const APPROVED_ESCALATION_RULES=Object.freeze({seriesCount:3,encountersPerSeries:7,motherCount:3,repairAllowed:false,replaceRosterAllowed:false});
+export const APPROVED_ESCALATION_RULES=Object.freeze({seriesCount:3,encountersPerSeries:7,motherCount:3,deckCount:3,deckSelection:'any_carried_deck_before_each_encounter',deckBoundToMother:false,editDeckDuringAttempt:false,repairAllowed:false,replaceRosterAllowed:false});
 export function approvedEscalationAttemptStatus(lockedMotherIds,verifiedDestroyedMotherIds=[]){
  if(!Array.isArray(lockedMotherIds)||lockedMotherIds.length!==APPROVED_ESCALATION_RULES.motherCount||
   lockedMotherIds.some(id=>typeof id!=='string'||!id.trim())||new Set(lockedMotherIds).size!==3||
