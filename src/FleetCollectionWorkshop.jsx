@@ -5,7 +5,7 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {GENERAL_CARDS,BOSS_CARDS,SHIP_CONFIGS,NEXT_COMMON_CARDS,APPROVED_STRATEGY_CARDS,ALL_COUNTER_CARDS,ENERGY_CARDS,
  cardDisplayFacePath as cardFacePath,card,cardCopyLimit,FUSION_SHIP_CARDS,FUSION_DENIAL_TRAPS,DISCARD_WEAPONS,TEMP_SUPPORT_WEAPONS,SIPHON_ATTACKS,ELEMENTAL_TERRAIN_CARDS,ELEMENTAL_TERRAIN_BY_ID} from './fleetNext/rules.js';
 import {readNextDeckSelection,saveNextDeckSelection,buildNextBaseDeck,buyNextCommonCard,evolveNextTerrainWithDuplicates,evolveNextEnergyWithDuplicates,evolveNextWeaponWithDuplicates,evolveNextCounterWithDuplicates,counterNextRarity,
- NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
+ NEXT_CARD_COSTS,NEXT_TEMP_WEAPON_IDS,NEXT_WEAPON_COLLECTION_CARDS,NEXT_ROBOT_COMBO_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID,
  MAX_WEAPON_INVENTORY_COPIES} from './fleetNext/nextDeckLoadout.js';
 import {describeEffect,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
 import {WEAPON_NEAR_FINAL_BY_ID} from './fleetNext/weaponRarityEvolutions.js';
@@ -235,6 +235,11 @@ export default function FleetCollectionWorkshop({initialTab='generic'}){
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_WEAPON_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&
      c.rarita===weaponRarity).map(genericCardTile)}
+   </div>
+   <h3 style={{fontSize:13}}>Robot Attack Combo · {NEXT_ROBOT_COMBO_COLLECTION_CARDS.length} carte Epiche e Leggendarie</h3>
+   <p style={small}>Due elementi per coppia. Le sinergiche attaccano anche singolarmente; le simbiotiche richiedono entrambe le carte. Grafica e acquisizione da completare.</p>
+   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
+    {NEXT_ROBOT_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>33 nuove carte dei sistemi e Collasso dei Due Campi</h3>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
