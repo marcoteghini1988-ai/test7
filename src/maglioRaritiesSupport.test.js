@@ -53,8 +53,11 @@ for(const variant of MAGLIO_VARIANTS){
  test(variant.rarity+' · la vera IA usa la propria variante e colpisce un supporto reale',()=>{
   const b=createMaglioReviewBattle({cardId:variant.id,supports:true,nowMs:0});
   const {r}=play(b,'A',{kind:'escort',id:b.sides.B.escorts[0].id,slot:0});
-  const ai=autoFleetTurn(r.battle,'B');assert.ok(ai.cards.includes(0));
-  const reply=resolvePreparedFleetTurn(r.battle,'B',ai,5000);
+  const isolated={...r.battle,sides:{...r.battle.sides,
+   B:{...r.battle.sides.B,hand:[variant.id]}}};
+  const ai=autoFleetTurn(isolated,'B');
+  assert.deepEqual(ai.cards,[0],'La variante legale deve essere giocabile dall’IA con una sola carta');
+  const reply=resolvePreparedFleetTurn(isolated,'B',ai,5000);
   assert.equal(reply.ok,true,reply.reason);
   const [shot]=maglioShots(reply.events);
   assert.equal(shot.cardId,variant.id);assert.equal(shot.who,'B');assert.equal(shot.targetKind,'escort');
