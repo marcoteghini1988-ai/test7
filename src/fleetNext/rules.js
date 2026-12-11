@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from '../overhaul/guardianComboCards.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
@@ -183,6 +184,7 @@ export function cardDisplayFacePath(id,level=1){
 export const cardPreviewFacePath=(id,level=1)=>guardianComboFacePath(id,getCardTextLocale(),true)|| (ELEMENTAL_COUNTER_BY_ID[id]?
  CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level));
 export function shipConfig(id){
+ if(isTrailforge(id))return {id,name:APPROVED_STARTER_MOTHER.name,rarity:'Comune',l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,partUnlockLevels:{weapons:1,generator:1,bridge:1,command:1},cardCountProposed:0,supportGradesByLevel:[[]],reserveCountByLevel:[0],fusionLimitByLevel:[0]};
  if(isEventHorizon(id))return {id,name:EVENT_HORIZON.name,rarity:EVENT_HORIZON.rarity,l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,partUnlockLevels:{weapons:1,generator:1,bridge:1,command:1},cardCountProposed:0,supportGradesByLevel:[[]],reserveCountByLevel:[0],fusionLimitByLevel:[0]};
  const npc=campaignEncounterMotherById(id);
  return SHIP_CONFIGS[id]||(npc?{id,name:npc.nameIt,rarity:npc.rarity,l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,
