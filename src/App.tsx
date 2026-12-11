@@ -72,6 +72,7 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 // The original HomeScreen remains in the repository and in the pre-exploration
 // backup branch; the live home now uses the walking world.
 import HomeScreen from './ExplorationHome';
+import ApprovedVillageHome,{APPROVED_TOUCH_HOME_RELEASE_READY} from './overhaul/ApprovedVillageHome.jsx';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
 
@@ -7275,7 +7276,7 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        <HomeScreen
+        APPROVED_TOUCH_HOME_RELEASE_READY ? <ApprovedVillageHome playerLevel={level} locale={lang} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}/> : <HomeScreen
           locale={lang}
           nickname={nickname}
           level={level}
