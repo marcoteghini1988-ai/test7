@@ -1,6 +1,7 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -73,4 +74,25 @@ test('Carried Mothers and Support bays are separate and persist active choice',(
  inv=done(inv,'hangar',1000);support=equipApprovedSupportInstance(support,inv,0,unit.instanceId,1e9);
  assert.equal(approvedEquippedSupportRoster(support,inv,1e9).length,1);
  assert.equal(approvedVillageView(inv,1e9).motherSlots,3);
+});
+
+test('Four map archive entries, only campaign is available before configured fragments',()=>{
+ const inv=funded();const maps=approvedMapArchive(inv,{},1000);
+ assert.deepEqual(maps.map(m=>m.id),['campaign','mythic','treasure','keys']);
+ assert.deepEqual(maps.filter(m=>m.complete).map(m=>m.id),['campaign']);
+ inv.village.mapFragments.mythic=['a','a'];
+ assert.equal(approvedMapArchive(inv,{mythic:['a','b']},1000).find(m=>m.id==='mythic').complete,false);
+ inv.village.mapFragments.mythic.push('b');
+ assert.equal(approvedMapArchive(inv,{mythic:['a','b']},1000).find(m=>m.id==='mythic').complete,true);
+});
+test('Approved village is mounted by real App Home and same-origin bridge connects buildings',()=>{
+ const app=readFileSync(new URL('../App.tsx',import.meta.url),'utf8');
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ const bridge=readFileSync(new URL('../../public/world2475/scripts/overhaul/helios-home.html',import.meta.url),'utf8');
+ assert.match(app,/APPROVED_TOUCH_HOME_RELEASE_READY \? <ApprovedVillageHome/);
+ assert.match(home,/event.origin!==window.location.origin/);
+ assert.match(home,/event.source!==frame.current\?\.contentWindow/);
+ assert.match(home,/ApprovedAssettoPanel/);assert.match(home,/ApprovedShopVillagePanel/);assert.match(home,/ApprovedHangarPanel/);
+ assert.doesNotMatch(home,/exploration-avatar|roadRoute/);
+ assert.match(bridge,/eclissi:open-building/);assert.match(bridge,/event.source!==window.parent/);
 });
