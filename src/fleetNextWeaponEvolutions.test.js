@@ -142,3 +142,25 @@ test('La Carta Arma evoluta infligge piu danno senza cambiare gli slot',()=>{
   assert.equal(result.battle.sides.A.machines[0].sourceCardId,c.id);
  }
 });
+
+test('Approved point 2: exact 80 reserved IDs and all 43 playable reference decks',async()=>{
+ const {APPROVED_RESERVED_PREBUILT_IDS,APPROVED_RESERVED_PREBUILT_COUNTS,isApprovedPremadeEligible}=await import('./fleetNext/nextDeckLoadout.js');
+ const {approvedReferenceDecks}=await import('./overhaul/progressionCatalog.js');
+ const {validateOfficialDeck}=await import('./overhaul/starterDecks.js');
+ assert.deepEqual(APPROVED_RESERVED_PREBUILT_COUNTS,{strategy:17,counter:48,robotAttack:15});
+ assert.equal(new Set(APPROVED_RESERVED_PREBUILT_IDS).size,80);
+ for(const id of APPROVED_RESERVED_PREBUILT_IDS)assert.ok(card(id),'Missing reserved '+id);
+ const decks=approvedReferenceDecks();
+ assert.equal(decks.length,43);
+ assert.equal(decks.filter(d=>d.kind==='starter').length,3);
+ assert.equal(decks.filter(d=>d.kind==='strategic').length,30);
+ assert.equal(decks.filter(d=>d.kind==='boss').length,10);
+ for(const d of decks){
+  assert.equal(d.cards.length,40,d.id);
+  assert.equal(validateOfficialDeck(d.cards),'' ,d.id);
+  assert.ok(d.cards.every(isApprovedPremadeEligible),d.id);
+  if(d.kind==='starter')assert.ok(d.cards.every(id=>card(id).rarita==='Comune'),d.id);
+  if(d.kind==='boss')assert.ok(d.requiresBossEncounterId,d.id);
+ }
+ assert.equal(new Set(decks.map(d=>d.cards.slice().sort().join('|'))).size,43);
+});
