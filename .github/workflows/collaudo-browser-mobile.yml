@@ -204,6 +204,30 @@ jobs:
                 console.log('OK: solo il secondo supporto perde HP: '+before.join('/')+' → '+after.join('/'));
                 await context.close();
               }
+              console.log('COLLAUDO 4: due carte Energia si attivano una alla volta senza ESEGUI');
+              {
+                const {context,page}=await contextAndPage();
+                await page.goto('http://127.0.0.1:5173/.maglio-review.html',{waitUntil:'domcontentloaded'});
+                await page.getByRole('combobox',{name:'Robot Attack',exact:true}).selectOption('weapon-confirmed-metallic-maglio');
+                const charges=page.locator('[data-fleet-card-slot="A-5"]');
+                const energies=page.locator('.live-special-hand button[data-family="energy"]');
+                await energies.first().waitFor({timeout:8000});
+                const before=Number(await charges.getAttribute('data-energy-charge-count'));
+                const handBefore=await energies.count();
+                assert.equal(before,0,'La pila Energia deve iniziare vuota');
+                assert.ok(handBefore>=2,'La mano deve contenere almeno due carte Energia');
+                for(let n=1;n<=2;n++){
+                  await energies.first().tap({timeout:8000});
+                  await page.waitForFunction(({wanted,remaining})=>
+                    Number(document.querySelector('[data-fleet-card-slot="A-5"]')?.getAttribute('data-energy-charge-count'))===wanted&&
+                    document.querySelectorAll('.live-special-hand button[data-family="energy"]').length===remaining,
+                   {wanted:before+n,remaining:handBefore-n},{timeout:8000});
+                }
+                ensureClean();
+                console.log('OK: due tocchi, due carte spostate dalla mano alla pila Energia, nessun ESEGUI');
+                await page.screenshot({path:dir+'/05-energia-immediata.png',fullPage:true,animations:'disabled'});
+                await context.close();
+              }
               console.log('COLLAUDO MOBILE COMPLETATO: nessun errore Javascript e salvataggi persistenti');
             }catch(error){
               console.error('COLLAUDO BROWSER FALLITO: '+(error.stack||error));
