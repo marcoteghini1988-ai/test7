@@ -77,6 +77,9 @@ if(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.length!==90||
  APPROVED_TEN_GUARDIAN_ROSTER.some(g=>new Set(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.element===g.element).map(e=>e.cardId)).size!==3))
  throw Error('Campagna approvata: 90 incontri e 30 macchine native obbligatori');
 
+// Reward policy; amounts for each encounter await final economy balancing.
+export const APPROVED_CAMPAIGN_VICTORY_REWARDS=Object.freeze({repeatCredits:'reduced',repeatExperience:'reduced',repeatUniqueRewards:false,newMilestoneRewards:true});
+
 // Campaign progression counts verified, distinct encounter victories, never the
 // largest sector index; this allows branching paths without premature boss unlock.
 export function approvedTerritoryVictoryStatus(order,verifiedEncounterStars){
