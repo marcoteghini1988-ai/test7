@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Identità e geometria logica delle dodici madri, condivise con la battaglia attuale.
@@ -12,7 +13,7 @@ export const SUIT_SIGNS={H:'♥',D:'♦',C:'♣',S:'♠'};
 export const PHASE1_SHIPS=PHASE1_CATALOG.ships;
 export const rankLabel=value=>value===1?'A':value===11?'J':value===12?'Q':value===13?'K':String(value);
 
-export function getShipDefinition(id){if(isEventHorizon(id))return EVENT_HORIZON.identity;const npc=campaignEncounterMotherById(id);if(npc)return {...npc,nome:npc.nameIt,rarita:npc.rarity,hp_motore_L1:55,hp_motore_L5:55,ruolo:'Ordinary encounter'};const starter=STARTER_MOTHER_BY_ID[id];return PHASE1_SHIPS.find(x=>x.id===id)||(starter?{...starter,id:starter.id,nome:starter.name,rarita:'Comune',hp_motore_L1:55,hp_motore_L5:55,ruolo:starter.role}:null);}
+export function getShipDefinition(id){if(isEventHorizon(id))return EVENT_HORIZON.identity;if(isTrailforge(id))return APPROVED_STARTER_MOTHER.identity;const npc=campaignEncounterMotherById(id);if(npc)return {...npc,nome:npc.nameIt,rarita:npc.rarity,hp_motore_L1:55,hp_motore_L5:55,ruolo:'Ordinary encounter'};const starter=STARTER_MOTHER_BY_ID[id];return PHASE1_SHIPS.find(x=>x.id===id)||(starter?{...starter,id:starter.id,nome:starter.name,rarita:'Comune',hp_motore_L1:55,hp_motore_L5:55,ruolo:starter.role}:null);}
 export function getWeaponsForShip(id){return PHASE1_CATALOG.weapons.filter(x=>x.nave_id===id);}
 export function shipSuits(id){
  return [...new Set(getWeaponsForShip(id).flatMap(w=>[
@@ -40,7 +41,7 @@ export function fleetCompatibility(playerIds,enemyIds,level=1,playerLevels={},en
 export function newVessel(id='N00',level=1){
  const def=getShipDefinition(id);if(!def)throw Error('Nave inesistente '+id);
  const l=vesselLevel(level);
- if(isEventHorizon(id)||STARTER_MOTHER_BY_ID[id]||campaignEncounterMotherById(id))return {id,name:def.nome,rarity:def.rarita||'Comune',level:1,engines:{plus:{hp:55,max:55},minus:{hp:55,max:55}},weapons:[]};
+ if(isEventHorizon(id)||isTrailforge(id)||STARTER_MOTHER_BY_ID[id]||campaignEncounterMotherById(id))return {id,name:def.nome,rarity:def.rarita||'Comune',level:1,engines:{plus:{hp:55,max:55},minus:{hp:55,max:55}},weapons:[]};
  const prog=shipLevel(id,l);if(!prog)throw Error('Progressione assente '+id+'/'+l);
  const engines={};ENGINE_KEYS.forEach((op,i)=>{if(i<prog.motori)engines[op]={hp:prog.hp_per_motore,max:prog.hp_per_motore};});
  return {id,name:def.nome,rarity:def.rarita,level:l,engines,weapons:getWeaponsForShip(id).map(w=>({...w,damage:gunLevel(w.id,l)?.danno_per_proiettile??w.danno_colpo_L1,charge:0})),};
