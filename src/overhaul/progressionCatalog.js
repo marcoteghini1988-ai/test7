@@ -368,7 +368,7 @@ export function approvedDuplicateExchangeSpare(inventory,id){
 export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLevel,rewardPolicy}={}){
  const fail=reason=>({ok:false,reason,inventory});
  if(!Number.isSafeInteger(shopLevel)||shopLevel<5)return fail('Sblocca gli scambi al livello 5 dello Shop');
- if(!['any','unowned'].includes(rewardPolicy))return fail('Criterio di estrazione da definire');
+ if(!['any','prefer_unowned'].includes(rewardPolicy))return fail('Criterio di estrazione da definire');
  if(!Object.hasOwn(APPROVED_DUPLICATE_EXCHANGE_RECIPES,rarity))return fail('Rarità non valida');
  const recipe=APPROVED_DUPLICATE_EXCHANGE_RECIPES[rarity];
  if(!Array.isArray(cardIds)||cardIds.length!==Object.values(recipe).reduce((a,b)=>a+b,0))return fail('Completa la ricetta');
@@ -383,10 +383,11 @@ export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLev
  const eligible=approvedOrdinaryPackPool(rarity).filter(id=>{
   if(inputs.has(id)||!approvedWagerCardEligible(id))return false;
   const copies=inventory.owned?.[id]||0;
-  return (rewardPolicy==='any'||copies===0)&&copies<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]);
+  return copies<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]);
  });
  if(!eligible.length)return fail('Nessuna carta disponibile per lo scambio');
- return {ok:true,rarity,inputs:[...inputs],eligible};
+ const missing=eligible.filter(id=>!inventory.owned[id]);
+ return {ok:true,rarity,inputs:[...inputs],eligible:rewardPolicy==='prefer_unowned'&&missing.length?missing:eligible};
 }
 export function exchangeApprovedDuplicateCards(inventory,rarity,cardIds,options={},random=Math.random){
  const quote=quoteApprovedDuplicateExchange(inventory,rarity,cardIds,options);
