@@ -604,6 +604,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  if(!def||!side)return 'Carta non disponibile';
  if(chaosBlocks(side,def.id))return 'Blocco del Caos';
  if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
+ if(def.comboMode==='symbiosis'&&immediateRobotReaction)return 'La carta simbiotica richiede una coppia completa';
  if(def.playable===false&&!(ROBOT_COMBO_BY_ID[def.id]&&battle?.mode==='robot-combo-review'))return def.designOnly?
   'Carta Robot Attack progettata: danni, costo o sequenza non ancora determinati':
   'Esclusiva registrata: effetto di battaglia ancora da implementare';
@@ -3929,6 +3930,7 @@ function applyCard(b,who,id,ctx,events,order){
 function applyCardCore(b,who,id,ctx,events,order){
  const side=b.sides[who],def=card(id),role=cardRole(id);
  if(ROBOT_COMBO_BY_ID[id]&&def.playable===false&&b.mode!=='robot-combo-review')return false;
+ if(ROBOT_COMBO_BY_ID[id]?.comboMode==='symbiosis'&&!ctx.comboPairedIds?.includes(ROBOT_COMBO_BY_ID[id].comboMateId))return false;
  synchronizeRemainderSuppressions(b);
  if(role==='attack'&&!['systemModifier','fieldReset'].includes(def.effectSpec?.type)&&
   ctx.nebulaUnredirectableCardId==null&&nebulaModuleActive(side,'nx-e01-09',b.ply)){
@@ -6406,6 +6408,7 @@ function resolveFleetNextTurnOnce(battle,who,order={},nowMs=0,peakJournal=null){
   const paid=side.hand.splice(index<0?0:index,1);side.discard.push(...paid);characterFourthPlayPaid=paid.length;
  }
  const ctx=createFleetActionContext(who,nowMs,order);
+ ctx.comboPairedIds=cards;
  ctx.effectSerial=side.sequentialPlayed?.length||0;
  ctx.bypass=!!side.sequentialBypass;ctx.bypassPlayed=!!side.sequentialBypass;
  ctx.provisionalFreshEnergySpent=side.sequentialFreshIonicSpent||0;
@@ -6750,7 +6753,7 @@ export function playImmediateFleetComboPair(battle,who,indices,order={},nowMs=0)
   else if(!targets.some(t=>t.kind===selected.targetKind&&t.id===selected.targetId))return fail('Scegli un bersaglio avversario',timed.battle,timed.events);
   const reason=validateFleetTurn(b,who,selected);
   if(reason)return fail(reason,timed.battle,timed.events);
-  const ctx=createFleetActionContext(who,nowMs,selected);ctx.effectSerial=prev.length;ctx.onlyComboPair=pair.id;
+  const ctx=createFleetActionContext(who,nowMs,selected);ctx.effectSerial=prev.length;ctx.onlyComboPair=pair.id;ctx.comboPairedIds=ids;
   resolveHydraGuess(b,who,selected,events);
   takeCards(side,indices);
   if(Number.isInteger(side.chaos?.index))side.chaos.index-=indices.filter(i=>i<side.chaos.index).length;
