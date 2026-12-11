@@ -67,3 +67,44 @@ if(ROBOT_COMBO_PAIRS.length!==20||ROBOT_COMBO_CARDS.length!==40||
  ROBOT_COMBO_PAIRS.filter(p=>p.mode==='synergy').length!==10||
  ROBOT_COMBO_CARDS.filter(c=>c.rarita==='Epica').length!==20||
  ROBOT_COMBO_CARDS.filter(c=>c.rarita==='Leggendaria').length!==20)throw Error('Robot Combo catalog incomplete');
+
+// Runtime-independent deterministic targeting and exact per-pair status intent.
+// Actual damage and protection are applied by the official engine, not here.
+export function planRobotComboVolley(id,{target=null,targets=[],matched=false,suppressed=false,leader=true}={}){
+ const c=ROBOT_COMBO_BY_ID[id],p=robotComboPairFor(id);
+ if(!c||!p)return {ok:false,reason:'unknown',hits:[],status:null};
+ const living=targets.filter(t=>t&&t.hp>0);
+ const primary=target&&living.find(t=>t.kind===target.kind&&t.id===target.id);
+ const mother=living.find(t=>t.kind==='part');
+ const supports=living.filter(t=>t.kind==='escort');
+ const hits=[],push=(t,damage,elementId,phase,bypass=false)=>{
+  if(t&&damage>0)hits.push({targetKind:t.kind,targetId:t.id,damage,elementId,phase,bypass});
+ };
+ if(p.mode==='symbiosis'&&!matched)return {ok:false,reason:'pair-required',hits,status:null};
+ if(p.mode==='synergy'){
+  if(!primary)return {ok:false,reason:'target-required',hits,status:null};
+  push(primary,c.effectSpec.weaponProfile.baseDamage,c.elementId,'solo');
+ }
+ if(!matched||suppressed||!leader)return {ok:true,hits,status:null,combo:false};
+ const elementId=c.elementId; // combined hit uses the activating half's element
+ const effect=p.effect;
+ if(effect==='disableSupport'&&primary?.kind!=='escort')return {ok:false,reason:'support-required',hits:[],status:null};
+ if(['area','areaBurn'].includes(effect)){
+  for(const t of [...supports,...(mother?[mother]:[])])push(t,p.damage,elementId,'combo',t.kind==='part');
+ }else if(effect==='split'){
+  const choices=[...supports,...(mother?[mother]:[])];
+  for(let i=0;i<p.splitHits&&choices.length;i++)push(choices[i%choices.length],p.damage,elementId,'combo',choices[i%choices.length].kind==='part');
+ }else if(effect==='supports'){
+  for(const t of supports.length?supports:mother?[mother]:[])push(t,p.damage,elementId,'combo');
+ }else if(effect==='bypass'){
+  push(mother,p.damage,elementId,'combo',true);
+ }else if(effect==='mother'){
+  if(supports.length)return {ok:false,reason:'mother-covered',hits:[],status:null};
+  push(mother,p.damage,elementId,'combo');
+ }else{
+  if(!primary)return {ok:false,reason:'target-required',hits:[],status:null};
+  push(primary,p.damage,elementId,'combo');
+ }
+ if(!hits.some(h=>h.phase==='combo'))return {ok:false,reason:'no-target',hits:[],status:null};
+ return {ok:true,hits,combo:true,status:{effect,damage:p.burnDamage,turns:p.burnTurns,shieldHp:p.shieldHp,energyDrain:p.energyDrain}};
+}
