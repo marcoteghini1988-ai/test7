@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {approvedBuildingUpgradeMinutes,VILLAGE_UPGRADE_CANDIDATES,APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy,quoteApprovedAcceleration,spendApprovedAcceleration} from './villageProgression.js';
+import {approvedBuildingUpgradeMinutes,approvedShopRarityForLevel,VILLAGE_UPGRADE_CANDIDATES,APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy,quoteApprovedAcceleration,spendApprovedAcceleration} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -13,7 +13,7 @@ import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROV
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
-import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,drawApprovedProgressionCards,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
+import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,drawApprovedProgressionCards,approvedOrdinaryPackPool,APPROVED_DUPLICATE_EXCHANGE_RECIPES,quoteApprovedDuplicateExchange,exchangeApprovedDuplicateCards,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -740,6 +740,34 @@ test('Only mixed and base Legendary Shop packs consume an independent daily purc
  const earned=drawApprovedProgressionCards(inv,5,'Leggendaria',()=>.99);
  assert.ok(earned.ok&&earned.cards.length===5);
  assert.deepEqual(earned.inventory.village.shopPackPurchases,inv.village.shopPackPurchases);
+});
+
+test('A higher Shop service level preserves all four card rarities and existing pack stock',()=>{
+ assert.deepEqual([1,2,3,4,5].map(approvedShopRarityForLevel),['Comune','Rara','Epica','Leggendaria','Leggendaria']);
+ for(const pack of APPROVED_SHOP_PACKS)assert.ok(quoteApprovedShopPack({...funded(),credits:50000},pack.id,approvedShopRarityForLevel(5)).ok);
+});
+test('Duplicate exchanges use exact recipes, preserve saved decks, and cannot charge for a failed draw',()=>{
+ assert.deepEqual(APPROVED_DUPLICATE_EXCHANGE_RECIPES,{
+  Comune:{Comune:2},Rara:{Comune:2,Rara:1},Epica:{Rara:2,Epica:1},Leggendaria:{Epica:2,Leggendaria:1}
+ });
+ const [common,another]=approvedOrdinaryPackPool('Comune').filter(approvedWagerCardEligible);
+ const [rare]=approvedOrdinaryPackPool('Rara').filter(approvedWagerCardEligible);
+ assert.ok(common&&another&&rare);
+ const inv={...funded(),owned:{[common]:3,[another]:1,[rare]:2}};
+ const cards=[common,common,rare],opts={shopLevel:5,rewardPolicy:'prefer_unowned'};
+ assert.equal(quoteApprovedDuplicateExchange(inv,'Rara',cards,{...opts,shopLevel:4}).ok,false);
+ assert.equal(quoteApprovedDuplicateExchange(inv,'Rara',[common,another,rare],opts).ok,false);
+ const reserved={...inv,village:{...inv.village,savedDecks:[[common,common],null,null]}};
+ assert.equal(quoteApprovedDuplicateExchange(reserved,'Rara',cards,opts).ok,false);
+ const invalid=exchangeApprovedDuplicateCards(inv,'Rara',cards,opts,()=>1);
+ assert.equal(invalid.ok,false);assert.equal(invalid.inventory,inv);
+ const result=exchangeApprovedDuplicateCards(inv,'Rara',cards,opts,()=>0);
+ assert.ok(result.ok,result.reason);
+ assert.equal(result.inventory.owned[common],1);assert.equal(result.inventory.owned[rare],1);
+ assert.equal(inv.owned[rare],2);assert.notEqual(result.rewardId,rare);
+ assert.equal(OFFICIAL_CARD_CATALOG.find(c=>c.id===result.rewardId).rarita,'Rara');
+ assert.equal(result.inventory.credits,inv.credits);
+ assert.equal(result.inventory.minerals,inv.minerals);
 });
 
 test('Shop decks are 12 distinct tactical player configurations, no NPC deck can be sold',()=>{
