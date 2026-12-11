@@ -107,7 +107,7 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 
 ### Difficoltà dei 90 sfidanti
 
-Approvata progressione mista graduale: Comuni all'inizio, poi Rare, infine Epiche; nessun pre-boss Leggendario. Distribuzione provvisoria per i dieci territori (Comune/Rara/Epica): 9/0/0, 7/2/0, 5/4/0, 3/6/0, 0/9/0, 0/7/2, 0/5/4, 0/3/6, 0/1/8, 0/0/9. Nove incontri per territorio, 90 totali, usando i 30 modelli già approvati. I valori numerici si collaudano nel bilanciamento; la nuova mappa runtime non è ancora attiva.
+Approvata progressione mista graduale: Comuni all'inizio, poi Rare, infine Epiche; nessuna Macchina Madre pre-boss Leggendaria; nei mazzi degli sfidanti avanzati possono tuttavia esserci alcune singole carte Leggendarie, non mazzi interamente Leggendari. Quantità e soglie da bilanciare. Distribuzione provvisoria per i dieci territori (Comune/Rara/Epica): 9/0/0, 7/2/0, 5/4/0, 3/6/0, 0/9/0, 0/7/2, 0/5/4, 0/3/6, 0/1/8, 0/0/9. Nove incontri per territorio, 90 totali, usando i 30 modelli già approvati. I valori numerici si collaudano nel bilanciamento; la nuova mappa runtime non è ancora attiva.
 
 ## Cripta delle dieci Madri e rivelazione del territorio segreto (concept approvato)
 
