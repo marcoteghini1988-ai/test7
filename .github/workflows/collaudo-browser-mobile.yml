@@ -174,6 +174,36 @@ jobs:
                 ensureClean();
                 await context.close();
               }
+              console.log('COLLAUDO 3: tocca il secondo supporto e verifica il danno sul bersaglio scelto');
+              {
+                const {context,page}=await contextAndPage();
+                await page.goto('http://127.0.0.1:5173/.maglio-review.html',{waitUntil:'domcontentloaded'});
+                await page.getByRole('combobox',{name:'Robot Attack',exact:true}).selectOption('weapon-confirmed-metallic-maglio');
+                await page.getByRole('checkbox',{name:'Supporti in campo',exact:true}).check();
+                const enemy=page.locator('[data-fleet-side="B"]');
+                const targets=enemy.getByRole('button',{name:/^Attacca .* punti$/});
+                const meters=page.getByRole('group',{name:'Integrità flotta avversario',exact:true}).getByRole('meter');
+                const hitPoints=()=>meters.evaluateAll(items=>items.map(item=>Number(item.getAttribute('aria-valuenow'))));
+                assert.equal(await targets.count(),2,'La prova deve avere due supporti avversari');
+                const before=await hitPoints();
+                assert.equal(before.length,3,'Due supporti e una Madre con HP leggibili');
+                assert.ok(before.every(hp=>hp>0),'Entrambi i bersagli devono essere vivi');
+                const weapon=page.locator('.live-special-hand button[data-fleet-hand-index="0"]');
+                await weapon.tap({timeout:8000});
+                await targets.nth(1).tap({timeout:8000});
+                await page.waitForFunction(old=>{
+                  const units=[...document.querySelectorAll('.live-fleet-bar--B [role="meter"]')];
+                  return units.length===3&&Number(units[2].getAttribute('aria-valuenow'))<old;
+                },before[2],{timeout:15000});
+                const after=await hitPoints();
+                assert.equal(after[0],before[0],'Il supporto non scelto non deve perdere HP');
+                assert.equal(after[1],before[1],'La Madre non deve perdere HP');
+                assert.ok(after[2]<before[2],'Il secondo supporto deve subire il colpo');
+                await page.screenshot({path:dir+'/04-secondo-supporto.png',fullPage:true,animations:'disabled'});
+                ensureClean();
+                console.log('OK: solo il secondo supporto perde HP: '+before.join('/')+' → '+after.join('/'));
+                await context.close();
+              }
               console.log('COLLAUDO MOBILE COMPLETATO: nessun errore Javascript e salvataggi persistenti');
             }catch(error){
               console.error('COLLAUDO BROWSER FALLITO: '+(error.stack||error));
