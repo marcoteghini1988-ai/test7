@@ -5,6 +5,7 @@ import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
+import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -253,4 +254,29 @@ test('Daily challenge ties compare quality in confirmed order and use it for bes
  p=settleApprovedDailyChallengeAttempt(p,challenge,'slow',slow,now+1000).player;
  p=settleApprovedDailyChallengeAttempt(p,challenge,'fast',fast,now+1000).player;
  assert.equal(bestApprovedDailyChallengeResult(p,challenge).id,'fast');
+});
+
+test('Virtual card stakes exclude unique, reserved and unresolved cards and award only different cards of same rarity and category',()=>{
+ const eligible=OFFICIAL_CARD_CATALOG.filter(c=>approvedWagerCardEligible(c.id));
+ const first=eligible.find(c=>eligible.filter(x=>x.rarita===c.rarita&&categoryOf(x)===categoryOf(c)).length>=4);
+ assert.ok(first);
+ const group=eligible.filter(c=>c.rarita===first.rarita&&categoryOf(c)===categoryOf(first));
+ const other=eligible.find(c=>c.rarita!==first.rarita||categoryOf(c)!==categoryOf(first));
+ const inv={owned:{[first.id]:2,[group[1].id]:1,[other.id]:1}};
+ const one=quoteApprovedCardWager(inv,[first.id]);assert.ok(one.ok);
+ const two=quoteApprovedCardWager(inv,[first.id,group[1].id]);assert.ok(two.ok);
+ assert.equal(two.rarity,first.rarita);assert.equal(two.category,categoryOf(first));
+ assert.ok(two.rewardCandidates.length>=2);
+ assert.ok(two.rewardCandidates.every(id=>id!==first.id&&id!==group[1].id&&approvedWagerCardEligible(id)));
+ assert.ok(two.rewardCandidates.every(id=>{const c=eligible.find(x=>x.id===id);return c.rarita===first.rarita&&categoryOf(c)===categoryOf(first);}));
+ assert.ok(quoteApprovedCardWager(inv,[first.id,first.id]).ok);
+ assert.equal(quoteApprovedCardWager(inv,[group[1].id,group[1].id]).reason,'not_owned');
+ assert.equal(quoteApprovedCardWager(inv,[first.id,other.id]).reason,'same_rarity_and_category');
+ assert.equal(quoteApprovedCardWager(inv,[first.id,first.id,first.id]).reason,'one_or_two_cards');
+ const protectedCards=OFFICIAL_CARD_CATALOG.filter(c=>!approvedCardAcquisitionStatus(c.id).available||acquisitionFor(c.id)?.kind!=='pack');
+ assert.ok(protectedCards.length>0);
+ assert.ok(protectedCards.every(c=>!approvedWagerCardEligible(c.id)));
+ const unique=protectedCards[0];
+ assert.equal(quoteApprovedCardWager({owned:{[unique.id]:10}},[unique.id]).reason,'protected_card');
+ assert.equal(quoteApprovedCardWager({owned:{'unknown-mythic':1}},['unknown-mythic']).reason,'protected_card');
 });
