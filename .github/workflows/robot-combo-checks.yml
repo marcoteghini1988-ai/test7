@@ -12,6 +12,8 @@ on:
       - 'src/robotCombo*.test.js'
       - 'src/fleetNextMotherGeneratorBalance.test.js'
       - 'src/officialBossMotherShips.test.js'
+      - 'src/officialBossMotherShips.js'
+      - 'src/fleetNext/npcDeck.js'
       - 'src/shipCampaignRewards.js'
       - 'src/shipCollection.js'
       - 'src/fleetNext/officialMotherIds.js'
