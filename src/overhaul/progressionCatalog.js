@@ -137,8 +137,8 @@ const roleWeight=(c,category,style)=>{
  }
  return 0;
 };
-function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null}){
- const plan=archetypes[style],max=rarityRank(rarityCap),counts={},cards=[];
+function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null,shopPlan=null}){
+ const plan=shopPlan||archetypes[style],max=rarityRank(rarityCap),counts={},cards=[];
  const ordinary=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0);
  const pool=ordinary.filter(c=>rarityRank(c.rarita)<=max);
  const score=(c,category)=> (c.elementId===element?100:0)+roleWeight(c,category,style)+rarityRank(c.rarita)*2+
@@ -179,7 +179,7 @@ function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,
  for(const [category,n] of Object.entries(composition))fill(category,n);
  // Only advanced ordinary opponents receive one or two individual
  // Legendary cards, never a whole Legendary deck.
- const legendaryBudget=!guardian&&order>=7?(order>=9?2:1):0;
+ const legendaryBudget=!shopPlan&&!guardian&&order>=7?(order>=9?2:1):0;
  for(let n=0;n<legendaryBudget;n++){
   const candidates=ranked(ordinary.filter(c=>categoryOf(c)==='Robot Attack'&&c.rarita==='Leggendaria'&&c.elementId===element&&(counts[c.id]||0)<cardCopyLimit(c.id)),'Robot Attack');
   const at=cards.findIndex(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])==='Robot Attack'&&OFFICIAL_CARD_BY_ID[id].rarita!=='Leggendaria');
@@ -189,7 +189,7 @@ function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,
  const error=validateOfficialDeck(cards);
  if(error||cards.some(id=>!isApprovedPremadeEligible(id)))throw Error('Approved opponent deck '+id+': '+(error||'reserved card'));
  return Object.freeze({id,name:guardian?guardian.name+' · Mazzo Guardiano':plan.label+' · '+element,element,style,rarityCap,order,group,legendaryBudget,
-  kind:guardian?'boss':'strategic',npcOnly:true,bossEncounterId:guardian?.bossEncounterId||null,
+  kind:shopPlan?'shop':guardian?'boss':'strategic',npcOnly:!shopPlan,bossEncounterId:guardian?.bossEncounterId||null,
   cards:Object.freeze(cards)});
 }
 let approvedReferenceDeckCache=null;
@@ -313,4 +313,39 @@ export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math
  const draw=drawApprovedProgressionCards(base,quote.pack.count-1,quote.pack.rarity,random);
  if(!draw.ok||draw.undelivered)return {ok:false,reason:'Non ci sono abbastanza carte disponibili per il pacchetto completo',inventory};
  return {ok:true,pack:quote.pack,cards:[id,...draw.cards],inventory:{...draw.inventory,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
+}
+
+/* Separate candidate player Shop templates, never the 40 NPC/boss decks.
+ * 3 tactical roles per unlocked rarity; altered category ratios keep the
+ * purchasable builds genuinely distinct from campaign opponent lists.
+ */
+const shopPlans=Object.freeze({
+ assault:Object.freeze({label:'Assalto operativo',counts:{'Robot Attack':16,Energia:10,Counter:6,Strategia:4,Terreno:3,Personaggio:1},terrain:'offensivo'}),
+ defense:Object.freeze({label:'Bastione tattico',counts:{'Robot Attack':10,Energia:10,Counter:11,Strategia:5,Terreno:3,Personaggio:1},terrain:'difensivo'}),
+ control:Object.freeze({label:'Controllo strategico',counts:{'Robot Attack':12,Energia:10,Counter:8,Strategia:6,Terreno:3,Personaggio:1},terrain:'equilibrato'})
+});
+const shopElements=[['metallic','ionic','refrigerant'],['plasma','void','aerial'],['cryogenic','mineral','radiant'],['gravity','metallic','ionic']];
+let approvedShopDeckCache=null;
+export function approvedShopDecks(){
+ if(approvedShopDeckCache)return approvedShopDeckCache;
+ const styles=['assault','defense','control'];
+ const all=SHIP_RARITIES.flatMap((rarityCap,i)=>styles.map((style,j)=>makeApprovedReferenceDeck({
+  id:'shop-deck-'+i+'-'+style,element:shopElements[i][j],style,rarityCap,order:1,shopPlan:shopPlans[style]
+ })));
+ const signature=cards=>[...cards].sort().join('|'),npc=new Set(approvedReferenceDecks().map(d=>signature(d.cards)));
+ if(all.length!==12||new Set(all.map(d=>signature(d.cards))).size!==12||all.some(d=>npc.has(signature(d.cards))||d.cards.some(id=>!approvedCardAcquisitionStatus(id).available)))
+  throw Error('Invalid separate Shop deck catalogue');
+ approvedShopDeckCache=Object.freeze(all);return approvedShopDeckCache;
+}
+export function quoteApprovedShopDeck(inventory,deckId,shopRarity){
+ const deck=approvedShopDecks().find(d=>d.id===deckId);
+ if(!deck||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(deck.rarityCap))return {ok:false,reason:'Mazzo non disponibile nel livello Shop',inventory};
+ const counts=Object.fromEntries([...new Set(deck.cards)].map(id=>[id,deck.cards.filter(x=>x===id).length]));
+ const missing=Object.fromEntries(Object.entries(counts).map(([id,n])=>[id,Math.max(0,n-(inventory.owned?.[id]||0))]).filter(([,n])=>n));
+ const slots=Object.entries(missing).flatMap(([id,n])=>Array(n).fill(OFFICIAL_CARD_BY_ID[id].rarita));
+ const price=Math.round(packVirtualPrice(slots)*.9/5)*5;
+ if((inventory.credits||0)<price)return {ok:false,reason:'Crediti insufficienti',price,deck,missingCount:slots.length,inventory};
+ const owned={...inventory.owned};
+ for(const [id,n] of Object.entries(missing))owned[id]=(owned[id]||0)+n;
+ return {ok:true,deck,price,missingCount:slots.length,inventory:{...inventory,credits:inventory.credits-price,owned}};
 }
