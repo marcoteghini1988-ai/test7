@@ -35,7 +35,7 @@ test('normal campaign accepts the activated cards; deck requires ownership, acqu
  const p=ROBOT_COMBO_PAIRS[0],b=fixture(p),id=p.cards[0].id,active=ROBOT_COMBO_BY_ID[id].playable;
  b.mode='campaign';
  const reason=validateFleetTurn(b,'A',{...target,cards:[0],pass:false});
- assert.equal(reason==='',active);assert.equal(canSelectNewGeneric(id),active);
+ assert.equal(!reason,active,reason||'campaign validation');assert.equal(canSelectNewGeneric(id),active);
  assert.equal(buildNextBaseDeck({owned:{}},'N00',1,[id]).baseDeck.length,0);
  assert.equal(buildNextBaseDeck({owned:{[id]:1}},'N00',1,[id]).baseDeck.length,active?1:0);
  assert.equal(buyNextCommonCard({owned:{},credits:999999},id).ok,false);
