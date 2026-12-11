@@ -1,4 +1,4 @@
-import {approvedVillageView,approvedMotherRepairStatus} from './overhaul/villageProgression.js';
+import {approvedVillageView,approvedMotherRepairStatus,approvedMotherRepairMinutes} from './overhaul/villageProgression.js';
 import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
@@ -151,6 +151,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const campaignMother=['campaign','adventure'].includes(mode)?
    campaignFleetShipId({planetId:boss?.planetId??bossPlanetId,sectorNumber}):null;
   const playerRarity=owned.rarita||nativeMotherRarity(owned.shipId);
+  if(approved&&approvedMotherRepairMinutes(owned.shipId,playerRarity)===null)throw new Error('Questa Madre non è ancora configurata nella nuova campagna.');
   const playerLevel=combatLevelForRarity(owned.shipId,playerRarity);
   const npc=approved?(approved.kind==='preboss'?campaignEncounterMotherById(approved.motherId):null):!boss?campaignEncounterForSession({mode,sectorNumber,planetId:bossPlanetId,sectorLevel:bossSectorLevel}):null;
   const motherEnemy=approved?.motherId||npc?.id||campaignMother||boss?.motherShipId||early||
