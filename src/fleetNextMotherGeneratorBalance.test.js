@@ -141,3 +141,20 @@ test('Event Horizon: identity, native Gravity, actual combat initialization, 2/4
   assert.equal(generatorCardCount(s),0);
  }
 });
+
+test('Trailforge: Common Metal starter uses only its one quick Generator action',async()=>{
+ const {APPROVED_STARTER_MOTHER}=await import('./overhaul/starterMotherData.js');
+ const {createFleetNextBattle}=await import('./fleetNext/combat.js');
+ const {HP_SYNC_RULESET}=await import('./fleetNext/hpSynchronization.js');
+ const {motherPanelData}=await import('./motherPanelData.js');
+ const id=APPROVED_STARTER_MOTHER.id;
+ assert.equal(APPROVED_STARTER_MOTHER.playable,false);
+ assert.deepEqual(activeFleetElements(id,1),['metallic']);
+ assert.equal(motherCombatStatsForRarity('Rara',id),null);
+ assert.deepEqual(motherPanelData(id).shots.map(x=>x.id),['quick']);
+ const b=createFleetNextBattle({shipA:id,shipB:'N00',raritaA:'Comune',raritaB:'Comune',deckA:[],deckB:[],supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'campaign'});
+ const side=b.sides.A;
+ setCharge(side,Array(4).fill('energy-metallic'));
+ const shot=commitGeneratorFiring(side,generatorAttackPreview(side,true));
+ assert.equal(shot.tier,'quick');assert.equal(shot.spent.count,2);assert.equal(generatorCardCount(side),2);
+});
