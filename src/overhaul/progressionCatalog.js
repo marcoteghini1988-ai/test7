@@ -1,5 +1,5 @@
 import {ROBOT_COMBO_BY_ID} from '../fleetNext/robotComboCards.js';
-import {APPROVED_TEN_GUARDIAN_ROSTER} from '../officialBossMotherShips.js';
+import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS} from '../officialBossMotherShips.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 // Single public acquisition partition for the playable launch catalog.
 // No new card definitions; archivio legacy and non-playable cards are excluded.
@@ -95,64 +95,127 @@ export function collectionSummary(owned={}){
  return {total,obtained,missing:total-obtained,percentage:Math.round(obtained*100/Math.max(total,1))};
 }
 
-// Approved 43 reference decks; actual card IDs, not estimates. This new
-// catalogue is used by the touch-campaign Shop after activation. Contents are
-// balance candidates, not released rewards or final prices.
+// Forty fixed opponent decks, NOT Shop merchandise, plus three player starters.
+// The 90 ordinary opponents are grouped in three runs of three per territory.
+// Each run has a native-element strategy and card tiers that follow the actual
+// machine rarity progression. Numerical tuning remains a balance candidate.
 const archetypes=Object.freeze({
  assault:Object.freeze({label:'Assalto',counts:{'Robot Attack':18,Energia:8,Counter:6,Strategia:4,Terreno:3,Personaggio:1},terrain:'offensivo'}),
  defense:Object.freeze({label:'Difesa',counts:{'Robot Attack':12,Energia:8,Counter:10,Strategia:6,Terreno:3,Personaggio:1},terrain:'difensivo'}),
  control:Object.freeze({label:'Controllo',counts:{'Robot Attack':14,Energia:8,Counter:7,Strategia:7,Terreno:3,Personaggio:1},terrain:'equilibrato'})
 });
+const regionStyles=Object.freeze({
+ ionic:['assault','control','defense'],plasma:['assault','defense','control'],refrigerant:['defense','control','assault'],
+ void:['control','defense','assault'],metallic:['assault','defense','control'],cryogenic:['defense','assault','control'],
+ aerial:['control','assault','defense'],radiant:['control','defense','assault'],mineral:['defense','control','assault'],gravity:['control','assault','defense']
+});
 const bossRoles=['control','assault','assault','control','assault','defense','assault','control','defense','control'];
 const rarityRank=r=>SHIP_RARITIES.indexOf(r);
-function makeApprovedReferenceDeck({id,element,style,rarityCap='Rara',guardian=null}){
+const regionGroupRarity=(order,group)=>{
+ const ranks=APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===order&&Math.floor((e.sectorLevel-1)/3)===group)
+  .map(e=>rarityRank(e.rarity)).sort((a,b)=>a-b);
+ return SHIP_RARITIES[ranks[1]];
+};
+const roleWeight=(c,category,style)=>{
+ const spec=c.effectSpec||{},p=spec.weaponProfile||{};
+ const pattern=[spec.damageMode,p.pattern,p.slug,c.counterFamily,c.name,c.descriptionIt,c.effectProposed].filter(Boolean).join(' ').toLowerCase();
+ if(category==='Robot Attack'){
+  const damage=Number(p.baseDamage??spec.baseDamage??0),duration=Number(spec.durationTurns??p.durationTurns??1);
+  if(style==='assault')return Math.min(15,damage/12)+(duration===1?8:0)+(/multi|salvo|raffica|burst|area/.test(pattern)?7:0);
+  if(style==='defense')return (duration>1?10:0)+(/guard|shield|heal|cura|difesa|recuper|prote/.test(pattern)?15:0);
+  return (/energia|enemy|avvers|slot|counter|control|blocc|scart|tempo|riduc|sospend/.test(pattern)?15:0)+(duration>1?6:0);
+ }
+ if(category==='Counter'){
+  if(style==='defense')return (c.counterMode==='open'?8:0)+(/guard|shield|corazza|absorb|assorb|heal|cura|prote/.test(pattern)?12:0);
+  if(style==='control')return (c.counterMode==='covered'?8:0)+(/lock|block|blocc|sigillo|steal|ruba|sospend|annull|tempo/.test(pattern)?12:0);
+  return /retali|reprisal|contratt|danno|damage/.test(pattern)?12:0;
+ }
+ if(category==='Strategia'){
+  if(style==='assault')return /robot|attacco|pesca|draw|arma/.test(pattern)?10:0;
+  if(style==='defense')return /cura|heal|difesa|repair|recuper|prote/.test(pattern)?10:0;
+  return /annull|sospend|blocc|scart|energia|rimo|tempo/.test(pattern)?10:0;
+ }
+ return 0;
+};
+function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null}){
  const plan=archetypes[style],max=rarityRank(rarityCap),counts={},cards=[];
- const pool=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0&&rarityRank(c.rarita)<=max);
- const score=(c,category)=> (c.elementId===element?100:0)+rarityRank(c.rarita)*3+
-  (category==='Terreno'&&c.variant===plan.terrain?30:0)+
-  (category==='Counter'&&style==='defense'&&c.counterMode==='open'?5:0)+
-  (category==='Counter'&&style==='control'&&c.counterMode==='covered'?5:0);
+ const ordinary=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0);
+ const pool=ordinary.filter(c=>rarityRank(c.rarita)<=max);
+ const score=(c,category)=> (c.elementId===element?100:0)+roleWeight(c,category,style)+rarityRank(c.rarita)*2+
+  (category==='Terreno'&&c.variant===plan.terrain?36:0);
  const add=c=>{if(!c||(counts[c.id]||0)>=cardCopyLimit(c.id))return false;counts[c.id]=(counts[c.id]||0)+1;cards.push(c.id);return true;};
- const fill=(category,n)=>{
-  let candidates=pool.filter(c=>categoryOf(c)===category);
-  // Energy, Terrain and Robot Attack favor the named element. Preserve other
-  // legal cards only if native cards cannot fill the requested count.
-  const themed=candidates.filter(c=>c.elementId===element);
-  if(['Energia','Terreno','Robot Attack'].includes(category)&&themed.reduce((sum,c)=>sum+cardCopyLimit(c.id),0)>=n)candidates=themed;
-  candidates=candidates.sort((a,b)=>score(b,category)-score(a,category)||a.id.localeCompare(b.id));
-  if(guardian&&candidates.length>1){
-   // Rotate equally ranked cards to distinguish a purchased boss list from
-   // a generic archetype without changing the affinity or rarity cap.
-   const top=candidates.filter(c=>score(c,category)===score(candidates[0],category));
-   const offset=guardian.order%top.length;
-   candidates=[...top.slice(offset),...top.slice(0,offset),...candidates.slice(top.length)];
-  }
-  const start=cards.length;
-  for(let pass=0;cards.length-start<n&&pass<5;pass++)for(const c of candidates){
-   if(cards.length-start>=n)break;
+ const ranked=(rows,category)=>rows.slice().sort((a,b)=>score(b,category)-score(a,category)||a.id.localeCompare(b.id));
+ const capacity=rows=>rows.reduce((n,c)=>n+Math.max(0,cardCopyLimit(c.id)-(counts[c.id]||0)),0);
+ const fillFrom=(rows,target,start,category)=>{
+  const candidates=ranked(rows,category);
+  for(let pass=0;cards.length-start<target&&pass<5;pass++)for(const c of candidates){
+   if(cards.length-start>=target)break;
    if((counts[c.id]||0)<=pass)add(c);
   }
-  if(cards.length-start!==n)throw Error('Approved deck incomplete '+id+' '+category);
  };
- for(const [category,n] of Object.entries(plan.counts))fill(category,n);
+ const fill=(category,n)=>{
+  if(!n)return;
+  const candidates=pool.filter(c=>categoryOf(c)===category),themed=candidates.filter(c=>c.elementId===element),start=cards.length;
+  const nativeTarget=category==='Energia'?Math.min(n,4):category==='Robot Attack'?Math.ceil(n*.65):category==='Terreno'?n:0;
+  // Guarantee the physical matching Energy and native attacks first.
+  if(nativeTarget){
+   const wanted=Math.min(nativeTarget,capacity(themed));
+   if(max>0){
+    const lower=themed.filter(c=>rarityRank(c.rarita)<max);
+    fillFrom(lower,Math.min(Math.ceil(wanted*.5),capacity(lower)),start,category);
+   }
+   fillFrom(themed,wanted,start,category);
+  }
+  // Progression decks mix lower editions with a bounded number at the current
+  // cap; skill/affinity matters, not just sorting everything by highest rarity.
+  if(max>0){
+   const lower=candidates.filter(c=>rarityRank(c.rarita)<max);
+   fillFrom(lower,Math.min(n,Math.max(cards.length-start,Math.ceil(n*.6))),start,category);
+  }
+  fillFrom(candidates,n,start,category);
+  if(cards.length-start!==n)throw Error('Approved opponent deck incomplete '+id+' '+category);
+ };
+ const composition=guardian?{...plan.counts,Strategia:plan.counts.Strategia+1,Personaggio:0}:plan.counts;
+ for(const [category,n] of Object.entries(composition))fill(category,n);
+ // Only advanced ordinary opponents receive one or two individual
+ // Legendary cards, never a whole Legendary deck.
+ const legendaryBudget=!guardian&&order>=7?(order>=9?2:1):0;
+ for(let n=0;n<legendaryBudget;n++){
+  const candidates=ranked(ordinary.filter(c=>categoryOf(c)==='Robot Attack'&&c.rarita==='Leggendaria'&&c.elementId===element&&(counts[c.id]||0)<cardCopyLimit(c.id)),'Robot Attack');
+  const at=cards.findIndex(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])==='Robot Attack'&&OFFICIAL_CARD_BY_ID[id].rarita!=='Leggendaria');
+  if(at<0||!candidates.length)throw Error('Missing advanced native Legendary '+id);
+  counts[cards[at]]--;cards[at]=candidates[0].id;counts[cards[at]]=(counts[cards[at]]||0)+1;
+ }
  const error=validateOfficialDeck(cards);
- if(error||cards.some(id=>!isApprovedPremadeEligible(id)))throw Error('Approved deck '+id+': '+(error||'reserved card'));
- return Object.freeze({id,name:guardian?guardian.name+' · Mazzo Guardiano':plan.label+' · '+element,element,style,rarityCap,
-  kind:guardian?'boss':'strategic',requiresBossEncounterId:guardian?.bossEncounterId||null,
-  pricePending:true,cards:Object.freeze(cards)});
+ if(error||cards.some(id=>!isApprovedPremadeEligible(id)))throw Error('Approved opponent deck '+id+': '+(error||'reserved card'));
+ return Object.freeze({id,name:guardian?guardian.name+' · Mazzo Guardiano':plan.label+' · '+element,element,style,rarityCap,order,group,legendaryBudget,
+  kind:guardian?'boss':'strategic',npcOnly:true,bossEncounterId:guardian?.bossEncounterId||null,
+  cards:Object.freeze(cards)});
 }
 let approvedReferenceDeckCache=null;
 export function approvedReferenceDecks(){
  if(approvedReferenceDeckCache)return approvedReferenceDeckCache;
- const starters=Object.values(APPROVED_TRAILFORGE_STARTER_DECKS).map(d=>Object.freeze({...d,id:'starter-'+d.id,kind:'starter',rarityCap:'Comune',cards:d.cards}));
- const strategic=APPROVED_TEN_GUARDIAN_ROSTER.flatMap(g=>Object.keys(archetypes).map(style=>makeApprovedReferenceDeck({id:'strategic-'+g.element+'-'+style,element:g.element,style})));
- const boss=APPROVED_TEN_GUARDIAN_ROSTER.map((g,i)=>makeApprovedReferenceDeck({id:'guardian-deck-'+g.element,element:g.element,style:bossRoles[i],rarityCap:nativeMotherRarity(g.motherId)||g.nativeRarity||'Leggendaria',guardian:g}));
+ const starters=Object.values(APPROVED_TRAILFORGE_STARTER_DECKS).map(d=>Object.freeze({...d,id:'starter-'+d.id,kind:'starter',npcOnly:false,rarityCap:'Comune',cards:d.cards}));
+ const strategic=APPROVED_TEN_GUARDIAN_ROSTER.flatMap(g=>regionStyles[g.element].map((style,group)=>makeApprovedReferenceDeck({id:'strategic-'+g.element+'-'+style,element:g.element,style,order:g.order,group,rarityCap:regionGroupRarity(g.order,group)})));
+ const boss=APPROVED_TEN_GUARDIAN_ROSTER.map((g,i)=>{
+  const native=nativeMotherRarity(g.motherId)||g.nativeRarity||'Leggendaria';
+  const cap=SHIP_RARITIES[Math.max(rarityRank(native),rarityRank(regionGroupRarity(g.order,2)))];
+  return makeApprovedReferenceDeck({id:'guardian-deck-'+g.element,element:g.element,style:bossRoles[i],order:g.order,rarityCap:cap,guardian:g});
+ });
  const all=[...starters,...strategic,...boss];
  if(all.length!==43||new Set(all.map(d=>d.id)).size!==43||all.some(d=>d.cards.length!==40||d.cards.some(id=>!isApprovedPremadeEligible(id))))throw Error('Approved 43 deck registry invalid');
  approvedReferenceDeckCache=Object.freeze(all);
  return approvedReferenceDeckCache;
 }
-
+export function approvedOpponentDeckForEncounter(encounter){
+ if(!encounter)return null;
+ const decks=approvedReferenceDecks();
+ if(encounter.kind==='boss')return decks.find(d=>d.kind==='boss'&&d.bossEncounterId===encounter.id)||null;
+ if(encounter.kind!=='preboss'||!Number.isInteger(encounter.sectorLevel)||encounter.sectorLevel<1||encounter.sectorLevel>9)return null;
+ const group=Math.floor((encounter.sectorLevel-1)/3);
+ return decks.find(d=>d.kind==='strategic'&&d.element===encounter.element&&d.order===encounter.order&&d.group===group)||null;
+}
+ 
 // A reserved or Combo edition is never automatically assigned to a channel.
 // Normal cards remain eligible for direct rarity acquisition; channel
 // overrides for the reserved catalogue must be supplied by later decisions.
@@ -161,22 +224,11 @@ export function approvedCardAcquisitionStatus(id){
  if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||(OFFICIAL_CARD_BY_ID[id].pool==='boss'||OFFICIAL_CARD_BY_ID[id].acquisition==='boss_victory'))return {kind:'dedicated',available:false};
  return {kind:'ordinary',available:true};
 }
-export function quoteApprovedReferenceDeck(inventory,deckId,{shopRarity='Comune',guardianClaims=[]}={}){
- const deck=approvedReferenceDecks().find(d=>d.id===deckId);
- if(!deck||deck.kind==='starter')return {ok:false,reason:'Mazzo non acquistabile'};
- if(rarityRank(shopRarity)<rarityRank(deck.rarityCap))return {ok:false,reason:'Rarità Shop bloccata'};
- if(deck.requiresBossEncounterId&&(!Array.isArray(guardianClaims)||!guardianClaims.includes(deck.requiresBossEncounterId)))return {ok:false,reason:'Sconfiggi prima il Guardiano'};
- // Draft price based on its rarity cap; definitive amounts are not balanced.
- const price=prebuiltVirtualPrice(deck.rarityCap);
- if(!Number.isFinite(price)||price<=0||(inventory?.credits||0)<price)return {ok:false,reason:'Crediti insufficienti'};
- const owned={...inventory.owned};
- for(const id of deck.cards){
-  if((owned[id]||0)>=999)return {ok:false,reason:'Limite inventario raggiunto'};
-  owned[id]=(owned[id]||0)+1;
- }
- return {ok:true,price,deck,inventory:{...inventory,credits:inventory.credits-price,owned}};
+// Compatibility caller: these encounter decks are never granted or sold.
+export function quoteApprovedReferenceDeck(_inventory,_deckId,_context={}){
+ return {ok:false,reason:'Mazzo riservato agli avversari della campagna, non acquistabile'};
 }
-
+ 
 export function approvedOrdinaryPackPool(rarity){
  if(!SHIP_RARITIES.includes(rarity))return [];
  return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
