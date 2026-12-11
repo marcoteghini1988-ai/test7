@@ -1,5 +1,5 @@
 import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
-import {APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
+import {SHIP_RARITIES,APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
 // Single official progression model for the touch village.
 // Numeric requirements are candidates until the final economy balance.
 export const APPROVED_VILLAGE_TRACKS=Object.freeze({
@@ -38,10 +38,12 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
  return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations),playerProgress:normalizeApprovedPlayerProgress(raw?.playerProgress),specialCurrency:Number.isSafeInteger(raw?.specialCurrency)&&raw.specialCurrency>=0?Math.min(1e9,raw.specialCurrency):0,campaignEconomy:normalizeApprovedCampaignEconomy(raw?.campaignEconomy),shopPackPurchases:normalizeApprovedShopPackPurchases(raw?.shopPackPurchases,now)};
 }
+// Shop service levels may extend past the last inventory rarity.
+export const approvedShopRarityForLevel=level=>SHIP_RARITIES[clamp(level,1,SHIP_RARITIES.length)-1];
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
  return {village,arenaLevel:tracks.arena.level,shopLevel:tracks.shop.level,hangarLevel:tracks.hangar.level,
-  shopRarity:APPROVED_VILLAGE_TRACKS.shop.labels[tracks.shop.level-1],
+  shopRarity:approvedShopRarityForLevel(tracks.shop.level),
   supportBays:tracks.hangar.level-1,deckSlots:tracks.deckSlots.level,motherSlots:tracks.motherSlots.level,
   arenaModes:['normal',...(tracks.arena.level>=2?['wagers']:[]),...(tracks.arena.level>=3?['arenas','daily']:[]),...(tracks.arena.level>=4?['elite']:[])],
   activeDeck:village.savedDecks[village.activeDeckSlot]??null};
