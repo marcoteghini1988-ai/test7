@@ -122,7 +122,10 @@ jobs:
                 assert.equal(await page.locator('section.ship-hangar button.ship-card[data-rarity="Comune"]').count(),1,
                   'l Hangar deve presentare la prima madre Comune');
                 const starter=page.getByRole('region',{name:'Flotta Hangar',exact:true}).locator('button.ship-card[data-rarity="Comune"]');
-                await starter.getByRole('img',{name:/· (Comune|Common)$/}).waitFor({timeout:10000});
+                const front=starter.locator('svg[data-mother-card-rarity="Comune"]');
+                await front.waitFor({timeout:10000});
+                assert.match((await front.locator('title').textContent()).trim(),/·\s*(Comune|Common)$/i);
+                assert.match(await page.getByRole('list',{name:'Madre equipaggiata'}).innerText(),/·\s*Comune/);
                 assert.equal(await page.locator('section[aria-label="Navicelle di supporto indipendenti"] select').count(),2);
                 await page.screenshot({path:dir+'/02-hangar-rarita.png',fullPage:true,animations:'disabled'});
                 await page.getByRole('button',{name:'Catalogo Macchine Madri',exact:true}).click({timeout:10000});
