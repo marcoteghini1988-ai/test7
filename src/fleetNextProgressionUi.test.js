@@ -33,10 +33,18 @@ import {officialSpecialArtPath} from './officialSpecialCardArt.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import {maglioArtwork,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
-import {cardTextName,cardTextDescription,localizedCardText} from './cardTextPresentation.js';
+import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
 import {VITAL_IDS,VITAL_LABELS} from './vitalDefense.js';
 import {VITAL_TO_ORIGINAL_MOTOR,VITAL_MOTOR_SHORT_NAMES,vesselWithPhysicalVitalDamage} from './officialVitalMotorAdapter.js';
 import {isBossCharacterCard} from './bossCharacterCards.js';
+import {ROBOT_ATTACK_ICON} from './robotAttackArt.js';
+import {campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
+import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
+import {hiddenMother} from './fleetNext/characterEffects.js';
+import {escortRarity} from './fleetNext/risanestro.js';
+import {livingSkillSupports} from './fleetNext/supportAbilities.js';
+import {readPriority} from './fleetNext/launchCharacters.js';
+import {prepareFusionPlans,readPreparedFusion,unlockedLegendaryModels} from './fleetNext/preparedFusion.js';
 
 function extract(file,name,scope={}){
  const source=readFileSync(new URL(file,import.meta.url),'utf8');
@@ -54,11 +62,13 @@ function elements(tree){
 const Labels={engine:'Plancia',weapons:'Arsenale',shieldGenerator:'Generatore',command:'Centralina'};
 const Shorts={engine:'PLA',weapons:'ARS',shieldGenerator:'GEN',command:'CEN'};
 const Slots=extract('./OfficialFleetBattle3D.jsx','OriginalSpecialSlots',{
- card,cardRole,cardFacePath,describeEffect,cardTextName,cardTextDescription,OFFICIAL_SPECIAL_FIXED_BACK,officialSpecialArtPath,exclusiveRarityAtLevel,cardVisualFamily,displayedCard:(id)=>card(id),WeaponSalvoCardMarks:()=>null
+ card,cardRole,cardFacePath,describeEffect,cardTextName,cardTextDescription,cardTextRemainingEnergy,OFFICIAL_SPECIAL_FIXED_BACK,officialSpecialArtPath,exclusiveRarityAtLevel,cardVisualFamily,displayedCard:(id)=>card(id),WeaponSalvoCardMarks:()=>null
 });
 const Fighter=extract('./OfficialFleetBattle3D.jsx','OriginalFleetFighter',{
  useMemo:fn=>fn(),newVessel,projectFleetDefense,projectMachineBerths,
  fleetImpactVisual:()=>null,ShipPhysicalVitals:()=>null,MountedWeapons:()=>null,ShipFlightSurface:()=>null,
+ Fleet3DModelSlot:()=>null,LastGuardBurst:()=>null,RegenerationPulse:()=>null,CounterIceSlot:()=>null,EarthSlotCrust:()=>null,
+ campaignEncounterMotherById,hasOfficialMachineModel,hiddenMother,nativeMotherRarity,escortRarity,livingSkillSupports,
  FLEET_PHYSICAL_VITALS,PHYSICAL_LABELS:Labels,PHYSICAL_SHORT_LABELS:Shorts,
  ASSET_ROOT:'/assets',HP_SYNC_RULESET,describeEscortEffect,liveModules,pct:(n,d)=>Math.round(100*n/d),
  activeEscort:e=>e.hp>0&&!e.destroyed,FLEET_ELEMENTS,mantaEnergy,mantaCapacitorActive,card,cardTextName,
@@ -176,6 +186,7 @@ test('La battaglia ufficiale usa due supporti equipaggiati, zero riserve automat
   findMother:()=>owned,officialBossEncounter,officialEarlyCampaignRivalShip,officialCampaignRivalLevel,
   chooseCampaignMotherRival,campaignFleetShipId,createFleetNextBattle,
   readNextDeckSelection:()=>null,buildNextBaseDeck,buildCampaignNpcDeck,HP_SYNC_RULESET,
+  readPriority,prepareFusionPlans,readPreparedFusion,unlockedLegendaryModels,
   nativeMotherRarity,rarityUnlockedAtSector,rarityIndex,SHIP_RARITIES,combatLevelForRarity
  });
  const session=start({mode:'campaign',sectorNumber:120,bossPlanetId:20,bossSectorLevel:10});
@@ -243,7 +254,7 @@ test('Own-component selection maps the physical Plancia and Generatore to real t
 test('Native new card fronts expose complete names and effects without invalid image links',()=>{
  const Hand=extract('./OfficialFleetBattle3D.jsx','OriginalSpecialHandCard',{
   card,displayedCard:(id)=>card(id),cardRole,cardFacePath,describeEffect,officialSpecialArtPath,isBossCharacterCard,
-  exclusiveRarityAtLevel,FLEET_ELEMENTS,cardVisualFamily,cardCategoryLabel,cardTextName,cardTextDescription,localizedCardText,WeaponSalvoCardMarks:()=>null
+  exclusiveRarityAtLevel,FLEET_ELEMENTS,cardVisualFamily,cardCategoryLabel,cardTextName,cardTextDescription,localizedCardText,ROBOT_ATTACK_ICON,WeaponSalvoCardMarks:()=>null
  });
  for(const id of ['prog-bypass','weapon-memory-plasma','weapon-sequence-1','prog-fusion-l04']){
   const html=renderToStaticMarkup(React.createElement(Hand,{type:id,index:0,offset:0,selected:true,onClick:()=>{}}));
