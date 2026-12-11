@@ -89,11 +89,10 @@ const dailyKey=now=>new Date(now).toISOString().slice(0,10);
 function normalizeDailyMissions(raw,now){
  const day=dailyKey(now);
  // A rollback of the local clock must not reopen an already claimed day.
- if(typeof raw?.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.day)&&raw.day>day)
-  return {day:raw.day,completed:APPROVED_DAILY_MISSIONS.filter(m=>raw.completed?.includes(m.id)).map(m=>m.id),claimed:APPROVED_DAILY_MISSIONS.filter(m=>raw.completed?.includes(m.id)&&raw.claimed?.includes(m.id)).map(m=>m.id)};
- if(raw?.day!==day)return {day,completed:[],claimed:[]};
+ const retainedDay=typeof raw?.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.day)&&raw.day>day?raw.day:day;
+ if(raw?.day!==retainedDay)return {day:retainedDay,completed:[],claimed:[]};
  const completed=APPROVED_DAILY_MISSIONS.filter(m=>Array.isArray(raw.completed)&&raw.completed.includes(m.id)).map(m=>m.id);
- return {day,completed,claimed:completed.filter(id=>Array.isArray(raw.claimed)&&raw.claimed.includes(id))};
+ return {day:retainedDay,completed,claimed:completed.filter(id=>Array.isArray(raw.claimed)&&raw.claimed.includes(id))};
 }
 export function approvedDailyMissionStars(battle,initialSupportCount){
  const side=battle?.sides?.A,mother=side?.ships?.[0];
