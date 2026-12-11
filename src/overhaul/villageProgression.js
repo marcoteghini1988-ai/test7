@@ -179,6 +179,7 @@ export function approvedEliteWeekSummary(week){
  * on the authenticated game service. These are domain rules, not local rewards.
  */
 export const APPROVED_ARENA_WEEKLY_THRESHOLDS=Object.freeze([25,50,75,90]);
+export const APPROVED_ARENA_MIN_WEEKLY_MATCHES=10;
 const arenaDirections=Object.freeze(['offense','defense']);
 export function createApprovedArenaWeek(serverNow){
  return {week:approvedEliteWeekKey(serverNow),defense:null,offense:[],defenseResults:[]};
@@ -212,14 +213,15 @@ export function recordApprovedArenaResult(week,direction,{matchId,won}={}){
  if(matches.some(m=>m.id===matchId))return {ok:false,reason:'duplicate',week};
  return {ok:true,week:{...week,[key]:[...matches,{id:matchId,won}]}};
 }
-export function approvedArenaThresholds(wins,played,minMatches=null){
+export function approvedArenaThresholds(wins,played){
  if(!Number.isInteger(played)||played<0||!Number.isInteger(wins)||wins<0||wins>played)throw Error('Invalid arena totals');
  const reached=played>0?APPROVED_ARENA_WEEKLY_THRESHOLDS.filter(p=>100*wins>=p*played):[];
- // No prize entitlement until the minimum count is explicitly configured.
- const eligible=Number.isInteger(minMatches)&&minMatches>0&&played>=minMatches?reached:[];
+ // Ten valid matches are required independently on each side. The backend
+ // will award configured prizes once at week close, not on intermediate totals.
+ const eligible=played>=APPROVED_ARENA_MIN_WEEKLY_MATCHES?reached:[];
  return {wins,played,winPercent:played?100*wins/played:0,reached,eligible};
 }
-export function approvedArenaWeekSummary(week,minMatches=null){
- const summarize=matches=>approvedArenaThresholds(matches.filter(m=>m.won).length,matches.length,minMatches);
+export function approvedArenaWeekSummary(week){
+ const summarize=matches=>approvedArenaThresholds(matches.filter(m=>m.won).length,matches.length);
  return {offense:summarize(week?.offense||[]),defense:summarize(week?.defenseResults||[])};
 }
