@@ -1,10 +1,11 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
+import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel} from './progressionBalance.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
@@ -621,4 +622,38 @@ test('Card album includes earned Legendary Guardians and a separately concealed 
  assert.match(album,/onRedeemMythic\(mythicCode.trim\(\)\)/);
  assert.match(album,/typeof onRedeemMythic!=='function'/);
  assert.match(book,/data-mystery-entry=\{mysteryEntry\?\.owned>0\?'revealed':'concealed'\}/);
+});
+
+test('Campaign economy rewards first victories only once, reduced repeat wins, defeat gives only small XP',()=>{
+ const now=Date.now(),source=APPROVED_TEN_CAMPAIGN_ENCOUNTERS[0],encounter={...source,kind:'preboss',motherId:source.cardId};
+ const entry={matchId:'first',encounterId:encounter.id,enemyMotherId:encounter.motherId,winner:'A',rounds:8};
+ let inv=funded();
+ const first=settleApprovedCampaignEconomy(inv,entry,encounter,now);assert.ok(first.ok);assert.equal(first.firstVictory,true);
+ assert.ok(first.reward.minerals>0&&first.reward.credits>0&&first.reward.xp>0);
+ assert.equal(first.inventory.minerals,inv.minerals+first.reward.minerals);
+ assert.equal(settleApprovedCampaignEconomy(first.inventory,entry,encounter,now).duplicate,true);
+ const repeat=settleApprovedCampaignEconomy(first.inventory,{...entry,matchId:'repeat'},encounter,now);
+ assert.equal(repeat.firstVictory,false);assert.equal(repeat.reward.minerals,0);
+ assert.ok(repeat.reward.credits<first.reward.credits&&repeat.reward.xp<first.reward.xp);
+ const loss=settleApprovedCampaignEconomy(repeat.inventory,{...entry,matchId:'loss',winner:'B'},encounter,now);
+ assert.equal(loss.reward.credits,0);assert.equal(loss.reward.minerals,0);assert.ok(loss.reward.xp>0&&loss.reward.xp<repeat.reward.xp);
+ assert.equal(loss.inventory.credits,repeat.inventory.credits);assert.equal(loss.inventory.minerals,repeat.inventory.minerals);
+ const s=storage();writeFleetInventory(loss.inventory,s);
+ assert.equal(readFleetInventory(s).village.campaignEconomy.firstWins.length,1);
+ assert.equal(readFleetInventory(s).village.campaignEconomy.settled.length,3);
+});
+test('Candidate full campaign XP and mineral progression covers mandatory Crypt and high-level unlocks',()=>{
+ let progress={level:1,xp:0},minerals=0,credits=0,special=0,bonus=0;
+ for(let order=1;order<=10;order++)for(let sectorLevel=1;sectorLevel<=10;sectorLevel++){
+  const r=approvedCampaignBattleReward({order,sectorLevel,boss:sectorLevel===10,winner:'A',firstVictory:true,rounds:8});
+  progress=advanceApprovedPlayerXp(progress,r.xp);minerals+=r.minerals;credits+=r.credits;special+=r.specialCurrency;bonus+=r.bonusRepairs;
+ }
+ assert.ok(progress.level>=32);
+ assert.ok(minerals>APPROVED_CRYPT_RESTORATION_CANDIDATES.reduce((n,p)=>n+p.minerals,0));
+ assert.ok(credits>0&&special>0&&bonus>0);
+ const inv=funded(),initialized=initializeApprovedPlayerProgress(inv,8,50);
+ assert.equal(approvedPlayerProgressView(initialized.inventory).level,8);
+ assert.equal(approvedPlayerProgressView(initialized.inventory).xp,50);
+ assert.equal(initializeApprovedPlayerProgress(initialized.inventory,1,0).alreadyInitialized,true);
+ assert.equal(playerXpThresholdForLevel(1),180);
 });
