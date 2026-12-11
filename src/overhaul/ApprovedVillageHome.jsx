@@ -3,13 +3,15 @@ import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,Approv
 import {approvedMapArchive} from './villageProgression.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
+import ApprovedTerritoryPanel from './ApprovedTerritoryPanel.jsx';
+import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
 import './ApprovedVillageHome.css';
 // The real App has one Home entry. Activation remains gated until the actual
 // authored village, new map and both unreleased machines have been approved.
 const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
 export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&APPROVED_TERRITORY_NAVIGATION_READY);
 const allowed=new Set(['album','hangar','arena','shop','events','crypt']);
-const labels={assetto:'Assetto',album:'Album',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe'};
+const labels={assetto:'Assetto',album:'Album',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 function MapArchive({inventory,onOpenCampaign,onOpenMap}){
  const [opened,setOpened]=useState(null);
@@ -18,14 +20,16 @@ function MapArchive({inventory,onOpenCampaign,onOpenMap}){
  {opened&&<p role="status">{opened==='campaign'?'I dieci territori avranno la nuova pergamena; collegamento campagna in lavorazione.':'La pergamena si rivela solo con tutti i frammenti effettivi.'}</p>}
  </section>;
 }
-export default function ApprovedVillageHome({playerLevel=1,locale='it',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
- const frame=useRef(null),[panel,setPanel]=useState(null),{inventory}=useApprovedVillageInventory();
+export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
+ const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),{inventory}=useApprovedVillageInventory();
+ const openCampaign=()=>{setTerritoryOrder(null);setPanel('campaign');};
  function close(){setPanel(null);frame.current?.contentWindow?.postMessage({type:'eclissi:close-building'},window.location.origin);}
  useEffect(()=>{const receive=event=>{
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow||event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
+ const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={openCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
+ if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   <iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
   <header className="approved-village-hud">
