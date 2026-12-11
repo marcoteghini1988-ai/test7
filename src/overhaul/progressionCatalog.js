@@ -266,3 +266,24 @@ export function quoteApprovedCardWager(inventory,cardIds){
  if(rewardCandidates.length<cardIds.length)return {ok:false,reason:'insufficient_distinct_rewards'};
  return {ok:true,rarity,category,stake:[...cardIds],counts,rewardCandidates};
 }
+
+/** Shared ordinary random rewards for free game packs and treasure payouts.
+ * All weights are balancing candidates; special reserved cards never leak
+ * through this ordinary pool. The caller commits rewards and claim together.
+ */
+export const APPROVED_REWARD_RARITY_WEIGHTS=Object.freeze([55,28,12,5]);
+export function drawApprovedProgressionCards(inventory,count,maxRarity,random=Math.random){
+ const max=SHIP_RARITIES.indexOf(maxRarity);
+ if(!Number.isInteger(count)||count<0||count>20||max<0||typeof random!=='function')return {ok:false,reason:'invalid_reward',inventory};
+ const next={...inventory,owned:{...inventory.owned}},cards=[];
+ const draw=()=>{const n=random();if(!Number.isFinite(n)||n<0||n>=1)throw Error('Invalid random draw');return n;};
+ for(let i=0;i<count;i++){
+  const tiers=SHIP_RARITIES.slice(0,max+1).map((rarity,rank)=>({weight:APPROVED_REWARD_RARITY_WEIGHTS[rank],
+   pool:approvedOrdinaryPackPool(rarity).filter(id=>{const c=OFFICIAL_CARD_BY_ID[id];return c&&(next.owned[id]||0)<wagerCopyCap(c);})})).filter(t=>t.pool.length);
+  if(!tiers.length)break;
+  const total=tiers.reduce((sum,t)=>sum+t.weight,0);let pick=draw()*total,chosen=tiers.at(-1);
+  for(const tier of tiers){pick-=tier.weight;if(pick<0){chosen=tier;break;}}
+  const id=chosen.pool[Math.floor(draw()*chosen.pool.length)];next.owned[id]=(next.owned[id]||0)+1;cards.push(id);
+ }
+ return {ok:true,inventory:next,cards,undelivered:count-cards.length};
+}
