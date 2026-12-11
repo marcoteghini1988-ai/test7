@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary} from './villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
@@ -197,4 +197,44 @@ test('Four exact PvP Arene thresholds and independent offense and defense result
  assert.deepEqual(approvedArenaWeekSummary(week).defense.eligible,[25]);
  const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
  assert.match(panel,/APPROVED_ARENA_WEEKLY_THRESHOLDS\.map/);
+});
+
+const dailyPreset=(criterion='time')=>({id:'daily-1',deck:Array(40).fill('card'),opponentPresetId:'ai-opponent',criterion,seed:42});
+const dailyOutcome=(elapsedMs,intactComponents=2,motherHp=50,won=true)=>({won,elapsedMs,intactComponents,motherHp,motherMaxHp:100});
+test('Competitive daily challenge uses identical fixed preset, only three attempts and a single best victory',()=>{
+ const now=Date.UTC(2026,11,11,12),next=now+86400000;
+ assert.equal(APPROVED_DAILY_CHALLENGE_ATTEMPTS,3);assert.equal(APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,3);
+ const raw=dailyPreset(),challenge=createApprovedDailyChallenge(raw,now);
+ raw.deck[0]='different';assert.equal(challenge.deck[0],'card');assert.ok(Object.isFrozen(challenge.deck));
+ let player=createApprovedDailyChallengePlayer(challenge);
+ assert.equal(reserveApprovedDailyChallengeAttempt(player,challenge,'late',next).ok,false);
+ for(let i=0;i<3;i++){
+  const r=reserveApprovedDailyChallengeAttempt(player,challenge,'m'+i,now);assert.ok(r.ok);assert.equal(r.preset,challenge);
+  player=r.player;
+ }
+ assert.equal(reserveApprovedDailyChallengeAttempt(player,challenge,'m0',now).reason,'duplicate');
+ assert.equal(reserveApprovedDailyChallengeAttempt(player,challenge,'m3',now).reason,'daily_limit');
+ player=settleApprovedDailyChallengeAttempt(player,challenge,'m0',dailyOutcome(300),now+400).player;
+ player=settleApprovedDailyChallengeAttempt(player,challenge,'m1',dailyOutcome(100,3,100,false),now+400).player;
+ player=settleApprovedDailyChallengeAttempt(player,challenge,'m2',dailyOutcome(200),now+400).player;
+ assert.equal(bestApprovedDailyChallengeResult(player,challenge).id,'m2');
+ assert.equal(settleApprovedDailyChallengeAttempt(player,challenge,'m2',dailyOutcome(1),now+400).ok,false);
+});
+test('Daily ranking depends on the configured metric, preserves ties and excludes late wins',()=>{
+ const now=Date.UTC(2026,11,11,12);
+ for(const criterion of ['time','components','motherHp']){
+  const challenge=createApprovedDailyChallenge(dailyPreset(criterion),now);
+  const make=(id,outcome,end=now+1000)=>{
+   let p=createApprovedDailyChallengePlayer(challenge);
+   p=reserveApprovedDailyChallengeAttempt(p,challenge,id,now).player;
+   return settleApprovedDailyChallengeAttempt(p,challenge,id,outcome,end).player;
+  };
+  const players=[{playerId:'alice',player:make('a',dailyOutcome(200,3,90))},{playerId:'bob',player:make('b',dailyOutcome(100,1,10))},{playerId:'carol',player:make('c',dailyOutcome(200,3,90))},{playerId:'late',player:make('d',dailyOutcome(1,3,100),now+86400000)}];
+  const ranked=approvedDailyChallengeRanking(players,challenge);
+  assert.equal(ranked.length,3);
+  assert.equal(ranked[0].playerId,criterion==='time'?'bob':'alice');
+  assert.deepEqual(ranked.map(r=>r.rank),criterion==='time'?[1,2,2]:[1,1,3]);
+ }
+ const panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
+ assert.match(panel,/APPROVED_DAILY_CHALLENGE_ATTEMPTS/);
 });
