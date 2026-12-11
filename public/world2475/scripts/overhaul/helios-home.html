@@ -10,4 +10,27 @@
 #mapDialog{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);margin:auto}
 #mapClose{min-height:44px}
 </style>
-<main><canvas id="view" aria-label="Cittadella tridimensionale"></canvas><header><div><small>Eclissi Stellare</small><h1 id="title">Cittadella</h1></div><nav><button id="mapOpen" type="button" aria-haspopup="dialog">Mappa</button> <a id="back">V8 ↗</a></nav></header><footer><p id="message" aria-live="polite">Caricamento della cittadella…</p><button id="enter" hidden>Entra</button> <button id="upgrade" hidden>Migliora</button> <button id="exit" hidden>Torna al villaggio</button><p id="demo" hidden>Ampliamento di prova · solo per questa visita</p></footer><dialog id="mapDialog" aria-label="Mappa delle dodici arene"><div id="sheet"><img id="mapArt" alt="Continente con le dodici arene numerate da I a XII"><canvas id="roller" aria-hidden="true"></canvas></div><button id="mapClose" type="button">Chiudi mappa</button></dialog></main><script type="module" src="./helios-home.bundle.js?ambient=2"></script><script type="module" src="./helios-map.js"></script></html>
+<main><canvas id="view" aria-label="Cittadella tridimensionale"></canvas><header><div><small>Eclissi Stellare</small><h1 id="title">Cittadella</h1></div><nav><button id="mapOpen" type="button" aria-haspopup="dialog">Mappa</button> <a id="back">V8 ↗</a></nav></header><footer><p id="message" aria-live="polite">Caricamento della cittadella…</p><button id="enter" hidden>Entra</button> <button id="upgrade" hidden>Migliora</button> <button id="exit" hidden>Torna al villaggio</button><p id="demo" hidden>Ampliamento di prova · solo per questa visita</p></footer><dialog id="mapDialog" aria-label="Mappa delle dodici arene"><div id="sheet"><img id="mapArt" alt="Continente con le dodici arene numerate da I a XII"><canvas id="roller" aria-hidden="true"></canvas></div><button id="mapClose" type="button">Chiudi mappa</button></dialog></main>
+<script>
+/* Same authored city, embedded by the real game Home; no new scene copy. */
+if (new URLSearchParams(location.search).get('embedded') === '1' && window.parent !== window) {
+ document.body.classList.add('official-embedded');
+ const main=document.querySelector('main'), message=document.getElementById('message');
+ const buildingByName={'Centro di comando':'album','Hangar':'hangar','Arena':'arena','Mercato':'shop','Centro sfide':'events','Museo':'crypt'};
+ let pending=null;
+ document.getElementById('enter').addEventListener('click',()=>{
+  pending=buildingByName[message.textContent.trim()]||null;
+ },true);
+ new MutationObserver(()=>{
+  if(!pending||!main.classList.contains('interior'))return;
+  const building=pending;pending=null;
+  window.parent.postMessage({type:'eclissi:open-building',building},location.origin);
+ }).observe(main,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='eclissi:close-building')return;
+  const exit=document.getElementById('exit');if(exit&&!exit.hidden)exit.click();
+ });
+}
+</script>
+<style>body.official-embedded #mapOpen,body.official-embedded #back,body.official-embedded #upgrade,body.official-embedded #demo,body.official-embedded header{display:none!important}</style>
+<script type="module" src="./helios-home.bundle.js?ambient=2"></script><script type="module" src="./helios-map.js"></script></html>
