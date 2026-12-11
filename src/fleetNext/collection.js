@@ -1,3 +1,4 @@
+import {startApprovedEscalationAttempt,reserveApprovedEscalationMatch,settleApprovedEscalationMatch} from '../overhaul/escalationProgression.js';
 import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
 import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
 import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit} from '../overhaul/villageProgression.js';
@@ -216,5 +217,22 @@ export function installApprovedCryptMother(collection,element,storage=globalThis
 export function openApprovedCryptPortal(collection,storage=globalThis.localStorage){
  const result=revealApprovedCryptPortal(readFleetInventory(storage),collection);
  if(!result.ok||result.alreadyRevealed)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function saveApprovedEscalationStart(collection,supports,seriesId,storage=globalThis.localStorage){
+ const result=startApprovedEscalationAttempt(readFleetInventory(storage),collection,supports,seriesId);
+ if(!result.ok||result.resume)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function saveApprovedEscalationReservation(collection,seriesId,motherId,deckIndex,storage=globalThis.localStorage){
+ const seed=Math.floor(Math.random()*0x7fffffff)+1;
+ const result=reserveApprovedEscalationMatch(readFleetInventory(storage),collection,seriesId,motherId,deckIndex,seed);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function saveApprovedEscalationResult(collection,seriesId,matchId,winner,storage=globalThis.localStorage){
+ const result=settleApprovedEscalationMatch(readFleetInventory(storage),collection,seriesId,matchId,winner);
+ if(!result.ok)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
