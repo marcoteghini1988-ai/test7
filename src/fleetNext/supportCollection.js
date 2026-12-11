@@ -1,3 +1,4 @@
+import {approvedVillageView} from '../overhaul/villageProgression.js';
 // Inventario e schieramento dei supporti, INDIPENDENTI dai livelli delle madri.
 // Non modifica e non migra il salvataggio delle 12 madri o delle loro 120 carte.
 // Gli slot si sbloccano con traguardi di campagna permanenti, mai con i livelli.
@@ -154,4 +155,15 @@ export function equippedSupportRoster(collection){
   const def=unit&&supportDefinition(unit.supportId);
   return def?[{...def,instanceId:unit.instanceId,level:unit.level,rarita:unit.rarita,slot}]:[];
  });
+}
+
+export function equipApprovedSupportInstance(collection,inventory,slot,instanceId,now=Date.now()){
+ const {supportBays}=approvedVillageView(inventory,now);
+ if(!Number.isInteger(slot)||slot<0||slot>=supportBays)throw Error('Postazione Hangar bloccata');
+ const current=normalizeSupportCollection(collection);
+ return equipSupportInstance({...current,unlockedSlots:Math.max(current.unlockedSlots,supportBays)},slot,instanceId);
+}
+export function approvedEquippedSupportRoster(collection,inventory,now=Date.now()){
+ const {supportBays}=approvedVillageView(inventory,now);
+ return equippedSupportRoster(collection).filter(unit=>unit.slot<supportBays);
 }
