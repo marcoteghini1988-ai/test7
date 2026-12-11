@@ -25,7 +25,7 @@ const rows=[
 ];
 const freeze=Object.freeze;
 export const ROBOT_COMBO_PAIRS=freeze(rows.map(([id,rarity,mode,name,a,b,damage,effect,description])=>freeze({
- id,rarity,mode,name,damage,effect,description,
+ id,rarity,mode,name,damage,effect,description,comboElementId:b[1],
  cards:freeze([a,b].map(([name,elementId,soloDamage],i)=>freeze({
   id:'robot-combo-'+id+'-'+(i?'b':'a'),name,elementId,soloDamage
  }))),
@@ -40,7 +40,7 @@ export const ROBOT_COMBO_CARDS=freeze(ROBOT_COMBO_PAIRS.flatMap(p=>p.cards.map((
  // Gameplay validated in the authoritative HP engine; art and acquisition remain pending.
  playable:true,comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,
  maxCopiesPerDeck:p.rarity==='Epica'?3:2,
- effectProposed:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Play the matching card in the same own turn for the combo bonus. ':'No solo attack. Requires the matching card in the same action. ')+'Combo '+p.name+': '+p.description,
+ effectProposed:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Play the matching card in the same own turn for the combo bonus. ':'No solo attack. Requires the matching card in the same action. ')+'Combo '+p.name+': '+p.description+' Combined element: '+p.comboElementId+' (same in either play order).',
  effectSpec:freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',elementId:c.elementId,durationTurns:1,
   weaponProfile:freeze({pattern:'elemental-combo',comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,baseDamage:c.soloDamage,
    comboDamage:p.damage,comboEffect:p.effect,durationTurns:1})})
@@ -86,7 +86,7 @@ export function planRobotComboVolley(id,{target=null,targets=[],matched=false,su
   push(primary,c.effectSpec.weaponProfile.baseDamage,c.elementId,'solo');
  }
  if(!matched||suppressed||!leader)return {ok:true,hits,status:null,combo:false};
- const elementId=c.elementId; // combined hit uses the activating half's element
+ const elementId=p.comboElementId; // fixed amplifier element, independent of selection order
  const effect=p.effect;
  if(effect==='disableSupport'&&primary?.kind!=='escort')return {ok:false,reason:'support-required',hits:[],status:null};
  if(['area','areaBurn'].includes(effect)){
