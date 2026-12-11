@@ -149,13 +149,16 @@ test('Approved ten-Guardian settlement: persist single-match three-star pre-boss
 test('Approved ten-Guardian settlement: all 90 encounter identities enter actual engine with fixed native models',async()=>{
  const {APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedCampaignEncounterForBattle,approvedCampaignBattleStars}=await import('./officialBossMotherShips.js');
  const {createFleetNextBattle}=await import('./fleetNext/combat.js');
- const {buildCampaignNpcDeck}=await import('./fleetNext/npcDeck.js');
+ const {buildApprovedCampaignNpcDeck}=await import('./fleetNext/npcDeck.js');
+ const {card}=await import('./fleetNext/rules.js');
  const {HP_SYNC_RULESET}=await import('./fleetNext/hpSynchronization.js');
  const {combatLevelForRarity}=await import('./fleetNext/shipRarity.js');
  for(const row of APPROVED_TEN_CAMPAIGN_ENCOUNTERS){
   const e=approvedCampaignEncounterForBattle(row.id,{});
   assert.equal(e.motherId,row.cardId);
-  const deck=buildCampaignNpcDeck(e.motherId,combatLevelForRarity(e.motherId,e.rarity),e.rarity,1988);
+  const deck=buildApprovedCampaignNpcDeck(e,combatLevelForRarity(e.motherId,e.rarity),e.rarity,1988);
+  const legendary=deck.filter(id=>card(id)?.rarita==='Leggendaria').length;
+  assert.ok(e.order>=7?(legendary>=1&&legendary<=2):legendary===0,e.id+' mixed rarity');
   assert.equal(deck.length,40,e.id);
   const battle=createFleetNextBattle({shipA:'N00',shipB:e.motherId,raritaA:'Comune',raritaB:e.rarity,deckA:[],deckB:deck,supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'campaign'});
   assert.equal(battle.sides.B.ships[0].element,e.element,e.id);
