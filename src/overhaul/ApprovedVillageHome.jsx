@@ -1,0 +1,39 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,useApprovedVillageInventory} from './VillagePanels.jsx';
+import {approvedMapArchive} from './villageProgression.js';
+import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
+import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
+import './ApprovedVillageHome.css';
+// The real App has one Home entry. Activation remains gated until the actual
+// authored village, new map and both unreleased machines have been approved.
+export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&false);
+const allowed=new Set(['album','hangar','arena','shop','events','crypt']);
+const labels={assetto:'Assetto',album:'Album',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe'};
+const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
+function MapArchive({inventory,onOpenCampaign,onOpenMap}){
+ const [opened,setOpened]=useState(null);
+ return <section aria-label="Archivio Mappe"><h2>Mappe</h2>
+ {approvedMapArchive(inventory).map(m=><div key={m.id}><button type="button" onClick={()=>{if(m.id==='campaign'&&typeof onOpenCampaign==='function')onOpenCampaign();else if(m.complete&&typeof onOpenMap==='function')onOpenMap(m.id);else setOpened(m.id);}}>{m.name}</button><small>{m.availableAtStart?' · Disponibile':m.required===null?' · Frammenti da configurare':m.complete?' · Completa':' · '+m.collected+'/'+m.required}</small></div>)}
+ {opened&&<p role="status">{opened==='campaign'?'I dieci territori avranno la nuova pergamena; collegamento campagna in lavorazione.':'La pergamena si rivela solo con tutti i frammenti effettivi.'}</p>}
+ </section>;
+}
+export default function ApprovedVillageHome({playerLevel=1,locale='it',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
+ const frame=useRef(null),[panel,setPanel]=useState(null),{inventory}=useApprovedVillageInventory();
+ function close(){setPanel(null);frame.current?.contentWindow?.postMessage({type:'eclissi:close-building'},window.location.origin);}
+ useEffect(()=>{const receive=event=>{
+  if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow||event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
+  setPanel(event.data.building);
+ };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
+ const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='events'?<section><h2>Cartellone delle tre missioni giornaliere</h2>{typeof onOpenMissions==='function'?<button onClick={onOpenMissions}>Apri missioni</button>:<p>Obiettivi e ricompense da collegare.</p>}</section>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
+ return <section className="approved-village-home" aria-label="Villaggio base touch">
+  <iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
+  <header className="approved-village-hud">
+   <div><small>Livello giocatore</small><strong>{playerLevel}</strong><span>Crediti {inventory.credits} · Minerale {inventory.minerals}</span></div>
+   <div><button type="button" onClick={()=>setPanel('maps')}>Mappe</button><button type="button" onClick={()=>setPanel('assetto')}>Assetto</button>{onOpenSettings&&<button onClick={onOpenSettings} aria-label="Impostazioni">⚙</button>}</div>
+  </header>
+  {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={labels[panel]}>
+   <div className="approved-village-panel-head"><b>{labels[panel]}</b><button onClick={close} aria-label="Torna al villaggio">Chiudi</button></div>
+   <div className="approved-village-panel-scroll">{place}</div>
+  </div>}
+ </section>;
+}
