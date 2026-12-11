@@ -4,7 +4,7 @@ import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 // Single public acquisition partition for the playable launch catalog.
 // No new card definitions; archivio legacy and non-playable cards are excluded.
 import {card,cardCopyLimit} from '../fleetNext/rules.js';
-import {NEXT_COMMON_AVAILABLE,canSelectNewGeneric,isApprovedPremadeEligible,isApprovedReservedPrebuiltCard} from '../fleetNext/nextDeckLoadout.js';
+import {NEXT_COMMON_AVAILABLE,canSelectNewGeneric,isApprovedPremadeEligible,isApprovedReservedPrebuiltCard,NEXT_CARD_COSTS,MAX_WEAPON_INVENTORY_COPIES} from '../fleetNext/nextDeckLoadout.js';
 import {characterList} from '../fleetNext/launchCharacters.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {PHASE16A_CAMPAIGN_PLANETS} from '../newCombat/phase16ACatalog.js';
@@ -172,4 +172,19 @@ export function quoteApprovedReferenceDeck(inventory,deckId,{shopRarity='Comune'
   owned[id]=(owned[id]||0)+1;
  }
  return {ok:true,price,deck,inventory:{...inventory,credits:inventory.credits-price,owned}};
+}
+
+export function approvedOrdinaryPackPool(rarity){
+ if(!SHIP_RARITIES.includes(rarity))return [];
+ return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
+}
+export function quoteApprovedSingleCard(inventory,id,shopRarity){
+ const c=OFFICIAL_CARD_BY_ID[id];
+ if(!c||!approvedCardAcquisitionStatus(id).available)return {ok:false,reason:'Canale di acquisizione speciale da definire'};
+ if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(c.rarita))return {ok:false,reason:'Rarità Shop bloccata'};
+ const price=NEXT_CARD_COSTS[c.rarita],copies=inventory?.owned?.[id]||0;
+ const cap=categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(id);
+ if(!Number.isInteger(price)||price<1||inventory.credits<price)return {ok:false,reason:'Crediti insufficienti'};
+ if(copies>=cap)return {ok:false,reason:'Limite inventario raggiunto'};
+ return {ok:true,price,cardId:id,inventory:{...inventory,credits:inventory.credits-price,owned:{...inventory.owned,[id]:copies+1}}};
 }
