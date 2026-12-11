@@ -1,13 +1,15 @@
+import {PREBOSS_BY_ID} from './overhaul/prebossCatalog.js';
+import {approvedPrebossShopEntitlements} from './shipCampaignRewards.js';
 // Economia delle carte madri: copie fisiche e costo in Crediti Stellari.
 // La modifica è atomica con rollback se la scrittura di un inventario fallisce.
 import {CAMPAIGN_SHIP_ORDER} from './fleetNext/progression.js';
 import {readShipCollection,writeShipCollection,SHIP_COLLECTION_KEY,
- grantShipCopy,evolveMotherWithDuplicates} from './shipCollection.js';
+ grantShipCopy,evolveMotherWithDuplicates,planMotherRarityConversion} from './shipCollection.js';
 import {readFleetInventory,writeFleetInventory,FLEET_INVENTORY_KEY}
  from './fleetNext/collection.js';
 import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {nativeMotherRarity,rarityMayBeAcquired,rarityPurchaseCost,
- rarityEvolutionCost,nextShipRarity} from './fleetNext/shipRarity.js';
+ rarityEvolutionCost,nextShipRarity,isShipRarity,rarityIndex} from './fleetNext/shipRarity.js';
 const fail=reason=>({ok:false,reason});
 function commit(storage,old,ships,fleet){
  try{
@@ -66,4 +68,34 @@ export function evolveMotherCopy(instanceId,storage=globalThis.localStorage){
   return saved.ok?{ok:true,price,rarita:next,instanceId:updated.cards.at(-1).instanceId,
    collection:updated,inventory:wallet}:saved;
  }catch(e){return fail(e.message||'Evoluzione madre non riuscita');}
+}
+
+// New campaign conversion uses a single owned instance and mineral only.
+// The existing numeric price table is a candidate until economy balancing.
+export function purchaseApprovedMotherConversion(instanceId,shopRarity,storage=globalThis.localStorage){
+ try{
+  const {old,ships,fleet}=open(storage);
+  const quote=planMotherRarityConversion(ships,instanceId,shopRarity);
+  if(!quote.ok)return quote;
+  const price=rarityEvolutionCost('mother',quote.to);
+  if(!Number.isInteger(price)||price<1)return fail('Costo da definire');
+  if(fleet.minerals<price)return fail('Minerale insufficiente');
+  const wallet={...fleet,minerals:fleet.minerals-price};
+  const saved=commit(storage,old,quote.collection,wallet);
+  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.to,instanceId,collection:quote.collection,inventory:wallet}:saved;
+ }catch(e){return fail(e.message||'Conversione non riuscita');}
+}
+export const approvedPrebossPurchasePrice=cardId=>rarityPurchaseCost('mother',PREBOSS_BY_ID.get(cardId)?.rarity);
+export function purchaseApprovedPrebossCard(cardId,shopRarity,storage=globalThis.localStorage){
+ try{
+  const model=PREBOSS_BY_ID.get(cardId),price=approvedPrebossPurchasePrice(cardId);
+  if(!model||price==null)return fail('Macchina non valida');
+  if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(model.rarity))return fail('Rarità Shop bloccata');
+  const ships=readShipCollection(storage),fleet=readFleetInventory(storage);
+  if(!approvedPrebossShopEntitlements(ships).includes(cardId))return fail('Servono tre stelle nello stesso incontro');
+  if(fleet.owned[cardId]>0)return fail('Macchina già posseduta');
+  if(fleet.credits<price)return fail('Crediti insufficienti');
+  const inventory=writeFleetInventory({...fleet,credits:fleet.credits-price,owned:{...fleet.owned,[cardId]:1}},storage);
+  return {ok:true,price,currency:'credits',cardId,inventory};
+ }catch(e){return fail(e.message||'Acquisto non riuscito');}
 }
