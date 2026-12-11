@@ -65,7 +65,7 @@ import {obsidianFusedEscort,obsidianModuleActive,obsidianPending,
 import {arkModuleActive,arkEscorts,arkFusedEscorts,arkUnfusedEscorts,
  arkEnemyUnits,arkDamagedEscorts,arkModulesInDiscard} from './fleetNext/arkEngine.js';
 import {describeEffect,describeEscortEffect,describeBossPassive,effectNeedsOwnTarget,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
-import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle} from './fleetNext/collection.js';
+import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle,saveApprovedDailyMissionResult} from './fleetNext/collection.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
 import {sacrificeIndependentFleetSupport,chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
 import {generatorCardCount,generatorCoolingOwnTurns} from './fleetNext/motherGeneratorBalance.js';
@@ -1146,6 +1146,13 @@ export default function OfficialFleetBattle3D({
      winner:'A',mode:gameMode,sector:sectorNumber,boss:!!bossPlanetId
     }));
     if(reward.ok)writeFleetInventory(reward.inventory);
+   }
+   // Personal daily missions use the finished real campaign result, not UI claims.
+   // The separate online Arena challenge will settle server-side.
+   if(session.approvedEncounterId&&won){
+    const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
+    saveApprovedDailyMissionResult(battle,initialSupportCount);
+    window.dispatchEvent(new Event('eclissi-shop-changed'));
    }
    const me=battle.sides.A,op=battle.sides.B;
    const modern=me.ruleset===HP_SYNC_RULESET;
