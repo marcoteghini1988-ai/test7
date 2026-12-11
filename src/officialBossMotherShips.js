@@ -122,6 +122,8 @@ export function approvedEscalationAttemptStatus(lockedMotherIds,verifiedDestroye
  return {available,destroyed:lockedMotherIds.filter(id=>lost.has(id)),restartRequired:available.length===0,repairAllowed:false};
 }
 
+export const APPROVED_CAMPAIGN_CHEST_RULES=Object.freeze({normalOpenLimit:1,specialOpenLimit:1,respawn:false});
+
 // One unique key and special chest per native territory. The specific guardian
 // encounter, prize card and placement await approval; no placeholder reward.
 export const APPROVED_SPECIAL_CAMPAIGN_CHESTS=Object.freeze(APPROVED_TEN_GUARDIAN_ROSTER.map(g=>Object.freeze({
