@@ -154,9 +154,53 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
   4. PvP Elite con classifica settimanale; numero di incontri validi e divisioni da definire (30 incontri era una proposta, non un limite definitivo).
 - Cartellone delle missioni giornaliere fisicamente presente nel villaggio e accessibile con un tap; tre obiettivi individuali e ricompense non competitive. Gli eventi speciali restano separati dalla classifica competitiva giornaliera nell'Arena. Non creare ulteriori sistemi quotidiani duplicati.
 
-## Robot Attack Combo — progettazione da riprendere
+## Robot Attack Combo — 40 carte (progetto da convalidare)
 
-Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbiotiche (attivabili solo insieme), 40 carte di rarità Epica/Leggendaria; combinazioni di due elementi diversi, effetto/animazione distintivi. Lista proposta, non ancora approvata singolarmente, bilanciamento e attivazione da definire senza ritardare arbitrariamente le carte normali. Sinergiche: Mare Elettrico, Vortice Infernale, Prigione Cristallina, Scudo Tellurico, Bufera Artica, Sciame Fantasma, Risveglio Magmatico, Rifrazione Abissale, Vortice Orbitale, Tempesta Crepuscolare. Simbiotiche: Tempesta Magnetica, Collasso Tettonico, Shock Termico, Lama Aurora, Marea Minerale, Eclissi Assoluta, Prisma Orbitale, Sarcofago Cristallino, Nucleo Solare, Singolarità Oscura. Nessuna nuova carta attivata.
+Criterio approvato: 10 coppie sinergiche (giocabili singolarmente) e 10 simbiotiche (attivabili solo insieme), 40 Robot Attack di rarità Epica o Leggendaria: 20 carte per rarità. Nomi inglesi provvisori, originalità e grafica da verificare prima dei fronti ufficiali. Qui sono definite le due carte e la proposta di effetto, non valori di HP, durata o costi finali. Nessuna delle nuove carte è ancora attiva nel runtime.
+
+### Sinergiche — 10 coppie, 20 carte
+
+Ogni carta infligge il proprio attacco indipendente. L'abbinamento nella stessa azione/turno può aggiungere l'effetto indicato; dettagli di attivazione e durata da convalidare. Non riprodurre due volte l'attacco già risolto.
+
+| # | Rarità | Carta A / elemento / effetto singolo | Carta B / elemento / effetto singolo | Effetto combinato proposto |
+|---|---|---|---|---|
+| S01 | Epica | Tidal Jet / Acqua / getto su un bersaglio | Arc Spark / Fulmine / scarica singola | Mare Elettrico: energia si propaga dall'acqua alla flotta avversaria |
+| S02 | Epica | Ember Spiral / Fuoco / colpo con bruciatura | Gale Spiral / Vento / raffica singola | Vortice Infernale: tornado di fiamme, bruciatura amplificata |
+| S03 | Epica | Aqua Resin / Acqua / colpo liquido singolo | Frost Lattice / Ghiaccio / colpo di cristalli | Prigione Cristallina: congelamento temporaneo di uno slot Robot Attack |
+| S04 | Epica | Basalt Pulse / Terra / impatto roccioso | Alloy Bastion / Metallo / colpo metallico | Scudo Tellurico: impatto combinato e protezione temporanea alla propria macchina più vulnerabile |
+| S05 | Epica | Crystal Volley / Ghiaccio / raffica di cristalli | White Gale / Vento / raffica d'aria | Bufera Artica: più impatti di cristalli sulla flotta nemica |
+| S06 | Leggendaria | Phantom Veil / Ombra / impulso d'ombra | Alloy Swarm / Metallo / sciame singolo | Sciame Fantasma: lo sciame attraversa il velo e aggira la copertura dei Supporti |
+| S07 | Leggendaria | Cinder Bloom / Fuoco / colpo ardente | Bedrock Surge / Terra / colpo tellurico | Risveglio Magmatico: magma fittizio a più bersagli con danni persistenti; non sostituisce lo slot Terreno |
+| S08 | Leggendaria | Prism Flash / Luce / raggio singolo | Mirror Tide / Acqua / onda singola | Rifrazione Abissale: il raggio si divide fra bersagli validi in impatti distinti |
+| S09 | Leggendaria | Orbit Pull / Gravità / impulso singolo | Cyclone Lance / Vento / colpo d'aria | Vortice Orbitale: concentra gli impatti sul bersaglio scelto |
+| S10 | Leggendaria | Dusk Bolt / Fulmine / scarica singola | Night Pulse / Ombra / impulso singolo | Tempesta Crepuscolare: danno combinato e sospensione temporanea di un effetto avversario idoneo; bersagli da definire |
+
+### Simbiotiche — 10 coppie, 20 carte
+
+Entrambe le carte devono essere disponibili per la combinazione; nessun attacco autonomo. Ogni metà ha una funzione distinta nell'animazione. Se manca una metà, non consumare carte o giocate. Proposta da convalidare: conferma unica che impegna due giocate legali e risolve subito l'attacco senza aspettare la fine del turno.
+
+| # | Rarità | Carta A / elemento / ruolo | Carta B / elemento / ruolo | Effetto combinato proposto |
+|---|---|---|---|---|
+| B01 | Epica | Ferric Halo / Metallo / genera lo sciame metallico | Ion Halo / Fulmine / energizza lo sciame | Tempesta Magnetica: impatti distribuiti tra nemici validi |
+| B02 | Epica | Lithic Crown / Terra / evoca rocce | Gravity Crown / Gravità / le raccoglie | Collasso Tettonico: unico impatto concentrato sul bersaglio |
+| B03 | Epica | Ember Rift / Fuoco / evoca un'onda ardente | Cryo Rift / Ghiaccio / evoca l'onda opposta | Shock Termico: attacco combinato, indebolisce una difesa attiva |
+| B04 | Epica | Solar Thread / Luce / genera scia luminosa | Gale Thread / Vento / la suddivide | Lama Aurora: scia luminosa si apre in impatti multipli |
+| B05 | Epica | Mineral Flood / Terra / genera cristalli | Tidal Flow / Acqua / forma l'onda | Marea Minerale: colpisce i Supporti avversari operativi |
+| B06 | Leggendaria | Radiant Eclipse / Luce / impulso luminoso | Umbral Eclipse / Ombra / impulso oscuro | Eclissi Assoluta: attacco e neutralizzazione temporanea di una difesa attiva |
+| B07 | Leggendaria | Luminous Orbit / Luce / fasci luminosi | Curved Orbit / Gravità / li converge | Prisma Orbitale: singolo colpo concentrato su un bersaglio scelto |
+| B08 | Leggendaria | Frost Casket / Ghiaccio / matrice cristallina | Ferric Casket / Metallo / struttura attorno alla matrice | Sarcofago Cristallino: immobilizza temporaneamente un Supporto e sospende la sua passiva |
+| B09 | Leggendaria | Flare Core / Fuoco / evoca nucleo luminoso | Thunder Core / Fulmine / lo carica | Nucleo Solare: impulso combinato diretto alla Madre avversaria, nel rispetto delle condizioni di bersaglio da definire |
+| B10 | Leggendaria | Void Aperture / Ombra / evoca il varco oscuro | Singularity Aperture / Gravità / concentra l'energia | Singolarità Oscura: sottrae Energia avversaria secondo una regola da definire e produce un solo impatto |
+
+### Regole comuni da convalidare
+
+- Due ID fisici distinti per coppia. Nessun nuovo tipo di carta, sono Robot Attack. Uguale rarità per le due metà.
+- Rispettare attivazione immediata delle carte normali e il limite di giocate/slot. Se entrambe le metà sono selezionate, risolvere la combo nel turno corrente; niente doppio danno non dichiarato. Per le sinergiche va definita la scelta facoltativa della coppia oppure il bonus sulla seconda giocata.
+- Counter Interferenza combinata (D25): blocca la sinergia aggiuntiva senza cancellare gli attacchi indipendenti. Per le simbiotiche, che non hanno attacco autonomo, definire esplicitamente il comportamento prima dell'attivazione.
+- Grafica originale: 40 fronti distinti secondo procedimento ufficiale, simboli e cornici esistenti; 20 animazioni combinate e gli attacchi individuali delle sinergiche. Non spacciare prototipi procedurali per asset finiti. Valori numerici, effetti precisi, durata, acquisizione, compatibilità con affinità, difese, slot e collaudo da approvare.
+- Nessuna modifica alle carte Robot Attack già approvate; non creare evoluzione permanente o nuove carte al di fuori delle due rarità.
+
+**Stato:** elenco di 40 carte progettato, in attesa di approvazione individuale; non ancora creati fronti, modelli, effetti o regole eseguibili.
 
 ## Villaggio base — Shop e Hangar (criteri approvati)
 
