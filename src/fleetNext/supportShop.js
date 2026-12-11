@@ -146,7 +146,7 @@ export function purchaseApprovedSupportBase(modelId,shopRarity,storage=globalThi
 export function purchaseApprovedSupportConversion(instanceId,shopRarity,storage=globalThis.localStorage,now=Date.now()){
  try{
   const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
-  const {support,fleet}=readBoth(storage,now),quote=planSupportRarityConversion(support,instanceId,shopRarity);
+  const {support,fleet}=readBoth(storage,now),quote=planSupportRarityConversion(support,instanceId,shopRarity,now);
   if(!quote.ok)return quote;
   const price=approvedMineralConversionCost('support',quote.to);
   if(!Number.isInteger(price)||price<1)return failure('Costo da definire');
