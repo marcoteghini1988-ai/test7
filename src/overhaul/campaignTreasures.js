@@ -1,4 +1,4 @@
-import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
+import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedCampaignAtlas,APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {normalizeApprovedVillage} from './villageProgression.js';
 import {isApprovedReservedPrebuiltCard} from '../fleetNext/nextDeckLoadout.js';
@@ -147,7 +147,7 @@ export function approvedCompletedMapDetails(inventory,map,now=Date.now()){
  if(!required||!required.every(id=>village.mapFragments[map].includes(id)))return null;
  if(map==='mythic')return APPROVED_TERRITORY_SECRETS.map(s=>({element:s.element,locationId:s.encounterId,label:s.clue}));
  if(map==='treasure')return [...APPROVED_NORMAL_CAMPAIGN_CHESTS,...APPROVED_SPECIAL_CAMPAIGN_CHESTS].map(c=>({element:c.element,locationId:c.discoveryEncounterId,label:c.keyId?'Baule speciale':'Baule normale'}));
- if(map==='keys')return APPROVED_SPECIAL_CAMPAIGN_CHESTS.map(c=>({element:c.element,locationId:c.guardianEncounterId,label:'Custode della chiave · '+c.element}));
+ if(map==='keys')return APPROVED_SPECIAL_CAMPAIGN_CHESTS.map(c=>({element:APPROVED_TEN_CAMPAIGN_ENCOUNTERS.find(e=>e.id===c.guardianEncounterId).element,locationId:c.guardianEncounterId,label:'Custode della chiave del baule '+c.element}));
  return null;
 }
 export function approvedTerritoryDiary(inventory,now=Date.now()){
