@@ -1,3 +1,4 @@
+import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Mazzo completo e deterministico per l'avversario ufficiale della campagna.
 // Il vecchio deckB:['gen-216'] non alimentava il Generatore e non schierava
@@ -29,7 +30,7 @@ const rolePlan=role=>{
 
 export function buildCampaignNpcDeck(shipId,level,rarity,seed=1){
  const npc=campaignEncounterMotherById(shipId);
- const profile=LEGENDARY_MOTHER_PROFILES[shipId]||(npc?{role:'equilibrio'}:null);
+ const profile=(isEventHorizon(shipId)?EVENT_HORIZON.balanceCandidate:LEGENDARY_MOTHER_PROFILES[shipId])||(npc?{role:'equilibrio'}:null);
  const index=SHIP_RARITIES.indexOf(rarity);
  if(!profile||index<0)throw Error('Nave CPU o rarita non riconosciuta');
  const capacity=nextGenericCapacity(shipId,level);
