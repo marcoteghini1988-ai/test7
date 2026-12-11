@@ -261,13 +261,23 @@ Entrambe le carte devono essere disponibili per la combinazione; nessun attacco 
 
 ## Scaletta ufficiale di realizzazione — aggiornata 11 dicembre 2026
 
-Le decisioni sopra sono approvate e documentate su main, non dichiarate già implementate. Il [censimento tecnico](CENSIMENTO_INTEGRAZIONE_2026-12-10.md) descrive il materiale precedentemente integrato. Ordine di lavoro:
+Le decisioni sopra sono approvate e documentate su main, non dichiarate già implementate. Il [censimento tecnico](CENSIMENTO_INTEGRAZIONE_2026-12-10.md) descrive il materiale precedentemente integrato. Ordine di lavoro: **punto 1 verificato nella parte tecnica disponibile; grafica e attivazione finale rinviate in scaletta su richiesta di Marco, senza programmazione automatica. Punto 2 è il lavoro corrente.**
 
 - [ ] 1. Roster 10 Guardiani/10 Supporti e 90 pre-boss (30 modelli nativi) collegati al motore e ai salvataggi; Event Horizon e Trailforge (Comune Metallo, un attacco rapido) hanno profilo tecnico candidato integrato e sono bloccate dall'acquisizione finché i modelli originali non sono pronti. Acquisti/conversioni in Shop, Album e sblocchi per tre stelle collegati alla nuova modalità; prezzi/valori candidati. Rimangono modelli/effetti originali, nuova Home/mappa e attivazione del roster/nuova iniziale. Conservare contenuti e salvataggi storici. Non dichiarare il punto chiuso prima del collaudo visivo e runtime.
-- [ ] 2. 40 Robot Attack Combo: regole e motore integrati (91/91 test); completare grafica, animazioni, acquisizione, bilanciamento e collaudo su telefono; fronti e modelli ancora mancanti nel censimento tecnico. Abolire evoluzione permanente e validare distribuzione delle 80 carte riservate; comporre 43 mazzi di riferimento.
+- [ ] 2. **IN LAVORAZIONE.** 40 Robot Attack Combo: regole e motore integrati (91/91 test); completare grafica, animazioni, acquisizione, bilanciamento e collaudo su telefono; fronti e modelli ancora mancanti nel censimento tecnico. Abolire evoluzione permanente e validare distribuzione delle 80 carte riservate; comporre 43 mazzi di riferimento.
 - [ ] 3. Implementare Home 3D touch, archivio Mappe con pergamena della campagna e puzzle di frammenti, Arena a 4 livelli, Shop a 4, Hangar a 3, Assetto personale a 3 slot mazzo, Album e cartellone delle 3 missioni quotidiane. Collegamenti ai servizi di PvP, PvP Arene, Sfida del Giorno, Elite e sfide a puntata virtuale.
 - [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, frammenti delle mappe Mitica/Tesori/Chiavi e bauli normali/speciali; collegamento alla battaglia esistente.
 - [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
 - [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
 - [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerale universale, quattro unità di riparazione ricaricabili più riserva bonus e tempi delle Madri, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
 - [ ] 8. Collaudo completo del main: controlli automatici, regole e flussi, prove visuali originali, audio, touch e prestazioni su mobile, multiplayer e pubblicazione. Non dichiarare il gioco finito prima del collaudo.
+
+## Lista lavori rinviati — grafica e collaudo
+
+Nessuna data o automazione: riprendere manualmente quando Marco lo decide. Non confondere con funzionalità già pubblicate.
+
+- [ ] Event Horizon: illustrazione originale e fronte HD Leggendaria IT/EN, modello GLB fedele, due effetti originali e collaudo in plancia.
+- [ ] Trailforge: modello GLB originale coerente con i riferimenti approvati, unico attacco e collaudo; non usare il vecchio modello rifiutato.
+- [ ] Madri ridisegnate e Supporti: verificare modelli e effetti originali ancora mancanti nel censimento; attivare roster a dieci, nuova iniziale, Shop/Album e nuova mappa senza perdere dati.
+- [ ] 40 Robot Attack Combo: illustrazioni, cornici, effetti unici e verifica visiva; primo lotto Tidal Jet / Arc Spark.
+- [ ] Fronti Energia, Terreni, Strategie e altri asset mancanti registrati nel censimento ufficiale; riparare le verifiche preflight sugli asset legacy senza sostituire l'originale con segnaposto.
