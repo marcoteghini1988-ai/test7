@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 import {STARTER_MOTHER_GENERATOR_PROFILES} from '../overhaul/starterMotherData.js';
@@ -36,7 +37,7 @@ export const MOTHER_GENERATOR_PROFILES=Object.freeze({
  L03:profile(9,20), // corazza: maggiore HP, meno danni
  L04:profile(15,30) // equilibrio
 });
-export const generatorProfileForMother=id=>isEventHorizon(id)?EVENT_HORIZON.generatorCandidate:MOTHER_GENERATOR_PROFILES[id]||STARTER_MOTHER_GENERATOR_PROFILES[id]||null;
+export const generatorProfileForMother=id=>isTrailforge(id)?APPROVED_STARTER_MOTHER.generatorCandidate:isEventHorizon(id)?EVENT_HORIZON.generatorCandidate:MOTHER_GENERATOR_PROFILES[id]||STARTER_MOTHER_GENERATOR_PROFILES[id]||null;
 export const GENERATOR_ATTACK_THRESHOLDS=Object.freeze({quick:2,heavy:4});
 export const GENERATOR_BALANCE_STATUS='ACTIVE_NEW_COMBAT_MODE_PENDING_FINAL_BALANCE';
 
@@ -59,7 +60,7 @@ export function generatorCoolingOwnTurns(side){
 }
 export function generatorAttackPreview(side,reserved=false,{forceQuick=false}={}){
  const mother=side?.ships?.[0],encounter=campaignEncounterMotherById(mother?.id),profile=encounter?{quick:{physicalCards:2,maxHpPercent:encounter.order===1?12:15,coolingOwnTurns:1}}:generatorProfileForMother(mother?.id);
- if(encounter)forceQuick=true;
+ if(encounter||isTrailforge(mother?.id))forceQuick=true;
  if(!mother||!profile)return Object.freeze({ready:false,reason:'unknown-mother'});
  const cooling=generatorCoolingOwnTurns(side);
  const physicalCards=generatorCardCount(side);
