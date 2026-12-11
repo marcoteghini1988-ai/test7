@@ -123,3 +123,53 @@ export function claimApprovedDailyMission(inventory,id,now=Date.now()){
  if(state.day!==dailyKey(now)||!mission||!state.completed.includes(id)||state.claimed.includes(id))return {ok:false,reason:'not_claimable',inventory};
  return {ok:true,inventory:{...inventory,minerals:Math.min(1e9,(inventory.minerals||0)+mission.minerals),village:{...village,dailyMissions:{...state,claimed:[...state.claimed,id]}}}};
 }
+
+/* Arena online: deterministic rules for authoritative server integration.
+ * The client must never settle a real multiplayer match or write a leaderboard.
+ * The service must persist the ledger by authenticated player and week and
+ * settle from a verified game outcome in one transaction. UTC Monday is a
+ * provisional weekly boundary; it is not driven by the player's device clock.
+ */
+export const APPROVED_ELITE_MATCH_LIMIT=30;
+export const APPROVED_ELITE_WIN_TROPHIES=Object.freeze([5,10,20,30]);
+export const APPROVED_ARENA_MODE_RULES=Object.freeze({
+ normal:Object.freeze({requiresLevel:1,matchBy:'playerLevel',repairsOnDefeat:true}),
+ wagers:Object.freeze({requiresLevel:2}),
+ arenas:Object.freeze({requiresLevel:3,asynchronous:true}),
+ daily:Object.freeze({requiresLevel:3,preconfiguredDeck:true,competitive:true}),
+ elite:Object.freeze({requiresLevel:4,weeklyMatches:APPROVED_ELITE_MATCH_LIMIT,perDayLimit:null,repairsOnDefeat:false})
+});
+export function approvedEliteTrophies(won,intactComponents){
+ if(typeof won!=='boolean'||!Number.isInteger(intactComponents)||intactComponents<0||intactComponents>3)
+  throw Error('Invalid verified Elite outcome');
+ return won?APPROVED_ELITE_WIN_TROPHIES[intactComponents]:0;
+}
+export function approvedEliteWeekKey(serverNow){
+ if(!timestamp(serverNow))throw Error('Invalid server clock');
+ const date=new Date(serverNow);
+ date.setUTCDate(date.getUTCDate()-((date.getUTCDay()+6)%7));
+ return date.toISOString().slice(0,10);
+}
+export function createApprovedEliteWeek(serverNow){
+ return {week:approvedEliteWeekKey(serverNow),matches:[]};
+}
+const validMatchId=id=>typeof id==='string'&&id.length>0&&id.length<=128;
+export function reserveApprovedEliteMatch(week,matchId,serverNow){
+ if(!validMatchId(matchId)||!week||week.week!==approvedEliteWeekKey(serverNow)||!Array.isArray(week.matches))return {ok:false,reason:'invalid_week_or_match',week};
+ if(week.matches.some(m=>m.id===matchId))return {ok:false,reason:'duplicate',week};
+ if(week.matches.length>=APPROVED_ELITE_MATCH_LIMIT)return {ok:false,reason:'weekly_limit',week};
+ return {ok:true,week:{...week,matches:[...week.matches,{id:matchId,startedAt:serverNow,status:'pending'}]}};
+}
+export function settleApprovedEliteMatch(week,matchId,{won,intactComponents,abandoned=false}={}){
+ const match=week?.matches?.find(m=>m.id===matchId);
+ if(!match||match.status!=='pending')return {ok:false,reason:'not_pending',week};
+ if(typeof abandoned!=='boolean')return {ok:false,reason:'invalid_outcome',week};
+ if(abandoned){won=false;intactComponents=0;}
+ let trophies;try{trophies=approvedEliteTrophies(won,intactComponents);}catch{return {ok:false,reason:'invalid_outcome',week};}
+ return {ok:true,trophies,week:{...week,matches:week.matches.map(m=>m.id===matchId?{...m,status:'settled',won,intactComponents,trophies,abandoned}:m)}};
+}
+export function approvedEliteWeekSummary(week){
+ const matches=week?.matches||[],settled=matches.filter(m=>m.status==='settled'),wins=settled.filter(m=>m.won).length;
+ return {attacksUsed:matches.length,remaining:Math.max(0,APPROVED_ELITE_MATCH_LIMIT-matches.length),settled:settled.length,wins,
+  winRate:settled.length?wins/settled.length:0,trophies:settled.reduce((sum,m)=>sum+m.trophies,0)};
+}
