@@ -1,4 +1,4 @@
-import {approvedMineralConversionCost} from './overhaul/progressionBalance.js';
+import {approvedMineralConversionCost,startApprovedMachineEvolution} from './overhaul/progressionBalance.js';
 import {PREBOSS_BY_ID} from './overhaul/prebossCatalog.js';
 import {approvedPrebossShopEntitlements} from './shipCampaignRewards.js';
 // Economia delle carte madri: copie fisiche e costo in Crediti Stellari.
@@ -28,10 +28,10 @@ function commit(storage,old,ships,fleet){
   return fail('Salvataggio annullato: '+(error.message||'errore'));
  }
 }
-function open(storage){
+function open(storage,now=Date.now()){
  return {old:{ships:storage.getItem(SHIP_COLLECTION_KEY),
    fleet:storage.getItem(FLEET_INVENTORY_KEY)},
-  ships:readShipCollection(storage),fleet:readFleetInventory(storage),
+  ships:readShipCollection(storage,now),fleet:readFleetInventory(storage),
   sector:readRarityCampaign(storage).highestSector};
 }
 export function purchaseMotherCopy(shipId,rarita,storage=globalThis.localStorage){
@@ -73,17 +73,20 @@ export function evolveMotherCopy(instanceId,storage=globalThis.localStorage){
 
 // New campaign conversion uses a single owned instance and mineral only.
 // The existing numeric price table is a candidate until economy balancing.
-export function purchaseApprovedMotherConversion(instanceId,shopRarity,storage=globalThis.localStorage){
+export function purchaseApprovedMotherConversion(instanceId,shopRarity,storage=globalThis.localStorage,now=Date.now()){
  try{
-  const {old,ships,fleet}=open(storage);
+  const {old,ships,fleet}=open(storage,now);
   const quote=planMotherRarityConversion(ships,instanceId,shopRarity);
   if(!quote.ok)return quote;
   const price=approvedMineralConversionCost('mother',quote.to);
   if(!Number.isInteger(price)||price<1)return fail('Costo da definire');
   if(fleet.minerals<price)return fail('Minerale insufficiente');
+  const evolution=startApprovedMachineEvolution(quote.from,quote.to,now);
+  if(!evolution)return fail('Tempo di evoluzione non valido');
+  const pending={...ships,cards:ships.cards.map(c=>c.instanceId===instanceId?{...c,evolution}:c)};
   const wallet={...fleet,minerals:fleet.minerals-price};
-  const saved=commit(storage,old,quote.collection,wallet);
-  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.to,instanceId,collection:quote.collection,inventory:wallet}:saved;
+  const saved=commit(storage,old,pending,wallet);
+  return saved.ok?{ok:true,price,currency:'minerals',rarita:quote.from,instanceId,evolution,collection:pending,inventory:wallet}:saved;
  }catch(e){return fail(e.message||'Conversione non riuscita');}
 }
 export const approvedPrebossPurchasePrice=cardId=>rarityPurchaseCost('mother',PREBOSS_BY_ID.get(cardId)?.rarity);
