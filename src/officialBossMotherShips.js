@@ -1,3 +1,4 @@
+import {EVENT_HORIZON} from './fleetNext/officialMotherIds.js';
 import {PREBOSS_CARDS} from './overhaul/prebossCatalog.js';
 // Identita visiva e tattica della MADRE di ciascuno dei dodici boss UFFICIALI.
 // Il modello non deve cambiare con la carta nave scelta dal giocatore:
@@ -38,7 +39,7 @@ export const APPROVED_TEN_GUARDIAN_ROSTER=Object.freeze([
  {element:'aerial',planetId:14,motherId:'E02',name:'Vortiluce'},
  {element:'radiant',planetId:17,motherId:'L01',name:'Eclisse Reale'},
  {element:'mineral',planetId:19,motherId:'L03',name:'Titano Ossidiana'},
- {element:'gravity',planetId:null,motherId:null,name:'Event Horizon',nativeRarity:'Leggendaria',designPending:true}
+ {element:EVENT_HORIZON.element,planetId:null,motherId:EVENT_HORIZON.id,name:EVENT_HORIZON.name,nativeRarity:EVENT_HORIZON.rarity,designPending:!EVENT_HORIZON.releaseReady}
 ].map((entry,index)=>Object.freeze({...entry,order:index+1})));
 // Reserved, not deleted. Their existing assets and player ownership remain.
 // Once the new campaign activates, the album only reveals them when released.
