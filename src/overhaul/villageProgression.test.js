@@ -5,6 +5,7 @@ import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
+import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
@@ -337,4 +338,51 @@ test('Four repair units recharge one by one; bonus reserve does not change natur
  assert.match(battle,/approvedMotherRepairStatus\(inventory,owned.instanceId\)/);
  assert.match(battle,/saveApprovedMotherBattleResult\(/);
  assert.match(panel,/redeemApprovedRepairUnit\(c.instanceId\)/);
+});
+
+test('Ten distinct territory layouts use the ninety existing encounters and require all nine wins to reveal boss',()=>{
+ assert.equal(APPROVED_TERRITORY_LAYOUTS.length,10);
+ assert.equal(new Set(APPROVED_TERRITORY_LAYOUTS.flatMap(r=>r.nodes.map(n=>n.id))).size,90);
+ assert.equal(new Set(APPROVED_TERRITORY_LAYOUTS.map(r=>r.scene)).size,10);
+ const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
+ const first=APPROVED_TERRITORY_LAYOUTS[0],second=APPROVED_TERRITORY_LAYOUTS[1];
+ let atlas=approvedCampaignAtlas(collection,inv);
+ assert.deepEqual(atlas.filter(r=>r.unlocked).map(r=>r.order),[1]);
+ assert.ok(canStartApprovedCampaignEncounter(collection,inv,first.nodes[0].id));
+ assert.equal(canStartApprovedCampaignEncounter(collection,inv,first.nodes[1].id),null);
+ assert.equal(canStartApprovedCampaignEncounter(collection,inv,second.nodes[0].id),null);
+ assert.equal(canStartApprovedCampaignEncounter(collection,inv,first.bossEncounterId),null);
+ for(const node of first.nodes.slice(0,8))collection.approvedEncounterBestStars[node.id]=1;
+ atlas=approvedCampaignAtlas(collection,inv);assert.equal(atlas[0].won,8);assert.equal(atlas[0].bossVisible,false);
+ collection.approvedEncounterBestStars[first.nodes[8].id]=1;
+ assert.ok(canStartApprovedCampaignEncounter(collection,inv,first.bossEncounterId));
+ collection.approvedGuardianClaims.push(first.bossEncounterId);
+ assert.equal(approvedCampaignAtlas(collection,inv)[1].unlocked,false);
+ const repaired={...inv,village:{...inv.village,cryptStations:{[first.element]:{restored:true,motherPlaced:true}}}};
+ atlas=approvedCampaignAtlas(collection,repaired);assert.equal(atlas[1].unlocked,true);
+ assert.deepEqual(atlas[1].nodes.filter(n=>n.available).map(n=>n.id),second.nodes.slice(0,2).map(n=>n.id));
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,second.nodes[1].id));
+ collection.approvedEncounterBestStars[second.nodes[1].id]=1;
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,second.nodes[3].id));
+ assert.equal(canStartApprovedCampaignEncounter(collection,repaired,second.nodes[2].id),null);
+});
+test('Castle guards jointly gate its rooms and first area remains replayable after unlock',()=>{
+ const inv=funded(),collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
+ for(const territory of APPROVED_TERRITORY_LAYOUTS.slice(0,3)){
+  collection.approvedGuardianClaims.push(territory.bossEncounterId);
+  for(const node of territory.nodes)collection.approvedEncounterBestStars[node.id]=1;
+ }
+ const cryptStations=Object.fromEntries(APPROVED_TERRITORY_LAYOUTS.slice(0,3).map(t=>[t.element,{restored:true,motherPlaced:true}]));
+ const repaired={...inv,village:{...inv.village,cryptStations}},castle=APPROVED_TERRITORY_LAYOUTS[3];
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,castle.nodes[0].id));
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,castle.nodes[1].id));
+ collection.approvedEncounterBestStars[castle.nodes[0].id]=1;
+ assert.equal(canStartApprovedCampaignEncounter(collection,repaired,castle.nodes[2].id),null);
+ collection.approvedEncounterBestStars[castle.nodes[1].id]=1;
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,castle.nodes[2].id));
+ assert.ok(canStartApprovedCampaignEncounter(collection,repaired,APPROVED_TERRITORY_LAYOUTS[0].nodes[0].id));
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
+ assert.match(home,/approvedEncounterId=\{battleId\}/);
+ assert.match(battle,/canStartApprovedCampaignEncounter\(ships,inventory,approvedEncounterId\)/);
 });
