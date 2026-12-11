@@ -1,3 +1,4 @@
+import {normalizeApprovedMachineEvolution} from './overhaul/progressionBalance.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from './overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './fleetNext/officialMotherIds.js';
@@ -24,12 +25,12 @@ function resolveLoadout(cards, loadout) {
   return loadout.map(id => cards.find(card => card.instanceId === id));
 }
 
-function normalizeCollection(saved) {
+function normalizeCollection(saved,now=Date.now()) {
   if (saved !== null && (typeof saved !== 'object' || Array.isArray(saved) ||
       (saved.schemaVersion !== undefined && saved.schemaVersion !== SCHEMA_VERSION))) {
     throw new Error('Formato della collezione non supportato');
   }
-  const cards = [];
+  const cards = [],evolved=[];
   for (const entry of Array.isArray(saved?.cards) ? saved.cards : []) {
     if (!getShipDefinition(entry?.shipId)) continue;
     const minimum = nativeMotherRarity(entry.shipId);
@@ -42,6 +43,9 @@ function normalizeCollection(saved) {
       card.instanceId = entry.instanceId;
     }
     card.level = Number.isInteger(entry.level) ? Math.max(1, Math.min(shipMaxLevel(entry.shipId), entry.level)) : 1;
+    const job=normalizeApprovedMachineEvolution(entry.evolution,rarita);
+    if(job&&now>=job.readyAt){card.rarita=job.to;evolved.push(card.shipId+':'+job.from);}
+    else if(job)card.evolution=job;
     cards.push(card);
   }
   if (!cards.some(card => card.shipId === STARTER)) cards.unshift(newCard(cards, STARTER));
@@ -56,7 +60,7 @@ function normalizeCollection(saved) {
   if(saved?.approvedEncounterBestStars&&typeof saved.approvedEncounterBestStars==='object'&&!Array.isArray(saved.approvedEncounterBestStars))
     next.approvedEncounterBestStars=Object.fromEntries(Object.entries(saved.approvedEncounterBestStars).filter(([id,stars])=>/^TEN-[A-Z]+-0[1-9]$/.test(id)&&[1,2,3].includes(stars)));
   if(Array.isArray(saved?.approvedGuardianClaims))next.approvedGuardianClaims=[...new Set(saved.approvedGuardianClaims.filter(x=>typeof x==='string'&&/^TEN-BOSS-[A-Z]+$/.test(x)))];
-  if(Array.isArray(saved?.discoveredRarities))next.discoveredRarities=[...new Set(saved.discoveredRarities.filter(x=>typeof x==='string'&&x.length<100))];
+  if(Array.isArray(saved?.discoveredRarities)||evolved.length)next.discoveredRarities=[...new Set([...(Array.isArray(saved?.discoveredRarities)?saved.discoveredRarities:[]).filter(x=>typeof x==='string'&&x.length<100),...evolved])];
   return next;
 }
 
@@ -66,8 +70,8 @@ export function writeShipCollection(collection,storage=globalThis.localStorage){
   return value;
 }
 
-export function readShipCollection(storage = globalThis.localStorage) {
-  return normalizeCollection(JSON.parse(storage.getItem(SHIP_COLLECTION_KEY)));
+export function readShipCollection(storage = globalThis.localStorage,now=Date.now()) {
+  return normalizeCollection(JSON.parse(storage.getItem(SHIP_COLLECTION_KEY)),now);
 }
 
 // Read the current snapshot at each write. Inventory, levels and equipment
@@ -104,9 +108,10 @@ export function grantShipCopy(collection,shipId,rarita=nativeMotherRarity(shipId
 export function evolveMotherWithDuplicates(collection,instanceId){
   const chosen=collection.cards.find(c=>c.instanceId===instanceId);
   if(!chosen)throw Error('Carta madre da evolvere non posseduta');
+  if(chosen.evolution)throw Error('Evoluzione già in corso');
   const next=nextShipRarity(chosen.rarita);
   if(!next)throw Error('La madre è già Leggendaria');
-  const same=collection.cards.filter(c=>c.shipId===chosen.shipId&&c.rarita===chosen.rarita);
+  const same=collection.cards.filter(c=>c.shipId===chosen.shipId&&c.rarita===chosen.rarita&&!c.evolution);
   if(same.length<RARITY_DUPLICATE_COPIES)
     throw Error('Servono tre copie della stessa madre e rarità');
   const materials=same.filter(c=>c.instanceId!==chosen.instanceId).slice(0,RARITY_DUPLICATE_COPIES-1);
@@ -122,6 +127,7 @@ export function evolveMotherWithDuplicates(collection,instanceId){
 export function planMotherRarityConversion(collection,instanceId,shopRarity){
   const chosen=collection.cards.find(c=>c.instanceId===instanceId);
   if(!chosen)return {ok:false,reason:'Madre non posseduta'};
+  if(chosen.evolution)return {ok:false,reason:'Evoluzione già in corso'};
   const next=nextShipRarity(chosen.rarita);
   if(!next)return {ok:false,reason:'La Madre è già Leggendaria'};
   if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(next))
