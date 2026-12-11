@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy,quoteApprovedAcceleration,spendApprovedAcceleration} from './villageProgression.js';
+import {approvedBuildingUpgradeMinutes,VILLAGE_UPGRADE_CANDIDATES,APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission,APPROVED_ARENA_MODE_RULES,approvedEliteTrophies,approvedEliteWeekKey,createApprovedEliteWeek,reserveApprovedEliteMatch,settleApprovedEliteMatch,approvedEliteWeekSummary,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,createApprovedArenaWeek,lockApprovedArenaDefense,selectApprovedArenaOpponent,recordApprovedArenaResult,approvedArenaThresholds,approvedArenaWeekSummary,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,createApprovedDailyChallenge,createApprovedDailyChallengePlayer,reserveApprovedDailyChallengeAttempt,settleApprovedDailyChallengeAttempt,bestApprovedDailyChallengeResult,approvedDailyChallengeRanking,compareApprovedDailyResults,APPROVED_REPAIR_UNIT_CAP,APPROVED_REPAIR_RECHARGE_MS,APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,approvedMotherRepairMinutes,approvedRepairView,approvedMotherRepairStatus,recordApprovedMotherBattle,spendApprovedRepairUnit,grantApprovedRepairBonus,initializeApprovedPlayerProgress,approvedPlayerProgressView,settleApprovedCampaignEconomy,quoteApprovedAcceleration,spendApprovedAcceleration} from './villageProgression.js';
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
-import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost} from './progressionBalance.js';
+import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost,startApprovedMachineEvolution} from './progressionBalance.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
@@ -49,6 +49,30 @@ test('Arena four levels and Shop/Hangar caps match approved unlocks',()=>{
  assert.equal(startApprovedVillageUpgrade(inv,'arena',99,1000).reason,'max');
  inv=done(inv,'shop',1000);assert.equal(approvedVillageView(inv,1e9).shopRarity,'Rara');
  inv=done(inv,'hangar',1000);assert.equal(approvedVillageView(inv,1e9).supportBays,1);
+});
+test('Buildings double the real work time per improvement and leave separate Assetto slots alone',()=>{
+ assert.deepEqual([2,3,4,5].map(approvedBuildingUpgradeMinutes),[180,360,720,1440]);
+ for(const [id,durations] of Object.entries({arena:[180,360,720],shop:[180,360,720],hangar:[180,360]})){
+  assert.deepEqual(VILLAGE_UPGRADE_CANDIDATES[id].map(plan=>plan.minutes),durations);
+  let inv=funded(),now=1e6;
+  for(const [index,minutes] of durations.entries()){
+   const job=startApprovedVillageUpgrade(inv,id,99,now);
+   assert.ok(job.ok,job.reason);
+   const readyAt=job.inventory.village.tracks[id].job.readyAt;
+   assert.equal(readyAt-now,minutes*60000);
+   assert.equal(approvedVillageView(job.inventory,readyAt-1).village.tracks[id].level,index+1);
+   const v=approvedVillageView(job.inventory,readyAt).village;
+   assert.equal(v.tracks[id].level,index+2);
+   inv={...job.inventory,village:v};now=readyAt;
+  }
+ }
+ assert.deepEqual(VILLAGE_UPGRADE_CANDIDATES.deckSlots.map(p=>p.minutes),[3,10]);
+});
+test('Machine evolutions have the same confirmed time schedule by destination rarity',()=>{
+ assert.deepEqual([['Comune','Rara'],['Rara','Epica'],['Epica','Leggendaria']]
+  .map(([from,to])=>startApprovedMachineEvolution(from,to,1000).readyAt-1000),
+  [3,6,12].map(h=>h*3600000));
+ assert.equal(startApprovedMachineEvolution('Comune','Epica',1000),null);
 });
 test('Persistent upgrade state and wallet survive reopening, without granting before clock',()=>{
  const s=storage();writeFleetInventory(funded(),s);
@@ -690,9 +714,9 @@ test('Shop decks are 12 distinct tactical player configurations, no NPC deck can
 });
 
 test('Special currency acceleration completes only paid ordinary jobs, never Escalation losses',()=>{
- const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:5}};
+ const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:16}};
  const started=startApprovedVillageUpgrade(inv,'hangar',99,now);assert.ok(started.ok);inv=started.inventory;
- const quote=quoteApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(quote.ok);
+ const quote=quoteApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(quote.ok);assert.equal(quote.cost,12);
  const accelerated=spendApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(accelerated.ok);
  assert.equal(approvedVillageView(accelerated.inventory,now).hangarLevel,2);
  assert.equal(accelerated.inventory.minerals,inv.minerals);
