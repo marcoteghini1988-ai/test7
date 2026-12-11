@@ -5,7 +5,7 @@ import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
-import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel} from './progressionBalance.js';
+import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost} from './progressionBalance.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
@@ -710,4 +710,14 @@ test('Special currency acceleration completes only paid ordinary jobs, never Esc
  assert.equal(state.stations[0].restored,true);assert.equal(state.stations[0].motherPlaced,false);assert.equal(state.stations[1].territoryUnlocked,false);
  assert.equal(spendApprovedAcceleration(restored.inventory,'escalation','ship:N00',now).ok,false);
  assert.equal(approvedPlayerProgressView(restored.inventory).specialCurrency,2);
+});
+
+test('Approved mineral conversion uses affordable mineral candidates, not old credit scale',()=>{
+ assert.deepEqual(['Rara','Epica','Leggendaria'].map(r=>approvedMineralConversionCost('mother',r)),[12,24,45]);
+ assert.deepEqual(['Rara','Epica','Leggendaria'].map(r=>approvedMineralConversionCost('support',r)),[8,18,32]);
+ assert.equal(approvedMineralConversionCost('mother','Comune'),null);
+ const mother=readFileSync(new URL('../shipRarityShop.js',import.meta.url),'utf8');
+ const support=readFileSync(new URL('../fleetNext/supportShop.js',import.meta.url),'utf8');
+ assert.match(mother,/approvedMineralConversionCost\('mother',quote.to\)/);
+ assert.match(support,/approvedMineralConversionCost\('support',quote.to\)/);
 });
