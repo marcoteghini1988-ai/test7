@@ -49,6 +49,8 @@ function normalizeCollection(saved) {
   }
   if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
   const next={schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
+  if(saved?.approvedEncounterBestStars&&typeof saved.approvedEncounterBestStars==='object'&&!Array.isArray(saved.approvedEncounterBestStars))
+    next.approvedEncounterBestStars=Object.fromEntries(Object.entries(saved.approvedEncounterBestStars).filter(([id,stars])=>/^TEN-[A-Z]+-0[1-9]$/.test(id)&&[1,2,3].includes(stars)));
   if(Array.isArray(saved?.approvedGuardianClaims))next.approvedGuardianClaims=[...new Set(saved.approvedGuardianClaims.filter(x=>typeof x==='string'&&/^TEN-BOSS-[A-Z]+$/.test(x)))];
   if(Array.isArray(saved?.discoveredRarities))next.discoveredRarities=[...new Set(saved.discoveredRarities.filter(x=>typeof x==='string'&&x.length<100))];
   return next;
