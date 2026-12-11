@@ -804,8 +804,24 @@ test('Shop decks are 12 distinct tactical player configurations, no NPC deck can
  assert.ok(saveApprovedDeckSlot(buy.inventory,0,[...deck.cards]).ok);
 });
 
+test('Crypt acceleration is priced for long work without touching timers or handing out an immediate full skip',()=>{
+ const now=1000,element=APPROVED_TEN_GUARDIAN_ROSTER.at(-1).element;
+ const make=(hours,specialCurrency)=>({...funded(),village:{specialCurrency,cryptStations:{
+  [element]:{restored:false,motherPlaced:false,job:{startedAt:now,readyAt:now+hours*3600000}}
+ }}});
+ const early=quoteApprovedAcceleration(make(3,2),'crypt',element,now);
+ assert.equal(early.cost,4);assert.equal(early.ok,false);
+ const last=make(168,18),full=quoteApprovedAcceleration(last,'crypt',element,now);
+ assert.equal(full.cost,28);assert.equal(full.ok,false);
+ assert.equal(full.job.readyAt-now,168*3600000);
+ const later=quoteApprovedAcceleration(last,'crypt',element,now+60*3600000);
+ assert.equal(later.cost,18);assert.ok(later.ok);
+ const near=quoteApprovedAcceleration(last,'crypt',element,now+168*3600000-60000);
+ assert.equal(near.cost,1);
+});
+
 test('Special currency acceleration completes only paid ordinary jobs, never Escalation losses',()=>{
- const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:27}};
+ const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:19}};
  const started=startApprovedVillageUpgrade(inv,'hangar',99,now);assert.ok(started.ok);inv=started.inventory;
  const quote=quoteApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(quote.ok);assert.equal(quote.cost,12);
  const accelerated=spendApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(accelerated.ok);
