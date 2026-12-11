@@ -163,3 +163,10 @@ Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbi
 - Hangar: tre livelli totali. 1: una postazione Macchina Madre; 2: sblocca la prima postazione Macchina di Supporto; 3: sblocca la seconda postazione di Supporto. Formazione massima: una Madre e due Supporti. Mostrare fisicamente le postazioni e i potenziamenti, compatibili con riparazioni e gestione flotta. Criteri XP, costi e tempi da definire.
 
 **Stato:** struttura approvata; implementazione e collaudo da realizzare.
+
+## Villaggio base — Zaino e mazzi salvati
+
+- Voce Zaino (nome provvisorio), accessibile con un tap, per preparare, consultare e selezionare i propri mazzi prima delle battaglie. Separare la gestione dei mazzi da Hangar (gestione delle macchine) e Album (collezione).
+- Tre livelli: livello 1 un solo slot mazzo; livello 2 due slot; livello 3 tre slot. Gli slot aggiuntivi consentono di salvare configurazioni precompilate e cambiare mazzo prima dello scontro. Soglie XP, costo, modalità di potenziamento e criteri di selezione da definire. Non aggiungere quarto slot (sostituisce proposta precedente).
+
+**Stato:** concept approvato; interfaccia, persistenza, collegamento e collaudo da realizzare.
