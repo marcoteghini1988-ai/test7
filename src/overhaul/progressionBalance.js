@@ -55,3 +55,15 @@ export const approvedMineralConversionCost=(kind,rarity)=>APPROVED_MINERAL_CONVE
 
 // Shared by Mothers and Supports; distinct from post-defeat recovery timers.
 export const APPROVED_MACHINE_EVOLUTION_MINUTES=Object.freeze({Rara:180,Epica:360,Leggendaria:720});
+
+const MACHINE_EVOLUTION_NEXT=Object.freeze({Comune:'Rara',Rara:'Epica',Epica:'Leggendaria'});
+export function startApprovedMachineEvolution(from,to,now=Date.now()){
+ if(!Object.hasOwn(MACHINE_EVOLUTION_NEXT,from)||MACHINE_EVOLUTION_NEXT[from]!==to||!Number.isSafeInteger(now)||now<0)return null;
+ const readyAt=now+APPROVED_MACHINE_EVOLUTION_MINUTES[to]*60000;
+ return Number.isSafeInteger(readyAt)?{from,to,startedAt:now,readyAt}:null;
+}
+export function normalizeApprovedMachineEvolution(raw,rarity){
+ if(raw?.from!==rarity)return null;
+ const safe=startApprovedMachineEvolution(raw.from,raw.to,raw.startedAt);
+ return safe&&safe.readyAt===raw.readyAt?safe:null;
+}
