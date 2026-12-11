@@ -128,3 +128,28 @@ test('synergies can run in reverse order without repeating first attack',()=>{
   assert.equal(shots.length,1);assert.equal(shots[0].combo,true);
  }
 });
+
+for(const p of ROBOT_COMBO_PAIRS)test(p.id+' reverse order from side B uses fixed combined element',()=>{
+ const b=fixture(p);
+ b.turn='B';b.ply=1;b.sides.B.hand=[...p.cards].reverse().map(c=>c.id);
+ b.sides.A.hand=[];b.sides.A.escorts=[];b.sides.B.escorts=[];
+ let order=target;
+ if(p.effect==='disableSupport'){
+  const support=createFleetNextBattle({shipA:'N00',shipB:'C01',ruleset:'hp-sync-v2',newGeneratorCombat:true,
+   strategicNoDeterioration:true,raritaA:'Comune',raritaB:'Comune',
+   supportRosterA:[{supportId:'support-model-e03',instanceId:'combo-b-test',rarita:'Comune'}],supportRosterB:[]}).sides.A.escorts[0];
+  support.maxHp=10000;support.hp=10000;b.sides.A.escorts=[support];
+  order={targetKind:'escort',targetId:support.id};
+ }
+ let result;
+ if(p.mode==='synergy'){
+  const first=playImmediateFleetCard(b,'B',0,order,1);assert.equal(first.ok,true,first.reason);
+  result=playImmediateFleetCard(first.battle,'B',0,order,2);
+ }else result=playImmediateFleetComboPair(b,'B',[0,1],order,1);
+ assert.equal(result.ok,true,result.reason);assert.equal(result.battle.turn,'B');
+ const combo=result.events.find(e=>e.pairId===p.id&&e.combo===true);
+ assert.ok(combo,'combined shot event');
+ assert.equal(combo.comboElementId,p.comboElementId);
+ assert.ok(combo.impacts.some(i=>i.phase==='combo'));
+ assert.ok(combo.impacts.filter(i=>i.phase==='combo').every(i=>i.elementId===p.comboElementId));
+});
