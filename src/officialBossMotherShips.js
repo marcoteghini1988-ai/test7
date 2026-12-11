@@ -49,3 +49,13 @@ if(APPROVED_TEN_GUARDIAN_ROSTER.length!==10||
  APPROVED_TEN_GUARDIAN_ROSTER.some(x=>x.motherId&&(!getShipDefinition(x.motherId)||isReservedCampaignMother(x.motherId)))||
  RESERVED_CAMPAIGN_MOTHER_IDS.some(id=>!getShipDefinition(id)))
  throw Error('Roster approvato dei dieci Guardiani incoerente');
+
+// Approved mixed difficulty progression. Counts for individual regions are
+// provisional until the final balance pass; no pre-boss is Legendary.
+const prebossDistribution=[[9,0,0],[7,2,0],[5,4,0],[3,6,0],[0,9,0],[0,7,2],[0,5,4],[0,3,6],[0,1,8],[0,0,9]];
+export const APPROVED_PREBOSS_RARITY_BY_TERRITORY=Object.freeze(prebossDistribution.map((counts,index)=>Object.freeze({
+ order:index+1,element:APPROVED_TEN_GUARDIAN_ROSTER[index].element,
+ rarities:Object.freeze(counts.flatMap((count,tier)=>Array(count).fill(['Comune','Rara','Epica'][tier])))
+})));
+export const approvedPrebossRarity=(order,encounterNumber)=>APPROVED_PREBOSS_RARITY_BY_TERRITORY[order-1]?.rarities[encounterNumber-1]||null;
+if(APPROVED_PREBOSS_RARITY_BY_TERRITORY.some(x=>x.rarities.length!==9))throw Error('Ogni territorio deve contenere nove pre-boss');
