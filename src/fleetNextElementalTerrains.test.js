@@ -140,22 +140,12 @@ test('Bonus applicato in un combattimento HP reale fin dalla posa',()=>{
 });
 
 
-test('Tre copie identiche evolvono il Terreno senza perdere la copia originale',()=>{
+test('Terreno: tre copie non concedono più un grado superiore',()=>{
  const inventory={...createFleetInventory(),owned:{[water]:3},credits:3000};
+ const before=structuredClone(inventory);
  const result=evolveNextTerrainWithDuplicates(inventory,water);
- assert.equal(result.ok,true,result.reason);
- assert.equal(result.cost,null,'Costo in Crediti ancora da definire');
- assert.equal(result.inventory.owned[water],1);
- assert.equal(result.inventory.owned['ET-REFRIGERANT-ATT-R'],1);
- assert.equal(result.inventory.credits,3000,'I Crediti restano invariati');
- assert.equal(inventory.owned[water],3,'L’evoluzione non modifica l’inventario in ingresso');
- assert.equal(evolveNextTerrainWithDuplicates(
-  {...inventory,owned:{[water]:2}},water).ok,false);
- assert.equal(evolveNextTerrainWithDuplicates(
-  {...inventory,credits:0},water).ok,true,'L’evoluzione non richiede ancora un costo in Crediti');
- assert.equal(evolveNextTerrainWithDuplicates(
-  {...inventory,owned:{[water]:2,'ET-REFRIGERANT-DEF-C':1}},water).ok,false,
-  'Non contano doppioni di un Terreno differente');
- assert.equal(evolveNextTerrainWithDuplicates(
-  {...inventory,owned:{[water]:3}},'ET-REFRIGERANT-ATT-L').ok,false);
+ assert.equal(result.ok,false);
+ assert.match(result.reason,/rimossa/);
+ assert.deepEqual(inventory,before);
 });
+
