@@ -31,7 +31,8 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
   return Array.isArray(deck)&&deck.length<=40&&deck.every(id=>typeof id==='string'&&id.length<=120)?[...deck]:null;
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
- return {tracks,savedDecks,activeDeckSlot};
+ const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
+ return {tracks,savedDecks,activeDeckSlot,mapFragments};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -58,4 +59,19 @@ export function startApprovedVillageUpgrade(inventory,id,playerLevel,now=Date.no
  const {plan,village}=offer;
  const next={...village,tracks:{...village.tracks,[id]:{level:offer.track.level,job:{target:plan.target,startedAt:now,readyAt:now+Math.round(plan.minutes*60000)}}}};
  return {ok:true,inventory:{...inventory,minerals:inventory.minerals-plan.minerals,village:next},spent:plan.minerals};
+}
+
+export const APPROVED_MAPS=Object.freeze([
+ Object.freeze({id:'campaign',name:'Mappa della Campagna',availableAtStart:true}),
+ Object.freeze({id:'mythic',name:'Mappa della Mitica',availableAtStart:false}),
+ Object.freeze({id:'treasure',name:'Mappa dei Tesori',availableAtStart:false}),
+ Object.freeze({id:'keys',name:'Mappa delle Chiavi',availableAtStart:false})
+]);
+export function approvedMapArchive(inventory,requiredFragments={},now=Date.now()){
+ const v=normalizeApprovedVillage(inventory?.village,now);
+ return APPROVED_MAPS.map(map=>{
+  const collected=v.mapFragments[map.id]||[],required=requiredFragments[map.id];
+  return {...map,collected:collected.length,required:Array.isArray(required)&&required.length?required.length:null,
+   complete:map.availableAtStart||Array.isArray(required)&&required.length>0&&required.every(id=>collected.includes(id))};
+ });
 }
