@@ -1,3 +1,4 @@
+import {ROBOT_COMBO_CARDS,ROBOT_COMBO_BY_ID} from './robotComboCards.js';
 import {GUARDIAN_COMBO_BY_ID} from '../overhaul/guardianComboCards.js';
 import {characters,crew} from './launchCharacters.js';
 // Eclissi Stellare — selezione delle nuove carte generiche del mazzo da 40.
@@ -29,7 +30,8 @@ export const NEXT_TEMP_WEAPON_IDS=Object.freeze([]);
 export const NEXT_NEW_WEAPON_CARDS=Object.freeze([...APPROVED_BASE_WEAPONS,
  ...CONFIRMED_WEAPON_CARDS,...MULTI_WEAPON_CARDS,...DESIGNED_WEAPON_CARDS,
  ...CONFIRMED_TRANSFER_WEAPONS]);
-export const NEXT_WEAPON_COLLECTION_CARDS=CURRENT_WEAPON_CARDS;
+// Le Combo sono un catalogo aggiuntivo; nessuna evoluzione o acquisto automatico.
+export const NEXT_WEAPON_COLLECTION_CARDS=Object.freeze([...CURRENT_WEAPON_CARDS,...ROBOT_COMBO_CARDS]);
 // L'array storico resta di 69 carte per compatibilita' con i salvataggi.
 // Il registro acquistabile comprende 73 originali e 162 evoluzioni.
 export const NEXT_NEW_WEAPON_BY_ID=CURRENT_WEAPON_BY_ID;
@@ -66,7 +68,7 @@ export function canSelectNewGeneric(id){
   ((!!GUARDIAN_COMBO_BY_ID[id]&&!GUARDIAN_COMBO_BY_ID[id].balancePending||Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
   Object.hasOwn(ENERGY_CARD_BY_ID,id)||Object.hasOwn(FUSION_SHIP_CARD_BY_ID,id)||Object.hasOwn(FUSION_PAIR_BY_ID,id)||
    Object.hasOwn(FUSION_DENIAL_TRAP_BY_ID,id)||Object.hasOwn(DISCARD_WEAPON_BY_ID,id)||
-   Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||
+   Object.hasOwn(TEMP_SUPPORT_WEAPON_BY_ID,id)||Object.hasOwn(NEXT_NEW_WEAPON_BY_ID,id)||Object.hasOwn(ROBOT_COMBO_BY_ID,id)||Object.hasOwn(APPROVED_BASE_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_WEAPON_BY_ID,id)||Object.hasOwn(MULTI_WEAPON_BY_ID,id)||Object.hasOwn(DESIGNED_WEAPON_BY_ID,id)||Object.hasOwn(CONFIRMED_TRANSFER_WEAPON_BY_ID,id)||Object.hasOwn(SIPHON_ATTACK_BY_ID,id)||
    Object.hasOwn(ELEMENTAL_TERRAIN_BY_ID,id))||
   NEXT_TEMP_WEAPON_IDS.includes(id)||!!characters[id]);
 }
