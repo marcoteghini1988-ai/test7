@@ -134,7 +134,7 @@ export const APPROVED_SPECIAL_CAMPAIGN_CHESTS=Object.freeze(APPROVED_TEN_GUARDIA
  requiredStars:3,mapRequired:false,guardianMustBeInDifferentTerritory:true,guardianEncounterId:null,rewardCardId:null
 })));
 
-// Award only configured keys from verified three-star wins in a different
+// Award only configured keys from verified best SINGLE-match three-star wins in a different
 // territory. Map ownership is intentionally not an input; distinct IDs are
 // returned, for idempotent persistence by the caller.
 export function approvedSpecialChestKeys(verifiedEncounterStars,chests=APPROVED_SPECIAL_CAMPAIGN_CHESTS){
@@ -144,4 +144,14 @@ export function approvedSpecialChestKeys(verifiedEncounterStars,chests=APPROVED_
   const encounter=byId.get(c.guardianEncounterId);
   return encounter&&encounter.element!==c.element&&stars(encounter.id)===3;
  }).map(c=>c.keyId))];
+}
+
+// Preserve the best star count from one verified completed victory; never OR
+// objectives from different matches. Legacy cumulative displays are not proof.
+export function approvedBestSingleMatchStars(previousBest,verifiedMatchStars){
+ if(![0,1,2,3].includes(previousBest)||!Array.isArray(verifiedMatchStars)||
+  verifiedMatchStars.length!==3||verifiedMatchStars.some(s=>typeof s!=='boolean'))
+  throw Error('Invalid verified single-match star result');
+ const result=verifiedMatchStars[0]?verifiedMatchStars.filter(Boolean).length:0;
+ return Math.max(previousBest,result);
 }
