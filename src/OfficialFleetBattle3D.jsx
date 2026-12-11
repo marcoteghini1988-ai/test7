@@ -1,3 +1,4 @@
+import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
 import {recordApprovedPrebossVictory,claimApprovedGuardianVictory} from './shipCampaignRewards.js';
 import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
@@ -140,6 +141,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   const approved=approvedEncounterId?approvedCampaignEncounterForBattle(approvedEncounterId,ships.approvedEncounterBestStars):null;
   if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
   if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
+  const battleSector=approved?(approved.order-1)*10+approved.sectorLevel:sectorNumber;
   const boss=!approved?officialBossEncounter({mode,sectorNumber,planetId:bossPlanetId,
    sectorLevel:bossSectorLevel}):null;
   const early=officialEarlyCampaignRivalShip({mode,sectorNumber,planetId:bossPlanetId});
@@ -158,7 +160,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   // Non importa mai il vecchio inventario/mazzo ritirato.
   const playerDeck=buildNextBaseDeck(inventory,owned.shipId,playerLevel,readNextDeckSelection());
   const supportRoster=equippedSupportRoster(supportCollection);
-  const rivalRoster=npcSupportRoster(npc?campaignMother:motherEnemy,mode,sectorNumber,supportCollection.unlockedSlots);
+  const rivalRoster=npcSupportRoster(approved?APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[approved.element]:npc?campaignMother:motherEnemy,mode,battleSector,supportCollection.unlockedSlots);
   const battleSeed=Math.floor(Math.random()*0x7fffffff)+1;
   const rivalDeck=buildCampaignNpcDeck(motherEnemy,levelEnemy,rivalRarity,battleSeed);
   return {battle:createFleetNextBattle({
@@ -169,7 +171,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    preparedFusionsA:prepareFusionPlans(supportCollection,playerDeck.baseDeck,inventory,readPreparedFusion()),fusionUnlockedA:unlockedLegendaryModels(supportCollection),
    upgradesA:inventory.exclusiveUpgrades,
    mode,bossName:approved?.kind==='boss'?approved.name:boss?.name||null,bossId:approved?.kind==='boss'?approved.planetId:boss?.planetId??null,planetId:approved?.planetId??bossPlanetId,
-   sectorNumber,seed:battleSeed,
+   sectorNumber:battleSector,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
    strategicNoDeterioration:true
   }),approvedEncounterId:approved?.id||null,error:''};
