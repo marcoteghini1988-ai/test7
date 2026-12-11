@@ -15,3 +15,32 @@ export function progressionBattleCredits({mode,winner,rounds=0,firstVictory=fals
  return firstVictory?90+region*3+(boss?90:0):35+region*2+(boss?20:0);
 }
 export const chestVirtualCredits=(sectorLevel,regionOrder=1)=>sectorLevel===3?45+Math.max(0,regionOrder-1)*3:sectorLevel===6?90+Math.max(0,regionOrder-1)*5:sectorLevel===9?140+Math.max(0,regionOrder-1)*8:0;
+
+/* Approved campaign economy candidates; distinct from historical 12-planet
+ * payouts. No credits/mineral on defeat; first victories only grant mineral.
+ * Final values are tuning candidates, not real-money items.
+ */
+export const APPROVED_PLAYER_MAX_LEVEL=100;
+export function playerXpThresholdForLevel(level){
+ const n=Number(level)||1;
+ return 120+n*45+Math.floor(Math.pow(n,1.3)*15);
+}
+export function advanceApprovedPlayerXp(progress,earned){
+ if(!Number.isSafeInteger(earned)||earned<0)throw Error('Invalid XP');
+ let level=Math.max(1,Math.min(APPROVED_PLAYER_MAX_LEVEL,Number.isInteger(progress?.level)?progress.level:1));
+ let xp=Math.max(0,Number.isSafeInteger(progress?.xp)?progress.xp:0)+earned;
+ while(level<APPROVED_PLAYER_MAX_LEVEL&&xp>=playerXpThresholdForLevel(level)){xp-=playerXpThresholdForLevel(level);level++;}
+ if(level===APPROVED_PLAYER_MAX_LEVEL)xp=Math.min(xp,playerXpThresholdForLevel(level));
+ return {level,xp};
+}
+export function approvedCampaignBattleReward({order,sectorLevel,boss=false,winner,firstVictory=false,rounds=1}={}){
+ if(!Number.isInteger(order)||order<1||order>10||!Number.isInteger(sectorLevel)||sectorLevel<1||sectorLevel>10||!['A','B'].includes(winner))return null;
+ const played=Math.max(1,Math.min(20,Math.floor(Number(rounds)||1)));
+ if(winner==='B')return {xp:Math.max(5,Math.min(12,played)),credits:0,minerals:0,specialCurrency:0,bonusRepairs:0};
+ const firstXp=120+order*50+sectorLevel*12+(boss?120:0);
+ return {xp:firstVictory?firstXp:Math.floor(firstXp*.2),
+  credits:progressionBattleCredits({mode:'campaign',winner:'A',rounds:played,firstVictory,sector:(order-1)*10+sectorLevel,boss}),
+  minerals:firstVictory?3+Math.floor((order-1)/2):0,
+  specialCurrency:firstVictory&&boss?1+Math.floor((order-1)/4):0,
+  bonusRepairs:firstVictory&&boss&&[3,6,9].includes(order)?1:0};
+}
