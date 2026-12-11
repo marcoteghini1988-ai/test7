@@ -172,6 +172,16 @@ Criterio approvato: 10 coppie sinergiche (singolarmente utilizzabili) e 10 simbi
 
 **Stato:** concept approvato; interfaccia, persistenza, collegamento e collaudo da realizzare.
 
+## Assetto e riparazioni delle Madri (nuova regola 11 dicembre)
+
+- Nell'Assetto il giocatore può portare fino a tre Madri; ne schiera soltanto una per battaglia. Gli slot Madre trasportabili si sbloccano progressivamente; criteri e livelli precisi da definire. Le Madri restano nella collezione, visualizzate in Hangar o Cripta, non sono consumate.
+- Vittoria: la Madre torna a HP pieni per la battaglia successiva. Sconfitta: la Madre utilizzata entra in riparazione e non può essere riscelta finché non recupera gli HP; durata determinata dalla rarità (tempi da bilanciare).
+- Sostituire il vecchio concetto di Integrità consumata automaticamente: massimo quattro unità di riparazione (nome definitivo da scegliere), ricaricabili nel tempo oppure ottenibili come ricompensa. Il giocatore può attendere la riparazione naturale, usare una Madre di riserva già disponibile o spendere volontariamente un'unità per ripristinare subito a pieno la Madre scelta. Non servono unità quando si vince o si attende.
+- Riconciliare le puntate precedentemente dette in Integrità con le unità/riparazioni, incluse eventuali riserve oltre il cap; mantenere per le Escalation il criterio di fallimento dopo quattro sconfitte per singolo tentativo finché l'utente non lo modifica. Non consentire ai tempi di attesa di azzerare il conteggio di sconfitte della prova; dettagli dei tentativi da definire.
+- Il nuovo meccanismo sostituisce le precedenti proposte di tre-sei punti Integrità generici. Non modificare valori o salvataggi prima di definire migrazione e collaudo.
+
+**Stato:** regola approvata; nome, tempi, costi, disponibilità iniziale e interazione con modalità competitive da rifinire.
+
 ## Villaggio base — Archivio Mappe (concept approvato)
 
 - La voce Mappa diventa una sezione Mappe, archivio di pergamene. La prima, Mappa della Campagna, è disponibile dall'inizio e mostra esclusivamente i dieci territori principali; il tap apre la destinazione se sbloccata. L'undicesima area non deve essere anticipata.
@@ -191,5 +201,5 @@ Le decisioni sopra sono approvate e documentate su main, non dichiarate già imp
 - [ ] 4. Realizzare i 10 territori touch, scene, animazioni e 90 incontri più 10 boss; persistenza delle vittorie distinte, segreti, diario, frammenti delle mappe Mitica/Tesori e bauli; collegamento alla battaglia esistente.
 - [ ] 5. Realizzare Cripta circolare con 10 postazioni da restaurare, gating del territorio successivo, esposizione delle Madri e cinematic del portale segreto dopo completamento.
 - [ ] 6. Realizzare l'undicesimo territorio segreto e tre Escalation, ricompense Guardiani; definire indizi e riscatto della Mitica nell'Album.
-- [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerali, integrità/riparazioni, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
+- [ ] 7. Definire e bilanciare XP, Crediti, valuta speciale, minerali, massimo quattro unità di riparazione e tempi delle Madri, costi/tempi di potenziamento, distribuzione premi e pacchetti, quote e regole di classifica, difficoltà e carte. Conservare le carte e salvataggi esistenti.
 - [ ] 8. Collaudo completo del main: controlli automatici, regole e flussi, prove visuali originali, audio, touch e prestazioni su mobile, multiplayer e pubblicazione. Non dichiarare il gioco finito prima del collaudo.
