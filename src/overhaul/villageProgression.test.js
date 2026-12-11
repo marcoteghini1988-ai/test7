@@ -7,7 +7,7 @@ import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '..
 import {grantStarterDeck} from './starterDecks.js';
 import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost,startApprovedMachineEvolution} from './progressionBalance.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
-import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES} from './cryptProgression.js';
+import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES,APPROVED_CRYPT_RESTORATION_HOURS} from './cryptProgression.js';
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
@@ -532,38 +532,44 @@ test('Three fixed map puzzles require every fragment, mixed sources, no Mythic c
  assert.match(settlement,/grantApprovedMapFragments\(daily.inventory,'battle',approved.id\)/);
 });
 
-test('Crypt restoration requires the actual defeated Guardian and owned Mother, costs mineral once, then placement unlocks next territory',()=>{
- const now=Date.now(),g=APPROVED_TEN_GUARDIAN_ROSTER[0],collection={approvedGuardianClaims:[],cards:[]};
- let inv=funded();
- assert.equal(approvedCryptView(inv,collection,now).completedCount,0);
+test('First Crypt pedestal is ready; paid restoration requires victory, time, Mineral and placement',()=>{
+ assert.deepEqual(APPROVED_CRYPT_RESTORATION_HOURS,[0,3,24,44,65,86,106,127,147,168]);
+ const now=Date.now(),[first,g]=APPROVED_TEN_GUARDIAN_ROSTER;
+ const stock=funded(),collection={approvedGuardianClaims:[],cards:[]};
+ assert.equal(placeApprovedCryptMother(stock,collection,first.element,now).ok,false);
+ collection.approvedGuardianClaims.push(first.bossEncounterId);
+ assert.equal(placeApprovedCryptMother(stock,collection,first.element,now).ok,false);
+ collection.cards.push({shipId:first.motherId});
+ assert.equal(startApprovedCryptRestoration(stock,collection,first.element,now).reason,'already_restored');
+ const free=placeApprovedCryptMother(stock,collection,first.element,now);
+ assert.ok(free.ok);const inv=free.inventory;
+ assert.equal(inv.minerals,stock.minerals);
+ assert.equal(approvedCryptView(inv,collection,now).stations[1].territoryUnlocked,true);
  assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now).reason,'guardian_not_defeated');
- collection.approvedGuardianClaims.push(g.bossEncounterId);
- assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now).reason,'guardian_not_defeated');
- collection.cards.push({shipId:g.motherId});
- const plan=APPROVED_CRYPT_RESTORATION_CANDIDATES[0];
+ collection.approvedGuardianClaims.push(g.bossEncounterId);collection.cards.push({shipId:g.motherId});
  assert.equal(startApprovedCryptRestoration({...inv,minerals:0},collection,g.element,now).reason,'minerals');
  const started=startApprovedCryptRestoration(inv,collection,g.element,now);assert.ok(started.ok);
- inv=started.inventory;assert.equal(inv.minerals,1000-plan.minerals);
- assert.equal(startApprovedCryptRestoration(inv,collection,g.element,now+1).reason,'working');
- assert.equal(placeApprovedCryptMother(inv,collection,g.element,now+1).ok,false);
- const s=storage();writeFleetInventory(inv,s);inv=readFleetInventory(s);
- const ready=now+plan.minutes*60000;
- const v=approvedCryptView(inv,collection,ready);assert.equal(v.stations[0].restored,true);assert.equal(v.stations[1].territoryUnlocked,false);
- const placed=placeApprovedCryptMother(inv,collection,g.element,ready);
- assert.ok(placed.ok);assert.equal(placed.inventory.minerals,1000-plan.minerals);
- assert.equal(approvedCryptView(placed.inventory,collection,ready).stations[1].territoryUnlocked,true);
- assert.equal(approvedCampaignAtlas(collection,placed.inventory)[1].unlocked,true);
+ const paid=started.inventory,ready=now+3*3600000;
+ assert.equal(paid.minerals,inv.minerals-APPROVED_CRYPT_RESTORATION_CANDIDATES[1].minerals);
+ assert.equal(startApprovedCryptRestoration(paid,collection,g.element,now+1).reason,'working');
+ assert.equal(placeApprovedCryptMother(paid,collection,g.element,ready-1).ok,false);
+ const s=storage();writeFleetInventory(paid,s);const reopened=readFleetInventory(s);
+ assert.equal(approvedCryptView(reopened,collection,ready).stations[2].territoryUnlocked,false);
+ const placed=placeApprovedCryptMother(reopened,collection,g.element,ready);
+ assert.ok(placed.ok);assert.equal(placed.inventory.minerals,paid.minerals);
+ assert.equal(approvedCampaignAtlas(collection,placed.inventory)[2].unlocked,true);
  assert.equal(placeApprovedCryptMother(placed.inventory,collection,g.element,ready).alreadyPlaced,true);
- assert.equal(collection.cards.length,1);
 });
 test('Portal cannot appear before all ten restored and installed stations; reveal persists and cannot be repeated',()=>{
  let now=Date.now(),inv=funded(),collection={approvedGuardianClaims:[],cards:[]};
  for(const g of APPROVED_TEN_GUARDIAN_ROSTER){
   assert.equal(revealApprovedCryptPortal(inv,collection,now).ok,false);
   collection.approvedGuardianClaims.push(g.bossEncounterId);collection.cards.push({shipId:g.motherId});
-  const work=startApprovedCryptRestoration(inv,collection,g.element,now);assert.ok(work.ok);
-  now=work.inventory.village.cryptStations[g.element].job.readyAt;
-  inv=placeApprovedCryptMother(work.inventory,collection,g.element,now).inventory;
+  if(g.order>1){
+   const work=startApprovedCryptRestoration(inv,collection,g.element,now);assert.ok(work.ok);
+   now=work.inventory.village.cryptStations[g.element].job.readyAt;inv=work.inventory;
+  }
+  const placed=placeApprovedCryptMother(inv,collection,g.element,now);assert.ok(placed.ok);inv=placed.inventory;
  }
  const complete=approvedCryptView(inv,collection,now);assert.equal(complete.completedCount,10);assert.equal(complete.secretTerritoryUnlocked,true);assert.equal(complete.portalRevealed,false);
  const reveal=revealApprovedCryptPortal(inv,collection,now);assert.ok(reveal.ok);
@@ -714,7 +720,7 @@ test('Shop decks are 12 distinct tactical player configurations, no NPC deck can
 });
 
 test('Special currency acceleration completes only paid ordinary jobs, never Escalation losses',()=>{
- const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:16}};
+ const now=Date.now(),base=funded();let inv={...base,village:{...base.village,specialCurrency:27}};
  const started=startApprovedVillageUpgrade(inv,'hangar',99,now);assert.ok(started.ok);inv=started.inventory;
  const quote=quoteApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(quote.ok);assert.equal(quote.cost,12);
  const accelerated=spendApprovedAcceleration(inv,'upgrade','hangar',now);assert.ok(accelerated.ok);
@@ -727,11 +733,12 @@ test('Special currency acceleration completes only paid ordinary jobs, never Esc
  assert.equal(approvedMotherRepairStatus(repaired.inventory,'ship:N00',now).available,true);
  assert.equal(approvedRepairView(repaired.inventory,now).units,4);
  inv=repaired.inventory;
- const guardian=APPROVED_TEN_GUARDIAN_ROSTER[0],collection={approvedGuardianClaims:[guardian.bossEncounterId],cards:[{shipId:guardian.motherId}]};
+ const [first,guardian]=APPROVED_TEN_GUARDIAN_ROSTER,collection={approvedGuardianClaims:[first.bossEncounterId,guardian.bossEncounterId],cards:[{shipId:first.motherId},{shipId:guardian.motherId}]};
+ inv=placeApprovedCryptMother(inv,collection,first.element,now).inventory;
  const startedCrypt=startApprovedCryptRestoration(inv,collection,guardian.element,now);assert.ok(startedCrypt.ok);
  const restored=spendApprovedAcceleration(startedCrypt.inventory,'crypt',guardian.element,now);assert.ok(restored.ok);
  const state=approvedCryptView(restored.inventory,collection,now);
- assert.equal(state.stations[0].restored,true);assert.equal(state.stations[0].motherPlaced,false);assert.equal(state.stations[1].territoryUnlocked,false);
+ assert.equal(state.stations[1].restored,true);assert.equal(state.stations[1].motherPlaced,false);assert.equal(state.stations[2].territoryUnlocked,false);
  assert.equal(spendApprovedAcceleration(restored.inventory,'escalation','ship:N00',now).ok,false);
  assert.equal(approvedPlayerProgressView(restored.inventory).specialCurrency,2);
 });
@@ -762,9 +769,7 @@ test('Campaign stays recoverable after optional mineral spending without credit 
   collection.approvedGuardianClaims.push(guardian.bossEncounterId);
   collection.cards.push({shipId:guardian.motherId});
   if(guardian===first){
-   const start=startApprovedCryptRestoration(inv,collection,first.element,clock);assert.ok(start.ok);
-   clock=start.inventory.village.cryptStations[first.element].job.readyAt;
-   const placed=placeApprovedCryptMother(start.inventory,collection,first.element,clock);
+   const placed=placeApprovedCryptMother(inv,collection,first.element,clock);
    assert.ok(placed.ok);inv=placed.inventory;
   }
  }
@@ -773,13 +778,18 @@ test('Campaign stays recoverable after optional mineral spending without credit 
   const upgrade=startApprovedVillageUpgrade(inv,track,level,clock);
   assert.ok(upgrade.ok);inv=upgrade.inventory;
  }
- assert.equal(inv.minerals,6);
+ assert.equal(inv.minerals,11);
+ // Model the cost of the optional Rare Support conversion in this balance simulation.
+ inv={...inv,minerals:inv.minerals-approvedMineralConversionCost('support','Rara')};
+ assert.equal(inv.minerals,3);
  assert.equal(startApprovedCryptRestoration(inv,collection,second.element,clock).reason,'minerals');
  const prior=APPROVED_TEN_CAMPAIGN_ENCOUNTERS[0],encounter={...prior,kind:'preboss',motherId:prior.cardId};
  const replay=settleApprovedCampaignEconomy(inv,{matchId:'replay-to-recover',encounterId:encounter.id,enemyMotherId:encounter.motherId,winner:'A',rounds:8},encounter,clock);
  assert.ok(replay.ok);assert.equal(replay.reward.minerals,0);
  const mission=recordApprovedDailyMissionBattle(replay.inventory,finished(50),2,clock);
- const redeemed=claimApprovedDailyMission(mission.inventory,'mother-half',clock);
+ const half=claimApprovedDailyMission(mission.inventory,'mother-half',clock);
+ assert.ok(half.ok);
+ const redeemed=claimApprovedDailyMission(half.inventory,'half-intact',clock);
  assert.ok(redeemed.ok);assert.equal(redeemed.inventory.minerals,8);
  assert.equal(redeemed.inventory.credits,replay.inventory.credits);
  const start=startApprovedCryptRestoration(redeemed.inventory,collection,second.element,clock);assert.ok(start.ok);
