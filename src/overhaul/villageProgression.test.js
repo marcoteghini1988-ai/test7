@@ -11,7 +11,7 @@ import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
 import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
 import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest,approvedSpecialChestRewardProfile,APPROVED_NORMAL_CAMPAIGN_CHESTS,approvedNormalChestStatus,discoverApprovedNormalChest,openApprovedNormalChest,APPROVED_TERRITORY_SECRETS,APPROVED_MAP_FRAGMENTS,APPROVED_MAP_REQUIRED_FRAGMENTS,grantApprovedMapFragments,discoverApprovedTerritorySecret,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
-import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
+import {APPROVED_RESERVED_PREBUILT_IDS,NEXT_CARD_COSTS} from '../fleetNext/nextDeckLoadout.js';
 import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult,flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager,drawApprovedProgressionCards,approvedOrdinaryPackPool,APPROVED_DUPLICATE_EXCHANGE_RECIPES,quoteApprovedDuplicateExchange,exchangeApprovedDuplicateCards,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedReferenceDecks,quoteApprovedReferenceDeck} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
@@ -717,6 +717,25 @@ test('Shop packs draw five random cards with the exact base or mixed rarity reci
   let attempts=0;const bad=purchaseApprovedShopPack(inv,id,unlocked,()=>++attempts===3?1:0);
   assert.equal(bad.ok,false);assert.equal(bad.inventory,inv);
  }
+});
+
+test('Pack prices preserve a discount for randomness and fit the first-victory Credit budget',()=>{
+ const packs=Object.fromEntries(APPROVED_SHOP_PACKS.map(p=>[p.id,p]));
+ assert.deepEqual(APPROVED_SHOP_PACKS.map(p=>p.price),[160,375,800,1600,205,545]);
+ for(const pack of APPROVED_SHOP_PACKS){
+  const targetingCost=pack.slots.reduce((sum,r)=>sum+NEXT_CARD_COSTS[r],0);
+  assert.ok(pack.price<targetingCost,'a random pack must cost less than buying its slots by choice');
+ }
+ let total=0;const at={};
+ for(let order=1;order<=10;order++)for(let sectorLevel=1;sectorLevel<=10;sectorLevel++){
+  total+=approvedCampaignBattleReward({order,sectorLevel,boss:sectorLevel===10,winner:'A',firstVictory:true}).credits;
+  if(sectorLevel===10)at[order]=total;
+ }
+ assert.deepEqual([at[1],at[2],at[5],at[10]],[990,2010,5250,11250]);
+ const earlyBasket=2*packs['shop-pack-0'].price+packs['shop-pack-1'].price
+  +packs['shop-pack-mixed-common'].price+2*NEXT_CARD_COSTS.Rara;
+ assert.equal(at[2]-earlyBasket,890);
+ assert.ok(packs['shop-pack-3'].price<at[10]*.15);
 });
 
 test('Only mixed and base Legendary Shop packs consume an independent daily purchase allowance',()=>{
