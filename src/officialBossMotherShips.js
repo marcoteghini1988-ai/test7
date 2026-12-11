@@ -88,9 +88,10 @@ export function approvedTerritoryVictoryStatus(order,verifiedEncounterStars){
 
 // Approved Crypt progression. The caller supplies persisted, verified progress
 // keyed by native element; owning a Mother alone is not a campaign victory.
-// Restoration is paid with collected in-game resources (costs and time TBD).
+// Restoration is paid with collected in-game resources and takes time (costs and duration TBD).
 // This is a pure planned-campaign rule, not a live-save migration or payment.
 export const APPROVED_CRYPT_RESTORATION_SOURCE='collected_game_resources';
+export const APPROVED_CRYPT_RESTORATION_MODE='timed_work';
 export function approvedCryptProgress(verifiedProgress){
  const read=element=>verifiedProgress instanceof Map?verifiedProgress.get(element):verifiedProgress?.[element];
  let precedingCompleted=true;
