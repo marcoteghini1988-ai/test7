@@ -9,6 +9,10 @@ import FleetCollectionWorkshop from '../FleetCollectionWorkshop.jsx';
 import {ShipShopPanel,ApprovedMachineAlbum} from '../ShipCollectionPanels.jsx';
 const changed=()=>window.dispatchEvent(new Event('eclissi-shop-changed'));
 const seconds=ms=>Math.ceil(Math.max(0,ms)/1000);
+const duration=ms=>{
+ const s=seconds(ms),h=Math.floor(s/3600),m=Math.floor(s/60)%60;
+ return h?h+' h '+String(m).padStart(2,'0')+' min':m?m+' min '+String(s%60).padStart(2,'0')+' s':s+' s';
+};
 export function useApprovedVillageInventory(){
  const [inventory,setInventory]=useState(()=>readFleetInventory()),[now,setNow]=useState(Date.now);
  useEffect(()=>{const refresh=()=>{setInventory(readFleetInventory());setNow(Date.now());};window.addEventListener('storage',refresh);window.addEventListener('eclissi-shop-changed',refresh);return()=>{window.removeEventListener('storage',refresh);window.removeEventListener('eclissi-shop-changed',refresh);};},[]);
@@ -31,7 +35,7 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  if(!t||!def)return null;
  return <section aria-label={'Potenziamento '+trackNames[track]}>
   <h3>{trackNames[track]} · {t.level}/{def.max}</h3><p>{def.labels[t.level-1]}</p>
-  {t.job?<><p role="status">Lavorazione · livello {t.job.target} · {seconds(t.job.readyAt-now)} s</p><ApprovedAccelerationButton kind="upgrade" id={track}/></>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale · {offer.plan.minutes} min (valori candidati)</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{text[offer.reason]||offer.reason}</p>}
+  {t.job?<><p role="status">Lavorazione · livello {t.job.target} · {duration(t.job.readyAt-now)}</p><ApprovedAccelerationButton kind="upgrade" id={track}/></>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale · {offer.plan.minutes%60===0?offer.plan.minutes/60+' ore':offer.plan.minutes+' min'}</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{text[offer.reason]||offer.reason}</p>}
   {message&&<small role="status">{message}</small>}
  </section>;
 }
