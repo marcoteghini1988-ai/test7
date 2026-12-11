@@ -172,7 +172,7 @@ export function approvedCampaignBattleStars(battle){
  const won=battle?.phase==='finished'&&battle.winner==='A'&&!!mother;
  const intact=won&&['weapons','command','bridge'].every(id=>{
   const timer=side.componentTimers?.[id],part=mother.parts?.find(p=>p.id===id);
-  return timer&&timer.expired!==true&&timer.remainingSeconds>0&&part&&!part.destroyed&&part.hp>0;
+  return timer&&timer.expired!==true&&timer.remainingSeconds>0&&(!part||(!part.destroyed&&part.hp>0));
  });
  return [won,!!intact,!!(won&&mother.maxHp>0&&mother.hp/mother.maxHp>=.5)];
 }
