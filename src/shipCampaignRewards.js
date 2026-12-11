@@ -1,3 +1,4 @@
+import {grantApprovedMapFragments} from './overhaul/campaignTreasures.js';
 import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
 import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedDailyMissionStars} from './overhaul/villageProgression.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars,approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
@@ -151,7 +152,8 @@ export async function settleApprovedFinishedCampaignResult(matchId,storage=globa
  if(!repair.ok)return repair;
  const daily=recordApprovedDailyMissionStars(repair.inventory,entry.dailyStars,entry.finishedAt);
  if(!daily.ok)return daily;
- writeFleetInventory(removeApprovedCampaignResult(daily.inventory,matchId),storage);
+ const fragments=entry.winner==='A'&&approved.kind==='preboss'?grantApprovedMapFragments(daily.inventory,'battle',approved.id):{inventory:daily.inventory};
+ writeFleetInventory(removeApprovedCampaignResult(fragments.inventory,matchId),storage);
  return {ok:true};
 }
 export async function flushApprovedFinishedCampaignResults(storage=globalThis.localStorage){
