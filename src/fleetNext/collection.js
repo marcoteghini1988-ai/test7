@@ -1,3 +1,4 @@
+import {discoverApprovedSpecialChest,openApprovedSpecialChest} from '../overhaul/campaignTreasures.js';
 import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
@@ -170,6 +171,17 @@ export function saveApprovedMotherBattleResult(outcome,storage=globalThis.localS
 }
 export function redeemApprovedRepairUnit(instanceId,storage=globalThis.localStorage){
  const result=spendApprovedRepairUnit(readFleetInventory(storage),instanceId);
+ if(!result.ok)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+
+export function saveApprovedSpecialChestDiscovery(collection,chestId,encounterId,storage=globalThis.localStorage){
+ const result=discoverApprovedSpecialChest(readFleetInventory(storage),collection,chestId,encounterId);
+ if(!result.ok||result.alreadyDiscovered)return result;
+ return {...result,inventory:writeFleetInventory(result.inventory,storage)};
+}
+export function redeemApprovedSpecialChest(collection,chestId,storage=globalThis.localStorage){
+ const result=openApprovedSpecialChest(readFleetInventory(storage),collection,chestId);
  if(!result.ok)return result;
  return {...result,inventory:writeFleetInventory(result.inventory,storage)};
 }
