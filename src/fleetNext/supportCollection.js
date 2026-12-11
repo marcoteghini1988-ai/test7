@@ -47,9 +47,11 @@ export function normalizeSupportCollection(input){
   if(slot>=slots||!used.has(candidate)||selected.has(candidate))return null;
   selected.add(candidate);return candidate;
  });
- return {schemaVersion:SUPPORT_COLLECTION_SCHEMA,
+ const normalized={schemaVersion:SUPPORT_COLLECTION_SCHEMA,
   serial:Math.max(Number.isSafeInteger(input.serial)&&input.serial>=0?input.serial:0,
    owned.length),owned,unlockedSlots:slots,claimedMilestones,equipped};
+ if(Array.isArray(input.discoveredRarities))normalized.discoveredRarities=[...new Set(input.discoveredRarities.filter(validId))];
+ return normalized;
 }
 export function readSupportCollection(storage=globalThis.localStorage){
  const raw=storage?.getItem(SUPPORT_COLLECTION_KEY);
@@ -112,6 +114,25 @@ export function evolveSupportWithDuplicates(collection,instanceId){
   owned:current.owned.filter(x=>!spent.has(x.instanceId)),
   equipped:current.equipped.map(id=>spent.has(id)?instanceId:id)};
  return grantSupportInstance(survivors,chosen.supportId,next);
+}
+// Sequential conversion projection; the Shop must charge the approved cost
+// before committing. No duplicate cards are spent, and the equipped ID remains.
+export function planSupportRarityConversion(collection,instanceId,shopRarity){
+ const current=normalizeSupportCollection(collection);
+ const chosen=current.owned.find(c=>c.instanceId===instanceId);
+ if(!chosen)return {ok:false,reason:'Supporto non posseduto'};
+ const next=nextShipRarity(chosen.rarita);
+ if(!next)return {ok:false,reason:'Il Supporto è già Leggendario'};
+ if(!isShipRarity(shopRarity)||rarityIndex(shopRarity)<rarityIndex(next))
+  return {ok:false,reason:'La rarità successiva non è ancora sbloccata nello Shop'};
+ const discoveredRarities=[...new Set([...(current.discoveredRarities||[]),
+  chosen.supportId+':'+chosen.rarita,chosen.supportId+':'+next])];
+ return {ok:true,requiresPayment:true,from:chosen.rarita,to:next,instanceId,
+  collection:{...current,owned:current.owned.map(c=>c.instanceId===instanceId?{...c,rarita:next}:c),discoveredRarities}};
+}
+export function supportRarityDiscovered(collection,supportId,rarita){
+ return collection.owned.some(c=>c.supportId===supportId&&c.rarita===rarita)||
+  (collection.discoveredRarities||[]).includes(supportId+':'+rarita);
 }
 export function equipSupportInstance(collection,slot,instanceId){
  const current=normalizeSupportCollection(collection);
