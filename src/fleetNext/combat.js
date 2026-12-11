@@ -3930,7 +3930,7 @@ function applyCard(b,who,id,ctx,events,order){
 function applyCardCore(b,who,id,ctx,events,order){
  const side=b.sides[who],def=card(id),role=cardRole(id);
  if(ROBOT_COMBO_BY_ID[id]&&def.playable===false&&b.mode!=='robot-combo-review')return false;
- if(ROBOT_COMBO_BY_ID[id]?.comboMode==='symbiosis'&&!ctx.comboPairedIds?.includes(ROBOT_COMBO_BY_ID[id].comboMateId))return false;
+ if(ROBOT_COMBO_BY_ID[id]?.comboMode==='symbiosis'&&(ctx.counterCopy||!ctx.comboPairedIds?.includes(ROBOT_COMBO_BY_ID[id].comboMateId)))return false;
  synchronizeRemainderSuppressions(b);
  if(role==='attack'&&!['systemModifier','fieldReset'].includes(def.effectSpec?.type)&&
   ctx.nebulaUnredirectableCardId==null&&nebulaModuleActive(side,'nx-e01-09',b.ply)){
@@ -4368,8 +4368,9 @@ function tickElementalComboBurns(b,events){
  if(!side.robotComboBurns?.length)return;
  side.robotComboBurns=(side.robotComboBurns||[]).filter(burn=>{
   if(burn.remaining<=0)return false;if(b.ply<burn.nextPly)return true;
-  const unit=burn.kind==='part'?motherPart(side.ships[0],burn.id):burn.kind==='escort'?side.escorts.find(e=>e.id===burn.id):burn.kind==='machine'?side.machines.find(e=>e.id===burn.id):null;
-  if(!unit||!unitAlive(unit)||side.ships[0].hp<=0)return false;
+  // A part-target hit burns the Mother HP pool, not the virtual aim component.
+  const unit=burn.kind==='part'?side.ships[0]:burn.kind==='escort'?side.escorts.find(e=>e.id===burn.id):burn.kind==='machine'?side.machines.find(e=>e.id===burn.id):null;
+  if(!unit||side.ships[0].hp<=0||burn.kind!=='part'&&!unitAlive(unit))return false;
   const damage=damageFleetUnit(side,burn.kind,unit,burn.damage,b.ply,null,{b,events,who});
   burn.remaining--;burn.nextPly=b.ply+2;
   events.push(emit(b,burn.actor,'robot-combo-burn','Bruciatura combo: '+damage+' HP',{cardId:burn.cardId,targetKind:burn.kind,targetId:burn.id,actualDamage:damage}));
