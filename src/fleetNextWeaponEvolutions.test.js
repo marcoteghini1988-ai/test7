@@ -103,44 +103,24 @@ test('Progressione dei danni analoga alla crescita HP, non a un tempo fisso',()=
  }
 });
 
-test('Fusione di tre copie: due materiali consumati e una conservata ad ogni rarita',()=>{
+test('Robot Attack: nessuna conversione permanente di tre copie',()=>{
  const id='weapon-confirmed-metallic-maglio';
- let inv={...createFleetInventory(),credits:100,owned:{[id]:3}};
- for(const expected of ['Rara','Epica','Leggendaria']){
-  const current=Object.entries(inv.owned).find(([key,value])=>value>=3&&
-   key.startsWith(id))[0];
-  const result=evolveNextWeaponWithDuplicates(inv,current);
-  assert.equal(result.ok,true,result.reason);
-  assert.equal(card(result.destinationId).rarita,expected);
-  assert.equal(result.inventory.owned[current],1);
-  assert.equal(result.inventory.owned[result.destinationId],1);
-  assert.equal(result.inventory.credits,100);
-  assert.equal(inv.owned[current],3,'nessuna mutazione dell inventario');
-  inv={...result.inventory,owned:{...result.inventory.owned,
-   [result.destinationId]:3}};
- }
- assert.equal(evolveNextWeaponWithDuplicates(inv,id+'-rarity-l').ok,false);
- assert.equal(evolveNextWeaponWithDuplicates(inv,'missing-weapon').ok,false);
+ const inventory={...createFleetInventory(),credits:100,owned:{[id]:3}};
+ const before=structuredClone(inventory);
+ assert.equal(evolveNextWeaponWithDuplicates(inventory,id).ok,false);
+ assert.deepEqual(inventory,before);
 });
 
-test('La singola copia nel mazzo non blocca la raccolta delle tre copie per evolvere',()=>{
+test('Il limite di copie del mazzo resta distinto dall'inventario, senza crafting',()=>{
  const rare='weapon-sequence-1',legend='weapon-sequence-1-rarity-l';
- const original=card(rare),advanced=card(legend);
- assert.equal(original.maxCopiesPerDeck,1);
- assert.equal(advanced.maxCopiesPerDeck,1);
+ assert.equal(card(rare).maxCopiesPerDeck,1);assert.equal(card(legend).maxCopiesPerDeck,1);
  let inv={...createFleetInventory(),credits:50000};
- for(let i=0;i<3;i++){
-  const bought=buyNextCommonCard(inv,rare);
-  assert.equal(bought.ok,true,bought.reason);
-  inv=bought.inventory;
- }
+ for(let i=0;i<3;i++){const bought=buyNextCommonCard(inv,rare);assert.ok(bought.ok);inv=bought.inventory;}
  assert.equal(inv.owned[rare],3);
- const evolved=evolveNextWeaponWithDuplicates(inv,rare);
- assert.equal(evolved.ok,true,evolved.reason);
- assert.equal(evolved.inventory.owned[rare],1);
- assert.equal(evolved.inventory.owned['weapon-sequence-1-rarity-r'],1);
+ assert.equal(evolveNextWeaponWithDuplicates(inv,rare).ok,false);
+ assert.equal(inv.owned[rare],3);
  assert.equal(MAX_WEAPON_INVENTORY_COPIES,12);
- const deck=buildNextBaseDeck(normalizeFleetInventory(evolved.inventory),'C01',5,[rare,rare]);
+ const deck=buildNextBaseDeck(normalizeFleetInventory(inv),'C01',5,[rare,rare]);
  assert.equal(deck.baseDeck.filter(id=>id===rare).length,1);
 });
 
