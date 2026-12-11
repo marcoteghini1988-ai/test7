@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from './overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './fleetNext/officialMotherIds.js';
 import {getShipDefinition, validFleet} from './fleetNext/shipCore.js';
 import {shipMaxLevel} from './fleetNext/progression.js';
@@ -7,6 +8,7 @@ import {nativeMotherRarity,rarityFromLegacyLevel,isShipRarity,
 export const SHIP_COLLECTION_KEY = 'eclissi_ship_collection';
 const SCHEMA_VERSION = 1;
 const STARTER = 'N00';
+const pendingMother=id=>(isEventHorizon(id)&&!EVENT_HORIZON.releaseReady)||(isTrailforge(id)&&!APPROVED_STARTER_MOTHER.playable);
 
 function newCard(cards, shipId, rarita = nativeMotherRarity(shipId)) {
   const baseId = `ship:${shipId}`;
@@ -45,7 +47,7 @@ function normalizeCollection(saved) {
 
   const fleet = [];
   for (const card of resolveLoadout(cards, Array.isArray(saved?.loadout) ? saved.loadout : [])) {
-    if (card && (!isEventHorizon(card.shipId)||EVENT_HORIZON.releaseReady) && validFleet([...fleet, card].map(c => c.shipId))) fleet.push(card);
+    if (card && !pendingMother(card.shipId) && validFleet([...fleet, card].map(c => c.shipId))) fleet.push(card);
   }
   if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
   const next={schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
@@ -81,7 +83,7 @@ export async function updateShipCollection(change, storage = globalThis.localSto
 }
 
 export function grantShipCard(collection, shipId) {
-  if (isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady) throw new Error('Madre non ancora rilasciata');
+  if (pendingMother(shipId)) throw new Error('Madre non ancora rilasciata');
   if (!getShipDefinition(shipId)) throw new Error('Modello di nave sconosciuto');
   if (collection.cards.some(card => card.shipId === shipId)) return collection;
   return {...collection, cards: [...collection.cards, newCard(collection.cards, shipId)]};
@@ -143,7 +145,7 @@ export function upgradeShipCard(collection, instanceId, level) {
 
 export function equipShipCards(collection, loadout) {
   const fleet = resolveLoadout(collection.cards, loadout);
-  if (fleet.some(card => !card || (isEventHorizon(card.shipId)&&!EVENT_HORIZON.releaseReady)) || !validFleet(fleet.map(card => card.shipId))) {
+  if (fleet.some(card => !card || pendingMother(card.shipId)) || !validFleet(fleet.map(card => card.shipId))) {
     throw new Error('La flotta deve contenere da una a tre carte possedute e al massimo due navi specializzate per seme.');
   }
   return {...collection, loadout: [...loadout]};
