@@ -145,3 +145,29 @@ test('Approved ten-Guardian settlement: persist single-match three-star pre-boss
  assert.equal((await recordApprovedPrebossVictory({...r,stars:[true,true,true]},storage)).newPerfect,false);
  assert.deepEqual(approvedPrebossShopEntitlements(readShipCollection(storage)),[e.cardId]);
 });
+
+test('Approved ten-Guardian settlement: all 90 encounter identities enter actual engine with fixed native models',async()=>{
+ const {APPROVED_TEN_CAMPAIGN_ENCOUNTERS,APPROVED_TEN_GUARDIAN_ROSTER,approvedCampaignEncounterForBattle,approvedCampaignBattleStars}=await import('./officialBossMotherShips.js');
+ const {createFleetNextBattle}=await import('./fleetNext/combat.js');
+ const {buildCampaignNpcDeck}=await import('./fleetNext/npcDeck.js');
+ const {HP_SYNC_RULESET}=await import('./fleetNext/hpSynchronization.js');
+ const {combatLevelForRarity}=await import('./fleetNext/shipRarity.js');
+ for(const row of APPROVED_TEN_CAMPAIGN_ENCOUNTERS){
+  const e=approvedCampaignEncounterForBattle(row.id,{});
+  assert.equal(e.motherId,row.cardId);
+  const deck=buildCampaignNpcDeck(e.motherId,combatLevelForRarity(e.motherId,e.rarity),e.rarity,1988);
+  assert.equal(deck.length,40,e.id);
+  const battle=createFleetNextBattle({shipA:'N00',shipB:e.motherId,raritaA:'Comune',raritaB:e.rarity,deckA:[],deckB:deck,supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'campaign'});
+  assert.equal(battle.sides.B.ships[0].element,e.element,e.id);
+  assert.equal(battle.sides.B.ships[0].id,e.motherId,e.id);
+ }
+ const guard=APPROVED_TEN_GUARDIAN_ROSTER[0];
+ assert.equal(approvedCampaignEncounterForBattle(guard.bossEncounterId,{}),null);
+ const all=Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===1).map(e=>[e.id,1]));
+ assert.equal(approvedCampaignEncounterForBattle(guard.bossEncounterId,all).motherId,'N00');
+ const testBattle=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Comune',raritaB:'Comune',deckA:[],deckB:[],supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'campaign'});
+ testBattle.phase='finished';testBattle.winner='A';
+ assert.deepEqual(approvedCampaignBattleStars(testBattle),[true,true,true]);
+ testBattle.sides.A.componentTimers.weapons.expired=true;
+ assert.deepEqual(approvedCampaignBattleStars(testBattle),[true,false,true]);
+});
