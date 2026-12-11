@@ -1,3 +1,4 @@
+import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel} from './progressionBalance.js';
 import {APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
 // Single official progression model for the touch village.
 // Numeric requirements are candidates until the final economy balance.
@@ -33,7 +34,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures),pendingCampaignResults:normalizeApprovedPendingResults(raw?.pendingCampaignResults),cryptStations:normalizeApprovedCryptStations(raw?.cryptStations,now),cryptPortalRevealed:raw?.cryptPortalRevealed===true,escalations:normalizeApprovedEscalations(raw?.escalations),playerProgress:normalizeApprovedPlayerProgress(raw?.playerProgress),specialCurrency:Number.isSafeInteger(raw?.specialCurrency)&&raw.specialCurrency>=0?Math.min(1e9,raw.specialCurrency):0,campaignEconomy:normalizeApprovedCampaignEconomy(raw?.campaignEconomy)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -356,7 +357,7 @@ function normalizeApprovedTreasures(raw){
 
 const validStars=stars=>Array.isArray(stars)&&stars.length===3&&stars.every(x=>typeof x==='boolean');
 function normalizeApprovedPendingResults(raw){
- return [...new Map((Array.isArray(raw)?raw:[]).filter(r=>r&&validMatchId(r.matchId)&&validMatchId(r.encounterId)&&validMatchId(r.enemyMotherId)&&validMatchId(r.instanceId)&&['A','B'].includes(r.winner)&&timestamp(r.finishedAt)&&validStars(r.stars)&&validStars(r.dailyStars)&&approvedMotherRepairMinutes(r.shipId,r.rarity)!==null).map(r=>[r.matchId,{matchId:r.matchId,encounterId:r.encounterId,enemyMotherId:r.enemyMotherId,instanceId:r.instanceId,shipId:r.shipId,rarity:r.rarity,winner:r.winner,finishedAt:r.finishedAt,stars:[...r.stars],dailyStars:[...r.dailyStars]}])).values()];
+ return [...new Map((Array.isArray(raw)?raw:[]).filter(r=>r&&validMatchId(r.matchId)&&validMatchId(r.encounterId)&&validMatchId(r.enemyMotherId)&&validMatchId(r.instanceId)&&['A','B'].includes(r.winner)&&timestamp(r.finishedAt)&&validStars(r.stars)&&validStars(r.dailyStars)&&approvedMotherRepairMinutes(r.shipId,r.rarity)!==null).map(r=>[r.matchId,{matchId:r.matchId,encounterId:r.encounterId,enemyMotherId:r.enemyMotherId,instanceId:r.instanceId,shipId:r.shipId,rarity:r.rarity,winner:r.winner,finishedAt:r.finishedAt,rounds:Number.isInteger(r.rounds)&&r.rounds>0?r.rounds:1,stars:[...r.stars],dailyStars:[...r.dailyStars]}])).values()];
 }
 export function queueApprovedCampaignResult(inventory,result,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),validated=normalizeApprovedPendingResults([result])[0];
@@ -402,4 +403,37 @@ function normalizeApprovedEscalations(raw){
   result[series]={id:a.id,series,status:a.status,nextIndex:a.nextIndex,mothers,decks:a.decks.map(d=>[...d]),supports,destroyed,serial,pending};
  }
  return result;
+}
+
+function normalizeApprovedPlayerProgress(raw){
+ if(!raw||!Number.isInteger(raw.level)||raw.level<1||!Number.isSafeInteger(raw.xp)||raw.xp<0)return null;
+ return advanceApprovedPlayerXp(raw,0);
+}
+function normalizeApprovedCampaignEconomy(raw){
+ const ids=value=>[...new Set((Array.isArray(value)?value:[]).filter(validMatchId))];
+ return {firstWins:ids(raw?.firstWins).filter(id=>/^TEN-/.test(id)),settled:ids(raw?.settled).slice(-4000)};
+}
+export function initializeApprovedPlayerProgress(inventory,legacyLevel=1,legacyXp=0,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now);
+ if(village.playerProgress)return {ok:true,inventory,alreadyInitialized:true};
+ const progress=advanceApprovedPlayerXp({level:Math.max(1,Math.floor(Number(legacyLevel)||1)),xp:Math.max(0,Math.floor(Number(legacyXp)||0))},0);
+ return {ok:true,inventory:{...inventory,village:{...village,playerProgress:progress}}};
+}
+export function approvedPlayerProgressView(inventory,fallbackLevel=1,fallbackXp=0,now=Date.now()){
+ const v=normalizeApprovedVillage(inventory?.village,now),progress=v.playerProgress||advanceApprovedPlayerXp({level:fallbackLevel,xp:fallbackXp},0);
+ return {...progress,nextXp:playerXpThresholdForLevel(progress.level),specialCurrency:v.specialCurrency};
+}
+export function settleApprovedCampaignEconomy(inventory,entry,encounter,now=Date.now()){
+ if(!validMatchId(entry?.matchId)||entry.encounterId!==encounter?.id||entry.enemyMotherId!==encounter?.motherId||!['A','B'].includes(entry.winner))return {ok:false,reason:'invalid_outcome',inventory};
+ const village=normalizeApprovedVillage(inventory?.village,now),ledger=village.campaignEconomy;
+ if(ledger.settled.includes(entry.matchId))return {ok:true,inventory,duplicate:true};
+ const firstVictory=entry.winner==='A'&&!ledger.firstWins.includes(encounter.id);
+ const reward=approvedCampaignBattleReward({order:encounter.order,sectorLevel:encounter.sectorLevel,boss:encounter.kind==='boss',winner:entry.winner,firstVictory,rounds:entry.rounds});
+ if(!reward)return {ok:false,reason:'invalid_reward',inventory};
+ const playerProgress=advanceApprovedPlayerXp(village.playerProgress||{level:1,xp:0},reward.xp);
+ const next={...inventory,credits:Math.min(1e9,(inventory.credits||0)+reward.credits),minerals:Math.min(1e9,(inventory.minerals||0)+reward.minerals),
+  village:{...village,playerProgress,specialCurrency:Math.min(1e9,village.specialCurrency+reward.specialCurrency),
+   campaignEconomy:{firstWins:firstVictory?[...ledger.firstWins,encounter.id]:ledger.firstWins,settled:[...ledger.settled,entry.matchId].slice(-4000)}}};
+ if(reward.bonusRepairs){const bonus=grantApprovedRepairBonus(next,'campaign-bonus:'+encounter.id,reward.bonusRepairs,now);return {ok:true,inventory:bonus.ok?bonus.inventory:next,reward,firstVictory};}
+ return {ok:true,inventory:next,reward,firstVictory};
 }
