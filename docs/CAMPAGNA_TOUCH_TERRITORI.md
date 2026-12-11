@@ -248,6 +248,8 @@ Entrambe le carte devono essere disponibili per la combinazione; nessun attacco 
 
 **Durate confermate della Cripta.** Prima postazione pronta senza lavoro né Minerale; il primo Guardiano va comunque sconfitto e la sua Madre installata per proseguire. Postazioni 2–10: 3, 24, 44, 65, 86, 106, 127, 147 e 168 ore (7 giorni). La progressione è distribuita uniformemente con arrotondamento all’ora; totale dei nove restauri in fila senza accelerazioni: 770 ore (32 giorni e 2 ore). I lavori già avviati mantengono la scadenza salvata.
 
+**Da bilanciare, senza cambiare i tempi della Cripta:** al prezzo provvisorio di una Valuta speciale ogni 15 minuti, saltare tutte le 3 ore costa 12 unità e saltare tutti i 7 giorni ne costa 672. Le prime vittorie dei dieci Guardiani ne assegnano in totale 18 con i premi attuali, senza contare eventi e classifiche. Quando si fissano premi e prezzi, verificare se gli acceleratori debbano aiutare anche i restauri lunghi o soltanto i lavori più brevi.
+
 ## Economia — risorse (criteri approvati)
 
 - Punto 28: un solo minerale universale, comune a tutti e dieci gli elementi, utilizzabile per restauri della Cripta e potenziamenti delle macchine. Non introdurre dieci minerali elementali. Nome, iconografia, modalità e quantità di acquisizione e costi da definire.
