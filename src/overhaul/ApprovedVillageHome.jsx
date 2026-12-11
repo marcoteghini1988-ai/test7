@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,useApprovedVillageInventory} from './VillagePanels.jsx';
+import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
 import {approvedMapArchive} from './villageProgression.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
@@ -25,7 +25,7 @@ export default function ApprovedVillageHome({playerLevel=1,locale='it',modeActio
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow||event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='events'?<section><h2>Cartellone delle tre missioni giornaliere</h2>{typeof onOpenMissions==='function'?<button onClick={onOpenMissions}>Apri missioni</button>:<p>Obiettivi e ricompense da collegare.</p>}</section>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
+ const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   <iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
   <header className="approved-village-hud">
