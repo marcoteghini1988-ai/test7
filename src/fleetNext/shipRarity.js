@@ -70,3 +70,10 @@ export function motherCombatStatsForRarity(rarity,shipId='L04'){
  const idx=rarityIndex(rarity);
  return idx<0?null:scaledMotherStats(shipId,idx);
 }
+
+// Approved ordinary Mother repair duration by currently equipped rarity.
+// Not a restoration of a destroyed Mother within an Escalation attempt.
+export const APPROVED_MOTHER_REPAIR_MINUTES=Object.freeze({Comune:5,Rara:10,Epica:20,Leggendaria:30});
+export function approvedMotherRepairDurationMs(rarity){
+ return Object.hasOwn(APPROVED_MOTHER_REPAIR_MINUTES,rarity)?APPROVED_MOTHER_REPAIR_MINUTES[rarity]*60000:null;
+}
