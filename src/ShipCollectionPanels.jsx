@@ -1,4 +1,6 @@
-import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_BY_ID,categoryOf} from './overhaul/progressionCatalog.js';
+import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
+import {cardDisplayFacePath} from './fleetNext/rules.js';
+import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf} from './overhaul/progressionCatalog.js';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from './officialBossMotherShips.js';
@@ -248,8 +250,8 @@ function ApprovedMachineShopOffers({shopRarity}){
  
 // Actual page-turning Album view used by the approved campaign Home. Reserved
 // identities do not make slots; already-discovered rarities retain their art.
-export function ApprovedMachineAlbum(){
- const locale=useCardTextLocale(),[revision,refresh]=useState(0),[opened,setOpened]=useState(null);
+export function ApprovedMachineAlbum({onRedeemMythic}={}){
+ const locale=useCardTextLocale(),[revision,refresh]=useState(0),[opened,setOpened]=useState(null),[mythicCode,setMythicCode]=useState(''),[redemptionNotice,setRedemptionNotice]=useState(''),[redeeming,setRedeeming]=useState(false);
  const dialog=useRef(null),root=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
  useEffect(()=>{const update=()=>refresh(v=>v+1);window.addEventListener('storage',update);window.addEventListener('eclissi-shop-changed',update);return()=>{window.removeEventListener('storage',update);window.removeEventListener('eclissi-shop-changed',update);};},[]);
  useEffect(()=>{if(opened&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[opened]);
@@ -269,14 +271,18 @@ export function ApprovedMachineAlbum(){
   }
  }
  for(const card of PREBOSS_CARDS)entries.push({id:card.id,kind:'preboss',name:card.name[locale==='it'?'it':'en'],front:card.fronts[locale==='it'?'it':'en'].replace(/^\/assets/,root),owned:fleet.owned[card.id]||0});
- const selected=entries.find(e=>e.id===opened);
+ const regularIds=new Set(entries.map(e=>e.id));
+ for(const c of OFFICIAL_CARD_CATALOG)if(!regularIds.has(c.id)&&!GUARDIAN_COMBO_BY_ID[c.id])entries.push({id:c.id,kind:'generic',name:locale==='it'?(c.nome||c.name):(c.name||c.nome),front:cardDisplayFacePath(c.id),owned:fleet.owned[c.id]||0});
+ for(const c of GUARDIAN_COMBO_CARDS.filter(x=>!x.mythic))entries.push({id:c.id,kind:'guardian',name:locale==='it'?c.nome:c.name,front:guardianComboFacePath(c.id,locale),owned:fleet.owned[c.id]||0});
+ const mythic=GUARDIAN_COMBO_CARDS.find(c=>c.mythic),mysteryEntry={id:mythic.id,kind:'mythic',name:locale==='it'?mythic.nome:mythic.name,front:guardianComboFacePath(mythic.id,locale),owned:fleet.owned[mythic.id]||0};
+ const selected=opened==='mythic'?mysteryEntry:entries.find(e=>e.id===opened);
+ async function redeem(e){e.preventDefault();if(typeof onRedeemMythic!=='function'||!mythicCode.trim()||redeeming)return;setRedeeming(true);try{const result=await onRedeemMythic(mythicCode.trim());setRedemptionNotice(result?.ok?'Carta riscattata':'Codice non riconosciuto');if(result?.ok)refresh(r=>r+1);}catch{setRedemptionNotice('Verifica non disponibile. Riprova.');}finally{setMythicCode('');setRedeeming(false);}}
  const show=e=>e.kind==='mother'?<ShipCard shipId={e.model} rarita={e.rarity} level={combatLevelForRarity(e.model,e.rarity)} fleetProgression/>:e.kind==='support'?<SupportMachineCard model={e.model} rarity={e.rarity}/>:<img src={e.front} alt={e.name} draggable={false} style={{maxWidth:'100%',maxHeight:'75vh'}}/>;
- return <section aria-label="Album macchine della campagna" data-album-revision={revision}>
-  <CollectionBook entries={entries} onInspect={id=>setOpened(id)} renderCard={show}/>
-  {selected&&<dialog ref={dialog} className="mother-card-dialog es-math-scope" onClose={()=>setOpened(null)} aria-label={selected.name}>
+ return <section aria-label="Album delle carte della campagna" data-album-revision={revision}>
+  <CollectionBook entries={entries} onInspect={id=>setOpened(id)} renderCard={show} includeMystery mysteryEntry={mysteryEntry} onMystery={()=>{setMythicCode('');setRedemptionNotice('');setOpened('mythic');}}/>
+  {selected&&<dialog ref={dialog} className="mother-card-dialog es-math-scope" onClose={()=>{setOpened(null);setMythicCode('');setRedemptionNotice('');}} aria-label={opened==='mythic'&&!selected.owned?'Carta Mitica':selected.name}>
    <button type="button" className="mother-card-close" onClick={()=>dialog.current?.close()}>Chiudi</button>
-   {selected.owned>0||selected.discovered?show(selected):<p>Da scoprire</p>}
-   <p>{selected.name} · {selected.owned>0?'Posseduta':selected.discovered?'Scoperta, rarità precedente':'Non ancora ottenuta'}</p>
+   {opened==='mythic'&&!selected.owned?<><h3>MITICA · ?</h3><p>Trova gli indizi nei territori. La mappa mostra i luoghi, non il codice.</p><form onSubmit={redeem}><label>Codice <input type="password" autoComplete="off" value={mythicCode} onChange={e=>setMythicCode(e.target.value)} maxLength={128}/></label><button type="submit" disabled={!mythicCode.trim()||redeeming||typeof onRedeemMythic!=='function'}>RISCATTA</button></form>{typeof onRedeemMythic!=='function'&&<p>Verifica del codice disponibile quando il servizio sarà attivo.</p>}{redemptionNotice&&<p role="status">{redemptionNotice}</p>}</>:<>{selected.owned>0||selected.discovered?show(selected):<p>Da scoprire</p>}<p>{selected.name} · {selected.owned>0?'Posseduta':selected.discovered?'Scoperta, rarità precedente':'Non ancora ottenuta'}</p></>}
   </dialog>}
  </section>;
 }
