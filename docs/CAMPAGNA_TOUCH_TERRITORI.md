@@ -145,7 +145,12 @@ Tutti i dieci concept ambientali sono ora definiti. Le precedenti ripetizioni Ac
 ## Villaggio base — Arena ed Eventi
 
 - La sezione Eventi del villaggio base ospita le tre sfide giornaliere, con i rispettivi obiettivi, ricompense e classifica giornaliera. Non più accessibili come attività dell'Arena. La sezione sarà la sede naturale degli eventi futuri, incluse eventuali carte riservate; regole dei singoli eventi da definire.
-- Arena: allenamento contro CPU, PvP e classifica settimanale Elite, sfide a scommessa e relativi sblocchi mediante potenziamento Arena, secondo le decisioni precedenti. La campagna accessibile dalla pergamena è separata.
+- Arena: esattamente quattro livelli totali (decisione 11 dicembre, sostituisce le precedenti ipotesi di sblocco). La campagna accessibile dalla pergamena è separata.
+  1. Allenamento contro IA con configurazione/mazzo di caratteristiche comparabili al giocatore, senza guadagno o perdita di risorse.
+  2. Sfide a puntata esclusivamente con risorse virtuali del gioco: Crediti, Integrità/riparazioni e carte possedute. Nessuno sblocco separato per rarità; la disponibilità delle carte nella collezione è già un limite naturale. In caso di vittoria rientra la puntata più una ricompensa equivalente: es. 4 Integrità → 8 complessive; una o due carte → altrettante carte differenti della stessa rarità e categoria (ad es. Robot Attack Leggendaria), oltre al recupero delle carte puntate. In caso di sconfitta si perde la puntata. Limiti, disponibilità delle carte premio, tutela delle carte esclusive e distinzione tra Integrità accumulata e budget per singola Escalation da definire. Niente denaro reale, cash-out o ricompense convertibili in valore esterno.
+  3. PvP normale e Leghe delle Arene. Ogni settimana il giocatore prepara una formazione difensiva (una Madre, due Supporti, un mazzo); durante gli attacchi degli altri, l'IA combatte usando questa configurazione, anche quando il proprietario è offline. L'attaccante gioca personalmente contro un'Arena assegnata casualmente dal sistema, non contro il giocatore in diretta. Due classifiche settimanali distinte, offensiva e difensiva, con ricompense a soglie percentuali di vittorie. Minimo incontri validi, regole di matchmaking e protezione da abusi da definire. Distinguere chiaramente le partite PvP in diretta dalle sfide contro la formazione gestita dall'IA.
+  4. PvP Elite con classifica settimanale; numero di incontri validi e divisioni da definire (30 incontri era una proposta, non un limite definitivo).
+- Sezione Eventi separata: tre sfide giornaliere, classifica giornaliera, eventi speciali. Non creare ulteriori sistemi quotidiani duplicati.
 
 ## Robot Attack Combo — progettazione da riprendere
 
