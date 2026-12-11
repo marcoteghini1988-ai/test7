@@ -81,7 +81,7 @@ test('S02 and S07 apply timed burn only to actually damaged enemy',()=>{
   const entry=b.sides.B.robotComboBurns[0];
   assert.equal(entry.kind,'part');assert.ok(entry.damage>0);
   const done=resolveFleetNextTurn(b,'A',{cards:[],pass:true},3);assert.equal(done.ok,true,done.reason);
-  assert.ok(done.events.some(e=>e.type==='robot-combo-burn'&&e.actualDamage>0));
+  assert.ok(done.events.some(e=>e.type==='robot-combo-burn'&&e.actualDamage>0),JSON.stringify({id,ply:done.battle.ply,turn:done.battle.turn,phase:done.battle.phase,burns:done.battle.sides.B.robotComboBurns,events:done.events.filter(e=>e.type.includes('burn')),hp:done.battle.sides.B.ships[0].hp}));
  }
 });
 test('S03 freezes one actual Robot Attack slot; S04 grants shield',()=>{
