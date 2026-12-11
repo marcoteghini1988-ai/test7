@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive} from './villageProgression.js';
-import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade} from '../fleetNext/collection.js';
+import {APPROVED_VILLAGE_TRACKS,approvedVillageView,startApprovedVillageUpgrade,approvedVillageUpgradeOffer,approvedMapArchive,approvedDailyMissionStars,recordApprovedDailyMissionBattle,approvedDailyMissionView,claimApprovedDailyMission} from './villageProgression.js';
+import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
@@ -95,4 +95,38 @@ test('Approved village is mounted by real App Home and same-origin bridge connec
  assert.match(home,/ApprovedAssettoPanel/);assert.match(home,/ApprovedShopVillagePanel/);assert.match(home,/ApprovedHangarPanel/);
  assert.doesNotMatch(home,/exploration-avatar|roadRoute/);
  assert.match(bridge,/eclissi:open-building/);assert.match(bridge,/event.source!==window.parent/);
+});
+
+const finished=(hp=50,components=2,escorts=[1,0],winner='A')=>({phase:'finished',winner,sides:{A:{
+ ships:[{hp,maxHp:100,parts:['weapons','command','bridge'].map((id,i)=>({id,hp:i<components?100:0,destroyed:i>=components}))}],
+ componentTimers:Object.fromEntries(['weapons','command','bridge'].map((id,i)=>[id,{remainingSeconds:i<components?30:0,expired:i>=components}])),
+ escorts:escorts.map(hp=>({hp}))
+}}});
+test('Identical daily objectives use victory, half Mother HP and half intact components and deployed Supports',()=>{
+ assert.deepEqual(approvedDailyMissionStars(finished(),2),[true,true,true]);
+ assert.deepEqual(approvedDailyMissionStars(finished(49),2),[true,false,true]);
+ assert.deepEqual(approvedDailyMissionStars(finished(50,1),2),[true,true,false]);
+ assert.deepEqual(approvedDailyMissionStars(finished(50,2,[0,0]),2),[true,true,false]);
+ assert.deepEqual(approvedDailyMissionStars(finished(50,2,[]),0),[true,true,true]);
+ assert.deepEqual(approvedDailyMissionStars(finished(50,2,[0]),1),[true,true,false]);
+ assert.deepEqual(approvedDailyMissionStars(finished(100,3,[1,1],'B'),2),[false,false,false]);
+});
+test('Personal daily reward is earned, persisted, redeemable once and resets next day',()=>{
+ const s=storage();writeFleetInventory(funded(),s);
+ assert.equal(redeemApprovedDailyMission('mother-half',s).ok,false);
+ assert.ok(saveApprovedDailyMissionResult(finished(),2,s).ok);
+ assert.ok(approvedDailyMissionView(readFleetInventory(s)).every(m=>m.completed));
+ const r=redeemApprovedDailyMission('mother-half',s);assert.ok(r.ok);
+ assert.equal(readFleetInventory(s).minerals,1002);
+ assert.equal(redeemApprovedDailyMission('mother-half',s).ok,false);
+ assert.ok(saveApprovedDailyMissionResult(finished(),2,s).ok);
+ assert.equal(redeemApprovedDailyMission('mother-half',s).ok,false);
+ const future=Date.now()+86400000;
+ assert.ok(approvedDailyMissionView(readFleetInventory(s),future).every(m=>!m.completed&&!m.claimed));
+ const futureResult=recordApprovedDailyMissionBattle(readFleetInventory(s),finished(),2,future);
+ assert.equal(claimApprovedDailyMission(futureResult.inventory,'victory',Date.now()).ok,false);
+ const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
+ const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
+ assert.match(home,/panel==='events'\?<ApprovedDailyMissionsPanel/);
+ assert.match(battle,/saveApprovedDailyMissionResult\(battle,initialSupportCount\)/);
 });
