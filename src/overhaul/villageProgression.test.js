@@ -6,6 +6,9 @@ import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseAppr
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
+import {APPROVED_SPECIAL_CAMPAIGN_CHESTS,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedSpecialChestKeys} from '../officialBossMotherShips.js';
+import {approvedSpecialChestStatus,discoverApprovedSpecialChest,openApprovedSpecialChest} from './campaignTreasures.js';
+import {APPROVED_RESERVED_PREBUILT_IDS} from '../fleetNext/nextDeckLoadout.js';
 import {OFFICIAL_CARD_CATALOG,categoryOf,acquisitionFor,approvedCardAcquisitionStatus,approvedWagerCardEligible,quoteApprovedCardWager} from './progressionCatalog.js';
 import {readShipCollection,grantShipCard,writeShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {createSupportCollection,grantSupportInstance,equipApprovedSupportInstance,approvedEquippedSupportRoster} from '../fleetNext/supportCollection.js';
@@ -385,4 +388,37 @@ test('Castle guards jointly gate its rooms and first area remains replayable aft
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8');
  assert.match(home,/approvedEncounterId=\{battleId\}/);
  assert.match(battle,/canStartApprovedCampaignEncounter\(ships,inventory,approvedEncounterId\)/);
+});
+
+test('Ten fixed cross-territory key holders, three stars only, no map prerequisite',()=>{
+ const chests=APPROVED_SPECIAL_CAMPAIGN_CHESTS,encounters=APPROVED_TEN_CAMPAIGN_ENCOUNTERS;
+ assert.equal(chests.length,10);assert.equal(new Set(chests.map(c=>c.guardianEncounterId)).size,10);
+ assert.equal(new Set(chests.map(c=>c.keyId)).size,10);
+ assert.ok(chests.every(c=>encounters.find(e=>e.id===c.guardianEncounterId)?.element!==c.element&&!c.mapRequired));
+ assert.ok(chests.every(c=>encounters.find(e=>e.id===c.discoveryEncounterId)?.element===c.element));
+ const stars=Object.fromEntries(chests.map(c=>[c.guardianEncounterId,2]));
+ assert.deepEqual(approvedSpecialChestKeys(stars),[]);
+ stars[chests[0].guardianEncounterId]=3;
+ assert.deepEqual(approvedSpecialChestKeys(stars),[chests[0].keyId]);
+});
+test('Special chests require real discovery, exact key and configured unique card; one-time open persists',()=>{
+ const now=Date.now(),chest=APPROVED_SPECIAL_CAMPAIGN_CHESTS[0],first=APPROVED_TERRITORY_LAYOUTS[0];
+ let inv=funded();const collection={approvedEncounterBestStars:{},approvedGuardianClaims:[]};
+ assert.equal(discoverApprovedSpecialChest(inv,collection,chest.chestId,chest.discoveryEncounterId,now).ok,false);
+ for(const node of first.nodes)collection.approvedEncounterBestStars[node.id]=1;
+ assert.equal(discoverApprovedSpecialChest(inv,collection,chest.chestId,first.nodes[0].id,now).ok,false);
+ const discovered=discoverApprovedSpecialChest(inv,collection,chest.chestId,chest.discoveryEncounterId,now);assert.ok(discovered.ok);
+ inv=discovered.inventory;
+ assert.equal(openApprovedSpecialChest(inv,collection,chest.chestId,now).reason,'missing_key');
+ collection.approvedEncounterBestStars[chest.guardianEncounterId]=3;
+ assert.equal(openApprovedSpecialChest(inv,collection,chest.chestId,now).reason,'reward_pending');
+ assert.equal(approvedSpecialChestStatus(inv,collection,now)[0].keyOwned,true);
+ const reward=APPROVED_RESERVED_PREBUILT_IDS.find(id=>OFFICIAL_CARD_CATALOG.some(c=>c.id===id));
+ assert.ok(reward);
+ const configured=APPROVED_SPECIAL_CAMPAIGN_CHESTS.map(c=>c.chestId===chest.chestId?{...c,rewardCardId:reward}:c);
+ const opened=openApprovedSpecialChest(inv,collection,chest.chestId,now,configured);assert.ok(opened.ok);
+ assert.equal(opened.inventory.owned[reward],1);
+ const s=storage();writeFleetInventory(opened.inventory,s);const reloaded=readFleetInventory(s);
+ assert.equal(reloaded.owned[reward],1);assert.ok(reloaded.village.treasures.openedChests.includes(chest.chestId));
+ assert.equal(openApprovedSpecialChest(reloaded,collection,chest.chestId,now,configured).reason,'already_opened');
 });
