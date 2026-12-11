@@ -6,6 +6,9 @@ import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 import ApprovedTerritoryPanel from './ApprovedTerritoryPanel.jsx';
+import ApprovedCryptPanel from './ApprovedCryptPanel.jsx';
+import {approvedCryptView} from './cryptProgression.js';
+import {readShipCollection} from '../shipCollection.js';
 import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
 import {flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import './ApprovedVillageHome.css';
@@ -25,8 +28,9 @@ function MapArchive({inventory,onOpenCampaign,onOpenMap}){
  <section aria-label="Diario delle scoperte"><h3>Diario</h3>{diary.length?diary.map(s=><p key={s.id}>{s.clue}</p>):<p>Ancora nessun indizio scoperto.</p>}</section>
  </section>;
 }
-export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSettings,onOpenRules}){
- const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory}=useApprovedVillageInventory();
+export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onOpenSettings,onOpenRules}){
+ const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,now}=useApprovedVillageInventory();
+ const crypt=approvedCryptView(inventory,readShipCollection(),now);
  async function recoverPending(){
   try{const results=await flushApprovedFinishedCampaignResults();setSettlementNotice(results.some(r=>!r.ok)?'Risultato in attesa di salvataggio: riprova.':'');window.dispatchEvent(new Event('eclissi-shop-changed'));}
   catch{setSettlementNotice('Risultato in attesa di salvataggio: riprova.');}
@@ -38,7 +42,7 @@ export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname=
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow||event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={openCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={playerLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<section><h2>Cripta</h2>{typeof onOpenCrypt==='function'?<button onClick={onOpenCrypt}>Entra</button>:<p>Postazioni e restauri in lavorazione.</p>}</section>:null;
+ const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={openCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={playerLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel onOpenSecret={onOpenSecret}/>:null;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   <iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
@@ -46,6 +50,7 @@ export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname=
    <div><small>Livello giocatore</small><strong>{playerLevel}</strong><span>Crediti {inventory.credits} · Minerale {inventory.minerals}</span></div>
    <div><button type="button" onClick={()=>setPanel('maps')}>Mappe</button><button type="button" onClick={()=>setPanel('assetto')}>Assetto</button>{onOpenSettings&&<button onClick={onOpenSettings} aria-label="Impostazioni">⚙</button>}</div>
   </header>
+  {crypt.secretTerritoryUnlocked&&!crypt.portalRevealed&&<button type="button" className="crypt-light-indicator" onClick={()=>setPanel('crypt')}>Una luce misteriosa sopra la Cripta</button>}
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={labels[panel]}>
    <div className="approved-village-panel-head"><b>{labels[panel]}</b><button onClick={close} aria-label="Torna al villaggio">Chiudi</button></div>
