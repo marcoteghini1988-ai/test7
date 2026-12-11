@@ -1,3 +1,4 @@
+import {EVENT_HORIZON,isEventHorizon} from './fleetNext/officialMotherIds.js';
 import {getShipDefinition, validFleet} from './fleetNext/shipCore.js';
 import {shipMaxLevel} from './fleetNext/progression.js';
 import {nativeMotherRarity,rarityFromLegacyLevel,isShipRarity,
@@ -48,6 +49,7 @@ function normalizeCollection(saved) {
   }
   if (!fleet.length) fleet.push(cards.find(card => card.shipId === STARTER));
   const next={schemaVersion: SCHEMA_VERSION, cards, loadout: fleet.map(card => card.instanceId)};
+  if(Array.isArray(saved?.approvedGuardianClaims))next.approvedGuardianClaims=[...new Set(saved.approvedGuardianClaims.filter(x=>typeof x==='string'&&/^TEN-BOSS-[A-Z]+$/.test(x)))];
   if(Array.isArray(saved?.discoveredRarities))next.discoveredRarities=[...new Set(saved.discoveredRarities.filter(x=>typeof x==='string'&&x.length<100))];
   return next;
 }
@@ -77,6 +79,7 @@ export async function updateShipCollection(change, storage = globalThis.localSto
 }
 
 export function grantShipCard(collection, shipId) {
+  if (isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady) throw new Error('Madre non ancora rilasciata');
   if (!getShipDefinition(shipId)) throw new Error('Modello di nave sconosciuto');
   if (collection.cards.some(card => card.shipId === shipId)) return collection;
   return {...collection, cards: [...collection.cards, newCard(collection.cards, shipId)]};
@@ -86,6 +89,7 @@ export function grantShipCard(collection, shipId) {
 // consumate, una copia rimane nell'album e nasce una carta superiore.
 export function grantShipCopy(collection,shipId,rarita=nativeMotherRarity(shipId)){
   const minimum=nativeMotherRarity(shipId);
+  if(isEventHorizon(shipId)&&!EVENT_HORIZON.releaseReady)throw Error('Madre non ancora rilasciata');
   if(!getShipDefinition(shipId)||!isShipRarity(rarita)||
     rarityIndex(rarita)<rarityIndex(minimum))
     throw Error('Modello o rarità della madre non validi');
