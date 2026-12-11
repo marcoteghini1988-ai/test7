@@ -1,3 +1,4 @@
+import {ROBOT_COMBO_BY_ID,robotComboPairFor,planRobotComboVolley} from './robotComboCards.js';
 import {withCounterBlockNotice} from '../overhaul/counterBlockAudio.js';
 import {PREBOSS_BATTLE_PROFILES,CAMPAIGN_ENCOUNTER_MOTHERS,campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 import {immediateNominal,redactImmediatePreviewTraps,retimeImmediateRobot} from '../overhaul/counterImmediateRobot.js';
@@ -603,7 +604,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
  if(!def||!side)return 'Carta non disponibile';
  if(chaosBlocks(side,def.id))return 'Blocco del Caos';
  if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
- if(def.playable===false)return def.designOnly?
+ if(def.playable===false&&!(ROBOT_COMBO_BY_ID[def.id]&&battle?.mode==='robot-combo-review'))return def.designOnly?
   'Carta Robot Attack progettata: danni, costo o sequenza non ancora determinati':
   'Esclusiva registrata: effetto di battaglia ancora da implementare';
  if(def.effectSpec?.type==='shipFusion'&&battle&&fusionLocked(battle,battle.sides.A===side?'A':'B'))return 'Fusione bloccata dalla Counter avversaria';
@@ -787,6 +788,7 @@ export function validateFleetTurn(b,who,order){
   return 'Colpo Titano prenotato: resta spazio per due altre carte in questo turno';
  const chosen=indices.map(i=>card(side.hand[i]));
  if(chosen.some(c=>!c))return 'Carta non riconosciuta';
+ for(const c of chosen.filter(c=>c.comboMode==='symbiosis'))if(!chosen.some(m=>m.id===c.comboMateId))return 'Robot Combo simbiotica: seleziona entrambe le carte';
  const inheritChoice=order?.strategyChoices?.['strategy-inherit-robot-turns']?.machine;
  if(chosen.some(c=>c.id==='strategy-inherit-robot-turns')&&inheritChoice&&!strategyInheritanceTargets(b,who).some(m=>m.id===inheritChoice))return 'Scegli un Robot Attack proprio attivo nello slot';
  if(chosen.filter(c=>c.effectSpec?.family==='D08').length>1)return 'Scegli un solo Rifugio di marea per turno';
@@ -3920,6 +3922,7 @@ function applyCard(b,who,id,ctx,events,order){
 }
 function applyCardCore(b,who,id,ctx,events,order){
  const side=b.sides[who],def=card(id),role=cardRole(id);
+ if(ROBOT_COMBO_BY_ID[id]&&def.playable===false&&b.mode!=='robot-combo-review')return false;
  synchronizeRemainderSuppressions(b);
  if(role==='attack'&&!['systemModifier','fieldReset'].includes(def.effectSpec?.type)&&
   ctx.nebulaUnredirectableCardId==null&&nebulaModuleActive(side,'nx-e01-09',b.ply)){
@@ -4266,6 +4269,105 @@ function resolveMultiWeaponShots(b,ctx,events,order){
 // un evento HP, con Difese/Trappole e affinità per ogni bersaglio distinto.
 // Dove il consumo Energia non è stabilito, la carta legge le cariche senza
 // sottrarle: l'inventario non deve cambiare per un costo non approvato.
+// Combo Robot Attack: same-ply matching, one payout per pair, normal impact pipeline.
+function comboSuspendOne(b,who,cardId,events,temporary=false){
+ const foe=b.sides[other(who)],entry=foe.defenses.find(d=>!d.hidden&&(d.untilPly==null||d.untilPly>b.ply));
+ if(!entry)return null;
+ const protections=foe.protections.filter(x=>x.source===entry.source),reactions=foe.reactions.filter(x=>x.source===entry.source);
+ foe.defenses=foe.defenses.filter(x=>x!==entry);foe.protections=foe.protections.filter(x=>x.source!==entry.source);
+ foe.reactions=foe.reactions.filter(x=>x.source!==entry.source);foe.defenseSlots=foe.defenses.map(d=>d.id);
+ synchronizeRemainderSuppressions(b);
+ const data={zone:'defenses',cards:[entry],protections,reactions,sourceCardId:cardId,originActor:who,returnAtPly:b.ply+2,suspendedAtPly:b.ply};
+ if(!temporary)(foe.strategySuspensions??=[]).push(data);
+ events.push(emit(b,who,'robot-combo-status','Counter sospesa',{cardId,defenseCardId:entry.id}));
+ return data;
+}
+function comboRestoreTemporary(b,who,data){
+ if(!data)return;
+ const foe=b.sides[other(who)];foe.defenses.push(...data.cards);foe.protections.push(...data.protections);foe.reactions.push(...data.reactions);
+ foe.defenseSlots=foe.defenses.map(d=>d.id);synchronizeRemainderSuppressions(b);
+}
+function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
+ const side=b.sides[ctx.who],foe=b.sides[other(ctx.who)],p=robotComboPairFor(machine.sourceCardId);
+ if(!p||machine.comboActionPly===b.ply)return;
+ const c=ROBOT_COMBO_BY_ID[machine.sourceCardId];
+ const mate=side.machines.find(m=>m.sourceCardId===c.comboMateId&&m.id!==machine.id&&m.deployedPly===b.ply&&unitAlive(m)&&unitEnabled(m,b.ply)&&!unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply));
+ const matched=!!mate&&(p.mode==='symbiosis'||mate.comboSoloPly===b.ply)&&mate.comboPairPly!==b.ply&&machine.comboPairPly!==b.ply&&!ctx.onlyVirtualWeapons;
+ const blocked=matched&&comboSuppressed(b,ctx.who);
+ if(blocked)recordComboSuppression(b,ctx,events,emit,machine,mate,'elemental-combo');
+ const guards=protectingFleetUnits(foe,b.ply),selected=selectedEnemyTarget(foe,order,b.ply);
+ const primary=selected&&(!guards.length||!['part','module'].includes(selected.kind))?selected:guards.length?{kind:guards[0].kind,unit:guards[0].unit}:selected;
+ const mother=motherPart(foe.ships[0],'weapons');
+ const all=[...hologramCombatEscorts(foe,b.ply).filter(unitAlive).map(unit=>({kind:'escort',unit})),...(mother&&foe.ships[0].hp>0?[{kind:'part',unit:mother}]:[])];
+ if(primary&&!all.some(t=>t.kind===primary.kind&&t.unit.id===primary.unit.id))all.push(primary);
+ const plan=planRobotComboVolley(machine.sourceCardId,{target:primary?{kind:primary.kind,id:primary.unit.id}:null,targets:all.map(t=>({kind:t.kind,id:t.unit.id,hp:t.kind==='part'?foe.ships[0].hp:t.unit.hp})),matched,suppressed:blocked});
+ machine.comboActionPly=b.ply;
+ if(matched){machine.comboPairPly=b.ply;mate.comboPairPly=b.ply;if(p.mode==='symbiosis')mate.comboActionPly=b.ply;}
+ if(!plan.ok){events.push(emit(b,ctx.who,'robot-combo-unavailable','Robot Combo non attivata',{cardId:c.id,reason:plan.reason}));return;}
+ const impacts=[],affected=[];
+ let temporarily=null;
+ try{
+  if(plan.combo&&p.effect==='cancelDefense'&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply))temporarily=comboSuspendOne(b,ctx.who,c.id,events,true);
+  for(const h of plan.hits){
+   if(foe.ships[0].hp<=0||side.ships[0].hp<=0)break;
+   const t=all.find(t=>t.kind===h.targetKind&&t.unit.id===h.targetId);
+   if(!t||!unitAlive(t.unit))continue;
+   const raw=h.damage,power=arsenalBonus(side,machine,b.ply,raw),prior=ctx.attackElement;
+   ctx.activeWeaponMachineId=machine.id;ctx.attackElement=h.elementId;
+   let hit;try{hit=side.fireBlocked||side.fireDisabledUntil>b.ply||!power?{damage:0,target:t}:linceHit(b,ctx,events,t,power,c.id,order,h.bypass);}
+   finally{ctx.attackElement=prior;}
+   if(h.phase==='solo'&&power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply))machine.comboSoloPly=b.ply;
+   const kind=hit.target?.kind,unit=hit.target?.unit,damage=hit.damage||0;
+   if(damage&&kind){
+    const field={part:'damage',escort:'escortDamage',machine:'machineDamage',module:'moduleDamage'}[kind];
+    if(field)shot[field]+=damage;
+    shot.targets.push({kind,id:unit.id,damage,destroyed:unit.destroyed});
+    if(h.phase==='combo')affected.push({kind,unit});
+   }
+   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase});
+  }
+ }finally{comboRestoreTemporary(b,ctx.who,temporarily);}
+ if(plan.combo&&affected.length){
+  const effect=p.effect;
+  if(effect==='burn'||effect==='areaBurn'){
+   for(const t of affected.filter((t,i,a)=>a.findIndex(x=>x.kind===t.kind&&x.unit.id===t.unit.id)===i)){
+    (foe.robotComboBurns??=[]).push({kind:t.kind,id:t.unit.id,damage:p.burnDamage,remaining:p.burnTurns,cardId:c.id,actor:ctx.who,nextPly:b.ply+1});
+   }
+  }else if(effect==='freezeSlot'){
+   const slot=[0,1].find(i=>!weaponSlotLocked(foe,i,b.ply));
+   if(slot!==undefined){foe.weaponSlotLocks??={};foe.weaponSlotLocks[slot]=b.ply+2;}
+  }else if(effect==='shield'){
+   const target=[side.ships[0],...side.escorts.filter(unitAlive)].sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0];
+   target.robotComboShield={amount:p.shieldHp,untilPly:b.ply+2,cardId:c.id};
+  }else if(effect==='suppressDefense'||effect==='weakenDefense')comboSuspendOne(b,ctx.who,c.id,events);
+  else if(effect==='disableSupport'){
+   const unit=affected.find(t=>t.kind==='escort'&&unitAlive(t.unit))?.unit;
+   if(unit)unit.disabledUntilPly=Math.max(unit.disabledUntilPly||0,b.ply+2);
+  }else if(effect==='energyDrain'){
+   // Only actual physical cards, not a manufactured energy resource.
+   const removed=(foe.energyPile||[]).splice(0,p.energyDrain);
+   for(const item of removed){const id=typeof item==='string'?item:item.id,remaining=typeof item==='string'?1:item.remaining;
+    const e=item.elementId||card(id)?.effectSpec?.elementId;foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-remaining);
+    if(!foe.elementalCharges[e])delete foe.elementalCharges[e];foe.discard.push(id);}
+  }
+  events.push(emit(b,ctx.who,'robot-combo-status',p.name+' · '+effect,{cardId:c.id,pairId:p.id,effect}));
+ }
+ if(machine.deployedPly===b.ply)shot.played.push(c.id);
+ events.push(emit(b,ctx.who,'weapon-designed-shot',machine.name+' · '+p.name,{cardId:c.id,machineId:machine.id,machineSlot:machine.slot,pattern:'elemental-combo',pairId:p.id,combo:plan.combo,actualDamage:impacts.reduce((n,h)=>n+h.actualDamage,0),hitCount:impacts.length,impacts}));
+}
+function tickElementalComboBurns(b,events){
+ const who=b.turn,side=b.sides[who];
+ if(!side.robotComboBurns?.length)return;
+ side.robotComboBurns=(side.robotComboBurns||[]).filter(burn=>{
+  if(burn.remaining<=0)return false;if(b.ply<burn.nextPly)return true;
+  const unit=burn.kind==='part'?motherPart(side.ships[0],burn.id):burn.kind==='escort'?side.escorts.find(e=>e.id===burn.id):burn.kind==='machine'?side.machines.find(e=>e.id===burn.id):null;
+  if(!unit||!unitAlive(unit)||side.ships[0].hp<=0)return false;
+  const damage=damageFleetUnit(side,burn.kind,unit,burn.damage,b.ply,null,{b,events,who});
+  burn.remaining--;burn.nextPly=b.ply+2;
+  events.push(emit(b,burn.actor,'robot-combo-burn','Bruciatura combo: '+damage+' HP',{cardId:burn.cardId,targetKind:burn.kind,targetId:burn.id,actualDamage:damage}));
+  return burn.remaining>0;
+ });
+}
 function resolveDesignedWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
  const ready=(side.machines||[]).filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&m.damageMode==='designed-shot'&&
@@ -4294,6 +4396,7 @@ function resolveDesignedWeaponShots(b,ctx,events,order){
  for(const machine of ready){
   if(enemy.ships[0].hp<=0||side.ships[0].hp<=0)break;
   ctx.activeWeaponMachineId=machine.id;
+  if(machine.weaponProfile?.pattern==='elemental-combo'){resolveElementalComboMachine(b,ctx,events,order,machine,shot);continue;}
   const p=machine.weaponProfile,pattern=p?.pattern,energy=energyUnits(machine.weaponElementId),
    charges=energyUnits(machine.weaponElementId,false),
    energyCostPerTier=p?.energyCostPerTier??card(machine.sourceCardId)?.effectSpec?.weaponProfile?.energyCostPerTier??0,
@@ -4810,6 +4913,8 @@ function blockHit(b,defender,targetKind,target,ctx,events){
 }
 function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
  if(kind==='escort'&&waterHidden(side,unit,ply))return 0;
+ const shieldTarget=kind==='part'?side.ships[0]:unit,shield=shieldTarget.robotComboShield;
+ if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;}
  const ownPeak=feedback&&!Object.hasOwn(feedback,'peakContact')?
   beginPeakContact(feedback.b,other(feedback.who),kind,unit):null;
  const contact=feedback?.peakContact||ownPeak;
@@ -6075,6 +6180,7 @@ function completeFleetTurn(b,ctx,events){
  for(const key of ['A','B'])restoreStrategyStates(b,key,{events,emit});
  b.terrain=activeTerrain(b.terrain,b.ply);
  tickProvisionalBurns(b,events,{limitedMotherDamage,emit});
+ tickElementalComboBurns(b,events);
  b.turnStartedAtMs=ctx.nowMs;b.supportSecondsProcessed=0;
  for(const [id,side] of Object.entries(b.sides)){
   expireSide(side,b.ply,b,events,id);corvoSafetySwitch(b,id,events);
@@ -6435,7 +6541,7 @@ const immediateBalancedSlugs=new Set(['marea-laterale','pressione-isobarica','st
  'harmonic-pressure-harp','venturi-wake-shear','light-prism-deflector','light-photon-weave',
  'fotoni-riflessi','inversione-vitale','drone-parassita','massa-inerziale','convertitore-cinetico','estrattore-materia-oscura','eclissi-quantistica','implosore-singolarita','proiettore-olografico','replicatore-olografico','macigni-tettonici','collettore-frammenti','concentrazione-solare','oscurita-gravitazionale','tenebre-infinite']);
 const endDependentRobotSlugs=new Set(['macigni-tettonici','collettore-frammenti','concentrazione-solare','oscurita-gravitazionale','tenebre-infinite']);
-const immediateLegacyPatterns=new Set(['target-dependent','multi','sweep','character','energy-tier','single','spread',
+const immediateLegacyPatterns=new Set(['elemental-combo','target-dependent','multi','sweep','character','energy-tier','single','spread',
  'energy-charge-burst','repeat','energy-fan','induction','character-health','percent','weapon-slot-freeze']);
 const immediateProvisionalPatterns=new Set(['incinerator','binary-overload','thermal-coupler','ice-needle','boreal-binary',
  'character-turret','low-tide','high-tide','wandering-shrapnel','thermal-reclaimer','metal-base-shot','cascade-piercer',
@@ -6450,6 +6556,7 @@ function immediateRobotSpec(spec){
 }
 export function isImmediateFleetCard(id){
  const spec=card(id)?.effectSpec;
+ if(ROBOT_COMBO_BY_ID[id]?.comboMode==='symbiosis')return false;
  return !!spec&&(immediateRobotSpec(spec)||
   ['energy','terrain','elementalTerrain','elementalCounter','counterRemainder','trap','systemModifier','fieldReset','shipFusion','guardianCombo','siphonStrike','bypass','fusion'].includes(spec.type)||
   spec.type==='approvedStrategy'&&[1,2,3,4,5,6,7,8,9,10,11,12,14,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,'inherit-robot-turns'].includes(spec.number));
