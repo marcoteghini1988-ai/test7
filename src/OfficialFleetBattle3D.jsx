@@ -3,7 +3,7 @@ import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
 import {approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
 import {canStartApprovedCampaignEncounter} from './overhaul/territoryNavigation.js';
-import {recordApprovedPrebossVictory,claimApprovedGuardianVictory} from './shipCampaignRewards.js';
+import {stageApprovedFinishedCampaignBattle,settleApprovedFinishedCampaignResult} from './shipCampaignRewards.js';
 import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import {escortRarity} from './fleetNext/risanestro.js';
@@ -25,7 +25,7 @@ import ShadowBatchBattleEffects,{AttachedShadowDrones} from './ShadowBatchBattle
 // Eclissi Stellare: nuovo motore tattico, PLANCIA 3D ORIGINALE invariata.
 // Usa i medesimi pezzi, hardpoint, scudiere SVG, arena e geometria del
 // renderer OfficialLiveBattle3D. NON usa FleetCardBattle.css né cards-site.
-import React,{useEffect,useMemo,useState,useRef} from 'react';
+import React,{useEffect,useLayoutEffect,useMemo,useState,useRef} from 'react';
 import {MagneticGrappleTethers} from './MagneticWeaponEffects.jsx';
 import FleetDeckPiles from './FleetDeckPiles.jsx';
 import {ASSET_ROOT,MountedWeapons} from './ShipPresentation.jsx';
@@ -66,7 +66,7 @@ import {obsidianFusedEscort,obsidianModuleActive,obsidianPending,
 import {arkModuleActive,arkEscorts,arkFusedEscorts,arkUnfusedEscorts,
  arkEnemyUnits,arkDamagedEscorts,arkModulesInDiscard} from './fleetNext/arkEngine.js';
 import {describeEffect,describeEscortEffect,describeBossPassive,effectNeedsOwnTarget,SIMPLE_RULES} from './fleetNext/simpleEffects.js';
-import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle,saveApprovedDailyMissionResult,saveApprovedMotherBattleResult} from './fleetNext/collection.js';
+import {readFleetInventory,writeFleetInventory,claimFleetReward,fleetRewardForBattle} from './fleetNext/collection.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
 import {sacrificeIndependentFleetSupport,chooseScoutingCard,createFleetNextBattle,resolvePreparedFleetTurn,autoFleetTurn,timeoutFleetTurn,advanceFleetCombatTime,effectUnavailableReason,defenseCapacityReason,protectingFleetUnits,availableFleetTargets} from './fleetNext/combat.js';
 import {generatorCardCount,generatorCoolingOwnTurns} from './fleetNext/motherGeneratorBalance.js';
@@ -710,6 +710,7 @@ export default function OfficialFleetBattle3D({
  const [rewardDone,setRewardDone]=useState(false);
  const [now,setNow]=useState(()=>Date.now());
  const submitting=useRef(false);
+ const approvedCommitRef=useRef(null);
  const preparedTimeout=useRef(null);
  const resolutionInProgress=useRef(false);
  const resolutionTimeout=useRef(null);
@@ -828,6 +829,7 @@ export default function OfficialFleetBattle3D({
   window.clearTimeout(resolutionTimeout.current);
   resolutionInProgress.current=false;setResolving(false);
   const next=newSession();
+  approvedCommitRef.current=null;
   setLastFx(null);
   setSession(next);setBattle(next.battle);
   setSelectedVital('weapons');setSelectedTarget(null);setSelectedOwnVital('');setChosenCards([]);setStrategyChoices({});setCharacter({});setHydraPending(false);setEclipseDelay('');setEclipseGuess('');setRecoverHandCardIndex(0);setMessage('');
@@ -1119,7 +1121,25 @@ export default function OfficialFleetBattle3D({
   requestPreparedResolution(true);
  }
  preparedTimeout.current=()=>fire({endTurn:true,fromTimeout:true});
-  async function leave(){
+ function ensureApprovedFinishedSettlement(){
+  const key=session.approvedEncounterId+':'+battle.startedAtMs+':'+battle.seed;
+  if(approvedCommitRef.current?.key===key)return approvedCommitRef.current.promise;
+  const staged=stageApprovedFinishedCampaignBattle(session,battle);
+  if(!staged.ok)throw Error(staged.reason);
+  const promise=settleApprovedFinishedCampaignResult(staged.matchId).then(result=>{
+   if(!result.ok)throw Error(result.reason);
+   window.dispatchEvent(new Event('eclissi-shop-changed'));
+   return result;
+  }).catch(error=>{if(approvedCommitRef.current?.key===key)approvedCommitRef.current=null;throw error;});
+  approvedCommitRef.current={key,promise};
+  return promise;
+ }
+ useLayoutEffect(()=>{
+  if(initialBattle||!session.approvedEncounterId||battle?.phase!=='finished'||!['A','B'].includes(battle.winner))return;
+  try{ensureApprovedFinishedSettlement().catch(e=>setMessage('Salvataggio in attesa: '+(e.message||'Riprova')));}
+  catch(e){setMessage('Salvataggio in attesa: '+(e.message||'Riprova'));}
+ },[initialBattle,session.approvedEncounterId,battle?.phase,battle?.winner,battle?.startedAtMs]);
+ async function leave(){
   if(busy||submitting.current)return;
   if(initialBattle){onExit?.();return;}
   if(!battle||battle.phase!=='finished'){
@@ -1129,22 +1149,8 @@ export default function OfficialFleetBattle3D({
   submitting.current=true;setBusy(true);
   try{
    const won=battle.winner==='A';
-   if(session.approvedEncounterId&&session.approvedMotherInstance&&['A','B'].includes(battle.winner)){
-    const saved=saveApprovedMotherBattleResult({mode:'campaign',...session.approvedMotherInstance,matchId:'campaign:'+session.approvedEncounterId+':'+battle.startedAtMs+':'+battle.seed,won});
-    if(!saved.ok)throw Error(saved.reason);
-    window.dispatchEvent(new Event('eclissi-shop-changed'));
-   }
-   if(won&&session.approvedEncounterId){
-    const current=readShipCollection();
-    const approved=approvedCampaignEncounterForBattle(session.approvedEncounterId,current.approvedEncounterBestStars);
-    if(!approved||battle.sides.B.ships[0].id!==approved.motherId)throw Error('Identità dell’incontro non verificata');
-    if(approved.kind==='preboss'){
-     const saved=await recordApprovedPrebossVictory({mode:'campaign',winner:'A',encounterId:approved.id,enemyMotherId:battle.sides.B.ships[0].id,stars:approvedCampaignBattleStars(battle)});
-     if(!saved.ok)throw Error(saved.reason);
-    }else{
-     const saved=await claimApprovedGuardianVictory({mode:'campaign',winner:'A',encounterId:approved.id,motherId:battle.sides.B.ships[0].id},current.approvedEncounterBestStars);
-     if(!saved.granted&&saved.reason!=='already_claimed')throw Error(saved.reason);
-    }
+   if(session.approvedEncounterId&&['A','B'].includes(battle.winner)){
+    await ensureApprovedFinishedSettlement();
    }else if(won&&gameMode!=='pvp'){
     await claimOfficialLiveVictoryRewards({
      winner:'player',mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel});
@@ -1154,13 +1160,6 @@ export default function OfficialFleetBattle3D({
      winner:'A',mode:gameMode,sector:sectorNumber,boss:!!bossPlanetId
     }));
     if(reward.ok)writeFleetInventory(reward.inventory);
-   }
-   // Personal daily missions use the finished real campaign result, not UI claims.
-   // The separate online Arena challenge will settle server-side.
-   if(session.approvedEncounterId&&won){
-    const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
-    saveApprovedDailyMissionResult(battle,initialSupportCount);
-    window.dispatchEvent(new Event('eclissi-shop-changed'));
    }
    const me=battle.sides.A,op=battle.sides.B;
    const modern=me.ruleset===HP_SYNC_RULESET;
