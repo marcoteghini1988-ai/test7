@@ -442,10 +442,13 @@ export function settleApprovedCampaignEconomy(inventory,entry,encounter,now=Date
  return {ok:true,inventory:next,reward,firstVictory};
 }
 
-/* Candidate accelerator price: one special unit per 15 remaining minutes.
- * Only ordinary persistent jobs can be accelerated; never Escalation losses.
+/* Ordinary upgrades and recoveries stay at one unit per 15 minutes.
+ * Crypt restoration is priced separately on its much longer timescale.
+ * The quoted price falls with remaining work; never accelerates Escalation.
  */
 export const APPROVED_ACCELERATION_MINUTES_PER_UNIT=15;
+export const APPROVED_CRYPT_ACCELERATION_HOURS_PER_UNIT=6;
+export const APPROVED_CRYPT_ACCELERATION_MIN_FULL_COST=4;
 export function quoteApprovedAcceleration(inventory,kind,id,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now);
  let job;
@@ -454,7 +457,11 @@ export function quoteApprovedAcceleration(inventory,kind,id,now=Date.now()){
  else if(kind==='motherRepair')job=Object.hasOwn(village.repairs.jobs,id)?village.repairs.jobs[id]:null;
  else return {ok:false,reason:'invalid_acceleration',inventory};
  if(!job||job.readyAt<=now)return {ok:false,reason:'no_active_job',inventory};
- const remainingMs=job.readyAt-now,cost=Math.max(1,Math.ceil(remainingMs/(APPROVED_ACCELERATION_MINUTES_PER_UNIT*60000)));
+ const remainingMs=job.readyAt-now;
+ const fullMs=job.readyAt-job.startedAt;
+ const rate=kind==='crypt'?Math.min(APPROVED_CRYPT_ACCELERATION_HOURS_PER_UNIT*3600000,fullMs/APPROVED_CRYPT_ACCELERATION_MIN_FULL_COST)
+  :APPROVED_ACCELERATION_MINUTES_PER_UNIT*60000;
+ const cost=Math.max(1,Math.ceil(remainingMs/rate));
  return {ok:village.specialCurrency>=cost,reason:village.specialCurrency>=cost?'':'special_currency',village,cost,remainingMs,job};
 }
 export function spendApprovedAcceleration(inventory,kind,id,now=Date.now()){
