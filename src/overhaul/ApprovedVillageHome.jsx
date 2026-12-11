@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
-import {approvedMapArchive} from './villageProgression.js';
+import {approvedMapArchive,approvedPlayerProgressView} from './villageProgression.js';
 import {APPROVED_MAP_REQUIRED_FRAGMENTS,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
@@ -10,6 +10,7 @@ import ApprovedCryptPanel from './ApprovedCryptPanel.jsx';
 import ApprovedEscalationPanel from './ApprovedEscalationPanel.jsx';
 import {approvedCryptView} from './cryptProgression.js';
 import {readShipCollection} from '../shipCollection.js';
+import {ensureApprovedPlayerProgress} from '../fleetNext/collection.js';
 import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
 import {flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import './ApprovedVillageHome.css';
@@ -29,9 +30,10 @@ function MapArchive({inventory,onOpenCampaign,onOpenMap}){
  <section aria-label="Diario delle scoperte"><h3>Diario</h3>{diary.length?diary.map(s=><p key={s.id}>{s.clue}</p>):<p>Ancora nessun indizio scoperto.</p>}</section>
  </section>;
 }
-export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenRules}){
+export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',nickname='Comandante',modeActions={},onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenRules}){
  const frame=useRef(null),[panel,setPanel]=useState(null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,now}=useApprovedVillageInventory();
- const crypt=approvedCryptView(inventory,readShipCollection(),now);
+ const crypt=approvedCryptView(inventory,readShipCollection(),now),progress=approvedPlayerProgressView(inventory,playerLevel,playerXp,now),effectiveLevel=progress.level;
+ useEffect(()=>{try{const r=ensureApprovedPlayerProgress(playerLevel,playerXp);if(r.ok&&!r.alreadyInitialized)window.dispatchEvent(new Event('eclissi-shop-changed'));}catch{setSettlementNotice('Progressione in attesa di salvataggio.');}},[]);
  async function recoverPending(){
   try{const results=await flushApprovedFinishedCampaignResults();setSettlementNotice(results.some(r=>!r.ok)?'Risultato in attesa di salvataggio: riprova.':'');window.dispatchEvent(new Event('eclissi-shop-changed'));}
   catch{setSettlementNotice('Risultato in attesa di salvataggio: riprova.');}
@@ -43,13 +45,13 @@ export default function ApprovedVillageHome({playerLevel=1,locale='it',nickname=
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow||event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={playerLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={playerLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:panel==='album'?<ApprovedMachineAlbum onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={openCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={playerLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
+ const place=panel==='assetto'?<ApprovedAssettoPanel playerLevel={effectiveLevel}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={effectiveLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={openCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   <iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
   <header className="approved-village-hud">
-   <div><small>Livello giocatore</small><strong>{playerLevel}</strong><span>Crediti {inventory.credits} · Minerale {inventory.minerals}</span></div>
+   <div><small>Livello giocatore</small><strong>{effectiveLevel}</strong><span>XP {progress.xp}/{progress.nextXp} · Crediti {inventory.credits} · Minerale {inventory.minerals} · Valuta speciale {progress.specialCurrency}</span></div>
    <div><button type="button" onClick={()=>setPanel('maps')}>Mappe</button><button type="button" onClick={()=>setPanel('assetto')}>Assetto</button>{onOpenSettings&&<button onClick={onOpenSettings} aria-label="Impostazioni">⚙</button>}</div>
   </header>
   {crypt.secretTerritoryUnlocked&&!crypt.portalRevealed&&<button type="button" className="crypt-light-indicator" onClick={()=>setPanel('crypt')}>Una luce misteriosa sopra la Cripta</button>}
