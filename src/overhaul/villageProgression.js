@@ -297,7 +297,7 @@ export const APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES=Object.freeze(Object.from
  R02:[17,13,9,6],R04:[19,15,11,7],L04:[29,24,19,14]
 }).map(([id,times])=>[id,Object.freeze(times)])));
 export function approvedMotherRepairMinutes(shipId,rarity){
- const n=motherRepairRarities.indexOf(rarity),times=APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES[shipId];
+ const n=motherRepairRarities.indexOf(rarity),times=Object.hasOwn(APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES,shipId)?APPROVED_MOTHER_REPAIR_MINUTES_CANDIDATES[shipId]:null;
  return n>=0&&times?times[n]:null;
 }
 function normalizeApprovedRepairs(raw,now){
@@ -311,7 +311,8 @@ function normalizeApprovedRepairs(raw,now){
  const jobs=Object.fromEntries(Object.entries(raw?.jobs||{}).filter(([id,j])=>validMatchId(id)&&approvedMotherRepairMinutes(j?.shipId,j?.rarity)!==null&&timestamp(j?.readyAt)&&j.readyAt>now)
   .map(([id,j])=>[id,{shipId:j.shipId,rarity:j.rarity,readyAt:j.readyAt}]));
  const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
- return {units,bonus,nextRechargeAt,jobs,settled};
+ const bonusClaims=[...new Set((Array.isArray(raw?.bonusClaims)?raw.bonusClaims:[]).filter(validMatchId))].slice(-4000);
+ return {units,bonus,nextRechargeAt,jobs,settled,bonusClaims};
 }
 export function approvedRepairView(inventory,now=Date.now()){
  return normalizeApprovedVillage(inventory?.village,now).repairs;
@@ -342,4 +343,11 @@ export function spendApprovedRepairUnit(inventory,instanceId,now=Date.now()){
  const jobs={...repairs.jobs};delete jobs[instanceId];
  const nextRechargeAt=natural&&repairs.nextRechargeAt===null?now+APPROVED_REPAIR_RECHARGE_MS:repairs.nextRechargeAt;
  return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units,bonus,nextRechargeAt,jobs}}}};
+}
+
+export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now()){
+ const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
+ if(!validMatchId(rewardId)||!Number.isSafeInteger(amount)||amount<1||repairs.bonusClaims.includes(rewardId)||!Number.isSafeInteger(repairs.bonus+amount))
+  return {ok:false,reason:'invalid_or_claimed_reward',inventory};
+ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,bonus:repairs.bonus+amount,bonusClaims:[...repairs.bonusClaims,rewardId].slice(-4000)}}}};
 }
