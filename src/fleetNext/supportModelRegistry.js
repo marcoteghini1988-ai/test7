@@ -31,3 +31,17 @@ if(SUPPORT_MODEL_DESIGNS.length!==13||
  new Set(SUPPORT_MODEL_IDS).size!==13||
  new Set(SUPPORT_MODEL_DESIGNS.map(m=>m.skillId)).size!==13)
  throw Error('I tredici modelli devono avere tredici passive distinte');
+
+// 11 December: each defeated Guardian unlocks the corresponding Support
+// for an individual Shop purchase at native rarity. No automatic gift.
+export const APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT=Object.freeze({
+ ionic:'N00',plasma:'C01',refrigerant:'C02',void:'C03',metallic:'R01',
+ cryogenic:'E01',aerial:'C04',radiant:'L01',mineral:'L03',gravity:'L02'
+});
+export const RESERVED_CAMPAIGN_SUPPORT_MODELS=Object.freeze(['R02','E03','L04']);
+export const campaignSupportForElement=element=>SUPPORT_MODEL_BY_SHIP_ID[APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT[element]]||null;
+if(Object.keys(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT).length!==10||
+ new Set(Object.values(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT)).size!==10||
+ Object.entries(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT).some(([element,id])=>SUPPORT_MODEL_BY_SHIP_ID[id]?.elementId!==element)||
+ RESERVED_CAMPAIGN_SUPPORT_MODELS.some(id=>!SUPPORT_MODEL_BY_SHIP_ID[id]||Object.values(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT).includes(id)))
+ throw Error('Associazione Supporti dei dieci Guardiani incoerente');
