@@ -1,3 +1,4 @@
+import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Collaudo delle durate componenti a tempo (candidati, NON valori finali).
@@ -32,7 +33,7 @@ export const COMPONENT_TIMER_RARITY_BONUS=Object.freeze({
 export const CANDIDATE_DRAIN_FRACTION_PER_SECOND=.009;
 export const COMPONENT_TIMER_STATUS='ACTIVE_NEW_COMBAT_MODE_PENDING_FINAL_BALANCE';
 
-const componentBaseForMother=id=>isEventHorizon(id)?EVENT_HORIZON.componentBaseSeconds:COMPONENT_TIMER_BASE_SECONDS[id]??STARTER_MOTHER_COMPONENT_BASE_SECONDS[id];
+const componentBaseForMother=id=>isTrailforge(id)?APPROVED_STARTER_MOTHER.componentCandidate:isEventHorizon(id)?EVENT_HORIZON.componentBaseSeconds:COMPONENT_TIMER_BASE_SECONDS[id]??STARTER_MOTHER_COMPONENT_BASE_SECONDS[id];
 export function componentDurations(shipId,rarity){
  const base=componentBaseForMother(shipId),bonus=COMPONENT_TIMER_RARITY_BONUS[rarity];
  if(!base||!Number.isFinite(bonus))throw Error('Profilo timer mancante '+shipId+'/'+rarity);
