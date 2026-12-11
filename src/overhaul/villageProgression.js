@@ -33,7 +33,7 @@ export function normalizeApprovedVillage(raw,now=Date.now()){
  });
  const activeDeckSlot=clamp(raw?.activeDeckSlot,0,tracks.deckSlots.level-1);
  const mapFragments=Object.fromEntries(['mythic','treasure','keys'].map(id=>[id,[...new Set((Array.isArray(raw?.mapFragments?.[id])?raw.mapFragments[id]:[]).filter(x=>typeof x==='string'&&x.length<=120))]]));
- return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now)};
+ return {tracks,savedDecks,activeDeckSlot,mapFragments,dailyMissions:normalizeDailyMissions(raw?.dailyMissions,now),repairs:normalizeApprovedRepairs(raw?.repairs,now),treasures:normalizeApprovedTreasures(raw?.treasures)};
 }
 export function approvedVillageView(inventory,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),{tracks}=village;
@@ -347,4 +347,9 @@ export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now(
  if(!validMatchId(rewardId)||!Number.isSafeInteger(amount)||amount<1||repairs.bonusClaims.includes(rewardId)||!Number.isSafeInteger(repairs.bonus+amount))
   return {ok:false,reason:'invalid_or_claimed_reward',inventory};
  return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,bonus:repairs.bonus+amount,bonusClaims:[...repairs.bonusClaims,rewardId].slice(-4000)}}}};
+}
+
+function normalizeApprovedTreasures(raw){
+ const ids=value=>[...new Set((Array.isArray(value)?value:[]).filter(id=>typeof id==='string'&&id.length>0&&id.length<=120))];
+ return {discoveredChests:ids(raw?.discoveredChests),openedChests:ids(raw?.openedChests),discoveredSecrets:ids(raw?.discoveredSecrets)};
 }
