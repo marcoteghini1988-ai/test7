@@ -162,7 +162,7 @@ export function cardFacePath(id,level=1){
  if(FUSION_PAIR_BY_ID[id])return fusionPairFacePath(id);
  if(id==='fusion-ship-universal')return strategyOverhaulFacePath(id,getCardTextLocale());
  if(id==='strategy-inherit-robot-turns')return strategyOverhaulFacePath(id,getCardTextLocale());
- if(ELEMENTAL_COUNTER_BY_ID[id])return (RESTORED_COUNTER_HD.has(id)?'/assets':CARD_ASSET_ROOT)+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
+ if(ELEMENTAL_COUNTER_BY_ID[id])return (RESTORED_COUNTER_HD.has(id)?(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'assets':CARD_ASSET_ROOT)+'/counter-cards/'+getCardTextLocale()+'/'+id+'.webp';
  if(/^sys-command-(minus|plus)-[crel]$/.test(id)||/^strategy-(?:0[1-9]|10|11|12|14|2[1-9]|3[0-3]|3[4-8]-[crel]|39|40)$/.test(id))
   return CARD_ASSET_ROOT+'/strategy-cards/'+id+'.jpg';
  const approvedWeaponArt=officialWeaponFacePath(id);

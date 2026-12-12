@@ -86,3 +86,24 @@
   .exploration-firefly, .exploration-portal-glow, .exploration-water-glow,
   .exploration-avatar.is-walking .exploration-avatar-shadow, .exploration-guide-pulse, .exploration-tap-marker { animation: none; }
 }
+
+.exploration-crypt-door{position:relative;min-height:44px;align-self:flex-start;border:1px solid #ac8d53;border-radius:6px;background:#15202b;color:#fff0c9;padding:0 9px}
+.has-crypt-beam::before,.crypt-light-indicator::before{content:"";position:absolute;width:18px;height:100px;bottom:95%;left:calc(50% - 9px);background:linear-gradient(to top,#fff7bf,#ffc35699 50%,transparent);clip-path:polygon(0 0,100% 0,61% 100%,39% 100%);pointer-events:none}
+.has-crypt-beam{box-shadow:0 0 16px #f8ba57}
+.exploration-crypt-door.has-crypt-beam::before{
+  top:100%;bottom:auto;left:50%;transform:translateX(-50%);
+  width:clamp(22px,7vw,48px);height:clamp(92px,24dvh,210px);
+  background:linear-gradient(90deg,transparent,#e9a74299 28%,#fffbd7 50%,#e9a74299 72%,transparent);
+  clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);
+  mask-image:linear-gradient(#000 0%,#000 55%,transparent);
+}
+
+.crypt-exterior-building{position:absolute;left:465px;top:1230px;transform:translate(-50%,-50%);width:320px;height:150px;background:transparent;border:0;color:white;padding:0;cursor:pointer}
+.crypt-exterior-building span{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#241e17ed;color:#ffe9c5;border:1px solid #a28359;border-radius:5px;padding:4px 12px}
+.crypt-sky-light:before{content:"";position:absolute;left:47%;bottom:67%;height:180px;width:6%;background:linear-gradient(to top,#fff0af,#ffe28588,transparent);pointer-events:none}
+
+.hangar-building{left:465px;top:760px}
+.hangar-home-panel{position:absolute;inset:0;overflow:auto;z-index:30;padding:1rem;background:#171c23;color:#fff2da;touch-action:pan-y}
+
+.shop-building{left:575px;top:1010px;width:215px}
+.arena-building{left:350px;top:1010px;width:215px}

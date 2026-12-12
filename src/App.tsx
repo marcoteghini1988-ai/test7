@@ -72,7 +72,7 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 // The original HomeScreen remains in the repository and in the pre-exploration
 // backup branch; the live home now uses the walking world.
 import HomeScreen from './ExplorationHome';
-import ApprovedVillageHome,{APPROVED_TOUCH_HOME_RELEASE_READY} from './overhaul/ApprovedVillageHome.jsx';
+import ApprovedVillageHome from './overhaul/ApprovedVillageHome.jsx';
 import {playerXpThresholdForLevel as getXpThresholdForLevel} from './overhaul/progressionBalance.js';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
 import ShopModal from './ShopModal';
@@ -5052,6 +5052,7 @@ function App() {
   const [dailyBountiesState, setDailyBountiesState] = useState(() => initDailyBounties());
   const dailyBountiesStateRef = useRef(dailyBountiesState);
   useEffect(() => { dailyBountiesStateRef.current = dailyBountiesState; }, [dailyBountiesState]);
+  const [showVillageCrypt,setShowVillageCrypt]=useState(false);
   const [showBountiesModal, setShowBountiesModal] = useState(false);
 
   const [forgeQueue, setForgeQueue] = useState(() => {
@@ -6573,16 +6574,7 @@ function App() {
       const savedProfile = localStorage.getItem('eclissi_profile');
 
       if (!savedProfile) {
-        // Primo avvio: lancia subito Terra Settore 1
-        setNickname('Cadetto');
-        const modifier = typeof getPlanetLevelModifier === 'function' ? getPlanetLevelModifier(1, 1) : null;
-        const aiPower = typeof getAdventureAiPower === 'function' ? getAdventureAiPower(1, 1) : 0.65;
-        setGameMode('adventure');
-        setPvpMeta(null);
-        setActiveAdventure({ planet: 1, level: 1, modifier, aiPower });
-        if (typeof playBGM === 'function') playBGM('battle');
-        setBattleSessionId(s => s + 1);
-        setStep('game');
+        setStep('welcome');
       } else {
         try {
           const p = JSON.parse(savedProfile);
@@ -6708,7 +6700,7 @@ function App() {
               boxShadow: '0 0 25px rgba(0, 242, 254, 0.7)'
             }}
           >
-            ENTRA IN BATTAGLIA ➔
+            ENTRA ALLA BASE ➔
           </button>
         </div>
 
@@ -6775,7 +6767,7 @@ function App() {
         {/* INTESTAZIONE OLOGRAFICA SOSPESA */}
         <div style={{ textAlign: 'center', zIndex: 10, flexShrink: 0, marginTop: 'clamp(4px, 1vmin, 10px)' }}>
           <div style={{ fontSize: 'clamp(0.6rem, 1.4vmin, 0.72rem)', color: '#facc15', fontWeight: 900, letterSpacing: '2px', textTransform: 'uppercase' }}>
-            ADDESTRAMENTO COMPLETATO 🏆
+            REGISTRAZIONE PILOTA
           </div>
           <h1 style={{ margin: '2px 0 0 0', fontSize: 'clamp(1.4rem, 3.8vmin, 1.9rem)', fontWeight: 900, color: '#00f2fe', letterSpacing: '1.5px', textShadow: '0 0 18px rgba(0, 242, 254, 0.85)' }}>
             RILASCIO LICENZA
@@ -7274,7 +7266,8 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        APPROVED_TOUCH_HOME_RELEASE_READY ? <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}/> : <HomeScreen
+        showVillageCrypt ? <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang} onExitCrypt={()=>setShowVillageCrypt(false)}/> : <HomeScreen
+          playerLevel={level} onOpenCrypt={()=>setShowVillageCrypt(true)}
           locale={lang}
           nickname={nickname}
           level={level}

@@ -1,21 +1,20 @@
+import {approvedCryptView} from './overhaul/cryptProgression.js';
+import {readFleetInventory} from './fleetNext/collection.js';
+import {readShipCollection} from './shipCollection.js';
+import {ApprovedArenaPanel,ApprovedShopVillagePanel,ApprovedHangarPanel,useApprovedVillageInventory} from './overhaul/VillagePanels.jsx';
+import CryptExterior from "./overhaul/CryptExterior.jsx";
 import HeliosCampaignMap from './overhaul/HeliosCampaignMap.jsx';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { playSound } from './audio';
 import { SUIT_SIGNS } from './fleetNext/shipCore.js';
 import { officialNumericDeckBackPath, officialNumericDeckBackName } from './officialDeckBackArt.js';
-import { MAP_WIDTH, MAP_HEIGHT, START, WALK_SPEED, WALK_FRAME_DISTANCE, ROAD_GRAPH,
-  nearestRoadNode, roadRoute, restorePathPosition, isWalkable } from './explorationPaths.js';
+import { MAP_WIDTH, MAP_HEIGHT, START } from './explorationPaths.js';
 import './ExplorationHome.css';
 
 // StackBlitz streams public artwork from the same GitHub commit as its code.
-const EXPLORATION_ART_ROOT = import.meta.env.VITE_ASSET_ROOT
-  ? `${import.meta.env.VITE_ASSET_ROOT.replace(/\/+$/, '').replace(/\/assets$/, '')}/exploration`
-  : '/exploration';
+const EXPLORATION_ART_ROOT = import.meta.env.BASE_URL.replace(/\/?$/, '/')+'exploration';
 const DECK_ASSET_ROOT = (import.meta.env.VITE_ASSET_ROOT || '/assets').replace(/\/+$/, '');
 const MAP_IMAGE = `${EXPLORATION_ART_ROOT}/valley-map-hd.webp`;
-const EXPLORER_WALK_SHEET = `${EXPLORATION_ART_ROOT}/explorer-walk-4dir.webp`;
-const WALK_FRAME_POSITIONS = ['0%', '33.3333%', '66.6667%', '100%'];
-const WALK_DIRECTION_ROWS = { up: '0%', down: '33.3333%', left: '66.6667%', right: '100%' };
 
 const PLACES = [
   { id: 'workshop', x: 295, y: 650, labelX: 260, labelY: 540, icon: '⚙', color: '#ffd77d', it: 'Officina', en: 'Workshop', action: 'onOpenLoadout' },
@@ -60,41 +59,25 @@ const SUITS = [
   { symbol: SUIT_SIGNS.C, it: 'Fiori', en: 'Clubs', effect: '+5s Serbatoio Tempo', sound: 'suit_clubs' },
 ];
 
-function loadPosition() {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem('eclissi_explorer_position') || 'null');
-    return restorePathPosition(saved);
-  } catch (_) { /* Session storage may be unavailable. */ }
-  return START;
-}
-
 export default function ExplorationHome({
-  locale = 'it', nickname = 'Pilota', hasCompletedSector1 = false,
+  playerLevel=1, locale = 'it', nickname = 'Pilota', hasCompletedSector1 = false,
   selectedDeck = 'neutral_starter', triggerPopup = null, dailyData = null,
   currentPlanetLevel = 1, currentPlanetName = 'Terra',
   currentGlobalAdventureSector = 1, dailyBountiesState,
   handleQuickResumeRadar = () => {}, onOpenDailyModal = () => {},
   onOpenLoadout = () => {}, onOpenShop = () => {}, onOpenLeaderboard = () => {},
-  onOpenBounties = () => {}, onOpenRules = () => {}, onOpenSettings = () => {},
+  onOpenCrypt, onOpenBounties = () => {}, onOpenRules = () => {}, onOpenSettings = () => {},
   onOpenAdventure = () => {}, onOpenBetting = () => {}, onOpenPvP = () => {},
 }) {
   const t = COPY[locale] || COPY.en;
   const stageRef = useRef(null);
-  const positionRef = useRef(loadPosition());
-  const routeRef = useRef([]);
-  const arrivalRef = useRef(null);
-  const strideRef = useRef(0);
-  const [position, setPosition] = useState(positionRef.current);
+  const drag = useRef(null);
+  const [position,setPosition] = useState(START);
   const [stage, setStage] = useState({ width: 390, height: 750 });
-  const [walking, setWalking] = useState(false);
-  const [facing, setFacing] = useState('up');
-  const [walkFrame, setWalkFrame] = useState(1);
   const [activePlace, setActivePlace] = useState(null);
+  const [building,setBuilding]=useState(null);
+  const {view:villageView}=useApprovedVillageInventory();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [tapMarker, setTapMarker] = useState(null);
-  const [blockedTap, setBlockedTap] = useState(false);
-  const blockedTapTimer = useRef(null);
-
   const callbacks = useMemo(() => ({
     onOpenLoadout, onOpenShop, onOpenLeaderboard, onOpenBounties,
     onOpenRules, onOpenSettings, onOpenAdventure, onOpenBetting, onOpenPvP,
@@ -126,119 +109,24 @@ export default function ExplorationHome({
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => () => window.clearTimeout(blockedTapTimer.current), []);
-
-  useEffect(() => {
-    let frame;
-    let lastTime = 0;
-    const animate = (time) => {
-      const delta = Math.min((time - (lastTime || time)) / 1000, 0.05);
-      lastTime = time;
-      const waypoint = routeRef.current[0];
-      if (waypoint) {
-        const current = positionRef.current;
-        const dx = waypoint.x - current.x;
-        const dy = waypoint.y - current.y;
-        const distance = Math.hypot(dx, dy);
-        const distanceThisFrame = WALK_SPEED * delta;
-        if (distance > 1) {
-          setFacing(Math.abs(dx) > Math.abs(dy) * 0.95
-            ? (dx < 0 ? 'left' : 'right')
-            : (dy < 0 ? 'up' : 'down'));
-        }
-        const travelled = Math.min(distance, distanceThisFrame);
-        strideRef.current += travelled;
-        setWalkFrame(Math.floor(strideRef.current / WALK_FRAME_DISTANCE) % 4);
-        if (distance <= distanceThisFrame + 1) {
-          positionRef.current = waypoint;
-          routeRef.current.shift();
-        } else {
-          positionRef.current = {
-            x: current.x + (dx / distance) * distanceThisFrame,
-            y: current.y + (dy / distance) * distanceThisFrame,
-          };
-        }
-        setPosition(positionRef.current);
-        if (routeRef.current.length === 0) {
-          setWalking(false);
-          setWalkFrame(1);
-          setTapMarker(null);
-          try { sessionStorage.setItem('eclissi_explorer_position', JSON.stringify(positionRef.current)); } catch (_) {}
-          if (arrivalRef.current) {
-            setActivePlace(arrivalRef.current);
-            arrivalRef.current = null;
-            try { playSound('click'); } catch (_) {}
-          }
-        }
-      }
-      frame = requestAnimationFrame(animate);
-    };
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  const travelTo = useCallback((target, place = null) => {
-    const path = roadRoute(positionRef.current, target);
-    routeRef.current = path.filter((node, index) => index > 0
-      || Math.hypot(node.x - positionRef.current.x, node.y - positionRef.current.y) > 2);
-    arrivalRef.current = place;
-    strideRef.current = 0;
-    setWalkFrame(routeRef.current.length > 0 ? 0 : 1);
-    setActivePlace(null);
-    setMenuOpen(false);
-    setBlockedTap(false);
-    setWalking(routeRef.current.length > 0);
-    setTapMarker(routeRef.current.length > 0 ? path.at(-1) : null);
-    if (routeRef.current.length === 0 && place) setActivePlace(place);
-  }, []);
-
   const scale = Math.max(stage.width * 2.02 / MAP_WIDTH, stage.height * 1.22 / MAP_HEIGHT);
   const worldWidth = MAP_WIDTH * scale;
   const worldHeight = MAP_HEIGHT * scale;
   const cameraX = Math.min(0, Math.max(stage.width - worldWidth, stage.width * 0.5 - position.x * scale));
   const cameraY = Math.min(0, Math.max(stage.height - worldHeight, stage.height * 0.62 - position.y * scale));
-  const avatarHeight = 83 + (position.y / MAP_HEIGHT) * 33;
-
-  const onMapPointerUp = (event) => {
-    if (event.target.closest('button, .exploration-place-panel, .exploration-menu-scrim, .exploration-hud, .exploration-bottom-bar')) return;
-    const bounds = stageRef.current?.getBoundingClientRect();
-    if (!bounds) return;
-    const target = {
-      x: Math.max(0, Math.min(MAP_WIDTH, (event.clientX - bounds.left - cameraX) / scale)),
-      y: Math.max(0, Math.min(MAP_HEIGHT, (event.clientY - bounds.top - cameraY) / scale)),
-    };
-    if (!isWalkable(target)) {
-      setBlockedTap(true);
-      window.clearTimeout(blockedTapTimer.current);
-      blockedTapTimer.current = window.setTimeout(() => setBlockedTap(false), 1700);
-      return;
-    }
-    travelTo(target);
+  const panStart = event => {
+    if (event.target.closest('button, header, aside, [role="dialog"], .exploration-place-panel, .exploration-menu-scrim')) return;
+    drag.current={x:event.clientX,y:event.clientY,origin:position};
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || menuOpen || activePlace || document.querySelector('.helios-campaign-map[open]')) return;
-      const direction = {
-        ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
-        ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
-      }[event.code];
-      if (!direction) return;
-      event.preventDefault();
-      const nearby = ROAD_GRAPH.edges[nearestRoadNode(positionRef.current)]
-        .map(({ node }) => ROAD_GRAPH.nodes[node])
-        .filter((node) => (node.x - positionRef.current.x) * direction[0]
-          + (node.y - positionRef.current.y) * direction[1] > 5)
-        .sort((a, b) => ((b.x - positionRef.current.x) * direction[0]
-          + (b.y - positionRef.current.y) * direction[1])
-          - ((a.x - positionRef.current.x) * direction[0]
-          + (a.y - positionRef.current.y) * direction[1]));
-      if (nearby[0]) travelTo(nearby[0]);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePlace, menuOpen, travelTo]);
-
+  const panMove = event => {
+    if (!drag.current) return;
+    const {x,y,origin}=drag.current;
+    setPosition({
+      x:Math.max(stage.width*.5/scale, Math.min(MAP_WIDTH-stage.width*.5/scale,origin.x+(x-event.clientX)/scale)),
+      y:Math.max(stage.height*.62/scale, Math.min(MAP_HEIGHT-stage.height*.38/scale,origin.y+(y-event.clientY)/scale))
+    });
+  };
   const menuItems = [
     [t.campaign, '◈', 'onOpenAdventure'],
     [locale === 'it' ? 'Assetto' : 'Loadout', '⚙', 'onOpenLoadout'],
@@ -255,7 +143,7 @@ export default function ExplorationHome({
 
   return (
     <section className="exploration-home" aria-label={t.area}>
-      <div className="exploration-stage" ref={stageRef} onPointerUp={onMapPointerUp}>
+      <div className="exploration-stage" ref={stageRef} style={{touchAction:"none"}} onPointerDown={panStart} onPointerMove={panMove} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
         <div className="exploration-world" style={{ transform: `translate3d(${cameraX}px, ${cameraY}px, 0) scale(${scale})` }}>
           <img className="exploration-map-art" src={MAP_IMAGE} width={MAP_WIDTH} height={MAP_HEIGHT} alt="" draggable="false" />
           <div className="exploration-portal-glow" aria-hidden="true" />
@@ -263,6 +151,11 @@ export default function ExplorationHome({
           {FIREFLIES.map((fly, index) => (
             <i key={index} className="exploration-firefly" style={{ left: fly.x, top: fly.y, animationDelay: fly.delay }} aria-hidden="true" />
           ))}
+          {['hangar','shop','arena'].map(id=>{
+           const name={hangar:'Hangar',shop:'Shop',arena:'Arena'}[id];
+           return <button key={id} className={'crypt-exterior-building '+id+'-building'} aria-label={name} onClick={()=>setBuilding(id)}><CryptExterior building={id} track={villageView.village.tracks[id]}/><span>{name}</span></button>;
+          })}
+          {onOpenCrypt&&<CryptDoor onOpen={onOpenCrypt}/>}
           {PLACES.map((place) => (
             <button key={place.id} type="button"
               className={`exploration-place exploration-place-${place.id}`}
@@ -273,26 +166,16 @@ export default function ExplorationHome({
                   && place.labelY * scale + cameraY > 92
                   && place.labelY * scale + cameraY < stage.height - 42 ? 'visible' : 'hidden',
               }}
-              onClick={(event) => { event.stopPropagation(); travelTo(place, place); }}
-              aria-label={`${t.walk}: ${place[locale] || place.en}`}>
+              onClick={(event) => { event.stopPropagation(); setActivePlace(place); }}
+              aria-label={`${place[locale] || place.en}`}>
               <span className="exploration-place-icon" aria-hidden="true">{place.icon}</span>
               <span className="exploration-place-title">{place[locale] || place.en}</span>
             </button>
           ))}
-          {tapMarker && <div className="exploration-tap-marker" style={{ left: tapMarker.x, top: tapMarker.y }} aria-hidden="true" />}
-          <div className={`exploration-avatar ${walking ? 'is-walking' : ''} face-${facing}`}
-            style={{
-              left: position.x, top: position.y, '--avatar-height': `${avatarHeight}px`,
-              '--walk-col': WALK_FRAME_POSITIONS[walkFrame], '--walk-row': WALK_DIRECTION_ROWS[facing],
-            }}
-            data-world-x={Math.round(position.x)} data-world-y={Math.round(position.y)}
-            data-facing={facing} data-walk-frame={walkFrame} aria-hidden="true">
-            <div className="exploration-avatar-shadow" />
-            <div className="exploration-avatar-sprite" style={{ backgroundImage: `url(${EXPLORER_WALK_SHEET})` }} />
-          </div>
         </div>
         <div className="exploration-vignette" aria-hidden="true" />
 
+        {building&&<div className="hangar-home-panel" role="dialog" aria-label={building}><button onClick={()=>setBuilding(null)}>Torna alla Home</button> {building==='hangar'?<ApprovedHangarPanel playerLevel={playerLevel}/>:building==='shop'?<ApprovedShopVillagePanel playerLevel={playerLevel}/>:<ApprovedArenaPanel playerLevel={playerLevel} modeActions={{normal:onOpenPvP,wagers:onOpenBetting}}/>}</div>}
         <header className="exploration-hud">
           <div className="exploration-hud-copy">
             <span className="exploration-eyebrow">✦ {t.area} ✦</span>
@@ -300,14 +183,15 @@ export default function ExplorationHome({
             <span className="exploration-goal">{t.goal}</span>
           </div>
           <div style={{display:'flex',gap:5,pointerEvents:'auto'}}>
+
             <HeliosCampaignMap locale={locale} onCampaign={()=>openAction('onOpenAdventure')}/>
             <button type="button" className="exploration-menu-button" onClick={() => setMenuOpen(true)} aria-label={t.menu}><span aria-hidden="true">☷</span></button>
           </div>
         </header>
 
         <div className="exploration-bottom-bar">
-          <div className="exploration-guide"><span className="exploration-guide-pulse" />{blockedTap ? t.blocked : t.guide}</div>
-          <button className="exploration-sector" type="button" onClick={() => travelTo(PLACES[2], PLACES[2])}>
+          <div className="exploration-guide"><span className="exploration-guide-pulse" />{locale==='it'?'Tocca un luogo':'Tap a location'}</div>
+          <button className="exploration-sector" type="button" onClick={() => setActivePlace(PLACES[2])}>
             ◈ {t.sector} {hasCompletedSector1 ? `${currentPlanetName} ${currentPlanetLevel}` : '1'}
           </button>
         </div>
@@ -380,4 +264,18 @@ export default function ExplorationHome({
       </div>
     </section>
   );
+}
+
+function CryptDoor({onOpen}){
+ const read=()=>approvedCryptView(readFleetInventory(),readShipCollection());
+ const [view,setView]=useState(read);
+ useEffect(()=>{
+  const refresh=()=>setView(read());
+  const remaining=view.stations.filter(s=>s.job).map(s=>s.remainingMs);
+  const timer=remaining.length?setTimeout(refresh,Math.min(...remaining)+50):null;
+  window.addEventListener('storage',refresh);window.addEventListener('eclissi-shop-changed',refresh);
+  return()=>{clearTimeout(timer);window.removeEventListener('storage',refresh);window.removeEventListener('eclissi-shop-changed',refresh);};
+ },[view]);
+ const lit=view.secretTerritoryUnlocked&&!view.portalRevealed;
+ return <button className={'crypt-exterior-building'+(lit?' crypt-sky-light':'')} aria-label={lit?'Segui il fascio della Cripta':'Cripta'} onClick={onOpen}><CryptExterior restored={view.stations.map(s=>s.restored)}/><span>Cripta</span></button>;
 }

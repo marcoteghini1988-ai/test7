@@ -18,8 +18,12 @@ if (new URLSearchParams(location.search).get('embedded') === '1' && window.paren
  const main=document.querySelector('main'), message=document.getElementById('message');
  const buildingByName={'Centro di comando':'album','Hangar':'hangar','Arena':'arena','Mercato':'shop','Centro sfide':'events','Museo':'crypt'};
  let pending=null;
- document.getElementById('enter').addEventListener('click',()=>{
+ document.getElementById('enter').addEventListener('click',event=>{
   pending=buildingByName[message.textContent.trim()]||null;
+  if(pending==='crypt'){
+   event.stopImmediatePropagation();pending=null;
+   window.parent.postMessage({type:'eclissi:open-building',building:'crypt'},location.origin);
+  }
  },true);
  new MutationObserver(()=>{
   if(!pending||!main.classList.contains('interior'))return;

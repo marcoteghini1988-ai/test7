@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {readdir, readFile, stat} from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const root = path.resolve('dist-release');
+const base = '/test7/';
+const limit = 1_000_000_000;
+const expectedRoot = process.env.VITE_ASSET_ROOT;
+assert.match(expectedRoot ?? '', /^https:\/\/raw\.githubusercontent\.com\/marcoteghini1988-ai\/test7\/[a-f0-9]{40}\/public\/assets\/$/);
+let bytes = 0, files = 0;
+async function count(dir) {
+  for (const entry of await readdir(dir, {withFileTypes:true})) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await count(full);
+    else {
+      assert(entry.isFile(), 'File speciale: '+full);
+      const info = await stat(full);
+      assert.equal(info.nlink, 1, 'Hard link: '+full);
+      bytes += info.size;
+      files++;
+    }
+  }
+}
+await count(root);
+assert(bytes < limit, 'Release oltre il limite: '+bytes);
+const html = await readFile(path.join(root,'index.html'),'utf8');
+assert(html.includes('Eclissi Stellare'));
+const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+assert(refs.some(p=>p.endsWith('.js')) && refs.some(p=>p.endsWith('.css')));
+let pinned = false;
+for (const ref of refs) {
+  assert(ref.startsWith(base) && !ref.includes('..'), ref);
+  const data = await readFile(path.join(root,ref.slice(base.length)));
+  if(ref.endsWith('.js')) pinned ||= data.includes(expectedRoot.slice(0,-1));
+}
+assert(pinned, 'Commit degli asset assente dal bundle');
+const {HOME_MODEL_FILES, HELIOS_FILES} = await import(pathToFileURL(path.resolve('scripts/copy-release-public.mjs')));
+const {RELEASE_MACHINE_FILES} = await import(pathToFileURL(path.resolve('src/overhaul/officialMachineModels.js')));
+for (const file of [...HOME_MODEL_FILES,...RELEASE_MACHINE_FILES]) {
+  const rel = path.join('world2475/assets',file);
+  const data = await readFile(path.join(root,rel));
+  assert(data.equals(await readFile(path.join('public',rel))), rel);
+  if(file.endsWith('.glb')) {
+    assert.equal(data.toString('ascii',0,4),'glTF',rel);
+    assert.equal(data.readUInt32LE(8),data.length,rel);
+  }
+}
+for (const name of HELIOS_FILES) assert((await stat(path.join(root,'world2475/scripts/overhaul',name))).size>0,name);
+console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');
