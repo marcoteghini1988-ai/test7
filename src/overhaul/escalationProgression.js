@@ -37,7 +37,6 @@ export function startApprovedEscalationAttempt(inventory,collection,supportColle
  const view=approvedEscalationView(inventory,collection,now),series=view.series.find(s=>s.id===seriesId);
  if(!view.unlocked||!series)return {ok:false,reason:'secret_locked',inventory};
  if(series.attempt?.status==='active')return {ok:true,inventory,attempt:series.attempt,resume:true};
- if(series.attempt?.status==='completed')return {ok:false,reason:'already_completed',inventory};
  const village=normalizeApprovedVillage(inventory.village,now),slots=approvedVillageView(inventory,now);
  if(slots.motherSlots!==3||slots.deckSlots!==3)return {ok:false,reason:'three_slots_required',inventory};
  const mothers=(collection?.loadout||[]).slice(0,3).map(id=>collection.cards?.find(c=>c.instanceId===id));
@@ -82,7 +81,8 @@ export function settleApprovedEscalationMatch(inventory,collection,seriesId,matc
  const destroyed=winner==='B'?[...a.destroyed,context.mother.instanceId]:[...a.destroyed],nextIndex=a.nextIndex+(winner==='A'?1:0);
  const completed=nextIndex===APPROVED_ESCALATION_RULES.encountersPerSeries,failed=destroyed.length===APPROVED_ESCALATION_RULES.motherCount;
  const status=completed?'completed':failed?'failed':'active',attempt={...a,destroyed,nextIndex,status,pending:null};
- const rewardCardId=completed?APPROVED_ESCALATION_SERIES[seriesId-1].rewardCardId:null;
+ const prize=APPROVED_ESCALATION_SERIES[seriesId-1].rewardCardId;
+ const rewardCardId=completed&&!(inventory.owned?.[prize]>0)?prize:null;
  return {ok:true,attempt,rewardCardId,inventory:{...inventory,owned:rewardCardId?{...inventory.owned,[rewardCardId]:Math.max(1,inventory.owned?.[rewardCardId]||0)}:inventory.owned,
   village:{...village,escalations:{...village.escalations,[seriesId]:attempt}}}};
 }
