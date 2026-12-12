@@ -415,7 +415,11 @@ function normalizeApprovedPlayerProgress(raw){
 }
 function normalizeApprovedCampaignEconomy(raw){
  const ids=value=>[...new Set((Array.isArray(value)?value:[]).filter(validMatchId))];
- return {firstWins:ids(raw?.firstWins).filter(id=>/^TEN-/.test(id)),settled:ids(raw?.settled).slice(-4000)};
+ const firstWins=ids(raw?.firstWins).filter(id=>/^TEN-/.test(id));
+ // In legacy saves first boss wins already paid the bonus. Keep those
+ // balances and do not award the same boss twice after the new rule.
+ const bossPerfectRewards=ids(Array.isArray(raw?.bossPerfectRewards)?raw.bossPerfectRewards:firstWins).filter(id=>/^TEN-BOSS-[A-Z]+$/.test(id));
+ return {firstWins,bossPerfectRewards,settled:ids(raw?.settled).slice(-4000)};
 }
 export function initializeApprovedPlayerProgress(inventory,legacyLevel=1,legacyXp=0,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now);
@@ -432,12 +436,14 @@ export function settleApprovedCampaignEconomy(inventory,entry,encounter,now=Date
  const village=normalizeApprovedVillage(inventory?.village,now),ledger=village.campaignEconomy;
  if(ledger.settled.includes(entry.matchId))return {ok:true,inventory,duplicate:true};
  const firstVictory=entry.winner==='A'&&!ledger.firstWins.includes(encounter.id);
- const reward=approvedCampaignBattleReward({order:encounter.order,sectorLevel:encounter.sectorLevel,boss:encounter.kind==='boss',winner:entry.winner,firstVictory,rounds:entry.rounds});
+ const boss=encounter.kind==='boss';
+ const firstPerfectBossVictory=boss&&entry.winner==='A'&&validStars(entry.stars)&&entry.stars.every(star=>star===true)&&!ledger.bossPerfectRewards.includes(encounter.id);
+ const reward=approvedCampaignBattleReward({order:encounter.order,sectorLevel:encounter.sectorLevel,boss,winner:entry.winner,firstVictory,firstPerfectBossVictory,rounds:entry.rounds});
  if(!reward)return {ok:false,reason:'invalid_reward',inventory};
  const playerProgress=advanceApprovedPlayerXp(village.playerProgress||{level:1,xp:0},reward.xp);
  const next={...inventory,credits:Math.min(1e9,(inventory.credits||0)+reward.credits),minerals:Math.min(1e9,(inventory.minerals||0)+reward.minerals),
   village:{...village,playerProgress,specialCurrency:Math.min(1e9,village.specialCurrency+reward.specialCurrency),
-   campaignEconomy:{firstWins:firstVictory?[...ledger.firstWins,encounter.id]:ledger.firstWins,settled:[...ledger.settled,entry.matchId].slice(-4000)}}};
+   campaignEconomy:{firstWins:firstVictory?[...ledger.firstWins,encounter.id]:ledger.firstWins,bossPerfectRewards:firstPerfectBossVictory?[...ledger.bossPerfectRewards,encounter.id]:ledger.bossPerfectRewards,settled:[...ledger.settled,entry.matchId].slice(-4000)}}};
  if(reward.bonusRepairs){const bonus=grantApprovedRepairBonus(next,'campaign-bonus:'+encounter.id,reward.bonusRepairs,now);return {ok:true,inventory:bonus.ok?bonus.inventory:next,reward,firstVictory};}
  return {ok:true,inventory:next,reward,firstVictory};
 }
