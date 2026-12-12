@@ -77,6 +77,9 @@ m.stone = solid(0xf2e5d1, .17, .55);
 export async function prepareSurfaces() {
   const atlas = await new T.ImageLoader().loadAsync(new URL('./helios-surfaces.webp', location.href).href);
   const tile = atlas.width / 3;
+  const limestone=await new T.TextureLoader().loadAsync('../../assets/city-2475/materials/limestone.jpg');
+  limestone.colorSpace=T.SRGBColorSpace;limestone.wrapS=limestone.wrapT=T.RepeatWrapping;
+  m.quarry=new T.MeshStandardMaterial({map:limestone,roughness:.96,metalness:.02});
   function tex(i) {
     const c = document.createElement('canvas');
     c.width = c.height = 416;
@@ -718,3 +721,74 @@ export function makeInterior(id, level) {
 }
 
 export const foundationStone = m.ivory;
+
+// Keep the village's authored surface atlas; vary its finish by architectural use.
+const finishes = new Map();
+function finish(key,base,tint,roughness,metalness){
+ if(!finishes.has(key)){
+  const mat=base.clone();mat.color.set(tint);mat.roughness=roughness;mat.metalness=metalness;mat.side=T.DoubleSide;finishes.set(key,mat);
+ }
+ return finishes.get(key);
+}
+export function surfaceForBuilding(name){
+ const n=name.toLowerCase().replaceAll('_',' ');
+ if(/gradino del vano/.test(n))return finish('gradini-ipogeo',m.quarry,0x86765e,.91,.06);
+ if(/pavimento interno incassato/.test(n))return finish('pavimento-ipogeo',m.quarry,0x534635,.94,.03);
+ if(/telaio interno bronzo/.test(n))return finish('bronzo-portale',m.brass,0xb98249,.63,.34);
+ if(/ingresso arretrato/.test(n))return finish('vano-ombra',m.dark,0x292821,.96,.02);
+ if(/l3 vetri serra colorati|l4 vetri lanterna/.test(n)){
+  const violet=n.startsWith('l3');
+  const glass=finish(violet?'serra-viola':'sala-ambra',m.dark,violet?0x6e3988:0xdea14e,.30,.16);
+  glass.emissive.setHex(violet?0x602582:0xb77e24);
+  glass.emissiveIntensity=violet?.25:.30;
+  glass.transparent=true;glass.opacity=violet?.66:.54;glass.depthWrite=false;
+  return glass;
+ }
+ if(/l3 telaio.*serra|l4 arredo/.test(n))return finish('infissi-mercato',m.gun,0xbb9253,.55,.24);
+ if(/copertura blu/.test(n))return finish('galleria-blu',m.slate,0x4178a0,.55,.25);
+ if(/volta blu/.test(n))return finish('galleria-pietra',m.ivory,0xcdba96,.87,.08);
+ if(/sala dorata|cupola dorata/.test(n))return finish('sala-oro',m.brass,0xf1c464,.56,.30);
+ if(/cinta contenimento/.test(n))return finish('mura-arena',m.quarry,0x898d90,.96,.02);
+ if(/gradinate/.test(n))return finish('arena-pietra',m.quarry,0xaaa69c,.96,.02);
+ if(/porta cripta interna/.test(n))return finish('porta-ipogeo',m.gun,0x504b42,.9,.08);
+ if(/cornice fascia|cornice aggetto|piedritto/.test(n))return finish('architrave-ipogeo',m.ivory,0x988674,.93,.04);
+ if(/corso roccioso/.test(n))return finish('strati-ipogeo',m.stone,0x776e62,.97,.02);
+ if(/scudo smalto/.test(n))return finish('arena-shield',m.navy,0x285486,.5,.22);
+ if(/orologio quadrante/.test(n))return finish('arena-dial',m.dark,0xe2c485,.74,.12);
+ if(/orologio lancette/.test(n))return finish('arena-hands',m.dark,0x263430,.68,.15);
+ if(/scudo fascia/.test(n))return finish('arena-shield-edge',m.brass,0xcfad65,.6,.23);
+ if(/^madre/.test(n))return finish('crypt-relief',m.dark,0xa38252,.73,.24);
+ if(/^(centrale|ala[12]) /.test(n)){
+  if(/muratura|officina$/.test(n)&&!/tetto/.test(n))return finish('hangar-limestone',m.light,0xcabca7,.86,.04);
+  if(/soglia$/.test(n))return finish('hangar-floor',m.slate,0x687379,.82,.18);
+  if(/fondo|arretrata/.test(n))return finish('hangar-back',m.shutter,0x514b45,.88,.08);
+  if(/carroponte|argano/.test(n))return finish('hangar-gantry',m.gun,0xb67b38,.76,.19);
+  if(/guida/.test(n))return finish('guide',m.gun,0xa2a9a7,.42,.32);
+  if(/trave|telaio/.test(n))return finish('hangar-steel',m.gun,0x99a7a8,.57,.32);
+ }
+ if(/gradinata ingresso|spalla scala|muro scala/.test(n))return finish('arena-entry-stone',m.ivory,0x81715b,.90,.04);
+ if(/gradinate/.test(n))return finish('arena-benches',m.stone,0x93816b,.91,.05);
+ if(/portico|galleria ovest/.test(n))return finish('market-arches',m.ivory,0xa38b67,.83,.08);
+ if(/portale ovest|portale est/.test(n))return finish('arena-portals',m.dark,0xa1845d,.82,.10);
+ if(/architrave fregio/.test(n))return finish('crypt-band',m.stone,0x756957,.94,.04);
+ if(/roccia|sommit/.test(n))return finish('crypt-rock',m.stone,0x746e63,.98,.02);
+ if(/merce bottiglie/.test(n))return finish('bottles',m.glass,0x4e9781,.26,.22);
+ if(/merce orci|merce scaffale/.test(n))return finish('pottery',m.stone,0xaf7856,.78,.04);
+ if(/tegola|frontone tribuna/.test(n))return finish('arena-teal',m.slate,0x3c8284,.57,.23);
+ if(/stemma|cornice padiglione/.test(n))return finish('emblem',m.brass,0xdfa756,.46,.54);
+ if(/gronda/.test(n))return finish('eaves',m.brass,0xd8a06b,.48,.48);
+ if(/tetto/.test(n))return finish('roof',m.slate,0x77848e,.62,.35);
+ if(/luce ambra|ottica/.test(n))return m.amber;
+ if(/vela|tenda/.test(n))return finish('canopy',m.light,0x116867,.88,.04);
+ if(/vetr|finestre|gemma/.test(n))return finish('windows',m.glass,0x63b8b9,.27,.40);
+ if(/carroponte|argano/.test(n))return finish('hoist',m.brass,0xf9bb45,.46,.46);
+ if(/trave|guida|telaio/.test(n))return finish('frames',m.gun,0x697579,.48,.52);
+ if(/fondo|arretrat/.test(n))return finish('interior',m.shutter,0x766952,.78,.12);
+ if(/madre|stipite|cornicione/.test(n))return finish('frieze',m.brass,0xddb272,.53,.46);
+ if(/banco|mensola/.test(n))return finish('store',m.stone,0x9b6d3d,.82,.08);
+ if(/terreno/.test(n))return finish('arena-ground',m.stone,0xac7a46,.99,0);
+ if(/roccia|strato/.test(n))return finish('rock',m.stone,0x8b897b,.98,0);
+ if(/gradina|muro scala|spalla scala/.test(n))return finish('seats',m.light,0xb6ab8d,.91,.02);
+ if(/soglia/.test(n))return finish('floor',m.slate,0xbcad90,.77,.16);
+ return finish('masonry',m.ivory,0xd5cbb5,.88,.06);
+}

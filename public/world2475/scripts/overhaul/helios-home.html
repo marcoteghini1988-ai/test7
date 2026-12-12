@@ -9,14 +9,18 @@
 #sheet img{clip-path:none}
 #mapDialog{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);margin:auto}
 #mapClose{min-height:44px}
-</style>
-<main><canvas id="view" aria-label="Cittadella tridimensionale"></canvas><header><div><small>Eclissi Stellare</small><h1 id="title">Cittadella</h1></div><nav><button id="mapOpen" type="button" aria-haspopup="dialog">Mappa</button> <a id="back">V8 ↗</a></nav></header><footer><p id="message" aria-live="polite">Caricamento della cittadella…</p><button id="enter" hidden>Entra</button> <button id="upgrade" hidden>Migliora</button> <button id="exit" hidden>Torna al villaggio</button><p id="demo" hidden>Ampliamento di prova · solo per questa visita</p></footer><dialog id="mapDialog" aria-label="Mappa delle dodici arene"><div id="sheet"><img id="mapArt" alt="Continente con le dodici arene numerate da I a XII"><canvas id="roller" aria-hidden="true"></canvas></div><button id="mapClose" type="button">Chiudi mappa</button></dialog></main>
+#cryptBeacon{position:absolute;transform:translate(-50%,-100%);width:28px;height:clamp(54px,12dvh,100px);padding:0;border:none;background:linear-gradient(to top,#fff9b4,#ffce60bb 42%,transparent);clip-path:polygon(0 0,100% 0,58% 100%,42% 100%);pointer-events:auto}</style>
+<main><canvas id="view" aria-label="Cittadella tridimensionale"></canvas><button id="cryptBeacon" hidden aria-label="Una luce misteriosa sopra la Cripta"></button><header><div><small>Eclissi Stellare</small><h1 id="title">Cittadella</h1></div><nav><button id="mapOpen" type="button" aria-haspopup="dialog">Mappa</button> <a id="back">V8 ↗</a></nav></header><footer><p id="message" aria-live="polite">Caricamento della cittadella…</p><button id="overview" hidden>Vista villaggio</button> <button id="enter" hidden>Entra</button> <button id="upgrade" hidden>Migliora</button> <button id="exit" hidden>Torna al villaggio</button><p id="demo" hidden>Ampliamento di prova · solo per questa visita</p></footer><dialog id="mapDialog" aria-label="Mappa delle dodici arene"><div id="sheet"><img id="mapArt" alt="Continente con le dodici arene numerate da I a XII"><canvas id="roller" aria-hidden="true"></canvas></div><button id="mapClose" type="button">Chiudi mappa</button></dialog></main>
 <script>
 /* Same authored city, embedded by the real game Home; no new scene copy. */
 if (new URLSearchParams(location.search).get('embedded') === '1' && window.parent !== window) {
  document.body.classList.add('official-embedded');
  const main=document.querySelector('main'), message=document.getElementById('message');
- const buildingByName={'Centro di comando':'album','Hangar':'hangar','Arena':'arena','Mercato':'shop','Centro sfide':'events','Museo':'crypt'};
+ const dialog=document.querySelector('#mapDialog'),archive=document.createElement('button');
+ archive.type='button';archive.textContent='Archivio mappe e diario';dialog.append(archive);
+ archive.onclick=()=>{document.getElementById('mapClose').click();window.parent.postMessage({type:'eclissi:open-building',building:'maps'},location.origin);};
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===window.parent&&e.data?.type==='eclissi:open-map')document.getElementById('mapOpen').click();});
+ const buildingByName={'Centro di comando':'album','Hangar':'hangar','Arena':'arena','Mercato':'shop','Centro sfide':'events','Cripta':'crypt'};
  let pending=null;
  document.getElementById('enter').addEventListener('click',event=>{
   pending=buildingByName[message.textContent.trim()]||null;

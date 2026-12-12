@@ -7266,40 +7266,10 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        showVillageCrypt ? <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang} onExitCrypt={()=>setShowVillageCrypt(false)}/> : <HomeScreen
-          playerLevel={level} onOpenCrypt={()=>setShowVillageCrypt(true)}
-          locale={lang}
-          nickname={nickname}
-          level={level}
-          maxPlayerHp={maxPlayerHp}
-          selectedDeck={selectedDeck}
-          currentDeckObj={currentDeckObj}
-          maxUnlockedPlanet={maxUnlockedPlanet}
-          currentPlanetLevel={currentPlanetLevel}
-          currentPlanetName={currentPlanetName}
-          hasCompletedSector1={hasCompletedSector1}
-          handleQuickResumeRadar={handleQuickResumeRadar}
-          currentGlobalAdventureSector={currentGlobalAdventureSector}
-          dailyData={dailyData}
-          dailyCountdown={dailyCountdown}
-          onOpenDailyModal={() => setShowDailyModal(true)}
-          onOpenLoadout={() => setShowPersonalLoadout(true)}
-          onOpenShop={() => {
-            setShopOpenedFromLoadout(false);
-            setUnifiedShopDefaultTab('decks');
-            setShowUnifiedShop(true);
-          }}
-          onOpenLeaderboard={() => setShowLeaderboardModal(true)}
-          onOpenBounties={() => setShowBountiesModal(true)}
-          onOpenRules={() => setShowRulesModal(true)}
-          onOpenSettings={() => setShowSettingsModal(true)}
-          onOpenAdventure={() => setStep('adv')}
-          onOpenBetting={() => setPendingBetTier(1)}
-          onOpenPvP={() => setShowPvPChannelModal(true)}
-                    trophies={trophies}
-          dailyBountiesState={dailyBountiesState}
-          triggerPopup={triggerPopup}
-        />
+        <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang}
+          onOpenCampaign={()=>setStep('adv')} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}
+          onOpenShop={()=>{setShopOpenedFromLoadout(false);setUnifiedShopDefaultTab('decks');setShowUnifiedShop(true);}}
+          modeActions={{normal:()=>setShowPvPChannelModal(true),wagers:()=>setPendingBetTier(1)}}/>
       )}
 
 
