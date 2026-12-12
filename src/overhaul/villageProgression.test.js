@@ -5,7 +5,7 @@ import {approvedBuildingUpgradeMinutes,approvedShopRarityForLevel,VILLAGE_UPGRAD
 import {createFleetInventory,writeFleetInventory,readFleetInventory,purchaseApprovedVillageUpgrade,saveApprovedDailyMissionResult,redeemApprovedDailyMission,saveApprovedMotherBattleResult,redeemApprovedRepairUnit} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,selectApprovedDeckSlot,approvedBattleDeck} from '../fleetNext/nextDeckLoadout.js';
 import {grantStarterDeck} from './starterDecks.js';
-import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost,startApprovedMachineEvolution} from './progressionBalance.js';
+import {approvedCampaignBattleReward,advanceApprovedPlayerXp,playerXpThresholdForLevel,approvedMineralConversionCost,startApprovedMachineEvolution,quoteApprovedNormalPvpReward} from './progressionBalance.js';
 import {APPROVED_TERRITORY_LAYOUTS,approvedCampaignAtlas,canStartApprovedCampaignEncounter} from './territoryNavigation.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal,APPROVED_CRYPT_RESTORATION_CANDIDATES,APPROVED_CRYPT_RESTORATION_HOURS} from './cryptProgression.js';
 import {APPROVED_ESCALATION_SERIES,APPROVED_ESCALATION_REWARD_IDS,approvedEscalationView,startApprovedEscalationAttempt,reserveApprovedEscalationMatch,approvedEscalationBattleContext,settleApprovedEscalationMatch} from './escalationProgression.js';
@@ -734,6 +734,16 @@ test('Campaign Mineral pays for the actual Crypt and basic facilities with an ev
  assert.deepEqual([earned,crypt,facilities,earned-crypt-facilities],[500,272,190,38]);
  assert.ok(earned-crypt-facilities>=approvedMineralConversionCost('mother','Rara')+approvedMineralConversionCost('mother','Epica'));
  assert.equal(crypt+facilities+sumTrack('arena')-earned,32,'optional competitive upgrades may draw on side rewards');
+});
+
+test('Normal PvP rewards accumulate by stars and never pay the rare offer currency',()=>{
+ const demo={credits:15,buildingMaterials:4,minerals:2};
+ assert.deepEqual(quoteApprovedNormalPvpReward({won:false,stars:0},demo),{credits:0,buildingMaterials:0,minerals:0});
+ assert.deepEqual(quoteApprovedNormalPvpReward({won:true,stars:1},demo),{credits:15,buildingMaterials:0,minerals:0});
+ assert.deepEqual(quoteApprovedNormalPvpReward({won:true,stars:2},demo),{credits:15,buildingMaterials:4,minerals:0});
+ assert.deepEqual(quoteApprovedNormalPvpReward({won:true,stars:3},demo),demo);
+ assert.equal(quoteApprovedNormalPvpReward({won:false,stars:3},demo),null);
+ assert.equal(quoteApprovedNormalPvpReward({won:true,stars:3}),null);
 });
 
 test('Pack prices preserve a discount for randomness and fit the first-victory Credit budget',()=>{
