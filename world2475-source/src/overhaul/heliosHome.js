@@ -78,10 +78,12 @@ scene.add(sun);
 const fill = new T.DirectionalLight(0xc8ebff, 1.3);
 fill.position.set(10, 15, 25);
 scene.add(fill);
+let overviewY = 0;
 function outsideCamera() {
   camera.near=.1;camera.zoom = 1;
   camera.position.set(0, 25, 66);
   camera.lookAt(0, 0, 0);
+  camera.translateY(overviewY);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
 }
@@ -311,13 +313,45 @@ function select(site) {
   }else outsideCamera();
   $('overview').hidden=!site;
   dirty=true;
-  $('message').textContent = site?.name || 'Tocca un edificio';
+  $('message').textContent = site?.name || (camera.top < 160 / 9 ? 'Scorri il villaggio · Tocca un edificio' : 'Tocca un edificio');
   $('enter').hidden = !site;
   $('upgrade').hidden = !BUILDING_PLANS[site?.id]?.[levels[site?.id]];
   $('demo').hidden = $('upgrade').hidden;
 }
 $('overview').onclick=()=>select(null);
+// Wide screens look through a shorter window onto the same valley.
+function panOverview(pixels) {
+  if (phase !== 'outside' || selected || camera.top >= 160 / 9) return;
+  const limit = 160 / 9 - camera.top;
+  overviewY = T.MathUtils.clamp(overviewY + pixels * 2 * camera.top / canvas.clientHeight, -limit, limit);
+  outsideCamera();
+  dirty = true;
+}
+let gesture = null;
+canvas.style.touchAction = 'none';
+canvas.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  gesture = {id:e.pointerId, start:e.clientY, last:e.clientY, moved:false};
+  canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove = e => {
+  if (gesture?.id !== e.pointerId || selected || camera.top >= 160 / 9) return;
+  if (!gesture.moved && Math.abs(e.clientY - gesture.start) < 6) return;
+  gesture.moved = true;
+  panOverview(e.clientY - gesture.last);
+  gesture.last = e.clientY;
+};
+canvas.onpointercancel = () => { gesture = null; };
+canvas.addEventListener('wheel', e => {
+  if (selected || phase !== 'outside' || camera.top >= 160 / 9) return;
+  e.preventDefault();
+  panOverview(-e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1));
+}, {passive:false});
 canvas.onpointerup = e => {
+  if (gesture?.id !== e.pointerId) return;
+  const moved = gesture.moved;
+  gesture = null;
+  if (moved) return;
   if (phase !== 'outside') return;
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new T.Vector2(2 * (e.clientX - r.left) / r.width - 1, 1 - 2 * (e.clientY - r.top) / r.height), camera);
@@ -375,7 +409,20 @@ $('exit').onclick = () => {
   dirty = true;
 };
 new ResizeObserver(() => {
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const aspect = width / height;
+  const halfHeight = Math.min(160 / 9, 10 / aspect);
+  camera.top = halfHeight;
+  camera.bottom = -halfHeight;
+  overviewY = T.MathUtils.clamp(overviewY, halfHeight - 160 / 9, 160 / 9 - halfHeight);
+  camera.left = -halfHeight * aspect;
+  camera.right = halfHeight * aspect;
+  camera.updateProjectionMatrix();
+  hangarCamera.aspect = aspect;
+  hangarCamera.updateProjectionMatrix();
+  renderer.setSize(width, height, false);
+  if (phase === 'outside') select(selected);
   dirty = true;
 }).observe(canvas);
 select(null);
