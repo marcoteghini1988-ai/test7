@@ -816,6 +816,41 @@ test('Shop decks are 12 distinct tactical player configurations, no NPC deck can
  assert.ok(saveApprovedDeckSlot(buy.inventory,0,[...deck.cards]).ok);
 });
 
+test('Ready-deck prices honor actual missing singles for every starter and preserve free preparation',()=>{
+ const empty={...funded(),credits:100000,owned:{}},decks=approvedShopDecks();
+ const getRarity=id=>OFFICIAL_CARD_CATALOG.find(c=>c.id===id).rarita;
+ const quote=(inv,d)=>quoteApprovedShopDeck(inv,d.id,'Leggendaria');
+ assert.equal(quote(empty,decks.find(d=>d.rarityCap==='Comune')).price,1150);
+ for(const starterId of ['balanced','offensive','defensive']){
+  const starter=grantStarterDeck(empty,starterId,{motherId:'trailforge'});
+  assert.ok(starter.ok,starter.reason);const inv=starter.inventory;
+  const prices=[];
+  for(const d of decks){
+   const quoted=quote(inv,d);
+   assert.ok(quoted.ok,quoted.reason);
+   const left={...inv.owned},missing=[];
+   for(const id of d.cards)if(left[id]>0)left[id]--;else missing.push(id);
+   const singles=missing.reduce((total,id)=>total+NEXT_CARD_COSTS[getRarity(id)],0);
+   assert.equal(quoted.missingCount,missing.length);
+   assert.ok(quoted.price<=singles*.9);
+   if(missing.length){
+    const id=missing[0];
+    const richer={...inv,owned:{...inv.owned,[id]:(inv.owned[id]||0)+1}};
+    assert.ok(quote(richer,d).price<=quoted.price);
+   }
+   assert.equal(quote(quoted.inventory,d).price,0);
+   if(d.rarityCap==='Comune')prices.push(quoted.price);
+  }
+  console.log('Common ready-deck prices for '+starterId+': '+prices.join(', '));
+ }
+ const legendaryDeck=decks.find(d=>d.cards.some(id=>getRarity(id)==='Leggendaria'));
+ assert.ok(legendaryDeck);
+ const last=legendaryDeck.cards.find(id=>getRarity(id)==='Leggendaria');
+ const full=quote(empty,legendaryDeck).inventory;
+ const oneMissing={...full,owned:{...full.owned,[last]:full.owned[last]-1}};
+ assert.equal(quote(oneMissing,legendaryDeck).price,395);
+});
+
 test('Crypt acceleration is priced for long work without touching timers or handing out an immediate full skip',()=>{
  const now=1000,element=APPROVED_TEN_GUARDIAN_ROSTER.at(-1).element;
  const make=(hours,specialCurrency)=>({...funded(),village:{specialCurrency,cryptStations:{
