@@ -621,7 +621,23 @@ test('All three Escalations unlock together with seven progressive encounters an
  assert.equal(approvedEscalationView(current,collection,now).series[0].attempt.status,'completed');
  const reward=APPROVED_ESCALATION_SERIES[0].rewardCardId;assert.equal(current.owned[reward],1);
  assert.equal(approvedRepairView(current,now).units,4);assert.equal(Object.keys(approvedRepairView(current,now).jobs).length,0);
- assert.equal(startApprovedEscalationAttempt(current,collection,support,1,now).reason,'already_completed');
+ writeFleetInventory(current,s);
+ const replay=startApprovedEscalationAttempt(readFleetInventory(s),collection,support,1,now+1000);
+ assert.ok(replay.ok,replay.reason);
+ assert.equal(replay.attempt.nextIndex,0);
+ assert.deepEqual(replay.attempt.destroyed,[]);
+ assert.equal(replay.inventory.owned[reward],1);
+ current=replay.inventory;
+ for(let i=0;i<7;i++){
+  const t=now+1000+i;
+  const next=reserveApprovedEscalationMatch(current,collection,1,replay.attempt.mothers[0].instanceId,0,500+i,t);
+  assert.ok(next.ok,next.reason);
+  const completed=settleApprovedEscalationMatch(next.inventory,collection,1,next.pending.id,'A',t);
+  assert.ok(completed.ok,completed.reason);assert.equal(completed.rewardCardId,null);
+  current=completed.inventory;
+ }
+ assert.equal(approvedEscalationView(current,collection,now+2000).series[0].attempt.status,'completed');
+ assert.equal(current.owned[reward],1);
  const decks=current.village.savedDecks.map(d=>[...d]);decks[0][0]=reward;
  assert.equal(startApprovedEscalationAttempt({...current,village:{...current.village,savedDecks:decks}},collection,support,2,now).reason,'three_legal_decks_without_reward_cards');
  writeFleetInventory(current,s);assert.equal(readFleetInventory(s).owned[reward],1);
