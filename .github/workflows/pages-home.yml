@@ -1,13 +1,20 @@
 name: Home ufficiale su Pages
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-home.yml']
 permissions: {}
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7'
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'fab7a4076c7ab1838fc2134aad23de6ecdda1728' &&
+      github.event.head_commit.message == 'Pubblica Helios a tutto schermo [pages-fab7a407]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
