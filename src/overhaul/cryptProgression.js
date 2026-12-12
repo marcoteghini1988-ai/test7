@@ -16,10 +16,11 @@ export function approvedCryptView(inventory,collection,now=Date.now()){
   return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned}];
  }));
  const progress=approvedCryptProgress(records);
- return {...progress,portalRevealed:progress.secretTerritoryUnlocked&&village.cryptPortalRevealed,
+ const restoredCount=Object.values(records).filter(station=>station.restored).length;
+ return {...progress,restoredCount,portalRevealed:progress.secretTerritoryUnlocked&&village.cryptPortalRevealed,
   stations:progress.stations.map((station,i)=>{
    const guardian=APPROVED_TEN_GUARDIAN_ROSTER[i],record=records[station.element];
-   return {...station,guardian,owned:record.owned,job:record.job,remainingMs:record.job?Math.max(0,record.job.readyAt-now):0,
+   return {...station,restored:record.restored,guardian,owned:record.owned,job:record.job,remainingMs:record.job?Math.max(0,record.job.readyAt-now):0,
     plan:APPROVED_CRYPT_RESTORATION_CANDIDATES[i]};
   })};
 }

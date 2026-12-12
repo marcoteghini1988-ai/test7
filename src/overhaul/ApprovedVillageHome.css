@@ -8,3 +8,5 @@
 .approved-village-panel{position:absolute;inset:5px;z-index:7;background:#081522f5;color:#fff5e1;border:1px solid #967e50;border-radius:7px;display:flex;flex-direction:column}
 .approved-village-panel-head{display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #967e50}.approved-village-panel-scroll{padding:8px;flex:1;min-height:0;overflow:auto}
 .approved-village-panel button:disabled{opacity:.55;cursor:default}
+
+.approved-village-panel h2,.approved-village-panel h3,.approved-village-panel h4{color:#fff5e1}

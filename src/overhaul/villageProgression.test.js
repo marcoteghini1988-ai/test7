@@ -25,7 +25,7 @@ const done=(inventory,id,now=1000)=>{
  return {...started.inventory,village:approvedVillageView(started.inventory,ready).village};
 };
 test('Five approved levels, no avatar logic or accidental slot coupling',()=>{
- assert.deepEqual(Object.fromEntries(Object.entries(APPROVED_VILLAGE_TRACKS).map(([k,v])=>[k,v.max])),{arena:4,shop:4,hangar:3,deckSlots:3,motherSlots:3});
+ assert.deepEqual(Object.fromEntries(Object.entries(APPROVED_VILLAGE_TRACKS).map(([k,v])=>[k,v.max])),{arena:4,shop:5,hangar:3,deckSlots:3,motherSlots:3});
  const v=approvedVillageView(funded(),1000);assert.equal(v.shopRarity,'Comune');assert.equal(v.supportBays,0);
  assert.equal(v.deckSlots,1);assert.equal(v.motherSlots,1);assert.deepEqual(v.arenaModes,['normal']);
 });
@@ -998,4 +998,12 @@ test('Campaign stays recoverable after optional mineral spending without credit 
  const placed=placeApprovedCryptMother(start.inventory,collection,second.element,start.inventory.village.cryptStations[second.element].job.readyAt);
  assert.ok(placed.ok);assert.equal(placed.inventory.minerals,0);
  assert.equal(approvedCampaignAtlas(collection,placed.inventory)[2].unlocked,true);
+});
+
+test('A Shop 4 il banco è il prossimo servizio e non viene acquistato senza preventivo',()=>{
+ const saved={...funded(),village:{tracks:{shop:{level:4,job:null}}}};
+ assert.equal(approvedVillageView(saved).shopRarity,'Leggendaria');
+ assert.equal(approvedVillageUpgradeOffer(saved,'shop',99).reason,'balance_pending');
+ assert.equal(startApprovedVillageUpgrade(saved,'shop',99).ok,false);
+ assert.equal(approvedBuildingUpgradeMinutes(5),1440);
 });

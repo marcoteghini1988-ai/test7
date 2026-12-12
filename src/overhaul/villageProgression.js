@@ -4,7 +4,7 @@ import {SHIP_RARITIES,APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRec
 // Numeric requirements are candidates until the final economy balance.
 export const APPROVED_VILLAGE_TRACKS=Object.freeze({
  arena:Object.freeze({max:4,labels:['PvP normale','Sfide a puntata','PvP Arene + Sfida del Giorno','PvP Elite']}),
- shop:Object.freeze({max:4,labels:['Comune','Rara','Epica','Leggendaria']}),
+ shop:Object.freeze({max:5,labels:['Comune','Rara','Epica','Leggendaria','Banco scambi']}),
  hangar:Object.freeze({max:3,labels:['Postazione Madre','Primo Supporto','Secondo Supporto']}),
  deckSlots:Object.freeze({max:3,labels:['1 mazzo','2 mazzi','3 mazzi']}),
  motherSlots:Object.freeze({max:3,labels:['1 Madre','2 Madri','3 Madri']})

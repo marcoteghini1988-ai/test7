@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus,quoteApprovedAcceleration} from './villageProgression.js';
+import {APPROVED_DUPLICATE_EXCHANGE_RECIPES} from './progressionCatalog.js';
+import {approvedBuildingUpgradeMinutes,APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus,quoteApprovedAcceleration} from './villageProgression.js';
 import {readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit,redeemApprovedAcceleration} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
@@ -35,7 +36,7 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  if(!t||!def)return null;
  return <section aria-label={'Potenziamento '+trackNames[track]}>
   <h3>{trackNames[track]} · {t.level}/{def.max}</h3><p>{def.labels[t.level-1]}</p>
-  {t.job?<><p role="status">Lavorazione · livello {t.job.target} · {duration(t.job.readyAt-now)}</p><ApprovedAccelerationButton kind="upgrade" id={track}/></>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale · {offer.plan.minutes%60===0?offer.plan.minutes/60+' ore':offer.plan.minutes+' min'}</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{text[offer.reason]||offer.reason}</p>}
+  {t.job?<><p role="status">Lavorazione · livello {t.job.target} · {duration(t.job.readyAt-now)}</p><ApprovedAccelerationButton kind="upgrade" id={track}/></>:offer.plan?<><p>Livello {offer.plan.target} · {def.labels[offer.plan.target-1]}</p><p>Richiede livello giocatore {offer.plan.xpLevel}, {offer.plan.minerals} Minerale (costo provvisorio) · {offer.plan.minutes%60===0?offer.plan.minutes/60+' ore':offer.plan.minutes+' min'}</p><button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?'Lavorazione avviata':text[result.reason]||result.reason);if(result.ok)changed();}}>MIGLIORA</button>{!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{offer.reason==='balance_pending'&&track==='shop'&&t.level===4&&<>Livello 5 · Banco scambi · {approvedBuildingUpgradeMinutes(5)/60} ore · </>}{text[offer.reason]||offer.reason}</p>}
   {message&&<small role="status">{message}</small>}
  </section>;
 }
@@ -82,7 +83,7 @@ export function ApprovedHangarPanel({playerLevel=1}){
 }
 export function ApprovedShopVillagePanel({playerLevel=1}){
  const {view}=useApprovedVillageInventory();
- return <section aria-label="Shop"><h2>Shop · {view.shopRarity}</h2><VillageUpgradeControl track="shop" playerLevel={playerLevel}/><ShipShopPanel approvedCampaign shopRarity={view.shopRarity}/></section>;
+ return <section aria-label="Shop"><h2>Shop · {view.shopRarity}</h2><VillageUpgradeControl track="shop" playerLevel={playerLevel}/> {view.shopLevel===5&&<section aria-label="Banco scambi"><h3>Banco scambi</h3><p>Ricette per i doppioni liberi</p>{Object.entries(APPROVED_DUPLICATE_EXCHANGE_RECIPES).map(([rarity,recipe])=><p key={rarity}>{rarity} · {Object.entries(recipe).map(([r,n])=>n+' '+r).join(' + ')}</p>)}<p>Criterio di estrazione da definire.</p></section>}<ShipShopPanel approvedCampaign shopRarity={view.shopRarity}/></section>;
 }
 const modeLabels={normal:'PvP normale',wagers:'Sfide a puntata',arenas:'PvP Arene',daily:'Sfida del Giorno',elite:'PvP Elite'};
 export function ApprovedArenaPanel({playerLevel=1,modeActions={}}){
