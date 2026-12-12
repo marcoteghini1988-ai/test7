@@ -680,7 +680,12 @@ test('Candidate full campaign XP and mineral progression covers mandatory Crypt 
  }
  assert.ok(progress.level>=32);
  assert.ok(minerals>APPROVED_CRYPT_RESTORATION_CANDIDATES.reduce((n,p)=>n+p.minerals,0));
- assert.ok(credits>0&&special>0&&bonus>0);
+ assert.ok(credits>0&&bonus>0);
+ assert.equal(special,0,'Ordinary campaign wins do not pay rare currency');
+ const allPerfect=Array.from({length:10},(_,i)=>approvedCampaignBattleReward({
+  order:i+1,sectorLevel:10,boss:true,winner:'A',firstPerfectBossVictory:true
+ })).reduce((sum,r)=>sum+r.specialCurrency,0);
+ assert.equal(allPerfect,18);
  const inv=funded(),initialized=initializeApprovedPlayerProgress(inv,8,50);
  assert.equal(approvedPlayerProgressView(initialized.inventory).level,8);
  assert.equal(approvedPlayerProgressView(initialized.inventory).xp,50);
