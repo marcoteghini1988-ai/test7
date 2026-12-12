@@ -288,6 +288,8 @@ Le decisioni sopra sono approvate e documentate su main, non dichiarate già imp
 
 ## Lista lavori rinviati — grafica e collaudo
 
+Prima di produrre grafica per Trailforge leggere la [scheda obbligatoria di riferimenti, metodo e visuale](riferimenti-carte/trailforge/README.md). Non spendere limiti senza prima aver verificato il criterio e mostrare la prova all’autore prima di qualsiasi inserimento ufficiale.
+
 Nessuna data o automazione: riprendere manualmente quando Marco lo decide. Non confondere con funzionalità già pubblicate.
 
 - [ ] Event Horizon: illustrazione originale e fronte HD Leggendaria IT/EN, modello GLB fedele, due effetti originali e collaudo in plancia.
