@@ -901,6 +901,29 @@ test('Approved mineral conversion uses affordable mineral candidates, not old cr
  assert.match(support,/approvedMineralConversionCost\('support',quote.to\)/);
 });
 
+test('Rare currency needs one genuine three-star Guardian victory and pays once, even after reopening',()=>{
+ const now=Date.now(),guardian=APPROVED_TEN_GUARDIAN_ROSTER[0];
+ const boss={...guardian,id:guardian.bossEncounterId,kind:'boss',sectorLevel:10};
+ const award=(inv,matchId,stars,winner='A')=>settleApprovedCampaignEconomy(inv,{
+  matchId,encounterId:boss.id,enemyMotherId:boss.motherId,winner,stars,rounds:8
+ },boss,now);
+ const a=award(funded(),'guardian-a',[true,true,false]);
+ assert.ok(a.ok&&a.firstVictory);assert.equal(a.reward.specialCurrency,0);assert.ok(a.reward.credits>0&&a.reward.minerals>0);
+ const b=award(a.inventory,'guardian-b',[true,false,true]);
+ assert.ok(b.ok);assert.equal(b.reward.specialCurrency,0);
+ const loss=award(b.inventory,'guardian-loss',[true,true,true],'B');
+ assert.ok(loss.ok);assert.equal(loss.reward.specialCurrency,0);
+ const c=award(loss.inventory,'guardian-c',[true,true,true]);
+ assert.ok(c.ok);assert.equal(c.firstVictory,false);assert.equal(c.reward.specialCurrency,1);
+ const s=storage();writeFleetInventory(c.inventory,s);
+ const reopened=readFleetInventory(s);
+ assert.equal(reopened.village.specialCurrency,1);
+ assert.equal(award(reopened,'guardian-c',[true,true,true]).duplicate,true);
+ assert.equal(award(reopened,'guardian-d',[true,true,true]).reward.specialCurrency,0);
+ const legacy={...reopened,village:{...reopened.village,campaignEconomy:{firstWins:[boss.id],settled:[]}}};
+ assert.equal(award(legacy,'guardian-legacy',[true,true,true]).reward.specialCurrency,0);
+});
+
 test('Campaign stays recoverable after optional mineral spending without credit conversion or an earmark',()=>{
  const now=Date.now(),first=APPROVED_TEN_GUARDIAN_ROSTER[0],second=APPROVED_TEN_GUARDIAN_ROSTER[1];
  const collection={cards:[],approvedGuardianClaims:[],approvedEncounterBestStars:{}};
