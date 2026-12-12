@@ -37,7 +37,7 @@ export function advanceApprovedPlayerXp(progress,earned){
  if(level===APPROVED_PLAYER_MAX_LEVEL)xp=Math.min(xp,playerXpThresholdForLevel(level));
  return {level,xp};
 }
-export function approvedCampaignBattleReward({order,sectorLevel,boss=false,winner,firstVictory=false,rounds=1}={}){
+export function approvedCampaignBattleReward({order,sectorLevel,boss=false,winner,firstVictory=false,firstPerfectBossVictory=false,rounds=1}={}){
  if(!Number.isInteger(order)||order<1||order>10||!Number.isInteger(sectorLevel)||sectorLevel<1||sectorLevel>10||!['A','B'].includes(winner))return null;
  const played=Math.max(1,Math.min(20,Math.floor(Number(rounds)||1)));
  if(winner==='B')return {xp:Math.max(5,Math.min(12,played)),credits:0,minerals:0,specialCurrency:0,bonusRepairs:0};
@@ -45,7 +45,7 @@ export function approvedCampaignBattleReward({order,sectorLevel,boss=false,winne
  return {xp:firstVictory?firstXp:Math.floor(firstXp*.2),
   credits:progressionBattleCredits({mode:'campaign',winner:'A',rounds:played,firstVictory,sector:(order-1)*10+sectorLevel,boss}),
   minerals:firstVictory?3+Math.floor((order-1)/2):0,
-  specialCurrency:firstVictory&&boss?1+Math.floor((order-1)/4):0,
+  specialCurrency:firstPerfectBossVictory&&boss?1+Math.floor((order-1)/4):0,
   bonusRepairs:firstVictory&&boss&&[3,6,9].includes(order)?1:0};
 }
 
