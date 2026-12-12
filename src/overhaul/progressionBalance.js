@@ -81,3 +81,18 @@ export function normalizeApprovedShopPackPurchases(raw,now=Date.now()){
  const counts=Object.fromEntries(Object.entries(raw.counts).filter(([id,n])=>/^shop-pack-[a-z0-9-]{1,48}$/.test(id)&&n===1));
  return {day,counts};
 }
+
+// Local reward rule for the future authoritative Normal PvP settlement.
+// No amounts are defaulted until the economy values are agreed.
+export const APPROVED_NORMAL_PVP_STAR_CURRENCIES=Object.freeze(['credits','buildingMaterials','minerals']);
+export function quoteApprovedNormalPvpReward({won,stars}={},amounts){
+ if(typeof won!=='boolean'||!Number.isInteger(stars)||stars<0||stars>3||(won?stars===0:stars!==0))return null;
+ const result={credits:0,buildingMaterials:0,minerals:0};
+ if(!won)return result;
+ for(const currency of APPROVED_NORMAL_PVP_STAR_CURRENCIES.slice(0,stars)){
+  const amount=amounts?.[currency];
+  if(!Number.isSafeInteger(amount)||amount<1)return null;
+  result[currency]=amount;
+ }
+ return result;
+}
