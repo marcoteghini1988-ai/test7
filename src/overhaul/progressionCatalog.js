@@ -363,7 +363,11 @@ export function quoteApprovedShopDeck(inventory,deckId,shopRarity){
  const counts=Object.fromEntries([...new Set(deck.cards)].map(id=>[id,deck.cards.filter(x=>x===id).length]));
  const missing=Object.fromEntries(Object.entries(counts).map(([id,n])=>[id,Math.max(0,n-(inventory.owned?.[id]||0))]).filter(([,n])=>n));
  const slots=Object.entries(missing).flatMap(([id,n])=>Array(n).fill(OFFICIAL_CARD_BY_ID[id].rarita));
- const price=Math.round(packVirtualPrice(slots)*.9/5)*5;
+ // Preserve affordable existing starters while making a ready deck always
+ // preferable to paying the full selectable single-card price for its gaps.
+ const historical=Math.round(packVirtualPrice(slots)*.9/5)*5;
+ const singles=slots.reduce((sum,r)=>sum+NEXT_CARD_COSTS[r],0);
+ const price=Math.min(historical,Math.floor(singles*.9/5)*5);
  if((inventory.credits||0)<price)return {ok:false,reason:'Crediti insufficienti',price,deck,missingCount:slots.length,inventory};
  const owned={...inventory.owned};
  for(const [id,n] of Object.entries(missing))owned[id]=(owned[id]||0)+n;
