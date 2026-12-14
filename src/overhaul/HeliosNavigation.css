@@ -1,0 +1,13 @@
+.helios-tools{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:2px;padding:0 8px;color:#fff5da;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.helios-tools .helios-wallet{margin-right:auto}
+.helios-tools button[type=button]{display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;box-shadow:none;background:transparent;cursor:pointer}
+.helios-tools button img{width:30px;height:26px;filter:drop-shadow(0 1px 1px #101b23)}
+.crypt-tools{position:absolute;right:5px;top:4px;z-index:4}
+.crypt-tools .helios-tools{padding:0}
+.helios-consult{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,560px);max-height:85dvh;overflow:hidden;padding:0;background:#101f27;color:#eee8d8;border:1px solid #776c52;font:15px/1.4 system-ui,sans-serif}
+.helios-consult[open]{display:flex;flex-direction:column}
+.helios-consult::backdrop{background:#06141cc4}
+.helios-consult header{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;flex:none}
+.helios-consult-content{overflow:auto;padding:0 14px 14px;overscroll-behavior:contain}
+.helios-consult button{min-height:36px;color:inherit;background:#20353d;border:1px solid #726b54;padding:4px 9px}
+@media(max-width:420px){.crypt-tools{top:48px}}

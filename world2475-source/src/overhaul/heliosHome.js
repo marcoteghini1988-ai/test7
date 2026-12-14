@@ -1,3 +1,4 @@
+import {approvedDailyMissionView} from '../../../src/overhaul/villageProgression.js';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {surfaceForBuilding} from './heliosArchitecture.js';
@@ -115,118 +116,52 @@ function place(root, u, v, width, yaw) {
   city.add(root);
   root.updateMatrixWorld(true);
 }
-const newModels={hangar:'hangar',arena:'arena',shop:'shop',museum:'esterno'};
-const kit=new GLTFLoader(),modelRoot='../../assets/cripta-approvata/';
 let villageState={tracks:{},restored:[true]};
+const artWidths={command:408,hangar:439,arena:518,shop:427,challenges:210,museum:561};
+const maximum={hangar:3,shop:5,arena:4};
 function refreshState(){
- for(const site of sites){
-  const track=villageState.tracks[site.id]||{level:1};
-  site.model?.traverse(o=>{
-   const tier=/^L([1-5])/.exec(o.name),wing=/^Ala([12])/.exec(o.name),mother=/^Madre(\d+)/.exec(o.name);
-   if(tier)o.visible=+tier[1]<=track.level;
-   if(wing&&o.isMesh){const target=+wing[1]+1,working=track.job?.target===target;o.visible=target<=track.level||working;o.material=working?construction:o.userData.finish;}
-   if(mother)o.visible=Boolean(villageState.restored[+mother[1]-1]);
-  });
-  if(site.root.userData.fitPlatform){
-   const bounds=new T.Box3(),matrix=new T.Matrix4();
-   site.root.updateWorldMatrix(true,true);
-   const inverse=site.root.matrixWorld.clone().invert();
-   site.model.traverseVisible(mesh=>{
-    if(!mesh.isMesh)return;
-    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
-    bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(matrix.multiplyMatrices(inverse,mesh.matrixWorld)));
-   });
-   if(!bounds.isEmpty())site.root.userData.fitPlatform(bounds.min.x-.09,bounds.max.x+.09,bounds.min.z-.08,bounds.max.z+.14);
+  for(const site of sites){
+    const level=site.id==='museum'?Math.max(1,Math.min(10,villageState.restored.filter(Boolean).length)):
+      maximum[site.id]?Math.max(1,Math.min(maximum[site.id],villageState.tracks[site.id]?.level||1)):0;
+    const name=site.id+(level?'-'+level:'');
+    if(site.key!==name){site.image.src='./volumi/'+name+'.webp';site.key=name;}
+    site.width=artWidths[site.id]+(site.id==='hangar'?43:site.id==='shop'?33:0)*Math.max(0,level-1);
   }
- }
- dirty=true;
+  dirty=true;
 }
-const construction=new T.MeshStandardMaterial({color:0xdba55d,wireframe:true});
 window.addEventListener('message',e=>{
  if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='eclissi:village-state')return;
  const value=e.data.state;if(!value?.tracks||!Array.isArray(value.restored))return;
  villageState=value;refreshState();
 });
-for (const [id, name, u, v, width, yaw] of layout) {
-  const root = makeExterior(id);
-  place(root, u, v, width, yaw);
-  root.userData.site = id;
-  const left = root.getObjectByName('Door_Left'),
-    right = root.getObjectByName('Door_Right');
-  let model;
-  if(newModels[id]){
-   const loaded=await kit.loadAsync(modelRoot+newModels[id]+'.glb');model=loaded.scene;
-   const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3());
-   const width={hangar:7.1,arena:7.55,shop:7.15,museum:6.55}[id],scale=width/(box.max.x-box.min.x);
-   model.scale.setScalar(scale);model.position.set(-center.x*scale,.10-box.min.y*scale,-center.z*scale);
-   // Preserve the animated original leaves and the site's existing foundation metadata.
-   root.attach(left);root.attach(right);
-   for(const child of [...root.children])if(child!==left&&child!==right)root.remove(child);
-   const doorway={hangar:[.74,-.9],shop:[.48,-.48],arena:[.45,2.05],museum:[.62,.5]}[id];
-   for(const leaf of [left,right]){
-    leaf.scale.multiplyScalar(doorway[0]);leaf.position.x*=doorway[0];leaf.position.z=doorway[1];leaf.position.y=.13;
-   }
-   if(id==='arena')model.scale.z*=.84;
-   if(id==='shop')model.scale.z*=1.12;
-   if(id==='hangar')model.scale.z*=1.13;
-   if(id==='museum'){
-    for(const leaf of [left,right]){
-     leaf.position.z=-.34;
-     leaf.traverse(mesh=>{if(mesh.isMesh)mesh.material=surfaceForBuilding('porta cripta interna');});
-    }
-   }
-   root.add(model);
-   if(id==='hangar'){
-    const workshopLight=new T.PointLight(0xffdda2,3.6,5,2);
-    workshopLight.position.set(0,1.25,1.45);root.add(workshopLight);
-   }
-   if(id==='museum'){const relief=await kit.loadAsync(modelRoot+'fregi-madri.glb');model.add(relief.scene);
-    // Fit each authored relief into its bay in the exterior model's local coordinates.
-    model.updateWorldMatrix(true,true);
-    const reliefSpace=model.matrixWorld.clone().invert();
-    for(let i=0;i<10;i++){
-     const part=model.getObjectByName('Madre'+String(i+1).padStart(2,'0'));
-     if(!part)throw Error('Missing original crypt relief '+(i+1));
-     const bounds=()=>{part.updateWorldMatrix(true,true);const box=new T.Box3();
-      part.traverse(mesh=>{if(!mesh.isMesh)return;
-       if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
-       box.union(mesh.geometry.boundingBox.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(reliefSpace,mesh.matrixWorld)));});
-      return box;};
-     const size=bounds().getSize(new T.Vector3());
-     part.scale.multiplyScalar(Math.min(1.37/size.x,1.30/size.y));
-     const center=bounds().getCenter(new T.Vector3()),u=i/9;
-     const target=new T.Vector3(-6.64+13.11*u,3.00+.52*Math.sin(Math.PI*u),.48);
-     const local=v=>part.parent.worldToLocal(model.localToWorld(v));
-     part.position.add(local(target).sub(local(center)));
-    }
-    const grazing=new T.PointLight(0xffd7a3,1.2,4,2);
-    grazing.position.set(-1.7,1.75,1.5);root.add(grazing);
-   }
-   model.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;const geo=o.geometry,pos=geo.attributes.position,norm=geo.attributes.normal;
-     const uv=new Float32Array(pos.count*2);
-     for(let i=0;i<pos.count;i++){
-      const x=Math.abs(norm.getX(i)),y=Math.abs(norm.getY(i)),z=Math.abs(norm.getZ(i));
-      uv[i*2]=(x>z&&x>y?pos.getZ(i):pos.getX(i))*.52;
-      uv[i*2+1]=(y>x&&y>z?pos.getZ(i):pos.getY(i))*.52;
-     }
-     geo.setAttribute('uv',new T.BufferAttribute(uv,2));
-     const embeddedStone=o.material.name==='Scisto della tavola'?o.material.map:null;
-     o.userData.finish=o.material=surfaceForBuilding(o.name);
-     if(embeddedStone){
-      embeddedStone.wrapS=embeddedStone.wrapT=T.MirroredRepeatWrapping;embeddedStone.repeat.set(.31,.37);
-      o.material.map=embeddedStone;o.material.bumpMap=null;o.material.color.set(0xaaa69e);o.material.needsUpdate=true;
-     }
-     if(id==='museum' && /^Madre\d{2}$/.test(o.parent?.name))o.userData.finish=o.material=surfaceForBuilding('Madre rilievo');}});
-  }
-  sites.push({
-    id, model,
-    name,
-    root,
-    left,
-    right,
-    l: left.position.x,
-    r: right.position.x
-  });
+for(const [id,name,u,v] of layout){
+  const root=new T.Group();
+  root.position.copy(anchorAt(u,v+({command:.026,hangar:.022,arena:.030,shop:.026,challenges:.027,museum:.013}[id])));
+  city.add(root);
+  const button=document.createElement('button');
+  button.type='button';button.setAttribute('aria-label',name);
+  button.style.cssText='position:absolute;padding:0;border:0;background:transparent;box-shadow:none;min-width:48px;min-height:48px;transform:translate(-50%,-100%);display:flex;align-items:flex-end;justify-content:center';
+  const image=new Image();image.onload=()=>{dirty=true;};image.alt='';image.dataset.plot=id;image.style.cssText='display:block;max-width:none;height:auto;pointer-events:none';button.append(image);canvas.after(button);
+  const site={id,name,root,button,image,width:artWidths[id],left:new T.Group(),right:new T.Group(),l:0,r:0};
+  button.onclick=()=>{if(phase==='outside')select(site);};
+  sites.push(site);
+}
+const album=document.createElement('button');album.textContent='Album';album.type='button';album.style.cssText='position:absolute;right:12px;bottom:52px;padding:10px 14px;background:#142020;color:white;border:1px solid #847969;border-radius:5px';
+album.onclick=()=>parent.postMessage({type:'eclissi:open-building',building:'album'},location.origin);canvas.after(album);
+function placeArt(){
+ const height=canvas.clientHeight,width=canvas.clientWidth;
+ const scale=Math.min((width-10)/1360,(height-130)/1900);
+ for(const site of sites){
+   const at=site.root.position.clone().project(camera);
+   site.image.style.width=site.width*scale+'px';
+   const half=site.width*scale/2;
+   const center=(at.x+1)*width/2+(site.id==='museum' ? half*.22 : 0);
+   site.button.style.left=T.MathUtils.clamp(center,half+4,width-half-4)+'px';
+   site.button.style.top=(1-at.y)*height/2+'px';
+   site.button.hidden=phase!=='outside';
+   site.button.style.display=site.button.hidden?'none':'flex';
+ }
+ album.hidden=phase!=='outside';
 }
 refreshState();
 if(parent!==window)parent.postMessage({type:'eclissi:village-ready'},location.origin);
@@ -274,7 +209,6 @@ const terrainMesh = new T.Mesh(terrain, new T.MeshBasicMaterial({
   toneMapped: false
 }));
 city.add(terrainMesh);
-seatBuildings(sites, terrainMesh);
 refreshState();
 const fountain = makeOrrery(true);
 place(fountain, .500, .522, .083, 0);
@@ -313,40 +247,14 @@ function select(site) {
   }else outsideCamera();
   $('overview').hidden=!site;
   dirty=true;
-  $('message').textContent = site?.name || (camera.top < 160 / 9 ? 'Scorri il villaggio · Tocca un edificio' : 'Tocca un edificio');
+  $('message').textContent = site?.name || 'Tocca un edificio';
   $('enter').hidden = !site;
   $('upgrade').hidden = !BUILDING_PLANS[site?.id]?.[levels[site?.id]];
   $('demo').hidden = $('upgrade').hidden;
 }
 $('overview').onclick=()=>select(null);
 // Wide screens look through a shorter window onto the same valley.
-function panOverview(pixels) {
-  if (phase !== 'outside' || selected || camera.top >= 160 / 9) return;
-  const limit = 160 / 9 - camera.top;
-  overviewY = T.MathUtils.clamp(overviewY + pixels * 2 * camera.top / canvas.clientHeight, -limit, limit);
-  outsideCamera();
-  dirty = true;
-}
-let gesture = null;
-canvas.style.touchAction = 'none';
-canvas.onpointerdown = e => {
-  if (!e.isPrimary || e.button !== 0) return;
-  gesture = {id:e.pointerId, start:e.clientY, last:e.clientY, moved:false};
-  canvas.setPointerCapture(e.pointerId);
-};
-canvas.onpointermove = e => {
-  if (gesture?.id !== e.pointerId || selected || camera.top >= 160 / 9) return;
-  if (!gesture.moved && Math.abs(e.clientY - gesture.start) < 6) return;
-  gesture.moved = true;
-  panOverview(e.clientY - gesture.last);
-  gesture.last = e.clientY;
-};
-canvas.onpointercancel = () => { gesture = null; };
-canvas.addEventListener('wheel', e => {
-  if (selected || phase !== 'outside' || camera.top >= 160 / 9) return;
-  e.preventDefault();
-  panOverview(-e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1));
-}, {passive:false});
+let gesture=null;canvas.onpointerdown=e=>{gesture={id:e.pointerId,moved:false};};
 canvas.onpointerup = e => {
   if (gesture?.id !== e.pointerId) return;
   const moved = gesture.moved;
@@ -412,12 +320,12 @@ new ResizeObserver(() => {
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
   const aspect = width / height;
-  const halfHeight = Math.min(160 / 9, 10 / aspect);
+  const halfHeight = Math.max(15.9,Math.min(160 / 9, 10 / aspect));
   camera.top = halfHeight;
   camera.bottom = -halfHeight;
   overviewY = T.MathUtils.clamp(overviewY, halfHeight - 160 / 9, 160 / 9 - halfHeight);
-  camera.left = -halfHeight * aspect;
-  camera.right = halfHeight * aspect;
+  camera.left = -Math.min(10,halfHeight * aspect);
+  camera.right = -camera.left;
   camera.updateProjectionMatrix();
   hangarCamera.aspect = aspect;
   hangarCamera.updateProjectionMatrix();
@@ -425,6 +333,30 @@ new ResizeObserver(() => {
   if (phase === 'outside') select(selected);
   dirty = true;
 }).observe(canvas);
+// The public building uses a glass facade. Project the readout onto it without changing its mesh or hit target.
+const eventSite=sites.find(site=>site.id==='challenges');
+const readout=document.createElement('span');
+readout.style.cssText='position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);background:#102b35;color:#f3da99;font:bold 10px/1.1 system-ui;padding:1px 4px;border-radius:2px';
+canvas.after(readout);
+function refreshReadout(){
+  let inventory;
+  try{inventory=JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2')||'null');}catch{}
+  const missions=approvedDailyMissionView(inventory);
+  readout.textContent=missions.filter(m=>m.claimed||m.completed).length+'/'+missions.length;
+  readout.title=missions.map(m=>m.label+' · '+(m.claimed?'Riscattata':m.completed?'Completata':'Da completare')).join(' / ');
+}
+function positionReadout(){
+  const rect=eventSite.image.getBoundingClientRect(),base=canvas.getBoundingClientRect();
+  readout.hidden=phase!=='outside';
+  readout.style.left=rect.left-base.left+rect.width*.5+'px';
+  readout.style.top=rect.bottom-base.top-rect.width*.51+'px';
+  readout.style.fontSize=Math.max(7,rect.width*.18)+'px';
+
+}
+refreshReadout();
+window.addEventListener('storage',refreshReadout);
+const missionTick=setInterval(()=>{if(!document.hidden)refreshReadout();},5000);
+window.addEventListener('pagehide',()=>clearInterval(missionTick),{once:true});
 select(null);
 renderer.setAnimationLoop(ms => {
   const t = ms / 1000;
@@ -440,6 +372,7 @@ renderer.setAnimationLoop(ms => {
   const exterior = phase !== 'inside';
   const changed = dirty;
   if (dirty) {
+    placeArt();positionReadout();
     updateBeacon();
     renderer.render(scene, phase === 'inside' && active?.id === 'hangar' ? hangarCamera : camera);
     if (exterior) water.capture();

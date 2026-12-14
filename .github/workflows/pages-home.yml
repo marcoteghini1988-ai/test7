@@ -13,8 +13,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event.before == 'fab7a4076c7ab1838fc2134aad23de6ecdda1728' &&
-      github.event.head_commit.message == 'Pubblica Helios a tutto schermo [pages-fab7a407]'))
+      (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
+      github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

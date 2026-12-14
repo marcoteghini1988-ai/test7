@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 // This layer contains only the architecture in front of the painted relief.
 // It is rendered to a depth texture when the static colour cache is refreshed.
 const STATIC_DEPTH_LAYER=2;
-const plantFlex={shrub:.010,sapling:.019,ivy:.008};
+const plantFlex={shrub:.017,sapling:.033,ivy:.013};
 
 function collectFoliage(mesh,batches){
   const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();
@@ -36,7 +36,7 @@ function addFoliage(scene,batches,clock){
         #include <begin_vertex>
         float phase=position.x*.67+position.z*.23;
         float gust=sin(breezeTime*1.47-phase)+.37*sin(breezeTime*2.6-phase*1.83);
-        transformed.x+=bend*gust;
+        transformed.x+=bend*gust*(.78+.22*sin(breezeTime*.52-phase*.36));
         transformed.z+=bend*.38*sin(breezeTime*1.73+phase);
       `);
     };
@@ -101,8 +101,21 @@ export function staticDepthCapture(renderer,baseScene,camera){
 
 // Composite the unmodified colour and depth before rendering the live geometry.
 export const backdropShader = `uniform sampler2D frame, opaqueDepth;
+uniform vec4 meadow[3]; uniform float breeze;
 varying vec2 vUv;
 void main(){
   gl_FragDepth=texture2D(opaqueDepth,vUv).x;
-  gl_FragColor=texture2D(frame,vUv);
+  vec4 base=texture2D(frame,vUv);
+  float mask=0.;
+  for(int i=0;i<3;i++){
+    vec2 q=(vUv-meadow[i].xy)/meadow[i].zw;
+    mask=max(mask,1.-smoothstep(.28,1.,dot(q,q)));
+  }
+  float green=smoothstep(.006,.060,base.g-base.r*.91)*smoothstep(.02,.15,base.g-base.b);
+  if(mask*green>.001 && gl_FragDepth>.99999){
+    float sway=sin(breeze*1.9+vUv.x*92.)+.33*sin(breeze*3.1+vUv.y*116.);
+    vec2 wind=vec2(sway,sway*.24)*mask*green*meadow[0].z*.016;
+    base=texture2D(frame,vUv+wind);
+  }
+  gl_FragColor=base;
 }`;

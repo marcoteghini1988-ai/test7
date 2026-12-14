@@ -7171,7 +7171,7 @@ function App() {
 
 
                 {/* Header Risorse Compatto Superiore */}
-      {step !== 'game' && (
+      {step !== 'game' && step !== 'home' && (
         <ResourceHeader
           nickname={nickname}
           level={level}
@@ -7266,7 +7266,7 @@ function App() {
 
                     {/* HOME PRINCIPALE MODULARE */}
       {step === 'home' && (
-        <ApprovedVillageHome playerLevel={level} playerXp={xp} nickname={nickname} locale={lang}
+        <ApprovedVillageHome onOpenProgression={()=>setShowProgression(true)} playerLevel={level} playerXp={xp} nickname={nickname} locale={lang}
           onOpenCampaign={()=>setStep('adv')} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}
           onOpenShop={()=>{setShopOpenedFromLoadout(false);setUnifiedShopDefaultTab('decks');setShowUnifiedShop(true);}}
           modeActions={{normal:()=>setShowPvPChannelModal(true),wagers:()=>setPendingBetTier(1)}}/>

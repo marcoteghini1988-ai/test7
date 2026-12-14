@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 export const HELIOS_FILES = Object.freeze([
   'helios-home.html','helios-home.bundle.js','helios-map-original.png',
   'helios-map.js','helios-scroll.js','helios-surfaces.webp',
-  'helios-valley.webp','helios-wind-mask.png'
+  'helios-valley.webp','helios-wind-mask.png','helios-console.webp','biblioteca-helios.webp','mappe-helios.svg','assetto-helios.svg','volumi','fonts'
 ]);
 export const HOME_MODEL_FILES = Object.freeze([
   'cripta-approvata/ambulacro.glb',
@@ -30,7 +30,7 @@ export async function copyReleasePublic(source, output) {
   await mkdir(dest, {recursive:true});
   const existing = await readdir(dest);
   if(existing.includes('world2475')) throw new Error('Release output already contains old world; build into a clean output.');
-  const streamed=new Set(['fleet-weapon-fronts/robot-attack','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
+  const streamed=new Set(['biblioteca-v12/faces','fleet-weapon-fronts/robot-attack','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
   const counterDir=join(src,'assets/counter-cards');
   const restored=light?new Set(JSON.parse(await readFile(new URL('../asset-sources/counter-hd/manifest.json',import.meta.url),'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
   function include(path){
@@ -45,12 +45,12 @@ export async function copyReleasePublic(source, output) {
   }
   const out = join(dest,relativeHelios);
   await mkdir(out,{recursive:true});
-  for(const file of HELIOS_FILES) await cp(join(src,relativeHelios,file),join(out,file));
+  for(const file of HELIOS_FILES) await cp(join(src,relativeHelios,file),join(out,file),{recursive:true,filter:path=>!light||!path.split('/').pop().startsWith('sez-')});
   for(const file of [...RELEASE_MACHINE_FILES,...HOME_MODEL_FILES]){const target=join(dest,'world2475/assets',file);await mkdir(resolve(target,'..'),{recursive:true});await cp(join(src,'world2475/assets',file),target);}
   const htmlPath=join(out,'helios-home.html'), bundlePath=join(out,'helios-home.bundle.js');
   const html=await readFile(htmlPath,'utf8'), bundle=await readFile(bundlePath,'utf8');
-  if (!html.includes('V8 ↗') || !bundle.includes('./region2475-assembly-preview.html')) throw new Error('Helios return link changed; update release navigation explicitly.');
-  await writeFile(htmlPath,html.replace('V8 ↗','← Gioco'));
+  if (!html.includes('<a id="back">← Gioco</a>') || !bundle.includes('./region2475-assembly-preview.html')) throw new Error('Helios return link changed; update release navigation explicitly.');
+  await writeFile(htmlPath,html.replace('V8 ↗','← Gioco').replace("const sectionRoot='./volumi/';",light ? "const sectionRoot='"+remote.replace(/assets\/?$/,'world2475/scripts/overhaul/volumi/')+"';" : "const sectionRoot='./volumi/';"));
   await writeFile(bundlePath,bundle.replaceAll('./region2475-assembly-preview.html','../../../index.html').replaceAll('torna alla V8','torna al gioco'));
   const actual=(await readdir(out)).sort();
   if (actual.length!==HELIOS_FILES.length || actual.some((p,i)=>p!==[...HELIOS_FILES].sort()[i])) throw new Error('Unexpected release world assets');

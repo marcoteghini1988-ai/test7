@@ -144,7 +144,8 @@ function channelSurface(valley, rows, clock, onTerrain) {
       vec3 a=texture2D(terrain,refractUv-drift*(phase-.5)*rim).rgb;
       vec3 b=texture2D(terrain,refractUv-drift*(other-.5)*rim).rgb;
       vec3 river=mix(a,b,abs(phase*2.-1.));
-      float crest=smoothstep(.66,1.55,w*.77+w2*.84);
+      float surge=.84+.16*sin(along*.09+sin(crossway*.21));
+      float crest=surge*smoothstep(.66,1.55,w*.77+w2*.84);
       float foam=clamp(dot(river,vec3(.23,.6,.17))*1.55,.14,1.);
       // Moving facet normals reflect the sky; fast reaches shear the crests into foam.
       vec3 normal=normalize(vec3(.26*cos(along*.52+crossway*.26),1.,.19*cos(along*.83-crossway*.28)));
@@ -152,7 +153,7 @@ function channelSurface(valley, rows, clock, onTerrain) {
       float streak=pow(max(0.,sin(along*.25+1.7*sin(crossway*.62))),7.)*
           smoothstep(.08,.9,sin(crossway*.73+along*.021));
       river*=.94+.12*w;
-      river+=vec3(.028,.045,.063)*reflection+vec3(.17,.22,.24)*streak*foam*smoothstep(15.,32.,flow.z);
+      river+=vec3(.028,.045,.063)*reflection+vec3(.22,.28,.30)*streak*foam*smoothstep(15.,32.,flow.z);
       river+=vec3(.15,.21,.23)*crest*mix(foam,.38,edge.z);
       gl_FragColor=vec4(river,rim*.95);
       #include <colorspace_fragment>
@@ -185,7 +186,7 @@ function fountainWater(source, clock) {
     fragmentShader: `varying vec2 p;uniform float uTime;
     void main(){float r=length(p);float rings=0.;
     for(int i=0;i<8;i++){float a=float(i)*.785398;float d=distance(p,1.21*vec2(cos(a),-sin(a)));
-       float ripple=.5+.5*cos(38.*d-uTime*8.+a);rings+=pow(ripple,7.)*exp(-4.4*d);}
+       float ripple=.5+.5*cos(38.*d-uTime*8.+a);rings+=pow(ripple,6.)*exp(-3.5*d);}
     float wave=sin(p.x*16.+p.y*9.-uTime*3.)*.5+.5;
     vec3 c=mix(vec3(.028,.19,.25),vec3(.18,.51,.56),wave*.50)+vec3(.40,.53,.54)*min(1.,rings);
     gl_FragColor=vec4(c,.86*smoothstep(.59,.70,r));}`
@@ -270,9 +271,12 @@ export function createHeliosWater(renderer, camera, valley, projectionRows, foun
     };
   const updateAmbient = createAmbientMotion(baseScene, roots, scene, clock);
   const captureDepth = staticDepthCapture(renderer,baseScene,camera);
+  const patches=[[.16,.292,.052,.025],[.125,.718,.08,.028],[.86,.692,.06,.025]].map(([u,v,w,h])=>[onTerrain(u,v),onTerrain(u+w,v+h)]);
+  const bounds=patches.map(()=>new T.Vector4());
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const material = new T.ShaderMaterial({
     depthTest:true, depthWrite:true, depthFunc:T.AlwaysDepth,
-    uniforms:{frame:{value:null},opaqueDepth:{value:null}},
+    uniforms:{frame:{value:null},opaqueDepth:{value:null},breeze:clock,meadow:{value:bounds}},
     vertexShader:passThrough,fragmentShader:backdropShader
   });
   const backdrop = new T.Mesh(new T.PlaneGeometry(2, 2), material);
@@ -294,13 +298,17 @@ export function createHeliosWater(renderer, camera, valley, projectionRows, foun
         frame = new T.FramebufferTexture(width, height);
         material.uniforms.frame.value = frame;
       }
+      patches.forEach(([center,corner],i)=>{
+        const a=center.clone().project(camera),b=corner.clone().project(camera);
+        bounds[i].set((a.x+1)/2,(a.y+1)/2,Math.abs(a.x-b.x)/2,Math.abs(a.y-b.y)/2);
+      });
       renderer.copyFramebufferToTexture(frame);
       material.uniforms.opaqueDepth.value = captureDepth(width,height);
     },
     render(t, force = false) {
       if (!frame || document.hidden || !force && t - last < 1 / 30 - .001) return;
-      clock.value = t;
-      updateAmbient(t);
+      clock.value = calm.matches ? 0 : t;
+      updateAmbient(clock.value);
       const autoShadow = renderer.shadowMap.autoUpdate;
       renderer.shadowMap.autoUpdate = false;
       try {renderer.render(scene,camera);} finally {renderer.shadowMap.autoUpdate=autoShadow;}

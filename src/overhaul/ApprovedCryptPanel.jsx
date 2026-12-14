@@ -19,7 +19,7 @@ function cryptDuration(ms){
 // Official touch interaction for the ten stations. The authored circular
 // room, original wall graphics, rotating machine pedestals and portal light
 // cinematic are not substituted by this technical view.
-export default function ApprovedCryptPanel({onOpenSecret,onExit}){
+export default function ApprovedCryptPanel({navigation,onOpenSecret,onExit}){
  const {inventory,now}=useApprovedVillageInventory(),collection=readShipCollection(),view=approvedCryptView(inventory,collection,now);
  const [selected,setSelected]=useState(0),[notice,setNotice]=useState('');
  const touch=useRef(null),station=view.stations[selected],layout=APPROVED_TERRITORY_LAYOUTS[selected];
@@ -42,6 +42,7 @@ export default function ApprovedCryptPanel({onOpenSecret,onExit}){
  return createPortal(<section className="crypt-room" aria-label="Cripta delle dieci Madri">
   <button className="crypt-room-exit" onClick={onExit} aria-label="Torna al villaggio">‹ Villaggio</button>
 
+  <div className="crypt-tools">{navigation}</div>
   <CryptStationViewport index={selected} portalVisible={view.secretTerritoryUnlocked && view.portalRevealed} stations={view.stations} collection={collection} zoom={zoom} onWall={()=>{setCardOpen(false);setZoom(true);}} onMother={()=>{setZoom(false);setCardOpen(true);}} onRotate={rotate} onSettled={settled}/>
   <aside className="crypt-room-controls"><strong>{station.order}/10 · {station.guardian.name}</strong>
   {zoom&&<section aria-label="Incisione ingrandita"><h3>Postazione {station.order} · {station.guardian.name}</h3><p>{cryptInscriptions[station.element][1]}</p><button onClick={()=>setZoom(false)}>Torna alla postazione</button></section>}

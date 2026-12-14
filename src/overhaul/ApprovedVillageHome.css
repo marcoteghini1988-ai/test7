@@ -15,3 +15,86 @@
 .approved-village-panel button:disabled{opacity:.55;cursor:default}
 
 .approved-village-panel h2,.approved-village-panel h3,.approved-village-panel h4{color:#fff5e1}
+
+.helios-status{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;color:#fff5de;font:600 12px/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;isolation:isolate}
+.helios-pilot-row,.helios-wallet{position:relative;isolation:isolate;display:flex;align-items:center;text-shadow:0 1px 2px #101b23,0 0 2px #101b23,0 0 4px #101b23}
+.helios-pilot-row{min-height:32px;padding:0 2px;gap:7px;max-width:100%;box-sizing:border-box}
+.approved-village-hud .helios-status button{background:none;border:0;margin:0;color:inherit;min-height:40px;padding:0;text-shadow:inherit;box-shadow:none;cursor:pointer}
+.helios-pilot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.helios-pilot strong{font-size:14px;overflow-wrap:anywhere;color:#fff2d4;letter-spacing:.02em}
+.helios-pilot span{color:#acd5ca;font-size:11px;white-space:nowrap}
+.helios-xp{font-size:10px;color:#fff9ea;white-space:nowrap}
+.helios-settings{width:40px;filter:drop-shadow(0 1px 1px #14202a) drop-shadow(0 0 1px #14202a);display:grid;place-items:center}
+.helios-wallet{flex:0 1 auto;gap:9px;margin:0;padding:2px 2px 4px;justify-content:space-around;max-width:100%;box-sizing:border-box;flex-wrap:wrap}
+.helios-reading{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 3px}
+.helios-glyph{width:23px;height:23px;grid-row:1/3;filter:drop-shadow(0 1px 1px #0d171d) drop-shadow(0 0 1px #14202a)}
+.helios-reading dt{font-size:9px;line-height:1.1;font-weight:500;color:#fff9ea}
+.helios-reading dd{margin:0;font-size:14px;line-height:1;font-weight:700;letter-spacing:.035em;color:#fff3d6}
+@media(max-width:520px){.helios-status{gap:1px}.helios-wallet{width:max-content;max-width:100%;margin-left:auto;gap:8px}.helios-pilot-row{margin-right:auto}.helios-reading dd{font-size:13px}}
+
+.helios-status{position:relative;width:fit-content;max-width:100%;justify-content:flex-start;column-gap:14px;padding-bottom:3px}
+.helios-status::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#dce9db80 9%,#dce9db65 78%,transparent);pointer-events:none}
+.helios-wallet{margin:0;padding-inline:2px;gap:12px}
+@media(max-width:520px){
+ .helios-status{width:100%;row-gap:0}
+ .helios-pilot-row{width:100%;gap:7px}
+ .helios-settings{margin-left:auto!important}
+ .helios-wallet{width:100%;display:flex;justify-content:space-between;gap:3px}
+}
+
+.helios-status{gap:0 6px;width:100%;justify-content:flex-start;padding:0}
+.helios-status::after{content:none}
+.helios-pilot-row{min-height:28px;padding:0;gap:4px;width:auto;margin:0}
+.helios-pilot strong{font-size:13px}.helios-pilot span,.helios-xp{font-size:10px}
+.helios-status .helios-settings{width:32px}
+.approved-village-hud .helios-status button{min-height:32px}
+.helios-wallet{width:auto;margin:0;padding:0;display:flex;justify-content:flex-start;gap:8px}
+.helios-reading{display:flex;align-items:center;gap:2px;position:relative}
+.helios-reading dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.helios-reading dd{font-size:12px;line-height:16px}.helios-glyph{width:18px;height:18px}
+@media(max-width:520px){.helios-wallet{gap:7px}.helios-pilot-row{width:auto}.helios-status{gap:0 6px}}
+
+/* The Home uses the metal rim of the fleet console, sized independently from its instruments. */
+.approved-village-hud:has(.helios-console){justify-items:center;padding: max(3px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) 0 max(3px,env(safe-area-inset-left))}
+.helios-status.helios-console{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;box-sizing:border-box;max-width:680px;width:100%;padding:4px 15px 5px;color:#f4f6f4;filter:drop-shadow(0 2px 2px #09131b99)}
+.helios-console::before{content:"";position:absolute;inset:0;border:solid transparent;border-width:8px 13px 7px;border-image:var(--console-skin) 26 72 26 72 fill / 8px 13px 7px stretch;pointer-events:none;z-index:-1}
+.helios-console .helios-pilot{display:grid;align-content:center;justify-items:start;gap:2px;text-align:left}
+.helios-console .helios-pilot strong{font:700 14px/1.08 system-ui;color:#f9f4df;letter-spacing:.015em}
+.helios-console .helios-pilot span{font:700 10px/1.15 system-ui;letter-spacing:.035em;color:#9ddfdc}
+.helios-console .helios-pilot small{margin-left:6px;font-size:9px;color:#c2cdd1}
+.helios-console .helios-wallet{gap:9px;align-items:center;justify-content:start;flex-wrap:wrap}
+.helios-console .helios-reading dd{color:#f4efde;font:700 13px/1.2 system-ui;font-variant-numeric:tabular-nums}
+.helios-actions{display:flex;align-items:center}
+.helios-console .helios-actions button{display:grid;place-items:center;width:44px;height:44px;margin:0!important}
+.helios-actions img{width:30px;height:28px;object-fit:contain}
+.helios-actions .helios-settings svg{color:#bdd3d7}
+@media(max-width:540px){
+ .helios-status.helios-console{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pilot actions" "wallet actions";column-gap:3px;padding:7px 9px 8px 13px}
+ .helios-console .helios-pilot{grid-area:pilot;display:flex;gap:3px 7px;justify-content:flex-start;min-height:0!important}
+ .helios-console .helios-pilot strong{font-size:12px}
+ .helios-console .helios-wallet{grid-area:wallet;gap:1px 7px;padding-top:3px}
+ .helios-console .helios-reading dd{font-size:12px}
+ .helios-console .helios-glyph{width:16px;height:16px}
+ .helios-console .helios-actions{grid-area:actions}
+ .helios-console .helios-actions button{width:44px}
+}
+
+@media(max-width:540px){
+ .helios-status.helios-console{grid-template-areas:"pilot actions" "wallet wallet";row-gap:0;padding:3px 14px 6px}
+ .helios-console .helios-pilot{display:grid;align-content:center;justify-content:start;gap:2px}
+ .helios-console .helios-wallet{justify-content:space-between;width:100%;padding:0 5px;gap:3px 8px}
+ .helios-console .helios-actions button{height:44px}
+}
+
+.approved-village-hud.helios-profile-layout{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;padding:max(5px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left))}
+.helios-profile{width:clamp(168px,30vw,214px);min-width:0;filter:drop-shadow(0 1px 2px #15232bcc)}
+.helios-profile button{position:relative;display:grid;gap:2px;text-align:left;width:100%;min-height:44px;padding:5px 13px 7px 10px;border:0;border-radius:0;clip-path:polygon(5px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 5px);background:linear-gradient(104deg,#182b35fa,#19242df2 72%,#26343be8);color:#eee9db;font:600 13px/1.12 system-ui,sans-serif;box-shadow:inset 0 1px #9ca9aa,inset 2px 0 #848c88}
+.helios-profile strong{font-size:14px;letter-spacing:.015em;overflow-wrap:anywhere}
+.pilot-readings{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#c8d2d4;font:500 10px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.pilot-readings b{font-size:11px;color:#f1d29b}
+.helios-profile progress{appearance:none;border:0;width:100%;height:2px;background:#52616a}
+.helios-profile progress::-webkit-progress-bar{background:#52616a}
+.helios-profile progress::-webkit-progress-value{background:linear-gradient(90deg,#709d9d,#b3e8d9)}
+.helios-profile progress::-moz-progress-bar{background:#b3e8d9}
+.helios-profile-layout>.helios-actions{margin-left:auto}
+.helios-profile-layout>.helios-actions button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;color:#f1efdb;filter:drop-shadow(0 1px 2px #111b20)}
