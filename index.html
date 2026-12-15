@@ -1,12 +1,21 @@
 <!doctype html>
-<html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eclissi Stellare — Duello dei Motori</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#131b23"><title>Città Fulmine · Campagna 2040</title><link rel="stylesheet" href="./stile.css"></head>
+<body><main id="app" data-scena="citta" data-boss="false">
+<div class="respiro" aria-hidden="true"></div>
+<div id="stage" aria-label="Città Fulmine a schermo intero">
+  <img id="base" src="./art/base.webp" class="fondale" alt="">
+  <div id="strutture"></div><div id="personaggi"></div><div id="scelte-accessibili" aria-label="Edifici"></div>
+  <div id="veduta" class="copertura" aria-hidden="true"><div class="panorama">
+    <img class="fondale" src="./art/panorama.webp" alt=""><div id="varianti-panorama"></div><img class="biblioteca" src="./art/biblioteca-helios.webp" alt="" />
+  </div></div>
+  <div id="interno" class="copertura"><img class="fondale" src="./art/sala-torre.webp" alt=""><button id="ottica" type="button" aria-label="Binocolo"></button></div>
+  <div id="lenti" class="copertura" aria-hidden="true"></div>
+  <div id="dettaglio" class="copertura" aria-hidden="true"><img alt=""></div>
+  <div id="serrature" class="copertura" aria-label="Camera delle tre serrature"></div>
+</div>
+<header><div class="intestazione"><p class="soprattitolo">CAMPAGNA 2040 · TERRITORIO 01</p><h1>Città Fulmine</h1></div><div class="hud"><small>COLLAUDO</small><span id="hud-sfide">0/9 sfide</span><span id="hud-crediti">0 crediti Fulmine</span><button type="button" id="pieno" aria-label="Schermo intero" title="Schermo intero">⛶</button></div></header>
+<p id="suggerimento">Tocca un edificio</p>
+<footer id="azioni-pannello" hidden><div class="scheda"><p class="soprattitolo" id="categoria"></p><h2 id="titolo"></h2><p id="descrizione" aria-live="polite"></p><div id="azioni"></div></div></footer>
+<button value="reset" type="button" id="azzera">Azzera prova</button>
+<noscript>Per provare Fulmine serve JavaScript.</noscript>
+</main><script src="./regole.js" defer></script><script src="./prova.js" defer></script></body></html>
