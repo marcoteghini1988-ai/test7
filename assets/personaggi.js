@@ -10,4 +10,4 @@ export const people=[
  [8,'Ingegnere energetico','La scarica ha seguito i cavi fino alla valle. Da qui si vedono ancora i piloni dell’arena.',8,10],
  [9,'Ufficiale del reattore','L’ultimo incontro è qui, prima della discesa. Soreno aspetta con Voltillery.',12,24]
 ];
-export const avatarBase='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/76290c2ad35a48b22748737414c32951e19f649b/public/world2475/assets/character-art-compact/';
+export const avatarBase='./avatars/';

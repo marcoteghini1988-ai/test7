@@ -68,7 +68,7 @@ function fit(){
  if(mode==='deposito'){camera.position.set(-21,11,26);camera.lookAt(-31,4,10);ww=19*Math.max(1,aspect/1.55);hh=ww/aspect;}
  camera.left=-ww/2;camera.right=ww/2;camera.top=hh/2;camera.bottom=-hh/2;camera.updateProjectionMatrix();camera.updateMatrixWorld();
  if(mode==='citta'){
-  const p=new T.Vector3();for(const {node,pos} of markerPositions){p.copy(pos).project(camera);const off=pixelW<480?({deposito:[0,-10],officina:[-4,-10],0:[-3,1],1:[4,-6],2:[-1,4],5:[7,-2],6:[7,7],7:[-6,-10],8:[3,8]}[id]??[0,0]):[0,0];node.style.left=((p.x+1)*pixelW/2+off[0])+'px';node.style.top=((1-p.y)*pixelH/2+off[1])+'px';node.hidden=Math.abs(p.x)>.98||Math.abs(p.y)>.96}
+  const p=new T.Vector3();for(const {node,pos,id} of markerPositions){p.copy(pos).project(camera);const off=pixelW<480?({deposito:[0,-10],officina:[-4,-10],0:[-3,1],1:[4,-6],2:[-1,4],5:[7,-2],6:[7,7],7:[-6,-10],8:[3,8]}[id]??[0,0]):[0,0];node.style.left=((p.x+1)*pixelW/2+off[0])+'px';node.style.top=((1-p.y)*pixelH/2+off[1])+'px';node.hidden=Math.abs(p.x)>.98||Math.abs(p.y)>.96}
  }
  render();
 }
@@ -86,7 +86,7 @@ function init(){
  for(const [id,l] of Object.entries(lots)){const a={torre:[0,14.4,1],officina:[0,5.2,.7],deposito:[0,5.2,.4],arena:[0,10.4,2]}[id];addMarker(id,V(l.x+a[0],l.y+a[1],l.z+a[2]));}
  const gltf=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);people.forEach(([n,, ,x,z],i)=>{
   const y=height(x,z);addMarker(i,V(x,y+3.03,z),{person:true});
-  gltf.load(avatarBase+'character-general-'+String(n).padStart(2,'0')+'.glb',({scene:model})=>{const b=new T.Box3().setFromObject(model),s=b.getSize(V(0,0,0));if(!Number.isFinite(s.y)||s.y<.01)return;const c=b.getCenter(V(0,0,0)),f=2.1/s.y;const actor=new T.Group();model.scale.multiplyScalar(f);model.position.set(-c.x*f,-b.min.y*f,-c.z*f);actor.position.set(x,y+.08,z);actor.rotation.y=(i%3-1)*.43;actor.add(model);actor.userData.encounter=i;scene.add(actor);actors.push(actor);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});view.dataset.avatars=String(Number(view.dataset.avatars??0)+1);renderer.shadowMap.needsUpdate=true;render();},undefined,()=>{view.dataset.avatarFailures=String(Number(view.dataset.avatarFailures??0)+1);});
+  const file='character-general-'+String(n).padStart(2,'0')+'.glb';gltf.load(globalThis.__FULMINE_AVATARS__?.[file]??avatarBase+file,({scene:model})=>{const b=new T.Box3().setFromObject(model),s=b.getSize(V(0,0,0));if(!Number.isFinite(s.y)||s.y<.01)return;const c=b.getCenter(V(0,0,0)),f=2.1/s.y;const actor=new T.Group();model.scale.multiplyScalar(f);model.position.set(-c.x*f,-b.min.y*f,-c.z*f);actor.position.set(x,y+.08,z);actor.rotation.y=(i%3-1)*.43;actor.add(model);actor.userData.encounter=i;scene.add(actor);actors.push(actor);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});view.dataset.avatars=String(Number(view.dataset.avatars??0)+1);renderer.shadowMap.needsUpdate=true;render();},undefined,()=>{view.dataset.avatarFailures=String(Number(view.dataset.avatarFailures??0)+1);});
  });
  const ray=new T.Raycaster(),ptr=new T.Vector2();
  renderer.domElement.addEventListener('pointerup',e=>{if(mode!=='citta'||e.button>0)return;const b=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(ptr,camera);

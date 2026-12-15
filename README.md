@@ -18,6 +18,6 @@ Su StackBlitz viene avviato il comando `dev`; l’anteprima richiede un browser 
 - `assets/terrain.js`: terreno, sentieri, lotti, rocce, alberi e rilievi; **senza edifici impressi**.
 - `assets/arena.js`, `assets/torre.js`, `assets/deposito.js`: geometria autonoma per ciascuna struttura, materiali comuni, fondamenta, contatto e ombre.
 - `assets/officina.js`: due geometrie sullo stesso lotto, rovina e ricostruzione.
-- `assets/personaggi.js`: identità e risorse ufficiali, associazioni e battute provvisorie del collaudo. Gli avatar GLB vengono dal commit sorgente ufficiale indicato nel file; non vengono sostituiti con figuranti quando un asset non si carica.
+- `assets/personaggi.js`: identità e risorse ufficiali, associazioni e battute provvisorie del collaudo. Gli avatar GLB sono gli stessi oggetti Git del commit ufficiale `76290c2ad35a48b22748737414c32951e19f649b`, inclusi in `public/avatars/` per un collaudo senza dipendenze da CDN; non vengono sostituiti con figuranti quando un asset non si carica.
 - `main.js`, `state.js`: composizione, selezione, camere e interazioni isolate.
 - [Registro di partenza](https://github.com/marcoteghini1988-ai/test7/blob/main/docs/REGISTRO_PASSAGGI_CAMPAGNA_2040.md). La sagoma dell’arena è stata ricostruita osservando il settore Fulmine della mappa Helios: corpo basso, anello sottile interrotto, guglie centrali, piloni piccoli e ingresso frontale. Nessuna immagine della mappa o vecchia facciata riutilizzata nella scena. La grafica è una bozza 3D da valutare, non approvata o presentata come fotorealismo finito.
