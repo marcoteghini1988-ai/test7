@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {encounters,initial,simulateWin,isOpen,restore} from './state.js';
+test('nine distinct canonical encounter IDs, no duplicate victories',()=>{let s=initial();for (let i=0;i<9;i++)s=simulateWin(s,encounters[0]);assert.equal(s.wins.size,1);assert.equal(isOpen(s),false);s=encounters.slice(1,8).reduce(simulateWin,s);assert.equal(s.wins.size,8);assert.equal(isOpen(s),false);s=simulateWin(s,encounters[8]);assert.equal(isOpen(s),true);assert.equal(simulateWin(s,'TEN-BOSS-IONIC'),s)});
+test('restoration alters neither wins nor unlock',()=>{const s=restore(initial());assert.ok(s.restored);assert.equal(s.wins.size,0);assert.equal(isOpen(s),false);assert.equal(restore(s),s)});
