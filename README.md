@@ -1,20 +1,19 @@
-# Città Fulmine · sei edifici
-Nuovo collaudo autonomo nello stile della Home. Non unire il ramo a main. Non modifica gioco, Home, Biblioteca, assets ufficiali o salvataggi.
- 
-## Avvio
-`npm run dev` avvia il server statico senza dipendenze; `npm test` controlla le regole del collaudo. Il contenuto usa l’intero viewport. Il bottone ⛶ attiva anche la modalità schermo intero del browser quando supportata; non è necessario per usare la prova. Toccare la parte opaca di una struttura: risalta soltanto quel ritaglio, mentre le azioni vengono mostrate sul fondo dello schermo.
- 
-## I sei edifici
-1. Torre d’osservazione. Visitabile anche prima di restaurarla in questa prova. Il panorama in quota guarda oltre Fulmine, verso la Biblioteca ufficiale di Helios; il binocolo ingrandisce quella stessa veduta.
-2. Hangar/officina per le macchine compatibili di elemento Fuoco. Ruolo e valuta visualizzati; miglioramenti reali e catalogo non collegati.
-3. Shop con le voci pacchetti Fuoco e miglioramenti carte Fuoco. Proprietà, prezzi e vendite reali non collegati.
-4. Edificio delle serrature. Tre chiavi di prova aprono tre botole distinte. Provenienza delle chiavi e ricompense non sono fissate.
-5. Arena di Voltillery e Soreno Nerqavol; accessibile dopo nove vittorie distinte simulate anche prima del suo restauro.
-6. Edificio da recuperare. Si può visitare nello stato restaurato; il contenuto è ancora da definire.
- 
-Tutti partono in rovina e possono essere restaurati una sola volta, dopo la sconfitta simulata del boss. Per poter verificare i sei restauri, la prova assegna 300 crediti Fulmine alla vittoria simulata e ne richiede 50 per edificio. Sono numeri di collaudo, non prezzi o premi decisi per il gioco. Non è coinvolto alcun denaro. I salvataggi ufficiali non sono letti né modificati.
- 
-## Arte e verifica
-Il fondale Fulmine è indipendente dai sei edifici: viali in basalto, terrazze, condotti in rame e danni locali nella stessa scena. Ogni edificio ha una coppia di file `-rovina` e `-ok` ancorata allo stesso lotto. La vista della torre ha il proprio panorama e usa la Biblioteca di Helios dal repo, non un ritaglio della scena frontale. I personaggi vengono dai modelli canonici usati nel collaudo precedente. Il puzzle è un prototipo funzionale, non un interno definitivo.
- 
-[Registro di riferimento](https://github.com/marcoteghini1988-ai/test7/blob/main/docs/REGISTRO_PASSAGGI_CAMPAGNA_2040.md), precisato dalle decisioni di Marco del 15 dicembre 2026: sei edifici, base Fulmine, vista Biblioteca, valuta Fulmine, contenuti Fuoco indicati per hangar e shop.
+# Città Fulmine · Campagna 2040
+
+Anteprima isolata per il collaudo: non è il gioco ufficiale e non va unita al ramo principale. Nessuna modifica alla Home, ai salvataggi o all’economia.
+
+`npm run dev` avvia la demo. Su schermi larghi la scena resta centrata senza cambiare la posizione degli edifici. Su telefono riempie lo schermo. Tocca un edificio per farlo emergere e far apparire le sue azioni in basso.
+
+## Revisione del territorio
+- La Torre d’osservazione è sulla cresta a monte, raggiunta dalla scalinata. Dalla finestra si guarda verso la Biblioteca oltre la gola, lasciando abitato e arena alle spalle. Il binocolo ingrandisce la stessa veduta.
+- L’orizzonte e la veduta condividono colonne di basalto, foschia di tempesta e parafulmini in rame sulle creste.
+- I sei restauri attivano elementi diversi di Fulmine: parafulmine della torre, alimentazione dell’officina, insegna al plasma dello shop, tre contatti delle serrature, anello e archi dell’arena, sigillo conduttivo del sesto edificio.
+
+## Percorso di prova
+Nove incontri distinti → arena → simula la sconfitta del boss → restaura i sei edifici con i crediti Fulmine di prova. Ogni edificio ha un solo restauro. Le tre chiavi di prova aprono tre botole indipendenti. Premi “Azzera prova” per tornare allo stato iniziale.
+
+Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, ma non hanno ancora acquisti o potenziamenti reali. Costi e crediti sono solo di prova. Non si anticipano i premi delle botole né il contenuto del sesto edificio.
+
+- `npm test`: regole della demo.
+- `QA_URL=http://127.0.0.1:4173/ node controllo-browser.cjs`: percorso in Chromium con Playwright installato (facoltativi `PLAYWRIGHT`, `CHROMIUM` e `QA_DIR`).
+- `node standalone.cjs`: genera una copia HTML offline senza dipendenze esterne.
