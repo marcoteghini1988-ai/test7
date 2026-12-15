@@ -1,12 +1,36 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eclissi Stellare — Duello dei Motori</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14212a"><title>Città Fulmine · Campagna 2040</title>
+<link rel="stylesheet" href="./stile.css">
+</head>
+<body><main id="fulmine" data-view="citta" data-restored="false" data-gate="chiuso" aria-label="Città Fulmine">
+  <div id="immagine" aria-label="Vallata di Città Fulmine">
+    <div id="mondo"><img class="fondale" src="./art/terreno-fulmine.webp" alt="">
+      <div class="ombra torre"></div><img class="edificio torre" id="torre" data-edificio="torre" src="./art/torre-fulmine.webp" alt="">
+      <div class="ombra officina"></div><img class="edificio officina" id="officina" data-edificio="officina" src="./art/officina-rovina.webp" alt="">
+      <div class="ombra deposito"></div><img class="edificio deposito" id="deposito" data-edificio="deposito" src="./art/deposito-fulmine.webp" alt="">
+      <div class="ombra arena"></div><img class="edificio arena" id="arena" data-edificio="arena" src="./art/arena-fulmine.webp" alt="">
+    </div>
+    <div id="persone"></div>
+    <div id="accessi-tastiera" aria-label="Edifici"></div>
+    <div id="torre-interno"><img src="./art/sala-torre.webp" alt="" class="interno"><button type="button" class="ottica" aria-label="Binocolo montato nella sala d’osservazione"></button></div>
+    <div id="binocolo" aria-hidden="true"></div>
+  </div>
+  <header id="testata">
+    <div><p class="soprattitolo">Eclissi Stellare · Campagna 2040</p><h1>Città Fulmine</h1></div>
+    <div id="contatore"><span>COLLAUDO</span><strong id="vittorie">0/9</strong><small>sfide distinte</small></div>
+  </header>
+  <div class="nota" id="vista" aria-hidden="true"></div>
+  <footer id="pannello">
+    <div id="scheda" aria-live="polite">
+      <p class="soprattitolo" id="categoria">TERRITORIO 01 · FULMINE</p>
+      <h2 id="titolo">La vallata dopo la tempesta</h2>
+      <p id="descrizione">Tocca un edificio o uno sfidante.</p>
+    </div>
+    <div id="azioni"></div>
+    <div class="meta"><span>Prova isolata · nessun salvataggio</span><button type="button" id="reset">Azzera</button></div>
+  </footer>
+  <noscript>Per provare Fulmine serve JavaScript.</noscript>
+</main><script src="./prova.js" defer></script></body></html>

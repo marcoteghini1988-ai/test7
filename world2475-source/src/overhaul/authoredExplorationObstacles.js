@@ -1,7 +1,0 @@
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import manifest from './authoredExplorationObstacleManifest.json' with {type:'json'};
-// Only assets passing bilateral geometry/visual QA are listed in the manifest.
-export const explorationObstacleFor=power=>manifest[power]||null;
-export function disposeObstacle(root){const gs=new Set(),ms=new Set(),ts=new Set();root?.traverse(n=>{if(n.geometry)gs.add(n.geometry);for(const m of Array.isArray(n.material)?n.material:n.material?[n.material]:[]){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v);}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());ts.forEach(t=>t.dispose());}
-export async function loadExplorationObstacle(T,g){const a=explorationObstacleFor(g.power);if(!a)return null;const f=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(a.url);const model=f.scene,box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3()),s=(a.width||3.0)/Math.max(.01,size.x,size.z);model.scale.multiplyScalar(s);model.position.set(-center.x*s,-box.min.y*s,-center.z*s);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});const anchor=new T.Group();anchor.name='Authored obstacle '+g.power;anchor.position.set(g.x,.075,g.z);anchor.rotation.y=Math.atan2(-g.ux,-g.uz)+(a.rotation||0);anchor.add(model);return {group:anchor,dispose(){anchor.removeFromParent();disposeObstacle(model);}};}
