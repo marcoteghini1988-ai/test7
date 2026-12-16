@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--inchiostro:#0b1520;--rame:#dbc098;--avorio:#fff4db;--nota:#ece2ce;--largo:min(100vw,65dvh);font-family:system-ui,-apple-system,sans-serif}
 *,*:before,*:after{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101921;color:var(--avorio)}
 #app{position:relative;width:100vw;height:100dvh;overflow:hidden;isolation:isolate;background:#121b22}
-[hidden]{display:none!important}.respiro{position:absolute;inset:0;pointer-events:none;background:center/max(100%,177.78dvh) 100% no-repeat var(--ampio-url,url('./art/citta-larga.webp'))}
+[hidden]{display:none!important}.respiro{position:absolute;inset:0;pointer-events:none;background:center/max(100%,177.78dvh) 100% no-repeat var(--ampio-url,url('./art/citta-natura.webp'))}
 #stage{position:absolute;height:100%;width:var(--largo);left:50%;transform:translateX(-50%);overflow:hidden;touch-action:manipulation;isolation:isolate}
 
 @media(min-aspect-ratio:2/3){[data-scena=citta] #stage{mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}
@@ -101,23 +101,14 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 }
 
 #stato-azioni{margin:4px 0 0;color:#ffedc8;font-size:10px;line-height:1.15}
-/* Weather never covers the touch targets or moves the town geometry. */
-#strutture,#personaggi{z-index:2}
-#meteo{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
-[data-scena]:not([data-scena=citta]) #meteo{display:none}
-.nuvola{opacity:.42;animation:passa-nuvola 33s ease-in-out infinite alternate}
-.nuvola:nth-child(2){animation-duration:46s;animation-delay:-14s;opacity:.34}
-.nuvola:nth-child(3){animation-duration:40s;animation-delay:-19s}
-@keyframes passa-nuvola{from{transform:translate(-23px,-2px)}to{transform:translate(31px,4px)}}
-#scorre-acqua{fill:none;stroke:#cbedff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 10 5 13;opacity:.57;animation:passa-acqua 1.65s linear infinite}
-#scorre-acqua path+path{stroke-width:1.55;opacity:.72}
-@keyframes passa-acqua{from{stroke-dashoffset:31}to{stroke-dashoffset:0}}
-#scintille-acqua circle{animation:spruzzo 2.1s ease-out infinite}
-#scintille-acqua circle:nth-child(even){animation-delay:-1s}
-@keyframes spruzzo{0%,100%{opacity:0;transform:translateY(3px)}28%{opacity:.65;transform:translateY(0)}70%{opacity:.26;transform:translateY(2px)}}
-#fulmini{opacity:0}
-#fulmini.lampo{animation:lampo 1000ms ease-out 1}
-@keyframes lampo{0%{opacity:0}12%,24%{opacity:.98}51%{opacity:.46}100%{opacity:0}}
+/* Only moving pixels are replaced; the still image remains as fallback. */
+#strutture,#personaggi{z-index:3}
+#paesaggio-mosso,#tempesta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paesaggio-mosso{z-index:1}
+#tempesta{z-index:2}
+#paesaggio-largo{position:absolute;left:50%;top:0;width:max(100%,177.78dvh);height:100%;transform:translateX(-50%);pointer-events:none}
+[data-scena]:not([data-scena=citta]) :is(#paesaggio-mosso,#tempesta,#paesaggio-largo){display:none}
+@media(prefers-reduced-motion:reduce){#paesaggio-mosso,#tempesta,#paesaggio-largo{display:none!important}}
 .hud{grid-template:auto auto auto auto/1fr auto}
 #audio{grid-column:1/3;justify-self:end;min-height:28px;padding:2px 6px;margin-top:3px;pointer-events:auto;background:#182b3c;color:#fff4d8;font-size:10px}
 #audio[aria-pressed=true]{background:#d7e8ee;color:#153240;border-color:#94cee5}
@@ -129,8 +120,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 .impianto:not(.finiture) .bagliore-elettrico{animation:respiro-spie 3.8s ease-in-out infinite alternate}
 @keyframes respiro-spie{from{opacity:.44}to{opacity:.89}}
 @media(prefers-reduced-motion:reduce){
- .nuvola,#scorre-acqua,#scintille-acqua circle,#fulmini,.finiture .spie,.impianto:not(.finiture) .bagliore-elettrico{animation:none!important}
- #fulmini{display:none}
+ .finiture .spie,.impianto:not(.finiture) .bagliore-elettrico{animation:none!important}
 }
 .finiture[data-in-rilievo=true] .bordatura{stroke-width:3.05;opacity:1}
 .finiture[data-in-rilievo=true] .spie{stroke-width:5.5}

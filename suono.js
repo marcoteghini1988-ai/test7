@@ -4,7 +4,7 @@
 const app=document.querySelector('#app'), tasto=document.querySelector('#audio');
 const Audio=window.AudioContext||window.webkitAudioContext;
 if(!Audio){tasto.hidden=true;return;}
-let ctx,master,env,vento,acqua,rumore,detriti,acceso=false;
+let ctx,master,env,vento,acqua,fronde,pioggia,rumore,detriti,acceso=false;
 function noise(seconds,slow=false){
  const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*seconds),ctx.sampleRate), b=n.getChannelData(0);let last=0;
  for(let i=0;i<b.length;i++){const x=Math.random()*2-1;last=last*.92+x*.08;b[i]=slow?last:x;}
@@ -23,9 +23,14 @@ function init(){
  const limit=ctx.createDynamicsCompressor();limit.threshold.value=-16;limit.ratio.value=8;
  master.connect(limit).connect(ctx.destination);env=ctx.createGain();env.connect(master);
  rumore=noise(5);detriti=noise(5,true);
- vento=loop(48,480,.31,env,detriti);acqua=loop(480,1950,.055,env,rumore);
+ vento=loop(52,440,.30,env,detriti);
+ acqua=loop(290,2800,.073,env,rumore);
+ fronde=loop(1200,4700,.017,env,rumore);
+ pioggia=loop(2450,7200,.014,env,rumore);
  const respiro=ctx.createOscillator(), amp=ctx.createGain();
- respiro.frequency.value=.14;amp.gain.value=.055;respiro.connect(amp).connect(vento.gain);respiro.start();
+ respiro.frequency.value=.14;amp.gain.value=.055;respiro.connect(amp).connect(vento.gain);
+ const fruscio=ctx.createGain();fruscio.gain.value=.011;respiro.connect(fruscio).connect(fronde.gain);
+ respiro.start();
  new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena']});
 }
 function panorama(){
@@ -56,12 +61,19 @@ document.addEventListener('visibilitychange',()=>{
 });
 function tuono(id){
  if(!attivo())return;
- const src=ctx.createBufferSource(),lo=filt('lowpass',155+id*34),vol=ctx.createGain();
- const now=ctx.currentTime+.45+id*.20;src.buffer=detriti;lo.frequency.exponentialRampToValueAtTime(45,now+3.1);
- src.connect(lo).connect(vol).connect(master);
- vol.gain.setValueAtTime(.001,now);vol.gain.exponentialRampToValueAtTime(.70,now+.22);
- vol.gain.exponentialRampToValueAtTime(.001,now+3.25);
- src.start(now);src.stop(now+3.3);
+ const now=ctx.currentTime+.52+id*.20;
+ for(const [low,high,attack,tail,peak] of [[47,230,.16,3.8,.72],[180,690,.035,1.3,.17]]){
+   const src=ctx.createBufferSource(), hi=filt('highpass',low),lo=filt('lowpass',high),vol=ctx.createGain();
+   src.buffer=detriti;lo.frequency.setValueAtTime(high,now);lo.frequency.exponentialRampToValueAtTime(low*1.12,now+tail);
+   src.connect(hi).connect(lo).connect(vol).connect(master);
+   vol.gain.setValueAtTime(.001,now);vol.gain.exponentialRampToValueAtTime(peak,now+attack);
+   vol.gain.exponentialRampToValueAtTime(.001,now+tail);
+   src.start(now);src.stop(now+tail+.05);
+ }
+ vento.gain.setTargetAtTime(.38,now+.20,.37);
+ vento.gain.setTargetAtTime(.30,now+2.5,1.05);
+ pioggia.gain.setTargetAtTime(.025,now,.55);
+ pioggia.gain.setTargetAtTime(.014,now+3,1.3);
 }
 const firme={
  torre:[294,441,'sine'],hangar:[112,173,'triangle'],shop:[416,554,'sine'],serrature:[190,321,'triangle'],arena:[83,111,'sine'],recupero:[147,199,'triangle']

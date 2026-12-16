@@ -19,8 +19,9 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - `node standalone.cjs`: genera una copia HTML offline senza dipendenze esterne.
 
 ## Città viva
-- Nuvole e foschia scorrono su livelli indipendenti; le cascate e il torrente hanno riflessi e spruzzi in movimento.
-- I fulmini hanno una scarica a dissolvenza, senza lampeggi a raffica. I temporali sono visibili dalla mappa mentre le strutture restano ferme.
-- Aggiunte finiture distinte: ringhiere della torre, prese d’aria dell’hangar, cornici dello shop, tre contatti delle serrature, bordature dell’arena e sigillo del sesto edificio. Le spie dei restauri pulsano con discrezione.
-- Il tasto “Audio no” attiva acqua, vento, tuoni e un suono breve diverso per ogni edificio. Il sito parte in silenzio. Rispetta l’impostazione di sistema per il moto ridotto.
-- `QA_URL=file:///…/Citta-Fulmine-citta-viva.html node controllo-vita.cjs` controlla animazioni, audio effettivo, segnali degli edifici e moto ridotto.
+- Il torrente e le cascate muovono la texture dell’acqua dentro le sponde, non tratti o simboli sovrapposti. La schiuma segue la corrente, con accelerazioni nei salti.
+- La vegetazione risponde al vento: chiome, rami con foglie e ciuffi di fiori oscillano a ritmi diversi; tronchi, sponde e strutture restano fermi.
+- Le nuvole della scena scorrono e cambiano forma. Pioggia e lampi ramificati sono separati dal fondale: non ci sono fulmini permanenti dipinti nel cielo.
+- Il tasto “Audio no” attiva acqua, fronde, vento, pioggia, tuoni e i segnali degli edifici. L’audio parte solo al tocco. Aspetto e interazioni dei sei edifici restano indipendenti dal meteo.
+- Il sito rispetta il moto ridotto e sospende l’animazione quando non visibile.
+- `QA_URL=file:///…/Citta-Fulmine-tempesta-naturale.html node controllo-natura.cjs` controlla il movimento dei pixel nei materiali, le parti ferme, l’audio e il moto ridotto. Richiede Playwright e pngjs.

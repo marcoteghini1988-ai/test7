@@ -1,0 +1,161 @@
+/*
+ * Foreground weather for Città Fulmine. Transparent, with no markings in the
+ * river: rain sits in air and the electrical channels are rooted in the skyline.
+ * Coordinates are from the registered 550 × 979 plate.
+ */
+(() => {
+  'use strict';
+  const W = 550, H = 979;
+  const rods = [[237,88],[355,102],[465,64]];
+  const starts = [[276,18],[318,2],[510,-8]];
+  const states = new WeakMap();
+  const bounded = (x, a, b) => Math.max(a, Math.min(b, x));
+  const mix = (a,b,t) => a+(b-a)*t;
+  const mod = (x,n) => ((x%n)+n)%n;
+  // Stable physical channels: the plasma lights a single, textured path, it does not
+  // redraw a new zigzag every frame. Reproducible across phone and desktop.
+  function random(seed) {
+    return () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  function channel(a, b, depth, roughness, rng, points = []) {
+    if (!depth) { points.push(a); return points; }
+    const dx=b[0]-a[0], dy=b[1]-a[1];
+    const spread = (rng()-.5)*roughness;
+    const dist = Math.max(1, Math.hypot(dx,dy));
+    const u = .39+rng()*.22;
+    const middle = [mix(a[0],b[0],u)+dy/dist*spread, mix(a[1],b[1],u)-dx/dist*spread];
+    channel(a,middle,depth-1,roughness*.58,rng,points);
+    channel(middle,b,depth-1,roughness*.58,rng,points);
+    return points;
+  }
+  function arc(a,b,depth,rough,rng) {
+    const points=channel(a,b,depth,rough,rng);
+    points.push(b); return points;
+  }
+  function buildStrike(index, seed) {
+    const rng=random(seed), rod=rods[index], base=starts[index];
+    const origin=[base[0]+(rng()-.5)*70,base[1]+(rng()-.5)*15];
+    const trunk=arc(origin,rod,6,36+24*rng(),rng);
+    const forks=[];
+    for (let i=0;i<5;i++){
+      const n=Math.floor(8+i*8+rng()*6), a=trunk[n];
+      const side=i%2===0?-1:1;
+      const end=[bounded(a[0]+side*(38+rng()*49),2,W-2), Math.max(-13,a[1]-(i>1?12:21)-rng()*29)];
+      const points=arc(a,end,5,20+rng()*16,rng);
+      forks.push([points,.55+rng()*.62]);
+      if(i!==4){
+        const off=points[Math.floor(10+rng()*11)];
+        const small=[bounded(off[0]+side*(13+rng()*25),0,W),off[1]-9-rng()*17];
+        forks.push([arc(off,small,3,13,rng),.29+rng()*.31]);
+      }
+    }
+    return { rod, origin, trunk, forks };
+  }
+  function trace(ctx, pts, limit=1) {
+    const last=Math.max(2,Math.ceil(pts.length*limit));
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<last;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+    ctx.stroke();
+  }
+  function haze(ctx,x,y,r,a) {
+    const light=ctx.createRadialGradient(x,y,0,x,y,r);
+    light.addColorStop(0,'rgba(118,179,255,'+a+')');
+    light.addColorStop(.42,'rgba(98,153,219,'+(a*.48)+')');
+    light.addColorStop(1,'rgba(94,149,218,0)');
+    ctx.fillStyle=light;ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  const weatherRand=random(0xe5ff76c1);
+  // Tiny softened rain beads and sheets of rain mist. No straight decorative lines.
+  const drops=Array.from({length:236},()=>[
+    weatherRand()*W,weatherRand()*H,weatherRand(),weatherRand(),weatherRand()
+  ]);
+  let raindrop;
+  function sprite() {
+    if (raindrop) return raindrop;
+    const bitmap=document.createElement('canvas');bitmap.width=16;bitmap.height=36;
+    const c=bitmap.getContext('2d');
+    c.save();c.translate(8,18);c.scale(4.5,15);
+    const light=c.createRadialGradient(0,.15,0,0,0,1.12);
+    light.addColorStop(0,'rgba(209,227,243,.95)');light.addColorStop(.31,'rgba(194,219,238,.64)');
+    light.addColorStop(1,'rgba(194,219,238,0)');
+    c.fillStyle=light;c.fillRect(-1.6,-1.2,3.2,2.4);c.restore();
+    return (raindrop=bitmap);
+  }
+  function rain(ctx,t,flash) {
+    const blow=18+11*Math.sin(t*.51)+7*Math.sin(t*.97);
+    // Air perspective: distant rainfall softly lowers contrast, but is not a grey film.
+    const center=292+82*Math.sin(t*.096);
+    ctx.save();ctx.translate(center,144);ctx.rotate(.20);
+    const veil=ctx.createLinearGradient(-177,0,177,0);
+    veil.addColorStop(0,'rgba(151,187,209,0)');veil.addColorStop(.45,'rgba(151,187,209,.033)');
+    veil.addColorStop(.68,'rgba(140,179,203,.022)');veil.addColorStop(1,'rgba(151,187,209,0)');
+    ctx.fillStyle=veil;ctx.globalAlpha=.62+.24*Math.sin(t*.23)+flash*.20;
+    ctx.fillRect(-177,-117,354,215);ctx.restore();
+    const tex=sprite();
+    ctx.save();
+    // Draw in wind-aligned axes to avoid rotating each particle per frame.
+    ctx.transform(1,0,-.235 - .028*Math.sin(t*.8),1,0,0);
+    for(const [x0,y0,depth,phase,light] of drops){
+      const speed=190+depth*415;
+      const y=mod(y0+t*speed,H+30)-15;
+      const x=mod(x0+t*blow+phase*57,W+230);
+      const pulse=.70+.30*Math.sin(phase*6+t*3.1+y*.032);
+      const r=.55+depth*1.35, l=3.0+depth*6.9;
+      ctx.globalAlpha=(.10+light*.23)*(depth*.49+.43)*pulse*(y<290?1.12:1)*(1+flash*.52);
+      ctx.drawImage(tex,x-r*.5,y-l*.5,r,l);
+    }
+    ctx.restore();
+  }
+  function electric(ctx,strike,t) {
+    const pulse = t<.050 ? t/.050 : Math.exp(-(t-.05)*4.7);
+    if(pulse<.022)return;
+    const limit=bounded(t/.039,.09,1);
+    ctx.save();ctx.globalCompositeOperation='screen';
+    const {origin,rod,trunk,forks}=strike;
+    haze(ctx,mix(origin[0],rod[0],.25),Math.max(14,origin[1]+7),127,pulse*.31);
+    haze(ctx,mix(origin[0],rod[0],.67),mix(origin[1],rod[1],.62),58,pulse*.24);
+    if(limit>.91)haze(ctx,rod[0],rod[1],24,pulse*.43);
+    ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.strokeStyle='rgba(72,148,255,'+(pulse*.11)+')';ctx.lineWidth=10.4;trace(ctx,trunk,limit);
+    ctx.strokeStyle='rgba(104,177,255,'+(pulse*.30)+')';ctx.lineWidth=5.1;trace(ctx,trunk,limit);
+    if(limit>.65){
+      for(const [branch,width] of forks){
+        ctx.strokeStyle='rgba(123,186,255,'+(pulse*.31)+')';ctx.lineWidth=width*3.0;trace(ctx,branch);
+        ctx.strokeStyle='rgba(207,231,255,'+(pulse*.72)+')';ctx.lineWidth=width;trace(ctx,branch);
+      }
+    }
+    ctx.strokeStyle='rgba(162,211,255,'+(pulse*.92)+')';ctx.lineWidth=2.7;trace(ctx,trunk,limit);
+    ctx.strokeStyle='rgba(246,252,255,'+bounded((pulse-.12)*1.23,0,1)+')';ctx.lineWidth=1.38;
+    trace(ctx,trunk,limit);
+    ctx.restore();
+  }
+  function draw(ctx,t,width,height,app) {
+    if (!width || !height || !Number.isFinite(t)) return;
+    const owner=app||ctx;
+    let state=states.get(owner);
+    if(!state||t<state.t-1) {
+      state={t,start:2.27,next:2.27,flash:-10,strike:null,count:0};
+      states.set(owner,state);
+    }
+    state.t=t;
+    if(t>=state.next){
+      const index=state.count%rods.length;
+      state.flash=t;state.strike=buildStrike(index,0x913b745e + state.count*2777);
+      state.count++; state.next=t+[10.9,13.4,8.75,12.1][(state.count-1)%4];
+      if(app&&typeof CustomEvent==='function'){
+        app.dispatchEvent(new CustomEvent('fulmine:meteo',{detail:{tipo:'tuono',variante:index}}));
+      }
+    }
+    const since=t-state.flash,light=state.strike&&since<.84 ? Math.exp(-since*4.6) : 0;
+    ctx.save();
+    ctx.setTransform(width/W,0,0,height/H,0,0);
+    ctx.clearRect(0,0,W,H);
+    rain(ctx,t,light);
+    if(state.strike && since<.84)electric(ctx,state.strike,since);
+    ctx.restore();
+  }
+  globalThis.FulmineTempesta=Object.freeze({draw});
+})();

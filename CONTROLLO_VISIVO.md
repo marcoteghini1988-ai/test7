@@ -8,5 +8,5 @@
 
 ## Schermo intero e città animata
 - Confrontare lo stesso edificio su telefono e desktop: la città non viene tagliata e le sole azioni disponibili restano subito sotto l’edificio. L’allineamento deve ricalcolarsi ruotando lo schermo.
-- Verificare che nuvole, acqua e scarica di Fulmine siano visibili senza spostare gli edifici, coprire i tasti o produrre raffiche di lampi. Verificare separatamente il moto ridotto.
+- Confrontare fotogrammi: l’acqua si muove dentro le sponde senza trattini; la chioma degli alberi e i fiori oscillano senza muovere pietre e tronchi. Le nuvole cambiano posizione e i lampi compaiono solo al momento della scarica, senza raffiche. Verificare separatamente il moto ridotto.
 - Provare “Audio no”: solo dopo l’attivazione si sentono ambiente, tuoni e i segnali brevi dei singoli edifici. Spegnendolo tutti i livelli tornano al silenzio.

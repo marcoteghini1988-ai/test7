@@ -2,12 +2,12 @@
 const {chromium}=require(process.env.PLAYWRIGHT || 'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const out=process.env.QA_DIR||'/tmp/fulmine-viva-qa';
+const out=process.env.QA_DIR||'/tmp/fulmine-natura-percorso';
 const url=process.env.QA_URL||'http://127.0.0.1:4189/';
 const names=['torre','hangar','shop','serrature','recupero','arena'];
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium', args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium', args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  try{
  for(const [key,width,height] of [['telefono',390,827],['stretto',360,800],['desktop',1200,900],['fold',720,620],['orizzontale',740,360]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -51,7 +51,7 @@ fs.mkdirSync(out,{recursive:true});
   }
   assert(await page.evaluate(()=>document.body.scrollHeight<=innerHeight&&document.body.scrollWidth<=innerWidth));
   const wide=await page.locator('.respiro').evaluate(el=>({bg:getComputedStyle(el).backgroundImage,size:el.getBoundingClientRect().toJSON()}));
-  assert(wide.bg.includes('citta-larga.webp')||wide.bg.includes('data:image/webp;'));
+  assert(wide.bg.includes('citta-natura.webp')||wide.bg.includes('data:image/webp;'));
   assert.equal(wide.size.width,width);assert.equal(wide.size.height,height);
   for(const n of names){const b=await building(n).boundingBox();assert(b.x>=0&&b.x+b.width<=width&&b.y>=0&&b.y+b.height<=height);}
   if(key==='desktop'){
