@@ -72,6 +72,12 @@ for(const [id,b] of Object.entries(B)){
  const gruppo=document.createElement('div');gruppo.className='edificio-unita';gruppo.dataset.edificio=id;coords(gruppo,b);
  const img=document.createElement('img');img.className='edificio';img.alt='';img.dataset.edificio=id;img.id='e-'+id;coords(img,b);
  img.addEventListener('load',()=>updateMask(id,img));gruppo.append(img);q('#strutture').append(ombra,gruppo);buildingEls.set(id,img);
+ if(id==='arena'){
+  for(const stato of ['rovina','ok']){
+   const varco=document.createElement('img');varco.className='arena-varco';varco.dataset.varco=stato;
+   varco.alt='';varco.setAttribute('aria-hidden','true');varco.src=art('arena-varco-'+stato+'.svg');gruppo.append(varco);
+  }
+ }
  if(id!=='centrale'&&id!=='arena'){
  const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');dettaglio.dataset.finitura=id;coords(dettaglio,b);gruppo.append(dettaglio);
  const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');gruppo.append(circuito);restauri.set(id,{circuito,dettaglio});}

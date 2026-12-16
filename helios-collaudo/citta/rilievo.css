@@ -40,3 +40,8 @@
 /* The painted hangar already has broken ribs. Old copper outlines projected
    beyond the ruin and appeared to float over the observatory approach on Fold. */
 #strutture .finiture[data-finitura="hangar"] :is(.incisione,.bordatura){display:none}
+
+/* Entrance art is inside the existing hit mask and shares the Arena's exact projection and lift. */
+#strutture .arena-varco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#e-arena[data-stato="rovina"] ~ .arena-varco[data-varco="rovina"],
+#e-arena[data-stato="ok"] ~ .arena-varco[data-varco="ok"]{display:block}

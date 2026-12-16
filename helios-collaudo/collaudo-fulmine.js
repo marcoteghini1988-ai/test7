@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const origin=location.origin;
- const localCity=new URL('./fulmine/index.html?vista=citta&cornice=helios&ed=ingresso1',document.currentScript.src);
+ const localCity=new URL('./fulmine/index.html?vista=citta&cornice=helios&ed=voltillery1',document.currentScript.src);
  const modernCrypto=typeof crypto.randomUUID==='function';
  if(!modernCrypto)return;
  let city, stage, opener, route, balanceObserver;
