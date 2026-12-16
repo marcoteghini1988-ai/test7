@@ -31,6 +31,6 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - `node controllo-meteo.cjs` controlla pioggia e lampi negli stessi istanti su telefono e desktop. Con `OLD_WEATHER` confronta il vecchio effetto con il nuovo.
 
 ## Abitanti del villaggio e sfidanti
-- Tre abitanti hanno azioni d’ambiente: un tecnico lavora col probe accanto alla cassetta, un custode controlla la lanterna all’imbocco del ponte e un facchino trasporta una cassa sul viale. Non sono incontri e non intercettano i tocchi.
-- I nove sfidanti originali restano gli stessi. Le figure sono scalate con la profondità e poggiano su sentieri, piazzali o pianerottoli. Il rombo a terra li distingue dagli abitanti; l’area di tocco resta più ampia della figura. Le regole di sblocco dell’arena non cambiano.
-- `node controllo-abitanti.cjs` controlla la posizione e la selezione reale di tutti i nove incontri, su telefono, Fold e desktop.
+- Due figure dipinte in scala con la città fanno manutenzione: sulla via alta un addetto lavora su un contatto di rame, all’imbocco del ponte un altro controlla la lanterna schermata. Le pose cambiano con piedi ancorati al terreno. Gli abitanti non hanno interazioni.
+- I nove sfidanti conservano i modelli originali, in scala sui sentieri e sui piazzali. Le spade con il numero si possono toccare direttamente; dopo una vittoria appaiono una spunta e lo stato “Vinto” nell’elenco. Il pulsante “Sfidanti” apre il registro con ritratti, nomi e posizioni; scegli una riga per aprire lo stesso incontro.
+- `node controllo-abitanti.cjs` controlla il tocco su figure e distintivi, il registro e tutti e nove gli incontri su telefono, Fold, desktop e in orizzontale.

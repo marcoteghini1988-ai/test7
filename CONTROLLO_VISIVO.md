@@ -16,6 +16,6 @@
 - Confrontare pioggia e scarica negli stessi istanti: le gocce devono vedersi sulla città, il ramo del fulmine deve essere leggibile sul telefono e le scariche non devono ripetersi a raffica.
 
 ## Villaggio e incontri
-- Confrontare i piedi di ogni sfidante con la pavimentazione e le porte vicine; le persone lontane devono essere più piccole senza rendere la sfida difficile da toccare.
-- Verificare il tecnico sulla via alta, il custode che alza e pulisce la lanterna e il facchino che cammina e posa la cassa. Gli abitanti non hanno rombi o pulsanti; i loro gesti non toccano gli edifici o il meteo.
-- Provare tutti e nove gli incontri toccando le figure, confermare che contino una volta sola e aprano l’arena come prima.
+- Confrontare i piedi di ogni sfidante con la pavimentazione e le porte vicine. Toccare sia la figura sia lo stemma sopra di essa (spade e numero), anche in orizzontale. Il ritratto e il nome della scheda devono corrispondere al personaggio.
+- Controllare i due artigiani: i gesti mettono in movimento attrezzo/lanterna e corpo senza trascinare il selciato; le scarpe non scivolano. Sono figure di sfondo, senza stemma né interazioni. Col moto ridotto devono apparire fermi.
+- Dal registro “Sfidanti”, controllare tutti e nove gli incontri con nome e luogo; dopo la vittoria controllare la spunta, lo stato “Vinto” e il contatore. L’arena deve sbloccarsi dopo la nona vittoria distinta.

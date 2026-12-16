@@ -22,13 +22,24 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 .scheda{max-width:760px;margin:auto}#descrizione{margin:4px 0 7px;color:var(--nota);font-size:13px;line-height:1.31}#azioni{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}#azioni .secondario{background:#15283a;color:#fff1cf;border-color:#b89e75}
 #scelte-accessibili{position:absolute;left:12px;top:18%;z-index:6}.accesso{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);pointer-events:none;padding:0;min-height:0}.accesso:focus-visible{position:relative;width:auto;min-height:38px;height:auto;opacity:1;clip-path:none;pointer-events:auto;padding:6px;margin:2px}
 /* Hit targets stay large even though the actual people are grounded and smaller. */
-.persona{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-68%);width:42px;height:40px;min-height:0;border:0;background:none;padding:0;pointer-events:auto}
+.persona{position:absolute;left:var(--x);top:var(--y);margin:-27.2px 0 0 -21px;width:42px;height:40px;min-height:0;border:0;background:none;padding:0;pointer-events:auto}
 .persona img{position:absolute;display:block;left:50%;bottom:calc(32% - var(--stat) * .080dvh);transform:translateX(-50%);height:calc(var(--stat) * 1dvh);width:auto;object-fit:contain;filter:drop-shadow(.6px 1px .75px #101519);pointer-events:none}
-.persona:before,.persona:after{content:'';position:absolute;left:50%;pointer-events:none}
-.persona:before{bottom:calc(32% - 1px);width:calc(var(--stat) * .45dvh);height:3px;transform:translateX(-50%);background:radial-gradient(ellipse,#151719cc,transparent 71%)}
-.persona:after{bottom:calc(32% - 7px);width:5px;height:5px;background:#ffe5a7;border:1px solid #502f1c;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 3px #efbb6c92}
-.persona[data-vinto=true]:after{background:#a7d6a1;border-color:#264834;box-shadow:none}
-.persona[aria-pressed=true]:after{box-shadow:0 0 0 1px #fff3bf,0 0 6px #ffcf7e}
+.persona:before{content:'';position:absolute;left:50%;pointer-events:none;bottom:calc(32% - 1px);width:calc(var(--stat) * .45dvh);height:3px;transform:translateX(-50%);background:radial-gradient(ellipse,#151719cc,transparent 71%)}
+.stemma-sfida{position:absolute;z-index:1;left:50%;bottom:calc(32% + var(--stat) * .92dvh + 3px);transform:translateX(-50%);min-width:29px;height:20px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 4px;color:#ffefcd;background:#172932;border:1px solid #d5ad76;border-radius:4px;font:750 11px/1 system-ui;box-shadow:0 1px 3px #041215b8}
+.stemma-sfida::after{content:'';position:absolute;left:calc(50% - 2px);top:100%;width:4px;height:4px;transform:translateY(-1px) rotate(45deg);background:inherit;border:solid #d5ad76;border-width:0 1px 1px 0}
+.definizioni{position:absolute;pointer-events:none}.icona-sfida{width:13px;height:13px;flex:none;color:#ffdeaa;vertical-align:-2px}
+.persona[data-vinto=true] .stemma-sfida{color:#dbeadc;background:#213630;border-color:#95b5a2}.persona[data-vinto=true] .stemma-sfida::after{border-color:#95b5a2}.persona[data-vinto=true] .icona-sfida{color:#c1dfbc}
+.persona[aria-pressed=true]{z-index:2}.persona[aria-pressed=true] .stemma-sfida{color:#142431;background:#f4d294;border-color:#fff1cc}.persona[aria-pressed=true] .icona-sfida{color:inherit}.persona[aria-pressed=true] img{filter:drop-shadow(0 0 2px #f4d294) drop-shadow(.6px 1px .75px #101519)}
+#apri-sfidanti{pointer-events:auto;grid-column:1;grid-row:2;min-height:26px;padding:2px 6px;background:#243744;color:#ffe8b6;border:1px solid #b79767;font-size:10px}
+#apri-sfidanti .icona-sfida{width:12px;height:12px}
+#testata-azione{display:flex;align-items:center;gap:10px}#ritratto-sfidante{width:39px;height:49px;object-fit:contain;background:#20313acc;border:1px solid #c6a5757d;border-radius:4px;padding:3px}
+#registro-sfidanti{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:16px;border:1px solid #a68b66;border-radius:8px;background:#112433;color:var(--avorio);box-shadow:0 14px 60px #06141cbe}
+#registro-sfidanti::backdrop{background:#07152179}.registro-testa{display:flex;justify-content:space-between;align-items:center;gap:8px}.chiudi-registro{min-height:36px;background:#1f3545;color:var(--avorio)}
+.registro-legenda{font-size:12px;margin:9px 0 12px;color:#e0d1b3}
+#lista-sfidanti{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.riga-sfida{display:grid;width:100%;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;background:#1b3241;border-color:#b59b715c;color:#fff4db;font-size:13px;padding:4px 8px;min-height:46px}
+.riga-sfida img{width:28px;height:34px;object-fit:contain}.riga-sfida strong,.riga-sfida small{display:block}.riga-sfida small{margin-top:2px;font-size:10px;color:#d4c8ad}.esito-sfida{font-size:10px;color:#ffdb9e}.riga-sfida[data-vinto=true] .esito-sfida{color:#c1dfbc}
+@media(max-height:500px){.stemma-sfida{min-width:21px;height:15px;gap:2px;padding:0 2px;font-size:9px}.icona-sfida{width:10px;height:10px}}
 
 #veduta .panorama{transition:transform .23s ease;transform-origin:var(--mira-x) var(--mira-y)}
 #ottica{pointer-events:auto;position:absolute;left:67%;top:60%;width:21%;height:24%;background:transparent;border:0}
@@ -161,4 +172,4 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 [data-scena]:not([data-scena=citta]) #abitanti{display:none}
 /* A very short landscape map brings the paved stops close together.
    Shrink their hit bounds here only, so one challenger can't block another. */
-@media(max-height:500px){.persona{width:25px;height:23px}}
+@media(max-height:500px){.persona{margin:-15.64px 0 0 -12.5px;width:25px;height:23px}}

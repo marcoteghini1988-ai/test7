@@ -42,9 +42,19 @@ for(const [id,b] of Object.entries(B)){
  const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,{circuito,dettaglio});
  const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
 }
+const registro=q('#registro-sfidanti'), apriRegistro=q('#apri-sfidanti'), righeSfidanti=[];
+const avatar=i=>art('avatar-'+String(i+1).padStart(2,'0')+'.webp');
+apriRegistro.onclick=()=>registro.showModal();
+registro.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
 people.forEach(([nome,x,y,altezza,posto],i)=>{
  const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza);coords(bt,{x,y});
- const f=document.createElement('img');f.alt='';f.src=art('avatar-'+String(i+1).padStart(2,'0')+'.webp');bt.append(f);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
+ const f=document.createElement('img');f.alt='';f.src=avatar(i);
+ const stemma=document.createElement('span');stemma.className='stemma-sfida';stemma.setAttribute('aria-hidden','true');stemma.innerHTML='<svg class="icona-sfida" viewBox="0 0 16 16" aria-hidden="true"><use href="#lame"></use></svg><span class="numero-sfida">'+(i+1)+'</span>';
+ bt.append(f,stemma);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
+ const li=document.createElement('li'),riga=document.createElement('button'),ritratto=document.createElement('img'),voce=document.createElement('span'),nomeRiga=document.createElement('strong'),luogo=document.createElement('small'),esito=document.createElement('span');
+ riga.type='button';riga.className='riga-sfida';ritratto.alt='';ritratto.src=avatar(i);nomeRiga.textContent=(i+1)+'. '+nome;luogo.textContent=posto;esito.className='esito-sfida';voce.append(nomeRiga,luogo);riga.append(ritratto,voce,esito);li.append(riga);q('#lista-sfidanti').append(li);
+ riga.onclick=()=>{registro.close();scegli(i);actions.querySelector('button:not(:disabled)')?.focus();};
+ righeSfidanti.push({riga,esito,bt,stemma,nome});
 });
 const chiavi=document.createElement('div'),botole=document.createElement('div');chiavi.className='parete';botole.className='pavimento';
 for(let n=1;n<=3;n++){const b=document.createElement('button'),f=document.createElement('div');b.type='button';b.className='serratura';b.dataset.serratura=n;b.textContent=n;b.setAttribute('aria-label','Usa chiave di prova '+n);b.onclick=()=>{R.apriBotola(stato,n);render();};chiavi.append(b);f.className='botola';f.dataset.botola=n;botole.append(f);}
@@ -89,9 +99,15 @@ if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(
 function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);const {circuito,dettaglio}=restauri.get(id);circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 function render(){
  app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
- q('#hud-sfide').textContent=stato.wins.size+'/9 sfide';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
+ q('#hud-sfide').textContent=stato.wins.size+'/9';apriRegistro.hidden=scene!=='citta';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
  aggiornaEdifici();
- for(const p of q('#personaggi').children){const i=Number(p.dataset.incontro)-1;p.dataset.vinto=String(stato.wins.has(R.incontri[i]));p.setAttribute('aria-pressed',String(scene==='citta'&&sel===i));}
+ righeSfidanti.forEach(({riga,esito,bt,stemma,nome},i)=>{
+ const vinto=stato.wins.has(R.incontri[i]);
+ bt.dataset.vinto=String(vinto);bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome+(vinto?' (vinto)':''));
+ bt.setAttribute('aria-pressed',String(scene==='citta'&&sel===i));
+ stemma.querySelector('use').setAttribute('href',vinto?'#spunta':'#lame');riga.dataset.vinto=String(vinto);esito.textContent=vinto?'Vinto':'Da sfidare';
+ });
+ const ritrattoSfida=q('#ritratto-sfidante');ritrattoSfida.hidden=!(scene==='citta'&&typeof sel==='number');if(!ritrattoSfida.hidden)ritrattoSfida.src=avatar(sel);
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.textContent=open?'Aperta':'Chiusa';}
  const visible=scene!=='citta'||sel!==null;menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
  let cat='',tit='',descr='';if(!visible)return;
@@ -107,7 +123,7 @@ function render(){
  if(detail==='shop'){azione('Pacchetti Fuoco',()=>{q('#descrizione').textContent='Pacchetti Fuoco pagati in crediti Fulmine. Catalogo e prezzi da definire.'});azione('Migliora carte Fuoco',()=>{q('#descrizione').textContent='Miglioramenti per carte Fuoco in crediti Fulmine. Carte e costi da definire.'});}
  if(detail==='recupero')descr='Edificio ripristinato. Il contenuto non è ancora deciso.';
  azione('Torna in città',indietro,{alt:true});}
- else if(typeof sel==='number'){cat='INCONTRO '+(sel+1)+' / 09';tit=people[sel][0];descr='Esito simulato: le battaglie e i salvataggi non sono collegati.';const key=R.incontri[sel],n=stato.wins.has(key);azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
+ else if(typeof sel==='number'){cat='SFIDANTE '+(sel+1)+' / 09';tit=people[sel][0];descr=people[sel][4]+' · Incontro di prova.';const key=R.incontri[sel],n=stato.wins.has(key);azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
  if(sel==='torre')azione('Entra',()=>entra('torre'));
  if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
