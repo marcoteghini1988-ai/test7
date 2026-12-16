@@ -29,3 +29,8 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - Telefono, Fold aperto e tablet touch usano la stessa inquadratura e gli stessi sei lotti. Lo spazio laterale è una sfumatura della stessa immagine, non altro territorio. Solo sul desktop con puntatore fine la scenografia continua ai lati.
 - `node controllo-fold.cjs` controlla il tocco, la stessa posizione dei lotti, il menu sotto l’edificio e il passaggio a telefono, Fold, tablet e orizzontale.
 - `node controllo-meteo.cjs` controlla pioggia e lampi negli stessi istanti su telefono e desktop. Con `OLD_WEATHER` confronta il vecchio effetto con il nuovo.
+
+## Abitanti del villaggio e sfidanti
+- Tre abitanti hanno azioni d’ambiente: un tecnico lavora col probe accanto alla cassetta, un custode controlla la lanterna all’imbocco del ponte e un facchino trasporta una cassa sul viale. Non sono incontri e non intercettano i tocchi.
+- I nove sfidanti originali restano gli stessi. Le figure sono scalate con la profondità e poggiano su sentieri, piazzali o pianerottoli. Il rombo a terra li distingue dagli abitanti; l’area di tocco resta più ampia della figura. Le regole di sblocco dell’arena non cambiano.
+- `node controllo-abitanti.cjs` controlla la posizione e la selezione reale di tutti i nove incontri, su telefono, Fold e desktop.

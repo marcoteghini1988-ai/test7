@@ -14,3 +14,8 @@
 ## Controlli aggiunti
 - Confrontare la stessa città su telefono, Fold aperto e tablet touch, anche ruotandoli. Nessuna porzione extra deve comparire; edifici, posizione e pulsanti rimangono gli stessi.
 - Confrontare pioggia e scarica negli stessi istanti: le gocce devono vedersi sulla città, il ramo del fulmine deve essere leggibile sul telefono e le scariche non devono ripetersi a raffica.
+
+## Villaggio e incontri
+- Confrontare i piedi di ogni sfidante con la pavimentazione e le porte vicine; le persone lontane devono essere più piccole senza rendere la sfida difficile da toccare.
+- Verificare il tecnico sulla via alta, il custode che alza e pulisce la lanterna e il facchino che cammina e posa la cassa. Gli abitanti non hanno rombi o pulsanti; i loro gesti non toccano gli edifici o il meteo.
+- Provare tutti e nove gli incontri toccando le figure, confermare che contino una volta sola e aprano l’arena come prima.

@@ -21,9 +21,15 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 #azioni-pannello{position:absolute;inset:auto 0 0;z-index:8;padding:26px 15px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#071524 0%,#081827f4 63%,transparent);pointer-events:none}
 .scheda{max-width:760px;margin:auto}#descrizione{margin:4px 0 7px;color:var(--nota);font-size:13px;line-height:1.31}#azioni{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}#azioni .secondario{background:#15283a;color:#fff1cf;border-color:#b89e75}
 #scelte-accessibili{position:absolute;left:12px;top:18%;z-index:6}.accesso{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);pointer-events:none;padding:0;min-height:0}.accesso:focus-visible{position:relative;width:auto;min-height:38px;height:auto;opacity:1;clip-path:none;pointer-events:auto;padding:6px;margin:2px}
-.persona{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-88%);width:clamp(26px,9%,43px);height:clamp(30px,5.3%,48px);min-height:0;border:0;background:none;padding:0;pointer-events:auto}
-.persona img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px #101519be);pointer-events:none}
-.persona:after{content:'';position:absolute;bottom:2%;left:50%;width:7px;height:7px;border-radius:50%;background:#ffe3a2;border:1px solid #2a2520;transform:translateX(-50%)}.persona[data-vinto=true]:after{background:#b4d7b0}
+/* Hit targets stay large even though the actual people are grounded and smaller. */
+.persona{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-68%);width:42px;height:40px;min-height:0;border:0;background:none;padding:0;pointer-events:auto}
+.persona img{position:absolute;display:block;left:50%;bottom:calc(32% - var(--stat) * .080dvh);transform:translateX(-50%);height:calc(var(--stat) * 1dvh);width:auto;object-fit:contain;filter:drop-shadow(.6px 1px .75px #101519);pointer-events:none}
+.persona:before,.persona:after{content:'';position:absolute;left:50%;pointer-events:none}
+.persona:before{bottom:calc(32% - 1px);width:calc(var(--stat) * .45dvh);height:3px;transform:translateX(-50%);background:radial-gradient(ellipse,#151719cc,transparent 71%)}
+.persona:after{bottom:calc(32% - 7px);width:5px;height:5px;background:#ffe5a7;border:1px solid #502f1c;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 3px #efbb6c92}
+.persona[data-vinto=true]:after{background:#a7d6a1;border-color:#264834;box-shadow:none}
+.persona[aria-pressed=true]:after{box-shadow:0 0 0 1px #fff3bf,0 0 6px #ffcf7e}
+
 #veduta .panorama{transition:transform .23s ease;transform-origin:var(--mira-x) var(--mira-y)}
 #ottica{pointer-events:auto;position:absolute;left:67%;top:60%;width:21%;height:24%;background:transparent;border:0}
 [data-scena=torre] #veduta,[data-scena=binocolo] #veduta,[data-scena=torre] #interno,[data-scena=binocolo] #lenti,[data-scena=dettaglio] #dettaglio,[data-scena=serrature] #serrature{display:block}
@@ -149,3 +155,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
  }
 }
 [data-inquadratura=compatta] :is(#paesaggio-largo,#nuvole-largo,#piante-largo){display:none!important}
+
+#abitanti{position:absolute;inset:0;z-index:5;pointer-events:none}
+#personaggi{z-index:6}
+[data-scena]:not([data-scena=citta]) #abitanti{display:none}

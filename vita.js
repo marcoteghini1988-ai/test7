@@ -24,6 +24,7 @@
  };
  const map=pack(false),sides=pack(true),rain=layer('tempesta',stage,building),ctx=rain.getContext('2d',{alpha:true});
  let raf=0,prev=0,t=0,landImage;
+ globalThis.FulmineAbitanti?.create(document.querySelector('#abitanti'));
  function dim(c){
    const r=c.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.42);
    return [Math.max(1,Math.round(r.width*dpr)),Math.max(1,Math.round(r.height*dpr))];

@@ -20,10 +20,17 @@ const elementi={
  arena:'Anello di conduzione e scarica tra le guglie.',
  recupero:'Sigillo conduttivo sul portone. Il contenuto resta da definire.'
 };
+// x/y is the contact of the boots with the actual paving, not the sprite center.
 const people=[
- ['Juqelvessa',44,81],['Ingegnere dei sistemi',15,63],['Tecnico del sacrificio',86,61],
- ['Operatrice degli scudi',59,74],['Lirena Vessalun',9,45],['Tecnico di recupero',61,37.5],
- ['Capomeccanico',89,48],['Ingegnere energetico',53,45],['Ufficiale del reattore',48,31]
+ ['Juqelvessa',42.1,80.5,2.9,'Viale d’ingresso'],
+ ['Ingegnere dei sistemi',12.6,64.0,2.58,'Piazzale ovest dell’arena'],
+ ['Tecnico del sacrificio',87.5,64.0,2.58,'Piazzale est dell’arena'],
+ ['Operatrice degli scudi',46.6,73.5,2.77,'Piede della scalinata dell’arena'],
+ ['Lirena Vessalun',47.3,42.3,2.20,'Curva davanti allo shop'],
+ ['Tecnico di recupero',54.0,36.1,2.02,'Viale davanti all’officina'],
+ ['Capomeccanico',59.9,32.4,1.94,'Accesso alla terrazza dell’officina'],
+ ['Ingegnere energetico',41.8,48.2,2.29,'Tornante vicino alla camera delle serrature'],
+ ['Ufficiale del reattore',56.1,25.9,1.82,'Sentiero alto dopo la torre']
 ];
 function coords(node,o){for(const k of ['x','y','w'])if(o[k]!==undefined)node.style.setProperty('--'+k,o[k]+'%');}
 function updateMask(id,img){try{const c=document.createElement('canvas'),s=Math.min(1,370/img.naturalWidth);c.width=Math.ceil(img.naturalWidth*s);c.height=Math.ceil(img.naturalHeight*s);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);masks.set(id,ctx.getImageData(0,0,c.width,c.height));}catch{masks.delete(id);}}
@@ -35,8 +42,8 @@ for(const [id,b] of Object.entries(B)){
  const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,{circuito,dettaglio});
  const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
 }
-people.forEach(([nome,x,y],i)=>{
- const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);coords(bt,{x,y});
+people.forEach(([nome,x,y,altezza,posto],i)=>{
+ const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza);coords(bt,{x,y});
  const f=document.createElement('img');f.alt='';f.src=art('avatar-'+String(i+1).padStart(2,'0')+'.webp');bt.append(f);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
 });
 const chiavi=document.createElement('div'),botole=document.createElement('div');chiavi.className='parete';botole.className='pavimento';
@@ -84,7 +91,7 @@ function render(){
  app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
  q('#hud-sfide').textContent=stato.wins.size+'/9 sfide';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
  aggiornaEdifici();
- for(const p of q('#personaggi').children)p.dataset.vinto=String(stato.wins.has(R.incontri[Number(p.dataset.incontro)-1]));
+ for(const p of q('#personaggi').children){const i=Number(p.dataset.incontro)-1;p.dataset.vinto=String(stato.wins.has(R.incontri[i]));p.setAttribute('aria-pressed',String(scene==='citta'&&sel===i));}
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.textContent=open?'Aperta':'Chiusa';}
  const visible=scene!=='citta'||sel!==null;menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
  let cat='',tit='',descr='';if(!visible)return;
