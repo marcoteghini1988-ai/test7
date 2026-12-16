@@ -5,7 +5,7 @@ Anteprima isolata per il collaudo: non è il gioco ufficiale e non va unita al r
 `npm run dev` avvia la demo. Su schermi larghi la scena resta centrata senza cambiare la posizione degli edifici. Su telefono riempie lo schermo. Tocca un edificio per farlo emergere e far apparire le sue azioni in basso.
 
 ## Revisione del territorio
-- La Torre d’osservazione è sulla cresta a monte, raggiunta dalla scalinata. Dalla finestra si guarda verso la Biblioteca oltre la gola, lasciando abitato e arena alle spalle. Il binocolo ingrandisce la stessa veduta.
+- La Torre d’osservazione è di nuovo sulla piazzola originale in alto a sinistra. Dalla finestra si vede il panorama della parte alta di Fulmine, senza inquadrare la Biblioteca o l’arena. Il binocolo ingrandisce lo stesso panorama, come il meccanismo della Biblioteca della Home.
 - L’orizzonte e la veduta condividono colonne di basalto, foschia di tempesta e parafulmini in rame sulle creste.
 - I sei restauri attivano elementi diversi di Fulmine: parafulmine della torre, alimentazione dell’officina, insegna al plasma dello shop, tre contatti delle serrature, anello e archi dell’arena, sigillo conduttivo del sesto edificio.
 

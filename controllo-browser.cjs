@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT || 'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const out=process.env.QA_DIR||'/tmp/fulmine-rev';
+const out=process.env.QA_DIR||'/tmp/fulmine-alta-qa';
 const url=process.env.QA_URL||'http://127.0.0.1:4189/';
 const names=['torre','hangar','shop','serrature','recupero','arena'];
 fs.mkdirSync(out,{recursive:true});
@@ -30,18 +30,21 @@ fs.mkdirSync(out,{recursive:true});
   }
   assert.equal(await page.locator('#azioni-pannello').isVisible(),false);
   assert.equal(await page.locator('.impianto:visible').count(),0);
+  const posizione=await building('torre').evaluate(x=>['--x','--y','--w'].map(k=>x.style.getPropertyValue(k)));
+  assert.deepEqual(posizione,['24%','27.6%','17%']);
   const a=await building('torre').boundingBox();
   for(const n of names.slice(1)){
     const b=await building(n).boundingBox();assert(a.y+a.height<b.y+b.height,`Torre non sopra ${n}`);
   }
   assert(await page.evaluate(()=>document.body.scrollHeight<=innerHeight&&document.body.scrollWidth<=innerWidth));
   await ss('01-citta-in-rovina');
-  await pick('torre');await page.waitForTimeout(300);await ss('02-vetta');
+  await pick('torre');await page.waitForTimeout(300);await ss('02-piazzola');
   assert.equal(await action('Restauro dopo il boss').isDisabled(),true);
-  await action('Entra').click();await ss('03-finestra');
+  await action('Entra').click();assert.equal(await page.locator('#titolo').textContent(),'La parte alta di Fulmine');await ss('03-finestra');
   const panorama=await page.locator('#territorio').getAttribute('src');
+  assert(panorama.includes('veduta-parte-alta.webp')||panorama.startsWith('data:image/webp;'));
   await page.getByRole('button',{name:'Binocolo',exact:true}).click();
-  assert.equal(await app.getAttribute('data-scena'),'binocolo');assert.equal(await page.locator('#territorio').getAttribute('src'),panorama);
+  assert.equal(await app.getAttribute('data-scena'),'binocolo');assert.equal(await page.locator('#titolo').textContent(),'Panorama di Fulmine');assert.equal(await page.locator('#territorio').getAttribute('src'),panorama);
   await page.waitForTimeout(300);await ss('04-binocolo');
   await action('Torna in città').click();await action('Chiudi').click();
   for(let i=1;i<=9;i++){await page.locator('[data-incontro="'+i+'"]').click({force:true});await action('Simula vittoria').click();await action('Chiudi').click();}

@@ -4,7 +4,7 @@ const q=s=>document.querySelector(s), R=globalThis.FulmineRegole;
 const art=k=>globalThis.__SIX_ART__?.[k]||'./art/'+k;
 const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
 const B={
- torre:{nome:'Torre d’osservazione',x:24.2,y:15.5,w:15.2,info:'In vetta. Dalla finestra si vede la Biblioteca, oltre la città.'},
+ torre:{nome:'Torre d’osservazione',x:24,y:27.6,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fuoco compatibili, in crediti Fulmine.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti e miglioramenti per le carte Fuoco, in crediti Fulmine.'},
  serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
@@ -67,8 +67,8 @@ function render(){
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.textContent=open?'Aperta':'Chiusa';}
  const visible=scene!=='citta'||sel!==null;q('#azioni-pannello').hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();
  let cat='',tit='',descr='';if(!visible)return;
- if(scene==='torre'){cat='TORRE · VETRATA';tit='La Biblioteca oltre Fulmine';descr='Dalla vetta, il binocolo punta oltre la città, verso la Biblioteca sul bordo della gola.';azione('Usa il binocolo',()=>entra('binocolo'));azione('Torna in città',indietro,{alt:true});}
- else if(scene==='binocolo'){cat='TORRE · BINOCOLO';tit='Biblioteca di Helios';descr='La stessa veduta sulla gola, ingrandita attorno alla Biblioteca.';azione('Torna alla finestra',()=>entra('torre'));azione('Torna in città',indietro,{alt:true});}
+ if(scene==='torre'){cat='TORRE · VETRATA';tit='La parte alta di Fulmine';descr='La terrazza alta si affaccia sulla cresta e sulle montagne oltre la città.';azione('Usa il binocolo',()=>entra('binocolo'));azione('Torna in città',indietro,{alt:true});}
+ else if(scene==='binocolo'){cat='TORRE · BINOCOLO';tit='Panorama di Fulmine';descr='La stessa veduta della parte alta, ingrandita.';azione('Torna alla finestra',()=>entra('torre'));azione('Torna in città',indietro,{alt:true});}
  else if(scene==='serrature'){cat='3 CHIAVI · 3 BOTOLE';tit='Camera delle serrature';descr=stato.botole.size+'/3 botole aperte con le chiavi di prova. Il contenuto non è deciso.';
  for(let i=1;i<=3;i++)if(!stato.botole.has(i))azione('Usa chiave '+i,()=>{R.apriBotola(stato,i);render()});
  azione('Torna in città',indietro,{alt:true});}
