@@ -69,8 +69,12 @@
   }
   const weatherRand=random(0xe5ff76c1);
   // Tiny softened rain beads and sheets of rain mist. No straight decorative lines.
-  const drops=Array.from({length:408},()=>[
+  const drops=Array.from({length:580},()=>[
     weatherRand()*(W+256),weatherRand()*H,weatherRand(),weatherRand(),weatherRand()
+  ]);
+  const vicinoRand=random(0xd94e0071);
+  const closeDrops=Array.from({length:154},()=>[
+    vicinoRand()*(W+315),vicinoRand()*H,vicinoRand(),vicinoRand(),vicinoRand()
   ]);
   let raindrop;
   function sprite() {
@@ -103,9 +107,27 @@
       const y=mod(y0+t*speed,H+30)-15;
       const x=mod(x0+t*blow+phase*57,W+256);
       const pulse=.70+.30*Math.sin(phase*6+t*3.1+y*.032);
-      const r=.85+depth*2.35, l=5.5+depth*depth*17.4;
-      ctx.globalAlpha=(.19+light*.31)*(depth*.44+.66)*pulse*(y<300?1.18:1)*(1+flash*.45);
+      const r=.90+depth*2.60, l=6.5+depth*depth*20.8;
+      ctx.globalAlpha=(.25+light*.35)*(depth*.44+.66)*pulse*(y<300?1.18:1)*(1+flash*.45);
       ctx.drawImage(tex,x-r*.5,y-l*.5,r,l);
+    }
+    ctx.restore();
+  }
+  // The closest drops cross the roofs too, not the HUD. A slow gust changes
+  // their tilt and carries one sheet through the scene without a pulsing overlay.
+  function foreground(ctx,t,width,height) {
+    if(!width||!height||!Number.isFinite(t))return;
+    const gust=Math.sin(t*.66), drift=41*t+18*Math.sin(t*.79), tex=sprite();
+    ctx.save();ctx.setTransform(width/W,0,0,height/H,0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.transform(1,0,-.26-.043*gust,1,0,0);
+    for(const [x0,y0,depth,phase,light] of closeDrops){
+      const y=mod(y0+t*(540+depth*330),H+72)-36;
+      const x=mod(x0+drift,W+315);
+      const sheet=.76+.24*Math.cos((x-y*.14)/108+t*.58+phase*.75);
+      const r=2.8+1.65*depth, length=28+depth*25;
+      ctx.globalAlpha=(.50+light*.37)*sheet*(.86+.14*Math.sin(y*.026+phase*6.28));
+      ctx.drawImage(tex,x-r*.5,y-length*.5,r,length);
     }
     ctx.restore();
   }
@@ -157,5 +179,5 @@
     if(state.strike && since<1.17)electric(ctx,state.strike,since);
     ctx.restore();
   }
-  globalThis.FulmineTempesta=Object.freeze({draw});
+  globalThis.FulmineTempesta=Object.freeze({draw,foreground});
 })();

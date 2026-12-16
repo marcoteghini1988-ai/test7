@@ -1,5 +1,5 @@
 /* Back-to-front: source, accepted water, moving clouds, cut-out vegetation,
- * lightning and rain, then the separate interactive buildings. */
+ * lightning and rain, then interactive buildings and near rain. */
 (() => {
  'use strict';
  const app=document.querySelector('#app'),stage=document.querySelector('#stage'),base=document.querySelector('#base');
@@ -23,6 +23,7 @@
    };
  };
  const map=pack(false),sides=pack(true),rain=layer('tempesta',stage,building),ctx=rain.getContext('2d',{alpha:true});
+ const front=layer('pioggia-vicina',stage),frontCtx=front.getContext('2d',{alpha:true});
  let raf=0,prev=0,t=0,landImage;
  globalThis.FulmineAbitanti?.create(document.querySelector('#abitanti'));
  function dim(c){
@@ -38,7 +39,7 @@
    sizeCanvas(p.cNuvole);p.nuvole?.resize?.();
    sizeCanvas(p.cPiante);p.piante?.resize?.();
  }
- function resize(){if(!shouldRun())return;sizeCanvas(rain);sizes(map);if(extended())sizes(sides);}
+ function resize(){if(!shouldRun())return;sizeCanvas(rain);sizeCanvas(front);sizes(map);if(extended())sizes(sides);}
  function make(p,img){
    if(p.initialized||!img.complete||!img.naturalWidth)return;
    p.initialized=true;
@@ -71,6 +72,7 @@
      t+=Math.min(.075,(now-prev)/1000);prev=now;
      drawPack(map);if(extended())drawPack(sides);
      if(ctx)globalThis.FulmineTempesta?.draw(ctx,t,rain.width,rain.height,app);
+     if(frontCtx)globalThis.FulmineTempesta?.foreground(frontCtx,t,front.width,front.height);
    }
    raf=requestAnimationFrame(draw);
  }

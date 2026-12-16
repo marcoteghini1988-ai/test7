@@ -21,7 +21,7 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 ## Città viva: livelli separati
 - Il torrente e le cascate mantengono la stessa corrente e lo stesso movimento della schiuma della versione precedente. Nessuna modifica al percorso o alla velocità dell’acqua.
 - Alberi, rametti e fiori sono ritagli nitidi su livelli a parte, con punti fermi alla base e oscillazioni proprie. Non si deforma più la fotografia della vegetazione.
-- Le nuvole sono masse distinte che si spostano sul fondo, dietro le scariche, senza ondulare tutto il cielo. Fulmini e pioggia sono su un altro livello: gocce più visibili a diverse profondità, scariche ramificate più luminose e persistenti, senza raffiche.
+- Le nuvole sono masse distinte che si spostano sul fondo, dietro le scariche, senza ondulare tutto il cielo. Fulmini e pioggia sono su un altro livello: gocce più fitte a distanza e un livello di pioggia vicina che attraversa anche i tetti senza coprire i comandi; scariche ramificate più luminose e persistenti, senza raffiche.
 - I sei edifici e le azioni restano ancorati alla mappa. Audio su richiesta e moto ridotto di sistema sono invariati.
 - `QA_URL=file:///…/Citta-Fulmine-animazione-a-livelli.html node controllo-strati.cjs` controlla livelli separati, telefono/desktop e moto ridotto. `OLD_WATER` (facoltativo) indica il file del motore della versione precedente per confrontare la corrente. Richiede Playwright e pngjs.
 

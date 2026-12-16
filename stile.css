@@ -120,12 +120,12 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 #stato-azioni{margin:4px 0 0;color:#ffedc8;font-size:10px;line-height:1.15}
 /* Only moving pixels are replaced; the still image remains as fallback. */
 #strutture,#personaggi{z-index:3}
-#paesaggio-mosso,#tempesta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paesaggio-mosso,#tempesta,#pioggia-vicina{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #paesaggio-mosso{z-index:1}
 #tempesta{z-index:2}
 #paesaggio-largo{position:absolute;left:50%;top:0;width:max(100%,177.78dvh);height:100%;transform:translateX(-50%);pointer-events:none}
-[data-scena]:not([data-scena=citta]) :is(#paesaggio-mosso,#tempesta,#paesaggio-largo){display:none}
-@media(prefers-reduced-motion:reduce){#paesaggio-mosso,#tempesta,#paesaggio-largo{display:none!important}}
+[data-scena]:not([data-scena=citta]) :is(#paesaggio-mosso,#tempesta,#pioggia-vicina,#paesaggio-largo){display:none}
+@media(prefers-reduced-motion:reduce){#paesaggio-mosso,#tempesta,#pioggia-vicina,#paesaggio-largo{display:none!important}}
 .hud{grid-template:auto auto auto auto/1fr auto}
 #audio{grid-column:1/3;justify-self:end;min-height:28px;padding:2px 6px;margin-top:3px;pointer-events:auto;background:#182b3c;color:#fff4d8;font-size:10px}
 #audio[aria-pressed=true]{background:#d7e8ee;color:#153240;border-color:#94cee5}
@@ -146,7 +146,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
    the gust moves cut-out stems; the stone never goes through either effect. */
 :is(#nuvole-citta,#piante-citta){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #nuvole-citta{z-index:2}#piante-citta{z-index:3}
-#tempesta{z-index:4}#strutture,#personaggi{z-index:5}
+#tempesta{z-index:4}#pioggia-vicina{z-index:7}#strutture,#personaggi{z-index:5}
 :is(#nuvole-largo,#piante-largo){position:absolute;top:0;left:50%;width:max(100%,177.78dvh);height:100%;transform:translateX(-50%);pointer-events:none}
 @media(max-aspect-ratio: 2/3){:is(#paesaggio-largo,#nuvole-largo,#piante-largo){visibility:hidden}}
 [data-scena]:not([data-scena=citta]) :is(#nuvole-citta,#piante-citta,#nuvole-largo,#piante-largo){display:none}

@@ -3,15 +3,16 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const out=process.env.QA_DIR||'/tmp/fulmine-meteo-qa';
 const url=process.env.QA_URL||'http://127.0.0.1:4173/';
-const old=process.env.OLD_WEATHER;
+const old=process.env.OLD_WEATHER, rainOnly=process.env.RAIN_ONLY==='1';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox','--disable-webgl']});
  try{
- for(const [name,width,height] of [['telefono',390,827],['desktop',1200,900]]){
-  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+ for(const [name,width,height,touch] of [['telefono',390,827,true],['fold',720,620,true],['desktop',1200,900,false]]){
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:touch,isMobile:touch,reducedMotion:'reduce'});
   await page.goto(url);await page.waitForFunction(()=>document.querySelector('#base').complete&&document.querySelector('#base').naturalWidth);
   assert.equal(await page.locator('#tempesta').isVisible(),false);
+  if(rainOnly)assert.equal(await page.locator('#pioggia-vicina').isVisible(),false);
   if(old)await page.addScriptTag({content:'window.FulmineMeteoNuovo=window.FulmineTempesta;\n'+fs.readFileSync(old,'utf8')});
   const metrics={};
   for(const key of old?['prima','dopo']:['dopo']){
@@ -23,7 +24,17 @@ fs.mkdirSync(out,{recursive:true});
     window.qaCanvas=canvas;window.qaCtx=canvas.getContext('2d');window.qaOwner=document.createElement('span');window.qaDraw=ref.draw;
     window.events=0;qaOwner.addEventListener('fulmine:meteo',()=>window.events++);
     ref.draw(qaCtx,1.3,canvas.width,canvas.height,qaOwner);
-    return [...qaCtx.getImageData(0,200,canvas.width,canvas.height-210).data].reduce((a,v,i)=>a+(i%4===3&&v>12),0);
+    const near=document.querySelector('#pioggia-vicina');
+    if(near){
+      near.style.setProperty('display','block','important');
+      near.width=canvas.width;near.height=canvas.height;
+      window.qaFront=near;window.qaFrontCtx=near.getContext('2d');window.qaForeground=ref.foreground;
+      ref.foreground?.(qaFrontCtx,1.3,near.width,near.height);
+    }
+    const a=qaCtx.getImageData(0,200,canvas.width,canvas.height-210).data;
+    const b=near?qaFrontCtx.getImageData(0,200,near.width,near.height-210).data:null;
+    let visible=0;for(let i=3;i<a.length;i+=4){if((a[i]+(b?.[i]||0)*(1-a[i]/255))>18)visible++;}
+    return visible;
    },key);
    await page.screenshot({path:out+'/'+name+'-'+key+'-pioggia.jpg',quality:92});
    const bolt=await page.evaluate(()=>{
@@ -42,7 +53,26 @@ fs.mkdirSync(out,{recursive:true});
    assert.deepEqual(events.slice(0,4),[1,1,1,1],'nessuna sequenza ravvicinata di lampi');
    metrics[key+'Bolt']=bolt;
   }
-  if(old){assert(metrics.dopo>metrics.prima*2,'Aumento della pioggia troppo debole');assert(metrics.dopoBolt>metrics.primaBolt,'Fulmine non più marcato');}
+  if(old){
+   assert(metrics.dopo>metrics.prima*(rainOnly?1.5:2),'Aumento della pioggia troppo debole');
+   if(rainOnly){assert(Math.abs(metrics.dopoBolt-metrics.primaBolt)<55,'Modificata la resa dei fulmini');}
+   else assert(metrics.dopoBolt>metrics.primaBolt,'Fulmine non più marcato');
+  }
+  if(rainOnly){
+   const vicino=await page.evaluate(()=>{
+    qaForeground(qaFrontCtx,1.3,qaFront.width,qaFront.height);
+    const a=qaFrontCtx.getImageData(0,0,qaFront.width,qaFront.height).data;
+    qaForeground(qaFrontCtx,1.47,qaFront.width,qaFront.height);
+    const b=qaFrontCtx.getImageData(0,0,qaFront.width,qaFront.height).data;
+    let vis=0,diff=0;for(let i=3;i<a.length;i+=4){if(a[i]>25)vis++;if(Math.abs(a[i]-b[i])>18)diff++;}
+    return {vis,diff,pointer:getComputedStyle(qaFront).pointerEvents,pixels:qaFront.width*qaFront.height};
+   });
+   assert(vicino.vis>250&&vicino.diff>450,'Pioggia vicina invisibile o statica');
+   assert(vicino.vis<vicino.pixels*.06,'Pioggia vicina troppo coprente');
+   assert.equal(vicino.pointer,'none');
+   await page.locator('#apri-sfidanti').click();
+   assert.equal(await page.locator('#registro-sfidanti[open] .riga-sfida').count(),9);
+  }
   console.log(name,metrics);await page.close();
  }
  }finally{await browser.close();}
