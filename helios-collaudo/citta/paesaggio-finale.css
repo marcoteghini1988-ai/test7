@@ -17,26 +17,3 @@
  [data-scena=citta] #e-arena,[data-scena=citta] [data-impianto=arena]{transform:translateX(-50%) scaleY(.86);transform-origin:50% 100%}
  [data-scena=citta] #e-arena[data-in-rilievo=true],[data-scena=citta] [data-impianto=arena][data-in-rilievo=true]{transform:translate(-50%,-2%) scale(1.055,.87);transform-origin:50% 100%}
 }
-#condotto-falda{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-[data-scena]:not([data-scena=citta]) #condotto-falda{display:none}
-#condotto-falda path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#condotto-falda .falda-traccia{stroke:#252720;stroke-width:3.1;opacity:.82}
-#condotto-falda .falda-rame{stroke:#97704a;stroke-width:1.75;opacity:.85}
-#condotto-falda :is(.falda-alone,.falda-nucleo,.falda-flusso){opacity:0}
-[data-condotto=true] #condotto-falda .falda-alone{stroke:#5cc7ff;stroke-width:4.2;opacity:.32;filter:blur(1.4px)}
-[data-condotto=true] #condotto-falda .falda-nucleo{stroke:#6ad7ff;stroke-width:1.65;opacity:.97}
-[data-condotto=true] #condotto-falda .falda-flusso{stroke:#d9faff;stroke-width:1.05;opacity:1;stroke-dasharray:14 86;animation:condotto-direzione 2.6s linear infinite}
-#condotto-citta .morsetto-condotto,#condotto-falda .morsetto-condotto{fill:#674f39;stroke:#b28b62;stroke-width:.7;opacity:.93}
-#condotto-citta .risalto-morsetto,#condotto-falda .risalto-morsetto{fill:none;stroke:#d4a674;stroke-width:.43;opacity:.83}
-#condotto-falda .legature-condotto{display:none}
-#condotto-citta #condotto-traccia{stroke:#302c25;stroke-width:5.8;opacity:.91}
-#condotto-citta #condotto-rame{stroke:#97704a;stroke-width:3.5;opacity:.94}
-[data-condotto=true] #condotto-citta #condotto-alone{stroke-width:6.3;opacity:.46}
-[data-condotto=true] #condotto-citta #condotto-nucleo{stroke-width:2.05}
-[data-condotto=true] #condotto-citta #condotto-flusso{stroke-width:1.45}
-@media (prefers-reduced-motion:reduce){#condotto-falda .falda-flusso{animation:none!important}}
-#condotto-citta .staffe-roccia-condotto{fill:none;stroke:#393831;stroke-width:1.55;opacity:.81;filter:drop-shadow(.5px .4px 0 #09212565)}
-[data-condotto=true] #condotto-falda .falda-flusso{animation-delay:1.55s}
-#condotto-falda .legature-condotto{display:initial}
-#condotto-falda .legature-condotto g{opacity:.9}
-#condotto-falda .morsetto-condotto{stroke-width:.35}

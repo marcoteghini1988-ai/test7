@@ -1,0 +1,50 @@
+/* The crest tower and the broad left power-station pad are the same two lots.
+   #e-* selectors are for v19; the unit selectors preserve grouped lifts. */
+#app[data-scena="citta"] :is(.edificio-unita[data-edificio="torre"],#e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"],.ombra:has(+ .edificio-unita[data-edificio="torre"])) {
+ width:min(var(--w),8dvh);
+}
+#app[data-scena="citta"] :is(.edificio-unita[data-edificio="centrale"],#e-centrale,.ombra:has(+ #e-centrale),.ombra:has(+ .edificio-unita[data-edificio="centrale"])) {
+ width:var(--w);
+}
+/* Relative width is carried by the unit when the figure and accents share it. */
+#app[data-scena="citta"] .edificio-unita :is(#e-torre,#e-centrale,.impianto[data-impianto="torre"]){width:100%}
+@media (max-aspect-ratio:2/3) {
+ #app[data-scena="citta"] :is(.edificio-unita[data-edificio="torre"],#e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"],.ombra:has(+ .edificio-unita[data-edificio="torre"])) {
+  width:min(var(--w),8dvh,max(19px,calc((24.1dvh - max(79px,calc(71px + env(safe-area-inset-top))))/2.58)));
+ }
+ #app[data-scena="citta"] .edificio-unita :is(#e-torre,#e-centrale,.impianto[data-impianto="torre"]){width:100%}
+ #app[data-scena="citta"] :is(#e-torre,.impianto[data-impianto="torre"]):not(.edificio-unita *)[data-in-rilievo="true"],
+ #app[data-scena="citta"] .edificio-unita[data-edificio="torre"][data-in-rilievo="true"]{
+  transform:translate(-50%,-2%) scale(1.045);
+ }
+ /* Open the north-east sky above the moved tower. The existing controls
+    remain in exactly the same order, in one 34px rail above both silhouettes. */
+ #app[data-scena="citta"] header{
+  display:grid;grid-template-columns:minmax(0,1fr) repeat(4,max-content) minmax(0,1fr);
+  grid-template-rows:auto 34px;gap:4px 5px;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));
+  justify-content:stretch;align-items:start;
+ }
+ #app[data-scena="citta"] header .intestazione{grid-column:1/5;grid-row:1;align-self:start;min-width:0}
+ #app[data-scena="citta"] header .soprattitolo{font-size:clamp(7.5px,2.4vw,10px);white-space:nowrap;letter-spacing:.085em}
+ #app[data-scena="citta"] header h1{font-size:clamp(22px,6.2vw,29px);line-height:1;margin:1px 0 0;white-space:nowrap}
+ #app[data-scena="citta"] header .hud{display:contents}
+ #app[data-scena="citta"] header .hud > small,
+ #app[data-scena="citta"] header #hud-crediti{
+  grid-column:4/7;grid-row:1;justify-self:end;text-align:right;
+  font:700 8px/1.1 system-ui,sans-serif;
+  color:#ffe7bd;text-shadow:0 1px 3px #101822,0 1px 3px #101822;
+ }
+ #app[data-scena="citta"] header .hud > small{margin-top:0;letter-spacing:.15em}
+ #app[data-scena="citta"] header #hud-crediti{margin-top:11px;font-size:clamp(8px,2.5vw,10px)}
+ #app[data-scena="citta"] header :is(#apri-sfidanti,#apri-home,#audio,#pieno){
+  min-height:32px;height:32px;align-self:start;justify-self:stretch;
+  white-space:nowrap;grid-row:2;margin:0;padding:4px 6px;
+  background:#132b3aee;border:1px solid #bd9f73;color:#ffe9bc;
+  box-shadow:0 2px 6px #101d25b5;
+ }
+ #app[data-scena="citta"] header #apri-sfidanti{grid-column:2;font-size:11px}
+ #app[data-scena="citta"] header #apri-home{grid-column:3;font-size:11px}
+ #app[data-scena="citta"] header #audio{grid-column:4;font-size:10px}
+ #app[data-scena="citta"] header #pieno{grid-column:5;font-size:19px;width:34px}
+}

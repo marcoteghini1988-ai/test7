@@ -51,7 +51,7 @@ function init(){
    }
  }
  loop(390,5300,1.14,env,bed);
- new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-condotto','data-selezione']});
+ new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione']});
 }
 let dinamo,ultimaScena;
 const presente=()=>app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
@@ -60,7 +60,7 @@ function panorama(){
  if(!ctx)return;
  const t=ctx.currentTime, scena=app.dataset.scena;
  env.gain.setTargetAtTime(scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.17);
- dinamo.gain.setTargetAtTime(app.dataset.condotto==='true'?(app.dataset.selezione==='centrale'?1:.27):0,t,.28);
+ dinamo.gain.setTargetAtTime(app.dataset.centraleAttiva==='true'?(app.dataset.selezione==='centrale'?1:.27):0,t,.28);
  if(ultimaScena!==scena&&attivo()&&ultimaScena){
    if(scena==='binocolo'||(scena==='torre'&&ultimaScena==='binocolo'))scatto(650,.055,.12);
    if(scena==='serrature')scatto(220,.11,.29);

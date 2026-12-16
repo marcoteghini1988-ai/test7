@@ -35,8 +35,8 @@ function cameraInterno(foto,spazio,nome){
 }
 
 const B={
- centrale:{nome:'Centrale di Fulmine',x:67.8,y:24.1,w:12.5,info:'Sulla terrazza alta, lungo il sentiero di cresta. Alimenta la Cripta attraverso il Condotto di Fulmine.'},
- torre:{nome:'Torre d’osservazione',x:24,y:27.6,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
+ centrale:{nome:'Centrale di Fulmine',x:24,y:27.6,w:16.5,info:'Sulla terrazza occidentale. Il collegamento con la Cripta è da ripensare.'},
+ torre:{nome:'Torre d’osservazione',x:67.8,y:24.1,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fuoco compatibili, in crediti Fulmine.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti e miglioramenti per le carte Fuoco, in crediti Fulmine.'},
  serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
@@ -45,12 +45,12 @@ const B={
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
 const elementi={
- centrale:'Il condotto è acceso e porta energia fuori dalla città, verso la Cripta.',
+ centrale:'La Centrale è stata restaurata. Il collegamento visivo con la Cripta non è ancora deciso.',
  torre:'La vetrata panoramica protegge il binocolo; sopra svetta il parafulmine.',
  hangar:'La baia aperta mostra dove si riparano e potenziano le macchine Fuoco.',
  shop:'La vetrina espone carte e pacchetti Fuoco.',
  serrature:'Sul portale si distinguono le tre chiusure, una per botola.',
- arena:'L’anello di conduzione corre sopra le tribune, dietro l’ingresso dell’arena.',
+ arena:'L’anello e le tribune sono stati ripristinati.',
  recupero:'La facciata è ricostruita, ma il portone resta sigillato. Il contenuto non è ancora deciso.'
 };
 // x/y is the contact of the boots with the actual paving, not the sprite center.
@@ -63,17 +63,18 @@ const people=[
  ['Tecnico di recupero',54.0,36.1,2.02,'Viale davanti all’officina'],
  ['Capomeccanico',59.9,32.4,1.94,'Accesso alla terrazza dell’officina'],
  ['Ingegnere energetico',41.8,48.2,2.29,'Tornante vicino alla camera delle serrature'],
- ['Ufficiale del reattore',56.1,25.9,1.82,'Sentiero alto dopo la torre']
+ ['Ufficiale del reattore',56.1,25.9,1.82,'Sentiero di cresta']
 ];
 function coords(node,o){for(const k of ['x','y','w'])if(o[k]!==undefined)node.style.setProperty('--'+k,o[k]+'%');}
 function updateMask(id,img){try{const c=document.createElement('canvas'),s=Math.min(1,370/img.naturalWidth);c.width=Math.ceil(img.naturalWidth*s);c.height=Math.ceil(img.naturalHeight*s);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);masks.set(id,ctx.getImageData(0,0,c.width,c.height));}catch{masks.delete(id);}}
 for(const [id,b] of Object.entries(B)){
- const ombra=document.createElement('div');ombra.className='ombra';coords(ombra,b);
+ const ombra=document.createElement('div');ombra.className='ombra';ombra.dataset.edificio=id;coords(ombra,b);
+ const gruppo=document.createElement('div');gruppo.className='edificio-unita';gruppo.dataset.edificio=id;coords(gruppo,b);
  const img=document.createElement('img');img.className='edificio';img.alt='';img.dataset.edificio=id;img.id='e-'+id;coords(img,b);
- img.addEventListener('load',()=>updateMask(id,img));q('#strutture').append(ombra,img);buildingEls.set(id,img);
- if(id!=='centrale'){
- const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');dettaglio.dataset.finitura=id;coords(dettaglio,b);q('#strutture').append(dettaglio);
- const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,{circuito,dettaglio});}
+ img.addEventListener('load',()=>updateMask(id,img));gruppo.append(img);q('#strutture').append(ombra,gruppo);buildingEls.set(id,img);
+ if(id!=='centrale'&&id!=='arena'){
+ const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');dettaglio.dataset.finitura=id;coords(dettaglio,b);gruppo.append(dettaglio);
+ const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');gruppo.append(circuito);restauri.set(id,{circuito,dettaglio});}
  const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
 }
 const registro=q('#registro-sfidanti'), apriRegistro=q('#apri-sfidanti'), righeSfidanti=[];
@@ -123,15 +124,11 @@ function pick(e){
 }
 app.addEventListener('click',e=>{if(scene==='citta'&&!e.target.closest('button,#azioni-pannello'))scegli(pick(e));});
 q('#pieno').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(app.requestFullscreen)await app.requestFullscreen();}catch{}};
-let ultimoCondotto;
-function hostHelios(exit){
- if(window.parent===window){if(exit)location.href='../';return;}
- const powered=R.condottoAcceso(stato);
- if(!exit&&powered===ultimoCondotto)return;
- ultimoCondotto=powered;
- window.parent.postMessage({type:'campagna2040:fulmine',powered,exit},location.origin);
+function tornaAMappa(){
+ if(window.parent===window){location.href='../';return;}
+ window.parent.postMessage({type:'campagna2040:fulmine',exit:'mappa'},location.origin);
 }
-q('#apri-home').onclick=()=>hostHelios('mappa');
+q('#apri-home').onclick=tornaAMappa;
 const mira=q('#mira-binocolo'),veduta=q('#veduta');let ottica={x:58,y:38,z:1.55}, trascino=null;
 const arrotonda=(n,min,max)=>Math.max(min,Math.min(max,n));
 function miraA(x,y,z=ottica.z){
@@ -162,7 +159,6 @@ function azione(t,f,{alt=false,dis=false,nota}={}){
  }
  const b=document.createElement('button');b.type='button';b.textContent=t;b.className=alt?'secondario':'';b.disabled=dis;b.onclick=f;
  if(menu.dataset.posizione==='edificio'&&t==='Chiudi'){b.classList.add('chiudi-edificio');b.setAttribute('aria-label','Chiudi');b.textContent='×';}
- if(menu.dataset.posizione==='edificio'&&t==='Vedi il condotto nella Home'){b.setAttribute('aria-label',t);b.textContent='Vedi la Cripta';}
  actions.append(b);}
 function close(){azione('Chiudi',()=>scegli(null),{alt:true});}
 function stateOf(id){return stato.riparati.has(id)?'ok':'rovina';}
@@ -177,80 +173,19 @@ function allineaAzioni(){
  menu.style.setProperty('--menu-x',left+'px');menu.style.setProperty('--menu-y',top+'px');
  menu.style.setProperty('--menu-freccia',Math.max(14,Math.min(w-14,x-left))+'px');
 }
-const nsCondotto='http://www.w3.org/2000/svg';
-function modoCondotto(p,tag,attributes){
- const n=document.createElementNS(nsCondotto,tag);
- for(const [k,v] of Object.entries(attributes))n.setAttribute(k,v);
- p.append(n);return n;
-}
-let faldaCondotto, traverseCondotto;
-function legatureCondotto(svg,curve,mounts,factors){
- if(!mounts){
-  mounts=modoCondotto(svg,'g',{class:'legature-condotto'});
-  factors.forEach((f,i)=>{
-   const g=modoCondotto(mounts,'g',{});
-   if(svg.id==='condotto-citta'){
-    const depth=[6.5,9.5,13,10,7][i];
-    modoCondotto(g,'path',{d:`M .4 2.8 V ${depth} L -3.1 ${depth+1.6} M .4 5.2 L -2.3 ${depth-.5}`,class:'staffe-roccia-condotto'});
-   }
-   modoCondotto(g,'path',{d:'M -2.4 -4.4 H 2.4 V 4.1 L .4 5.2 H -2.4 Z',class:'morsetto-condotto'});
-   modoCondotto(g,'path',{d:'M -1.65 -4.0 H 1.65 M -1.65 3.5 H 1.1',class:'risalto-morsetto'});
-  });
- }
- const length=curve.getTotalLength();
- factors.forEach((f,i)=>{
-  const a=curve.getPointAtLength(f*length),b=curve.getPointAtLength(f*length+.4);
-  const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
-  mounts.children[i].setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${ang}) scale(${svg.id==='condotto-falda'?.55:1})`);
- });
- return mounts;
-}
-function allineaCondotto(){
- const base=stage.getBoundingClientRect(),im=buildingEls.get('centrale');
- if(!im.naturalWidth||!base.height||!base.width)return;
- const b=B.centrale, rel=.885, assetH=im.offsetHeight/base.height*979;
- // Connector is on the building's stone sill; the feeders follow the slope.
- const px=b.x*5.5, py=b.y*9.79-assetH*(1-rel);
- const d=`M ${px} ${py} C ${px+1} ${py+5} 377 235 390 235 Q 410 235 423 230 L 441 226 Q 460 219 473 216 L 493 213 Q 518 208 558 198`;
- for(const id of ['traccia','rame','alone','nucleo','flusso'])q('#condotto-'+id).setAttribute('d',d);
- const box=q('#condotto-citta');
- traverseCondotto=legatureCondotto(box,q('#condotto-traccia'),traverseCondotto,[.16,.33,.52,.71,.88]);
- if(!faldaCondotto){
-  const aside=q('.respiro');
-  const svg=modoCondotto(aside,'svg',{id:'condotto-falda','aria-hidden':'true',preserveAspectRatio:'none'});
-  const g=modoCondotto(svg,'g',{});
-  for(const c of ['traccia','rame','alone','nucleo','flusso'])modoCondotto(g,'path',{class:'falda-'+c,pathLength:100});
-  faldaCondotto={svg,g,mounts:null};
- }
- const root=app.getBoundingClientRect(),right=base.right-root.left;
- const side=root.width-right;
- faldaCondotto.svg.toggleAttribute('hidden',side<3);
- if(side<3)return;
- // Same height and tangent at the edge of the playable art. The final
- // descent through the flanks is scenic only, with no new touch target.
- const sc=root.height/979,start=right-8;
- const wy=(v)=>v*sc;
- const end=root.width+3;
- const vd=`M ${start} ${wy(200)} C ${right+side*.18} ${wy(197)} ${right+side*.34} ${wy(220)} ${right+side*.52} ${wy(225)} S ${right+side*.78} ${wy(244)} ${end} ${wy(240)}`;
- faldaCondotto.svg.setAttribute('viewBox',`0 0 ${root.width} ${root.height}`);
- for(const p of faldaCondotto.g.children)p.setAttribute('d',vd);
- if(side>60)faldaCondotto.mounts=legatureCondotto(faldaCondotto.svg,faldaCondotto.g.firstChild,faldaCondotto.mounts,[.27,.55,.80]);
-}
-buildingEls.get('centrale').addEventListener('load',allineaCondotto);
-window.addEventListener('resize',()=>{allineaAzioni();allineaCondotto();},{passive:true});
+window.addEventListener('resize',allineaAzioni,{passive:true});
 document.addEventListener('fullscreenchange',allineaAzioni);
 if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
-function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
+function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 function render(){
  app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
  mira.hidden=scene!=='binocolo';app.dataset.interno=scene==='dettaglio'?(detail||''):'';
  app.dataset.torreIntegra=String(stato.riparati.has('torre'));
- const corrente=R.condottoAcceso(stato);app.dataset.condotto=String(corrente);
+ app.dataset.centraleAttiva=String(stato.riparati.has('centrale'));
  q('#nome-scena').textContent=scene==='home'?'Home':'Città Fulmine';
  q('#occhiello-scena').textContent=scene==='home'?'CAMPAGNA 2040 · MAPPA':'CAMPAGNA 2040 · TERRITORIO 01';
  q('#apri-home').hidden=scene!=='citta';
- q('#hud-crediti').hidden=scene==='home';hostHelios();
- if(scene==='citta')allineaCondotto();
+ q('#hud-crediti').hidden=scene==='home';
  q('#hud-sfide').textContent=stato.wins.size+'/9';apriRegistro.hidden=scene!=='citta';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
  aggiornaEdifici();
  righeSfidanti.forEach(({riga,esito,bt,stemma,nome},i)=>{
@@ -300,7 +235,6 @@ function render(){
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
  if(sel==='torre')azione('Entra',()=>entra('torre'));
  if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
- if(sel==='centrale'&&done)azione('Vedi il condotto nella Home',()=>hostHelios('cripta'),{alt:true});
  if(!['torre','arena','centrale'].includes(sel)&&done){const name={hangar:'Apri officina',shop:'Apri shop',serrature:'Entra',recupero:'Entra'}[sel];azione(name,()=>entra(sel==='serrature'?'serrature':'dettaglio'));}
  if(!done){if(!stato.boss)azione('Restauro dopo il boss',()=>{},{dis:true,alt:true});
  else azione('Restaura · '+R.costo+' crediti',()=>{R.ripara(stato,sel);render();suonaEdificio(sel,true)},{dis:stato.crediti<R.costo});}
