@@ -10,12 +10,29 @@
     arena:[500,250,'M30 98Q64 114 159 118T333 114Q433 108 467 92M311 18L311 97M279 52L279 99','M31 97Q61 113 155 116T331 113Q431 106 466 92M308 38L294 48L303 53L284 63L293 69L277 78'],
     recupero:[500,333,'M221 171H280V209H221ZM97 158L399 148L421 160V217','M261 177L246 189L256 191L244 203M126 156L215 154M284 152L380 149']
   };
+  /* Finishes in the stone and copper language of Fulmine, not floating signs. */
+  const finiture={
+    torre:['M108 152L181 133M236 134L360 138M120 159L177 145M105 150L104 169M128 145L127 162M153 138L152 157M180 133L179 152M237 136L237 151M267 138L267 153M297 139L297 153M327 140L327 154M357 141L357 156','M237 280H349M237 285H349M130 218L120 239L131 241L119 256'],
+    hangar:['M32 65L81 54M33 72L80 62M417 85L471 106M417 94L471 114M417 103L471 122M153 90L229 101L316 80M115 69L120 106M392 80L390 129','M144 140H160m12 0h16m117 0h16m12 0h15'],
+    shop:['M90 62L371 60M101 90L365 87M18 127L56 132M18 136L56 140M16 146L55 148M420 145L473 136M121 98L354 97','M132 100h6m20 0h6m20 0h6m20 0h6m20 0h6m20 0h6m20 0h6m20 0h6m20 0h6'],
+    serrature:['M167 121L202 88H296L334 119M164 131L193 105M337 130L311 104M180 145L206 129H291L320 145M210 155a8 8 0 1 1 16 0a8 8 0 1 1-16 0m18 0h13m0 0a8 8 0 1 1 16 0a8 8 0 1 1-16 0m18 0h14m0 0a8 8 0 1 1 16 0a8 8 0 1 1-16 0','M207 177H216m31 0h9m31 0h9'],
+    arena:['M71 145L84 141M105 144L116 141M137 143L147 140M371 141L386 142M400 141L416 144M429 143L444 146M165 177H334M163 181H334M215 210L230 201H274L287 210','M165 176H186M316 176H335M210 199H218m14 0h8m14 0h8m14 0h8'],
+    recupero:['M91 141L206 139M299 137L397 131M99 143L99 154M132 141L132 153M165 140L165 151M201 139L201 151M313 137L313 148M343 134L343 146M373 133L373 145M401 131L401 143M230 191L250 172L272 191L251 212Z','M252 182L244 191L253 194L246 203']
+  };
   globalThis.FulmineRestauri={decora(id){
     const svg=document.createElementNS(N,'svg'),[w,h,rame,energia]=fittings[id];
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     svg.setAttribute('aria-hidden','true');
     const groups=[['isolante',rame],['terminale',rame],['bagliore-elettrico',energia],['impulso',energia]];
     for (const [kind,d] of groups) {
+      const p=document.createElementNS(N,'path');p.setAttribute('class',kind);p.setAttribute('d',d);svg.append(p);
+    }
+    return svg;
+  },dettaglia(id){
+    const svg=document.createElementNS(N,'svg'),[w,h]=fittings[id];
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-hidden','true');
+    const [profilo,attivo]=finiture[id];
+    for(const [kind,d] of [['incisione',profilo],['bordatura',profilo],['spie',attivo]]){
       const p=document.createElementNS(N,'path');p.setAttribute('class',kind);p.setAttribute('d',d);svg.append(p);
     }
     return svg;

@@ -2,7 +2,7 @@
 
 Anteprima isolata per il collaudo: non è il gioco ufficiale e non va unita al ramo principale. Nessuna modifica alla Home, ai salvataggi o all’economia.
 
-`npm run dev` avvia la demo. Su schermi larghi la scena resta centrata senza cambiare la posizione degli edifici. Su telefono riempie lo schermo. Tocca un edificio per farlo emergere e far apparire le sue azioni in basso.
+`npm run dev` avvia la demo. La città entra per intero senza riquadri o scorrimento. Sugli schermi larghi il paesaggio prosegue ai lati senza spostare gli edifici. Tocca un edificio per far emergere solo quello e vedere le azioni disponibili subito sotto. Il tasto ⛶ attiva lo schermo intero del browser, se supportato.
 
 ## Revisione del territorio
 - La Torre d’osservazione è di nuovo sulla piazzola originale in alto a sinistra. Dalla finestra si vede il panorama della parte alta di Fulmine, senza inquadrare la Biblioteca o l’arena. Il binocolo ingrandisce lo stesso panorama, come il meccanismo della Biblioteca della Home.
@@ -17,3 +17,10 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - `npm test`: regole della demo.
 - `QA_URL=http://127.0.0.1:4173/ node controllo-browser.cjs`: percorso in Chromium con Playwright installato (facoltativi `PLAYWRIGHT`, `CHROMIUM` e `QA_DIR`).
 - `node standalone.cjs`: genera una copia HTML offline senza dipendenze esterne.
+
+## Città viva
+- Nuvole e foschia scorrono su livelli indipendenti; le cascate e il torrente hanno riflessi e spruzzi in movimento.
+- I fulmini hanno una scarica a dissolvenza, senza lampeggi a raffica. I temporali sono visibili dalla mappa mentre le strutture restano ferme.
+- Aggiunte finiture distinte: ringhiere della torre, prese d’aria dell’hangar, cornici dello shop, tre contatti delle serrature, bordature dell’arena e sigillo del sesto edificio. Le spie dei restauri pulsano con discrezione.
+- Il tasto “Audio no” attiva acqua, vento, tuoni e un suono breve diverso per ogni edificio. Il sito parte in silenzio. Rispetta l’impostazione di sistema per il moto ridotto.
+- `QA_URL=file:///…/Citta-Fulmine-citta-viva.html node controllo-vita.cjs` controlla animazioni, audio effettivo, segnali degli edifici e moto ridotto.

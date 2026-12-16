@@ -10,7 +10,7 @@ http.createServer(async(req,res)=>{
   let pathname;
   try { pathname=new URL(req.url,'http://127.0.0.1').pathname; } catch {res.writeHead(400).end();return;}
   if(pathname==='/')pathname='/index.html';
-  if(!/^\/(?:index\.html|stile\.css|prova\.js|regole\.js|restauri\.js|art\/[a-z\d-]+\.webp)$/.test(pathname)){res.writeHead(404).end();return;}
+  if(!/^\/(?:index\.html|stile\.css|prova\.js|regole\.js|restauri\.js|vita\.js|suono\.js|art\/[a-z\d-]+\.webp)$/.test(pathname)){res.writeHead(404).end();return;}
   const path=new URL('.'+pathname,base);
   try {const info=await stat(path);if(!info.isFile())throw Error('not file');res.writeHead(200,{'Content-Type':types[pathname.split('.').at(-1)],'Content-Length':info.size,'X-Content-Type-Options':'nosniff'});createReadStream(path).pipe(res);}
   catch{res.writeHead(404).end();}

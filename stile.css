@@ -1,15 +1,15 @@
-:root{color-scheme:dark;--inchiostro:#0b1520;--rame:#dbc098;--avorio:#fff4db;--nota:#ece2ce;--largo:min(100vw,61dvh);font-family:system-ui,-apple-system,sans-serif}
+:root{color-scheme:dark;--inchiostro:#0b1520;--rame:#dbc098;--avorio:#fff4db;--nota:#ece2ce;--largo:min(100vw,65dvh);font-family:system-ui,-apple-system,sans-serif}
 *,*:before,*:after{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101921;color:var(--avorio)}
 #app{position:relative;width:100vw;height:100dvh;overflow:hidden;isolation:isolate;background:#121b22}
-[hidden]{display:none!important}.respiro{position:absolute;inset:-25px;background:center 55%/cover no-repeat var(--base-url,url('./art/base-terrazza.webp'));filter:blur(19px) brightness(.46) saturate(.82)}
+[hidden]{display:none!important}.respiro{position:absolute;inset:0;pointer-events:none;background:center/max(100%,177.78dvh) 100% no-repeat var(--ampio-url,url('./art/citta-larga.webp'))}
 #stage{position:absolute;height:100%;width:var(--largo);left:50%;transform:translateX(-50%);overflow:hidden;touch-action:manipulation;isolation:isolate}
-@media(max-aspect-ratio:3/4){:root{--largo:100vw}}
-@media(min-aspect-ratio:4/5){#stage{mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}}
+
+@media(min-aspect-ratio:2/3){[data-scena=citta] #stage{mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}
 .fondale,.copertura,.panorama,#strutture,#personaggi{position:absolute;inset:0;width:100%;height:100%}.fondale{object-fit:fill;display:block;pointer-events:none}
 .copertura{display:none;pointer-events:none}#strutture,#personaggi{pointer-events:none}
 .edificio,.ombra{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);transform:translateX(-50%);pointer-events:none}
 .edificio{height:auto;display:block;filter:brightness(.93) saturate(.9);transform-origin:50% 93%;transition:transform .22s ease,filter .22s ease}
-.edificio[data-in-rilievo=true]{transform:translate(-50%, -5%) scale(1.055);filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:2}
+.edificio[data-in-rilievo=true]{transform:translate(-50%, -8%) scale(1.085);filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:2}
 .ombra{bottom:calc(100% - var(--y) + .4%);height:calc(var(--w) * .075);width:calc(var(--w) * .98);background:radial-gradient(ellipse,#151519b0 0%,#1817176c 48%,transparent 74%);filter:blur(4px);mix-blend-mode:multiply}
 header{position:absolute;inset:0 0 auto;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) 25px max(15px,env(safe-area-inset-left));background:linear-gradient(#071524c5,transparent);pointer-events:none}
 .intestazione p,h1,h2{margin:0;text-shadow:0 2px 6px #0f1822}.soprattitolo{font-size:10px;font-weight:750;color:#ffe1a3;letter-spacing:.13em;line-height:1.28;margin:0 0 4px}h1,h2{font:500 clamp(26px,7vw,42px)/1.07 Georgia,serif}h2{font-size:clamp(20px,5.6vw,32px)}
@@ -57,7 +57,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 
 #veduta{--mira-x:58%;--mira-y:53%}
 .impianto{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);height:auto;transform:translateX(-50%);pointer-events:none;overflow:visible;transform-origin:50% 93%;transition:transform .22s ease}
-.impianto[data-in-rilievo=true]{transform:translate(-50%,-5%) scale(1.055);z-index:3}
+.impianto[data-in-rilievo=true]{transform:translate(-50%,-8%) scale(1.085);z-index:3}
 :is(.impianto,.ritratto svg) path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .isolante{stroke:#302018;stroke-width:11}
 .terminale{stroke:#ba8256;stroke-width:6}
@@ -70,3 +70,67 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 #territorio{top:3%;height:94%}
 [data-impianto=torre] .impulso,[data-impianto=serrature] .impulso{stroke-width:9}
 [data-impianto=torre] .bagliore-elettrico{stroke-width:20}
+
+/* The city always occupies the viewport. On wider screens the artwork extends
+   its terrain, not the playable map, so none of the six plots are clipped. */
+#app:fullscreen{height:100%;width:100%}
+[data-scena]:not([data-scena=citta]) .respiro{background:var(--veduta-url,url('./art/veduta-parte-alta.webp')) center 42% / cover no-repeat}
+[data-scena]:not([data-scena=citta]) #stage{width:min(100vw,72dvh)}
+[data-scena=torre] #stage,[data-scena=serrature] #stage{background:#26333b}
+#azioni-pannello[data-posizione=edificio]{
+ inset:var(--menu-y,0px) auto auto var(--menu-x,0px);
+ width:max-content;max-width:min(360px,calc(100vw - 18px));padding:6px 7px 7px;
+ color:#fff6e3;background:#132734f3;border:1px solid #d5bb8b;
+ border-radius:6px;box-shadow:0 6px 18px #12202c85;pointer-events:auto;
+}
+#azioni-pannello[data-posizione=edificio]:before{
+ content:'';position:absolute;top:-5px;left:var(--menu-freccia,50%);
+ width:8px;height:8px;transform:translateX(-50%) rotate(45deg);
+ background:#132734;border-left:1px solid #d5bb8b;border-top:1px solid #d5bb8b;
+}
+#azioni-pannello[data-posizione=edificio] .scheda{margin:0}
+#azioni-pannello[data-posizione=edificio] #categoria,#azioni-pannello[data-posizione=edificio] #descrizione{
+ clip-path:inset(50%);position:absolute;height:1px;width:1px;overflow:hidden;padding:0;white-space:nowrap;margin:0
+}
+#azioni-pannello[data-posizione=edificio] h2{font-size:clamp(14px,4.2vw,18px);line-height:1.13;margin:0 0 5px}
+#azioni-pannello[data-posizione=edificio] #azioni{gap:4px}
+#azioni-pannello[data-posizione=edificio] button{font-size:12px;padding:4px 7px;min-height:37px}
+@media(max-height:500px){
+ #azioni-pannello[data-posizione=edificio]{padding:4px 5px}
+ #azioni-pannello[data-posizione=edificio] button{min-height:30px}
+}
+
+#stato-azioni{margin:4px 0 0;color:#ffedc8;font-size:10px;line-height:1.15}
+/* Weather never covers the touch targets or moves the town geometry. */
+#strutture,#personaggi{z-index:2}
+#meteo{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+[data-scena]:not([data-scena=citta]) #meteo{display:none}
+.nuvola{opacity:.42;animation:passa-nuvola 33s ease-in-out infinite alternate}
+.nuvola:nth-child(2){animation-duration:46s;animation-delay:-14s;opacity:.34}
+.nuvola:nth-child(3){animation-duration:40s;animation-delay:-19s}
+@keyframes passa-nuvola{from{transform:translate(-23px,-2px)}to{transform:translate(31px,4px)}}
+#scorre-acqua{fill:none;stroke:#cbedff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 10 5 13;opacity:.57;animation:passa-acqua 1.65s linear infinite}
+#scorre-acqua path+path{stroke-width:1.55;opacity:.72}
+@keyframes passa-acqua{from{stroke-dashoffset:31}to{stroke-dashoffset:0}}
+#scintille-acqua circle{animation:spruzzo 2.1s ease-out infinite}
+#scintille-acqua circle:nth-child(even){animation-delay:-1s}
+@keyframes spruzzo{0%,100%{opacity:0;transform:translateY(3px)}28%{opacity:.65;transform:translateY(0)}70%{opacity:.26;transform:translateY(2px)}}
+#fulmini{opacity:0}
+#fulmini.lampo{animation:lampo 1000ms ease-out 1}
+@keyframes lampo{0%{opacity:0}12%,24%{opacity:.98}51%{opacity:.46}100%{opacity:0}}
+.hud{grid-template:auto auto auto auto/1fr auto}
+#audio{grid-column:1/3;justify-self:end;min-height:28px;padding:2px 6px;margin-top:3px;pointer-events:auto;background:#182b3c;color:#fff4d8;font-size:10px}
+#audio[aria-pressed=true]{background:#d7e8ee;color:#153240;border-color:#94cee5}
+.finiture .incisione{stroke:#302b29;stroke-width:5.4;opacity:.81}
+.finiture .bordatura{stroke:#cb9a66;stroke-width:2.15;opacity:.87}
+.finiture .spie{stroke:#ffcf80;stroke-width:4;opacity:.62;filter:drop-shadow(0 0 3px #8f4e1b)}
+.finiture[data-stato=ok] .spie{stroke:#9fe9ff;filter:drop-shadow(0 0 5px #4ccaff);animation:respiro-spie 5.2s ease-in-out infinite alternate}
+.finiture:nth-of-type(even) .spie{animation-delay:-2.3s}
+.impianto:not(.finiture) .bagliore-elettrico{animation:respiro-spie 3.8s ease-in-out infinite alternate}
+@keyframes respiro-spie{from{opacity:.44}to{opacity:.89}}
+@media(prefers-reduced-motion:reduce){
+ .nuvola,#scorre-acqua,#scintille-acqua circle,#fulmini,.finiture .spie,.impianto:not(.finiture) .bagliore-elettrico{animation:none!important}
+ #fulmini{display:none}
+}
+.finiture[data-in-rilievo=true] .bordatura{stroke-width:3.05;opacity:1}
+.finiture[data-in-rilievo=true] .spie{stroke-width:5.5}

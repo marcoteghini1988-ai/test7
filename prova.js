@@ -2,7 +2,7 @@
 'use strict';
 const q=s=>document.querySelector(s), R=globalThis.FulmineRegole;
 const art=k=>globalThis.__SIX_ART__?.[k]||'./art/'+k;
-const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
+const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),menu=q('#azioni-pannello'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
 const B={
  torre:{nome:'Torre d’osservazione',x:24,y:27.6,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fuoco compatibili, in crediti Fulmine.'},
@@ -31,7 +31,8 @@ for(const [id,b] of Object.entries(B)){
  const ombra=document.createElement('div');ombra.className='ombra';coords(ombra,b);
  const img=document.createElement('img');img.className='edificio';img.alt='';img.dataset.edificio=id;img.id='e-'+id;coords(img,b);
  img.addEventListener('load',()=>updateMask(id,img));q('#strutture').append(ombra,img);buildingEls.set(id,img);
- const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,circuito);
+ const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');coords(dettaglio,b);q('#strutture').append(dettaglio);
+ const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,{circuito,dettaglio});
  const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
 }
 people.forEach(([nome,x,y],i)=>{
@@ -47,25 +48,45 @@ function pick(e){
  if(m.data[(Math.floor(dy*m.height)*m.width+Math.floor(dx*m.width))*4+3]>95)return id;
  }return null;
 }
-stage.addEventListener('click',e=>{if(scene==='citta'&&!e.target.closest('button'))scegli(pick(e));});
+app.addEventListener('click',e=>{if(scene==='citta'&&!e.target.closest('button,#azioni-pannello'))scegli(pick(e));});
 q('#pieno').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(app.requestFullscreen)await app.requestFullscreen();}catch{}};
 q('#ottica').onclick=()=>entra('binocolo');
 q('#azzera').onclick=()=>{stato=R.create();openFrom=null;scegli(null);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(scene==='binocolo')entra('torre');else if(scene!=='citta')indietro();else scegli(null);}});
-function scegli(id){scene='citta';sel=id;render();}
+function suonaEdificio(id,restauro=false){if(typeof id==='string')app.dispatchEvent(new CustomEvent('fulmine:edificio',{detail:{edificio:id,restauro}}));}
+function scegli(id){const nuovo=id!==sel;scene='citta';sel=id;render();if(nuovo)suonaEdificio(id);}
 function entra(sc,id=sel){if(scene==='citta')openFrom=id;scene=sc;detail=id??detail;sel=null;render();}
 function indietro(){const o=openFrom;openFrom=null;scegli(o);}
-function azione(t,f,{alt=false,dis=false}={}){const b=document.createElement('button');b.type='button';b.textContent=t;b.className=alt?'secondario':'';b.disabled=dis;b.onclick=f;actions.append(b);}
+function azione(t,f,{alt=false,dis=false,nota}={}){
+ if(dis&&menu.dataset.posizione==='edificio'){
+   const statoAzioni=q('#stato-azioni');
+   statoAzioni.textContent=[statoAzioni.textContent,nota||t].filter(Boolean).join(' · ');
+   statoAzioni.hidden=false;return;
+ }
+ const b=document.createElement('button');b.type='button';b.textContent=t;b.className=alt?'secondario':'';b.disabled=dis;b.onclick=f;actions.append(b);}
 function close(){azione('Chiudi',()=>scegli(null),{alt:true});}
 function stateOf(id){return stato.riparati.has(id)?'ok':'rovina';}
-function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);const circuito=restauri.get(id);circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;}}
+function allineaAzioni(){
+ if(menu.hidden||menu.dataset.posizione!=='edificio'||typeof sel!=='string')return;
+ const map=stage.getBoundingClientRect(),root=app.getBoundingClientRect(),b=B[sel];
+ const x=map.left-root.left+map.width*b.x/100,y=map.top-root.top+map.height*b.y/100;
+ const margin=9,w=menu.offsetWidth, h=menu.offsetHeight;
+ const left=Math.round(Math.max(margin,Math.min(x-w/2,root.width-w-margin)));
+ const top=Math.round(Math.min(y+6,root.height-h-margin));
+ menu.style.setProperty('--menu-x',left+'px');menu.style.setProperty('--menu-y',top+'px');
+ menu.style.setProperty('--menu-freccia',Math.max(14,Math.min(w-14,x-left))+'px');
+}
+window.addEventListener('resize',allineaAzioni,{passive:true});
+document.addEventListener('fullscreenchange',allineaAzioni);
+if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
+function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);const {circuito,dettaglio}=restauri.get(id);circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 function render(){
  app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
  q('#hud-sfide').textContent=stato.wins.size+'/9 sfide';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
  aggiornaEdifici();
  for(const p of q('#personaggi').children)p.dataset.vinto=String(stato.wins.has(R.incontri[Number(p.dataset.incontro)-1]));
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.textContent=open?'Aperta':'Chiusa';}
- const visible=scene!=='citta'||sel!==null;q('#azioni-pannello').hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();
+ const visible=scene!=='citta'||sel!==null;menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
  let cat='',tit='',descr='';if(!visible)return;
  if(scene==='torre'){cat='TORRE · VETRATA';tit='La parte alta di Fulmine';descr='La terrazza alta si affaccia sulla cresta e sulle montagne oltre la città.';azione('Usa il binocolo',()=>entra('binocolo'));azione('Torna in città',indietro,{alt:true});}
  else if(scene==='binocolo'){cat='TORRE · BINOCOLO';tit='Panorama di Fulmine';descr='La stessa veduta della parte alta, ingrandita.';azione('Torna alla finestra',()=>entra('torre'));azione('Torna in città',indietro,{alt:true});}
@@ -82,12 +103,12 @@ function render(){
  else if(typeof sel==='number'){cat='INCONTRO '+(sel+1)+' / 09';tit=people[sel][0];descr='Esito simulato: le battaglie e i salvataggi non sono collegati.';const key=R.incontri[sel],n=stato.wins.has(key);azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
  if(sel==='torre')azione('Entra',()=>entra('torre'));
- if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato)});
+ if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
  if(!['torre','arena'].includes(sel)&&done){const name={hangar:'Apri officina',shop:'Apri shop',serrature:'Entra',recupero:'Entra'}[sel];azione(name,()=>entra(sel==='serrature'?'serrature':'dettaglio'));}
  if(!done){if(!stato.boss)azione('Restauro dopo il boss',()=>{},{dis:true,alt:true});
- else azione('Restaura · '+R.costo+' crediti di prova',()=>{R.ripara(stato,sel);render()},{dis:stato.crediti<R.costo});}
+ else azione('Restaura · '+R.costo+' crediti',()=>{R.ripara(stato,sel);render();suonaEdificio(sel,true)},{dis:stato.crediti<R.costo});}
  close();}
- q('#categoria').textContent=cat;q('#titolo').textContent=tit;q('#descrizione').textContent=descr;
+ q('#categoria').textContent=cat;q('#titolo').textContent=tit;q('#descrizione').textContent=descr;allineaAzioni();
 }
 render();
 })();
