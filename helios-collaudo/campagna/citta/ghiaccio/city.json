@@ -13,128 +13,137 @@
     {
       "id": "arena",
       "name": "Arena delle Lame di Brina",
-      "description": "Il ponte illuminato porta al portone dell’Idra Criogenica. Le grandi lame di ghiaccio circondano le gradinate.",
-      "x": 60.345,
-      "y": 21.271,
-      "w": 57.28,
-      "h": 12.575,
-      "art": "art/arena.svg"
+      "description": "Le gradinate circondano la pista di ghiaccio. Il portone si apre dopo nove vittorie distinte.",
+      "x": 50.0,
+      "y": 35.2885,
+      "w": 69.2308,
+      "h": 28.0769,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "interior": "art/arena-vista.webp"
     },
     {
       "id": "production",
       "name": "Centrale del disgelo",
-      "description": "Due colonne di vapore segnano la centrale che produce crediti ed energia Ghiaccio sulla riva occidentale.",
-      "x": 15.278,
-      "y": 29.766,
-      "w": 25,
-      "h": 10.903,
-      "art": "art/production.svg"
+      "description": "Tre colonne termiche trasformano il calore del sottosuolo in energia e crediti Ghiaccio.",
+      "x": 23.0769,
+      "y": 47.2692,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
     },
     {
       "id": "landmark",
       "name": "Belvedere del Prisma",
-      "description": "Dalla passerella si vede il cristallo proseguire sotto la superficie del lago. Nelle sue facce si riflettono le luci dell’arena.",
-      "x": 35.824,
-      "y": 34.314,
-      "w": 25.862,
-      "h": 14.381,
-      "art": "art/landmark.svg"
+      "description": "La cupola della serra protegge un gruppo di prismi cresciuti attraverso la lastra del lago.",
+      "x": 76.9231,
+      "y": 47.2692,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/landmark-vista.webp"
     },
     {
       "id": "workshop",
       "name": "Officina dell’Argano",
-      "description": "Il carroponte arancione solleva i motori delle slitte sopra i banchi di riparazione.",
-      "x": 81.034,
-      "y": 58.395,
-      "w": 37.931,
-      "h": 16.99,
-      "art": "art/workshop.svg"
+      "description": "Il carroponte solleva le slitte per la manutenzione.",
+      "x": 76.9231,
+      "y": 66.5,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
     },
     {
       "id": "shop",
       "name": "Mercato delle Tende d’Ambra",
-      "description": "Sotto i tendoni del lungolago si trovano pacchetti, carte e macchine Ghiaccio.",
-      "x": 22.989,
-      "y": 56.321,
-      "w": 42.912,
-      "h": 15.518,
-      "art": "art/shop.svg"
+      "description": "Sotto le tende si scambiano carte, pacchetti e macchine Ghiaccio.",
+      "x": 23.0769,
+      "y": 66.5,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
     },
     {
       "id": "locks",
       "name": "Cassaforte del Permafrost",
-      "description": "Una ruota di bronzo chiude il deposito delle serrature. La scala in pietra guarda la strada del passo.",
-      "x": 21.6,
-      "y": 78.127,
-      "w": 36.303,
-      "h": 18.395,
-      "art": "art/locks.svg"
+      "description": "La ruota della porta blindata comanda le serrature del deposito.",
+      "x": 23.0769,
+      "y": 85.7308,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
     },
     {
       "id": "salvage",
       "name": "Rimessa delle Turbine",
-      "description": "Tra le travi spezzate si vedono ancora una turbina e le casse recuperate dalla riva.",
-      "x": 78.592,
-      "y": 81.271,
-      "w": 42.816,
-      "h": 20.067,
-      "art": "art/salvage.svg"
+      "description": "Le turbine recuperate vengono immagazzinate nella rimessa accanto al passo.",
+      "x": 76.9231,
+      "y": 85.7308,
+      "w": 42.3077,
+      "h": 17.3077,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
     }
   ],
   "opponents": [
     {
       "name": "Bolla di Brina · Passo",
-      "x": 48.946,
-      "y": 90.301,
-      "description": "All’imbocco del viale innevato."
+      "x": 50.0,
+      "y": 92.3077,
+      "description": "All’ingresso del passo."
     },
     {
       "name": "Bolla di Brina · Cassaforte",
-      "x": 26.437,
-      "y": 82.274,
-      "description": "Ai piedi della scala di pietra."
+      "x": 34.2308,
+      "y": 86.9231,
+      "description": "Sulla passerella della cassaforte."
     },
     {
       "name": "Slitta di Aurora · Rimessa",
-      "x": 71.169,
-      "y": 83.88,
-      "description": "Tra il muretto e la rimessa."
+      "x": 65.7692,
+      "y": 86.9231,
+      "description": "Sulla passerella delle turbine."
     },
     {
       "name": "Slitta di Aurora · Viale",
-      "x": 47.605,
-      "y": 70.1,
-      "description": "Sul viale che sale alla piazza."
+      "x": 50.0,
+      "y": 72.3077,
+      "description": "Alla rotonda del viale."
     },
     {
       "name": "Slitta di Aurora · Mercato",
-      "x": 33.142,
-      "y": 57.726,
-      "description": "Lungo il bordo della piazza, vicino ai tendoni."
+      "x": 34.2308,
+      "y": 67.6923,
+      "description": "Sul ponte del mercato."
     },
     {
       "name": "Slitta di Aurora · Argano",
-      "x": 70.019,
-      "y": 58.863,
-      "description": "Davanti al carroponte dell’officina."
+      "x": 65.7692,
+      "y": 67.6923,
+      "description": "Davanti all’officina."
     },
     {
       "name": "Slitta di Aurora · Piazza",
-      "x": 52.107,
-      "y": 51.371,
-      "description": "Alla curva che porta al lago."
+      "x": 50.0,
+      "y": 53.0769,
+      "description": "Nella piazza sul ghiaccio."
     },
     {
       "name": "Cervo dei Ghiacci · Serra",
-      "x": 79.981,
-      "y": 41.137,
-      "description": "Sul selciato davanti alla cupola di vetro."
+      "x": 65.7692,
+      "y": 48.4615,
+      "description": "Lungo la passerella della serra."
     },
     {
       "name": "Cervo dei Ghiacci · Ponte",
-      "x": 57.759,
-      "y": 27.692,
-      "description": "Sulla passerella illuminata che conduce all’arena."
+      "x": 41.15,
+      "y": 39.8077,
+      "description": "Sul ramo occidentale del ponte verso l’arena."
     }
   ]
 }

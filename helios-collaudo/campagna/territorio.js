@@ -5,16 +5,16 @@
  const inspection=q('#ispezione'), insActions=q('#comandi-ispezione'), register=q('#registro'), roster=q('#lista-sfidanti');
  const note=q('#notifica'), money=q('#crediti'), supply=q('#energia'), progress=q('#totale-sfide');
  const wide=matchMedia('(min-aspect-ratio: 9/10)');
- const E={roles:{production:'Produzione locale',workshop:'Officina',shop:'Emendatore e pacchetti',locks:'Serrature',arena:'Arena',salvage:'Deposito',landmark:'Luogo del villaggio'},
+ const E={roles:{production:'Produzione locale',workshop:'Officina',shop:'Pacchetti e carte',locks:'Serrature',arena:'Arena',salvage:'Deposito',landmark:'Luogo del villaggio'},
    reasons:{inactive:'Attiva prima la produzione locale.',max:'La produzione è già al livello massimo.',credits:'Non ci sono abbastanza crediti locali.',energy:'Energia locale insufficiente.',invalid:'Azione non disponibile in questa prova.',owned:'Azione già completata.',locked:'Servono nove vittorie distinte.'}};
- const repairable=it=>it.role!=='landmark'||it.restorable===true||!!it.restoredArt;
+ const repairable=()=>true;
  const text=(node,value)=>{const s=String(value??'');if(node.textContent!==s)node.textContent=s;};
  const pick=(a,b)=>a!==undefined&&a!==null?a:b;
  const nonnegative=(v,f)=>Number.isSafeInteger(v)&&v>=0?v:f;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const coords=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100;
  const slugOk=/^[a-z][a-z0-9-]{0,40}$/;
- let cfg, eco, slug, demo, chosen=null, room=null, lastFocus=null, noticeTimer=0, layerBounds={w:1,h:1};
+ let cfg, eco, slug, demo, chosen=null, room=null, lastFocus=null, noticeTimer=0;
  const wins=new Set(), restored=new Set(), trialLocks=new Map();
  let wonBoss=false;
  const buildings=new Map(), people=new Map(), rosterRows=new Map();
@@ -54,7 +54,9 @@
      if(!x||!slugOk.test(x.id)||keys.has(x.id)||!faqReady(x.name)||!coords(x.x,x.y)||
         !(Number.isFinite(x.w)&&Number.isFinite(x.h)&&x.w>0&&x.w<=100&&x.h>0&&x.h<=x.y))throw Error('Coordinate edificio incomplete');
      const role=Object.hasOwn(E.roles,x.id)?x.id:(Object.hasOwn(E.roles,x.role)?x.role:'landmark');
-     const lm={...x,role,art:urlOf(x.art,base),restoredArt:urlOf(x.restoredArt,base),interior:urlOf(x.interior,base)};
+     const lm={...x,role,art:urlOf(x.art,base),restoredArt:urlOf(x.restoredArt,base),interior:urlOf(x.interior,base),restoredInterior:urlOf(x.restoredInterior,base)};
+     if(!lm.art||!lm.restoredArt||lm.art===lm.restoredArt)throw Error('Servono due asset originali per '+lm.name);
+     if((role==='arena'||role==='landmark')&&!lm.interior)throw Error('Interno o veduta dedicata mancante: '+lm.name);
      keys.add(lm.id);return lm;
    });
    const opponents=data.opponents.map((x,idx)=>{
@@ -63,7 +65,7 @@
    });
    if(!landmarks.some(x=>x.role==='arena')||!landmarks.some(x=>x.role==='production'))throw Error('Manca un ruolo richiesto');
    const background=urlOf(data.background,base);
-   if(!background)throw Error('Tavola non disponibile');
+   if(!background||!urlOf(data.wideBackground,base))throw Error('Paesaggio verticale e panoramico richiesti');
    return {...data,landmarks,opponents,background,wideBackground:urlOf(data.wideBackground,base)};
  }
  async function imageReady(node,url){
@@ -89,22 +91,10 @@
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
  wide.addEventListener('change',updateAmbient);
- function stageSize(){
-   if(stage.hidden)return;
-   const r=stage.getBoundingClientRect();
-   layerBounds={w:Math.max(1,r.width),h:Math.max(1,r.height)};
-   stage.dataset.sembraLargo=String(r.width+42<window.innerWidth);
-   stage.style.setProperty('--tavola-w',r.width+'px');stage.style.setProperty('--tavola-h',r.height+'px');
-   for(const {item,node} of buildings.values()){
-     const box=node.getBoundingClientRect();
-     node.style.setProperty('--taglio-x',-(box.left-r.left)+'px');node.style.setProperty('--taglio-y',-(box.top-r.top)+'px');
-   }
- }
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{
-     stageSize();
-     if(!inspection.hidden&&room) cropView(room);
+     if(!stage.hidden)stage.dataset.sembraLargo=String(stage.getBoundingClientRect().width+18<window.innerWidth);
      if(!plate.hidden&&chosen) alignPlate();
    });
  }
@@ -125,22 +115,19 @@
    node.style.setProperty('--x',item.x+'%');node.style.setProperty('--y',item.y+'%');
    if(area){node.style.setProperty('--w',item.w+'%');node.style.setProperty('--h',item.h+'%');}
  }
- function buildingImage(record){
-   const {item,node,art,lift}=record, ok=restored.has(item.id), src=(ok&&item.restoredArt)||item.art;
-   node.dataset.stato=ok?'restaurato':repairable(item)?'rovina':'presente';
-   if(src&&art.getAttribute('src')!==src){art.hidden=false;lift.hidden=true;art.src=src;}
-   if(!src){art.hidden=true;lift.hidden=false;}
+ function buildingImage({item,node,art}){
+   const ok=restored.has(item.id), src=ok?item.restoredArt:item.art;
+   node.dataset.stato=ok?'restaurato':'rovina';
+   if(art.getAttribute('src')!==src)art.src=src;
  }
  function mountBuildings(){
    for(const it of cfg.landmarks){
      const n=button('',e=>choose('building',it.id,e.detail===0,true));n.className='edificio';n.dataset.edificio=it.id;n.dataset.ruolo=it.role;
      n.setAttribute('aria-pressed','false');n.setAttribute('aria-label',it.name);n.title=it.name;place(n,it,true);
      const f=document.createElement('img');f.alt='';f.className='edificio-foto';f.draggable=false;
-     const lift=document.createElement('span');lift.className='edificio-rilievo';const photo=document.createElement('img');photo.alt='';photo.draggable=false;photo.src=cfg.background;lift.append(photo);
-     f.addEventListener('error',()=>{f.hidden=true;lift.hidden=false;});
-     n.append(f,lift);layer.append(n);
-     const record={item:it,node:n,art:f,lift};
-     buildings.set(it.id,record);buildingImage(record);
+     f.addEventListener('error',()=>{f.hidden=true;n.dataset.assetMancante='true';});
+     n.append(f);layer.append(n);
+     const record={item:it,node:n,art:f};buildings.set(it.id,record);buildingImage(record);
    }
  }
  function mountPeople(){
@@ -239,42 +226,22 @@
    actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
    updateMarkers();updateLayout();
  }
- function cropView(it){
-   if(!it)return;
-   const r=app.getBoundingClientRect(), rendering=q('#ritaglio-ispezione');
-   const scale=Math.max(r.width/layerBounds.w,r.height/layerBounds.h)*clamp(34/it.w,1.12,2.52);
-   const w=layerBounds.w*scale,h=layerBounds.h*scale;
-   rendering.style.setProperty('--taglio-w',w.toFixed(2)+'px');rendering.style.setProperty('--taglio-h',h.toFixed(2)+'px');
-   const y=it.y-it.h*.55;
-   const dx=clamp(r.width*.5-it.x*w/100,r.width-w,0),dy=clamp(r.height*.43-y*h/100,r.height-h,0);
-   rendering.style.setProperty('--taglio-ispx',dx.toFixed(2)+'px');
-   rendering.style.setProperty('--taglio-ispy',dy.toFixed(2)+'px');
-   inspection.style.setProperty('--figura-x',(dx+(it.x-it.w/2)*w/100).toFixed(2)+'px');
-   inspection.style.setProperty('--figura-y',(dy+(it.y-it.h)*h/100).toFixed(2)+'px');
-   inspection.style.setProperty('--figura-w',(it.w*w/100).toFixed(2)+'px');
-   inspection.style.setProperty('--figura-h',(it.h*h/100).toFixed(2)+'px');
- }
  function view(it){
-   const pic=q('#foto-ispezione'), crop=q('#ritaglio-ispezione'), cropPhoto=q('img',crop);
-   const src=it.interior||(restored.has(it.id)&&it.restoredArt)||it.art;
-   const mode=it.interior?'interno':src?'figura':'cartografia';
-   if(cropPhoto.getAttribute('src')!==cfg.background)cropPhoto.src=cfg.background;
-   function actual(m){
-     inspection.dataset.modalita=m;
-     crop.hidden=m==='interno';
-     text(q('#firma-ispezione'),m==='interno'?'Vista interna':m==='figura'?'Rilievo del luogo':'Ispezione dalla mappa');
-   }
-   if(src){
-     pic.hidden=false;pic.onload=()=>{if(room===it)actual(mode);};
-     pic.onerror=()=>{if(room===it)actual('cartografia');};
-     actual('cartografia');pic.src=src;
-     if(pic.complete&&pic.naturalWidth)actual(mode);
-   }else{pic.hidden=true;actual('cartografia');}
-   cropView(it);
+   const pic=q('#foto-ispezione'), ok=restored.has(it.id);
+   const interior=ok&&it.restoredInterior||it.interior;
+   const src=interior||(ok?it.restoredArt:it.art);
+   const mode=interior?'interno':'figura';
+   const label=q('#firma-ispezione');
+   inspection.dataset.modalita=mode;
+   text(label,interior?(it.role==='landmark'?'Veduta dal luogo':'Vista interna'):'Edificio');
+   pic.hidden=true;
+   pic.onerror=()=>{if(room===it){pic.hidden=true;text(label,'Vista non disponibile');}};
+   pic.onload=()=>{if(room===it)pic.hidden=false;};
+   pic.src=src;
+   if(pic.complete&&pic.naturalWidth)pic.hidden=false;
  }
  function inspect(it){
    if(it.role==='arena'&&wins.size!==9){failure('locked');return;}
-   stageSize();
    room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
    stage.hidden=true;plate.hidden=true;inspection.hidden=false;
    view(it);renderRoom(true);
@@ -314,7 +281,7 @@
    }
    if(it.role==='arena'){
      text(cat,'Arena · combattimento dimostrativo');
-     text(title,cfg.boss.name+' / '+cfg.boss.machine);
+     text(title,cfg.boss.name.trim().toLocaleLowerCase('it')===cfg.boss.machine.trim().toLocaleLowerCase('it')?cfg.boss.name:cfg.boss.name+' / '+cfg.boss.machine);
      text(body,wonBoss?'Boss dimostrativo già sconfitto. I restauri del villaggio sono disponibili; non è una battaglia ufficiale.':'La simulazione sblocca i restauri e assegna '+demo.bossReward+' crediti locali di prova. Non è un combattimento del gioco.');
      const b=button(wonBoss?'Sconfitta già registrata':'Simula sconfitta del boss',()=>{
        if(wonBoss||wins.size!==9)return;

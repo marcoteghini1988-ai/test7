@@ -12,121 +12,149 @@
     {
       "id": "production",
       "name": "Centrale della Penombra",
-      "description": "Le volte viola della centrale sovrastano il sentiero. Dopo il restauro produce crediti ed energia Ombra.",
-      "x": 16.9,
+      "description": "La corona sospesa tra i due condensatori alimenta la produzione di energia e crediti Ombra.",
+      "x": 78.65,
       "y": 36.2,
-      "w": 32,
-      "h": 12.2
+      "w": 40.77,
+      "h": 17.8,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
     },
     {
       "id": "workshop",
       "name": "Officina delle Lanterne",
-      "description": "Il portico a lume caldo ospita i banchi delle macchine Ombra.",
-      "x": 20.8,
-      "y": 53.0,
-      "w": 33,
-      "h": 12.1
+      "description": "La grande ruota aziona i banchi di lavoro per le macchine Ombra.",
+      "x": 21.54,
+      "y": 64.4,
+      "w": 42.31,
+      "h": 17.8,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
     },
     {
       "id": "shop",
       "name": "Mercato delle Candele",
-      "description": "Sotto la tettoia coperta trovi il banco dei pacchetti e quello delle carte Ombra.",
-      "x": 55.5,
-      "y": 43.5,
-      "w": 34,
-      "h": 11.1
+      "description": "Sotto le tende a righe, i ceri illuminano i banchi delle carte e dei pacchetti Ombra.",
+      "x": 21.15,
+      "y": 45.2,
+      "w": 40.96,
+      "h": 16.5,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
     },
     {
       "id": "locks",
       "name": "Sala dei Tre Suggelli",
-      "description": "Un portale intagliato chiude la sala dei tre meccanismi.",
-      "x": 84.5,
-      "y": 52.2,
-      "w": 25,
-      "h": 17.1
+      "description": "Tre suggelli sono incastonati nel battente circolare della sala.",
+      "x": 78.27,
+      "y": 55.0,
+      "w": 40.58,
+      "h": 17.3,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
     },
     {
       "id": "arena",
       "name": "Arena del Corvo",
-      "description": "Portale chiuso con il corvo in cima alle scalinate.",
-      "x": 82.4,
-      "y": 30.7,
-      "w": 30,
-      "h": 10.4
+      "description": "Le gradinate si affacciano sul cerchio di duello. Il corvo in bronzo segna il portone centrale.",
+      "x": 38.08,
+      "y": 92.1,
+      "w": 70.19,
+      "h": 26.5,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "interior": "art/arena-interno.webp",
+      "restoredInterior": "art/arena-interno-ok.webp"
     },
     {
       "id": "salvage",
       "name": "Casa del Custode",
-      "description": "Il vecchio edificio ha perso parte del tetto. Il contenuto dopo il restauro non è ancora deciso.",
-      "x": 79.2,
-      "y": 88.4,
-      "w": 30.2,
-      "h": 22.0
+      "description": "Il custode solleva con il paranco i pezzi recuperati nella gola.",
+      "x": 79.42,
+      "y": 74.8,
+      "w": 38.85,
+      "h": 15.5,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
     },
     {
       "id": "landmark",
       "name": "Castello della Soglia",
-      "description": "Il castello domina il borgo dalla rupe; il suo accesso è alla fine del vicolo dei ponti.",
-      "x": 62.7,
-      "y": 23.5,
-      "w": 26,
-      "h": 12.1
+      "description": "Una galleria di archi collega le sale del castello sopra la gola.",
+      "x": 39.23,
+      "y": 25.3,
+      "w": 47.69,
+      "h": 25.3,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/landmark-interno.webp",
+      "restoredInterior": "art/landmark-interno-ok.webp"
     }
   ],
   "opponents": [
     {
       "name": "Vela della Notte I",
-      "x": 38,
-      "y": 89.5,
-      "description": "Ponte basso nella Città Ombra."
+      "x": 50.38,
+      "y": 31.6,
+      "description": "Sul ponte del castello.",
+      "art": "art/sfidante-1.webp"
     },
     {
       "name": "Vela della Notte II",
-      "x": 48,
-      "y": 82.2,
-      "description": "Piede della scala della casa nella Città Ombra."
+      "x": 62.88,
+      "y": 39.1,
+      "description": "Alla curva dei condensatori.",
+      "art": "art/sfidante-2.webp"
     },
     {
       "name": "Vela della Notte III",
-      "x": 39.6,
-      "y": 79.5,
-      "description": "Sul tornante tra la scalinata della casa e la piazzetta di Ombra."
+      "x": 36.92,
+      "y": 47.6,
+      "description": "Alla fine dei banchi del mercato.",
+      "art": "art/sfidante-3.webp"
     },
     {
       "name": "Vela della Notte IV",
-      "x": 26.9,
-      "y": 70.4,
-      "description": "Sul lastricato all’imbocco della piazzetta di Ombra."
+      "x": 58.85,
+      "y": 56.2,
+      "description": "Sulla via dei tre suggelli.",
+      "art": "art/sfidante-4.webp"
     },
     {
       "name": "Mosaico di Ombra I",
-      "x": 57.7,
-      "y": 54,
-      "description": "Piazza del mercato nella Città Ombra."
+      "x": 37.69,
+      "y": 65.8,
+      "description": "Al bivio dell’officina.",
+      "art": "art/sfidante-5.webp"
     },
     {
       "name": "Mosaico di Ombra II",
-      "x": 47.4,
-      "y": 50.4,
-      "description": "Scala sotto il portico nella Città Ombra."
+      "x": 55.38,
+      "y": 69.6,
+      "description": "Sul ponte che porta al paranco del custode.",
+      "art": "art/sfidante-6.webp"
     },
     {
       "name": "Mosaico di Ombra III",
-      "x": 36.2,
-      "y": 41.2,
-      "description": "Vicolo della centrale nella Città Ombra."
+      "x": 79.04,
+      "y": 87.1,
+      "description": "Sul viadotto sopra la gola.",
+      "art": "art/sfidante-7.webp"
     },
     {
       "name": "Mosaico di Ombra IV",
-      "x": 63.4,
-      "y": 32.6,
-      "description": "Strada del castello nella Città Ombra."
+      "x": 51.15,
+      "y": 93.7,
+      "description": "A destra della scalinata del corvo.",
+      "art": "art/sfidante-8.webp"
     },
     {
       "name": "Cervo di Bruma",
-      "x": 72.4,
-      "y": 32.6,
-      "description": "Piazzale dell’arena nella Città Ombra."
+      "x": 29.04,
+      "y": 93.1,
+      "description": "A sinistra del portone dell’arena.",
+      "art": "art/sfidante-9.webp"
     }
-  ]
+  ],
+  "wideBackground": "art/largo.webp"
 }

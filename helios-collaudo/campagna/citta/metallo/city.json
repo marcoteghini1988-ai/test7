@@ -13,135 +13,137 @@
     {
       "id": "production",
       "name": "Fonderia della Darsena",
-      "description": "La siviera versa il metallo negli stampi sotto le ciminiere di mattoni.",
-      "x": 19.341,
-      "y": 27.033,
-      "w": 28.693,
-      "h": 15.132,
-      "art": null,
-      "restoredArt": null
+      "description": "Tre camini in rame scaricano il calore del forno di colata.",
+      "x": 21.75,
+      "y": 43.8095,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-restauro.webp"
     },
     {
       "id": "workshop",
       "name": "Officina della Corona",
-      "description": "Una grande ruota dentata gira sotto la volta di acciaio blu.",
-      "x": 85.122,
-      "y": 27.632,
-      "w": 25.824,
-      "h": 13.816,
-      "art": null,
-      "restoredArt": null
+      "description": "La corona dentata aziona le presse dell’officina.",
+      "x": 78.75,
+      "y": 45.7143,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-restauro.webp"
     },
     {
       "id": "shop",
       "name": "Mercato delle Lamiere",
-      "description": "Le tende a righe riparano i banchi della vecchia tettoia ferroviaria.",
-      "x": 23.379,
-      "y": 59.151,
-      "w": 40.17,
-      "h": 13.457,
-      "art": null,
-      "restoredArt": null
+      "description": "Il banco delle leghe si apre sotto la tenda a righe.",
+      "x": 78.5,
+      "y": 70.0,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-restauro.webp"
     },
     {
       "id": "locks",
       "name": "Caveau delle Leghe",
-      "description": "Una porta circolare chiude la sala blindata sulla curva dei binari.",
-      "x": 79.596,
-      "y": 62.081,
-      "w": 31.456,
-      "h": 16.208,
-      "art": null,
-      "restoredArt": null
+      "description": "Una ruota a otto raggi serra il tamburo della camera blindata.",
+      "x": 79.0,
+      "y": 89.0476,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-restauro.webp"
     },
     {
       "id": "arena",
       "name": "Arena delle Ali d’Acciaio",
-      "description": "Le ali d’acciaio incorniciano il portone della Sentinella Ionica. Affronta i nove sfidanti per accedere.",
-      "x": 51.86,
-      "y": 17.82,
-      "w": 34.75,
-      "h": 13.995,
-      "art": null,
-      "restoredArt": null
+      "description": "Due ventagli d’acciaio sovrastano il portone della Sentinella Ionica.",
+      "x": 50,
+      "y": 25.7143,
+      "w": 65,
+      "h": 24.7619,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-restauro.webp",
+      "interior": "art/tribune.webp"
     },
     {
       "id": "salvage",
       "name": "Cantiere del Rottame",
-      "description": "La gru magnetica separa il ferro dai rottami lungo il muro crollato.",
-      "x": 20.191,
-      "y": 78.17,
-      "w": 33.688,
-      "h": 13.816,
-      "art": null,
-      "restoredArt": null
+      "description": "La gru magnetica raccoglie i rottami della banchina meridionale.",
+      "x": 21.5,
+      "y": 90.4762,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-restauro.webp"
     },
     {
       "id": "landmark",
       "name": "Carroponte del Canale",
-      "description": "Dal molo il carroponte giallo trasferisce le lastre dalla fonderia alle chiatte.",
-      "x": 20.191,
-      "y": 37.919,
-      "w": 29.118,
-      "h": 9.629,
-      "art": null,
-      "restoredArt": null
+      "description": "Dalla cabina si segue il passaggio delle bobine sul canale.",
+      "x": 21.0,
+      "y": 70.4762,
+      "w": 39.5,
+      "h": 18.8095,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-restauro.webp",
+      "interior": "art/cabina.webp"
     }
   ],
   "opponents": [
     {
-      "name": "Cingolo di Acciaio · Orti",
-      "x": 30.499,
-      "y": 87.859,
-      "description": "Sulla salita tra i tetti coltivati."
+      "name": "Cingolo di Acciaio · Ingresso",
+      "x": 51.962,
+      "y": 92.857,
+      "description": "Sul viale delle due banchine, in zona Ingresso."
     },
     {
-      "name": "Cingolo di Acciaio · Cortili",
-      "x": 52.922,
-      "y": 77.333,
-      "description": "Tra le case dei fonditori e il muro del cantiere."
+      "name": "Cingolo di Acciaio · Rottami",
+      "x": 48.913,
+      "y": 85.119,
+      "description": "Sul viale delle due banchine, in zona Rottami."
     },
     {
       "name": "Cingolo di Acciaio · Scambio",
-      "x": 44.315,
-      "y": 66.447,
-      "description": "Alla curva delle rotaie davanti al deposito."
-    },
-    {
-      "name": "Turbina Errante · Caveau",
-      "x": 55.26,
-      "y": 59.33,
-      "description": "Sul lato occidentale della sala blindata."
+      "x": 48.843,
+      "y": 77.381,
+      "description": "Sul viale delle due banchine, in zona Scambio."
     },
     {
       "name": "Turbina Errante · Mercato",
-      "x": 53.773,
-      "y": 51.316,
-      "description": "All’uscita del mercato, verso il canale."
+      "x": 51.944,
+      "y": 69.643,
+      "description": "Sul viale delle due banchine, in zona Mercato."
+    },
+    {
+      "name": "Turbina Errante · Argine",
+      "x": 49.718,
+      "y": 61.905,
+      "description": "Sul viale delle due banchine, in zona Argine."
     },
     {
       "name": "Turbina Errante · Ponte",
-      "x": 63.868,
-      "y": 43.72,
-      "description": "All’imbocco del ponte a travi."
+      "x": 48.265,
+      "y": 54.167,
+      "description": "Sul viale delle due banchine, in zona Ponte."
     },
     {
       "name": "Turbina Errante · Molo",
-      "x": 64.825,
-      "y": 31.459,
-      "description": "Sulla banchina tra i due ponti."
+      "x": 51.567,
+      "y": 46.429,
+      "description": "Sul viale delle due banchine, in zona Molo."
     },
     {
       "name": "Turbina Errante · Fonderia",
-      "x": 42.933,
-      "y": 32.656,
-      "description": "Al termine della strada della colata."
+      "x": 50.575,
+      "y": 38.69,
+      "description": "Sul viale delle due banchine, in zona Fonderia."
     },
     {
       "name": "Ragno di Bronzo · Arena",
-      "x": 51.86,
-      "y": 25.299,
-      "description": "Al centro del piazzale dei tornelli."
+      "x": 48.008,
+      "y": 30.952,
+      "description": "Sul viale delle due banchine, in zona Arena."
     }
   ]
 }

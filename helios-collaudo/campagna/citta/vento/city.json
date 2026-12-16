@@ -2,7 +2,7 @@
   "id": "vento",
   "name": "Città Vento",
   "element": "Vento",
-  "accent": "#a7def9",
+  "accent": "#67dacf",
   "background": "art/territorio.webp",
   "boss": {
     "name": "Averin Qarvenoth",
@@ -12,121 +12,140 @@
     {
       "id": "production",
       "name": "Centrale delle Sette Vele",
-      "description": "La corrente di cresta gonfia le vele bianche e fa girare l’albero di bronzo. Ripristina la centrale per produrre e accumulare energia Vento.",
-      "x": 23.09,
-      "y": 21.6,
-      "w": 31.27,
-      "h": 20.06
+      "description": "Sette pale di tela catturano il vento di quota. La centrale produce e accumula energia Vento.",
+      "x": 22.333,
+      "y": 42.409,
+      "w": 29.5,
+      "h": 18.0,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
     },
     {
       "id": "workshop",
       "name": "Officina delle Giranti",
-      "description": "Nelle tre campate aperte si vedono rotori e cavalletti. Qui si migliorano le macchine Vento.",
-      "x": 21.82,
-      "y": 38.69,
-      "w": 35.09,
-      "h": 13.1
+      "description": "Sotto la volta aperta, i meccanici lavorano alle giranti delle macchine Vento.",
+      "x": 22.333,
+      "y": 62.705,
+      "w": 27.0,
+      "h": 15.0,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
     },
     {
       "id": "shop",
       "name": "Mercato delle Tende Alte",
-      "description": "Le tende tese fra le torri riparano i banchi dalle raffiche. Qui si trovano pacchetti e miglioramenti per le carte Vento.",
-      "x": 44.73,
-      "y": 66.53,
-      "w": 42.36,
-      "h": 13.1
+      "description": "I banchi di carte e pacchetti Vento sono riparati da tre tende ancorate al crinale.",
+      "x": 23.417,
+      "y": 82.455,
+      "w": 27.167,
+      "h": 13.273,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
     },
     {
       "id": "locks",
       "name": "Camera della Rosa dei Venti",
-      "description": "La rosa di bronzo scolpita nel portone distingue la camera delle tre serrature.",
-      "x": 24.0,
-      "y": 52.61,
-      "w": 31.82,
-      "h": 13.82
+      "description": "Le tre serrature sono allineate sul mozzo della rosa di bronzo.",
+      "x": 78.125,
+      "y": 67.318,
+      "w": 25.333,
+      "h": 14.409,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
     },
     {
       "id": "arena",
       "name": "Arena delle Correnti",
-      "description": "Le gradinate di pietra cingono una terrazza aperta sul mare di nuvole. Dopo nove vittorie distinte entrerai per sfidare Averin Qarvenoth con Vortiluce.",
-      "x": 68.91,
-      "y": 27.94,
-      "w": 37.82,
-      "h": 8.5
+      "description": "Le vele circondano le gradinate sulla cresta. Oltre il doppio portone ti aspettano Averin Qarvenoth e Vortiluce.",
+      "x": 50.0,
+      "y": 28.341,
+      "w": 46.167,
+      "h": 20.818,
+      "art": "art/arena-rovina.webp",
+      "interior": "art/arena-vista-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "restoredInterior": "art/arena-vista-ok.webp"
     },
     {
       "id": "salvage",
       "name": "Rimessa delle Pale",
-      "description": "Nell’antico mulino dalla copertura incompleta si recuperano pale, funi e ingranaggi. Qui puoi consultare il deposito di energia Vento.",
-      "x": 74.18,
-      "y": 42.89,
-      "w": 29.64,
-      "h": 12.18
+      "description": "Il paranco solleva le pale di ricambio sopra il deposito di energia Vento.",
+      "x": 77.0,
+      "y": 87.682,
+      "w": 27.0,
+      "h": 12.773,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
     },
     {
       "id": "landmark",
       "name": "Belvedere delle Arpe Eolie",
-      "description": "Il portico a corde di rame si sporge dalla rupe: le correnti salgono dalla gola e fanno suonare le corde prima di sparire fra le nuvole.",
-      "x": 80.73,
-      "y": 56.7,
-      "w": 32.73,
-      "h": 12.08
+      "description": "Le corde tese fra i due bracci di bronzo risuonano quando le raffiche risalgono la gola.",
+      "x": 76.667,
+      "y": 46.455,
+      "w": 27.5,
+      "h": 16.818,
+      "art": "art/landmark-rovina.webp",
+      "interior": "art/landmark-vista-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "restoredInterior": "art/landmark-vista-ok.webp"
     }
   ],
   "opponents": [
     {
       "name": "Vela d’Orizzonte",
-      "x": 52.0,
-      "y": 91.4,
-      "description": "Sulla strada pavimentata d’ingresso, a monte dell’ultimo parapetto."
+      "x": 51.276,
+      "y": 91.636,
+      "description": "Sul ponte di ingresso."
     },
     {
       "name": "Spirale d’Aria",
-      "x": 30.0,
-      "y": 86.8,
-      "description": "Sul tornante basso, dove la strada si allarga prima della curva."
+      "x": 52.522,
+      "y": 85.205,
+      "description": "Alla diramazione per la rimessa."
     },
     {
       "name": "Rondine Meccanica",
-      "x": 22.18,
-      "y": 80.96,
-      "description": "Sul lastricato davanti alle case basse, al riparo dal parapetto."
+      "x": 45.973,
+      "y": 78.727,
+      "description": "Sul ponte davanti al mercato."
     },
     {
       "name": "Aquilone di Bronzo",
-      "x": 33.09,
-      "y": 76.97,
-      "description": "Sulla salita sopra la prima bandiera blu."
+      "x": 54.207,
+      "y": 72.182,
+      "description": "Fra le due terrazze inferiori."
     },
     {
       "name": "Rocca Sospesa",
-      "x": 44.36,
-      "y": 73.69,
-      "description": "Sui larghi gradini che risalgono verso il mercato."
+      "x": 56.14,
+      "y": 65.773,
+      "description": "All’accesso della camera delle serrature."
     },
     {
       "name": "Soffio di Rame",
-      "x": 52.73,
-      "y": 67.55,
-      "description": "Sulla piazza lastricata, fra i due gruppi di tende."
+      "x": 41.644,
+      "y": 57.682,
+      "description": "Sulla curva davanti all’officina."
     },
     {
       "name": "Cervo del Vento",
-      "x": 45.64,
-      "y": 51.69,
-      "description": "Sul pianerottolo di pietra subito a destra della Camera della Rosa dei Venti."
+      "x": 51.017,
+      "y": 49.932,
+      "description": "Sul tratto sospeso sopra la gola."
     },
     {
       "name": "Girante Celeste",
-      "x": 50.36,
-      "y": 40.12,
-      "description": "Sulla scala fra l’officina e l’antico mulino."
+      "x": 50.829,
+      "y": 41.523,
+      "description": "Al bivio della centrale."
     },
     {
       "name": "Custode del Cielo",
-      "x": 45.09,
-      "y": 27.64,
-      "description": "Sulla rampa in pietra che porta alle gradinate dell’arena."
+      "x": 50.229,
+      "y": 32.432,
+      "description": "Sulla salita al portone dell’arena."
     }
-  ]
+  ],
+  "wideBackground": "art/largo.webp"
 }

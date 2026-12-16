@@ -13,128 +13,139 @@
     {
       "id": "arena",
       "name": "Arena del Nadir",
-      "description": "La gradinata termina davanti a due battenti di bronzo. Sopra l’ingresso, le tribune restano sospese senza pilastri.",
-      "x": 50,
-      "y": 31,
-      "w": 38,
-      "h": 13,
-      "art": "art/arena.svg"
+      "description": "Due battenti chiudono l’accesso alle tribune sospese. Il ponte arriva direttamente alla scalinata centrale.",
+      "x": 53,
+      "y": 34,
+      "w": 47,
+      "h": 20.32,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "interior": "art/tribune-rovina.webp",
+      "restoredInterior": "art/tribune-ok.webp"
     },
     {
       "id": "production",
       "name": "Centrale dei contrappesi",
-      "description": "Le masse nei cilindri salgono e scendono a turno. La centrale produce e accumula energia Gravità.",
-      "x": 21,
-      "y": 41.5,
-      "w": 29,
-      "h": 14,
-      "art": "art/production.svg"
+      "description": "I contrappesi scorrono nei cilindri per produrre e accumulare energia Gravità.",
+      "x": 19,
+      "y": 43,
+      "w": 32,
+      "h": 15.158,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
     },
     {
       "id": "locks",
       "name": "Cassaforte a blocchi",
-      "description": "I cubi di pietra si serrano attorno al disco della camera blindata. Ogni blocco pesa in una direzione diversa.",
-      "x": 80,
-      "y": 40.6,
-      "w": 28,
-      "h": 12,
-      "art": "art/locks.svg"
+      "description": "Blocchi di pietra proteggono la serratura circolare. I chiavistelli convergono sulla ruota centrale.",
+      "x": 23,
+      "y": 83,
+      "w": 35,
+      "h": 16.579,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
     },
     {
       "id": "shop",
       "name": "Mercato delle volte",
-      "description": "Sotto le arcate di rame, i banchi seguono la curva della piazza. Qui si trovano carte e pacchetti Gravità.",
-      "x": 20.5,
-      "y": 54.6,
-      "w": 35,
-      "h": 11.5,
-      "art": "art/shop.svg"
+      "description": "Sotto la copertura a spicchi si scambiano carte e pacchetti Gravità.",
+      "x": 76,
+      "y": 72,
+      "w": 34,
+      "h": 16.105,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
     },
     {
       "id": "workshop",
       "name": "Officina d’assetto",
-      "description": "Il braccio giallo tiene ferma la macchina Gravità mentre i tecnici ne regolano il baricentro.",
-      "x": 82,
-      "y": 54.6,
+      "description": "Il braccio articolato sostiene le macchine Gravità mentre i tecnici ne regolano il baricentro.",
+      "x": 81,
+      "y": 51,
       "w": 31,
-      "h": 11.5,
-      "art": "art/workshop.svg"
+      "h": 14.684,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
     },
     {
       "id": "landmark",
       "name": "Pendolo dei due cieli",
-      "description": "La sfera sfiora il bacino. Nell’acqua la città capovolta torna dritta e per un istante è la piazza a sembrare sospesa.",
-      "x": 21,
-      "y": 75,
-      "w": 35,
-      "h": 18,
-      "art": "art/landmark.svg"
+      "description": "Il pendolo indica la verticale della piazza. Dal bordo del bacino si vedono i tetti della città rovesciata.",
+      "x": 22,
+      "y": 62,
+      "w": 37,
+      "h": 17.526,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/bacino-rovina.webp",
+      "restoredInterior": "art/bacino-ok.webp"
     },
     {
       "id": "salvage",
       "name": "Cantiere delle masse erranti",
-      "description": "La gru trattiene i rottami che si staccano dal suolo prima che risalgano verso il quartiere capovolto.",
-      "x": 80,
-      "y": 75,
-      "w": 32,
-      "h": 18,
-      "art": "art/salvage.svg"
+      "description": "La gru trattiene le masse alla deriva sopra il deposito dell’energia Gravità.",
+      "x": 76,
+      "y": 91,
+      "w": 35,
+      "h": 16.579,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
     }
   ],
   "opponents": [
     {
       "name": "Tecnico di recupero",
-      "x": 35,
-      "y": 87,
-      "description": "Sul lastricato spezzato, poco oltre le colonne cadute."
+      "x": 49,
+      "y": 92.3,
+      "description": "Alla prima curva del ponte, accanto alla gru."
     },
     {
       "name": "Lirena Vessalun",
-      "x": 64,
-      "y": 83,
-      "description": "Alla curva dei binari d’ottone, davanti al cantiere."
+      "x": 40,
+      "y": 86.4,
+      "description": "Al bivio della cassaforte."
     },
     {
       "name": "Sismologo",
-      "x": 49,
-      "y": 75.5,
-      "description": "Tra il bacino del pendolo e il piazzale dei rottami."
+      "x": 55,
+      "y": 77,
+      "description": "Sotto la passerella del mercato."
     },
     {
       "name": "Pilota delle correnti",
-      "x": 50,
-      "y": 67.5,
-      "description": "Dove la via si restringe fra i cipressi."
+      "x": 42,
+      "y": 69.6,
+      "description": "Dove il ponte piega verso le volte del mercato."
     },
     {
       "name": "Capomeccanico",
-      "x": 64,
-      "y": 61.5,
-      "description": "Sul piazzale aperto davanti all’officina."
+      "x": 43,
+      "y": 63,
+      "description": "Sul raccordo del pendolo."
     },
     {
       "name": "Tecnica delle contromisure",
-      "x": 38,
-      "y": 60,
-      "description": "Davanti alla scalinata del mercato."
+      "x": 56,
+      "y": 56.8,
+      "description": "All’imbocco del ponte dell’officina."
     },
     {
       "name": "Stratega di flotta",
-      "x": 51,
-      "y": 52.7,
-      "description": "Alla svolta fra le arcate di rame e l’officina."
+      "x": 54,
+      "y": 50.2,
+      "description": "Alla curva tra officina e centrale."
     },
     {
       "name": "Ingegnere energetico",
-      "x": 46.5,
-      "y": 45.8,
-      "description": "Sul lato della centrale, dove il viale si allarga."
+      "x": 40,
+      "y": 44.9,
+      "description": "Accanto al ponte della centrale."
     },
     {
       "name": "Architetto gravitazionale",
-      "x": 53,
-      "y": 38.5,
-      "description": "In cima alla salita, ai piedi dell’arena."
+      "x": 51,
+      "y": 39.2,
+      "description": "Sul rettilineo che porta ai battenti dell’arena."
     }
   ]
 }

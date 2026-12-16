@@ -44,15 +44,9 @@ button:disabled{opacity:.65;cursor:default}
 .guida{position:absolute;inset:auto 0 max(11px,env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:min(360px,calc(100vw - 24px));padding:5px 8px;border:1px solid var(--linea);border-radius:4px;color:#fceccc;background:#122637ec;text-align:center;font-size:11px;line-height:1.25;pointer-events:none;z-index:4}
 .edificio{--px:.5;--py:.5;position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);height:var(--h);min-width:34px;min-height:36px;padding:0;border:0;border-radius:4px;background:none;transform:translateX(-50%);pointer-events:auto}
 .edificio:hover:not(:disabled){filter:none}
-.edificio .edificio-foto,.edificio .edificio-rilievo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform-origin:50% 96%;transition:transform .23s cubic-bezier(.17,.61,.29,.98),filter .23s ease}
-.edificio-rilievo{overflow:hidden;border-radius:6px;opacity:0}
-.edificio-rilievo img{display:block;position:absolute;left:var(--taglio-x);top:var(--taglio-y);width:var(--tavola-w);height:var(--tavola-h);max-width:none;object-fit:fill}
+.edificio .edificio-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform-origin:50% 96%;transition:transform .23s cubic-bezier(.17,.61,.29,.98),filter .23s ease}
 .edificio[aria-pressed=true]{z-index:3}
-.edificio[aria-pressed=true] :is(.edificio-foto,.edificio-rilievo){transform:translateY(-7px) scale(1.075);filter:drop-shadow(0 5px 5px #09111fc9) brightness(1.1)}
-.edificio[aria-pressed=true] .edificio-rilievo{opacity:1;box-shadow:inset 0 0 0 1px var(--linea)}
-.edificio[data-stato=restaurato]::before,.edificio[aria-pressed=true]::after{position:absolute;content:'';pointer-events:none}
-.edificio[data-stato=restaurato]::before{inset:auto 30% 2px;height:2px;border-radius:50%;background:var(--accento);opacity:.69;box-shadow:0 0 8px var(--accento)}
-.edificio[aria-pressed=true]::after{inset:auto 17% 0;height:2px;border-radius:50%;background:var(--accento);box-shadow:0 0 8px var(--accento)}
+.edificio[aria-pressed=true] .edificio-foto{transform:translateY(-7px) scale(1.075);filter:drop-shadow(0 5px 5px #09111fc9) brightness(1.1)}
 .persona{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-88%);width:44px;height:46px;min-height:0;padding:0;border:none;background:none;pointer-events:auto}
 .persona .stemma{position:absolute;inset:auto 50% 2px auto;transform:translateX(50%);display:flex;align-items:center;justify-content:center;gap:3px;min-width:26px;height:23px;border:1px solid var(--bronzo);border-radius:5px;background:#102939;box-shadow:0 2px 5px #071522a1;color:#ffe1a7;padding:2px 5px;font-size:11px;white-space:nowrap}
 .persona .stemma .icona{width:12px;height:12px}
@@ -73,11 +67,8 @@ button:disabled{opacity:.65;cursor:default}
 .vista-ispezione::before{background:linear-gradient(180deg,#0716215e,transparent 34%,transparent 62%,#091727a0)}
 .vista-ispezione::after{background:radial-gradient(ellipse at 50% 48%,transparent 53%,#121e2c70 91%)}
 #foto-ispezione{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #06142988)}
-#ispezione[data-modalita=cartografia] #foto-ispezione{display:none}
 #ispezione[data-modalita=figura] #foto-ispezione{top:12%;height:60%;left:12%;width:76%;object-position:center 55%;object-fit:contain}
 #ispezione[data-modalita=interno] #foto-ispezione{object-fit:cover}
-#ritaglio-ispezione{position:absolute;inset:0;overflow:hidden}
-#ritaglio-ispezione img{position:absolute;max-width:none;width:var(--taglio-w);height:var(--taglio-h);left:var(--taglio-ispx);top:var(--taglio-ispy);object-fit:fill;filter:brightness(.89) saturate(.87)}
 #firma-ispezione{position:absolute;top:max(135px,20dvh);z-index:3;border:1px solid var(--linea);border-radius:4px;background:#102536ea;color:#f9e3be;text-transform:uppercase;letter-spacing:.11em;font:720 10px/1.1 system-ui;padding:5px 8px;white-space:nowrap}
 .scheda-ispezione{position:absolute;z-index:4;inset:auto 0 0;padding:28px max(15px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));background:linear-gradient(0deg,#091522 0%,#091522f5 76%,transparent)}
 .scheda-ispezione>*{margin-left:auto;margin-right:auto;max-width:730px}
@@ -116,3 +107,7 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 #app[data-scena=ispezione] .notifica{top:max(155px,24dvh)}
 
 .edificio,.persona{-webkit-tap-highlight-color:transparent}
+
+.vista-ispezione{background:radial-gradient(ellipse at 50% 40%,#293846,#0c1721 71%)}
+/* A temporary status replaces the map hint instead of stacking on top of it. */
+#app[data-scena=citta]:has(.notifica:not(:empty)) #guida{visibility:hidden}
