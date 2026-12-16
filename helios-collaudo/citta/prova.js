@@ -58,10 +58,10 @@ const elementi={
 const people=[
  ['Juqelvessa',56.2,66.1,2.9,'Stipite destro dell’ingresso dell’arena'],
  ['Ingegnere dei sistemi',36.8,66.1,2.58,'Stipite sinistro dell’ingresso dell’arena'],
- ['Tecnico del sacrificio',55.4,47.1,2.58,'Scala della Camera delle serrature'],
+ ['Tecnico del sacrificio',58.8,46.2,2.58,'Scala della Camera delle serrature'],
  ['Operatrice degli scudi',47.5,74.4,2.77,'Piede della scalinata dell’arena'],
  ['Lirena Vessalun',42.0,42.5,2.20,'Scala dello Shop'],
- ['Tecnico di recupero',31.4,53.15,2.02,'Scala dell’edificio da recuperare'],
+ ['Tecnico di recupero',33.9,52.5,2.02,'Scala dell’edificio da recuperare'],
  ['Capomeccanico',57.8,34.2,1.94,'Scala dell’Hangar / Officina'],
  ['Ingegnere energetico',38.0,29.5,2.29,'Scala della Centrale di Fulmine'],
  ['Ufficiale del reattore',58.4,22.2,1.82,'Accesso alla Torre d’osservazione']
