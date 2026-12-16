@@ -1,5 +1,5 @@
 /* Anteprima Campagna 2040: routing dei villaggi sulla pergamena di Helios.
- * Ordine: CAMPAGNA_2040_DECISIONI_2026-12-15 e CAMPAGNA_TOUCH_TERRITORI (test7).
+ * Ordine: abbinamento tematico alla pergamena confermato il 16 dicembre 2026.
  * Le ancore sono centrate sui punti I–X della pergamena originale 1052×1494.
  * XI e XII sono disegni storici, non destinazioni né aree segrete di questa prova. */
 (() => {
@@ -10,7 +10,7 @@
  const localCity=new URL('./fulmine/index.html?vista=citta&cornice=helios&ed=campagna1',script.src);
  // Prova isolata: soltanto le città già previste per questo collaudo.
  const sharedCity=new URL('./campagna/territorio.html',script.src);
- const villages=Object.freeze([{"id": "fulmine", "label": "Città Fulmine", "mark": "I", "x": 608, "y": 194}, {"id": "fuoco", "label": "Città Fuoco", "mark": "II", "x": 786, "y": 325}, {"id": "acqua", "label": "Città Acqua", "mark": "III", "x": 379, "y": 391}, {"id": "ombra", "label": "Città Ombra", "mark": "IV", "x": 633, "y": 518}, {"id": "metallo", "label": "Città Metallo", "mark": "V", "x": 191, "y": 615}, {"id": "ghiaccio", "label": "Città Ghiaccio", "mark": "VI", "x": 488, "y": 670}, {"id": "vento", "label": "Città Vento", "mark": "VII", "x": 865, "y": 685}, {"id": "luce", "label": "Città Luce", "mark": "VIII", "x": 785, "y": 873}, {"id": "terra", "label": "Città Terra", "mark": "IX", "x": 294, "y": 876}, {"id": "gravita", "label": "Città Gravità", "mark": "X", "x": 466, "y": 996}]);
+ const villages=Object.freeze([{"id": "fulmine", "label": "Città Fulmine", "mark": "I", "x": 608, "y": 194}, {"id": "luce", "label": "Città Luce", "mark": "II", "x": 786, "y": 325}, {"id": "acqua", "label": "Città Acqua", "mark": "III", "x": 379, "y": 391}, {"id": "ombra", "label": "Città Ombra", "mark": "IV", "x": 633, "y": 518}, {"id": "metallo", "label": "Città Metallo", "mark": "V", "x": 191, "y": 615}, {"id": "ghiaccio", "label": "Città Ghiaccio", "mark": "VI", "x": 488, "y": 670}, {"id": "vento", "label": "Città Vento", "mark": "VII", "x": 865, "y": 685}, {"id": "fuoco", "label": "Città Fuoco", "mark": "VIII", "x": 785, "y": 873}, {"id": "gravita", "label": "Città Gravità", "mark": "IX", "x": 294, "y": 876}, {"id": "terra", "label": "Città Terra", "mark": "X", "x": 466, "y": 996}]);
  const MAP_W=1052,MAP_H=1494, frames=new Map();
  let stage,active,opener,map,art,layer,list,observer;
  const el=id=>document.getElementById(id);

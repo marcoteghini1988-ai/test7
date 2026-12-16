@@ -38,13 +38,14 @@
       "id": "arena",
       "name": "Arena di Eclisse Reale",
       "description": "Oltre la porta dell’eclisse ti attendono Vamor Vemarquil ed Eclisse Reale.",
-      "art": "art/arena-rovina.webp",
-      "restoredArt": "art/arena-ok.webp",
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
       "x": 77.8879,
       "y": 64.3668,
       "w": 42.8448,
       "h": 16.7686,
-      "interior": "art/arena-interno.webp"
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
     },
     {
       "id": "workshop",

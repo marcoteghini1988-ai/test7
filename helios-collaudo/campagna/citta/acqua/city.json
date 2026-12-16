@@ -61,9 +61,9 @@
       "y": 23.619631901840492,
       "w": 38.83299798792756,
       "h": 18.25153374233129,
-      "art": "art/arena-rovina.webp",
-      "restoredArt": "art/arena-restauro.webp",
-      "interior": "art/arena-interno.webp"
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
+      "interior": "art/arena-mappa-interno.webp"
     },
     {
       "id": "salvage",

@@ -18,11 +18,11 @@
       "x": 59.2014,
       "y": 29.0111,
       "w": 45.9028,
-      "h": 11.0675,
-      "art": "art/arena-rovina.webp",
-      "interior": "art/arena-vista-rovina.webp",
-      "restoredArt": "art/arena-ok.webp",
-      "restoredInterior": "art/arena-vista-ok.webp"
+      "h": 14.0144,
+      "art": "art/arena-mappa-rovina.webp",
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
     },
     {
       "id": "production",

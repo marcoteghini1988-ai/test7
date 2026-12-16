@@ -15,10 +15,11 @@
       "y": 27.11323763955343,
       "w": 29.57142857142857,
       "h": 12.519936204146731,
-      "art": "art/arena-rovina.webp",
-      "restoredArt": "art/arena-restauro.webp",
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
       "description": "L’anello delle gradinate domina il passo. Il portone si apre dopo nove vittorie distinte.",
-      "interior": "art/interno-arena.webp"
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
     },
     {
       "id": "landmark",

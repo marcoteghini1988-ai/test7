@@ -19,9 +19,10 @@
       "y": 27.423580786026204,
       "w": 36.996336996337,
       "h": 11.790393013100438,
-      "art": "art/arena-rovina.webp",
-      "restoredArt": "art/arena-ok.webp",
-      "interior": "art/tribune.webp"
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
     },
     {
       "id": "locks",
