@@ -11,9 +11,10 @@ fs.mkdirSync(out,{recursive:true});
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:touch,isMobile:touch,reducedMotion:'reduce'});
   const bad=[];page.on('pageerror',e=>bad.push(e.message));page.on('response',x=>{if(x.status()>=400)bad.push(x.url());});
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('non disponibili')||m.text().includes('non disponibile'))console.log('browser:',m.text());});
-  await page.goto(url);await page.locator('#app[data-figura3d=attivo][data-abitanti3d="2"]').waitFor({timeout:40000});
+  await page.goto(url);await page.locator('#app[data-figura3d=attivo]').waitFor({timeout:40000});
   assert.equal(await page.locator('.persona[data-modelo="3d"]').count(),9);
   assert.equal(await page.locator('#figure-citta').count(),1);
+  assert.equal(await page.locator('#abitanti').count(),0);
   const fixed=await page.locator('#figure-citta').getAttribute('data-quadro');
   await page.waitForTimeout(100);
   assert.equal(await page.locator('#figure-citta').getAttribute('data-quadro'),fixed);
@@ -41,7 +42,7 @@ fs.mkdirSync(out,{recursive:true});
   await page.getByRole('button',{name:'Entra',exact:true}).click();
   assert.equal(await page.locator('#figure-citta').isVisible(),false);
   assert.deepEqual(bad,[]);
-  console.log(name,'9 modelli, 2 abitanti, tocchi e rotazione 3D OK');
+  console.log(name,'9 modelli, tocchi e rotazione 3D OK');
   await page.close();
  }
  }finally{await browser.close();}

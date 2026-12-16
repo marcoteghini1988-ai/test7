@@ -37,9 +37,7 @@ fs.mkdirSync(out,{recursive:true});
   assert.equal(await page.locator('.riga-sfida[data-vinto="true"]').count(),9);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#registro-sfidanti[open]').count(),0);
-  assert.equal(await page.locator('#abitanti').getAttribute('aria-hidden'),'true');
-  assert.equal(await page.locator('#abitanti [data-incontro]').count(),0);
-  assert(await page.locator('#abitanti > *').count()>0,'nessun abitante decorativo');
+  assert.equal(await page.locator('#abitanti').count(),0);
   await page.locator('#azzera').click();
   await page.screenshot({path:out+'/'+name+'-mappa.png'});
   await page.locator('#apri-sfidanti').click();
@@ -50,7 +48,7 @@ fs.mkdirSync(out,{recursive:true});
   const second=await page.locator('#stage').screenshot({path:out+'/'+name+'-dopo.png'});
   assert(!first.equals(second));
   assert.deepEqual(bad,[]);
-  console.log(name, 'nove sfide toccabili, passi in scala e abitanti separati');
+  console.log(name, 'nove sfide toccabili, nessuna figura decorativa');
   await page.close();
  }
  }finally{await browser.close();}

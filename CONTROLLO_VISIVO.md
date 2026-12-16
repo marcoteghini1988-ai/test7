@@ -17,5 +17,4 @@
 
 ## Villaggio e incontri
 - Confrontare i piedi di ogni sfidante con la pavimentazione e le porte vicine. Toccare sia la figura sia lo stemma sopra di essa (spade e numero), anche in orizzontale. Il ritratto e il nome della scheda devono corrispondere al personaggio.
-- Controllare i due artigiani: i gesti mettono in movimento attrezzo/lanterna e corpo senza trascinare il selciato; le scarpe non scivolano. Sono figure di sfondo, senza stemma né interazioni. Col moto ridotto devono apparire fermi.
 - Dal registro “Sfidanti”, controllare tutti e nove gli incontri con nome e luogo; dopo la vittoria controllare la spunta, lo stato “Vinto” e il contatore. L’arena deve sbloccarsi dopo la nona vittoria distinta.

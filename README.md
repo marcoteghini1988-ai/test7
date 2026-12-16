@@ -30,11 +30,11 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - `node controllo-fold.cjs` controlla il tocco, la stessa posizione dei lotti, il menu sotto l’edificio e il passaggio a telefono, Fold, tablet e orizzontale.
 - `node controllo-meteo.cjs` controlla pioggia e lampi negli stessi istanti su telefono e desktop. Con `OLD_WEATHER` confronta il vecchio effetto con il nuovo.
 
-## Abitanti e sfidanti in 3D
+## Sfidanti in 3D
 - Le nove sfide usano i GLB e le texture originali del gioco, con animazioni di riposo e scala a distanza. Toccando il personaggio o lo stemma si apre la scheda: usa il cursore per ruotare il modello e “Primo piano” per avvicinarti.
-- I due abitanti, distinti dagli sfidanti, lavorano sulla conduttura in rame e sulla lanterna al ponte. Senza WebGL si usano le immagini 2D di riserva; con movimento ridotto i modelli restano fermi.
+- Sulla mappa compaiono solo gli sfidanti. Senza WebGL si usano le immagini 2D di riserva; con movimento ridotto i modelli restano fermi.
 - I modelli GLB sono locali e non richiedono servizi esterni. `npm run build:personaggi` (dopo l’installazione delle dipendenze) rigenera il bundle da `src3d/`.
-- `node controllo-personaggi3d.cjs` verifica i nove modelli, gli abitanti, i tocchi sui distintivi e sui corpi e la rotazione in scheda. Richiede Chromium WebGL2 e Playwright.
+- `node controllo-personaggi3d.cjs` verifica i nove modelli, i tocchi sui distintivi e sui corpi e la rotazione in scheda. Richiede Chromium WebGL2 e Playwright.
 
 ## Effetti sulle scariche
 - Durante la scarica, brevi riflessi freddi seguono tetti, pietre bagnate e anello dell’arena. Le scintille restano vicine al parafulmine colpito. La cadenza dei lampi, la pioggia e la corrente del torrente non cambiano.

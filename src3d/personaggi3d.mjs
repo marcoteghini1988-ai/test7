@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
-import {makeWorkers} from './abitanti3d.mjs';
 
 const $=(s,p=document)=>p.querySelector(s), app=$('#app'), stage=$('#stage');
 const motion=matchMedia('(prefers-reduced-motion: reduce)'),coarse=matchMedia('(pointer: coarse)');
@@ -36,14 +35,14 @@ async function avvia(){
   const rim=new THREE.DirectionalLight('#77bfff',detail?2.35:1.28);rim.position.set(3.2,2,-5);scene.add(rim);
  }
  lights(world);lights(portrait,true);
- const players=[], workers=[], headings=[-.36,.58,-.54,-.27,.44,-.66,.47,-.61,.42];
+ const players=[], headings=[-.36,.58,-.54,-.27,.44,-.66,.47,-.61,.42];
  const hudActors=[...document.querySelectorAll('.persona')];
  const actorNum=b=>Number(b.dataset.incontro)-1;
  const art=b=> 'character-general-'+String(actorNum(b)+1).padStart(2,'0')+'.glb';
  const tickers=new Set();
  const dims=new THREE.Vector3(), center=new THREE.Vector3(), bounds=new THREE.Box3();
- function readyModel(source,clone=true){
-   const model=clone?cloneSkeleton(source):source;
+ function readyModel(source){
+   const model=cloneSkeleton(source);
    model.updateMatrixWorld(true);bounds.setFromObject(model,true);bounds.getCenter(center);bounds.getSize(dims);
    if(!Number.isFinite(dims.y)||dims.y<.001)throw Error('Altezza modello non valida');
    const scale=1/dims.y, unit=new THREE.Group();
@@ -52,17 +51,17 @@ async function avvia(){
  }
  const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
  const grad=x.createRadialGradient(32,32,1,32,32,31);grad.addColorStop(0,'rgba(8,15,19,.76)');grad.addColorStop(.38,'rgba(8,15,19,.50)');grad.addColorStop(1,'rgba(8,15,19,0)');x.fillStyle=grad;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
- function addActor(raw,{button=null,x,y,height,yaw=0,animations=[],animate}={}){
-   const {model,unit}=readyModel(raw,!!button), root=new THREE.Group(), tilt=new THREE.Group(), turn=new THREE.Group();
+ function addActor(raw,{button,yaw=0,animations=[]}){
+   const {model,unit}=readyModel(raw), root=new THREE.Group(), tilt=new THREE.Group(), turn=new THREE.Group();
    tilt.rotation.x=Math.PI/9.3;turn.rotation.y=yaw;root.add(tilt);tilt.add(turn);turn.add(unit);world.add(root);
    const sh=new THREE.Sprite(new THREE.SpriteMaterial({map:shadowTex,transparent:true,opacity:.73,depthWrite:false,toneMapped:false}));
    world.add(sh);
-   const rec={model,unit,root,turn,shadow:sh,button,x,y,height,yaw,animate,id:button?actorNum(button):null};
+   const rec={model,unit,root,turn,shadow:sh,button,yaw,id:actorNum(button)};
    const idle=animations.find(a=>/^Idle/i.test(a.name));
    if(idle){rec.mixer=new THREE.AnimationMixer(model);rec.mixer.clipAction(idle).play();}
-   if(rec.mixer||animate)tickers.add(rec);
-   (button?players:workers).push(rec);
-   if(button)button.dataset.modelo='3d';
+   if(rec.mixer)tickers.add(rec);
+   players.push(rec);
+   button.dataset.modelo='3d';
    return rec;
  }
  let frame=0,lastPaint=0,start=0,pixel=1,width=0,height=0,inspected=-1,inspection=null,zoom=false,lost=false,failed=0;
@@ -107,18 +106,18 @@ async function avvia(){
    if(lost||document.hidden||app.dataset.scena!=='citta'||!width)return;
    if(!start)start=now;
    const t=motion.matches?0:(now-start)/1000, selected=hero();
-   for(const a of [...players,...workers]){
-      const x=a.button?Number.parseFloat(a.button.style.getPropertyValue('--x')):a.x;
-      const y=a.button?Number.parseFloat(a.button.style.getPropertyValue('--y')):a.y;
-      const stat=a.button?Number(a.button.style.getPropertyValue('--stat')):a.height;
-      const size=stat*.01, active=a.id!==null&&a.id===selected;
+   for(const a of players){
+      const x=Number.parseFloat(a.button.style.getPropertyValue('--x'));
+      const y=Number.parseFloat(a.button.style.getPropertyValue('--y'));
+      const stat=Number(a.button.style.getPropertyValue('--stat'));
+      const size=stat*.01, active=a.id===selected;
       a.root.position.set((x/100-.50)*width/height,1-y/100,(y/100)*.36);
       a.root.scale.setScalar(size/Math.cos(Math.PI/9.3));
-      a.turn.rotation.y=a.yaw+(active?.12:0)+Math.sin(t*.8+(a.id||0))*((a.animate||motion.matches)?0:.075);
+      a.turn.rotation.y=a.yaw+(active?.12:0)+Math.sin(t*.8+(a.id||0))*(motion.matches?0:.075);
       a.shadow.position.copy(a.root.position);a.shadow.position.x+=size*.08;a.shadow.position.y-=size*.01;a.shadow.position.z-=.01;
       a.shadow.scale.set(size*.48,size*.144,1);
    }
-   for(const a of tickers){a.mixer?.setTime(t+(a.id??2)*.29);a.animate?.(t);}
+   for(const a of tickers){a.mixer.setTime(t+a.id*.29);}
    drawDetail(selected);
    renderer.setViewport(0,0,width,height);renderer.clear();renderer.render(world,cam);
    canvas.dataset.quadro=String((Number(canvas.dataset.quadro)||0)+1);
@@ -132,13 +131,13 @@ async function avvia(){
  }
  function goFallback(event){
    event.preventDefault();lost=true;app.dataset.figura3d='non-disponibile';players.forEach(o=>delete o.button.dataset.modelo);
-   delete app.dataset.abitanti3d;surface.hidden=true;$('#orienta-figura').hidden=true;
+   surface.hidden=true;$('#orienta-figura').hidden=true;
    if(hero()>=0)$('#ritratto-sfidante').hidden=false;refresh();
  }
  canvas.addEventListener('webglcontextlost',goFallback);
  canvas.addEventListener('webglcontextrestored',()=>{
    lost=false;players.forEach(o=>o.button.dataset.modelo='3d');app.dataset.figura3d='attivo';
-   if(workers.length)app.dataset.abitanti3d=String(workers.length);refresh();
+   refresh();
  });
  dial.oninput=()=>paint(performance.now());closer.onclick=()=>{zoom=!zoom;closer.setAttribute('aria-pressed',String(zoom));paint(performance.now());};
  new ResizeObserver(resize).observe(stage);
@@ -157,12 +156,6 @@ async function avvia(){
  await Promise.all([queue(),queue()]);
  app.dataset.figura3d=players.length?(failed?'parziale':'attivo'):'non-disponibile';
  refresh();
- try{
-   for(const w of await makeWorkers({THREE,loadGLB,cloneSkeleton})){
-      addActor(w.model,{x:w.x,y:w.y,height:w.height,yaw:w.yaw,animate:w.animate});
-   }
-   if(workers.length)app.dataset.abitanti3d=String(workers.length);
- }catch(e){console.warn('Abitanti 3D non disponibili',e);}
- refresh();
+
 }
 avvia().catch(e=>{app.dataset.figura3d='non-disponibile';console.warn('Personaggi 3D non disponibili',e);});
