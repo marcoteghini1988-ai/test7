@@ -8,19 +8,8 @@
  if(!script||typeof crypto.randomUUID!=='function')return;
  const origin=location.origin;
  const localCity=new URL('./fulmine/index.html?vista=citta&cornice=helios&ed=campagna1',script.src);
- const sharedCity=new URL('./campagna/territorio.html',script.src);
- const villages=Object.freeze([
-  ['fulmine','Città Fulmine','I',608,194],
-  ['fuoco','Fuoco','II',786,325],
-  ['acqua','Acqua','III',379,391],
-  ['ombra','Ombra','IV',633,518],
-  ['metallo','Metallo','V',191,615],
-  ['ghiaccio','Ghiaccio','VI',488,670],
-  ['vento','Vento','VII',865,685],
-  ['luce','Luce','VIII',785,873],
-  ['terra','Terra','IX',294,876],
-  ['gravita','Gravità','X',466,996]
- ].map(([id,label,mark,x,y])=>Object.freeze({id,label,mark,x,y})));
+ // Durante la ricostruzione delle altre città la prova espone soltanto Fulmine.
+ const villages=Object.freeze([{id:'fulmine',label:'Città Fulmine',mark:'I',x:608,y:194}]);
  const MAP_W=1052,MAP_H=1494, frames=new Map();
  let stage,active,opener,map,art,layer,list,observer;
  const el=id=>document.getElementById(id);
@@ -33,8 +22,7 @@
    stage.setAttribute('aria-label','Prova dei territori della Campagna 2040');
    document.body.append(stage);
   }
-  const url=village.id==='fulmine'?localCity:new URL(sharedCity);
-  if(village.id!=='fulmine')url.searchParams.set('c',village.id);
+  const url=localCity;
   const scene=document.createElement('iframe');
   scene.title=village.label;scene.src=url.href;scene.allowFullscreen=true;scene.hidden=true;
   scene.dataset.territorio=village.id;stage.append(scene);
@@ -115,7 +103,7 @@
  window.addEventListener('message',e=>{
   if(e.origin!==origin||!active||e.source!==active.contentWindow||stage?.hidden)return;
   const data=e.data;
-  if(data?.exit==='mappa'&&(data.type==='campagna2040:territorio'||data.type==='campagna2040:fulmine'))exit();
+  if(data?.exit==='mappa'&&data.type==='campagna2040:fulmine')exit();
  });
  window.addEventListener('resize',fit,{passive:true});
  new MutationObserver(prepareRoute).observe(root,{subtree:true,childList:true});
