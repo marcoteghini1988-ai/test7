@@ -1,0 +1,151 @@
+{
+  "id": "fuoco",
+  "name": "Città Fuoco",
+  "element": "Fuoco",
+  "accent": "#ffa757",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Colosso di Tharsis",
+    "machine": "Lince Solare"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena del Colosso",
+      "description": "La scalinata del tornante conduce al portone del Colosso di Tharsis. Si entra dopo nove vittorie distinte.",
+      "x": 54.1518,
+      "y": 25.5882,
+      "w": 58.6607,
+      "h": 13.1513,
+      "art": "art/arena-rovina.webp",
+      "interior": "art/interno-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "restoredInterior": "art/interno-ok.webp"
+    },
+    {
+      "id": "production",
+      "name": "Centrale delle Braci",
+      "description": "Le condotte nella parete di basalto portano il calore ai forni che producono energia e crediti Fuoco.",
+      "x": 22.3661,
+      "y": 43.1513,
+      "w": 38.6607,
+      "h": 20.5462,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina del Maglio Rosso",
+      "description": "La rampa sale fino al banco della forgia. Qui gli artigiani lavorano alle evoluzioni delle macchine Fuoco.",
+      "x": 75.6696,
+      "y": 46.5126,
+      "w": 37.9464,
+      "h": 15.3361,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Tende Ramate",
+      "description": "Le due vie si dividono sotto le tende del mercato. Qui trovi pacchetti e carte Fuoco.",
+      "x": 52.1875,
+      "y": 59.6218,
+      "w": 37.0536,
+      "h": 11.0504,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere degli Archi Bruciati",
+      "description": "Le volte del cantiere custodiscono i materiali recuperati dalle fucine.",
+      "x": 18.8393,
+      "y": 71.4706,
+      "w": 27.6786,
+      "h": 8.9916,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Camera dei Dischi di Rame",
+      "description": "Tre serrature di rame proteggono la camera scavata a fianco del deposito.",
+      "x": 41.4732,
+      "y": 71.1345,
+      "w": 19.7321,
+      "h": 9.2437,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Braciere delle Sette Fiamme",
+      "description": "Dal parapetto sopra la curva si vedono i crinali illuminati. Il braciere segna la strada alle botteghe a valle.",
+      "x": 84.2857,
+      "y": 29.5798,
+      "w": 20.5357,
+      "h": 7.9412,
+      "art": "art/landmark-rovina.webp",
+      "interior": "art/veduta-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "restoredInterior": "art/veduta-ok.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Guardia della Via Bassa",
+      "x": 58.75,
+      "y": 91.2605,
+      "description": "Sulla curva della via bassa."
+    },
+    {
+      "name": "Vetraia di Tharsis",
+      "x": 34.2857,
+      "y": 78.9916,
+      "description": "Tra lo sfiato e il gomito del sentiero."
+    },
+    {
+      "name": "Pilota della Caldera",
+      "x": 61.0714,
+      "y": 66.9748,
+      "description": "Sul lastricato sopra il deposito."
+    },
+    {
+      "name": "Tecnica del Maglio",
+      "x": 83.9286,
+      "y": 54.8739,
+      "description": "Sul ramo orientale della salita."
+    },
+    {
+      "name": "Custode degli Argani",
+      "x": 50.5357,
+      "y": 73.1092,
+      "description": "Davanti alle volte del deposito."
+    },
+    {
+      "name": "Mercante delle Scorie",
+      "x": 27.8571,
+      "y": 52.2689,
+      "description": "Alla biforcazione sotto la scala della centrale."
+    },
+    {
+      "name": "Sorvegliante delle Serrature",
+      "x": 49.2857,
+      "y": 44.1176,
+      "description": "Sulla via che guarda la fucina."
+    },
+    {
+      "name": "Ingegnere delle Braci",
+      "x": 57.3214,
+      "y": 33.6134,
+      "description": "Sulla curva tra la centrale e il belvedere."
+    },
+    {
+      "name": "Maestro del Varco",
+      "x": 64.2857,
+      "y": 29.2437,
+      "description": "In fondo alla scalinata del portone."
+    }
+  ]
+}

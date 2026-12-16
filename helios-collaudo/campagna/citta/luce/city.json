@@ -1,0 +1,163 @@
+{
+  "id": "luce",
+  "name": "Città Luce",
+  "element": "Luce",
+  "accent": "#ffd59a",
+  "boss": {
+    "name": "Vamor Vemarquil",
+    "machine": "Eclisse Reale"
+  },
+  "background": "art/valle.webp",
+  "wideBackground": "art/crinale.webp",
+  "landmarks": [
+    {
+      "id": "landmark",
+      "name": "Casa degli Specchi",
+      "description": "La luce della loggia attraversa i vetri e scende sui gradini del colle.",
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "x": 66.0776,
+      "y": 22.0961,
+      "w": 33.5345,
+      "h": 12.7948,
+      "interior": "art/landmark-interno.webp"
+    },
+    {
+      "id": "production",
+      "name": "Centrale delle Tre Lampade",
+      "description": "Le camere di rame raccolgono la luce. I tre livelli aumentano produzione e capacità.",
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp",
+      "x": 32.5862,
+      "y": 31.7467,
+      "w": 21.7241,
+      "h": 12.0961,
+      "interior": "art/production-interno.webp"
+    },
+    {
+      "id": "arena",
+      "name": "Arena di Eclisse Reale",
+      "description": "Oltre la porta dell’eclisse ti attendono Vamor Vemarquil ed Eclisse Reale.",
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "x": 77.8879,
+      "y": 64.3668,
+      "w": 42.8448,
+      "h": 16.7686,
+      "interior": "art/arena-interno.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Lenti",
+      "description": "I banchi aperti sul ruscello ospitano le ottiche per le macchine Luce.",
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp",
+      "x": 73.7931,
+      "y": 45.7205,
+      "w": 29.4828,
+      "h": 9.214,
+      "interior": "art/workshop-interno.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato della Ninfea",
+      "description": "Tra vetri colorati e tende di lino trovi pacchetti e carte Luce.",
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp",
+      "x": 27.1552,
+      "y": 39.607,
+      "w": 23.9655,
+      "h": 7.1179,
+      "interior": "art/shop-interno.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Camera dei Tre Prismi",
+      "description": "Tre serrature proteggono la volta scavata nel calcare.",
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp",
+      "x": 85.3879,
+      "y": 31.7904,
+      "w": 21.9828,
+      "h": 7.6419,
+      "interior": "art/locks-interno.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere degli Specchi",
+      "description": "La gru riporta a terra le lastre per il deposito del villaggio.",
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp",
+      "x": 16.4655,
+      "y": 51.1354,
+      "w": 31.3793,
+      "h": 9.3886,
+      "interior": "art/salvage-interno.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Juqelvessa",
+      "x": 32.7586,
+      "y": 77.2926,
+      "description": "Sul ponte del torrente.",
+      "art": "art/avatar-01.webp"
+    },
+    {
+      "name": "Ingegnere dei sistemi",
+      "x": 62.931,
+      "y": 75.1092,
+      "description": "Vicino al parapetto orientale.",
+      "art": "art/avatar-02.webp"
+    },
+    {
+      "name": "Tecnico del sacrificio",
+      "x": 40.3448,
+      "y": 65.9389,
+      "description": "Al bivio delle tribune.",
+      "art": "art/avatar-03.webp"
+    },
+    {
+      "name": "Operatrice degli scudi",
+      "x": 51.3793,
+      "y": 58.2533,
+      "description": "Lungo il ruscello.",
+      "art": "art/avatar-04.webp"
+    },
+    {
+      "name": "Lirena Vessalun",
+      "x": 42.5862,
+      "y": 52.6638,
+      "description": "Sulla via del cantiere.",
+      "art": "art/avatar-05.webp"
+    },
+    {
+      "name": "Tecnico di recupero",
+      "x": 55.8621,
+      "y": 48.2969,
+      "description": "Dalla scalinata delle lenti.",
+      "art": "art/avatar-06.webp"
+    },
+    {
+      "name": "Capomeccanico",
+      "x": 43.7931,
+      "y": 43.2314,
+      "description": "Sul sentiero del mercato.",
+      "art": "art/avatar-07.webp"
+    },
+    {
+      "name": "Ingegnere energetico",
+      "x": 61.2069,
+      "y": 37.9913,
+      "description": "Tra gli ulivi.",
+      "art": "art/avatar-08.webp"
+    },
+    {
+      "name": "Ufficiale del reattore",
+      "x": 50.0,
+      "y": 32.7511,
+      "description": "Alla svolta del crinale.",
+      "art": "art/avatar-09.webp"
+    }
+  ]
+}

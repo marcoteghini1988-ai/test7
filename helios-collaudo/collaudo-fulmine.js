@@ -8,8 +8,9 @@
  if(!script||typeof crypto.randomUUID!=='function')return;
  const origin=location.origin;
  const localCity=new URL('./fulmine/index.html?vista=citta&cornice=helios&ed=campagna1',script.src);
- // Durante la ricostruzione delle altre città la prova espone soltanto Fulmine.
- const villages=Object.freeze([{id:'fulmine',label:'Città Fulmine',mark:'I',x:608,y:194}]);
+ // Prova isolata: soltanto le città già previste per questo collaudo.
+ const sharedCity=new URL('./campagna/territorio.html',script.src);
+ const villages=Object.freeze([{"id": "fulmine", "label": "Città Fulmine", "mark": "I", "x": 608, "y": 194}, {"id": "fuoco", "label": "Città Fuoco", "mark": "II", "x": 786, "y": 325}, {"id": "acqua", "label": "Città Acqua", "mark": "III", "x": 379, "y": 391}, {"id": "ombra", "label": "Città Ombra", "mark": "IV", "x": 633, "y": 518}, {"id": "metallo", "label": "Città Metallo", "mark": "V", "x": 191, "y": 615}, {"id": "ghiaccio", "label": "Città Ghiaccio", "mark": "VI", "x": 488, "y": 670}, {"id": "vento", "label": "Città Vento", "mark": "VII", "x": 865, "y": 685}, {"id": "luce", "label": "Città Luce", "mark": "VIII", "x": 785, "y": 873}, {"id": "terra", "label": "Città Terra", "mark": "IX", "x": 294, "y": 876}, {"id": "gravita", "label": "Città Gravità", "mark": "X", "x": 466, "y": 996}]);
  const MAP_W=1052,MAP_H=1494, frames=new Map();
  let stage,active,opener,map,art,layer,list,observer;
  const el=id=>document.getElementById(id);
@@ -22,7 +23,8 @@
    stage.setAttribute('aria-label','Prova dei territori della Campagna 2040');
    document.body.append(stage);
   }
-  const url=localCity;
+  const url=village.id==='fulmine'?localCity:new URL(sharedCity);
+  if(village.id!=='fulmine')url.searchParams.set('c',village.id);
   const scene=document.createElement('iframe');
   scene.title=village.label;scene.src=url.href;scene.allowFullscreen=true;scene.hidden=true;
   scene.dataset.territorio=village.id;stage.append(scene);
@@ -103,7 +105,7 @@
  window.addEventListener('message',e=>{
   if(e.origin!==origin||!active||e.source!==active.contentWindow||stage?.hidden)return;
   const data=e.data;
-  if(data?.exit==='mappa'&&data.type==='campagna2040:fulmine')exit();
+  if(data?.exit==='mappa'&&(data.type==='campagna2040:fulmine'||data.type==='campagna2040:territorio'))exit();
  });
  window.addEventListener('resize',fit,{passive:true});
  new MutationObserver(prepareRoute).observe(root,{subtree:true,childList:true});

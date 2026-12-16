@@ -1,0 +1,150 @@
+{
+  "id": "acqua",
+  "name": "Città Acqua",
+  "element": "Acqua",
+  "accent": "#70e1d7",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Matriarca Tossica",
+    "machine": "Vespa di Vetro"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Centrale della Ruota di Marea",
+      "description": "La corrente fa girare la ruota tra i due serbatoi della centrale. Qui si produce energia Acqua.",
+      "x": 19.919517102615693,
+      "y": 40.030674846625764,
+      "w": 38.22937625754527,
+      "h": 19.32515337423313,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-restauro.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Maree",
+      "description": "Sotto il tetto a capanna, il piccolo sommergibile è pronto per il lavoro sulle macchine Acqua.",
+      "x": 78.26961770623743,
+      "y": 48.92638036809816,
+      "w": 32.796780684104625,
+      "h": 17.024539877300615,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-restauro.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato dei Pontili",
+      "description": "Sotto la tenda a strisce si scambiano carte e pacchetti Acqua.",
+      "x": 20.72434607645875,
+      "y": 57.20858895705521,
+      "w": 30.382293762575454,
+      "h": 13.343558282208589,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-restauro.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Camera della Conchiglia",
+      "description": "Le nervature di bronzo della conchiglia proteggono la camera delle serrature.",
+      "x": 82.49496981891348,
+      "y": 30.828220858895705,
+      "w": 20.120724346076457,
+      "h": 10.429447852760736,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-restauro.webp"
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Bacino",
+      "description": "La porta a ventaglio si apre dopo le vittorie contro i nove sfidanti. Oltre il bacino attendono Matriarca Tossica e Vespa di Vetro.",
+      "x": 23.138832997987926,
+      "y": 23.619631901840492,
+      "w": 38.83299798792756,
+      "h": 18.25153374233129,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-restauro.webp",
+      "interior": "art/arena-interno.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Rimessa delle Imbarcazioni",
+      "description": "La gru solleva le casse dal pontile accanto al deposito di energia Acqua.",
+      "x": 12.877263581488934,
+      "y": 75.920245398773,
+      "w": 23.138832997987926,
+      "h": 13.957055214723926,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-restauro.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Loggia delle Maree",
+      "description": "La sfera della loggia segna il livello del mare. Dalla balaustra si vedono le vele tra gli isolotti.",
+      "x": 80.88531187122736,
+      "y": 66.87116564417178,
+      "w": 33.80281690140845,
+      "h": 18.711656441717793,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-restauro.webp",
+      "interior": "art/landmark-interno.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Medusa di Riva",
+      "x": 46.478873239436616,
+      "y": 91.56441717791411,
+      "description": "Sull’approdo principale."
+    },
+    {
+      "name": "Culla Corallina",
+      "x": 41.85110663983903,
+      "y": 81.74846625766871,
+      "description": "Alla deviazione per la gru."
+    },
+    {
+      "name": "Rocca Galleggiante",
+      "x": 36.61971830985915,
+      "y": 73.15950920245399,
+      "description": "Sul tratto di fronte al mercato."
+    },
+    {
+      "name": "Nautilo Errante",
+      "x": 49.094567404426556,
+      "y": 64.7239263803681,
+      "description": "Sulla curva presso l’officina."
+    },
+    {
+      "name": "Tridente di Marea",
+      "x": 40.44265593561368,
+      "y": 56.13496932515337,
+      "description": "Al centro della conca."
+    },
+    {
+      "name": "Bolla di Sorgente",
+      "x": 41.85110663983903,
+      "y": 48.77300613496933,
+      "description": "All’imbocco della passerella delle serrature."
+    },
+    {
+      "name": "Mollusco di Vetro",
+      "x": 48.89336016096579,
+      "y": 41.87116564417178,
+      "description": "Sul pontile che conduce alla loggia."
+    },
+    {
+      "name": "Argine Mobile",
+      "x": 63.78269617706238,
+      "y": 31.901840490797547,
+      "description": "Alla diramazione della ruota."
+    },
+    {
+      "name": "Sentinella Laguna",
+      "x": 35.814889336016094,
+      "y": 27.300613496932517,
+      "description": "Sulla passerella dell’arena."
+    }
+  ],
+  "wideBackground": "art/largo.webp",
+  "foreground": "art/sponda-fronte.webp"
+}

@@ -1,0 +1,162 @@
+{
+  "id": "gravita",
+  "name": "Città Gravità",
+  "element": "Gravità",
+  "accent": "#cc97ff",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Event Horizon",
+    "machine": "Event Horizon"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena del Nadir",
+      "description": "La scalinata sale tra i contrafforti fino al portone a due battenti. Dietro gli archi, i due campi da gioco si fronteggiano sul fondo della conca.",
+      "x": 47.9053,
+      "y": 25.7954,
+      "w": 46.2659,
+      "h": 10.4041,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "interior": "art/arena-vista-rovina.webp",
+      "restoredInterior": "art/arena-vista-ok.webp"
+    },
+    {
+      "id": "production",
+      "name": "Centrale dei contrappesi",
+      "description": "Le masse scorrono nelle tre colonne ancorate alla parete. La centrale produce energia e crediti Gravità.",
+      "x": 15.7559,
+      "y": 34.3078,
+      "w": 26.0474,
+      "h": 12.7257,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp",
+      "interior": "art/production-vista-rovina.webp",
+      "restoredInterior": "art/production-vista-ok.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Cassaforte a blocchi",
+      "description": "L’arco è scavato nella parete più compatta della gola. Dietro il volantino in bronzo si trovano le tre serrature.",
+      "x": 83.8798,
+      "y": 33.104,
+      "w": 28.5974,
+      "h": 7.7386,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp",
+      "interior": "art/locks-vista-rovina.webp",
+      "restoredInterior": "art/locks-vista-ok.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle volte",
+      "description": "I banchi delle carte e dei pacchetti Gravità seguono la curva della parete. Le tende proteggono gli espositori dai sassi che risalgono la gola.",
+      "x": 82.878,
+      "y": 48.1513,
+      "w": 29.5082,
+      "h": 7.3947,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp",
+      "interior": "art/shop-vista-rovina.webp",
+      "restoredInterior": "art/shop-vista-ok.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina d’assetto",
+      "description": "Il banco si estende sotto la tettoia di rame. Il braccio articolato trattiene le macchine Gravità durante la regolazione del baricentro.",
+      "x": 16.3934,
+      "y": 50.8169,
+      "w": 32.0583,
+      "h": 9.7163,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp",
+      "interior": "art/workshop-vista-rovina.webp",
+      "restoredInterior": "art/workshop-vista-ok.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Pendolo dei due cieli",
+      "description": "L’arco scavalca il ponte. La sfera indica la verticale del passaggio, anche quando dall’altra parte della gola si vedono i campanili capovolti.",
+      "x": 53.0055,
+      "y": 83.491,
+      "w": 42.623,
+      "h": 15.7352,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/landmark-vista-rovina.webp",
+      "restoredInterior": "art/landmark-vista-ok.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere delle masse erranti",
+      "description": "Il magnete trattiene le masse alla deriva sopra le casse e i cilindri del deposito. Da qui si controlla la capienza dell’energia Gravità.",
+      "x": 84.2441,
+      "y": 64.1445,
+      "w": 27.5046,
+      "h": 9.5443,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp",
+      "interior": "art/salvage-vista-rovina.webp",
+      "restoredInterior": "art/salvage-vista-ok.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Tecnico di recupero",
+      "x": 53.188,
+      "y": 92.949,
+      "description": "All’imbocco del ponte, tra i due parapetti."
+    },
+    {
+      "name": "Lirena Vessalun",
+      "x": 48.27,
+      "y": 82.373,
+      "description": "Sotto l’arco del Pendolo dei due cieli."
+    },
+    {
+      "name": "Sismologo",
+      "x": 34.608,
+      "y": 68.358,
+      "description": "Sul ponte più stretto, sopra le cascate."
+    },
+    {
+      "name": "Pilota delle correnti",
+      "x": 55.191,
+      "y": 62.339,
+      "description": "All’altezza del bivio per il deposito."
+    },
+    {
+      "name": "Capomeccanico",
+      "x": 50.82,
+      "y": 54.17,
+      "description": "Tra la rampa del mercato e l’officina."
+    },
+    {
+      "name": "Tecnica delle contromisure",
+      "x": 37.887,
+      "y": 47.549,
+      "description": "Nel tornante sotto la parete di ardesia."
+    },
+    {
+      "name": "Stratega di flotta",
+      "x": 56.284,
+      "y": 41.874,
+      "description": "Davanti al tratto di strada incassato nella roccia."
+    },
+    {
+      "name": "Ingegnere energetico",
+      "x": 37.705,
+      "y": 37.489,
+      "description": "Dove si stacca la passerella dei contrappesi."
+    },
+    {
+      "name": "Architetto gravitazionale",
+      "x": 38.798,
+      "y": 30.696,
+      "description": "All’ultima curva prima della scalinata dell’arena."
+    }
+  ],
+  "foreground": "art/rocce.webp"
+}

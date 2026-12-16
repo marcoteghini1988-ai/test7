@@ -1,0 +1,150 @@
+{
+  "id": "terra",
+  "name": "Città Terra",
+  "element": "Terra",
+  "accent": "#f6ad56",
+  "boss": {
+    "name": "Odelio Vencaril",
+    "machine": "Titano Ossidiana"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena delle Bancate",
+      "x": 52.214285714285715,
+      "y": 27.11323763955343,
+      "w": 29.57142857142857,
+      "h": 12.519936204146731,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-restauro.webp",
+      "description": "L’anello delle gradinate domina il passo. Il portone si apre dopo nove vittorie distinte.",
+      "interior": "art/interno-arena.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Gallerie della vena nera",
+      "x": 14.92857142857143,
+      "y": 70.81339712918661,
+      "w": 26.142857142857146,
+      "h": 15.311004784688995,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-restauro.webp",
+      "description": "Il binario entra nella vena di ossidiana. Il sentiero delle sfide resta in superficie.",
+      "interior": "art/interno-landmark.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Cassaforte di faglia",
+      "x": 82.35714285714286,
+      "y": 46.49122807017544,
+      "w": 23.57142857142857,
+      "h": 10.685805422647528,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-restauro.webp",
+      "description": "La ruota di bronzo comanda la serratura scavata nella faglia."
+    },
+    {
+      "id": "salvage",
+      "name": "Pozzo dei recuperi",
+      "x": 18.142857142857142,
+      "y": 46.96969696969697,
+      "w": 24.857142857142858,
+      "h": 10.127591706539075,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-restauro.webp",
+      "description": "Il braccio del verricello riporta i materiali in superficie dal pozzo."
+    },
+    {
+      "id": "shop",
+      "name": "Mercato dei cavatori",
+      "x": 26.857142857142858,
+      "y": 37.55980861244019,
+      "w": 25.428571428571427,
+      "h": 9.330143540669857,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-restauro.webp",
+      "description": "Le tende proteggono i banchi dei cristalli, i pacchetti Terra e l’Emendatore."
+    },
+    {
+      "id": "workshop",
+      "name": "Segheria del basalto",
+      "x": 80.85714285714286,
+      "y": 58.53269537480064,
+      "w": 29.714285714285715,
+      "h": 14.752791068580542,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-restauro.webp",
+      "description": "La sega a disco e le travi di carico servono la lavorazione del basalto."
+    },
+    {
+      "id": "production",
+      "name": "Centrale di sottosuolo",
+      "x": 76.57142857142857,
+      "y": 33.014354066985646,
+      "w": 26.285714285714285,
+      "h": 12.918660287081341,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-restauro.webp",
+      "description": "I tre scambiatori seguono la vena calda. La centrale produce energia e crediti Terra."
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Tecnico di recupero",
+      "x": 46.57142857142857,
+      "y": 92.50398724082935,
+      "description": "Si trova all’inizio della salita."
+    },
+    {
+      "name": "Ingegnere energetico",
+      "x": 71.28571428571429,
+      "y": 80.06379585326954,
+      "description": "Si trova alla scala bassa."
+    },
+    {
+      "name": "Ufficiale del reattore",
+      "x": 24.714285714285715,
+      "y": 77.99043062200957,
+      "description": "Si trova accanto al binario."
+    },
+    {
+      "name": "Capomeccanico",
+      "x": 66.28571428571429,
+      "y": 69.45773524720893,
+      "description": "Si trova al tornante della vena nera."
+    },
+    {
+      "name": "Tecnico di conversione energetica",
+      "x": 58.142857142857146,
+      "y": 58.293460925039874,
+      "description": "Si trova davanti alla segheria."
+    },
+    {
+      "name": "Lirena Vessalun",
+      "x": 37.142857142857146,
+      "y": 50.63795853269537,
+      "description": "Si trova al bivio del pozzo."
+    },
+    {
+      "name": "Ingegnere di ricostruzione",
+      "x": 55.142857142857146,
+      "y": 43.22169059011164,
+      "description": "Si trova sul ripiano della faglia."
+    },
+    {
+      "name": "Coordinatore dei supporti",
+      "x": 43.285714285714285,
+      "y": 37.79904306220096,
+      "description": "Si trova davanti al mercato."
+    },
+    {
+      "name": "Magistro Ossidiana",
+      "x": 58.857142857142854,
+      "y": 33.333333333333336,
+      "description": "Si trova sotto il passo dell’arena."
+    }
+  ],
+  "foreground": "art/soglie.webp",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp"
+}

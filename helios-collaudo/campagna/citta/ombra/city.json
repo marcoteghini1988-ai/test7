@@ -1,0 +1,152 @@
+{
+  "id": "ombra",
+  "name": "Città Ombra",
+  "element": "Ombra",
+  "accent": "#d3af79",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Tavren Qordelis",
+    "machine": "Corvo a Impulsi"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Centrale della Penombra",
+      "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
+      "x": 31.071,
+      "y": 39.216,
+      "w": 29.286,
+      "h": 13.191,
+      "art": "art/production0.webp",
+      "restoredArt": "art/production1.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Lanterne",
+      "description": "La ruota aziona il mantice del forno delle macchine Ombra.",
+      "x": 21.25,
+      "y": 49.554,
+      "w": 36.25,
+      "h": 12.745,
+      "art": "art/workshop0.webp",
+      "restoredArt": "art/workshop1.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Candele",
+      "description": "I ceri illuminano i banchi delle carte e dei pacchetti Ombra.",
+      "x": 21.607,
+      "y": 63.993,
+      "w": 38.929,
+      "h": 12.923,
+      "art": "art/shop0.webp",
+      "restoredArt": "art/shop1.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Sala dei Tre Suggelli",
+      "description": "Tre serrature sul battente circolare sigillano la sala.",
+      "x": 83.214,
+      "y": 54.545,
+      "w": 31.071,
+      "h": 13.636,
+      "art": "art/locks0.webp",
+      "restoredArt": "art/locks1.webp"
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Corvo",
+      "description": "Il corvo di bronzo sovrasta la porta della sala dei duelli.",
+      "x": 70.536,
+      "y": 76.381,
+      "w": 56.071,
+      "h": 20.321,
+      "art": "art/arena0.webp",
+      "restoredArt": "art/arena1.webp",
+      "interior": "art/arena-sala0.webp",
+      "restoredInterior": "art/arena-sala1.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Casa del Custode",
+      "description": "Il paranco solleva le casse del deposito dal fondo della gola.",
+      "x": 22.857,
+      "y": 86.275,
+      "w": 41.071,
+      "h": 14.439,
+      "art": "art/salvage0.webp",
+      "restoredArt": "art/salvage1.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Castello della Soglia",
+      "description": "La galleria del castello si affaccia sulla gola.",
+      "x": 64.821,
+      "y": 33.957,
+      "w": 45.357,
+      "h": 17.469,
+      "art": "art/landmark0.webp",
+      "restoredArt": "art/landmark1.webp",
+      "interior": "art/landmark-sala0.webp",
+      "restoredInterior": "art/landmark-sala1.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela della Notte I",
+      "x": 61.96,
+      "y": 36.9,
+      "description": "Sotto le mura del castello."
+    },
+    {
+      "name": "Vela della Notte II",
+      "x": 45.71,
+      "y": 43.58,
+      "description": "Al bivio dei condensatori."
+    },
+    {
+      "name": "Vela della Notte III",
+      "x": 34.29,
+      "y": 50.8,
+      "description": "Ai forni della bottega."
+    },
+    {
+      "name": "Vela della Notte IV",
+      "x": 69.11,
+      "y": 55.44,
+      "description": "Fra le lanterne dei tre suggelli."
+    },
+    {
+      "name": "Mosaico di Ombra I",
+      "x": 39.46,
+      "y": 61.76,
+      "description": "Sul sentiero dei banchi."
+    },
+    {
+      "name": "Mosaico di Ombra II",
+      "x": 39.29,
+      "y": 85.38,
+      "description": "Accanto al paranco."
+    },
+    {
+      "name": "Mosaico di Ombra III",
+      "x": 60.0,
+      "y": 83.6,
+      "description": "Ai piedi della scala del corvo."
+    },
+    {
+      "name": "Mosaico di Ombra IV",
+      "x": 58.21,
+      "y": 76.74,
+      "description": "A sinistra del portone."
+    },
+    {
+      "name": "Cervo di Bruma",
+      "x": 81.25,
+      "y": 76.65,
+      "description": "A destra del portone."
+    }
+  ],
+  "wideBackground": "art/largo.webp",
+  "foreground": "art/soglie.webp"
+}

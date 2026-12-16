@@ -1,0 +1,150 @@
+{
+  "id": "metallo",
+  "name": "Città Metallo",
+  "element": "Metallo",
+  "accent": "#f7ba77",
+  "background": "art/territorio.webp",
+  "foreground": "art/erbe.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Sentinella Ionica",
+    "machine": "Falco Binario"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena delle Ali d’Acciaio",
+      "description": "Le tribune seguono il crinale. I due battenti si affacciano sullo scambio alto.",
+      "x": 41.391941391941394,
+      "y": 27.423580786026204,
+      "w": 36.996336996337,
+      "h": 11.790393013100438,
+      "art": "art/arena-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "interior": "art/tribune.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Caveau delle Leghe",
+      "description": "La camera blindata è incassata nella vena di granito sopra i binari.",
+      "x": 83.51648351648352,
+      "y": 24.0174672489083,
+      "w": 25.274725274725274,
+      "h": 8.995633187772926,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
+    },
+    {
+      "id": "production",
+      "name": "Fonderia della Darsena",
+      "description": "Il minerale sale dalla chiatta al forno lungo il raccordo del molo.",
+      "x": 18.4981684981685,
+      "y": 40,
+      "w": 35.16483516483517,
+      "h": 16.33187772925764,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina della Corona",
+      "description": "Le rotaie proseguono sotto il carro di sollevamento delle ruote.",
+      "x": 82.6007326007326,
+      "y": 37.991266375545855,
+      "w": 32.78388278388278,
+      "h": 11.615720524017467,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Lamiere",
+      "description": "Il banco dei ricambi si apre sulla scalinata del ponte.",
+      "x": 81.5018315018315,
+      "y": 48.82096069868996,
+      "w": 31.318681318681318,
+      "h": 9.868995633187774,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Carroponte del Canale",
+      "description": "La pinza corre sull’acqua fra la stiva e il piano di scarico.",
+      "x": 73.80952380952381,
+      "y": 77.46724890829695,
+      "w": 48.16849816849817,
+      "h": 23.144104803493452,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/cabina.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere del Rottame",
+      "description": "I rottami dello scambio vengono smistati sotto la tettoia.",
+      "x": 22.344322344322343,
+      "y": 86.98689956331879,
+      "w": 41.391941391941394,
+      "h": 16.24454148471616,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "x": 74.9084249084249,
+      "y": 93.7117903930131,
+      "name": "Cingolo di Acciaio · Ingresso",
+      "description": "All’imbocco della darsena."
+    },
+    {
+      "x": 52.1978021978022,
+      "y": 84.1048034934498,
+      "name": "Cingolo di Acciaio · Demolizione",
+      "description": "Di fronte al cantiere."
+    },
+    {
+      "x": 29.67032967032967,
+      "y": 74.75982532751092,
+      "name": "Cingolo di Acciaio · Scambio",
+      "description": "Alla biforcazione dei binari."
+    },
+    {
+      "x": 13.736263736263737,
+      "y": 65.85152838427948,
+      "name": "Turbina Errante · Carico",
+      "description": "Fra gli ormeggi."
+    },
+    {
+      "x": 23.26007326007326,
+      "y": 57.37991266375546,
+      "name": "Turbina Errante · Ponte",
+      "description": "Sulla curva del ponte."
+    },
+    {
+      "x": 49.26739926739927,
+      "y": 48.733624454148476,
+      "name": "Turbina Errante · Mercato",
+      "description": "Ai piedi del mercato."
+    },
+    {
+      "x": 59.70695970695971,
+      "y": 41.04803493449782,
+      "name": "Turbina Errante · Officina",
+      "description": "Sul raccordo delle presse."
+    },
+    {
+      "x": 47.252747252747255,
+      "y": 33.44978165938865,
+      "name": "Turbina Errante · Fonderia",
+      "description": "Vicino al forno."
+    },
+    {
+      "x": 65.2014652014652,
+      "y": 25.851528384279476,
+      "name": "Ragno di Bronzo · Arena",
+      "description": "All’ultimo scambio."
+    }
+  ]
+}

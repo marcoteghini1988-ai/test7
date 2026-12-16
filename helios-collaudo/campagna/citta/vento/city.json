@@ -1,0 +1,152 @@
+{
+  "id": "vento",
+  "name": "Città Vento",
+  "element": "Vento",
+  "accent": "#9bd9cf",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "foreground": "art/erbe.webp",
+  "boss": {
+    "name": "Averin Qarvenoth",
+    "machine": "Vortiluce"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena delle Correnti",
+      "description": "Il portone di quercia si apre sulle gradinate del crinale. Qui affronti Averin Qarvenoth con Vortiluce.",
+      "x": 59.2014,
+      "y": 29.0111,
+      "w": 45.9028,
+      "h": 11.0675,
+      "art": "art/arena-rovina.webp",
+      "interior": "art/arena-vista-rovina.webp",
+      "restoredArt": "art/arena-ok.webp",
+      "restoredInterior": "art/arena-vista-ok.webp"
+    },
+    {
+      "id": "production",
+      "name": "Centrale delle Sette Vele",
+      "description": "Il mulino trasforma le raffiche del valico in energia e crediti Vento.",
+      "x": 20.5903,
+      "y": 41.4866,
+      "w": 33.8194,
+      "h": 21.2508,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp"
+    },
+    {
+      "id": "landmark",
+      "name": "Belvedere delle Arpe Eolie",
+      "description": "Le corde di bronzo risuonano sopra la gola. Dal ballatoio si vede la vetta oltre le nuvole.",
+      "x": 82.9167,
+      "y": 47.4787,
+      "w": 28.0556,
+      "h": 12.5737,
+      "art": "art/landmark-rovina.webp",
+      "interior": "art/landmark-vista-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "restoredInterior": "art/landmark-vista-ok.webp"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Tende Alte",
+      "description": "Sotto la tenda color ocra trovi pacchetti e carte Vento.",
+      "x": 33.0208,
+      "y": 57.5639,
+      "w": 37.3611,
+      "h": 11.6568,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp"
+    },
+    {
+      "id": "locks",
+      "name": "Camera della Rosa dei Venti",
+      "description": "Tre serrature attraversano il mozzo di bronzo nella parete della dorsale.",
+      "x": 17.1181,
+      "y": 67.2233,
+      "w": 29.0278,
+      "h": 8.4807,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Giranti",
+      "description": "Sotto la falda di rame si montano le giranti delle macchine Vento.",
+      "x": 78.0903,
+      "y": 71.9712,
+      "w": 41.8056,
+      "h": 14.3091,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp"
+    },
+    {
+      "id": "salvage",
+      "name": "Rimessa delle Pale",
+      "description": "Le pale di riserva sono accatastate sotto il paranco del deposito di energia Vento.",
+      "x": 27.2569,
+      "y": 87.3281,
+      "w": 45.9028,
+      "h": 13.8179,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela d’Orizzonte",
+      "x": 66.875,
+      "y": 91.257,
+      "description": "Sulla salita al valico."
+    },
+    {
+      "name": "Spirale d’Aria",
+      "x": 65.625,
+      "y": 84.774,
+      "description": "Sul ponte della gola."
+    },
+    {
+      "name": "Rondine Meccanica",
+      "x": 55.625,
+      "y": 76.719,
+      "description": "Al bivio per l’officina."
+    },
+    {
+      "name": "Aquilone di Bronzo",
+      "x": 40.0,
+      "y": 68.369,
+      "description": "Sul sentiero delle serrature."
+    },
+    {
+      "name": "Rocca Sospesa",
+      "x": 52.292,
+      "y": 60.511,
+      "description": "Accanto al mercato."
+    },
+    {
+      "name": "Soffio di Rame",
+      "x": 67.083,
+      "y": 54.126,
+      "description": "Sotto il belvedere."
+    },
+    {
+      "name": "Cervo del Vento",
+      "x": 55.0,
+      "y": 45.972,
+      "description": "Alla fine della rampa del mulino."
+    },
+    {
+      "name": "Girante Celeste",
+      "x": 51.875,
+      "y": 39.587,
+      "description": "Sul tornante sottovento."
+    },
+    {
+      "name": "Custode del Cielo",
+      "x": 47.083,
+      "y": 33.89,
+      "description": "Sotto la scala delle gradinate."
+    }
+  ]
+}
