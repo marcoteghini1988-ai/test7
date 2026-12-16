@@ -1,0 +1,6 @@
+#fulmine-mappa{appearance:none;position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;border-radius:20%;outline-offset:3px;background:transparent;cursor:pointer;pointer-events:auto;color:#fff4db;box-shadow:none;padding:0;display:grid;place-items:end center;}
+#fulmine-mappa span{display:block;position:absolute;bottom:-1.35em;padding:3px 6px;border-radius:3px;background:#30251bf0;white-space:nowrap;font:700 clamp(10px,2.4vmin,13px)/1.1 system-ui;letter-spacing:.01em;color:#fff4db;text-shadow:none}
+#fulmine-mappa:hover,#fulmine-mappa:focus-visible{outline:2px solid #fff0bd;background:#d3d9ff27;}
+#collaudo-fulmine{position:fixed;inset:0;width:100%;height:100dvh;background:#131b23;z-index:2147483640;margin:0;padding:0;overflow:hidden;}
+#collaudo-fulmine[hidden]{display:none}
+#collaudo-fulmine iframe{display:block;width:100%;height:100%;border:0;}
