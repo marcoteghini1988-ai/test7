@@ -134,3 +134,18 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 @media(max-aspect-ratio: 2/3){:is(#paesaggio-largo,#nuvole-largo,#piante-largo){visibility:hidden}}
 [data-scena]:not([data-scena=citta]) :is(#nuvole-citta,#piante-citta,#nuvole-largo,#piante-largo){display:none}
 @media(prefers-reduced-motion:reduce){:is(#nuvole-citta,#piante-citta,#nuvole-largo,#piante-largo){display:none!important}}
+
+/* Fold / tablet: the same playable framing as the phone. Wide space is
+   filled with subdued colours from the same plate, never additional scenery. */
+@media(min-aspect-ratio:2/3){
+ [data-scena=citta][data-inquadratura=compatta] .respiro{background:#304946;overflow:hidden}
+ [data-scena=citta][data-inquadratura=compatta] .respiro::before{
+   content:'';position:absolute;inset:-40px;
+   background:var(--base-plate-url,url('./art/base-natura.webp')) center 53%/100% 100% no-repeat;
+   filter:blur(42px) saturate(.80) brightness(.77);
+ }
+ [data-scena=citta][data-inquadratura=compatta] #stage{
+   mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+ }
+}
+[data-inquadratura=compatta] :is(#paesaggio-largo,#nuvole-largo,#piante-largo){display:none!important}

@@ -10,3 +10,7 @@
 - Confrontare lo stesso edificio su telefono e desktop: la città non viene tagliata e le sole azioni disponibili restano subito sotto l’edificio. L’allineamento deve ricalcolarsi ruotando lo schermo.
 - Confrontare fotogrammi: l’acqua si muove dentro le sponde senza trattini; chiome, rametti, foglie e fiori ruotano da ancoraggi distinti mantenendo dettagli e contorni, senza sfocare o ondulare il terreno. Le nuvole si spostano sul proprio livello, dietro la pioggia e la scarica. Verificare che i campioni dell’acqua coincidano con la versione che Marco ha approvato. Verificare separatamente il moto ridotto.
 - Provare “Audio no”: solo dopo l’attivazione si sentono ambiente, tuoni e i segnali brevi dei singoli edifici. Spegnendolo tutti i livelli tornano al silenzio.
+
+## Controlli aggiunti
+- Confrontare la stessa città su telefono, Fold aperto e tablet touch, anche ruotandoli. Nessuna porzione extra deve comparire; edifici, posizione e pulsanti rimangono gli stessi.
+- Confrontare pioggia e scarica negli stessi istanti: le gocce devono vedersi sulla città, il ramo del fulmine deve essere leggibile sul telefono e le scariche non devono ripetersi a raffica.

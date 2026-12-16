@@ -4,6 +4,10 @@
  'use strict';
  const app=document.querySelector('#app'),stage=document.querySelector('#stage'),base=document.querySelector('#base');
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-aspect-ratio: 2/3)');
+ const touch=matchMedia('(pointer: coarse)'),touchAlso=matchMedia('(any-pointer: coarse)');
+ // A foldable or touch tablet keeps the phone composition, irrespective of width.
+ const handheld=()=>touch.matches||((navigator.maxTouchPoints||0)>1&&touchAlso.matches);
+ const extended=()=>wide.matches&&!handheld();
  const art=n=>globalThis.__SIX_ART__?.[n]||'./art/'+n;
  function layer(id,where,before=null){
    const el=document.createElement('canvas');el.id=id;el.setAttribute('aria-hidden','true');where.insertBefore(el,before);return el;
@@ -33,7 +37,7 @@
    sizeCanvas(p.cNuvole);p.nuvole?.resize?.();
    sizeCanvas(p.cPiante);p.piante?.resize?.();
  }
- function resize(){if(!shouldRun())return;sizeCanvas(rain);sizes(map);if(wide.matches)sizes(sides);}
+ function resize(){if(!shouldRun())return;sizeCanvas(rain);sizes(map);if(extended())sizes(sides);}
  function make(p,img){
    if(p.initialized||!img.complete||!img.naturalWidth)return;
    p.initialized=true;
@@ -50,7 +54,7 @@
  }
  function initialize(){
    make(map,base);
-   if(wide.matches&&!landImage){
+   if(extended()&&!landImage){
      landImage=new Image();landImage.onload=()=>make(sides,landImage);
      landImage.src=art('citta-natura.webp');
    }
@@ -64,12 +68,13 @@
    if(!prev)prev=now;
    if(now-prev>=28){
      t+=Math.min(.075,(now-prev)/1000);prev=now;
-     drawPack(map);if(wide.matches)drawPack(sides);
+     drawPack(map);if(extended())drawPack(sides);
      if(ctx)globalThis.FulmineTempesta?.draw(ctx,t,rain.width,rain.height,app);
    }
    raf=requestAnimationFrame(draw);
  }
  function refresh(){
+   app.dataset.inquadratura=handheld()?'compatta':'estesa';
    if(shouldRun()){initialize();resize();if(!raf)raf=requestAnimationFrame(draw);}
    else {if(raf)cancelAnimationFrame(raf);raf=0;prev=0;if(ctx)ctx.clearRect(0,0,rain.width,rain.height);}
  }
@@ -77,5 +82,6 @@
  new MutationObserver(refresh).observe(app,{attributes:true,attributeFilter:['data-scena']});
  new ResizeObserver(resize).observe(stage);
  motion.addEventListener?.('change',refresh);wide.addEventListener?.('change',refresh);
+ touch.addEventListener?.('change',refresh);touchAlso.addEventListener?.('change',refresh);
  refresh();
 })();

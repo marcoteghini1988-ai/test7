@@ -1,0 +1,7 @@
+# Città Fulmine · copertura dell’animazione
+- **Vegetazione:** rilevati e animati separatamente 141 gruppi nella vista telefono e 193 nella vista desktop estesa. Rami e cespi vicini hanno attacchi fissi e oscillazioni proprie; sulle terrazze si muovono i ciuffi, nei pendii lontani si muovono le chiome per gruppi. Non si anima ogni filo d’erba o ago distante come oggetto singolo. Controllate le rive nel primo piano, le terrazze di entrambi i lati e il bosco alle spalle degli edifici. Le sponde, la pietra e l’acqua restano escluse dalla maschera delle piante.
+- **Nuvole:** due masse di quota diversa traslano a velocità diverse; il passaggio a ovest preserva i raggi di luce. Le nuvole restano dietro le scariche e davanti solo al cielo, non ai rilievi o ai parafulmini.
+- **Nebbia:** 9 strisce nella vista telefono, 11 nella vista desktop. La foschia lontana si sposta più lentamente, quella vicino alle gole e ai piedi del bosco si sposta lungo il pendio. Rocce, profili dei monti e strada restano fermi.
+- **Pioggia e fulmini:** gocce di lunghezza e luce diverse, scariche più nette e più lunghe, a intervalli distanziati. L’audio rimane su richiesta. Il moto ridotto di sistema disattiva gli effetti.
+- **Fold e tablet touch:** stessa composizione e stessi sei edifici del telefono, nessun panorama aggiuntivo; lo spazio laterale è una sfumatura della stessa mappa. Il desktop con puntatore fine mantiene il panorama esteso.
+- **Acqua:** trasporto, corrente e schiuma della versione precedente invariati.
