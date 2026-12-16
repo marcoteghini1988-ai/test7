@@ -21,7 +21,7 @@
 #strutture .edificio-unita[data-edificio=torre][data-in-rilievo=true]{transform:translate(-50%,-3%) scale(1.055)}
 @media(max-aspect-ratio:2/3){
  #strutture :is(.edificio-unita,.ombra)[data-edificio=torre]{
-  width:min(var(--w),8dvh,max(26px,calc((24.1dvh - 74px)/2.58)))}
+  width:min(var(--w),8dvh,max(26px,calc((22.45dvh - 74px)/2.58)))}
 }
 @media(min-aspect-ratio:2/3){
  #strutture .edificio-unita[data-edificio=arena]{transform:translateX(-50%) scaleY(.86);transform-origin:50% 100%}
@@ -31,3 +31,8 @@
 #strutture .edificio-unita>#e-arena,
 #strutture .edificio-unita>#e-torre,
 #strutture .edificio-unita>#e-centrale{width:100%;transform:none}
+
+/* The doorway stays on the foundation; the tower grows upward on selection. */
+#app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"]{transform-origin:50% 100%}
+#app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"][data-in-rilievo="true"]{transform:translateX(-50%) scale(1.035);filter:brightness(1.085) saturate(.98) drop-shadow(0 1px 2px #151b23ba)}
+#strutture .ombra[data-edificio="torre"]{display:none}

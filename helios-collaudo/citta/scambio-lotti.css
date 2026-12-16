@@ -10,7 +10,7 @@
 #app[data-scena="citta"] .edificio-unita :is(#e-torre,#e-centrale,.impianto[data-impianto="torre"]){width:100%}
 @media (max-aspect-ratio:2/3) {
  #app[data-scena="citta"] :is(.edificio-unita[data-edificio="torre"],#e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"],.ombra:has(+ .edificio-unita[data-edificio="torre"])) {
-  width:min(var(--w),8dvh,max(19px,calc((24.1dvh - max(79px,calc(71px + env(safe-area-inset-top))))/2.58)));
+  width:min(var(--w),8dvh,max(19px,calc((22.45dvh - max(79px,calc(71px + env(safe-area-inset-top))))/2.42)));
  }
  #app[data-scena="citta"] .edificio-unita :is(#e-torre,#e-centrale,.impianto[data-impianto="torre"]){width:100%}
  #app[data-scena="citta"] :is(#e-torre,.impianto[data-impianto="torre"]):not(.edificio-unita *)[data-in-rilievo="true"],

@@ -36,7 +36,7 @@ function cameraInterno(foto,spazio,nome){
 
 const B={
  centrale:{nome:'Centrale di Fulmine',x:24,y:27.6,w:16.5,info:'Sulla terrazza occidentale. Il collegamento con la Cripta è da ripensare.'},
- torre:{nome:'Torre d’osservazione',x:67.8,y:24.1,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
+ torre:{nome:'Torre d’osservazione',x:66.6,y:22.45,w:16.5,info:'Sulla piazzola della cresta, in fondo al sentiero. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fuoco compatibili, in crediti Fulmine.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti e miglioramenti per le carte Fuoco, in crediti Fulmine.'},
  serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
