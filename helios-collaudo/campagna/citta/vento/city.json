@@ -1,0 +1,132 @@
+{
+  "id": "vento",
+  "name": "Città Vento",
+  "element": "Vento",
+  "accent": "#a7def9",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Averin Qarvenoth",
+    "machine": "Vortiluce"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Centrale delle Sette Vele",
+      "description": "La corrente di cresta gonfia le vele bianche e fa girare l’albero di bronzo. Ripristina la centrale per produrre e accumulare energia Vento.",
+      "x": 23.09,
+      "y": 21.6,
+      "w": 31.27,
+      "h": 20.06
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Giranti",
+      "description": "Nelle tre campate aperte si vedono rotori e cavalletti. Qui si migliorano le macchine Vento.",
+      "x": 21.82,
+      "y": 38.69,
+      "w": 35.09,
+      "h": 13.1
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Tende Alte",
+      "description": "Le tende tese fra le torri riparano i banchi dalle raffiche. Qui si trovano pacchetti e miglioramenti per le carte Vento.",
+      "x": 44.73,
+      "y": 66.53,
+      "w": 42.36,
+      "h": 13.1
+    },
+    {
+      "id": "locks",
+      "name": "Camera della Rosa dei Venti",
+      "description": "La rosa di bronzo scolpita nel portone distingue la camera delle tre serrature.",
+      "x": 24.0,
+      "y": 52.61,
+      "w": 31.82,
+      "h": 13.82
+    },
+    {
+      "id": "arena",
+      "name": "Arena delle Correnti",
+      "description": "Le gradinate di pietra cingono una terrazza aperta sul mare di nuvole. Dopo nove vittorie distinte entrerai per sfidare Averin Qarvenoth con Vortiluce.",
+      "x": 68.91,
+      "y": 27.94,
+      "w": 37.82,
+      "h": 8.5
+    },
+    {
+      "id": "salvage",
+      "name": "Rimessa delle Pale",
+      "description": "Nell’antico mulino dalla copertura incompleta si recuperano pale, funi e ingranaggi. Qui puoi consultare il deposito di energia Vento.",
+      "x": 74.18,
+      "y": 42.89,
+      "w": 29.64,
+      "h": 12.18
+    },
+    {
+      "id": "landmark",
+      "name": "Belvedere delle Arpe Eolie",
+      "description": "Il portico a corde di rame si sporge dalla rupe: le correnti salgono dalla gola e fanno suonare le corde prima di sparire fra le nuvole.",
+      "x": 80.73,
+      "y": 56.7,
+      "w": 32.73,
+      "h": 12.08
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela d’Orizzonte",
+      "x": 52.0,
+      "y": 91.4,
+      "description": "Sulla strada pavimentata d’ingresso, a monte dell’ultimo parapetto."
+    },
+    {
+      "name": "Spirale d’Aria",
+      "x": 30.0,
+      "y": 86.8,
+      "description": "Sul tornante basso, dove la strada si allarga prima della curva."
+    },
+    {
+      "name": "Rondine Meccanica",
+      "x": 22.18,
+      "y": 80.96,
+      "description": "Sul lastricato davanti alle case basse, al riparo dal parapetto."
+    },
+    {
+      "name": "Aquilone di Bronzo",
+      "x": 33.09,
+      "y": 76.97,
+      "description": "Sulla salita sopra la prima bandiera blu."
+    },
+    {
+      "name": "Rocca Sospesa",
+      "x": 44.36,
+      "y": 73.69,
+      "description": "Sui larghi gradini che risalgono verso il mercato."
+    },
+    {
+      "name": "Soffio di Rame",
+      "x": 52.73,
+      "y": 67.55,
+      "description": "Sulla piazza lastricata, fra i due gruppi di tende."
+    },
+    {
+      "name": "Cervo del Vento",
+      "x": 45.64,
+      "y": 51.69,
+      "description": "Sul pianerottolo di pietra subito a destra della Camera della Rosa dei Venti."
+    },
+    {
+      "name": "Girante Celeste",
+      "x": 50.36,
+      "y": 40.12,
+      "description": "Sulla scala fra l’officina e l’antico mulino."
+    },
+    {
+      "name": "Custode del Cielo",
+      "x": 45.09,
+      "y": 27.64,
+      "description": "Sulla rampa in pietra che porta alle gradinate dell’arena."
+    }
+  ]
+}

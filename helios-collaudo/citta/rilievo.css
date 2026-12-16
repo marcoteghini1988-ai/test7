@@ -45,3 +45,5 @@
 #strutture .arena-varco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 #e-arena[data-stato="rovina"] ~ .arena-varco[data-varco="rovina"],
 #e-arena[data-stato="ok"] ~ .arena-varco[data-varco="ok"]{display:block}
+
+#economia-dati{margin:4px 0 7px;font:650 11px/1.35 system-ui;color:#c7ecfc} #economia-dati[hidden]{display:none}

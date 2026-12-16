@@ -1,0 +1,142 @@
+{
+  "id": "luce",
+  "name": "Città Luce",
+  "element": "Luce",
+  "accent": "#ffd780",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Vamor Vemarquil",
+    "machine": "Eclisse Reale"
+  },
+  "landmarks": [
+    {
+      "id": "landmark",
+      "name": "Casa degli Specchi",
+      "description": "Dietro la scalinata, una sorgente artificiale illumina le lastre a ventaglio. I riflessi raggiungono il mare.",
+      "x": 39.7,
+      "y": 20,
+      "w": 44,
+      "h": 13.5
+    },
+    {
+      "id": "production",
+      "name": "Centrale delle Tre Lampade",
+      "description": "Tre colonne di vetro alimentano la rete di luce della città. Ogni potenziamento aumenta produzione e capacità.",
+      "x": 17.5,
+      "y": 35.3,
+      "w": 24.5,
+      "h": 14.6
+    },
+    {
+      "id": "arena",
+      "name": "Arena di Eclisse Reale",
+      "description": "Oltre i battenti dorati ti aspetta Vamor Vemarquil. L’ingresso si apre dopo la vittoria su nove sfidanti distinti.",
+      "x": 74,
+      "y": 34.1,
+      "w": 36,
+      "h": 13
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Lenti",
+      "description": "Sotto le falde di rame, i tecnici allineano le ottiche delle macchine Luce.",
+      "x": 24.5,
+      "y": 47.4,
+      "w": 39,
+      "h": 12
+    },
+    {
+      "id": "shop",
+      "name": "Mercato della Ninfea",
+      "description": "Sotto i petali bianchi trovi pacchetti e carte dell’elemento Luce.",
+      "x": 82,
+      "y": 51.5,
+      "w": 32,
+      "h": 13.9
+    },
+    {
+      "id": "locks",
+      "name": "Camera dei Tre Prismi",
+      "description": "Tre serrature proteggono il caveau dietro il portone di ottone e le pareti di vetro fumé.",
+      "x": 18.7,
+      "y": 69.1,
+      "w": 31,
+      "h": 17
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere degli Specchi",
+      "description": "Tra le mura crollate, la gru recupera i pannelli a specchio ancora intatti.",
+      "x": 76,
+      "y": 79.8,
+      "w": 45,
+      "h": 16
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Juqelvessa",
+      "x": 54.41,
+      "y": 87.74,
+      "description": "Fra le due vasche del belvedere.",
+      "art": "art/avatar-01.webp"
+    },
+    {
+      "name": "Ingegnere dei sistemi",
+      "x": 34.22,
+      "y": 78.83,
+      "description": "Alla curva del viale, accanto al pino.",
+      "art": "art/avatar-02.webp"
+    },
+    {
+      "name": "Tecnico del sacrificio",
+      "x": 44,
+      "y": 69,
+      "description": "Davanti al muro del cantiere.",
+      "art": "art/avatar-03.webp"
+    },
+    {
+      "name": "Operatrice degli scudi",
+      "x": 57.8,
+      "y": 63.2,
+      "description": "Sulla linea d’oro, prima della gru.",
+      "art": "art/avatar-04.webp"
+    },
+    {
+      "name": "Lirena Vessalun",
+      "x": 75,
+      "y": 57.2,
+      "description": "Sul lastricato davanti al mercato.",
+      "art": "art/avatar-05.webp"
+    },
+    {
+      "name": "Tecnico di recupero",
+      "x": 43,
+      "y": 54.6,
+      "description": "Fra il caveau e la vetreria.",
+      "art": "art/avatar-06.webp"
+    },
+    {
+      "name": "Capomeccanico",
+      "x": 51.6,
+      "y": 47.4,
+      "description": "All’uscita dell’officina.",
+      "art": "art/avatar-07.webp"
+    },
+    {
+      "name": "Ingegnere energetico",
+      "x": 60.5,
+      "y": 38.5,
+      "description": "A sinistra dei gradini dell’arena.",
+      "art": "art/avatar-08.webp"
+    },
+    {
+      "name": "Ufficiale del reattore",
+      "x": 38,
+      "y": 32.4,
+      "description": "Sul tornante che sale alla Casa degli Specchi.",
+      "art": "art/avatar-09.webp"
+    }
+  ],
+  "wideBackground": "art/largo.webp"
+}

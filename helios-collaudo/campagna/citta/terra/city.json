@@ -1,0 +1,28 @@
+{
+  "id": "terra",
+  "name": "Città Terra",
+  "element": "Terra",
+  "accent": "#e4ae72",
+  "background": "art/territorio.webp",
+  "boss": {"name": "Titano Ossidiana", "machine": "Titano Ossidiana", "motherId": "L03"},
+  "landmarks": [
+    {"id":"production","name":"Centrale del Basalto","description":"Le prese verticali della centrale portano aria alla fornace scavata. Il grande portale si apre sul piazzale della miniera.","x":61.4,"y":75.9,"w":48.5,"h":22.1},
+    {"id":"workshop","name":"Officina dei Cunei","description":"Sotto le travi della tettoia, banchi e morse servono per lavorare le macchine Terra.","x":18.8,"y":59.1,"w":36.4,"h":13.9},
+    {"id":"shop","name":"Mercato dei Sedimenti","description":"Le tende color argilla riparano i banchi dove si scambiano carte e pacchetti Terra.","x":50.2,"y":52.5,"w":30.1,"h":8.7},
+    {"id":"locks","name":"Caveau dei Tre Strati","description":"Tre archi sono scavati nella parete ocra; le loro chiusure segnano l’imbocco delle camere di pietra.","x":19.2,"y":27.7,"w":32.0,"h":11.4},
+    {"id":"arena","name":"Arena dell’Ossidiana","description":"Le gradinate dell’anfiteatro seguono la cresta. La porta intagliata nella roccia dà accesso alla prova del Titano Ossidiana.","x":75.2,"y":26.4,"w":44.0,"h":13.7},
+    {"id":"salvage","name":"Deposito della Cava","description":"La gru scarica i blocchi estratti dal fronte della cava, al termine della galleria laterale.","x":84.1,"y":48.8,"w":29.4,"h":13.6},
+    {"id":"landmark","name":"Cupola delle Faglie","description":"La cupola sorge a un cambio di strato; i segni sulle lastre seguono le venature nella parete di roccia.","x":21.1,"y":39.8,"w":29.8,"h":10.2}
+  ],
+  "opponents": [
+    {"name":"Juqelvessa, Medica di Bordo","x":43.4,"y":90.6,"description":"Sulla pista ghiaiosa che risale il canyon."},
+    {"name":"Ingegnere di ricostruzione","x":30.1,"y":83.1,"description":"Alla curva della pista, prima del piazzale della centrale."},
+    {"name":"Ingegnere energetico","x":57.1,"y":78.25,"description":"Sui lastroni davanti al portale della centrale."},
+    {"name":"Capo della manutenzione preventiva","x":91.6,"y":64.8,"description":"Sul pianerottolo della scalinata orientale."},
+    {"name":"Capomeccanico","x":43.0,"y":54.3,"description":"Sulla via tra il banco dell’officina e le tende del mercato."},
+    {"name":"Lirena Vessalun, Recuperatrice di Strategie","x":71.2,"y":50.7,"description":"Alla biforcazione sotto la gru del deposito."},
+    {"name":"Tecnico di recupero","x":49.6,"y":41.9,"description":"Nel passaggio di pietra tra le case scavate."},
+    {"name":"Sismologo","x":36.7,"y":28.9,"description":"Sul camminamento tra il caveau e la cupola delle faglie."},
+    {"name":"Operatrice degli scudi","x":77.3,"y":29.35,"description":"Davanti al tratto lastricato che sale al portone dell’arena."}
+  ]
+}

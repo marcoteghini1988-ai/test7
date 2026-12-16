@@ -1,0 +1,140 @@
+{
+  "id": "ghiaccio",
+  "name": "Città Ghiaccio",
+  "element": "Ghiaccio",
+  "accent": "#8feaff",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Idra Criogenica",
+    "machine": "Nefelarca"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena delle Lame di Brina",
+      "description": "Il ponte illuminato porta al portone dell’Idra Criogenica. Le grandi lame di ghiaccio circondano le gradinate.",
+      "x": 60.345,
+      "y": 21.271,
+      "w": 57.28,
+      "h": 12.575,
+      "art": "art/arena.svg"
+    },
+    {
+      "id": "production",
+      "name": "Centrale del disgelo",
+      "description": "Due colonne di vapore segnano la centrale che produce crediti ed energia Ghiaccio sulla riva occidentale.",
+      "x": 15.278,
+      "y": 29.766,
+      "w": 25,
+      "h": 10.903,
+      "art": "art/production.svg"
+    },
+    {
+      "id": "landmark",
+      "name": "Belvedere del Prisma",
+      "description": "Dalla passerella si vede il cristallo proseguire sotto la superficie del lago. Nelle sue facce si riflettono le luci dell’arena.",
+      "x": 35.824,
+      "y": 34.314,
+      "w": 25.862,
+      "h": 14.381,
+      "art": "art/landmark.svg"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina dell’Argano",
+      "description": "Il carroponte arancione solleva i motori delle slitte sopra i banchi di riparazione.",
+      "x": 81.034,
+      "y": 58.395,
+      "w": 37.931,
+      "h": 16.99,
+      "art": "art/workshop.svg"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Tende d’Ambra",
+      "description": "Sotto i tendoni del lungolago si trovano pacchetti, carte e macchine Ghiaccio.",
+      "x": 22.989,
+      "y": 56.321,
+      "w": 42.912,
+      "h": 15.518,
+      "art": "art/shop.svg"
+    },
+    {
+      "id": "locks",
+      "name": "Cassaforte del Permafrost",
+      "description": "Una ruota di bronzo chiude il deposito delle serrature. La scala in pietra guarda la strada del passo.",
+      "x": 21.6,
+      "y": 78.127,
+      "w": 36.303,
+      "h": 18.395,
+      "art": "art/locks.svg"
+    },
+    {
+      "id": "salvage",
+      "name": "Rimessa delle Turbine",
+      "description": "Tra le travi spezzate si vedono ancora una turbina e le casse recuperate dalla riva.",
+      "x": 78.592,
+      "y": 81.271,
+      "w": 42.816,
+      "h": 20.067,
+      "art": "art/salvage.svg"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Bolla di Brina · Passo",
+      "x": 48.946,
+      "y": 90.301,
+      "description": "All’imbocco del viale innevato."
+    },
+    {
+      "name": "Bolla di Brina · Cassaforte",
+      "x": 26.437,
+      "y": 82.274,
+      "description": "Ai piedi della scala di pietra."
+    },
+    {
+      "name": "Slitta di Aurora · Rimessa",
+      "x": 71.169,
+      "y": 83.88,
+      "description": "Tra il muretto e la rimessa."
+    },
+    {
+      "name": "Slitta di Aurora · Viale",
+      "x": 47.605,
+      "y": 70.1,
+      "description": "Sul viale che sale alla piazza."
+    },
+    {
+      "name": "Slitta di Aurora · Mercato",
+      "x": 33.142,
+      "y": 57.726,
+      "description": "Lungo il bordo della piazza, vicino ai tendoni."
+    },
+    {
+      "name": "Slitta di Aurora · Argano",
+      "x": 70.019,
+      "y": 58.863,
+      "description": "Davanti al carroponte dell’officina."
+    },
+    {
+      "name": "Slitta di Aurora · Piazza",
+      "x": 52.107,
+      "y": 51.371,
+      "description": "Alla curva che porta al lago."
+    },
+    {
+      "name": "Cervo dei Ghiacci · Serra",
+      "x": 79.981,
+      "y": 41.137,
+      "description": "Sul selciato davanti alla cupola di vetro."
+    },
+    {
+      "name": "Cervo dei Ghiacci · Ponte",
+      "x": 57.759,
+      "y": 27.692,
+      "description": "Sulla passerella illuminata che conduce all’arena."
+    }
+  ]
+}

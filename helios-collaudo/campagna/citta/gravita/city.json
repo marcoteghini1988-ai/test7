@@ -1,0 +1,140 @@
+{
+  "id": "gravita",
+  "name": "Città Gravità",
+  "element": "Gravità",
+  "accent": "#cc97ff",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Event Horizon",
+    "machine": "Event Horizon"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena del Nadir",
+      "description": "La gradinata termina davanti a due battenti di bronzo. Sopra l’ingresso, le tribune restano sospese senza pilastri.",
+      "x": 50,
+      "y": 31,
+      "w": 38,
+      "h": 13,
+      "art": "art/arena.svg"
+    },
+    {
+      "id": "production",
+      "name": "Centrale dei contrappesi",
+      "description": "Le masse nei cilindri salgono e scendono a turno. La centrale produce e accumula energia Gravità.",
+      "x": 21,
+      "y": 41.5,
+      "w": 29,
+      "h": 14,
+      "art": "art/production.svg"
+    },
+    {
+      "id": "locks",
+      "name": "Cassaforte a blocchi",
+      "description": "I cubi di pietra si serrano attorno al disco della camera blindata. Ogni blocco pesa in una direzione diversa.",
+      "x": 80,
+      "y": 40.6,
+      "w": 28,
+      "h": 12,
+      "art": "art/locks.svg"
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle volte",
+      "description": "Sotto le arcate di rame, i banchi seguono la curva della piazza. Qui si trovano carte e pacchetti Gravità.",
+      "x": 20.5,
+      "y": 54.6,
+      "w": 35,
+      "h": 11.5,
+      "art": "art/shop.svg"
+    },
+    {
+      "id": "workshop",
+      "name": "Officina d’assetto",
+      "description": "Il braccio giallo tiene ferma la macchina Gravità mentre i tecnici ne regolano il baricentro.",
+      "x": 82,
+      "y": 54.6,
+      "w": 31,
+      "h": 11.5,
+      "art": "art/workshop.svg"
+    },
+    {
+      "id": "landmark",
+      "name": "Pendolo dei due cieli",
+      "description": "La sfera sfiora il bacino. Nell’acqua la città capovolta torna dritta e per un istante è la piazza a sembrare sospesa.",
+      "x": 21,
+      "y": 75,
+      "w": 35,
+      "h": 18,
+      "art": "art/landmark.svg"
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere delle masse erranti",
+      "description": "La gru trattiene i rottami che si staccano dal suolo prima che risalgano verso il quartiere capovolto.",
+      "x": 80,
+      "y": 75,
+      "w": 32,
+      "h": 18,
+      "art": "art/salvage.svg"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Tecnico di recupero",
+      "x": 35,
+      "y": 87,
+      "description": "Sul lastricato spezzato, poco oltre le colonne cadute."
+    },
+    {
+      "name": "Lirena Vessalun",
+      "x": 64,
+      "y": 83,
+      "description": "Alla curva dei binari d’ottone, davanti al cantiere."
+    },
+    {
+      "name": "Sismologo",
+      "x": 49,
+      "y": 75.5,
+      "description": "Tra il bacino del pendolo e il piazzale dei rottami."
+    },
+    {
+      "name": "Pilota delle correnti",
+      "x": 50,
+      "y": 67.5,
+      "description": "Dove la via si restringe fra i cipressi."
+    },
+    {
+      "name": "Capomeccanico",
+      "x": 64,
+      "y": 61.5,
+      "description": "Sul piazzale aperto davanti all’officina."
+    },
+    {
+      "name": "Tecnica delle contromisure",
+      "x": 38,
+      "y": 60,
+      "description": "Davanti alla scalinata del mercato."
+    },
+    {
+      "name": "Stratega di flotta",
+      "x": 51,
+      "y": 52.7,
+      "description": "Alla svolta fra le arcate di rame e l’officina."
+    },
+    {
+      "name": "Ingegnere energetico",
+      "x": 46.5,
+      "y": 45.8,
+      "description": "Sul lato della centrale, dove il viale si allarga."
+    },
+    {
+      "name": "Architetto gravitazionale",
+      "x": 53,
+      "y": 38.5,
+      "description": "In cima alla salita, ai piedi dell’arena."
+    }
+  ]
+}

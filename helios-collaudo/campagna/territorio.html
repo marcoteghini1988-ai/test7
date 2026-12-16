@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12212e">
+  <title>Territorio · Campagna 2040</title>
+  <link rel="stylesheet" href="./territorio.css">
+  <script defer src="./economia.js"></script>
+  <script defer src="./territorio.js"></script>
+</head>
+<body>
+<main id="app" data-scena="caricamento">
+  <svg class="simboli" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="i-fulmine" viewBox="0 0 20 20"><path d="M12 1 4 11h5l-1 8 8-11h-5l1-7Z"/></symbol>
+    <symbol id="i-sfida" viewBox="0 0 20 20"><path d="m2 2 4 1 10 12m-5 0 4-4m0 4 3 3m0-16-4 1-3 4m-3 3-4 5m5 0-4-4m0 4-3 3"/></symbol>
+    <symbol id="i-vinto" viewBox="0 0 20 20"><path d="m3 10 4 4L17 4"/></symbol>
+    <symbol id="i-luogo" viewBox="0 0 20 20"><path d="M4 16h12M6 16V9l4-4 4 4v7m-6 0v-3h4v3M5 8l5-5 5 5"/></symbol>
+    <symbol id="i-freccia" viewBox="0 0 20 20"><path d="M14 4 8 10l6 6M8 10h10"/></symbol>
+    <symbol id="i-credito" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M7 10h6"/></symbol>
+  </defs></svg>
+  <div class="respiro" aria-hidden="true"><img id="sfondo-largo" alt=""></div>
+  <section id="stage" aria-label="Mappa del villaggio" hidden>
+    <img id="sfondo" alt="" draggable="false">
+    <div id="strutture" role="group" aria-label="Edifici"></div>
+    <div id="personaggi" role="group" aria-label="Sfidanti sulla mappa"></div>
+    <p id="guida" class="guida">Tocca un luogo per ispezionarlo oppure uno stemma per sfidare.</p>
+  </section>
+  <section id="ispezione" aria-labelledby="titolo-ispezione" hidden>
+    <div class="vista-ispezione" aria-hidden="true">
+      <img id="foto-ispezione" alt="" draggable="false">
+      <div id="ritaglio-ispezione" hidden><img alt="" draggable="false"></div>
+      <span id="firma-ispezione"></span>
+    </div>
+    <div class="scheda-ispezione">
+      <p class="soprattitolo" id="categoria-ispezione">ISPEZIONE DELLA MAPPA</p>
+      <h2 id="titolo-ispezione" tabindex="-1"></h2>
+      <p id="testo-ispezione"></p>
+      <dl id="produzione" class="produzione" hidden>
+         <div><dt>Produzione</dt><dd id="livello-produzione"></dd></div>
+         <div><dt>Deposito energia</dt><dd id="energia-produzione"></dd></div>
+         <div><dt>Ritmo locale</dt><dd id="ritmo-produzione"></dd></div>
+      </dl>
+      <div id="comandi-ispezione" class="comandi"></div>
+    </div>
+  </section>
+  <header id="hud">
+    <div class="identita">
+      <p class="soprattitolo"><span class="elemento" id="elemento"></span> Campagna 2040</p>
+      <h1 id="nome-citta">Territorio</h1>
+    </div>
+    <div class="hud-strumenti">
+      <button id="apri-home" type="button" class="secondario" aria-label="Torna alla mappa della Home"><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg><span>Mappa Home</span></button>
+      <div id="saldo" aria-label="Bilancio locale di collaudo" hidden>
+        <span class="saldo-linea"><svg class="icona" aria-hidden="true"><use href="#i-credito"/></svg><span id="crediti">0</span><span class="sr"> crediti locali</span></span>
+        <span class="saldo-linea"><svg class="icona" aria-hidden="true"><use href="#i-fulmine"/></svg><span id="energia">0/0</span><span class="sr"> energia locale su capienza</span></span>
+      </div>
+      <button type="button" id="apri-sfidanti" class="secondario" aria-haspopup="dialog" hidden><svg class="icona" aria-hidden="true"><use href="#i-sfida"/></svg> Sfidanti <b id="totale-sfide">0/9</b></button>
+    </div>
+  </header>
+  <section id="azioni-pannello" aria-labelledby="titolo-azioni" hidden>
+    <p class="soprattitolo" id="categoria-azioni"></p>
+    <h2 id="titolo-azioni" tabindex="-1"></h2>
+    <p id="descrizione-azioni"></p>
+    <div id="azioni" class="comandi"></div>
+  </section>
+  <dialog id="registro" aria-labelledby="titolo-registro">
+    <div class="testata-registro"><div><p class="soprattitolo">COLLAUDO · REGISTRO LOCALE</p><h2 id="titolo-registro">Sfidanti</h2></div><form method="dialog"><button class="secondario" id="chiudi-registro">Chiudi</button></form></div>
+    <p>Nove vittorie distinte, in qualsiasi ordine, aprono l’Arena.</p>
+    <ol id="lista-sfidanti"></ol>
+  </dialog>
+  <p id="notifica" class="notifica" role="status" aria-live="polite"></p>
+  <section id="stato" role="status"><p class="soprattitolo">CAMPAGNA 2040</p><h2>Caricamento del territorio</h2><p id="stato-testo"></p></section>
+</main>
+</body>
+</html>

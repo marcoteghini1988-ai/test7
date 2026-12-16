@@ -1,0 +1,132 @@
+{
+  "id": "acqua",
+  "name": "Città Acqua",
+  "element": "Acqua",
+  "accent": "#70e1d7",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Matriarca Tossica",
+    "machine": "Vespa di Vetro"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Centrale della Ruota di Marea",
+      "description": "La grande ruota all’ingresso della città alimenta la produzione locale. Il restauro rimette in moto la centrale.",
+      "x": 17.0,
+      "y": 44.6,
+      "w": 31.0,
+      "h": 18.2
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Maree",
+      "description": "La gru di legno sopra il canale cala le macchine Acqua nella baia di manutenzione.",
+      "x": 85.5,
+      "y": 34.5,
+      "w": 27.0,
+      "h": 13.6
+    },
+    {
+      "id": "shop",
+      "name": "Mercato dei Pontili",
+      "description": "Sotto le tende affacciate sull’acqua si trovano i banchi dei pacchetti e delle carte Acqua.",
+      "x": 17.4,
+      "y": 61.8,
+      "w": 31.0,
+      "h": 13.4
+    },
+    {
+      "id": "locks",
+      "name": "Camera della Conchiglia",
+      "description": "Il portone intagliato a conchiglia contraddistingue la camera delle tre serrature, vicino al ponte di pietra.",
+      "x": 85.2,
+      "y": 50.6,
+      "w": 27.0,
+      "h": 13.0
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Bacino",
+      "description": "Il grande portale sul bacino resta chiuso finché non hai vinto nove incontri distinti. Dentro ti aspettano Matriarca Tossica e Vespa di Vetro.",
+      "x": 56.1,
+      "y": 16.8,
+      "w": 43.0,
+      "h": 8.4
+    },
+    {
+      "id": "salvage",
+      "name": "Rimessa delle Imbarcazioni",
+      "description": "La rimessa bassa sul molo accoglie il materiale recuperato dal canale. Qui puoi consultare la capienza del deposito di energia locale.",
+      "x": 81.0,
+      "y": 68.0,
+      "w": 32.5,
+      "h": 15.8
+    },
+    {
+      "id": "landmark",
+      "name": "Belvedere delle Isole",
+      "description": "Dal padiglione con le colonne si vedono il ponte, le isole e il portale dell’arena.",
+      "x": 44.6,
+      "y": 29.1,
+      "w": 24.0,
+      "h": 11.9
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Medusa di Riva",
+      "x": 49.0,
+      "y": 91.1,
+      "description": "Sulle assi larghe del pontile d’ingresso."
+    },
+    {
+      "name": "Culla Corallina",
+      "x": 30.3,
+      "y": 88.5,
+      "description": "Lungo il primo tratto del molo, verso il parapetto."
+    },
+    {
+      "name": "Rocca Galleggiante",
+      "x": 37.5,
+      "y": 81.9,
+      "description": "Sulle assi davanti al palo d’ormeggio."
+    },
+    {
+      "name": "Nautilo Errante",
+      "x": 27.8,
+      "y": 73.9,
+      "description": "Sul gomito del camminamento di legno."
+    },
+    {
+      "name": "Tridente di Marea",
+      "x": 24.7,
+      "y": 67.1,
+      "description": "Tra il pontile e il lastricato del mercato."
+    },
+    {
+      "name": "Bolla di Sorgente",
+      "x": 33.7,
+      "y": 60.0,
+      "description": "Al margine del piazzale di pietra sopra la rimessa."
+    },
+    {
+      "name": "Mollusco di Vetro",
+      "x": 46.9,
+      "y": 54.2,
+      "description": "Sulla passerella sopra il canale, prima della stretta."
+    },
+    {
+      "name": "Argine Mobile",
+      "x": 35.6,
+      "y": 46.4,
+      "description": "Sul tratto di ponte di fronte alla ruota."
+    },
+    {
+      "name": "Sentinella Laguna",
+      "x": 50.5,
+      "y": 39.4,
+      "description": "Sulla salita pedonale sotto il belvedere."
+    }
+  ]
+}

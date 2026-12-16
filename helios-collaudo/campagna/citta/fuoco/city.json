@@ -1,0 +1,132 @@
+{
+  "id": "fuoco",
+  "name": "Città Fuoco",
+  "element": "Fuoco",
+  "accent": "#ff9852",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Colosso di Tharsis",
+    "machine": "Lince Solare"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena del Colosso",
+      "description": "I gradini del cratere conducono al portale inciso. Qui il Colosso di Tharsis affronta chi ha vinto i nove incontri.",
+      "x": 61.2,
+      "y": 21.5,
+      "w": 49,
+      "h": 14.4
+    },
+    {
+      "id": "production",
+      "name": "Centrale delle Braci",
+      "description": "Il forno incassato nella parete scalda il rame delle condotte. La centrale produce e accumula l’energia Fuoco.",
+      "x": 18.5,
+      "y": 30.1,
+      "w": 33,
+      "h": 20.0
+    },
+    {
+      "id": "landmark",
+      "name": "Braciere delle Sette Fiamme",
+      "description": "Una corona di rame custodisce la fiamma al centro della piazza. Le pietre sono abbastanza distanti dal fuoco per arrivare al parapetto.",
+      "x": 50.1,
+      "y": 36.0,
+      "w": 45,
+      "h": 15.8
+    },
+    {
+      "id": "workshop",
+      "name": "Officina del Maglio Rosso",
+      "description": "Sotto la grande cappa di rame i tecnici riparano le macchine Fuoco senza interrompere il lavoro della forgia.",
+      "x": 85.2,
+      "y": 42.1,
+      "w": 29,
+      "h": 19.1
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Tende Ramate",
+      "description": "I banchi sotto il telo color brace raccolgono carte e pacchetti del territorio Fuoco.",
+      "x": 25.4,
+      "y": 49.5,
+      "w": 37,
+      "h": 10.6
+    },
+    {
+      "id": "locks",
+      "name": "Camera dei Dischi di Rame",
+      "description": "Il portone conserva tre serrature concentriche. Si aprono separatamente, una chiave per volta.",
+      "x": 70.9,
+      "y": 54.8,
+      "w": 43,
+      "h": 13.7
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere degli Archi Bruciati",
+      "description": "Fra gli archi crollati e l’argano si raccolgono i materiali recuperabili, senza entrare nelle sale danneggiate.",
+      "x": 73.7,
+      "y": 70.8,
+      "w": 49,
+      "h": 17.1
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Guardia della Via Bassa",
+      "x": 65,
+      "y": 94.2,
+      "description": "Sul lastricato della via bassa, prima della curva."
+    },
+    {
+      "name": "Vetraia di Tharsis",
+      "x": 43.8,
+      "y": 87.6,
+      "description": "Nel piazzale lastricato dopo le prime botteghe."
+    },
+    {
+      "name": "Pilota della Caldera",
+      "x": 53.7,
+      "y": 81.2,
+      "description": "Sul viale tra il borgo e il parapetto basso."
+    },
+    {
+      "name": "Tecnica del Maglio",
+      "x": 55.5,
+      "y": 76.4,
+      "description": "Sul tratto piano ai piedi della scalinata del cantiere."
+    },
+    {
+      "name": "Custode degli Argani",
+      "x": 46.1,
+      "y": 71.5,
+      "description": "Nel tornante lastricato sotto il cantiere."
+    },
+    {
+      "name": "Mercante delle Scorie",
+      "x": 34.7,
+      "y": 64.6,
+      "description": "Sul lastricato tra l’arcata bassa e il parapetto a est."
+    },
+    {
+      "name": "Sorvegliante delle Serrature",
+      "x": 40.0,
+      "y": 52.3,
+      "description": "Sul viale fra le tende del mercato e il muro della camera blindata."
+    },
+    {
+      "name": "Ingegnere delle Braci",
+      "x": 44.3,
+      "y": 42.1,
+      "description": "Sul pianerottolo sotto la scalinata del braciere."
+    },
+    {
+      "name": "Maestro del Varco",
+      "x": 68.1,
+      "y": 22.0,
+      "description": "Sul ripiano più alto, sotto i gradini che salgono al portale dell’arena."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "ombra",
+  "name": "Città Ombra",
+  "element": "Ombra",
+  "accent": "#d0b1fa",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Tavren Qordelis",
+    "machine": "Corvo a Impulsi"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Centrale della Penombra",
+      "description": "Le volte viola della centrale sovrastano il sentiero. Dopo il restauro produce crediti ed energia Ombra.",
+      "x": 16.9,
+      "y": 36.2,
+      "w": 32,
+      "h": 12.2
+    },
+    {
+      "id": "workshop",
+      "name": "Officina delle Lanterne",
+      "description": "Il portico a lume caldo ospita i banchi delle macchine Ombra.",
+      "x": 20.8,
+      "y": 53.0,
+      "w": 33,
+      "h": 12.1
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Candele",
+      "description": "Sotto la tettoia coperta trovi il banco dei pacchetti e quello delle carte Ombra.",
+      "x": 55.5,
+      "y": 43.5,
+      "w": 34,
+      "h": 11.1
+    },
+    {
+      "id": "locks",
+      "name": "Sala dei Tre Suggelli",
+      "description": "Un portale intagliato chiude la sala dei tre meccanismi.",
+      "x": 84.5,
+      "y": 52.2,
+      "w": 25,
+      "h": 17.1
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Corvo",
+      "description": "Portale chiuso con il corvo in cima alle scalinate.",
+      "x": 82.4,
+      "y": 30.7,
+      "w": 30,
+      "h": 10.4
+    },
+    {
+      "id": "salvage",
+      "name": "Casa del Custode",
+      "description": "Il vecchio edificio ha perso parte del tetto. Il contenuto dopo il restauro non è ancora deciso.",
+      "x": 79.2,
+      "y": 88.4,
+      "w": 30.2,
+      "h": 22.0
+    },
+    {
+      "id": "landmark",
+      "name": "Castello della Soglia",
+      "description": "Il castello domina il borgo dalla rupe; il suo accesso è alla fine del vicolo dei ponti.",
+      "x": 62.7,
+      "y": 23.5,
+      "w": 26,
+      "h": 12.1
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela della Notte I",
+      "x": 38,
+      "y": 89.5,
+      "description": "Ponte basso nella Città Ombra."
+    },
+    {
+      "name": "Vela della Notte II",
+      "x": 48,
+      "y": 82.2,
+      "description": "Piede della scala della casa nella Città Ombra."
+    },
+    {
+      "name": "Vela della Notte III",
+      "x": 39.6,
+      "y": 79.5,
+      "description": "Sul tornante tra la scalinata della casa e la piazzetta di Ombra."
+    },
+    {
+      "name": "Vela della Notte IV",
+      "x": 26.9,
+      "y": 70.4,
+      "description": "Sul lastricato all’imbocco della piazzetta di Ombra."
+    },
+    {
+      "name": "Mosaico di Ombra I",
+      "x": 57.7,
+      "y": 54,
+      "description": "Piazza del mercato nella Città Ombra."
+    },
+    {
+      "name": "Mosaico di Ombra II",
+      "x": 47.4,
+      "y": 50.4,
+      "description": "Scala sotto il portico nella Città Ombra."
+    },
+    {
+      "name": "Mosaico di Ombra III",
+      "x": 36.2,
+      "y": 41.2,
+      "description": "Vicolo della centrale nella Città Ombra."
+    },
+    {
+      "name": "Mosaico di Ombra IV",
+      "x": 63.4,
+      "y": 32.6,
+      "description": "Strada del castello nella Città Ombra."
+    },
+    {
+      "name": "Cervo di Bruma",
+      "x": 72.4,
+      "y": 32.6,
+      "description": "Piazzale dell’arena nella Città Ombra."
+    }
+  ]
+}

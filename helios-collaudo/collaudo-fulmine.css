@@ -1,6 +1,41 @@
-#fulmine-mappa{appearance:none;position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;border-radius:20%;outline-offset:3px;background:transparent;cursor:pointer;pointer-events:auto;color:#fff4db;box-shadow:none;padding:0;display:grid;place-items:end center;}
-#fulmine-mappa span{display:block;position:absolute;bottom:-1.35em;padding:3px 6px;border-radius:3px;background:#30251bf0;white-space:nowrap;font:700 clamp(10px,2.4vmin,13px)/1.1 system-ui;letter-spacing:.01em;color:#fff4db;text-shadow:none}
-#fulmine-mappa:hover,#fulmine-mappa:focus-visible{outline:2px solid #fff0bd;background:#d3d9ff27;}
+.territori-mappa{position:absolute;inset:0;pointer-events:none;z-index:3}
+.territori-mappa .territorio-mappa{
+ appearance:none;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;
+ display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;
+ border:0;border-radius:50%;outline-offset:1px;background:transparent;
+ cursor:pointer;color:#fff4db;box-shadow:none;padding:0;z-index:0;
+}
+.territori-mappa .territorio-mappa span{
+ display:block;position:absolute;left:50%;top:calc(50% + 11px);transform:translateX(-50%);
+ padding:2px 4px;border-radius:3px;background:#30251bf0;white-space:nowrap;pointer-events:none;
+ font:700 clamp(9px,2.2vmin,13px)/1.15 system-ui;letter-spacing:.01em;color:#fff4db;text-shadow:none;
+}
+.territori-mappa .territorio-mappa:hover,.territori-mappa .territorio-mappa:focus-visible{
+ outline:2px solid #fff0bd;background:#d3d9ff27;z-index:1;
+}
+.territori-elenco{
+ position:absolute;z-index:5;pointer-events:auto;right:max(4px,env(safe-area-inset-right));bottom:50px;
+ max-width:calc(100% - 8px);color:#fff3d4;font:650 12px/1.2 system-ui,sans-serif;
+}
+.territori-elenco[hidden]{display:none}
+.territori-elenco summary{
+ box-sizing:border-box;cursor:pointer;min-height:44px;display:grid;align-content:center;
+ padding:4px 8px;border:1px solid #b59865;border-radius:5px;background:#34291df5;
+ outline-offset:2px;box-shadow:0 2px 7px #1f120d80;
+}
+.territori-elenco ol{
+ position:absolute;right:0;bottom:calc(100% + 4px);min-width:min(280px,86vw);
+ max-height:min(46dvh,350px);overflow:auto;overscroll-behavior:contain;
+ margin:0;padding:5px;list-style:none;border:1px solid #bb9d6d;border-radius:6px;box-sizing:border-box;
+ background:#32281ef7;box-shadow:0 3px 16px #21170fd0;
+}
+.territori-elenco ol button{
+ width:100%;text-align:left;color:#fff4d7;font:inherit;min-height:44px;
+ border:0;border-radius:3px;padding:4px 8px;background:transparent;
+}
+.territori-elenco ol button:hover,.territori-elenco :is(summary,button):focus-visible{
+ outline:2px solid #ffdfa0;outline-offset:-2px;background:#554530;
+}
 #collaudo-fulmine{position:fixed;inset:0;width:100%;height:100dvh;background:#131b23;z-index:2147483640;margin:0;padding:0;overflow:hidden;}
-#collaudo-fulmine[hidden]{display:none}
+#collaudo-fulmine[hidden],#collaudo-fulmine iframe[hidden]{display:none}
 #collaudo-fulmine iframe{display:block;width:100%;height:100%;border:0;}

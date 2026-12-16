@@ -1,0 +1,147 @@
+{
+  "id": "metallo",
+  "name": "Città Metallo",
+  "element": "Metallo",
+  "accent": "#69d8eb",
+  "background": "art/territorio.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Sentinella Ionica",
+    "machine": "Falco Binario"
+  },
+  "landmarks": [
+    {
+      "id": "production",
+      "name": "Fonderia della Darsena",
+      "description": "La siviera versa il metallo negli stampi sotto le ciminiere di mattoni.",
+      "x": 19.341,
+      "y": 27.033,
+      "w": 28.693,
+      "h": 15.132,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "workshop",
+      "name": "Officina della Corona",
+      "description": "Una grande ruota dentata gira sotto la volta di acciaio blu.",
+      "x": 85.122,
+      "y": 27.632,
+      "w": 25.824,
+      "h": 13.816,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Lamiere",
+      "description": "Le tende a righe riparano i banchi della vecchia tettoia ferroviaria.",
+      "x": 23.379,
+      "y": 59.151,
+      "w": 40.17,
+      "h": 13.457,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "locks",
+      "name": "Caveau delle Leghe",
+      "description": "Una porta circolare chiude la sala blindata sulla curva dei binari.",
+      "x": 79.596,
+      "y": 62.081,
+      "w": 31.456,
+      "h": 16.208,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "arena",
+      "name": "Arena delle Ali d’Acciaio",
+      "description": "Le ali d’acciaio incorniciano il portone della Sentinella Ionica. Affronta i nove sfidanti per accedere.",
+      "x": 51.86,
+      "y": 17.82,
+      "w": 34.75,
+      "h": 13.995,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere del Rottame",
+      "description": "La gru magnetica separa il ferro dai rottami lungo il muro crollato.",
+      "x": 20.191,
+      "y": 78.17,
+      "w": 33.688,
+      "h": 13.816,
+      "art": null,
+      "restoredArt": null
+    },
+    {
+      "id": "landmark",
+      "name": "Carroponte del Canale",
+      "description": "Dal molo il carroponte giallo trasferisce le lastre dalla fonderia alle chiatte.",
+      "x": 20.191,
+      "y": 37.919,
+      "w": 29.118,
+      "h": 9.629,
+      "art": null,
+      "restoredArt": null
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Cingolo di Acciaio · Orti",
+      "x": 30.499,
+      "y": 87.859,
+      "description": "Sulla salita tra i tetti coltivati."
+    },
+    {
+      "name": "Cingolo di Acciaio · Cortili",
+      "x": 52.922,
+      "y": 77.333,
+      "description": "Tra le case dei fonditori e il muro del cantiere."
+    },
+    {
+      "name": "Cingolo di Acciaio · Scambio",
+      "x": 44.315,
+      "y": 66.447,
+      "description": "Alla curva delle rotaie davanti al deposito."
+    },
+    {
+      "name": "Turbina Errante · Caveau",
+      "x": 55.26,
+      "y": 59.33,
+      "description": "Sul lato occidentale della sala blindata."
+    },
+    {
+      "name": "Turbina Errante · Mercato",
+      "x": 53.773,
+      "y": 51.316,
+      "description": "All’uscita del mercato, verso il canale."
+    },
+    {
+      "name": "Turbina Errante · Ponte",
+      "x": 63.868,
+      "y": 43.72,
+      "description": "All’imbocco del ponte a travi."
+    },
+    {
+      "name": "Turbina Errante · Molo",
+      "x": 64.825,
+      "y": 31.459,
+      "description": "Sulla banchina tra i due ponti."
+    },
+    {
+      "name": "Turbina Errante · Fonderia",
+      "x": 42.933,
+      "y": 32.656,
+      "description": "Al termine della strada della colata."
+    },
+    {
+      "name": "Ragno di Bronzo · Arena",
+      "x": 51.86,
+      "y": 25.299,
+      "description": "Al centro del piazzale dei tornelli."
+    }
+  ]
+}
