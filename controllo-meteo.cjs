@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const out=process.env.QA_DIR||'/tmp/fulmine-meteo-qa';
-const url=process.env.QA_URL||'http://127.0.0.1:4173/';
+const provalo=new URL(process.env.QA_URL||'http://127.0.0.1:4173/');provalo.searchParams.set('vista','citta');const url=provalo.href;
 const old=process.env.OLD_WEATHER, rainOnly=process.env.RAIN_ONLY==='1';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{

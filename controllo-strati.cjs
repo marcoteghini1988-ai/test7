@@ -5,7 +5,7 @@ const {PNG}=require(process.env.PNGJS||'pngjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const out=process.env.QA_DIR||'/tmp/fulmine-strati-qa';
-const url=process.env.QA_URL||'http://127.0.0.1:4173/';
+const provalo=new URL(process.env.QA_URL||'http://127.0.0.1:4173/');provalo.searchParams.set('vista','citta');const url=provalo.href;
 const prev=process.env.OLD_WATER;
 fs.mkdirSync(out,{recursive:true});
 (async()=>{

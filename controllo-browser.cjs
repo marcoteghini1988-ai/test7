@@ -3,8 +3,8 @@ const {chromium}=require(process.env.PLAYWRIGHT || 'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const out=process.env.QA_DIR||'/tmp/fulmine-natura-percorso';
-const url=process.env.QA_URL||'http://127.0.0.1:4189/';
-const names=['torre','hangar','shop','serrature','recupero','arena'];
+const provalo=new URL(process.env.QA_URL||'http://127.0.0.1:4189/');provalo.searchParams.set('vista','citta');const url=provalo.href;
+const names=['torre','hangar','shop','serrature','recupero','arena','centrale'];
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium', args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});

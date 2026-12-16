@@ -1,0 +1,45 @@
+/* All selectors are scoped to this optional demo view. */
+.fulmine-home{position:relative;display:block;width:100%;height:100%;overflow:hidden;isolation:isolate;color:#fff4d9;background:#191e22 var(--home-valle-bg,url('./art/home-valle.webp')) center bottom/cover no-repeat;font-family:Georgia,'Times New Roman',serif}
+.fulmine-home-map{position:absolute;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none}
+.fulmine-home-painting,.fulmine-home-condotto{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.fulmine-home-cripta{position:absolute;display:block;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 3px #21170d73)}
+.fulmine-home-condotto{overflow:visible}
+.fulmine-home-condotto path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fhc-shadow{stroke:#3e3024;opacity:.56}
+.fhc-copper-outline{stroke:#3d2c21}
+.fhc-copper{stroke:#97704a}
+.fhc-flare{stroke:#d5a77c;opacity:.78}
+.fhc-inset{stroke:#2c3335}
+.fhc-clamp{fill:#674e3d;stroke:#e2af7d;stroke-width:1.2}
+.fhc-lumen{stroke:#6ad7ff;opacity:0}
+.fhc-glow{stroke:#48b8ef;opacity:0}
+.fhc-current{stroke:#d9faff;opacity:0;stroke-dasharray:12 88}
+.fhc-socket{fill:#5e432e;stroke:#e0ac72;stroke-width:1.25}
+.fhc-socket-core{fill:#283536}
+.fulmine-home[data-acceso=true] .fhc-lumen{opacity:1}
+.fulmine-home[data-acceso=true] .fhc-glow{opacity:.64}
+.fulmine-home[data-acceso=true] .fhc-current{opacity:.93;animation:fhc-corrente 2.45s linear infinite}
+.fulmine-home[data-acceso=true] .fulmine-home-soglia .fhc-current{animation:fhc-soglia 2.45s linear infinite}
+.fulmine-home[data-acceso=true] .fhc-socket-core{fill:#b5efff;filter:drop-shadow(0 0 3px #65d5ff)}
+@keyframes fhc-corrente{from{stroke-dashoffset:11}to{stroke-dashoffset:-89}}
+@keyframes fhc-soglia{0%,79%{opacity:0}81%{stroke-dashoffset:11;opacity:.93}97%{stroke-dashoffset:-71;opacity:.93}100%{opacity:0;stroke-dashoffset:-82}}
+.fulmine-home-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#10161bc0 0,transparent 23%,transparent 89%,#14140b85 100%);z-index:2}
+.fulmine-home-header{position:absolute;top:max(15px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:3;pointer-events:none;text-shadow:0 2px 6px #151519}
+.fulmine-home-header>span{display:block;color:#ffdfa8;font:750 11px/1.05 system-ui,sans-serif;letter-spacing:.18em}
+.fulmine-home-header>h2{display:block;font:530 clamp(32px,5vw,47px)/.93 Georgia,'Times New Roman',serif;margin:3px 0 0;color:#ffefd3;text-shadow:0 2px 5px #1a1b10,0 6px 21px #1d211bed}
+.fulmine-home-state{position:absolute;z-index:3;bottom:max(15px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));max-width:calc(100% - 24px);box-sizing:border-box;margin:0;padding:5px 8px;border:1px solid #e8c48a8a;border-radius:4px;background:#1a1b20f0;color:#fff0d4;font:650 clamp(11px,2.1vw,13px)/1.23 system-ui,sans-serif;text-align:right;pointer-events:none}
+.fulmine-home[data-acceso=true] .fulmine-home-state{border-color:#9cdaeb;color:#dcf7ff}
+.fulmine-home .fulmine-home-city{pointer-events:auto;position:absolute;z-index:2;display:grid;grid-template-columns:23px auto 10px;align-items:center;gap:6px;min-height:44px;min-width:134px;max-width:173px;box-sizing:border-box;transform:translate(-50%,-100%);white-space:nowrap;margin:0;padding:4px 7px;border:1px solid #dfb581;border-radius:7px;background:linear-gradient(#29282a,#342519);box-shadow:0 3px 8px #111719a6,inset 0 1px 1px #e6b37b33;color:#ffe9be;cursor:pointer;font:550 14px/1.05 Georgia,'Times New Roman',serif;text-align:left}
+.fulmine-home .fulmine-home-city:hover{border-color:#ffdcaa;background:linear-gradient(#3b342b,#442e1c)}
+.fulmine-home .fulmine-home-city:focus-visible{outline:3px solid #abecff;outline-offset:3px}
+.fulmine-home-city-text{display:grid;gap:4px}
+.fulmine-home-city-text>strong{font-weight:700;font-size:clamp(13px,3vw,16px)}
+.fulmine-home-city-text>small{font:650 8.5px/1.1 system-ui,sans-serif;color:#f5ddb7;letter-spacing:.03em}
+.fulmine-home-city-chevron{color:#f7d49e;font:500 22px/.9 Georgia,'Times New Roman',serif}
+.fhc-city-shield{fill:#49362b;stroke:#cd9a65;stroke-width:1.35}
+.fhc-city-bolt{fill:#f4c386}
+.fulmine-home[data-acceso=true] .fhc-city-bolt{fill:#bbecff;filter:drop-shadow(0 0 2px #6ad7ff)}
+.fulmine-home-crypt-name{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;z-index:1;transform:translate(-50%,0);border-radius:4px;border:1px solid #a87e54;background:#26201bec;padding:3px 6px;color:#ffeac4;box-shadow:0 2px 5px #1b1512a8;font:700 clamp(12px,2.2vw,15px)/1.1 Georgia,'Times New Roman',serif;text-shadow:0 1px 2px #160e0a}
+.fulmine-home-crypt-dot{display:block;width:5px;height:5px;border-radius:50%;background:#c5a180;border:1px solid #614d3b;box-sizing:border-box}
+.fulmine-home[data-acceso=true] .fulmine-home-crypt-dot{background:#d9faff;box-shadow:0 0 7px 2px #6ad7ffa9;border-color:#95d3eb}
+@media (prefers-reduced-motion:reduce){.fulmine-home[data-acceso=true] .fhc-current{animation:none;stroke-dashoffset:0;opacity:.75}}
