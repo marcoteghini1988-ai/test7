@@ -13,12 +13,12 @@ const B={
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
 const elementi={
- torre:'Parafulmine in rame sopra la vetrata.',
- hangar:'Bobine di alimentazione elettrica lungo l’ingresso.',
- shop:'Insegna al plasma sotto la pensilina.',
- serrature:'Tre contatti elettrici sopra il portale, uno per serratura.',
- arena:'Anello di conduzione e scarica tra le guglie.',
- recupero:'Sigillo conduttivo sul portone. Il contenuto resta da definire.'
+ torre:'La vetrata panoramica protegge il binocolo; sopra svetta il parafulmine.',
+ hangar:'La baia aperta mostra dove si riparano e potenziano le macchine Fuoco.',
+ shop:'La vetrina espone carte e pacchetti Fuoco.',
+ serrature:'Sul portale si distinguono le tre chiusure, una per botola.',
+ arena:'L’anello di conduzione corre sopra le tribune, dietro l’ingresso dell’arena.',
+ recupero:'La facciata è ricostruita, ma il portone resta sigillato. Il contenuto non è ancora deciso.'
 };
 // x/y is the contact of the boots with the actual paving, not the sprite center.
 const people=[
@@ -38,7 +38,7 @@ for(const [id,b] of Object.entries(B)){
  const ombra=document.createElement('div');ombra.className='ombra';coords(ombra,b);
  const img=document.createElement('img');img.className='edificio';img.alt='';img.dataset.edificio=id;img.id='e-'+id;coords(img,b);
  img.addEventListener('load',()=>updateMask(id,img));q('#strutture').append(ombra,img);buildingEls.set(id,img);
- const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');coords(dettaglio,b);q('#strutture').append(dettaglio);
+ const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');dettaglio.dataset.finitura=id;coords(dettaglio,b);q('#strutture').append(dettaglio);
  const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');q('#strutture').append(circuito);restauri.set(id,{circuito,dettaglio});
  const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
 }

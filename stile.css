@@ -199,3 +199,23 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
  .persona[data-incontro="1"] .stemma-sfida{left:calc(50% - 13px)}
  .persona[data-incontro="4"] .stemma-sfida{left:calc(50% + 10px)}
 }
+
+/* New painted silhouettes: do not trace the former ruins over the rebuilt forms. */
+.finiture[data-stato="ok"],.finiture[data-finitura="torre"]{display:none}
+#e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"]{width:min(var(--w),8dvh)}
+
+#e-torre[data-in-rilievo=true],.impianto[data-impianto="torre"][data-in-rilievo=true]{transform:translate(-50%,-3%) scale(1.055)}
+[data-impianto=serrature] .impulso,[data-impianto=torre] .impulso{stroke-width:3.4}
+[data-impianto=serrature] .bagliore-elettrico,[data-impianto=torre] .bagliore-elettrico{stroke-width:8}
+@media(max-width:500px) and (max-height:700px){
+ #e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"]{width:min(var(--w),8dvh,max(19px,calc((27.6dvh - 63px)/2.32)))}
+}
+/* Preserve actual space above the new observation tower on the smallest HUD. */
+@media(max-width:360px){
+ .intestazione h1{white-space:nowrap;font-size:clamp(20px,7vw,25px)}
+ .intestazione .soprattitolo{font-size:8px;letter-spacing:.07em}
+ header{gap:7px;padding-left:12px;padding-right:12px}
+}
+@media(min-width:650px) and (max-width:820px) and (min-height:501px){
+ [data-inquadratura=compatta] .intestazione h1{font-size:37px}
+}
