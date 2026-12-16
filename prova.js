@@ -47,10 +47,11 @@ const avatar=i=>art('avatar-'+String(i+1).padStart(2,'0')+'.webp');
 apriRegistro.onclick=()=>registro.showModal();
 registro.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
 people.forEach(([nome,x,y,altezza,posto],i)=>{
- const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza*1.13);coords(bt,{x,y});
+ const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza*1.66);coords(bt,{x,y});
  const f=document.createElement('img');f.alt='';f.src=avatar(i);
  const stemma=document.createElement('span');stemma.className='stemma-sfida';stemma.setAttribute('aria-hidden','true');stemma.innerHTML='<svg class="icona-sfida" viewBox="0 0 16 16" aria-hidden="true"><use href="#lame"></use></svg><span class="numero-sfida">'+(i+1)+'</span>';
- bt.append(f,stemma);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
+ const sagoma=document.createElement('span');sagoma.className='area-figura';sagoma.setAttribute('aria-hidden','true');
+ bt.append(f,sagoma,stemma);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
  const li=document.createElement('li'),riga=document.createElement('button'),ritratto=document.createElement('img'),voce=document.createElement('span'),nomeRiga=document.createElement('strong'),luogo=document.createElement('small'),esito=document.createElement('span');
  riga.type='button';riga.className='riga-sfida';ritratto.alt='';ritratto.src=avatar(i);nomeRiga.textContent=(i+1)+'. '+nome;luogo.textContent=posto;esito.className='esito-sfida';voce.append(nomeRiga,luogo);riga.append(ritratto,voce,esito);li.append(riga);q('#lista-sfidanti').append(li);
  riga.onclick=()=>{registro.close();scegli(i);actions.querySelector('button:not(:disabled)')?.focus();};
@@ -107,7 +108,7 @@ function render(){
  bt.setAttribute('aria-pressed',String(scene==='citta'&&sel===i));
  stemma.querySelector('use').setAttribute('href',vinto?'#spunta':'#lame');riga.dataset.vinto=String(vinto);esito.textContent=vinto?'Vinto':'Da sfidare';
  });
- const ritrattoSfida=q('#ritratto-sfidante');ritrattoSfida.hidden=!(scene==='citta'&&typeof sel==='number');if(!ritrattoSfida.hidden)ritrattoSfida.src=avatar(sel);
+ const ritrattoSfida=q('#ritratto-sfidante');const isPerson=scene==='citta'&&typeof sel==='number';ritrattoSfida.hidden=!isPerson||q('[data-incontro="'+(sel+1)+'"]')?.dataset.modelo==='3d';if(isPerson)ritrattoSfida.src=avatar(sel);
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.textContent=open?'Aperta':'Chiusa';}
  const visible=scene!=='citta'||sel!==null;menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible;q('#azzera').hidden=visible;actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
  let cat='',tit='',descr='';if(!visible)return;

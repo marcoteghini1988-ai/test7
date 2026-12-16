@@ -115,11 +115,13 @@
   }
   // The closest drops cross the roofs too, not the HUD. A slow gust changes
   // their tilt and carries one sheet through the scene without a pulsing overlay.
-  function foreground(ctx,t,width,height) {
+  function foreground(ctx,t,width,height,app) {
     if(!width||!height||!Number.isFinite(t))return;
     const gust=Math.sin(t*.66), drift=41*t+18*Math.sin(t*.79), tex=sprite();
     ctx.save();ctx.setTransform(width/W,0,0,height/H,0,0);
     ctx.clearRect(0,0,W,H);
+    const state=(app&&states.get(app))||lastWeather;
+    if(state&&!reduced?.matches)illuminateRoofs(ctx,t,state,app||state.app);
     ctx.transform(1,0,-.26-.043*gust,1,0,0);
     for(const [x0,y0,depth,phase,light] of closeDrops){
       const y=mod(y0+t*(540+depth*330),H+72)-36;
@@ -154,6 +156,139 @@
     trace(ctx,trunk,limit);
     ctx.restore();
   }
+  // Flash reflection maps contain the original lithograph/sprite pixels,
+  // not freehand strokes or a full-screen flash. Colors relight the texture
+  // only on patches with an already present specular wet surface.
+  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const baseMaps=new WeakMap(), roofs=new WeakMap();
+  let lastWeather;
+  const wetStone=[
+    [271,225,22,10,-.27,.64],[286,259,22,14,.24,.68],
+    [283,287,18,14,-.38,.75],[246,325,20,13,.13,.92],
+    [288,375,18,14,.40,.82],[263,421,21,14,-.53,.81],
+    [250,458,22,15,.20,.89],[243,504,24,15,-.15,.85],
+    [164,589,50,21,-.05,.63],[380,612,32,14,.09,.55],
+    [251,678,27,17,0,.62],[242,754,18,25,.07,.63],
+    [232,816,20,30,.19,.87],[219,873,17,28,.14,.95],
+    [214,944,22,24,.05,.89],
+  ];
+  const roofBands={
+    torre:[.24,.43,.70],hangar:[.29,.50,.96],shop:[.22,.39,1],
+    serrature:[.24,.42,.84],recupero:[.28,.45,.77],arena:[.51,.64,.68],
+  };
+  function smooth(a,b,z){
+    const x=bounded((z-a)/(b-a),0,1);return x*x*(3-2*x);
+  }
+  function bitmap(w,h){
+    const c=document.createElement('canvas');c.width=w;c.height=h;return c;
+  }
+  function paintMap(c, sample, weight, tint){
+    const ctx=c.getContext('2d',{willReadFrequently:true});sample(ctx);
+    const img=ctx.getImageData(0,0,c.width,c.height),p=img.data;
+    const w=c.width,h=c.height;
+    for(let i=0;i<p.length;i+=4){
+      if(p[i+3]===0)continue;
+      const x=(i/4%w+.5)/w,y=(Math.floor(i/4/w)+.5)/h;
+      const r=p[i],g=p[i+1],b=p[i+2], light=.2126*r+.7152*g+.0722*b;
+      const a=weight(x,y,r,g,b,light);
+      p[i]=r+(255-r)*tint[0];p[i+1]=g+(255-g)*tint[1];p[i+2]=b+(255-b)*tint[2];
+      p[i+3]*=a;
+    }
+    ctx.putImageData(img,0,0);return c;
+  }
+  function groundMaps(base){
+    if(!base?.complete||!base.naturalWidth)return null;
+    const url=base.currentSrc||base.src, old=baseMaps.get(base);
+    if(old?.url===url)return old.maps;
+    const sx=base.naturalWidth/W, sy=base.naturalHeight/H;
+    const maps=wetStone.map(([x,y,a,b,angle,amt])=>{
+      const rx=Math.ceil(Math.max(a,b)+1),rw=rx*2;
+      const c=bitmap(rw,rw), cs=Math.cos(angle),sn=Math.sin(angle);
+      paintMap(c,g=>g.drawImage(base,(x-rx)*sx,(y-rx)*sy,rw*sx,rw*sy,0,0,rw,rw),
+        (u,v,r,g,bv,l)=>{
+          const dx=(u-.5)*rw,dy=(v-.5)*rw;
+          const i=(dx*cs+dy*sn)/a,j=(dy*cs-dx*sn)/b;
+          const d=Math.hypot(i,j), damp=1-smooth(.20,1,d);
+          // Keep the density strongly irregular and favor already shiny stone.
+          const wet=smooth(62,142,l)*(.57+.43*smooth(-34,4,bv-r));
+          const grain=.80+.20*Math.sin(dx*.43+dy*.31)*Math.sin(dx*.73-dy*.61);
+          return damp*wet*grain;
+        },[.31,.60,.92]);
+      return {c,x,y,rx,amt};
+    });
+    baseMaps.set(base,{url,maps});return maps;
+  }
+  function lightWave(since,delay){
+    const q=since-delay;
+    return q<=0||q>.66?0:smooth(0,.067,q)*(1-smooth(.092,.66,q));
+  }
+  function reflectGround(ctx,since,state,app){
+    const maps=state.ground;
+    if(!maps||!state.strike||since>.78)return;
+    const [rodX]=state.strike.rod;
+    ctx.save();
+    for(const {c,x,y,rx,amt} of maps){
+      // A 60ms perceived sweep across specular patches, never a drawn bolt.
+      const distance=Math.abs(x-rodX)/W;
+      const power=lightWave(since,.038+.035*y/H+.033*distance);
+      if(power<.015)continue;
+      ctx.globalAlpha=power*amt*(1-distance*.49)*.87;
+      ctx.drawImage(c,x-rx,y-rx);
+    }
+    ctx.restore();
+  }
+  function litRoof(element){
+    const url=element.currentSrc||element.src, old=roofs.get(element);
+    if(old?.url===url)return old.c;
+    const [fadeFrom,fadeTo,power]=roofBands[element.dataset.edificio]||roofBands.hangar;
+    const w=Math.min(250,element.naturalWidth),h=Math.max(1,Math.round(w*element.naturalHeight/element.naturalWidth));
+    const c=paintMap(bitmap(w,h),g=>g.drawImage(element,0,0,w,h),
+      (x,y,r,g,b,l)=>{
+        const shadow=1-smooth(fadeFrom,fadeTo,y);
+        const sheen=.29+.71*smooth(23,136,l);
+        return shadow*sheen*power;
+      },[.28,.56,.88]);
+    roofs.set(element,{url,c});return c;
+  }
+  function illuminateRoofs(ctx,t,state,app){
+    const since=t-state.flash;
+    if(!app?.querySelector||!state.strike||since<.029||since>.79)return;
+    const bounds=ctx.canvas.getBoundingClientRect();
+    if(!(bounds.width&&bounds.height))return;
+    const [rodX]=state.strike.rod, sx=W/bounds.width,sy=H/bounds.height;
+    const list=[...app.querySelectorAll('#strutture img.edificio')];
+    // Match the native selected-building stack order, whose sprite changes
+    // size/position in CSS and must keep the reflection attached.
+    list.sort((a,b)=>(a.dataset.inRilievo==='true')-(b.dataset.inRilievo==='true'));
+    ctx.save();
+    for(const img of list){
+      if(!img.complete||!img.naturalWidth)continue;
+      const r=img.getBoundingClientRect();
+      if(!(r.width&&r.height))continue;
+      const x=(r.left-bounds.left)*sx,y=(r.top-bounds.top)*sy,
+        w=r.width*sx,h=r.height*sy;
+      const dist=Math.abs(x+w*.5-rodX)/W;
+      const strength=lightWave(since,.036+.052*dist+.03*y/H);
+      if(strength<.015)continue;
+      ctx.globalAlpha=strength*.74*(1-.38*dist);
+      try{ctx.drawImage(litRoof(img),x,y,w,h);}catch(e){if(e.name!=='SecurityError')throw e;}
+    }
+    ctx.restore();
+  }
+  function sparks(ctx,since,{rod}){
+    if(since<.052||since>.29)return;
+    const q=(since-.052)/.238, [x,y]=rod;
+    const rng=random((x*163+y*977)|0);
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(let n=0;n<5;n++){
+      const dx=(rng()-.5)*13,dy=-3.3-rng()*6.4;
+      const pX=x+dx*q,pY=y+dy*q+10*q*q;
+      const a=(1-q)*(1-q)*(.34+rng()*.51);
+      ctx.fillStyle='rgba(185,221,255,'+a.toFixed(3)+')';
+      ctx.beginPath();ctx.ellipse(pX,pY,.61+.30*rng(),.55,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
   function draw(ctx,t,width,height,app) {
     if (!width || !height || !Number.isFinite(t)) return;
     const owner=app||ctx;
@@ -162,7 +297,10 @@
       state={t,start:2.27,next:2.27,flash:-10,strike:null,count:0};
       states.set(owner,state);
     }
-    state.t=t;
+    state.t=t;state.app=app;lastWeather=state;
+    if(!state.ground&&!reduced?.matches && app?.querySelector){
+      try{state.ground=groundMaps(app.querySelector('#base'));}catch(e){if(e.name!=='SecurityError')throw e;}
+    }
     if(t>=state.next){
       const index=state.count%rods.length;
       state.flash=t;state.strike=buildStrike(index,0x913b745e + state.count*2777);
@@ -175,8 +313,12 @@
     ctx.save();
     ctx.setTransform(width/W,0,0,height/H,0,0);
     ctx.clearRect(0,0,W,H);
+    if(!reduced?.matches)reflectGround(ctx,since,state,app);
     rain(ctx,t,light);
-    if(state.strike && since<1.17)electric(ctx,state.strike,since);
+    if(state.strike && since<1.17){
+      electric(ctx,state.strike,since);
+      if(!reduced?.matches)sparks(ctx,since,state.strike);
+    }
     ctx.restore();
   }
   globalThis.FulmineTempesta=Object.freeze({draw,foreground});

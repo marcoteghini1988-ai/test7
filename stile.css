@@ -173,3 +173,29 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 /* A very short landscape map brings the paved stops close together.
    Shrink their hit bounds here only, so one challenger can't block another. */
 @media(max-height:500px){.persona{margin:-15.64px 0 0 -12.5px;width:25px;height:23px}}
+
+/* True 3D map and portrait. The same buttons remain the touch/keyboard targets. */
+#figure-citta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[data-scena]:not([data-scena=citta]) #figure-citta{display:none}
+[data-abitanti3d] #abitanti{visibility:hidden}
+.persona[data-modelo="3d"] img{opacity:0}
+.area-figura{position:absolute;left:50%;bottom:calc(32% - 1px);width:clamp(20px,calc(var(--stat)*.53dvh),32px);height:calc(var(--stat)*1dvh);transform:translateX(-50%);pointer-events:auto}
+#ritratto-3d:has(:not([hidden])){flex:none}
+#ritratto-3d:not(:has(:not([hidden]))){display:none}
+#figura-3d{display:block;width:94px;height:118px;border-radius:5px;border:1px solid #c0a27a94;background:radial-gradient(ellipse at 50% 42%,#40535d,#162a37 78%);object-fit:contain}
+#orienta-figura{margin-top:5px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 7px;pointer-events:auto}
+#orienta-figura label{font-size:11px;color:#eddfc5;grid-column:1}
+#gira-figura{accent-color:#e5c28c;grid-column:1;width:min(124px,29vw);margin:0;min-height:26px}
+#zoom-figura{grid-column:2;grid-row:1/3;min-height:34px;background:#1a3040;color:#ffe9bf;font-size:10px;padding:4px 6px}
+#zoom-figura[aria-pressed=true]{background:#e8c591;color:#132739}
+@media(min-width:650px){#figura-3d{width:128px;height:159px}}
+@media(max-height:500px){
+ #figura-3d{width:57px;height:72px}
+ #azioni-pannello:has(#figura-3d:not([hidden])){padding-top:12px}
+ .persona[data-incontro="6"] .stemma-sfida{left:calc(50% - 9px)}
+ .persona[data-incontro="7"] .stemma-sfida{left:calc(50% + 8px)}
+}
+@media(max-height:500px){
+ .persona[data-incontro="1"] .stemma-sfida{left:calc(50% - 13px)}
+ .persona[data-incontro="4"] .stemma-sfida{left:calc(50% + 10px)}
+}

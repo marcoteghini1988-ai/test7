@@ -5,6 +5,11 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "test": "node --test regole.test.cjs"
+    "test": "node --test regole.test.cjs",
+    "build:personaggi": "esbuild src3d/personaggi3d.mjs --bundle --format=iife --minify --outfile=personaggi3d.js --legal-comments=linked"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "three": "0.183.2"
   }
 }
