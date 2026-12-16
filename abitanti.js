@@ -6,9 +6,9 @@
  const name='abitanti-artigiani.webp';
  const lanternGlass=[[47,40],[46.5,40],[46,39],[45.5,38.5],[45,37],[44.5,36.5]];
  const locals=[
-   {job:'riparazione-rame',base:[287,278],size:27,offset:1.04,period:7.8,
+   {job:'riparazione-rame',base:[287,278],size:30.51,offset:1.04,period:7.8,
     score:[[.48,0],[.12,1],[.22,2],[.13,3],[.22,4],[.45,5],[.18,4],[.22,5],[.22,4],[.86,5],[.21,4],[.20,3],[.21,2],[.17,1],[1.38,0]]},
-   {job:'controllo-lanterna',base:[276,754],size:32,offset:.34,period:10.1,
+   {job:'controllo-lanterna',base:[276,754],size:36.16,offset:.34,period:10.1,
     score:[[1.63,0],[.23,1],[.25,2],[.21,3],[.27,4],[1.22,5],[.55,4],[.87,5],[.50,4],[.30,3],[.29,2],[.21,1],[.84,0]]}
  ];
  function create(container){

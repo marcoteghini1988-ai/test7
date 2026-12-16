@@ -47,7 +47,7 @@ const avatar=i=>art('avatar-'+String(i+1).padStart(2,'0')+'.webp');
 apriRegistro.onclick=()=>registro.showModal();
 registro.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
 people.forEach(([nome,x,y,altezza,posto],i)=>{
- const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza);coords(bt,{x,y});
+ const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+(i+1)+': '+nome);bt.style.setProperty('--stat',altezza*1.13);coords(bt,{x,y});
  const f=document.createElement('img');f.alt='';f.src=avatar(i);
  const stemma=document.createElement('span');stemma.className='stemma-sfida';stemma.setAttribute('aria-hidden','true');stemma.innerHTML='<svg class="icona-sfida" viewBox="0 0 16 16" aria-hidden="true"><use href="#lame"></use></svg><span class="numero-sfida">'+(i+1)+'</span>';
  bt.append(f,stemma);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
