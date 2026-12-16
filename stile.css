@@ -159,3 +159,6 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 #abitanti{position:absolute;inset:0;z-index:5;pointer-events:none}
 #personaggi{z-index:6}
 [data-scena]:not([data-scena=citta]) #abitanti{display:none}
+/* A very short landscape map brings the paved stops close together.
+   Shrink their hit bounds here only, so one challenger can't block another. */
+@media(max-height:500px){.persona{width:25px;height:23px}}
