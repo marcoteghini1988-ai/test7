@@ -18,10 +18,9 @@ Shop e officina mantengono le funzioni previste per carte e macchine di Fuoco, m
 - `QA_URL=http://127.0.0.1:4173/ node controllo-browser.cjs`: percorso in Chromium con Playwright installato (facoltativi `PLAYWRIGHT`, `CHROMIUM` e `QA_DIR`).
 - `node standalone.cjs`: genera una copia HTML offline senza dipendenze esterne.
 
-## Città viva
-- Il torrente e le cascate muovono la texture dell’acqua dentro le sponde, non tratti o simboli sovrapposti. La schiuma segue la corrente, con accelerazioni nei salti.
-- La vegetazione risponde al vento: chiome, rami con foglie e ciuffi di fiori oscillano a ritmi diversi; tronchi, sponde e strutture restano fermi.
-- Le nuvole della scena scorrono e cambiano forma. Pioggia e lampi ramificati sono separati dal fondale: non ci sono fulmini permanenti dipinti nel cielo.
-- Il tasto “Audio no” attiva acqua, fronde, vento, pioggia, tuoni e i segnali degli edifici. L’audio parte solo al tocco. Aspetto e interazioni dei sei edifici restano indipendenti dal meteo.
-- Il sito rispetta il moto ridotto e sospende l’animazione quando non visibile.
-- `QA_URL=file:///…/Citta-Fulmine-tempesta-naturale.html node controllo-natura.cjs` controlla il movimento dei pixel nei materiali, le parti ferme, l’audio e il moto ridotto. Richiede Playwright e pngjs.
+## Città viva: livelli separati
+- Il torrente e le cascate mantengono la stessa corrente e lo stesso movimento della schiuma della versione precedente. Nessuna modifica al percorso o alla velocità dell’acqua.
+- Alberi, rametti e fiori sono ritagli nitidi su livelli a parte, con punti fermi alla base e oscillazioni proprie. Non si deforma più la fotografia della vegetazione.
+- Le nuvole sono masse distinte che si spostano sul fondo, dietro le scariche, senza ondulare tutto il cielo. Fulmini e pioggia sono su un altro livello.
+- I sei edifici e le azioni restano ancorati alla mappa. Audio su richiesta e moto ridotto di sistema sono invariati.
+- `QA_URL=file:///…/Citta-Fulmine-animazione-a-livelli.html node controllo-strati.cjs` controlla livelli separati, telefono/desktop e moto ridotto. `OLD_WATER` (facoltativo) indica il file del motore della versione precedente per confrontare la corrente. Richiede Playwright e pngjs.

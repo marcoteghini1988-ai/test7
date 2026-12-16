@@ -1,13 +1,5 @@
-/*
- * Motion atlas for the two Fulmine plates, in the coordinates of the painted
- * landscape, not of a particular display. All visible colour comes from the
- * source artwork. There are no drawn waves, particles, dashes or new leaves.
- *
- * Each pixel stores a local transport vector, material class and a soft
- * coverage value. We sample two staggered versions of moving water / clouds:
- * when either flow field wraps its contribution is zero. This preserves the
- * direction through the bends without sliding the rocks along with the water.
- */
+/* Transport atlas for water only. Plants and clouds have their own physical
+ * layers; the accepted current and foam transport are intentionally unchanged. */
 (() => {
  'use strict';
  const TAU=Math.PI*2;
@@ -17,39 +9,12 @@
  const BASE=[550,979], WIDE=[980,551];
  function atlas(wide){
   const [w,h]=wide?WIDE:BASE;
-  const plate=document.createElement('canvas'); plate.width=w;plate.height=h;
-  const c=plate.getContext('2d',{willReadFrequently:true});
   // R,G: motion range [-32,+31.75]; B: material; A: transport depth.
   const data=new Uint8Array(w*h*4);
   function put(x,y,m,u,v,k){
     const p=(y*w+x)*4;
     data[p]=Math.round(128+4*u);data[p+1]=Math.round(128+4*v);
     data[p+2]=m;data[p+3]=Math.round(255*clamp(k));
-  }
-  // Stroke is never rendered: this is an invisible, feathered stencil.
-  function region(m,path,amount,soft,dx,dy){
-    c.clearRect(0,0,w,h);c.fillStyle='#fff';c.fill(new Path2D(path));
-    const mask=c.getImageData(0,0,w,h).data;
-    const tmp=new Uint8Array(w*h), r=soft, size=2*r+1;
-    for(let y=0;y<h;y++){
-      let total=0;const offset=y*w;
-      for(let x=-r;x<=r;x++)total+=mask[4*(offset+Math.max(0,x))+3];
-      for(let x=0;x<w;x++){
-        tmp[offset+x]=Math.round(total/size);
-        total+=mask[4*(offset+Math.min(w-1,x+r+1))+3]-mask[4*(offset+Math.max(0,x-r))+3];
-      }
-    }
-    for(let x=0;x<w;x++){
-      let total=0;for(let y=-r;y<=r;y++)total+=tmp[x+Math.max(0,y)*w];
-      for(let y=0;y<h;y++){
-        const s=total/(size*255);
-        if(s>.08){
-          const k=smooth((s-.08)/.88)*amount;
-          put(x,y,m,dx,dy,k);
-        }
-        total+=tmp[x+Math.min(h-1,y+r+1)*w]-tmp[x+Math.max(0,y-r)*w];
-      }
-    }
   }
   // Variable-width channels, composed as a continuous, spatially varying
   // velocity field. Radius is measured from the local centre of the current.
@@ -73,13 +38,6 @@
     }
   }
   if(!wide){
-    region(CLOUD,'M27 0H550V88L498 111L478 91L465 49L451 97L422 110L405 81L391 125L371 131L355 78L344 124L295 112L269 132L246 94L235 82L218 107L178 111L160 81L146 115L74 96Z',.90,7,30,1);
-    region(CLOUD,'M104 116Q151 122 199 140T320 143L401 124L454 129L494 130L460 157L430 176L349 172L309 187L234 166L187 166Z',.75,7,20,-1);
-    // Foliage and flowers are separate materials: branches carry a broad wind
-    // wave; blossom heads follow it with a much faster, lower-amplitude flutter.
-    region(TREE,'M0 0H25L32 32L45 62L69 92L66 104L94 128L72 133L100 168L70 159L57 198L14 181L0 219Z M85 137L107 141L112 113L129 161L145 135L157 159L183 143L204 170L214 149L241 182L263 168L270 193L209 198L162 183L115 175Z M550 111L525 131L511 155L503 148L489 169L470 163L446 188L468 183L444 205L494 211L500 234L517 243L537 282L550 277Z',1,3,3.8,1.05);
-    region(TREE,'M0 214L28 238L38 266L49 279L11 301L33 325L54 349L43 365L6 357L0 381Z M550 310L521 316L525 361L505 391L531 403L550 469Z M0 691L38 699L66 722L81 756L39 753L58 787L28 782L62 822L46 835L58 875L83 907L47 910L46 941L85 946L44 979H0Z M550 556L533 576L544 619L519 666L546 671L550 672Z M550 722L535 739L543 768L524 780L550 792Z M300 727L349 695L372 711L351 733L309 749Z',.98,3,3.4,1.05);
-    region(PETAL,'M0 183L21 210L45 218L65 243L44 276L13 251L0 292Z M27 313L72 331L154 329L170 315L199 328L180 343L117 354L43 363L24 348Z M0 363L27 373L47 407L68 421L36 443L14 456L0 478Z M0 487L36 475L97 464L111 465L85 478L39 487L0 502Z M0 539L20 537L45 528L58 563L7 585L0 589Z M0 623L44 654L45 677L17 688L0 681Z M85 713L149 708L189 728L203 765L190 784L127 756L80 749Z M131 774L179 777L184 798L161 818L141 802Z M92 829L166 835L168 859L153 872L118 884L99 864Z M60 876L117 883L151 897L132 930L54 917Z M306 806L350 824L340 864L321 849Z M331 872L389 869L405 911L372 926L322 902Z M354 946L411 930L454 953L461 979H376Z M377 612L463 615L471 643L384 636Z M549 497L550 536L531 543L511 526Z M550 382L552 423L518 409L515 393Z M530 298L504 293L479 278L436 283L422 258L479 241L485 223L509 234Z M144 290L180 302L202 306L205 321L151 315Z M255 180L314 179L304 201L255 206Z',1,3,2.7,.8);
     // The bridge itself is not in this map: both sections stop at its abutments.
     stream(7,[[465,212,3],[459,225,5],[451,236,4],[425,240,4],[422,254,5],[418,266,5]]);
     stream(8,[[550,296,6],[526,306,5],[520,321,7],[512,334,6],[494,337,5],[487,351,7]]);
@@ -95,9 +53,6 @@
     stream(9,[[458,886,5],[452,895,8],[465,900,6],[479,900,8],[506,911,8],[527,915,7]]);
     stream(11,[[537,933,7],[543,948,9],[540,961,12],[551,974,13]]);
   }else{
-    region(CLOUD,'M0 0H979V61L936 26L910 54L888 45L850 69L828 66L785 82L765 62L731 86L679 85L616 48L593 56L500 48L397 55L304 52L195 66L144 61L63 75L0 71Z',.93,5,21,1);
-    region(TREE,'M0 0H240L202 37L126 40L153 65L63 65L100 108L53 114L41 153L86 166L78 205L0 216Z M236 117L254 60L283 56L314 0L358 37L348 84L365 137L349 184L298 201L269 185Z M680 84L728 135L753 169L779 161L777 202L747 229L767 274L722 301L687 272L686 229L645 209Z M970 19L946 63L878 77L814 113L778 131L747 89L683 78L696 116L738 179L802 183L834 142L871 123L918 100L925 184L945 206L980 194Z M894 179L922 149L965 205L980 235L958 252L893 244L877 216Z M0 295L42 317L112 347L109 408L140 427L81 462L66 513L0 477Z M270 436L329 429L350 454L336 528L276 542L262 482Z M790 548L807 486L875 480L921 527L954 551Z',1,3,3.9,1.1);
-    region(PETAL,'M10 217L158 253L110 308L18 287Z M125 342L260 389L275 421L225 412L184 383L112 388Z M108 414L229 436L285 472L257 515L161 481L96 456Z M235 257L329 302L348 338L280 339L246 316Z M751 472L784 415L827 420L860 399L929 383L961 325L980 338V537L934 513L874 477L845 487Z M826 328L888 317L955 301L944 341L862 384L817 373Z M751 278L793 279L812 303L780 323L755 305Z M740 368L764 368L787 401L724 437L713 423Z',1,3,3.1,.85);
     stream(9,[[875,131,8],[865,148,10],[858,166,11],[843,177,6],[826,184,6],[814,187,4]]);
     stream(10,[[814,187,6],[803,196,10],[801,214,11],[793,230,12],[784,239,8],[806,246,7],[829,248,5]]);
     stream(10,[[824,247,5],[838,259,10],[838,280,14],[833,299,11],[813,304,6],[791,309,8],[776,321,6]]);
