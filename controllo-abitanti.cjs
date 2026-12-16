@@ -15,7 +15,7 @@ fs.mkdirSync(out,{recursive:true});
   await page.waitForFunction(()=>[...document.querySelectorAll('.persona img')].every(e=>e.complete&&e.naturalWidth));
   assert.equal(await challenge.count(),9);
   const shapes=await challenge.evaluateAll(x=>x.map(n=>{const img=n.querySelector('img'),t=n.getBoundingClientRect(),a=img.getBoundingClientRect();return {t:t.toJSON(),a:a.toJSON(),posto:n.dataset.posto};}));
-  assert(shapes.every(s=>s.t.width>=(height>500?40:24.9)&&s.t.height>=(height>500?38:22.9)&&s.a.height<.033*height&&s.posto));
+  assert(shapes.every(s=>s.t.width>=(height>500?40:24.9)&&s.t.height>=(height>500?38:22.9)&&s.a.height>=.027*height&&s.a.height<.052*height&&s.posto));
   assert(shapes[0].a.height>shapes[8].a.height*1.35);
   await page.locator('#apri-sfidanti').click();
   assert.equal(await page.locator('#registro-sfidanti[open] .riga-sfida').count(),9);
@@ -24,7 +24,7 @@ fs.mkdirSync(out,{recursive:true});
   assert(await page.locator('#ritratto-sfidante').isVisible());
   await page.getByRole('button',{name:'Chiudi',exact:true}).filter({visible:true}).click();
   for(let i=1;i<=9;i++){
-   const ob=page.locator('[data-incontro="'+i+'"] '+(i%2===1?'.stemma-sfida':'img')), b=await ob.boundingBox();
+   const ob=page.locator('[data-incontro="'+i+'"] '+(i%2===1?'.stemma-sfida':'.area-figura')), b=await ob.boundingBox();
    const x=b.x+b.width*.5,y=b.y+b.height*.53;
    if(touch)await page.touchscreen.tap(x,y);
    else await page.mouse.click(x,y);
