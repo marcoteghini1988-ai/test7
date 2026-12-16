@@ -4,7 +4,7 @@ const q=s=>document.querySelector(s), R=globalThis.FulmineRegole;
 const art=k=>globalThis.__SIX_ART__?.[k]||'./art/'+k;
 const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),menu=q('#azioni-pannello'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
 const B={
- centrale:{nome:'Centrale di Fulmine',x:84,y:54.3,w:17.2,info:'Alimenta la Cripta della Home attraverso il Condotto di Fulmine.'},
+ centrale:{nome:'Centrale di Fulmine',x:67.8,y:24.1,w:12.5,info:'Sulla terrazza alta, lungo il sentiero di cresta. Alimenta la Cripta attraverso il Condotto di Fulmine.'},
  torre:{nome:'Torre d’osservazione',x:24,y:27.6,w:17,info:'Sulla terrazza alta. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fuoco compatibili, in crediti Fulmine.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti e miglioramenti per le carte Fuoco, in crediti Fulmine.'},
@@ -112,7 +112,7 @@ function allineaCondotto(){
  const b=B.centrale, rel=.885, assetH=im.offsetHeight/base.height*979;
  // Anchor at the painted connector, not at the image centre or the viewport.
  const px=b.x*5.5, py=b.y*9.79-assetH*(1-rel);
- const d='M '+px+' '+py+' C '+(px+1)+' '+(py+13)+' 475 534 489 533 C 506 532 512 514 526 510 L 557 499';
+ const d=`M ${px} ${py} C ${px-1} ${py+5} 371 238 384 239 L 408 237 Q 421 236 432 232 L 464 218 Q 472 214 485 214 L 515 206 Q 530 201 558 198`;
  for(const id of ['traccia','rame','alone','nucleo','flusso'])q('#condotto-'+id).setAttribute('d',d);
 }
 buildingEls.get('centrale').addEventListener('load',allineaCondotto);

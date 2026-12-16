@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="979" viewBox="0 0 550 979" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="losa" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#857561"/><stop offset=".45" stop-color="#756a5b"/><stop offset="1" stop-color="#b39d81"/></linearGradient>
+  <linearGradient id="muro" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#857057"/><stop offset="1" stop-color="#302d26"/></linearGradient>
+  <linearGradient id="via" x1="291" y1="199" x2="352" y2="231" gradientUnits="userSpaceOnUse"><stop stop-color="#ad9277" stop-opacity="0"/><stop offset=".18" stop-color="#a88e73"/><stop offset=".77" stop-color="#8f7e68"/><stop offset="1" stop-color="#a28d73"/></linearGradient>
+  <pattern id="corsi" width="20" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><path d="M0 0H20M0 4H20M6 0v4m9 0v4" stroke="#382f26" stroke-width=".66" opacity=".8"/><path d="M0 4.7H20M0 .7H20" stroke="#b19e80" opacity=".5" stroke-width=".44"/></pattern>
+  <pattern id="piastre" width="12" height="8" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.04 .72 .65 1 1)"><path d="M0 0H12M0 4H12M4 0v4m5 0v4" stroke="#42372d" stroke-width=".6" opacity=".62"/></pattern>
+  <filter id="sporca" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" seed="41" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply"/></filter>
+  <filter id="sombra"><feGaussianBlur stdDeviation="3"/></filter>
+  <path id="faccia" d="M329 223L344 214 403 207 419 212 420 224 414 234 403 240 353 247 334 243 326 236Z"/>
+  <path id="soletta" d="M328 224L339 215 354 212 402 205 413 207 421 213 415 222 403 231 355 238 336 234 327 228Z"/>
+ </defs>
+ <path d="M317 221 336 207 412 201 430 214 423 237 405 246 356 253 330 247 316 239Z" fill="#171c18" opacity=".63" filter="url(#sombra)"/>
+ <use href="#faccia" fill="url(#muro)" filter="url(#sporca)"/>
+ <use href="#faccia" fill="url(#corsi)" opacity=".84"/>
+ <use href="#soletta" fill="url(#losa)" filter="url(#sporca)"/>
+ <use href="#soletta" fill="url(#piastre)" opacity=".91"/>
+ <path d="M328 225 335 232 354 237 403 230 414 222" fill="none" stroke="#d7bb96" stroke-width="1.47" opacity=".72"/>
+ <path d="M290 203C307 202 316 205 321 209L347 225 344 233 319 218Q309 210 291 211Z" fill="url(#via)" filter="url(#sporca)"/>
+ <path d="M307 206 306 212M314 208 312 214M321 211 318 217M327 215 324 221M334 219 330 226M342 224 338 231" stroke="#504338" stroke-width=".9" opacity=".78"/>
+ <path d="M319 218 340 231 349 234" stroke="#d0b38c" stroke-width=".85" opacity=".79" fill="none"/>
+ <path d="M346 240l2-4 5 1 5 4-5 4-6-2m59-7 3-6 7-5 2 3-1 5-6 6z" fill="#565445" opacity=".85"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M428 252l13-6 7 3m31-11 13-4 6 3m25-10 9-5 5 2" stroke="#1b231f" stroke-opacity=".75" stroke-width="3.5" fill="none"/>
+  <path d="M439 229l1 17-9 5m9-14-6 10m55-34 2 21-9 4m9-12-6 10m44-33 2 19-6 4m6-11-4 8" stroke="#292b28" stroke-width="2.6" fill="none"/>
+  <path d="M439 231l1 14m49-28 2 17m38-28 2 15" stroke="#a08d73" stroke-width=".76" fill="none" opacity=".8"/>
+ </g>
+</svg>
