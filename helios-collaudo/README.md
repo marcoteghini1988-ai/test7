@@ -1,18 +1,8 @@
-# Ingresso della prova Fulmine da Helios
+# Città Fulmine · prova di rifinitura
+La Home e la pergamena di produzione sono gli artefatti originali di Eclissi Stellare a `76290c2ad35a48b22748737414c32951e19f649b`. Il gioco, il ramo main, la sua economia e i suoi salvataggi non fanno parte di questa pubblicazione.
 
-L'anteprima usa Home e pergamena di Eclissi Stellare dalla build pubblicata
-di `test7` (`main` a `76290c2ad35a48b22748737414c32951e19f649b`).
-Nessuna mappa ridisegnata. L'unico punto attivo aggiunto alla pergamena è
-l'arena I nella zona innevata, che apre Città Fulmine senza passare dalla
-vecchia schermata Campagna. Il resto della navigazione originale non è
-oggetto della prova. Produzione, salvataggi e Cripta ufficiali non cambiano.
+**Non avviare la radice di questo ramo per ricostruire il link del collaudo:** il suo ingresso storico era la vecchia Home di prova. Usa come base l’artefatto Sites v18, poi sovrapponi l’ingresso e il ponte `helios-collaudo/{index.html,collaudo-fulmine.js}` e tutto `helios-collaudo/citta/` nella cartella pubblicata `test7/fulmine/`. Aggiunte e sostituzioni di asset sono relative ad `art/`. Il gioco originale è servito da `/test7/`; l’ingresso della prova collega la pergamena di Helios all’Arena I e conserva l’iframe città per la durata della pagina.
 
-Il collaudo aggiunge `fulmine.css`, `boot.js` e `fulmine.js`
-all'ingresso della build originale. Sviluppo e pubblicazione avvengono a
-parte dal ramo ufficiale. La città è un iframe omonimo che riceve
-`?vista=citta&cornice=helios` e non ha una propria Home. La città invia
-solo lo stato del condotto e le richieste di uscita, una volta verificato
-l'iframe e la sua origine. “Mappa Home” torna alla pergamena, mentre
-“Vedi il condotto nella Home” torna alla scena di Helios e mostra il filo
-acceso sul terreno solo se la Centrale è stata restaurata. Le vittorie
-di collaudo e i crediti di prova restano simulati.
+La progressione di collaudo usa nove vittorie distinte, il boss e i crediti già esistenti, tutti simulati. Il restauro della Centrale è l’unico comando che accende il condotto da Fulmine alla Cripta. Nessun prezzo negozio, ricompensa delle botole o contenuto del sesto edificio è stato inventato.
+
+Verifiche richieste: ingresso a freddo da Helios, passaggio dalla vera mappa, interazioni nella città e ripristino; poi confronto visivo su telefono 390×827, telefono stretto 320×640, Fold 720×620 e orizzontale. Nove volti da verificare uno per uno, anche in primo piano e in profilo. Nessun rilascio del ramo main.

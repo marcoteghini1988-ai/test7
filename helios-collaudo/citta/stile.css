@@ -253,3 +253,95 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
  #apri-home,#audio{grid-row:4;align-self:stretch;justify-self:stretch;margin-top:3px;min-height:26px;font-size:9px;padding-inline:5px}
  #audio{grid-column:2}
 }
+
+/* Viste interne: il fondale è uno spazio osservabile, non il ritaglio della facciata. */
+#app[data-scena=dettaglio] .respiro{
+ background:linear-gradient(90deg,#08131bd6,#101d24b0 35%,#101d24b0 65%,#08131bd6),var(--interno-retro) center 46%/cover no-repeat;
+ filter:blur(8px);transform:scale(1.05);opacity:.85;
+}
+#app[data-scena=dettaglio] #stage{width:min(100vw,75dvh)}
+#dettaglio{overflow:hidden;background:#131f27}
+#foto-interno{object-fit:cover;object-position:50% 49%;height:100%;width:100%;transform-origin:50% 57%;transition:transform .47s cubic-bezier(.17,.65,.26,1);filter:saturate(.91)}
+#dettaglio[data-punto=sinistra] #foto-interno{transform:translate(8%,1.8%) scale(1.22)}
+#dettaglio[data-punto=destra] #foto-interno{transform:translate(-8%,1.8%) scale(1.22)}
+#dettaglio[data-punto=sigillo] #foto-interno{transform:scale(1.25)}
+#dettaglio::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07152440,transparent 25%,transparent 64%,#08131c39),radial-gradient(ellipse at 50% 48%,transparent 61%,#08121c65);pointer-events:none}
+#dettaglio[data-lingua=arena][data-aperto=true]::after{background:radial-gradient(ellipse at 50% 66%,#ffc26a26,transparent 34%),radial-gradient(ellipse at 50% 48%,transparent 61%,#08121c65)}
+[data-scena=dettaglio] #azioni-pannello{background:linear-gradient(0deg,#071524 0%,#091827f5 68%,transparent)}
+
+/* Il vetro della torre e gli strati della veduta restano nella stessa gerarchia.
+   Il diaframma non modifica il panorama e permette il movimento controllato. */
+#veduta{--mira-z:1.55}
+[data-scena=binocolo] #veduta .panorama{transform:translate(calc(50% - var(--mira-x)),calc(46% - var(--mira-y))) scale(var(--mira-z))}
+#lenti{background:none;mask-image:none;z-index:8}
+#mira-binocolo{position:absolute;z-index:9;inset:12% 0 23%;cursor:grab;touch-action:none;outline-offset:-3px}
+#mira-binocolo:active{cursor:grabbing}
+[data-scena=binocolo] #stage{touch-action:none}
+[data-scena=torre] #ottica:hover{box-shadow:0 0 16px #72adbd90;border:1px solid #9ae1f391}
+[data-scena=torre][data-torre-integra=true] #interno::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,transparent 44%,#e0c3930b 76%,#e0c39330);pointer-events:none}
+
+/* Serrature: sedi incise, chiave visibile durante la rotazione, sportelli montati a
+   filo della sala dipinta. Sotto ogni anta resta il vuoto originale del vano. */
+#serrature .serratura{top:46.5%;height:12%;width:19%;outline-offset:-2px;border-radius:49%;perspective:160px}
+#serrature .serratura:focus-visible{outline:2px solid #a9e3ed}
+#serrature .serratura:hover:not(:disabled){box-shadow:inset 0 0 0 1px #ecc79d80,0 0 20px #daa86d60}
+#serrature .serratura:disabled{border:none;box-shadow:none}
+.numero-serratura{position:absolute;bottom:-13%;left:50%;transform:translateX(-50%);color:#e4c69b;font:700 clamp(9px,2.4vw,14px)/1 Georgia;text-shadow:0 1px 3px #0e1419;pointer-events:none}
+.serratura:disabled .numero-serratura{color:#92dccb}
+.chiave-di-prova{opacity:0;position:absolute;left:2%;top:38%;width:81%;height:28%;transform-origin:75% 46%;pointer-events:none}
+.serratura[data-gira=true] .chiave-di-prova{animation:gira-chiave .34s cubic-bezier(.15,.55,.3,1) both}
+@keyframes gira-chiave{
+ 0%{opacity:0;transform:translateX(-17%) rotateZ(-20deg)}
+ 22%{opacity:1;transform:translateX(0) rotateZ(0)}
+ 80%{opacity:1;transform:translateX(0) rotateZ(68deg) rotateY(20deg)}
+ 100%{opacity:0;transform:translateX(0) rotateZ(72deg)}
+}
+#serrature .botola{
+ top:66.7%;height:3.85%;left:var(--sx);width:var(--aw);perspective:180px;overflow:visible;isolation:auto;transform-style:preserve-3d;
+}
+#serrature .botola:nth-child(1){--sx:12.5%;--aw:21.1%;--forma:polygon(23% 0,100% 0,88% 100%,0 100%)}
+#serrature .botola:nth-child(2){--sx:40.45%;--aw:19.2%;--forma:polygon(11% 0,89% 0,100% 100%,0 100%)}
+#serrature .botola:nth-child(3){--sx:66.15%;--aw:21.75%;--forma:polygon(0 0,78% 0,100% 100%,12% 100%)}
+#serrature .botola::before{display:none}
+.botola-coperchio{
+ position:absolute;inset:0;clip-path:var(--forma);transform-origin:center top;transform-style:preserve-3d;will-change:transform;
+ background:repeating-linear-gradient(90deg,transparent 0 16%,#c6a57928 17% 18%,#16141548 19% 20%),linear-gradient(180deg,#7a624b 0%,#3e3931 57%,#282926 92%,#a0825d 96%);
+ box-shadow:inset 0 0 0 1px #a88762,inset 0 -3px 4px #0d1114,inset 0 0 12px #a37a4c33;
+ transition:transform .6s cubic-bezier(.16,.76,.25,.98);
+}
+.botola-coperchio::before,.botola-coperchio::after{
+ content:'';position:absolute;top:3%;height:15%;width:17%;background:linear-gradient(180deg,#b1906b,#51483b);box-shadow:0 1px 2px #15181b;
+}
+.botola-coperchio::before{left:23%}.botola-coperchio::after{right:23%}
+.botola-coperchio i{
+ position:absolute;left:11%;right:11%;height:1px;background:#1a1b1b8c;box-shadow:0 1px #b28c5a35;
+}
+.botola-coperchio i:nth-child(1){top:26%}.botola-coperchio i:nth-child(2){top:42%}.botola-coperchio i:nth-child(3){top:75%}
+.botola-coperchio span{position:absolute;left:44%;bottom:16%;width:12%;height:20%;border:1px solid #bc9e70;border-bottom-color:#403728;border-radius:40%;box-shadow:0 1px 2px #17130e}
+#serrature .botola[data-aperta=true] .botola-coperchio{transform:rotateX(-102deg);filter:brightness(.65)}
+.botola-esito{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+:is(.impianto[data-impianto=serrature],.ritratto svg) .foro-serratura{fill:#151413;stroke:#ad7842;stroke-width:1.6;paint-order:stroke;filter:drop-shadow(0 1px 1px #18121a)}
+@media(prefers-reduced-motion:reduce){.botola-coperchio,#foto-interno{transition:none!important}.chiave-di-prova{animation:none!important}}
+[data-impianto=serrature] .bagliore-elettrico{stroke-width:6;opacity:.46}
+[data-impianto=serrature] .impulso{stroke-width:2.5;opacity:.7}
+
+/* Nel Fold anche le fasce laterali appartengono alla sala, non al panorama esterno. */
+#app[data-scena=serrature] .respiro{
+ background:linear-gradient(90deg,#09131bd6,#19242a7f 35%,#19242a7f 65%,#09131bd6),var(--camera-url,url('./art/sala-serrature.webp')) center 53%/cover no-repeat;
+ filter:blur(8px) brightness(.74);transform:scale(1.05);
+}
+#app[data-scena=torre] .respiro{
+ background:linear-gradient(90deg,#09131bc7,#14242b34 35%,#14242b34 65%,#09131bc7),url('./art/sala-torre.webp') center 53%/cover no-repeat #14242b;
+ filter:blur(9px) brightness(.7);transform:scale(1.05);
+}
+#app[data-scena=binocolo] .respiro{background:#07121d}
+@media(min-aspect-ratio:3/4){
+ [data-scena=serrature] #stage,[data-scena=torre] #stage,[data-scena=dettaglio] #stage{
+ mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+ }
+}
+.caricamento-interno{display:none;position:absolute;z-index:2;left:50%;top:48%;color:#e7ceb1;transform:translate(-50%,-50%);white-space:nowrap;font:650 13px system-ui}
+#dettaglio:is([data-pronto=attesa],[data-pronto=errore]) .caricamento-interno{display:block}
+#dettaglio[data-pronto=attesa] .caricamento-interno{animation:appare-fondale 1ms .33s both}
+@keyframes appare-fondale{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#dettaglio[data-pronto=attesa] .caricamento-interno{animation:none}}

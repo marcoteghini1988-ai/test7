@@ -7,6 +7,7 @@
   'use strict';
   const W = 550, H = 979;
   const rods = [[237,88],[355,102],[465,64]];
+  const distant = [[239,334],[439,343],[525,329]];
   const starts = [[294,6],[312,0],[505,-8]];
   const states = new WeakMap();
   const bounded = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -35,15 +36,17 @@
     const points=channel(a,b,depth,rough,rng);
     points.push(b); return points;
   }
-  function buildStrike(index, seed) {
-    const rng=random(seed), rod=rods[index], base=starts[index];
+  function buildStrike(index, seed, tower, count) {
+    const rng=random(seed), rod=(tower?distant:rods)[index];
+    const base=tower?[rod[0]-(index===0?-1:1)*(70+rng()*106),95+rng()*97]
+                    :count%2?[rod[0]-(index===0?-1:1)*(103+rng()*60),9+rng()*31]:starts[index];
     const origin=[base[0]+(rng()-.5)*70,base[1]+(rng()-.5)*15];
-    const trunk=arc(origin,rod,6,36+24*rng(),rng);
+    const trunk=arc(origin,rod,6,(tower?71:36)+24*rng(),rng);
     const forks=[];
     for (let i=0;i<5;i++){
       const n=Math.floor(8+i*8+rng()*6), a=trunk[n];
       const side=i%2===0?-1:1;
-      const end=[bounded(a[0]+side*(38+rng()*49),2,W-2), Math.max(-13,a[1]-(i>1?12:21)-rng()*29)];
+      const end=[bounded(a[0]+side*(38+rng()*49),2,W-2), bounded(a[1]+(i%3?-1:1)*(18+rng()*38),0,rod[1]-11)];
       const points=arc(a,end,5,20+rng()*16,rng);
       forks.push([points,.55+rng()*.62]);
       if(i!==4){
@@ -73,7 +76,7 @@
     weatherRand()*(W+256),weatherRand()*H,weatherRand(),weatherRand(),weatherRand()
   ]);
   const vicinoRand=random(0xd94e0071);
-  const closeDrops=Array.from({length:154},()=>[
+  const closeDrops=Array.from({length:177},()=>[
     vicinoRand()*(W+315),vicinoRand()*H,vicinoRand(),vicinoRand(),vicinoRand()
   ]);
   let raindrop;
@@ -88,27 +91,28 @@
     c.fillStyle=light;c.fillRect(-1.6,-1.2,3.2,2.4);c.restore();
     return (raindrop=bitmap);
   }
-  function rain(ctx,t,flash) {
-    const blow=23+12*Math.sin(t*.51)+6*Math.sin(t*.97);
+  function rain(ctx,t,flash,tower=false) {
+    const blow=13*t+12*Math.sin(t*.51)+6*Math.sin(t*.97);
     // Air perspective: distant rainfall softly lowers contrast, but is not a grey film.
     const center=292+82*Math.sin(t*.096);
     ctx.save();ctx.translate(center,144);ctx.rotate(.20);
-    const veil=ctx.createLinearGradient(-177,0,177,0);
-    veil.addColorStop(0,'rgba(151,187,209,0)');veil.addColorStop(.45,'rgba(151,187,209,.076)');
-    veil.addColorStop(.68,'rgba(140,179,203,.048)');veil.addColorStop(1,'rgba(151,187,209,0)');
+    ctx.scale(1,.76);
+    const veil=ctx.createRadialGradient(0,0,0,0,0,177);
+    veil.addColorStop(0,'rgba(151,187,209,.086)');
+    veil.addColorStop(.6,'rgba(140,179,203,.048)');veil.addColorStop(1,'rgba(151,187,209,0)');
     ctx.fillStyle=veil;ctx.globalAlpha=.62+.24*Math.sin(t*.23)+flash*.24;
-    ctx.fillRect(-177,-117,354,215);ctx.restore();
+    ctx.fillRect(-177,-177,354,354);ctx.restore();
     const tex=sprite();
     ctx.save();
     // Draw in wind-aligned axes to avoid rotating each particle per frame.
-    ctx.transform(1,0,-.235 - .028*Math.sin(t*.8),1,0,0);
+    ctx.transform(1,0,-.235 - .035*Math.sin(t*.66),1,0,0);
     for(const [x0,y0,depth,phase,light] of drops){
       const speed=190+depth*415;
       const y=mod(y0+t*speed,H+30)-15;
-      const x=mod(x0+t*blow+phase*57,W+256);
+      const x=mod(x0+blow+phase*57,W+256);
       const pulse=.70+.30*Math.sin(phase*6+t*3.1+y*.032);
       const r=.90+depth*2.60, l=6.5+depth*depth*20.8;
-      ctx.globalAlpha=(.25+light*.35)*(depth*.44+.66)*pulse*(y<300?1.18:1)*(1+flash*.45);
+      ctx.globalAlpha=Math.min(1,(.33+light*.43)*(depth*.44+.66)*pulse*(tower?.69:y<300?1.18:1)*(1+flash*.45));
       ctx.drawImage(tex,x-r*.5,y-l*.5,r,l);
     }
     ctx.restore();
@@ -122,24 +126,29 @@
     ctx.clearRect(0,0,W,H);
     const state=(app&&states.get(app))||lastWeather;
     if(state&&!reduced?.matches)illuminateRoofs(ctx,t,state,app||state.app);
+    roofDrops(ctx,t,app,state);
     ctx.transform(1,0,-.26-.043*gust,1,0,0);
     for(const [x0,y0,depth,phase,light] of closeDrops){
       const y=mod(y0+t*(540+depth*330),H+72)-36;
       const x=mod(x0+drift,W+315);
       const sheet=.76+.24*Math.cos((x-y*.14)/108+t*.58+phase*.75);
-      const r=2.8+1.65*depth, length=28+depth*25;
-      ctx.globalAlpha=(.50+light*.37)*sheet*(.86+.14*Math.sin(y*.026+phase*6.28));
+      const r=2.82+1.39*depth, length=26+depth*22;
+      ctx.globalAlpha=Math.min(1,(.54+light*.37)*sheet*(.88+.12*Math.sin(y*.026+phase*6.28))*(1+.35*lightWave(t-(state?.flash??-10),.04)));
       ctx.drawImage(tex,x-r*.5,y-length*.5,r,length);
     }
     ctx.restore();
   }
   function electric(ctx,strike,t) {
-    const pulse=t<.045?t/.045:t<.13?1:Math.exp(-(t-.13)*3.65);
+    const peak=.136+.057*Math.abs(Math.sin(strike.origin[0]));
+    const pulse=t<.046?t/.046:t<peak?1:Math.exp(-(t-peak)*3.75);
     if(pulse<.022)return;
     const limit=bounded(t/.039,.09,1);
     ctx.save();ctx.globalCompositeOperation='screen';
     const {origin,rod,trunk,forks}=strike;
-    haze(ctx,mix(origin[0],rod[0],.25),Math.max(14,origin[1]+7),155,pulse*.43);
+    haze(ctx,mix(origin[0],rod[0],.25),Math.max(14,origin[1]+7),170,pulse*.53);
+    // Cold sheet of light spreads along the cloud shelf before fading.
+    ctx.save();ctx.translate(origin[0],origin[1]+19);ctx.scale(1,.38);
+    haze(ctx,-36*t,0,211+t*75,pulse*.42);ctx.restore();
     haze(ctx,mix(origin[0],rod[0],.67),mix(origin[1],rod[1],.62),80,pulse*.34);
     if(limit>.91)haze(ctx,rod[0],rod[1],29,pulse*.49);
     ctx.lineJoin='round';ctx.lineCap='round';
@@ -289,22 +298,131 @@
     }
     ctx.restore();
   }
-  function draw(ctx,t,width,height,app) {
+  // A falling droplet has a particular impact, not an independent splash decal.
+  // These impacts use the surveyed pavers and the visible alpha edge of the
+  // *current* roof, so they also move when that building lifts or is restored.
+  const ledges=new WeakMap();
+  const rainSeed=random(0xd23e43a1);
+  const fall=Array.from({length:92},()=>[rainSeed(),rainSeed(),rainSeed(),rainSeed()]);
+  function contact(ctx,t,n,x,y,k,stone,light){
+    const [u,v,w,z]=fall[n%fall.length], cycle=.79+z*.91;
+    const age=mod(t+u*cycle,cycle)-.39;
+    if(age<-.179||age>.245)return;
+    const intensity=(.61+.28*v)*(.74+light*.24);
+    if(age<0){
+      const length=(15+w*16)*k;
+      ctx.save();ctx.translate(x,y);ctx.transform(1,0,-.26-.043*Math.sin(t*.66),1,0,0);
+      ctx.globalAlpha=intensity*smooth(-.179,-.089,age);
+      ctx.drawImage(sprite(),-1.6*k,age*687-length*.78,3.2*k,length);ctx.restore();
+      return;
+    }
+    const a=age/.245,spread=k*(3.3+2.7*w),depth=k*(2.5+3*v);
+    ctx.globalAlpha=intensity*(1-a);
+    if(stone){
+      // Narrow wet cobble ripple in foreshortening, not on the water plate.
+      ctx.strokeStyle='#c0d8e9';ctx.lineWidth=.82*k;
+      ctx.beginPath();ctx.ellipse(x,y,spread*(.25+a),k*(.3+a*1.10),0,.22,5.63);ctx.stroke();
+    }
+    ctx.fillStyle='#eef9ff';
+    for(let i=-1;i<=1;i++){
+      const rise=Math.max(0,1.05-a*(i===0?1.66:1.28))*a*5;
+      const xx=x+spread*a*(i-.24),yy=y-depth*rise*(i===0?1:.67);
+      ctx.beginPath();ctx.ellipse(xx,yy,k*(.61+.4*z),k*(.75+.48*w),i*.62,0,Math.PI*2);ctx.fill();
+    }
+  }
+  function streetDrops(ctx,t,light){
+    ctx.save();
+    for(let i=1;i<wetStone.length;i++){
+      const [x,y,a,b]=wetStone[i];
+      for(let j=0;j<3;j++){
+        const n=i*3+j,[u,v,,z]=fall[n];
+        const f=Math.floor((t+u*(.79+z*.91))/(.79+z*.91));
+        contact(ctx,t,n,x+.76*a*Math.sin(f*3.4+u*67),y+.86*b*Math.sin(f*4.9+v*88),.66+y*.00069,true,light);
+      }
+    }
+    ctx.restore();
+  }
+  function contours(img){
+    const key=img.currentSrc||img.src, old=ledges.get(img);
+    if(old?.key===key)return old.points;
+    const w=140,h=Math.round(w*img.naturalHeight/img.naturalWidth);
+    const c=bitmap(w,h).getContext('2d',{willReadFrequently:true});
+    c.drawImage(img,0,0,w,h);
+    const points=[];
+    try{
+      const data=c.getImageData(0,0,w,h).data;
+      for(let x=14;x<w-14;x+=2){
+        for(let y=0;y<h*.66;y++){
+          const a=(x+w*y)*4+3;
+          if(data[a]>190&&data[a+4*w]>180&&data[a+8*w]>180){
+            points.push([x/w,y/h]);break;
+          }
+        }
+      }
+    }catch(err){if(err.name!=='SecurityError')throw err;}
+    ledges.set(img,{key,points});return points;
+  }
+  function roofDrops(ctx,t,app,state){
+    if(!app?.querySelector||!state||reduced?.matches)return;
+    const b=ctx.canvas.getBoundingClientRect();if(!(b.width&&b.height))return;
+    const sx=W/b.width,sy=H/b.height,light=lightWave(t-state.flash,.04);
+    ctx.save();
+    let n=48;
+    for(const img of app.querySelectorAll('#strutture img.edificio')){
+      if(!img.complete||!img.naturalWidth)continue;
+      const profile=contours(img);if(profile.length<5)continue;
+      const r=img.getBoundingClientRect();
+      if(!(r.width&&r.height))continue;
+      for(let j=0;j<6;j++,n++){
+        const [u,v,,z]=fall[n%fall.length];
+        const f=Math.floor((t+u*(.79+z*.91))/(.79+z*.91));
+        const [x,y]=profile[Math.floor((j+mod(v+f*.39,1))*profile.length/6)];
+        contact(ctx,t,n,(r.left-b.left+x*r.width)*sx,(r.top-b.top+y*r.height)*sy,.82+v*.32,false,light);
+      }
+    }
+    ctx.restore();
+  }
+  function flanks(ctx,t,width,height,ratio,app){
+    const span=W*(width/height)/ratio,side=(span-W)/2;
+    ctx.save();ctx.setTransform(width/span,0,0,height/H,0,0);ctx.clearRect(0,0,span,H);
+    const state=states.get(app),since=t-state.flash;
+    const slope=.255+.038*Math.sin(t*.66);
+    // Only the two margins receive rain. The map has its own near and far layers.
+    ctx.beginPath();ctx.rect(0,0,side+20,H);ctx.rect(side+W-20,0,side+20,H);ctx.clip();
+    if(since<1.17&&state.strike){
+      haze(ctx,side+state.strike.rod[0],48,525,.43*Math.exp(-since*3.25));
+    }
+    ctx.transform(1,0,-slope,1,0,0);
+    for(let i=0,total=Math.min(1940,Math.ceil(span*.91));i<total;i++){
+      const [x0,y0,d,u,l]=drops[i%drops.length];
+      const y=mod(y0+t*(198+630*d)+i*13,H+30)-15;
+      const x=mod(x0*1.7+u*span+t*20+i*168,span+310);
+      const screen=x-y*slope;if(screen>side+21&&screen<side+W-21)continue;
+      ctx.globalAlpha=.22+l*.41;
+      ctx.drawImage(sprite(),x,y,1.2+d*2.7,7+d*29);
+    }
+    ctx.restore();
+  }
+  function draw(ctx,t,width,height,app,tower=false) {
     if (!width || !height || !Number.isFinite(t)) return;
     const owner=app||ctx;
     let state=states.get(owner);
     if(!state||t<state.t-1) {
-      state={t,start:2.27,next:2.27,flash:-10,strike:null,count:0};
+      state={t,next:t+1.8,flash:-10,strike:null,count:0,tower};
       states.set(owner,state);
     }
     state.t=t;state.app=app;lastWeather=state;
+    if(state.tower!==tower){
+      state.tower=tower;
+      if(state.strike)state.strike=buildStrike(state.index,state.seed,tower,state.count-1);
+    }
     if(!state.ground&&!reduced?.matches && app?.querySelector){
       try{state.ground=groundMaps(app.querySelector('#base'));}catch(e){if(e.name!=='SecurityError')throw e;}
     }
     if(t>=state.next){
-      const index=state.count%rods.length;
-      state.flash=t;state.strike=buildStrike(index,0x913b745e + state.count*2777);
-      state.count++; state.next=t+[8.8,11.6,7.9,10.2][(state.count-1)%4];
+      const index=state.index=[0,1,0,2,1][state.count%5];
+      state.flash=t;state.seed=0x913b745e + state.count*2777;state.strike=buildStrike(index,state.seed,tower,state.count);
+      state.count++; state.next=t+[6.1,8.2,5.4,7.6][(state.count-1)%4];
       if(app&&typeof CustomEvent==='function'){
         app.dispatchEvent(new CustomEvent('fulmine:meteo',{detail:{tipo:'tuono',variante:index}}));
       }
@@ -313,13 +431,15 @@
     ctx.save();
     ctx.setTransform(width/W,0,0,height/H,0,0);
     ctx.clearRect(0,0,W,H);
-    if(!reduced?.matches)reflectGround(ctx,since,state,app);
-    rain(ctx,t,light);
+    if(!tower&&!reduced?.matches){
+      reflectGround(ctx,since,state,app);streetDrops(ctx,t,light);
+    }
+    rain(ctx,t,light,tower);
     if(state.strike && since<1.17){
       electric(ctx,state.strike,since);
       if(!reduced?.matches)sparks(ctx,since,state.strike);
     }
     ctx.restore();
   }
-  globalThis.FulmineTempesta=Object.freeze({draw,foreground});
+  globalThis.FulmineTempesta=Object.freeze({draw,foreground,flanks});
 })();
