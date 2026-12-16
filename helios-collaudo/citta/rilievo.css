@@ -36,3 +36,7 @@
 #app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"]{transform-origin:50% 100%}
 #app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"][data-in-rilievo="true"]{transform:translateX(-50%) scale(1.035);filter:brightness(1.085) saturate(.98) drop-shadow(0 1px 2px #151b23ba)}
 #strutture .ombra[data-edificio="torre"]{display:none}
+
+/* The painted hangar already has broken ribs. Old copper outlines projected
+   beyond the ruin and appeared to float over the observatory approach on Fold. */
+#strutture .finiture[data-finitura="hangar"] :is(.incisione,.bordatura){display:none}
