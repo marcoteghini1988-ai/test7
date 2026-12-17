@@ -166,20 +166,39 @@ function useWorkshopTravel(slot,bays,go,exchange,setExchange){
   reduced.addEventListener('change',stop);
   let timer,observer;
   if(arrival==='waiting'){
-   const start=()=>setArrival('entering');
    const el=track.current.querySelector('[data-cell="'+target+'"]');
    if(!el){stop();return;}
-   const loaded=()=>{
-    const photo=el.querySelector('.workshop-room'),model=el.querySelector('.fleet3d-model-slot');
-    if(photo.naturalWidth&&(!model||model.dataset.model3d==='ready'))start();
+   const photo=el.querySelector('.workshop-room');
+   const model=el.querySelector('.fleet3d-model-slot');
+   const art=el.querySelector('.bay-machine img');
+   let cancelled=false,frame;
+   const decoded=img=>img?img.decode().catch(()=>{}):Promise.resolve();
+   // An illustration is the machine itself. Never start its travel with an
+   // empty deck. For slow 3D loads, only fall back once the art is decoded.
+   const visual=model?new Promise(resolve=>{
+    const fallback=()=>decoded(art).then(resolve);
+    const check=()=>{
+     if(model.dataset.model3d==='ready')resolve();
+     else if(model.dataset.model3d==='fallback')fallback();
+    };
+    observer=new MutationObserver(check);
+    observer.observe(model,{attributes:true,attributeFilter:['data-model3d']});
+    timer=setTimeout(fallback,1800);
+    check();
+   }):decoded(art);
+   Promise.all([decoded(photo),visual]).then(()=>{
+    if(cancelled)return;
+    // Commit a closed, stationary frame even on a memory-cache hit.
+    frame=requestAnimationFrame(()=>{
+     frame=requestAnimationFrame(()=>{if(!cancelled)setArrival('entering');});
+    });
+   });
+   return ()=>{
+    cancelled=true;cancelAnimationFrame(frame);observer?.disconnect();clearTimeout(timer);
+    reduced.removeEventListener('change',stop);
    };
-   observer=new MutationObserver(loaded);
-   observer.observe(el,{subtree:true,attributes:true,attributeFilter:['data-model3d']});
-   el.querySelector('.workshop-room').addEventListener('load',loaded,{once:true});
-   loaded();
-   timer=setTimeout(start,1800);
-   return ()=>{observer.disconnect();el.querySelector('.workshop-room')?.removeEventListener('load',loaded);clearTimeout(timer);reduced.removeEventListener('change',stop);};
   }
+
   // The shutter and deck share a timeline. Only switch the model behind closed doors.
   const deck=track.current.querySelector('[data-cell="'+target+'"] .bay-hauler');
   const finish=e=>{
@@ -273,11 +292,12 @@ function WorkshopBay({index,unit,selected,label,actions,onTap,phase}){
   <img className="workshop-room" alt="" draggable="false" src={room}/>
   {index!==0&&<div className="service-wall" aria-hidden="true"><b>0{index}</b></div>}
   <div className="rail-bed"/>
-  <div className="bay-tunnel">
+  {/* Reset both animation timelines at the hidden handoff, never on a re-render. */}
+  <div key={"gate:"+unit?.instanceId} className="bay-tunnel">
    <i/><i/>
   </div>
   <div className="bay-pit"/>
-  <div className="bay-hauler">
+  <div key={"deck:"+unit?.instanceId} className="bay-hauler">
    <div className="lift-deck"/>
    <button type="button" className="bay-machine" data-empty={!unit} data-wide={!index&&id==='N00'}
     tabIndex={selected?0:-1} aria-label={label} aria-expanded={selected&&actions} onClick={()=>selected&&onTap()}>
