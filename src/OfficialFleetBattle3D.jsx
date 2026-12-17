@@ -1,3 +1,5 @@
+import {CITY_CAMPAIGN_ROUTES,readLegacyCityHistory,resolveGravityCityBattle} from './cityCampaignRoutes.js';
+import {approvedCampaignEncounterForBattle as gravityBattleProfile} from './officialBossMotherShips.js';
 import {approvedVillageView,approvedMotherRepairStatus,approvedMotherRepairMinutes} from './overhaul/villageProgression.js';
 import {isTrailforge} from './overhaul/starterMotherData.js';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
@@ -136,7 +138,7 @@ function findMother(ships){
  const equipped=ships.loadout.map(id=>ships.cards.find(c=>c.instanceId===id)).find(Boolean);
  return equipped||available.get(selectedId)||ships.cards[0]||null;
 }
-function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId=null,escalationSeriesId=null,escalationMatchId=null}){
+function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId=null,escalationSeriesId=null,escalationMatchId=null,gravityCity=false}){
  try{
   const ships=readShipCollection(),inventory=readFleetInventory(),
    supportCollection=readSupportCollection();
@@ -144,7 +146,13 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
   if(mode==='escalation'&&!escalation)throw Error('Incontro Escalation non disponibile.');
   const owned=escalation?.mother||findMother(ships);
   if(!owned)throw new Error('Nessuna Macchina Madre posseduta.');
-  const approved=approvedEncounterId?canStartApprovedCampaignEncounter(ships,inventory,approvedEncounterId):null;
+  let approved=approvedEncounterId?canStartApprovedCampaignEncounter(ships,inventory,approvedEncounterId):null;
+  if(gravityCity){
+   const route=CITY_CAMPAIGN_ROUTES.gravita;
+   const actor=approvedEncounterId===route.guardian.bossEncounterId?'boss':route.encounters.find(e=>e.approvedId===approvedEncounterId)?.opponent;
+   const id=resolveGravityCityBattle(actor,readLegacyCityHistory(),ships);
+   approved=id&&id===approvedEncounterId?gravityBattleProfile(id,ships.approvedEncounterBestStars):null;
+  }
   if(approvedEncounterId&&!approved)throw new Error('Incontro della nuova campagna non ancora disponibile.');
   if(approved&&mode!=='campaign')throw new Error('Modalità campagna non valida.');
   if(approved&&inventory.village.pendingCampaignResults.length)throw new Error('Una battaglia terminata deve essere salvata. Torna al villaggio e riprova.');
@@ -624,10 +632,10 @@ function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,gr
 
 export default function OfficialFleetBattle3D({
  nickname='Comandante',opponentNickname='',gameMode='campaign',sectorNumber=1,displaySector='',
- bossPlanetId=null,bossSectorLevel=null,approvedEncounterId=null,escalationSeriesId=null,escalationMatchId=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false
+ bossPlanetId=null,bossSectorLevel=null,approvedEncounterId=null,escalationSeriesId=null,escalationMatchId=null,onResult,onExit,initialBattle=null,reviewCardFacePath=null,reviewAutoPlayer=false,gravityCity=false
 }){
  useCardTextLocale();
- const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId,escalationSeriesId,escalationMatchId};
+ const opts={mode:gameMode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEncounterId,escalationSeriesId,escalationMatchId,gravityCity};
  useEffect(()=>{preloadProjectileViews();},[]);
  const newSession=()=>initialBattle?{battle:releaseFleetTurnAfterEffects(
   structuredClone(initialBattle),Date.now()),error:''}:startSession(opts);

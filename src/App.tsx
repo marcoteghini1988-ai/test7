@@ -72,6 +72,9 @@ import { initDailyBounties, getForgeParams, calculateStardustOverflow, calculate
 // The original HomeScreen remains in the repository and in the pre-exploration
 // backup branch; the live home now uses the walking world.
 import HomeScreen from './ExplorationHome';
+import {cityLegacyProgress,resolveCityLegacyBattle,gravityCityProgress,resolveGravityCityBattle,nextLegacyCityPlanet} from './cityCampaignRoutes.js';
+import OfficialFleetBattle3D from './OfficialFleetBattle3D.jsx';
+const CITY_BATTLES_STAGED=import.meta.env.VITE_CITY_BATTLES!=='0';
 import ApprovedVillageHome from './overhaul/ApprovedVillageHome.jsx';
 import {playerXpThresholdForLevel as getXpThresholdForLevel} from './overhaul/progressionBalance.js';
 import PersonalLoadoutModal from './PersonalLoadoutModal';
@@ -5806,7 +5809,25 @@ function App() {
 
 
 
-    const launchSectorBattle = useCallback((planetNum, levelNum) => {
+  const cityHistory={maxPlanet:maxUnlockedPlanet,unlockedLevels,stars:campaignStars};
+  const [gravityFight,setGravityFight]=useState(null);
+  const getCityBattles=(city)=>city==='gravita'?gravityCityProgress(cityHistory,readShipCollection()):cityLegacyProgress(city,cityHistory);
+  const openCityBattle=(city,opponent)=>{
+    if(!CITY_BATTLES_STAGED||step!=='home'||selectedSectorForBriefing||gravityFight)return;
+    if(city==='gravita'){
+      const id=resolveGravityCityBattle(opponent,cityHistory,readShipCollection());
+      if(id)setGravityFight(id);
+      return;
+    }
+    const battle=resolveCityLegacyBattle(city,opponent,cityHistory);
+    if(battle)setSelectedSectorForBriefing({...battle,city,opponent});
+  };
+
+    const launchSectorBattle = useCallback((planetNum, levelNum, city = null, opponent = null) => {
+    if(city){
+      const route=resolveCityLegacyBattle(city,opponent,{maxPlanet:maxUnlockedPlanet,unlockedLevels,stars:campaignStars});
+      if(!route||route.planetNum!==planetNum||route.levelNum!==levelNum)return;
+    }
     const cost = (levelNum <= 5 ? 5 : (levelNum <= 9 ? 10 : 15));
 
     // Nessuna Carta Modulo o Mazzo Boss viene concessa entrando nel livello.
@@ -5827,11 +5848,11 @@ function App() {
     setSelectedSectorForBriefing(null);
     setGameMode('adventure');
     setPvpMeta(null);
-    setActiveAdventure({ planet: planetNum, level: levelNum, modifier, aiPower });
+    setActiveAdventure({ planet: planetNum, level: levelNum, modifier, aiPower, city });
     if (typeof playBGM === 'function') playBGM(levelNum === 10 ? 'boss' : 'battle');
         setBattleSessionId(s => s + 1);
     setStep('game');
-  }, [credits, triggerPopup]);
+  }, [credits, triggerPopup, maxUnlockedPlanet, unlockedLevels, campaignStars]);
 
 
   const handleQuickResumeRadar = useCallback(() => {
@@ -6272,7 +6293,7 @@ function App() {
           // separatamente da claimOfficialLiveVictoryRewards, su vittoria verificata.
           triggerPopup(` BOSS PIANETA ${planetNum} SCONFITTO!\nReliquia acquisita e carta Personaggio Boss ottenuta. Aggiungila al tuo mazzo!`);
 
-          const nextP = getNextCampaignPlanet(planetNum);
+          const nextP = activeAdventure.city?nextLegacyCityPlanet(planetNum):getNextCampaignPlanet(planetNum);
           if (nextP !== null) setMaxUnlockedPlanet(p => Math.max(p, nextP));
           setUnlockedLevels(prev => {
             const nextMap = { ...prev, [planetNum]: 11 };
@@ -7226,11 +7247,13 @@ function App() {
           onResult={(winner, meta) => {
             if(winner !== 'draw') handleGameEnd(winner === 'player' ? nickname : 'Avversario', meta);
           }}
-          onExit={() => setStep(gameMode === 'adventure' ? 'adv' : 'home')}
+          onExit={() => setStep(gameMode === 'adventure' && !activeAdventure?.city ? 'adv' : 'home')}
         />
       )}
 
-         {step === 'adv' && renderAdventureView()}
+         {!CITY_BATTLES_STAGED&&step === 'adv' && renderAdventureView()}
+         {gravityFight&&<OfficialFleetBattle3D key={gravityFight} nickname={nickname} gameMode="campaign"
+          approvedEncounterId={gravityFight} gravityCity onExit={()=>setGravityFight(null)}/>}
 
 
 
@@ -7251,9 +7274,11 @@ function App() {
             const currentP = socketingRelic?.planetNum || 1;
             const nextP = getNextCampaignPlanet(currentP);
             setSocketingRelic(null);
-            if (nextP !== null) setMaxUnlockedPlanet(p => Math.max(p, nextP));
-            if (nextP !== null) setExpandedPlanet(nextP);
-            setStep('adv');
+            if(!CITY_BATTLES_STAGED){
+             if (nextP !== null) setMaxUnlockedPlanet(p => Math.max(p, nextP));
+             if (nextP !== null) setExpandedPlanet(nextP);
+            }
+            setStep(CITY_BATTLES_STAGED?'home':'adv');
           }}
 
           onCollapseRift={handleCollapseRift}
@@ -7265,9 +7290,12 @@ function App() {
 
 
                     {/* HOME PRINCIPALE MODULARE */}
-      {step === 'home' && (
-        <ApprovedVillageHome onOpenProgression={()=>setShowProgression(true)} playerLevel={level} playerXp={xp} nickname={nickname} locale={lang}
-          onOpenCampaign={()=>setStep('adv')} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}
+      {(step === 'home'||(step==='game'&&gameMode==='adventure'&&activeAdventure?.city)) && (
+        <ApprovedVillageHome cityBattles={CITY_BATTLES_STAGED?getCityBattles:undefined}
+          onCityBattle={CITY_BATTLES_STAGED?openCityBattle:undefined}
+          citySuspended={Boolean(gravityFight||selectedSectorForBriefing?.city||(step==='game'&&activeAdventure?.city))}
+          outsideBattle={step==='game'||!!gravityFight} onOpenProgression={()=>setShowProgression(true)} playerLevel={level} playerXp={xp} nickname={nickname} locale={lang}
+          onOpenCampaign={CITY_BATTLES_STAGED?undefined:()=>setStep('adv')} onOpenSettings={()=>setShowSettingsModal(true)} onOpenRules={()=>setShowRulesModal(true)}
           onOpenShop={()=>{setShopOpenedFromLoadout(false);setUnifiedShopDefaultTab('decks');setShowUnifiedShop(true);}}
           modeActions={{normal:()=>setShowPvPChannelModal(true),wagers:()=>setPendingBetTier(1)}}/>
       )}
@@ -7285,7 +7313,7 @@ function App() {
           scannerSeconds={scannerSeconds}
           diamonds={diamonds}
           onBuyScannerRefill={handleBuyScannerRefill}
-          onLaunch={() => launchSectorBattle(selectedSectorForBriefing.planetNum, selectedSectorForBriefing.levelNum)}
+          onLaunch={() => launchSectorBattle(selectedSectorForBriefing.planetNum,selectedSectorForBriefing.levelNum,selectedSectorForBriefing.city,selectedSectorForBriefing.opponent)}
           onClose={() => setSelectedSectorForBriefing(null)}
         />
       )}

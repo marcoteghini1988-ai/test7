@@ -18,6 +18,13 @@
  const artRoot=/^https:\/\/raw\.githubusercontent\.com\/marcoteghini1988-ai\/test7\/[a-f0-9]{40}\/public\/campagna\/citta\/$/.test(rawArt||'')?rawArt:'';
  let cfg, eco, slug, demo, chosen=null, room=null, lastFocus=null, noticeTimer=0;
  const wins=new Set(), restored=new Set(), trialLocks=new Map();
+ const ponte=window.CampagnaPonte;
+ let sessionBossReward=false;const sessionWins=new Set();
+ function creditLocalCampaign(){
+   if(!ponte?.active||!eco)return;
+   for(const id of wins)if(!sessionWins.has(id)){sessionWins.add(id);if(demo.encounterReward)eco.credit(demo.encounterReward);}
+   if(wonBoss&&!sessionBossReward){sessionBossReward=true;eco.credit(demo.bossReward);}
+ }
  let wonBoss=false;
  const buildings=new Map(), people=new Map(), rosterRows=new Map();
  let roomControls={};
@@ -318,7 +325,13 @@
      const p=people.get(chosen.id).item, done=wins.has(p.id);
      text(caption,done?'Sfidante · vittoria registrata':'Incontro di collaudo · '+p.id+'/9');
      text(title,p.name);text(desc,p.description||'La vittoria è dimostrativa, non un combattimento del gioco.');
-     actions.append(button(done?'Vittoria già registrata':'Simula vittoria',()=>{
+     if(ponte?.active){
+      text(caption,done?'Sfidante · vittoria registrata':'Sfidante · '+p.id+'/9');
+      text(desc,p.description||'Incontro della campagna.');
+      const available=ponte.available(p.id);
+      actions.append(button(available?(done?'Riaffronta':'Sfida'):'Incontro non ancora disponibile',
+       ()=>ponte.challenge(p.id),{disabled:!available,control:'sfida'}));
+     }else actions.append(button(done?'Vittoria già registrata':'Simula vittoria',()=>{
        if(wins.has(p.id))return;
        if(demo.encounterReward)eco.credit(demo.encounterReward);
        wins.add(p.id);updateMarkers();renderPopover();refreshEconomy();
@@ -331,7 +344,7 @@
      text(caption,central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
-                 !done&&!wonBoss&&repairable(it)?'Restauro dopo il boss dimostrativo.':'';
+                 !done&&!wonBoss&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
      text(desc,stato||it.description||'Edificio del villaggio.');
      if(central){
        const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
@@ -409,14 +422,20 @@
      text(body,(it.description?it.description+' ':'')+'Il deposito mostra la capienza del territorio. L’energia viene accreditata automaticamente; non c’è un ritiro manuale.');
    }
    if(it.role==='arena'){
-     text(cat,'Arena · combattimento dimostrativo');
+     text(cat,ponte?.active?'Arena · Boss':'Arena · combattimento dimostrativo');
      text(title,cfg.boss.name.trim().toLocaleLowerCase('it')===cfg.boss.machine.trim().toLocaleLowerCase('it')?cfg.boss.name:cfg.boss.name+' / '+cfg.boss.machine);
      text(body,wonBoss?'Boss dimostrativo già sconfitto. I restauri del villaggio sono disponibili; non è una battaglia ufficiale.':'La simulazione sblocca i restauri e assegna '+demo.bossReward+' crediti locali di prova. Non è un combattimento del gioco.');
+     if(ponte?.active){
+      const available=ponte.available('boss');
+      text(body,available?'La sfida usa la battaglia e i salvataggi del gioco.':(ponte.bossPending()?'Event Horizon è ancora in preparazione.':'Il boss non è ancora disponibile.'));
+      insActions.append(button(wonBoss?'Riaffronta il boss':'Sfida il boss',()=>ponte.challenge('boss'),{disabled:!available,control:'sfida-boss'}));
+     }else{
      const b=button(wonBoss?'Sconfitta già registrata':'Simula sconfitta del boss',()=>{
        if(wonBoss||wins.size!==9)return;
        const r=eco.credit(demo.bossReward);if(r?.ok===false){failure(r.reason);return;}
        wonBoss=true;refreshEconomy();renderRoom(true);say('Boss dimostrativo sconfitto. Restaurare ora è possibile.');
      },{disabled:wonBoss,control:'boss'});insActions.append(b);
+     }
    }
    if(it.role==='locks'&&isRestored){
      const set=locksSet(it.id);
@@ -496,7 +515,7 @@
      const ex=cfg.demo||{};
      demo={encounterReward:nonnegative(ex.encounterReward,0),bossReward:nonnegative(ex.bossReward,350),restoreCost:nonnegative(ex.restoreCost,50),consumeCost:nonnegative(ex.consumeCost,5)};
      if(!globalThis.CampagnaEconomia?.create)throw Error('Motore economico mancante');
-     eco=CampagnaEconomia.create(cfg.element);
+     eco=CampagnaEconomia.create(cfg.element);creditLocalCampaign();
      await imageReady(backdrop,cfg.background);
      if(cfg.foreground){
        const foreground=q('#occlusione-primo-piano');
@@ -513,5 +532,11 @@
      clearInterval(tickTimer);tickTimer=setInterval(()=>{if(!document.hidden)refreshEconomy();},1300);
    }catch(e){console.warn('Territorio 2040:',e.message);showState('Territorio non disponibile','Manca una tavola o un dato del territorio. Torna alla mappa della Home.');}
  }
+ ponte?.subscribe(snapshot=>{
+   wins.clear();for(const id of snapshot.won)wins.add(id);
+   wonBoss=snapshot.bossDefeated;creditLocalCampaign();
+   if(!cfg||buildings.size===0)return;
+   updateMarkers();if(chosen)renderPopover();if(room)renderRoom(true);
+ });
  boot();
 })();

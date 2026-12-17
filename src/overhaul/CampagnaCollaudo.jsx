@@ -10,9 +10,9 @@ const towns=[
  ['vento','Vento','VII',865,685],['fuoco','Fuoco','VIII',785,873],['gravita','Gravità','IX',294,876],
  ['terra','Terra','X',466,996]
 ];
-const townPath=id=>id==='fulmine'
+const townPath=(id,official)=>(id==='fulmine'
  ?base+'fulmine/index.html?vista=citta&cornice=helios&ed=risorse46'
- :base+'campagna/territorio.html?c='+encodeURIComponent(id)+'&ed=risorse46';
+ :base+'campagna/territorio.html?c='+encodeURIComponent(id)+'&ed=risorse46')+(official?'&battaglie=ufficiali':'');
 let loading;
 function ledger(){
  if(window.CampagnaEconomia?.snapshots)return Promise.resolve(window.CampagnaEconomia);
@@ -27,7 +27,7 @@ function ledger(){
  return loading;
 }
 
-function CollaudoMap({map,art,opened,onEnter}){
+function CollaudoMap({map,art,opened,onEnter,official}){
  const [fit,setFit]=useState(null);
  useLayoutEffect(()=>{
   if(!opened||!map.current||!art.current)return;
@@ -44,12 +44,13 @@ function CollaudoMap({map,art,opened,onEnter}){
   return ()=>{obs.disconnect();image.removeEventListener('load',size);};
  },[opened,map,art]);
  if(!opened)return null;
+ const heading=official?"Campagna 2040":"Campagna 2040 · Collaudo";
  return <div className="collaudo2040-map">
-  <span className="collaudo2040-label">Campagna 2040 · Collaudo</span>
-  <nav aria-label="Territori della Campagna 2040 · Collaudo" hidden={!fit}>
+  <span className="collaudo2040-label">{heading}</span>
+  <nav aria-label={"Territori della "+heading} hidden={!fit}>
    {towns.map(([id,label,mark,x,y])=><button type="button" className="collaudo2040-hotspot" key={id}
     style={fit?{left:fit.x+x*fit.s,top:fit.y+y*fit.s}:undefined}
-    data-territorio={id} aria-label={mark+' · Città '+label+' · Collaudo'} onClick={e=>onEnter(id,e.currentTarget)}><span>Città {label}</span></button>)}
+    data-territorio={id} aria-label={mark+' · Città '+label+(official?'':' · Collaudo')} onClick={e=>onEnter(id,e.currentTarget)}><span>Città {label}</span></button>)}
   </nav>
   {fit?.s*1052<255&&<details className="collaudo2040-list">
    <summary>Elenco territori</summary>
@@ -76,7 +77,7 @@ function RisorseCollaudo({ready,pending}){
  </section>;
 }
 
-export function useCampagnaCollaudo(){
+export function useCampagnaCollaudo({cityBattles,onCityBattle,suspended=false}={}){
  const opener=useRef(null),cityClose=useRef(null),stage=useRef(null);
  const frames=useRef(new Map());
  const [active,setActive]=useState(null),[visited,setVisited]=useState([]),[error,setError]=useState(false);
@@ -95,35 +96,42 @@ export function useCampagnaCollaudo(){
  }
  useLayoutEffect(()=>{
   const dialog=stage.current;if(!dialog)return;
-  if(active&&!dialog.open){dialog.showModal();cityClose.current?.focus({preventScroll:true});}
-  else if(!active&&dialog.open)dialog.close();
- },[active]);
+  if(active&&!suspended&&!dialog.open){dialog.showModal();cityClose.current?.focus({preventScroll:true});}
+  else if((!active||suspended)&&dialog.open){dialog.close();if(!active&&opener.current?.isConnected)opener.current.focus({preventScroll:true});}
+ },[active,suspended]);
+ function sendCity(id){
+  if(!cityBattles||!id)return;
+  frames.current.get(id)?.contentWindow?.postMessage({type:'campagna2040:stato-battaglie',status:cityBattles(id)},location.origin);
+ }
+ useEffect(()=>{sendCity(active);},[active,cityBattles,suspended]);
  useEffect(()=>{
   if(!active||!ready)return;
   function receive(event){
    const el=frames.current.get(active);
    if(event.origin!==window.location.origin||!el||event.source!==el.contentWindow)return;
    const expected=active==='fulmine'?'campagna2040:fulmine':'campagna2040:territorio';
-   if(event.data?.type===expected&&event.data.exit==='mappa')setActive(null);
+   if(event.data?.type===expected&&event.data.exit==='mappa'&&!suspended)setActive(null);
+   if(cityBattles&&event.data?.type==='campagna2040:richiesta-stato')sendCity(active);
+   if(cityBattles&&!suspended&&event.data?.type==='campagna2040:sfida')onCityBattle?.(active,event.data.opponent);
   }
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
- },[active,ready]);
- const renderMap=props=><CollaudoMap {...props} onEnter={enter}/>;
+ },[active,ready,cityBattles,onCityBattle,suspended]);
+ const renderMap=props=><CollaudoMap {...props} onEnter={enter} official={!!cityBattles}/>;
  const pending=error?<p role="alert">Risorse del collaudo non disponibili. <button type="button" onClick={()=>{setError(false);setRetry(v=>v+1);}}>Riprova</button></p>:<p role="status">Attendere il registro del collaudo…</p>;
  const dialoghi=typeof document==='undefined'?null:createPortal(<>
-  <dialog ref={stage} id="collaudo-fulmine" className="collaudo2040-stage" hidden={!active}
-   aria-label="Campagna 2040 · Collaudo" onCancel={e=>{e.preventDefault();setActive(null);}}
-   onClose={()=>{setActive(null);if(opener.current?.isConnected)opener.current.focus({preventScroll:true});}}>
+  <dialog ref={stage} id="collaudo-fulmine" className="collaudo2040-stage" hidden={!active||suspended}
+   aria-label={cityBattles?"Campagna 2040":"Campagna 2040 · Collaudo"} onCancel={e=>{e.preventDefault();setActive(null);}}
+   >
    <header className="collaudo2040-stagebar">
-    <strong>Campagna 2040 · Collaudo</strong>
-    <span>Dati di sessione separati dall’account.</span>
+    <strong>{cityBattles?"Campagna 2040":"Campagna 2040 · Collaudo"}</strong>
+    <span>{cityBattles?'Battaglie ufficiali · Risorse locali in collaudo':'Dati di sessione separati dall’account.'}</span>
     <button ref={cityClose} type="button" aria-label="Torna alla mappa" onClick={()=>setActive(null)}>Mappa</button>
    </header>
    {!ready&&active&&pending}
-   {ready&&visited.map(id=><iframe key={id} title={'Città '+towns.find(t=>t[0]===id)[1]+' · Collaudo'}
+   {ready&&visited.map(id=><iframe key={id} title={'Città '+towns.find(t=>t[0]===id)[1]+(cityBattles?'':' · Collaudo')}
     ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}
-    src={townPath(id)} data-territorio={id} hidden={id!==active} allowFullScreen/>)}
+    src={townPath(id,!!cityBattles)} onLoad={()=>sendCity(id)} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
   </dialog>
  </>,document.body);
  return {renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};

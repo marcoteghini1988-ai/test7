@@ -56,7 +56,7 @@ export default function HomeMapPull({image,onCampaign,onArchive,renderMap,childr
     <img ref={art} src={image} alt="Mappa delle dodici arene della campagna" draggable="false"/>
     {renderMap?.({map,art,opened})}
     <div className="pull-routes">
-     <button onClick={()=>close(onCampaign)}>Apri la campagna</button>
+     {onCampaign&&<button onClick={()=>close(onCampaign)}>Apri la campagna</button>}
      <button onClick={()=>close(onArchive)}>Archivio mappe e diario</button>
     </div>
    </div>

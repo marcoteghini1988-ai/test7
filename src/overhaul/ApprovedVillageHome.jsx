@@ -36,9 +36,9 @@ function ZainoHome({playerLevel,risorse}){
   {vista==='risorse'&&risorse}
  </section>;
 }
-export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop}){
+export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop,cityBattles,onCityBattle,citySuspended=false,outsideBattle=false}){
  const frame=useRef(null),[panel,setPanel]=useState(onExitCrypt?'crypt':null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,view,now}=useApprovedVillageInventory();
- const collaudo=useCampagnaCollaudo();
+ const collaudo=useCampagnaCollaudo({cityBattles,onCityBattle,suspended:citySuspended});
  const repair=view.village.repairs;
  const crypt=approvedCryptView(inventory,readShipCollection(),now),progress=approvedPlayerProgressView(inventory,playerLevel,playerXp,now),effectiveLevel=progress.level;
  useEffect(()=>{try{const r=ensureApprovedPlayerProgress(playerLevel,playerXp);if(r.ok&&!r.alreadyInitialized)window.dispatchEvent(new Event('eclissi-shop-changed'));}catch{setSettlementNotice('Progressione in attesa di salvataggio.');}},[]);
@@ -63,7 +63,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(panel==="crypt")return place;
- return <section className="approved-village-home" aria-label="Villaggio base touch">
+ return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
   {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
   {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>{()=><div className="approved-village-hud helios-profile-layout">
    <header className="helios-profile" aria-label="Profilo del giocatore">

@@ -44,6 +44,7 @@ const B={
  arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Nove vittorie distinte danno accesso al boss Soreno Nerqavol.'}
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
+const ponte=window.CampagnaPonte;let sessionBossReward=false;
 function economiaFulmine(){
  return CampagnaEconomia.create('Fulmine',{balance:{get:()=>stato.crediti,set:v=>{stato.crediti=v}}});
 }
@@ -291,7 +292,10 @@ function render(){
  if(detail==='arena'){
    cat='ARENA · PEDANA';tit='Soreno Nerqavol / Voltillery';
    descr=stato.boss?'Boss sconfitto. Solo nella prova: 300 crediti Fulmine più 50 per collaudare la Centrale.':'Il combattimento non è collegato. Questa azione prova soltanto lo sblocco dei restauri.';
-   if(!stato.boss)azione('Simula sconfitta del boss',()=>{R.sconfiggiBoss(stato);render()});
+   if(ponte?.active){
+    descr='La sfida usa la battaglia e i salvataggi del gioco.';
+    azione(stato.boss?'Riaffronta il boss':'Sfida il boss',()=>ponte.challenge('boss'),{dis:!ponte.available('boss')});
+   }else if(!stato.boss)azione('Simula sconfitta del boss',()=>{R.sconfiggiBoss(stato);render()});
  }
  if(detail==='hangar'){
    cat='OFFICINA · BAIA 01';tit='Officina delle macchine Fulmine';
@@ -311,7 +315,10 @@ function render(){
    azione('Esamina il sigillo',()=>osserva('sigillo','Il sigillo Fulmine è integro. La soglia è visitabile, ma il portone resta chiuso.'));
  }
  azione('Torna in città',indietro,{alt:true});}
- else if(typeof sel==='number'){cat='SFIDANTE '+numeroPasso(sel)+' / 09';tit=people[sel][0];descr=people[sel][4]+' · Incontro di prova.';const key=R.incontri[sel],n=stato.wins.has(key);azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
+ else if(typeof sel==='number'){cat='SFIDANTE '+numeroPasso(sel)+' / 09';tit=people[sel][0];descr=people[sel][4]+' · Incontro di prova.';const key=R.incontri[sel],n=stato.wins.has(key);if(ponte?.active){
+  descr=people[sel][4];const id=sel+1,available=ponte.available(id);
+  azione(available?(n?'Riaffronta':'Sfida'):'Incontro non ancora disponibile',()=>ponte.challenge(id),{dis:!available});
+ }else azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
  if(sel==='centrale'&&done){
    cat='PRODUZIONE · LIVELLO '+risorse.level+'/3';
@@ -332,4 +339,13 @@ function render(){
 }
 render();
 setInterval(aggiornaEconomia,1000);
+if(ponte?.active){
+ q('#azzera').hidden=true;
+ ponte.subscribe(snapshot=>{
+  stato.wins=new Set(snapshot.won.map(id=>R.incontri[id-1]));
+  stato.boss=snapshot.bossDefeated;
+  if(stato.boss&&!sessionBossReward){sessionBossReward=true;eco.credit(R.premio+R.bonusCollaudo);}
+  render();
+ });
+}
 })();
