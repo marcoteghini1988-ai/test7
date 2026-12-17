@@ -6,6 +6,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {copyReleasePublic,HELIOS_FILES,HOME_MODEL_FILES} from './copy-release-public.mjs';
 test('release preserves normal public assets and only the fixed Helios subscene',async()=>{
+ const env={light:process.env.ECLISSI_WEB_LIGHT,remote:process.env.VITE_ASSET_ROOT};
+ delete process.env.ECLISSI_WEB_LIGHT;
+ delete process.env.VITE_ASSET_ROOT;
  const root=await mkdtemp(join(tmpdir(),'eclissi-release-'));
  try{
  const src=join(root,'public'),out=join(root,'dist-release'),hel=join(src,'world2475/scripts/overhaul');
@@ -14,6 +17,17 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  await mkdir(join(src,'world2475/assets'),{recursive:true});
  await mkdir(join(src,'world2475/static-cpu2'),{recursive:true});
  await writeFile(join(src,'assets/card.png'),'actual card');
+ for(const [rel,content] of Object.entries({
+  'campagna/territorio.html':'<head></head>',
+  'campagna/citta/luce/city.json':'{"id":"luce"}',
+  'campagna/citta/luce/motion.js':'export const mount=()=>{};',
+  'campagna/citta/luce/art/piani/tetto.webp':'HD city art',
+  'fulmine/art/nuvola.webp':'original Fulmine art',
+  'assets/strategy-cards/strategy-01-text-base.jpg':'local SVG overlay template',
+  'assets/strategy-cards/strategy-01.jpg':'original pinned strategy art',
+ })){
+  const file=join(src,rel);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);
+ }
  await writeFile(join(src,'world2475/assets/old-village.glb'),'archive');
  await writeFile(join(src,'world2475/static-cpu2/old.js'),'archive');
  await writeFile(join(hel,'region2475-assembly-preview.html'),'archive');
@@ -32,5 +46,23 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  assert.doesNotMatch(await readFile(join(out,'world2475/scripts/overhaul/helios-home.html'),'utf8'),/V8/);
  assert.equal(await readFile(join(src,'world2475/assets/old-village.glb'),'utf8'),'archive');
  await assert.rejects(copyReleasePublic(src,out),/already contains old world/);
- }finally{await rm(root,{recursive:true,force:true})}
+ assert.equal(await readFile(join(out,'campagna/citta/luce/art/piani/tetto.webp'),'utf8'),'HD city art');
+ const lightOut=join(root,'light'), counter=join(root,'counter-manifest.json');
+ process.env.ECLISSI_WEB_LIGHT='1';
+ process.env.VITE_ASSET_ROOT='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/main/public/assets/';
+ await assert.rejects(copyReleasePublic(src,lightOut),/immutable official revision/);
+ process.env.VITE_ASSET_ROOT=process.env.VITE_ASSET_ROOT.replace('/main/','/'+ 'a'.repeat(40)+'/');
+ await writeFile(counter,JSON.stringify({files:[]}));
+ await copyReleasePublic(src,lightOut,{counterManifest:counter});
+ for(const rel of ['campagna/citta/luce/city.json','campagna/citta/luce/motion.js','fulmine/art/nuvola.webp','assets/strategy-cards/strategy-01-text-base.jpg']){
+  assert.deepEqual(await readFile(join(lightOut,rel)),await readFile(join(src,rel)),rel);
+ }
+ await assert.rejects(readFile(join(lightOut,'assets/strategy-cards/strategy-01.jpg')), {code:'ENOENT'});
+ await assert.rejects(readFile(join(lightOut,'campagna/citta/luce/art/piani/tetto.webp')), {code:'ENOENT'});
+ const html=await readFile(join(lightOut,'campagna/territorio.html'),'utf8');
+ assert.ok(html.includes('name="campagna-art-root" content="'+process.env.VITE_ASSET_ROOT.replace('assets/','campagna/citta/')+'"'));
+ }finally{
+  for(const [key,value] of [['ECLISSI_WEB_LIGHT',env.light],['VITE_ASSET_ROOT',env.remote]])if(value===undefined)delete process.env[key];else process.env[key]=value;
+  await rm(root,{recursive:true,force:true});
+ }
 });
