@@ -21,7 +21,7 @@ export const HOME_MODEL_FILES = Object.freeze([
   'cripta-approvata/arena.glb',
 ]);
 const relativeHelios = 'world2475/scripts/overhaul';
-export async function copyReleasePublic(source, output) {
+export async function copyReleasePublic(source, output, {counterManifest=new URL('../asset-sources/counter-hd/manifest.json',import.meta.url)}={}) {
   const light=process.env.ECLISSI_WEB_LIGHT==='1';
   const remote=process.env.VITE_ASSET_ROOT||'';
   if(light&&!/^https:\/\/raw\.githubusercontent\.com\/marcoteghini1988-ai\/test7\/[a-f0-9]{40}\/public\/assets\/?$/.test(remote))throw Error('Robot Attack asset root must identify an immutable official revision');
@@ -32,16 +32,33 @@ export async function copyReleasePublic(source, output) {
   if(existing.includes('world2475')) throw new Error('Release output already contains old world; build into a clean output.');
   const streamed=new Set(['biblioteca-v12/faces','fleet-weapon-fronts/robot-attack','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
   const counterDir=join(src,'assets/counter-cards');
-  const restored=light?new Set(JSON.parse(await readFile(new URL('../asset-sources/counter-hd/manifest.json',import.meta.url),'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
+  const strategiesDir=join(src,'assets/strategy-cards');
+  // Inline SVG runtime overlays use these four local templates. Other strategy
+  // fronts and text already use the immutable asset root in the official app.
+  const strategyTemplates=new Set(['01','02','06','07'].map(id=>join(strategiesDir,'strategy-'+id+'-text-base.jpg')));
+  const cityDir=join(src,'campagna/citta');
+  const cities=/^(fuoco|acqua|ombra|metallo|ghiaccio|vento|luce|terra|gravita)\/art\/[a-zA-Z0-9_/-]+\.webp$/;
+  const streamedCityArt=path=>path.startsWith(cityDir+'/')&&cities.test(path.slice(cityDir.length+1));
+  const restored=light?new Set(JSON.parse(await readFile(counterManifest,'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
   function include(path){
    if(!light)return true;
    if(streamed.has(path))return false;
+   if(path.startsWith(strategiesDir+'/')&&/\.(?:jpg|svg)$/.test(path)&&!strategyTemplates.has(path))return false;
+   if(streamedCityArt(path))return false;
    if(path.startsWith(counterDir+'/') && /\.(webp|svg|png|jpg)$/.test(path))return restored.has(path);
    return true;
   }
   for(const e of await readdir(src,{withFileTypes:true})) {
     if(e.name === 'world2475') continue;
     await cp(join(src,e.name),join(dest,e.name),{recursive:true,filter:include});
+  }
+  if(light&&(await readdir(src)).includes('campagna')){
+   // Only the nine-city WebP art is streamed; HTML, JS, manifests, and motion
+   // modules remain on the same origin as Home, as does all of Fulmine.
+   const page=join(dest,'campagna/territorio.html'), html=await readFile(page,'utf8');
+   if(!html.includes('</head>')||html.includes('campagna-art-root'))throw Error('Missing or duplicate territory asset root');
+   const cityRoot=remote.replace(/assets\/?$/,'campagna/citta/');
+   await writeFile(page,html.replace('</head>','<meta name="campagna-art-root" content="'+cityRoot+'">\n</head>'));
   }
   const out = join(dest,relativeHelios);
   await mkdir(out,{recursive:true});

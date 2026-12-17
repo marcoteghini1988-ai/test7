@@ -14,6 +14,8 @@
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const coords=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100;
  const slugOk=/^[a-z][a-z0-9-]{0,40}$/;
+ const rawArt=q('meta[name="campagna-art-root"]')?.content;
+ const artRoot=/^https:\/\/raw\.githubusercontent\.com\/marcoteghini1988-ai\/test7\/[a-f0-9]{40}\/public\/campagna\/citta\/$/.test(rawArt||'')?rawArt:'';
  let cfg, eco, slug, demo, chosen=null, room=null, lastFocus=null, noticeTimer=0;
  const wins=new Set(), restored=new Set(), trialLocks=new Map();
  let wonBoss=false;
@@ -42,7 +44,13 @@
  function urlOf(path,base){
    if(typeof path!=='string'||!path.trim())return '';
    const u=new URL(path,base);
-   return u.origin===location.origin&&(u.protocol==='https:'||u.protocol==='http:')?u.href:'';
+   if(u.origin!==location.origin||!['https:','http:'].includes(u.protocol))return '';
+   const city=new URL('.',base).pathname;
+   if(artRoot&&u.pathname.startsWith(city)&&!u.search&&!u.hash){
+     const file=u.pathname.slice(city.length), id=city.split('/').at(-2);
+     if(id===slug&&/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(file))return new URL(id+'/'+file,artRoot).href;
+   }
+   return u.href;
  }
  function faqReady(v){return typeof v==='string'&&v.trim().length>0;}
  function readConfig(data,base,requested){
@@ -68,8 +76,14 @@
    if(!background||!urlOf(data.wideBackground,base))throw Error('Paesaggio verticale e panoramico richiesti');
    return {...data,landmarks,opponents,background,wideBackground:urlOf(data.wideBackground,base),foreground:urlOf(data.foreground,base)};
  }
- async function imageReady(node,url){
+ function setArt(node,url){
+   // Canvas-based motion layers must be able to sample the exact original pixels.
+   if(artRoot&&url.startsWith(artRoot))node.crossOrigin='anonymous';
+   else node.removeAttribute('crossorigin');
    node.src=url;
+ }
+ async function imageReady(node,url){
+   setArt(node,url);
    if(node.complete&&node.naturalWidth)return;
    if(typeof node.decode==='function'){try{await node.decode();}catch(e){if(!node.naturalWidth)throw e;}}
    else await new Promise((resolve,reject)=>{node.onload=resolve;node.onerror=reject;});
@@ -85,8 +99,8 @@
    const useWide=wide.matches&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
-     ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;ambient.src=cfg.background;app.dataset.pianoLargo='false';}};
-     ambient.src=url;
+     ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
+     setArt(ambient,url);
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
@@ -151,7 +165,7 @@
      img.style.width=p.w/v.w*100+'%';img.style.height=p.h/v.h*100+'%';
      img.style.setProperty('--quota',p.z);
      if(p.ground===true)frame.prepend(img);else body.append(img);
-     img.src=p.src;
+     setArt(img,p.src);
      return img.decode().then(()=>{if(img.naturalWidth!==p.w||img.naturalHeight!==p.h)throw Error('Invalid section');});
    });
    const replace=next=>{
@@ -167,7 +181,7 @@
    const {item,node,art}=record;
    const ok=restored.has(item.id), src=ok?item.restoredArt:item.art;
    node.dataset.stato=ok?'restaurato':'rovina';
-   if(art.getAttribute('src')!==src)art.src=src;
+   if(art.getAttribute('src')!==src)setArt(art,src);
    if(item.volume){
      node.classList.add('con-volume');
      drawVolume(record,ok?(item.role==='production'?String(eco.status().level):'1'):'ruin');
@@ -187,13 +201,13 @@
    for(const it of cfg.opponents){
      const n=button('',e=>choose('guard',it.id,e.detail===0,true));n.className='persona';n.dataset.incontro=it.id;
      n.title=it.name;n.setAttribute('aria-label','Incontro '+it.id+': '+it.name);n.setAttribute('aria-pressed','false');place(n,it);
-     if(it.art){const f=document.createElement('img');f.alt='';f.className='persona-immagine';f.src=it.art;n.append(f);f.onerror=()=>f.remove();}
+     if(it.art){const f=document.createElement('img');f.alt='';f.className='persona-immagine';setArt(f,it.art);n.append(f);f.onerror=()=>f.remove();}
      const s=document.createElement('span');s.className='stemma';s.setAttribute('aria-hidden','true');
      const badge=icon('sfida');const rank=document.createElement('span');rank.textContent=it.id;s.append(badge,rank);n.append(s);
      foes.append(n);people.set(it.id,{item:it,node:n,badge});
      const li=document.createElement('li');
      const row=button('',()=>{register.close();choose('guard',it.id,true,false);},{alt:true});
-     if(it.portrait){const p=document.createElement('img');p.alt='';p.src=it.portrait;row.append(p);p.onerror=()=>p.remove();}
+     if(it.portrait){const p=document.createElement('img');p.alt='';setArt(p,it.portrait);row.append(p);p.onerror=()=>p.remove();}
      const title=document.createElement('span');title.textContent=it.id+'. '+it.name;
      const state=document.createElement('small');row.append(title,state);
      li.append(row);roster.append(li);rosterRows.set(it.id,state);
@@ -349,7 +363,7 @@
    pic.hidden=true;
    pic.onerror=()=>{if(room===it){pic.hidden=true;text(label,'Vista non disponibile');}};
    pic.onload=()=>{if(room===it)pic.hidden=false;};
-   pic.src=src;
+   setArt(pic,src);
    if(pic.complete&&pic.naturalWidth)pic.hidden=false;
  }
  function inspect(it){
