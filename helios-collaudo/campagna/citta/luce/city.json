@@ -16,8 +16,8 @@
       "description": "La luce della loggia attraversa i vetri e scende sui gradini del colle.",
       "art": "art/landmark-rovina.webp",
       "restoredArt": "art/landmark-ok.webp",
-      "x": 66.0776,
-      "y": 22.0961,
+      "x": 34.181,
+      "y": 29.1703,
       "w": 33.5345,
       "h": 12.7948,
       "interior": "art/landmark-interno.webp"
@@ -28,8 +28,8 @@
       "description": "Le camere di rame raccolgono la luce. I tre livelli aumentano produzione e capacità.",
       "art": "art/production-rovina.webp",
       "restoredArt": "art/production-ok.webp",
-      "x": 32.5862,
-      "y": 31.7467,
+      "x": 79.0517,
+      "y": 34.5852,
       "w": 21.7241,
       "h": 12.0961,
       "interior": "art/production-interno.webp"
@@ -40,8 +40,8 @@
       "description": "Oltre la porta dell’eclisse ti attendono Vamor Vemarquil ed Eclisse Reale.",
       "art": "art/arena-mappa-rovina.webp",
       "restoredArt": "art/arena-mappa-restauro.webp",
-      "x": 77.8879,
-      "y": 64.3668,
+      "x": 25.0431,
+      "y": 74.6725,
       "w": 42.8448,
       "h": 16.7686,
       "interior": "art/arena-mappa-interno.webp",
@@ -53,8 +53,8 @@
       "description": "I banchi aperti sul ruscello ospitano le ottiche per le macchine Luce.",
       "art": "art/workshop-rovina.webp",
       "restoredArt": "art/workshop-ok.webp",
-      "x": 73.7931,
-      "y": 45.7205,
+      "x": 18.6207,
+      "y": 42.2707,
       "w": 29.4828,
       "h": 9.214,
       "interior": "art/workshop-interno.webp"
@@ -65,8 +65,8 @@
       "description": "Tra vetri colorati e tende di lino trovi pacchetti e carte Luce.",
       "art": "art/shop-rovina.webp",
       "restoredArt": "art/shop-ok.webp",
-      "x": 27.1552,
-      "y": 39.607,
+      "x": 22.4138,
+      "y": 55.3275,
       "w": 23.9655,
       "h": 7.1179,
       "interior": "art/shop-interno.webp"
@@ -77,8 +77,8 @@
       "description": "Tre serrature proteggono la volta scavata nel calcare.",
       "art": "art/locks-rovina.webp",
       "restoredArt": "art/locks-ok.webp",
-      "x": 85.3879,
-      "y": 31.7904,
+      "x": 77.1121,
+      "y": 48.4716,
       "w": 21.9828,
       "h": 7.6419,
       "interior": "art/locks-interno.webp"
@@ -89,8 +89,8 @@
       "description": "La gru riporta a terra le lastre per il deposito del villaggio.",
       "art": "art/salvage-rovina.webp",
       "restoredArt": "art/salvage-ok.webp",
-      "x": 16.4655,
-      "y": 51.1354,
+      "x": 79.1379,
+      "y": 64.0611,
       "w": 31.3793,
       "h": 9.3886,
       "interior": "art/salvage-interno.webp"
@@ -99,64 +99,64 @@
   "opponents": [
     {
       "name": "Juqelvessa",
-      "x": 32.7586,
-      "y": 77.2926,
+      "x": 62.931,
+      "y": 89.2576,
       "description": "Sul ponte del torrente.",
       "art": "art/avatar-01.webp"
     },
     {
       "name": "Ingegnere dei sistemi",
-      "x": 62.931,
-      "y": 75.1092,
+      "x": 52.2414,
+      "y": 81.1354,
       "description": "Vicino al parapetto orientale.",
       "art": "art/avatar-02.webp"
     },
     {
       "name": "Tecnico del sacrificio",
-      "x": 40.3448,
-      "y": 65.9389,
+      "x": 61.0345,
+      "y": 73.3624,
       "description": "Al bivio delle tribune.",
       "art": "art/avatar-03.webp"
     },
     {
       "name": "Operatrice degli scudi",
-      "x": 51.3793,
-      "y": 58.2533,
+      "x": 48.6207,
+      "y": 67.0742,
       "description": "Lungo il ruscello.",
       "art": "art/avatar-04.webp"
     },
     {
       "name": "Lirena Vessalun",
-      "x": 42.5862,
-      "y": 52.6638,
+      "x": 56.8966,
+      "y": 60.6987,
       "description": "Sulla via del cantiere.",
       "art": "art/avatar-05.webp"
     },
     {
       "name": "Tecnico di recupero",
-      "x": 55.8621,
-      "y": 48.2969,
+      "x": 41.2069,
+      "y": 53.8865,
       "description": "Dalla scalinata delle lenti.",
       "art": "art/avatar-06.webp"
     },
     {
       "name": "Capomeccanico",
-      "x": 43.7931,
-      "y": 43.2314,
+      "x": 54.4828,
+      "y": 47.6856,
       "description": "Sul sentiero del mercato.",
       "art": "art/avatar-07.webp"
     },
     {
       "name": "Ingegnere energetico",
-      "x": 61.2069,
-      "y": 37.9913,
+      "x": 43.1034,
+      "y": 41.4847,
       "description": "Tra gli ulivi.",
       "art": "art/avatar-08.webp"
     },
     {
       "name": "Ufficiale del reattore",
-      "x": 50.0,
-      "y": 32.7511,
+      "x": 58.2759,
+      "y": 35.1965,
       "description": "Alla svolta del crinale.",
       "art": "art/avatar-09.webp"
     }
