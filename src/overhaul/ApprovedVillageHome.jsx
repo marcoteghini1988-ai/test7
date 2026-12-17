@@ -64,12 +64,11 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  if(panel==="crypt")return place;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
-  {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>{openSheet=><div className="approved-village-hud helios-profile-layout">
+  {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>{()=><div className="approved-village-hud helios-profile-layout">
    <header className="helios-profile" aria-label="Profilo del giocatore">
     <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp} onClick={onOpenProgression}/>
    </header>
     <nav className="helios-actions" aria-label="Comandi della Home">
-     <button aria-label="Mappe" onClick={openSheet}><img alt="" src={new URL('mappe-helios.svg',new URL(cityPath,location.href)).href}/></button>
      <button type="button" aria-label="Zaino" title="Zaino" aria-haspopup="dialog" className="collaudo2040-zaino" onClick={()=>setPanel('assetto')}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6V5a4 4 0 0 1 8 0v1M6 20v-9a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M6 13h12M9 16v4m-6-6v4m18-4v4"/></svg>
      </button>
