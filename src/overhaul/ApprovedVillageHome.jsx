@@ -17,7 +17,7 @@ import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
 import {flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
 import HeliosNavigation,{MapArchive} from './HeliosNavigation.jsx';
 import './ApprovedVillageHome.css';
-import HomePilotMark from './HomePilotMark.jsx';
+import HomePilotMark,{homeText} from './HomePilotMark.jsx';
 import HomeMapPull from './HomeMapPull.jsx';
 import {useCampagnaCollaudo} from './CampagnaCollaudo.jsx';
 // The real App has one Home entry. Activation remains gated until the actual
@@ -28,10 +28,10 @@ const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgr
 const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 function ZainoHome({playerLevel,risorse,locale}){
- const t=hangarText(locale);
+ const t=hangarText(locale),kit=homeText(locale).kit;
  const [vista,setVista]=useState('assetto');
- return <section className="helios-zaino" aria-label={t.bag}>
-  <nav className="helios-zaino-viste" aria-label={t.bag}>
+ return <section className="helios-zaino" aria-label={kit}>
+  <nav className="helios-zaino-viste" aria-label={kit}>
    <button type="button" aria-pressed={vista==='assetto'} onClick={()=>setVista('assetto')}>{t.loadout}</button>
    <button type="button" aria-pressed={vista==='risorse'} onClick={()=>setVista('risorse')}>{t.resources}</button>
   </nav>
@@ -53,10 +53,10 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  const words=arenaText(locale);
  const arenaTitle=words.name+' · '+words.level+' '+view.arenaLevel+'/'+APPROVED_VILLAGE_TRACKS.arena.max;
  const upgradeTrack=({hangarUpgrade:'hangar',shopUpgrade:'shop'})[panel];
- const bayText=hangarText(locale);
+ const bayText=hangarText(locale),hud=homeText(locale);
  const repairLabel=bayText.units+' · '+repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+'+repair.bonus+')':'');
  const arenaPanel=!!upgradeTrack||['arena','arenaInfo','arenaUpgrade','assetto','hangar'].includes(panel);
- const heading=upgradeTrack?words.upgrade+' · '+words[upgradeTrack]:({assetto:bayText.bag,hangar:words.hangar,arena:words.name,arenaInfo:words.infoTitle,arenaUpgrade:words.upgradeTitle})[panel]||labels[panel];
+ const heading=upgradeTrack?words.upgrade+' · '+words[upgradeTrack]:({assetto:hud.kit,hangar:words.hangar,arena:words.name,arenaInfo:words.infoTitle,arenaUpgrade:words.upgradeTitle})[panel]||labels[panel];
  // A new iframe URL would reset the selected building. Live copy travels with village state.
  const initialLocale=useRef(locale);
  const stateRef=useRef(null);
@@ -102,21 +102,11 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  if(panel==="crypt")return place;
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
   {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>
-  {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>{()=><div className="approved-village-hud helios-profile-layout">
-   <header className="helios-profile" aria-label="Profilo del giocatore">
-    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp} onClick={onOpenProgression}/>
-   </header>
-    <nav className="helios-actions" aria-label="Comandi della Home">
-     <button type="button" aria-label={bayText.bag} title={bayText.bag} aria-haspopup="dialog" className="collaudo2040-zaino" onClick={()=>setPanel('assetto')}>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6V5a4 4 0 0 1 8 0v1M6 20v-9a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M6 13h12M9 16v4m-6-6v4m18-4v4"/></svg>
-     </button>
-     <span className="helios-repair-badge" role="img" aria-label={repairLabel} title={repairLabel}>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 5a5 5 0 0 1-6 7L6 20a2 2 0 0 1-3-3l8-8a5 5 0 0 1 7-6l-3.5 3.5 3 3L21 6Z"/></svg>
-      <span>{repair.units}/{APPROVED_REPAIR_UNIT_CAP}</span>{repair.bonus>0&&<small>+{repair.bonus}</small>}
-     </span>
-     <button className="helios-settings" onClick={onOpenSettings} aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m9 3 1-1h4l1 3 2 1 3-.4 2 3-2 2v3l1.8 2-2 3-3-.5-2 1-1 2.9h-4l-1-2.6-2-1-3 .4-2-3 1.8-2.2v-2.8L2 9l2-3 3 .5 2-1z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
-    </nav>
-  </div>}</HomeMapPull>}</>}
+  {!panel&&<HomeMapPull text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>
+   <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
+    levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
+    repairLabel={repairLabel} onClick={onOpenProgression} onKit={()=>setPanel('assetto')} onSettings={onOpenSettings}/>
+  </HomeMapPull>}</>}
   {collaudo.dialoghi}
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>

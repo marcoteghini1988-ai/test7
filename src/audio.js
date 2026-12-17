@@ -1159,3 +1159,41 @@ export function playGravityAction(action){
 
 export { initAudio, playBGM, stopBGM, playSound, playAbilitySFX, toggleMuteBGM, toggleMuteSFX, setMuteBGM, setMuteSFX };
 
+
+// A short fibre scrape and two inharmonic brass partials on the game's SFX bus.
+export function playMapRoll(cue) {
+  if (typeof window === 'undefined' || isMutedSFX || document.hidden) return;
+  try {
+    initAudio();
+    if (!audioCtx || !sfxGainNode) return;
+    const ctx = audioCtx, now = ctx.currentTime;
+    if (cue === 'latch') {
+      for (const hz of [986, 2240]) {
+        const voice = ctx.createOscillator(), level = ctx.createGain();
+        voice.frequency.value = hz;
+        level.gain.setValueAtTime(0, now);
+        level.gain.linearRampToValueAtTime(hz === 986 ? .094 : .035, now + .003);
+        level.gain.exponentialRampToValueAtTime(.0001, now + .14);
+        voice.connect(level).connect(sfxGainNode);
+        voice.start(now);
+        voice.stop(now + .15);
+      }
+      return;
+    }
+    const paper = ctx.createBuffer(1, Math.floor(ctx.sampleRate * .22), ctx.sampleRate);
+    const data = paper.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / data.length;
+      data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) *
+        (.14 + .055 * Math.cos(59 * t + 24 * t * t));
+    }
+    const source = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
+    source.buffer = paper;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(cue === 'down' ? 2600 : 860, now);
+    filter.frequency.exponentialRampToValueAtTime(cue === 'down' ? 860 : 2600, now + .22);
+    source.connect(filter).connect(sfxGainNode);
+    source.start(now);
+  } catch { /* An unavailable audio device must never prevent map travel. */ }
+}
+

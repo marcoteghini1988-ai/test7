@@ -1,25 +1,35 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {playMapRoll} from '../audio.js';
+import {ExpeditionRoll} from './HomePilotMark.jsx';
 import './HomeMapPull.css';
 
-export default function HomeMapPull({image,onCampaign,onArchive,renderMap,children}){
- const map=useRef(null),art=useRef(null),sheet=useRef(null),grip=useRef(null),gesture=useRef(null),didDrag=useRef(false),entry=useRef(null),pending=useRef(null);
+export default function HomeMapPull({image,onCampaign,onArchive,renderMap,children,text}){
+ const map=useRef(null),art=useRef(null),sheet=useRef(null),grip=useRef(null);
+ const gesture=useRef(null),entry=useRef(null),pending=useRef(null),closing=useRef(false);
  const [opened,setOpened]=useState(false),[moving,setMoving]=useState(false);
- const [offset,setOffset]=useState(null);
+ function follow(position){
+  // Keep the live finger position out of the React tree of city markers.
+  sheet.current.style.setProperty('--drag-y',position+'px');
+  setMoving(true);
+ }
  function reset(){
-  gesture.current=null;setMoving(false);setOffset(null);setOpened(false);
-  entry.current=null;grip.current?.focus({preventScroll:true});
+  gesture.current=null;closing.current=false;entry.current=null;
+  setMoving(false);setOpened(false);grip.current?.focus({preventScroll:true});
  }
  function open(){
   if(!entry.current){
    entry.current=crypto.randomUUID();
    history.pushState({...history.state,heliosPull:entry.current},'');
   }
-  setOpened(true);setOffset(null);
+  setOpened(true);setMoving(false);
  }
  function close(action=null){
+  if(closing.current)return;
   pending.current=action;
-  if(entry.current&&history.state?.heliosPull===entry.current)history.back();
-  else {reset();pending.current=null;action?.();}
+  if(entry.current&&history.state?.heliosPull===entry.current){
+   closing.current=true;
+   history.back();
+  }else {reset();pending.current=null;action?.();}
  }
  useEffect(()=>{
   const back=()=>{if(entry.current&&history.state?.heliosPull!==entry.current){
@@ -28,45 +38,80 @@ export default function HomeMapPull({image,onCampaign,onArchive,renderMap,childr
   window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back);
  },[]);
  function start(e){
-  if(!e.isPrimary||e.button!==0||gesture.current)return;
+  if(!e.isPrimary||e.button!==0||gesture.current||closing.current)return;
   const height=sheet.current.offsetHeight;
-  const current=new DOMMatrixReadOnly(getComputedStyle(sheet.current).transform).m42;
-  didDrag.current=false;gesture.current={id:e.pointerId,y:e.clientY,current,height,opened};
-  e.currentTarget.setPointerCapture(e.pointerId);setMoving(true);setOffset(current);
+  const origin=new DOMMatrixReadOnly(getComputedStyle(sheet.current).transform).m42;
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,origin,height,opened};
+  e.currentTarget.setPointerCapture(e.pointerId);
+  if(sheet.current.getAnimations().length)follow(origin);
  }
  function move(e){
-  const g=gesture.current;if(g?.id!==e.pointerId)return;
-  const dy=e.clientY-g.y;if(Math.abs(dy)>5)didDrag.current=true;
-  setOffset(Math.max(-g.height,Math.min(0,g.current+dy)));
+  const g=gesture.current;if(g?.id!==e.pointerId||g.rejected)return;
+  const dy=e.clientY-g.y,dx=e.clientX-g.x;
+  if(!g.vertical){
+   if(Math.max(Math.abs(dy),Math.abs(dx))<7)return;
+   if(Math.abs(dy)<=Math.abs(dx)){g.rejected=true;return;}
+   g.vertical=true;
+  }
+  const pos=Math.max(-g.height,Math.min(0,g.origin+dy));
+  if(!g.sounded&&Math.abs(pos-g.origin)>8){
+   playMapRoll(dy>0?'down':'up');g.sounded=true;
+  }
+  follow(pos);
  }
  function end(e,cancel=false){
   const g=gesture.current;if(g?.id!==e.pointerId)return;
-  const dy=e.clientY-g.y;gesture.current=null;setMoving(false);setOffset(null);
-  if(cancel){didDrag.current=true;return;}
-  if(Math.abs(dy)>5)didDrag.current=true;
-  if(didDrag.current&&Math.abs(dy)>=Math.min(84,g.height*.2)){
-   if(!g.opened&&dy>0)open();else if(g.opened&&dy<0)close();
+  if(!cancel)move(e);
+  gesture.current=null;
+  const dy=e.clientY-g.y,dx=e.clientX-g.x;
+  if(cancel||!g.vertical||Math.abs(dy)<=Math.abs(dx)||
+    (g.opened?-dy:dy)<Math.min(84,g.height*.2)){
+   setMoving(false);return;
+  }
+  // Keep the current translation until popstate confirms the return.
+  if(g.opened)close();else open();
+ }
+ function keyboard(e){
+  if(gesture.current||closing.current)return;
+  if(e.key==='Escape'&&opened){e.preventDefault();close();return;}
+  if(e.target!==grip.current||e.repeat)return;
+  if((e.key==='ArrowUp'&&opened)||(e.key==='ArrowDown'&&!opened)){
+   e.preventDefault();toggle();
   }
  }
- const active=opened||moving;
- return <div className="pull-host" onKeyDown={e=>{if(e.key==='Escape'&&opened){e.preventDefault();close();}}}>
-  <section ref={sheet} data-open={opened} data-moving={moving} className="pull-sheet"
-   style={offset===null?undefined:{transform:'translateY('+offset+'px)'}}>
-   <div ref={map} id="helios-pull-content" className="pull-content" aria-label="Mappa della campagna" inert={opened?undefined:true} aria-hidden={!opened}>
-    <img ref={art} src={image} alt="Mappa delle dodici arene della campagna" draggable="false"/>
-    {renderMap?.({map,art,opened})}
-    <div className="pull-routes">
-     {onCampaign&&<button onClick={()=>close(onCampaign)}>Apri la campagna</button>}
-     <button onClick={()=>close(onArchive)}>Archivio mappe e diario</button>
+ function toggle(){
+  if(gesture.current||closing.current)return;
+  playMapRoll(opened?'up':'down');opened?close():open();
+ }
+ const lastOpen=useRef(false);
+ useEffect(()=>{
+  if(opened===lastOpen.current)return;
+  lastOpen.current=opened;
+  const timer=setTimeout(()=>playMapRoll('latch'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:330);
+  return ()=>clearTimeout(timer);
+ },[opened]);
+ return <div className="pull-host" onKeyDown={keyboard}>
+  <div className="pull-home-hud" inert={opened||moving?true:undefined}>{children}</div>
+  <div className="pull-window">
+   <section ref={sheet} data-open={opened} data-moving={moving} className="pull-sheet">
+    <button className="pull-grip" ref={grip} type="button" aria-controls="helios-pull-content" aria-expanded={opened}
+     aria-label={opened?text.close:text.open} aria-keyshortcuts="ArrowDown ArrowUp Escape"
+     onPointerDown={start} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)}
+     onLostPointerCapture={e=>end(e,true)}
+     onClick={e=>{if(e.detail===0&&!e.nativeEvent.pointerType)toggle();}}>
+     <ExpeditionRoll/>
+    </button>
+    <div ref={map} id="helios-pull-content" className="pull-content" aria-label={text.map}
+     inert={opened&&!moving?undefined:true} aria-hidden={!opened}>
+     <img ref={art} src={image} alt={text.map} draggable="false"/>
+     {renderMap?.({map,art,opened})}
+     <div className="pull-routes">
+      {onCampaign&&<button onClick={()=>close(onCampaign)}>{text.campaign}</button>}
+      <button onClick={()=>close(onArchive)}>{text.archive}</button>
+     </div>
     </div>
-   </div>
-   <button className="pull-grip" ref={grip} type="button" aria-controls="helios-pull-content" aria-expanded={opened}
-    aria-label={opened?'Richiudi la mappa della campagna':'Abbassa la mappa della campagna'}
-    onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}
-    onClick={e=>{if(e.detail&&didDrag.current){didDrag.current=false;return;}opened?close():open();}}>
-    <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M7 3h34l-4 7-10 9h-6l-10-9z" fill="#36444b" stroke="#dcc6a0"/><path d="M13 6h22l-3 4H16z" fill="#ab9672"/><path d="m19 12 5 4 5-4" fill="none" stroke="#f7e7c7" strokeWidth="2"/></svg>
-   </button>
-  </section>
-  <div className="pull-home-hud" inert={active?true:undefined}>{children(open)}</div>
+   </section>
+  </div>
  </div>;
 }
+
