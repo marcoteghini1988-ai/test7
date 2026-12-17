@@ -37,7 +37,7 @@
             {
               "src": "art/depth/arena-dorso-1.webp",
               "x": 54,
-              "y": 248,
+              "y": 277,
               "w": 615,
               "h": 228,
               "z": -1
@@ -45,31 +45,31 @@
             {
               "src": "art/depth/arena-arcate-1.webp",
               "x": 66,
-              "y": 289,
+              "y": 322,
               "w": 593,
-              "h": 231,
+              "h": 219,
               "z": -0.7
             },
             {
               "src": "art/depth/arena-corte-1.webp",
               "x": 70,
-              "y": 380,
+              "y": 399,
               "w": 584,
-              "h": 210,
+              "h": 180,
               "z": -0.15
             },
             {
               "src": "art/depth/arena-parapetto-1.webp",
               "x": 74,
-              "y": 382,
+              "y": 392,
               "w": 585,
-              "h": 211,
+              "h": 190,
               "z": 0.35
             },
             {
               "src": "art/depth/arena-pinne-1.webp",
               "x": 37,
-              "y": 319,
+              "y": 329,
               "w": 651,
               "h": 250,
               "z": 0.69
@@ -77,9 +77,9 @@
             {
               "src": "art/depth/arena-portale-1.webp",
               "x": 311,
-              "y": 468,
+              "y": 446,
               "w": 103,
-              "h": 130,
+              "h": 140,
               "z": 1
             }
           ],
@@ -96,7 +96,7 @@
             {
               "src": "art/depth/arena-dorso-0.webp",
               "x": 54,
-              "y": 248,
+              "y": 277,
               "w": 615,
               "h": 228,
               "z": -1
@@ -104,31 +104,31 @@
             {
               "src": "art/depth/arena-arcate-0.webp",
               "x": 66,
-              "y": 289,
+              "y": 322,
               "w": 593,
-              "h": 231,
+              "h": 219,
               "z": -0.7
             },
             {
               "src": "art/depth/arena-corte-0.webp",
               "x": 70,
-              "y": 381,
+              "y": 400,
               "w": 584,
-              "h": 209,
+              "h": 179,
               "z": -0.15
             },
             {
               "src": "art/depth/arena-parapetto-0.webp",
               "x": 74,
-              "y": 382,
+              "y": 392,
               "w": 585,
-              "h": 211,
+              "h": 190,
               "z": 0.35
             },
             {
               "src": "art/depth/arena-pinne-0.webp",
               "x": 37,
-              "y": 319,
+              "y": 329,
               "w": 651,
               "h": 250,
               "z": 0.69
@@ -136,9 +136,9 @@
             {
               "src": "art/depth/arena-portale-0.webp",
               "x": 311,
-              "y": 468,
+              "y": 446,
               "w": 103,
-              "h": 130,
+              "h": 140,
               "z": 1
             }
           ]
