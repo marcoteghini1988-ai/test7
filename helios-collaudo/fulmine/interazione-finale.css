@@ -1,0 +1,82 @@
+/* In-world badges are wayfinding, not labels competing with the cast. The
+   42px parent and separate silhouette target still take taps and focus. */
+#personaggi .persona{-webkit-tap-highlight-color:transparent}
+#personaggi .persona .stemma-sfida{
+  position:absolute;left:calc(50% + 13px);bottom:65%;top:auto;transform:translate(-50%,50%);
+  display:grid;place-items:center;min-width:0;width:17px;height:17px;padding:0;
+  border-radius:50%;border:1px solid #d5ad76b7;background:#152733ed;box-shadow:0 1px 3px #111922b0;
+}
+#personaggi .persona:nth-child(odd) .stemma-sfida{left:calc(50% - 13px)}
+#personaggi .persona[data-incontro="2"] .stemma-sfida{left:calc(50% + 14px)}
+#personaggi .persona[data-incontro="3"] .stemma-sfida{left:calc(50% - 14px)}
+#personaggi .persona .stemma-sfida::after{display:none}
+#personaggi .persona .stemma-sfida .icona-sfida{width:9px;height:9px}
+#personaggi .persona .numero-sfida{display:none}
+#personaggi .persona[data-vinto="true"] .stemma-sfida{border-color:#9bbbac;background:#243a32}
+#personaggi .persona[aria-pressed="true"] .stemma-sfida,
+#personaggi .persona:focus-visible .stemma-sfida{
+  width:auto;min-width:25px;padding:0 4px;display:flex;gap:2px;justify-content:center;
+  border-color:#fff1cc;background:#efcb8d;color:#182734;
+}
+#personaggi .persona[aria-pressed="true"] .numero-sfida,
+#personaggi .persona:focus-visible .numero-sfida{display:inline;font-size:9px}
+#personaggi .persona[aria-pressed="true"] .icona-sfida,
+#personaggi .persona:focus-visible .icona-sfida{color:#152635}
+#serrature button{-webkit-tap-highlight-color:transparent}
+#azioni-pannello[data-posizione="edificio"]{
+  max-width:min(300px,calc(100vw - 16px));padding:5px 7px 6px;
+  background:linear-gradient(180deg,#223644f7,#11232ff8);
+  border-color:#b39871;box-shadow:0 3px 12px #0e1828a9;
+}
+#azioni-pannello[data-posizione="edificio"] h2{padding-right:25px;font-size:clamp(13px,3.8vw,16px);min-height:17px}
+#azioni-pannello[data-posizione="edificio"] .chiudi-edificio{
+ position:absolute;top:3px;right:3px;width:26px;height:24px;
+ min-width:26px;min-height:24px;padding:0;line-height:1;font-size:18px;border:0;background:transparent;
+}
+#azioni-pannello[data-posizione="edificio"] #azioni button:not(.chiudi-edificio){
+ min-height:36px;font-size:11px;padding:3px 7px;
+}
+#azioni-pannello[data-posizione="edificio"]::after{
+ content:'';position:absolute;left:var(--menu-freccia,50%);bottom:calc(100% + 4px);
+ height:var(--menu-raccordo,0px);width:1px;background:linear-gradient(transparent,#e6cca2d9);pointer-events:none;
+}
+@media(min-height:600px){
+ #azioni-pannello[data-posizione="edificio"] .chiudi-edificio::before{content:'';position:absolute;inset:-6px}
+}
+#azioni-pannello[data-posizione="edificio"]:not(:has(#azioni button:not(.chiudi-edificio))) #stato-azioni{
+  margin-top:1px;
+}
+#azioni-pannello[data-posizione="edificio"]:not(:has(#azioni button:not(.chiudi-edificio))) h2{
+  margin-bottom:2px;
+}
+/* Don't dim the horizon for the sake of two labels. The controls already
+   have their own contrast; leave the mountain silhouette and bolts visible. */
+[data-scena="citta"] header{background:linear-gradient(#07152494,transparent 52%)}
+/* Primo piano is a useful inspection, not the same postage stamp zoomed. */
+#azioni-pannello:has(#zoom-figura[aria-pressed="true"]) #figura-3d{
+ width:min(147px,37vw,27dvh);height:auto;aspect-ratio:158 / 196;
+}
+#azioni-pannello:has(#zoom-figura[aria-pressed="true"]) #testata-azione>div:last-child{min-width:0}
+#azioni-pannello:has(#zoom-figura[aria-pressed="true"]) #orienta-figura{grid-template-columns:1fr}
+#azioni-pannello:has(#zoom-figura[aria-pressed="true"]) #zoom-figura{grid-column:1;grid-row:auto;justify-self:start}
+#azioni-pannello:has(#zoom-figura[aria-pressed="true"]) #gira-figura{width:min(140px,30vw)}
+@media(max-aspect-ratio:2/3){#foglie-margini,#meteo-laterale{display:none!important}}
+
+/* Only the selected Fulmine power station has an upgrade route. */
+#livelli-centrale{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+ padding:0;margin:6px 0;list-style:none;color:#f6e8cd;
+}
+#livelli-centrale[hidden]{display:none}
+#livelli-centrale li{
+ min-width:0;padding:4px 5px;
+ display:flex;flex-direction:column;justify-content:space-between;gap:2px;
+ border:1px solid #6f7f84;border-radius:4px;background:#172b37;
+ font:500 11px/1.2 system-ui,sans-serif;
+}
+#livelli-centrale b{font-weight:750}
+#livelli-centrale small{font-size:10px;color:#c5d5db}
+#livelli-centrale [data-tappa="attuale"]{border-color:#a6e9f4;background:#203d49}
+#livelli-centrale [data-tappa="attuale"] small{color:#c3f5fd}
+#livelli-centrale [data-tappa="disponibile"]{border-color:#f1ce8b;background:#484036}
+#livelli-centrale [data-tappa="disponibile"] small{color:#ffebbe}

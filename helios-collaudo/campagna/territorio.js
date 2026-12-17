@@ -247,6 +247,27 @@
    renderPopover();
    if(kbd)q('#titolo-azioni').focus({preventScroll:true});
  }
+ function progressioneCentrale(level){
+   const list=document.createElement('ol');
+   list.className='livelli-centrale';
+   list.setAttribute('aria-label','Tre livelli della centrale');
+   for(let n=1;n<=3;n++){
+     const item=document.createElement('li');
+     item.dataset.raggiunto=String(n<=level);
+     if(n===level)item.setAttribute('aria-current','step');
+     const name=document.createElement('strong');
+     text(name,'Livello '+n);
+     item.append(name);
+     if(n===1){const note=document.createElement('span');text(note,'Ricostruzione');item.append(note);}
+     list.append(item);
+   }
+   return list;
+ }
+ function potenziaCentrale(){
+   const r=eco.upgrade();
+   if(!r.ok){failure(r.reason);return false;}
+   refreshEconomy();say('Centrale al livello '+eco.status().level+' di 3.');return true;
+ }
  function renderPopover(){
    if(!chosen)return;
    actions.replaceChildren();
@@ -264,16 +285,23 @@
      },{disabled:done,control:'vittoria'}));
    }else{
      const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9;
-     text(caption,done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
+     const central=it.role==='production', resource=central?eco.status():null;
+     text(caption,central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&repairable(it)?'Restauro dopo il boss dimostrativo.':'';
      text(desc,stato||it.description||'Edificio del villaggio.');
+     if(central)actions.append(progressioneCentrale(resource.level));
      if(arena&&open){actions.append(button('Entra nell’Arena',()=>inspect(it),{control:'ispeziona'}));}
      else if(!arena){actions.append(button('Ispeziona',()=>inspect(it),{control:'ispeziona'}));}
      if(!done&&wonBoss&&repairable(it)){
-       const label='Restaura'+(demo.restoreCost?' · '+demo.restoreCost+' crediti':'');
+       const label=(central?'Ricostruisci · Livello 1':'Restaura')+(demo.restoreCost?' · '+demo.restoreCost+' crediti':'');
        actions.append(button(label,()=>{if(restoreBuilding(it)){renderPopover();q('#titolo-azioni').focus({preventScroll:true});}},{control:'restaura'}));
+     }
+     if(central&&done&&resource.nextUpgrade!==null){
+       actions.append(button('Passa al livello '+(resource.level+1)+' · '+resource.nextUpgrade+' crediti',()=>{
+         if(potenziaCentrale()){renderPopover();q('#titolo-azioni').focus({preventScroll:true});}
+       },{control:'potenzia-mappa-centrale'}));
      }
    }
    actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
@@ -321,10 +349,11 @@
    text(title,it.name);text(body,it.description||'Ispezione del luogo sulla mappa.');
    roomControls={};insActions.replaceChildren();q('#produzione').hidden=!['production','salvage'].includes(it.role);
    if(it.role==='production'){
-     text(body,now.level?'Energia e crediti del territorio si accumulano automaticamente. Al raggiungimento del limite, l’energia si ferma.':'Prima del restauro, il livello è 0 e la produzione è inattiva.');
-     roomControls.up=button('Potenziamento',()=>{
-       const r=eco.upgrade();if(!r.ok){failure(r.reason);return;}refreshEconomy();say('Produzione al livello '+eco.status().level+'.');
-     },{control:'potenzia-produzione'});insActions.append(roomControls.up);
+     text(body,now.level?'Energia e crediti del territorio si accumulano automaticamente. Al raggiungimento del limite, l’energia si ferma.':'La ricostruzione porta la centrale al livello 1.');
+     roomControls.levels=progressioneCentrale(now.level);
+     insActions.append(roomControls.levels);
+     roomControls.up=button('Potenziamento',potenziaCentrale,{control:'potenzia-produzione'});
+     insActions.append(roomControls.up);
      if(demo.consumeCost){roomControls.consume=button('Prova consumo · '+demo.consumeCost+' energia',()=>{
        const r=eco.consume(demo.consumeCost);if(!r.ok){failure(r.reason);return;}refreshEconomy();say('Consumo di '+demo.consumeCost+' energia registrato nel collaudo.');
      },{alt:true,control:'consuma'});insActions.append(roomControls.consume);}
@@ -378,6 +407,13 @@
      text(q('#livello-produzione'),'Livello '+status.level+'/3');
      text(q('#energia-produzione'),status.energy+'/'+status.capacity);
      text(q('#ritmo-produzione'),status.level?status.creditsPerMinute+' crediti · '+status.energyPerMinute+' energia/min':'Inattiva');
+   }
+   if(roomControls.levels){
+     for(const [index,item] of [...roomControls.levels.children].entries()){
+       item.dataset.raggiunto=String(index+1<=status.level);
+       if(index+1===status.level)item.setAttribute('aria-current','step');
+       else item.removeAttribute('aria-current');
+     }
    }
    if(roomControls.up){
      roomControls.up.disabled=!status.level||status.nextUpgrade===null;

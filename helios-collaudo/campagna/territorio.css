@@ -125,3 +125,11 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 .edificio[aria-pressed=true] .volume-corpo{transform:perspective(310cqw) translateY(-4%) rotateY(-10deg) rotateX(6deg) scale(1.052)}
 .edificio[aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -2.15cqw),calc(var(--quota) * 1.05cqw))}
 
+
+/* Only the town's production building has a three-step restoration path. */
+.livelli-centrale{list-style:none;padding:0;margin:3px 0 0;flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.livelli-centrale li{text-align:center;border:1px solid #876f53;border-radius:4px;padding:4px 2px;background:#122536;color:#e3ceb5;font-size:10px;line-height:1.15}
+.livelli-centrale li span{display:block;color:#dac6a8;margin-top:2px}
+.livelli-centrale li[data-raggiunto=true]{border-color:#85b58e;background:#203d39;color:#e2f5df}
+.livelli-centrale li[aria-current=step]{outline:1px solid #b2d8ab;outline-offset:-2px}
+#comandi-ispezione .livelli-centrale{max-width:330px}

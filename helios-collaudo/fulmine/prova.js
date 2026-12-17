@@ -188,9 +188,30 @@ function costoDemo(tipo){
  const p=eco.status().prices[tipo];
  return p.credits+' cr. + '+p.energy+' energia';
 }
+const scalaCentrale=q('#livelli-centrale');
+const tappaCentrale=[...scalaCentrale.children];
+function aggiornaTappe(e){
+ if(scalaCentrale.hidden)return;
+ const costo=e.level===0?R.costo:e.nextUpgrade;
+ tappaCentrale.forEach((item,i)=>{
+  const n=i+1;
+  let kind,label;
+  if(n<e.level){kind='completo';label='Completato';}
+  else if(n===e.level){kind='attuale';label='Attuale';}
+  else if(n>e.level+1){kind='bloccato';label='Da sbloccare';}
+  else if(!stato.boss){kind='bloccato';label='Dopo il boss';}
+  else if(e.credits<costo){kind='bloccato';label='Servono crediti';}
+  else{kind='disponibile';label='Disponibile';}
+  if(item.dataset.tappa===kind&&item.lastElementChild.textContent===label)return;
+  item.dataset.tappa=kind;
+  if(kind==='attuale')item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+  item.lastElementChild.textContent=label;
+ });
+}
 function aggiornaEconomia(){
  const e=eco.status();
  q('#hud-crediti').textContent=e.credits+' crediti Fulmine';
+ aggiornaTappe(e);
  const out=q('#economia-dati');
  if(out.hidden)return;
  const valore=out.dataset.tipo==='produzione'
@@ -217,6 +238,8 @@ if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(
 function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 function render(){
  const risorse=eco.status();q('#economia-dati').hidden=true;
+ scalaCentrale.hidden=scene!=='citta'||sel!=='centrale';
+ aggiornaTappe(risorse);
  app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
  mira.hidden=scene!=='binocolo';app.dataset.interno=scene==='dettaglio'?(detail||''):'';
  app.dataset.torreIntegra=String(stato.riparati.has('torre'));
@@ -282,7 +305,7 @@ function render(){
  if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
  if(!['torre','arena','centrale'].includes(sel)&&done){const name={hangar:'Apri officina',shop:'Apri shop',serrature:'Entra',recupero:'Entra'}[sel];azione(name,()=>entra(sel==='serrature'?'serrature':'dettaglio'));}
  if(!done){if(!stato.boss)azione('Restauro dopo il boss',()=>{},{dis:true,alt:true});
- else azione('Restaura · '+R.costo+' crediti',()=>{const id=sel;if(!R.ripara(stato,id))return;if(id==='centrale')eco.activate();render();suonaEdificio(id,true)},{dis:stato.crediti<R.costo});}
+ else azione((sel==='centrale'?'Ricostruisci · Livello 1 · ':'Restaura · ')+R.costo+' crediti',()=>{const id=sel;if(!R.ripara(stato,id))return;if(id==='centrale')eco.activate();render();suonaEdificio(id,true)},{dis:stato.crediti<R.costo});}
  close();}
  q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
  if((scene==='citta'&&sel==='centrale'&&risorse.level)||(scene==='dettaglio'&&(detail==='shop'||detail==='hangar'))){
