@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
-import {approvedMapArchive,approvedPlayerProgressView,APPROVED_REPAIR_UNIT_CAP} from './villageProgression.js';
+import {VillageUpgradeControl,ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
+import {APPROVED_VILLAGE_TRACKS,approvedMapArchive,approvedPlayerProgressView,APPROVED_REPAIR_UNIT_CAP} from './villageProgression.js';
 import {APPROVED_MAP_REQUIRED_FRAGMENTS,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
@@ -22,8 +22,8 @@ import {useCampagnaCollaudo} from './CampagnaCollaudo.jsx';
 // authored village, new map and both unreleased machines have been approved.
 const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
 export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&APPROVED_TERRITORY_NAVIGATION_READY);
-const allowed=new Set(['assetto','album','hangar','arena','shop','events','crypt','maps']);
-const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
+const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgrade','shop','events','crypt','maps']);
+const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 function ZainoHome({playerLevel,risorse}){
  const [vista,setVista]=useState('assetto');
@@ -59,7 +59,13 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   if(event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- const place=panel==='assetto'?<ZainoHome playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={effectiveLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel navigation={<HeliosNavigation current="crypt" onTravel={onOpenCampaign} playerLevel={effectiveLevel}/>} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
+ const place=panel==='arenaUpgrade'?<VillageUpgradeControl track="arena" playerLevel={effectiveLevel}/>:
+  panel==='arenaInfo'?<section aria-label="Modalità Arena">
+   <h2>Arena · Livello {view.arenaLevel}/{APPROVED_VILLAGE_TRACKS.arena.max}</h2>
+   <p>Entra per vedere le sfide disponibili. Con Migliora puoi consultare i requisiti del prossimo livello.</p>
+   <ol>{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><li key={label}>Livello {i+1} · {label}{i+1===view.arenaLevel?' · Attuale':''}</li>)}</ol>
+  </section>:
+  panel==='assetto'?<ZainoHome playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel playerLevel={effectiveLevel}/>:panel==='arena'?<ApprovedArenaPanel playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel navigation={<HeliosNavigation current="crypt" onTravel={onOpenCampaign} playerLevel={effectiveLevel}/>} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(panel==="crypt")return place;

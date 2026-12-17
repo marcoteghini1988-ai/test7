@@ -122,7 +122,11 @@ test('Approved village is mounted by real App Home and same-origin bridge connec
  const app=readFileSync(new URL('../App.tsx',import.meta.url),'utf8');
  const home=readFileSync(new URL('./ApprovedVillageHome.jsx',import.meta.url),'utf8');
  const bridge=readFileSync(new URL('../../public/world2475/scripts/overhaul/helios-home.html',import.meta.url),'utf8');
- assert.match(app,/APPROVED_TOUCH_HOME_RELEASE_READY \? <ApprovedVillageHome/);
+ assert.match(app,/step === 'home'[^\n]*&& \(\s*<ApprovedVillageHome\b/);
+ assert.match(home,/panel==='arenaUpgrade'\?<VillageUpgradeControl track="arena" playerLevel=\{effectiveLevel\}/);
+ assert.match(home,/panel==='arenaInfo'[\s\S]*APPROVED_VILLAGE_TRACKS\.arena\.labels/);
+ assert.match(bridge,/button\.classList\.contains\('enter'\)\)enter\.click\(\)/);
+ assert.match(bridge,/building:button\.classList\.contains\('up'\)\?'arenaUpgrade':'arenaInfo'/);
  assert.match(home,/event.origin!==window.location.origin/);
  assert.match(home,/event.source!==frame.current\?\.contentWindow/);
  assert.match(home,/ApprovedAssettoPanel/);assert.match(home,/ApprovedShopVillagePanel/);assert.match(home,/ApprovedHangarPanel/);
