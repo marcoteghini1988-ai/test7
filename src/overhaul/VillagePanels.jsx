@@ -64,10 +64,10 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
   {message&&<small role="status">{message}</small>}
  </section>;
 }
-function RepairControl({c,inventory,now,locale}){
+function RepairControl({c,inventory,now,locale,hangar=false}){
  const t=hangarText(locale),words=arenaText(locale),[error,setError]=useState('');
  const status=approvedMotherRepairStatus(inventory,c.instanceId,now);
- if(status.available)return null;
+ if(status.available&&!hangar)return null;
  const units=approvedVillageView(inventory,now).village.repairs.units;
  function repair(){
   try{
@@ -76,6 +76,10 @@ function RepairControl({c,inventory,now,locale}){
   }catch{setError(words.failed);}
   changed();
  }
+ if(hangar)return <div className="bay-repair">
+  <button className="jade-key" disabled={!status.damaged||units===0} onClick={repair}>{t.units} {units}/{APPROVED_REPAIR_UNIT_CAP}</button>
+  {error&&<span role="alert">{error}</span>}
+ </div>;
  return <div className="bay-repair">
   {status.job&&<p role="timer">{t.working} · {duration(status.remainingMs)}</p>}
   {status.damaged&&units>0?<button className="jade-key" onClick={repair}>{t.repair} · {t.free} {units}/{APPROVED_REPAIR_UNIT_CAP}</button>:
@@ -147,47 +151,185 @@ export function ApprovedAssettoPanel({playerLevel=1,locale='it'}){
   {active&&<FleetCollectionWorkshop key={active.instanceId} approvedCampaign approvedMotherId={active.shipId}/>}
  </section>;
 }
+// Physical order is support 1, Mother, support 2. Slot IDs stay unchanged.
+const lane=[0,-1,1];
+function useWorkshopTravel(slot,bays,go,exchange,setExchange){
+ const track=React.useRef(null),gesture=React.useRef(null),suppressed=React.useRef(false);
+ const [arrival,setArrival]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'ready':'waiting');
+ const [target,setTarget]=useState(0);
+ const [dragging,setDragging]=useState(false);
+ useEffect(()=>{
+  if(arrival==='ready')return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const stop=()=>{setArrival('ready');setExchange(null);};
+  if(reduced.matches){stop();return;}
+  reduced.addEventListener('change',stop);
+  let timer,observer;
+  if(arrival==='waiting'){
+   const start=()=>setArrival('entering');
+   const el=track.current.querySelector('[data-cell="'+target+'"]');
+   if(!el){stop();return;}
+   const loaded=()=>{
+    const photo=el.querySelector('.workshop-room'),model=el.querySelector('.fleet3d-model-slot');
+    if(photo.naturalWidth&&(!model||model.dataset.model3d==='ready'))start();
+   };
+   observer=new MutationObserver(loaded);
+   observer.observe(el,{subtree:true,attributes:true,attributeFilter:['data-model3d']});
+   el.querySelector('.workshop-room').addEventListener('load',loaded,{once:true});
+   loaded();
+   timer=setTimeout(start,1800);
+   return ()=>{observer.disconnect();el.querySelector('.workshop-room')?.removeEventListener('load',loaded);clearTimeout(timer);reduced.removeEventListener('change',stop);};
+  }
+  // The shutter and deck share a timeline. Only switch the model behind closed doors.
+  const deck=track.current.querySelector('[data-cell="'+target+'"] .bay-hauler');
+  const finish=e=>{
+   if(e&&e.target!==deck)return;
+   if(arrival==='leaving'){setArrival('waiting');setExchange(null);}
+   else stop();
+  };
+  deck?.addEventListener('animationend',finish);
+  timer=setTimeout(finish,10000);
+  return ()=>{clearTimeout(timer);deck?.removeEventListener('animationend',finish);reduced.removeEventListener('change',stop);};
+ },[arrival,target]);
+ function reverse(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setExchange(null);
+  else {setTarget(n);setArrival('leaving');}
+ }
+ function move(direction){
+  if(arrival!=='ready'||exchange)return;
+  const target=lane.indexOf(lane[slot]+direction);
+  if(target<0||target>bays)return;
+  setArrival('ready');go(target);
+ }
+ function down(e){
+  if(!e.isPrimary||e.button!==0||arrival!=='ready'||exchange)return;
+  suppressed.current=false;
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,width:track.current.offsetWidth};
+ }
+ function drag(e){
+  const g=gesture.current;
+  if(!g||g.id!==e.pointerId)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.drag){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
+   suppressed.current=true;
+   if(Math.abs(dy)>Math.abs(dx)){gesture.current=null;return;}
+   e.currentTarget.setPointerCapture(g.id);
+   g.drag=true;setDragging(true);setArrival('ready');
+  }
+  const left=bays>0?-1:0,right=bays>1?1:0;
+  g.offset=Math.max(lane[slot]-right,Math.min(lane[slot]-left,dx/g.width));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   track.current.style.setProperty('--drag',g.offset*100+'%');
+ }
+ function end(e){
+  if(e.type==='lostpointercapture'&&e.target!==e.currentTarget)return;
+  const g=gesture.current;
+  if(!g||g.id!==e.pointerId)return;
+  gesture.current=null;
+  if(!g.drag)return;
+  setDragging(false);track.current.style.removeProperty('--drag');
+  if(e.type==='pointerup'&&Math.abs(g.offset)*g.width>=Math.min(72,g.width*.17))move(-Math.sign(g.offset));
+ }
+ function guard(e){
+  if((e.detail&&suppressed.current)||arrival!=='ready'||exchange){e.preventDefault();e.stopPropagation();}
+ }
+ return {track,arrival,dragging,move,reverse,target,events:{onPointerDown:down,onPointerMove:drag,onPointerUp:end,onPointerCancel:end,onLostPointerCapture:end,onClickCapture:guard}};
+}
+function WorkshopBay({index,unit,selected,label,actions,onTap,phase}){
+ const model=index&&unit?supportDefinition(unit.supportId):null;
+ const kind=index?'support':'mother',id=index?model?.shipModelId:unit.shipId;
+ const art=index?model?.visual?.replace(/^\/assets/,ASSET_ROOT):motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT);
+ const room=new URL('./officina.webp',import.meta.url).href;
+ return <div className="bay-cell" data-cell={index} data-phase={phase} aria-hidden={!selected} style={{left:lane[index]*100+'%','--room':'url("'+room+'")'}}>
+  <img className="workshop-room" alt="" draggable="false" src={room}/>
+  {index!==0&&<div className="service-wall" aria-hidden="true"><b>0{index}</b></div>}
+  <div className="rail-bed"/>
+  <div className="bay-tunnel">
+   {index===1&&<img alt="" draggable="false" src={import.meta.env.BASE_URL+'assets/biblioteca-v12/lake.webp'}/>}
+   <i/><i/>
+  </div>
+  <div className="bay-pit"/>
+  <div className="bay-hauler">
+   <div className="lift-deck"/>
+   <button type="button" className="bay-machine" data-empty={!unit} data-wide={!index&&id==='N00'}
+    tabIndex={selected?0:-1} aria-label={label} aria-expanded={selected&&actions} onClick={()=>selected&&onTap()}>
+    {!unit?<span>＋</span>:hasOfficialMachineModel(kind,id,unit.rarita)?
+     <Fleet3DModelSlot key={unit.instanceId} kind={kind} id={id} rarity={unit.rarita} side="enemy" detail art={art} name={label}/>:
+     art?<img src={art} alt="" draggable="false"/>:label}
+   </button>
+  </div>
+  {index!==0&&<div className="service-post" aria-hidden="true"><i/></div>}
+ </div>;
+}
+
+
 export function ApprovedHangarPanel({locale='it',onExit}){
  const {view,inventory,now,t,ships,active,name,status,distinct,replace,error,busy}=useMachines(locale);
  const [bay,setBay]=useState(0),[actions,setActions]=useState(false),[picker,setPicker]=useState(false),[failed,setFailed]=useState(false);
  const support=readSupportCollection(),slot=bay<=view.supportBays?bay:0;
- const c=slot?support.owned.find(u=>u.instanceId===support.equipped[slot-1]):active;
- const model=slot&&c?supportDefinition(c.supportId):null;
+ const [exchange,setExchange]=useState(null);
+ const submitting=React.useRef(false);
+ const units=[active,...support.equipped.slice(0,view.supportBays).map(id=>support.owned.find(u=>u.instanceId===id))];
+ if(exchange)units[exchange.slot]=exchange.previous;
+ const c=units[slot];
+
  const title=n=>n?t.support+' '+n:t.active;
- const heading=slot?model?model.name+' · '+t[c.rarita]:t.empty:name(c);
+ const caption=n=>n?units[n]?supportDefinition(units[n].supportId)?.name+' · '+t[units[n].rarita]:t.empty:name(units[0]);
+ const heading=caption(slot);
  const s=slot?null:status(c);
  function go(n){setBay(n);setActions(false);setPicker(false);setFailed(false);}
  function selectSupport(id){
   try{
    writeSupportCollection(equipApprovedSupportInstance(readSupportCollection(),readFleetInventory(),slot-1,id));
-   changed();go(slot);
-  }catch{setFailed(true);}
+   changed();return true;
+  }catch{setFailed(true);return false;}
  }
  const choices=slot?support.owned.filter(u=>!support.equipped.includes(u.instanceId)):
   ships.cards.filter(u=>u.instanceId!==active.instanceId&&status(u).available&&(distinct(u)||ships.loadout.includes(u.instanceId)||u.shipId===active.shipId));
- function arrow(n){return <button className="jade-key bay-arrow" aria-label={title(n)} onClick={()=>go(n)}>{n===1||slot===2?'‹':'›'}</button>;}
- const kind=slot?'support':'mother',id=slot?model?.shipModelId:active.shipId;
- const art=slot?model?.visual?.replace(/^\/assets/,ASSET_ROOT):motherMachineBattleArt(id,c.rarita,'enemy',ASSET_ROOT);
+ const travel=useWorkshopTravel(slot,view.supportBays,go,exchange,setExchange);
+ async function confirm(unit){
+  if(submitting.current||exchange||travel.arrival!=='ready')return;
+  submitting.current=true;
+  try{
+   if(c&&unit)setExchange({slot,previous:c});
+   const saved=slot?selectSupport(unit?.instanceId??null):await replace(unit);
+   if(!saved){setExchange(null);return;}
+   go(slot);
+   if(c&&unit)travel.reverse(slot);
+  }finally{submitting.current=false;}
+ }
+ function arrow(n){
+  const step=lane[n]-lane[slot];
+  return <button className="jade-key bay-arrow" aria-label={title(n)} onClick={()=>travel.move(step)}>
+   <svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path transform={step<0?'translate(28 0) scale(-1 1)':undefined} d="M3 12H24M15 3L24 12 15 21"/>
+   </svg>
+  </button>;
+ }
  const room=React.useRef(null);
  useEffect(()=>{room.current?.focus({preventScroll:true});},[slot]);
  function back(e){
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();if(!e.repeat)travel.move(e.key==='ArrowLeft'?-1:1);
+   return;
+  }
   if(e.key!=='Escape')return;
   e.preventDefault();e.stopPropagation();
   if(picker)setPicker(false);
   else if(actions)setActions(false);
-  else if(slot)go(0);
+  else if(slot)travel.move(-lane[slot]);
   else onExit();
  }
  return <section ref={room} tabIndex={-1} className="machine-bay" aria-label={title(slot)} onKeyDown={back} data-bay={slot}>
-  <div className="bay-stage">
-   <img className="workshop-room" alt="" draggable="false" src={new URL('./officina.webp',import.meta.url).href}/>
-   <div>{slot===2?arrow(0):!slot&&view.supportBays>=1?arrow(1):null}</div>
-   <button key={slot} type="button" className="bay-machine" data-empty={!c} data-wide={!slot&&id==='N00'} aria-label={title(slot)+" · "+heading} aria-expanded={actions} onClick={()=>{setActions(!actions);setPicker(false);}}>
-    {!c?<span>＋</span>:hasOfficialMachineModel(kind,id,c.rarita)?
-     <Fleet3DModelSlot key={c.instanceId} kind={kind} id={id} rarity={c.rarita} side="enemy" detail art={art} name={heading}/>:
-     art?<img src={art} alt=""/>:heading}
-   </button>
-   <div>{slot===1?arrow(0):!slot&&view.supportBays>=2?arrow(2):null}</div>
+  <div className="bay-stage" data-arrival={travel.arrival} data-dragging={travel.dragging}>
+   <div className="bay-track" ref={travel.track} style={{'--position':-lane[slot]*100+'%'}} {...travel.events}>
+    {units.map((unit,index)=><WorkshopBay key={index} index={index} phase={travel.target===index?travel.arrival:'ready'} unit={unit} selected={slot===index}
+     label={title(index)+' · '+caption(index)} actions={actions}
+     onTap={()=>{setActions(!actions);setPicker(false);}}/>)}
+   </div>
+   <div className="bay-left">{slot===2?arrow(0):!slot&&view.supportBays>=1?arrow(1):null}</div>
+   <div className="bay-right">{slot===1?arrow(0):!slot&&view.supportBays>=2?arrow(2):null}</div>
   </div>
   <div className="bay-caption" key={slot} aria-live="polite">
    <h2>{title(slot)}</h2>
@@ -196,18 +338,20 @@ export function ApprovedHangarPanel({locale='it',onExit}){
   <div className="bay-dock" key={"tools"+slot} data-open={actions}>
   {!slot&&<>
    {s.damaged&&<strong>{t.destroyed}</strong>}
-   {s.job&&!actions&&<p role="timer">{t.working} · {duration(s.remainingMs)}</p>}
-   {actions&&<RepairBalance view={view} now={now} t={t}/>}
+   {s.job&&<p role="timer">{t.working} · {duration(s.remainingMs)}</p>}
   </>}
   {actions&&<div className="bay-actions">
-   {!slot&&<RepairControl c={c} inventory={inventory} now={now} locale={locale}/>}
    <button className="jade-key" aria-expanded={picker} onClick={()=>setPicker(!picker)}>{t.replace}</button>
+   {!slot&&!picker&&<>
+    <RepairControl hangar c={c} inventory={inventory} now={now} locale={locale}/>
+    {view.village.repairs.units===0&&<div className="bay-paid">
+     <button className="jade-key" disabled>{s.job?arenaText(locale).accelerate:t.repair} · {t.currency}</button>
+     <small>{t.pending}</small>
+    </div>}
+   </>}
    {picker&&<div className="bay-choices">
-    {choices.map(u=><button className="jade-key" key={u.instanceId} disabled={busy} onClick={async()=>{
-     if(slot)selectSupport(u.instanceId);
-     else if(await replace(u))go(0);
-    }}>{slot?supportDefinition(u.supportId)?.name+' · '+t[u.rarita]:name(u)}</button>)}
-    {slot&&c?<button className="jade-key" onClick={()=>selectSupport(null)}>{t.remove}</button>:!choices.length&&<p>{t.none}</p>}
+    {choices.map(u=><button className="jade-key" key={u.instanceId} disabled={busy||!!exchange} onClick={()=>confirm(u)}>{slot?supportDefinition(u.supportId)?.name+' · '+t[u.rarita]:name(u)}</button>)}
+    {slot&&c?<button className="jade-key" onClick={()=>confirm(null)}>{t.remove}</button>:!choices.length&&<p>{t.none}</p>}
    </div>}
    {(failed||error)&&<p role="alert">{arenaText(locale).failed}</p>}
   </div>}
