@@ -80,3 +80,20 @@
 #livelli-centrale [data-tappa="attuale"] small{color:#c3f5fd}
 #livelli-centrale [data-tappa="disponibile"]{border-color:#f1ce8b;background:#484036}
 #livelli-centrale [data-tappa="disponibile"] small{color:#ffebbe}
+
+#risorse-centrale{margin:5px 0 7px}
+#risorse-centrale[hidden]{display:none}
+#risorse-centrale .riserve{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+}
+#risorse-centrale dl{
+ margin:0;padding:4px 6px;background:#1a2934;border:1px solid #576772;border-radius:4px;
+ font:500 10px/1.26 system-ui,sans-serif;color:#d7e2e8;
+}
+#risorse-centrale dt{font-weight:750;color:#ffe4aa}
+#risorse-centrale [data-risorsa="energia"] dt{color:#c3f5fd}
+#risorse-centrale dd{margin:0}
+#risorse-centrale .saldo{
+ margin:2px 0;font-size:13px;font-weight:700;color:#fff4df;font-variant-numeric:tabular-nums;
+}
+#risorse-centrale p{margin:3px 0 0;font:500 10px/1.2 system-ui,sans-serif;color:#c7cdd0}

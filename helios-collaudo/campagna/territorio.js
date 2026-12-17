@@ -247,6 +247,34 @@
    renderPopover();
    if(kbd)q('#titolo-azioni').focus({preventScroll:true});
  }
+ function bilancioCentrale(){
+   const box=document.createElement('section');
+   box.className='risorse-centrale';
+   box.setAttribute('aria-label','Risorse di questa centrale');
+   for(const [key,label] of [['crediti','Crediti'],['energia','Energia']]){
+     const cell=document.createElement('div');
+     cell.dataset.risorsaCentrale=key;
+     const name=document.createElement('strong');text(name,label);
+     const saldo=document.createElement('b');saldo.className='risorsa-saldo';
+     const spazio=document.createElement('span');spazio.className='risorsa-spazio';
+     const ritmo=document.createElement('span');ritmo.className='risorsa-ritmo';
+     cell.append(name,saldo,spazio,ritmo);box.append(cell);
+   }
+   const note=document.createElement('small');text(note,'Valori provvisori di collaudo');box.append(note);
+   return box;
+ }
+ function aggiornaBilancioCentrale(box,status){
+   if(!box)return;
+   for(const [key,count,max,rate] of [
+     ['crediti',status.credits,status.creditCapacity,status.creditsPerMinute],
+     ['energia',status.energy,status.capacity,status.energyPerMinute]
+   ]){
+     const cell=q('[data-risorsa-centrale="'+key+'"]',box);
+     text(q('.risorsa-saldo',cell),count+'/'+max);
+     text(q('.risorsa-spazio',cell),'Spazio libero: '+Math.max(0,max-count));
+     text(q('.risorsa-ritmo',cell),rate+' / min'+(max>0&&count>=max?' · pieno':''));
+   }
+ }
  function progressioneCentrale(level){
    const list=document.createElement('ol');
    list.className='livelli-centrale';
@@ -291,7 +319,10 @@
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&repairable(it)?'Restauro dopo il boss dimostrativo.':'';
      text(desc,stato||it.description||'Edificio del villaggio.');
-     if(central)actions.append(progressioneCentrale(resource.level));
+     if(central){
+       const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
+       actions.append(progressioneCentrale(resource.level),box);
+     }
      if(arena&&open){actions.append(button('Entra nell’Arena',()=>inspect(it),{control:'ispeziona'}));}
      else if(!arena){actions.append(button('Ispeziona',()=>inspect(it),{control:'ispeziona'}));}
      if(!done&&wonBoss&&repairable(it)){
@@ -347,11 +378,13 @@
    const cat=q('#categoria-ispezione'), title=q('#titolo-ispezione'), body=q('#testo-ispezione');
    text(cat, E.roles[it.role]+(isRestored?' · restaurato':repairable(it)?' · in rovina':''));
    text(title,it.name);text(body,it.description||'Ispezione del luogo sulla mappa.');
-   roomControls={};insActions.replaceChildren();q('#produzione').hidden=!['production','salvage'].includes(it.role);
+   roomControls={};insActions.replaceChildren();q('#produzione').hidden=it.role!=='salvage';
    if(it.role==='production'){
-     text(body,now.level?'Energia e crediti del territorio si accumulano automaticamente. Al raggiungimento del limite, l’energia si ferma.':'La ricostruzione porta la centrale al livello 1.');
+     text(body,now.level?'Crediti ed energia si accumulano nei rispettivi depositi, fino al limite di ciascuno.':'La ricostruzione porta la centrale al livello 1.');
      roomControls.levels=progressioneCentrale(now.level);
-     insActions.append(roomControls.levels);
+     roomControls.resources=bilancioCentrale();
+     aggiornaBilancioCentrale(roomControls.resources,now);
+     insActions.append(roomControls.levels,roomControls.resources);
      roomControls.up=button('Potenziamento',potenziaCentrale,{control:'potenzia-produzione'});
      insActions.append(roomControls.up);
      if(demo.consumeCost){roomControls.consume=button('Prova consumo · '+demo.consumeCost+' energia',()=>{
@@ -399,6 +432,8 @@
  function refreshEconomy(status=eco?.status()){
    if(!status)return;
    text(money,status.credits);text(supply,status.energy+'/'+status.capacity);
+   if(chosen?.type==='building'&&!plate.hidden)aggiornaBilancioCentrale(q('.risorse-centrale',actions),status);
+   aggiornaBilancioCentrale(roomControls.resources,status);
    if(app.dataset.livello!==String(status.level)){
      app.dataset.livello=String(status.level);
      for(const record of buildings.values())if(record.item.role==='production'&&record.item.volume)buildingImage(record);

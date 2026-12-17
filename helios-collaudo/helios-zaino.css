@@ -1,0 +1,23 @@
+.helios-actions #helios-zaino{color:#eed9af}
+#helios-zaino-risorse{width:min(calc(100vw - 24px),580px);max-width:580px;max-height:calc(100dvh - 26px);padding:0;border:1px solid #b89a6f;border-radius:12px;background:#112836;color:#f9ecd4;box-shadow:0 12px 45px #06141cd9;overflow:auto;overscroll-behavior:contain}
+#helios-zaino-risorse::backdrop{background:#07141cb3}
+#helios-zaino-risorse .zaino-contenuto{padding:14px}
+#helios-zaino-risorse header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#helios-zaino-risorse .zaino-occhiello{margin:0;color:#d1b58d;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+#helios-zaino-risorse h2{margin:2px 0 0;font:500 30px/1.05 Georgia,serif}
+#helios-zaino-risorse .zaino-chiudi{min-height:44px;padding:0 12px;border:1px solid #9c805b;border-radius:6px;background:#18384b;color:#f9ecd4;cursor:pointer}
+#helios-zaino-risorse .zaino-intro{margin:9px 0 12px;color:#e5ccaa;font-size:13px;line-height:1.35}
+#helios-zaino-risorse .zaino-tabella{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px}
+#helios-zaino-risorse li{padding:7px 8px;border:1px solid #6d624e;border-radius:6px;background:#152f40}
+#helios-zaino-risorse h3{margin:0;display:flex;justify-content:space-between;gap:4px;align-items:baseline;font:700 14px/1.15 system-ui,sans-serif}
+#helios-zaino-risorse small{color:#e8cfae;font-size:10px;font-weight:500}
+#helios-zaino-risorse .zaino-misure{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+#helios-zaino-risorse .zaino-misure span{display:flex;align-items:center;justify-content:space-between;gap:4px;border-radius:4px;padding:3px 4px;background:#0e2230}
+#helios-zaino-risorse .zaino-misure b{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#helios-zaino-risorse h2{color:#fff2dc}
+@media (max-width:430px){
+ #helios-zaino-risorse .zaino-tabella{gap:6px}
+ #helios-zaino-risorse li{padding-block:5px}
+ #helios-zaino-risorse .zaino-misure{margin-top:3px}
+ #helios-zaino-risorse .zaino-misure span{padding-block:2px}
+}
