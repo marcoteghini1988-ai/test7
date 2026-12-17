@@ -348,10 +348,12 @@ function render(){
   }
   if(central&&done){
    const run=action=>{const result=action();render();jade.notice(result.ok?words.complete:words.low);jade.focus();};
-   buttons.push({kind:'consume',fire:()=>run(()=>eco.consume(5))});
+   // Consumption remains an explicit action in the plant details, never an entrance.
+   azione(words.consume,()=>run(()=>eco.consume(5)));
    if(risorse.nextUpgrade!==null)buttons.push({kind:'upgrade',cost:risorse.nextUpgrade,fire:()=>run(()=>eco.upgrade())});
   }
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
+    restored:done,entryNote:central?Jade.words(CityJade.lang).noInterior:locked?words.locked:Jade.words(CityJade.lang).restore,
     level:central?risorse.level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
     status:locked?words.locked:!done&&!stato.boss?words.boss:!done&&stato.crediti<R.costo?words.low:central&&done?words.test:''});
  }

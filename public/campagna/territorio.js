@@ -370,7 +370,7 @@
          if(potenziaCentrale()){renderPopover();jade.focus();}
        }});
      }
-     jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,
+     jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,restored:done,
       level:central?resource.level:null,buttons,exit:()=>unchoose(true),
       summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss?words.boss:''});
    }

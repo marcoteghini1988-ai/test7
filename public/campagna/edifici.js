@@ -733,12 +733,19 @@ function panel(app,plate,refresh){
  let frame,active,controls,signature;
  const root=Jade.create(host,b=>{
   if(b===info){
+   Jade.notice(root);
    const open=plate.dataset.jade!=='detail';
    plate.dataset.jade=open?'detail':'summary';
    info.setAttribute('aria-expanded',String(open));
    return;
   }
-  controls[b===enter?0:1]?.fire();
+  const item=b===enter?controls.entry:controls.upgrade;
+  if(!item||item.disabled){
+   Jade.notice(root,b===enter?controls.entryNote:controls.upgradeNote);
+   return;
+  }
+  Jade.notice(root);
+  item.fire();
  });
  const q=s=>root.querySelector(s),bar=q('.bar'),info=q('.info'),enter=q('.enter'),up=q('.up'),close=q('.close');
  bar.classList.add('city');
@@ -760,21 +767,29 @@ function panel(app,plate,refresh){
  function hide(){
   host.actionVersion=(host.actionVersion||0)+1;
   cancelAnimationFrame(frame);
+  Jade.notice(root);
   host.hidden=tag.hidden=true;
   delete plate.dataset.jade;
   active=null;
  }
- function show({city,id,label,node,status,description,buttons,level,exit,summary}){
+ function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote}){
   const title=name(city,id,label);
-  const next=JSON.stringify([id,level,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
-  if(signature!==next)host.actionVersion=(host.actionVersion||0)+1;
+  // Ordinary structures have a single restoration. Plants use the economy register.
+  const cap=level==null?1:CampagnaEconomia.maxLevel;
+  const current=level==null?Number(restored):level;
+  const atMax=current>=cap;
+  const next=JSON.stringify([lang,id,current,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
+  if(signature!==next){
+   host.actionVersion=(host.actionVersion||0)+1;
+   Jade.notice(root);
+  }
   signature=next;
   const same=active===id;
   active=id;
   host.hidden=tag.hidden=false;
   if(!same)plate.dataset.jade='summary';
   info.setAttribute('aria-expanded',String(plate.dataset.jade==='detail'));
-  heading.textContent=title+(level==null?'':' · '+t.level+' '+level+'/'+CampagnaEconomia.maxLevel);
+  heading.textContent=title+' · '+t.level+' '+current+'/'+cap;
   tag.textContent=title;
   const lines=[status];
   for(const b of buttons)if(b.cost!=null)lines.push(t[b.kind]+' · '+b.cost+' '+t.credits);
@@ -800,17 +815,16 @@ function panel(app,plate,refresh){
     const note=box.querySelector('small,p');if(note)note.textContent=t.provisional;
    }
   }
-  controls=buttons;
+  const words=Jade.words(lang);
+  const entry=buttons.find(b=>b.kind==='enter'||b.kind==='inspect');
+  const upgrade=atMax?null:buttons.find(b=>['restore','rebuild','upgrade'].includes(b.kind));
+  controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
+   upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
-  [enter,up].forEach((button,i)=>{
-   const item=buttons[i];
-   if(!item&&root.activeElement===button)info.focus({preventScroll:true});
-   button.hidden=!item;
-   if(!item)return;
-   button.disabled=!!item.disabled;
-   button.querySelector('b,i').textContent=t[item.kind];
-   button.setAttribute('aria-label',t[item.kind]+(item.cost==null?'':' · '+item.cost+' '+t.credits));
-  });
+  const right=atMax?words.max:t.upgrade;
+  enter.querySelector('b').textContent=t.enter;
+  up.querySelector('i').textContent=right;
+  up.setAttribute('aria-label',right+(upgrade?.cost==null?'':' · '+upgrade.cost+' '+t.credits));
   cancelAnimationFrame(frame);
   function position(){
    if(plate.hidden||!node.isConnected){hide();return;}

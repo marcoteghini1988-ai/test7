@@ -1,5 +1,87 @@
 (() => {
 'use strict';
+const labels={
+ "it": {
+  "max": "LV max",
+  "reached": "Livello massimo",
+  "unavailable": "Potenziamento non disponibile per questo edificio.",
+  "noInterior": "Questo edificio non ha un interno visitabile.",
+  "restore": "Ripristina prima l’edificio.",
+  "command": "Consulta le carte della tua collezione.",
+  "hangar": "Gestisci le postazioni e le riparazioni delle Madri.",
+  "shop": "Consulta il mercato e i pacchetti disponibili.",
+  "challenges": "Consulta le missioni giornaliere.",
+  "museum": "Esplora la Cripta e le sue postazioni."
+ },
+ "en": {
+  "max": "LV max",
+  "reached": "Maximum level",
+  "unavailable": "No upgrade is available for this building.",
+  "noInterior": "This building has no interior to enter.",
+  "restore": "Restore the building first.",
+  "command": "Browse your card collection.",
+  "hangar": "Manage bays and Mother repairs.",
+  "shop": "View the market and available packs.",
+  "challenges": "View daily missions.",
+  "museum": "Explore the Crypt and its stations."
+ },
+ "de": {
+  "max": "LV max",
+  "reached": "Höchststufe",
+  "unavailable": "Für dieses Gebäude ist kein Ausbau verfügbar.",
+  "noInterior": "Dieses Gebäude hat keinen begehbaren Innenraum.",
+  "restore": "Repariere zuerst das Gebäude.",
+  "command": "Sieh dir deine Kartensammlung an.",
+  "hangar": "Verwalte Stellplätze und Reparaturen der Muttermaschinen.",
+  "shop": "Öffne den Markt und die verfügbaren Pakete.",
+  "challenges": "Sieh dir die täglichen Missionen an.",
+  "museum": "Erkunde die Krypta und ihre Stationen."
+ },
+ "es": {
+  "max": "NV máx",
+  "reached": "Nivel máximo",
+  "unavailable": "No hay mejoras disponibles para este edificio.",
+  "noInterior": "Este edificio no tiene un interior accesible.",
+  "restore": "Restaura primero el edificio.",
+  "command": "Consulta tu colección de cartas.",
+  "hangar": "Gestiona puestos y reparaciones de las Madres.",
+  "shop": "Consulta el mercado y los paquetes disponibles.",
+  "challenges": "Consulta las misiones diarias.",
+  "museum": "Explora la cripta y sus estaciones."
+ },
+ "fr": {
+  "max": "Niv. max",
+  "reached": "Niveau maximum",
+  "unavailable": "Aucune amélioration disponible pour ce bâtiment.",
+  "noInterior": "Ce bâtiment ne possède pas d’intérieur accessible.",
+  "restore": "Restaurez d’abord le bâtiment.",
+  "command": "Consultez votre collection de cartes.",
+  "hangar": "Gérez les emplacements et les réparations des Mères.",
+  "shop": "Consultez le marché et les paquets disponibles.",
+  "challenges": "Consultez les missions quotidiennes.",
+  "museum": "Explorez la crypte et ses stations."
+ },
+ "zh": {
+  "max": "满级",
+  "reached": "已达最高等级",
+  "unavailable": "此建筑暂无升级选项。",
+  "noInterior": "此建筑没有可进入的内部区域。",
+  "restore": "请先修复建筑。",
+  "command": "查看收藏的卡牌。",
+  "hangar": "管理机位和母机维修。",
+  "shop": "查看市场和可用卡包。",
+  "challenges": "查看每日任务。",
+  "museum": "探索地穴及其站点。"
+ }
+};
+const words=lang=>Object.hasOwn(labels,lang)?labels[lang]:labels.it;
+const timers=new WeakMap();
+function notice(root,message=''){
+ const out=root.querySelector('.feedback');
+ clearTimeout(timers.get(root));
+ out.textContent=message;
+ if(message)timers.set(root,setTimeout(()=>out.textContent='',3500));
+}
 function create(host,activate){
  const root=host.attachShadow({mode:'open'});
  root.innerHTML=`
@@ -34,7 +116,6 @@ i{position:absolute;top:28px;width:86px;background:linear-gradient(#36545a,#0d25
  i:lang(de),i:lang(fr){font-size:12px}
 .down span,button:active span{background:linear-gradient(#03141c,#0d635d)!important}
 .bar button:not(.enter,.close){width:86px;margin:0 clamp(0px,calc(25vw - 72px),7.5px)}
-.bar:has(.up[hidden]) button.info{margin-left:0}
 .bar button:not(.enter,.close):before,.bar button:not(.enter,.close) em{left:15.5px;right:15.5px}
 
  button:focus-visible{outline:2px solid white;outline-offset:2px}
@@ -44,16 +125,15 @@ i{position:absolute;top:28px;width:86px;background:linear-gradient(#36545a,#0d25
 
  [hidden]{display:none!important}
  .bar{z-index:40}
- .bar:has(.info[hidden]) .up{margin-right:0}
- .bar:has(.enter[hidden]) .info{margin-left:0}
- .bar:has(.enter[hidden]) .up{margin-right:0}
- .bar:has(.info[hidden]) .enter,.bar:has(.up[hidden]) .enter{flex-shrink:0}
  .bar.city h2,.bar.long h2{padding:0 38px;white-space:normal;line-height:16px;font-size:clamp(13px,3.8vw,17px);display:grid;place-items:center;height:32px;top:-3px}
  .bar.city h2:before,.bar.city h2:after,.bar.long h2:before,.bar.long h2:after{content:none}
  .bar.city{position:fixed;left:0;bottom:0;z-index:1000}
  .bar.city:before{background:#081c23;clip-path:none;top:-4px}
- .note{position:absolute;bottom:95px;left:0;width:100%;background:#081c23ec;text-align:center;padding:3px 6px;font:600 12px/15px system-ui;color:#ffe7ae;pointer-events:none}
- .note:empty{display:none}
+ .note,.feedback{position:absolute;bottom:95px;left:0;width:100%;background:#081c23ec;text-align:center;padding:3px 6px;font:600 12px/15px system-ui;color:#ffe7ae;pointer-events:none}
+ .note:empty,.feedback:empty{display:none}
+ .feedback{z-index:2;background:#092732;color:#fff2c7}
+ .note:not(:empty)+.feedback{bottom:116px}
+ .feedback{font-size:14px;line-height:18px;padding:6px 10px}
  .bar.city .enter b{font-size:14px;line-height:1.1}
  .bar.city i{font-size:12px}
  .bar.city .up i{width:clamp(88px,28vw,106px);font:700 12px/20px system-ui}
@@ -65,7 +145,7 @@ i{position:absolute;top:28px;width:86px;background:linear-gradient(#36545a,#0d25
  .bar.city button:disabled{opacity:.72;cursor:default}
  @media(max-width:340px){.bar.city .enter{width:106px}.bar.city i{font-size:11px}}
  </style>
- <div class="bar"><div class="note" role="status"></div><h2 aria-live="polite"></h2>
+ <div class="bar"><div class="note" role="status"></div><div class="feedback" role="status" aria-atomic="true"></div><h2 aria-live="polite"></h2>
   <button type="button" class="info"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 11h2v6m-2 0h4M12 7v.5" stroke-width="2.5"/></svg><i>Info</i></span></em></button>
   <button type="button" class="enter"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a8 8 0 1 1 16 0v10h-4V10a4 4 0 0 0-8 0v10z" fill="currentColor" stroke="none"/><path d="M2 21h7m6 0h7M3 11h6m6 0h6M12 12v8m-3-3 3 3 3-3"/></svg><b>Entra</b></span></em></button>
   <button type="button" class="up"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 9-9 9 9-9-5zM3 21l9-9 9 9-9-5z" fill="currentColor"/></svg><i>Migliora</i></span></em></button>
@@ -108,5 +188,5 @@ i{position:absolute;top:28px;width:86px;background:linear-gradient(#36545a,#0d25
  }
  return root;
 }
-window.Jade={create};
+window.Jade={create,notice,words};
 })();

@@ -213,6 +213,16 @@ if(document.body.classList.contains('official-embedded')){
  host.hidden=true;
  enter.closest('footer').after(host);
  const root=Jade.create(host,button=>{
+  const words=Jade.words(state.arenaCopy.lang);
+  const cap=state.buildingCaps[selectedId];
+  if(button.classList.contains('up')&&(!cap||state.tracks[selectedId].level>=cap)){
+   Jade.notice(root,cap?words.reached:words.unavailable);
+   return;
+  }
+  if(button.classList.contains('info')&&selectedId!=='arena'){
+   Jade.notice(root,words[selectedId]);
+   return;
+  }
   if(button.classList.contains('enter'))enter.click();
   else if(selectedId==='arena'){
    window.parent.postMessage({type:'eclissi:open-building',building:button.classList.contains('up')?'arenaUpgrade':'arenaInfo'},location.origin);
@@ -226,15 +236,19 @@ if(document.body.classList.contains('official-embedded')){
  const tag=document.createElement('span');
  tag.setAttribute('aria-hidden','true');
  tag.className='arena-selected-name';
- let state,selectedId;
+ let state,selectedId,signature;
  const sync=()=>{
   const plot=document.querySelector('[data-edificio-home][aria-pressed="true"]');
-  if(selectedId!==plot?.dataset.edificioHome)host.actionVersion=(host.actionVersion||0)+1;
+
   selectedId=plot?.dataset.edificioHome;
   const visible=!!plot&&!enter.hidden&&!!state;
   host.hidden=tag.hidden=!visible;
   enter.closest('footer').hidden=visible;
-  if(!visible)return;
+  if(!visible){
+   signature=null;
+   Jade.notice(root);
+   return;
+  }
   const copy=state.arenaCopy;
   const name=state.buildingNames[selectedId];
   const track=state.tracks[selectedId],max=state.buildingCaps[selectedId];
@@ -245,15 +259,20 @@ if(document.body.classList.contains('official-embedded')){
   const heading=root.querySelector('h2');
   if(heading.textContent!==title)heading.textContent=title;
   root.querySelector('.bar').classList.toggle('long',title.length>21);
-  info.hidden=selectedId!=='arena';
+
   info.querySelector('i').textContent=copy.info;
   root.querySelector('.enter b').textContent=copy.enter;
-  upgrade.querySelector('i').textContent=copy.upgrade;
+  const atMax=!!max&&track.level>=max;
+  const next=selectedId+':'+copy.lang+':'+title;
+  if(signature!==next){
+   host.actionVersion=(host.actionVersion||0)+1;
+   signature=next;
+   Jade.notice(root);
+  }
+  const label=atMax?Jade.words(copy.lang).max:copy.upgrade;
+  if(upgrade.querySelector('i').textContent!==label)upgrade.querySelector('i').textContent=label;
   close.title=copy.back;
   close.setAttribute('aria-label',copy.back);
-  const hide=!max||track.level>=max;
-  if(hide&&root.activeElement===upgrade)root.querySelector('.enter').focus({preventScroll:true});
-  upgrade.hidden=hide;
  };
  window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='eclissi:village-state')return;
