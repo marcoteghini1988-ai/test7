@@ -10,17 +10,6 @@
   },
   "landmarks": [
     {
-      "id": "production",
-      "name": "Centrale della Penombra",
-      "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
-      "x": 31.071,
-      "y": 39.216,
-      "w": 29.286,
-      "h": 13.191,
-      "art": "art/production0.webp",
-      "restoredArt": "art/production1.webp"
-    },
-    {
       "id": "workshop",
       "name": "Officina delle Lanterne",
       "description": "La ruota aziona il mantice del forno delle macchine Ombra.",
@@ -30,6 +19,17 @@
       "h": 12.745,
       "art": "art/workshop0.webp",
       "restoredArt": "art/workshop1.webp"
+    },
+    {
+      "id": "production",
+      "name": "Centrale della Penombra",
+      "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
+      "x": 31.071,
+      "y": 39.216,
+      "w": 29.286,
+      "h": 13.191,
+      "art": "art/production0.webp",
+      "restoredArt": "art/production1.webp"
     },
     {
       "id": "shop",
@@ -94,56 +94,56 @@
   "opponents": [
     {
       "name": "Vela della Notte I",
-      "x": 61.96,
-      "y": 36.9,
+      "x": 75.893,
+      "y": 37.79,
       "description": "Sotto le mura del castello."
     },
     {
       "name": "Vela della Notte II",
-      "x": 45.71,
-      "y": 43.58,
+      "x": 48.571,
+      "y": 43.048,
       "description": "Al bivio dei condensatori."
     },
     {
       "name": "Vela della Notte III",
-      "x": 34.29,
-      "y": 50.8,
+      "x": 44.286,
+      "y": 50.802,
       "description": "Ai forni della bottega."
     },
     {
       "name": "Vela della Notte IV",
-      "x": 69.11,
-      "y": 55.44,
+      "x": 63.036,
+      "y": 54.635,
       "description": "Fra le lanterne dei tre suggelli."
     },
     {
       "name": "Mosaico di Ombra I",
-      "x": 39.46,
-      "y": 61.76,
+      "x": 47.321,
+      "y": 60.873,
       "description": "Sul sentiero dei banchi."
     },
     {
       "name": "Mosaico di Ombra II",
-      "x": 39.29,
-      "y": 85.38,
+      "x": 48.571,
+      "y": 85.472,
       "description": "Accanto al paranco."
     },
     {
       "name": "Mosaico di Ombra III",
-      "x": 60.0,
-      "y": 83.6,
+      "x": 62.321,
+      "y": 86.898,
       "description": "Ai piedi della scala del corvo."
     },
     {
       "name": "Mosaico di Ombra IV",
-      "x": 58.21,
-      "y": 76.74,
+      "x": 58.214,
+      "y": 80.214,
       "description": "A sinistra del portone."
     },
     {
       "name": "Cervo di Bruma",
-      "x": 81.25,
-      "y": 76.65,
+      "x": 82.5,
+      "y": 80.214,
       "description": "A destra del portone."
     }
   ],
