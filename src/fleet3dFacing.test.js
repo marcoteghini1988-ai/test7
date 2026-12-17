@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fleetBattleCameraAngle as angle} from './fleet3dMotion.js';
+import {fleetBattleCameraAngle as angle,fleetBattlePitch as pitch} from './fleet3dMotion.js';
 import {campaignEncounterMother} from './overhaul/campaignEncounterMothers.js';
 import {PREBOSS_CARDS} from './overhaul/prebossCatalog.js';
 import {OFFICIAL_MOTHER_IDS} from './fleetNext/officialMotherIds.js';
@@ -24,7 +24,7 @@ test('opposite views, no change to supports, detail views or already aligned mac
   assert.equal(angle('player','support',modelId),Math.PI);
   assert.equal(angle('enemy','mother',modelId,true),0);
  }
- assert.equal(changed,16);
+ assert.equal(changed,14);
  for(const id of [...OFFICIAL_MOTHER_IDS,'NPC-01-03']){
   assert.equal(angle('player','mother',id),Math.PI);
   assert.equal(angle('enemy','mother',id),0);
@@ -34,5 +34,20 @@ test('2D art always uses the original side, never a rotated front',()=>{
  for(const id of ['C02','R01','L04']){
   assert.match(motherMachineBattleArt(id,'Leggendaria','player'),/-rear\.png$/);
   assert.match(motherMachineBattleArt(id,'Leggendaria','enemy'),/-front\.png$/);
+ }
+});
+
+test('broadside artwork of the sail, kite and rotor uses level views only in battle',()=>{
+ const level=['NPC-04-04','NPC-09-04','NPC-09-08'];
+ for(const id of level){
+  assert.equal(angle('enemy','mother',id),0);
+  assert.equal(angle('player','mother',id),Math.PI);
+ }
+ for(const id of [...PREBOSS_CARDS.map(c=>c.modelId),...OFFICIAL_MOTHER_IDS]){
+  for(const airborne of [true,false]){
+   assert.equal(pitch('mother',id,airborne),level.includes(id)?0:(airborne?.43:.31));
+   assert.equal(pitch('mother',id,airborne,true),airborne?.43:.31);
+   assert.equal(pitch('support',id,airborne),airborne?.24:.31);
+  }
  }
 });

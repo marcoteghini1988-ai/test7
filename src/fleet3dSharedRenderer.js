@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {loadArtModel} from './fleet3dArtModels.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {fleet3DMobility} from './fleet3dMobility.js';
-import {fleetIdleMotion,fleetIdleAltitude,fleetBattleCameraAngle} from './fleet3dMotion.js';
+import {fleetIdleMotion,fleetIdleAltitude,fleetBattleCameraAngle,fleetBattlePitch} from './fleet3dMotion.js';
 // One real GPU context for the entire fleet. Each view is composited to its
 // own DOM canvas, preserving all official hitboxes, stacking and HUD layers.
 let singleton=null;
@@ -64,7 +64,7 @@ function registerResolvedFleet3DSlot(canvas,{kind,id,rarity,side,fusionPartner=n
  const rim=new THREE.DirectionalLight(side==='enemy'?0x82b6ff:0xf6c58e,.95);rim.position.set(4,3,-6);scene.add(rim);const fill=new THREE.DirectionalLight(0x7896bf,.32);fill.position.set(-2,1,3);scene.add(fill);const carrier=new THREE.Group();carrier.add(model.group);scene.add(carrier);
  model.update(0,0);model.group.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model.group),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
  if(!Number.isFinite(size.x)||size.length()<=0)throw Error('Empty geometry');const radius=size.length()/2,airborne=fleet3DMobility(kind,id)==='airborne',lift=airborne&&!detail?Math.max(size.y*.24,Math.max(size.x,size.z)*.14):0;
- const pitchAngle=kind==='mother'?(airborne?.43:.31):airborne?.24:.31;
+ const pitchAngle=fleetBattlePitch(kind,id,airborne,detail);
  const originalCenter=center.clone();center.y-=b.min.y;center.y+=lift*.43;
  // Coordinated single arena light in screen space, with true projected geometry shadows.
  const mirror=side==='player'?-1:1;
