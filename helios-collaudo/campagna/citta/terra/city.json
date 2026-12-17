@@ -11,10 +11,10 @@
     {
       "id": "arena",
       "name": "Arena delle Bancate",
-      "x": 52.214285714285715,
-      "y": 27.11323763955343,
-      "w": 29.57142857142857,
-      "h": 12.519936204146731,
+      "x": 30,
+      "y": 24.56140350877193,
+      "w": 27.82671428571428,
+      "h": 11.781259968102074,
       "art": "art/arena-mappa-rovina.webp",
       "restoredArt": "art/arena-mappa-restauro.webp",
       "description": "L’anello delle gradinate domina il passo. Il portone si apre dopo nove vittorie distinte.",
@@ -24,10 +24,10 @@
     {
       "id": "landmark",
       "name": "Gallerie della vena nera",
-      "x": 14.92857142857143,
-      "y": 70.81339712918661,
-      "w": 26.142857142857146,
-      "h": 15.311004784688995,
+      "x": 85.14285714285714,
+      "y": 77.03349282296651,
+      "w": 28.234285714285715,
+      "h": 16.535885167464116,
       "art": "art/landmark-rovina.webp",
       "restoredArt": "art/landmark-restauro.webp",
       "description": "Il binario entra nella vena di ossidiana. Il sentiero delle sfide resta in superficie.",
@@ -36,10 +36,10 @@
     {
       "id": "locks",
       "name": "Cassaforte di faglia",
-      "x": 82.35714285714286,
-      "y": 46.49122807017544,
-      "w": 23.57142857142857,
-      "h": 10.685805422647528,
+      "x": 14.857142857142858,
+      "y": 67.30462519936205,
+      "w": 25.22142857142857,
+      "h": 11.433811802232855,
       "art": "art/locks-rovina.webp",
       "restoredArt": "art/locks-restauro.webp",
       "description": "La ruota di bronzo comanda la serratura scavata nella faglia."
@@ -47,10 +47,10 @@
     {
       "id": "salvage",
       "name": "Pozzo dei recuperi",
-      "x": 18.142857142857142,
-      "y": 46.96969696969697,
-      "w": 24.857142857142858,
-      "h": 10.127591706539075,
+      "x": 15,
+      "y": 48.56459330143541,
+      "w": 27.094285714285718,
+      "h": 11.039074960127593,
       "art": "art/salvage-rovina.webp",
       "restoredArt": "art/salvage-restauro.webp",
       "description": "Il braccio del verricello riporta i materiali in superficie dal pozzo."
@@ -58,10 +58,10 @@
     {
       "id": "shop",
       "name": "Mercato dei cavatori",
-      "x": 26.857142857142858,
-      "y": 37.55980861244019,
-      "w": 25.428571428571427,
-      "h": 9.330143540669857,
+      "x": 15,
+      "y": 33.173843700159495,
+      "w": 23.648571428571433,
+      "h": 8.677033492822968,
       "art": "art/shop-rovina.webp",
       "restoredArt": "art/shop-restauro.webp",
       "description": "Le tende proteggono i banchi dei cristalli, i pacchetti Terra e l’Emendatore."
@@ -69,10 +69,10 @@
     {
       "id": "workshop",
       "name": "Segheria del basalto",
-      "x": 80.85714285714286,
-      "y": 58.53269537480064,
-      "w": 29.714285714285715,
-      "h": 11.961722488038278,
+      "x": 84.14285714285714,
+      "y": 57.89473684210527,
+      "w": 30.60571428571429,
+      "h": 12.320574162679426,
       "art": "art/workshop-rovina.webp",
       "restoredArt": "art/workshop-restauro.webp",
       "description": "La sega a disco e le travi di carico servono la lavorazione del basalto."
@@ -80,10 +80,10 @@
     {
       "id": "production",
       "name": "Centrale di sottosuolo",
-      "x": 76.57142857142857,
-      "y": 33.014354066985646,
-      "w": 26.285714285714285,
-      "h": 12.918660287081341,
+      "x": 83.42857142857143,
+      "y": 40.111642743221694,
+      "w": 27.6,
+      "h": 13.564593301435407,
       "art": "art/production-rovina.webp",
       "restoredArt": "art/production-restauro.webp",
       "description": "I tre scambiatori seguono la vena calda. La centrale produce energia e crediti Terra."
@@ -92,56 +92,56 @@
   "opponents": [
     {
       "name": "Tecnico di recupero",
-      "x": 46.57142857142857,
-      "y": 92.50398724082935,
+      "x": 47.285714285714285,
+      "y": 92.10526315789474,
       "description": "Si trova all’inizio della salita."
     },
     {
       "name": "Ingegnere energetico",
-      "x": 71.28571428571429,
-      "y": 80.06379585326954,
+      "x": 38.714285714285715,
+      "y": 82.45614035087719,
       "description": "Si trova alla scala bassa."
     },
     {
       "name": "Ufficiale del reattore",
-      "x": 24.714285714285715,
-      "y": 77.99043062200957,
+      "x": 47,
+      "y": 73.84370015948964,
       "description": "Si trova accanto al binario."
     },
     {
       "name": "Capomeccanico",
-      "x": 66.28571428571429,
-      "y": 69.45773524720893,
+      "x": 48.57142857142857,
+      "y": 65.23125996810208,
       "description": "Si trova al tornante della vena nera."
     },
     {
       "name": "Tecnico di conversione energetica",
-      "x": 58.142857142857146,
-      "y": 58.293460925039874,
+      "x": 57.714285714285715,
+      "y": 57.09728867623605,
       "description": "Si trova davanti alla segheria."
     },
     {
       "name": "Lirena Vessalun",
-      "x": 37.142857142857146,
-      "y": 50.63795853269537,
+      "x": 39.142857142857146,
+      "y": 48.64433811802233,
       "description": "Si trova al bivio del pozzo."
     },
     {
       "name": "Ingegnere di ricostruzione",
-      "x": 55.142857142857146,
-      "y": 43.22169059011164,
+      "x": 57.142857142857146,
+      "y": 40.590111642743224,
       "description": "Si trova sul ripiano della faglia."
     },
     {
       "name": "Coordinatore dei supporti",
-      "x": 43.285714285714285,
-      "y": 37.79904306220096,
+      "x": 36.42857142857143,
+      "y": 33.5725677830941,
       "description": "Si trova davanti al mercato."
     },
     {
       "name": "Magistro Ossidiana",
-      "x": 58.857142857142854,
-      "y": 33.333333333333336,
+      "x": 53.285714285714285,
+      "y": 26.874003189792667,
       "description": "Si trova sotto il passo dell’arena."
     }
   ],
