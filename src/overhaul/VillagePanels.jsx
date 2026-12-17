@@ -147,7 +147,7 @@ export function ApprovedAssettoPanel({playerLevel=1,locale='it'}){
   {active&&<FleetCollectionWorkshop key={active.instanceId} approvedCampaign approvedMotherId={active.shipId}/>}
  </section>;
 }
-export function ApprovedHangarPanel({locale='it'}){
+export function ApprovedHangarPanel({locale='it',onExit}){
  const {view,inventory,now,t,ships,active,name,status,distinct,replace,error,busy}=useMachines(locale);
  const [bay,setBay]=useState(0),[actions,setActions]=useState(false),[picker,setPicker]=useState(false),[failed,setFailed]=useState(false);
  const support=readSupportCollection(),slot=bay<=view.supportBays?bay:0;
@@ -168,22 +168,36 @@ export function ApprovedHangarPanel({locale='it'}){
  function arrow(n){return <button className="jade-key bay-arrow" aria-label={title(n)} onClick={()=>go(n)}>{n===1||slot===2?'‹':'›'}</button>;}
  const kind=slot?'support':'mother',id=slot?model?.shipModelId:active.shipId;
  const art=slot?model?.visual?.replace(/^\/assets/,ASSET_ROOT):motherMachineBattleArt(id,c.rarita,'enemy',ASSET_ROOT);
- return <section className="machine-bay" aria-label={title(slot)}>
-  <h2>{title(slot)}</h2>
+ const room=React.useRef(null);
+ useEffect(()=>{room.current?.focus({preventScroll:true});},[slot]);
+ function back(e){
+  if(e.key!=='Escape')return;
+  e.preventDefault();e.stopPropagation();
+  if(picker)setPicker(false);
+  else if(actions)setActions(false);
+  else if(slot)go(0);
+  else onExit();
+ }
+ return <section ref={room} tabIndex={-1} className="machine-bay" aria-label={title(slot)} onKeyDown={back} data-bay={slot}>
   <div className="bay-stage">
+   <img className="workshop-room" alt="" draggable="false" src={new URL('./officina.webp',import.meta.url).href}/>
    <div>{slot===2?arrow(0):!slot&&view.supportBays>=1?arrow(1):null}</div>
-   <button key={slot} className="bay-machine" data-wide={!slot&&id==='N00'} aria-label={heading} aria-expanded={actions} onClick={()=>{setActions(!actions);setPicker(false);}}>
+   <button key={slot} type="button" className="bay-machine" data-empty={!c} data-wide={!slot&&id==='N00'} aria-label={title(slot)+" · "+heading} aria-expanded={actions} onClick={()=>{setActions(!actions);setPicker(false);}}>
     {!c?<span>＋</span>:hasOfficialMachineModel(kind,id,c.rarita)?
      <Fleet3DModelSlot key={c.instanceId} kind={kind} id={id} rarity={c.rarita} side="enemy" detail art={art} name={heading}/>:
      art?<img src={art} alt=""/>:heading}
    </button>
    <div>{slot===1?arrow(0):!slot&&view.supportBays>=2?arrow(2):null}</div>
   </div>
-  <h3>{heading}</h3>
+  <div className="bay-caption" key={slot} aria-live="polite">
+   <h2>{title(slot)}</h2>
+   <h3>{heading}</h3>
+  </div>
+  <div className="bay-dock" key={"tools"+slot} data-open={actions}>
   {!slot&&<>
    {s.damaged&&<strong>{t.destroyed}</strong>}
    {s.job&&!actions&&<p role="timer">{t.working} · {duration(s.remainingMs)}</p>}
-   <RepairBalance view={view} now={now} t={t}/>
+   {actions&&<RepairBalance view={view} now={now} t={t}/>}
   </>}
   {actions&&<div className="bay-actions">
    {!slot&&<RepairControl c={c} inventory={inventory} now={now} locale={locale}/>}
@@ -197,6 +211,7 @@ export function ApprovedHangarPanel({locale='it'}){
    </div>}
    {(failed||error)&&<p role="alert">{arenaText(locale).failed}</p>}
   </div>}
+  </div>
  </section>;
 }
 
