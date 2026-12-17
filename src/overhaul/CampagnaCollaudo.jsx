@@ -58,10 +58,28 @@ function CollaudoMap({map,art,opened,onEnter}){
  </div>;
 }
 
+function RisorseCollaudo({ready,pending}){
+ const [wallets,setWallets]=useState([]);
+ useEffect(()=>{
+  if(!ready)return;
+  const refresh=()=>setWallets(window.CampagnaEconomia.snapshots());
+  refresh();const timer=setInterval(refresh,1000);
+  return ()=>clearInterval(timer);
+ },[ready]);
+ return <section className="collaudo2040-risorse" aria-labelledby={scope+'-risorse'}>
+  <header><small>Campagna 2040 · Collaudo</small><h2 id={scope+'-risorse'}>Risorse delle centrali</h2></header>
+  <p>Saldi provvisori delle dieci città. Restano separati dai salvataggi del gioco.</p>
+  {!ready&&pending}
+  {ready&&<ol>{wallets.map(w=><li key={w.element}><h3>{w.element} <small>{w.level?'Livello '+w.level:'In rovina'}</small></h3>
+   <dl><div><dt>Crediti</dt><dd>{w.credits} / {w.creditCapacity}</dd></div><div><dt>Energia</dt><dd>{w.energy} / {w.capacity}</dd></div></dl>
+  </li>)}</ol>}
+ </section>;
+}
+
 export function useCampagnaCollaudo(){
- const opener=useRef(null),zainoButton=useRef(null),cityClose=useRef(null),stage=useRef(null),bag=useRef(null),bagClose=useRef(null);
+ const opener=useRef(null),cityClose=useRef(null),stage=useRef(null);
  const frames=useRef(new Map());
- const [active,setActive]=useState(null),[visited,setVisited]=useState([]),[bagOpen,setBagOpen]=useState(false),[wallets,setWallets]=useState([]),[error,setError]=useState(false);
+ const [active,setActive]=useState(null),[visited,setVisited]=useState([]),[error,setError]=useState(false);
  const [ready,setReady]=useState(false);
  const [retry,setRetry]=useState(0);
  useEffect(()=>()=>{window.CampagnaEconomia?.clearSession?.();},[]);
@@ -80,11 +98,6 @@ export function useCampagnaCollaudo(){
   if(active&&!dialog.open){dialog.showModal();cityClose.current?.focus({preventScroll:true});}
   else if(!active&&dialog.open)dialog.close();
  },[active]);
- useLayoutEffect(()=>{
-  const dialog=bag.current;if(!dialog)return;
-  if(bagOpen&&!dialog.open){dialog.showModal();bagClose.current?.focus({preventScroll:true});}
-  else if(!bagOpen&&dialog.open)dialog.close();
- },[bagOpen]);
  useEffect(()=>{
   if(!active||!ready)return;
   function receive(event){
@@ -96,17 +109,7 @@ export function useCampagnaCollaudo(){
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
  },[active,ready]);
- useEffect(()=>{
-  if(!bagOpen||!ready)return;
-  const refresh=()=>setWallets(window.CampagnaEconomia.snapshots());
-  refresh();const timer=setInterval(refresh,1000);
-  return ()=>clearInterval(timer);
- },[bagOpen,ready]);
  const renderMap=props=><CollaudoMap {...props} onEnter={enter}/>;
- const zaino=<button type="button" ref={zainoButton} className="collaudo2040-zaino" aria-haspopup="dialog"
-  aria-label="Zaino · Risorse del collaudo" title="Zaino · Risorse del collaudo" onClick={()=>setBagOpen(true)}>
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6V5a4 4 0 0 1 8 0v1M6 20v-9a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M6 13h12M9 16v4m-6-6v4m18-4v4"/></svg>
- </button>;
  const pending=error?<p role="alert">Risorse del collaudo non disponibili. <button type="button" onClick={()=>{setError(false);setRetry(v=>v+1);}}>Riprova</button></p>:<p role="status">Attendere il registro del collaudo…</p>;
  const dialoghi=typeof document==='undefined'?null:createPortal(<>
   <dialog ref={stage} id="collaudo-fulmine" className="collaudo2040-stage" hidden={!active}
@@ -122,16 +125,6 @@ export function useCampagnaCollaudo(){
     ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}
     src={townPath(id)} data-territorio={id} hidden={id!==active} allowFullScreen/>)}
   </dialog>
-  <dialog ref={bag} className="collaudo2040-bag" aria-labelledby={scope+'-risorse'}
-   onClose={()=>{setBagOpen(false);zainoButton.current?.focus({preventScroll:true});}}>
-   <header><div><small>Campagna 2040 · Collaudo</small><h2 id={scope+'-risorse'}>Risorse nello zaino</h2></div>
-    <button type="button" ref={bagClose} onClick={()=>setBagOpen(false)}>Chiudi</button></header>
-   <p>Saldi provvisori delle dieci città per questa sessione del collaudo. Non si salvano nello zaino o nei progressi del gioco.</p>
-   {!ready&&pending}
-   {ready&&<ol>{wallets.map(w=><li key={w.element}><h3>{w.element} <small>{w.level?'Livello '+w.level:'In rovina'}</small></h3>
-    <dl><div><dt>Crediti</dt><dd>{w.credits} / {w.creditCapacity}</dd></div><div><dt>Energia</dt><dd>{w.energy} / {w.capacity}</dd></div></dl>
-   </li>)}</ol>}
-  </dialog>
  </>,document.body);
- return {renderMap,zaino,dialoghi};
+ return {renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};
 }
