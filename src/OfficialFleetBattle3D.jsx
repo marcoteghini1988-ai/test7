@@ -1,3 +1,4 @@
+import {voltilleryBattleView,voltilleryEmitter} from './voltilleryBattleView.js';
 import {CITY_CAMPAIGN_ROUTES,readLegacyCityHistory,resolveGravityCityBattle} from './cityCampaignRoutes.js';
 import {approvedCampaignEncounterForBattle as gravityBattleProfile} from './officialBossMotherShips.js';
 import {approvedVillageView,approvedMotherRepairStatus,approvedMotherRepairMinutes} from './overhaul/villageProgression.js';
@@ -211,7 +212,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
  const npc=campaignEncounterMotherById(mother.id);
  const modelRarity=mother.rarita||unit.motherCardRarity||nativeMotherRarity(mother.id);
- const authoredMother=hasOfficialMachineModel('mother',mother.id,modelRarity);
+ const voltilleryView=voltilleryBattleView(mother.id,modelRarity,side);
+ const authoredMother=!voltilleryView&&hasOfficialMachineModel('mother',mother.id,modelRarity);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
  const currentImpact=impact?.escortDamage>0||impact?.machineDamage>0?null:fleetImpactVisual(impact);
  const projection=hologramDisplayEscorts(unit,ply);
@@ -219,7 +221,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
   {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
-   data-mother-model={mother.id}
+   data-mother-model={mother.id} data-voltillery-view={voltilleryView}
    data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
    style={{opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
@@ -799,7 +801,12 @@ export default function OfficialFleetBattle3D({
    }
    const item=phases[i],flow=fleetResolutionSequence(item.events,item.selected,battle,result);
    const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
-   const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{const el=document.querySelector('[data-fleet-side="'+w+'"] .official-mother .fleet3d-model-slot[data-model3d="ready"]');try{return JSON.parse(el?.dataset.emissionPoints||'[]').length>0;}catch{return false;}});
+   const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{
+    const hull=document.querySelector('[data-fleet-side="'+w+'"] .official-mother');
+    if(voltilleryEmitter(hull))return true;
+    const el=hull?.querySelector('.fleet3d-model-slot[data-model3d="ready"]');
+    try{return JSON.parse(el?.dataset.emissionPoints||'[]').length>0;}catch{return false;}
+   });
    setLastFx({modelGeneratorSides,counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});

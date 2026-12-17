@@ -10,7 +10,9 @@
 .official-mother:has(.fleet3d-model-slot--ready) .f3d-flight-reactors,.official-mother:has(.fleet3d-model-slot--ready) .f3d-flight-floor-light{visibility:hidden;}
 .live-escort:has(.fleet3d-model-slot--ready) .f3d-craft-hover,.official-mother:has(.fleet3d-model-slot--ready) .f3d-craft-hover{animation:none!important;}
 /* Real 3D geometry must not inherit the non-uniform flattening of old sprites. */
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .fleet-ship-wrap.official-mother[data-voltillery-view],
 .es-math-scope .f3d-approved-layout .live-fighter--enemy .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.76)!important;}
+.es-math-scope .f3d-approved-layout .live-fighter--player .fleet-ship-wrap.official-mother[data-voltillery-view],
 .es-math-scope .f3d-approved-layout .live-fighter--player .fleet-ship-wrap.official-mother:has(.fleet3d-model-slot--ready){transform:translateX(-50%) scale(.86)!important;}
 .es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort .fleet3d-model-slot--support{width:100px;height:100px;left:-3px;top:-8px;}
 

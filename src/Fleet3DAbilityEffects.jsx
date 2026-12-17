@@ -1,3 +1,4 @@
+import {voltilleryEmitter} from './voltilleryBattleView.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import React,{useEffect,useRef} from 'react';
 import {fleet3DCues,opponentSide,machineCueStamp,SUPPORT_SKILL_BY_MODEL} from './fleet3dAbilityCues.js';
@@ -16,6 +17,11 @@ function measureHull(root,el,withArt=false){const node=el?.querySelector('.fleet
 const mother=(root,w,withArt=false)=>{
  const hull=fleet(root,w)?.querySelector('.official-mother'),box=measureHull(root,hull,withArt);
  if(!box||!withArt)return box;
+ const emitter=voltilleryEmitter(hull);
+ if(emitter){
+  const rect=root.getBoundingClientRect();
+  return {...box,emissionPoints:[{...box,x:(emitter.x-rect.left)*W/rect.width,y:(emitter.y-rect.top)*H/rect.height}]};
+ }
  const model=hull?.querySelector('.fleet3d-model-slot'),canvas=model?.querySelector('canvas'),cb=bounds(root,canvas);
  if(!cb||!model?.dataset.emissionPoints)return box;
  try{const uv=JSON.parse(model.dataset.emissionPoints);const emissionPoints=uv.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).map(p=>({x:cb.x+(p[0]-.5)*cb.w,y:cb.y+(p[1]-.5)*cb.h,w:box.w,h:box.h}));return {...box,emissionPoints,emissionMask:model.dataset.emissionOccluded&&JSON.parse(model.dataset.emissionOccluded).every(Boolean)?{canvas,box:cb}:null};}catch{return box;}
