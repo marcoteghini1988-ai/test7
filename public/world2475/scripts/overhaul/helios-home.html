@@ -44,10 +44,10 @@ if (new URLSearchParams(location.search).get('embedded') === '1' && window.paren
  archive.type='button';archive.textContent='Archivio mappe e diario';dialog.append(archive);
  archive.onclick=()=>{document.getElementById('mapClose').click();window.parent.postMessage({type:'eclissi:open-building',building:'maps'},location.origin);};
  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===window.parent&&e.data?.type==='eclissi:open-map')document.getElementById('mapOpen').click();});
- const buildingByName={'Biblioteca delle carte':'album','Hangar':'hangar','Arena':'arena','Mercato':'shop','Centro sfide':'events','Cripta':'crypt'};
+ const buildingById={command:'album',hangar:'hangar',arena:'arena',shop:'shop',challenges:'events',museum:'crypt'};
  let pending=null;
  document.getElementById('enter').addEventListener('click',event=>{
-  pending=buildingByName[message.textContent.trim()]||null;
+  pending=buildingById[main.querySelector('[data-edificio-home][aria-pressed="true"]')?.dataset.edificioHome]||null;
   if(pending==='album'){
    event.stopImmediatePropagation();pending=null;
    document.getElementById('overview').click();
@@ -199,6 +199,10 @@ button:has(>img[data-plot="command"]){translate:-30% 54%}
 img[data-plot="command"]{transform:scale(.96);transform-origin:center bottom}
 </style>
 
+<style>
+.arena-selected-name{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font:bold 14px/21px Georgia,serif;color:#ffe7ae;background:#071c24dc;border:1px solid #d7b878;border-radius:12px;padding:0 10px;text-shadow:0 1px 2px black;z-index:4}
+</style>
+<script src="../../../campagna/sigilli.js"></script>
 <!-- Sigilli di giada. Keep the existing scene controls and opening animation. -->
 <script type="module">
 if(document.body.classList.contains('official-embedded')){
@@ -208,96 +212,67 @@ if(document.body.classList.contains('official-embedded')){
  const host=document.createElement('div');
  host.hidden=true;
  enter.closest('footer').after(host);
- const root=host.attachShadow({mode:'open'});
- root.innerHTML=`
- <style>
- *{box-sizing:border-box}
- .bar{z-index:4;color:#fff4d7}
- .bar{position:absolute;bottom:0;width:100%;height:91px;display:flex;align-items:flex-end;justify-content:center;gap:7px;padding-bottom:10px;background:linear-gradient(transparent,#071726 18%,#091827 65%,#030d17)}
-.bar:before{content:'';position:absolute;inset:0 0 auto;height:29px;background:radial-gradient(ellipse at 50% 70%,#273b48 5%,#0b1925 53%,transparent 73%);clip-path:polygon(0 60%,32% 45%,38% 0,62% 0,68% 45%,100% 60%,100% 100%,0 100%)}
-h2{position:absolute;top:1px;left:0;width:100%;margin:0;text-align:center;font:700 21px/28px Lora,Georgia,serif;text-shadow:0 2px 2px #000;color:#ffe7ae}
-h2:before,h2:after{content:'';display:inline-block;width:min(29vw,116px);height:9px;margin:0 10px 3px;background:linear-gradient(90deg,transparent,#e6b461 78%,#fff5c3);clip-path:polygon(0 45%,87% 38%,91% 0,95% 40%,100% 50%,95% 60%,91% 100%,87% 62%,0 55%)}
-h2:after{transform:scaleX(-1)}
-button{border:none;background:none;cursor:pointer;position:relative;padding:0;width:125px;height:49px;filter:drop-shadow(0 3px 2px #000a);color:#fff4d3;--rim:linear-gradient(160deg,#fff1bc,#a96d29 30%,#ffebac 54%,#9f6628 85%,#ffdf87);--face:linear-gradient(#577389,#284457 48%,#173043 51%,#0d202f);--shape:polygon(0 9px,9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:before,em,span,span:before{position:absolute;inset:0;clip-path:var(--shape);border-radius:inherit}
-button:before{content:'';background:linear-gradient(#06080b 60%,#7b542c 83%,#442611 96%,#bd9050)}
-em{bottom:5px;background:var(--rim);transition:transform 55ms}
-span{inset:2px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--face);font:700 15px 'DejaVu Sans';text-shadow:0 2px 1px #000;box-shadow:inset 0 0 0 1px #231909,inset 0 2px #fff8cc91,inset 0 -2px #0009}
-span:before{content:'';inset:3px;border:1px solid #fff4bb42}
-svg{width:23px;height:23px;filter:drop-shadow(0 1px 1px #0007);color:#ffde94}
-.enter span{font-size:18px;text-shadow:0 1px #fff6}
-.enter svg{color:#432207;width:27px;height:27px;filter:drop-shadow(0 1px #fff6)}
-button:is(:active,.down) em{transform:translateY(5px)}
-button:is(:active,.down) span{box-shadow:inset 0 5px 6px #000b,inset 0 -2px #fff9;background:linear-gradient(#09131a,#344553);color:white;text-shadow:0 1px #000}
-button.enter:is(:active,.down) span{background:linear-gradient(#753910,#b56718 70%,#f2ab47)}
-button:is(:active,.down) svg{color:white;filter:none}
-.bar{background:linear-gradient(transparent,#081c23 18%,#10363c,#041416);gap:clamp(0px,calc(50vw - 163px),17px);padding-bottom:6px}
-button{--shape:none;border-radius:50%;height:55px}
-.enter{width:116px;margin:0;border-radius:30px;--face:radial-gradient(ellipse at 50% 0%,#4fe4d2,#008c87 47%,#064045 75%);color:white}
-.enter span{flex-direction:column;gap:0;text-shadow:0 2px 1px #01272b;font:700 16px/17px Lora,Georgia,serif}
-.enter svg{color:#fff2b0;height:24px}
-button:not(.enter) span{background:radial-gradient(circle at 44% 15%,#4f7980,#112f3a 75%);padding-bottom:10px}
-i{position:absolute;top:28px;width:86px;background:linear-gradient(#36545a,#0d252d);border:1px solid #d5ae69;line-height:20px;font-style:normal;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);font-size:14px}
-.down span,button:active span{background:linear-gradient(#03141c,#0d635d)!important}
-.bar button:not(.enter,.close){width:86px;margin:0 clamp(0px,calc(25vw - 72px),7.5px)}
-.bar button:not(.enter,.close):before,.bar button:not(.enter,.close) em{left:15.5px;right:15.5px}
-
- button:focus-visible{outline:2px solid white;outline-offset:2px}
- .close{position:absolute;top:0;right:0;width:44px;height:44px;color:#ffe3a6;font:24px/30px system-ui;padding-bottom:14px;filter:none}
- .close:before{content:none}
- @media(prefers-reduced-motion:reduce){em{transition:none}}
- </style>
- <div class="bar"><h2>Arena</h2>
-  <button type="button" class="info"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 11h2v6m-2 0h4M12 7v.5" stroke-width="2.5"/></svg><i>Info</i></span></em></button>
-  <button type="button" class="enter"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a8 8 0 1 1 16 0v10h-4V10a4 4 0 0 0-8 0v10z" fill="currentColor" stroke="none"/><path d="M2 21h7m6 0h7M3 11h6m6 0h6M12 12v8m-3-3 3 3 3-3"/></svg>Entra</span></em></button>
-  <button type="button" class="up"><em><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 9-9 9 9-9-5zM3 21l9-9 9 9-9-5z" fill="currentColor"/></svg><i>Migliora</i></span></em></button>
-  <button class="close" type="button" aria-label="Vista villaggio" title="Vista villaggio">×</button>
- </div>`;
+ const root=Jade.create(host,button=>{
+  if(button.classList.contains('enter'))enter.click();
+  else if(selectedId==='arena'){
+   window.parent.postMessage({type:'eclissi:open-building',building:button.classList.contains('up')?'arenaUpgrade':'arenaInfo'},location.origin);
+  }else if(button.classList.contains('up')&&['hangar','shop'].includes(selectedId)){
+   window.parent.postMessage({type:'eclissi:open-building',building:selectedId+'Upgrade'},location.origin);
+  }
+ });
+ const upgrade=root.querySelector('.up');
+ const info=root.querySelector('.info');
+ const close=root.querySelector('.close');
+ const tag=document.createElement('span');
+ tag.setAttribute('aria-hidden','true');
+ tag.className='arena-selected-name';
+ let state,selectedId;
  const sync=()=>{
-  const selected=!enter.hidden&&message.textContent.trim()==='Arena';
-  host.hidden=!selected;
-  enter.closest('footer').hidden=selected;
+  const plot=document.querySelector('[data-edificio-home][aria-pressed="true"]');
+  if(selectedId!==plot?.dataset.edificioHome)host.actionVersion=(host.actionVersion||0)+1;
+  selectedId=plot?.dataset.edificioHome;
+  const visible=!!plot&&!enter.hidden&&!!state;
+  host.hidden=tag.hidden=!visible;
+  enter.closest('footer').hidden=visible;
+  if(!visible)return;
+  const copy=state.arenaCopy;
+  const name=state.buildingNames[selectedId];
+  const track=state.tracks[selectedId],max=state.buildingCaps[selectedId];
+  const title=name+(max?' · '+copy.level+' '+track.level+'/'+max:'');
+  if(tag.parentElement!==plot)plot.append(tag);
+  tag.textContent=name;
+  host.lang=plot.lang=copy.lang;
+  const heading=root.querySelector('h2');
+  if(heading.textContent!==title)heading.textContent=title;
+  root.querySelector('.bar').classList.toggle('long',title.length>21);
+  info.hidden=selectedId!=='arena';
+  info.querySelector('i').textContent=copy.info;
+  root.querySelector('.enter b').textContent=copy.enter;
+  upgrade.querySelector('i').textContent=copy.upgrade;
+  close.title=copy.back;
+  close.setAttribute('aria-label',copy.back);
+  const hide=!max||track.level>=max;
+  if(hide&&root.activeElement===upgrade)root.querySelector('.enter').focus({preventScroll:true});
+  upgrade.hidden=hide;
  };
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='eclissi:village-state')return;
+  if(!event.data.state?.buildingNames)return;
+  state=event.data.state;
+  for(const plot of document.querySelectorAll('[data-edificio-home]')){
+   plot.setAttribute('aria-label',state.buildingNames[plot.dataset.edificioHome]);
+  }
+  sync();
+ });
+ window.parent.postMessage({type:'eclissi:village-ready'},location.origin);
  new MutationObserver(sync).observe(message,{childList:true,characterData:true,subtree:true});
  new MutationObserver(sync).observe(enter,{attributes:true,attributeFilter:['hidden']});
  sync();
- const reset=()=>{overview.click();document.querySelector('[data-edificio-home="arena"]')?.focus({preventScroll:true});};
- root.querySelector('.close').onclick=reset;
+ const reset=()=>{
+  const plot=document.querySelector('[data-edificio-home][aria-pressed="true"]');
+  overview.click();plot?.focus({preventScroll:true});
+ };
+ close.onclick=reset;
  root.addEventListener('keydown',event=>{if(event.key==='Escape')reset();});
- for(const button of root.querySelectorAll('button:not(.close)')){
-  let timer,started;
-  function press(){
-   clearTimeout(timer);
-   started=performance.now();
-   button.classList.add('down');
-  }
-  function release(){
-   clearTimeout(timer);
-   timer=setTimeout(()=>button.classList.remove('down'),Math.max(0,170-(performance.now()-started)));
-  }
-  button.onpointerdown=event=>{
-   if(event.button!==0)return;
-   press();
-   button.setPointerCapture(event.pointerId);
-  };
-  button.onpointercancel=button.onlostpointercapture=button.onpointerup=button.onblur=release;
-  button.onkeydown=event=>{
-   if(event.key!==' '&&event.key!=='Enter')return;
-   if(event.repeat){event.preventDefault();return;}
-   press();
-  };
-  button.onkeyup=release;
-  button.onclick=event=>{
-   if(!button.classList.contains('down'))press();
-   release();
-   const bounds=button.getBoundingClientRect();
-   if(event.detail&&(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom))return;
-   setTimeout(()=>{
-    if(host.hidden)return;
-    if(button.classList.contains('enter'))enter.click();
-    else window.parent.postMessage({type:'eclissi:open-building',building:button.classList.contains('up')?'arenaUpgrade':'arenaInfo'},location.origin);
-   },Math.max(0,140-(performance.now()-started)));
-  };
- }
 }
 </script>

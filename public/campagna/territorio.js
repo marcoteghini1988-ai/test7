@@ -2,6 +2,13 @@
  'use strict';
  const q=(s,p=document)=>p.querySelector(s), app=q('#app'), stage=q('#stage'), backdrop=q('#sfondo'), ambient=q('#sfondo-largo');
  const layer=q('#strutture'), foes=q('#personaggi'), plate=q('#azioni-pannello'), actions=q('#azioni');
+ const jade=CityJade.panel(app,plate,()=>{
+  for(const {item,node} of buildings.values()){
+   node.title=CityJade.name(slug,item.id,item.name);
+   node.setAttribute('aria-label',node.title);
+  }
+  if(chosen?.type==='building'&&!plate.hidden)renderPopover();
+ }),words=CityJade.t;
  const inspection=q('#ispezione'), insActions=q('#comandi-ispezione'), register=q('#registro'), roster=q('#lista-sfidanti');
  const note=q('#notifica'), money=q('#crediti'), supply=q('#energia'), progress=q('#totale-sfide');
  const wide=matchMedia('(min-aspect-ratio: 9/10)');
@@ -43,10 +50,10 @@
    clearTimeout(noticeTimer);text(note,'');requestAnimationFrame(()=>text(note,message));
    noticeTimer=setTimeout(()=>text(note,''),4200);
  }
- function failure(reason){say(E.reasons[reason]||'Azione non disponibile in questa prova.');}
+ function failure(reason){say(['credits','energy'].includes(reason)?words.low:E.reasons[reason]||'Azione non disponibile in questa prova.');}
  function showState(title,line){
    app.dataset.scena='caricamento';q('#stato').hidden=false;text(q('#stato h2'),title);text(q('#stato-testo'),line);
-   stage.hidden=true;plate.hidden=true;inspection.hidden=true;
+   jade.hide();stage.hidden=true;plate.hidden=true;inspection.hidden=true;
  }
  function urlOf(path,base){
    if(typeof path!=='string'||!path.trim())return '';
@@ -197,7 +204,7 @@
  function mountBuildings(){
    for(const it of cfg.landmarks){
      const n=button('',e=>choose('building',it.id,e.detail===0,true));n.className='edificio';n.dataset.edificio=it.id;n.dataset.ruolo=it.role;
-     n.setAttribute('aria-pressed','false');n.setAttribute('aria-label',it.name);n.title=it.name;place(n,it,true);
+     n.setAttribute('aria-pressed','false');n.title=CityJade.name(slug,it.id,it.name);n.setAttribute('aria-label',n.title);place(n,it,true);
      const f=document.createElement('img');f.alt='';f.className='edificio-foto';f.draggable=false;
      f.addEventListener('error',()=>{f.hidden=true;n.dataset.assetMancante='true';});
      n.append(f);layer.append(n);
@@ -247,7 +254,7 @@
      }
    }
    restored.add(it.id);updateMarkers();refreshEconomy();
-   say(it.name+' restaurato.'+(it.role==='production'?' Produzione locale attiva.':''));
+   say(CityJade.name(slug,it.id,it.name)+' · '+words.done);
    return true;
  }
  function sceneToMap(){
@@ -256,7 +263,7 @@
    q('#guida').hidden=false;updateLayout();
  }
  function unchoose(returnFocus=false){
-   const target=lastFocus;chosen=null;plate.hidden=true;lastFocus=null;
+   jade.hide();const target=lastFocus;chosen=null;plate.hidden=true;lastFocus=null;
    q('#guida').hidden=stage.hidden;updateMarkers();
    if(returnFocus&&target?.isConnected&&!stage.hidden)target.focus({preventScroll:true});
  }
@@ -266,7 +273,7 @@
    if(toggle&&chosen&&chosen.type===type&&chosen.id===id){unchoose(kbd);return;}
    chosen={type,id};lastFocus=rec.node;plate.hidden=false;q('#guida').hidden=true;
    renderPopover();
-   if(kbd)q('#titolo-azioni').focus({preventScroll:true});
+   if(kbd){if(type==='building')jade.focus();else q('#titolo-azioni').focus({preventScroll:true});}
  }
  function bilancioCentrale(){
    const box=document.createElement('section');
@@ -292,8 +299,8 @@
    ]){
      const cell=q('[data-risorsa-centrale="'+key+'"]',box);
      text(q('.risorsa-saldo',cell),count+'/'+max);
-     text(q('.risorsa-spazio',cell),'Spazio libero: '+Math.max(0,max-count));
-     text(q('.risorsa-ritmo',cell),rate+' / min'+(max>0&&count>=max?' · pieno':''));
+     text(q('.risorsa-spazio',cell),words.free+': '+Math.max(0,max-count));
+     text(q('.risorsa-ritmo',cell),rate+' / min'+(max>0&&count>=max?' · '+words.full:''));
    }
  }
  function progressioneCentrale(level){
@@ -315,13 +322,14 @@
  function potenziaCentrale(){
    const r=eco.upgrade();
    if(!r.ok){failure(r.reason);return false;}
-   refreshEconomy();say('Centrale al livello '+eco.status().level+' di 3.');return true;
+   refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);return true;
  }
  function renderPopover(){
-   if(!chosen)return;
+   if(!chosen||plate.hidden)return;
    actions.replaceChildren();
    const caption=q('#categoria-azioni'), title=q('#titolo-azioni'), desc=q('#descrizione-azioni');
    if(chosen.type==='guard'){
+     jade.hide();
      const p=people.get(chosen.id).item, done=wins.has(p.id);
      text(caption,done?'Sfidante · vittoria registrata':'Incontro di collaudo · '+p.id+'/9');
      text(title,p.name);text(desc,p.description||'La vittoria è dimostrativa, non un combattimento del gioco.');
@@ -350,19 +358,23 @@
        const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
        actions.append(progressioneCentrale(resource.level),box);
      }
-     if(arena&&open){actions.append(button('Entra nell’Arena',()=>inspect(it),{control:'ispeziona'}));}
-     else if(!arena){actions.append(button('Ispeziona',()=>inspect(it),{control:'ispeziona'}));}
+     const buttons=[];
+     if(open)buttons.push({kind:arena?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&wonBoss&&repairable(it)){
-       const label=(central?'Ricostruisci · Livello 1':'Restaura')+(demo.restoreCost?' · '+demo.restoreCost+' crediti':'');
-       actions.append(button(label,()=>{if(restoreBuilding(it)){renderPopover();q('#titolo-azioni').focus({preventScroll:true});}},{control:'restaura'}));
+       buttons.push({kind:central?'rebuild':'restore',cost:demo.restoreCost,fire:()=>{
+         if(restoreBuilding(it)){renderPopover();jade.focus();}
+       }});
      }
      if(central&&done&&resource.nextUpgrade!==null){
-       actions.append(button('Passa al livello '+(resource.level+1)+' · '+resource.nextUpgrade+' crediti',()=>{
-         if(potenziaCentrale()){renderPopover();q('#titolo-azioni').focus({preventScroll:true});}
-       },{control:'potenzia-mappa-centrale'}));
+       buttons.push({kind:'upgrade',cost:resource.nextUpgrade,fire:()=>{
+         if(potenziaCentrale()){renderPopover();jade.focus();}
+       }});
      }
+     jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,
+      level:central?resource.level:null,buttons,exit:()=>unchoose(true),
+      summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss?words.boss:''});
    }
-   actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
+   if(chosen.type==='guard')actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
    updateMarkers();updateLayout();
  }
  function view(it){
@@ -382,7 +394,7 @@
  function inspect(it){
    if(it.role==='arena'&&wins.size!==9){failure('locked');return;}
    room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
-   stage.hidden=true;plate.hidden=true;inspection.hidden=false;
+   jade.hide();stage.hidden=true;plate.hidden=true;inspection.hidden=false;
    view(it);renderRoom(true);
  }
  function returnFromRoom(){
@@ -484,6 +496,7 @@
      }
    }
    if(roomControls.up){
+     roomControls.up.hidden=status.level>0&&status.nextUpgrade===null;
      roomControls.up.disabled=!status.level||status.nextUpgrade===null;
      text(roomControls.up,!status.level?'Potenziamenti inattivi':status.nextUpgrade===null?'Livello 3 raggiunto':'Livello '+(status.level+1)+' · '+status.nextUpgrade+' crediti');
    }

@@ -84,6 +84,6 @@
   }catch{/* La città funziona comunque quando aperta da sola. */}
   return Object.freeze({status,credit,spendCredits,activate,upgrade,purchase,consume});
  }
- const api=Object.freeze({create,register,snapshots,clearSession});
+ const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;
 })(globalThis);

@@ -5339,6 +5339,7 @@ function App() {
 
   // MODALI & CLASSIFICA
   const [showProgression, setShowProgression] = useState(false);
+  const [settingsLanguage, setSettingsLanguage] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showStoreModal, setShowStoreModal] = useState(false);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
@@ -6733,7 +6734,7 @@ function App() {
   // --------------------------------------------------------------------------
   // 2. SELEZIONE LINGUA
   // --------------------------------------------------------------------------
-  if (step === 'lang') {
+  function languagePicker(inSettings = false) {
 
     const isFirstAccess = !localStorage.getItem('eclissi_profile');
 
@@ -6741,6 +6742,7 @@ function App() {
       try { playSound('click'); } catch (_) {}
       setLang(selectedLang);
       localStorage.setItem('eclissi_lang', selectedLang);
+      if (inSettings) { setSettingsLanguage(false); return; }
       if (isFirstAccess) setStep('welcome');
       else setStep('home');
     };
@@ -6759,7 +6761,7 @@ function App() {
             <button className="cyber-btn" onClick={() => selectLanguage('fr')} style={{ padding: '0.75rem', fontSize: '0.82rem' }}>ðŸ‡«ðŸ‡· FranÃ§ais</button>
             <button className="cyber-btn" onClick={() => selectLanguage('zh')} style={{ padding: '0.75rem', fontSize: '0.82rem' }}>ðŸ‡¨ðŸ‡³ ä¸­æ–‡</button>
           </div>
-          <button className="cyber-btn" onClick={() => setStep(isFirstAccess ? 'splash' : 'home')} style={{ width: '100%', marginTop: '1rem', padding: '0.5rem' }}>
+          <button className="cyber-btn" onClick={() => inSettings ? setSettingsLanguage(false) : setStep(isFirstAccess ? 'splash' : 'home')} style={{ width: '100%', marginTop: '1rem', padding: '0.5rem' }}>
             Indietro
           </button>
         </div>
@@ -6770,6 +6772,8 @@ function App() {
   // --------------------------------------------------------------------------
   // 3. REGISTRAZIONE DEL PROFILO (STILE FLUTTUANTE HOME)
   // --------------------------------------------------------------------------
+  if (step === 'lang') return languagePicker();
+
   if (step === 'welcome') {
     const handleRegister = (e) => {
       e.preventDefault();
@@ -8315,7 +8319,12 @@ function App() {
       )}
 
       {/* MODALE IMPOSTAZIONI */}
-      {showSettingsModal && (
+      {showSettingsModal && settingsLanguage && (
+        <div role="dialog" aria-modal="true" aria-label={t.langSelect} style={{position:'fixed',inset:0,zIndex:25000,background:'#02040c'}}>
+          {languagePicker(true)}
+        </div>
+      )}
+      {showSettingsModal && !settingsLanguage && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(2, 4, 12, 0.96)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 25000, padding: '1rem' }}>
           <div className="cyber-panel" style={{ padding: '1.25rem', maxWidth: '380px', width: '100%', textAlign: 'center', border: '1.5px solid #00f2fe' }}>
             <h3 style={{ color: '#00f2fe', margin: '0 0 0.75rem 0', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'center' }}>
@@ -8344,7 +8353,7 @@ function App() {
                 </button>
               </div>
 
-                            <button className="cyber-btn" onClick={() => setStep('lang')} style={{ padding: '0.5rem', fontSize: '0.75rem' }}>
+                            <button className="cyber-btn" onClick={() => step === 'home' ? setSettingsLanguage(true) : setStep('lang')} style={{ padding: '0.5rem', fontSize: '0.75rem' }}>
                 {t.langSelect} (Attuale: {lang.toUpperCase()})
               </button>
 

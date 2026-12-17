@@ -77,9 +77,15 @@ function RisorseCollaudo({ready,pending}){
  </section>;
 }
 
-export function useCampagnaCollaudo({cityBattles,onCityBattle,suspended=false}={}){
+export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=false}={}){
  const opener=useRef(null),cityClose=useRef(null),stage=useRef(null);
  const frames=useRef(new Map());
+ // Keep visited towns mounted. A language update carries no game state or commands.
+ const initialLocale=useRef(locale);
+ function sendLocale(frame){
+  frame?.contentWindow?.postMessage({type:'campagna2040:lingua',locale},location.origin);
+ }
+ useEffect(()=>{frames.current.forEach(sendLocale);},[locale]);
  const [active,setActive]=useState(null),[visited,setVisited]=useState([]),[error,setError]=useState(false);
  const [ready,setReady]=useState(false);
  const [retry,setRetry]=useState(0);
@@ -131,7 +137,7 @@ export function useCampagnaCollaudo({cityBattles,onCityBattle,suspended=false}={
    {!ready&&active&&pending}
    {ready&&visited.map(id=><iframe key={id} title={'Città '+towns.find(t=>t[0]===id)[1]+(cityBattles?'':' · Collaudo')}
     ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}
-    src={townPath(id,!!cityBattles)} onLoad={()=>sendCity(id)} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
+    src={townPath(id,!!cityBattles)+'&lang='+encodeURIComponent(initialLocale.current)} onLoad={e=>{sendLocale(e.currentTarget);sendCity(id);}} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
   </dialog>
  </>,document.body);
  return {renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};

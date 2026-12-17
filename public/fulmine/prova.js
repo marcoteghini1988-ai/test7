@@ -3,6 +3,10 @@
 const q=s=>document.querySelector(s), R=globalThis.FulmineRegole;
 const art=k=>globalThis.__SIX_ART__?.[k]||'./art/'+k;
 const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),menu=q('#azioni-pannello'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
+const jade=CityJade.panel(app,menu,()=>{
+ leggiNumero=new Intl.NumberFormat(CityJade.lang);
+ if(scene==='citta'&&typeof sel==='string')render();
+}),words=CityJade.t;
 const sceneInterne=Object.freeze({hangar:'interno-hangar.webp',shop:'interno-shop.webp',arena:'interno-arena.webp',recupero:'interno-recupero.webp',arenaRovina:'interno-arena-rovina.webp'});
 const fondaliPronti=new Map();
 function preparaInterno(nome){
@@ -197,12 +201,12 @@ function aggiornaTappe(e){
  tappaCentrale.forEach((item,i)=>{
   const n=i+1;
   let kind,label;
-  if(n<e.level){kind='completo';label='Completato';}
-  else if(n===e.level){kind='attuale';label='Attuale';}
-  else if(n>e.level+1){kind='bloccato';label='Da sbloccare';}
-  else if(!stato.boss){kind='bloccato';label='Dopo il boss';}
-  else if(e.credits<costo){kind='bloccato';label='Servono crediti';}
-  else{kind='disponibile';label='Disponibile';}
+  if(n<e.level){kind='completo';label=words.complete;}
+  else if(n===e.level){kind='attuale';label=words.current;}
+  else if(n>e.level+1){kind='bloccato';label=words.pending;}
+  else if(!stato.boss){kind='bloccato';label=words.after;}
+  else if(e.credits<costo){kind='bloccato';label=words.need;}
+  else{kind='disponibile';label=words.available;}
   if(item.dataset.tappa===kind&&item.lastElementChild.textContent===label)return;
   item.dataset.tappa=kind;
   if(kind==='attuale')item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
@@ -213,7 +217,7 @@ const riservaCentrale=q('#risorse-centrale');
 const righeRisorse=[...riservaCentrale.querySelectorAll('dl')].map(riga=>({
  saldo:riga.querySelector('.saldo'),libero:riga.querySelector('.libero'),produzione:riga.querySelector('.produzione')
 }));
-const leggiNumero=new Intl.NumberFormat('it-IT');
+let leggiNumero=new Intl.NumberFormat(CityJade.lang);
 function aggiornaRiserva(e){
  if(riservaCentrale.hidden)return;
  const valori=[[e.credits,e.creditCapacity,e.creditsPerMinute],[e.energy,e.capacity,e.energyPerMinute]];
@@ -221,8 +225,8 @@ function aggiornaRiserva(e){
   const visibile=Number.isFinite(capienza);
   const scrive=(el,testo)=>{if(el.textContent!==testo)el.textContent=testo;};
   scrive(righeRisorse[i].saldo,leggiNumero.format(saldo)+' / '+(visibile?leggiNumero.format(capienza):'—'));
-  scrive(righeRisorse[i].libero,'Spazio libero: '+(visibile?leggiNumero.format(Math.max(0,capienza-saldo)):'—'));
-  scrive(righeRisorse[i].produzione,'+'+leggiNumero.format(rate)+' al minuto');
+  scrive(righeRisorse[i].libero,words.free+': '+(visibile?leggiNumero.format(Math.max(0,capienza-saldo)):'—'));
+  scrive(righeRisorse[i].produzione,'+'+leggiNumero.format(rate)+' / min');
  });
 }
 function aggiornaEconomia(){
@@ -277,6 +281,8 @@ function render(){
  const ritrattoSfida=q('#ritratto-sfidante');const isPerson=scene==='citta'&&typeof sel==='number';ritrattoSfida.hidden=!isPerson||q('[data-incontro="'+(sel+1)+'"]')?.dataset.modelo==='3d';if(isPerson)ritrattoSfida.src=schedaVolto(sel);
  for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.querySelector('.botola-esito').textContent=open?'Botola '+i+' aperta':'';}
  const visible=scene!=='home'&&(scene!=='citta'||sel!==null);menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible||scene==='home';q('#azzera').hidden=visible||scene==='home';actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
+ const onBuilding=visible&&menu.dataset.posizione==='edificio';
+ if(!onBuilding)jade.hide();
  let cat='',tit='',descr='';if(!visible)return;
  if(scene==='torre'){cat='TORRE · OSSERVATORIO';tit='La parte alta di Fulmine';descr='Dalla finestra si segue la cresta fino ai parafulmini in lontananza.';azione('Usa il binocolo',apriOttica);azione('Torna in città',indietro,{alt:true});}
  else if(scene==='binocolo'){cat='TORRE · OTTICA';tit='Panorama di Fulmine';descr='Trascina per seguire la cresta. Da tastiera, usa le frecce.';azione('Avvicina',()=>miraA(ottica.x,ottica.y,ottica.z+.22));azione('Allontana',()=>miraA(ottica.x,ottica.y,ottica.z-.22),{alt:true});azione('Torna alla finestra',()=>entra('torre'),{alt:true});azione('Torna in città',indietro,{alt:true});}
@@ -320,20 +326,34 @@ function render(){
   azione(available?(n?'Riaffronta':'Sfida'):'Incontro non ancora disponibile',()=>ponte.challenge(id),{dis:!available});
  }else azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
- if(sel==='centrale'&&done){
-   cat='PRODUZIONE · LIVELLO '+risorse.level+'/3';
-   if(risorse.nextUpgrade!==null)azioneEconomica('Livello '+(risorse.level+1)+' · '+risorse.nextUpgrade+' cr.',()=>eco.upgrade(),'Produzione e capienza aumentate.');
-   azioneEconomica('Consuma 5 energia (prova)',()=>eco.consume(5),'Consumate 5 unità di energia Fulmine. Nessuna carta reale modificata.');
+ if(sel==='centrale'&&done)cat='PRODUZIONE · LIVELLO '+risorse.level+'/'+CampagnaEconomia.maxLevel;
  }
- if(sel==='torre')azione('Entra',()=>entra('torre'));
- if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
- if(!['torre','arena','centrale'].includes(sel)&&done){const name={hangar:'Apri officina',shop:'Apri shop',serrature:'Entra',recupero:'Entra'}[sel];azione(name,()=>entra(sel==='serrature'?'serrature':'dettaglio'));}
- if(!done){if(!stato.boss)azione('Restauro dopo il boss',()=>{},{dis:true,alt:true});
- else azione((sel==='centrale'?'Ricostruisci · Livello 1 · ':'Restaura · ')+R.costo+' crediti',()=>{const id=sel;if(!R.ripara(stato,id))return;if(id==='centrale')eco.activate();render();suonaEdificio(id,true)},{dis:stato.crediti<R.costo});}
- close();}
  q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
  if(scene==='dettaglio'&&(detail==='shop'||detail==='hangar')){
   q('#economia-dati').hidden=false;aggiornaEconomia();
+ }
+ if(onBuilding){
+  const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato);
+  const buttons=[];
+  if(sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)){
+   buttons.push({kind:'enter',fire:()=>entra(['torre','serrature'].includes(sel)?sel:'dettaglio')});
+  }
+  if(!done&&stato.boss){
+   buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:stato.crediti<R.costo,fire:()=>{
+    const id=sel;
+    if(!R.ripara(stato,id))return;
+    if(id==='centrale')eco.activate();
+    render();suonaEdificio(id,true);jade.focus();
+   }});
+  }
+  if(central&&done){
+   const run=action=>{const result=action();render();jade.notice(result.ok?words.complete:words.low);jade.focus();};
+   buttons.push({kind:'consume',fire:()=>run(()=>eco.consume(5))});
+   if(risorse.nextUpgrade!==null)buttons.push({kind:'upgrade',cost:risorse.nextUpgrade,fire:()=>run(()=>eco.upgrade())});
+  }
+  jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
+    level:central?risorse.level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
+    status:locked?words.locked:!done&&!stato.boss?words.boss:!done&&stato.crediti<R.costo?words.low:central&&done?words.test:''});
  }
  allineaAzioni();
 }
