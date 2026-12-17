@@ -50,7 +50,7 @@ function EquippedSummary({view}){
  <p>Mazzo attivo · {view.village.activeDeckSlot+1}</p></section>;
 }
 const icons=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/';
-export default function HeliosNavigation({current,playerLevel=1,onTravel,readOnly=false}){
+export default function HeliosNavigation({locale,current,playerLevel=1,onTravel,readOnly=false}){
  const {inventory,view,now}=useApprovedVillageInventory(),progress=approvedPlayerProgressView(inventory,playerLevel,0,now);
  const [opened,setOpened]=useState(null),dialog=useRef(null),trigger=useRef(null),token=useRef(null),afterClose=useRef(null);
  function open(key,event){
@@ -75,7 +75,7 @@ export default function HeliosNavigation({current,playerLevel=1,onTravel,readOnl
   {['Mappe','Assetto'].map((label,i)=>current!==['maps','assetto'][i]&&<button key={label} type="button" aria-label={label} onClick={e=>open(label,e)}><img alt="" src={icons+(i?'assetto':'mappe')+'-helios.svg'}/></button>)}
   {opened&&createPortal(<dialog ref={dialog} aria-label={opened} className="helios-consult" onCancel={e=>{e.preventDefault();close()}}>
    <header><strong>{opened}</strong><button type="button" onClick={close} aria-label="Torna alla schermata precedente">‹ Indietro</button></header>
-   <div className="helios-consult-content">{opened==='Mappe'?<MapArchive inventory={inventory} onOpenCampaign={!readOnly&&onTravel?()=>{afterClose.current=onTravel;close()}:undefined}/>:readOnly?<EquippedSummary view={view}/>:<ApprovedAssettoPanel playerLevel={progress.level}/>}</div>
+   <div className="helios-consult-content">{opened==='Mappe'?<MapArchive inventory={inventory} onOpenCampaign={!readOnly&&onTravel?()=>{afterClose.current=onTravel;close()}:undefined}/>:readOnly?<EquippedSummary view={view}/>:<ApprovedAssettoPanel locale={locale} playerLevel={progress.level}/>}</div>
   </dialog>,document.body)}
  </nav>;
 }

@@ -312,16 +312,21 @@ function normalizeApprovedRepairs(raw,now){
  const {naturalUnits:units,nextRechargeAt}=approvedNaturalRepairUnitRecharge(savedUnits,timestamp(raw?.nextRechargeAt)?raw.nextRechargeAt:null,now);
  const jobs=Object.fromEntries(Object.entries(raw?.jobs||{}).filter(([id,j])=>validMatchId(id)&&approvedMotherRepairMinutes(j?.shipId,j?.rarity)!==null&&timestamp(j?.readyAt)&&j.readyAt>now)
   .map(([id,j])=>[id,{shipId:j.shipId,rarity:j.rarity,readyAt:j.readyAt}]));
+ // An old job already has a deadline. Never turn it back into pending damage.
+ const damaged=Object.fromEntries(Object.entries(raw?.damaged||{})
+  .filter(([id,d])=>validMatchId(id)&&!Object.hasOwn(raw?.jobs||{},id)&&approvedMotherRepairMinutes(d?.shipId,d?.rarity)!==null)
+  .map(([id,d])=>[id,{shipId:d.shipId,rarity:d.rarity}]));
  const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
  const bonusClaims=[...new Set((Array.isArray(raw?.bonusClaims)?raw.bonusClaims:[]).filter(validMatchId))].slice(-4000);
- return {units,bonus,nextRechargeAt,jobs,settled,bonusClaims};
+ return {units,bonus,nextRechargeAt,jobs,damaged,settled,bonusClaims};
 }
 export function approvedRepairView(inventory,now=Date.now()){
  return normalizeApprovedVillage(inventory?.village,now).repairs;
 }
 export function approvedMotherRepairStatus(inventory,instanceId,now=Date.now()){
  const repairs=approvedRepairView(inventory,now),job=Object.hasOwn(repairs.jobs,instanceId)?repairs.jobs[instanceId]:null;
- return {available:!job,remainingMs:job?Math.max(0,job.readyAt-now):0,job};
+ const damaged=Object.hasOwn(repairs.damaged,instanceId);
+ return {damaged,available:!job&&!damaged,remainingMs:job?Math.max(0,job.readyAt-now):0,job};
 }
 export function recordApprovedMotherBattle(inventory,{mode,instanceId,shipId,rarity,matchId,won}={},now=Date.now()){
  // Elite/Escalation and isolated online Arena modes do not consume ordinary repair units.
@@ -331,20 +336,22 @@ export function recordApprovedMotherBattle(inventory,{mode,instanceId,shipId,rar
  if(minutes===null)return {ok:false,reason:'duration_pending',inventory};
  const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
  if(repairs.settled.includes(matchId))return {ok:true,inventory,duplicate:true};
- const jobs={...repairs.jobs};
- if(!won)jobs[instanceId]={shipId,rarity,readyAt:Math.max(Object.hasOwn(jobs,instanceId)?jobs[instanceId].readyAt:0,now+minutes*60000)};
- // Victory restores the Mother for the next battle; it cannot erase a separate
- // pre-existing repair job. A new battle may only start when available.
- return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,jobs,settled:[...repairs.settled,matchId].slice(-512)}}}};
+ const damaged={...repairs.damaged};
+ if(!won&&!Object.hasOwn(repairs.jobs,instanceId)&&!Object.hasOwn(damaged,instanceId)){
+  damaged[instanceId]={shipId,rarity};
+ }
+ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,damaged,settled:[...repairs.settled,matchId].slice(-512)}}}};
 }
 export function spendApprovedRepairUnit(inventory,instanceId,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
- if(!Object.hasOwn(repairs.jobs,instanceId))return {ok:false,reason:'not_repairing',inventory};
- if(!repairs.units&&!repairs.bonus)return {ok:false,reason:'no_repair_units',inventory};
- const natural=repairs.units>0,units=repairs.units-(natural?1:0),bonus=repairs.bonus-(natural?0:1);
- const jobs={...repairs.jobs};delete jobs[instanceId];
- const nextRechargeAt=natural&&repairs.nextRechargeAt===null?now+APPROVED_REPAIR_RECHARGE_MS:repairs.nextRechargeAt;
- return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units,bonus,nextRechargeAt,jobs}}}};
+ if(!Object.hasOwn(repairs.damaged,instanceId))return {ok:false,reason:'not_damaged',inventory};
+ if(!repairs.units)return {ok:false,reason:'no_repair_units',inventory};
+ const damaged={...repairs.damaged},source=damaged[instanceId];
+ delete damaged[instanceId];
+ const readyAt=now+approvedMotherRepairMinutes(source.shipId,source.rarity)*60000;
+ const jobs={...repairs.jobs,[instanceId]:{...source,readyAt}};
+ const nextRechargeAt=repairs.nextRechargeAt??now+APPROVED_REPAIR_RECHARGE_MS;
+ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units:repairs.units-1,nextRechargeAt,jobs,damaged}}}};
 }
 
 export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now()){
@@ -460,7 +467,7 @@ export function quoteApprovedAcceleration(inventory,kind,id,now=Date.now()){
  let job;
  if(kind==='upgrade')job=village.tracks[id]?.job;
  else if(kind==='crypt')job=village.cryptStations[id]?.job;
- else if(kind==='motherRepair')job=Object.hasOwn(village.repairs.jobs,id)?village.repairs.jobs[id]:null;
+ else if(kind==='motherRepair')return {ok:false,reason:'balance_pending',inventory};
  else return {ok:false,reason:'invalid_acceleration',inventory};
  if(!job||job.readyAt<=now)return {ok:false,reason:'no_active_job',inventory};
  const remainingMs=job.readyAt-now;
@@ -476,6 +483,5 @@ export function spendApprovedAcceleration(inventory,kind,id,now=Date.now()){
  const {village,job,cost}=quote;let next={...village,specialCurrency:village.specialCurrency-cost};
  if(kind==='upgrade')next.tracks={...village.tracks,[id]:{level:job.target,job:null}};
  else if(kind==='crypt')next.cryptStations={...village.cryptStations,[id]:{restored:true,motherPlaced:false,job:null}};
- else{const jobs={...village.repairs.jobs};delete jobs[id];next.repairs={...village.repairs,jobs};}
  return {ok:true,cost,inventory:{...inventory,village:next}};
 }

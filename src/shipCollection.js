@@ -160,7 +160,7 @@ export function equipShipCards(collection, loadout) {
 }
 
 export function collectionBattleOptions(collection) {
-  const fleet = resolveLoadout(collection.cards, collection.loadout);
+  const fleet = resolveLoadout(collection.cards, collection.approvedAssetto?collection.loadout.slice(0,1):collection.loadout);
   return {
     fleetIds: fleet.map(card => card.shipId),
     shipLevels: Object.fromEntries(fleet.map(card => [card.shipId, card.level])),

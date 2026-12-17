@@ -1,7 +1,7 @@
 import {startApprovedEscalationAttempt,reserveApprovedEscalationMatch,settleApprovedEscalationMatch} from '../overhaul/escalationProgression.js';
 import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
 import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
-import {normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit,initializeApprovedPlayerProgress,spendApprovedAcceleration} from '../overhaul/villageProgression.js';
+import {APPROVED_VILLAGE_TRACKS,normalizeApprovedVillage,startApprovedVillageUpgrade,recordApprovedDailyMissionBattle,claimApprovedDailyMission,recordApprovedMotherBattle,spendApprovedRepairUnit,initializeApprovedPlayerProgress,spendApprovedAcceleration} from '../overhaul/villageProgression.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {FUSION_CARD_ID,LEGACY_FUSION_BY_ID} from './fusionShipCards.js';
@@ -145,6 +145,15 @@ export function usableFleetExclusives(inventory,shipId,level){
 export function inventorySummary(inv){
  return {cards:Object.keys(inv.owned).length,copies:Object.values(inv.owned).reduce((s,x)=>s+x,0),
   credits:inv.credits,deckSize:inv.deck.length,upgradedExclusives:Object.keys(inv.exclusiveUpgrades).length};
+}
+
+// Manual Home trial only. Keep the normal balance and any outstanding jobs intact.
+export function advanceHangarTrial(expectedLevel,storage=globalThis.localStorage){
+ const current=readFleetInventory(storage),track=current.village.tracks.hangar;
+ if(track.job||track.level!==expectedLevel||track.level>=APPROVED_VILLAGE_TRACKS.hangar.max)return {ok:false};
+ const tracks={...current.village.tracks,hangar:{level:track.level+1,job:null}};
+ const inventory=writeFleetInventory({...current,village:{...current.village,tracks}},storage);
+ return {ok:true,inventory};
 }
 
 export function purchaseApprovedVillageUpgrade(track,playerLevel,storage=globalThis.localStorage){

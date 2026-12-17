@@ -1,0 +1,40 @@
+.machine-bay,.bay-pack,.bay-trial{max-width:520px;margin:auto;text-align:center;color:#ffedc5}
+.machine-bay{padding:clamp(4px,calc(18dvh - 108px),65px) 0 18px;background:radial-gradient(ellipse at 50% 45%,#17656699,transparent 68%)}
+.machine-bay :is(h2,h3,p),.bay-trial :is(h3,p){margin:6px 0}
+.machine-bay h2,.machine-bay h3{font:700 19px Georgia,serif;text-shadow:0 2px 3px #000}
+.bay-stage{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;position:relative;isolation:isolate}
+.bay-stage:before{content:'';position:absolute;inset:61% 12% 13%;border-radius:50%;z-index:-1;background:radial-gradient(ellipse,#071b23 36%,#197269 54%,#0b2732 57%,#07151c 66%,#be9959 68%,transparent 70%);filter:drop-shadow(0 5px 3px #010709)}
+.machine-bay .bay-machine{padding:0;width:100%;height:clamp(155px,37dvh,330px);border:none;background:transparent;color:#ffe3a4;font-size:42px;touch-action:manipulation}
+.bay-machine .fleet3d-model-slot,.bay-machine>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.bay-machine:active{transform:translateY(4px)}
+:is(.machine-bay,.bay-pack,.bay-trial) button.jade-key,.bay-pack section button{
+ min-height:46px;min-width:44px;border-radius:26px;padding:8px 16px;color:#fff4d7;border:2px solid #ddb878;
+ background:radial-gradient(ellipse at top,#30ab9f,#006864 48%,#082831 90%);
+ font:700 15px/1.24 Georgia,serif;box-shadow:inset 0 2px 1px #ffedb986,inset 0 -3px 2px #001b1e,0 4px 0 #664820,0 6px 5px #0009;text-shadow:0 2px 2px #021a1c;
+ touch-action:manipulation;margin:4px auto 9px;max-width:100%;overflow-wrap:anywhere}
+:is(.machine-bay,.bay-pack,.bay-trial) button.jade-key.bay-arrow{font:700 34px/1 Georgia,serif;padding:0;width:44px}
+:is(.machine-bay,.bay-pack,.bay-trial) button.jade-key:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 5px 6px #000b;background:linear-gradient(#03141c,#0d635d)}
+:is(.machine-bay,.bay-pack,.bay-trial) button:focus-visible{outline:2px solid white;outline-offset:2px}
+.bay-actions,.bay-choices,.bay-repair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.bay-choices,.bay-repair:has(small),.bay-repair small,.bay-row>.jade-key{width:100%}
+.bay-balance{font:600 14px system-ui;margin:8px auto;color:#b8efe1}
+.bay-balance small{display:block}
+.bay-pack .bay-row>.jade-key{background:linear-gradient(#264750,#0a222a)}
+.bay-pack .bay-row>.jade-key[aria-expanded=true]{background:linear-gradient(#177870,#063134)}
+.bay-pack>section{border-top:1px solid #a88c5466;margin-top:12px}
+.machine-bay .bay-machine{overflow:visible}
+.bay-stage:after{content:"";position:absolute;inset:4% 9%;border-radius:50%;border:1px solid #b98c4644;outline:1px dashed #b98c4655;outline-offset:5px;z-index:-2;pointer-events:none;background:radial-gradient(ellipse,#09494b40 45%,#12253222 68%,#59898933)}
+.machine-bay .bay-machine .fleet3d-model-slot{transform:scale(.97) translateY(-4%)}
+
+.machine-bay .bay-machine[data-wide=true] .fleet3d-model-slot{transform:scale(1.08)}
+.bay-row time{display:inline-block;font-variant-numeric:tabular-nums}
+.bay-trial button,.machine-bay button,.bay-pack button{cursor:pointer}
+.bay-repair p{margin:2px}
+@media(max-height:670px){
+ .machine-bay .bay-machine{height:30dvh}
+ .machine-bay .bay-stage{max-width:440px;margin:auto}
+ .machine-bay :is(h2,h3,p,.bay-balance){margin:3px auto}
+ .machine-bay .bay-repair:has(small){width:auto;display:grid;gap:1px}
+ .machine-bay .bay-repair small{font-size:12px}
+}
+

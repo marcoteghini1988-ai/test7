@@ -1,3 +1,5 @@
+import {advanceHangarTrial} from '../fleetNext/collection.js';
+import {collectionBattleOptions} from '../shipCollection.js';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -94,12 +96,25 @@ test('Saved deck slots preserve contents independently and require forty owned l
  inv=selectApprovedDeckSlot(inv,0,1e9).inventory;assert.deepEqual(approvedBattleDeck(inv,1e9).deck,starter.deck);
  assert.equal(approvedVillageView(inv,1e9).motherSlots,1);
 });
+test('Hangar trial advances one bay at a time with no currency or XP gate',()=>{
+ const s=storage(),initial=readFleetInventory(s);
+ for(const level of [1,2]){
+  assert.equal(advanceHangarTrial(level,s).ok,true);
+  assert.equal(advanceHangarTrial(level,s).ok,false);
+  const saved=readFleetInventory(s);
+  assert.equal(approvedVillageView(saved).supportBays,level);
+  assert.equal(saved.minerals,initial.minerals);
+  assert.deepEqual(saved.village.tracks.motherSlots,initial.village.tracks.motherSlots);
+ }
+ assert.equal(advanceHangarTrial(3,s).ok,false);
+});
 test('Carried Mothers and Support bays are separate and persist active choice',()=>{
  const s=storage();let ships=readShipCollection(s);ships=grantShipCard(grantShipCard(ships,'C01'),'C02');
  const ids=ships.cards.map(c=>c.instanceId);let inv=funded();
  assert.throws(()=>equipApprovedCarriedMothers(ships,inv,ids,ids[0],1000),/slot/);
  inv=done(done(inv,'motherSlots',1000),'motherSlots',2000);
  const equipped=equipApprovedCarriedMothers(ships,inv,ids,ids[2],1e9);
+ assert.deepEqual(collectionBattleOptions(equipped).fleetIds,[ships.cards[2].shipId]);
  writeShipCollection(equipped,s);assert.equal(readShipCollection(s).loadout[0],ids[2]);assert.equal(readShipCollection(s).loadout.length,3);
  assert.equal(approvedVillageView(inv,1e9).deckSlots,1);
  let support=grantSupportInstance(createSupportCollection(),'support-model-n00');
@@ -325,7 +340,7 @@ test('Mother recovery candidates are model-specific and decrease with conversion
  }
  assert.equal(approvedMotherRepairMinutes('unknown','Comune'),null);
 });
-test('Individual defeated Mothers wait or repair voluntarily; Elite and Escalation do not touch this state',()=>{
+test('Defeated Mothers require a manual repair; Elite and Escalation do not touch this state',()=>{
  const now=Date.now();let inv=funded();
  const a={mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'match-1',won:false};
  const b={...a,instanceId:'ship:C01',shipId:'C01',matchId:'match-2'};
@@ -336,11 +351,16 @@ test('Individual defeated Mothers wait or repair voluntarily; Elite and Escalati
  assert.equal(approvedMotherRepairStatus(inv,b.instanceId,now).available,false);
  assert.equal(approvedMotherRepairStatus(inv,'ship:C02',now).available,true);
  const end=now+approvedMotherRepairMinutes('N00','Comune')*60000;
- assert.equal(approvedMotherRepairStatus(inv,a.instanceId,end).available,true);
+ assert.equal(approvedMotherRepairStatus(inv,a.instanceId,end).damaged,true);
+ assert.equal(approvedMotherRepairStatus(inv,a.instanceId,end).job,null);
  assert.equal(approvedMotherRepairStatus(inv,b.instanceId,end).available,false);
  assert.equal(recordApprovedMotherBattle(inv,a,now+1000).duplicate,true);
  inv=spendApprovedRepairUnit(inv,b.instanceId,now+1000).inventory;
- assert.equal(approvedMotherRepairStatus(inv,b.instanceId,now+1000).available,true);
+ const deadline=now+1000+approvedMotherRepairMinutes('C01','Comune')*60000;
+ assert.equal(approvedMotherRepairStatus(inv,b.instanceId,now+1000).job.readyAt,deadline);
+ assert.equal(approvedMotherRepairStatus(inv,b.instanceId,deadline).available,true);
+ const legacy=structuredClone(inv);delete legacy.village.repairs.damaged;
+ assert.equal(approvedMotherRepairStatus(legacy,b.instanceId,now+2000).job.readyAt,deadline);
  assert.equal(approvedRepairView(inv,now+1000).units,3);
  assert.equal(spendApprovedRepairUnit(inv,b.instanceId,now+1000).ok,false);
  assert.equal(recordApprovedMotherBattle(inv,{...a,mode:'elite',matchId:'e1'},now+1000).ignored,true);
@@ -351,8 +371,8 @@ test('Individual defeated Mothers wait or repair voluntarily; Elite and Escalati
 test('Four repair units recharge one by one; bonus reserve does not change natural capacity and persists',()=>{
  const now=Date.now();let inv=funded();
  for(let i=0;i<4;i++){
-  inv=recordApprovedMotherBattle(inv,{mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'m'+i,won:false},now+i).inventory;
-  inv=spendApprovedRepairUnit(inv,'ship:N00',now+i).inventory;
+  inv=recordApprovedMotherBattle(inv,{mode:'campaign',instanceId:'ship:N00:'+i,shipId:'N00',rarity:'Comune',matchId:'m'+i,won:false},now+i).inventory;
+  inv=spendApprovedRepairUnit(inv,'ship:N00:'+i,now+i).inventory;
  }
  assert.equal(approvedRepairView(inv,now+4).units,0);
  assert.equal(approvedRepairView(inv,now+APPROVED_REPAIR_RECHARGE_MS).units,1);
@@ -361,13 +381,14 @@ test('Four repair units recharge one by one; bonus reserve does not change natur
  inv=grantApprovedRepairBonus(inv,'chest-one',2,now+4).inventory;
  assert.equal(grantApprovedRepairBonus(inv,'chest-one',2,now+4).ok,false);
  inv=recordApprovedMotherBattle(inv,{mode:'normal',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'normal-one',won:false},now+4).inventory;
- inv=spendApprovedRepairUnit(inv,'ship:N00',now+4).inventory;
- assert.equal(approvedRepairView(inv,now+4).bonus,1);assert.equal(approvedRepairView(inv,now+4).units,0);
+ assert.equal(spendApprovedRepairUnit(inv,'ship:N00',now+4).ok,false);
+ assert.equal(approvedRepairView(inv,now+4).bonus,2);assert.equal(approvedRepairView(inv,now+4).units,0);
  const s=storage();writeFleetInventory(funded(),s);
  assert.ok(saveApprovedMotherBattleResult({mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'persist',won:false},s).ok);
  assert.equal(approvedMotherRepairStatus(readFleetInventory(s),'ship:N00').available,false);
  assert.ok(redeemApprovedRepairUnit('ship:N00',s).ok);
- assert.equal(approvedMotherRepairStatus(readFleetInventory(s),'ship:N00').available,true);
+ assert.ok(approvedMotherRepairStatus(readFleetInventory(s),'ship:N00').job);
+ assert.equal(redeemApprovedRepairUnit('ship:N00',s).ok,false);
  assert.equal(approvedRepairView(readFleetInventory(s)).units,3);
  const battle=readFileSync(new URL('../OfficialFleetBattle3D.jsx',import.meta.url),'utf8'),panel=readFileSync(new URL('./VillagePanels.jsx',import.meta.url),'utf8');
  assert.match(battle,/approvedMotherRepairStatus\(inventory,owned.instanceId\)/);
@@ -912,9 +933,11 @@ test('Special currency acceleration completes only paid ordinary jobs, never Esc
  inv=accelerated.inventory;
  const loss=recordApprovedMotherBattle(inv,{mode:'campaign',instanceId:'ship:N00',shipId:'N00',rarity:'Comune',matchId:'accelerate-loss',won:false},now);
  inv=loss.inventory;
- const repaired=spendApprovedAcceleration(inv,'motherRepair','ship:N00',now);assert.ok(repaired.ok);
- assert.equal(approvedMotherRepairStatus(repaired.inventory,'ship:N00',now).available,true);
- assert.equal(approvedRepairView(repaired.inventory,now).units,4);
+ inv=spendApprovedRepairUnit(inv,'ship:N00',now).inventory;
+ const repaired=spendApprovedAcceleration(inv,'motherRepair','ship:N00',now);assert.equal(repaired.ok,false);
+ assert.equal(repaired.inventory,inv);
+ assert.equal(approvedMotherRepairStatus(repaired.inventory,'ship:N00',now).available,false);
+ assert.equal(approvedRepairView(repaired.inventory,now).units,3);
  inv=repaired.inventory;
  const [first,guardian]=APPROVED_TEN_GUARDIAN_ROSTER,collection={approvedGuardianClaims:[first.bossEncounterId,guardian.bossEncounterId],cards:[{shipId:first.motherId},{shipId:guardian.motherId}]};
  inv=placeApprovedCryptMother(inv,collection,first.element,now).inventory;
@@ -923,7 +946,7 @@ test('Special currency acceleration completes only paid ordinary jobs, never Esc
  const state=approvedCryptView(restored.inventory,collection,now);
  assert.equal(state.stations[1].restored,true);assert.equal(state.stations[1].motherPlaced,false);assert.equal(state.stations[2].territoryUnlocked,false);
  assert.equal(spendApprovedAcceleration(restored.inventory,'escalation','ship:N00',now).ok,false);
- assert.equal(approvedPlayerProgressView(restored.inventory).specialCurrency,2);
+ assert.equal(approvedPlayerProgressView(restored.inventory).specialCurrency,3);
 });
 
 test('Approved mineral conversion uses affordable mineral candidates, not old credit scale',()=>{
