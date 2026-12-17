@@ -36,7 +36,7 @@ function createRenderer(){
    const flightOffset=s.lift>0?altitude/s.lift-1:0;
    s.shadow.material.opacity=s.airborne?.35-flightOffset*.28:.52;
    s.shadow.scale.setScalar(s.airborne?1.05+flightOffset*.38:1);
-   const angle=fleetBattleCameraAngle(s.side)+(s.detail&&!s.reduced?Math.sin(t*.48)*.72:0);
+   const angle=fleetBattleCameraAngle(s.side,s.kind,s.id,s.detail)+(s.detail&&!s.reduced?Math.sin(t*.48)*.72:0);
    const c=s.center,r=s.radius,dist=Math.max(5,r*4.7),pitch=Math.tan(s.pitchAngle)*dist;
    s.camera.position.set(c.x+Math.sin(angle)*dist,c.y+pitch,c.z+Math.cos(angle)*dist);s.camera.lookAt(c);
    const baseSpan=Math.max(s.size.y,s.size.x/ar,s.size.z*Math.sin(s.pitchAngle))*(s.kind==='mother'?1.34:1.18)+(s.detail?0:s.lift*.40);

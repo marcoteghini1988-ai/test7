@@ -40,4 +40,28 @@ export const FLEET_IDLE_MOTION=Object.freeze({
 });
 export function fleetIdleMotion(kind,id){return FLEET_IDLE_MOTION[kind]?.[id]||P('stationary',1);}
 export function fleetIdleAltitude(profile,lift,time,reduced=false){return lift*(1+(reduced?0:Math.sin(time*profile.hoverRate+profile.phase)*profile.hoverAmplitude));}
-export function fleetBattleCameraAngle(side){return side==='player'?Math.PI:0;}
+// Per-model heading of the original GLB, in degrees from +Z. The key is
+// the resolved mesh ID, never the campaign encounter or the card rarity.
+// Keep previews, supports and already aligned hulls on the original camera.
+const motherHeading=Object.freeze({
+  'NPC-01-04':-48, // Rover di Brughiera
+  'NPC-02-05':-46, // Aliante Magmatico
+  'NPC-02-08':40,  // Ruota di Ossidiana
+  'NPC-03-04':60,  // Nautilo Errante
+  'NPC-04-04':65,  // Vela della Notte
+  'NPC-04-08':74,  // Cervo di Bruma
+  'NPC-05-03':-40, // Cingolo di Acciaio
+  'NPC-05-07':-51, // Ragno di Bronzo
+  'NPC-06-04':-46, // Pattino di Scintilla
+  'NPC-07-04':-44, // Guscio di Quarzo
+  'NPC-08-02':-27, // Bolla di Brina
+  'NPC-08-03':-58, // Cervo dei Ghiacci
+  'NPC-08-06':-59, // Slitta di Aurora
+  'NPC-09-04':65,  // Aquilone di Bronzo
+  'NPC-09-05':-37, // Rocca Sospesa
+  'NPC-11-05':40   // Cingolo di Giada
+});
+export function fleetBattleCameraAngle(side,kind,id,detail=false){
+ const heading=kind==='mother'&&!detail&&Object.hasOwn(motherHeading,id)?motherHeading[id]:0;
+ return (side==='player'?Math.PI:0)+heading*Math.PI/180;
+}
