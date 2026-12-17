@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+ <title>Portale chiuso dell’Arena di Voltillery</title>
+ <defs>
+ <clipPath id="open"><path d="M322 321L322 308Q329 294 349 285Q372 276 399 275Q429 276 451 286Q472 296 478 308L478 321Z"/></clipPath>
+ <pattern id="blocks" width="32" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-2 400 320)" x="264" y="302"><image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAwABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCt8OJo5PHmjRplmW43YAyflBJ/lXsHgHSTI2pNdQCLdsQZbO4gEjH4c15L8K4UHxCsP9YrJFO++MZ6REYPp97r9PWve/Cen/YNNvZCvmHbuVi2dh9q83FP3j1sIrQOqFurxx8dFxRWPHqL3sUcm3ZhQuM56UV5dz0NTwH4PNIPGd6/l7wmnzKvOMbigzXvttZm00WSZnbPlk7AcA/X1rx39m+dJ/FOuyfKGW2VNpUkjLZyD2+7+te6G23ytCGyJsK5x90Hd+f/ANeuzEN8xz4Ve4ZeiW1xeabDJHI0SYwAv5/1orRi01bSJI4zlMAgY6UVxanZc8V/ZrU7fEzqMuXtYgM9syMT9ORXvNqkjaxao0JYGQR4B5OVf/CvFv2Z2tYNA1y6Zo2El6It7fLgLEnf6v8ArXr73sZ1G0jjlaKXDiPB+bG05/Qmuqu7zOSi7QViaW5ljco0Qdl+XIf07fhRTJQkL7WO3uAq0VjY6Ln/2Q==" width="32" height="34" preserveAspectRatio="none"/></pattern>
+ <linearGradient id="steel" x1="0" x2="0.74" y1="0" y2="1">
+ <stop stop-color="#4e4d46"/><stop offset=".35" stop-color="#33383b"/><stop offset=".86" stop-color="#21292e"/><stop offset="1" stop-color="#1b2226"/>
+ </linearGradient>
+ <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9d7544"/><stop offset=".65" stop-color="#55473a"/><stop offset="1" stop-color="#22292b"/></linearGradient>
+ <linearGradient id="bolt" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".57" stop-color="#e0ad63"/><stop offset="1" stop-color="#b57236"/></linearGradient>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".50" numOctaves="3" seed="12" result="metal"/><feColorMatrix in="metal" type="saturate" values="0"/></filter>
+ <linearGradient id="sill" x2="0" y2="1"><stop stop-color="#242b2b" stop-opacity=".95"/><stop offset=".45" stop-color="#4e4a42" stop-opacity=".5"/><stop offset="1" stop-color="#514b3c" stop-opacity="0"/></linearGradient>
+ </defs>
+ 
+ <!-- Completely opaque metal: no view into or below the arena. -->
+ <g clip-path="url(#open)">
+ <rect x="321" y="276" width="158" height="49" fill="url(#steel)"/>
+ <rect x="321" y="276" width="158" height="49" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:soft-light"/>
+ <path d="M322 322L322 307Q328 294 348 284Q373 275 400 275Q430 276 451 285Q471 295 478 307L478 322" fill="none" stroke="#181d1e" stroke-width="8"/>
+ <path d="M322 322L322 307Q328 294 348 284Q373 275 400 275Q430 276 451 285Q471 295 478 307L478 322" fill="none" stroke="url(#edge)" stroke-width="2.8" transform="translate(0 3)"/>
+ <path d="M400 277V290M400 316V322" stroke="#161b1f" opacity=".8" stroke-width="1.25" />
+ <path d="M323 320H478" stroke="#7d7765" stroke-opacity=".55" stroke-width="1.45" />
+ <!-- The only marking on the gate. -->
+ <path d="M398 289H416L404 300H418L384 320L395 305H382Z" transform="translate(0 -1)" fill="url(#bolt)" stroke="#3c281c" stroke-width="1.4" stroke-linejoin="round"/>
+ </g>
+ <path d="M322 322L478 322L490 332Q399 335 311 332Z" fill="url(#sill)"/>
+ </svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1674" viewBox="0 0 940 1674" preserveAspectRatio="none">
+<title>Sentiero della torre, incavato nella cresta</title>
+<defs>
+<pattern id="stone" patternUnits="userSpaceOnUse" width="45" height="32" patternTransform="translate(9 5) rotate(10 530 350)"><image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAgMDAwMDBAcFBAQEBAkGBwUHCgkLCwoJCgoMDREODAwQDAoKDhQPEBESExMTCw4UFhQSFhESExL/2wBDAQMDAwQEBAgFBQgSDAoMEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhL/wAARCAAgAC0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4rt9UeSeSB/OkiRiEmXkj1HA5FRX39pMjG2iGyUEFGBGOwP8AWvXbLwvJrGx/DOgOqgfNI8fJ+pAp2pfCvVm2tqlxZaZEvUyTYx9a5HKpJW5dDB0XJkfhv4g6tH4B03wxf34gsrSNxHBHGrbyWLZckdjzkV6Jb+Evhf4q0HTbXxUlla6jZRossthcyWzOd2dzPzmvLoPCGlWdyqjUr7VWUj5bCyLj354GPxr0OytJLPT1/sfwvbwMgwLjVp1cjjr5ac/ma53QXPdz+47YQmo2seleEF8LeO9b1XTdIt76wOlxp5F3cTlo78Yx8jEHaR7mti38JwzBzp1813EjlDJb3JkG4dQSAeR6V45pdvrF67/23e313GW/49bOP7PFx2O3nHFdfp+tX2k2kdrYWQtbeP7kS/IB79Mk+5rdYOo3eL0OuNWiocst+5yOo/8ACwtVtyG1w2kLghotHsfLCj03nGaqeCdGi0C5uG1yFdRvJT8k+q5lZTj+Efd/rXtd1pd64CxvEwxgA9v0qnp/gGe8uQxh82R5AqtwF3dhk8CtFQpRVpyuL2k07wjY81vL24FwfItmnVm5CDan6V1+iatvtyn9nhCw5YpuIx7/AIV3Oo/CLVotYlsYbESzxkF/s7CZFz6uuRnPX05rS0D4e6ag1CO5uJdTutIVZbrTdOtmmf7w+TdgAk5/hBIrVV8PSh7q+4l06tSV5M4WVriySN5bWaJJQGjLwlQ4PcHHI962NR8beBvB+m6YvinSPGOpX99C0sj6f5KQx8/dUtknggn615Druq38vxsiFxrsqNrN0Ikjvb7YkSfKEjZW4jVQcH6VV+PviCHwfrWn6GdY0vULuwic3LaXcrPChbaQu4cZx1pzxVRpKKtcXs6aupPVH//Z" width="45" height="32"/></pattern>
+<linearGradient id="raccordo" gradientUnits="userSpaceOnUse" x1="509" y1="351" x2="599" y2="368"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity=".85"/><stop offset=".79" stop-color="#fff"/></linearGradient>
+<mask id="sentiero"><path d="M500 337 Q522 332 550 337 L574 342 L594 352 L610 355 L637 360 L647 368 L647 378 L621 381 L604 380 L591 374 L574 365 L551 356 L529 351 L505 351Z" fill="url(#raccordo)"/></mask>
+<filter id="terra" x="-14%" y="-30%" width="129%" height="160%"><feGaussianBlur stdDeviation="1.7"/></filter>
+<linearGradient id="luce" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b3a08a" stop-opacity=".15"/><stop offset="1" stop-color="#312d24" stop-opacity=".62"/></linearGradient>
+<filter id="lotto-ombra" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="3.1"/></filter>
+</defs>
+<!-- The original contact shadow on the untouched power station. -->
+<path transform="scale(1.709090909 1.70990807)" d="M91 263 Q128 254 166 262 L176 269 Q162 276 126 276 Q101 275 88 269Z" fill="#201b15" opacity=".60" filter="url(#lotto-ombra)"/>
+<!-- Preserve the actual retaining wall, boulders and falls painted in the city plate. -->
+<path d="M547 340 Q567 339 583 348 L606 356 L644 357 L659 373 Q657 381 647 385 Q610 391 583 373 L549 355Z" fill="#262b23" opacity=".58" filter="url(#terra)"/>
+<g mask="url(#sentiero)">
+<path d="M500 334 L543 332 Q564 336 583 343 L607 353 L646 356 L662 379 Q614 389 594 376 L564 361 L500 350Z" fill="url(#stone)"/>
+<path d="M500 334 L543 332 Q564 336 583 343 L607 353 L646 356 L662 379 Q614 389 594 376 L564 361 L500 350Z" fill="url(#luce)"/>
+<path d="M549 355 L566 341 M562 360 L576 347 M575 364 L590 350 M586 370 L599 355 M600 375 L611 358 M609 378 L621 359" stroke="#382f25" stroke-opacity=".79" stroke-width="1.8"/>
+<path d="M551 356 L567 343 M564 361 L578 349 M577 365 L593 352 M588 371 L601 357 M602 376 L613 360 M611 379 L623 361" stroke="#baa892" stroke-opacity=".43" stroke-width="1.1"/>
+</g>
+<ellipse cx="626" cy="374" rx="33" ry="5.5" fill="#131b16" opacity=".67" filter="url(#terra)"/>
+</svg>
