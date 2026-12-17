@@ -204,33 +204,61 @@ function useWorkshopTravel(slot,bays,go,exchange,setExchange){
  function down(e){
   if(!e.isPrimary||e.button!==0||arrival!=='ready'||exchange)return;
   suppressed.current=false;
-  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,width:track.current.offsetWidth};
+  const el=track.current,stage=e.currentTarget.getBoundingClientRect(),rect=el.getBoundingClientRect();
+  // Hold the visible position, even if a previous slide is still settling.
+  const start=rect.left+rect.width/2-stage.left-stage.width/2;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,width:rect.width,start,reduced,button:e.target.closest('button')};
+  if(!reduced){
+   el.style.transition='none';
+   el.style.transform='translate(calc(-50% + '+start+'px),-61%)';
+  }
  }
  function drag(e){
   const g=gesture.current;
-  if(!g||g.id!==e.pointerId)return;
+  if(!g||g.id!==e.pointerId||g.vertical)return;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(!g.drag){
    if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
    suppressed.current=true;
-   if(Math.abs(dy)>Math.abs(dx)){gesture.current=null;return;}
+   if(Math.abs(dy)>Math.abs(dx)){g.vertical=true;return;}
    e.currentTarget.setPointerCapture(g.id);
-   g.drag=true;setDragging(true);setArrival('ready');
+   g.drag=true;setDragging(true);
   }
-  const left=bays>0?-1:0,right=bays>1?1:0;
-  g.offset=Math.max(lane[slot]-right,Math.min(lane[slot]-left,dx/g.width));
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   track.current.style.setProperty('--drag',g.offset*100+'%');
+  const x=Math.max(bays>1?-g.width:0,Math.min(bays>0?g.width:0,g.start+dx));
+  if(!g.reduced)track.current.style.transform='translate(calc(-50% + '+x+'px),-61%)';
  }
+ function release(){
+  track.current.style.removeProperty('transition');
+  track.current.style.removeProperty('transform');
+ }
+ // Resume the CSS transition only after React has committed its destination.
+ React.useLayoutEffect(()=>{if(!dragging&&!gesture.current)release();},[dragging,slot]);
  function end(e){
   if(e.type==='lostpointercapture'&&e.target!==e.currentTarget)return;
   const g=gesture.current;
   if(!g||g.id!==e.pointerId)return;
   gesture.current=null;
-  if(!g.drag)return;
-  setDragging(false);track.current.style.removeProperty('--drag');
-  if(e.type==='pointerup'&&Math.abs(g.offset)*g.width>=Math.min(72,g.width*.17))move(-Math.sign(g.offset));
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.drag){
+   release();
+   // Chromium can drop its compatibility click just after a touch fling.
+   // Handle a stationary touch once and suppress any subsequent native click.
+   if(e.pointerType==='touch'&&e.type==='pointerup'&&!g.vertical&&Math.hypot(dx,dy)<9&&g.button){
+    suppressed.current=true;
+    g.button.click();
+    return;
+   }
+   if(e.type==='pointerup'&&!g.vertical&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=42){
+    suppressed.current=true;move(-Math.sign(dx));
+   }
+   return;
+  }
+  if(!dragging)release();
+  setDragging(false);
+  if(e.type==='pointerup'&&Math.abs(dx)>=42)move(-Math.sign(dx));
  }
+
  function guard(e){
   if((e.detail&&suppressed.current)||arrival!=='ready'||exchange){e.preventDefault();e.stopPropagation();}
  }
@@ -246,7 +274,6 @@ function WorkshopBay({index,unit,selected,label,actions,onTap,phase}){
   {index!==0&&<div className="service-wall" aria-hidden="true"><b>0{index}</b></div>}
   <div className="rail-bed"/>
   <div className="bay-tunnel">
-   {index===1&&<img alt="" draggable="false" src={import.meta.env.BASE_URL+'assets/biblioteca-v12/lake.webp'}/>}
    <i/><i/>
   </div>
   <div className="bay-pit"/>
@@ -301,9 +328,9 @@ export function ApprovedHangarPanel({locale='it',onExit}){
  }
  function arrow(n){
   const step=lane[n]-lane[slot];
-  return <button className="jade-key bay-arrow" aria-label={title(n)} onClick={()=>travel.move(step)}>
-   <svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path transform={step<0?'translate(28 0) scale(-1 1)':undefined} d="M3 12H24M15 3L24 12 15 21"/>
+  return <button className="bay-arrow" aria-label={title(n)} onClick={()=>travel.move(step)}>
+   <svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path transform={step<0?'translate(16 0) scale(-1 1)':undefined} d="M4 3L12 12 4 21"/>
    </svg>
   </button>;
  }
@@ -322,8 +349,8 @@ export function ApprovedHangarPanel({locale='it',onExit}){
   else onExit();
  }
  return <section ref={room} tabIndex={-1} className="machine-bay" aria-label={title(slot)} onKeyDown={back} data-bay={slot}>
-  <div className="bay-stage" data-arrival={travel.arrival} data-dragging={travel.dragging}>
-   <div className="bay-track" ref={travel.track} style={{'--position':-lane[slot]*100+'%'}} {...travel.events}>
+  <div className="bay-stage" data-arrival={travel.arrival} data-dragging={travel.dragging} {...travel.events}>
+   <div className="bay-track" ref={travel.track} style={{'--position':-lane[slot]*100+'%'}}>
     {units.map((unit,index)=><WorkshopBay key={index} index={index} phase={travel.target===index?travel.arrival:'ready'} unit={unit} selected={slot===index}
      label={title(index)+' · '+caption(index)} actions={actions}
      onTap={()=>{setActions(!actions);setPicker(false);}}/>)}
