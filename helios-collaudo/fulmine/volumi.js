@@ -152,16 +152,28 @@
     face.restore();
     if(!ok)debris(foot,278,161,29,4,5);
     else{
-     // Bronze embossed lightning plates on the existing three crest cards.
+     // Painted copper trade plates, lit by the sky rather than backlit.
      roof.save();roof.translate(0,-r);
      for(const [x,cy,angle] of [[187,65,-.42],[250,47,0],[313,65,.42]]){
        roof.save();roof.translate(x,cy);roof.rotate(angle);
-       const enamel=gradient(roof,-19,-23,18,24,'#542819','#ac4927','#6c200f','#42160f');
-       shape(roof,'M-23 -29H23V12L0 33L-23 13Z',enamel,'#d7ad6450',1.4);
-       for(let k=0;k<8;k++){const a=k*Math.PI/4;line(roof,'M'+(7*Math.cos(a))+' '+(7*Math.sin(a))+'L'+(18*Math.cos(a))+' '+(18*Math.sin(a)),'#f1ae3c57',1.4);}
-       shape(roof,'M2 -22L-14 3L-2 2L-5 22L15 -6L4 -5L11 -22Z',gradient(roof,-12,-12,10,19,'#eb9d32','#ffe499','#f1b14d','#ffecb5'),'#8a461a',1.1);
+       const enamel=gradient(roof,-19,-23,18,24,'#51413a','#733e2c','#4f3026','#342523');
+       const plate='M-26 -34Q0 -38 26 -34V15L0 39L-26 16Z';
+       shape(roof,plate,enamel,'#806243',2.4);
+       roof.save();roof.clip(new Path2D(plate));
+       for(let j=0;j<133;j++){
+         roof.fillStyle=j%4?'#bdb59a39':'#18232b4e';
+         roof.fillRect(-28+((j*37)%57),-38+((j*53)%79),1.2+(j%3)*.65,.85);
+       }
+       roof.restore();
+       const glyph='M2 -21L-13 3L-2 2L-5 21L13 -5L4 -4L10 -21Z';
+       shape(roof,glyph,gradient(roof,-12,-12,10,19,'#9b7954','#bda17c','#987653','#8a603e'),'#432d28',1.8);
+       for(const dx of [-20,20])ellipse(roof,dx,-27,1.8,1.6,'#a39175','#534137',1);
        roof.restore();
      }roof.restore();
+     // Light comes from underneath the awning. The rain-dark canvas reflects the overcast sky.
+     roof.save();roof.globalCompositeOperation='source-atop';
+     shape(roof,'M53 119L454 119L462 163L46 163Z',gradient(roof,0,125,0,162,'#38303400','#35364148','#2126303f'));
+     roof.restore();
     }
   }else if(id==='recupero'){
     const k=ok?173:149;
@@ -225,14 +237,14 @@
    function beam(g,path,thickness){
       line(g,path,'#15222d',thickness+5);
       line(g,path,'#8b4e29',thickness+1);
-      line(g,path,'#e1a65a',thickness*.5);
-      line(g,path,'#fae3b2',thickness*.14);
+      line(g,path,'#9e724e',thickness*.5);
+      line(g,path,'#ccac87',thickness*.14);
    }
    function stack(g,x,top,bottom,w){
      g.save();g.translate(x,top);
      const len=bottom-top;
-     const brass=gradient(g,-w,0,w,0,'#271b1c','#a55f31','#fbd597','#b2753c','#421f19');
-     const glass=gradient(g,-w,0,w,0,'#122c37','#216d76','#aaeaf0','#3e9a9e','#103c48');
+     const brass=gradient(g,-w,0,w,0,'#271f22','#876345','#ba9871','#806349','#44362a');
+     const glass=gradient(g,-w,0,w,0,'#172e36','#26606b','#78b8c2','#3b7078','#223c45');
      const core=gradient(g,-w,0,w,0,'#5d3527','#51352d','#d89a55','#7d4227','#362222');
      g.fillStyle=core;g.fillRect(-w*.8,10,w*1.6,len-8);
      ellipse(g,0,len,w*.85,w*.22,brass,'#201e22',1.5);
@@ -241,9 +253,14 @@
       const yy=8+(len-23)*i/count;
       ellipse(g,0,yy+4,w,w*.25,'#142d39');
       ellipse(g,0,yy,w,w*.23,i===0||i===count?brass:glass,'#363338',1.4);
-      if(i&&i!==count)line(g,'M'+(-w*.75)+' '+yy+'q'+(w*.65)+' '+(w*.22)+' '+(w*1.45)+' 0','#a8f3f6b8',1.9);
+      if(i&&i!==count)line(g,'M'+(-w*.75)+' '+yy+'q'+(w*.65)+' '+(w*.22)+' '+(w*1.45)+' 0','#8fd2db86',1.4);
      }
      ellipse(g,0,2,w*.49,w*.21,brass);
+     for(let j=0;j<95;j++){
+       const dx=-w*.78+(j*37)%Math.floor(w*1.56),dy=5+(j*53)%Math.floor(len-17);
+       g.fillStyle=j%4?'#222b324a':'#d7c6ae42';
+       g.fillRect(dx,dy,1.1+j%2*.9,1.15);
+     }
      g.restore();
    }
    if(level>=2){
@@ -259,7 +276,7 @@
      const g=back;
      beam(g,'M124 38Q163 23 209 36L247 37L291 36Q336 23 376 38',11);
      for(const [x,dy] of [[150,-3],[350,-3]]){
-       ellipse(g,x,36+dy,7,5,'#c9fdff','#398394',3);
+       ellipse(g,x,36+dy,7,5,'#9dc9ca','#3c6973',2.7);
      }
      for(const x of [109,391]){
        const g=face;
@@ -271,14 +288,14 @@
        poly(g,[[x-33,268],[x-18,256],[x+23,256],[x+34,268]],gradient(g,x-30,255,x+30,270,"#805334","#ba8759","#73513b"),"#d59c62",1.3);
        for(let j=0;j<4;j++){
          const seq='M'+(x-22)+' '+(279+11*j)+'h42';
-         line(g,seq,'#101f24',8);line(g,seq,gradient(g,x-22,0,x+20,0,'#1b7c8b','#84ebeb','#1e6670'),4);
+         line(g,seq,'#101f24',8);line(g,seq,gradient(g,x-22,0,x+20,0,'#315965','#7aafb4','#2d5761'),4);
        }
        // Fine hammered copper, in the same soft value range as the emitter.
        for(let j=0;j<125;j++){
          g.fillStyle=j%3?'#1f253236':'#efc68d34';
          g.fillRect(x-28+((j*37)%57),268+((j*53)%58),1.2+(j%3)*.65,1.3);
        }
-       for(const sign of [-1,1])for(const yy of [274,323])ellipse(g,x+sign*25,yy,2.2,2.2,'#d59d60','#663517',1);
+       for(const sign of [-1,1])for(const yy of [274,323])ellipse(g,x+sign*25,yy,2.2,2.2,'#a78764','#624727',1);
        beam(g,'M'+x+' 257L'+x+' 247Q'+x+' 242 '+(x+(x<250?1:-1)*10)+' 242L'+(x<250?150:350)+' 242',5);
        beam(g,'M'+(x<250?137:364)+' 303L'+(x<250?175:325)+' 320',5);
      }
