@@ -1,8 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import './HomeMapPull.css';
 
-export default function HomeMapPull({image,onCampaign,onArchive,children}){
- const sheet=useRef(null),grip=useRef(null),gesture=useRef(null),didDrag=useRef(false),entry=useRef(null),pending=useRef(null);
+export default function HomeMapPull({image,onCampaign,onArchive,renderMap,children}){
+ const map=useRef(null),art=useRef(null),sheet=useRef(null),grip=useRef(null),gesture=useRef(null),didDrag=useRef(false),entry=useRef(null),pending=useRef(null);
  const [opened,setOpened]=useState(false),[moving,setMoving]=useState(false);
  const [offset,setOffset]=useState(null);
  function reset(){
@@ -52,8 +52,9 @@ export default function HomeMapPull({image,onCampaign,onArchive,children}){
  return <div className="pull-host" onKeyDown={e=>{if(e.key==='Escape'&&opened){e.preventDefault();close();}}}>
   <section ref={sheet} data-open={opened} data-moving={moving} className="pull-sheet"
    style={offset===null?undefined:{transform:'translateY('+offset+'px)'}}>
-   <div id="helios-pull-content" className="pull-content" aria-label="Mappa della campagna" inert={opened?undefined:true} aria-hidden={!opened}>
-    <img src={image} alt="Mappa delle dodici arene della campagna" draggable="false"/>
+   <div ref={map} id="helios-pull-content" className="pull-content" aria-label="Mappa della campagna" inert={opened?undefined:true} aria-hidden={!opened}>
+    <img ref={art} src={image} alt="Mappa delle dodici arene della campagna" draggable="false"/>
+    {renderMap?.({map,art,opened})}
     <div className="pull-routes">
      <button onClick={()=>close(onCampaign)}>Apri la campagna</button>
      <button onClick={()=>close(onArchive)}>Archivio mappe e diario</button>

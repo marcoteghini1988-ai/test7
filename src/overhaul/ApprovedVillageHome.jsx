@@ -17,6 +17,7 @@ import HeliosNavigation,{MapArchive} from './HeliosNavigation.jsx';
 import './ApprovedVillageHome.css';
 import HomePilotMark from './HomePilotMark.jsx';
 import HomeMapPull from './HomeMapPull.jsx';
+import {useCampagnaCollaudo} from './CampagnaCollaudo.jsx';
 // The real App has one Home entry. Activation remains gated until the actual
 // authored village, new map and both unreleased machines have been approved.
 const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
@@ -26,6 +27,7 @@ const labels={assetto:'Assetto',album:'Biblioteca',hangar:'Hangar',arena:'Arena'
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop}){
  const frame=useRef(null),[panel,setPanel]=useState(onExitCrypt?'crypt':null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,view,now}=useApprovedVillageInventory();
+ const collaudo=useCampagnaCollaudo();
  const crypt=approvedCryptView(inventory,readShipCollection(),now),progress=approvedPlayerProgressView(inventory,playerLevel,playerXp,now),effectiveLevel=progress.level;
  useEffect(()=>{try{const r=ensureApprovedPlayerProgress(playerLevel,playerXp);if(r.ok&&!r.alreadyInitialized)window.dispatchEvent(new Event('eclissi-shop-changed'));}catch{setSettlementNotice('Progressione in attesa di salvataggio.');}},[]);
  async function recoverPending(){
@@ -51,16 +53,18 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  if(panel==="crypt")return place;
  return <section className="approved-village-home" aria-label="Villaggio base touch">
   {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(locale)}/>
-  {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")}>{openSheet=><div className="approved-village-hud helios-profile-layout">
+  {!panel&&<HomeMapPull image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>{openSheet=><div className="approved-village-hud helios-profile-layout">
    <header className="helios-profile" aria-label="Profilo del giocatore">
     <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp} onClick={onOpenProgression}/>
    </header>
     <nav className="helios-actions" aria-label="Comandi della Home">
      <button aria-label="Mappe" onClick={openSheet}><img alt="" src={new URL('mappe-helios.svg',new URL(cityPath,location.href)).href}/></button>
      <button aria-label="Assetto" onClick={()=>setPanel('assetto')}><img alt="" src={new URL('assetto-helios.svg',new URL(cityPath,location.href)).href}/></button>
+     {collaudo.zaino}
      <button className="helios-settings" onClick={onOpenSettings} aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m9 3 1-1h4l1 3 2 1 3-.4 2 3-2 2v3l1.8 2-2 3-3-.5-2 1-1 2.9h-4l-1-2.6-2-1-3 .4-2-3 1.8-2.2v-2.8L2 9l2-3 3 .5 2-1z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
     </nav>
   </div>}</HomeMapPull>}</>}
+  {collaudo.dialoghi}
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={labels[panel]}>
    <div className="approved-village-panel-head"><b>{labels[panel]}</b><button onClick={close} aria-label="Torna al villaggio">Chiudi</button></div>

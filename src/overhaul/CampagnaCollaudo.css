@@ -1,0 +1,37 @@
+.collaudo2040-map{position:absolute;inset:0;pointer-events:none;z-index:3}
+.collaudo2040-label{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#30251bf0;color:#fff4db;border-radius:4px;font:700 clamp(10px,2.4vmin,13px)/1.2 system-ui}
+.collaudo2040-map nav[hidden]{display:none}
+.collaudo2040-map .collaudo2040-hotspot{appearance:none;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;border:0;border-radius:50%;outline-offset:1px;background:transparent;cursor:pointer;color:#fff4db;box-shadow:none;padding:0;z-index:0}
+.collaudo2040-hotspot span{position:absolute;left:50%;top:calc(50% + 11px);transform:translateX(-50%);padding:2px 4px;border-radius:3px;background:#30251bf0;white-space:nowrap;pointer-events:none;font:700 clamp(9px,2.2vmin,13px)/1.15 system-ui;color:#fff4db}
+.collaudo2040-map .collaudo2040-hotspot:is(:hover,:focus-visible){outline:2px solid #fff0bd;background:#d3d9ff27;z-index:1}
+.collaudo2040-list{position:absolute;right:4px;bottom:50px;pointer-events:auto;color:#fff4db;font:650 12px/1.2 system-ui}
+.collaudo2040-list summary,.collaudo2040-list ol{border:1px solid #b59865;border-radius:5px;background:#34291df5;padding:4px 8px}
+.collaudo2040-list summary{display:grid;align-content:center;min-height:44px;cursor:pointer}
+.collaudo2040-list ol{position:absolute;right:0;bottom:calc(100% + 4px);width:min(270px,83vw);max-height:min(46dvh,350px);overflow:auto;margin:0;list-style:none}
+.collaudo2040-list button{display:block;width:100%;text-align:left;min-height:44px;color:inherit;background:transparent;border:0}
+.helios-actions .collaudo2040-zaino{color:#eed9af}
+.collaudo2040-stage{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#131b23;color:#f8ecd5;overflow:hidden}
+.collaudo2040-stage[open]:not([hidden]){display:flex;flex-direction:column}
+.collaudo2040-stage[hidden],.collaudo2040-stage iframe[hidden]{display:none}
+.collaudo2040-stage iframe{display:block;flex:1;min-height:0;width:100%;border:0}
+.collaudo2040-stagebar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 5px;padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));border-bottom:1px solid #776348;background:#132734;font:500 10px/1.2 system-ui}
+.collaudo2040-stagebar strong{font-size:12px}
+.collaudo2040-stagebar button{grid-area:1/2/3/3;min-height:36px}
+.collaudo2040-stage>p{margin:12px}
+.collaudo2040-bag{width:min(calc(100vw - 24px),580px);box-sizing:border-box;max-height:calc(100dvh - 26px);padding:14px;border:1px solid #b89a6f;border-radius:12px;background:#112836;color:#f9ecd4;box-shadow:0 12px 45px #06141cd9;overflow:auto;overscroll-behavior:contain}
+.collaudo2040-bag::backdrop{background:#07141cb3}
+.collaudo2040-bag header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.collaudo2040-bag h2{margin:2px 0 0;font:500 29px/1.05 Georgia,serif;color:#f9ecd4}
+.collaudo2040-bag button,.collaudo2040-stage button{padding:0 9px;border:1px solid #9c805b;border-radius:6px;background:#18384b;color:#f9ecd4;cursor:pointer}
+.collaudo2040-bag button{min-height:44px}
+.collaudo2040-bag p{margin:9px 0 12px;color:#e5ccaa;font:500 13px/1.35 system-ui}
+.collaudo2040-bag ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px}
+.collaudo2040-bag li{padding:7px 8px;border:1px solid #6d624e;border-radius:6px;background:#152f40}
+.collaudo2040-bag h3{margin:0;display:flex;justify-content:space-between;gap:4px;align-items:baseline;font:700 14px/1.15 system-ui}
+.collaudo2040-bag small{color:#e8cfae;font-size:10px;font-weight:600}
+.collaudo2040-bag dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 0}
+.collaudo2040-bag dl div{display:flex;align-items:center;justify-content:space-between;gap:4px;border-radius:4px;padding:3px 4px;background:#0e2230}
+.collaudo2040-bag dt{font-size:10px}
+.collaudo2040-bag dd{margin:0;font:700 12px/1.2 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@media (max-width:430px){.collaudo2040-bag ol{gap:6px}.collaudo2040-bag li{padding-block:5px}.collaudo2040-bag dl{margin-top:3px}.collaudo2040-bag dl div{padding-block:2px}}

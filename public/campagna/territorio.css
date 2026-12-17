@@ -1,0 +1,141 @@
+:root{color-scheme:dark;--notte:#0b1520;--fondo:#122333;--avorio:#fff3dd;--testo:#f3e7d0;--bronzo:#ceb28b;--accento:#8fe2e2;--linea:#c4aa7f69;font-family:system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#10202a;overflow:hidden;color:var(--avorio)}
+[hidden]{display:none!important}
+#app{position:relative;width:100%;height:100dvh;overflow:hidden;isolation:isolate;background:#10202a}
+.sr,.simboli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04}
+h1{font-size:clamp(23px,6.7vw,46px);text-wrap:balance;text-shadow:0 2px 6px #000b}
+h2{font-size:clamp(19px,4.8vw,33px);text-wrap:balance}
+.soprattitolo{font-size:10px;font-weight:760;letter-spacing:.13em;color:var(--bronzo);text-transform:uppercase;line-height:1.25}
+.icona{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icona use[href="#i-fulmine"]{fill:currentColor;stroke-width:1}
+button{border:1px solid var(--bronzo);border-radius:5px;min-height:42px;padding:8px 11px;background:#eddab8;color:#142331;font:730 13px/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button.secondario{background:#122c3de8;color:#fff4db}
+button:hover:not(:disabled){filter:brightness(1.13)}
+button:focus-visible,dialog :focus-visible{outline:2px solid color-mix(in srgb,var(--accento) 85%,white);outline-offset:3px}
+button:disabled{opacity:.65;cursor:default}
+.comandi{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.respiro,.respiro img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.respiro{overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#31434b,#101923 83%)}
+.respiro img{object-fit:cover;filter:blur(16px) brightness(.66) saturate(.83);transform:scale(1.10)}
+.respiro::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08131c37,transparent 30%,transparent 70%,#08131c37);pointer-events:none}
+#app[data-piano-largo=true] .respiro img{filter:brightness(.94) saturate(.96);transform:none}
+#stage{position:absolute;width:min(100%,var(--larghezza-tavola,58dvh));height:100%;left:50%;transform:translateX(-50%);overflow:visible;isolation:isolate;touch-action:manipulation}
+#sfondo,#strutture,#personaggi{position:absolute;inset:0;width:100%;height:100%}
+#sfondo{object-fit:fill;display:block;pointer-events:none;background:#14212b}
+#stage[data-sembra-largo=true] #sfondo{mask-image:linear-gradient(90deg,transparent 0,#000 5.2%,#000 94.8%,transparent)}
+#strutture,#personaggi{pointer-events:none}
+#strutture{z-index:2}#personaggi{z-index:3}
+#hud{position:absolute;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:max(11px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 22px max(12px,env(safe-area-inset-left));background:linear-gradient(180deg,#071421d9,transparent);pointer-events:none}
+.identita{min-width:0;max-width:68%}
+.identita .soprattitolo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;text-shadow:0 1px 5px #000}
+.elemento:not(:empty)::after{content:" · ";color:var(--accento)}
+.elemento{color:var(--accento)}
+.hud-strumenti{display:grid;grid-template-columns:repeat(2,auto);align-items:center;gap:4px;justify-items:stretch;color:var(--testo)}
+.hud-strumenti button{pointer-events:auto;min-height:36px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:6px 8px;line-height:1}
+#apri-home{grid-column:1/-1}
+#saldo{display:flex;gap:8px;grid-column:1/-1;align-items:center;justify-content:center;min-height:30px;border:1px solid var(--linea);border-radius:4px;padding:4px 8px;background:#132a3bf3;font-size:12px;line-height:1;font-weight:730;font-variant-numeric:tabular-nums}
+#saldo .icona{width:13px;height:13px;color:var(--accento)}
+.saldo-linea{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#apri-sfidanti{grid-column:1/-1}
+#app[data-scena=ispezione] #apri-sfidanti{display:none}
+.guida{position:absolute;inset:auto 0 max(11px,env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:min(360px,calc(100vw - 24px));padding:5px 8px;border:1px solid var(--linea);border-radius:4px;color:#fceccc;background:#122637ec;text-align:center;font-size:11px;line-height:1.25;pointer-events:none;z-index:4}
+.edificio{--px:.5;--py:.5;position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);height:var(--h);min-width:34px;min-height:36px;padding:0;border:0;border-radius:4px;background:none;transform:translateX(-50%);pointer-events:auto}
+.edificio:hover:not(:disabled){filter:none}
+.edificio .edificio-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform-origin:50% 100%;transition:transform .23s cubic-bezier(.17,.61,.29,.98),filter .23s ease}
+.edificio[aria-pressed=true]{z-index:3}
+.edificio[aria-pressed=true] .edificio-foto{transform:scale(1.045);filter:drop-shadow(0 2px 3px #09111f99) brightness(1.065)}
+.persona{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-88%);width:44px;height:46px;min-height:0;padding:0;border:none;background:none;pointer-events:auto}
+.persona .stemma{position:absolute;inset:auto 50% 2px auto;transform:translateX(50%);display:flex;align-items:center;justify-content:center;gap:3px;min-width:26px;height:23px;border:1px solid var(--bronzo);border-radius:5px;background:#102939;box-shadow:0 2px 5px #071522a1;color:#ffe1a7;padding:2px 5px;font-size:11px;white-space:nowrap}
+.persona .stemma .icona{width:12px;height:12px}
+.persona[data-vinto=true] .stemma{border-color:#a1c9a8;background:#1a3e34;color:#e3f7de}
+.persona[aria-pressed=true] .stemma{box-shadow:0 0 0 2px var(--accento),0 0 14px color-mix(in srgb,var(--accento),transparent 30%)}
+.persona-immagine{position:absolute;inset:auto auto 4px 50%;max-height:58px;max-width:42px;transform:translateX(-50%);pointer-events:none}
+.persona:has(.persona-immagine) .stemma{bottom:42px}
+#azioni-pannello{position:absolute;inset:var(--p-y,0px) auto auto var(--p-x,0px);z-index:12;width:max-content;max-width:min(340px,calc(100vw - 18px));padding:8px 10px 9px;border:1px solid var(--bronzo);border-radius:7px;background:#132838f7;box-shadow:0 7px 19px #061826b0;pointer-events:auto;--flap:50%}
+#azioni-pannello::before{content:'';position:absolute;top:-5px;left:var(--flap);width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#132838;border-left:1px solid var(--bronzo);border-top:1px solid var(--bronzo)}
+#azioni-pannello[data-verso=sopra]::before{top:auto;bottom:-5px;transform:translateX(-50%) rotate(225deg)}
+#azioni-pannello .soprattitolo{font-size:9px}
+#azioni-pannello h2{margin:3px 0 5px;font-size:clamp(17px,4.6vw,23px)}
+#descrizione-azioni{max-width:295px;font-size:12px;line-height:1.26;color:var(--testo);margin:0 0 7px}
+#azioni button{min-height:35px;font-size:11px;padding:6px 8px}
+#ispezione{position:absolute;inset:0;z-index:5;isolation:isolate}
+.vista-ispezione{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.vista-ispezione::before,.vista-ispezione::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none}
+.vista-ispezione::before{background:linear-gradient(180deg,#0716215e,transparent 34%,transparent 62%,#091727a0)}
+.vista-ispezione::after{background:radial-gradient(ellipse at 50% 48%,transparent 53%,#121e2c70 91%)}
+#foto-ispezione{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #06142988)}
+#ispezione[data-modalita=figura] #foto-ispezione{top:12%;height:60%;left:12%;width:76%;object-position:center 55%;object-fit:contain}
+#ispezione[data-modalita=interno] #foto-ispezione{object-fit:cover}
+#firma-ispezione{position:absolute;top:max(135px,20dvh);z-index:3;border:1px solid var(--linea);border-radius:4px;background:#102536ea;color:#f9e3be;text-transform:uppercase;letter-spacing:.11em;font:720 10px/1.1 system-ui;padding:5px 8px;white-space:nowrap}
+.scheda-ispezione{position:absolute;z-index:4;inset:auto 0 0;padding:28px max(15px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));background:linear-gradient(0deg,#091522 0%,#091522f5 76%,transparent)}
+.scheda-ispezione>*{margin-left:auto;margin-right:auto;max-width:730px}
+.scheda-ispezione h2{margin-top:4px}
+#testo-ispezione{margin-top:6px;margin-bottom:8px;color:#f3e6cf;font-size:13px;line-height:1.35}
+.produzione{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.produzione div{border-top:1px solid var(--linea);padding-top:5px;min-width:0}
+.produzione dt{font-size:10px;color:#d0bfaa}
+.produzione dd{margin-top:3px;color:var(--accento);font-size:12px;font-weight:760;line-height:1.16;font-variant-numeric:tabular-nums}
+.notifica{position:absolute;z-index:16;left:50%;bottom:max(15px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 22px);transform:translateX(-50%);border:1px solid var(--linea);border-radius:5px;background:#112738f7;color:#ffe2ae;padding:6px 9px;font-size:12px;line-height:1.2;pointer-events:none}
+#app[data-scena=ispezione] .notifica{bottom:auto;top:max(115px,20dvh)}
+.notifica:empty{display:none}
+#stato{position:absolute;z-index:6;left:50%;top:46%;transform:translate(-50%,-50%);width:min(86%,390px);padding:16px;border:1px solid var(--linea);border-radius:8px;background:#142737e8;box-shadow:0 9px 28px #081621b5}
+#stato h2{margin:5px 0 7px}
+#stato-testo{font-size:13px;line-height:1.3}
+dialog{background:#122333;color:var(--avorio);border:1px solid var(--bronzo);border-radius:8px;width:min(89vw,480px);max-height:85dvh;padding:14px;box-shadow:0 12px 36px #071624b3}
+dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
+.testata-registro{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+#registro>p{font-size:13px;line-height:1.3;color:#f1ddbe}
+#lista-sfidanti{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#lista-sfidanti button{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:8px;width:100%;border-color:var(--linea);min-height:42px;padding:6px 8px}
+#lista-sfidanti button small{color:#c4ddba;flex:none}
+#lista-sfidanti button img{width:34px;height:34px;object-fit:cover;border-radius:4px}
+#lista-sfidanti button span{flex:1}
+@media(min-width:650px){.hud-strumenti{grid-template-columns:auto auto}.hud-strumenti #apri-home{grid-column:1}.hud-strumenti #saldo{grid-column:2}.hud-strumenti #apri-sfidanti{grid-column:2}}
+@media(max-width:350px){.hud-strumenti button{min-height:30px}.identita .soprattitolo{font-size:9px;letter-spacing:.095em}.persona{width:38px;height:40px}}
+@media(max-height:500px){#hud{padding-bottom:10px}.persona{height:39px}.scheda-ispezione{padding-top:14px}.scheda-ispezione h2{font-size:19px}#testo-ispezione{margin:3px auto 6px;font-size:11px}.scheda-ispezione button{min-height:34px;font-size:11px}.produzione{margin-bottom:5px}.notifica{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Per l'esame della facciata, la sagoma resta nella sua piazzola originale. */
+#ispezione[data-modalita=figura] #foto-ispezione{
+ z-index:1;inset:auto;top:var(--figura-y);left:var(--figura-x);width:var(--figura-w);height:var(--figura-h);
+ object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #11192f70);
+}
+.inventario-prova{flex-basis:100%;margin:1px 0 0;color:#e3c9a7;font-size:11px;line-height:1.2}
+#app[data-scena=ispezione] .notifica{top:max(155px,24dvh)}
+
+.edificio,.persona{-webkit-tap-highlight-color:transparent}
+
+.vista-ispezione{background:radial-gradient(ellipse at 50% 40%,#293846,#0c1721 71%)}
+/* A temporary status replaces the map hint instead of stacking on top of it. */
+#app[data-scena=citta]:has(.notifica:not(:empty)) #guida{visibility:hidden}
+
+/* A separately rendered foreground pass covers lower edges of ground-floor structures. */
+#occlusione-primo-piano{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none}
+
+/* Geometry stays attached to the original button. The ground is a sibling of the moving shell. */
+.edificio.con-volume{container-type:size;overflow:visible}
+.edificio[data-volume]>.edificio-foto{opacity:0}
+.volume,.volume-corpo,.volume img{position:absolute;display:block;pointer-events:none;max-width:none}
+.volume{bottom:0;left:50%;width:min(100cqw,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio);transform:translateX(-50%);container-type:inline-size}
+.volume-corpo{inset:0;transform-origin:50% 95%;transform:none;transition:transform .28s ease,filter .28s ease}
+.volume-corpo img{transition:transform .28s ease}
+.edificio[aria-pressed=true] .volume-corpo{transform:perspective(310cqw) translateY(-4%) rotateY(-10deg) rotateX(6deg) scale(1.052)}
+.edificio[aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -2.15cqw),calc(var(--quota) * 1.05cqw))}
+
+
+/* Only the town's production building has a three-step restoration path. */
+.livelli-centrale{list-style:none;padding:0;margin:3px 0 0;flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.livelli-centrale li{text-align:center;border:1px solid #876f53;border-radius:4px;padding:4px 2px;background:#122536;color:#e3ceb5;font-size:10px;line-height:1.15}
+.livelli-centrale li span{display:block;color:#dac6a8;margin-top:2px}
+.livelli-centrale li[data-raggiunto=true]{border-color:#85b58e;background:#203d39;color:#e2f5df}
+.livelli-centrale li[aria-current=step]{outline:1px solid #b2d8ab;outline-offset:-2px}
+#comandi-ispezione .livelli-centrale{max-width:330px}
+
+.risorse-centrale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:0 0 100%;max-width:330px;font-size:10px}
+.risorse-centrale>div{display:grid;gap:2px;min-width:0;padding:5px 6px;border:1px solid #806e55;border-radius:4px;background:#102736;color:#f9e9cf}
+.risorse-centrale strong{font-size:11px}
+.risorsa-saldo{font-size:13px;font-variant-numeric:tabular-nums}
+.risorse-centrale small{grid-column:1/-1;color:#e3c9a7;font-size:10px}
