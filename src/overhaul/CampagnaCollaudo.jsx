@@ -27,10 +27,10 @@ function ledger(){
  return loading;
 }
 
-function CollaudoMap({map,art,opened,onEnter,official}){
+function CollaudoMap({map,art,label,onEnter,official}){
  const [fit,setFit]=useState(null);
- useLayoutEffect(()=>{
-  if(!opened||!map.current||!art.current)return;
+ useEffect(()=>{
+  if(!map.current||!art.current)return;
   const container=map.current,image=art.current;
   function size(){
    if(!image.naturalWidth)return;
@@ -42,12 +42,9 @@ function CollaudoMap({map,art,opened,onEnter,official}){
   const obs=new ResizeObserver(size);
   obs.observe(container);obs.observe(image);image.addEventListener('load',size);size();
   return ()=>{obs.disconnect();image.removeEventListener('load',size);};
- },[opened,map,art]);
- if(!opened)return null;
- const heading=official?"Campagna 2040":"Campagna 2040 · Collaudo";
+ },[map,art]);
  return <div className="collaudo2040-map">
-  <span className="collaudo2040-label">{heading}</span>
-  <nav aria-label={"Territori della "+heading} hidden={!fit}>
+  <nav aria-label={label} hidden={!fit}>
    {towns.map(([id,label,mark,x,y])=><button type="button" className="collaudo2040-hotspot" key={id}
     style={fit?{left:fit.x+x*fit.s,top:fit.y+y*fit.s}:undefined}
     data-territorio={id} aria-label={mark+' · Città '+label+(official?'':' · Collaudo')} onClick={e=>onEnter(id,e.currentTarget)}><span>Città {label}</span></button>)}

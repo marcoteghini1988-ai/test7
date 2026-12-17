@@ -102,7 +102,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  if(panel==="crypt")return place;
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
   {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>
-  {!panel&&<HomeMapPull text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} onArchive={()=>setPanel("maps")} renderMap={collaudo.renderMap}>
+  {!panel&&<HomeMapPull text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
     repairLabel={repairLabel} onClick={onOpenProgression} onKit={()=>setPanel('assetto')} onSettings={onOpenSettings}/>
