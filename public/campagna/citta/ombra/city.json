@@ -1,0 +1,1298 @@
+{
+  "id": "ombra",
+  "name": "Città Ombra",
+  "element": "Ombra",
+  "accent": "#d3af79",
+  "background": "art/territorio.webp",
+  "boss": {
+    "name": "Tavren Qordelis",
+    "machine": "Corvo a Impulsi"
+  },
+  "landmarks": [
+    {
+      "id": "workshop",
+      "name": "Officina delle Lanterne",
+      "description": "La ruota aziona il mantice del forno delle macchine Ombra.",
+      "x": 21.25,
+      "y": 49.554,
+      "w": 36.25,
+      "h": 12.745,
+      "art": "art/workshop0.webp",
+      "restoredArt": "art/workshop1.webp",
+      "volume": {
+        "w": 609,
+        "h": 429,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/workshop-0-contatto.webp",
+              "x": 15,
+              "y": 381,
+              "w": 575,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-0-retro.webp",
+              "x": 37,
+              "y": 75,
+              "w": 523,
+              "h": 229,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/workshop-0-ritorno.webp",
+              "x": 476,
+              "y": 141,
+              "w": 112,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/workshop-0-parete.webp",
+              "x": 37,
+              "y": 143,
+              "w": 486,
+              "h": 269,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-0-camera.webp",
+              "x": 182,
+              "y": 191,
+              "w": 247,
+              "h": 238,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/workshop-0-intradosso.webp",
+              "x": 182,
+              "y": 197,
+              "w": 247,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/workshop-0-portico.webp",
+              "x": 172,
+              "y": 192,
+              "w": 265,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/workshop-0-tetto.webp",
+              "x": 20,
+              "y": 79,
+              "w": 575,
+              "h": 137,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/workshop-0-facciata.webp",
+              "x": 31,
+              "y": 192,
+              "w": 508,
+              "h": 227,
+              "z": 0.92
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/workshop-1-contatto.webp",
+              "x": 20,
+              "y": 381,
+              "w": 570,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-1-retro.webp",
+              "x": 37,
+              "y": 24,
+              "w": 523,
+              "h": 280,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/workshop-1-ritorno.webp",
+              "x": 476,
+              "y": 141,
+              "w": 133,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/workshop-1-parete.webp",
+              "x": 37,
+              "y": 142,
+              "w": 486,
+              "h": 270,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-1-camera.webp",
+              "x": 182,
+              "y": 191,
+              "w": 247,
+              "h": 238,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/workshop-1-intradosso.webp",
+              "x": 182,
+              "y": 197,
+              "w": 247,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/workshop-1-portico.webp",
+              "x": 172,
+              "y": 192,
+              "w": 265,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/workshop-1-tetto.webp",
+              "x": 20,
+              "y": 63,
+              "w": 584,
+              "h": 153,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/workshop-1-facciata.webp",
+              "x": 31,
+              "y": 192,
+              "w": 508,
+              "h": 227,
+              "z": 0.92
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "production",
+      "name": "Centrale della Penombra",
+      "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
+      "x": 31.071,
+      "y": 39.216,
+      "w": 29.286,
+      "h": 13.191,
+      "art": "art/production0.webp",
+      "restoredArt": "art/production1.webp",
+      "volume": {
+        "w": 492,
+        "h": 444,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/production-0-contatto.webp",
+              "x": 14,
+              "y": 396,
+              "w": 466,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-0-serbatoi.webp",
+              "x": 70,
+              "y": 180,
+              "w": 353,
+              "h": 149,
+              "z": -0.81
+            },
+            {
+              "src": "art/depth/production-0-condotte.webp",
+              "x": 34,
+              "y": 215,
+              "w": 424,
+              "h": 185,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/production-0-muratura.webp",
+              "x": 30,
+              "y": 232,
+              "w": 436,
+              "h": 180,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-0-camera.webp",
+              "x": 165,
+              "y": 249,
+              "w": 163,
+              "h": 184,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/production-0-intradosso.webp",
+              "x": 165,
+              "y": 248,
+              "w": 163,
+              "h": 187,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/production-0-portico.webp",
+              "x": 156,
+              "y": 243,
+              "w": 181,
+              "h": 195,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/production-0-nervature.webp",
+              "x": 54,
+              "y": 230,
+              "w": 385,
+              "h": 198,
+              "z": 0.88
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/production-1-contatto.webp",
+              "x": 16,
+              "y": 396,
+              "w": 461,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-serbatoi.webp",
+              "x": 70,
+              "y": 156,
+              "w": 353,
+              "h": 173,
+              "z": -0.81
+            },
+            {
+              "src": "art/depth/production-0-condotte.webp",
+              "x": 34,
+              "y": 215,
+              "w": 424,
+              "h": 185,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/production-1-muratura.webp",
+              "x": 30,
+              "y": 216,
+              "w": 436,
+              "h": 196,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-camera.webp",
+              "x": 165,
+              "y": 249,
+              "w": 163,
+              "h": 184,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/production-1-intradosso.webp",
+              "x": 165,
+              "y": 248,
+              "w": 163,
+              "h": 187,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/production-1-portico.webp",
+              "x": 156,
+              "y": 243,
+              "w": 181,
+              "h": 195,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/production-1-nervature.webp",
+              "x": 54,
+              "y": 230,
+              "w": 385,
+              "h": 198,
+              "z": 0.88
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-1-contatto.webp",
+              "x": 16,
+              "y": 396,
+              "w": 461,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-2-serbatoi.webp",
+              "x": 70,
+              "y": 30,
+              "w": 353,
+              "h": 299,
+              "z": -0.81
+            },
+            {
+              "src": "art/depth/production-2-condotte.webp",
+              "x": 34,
+              "y": 134,
+              "w": 424,
+              "h": 266,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/production-1-muratura.webp",
+              "x": 30,
+              "y": 216,
+              "w": 436,
+              "h": 196,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-camera.webp",
+              "x": 165,
+              "y": 249,
+              "w": 163,
+              "h": 184,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/production-1-intradosso.webp",
+              "x": 165,
+              "y": 248,
+              "w": 163,
+              "h": 187,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/production-1-portico.webp",
+              "x": 156,
+              "y": 243,
+              "w": 181,
+              "h": 195,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/production-1-nervature.webp",
+              "x": 54,
+              "y": 230,
+              "w": 385,
+              "h": 198,
+              "z": 0.88
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-1-contatto.webp",
+              "x": 16,
+              "y": 396,
+              "w": 461,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-3-serbatoi.webp",
+              "x": 69,
+              "y": 30,
+              "w": 355,
+              "h": 299,
+              "z": -0.81
+            },
+            {
+              "src": "art/depth/production-3-condotte.webp",
+              "x": 34,
+              "y": 125,
+              "w": 424,
+              "h": 275,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/production-1-muratura.webp",
+              "x": 30,
+              "y": 216,
+              "w": 436,
+              "h": 196,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-camera.webp",
+              "x": 165,
+              "y": 249,
+              "w": 163,
+              "h": 184,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/production-1-intradosso.webp",
+              "x": 165,
+              "y": 248,
+              "w": 163,
+              "h": 187,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/production-1-portico.webp",
+              "x": 156,
+              "y": 243,
+              "w": 181,
+              "h": 195,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/production-1-nervature.webp",
+              "x": 54,
+              "y": 230,
+              "w": 385,
+              "h": 198,
+              "z": 0.88
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Candele",
+      "description": "I ceri illuminano i banchi delle carte e dei pacchetti Ombra.",
+      "x": 21.607,
+      "y": 63.993,
+      "w": 38.929,
+      "h": 12.923,
+      "art": "art/shop0.webp",
+      "restoredArt": "art/shop1.webp",
+      "volume": {
+        "w": 654,
+        "h": 435,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/shop-0-contatto.webp",
+              "x": 20,
+              "y": 387,
+              "w": 614,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-0-retro.webp",
+              "x": 39,
+              "y": 81,
+              "w": 564,
+              "h": 187,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/shop-0-ritorno.webp",
+              "x": 513,
+              "y": 147,
+              "w": 118,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/shop-0-parete.webp",
+              "x": 39,
+              "y": 147,
+              "w": 521,
+              "h": 271,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-0-camera.webp",
+              "x": 219,
+              "y": 202,
+              "w": 217,
+              "h": 233,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/shop-0-intradosso.webp",
+              "x": 219,
+              "y": 203,
+              "w": 217,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/shop-0-portico.webp",
+              "x": 210,
+              "y": 198,
+              "w": 235,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/shop-0-tetto.webp",
+              "x": 22,
+              "y": 75,
+              "w": 620,
+              "h": 147,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/shop-0-facciata.webp",
+              "x": 6,
+              "y": 205,
+              "w": 643,
+              "h": 219,
+              "z": 0.92
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/shop-1-contatto.webp",
+              "x": 21,
+              "y": 387,
+              "w": 613,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-0-retro.webp",
+              "x": 39,
+              "y": 81,
+              "w": 564,
+              "h": 187,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/shop-1-ritorno.webp",
+              "x": 513,
+              "y": 147,
+              "w": 139,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/shop-0-parete.webp",
+              "x": 39,
+              "y": 147,
+              "w": 521,
+              "h": 271,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-0-camera.webp",
+              "x": 219,
+              "y": 202,
+              "w": 217,
+              "h": 233,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/shop-0-intradosso.webp",
+              "x": 219,
+              "y": 203,
+              "w": 217,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/shop-0-portico.webp",
+              "x": 210,
+              "y": 198,
+              "w": 235,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/shop-1-tetto.webp",
+              "x": 22,
+              "y": 67,
+              "w": 623,
+              "h": 155,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/shop-1-facciata.webp",
+              "x": 6,
+              "y": 205,
+              "w": 643,
+              "h": 219,
+              "z": 0.92
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "locks",
+      "name": "Sala dei Tre Suggelli",
+      "description": "Tre serrature sul battente circolare sigillano la sala.",
+      "x": 83.214,
+      "y": 54.545,
+      "w": 31.071,
+      "h": 13.636,
+      "art": "art/locks0.webp",
+      "restoredArt": "art/locks1.webp",
+      "volume": {
+        "w": 522,
+        "h": 459,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/locks-0-contatto.webp",
+              "x": 18,
+              "y": 411,
+              "w": 494,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-0-volta.webp",
+              "x": 45,
+              "y": 168,
+              "w": 433,
+              "h": 262,
+              "z": -0.82
+            },
+            {
+              "src": "art/depth/locks-0-fianchi.webp",
+              "x": 36,
+              "y": 162,
+              "w": 451,
+              "h": 286,
+              "z": -0.34
+            },
+            {
+              "src": "art/depth/locks-0-camera.webp",
+              "x": 103,
+              "y": 93,
+              "w": 317,
+              "h": 355,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/locks-0-intradosso.webp",
+              "x": 108,
+              "y": 110,
+              "w": 307,
+              "h": 340,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/locks-0-portico.webp",
+              "x": 99,
+              "y": 105,
+              "w": 325,
+              "h": 348,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/locks-0-pilastri.webp",
+              "x": 63,
+              "y": 195,
+              "w": 397,
+              "h": 257,
+              "z": 0.96
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/locks-1-contatto.webp",
+              "x": 18,
+              "y": 411,
+              "w": 487,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-1-volta.webp",
+              "x": 45,
+              "y": 84,
+              "w": 433,
+              "h": 346,
+              "z": -0.82
+            },
+            {
+              "src": "art/depth/locks-1-fianchi.webp",
+              "x": 0,
+              "y": 99,
+              "w": 522,
+              "h": 349,
+              "z": -0.34
+            },
+            {
+              "src": "art/depth/locks-1-camera.webp",
+              "x": 103,
+              "y": 93,
+              "w": 317,
+              "h": 355,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/locks-1-intradosso.webp",
+              "x": 108,
+              "y": 110,
+              "w": 307,
+              "h": 340,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/locks-1-portico.webp",
+              "x": 99,
+              "y": 105,
+              "w": 325,
+              "h": 348,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/locks-1-pilastri.webp",
+              "x": 63,
+              "y": 192,
+              "w": 397,
+              "h": 260,
+              "z": 0.96
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Corvo",
+      "description": "Il corvo di bronzo sovrasta la porta della sala dei duelli.",
+      "x": 70.536,
+      "y": 76.381,
+      "w": 56.071,
+      "h": 20.321,
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 942,
+        "h": 684,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/arena-0-contatto.webp",
+              "x": 30,
+              "y": 636,
+              "w": 883,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-0-tribuna.webp",
+              "x": 20,
+              "y": 291,
+              "w": 902,
+              "h": 275,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/arena-0-catino.webp",
+              "x": 85,
+              "y": 394,
+              "w": 772,
+              "h": 258,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/arena-0-lame.webp",
+              "x": 107,
+              "y": 28,
+              "w": 818,
+              "h": 583,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/arena-0-anello.webp",
+              "x": 20,
+              "y": 437,
+              "w": 902,
+              "h": 228,
+              "z": 0.15
+            },
+            {
+              "src": "art/depth/arena-0-porta.webp",
+              "x": 340,
+              "y": 505,
+              "w": 262,
+              "h": 166,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/arena-0-spalle.webp",
+              "x": 275,
+              "y": 547,
+              "w": 392,
+              "h": 124,
+              "z": 0.59
+            },
+            {
+              "src": "art/depth/arena-0-arco.webp",
+              "x": 337,
+              "y": 505,
+              "w": 268,
+              "h": 167,
+              "z": 0.81
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/arena-0-contatto.webp",
+              "x": 30,
+              "y": 636,
+              "w": 883,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-1-tribuna.webp",
+              "x": 20,
+              "y": 229,
+              "w": 902,
+              "h": 337,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/arena-1-catino.webp",
+              "x": 85,
+              "y": 394,
+              "w": 772,
+              "h": 258,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/arena-1-lame.webp",
+              "x": 107,
+              "y": 28,
+              "w": 818,
+              "h": 583,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/arena-1-anello.webp",
+              "x": 20,
+              "y": 423,
+              "w": 902,
+              "h": 242,
+              "z": 0.15
+            },
+            {
+              "src": "art/depth/arena-1-porta.webp",
+              "x": 340,
+              "y": 505,
+              "w": 262,
+              "h": 166,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/arena-1-spalle.webp",
+              "x": 275,
+              "y": 525,
+              "w": 392,
+              "h": 146,
+              "z": 0.59
+            },
+            {
+              "src": "art/depth/arena-1-arco.webp",
+              "x": 337,
+              "y": 505,
+              "w": 268,
+              "h": 167,
+              "z": 0.81
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "salvage",
+      "name": "Casa del Custode",
+      "description": "Il paranco solleva le casse del deposito dal fondo della gola.",
+      "x": 22.857,
+      "y": 86.275,
+      "w": 41.071,
+      "h": 14.439,
+      "art": "art/salvage0.webp",
+      "restoredArt": "art/salvage1.webp",
+      "volume": {
+        "w": 690,
+        "h": 486,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/salvage-0-contatto.webp",
+              "x": 23,
+              "y": 438,
+              "w": 649,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-0-retro.webp",
+              "x": 41,
+              "y": 132,
+              "w": 596,
+              "h": 187,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/salvage-0-ritorno.webp",
+              "x": 544,
+              "y": 198,
+              "w": 121,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/salvage-0-parete.webp",
+              "x": 41,
+              "y": 198,
+              "w": 550,
+              "h": 271,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-0-camera.webp",
+              "x": 222,
+              "y": 248,
+              "w": 247,
+              "h": 238,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/salvage-0-intradosso.webp",
+              "x": 222,
+              "y": 254,
+              "w": 247,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/salvage-0-portico.webp",
+              "x": 213,
+              "y": 249,
+              "w": 265,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/salvage-0-tetto.webp",
+              "x": 24,
+              "y": 132,
+              "w": 644,
+              "h": 141,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/salvage-0-facciata.webp",
+              "x": 28,
+              "y": 85,
+              "w": 611,
+              "h": 390,
+              "z": 0.92
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/salvage-1-contatto.webp",
+              "x": 23,
+              "y": 438,
+              "w": 645,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-0-retro.webp",
+              "x": 41,
+              "y": 132,
+              "w": 596,
+              "h": 187,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/salvage-1-ritorno.webp",
+              "x": 544,
+              "y": 198,
+              "w": 139,
+              "h": 268,
+              "z": -0.45
+            },
+            {
+              "src": "art/depth/salvage-0-parete.webp",
+              "x": 41,
+              "y": 198,
+              "w": 550,
+              "h": 271,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-0-camera.webp",
+              "x": 222,
+              "y": 248,
+              "w": 247,
+              "h": 238,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/salvage-0-intradosso.webp",
+              "x": 222,
+              "y": 254,
+              "w": 247,
+              "h": 223,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/salvage-0-portico.webp",
+              "x": 213,
+              "y": 249,
+              "w": 265,
+              "h": 231,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/salvage-1-tetto.webp",
+              "x": 24,
+              "y": 117,
+              "w": 653,
+              "h": 156,
+              "z": 0.35
+            },
+            {
+              "src": "art/depth/salvage-1-facciata.webp",
+              "x": 28,
+              "y": 85,
+              "w": 635,
+              "h": 390,
+              "z": 0.92
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "landmark",
+      "name": "Castello della Soglia",
+      "description": "La galleria del castello si affaccia sulla gola.",
+      "x": 64.821,
+      "y": 33.957,
+      "w": 45.357,
+      "h": 17.469,
+      "art": "art/landmark0.webp",
+      "restoredArt": "art/landmark1.webp",
+      "interior": "art/landmark-sala0.webp",
+      "restoredInterior": "art/landmark-sala1.webp",
+      "volume": {
+        "w": 762,
+        "h": 588,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/landmark-0-contatto.webp",
+              "x": 24,
+              "y": 540,
+              "w": 715,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-0-donjon.webp",
+              "x": 142,
+              "y": 118,
+              "w": 539,
+              "h": 444,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/landmark-0-muraille.webp",
+              "x": 42,
+              "y": 354,
+              "w": 679,
+              "h": 205,
+              "z": -0.31
+            },
+            {
+              "src": "art/depth/landmark-0-bastioni.webp",
+              "x": 126,
+              "y": 298,
+              "w": 511,
+              "h": 277,
+              "z": 0.17
+            },
+            {
+              "src": "art/depth/landmark-0-camera.webp",
+              "x": 288,
+              "y": 375,
+              "w": 187,
+              "h": 202,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/landmark-0-intradosso.webp",
+              "x": 288,
+              "y": 374,
+              "w": 187,
+              "h": 205,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/landmark-0-portico.webp",
+              "x": 279,
+              "y": 369,
+              "w": 205,
+              "h": 213,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/landmark-0-contrafforti.webp",
+              "x": 267,
+              "y": 429,
+              "w": 229,
+              "h": 149,
+              "z": 0.95
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/landmark-1-contatto.webp",
+              "x": 25,
+              "y": 540,
+              "w": 713,
+              "h": 47,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-1-donjon.webp",
+              "x": 126,
+              "y": 0,
+              "w": 566,
+              "h": 562,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/landmark-1-muraille.webp",
+              "x": 42,
+              "y": 354,
+              "w": 679,
+              "h": 205,
+              "z": -0.31
+            },
+            {
+              "src": "art/depth/landmark-1-bastioni.webp",
+              "x": 110,
+              "y": 184,
+              "w": 543,
+              "h": 391,
+              "z": 0.17
+            },
+            {
+              "src": "art/depth/landmark-1-camera.webp",
+              "x": 288,
+              "y": 375,
+              "w": 187,
+              "h": 202,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/landmark-1-intradosso.webp",
+              "x": 288,
+              "y": 374,
+              "w": 187,
+              "h": 205,
+              "z": -0.18
+            },
+            {
+              "src": "art/depth/landmark-1-portico.webp",
+              "x": 279,
+              "y": 369,
+              "w": 205,
+              "h": 213,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/landmark-1-contrafforti.webp",
+              "x": 267,
+              "y": 429,
+              "w": 229,
+              "h": 149,
+              "z": 0.95
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela della Notte I",
+      "x": 75.893,
+      "y": 37.79,
+      "description": "Sotto le mura del castello."
+    },
+    {
+      "name": "Vela della Notte II",
+      "x": 48.571,
+      "y": 43.048,
+      "description": "Al bivio dei condensatori."
+    },
+    {
+      "name": "Vela della Notte III",
+      "x": 44.286,
+      "y": 50.802,
+      "description": "Ai forni della bottega."
+    },
+    {
+      "name": "Vela della Notte IV",
+      "x": 63.036,
+      "y": 54.635,
+      "description": "Fra le lanterne dei tre suggelli."
+    },
+    {
+      "name": "Mosaico di Ombra I",
+      "x": 47.321,
+      "y": 60.873,
+      "description": "Sul sentiero dei banchi."
+    },
+    {
+      "name": "Mosaico di Ombra II",
+      "x": 48.571,
+      "y": 85.472,
+      "description": "Accanto al paranco."
+    },
+    {
+      "name": "Mosaico di Ombra III",
+      "x": 62.321,
+      "y": 86.898,
+      "description": "Ai piedi della scala del corvo."
+    },
+    {
+      "name": "Mosaico di Ombra IV",
+      "x": 58.214,
+      "y": 80.214,
+      "description": "A sinistra del portone."
+    },
+    {
+      "name": "Cervo di Bruma",
+      "x": 82.5,
+      "y": 80.214,
+      "description": "A destra del portone."
+    }
+  ],
+  "wideBackground": "art/largo.webp",
+  "foreground": "art/soglie.webp"
+}

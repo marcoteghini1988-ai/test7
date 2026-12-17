@@ -1,0 +1,21 @@
+/* The lot, not the texture, is the unit of motion. Existing lift, portal and
+   road geometry are untouched. The measured source also remains the fallback. */
+#strutture .edificio-unita[data-volume] > .edificio{opacity:0}
+#strutture .edificio-unita[data-volume] > .impianto{display:none}
+#strutture .corpo-fulmine{position:absolute;inset:0;pointer-events:none}
+#strutture .corpo-fulmine canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#strutture .edificio-unita[data-volume]{filter:brightness(.987) saturate(.98)}
+#strutture .edificio-unita[data-volume][data-in-rilievo=true]{filter:brightness(1.09) saturate(1.02) drop-shadow(1px 5px 5px #101318e8)}
+#strutture .ombra[data-volume]{
+ bottom:calc(100% - var(--y) - .55%);height:calc(var(--w)*.098);
+ background:radial-gradient(ellipse at 50% 45%,#060814e8 0%,#0a1117bf 46%,#10141866 65%,transparent 73%);
+ filter:blur(1px);width:calc(var(--w)*1.01);opacity:.88
+}
+#strutture .ombra[data-edificio=arena][data-volume]{height:calc(var(--w)*.13);bottom:calc(100% - var(--y) - .2%)}
+#strutture .ombra[data-edificio=torre][data-volume]{display:block;width:min(var(--w),8dvh)}
+@media(prefers-reduced-motion:no-preference){
+ #strutture .corpo-fulmine canvas{transition:transform .22s ease}
+ #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=copertura]{transform:translateY(-.85%)}
+ #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=spalle]{transform:translateY(-.3%)}
+ #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=primo-piano]{transform:translateY(.36%)}
+}

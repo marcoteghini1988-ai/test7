@@ -1,0 +1,335 @@
+(function(){
+'use strict';
+const q=s=>document.querySelector(s), R=globalThis.FulmineRegole;
+const art=k=>globalThis.__SIX_ART__?.[k]||'./art/'+k;
+const app=q('#app'),stage=q('#stage'),actions=q('#azioni'),menu=q('#azioni-pannello'),buildingEls=new Map(),masks=new Map(),restauri=new Map();
+const sceneInterne=Object.freeze({hangar:'interno-hangar.webp',shop:'interno-shop.webp',arena:'interno-arena.webp',recupero:'interno-recupero.webp',arenaRovina:'interno-arena-rovina.webp'});
+const fondaliPronti=new Map();
+function preparaInterno(nome){
+ const url=art(nome);
+ if(!fondaliPronti.has(url)){
+  const im=new Image();im.decoding='async';im.src=url;fondaliPronti.set(url,im);
+  im.decode().catch(()=>{});
+ }
+}
+function preparaScene(){
+ const l=Object.values(sceneInterne);let i=0;
+ const prossimo=()=>{preparaInterno(l[i++]);if(i<l.length)setTimeout(prossimo,150);};
+ prossimo();
+}
+if(typeof requestIdleCallback==='function')requestIdleCallback(preparaScene,{timeout:2100});
+else setTimeout(preparaScene,850);
+function cameraInterno(foto,spazio,nome){
+ const url=art(nome);
+ if(spazio.dataset.fondale===url)return;
+ const marcatore=q('#caricamento-interno');
+ spazio.dataset.fondale=url;spazio.dataset.pronto='attesa';marcatore.textContent='Caricamento…';
+ foto.src=url;
+ const pronto=()=>{if(spazio.dataset.fondale===url)spazio.dataset.pronto='si';};
+ if(foto.complete&&foto.naturalWidth)pronto();
+ else foto.decode().then(pronto,()=>{
+  if(spazio.dataset.fondale!==url)return;
+  delete spazio.dataset.fondale;spazio.dataset.pronto='errore';marcatore.textContent='Fondale non disponibile';
+ });
+ app.style.setProperty('--interno-retro','url("'+url+'")');
+}
+
+const B={
+ centrale:{nome:'Centrale di Fulmine',x:24,y:27.6,w:16.5,info:'Sulla terrazza occidentale. Produce crediti ed energia Fulmine dopo il restauro.'},
+ torre:{nome:'Torre d’osservazione',x:66.6,y:22.45,w:16.5,info:'Sulla piazzola della cresta, in fondo al sentiero. Dalla finestra si può osservare il panorama di Fulmine.'},
+ hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fulmine compatibili, con crediti ed energia Fulmine.'},
+ shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti e miglioramenti per le carte Fulmine, con crediti ed energia Fulmine.'},
+ serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
+ recupero:{nome:'Edificio da recuperare',x:19,y:52,w:20,info:'Il contenuto si scopre dopo il restauro. È ancora da definire.'},
+ arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Nove vittorie distinte danno accesso al boss Soreno Nerqavol.'}
+};
+let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
+function economiaFulmine(){
+ return CampagnaEconomia.create('Fulmine',{balance:{get:()=>stato.crediti,set:v=>{stato.crediti=v}}});
+}
+let eco=economiaFulmine();
+const motiviSpesa={inactive:'Prima restaura la Centrale.',credits:'Crediti Fulmine insufficienti.',energy:'Energia Fulmine insufficiente.',max:'La Centrale è già al livello massimo.',owned:'Il miglioramento è già attivo nella prova.',invalid:'Azione non disponibile.'};
+const elementi={
+ centrale:'La Centrale è in produzione.',
+ torre:'La vetrata panoramica protegge il binocolo; sopra svetta il parafulmine.',
+ hangar:'La baia aperta mostra dove si riparano e potenziano le macchine Fulmine.',
+ shop:'La vetrina espone carte e pacchetti Fulmine.',
+ serrature:'Sul portale si distinguono le tre chiusure, una per botola.',
+ arena:'L’anello e le tribune sono stati ripristinati.',
+ recupero:'La facciata è ricostruita, ma il portone resta sigillato. Il contenuto non è ancora deciso.'
+};
+// Calibrated to the actual steps and paving in the 550×979 map. Array index
+// is the permanent identity (GLB, portrait, R.incontri); never reorder it.
+const people=[
+ ['Juqelvessa',56.2,66.1,2.9,'Stipite destro dell’ingresso dell’arena'],
+ ['Ingegnere dei sistemi',36.8,66.1,2.58,'Stipite sinistro dell’ingresso dell’arena'],
+ ['Tecnico del sacrificio',58.8,46.2,2.58,'Scala della Camera delle serrature'],
+ ['Operatrice degli scudi',47.5,74.4,2.77,'Piede della scalinata dell’arena'],
+ ['Lirena Vessalun',42.0,42.5,2.20,'Scala dello Shop'],
+ ['Tecnico di recupero',33.9,52.5,2.02,'Scala dell’edificio da recuperare'],
+ ['Capomeccanico',57.8,34.2,1.94,'Scala dell’Hangar / Officina'],
+ ['Ingegnere energetico',38.0,29.5,2.29,'Scala della Centrale di Fulmine'],
+ ['Ufficiale del reattore',58.4,22.2,1.82,'Accesso alla Torre d’osservazione']
+];
+const marcia=Object.freeze([8,7,6,4,2,5,3,1,0]);
+const numeroPasso=i=>marcia.indexOf(i)+1;
+function coords(node,o){for(const k of ['x','y','w'])if(o[k]!==undefined)node.style.setProperty('--'+k,o[k]+'%');}
+function updateMask(id,img){try{const c=document.createElement('canvas'),s=Math.min(1,370/img.naturalWidth);c.width=Math.ceil(img.naturalWidth*s);c.height=Math.ceil(img.naturalHeight*s);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);masks.set(id,ctx.getImageData(0,0,c.width,c.height));}catch{masks.delete(id);}}
+for(const [id,b] of Object.entries(B)){
+ const ombra=document.createElement('div');ombra.className='ombra';ombra.dataset.edificio=id;coords(ombra,b);
+ const gruppo=document.createElement('div');gruppo.className='edificio-unita';gruppo.dataset.edificio=id;coords(gruppo,b);
+ const img=document.createElement('img');img.className='edificio';img.alt='';img.dataset.edificio=id;img.id='e-'+id;coords(img,b);
+ img.addEventListener('load',()=>updateMask(id,img));gruppo.append(img);globalThis.FulmineVolumi?.mount(id,gruppo,img,masks);q('#strutture').append(ombra,gruppo);buildingEls.set(id,img);
+ if(id==='arena'){
+  for(const stato of ['rovina','ok']){
+   const varco=document.createElement('img');varco.className='arena-varco';varco.dataset.varco=stato;
+   varco.alt='';varco.setAttribute('aria-hidden','true');varco.src=art('arena-portale-'+stato+'.svg');gruppo.append(varco);
+  }
+ }
+ if(id!=='centrale'&&id!=='arena'){
+ const dettaglio=FulmineRestauri.dettaglia(id);dettaglio.classList.add('impianto','finiture');dettaglio.dataset.finitura=id;coords(dettaglio,b);gruppo.append(dettaglio);
+ const circuito=FulmineRestauri.decora(id);circuito.classList.add('impianto');coords(circuito,b);circuito.dataset.impianto=id;circuito.setAttribute('hidden','');gruppo.append(circuito);restauri.set(id,{circuito,dettaglio});}
+ const access=document.createElement('button');access.type='button';access.className='accesso';access.textContent=b.nome;access.onclick=()=>scegli(id);q('#scelte-accessibili').append(access);
+}
+const registro=q('#registro-sfidanti'), apriRegistro=q('#apri-sfidanti'), righeSfidanti=[];
+const avatar=i=>art('avatar-'+String(i+1).padStart(2,'0')+'.webp');
+const schedaVolto=i=>art('ritratto-'+String(i+1).padStart(2,'0')+'.webp');
+apriRegistro.onclick=()=>registro.showModal();
+registro.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+marcia.forEach((i,passo)=>{
+ const [nome,x,y,altezza,posto]=people[i],numero=passo+1;
+ const bt=document.createElement('button');bt.type='button';bt.className='persona';bt.dataset.incontro=i+1;bt.dataset.passo=numero;bt.dataset.posto=posto;bt.title=nome+' · '+posto;bt.setAttribute('aria-label','Incontro '+numero+': '+nome);bt.style.setProperty('--stat',altezza*1.66*1.08);coords(bt,{x,y});
+ const f=document.createElement('img');f.alt='';f.src=avatar(i);
+ const stemma=document.createElement('span');stemma.className='stemma-sfida';stemma.setAttribute('aria-hidden','true');stemma.innerHTML='<svg class="icona-sfida" viewBox="0 0 16 16" aria-hidden="true"><use href="#lame"></use></svg><span class="numero-sfida">'+(i+1)+'</span>';
+ stemma.querySelector('.numero-sfida').textContent=numero;
+ if(numero===8||numero===9)stemma.style.left=numero===8?'calc(50% - 13px)':'calc(50% + 13px)';
+ const sagoma=document.createElement('span');sagoma.className='area-figura';sagoma.setAttribute('aria-hidden','true');
+ bt.append(f,sagoma,stemma);bt.onclick=()=>scegli(i);q('#personaggi').append(bt);
+ const li=document.createElement('li'),riga=document.createElement('button'),ritratto=document.createElement('img'),voce=document.createElement('span'),nomeRiga=document.createElement('strong'),luogo=document.createElement('small'),esito=document.createElement('span');
+ riga.type='button';riga.className='riga-sfida';riga.dataset.passo=numero;ritratto.alt='';ritratto.src=schedaVolto(i);nomeRiga.textContent=numero+'. '+nome;luogo.textContent=posto;esito.className='esito-sfida';voce.append(nomeRiga,luogo);riga.append(ritratto,voce,esito);li.append(riga);q('#lista-sfidanti').append(li);
+ riga.onclick=()=>{registro.close();scegli(i);actions.querySelector('button:not(:disabled)')?.focus();};
+ righeSfidanti.push({riga,esito,bt,stemma,nome,i,numero});
+});
+const chiavi=document.createElement('div'),botole=document.createElement('div');chiavi.className='parete';botole.className='pavimento';
+let chiaveInCorso=0, timerChiave=0;
+const motoRidotto=matchMedia('(prefers-reduced-motion: reduce)');
+function usaChiave(n){
+ if(chiaveInCorso||scene!=='serrature'||stato.botole.has(n))return;
+ const b=chiavi.children[n-1];chiaveInCorso=n;b.dataset.gira='true';b.setAttribute('aria-busy','true');
+ const apri=()=>{if(scene==='serrature'&&R.apriBotola(stato,n))render();
+ b.removeAttribute('aria-busy');delete b.dataset.gira;chiaveInCorso=0;timerChiave=0;};
+ if(motoRidotto.matches)apri();else timerChiave=setTimeout(apri,340);
+}
+function ripristinaChiave(){
+ if(timerChiave)clearTimeout(timerChiave);
+ if(chiaveInCorso){const b=chiavi.children[chiaveInCorso-1];delete b.dataset.gira;b.removeAttribute('aria-busy');}
+ chiaveInCorso=0;timerChiave=0;
+}
+for(let n=1;n<=3;n++){
+ const b=document.createElement('button'),f=document.createElement('div');
+ b.type='button';b.className='serratura';b.dataset.serratura=n;b.setAttribute('aria-label','Usa chiave di prova '+n);
+ b.innerHTML='<span class="numero-serratura">'+['I','II','III'][n-1]+'</span><svg class="chiave-di-prova" aria-hidden="true" viewBox="0 0 52 24"><path d="M17 9H47V13H42V17H37V13H18A8 8 0 1 1 17 9Z" fill="#b5844b" stroke="#291d15" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="12" r="3" fill="#24211e"/><path d="M22 10H44" stroke="#efcc8e" stroke-width="1"/></svg>';
+ b.onclick=()=>usaChiave(n);chiavi.append(b);
+ f.className='botola';f.dataset.botola=n;f.innerHTML='<div class="botola-coperchio" aria-hidden="true"><i></i><i></i><i></i><span></span></div><span class="botola-esito" aria-live="polite"></span>';botole.append(f);
+}
+q('#serrature').append(chiavi,botole);
+function pick(e){
+ for(const [id,im] of [...buildingEls].sort((a,b)=>a[0]===sel?-1:b[0]===sel?1:Object.keys(B).indexOf(b[0])-Object.keys(B).indexOf(a[0]))){
+ const b=im.getBoundingClientRect(),m=masks.get(id),dx=(e.clientX-b.left)/b.width,dy=(e.clientY-b.top)/b.height;if(!m||dx<0||dy<0||dx>=1||dy>=1)continue;
+ if(m.data[(Math.floor(dy*m.height)*m.width+Math.floor(dx*m.width))*4+3]>95)return id;
+ }return null;
+}
+app.addEventListener('click',e=>{if(scene==='citta'&&!e.target.closest('button,#azioni-pannello'))scegli(pick(e));});
+q('#pieno').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(app.requestFullscreen)await app.requestFullscreen();}catch{}};
+function tornaAMappa(){
+ if(window.parent===window){location.href='../';return;}
+ window.parent.postMessage({type:'campagna2040:fulmine',exit:'mappa'},location.origin);
+}
+q('#apri-home').onclick=tornaAMappa;
+const mira=q('#mira-binocolo'),veduta=q('#veduta');let ottica={x:58,y:38,z:1.55}, trascino=null;
+const arrotonda=(n,min,max)=>Math.max(min,Math.min(max,n));
+function miraA(x,y,z=ottica.z){
+ ottica={x:arrotonda(x,25,75),y:arrotonda(y,29,75),z:arrotonda(z,1.35,2.38)};
+ veduta.style.setProperty('--mira-x',ottica.x+'%');veduta.style.setProperty('--mira-y',ottica.y+'%');veduta.style.setProperty('--mira-z',ottica.z);
+}
+function apriOttica(){miraA(58,38,1.55);entra('binocolo');mira.focus({preventScroll:true});}
+q('#ottica').onclick=apriOttica;
+mira.addEventListener('pointerdown',e=>{mira.setPointerCapture(e.pointerId);trascino={id:e.pointerId,x:e.clientX,y:e.clientY};});
+mira.addEventListener('pointermove',e=>{if(trascino?.id!==e.pointerId)return;const d=mira.getBoundingClientRect();
+ miraA(ottica.x-(e.clientX-trascino.x)/d.width*72,ottica.y-(e.clientY-trascino.y)/d.height*72);
+ trascino.x=e.clientX;trascino.y=e.clientY;
+});
+for(const tipo of ['pointerup','pointercancel','lostpointercapture'])mira.addEventListener(tipo,()=>{trascino=null;});
+mira.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+ miraA(ottica.x+(e.key==='ArrowRight'?4:e.key==='ArrowLeft'?-4:0),ottica.y+(e.key==='ArrowDown'?4:e.key==='ArrowUp'?-4:0));});
+q('#azzera').onclick=()=>{stato=R.create();eco=economiaFulmine();openFrom=null;scegli(null);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scene!=='home'){if(scene==='binocolo')entra('torre');else if(scene!=='citta')indietro();else scegli(null);}});
+function suonaEdificio(id,restauro=false){if(typeof id==='string')app.dispatchEvent(new CustomEvent('fulmine:edificio',{detail:{edificio:id,restauro}}));}
+function scegli(id){if(scene==='serrature')ripristinaChiave();const nuovo=id!==sel;scene='citta';sel=id;render();if(nuovo)suonaEdificio(id);}
+function entra(sc,id=sel){if(scene==='citta')openFrom=id;scene=sc;detail=id??detail;sel=null;render();}
+function indietro(){const o=openFrom;openFrom=null;scegli(o);}
+function azione(t,f,{alt=false,dis=false,nota}={}){
+ if(dis&&menu.dataset.posizione==='edificio'){
+   const statoAzioni=q('#stato-azioni');
+   statoAzioni.textContent=[statoAzioni.textContent,nota||t].filter(Boolean).join(' · ');
+   statoAzioni.hidden=false;return;
+ }
+ const b=document.createElement('button');b.type='button';b.textContent=t;b.className=alt?'secondario':'';b.disabled=dis;b.onclick=f;
+ if(menu.dataset.posizione==='edificio'&&t==='Chiudi'){b.classList.add('chiudi-edificio');b.setAttribute('aria-label','Chiudi');b.textContent='×';}
+ actions.append(b);}
+function azioneEconomica(label,operazione,esito,punto){
+ azione(label,()=>{
+  const r=operazione();render();
+  if(punto&&scene==='dettaglio')q('#dettaglio').dataset.punto=punto;
+  const out=q('#stato-azioni');out.hidden=false;out.textContent=r.ok?esito:(motiviSpesa[r.reason]||motiviSpesa.invalid);
+ });
+}
+function costoDemo(tipo){
+ const p=eco.status().prices[tipo];
+ return p.credits+' cr. + '+p.energy+' energia';
+}
+const scalaCentrale=q('#livelli-centrale');
+const tappaCentrale=[...scalaCentrale.children];
+function aggiornaTappe(e){
+ if(scalaCentrale.hidden)return;
+ const costo=e.level===0?R.costo:e.nextUpgrade;
+ tappaCentrale.forEach((item,i)=>{
+  const n=i+1;
+  let kind,label;
+  if(n<e.level){kind='completo';label='Completato';}
+  else if(n===e.level){kind='attuale';label='Attuale';}
+  else if(n>e.level+1){kind='bloccato';label='Da sbloccare';}
+  else if(!stato.boss){kind='bloccato';label='Dopo il boss';}
+  else if(e.credits<costo){kind='bloccato';label='Servono crediti';}
+  else{kind='disponibile';label='Disponibile';}
+  if(item.dataset.tappa===kind&&item.lastElementChild.textContent===label)return;
+  item.dataset.tappa=kind;
+  if(kind==='attuale')item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+  item.lastElementChild.textContent=label;
+ });
+}
+const riservaCentrale=q('#risorse-centrale');
+const righeRisorse=[...riservaCentrale.querySelectorAll('dl')].map(riga=>({
+ saldo:riga.querySelector('.saldo'),libero:riga.querySelector('.libero'),produzione:riga.querySelector('.produzione')
+}));
+const leggiNumero=new Intl.NumberFormat('it-IT');
+function aggiornaRiserva(e){
+ if(riservaCentrale.hidden)return;
+ const valori=[[e.credits,e.creditCapacity,e.creditsPerMinute],[e.energy,e.capacity,e.energyPerMinute]];
+ valori.forEach(([saldo,capienza,rate],i)=>{
+  const visibile=Number.isFinite(capienza);
+  const scrive=(el,testo)=>{if(el.textContent!==testo)el.textContent=testo;};
+  scrive(righeRisorse[i].saldo,leggiNumero.format(saldo)+' / '+(visibile?leggiNumero.format(capienza):'—'));
+  scrive(righeRisorse[i].libero,'Spazio libero: '+(visibile?leggiNumero.format(Math.max(0,capienza-saldo)):'—'));
+  scrive(righeRisorse[i].produzione,'+'+leggiNumero.format(rate)+' al minuto');
+ });
+}
+function aggiornaEconomia(){
+ const e=eco.status();
+ q('#hud-crediti').textContent=e.credits+' crediti Fulmine';
+ aggiornaTappe(e);
+ aggiornaRiserva(e);
+ const out=q('#economia-dati');
+ if(out.hidden)return;
+ const valore='Energia Fulmine: '+e.energy+'/'+e.capacity;
+ if(out.textContent!==valore)out.textContent=valore;
+}
+function close(){azione('Chiudi',()=>scegli(null),{alt:true});}
+function stateOf(id){return stato.riparati.has(id)?'ok':'rovina';}
+function allineaAzioni(){
+ if(menu.hidden||menu.dataset.posizione!=='edificio'||typeof sel!=='string')return;
+ const map=stage.getBoundingClientRect(),root=app.getBoundingClientRect(),b=B[sel];
+ const x=map.left-root.left+map.width*b.x/100,y=map.top-root.top+map.height*b.y/100;
+ if(globalThis.FulmineInterazione?.posiziona({app,stage,menu,sel,x,y,buildingEls,masks}))return;
+ const margin=9,w=menu.offsetWidth, h=menu.offsetHeight;
+ const left=Math.round(Math.max(margin,Math.min(x-w/2,root.width-w-margin)));
+ const top=Math.round(Math.min(y+6,root.height-h-margin));
+ menu.style.setProperty('--menu-x',left+'px');menu.style.setProperty('--menu-y',top+'px');
+ menu.style.setProperty('--menu-freccia',Math.max(14,Math.min(w-14,x-left))+'px');
+}
+window.addEventListener('resize',allineaAzioni,{passive:true});
+document.addEventListener('fullscreenchange',allineaAzioni);
+if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
+function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
+function render(){
+ const risorse=eco.status();q('#economia-dati').hidden=true;
+ scalaCentrale.hidden=scene!=='citta'||sel!=='centrale';
+ riservaCentrale.hidden=scalaCentrale.hidden;
+ aggiornaTappe(risorse);
+ aggiornaRiserva(risorse);
+ app.dataset.scena=scene;app.dataset.boss=String(stato.boss);app.dataset.selezione=String(sel??'');app.dataset.riparati=String(stato.riparati.size);
+ mira.hidden=scene!=='binocolo';app.dataset.interno=scene==='dettaglio'?(detail||''):'';
+ app.dataset.torreIntegra=String(stato.riparati.has('torre'));
+ app.dataset.centraleAttiva=String(stato.riparati.has('centrale'));
+ q('#nome-scena').textContent=scene==='home'?'Home':'Città Fulmine';
+ q('#occhiello-scena').textContent=scene==='home'?'CAMPAGNA 2040 · MAPPA':'CAMPAGNA 2040 · TERRITORIO 01';
+ q('#apri-home').hidden=scene!=='citta';
+ q('#hud-crediti').hidden=scene==='home';
+ q('#hud-sfide').textContent=stato.wins.size+'/9';apriRegistro.hidden=scene!=='citta';q('#hud-crediti').textContent=stato.crediti+' crediti Fulmine';
+ aggiornaEdifici();
+ righeSfidanti.forEach(({riga,esito,bt,stemma,nome,i,numero})=>{
+ const vinto=stato.wins.has(R.incontri[i]);
+ bt.dataset.vinto=String(vinto);bt.setAttribute('aria-label','Incontro '+numero+': '+nome+(vinto?' (vinto)':''));
+ bt.setAttribute('aria-pressed',String(scene==='citta'&&sel===i));
+ stemma.querySelector('use').setAttribute('href',vinto?'#spunta':'#lame');riga.dataset.vinto=String(vinto);esito.textContent=vinto?'Vinto':'Da sfidare';
+ });
+ const ritrattoSfida=q('#ritratto-sfidante');const isPerson=scene==='citta'&&typeof sel==='number';ritrattoSfida.hidden=!isPerson||q('[data-incontro="'+(sel+1)+'"]')?.dataset.modelo==='3d';if(isPerson)ritrattoSfida.src=schedaVolto(sel);
+ for(let i=1;i<=3;i++){const open=stato.botole.has(i),l=q('[data-serratura="'+i+'"]'),h=q('[data-botola="'+i+'"]');l.disabled=open;h.dataset.aperta=String(open);h.querySelector('.botola-esito').textContent=open?'Botola '+i+' aperta':'';}
+ const visible=scene!=='home'&&(scene!=='citta'||sel!==null);menu.dataset.posizione=scene==='citta'&&typeof sel==='string'?'edificio':'scena';menu.hidden=!visible;q('#suggerimento').hidden=visible||scene==='home';q('#azzera').hidden=visible||scene==='home';actions.replaceChildren();q('#stato-azioni').textContent='';q('#stato-azioni').hidden=true;
+ let cat='',tit='',descr='';if(!visible)return;
+ if(scene==='torre'){cat='TORRE · OSSERVATORIO';tit='La parte alta di Fulmine';descr='Dalla finestra si segue la cresta fino ai parafulmini in lontananza.';azione('Usa il binocolo',apriOttica);azione('Torna in città',indietro,{alt:true});}
+ else if(scene==='binocolo'){cat='TORRE · OTTICA';tit='Panorama di Fulmine';descr='Trascina per seguire la cresta. Da tastiera, usa le frecce.';azione('Avvicina',()=>miraA(ottica.x,ottica.y,ottica.z+.22));azione('Allontana',()=>miraA(ottica.x,ottica.y,ottica.z-.22),{alt:true});azione('Torna alla finestra',()=>entra('torre'),{alt:true});azione('Torna in città',indietro,{alt:true});}
+ else if(scene==='serrature'){cat='3 CHIAVI · 3 BOTOLE';tit='Camera delle serrature';descr=stato.botole.size+'/3 botole aperte con le chiavi di prova. Il contenuto non è deciso.';
+ for(let i=1;i<=3;i++)if(!stato.botole.has(i))azione('Usa chiave '+i,()=>usaChiave(i));
+ azione('Torna in città',indietro,{alt:true});}
+ else if(scene==='dettaglio'){
+ const spazio=q('#dettaglio'),foto=q('#foto-interno'),b=B[detail];
+ spazio.dataset.punto='centro';spazio.dataset.lingua=detail;spazio.dataset.aperto=String(stato.boss);
+ cameraInterno(foto,spazio,detail==='arena'&&!stato.riparati.has('arena')?sceneInterne.arenaRovina:sceneInterne[detail]);
+ const osserva=(punto,testo)=>{spazio.dataset.punto=punto;q('#descrizione').textContent=testo;};
+ cat='COLLAUDO · '+(stato.riparati.has(detail)?'RESTAURATO':'ROVINA');tit=b.nome;descr=b.info;
+ if(detail==='arena'){
+   cat='ARENA · PEDANA';tit='Soreno Nerqavol / Voltillery';
+   descr=stato.boss?'Boss sconfitto. Solo nella prova: 300 crediti Fulmine più 50 per collaudare la Centrale.':'Il combattimento non è collegato. Questa azione prova soltanto lo sblocco dei restauri.';
+   if(!stato.boss)azione('Simula sconfitta del boss',()=>{R.sconfiggiBoss(stato);render()});
+ }
+ if(detail==='hangar'){
+   cat='OFFICINA · BAIA 01';tit='Officina delle macchine Fulmine';
+   descr='Banco delle macchine Fulmine. Miglioramento simulato con crediti ed energia del territorio.';
+   azione('Ispeziona il sollevatore',()=>osserva('centro','Banco di manutenzione delle macchine Fulmine.'));
+   azioneEconomica('Migliora macchina · '+costoDemo('machine'),()=>eco.purchase('machine'),'Miglioramento macchina Fulmine registrato nel collaudo.','centro');
+ }
+ if(detail==='shop'){
+   cat='SHOP · BANCHI FULMINE';tit='Carte e pacchetti Fulmine';
+   descr='Due banchi: pacchetti e carte Fulmine. Le operazioni usano solo le risorse di questo territorio; nessun acquisto reale.';
+   azioneEconomica('Pacchetto · '+costoDemo('pack'),()=>eco.purchase('pack'),'Pacchetto Fulmine aggiunto al collaudo, senza estrazione di carte.','sinistra');
+   azioneEconomica('Migliora carta · '+costoDemo('card'),()=>eco.purchase('card'),'Miglioramento carta Fulmine registrato nel collaudo.','destra');
+ }
+ if(detail==='recupero'){
+   cat='RESTAURO · SOGLIA';tit='Edificio da recuperare';
+   descr='L’atrio è tornato agibile. Il portone interno resta sigillato; il contenuto non è ancora deciso.';
+   azione('Esamina il sigillo',()=>osserva('sigillo','Il sigillo Fulmine è integro. La soglia è visitabile, ma il portone resta chiuso.'));
+ }
+ azione('Torna in città',indietro,{alt:true});}
+ else if(typeof sel==='number'){cat='SFIDANTE '+numeroPasso(sel)+' / 09';tit=people[sel][0];descr=people[sel][4]+' · Incontro di prova.';const key=R.incontri[sel],n=stato.wins.has(key);azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
+ else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
+ if(sel==='centrale'&&done){
+   cat='PRODUZIONE · LIVELLO '+risorse.level+'/3';
+   if(risorse.nextUpgrade!==null)azioneEconomica('Livello '+(risorse.level+1)+' · '+risorse.nextUpgrade+' cr.',()=>eco.upgrade(),'Produzione e capienza aumentate.');
+   azioneEconomica('Consuma 5 energia (prova)',()=>eco.consume(5),'Consumate 5 unità di energia Fulmine. Nessuna carta reale modificata.');
+ }
+ if(sel==='torre')azione('Entra',()=>entra('torre'));
+ if(sel==='arena')azione(R.arenaAperta(stato)?'Entra nell’arena':'Ingresso chiuso',()=>entra('dettaglio'),{dis:!R.arenaAperta(stato),nota:'Ingresso dopo 9 vittorie'});
+ if(!['torre','arena','centrale'].includes(sel)&&done){const name={hangar:'Apri officina',shop:'Apri shop',serrature:'Entra',recupero:'Entra'}[sel];azione(name,()=>entra(sel==='serrature'?'serrature':'dettaglio'));}
+ if(!done){if(!stato.boss)azione('Restauro dopo il boss',()=>{},{dis:true,alt:true});
+ else azione((sel==='centrale'?'Ricostruisci · Livello 1 · ':'Restaura · ')+R.costo+' crediti',()=>{const id=sel;if(!R.ripara(stato,id))return;if(id==='centrale')eco.activate();render();suonaEdificio(id,true)},{dis:stato.crediti<R.costo});}
+ close();}
+ q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
+ if(scene==='dettaglio'&&(detail==='shop'||detail==='hangar')){
+  q('#economia-dati').hidden=false;aggiornaEconomia();
+ }
+ allineaAzioni();
+}
+render();
+setInterval(aggiornaEconomia,1000);
+})();
