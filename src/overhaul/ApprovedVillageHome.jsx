@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
-import {approvedMapArchive,approvedPlayerProgressView} from './villageProgression.js';
+import {approvedMapArchive,approvedPlayerProgressView,APPROVED_REPAIR_UNIT_CAP} from './villageProgression.js';
 import {APPROVED_MAP_REQUIRED_FRAGMENTS,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
@@ -39,6 +39,7 @@ function ZainoHome({playerLevel,risorse}){
 export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop}){
  const frame=useRef(null),[panel,setPanel]=useState(onExitCrypt?'crypt':null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,view,now}=useApprovedVillageInventory();
  const collaudo=useCampagnaCollaudo();
+ const repair=view.village.repairs;
  const crypt=approvedCryptView(inventory,readShipCollection(),now),progress=approvedPlayerProgressView(inventory,playerLevel,playerXp,now),effectiveLevel=progress.level;
  useEffect(()=>{try{const r=ensureApprovedPlayerProgress(playerLevel,playerXp);if(r.ok&&!r.alreadyInitialized)window.dispatchEvent(new Event('eclissi-shop-changed'));}catch{setSettlementNotice('Progressione in attesa di salvataggio.');}},[]);
  async function recoverPending(){
@@ -72,6 +73,11 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
      <button type="button" aria-label="Zaino" title="Zaino" aria-haspopup="dialog" className="collaudo2040-zaino" onClick={()=>setPanel('assetto')}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6V5a4 4 0 0 1 8 0v1M6 20v-9a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M6 13h12M9 16v4m-6-6v4m18-4v4"/></svg>
      </button>
+     <span className="helios-repair-badge" role="img" aria-label={'Unità di riparazione: '+repair.units+' di '+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?'; '+repair.bonus+' bonus':'')}
+      title={'Unità di riparazione: '+repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+ '+repair.bonus+' bonus)':'')}>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 5a5 5 0 0 1-6 7L6 20a2 2 0 0 1-3-3l8-8a5 5 0 0 1 7-6l-3.5 3.5 3 3L21 6Z"/></svg>
+      <span>{repair.units}/{APPROVED_REPAIR_UNIT_CAP}</span>{repair.bonus>0&&<small>+{repair.bonus}</small>}
+     </span>
      <button className="helios-settings" onClick={onOpenSettings} aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m9 3 1-1h4l1 3 2 1 3-.4 2 3-2 2v3l1.8 2-2 3-3-.5-2 1-1 2.9h-4l-1-2.6-2-1-3 .4-2-3 1.8-2.2v-2.8L2 9l2-3 3 .5 2-1z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
     </nav>
   </div>}</HomeMapPull>}</>}
