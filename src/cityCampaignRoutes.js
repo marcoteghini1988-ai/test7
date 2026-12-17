@@ -29,7 +29,13 @@ export function cityLegacyProgress(city,{maxPlanet,unlockedLevels,stars}={}){
  if(!route?.planet)return null;
  const planet=route.planet.id;
  const visiblePlanet=Number(maxPlanet);
- const canEnter=Number.isInteger(visiblePlanet)&&route.planet.id<=visiblePlanet;
+ const prev=Object.values(CITY_CAMPAIGN_ROUTES)[route.guardian.order-2]?.planet?.id;
+ // An existing profile parked on a now-hidden legacy planet may continue
+ // to the next matched city; it is not awarded any stars or currency.
+ const passedPrevious=prev!=null&&(unlockedLevels?.[prev]===11||
+   (Array.isArray(stars?.['P'+prev+'_L10'])&&stars['P'+prev+'_L10'][0]===true)||
+   (Number.isInteger(visiblePlanet)&&visiblePlanet>prev));
+ const canEnter=Number.isInteger(visiblePlanet)&&(route.planet.id<=visiblePlanet||passedPrevious);
  const localMax=unlockedLevels?.[planet];
  const max=Number.isInteger(localMax)?Math.max(1,Math.min(11,localMax)):1;
  const exactWin=n=>Array.isArray(stars?.['P'+planet+'_L'+n])&&stars['P'+planet+'_L'+n][0]===true;

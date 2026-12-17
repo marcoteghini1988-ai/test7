@@ -53,3 +53,13 @@ test('Gravity uses its nine official native encounters; unreleased boss stays he
  assert.equal(progress.won.length,9);assert.equal(progress.bossPending,true);
  assert.equal(resolveGravityCityBattle('boss',fromSave,{approvedEncounterBestStars:all}),null);
 });
+
+test('a save parked on a reserved planet continues at the next matching city without earning new stars',()=>{
+ for(const old of [8,9]){
+  const stored={maxPlanet:old,unlockedLevels:{7:11,8:2}};
+  assert.deepEqual(resolveCityLegacyBattle('ghiaccio',1,stored),{planetNum:11,levelNum:1});
+  assert.equal(resolveCityLegacyBattle('ghiaccio','boss',stored),null);
+  assert.deepEqual(cityLegacyProgress('ghiaccio',stored).won,[]);
+ }
+ assert.equal(resolveCityLegacyBattle('ghiaccio',1,{maxPlanet:7,unlockedLevels:{7:10}}),null);
+});
