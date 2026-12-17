@@ -21,7 +21,131 @@
       "art": "art/arena-mappa-rovina.webp",
       "restoredArt": "art/arena-mappa-restauro.webp",
       "interior": "art/arena-mappa-interno.webp",
-      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 762,
+        "h": 504,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/arena-piede-ruin.webp",
+              "x": 15,
+              "y": 400,
+              "w": 732,
+              "h": 101,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-guglie-1.webp",
+              "x": 8,
+              "y": 59,
+              "w": 747,
+              "h": 355,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/arena-tribune-1.webp",
+              "x": 34,
+              "y": 253,
+              "w": 694,
+              "h": 220,
+              "z": -0.41
+            },
+            {
+              "src": "art/depth/arena-arcate-1.webp",
+              "x": 25,
+              "y": 286,
+              "w": 712,
+              "h": 200,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/arena-contrafforti-1.webp",
+              "x": 112,
+              "y": 180,
+              "w": 538,
+              "h": 296,
+              "z": 0.49
+            },
+            {
+              "src": "art/depth/arena-portone-1.webp",
+              "x": 235,
+              "y": 292,
+              "w": 292,
+              "h": 199,
+              "z": 0.92
+            },
+            {
+              "src": "art/depth/arena-orbite-1.webp",
+              "x": 181,
+              "y": 8,
+              "w": 400,
+              "h": 224,
+              "z": 0.19
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/arena-piede-ruin.webp",
+              "x": 15,
+              "y": 400,
+              "w": 732,
+              "h": 101,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-guglie-ruin.webp",
+              "x": 9,
+              "y": 59,
+              "w": 746,
+              "h": 355,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/arena-tribune-ruin.webp",
+              "x": 35,
+              "y": 252,
+              "w": 693,
+              "h": 221,
+              "z": -0.41
+            },
+            {
+              "src": "art/depth/arena-arcate-ruin.webp",
+              "x": 25,
+              "y": 292,
+              "w": 712,
+              "h": 194,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/arena-contrafforti-ruin.webp",
+              "x": 112,
+              "y": 180,
+              "w": 537,
+              "h": 296,
+              "z": 0.49
+            },
+            {
+              "src": "art/depth/arena-portone-ruin.webp",
+              "x": 184,
+              "y": 292,
+              "w": 425,
+              "h": 199,
+              "z": 0.92
+            },
+            {
+              "src": "art/depth/arena-orbite-ruin.webp",
+              "x": 181,
+              "y": 8,
+              "w": 400,
+              "h": 224,
+              "z": 0.19
+            }
+          ]
+        }
+      }
     },
     {
       "id": "production",
@@ -34,7 +158,273 @@
       "art": "art/production-rovina.webp",
       "restoredArt": "art/production-ok.webp",
       "interior": "art/production-vista-rovina.webp",
-      "restoredInterior": "art/production-vista-ok.webp"
+      "restoredInterior": "art/production-vista-ok.webp",
+      "volume": {
+        "w": 429,
+        "h": 444,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/production-piede-ruin.webp",
+              "x": 42,
+              "y": 385,
+              "w": 370,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-pozzi-1.webp",
+              "x": 74,
+              "y": 82,
+              "w": 250,
+              "h": 283,
+              "z": -0.96
+            },
+            {
+              "src": "art/depth/production-ritorno-1.webp",
+              "x": 32,
+              "y": 281,
+              "w": 353,
+              "h": 146,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-sala-1.webp",
+              "x": 63,
+              "y": 216,
+              "w": 324,
+              "h": 212,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-coronamento-1.webp",
+              "x": 54,
+              "y": 265,
+              "w": 339,
+              "h": 64,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/production-spalle-1.webp",
+              "x": 58,
+              "y": 295,
+              "w": 348,
+              "h": 145,
+              "z": 0.61
+            },
+            {
+              "src": "art/depth/production-portale-1.webp",
+              "x": 267,
+              "y": 302,
+              "w": 115,
+              "h": 130,
+              "z": 0.91
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-piede-ruin.webp",
+              "x": 42,
+              "y": 385,
+              "w": 370,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-pozzi-1.webp",
+              "x": 74,
+              "y": 82,
+              "w": 250,
+              "h": 283,
+              "z": -0.96
+            },
+            {
+              "src": "art/depth/production-bilanciere-2.webp",
+              "x": 82,
+              "y": 57,
+              "w": 148,
+              "h": 156,
+              "z": -0.73
+            },
+            {
+              "src": "art/depth/production-ritorno-1.webp",
+              "x": 32,
+              "y": 281,
+              "w": 353,
+              "h": 146,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-sala-1.webp",
+              "x": 63,
+              "y": 216,
+              "w": 324,
+              "h": 212,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-coronamento-1.webp",
+              "x": 54,
+              "y": 265,
+              "w": 339,
+              "h": 64,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/production-spalle-1.webp",
+              "x": 58,
+              "y": 295,
+              "w": 348,
+              "h": 145,
+              "z": 0.61
+            },
+            {
+              "src": "art/depth/production-portale-1.webp",
+              "x": 267,
+              "y": 302,
+              "w": 115,
+              "h": 130,
+              "z": 0.91
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-piede-ruin.webp",
+              "x": 42,
+              "y": 385,
+              "w": 370,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-pozzi-1.webp",
+              "x": 74,
+              "y": 82,
+              "w": 250,
+              "h": 283,
+              "z": -0.96
+            },
+            {
+              "src": "art/depth/production-bilanciere-2.webp",
+              "x": 82,
+              "y": 57,
+              "w": 148,
+              "h": 156,
+              "z": -0.73
+            },
+            {
+              "src": "art/depth/production-argano-3.webp",
+              "x": 159,
+              "y": 14,
+              "w": 162,
+              "h": 237,
+              "z": -0.6
+            },
+            {
+              "src": "art/depth/production-ritorno-1.webp",
+              "x": 32,
+              "y": 281,
+              "w": 353,
+              "h": 146,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-sala-1.webp",
+              "x": 63,
+              "y": 216,
+              "w": 324,
+              "h": 212,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-coronamento-1.webp",
+              "x": 54,
+              "y": 265,
+              "w": 339,
+              "h": 64,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/production-spalle-1.webp",
+              "x": 58,
+              "y": 295,
+              "w": 348,
+              "h": 145,
+              "z": 0.61
+            },
+            {
+              "src": "art/depth/production-portale-1.webp",
+              "x": 267,
+              "y": 302,
+              "w": 115,
+              "h": 130,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/production-piede-ruin.webp",
+              "x": 42,
+              "y": 385,
+              "w": 370,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-pozzi-ruin.webp",
+              "x": 69,
+              "y": 166,
+              "w": 254,
+              "h": 199,
+              "z": -0.96
+            },
+            {
+              "src": "art/depth/production-ritorno-ruin.webp",
+              "x": 32,
+              "y": 281,
+              "w": 353,
+              "h": 146,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-sala-ruin.webp",
+              "x": 63,
+              "y": 216,
+              "w": 323,
+              "h": 216,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-coronamento-ruin.webp",
+              "x": 53,
+              "y": 265,
+              "w": 341,
+              "h": 64,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/production-spalle-ruin.webp",
+              "x": 58,
+              "y": 295,
+              "w": 348,
+              "h": 145,
+              "z": 0.61
+            },
+            {
+              "src": "art/depth/production-portale-ruin.webp",
+              "x": 267,
+              "y": 301,
+              "w": 115,
+              "h": 131,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "locks",
@@ -47,7 +437,131 @@
       "art": "art/locks-rovina.webp",
       "restoredArt": "art/locks-ok.webp",
       "interior": "art/locks-vista-rovina.webp",
-      "restoredInterior": "art/locks-vista-ok.webp"
+      "restoredInterior": "art/locks-vista-ok.webp",
+      "volume": {
+        "w": 471,
+        "h": 270,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/locks-piede-ruin.webp",
+              "x": 1,
+              "y": 207,
+              "w": 412,
+              "h": 58,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-ritorno-1.webp",
+              "x": 33,
+              "y": 113,
+              "w": 383,
+              "h": 137,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/locks-cassero-1.webp",
+              "x": 14,
+              "y": 29,
+              "w": 385,
+              "h": 218,
+              "z": -0.1
+            },
+            {
+              "src": "art/depth/locks-pilastri-1.webp",
+              "x": 37,
+              "y": 26,
+              "w": 344,
+              "h": 228,
+              "z": 0.2
+            },
+            {
+              "src": "art/depth/locks-arcone-1.webp",
+              "x": 21,
+              "y": 47,
+              "w": 287,
+              "h": 212,
+              "z": 0.52
+            },
+            {
+              "src": "art/depth/locks-tamburo-1.webp",
+              "x": 103,
+              "y": 95,
+              "w": 136,
+              "h": 143,
+              "z": 0.73
+            },
+            {
+              "src": "art/depth/locks-volantino-1.webp",
+              "x": 128,
+              "y": 122,
+              "w": 86,
+              "h": 90,
+              "z": 1
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/locks-piede-ruin.webp",
+              "x": 1,
+              "y": 207,
+              "w": 412,
+              "h": 58,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-ritorno-ruin.webp",
+              "x": 33,
+              "y": 113,
+              "w": 383,
+              "h": 137,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/locks-cassero-ruin.webp",
+              "x": 14,
+              "y": 29,
+              "w": 385,
+              "h": 218,
+              "z": -0.1
+            },
+            {
+              "src": "art/depth/locks-pilastri-ruin.webp",
+              "x": 12,
+              "y": 57,
+              "w": 370,
+              "h": 201,
+              "z": 0.2
+            },
+            {
+              "src": "art/depth/locks-arcone-ruin.webp",
+              "x": 22,
+              "y": 47,
+              "w": 285,
+              "h": 212,
+              "z": 0.52
+            },
+            {
+              "src": "art/depth/locks-tamburo-ruin.webp",
+              "x": 103,
+              "y": 95,
+              "w": 136,
+              "h": 143,
+              "z": 0.73
+            },
+            {
+              "src": "art/depth/locks-volantino-ruin.webp",
+              "x": 128,
+              "y": 122,
+              "w": 86,
+              "h": 90,
+              "z": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "shop",
@@ -60,7 +574,131 @@
       "art": "art/shop-rovina.webp",
       "restoredArt": "art/shop-ok.webp",
       "interior": "art/shop-vista-rovina.webp",
-      "restoredInterior": "art/shop-vista-ok.webp"
+      "restoredInterior": "art/shop-vista-ok.webp",
+      "volume": {
+        "w": 486,
+        "h": 258,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/shop-piede-ruin.webp",
+              "x": 24,
+              "y": 196,
+              "w": 410,
+              "h": 58,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-ritorno-1.webp",
+              "x": 53,
+              "y": 89,
+              "w": 385,
+              "h": 149,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/shop-banchi-1.webp",
+              "x": 43,
+              "y": 83,
+              "w": 368,
+              "h": 164,
+              "z": -0.16
+            },
+            {
+              "src": "art/depth/shop-telaio-1.webp",
+              "x": 46,
+              "y": 28,
+              "w": 368,
+              "h": 224,
+              "z": 0.12
+            },
+            {
+              "src": "art/depth/shop-falde-1.webp",
+              "x": 10,
+              "y": 15,
+              "w": 441,
+              "h": 119,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/shop-tenda-1.webp",
+              "x": 29,
+              "y": 82,
+              "w": 276,
+              "h": 154,
+              "z": 0.78
+            },
+            {
+              "src": "art/depth/shop-portale-1.webp",
+              "x": 283,
+              "y": 111,
+              "w": 118,
+              "h": 140,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/shop-piede-ruin.webp",
+              "x": 24,
+              "y": 196,
+              "w": 410,
+              "h": 58,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-ritorno-ruin.webp",
+              "x": 53,
+              "y": 89,
+              "w": 385,
+              "h": 149,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/shop-banchi-ruin.webp",
+              "x": 44,
+              "y": 82,
+              "w": 368,
+              "h": 165,
+              "z": -0.16
+            },
+            {
+              "src": "art/depth/shop-telaio-ruin.webp",
+              "x": 46,
+              "y": 29,
+              "w": 369,
+              "h": 222,
+              "z": 0.12
+            },
+            {
+              "src": "art/depth/shop-falde-ruin.webp",
+              "x": 11,
+              "y": 15,
+              "w": 440,
+              "h": 119,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/shop-tenda-ruin.webp",
+              "x": 30,
+              "y": 82,
+              "w": 274,
+              "h": 154,
+              "z": 0.78
+            },
+            {
+              "src": "art/depth/shop-portale-ruin.webp",
+              "x": 284,
+              "y": 110,
+              "w": 117,
+              "h": 141,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "workshop",
@@ -73,7 +711,131 @@
       "art": "art/workshop-rovina.webp",
       "restoredArt": "art/workshop-ok.webp",
       "interior": "art/workshop-vista-rovina.webp",
-      "restoredInterior": "art/workshop-vista-ok.webp"
+      "restoredInterior": "art/workshop-vista-ok.webp",
+      "volume": {
+        "w": 528,
+        "h": 339,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/workshop-piede-ruin.webp",
+              "x": 31,
+              "y": 273,
+              "w": 470,
+              "h": 59,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-ritorno-1.webp",
+              "x": 28,
+              "y": 112,
+              "w": 444,
+              "h": 206,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/workshop-fondo-1.webp",
+              "x": 56,
+              "y": 46,
+              "w": 419,
+              "h": 282,
+              "z": -0.32
+            },
+            {
+              "src": "art/depth/workshop-banco-1.webp",
+              "x": 49,
+              "y": 28,
+              "w": 428,
+              "h": 286,
+              "z": 0.03
+            },
+            {
+              "src": "art/depth/workshop-braccio-1.webp",
+              "x": 256,
+              "y": 152,
+              "w": 173,
+              "h": 164,
+              "z": 0.27
+            },
+            {
+              "src": "art/depth/workshop-falde-1.webp",
+              "x": 33,
+              "y": 28,
+              "w": 470,
+              "h": 130,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/workshop-officina-1.webp",
+              "x": 63,
+              "y": 58,
+              "w": 416,
+              "h": 269,
+              "z": 0.83
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/workshop-piede-ruin.webp",
+              "x": 31,
+              "y": 273,
+              "w": 470,
+              "h": 59,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-ritorno-ruin.webp",
+              "x": 28,
+              "y": 112,
+              "w": 444,
+              "h": 206,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/workshop-fondo-ruin.webp",
+              "x": 56,
+              "y": 46,
+              "w": 419,
+              "h": 282,
+              "z": -0.32
+            },
+            {
+              "src": "art/depth/workshop-banco-ruin.webp",
+              "x": 51,
+              "y": 28,
+              "w": 423,
+              "h": 300,
+              "z": 0.03
+            },
+            {
+              "src": "art/depth/workshop-braccio-ruin.webp",
+              "x": 257,
+              "y": 219,
+              "w": 172,
+              "h": 97,
+              "z": 0.27
+            },
+            {
+              "src": "art/depth/workshop-falde-ruin.webp",
+              "x": 34,
+              "y": 28,
+              "w": 468,
+              "h": 130,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/workshop-officina-ruin.webp",
+              "x": 121,
+              "y": 48,
+              "w": 357,
+              "h": 279,
+              "z": 0.83
+            }
+          ]
+        }
+      }
     },
     {
       "id": "landmark",
@@ -86,7 +848,115 @@
       "art": "art/landmark-rovina.webp",
       "restoredArt": "art/landmark-ok.webp",
       "interior": "art/landmark-vista-rovina.webp",
-      "restoredInterior": "art/landmark-vista-ok.webp"
+      "restoredInterior": "art/landmark-vista-ok.webp",
+      "volume": {
+        "w": 702,
+        "h": 549,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/landmark-piede-ruin.webp",
+              "x": 17,
+              "y": 494,
+              "w": 668,
+              "h": 49,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-intradosso-1.webp",
+              "x": 28,
+              "y": 27,
+              "w": 646,
+              "h": 489,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/landmark-piloni-1.webp",
+              "x": 13,
+              "y": 255,
+              "w": 676,
+              "h": 278,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/landmark-volta-1.webp",
+              "x": 24,
+              "y": 13,
+              "w": 655,
+              "h": 272,
+              "z": 0.18
+            },
+            {
+              "src": "art/depth/landmark-guide-1.webp",
+              "x": 23,
+              "y": 107,
+              "w": 657,
+              "h": 423,
+              "z": 0.48
+            },
+            {
+              "src": "art/depth/landmark-sospensione-1.webp",
+              "x": 291,
+              "y": 34,
+              "w": 120,
+              "h": 251,
+              "z": 0.76
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/landmark-piede-ruin.webp",
+              "x": 17,
+              "y": 494,
+              "w": 668,
+              "h": 49,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-intradosso-ruin.webp",
+              "x": 28,
+              "y": 27,
+              "w": 646,
+              "h": 489,
+              "z": -0.77
+            },
+            {
+              "src": "art/depth/landmark-piloni-ruin.webp",
+              "x": 13,
+              "y": 255,
+              "w": 676,
+              "h": 278,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/landmark-volta-ruin.webp",
+              "x": 51,
+              "y": 35,
+              "w": 601,
+              "h": 250,
+              "z": 0.18
+            },
+            {
+              "src": "art/depth/landmark-guide-ruin.webp",
+              "x": 25,
+              "y": 183,
+              "w": 658,
+              "h": 353,
+              "z": 0.48
+            },
+            {
+              "src": "art/depth/landmark-sospensione-ruin.webp",
+              "x": 290,
+              "y": 34,
+              "w": 121,
+              "h": 268,
+              "z": 0.76
+            }
+          ]
+        }
+      }
     },
     {
       "id": "salvage",
@@ -99,7 +969,131 @@
       "art": "art/salvage-rovina.webp",
       "restoredArt": "art/salvage-ok.webp",
       "interior": "art/salvage-vista-rovina.webp",
-      "restoredInterior": "art/salvage-vista-ok.webp"
+      "restoredInterior": "art/salvage-vista-ok.webp",
+      "volume": {
+        "w": 453,
+        "h": 333,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/salvage-piede-ruin.webp",
+              "x": 29,
+              "y": 271,
+              "w": 377,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-gru-1.webp",
+              "x": 80,
+              "y": 23,
+              "w": 291,
+              "h": 258,
+              "z": -0.92
+            },
+            {
+              "src": "art/depth/salvage-ritorno-1.webp",
+              "x": 55,
+              "y": 185,
+              "w": 365,
+              "h": 127,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/salvage-rimessa-1.webp",
+              "x": 40,
+              "y": 173,
+              "w": 351,
+              "h": 149,
+              "z": -0.07
+            },
+            {
+              "src": "art/depth/salvage-carico-1.webp",
+              "x": 67,
+              "y": 221,
+              "w": 316,
+              "h": 94,
+              "z": 0.14
+            },
+            {
+              "src": "art/depth/salvage-falde-1.webp",
+              "x": 21,
+              "y": 118,
+              "w": 246,
+              "h": 91,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/salvage-montanti-1.webp",
+              "x": 18,
+              "y": 171,
+              "w": 267,
+              "h": 150,
+              "z": 0.81
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/salvage-piede-ruin.webp",
+              "x": 29,
+              "y": 271,
+              "w": 377,
+              "h": 57,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-gru-ruin.webp",
+              "x": 79,
+              "y": 33,
+              "w": 293,
+              "h": 248,
+              "z": -0.92
+            },
+            {
+              "src": "art/depth/salvage-ritorno-ruin.webp",
+              "x": 55,
+              "y": 185,
+              "w": 365,
+              "h": 127,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/salvage-rimessa-ruin.webp",
+              "x": 40,
+              "y": 173,
+              "w": 351,
+              "h": 149,
+              "z": -0.07
+            },
+            {
+              "src": "art/depth/salvage-carico-ruin.webp",
+              "x": 67,
+              "y": 225,
+              "w": 316,
+              "h": 90,
+              "z": 0.14
+            },
+            {
+              "src": "art/depth/salvage-falde-ruin.webp",
+              "x": 21,
+              "y": 118,
+              "w": 246,
+              "h": 91,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/salvage-montanti-ruin.webp",
+              "x": 19,
+              "y": 166,
+              "w": 363,
+              "h": 156,
+              "z": 0.81
+            }
+          ]
+        }
+      }
     }
   ],
   "opponents": [

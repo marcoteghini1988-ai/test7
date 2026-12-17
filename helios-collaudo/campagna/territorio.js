@@ -54,7 +54,7 @@
      if(!x||!slugOk.test(x.id)||keys.has(x.id)||!faqReady(x.name)||!coords(x.x,x.y)||
         !(Number.isFinite(x.w)&&Number.isFinite(x.h)&&x.w>0&&x.w<=100&&x.h>0&&x.h<=x.y))throw Error('Coordinate edificio incomplete');
      const role=Object.hasOwn(E.roles,x.id)?x.id:(Object.hasOwn(E.roles,x.role)?x.role:'landmark');
-     const lm={...x,role,art:urlOf(x.art,base),restoredArt:urlOf(x.restoredArt,base),interior:urlOf(x.interior,base),restoredInterior:urlOf(x.restoredInterior,base)};
+     const lm={...x,role,volume:readVolume(x.volume,base),art:urlOf(x.art,base),restoredArt:urlOf(x.restoredArt,base),interior:urlOf(x.interior,base),restoredInterior:urlOf(x.restoredInterior,base)};
      if(!lm.art||!lm.restoredArt||lm.art===lm.restoredArt)throw Error('Servono due asset originali per '+lm.name);
      if((role==='arena'||role==='landmark')&&!lm.interior)throw Error('Interno o veduta dedicata mancante: '+lm.name);
      keys.add(lm.id);return lm;
@@ -115,10 +115,63 @@
    node.style.setProperty('--x',item.x+'%');node.style.setProperty('--y',item.y+'%');
    if(area){node.style.setProperty('--w',item.w+'%');node.style.setProperty('--h',item.h+'%');}
  }
- function buildingImage({item,node,art}){
+ // Optional local depth planes. Source pixels share one bottom-centred frame.
+ function readVolume(v,base){
+   try{
+     const size=n=>Number.isInteger(n)&&n>0&&n<=8192;
+     if(!v||!size(v.w)||!size(v.h)||!v.states)return null;
+     const states={};
+     for(const key of ['ruin','1','2','3']){
+       const parts=v.states[key];
+       if(!Array.isArray(parts)||parts.length<2||parts.length>16)continue;
+       const clean=parts.map(p=>{
+         if(!p||![p.x,p.y].every(n=>Number.isInteger(n)&&n>=0)||!size(p.w)||!size(p.h)||
+           p.x+p.w>v.w||p.y+p.h>v.h||!Number.isFinite(p.z)||Math.abs(p.z)>1||
+           typeof p.src!=='string'||!/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(p.src))return null;
+         const src=urlOf(p.src,base);
+         return src?{...p,src}:null;
+       });
+       if(clean.every(Boolean))states[key]=clean;
+     }
+     return states.ruin&&states[1]?{w:v.w,h:v.h,states}:null;
+   }catch{return null;}
+ }
+ function drawVolume(record,key){
+   const {node,item}=record,v=item.volume;
+   if(!v||record.depthKey===key||!CSS.supports('width','1cqw'))return;
+   record.depthKey=key;
+   const parts=v.states[key]||v.states[1];
+   const frame=document.createElement('span'),body=document.createElement('span');
+   frame.className='volume';frame.setAttribute('aria-hidden','true');
+   frame.style.setProperty('--ratio',v.w/v.h);
+   body.className='volume-corpo';frame.append(body);
+   const ready=parts.map(p=>{
+     const img=new Image();img.alt='';img.draggable=false;img.decoding='async';
+     img.style.left=p.x/v.w*100+'%';img.style.top=p.y/v.h*100+'%';
+     img.style.width=p.w/v.w*100+'%';img.style.height=p.h/v.h*100+'%';
+     img.style.setProperty('--quota',p.z);
+     if(p.ground===true)frame.prepend(img);else body.append(img);
+     img.src=p.src;
+     return img.decode().then(()=>{if(img.naturalWidth!==p.w||img.naturalHeight!==p.h)throw Error('Invalid section');});
+   });
+   const replace=next=>{
+     if(record.depthKey!==key||!node.isConnected)return;
+     record.frame?.remove();record.frame=next;
+     if(next){node.append(next);node.dataset.volume=key;}
+     else delete node.dataset.volume;
+   };
+   Promise.all(ready).then(()=>replace(frame)).catch(()=>replace(null));
+ }
+
+ function buildingImage(record){
+   const {item,node,art}=record;
    const ok=restored.has(item.id), src=ok?item.restoredArt:item.art;
    node.dataset.stato=ok?'restaurato':'rovina';
    if(art.getAttribute('src')!==src)art.src=src;
+   if(item.volume){
+     node.classList.add('con-volume');
+     drawVolume(record,ok?(item.role==='production'?String(eco.status().level):'1'):'ruin');
+   }
  }
  function mountBuildings(){
    for(const it of cfg.landmarks){
@@ -317,7 +370,10 @@
  function refreshEconomy(status=eco?.status()){
    if(!status)return;
    text(money,status.credits);text(supply,status.energy+'/'+status.capacity);
-   app.dataset.livello=String(status.level);
+   if(app.dataset.livello!==String(status.level)){
+     app.dataset.livello=String(status.level);
+     for(const record of buildings.values())if(record.item.role==='production'&&record.item.volume)buildingImage(record);
+   }
    if(q('#produzione').hidden===false){
      text(q('#livello-produzione'),'Livello '+status.level+'/3');
      text(q('#energia-produzione'),status.energy+'/'+status.capacity);

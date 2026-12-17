@@ -20,7 +20,115 @@
       "y": 29.345,
       "w": 33.5345,
       "h": 12.7948,
-      "interior": "art/landmark-interno.webp"
+      "interior": "art/landmark-interno.webp",
+      "volume": {
+        "w": 389,
+        "h": 293,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/landmark-piede-74f202e66b.webp",
+              "x": 16,
+              "y": 266,
+              "w": 310,
+              "h": 27,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-atrio-cec28b1bef.webp",
+              "x": 13,
+              "y": 93,
+              "w": 330,
+              "h": 197,
+              "z": -1
+            },
+            {
+              "src": "art/depth/landmark-fianco-bdc1af1087.webp",
+              "x": 326,
+              "y": 128,
+              "w": 58,
+              "h": 141,
+              "z": 0.25
+            },
+            {
+              "src": "art/depth/landmark-muratura-73f398fed0.webp",
+              "x": 6,
+              "y": 43,
+              "w": 377,
+              "h": 246,
+              "z": 0.34
+            },
+            {
+              "src": "art/depth/landmark-loggia-639bc7c082.webp",
+              "x": 5,
+              "y": 122,
+              "w": 348,
+              "h": 147,
+              "z": 0.52
+            },
+            {
+              "src": "art/depth/landmark-portico-afd74785b7.webp",
+              "x": 116,
+              "y": 190,
+              "w": 99,
+              "h": 100,
+              "z": 1
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/landmark-piede-74f202e66b.webp",
+              "x": 16,
+              "y": 266,
+              "w": 310,
+              "h": 27,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-atrio-021d2ba2f8.webp",
+              "x": 13,
+              "y": 93,
+              "w": 330,
+              "h": 197,
+              "z": -1
+            },
+            {
+              "src": "art/depth/landmark-fianco-c8475e6bd5.webp",
+              "x": 326,
+              "y": 128,
+              "w": 59,
+              "h": 141,
+              "z": 0.25
+            },
+            {
+              "src": "art/depth/landmark-muratura-eaa4322f3d.webp",
+              "x": 4,
+              "y": 43,
+              "w": 381,
+              "h": 246,
+              "z": 0.34
+            },
+            {
+              "src": "art/depth/landmark-loggia-8494dbec55.webp",
+              "x": 5,
+              "y": 122,
+              "w": 348,
+              "h": 147,
+              "z": 0.52
+            },
+            {
+              "src": "art/depth/landmark-portico-ef1e9a5d8e.webp",
+              "x": 116,
+              "y": 190,
+              "w": 99,
+              "h": 100,
+              "z": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "production",
@@ -32,7 +140,249 @@
       "y": 34.7598,
       "w": 21.7241,
       "h": 12.0961,
-      "interior": "art/production-interno.webp"
+      "interior": "art/production-interno.webp",
+      "volume": {
+        "w": 252,
+        "h": 277,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/production-piede-8767398f7e.webp",
+              "x": 77,
+              "y": 252,
+              "w": 164,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-galleria-21a6c91c2b.webp",
+              "x": 4,
+              "y": 149,
+              "w": 215,
+              "h": 115,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-levante-a5f746ebf3.webp",
+              "x": 193,
+              "y": 177,
+              "w": 55,
+              "h": 96,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-faro-c870d298df.webp",
+              "x": 101,
+              "y": 13,
+              "w": 105,
+              "h": 260,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-ponente-c2a562b793.webp",
+              "x": 26,
+              "y": 59,
+              "w": 96,
+              "h": 214,
+              "z": 0.36
+            },
+            {
+              "src": "art/depth/production-ballatoi-56946206d8.webp",
+              "x": 111,
+              "y": 92,
+              "w": 73,
+              "h": 22,
+              "z": 0.58
+            },
+            {
+              "src": "art/depth/production-ingresso-1ca8f5f963.webp",
+              "x": 120,
+              "y": 188,
+              "w": 78,
+              "h": 85,
+              "z": 1
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/production-piede-8767398f7e.webp",
+              "x": 77,
+              "y": 252,
+              "w": 164,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-galleria-5d310600a8.webp",
+              "x": 4,
+              "y": 149,
+              "w": 215,
+              "h": 115,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-levante-f0853060a3.webp",
+              "x": 192,
+              "y": 162,
+              "w": 56,
+              "h": 111,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-faro-81ad0da8dd.webp",
+              "x": 101,
+              "y": 4,
+              "w": 105,
+              "h": 269,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-ponente-8585556cd7.webp",
+              "x": 26,
+              "y": 127,
+              "w": 96,
+              "h": 146,
+              "z": 0.36
+            },
+            {
+              "src": "art/depth/production-ballatoi-8b98f14312.webp",
+              "x": 111,
+              "y": 92,
+              "w": 73,
+              "h": 22,
+              "z": 0.58
+            },
+            {
+              "src": "art/depth/production-ingresso-4127f1e9df.webp",
+              "x": 120,
+              "y": 181,
+              "w": 79,
+              "h": 92,
+              "z": 1
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-piede-8767398f7e.webp",
+              "x": 77,
+              "y": 252,
+              "w": 164,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-galleria-5d310600a8.webp",
+              "x": 4,
+              "y": 149,
+              "w": 215,
+              "h": 115,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-levante-f0853060a3.webp",
+              "x": 192,
+              "y": 162,
+              "w": 56,
+              "h": 111,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-faro-81ad0da8dd.webp",
+              "x": 101,
+              "y": 4,
+              "w": 105,
+              "h": 269,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-ponente-ca7e5f6843.webp",
+              "x": 26,
+              "y": 33,
+              "w": 96,
+              "h": 240,
+              "z": 0.36
+            },
+            {
+              "src": "art/depth/production-ballatoi-9ac5985fca.webp",
+              "x": 48,
+              "y": 92,
+              "w": 136,
+              "h": 41,
+              "z": 0.58
+            },
+            {
+              "src": "art/depth/production-ingresso-4127f1e9df.webp",
+              "x": 120,
+              "y": 181,
+              "w": 79,
+              "h": 92,
+              "z": 1
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-piede-8767398f7e.webp",
+              "x": 77,
+              "y": 252,
+              "w": 164,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-galleria-5d310600a8.webp",
+              "x": 4,
+              "y": 149,
+              "w": 215,
+              "h": 115,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-levante-78318dda5c.webp",
+              "x": 193,
+              "y": 20,
+              "w": 55,
+              "h": 253,
+              "z": -0.55
+            },
+            {
+              "src": "art/depth/production-faro-81ad0da8dd.webp",
+              "x": 101,
+              "y": 4,
+              "w": 105,
+              "h": 269,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-ponente-ca7e5f6843.webp",
+              "x": 26,
+              "y": 33,
+              "w": 96,
+              "h": 240,
+              "z": 0.36
+            },
+            {
+              "src": "art/depth/production-ballatoi-56aeaeda1d.webp",
+              "x": 48,
+              "y": 92,
+              "w": 191,
+              "h": 84,
+              "z": 0.58
+            },
+            {
+              "src": "art/depth/production-ingresso-4127f1e9df.webp",
+              "x": 120,
+              "y": 181,
+              "w": 79,
+              "h": 92,
+              "z": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "arena",
@@ -45,7 +395,115 @@
       "w": 42.8448,
       "h": 16.7686,
       "interior": "art/arena-mappa-interno.webp",
-      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 497,
+        "h": 384,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/arena-soglia-fdc0caedde.webp",
+              "x": 70,
+              "y": 354,
+              "w": 357,
+              "h": 30,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-corona-5728aa64f4.webp",
+              "x": 4,
+              "y": 4,
+              "w": 489,
+              "h": 225,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/arena-tribune-15ebc0e83e.webp",
+              "x": 22,
+              "y": 202,
+              "w": 449,
+              "h": 95,
+              "z": -0.48
+            },
+            {
+              "src": "art/depth/arena-sfera-5048f3a90e.webp",
+              "x": 177,
+              "y": 92,
+              "w": 147,
+              "h": 140,
+              "z": -0.32
+            },
+            {
+              "src": "art/depth/arena-ambulacro-d871a82c1a.webp",
+              "x": 4,
+              "y": 192,
+              "w": 489,
+              "h": 188,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/arena-propileo-5a00ff7dd8.webp",
+              "x": 180,
+              "y": 247,
+              "w": 125,
+              "h": 130,
+              "z": 0.95
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/arena-soglia-fdc0caedde.webp",
+              "x": 70,
+              "y": 354,
+              "w": 357,
+              "h": 30,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-corona-7d9f24e576.webp",
+              "x": 4,
+              "y": 4,
+              "w": 489,
+              "h": 225,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/arena-tribune-bcdda9bfe6.webp",
+              "x": 22,
+              "y": 202,
+              "w": 449,
+              "h": 95,
+              "z": -0.48
+            },
+            {
+              "src": "art/depth/arena-sfera-327073f611.webp",
+              "x": 177,
+              "y": 92,
+              "w": 147,
+              "h": 140,
+              "z": -0.32
+            },
+            {
+              "src": "art/depth/arena-ambulacro-b919b18103.webp",
+              "x": 4,
+              "y": 192,
+              "w": 489,
+              "h": 188,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/arena-propileo-e5d6942f93.webp",
+              "x": 180,
+              "y": 247,
+              "w": 125,
+              "h": 130,
+              "z": 0.95
+            }
+          ]
+        }
+      }
     },
     {
       "id": "workshop",
@@ -57,7 +515,115 @@
       "y": 41.9214,
       "w": 29.4828,
       "h": 9.214,
-      "interior": "art/workshop-interno.webp"
+      "interior": "art/workshop-interno.webp",
+      "volume": {
+        "w": 342,
+        "h": 211,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/workshop-soglia-4cc867521f.webp",
+              "x": 26,
+              "y": 181,
+              "w": 290,
+              "h": 30,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-ottiche-e23ccc706f.webp",
+              "x": 139,
+              "y": 95,
+              "w": 142,
+              "h": 109,
+              "z": -0.86
+            },
+            {
+              "src": "art/depth/workshop-laboratorio-9876ae1ebb.webp",
+              "x": 4,
+              "y": 81,
+              "w": 334,
+              "h": 126,
+              "z": -0.21
+            },
+            {
+              "src": "art/depth/workshop-lucernari-c7c52d0761.webp",
+              "x": 4,
+              "y": 30,
+              "w": 334,
+              "h": 118,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/workshop-capriata-ee2f053ce0.webp",
+              "x": 128,
+              "y": 90,
+              "w": 163,
+              "h": 112,
+              "z": 0.62
+            },
+            {
+              "src": "art/depth/workshop-banco-79d33f0e1f.webp",
+              "x": 148,
+              "y": 147,
+              "w": 64,
+              "h": 60,
+              "z": 0.95
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/workshop-soglia-4cc867521f.webp",
+              "x": 26,
+              "y": 181,
+              "w": 290,
+              "h": 30,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-ottiche-e4d9d324f7.webp",
+              "x": 139,
+              "y": 95,
+              "w": 142,
+              "h": 109,
+              "z": -0.86
+            },
+            {
+              "src": "art/depth/workshop-laboratorio-0b2431498c.webp",
+              "x": 4,
+              "y": 81,
+              "w": 334,
+              "h": 126,
+              "z": -0.21
+            },
+            {
+              "src": "art/depth/workshop-lucernari-829d954290.webp",
+              "x": 4,
+              "y": 30,
+              "w": 334,
+              "h": 118,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/workshop-capriata-38739e129c.webp",
+              "x": 129,
+              "y": 90,
+              "w": 160,
+              "h": 112,
+              "z": 0.62
+            },
+            {
+              "src": "art/depth/workshop-banco-0d7942b409.webp",
+              "x": 148,
+              "y": 147,
+              "w": 64,
+              "h": 60,
+              "z": 0.95
+            }
+          ]
+        }
+      }
     },
     {
       "id": "shop",
@@ -69,7 +635,99 @@
       "y": 54.3231,
       "w": 23.9655,
       "h": 7.1179,
-      "interior": "art/shop-interno.webp"
+      "interior": "art/shop-interno.webp",
+      "volume": {
+        "w": 278,
+        "h": 163,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/shop-soglia-f55d036dea.webp",
+              "x": 19,
+              "y": 130,
+              "w": 241,
+              "h": 33,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-corridoio-addf66eddd.webp",
+              "x": 85,
+              "y": 58,
+              "w": 109,
+              "h": 90,
+              "z": -0.89
+            },
+            {
+              "src": "art/depth/shop-padiglioni-12061d307a.webp",
+              "x": 4,
+              "y": 44,
+              "w": 270,
+              "h": 115,
+              "z": -0.29
+            },
+            {
+              "src": "art/depth/shop-vela-3452a581a5.webp",
+              "x": 79,
+              "y": 4,
+              "w": 110,
+              "h": 79,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/shop-banchi-63c0fe6239.webp",
+              "x": 15,
+              "y": 65,
+              "w": 242,
+              "h": 88,
+              "z": 0.82
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/shop-soglia-f55d036dea.webp",
+              "x": 19,
+              "y": 130,
+              "w": 241,
+              "h": 33,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-corridoio-57f81bb1ee.webp",
+              "x": 85,
+              "y": 58,
+              "w": 109,
+              "h": 90,
+              "z": -0.89
+            },
+            {
+              "src": "art/depth/shop-padiglioni-b3b6ad1552.webp",
+              "x": 4,
+              "y": 6,
+              "w": 270,
+              "h": 153,
+              "z": -0.29
+            },
+            {
+              "src": "art/depth/shop-vela-c651955738.webp",
+              "x": 78,
+              "y": 4,
+              "w": 116,
+              "h": 79,
+              "z": 0.06
+            },
+            {
+              "src": "art/depth/shop-banchi-33505fbda0.webp",
+              "x": 15,
+              "y": 65,
+              "w": 242,
+              "h": 88,
+              "z": 0.82
+            }
+          ]
+        }
+      }
     },
     {
       "id": "locks",
@@ -81,7 +739,99 @@
       "y": 49.083,
       "w": 21.9828,
       "h": 7.6419,
-      "interior": "art/locks-interno.webp"
+      "interior": "art/locks-interno.webp",
+      "volume": {
+        "w": 255,
+        "h": 175,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/locks-soglia-46cf6a94f8.webp",
+              "x": 23,
+              "y": 146,
+              "w": 210,
+              "h": 29,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-serratura-1cc874950f.webp",
+              "x": 85,
+              "y": 44,
+              "w": 128,
+              "h": 129,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/locks-spalla-4ba9b107a7.webp",
+              "x": 4,
+              "y": 46,
+              "w": 82,
+              "h": 125,
+              "z": -0.36
+            },
+            {
+              "src": "art/depth/locks-volta-19d2dafb45.webp",
+              "x": 67,
+              "y": 12,
+              "w": 184,
+              "h": 159,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-chiavi-aba41d0df4.webp",
+              "x": 75,
+              "y": 35,
+              "w": 150,
+              "h": 137,
+              "z": 0.57
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/locks-soglia-46cf6a94f8.webp",
+              "x": 23,
+              "y": 146,
+              "w": 210,
+              "h": 29,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-serratura-2e7ef1fae0.webp",
+              "x": 85,
+              "y": 44,
+              "w": 128,
+              "h": 129,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/locks-spalla-e691ffacd4.webp",
+              "x": 4,
+              "y": 4,
+              "w": 82,
+              "h": 167,
+              "z": -0.36
+            },
+            {
+              "src": "art/depth/locks-volta-06edc94a58.webp",
+              "x": 67,
+              "y": 4,
+              "w": 184,
+              "h": 167,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-chiavi-e2e94fc66d.webp",
+              "x": 75,
+              "y": 35,
+              "w": 150,
+              "h": 137,
+              "z": 0.57
+            }
+          ]
+        }
+      }
     },
     {
       "id": "salvage",
@@ -93,7 +843,115 @@
       "y": 66.2009,
       "w": 31.3793,
       "h": 9.3886,
-      "interior": "art/salvage-interno.webp"
+      "interior": "art/salvage-interno.webp",
+      "volume": {
+        "w": 364,
+        "h": 215,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/salvage-soglia-f8361b37dd.webp",
+              "x": 15,
+              "y": 177,
+              "w": 334,
+              "h": 38,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-deposito-69d93cd308.webp",
+              "x": 53,
+              "y": 74,
+              "w": 281,
+              "h": 126,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/salvage-officina-ec1f9eeaed.webp",
+              "x": 4,
+              "y": 88,
+              "w": 356,
+              "h": 123,
+              "z": -0.33
+            },
+            {
+              "src": "art/depth/salvage-tegole-8ac3c5ccc4.webp",
+              "x": 181,
+              "y": 60,
+              "w": 179,
+              "h": 52,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-argano-331a0a698c.webp",
+              "x": 4,
+              "y": 46,
+              "w": 333,
+              "h": 153,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/salvage-rastrelliera-7e04939354.webp",
+              "x": 123,
+              "y": 150,
+              "w": 83,
+              "h": 58,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/salvage-soglia-f8361b37dd.webp",
+              "x": 15,
+              "y": 177,
+              "w": 334,
+              "h": 38,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-deposito-f492996056.webp",
+              "x": 53,
+              "y": 74,
+              "w": 281,
+              "h": 126,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/salvage-officina-1cccb9b0b4.webp",
+              "x": 4,
+              "y": 83,
+              "w": 356,
+              "h": 128,
+              "z": -0.33
+            },
+            {
+              "src": "art/depth/salvage-tegole-e81197fe7b.webp",
+              "x": 129,
+              "y": 4,
+              "w": 231,
+              "h": 108,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-argano-91be0476dc.webp",
+              "x": 4,
+              "y": 4,
+              "w": 333,
+              "h": 195,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/salvage-rastrelliera-b2b001ae32.webp",
+              "x": 123,
+              "y": 150,
+              "w": 83,
+              "h": 58,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     }
   ],
   "opponents": [

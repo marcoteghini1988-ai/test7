@@ -21,7 +21,115 @@
       "art": "art/arena-mappa-rovina.webp",
       "restoredArt": "art/arena-mappa-restauro.webp",
       "interior": "art/arena-mappa-interno.webp",
-      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 774,
+        "h": 340,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/arena-ruin-ombra.webp",
+              "x": 26,
+              "y": 242,
+              "w": 746,
+              "h": 98,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-ruin-vano.webp",
+              "x": 325,
+              "y": 223,
+              "w": 125,
+              "h": 82,
+              "z": -0.39
+            },
+            {
+              "src": "art/depth/arena-ruin-retro.webp",
+              "x": 70,
+              "y": 11,
+              "w": 634,
+              "h": 246,
+              "z": -0.28
+            },
+            {
+              "src": "art/depth/arena-ruin-muro.webp",
+              "x": 72,
+              "y": 180,
+              "w": 630,
+              "h": 131,
+              "z": 0
+            },
+            {
+              "src": "art/depth/arena-ruin-portico.webp",
+              "x": 333,
+              "y": 232,
+              "w": 109,
+              "h": 73,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/arena-ruin-copertura.webp",
+              "x": 161,
+              "y": 208,
+              "w": 452,
+              "h": 95,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/arena-ruin-ombra.webp",
+              "x": 26,
+              "y": 242,
+              "w": 746,
+              "h": 98,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-1-vano.webp",
+              "x": 325,
+              "y": 223,
+              "w": 125,
+              "h": 82,
+              "z": -0.39
+            },
+            {
+              "src": "art/depth/arena-1-retro.webp",
+              "x": 70,
+              "y": 11,
+              "w": 634,
+              "h": 246,
+              "z": -0.28
+            },
+            {
+              "src": "art/depth/arena-1-muro.webp",
+              "x": 72,
+              "y": 180,
+              "w": 630,
+              "h": 131,
+              "z": 0
+            },
+            {
+              "src": "art/depth/arena-ruin-portico.webp",
+              "x": 333,
+              "y": 232,
+              "w": 109,
+              "h": 73,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/arena-ruin-copertura.webp",
+              "x": 161,
+              "y": 208,
+              "w": 452,
+              "h": 95,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "production",
@@ -32,7 +140,273 @@
       "w": 27.692307692307693,
       "h": 9.4316807738815,
       "art": "art/production-rovina.webp",
-      "restoredArt": "art/production-ok.webp"
+      "restoredArt": "art/production-ok.webp",
+      "volume": {
+        "w": 432,
+        "h": 312,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/production-ruin-ombra.webp",
+              "x": 14,
+              "y": 261,
+              "w": 417,
+              "h": 51,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-ruin-fianco.webp",
+              "x": 238,
+              "y": 147,
+              "w": 193,
+              "h": 165,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-ruin-vano.webp",
+              "x": 168,
+              "y": 210,
+              "w": 105,
+              "h": 96,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/production-ruin-retro.webp",
+              "x": 17,
+              "y": 0,
+              "w": 398,
+              "h": 233,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/production-ruin-muro.webp",
+              "x": 8,
+              "y": 163,
+              "w": 408,
+              "h": 149,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-ruin-portico.webp",
+              "x": 164,
+              "y": 209,
+              "w": 114,
+              "h": 97,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/production-ruin-copertura.webp",
+              "x": 114,
+              "y": 147,
+              "w": 213,
+              "h": 82,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/production-ruin-ombra.webp",
+              "x": 14,
+              "y": 261,
+              "w": 417,
+              "h": 51,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 238,
+              "y": 147,
+              "w": 193,
+              "h": 165,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-vano.webp",
+              "x": 168,
+              "y": 210,
+              "w": 105,
+              "h": 96,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/production-1-retro.webp",
+              "x": 8,
+              "y": 0,
+              "w": 408,
+              "h": 233,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 8,
+              "y": 163,
+              "w": 408,
+              "h": 149,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-accumulatori.webp",
+              "x": 111,
+              "y": 97,
+              "w": 220,
+              "h": 66,
+              "z": -0.21
+            },
+            {
+              "src": "art/depth/production-ruin-portico.webp",
+              "x": 164,
+              "y": 209,
+              "w": 114,
+              "h": 97,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/production-ruin-copertura.webp",
+              "x": 114,
+              "y": 147,
+              "w": 213,
+              "h": 82,
+              "z": 0.98
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-ruin-ombra.webp",
+              "x": 14,
+              "y": 261,
+              "w": 417,
+              "h": 51,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 238,
+              "y": 147,
+              "w": 193,
+              "h": 165,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-vano.webp",
+              "x": 168,
+              "y": 210,
+              "w": 105,
+              "h": 96,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/production-2-retro.webp",
+              "x": 8,
+              "y": 0,
+              "w": 408,
+              "h": 233,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 8,
+              "y": 163,
+              "w": 408,
+              "h": 149,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-2-accumulatori.webp",
+              "x": 111,
+              "y": 28,
+              "w": 220,
+              "h": 135,
+              "z": -0.21
+            },
+            {
+              "src": "art/depth/production-ruin-portico.webp",
+              "x": 164,
+              "y": 209,
+              "w": 114,
+              "h": 97,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/production-ruin-copertura.webp",
+              "x": 114,
+              "y": 147,
+              "w": 213,
+              "h": 82,
+              "z": 0.98
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-ruin-ombra.webp",
+              "x": 14,
+              "y": 261,
+              "w": 417,
+              "h": 51,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 238,
+              "y": 147,
+              "w": 193,
+              "h": 165,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-vano.webp",
+              "x": 168,
+              "y": 210,
+              "w": 105,
+              "h": 96,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/production-3-retro.webp",
+              "x": 8,
+              "y": 0,
+              "w": 408,
+              "h": 233,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 8,
+              "y": 163,
+              "w": 408,
+              "h": 149,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-3-accumulatori.webp",
+              "x": 111,
+              "y": 28,
+              "w": 220,
+              "h": 135,
+              "z": -0.21
+            },
+            {
+              "src": "art/depth/production-ruin-portico.webp",
+              "x": 164,
+              "y": 209,
+              "w": 114,
+              "h": 97,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/production-ruin-copertura.webp",
+              "x": 114,
+              "y": 147,
+              "w": 213,
+              "h": 82,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "landmark",
@@ -44,7 +418,131 @@
       "h": 9.673518742442564,
       "art": "art/landmark-rovina.webp",
       "restoredArt": "art/landmark-ok.webp",
-      "interior": "art/landmark-vista.webp"
+      "interior": "art/landmark-vista.webp",
+      "volume": {
+        "w": 452,
+        "h": 320,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/landmark-ruin-ombra.webp",
+              "x": 14,
+              "y": 267,
+              "w": 437,
+              "h": 53,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-ruin-fianco.webp",
+              "x": 249,
+              "y": 151,
+              "w": 202,
+              "h": 169,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/landmark-ruin-vano.webp",
+              "x": 170,
+              "y": 206,
+              "w": 115,
+              "h": 108,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/landmark-ruin-retro.webp",
+              "x": 8,
+              "y": 6,
+              "w": 427,
+              "h": 236,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/landmark-ruin-muro.webp",
+              "x": 8,
+              "y": 160,
+              "w": 427,
+              "h": 160,
+              "z": 0
+            },
+            {
+              "src": "art/depth/landmark-ruin-portico.webp",
+              "x": 165,
+              "y": 205,
+              "w": 125,
+              "h": 109,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/landmark-ruin-copertura.webp",
+              "x": 124,
+              "y": 147,
+              "w": 207,
+              "h": 92,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/landmark-ruin-ombra.webp",
+              "x": 14,
+              "y": 267,
+              "w": 437,
+              "h": 53,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-1-fianco.webp",
+              "x": 249,
+              "y": 151,
+              "w": 202,
+              "h": 169,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/landmark-1-vano.webp",
+              "x": 170,
+              "y": 206,
+              "w": 115,
+              "h": 108,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/landmark-1-retro.webp",
+              "x": 8,
+              "y": 0,
+              "w": 427,
+              "h": 242,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/landmark-1-muro.webp",
+              "x": 8,
+              "y": 160,
+              "w": 427,
+              "h": 160,
+              "z": 0
+            },
+            {
+              "src": "art/depth/landmark-ruin-portico.webp",
+              "x": 165,
+              "y": 205,
+              "w": 125,
+              "h": 109,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/landmark-ruin-copertura.webp",
+              "x": 124,
+              "y": 147,
+              "w": 207,
+              "h": 92,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "workshop",
@@ -55,7 +553,147 @@
       "w": 37.43589743589744,
       "h": 11.729141475211609,
       "art": "art/workshop-rovina.webp",
-      "restoredArt": "art/workshop-ok.webp"
+      "restoredArt": "art/workshop-ok.webp",
+      "volume": {
+        "w": 584,
+        "h": 388,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/workshop-ruin-ombra.webp",
+              "x": 17,
+              "y": 318,
+              "w": 567,
+              "h": 70,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-ruin-fianco.webp",
+              "x": 322,
+              "y": 183,
+              "w": 259,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/workshop-ruin-vano.webp",
+              "x": 141,
+              "y": 167,
+              "w": 218,
+              "h": 210,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/workshop-ruin-retro.webp",
+              "x": 9,
+              "y": 17,
+              "w": 552,
+              "h": 291,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/workshop-ruin-muro.webp",
+              "x": 9,
+              "y": 176,
+              "w": 552,
+              "h": 212,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-ruin-corpi.webp",
+              "x": 141,
+              "y": 318,
+              "w": 193,
+              "h": 57,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/workshop-ruin-portico.webp",
+              "x": 135,
+              "y": 171,
+              "w": 231,
+              "h": 206,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/workshop-ruin-copertura.webp",
+              "x": 140,
+              "y": 158,
+              "w": 220,
+              "h": 109,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/workshop-ruin-ombra.webp",
+              "x": 17,
+              "y": 318,
+              "w": 567,
+              "h": 70,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-1-fianco.webp",
+              "x": 322,
+              "y": 183,
+              "w": 259,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/workshop-1-vano.webp",
+              "x": 141,
+              "y": 167,
+              "w": 218,
+              "h": 210,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/workshop-1-retro.webp",
+              "x": 9,
+              "y": 0,
+              "w": 552,
+              "h": 308,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/workshop-1-muro.webp",
+              "x": 9,
+              "y": 176,
+              "w": 552,
+              "h": 212,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-ruin-corpi.webp",
+              "x": 141,
+              "y": 318,
+              "w": 193,
+              "h": 57,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/workshop-ruin-portico.webp",
+              "x": 135,
+              "y": 171,
+              "w": 231,
+              "h": 206,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/workshop-ruin-copertura.webp",
+              "x": 140,
+              "y": 158,
+              "w": 220,
+              "h": 109,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "shop",
@@ -66,7 +704,147 @@
       "w": 30.512820512820515,
       "h": 7.8597339782345825,
       "art": "art/shop-rovina.webp",
-      "restoredArt": "art/shop-ok.webp"
+      "restoredArt": "art/shop-ok.webp",
+      "volume": {
+        "w": 476,
+        "h": 260,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/shop-ruin-ombra.webp",
+              "x": 16,
+              "y": 195,
+              "w": 458,
+              "h": 65,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-ruin-fianco.webp",
+              "x": 262,
+              "y": 123,
+              "w": 213,
+              "h": 137,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/shop-ruin-vano.webp",
+              "x": 168,
+              "y": 108,
+              "w": 140,
+              "h": 130,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/shop-ruin-retro.webp",
+              "x": 9,
+              "y": 24,
+              "w": 450,
+              "h": 146,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/shop-ruin-muro.webp",
+              "x": 9,
+              "y": 108,
+              "w": 450,
+              "h": 152,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-ruin-corpi.webp",
+              "x": 78,
+              "y": 208,
+              "w": 328,
+              "h": 47,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/shop-ruin-portico.webp",
+              "x": 163,
+              "y": 110,
+              "w": 150,
+              "h": 128,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/shop-ruin-copertura.webp",
+              "x": 139,
+              "y": 57,
+              "w": 198,
+              "h": 108,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/shop-ruin-ombra.webp",
+              "x": 16,
+              "y": 195,
+              "w": 458,
+              "h": 65,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-1-fianco.webp",
+              "x": 262,
+              "y": 123,
+              "w": 213,
+              "h": 137,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/shop-ruin-vano.webp",
+              "x": 168,
+              "y": 108,
+              "w": 140,
+              "h": 130,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/shop-1-retro.webp",
+              "x": 9,
+              "y": 0,
+              "w": 450,
+              "h": 170,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/shop-1-muro.webp",
+              "x": 9,
+              "y": 108,
+              "w": 450,
+              "h": 152,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-ruin-corpi.webp",
+              "x": 78,
+              "y": 208,
+              "w": 328,
+              "h": 47,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/shop-ruin-portico.webp",
+              "x": 163,
+              "y": 110,
+              "w": 150,
+              "h": 128,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/shop-ruin-copertura.webp",
+              "x": 139,
+              "y": 57,
+              "w": 198,
+              "h": 108,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "locks",
@@ -77,7 +855,131 @@
       "w": 28.205128205128204,
       "h": 7.8597339782345825,
       "art": "art/locks-rovina.webp",
-      "restoredArt": "art/locks-ok.webp"
+      "restoredArt": "art/locks-ok.webp",
+      "volume": {
+        "w": 440,
+        "h": 260,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/locks-ruin-ombra.webp",
+              "x": 13,
+              "y": 211,
+              "w": 427,
+              "h": 49,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-ruin-fianco.webp",
+              "x": 243,
+              "y": 123,
+              "w": 196,
+              "h": 137,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/locks-ruin-vano.webp",
+              "x": 151,
+              "y": 97,
+              "w": 174,
+              "h": 156,
+              "z": -0.39
+            },
+            {
+              "src": "art/depth/locks-ruin-retro.webp",
+              "x": 4,
+              "y": 7,
+              "w": 427,
+              "h": 161,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/locks-ruin-muro.webp",
+              "x": 4,
+              "y": 82,
+              "w": 427,
+              "h": 178,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-ruin-portico.webp",
+              "x": 147,
+              "y": 96,
+              "w": 183,
+              "h": 157,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/locks-ruin-copertura.webp",
+              "x": 128,
+              "y": 72,
+              "w": 216,
+              "h": 180,
+              "z": 0.57
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/locks-ruin-ombra.webp",
+              "x": 13,
+              "y": 211,
+              "w": 427,
+              "h": 49,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-1-fianco.webp",
+              "x": 243,
+              "y": 123,
+              "w": 196,
+              "h": 137,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/locks-1-vano.webp",
+              "x": 151,
+              "y": 97,
+              "w": 174,
+              "h": 156,
+              "z": -0.39
+            },
+            {
+              "src": "art/depth/locks-1-retro.webp",
+              "x": 4,
+              "y": 0,
+              "w": 427,
+              "h": 168,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/locks-1-muro.webp",
+              "x": 4,
+              "y": 82,
+              "w": 427,
+              "h": 178,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-ruin-portico.webp",
+              "x": 147,
+              "y": 96,
+              "w": 183,
+              "h": 157,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/locks-ruin-copertura.webp",
+              "x": 128,
+              "y": 72,
+              "w": 216,
+              "h": 180,
+              "z": 0.57
+            }
+          ]
+        }
+      }
     },
     {
       "id": "salvage",
@@ -88,7 +990,147 @@
       "w": 36.92307692307692,
       "h": 11.608222490931077,
       "art": "art/salvage-rovina.webp",
-      "restoredArt": "art/salvage-ok.webp"
+      "restoredArt": "art/salvage-ok.webp",
+      "volume": {
+        "w": 576,
+        "h": 384,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/salvage-ruin-ombra.webp",
+              "x": 18,
+              "y": 320,
+              "w": 557,
+              "h": 64,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-ruin-fianco.webp",
+              "x": 341,
+              "y": 181,
+              "w": 235,
+              "h": 203,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-ruin-vano.webp",
+              "x": 341,
+              "y": 215,
+              "w": 112,
+              "h": 162,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/salvage-ruin-retro.webp",
+              "x": 15,
+              "y": 24,
+              "w": 544,
+              "h": 187,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/salvage-ruin-muro.webp",
+              "x": 15,
+              "y": 98,
+              "w": 544,
+              "h": 286,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-ruin-corpi.webp",
+              "x": 151,
+              "y": 220,
+              "w": 89,
+              "h": 94,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/salvage-ruin-portico.webp",
+              "x": 336,
+              "y": 218,
+              "w": 124,
+              "h": 159,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/salvage-ruin-copertura.webp",
+              "x": 272,
+              "y": 47,
+              "w": 251,
+              "h": 172,
+              "z": 0.98
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/salvage-ruin-ombra.webp",
+              "x": 18,
+              "y": 320,
+              "w": 557,
+              "h": 64,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-1-fianco.webp",
+              "x": 341,
+              "y": 181,
+              "w": 235,
+              "h": 203,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-ruin-vano.webp",
+              "x": 341,
+              "y": 215,
+              "w": 112,
+              "h": 162,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/salvage-1-retro.webp",
+              "x": 15,
+              "y": 0,
+              "w": 544,
+              "h": 211,
+              "z": -0.38
+            },
+            {
+              "src": "art/depth/salvage-1-muro.webp",
+              "x": 15,
+              "y": 86,
+              "w": 544,
+              "h": 298,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-ruin-corpi.webp",
+              "x": 151,
+              "y": 220,
+              "w": 89,
+              "h": 94,
+              "z": 0.56
+            },
+            {
+              "src": "art/depth/salvage-ruin-portico.webp",
+              "x": 336,
+              "y": 218,
+              "w": 124,
+              "h": 159,
+              "z": 0.84
+            },
+            {
+              "src": "art/depth/salvage-ruin-copertura.webp",
+              "x": 272,
+              "y": 47,
+              "w": 251,
+              "h": 172,
+              "z": 0.98
+            }
+          ]
+        }
+      }
     }
   ],
   "opponents": [

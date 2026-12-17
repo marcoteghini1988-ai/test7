@@ -18,7 +18,273 @@
       "w": 38.22937625754527,
       "h": 19.32515337423313,
       "art": "art/production-rovina.webp",
-      "restoredArt": "art/production-restauro.webp"
+      "restoredArt": "art/production-restauro.webp",
+      "volume": {
+        "w": 570,
+        "h": 378,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/production-0-suolo.webp",
+              "x": 92,
+              "y": 309,
+              "w": 405,
+              "h": 55,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-0-androne.webp",
+              "x": 295,
+              "y": 220,
+              "w": 130,
+              "h": 111,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-0-fianco.webp",
+              "x": 53,
+              "y": 144,
+              "w": 466,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-0-muro.webp",
+              "x": 162,
+              "y": 155,
+              "w": 297,
+              "h": 189,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-0-cornice.webp",
+              "x": 102,
+              "y": 84,
+              "w": 348,
+              "h": 248,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/production-0-tetto.webp",
+              "x": 141,
+              "y": 87,
+              "w": 302,
+              "h": 90,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/production-0-avanti.webp",
+              "x": 34,
+              "y": 180,
+              "w": 214,
+              "h": 165,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/production-0-suolo.webp",
+              "x": 92,
+              "y": 309,
+              "w": 405,
+              "h": 55,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-androne.webp",
+              "x": 295,
+              "y": 220,
+              "w": 130,
+              "h": 111,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 53,
+              "y": 144,
+              "w": 466,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 162,
+              "y": 120,
+              "w": 297,
+              "h": 224,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-cornice.webp",
+              "x": 102,
+              "y": 73,
+              "w": 348,
+              "h": 259,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/production-1-tetto.webp",
+              "x": 141,
+              "y": 72,
+              "w": 302,
+              "h": 62,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/production-1-idraulica.webp",
+              "x": 408,
+              "y": 138,
+              "w": 105,
+              "h": 158,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/production-1-avanti.webp",
+              "x": 34,
+              "y": 180,
+              "w": 207,
+              "h": 162,
+              "z": 0.91
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-0-suolo.webp",
+              "x": 92,
+              "y": 309,
+              "w": 405,
+              "h": 55,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-androne.webp",
+              "x": 295,
+              "y": 220,
+              "w": 130,
+              "h": 111,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 53,
+              "y": 144,
+              "w": 466,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 162,
+              "y": 120,
+              "w": 297,
+              "h": 224,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-cornice.webp",
+              "x": 102,
+              "y": 73,
+              "w": 348,
+              "h": 259,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/production-1-tetto.webp",
+              "x": 141,
+              "y": 72,
+              "w": 302,
+              "h": 62,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/production-2-idraulica.webp",
+              "x": 171,
+              "y": 38,
+              "w": 342,
+              "h": 258,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/production-1-avanti.webp",
+              "x": 34,
+              "y": 180,
+              "w": 207,
+              "h": 162,
+              "z": 0.91
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-0-suolo.webp",
+              "x": 92,
+              "y": 309,
+              "w": 405,
+              "h": 55,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-1-androne.webp",
+              "x": 295,
+              "y": 220,
+              "w": 130,
+              "h": 111,
+              "z": -1
+            },
+            {
+              "src": "art/depth/production-1-fianco.webp",
+              "x": 53,
+              "y": 144,
+              "w": 466,
+              "h": 205,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/production-1-muro.webp",
+              "x": 162,
+              "y": 120,
+              "w": 297,
+              "h": 224,
+              "z": 0
+            },
+            {
+              "src": "art/depth/production-1-cornice.webp",
+              "x": 102,
+              "y": 73,
+              "w": 348,
+              "h": 259,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/production-1-tetto.webp",
+              "x": 141,
+              "y": 72,
+              "w": 302,
+              "h": 62,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/production-3-idraulica.webp",
+              "x": 171,
+              "y": 27,
+              "w": 342,
+              "h": 269,
+              "z": 0.57
+            },
+            {
+              "src": "art/depth/production-3-avanti.webp",
+              "x": 34,
+              "y": 180,
+              "w": 228,
+              "h": 162,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "workshop",
@@ -29,7 +295,131 @@
       "w": 32.796780684104625,
       "h": 17.024539877300615,
       "art": "art/workshop-rovina.webp",
-      "restoredArt": "art/workshop-restauro.webp"
+      "restoredArt": "art/workshop-restauro.webp",
+      "volume": {
+        "w": 489,
+        "h": 333,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/workshop-0-suolo.webp",
+              "x": 29,
+              "y": 271,
+              "w": 428,
+              "h": 53,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-0-androne.webp",
+              "x": 143,
+              "y": 174,
+              "w": 207,
+              "h": 120,
+              "z": -1
+            },
+            {
+              "src": "art/depth/workshop-0-fianco.webp",
+              "x": 29,
+              "y": 139,
+              "w": 67,
+              "h": 160,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/workshop-0-muro.webp",
+              "x": 73,
+              "y": 75,
+              "w": 354,
+              "h": 220,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-0-cornice.webp",
+              "x": 100,
+              "y": 164,
+              "w": 296,
+              "h": 130,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/workshop-0-tetto.webp",
+              "x": 11,
+              "y": 40,
+              "w": 420,
+              "h": 138,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/workshop-0-avanti.webp",
+              "x": 63,
+              "y": 149,
+              "w": 374,
+              "h": 146,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/workshop-0-suolo.webp",
+              "x": 29,
+              "y": 271,
+              "w": 428,
+              "h": 53,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-1-androne.webp",
+              "x": 143,
+              "y": 174,
+              "w": 207,
+              "h": 120,
+              "z": -1
+            },
+            {
+              "src": "art/depth/workshop-1-fianco.webp",
+              "x": 29,
+              "y": 139,
+              "w": 67,
+              "h": 160,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/workshop-1-muro.webp",
+              "x": 73,
+              "y": 75,
+              "w": 354,
+              "h": 220,
+              "z": 0
+            },
+            {
+              "src": "art/depth/workshop-0-cornice.webp",
+              "x": 100,
+              "y": 164,
+              "w": 296,
+              "h": 130,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/workshop-1-tetto.webp",
+              "x": 11,
+              "y": 40,
+              "w": 420,
+              "h": 138,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/workshop-1-avanti.webp",
+              "x": 63,
+              "y": 132,
+              "w": 404,
+              "h": 155,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "shop",
@@ -40,7 +430,131 @@
       "w": 30.382293762575454,
       "h": 13.343558282208589,
       "art": "art/shop-rovina.webp",
-      "restoredArt": "art/shop-restauro.webp"
+      "restoredArt": "art/shop-restauro.webp",
+      "volume": {
+        "w": 453,
+        "h": 261,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/shop-0-suolo.webp",
+              "x": 34,
+              "y": 219,
+              "w": 388,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-0-androne.webp",
+              "x": 95,
+              "y": 138,
+              "w": 256,
+              "h": 96,
+              "z": -1
+            },
+            {
+              "src": "art/depth/shop-0-fianco.webp",
+              "x": 361,
+              "y": 105,
+              "w": 58,
+              "h": 131,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/shop-0-muro.webp",
+              "x": 61,
+              "y": 119,
+              "w": 321,
+              "h": 114,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-0-tetto.webp",
+              "x": 51,
+              "y": 75,
+              "w": 376,
+              "h": 55,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/shop-0-tenda.webp",
+              "x": 74,
+              "y": 140,
+              "w": 300,
+              "h": 93,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/shop-0-avanti.webp",
+              "x": 58,
+              "y": 177,
+              "w": 308,
+              "h": 55,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/shop-0-suolo.webp",
+              "x": 34,
+              "y": 219,
+              "w": 388,
+              "h": 25,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-1-androne.webp",
+              "x": 95,
+              "y": 138,
+              "w": 256,
+              "h": 96,
+              "z": -1
+            },
+            {
+              "src": "art/depth/shop-1-fianco.webp",
+              "x": 361,
+              "y": 105,
+              "w": 58,
+              "h": 131,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/shop-1-muro.webp",
+              "x": 61,
+              "y": 55,
+              "w": 321,
+              "h": 178,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-1-tetto.webp",
+              "x": 51,
+              "y": 40,
+              "w": 376,
+              "h": 90,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/shop-1-tenda.webp",
+              "x": 74,
+              "y": 140,
+              "w": 300,
+              "h": 93,
+              "z": 0.66
+            },
+            {
+              "src": "art/depth/shop-1-avanti.webp",
+              "x": 91,
+              "y": 177,
+              "w": 275,
+              "h": 55,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "locks",
@@ -51,7 +565,131 @@
       "w": 20.120724346076457,
       "h": 10.429447852760736,
       "art": "art/locks-rovina.webp",
-      "restoredArt": "art/locks-restauro.webp"
+      "restoredArt": "art/locks-restauro.webp",
+      "volume": {
+        "w": 300,
+        "h": 204,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/locks-0-suolo.webp",
+              "x": 33,
+              "y": 172,
+              "w": 221,
+              "h": 19,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-0-androne.webp",
+              "x": 85,
+              "y": 92,
+              "w": 119,
+              "h": 90,
+              "z": -1
+            },
+            {
+              "src": "art/depth/locks-0-fianco.webp",
+              "x": 15,
+              "y": 69,
+              "w": 267,
+              "h": 116,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/locks-0-muro.webp",
+              "x": 56,
+              "y": 83,
+              "w": 184,
+              "h": 100,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-0-cornice.webp",
+              "x": 83,
+              "y": 77,
+              "w": 123,
+              "h": 106,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/locks-0-tetto.webp",
+              "x": 176,
+              "y": 66,
+              "w": 58,
+              "h": 24,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/locks-0-avanti.webp",
+              "x": 44,
+              "y": 123,
+              "w": 201,
+              "h": 58,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/locks-0-suolo.webp",
+              "x": 33,
+              "y": 172,
+              "w": 221,
+              "h": 19,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-1-androne.webp",
+              "x": 85,
+              "y": 92,
+              "w": 119,
+              "h": 90,
+              "z": -1
+            },
+            {
+              "src": "art/depth/locks-1-fianco.webp",
+              "x": 15,
+              "y": 69,
+              "w": 267,
+              "h": 116,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/locks-1-muro.webp",
+              "x": 56,
+              "y": 83,
+              "w": 184,
+              "h": 100,
+              "z": 0
+            },
+            {
+              "src": "art/depth/locks-1-cornice.webp",
+              "x": 83,
+              "y": 77,
+              "w": 123,
+              "h": 106,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/locks-1-tetto.webp",
+              "x": 29,
+              "y": 63,
+              "w": 217,
+              "h": 32,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/locks-1-avanti.webp",
+              "x": 39,
+              "y": 93,
+              "w": 211,
+              "h": 86,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "arena",
@@ -63,7 +701,131 @@
       "h": 18.25153374233129,
       "art": "art/arena-mappa-rovina.webp",
       "restoredArt": "art/arena-mappa-restauro.webp",
-      "interior": "art/arena-mappa-interno.webp"
+      "interior": "art/arena-mappa-interno.webp",
+      "volume": {
+        "w": 1158,
+        "h": 714,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/arena-piede.webp",
+              "x": 35,
+              "y": 473,
+              "w": 1111,
+              "h": 241,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-0-dorso.webp",
+              "x": 66,
+              "y": 290,
+              "w": 1050,
+              "h": 299,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/arena-0-catino.webp",
+              "x": 74,
+              "y": 397,
+              "w": 1006,
+              "h": 267,
+              "z": -0.48
+            },
+            {
+              "src": "art/depth/arena-0-fronte.webp",
+              "x": 61,
+              "y": 466,
+              "w": 1036,
+              "h": 197,
+              "z": 0.11
+            },
+            {
+              "src": "art/depth/arena-0-costole.webp",
+              "x": 27,
+              "y": 292,
+              "w": 1096,
+              "h": 389,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/arena-0-porta.webp",
+              "x": 408,
+              "y": 465,
+              "w": 289,
+              "h": 211,
+              "z": -0.59
+            },
+            {
+              "src": "art/depth/arena-0-portico.webp",
+              "x": 395,
+              "y": 451,
+              "w": 309,
+              "h": 229,
+              "z": 0.87
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/arena-piede.webp",
+              "x": 35,
+              "y": 473,
+              "w": 1111,
+              "h": 241,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-1-dorso.webp",
+              "x": 66,
+              "y": 290,
+              "w": 1050,
+              "h": 299,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/arena-1-catino.webp",
+              "x": 74,
+              "y": 397,
+              "w": 1020,
+              "h": 267,
+              "z": -0.48
+            },
+            {
+              "src": "art/depth/arena-1-fronte.webp",
+              "x": 61,
+              "y": 446,
+              "w": 1036,
+              "h": 217,
+              "z": 0.11
+            },
+            {
+              "src": "art/depth/arena-1-costole.webp",
+              "x": 27,
+              "y": 289,
+              "w": 1096,
+              "h": 392,
+              "z": 0.32
+            },
+            {
+              "src": "art/depth/arena-0-porta.webp",
+              "x": 408,
+              "y": 465,
+              "w": 289,
+              "h": 211,
+              "z": -0.59
+            },
+            {
+              "src": "art/depth/arena-0-portico.webp",
+              "x": 395,
+              "y": 451,
+              "w": 309,
+              "h": 229,
+              "z": 0.87
+            }
+          ]
+        }
+      }
     },
     {
       "id": "salvage",
@@ -74,7 +836,131 @@
       "w": 23.138832997987926,
       "h": 13.957055214723926,
       "art": "art/salvage-rovina.webp",
-      "restoredArt": "art/salvage-restauro.webp"
+      "restoredArt": "art/salvage-restauro.webp",
+      "volume": {
+        "w": 345,
+        "h": 273,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/salvage-0-suolo.webp",
+              "x": 30,
+              "y": 217,
+              "w": 249,
+              "h": 42,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-0-androne.webp",
+              "x": 108,
+              "y": 159,
+              "w": 105,
+              "h": 72,
+              "z": -1
+            },
+            {
+              "src": "art/depth/salvage-0-fianco.webp",
+              "x": 220,
+              "y": 118,
+              "w": 66,
+              "h": 117,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-0-muro.webp",
+              "x": 44,
+              "y": 142,
+              "w": 193,
+              "h": 90,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-0-cornice.webp",
+              "x": 49,
+              "y": 151,
+              "w": 182,
+              "h": 80,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/salvage-0-tetto.webp",
+              "x": 30,
+              "y": 96,
+              "w": 253,
+              "h": 58,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/salvage-0-avanti.webp",
+              "x": 40,
+              "y": 113,
+              "w": 240,
+              "h": 125,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/salvage-0-suolo.webp",
+              "x": 30,
+              "y": 217,
+              "w": 249,
+              "h": 42,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-1-androne.webp",
+              "x": 108,
+              "y": 159,
+              "w": 105,
+              "h": 72,
+              "z": -1
+            },
+            {
+              "src": "art/depth/salvage-1-fianco.webp",
+              "x": 220,
+              "y": 118,
+              "w": 66,
+              "h": 117,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-1-muro.webp",
+              "x": 44,
+              "y": 93,
+              "w": 237,
+              "h": 139,
+              "z": 0
+            },
+            {
+              "src": "art/depth/salvage-0-cornice.webp",
+              "x": 49,
+              "y": 151,
+              "w": 182,
+              "h": 80,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/salvage-1-tetto.webp",
+              "x": 38,
+              "y": 77,
+              "w": 245,
+              "h": 47,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/salvage-1-avanti.webp",
+              "x": 44,
+              "y": 95,
+              "w": 236,
+              "h": 143,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "landmark",
@@ -86,7 +972,131 @@
       "h": 18.711656441717793,
       "art": "art/landmark-rovina.webp",
       "restoredArt": "art/landmark-restauro.webp",
-      "interior": "art/landmark-interno.webp"
+      "interior": "art/landmark-interno.webp",
+      "volume": {
+        "w": 504,
+        "h": 366,
+        "states": {
+          "ruin": [
+            {
+              "src": "art/depth/landmark-0-suolo.webp",
+              "x": 73,
+              "y": 309,
+              "w": 347,
+              "h": 35,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-0-androne.webp",
+              "x": 159,
+              "y": 264,
+              "w": 99,
+              "h": 63,
+              "z": -1
+            },
+            {
+              "src": "art/depth/landmark-0-fianco.webp",
+              "x": 64,
+              "y": 130,
+              "w": 312,
+              "h": 204,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/landmark-0-muro.webp",
+              "x": 109,
+              "y": 251,
+              "w": 289,
+              "h": 78,
+              "z": 0
+            },
+            {
+              "src": "art/depth/landmark-0-cornice.webp",
+              "x": 98,
+              "y": 137,
+              "w": 308,
+              "h": 191,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/landmark-0-tetto.webp",
+              "x": 238,
+              "y": 73,
+              "w": 184,
+              "h": 108,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/landmark-0-avanti.webp",
+              "x": 157,
+              "y": 258,
+              "w": 241,
+              "h": 69,
+              "z": 0.91
+            }
+          ],
+          "1": [
+            {
+              "src": "art/depth/landmark-0-suolo.webp",
+              "x": 73,
+              "y": 309,
+              "w": 347,
+              "h": 35,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-1-androne.webp",
+              "x": 159,
+              "y": 264,
+              "w": 99,
+              "h": 63,
+              "z": -1
+            },
+            {
+              "src": "art/depth/landmark-1-fianco.webp",
+              "x": 55,
+              "y": 128,
+              "w": 321,
+              "h": 206,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/landmark-0-muro.webp",
+              "x": 109,
+              "y": 251,
+              "w": 289,
+              "h": 78,
+              "z": 0
+            },
+            {
+              "src": "art/depth/landmark-1-cornice.webp",
+              "x": 98,
+              "y": 137,
+              "w": 308,
+              "h": 191,
+              "z": 0.24
+            },
+            {
+              "src": "art/depth/landmark-1-tetto.webp",
+              "x": 75,
+              "y": 26,
+              "w": 350,
+              "h": 155,
+              "z": 0.41
+            },
+            {
+              "src": "art/depth/landmark-1-avanti.webp",
+              "x": 206,
+              "y": 185,
+              "w": 96,
+              "h": 87,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     }
   ],
   "opponents": [

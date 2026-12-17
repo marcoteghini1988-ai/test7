@@ -114,3 +114,14 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 
 /* A separately rendered foreground pass covers lower edges of ground-floor structures. */
 #occlusione-primo-piano{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none}
+
+/* Geometry stays attached to the original button. The ground is a sibling of the moving shell. */
+.edificio.con-volume{container-type:size;overflow:visible}
+.edificio[data-volume]>.edificio-foto{opacity:0}
+.volume,.volume-corpo,.volume img{position:absolute;display:block;pointer-events:none;max-width:none}
+.volume{bottom:0;left:50%;width:min(100cqw,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio);transform:translateX(-50%);container-type:inline-size}
+.volume-corpo{inset:0;transform-origin:50% 95%;transform:none;transition:transform .28s ease,filter .28s ease}
+.volume-corpo img{transition:transform .28s ease}
+.edificio[aria-pressed=true] .volume-corpo{transform:perspective(310cqw) translateY(-4%) rotateY(-10deg) rotateX(6deg) scale(1.052)}
+.edificio[aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -2.15cqw),calc(var(--quota) * 1.05cqw))}
+
