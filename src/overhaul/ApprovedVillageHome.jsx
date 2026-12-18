@@ -1,5 +1,5 @@
 import {ShopTrialRoom,ShopLesson,shopWords,shopBackdrop} from './ShopTrialRoom.jsx';
-import {arenaTrial,shopTrial,resetShopTrial} from './arenaTrial.js';
+import {cryptTrial,arenaTrial,shopTrial,resetShopTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -26,6 +26,7 @@ import {useCampagnaCollaudo} from './CampagnaCollaudo.jsx';
 // authored village, new map and both unreleased machines have been approved.
 const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
 export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&APPROVED_TERRITORY_NAVIGATION_READY);
+const CryptLab=React.lazy(()=>import('./CryptLab.jsx'));
 const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgrade','hangarUpgrade','shopUpgrade','shop','events','crypt','maps']);
 const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
@@ -140,6 +141,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   }
   if(event.data?.type==='eclissi:village-ready'){sendVillageState();return;}
   if(event.data?.type!=='eclissi:open-building')return;
+  if(cryptTrial&&event.data.building!=='crypt')return;
   if(shopTrial?!['shop','shopUpgrade','shopInfo'].includes(event.data.building):!allowed.has(event.data.building))return;
   if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
   const request=++entry;
@@ -209,7 +211,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
    <button type="button" className="trial-reset" onClick={()=>{if(shopTrial)resetShopTrial();location.reload()}}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
   {showShortcut&&!panel&&!kit&&<TrialBuildingAccess track={shopTrial?'shop':'arena'} words={words} title={shopTrial?shopTitle:arenaTitle} level={shopTrial?view.shopLevel:view.arenaLevel} open={async id=>{if(id==='shop'){await prepareMarket();}setPanel(id)}}/>}
-  {!onExitCrypt&&<iframe ref={frame} onLoad={trial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(shopTrial?'&shopTrial=1':'')}/>}
+  {!onExitCrypt&&<iframe ref={frame} onLoad={trial||cryptTrial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut||!!cryptTrial&&noScene} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(shopTrial?'&shopTrial=1':'')}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
@@ -217,7 +219,9 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   </HomeMapPull>}
   <div inert={kit}>{collaudo.dialoghi}</div>
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
-  {panel&&<div className="thread-interior" inert={kit}>
+  {cryptTrial&&<React.Suspense fallback={null}><CryptLab frame={frame} words={words} noScene={noScene}
+   inside={panel==='crypt'} hidden={kit||collaudo.active||citySuspended} enter={()=>setPanel('crypt')} close={close} cityPath={cityPath}/></React.Suspense>}
+  {panel&&!(cryptTrial&&panel==='crypt')&&<div className="thread-interior"  inert={kit}>
    {panel==='crypt'?place:<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
    <div className="approved-village-panel-head">{inMarket||panel==='hangar'||panel==='arena'?
     <button type="button" onClick={exitWorkshop} aria-label={words.returnVillage} title={words.returnVillage}>

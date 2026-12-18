@@ -1,0 +1,192 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {APPROVED_TEN_GUARDIAN_ROSTER as roster} from '../officialBossMotherShips.js';
+import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,APPROVED_CRYPT_RESTORATION_CANDIDATES as plans} from './cryptProgression.js';
+import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
+import {motherMachineBattleArt} from '../motherMachineArt.js';
+import {ASSET_ROOT} from '../ShipPresentation.jsx';
+import {gallery} from './cryptGallery.js';
+import './CryptLab.css';
+
+const language={
+ it:['Prova A/B · stato condiviso','Riparti','Scorri per ruotare','Restaurata · vuota','Danneggiata','Restauro','Restaura','Posa','Avvicina','Indietro','Completa prima la postazione','Modello in attesa di approvazione','Prova · Madri simulate · tempo accelerato','Nicchie','Galleria'],
+ en:['A/B trial · shared progress','Reset','Swipe to rotate','Restored · empty','Damaged','Restoring','Restore','Place','Inspect','Back','First complete station','Model pending approval','Trial · simulated collection · accelerated time','Alcoves','Gallery'],
+ fr:['Essai A/B · état partagé','Rejouer','Glisse pour tourner','Restaurée · vide','Endommagée','Restauration','Restaurer','Placer','Examiner','Retour','Termine le poste','Modèle à approuver','Essai · collection simulée · temps accéléré','Niches','Galerie'],
+ de:['A/B-Test · gemeinsamer Stand','Neustart','Zum Drehen wischen','Restauriert · leer','Beschädigt','Restaurierung','Restaurieren','Platzieren','Ansehen','Zurück','Erst Station abschließen','Modell nicht freigegeben','Test · simulierte Sammlung · Zeitraffer','Nischen','Galerie'],
+ es:['Prueba A/B · estado común','Reiniciar','Desliza para girar','Restaurada · vacía','Dañada','Restaurando','Restaurar','Colocar','Acercar','Volver','Completa primero el puesto','Modelo pendiente de aprobación','Prueba · colección simulada · tiempo acelerado','Nichos','Galería'],
+ zh:['A/B 试玩 · 共享进度','重置','滑动旋转','已修复 · 空','损坏','修复中','修复','放置','查看','返回','请先完成站点','模型待批准','试玩 · 模拟收藏 · 加速时间','壁龛','回廊']
+};
+// Trial prerequisites exist only in this component. Never write them to a player inventory.
+const collection={cards:roster.map(g=>({shipId:g.motherId})),approvedGuardianClaims:roster.map(g=>g.bossEncounterId)};
+const initial=()=>({minerals:plans.reduce((n,p)=>n+p.minerals,0),village:{}});
+const art=roster.map(g=>motherMachineBattleArt(g.motherId,nativeMotherRarity(g.motherId),'enemy',ASSET_ROOT));
+function useExteriorPlot(frame,enabled){
+ const [plot,set]=useState(null);
+ useEffect(()=>{
+  if(!enabled)return;
+  const host=frame.current;
+  function bind(){
+   const found=host?.contentDocument?.querySelector('[data-edificio-home="museum"]');
+   if(found){set(found);clearInterval(timer)}
+  }
+  const timer=setInterval(bind,300);bind();
+  return()=>clearInterval(timer);
+ },[frame,enabled]);
+ return plot;
+}
+// Follow the original building's transform, including the selected lift.
+function Facade({ring,stations}){
+ const y=x=>101-(x-210)**2*.001;
+ const edge=(x,t)=>x+' '+(y(x)+t);
+ const strip=(x,w,a,b)=>'M'+edge(x,a)+' L'+edge(x+w,a)+' '+edge(x+w,b)+' '+edge(x,b)+' Z';
+ return <svg data-crypt-front={ring?'B':'A'} aria-hidden="true" viewBox="0 0 420 216" style={{position:'absolute',bottom:0,left:0,width:'100%',height:'auto',zIndex:3,pointerEvents:'none',overflow:'visible'}}>
+  <defs>
+   <linearGradient id="rib"><stop stopColor="#5a4131"/><stop offset=".32" stopColor="#fff2c6"/><stop offset=".76" stopColor="#be9163"/><stop offset="1" stopColor="#563926"/></linearGradient>
+   <linearGradient id="roof" x2="0" y2="1"><stop stopColor="#514d52"/><stop offset="1" stopColor="#645e60"/></linearGradient>
+  </defs>
+  <path d="M102 72L124 44 150 48 134 82Z" fill="url(#roof)"/>
+  <path d="M98 80L129 39M139 86L156 46" stroke="#38323b" strokeWidth=".9"/>
+  {stations.map((st,i)=>{
+   const x=84+31*i;
+   if(!st.restored)return null;
+   return <g key={i} data-restored={i+1}>
+    {ring?<><path d={strip(x-2,31,-1,91)} fill="#30221d"/>
+     <path d={strip(x+2,23,-4,92)} fill="url(#rib)"/>
+     <path d={strip(x+5,14,-4,92)} fill="#d7c6ab"/>
+     <path d={strip(x-2,31,72,94)} fill="#a58c75" stroke="#492f21" strokeWidth="2"/>
+     <path d={strip(x-2,31,72,76)} fill="#f4e5cb"/>
+     {st.motherPlaced&&<path d={strip(x+7,10,6,65)} fill="#4b635a"/>}</>:
+     <><path d={strip(x,26,9,84)} stroke="#e7b976" strokeWidth="2" fill="#241b16"/>
+      <path d={strip(x+5,16,18,79)} fill="#ed9943" style={{filter:'blur(5px)'}}/>
+      <path d={strip(x+8,10,16,78)} fill={st.motherPlaced?'#c8ffff':'#ffe3a3'}/>
+      {[23,62].map(h=><path key={h} d={strip(x,26,h,h+5)} fill="url(#rib)"/>)}</>}
+   </g>
+  })}
+ </svg>;
+}
+
+function View({stations,ring,index,select,focus,t,toggle}){
+ const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
+ const [flat,setFlat]=useState(false);
+ const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0};
+ function sync(n){
+  pos.current=n;
+  engine.current?.sync({...latest.current,position:n});
+  if(fallback.current)fallback.current.style.transform='translateZ(153.884cqw) rotateY('+36*n+'deg)';
+ }
+ useEffect(()=>{
+  let room;
+  if(!canvas.current.getContext('webgl2',{antialias:true})){setFlat(true);return}
+  try{
+   room=gallery(canvas.current,ring,index,()=>setFlat(true));engine.current=room;
+   sync(index);
+  }
+  catch{setFlat(true)}
+  return()=>{room?.destroy();engine.current=null;cancelAnimationFrame(anim.current)};
+ },[ring]);
+ useEffect(()=>{sync(pos.current)},[stations,focus,flat]);
+ function glide(n){
+  cancelAnimationFrame(anim.current);
+  const start=pos.current,time=performance.now();
+  function tick(now){
+   const k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,now-time)/380);
+   sync(start+(n-start)*(1-(1-k)**3));
+   if(k<1)anim.current=requestAnimationFrame(tick);
+  }
+  anim.current=requestAnimationFrame(tick);
+ }
+ function move(n){select((n%10+10)%10);glide(n)}
+ function finish(e,cancel=false){
+  const g=gesture.current;if(!g||g.id!==e.pointerId)return;
+  gesture.current=null;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!cancel&&Math.abs(dx)>Math.max(26,Math.abs(dy)*1.15))move(g.home-Math.sign(dx));
+  else{glide(g.home);if(!cancel&&Math.hypot(dx,dy)<9&&stations[index].motherPlaced)toggle()}
+ }
+ return <div className="crypt-look" tabIndex={0} aria-label={t[2]} aria-roledescription={t[ring?14:13]}
+  onKeyDown={e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(Math.round(pos.current)+(e.key==='ArrowRight'?1:-1))}
+   if(e.key==='Enter'&&stations[index].motherPlaced)toggle();
+  }}
+  onPointerDown={e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   cancelAnimationFrame(anim.current);
+   const n=pos.current;
+   gesture.current={id:e.pointerId,start:n,home:index+10*Math.round((n-index)/10),x:e.clientX,y:e.clientY};
+   e.currentTarget.setPointerCapture(e.pointerId);
+  }}
+  onPointerMove={e=>{
+   const g=gesture.current;if(g?.id!==e.pointerId)return;
+   const dx=e.clientX-g.x;
+   if(Math.abs(dx)>Math.abs(e.clientY-g.y))sync(g.start-Math.max(-1,Math.min(1,dx/Math.min(440,e.currentTarget.clientWidth*.85))));
+  }}
+  onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)}>
+  <canvas ref={canvas}/>
+  {!flat?stations.map((s,i)=>s.motherPlaced&&art[i]?<img ref={el=>images.current[i]=el} key={i} src={art[i]} alt={s.guardian.name}/>:null):
+   <div className="crypt-cpu" data-focus={focus}><div ref={fallback}>{stations.map((s,i)=>
+    <figure key={i} style={{transform:'rotateY('+(-i*36)+'deg) translateZ(-153.884cqw)'}} data-fixed={s.restored}>
+     <b>{String(i+1).padStart(2,'0')}</b>{s.motherPlaced&&art[i]&&<img src={art[i]} alt={s.guardian.name}/> }
+    </figure>)}</div></div>}
+ </div>;
+}
+
+export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,cityPath}){
+ const t=language[words.lang]||language.en;
+ const [ring,variant]=useState(false),[index,choose]=useState(0),[focus,zoom]=useState(false);
+ const [inv,set]=useState(initial),[now,time]=useState(Date.now);
+ const {stations}=useMemo(()=>approvedCryptView(inv,collection,now),[inv,now]),st=stations[index];
+ const plot=useExteriorPlot(frame,!noScene);
+ const running=stations.some(s=>s.job);
+ useEffect(()=>{
+  if(!running)return;
+  const timer=setInterval(()=>time(Date.now()),180);
+  return()=>clearInterval(timer);
+ },[running]);
+ useEffect(()=>{
+  if(!inside)return;
+  function escape(e){if(!hidden&&e.key==='Escape'){if(focus)zoom(false);else close()}}
+  window.addEventListener('keydown',escape);
+  return()=>window.removeEventListener('keydown',escape);
+ },[inside,focus,hidden,close]);
+ function select(i){choose(i);zoom(false)}
+ function act(){
+  if(st.motherPlaced){zoom(!focus);return}
+  if(st.restored&&st.guardian.designPending)return;
+  const stamp=Date.now();time(stamp);
+  set(source=>{
+   const result=(st.restored?placeApprovedCryptMother:startApprovedCryptRestoration)(source,collection,st.element,stamp);
+   if(!result.ok)return source;
+   if(!st.restored)result.inventory.village.cryptStations[st.element].job.readyAt=stamp+4000;
+   return result.inventory;
+  });
+ }
+ const switcher=<div className="crypt-switch" aria-label={t[0]}>
+  {[false,true].map(v=><button key={String(v)} aria-pressed={v===ring} onClick={()=>{variant(v);zoom(false)}} aria-label={(v?'B':'A')+' · '+t[v?14:13]}>{v?'B':'A'}</button>)}
+ </div>;
+ const facade=<Facade ring={ring} stations={stations}/>;
+ const state=st.motherPlaced?st.guardian.name:st.job?t[5]+' · '+Math.ceil(st.remainingMs/1000)+' s':st.restored?t[3]:t[4];
+ if(hidden)return null;
+ if(!inside)return <>
+  {plot&&!noScene&&createPortal(facade,plot)}
+  <div className="crypt-test-bar"><span>{t[0]}</span>{switcher}
+   <button onClick={()=>{set(initial());select(0)}}>{t[1]}</button></div>
+  {noScene&&<section className="crypt-access" style={{backgroundImage:'url('+cityPath.replace('helios-home.html','helios-valley.webp')+')'}}>
+    <button aria-label={words.museum} onClick={enter}><img alt="" src={cityPath.replace('helios-home.html','volumi/museum-1.webp')}/>{facade}</button>
+    <button className="crypt-key" onClick={enter}>{words.enter} · {words.museum}</button>
+  </section>}
+ </>;
+ return <section className="thread-interior crypt-lab" data-style={ring?'B':'A'} aria-label={words.museum} lang={words.lang}>
+  <View {...{stations,index,select,ring,focus,t}} toggle={()=>zoom(!focus)}/>
+  <header><button aria-label={words.returnVillage} onClick={()=>{zoom(false);close()}}>‹ {words.returnVillage}</button>{switcher}</header>
+  <div className="crypt-direction">‹　{t[2]}　›</div>
+  <footer>
+   <div aria-live="polite"><strong>{index+1}/10 · {st.guardian.name}</strong>
+   <div>{t[ring?14:13]}{!st.motherPlaced&&' · '+state}</div></div>
+   {st.guardian.designPending&&(st.restored||!st.territoryUnlocked)?<p>{t[11]}</p>:!st.territoryUnlocked?<p>{t[10]} {stations.findIndex(s=>!s.completed)+1}</p>:
+    st.job?<progress max="4000" value={4000-st.remainingMs} aria-label={t[5]}/>:
+    <button className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</button>}
+   <small>{t[12]}</small>
+  </footer>
+ </section>
+}
+

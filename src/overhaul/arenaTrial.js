@@ -45,7 +45,7 @@ function isolate(name){
  window.addEventListener('storage',event=>event.stopImmediatePropagation(),true);
  local.setItem('eclissi_profile',JSON.stringify({nickname:name+' · Test'}));
  local.setItem('eclissi_lang',lang||'it');
- if(name==='Shop')return local;
+ if(name!=='Arena')return local;
  // First AI training and virtual stake table, sector 11 in the existing selectors.
  local.setItem('eclissi_max_planet','2');
  local.setItem('eclissi_unlocked_levels','{"1":10,"2":1}');
@@ -54,3 +54,4 @@ function isolate(name){
 const trial=typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('prova');
 export const arenaTrial=trial==='arena'?isolate('Arena'):null;
 export const shopTrial=trial==='shop'?isolate('Shop'):null;
+export const cryptTrial=trial==='cripta'?isolate('Cripta'):null;
