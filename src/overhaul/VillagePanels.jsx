@@ -455,7 +455,7 @@ export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
   else if(el.open){el.close();trigger.current?.focus({preventScroll:true});}
  },[page]);
  return <section className="arena-room" aria-label={t.name} data-mode={mode}>
-  <ArenaOrbit modes={arenaModes} mode={mode} select={select} crests={crests} t={t} status={status} paused={!!page}/>
+  <ArenaOrbit upperGallery={view.arenaLevel===APPROVED_VILLAGE_TRACKS.arena.max} modes={arenaModes} mode={mode} select={select} crests={crests} t={t} status={status} paused={!!page}/>
   <div className="arena-rostrum" inert={!!page}>
    <div className="arena-rank" aria-hidden="true">{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><i key={label} data-lit={i<view.arenaLevel}/>)}</div>
    <div className="arena-title">{t.name} · {t.level} {view.arenaLevel}/{APPROVED_VILLAGE_TRACKS.arena.max}</div>

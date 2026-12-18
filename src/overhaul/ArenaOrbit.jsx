@@ -1,5 +1,10 @@
 import React,{useEffect,useRef} from 'react';
-import terraces from './arena-terraces.webp';
+import {arenaBowl} from './arenaBowl.js';
+import terraces from './arena-bowl.webp';
+import roof from './arena-roof.webp';
+import truss from './arena-truss.webp';
+import loge from './arena-loge.webp';
+import gallery from './arena-box.webp';
 import normal from './arena-interceptors.webp';
 import wagers from './arena-vault.webp';
 import arenas from './arena-bastions.webp';
@@ -45,27 +50,15 @@ function renderer(canvas,stands,track,modes,crests,images){
   source.translate(0,-.7);source.lineWidth=2;source.strokeStyle='#ffd78d';source.stroke(new Path2D(crests[id]));
   source.restore();source.rotate(arc);
  }
- const joint=Math.round(stands.height*.61);
- let columns,previousWidth,previousHeight;
+ const project=arenaBowl(stands,arc);
+ let bowl,previousWidth,previousHeight;
  return position=>{
   const w=canvas.width,h=canvas.height,mid=w/2;
   // Unit-radius bowl. The eye travels on a smaller concentric circle.
   const eye=.84,altitude=.71,focal=Math.max(h*.59,w*.41),horizon=.215*h;
-  // Recompute the viewing rays only on resize. All three radii share
-  // a sightline and both rows of seating meet at the same gallery.
   if(w!==previousWidth||h!==previousHeight){
    previousWidth=w;previousHeight=h;
-   columns=Array.from({length:w},(_,x)=>{
-    const ray=(x-mid)/focal;
-    const distance=r=>(eye+Math.sqrt(r*r+ray*ray*(r*r-eye*eye)))/(1+ray*ray);
-    const angle=d=>.5+Math.atan2(ray*d,d-eye)/arc;
-    const front=distance(1),aisle=distance(1.25),rim=distance(1.56);
-    const bottom=horizon+altitude*focal/front;
-    const bend=.082*h*ray*ray/(.63+ray*ray);
-    const split=horizon+(altitude-.284)*focal/aisle+.51*bend;
-    const top=horizon+(altitude-.757)*focal/rim+bend;
-    return {bottom,split,top,seats:angle(aisle),entry:angle(front),unit:focal/front/631};
-   });
+   bowl=project(w,h,eye,altitude,focal,horizon);
   }
   ctx.clearRect(0,0,w,h);
   plane.setTransform(1,0,0,1,600,600);plane.rotate(-position*arc);
@@ -76,11 +69,9 @@ function renderer(canvas,stands,track,modes,crests,images){
    const span=600*depth*w/focal;
    ctx.drawImage(plane.canvas,600-span/2,Math.min(1199,600*(1+eye-depth)),span,1,0,y,w,1);
   }
+  bowl.draw(ctx,position);
   for(let x=0;x<w;x++){
-   const {bottom,split,top,seats,entry,unit}=columns[x];
-   const column=wrap(position+seats,1)*(stands.width-1);
-   ctx.drawImage(stands,column,0,1,joint,x,top,1,split-top+1);
-   ctx.drawImage(stands,column,joint,1,stands.height-joint,x,split,1,bottom-split+2);
+   const {bottom,entry,unit}=bowl.columns[x];
    const u=position+entry,index=Math.floor(u);
    const gate=gates[wrap(index,n)];
    const sourceX=300+(u-index-.5)*810;
@@ -90,7 +81,7 @@ function renderer(canvas,stands,track,modes,crests,images){
  };
 }
 
-export default function ArenaOrbit({modes,mode,select,t,crests,status,paused}){
+export default function ArenaOrbit({upperGallery,modes,mode,select,t,crests,status,paused}){
  const canvas=useRef(null),position=useRef(0),target=useRef(0),drag=useRef(null);
  const paint=useRef(null),frame=useRef(0),motion=useRef(0);
  const n=modes.length;
@@ -105,14 +96,15 @@ export default function ArenaOrbit({modes,mode,select,t,crests,status,paused}){
   };
   const observer=new ResizeObserver(resize);observer.observe(el);
   const load=async url=>{
+   if(!url)return null;
    const image=new Image();image.src=url;await image.decode();return image;
   };
-  Promise.all([terraces,floor,...modes.map(id=>entrances[id])].map(load)).then(([stands,track,...images])=>{
+  Promise.all([terraces,roof,truss,upperGallery?gallery:null,upperGallery?loge:null,floor,...modes.map(id=>entrances[id])].map(load)).then(([bank,visor,rig,box,upper,track,...images])=>{
    if(disposed)return;
-   paint.current=renderer(el,stands,track,modes,crests,images);resize();
+   paint.current=renderer(el,[bank,visor,rig,box,upper],track,modes,crests,images);resize();
   }).catch(()=>{if(!disposed)el.hidden=true;});
   return ()=>{disposed=true;observer.disconnect();paint.current=null;};
- },[modes,crests]);
+ },[modes,crests,upperGallery]);
  useEffect(()=>()=>{cancelAnimationFrame(frame.current);cancelAnimationFrame(motion.current);},[]);
  function move(next){
   position.current=next;paint.current?.(next);
