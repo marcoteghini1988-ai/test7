@@ -1,8 +1,13 @@
 import React,{useEffect,useRef} from 'react';
-import wall from './arena-stands.webp';
+import terraces from './arena-terraces.webp';
+import normal from './arena-interceptors.webp';
+import wagers from './arena-vault.webp';
+import arenas from './arena-bastions.webp';
+import daily from './arena-orrery.webp';
+import elite from './arena-aerie.webp';
 import floor from './arena-track.webp';
 
-const colors=['#006363','#a33923','#274f8d','#913f6c','#805019'];
+const entrances={normal,wagers,arenas,daily,elite};
 const swipe={it:'Scorri per cambiare sfida',en:'Swipe to change challenge',fr:'Balayez pour changer de défi',de:'Wischen zum Wechseln der Herausforderung',es:'Desliza para cambiar de desafío',zh:'滑动切换挑战'};
 const wrap=(i,n)=>(i%n+n)%n;
 
@@ -12,35 +17,24 @@ function surface(w,h){
  return a.getContext('2d');
 }
 
-// Paint on the masonry before projecting it. Every portal and its two standards
-// therefore stay at their actual position on the ring, even halfway round a turn.
-function sector(image,crest,tint,name){
- const c=surface(1000,460);
- c.drawImage(image,0,0,1000,460);
- c.font='bold 31px Georgia, serif';
- c.textAlign='center';c.fillStyle='#ffe2a8';
- c.fillText(name,500,253,285);
- for(const x of [246,754]){
-  c.save();c.translate(x,87);
-  c.fillStyle='#e6b765';c.fillRect(-67,-5,134,8);
-  c.beginPath();c.moveTo(-57,0);c.lineTo(57,0);c.lineTo(57,199);c.lineTo(0,242);c.lineTo(-57,199);c.closePath();
-  c.shadowColor='#020610';c.shadowBlur=13;c.shadowOffsetY=11;
-  c.fillStyle=tint;c.fill();c.shadowColor='transparent';
-  c.strokeStyle='#efca81';c.lineWidth=4;c.stroke();
-  c.clip();
-  c.save();c.translate(-38,70);c.scale(1.9,1.9);c.lineWidth=2;c.stroke(new Path2D(crest));c.restore();
-  const folds=c.createLinearGradient(-57,0,57,0);
-  ['#0006','#fff2','#0005','#fff1','#0004','#fff3','#0005'].forEach((v,i)=>folds.addColorStop(i/6,v));
-  c.fillStyle=folds;c.fillRect(-60,0,120,244);
-  c.restore();
- }
+// The architectural renders share a datum at the lip of the track.
+// Keep the recess behind the masonry and the contact shadow below its steps.
+function entrance(image){
+ const c=surface(600,480);
+ c.shadowColor='#070814ef';c.shadowOffsetX=22;c.shadowOffsetY=-10;c.shadowBlur=35;
+ c.drawImage(image,40,0,520,480);
+ c.shadowColor='transparent';
+ const shade=c.createRadialGradient(0,0,0,0,0,1);
+ shade.addColorStop(0,'#120e11ee');shade.addColorStop(.71,'#17121bd4');shade.addColorStop(1,'#17101900');
+ c.save();c.translate(300,448);c.scale(292,32);c.fillStyle=shade;c.fillRect(-1,-1,2,2);c.restore();
+ c.drawImage(image,40,0,520,480);
  return c.canvas;
 }
 
-function renderer(canvas,stands,track,modes,crests,t){
+function renderer(canvas,stands,track,modes,crests,images){
  const ctx=canvas.getContext('2d');
  const n=modes.length,arc=2*Math.PI/n;
- const gates=modes.map((id,i)=>sector(stands,crests[id],colors[i],t[id]));
+ const gates=images.map(entrance);
  const plane=surface(1200,1200);
  const source=surface(1200,1200);
  source.drawImage(track,0,0,1200,1200);
@@ -51,10 +45,28 @@ function renderer(canvas,stands,track,modes,crests,t){
   source.translate(0,-.7);source.lineWidth=2;source.strokeStyle='#ffd78d';source.stroke(new Path2D(crests[id]));
   source.restore();source.rotate(arc);
  }
+ const joint=Math.round(stands.height*.61);
+ let columns,previousWidth,previousHeight;
  return position=>{
   const w=canvas.width,h=canvas.height,mid=w/2;
   // Unit-radius bowl. The eye travels on a smaller concentric circle.
   const eye=.84,altitude=.71,focal=Math.max(h*.59,w*.41),horizon=.215*h;
+  // Recompute the viewing rays only on resize. All three radii share
+  // a sightline and both rows of seating meet at the same gallery.
+  if(w!==previousWidth||h!==previousHeight){
+   previousWidth=w;previousHeight=h;
+   columns=Array.from({length:w},(_,x)=>{
+    const ray=(x-mid)/focal;
+    const distance=r=>(eye+Math.sqrt(r*r+ray*ray*(r*r-eye*eye)))/(1+ray*ray);
+    const angle=d=>.5+Math.atan2(ray*d,d-eye)/arc;
+    const front=distance(1),aisle=distance(1.25),rim=distance(1.56);
+    const bottom=horizon+altitude*focal/front;
+    const bend=.082*h*ray*ray/(.63+ray*ray);
+    const split=horizon+(altitude-.284)*focal/aisle+.51*bend;
+    const top=horizon+(altitude-.757)*focal/rim+bend;
+    return {bottom,split,top,seats:angle(aisle),entry:angle(front),unit:focal/front/631};
+   });
+  }
   ctx.clearRect(0,0,w,h);
   plane.setTransform(1,0,0,1,600,600);plane.rotate(-position*arc);
   plane.drawImage(source.canvas,-600,-600);
@@ -64,14 +76,15 @@ function renderer(canvas,stands,track,modes,crests,t){
    const span=600*depth*w/focal;
    ctx.drawImage(plane.canvas,600-span/2,Math.min(1199,600*(1+eye-depth)),span,1,0,y,w,1);
   }
-  // Intersect each sightline with the circular perimeter.
   for(let x=0;x<w;x++){
-   const ray=(x-mid)/focal;
-   const depth=(eye+Math.sqrt(1+ray*ray*(1-eye*eye)))/(1+ray*ray);
-   const u=position+.5+Math.atan2(ray*depth,depth-eye)/arc;
-   const gate=gates[wrap(Math.floor(u),n)];
-   const scale=focal/depth;
-   ctx.drawImage(gate,Math.floor((u-Math.floor(u))*1000),0,1,460,x,horizon+(altitude-.59)*scale,1,.59*scale+2);
+   const {bottom,split,top,seats,entry,unit}=columns[x];
+   const column=wrap(position+seats,1)*(stands.width-1);
+   ctx.drawImage(stands,column,0,1,joint,x,top,1,split-top+1);
+   ctx.drawImage(stands,column,joint,1,stands.height-joint,x,split,1,bottom-split+2);
+   const u=position+entry,index=Math.floor(u);
+   const gate=gates[wrap(index,n)];
+   const sourceX=300+(u-index-.5)*810;
+   if(sourceX>=0&&sourceX<gate.width)ctx.drawImage(gate,sourceX,0,1,gate.height,x,bottom-429*unit,1,gate.height*unit);
   }
   canvas.parentElement.style.setProperty('--vista',String(wrap(position/n+.5,1)-.5));
  };
@@ -85,19 +98,21 @@ export default function ArenaOrbit({modes,mode,select,t,crests,status,paused}){
   let disposed=false;
   const el=canvas.current;
   const resize=()=>{
-   const ratio=Math.min(2,window.devicePixelRatio,1350/Math.max(1,el.clientHeight,el.clientWidth));
+   const ratio=Math.min(2,Math.max(1.25,window.devicePixelRatio),1350/Math.max(1,el.clientHeight,el.clientWidth));
    el.width=Math.max(1,Math.round(el.clientWidth*ratio));
    el.height=Math.max(1,Math.round(el.clientHeight*ratio));
    paint.current?.(position.current);
   };
   const observer=new ResizeObserver(resize);observer.observe(el);
-  const a=new Image(),b=new Image();a.src=wall;b.src=floor;
-  Promise.all([a.decode(),b.decode()]).then(()=>{
+  const load=async url=>{
+   const image=new Image();image.src=url;await image.decode();return image;
+  };
+  Promise.all([terraces,floor,...modes.map(id=>entrances[id])].map(load)).then(([stands,track,...images])=>{
    if(disposed)return;
-   paint.current=renderer(el,a,b,modes,crests,t);resize();
+   paint.current=renderer(el,stands,track,modes,crests,images);resize();
   }).catch(()=>{if(!disposed)el.hidden=true;});
   return ()=>{disposed=true;observer.disconnect();paint.current=null;};
- },[t.lang]);
+ },[modes,crests]);
  useEffect(()=>()=>{cancelAnimationFrame(frame.current);cancelAnimationFrame(motion.current);},[]);
  function move(next){
   position.current=next;paint.current?.(next);
