@@ -28,6 +28,26 @@ export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.p
 const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgrade','hangarUpgrade','shopUpgrade','shop','events','crypt','maps']);
 const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
+// The trial must also work when the city renderer never mounts its buttons.
+function TrialArenaAccess({words,title,level,open}){
+ const [notice,setNotice]=useState(false);
+ const maximum=level>=APPROVED_VILLAGE_TRACKS.arena.max;
+ const maxLabel=({es:'NV máx',fr:'Niv. max',zh:'满级'})[words.lang]||'LV max';
+ return <section className="arena-shortcut" style={{'--arena-valley':'url("'+cityPath.replace('helios-home.html','helios-valley.webp')+'")'}} aria-label={title} lang={words.lang}>
+  <button type="button" className="arena-plot" onClick={()=>open('arena')} aria-label={words.enter+' · '+title}>
+   <img alt="" src={cityPath.replace('helios-home.html','volumi/arena-'+level+'.webp')}/>
+  </button>
+  <div className="arena-commands">
+   <div role="status">{notice?words.max:''}</div>
+   <h2>{title}</h2>
+   <div className="arena-actions">
+    <button className="jade-key info" onClick={()=>open('arenaInfo')}>{words.info}</button>
+    <button className="jade-key enter" onClick={()=>open('arena')}>{words.enter}</button>
+    <button className="jade-key up" onClick={()=>maximum?setNotice(true):open('arenaUpgrade')}>{maximum?maxLabel:words.upgrade}</button>
+   </div>
+  </div>
+ </section>;
+}
 function ZainoHome({playerLevel,risorse,locale}){
  const t=hangarText(locale),kit=homeText(locale).kit;
  const [vista,setVista]=useState('assetto');
@@ -46,6 +66,13 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  // Keep the current room mounted beneath Dotazione, including unsaved inspection state.
  const [kit,setKit]=useState(false);
  const kitTrigger=useRef(null);
+ const [shortcut,setShortcut]=useState(false);
+ const [noScene,setNoScene]=useState(false);
+ const showShortcut=!!arenaTrial&&(noScene||shortcut);
+ function checkTrialScene(event){
+  const canvas=event.currentTarget.contentDocument?.getElementById('view');
+  try{setNoScene(!canvas?.getContext('webgl2'));}catch{setNoScene(true);}
+ }
  function toggleKit(){
   if(panel==='assetto'){close();return;}
   kitTrigger.current=document.querySelector('.helios-thread .collaudo2040-zaino');
@@ -121,9 +148,11 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
   {arenaTrial&&!panel&&!kit&&<div className="arena-trial">
    <span>{({it:'Prova Arena · Migliorie istantanee',en:'Arena trial · Instant upgrades',de:'Arena-Test · Sofortausbau',es:'Prueba de Arena · Mejora inmediata',fr:'Essai Arène · Améliorations immédiates',zh:'竞技场试玩 · 即时升级'})[words.lang]}</span>
-   <button type="button" onClick={()=>location.reload()}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
+   {!noScene&&<button type="button" aria-expanded={shortcut} onClick={()=>setShortcut(v=>!v)}>{shortcut?words.back:words.name}</button>}
+   <button type="button" className="trial-reset" onClick={()=>location.reload()}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
-  {!onExitCrypt&&<iframe ref={frame} inert={!!panel||!!collaudo.active||kit} data-away={!!panel||!!collaudo.active} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>}
+  {showShortcut&&!panel&&!kit&&<TrialArenaAccess words={words} title={arenaTitle} level={view.arenaLevel} open={setPanel}/>}
+  {!onExitCrypt&&<iframe ref={frame} onLoad={arenaTrial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
