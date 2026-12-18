@@ -112,13 +112,36 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  useEffect(()=>{sendVillageState();},[inventory,now,locale]);
  const openCampaign=()=>{setTerritoryOrder(null);setPanel('campaign');};
  function close(){if(onExitCrypt){onExitCrypt();return;}setPanel(null);frame.current?.contentWindow?.postMessage({type:'eclissi:close-building'},window.location.origin);}
- useEffect(()=>{const receive=event=>{
+ useEffect(()=>{
+  let photo,entry=0;
+  function workshopPhoto(){
+   if(!photo){
+    photo=new Image();
+    photo.src=new URL('./officina.webp',import.meta.url).href;
+   }
+   return photo;
+  }
+  const receive=async event=>{
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow)return;
+  if(event.data?.type==='eclissi:hangar-selection'){
+   entry++;
+   if(event.data.selected&&!arenaTrial)workshopPhoto();
+   return;
+  }
   if(event.data?.type==='eclissi:village-ready'){sendVillageState();return;}
   if(event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
   if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
+  const request=++entry;
+  if(event.data.building==='hangar'){
+   // Keep the selected exterior visible until the actual door texture is ready.
+   try{await workshopPhoto().decode();}
+   catch{photo=null;return;}
+   const city=frame.current;
+   if(request!==entry||!city||city.inert||!city.contentDocument?.querySelector('[data-edificio-home="hangar"][aria-pressed="true"]'))return;
+   city.contentDocument.getElementById('overview')?.click();
+  }
   setPanel(event.data.building);
- };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
+ };window.addEventListener('message',receive);return()=>{entry++;window.removeEventListener('message',receive);};},[]);
  // Give each immersive room a single Back step, below any Helios consultation.
  const workshop=useRef(null);
  useEffect(()=>{
