@@ -10,7 +10,8 @@
 .arena-view canvas,.arena-view::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .arena-view::after{content:"";background:linear-gradient(#0315279c,transparent 14%,transparent 65%,#03111eee 92%),radial-gradient(ellipse at 50% 41%,transparent 40%,#010b1885 91%),radial-gradient(ellipse at 14% 18%,#ffdf9d82,transparent 30%),linear-gradient(58deg,transparent 49%,#ffeab220 56%,transparent 59%),linear-gradient(152deg,transparent 56%,#10163640 57%,#0b132c54 60%,transparent 61%,transparent 64%,#131a355e 65%,#10173473 75%,transparent 76%)}
 .arena-view:focus-visible{outline:3px solid #ffe6af;outline-offset:-5px}
-.arena-view span{position:absolute;left:0;top:max(58px,11%);width:100%;text-align:center;color:white;font:600 clamp(12px,2.1cqh,16px) system-ui;text-shadow:0 1px 3px #000,0 1px 6px #000;z-index:1;animation:arena-help 5s both}
+.arena-view span{pointer-events:none;position:absolute;left:0;top:max(58px,11%);width:100%;text-align:center;color:white;font:600 clamp(12px,2.1cqh,16px) system-ui;text-shadow:0 1px 3px #000,0 1px 6px #000;z-index:1;animation:arena-help 7s both}
+.arena-view span::after{content:"";display:block;margin:6px auto;width:72px;height:12px;background:#ffe5a9;filter:drop-shadow(0 1px 2px #000);clip-path:polygon(0 50%,12% 0,12% 37%,88% 37%,88% 0,100% 50%,88% 100%,88% 63%,12% 63%,12% 100%)}
 @keyframes arena-help{0%,66%{opacity:1}100%{opacity:0}}
 .arena-rostrum{position:absolute;inset:auto 0 0;z-index:2;text-align:center;padding:0 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#041320ab 48%,#07131d 100%);text-shadow:0 2px 4px #000,0 0 9px #000;pointer-events:none}
 .arena-title{font-weight:bold;font-size:clamp(14px,2.4cqh,19px);color:#ffe5a7}

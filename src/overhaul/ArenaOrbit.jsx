@@ -13,7 +13,7 @@ import elite from './arena-aerie.webp';
 import floor from './arena-track.webp';
 
 const entrances={normal,wagers,arenas,daily,elite};
-const swipe={it:'Scorri per cambiare sfida',en:'Swipe to change challenge',fr:'Balayez pour changer de défi',de:'Wischen zum Wechseln der Herausforderung',es:'Desliza para cambiar de desafío',zh:'滑动切换挑战'};
+const swipe={it:'Scorri a sinistra o a destra',en:'Swipe left or right',fr:'Balayez à gauche ou à droite',de:'Nach links oder rechts wischen',es:'Desliza a izquierda o derecha',zh:'向左或向右滑动'};
 const wrap=(i,n)=>(i%n+n)%n;
 
 function surface(w,h){
@@ -158,12 +158,12 @@ export default function ArenaOrbit({upperGallery,modes,mode,select,t,crests,stat
   }
  }
  return <div className="arena-view" role="slider" tabIndex={0} inert={paused}
-  aria-label={t.modes} aria-valuemin={1} aria-valuemax={n} aria-valuenow={modes.indexOf(mode)+1}
+  aria-label={t.modes} aria-description={swipe[t.lang]} aria-valuemin={1} aria-valuemax={n} aria-valuenow={modes.indexOf(mode)+1}
   aria-valuetext={t[mode]+' · '+status} onKeyDown={keys}
   onPointerDown={begin} onPointerMove={slide} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
   style={{'--valley':'url("'+import.meta.env.BASE_URL+'world2475/scripts/overhaul/helios-valley.webp")'}}>
   <div className="arena-horizon" aria-hidden="true"><i/><i/><i/></div>
   <canvas ref={canvas} aria-hidden="true"/>
-  <span>{swipe[t.lang]}</span>
+  <span aria-hidden="true">{swipe[t.lang]}</span>
  </div>;
 }
