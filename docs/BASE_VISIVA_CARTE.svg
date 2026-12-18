@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="650" height="975" viewBox="0 0 650 975" role="img" aria-labelledby="title description">
+<title id="title">Base full-bleed riutilizzabile per tutte le carte</title><desc id="description">Livelli separati per scena, soggetto, luce e punti fissi del testo. La maschera opaca attivabile serve solo a verificare la rarità senza vedere il soggetto.</desc>
+<defs><clipPath id="sagoma"><rect width="650" height="975" rx="27"/></clipPath><linearGradient id="spazio" x2="0" y2="1"><stop stop-color="#1b3043"/><stop offset=".56" stop-color="#263b4d"/><stop offset="1" stop-color="#101c2a"/></linearGradient></defs>
+<g clip-path="url(#sagoma)">
+<g id="01-scena-intera"><rect width="650" height="975" fill="url(#spazio)"/><!-- Inserire qui l'illustrazione che copre tutta la sagoma. Per un editor a livelli, separare sfondo e terreno, non usare questo gradiente nella carta. --></g>
+<g id="02-soggetto"><!-- Solo con artwork nativamente a livelli: preservare silhouette, identità, materiali e leggibilità. --></g>
+<g id="03-luce-e-riflessi"><!-- Disegnarli nella scena o su livelli con maschere legate alla geometria. Non applicare un filtro globale: luce e riflessi attraversano i piani della scena. --></g>
+<g id="04-maschera-collaudo" style="display:none"><path d="M75 240 Q325 163 575 240 V715 Q325 765 75 715 Z" fill="#121924"/><text x="325" y="470" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="21">Soggetto coperto · verifica la scena</text></g>
+<g id="05-guide-non-esportare" font-family="sans-serif" font-size="17" fill="#dee8ff" text-anchor="middle" pointer-events="none">
+<path d="M29 131H621M29 742H621" stroke="#77a7ca" stroke-dasharray="6 6" opacity=".8"/>
+<path d="M75 240 Q325 163 575 240 V715 Q325 765 75 715 Z" fill="none" stroke="#86bda9" stroke-dasharray="7 7"/>
+<text x="325" y="183">ARIA E SFONDO · luce, scala, profondità</text>
+<text x="325" y="478">SILHOUETTE · area indicativa, non un ritaglio</text>
+<text x="325" y="704">TERRENO · riflessi e materia fino al bordo</text>
+</g>
+<g id="06-ancoraggi-fissi-non-esportare" font-family="sans-serif" font-size="16" fill="#f3e5c4" pointer-events="none">
+<g fill="none" stroke="#efcb7d"><circle cx="57.5" cy="47.5" r="13"/><circle cx="589" cy="47" r="13"/><path d="M317 106h16m-8-8v16M317 777h16m-8-8v16M317 825h16m-8-8v16M317 855h16m-8-8v16M240 896h16m-8-8v16M394 896h16m-8-8v16M317 943h16m-8-8v16"/></g>
+<text x="98" y="48">CATEGORIA</text><text x="325" y="99" text-anchor="middle">NOME</text>
+<text x="325" y="769" text-anchor="middle">VALORE PRINCIPALE</text><text x="325" y="817" text-anchor="middle">EFFETTO</text><text x="325" y="848" text-anchor="middle">ECCEZIONE</text>
+<text x="248" y="889" text-anchor="middle">COSTO</text><text x="402" y="889" text-anchor="middle">DURATA</text><text x="325" y="936" text-anchor="middle">RARITÀ</text>
+</g></g></svg>
