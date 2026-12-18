@@ -1,3 +1,4 @@
+import ArenaOrbit from './ArenaOrbit.jsx';
 import {arenaTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import Fleet3DModelSlot from '../Fleet3DModelSlot.jsx';
@@ -438,9 +439,7 @@ const crests={
  daily:'M20 2v5M20 33v5M2 20h5M33 20h5M7 7l4 4M29 29l4 4M33 7l-4 4M7 33l4-4M20 11a9 9 0 1 0 .01 0M20 15v6l4 2',
  elite:'M10 5h20v8q0 11-10 13-10-2-10-13zM10 9H4q0 12 10 12M30 9h6q0 12-10 12M20 26v8M11 35h18'
 };
-function Crest({mode}){
- return <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"><path d={crests[mode]}/></svg>;
-}
+const arenaModes=Object.keys(APPROVED_ARENA_MODE_RULES);
 
 export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
  const t=arenaText(locale),copy=previews[t.lang];
@@ -449,33 +448,25 @@ export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
  const unlocked=view.arenaModes.includes(mode),playable=unlocked&&typeof modeActions[mode]==='function';
  const level=APPROVED_ARENA_MODE_RULES[mode].requiresLevel;
  const status=!unlocked?t.locked+' · '+t.name+' '+level:!playable?t.offline:mode==='normal'?copy[0]:mode==='wagers'?copy[2]:'';
- const dialog=useRef(null),trigger=useRef(null);
+ const dialog=useRef(null),trigger=useRef(null),press=useRef(null);
  useEffect(()=>{
   const el=dialog.current;
   if(page){trigger.current=document.activeElement;el.show();el.querySelector("button").focus({preventScroll:true});el.scrollTop=0;}
   else if(el.open){el.close();trigger.current?.focus({preventScroll:true});}
  },[page]);
  return <section className="arena-room" aria-label={t.name} data-mode={mode}>
-  <div className="arena-view" aria-hidden="true">
-   <div className="arena-stands"/>
-   <div className="arena-platform"/>
-   <div className="arena-projection" key={mode}><Crest mode={mode}/></div>
-  </div>
+  <ArenaOrbit modes={arenaModes} mode={mode} select={select} crests={crests} t={t} status={status} paused={!!page}/>
   <div className="arena-rostrum" inert={!!page}>
    <div className="arena-rank" aria-hidden="true">{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><i key={label} data-lit={i<view.arenaLevel}/>)}</div>
    <div className="arena-title">{t.name} · {t.level} {view.arenaLevel}/{APPROVED_VILLAGE_TRACKS.arena.max}</div>
-   <nav aria-label={t.modes}>
-    {Object.entries(APPROVED_ARENA_MODE_RULES).map(([id,rule])=>{
-     const locked=!view.arenaModes.includes(id);
-     return <button key={id} type="button" title={t[id]} aria-label={t[id]+(locked?' · '+t.locked+' · '+t.level+' '+rule.requiresLevel:'')}
-      aria-pressed={mode===id} data-mode={id} onClick={()=>select(id)}>
-      <Crest mode={id}/>
-      {locked&&<svg className="arena-lock" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V6a4 4 0 0 1 8 0v2" stroke="currentColor" strokeWidth="2" fill="none"/><rect x="2" y="8" width="12" height="9" rx="2" fill="currentColor"/></svg>}
-     </button>
-    })}
-   </nav>
    <div aria-live="polite" aria-atomic="true"><h2>{t[mode]}</h2><div className="arena-status">{status}</div></div>
-   <div className="arena-actions">
+   <div className="arena-actions"
+    onPointerDownCapture={e=>{press.current={x:e.clientX,y:e.clientY};}}
+    onPointerMoveCapture={e=>{
+     const p=press.current;
+     if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>10)p.moved=true;
+    }}
+    onClickCapture={e=>{if(e.detail&&press.current?.moved)e.stopPropagation();press.current=null;}}>
     <button type="button" className="jade-key" onClick={()=>show('rules')}>{t.info}</button>
     <button type="button" className="jade-key" disabled={!playable} onClick={()=>{if(playable)modeActions[mode]();}}>{t.enter}</button>
     <button type="button" className="jade-key" onClick={()=>show('upgrade')}>{view.arenaLevel===APPROVED_VILLAGE_TRACKS.arena.max?t.max:t.upgrade}</button>

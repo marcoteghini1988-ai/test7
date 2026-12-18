@@ -4,24 +4,19 @@
 .approved-village-panel:has(.arena-room)>.approved-village-panel-head button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:0;color:#ffe4ad;background:#101b20db;box-shadow:0 2px 5px #0006}
 .approved-village-panel:has(.arena-room)>.helios-tools{position:absolute;right:0;top:6px;z-index:2;max-width:calc(100% - 62px);text-shadow:0 1px 3px black}
 .arena-room{position:absolute;inset:0;container-type:size;overflow:hidden;isolation:isolate;color:#fff2d1;font-family:Georgia,serif}
-.arena-room::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#031527af,transparent 14%,transparent 54%,#07141e 89%),radial-gradient(ellipse at 50% 43%,transparent 36%,#010b18b3 95%)}
-.arena-view{position:absolute;left:50%;top:42%;width:max(102cqw,86cqh);aspect-ratio:1;transform:translate(-50%,-54.5%)}
-.arena-stands,.arena-platform{position:absolute;inset:0;background:center/cover no-repeat;transform-origin:50% 55%}
-.arena-stands{background-image:url(./arena-tribune.webp);animation:arena-walk .95s ease-out both}
-.arena-stands::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 15%,#ffe2a094,transparent 25%),linear-gradient(57deg,transparent 43%,#ffdc931a 49%,transparent 54%);mix-blend-mode:screen}
-.arena-platform{background-image:url(./arena-pedana.webp);animation:arena-walk .95s ease-out both;--start:.69}
-.arena-projection{position:absolute;top:54.5%;left:50%;width:13%;transform:translate(-50%,-112%);color:#afffff;filter:drop-shadow(0 1px 3px #021521) drop-shadow(0 0 6px #08f9ff);animation:arena-signal .48s ease-out both;transform-origin:bottom}
-.arena-projection::after{content:"";position:absolute;inset:-13% -20% -12%;background:linear-gradient(transparent,#22ebff60);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%);z-index:-1}
-.arena-projection svg{display:block;width:100%;fill:#07525785}
-.arena-rostrum{position:absolute;inset:auto 0 0;z-index:2;text-align:center;padding:0 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#041320db 34%,#07131d 100%);text-shadow:0 2px 4px #000,0 0 9px #000}
-.arena-title{font-weight:bold;font-size:clamp(14px,2.4cqh,19px);color:#ffe5a7;margin-bottom:9px}
-.arena-rostrum nav,.arena-actions{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.6cqw,16px)}
-.arena-rostrum nav{background:linear-gradient(transparent 48%,#b48a49 50%,transparent 52%) center/ min(77%,310px) 100% no-repeat}
-.arena-rostrum nav button{border:2px solid #aa884c;border-radius:50%;width:clamp(44px,8cqh,58px);aspect-ratio:1;position:relative;color:#fcd894;background:radial-gradient(#24404a,#081019);padding:8px;box-shadow:0 4px 0 #4d371c,0 7px 8px #0009,inset 0 0 0 2px #0007}
-.arena-rostrum nav button[aria-pressed=true]{color:#d2fffc;background:radial-gradient(#199a91,#033133);border-color:#ffe09b;box-shadow:0 0 12px #5ffff9b0,0 4px 0 #675028}
-.arena-rostrum nav svg{display:block;width:100%}
-.arena-rostrum nav .arena-lock{position:absolute;width:16px;bottom:-3px;right:-3px;color:#f7d498;background:#081423;border-radius:4px}
-.arena-rostrum h2{font-size:clamp(18px,3.4cqh,26px);margin:10px 0 2px}
+.arena-view{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none;background-color:#162532;background-size:cover}
+.arena-horizon{--period:max(103cqh,88cqw);position:absolute;left:50%;top:0;display:flex;width:calc(3 * var(--period));height:50%;transform:translateX(calc(-50% - var(--period) * var(--vista,0)))}
+.arena-horizon i{flex:0 0 var(--period);height:100%;background:var(--valley) center top/100% auto no-repeat;padding-right:calc(.22 * var(--period));margin-right:calc(-.22 * var(--period));box-sizing:content-box;mask-image:linear-gradient(to right,transparent,#000 18%)}
+.arena-view:active{cursor:grabbing}
+.arena-view canvas,.arena-view::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arena-view::after{content:"";background:linear-gradient(#0315279c,transparent 14%,transparent 65%,#03111eee 92%),radial-gradient(ellipse at 50% 41%,transparent 40%,#010b1885 91%),radial-gradient(ellipse at 14% 18%,#ffdf9d82,transparent 30%),linear-gradient(58deg,transparent 49%,#ffeab220 56%,transparent 59%),linear-gradient(152deg,transparent 56%,#10163640 57%,#0b132c54 60%,transparent 61%,transparent 64%,#131a355e 65%,#10173473 75%,transparent 76%)}
+.arena-view:focus-visible{outline:3px solid #ffe6af;outline-offset:-5px}
+.arena-view span{position:absolute;left:0;top:max(58px,11%);width:100%;text-align:center;color:white;font:600 clamp(12px,2.1cqh,16px) system-ui;text-shadow:0 1px 3px #000,0 1px 6px #000;z-index:1;animation:arena-help 5s both}
+@keyframes arena-help{0%,66%{opacity:1}100%{opacity:0}}
+.arena-rostrum{position:absolute;inset:auto 0 0;z-index:2;text-align:center;padding:0 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#041320ab 48%,#07131d 100%);text-shadow:0 2px 4px #000,0 0 9px #000;pointer-events:none}
+.arena-title{font-weight:bold;font-size:clamp(14px,2.4cqh,19px);color:#ffe5a7}
+.arena-actions{display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.arena-rostrum h2{font-size:clamp(18px,3.4cqh,26px);margin:2px 0}
 .arena-status{font:600 clamp(12px,2cqh,15px)/1.2 system-ui;color:#bfede6;min-height:1.2em;margin-bottom:6px}
 .arena-room button:focus-visible{outline:3px solid white;outline-offset:2px}
 .arena-actions{gap:7px;max-width:466px;margin:auto}
@@ -32,10 +27,8 @@
 .arena-room dialog button{display:block}
 .arena-room dialog :is(h3,h4,p){margin:8px 0}
 .arena-room dialog ul{margin:0;padding-left:20px}
-@keyframes arena-walk{from{transform:scale(var(--start,.84)) translateY(-4%)}}
-@keyframes arena-signal{from{opacity:0;scale:.4 .04}}
 @media(prefers-reduced-motion:reduce){.arena-room *{animation:none}}
-@container (height < 510px){.arena-view{top:34%}.arena-title{margin:0 0 3px}.arena-rostrum h2{margin:4px 0 0}.arena-rostrum{padding-bottom:1px}}
+@container (height < 510px){.arena-title{margin:0 0 3px}.arena-rostrum h2{margin:4px 0 0}.arena-rostrum{padding-bottom:1px}}
 
 :is(.arena-room,.arena-shortcut) button.jade-key,.arena-room dialog button,.approved-village-panel .arena-upgrade button{
  min-height:46px;min-width:44px;border-radius:26px;padding:8px 16px;color:#fff4d7;border:2px solid #ddb878;
