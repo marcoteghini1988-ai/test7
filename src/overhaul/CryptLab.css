@@ -23,13 +23,16 @@
 .crypt-access button:first-child{position:relative;background:none;padding:0;border:0;width:min(82vw,60vh)}
 .crypt-access img{display:block;width:100%}
 .crypt-cpu{container-type:size;perspective:108cqw;overflow:hidden;background:linear-gradient(#342926,#534332 65%,#29231f)}
+/* Move the entire 3D ring along the viewing axis independently of its rotation. */
 .crypt-cpu>div{height:100%;transform-style:preserve-3d}
+.crypt-cpu[data-focus=false]>div{translate:0 0 -40cqw}
+.crypt-lab[data-style=B] .crypt-cpu[data-focus=false]>div{translate:0 0 -70cqw}
 .crypt-cpu figure{position:absolute;inset:0;margin:0;backface-visibility:hidden;background:linear-gradient(#181b21,transparent 33%,#190f0a88 60%,#3c3328 70%,#0c0e12),repeating-linear-gradient(90deg,#756457 0%,#443d36 9.8%,#c1a568 10%);box-shadow:inset 0 0 0 3cqw #897154}
 .crypt-cpu figure:before{content:"";position:absolute;inset:20% 11% 32%;border-radius:50% 50% 0 0;border:3cqw solid #9c8664;background:linear-gradient(100deg,#221f1c,#5e4d40,#352d29);box-shadow:0 0 0 1cqw #d9b277,inset 0 0 5cqw #0b0707}
 .crypt-lab[data-style=B] .crypt-cpu figure:before{border-radius:0;inset:23% 16% 34%;border-color:#514d4b}
 .crypt-cpu figure:after{content:"";position:absolute;inset:61% 13% 27%;border-radius:50%;background:#241e19;border:1cqw solid #956e42;box-shadow:0 2cqh #45372a,0 3cqh #d5ae68,0 6cqh #342c28}
 .crypt-cpu figure[data-fixed=false]:after{clip-path:polygon(0 0,28% 35%,47% 0,61% 82%,77% 50%,100% 100%,0 100%)}
-.crypt-cpu b{position:absolute;top:28%;width:100%;text-align:center;font-size:4cqh}
+.crypt-cpu b{position:absolute;left:0;top:28%;width:100%;text-align:center;font-size:4cqh}
 .crypt-cpu img{position:absolute;inset:33% 14% auto;width:72%;height:33%;object-fit:contain;z-index:1}
 .crypt-cpu[data-focus=true] img{transform:scale(1.32)}
 @media(max-height:660px){.crypt-direction{top:47px}.crypt-lab footer{font-size:12px;padding-bottom:4px}.crypt-lab footer small{font-size:10px}}

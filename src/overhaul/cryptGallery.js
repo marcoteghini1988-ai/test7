@@ -229,12 +229,16 @@ export function gallery(canvas,ring,initial,fail){
    zoom+=(current.zoom-zoom)*.24;dirty=true;
   }else zoom=current.zoom;
   hall.rotation.y=position*step;
-  const distance=(ring?1.6:-2.55)-zoom*(ring?4.6:3.1);
-  camera.position.set(0,(ring?5.15:3.25)-zoom*(ring?2:.5),distance);
-  camera.lookAt(0,(ring?3.35:3.38)-zoom*.65,z);
+  // Pull the eye back across the floor. Keep the original inspection pose.
+  const eyeZ=T.MathUtils.lerp(ring?6.4:1.35,ring?-3:-5.65,zoom);
+  const eyeY=T.MathUtils.lerp(ring?5.6:3.8,ring?3.15:2.75,zoom);
+  const targetY=T.MathUtils.lerp(ring?2.9:2.85,ring?2.7:2.73,zoom);
+  camera.position.set(0,eyeY,eyeZ);
+  camera.lookAt(0,targetY,z);
   bays.forEach((unit,i)=>{
    const st=stations[i],ready=st.restored;
-   const active=Math.abs(((i-position)%10+15)%10-5)<1.85;
+   // Keep the adjacent arches visible at the wider resting angle.
+   const active=Math.abs(((i-position)%10+15)%10-5)<(eyeZ>0?2.35:1.85);
    unit.bay.visible=active;unit.ready.visible=ready;unit.shade.visible=st.motherPlaced;
    const repair=st.job?1-st.remainingMs/(st.job.readyAt-st.job.startedAt):0;
    unit.pod.visible=ready||repair>0;unit.pod.position.y=ready?0:-1.36*(1-repair);
