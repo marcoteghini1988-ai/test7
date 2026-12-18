@@ -3,7 +3,7 @@ import {arenaTrial,shopTrial,resetShopTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
 import React,{useEffect,useRef,useState} from 'react';
-import {VillageUpgradeControl,ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedShopVillagePanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
+import {VillageUpgradeControl,ApprovedAssettoPanel,ApprovedHangarPanel,ApprovedArenaPanel,ApprovedMachineAlbum,ApprovedDailyMissionsPanel,useApprovedVillageInventory} from './VillagePanels.jsx';
 import {APPROVED_VILLAGE_TRACKS,approvedMapArchive,approvedPlayerProgressView,APPROVED_REPAIR_UNIT_CAP} from './villageProgression.js';
 import {APPROVED_MAP_REQUIRED_FRAGMENTS,approvedCompletedMapDetails,approvedTerritoryDiary} from './campaignTreasures.js';
 import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
@@ -61,7 +61,7 @@ function ZainoHome({playerLevel,risorse,locale}){
   {vista==='risorse'&&risorse}
  </section>;
 }
-export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop,cityBattles,onCityBattle,citySuspended=false,outsideBattle=false}){
+export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,cityBattles,onCityBattle,citySuspended=false,outsideBattle=false}){
  const frame=useRef(null),[panel,setPanel]=useState(onExitCrypt?'crypt':null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,view,now}=useApprovedVillageInventory();
  const collaudo=useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended:citySuspended});
  // Keep the current room mounted beneath Dotazione, including unsaved inspection state.
@@ -97,13 +97,13 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  useEffect(()=>{recoverPending();},[]);
  const words=arenaText(locale);
  const shopCopy=shopTrial&&shopWords(words.lang);
- const inMarket=shopTrial&&panel==='shop';
+ const inMarket=panel==='shop';
  const shopTitle=words.shop+' · '+words.level+' '+view.shopLevel+'/'+APPROVED_VILLAGE_TRACKS.shop.max;
  const arenaTitle=words.name+' · '+words.level+' '+view.arenaLevel+'/'+APPROVED_VILLAGE_TRACKS.arena.max;
  const upgradeTrack=({hangarUpgrade:'hangar',shopUpgrade:'shop'})[panel];
  const bayText=hangarText(locale),hud=homeText(locale);
  const repairLabel=bayText.units+' · '+repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+'+repair.bonus+')':'');
- const arenaPanel=!!shopTrial||!!upgradeTrack||['arena','arenaInfo','arenaUpgrade','assetto','hangar'].includes(panel);
+ const arenaPanel=inMarket||!!shopTrial||!!upgradeTrack||['arena','arenaInfo','arenaUpgrade','assetto','hangar'].includes(panel);
  const heading=shopTrial&&panel==='shopInfo'?words.info+' · '+words.shop:inMarket?words.shop:upgradeTrack?words.upgrade+' · '+words[upgradeTrack]:({assetto:hud.kit,hangar:words.hangar,arena:words.name,arenaInfo:words.infoTitle,arenaUpgrade:words.upgradeTitle})[panel]||labels[panel];
  // A new iframe URL would reset the selected building. Live copy travels with village state.
  const initialLocale=useRef(locale);
@@ -128,6 +128,11 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   }
   const receive=async event=>{
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow)return;
+  if(event.data?.type==='eclissi:shop-selection'){
+   entry++;
+   if(event.data.selected&&!trial)marketPhoto();
+   return;
+  }
   if(event.data?.type==='eclissi:hangar-selection'){
    entry++;
    if(event.data.selected&&!arenaTrial)workshopPhoto();
@@ -138,7 +143,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   if(shopTrial?!['shop','shopUpgrade','shopInfo'].includes(event.data.building):!allowed.has(event.data.building))return;
   if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
   const request=++entry;
-  if(shopTrial&&event.data.building==='shop'){
+  if(event.data.building==='shop'){
    await prepareMarket();
    if(request!==entry||frame.current?.inert)return;
   }
@@ -154,17 +159,21 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  };window.addEventListener('message',receive);return()=>{entry++;window.removeEventListener('message',receive);};},[]);
  // Give each immersive room a single Back step, below any Helios consultation.
  const marketImage=useRef(null);
+ function marketPhoto(){
+  if(!marketImage.current){
+   const img=new Image();
+   marketImage.current=img;
+   img.src=shopBackdrop;
+  }
+  return marketImage.current;
+ }
  async function prepareMarket(){
-  const img=marketImage.current;
-  if(!img)return;
+  const img=marketPhoto();
   if(img.complete&&!img.naturalWidth)img.src=shopBackdrop;
   try{await img.decode?.()}catch{/* Retain access to the counter on a failed image request. */}
  }
  useEffect(()=>{
-  if(!shopTrial)return;
-  const img=new Image();
-  marketImage.current=img;
-  img.src=shopBackdrop;
+  if(shopTrial)marketPhoto();
  },[]);
  const workshop=useRef(null);
  useEffect(()=>{
@@ -182,14 +191,14 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  }
  const wallet=<div className="helios-tools"><Wallet inventory={inventory} specialCurrency={progress.specialCurrency}/></div>;
  const place=shopTrial&&['shopInfo','shopUpgrade'].includes(panel)?<ShopLesson key={panel} info={panel==='shopInfo'} words={words} level={effectiveLevel}/>:
-  inMarket?<ShopTrialRoom words={words} restoration={crypt.stations.find(s=>!s.restored&&!s.job)}/>:
+  inMarket?<ShopTrialRoom words={words}/>:
   panel==='arenaUpgrade'?<VillageUpgradeControl track="arena" playerLevel={effectiveLevel} locale={locale}/>:
   upgradeTrack?<VillageUpgradeControl track={upgradeTrack} playerLevel={effectiveLevel} locale={locale}/>:panel==='arenaInfo'?<section aria-label={words.modes}>
    <h2>{arenaTitle}</h2>
    <p>{words.description}</p>
    <ol>{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><li key={label}>{words.level} {i+1} · {words.levels[i]||label}{i+1===view.arenaLevel?' · '+words.current:''}</li>)}</ol>
   </section>:
-  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
+  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} modeActions={modeActions}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  const exterior=!trial&&!panel&&!kit&&!collaudo.inside&&!citySuspended;
@@ -217,7 +226,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
      </svg>
     </button>:<><b>{heading}</b><button onClick={close} aria-label={arenaPanel?words.returnVillage:"Torna al villaggio"}>{arenaPanel?words.close:"Chiudi"}</button></>}</div>
    {!inMarket&&panel!=='arena'&&wallet}
-   <div className="approved-village-panel-scroll">{place}{!shopTrial&&panel==='shop'&&<button onClick={onOpenShop}>Apri negozio</button>}</div>
+   <div className="approved-village-panel-scroll">{place}</div>
    </div>}
   </div>}
   {kit&&<div className="thread-interior thread-kit">

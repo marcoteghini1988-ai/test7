@@ -144,7 +144,10 @@ test('Approved village is mounted by real App Home and same-origin bridge connec
  assert.match(bridge,/building:button\.classList\.contains\('up'\)\?'arenaUpgrade':'arenaInfo'/);
  assert.match(home,/event.origin!==window.location.origin/);
  assert.match(home,/event.source!==frame.current\?\.contentWindow/);
- assert.match(home,/ApprovedAssettoPanel/);assert.match(home,/ApprovedShopVillagePanel/);assert.match(home,/ApprovedHangarPanel/);
+ assert.match(home,/ApprovedAssettoPanel/);assert.match(home,/const inMarket=panel==='shop'/);
+ assert.match(home,/inMarket[?]<ShopTrialRoom words=/);
+ assert.doesNotMatch(home,/ApprovedShopVillagePanel/);
+ assert.match(home,/ApprovedHangarPanel/);
  assert.doesNotMatch(home,/exploration-avatar|roadRoute/);
  assert.match(bridge,/eclissi:open-building/);assert.match(bridge,/event.source!==window.parent/);
 });
@@ -1033,4 +1036,26 @@ test('A Shop 4 il banco è il prossimo servizio e non viene acquistato senza pre
  assert.equal(approvedVillageUpgradeOffer(saved,'shop',99).reason,'balance_pending');
  assert.equal(startApprovedVillageUpgrade(saved,'shop',99).ok,false);
  assert.equal(approvedBuildingUpgradeMinutes(5),1440);
+});
+
+test('Home market saves a paid draw once and retains its reveal state through unrelated inventory writes',()=>{
+ const store=storage();
+ const inv=writeFleetInventory({...createFleetInventory(),credits:4000},store);
+ assert.equal(inv.market,undefined);
+ const id='shop-pack-mixed-common';
+ const draw=purchaseApprovedShopPack(inv,id,'Rara',()=>.4);
+ assert.ok(draw.ok);
+ const pack={id,stage:'cards',cards:draw.cards.map(id=>({id,fresh:false})),turned:[1,4]};
+ const paid=writeFleetInventory({...draw.inventory,market:{revision:1,pack}},store);
+ assert.equal(paid.credits,inv.credits-APPROVED_SHOP_PACKS.find(p=>p.id===id).price);
+ writeFleetInventory({...readFleetInventory(store),minerals:7},store);
+ const resumed=readFleetInventory(store);
+ assert.deepEqual(resumed.market.pack,pack);
+ assert.deepEqual(resumed.owned,paid.owned);
+ assert.equal(resumed.credits,paid.credits);
+ assert.equal(quoteApprovedShopPack(resumed,id,'Rara').ok,false);
+ const broken=writeFleetInventory({...resumed,market:{revision:2,pack:{...pack,cards:[]}}},store);
+ assert.equal(broken.market.pack,null);
+ assert.deepEqual(broken.owned,paid.owned);
+ assert.equal(broken.credits,paid.credits);
 });

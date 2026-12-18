@@ -45,6 +45,21 @@ export function normalizeFleetInventory(value){
  }
  if(migratedFusion)owned[FUSION_CARD_ID]=Math.min(2,(owned[FUSION_CARD_ID]||0)+migratedFusion);
  const candidate={...starter,owned,retiredOwned};
+ // Optional presentation cursor, never an entitlement. The inventory already
+ // contains the draw. Keep it in the same atomic write through unrelated saves.
+ if(Number.isSafeInteger(value.market?.revision)&&value.market.revision>0){
+  const {revision,pack}=value.market;
+  candidate.market={revision,pack:null};
+  if(pack&&['sealed','tray','cards','dispensed'].includes(pack.stage)&&
+     Array.isArray(pack.cards)&&pack.cards.length===(pack.kind==='exchange'?1:5)&&
+     pack.cards.every(c=>typeof c?.id==='string'&&c.id.length<120&&generalCard(c.id))&&
+     Array.isArray(pack.turned)&&pack.turned.length<=pack.cards.length&&
+     pack.turned.every(i=>Number.isInteger(i)&&i>=0&&i<pack.cards.length)){
+   candidate.market.pack={stage:pack.stage,turned:[...new Set(pack.turned)],
+    cards:pack.cards.map(({id,fresh})=>({id,fresh:fresh===true})),
+    ...(pack.kind==='exchange'?{kind:'exchange',rarity:pack.rarity}:{id:pack.id})};
+  }
+ }
  const oldDeck=Array.isArray(value.deck)?value.deck:[];
  candidate.deck=[]; // il mazzo manuale non è usato dalle partite nuove
  candidate.retiredDeck=Array.isArray(value.retiredDeck)?[...value.retiredDeck]:

@@ -53,6 +53,11 @@ if (new URLSearchParams(location.search).get('embedded') === '1' && window.paren
  document.getElementById('enter').addEventListener('click',event=>{
   pending=buildingById[main.querySelector('[data-edificio-home][aria-pressed="true"]')?.dataset.edificioHome]||null;
   // The embedded Hangar has its own workshop. Never render the old 3D room.
+  if(pending==='shop'){
+   event.stopImmediatePropagation();pending=null;
+   window.parent.postMessage({type:'eclissi:open-building',building:'shop'},location.origin);
+   return;
+  }
   if(pending==='hangar'){
    event.stopImmediatePropagation();pending=null;
    window.parent.postMessage({type:'eclissi:open-building',building:'hangar'},location.origin);
@@ -260,6 +265,9 @@ if(document.body.classList.contains('official-embedded')){
   const nextId=plot?.dataset.edificioHome;
   if(nextId!==selectedId&&(nextId==='hangar'||selectedId==='hangar')){
    window.parent.postMessage({type:'eclissi:hangar-selection',selected:nextId==='hangar'},location.origin);
+  }
+  if(nextId!==selectedId&&(nextId==='shop'||selectedId==='shop')){
+   window.parent.postMessage({type:'eclissi:shop-selection',selected:nextId==='shop'},location.origin);
   }
   selectedId=nextId;
   const visible=!!plot&&!enter.hidden&&!!state;

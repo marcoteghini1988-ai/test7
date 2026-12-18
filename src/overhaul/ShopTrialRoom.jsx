@@ -1,10 +1,11 @@
 import React,{useState,useRef,useEffect} from 'react';
 import {shopTrial,shopReceipt,saveShopReceipt} from './arenaTrial.js';
-import {createFleetInventory,readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';
+import {FLEET_INVENTORY_KEY,createFleetInventory,readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,NEXT_CARD_COSTS} from '../fleetNext/nextDeckLoadout.js';
 import {cardFacePath} from '../fleetNext/rules.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,startApprovedVillageUpgrade,approvedBuildingUpgradeMinutes} from './villageProgression.js';
+import {normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 import {APPROVED_SHOP_PACKS,approvedOrdinaryPackPool,OFFICIAL_CARD_BY_ID as catalog,quoteApprovedSingleCard,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedDuplicateExchangeSpare,APPROVED_DUPLICATE_EXCHANGE_RECIPES as recipes,exchangeApprovedDuplicateCards} from './progressionCatalog.js';
 import {cardTextName,cardTextDescription,cardTextSvgContents,hasCardTextLayer,localizedCardText} from '../cardTextPresentation.js';
 import {describeEffect} from '../fleetNext/simpleEffects.js';
@@ -21,6 +22,9 @@ pan|Scorri nella sala|Swipe to move|Zum Bewegen wischen|Desliza para moverte|Bal
 loading|Carico le carte…|Opening…|Öffne…|Abriendo…|Ouverture…|正在开启…
 missingArt|Immagine non disponibile|Art unavailable|Bild nicht verfügbar|Imagen no disponible|Image indisponible|图片暂不可用
 retry|Ricarica le immagini|Reload images|Bilder neu laden|Recargar imágenes|Recharger les images|重新加载图片
+changed|Disponibilità aggiornata. Controlla e riprova.|Stock updated. Check and retry.|Bestand aktualisiert. Bitte prüfen.|Oferta actualizada. Vuelve a comprobarla.|Offre actualisée. Vérifiez à nouveau.|库存已更新，请重新确认
+empty|Esaurito|Sold out|Ausverkauft|Agotado|Épuisé|已售罄
+low|Crediti insufficienti|Not enough credits|Zu wenig Guthaben|Créditos insuficientes|Crédits insuffisants|点数不足
 prices|Crediti di prova · Prezzi provvisori|Trial credits · Test prices|Testguthaben · Vorläufige Preise|Créditos de prueba · Precios provisionales|Crédits et tarifs d’essai|试玩点数 · 暂定价格
 instant|Migliorie istantanee solo in prova|Instant upgrades in trial only|Sofortausbau nur im Test|Mejora inmediata solo en prueba|Amélioration immédiate en essai|仅试玩可立即升级
 preview|Prova il banco senza costo|Try exchange for free|Tausch kostenlos testen|Probar el cambio gratis|Essayer le troc gratuitement|免费试用兑换
@@ -74,7 +78,13 @@ export function shopWords(lang){
  return Object.fromEntries(labels.map(([key,...values])=>[key,values[index-1]||values[0]]));
 }
 // Normalization always restores the opening hand. Those copies cannot be spent.
-const initialHand=shopTrial?createFleetInventory().owned:{};
+const initialHand=createFleetInventory().owned;
+function receiptOf(inv){
+ const pack=shopTrial?shopReceipt()?.pack:inv.market?.pack;
+ if(!pack)return null;
+ if(pack.kind==='exchange')return SHIP_RARITIES.includes(pack.rarity)?pack:null;
+ return pack.stage!=='dispensed'&&APPROVED_SHOP_PACKS.some(p=>p.id===pack.id)?pack:null;
+}
 const exchangeable=(inv,id)=>Math.min(approvedDuplicateExchangeSpare(inv,id),Math.max(0,(inv.owned[id]||0)-(initialHand[id]||0)));
 const cap=APPROVED_VILLAGE_TRACKS.shop.max;
 const rank=r=>SHIP_RARITIES.indexOf(r);
@@ -159,6 +169,7 @@ function PackTable({inv,r,level,t,label,cash,buy,chosen,pick}){
  },[chosen]);
  const q=quoteApprovedShopPack(inv,chosen.id,r);
  const min=rank(chosen.minShopRarity)+1;
+ const exhausted=chosen.dailyLimit&&normalizeApprovedShopPackPurchases(inv.village?.shopPackPurchases).counts[chosen.id]>=chosen.dailyLimit;
  const title=p=>label(p.rarity)+(p.kind==='mixed'?' · '+t.mixed:'');
  return <div className="pack-table">
   <div className="rack" ref={rack}>{APPROVED_SHOP_PACKS.map(pack=>
@@ -170,7 +181,7 @@ function PackTable({inv,r,level,t,label,cash,buy,chosen,pick}){
    <div><h3>{title(chosen)}</h3>
     <p>{grouped(chosen.slots).map(([k,n])=>n+' × '+label(k)).join(' + ')}</p>
     <small>{t.draw}{chosen.dailyLimit&&' · '+t.daily}</small>
-    <button className="jade-key buy-pack" disabled={!q.ok} onClick={()=>buy(chosen)}>{q.ok?t.open+' · '+cash(chosen.price):min>level?t.unlock+' '+min:q.reason.includes('oggi')?t.limit:t.blocked}</button>
+    <button className="jade-key buy-pack" disabled={!q.ok} onClick={()=>buy(chosen)}>{q.ok?t.open+' · '+cash(chosen.price):min>level?t.unlock+' '+min:exhausted?t.limit:q.reason.includes('Crediti')?t.low+' · '+cash(chosen.price):t.empty}</button>
    </div>
   </div>
  </div>;
@@ -390,7 +401,7 @@ function MarketWalk({position,move,page,open,title,t,r,label,level,pending}){
   <div className="station-caption" aria-live="polite">
    <strong>{pending&&stations[position]===(pending.kind==='exchange'?'swap':'packs')?t.resume:title[stations[position]]}{position===3&&level<cap?' · '+t.unlock+' '+cap:''}</strong>
    <span>{position>0?'‹  ':''}{t.pan}{position<3?'  ›':''}</span>
-   <small>{t.prices}</small>
+   {shopTrial&&<small>{t.prices}</small>}
   </div>
  </div>
 }
@@ -448,8 +459,8 @@ function ExchangeUnit({rarity,filter,level,inputs,select,exchange,eligible,spare
 
 export function ShopTrialRoom({words:w}){
 
- const [inv,update]=useState(()=>readFleetInventory(shopTrial));
- const [pending,setPending]=useState(()=>shopReceipt()?.pack);
+ const [inv,update]=useState(()=>readFleetInventory(shopTrial||undefined));
+ const [pending,setPending]=useState(()=>receiptOf(inv));
  const station=pending?.kind==='exchange'?'swap':'packs';
  const [position,move]=useState(stations.indexOf(station));
  const [page,go]=useState(pending?station:''),[rarity,filter]=useState('Comune'),[query,search]=useState('');
@@ -465,6 +476,21 @@ export function ShopTrialRoom({words:w}){
  const cash=n=>n+' '+t.credits;
  const allowed=SHIP_RARITIES;
  const opening=page===station&&pending&&pending.stage!=='dispensed';
+ useEffect(()=>{
+  let timer;
+  function refresh(){
+   clearTimeout(timer);
+   const latest=readFleetInventory(shopTrial||undefined);
+   ask(false);update(latest);setPending(receiptOf(latest));
+   const now=new Date(),tomorrow=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1);
+   const end=approvedVillageView(latest).village.tracks.shop.job?.readyAt;
+   timer=setTimeout(refresh,Math.max(50,Math.min(end||tomorrow,tomorrow)-Date.now()+20));
+  }
+  refresh();
+  window.addEventListener('storage',refresh);
+  window.addEventListener('eclissi-shop-changed',refresh);
+  return ()=>{clearTimeout(timer);window.removeEventListener('storage',refresh);window.removeEventListener('eclissi-shop-changed',refresh)};
+ },[]);
  const section=page==='decks'&&deck?deck.id:page;
  useEffect(()=>{scroll.current?.scrollTo(0,0);scroll.current?.focus({preventScroll:true})},[section,inspect,reward]);
  useEffect(()=>{
@@ -478,64 +504,98 @@ export function ShopTrialRoom({words:w}){
   go('');select([]);search('');filter('Comune');
  }
  function open(key,e){returnTo.current=e.currentTarget;go(key)}
- function commit(result,cards=[]){
-  if(!result.ok){tell(t.blocked);return;}
+ // Quotes are only for display. Re-read, re-price and commit once under the
+ // same lock for every Home market tab. A stale gesture never advances a draw.
+ async function transact(action){
   if(lock.current)return;
   lock.current=true;
+  const apply=()=>{
+   const store=shopTrial||window.localStorage;
+   const raw=store.getItem(FLEET_INVENTORY_KEY);
+   if(raw!==null&&![2,3,4].includes(JSON.parse(raw)?.schema))throw Error('Unknown inventory');
+   const source=readFleetInventory(store);
+   const current=receiptOf(source);
+   const village=approvedVillageView(source);
+   if((source.market?.revision||0)!==(inv.market?.revision||0)||
+      JSON.stringify(current)!==JSON.stringify(pending)||village.shopLevel!==level){
+    update(source);setPending(current);ask(false);select([]);tell(t.changed);return;
+   }
+   const result=action(source,village,current);
+   if(!result?.ok){ask(false);update(source);tell(result?.notice||t.blocked);return}
+   if(store.getItem(FLEET_INVENTORY_KEY)!==raw){tell(t.changed);return}
+   const pack=result.packState===undefined?current:result.packState;
+   let next;
+   if(shopTrial){
+    next=persist(result.inventory,pack);
+   }else{
+    const revision=(source.market?.revision||0)+1;
+    const snapshot=normalizeFleetInventory({...result.inventory,market:{revision,pack}});
+    if(!snapshot.market||!!snapshot.market.pack!==!!pack)throw Error('Invalid receipt');
+    next=writeFleetInventory(snapshot,store);
+    window.dispatchEvent(new Event('eclissi-shop-changed'));
+   }
+   update(next);setPending(receiptOf(next));tell(result.notice||'');
+   if(result.clear)select([]);
+   if(result.single){
+    show(null);reveal([{id:result.single,fresh:!source.owned[result.single]}]);
+   }
+   ask(false);
+  };
   try{
-   const next=persist(result.inventory);
-   update(next);tell('');select([]);ask(false);show(null);
-   if(cards.length){
-    const prior={...inv.owned};
-
-    reveal(cards.map(id=>{const fresh=!prior[id];prior[id]=(prior[id]||0)+1;return {id,fresh}}));
-
-   }else tell(t.done);
-  }finally{requestAnimationFrame(()=>{lock.current=false})}
+   if(!shopTrial&&navigator.locks)await navigator.locks.request(FLEET_INVENTORY_KEY,apply);
+   else apply();
+  }catch{tell(t.session)}
+  finally{lock.current=false}
+ }
+ function buyCard(){
+  transact((source,village)=>{
+   const result=quoteApprovedSingleCard(source,inspect,village.shopRarity);
+   if(result.price!==single.price||source.owned[inspect]!==inv.owned[inspect])return {notice:t.changed};
+   return {...result,single:inspect};
+  });
+ }
+ function buyDeck(){
+  transact((source,village)=>{
+   const result=quoteApprovedShopDeck(source,deck.id,village.shopRarity);
+   if(!quote.ok||!quote.missingCount||result.price!==quote.price||result.missingCount!==quote.missingCount||
+      deck.cards.some(id=>source.owned[id]!==inv.owned[id]))return {notice:t.changed};
+   return result.ok?{...result,notice:t.done}:result;
+  });
  }
  function packBuy(pack){
-  if(lock.current||shopReceipt()?.pack)return;
-  lock.current=true;
-  try{
-   const source=readFleetInventory(shopTrial);
-   const result=purchaseApprovedShopPack(source,pack.id,r);
-   if(!result.ok){tell(t.blocked);return}
+  transact((source,village,current)=>{
+   if(current)return;
+   const result=purchaseApprovedShopPack(source,pack.id,village.shopRarity);
+   if(!result.ok)return result;
    const prior={...source.owned};
    const cards=result.cards.map(id=>{const fresh=!prior[id];prior[id]=(prior[id]||0)+1;return {id,fresh}});
-   const receipt={id:pack.id,cards,stage:'sealed',turned:[]};
-   update(persist(result.inventory,receipt));
-   setPending(receipt);tell('');
-  }catch{tell(t.session)}
-  finally{lock.current=false}
+   return {...result,packState:{id:pack.id,cards,stage:'sealed',turned:[]}};
+  });
  }
  function step(next){
-  if(shopReceipt()?.pack!==pending)return;
-  try{
-   saveShopReceipt(readFleetInventory(shopTrial),next);
-   setPending(next);tell('');
-  }catch{tell(t.session)}
+  transact((source,village,current)=>current&&{ok:true,inventory:source,packState:next});
  }
  function prepare(){
-  const current=readFleetInventory(shopTrial);
-  if(!confirm&&current.village.savedDecks[slot]?.length){ask(true);return;}
-  const result=saveApprovedDeckSlot(current,slot,deck.cards);
-  if(result.ok){commit(result);tell(t.saved+' · '+(slot+1));}
-  else tell(t.blocked);
+  const slotCards=view.village.savedDecks[slot];
+  if(!confirm&&slotCards?.length){ask(true);return}
+  transact((source,village)=>{
+   if(JSON.stringify(village.village.savedDecks[slot])!==JSON.stringify(slotCards))return {notice:t.changed};
+   const offer=quoteApprovedShopDeck(source,deck.id,village.shopRarity);
+   if(!offer.ok||offer.missingCount)return;
+   const saved=saveApprovedDeckSlot(source,slot,deck.cards);
+   return saved.ok?{...saved,notice:t.saved+' · '+(slot+1)}:saved;
+  });
  }
  function exchange(){
-  if(lock.current||shopReceipt()?.pack)return;
-  lock.current=true;
-  try{
-   const source=readFleetInventory(shopTrial);
-   if(grouped(inputs).some(([id,count])=>exchangeable(source,id)<count)){tell(t.blocked);return}
-   const result=exchangeApprovedDuplicateCards(source,rarity,inputs,{shopLevel:level,rewardPolicy:'any'});
-   if(!result.ok){tell(t.blocked);return}
+  transact((source,village,current)=>{
+   if(current||grouped(inputs).some(([id,count])=>exchangeable(source,id)<count))return;
+   const result=exchangeApprovedDuplicateCards(source,rarity,inputs,{shopLevel:village.shopLevel,rewardPolicy:'any'});
+   if(!result.ok)return result;
    const id=result.rewardId;
-   const receipt={kind:'exchange',rarity,cards:[{id,fresh:!source.owned[id]}],stage:'dispensed',turned:[]};
-   update(persist(result.inventory,receipt));setPending(receipt);select([]);tell('');
-  }catch{tell(t.session)}
-  finally{lock.current=false}
+   return {...result,clear:true,packState:{kind:'exchange',rarity,cards:[{id,fresh:!source.owned[id]}],stage:'dispensed',turned:[]}};
+  });
  }
+
  function grid(ids,caption){
   return <CardGrid key={rarity+query} ids={ids} name={name} t={t} choose={show} caption={caption}/>;
  }
@@ -551,14 +611,14 @@ export function ShopTrialRoom({words:w}){
 
  return <CardLanguage.Provider value={language}><section data-page={page} className="market-room" lang={w.lang} onKeyDown={e=>{if(page&&e.key==='Escape'){e.stopPropagation();back()}}}>
   <MarketWalk {...{position,move,page,open,title,t,r,label,level,pending}}/>
-  <header><b>{w.shop} · {level}/{cap}</b><span>{t.test} · {cash(inv.credits)}</span></header>
+  <header><b>{w.shop} · {level}/{cap}</b><span>{shopTrial?t.test+' · ':''}{cash(inv.credits)}</span></header>
   {page&&<div ref={scroll} tabIndex={-1} className="ledger" data-layout={inspect?'inspect':reward||opening?'opening':page}>
    <header><button className="jade-key" onClick={back}>{inspect||deck||reward?t.back:t.counter}</button><h2>{reward?t.result:title[page]}</h2></header>
    <div role="status">{message}</div>
    {inspect?<div className="inspect">
     <Face key={inspect} id={inspect} full/>
     <h3>{name(inspect)}</h3><p>{localizedCardText(catalog[inspect],language)?.description||cardTextDescription(catalog[inspect],describeEffect(catalog[inspect],1))}</p><p>{label(catalog[inspect].rarita)} · {t.count} {inv.owned[inspect]||0}</p>
-    {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(shopTrial),inspect,r),[inspect])}>{single.ok?t.buy+' · '+cash(single.price):rank(catalog[inspect].rarita)>=level?t.unlock+' '+(rank(catalog[inspect].rarita)+1):t.blocked}</button>}
+    {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={buyCard}>{single.ok?t.buy+' · '+cash(single.price):rank(catalog[inspect].rarita)>=level?t.unlock+' '+(rank(catalog[inspect].rarita)+1):single.reason.includes('Crediti')?t.low:t.empty}</button>}
    </div>:reward?<Opening {...{reward,name,t,show,back}}/>:
     opening?<CaseOpening pack={pending} {...{step,t,label,show,name}} finish={()=>step(null)}/>:
     page==='packs'&&pending?<button className="jade-key" onClick={()=>{move(3);go('swap')}}>{t.resume} · {title.swap}</button>:page==='packs'?<PackTable {...{inv,r,level,t,label,cash}} buy={packBuy} chosen={packChoice} pick={choosePack}/>:page==='singles'?<>
@@ -567,7 +627,7 @@ export function ShopTrialRoom({words:w}){
    </>:page==='decks'?deck?<>
     <h3>{role(deck)} · {label(deck.rarityCap)} · {deck.cards.length} {t.cards}</h3>
     <p>{t.missing} · {quote.missingCount}</p>
-    {quote.missingCount?<button className="jade-key deck-buy" disabled={!quote.ok} onClick={()=>commit(quoteApprovedShopDeck(readFleetInventory(shopTrial),deck.id,r))}>{t.buy} · {cash(quote.price)}</button>:
+    {quote.missingCount?<button className="jade-key deck-buy" disabled={!quote.ok} onClick={buyDeck}>{quote.ok?t.buy:t.low} · {cash(quote.price)}</button>:
      <><select value={slot} aria-label={t.slot} onChange={e=>{target(+e.target.value);ask(false)}}>{Array.from({length:view.deckSlots},(_,i)=><option key={i} value={i}>{t.slot} {i+1}</option>)}</select>
       {confirm?<><p>{t.replace}</p><button className="jade-key overwrite" onClick={prepare}>{w.enter} · {t.prepare}</button><button className="jade-key" onClick={()=>ask(false)}>{w.close}</button></>:<button className="jade-key prepare" onClick={prepare}>{t.prepare}</button>}</>}
     {grid(grouped(deck.cards).map(([id])=>id),id=>'× '+deck.cards.filter(x=>x===id).length+' · '+t.count+' '+(inv.owned[id]||0))}
