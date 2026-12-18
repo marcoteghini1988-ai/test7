@@ -1,3 +1,4 @@
+import {hasSingleShotFront,singleShotFields} from './singleShotFronts.js';
 import cannonIT from './fleetNext/coreTargetingTexts.it.json' with {type:'json'};
 import cannonEN from './fleetNext/coreTargetingTexts.en.json' with {type:'json'};
 import iceIT from './fleetNext/iceWeaponTexts.it.json' with {type:'json'};
@@ -12,7 +13,7 @@ const families=[
 ];
 const variants=new Map(families.flatMap(([stem,kind])=>
  ['','-rarity-r','-rarity-e','-rarity-l'].map((suffix,tier)=>[stem+suffix,{kind,tier}])));
-export const hasRobotFront=id=>variants.has(id);
+export const hasRobotFront=id=>variants.has(id)||hasSingleShotFront(id);
 
 // Same six arms and 64-unit glyph as the approved Ice preview.
 const snow=Array.from({length:6},(_,i)=>{
@@ -37,6 +38,7 @@ const words={
 };
 
 export function robotFrontFields(id,locale){
+ if(hasSingleShotFront(id))return singleShotFields(id,locale);
  const {kind,tier}=variants.get(id);
  const fire=kind==='cannon',italian=locale==='it';
  const texts=fire?(italian?cannonIT:cannonEN):(italian?iceIT:iceEN);

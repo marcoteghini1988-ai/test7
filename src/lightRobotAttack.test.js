@@ -1,3 +1,4 @@
+import {hasSingleShotFront} from './singleShotFronts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -28,7 +29,10 @@ test('Light provides all 30 approved editions in decks, collection and both lang
   assert.deepEqual(buildNextBaseDeck({owned:{[id]:1}},'N00',1,[id]).baseDeck,[id]);
   const next=weaponNextEvolution(id);if(definition.rarita==='Leggendaria')assert.equal(next,null);
   else assert.equal(next.evolutionOf,id);
-  for(const [path,hash] of [[cardFacePath(id),entry.robotAttack.frontSha256],[cardDisplayFacePath(id),entry.robotAttack.baseSha256],[cardPreviewFacePath(id),entry.robotAttack.previewSha256]]){
+  // The original paired preview remains available for compatibility.
+  const preview=hasSingleShotFront(id)?
+   '/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
+  for(const [path,hash] of [[cardFacePath(id),entry.robotAttack.frontSha256],[cardDisplayFacePath(id),entry.robotAttack.baseSha256],[preview,entry.robotAttack.previewSha256]]){
    const data=asset('public'+path);assert.equal(data.toString('ascii',8,12),'WEBP');assert.equal(createHash('sha256').update(data).digest('hex'),hash,id);
   }
   assert.equal(createHash('sha256').update(asset(entry.robotAttack.sourcePath)).digest('hex'),entry.robotAttack.sourceSha256);

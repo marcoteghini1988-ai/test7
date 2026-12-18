@@ -1,3 +1,4 @@
+import {hasSingleShotFront} from './singleShotFronts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -43,10 +44,13 @@ test('thirty Wind fronts use exact HD art and independent English/Italian text i
   assert.equal(cardFacePath(row.id),'/'+row.path.slice('public/'.length));
   assert.equal(cardDisplayFacePath(row.id),'/'+row.textBase.slice('public/'.length));
   assert.equal(cardDisplayFacePath(row.id),cardTextBasePath(row.id));
+  // The original paired preview remains available for compatibility.
+  const preview=hasSingleShotFront(row.id)?
+   '/assets/fleet-weapon-fronts/robot-attack/preview/'+row.id+'.webp':cardPreviewFacePath(row.id);
   const images=[
    [cardFacePath(row.id),row.sha256,3072,4608],
    [cardDisplayFacePath(row.id),row.textBaseSha256,3072,4608],
-   [cardPreviewFacePath(row.id),active.robotAttack.previewSha256,768,1152]
+   [preview,active.robotAttack.previewSha256,768,1152]
   ];
   for(const [path,hash,width,height] of images){
    const bytes=publicBytes(path);

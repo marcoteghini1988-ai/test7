@@ -1,3 +1,4 @@
+import {hasSingleShotFront} from './singleShotFronts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -22,10 +23,13 @@ test('the 40 collectible Lightning cards load the approved HD art, hand previews
     assert.equal(entry.familyId, def.weaponFamilyId || id);
     assert.equal(card(id).category, 'Robot Attack');
     assert.equal(entry.rarity, def.rarita);
+    // The original paired preview remains available for compatibility.
+    const preview=hasSingleShotFront(id)?
+     '/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
     for (const [path, expected] of [
       [cardFacePath(id), entry.robotAttack.frontSha256],
       [cardDisplayFacePath(id), entry.robotAttack.baseSha256],
-      [cardPreviewFacePath(id), entry.robotAttack.previewSha256]
+      [preview, entry.robotAttack.previewSha256]
     ]) {
       assert.ok(path.includes('/robot-attack/'), id);
       assert.equal(createHash('sha256').update(readFileSync(disk(path))).digest('hex'), expected, id);
