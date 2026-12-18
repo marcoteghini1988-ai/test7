@@ -51,3 +51,6 @@
  .crypt-direction{top:15px}
 }
 
+/* The iframe remains inert behind the portal until its first completed draw. */
+.approved-village-home:has(.crypt-lab[aria-busy=true]) .approved-village-city[data-away=true]{visibility:visible}
+.crypt-lab[aria-busy=true]{visibility:hidden}

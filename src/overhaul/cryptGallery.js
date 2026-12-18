@@ -2,7 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {cryptInscriptions} from './cryptInscriptions.js';
+
 import {officialMachineModelPath} from './officialMachineModels.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 
@@ -58,9 +58,9 @@ function batch(group){
  group.clear();
  for(const [m,parts] of buckets)group.add(new T.Mesh(mergeGeometries(parts),m));
 }
-export function gallery(canvas,ring,initial,fail){
+export function gallery(canvas,ring,initial,fail,present){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.08,55);
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.08,86);
  scene.background=new T.Color(0x151314);
  const hall=new T.Group();scene.add(hall);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -69,7 +69,12 @@ export function gallery(canvas,ring,initial,fail){
  const lit=new T.MeshBasicMaterial({color:0xffdc95}),glass=new T.MeshBasicMaterial({color:0x84d3cf});
  const resources=[black,brass,steel,dark,cream,stone,ash,lit,glass];
  let stopped=false,dirty=true,frame=0,position=initial,zoom=0,current;
- const limestone=new T.TextureLoader().load(root+'city-2475/materials/limestone.jpg',()=>{dirty=true});
+ // Wait only for the room surfaces. A failed image retains its material colour.
+ const surfaces=new T.LoadingManager();
+ let loaded=false,sized=false,firstFrame=null;
+ surfaces.onLoad=()=>{loaded=true;dirty=true};
+ const gl=renderer.getContext();
+ const limestone=new T.TextureLoader(surfaces).load(root+'city-2475/materials/limestone.jpg',()=>{dirty=true});
  limestone.colorSpace=T.SRGBColorSpace;limestone.wrapS=limestone.wrapT=T.RepeatWrapping;limestone.repeat.set(1.4,1.6);
  for(const m of [stone,cream,ash,dark]){
   m.map=limestone;
@@ -91,114 +96,251 @@ export function gallery(canvas,ring,initial,fail){
  const box=(p,m,x,y,z,w,h,d)=>put(p,unit,m,x,y,z,w,h,d);
  const drum=(p,m,y,z,r,h)=>put(p,disc,m,0,y,z,r,h,r);
  const mount=(p,y=0,z=0)=>{const g=new T.Group();g.position.set(0,y,z);p.add(g);return g};
- const floorPlane=put(hall,new T.PlaneGeometry(32,32),floor,0,0,0);floorPlane.rotation.x=-Math.PI/2;
- const roof=ring?9.8:10.4;
- drum(hall,black,roof+.18,0,18,.32);
- for(const [r,y,w,h,m] of [[14,0,.48,.24,stone],[13.6,0,.05,.28,brass],[14,roof-.1,1,.58,steel],[13,roof-.3,.12,.18,brass],[12.9,roof-.32,.07,.06,lit],[8,roof-.2,.28,.47,brass],[7.68,roof-.36,.08,.08,lit],[4,roof-.27,.5,.62,steel]]){
-  const b=put(hall,new T.TorusGeometry(r,w,6,120),m,0,y,0,1,1,h/w);b.rotation.x=Math.PI/2;
+ const floorPlane=put(hall,new T.PlaneGeometry(54,54),floor,0,-2.55,0);floorPlane.rotation.x=-Math.PI/2;
+ // The roof is supported by ten pairs of inclined fins. The light well
+ // between the two rings illuminates the continuous stone apron below.
+ const textures=new T.TextureLoader(surfaces);
+ const materials=(import.meta.env.VITE_ASSET_ROOT||base+'assets/').replace(/assets\/?$/,'world2475/assets/city-2475/materials/');
+ function finish(name,color,metal=.12){
+  const m=mat(name==='bronze-trim'?0x886845:0x383b40,metal,.55);
+  const tex=textures.load(materials+'museum-'+name+'.jpg',()=>{
+   if(stopped){tex.dispose();return}
+   m.color.setHex(color);m.map=tex;m.needsUpdate=true;dirty=true;
+  });
+  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+  return m;
  }
- const sky=new T.HemisphereLight(0xffeed4,0x8c9db9,1.52);scene.add(sky);
- const main=new T.DirectionalLight(0xffe3bb,2.05);main.position.set(-4,8,5);scene.add(main);
- const edge=new T.DirectionalLight(0xaadfff,1.85);edge.position.set(3,6,-8);scene.add(edge);
- const lamp=new T.PointLight(0xffb151,70,14);lamp.position.set(-3,6,-9);scene.add(lamp);
- const rim=new T.PointLight(0xffce8c,68,11);rim.position.set(3,2,-7);scene.add(rim);
+ const slate=finish('charcoal-stone',0xbecada);
+ const panel=finish('engraved-wall',0xafa8a1);
+ const bronze=finish('bronze-trim',0xdac4aa,.36);
+ const sky=new T.HemisphereLight(0xffefdb,0x718099,.86);scene.add(sky);
+ const main=new T.DirectionalLight(0xffedd2,2.2);main.position.set(-5,8,3);scene.add(main);
+ const edge=new T.DirectionalLight(0x98edff,2.3);edge.position.set(3,6,-8);scene.add(edge);
+ const lamp=new T.PointLight(0xffb56e,108,14);lamp.position.set(-4,4,-15);scene.add(lamp);
+ const rim=new T.PointLight(0x8ffffa,169,17);rim.position.set(3,7,-18);scene.add(rim);
+ scene.fog=new T.FogExp2(0x17263a,.017);
+ const seam=(p,r,y,w,h,m)=>{
+  const geo=new T.LatheGeometry([[r-w,y],[r+w,y],[r+w,y+h],[r-w,y+h],[r-w,y]].map(a=>new T.Vector2(...a)),120);
+  return put(p,geo,m,0,0,0);
+ };
+ // Continuous steps and the two halves of the vault.
+ // The well drops below the entry bridge. The annular gallery rises
+ // independently of the machine sockets, which retain their actual dimensions.
+ drum(hall,black,-2.8,0,28,.4);
+ const radius=16.5, height=14.1;
+ const span=radius/10, rise=height/7.65;
+ seam(hall,10.6,-2.6,.42,2.65,slate);
+ for(const y of [-2.26,-1.85,-.65,-.34])seam(hall,10.14,y,.06,.06,y===-1.85?lit:bronze);
+ // Crown and radial tension members under the roof cap.
+ drum(hall,steel,13.82,0,1.85,.44);
+ drum(hall,glass,13.57,0,1.59,.09);
+ seam(hall,1.42,13.44,.044,.17,bronze);
+ seam(hall,.75,13.45,.048,.14,brass);
+ drum(hall,slate,13.41,0,.59,.22);
+ drum(hall,lit,13.28,0,.34,.05);
+ seam(hall,1.74,13.52,.08,.12,brass);
+ const pavement=mount(scene);
+ for(let i=0;i<19;i++){
+  const dz=15-i*1.55;
+  for(let j=-1;j<=1;j++){
+   const x=j*1.94;
+   box(pavement,(i+j)%3===0?ash:slate,x,-.27,dz,1.925,.61,1.532);
+   box(pavement,steel,x,.037,dz-.738,1.89,.008,.035);
+  }
+  for(const side of [-1,1]){
+   box(pavement,bronze,side*2.76,.043,dz,.09,.02,1.54);
+   box(pavement,stone,side*3.15,-.4,dz,.45,1.08,1.54);
+   box(pavement,steel,side*3.16,.158,dz,.49,.055,1.54);
+   box(pavement,lit,side*2.936,.162,dz,.039,.068,i%3===0?1.46:.14);
+   if(i%3===0&&i<=18){
+    box(pavement,slate,side*3.14,.5,dz,.52,.69,.79);
+    box(pavement,brass,side*3.14,.84,dz,.56,.07,.8);
+    box(pavement,lit,side*3.14,.64,dz+.4,.34,.09,.015);
+    if(i<18)box(pavement,bronze,side*3.14,.47,dz-2.31,.16,.11,4.67);
+   }
+  }
+ }
+ for(let j=0;j<4;j++){
+  box(pavement,ash,0,.075+j*.096,-10.67-j*.49,5.8,.093,.49);
+  box(pavement,brass,0,.123+j*.096,-10.46-j*.49,5.8,.013,.056);
+ }
+ batch(pavement);
+ for(const [r,y,w,h,m] of [[6.6,0,.15,.14,steel],[6.9,0,.24,.23,ash],[7.16,.22,.04,.04,lit],[7.34,0,.18,.36,stone],[10.3,0,2.8,.43,slate],[7.55,.39,.04,.05,brass],[12.92,.41,.03,.02,lit],[13.65,0,.55,.64,ash],[14.4,0,.55,.84,stone],[15.2,0,.55,1.08,black],[14,7.24,3,.6,slate],[11.1,7,.33,.3,steel],[10.76,7.03,.04,.06,lit],[10.88,6.91,.1,.08,brass],[9,7.65,1.9,.14,glass],[7.25,7.18,.36,.45,bronze],[7.5,7.12,.035,.1,lit],[6.89,7.08,.05,.12,brass],[4,7.47,3.1,.6,slate],[4.4,7.34,.23,.18,steel],[4.17,7.33,.022,.05,lit]])seam(hall,r*span,y>=5?y*rise:y,w*span,y>=5?h*rise:h,m);
+ // Terrace joints catch the skylight behind the stations.
+ for(const [r,y,w,h,m] of [[15.6,1.1,.38,.66,slate],[15.4,1.76,.4,.066,brass],[15.42,1.83,.33,.17,black],[15.58,2,.24,.042,lit],[15.76,2.05,.21,.23,steel],[15,5.77,1.18,.32,slate],[14,5.74,.22,.04,lit],[14.07,6.09,.33,.16,bronze],[13.92,6.25,.19,.12,black],[13.88,6.36,.16,.026,brass],[13.85,7.05,.21,.24,steel],[9.08,7.38,.07,.19,bronze],[10.25,7.35,.032,.24,steel],[7.9,7.28,.03,.34,brass]])seam(hall,r*span,y>=5?y*rise:y,w*span,y>=5?h*rise:h,m);
+ for(const [r,y,w,h,m] of [[24.91,3.18,.26,.16,steel],[24.91,3.35,.29,.05,brass],[25.98,3.6,.66,.29,slate],[25.52,3.92,.24,.046,lit],[25.52,9.16,.29,.22,bronze],[25.53,9.42,.58,.24,slate],[25.34,9.65,.18,.068,lit]])seam(hall,r,y,w,h,m);
+ const mist=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
+  vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 v; void main(){
+    float x=v.x-.5;
+    float k=pow(max(0.,1.-4.*x*x),2.)*pow(v.y,1.4);
+    gl_FragColor=vec4(.38,.86,1.,k*(.38+.055*sin(x*85.)+.04*sin(x*51.)));
+  }`
+ });
  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;
  const pen=shadowCanvas.getContext('2d'),mask=pen.createRadialGradient(64,64,2,64,64,64);
- mask.addColorStop(0,'#050405f8');mask.addColorStop(.63,'#080504a6');mask.addColorStop(1,'#03040800');pen.fillStyle=mask;pen.fillRect(0,0,128,128);
+ mask.addColorStop(0,'#020306fa');mask.addColorStop(.57,'#030505c5');mask.addColorStop(1,'#03040800');pen.fillStyle=mask;pen.fillRect(0,0,128,128);
  const shadow=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false});
- const bays=[],z=ring?-10:-11.5;
+ const shadeAt=(p,y,z,w,d)=>{const s=put(p,new T.PlaneGeometry(w,d),shadow,0,y,z);s.rotation.x=-Math.PI/2;return s};
+ // Deep radial masonry seams terminate at the brass threshold of each bay.
+ const bays=[],z=-radius;
+ const signatures=[
+  'M160 13 L87 94 H128 L108 147 L189 62 H145 Z',
+  'M38 127 L98 47 L122 65 L145 45 L218 127 M82 121 L121 80 L151 103 M118 38 L112 11 M140 32 L160 15',
+  'M30 102 Q67 134 111 70 T219 51 Q159 41 162 88 Q169 125 220 113 M34 127 Q85 157 130 108',
+  'M44 128 V28 H72 V60 H105 V18 H151 V60 H184 V28 H212 V128 H148 V100 A20 20 0 0 0 108 100 V128 Z',
+  'M54 28 H202 V57 H155 V84 H101 V57 H54 Z M53 132 H203 M94 112 L126 94 L162 112',
+  'M70 64 L120 14 L179 48 L164 117 L115 146 Z M120 14 L111 73 L115 146 M70 64 L111 73 L179 48',
+  'M42 34 Q136 8 214 39 L77 69 L175 80 L100 101 L151 116 L115 139',
+  'M125 12 L162 78 L125 144 L88 78 Z M80 37 L44 80 L80 126 M171 37 L207 80 L171 126',
+  'M45 134 L68 38 H188 L211 134 M83 134 L100 70 H156 L173 134 M44 134 H215',
+  'M58 36 H198 L128 128 Z M101 36 L128 78 L155 36'
+ ];
  for(let i=0;i<10;i++){
   const bay=mount(hall);bay.rotation.y=-i*step;
-  const solid=mount(bay),ruins=mount(bay),ready=mount(bay),recess=mount(bay),pod=mount(bay,0,z);
-  const broken=mount(bay,0,z);
-  const shade=put(bay,new T.PlaneGeometry(4,3.6),shadow,0,ring?1.38:1.06,z);shade.rotation.x=-Math.PI/2;
-  bays.push({bay,solid,ruins,ready,recess,pod,broken,shade});
-  box(solid,black,0,5,-15.45,10.24,11,.55);
-  for(let k=-3;k<=3;k++){
-   const x=k*1.36;
-   box(solid,k%2?dark:ash,x,5,-15,1.339,10,.25);
-   box(solid,brass,x-.67,5,-14.85,.032,10,.12);
-   box(solid,steel,x,roof,-8,.13,.2,13).rotation.y=-x/16;
-  }
-  for(const s of [-1,1]){
-   const x=s*(ring?4.03:4.18);
-   box(solid,black,x,4.8,-13.68,1,9.6,2.65);
-   box(solid,stone,x,4.65,-13.23,.86,9.3,2.32);
-   box(solid,cream,x,4.9,-12.04,.57,9.6,.34).rotation.z=.038*s;
-   box(solid,brass,x-s*.38,4.45,-11.94,.075,9,.18);
-   for(const y of [.48,1,7.5,8.15,9.04]){
-    box(solid,steel,x,y,-12.38,1.28,.32,1.28);
-    box(solid,brass,x,y+.17,-12.38,1.36,.06,1.42);
+  const solid=mount(bay),ready=mount(bay),pod=mount(bay,0,z),broken=mount(bay,0,z);
+  const shade=shadeAt(bay,.83,z,5,3.8);
+  bays.push({bay,ready,pod,broken,shade});
+  const shell=mount(bay);shell.scale.set(span,rise,span);
+  // Recessed ambulatory. Keep the far wall several metres behind the sockets.
+  for(let j=-2;j<=2;j++){
+   const a=j*step/5;
+   for(const [r,w,m] of [[16.2,2.08,j===0?panel:slate],[16,.052,brass]]){
+    const b=a+(m===brass?.0628:0);
+    box(shell,m,-Math.sin(b)*r,4,-Math.cos(b)*r,w,7.4,.18).rotation.y=b;
    }
-   for(let k=0;k<5;k++){
-    const u=s*(3.64-k*.07);
-    box(solid,k%2?steel:dark,u,4,-14.63+k*.39,.25,8,.25);
+   box(shell,steel,-Math.sin(a)*9,7.43,-Math.cos(a)*9,.075,.24,3.85).rotation.y=a;
+   for(let k=-1;k<2;k++){
+    const b=a+k*step/15;
+    box(shell,bronze,-Math.sin(b)*13.95,6.7,-Math.cos(b)*13.95,.062,.87,.12).rotation.y=b;
+    box(shell,steel,-Math.sin(b)*15.1,1.39,-Math.cos(b)*15.1,.07,.8,.25).rotation.y=b;
    }
-   box(solid,black,x-.02*s,4.85,-11.78,.24,3.8,.3);
-   box(ready,lit,x,4.85,-11.61,.1,3.4,.04);
-   for(const y of [3.13,4.32,5.53,6.56])box(solid,brass,x,y,-11.56,.32,.09,.2);
-   if(ring){
-    box(solid,steel,s*3.04,4.5,-9.9,.43,9,.57);
-    box(solid,brass,s*3.04,4.5,-9.56,.17,9,.16);
-    box(solid,lit,s*3.04,3.8,-9.45,.05,2.3,.08);
-    for(const y of [.38,.7,6.8,7.1,7.9])box(solid,y===.7?brass:black,s*3.04,y,-9.89,.75,.23,.81);
-    box(solid,cream,s*2.46,7.83,-9.9,.58,2.25,.86).rotation.z=.75*s;
-   }else{
-    for(let j=0;j<3;j++){
-     const t=box(solid,j===1?brass:stone,s*2,7.96-j*.21,-12.5,4.9,.27,1.42);t.rotation.z=-s*.43;
-    }
-    box(solid,lit,s*1.99,7.48,-11.75,4.32,.052,.06).rotation.z=-s*.43;
-   }
-  }
-  for(const [y,h,m] of [[.26,.45,black],[.52,.12,brass],[8.96,.34,dark],[9.22,.07,lit],[9.5,.5,stone]]){
-   box(solid,m,0,y,-13.27,8.83,h,1.1);
-  }
-  if(ring){
-   box(solid,steel,0,7.56,-9.98,6.6,.45,.84);
-   box(solid,lit,0,7.29,-9.98,5.23,.06,.66);
-   box(solid,brass,0,7.88,-9.98,6.6,.15,1);
-   for(let k=-8;k<=8;k++)box(solid,brass,k*.36,8.43,-9.78,.065,1.1,.08);
-   box(solid,brass,0,8.99,-9.78,6.6,.09,.15);
-   for(let k=0;k<5;k++)box(solid,k%2?stone:ash,0,.14+k*.23,-14+k*.04,8.2,.23,4-k*.65);
-  }
-  for(const [r,y,h,m] of ring?[[2.35,.14,.28,black],[2.31,.32,.08,brass],[2.17,.48,.3,steel],[1.86,.75,.3,black],[2.04,.98,.18,brass],[2.0,1.1,.08,glass],[2.12,1.23,.2,steel],[1.95,1.34,.06,dark]]:[[2.91,.12,.23,ash],[2.86,.26,.05,brass],[2.65,.38,.22,stone],[2.28,.6,.3,cream],[2.25,.78,.08,brass],[2.13,.88,.14,dark],[2.05,.96,.03,lit],[2,1.01,.08,ash]])drum(pod,m,y,0,r,h);
-  for(let j=0;j<32;j++){
-   const a=j*tau/32,r=ring?2.12:2.29;
-   box(pod,ring?brass:steel,Math.sin(a)*r,ring?.68:.6,Math.cos(a)*r,ring?.21:.045,ring?.6:.32,.11).rotation.y=a;
-  }
-  drum(broken,black,.03,0,2.36,.06);
-  for(let j=0;j<21;j++){
-   const a=j*2.38+i,k=(j*17%23)/10;
-   box(broken,[ash,stone,steel][j%3],Math.sin(a)*k,.12+(.4-k*.12)*(j%2),Math.cos(a)*k,.42+(j%4)*.23,.36,.76).rotation.set(.14*Math.cos(j),a,.42*Math.sin(j));
-  }
-  for(const group of [solid,broken,pod])batch(group);
- }
+   box(shell,bronze,-Math.sin(a)*15.7,3.94,-Math.cos(a)*15.7,.12,3.58,.33).rotation.y=a;
+   if(j)box(shell,lit,-Math.sin(a)*15.51,4.72,-Math.cos(a)*15.51,.04,1.8,.04).rotation.y=a;
 
- loader.load(root+'cripta-approvata/dieci.glb',g=>{
-  if(stopped){dispose(g.scene);return}
-  bays.forEach(({recess,ruins,ready},i)=>{
-   const mark=cryptInscriptions[initialStations[i].element][0];
-   g.scene.traverse(o=>{
-    if(!o.isMesh||o.name.includes('Podio'))return;
-    const relief=o.name.startsWith('Incisione');
-    if(relief&&!o.name.endsWith(mark))return;
-    const parent=o.name.includes('spezzata')?ruins:o.name.includes('integra')?ready:recess;
-    const material=relief?brass:o.name.startsWith('Ambra')?lit:o.name.startsWith('Stele')?ash:/bronzo|Chiave/.test(o.name)?steel:stone;
-    const scale=ring?.76:.84;
-    put(parent,o.geometry,material,.14,ring?1.22:.6,relief?-13.94:-14.21,scale,scale,1);
-   });
-  });
-  dirty=true;
- },undefined,()=>{if(!stopped)fail()});
- let initialStations;
+  }
+  // The larger radial ribs transfer the clerestory load to the paired piers.
+  for(let j=-1;j<=1;j++){
+   const a=j*step/3;
+   box(shell,slate,-Math.sin(a)*3.8,7.36,-Math.cos(a)*3.8,.156,.23,5.9).rotation.y=a;
+   box(shell,bronze,-Math.sin(a)*3.8,7.22,-Math.cos(a)*3.8,.079,.049,5.9).rotation.y=a;
+  }
+  for(const side of [-1,1]){
+   for(const [x,w,r,m] of [[2.25,.38,-15.49,stone],[2.08,.065,-15.4,bronze],[2.23,.068,-15.28,lit],[2.53,.19,-15.19,slate]]){
+    box(shell,m,side*x,3.69,r,w,3.16,.39).rotation.x=-.11;
+   }
+   for(let j=0;j<4;j++){
+    box(shell,j===1?brass:steel,side*2.28,2.22+j*.102,-15.3,.64,.082,.73);
+   }
+   box(shell,bronze,side*1.79,4.51,-15.27,.12,1.31,.21).rotation.z=side*.68;
+   box(shell,lit,side*1.79,4.48,-15.13,.028,1.29,.034).rotation.z=side*.68;
+  }
+  // Each boundary has exactly one shared strut, inclined towards the oculus.
+  const rib=mount(bay);rib.scale.set(span,rise,span);rib.rotation.y=step/2;
+  for(const [x,r,w,m] of [[0,-13,.65,stone],[-.31,-12.7,.07,brass],[.31,-12.7,.07,brass],[0,-12.66,.048,lit],[0,-9.5,.48,bronze],[-.23,-9.21,.053,brass],[.23,-9.21,.053,brass]]){
+   box(rib,m,x,3.93,r,w,7.56,.55).rotation.x=r<-11?-.13:.18;
+  }
+  for(const [y,w,d,h,m] of [[.74,.79,1.28,1.12,slate],[.27,.88,1.36,.095,bronze],[.36,.84,1.32,.058,steel],[1.32,.82,1.26,.065,brass],[1.4,.7,1.16,.1,steel],[6.91,.76,1.53,.15,brass],[7.13,.95,2.5,.32,slate],[7.31,1.13,3.22,.08,steel]]){
+   box(rib,m,0,y,-9.5+(y-3.93)*.18,w,h,d);
+  }
+  box(rib,lit,0,.96,-9.38,.14,.29,.06);
+  for(const side of [-1,1]){
+   box(rib,bronze,.78*side,6.3,-9,.14,2.72,.25).rotation.z=-side*.55;
+   box(rib,steel,.76*side,6.31,-8.86,.049,2.71,.05).rotation.z=-side*.55;
+   for(let j=0;j<4;j++)box(rib,brass,.24*side,2.3+j*1.18,-9.5+(-1.63+j*1.18)*.18,.082,.085,.65);
+  }
+  batch(rib);batch(shell);
+  const baseShadow=shadeAt(bay,.466,-15.73,4.1,4.6);
+  baseShadow.position.x=-5.13;
+  const footprint=shadeAt(bay,.455,-14,2.3,9.3);
+  footprint.position.x=-3.96;footprint.rotation.order='YXZ';footprint.rotation.y=.39;
+  for(let j=-5;j<=5;j++){
+   const a=j*step/11;
+   box(solid,steel,-Math.sin(a)*17,.44,-Math.cos(a)*17,.024,.018,8.7).rotation.y=a;
+  }
+  // Each landing is cut independently into the outer terrace.
+  for(let j=0;j<5;j++){
+   const r=20.25+j*.76;
+   box(solid,j%2?stone:ash,0,.435+j*.13,-r,5.4,.22,.8);
+   box(solid,brass,0,.525+j*.13,-r+.39,5.4,.04,.04);
+  }
+  for(const side of [-1,1]){
+   box(solid,slate,side*2.92,.68,-21.82,.47,.8,4.08).rotation.x=.145;
+   box(solid,lit,side*2.92,1.09,-21.82,.055,.018,4.05).rotation.x=.145;
+   for(let k=0;k<5;k++){
+    box(solid,k===2?lit:steel,side*(2.97+.1*k),.47,-16.55,.074,.048,2.28-.27*k);
+   }
+  }
+  for(const [r,w,m] of [[2.78,.034,brass],[2.88,.016,steel],[3.03,.048,stone]]){
+   const joint=put(bay,new T.RingGeometry(r-w,r+w,80),m,0,.459,z);
+   joint.rotation.x=-Math.PI/2;
+  }
+  // Bolted inspection hatches and sacrificial edge plates follow the sockets.
+  for(let j=0;j<20;j++){
+   const a=j*tau/20;
+   const radial=(m,r,y,w,h,d)=>box(solid,m,Math.sin(a)*r,y,z+Math.cos(a)*r,w,h,d).rotation.y=a;
+   radial(j%2?slate:steel,2.55,.474,.72,.042,.28);
+   radial(brass,2.56,.501,.074,.019,.075);
+   if(j%5===0)radial(lit,2.73,.48,.35,.025,.035);
+  }
+  const plate=document.createElement('canvas');plate.width=512;plate.height=160;
+  const ink=plate.getContext('2d');
+  ink.fillStyle='#f6d29d';ink.textAlign='center';ink.font='bold 122px Georgia';
+  ink.fillText(String(i+1).padStart(2,'0'),256,119);
+  for(const x of [15,348])ink.fillRect(x,75,148,3);
+  const numeral=new T.CanvasTexture(plate);numeral.colorSpace=T.SRGBColorSpace;
+  put(bay,new T.PlaneGeometry(2.7,.81),new T.MeshBasicMaterial({map:numeral,transparent:true}),0,1.43,-24.56);
+  // Engraved territorial relief, still legible from the inspection point.
+  const crest=document.createElement('canvas');crest.width=512;crest.height=320;
+  const ctx=crest.getContext('2d');ctx.scale(2,2);ctx.lineJoin='bevel';
+  const path=new Path2D(signatures[i]);
+  ctx.strokeStyle='#1e1813';ctx.lineWidth=13;ctx.stroke(path);
+  ctx.translate(0,-2);ctx.lineWidth=7;ctx.strokeStyle='#ebc589';ctx.stroke(path);
+  const tile=new T.CanvasTexture(crest);tile.colorSpace=T.SRGBColorSpace;
+  put(bay,new T.PlaneGeometry(4.12,2.58),new T.MeshBasicMaterial({map:tile,transparent:true}),0,6.32,-25.47);
+  const beam=put(bay,new T.PlaneGeometry(9,14),mist,0,7.3,-19.56);beam.rotation.z=-.22;beam.rotation.x=.18;
+  shadeAt(bay,.445,z,6.3,6.1);
+  // Interlocking sections sit almost flush with the apron.
+  drum(solid,black,.46,z,2.35,.05);
+  drum(solid,brass,.49,z,2.27,.028);
+  drum(solid,black,.51,z,2.23,.04);
+  for(let j=0;j<40;j++){
+   const a=j*tau/40;
+   box(solid,j%4?steel:lit,Math.sin(a)*2.31,.505,z+Math.cos(a)*2.31,.04,.015,.1).rotation.y=a;
+  }
+  drum(pod,steel,.59,0,2.14,.11);drum(pod,glass,.66,0,2.06,.04);
+  drum(pod,slate,.735,0,2.13,.11);drum(pod,black,.795,0,1.64,.02);
+  for(let j=0;j<10;j++){
+   const a=j*step;
+   box(pod,brass,Math.sin(a)*1.93,.8,Math.cos(a)*1.93,.75,.03,.045).rotation.y=a;
+   box(ready,glass,Math.sin(a)*1.78,.81,z+Math.cos(a)*1.78,.28,.035,.07).rotation.y=a;
+  }
+  for(let j=0;j<27;j++){
+   const a=j*2.38+i,k=(j*17%23)/11;
+   put(broken,new T.DodecahedronGeometry(.65),[ash,slate,steel][j%3],Math.sin(a)*k,.59+(.41-k*.18)*(j%2),Math.cos(a)*k,.32+(j%4)*.19,.31,.69).rotation.set(.14*Math.cos(j),a,.42*Math.sin(j));
+  }
+  for(const group of [solid,broken,pod,ready])batch(group);
+ }
+ // Walk under the same raked lintel as the Home silhouette.
+ const gate=mount(scene,0,12.5);
+ for(const side of [-1,1]){
+  box(gate,slate,side*3.84,3,0,4.4,7,1.45).rotation.z=side*.09;
+  box(gate,bronze,side*1.72,3,.78,.34,7,.38).rotation.z=side*.09;
+  box(gate,lit,side*1.59,3,.98,.046,6,.028).rotation.z=side*.09;
+ }
+ box(gate,slate,0,6.4,0,10,2,2);
+ box(gate,lit,0,5.36,.79,3.22,.056,.08);
+ batch(gate);
  const observer=new ResizeObserver(()=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
   renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.setSize(w,h,false);
   camera.aspect=w/h;
-  camera.fov=2*Math.atan(Math.max(ring?.56:.66,Math.min(ring?.82:.96,(ring?.404:.422)/camera.aspect)))*180/Math.PI;
+  camera.fov=2*Math.atan(Math.max(ring?.64:.66,Math.min(ring?.98:.96,(ring?.55:.422)/camera.aspect)))*180/Math.PI;
   camera.setViewOffset(w,h,0,h*Math.min(.086,Math.max(0,camera.aspect-.65)*.18),w,h);
-  camera.updateProjectionMatrix();dirty=true;
+  camera.updateProjectionMatrix();sized=true;dirty=true;
+  if(firstFrame){gl.deleteSync(firstFrame);firstFrame=null}
  });
  observer.observe(canvas);
  function machine(unit,station){
@@ -216,57 +358,83 @@ export function gallery(canvas,ring,initial,fail){
    model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
    const box=new T.Box3().setFromObject(model,true),sz=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
    const k=(ring?4.25:4)/Math.max(sz.x,sz.y,sz.z);
-   model.scale.multiplyScalar(k);model.position.set(-center.x*k,(ring?1.46:1.15)-box.min.y*k,z-center.z*k);
+   model.scale.multiplyScalar(k);model.position.set(-center.x*k,(.88)-box.min.y*k,z-center.z*k);
    unit.bay.add(model);unit.model=model;unit.loading=false;dirty=true;
   },undefined,()=>{unit.error=true;dirty=true});
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- function draw(){
+ let entered,previous;
+ function draw(now){
   frame=requestAnimationFrame(draw);
-  if(!dirty||!current)return;dirty=false;
+  if(!dirty||!current||!loaded||!sized||gl.isContextLost())return;
+  // Compile and draw under the live facade. Start the walk on the first
+  // visible frame, never while the GPU is still preparing the entrance.
+  if(firstFrame){
+   const status=gl.clientWaitSync(firstFrame,0,0);
+   if(status===gl.TIMEOUT_EXPIRED)return;
+   gl.deleteSync(firstFrame);firstFrame=null;
+   if(status===gl.WAIT_FAILED){fail();return}
+   entered=now;
+  }
+  dirty=false;
   const {stations,images}=current;
-  if(!reduce.matches&&Math.abs(current.zoom-zoom)>.005){
-   zoom+=(current.zoom-zoom)*.24;dirty=true;
+  if(previous&&!reduce.matches&&Math.abs(current.zoom-zoom)>.005){
+   zoom+=(current.zoom-zoom)*(1-Math.exp(-Math.min(120,now-previous)/85));dirty=true;
   }else zoom=current.zoom;
-  hall.rotation.y=position*step;
-  // Pull the eye back across the floor. Keep the original inspection pose.
-  const eyeZ=T.MathUtils.lerp(ring?6.4:1.35,ring?-3:-5.65,zoom);
-  const eyeY=T.MathUtils.lerp(ring?5.6:3.8,ring?3.15:2.75,zoom);
-  const targetY=T.MathUtils.lerp(ring?2.9:2.85,ring?2.7:2.73,zoom);
-  camera.position.set(0,eyeY,eyeZ);
-  camera.lookAt(0,targetY,z);
+  previous=now;
+
+  // Keep the original eye height through the lintel. Lift the gaze only
+  // on the open bridge, after the stone header is behind the viewer.
+  const elapsed=reduce.matches?2400:now-(entered??now);
+  const walk=Math.min(1,elapsed/1500);
+  const reveal=T.MathUtils.smoothstep(elapsed,1130,2220);
+  const far=1-walk*walk*(3-2*walk);
+  hall.rotation.y=position*step+.22*far;
+  gate.visible=walk<1;
+  dirty||=gate.visible||reveal<1;
+  const eyeZ=9.75+7.35*far-1.45*reveal-17.5*zoom;
+  camera.position.set(0,5.2-2.07*far+2*reveal-3.05*zoom,eyeZ);
+  camera.lookAt(0,2.05+.65*reveal-.28*zoom,z);
   bays.forEach((unit,i)=>{
    const st=stations[i],ready=st.restored;
    // Keep the adjacent arches visible at the wider resting angle.
-   const active=Math.abs(((i-position)%10+15)%10-5)<(eyeZ>0?2.35:1.85);
+   const active=Math.abs(((i-position)%10+15)%10-5)<3.45;
    unit.bay.visible=active;unit.ready.visible=ready;unit.shade.visible=st.motherPlaced;
    const repair=st.job?1-st.remainingMs/(st.job.readyAt-st.job.startedAt):0;
    unit.pod.visible=ready||repair>0;unit.pod.position.y=ready?0:-1.36*(1-repair);
-   unit.broken.scale.setScalar(1-repair);
-   unit.broken.visible=unit.ruins.visible=!ready;
+   unit.broken.scale.setScalar(1-repair);unit.broken.position.y=.6*repair;
+   unit.broken.visible=!ready;
    if(active&&st.motherPlaced)machine(unit,st);
    if(!active&&unit.model){unit.bay.remove(unit.model);dispose(unit.model);unit.model=null;}
    if(unit.model)unit.model.visible=st.motherPlaced;
-   if(images[i])images[i].hidden=!active||!!unit.model;
+   if(images[i])images[i].hidden=!active||!!unit.model||z*Math.cos((position-i)*step)>=eyeZ-.2;
   });
   camera.updateMatrixWorld();
   for(const [i,node] of images.entries()){
    if(!node||node.hidden)continue;
    const angle=(position-i)*step;
-   const foot=new T.Vector3(z*Math.sin(angle),ring?1.39:1.1,z*Math.cos(angle)).project(camera);
-   const top=new T.Vector3(z*Math.sin(angle),ring?5.55:5.14,z*Math.cos(angle)).project(camera);
+   const foot=new T.Vector3(z*Math.sin(angle),.83,z*Math.cos(angle)).project(camera);
+   const top=new T.Vector3(z*Math.sin(angle),4.99,z*Math.cos(angle)).project(camera);
    const s=(top.y-foot.y)*.5;
    node.style.cssText='left:'+((foot.x+1)*50)+'%;bottom:'+((foot.y+1)*50)+'%;height:'+(s*100)+'%;width:'+(s*100/camera.aspect)+'%';
   }
-  renderer.render(scene,camera);canvas.dataset.ready='true';
+  renderer.render(scene,camera);
+  if(entered===undefined){
+   firstFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+   if(!firstFrame){fail();return}
+   gl.flush();dirty=true;return;
+  }
+  if(entered===now)present();
+  canvas.dataset.walk=reveal===1?'done':'entering';canvas.dataset.ready='true';
   canvas.dataset.models=bays.filter(b=>b.model).length;
  }
  frame=requestAnimationFrame(draw);
  canvas.addEventListener('webglcontextlost',fail);
  return {sync(state){
-  current=state;initialStations=state.stations;position=state.position;dirty=true;
+  current=state;position=state.position;dirty=true;
  },destroy(){
   stopped=true;cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('webglcontextlost',fail);
+  if(firstFrame)gl.deleteSync(firstFrame);
   dispose(scene);renderer.dispose();unit.dispose();disc.dispose();resources.forEach(m=>m.dispose());
  }};
 }

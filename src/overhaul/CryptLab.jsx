@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {createPortal} from 'react-dom';
+import {createPortal,flushSync} from 'react-dom';
 import {APPROVED_TEN_GUARDIAN_ROSTER as roster} from '../officialBossMotherShips.js';
 import {approvedCryptView,startApprovedCryptRestoration,placeApprovedCryptMother,APPROVED_CRYPT_RESTORATION_CANDIDATES as plans} from './cryptProgression.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
@@ -9,12 +9,12 @@ import {gallery} from './cryptGallery.js';
 import './CryptLab.css';
 
 const language={
- it:['Prova A/B · stato condiviso','Riparti','Scorri per ruotare','Restaurata · vuota','Danneggiata','Restauro','Restaura','Posa','Avvicina','Indietro','Completa prima la postazione','Modello in attesa di approvazione','Prova · Madri simulate · tempo accelerato','Nicchie','Galleria'],
- en:['A/B trial · shared progress','Reset','Swipe to rotate','Restored · empty','Damaged','Restoring','Restore','Place','Inspect','Back','First complete station','Model pending approval','Trial · simulated collection · accelerated time','Alcoves','Gallery'],
- fr:['Essai A/B · état partagé','Rejouer','Glisse pour tourner','Restaurée · vide','Endommagée','Restauration','Restaurer','Placer','Examiner','Retour','Termine le poste','Modèle à approuver','Essai · collection simulée · temps accéléré','Niches','Galerie'],
- de:['A/B-Test · gemeinsamer Stand','Neustart','Zum Drehen wischen','Restauriert · leer','Beschädigt','Restaurierung','Restaurieren','Platzieren','Ansehen','Zurück','Erst Station abschließen','Modell nicht freigegeben','Test · simulierte Sammlung · Zeitraffer','Nischen','Galerie'],
- es:['Prueba A/B · estado común','Reiniciar','Desliza para girar','Restaurada · vacía','Dañada','Restaurando','Restaurar','Colocar','Acercar','Volver','Completa primero el puesto','Modelo pendiente de aprobación','Prueba · colección simulada · tiempo acelerado','Nichos','Galería'],
- zh:['A/B 试玩 · 共享进度','重置','滑动旋转','已修复 · 空','损坏','修复中','修复','放置','查看','返回','请先完成站点','模型待批准','试玩 · 模拟收藏 · 加速时间','壁龛','回廊']
+ it:['Prova Cripta','Riparti','Scorri per ruotare','Restaurata · vuota','Danneggiata','Restauro','Restaura','Posa','Avvicina','Indietro','Completa prima la postazione','Modello in attesa di approvazione','Prova · Madri simulate · tempo accelerato','Nicchie','Galleria'],
+ en:['Crypt trial','Reset','Swipe to rotate','Restored · empty','Damaged','Restoring','Restore','Place','Inspect','Back','First complete station','Model pending approval','Trial · simulated collection · accelerated time','Alcoves','Gallery'],
+ fr:['Essai Crypte','Rejouer','Glisse pour tourner','Restaurée · vide','Endommagée','Restauration','Restaurer','Placer','Examiner','Retour','Termine le poste','Modèle à approuver','Essai · collection simulée · temps accéléré','Niches','Galerie'],
+ de:['Krypta-Test','Neustart','Zum Drehen wischen','Restauriert · leer','Beschädigt','Restaurierung','Restaurieren','Platzieren','Ansehen','Zurück','Erst Station abschließen','Modell nicht freigegeben','Test · simulierte Sammlung · Zeitraffer','Nischen','Galerie'],
+ es:['Prueba Cripta','Reiniciar','Desliza para girar','Restaurada · vacía','Dañada','Restaurando','Restaurar','Colocar','Acercar','Volver','Completa primero el puesto','Modelo pendiente de aprobación','Prueba · colección simulada · tiempo acelerado','Nichos','Galería'],
+ zh:['地穴试玩','重置','滑动旋转','已修复 · 空','损坏','修复中','修复','放置','查看','返回','请先完成站点','模型待批准','试玩 · 模拟收藏 · 加速时间','壁龛','回廊']
 };
 // Trial prerequisites exist only in this component. Never write them to a player inventory.
 const collection={cards:roster.map(g=>({shipId:g.motherId})),approvedGuardianClaims:roster.map(g=>g.bossEncounterId)};
@@ -65,7 +65,7 @@ function Facade({ring,stations}){
  </svg>;
 }
 
-function View({stations,ring,index,select,focus,t,toggle}){
+function View({stations,ring,index,select,focus,t,toggle,reveal}){
  const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
  const [flat,setFlat]=useState(false);
  const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0};
@@ -78,12 +78,15 @@ function View({stations,ring,index,select,focus,t,toggle}){
   let room;
   if(!canvas.current.getContext('webgl2',{antialias:true})){setFlat(true);return}
   try{
-   room=gallery(canvas.current,ring,index,()=>setFlat(true));engine.current=room;
+   room=gallery(canvas.current,ring,index,()=>setFlat(true),()=>flushSync(()=>reveal(true)));engine.current=room;
    sync(index);
   }
   catch{setFlat(true)}
   return()=>{room?.destroy();engine.current=null;cancelAnimationFrame(anim.current)};
  },[ring]);
+ React.useLayoutEffect(()=>{
+  if(flat){sync(pos.current);reveal(true)}
+ },[flat,reveal]);
  useEffect(()=>{sync(pos.current)},[stations,focus,flat]);
  function glide(n){
   cancelAnimationFrame(anim.current);
@@ -101,12 +104,14 @@ function View({stations,ring,index,select,focus,t,toggle}){
   gesture.current=null;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(!cancel&&Math.abs(dx)>Math.max(26,Math.abs(dy)*1.15))move(g.home-Math.sign(dx));
-  else{glide(g.home);if(!cancel&&Math.hypot(dx,dy)<9&&stations[index].motherPlaced)toggle()}
+  else{glide(g.home);const rect=e.currentTarget.getBoundingClientRect();
+   const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+   if(!cancel&&Math.hypot(dx,dy)<9&&Math.abs(x-.5)<.25&&y>.32&&y<.73)toggle()}
  }
- return <div className="crypt-look" tabIndex={0} aria-label={t[2]} aria-roledescription={t[ring?14:13]}
+ return <div className="crypt-look" tabIndex={0} aria-label={t[2]} role="group"
   onKeyDown={e=>{
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(Math.round(pos.current)+(e.key==='ArrowRight'?1:-1))}
-   if(e.key==='Enter'&&stations[index].motherPlaced)toggle();
+   if(e.key==='Enter'&&!e.repeat)toggle();
   }}
   onPointerDown={e=>{
    if(!e.isPrimary||e.button!==0)return;
@@ -130,9 +135,41 @@ function View({stations,ring,index,select,focus,t,toggle}){
  </div>;
 }
 
+// Following a fling Chromium can deliver touchend but suppress the
+// compatibility click. Consume only an actual tap on the fallback exit.
+function TrialExit({label,close,noScene}){
+ const ref=useRef(),origin=useRef();
+ useEffect(()=>{
+  if(!noScene)return;
+  const button=ref.current;
+  function start(e){origin.current=e.touches.length===1?e.touches[0]:null}
+  function cancel(){origin.current=null}
+  function end(e){
+   const from=origin.current,to=e.changedTouches[0];
+   cancel();
+   if(!from||!to||to.identifier!==from.identifier||e.touches.length||!e.cancelable)return;
+   if(Math.hypot(to.clientX-from.clientX,to.clientY-from.clientY)>9)return;
+   if(!button.contains(document.elementFromPoint(to.clientX,to.clientY)))return;
+   e.preventDefault();
+   button.click();
+  }
+  button.addEventListener('touchstart',start,{passive:true});
+  button.addEventListener('touchcancel',cancel);
+  button.addEventListener('touchend',end,{passive:false});
+  return ()=>{
+   button.removeEventListener('touchstart',start);
+   button.removeEventListener('touchcancel',cancel);
+   button.removeEventListener('touchend',end);
+  };
+ },[noScene]);
+ return <button ref={ref} aria-label={label} onClick={close}>‹ {label}</button>;
+}
+
 export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,cityPath}){
  const t=language[words.lang]||language.en;
- const [ring,variant]=useState(false),[index,choose]=useState(0),[focus,zoom]=useState(false);
+ const [shown,reveal]=useState(false);
+ React.useLayoutEffect(()=>{if(!inside||hidden)reveal(false)},[inside,hidden]);
+ const ring=true,[index,choose]=useState(0),[focus,zoom]=useState(false);
  const [inv,set]=useState(initial),[now,time]=useState(Date.now);
  const {stations}=useMemo(()=>approvedCryptView(inv,collection,now),[inv,now]),st=stations[index];
  const plot=useExteriorPlot(frame,!noScene);
@@ -160,33 +197,32 @@ export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,
    return result.inventory;
   });
  }
- const switcher=<div className="crypt-switch" aria-label={t[0]}>
-  {[false,true].map(v=><button key={String(v)} aria-pressed={v===ring} onClick={()=>{variant(v);zoom(false)}} aria-label={(v?'B':'A')+' · '+t[v?14:13]}>{v?'B':'A'}</button>)}
- </div>;
  const facade=<Facade ring={ring} stations={stations}/>;
  const state=st.motherPlaced?st.guardian.name:st.job?t[5]+' · '+Math.ceil(st.remainingMs/1000)+' s':st.restored?t[3]:t[4];
  if(hidden)return null;
- if(!inside)return <>
+ return <>
+ {(!inside||!shown)&&<>
   {plot&&!noScene&&createPortal(facade,plot)}
-  <div className="crypt-test-bar"><span>{t[0]}</span>{switcher}
+  <div className="crypt-test-bar" inert={inside}><span>{t[0]}</span>
    <button onClick={()=>{set(initial());select(0)}}>{t[1]}</button></div>
-  {noScene&&<section className="crypt-access" style={{backgroundImage:'url('+cityPath.replace('helios-home.html','helios-valley.webp')+')'}}>
+  {noScene&&<section className="crypt-access" inert={inside} style={{backgroundImage:'url('+cityPath.replace('helios-home.html','helios-valley.webp')+')'}}>
     <button aria-label={words.museum} onClick={enter}><img alt="" src={cityPath.replace('helios-home.html','volumi/museum-1.webp')}/>{facade}</button>
     <button className="crypt-key" onClick={enter}>{words.enter} · {words.museum}</button>
   </section>}
- </>;
- return <section className="thread-interior crypt-lab" data-style={ring?'B':'A'} aria-label={words.museum} lang={words.lang}>
-  <View {...{stations,index,select,ring,focus,t}} toggle={()=>zoom(!focus)}/>
-  <header><button aria-label={words.returnVillage} onClick={()=>{zoom(false);close()}}>‹ {words.returnVillage}</button>{switcher}</header>
+ </>}
+ {inside&&<section className="thread-interior crypt-lab" aria-busy={!shown} inert={!shown} data-style="B" aria-label={words.museum} lang={words.lang}>
+  <View {...{stations,index,select,ring,focus,t,reveal}} toggle={()=>{if(st.territoryUnlocked&&!st.job)act()}}/>
+  <header><TrialExit label={words.returnVillage} noScene={noScene} close={()=>{zoom(false);close()}}/></header>
   <div className="crypt-direction">‹　{t[2]}　›</div>
   <footer>
    <div aria-live="polite"><strong>{index+1}/10 · {st.guardian.name}</strong>
-   <div>{t[ring?14:13]}{!st.motherPlaced&&' · '+state}</div></div>
+   <div>{!st.motherPlaced&&state}</div></div>
    {st.guardian.designPending&&(st.restored||!st.territoryUnlocked)?<p>{t[11]}</p>:!st.territoryUnlocked?<p>{t[10]} {stations.findIndex(s=>!s.completed)+1}</p>:
     st.job?<progress max="4000" value={4000-st.remainingMs} aria-label={t[5]}/>:
     <button className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</button>}
    <small>{t[12]}</small>
   </footer>
- </section>
+ </section>}
+ </>;
 }
 
