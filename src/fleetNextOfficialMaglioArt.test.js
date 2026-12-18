@@ -32,7 +32,7 @@ test('All 33 Metal Robot Attack cards use their approved assets, printed rules a
     assert.deepEqual([(dimensions&0x3fff)+1,((dimensions>>>14)&0x3fff)+1],[3072,4608],id);
     assert.equal((dimensions>>>28)&1,1,'Missing transparency on '+id);
     for(const [path,digest] of [[cardFacePath(id),row.robotAttack.frontSha256],
-      [cardDisplayFacePath(id),row.robotAttack.baseSha256],[cardPreviewFacePath(id),row.robotAttack.previewSha256]]){
+      [cardDisplayFacePath(id),row.robotAttack.baseSha256],[archivePreview(id),row.robotAttack.previewSha256]]){
       const bytes=asset('public'+path);
       assert.equal(bytes.toString('ascii',8,12),'WEBP',id);
       assert.equal(sha(bytes),digest,path);
@@ -78,3 +78,9 @@ test('Metal cards from the hand deploy to either Robot Attack slot and are revea
     }
   }
 });
+
+// Preserve coverage of the original preview files when the hand uses full-scene art.
+import {hasTerrainFront} from './terrainRobotFronts.js';
+function archivePreview(id){
+ return hasTerrainFront(id)?'/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
+}

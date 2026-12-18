@@ -24,10 +24,17 @@ const singleShots=['ionic-01','ionic-02','ionic-03','mineral-01','mineral-02',
  'aerial-01','aerial-02','radiant-01','radiant-02','radiant-03']
  .flatMap(key=>suffixes.map(suffix=>'weapon-base-'+key+suffix));
 
-test('La base comune accetta soltanto le sessanta varianti approvate',()=>{
- const ids=[...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+const terrainIds=[
+ 'weapon-base-void-01','weapon-base-void-02','weapon-base-void-03',
+ 'weapon-base-gravity-01','weapon-base-gravity-02','weapon-base-gravity-03',
+ 'weapon-confirmed-metallic-maglio','weapon-confirmed-metallic-slitta',
+ 'weapon-confirmed-refrigerant-compression','weapon-designed-cryogenic-ago-inverno-nero'
+].flatMap(stem=>suffixes.map(s=>stem+s));
+
+test('La base comune accetta soltanto le cento varianti approvate',()=>{
+ const ids=[...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(print).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,60);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,100);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma'),null);
 });
@@ -115,4 +122,42 @@ test('Le quaranta illustrazioni approvate conservano gli abbinamenti ID e SHA-25
  const rows=singleShots.map(id=>id+' '+createHash('sha256').update(readFileSync('public'+fullBleedArt(id))).digest('hex'));
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),
   'cb926f51415b04653a3ffbc8452f16d858e4d90c94773937136b61e300a607cd');
+});
+
+function shotsOn(id,ice=false,supports=2){
+ const battle=createMaglioReviewBattle({cardId:id,supports:true});
+ battle.sides.B.escorts=battle.sides.B.escorts.slice(0,supports);
+ if(ice)battle.terrain={id:'T01',untilPly:20};
+ for(const side of Object.values(battle.sides))side.generatorReadyAtTurn=999;
+ const result=resolvePreparedFleetTurn(battle,'A',{cards:[0],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'},battle.turnStartedAtMs+1000);
+ assert.ok(result.ok,result.reason);
+ return fleetWeaponProjectiles(result.events).filter(x=>x.cardId===id);
+}
+
+for(const id of terrainIds)test('Fronte a tutta immagine e potenza effettiva · '+id,()=>{
+ const shots=shotsOn(id),salvo=id.includes('maglio'),ice=id.includes('inverno-nero');
+ assert.equal(cardPreviewFacePath(id),fullBleedArt(id));
+ assert.equal(shots.length,ice?2:print[id].effectSpec.salvoCount||1);
+ assert.equal(new Set(shots.map(x=>x.targetId)).size,ice?2:1);
+ if(salvo)assert.equal(shots[0].salvo.damageScope,'total');
+ for(const locale of ['it','en']){
+  const f=fullBleedFields(id,locale),it=locale==='it';
+  assert.equal(f.name,localizedCardText(card(id),locale).name);
+  assert.equal(f.primary,'ATK '+shots[0].appliedPower+' HP');
+  assert.equal(f.unit,ice?(it?'per Supporto':'per Support'):salvo?(it?'totale salva':'salvo total'):(it?'1 bersaglio':'1 target'));
+  if(salvo)assert.ok(f.lines[0].startsWith(shots.length+' '));
+  if(ice){
+   const hits=shotsOn(id,true);
+   assert.deepEqual(hits.map(x=>x.targetKind),['escort','escort','part']);
+   assert.equal(shotsOn(id,true,1).length,1);
+   assert.ok(f.lines[0].includes(hits[0].appliedPower+' HP'));
+   assert.ok(f.lines[1].includes(hits[2].appliedPower+' '));
+  }
+ }
+ assert.deepEqual(fullBleedFields(id,'de'),fullBleedFields(id,'en'));
+});
+
+test('Abbinamento dei quaranta fronti a tutta immagine approvati',()=>{
+ const rows=terrainIds.map(id=>id+' '+createHash('sha256').update(readFileSync('public'+fullBleedArt(id))).digest('hex'));
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'ffc53a914a858a04d2706215d3904dc842ce0e3cf133e8b1c56b70213d4ea08e');
 });

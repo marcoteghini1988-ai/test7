@@ -45,7 +45,7 @@ test('The approved Ice faces are exact HD assets with independent English and It
   assert.equal('public'+cardDisplayFacePath(row.id),row.textBase);
   assert.equal(row.robotAttack.frontSha256,sha(front));
   assert.equal(row.robotAttack.baseSha256,sha(base));
-  const preview=readFileSync('public'+cardPreviewFacePath(row.id));
+  const preview=readFileSync('public'+archivePreview(row.id));
   assert.equal(sha(preview),row.robotAttack.previewSha256,row.id);
   for(const image of [front,base]){
    assert.equal(image.toString('ascii',8,16),'WEBPVP8X');
@@ -111,3 +111,9 @@ test('Ice contact geometry draws finite frames and audio has nonzero samples for
  }
  assert.ok(commands>500);
 });
+
+// Preserve coverage of the original preview files when the hand uses full-scene art.
+import {hasTerrainFront} from './terrainRobotFronts.js';
+function archivePreview(id){
+ return hasTerrainFront(id)?'/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
+}

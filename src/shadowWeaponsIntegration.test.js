@@ -34,7 +34,7 @@ test('The approved 27 originals and independently lettered HD bases reach the no
     assert.ok(bytes[20]&16,'missing alpha channel');
    }
   }
-  const preview=cardPreviewFacePath(row.id);
+  const preview=archivePreview(row.id);
   assert.equal(preview,'/assets/fleet-weapon-fronts/robot-attack/preview/'+row.id+'.webp');
   const previewBytes=readFileSync(new URL('../public'+preview,import.meta.url));
   assert.equal(createHash('sha256').update(previewBytes).digest('hex'),row.robotAttack.previewSha256);
@@ -73,3 +73,9 @@ test('Mixed native card activations finish their reveals before the Shadow seque
  const none=fleetResolutionSequence([{...strike(ash),actualDamage:0,projectileEmitted:false}],[]);
  assert.equal(none.shadow.length,0);
 });
+
+// Preserve coverage of the original preview files when the hand uses full-scene art.
+import {hasTerrainFront} from './terrainRobotFronts.js';
+function archivePreview(id){
+ return hasTerrainFront(id)?'/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
+}

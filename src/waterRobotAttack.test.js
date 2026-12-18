@@ -29,7 +29,7 @@ test('All thirty Water Robot Attack editions retain their collectible IDs, evolu
     const images = [
       [cardFacePath(id), entry.robotAttack.frontSha256],
       [cardDisplayFacePath(id), entry.robotAttack.baseSha256],
-      [cardPreviewFacePath(id), entry.robotAttack.previewSha256],
+      [archivePreview(id), entry.robotAttack.previewSha256],
     ];
     for (const [path, expected] of images) {
       assert.ok(path.includes('/robot-attack/'), id);
@@ -56,3 +56,9 @@ test('All thirty Water Robot Attack editions retain their collectible IDs, evolu
     assert.equal(weaponEffectProfile(id).kind, entry.kind);
   }
 });
+
+// Preserve coverage of the original preview files when the hand uses full-scene art.
+import {hasTerrainFront} from './terrainRobotFronts.js';
+function archivePreview(id){
+ return hasTerrainFront(id)?'/assets/fleet-weapon-fronts/robot-attack/preview/'+id+'.webp':cardPreviewFacePath(id);
+}

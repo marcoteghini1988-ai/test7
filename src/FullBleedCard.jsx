@@ -1,3 +1,4 @@
+import {hasTerrainFront} from './terrainRobotFronts.js';
 import React,{createContext,useContext,useId,useLayoutEffect,useRef,useState} from 'react';
 import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
 import {CARD_VIEWBOX,ICON_SLOTS,cardFrontLayout} from './cardFrontLayout.js';
@@ -45,7 +46,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   observer.observe(svg);
   return ()=>observer.disconnect();
  },[]);
- const prism=f.tier===3;
+ const prism=f.tier===3,outline=hasTerrainFront(cardId);
  const stop=f.tier===1?[0,.47,.64,.8,1]:[0,.35,.60,.81,1];
  const colors={category:f.labelColor||f.accent,title:'#fff5e3',primary:'#fff2dc',cost:'#ffd9a8',duration:'#ffd9a8',rarity:`url(#${prefix}metal)`};
  // Fit only the overflowing line, after font load and every locale change.
@@ -72,7 +73,7 @@ export function CardInk({fields:f,cardId,className='',style}){
  const shade=(cx,cy,rx,ry,opacity)=><ellipse {...{cx,cy,rx,ry,opacity}} fill={`url(#${prefix}shade)`}/>;
  return <svg ref={ref} className={'weapon-salvo-marks card-text-layer full-bleed-ink '+className} style={style}
   viewBox={CARD_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false"
-  data-card-text-id={cardId} data-card-text-locale={f.locale} data-size={mini?'mini':'full'}>
+  data-ink-outline={outline?'true':undefined} data-card-text-id={cardId} data-card-text-locale={f.locale} data-size={mini?'mini':'full'}>
   <defs>
    <radialGradient id={prefix+'shade'}>
     <stop stopColor="#090807"/><stop offset=".52" stopColor="#0a0807" stopOpacity=".67"/><stop offset="1" stopColor="#0a0807" stopOpacity="0"/>
@@ -81,10 +82,12 @@ export function CardInk({fields:f,cardId,className='',style}){
     {(metals[f.tier]||metals[0]).map((color,i)=><stop key={i} offset={stop[i]} stopColor={color}/>)}
    </linearGradient>
   </defs>
+  {!outline&&<>
   {shade(310,101,300,65,.35)}
   {shade(315,785,290,95,prism?.78:.54)}
   {shade(329,852,316,113,prism?.73:.51)}
   {shade(323,926,106,38,.51)}
+  </>}
   {f.glyph&&<Glyph kind={f.glyph} slot="category" accent={f.accent} prefix={prefix}/>}
   {f.elementGlyph&&<Glyph kind={f.elementGlyph} slot="element" accent={f.elementColor||'#ffc075'} prefix={prefix}/>}
   <g data-card-translatable-text="true">

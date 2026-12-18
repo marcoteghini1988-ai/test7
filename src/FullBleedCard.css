@@ -10,3 +10,9 @@ svg.full-bleed-ink[data-size=mini] text{stroke-width:8;stroke:#130d0b}
 
 /* Keep the entire resting card clear of the battle HUD. */
 .live-hand-special:not(.live-chosen):has(>.full-bleed-ink){translate:0 -32%}
+
+/* Keep the terrain visible behind the lettering on these editions. */
+svg.full-bleed-ink[data-ink-outline] text{stroke:#090813;stroke-width:4.8;stroke-linejoin:round;paint-order:stroke fill;text-shadow:0 1px 3px #04040bf5,0 0 3px #04040bdd}
+svg.full-bleed-ink[data-ink-outline] text[data-slot=primary]{stroke-width:6}
+svg.full-bleed-ink[data-ink-outline][data-size=mini] text{stroke-width:9;stroke:#080913;text-shadow:0 0 1px #040309}
+svg.full-bleed-ink[data-ink-outline][data-size=mini] text[data-slot=primary]{stroke-width:12}
