@@ -1,9 +1,11 @@
+import {FullBleedFace} from './FullBleedCard.jsx';
+import {fullBleedArt} from './fullBleedCard.js';
 import {approvedCryptView} from './overhaul/cryptProgression.js';
 import {approvedMineralConversionCost,APPROVED_MACHINE_EVOLUTION_MINUTES} from './overhaul/progressionBalance.js';
 import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
-import {cardDisplayFacePath} from './fleetNext/rules.js';
+import {cardDisplayFacePath,cardFacePath} from './fleetNext/rules.js';
 import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
 import LibraryRoom from './overhaul/LibraryRoom.jsx';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
@@ -304,7 +306,8 @@ export function ApprovedMachineAlbum({onRedeemMythic,onExitLibrary}={}){
  const mythic=GUARDIAN_COMBO_CARDS.find(c=>c.mythic),mysteryEntry={id:mythic.id,kind:'mythic',name:locale==='it'?mythic.nome:mythic.name,front:guardianComboFacePath(mythic.id,locale),owned:fleet.owned[mythic.id]||0};
  const selected=opened==='mythic'?mysteryEntry:entries.find(e=>e.id===opened);
  async function redeem(e){e.preventDefault();if(typeof onRedeemMythic!=='function'||!mythicCode.trim()||redeeming)return;setRedeeming(true);try{const result=await onRedeemMythic(mythicCode.trim());setRedemptionNotice(result?.ok?'Carta riscattata':'Codice non riconosciuto');if(result?.ok)refresh(r=>r+1);}catch{setRedemptionNotice('Verifica non disponibile. Riprova.');}finally{setMythicCode('');setRedeeming(false);}}
- const show=e=>e.kind==='mother'?<ShipCard shipId={e.model} rarita={e.rarity} level={combatLevelForRarity(e.model,e.rarity)} fleetProgression/>:e.kind==='support'?<SupportMachineCard model={e.model} rarity={e.rarity}/>:<img src={e.front} alt={e.name} draggable={false} style={{maxWidth:'100%',maxHeight:'75vh'}}/>;
+ const show=e=>fullBleedArt(e.id)?<FullBleedFace cardId={e.id} language={locale}
+  fallback={<img src={cardFacePath(e.id)} alt={e.name} draggable={false}/>}/>:e.kind==='mother'?<ShipCard shipId={e.model} rarita={e.rarity} level={combatLevelForRarity(e.model,e.rarity)} fleetProgression/>:e.kind==='support'?<SupportMachineCard model={e.model} rarity={e.rarity}/>:<img src={e.front} alt={e.name} draggable={false} style={{maxWidth:'100%',maxHeight:'75vh'}}/>;
  return <section aria-label="Album delle carte della campagna" data-album-revision={revision}>
   {onExitLibrary?<LibraryRoom entries={entries} mystery={mysteryEntry} renderCard={show} onExit={onExitLibrary} onMystery={()=>{setMythicCode('');setRedemptionNotice('');setOpened('mythic');}}/>:<CollectionBook entries={entries} onInspect={id=>setOpened(id)} renderCard={show} includeMystery mysteryEntry={mysteryEntry} onMystery={()=>{setMythicCode('');setRedemptionNotice('');setOpened('mythic');}}/>}
   {selected&&<dialog ref={dialog} className="mother-card-dialog es-math-scope" onClose={()=>{setOpened(null);setMythicCode('');setRedemptionNotice('');}} aria-label={opened==='mythic'&&!selected.owned?'Carta Mitica':selected.name}>

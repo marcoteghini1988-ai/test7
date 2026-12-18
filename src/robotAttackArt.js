@@ -1,3 +1,4 @@
+import {fullBleedArt} from './fullBleedCard.js';
 import registry from './fleetNext/approvedWeaponIntegration.json' with {type:'json'};
 
 const assetRoot = (import.meta.env?.VITE_ASSET_ROOT || '/assets').replace(/\/+$/, '');
@@ -16,7 +17,7 @@ export function robotAttackBasePath(id) {
 
 const previewIds = new Set(registry.cards.filter(card => card.robotAttack?.previewSha256).map(card => card.id));
 export function robotAttackPreviewPath(id) {
-  return previewIds.has(id) ? `${frontFolder}preview/${id}.webp` : null;
+  return fullBleedArt(id) || (previewIds.has(id) ? `${frontFolder}preview/${id}.webp` : null);
 }
 
 // Positions on the 3072 × 4608 original frames for earlier illustrated families.

@@ -1,3 +1,4 @@
+import {fullBleedArt} from '../fullBleedCard.js';
 import React,{useEffect,useRef,useState} from 'react';
 import './LibraryRoom.css';
 
@@ -138,7 +139,7 @@ export default function LibraryRoom({entries,mystery,renderCard,onExit,onMystery
  const selected=view.card?([...list,mystery].find(e=>e?.id===view.card)):null;
  const italian=finals.some(e=>e.front?.includes('/it/'));
  function face(e){
-  const files=albumFaces[e.id],isFinal=e.kind==='guardian'||e.kind==='mythic';
+  const files=!fullBleedArt(e.id)&&albumFaces[e.id],isFinal=e.kind==='guardian'||e.kind==='mythic';
   if(isFinal&&!own(e))return <span className="g-unknown" aria-label="Da scoprire">?</span>;
   return <div className={'g-face '+(e.owned>0?'obtained':'imprint')}>{files?<img src={faceArt+files[italian?1:0]} draggable="false" alt={e.name}/>:renderCard(e)}</div>;
  }

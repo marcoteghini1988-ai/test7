@@ -1,3 +1,5 @@
+import {FullBleedLocale} from './FullBleedCard.jsx';
+import {fullBleedFields} from './fullBleedCard.js';
 import {voltilleryBattleView,voltilleryEmitter} from './voltilleryBattleView.js';
 import {CITY_CAMPAIGN_ROUTES,readLegacyCityHistory,resolveGravityCityBattle} from './cityCampaignRoutes.js';
 import {approvedCampaignEncounterForBattle as gravityBattleProfile} from './officialBossMotherShips.js';
@@ -29,7 +31,7 @@ import ShadowBatchBattleEffects,{AttachedShadowDrones} from './ShadowBatchBattle
 // Eclissi Stellare: nuovo motore tattico, PLANCIA 3D ORIGINALE invariata.
 // Usa i medesimi pezzi, hardpoint, scudiere SVG, arena e geometria del
 // renderer OfficialLiveBattle3D. NON usa FleetCardBattle.css né cards-site.
-import React,{useEffect,useLayoutEffect,useMemo,useState,useRef} from 'react';
+import React,{useContext,useEffect,useLayoutEffect,useMemo,useState,useRef} from 'react';
 import {MagneticGrappleTethers} from './MagneticWeaponEffects.jsx';
 import FleetDeckPiles from './FleetDeckPiles.jsx';
 import {ASSET_ROOT,MountedWeapons} from './ShipPresentation.jsx';
@@ -585,13 +587,15 @@ function TrapReveal({event}){
 function OriginalSpecialHandCard({type,index,selected,disabled,onClick,offset,grade=1,motherLevel=1,unavailableReason='',modernBalance=false,reviewCardFacePath=null}){
  const def=displayedCard(type,modernBalance);
  const rarity=exclusiveRarityAtLevel(def,motherLevel);
- const description=def?cardTextDescription(def,describeEffect(def,grade)):'Carta tattica';
+ const language=useContext(FullBleedLocale);
+ const print=language&&fullBleedFields(type,language);
+ const description=print?.description||(def?cardTextDescription(def,describeEffect(def,grade)):'Carta tattica');
  const isEnergy=def?.effectSpec?.type==='energy'||def?.kind==='energy';
  const isTrap=def?.effectSpec?.type==='trap'||def?.kind==='trap';
  const role=isEnergy?'energy':cardVisualFamily(def,cardRole(type))==='counter'?'counter':isTrap?'trap':cardVisualFamily(def,cardRole(type));
  const familyGlyph=isEnergy?FLEET_ELEMENTS[def.effectSpec.elementId]?.symbol||'ϟ':
   {strategy:'◎',attack:'◎',defense:'⬡',counter:'⬡',trap:'◈',character:'♛',terrain:'◈',support:'✚',control:'◎'}[role]||'✦';
- const name=cardTextName(def)||type;
+ const name=print?.name||cardTextName(def)||type;
  const categoryLabel=localizedCardText(def)?.category||cardCategoryLabel(def,role);
  const art=type&&def?(reviewCardFacePath?.(type,grade)||cardFacePath(type,grade)):officialSpecialArtPath(type);
  const fallbackImages={

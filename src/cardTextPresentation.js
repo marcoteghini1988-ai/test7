@@ -1,3 +1,4 @@
+import {fullBleedFields} from './fullBleedCard.js';
 import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
@@ -41,6 +42,8 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ const illustrated=fullBleedFields(definition.id,locale);
+ if(illustrated)return illustrated;
  if(characters[definition.id]){
   const l=normalizeCardTextLocale(locale),d=characters[definition.id][l];
   return {name:d.name,description:d.duration+' · '+d.body,rarity:d.rar,category:l==='it'?'PERSONAGGIO':'CHARACTER'};

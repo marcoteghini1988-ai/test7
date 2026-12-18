@@ -1,3 +1,5 @@
+import {FullBleedInk} from '../FullBleedCard.jsx';
+import {fullBleedArt} from '../fullBleedCard.js';
 import React,{useState,useRef,useEffect} from 'react';
 import {shopTrial,shopReceipt,saveShopReceipt} from './arenaTrial.js';
 import {FLEET_INVENTORY_KEY,createFleetInventory,readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';
@@ -134,7 +136,8 @@ function Face({id,full=false,eager=false,cover=false}){
  const lang=React.useContext(CardLanguage),uid=React.useId();
  const [index,change]=useState(0),[loaded,show]=useState(''),[engraved,print]=useState('');
  const official=albumFront(id,lang);
- const paths=[...new Set([official,cardFacePath(id)].filter(Boolean))];
+ const illustrated=!cover&&fullBleedArt(id);
+ const paths=[...new Set([illustrated,official,cardFacePath(id)].filter(Boolean))];
  const src=paths[index],base=!cover&&src===official&&hasCardTextLayer(id);
  const layer=base?cardTextSvgContents(id,lang,uid):'';
  const ink=layer.match(/^<image href="([^"]+)"/)?.[1];
@@ -142,6 +145,7 @@ function Face({id,full=false,eager=false,cover=false}){
  const title=catalog[id]?(localizedCardText(catalog[id],lang)?.name||cardTextName(catalog[id])):id;
  return <span className="stall-face" data-id={id} data-ready={!!src&&loaded===src&&(!ink||ink===engraved)} aria-hidden="true">
   {src&&<img key={src} loading={full||eager?'eager':'lazy'} src={src} alt="" draggable="false" onLoad={()=>show(src)} onError={failed}/>}
+  {illustrated&&src===illustrated&&<FullBleedInk cardId={id} language={lang}/>}
   {base&&<svg viewBox="0 0 3072 4608" preserveAspectRatio="none" className="weapon-salvo-marks card-text-layer" focusable="false">
    <g dangerouslySetInnerHTML={{__html:robotAttackMarks(id)}}/>
    {ink?<image href={ink} width="3072" height="4608" onLoad={()=>print(ink)} onError={failed}/>:<g dangerouslySetInnerHTML={{__html:layer}}/>}

@@ -1,3 +1,5 @@
+import {FullBleedLocale} from './FullBleedCard.jsx';
+import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import FusionPreparationPanel from './overhaul/FusionPreparationPanel.jsx';
 import {characters} from './fleetNext/launchCharacters.js';
@@ -29,7 +31,8 @@ function FleetCardArt({id,name,grade=1,large=false}){
  name=cardTextName(WEAPON_NEAR_FINAL_BY_ID[id]||card(id))||name;
  const width=large?114:38;
  if(characters[id])return <CharacterZoom id={id} width={width}/>;
- const front=cardFacePath(id,grade),preview=robotAttackPreviewPath(id);
+ const illustrated=fullBleedArt(id);
+ const front=illustrated||cardFacePath(id,grade),preview=!illustrated&&robotAttackPreviewPath(id);
  if(!front){
   const definition=WEAPON_NEAR_FINAL_BY_ID[id]||card(id),text=definition?cardTextDescription(definition,describeEffect(definition,grade)):name;
   return <div role="img" aria-label={'Carta '+name+' · '+text}
@@ -53,7 +56,8 @@ function FleetCardArt({id,name,grade=1,large=false}){
 
 
 export default function FleetCollectionWorkshop({initialTab='generic',approvedCampaign=false,approvedMotherId=null}){
- useCardTextLocale();
+ const textLocale=useCardTextLocale();
+ const language=React.useContext(FullBleedLocale)??textLocale;
  const allowed=['generic','characters','boss'];
  const [inventory,setInventory]=useState(()=>readFleetInventory());
  const [selectedDeck,setSelectedDeck]=useState(()=>approvedCampaign?(approvedVillageView(readFleetInventory()).activeDeck||[]):readNextDeckSelection());
@@ -108,6 +112,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
  }
  function genericCardTile(c){
   const owned=inventory.owned[c.id]||0,equipped=deckInfo.baseDeck.filter(id=>id===c.id).length;
+  const print=fullBleedFields(c.id,language);
   const copies=Math.min(owned,cardCopyLimit(c.id));
   const isElementalTerrain=Object.hasOwn(ELEMENTAL_TERRAIN_BY_ID,c.id);
   const isEnergy=c.effectSpec?.type==='energy';
@@ -116,10 +121,10 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
   const price=c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
    ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
-   <FleetCardArt id={c.id} name={c.nome||c.name} large/>
-   <strong>{cardTextName(c)}</strong>
+   <FleetCardArt id={c.id} name={print?.name||c.nome||c.name} large/>
+   <strong>{print?.name||cardTextName(c)}</strong>
    <div style={small}>{c.rarita||'Comune'} · {collectionCategory(c,c.sottotipo||c.category||c.kind)}{isEnergy?' · '+c.charges+' '+(c.charges===1?'carica':'cariche'):''}</div>
-   <p style={small}>{cardTextDescription(WEAPON_NEAR_FINAL_BY_ID[c.id]||c,describeEffect(WEAPON_NEAR_FINAL_BY_ID[c.id]||c))}</p>
+   <p style={small}>{print?.description||cardTextDescription(WEAPON_NEAR_FINAL_BY_ID[c.id]||c,describeEffect(WEAPON_NEAR_FINAL_BY_ID[c.id]||c))}</p>
    <p style={small}>Possedute: {owned} · Nel mazzo: {equipped} · Limite mazzo: {cardCopyLimit(c.id)}{isWeapon?' · Limite inventario: '+maxOwned:''}</p>
    <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
     <button style={btn} disabled={equipped>=copies||deckInfo.baseDeck.length>=deckInfo.capacity}

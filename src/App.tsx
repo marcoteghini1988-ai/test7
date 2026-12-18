@@ -1,3 +1,4 @@
+import {FullBleedLocale} from './FullBleedCard.jsx';
 import {hapticsEnabled,setHapticsEnabled} from './weaponHaptics.js';
 import React, {
   useState,
@@ -7191,6 +7192,7 @@ function App() {
   // 5. RENDER PRINCIPALE APP & SCHERMATE DI GIOCO
   // --------------------------------------------------------------------------
   return (
+    <FullBleedLocale.Provider value={lang}>
     <div className="app-viewport-916">
       {step !== 'game' && <DeepSpaceUniverseCanvas currentEnvironmentId={equippedEnvironment} />}
 
@@ -8528,6 +8530,7 @@ function App() {
 
 
     </div>
+    </FullBleedLocale.Provider>
   );
 }
 

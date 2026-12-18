@@ -1,0 +1,12 @@
+.full-bleed-face{display:block;position:relative;aspect-ratio:2/3;width:min(100%,50vh);max-height:75vh}
+.full-bleed-face>img{display:block;width:100%;height:100%}
+.full-bleed-face>img,img[src*="/fleet-weapon-fronts/full-bleed/"]{clip-path:inset(0 round 4.615% / 3.077%)}
+svg.full-bleed-ink text{
+ font-family:"Eclissi Vettore",sans-serif;font-weight:400;letter-spacing:normal;text-transform:none;text-rendering:geometricPrecision;
+ stroke:#1c1211b8;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke fill;
+ text-shadow:0 2px 6px #080707d9;
+}
+svg.full-bleed-ink[data-size=mini] text{stroke-width:8;stroke:#130d0b}
+
+/* Keep the entire resting card clear of the battle HUD. */
+.live-hand-special:not(.live-chosen):has(>.full-bleed-ink){translate:0 -32%}
