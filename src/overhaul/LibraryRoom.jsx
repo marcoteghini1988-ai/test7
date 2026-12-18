@@ -39,6 +39,11 @@ const roomArt=import.meta.env.BASE_URL+'assets/biblioteca-v12/';
 const pinnedAssets = (import.meta.env.VITE_ASSET_ROOT || '').replace(/\/+$/, '');
 const faceArt = /^https:\/\/raw\.githubusercontent\.com\/marcoteghini1988-ai\/test7\/[a-f0-9]{40}\/public\/assets$/.test(pinnedAssets)
  ? pinnedAssets+'/biblioteca-v12/faces/' : roomArt+'faces/';
+// Share the album index with the market without rebuilding or duplicating any fronts.
+export function albumFront(id,locale){
+ const entry=albumFaces[id];
+ return entry?faceArt+entry[locale==='it'?1:0]:null;
+}
 function FloorMechanism({frame,label,final,secret,art,action}){
  const d=ease(frame.door),h=ease(frame.lift),ready=frame.current&&frame.current===frame.target&&h===1;
  return <div className="lift-drawing mech6" data-door={frame.door.toFixed(2)} data-lift={frame.lift.toFixed(2)}>

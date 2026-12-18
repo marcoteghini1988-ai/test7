@@ -2,93 +2,127 @@
 .approved-village-panel:has(.market-room)>.approved-village-panel-scroll{overflow:hidden;padding:0}
 .approved-village-panel:has(.market-room)>.approved-village-panel-head{position:absolute;top:7px;left:8px;z-index:6;padding:0;border:0}
 .approved-village-panel:has(.market-room)>.approved-village-panel-head button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#08141dec;border:1px solid #e0bb7e;color:#ffedcd;padding:0}
-.market-room{position:absolute;inset:0;overflow:hidden;container-type:size;color:#ffedc9;text-align:center;isolation:isolate;font:15px/1.4 Georgia,serif}
+.market-room{position:absolute;inset:0;overflow:clip;container-type:size;color:#ffedc9;text-align:center;isolation:isolate;font:15px/1.4 Georgia,serif}
 .market-room *{box-sizing:border-box}
 .market-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;animation:approach 1.2s ease-out both}
 .market-room::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#091014b0,transparent 19%,transparent 78%,#0a0503db);pointer-events:none}
 .market-room>header{position:absolute;top:6px;left:62px;right:8px;display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:0 8px;min-height:46px;background:#101d20eb;border:1px solid #b99661;border-radius:8px;box-shadow:0 3px 7px #0008;font:600 clamp(12px,3.4cqw,16px) Georgia,serif;color:#ffdfa3}
 .market-room button,.market-room input,.market-room select{min-height:44px;cursor:pointer;color:inherit;font:inherit;border:0;background:none;touch-action:manipulation;overflow-wrap:anywhere}
 .market-room :focus-visible{outline:2px solid #fff7b6;outline-offset:2px}
-.counter{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
-.counter button{pointer-events:auto}
-.wares,.drawers{display:flex;width:min(96%,105cqh,730px);align-items:flex-end;justify-content:center}
-.wares{position:absolute;bottom:19%;height:41%;gap:2%}
-.wares button{width:32%;height:100%;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;padding:0 0 2px;animation:slide-goods .76s ease-out both}
-.wares button:nth-child(2){animation-delay:.09s}
-.wares button:nth-child(3){animation-delay:.17s}
-.wares button>b,.drawers button{background:linear-gradient(155deg,#443223,#221914 46%,#3f3026);border:1px solid #d6af71;box-shadow:0 4px 2px #160d09,0 6px 9px #0008,inset 0 0 0 3px #312318,inset 0 0 0 4px #967044;border-radius:5px;text-shadow:0 2px 1px black;font:700 clamp(12px,3.3cqw,17px) Georgia,serif;padding:9px 4px;width:100%;margin-top:14px}
-.wares button:active>b,.drawers button:active{transform:translateY(3px)}
-.drawers{height:17%;align-items:center;gap:2%}
-.drawers button{flex:1;min-width:0;margin:0;padding:7px 4px;min-height:50px;color:#ffdfaa}
-.drawers small,.stock small,.market-room article small{display:block;font:11px/1.3 system-ui}
-.counter>small{padding-bottom:2cqh;font:600 clamp(10px,3cqw,14px) system-ui;text-shadow:0 1px 3px black}
-.stall-face{display:block;position:relative;aspect-ratio:2/3;border-radius:5%;overflow:hidden;background:#192934;flex:none}
-.stall-face img,.stall-face svg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.stall-face b{display:grid;place-items:center;position:absolute;inset:0;font-size:12px;overflow-wrap:anywhere}
-.wares .stack,.wares .carton,.foil{position:relative;display:block;aspect-ratio:2/3;width:min(19cqw,14cqh,124px);filter:drop-shadow(1px 8px 5px #10070088);transform-origin:bottom}
-.wares .stack .stall-face{position:absolute;inset:0;transform-origin:center bottom;box-shadow:0 0 0 1px #f0c797,1px 1px 6px #000}
-.stack .stall-face:first-child{transform:rotate(-11deg) translateX(-10%)}
-.stack .stall-face:nth-child(2){transform:rotate(11deg) translateX(10%)}
-.carton{background:#132f38;box-shadow:1px -1px #ffe9b2,3px -3px #77412c,6px -6px #d0a477,9px -9px #372a1e,11px -11px #e4c582;border:2px solid #d6af71}
-.carton::after{content:"HELIOS";position:absolute;inset:40% -4% auto;background:#103134;border-block:2px solid #ffd08d;padding:.4em 0;font:700 clamp(10px,2.6cqw,15px) Georgia;letter-spacing:.08em}
-.foil{--tone:#cd904c;width:min(24cqw,18cqh,135px);padding:9% 5%;background:linear-gradient(104deg,#342b2b,var(--tone),#ffe8aa 23%,var(--tone) 30%,#423435 70%,var(--tone) 94%,#342822);box-shadow:inset 0 0 0 1px #e8bc86;isolation:isolate;overflow:hidden}
-.foil[data-rank="1"]{--tone:#529ccf}.foil[data-rank="2"]{--tone:#c178d6}.foil[data-rank="3"]{--tone:#efbd37}
-.foil .stall-face{position:absolute;inset:8% 5%;width:90%;height:84%}
-.foil::after,.foil::before{content:"";position:absolute;inset:0 0 94%;background:repeating-linear-gradient(90deg,#31240f99,transparent 3px,#ffdb9188 4px)}
-.foil::after{inset:94% 0 0}
-.foil b,.foil i{position:absolute;inset:9% 4% auto;font:700 clamp(10px,3.1cqw,16px) Georgia;letter-spacing:.08em;color:#ffeaba;background:#0c222a;padding:4% 0}
-.foil i{inset:auto 5% 8%;color:#ffe3ae}
-.foil b::after{content:"";position:absolute;left:-150%;top:-100%;height:1200%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:foil-flash 5s infinite}
-.ledger{position:absolute;inset:60px 0 0;max-width:660px;margin:auto;padding:0 3% 30px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(100deg,#162f30fa,#0d1c20fb);border:2px solid #cb9b5c;border-radius:16px 16px 0 0;box-shadow:0 -8px 32px #0009;animation:drawer .33s ease-out}
-.ledger>header{position:sticky;top:0;z-index:4;background:#122728;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bca478;gap:6px}
-.ledger h2{font-size:clamp(16px,5cqw,22px);margin:4px}
-.ledger p,.ledger h3{margin:9px auto;font-family:system-ui;font-size:14px}
-.ledger article{display:flex;align-items:center;justify-content:center;gap:8%;padding:14px 0;border-bottom:1px solid #98836099}
-.ledger article>div{width:58%}
-.ledger article .foil,.ledger article>.stall-face{width:min(25%,114px);padding:0}
-.ledger input,.ledger select{background:#091615;border:1px solid #b0996c;border-radius:6px;padding:5px 7px;margin:9px 4px;max-width:48%;width:43%;font-size:16px}
-.ledger button.jade-key{background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;margin:7px 3px 10px;max-width:100%}
-.ledger button.jade-key:active{transform:translateY(3px)}
-.ledger button:disabled{background:#333a3b;color:#dedbcf;border-color:#8b836e;box-shadow:none}
-.ledger [role=status]:not(:empty){color:#bbffdc;padding:8px}
-.stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(27%,128px),1fr));gap:16px 9px;margin:12px auto}
-.stock>*{min-width:0;font:600 12px system-ui!important;padding:0}
-.stock .stall-face,.stock img{width:100%;max-width:147px;margin:0 auto 6px}
-.stock small{margin-top:4px;color:#f5cc94}
-.inspect>.stall-face{width:min(86%,38cqh,290px);margin:14px auto 0}
-.unseal[data-fast=false] .stock button{animation:open-card .55s ease-out both}
-.unseal .stock button:nth-child(2){animation-delay:.18s}
-.unseal .stock button:nth-child(3){animation-delay:.36s}
-.unseal .stock button:nth-child(4){animation-delay:.54s}
-.unseal .stock button:nth-child(5){animation-delay:.72s}
-@keyframes open-card{from{transform:perspective(700px) translateY(90px) rotateY(100deg);opacity:0}}
-@keyframes approach{from{transform:scale(1.09)}}
-@keyframes slide-goods{from{transform:translateY(-10%) scale(.65);opacity:0}}
-@keyframes drawer{from{transform:translateY(40%);opacity:0}}
-@keyframes foil-flash{0%,55%{left:-110%}85%,100%{left:195%}}
-@media(prefers-reduced-motion:reduce){.market-room *,.market-room *::after{animation:none!important}}
+:where(.market-room) .ledger{position:absolute;inset:60px 0 0;max-width:660px;margin:auto;padding:0 3% 30px;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;background:linear-gradient(100deg,#162f30fa,#0d1c20fb);border:2px solid #cb9b5c;border-radius:16px 16px 0 0;box-shadow:0 -8px 32px #0009;animation:drawer .33s ease-out}
+:where(.market-room) .ledger>header{position:sticky;top:0;z-index:4;background:#122728;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bca478;gap:6px}
+:where(.market-room) .ledger h2{font-size:clamp(16px,5cqw,22px);margin:4px}
+:where(.market-room) .ledger p,:where(.market-room) .ledger h3{margin:9px auto;font-family:system-ui;font-size:14px}
+:where(.market-room) .ledger article{display:flex;align-items:center;justify-content:center;gap:8%;padding:14px 0;border-bottom:1px solid #98836099}
+:where(.market-room) .ledger article>div{width:58%}
+:where(.market-room) .ledger article .foil,:where(.market-room) .ledger article>.stall-face{width:min(25%,114px);padding:0}
+:where(.market-room) .ledger input,:where(.market-room) .ledger select{background:#091615;border:1px solid #b0996c;border-radius:6px;padding:5px 7px;margin:9px 4px;max-width:48%;width:43%;font-size:16px}
+:where(.market-room) .ledger button.jade-key{background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;margin:7px 3px 10px;max-width:100%}
+:where(.market-room) .ledger button.jade-key:active{transform:translateY(3px)}
+:where(.market-room) .ledger button:disabled{background:#333a3b;color:#dedbcf;border-color:#8b836e;box-shadow:none}
+:where(.market-room) .ledger [role=status]:not(:empty){color:#bbffdc;padding:8px}
+:where(.market-room) .stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(27%,128px),1fr));gap:16px 9px;margin:12px auto}
+:where(.market-room) .stock>*{min-width:0;font:600 12px system-ui!important;padding:0}
+:where(.market-room) .stock .stall-face,:where(.market-room) .stock img{width:100%;max-width:147px;margin:0 auto 6px}
+:where(.market-room) .stock small{margin-top:4px;color:#f5cc94}
+:where(.market-room) .inspect>.stall-face{width:min(86%,38cqh,290px);margin:14px auto 0}
+.market-room>header{background:linear-gradient(90deg,transparent,#120c0999 30%,#120c0999 75%,transparent);border:none;box-shadow:none;text-shadow:0 2px 4px black}
+.market-room .market-scene{transform-origin:50% 80%;transition:transform .85s cubic-bezier(.21,.78,.24,1),filter .7s;animation:approach 1s ease-out}
+.market-room:not([data-page=""]) .market-scene{transform:scale(1.42);filter:brightness(.48) blur(2px)}
+.market-room .counter{position:absolute;inset:0;margin:auto;width:min(100%,54cqh);pointer-events:none}
+.market-room .counter button{pointer-events:auto;position:absolute;width:31%;height:22%;bottom:10%;left:1%;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;padding:0;filter:drop-shadow(2px 6px 4px #140b0691)}
+.market-room .counter button:active{translate:0 2px}
+.market-room .counter button b,.market-room .rack button>span:last-child{color:#ffe8ae;display:block;white-space:nowrap;font:600 clamp(12px,3.15cqw,15px) Georgia;background:linear-gradient(120deg,#674428,#24160d 60%,#53331e);border:1px solid #c8914a;box-shadow:0 2px #372012,inset 0 0 0 2px #28150f;border-radius:4px;padding:5px 8px;text-shadow:0 1px 3px black;z-index:1}
+.market-room .counter button[data-stall="packs"]{left:34.5%;height:25%}
+.market-room .counter button[data-stall="decks"]{left:68%}
+.market-room .counter button[data-stall="owned"]{bottom:32%;left:0;height:18%}
+.market-room .counter button[data-stall="swap"]{bottom:33%;left:68%;height:22%}
+.market-room .counter button[data-stall="machines"]{bottom:47%;left:36%;height:17%;width:28%}
+.market-room [data-stall="machines"] .stall-face{height:75%;transform:perspective(400px) rotateX(-9deg);box-shadow:0 0 0 2px #c29a56}
+.market-room .counter>small{position:absolute;bottom:2%;width:100%;font:600 12px system-ui;text-shadow:0 2px 2px black}
+.market-room .stack,.market-room .carton,.market-room .pack-fan{position:relative;display:block;height:67%;aspect-ratio:2/3;filter:drop-shadow(2px 5px 3px #140b0691);transform-origin:50% 100%}
+.market-room .stack{transform:perspective(220px) rotateX(43deg) rotate(-9deg)}
+.market-room .carton{transform:perspective(240px) rotateX(38deg) rotate(10deg);box-shadow:1px -2px #f5dfa4,2px -4px #4a3025,3px -6px #f5dfa4,4px -8px #482612,5px -10px #c89568,6px -12px #482612}
+.market-room .stack .stall-face,.market-room .pack-fan>.foil{position:absolute;inset:0;width:100%;transform-origin:50% 90%}
+.market-room :is(.pack-fan,.stack)>:first-child{transform:rotate(-14deg) translateX(-12%)}
+.market-room :is(.pack-fan,.stack)>:nth-child(2){transform:rotate(14deg) translateX(12%)}
+.market-room .stall-face{display:block;position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:5%;background:transparent}
+.market-room .stall-face img,.market-room .stall-face svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.market-room .stall-face[data-ready=false] img,.market-room .stall-face[data-ready=false] svg{visibility:hidden}
+.market-room .missing-front{font-size:12px;position:absolute;inset:10% 5%;overflow-wrap:anywhere}
+.market-room .foil{--metal:#dab37d;position:relative;display:block;aspect-ratio:2/3;background:linear-gradient(115deg,#130d08,var(--metal) 14%,#3d3027 29%,#161b23 66%,var(--metal));border-radius:2%;box-shadow:0 3px 8px #150a06ad,inset 0 0 0 1px #ffe3b6;overflow:hidden;container-type:inline-size}
+.market-room .foil[data-rank="1"]{--metal:#62cdff}
+.market-room .foil[data-rank="2"]{--metal:#d69bff}
+.market-room .foil[data-rank="3"]{--metal:#ffdc5c}
+.market-room .foil::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#09060299,transparent 3px,#ffdb9188 4px)}
+.market-room .foil::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffe7b436 35%,#fff6dc88 40%,transparent 50%,#51391742 61%,transparent 67%);background-size:300% 100%;animation:glint 5.6s infinite}
+.market-room .foil .stall-face{position:absolute;inset:7% 4%;width:92%;height:86%;border-radius:1%;border:1px solid var(--metal)}
+.market-room .foil img{transform:scale(1.86);transform-origin:50% 35%}
+.market-room .foil svg{display:none}
+.market-room .foil strong,.market-room .foil i{position:absolute;inset:8% 4% auto;background:#111b23;color:var(--metal);font:700 15cqw/1.5 Georgia;letter-spacing:.06em;border-bottom:1px solid}
+.market-room .foil i{inset:auto 4% 8%;font-size:12cqw;border-top:1px solid}
+@keyframes glint{0%,18%{background-position:120%}65%,100%{background-position:0}}
+@keyframes approach{from{transform:scale(1.11)}}
+@keyframes drawer{from{transform:translateY(18%);opacity:0}}
+.market-room .ledger{inset:60px 0 0;max-width:800px;background:linear-gradient(#0a201eb5,#10362fee 28%,#0a2421fa),url('../overhaul/helios-counter.webp') 50% 93% / 450% auto;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin}
+.market-room .ledger>header{background:#0b211fef;z-index:8;color:#ffeac6}
+.market-room .ledger:is([data-layout=packs],[data-layout=opening],[data-layout=inspect]){background:none;animation:none}
+.market-room .ledger:is([data-layout=packs],[data-layout=opening],[data-layout=inspect])>header{background:linear-gradient(90deg,transparent,#140f0ba8);border:0;text-shadow:0 2px 4px #000;padding-right:2%}
+.market-room .pack-table,.market-room .unseal{height:calc(100% - 58px);min-height:315px;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:space-evenly}
+.market-room .rack{width:min(100%,66cqh);display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqh 1%;height:54%;animation:drawer .54s both}
+.market-room .rack button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;padding:0;border-bottom:5px ridge #88572e;box-shadow:0 7px 5px -5px #140a07}
+.market-room .rack button>span:last-child{font-size:clamp(11px,2.7cqw,14px);white-space:normal;padding:3px 4px;width:100%}
+.market-room .rack .foil{height:calc(100% - 28px);transition:transform .25s}
+.market-room .rack button[aria-pressed=true] .foil{transform:translateY(-5px);box-shadow:0 0 0 2px #ffe1a5,0 0 18px #f8bf596b}
+.market-room .offer{height:39%;width:min(100%,72cqh);display:flex;align-items:center;justify-content:space-evenly;gap:5%;text-shadow:0 2px 4px #000}
+.market-room .offer>div:first-child{height:95%;animation:take .58s both}
+.market-room .offer>div:last-child{width:59%}
+.market-room .offer .foil{height:100%;transform:rotate(-8deg)}
+.market-room .offer h3,.market-room .offer p{margin:3px auto}
+.market-room .offer .jade-key{font-size:13px}
+@keyframes take{from{transform:translate(40%,-80%) scale(.46);opacity:.45}}
+.market-room .unseal footer{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px}
+.market-room .deal{position:relative;display:flex;justify-content:center;align-content:center;flex-wrap:wrap;width:100%;gap:2cqh 3%;max-width:680px}
+.market-room .deal>button{width:min(29%,21cqh);padding:0;animation:market-deal .92s cubic-bezier(.22,.68,.25,1) calc(1.24s + var(--n)*.43s) both;filter:drop-shadow(1px 6px 6px #100903aa)}
+.market-room .deal>button small{display:block;margin-top:4px;font:600 12px system-ui;color:#ffe1a8;text-shadow:0 2px 2px black}
+.market-room .deal>button:active{transform:scale(.95)}
+.market-room .tear{position:absolute;top:40%;left:50%;width:min(55%,34cqh);translate:-50% -50%;aspect-ratio:2/3;z-index:5;pointer-events:none;animation:carry .85s both}
+.market-room .tear .foil{position:absolute;inset:0;clip-path:inset(7% 0 0);animation:split-down .86s .89s both}
+.market-room .tear .foil:first-child{clip-path:inset(0 0 92%);animation-name:split-up}
+.market-room .unseal[data-ready=false] .tear .foil{animation-play-state:paused}
+.market-room .unseal[data-ready=false] .deal{visibility:hidden}
+.market-room .unseal[data-ready=false] .deal button{animation-play-state:paused}
+.market-room .unseal[data-fast=true] .deal button,.market-room .unseal:has(.deal>button:only-child) .deal button{animation:none}
+.market-room .unseal .deal>button:only-child{width:min(78%,43cqh)}
+.market-room .inspect>.stall-face{width:min(85%,39cqh);box-shadow:0 6px 25px #0009;animation:turn .5s ease-out}
+.market-room .inspect p,.market-room .inspect h3{text-shadow:0 1px 4px #000}
+@keyframes carry{from{transform:translate(-38%,58%) rotate(-8deg) scale(.57)}65%{transform:translateY(-6%) rotate(4deg) scale(1.04)}}
+@keyframes split-up{to{opacity:0;transform:translate(25%,-26%) rotate(20deg)}}
+@keyframes split-down{to{opacity:0;transform:translateY(50%) rotate(-12deg)}}
+@keyframes turn{0%{transform:perspective(650px) translateY(25%) rotateY(96deg) scale(.85);opacity:0}40%{opacity:1}80%{transform:perspective(650px) rotateY(-7deg) scale(1.04)}}
+@media(min-aspect-ratio:9/10){.market-room .rack{width:100%;grid-template-columns:repeat(6,1fr);height:42%}.market-room .offer{height:52%;width:min(96%,100cqh)}.market-room .deal>button{width:17%}.market-room .counter{width:59cqh}.market-room .counter button b{font-size:12px}.market-room .counter>small{font-size:11px}.market-room .ledger{padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.market-room *,.market-room *::after{animation:none!important;transition:none!important}.market-room .tear{display:none}}
 
+.market-room .counter button,.market-room .stock button,.market-room .deal button,.market-room .rack button{background:none;border:0;color:#ffeac4}
+.market-room .rack button{border-bottom:4px ridge #925931}
+.market-room .counter>small{color:#ffe8bf}
+.market-room .counter .pack-fan{height:75%}
+.market-room .offer>div:first-child{height:min(84%,39cqw)}
+.market-room .offer{gap:1%}
+.market-room .stall-face{background:transparent}
+.market-room .deal button{padding:0}
+.market-room .unseal .jade-key:disabled{opacity:0}
+.market-room .stock button{scroll-margin-top:70px}
 
-.market-room .wares button,.market-room .stock button{background:transparent;border:0;padding:0;color:#ffe7b3}
-.market-room .wares button{height:auto;max-height:100%}
-.market-room .counter>small{color:#fff2c8}
-.market-room .drawers button{background:linear-gradient(135deg,#452e1e,#1e1611);border:1px solid #af8653;padding:8px}
-.market-room .stall-face b{padding:6%;border:2px solid var(--ink);border-radius:6%;background:radial-gradient(ellipse at 50% 70%,#29445b,#0a1b28);font:600 clamp(10px,2.8cqw,14px) Georgia;color:#fff2c7}
-.stall-face em{color:var(--ink);font-size:2.4em}
-.market-room .stock button{scroll-margin-top:72px}
-.market-room .stock img{max-width:100%}
-.market-room .stock .stall-face{width:100%}
-.market-room .counter{color:#fff5cf}
-.market-room .ledger button[disabled]{opacity:.82}
-
-.market-room .stall-face{container-type:inline-size}
-.market-room .stock-name{position:absolute;inset:66% 6% 9%;display:grid;place-items:center;font:700 9cqw/1 Georgia;text-shadow:0 1px 3px black;color:#fff1cd;overflow:hidden;background:#09131dde;border-block:1px solid #d6ad72}
-.market-room .inspect .stall-face b{grid-template-rows:20% 38%;font-size:7cqw}
-.market-room .inspect .stall-face em{font-size:25cqw}
-.market-room .inspect .stall-face small{position:absolute;inset:52% 7% 4%;font:5cqw/1.3 system-ui;overflow:auto;border-top:1px solid var(--ink);padding-top:5%}
-.market-room .tear{position:absolute;inset:25% 0 auto;margin:auto;width:min(44%,170px);aspect-ratio:2/3;z-index:2;pointer-events:none}
-.market-room .tear .foil{position:absolute;inset:0;width:100%;clip-path:inset(13% 0 0);animation:tear-down .68s ease-in both}
-.market-room .tear .foil:first-child{clip-path:inset(0 0 86%);animation-name:tear-up}
-@keyframes tear-up{0%{transform:scale(.84)}24%{transform:none}100%{opacity:0;transform:translate(22%,-41%) rotate(20deg)}}
-@keyframes tear-down{0%{transform:scale(.84)}24%{transform:none}100%{opacity:0;transform:translateY(46%) rotate(-8deg)}}
-@media(prefers-reduced-motion:reduce){.market-room .tear{display:none}}
+.market-room .deal button{--from-x:calc((1 - var(--n)) * 113%);--from-y:35%}
+.market-room .deal button:nth-child(n+4){--from-x:calc((3.5 - var(--n)) * 113%);--from-y:-64%}
+.market-room .deal button small{animation:market-label .26s calc(1.95s + var(--n)*.43s) both}
+.market-room .unseal[data-fast=true] small,.market-room .deal button:only-child small{animation:none}
+.market-room .unseal[data-ready=false] .deal button small{animation-play-state:paused}
+@keyframes market-label{from{opacity:0}}
+@keyframes market-deal{
+ 0%{transform:perspective(900px) translate(var(--from-x),var(--from-y)) rotateY(86deg) rotate(-8deg) scale(1.38);opacity:0}
+ 24%{opacity:1}
+ 76%{transform:perspective(900px) rotateY(-7deg) rotate(1deg) scale(1.06)}
+}
+@media(min-aspect-ratio:9/10){.market-room .deal button:nth-child(n){--from-y:0%;--from-x:calc((2 - var(--n)) * 117%)}}

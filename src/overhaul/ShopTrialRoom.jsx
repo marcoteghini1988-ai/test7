@@ -2,19 +2,23 @@ import React,{useState,useRef,useEffect} from 'react';
 import {shopTrial} from './arenaTrial.js';
 import {readFleetInventory,writeFleetInventory} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,NEXT_CARD_COSTS} from '../fleetNext/nextDeckLoadout.js';
-import {cardFacePath,cardPreviewFacePath} from '../fleetNext/rules.js';
+import {cardFacePath} from '../fleetNext/rules.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,startApprovedVillageUpgrade,approvedBuildingUpgradeMinutes} from './villageProgression.js';
 import {APPROVED_SHOP_PACKS,approvedOrdinaryPackPool,OFFICIAL_CARD_BY_ID as catalog,quoteApprovedSingleCard,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedDuplicateExchangeSpare,APPROVED_DUPLICATE_EXCHANGE_RECIPES as recipes,exchangeApprovedDuplicateCards} from './progressionCatalog.js';
 import {PREBOSS_CARDS} from './prebossCatalog.js';
 import {APPROVED_TEN_GUARDIAN_ROSTER} from '../officialBossMotherShips.js';
-import {cardTextName,cardTextDescription} from '../cardTextPresentation.js';
+import {cardTextName,cardTextDescription,cardTextSvgContents,hasCardTextLayer,localizedCardText} from '../cardTextPresentation.js';
 import {describeEffect} from '../fleetNext/simpleEffects.js';
-import {cardCategoryColor} from '../fleetNext/cardCategory.js';
+import {albumFront} from './LibraryRoom.jsx';
+import {robotAttackMarks} from '../robotAttackArt.js';
 import './ShopTrialRoom.css';
 
 export const shopBackdrop=new URL('./helios-counter.webp',import.meta.url).href;
 const labels=`trial|Prova Mercato|Market trial|Markttest|Prueba de mercado|Essai du marché|市场试玩
+loading|Apro la busta…|Opening…|Öffne…|Abriendo…|Ouverture…|正在开启…
+missingArt|Immagine non disponibile|Art unavailable|Bild nicht verfügbar|Imagen no disponible|Image indisponible|图片暂不可用
+retry|Ricarica le immagini|Reload images|Bilder neu laden|Recargar imágenes|Recharger les images|重新加载图片
 prices|Crediti di prova · Prezzi provvisori|Trial credits · Test prices|Testguthaben · Vorläufige Preise|Créditos de prueba · Precios provisionales|Crédits et tarifs d’essai|试玩点数 · 暂定价格
 instant|Migliorie istantanee solo in prova|Instant upgrades in trial only|Sofortausbau nur im Test|Mejora inmediata solo en prueba|Amélioration immédiate en essai|仅试玩可立即升级
 preview|Prova il banco senza costo|Try exchange for free|Tausch kostenlos testen|Probar el cambio gratis|Essayer le troc gratuitement|免费试用兑换
@@ -109,19 +113,88 @@ export function ShopLesson({info,words:w,level}){
    </>}
  </section>;
 }
-function Face({id,full=false}){
- const card=catalog[id],src=full?cardFacePath(id):cardPreviewFacePath(id);
- const [loaded,show]=useState(null);
- return <span className="stall-face" aria-hidden="true" style={{'--ink':cardCategoryColor(card)||'#d9a865'}}>
-  <b>{cardTextName(card)}<em>{card.visualSymbol||'✦'}</em></b>
-  {!src&&full&&<small>{cardTextDescription(card,describeEffect(card,1))}</small>}
-  {src&&<img key={src} loading={full?'eager':'lazy'} src={src} alt="" style={{opacity:loaded===src?1:0}} onLoad={()=>show(src)}/>}
-  {src&&!full&&loaded===src&&<span className="stock-name">{cardTextName(card)}</span>}
+const CardLanguage=React.createContext('en');
+function Face({id,full=false,eager=false,cover=false}){
+ const lang=React.useContext(CardLanguage),uid=React.useId();
+ const [index,change]=useState(0),[loaded,show]=useState(''),[engraved,print]=useState('');
+ const official=albumFront(id,lang);
+ const paths=[...new Set([official,cardFacePath(id)].filter(Boolean))];
+ const src=paths[index],base=!cover&&src===official&&hasCardTextLayer(id);
+ const layer=base?cardTextSvgContents(id,lang,uid):'';
+ const ink=layer.match(/^<image href="([^"]+)"/)?.[1];
+ const failed=()=>change(i=>i===index?i+1:i);
+ const title=catalog[id]?(localizedCardText(catalog[id],lang)?.name||cardTextName(catalog[id])):id;
+ return <span className="stall-face" data-id={id} data-ready={!!src&&loaded===src&&(!ink||ink===engraved)} aria-hidden="true">
+  {src&&<img key={src} loading={full||eager?'eager':'lazy'} src={src} alt="" draggable="false" onLoad={()=>show(src)} onError={failed}/>}
+  {base&&<svg viewBox="0 0 3072 4608" preserveAspectRatio="none" className="weapon-salvo-marks card-text-layer" focusable="false">
+   <g dangerouslySetInnerHTML={{__html:robotAttackMarks(id)}}/>
+   {ink?<image href={ink} width="3072" height="4608" onLoad={()=>print(ink)} onError={failed}/>:<g dangerouslySetInnerHTML={{__html:layer}}/>}
+  </svg>}
+  {!src&&<span className="missing-front">{title} · {shopWords(lang).missingArt}</span>}
+ </span>;
+}
+function Foil({rarity,mixed}){
+ return <span className="foil" data-rank={rank(rarity)} data-mixed={mixed}>
+  <Face id={covers()[rank(rarity)]} cover eager/><strong>HELIOS</strong><i>{mixed?'✦ ✧':'✦'}</i>
  </span>;
 }
 const covers=()=>approvedShopDecks().filter(d=>d.style==='assault').map(d=>d.cards[0]);
-function Foil({rarity,mixed}){
- return <span className="foil" data-rank={rank(rarity)} data-mixed={mixed}><Face id={covers()[rank(rarity)]}/><b>HELIOS</b><i>{mixed?'✦ ✧':'✦'}</i></span>;
+
+function PackTable({inv,r,level,t,label,cash,buy,chosen,pick}){
+ const q=quoteApprovedShopPack(inv,chosen.id,r);
+ const min=rank(chosen.minShopRarity)+1;
+ const title=p=>label(p.rarity)+(p.kind==='mixed'?' · '+t.mixed:'');
+ return <div className="pack-table">
+  <div className="rack">{APPROVED_SHOP_PACKS.map(pack=>
+   <button key={pack.id} data-pack={pack.id} aria-pressed={chosen===pack} onClick={()=>pick(pack)}>
+    <Foil rarity={pack.rarity} mixed={pack.kind==='mixed'}/><span>{title(pack)}</span>
+   </button>)}</div>
+  <div className="offer">
+   <div key={chosen.id}><Foil rarity={chosen.rarity} mixed={chosen.kind==='mixed'}/></div>
+   <div><h3>{title(chosen)}</h3>
+    <p>{grouped(chosen.slots).map(([k,n])=>n+' × '+label(k)).join(' + ')}</p>
+    <small>{t.draw}{chosen.dailyLimit&&' · '+t.daily}</small>
+    <button className="jade-key buy-pack" disabled={!q.ok} onClick={()=>buy(chosen)}>{q.ok?t.open+' · '+cash(chosen.price):min>level?t.unlock+' '+min:q.reason.includes('oggi')?t.limit:t.blocked}</button>
+   </div>
+  </div>
+ </div>;
+}
+
+function Opening({reward,wrapper,name,t,skip,unfolded,show,back}){
+ const [ready,setReady]=useState(false),[error,setError]=useState(false),[attempt,retry]=useState(0);
+ const table=useRef(null);
+ const [settled,allow]=useState(!wrapper||unfolded);
+ useEffect(()=>{
+  const timer=setTimeout(()=>allow(true),1350);
+  return ()=>clearTimeout(timer);
+ },[]);
+ useEffect(()=>{
+  const node=table.current;
+  const check=()=>{
+   setReady(node.querySelectorAll('.stall-face[data-ready=true]').length===reward.length);
+   setError(!!node.querySelector('.missing-front'));
+  };
+  const observer=new MutationObserver(check);
+  observer.observe(node,{subtree:true,attributes:true,childList:true});
+  check();
+  const timer=setTimeout(()=>setError(true),14000);
+  return ()=>{observer.disconnect();clearTimeout(timer)};
+ },[attempt,reward]);
+ return <div className="unseal" data-ready={ready} data-fast={unfolded}>
+  {wrapper&&!unfolded&&<span className="tear" aria-hidden="true">
+   {[0,1].map(i=><Foil key={i} rarity={wrapper.rarity} mixed={wrapper.kind==='mixed'}/>)}
+  </span>}
+  <div className="deal" ref={table} key={attempt}>
+   {reward.map(({id,fresh},i)=><button key={i} disabled={!ready} aria-label={name(id)} style={{'--n':i}} onClick={()=>{skip(true);show(id)}}>
+    <Face id={id} eager/><small>{fresh?t.newCard:t.duplicate}</small>
+   </button>)}
+  </div>
+  <footer>
+   {!ready?<span role="status">{error?<button className="jade-key retry" onClick={()=>{setError(false);retry(n=>n+1)}}>{t.retry}</button>:t.loading}</span>:
+    wrapper&&!unfolded&&<button disabled={!settled} className="jade-key skip" onClick={()=>skip(true)}>{t.skip}</button>}
+   <button className="jade-key" disabled={!settled} onClick={back}>{t.done}</button>
+  </footer>
+ </div>;
 }
 function grouped(cards){
  const counts={};
@@ -140,10 +213,12 @@ export function ShopTrialRoom({words:w,restoration}){
  const [reward,reveal]=useState(null),[inputs,select]=useState([]),[message,tell]=useState('');
  const [confirm,ask]=useState(false),[unfolded,skip]=useState(false);
  const [wrapper,wrap]=useState(null);
- const openedAt=useRef(0),lock=useRef(false),scroll=useRef(null),returnTo=useRef(null);
+ const lock=useRef(false),scroll=useRef(null),returnTo=useRef(null);
  const t=shopWords(w.lang),view=approvedVillageView(inv),level=view.shopLevel,r=view.shopRarity;
+ const [packChoice,choosePack]=useState(APPROVED_SHOP_PACKS[rank(r)]);
  const title={...t,swap:w.shopLevels[4]};
- const label=x=>w.shopLevels[rank(x)],name=id=>cardTextName(catalog[id])||id;
+ const language=w.lang==='it'?'it':'en';
+ const label=x=>w.shopLevels[rank(x)],name=id=>localizedCardText(catalog[id],language)?.name||cardTextName(catalog[id])||id;
  const cash=n=>n+' '+t.credits;
  const allowed=SHIP_RARITIES.slice(0,rank(r)+1);
  const section=page==='decks'&&deck?deck.id:page;
@@ -165,7 +240,7 @@ export function ShopTrialRoom({words:w,restoration}){
    update(next);tell('');select([]);ask(false);show(null);
    if(cards.length){
     const prior={...inv.owned};
-    openedAt.current=performance.now();
+
     reveal(cards.map(id=>{const fresh=!prior[id];prior[id]=(prior[id]||0)+1;return {id,fresh}}));
     skip(false);
    }else tell(t.done);
@@ -188,7 +263,7 @@ export function ShopTrialRoom({words:w,restoration}){
   commit(result,result.ok?[result.rewardId]:[]);
  }
  function grid(ids,caption){
-  return <CardGrid key={rarity+query} ids={ids} name={name} t={t} choose={id=>{if(!reward||unfolded||performance.now()-openedAt.current>420)show(id)}} caption={caption}/>;
+  return <CardGrid key={rarity+query} ids={ids} name={name} t={t} choose={show} caption={caption}/>;
  }
  const role=d=>t[d.style==='assault'?'attack':d.style];
  const quote=deck&&quoteApprovedShopDeck(inv,deck.id,r);
@@ -200,45 +275,26 @@ export function ShopTrialRoom({words:w,restoration}){
  const eligible=required?Object.keys(inv.owned).filter(id=>catalog[id]?.rarita===required&&spare(id)>0):[];
  const raritySelect=<select aria-label={w.shop} value={rarity} onChange={e=>{filter(e.target.value);select([]);search('')}}>{allowed.map(k=><option value={k} key={k}>{label(k)}</option>)}</select>;
  const display=covers();
- return <section className="market-room" lang={w.lang} onKeyDown={e=>{if(page&&e.key==='Escape'){e.stopPropagation();back()}}}>
+ return <CardLanguage.Provider value={language}><section data-page={page} className="market-room" lang={w.lang} onKeyDown={e=>{if(page&&e.key==='Escape'){e.stopPropagation();back()}}}>
   <img className="market-scene" src={shopBackdrop} alt=""/>
   <header><b>{w.shop} · {level}/{cap}</b><span>{t.test} · {cash(inv.credits)}</span></header>
   {!page?<div className="counter">
-   <div className="wares">
-    <button data-stall="singles" onClick={e=>open('singles',e)}><span className="stack">{display.slice(0,3).map(id=><Face key={id} id={id}/>)}</span><b>{t.singles}</b></button>
-    <button data-stall="packs" onClick={e=>open('packs',e)}><Foil rarity={r}/><b>{t.packs}</b></button>
+    <button data-stall="owned" onClick={e=>open('owned',e)}><b>{t.owned}</b></button>
+    <button data-stall="swap" onClick={e=>open('swap',e)}><b>{title.swap}</b></button>
+    <button data-stall="machines" onClick={e=>open('machines',e)}><Face id={PREBOSS_CARDS[0].id}/><b>{t.machines}</b></button>
+    <button data-stall="singles" onClick={e=>open('singles',e)}><span className="stack">{['energy-ionic','counter-d01-c',display[2]].map(id=><Face key={id} id={id}/>)}</span><b>{t.singles}</b></button>
+    <button data-stall="packs" onClick={e=>open('packs',e)}><span className="pack-fan">{[r,r,r].map((x,i)=><Foil key={i} rarity={x}/>)}</span><b>{t.packs}</b></button>
     <button data-stall="decks" onClick={e=>open('decks',e)}><span className="carton"><Face id={display[3]}/></span><b>{t.decks}</b></button>
-   </div>
-   <div className="drawers">{['owned','swap','machines'].map(key=><button key={key} data-stall={key} onClick={e=>open(key,e)}>{title[key]}{key==='swap'&&level<cap&&<small>{t.unlock} {cap}</small>}</button>)}</div>
-   <small>{t.prices} · {label(r)}</small>
-  </div>:<div ref={scroll} tabIndex={-1} className="ledger">
+    <small>{t.prices} · {label(r)}</small>
+   </div>:<div ref={scroll} tabIndex={-1} className="ledger" data-layout={inspect?'inspect':reward?'opening':page}>
    <header><button className="jade-key" onClick={back}>{inspect||deck||reward?t.back:t.counter}</button><h2>{reward?t.result:title[page]}</h2></header>
    <div role="status">{message}</div>
    {inspect?<div className="inspect">
     <Face key={inspect} id={inspect} full/>
-    <h3>{name(inspect)}</h3><p>{cardTextDescription(catalog[inspect],describeEffect(catalog[inspect],1))}</p><p>{label(catalog[inspect].rarita)} · {t.count} {inv.owned[inspect]||0}</p>
+    <h3>{name(inspect)}</h3><p>{localizedCardText(catalog[inspect],language)?.description||cardTextDescription(catalog[inspect],describeEffect(catalog[inspect],1))}</p><p>{label(catalog[inspect].rarita)} · {t.count} {inv.owned[inspect]||0}</p>
     {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(shopTrial),inspect,r),[inspect])}>{single.ok?t.buy+' · '+cash(single.price):t.blocked}</button>}
-   </div>:reward?<div className="unseal" data-fast={unfolded}>
-    {wrapper&&!unfolded&&<span className="tear" aria-hidden="true">
-     {[0,1].map(i=><Foil key={i} rarity={wrapper.rarity} mixed={wrapper.kind==='mixed'}/>)}
-    </span>}
-    {reward.length>1&&<button className="jade-key skip" onClick={()=>skip(true)}>{t.skip}</button>}
-    {grid(reward.map(x=>x.id),(_,i)=>reward[i].fresh?t.newCard:t.duplicate)}
-    <button className="jade-key" onClick={back}>{t.done}</button>
-   </div>:page==='packs'?<>
-    <p>{t.draw} · {t.prices}</p>
-    {APPROVED_SHOP_PACKS.map(pack=>{
-     const q=quoteApprovedShopPack(inv,pack.id,r),min=rank(pack.minShopRarity)+1;
-     return <article key={pack.id} data-pack={pack.id}>
-      <Foil rarity={pack.rarity} mixed={pack.kind==='mixed'}/>
-      <div><strong>{label(pack.rarity)} {pack.kind==='mixed'&&t.mixed}</strong>
-       <p>{grouped(pack.slots).map(([k,n])=>n+' × '+label(k)).join(' + ')}</p>
-       {pack.dailyLimit&&<small>{t.daily}</small>}
-       <button className="jade-key" disabled={!q.ok} onClick={()=>packBuy(pack)}>{q.ok?t.open+' · '+cash(pack.price):min>level?t.unlock+' '+min:q.reason.includes('oggi')?t.limit:t.blocked}</button>
-      </div>
-     </article>;
-    })}
-   </>:page==='singles'||page==='owned'?<>
+   </div>:reward?<Opening {...{reward,wrapper,name,t,skip,unfolded,show,back}}/>:
+    page==='packs'?<PackTable {...{inv,r,level,t,label,cash}} buy={packBuy} chosen={packChoice} pick={choosePack}/>:page==='singles'||page==='owned'?<>
     {page==='singles'&&raritySelect}<input type="search" aria-label={t.filter} placeholder={t.filter} value={query} onChange={e=>search(e.target.value)}/>
     {grid(ids.filter(id=>name(id).toLowerCase().includes(query.trim().toLowerCase())),id=>(page==='singles'?cash(NEXT_CARD_COSTS[rarity])+' · ':'')+t.count+' '+(inv.owned[id]||0))}
    </>:page==='decks'?deck?<>
@@ -268,6 +324,5 @@ export function ShopTrialRoom({words:w,restoration}){
     <div className="stock">{PREBOSS_CARDS.map(c=><div key={c.id}><img loading="lazy" src={c.fronts[w.lang==='it'?'it':'en'].replace(/^\/assets/,(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/$/,''))} alt=""/>{c.name[w.lang==='it'?'it':'en']} · ★★★</div>)}</div>
    </>}
   </div>}
- </section>;
+ </section></CardLanguage.Provider>;
 }
-
