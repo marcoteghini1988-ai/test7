@@ -1,5 +1,5 @@
 // Imported before the application (including audio and save readers).
-// A trial has no durable keys. Abort startup if this tab cannot be isolated.
+// Isolate all normal save readers before startup.
 function memoryStore(){
  const data=new Map();
  return Object.freeze({
@@ -11,7 +11,30 @@ function memoryStore(){
   clear(){data.clear();}
  });
 }
+// Only the shop trial may resume a paid pack in this tab. One write keeps
+// the five IDs, the debit and the reveal state together across reloads.
+const receiptKey='helios.shop-trial.pack.v1';
+let tab,record;
+function restorePack(){
+ try{
+  tab=window.sessionStorage;
+  record=JSON.parse(tab.getItem(receiptKey)||'null');
+ }catch{tab=null;}
+}
+export function shopReceipt(){return record}
+export function saveShopReceipt(inventory,pack){
+ if(!shopTrial||!tab)throw Error('Trial session unavailable');
+ const next={inventory,pack};
+ tab.setItem(receiptKey,JSON.stringify(next));
+ record=next;
+}
+export function resetShopTrial(){
+ tab?.removeItem(receiptKey);
+ record=null;
+}
+
 function isolate(name){
+ if(name==='Shop')restorePack();
  const lang=(()=>{try{return window.localStorage.getItem('eclissi_lang');}catch{return null;}})();
  const local=memoryStore();
  Object.defineProperties(window,{

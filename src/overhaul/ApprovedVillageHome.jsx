@@ -1,5 +1,5 @@
 import {ShopTrialRoom,ShopLesson,shopWords,shopBackdrop} from './ShopTrialRoom.jsx';
-import {arenaTrial,shopTrial} from './arenaTrial.js';
+import {arenaTrial,shopTrial,resetShopTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -197,7 +197,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   {trial&&!panel&&!kit&&<div className="arena-trial">
    <span>{shopTrial?shopCopy.trial:({it:'Prova Arena · Migliorie istantanee',en:'Arena trial · Instant upgrades',de:'Arena-Test · Sofortausbau',es:'Prueba de Arena · Mejora inmediata',fr:'Essai Arène · Améliorations immédiates',zh:'竞技场试玩 · 即时升级'})[words.lang]}</span>
    {!noScene&&<button type="button" aria-expanded={shortcut} onClick={()=>setShortcut(v=>!v)}>{shortcut?words.back:shopTrial?words.shop:words.name}</button>}
-   <button type="button" className="trial-reset" onClick={()=>location.reload()}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
+   <button type="button" className="trial-reset" onClick={()=>{if(shopTrial)resetShopTrial();location.reload()}}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
   {showShortcut&&!panel&&!kit&&<TrialBuildingAccess track={shopTrial?'shop':'arena'} words={words} title={shopTrial?shopTitle:arenaTitle} level={shopTrial?view.shopLevel:view.arenaLevel} open={async id=>{if(id==='shop'){await prepareMarket();}setPanel(id)}}/>}
   {!onExitCrypt&&<iframe ref={frame} onLoad={trial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(shopTrial?'&shopTrial=1':'')}/>}
