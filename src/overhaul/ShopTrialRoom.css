@@ -127,12 +127,41 @@
 .market-room .unboxing .tray-pull,.market-room .unboxing .seal-pull{position:absolute;touch-action:none;cursor:grab;display:grid;place-items:center;z-index:3;-webkit-tap-highlight-color:transparent}
 .market-room .unboxing .tray-pull{top:98%;left:50%;transform:translateX(-50%);width:48%;height:20%}
 .market-room .tray-pull span{align-self:start;width:74%;color:var(--ink);background:var(--alloy);border-radius:0 0 6px 6px;box-shadow:0 2px var(--edge),0 4px 5px #0009,inset 0 3px 5px #0007;font-size:23px;line-height:1.6}
-.market-room .tamper{position:absolute;top:74%;left:0;right:0;height:9%;z-index:4}
-.market-room .tamper:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(120deg,#0001 0 1px,transparent 1px 3px),linear-gradient(#d49646,#f0ce87 40%,#a06025);box-shadow:0 2px 4px #100905b0;clip-path:inset(0 0 -20% calc(var(--pull,0)*100%));transition:clip-path .2s}
-.market-room .tamper .seal-pull{top:50%;left:calc(6% + var(--pull,0)*65%);width:30%;height:155%;transform:translate(-50%,-50%);transition:left .2s}
-.market-room .seal-pull span{position:relative;display:block;width:100%;background:linear-gradient(#9f451e,#cf6a2c 45%,#8f2f13);border-radius:3px 14px 14px 3px;box-shadow:0 3px 4px #0008,inset 0 1px #ffdb89;font-size:22px;line-height:1.3;color:#fff0bd;transform:rotate(calc(var(--pull,0)*-15deg))}
-.market-room .seal-pull span:after{content:'';position:absolute;right:92%;top:15%;height:70%;width:calc(var(--pull,0)*110%);background:linear-gradient(#7f3d16,#fac36e,#844521);box-shadow:0 4px 4px #0006}
-.market-room [data-grab] :is(.inner-tray,.seal-pull),.market-room [data-grab] .tamper:before{transition:none}
+/* The fold runs across a stationary disc. The lifted back reflects
+   about the fold, so its loose edge travels twice as far as the crease. */
+.market-room .tamper,.market-room .detached{
+ position:absolute;left:20%;top:100%;transform:translate(-50%,-70%);width:clamp(40px,23%,52px);
+ aspect-ratio:1;z-index:4;--paper:linear-gradient(105deg,#b1793b,#fbe3b4 21%,#ffefca 55%,#d9ab6b 85%,#ffe5b2)
+}
+.market-room .tamper .seal-pull{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;cursor:grab}
+.market-room .tamper .seal-pull:active{cursor:grabbing}
+.market-room .sticker{
+ position:absolute;width:var(--disc);aspect-ratio:1;pointer-events:none;
+ --fold:calc(17% + 83% * var(--pull,0));filter:drop-shadow(0 1px 1px #180b04b0)
+}
+.market-room .tamper{container-type:inline-size;--disc:100cqw}
+.market-room .sticker:before,.market-room .sticker i,.market-room .sticker i:before{
+ content:"";position:absolute;inset:0;border-radius:50%
+}
+.market-room .sticker:before{
+ background:linear-gradient(transparent 66%,#ffedb6a3 69%,#51230d99 71%,#3f1f1099 76%,#4d271533 96%),
+ linear-gradient(115deg,#a45320,#ec9946 34%,#ffbf69 52%,#dd7632 78%,#9d4d20);
+ box-shadow:inset 0 0 0 1px #ffe5a798,inset 0 -2px 3px #71371566;
+ clip-path:inset(0 0 0 var(--fold));transition:clip-path .19s
+}
+.market-room .sticker i{
+ transform:translateX(calc(2 * var(--fold) - 100%));
+ filter:drop-shadow(2px 2px 2px #411903ab);transition:transform .19s
+}
+.market-room .sticker i:before{
+ clip-path:inset(0 0 0 calc(100% - var(--fold)));transition:clip-path .19s,background-position .19s;
+ background:linear-gradient(90deg,#8e4c1e,#fff0cd 5px,transparent 11px) no-repeat,var(--paper);
+ background-position:calc(var(--fold) - 100%) 0,center;background-size:200% 100%,cover;
+ box-shadow:inset -1px 1px 1px #fff6de
+}
+.market-room [data-grab] .inner-tray,.market-room [data-grab] .sticker i,.market-room [data-grab] .sticker:before,.market-room [data-grab] .sticker i:before{transition:none}
+.market-room .detached{border-radius:50%;background:var(--paper);animation:peel-away .32s ease-out forwards;pointer-events:none}
+@keyframes peel-away{from{transform:translate(44%,-70%)}to{transform:translate(180%,-130%) rotate(-35deg);opacity:0}}
 .market-room .five{position:absolute;inset:auto 0 16%;display:flex;justify-content:center;align-items:center;gap:2%;transition:bottom .42s}
 .market-room .five[data-count="0"]{bottom:39%}
 .market-room .unboxing:not([data-stage=cards]) .five{visibility:hidden}
@@ -157,8 +186,6 @@
 /* The two diagonal steel braces meet at the illuminated shelf lip. */
 .market-room .rack button:before{content:'';position:absolute;inset:2px 0 8%;background:linear-gradient(66deg,transparent 32%,#100e09 32.4%,#514941 34%,#120f0b 35%,transparent 35.5%),linear-gradient(-66deg,transparent 32%,#100e09 32.4%,#514941 34%,#120f0b 35%,transparent 35.5%),linear-gradient(#ffd78245,#331e1205 57%,#301a12b5);box-shadow:0 -1px #ffe0ad,0 -4px #201e1b,inset 0 5px 9px -5px #ffce84;pointer-events:none}
 .market-room .rack button>span{position:relative}
-.market-room .detached{position:absolute;top:73%;left:28%;height:9%;width:71%;background:linear-gradient(#a56331,#fcd994,#944221);box-shadow:0 6px 6px #130a0773;animation:strip-away .43s ease-in forwards;pointer-events:none}
-@keyframes strip-away{from{transform:rotate(-11deg)}to{transform:translate(180%,90%) rotate(22deg);opacity:0}}
 .market-room .slipcase[data-away=true]{top:2%;height:min(43%,96cqw);animation:pack-away .45s forwards;pointer-events:none}
 .market-room .slipcase[data-away=true] .inner-tray{transform:translateY(97%)}
 @keyframes pack-away{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translate(-50%,-112%) rotate(8deg);opacity:0}}

@@ -37,7 +37,7 @@ newCard|Nuova|New|Neu|Nueva|Nouvelle|新卡
 duplicate|Doppione|Duplicate|Duplikat|Repetida|Double|重复
 count|Copie|Copies|Exemplare|Copias|Exemplaires|数量
 done|Fatto|Done|Fertig|Listo|Terminé|完成
-seal|Tira il sigillo verso destra|Pull the seal right|Siegel nach rechts ziehen|Tira del sello a la derecha|Tirez le sceau vers la droite|向右拉开封条
+seal|Scolla il bollino verso destra|Peel the sticker to the right|Aufkleber nach rechts abziehen|Despega la pegatina hacia la derecha|Décollez la pastille vers la droite|向右撕下圆形贴纸
 slide|Tira il vassoio verso il basso|Pull the tray down|Fach nach unten ziehen|Tira de la bandeja hacia abajo|Tirez le tiroir vers le bas|向下拉出托盘
 turn|Tocca una carta coperta|Tap a face-down card|Eine verdeckte Karte antippen|Toca una carta boca abajo|Touchez une carte face cachée|轻触一张背面朝上的卡
 resume|Riprendi il pacchetto|Resume pack|Packung fortsetzen|Continuar el paquete|Reprendre le paquet|继续开包
@@ -196,7 +196,7 @@ function Pull({seal,label,finish}){
   drag.current=null;
   g.node.removeAttribute('data-grab');
   g.node.style.removeProperty('--pull');
-  if(!cancel&&g.p>=.64)finish();
+  if(!cancel&&g.p>=(seal ? .88 : .64))finish();
  }
  return <button ref={button} type="button" className={seal?'seal-pull':'tray-pull'} aria-label={label}
   onPointerDown={e=>{
@@ -204,12 +204,12 @@ function Pull({seal,label,finish}){
    const node=e.currentTarget.closest('.slipcase'),rect=node.getBoundingClientRect();
    e.currentTarget.setPointerCapture(e.pointerId);
    node.dataset.grab='true';
-   drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,node,p:0,travel:seal?rect.width*.65:rect.height*.78};
+   drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,node,p:0,travel:seal ? e.currentTarget.parentElement.offsetWidth*1.66 : rect.height*.78};
   }}
   onPointerMove={position} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}
   onKeyDown={e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')&&!e.repeat){e.preventDefault();finish()}else if(e.repeat)e.preventDefault()}}
   onClick={e=>{if(e.detail===0&&!drag.current)finish()}}>
-  <span aria-hidden="true">{seal?'→':'↓'}</span>
+  {seal?<span className="sticker" aria-hidden="true"><i/></span>:<span aria-hidden="true">↓</span>}
  </button>;
 }
 
