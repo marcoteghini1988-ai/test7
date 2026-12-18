@@ -1,5 +1,5 @@
 import {ShopTrialRoom,ShopLesson,shopWords,shopBackdrop} from './ShopTrialRoom.jsx';
-import {prepareArena} from './arenaRestoration.js';
+import {prepareBuilding} from './arenaRestoration.js';
 import {cryptTrial,restorationTrial,arenaTrial,shopTrial,resetShopTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
@@ -74,13 +74,49 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  const trial=arenaTrial||shopTrial;
  const showShortcut=!!trial&&(noScene||shortcut);
  const restoration=useRef(null);
+ const buildings=useRef(new Map()),pending=useRef(new Map());
+ const previous=useRef(view.village.tracks);
+ const official=!trial&&!cryptTrial&&!onExitCrypt;
+ function building(id){
+  const doc=frame.current?.contentDocument;
+  if(!doc)return null;
+  if(!buildings.current.has(id)){
+   const controller=prepareBuilding(doc,id);
+   if(controller)buildings.current.set(id,controller);
+  }
+  return buildings.current.get(id);
+ }
+ // Observe only the normalised inventory. Starting a job, opening a panel or
+ // loading a save never constitutes a completion. Keep other rooms intact.
+ useEffect(()=>{
+  if(!official)return;
+  const tracks=view.village.tracks;
+  for(const id of ['arena','shop','hangar']){
+   const before=previous.current[id],after=tracks[id];
+   if(after.job||panel===id+'Upgrade'&&after.level<APPROVED_VILLAGE_TRACKS[id].max)
+    building(id)?.prime(after.level);
+   if(after.level!==before.level){
+    pending.current.delete(id);
+    if(after.level===before.level+1&&(before.job?.target===after.level||id==='hangar'&&panel==='hangarUpgrade')){
+     pending.current.set(id,after.level);
+     if(panel===id+'Upgrade')close();
+    }
+   }
+  }
+  previous.current=tracks;
+  if(panel||kit||collaudo.active||collaudo.inside||citySuspended||outsideBattle)return;
+  for(const [id,level] of pending.current){
+   pending.current.delete(id);
+   building(id)?.play(level);
+  }
+ },[inventory,now,panel,kit,collaudo.active,collaudo.inside,citySuspended,outsideBattle,official]);
  function finishRestoration(level){
   setShortcut(false);
   close();
   restoration.current?.play(level);
  }
  function checkTrialScene(event){
-  if(restorationTrial)restoration.current=prepareArena(event.currentTarget.contentDocument);
+  if(restorationTrial)restoration.current=prepareBuilding(event.currentTarget.contentDocument,'arena',true);
   const canvas=event.currentTarget.contentDocument?.getElementById('view');
   try{setNoScene(!canvas?.getContext('webgl2'));}catch{setNoScene(true);}
  }
@@ -152,6 +188,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   if(cryptTrial&&event.data.building!=='crypt')return;
   if(shopTrial?!['shop','shopUpgrade','shopInfo'].includes(event.data.building):!allowed.has(event.data.building))return;
   if(restorationTrial&&restoration.current?.busy&&event.data.building==='arenaUpgrade')return;
+  if(event.data.building.endsWith('Upgrade')&&buildings.current.get(event.data.building.slice(0,-7))?.busy)return;
   if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
   const request=++entry;
   if(event.data.building==='shop'){
@@ -220,7 +257,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
    <button type="button" className="trial-reset" onClick={()=>{if(shopTrial)resetShopTrial();location.reload()}}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
   {showShortcut&&!panel&&!kit&&<TrialBuildingAccess track={shopTrial?'shop':'arena'} words={words} title={shopTrial?shopTitle:arenaTitle} level={shopTrial?view.shopLevel:view.arenaLevel} open={async id=>{if(id==='shop'){await prepareMarket();}setPanel(id)}}/>}
-  {!onExitCrypt&&<iframe ref={frame} onLoad={trial||cryptTrial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut||!!cryptTrial&&noScene} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(restorationTrial?'&restorationTrial=1':shopTrial?'&shopTrial=1':'')}/>}
+  {!onExitCrypt&&<iframe ref={frame} onLoad={trial||cryptTrial?checkTrialScene:()=>buildings.current.clear()} inert={!!panel||!!collaudo.active||kit||showShortcut||!!cryptTrial&&noScene} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(restorationTrial?'&restorationTrial=1':shopTrial?'&shopTrial=1':'')}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}

@@ -1197,3 +1197,52 @@ export function playMapRoll(cue) {
   } catch { /* An unavailable audio device must never prevent map travel. */ }
 }
 
+
+// One continuous cue routed through the game's SFX gain and master limiter.
+// A sliding stone beds into place, then a single warm, slightly inharmonic ring.
+let restorationBuffer,restorationVoice;
+export function playBuildingRestoration(offset=0){
+  if(isMutedSFX||!sfxGainNode||audioCtx?.state!=='running'||document.hidden)return;
+  try{
+    const ctx=audioCtx,rate=ctx.sampleRate;
+    if(!restorationBuffer){
+      const buffer=ctx.createBuffer(1,Math.ceil(1.88*rate),rate);
+      const samples=buffer.getChannelData(0);
+      let seed=7231,body=0,air=0;
+      const band=hz=>1-Math.exp(-2*Math.PI*hz/rate);
+      const low=band(165),high=band(1160);
+      const contacts=[[.065,177,.074],[.226,239,.052],[.425,191,.11],[.48,323,.047]];
+      const partials=[[294,.104,.38],[296.2,.032,.34],[587,.041,.27],[774,.03,.19],[1138,.012,.09]];
+      for(let i=0;i<samples.length;i++){
+        const t=i/rate;
+        const noise=(seed=Math.imul(seed,1664525)+1013904223>>>0)/2147483648-1;
+        body+=low*(noise-body);
+        air+=high*(noise-air);
+        let value=t<.59?(air-body)*.17*Math.sin(Math.PI*t/.59)**2*(.84+.16*Math.cos(76*t)):0;
+        for(const [at,hz,gain] of contacts){
+          const u=t-at;
+          if(u<0||u>.32)continue;
+          value+=.58*gain*(1-Math.exp(-u*280))*Math.exp(-u*26)*
+            (Math.sin(2*Math.PI*hz*u)+1.5*(air-body)+.35*Math.sin(2*Math.PI*hz*1.68*u));
+        }
+        const u=t-.62;
+        if(u>=0){
+          const envelope=(1-Math.exp(-u*105))*Math.min(1,(samples.length-i)/(.13*rate));
+          for(const [hz,gain,decay] of partials){
+            value+=gain*envelope*Math.exp(-u/decay)*Math.sin(2*Math.PI*hz*u);
+          }
+        }
+        samples[i]=value;
+      }
+      restorationBuffer=buffer;
+    }
+    if(offset>=restorationBuffer.duration)return;
+    const voice=ctx.createBufferSource();
+    voice.buffer=restorationBuffer;
+    voice.connect(sfxGainNode);
+    restorationVoice?.stop();
+    restorationVoice=voice;
+    voice.onended=()=>{voice.disconnect();if(restorationVoice===voice)restorationVoice=null;};
+    voice.start(ctx.currentTime,offset);
+  }catch{/* Visual completion must also work without an audio device. */}
+}

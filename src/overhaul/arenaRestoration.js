@@ -1,9 +1,12 @@
+import {playBuildingRestoration} from '../audio.js';
 // The same-origin city owns the touch target and all three artwork planes.
-export function prepareArena(doc){
- const plot=doc?.querySelector('[data-edificio-home="arena"]');
+export function prepareBuilding(doc,id,trial=false){
+ const plot=doc?.querySelector('[data-edificio-home="'+id+'"]');
  if(!plot)return null;
- const style=doc.createElement('style');
- style.textContent=`
+ if(!doc.querySelector('style[data-restoration]')){
+  const style=doc.createElement('style');
+  style.dataset.restoration='';
+  style.textContent=(trial?`
  main button[data-edificio-home="arena"]{-webkit-tap-highlight-color:transparent;transition:transform 230ms cubic-bezier(.2,.8,.2,1),filter 230ms}
  main button[data-edificio-home="arena"][aria-pressed="true"]{
   transform:translate(-50%,calc(-100% - 5px)) scale(1.09)!important;
@@ -11,63 +14,71 @@ export function prepareArena(doc){
  }
  main button[data-edificio-home="arena"]:focus-visible{outline:2px solid #fff3ae;outline-offset:3px}
  @media(prefers-reduced-motion:reduce){main button[data-edificio-home="arena"]{transition:none}}
+`:'')+`
  button[data-restoring]::before,button[data-restoring]::after,
  button[data-restoring]>img,button[data-restoring]>.arena-corpo,button[data-restoring]>.volume-edificio{opacity:0}
- button[data-restoring]>canvas{position:absolute;bottom:0;left:-25%;width:150%;height:auto;transform:translateY(16.666667%);pointer-events:none}
+ button[data-restoring]>canvas{position:absolute;bottom:0;left:-25%;width:150%;max-width:none;height:auto;transform:translateY(33.333333%);pointer-events:none}
  `;
- doc.head.append(style);
+  doc.head.append(style);
+ }
  const motion=doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
- const art=plot.querySelector('img[data-plot="arena"]');
+ const arena=id==='arena';
  const cache=new Map();
  function load(level){
   if(!cache.has(level)){
-   const planes=['piede-','','affioramenti-'].map(part=>{
+   const files=arena?['arena-piede','arena','arena-affioramenti']:[id,'terra-'+id];
+   const planes=files.map(part=>{
     const image=doc.createElement('img');
-    image.src='./volumi/arena-'+part+level+'.webp';
+    image.src='./volumi/'+part+'-'+level+'.webp';
     return image;
    });
    cache.set(level,Promise.all(planes.map(im=>im.decode())).then(()=>compose(doc,planes)).catch(()=>null));
   }
   return cache.get(level);
  }
- let current=Number(art.src.match(/arena-(\d)\.webp/)?.[1]||1);
- load(current);
- load(current+1);
  let busy=false;
  return {
   get busy(){return busy;},
+  prime(level){load(level);load(level+1);},
   async play(level){
-   if(busy||level!==current+1)return;
-   const previous=current;
-   current=level;
-   if(level<4)load(level+1);
-   if(plot.getAttribute('aria-pressed')!=='true')plot.click();
-   if(motion.matches)return;
+   if(busy)return;
+   const previous=level-1;
+   if(trial&&plot.getAttribute('aria-pressed')!=='true')plot.click();
+   if(motion.matches){playBuildingRestoration();return;}
    busy=true;
    const canvas=surface(doc);
-   canvas.width=canvas.height=768;
    canvas.setAttribute('aria-hidden','true');
    try{
     const [oldArt,newArt]=await Promise.all([load(previous),load(level)]);
-    if(!oldArt||!newArt||!plot.isConnected)return;
+    if(!oldArt||!newArt||!plot.isConnected||plot.hidden)return;
+    canvas.width=canvas.height=768;
     const ctx=canvas.getContext('2d');
-    ctx.translate(128,256);
-    const cloud=dustBurst(doc);
+    ctx.translate(128,128);
+    const render=starVeil(doc,oldArt,newArt);
     plot.append(canvas);
     plot.dataset.restoring=String(level);
-    let start;
+    let start,sounded=false;
     await new Promise(resolve=>{
-     function draw(now){
+     function draw(){
+      // A queued frame timestamp can predate canvas preparation.
+      const now=performance.now();
       start??=now;
-      const t=(now-start)/2680;
+      const t=(now-start)/3264;
       if(t>=1||motion.matches||!plot.isConnected||plot.hidden)return resolve();
-      cloud(ctx,t,oldArt,newArt);
+      // The metallic resonance starts 620 ms into the cue, as the veil opens.
+      const elapsed=now-start;
+      if(!sounded && elapsed>=1408){
+       sounded=true;
+       playBuildingRestoration((elapsed-1408)/1000);
+      }
+      try{render(ctx,t);}catch{return resolve();}
       requestAnimationFrame(draw);
      }
-     ctx.drawImage(oldArt,0,0);
+     ctx.drawImage(oldArt.original,0,0);
      requestAnimationFrame(draw);
     });
-   }finally{
+   }catch{/* Failed images or canvas allocation leave the native city visible. */}
+   finally{
     canvas.remove();
     delete plot.dataset.restoring;
     busy=false;
@@ -83,104 +94,112 @@ function surface(doc){
  canvas.width=canvas.height=512;
  return canvas;
 }
-function compose(doc,[base,body,rocks]){
- const canvas=surface(doc),ctx=canvas.getContext('2d');
- const height=512*body.height/body.width;
- ctx.drawImage(base,0,384-512*58/236,512,512*91/236);
- ctx.drawImage(body,0,384-height,512,height);
- ctx.drawImage(rocks,0,384-512*58/236,512,512*91/236);
- return canvas;
-}
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 
-// A small, softly lit density field. Generate once per burst, never per pixel per frame.
-function dustSprite(doc,random){
- const sprite=doc.createElement('canvas');
- sprite.width=sprite.height=128;
- const ctx=sprite.getContext('2d'),pixels=ctx.createImageData(128,128);
- const grid=Float32Array.from({length:65*65},random);
- function noise(x,y){
-  const i=Math.floor(x)+65*Math.floor(y),u=smooth(x%1),v=smooth(y%1);
-  return (1-v)*((1-u)*grid[i]+u*grid[i+1])+v*((1-u)*grid[i+65]+u*grid[i+66]);
+
+function compose(doc,planes){
+ const arena=planes.length===3;
+ const [base,body,rocks]=arena?planes:[null,...planes];
+ const original=surface(doc),floor=surface(doc);
+
+ const height=512*body.naturalHeight/body.naturalWidth;
+ const ground=arena?[0,384-512*58/236,512,512*91/236]:[0,384-height,512,height];
+ for(const plane of [original,floor]){
+  const c=plane.getContext('2d');
+  if(base)c.drawImage(base,...ground);
+  if(plane===original)c.drawImage(body,0,384-height,512,height);
+  c.drawImage(rocks,...ground);
  }
- for(let y=0;y<128;y++)for(let x=0;x<128;x++){
-  const u=x/64-1,v=y/64-1,r=u*u+v*v;
-  if(r>=1)continue;
-  const n=.48*noise(x/27,y/27)+.28*noise(x/11,y/11)+.16*noise(x/5,y/5)+.08*noise(x/2,y/2);
-  const density=smooth((1-r)*1.6+1.8*(n-.66))*smooth((1-r)*3);
-  const light=smooth(.55-.36*v-.18*u+.95*(n-.5));
-  const i=4*(x+128*y);
-  pixels.data[i]=146+109*light;
-  pixels.data[i+1]=98+132*light;
-  pixels.data[i+2]=60+121*light;
-  pixels.data[i+3]=255*density*(.42+.58*n);
- }
- ctx.putImageData(pixels,0,0);
- return sprite;
+ return {original,floor,height,arena};
 }
 
-function dustBurst(doc){
- let seed=7093;
- const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- const sprites=Array.from({length:5},()=>dustSprite(doc,random));
- // The far half of the elliptical foundation is occluded by the actual walls.
- const banks=[-1,1].map(side=>Array.from({length:52},(_,i)=>{
-  const angle=Math.PI*(i+random())/52;
-  const x=Math.cos(angle),z=Math.sin(angle)*side;
-  const low=i%4===0;
-  return {x,z,low,delay:random()*.09,r:68+random()*56,
-   rise:low?12+random()*38:105+random()*192,
-   roll:random()*2-1,sprite:sprites[i%sprites.length]};
- }));
- const grains=Array.from({length:310},()=>{
-  const a=Math.PI*random(),x=Math.cos(a),z=Math.sin(a);
-  return {x,z,launch:random()*.23,speed:75+random()*284,drift:random()*100-50,
-   size:1.2+random()**2*3.5,glint:random()*.48+.07,life:.34+random()*.42};
+// The particles occupy free space, including a margin around the artwork.
+// Bake soft, turbulently lit billows once, then advect each independently.
+function starVeil(doc,oldArt,newArt){
+ let seed=277;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const noiseTable=Float32Array.from({length:4096},rand);
+ function noise(x,y){
+  const a=Math.floor(x),b=Math.floor(y),u=smooth(x-a),v=smooth(y-b);
+  const row=i=>noiseTable[i&4095]*(1-u)+noiseTable[(i+1)&4095]*u;
+  return row(a+b*64)*(1-v)+row(a+b*64+64)*v;
+ }
+ const clouds=Array.from({length:6},(_,index)=>{
+  const image=doc.createElement('canvas');
+  image.width=image.height=128;
+  const c=image.getContext('2d'),pixels=c.createImageData(128,128);
+  for(let j=0;j<128*128;j++){
+   const x=(j%128-64)/64,y=((j>>7)-64)/64;
+   const a=x*2+index*8,b=y*2+21;
+   const n=.48*noise(a,b)+.25*noise(2*a,2*b)+.15*noise(4*a,4*b)+
+    .08*noise(8*a,8*b)+.04*noise(16*a,16*b);
+   const density=smooth(1-x*x-y*y)*smooth((n-.24)*2.3);
+   const light=135+135*n-36*y-21*x+24*(rand()-.5);
+   const gold=index%2;
+   pixels.data.set([light+39*gold,light+14*gold,light+13-42*gold,255*density],4*j);
+  }
+  c.putImageData(pixels,0,0);
+  return image;
  });
- const glow=doc.createElement('canvas');
- glow.width=glow.height=48;
- const g=glow.getContext('2d'),halo=g.createRadialGradient(24,24,0,24,24,24);
- halo.addColorStop(0,'#fffff6');halo.addColorStop(.18,'#fffbcf');
- halo.addColorStop(.32,'#ffd666bd');halo.addColorStop(1,'#ffac2600');
- g.fillStyle=halo;g.fillRect(0,0,48,48);
- function bank(ctx,particles,t){
-  for(const p of particles){
-   const age=Math.max(0,t-p.delay),spread=1-Math.exp(-age*9);
-   const lift=1-Math.exp(-age*4);
-   const opacity=smooth(age/.15)*(1-smooth((t-.405)/(p.low?.31:.44+.1*p.roll)));
-   if(!opacity)continue;
-   const x=256+p.x*(186+spread*(p.low?79:42))+p.roll*age*62;
-   const y=320+62*p.z-lift*p.rise-age*age*67;
-   const r=p.r*(.17+.91*spread)*(1+.12*p.z);
+ const flecks=[0,1,2].map(i=>{
+  const sprite=doc.createElement('canvas');sprite.width=sprite.height=32;
+  const c=sprite.getContext('2d'),g=c.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,'white');g.addColorStop(i===2?.36:.2,'#fffdec');
+  g.addColorStop(.43,i===1?'#fff9ec89':'#ffce6399');g.addColorStop(1,'transparent');
+  c.fillStyle=g;c.fillRect(0,0,32,32);
+  return sprite;
+ });
+ // Preserve the approved Arena projection. For the wider, lower buildings,
+ // project the cloud relative to the taller of the two real facades.
+ const scale=oldArt.arena?1:Math.max(oldArt.height,newArt.height)/286;
+ const banks=Array.from({length:76},(_,i)=>{
+  const rear=i<16,side=i<34;
+  const x=side?(i%2?466:46)+70*(rand()-.5):42+428*rand();
+  const y=rear?125+105*rand():155+177*rand();
+  return {rear,x,y,r:92+90*rand(),phase:rand()*6.28,speed:95+120*rand(),
+   delay:rand()*.09+(side?0:.06),sprite:clouds[i%6]};
+ });
+ const grains=Array.from({length:1550},(_,i)=>{
+  const bank=banks[i%banks.length],depth=rand(),near=depth>.956;
+  return {rear:bank.rear,x:bank.x+(rand()+rand()-1)*(i%5===0?195:98),y:bank.y+((i%6===0)?330:136)*(rand()-.5),
+   speed:bank.speed+depth*76,phase:rand()*6.28,delay:rand()*.22,
+   r:near?7+rand()*7:1.8+rand()*3.5,depth,sprite:flecks[near?2:i%2]};
+ });
+ return (ctx,t)=>{
+  ctx.clearRect(-128,-128,768,768);
+  const cover=smooth((t-.35)/.1)*(1-smooth((t-.55)/.1));
+  const change=smooth((t-.43)/.14);
+  for(const rear of [true,false]){
+   if(!rear){
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=1-cover;ctx.drawImage((t<.5?oldArt:newArt).original,0,0);
+    ctx.globalAlpha=cover*(1-change);ctx.drawImage(oldArt.floor,0,0);
+    ctx.globalAlpha=cover*change;ctx.drawImage(newArt.floor,0,0);
+    ctx.restore();
+   }
    ctx.save();
-   ctx.translate(x,y);
-   ctx.rotate(p.roll*(.25+age*.85));
-   ctx.scale(1,p.low?.34:.56+.52*lift);
-   ctx.globalAlpha=opacity*(p.low?.54:.68);
-   ctx.drawImage(p.sprite,-r,-r,2*r,2*r);
+   for(const p of banks){
+    if(p.rear!==rear)continue;
+    const lift=t-.5;
+    const x=p.x+33*Math.sin(p.phase+lift*3);
+    const y=384+scale*(p.y-384-lift*p.speed+19*Math.cos(p.phase+t*5));
+    const alpha=smooth((t-p.delay)/.34)*smooth((.98-t-p.delay)/.34);
+    ctx.globalAlpha=alpha**1.85*.76;
+    const r=p.r*(.94+.14*Math.sin(t*5+p.phase));
+    ctx.drawImage(p.sprite,x-r,y-r*.84*scale,2*r,1.68*r*scale);
+   }
+   ctx.globalCompositeOperation='lighter';
+   for(const p of grains){
+    if(p.rear!==rear)continue;
+    const x=p.x+(13+30*p.depth)*Math.sin(p.phase+t*4);
+    const y=384+scale*(p.y-384-(t-.5)*p.speed+10*Math.cos(p.phase+7*t));
+    const alive=smooth((t-p.delay)/.21)*smooth((1-t-p.delay*.64)/.26);
+    const fade=smooth((x+124)/50)*smooth((636-x)/50)*smooth((y+110)/60)*smooth((520-y)/90);
+    ctx.globalAlpha=fade*alive*(.14+.86*(.5+.5*Math.cos(p.phase+t*(9+p.depth*10)))**3);
+    ctx.drawImage(p.sprite,x-p.r,y-p.r,p.r*2,p.r*2);
+   }
    ctx.restore();
   }
- }
- return (ctx,t,oldArt,newArt)=>{
-  ctx.clearRect(-128,-256,768,768);
-  bank(ctx,banks[0],t);
-  ctx.drawImage(t<.405?oldArt:newArt,0,0);
-  bank(ctx,banks[1],t);
-  ctx.save();
-  ctx.globalCompositeOperation='lighter';
-  for(const p of grains){
-   const age=t-p.launch;
-   if(age<0||age>=p.life)continue;
-   const lift=1-Math.exp(-age*5);
-   const x=256+p.x*(179+lift*74)+p.drift*lift;
-   const y=317+p.z*65-lift*p.speed+age*age*155;
-   // Brief reflected sunlight as individual flecks turn, strongest at the lit rim.
-   const glint=Math.exp(-(((age-p.glint)/.033)**2));
-   const sun=.78-.18*p.x+.18*lift;
-   ctx.globalAlpha=Math.min(1,sun*(.44+.88*glint)*smooth(age/.055)*(1-smooth(age/p.life)));
-   const r=p.size*(3.1+2.3*glint);
-   ctx.drawImage(glow,x-r,y-r,2*r,2*r);
-  }
-  ctx.restore();
  };
 }
