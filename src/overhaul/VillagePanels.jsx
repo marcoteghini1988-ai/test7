@@ -1,14 +1,16 @@
+import {arenaTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import Fleet3DModelSlot from '../Fleet3DModelSlot.jsx';
 import {hasOfficialMachineModel} from './officialMachineModels.js';
 import {motherMachineBattleArt} from '../motherMachineArt.js';
 import {ASSET_ROOT} from '../ShipPresentation.jsx';
 import './Hangar.css';
+import './ArenaRoom.css';
 import {arenaText} from './arenaText.js';
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useState,useRef} from 'react';
 import {APPROVED_DUPLICATE_EXCHANGE_RECIPES} from './progressionCatalog.js';
-import {approvedBuildingUpgradeMinutes,APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus,quoteApprovedAcceleration} from './villageProgression.js';
-import {advanceHangarTrial,readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit,redeemApprovedAcceleration} from '../fleetNext/collection.js';
+import {APPROVED_ARENA_MODE_RULES,approvedBuildingUpgradeMinutes,APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,approvedDailyMissionView,APPROVED_ELITE_MATCH_LIMIT,APPROVED_ELITE_WIN_TROPHIES,APPROVED_ARENA_WEEKLY_THRESHOLDS,APPROVED_ARENA_MIN_WEEKLY_MATCHES,APPROVED_DAILY_CHALLENGE_ATTEMPTS,APPROVED_DAILY_CHALLENGE_PRIZE_PLACES,APPROVED_REPAIR_UNIT_CAP,approvedMotherRepairStatus,quoteApprovedAcceleration} from './villageProgression.js';
+import {writeFleetInventory,advanceHangarTrial,readFleetInventory,purchaseApprovedVillageUpgrade,redeemApprovedDailyMission,redeemApprovedRepairUnit,redeemApprovedAcceleration} from '../fleetNext/collection.js';
 import {readShipCollection,updateShipCollection,equipApprovedCarriedMothers} from '../shipCollection.js';
 import {getShipDefinition} from '../fleetNext/shipCore.js';
 import {readSupportCollection,writeSupportCollection,equipApprovedSupportInstance} from '../fleetNext/supportCollection.js';
@@ -37,6 +39,17 @@ export function ApprovedAccelerationButton({kind,id,locale='it'}){
  return <span><button type="button" disabled={!quote.ok} onClick={()=>{try{const r=redeemApprovedAcceleration(kind,id);if(r.ok){setNotice(copy.done);changed();}else setNotice(copy.unavailable);}catch{setNotice(copy.failed);}}}>{copy.accelerate} · {quote.cost} {copy.currency}</button>{notice&&<small role="status">{notice}</small>}</span>;
 }
 const trackNames={arena:'Arena',shop:'Shop',hangar:'Hangar',deckSlots:'Slot mazzi',motherSlots:'Slot Madri'};
+function upgrade(track,playerLevel){
+ const result=purchaseApprovedVillageUpgrade(track,playerLevel);
+ if(!arenaTrial||track!=='arena'||!result.ok)return result;
+ // Resolve just the requested job on the trial copy, using the normal completion logic.
+ const job=result.inventory.village.tracks.arena.job;
+ const original=result.inventory.village;
+ const arena=approvedVillageView(result.inventory,job.readyAt).village.tracks.arena;
+ const village={...original,tracks:{...original.tracks,arena}};
+ writeFleetInventory({...result.inventory,village},arenaTrial);
+ return {...result,finished:true};
+}
 export function VillageUpgradeControl({track,playerLevel,locale='it'}){
  const {inventory,view,now}=useApprovedVillageInventory(),[message,setMessage]=useState('');
  const t=view.village.tracks[track],offer=approvedVillageUpgradeOffer(inventory,track,playerLevel,now),def=APPROVED_VILLAGE_TRACKS[track];
@@ -54,12 +67,12 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
    }}>{text.upgrade} · {hangar.free}</button></>}
   <p role="status">{message}</p>
  </section>;
- return <section aria-label={arena?text.progress:text.upgrade+' '+name}>
+ return <section className={arena?"arena-upgrade":undefined} aria-label={arena?text.progress:text.upgrade+' '+name}>
   <h3>{name} · {t.level}/{def.max}</h3>{!slots&&<p>{label(t.level)}</p>}
   {t.job?<><p role="status">{arena||locale!=='it'?text.working+' · '+text.level:'Lavorazione · livello'} {t.job.target} · {duration(t.job.readyAt-now)}</p>
    {track!=='hangar'&&<ApprovedAccelerationButton kind="upgrade" id={track} locale={locale}/>}</>:offer.plan?<><p>{text.level} {offer.plan.target}{!slots&&" · "+label(offer.plan.target)}</p>
-   <p>{text.requires} {offer.plan.xpLevel}, {offer.plan.minerals} {text.mineral} · {offer.plan.minutes%60===0?offer.plan.minutes/60+' '+text.hours:offer.plan.minutes+' min'}</p>
-   <button type="button" disabled={!offer.ok} onClick={()=>{const result=purchaseApprovedVillageUpgrade(track,playerLevel);setMessage(result.ok?text.started:text[result.reason]||result.reason);if(result.ok)changed();}}>{text.upgrade.toUpperCase()}</button>
+   <p>{text.requires} {offer.plan.xpLevel}, {offer.plan.minerals} {text.mineral} · {arenaTrial&&arena?({it:'Prova istantanea',en:'Instant trial',de:'Sofort im Test',es:'Prueba instantánea',fr:'Essai instantané',zh:'试玩立即完成'})[text.lang]:offer.plan.minutes%60===0?offer.plan.minutes/60+' '+text.hours:offer.plan.minutes+' min'}</p>
+   <button type="button" disabled={!offer.ok} onClick={()=>{const result=upgrade(track,playerLevel);setMessage(result.finished?text.done+' · '+text.level+' '+offer.plan.target:result.ok?text.started:text[result.reason]||result.reason);if(result.ok)changed();}}>{text.upgrade.toUpperCase()}</button>
    {!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{offer.reason==='balance_pending'&&track==='shop'&&t.level===4&&<>{text.level} {def.max} · {label(def.max)} · {approvedBuildingUpgradeMinutes(def.max)/60} {text.hours} · </>}{text[offer.reason]||offer.reason}</p>}
   {message&&<small role="status">{message}</small>}
  </section>;
@@ -410,18 +423,78 @@ export function ApprovedShopVillagePanel({playerLevel=1}){
  const {view}=useApprovedVillageInventory();
  return <section aria-label="Shop"><h2>Shop · {view.shopRarity}</h2><VillageUpgradeControl track="shop" playerLevel={playerLevel}/> {view.shopLevel===5&&<section aria-label="Banco scambi"><h3>Banco scambi</h3><p>Ricette per i doppioni liberi</p>{Object.entries(APPROVED_DUPLICATE_EXCHANGE_RECIPES).map(([rarity,recipe])=><p key={rarity}>{rarity} · {Object.entries(recipe).map(([r,n])=>n+' '+r).join(' + ')}</p>)}<p>Criterio di estrazione da definire.</p></section>}<ShipShopPanel approvedCampaign shopRarity={view.shopRarity}/></section>;
 }
+const previews={
+ it:['Prova contro IA','Il PvP normale prevede duelli senza classifica tra piloti di livello simile. Per ora puoi provare il circuito simulato contro l’IA. Requisiti e costo sono mostrati prima della conferma.','Banco contro IA'],
+ en:['AI practice','Normal PvP is unranked and matches pilots of similar level. For now, try the simulated circuit against AI. Requirements and cost appear before confirmation.','AI dealer'],
+ de:['KI-Training','Im normalen PvP spielen Piloten ähnlicher Stufe ohne Rangliste. Derzeit ist eine Simulation gegen die KI verfügbar. Voraussetzungen und Kosten siehst du vor der Bestätigung.','KI-Bank'],
+ fr:['Essai contre l’IA','Le PvP normal oppose des pilotes de niveau similaire sans classement. Pour le moment, essaie le circuit simulé contre l’IA. Conditions et coût apparaissent avant confirmation.','Banque IA'],
+ es:['Prueba contra IA','El PvP normal enfrenta a pilotos de nivel similar sin clasificación. Por ahora puedes probar el circuito simulado contra la IA. Verás requisitos y coste antes de confirmar.','Banca IA'],
+ zh:['对战 AI','普通 PvP 让等级相近的驾驶员进行非排名对战。目前可体验 AI 模拟比赛。确认前会显示条件和费用。','AI 庄家']
+};
+const crests={
+ normal:'M5 4l6 2 22 23-4 4L6 10zM36 4l-6 2-8 8 4 4 8-8zM14 22l-6 7 4 4 6-7M24 33l10-10M7 23l10 10M31 31l5 5M10 31l-5 5',
+ wagers:'M5 8h19v27H5zM24 10l7-3 7 24-12 3M14.5 14l6 7-6 7-6-7z',
+ arenas:'M5 35V8h6v5h6V8h6v5h6V8h6v27H5zM15 35V24q5-8 10 0v11',
+ daily:'M20 2v5M20 33v5M2 20h5M33 20h5M7 7l4 4M29 29l4 4M33 7l-4 4M7 33l4-4M20 11a9 9 0 1 0 .01 0M20 15v6l4 2',
+ elite:'M10 5h20v8q0 11-10 13-10-2-10-13zM10 9H4q0 12 10 12M30 9h6q0 12-10 12M20 26v8M11 35h18'
+};
+function Crest({mode}){
+ return <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"><path d={crests[mode]}/></svg>;
+}
+
 export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
- const t=arenaText(locale);
- const modeLabels={normal:t.normal,wagers:t.wagers,arenas:t.arenas,daily:t.daily,elite:t.elite};
+ const t=arenaText(locale),copy=previews[t.lang];
  const {view}=useApprovedVillageInventory();
- return <section aria-label={t.name}><h2>{t.name}</h2><VillageUpgradeControl track="arena" playerLevel={playerLevel} locale={locale}/>
-  {Object.entries(modeLabels).map(([mode,label])=><button type="button" key={mode} disabled={!view.arenaModes.includes(mode)||typeof modeActions[mode]!=='function'} onClick={()=>modeActions[mode]?.()}>{label}{!view.arenaModes.includes(mode)?' · '+t.locked:typeof modeActions[mode]!=='function'?' · '+t.offline:''}</button>)}
-  {view.arenaModes.includes('wagers')&&<section aria-label={t.rules+' · '+t.wagers}><h3>{t.wagers}</h3><p>{t.betRules}</p><p>{t.betNote}</p></section>}
-  {view.arenaModes.includes('arenas')&&<section aria-label={t.rules+' · '+t.arenas}><h3>{t.leagues}</h3><p>{t.leagueRules}</p>{[t.attack,t.defense].map(direction=><div key={direction}><h4>{direction}</h4><ul>{APPROVED_ARENA_WEEKLY_THRESHOLDS.map(p=><li key={p}>{p}% {t.wins}</li>)}</ul></div>)}<p>{t.leagueNote.replace('{n}',APPROVED_ARENA_MIN_WEEKLY_MATCHES)}</p></section>}
-  {view.arenaModes.includes('daily')&&<section aria-label={t.rules+' · '+t.daily}><h3>{t.daily}</h3><p>{t.dailyRules.replace('{n}',APPROVED_DAILY_CHALLENGE_ATTEMPTS)}</p><p>{t.dailyNote.replace('{n}',APPROVED_DAILY_CHALLENGE_PRIZE_PLACES)}</p></section>}
-  {view.arenaModes.includes('elite')&&<section aria-label={t.rules+' · '+t.elite}><h3>{t.standings}</h3><p>{t.eliteRules.replace('{n}',APPROVED_ELITE_MATCH_LIMIT)}</p><ul>{[3,2,1,0].map(n=><li key={n}>{t.victory} · {n} {t.intact}: {APPROVED_ELITE_WIN_TROPHIES[n]} {t.cups}</li>)}<li>{t.loss}: 0 {t.cups}</li></ul><p>{t.eliteNote}</p></section>}
+ const [mode,select]=useState('normal'),[page,show]=useState(null);
+ const unlocked=view.arenaModes.includes(mode),playable=unlocked&&typeof modeActions[mode]==='function';
+ const level=APPROVED_ARENA_MODE_RULES[mode].requiresLevel;
+ const status=!unlocked?t.locked+' · '+t.name+' '+level:!playable?t.offline:mode==='normal'?copy[0]:mode==='wagers'?copy[2]:'';
+ const dialog=useRef(null),trigger=useRef(null);
+ useEffect(()=>{
+  const el=dialog.current;
+  if(page){trigger.current=document.activeElement;el.show();el.querySelector("button").focus({preventScroll:true});el.scrollTop=0;}
+  else if(el.open){el.close();trigger.current?.focus({preventScroll:true});}
+ },[page]);
+ return <section className="arena-room" aria-label={t.name} data-mode={mode}>
+  <div className="arena-view" aria-hidden="true">
+   <div className="arena-stands"/>
+   <div className="arena-platform"/>
+   <div className="arena-projection" key={mode}><Crest mode={mode}/></div>
+  </div>
+  <div className="arena-rostrum" inert={!!page}>
+   <div className="arena-rank" aria-hidden="true">{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><i key={label} data-lit={i<view.arenaLevel}/>)}</div>
+   <div className="arena-title">{t.name} · {t.level} {view.arenaLevel}/{APPROVED_VILLAGE_TRACKS.arena.max}</div>
+   <nav aria-label={t.modes}>
+    {Object.entries(APPROVED_ARENA_MODE_RULES).map(([id,rule])=>{
+     const locked=!view.arenaModes.includes(id);
+     return <button key={id} type="button" title={t[id]} aria-label={t[id]+(locked?' · '+t.locked+' · '+t.level+' '+rule.requiresLevel:'')}
+      aria-pressed={mode===id} data-mode={id} onClick={()=>select(id)}>
+      <Crest mode={id}/>
+      {locked&&<svg className="arena-lock" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V6a4 4 0 0 1 8 0v2" stroke="currentColor" strokeWidth="2" fill="none"/><rect x="2" y="8" width="12" height="9" rx="2" fill="currentColor"/></svg>}
+     </button>
+    })}
+   </nav>
+   <div aria-live="polite" aria-atomic="true"><h2>{t[mode]}</h2><div className="arena-status">{status}</div></div>
+   <div className="arena-actions">
+    <button type="button" className="jade-key" onClick={()=>show('rules')}>{t.info}</button>
+    <button type="button" className="jade-key" disabled={!playable} onClick={()=>{if(playable)modeActions[mode]();}}>{t.enter}</button>
+    <button type="button" className="jade-key" onClick={()=>show('upgrade')}>{view.arenaLevel===APPROVED_VILLAGE_TRACKS.arena.max?t.max:t.upgrade}</button>
+   </div>
+  </div>
+  <dialog ref={dialog} aria-label={page==='upgrade'?t.progress:t.rules} onKeyDown={e=>{if(e.key==='Escape')show(null);}}>
+   <header><strong>{page==='upgrade'?t.progress:t[mode]}</strong><button className="jade-key" onClick={()=>show(null)}>{t.close}</button></header>
+   {page==='upgrade'?<VillageUpgradeControl track="arena" playerLevel={playerLevel} locale={locale}/>:<>
+    <p>{status}</p>
+    {mode==='normal'&&<p>{copy[1]}</p>}
+  {mode==='wagers'&&<section aria-label={t.rules+' · '+t.wagers}><h3>{t.wagers}</h3><p>{t.betRules}</p><p>{t.betNote}</p></section>}
+  {mode==='arenas'&&<section aria-label={t.rules+' · '+t.arenas}><h3>{t.leagues}</h3><p>{t.leagueRules}</p>{[t.attack,t.defense].map(direction=><div key={direction}><h4>{direction}</h4><ul>{APPROVED_ARENA_WEEKLY_THRESHOLDS.map(p=><li key={p}>{p}% {t.wins}</li>)}</ul></div>)}<p>{t.leagueNote.replace('{n}',APPROVED_ARENA_MIN_WEEKLY_MATCHES)}</p></section>}
+  {mode==='daily'&&<section aria-label={t.rules+' · '+t.daily}><h3>{t.daily}</h3><p>{t.dailyRules.replace('{n}',APPROVED_DAILY_CHALLENGE_ATTEMPTS)}</p><p>{t.dailyNote.replace('{n}',APPROVED_DAILY_CHALLENGE_PRIZE_PLACES)}</p></section>}
+  {mode==='elite'&&<section aria-label={t.rules+' · '+t.elite}><h3>{t.standings}</h3><p>{t.eliteRules.replace('{n}',APPROVED_ELITE_MATCH_LIMIT)}</p><ul>{[3,2,1,0].map(n=><li key={n}>{t.victory} · {n} {t.intact}: {APPROVED_ELITE_WIN_TROPHIES[n]} {t.cups}</li>)}<li>{t.loss}: 0 {t.cups}</li></ul><p>{t.eliteNote}</p></section>}
+   </>}
+  </dialog>
  </section>;
 }
+
 export {ApprovedMachineAlbum};
 
 export function ApprovedDailyMissionsPanel(){

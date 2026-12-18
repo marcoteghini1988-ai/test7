@@ -1,3 +1,4 @@
+import {arenaTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -88,12 +89,13 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   if(event.origin!==window.location.origin||event.source!==frame.current?.contentWindow)return;
   if(event.data?.type==='eclissi:village-ready'){sendVillageState();return;}
   if(event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
+  if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);},[]);
- // Give the workshop a single Back step, below any Helios consultation.
+ // Give each immersive room a single Back step, below any Helios consultation.
  const workshop=useRef(null);
  useEffect(()=>{
-  if(panel!=='hangar')return;
+  if(panel!=='hangar'&&panel!=='arena')return;
   const id=crypto.randomUUID();
   workshop.current=id;
   history.pushState({...history.state,workshop:id},'');
@@ -115,8 +117,12 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
- const exterior=!panel&&!kit&&!collaudo.inside&&!citySuspended;
+ const exterior=!arenaTrial&&!panel&&!kit&&!collaudo.inside&&!citySuspended;
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
+  {arenaTrial&&!panel&&!kit&&<div className="arena-trial">
+   <span>{({it:'Prova Arena · Migliorie istantanee',en:'Arena trial · Instant upgrades',de:'Arena-Test · Sofortausbau',es:'Prueba de Arena · Mejora inmediata',fr:'Essai Arène · Améliorations immédiates',zh:'竞技场试玩 · 即时升级'})[words.lang]}</span>
+   <button type="button" onClick={()=>location.reload()}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
+  </div>}
   {!onExitCrypt&&<iframe ref={frame} inert={!!panel||!!collaudo.active||kit} data-away={!!panel||!!collaudo.active} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
@@ -127,7 +133,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="thread-interior" inert={kit}>
    {panel==='crypt'?place:<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
-   <div className="approved-village-panel-head">{panel==='hangar'?
+   <div className="approved-village-panel-head">{panel==='hangar'||panel==='arena'?
     <button type="button" onClick={exitWorkshop} aria-label={words.returnVillage} title={words.returnVillage}>
      <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/>

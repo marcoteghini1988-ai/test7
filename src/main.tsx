@@ -1,7 +1,19 @@
+import {arenaTrial} from './overhaul/arenaTrial.js'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+
+import {createFleetInventory,writeFleetInventory} from './fleetNext/collection.js'
+import {VILLAGE_UPGRADE_CANDIDATES} from './overhaul/villageProgression.js'
+
+if(arenaTrial){
+ const steps=VILLAGE_UPGRADE_CANDIDATES.arena
+ const inventory=createFleetInventory()
+ inventory.minerals=steps.reduce((sum,step)=>sum+step.minerals,0)
+ arenaTrial.setItem('eclissi_level',String(Math.max(...steps.map(step=>step.xpLevel))))
+ writeFleetInventory(inventory,arenaTrial)
+}
 
 // Un solo ingresso ufficiale: la plancia 3D e la progressione partono dall'app principale.
 createRoot(document.getElementById('root')!).render(
