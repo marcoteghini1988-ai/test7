@@ -7,9 +7,9 @@ import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
 import {localizedCardText} from './cardTextPresentation.js';
 import {card,cardFacePath} from './fleetNext/rules.js';
 
-test('Solo i quattro Lanciafiamme approvati usano il nuovo fronte',()=>{
+test('Solo i quattro Lanciafiamme fra le varianti fanFragment usano il nuovo fronte',()=>{
  const ids=FAN_FRAGMENT_CARD_IDS.slice(0,4);
- assert.deepEqual(Object.keys(WEAPON_STRATEGIC_PRINT_BY_ID).filter(fullBleedArt).sort(),[...ids].sort());
+ assert.deepEqual(FAN_FRAGMENT_CARD_IDS.filter(fullBleedArt).sort(),[...ids].sort());
  assert.equal(new Set(ids.map(fullBleedArt)).size,4);
  for(const id of ids){
   assert.ok(existsSync('public'+fullBleedArt(id)));

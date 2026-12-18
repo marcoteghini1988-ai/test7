@@ -1,3 +1,4 @@
+import {hasRobotFront,robotFrontFields} from './robotFrontFields.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
 import {normalizeCardTextLocale} from './cardTextLocale.js';
 import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
@@ -6,9 +7,11 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 
 // Explicit opt-in. The other weapon in the same registry still uses its original panels.
 export function fullBleedArt(id){
+ const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
+ if(hasRobotFront(id))return path+id+'.webp';
  const variant=fanFragmentVariant(id);
  if(variant?.kind!=='fan')return null;
- return (import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/'+variant.key+'.webp';
+ return path+variant.key+'.webp';
 }
 
 const copy={
@@ -18,6 +21,7 @@ const copy={
 export function fullBleedFields(id,language){
  if(!fullBleedArt(id))return null;
  const locale=normalizeCardTextLocale(language),words=copy[locale];
+ if(hasRobotFront(id))return robotFrontFields(id,locale);
  const {name,values:v}=(locale==='it'?it:en)[id];
  // These are the approved strategic print values, not the legacy deck profile.
  const primary='ATK '+v[10]+' HP', cost='0 '+words.energy, duration=v[7]+' '+words.turn;

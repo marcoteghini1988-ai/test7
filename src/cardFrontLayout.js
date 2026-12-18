@@ -7,12 +7,13 @@ export const ICON_SLOTS=Object.freeze({
 const slots={
  category:[98,48,436,21,36],title:[325,106,592,30,39],
  primary:[325,777,560,42,91],
+ unit:[325,864,560,0,60],
  effect:[325,825,584,26,0],exception:[325,855,584,26,0],
  cost:[248,896,135,21,0],duration:[402,896,135,21,0],rarity:[325,943,526,29,47]
 };
 export function cardFrontLayout(fields,mini=false){
  const content={
-  category:fields.category,title:fields.name.toUpperCase(),primary:fields.primary,
+  category:fields.category,title:fields.name.toUpperCase(),primary:fields.primary,unit:fields.unit,
   effect:fields.lines?.[0],exception:fields.lines?.[1],cost:fields.cost,
   duration:fields.duration,rarity:fields.rarity
  };
