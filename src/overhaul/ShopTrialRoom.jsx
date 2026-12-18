@@ -1,13 +1,11 @@
 import React,{useState,useRef,useEffect} from 'react';
 import {shopTrial,shopReceipt,saveShopReceipt} from './arenaTrial.js';
-import {readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';
+import {createFleetInventory,readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';
 import {saveApprovedDeckSlot,NEXT_CARD_COSTS} from '../fleetNext/nextDeckLoadout.js';
 import {cardFacePath} from '../fleetNext/rules.js';
 import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
 import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,startApprovedVillageUpgrade,approvedBuildingUpgradeMinutes} from './villageProgression.js';
 import {APPROVED_SHOP_PACKS,approvedOrdinaryPackPool,OFFICIAL_CARD_BY_ID as catalog,quoteApprovedSingleCard,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedDuplicateExchangeSpare,APPROVED_DUPLICATE_EXCHANGE_RECIPES as recipes,exchangeApprovedDuplicateCards} from './progressionCatalog.js';
-import {PREBOSS_CARDS} from './prebossCatalog.js';
-import {APPROVED_TEN_GUARDIAN_ROSTER} from '../officialBossMotherShips.js';
 import {cardTextName,cardTextDescription,cardTextSvgContents,hasCardTextLayer,localizedCardText} from '../cardTextPresentation.js';
 import {describeEffect} from '../fleetNext/simpleEffects.js';
 import {albumFront} from './LibraryRoom.jsx';
@@ -16,6 +14,10 @@ import './ShopTrialRoom.css';
 
 export const shopBackdrop=new URL('./helios-counter.webp',import.meta.url).href;
 const labels=`trial|Prova Mercato|Market trial|Markttest|Prueba de mercado|Essai du marché|市场试玩
+noExtra|Trova doppioni nella vetrina Singole. La mano iniziale è protetta.|Find extra copies in Singles. Your opening hand is protected.|Mehr Kopien bei Einzelkarten. Die Starthand ist geschützt.|Busca copias en Individuales. La mano inicial está protegida.|Cherchez des doubles à l’unité. La main de départ est protégée.|在单卡区获取重复卡。起始手牌受保护。
+feed|Tocca per inserire|Tap to insert|Zum Einlegen antippen|Toca para insertar|Touchez pour insérer|点按插入
+collect|Prendi la carta in premio|Take your reward pack|Gewinn abholen|Recoge tu premio|Prenez votre récompense|领取奖励卡包
+pan|Scorri nella sala|Swipe to move|Zum Bewegen wischen|Desliza para moverte|Balayez pour avancer|左右滑动
 loading|Carico le carte…|Opening…|Öffne…|Abriendo…|Ouverture…|正在开启…
 missingArt|Immagine non disponibile|Art unavailable|Bild nicht verfügbar|Imagen no disponible|Image indisponible|图片暂不可用
 retry|Ricarica le immagini|Reload images|Bilder neu laden|Recargar imágenes|Recharger les images|重新加载图片
@@ -25,8 +27,6 @@ preview|Prova il banco senza costo|Try exchange for free|Tausch kostenlos testen
 packs|Pacchetti|Packs|Pakete|Paquetes|Paquets|卡包
 singles|Singole|Singles|Einzelkarten|Individuales|À l’unité|单卡
 decks|Mazzi|Decks|Decks|Mazos|Decks|卡组
-owned|Le mie carte|My cards|Meine Karten|Mis cartas|Mes cartes|我的卡牌
-machines|Macchine|Machines|Maschinen|Máquinas|Machines|机体
 credits|Crediti|Credits|Credits|Créditos|Crédits|点数
 mixed|Misto|Mixed|Gemischt|Mixto|Mixte|混合
 daily|1 al giorno · UTC|1 per day · UTC|1 pro Tag · UTC|1 al día · UTC|1 par jour · UTC|每天一次 · UTC
@@ -54,8 +54,6 @@ exchange|Scambia|Exchange|Tauschen|Canjear|Échanger|兑换
 random|Carta casuale. Conservi l’ultima copia e quelle nei mazzi.|Random card. Last copy and deck copies are kept.|Zufallskarte. Letzte und im Deck genutzte Kopien bleiben.|Carta al azar. Conservas la última copia y las del mazo.|Carte aléatoire. Dernier exemplaire et decks protégés.|随机卡。保留最后一张及卡组用牌。
 spare|Doppioni liberi|Spare copies|Freie Duplikate|Copias libres|Doubles libres|可用重复卡
 blocked|Limite di copie o saldo insufficiente|Copy limit or low balance|Kartenlimit oder zu wenig Guthaben|Límite de copias o saldo insuficiente|Limite de copies ou solde insuffisant|数量已满或余额不足
-gate|Guardiano sconfitto per la Madre e l’accesso al Supporto. Tre stelle in una sfida per la singola pre-boss.|Beat a Guardian for its Mother and access to its Support. Earn three stars in one battle for a pre-boss offer.|Wächter besiegen für Mutter und Support-Angebot. Drei Sterne in einem Kampf für das Vorboss-Angebot.|Derrota al Guardián para obtener la Madre y desbloquear el Apoyo. Tres estrellas en un combate para la oferta previa.|Vaincre un Gardien donne la Mère et débloque le Soutien. Trois étoiles en un combat pour l’offre pré-boss.|击败守护者获得母机并解锁支援机。单场三星解锁前哨机购买。
-restore|Prossimo restauro in Cripta|Next Crypt restoration|Nächste Krypta-Reparatur|Próxima restauración de Cripta|Prochaine restauration de Crypte|下次地窖修复
 counter|Torna al banco|Back to counter|Zur Theke|Volver al mostrador|Au comptoir|返回柜台
 cards|Carte|Cards|Karten|Cartas|Cartes|卡牌
 all|Tutte|All|Alle|Todas|Toutes|全部
@@ -75,6 +73,9 @@ export function shopWords(lang){
  const index=['it','en','de','es','fr','zh'].indexOf(lang)+1;
  return Object.fromEntries(labels.map(([key,...values])=>[key,values[index-1]||values[0]]));
 }
+// Normalization always restores the opening hand. Those copies cannot be spent.
+const initialHand=shopTrial?createFleetInventory().owned:{};
+const exchangeable=(inv,id)=>Math.min(approvedDuplicateExchangeSpare(inv,id),Math.max(0,(inv.owned[id]||0)-(initialHand[id]||0)));
 const cap=APPROVED_VILLAGE_TRACKS.shop.max;
 const rank=r=>SHIP_RARITIES.indexOf(r);
 function persist(inv,pack=shopReceipt()?.pack){
@@ -143,7 +144,6 @@ function Foil({rarity,mixed,label}){
   <strong>{label(rarity)}</strong>
  </span>;
 }
-const covers=()=>approvedShopDecks().filter(d=>d.style==='assault').map(d=>d.cards[0]);
 
 function PackTable({inv,r,level,t,label,cash,buy,chosen,pick}){
  const rack=useRef(null),sample=useRef(null);
@@ -200,6 +200,7 @@ function Pull({seal,label,finish}){
  }
  return <button ref={button} type="button" className={seal?'seal-pull':'tray-pull'} aria-label={label}
   onPointerDown={e=>{
+   e.stopPropagation();
    if(!e.isPrimary||e.button!==0||drag.current)return;
    const node=e.currentTarget.closest('.slipcase'),rect=node.getBoundingClientRect();
    e.currentTarget.setPointerCapture(e.pointerId);
@@ -215,7 +216,7 @@ function Pull({seal,label,finish}){
 
 function CaseOpening({pack,step,t,label,show,finish,name}){
  const {cards,stage,turned}=pack;
- const definition=APPROVED_SHOP_PACKS.find(p=>p.id===pack.id);
+ const definition=pack.kind==='exchange'?{rarity:pack.rarity}:APPROVED_SHOP_PACKS.find(p=>p.id===pack.id);
  const current=turned.at(-1),count=turned.length;
  const [retry,refresh]=useState(0),[broken,fail]=useState(false);
  const [ready,loaded]=useState(false);
@@ -228,7 +229,7 @@ function CaseOpening({pack,step,t,label,show,finish,name}){
  useEffect(()=>{
   const root=cardsRef.current;
   function check(){
-   loaded(root.querySelectorAll('.stall-face[data-ready=true]').length===5);
+   loaded(root.querySelectorAll('.stall-face[data-ready=true]').length===cards.length);
    fail(!!root.querySelector('.missing-front'));
   }
   const watcher=new MutationObserver(check);
@@ -245,8 +246,8 @@ function CaseOpening({pack,step,t,label,show,finish,name}){
   if(turned.includes(i))show(cards[i].id);
   else step({...pack,turned:[...turned,i]});
  }
- const hint=!opened?t.seal:!revealed?t.slide:!ready?t.loading:count===5?t.view:t.turn;
- return <div className="unboxing" style={{'--back':'url('+import.meta.env.BASE_URL+'assets/deck-backs/neutral_starter.png)'}} data-stage={stage} data-ready={ready}>
+ const hint=!opened?t.seal:!revealed?t.slide:!ready?t.loading:count===cards.length?t.view:t.turn;
+ return <div className="unboxing" data-single={cards.length===1} style={{'--back':'url('+import.meta.env.BASE_URL+'assets/deck-backs/neutral_starter.png)'}} data-stage={stage} data-ready={ready}>
   {(!revealed||motion==='cards')&&<div className="slipcase" data-away={revealed} onAnimationEnd={e=>{if(e.animationName==='pack-away')animate(null)}} data-rank={rank(definition.rarity)}>
    <div className="inner-tray"><div className="case-back"/>
     {opened&&!revealed&&<Pull label={t.slide} finish={()=>advance('cards')}/>}
@@ -271,8 +272,8 @@ function CaseOpening({pack,step,t,label,show,finish,name}){
   </button>}
   <footer aria-live="polite">
    {revealed&&!ready&&broken?<button className="jade-key retry" onClick={()=>refresh(v=>v+1)}>{t.retry}</button>:
-    <span>{hint}{revealed?' · '+count+'/5':''}</span>}
-   {count===5&&<button className="jade-key finish-case" onClick={()=>{if(performance.now()>=guard.current)finish()}}>{t.done}</button>}
+    <span>{hint}{revealed?' · '+count+'/'+cards.length:''}</span>}
+   {count===cards.length&&<button className="jade-key finish-case" onClick={()=>{if(performance.now()>=guard.current)finish()}}>{t.done}</button>}
   </footer>
  </div>;
 }
@@ -315,10 +316,143 @@ function CardGrid({ids,name,choose,caption,t}){
  return <><div className="stock">{ids.slice(0,size).map((id,i)=><button key={id+'-'+i} onClick={()=>choose(id)}><Face id={id}/>{name(id)}<small>{caption(id,i)}</small></button>)}</div>
  {ids.length>size&&<button className="jade-key" onClick={()=>setSize(size+18)}>{t.more}</button>}</>;
 }
-export function ShopTrialRoom({words:w,restoration}){
+const ASPECT=1983/793,centers=[.16,.392,.632,.858];
+const stations=['decks','packs','singles','swap'];
+function MarketWalk({position,move,page,open,title,t,r,label,level,pending}){
+ const route=useRef(null),swipe=useRef(null),ignore=useRef(0);
+ const [size,measure]=useState([390,700]);
+ React.useLayoutEffect(()=>{
+  const node=route.current;
+  const fit=()=>measure([node.clientWidth,node.clientHeight]);
+  const watch=new ResizeObserver(fit);watch.observe(node);fit();
+  return ()=>watch.disconnect();
+ },[]);
+ const [width,height]=size;
+ const span=Math.max(width*1.75,height*ASPECT);
+ const center=i=>Math.max(width-span,Math.min(0,width/2-span*centers[i]));
+ const offset=center(position);
+ function down(e){
+  if(!e.isPrimary||e.button!==0||page)return;
+  const rail=route.current.firstChild;
+  const x=new DOMMatrix(getComputedStyle(rail).transform).m41;
+  swipe.current={id:e.pointerId,x:e.clientX,y:e.clientY,start:x,rail,travel:0};
+  rail.style.transition='none';
+  rail.style.transform='translateX('+x+'px)';
+  e.target.setPointerCapture(e.pointerId);
+ }
+ function slide(e){
+  const g=swipe.current;
+  if(!g||e.pointerId!==g.id)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.axis&&Math.hypot(dx,dy)>7)g.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(g.axis!=='x')return;
+  g.travel=dx;
+  const x=Math.min(0,Math.max(width-span,g.start+dx));
+  g.rail.style.transform='translateX('+x+'px)';
+ }
+ function end(e,cancel=false){
+  const g=swipe.current;
+  if(!g||e.pointerId!==g.id)return;
+  if(!cancel)slide(e);
+  swipe.current=null;
+  g.rail.style.removeProperty('transition');
+  g.rail.style.removeProperty('transform');
+  if(g.axis)ignore.current=performance.now()+260;
+  if(!cancel&&Math.abs(g.travel)>Math.min(64,width*.13))move(Math.min(3,Math.max(0,position-Math.sign(g.travel))));
+ }
+ const display=approvedShopDecks().filter(d=>d.rarityCap===r);
+ return <div className="market-walk" ref={route} role="group" aria-label={t.pan} inert={!!page} data-stop={stations[position]}
+  onPointerDown={down} onPointerMove={slide} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}
+  onKeyDown={e=>{
+   if(['ArrowRight','ArrowLeft'].includes(e.key)){
+    e.preventDefault();
+    const i=Math.min(3,Math.max(0,position+(e.key==='ArrowRight'?1:-1)));
+    move(i);route.current.querySelectorAll('[data-stall]')[i].focus({preventScroll:true});
+   }
+  }}>
+  <div className="market-rail" style={{width:span,height:span/ASPECT,'--offset':offset+'px'}}>
+   <div className="market-world" style={{transformOrigin:centers[position]*100+'% 55%'}}>
+    <img draggable="false" src={shopBackdrop} alt=""/>
+    {stations.map((id,i)=><button type="button" key={id} tabIndex={position===i?0:-1} data-stall={id} aria-label={title[id]}
+     onClick={e=>{
+      if(e.detail&&performance.now()<ignore.current)return;
+      move(i);open(id,e);
+     }}>
+     {id==='packs'&&[0,1].map(row=><span className="shelf" key={row}>
+      {Array.from({length:8},(_,j)=><Foil key={j} label={label} rarity={SHIP_RARITIES[(row*2+Math.floor(j/2))%(rank(r)+1)]}/>)}
+     </span>)}
+     {id==='decks'&&<span className="glass-stock">{display.map(d=><span className="deck-spine" key={d.id}><Face id={d.cards[0]} eager/></span>)}</span>}
+     {id==='singles'&&<span className="glass-stock">{['energy-ionic','counter-d01-c','energy-void','energy-mineral','energy-cryogenic'].map(x=><Face key={x} id={x} eager/>)}</span>}
+     {id==='swap'&&<i data-active={level===cap}/>}
+    </button>)}
+   </div>
+  </div>
+  <div className="station-caption" aria-live="polite">
+   <strong>{pending&&stations[position]===(pending.kind==='exchange'?'swap':'packs')?t.resume:title[stations[position]]}{position===3&&level<cap?' · '+t.unlock+' '+cap:''}</strong>
+   <span>{position>0?'‹  ':''}{t.pan}{position<3?'  ›':''}</span>
+   <small>{t.prices}</small>
+  </div>
+ </div>
+}
+
+function ExchangeUnit({rarity,filter,level,inputs,select,exchange,eligible,spare,required,needed,label,name,t,pending,step}){
+ const [feeding,feed]=useState(null);
+ const mouth=useRef(null),flight=useRef(null),busy=useRef(false);
+ const ready=level===cap;
+ const prize=pending?.kind==='exchange';
+ const recipe=Object.entries(recipes[rarity]).map(([k,n])=>n+' '+label(k)).join(' + ');
+ function insert(id,e){
+  if(busy.current||!required||spare(id)<1||pending)return;
+  busy.current=true;
+  const b=e.currentTarget.getBoundingClientRect(),m=mouth.current.getBoundingClientRect();
+  feed({id,x:b.left+b.width/2-m.left-m.width/2,y:b.top-m.top});
+ }
+ React.useLayoutEffect(()=>{
+  if(!feeding)return;
+  let live=true;
+  const {x,y,id}=feeding;
+  const animation=flight.current.animate([
+   {transform:'translate(calc(-50% + '+x+'px),'+y+'px) rotate(-6deg)'},
+   {transform:'translate(-50%,5%)',offset:.52},
+   {transform:'translate(-50%,-102%)'}
+  ],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:700,easing:'ease-in-out',fill:'forwards'});
+  animation.finished.then(()=>{
+   if(live){select(prev=>[...prev,id]);feed(null);busy.current=false}
+  },()=>{});
+  return ()=>{live=false;animation.cancel()};
+ },[feeding]);
+ return <section className="exchange-unit">
+  {!prize&&<div className="dial" aria-label={t.exchange}>{SHIP_RARITIES.map(k=>
+    <button key={k} disabled={!!feeding} aria-pressed={rarity===k} onClick={()=>{select([]);filter(k)}}>{label(k)}</button>
+  )}</div>}
+  <div className="press-body">
+   <div className="intake" ref={mouth}>{feeding&&<div className="feed-card" ref={flight}><Face id={feeding.id} eager/></div>}</div>
+   {prize?<button type="button" className="collect" aria-label={t.collect} onClick={()=>step({...pending,stage:'sealed'})}><Foil label={label} rarity={pending.rarity}/></button>:
+     <div className="press-lights">{needed.map((r,i)=><i key={i} data-on={i<inputs.length} title={label(r)}/>)}</div>}
+  </div>
+  {prize?<p>{t.collect}</p>:pending?<p>{t.resume} · {t.packs}</p>:<>
+   <p>{recipe} → 1 {label(rarity)}</p>
+   {!ready?<strong>{t.unlock} {cap}</strong>:<>
+    {required?<><strong>{t.feed} · {label(required)} · {inputs.length}/{needed.length}</strong>
+      <div className="feed-stock">{eligible.map(id=>
+       <button key={id} data-input={id} disabled={!!feeding} aria-label={name(id)+' × '+spare(id)} onClick={e=>insert(id,e)}>
+        <Face id={id} eager/><small>× {spare(id)}</small>
+       </button>)}{!eligible.length&&<p>{t.noExtra}</p>}</div>
+     </>:<button className="jade-key trade" onClick={exchange}>{t.exchange} → {label(rarity)}</button>}
+    {inputs.length>0&&<button className="jade-key" disabled={!!feeding} onClick={()=>select([])}>{t.clear}</button>}
+   </>}
+   <small>{t.random}</small>
+  </>}
+ </section>
+}
+
+export function ShopTrialRoom({words:w}){
+
  const [inv,update]=useState(()=>readFleetInventory(shopTrial));
  const [pending,setPending]=useState(()=>shopReceipt()?.pack);
- const [page,go]=useState(pending?'packs':''),[rarity,filter]=useState('Comune'),[query,search]=useState('');
+ const station=pending?.kind==='exchange'?'swap':'packs';
+ const [position,move]=useState(stations.indexOf(station));
+ const [page,go]=useState(pending?station:''),[rarity,filter]=useState('Comune'),[query,search]=useState('');
  const [inspect,show]=useState(null),[deck,pick]=useState(null),[slot,target]=useState(0);
  const [reward,reveal]=useState(null),[inputs,select]=useState([]),[message,tell]=useState('');
  const [confirm,ask]=useState(false);
@@ -329,15 +463,19 @@ export function ShopTrialRoom({words:w,restoration}){
  const language=w.lang==='it'?'it':'en';
  const label=x=>w.shopLevels[rank(x)],name=id=>localizedCardText(catalog[id],language)?.name||cardTextName(catalog[id])||id;
  const cash=n=>n+' '+t.credits;
- const allowed=SHIP_RARITIES.slice(0,rank(r)+1);
+ const allowed=SHIP_RARITIES;
+ const opening=page===station&&pending&&pending.stage!=='dispensed';
  const section=page==='decks'&&deck?deck.id:page;
  useEffect(()=>{scroll.current?.scrollTo(0,0);scroll.current?.focus({preventScroll:true})},[section,inspect,reward]);
+ useEffect(()=>{
+  if(!page && returnTo.current) returnTo.current.closest('.market-walk')?.querySelector('[data-stall][tabindex="0"]')?.focus({preventScroll:true});
+ },[page]);
  function back(){
   tell('');ask(false);
   if(inspect){show(null);return;}
   if(reward){reveal(null);return;}
   if(deck){pick(null);return;}
-  go('');select([]);search('');filter('Comune');returnTo.current?.focus({preventScroll:true});
+  go('');select([]);search('');filter('Comune');
  }
  function open(key,e){returnTo.current=e.currentTarget;go(key)}
  function commit(result,cards=[]){
@@ -385,43 +523,45 @@ export function ShopTrialRoom({words:w,restoration}){
   else tell(t.blocked);
  }
  function exchange(){
-  const result=exchangeApprovedDuplicateCards(readFleetInventory(shopTrial),rarity,inputs,{shopLevel:level,rewardPolicy:'any'});
-  commit(result,result.ok?[result.rewardId]:[]);
+  if(lock.current||shopReceipt()?.pack)return;
+  lock.current=true;
+  try{
+   const source=readFleetInventory(shopTrial);
+   if(grouped(inputs).some(([id,count])=>exchangeable(source,id)<count)){tell(t.blocked);return}
+   const result=exchangeApprovedDuplicateCards(source,rarity,inputs,{shopLevel:level,rewardPolicy:'any'});
+   if(!result.ok){tell(t.blocked);return}
+   const id=result.rewardId;
+   const receipt={kind:'exchange',rarity,cards:[{id,fresh:!source.owned[id]}],stage:'dispensed',turned:[]};
+   update(persist(result.inventory,receipt));setPending(receipt);select([]);tell('');
+  }catch{tell(t.session)}
+  finally{lock.current=false}
  }
  function grid(ids,caption){
   return <CardGrid key={rarity+query} ids={ids} name={name} t={t} choose={show} caption={caption}/>;
  }
  const role=d=>t[d.style==='assault'?'attack':d.style];
  const quote=deck&&quoteApprovedShopDeck(inv,deck.id,r);
- const ids=page==='owned'?Object.keys(inv.owned).filter(id=>catalog[id]&&inv.owned[id]):page==='singles'?approvedOrdinaryPackPool(rarity):[];
+ const ids=page==='singles'?approvedOrdinaryPackPool(rarity):[];
  const single=inspect&&quoteApprovedSingleCard(inv,inspect,r);
  const needed=Object.entries(recipes[rarity]).flatMap(([key,n])=>Array(n).fill(key));
  const required=needed[inputs.length];
- const spare=id=>approvedDuplicateExchangeSpare(inv,id)-inputs.filter(k=>k===id).length;
+ const spare=id=>exchangeable(inv,id)-inputs.filter(k=>k===id).length;
  const eligible=required?Object.keys(inv.owned).filter(id=>catalog[id]?.rarita===required&&spare(id)>0):[];
  const raritySelect=<select aria-label={w.shop} value={rarity} onChange={e=>{filter(e.target.value);select([]);search('')}}>{allowed.map(k=><option value={k} key={k}>{label(k)}</option>)}</select>;
- const display=covers();
+
  return <CardLanguage.Provider value={language}><section data-page={page} className="market-room" lang={w.lang} onKeyDown={e=>{if(page&&e.key==='Escape'){e.stopPropagation();back()}}}>
-  <img className="market-scene" src={shopBackdrop} alt=""/>
+  <MarketWalk {...{position,move,page,open,title,t,r,label,level,pending}}/>
   <header><b>{w.shop} · {level}/{cap}</b><span>{t.test} · {cash(inv.credits)}</span></header>
-  {!page?<div className="counter">
-    <button data-stall="owned" onClick={e=>open('owned',e)}><b>{t.owned}</b></button>
-    <button data-stall="swap" onClick={e=>open('swap',e)}><b>{title.swap}</b></button>
-    <button data-stall="machines" onClick={e=>open('machines',e)}><Face id={PREBOSS_CARDS[0].id}/><b>{t.machines}</b></button>
-    <button data-stall="singles" onClick={e=>open('singles',e)}><span className="stack">{['energy-ionic','counter-d01-c',display[2]].map(id=><Face key={id} id={id}/>)}</span><b>{t.singles}</b></button>
-    <button data-stall="packs" onClick={e=>open('packs',e)}><span className="pack-fan">{[r,r,r].map((x,i)=><Foil label={label} key={i} rarity={x}/>)}</span><b>{pending?t.resume:t.packs}</b></button>
-    <button data-stall="decks" onClick={e=>open('decks',e)}><span className="carton"><Face id={display[3]}/></span><b>{t.decks}</b></button>
-    <small>{t.prices} · {label(r)}</small>
-   </div>:<div ref={scroll} tabIndex={-1} className="ledger" data-layout={inspect?'inspect':reward||(page==='packs'&&pending)?'opening':page}>
+  {page&&<div ref={scroll} tabIndex={-1} className="ledger" data-layout={inspect?'inspect':reward||opening?'opening':page}>
    <header><button className="jade-key" onClick={back}>{inspect||deck||reward?t.back:t.counter}</button><h2>{reward?t.result:title[page]}</h2></header>
    <div role="status">{message}</div>
    {inspect?<div className="inspect">
     <Face key={inspect} id={inspect} full/>
     <h3>{name(inspect)}</h3><p>{localizedCardText(catalog[inspect],language)?.description||cardTextDescription(catalog[inspect],describeEffect(catalog[inspect],1))}</p><p>{label(catalog[inspect].rarita)} · {t.count} {inv.owned[inspect]||0}</p>
-    {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(shopTrial),inspect,r),[inspect])}>{single.ok?t.buy+' · '+cash(single.price):t.blocked}</button>}
+    {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={()=>commit(quoteApprovedSingleCard(readFleetInventory(shopTrial),inspect,r),[inspect])}>{single.ok?t.buy+' · '+cash(single.price):rank(catalog[inspect].rarita)>=level?t.unlock+' '+(rank(catalog[inspect].rarita)+1):t.blocked}</button>}
    </div>:reward?<Opening {...{reward,name,t,show,back}}/>:
-    page==='packs'&&pending?<CaseOpening pack={pending} {...{step,t,label,show,name}} finish={()=>step(null)}/>:
-    page==='packs'?<PackTable {...{inv,r,level,t,label,cash}} buy={packBuy} chosen={packChoice} pick={choosePack}/>:page==='singles'||page==='owned'?<>
+    opening?<CaseOpening pack={pending} {...{step,t,label,show,name}} finish={()=>step(null)}/>:
+    page==='packs'&&pending?<button className="jade-key" onClick={()=>{move(3);go('swap')}}>{t.resume} · {title.swap}</button>:page==='packs'?<PackTable {...{inv,r,level,t,label,cash}} buy={packBuy} chosen={packChoice} pick={choosePack}/>:page==='singles'?<>
     {page==='singles'&&raritySelect}<input type="search" aria-label={t.filter} placeholder={t.filter} value={query} onChange={e=>search(e.target.value)}/>
     {grid(ids.filter(id=>name(id).toLowerCase().includes(query.trim().toLowerCase())),id=>(page==='singles'?cash(NEXT_CARD_COSTS[rarity])+' · ':'')+t.count+' '+(inv.owned[id]||0))}
    </>:page==='decks'?deck?<>
@@ -434,22 +574,13 @@ export function ShopTrialRoom({words:w,restoration}){
    </>:<>
     {view.activeDeck?.length>0&&<details><summary>{t.slot} {view.village.activeDeckSlot+1} · {view.activeDeck.length} {t.cards}</summary>{grid(view.activeDeck,()=>t.view)}</details>}
     <p>{t.only} · {t.deckNote}</p>
-    {approvedShopDecks().map(d=><article key={d.id}><Face id={d.cards[0]}/><div><strong>{role(d)} · {label(d.rarityCap)}</strong>
-     <button className="jade-key" data-deck={d.id} disabled={rank(d.rarityCap)>=level} onClick={()=>pick(d)}>{rank(d.rarityCap)>=level?t.unlock+' '+(rank(d.rarityCap)+1):t.view+' · '+d.cards.length+' '+t.cards}</button></div></article>)}
-   </>:page==='swap'?<>
-    <p>{t.random}</p>
-    {Object.entries(recipes).map(([k,row])=><p key={k}>{Object.entries(row).map(([r,n])=>n+' '+label(r)).join(' + ')} → 1 {label(k)}</p>)}
-    {level<cap?<strong>{t.unlock} {cap}</strong>:<>
-     {raritySelect}<button className="jade-key" onClick={()=>select([])}>{t.clear}</button>
-     <p>{inputs.map(name).join(' + ')}</p>
-     {required?<><h3>{t.spare} · {label(required)} ({eligible.length})</h3><div className="stock">{eligible.map(id=><button key={id} onClick={()=>select([...inputs,id])}><Face id={id}/>{name(id)} × {spare(id)}</button>)}</div></>:
-      <button className="jade-key trade" onClick={exchange}>{t.exchange} → {label(rarity)}</button>}
-    </>}
-   </>:<>
-    <p>{t.gate}</p>{restoration&&<p>{t.restore} · {restoration.element} · {restoration.plan.minerals} {w.mineral}</p>}
-    <p>{APPROVED_TEN_GUARDIAN_ROSTER.map(x=>x.name).join(' · ')}</p>
-    <div className="stock">{PREBOSS_CARDS.map(c=><div key={c.id}><img loading="lazy" src={c.fronts[w.lang==='it'?'it':'en'].replace(/^\/assets/,(import.meta.env.VITE_ASSET_ROOT||'/assets').replace(/\/$/,''))} alt=""/>{c.name[w.lang==='it'?'it':'en']} · ★★★</div>)}</div>
-   </>}
+    <div className="deck-display">{approvedShopDecks().map(d=>
+     <button type="button" key={d.id} data-deck={d.id} disabled={rank(d.rarityCap)>=level} onClick={()=>pick(d)}>
+      <span className="deck-spine"><Face id={d.cards[0]}/></span>
+      <strong>{role(d)} · {label(d.rarityCap)}</strong>
+      <small>{rank(d.rarityCap)>=level?t.unlock+' '+(rank(d.rarityCap)+1):t.view+' · '+d.cards.length+' '+t.cards}</small>
+     </button>)}</div>
+   </>:page==='swap'?<ExchangeUnit {...{rarity,filter,level,inputs,select,exchange,eligible,spare,required,needed,label,name,t,pending,step}}/>:null}
   </div>}
  </section></CardLanguage.Provider>;
 }
