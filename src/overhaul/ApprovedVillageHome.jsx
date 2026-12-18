@@ -15,7 +15,7 @@ import {readShipCollection} from '../shipCollection.js';
 import {ensureApprovedPlayerProgress} from '../fleetNext/collection.js';
 import OfficialFleetBattle3D from '../OfficialFleetBattle3D.jsx';
 import {flushApprovedFinishedCampaignResults} from '../shipCampaignRewards.js';
-import HeliosNavigation,{MapArchive} from './HeliosNavigation.jsx';
+import {MapArchive,Wallet} from './HeliosNavigation.jsx';
 import './ApprovedVillageHome.css';
 import HomePilotMark,{homeText} from './HomePilotMark.jsx';
 import HomeMapPull from './HomeMapPull.jsx';
@@ -42,6 +42,21 @@ function ZainoHome({playerLevel,risorse,locale}){
 export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it',onExitCrypt,nickname='Comandante',modeActions={},onOpenProgression,onOpenCampaign,onOpenMap,onOpenMissions,onOpenCrypt,onOpenSecret,onRedeemMythic,onOpenSettings,onOpenShop,cityBattles,onCityBattle,citySuspended=false,outsideBattle=false}){
  const frame=useRef(null),[panel,setPanel]=useState(onExitCrypt?'crypt':null),[territoryOrder,setTerritoryOrder]=useState(null),[battleId,setBattleId]=useState(null),[escalationSeries,setEscalationSeries]=useState(null),[escalationBattle,setEscalationBattle]=useState(null),[settlementNotice,setSettlementNotice]=useState(''),{inventory,view,now}=useApprovedVillageInventory();
  const collaudo=useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended:citySuspended});
+ // Keep the current room mounted beneath Dotazione, including unsaved inspection state.
+ const [kit,setKit]=useState(false);
+ const kitTrigger=useRef(null);
+ function toggleKit(){
+  if(panel==='assetto'){close();return;}
+  kitTrigger.current=document.querySelector('.helios-thread .collaudo2040-zaino');
+  setKit(old=>!old);
+ }
+ useEffect(()=>{
+  if(!kit)return;
+  const button=kitTrigger.current;
+  const escape=e=>{if(e.key==='Escape'&&!e.defaultPrevented)setKit(false);};
+  window.addEventListener('keydown',escape);
+  return ()=>{window.removeEventListener('keydown',escape);button?.focus({preventScroll:true});};
+ },[kit]);
  const repair=view.village.repairs;
  const crypt=approvedCryptView(inventory,readShipCollection(),now),progress=approvedPlayerProgressView(inventory,playerLevel,playerXp,now),effectiveLevel=progress.level;
  useEffect(()=>{try{const r=ensureApprovedPlayerProgress(playerLevel,playerXp);if(r.ok&&!r.alreadyInitialized)window.dispatchEvent(new Event('eclissi-shop-changed'));}catch{setSettlementNotice('Progressione in attesa di salvataggio.');}},[]);
@@ -90,34 +105,48 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   if(workshop.current&&history.state?.workshop===workshop.current)history.back();
   else close();
  }
+ const wallet=<div className="helios-tools"><Wallet inventory={inventory} specialCurrency={progress.specialCurrency}/></div>;
  const place=panel==='arenaUpgrade'?<VillageUpgradeControl track="arena" playerLevel={effectiveLevel} locale={locale}/>:
   upgradeTrack?<VillageUpgradeControl track={upgradeTrack} playerLevel={effectiveLevel} locale={locale}/>:panel==='arenaInfo'?<section aria-label={words.modes}>
    <h2>{arenaTitle}</h2>
    <p>{words.description}</p>
    <ol>{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><li key={label}>{words.level} {i+1} · {words.levels[i]||label}{i+1===view.arenaLevel?' · '+words.current:''}</li>)}</ol>
   </section>:
-  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel navigation={<HeliosNavigation current="crypt" onTravel={onOpenCampaign} playerLevel={effectiveLevel}/>} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
+  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} playerLevel={effectiveLevel} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
- if(panel==="crypt")return place;
+ const exterior=!panel&&!kit&&!collaudo.inside&&!citySuspended;
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
-  {!onExitCrypt&&<><iframe ref={frame} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>
-  {!panel&&<HomeMapPull text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
+  {!onExitCrypt&&<iframe ref={frame} inert={!!panel||!!collaudo.active||kit} data-away={!!panel||!!collaudo.active} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>}
+  {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
-    repairLabel={repairLabel} onClick={onOpenProgression} onKit={()=>setPanel('assetto')} onSettings={onOpenSettings}/>
-  </HomeMapPull>}</>}
-  {collaudo.dialoghi}
+    repairLabel={repairLabel} onClick={onOpenProgression} onKit={toggleKit} onSettings={onOpenSettings}/>
+  </HomeMapPull>}
+  <div inert={kit}>{collaudo.dialoghi}</div>
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
-  {panel&&<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
+  {panel&&<div className="thread-interior" inert={kit}>
+   {panel==='crypt'?place:<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
    <div className="approved-village-panel-head">{panel==='hangar'?
     <button type="button" onClick={exitWorkshop} aria-label={words.returnVillage} title={words.returnVillage}>
      <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/>
      </svg>
     </button>:<><b>{heading}</b><button onClick={close} aria-label={arenaPanel?words.returnVillage:"Torna al villaggio"}>{arenaPanel?words.close:"Chiudi"}</button></>}</div>
-   <HeliosNavigation locale={locale} current={panel} onTravel={onOpenCampaign} playerLevel={effectiveLevel}/>
+   {wallet}
    <div className="approved-village-panel-scroll">{place}{panel==='shop'&&<button onClick={onOpenShop}>Apri negozio</button>}</div>
+   </div>}
+  </div>}
+  {kit&&<div className="thread-interior thread-kit">
+   <div className="approved-village-panel" role="dialog" aria-label={hud.kit} lang={words.lang}>
+    <div className="approved-village-panel-head"><b>{hud.kit}</b>
+     <button autoFocus onClick={()=>setKit(false)}>{words.close}</button>
+    </div>
+    {wallet}
+    <div className="approved-village-panel-scroll">
+     <ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>
+    </div>
+   </div>
   </div>}
  </section>;
 }

@@ -1,5 +1,4 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {createPortal} from 'react-dom';
 import './CampagnaCollaudo.css';
 
 const base=(import.meta.env.BASE_URL||'/').replace(/\/?$/,'/');
@@ -27,7 +26,7 @@ function ledger(){
  return loading;
 }
 
-function CollaudoMap({map,art,label,onEnter,official}){
+function CollaudoMap({map,art,label,onEnter,official,home}){
  const [fit,setFit]=useState(null);
  useEffect(()=>{
   if(!map.current||!art.current)return;
@@ -48,6 +47,16 @@ function CollaudoMap({map,art,label,onEnter,official}){
    {towns.map(([id,label,mark,x,y])=><button type="button" className="collaudo2040-hotspot" key={id}
     style={fit?{left:fit.x+x*fit.s,top:fit.y+y*fit.s}:undefined}
     data-territorio={id} aria-label={mark+' · Città '+label+(official?'':' · Collaudo')} onClick={e=>onEnter(id,e.currentTarget)}><span>Città {label}</span></button>)}
+   {/* The southern inlet is outside all campaign sites, including XI and XII. */}
+   <button type="button" className="map-village" aria-label={home}
+    style={fit?{left:fit.x+582*fit.s,top:fit.y+1290*fit.s}:undefined}
+    onClick={()=>onEnter(null)}>
+    <svg viewBox="0 0 36 34" aria-hidden="true">
+     <path d="M3 15 18 3l15 12-3 2v13H6V17Z" fill="#442c18" stroke="#ffe5a1" strokeWidth="2"/>
+     <path d="M9 15 18 8l9 7v12h-6v-8h-6v8H9Z" fill="#efca87"/>
+     <path d="m18 10 3 3-3 3-3-3Z" fill="#186b63"/>
+    </svg><span>{home}</span>
+   </button>
   </nav>
   {fit?.s*1052<255&&<details className="collaudo2040-list">
    <summary>Elenco territori</summary>
@@ -75,7 +84,7 @@ function RisorseCollaudo({ready,pending}){
 }
 
 export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=false}={}){
- const opener=useRef(null),cityClose=useRef(null),stage=useRef(null);
+ const [inside,setInside]=useState(false);
  const frames=useRef(new Map());
  // Keep visited towns mounted. A language update carries no game state or commands.
  const initialLocale=useRef(locale);
@@ -92,19 +101,45 @@ export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=f
   ledger().then(()=>{if(mounted){setReady(true);setError(false);}}).catch(()=>{if(mounted)setError(true);});
   return ()=>{mounted=false;};
  },[retry]);
- function enter(id,button){
-  opener.current=button;
-  setVisited(prev=>prev.includes(id)?prev:[...prev,id]);
+ const home=({it:'Home',en:'Home',fr:'Accueil',es:'Inicio',de:'Heimat',zh:'家园'})[locale]||'Home';
+ function enter(id){
+  if(id)setVisited(prev=>prev.includes(id)?prev:[...prev,id]);
   setActive(id);
  }
+ // Both same-origin renderers already expose their live scene on #app.
+ // Read the current frame only, also when revisiting a mounted town.
  useLayoutEffect(()=>{
-  const dialog=stage.current;if(!dialog)return;
-  if(active&&!suspended&&!dialog.open){dialog.showModal();cityClose.current?.focus({preventScroll:true});}
-  else if((!active||suspended)&&dialog.open){dialog.close();if(!active&&opener.current?.isConnected)opener.current.focus({preventScroll:true});}
- },[active,suspended]);
- function sendCity(id){
+  const frame=frames.current.get(active);
+  if(!frame||suspended){setInside(false);return;}
+  let observer;
+  function connect(){
+   observer?.disconnect();
+   const doc=frame.contentDocument,app=doc?.getElementById('app');
+   if(!app){setInside(false);return;}
+   const back=doc.getElementById('apri-home');
+   if(back){
+    (back.querySelector('span')||back).textContent=home;
+    back.title=home;back.setAttribute('aria-label',home);
+   }
+   const update=()=>setInside(app.dataset.scena!=='citta'||!!doc.querySelector('dialog[open]'));
+   observer=new MutationObserver(update);
+   observer.observe(app,{attributes:true,attributeFilter:['data-scena']});
+   doc.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
+   update();
+  }
+  frame.addEventListener('load',connect);connect();
+  return ()=>{observer?.disconnect();frame.removeEventListener('load',connect);};
+ },[active,ready,suspended,home]);
+ // Identical snapshots rebuild the room controls mid-tap in the city renderer.
+ const lastSnapshot=useRef(new WeakMap());
+ function sendCity(id,force=false){
   if(!cityBattles||!id)return;
-  frames.current.get(id)?.contentWindow?.postMessage({type:'campagna2040:stato-battaglie',status:cityBattles(id)},location.origin);
+  const frame=frames.current.get(id);
+  if(!frame?.contentWindow)return;
+  const status=cityBattles(id),key=JSON.stringify(status);
+  if(!force&&lastSnapshot.current.get(frame)===key)return;
+  lastSnapshot.current.set(frame,key);
+  frame.contentWindow.postMessage({type:'campagna2040:stato-battaglie',status},location.origin);
  }
  useEffect(()=>{sendCity(active);},[active,cityBattles,suspended]);
  useEffect(()=>{
@@ -114,28 +149,20 @@ export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=f
    if(event.origin!==window.location.origin||!el||event.source!==el.contentWindow)return;
    const expected=active==='fulmine'?'campagna2040:fulmine':'campagna2040:territorio';
    if(event.data?.type===expected&&event.data.exit==='mappa'&&!suspended)setActive(null);
-   if(cityBattles&&event.data?.type==='campagna2040:richiesta-stato')sendCity(active);
+   if(cityBattles&&event.data?.type==='campagna2040:richiesta-stato')sendCity(active,true);
    if(cityBattles&&!suspended&&event.data?.type==='campagna2040:sfida')onCityBattle?.(active,event.data.opponent);
   }
   window.addEventListener('message',receive);
   return ()=>window.removeEventListener('message',receive);
  },[active,ready,cityBattles,onCityBattle,suspended]);
- const renderMap=props=><CollaudoMap {...props} onEnter={enter} official={!!cityBattles}/>;
+ const renderMap=({travel,...props})=><CollaudoMap {...props} home={home} onEnter={id=>travel(()=>enter(id))} official={!!cityBattles}/>;
  const pending=error?<p role="alert">Risorse del collaudo non disponibili. <button type="button" onClick={()=>{setError(false);setRetry(v=>v+1);}}>Riprova</button></p>:<p role="status">Attendere il registro del collaudo…</p>;
- const dialoghi=typeof document==='undefined'?null:createPortal(<>
-  <dialog ref={stage} id="collaudo-fulmine" className="collaudo2040-stage" hidden={!active||suspended}
-   aria-label={cityBattles?"Campagna 2040":"Campagna 2040 · Collaudo"} onCancel={e=>{e.preventDefault();setActive(null);}}
-   >
-   <header className="collaudo2040-stagebar">
-    <strong>{cityBattles?"Campagna 2040":"Campagna 2040 · Collaudo"}</strong>
-    <span>{cityBattles?'Battaglie ufficiali · Risorse locali in collaudo':'Dati di sessione separati dall’account.'}</span>
-    <button ref={cityClose} type="button" aria-label="Torna alla mappa" onClick={()=>setActive(null)}>Mappa</button>
-   </header>
+ const dialoghi=<section id="collaudo-fulmine" className="collaudo2040-stage" hidden={!active||suspended}
+   data-inside={inside} aria-label={active?towns.find(t=>t[0]===active)?.[1]:undefined}>
    {!ready&&active&&pending}
    {ready&&visited.map(id=><iframe key={id} title={'Città '+towns.find(t=>t[0]===id)[1]+(cityBattles?'':' · Collaudo')}
     ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}
-    src={townPath(id,!!cityBattles)+'&lang='+encodeURIComponent(initialLocale.current)} onLoad={e=>{sendLocale(e.currentTarget);sendCity(id);}} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
-  </dialog>
- </>,document.body);
- return {renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};
+    src={townPath(id,!!cityBattles)+'&lang='+encodeURIComponent(initialLocale.current)} onLoad={e=>{sendLocale(e.currentTarget);sendCity(id,true);}} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
+  </section>;
+ return {active,inside,renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};
 }

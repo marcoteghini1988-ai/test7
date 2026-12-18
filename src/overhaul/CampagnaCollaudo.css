@@ -9,17 +9,23 @@
 .collaudo2040-list ol{position:absolute;right:0;bottom:calc(100% + 4px);width:min(270px,83vw);max-height:min(46dvh,350px);overflow:auto;margin:0;list-style:none}
 .collaudo2040-list button{display:block;width:100%;text-align:left;min-height:44px;color:inherit;background:transparent;border:0}
 .helios-actions .collaudo2040-zaino{color:#eed9af}
-.collaudo2040-stage{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#131b23;color:#f8ecd5;overflow:hidden}
-.collaudo2040-stage[open]:not([hidden]){display:flex;flex-direction:column}
+.collaudo2040-map .map-village{
+ position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;
+ display:grid;justify-items:center;align-content:center;min-width:48px;min-height:48px;
+ border:0;background:none;padding:0;cursor:pointer;color:#fff4db;filter:drop-shadow(0 1px 2px #221807);
+}
+.map-village svg{width:29px;height:27px}
+.map-village span{background:#30251bf0;padding:2px 6px;border-radius:3px;font:700 clamp(10px,2.2vmin,13px)/1.15 system-ui}
+.collaudo2040-stage{
+ position:absolute;inset:var(--thread-inset) 0 0;z-index:6;
+ background:#131b23;color:#f8ecd5;overflow:hidden;
+}
+.collaudo2040-stage:not([hidden]){display:flex;flex-direction:column}
 .collaudo2040-stage[hidden],.collaudo2040-stage iframe[hidden]{display:none}
 .collaudo2040-stage iframe{display:block;flex:1;min-height:0;width:100%;border:0}
-.collaudo2040-stagebar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 5px;padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));border-bottom:1px solid #776348;background:#132734;font:500 10px/1.2 system-ui}
-.collaudo2040-stagebar strong{font-size:12px}
-.collaudo2040-stagebar button{grid-area:1/2/3/3;min-height:36px}
 .collaudo2040-stage>p{margin:12px}
 .collaudo2040-risorse header{display:grid;gap:2px}
 .collaudo2040-risorse h2{margin:2px 0 0;font:500 29px/1.05 Georgia,serif;color:#f9ecd4}
-.collaudo2040-stage button{padding:0 9px;border:1px solid #9c805b;border-radius:6px;background:#18384b;color:#f9ecd4;cursor:pointer}
 .collaudo2040-risorse p{margin:9px 0 12px;color:#e5ccaa;font:500 13px/1.35 system-ui}
 .collaudo2040-risorse ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px}
 .collaudo2040-risorse li{padding:7px 8px;border:1px solid #6d624e;border-radius:6px;background:#152f40}

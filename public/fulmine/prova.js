@@ -145,7 +145,15 @@ function pick(e){
  }return null;
 }
 app.addEventListener('click',e=>{if(scene==='citta'&&!e.target.closest('button,#azioni-pannello'))scegli(pick(e));});
-q('#pieno').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(app.requestFullscreen)await app.requestFullscreen();}catch{}};
+q('#pieno').onclick=async()=>{
+ try{
+  // Keep the Helios header and the city in the same fullscreen layer.
+  const host=window.frameElement?.closest('#collaudo-fulmine')?.ownerDocument;
+  const doc=host||document;
+  if(doc.fullscreenElement)await doc.exitFullscreen();
+  else await (host?.documentElement||app).requestFullscreen?.();
+ }catch{}
+};
 function tornaAMappa(){
  if(window.parent===window){location.href='../';return;}
  window.parent.postMessage({type:'campagna2040:fulmine',exit:'mappa'},location.origin);

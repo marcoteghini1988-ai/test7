@@ -3,7 +3,7 @@ import {playMapRoll} from '../audio.js';
 import {ExpeditionRoll} from './HomePilotMark.jsx';
 import './HomeMapPull.css';
 
-export default function HomeMapPull({image,onCampaign,renderMap,children,text}){
+export default function HomeMapPull({image,onCampaign,renderMap,children,text,exterior}){
  const map=useRef(null),art=useRef(null),sheet=useRef(null),grip=useRef(null);
  const gesture=useRef(null),entry=useRef(null),pending=useRef(null),closing=useRef(false);
  const [opened,setOpened]=useState(false),[moving,setMoving]=useState(false);
@@ -83,6 +83,9 @@ export default function HomeMapPull({image,onCampaign,renderMap,children,text}){
   if(gesture.current||closing.current)return;
   playMapRoll(opened?'up':'down');opened?close():open();
  }
+ useEffect(()=>{
+  if(!exterior&&(opened||moving))reset();
+ },[exterior,opened,moving]);
  const lastOpen=useRef(false);
  useEffect(()=>{
   if(opened===lastOpen.current)return;
@@ -92,7 +95,7 @@ export default function HomeMapPull({image,onCampaign,renderMap,children,text}){
  },[opened]);
  return <div className="pull-host" onKeyDown={keyboard}>
   <div className="pull-home-hud" inert={opened||moving?true:undefined}>{children}</div>
-  <div className="pull-window">
+  {exterior&&<div className="pull-window">
    <section ref={sheet} data-open={opened} data-moving={moving} className="pull-sheet">
     <button className="pull-grip" ref={grip} type="button" aria-controls="helios-pull-content" aria-expanded={opened}
      aria-label={opened?text.close:text.open} aria-keyshortcuts="ArrowDown ArrowUp Escape"
@@ -128,11 +131,11 @@ export default function HomeMapPull({image,onCampaign,renderMap,children,text}){
       </defs>
      </svg>
      <img ref={art} src={image} alt={text.map} draggable="false"/>
-     {renderMap?.({map,art,label:text.map})}
+     {renderMap?.({map,art,label:text.map,travel:close})}
      {onCampaign&&<button className="pull-campaign" onClick={()=>close(onCampaign)}>{text.campaign}</button>}
     </div>
    </section>
-  </div>
+  </div>}
  </div>;
 }
 

@@ -1,9 +1,16 @@
-.pull-host{
- position:absolute;inset:0;pointer-events:none;z-index:4;
+.approved-village-home{
+ --thread-inset:calc(var(--thread-top) + var(--thread-height));
  --thread-width:min(100%,500px);
  --thread-height:clamp(58px,16.92vw,84.6px);
  --thread-top:env(safe-area-inset-top,0px);
 }
+.pull-host{position:absolute;inset:0;pointer-events:none;z-index:20}
+.pull-host:has(.pull-sheet[data-open=true]),.pull-host:has(.pull-sheet[data-moving=true]){pointer-events:auto}
+.thread-interior{position:absolute;inset:var(--thread-inset) 0 0;z-index:10}
+.thread-interior>.crypt-room{position:absolute}
+.thread-kit{z-index:15}
+.approved-village-home:has(.thread-interior,.collaudo2040-stage:not([hidden])){background:#101e2a}
+.approved-village-city[data-away=true]{visibility:hidden}
 .pull-home-hud{
  margin-top:var(--thread-top);
  background:linear-gradient(#081626f5,#122b3b75 48%,#16283c00) top center / 100% 100% no-repeat;
