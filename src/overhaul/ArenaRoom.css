@@ -2,7 +2,6 @@
 .approved-village-panel:has(.arena-room)>.approved-village-panel-scroll{padding:0;overflow:hidden}
 .approved-village-panel:has(.arena-room)>.approved-village-panel-head{position:absolute;left:max(9px,env(safe-area-inset-left));top:8px;z-index:3;padding:0;border:none}
 .approved-village-panel:has(.arena-room)>.approved-village-panel-head button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:0;color:#ffe4ad;background:#101b20db;box-shadow:0 2px 5px #0006}
-.approved-village-panel:has(.arena-room)>.helios-tools{position:absolute;right:0;top:6px;z-index:2;max-width:calc(100% - 62px);text-shadow:0 1px 3px black}
 .arena-room{position:absolute;inset:0;container-type:size;overflow:hidden;isolation:isolate;color:#fff2d1;font-family:Georgia,serif}
 .arena-view{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none;background-color:#162532;background-size:cover}
 .arena-horizon{--period:max(103cqh,88cqw);position:absolute;left:50%;top:0;display:flex;width:calc(3 * var(--period));height:50%;transform:translateX(calc(-50% - var(--period) * var(--vista,0)))}
@@ -20,6 +19,7 @@
 .arena-status{font:600 clamp(12px,2cqh,15px)/1.2 system-ui;color:#bfede6;min-height:1.2em;margin-bottom:6px}
 .arena-room button:focus-visible{outline:3px solid white;outline-offset:2px}
 .arena-actions{gap:7px;max-width:466px;margin:auto}
+.arena-room .arena-actions{max-width:min(68.75%,318px)}
 .arena-actions button{flex:1;padding-inline:3px!important;font-size:clamp(12px,3.6cqw,15px)!important}
 .arena-actions button:nth-child(2){flex:1.2}
 .arena-room dialog{position:absolute;z-index:3;inset:auto 0 max(6px,env(safe-area-inset-bottom));margin:auto;box-sizing:border-box;width:min(96%,490px);max-height:min(64cqh,480px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(#112c34fa,#05131cfc);border:1px solid #dfbf7e;border-radius:16px;padding:0 16px 12px;color:#fff2d5;font:15px/1.4 system-ui;text-align:left;box-shadow:0 0 30px #0009}

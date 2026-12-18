@@ -441,7 +441,7 @@ const crests={
 };
 const arenaModes=Object.keys(APPROVED_ARENA_MODE_RULES);
 
-export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
+export function ApprovedArenaPanel({modeActions={},locale='it'}){
  const t=arenaText(locale),copy=previews[t.lang];
  const {view}=useApprovedVillageInventory();
  const [mode,select]=useState('normal'),[page,show]=useState(null);
@@ -469,19 +469,16 @@ export function ApprovedArenaPanel({playerLevel=1,modeActions={},locale='it'}){
     onClickCapture={e=>{if(e.detail&&press.current?.moved)e.stopPropagation();press.current=null;}}>
     <button type="button" className="jade-key" onClick={()=>show('rules')}>{t.info}</button>
     <button type="button" className="jade-key" disabled={!playable} onClick={()=>{if(playable)modeActions[mode]();}}>{t.enter}</button>
-    <button type="button" className="jade-key" onClick={()=>show('upgrade')}>{view.arenaLevel===APPROVED_VILLAGE_TRACKS.arena.max?t.max:t.upgrade}</button>
    </div>
   </div>
-  <dialog ref={dialog} aria-label={page==='upgrade'?t.progress:t.rules} onKeyDown={e=>{if(e.key==='Escape')show(null);}}>
-   <header><strong>{page==='upgrade'?t.progress:t[mode]}</strong><button className="jade-key" onClick={()=>show(null)}>{t.close}</button></header>
-   {page==='upgrade'?<VillageUpgradeControl track="arena" playerLevel={playerLevel} locale={locale}/>:<>
+  <dialog ref={dialog} aria-label={t.rules} onKeyDown={e=>{if(e.key==='Escape')show(null);}}>
+   <header><strong>{t[mode]}</strong><button className="jade-key" onClick={()=>show(null)}>{t.close}</button></header>
     <p>{status}</p>
     {mode==='normal'&&<p>{copy[1]}</p>}
   {mode==='wagers'&&<section aria-label={t.rules+' · '+t.wagers}><h3>{t.wagers}</h3><p>{t.betRules}</p><p>{t.betNote}</p></section>}
   {mode==='arenas'&&<section aria-label={t.rules+' · '+t.arenas}><h3>{t.leagues}</h3><p>{t.leagueRules}</p>{[t.attack,t.defense].map(direction=><div key={direction}><h4>{direction}</h4><ul>{APPROVED_ARENA_WEEKLY_THRESHOLDS.map(p=><li key={p}>{p}% {t.wins}</li>)}</ul></div>)}<p>{t.leagueNote.replace('{n}',APPROVED_ARENA_MIN_WEEKLY_MATCHES)}</p></section>}
   {mode==='daily'&&<section aria-label={t.rules+' · '+t.daily}><h3>{t.daily}</h3><p>{t.dailyRules.replace('{n}',APPROVED_DAILY_CHALLENGE_ATTEMPTS)}</p><p>{t.dailyNote.replace('{n}',APPROVED_DAILY_CHALLENGE_PRIZE_PLACES)}</p></section>}
   {mode==='elite'&&<section aria-label={t.rules+' · '+t.elite}><h3>{t.standings}</h3><p>{t.eliteRules.replace('{n}',APPROVED_ELITE_MATCH_LIMIT)}</p><ul>{[3,2,1,0].map(n=><li key={n}>{t.victory} · {n} {t.intact}: {APPROVED_ELITE_WIN_TROPHIES[n]} {t.cups}</li>)}<li>{t.loss}: 0 {t.cups}</li></ul><p>{t.eliteNote}</p></section>}
-   </>}
   </dialog>
  </section>;
 }
