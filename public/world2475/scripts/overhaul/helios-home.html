@@ -38,6 +38,10 @@ main>header,main>footer{z-index:3}
 <script>
 /* Same authored city, embedded by the real game Home; no new scene copy. */
 if (new URLSearchParams(location.search).get('embedded') === '1' && window.parent !== window) {
+ if(new URLSearchParams(location.search).get('shopTrial')==='1'){
+  Object.defineProperty(window,'localStorage',{value:window.parent.localStorage});
+  Object.defineProperty(window,'sessionStorage',{value:window.parent.sessionStorage});
+ }
  document.body.classList.add('official-embedded');
  const main=document.querySelector('main'), message=document.getElementById('message');
  const dialog=document.querySelector('#mapDialog'),archive=document.createElement('button');
@@ -219,6 +223,13 @@ if(document.body.classList.contains('official-embedded')){
  host.hidden=true;
  enter.closest('footer').after(host);
  const root=Jade.create(host,button=>{
+  if(state.shopTrial){
+   if(selectedId!=='shop')return;
+   if(!button.classList.contains('up')){
+    window.parent.postMessage({type:'eclissi:open-building',building:button.classList.contains('enter')?'shop':'shopInfo'},location.origin);
+    return;
+   }
+  }
   const words=Jade.words(state.arenaCopy.lang);
   const cap=state.buildingCaps[selectedId];
   if(button.classList.contains('up')&&(!cap||state.tracks[selectedId].level>=cap)){

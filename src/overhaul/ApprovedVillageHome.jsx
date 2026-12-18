@@ -1,4 +1,5 @@
-import {arenaTrial} from './arenaTrial.js';
+import {ShopTrialRoom,ShopLesson,shopWords,shopBackdrop} from './ShopTrialRoom.jsx';
+import {arenaTrial,shopTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import {arenaText} from './arenaText.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -29,21 +30,21 @@ const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgr
 const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
 const cityPath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'world2475/scripts/overhaul/helios-home.html';
 // The trial must also work when the city renderer never mounts its buttons.
-function TrialArenaAccess({words,title,level,open}){
+function TrialBuildingAccess({words,title,level,open,track}){
  const [notice,setNotice]=useState(false);
- const maximum=level>=APPROVED_VILLAGE_TRACKS.arena.max;
+ const maximum=level>=APPROVED_VILLAGE_TRACKS[track].max;
  const maxLabel=({es:'NV máx',fr:'Niv. max',zh:'满级'})[words.lang]||'LV max';
  return <section className="arena-shortcut" style={{'--arena-valley':'url("'+cityPath.replace('helios-home.html','helios-valley.webp')+'")'}} aria-label={title} lang={words.lang}>
-  <button type="button" className="arena-plot" onClick={()=>open('arena')} aria-label={words.enter+' · '+title}>
-   <img alt="" src={cityPath.replace('helios-home.html','volumi/arena-'+level+'.webp')}/>
+  <button type="button" className="arena-plot" onClick={()=>open(track)} aria-label={words.enter+' · '+title}>
+   <img alt="" src={cityPath.replace('helios-home.html','volumi/'+track+'-'+level+'.webp')}/>
   </button>
   <div className="arena-commands">
    <div role="status">{notice?words.max:''}</div>
    <h2>{title}</h2>
    <div className="arena-actions">
-    <button className="jade-key info" onClick={()=>open('arenaInfo')}>{words.info}</button>
-    <button className="jade-key enter" onClick={()=>open('arena')}>{words.enter}</button>
-    <button className="jade-key up" onClick={()=>maximum?setNotice(true):open('arenaUpgrade')}>{maximum?maxLabel:words.upgrade}</button>
+    <button className="jade-key info" onClick={()=>open(track+'Info')}>{words.info}</button>
+    <button className="jade-key enter" onClick={()=>open(track)}>{words.enter}</button>
+    <button className="jade-key up" onClick={()=>maximum?setNotice(true):open(track+'Upgrade')}>{maximum?maxLabel:words.upgrade}</button>
    </div>
   </div>
  </section>;
@@ -68,7 +69,8 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  const kitTrigger=useRef(null);
  const [shortcut,setShortcut]=useState(false);
  const [noScene,setNoScene]=useState(false);
- const showShortcut=!!arenaTrial&&(noScene||shortcut);
+ const trial=arenaTrial||shopTrial;
+ const showShortcut=!!trial&&(noScene||shortcut);
  function checkTrialScene(event){
   const canvas=event.currentTarget.contentDocument?.getElementById('view');
   try{setNoScene(!canvas?.getContext('webgl2'));}catch{setNoScene(true);}
@@ -94,16 +96,19 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
  }
  useEffect(()=>{recoverPending();},[]);
  const words=arenaText(locale);
+ const shopCopy=shopTrial&&shopWords(words.lang);
+ const inMarket=shopTrial&&panel==='shop';
+ const shopTitle=words.shop+' · '+words.level+' '+view.shopLevel+'/'+APPROVED_VILLAGE_TRACKS.shop.max;
  const arenaTitle=words.name+' · '+words.level+' '+view.arenaLevel+'/'+APPROVED_VILLAGE_TRACKS.arena.max;
  const upgradeTrack=({hangarUpgrade:'hangar',shopUpgrade:'shop'})[panel];
  const bayText=hangarText(locale),hud=homeText(locale);
  const repairLabel=bayText.units+' · '+repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+'+repair.bonus+')':'');
- const arenaPanel=!!upgradeTrack||['arena','arenaInfo','arenaUpgrade','assetto','hangar'].includes(panel);
- const heading=upgradeTrack?words.upgrade+' · '+words[upgradeTrack]:({assetto:hud.kit,hangar:words.hangar,arena:words.name,arenaInfo:words.infoTitle,arenaUpgrade:words.upgradeTitle})[panel]||labels[panel];
+ const arenaPanel=!!shopTrial||!!upgradeTrack||['arena','arenaInfo','arenaUpgrade','assetto','hangar'].includes(panel);
+ const heading=shopTrial&&panel==='shopInfo'?words.info+' · '+words.shop:inMarket?words.shop:upgradeTrack?words.upgrade+' · '+words[upgradeTrack]:({assetto:hud.kit,hangar:words.hangar,arena:words.name,arenaInfo:words.infoTitle,arenaUpgrade:words.upgradeTitle})[panel]||labels[panel];
  // A new iframe URL would reset the selected building. Live copy travels with village state.
  const initialLocale=useRef(locale);
  const stateRef=useRef(null);
- stateRef.current={tracks:view.village.tracks,
+ stateRef.current={shopTrial:!!shopTrial,tracks:view.village.tracks,
   buildingNames:{arena:words.name,command:words.command,hangar:words.hangar,shop:words.shop,challenges:words.challenges,museum:words.museum},
   buildingCaps:{arena:APPROVED_VILLAGE_TRACKS.arena.max,hangar:APPROVED_VILLAGE_TRACKS.hangar.max,shop:APPROVED_VILLAGE_TRACKS.shop.max},
   arenaCopy:{level:words.level,lang:words.lang,name:words.name,title:arenaTitle,info:words.info,enter:words.enter,upgrade:words.upgrade,back:words.back},
@@ -129,9 +134,14 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
    return;
   }
   if(event.data?.type==='eclissi:village-ready'){sendVillageState();return;}
-  if(event.data?.type!=='eclissi:open-building'||!allowed.has(event.data.building))return;
+  if(event.data?.type!=='eclissi:open-building')return;
+  if(shopTrial?!['shop','shopUpgrade','shopInfo'].includes(event.data.building):!allowed.has(event.data.building))return;
   if(arenaTrial&&!['arena','arenaUpgrade','arenaInfo'].includes(event.data.building))return;
   const request=++entry;
+  if(shopTrial&&event.data.building==='shop'){
+   await prepareMarket();
+   if(request!==entry||frame.current?.inert)return;
+  }
   if(event.data.building==='hangar'){
    // Keep the selected exterior visible until the actual door texture is ready.
    try{await workshopPhoto().decode();}
@@ -143,9 +153,22 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   setPanel(event.data.building);
  };window.addEventListener('message',receive);return()=>{entry++;window.removeEventListener('message',receive);};},[]);
  // Give each immersive room a single Back step, below any Helios consultation.
+ const marketImage=useRef(null);
+ async function prepareMarket(){
+  const img=marketImage.current;
+  if(!img)return;
+  if(img.complete&&!img.naturalWidth)img.src=shopBackdrop;
+  try{await img.decode?.()}catch{/* Retain access to the counter on a failed image request. */}
+ }
+ useEffect(()=>{
+  if(!shopTrial)return;
+  const img=new Image();
+  marketImage.current=img;
+  img.src=shopBackdrop;
+ },[]);
  const workshop=useRef(null);
  useEffect(()=>{
-  if(panel!=='hangar'&&panel!=='arena')return;
+  if(!inMarket&&panel!=='hangar'&&panel!=='arena')return;
   const id=crypto.randomUUID();
   workshop.current=id;
   history.pushState({...history.state,workshop:id},'');
@@ -158,7 +181,9 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   else close();
  }
  const wallet=<div className="helios-tools"><Wallet inventory={inventory} specialCurrency={progress.specialCurrency}/></div>;
- const place=panel==='arenaUpgrade'?<VillageUpgradeControl track="arena" playerLevel={effectiveLevel} locale={locale}/>:
+ const place=shopTrial&&['shopInfo','shopUpgrade'].includes(panel)?<ShopLesson key={panel} info={panel==='shopInfo'} words={words} level={effectiveLevel}/>:
+  inMarket?<ShopTrialRoom words={words} restoration={crypt.stations.find(s=>!s.restored&&!s.job)}/>:
+  panel==='arenaUpgrade'?<VillageUpgradeControl track="arena" playerLevel={effectiveLevel} locale={locale}/>:
   upgradeTrack?<VillageUpgradeControl track={upgradeTrack} playerLevel={effectiveLevel} locale={locale}/>:panel==='arenaInfo'?<section aria-label={words.modes}>
    <h2>{arenaTitle}</h2>
    <p>{words.description}</p>
@@ -167,15 +192,15 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} modeActions={modeActions}/>:panel==='shop'?<ApprovedShopVillagePanel playerLevel={effectiveLevel}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
- const exterior=!arenaTrial&&!panel&&!kit&&!collaudo.inside&&!citySuspended;
+ const exterior=!trial&&!panel&&!kit&&!collaudo.inside&&!citySuspended;
  return <section className="approved-village-home" aria-label="Villaggio base touch" hidden={outsideBattle}>
-  {arenaTrial&&!panel&&!kit&&<div className="arena-trial">
-   <span>{({it:'Prova Arena · Migliorie istantanee',en:'Arena trial · Instant upgrades',de:'Arena-Test · Sofortausbau',es:'Prueba de Arena · Mejora inmediata',fr:'Essai Arène · Améliorations immédiates',zh:'竞技场试玩 · 即时升级'})[words.lang]}</span>
-   {!noScene&&<button type="button" aria-expanded={shortcut} onClick={()=>setShortcut(v=>!v)}>{shortcut?words.back:words.name}</button>}
+  {trial&&!panel&&!kit&&<div className="arena-trial">
+   <span>{shopTrial?shopCopy.trial:({it:'Prova Arena · Migliorie istantanee',en:'Arena trial · Instant upgrades',de:'Arena-Test · Sofortausbau',es:'Prueba de Arena · Mejora inmediata',fr:'Essai Arène · Améliorations immédiates',zh:'竞技场试玩 · 即时升级'})[words.lang]}</span>
+   {!noScene&&<button type="button" aria-expanded={shortcut} onClick={()=>setShortcut(v=>!v)}>{shortcut?words.back:shopTrial?words.shop:words.name}</button>}
    <button type="button" className="trial-reset" onClick={()=>location.reload()}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
-  {showShortcut&&!panel&&!kit&&<TrialArenaAccess words={words} title={arenaTitle} level={view.arenaLevel} open={setPanel}/>}
-  {!onExitCrypt&&<iframe ref={frame} onLoad={arenaTrial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)}/>}
+  {showShortcut&&!panel&&!kit&&<TrialBuildingAccess track={shopTrial?'shop':'arena'} words={words} title={shopTrial?shopTitle:arenaTitle} level={shopTrial?view.shopLevel:view.arenaLevel} open={async id=>{if(id==='shop'){await prepareMarket();}setPanel(id)}}/>}
+  {!onExitCrypt&&<iframe ref={frame} onLoad={trial?checkTrialScene:undefined} inert={!!panel||!!collaudo.active||kit||showShortcut} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(shopTrial?'&shopTrial=1':'')}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
@@ -185,14 +210,14 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {panel&&<div className="thread-interior" inert={kit}>
    {panel==='crypt'?place:<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
-   <div className="approved-village-panel-head">{panel==='hangar'||panel==='arena'?
+   <div className="approved-village-panel-head">{inMarket||panel==='hangar'||panel==='arena'?
     <button type="button" onClick={exitWorkshop} aria-label={words.returnVillage} title={words.returnVillage}>
      <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/>
      </svg>
     </button>:<><b>{heading}</b><button onClick={close} aria-label={arenaPanel?words.returnVillage:"Torna al villaggio"}>{arenaPanel?words.close:"Chiudi"}</button></>}</div>
-   {panel!=='arena'&&wallet}
-   <div className="approved-village-panel-scroll">{place}{panel==='shop'&&<button onClick={onOpenShop}>Apri negozio</button>}</div>
+   {!inMarket&&panel!=='arena'&&wallet}
+   <div className="approved-village-panel-scroll">{place}{!shopTrial&&panel==='shop'&&<button onClick={onOpenShop}>Apri negozio</button>}</div>
    </div>}
   </div>}
   {kit&&<div className="thread-interior thread-kit">
