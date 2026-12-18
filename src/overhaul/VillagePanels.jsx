@@ -49,9 +49,10 @@ function upgrade(track,playerLevel){
  const arena=approvedVillageView(result.inventory,job.readyAt).village.tracks.arena;
  const village={...original,tracks:{...original.tracks,arena}};
  writeFleetInventory({...result.inventory,village},arenaTrial);
- return {...result,finished:true};
+ return {...result,finished:true,completedLevel:arena.level};
 }
-export function VillageUpgradeControl({track,playerLevel,locale='it'}){
+export function VillageUpgradeControl({track,playerLevel,locale='it',onCompleted}){
+ const played=useRef(false);
  const {inventory,view,now}=useApprovedVillageInventory(),[message,setMessage]=useState('');
  const t=view.village.tracks[track],offer=approvedVillageUpgradeOffer(inventory,track,playerLevel,now),def=APPROVED_VILLAGE_TRACKS[track];
  const arena=track==='arena',text=arenaText(locale);
@@ -72,8 +73,15 @@ export function VillageUpgradeControl({track,playerLevel,locale='it'}){
   <h3>{name} · {t.level}/{def.max}</h3>{!slots&&<p>{label(t.level)}</p>}
   {t.job?<><p role="status">{arena||locale!=='it'?text.working+' · '+text.level:'Lavorazione · livello'} {t.job.target} · {duration(t.job.readyAt-now)}</p>
    {track!=='hangar'&&<ApprovedAccelerationButton kind="upgrade" id={track} locale={locale}/>}</>:offer.plan?<><p>{text.level} {offer.plan.target}{!slots&&" · "+label(offer.plan.target)}</p>
-   <p>{text.requires} {offer.plan.xpLevel}, {offer.plan.minerals} {text.mineral} · {arenaTrial&&arena?({it:'Prova istantanea',en:'Instant trial',de:'Sofort im Test',es:'Prueba instantánea',fr:'Essai instantané',zh:'试玩立即完成'})[text.lang]:offer.plan.minutes%60===0?offer.plan.minutes/60+' '+text.hours:offer.plan.minutes+' min'}</p>
-   <button type="button" disabled={!offer.ok} onClick={()=>{const result=upgrade(track,playerLevel);setMessage(result.finished?text.done+' · '+text.level+' '+offer.plan.target:result.ok?text.started:text[result.reason]||result.reason);if(result.ok)changed();}}>{text.upgrade.toUpperCase()}</button>
+   {onCompleted?<p>{({it:'Prova gratuita · Nessuna attesa',en:'Free trial · No wait',fr:'Essai gratuit · Immédiat',de:'Kostenlos · Sofort',es:'Prueba gratis · Sin espera',zh:'免费试玩 · 即时完成'})[text.lang]}</p>:<p>{text.requires} {offer.plan.xpLevel}, {offer.plan.minerals} {text.mineral} · {arenaTrial&&arena?({it:'Prova istantanea',en:'Instant trial',de:'Sofort im Test',es:'Prueba instantánea',fr:'Essai instantané',zh:'试玩立即完成'})[text.lang]:offer.plan.minutes%60===0?offer.plan.minutes/60+' '+text.hours:offer.plan.minutes+' min'}</p>}
+   <button type="button" disabled={!offer.ok} onClick={()=>{
+    if(onCompleted&&played.current)return;
+    const result=upgrade(track,playerLevel);
+    if(result.finished)played.current=true;
+    setMessage(result.finished?text.done+' · '+text.level+' '+offer.plan.target:result.ok?text.started:text[result.reason]||result.reason);
+    if(result.ok)changed();
+    if(result.finished)onCompleted?.(result.completedLevel);
+   }}>{text.upgrade.toUpperCase()}</button>
    {!offer.ok&&<small>{text[offer.reason]||offer.reason}</small>}</>:<p>{offer.reason==='balance_pending'&&track==='shop'&&t.level===4&&<>{text.level} {def.max} · {label(def.max)} · {approvedBuildingUpgradeMinutes(def.max)/60} {text.hours} · </>}{text[offer.reason]||offer.reason}</p>}
   {message&&<small role="status">{message}</small>}
  </section>;

@@ -52,6 +52,7 @@ function isolate(name){
  return local;
 }
 const trial=typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('prova');
-export const arenaTrial=trial==='arena'?isolate('Arena'):null;
+export const restorationTrial=trial==='restauro';
+export const arenaTrial=restorationTrial||trial==='arena'?isolate('Arena'):null;
 export const shopTrial=trial==='shop'?isolate('Shop'):null;
 export const cryptTrial=trial==='cripta'?isolate('Cripta'):null;

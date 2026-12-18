@@ -38,7 +38,7 @@ main>header,main>footer{z-index:3}
 <script>
 /* Same authored city, embedded by the real game Home; no new scene copy. */
 if (new URLSearchParams(location.search).get('embedded') === '1' && window.parent !== window) {
- if(new URLSearchParams(location.search).get('shopTrial')==='1'){
+ if(['shopTrial','restorationTrial'].some(key=>new URLSearchParams(location.search).get(key)==='1')){
   Object.defineProperty(window,'localStorage',{value:window.parent.localStorage});
   Object.defineProperty(window,'sessionStorage',{value:window.parent.sessionStorage});
  }
