@@ -1,3 +1,4 @@
+import {inks,energized,fittings} from './cryptRecess.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal,flushSync} from 'react-dom';
 import {APPROVED_TEN_GUARDIAN_ROSTER as roster} from '../officialBossMotherShips.js';
@@ -8,6 +9,22 @@ import {ASSET_ROOT} from '../ShipPresentation.jsx';
 import {gallery} from './cryptGallery.js';
 import './CryptLab.css';
 
+const finishes={steel:'#8a9397',slate:'#373d45',bronze:'#735035',brass:'#dea965',stone:'#ad9274',ivory:'#e5d9be',copper:'#b16d47'};
+const Relief=React.memo(function Relief({index}){
+ const parts=[];
+ fittings(index,(m,x,y,w,h,d,a)=>parts.push(<rect key={parts.length} transform={`translate(${x} ${10-y}) rotate(${-a*180/Math.PI})`}
+  x={-w/2} y={-h/2} width={w} height={h} fill={finishes[m]} stroke="#18181b" strokeWidth=".05"/>));
+ return <svg viewBox="-7 0 14 12" preserveAspectRatio="none" aria-hidden="true">
+  {['#937b60','#534941','#322e2e'].map((c,j)=><path key={c} transform={`translate(0 ${j*.66}) scale(${1-j*.14})`}
+   d="M-3.1 10V4a3.1 3.1 0 0 1 6.2 0v6" stroke={c} fill="#12161b" strokeWidth=".62"/>)}
+  {parts}
+  {[1,-1].map(s=><g key={s} transform={`scale(${s},1)`}>
+   <path d="M3.5 12L5.65 10V8L2.9 6V3" fill="none" stroke="#846647" strokeWidth=".5"/>
+   <path d="M3.5 12L5.65 10V8L2.9 6V3" fill="none" stroke="var(--feed)" strokeWidth=".18"/>
+   {[3,5,8,10].map(y=><rect x={y<7?2.55:5.3} y={y} key={y} width=".7" height=".16" fill="#b79669"/>)}
+  </g>)}
+ </svg>;
+});
 const language={
  it:['Prova Cripta','Riparti','Scorri per ruotare','Restaurata · vuota','Danneggiata','Restauro','Restaura','Posa','Avvicina','Indietro','Completa prima la postazione','Modello in attesa di approvazione','Prova · Madri simulate · tempo accelerato','Nicchie','Galleria'],
  en:['Crypt trial','Reset','Swipe to rotate','Restored · empty','Damaged','Restoring','Restore','Place','Inspect','Back','First complete station','Model pending approval','Trial · simulated collection · accelerated time','Alcoves','Gallery'],
@@ -129,21 +146,26 @@ function View({stations,ring,index,select,focus,t,toggle,reveal}){
   <canvas ref={canvas}/>
   {!flat?stations.map((s,i)=>s.motherPlaced&&art[i]?<img ref={el=>images.current[i]=el} key={i} src={art[i]} alt={s.guardian.name}/>:null):
    <div className="crypt-cpu" data-focus={focus}><div ref={fallback}>{stations.map((s,i)=>
-    <figure key={i} style={{transform:'rotateY('+(-i*36)+'deg) translateZ(-153.884cqw)'}} data-fixed={s.restored}>
-     <b>{String(i+1).padStart(2,'0')}</b>{s.motherPlaced&&art[i]&&<img src={art[i]} alt={s.guardian.name}/> }
+    <figure key={i} data-power={Number(energized(s))} style={{'--feed':energized(s)?inks[i]:'#212329',transform:'rotateY('+(-i*36)+'deg) translateZ(-153.884cqw)'}} data-fixed={s.restored}>
+     <Relief index={i}/><b>{String(i+1).padStart(2,'0')}</b>{s.motherPlaced&&art[i]&&<img src={art[i]} alt={s.guardian.name}/> }
     </figure>)}</div></div>}
  </div>;
 }
 
 // Following a fling Chromium can deliver touchend but suppress the
-// compatibility click. Consume only an actual tap on the fallback exit.
-function TrialExit({label,close,noScene}){
+// compatibility click. Handle a stationary touch once on the target button.
+// Keyboard, assistive technology and mouse still use the native click.
+function TrialButton({directTouch,children,...props}){
  const ref=useRef(),origin=useRef();
  useEffect(()=>{
-  if(!noScene)return;
+  if(!directTouch)return;
   const button=ref.current;
   function start(e){origin.current=e.touches.length===1?e.touches[0]:null}
   function cancel(){origin.current=null}
+  function move(e){
+   const from=origin.current,to=e.touches[0];
+   if(!from||!to||e.touches.length!==1||Math.hypot(to.clientX-from.clientX,to.clientY-from.clientY)>9)cancel();
+  }
   function end(e){
    const from=origin.current,to=e.changedTouches[0];
    cancel();
@@ -154,15 +176,17 @@ function TrialExit({label,close,noScene}){
    button.click();
   }
   button.addEventListener('touchstart',start,{passive:true});
+  button.addEventListener('touchmove',move,{passive:true});
   button.addEventListener('touchcancel',cancel);
   button.addEventListener('touchend',end,{passive:false});
   return ()=>{
    button.removeEventListener('touchstart',start);
+   button.removeEventListener('touchmove',move);
    button.removeEventListener('touchcancel',cancel);
    button.removeEventListener('touchend',end);
   };
- },[noScene]);
- return <button ref={ref} aria-label={label} onClick={close}>‹ {label}</button>;
+ },[directTouch]);
+ return <button ref={ref} {...props}>{children}</button>;
 }
 
 export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,cityPath}){
@@ -212,14 +236,14 @@ export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,
  </>}
  {inside&&<section className="thread-interior crypt-lab" aria-busy={!shown} inert={!shown} data-style="B" aria-label={words.museum} lang={words.lang}>
   <View {...{stations,index,select,ring,focus,t,reveal}} toggle={()=>{if(st.territoryUnlocked&&!st.job)act()}}/>
-  <header><TrialExit label={words.returnVillage} noScene={noScene} close={()=>{zoom(false);close()}}/></header>
+  <header><TrialButton aria-label={words.returnVillage} directTouch={noScene} onClick={()=>{zoom(false);close()}}>‹ {words.returnVillage}</TrialButton></header>
   <div className="crypt-direction">‹　{t[2]}　›</div>
   <footer>
    <div aria-live="polite"><strong>{index+1}/10 · {st.guardian.name}</strong>
    <div>{!st.motherPlaced&&state}</div></div>
    {st.guardian.designPending&&(st.restored||!st.territoryUnlocked)?<p>{t[11]}</p>:!st.territoryUnlocked?<p>{t[10]} {stations.findIndex(s=>!s.completed)+1}</p>:
     st.job?<progress max="4000" value={4000-st.remainingMs} aria-label={t[5]}/>:
-    <button className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</button>}
+    <TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</TrialButton>}
    <small>{t[12]}</small>
   </footer>
  </section>}

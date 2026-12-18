@@ -1,3 +1,4 @@
+import {inks,energized,fittings} from './cryptRecess.js';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -168,7 +169,7 @@ export function gallery(canvas,ring,initial,fail,present){
  for(const [r,y,w,h,m] of [[6.6,0,.15,.14,steel],[6.9,0,.24,.23,ash],[7.16,.22,.04,.04,lit],[7.34,0,.18,.36,stone],[10.3,0,2.8,.43,slate],[7.55,.39,.04,.05,brass],[12.92,.41,.03,.02,lit],[13.65,0,.55,.64,ash],[14.4,0,.55,.84,stone],[15.2,0,.55,1.08,black],[14,7.24,3,.6,slate],[11.1,7,.33,.3,steel],[10.76,7.03,.04,.06,lit],[10.88,6.91,.1,.08,brass],[9,7.65,1.9,.14,glass],[7.25,7.18,.36,.45,bronze],[7.5,7.12,.035,.1,lit],[6.89,7.08,.05,.12,brass],[4,7.47,3.1,.6,slate],[4.4,7.34,.23,.18,steel],[4.17,7.33,.022,.05,lit]])seam(hall,r*span,y>=5?y*rise:y,w*span,y>=5?h*rise:h,m);
  // Terrace joints catch the skylight behind the stations.
  for(const [r,y,w,h,m] of [[15.6,1.1,.38,.66,slate],[15.4,1.76,.4,.066,brass],[15.42,1.83,.33,.17,black],[15.58,2,.24,.042,lit],[15.76,2.05,.21,.23,steel],[15,5.77,1.18,.32,slate],[14,5.74,.22,.04,lit],[14.07,6.09,.33,.16,bronze],[13.92,6.25,.19,.12,black],[13.88,6.36,.16,.026,brass],[13.85,7.05,.21,.24,steel],[9.08,7.38,.07,.19,bronze],[10.25,7.35,.032,.24,steel],[7.9,7.28,.03,.34,brass]])seam(hall,r*span,y>=5?y*rise:y,w*span,y>=5?h*rise:h,m);
- for(const [r,y,w,h,m] of [[24.91,3.18,.26,.16,steel],[24.91,3.35,.29,.05,brass],[25.98,3.6,.66,.29,slate],[25.52,3.92,.24,.046,lit],[25.52,9.16,.29,.22,bronze],[25.53,9.42,.58,.24,slate],[25.34,9.65,.18,.068,lit]])seam(hall,r,y,w,h,m);
+ for(const [r,y,w,h,m] of [[25.52,9.16,.29,.22,bronze],[25.53,9.42,.58,.24,slate],[25.34,9.65,.18,.068,lit]])seam(hall,r,y,w,h,m);
  const mist=new T.ShaderMaterial({
   transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
   vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -184,6 +185,8 @@ export function gallery(canvas,ring,initial,fail,present){
  const shadow=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false});
  const shadeAt=(p,y,z,w,d)=>{const s=put(p,new T.PlaneGeometry(w,d),shadow,0,y,z);s.rotation.x=-Math.PI/2;return s};
  // Deep radial masonry seams terminate at the brass threshold of each bay.
+ const soot=mat(0x090b10),axis=new T.Vector3(0,0,1);
+ const metals={brass,bronze,steel,slate,stone,copper:mat(0xb76e48,.47,.39),ivory:mat(0xe3dcc4,.09,.26)};
  const bays=[],z=-radius;
  const signatures=[
   'M160 13 L87 94 H128 L108 147 L189 62 H145 Z',
@@ -214,9 +217,9 @@ export function gallery(canvas,ring,initial,fail,present){
    for(let k=-1;k<2;k++){
     const b=a+k*step/15;
     box(shell,bronze,-Math.sin(b)*13.95,6.7,-Math.cos(b)*13.95,.062,.87,.12).rotation.y=b;
-    box(shell,steel,-Math.sin(b)*15.1,1.39,-Math.cos(b)*15.1,.07,.8,.25).rotation.y=b;
+    if(Math.abs(b)>.124)box(shell,steel,-Math.sin(b)*15.1,1.39,-Math.cos(b)*15.1,.07,.8,.25).rotation.y=b;
    }
-   box(shell,bronze,-Math.sin(a)*15.7,3.94,-Math.cos(a)*15.7,.12,3.58,.33).rotation.y=a;
+   if(j)box(shell,bronze,-Math.sin(a)*15.7,3.94,-Math.cos(a)*15.7,.12,3.58,.33).rotation.y=a;
    if(j)box(shell,lit,-Math.sin(a)*15.51,4.72,-Math.cos(a)*15.51,.04,1.8,.04).rotation.y=a;
 
   }
@@ -226,16 +229,63 @@ export function gallery(canvas,ring,initial,fail,present){
    box(shell,slate,-Math.sin(a)*3.8,7.36,-Math.cos(a)*3.8,.156,.23,5.9).rotation.y=a;
    box(shell,bronze,-Math.sin(a)*3.8,7.22,-Math.cos(a)*3.8,.079,.049,5.9).rotation.y=a;
   }
-  for(const side of [-1,1]){
-   for(const [x,w,r,m] of [[2.25,.38,-15.49,stone],[2.08,.065,-15.4,bronze],[2.23,.068,-15.28,lit],[2.53,.19,-15.19,slate]]){
-    box(shell,m,side*x,3.69,r,w,3.16,.39).rotation.x=-.11;
+  // A masonry portal and two progressively darker arches set back from the stairs.
+  const recess=mount(bay);
+  box(recess,soot,0,5.53,-26.05,8.2,9.8,.2);
+  for(let k=0;k<3;k++){
+   const depth=-22.98-k*1.46,r=3.02-k*.42;
+   const facing=k===0?stone:k===1?dark:soot;
+   for(const side of [-1,1]){
+    for(let row=0;row<6;row++)
+     box(recess,facing,side*(r+.37),1.45+row*.84,depth,.74,.82,1.18);
+    box(recess,k?steel:bronze,side*(r+.34),5.95,depth,1.03,.26,1.39);
+    box(recess,k?black:slate,side*(r+.36),1.4,depth,1.1,1,1.47);
+    box(recess,k?black:steel,side*(r-.025),3.48,depth,.11,5,1.14);
    }
-   for(let j=0;j<4;j++){
-    box(shell,j===1?brass:steel,side*2.28,2.22+j*.102,-15.3,.64,.082,.73);
+   for(let n=0;n<19;n++){
+    const a=(n-9)*Math.PI/19;
+    const block=(m,rad,w,h,d,offset)=>box(recess,m,Math.sin(a)*rad,6.04+Math.cos(a)*rad,depth+offset,w,h,d).rotation.z=-a;
+    block(k?facing:!n||n===18||n===9?bronze:stone,r+.38,r*.167,n===9?1.15:.79,1.2,0);
+    block(k?black:bronze,r+.015,r*.17,.115,1.22,.02);
+    if(!k)block(brass,r+.71,(r+.68)*.164,.055,.1,.61);
    }
-   box(shell,bronze,side*1.79,4.51,-15.27,.12,1.31,.21).rotation.z=side*.68;
-   box(shell,lit,side*1.79,4.48,-15.13,.028,1.29,.034).rotation.z=side*.68;
   }
+  for(const s of [-1,1]){
+   // End each gallery guard rail against its pier, clear of the arch.
+   for(const [h,m] of [[3.18,steel],[3.35,brass]])
+    box(recess,m,s*5.32,h,-24.18,5.19,.13,.29).rotation.y=-s*.21;
+   box(recess,slate,s*5.1,5,-24,3.9,8.6,.73);
+   box(recess,bronze,s*6.33,5,-23.55,.16,8.8,.24);
+   box(recess,lit,s*6.23,5,-23.51,.041,5.82,.14);
+   for(let j=0;j<4;j++)box(recess,dark,s*1.75,2.47+j*1.4,-26,.14,1.25,.34);
+  }
+  fittings(i,(m,x,y,w,h,d,a,dz)=>box(recess,metals[m],x,y,-23.2+dz,w,h,d).rotation.z=a);
+  batch(recess);
+
+  // Each socket has its own insulated feed. The metal sleeve stays in
+  // place during repairs, the recessed glass and socket share one circuit.
+  const feed=mat(0x14191d,.1,.84);
+  bays[i].feed=feed;bays[i].ink=new T.Color(inks[i]||0);
+  for(const s of [-1,1]){
+   const points=[[1.55,.64,-17.74],[2.8,.69,-19.45],[2.86,1.31,-22.05],[2.86,5.93,-22.05]];
+   for(let j=1;j<points.length;j++){
+    const vector=([x,y,z])=>new T.Vector3(s*x,y,z);
+    const start=vector(points[j-1]),end=vector(points[j]),mid=start.clone().lerp(end,.5);
+    const delta=end.clone().sub(start),length=delta.length();
+    const casing=box(solid,steel,...mid.toArray(),.41,.34,length+.13);
+    casing.quaternion.setFromUnitVectors(axis,delta.normalize());
+    const strip=box(solid,feed,mid.x,mid.y+(j===3?0:.17),mid.z+(j===3?.17:0),.2,.064,length+.05);
+    strip.quaternion.copy(casing.quaternion);
+    for(let k=0;k<length;k+=1.13){
+     const collar=start.clone().addScaledVector(delta,k);
+     box(solid,bronze,...collar.toArray(),.5,.48,.12).quaternion.copy(casing.quaternion);
+    }
+   }
+   box(solid,brass,s*2.86,5.96,-22.05,.5,.23,.54);
+  }
+  const gasket=put(ready,new T.RingGeometry(1.88,2.05,72),feed,0,.797,z);
+  gasket.rotation.x=-Math.PI/2;
+  drum(pod,black,.79,0,1.86,.012);
   // Each boundary has exactly one shared strut, inclined towards the oculus.
   const rib=mount(bay);rib.scale.set(span,rise,span);rib.rotation.y=step/2;
   for(const [x,r,w,m] of [[0,-13,.65,stone],[-.31,-12.7,.07,brass],[.31,-12.7,.07,brass],[0,-12.66,.048,lit],[0,-9.5,.48,bronze],[-.23,-9.21,.053,brass],[.23,-9.21,.053,brass]]){
@@ -290,7 +340,7 @@ export function gallery(canvas,ring,initial,fail,present){
   ink.fillText(String(i+1).padStart(2,'0'),256,119);
   for(const x of [15,348])ink.fillRect(x,75,148,3);
   const numeral=new T.CanvasTexture(plate);numeral.colorSpace=T.SRGBColorSpace;
-  put(bay,new T.PlaneGeometry(2.7,.81),new T.MeshBasicMaterial({map:numeral,transparent:true}),0,1.43,-24.56);
+  put(bay,new T.PlaneGeometry(2.25,.67),new T.MeshBasicMaterial({map:numeral,transparent:true}),0,3.22,-25.8);
   // Engraved territorial relief, still legible from the inspection point.
   const crest=document.createElement('canvas');crest.width=512;crest.height=320;
   const ctx=crest.getContext('2d');ctx.scale(2,2);ctx.lineJoin='bevel';
@@ -298,7 +348,7 @@ export function gallery(canvas,ring,initial,fail,present){
   ctx.strokeStyle='#1e1813';ctx.lineWidth=13;ctx.stroke(path);
   ctx.translate(0,-2);ctx.lineWidth=7;ctx.strokeStyle='#ebc589';ctx.stroke(path);
   const tile=new T.CanvasTexture(crest);tile.colorSpace=T.SRGBColorSpace;
-  put(bay,new T.PlaneGeometry(4.12,2.58),new T.MeshBasicMaterial({map:tile,transparent:true}),0,6.32,-25.47);
+  put(bay,new T.PlaneGeometry(2.65,1.65),new T.MeshBasicMaterial({map:tile,transparent:true}),0,6.08,-25.82);
   const beam=put(bay,new T.PlaneGeometry(9,14),mist,0,7.3,-19.56);beam.rotation.z=-.22;beam.rotation.x=.18;
   shadeAt(bay,.445,z,6.3,6.1);
   // Interlocking sections sit almost flush with the apron.
@@ -307,14 +357,14 @@ export function gallery(canvas,ring,initial,fail,present){
   drum(solid,black,.51,z,2.23,.04);
   for(let j=0;j<40;j++){
    const a=j*tau/40;
-   box(solid,j%4?steel:lit,Math.sin(a)*2.31,.505,z+Math.cos(a)*2.31,.04,.015,.1).rotation.y=a;
+   box(solid,j%4?steel:feed,Math.sin(a)*2.31,.505,z+Math.cos(a)*2.31,.04,.015,.1).rotation.y=a;
   }
-  drum(pod,steel,.59,0,2.14,.11);drum(pod,glass,.66,0,2.06,.04);
+  drum(pod,steel,.59,0,2.14,.11);drum(pod,feed,.66,0,2.125,.075);
   drum(pod,slate,.735,0,2.13,.11);drum(pod,black,.795,0,1.64,.02);
   for(let j=0;j<10;j++){
    const a=j*step;
    box(pod,brass,Math.sin(a)*1.93,.8,Math.cos(a)*1.93,.75,.03,.045).rotation.y=a;
-   box(ready,glass,Math.sin(a)*1.78,.81,z+Math.cos(a)*1.78,.28,.035,.07).rotation.y=a;
+   box(ready,feed,Math.sin(a)*1.78,.81,z+Math.cos(a)*1.78,.28,.035,.07).rotation.y=a;
   }
   for(let j=0;j<27;j++){
    const a=j*2.38+i,k=(j*17%23)/11;
@@ -400,6 +450,7 @@ export function gallery(canvas,ring,initial,fail,present){
    // Keep the adjacent arches visible at the wider resting angle.
    const active=Math.abs(((i-position)%10+15)%10-5)<3.45;
    unit.bay.visible=active;unit.ready.visible=ready;unit.shade.visible=st.motherPlaced;
+   unit.feed.emissive.copy(unit.ink).multiplyScalar(energized(st)?1.03:0);
    const repair=st.job?1-st.remainingMs/(st.job.readyAt-st.job.startedAt):0;
    unit.pod.visible=ready||repair>0;unit.pod.position.y=ready?0:-1.36*(1-repair);
    unit.broken.scale.setScalar(1-repair);unit.broken.position.y=.6*repair;
@@ -426,6 +477,7 @@ export function gallery(canvas,ring,initial,fail,present){
   }
   if(entered===now)present();
   canvas.dataset.walk=reveal===1?'done':'entering';canvas.dataset.ready='true';
+  canvas.dataset.feeds=bays.map(b=>b.feed.emissive.getHex()?'1':'0').join('');
   canvas.dataset.models=bays.filter(b=>b.model).length;
  }
  frame=requestAnimationFrame(draw);
