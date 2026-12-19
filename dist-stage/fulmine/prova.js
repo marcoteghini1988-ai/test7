@@ -44,7 +44,7 @@ const B={
  hangar:{nome:'Officina di Fulmine',x:74,y:32.7,w:29,info:'Due postazioni separate per Madre e Supporto. Le lavorazioni disponibili sono di collaudo.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti, carte singole, mazzi e scambi. Gli acquisti usano i crediti prodotti dalla Centrale di Fulmine.'},
  serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
- recupero:{nome:'Edificio da recuperare',x:19,y:52,w:20,info:'Il contenuto si scopre dopo il restauro. È ancora da definire.'},
+ recupero:{nome:'Stanza delle decisioni',x:19,y:52,w:20,info:'L’interno è visitabile dopo il restauro.'},
  arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Nove vittorie distinte danno accesso al boss Soreno Nerqavol.'}
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
@@ -66,7 +66,7 @@ const elementi={
  shop:'La vetrina espone carte e pacchetti Fulmine.',
  serrature:'Sul portale si distinguono le tre chiusure, una per botola.',
  arena:'L’anello e le tribune sono stati ripristinati.',
- recupero:'La facciata è ricostruita, ma il portone resta sigillato. Il contenuto non è ancora deciso.'
+ recupero:'L’ingresso è agibile.'
 };
 // Calibrated to the actual steps and paving in the 550×979 map. Array index
 // is the permanent identity (GLB, portrait, R.incontri); never reorder it.
@@ -375,7 +375,7 @@ function render(){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
   if(central||sel==='torre'||(sel==='arena'&&(!locked||window.__eclissiStageStorage===true))||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
-   buttons.push({kind:'enter',fire:()=>sel==='arena'?entraArenaFulmine():sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):sel==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio')});
+   buttons.push({kind:'enter',fire:()=>sel==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):sel==='arena'?entraArenaFulmine():sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):sel==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio')});
   }
   if(!done&&(stato.boss||(sel!=='arena'&&officinaStage?.staged))){
    buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:!officinaStage?.staged&&stato.crediti<R.costo,fire:()=>{
