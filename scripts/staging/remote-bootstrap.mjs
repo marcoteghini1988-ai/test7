@@ -61,7 +61,7 @@ self.addEventListener('fetch',event=>{
  if(!['GET','HEAD'].includes(req.method)||u.origin!==self.location.origin||!u.pathname.startsWith(PREFIX))return;
  let path;
  try{path=u.pathname.slice(PREFIX.length).split('/').map(decodeURIComponent).join('/');}catch{return;}
- if(!path||path==='index.html'||path==='stage-worker.js'||path.includes('\\\\')||path.split('/').some(part=>part==='.'||part==='..'))return;
+ if(!path||path==='index.html'||(path==='stage-worker.js'||/^stage-worker-[a-f0-9]{40}\\.js$/.test(path))||path.includes('\\\\')||path.split('/').some(part=>part==='.'||part==='..'))return;
  if(path.endsWith('/'))path+='index.html';
  event.respondWith((async()=>{
   try{
@@ -86,7 +86,7 @@ self.addEventListener('fetch',event=>{
  const status=document.getElementById('status');
  try{
   if(!navigator.serviceWorker)throw Error();
-  const expected = new URL('./stage-worker.js?v=${ref}',location.href).href;
+  const expected = new URL('./stage-worker-${ref}.js',location.href).href;
   const sw = navigator.serviceWorker;
   await sw.register(expected,{scope:'./',updateViaCache:'none'});
   await new Promise((ready,fail)=>{
@@ -102,6 +102,8 @@ self.addEventListener('fetch',event=>{
  }catch{status.textContent='Non riesco ad avviare il collaudo. Ricarica la pagina o prova un altro browser.';}
  })();</script></body></html>`;
  await writeFile(join(root,'index.html'),boot);
- await writeFile(join(root,'stage-worker.js'),worker);
+ await writeFile(join(root,'stage-worker.js'),worker); // Older loader compatibility.
+ await writeFile(join(root,'stage-worker-'+ref+'.js'),worker);
  console.log('Pages bootstrap only:',Buffer.byteLength(boot)+Buffer.byteLength(worker),'bytes');
 }
+

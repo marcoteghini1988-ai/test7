@@ -118,7 +118,7 @@ function installFulmineCover(){
   const rear=image('fulmine-retro.webp','fulmine-retro');stage.prepend(rear);
   const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;rear.after(hall,doors);
   for(const name of ['sin','des'])doors.append(image('fulmine-anta-'+name+'.webp','fulmine-door door-'+name));
-  return {stage,hall,back,near,cell,doors,tiles:[]};
+  return {stage,hall,back,near,cell,doors,tiles:[],coils:[]};
 
  }
  function hide(){
@@ -155,13 +155,22 @@ function installFulmineCover(){
   for(const p of pieces){
    const ptx=wallTextureSlice(p,w,h,body);
    if(!ptx)continue;
-   const tile=o.tiles[count]||image('fulmine-parete.webp','fulmine-panel');o.tiles[count++]=tile;
+   const index=count++;
+   const tile=o.tiles[index]||image('fulmine-parete.webp','fulmine-panel');o.tiles[index]=tile;
    const layer=p.kind==='hall'?o.hall:p.kind==='davanti'?o.near:o.back;
    if(tile.parentElement!==layer)layer.append(tile);
    tile.hidden=false;tile.dataset.guide=p.kind;tile.dataset.lato=String(p.dir);tile.dataset.pannello=String(p.idx);
    tile.style.transform=ptx.transform;tile.style.clipPath=ptx.clip;tile.style.zIndex=String(ptx.z);
+   // Register the original painted conductors to exactly the same texture
+   // transform and crop; animate emitted light only when the wall has locked.
+   let coil=o.coils[index];
+   if(travel>=1&&p.kind==='davanti'){
+    if(!coil)coil=o.coils[index]=image('fulmine-parete.webp','fulmine-coil');
+    if(tile.nextElementSibling!==coil)tile.after(coil);
+    coil.hidden=false;coil.style.transform=ptx.transform;coil.style.clipPath=ptx.clip;coil.style.zIndex=String(ptx.z);
+   }else if(coil)coil.hidden=true;
   }
-  while(count<o.tiles.length)o.tiles[count++].hidden=true;
+  while(count<o.tiles.length){o.tiles[count].hidden=true;if(o.coils[count])o.coils[count].hidden=true;count++;}
   cell.dataset.pareteChiusa=String(travel>=1);
   cell.setAttribute('data-dome-active','true');
   if(!calm&&(elapsed<forwardDelay+forwardTime+30||due-now<returnTime+doorCloseTime+30))frame=requestAnimationFrame(animate);
@@ -199,13 +208,21 @@ const css=`
  clip-path:polygon(9% 0,92% 0,100% 14%,100% 100%,0 100%,0 14%);
  position:absolute;display:flex;pointer-events:none;left:31.5%;top:39.1%;width:36.7%;height:16.5%;overflow:hidden;z-index:0;
 }
-#inside .bay-cell[data-element=fulmine] :is(.fulmine-portoni,.fulmine-panel)[hidden]{display:none}
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-portoni,.fulmine-panel,.fulmine-coil)[hidden]{display:none}
 #inside .bay-cell[data-element=fulmine] .fulmine-door{display:block;width:50%;height:100%;object-fit:fill}
 #inside .bay-cell[data-element=fulmine] .door-sin{transform:translateX(calc(-1 * var(--door,0%)))}
 #inside .bay-cell[data-element=fulmine] .door-des{transform:translateX(var(--door,0%))}
-#inside .bay-cell[data-element=fulmine] .fulmine-panel{
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-panel,.fulmine-coil){
  position:absolute;display:block;left:0;top:0;width:228px;height:394px;object-fit:fill;transform-origin:0 0;backface-visibility:hidden;
 }
+#inside .bay-cell[data-element=fulmine] .fulmine-coil{
+ pointer-events:none;filter:brightness(1.50) saturate(1.25);mix-blend-mode:screen;
+ mask-image:linear-gradient(to bottom,transparent 27.5%,black 29%,black 31%,transparent 32.7%,transparent 66.8%,black 68.2%,black 70.5%,transparent 72%);
+ animation:f-condotta-on .8s ease-out both,f-condotta-respiro 2.8s .8s ease-in-out infinite;
+}
+@keyframes f-condotta-on{from{opacity:0}to{opacity:.42}}
+@keyframes f-condotta-respiro{0%,100%{opacity:.42}52%{opacity:.61}}
+
 #inside .bay-cell[data-element=fulmine] .fulmine-storm{
  z-index:12;position:absolute;left:50%;top:var(--crown);width:calc(var(--half) * 1.86);height:var(--span);
  transform:translateX(-50%);opacity:var(--current);overflow:hidden;
@@ -226,6 +243,7 @@ const css=`
 @media(prefers-reduced-motion:reduce){
  #inside .bay-cell[data-element=fulmine] :is(.fulmine-mist,.fulmine-bolt){animation:none}
  #inside .bay-cell[data-element=fulmine] .fulmine-bolt{opacity:.32}
+ #inside .bay-cell[data-element=fulmine] .fulmine-coil{animation:none;opacity:.46}
 }
 `;
 export function integrate(html){
