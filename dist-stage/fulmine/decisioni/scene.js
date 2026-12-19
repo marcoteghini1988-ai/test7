@@ -58,7 +58,7 @@ async function open({onClose,onError}={}){
   };
   const measure=new ResizeObserver(resize);
   function ding(file){
-   if(app.dataset.audio!=='true')return;
+   try{if(localStorage.getItem('eclissi_muted_sfx')==='true')return;}catch{return;}
    sound?.pause();sound=new Audio(new URL('../frammento/'+file+'.ogg',base));sound.volume=.37;void sound.play().catch(()=>{});
   }
   function update(){
@@ -140,7 +140,16 @@ async function open({onClose,onError}={}){
    panel.append(slots,keys,problem);closePanel('Torna ai bauli',hatch);keys.firstElementChild.focus();
   }
   function reveal(){
-   showPanel('final','Botola aperta','Qui trovi la carta esclusiva di Città Fulmine.');
+   showPanel('final','Botola aperta','Qui trovi il quarto frammento Fulmine. Lo spazio per la futura carta esclusiva rimane nella botola.');
+   let found=false;try{found=localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{}
+   if(found){panel.append(node('p','fd-footnote','Quarto frammento già raccolto.'));}
+   else{
+    const collect=button('Raccogli il quarto frammento',()=>{
+     try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');reveal();}
+     catch{toast('Impossibile salvare il frammento. Riprova.');}
+    });
+    panel.append(collect);
+   }
    panel.append(node('p','fd-footnote','La carta finale e i premi dei bauli sono ancora da definire.'));
    closePanel('Torna nella stanza',hatch).focus();
   }

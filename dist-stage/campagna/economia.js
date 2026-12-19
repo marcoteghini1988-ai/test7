@@ -70,6 +70,16 @@
   }
   const market=Object.freeze({
    snapshot(){return marketView(read());},
+   creditStageFourth(){
+    if(label!=='Fulmine')return null;
+    const s=read();
+    if(!storage||!s.level)return null;
+    try{if(storage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return null;}catch{return null;}
+    if(s.stageFourthChamberClaimed===true)return {ok:true,already:true};
+    const credits=earned(s)+30, energy=(safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0)+30;
+    if(!safeInt(credits)||!safeInt(energy)||!write({...s,stageTreasureCredits:credits,stageTreasureEnergy:energy,stageFourthChamberClaimed:true}))return null;
+    return {ok:true,already:false};
+   },
    creditStageTreasure(id,amount){
     if(label!=='Fulmine'||id!=='stage-fulmine-tre-sale:sinistra:v1'||amount!==100)return null;
     const s=read(), claim=s.stageTreasureCreditClaim;
@@ -95,7 +105,7 @@
    restore(){const s=read();return s.workshopRestored===true||write({...s,workshopRestored:true});}
   });
   function status(){const s=read(), rates=LEVELS[s.level], m=marketView(s);
-   return {element:label,level:s.level,credits:STAGE_FUNDS,energy:STAGE_FUNDS,...rates,unlimited:true,
+   return {element:label,level:s.level,credits:STAGE_FUNDS,energy:STAGE_FUNDS+(safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0),earnedResource:safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0,earnedCredits:m.earnedCredits,...rates,unlimited:true,
     marketCredits:m.credits,marketCapacity:m.capacity,marketCreditsPerMinute:m.rate,inventory:{...inventory},prices};
   }
   function credit(amount){if(!safeInt(amount))return result(false,'invalid');const rates=LEVELS[read().level];set(Math.min(rates.creditCapacity,get()+amount));return result(true);}

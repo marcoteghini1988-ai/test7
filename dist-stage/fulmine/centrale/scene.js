@@ -186,7 +186,7 @@ function silenceCity(on){
  if(on)root.dataset.centraleInterno='aperto';else delete root.dataset.centraleInterno;
  root.dispatchEvent(new Event('fulmine:presenza'));
 }
-function open({onClose}={}){
+function open({onClose,treasureTotals}={}){
  if(session?.isConnected)return false;
  const el=label(create('dialog','fc-room'),'Centrale di Fulmine');
  const world=create('div','fc-world'), plate=create('div','fc-plate');world.append(plate);el.append(world);
@@ -237,7 +237,10 @@ function open({onClose}={}){
     feed.toggleAttribute('data-attiva',level>=j);cell.toggleAttribute('data-attiva',level>=j);
     surge.toggleAttribute('data-innesto',busy[i]?.target===j&&level===j);
    });
-   current.textContent=level?'Miglioramento '+level+' di 3':'Impianto base';
+   const baseStatus=level?'Miglioramento '+level+' di 3':'Impianto base';
+   const bonus=treasureTotals?.();
+   const amount=i===0?bonus?.earnedCredits:bonus?.earnedResource;
+   current.textContent=baseStatus+(amount?' · '+amount+(i===0?' crediti dei bauli disponibili':' energia Fulmine dai bauli'):'');
    command.textContent=level<3?'Migliora il deposito':'Rivedi dall’inizio';
    command.setAttribute('aria-label',level<3?'Prova il miglioramento '+(level+1)+' di 3, '+rooms[i].title.toLowerCase():'Rivedi dall’inizio, '+rooms[i].title.toLowerCase());
    command.setAttribute('aria-disabled',String(!!busy[i]));arrows[i].hidden=opened;

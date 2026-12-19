@@ -9,6 +9,7 @@ const chamberSpecs=Object.freeze([
  {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
  {id:'centro',label:'Sala centrale',index:0,prefix:''},
  {id:'destra',label:'Sala del pacchetto',index:1,prefix:'des-'},
+ {id:'quarta',label:'Quarta sala della Centrale',index:2,prefix:'quarta-'},
 ]);
 const geometry={
  piece:[.742,.899,.085],socket:[.50,.427,.12],seated:[.50+(.12*(204/433-.5)),.427+(.12*1024/1536*440/433*(212/440-.5)),.12*112/433],pit:[.50,.775,.535,.096],
@@ -38,7 +39,9 @@ function position(node,[x,y,w,h]){
 const doorSvg='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
 const arrowSvg=dir=>'<svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="'+(dir<0?'M12 3L4 12l8 9':'M4 3l8 9-8 9')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 let session=null;
-function open({onClose}={}){
+function open({onClose,centralOnline,claimFourth}={}){
+ const hasFragment=()=>{try{return localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{return false;}};
+ const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
  const el=label(create('dialog','f1-room'),'Sale delle tre serrature');
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
@@ -91,7 +94,7 @@ function open({onClose}={}){
   const seat=makeButton('f1-object f1-alloggio','Alloggio del frammento');position(seat,g.socket);
   seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
   const piece=makeButton('f1-object f1-frammento','Frammento di Fulmine. Trascina fino all’alloggio o seleziona per collocarlo.');
-  position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);
+  position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(spec.index===2&&!hasFragment())piece.hidden=true;
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
   let state='inizio',held=null,armed=false,blockClickUntil=0,display=null;
@@ -102,6 +105,7 @@ function open({onClose}={}){
   }
   function seatPiece(){
    if(state!=='inizio'||active!==spec.index)return;
+   if(spec.index===2&&fourthGate()){announcing(fourthGate());return;}
    unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
    set('innesto','Il frammento Fulmine è nell’alloggio.');play(spec.index,'incastro');
    const scale=reduced?.52:1;
@@ -131,12 +135,12 @@ function open({onClose}={}){
   piece.addEventListener('pointerup',e=>drop(e,false));
   for(const name of ['pointercancel','lostpointercapture'])piece.addEventListener(name,e=>drop(e,true));
   piece.addEventListener('click',e=>{if(state==='inizio'&&(e.detail===0||performance.now()>=blockClickUntil)){unlockSound();choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}});
-  seat.addEventListener('click',()=>{if(state==='inizio'){if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
+  seat.addEventListener('click',()=>{if(state==='inizio'){if(spec.index===2&&!hasFragment()){announcing(fourthGate());el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=fourthGate();plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
   let receiving=false;
   async function grant(){
    if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==1))return null;
    receiving=true;
-   try{return await window.frameElement?.fulmineRoomPrizes?.claim(spec.id)||{ok:false};}
+   try{if(spec.index===2){if(fourthGate())return {ok:false};const r=claimFourth?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}return await window.frameElement?.fulmineRoomPrizes?.claim(spec.id)||{ok:false};}
    catch{return {ok:false};}
    finally{receiving=false;}
   }
@@ -167,7 +171,7 @@ function open({onClose}={}){
    display?.remove();display=null;
    // Replays never ask the bridge to credit a second time.
    const render=()=>showReceipt({...r,already:true});
-   if(spec.index>0)revealFoil(render);else render();
+   if(spec.index===1)revealFoil(render);else render();
   }
   function footer(r){
    const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
@@ -182,6 +186,7 @@ function open({onClose}={}){
    const stack=create('ul','f1-loot');
    const labels=[
     ['Crediti Fulmine della Centrale',p.central,'central'],
+    ['Energia Fulmine della Centrale',p.resource,'resource'],
     ['Riparazioni',p.repairs,'repair'],
     ['Crediti normali',p.credits,'normal'],
    ];
@@ -189,6 +194,7 @@ function open({onClose}={}){
     if(!n)continue;
     const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
     li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
+    if(kind==='resource')figure.append(img(new URL('../centrale/modulo-risorsa.webp',base).href,'f1-loot-icon'));
     if(kind==='central')figure.append(img(new URL('../centrale/modulo-crediti.webp',base).href,'f1-loot-icon'));
     if(kind==='repair'){
      // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
@@ -228,7 +234,7 @@ function open({onClose}={}){
    plate.append(display);
   }
   function showReceipt(r){
-   if(spec.index<0)receiptResources(r);else receiptCards(r);
+   if(spec.index<0||spec.index===2)receiptResources(r);else receiptCards(r);
   }
   async function receive(){
    const result=await grant();
@@ -289,7 +295,7 @@ function open({onClose}={}){
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
    unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');play(spec.index,'baule');
-   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index>0)revealFoil();else void receive();});
+   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===1)revealFoil();else void receive();});
   });
   set('inizio');choose(false);
   return {spec,world,piece,hideInspect,get state(){return state;},cancelDrag(){
@@ -299,7 +305,20 @@ function open({onClose}={}){
  }
  const rooms=chamberSpecs.map(roomView);
  function show(next){
-  if(next< -1||next>1)return;
+  if(next< -1||next>2)return;
+  if(next===2&&!centralOnline?.()){
+   const reason=fourthGate();
+   if(reason){
+    el.querySelector('.f1-fourth-warning')?.remove();
+    const warning=label(create('section','f1-fourth-warning'),'Quarta sala chiusa');warning.setAttribute('role','alert');
+    const words=create('p','');words.textContent=reason;
+    const back=makeButton('jade-key','Resta nella sala del pacchetto');back.textContent='Chiudi';
+    warning.append(words,back);el.append(warning);back.focus();
+    back.addEventListener('click',()=>{warning.remove();arrows[1].b.focus();});
+    announcing(reason);return;
+   }
+  }
+  el.querySelector('.f1-fourth-warning')?.remove();
   const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
   active=next;canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
   for(const r of rooms){
@@ -324,7 +343,7 @@ function open({onClose}={}){
  canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopPropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!rooms[active+1].hideInspect())el.close();}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!rooms[active+1].hideInspect())el.close();}
   if(e.target.closest?.('.seal-pull,.tray-pull'))return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
  },true);
