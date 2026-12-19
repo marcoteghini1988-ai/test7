@@ -45,3 +45,24 @@
 .fa-rules-close{margin-top:.25rem}
 @media(min-aspect-ratio:9/10){.fa-rostrum{bottom:1.35rem}.fa-backdrop{object-position:center 49%}}
 @media(max-height:540px){.fa-rostrum{padding:.32rem .55rem}.fa-choices{margin:0 0 .3rem}.fa-status{margin:.22rem 0 .4rem}}
+/* ArenaOrbit projects the approved raster textures in depth; the painted
+   Fulmine vista remains unaltered in the locked phases. */
+.fa-backdrop{transform:none}
+.fa-orbit,.fa-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fa-sky{background:#1b324c url('./cielo.webp') repeat-x 50% top/auto 36%;visibility:hidden}
+.fa-panorama:has(.fa-orbit:not([hidden])) .fa-sky{visibility:visible}
+.fa-panorama:has(.fa-orbit:not([hidden])) .fa-backdrop{opacity:0}
+.fa-sky{background-position-x:calc(50% + 28% * var(--vista,0))}
+.fa-panorama{cursor:default}
+.fa-room[data-fase=aperta] .fa-panorama{cursor:grab}
+.fa-room[data-fase=aperta] .fa-panorama:active{cursor:grabbing}
+.fa-room button.fa-door{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);background:transparent;color:#fff4d8;border:0;min-width:49px;min-height:44px;padding:0 12px;text-shadow:0 1px 5px #221105,0 1px 8px #000;white-space:nowrap}
+.fa-door-name{display:inline-block;font:700 clamp(.87rem,2.9vw,1.1rem)/1 Georgia,serif;letter-spacing:.055em;text-transform:uppercase}
+.fa-phase-demo{border-top:1px solid #8e7960;margin:.7rem 0;padding-top:.45rem}
+.fa-phase-demo button{margin:.16rem}
+/* Painted entry vault from Fulmine's approved interior, kept separate from
+   the orbiting grandstand. It frames the viewer, not the distant arena. */
+.fa-panorama:has(.fa-orbit:not([hidden]))::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url('./volta.webp') center top/100% 91% no-repeat;
+}

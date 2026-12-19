@@ -105,6 +105,22 @@ function installFulmineCover(){
   const n=document.createElement('div');n.className='fulmine-layer '+name;
   n.setAttribute('aria-hidden','true');n.hidden=true;parent.append(n);return n;
  }
+ function facePlate(){
+  const tile=document.createElement('div');tile.className='fulmine-panel';
+  tile.append(
+   image('fulmine-scudo-esterno.webp','fulmine-componente fulmine-pelle-esterno'),
+   image('fulmine-scudo-interno.webp','fulmine-componente fulmine-pelle-interno'),
+   image('fulmine-trave.webp','fulmine-componente fulmine-trave'),
+   image('fulmine-soglia.webp','fulmine-componente fulmine-soglia')
+  );
+  return tile;
+ }
+ function railHardware(jaw,truck){
+  const node=document.createElement('div');node.className='fulmine-ferratura'+(jaw?' fulmine-jaw':truck?' fulmine-truck':'');
+  if(!truck)node.append(image(jaw?'fulmine-ganascia.webp':'fulmine-montante.webp','fulmine-montante'));
+  if(jaw||truck)node.append(image('fulmine-carrello.webp','fulmine-carrello'));
+  return node;
+ }
  function mount(cell){
   const stage=cell.querySelector('.bay-hauler');if(!stage)return null;
   const hall=plane('fulmine-hall',stage),back=plane('fulmine-back',stage),near=plane('fulmine-near',stage);
@@ -118,7 +134,8 @@ function installFulmineCover(){
   const rear=image('fulmine-retro.webp','fulmine-retro');stage.prepend(rear);
   const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;rear.after(hall,doors);
   for(const name of ['sin','des'])doors.append(image('fulmine-anta-'+name+'.webp','fulmine-door door-'+name));
-  return {stage,hall,back,near,cell,doors,tiles:[],coils:[]};
+  const lock=image('fulmine-accoppiatore.webp','fulmine-accoppiatore');lock.hidden=true;near.append(lock);
+  return {stage,hall,back,near,cell,doors,lock,tiles:[],hardware:new Map()};
 
  }
  function hide(){
@@ -153,24 +170,56 @@ function installFulmineCover(){
   const pieces=wallRailLayout(travel);
   let count=0;
   for(const p of pieces){
-   const ptx=wallTextureSlice(p,w,h,body);
+   // One shaped cladding belt spans three articulated rail intervals. This
+   // texture mapping changes the build, never the tracked world positions.
+   const start=p.kind==='sigillo'?0:(2-p.idx%3);
+   const tex=p.kind==='sigillo'?p:{...p,u0:(start+p.u0)/3,u1:(start+p.u1)/3};
+   const ptx=wallTextureSlice(tex,w,h,body);
    if(!ptx)continue;
-   const index=count++;
-   const tile=o.tiles[index]||image('fulmine-parete.webp','fulmine-panel');o.tiles[index]=tile;
+   const tile=o.tiles[count]||facePlate();o.tiles[count++]=tile;
    const layer=p.kind==='hall'?o.hall:p.kind==='davanti'?o.near:o.back;
    if(tile.parentElement!==layer)layer.append(tile);
    tile.hidden=false;tile.dataset.guide=p.kind;tile.dataset.lato=String(p.dir);tile.dataset.pannello=String(p.idx);
+   tile.dataset.faccia=p.kind==='davanti'?'esterna':'interna';
    tile.style.transform=ptx.transform;tile.style.clipPath=ptx.clip;tile.style.zIndex=String(ptx.z);
-   // Register the original painted conductors to exactly the same texture
-   // transform and crop; animate emitted light only when the wall has locked.
-   let coil=o.coils[index];
-   if(travel>=1&&p.kind==='davanti'){
-    if(!coil)coil=o.coils[index]=image('fulmine-parete.webp','fulmine-coil');
-    if(tile.nextElementSibling!==coil)tile.after(coil);
-    coil.hidden=false;coil.style.transform=ptx.transform;coil.style.clipPath=ptx.clip;coil.style.zIndex=String(ptx.z);
-   }else if(coil)coil.hidden=true;
   }
-  while(count<o.tiles.length){o.tiles[count].hidden=true;if(o.coils[count])o.coils[count].hidden=true;count++;}
+  while(count<o.tiles.length)o.tiles[count++].hidden=true;
+  // The actual mechanical ribs use shared wall joints, not offsets
+  // interpolated independently from the approved rail. Their wheels make
+  // the depth ordering and contact at the portal visible even edge-on.
+  const seen=new Set();
+  for(const p of pieces){
+   if(p.kind==='sigillo'||p.u1<.99999||p.idx%3===2)continue;
+   const key=p.dir+':'+p.idx,jaw=p.idx===0,truck=p.idx%3===1;
+   if(seen.has(key))continue;seen.add(key);
+   const node=o.hardware.get(key)||railHardware(jaw,truck);o.hardware.set(key,node);
+   const layer=p.kind==='hall'?o.hall:p.kind==='davanti'?o.near:o.back;
+   if(node.parentElement!==layer)layer.append(node);
+   const point=p.p1, depth=.55+(point.y-778)*.002;
+   const width=body*depth*(jaw?.232:truck?.188:.266), height=body*depth*(jaw?1.014:1.027);
+   // Slightly offset paired front jaws around their rail pivot. Their
+   // faces meet exactly at the front seam; the wheels stay on the guide.
+   const ownSide=p.dir<0?1:-1;
+   node.hidden=false;
+   node.dataset.lato=String(p.dir);
+   node.dataset.guide=p.kind;
+   node.style.left=point.x/10.24+'%';
+   node.style.top=point.y/15.36+'%';
+   node.style.width=width/10.24+'%';
+   node.style.height=height/15.36+'%';
+   node.style.zIndex=String(23+Math.round(point.y*.5));
+   node.style.setProperty('--verso',String(ownSide));
+   node.style.setProperty('--centro',jaw?(p.dir<0?'-98%':'-2%'):'-50%');
+  }
+  for(const [key,node] of o.hardware)if(!seen.has(key))node.hidden=true;
+  const latchY=wallTrack.cy+wallTrack.ry, latchDepth=.55+(latchY-778)*.002;
+  o.lock.hidden=travel<1;
+  if(!o.lock.hidden){
+   o.lock.style.left=wallTrack.cx/10.24+'%';o.lock.style.top=latchY/15.36+'%';
+   o.lock.style.width=body*latchDepth*.245/10.24+'%';
+   o.lock.style.height=body*latchDepth*.92/15.36+'%';
+   o.lock.style.zIndex=String(22+Math.round(latchY*.5));
+  }
   cell.dataset.pareteChiusa=String(travel>=1);
   cell.setAttribute('data-dome-active','true');
   if(!calm&&(elapsed<forwardDelay+forwardTime+30||due-now<returnTime+doorCloseTime+30))frame=requestAnimationFrame(animate);
@@ -208,21 +257,43 @@ const css=`
  clip-path:polygon(9% 0,92% 0,100% 14%,100% 100%,0 100%,0 14%);
  position:absolute;display:flex;pointer-events:none;left:31.5%;top:39.1%;width:36.7%;height:16.5%;overflow:hidden;z-index:0;
 }
-#inside .bay-cell[data-element=fulmine] :is(.fulmine-portoni,.fulmine-panel,.fulmine-coil)[hidden]{display:none}
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-portoni,.fulmine-panel,.fulmine-ferratura,.fulmine-accoppiatore)[hidden]{display:none}
 #inside .bay-cell[data-element=fulmine] .fulmine-door{display:block;width:50%;height:100%;object-fit:fill}
 #inside .bay-cell[data-element=fulmine] .door-sin{transform:translateX(calc(-1 * var(--door,0%)))}
 #inside .bay-cell[data-element=fulmine] .door-des{transform:translateX(var(--door,0%))}
-#inside .bay-cell[data-element=fulmine] :is(.fulmine-panel,.fulmine-coil){
- position:absolute;display:block;left:0;top:0;width:228px;height:394px;object-fit:fill;transform-origin:0 0;backface-visibility:hidden;
+#inside .bay-cell[data-element=fulmine] .fulmine-panel{
+ position:absolute;display:block;left:0;top:0;width:228px;height:394px;transform-origin:0 0;backface-visibility:hidden;
 }
-#inside .bay-cell[data-element=fulmine] .fulmine-coil{
- pointer-events:none;filter:brightness(1.50) saturate(1.25);mix-blend-mode:screen;
- mask-image:linear-gradient(to bottom,transparent 27.5%,black 29%,black 31%,transparent 32.7%,transparent 66.8%,black 68.2%,black 70.5%,transparent 72%);
- animation:f-condotta-on .8s ease-out both,f-condotta-respiro 2.8s .8s ease-in-out infinite;
+#inside .bay-cell[data-element=fulmine] .fulmine-componente{
+ position:absolute;display:block;left:0;width:100%;object-fit:fill;pointer-events:none;
 }
-@keyframes f-condotta-on{from{opacity:0}to{opacity:.42}}
-@keyframes f-condotta-respiro{0%,100%{opacity:.42}52%{opacity:.61}}
-
+#inside .bay-cell[data-element=fulmine] .fulmine-trave{top:6.5%;height:17%;filter:brightness(.85);transition:filter 550ms ease-out}
+#inside .bay-cell[data-element=fulmine][data-parete-chiusa=true] .fulmine-trave{filter:brightness(1.17) saturate(1.16)}
+#inside .bay-cell[data-element=fulmine] .fulmine-soglia{top:90.8%;height:9.2%}
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-pelle-esterno,.fulmine-pelle-interno){top:53%;height:41.5%}
+#inside .bay-cell[data-element=fulmine] .fulmine-panel[data-faccia=interna] .fulmine-pelle-esterno,
+#inside .bay-cell[data-element=fulmine] .fulmine-panel[data-faccia=esterna] .fulmine-pelle-interno{display:none}
+#inside .bay-cell[data-element=fulmine] .fulmine-ferratura{
+ position:absolute;display:block;pointer-events:none;transform:translate(-50%,-100%);
+}
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-montante,.fulmine-carrello){
+ position:absolute;display:block;object-fit:fill;pointer-events:none;left:50%;
+}
+#inside .bay-cell[data-element=fulmine] .fulmine-montante{
+ bottom:0;width:88%;height:100%;transform:translateX(var(--centro,-50%)) scaleX(var(--verso,1));transform-origin:50% 50%;
+}
+#inside .bay-cell[data-element=fulmine] .fulmine-jaw .fulmine-montante{bottom:8%;height:92%}
+#inside .bay-cell[data-element=fulmine] .fulmine-carrello{
+ bottom:-.5%;width:100%;height:13%;transform:translateX(-50%) scaleX(var(--verso,1));
+}
+#inside .bay-cell[data-element=fulmine] .fulmine-accoppiatore{
+ position:absolute;display:block;object-fit:fill;pointer-events:none;transform:translate(-50%,-100%);
+ animation:f-accoppa .19s ease-out both;
+}
+@keyframes f-accoppa{from{transform:translate(-50%,-88%);opacity:.28}to{transform:translate(-50%,-100%);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #inside .bay-cell[data-element=fulmine] .fulmine-accoppiatore{animation:none}
+}
 #inside .bay-cell[data-element=fulmine] .fulmine-storm{
  z-index:12;position:absolute;left:50%;top:var(--crown);width:calc(var(--half) * 1.86);height:var(--span);
  transform:translateX(-50%);opacity:var(--current);overflow:hidden;
@@ -243,7 +314,6 @@ const css=`
 @media(prefers-reduced-motion:reduce){
  #inside .bay-cell[data-element=fulmine] :is(.fulmine-mist,.fulmine-bolt){animation:none}
  #inside .bay-cell[data-element=fulmine] .fulmine-bolt{opacity:.32}
- #inside .bay-cell[data-element=fulmine] .fulmine-coil{animation:none;opacity:.46}
 }
 `;
 export function integrate(html){
@@ -258,7 +328,7 @@ export function integrate(html){
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const target=resolve(process.argv[2]||'.');if(!/stag|collaud/i.test(basename(target)))throw Error('Only staging may be patched');
  const room=join(target,'collaudo/officine'),file=join(room,'index.html');
- for(const name of ['fulmine-retro.webp','fulmine-anta-sin.webp','fulmine-anta-des.webp','fulmine-parete.webp','fulmine-nebbia.webp','fulmine-scarica.webp'])await copyFile(new URL('./'+name,import.meta.url),join(room,name));
+ for(const name of ['fulmine-retro.webp','fulmine-anta-sin.webp','fulmine-anta-des.webp','fulmine-scudo-esterno.webp','fulmine-scudo-interno.webp','fulmine-trave.webp','fulmine-soglia.webp','fulmine-ganascia.webp','fulmine-montante.webp','fulmine-carrello.webp','fulmine-accoppiatore.webp','fulmine-nebbia.webp','fulmine-scarica.webp'])await copyFile(new URL('./'+name,import.meta.url),join(room,name));
  await writeFile(file,integrate(await readFile(file,'utf8')));
- console.log('Fulmine: illustrated rear door and closing wall on the track, separate storm plates.');
+ console.log('Fulmine: new illustrated mechanical wall assembly, continuous calibrated rail, independent guides and interior storms.');
 }
