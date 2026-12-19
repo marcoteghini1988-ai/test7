@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 const room='fulmine';
 const stageSignature='data-stage="eclissi-officine"';
 const files=['index.html','prova.js','suono.js'];
-const art=['crediti.webp','risorsa.webp','modulo-crediti.webp','modulo-risorsa.webp','bagliore.webp','scarica.webp','ronzio.ogg','incastro.ogg','scarica.ogg'];
+const art=['vetro-a.webp','vetro-b.webp','crediti.webp','risorsa.webp','modulo-crediti.webp','modulo-risorsa.webp','crediti-reattore.webp','crediti-isolatori.webp','crediti-lampade.webp','crediti-contatti.webp','crediti-pavimento.webp','crediti-cavi.webp','crediti-condotto-0.webp','crediti-condotto-1.webp','crediti-condotto-2.webp','crediti-condotto-3.webp','crediti-carica.webp','risorsa-reattore.webp','risorsa-isolatori.webp','risorsa-lampade.webp','risorsa-contatti.webp','risorsa-pavimento.webp','risorsa-cavi.webp','risorsa-condotto-0.webp','risorsa-condotto-1.webp','risorsa-condotto-2.webp','risorsa-condotto-3.webp','risorsa-carica.webp','ronzio.ogg','incastro.ogg','scarica.ogg'];
 const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Missing or duplicated Centrale hook: '+a.slice(0,100));return s.replace(a,b);};
 export function integrate(html,source,sound){
  if(!html.includes(stageSignature))throw Error('Centrale: expected staged native Fulmine');

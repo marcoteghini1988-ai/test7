@@ -35,31 +35,36 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
 @keyframes fc-entra-sinistra{from{transform:translateX(-7%);opacity:.28}to{transform:none;opacity:1}}
 @media(max-aspect-ratio:3/5){.fc-plate{width:min(117cqw,66.6667cqh)}}
 @media(prefers-reduced-motion:reduce){.fc-room *{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0ms!important}}
-/* Painted lightning/fog patches. Motion only here: the artwork is Fulmine's
-   original raster, fitted to the copper channels and the cell glass. */
-.fc-current-art{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);pointer-events:none;overflow:hidden;mix-blend-mode:screen;z-index:1}
+/* Original artwork, registered pixel for pixel. No fog, drawn streaks,
+   migrating light pools, or changes to the room's framing. */
+.fc-current-art{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);pointer-events:none;overflow:hidden;mix-blend-mode:screen;z-index:1}
 .fc-current-art .fc-charge-raster{display:block;width:100%;height:100%;object-fit:fill;opacity:0}
-.fc-source{clip-path:polygon(5% 13%,95% 13%,97% 83%,88% 97%,12% 97%,3% 83%)}
 .fc-feed,.fc-cell{visibility:hidden}
 .fc-feed[data-attiva],.fc-cell[data-attiva]{visibility:visible}
-.fc-feed-risorsa{clip-path:polygon(33% 0,65% 0,74% 100%,26% 100%)}
-.fc-feed-crediti{clip-path:polygon(0 6%,100% 6%,94% 93%,6% 93%)}
-.fc-cell-risorsa{clip-path:polygon(18% 0,82% 0,92% 18%,92% 82%,81% 100%,19% 100%,8% 82%,8% 18%)}
-.fc-cell-crediti{clip-path:polygon(9% 9%,91% 9%,93% 100%,7% 100%);filter:sepia(.84) saturate(1.38) hue-rotate(339deg)}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-source .fc-charge-raster{animation:fc-source-load 4s ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-feed[data-attiva] .fc-charge-raster{animation:fc-current-flow 2.4s var(--delay,0s) ease-in-out infinite both}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-cell[data-attiva] .fc-charge-raster{animation:fc-charge-cell 3s var(--delay,0s) ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:fc-charge-install .72s ease-out both}
-.fc-surge{clip-path:inset(5% 5% 5% 5% round 8%);z-index:2}
-@keyframes fc-source-load{0%,100%{opacity:.13;transform:translateX(-3%) scale(.91)} 48%{opacity:.47;transform:translateX(4%) scale(1.11)}}
-@keyframes fc-current-flow{0%,100%{opacity:.09;transform:translateY(-42%) scaleX(.70)} 52%{opacity:.59;transform:translateY(17%) scaleX(.88)} 78%{opacity:.2;transform:translateY(38%) scaleX(.68)}}
-@keyframes fc-charge-cell{0%,100%{opacity:.10;transform:translate(-3%,4%) scale(1.0)} 55%{opacity:.47;transform:translate(6%,-5%) scale(1.12)}}
-@keyframes fc-charge-install{0%{opacity:.04;transform:translateY(48%) scale(.72,.63)} 34%{opacity:.87;transform:translateY(-2%) scale(1.10,1.05)} 100%{opacity:0;transform:translateY(-37%) scale(.72,.86)}}
-@media(prefers-reduced-motion:reduce){
- .fc-room[open] .fc-pane .fc-source .fc-charge-raster,
- .fc-room[open] .fc-pane .fc-feed[data-attiva] .fc-charge-raster,
- .fc-room[open] .fc-pane .fc-cell[data-attiva] .fc-charge-raster{animation:none!important;opacity:.24}
- .fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:none!important;opacity:.34}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect .fc-charge-raster{animation:fc-flux var(--tempo,4s) var(--offset,0s) ease-in-out infinite both}
+.fc-illuminazione-reattore{--low:.19;--high:.82;--tempo:3.2s}
+.fc-illuminazione-isolatori{--low:.03;--high:.48;--tempo:4.7s}
+.fc-illuminazione-cavi{--low:.06;--high:.48;--tempo:3.8s}
+.fc-illuminazione-lampade{--low:.05;--high:.22;--tempo:6.5s}
+.fc-illuminazione-contatti{--low:.08;--high:.33;--tempo:5.1s}
+.fc-illuminazione-pavimento{--low:.08;--high:.24;--tempo:4.7s}
+@keyframes fc-flux{0%,100%{opacity:var(--low)}44%{opacity:var(--high)}68%{opacity:calc(var(--high)*.64)}}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-feed-risorsa[data-attiva] .fc-charge-raster{animation:fc-passage 2.8s var(--offset,0s) linear infinite}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-feed-crediti[data-attiva] .fc-charge-raster{--low:.15;--high:.67;animation:fc-flux 2.8s var(--offset,0s) ease-in-out infinite}
+@keyframes fc-passage{
+ 0%,100%{opacity:.13;clip-path:inset(0 0 100% 0)}
+ 8%{opacity:.86;clip-path:inset(0 0 82% 0)}
+ 54%{opacity:.80;clip-path:inset(73% 0 4% 0)}
+ 62%{opacity:.1;clip-path:inset(96% 0 0 0)}
+ 63%,99%{opacity:0;clip-path:inset(100% 0 0 0)}
+}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-cell[data-attiva] .fc-charge-raster{--low:.10;--high:.66;animation:fc-flux 3.2s var(--offset,0s) ease-in-out infinite}
+.fc-cell-crediti,.fc-surge-crediti{filter:saturate(1.25) contrast(1.1)}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:fc-innesto-corrente .84s ease-out both}
+@keyframes fc-innesto-corrente{
+ 0%{opacity:0;clip-path:inset(86% 0 0 0)}
+ 30%{opacity:1;clip-path:inset(0)}
+ 100%{opacity:0;clip-path:inset(0)}
 }
 .fc-room:not([data-alimentata]) .fc-charge-raster{animation-play-state:paused!important}
 .fc-prop[data-inserzione]{animation:fc-innesto-modulo .30s cubic-bezier(.30,.5,.28,1) both}
@@ -68,32 +73,17 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  72%{opacity:1;transform:translate(-50%,-100%);filter:brightness(1.16)}
  to{opacity:1;transform:translate(-50%,-100%);filter:none}
 }
-@media(prefers-reduced-motion:reduce){.fc-prop[data-inserzione]{animation:none!important}}
-
-/* Extra depth: soft reflections authored as Fulmine raster patches.
-   CSS fits and moves the pixels on physical zones; it never redraws the room. */
-.fc-reflect{z-index:0;pointer-events:none}
-.fc-reflect .fc-charge-raster{object-fit:fill;will-change:opacity,transform}
-.fc-reflect.fc-amber .fc-charge-raster{filter:sepia(1) saturate(1.7) hue-rotate(354deg)}
-.fc-reflect-soffitto .fc-charge-raster{transform-origin:50% 11%}
-.fc-reflect-laterale .fc-charge-raster{transform-origin:50% 23%}
-.fc-reflect-corrente{clip-path:polygon(25% 1%,68% 0,87% 33%,77% 67%,66% 100%,22% 100%,13% 73%,27% 48%)}
-.fc-reflect-corrente .fc-charge-raster{height:60%;width:122%;object-fit:fill;transform-origin:50% 8%}
-.fc-reflect-riga .fc-charge-raster{transform-origin:50% 12%}
-.fc-reflect-pavimento .fc-charge-raster{transform-origin:50% 20%;filter:blur(4px)}
-.fc-reflect-pavimento.fc-amber .fc-charge-raster{filter:sepia(1) saturate(1.7) hue-rotate(354deg) blur(4px)}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-soffitto .fc-charge-raster{animation:fc-roof-wave 4.7s var(--delay,0s) ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-laterale .fc-charge-raster{animation:fc-wall-sweep 4.1s var(--delay,0s) ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-macchina .fc-charge-raster{animation:fc-machine-spill 3.6s var(--delay,0s) ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-corrente .fc-charge-raster{animation:fc-curved-current 3.4s var(--delay,0s) linear infinite both}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-riga .fc-charge-raster{animation:fc-bus 3.9s var(--delay,0s) ease-in-out infinite alternate}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-pavimento .fc-charge-raster{animation:fc-floor-bloom 5.2s var(--delay,0s) ease-in-out infinite alternate}
-@keyframes fc-roof-wave{0%{opacity:.17;transform:translate(-5%,-3%) scale(.91,.92)}100%{opacity:.48;transform:translate(4%,9%) scale(1.08,1.04)}}
-@keyframes fc-wall-sweep{0%{opacity:.15;transform:translate(-6%,-21%) scale(.92,.9)}100%{opacity:.60;transform:translate(5%,11%) scale(1.09,1.17)}}
-@keyframes fc-machine-spill{0%{opacity:.20;transform:translate(-10%,0) scale(.91,.88)}100%{opacity:.61;transform:translate(5%,4%) scale(1.06,1.12)}}
-@keyframes fc-curved-current{0%{opacity:.12;transform:translate(-7%,-24%) rotate(71deg) scale(.91,.69)}36%{opacity:.81;transform:translate(-3%,26%) rotate(69deg) scale(.90,.77)}71%{opacity:.57;transform:translate(-11%,63%) rotate(81deg) scale(.84,.80)}100%{opacity:.08;transform:translate(-7%,98%) rotate(81deg) scale(.62,.67)}}
-@keyframes fc-bus{0%{opacity:.11;transform:translate(-10%,-9%) scale(.89,.81)}100%{opacity:.67;transform:translate(11%,7%) scale(1.04,1.10)}}
-@keyframes fc-floor-bloom{0%{opacity:.11;transform:translate(-7%,-4%) scale(.96,.72)}100%{opacity:.35;transform:translate(9%,8%) scale(1.11,.96)}}
 @media(prefers-reduced-motion:reduce){
- .fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect .fc-charge-raster{animation:none!important;opacity:.24}
+ .fc-room[open] .fc-pane[aria-hidden=false] :is(.fc-reflect,.fc-feed[data-attiva],.fc-cell[data-attiva]) .fc-charge-raster{animation:none!important;opacity:.29}
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:none!important;opacity:.44}
+ .fc-prop[data-inserzione]{animation:none!important}
+}
+.fc-vetro{z-index:1}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-a .fc-charge-raster{animation:fc-ramo-a 4.8s linear infinite}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-b .fc-charge-raster{animation:fc-ramo-b 4.8s linear infinite}
+@keyframes fc-ramo-a{0%,9%,66%,100%{opacity:0}22%{opacity:.83}34%{opacity:.59}}
+@keyframes fc-ramo-b{0%,39%,96%,100%{opacity:0}57%{opacity:.79}72%{opacity:.49}}
+@media(prefers-reduced-motion:reduce){
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-a .fc-charge-raster{animation:none!important;opacity:.24}
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-b .fc-charge-raster{animation:none!important;opacity:0}
 }

@@ -21,9 +21,9 @@ export function compileOrbit(jsx,bowl){
 export async function nativeOrbit(canvas,base){
  const pull=async file=>{const im=new Image();im.src=new URL(file,base).href;await im.decode();return im;};
  const [seats,edge,rail,floor,...gates]=await Promise.all(
-  ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'].map(pull)
+  ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','arena-boss.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'].map(pull)
  );
- return renderer(canvas,[seats,edge,rail,null,null],floor,['facile','media','difficile'],{},gates);
+ return renderer(canvas,[seats,edge,rail,null,null],floor,['boss','facile','media','difficile'],{},gates);
 }
 `;
 }
@@ -77,7 +77,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const home=resolve(process.argv[3]||'.','src/overhaul');
  const [jsx,bowl]=await Promise.all(['ArenaOrbit.jsx','arenaBowl.js'].map(name=>readFile(join(home,name),'utf8')));
  await writeFile(join(room,'orbit.js'),compileOrbit(jsx,bowl));
- for(const name of ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','cielo.webp','volta.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'])
+ for(const name of ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','cielo.webp','volta.webp','arena-boss.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'])
   await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
  await Promise.all(fileNames.map((name,i)=>writeFile(join(town,name),[next.html,next.source,next.sound][i])));
  console.log('Fulmine stage: Arena di Voltillery con proiezione ArenaOrbit, boss canonico e tre ingressi dopo il restauro. Nessuna nuova ricompensa.');
