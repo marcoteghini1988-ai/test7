@@ -48,7 +48,7 @@ const B={
  arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Qui ti attende Soreno Nerqavol. In collaudo puoi visitare senza duellare.'}
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
-const dialoghi=window.FulmineDialoghi;
+const dialoghi=window.FulmineDialoghi,vol=window.VolteraEconomia;
 const ponte=window.CampagnaPonte;let sessionBossReward=false;
 function economiaFulmine(){
  const balance={get:()=>stato.crediti,set:v=>{stato.crediti=v}};
@@ -203,7 +203,7 @@ function entraArenaFulmine(){
  if(dialoghi){
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
-   progress:()=>({crossCity:false,tryout:false,dialogueTour:true,won:0,bossDefeated:dialoghi.after(),restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:[]}),
+   progress:()=>({crossCity:false,tryout:false,dialogueTour:true,won:0,bossDefeated:dialoghi.after()||vol.snapshot()?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:[]}),
    challenge:()=>{},onClose:()=>{scegli('arena');jade.focus();}
   });
  }
@@ -220,7 +220,8 @@ function entraArenaFulmine(){
  return window.FulmineArena.open({progress,challenge:id=>ponte?.challenge(id),trial:id=>parent.postMessage({type:'campagna2040:prova-arena-fulmine',opponent:id},location.origin),onClose:()=>{scegli('arena');jade.focus();}});
 }
 function apriInternoDialoghi(id){
- const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>eco.status().level>0,claimFourth:()=>eco.market.creditStageFourth(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
+ if(!vol.snapshot()?.restored.includes(id)&&!['arena','torre'].includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
+ const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({plant:eco.plant,treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>vol.snapshot()?.restored.includes('centrale')===true,claimFourth:()=>eco.market.creditStageFourth(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
  return dialoghi?dialoghi.enter(id,open):open();
 }
 function entraMercato(){
@@ -327,7 +328,31 @@ window.addEventListener('resize',allineaAzioni,{passive:true});
 document.addEventListener('fullscreenchange',allineaAzioni);
 if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
 function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
-function render(){
+const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fulmine insufficiente.',slots:'Sono già attivi due restauri.',boss:'Prima supera Soreno nella simulazione.',already:'Restauro già avviato o completato.',prisms:'Prismi insufficienti.',quote:'Il preventivo è cambiato. Aprilo di nuovo.',storage:'Salvataggio non disponibile.'};
+ const timerVoltera=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,s=sec%60;return (h?h+' h ':'')+m+' min '+String(s).padStart(2,'0')+' s';};
+ function rushVoltera(id){
+  const q=vol.quote(id);if(!q.ok){jade.notice(reasonsVoltera[q.reason]||'Restauro già concluso.');return;}
+  if(!dialoghi?.rush){jade.notice('Preventivo: '+q.cost+' Prismi. Riapri il pannello per confermare.');return;}
+  return dialoghi.rush(B[id].nome,q,()=>{const r=vol.finish(id,q.cost);
+   if(!r.ok)jade.notice(reasonsVoltera[r.reason]||'Operazione non disponibile.');
+   jade.focus();return r;
+  });
+ }
+ let previousVoltera=null;
+ function applyVoltera(){
+  const s=vol.snapshot();if(!s)return;
+  const old=previousVoltera;previousVoltera=s;
+  stato.riparati=new Set(s.restored);
+  if(s.restored.includes('centrale')&&!eco.status().level)eco.activate(s.restoredAt?.centrale);
+  if(s.restored.includes('shop')&&!eco.market.isRestored())eco.market.restore();
+  if(s.restored.includes('hangar')&&!eco.workshop.isRestored())eco.workshop.restore();
+  stato.boss=s.boss===true;stato.wins=new Set(Object.keys(s.wins).map(k=>R.incontri[Number(k)-1]).filter(Boolean));
+  if(!old||old.boss!==s.boss||old.restored.includes('arena')!==s.restored.includes('arena'))app.dispatchEvent(new Event('fulmine:arena-progress'));
+ }
+ let redrawingVoltera=false;
+ function redrawVoltera(){if(redrawingVoltera)return;redrawingVoltera=true;try{render();}finally{redrawingVoltera=false;}}
+ function render(){
+  applyVoltera();
  const risorse=eco.status();q('#economia-dati').hidden=true;
  scalaCentrale.hidden=true; // Deposits have independent progression inside the staged Centrale.
  riservaCentrale.hidden=scalaCentrale.hidden;
@@ -337,7 +362,7 @@ function render(){
  mira.hidden=scene!=='binocolo';app.dataset.interno=scene==='dettaglio'?(detail||''):'';
  app.dataset.torreIntegra=String(stato.riparati.has('torre'));
  app.dataset.centraleAttiva=String(stato.riparati.has('centrale'));
- q('#nome-scena').textContent=scene==='home'?'Home':'Città Fulmine';
+ q('#nome-scena').textContent=scene==='home'?'Home':'Voltèra';
  q('#occhiello-scena').textContent=scene==='home'?'CAMPAGNA 2040 · MAPPA':'CAMPAGNA 2040 · TERRITORIO 01';
  q('#apri-home').hidden=scene!=='citta';
  q('#hud-crediti').hidden=scene==='home';
@@ -390,40 +415,33 @@ function render(){
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
-  if(central||sel==='torre'||(sel==='arena'&&(!locked||window.__eclissiStageStorage===true))||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
+  if(done||sel==='arena'||sel==='torre'){
    buttons.push({kind:'enter',fire:()=>apriInternoDialoghi(sel)});
   }
-  if(!done&&(stato.boss||(sel==='arena'&&dialoghi?.after())||(sel!=='arena'&&officinaStage?.staged))){
-   buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:!officinaStage?.staged&&stato.crediti<R.costo,fire:()=>{
-    const id=sel;
-    if(!R.ripara(stato,id,officinaStage?.staged===true))return;
-    const saved=id==='centrale'?eco.activate().ok:id==='shop'?eco.market.restore():id==='hangar'?eco.workshop.restore():true;
-    if(!saved){
-     stato.riparati.delete(id);if(!officinaStage?.staged)stato.crediti+=R.costo;
-     render();jade.notice('Impossibile salvare il restauro. Nessun credito speso.');jade.focus();return;
-    }
-    if(id==='arena')conservaArenaRipristinata();render();suonaEdificio(id,true);jade.focus();
-   }});
-  }
+  const id=sel, w=vol.snapshot();
+  const job=w?.pending[id], spec=vol.builds[id];
+  const info=!w?'Salvataggio non disponibile':job?'Restauro in corso · '+timerVoltera(job.due-w.now):done?'Restaurato':
+    id==='arena'&&!w.boss?'Prima supera Soreno nella simulazione.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri';
+  if(job)buttons.push({kind:'upgrade',caption:'Completa prima',fire:()=>rushVoltera(id)});
+  else if(w&&!done)buttons.push({kind:central?'rebuild':'restore',caption:central?'Ricostruisci':'Restaura',fire:()=>{
+   const result=vol.start(id);if(!result.ok)jade.notice(reasonsVoltera[result.reason]||'Restauro non disponibile.');
+   jade.focus();
+  }});
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
     restored:done,entryNote:locked?words.locked:Jade.words(CityJade.lang).restore,
     level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
-    status:locked?words.locked:!done&&!stato.boss&&!officinaStage?.staged?words.boss:!done&&!officinaStage?.staged&&stato.crediti<R.costo?words.low:''});
+    status:info});
  }
  allineaAzioni();
 }
 render();
 dialoghi?.mount({app,people,select:scegli});
-setInterval(aggiornaEconomia,1000);
+window.addEventListener('voltera:economia',()=>queueMicrotask(redrawVoltera));
+setInterval(()=>{aggiornaEconomia();const s=vol.snapshot();if(scene==='citta'&&s?.pending[sel])redrawVoltera();},1000);
 if(ponte?.active){
  q('#azzera').hidden=true;
  ponte.subscribe(snapshot=>{
-  stato.wins=new Set(snapshot.won.map(id=>R.incontri[id-1]));
-  stato.boss=snapshot.bossDefeated;
-  caricaArenaRipristinata();
-  app.dispatchEvent(new Event('fulmine:arena-progress'));
-  if(stato.boss&&!sessionBossReward){sessionBossReward=true;eco.credit(R.premio+R.bonusCollaudo);}
-  render();
+  redrawVoltera();
  });
 }
 })();

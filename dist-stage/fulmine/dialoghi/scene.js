@@ -22,16 +22,16 @@ const cast=Object.freeze({
  3:{ask:'Non trattengo nessuno per strada. Ma se sei venuto a mettermi alla prova, apri il mazzo.',after:'Non parlavo sul serio, là sulla scalinata. Una partita adesso? Stavolta decido io come giocare.'},
 });
 let city,roster,navigate,openVignette,bar,after=false;
-const guide='Ren · Abitante di Fulmine';
+const guide='Ren · Abitante di Voltèra';
 const start='Da quando Soreno Nerqavol si è impadronito della macchina madre, non ha più smesso di piovere. Prima è saltata la corrente. Poi sono venuti giù i tetti. Quelli di Soreno adesso presidiano gli edifici. Se sei qui per riprendere la macchina, aiutaci. Da soli non riusciamo nemmeno a rientrare.';
 const end='Aspetta. Senti? Non piove più. La macchina teneva sotto il comando di Soreno anche i nostri vicini. Ora sono tornati in sé. Le macerie invece sono ancora lì. Il resto tocca a noi.';
 const art=(tipo,i)=>new URL(i===undefined?'ritratto-guida.webp':tipo+'-'+String(i+1).padStart(2,'0')+'.webp',base).href;
 const node=(tag,css,value)=>{const a=document.createElement(tag);if(css)a.className=css;if(value)a.textContent=value;return a;};
 function action(label,fn,css=''){const b=node('button','jade-key '+css,label);b.type='button';b.onclick=fn;return b;}
-function speak({name,text,title='Città Fulmine',i,actions=[],close='Chiudi',onClose}){
+function speak({name,text,title='Voltèra',i,actions=[],close='Chiudi',onClose,rows=[],tool=false}){
  if(openVignette?.open)return;
  const from=document.activeElement;
- const d=node('dialog','fd-vignetta');d.id='fulmine-vignetta';d.setAttribute('aria-labelledby','fd-voice');d.setAttribute('aria-describedby','fd-quote');
+ const d=node('dialog','fd-vignetta');d.id='fulmine-vignetta';if(tool)d.dataset.strumento='';d.setAttribute('aria-labelledby','fd-voice');d.setAttribute('aria-describedby','fd-quote');
  const frame=node('section','fd-foglio'), data=node('div','fd-copy'), portrait=node('img','fd-portrait');
  portrait.src=art('ritratto',i);portrait.alt='';portrait.draggable=false;
  const who=node('h2','',name);who.id='fd-voice';
@@ -40,16 +40,42 @@ function speak({name,text,title='Città Fulmine',i,actions=[],close='Chiudi',onC
  function done(run){if(d.open)d.close();d.remove();openVignette=null;onClose?.();if(run)run();else if(from instanceof HTMLElement&&from.isConnected)from.focus({preventScroll:true});}
  for(const a of actions)controls.append(action(a.label,()=>done(a.run),a.secondary?'fd-secondaria':''));
  controls.append(action(close,()=>done(),actions.length?'fd-secondaria':''));
- data.append(node('p','fd-capitolo',title),who,quote,controls);frame.append(portrait,data);d.append(frame);
+ data.append(node('p','fd-capitolo',title),who,quote);
+ if(rows.length){
+  const wallet=node('dl','vt-risorse');
+  for(const [label,value] of rows){const row=node('div','');row.append(node('dt','',label),node('dd','',value));wallet.append(row);}
+  data.append(wallet);
+ }
+ data.append(controls);if(!tool)frame.append(portrait);frame.append(data);d.append(frame);
  d.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();done();});
  d.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
  document.body.append(d);openVignette=d;d.showModal();
 }
+const vt=()=>window.VolteraEconomia;
+const fmt=n=>new Intl.NumberFormat('it-IT').format(n);
 function talk(i){
  const p=cast[i];if(!p)return;
- speak({name:roster[i][0],text:after?p.after:p.ask,title:after?'Abitante · Dopo Soreno':'Sfidante · Prima di Soreno',i,actions:[
-  {label:'Sfida',run:()=>speak({name:roster[i][0],i,title:'Collaudo senza duelli',text:after?'Qui stai provando i dialoghi. Nel gioco potrai guadagnare le stelle e i premi mancanti. Raggiunte le tre stelle, potrai rigiocare senza premi.':'Qui stai provando i dialoghi. Il pulsante non avvia una battaglia.'})}
- ]});
+ speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:p.ask,title:'',i,
+  actions:[{label:'Sfida',run:()=>matchPreview(i)}]});
+}
+function matchPreview(i){
+ const recorded=vt()?.snapshot()?.wins?.[i+1]?.stars||0;
+ speak({name:roster[i][0],i,title:'Esito di prova',text:recorded?'Stelle ottenute: '+recorded+'/3. Scegli un esito senza giocare il duello.':'Scegli un esito per provare le ricompense, senza giocare il duello.',
+ actions:[1,2,3].map(n=>({label:n===1?'1 stella':n+' stelle',secondary:n<3,run:()=>settlePreview(i,n)}))});
+}
+function settlePreview(i,stars){
+ const res=vt()?.simulate(i+1,stars),r=res?.reward;
+ const parts=[];
+ if(r?.normal)parts.push('+'+r.normal+' Crediti normali');
+ if(r?.fragment)parts.push('Frammento Fulmine '+r.fragment);
+ if(r?.prisms)parts.push('+'+r.prisms+' Prismi');
+ if(r?.card)parts.push('Carta Comune dal mazzo dello sfidante. Controlla la collezione.');
+ speak({name:roster[i][0],i,title:'Risultato',text:parts.length?parts.join(' · '):res?.ok?'Nessun nuovo premio. Le ricompense già ricevute non si ripetono.':'Non ho potuto registrare l’esito.'});
+}
+function rush(id,quote,onConfirm){
+ const label={centrale:'Centrale',shop:'Shop',hangar:'Officina',serrature:'Edificio delle serrature',recupero:'Stanza delle decisioni',torre:'Torre',arena:'Arena'}[id]||id;
+ speak({name:label,title:'',tool:true,text:'Usa '+quote.cost+' '+(quote.cost===1?'Prisma':'Prismi')+' per completare subito il restauro.',
+  actions:[{label:'Conferma',run:onConfirm}]});
 }
 function deny(id,visit){
  const p=lines[id];if(!p||after)return false;
@@ -70,7 +96,7 @@ function enter(id,open){
 function phase(next){
  const changed=after!==next;
  after=next;city.dataset.dialoghi=next?'dopo':'prima';city.dispatchEvent(new Event('fulmine:arena-progress'));
- bar.querySelector('[data-fd-phase]').textContent=next?'Dopo Soreno':'Prima di Soreno';
+ bar.dataset.fase=next?'dopo':'prima';
  const rosterTitle=city.querySelector('#titolo-sfidanti');
  if(rosterTitle)rosterTitle.textContent=next?'Abitanti':'Sfidanti';
  const rosterButton=city.querySelector('#apri-sfidanti');
@@ -84,21 +110,48 @@ function phase(next){
  if(changed)navigate(null);
  if(changed&&next)speak({name:guide,title:'Dopo Soreno',text:end,close:'Torna in città'});
 }
+function dotazioni(){
+ const r=vt()?.snapshot(), pools=window.CampagnaEconomia?.snapshots?.({official:true})||[];
+ let kit={};try{kit=JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2')||'{}')||{};}catch{}
+ const f=pools.find(x=>x.element==='Fulmine');
+ const rows=[
+  ['Crediti normali',fmt(r?.normal??0)+' / '+fmt(r?.normalCapacity??20000)],
+  ['Prismi',fmt(r?.prisms??0)],
+  ['Materiali da costruzione',fmt(kit.buildingMaterials??0)],
+  ['Minerale',fmt(kit.minerals??0)],
+  ...pools.flatMap(p=>[
+   ['Crediti '+p.element,fmt(p.marketCredits||0)+' / '+fmt(p.marketCapacity||0)],
+   ['Energia '+p.element,fmt(p.element==='Fulmine'?(r?.energy??p.energy??0):(p.energy||0))+' / '+fmt(p.capacity||0)]
+  ])
+ ];
+ if(!f)rows.push(['Crediti Fulmine','0'],['Energia Fulmine',fmt(r?.energy??0)]);
+ speak({name:'Dotazioni',title:'Risorse',text:'',tool:true,rows});
+}
 function settings(){
- speak({name:'Città Fulmine',title:'Collaudo dei dialoghi',text:'Scegli un momento della storia. Il cambio non vale come vittoria e non cambia i premi o i restauri.',actions:[
+ speak({name:'Voltèra',title:'',text:'',tool:true,actions:[
+  {label:'Dotazioni',run:dotazioni},
+  {label:'Incontri',run:()=>city.querySelector('#registro-sfidanti')?.showModal(),secondary:true},
   {label:'Prima di Soreno',run:()=>phase(false),secondary:!after},
   {label:'Dopo Soreno',run:()=>phase(true),secondary:after},
+  {label:'Esito di Soreno',secondary:true,run:()=>{
+    const r=vt()?.simulate('boss',3);
+    if(r?.ok){if(after)speak({name:'Soreno Nerqavol',title:'Esito di prova',text:'La simulazione ha sbloccato il restauro dell’Arena.',tool:true});else phase(true);}
+    else speak({name:'Soreno Nerqavol',title:'Esito di prova',text:'Prima registra una vittoria per ogni sfidante.',tool:true});
+  }},
+  {label:'Tempo di prova',secondary:true,run:()=>speak({name:'Tempo di prova',title:'',text:'Fai trascorrere il tempo del gioco per collaudare restauri e produzione. Non spendi risorse.',tool:true,actions:[30,60,180,360,720].map(m=>({label:m>=60?'+'+(m/60)+' h':'+30 min',run:()=>vt()?.advance(m)}))})},
   {label:'Rivedi introduzioni',secondary:true,run:()=>{seen=fresh();try{localStorage.removeItem(key);}catch{}if(!after)arrival();}},
  ]});
 }
-function arrival(){if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Città Fulmine',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
+function arrival(){if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
 function mount({app,people,select}){
  city=app;roster=people;navigate=select;
  city.dataset.dialoghi='prima';
  bar=node('div','fd-stage');
- const switcher=action('',settings),label=node('span','','Prima di Soreno');label.dataset.fdPhase='';
- switcher.append(node('small','','COLLAUDO'),label);switcher.setAttribute('aria-haspopup','dialog');bar.append(switcher);city.append(bar);
+ const switcher=action('',settings);switcher.innerHTML="<svg aria-hidden=\"true\" viewBox=\"-17 -15 34 30\"><g stroke-linecap=\"round\">\n <path d=\"M-13 9h26M-11-9h22\" stroke=\"#8f693e\" stroke-width=\"1\" /><path d=\"M-11-11h22M-12 11h24\" stroke=\"#eaca92\" stroke-width=\".68\" />\n <path d=\"M-8-8V8M0-8V8M8-8V8\" stroke=\"#392c22\" stroke-width=\"2.5\" />\n <path d=\"M-8-8V8M0-8V8M8-8V8\" stroke=\"#eaca92\" stroke-width=\".85\" />\n <path d=\"m-11-4 3-2 3 2v3l-3 2-3-2zm8 7 3-2 3 2v3l-3 2-3-2zm8-8 3-2 3 2v3l-3 2-3-2z\" fill=\"#eaca92\" stroke=\"#ffe0a3\" stroke-width=\".45\" />\n <path d=\"M-9-3h2m6 8h2m6-9h2\" stroke=\"#583f2a\" stroke-width=\".75\" />\n <path d=\"m-15 0 2-2 2 2-2 2zm26 0 2-2 2 2-2 2z\" fill=\"#74b9aa\" stroke=\"#d0bb89\" stroke-width=\".45\" />\n</g></svg>";
+ switcher.setAttribute('aria-haspopup','dialog');switcher.setAttribute('aria-label','Opzioni di prova');
+ bar.append(switcher);city.append(bar);
+ if(vt()?.snapshot()?.boss){after=true;phase(true);}
  requestAnimationFrame(arrival);
 }
-window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,after:()=>after});
+window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,rush,after:()=>after});
 })();

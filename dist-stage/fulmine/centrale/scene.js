@@ -5,7 +5,6 @@ const rooms=[
  {id:'crediti',title:'Deposito dei crediti',description:'Crediti Fulmine per gli acquisti nello Shop locale.'},
  {id:'risorsa',title:'Deposito della risorsa',description:'Risorsa Fulmine separata dai crediti dello Shop.'},
 ];
-const levels=[0,0];             // Visual proof only, never persisted to the economy.
 const placements={
  crediti:[[.199,.715,.149,.182],[.402,.715,.149,.182],[.602,.715,.149,.182],[.806,.715,.149,.182]],
  risorsa:[[.183,.622,.132,.170],[.395,.622,.132,.170],[.609,.622,.132,.170],[.823,.622,.132,.170]],
@@ -26,7 +25,7 @@ function plantAudio(el){
  let ctx,master,bed,dead=false,revision=0,timer=0,currentPane=null,crack=null,quietIndex=0,quietDue=0,effectsEnabled=false;
  const visible=()=>!dead&&el.open&&!document.hidden&&root.dataset.presente!=='false';
  // Same origin and same preference as the official Settings > Sound Effects.
- const alive=()=>visible()&&effectsEnabled;
+ const alive=()=>visible()&&effectsEnabled&&el.dataset.produzione==='attiva';
  function readGlobalPreference(){
   try{return localStorage.getItem(sfxPreference)!=='true';}catch{return true;}
  }
@@ -186,8 +185,8 @@ function silenceCity(on){
  if(on)root.dataset.centraleInterno='aperto';else delete root.dataset.centraleInterno;
  root.dispatchEvent(new Event('fulmine:presenza'));
 }
-function open({onClose,treasureTotals}={}){
- if(session?.isConnected)return false;
+function open({onClose,treasureTotals,plant}={}){
+ if(session?.isConnected||!plant?.status)return false;
  const el=label(create('dialog','fc-room'),'Centrale di Fulmine');
  const world=create('div','fc-world'), plate=create('div','fc-plate');world.append(plate);el.append(world);
  const header=create('div','fc-title'), kicker=create('p','fc-kicker'), heading=create('h2','fc-heading');
@@ -215,35 +214,61 @@ function open({onClose,treasureTotals}={}){
   const effects=activityArt(id,pane);
   const control=create('div','fc-control');
   const current=create('p','fc-current'), command=makeButton('fc-command jade-key up','Migliora il deposito');
-  command.textContent='Migliora il deposito';control.append(current,command);pane.append(control);plate.append(pane);
-  return {pane,props,effects,current,command};
+
+  const quote=create('p','fc-quote'),speed=makeButton('fc-command jade-key up fc-speed','Accelera'),issue=create('p','fc-issue');
+  issue.setAttribute('role','status');
+  command.textContent='Migliora il deposito';control.append(current,quote,command,speed,issue);pane.append(control);plate.append(pane);
+  return {pane,props,effects,current,command,quote,speed,issue};
  });
  let active=0,ended=false,drag=null,mutedClickUntil=0, transition=null,busy=[null,null];
  const audio=plantAudio(el);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const setStatus=(s)=>{status.textContent=s;};
+ const levelsSeen=[null,null];
+ const timeLabel=ms=>{
+  const seconds=Math.ceil(ms/1000);return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ };
+ const msg={
+  inactive:'La Centrale comincia a produrre dopo la ricostruzione.',
+  credits:'Non hai abbastanza Crediti Fulmine.',
+  prisms:'Non hai abbastanza Prismi.',
+  'in-progress':'Il miglioramento è già in corso.',
+  storage:'Non è stato possibile salvare. Riprova.',
+ };
  function render(){
-  const {id,title,description}=rooms[active];
-  el.dataset.deposit=id;heading.textContent=title;
-  panes.forEach(({pane,props,effects,current,command},i)=>{
-   const level=levels[i], opened=i===active;pane.inert=!opened;pane.setAttribute('aria-hidden',String(!opened));
-   pane.dataset.miglioramento=String(level);
+  const {id,title,description}=rooms[active],snapshot=plant.status(),on=snapshot.active;
+  el.dataset.deposit=id;el.dataset.produzione=on?'attiva':'ferma';heading.textContent=title;
+  panes.forEach(({pane,props,effects,current,command,quote,speed},i)=>{
+   const key=rooms[i].id,deposit=snapshot.deposits[key], level=deposit.level, opened=i===active;
+   pane.inert=!opened;pane.setAttribute('aria-hidden',String(!opened));
+   pane.dataset.miglioramento=String(level);pane.toggleAttribute('data-in-lavorazione',deposit.remaining>0);
+   if(levelsSeen[i]!==null&&level>levelsSeen[i]){
+    const token={timer:null,target:level};busy[i]=token;
+    if(opened){void audio.upgrade();setStatus(rooms[i].title+': miglioramento completato.');}
+    token.timer=setTimeout(()=>{if(!ended&&busy[i]===token){busy[i]=null;render();}},reduced?90:1130);
+   }
+   levelsSeen[i]=level;
    pane.toggleAttribute('data-caricamento',busy[i]?.target===level);
    props.forEach((img,j)=>{
-    img.toggleAttribute('data-attiva',level>=j);
+    img.toggleAttribute('data-attiva',on&&level>=j);
     img.toggleAttribute('data-inserzione',busy[i]?.target===j&&level===j);
    });
    effects.forEach(({feed,cell,surge},j)=>{
-    feed.toggleAttribute('data-attiva',level>=j);cell.toggleAttribute('data-attiva',level>=j);
+    feed.toggleAttribute('data-attiva',on&&level>=j);cell.toggleAttribute('data-attiva',on&&level>=j);
     surge.toggleAttribute('data-innesto',busy[i]?.target===j&&level===j);
    });
-   const baseStatus=level?'Miglioramento '+level+' di 3':'Impianto base';
-   const bonus=treasureTotals?.();
-   const amount=i===0?bonus?.earnedCredits:bonus?.earnedResource;
-   current.textContent=baseStatus+(amount?' · '+amount+(i===0?' crediti dei bauli disponibili':' energia Fulmine dai bauli'):'');
-   command.textContent=level<3?'Migliora il deposito':'Rivedi dall’inizio';
-   command.setAttribute('aria-label',level<3?'Prova il miglioramento '+(level+1)+' di 3, '+rooms[i].title.toLowerCase():'Rivedi dall’inizio, '+rooms[i].title.toLowerCase());
-   command.setAttribute('aria-disabled',String(!!busy[i]));arrows[i].hidden=opened;
+   const unit=i===0?'Crediti Fulmine':'Energia Fulmine';
+   current.textContent=on?unit+' '+deposit.balance+'/'+deposit.capacity+' · +'+deposit.rate+'/ora':'Centrale non ancora ripristinata';
+   const working=deposit.remaining>0,finished=level>=3;
+   quote.textContent=!on?'Produzione ferma.':working?'Miglioramento '+(level+1)+' di 3 · '+timeLabel(deposit.remaining):finished?'Deposito al massimo':'Miglioramento '+(level+1)+' di 3 · '+deposit.nextCost+' Crediti Fulmine · '+deposit.nextMinutes+' min';
+   command.hidden=!on||working||finished;
+   speed.hidden=!on||!working;
+   command.textContent='Migliora il deposito';
+   speed.textContent='Accelera · '+deposit.prisms+(deposit.prisms===1?' Prisma':' Prismi');
+   command.setAttribute('aria-disabled',String(snapshot.credits<deposit.nextCost));
+   command.setAttribute('aria-label','Migliora '+rooms[i].title.toLowerCase()+' per '+deposit.nextCost+' Crediti Fulmine');
+   speed.setAttribute('aria-label',speed.textContent);
+   arrows[i].hidden=opened;
   });
   return description;
  }
@@ -252,25 +277,24 @@ function open({onClose,treasureTotals}={}){
   clearTimeout(transition);el.dataset.transizione=i>active?'destra':'sinistra';active=i;
   setStatus(rooms[i].title+'. '+render());
   transition=setTimeout(()=>delete el.dataset.transizione,reduced?0:340);
-  if(focus)panes[i].command.focus({preventScroll:true});
- }
- panes.forEach(({command},i)=>command.addEventListener('click',async()=>{
-  if(ended||i!==active||busy[i]||performance.now()<mutedClickUntil)return;
-  const level=levels[i];
-  if(level===3){levels[i]=0;render();setStatus(rooms[i].title+': tornato alla configurazione base nella prova.');return;}
-  const token={timer:null,target:level+1};busy[i]=token;render();
-  const im=preload.get('modulo-'+rooms[i].id);
-  try{await im.decode();}catch{
-   if(ended||busy[i]!==token)return;
-   busy[i]=null;render();setStatus('L’illustrazione non è disponibile. Riprova.');return;
+  if(focus){
+   const {command,speed}=panes[i];(command.hidden?(speed.hidden?exit:speed):command).focus({preventScroll:true});
   }
-  if(ended||busy[i]!==token)return;
-  levels[i]=level+1;render();void audio.upgrade();
-  setStatus(rooms[i].title+', miglioramento '+(level+1)+' di 3. Nessun credito o risorsa è stato modificato.');
-  token.timer=setTimeout(()=>{
-   if(ended||busy[i]!==token)return;busy[i]=null;render();
-  },reduced?90:1130);
- }));
+ }
+ panes.forEach(({command,speed,issue},i)=>{
+  let messageTimer;
+  const action=(operation)=>()=>{
+   if(ended||i!==active||performance.now()<mutedClickUntil)return;
+   const result=plant[operation](rooms[i].id);
+   clearTimeout(messageTimer);
+   issue.textContent=result.ok?'':(msg[result.reason]??'Azione non disponibile.');
+   if(result.ok)setStatus(operation==='start'?'Miglioramento iniziato.':'Miglioramento completato.');
+   render();
+   if(result.ok)(operation==='start'?speed:exit).focus({preventScroll:true});
+   else messageTimer=setTimeout(()=>issue.textContent='',4000);
+  };
+  command.addEventListener('click',action('start'));speed.addEventListener('click',action('speed'));
+ });
  el.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||e.target.closest('.fc-return,.fc-way'))return;
   mutedClickUntil=0;drag={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -291,11 +315,11 @@ function open({onClose,treasureTotals}={}){
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
  el.addEventListener('close',()=>{
-  if(ended)return;ended=true;clearTimeout(transition);
+  if(ended)return;ended=true;clearTimeout(transition);clearInterval(poll);
   for(const entry of busy)if(entry)clearTimeout(entry.timer);
   audio.close();session=null;el.remove();silenceCity(false);onClose?.();
  },{once:true});
- setStatus(render());session=el;document.body.append(el);el.showModal();silenceCity(true);void audio.sync();exit.focus({preventScroll:true});
+ setStatus(render());const poll=setInterval(render,1000);session=el;document.body.append(el);el.showModal();silenceCity(true);void audio.sync();exit.focus({preventScroll:true});
  return true;
 }
 window.FulmineCentrale=Object.freeze({open});

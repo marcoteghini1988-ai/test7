@@ -821,7 +821,7 @@ function panel(app,plate,refresh){
   controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
    upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
-  const right=atMax?words.max:t.upgrade;
+  const right=atMax?words.max:(upgrade?.caption||t.upgrade);
   enter.querySelector('b').textContent=t.enter;
   up.querySelector('i').textContent=right;
   up.setAttribute('aria-label',right+(upgrade?.cost==null?'':' · '+upgrade.cost+' '+t.credits));

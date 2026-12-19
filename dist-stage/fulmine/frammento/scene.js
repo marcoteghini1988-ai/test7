@@ -40,6 +40,7 @@ const doorSvg='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g 
 const arrowSvg=dir=>'<svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="'+(dir<0?'M12 3L4 12l8 9':'M4 3l8 9-8 9')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 let session=null;
 function open({onClose,centralOnline,claimFourth}={}){
+ const ownFragment=i=>i===2?hasFragment():window.VolteraEconomia.snapshot()?.fragments.includes(i+2);
  const hasFragment=()=>{try{return localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{return false;}};
  const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
@@ -94,7 +95,7 @@ function open({onClose,centralOnline,claimFourth}={}){
   const seat=makeButton('f1-object f1-alloggio','Alloggio del frammento');position(seat,g.socket);
   seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
   const piece=makeButton('f1-object f1-frammento','Frammento di Fulmine. Trascina fino all’alloggio o seleziona per collocarlo.');
-  position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(spec.index===2&&!hasFragment())piece.hidden=true;
+  position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(!ownFragment(spec.index))piece.hidden=true;
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
   let state='inizio',held=null,armed=false,blockClickUntil=0,display=null;
@@ -135,7 +136,7 @@ function open({onClose,centralOnline,claimFourth}={}){
   piece.addEventListener('pointerup',e=>drop(e,false));
   for(const name of ['pointercancel','lostpointercapture'])piece.addEventListener(name,e=>drop(e,true));
   piece.addEventListener('click',e=>{if(state==='inizio'&&(e.detail===0||performance.now()>=blockClickUntil)){unlockSound();choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}});
-  seat.addEventListener('click',()=>{if(state==='inizio'){if(spec.index===2&&!hasFragment()){announcing(fourthGate());el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=fourthGate();plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
+  seat.addEventListener('click',()=>{if(state==='inizio'){if(!ownFragment(spec.index)){const clue=spec.index===2?fourthGate():'Questo alloggio richiede il frammento che ottieni alla prima vittoria a tre stelle dello sfidante '+(spec.index+2)+'.';announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
   let receiving=false;
   async function grant(){
    if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==1))return null;
@@ -240,6 +241,7 @@ function open({onClose,centralOnline,claimFourth}={}){
    const result=await grant();
    if(ended||display||!result)return;
    if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');showRetry(receive);return;}
+   if(spec.index===-1&&result.received?.credits){const saved=window.VolteraEconomia.creditNormal(result.received.credits,{transactionId:'treasure:left-normal'});if(!saved.ok){showRetry(receive);return;}}
    showReceipt(result);
    if(active===spec.index){
     announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===1?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');

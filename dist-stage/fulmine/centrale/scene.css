@@ -133,3 +133,11 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  .fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite{animation:none!important;opacity:0}
  .fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite[data-frame="1"]{opacity:.56}
 }
+
+/* Native controls and artwork remain intact; add only compact resource and work status. */
+.fc-room .fc-control{width:min(87%,90vw);gap:5px}
+.fc-room .fc-current,.fc-room .fc-quote,.fc-room .fc-issue{margin:0;text-align:center;text-shadow:0px 2px 6px #05080c,0 1px 3px #05080c}
+.fc-room .fc-quote,.fc-room .fc-issue{font:650 clamp(11px,3vw,13px)/1.2 system-ui,sans-serif}
+.fc-room .fc-issue{color:#ffe8b5}
+.fc-room .fc-issue:empty{display:none}
+.fc-room[data-produzione=ferma] :is(.fc-arc-sprite,.fc-charge-raster){animation:none!important;opacity:0!important}
