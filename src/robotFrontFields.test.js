@@ -41,12 +41,66 @@ const fourthIds=[
  "weapon-designed-metallic-obice-pioggia-schegge"
 ].flatMap(stem=>suffixes.map(s=>stem+s));
 
-test('La base comune accetta soltanto le 128 varianti approvate',()=>{
- const ids=[...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+const fifthBatch=[
+ ['weapon-designed-metallic-recuperatore-termobalistico',2,31,2],
+ ['weapon-designed-metallic-recuperatore-termobalistico-rarity-l',3,43,2],
+ ['weapon-designed-metallic-frantumatore-induzione',2,37,1],
+ ['weapon-designed-metallic-frantumatore-induzione-rarity-l',3,54,1],
+ ['weapon-designed-metallic-perforatore-cascata',2,65,3],
+ ['weapon-designed-metallic-perforatore-cascata-rarity-l',3,91,3],
+ ['weapon-designed-metallic-artiglieria-schegge',1,20,2],
+ ['weapon-designed-metallic-artiglieria-schegge-rarity-e',2,48,2],
+ ['weapon-designed-metallic-artiglieria-schegge-rarity-l',3,67,2],
+ ['weapon-base-ionic-04',1,34,1],
+ ['weapon-base-ionic-04-rarity-e',2,82,1],
+ ['weapon-base-ionic-04-rarity-l',3,115,1],
+ ['weapon-designed-metallic-ganasce-magnetiche',1,14,3],
+ ['weapon-designed-metallic-ganasce-magnetiche-rarity-e',2,34,3],
+ ['weapon-designed-metallic-ganasce-magnetiche-rarity-l',3,46,3],
+ ['weapon-designed-metallic-collassatore-lega',2,41,3],
+ ['weapon-designed-metallic-collassatore-lega-rarity-l',3,57,3],
+ ['weapon-designed-ionic-nucleo-folgore',1,24,3],
+ ['weapon-designed-ionic-nucleo-folgore-rarity-e',2,58,3],
+ ['weapon-designed-ionic-nucleo-folgore-rarity-l',3,81,3],
+ ['weapon-designed-ionic-martello-tuono',1,28,1],
+ ['weapon-designed-ionic-martello-tuono-rarity-e',2,66,1],
+ ['weapon-designed-ionic-martello-tuono-rarity-l',3,94,1],
+ ['weapon-designed-ionic-lancia-comando-ionico',1,38,1],
+ ['weapon-designed-ionic-lancia-comando-ionico-rarity-e',2,92,1],
+ ['weapon-designed-ionic-lancia-comando-ionico-rarity-l',3,128,1]
+];
+const sixthIds=[
+ 'weapon-designed-ionic-condensatore-tempesta',
+ 'weapon-designed-ionic-condensatore-tempesta-rarity-l',
+ 'weapon-designed-ionic-giudizio-temporale',
+ 'weapon-designed-plasma-mortaio-magmatico',
+ 'weapon-designed-plasma-mortaio-magmatico-rarity-e',
+ 'weapon-designed-plasma-mortaio-magmatico-rarity-l',
+ 'weapon-designed-plasma-inceneritore-rotante',
+ 'weapon-designed-plasma-inceneritore-rotante-rarity-l',
+ 'weapon-designed-plasma-sistema-binario',
+ 'weapon-designed-plasma-accoppiatore-termofagico',
+ 'weapon-designed-plasma-accoppiatore-termofagico-rarity-l',
+ 'weapon-designed-plasma-obice-crogiolo',
+ 'weapon-designed-plasma-obice-crogiolo-rarity-e',
+ 'weapon-designed-plasma-obice-crogiolo-rarity-l',
+ 'weapon-designed-plasma-batteria-tre-ugelli',
+ 'weapon-designed-plasma-batteria-tre-ugelli-rarity-e',
+ 'weapon-designed-plasma-batteria-tre-ugelli-rarity-l',
+ 'weapon-designed-plasma-condensatore-pirobalistico',
+ 'weapon-designed-plasma-condensatore-pirobalistico-rarity-e',
+ 'weapon-designed-plasma-condensatore-pirobalistico-rarity-l',
+ 'weapon-memory-plasma',
+ 'weapon-memory-plasma-rarity-l'
+];
+const fifthIds=fifthBatch.map(([id])=>id);
+
+test('La base comune accetta soltanto le 176 varianti approvate',()=>{
+ const ids=[...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(print).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,128);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,176);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
- assert.equal(fullBleedArt('weapon-memory-plasma'),null);
+ assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
 
 for(const [stem,values,it,en,targets,crystal=false] of families)for(const [tier,suffix] of suffixes.entries()){
@@ -211,7 +265,7 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
  const ids=Object.keys(print).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,128);
+ assert.equal(ids.length,176);
  for(const id of ids){
   for(const text of [card(id).effectProposed,print[id].effectProposed,
     ...['it','en'].flatMap(locale=>{
@@ -219,4 +273,46 @@ test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizio
      return [face.name,face.unit,...face.lines,face.description];
     })])assert.doesNotMatch(text||'',/\b(?:nav[ei]|navicell[ae]|ships?)\b/i,id);
  }
+});
+
+test('Quinto lotto · 26 illustrazioni approvate senza testi',()=>{
+ const rows=fifthIds.map(id=>id+' '+createHash('sha256').update(readFileSync('public'+fullBleedArt(id))).digest('hex'));
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'d1e3bdc24ec71d050321f8580684d5489a90019f5ada24a5dd13c0b12d954200');
+});
+
+for(const [id,tier,power,turns] of fifthBatch)test(id+' · edizione reale, testo e durata del quinto lotto',()=>{
+ assert.equal(cardPreviewFacePath(id),fullBleedArt(id));
+ assert.equal(card(id).rarita,['Comune','Rara','Epica','Leggendaria'][tier]);
+ assert.equal(print[id].effectSpec.durationTurns,turns);
+ for(const language of ['it','en']){
+  const f=fullBleedFields(id,language);
+  assert.equal(f.tier,tier);
+  assert.equal(f.primary,'ATK '+power+' HP');
+  assert.equal(f.duration[0],String(turns));
+  assert.equal(localizedCardText(card(id),language).description,f.description);
+  assert.equal(cardFrontLayout(f,true).find(s=>s.slot==='unit')?.value||'',f.unit);
+  if(id.startsWith('weapon-designed-metallic-collassatore-lega')){
+   assert.equal(f.lines[1],language==='it'?'+'+power+' HP per macchina coinvolta, poi rilascio.':
+    '+'+power+' HP per machine involved, then release.');
+  }
+ }
+ assert.deepEqual(fullBleedFields(id,'fr'),fullBleedFields(id,'en'));
+});
+
+test('Sesto lotto · 22 WebP originali su percorso dedicato e testi locali',()=>{
+ const rows=sixthIds.map(id=>{
+  const path=fullBleedArt(id);
+  assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/sixth/'+id+'.webp');
+  assert.equal(cardPreviewFacePath(id),path);
+  for(const locale of ['it','en']){
+   const f=fullBleedFields(id,locale);
+   assert.equal(f.tier,['Comune','Rara','Epica','Leggendaria'].indexOf(card(id).rarita));
+   assert.equal(localizedCardText(card(id),locale).description,f.description);
+   assert.equal(cardFrontLayout(f,true).find(s=>s.slot==='unit').value,f.unit);
+   assert.equal(Number(f.duration[0]),print[id].effectSpec.durationTurns);
+  }
+  assert.deepEqual(fullBleedFields(id,'de'),fullBleedFields(id,'en'));
+  return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
+ });
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'5c35dbb36c733cca421deae0d4b40aca668b762e1bbcd34f8ea82cd513c429d6');
 });

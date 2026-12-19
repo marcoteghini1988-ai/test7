@@ -1,7 +1,7 @@
 {
   "weapon-designed-plasma-sistema-binario": {
     "name": "Cannone Binario a Sovraccarico",
-    "description": "Cinque turni propri: T1 infligge l’8% degli HP massimi del bersaglio; T2 costa il 6% degli HP massimi della tua madre; T3 infligge il 16%; T4 costa il 4% degli HP massimi di ogni alleata viva; T5 infligge il 20% a ogni nave nemica. I costi possono essere letali. Un Accoppiatore Termofagico operativo e carico aggiunge 30 HP nominali per bersaglio finale. Restano applicabili modificatori e difese.",
+    "description": "Cinque turni propri: T1 infligge l’8% degli HP massimi del bersaglio; T2 costa il 6% degli HP massimi della tua madre; T3 infligge il 16%; T4 costa il 4% degli HP massimi di ogni alleata viva; T5 infligge il 20% a ogni macchina nemica. I costi possono essere letali. Un Accoppiatore Termofagico operativo e carico aggiunge 30 HP nominali per bersaglio finale. Restano applicabili modificatori e difese.",
     "values": [
       "CANNONE BINARIO",
       "A SOVRACCARICO",

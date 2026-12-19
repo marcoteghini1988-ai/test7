@@ -1,7 +1,7 @@
 {
   "weapon-designed-plasma-sistema-binario": {
     "name": "Binary Overload Cannon",
-    "description": "Five own turns: T1 deals 8% of target maximum HP; T2 costs 6% of your mothership maximum HP; T3 deals 16%; T4 costs 4% of each living allied ship maximum HP; T5 deals 20% to every enemy ship. Costs can be lethal. An operational charged Thermophagic Coupler adds 30 nominal HP per final target. Combat modifiers and defenses still apply.",
+    "description": "Five own turns: T1 deals 8% of target maximum HP; T2 costs 6% of your Mother Machine’s maximum HP; T3 deals 16%; T4 costs 4% of each living allied machine’s maximum HP; T5 deals 20% to every enemy machine. Costs can be lethal. An operational charged Thermophagic Coupler adds 30 nominal HP per final target. Combat modifiers and defenses still apply.",
     "values": [
       "BINARY OVERLOAD",
       "CANNON",
@@ -25,7 +25,7 @@
   },
   "weapon-designed-plasma-accoppiatore-termofagico": {
     "name": "Thermophagic Coupler Cannon",
-    "description": "Requires an installed Binary Overload Cannon. One 34 HP nominal hit per own turn, for two turns. The first successful hit stores up to 3% of its target maximum HP as charge, capped by actual HP removed by that same hit. Each successful hit heals your mothership by up to 2% of its maximum HP, capped by actual damage and missing HP. While charged and operational, adds 30 nominal HP to each Binary final hit. No additional enemy damage or own HP cost. Combat modifiers and defenses apply.",
+    "description": "Requires an installed Binary Overload Cannon. One 34 HP nominal hit per own turn, for two turns. The first successful hit stores up to 3% of its target maximum HP as charge, capped by actual HP removed by that same hit. Each successful hit heals your Mother Machine by up to 2% of its maximum HP, capped by actual damage and missing HP. While charged and operational, adds 30 nominal HP to each Binary final hit. No additional enemy damage or own HP cost. Combat modifiers and defenses apply.",
     "values": [
       "THERMOPHAGIC",
       "COUPLER CANNON",
@@ -49,7 +49,7 @@
   },
   "weapon-designed-plasma-accoppiatore-termofagico-rarity-l": {
     "name": "Thermophagic Coupler Cannon",
-    "description": "Requires an installed Binary Overload Cannon. One 48 HP nominal hit per own turn, for two turns. The first successful hit stores up to 3% of its target maximum HP as charge, capped by actual HP removed by that same hit. Each successful hit heals your mothership by up to 2% of its maximum HP, capped by actual damage and missing HP. While charged and operational, adds 30 nominal HP to each Binary final hit. No additional enemy damage or own HP cost. Combat modifiers and defenses apply.",
+    "description": "Requires an installed Binary Overload Cannon. One 48 HP nominal hit per own turn, for two turns. The first successful hit stores up to 3% of its target maximum HP as charge, capped by actual HP removed by that same hit. Each successful hit heals your Mother Machine by up to 2% of its maximum HP, capped by actual damage and missing HP. While charged and operational, adds 30 nominal HP to each Binary final hit. No additional enemy damage or own HP cost. Combat modifiers and defenses apply.",
     "values": [
       "THERMOPHAGIC",
       "COUPLER CANNON",
@@ -73,7 +73,7 @@
   },
   "weapon-designed-plasma-obice-crogiolo": {
     "name": "Pressurized Crucible Howitzer",
-    "description": "One heavy arcing capsule, one target, one own turn: 32 nominal HP against a support ship or 22 against the mothership. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
+    "description": "One heavy arcing capsule, one target, one own turn: 32 nominal HP against a support machine or 22 against the Mother Machine. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
     "values": [
       "PRESSURIZED CRUCIBLE",
       "HOWITZER",
@@ -97,7 +97,7 @@
   },
   "weapon-designed-plasma-obice-crogiolo-rarity-e": {
     "name": "Pressurized Crucible Howitzer",
-    "description": "One heavy arcing capsule, one target, one own turn: 77 nominal HP against a support ship or 53 against the mothership. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
+    "description": "One heavy arcing capsule, one target, one own turn: 77 nominal HP against a support machine or 53 against the Mother Machine. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
     "values": [
       "PRESSURIZED CRUCIBLE",
       "HOWITZER",
@@ -121,7 +121,7 @@
   },
   "weapon-designed-plasma-obice-crogiolo-rarity-l": {
     "name": "Pressurized Crucible Howitzer",
-    "description": "One heavy arcing capsule, one target, one own turn: 107 nominal HP against a support ship or 74 against the mothership. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
+    "description": "One heavy arcing capsule, one target, one own turn: 107 nominal HP against a support machine or 74 against the Mother Machine. No Energy cost and no Burn. Combat modifiers, cover and defenses apply.",
     "values": [
       "PRESSURIZED CRUCIBLE",
       "HOWITZER",

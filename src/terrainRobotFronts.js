@@ -1,7 +1,9 @@
+import {fifthBatch,sixthBatch} from './partialRobotFronts.js';
 // Full-scene fronts. Only exact catalog editions may opt into glyph-only contrast.
 import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
 
 const elements={
+ plasma:['FUOCO','FIRE',null,'fire'],
  ionic:["FULMINE","LIGHTNING","#91d5ff","M31 3H53L36 25H53L14 62L26 35H10Z"],
  mineral:["TERRA","EARTH","#ffc280","M3 52L22 15L29 26L38 6L62 52Z M27 36L38 17L49 37L38 30Z"],
  void:["OMBRA","SHADOW","#c896ff","M49 5A29 29 0 1 0 59 45A24 24 0 0 1 49 5Z M44 14L47 23L56 26L47 29L44 38L41 29L32 26L41 23Z"],
@@ -32,18 +34,31 @@ const families=[
 const editions=new Map(families.flatMap(([stem,itName,enName,element,hp])=>
  ['', '-rarity-r', '-rarity-e', '-rarity-l'].map((suffix,tier)=>
   [stem+suffix,{stem,itName,enName,element,tier,power:hp[tier]}])));
+for(const row of [...fifthBatch,...sixthBatch])editions.set(row.id,{
+ itName:row.it.name,enName:row.en.name,element:row.element,tier:row.tier,copy:row
+});
+const streamed=new Set(sixthBatch.map(row=>row.id));
+export const usesRemoteRobotArt=id=>streamed.has(id);
 export const hasTerrainFront=id=>editions.has(id);
 
 export function terrainRobotFields(id,locale){
- const {stem,itName,enName,element,tier,power}=editions.get(id);
+ const {stem,itName,enName,element,tier,power,copy}=editions.get(id);
  const it=locale==='it',name=it?itName:enName;
  const rarity=(it?['COMUNE','RARA','EPICA','LEGGENDARIA']:['COMMON','RARE','EPIC','LEGENDARY'])[tier];
  const [itElement,enElement,elementColor,elementGlyph]=elements[element];
- const primary='ATK '+power+' HP',cost=it?'0 Energia':'0 Energy';
+ const primary=copy?.primary||'ATK '+power+' HP';
+ let cost=it?'0 Energia':'0 Energy';
  let duration=it?'1 turno':'1 turn';
  let unit=it?'1 bersaglio':'1 target',lines=it?['Un colpo contro','un bersaglio nemico.']:['One shot against','one enemy target.'];
  let detail='';
- if(stem==='weapon-confirmed-metallic-slitta'){
+ if(copy){
+  const words=copy[locale];
+  unit=words.unit;
+  detail=words.detail||'';
+  lines=[...words.lines];
+  cost=words.cost;
+  duration=copy.turns+(it?(copy.turns===1?' turno':' turni'):(copy.turns===1?' turn':' turns'));
+ }else if(stem==='weapon-confirmed-metallic-slitta'){
   lines=it?['Spara una sfera d’acciaio','contro un bersaglio nemico.']:['Fires one steel ball','at one enemy target.'];
  }else if(stem==='weapon-confirmed-refrigerant-compression'){
   lines=it?['Un getto d’acqua compressa','colpisce un bersaglio.']:['One compressed water jet','hits a single target.'];
@@ -89,7 +104,7 @@ export function terrainRobotFields(id,locale){
   lines=it?["Un colpo singolo","su un bersaglio valido."]:
    ["Fires one shot","at a valid target."];
  }
- return {name,locale,category:'ROBOT ATTACK',rarity,tier,element:it?itElement:enElement,glyph:'robot',elementGlyph,elementColor,
+ return {name,locale,category:'ROBOT ATTACK',rarity,tier,element:it?itElement:enElement,glyph:'robot',elementGlyph,...(elementColor?{elementColor}:{}),
   accent:CARD_CATEGORY_COLORS.weapon,labelColor:'#ff9788',primary,unit,lines,cost,duration,
-  description:[primary,unit,...lines,detail,cost+' · '+duration].filter(Boolean).join(' ')};
+  description:copy?.[locale].description||[primary,unit,...lines,detail,cost+' · '+duration].filter(Boolean).join(' ')};
 }

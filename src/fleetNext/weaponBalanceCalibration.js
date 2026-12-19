@@ -128,7 +128,7 @@ function description(source,s){
    ' HP per 3 turni propri; strappo del terzo +50%. Con la Ganascia B attiva: un solo schianto, poi rilascio.';
   case 'alloy-collision':return prefix+'una ganascia autonoma, '+b+
    ' HP per 3 turni propri. Con A agganciata: una sola collisione da '+(p.comboBonusDamage||b)+
-   ' HP per nave coinvolta; contro il piano se rimane una sola nave. Poi rilascia entrambi i ganci.';
+   ' HP per macchina coinvolta; contro il piano se rimane una sola macchina. Poi rilascia entrambi i ganci.';
   case 'cascade-piercer':return prefix+b+' HP per '+active+
    ' turni; il danno eccedente passa al prossimo bersaglio spendendo '+
    p.energyTransferCost+' Energia Metallo.';

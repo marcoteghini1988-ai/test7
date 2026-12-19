@@ -7,15 +7,15 @@ import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
 import {localizedCardText} from './cardTextPresentation.js';
 import {card,cardFacePath} from './fleetNext/rules.js';
 
-test('Solo i quattro Lanciafiamme fra le varianti fanFragment usano il nuovo fronte',()=>{
- const ids=FAN_FRAGMENT_CARD_IDS.slice(0,4);
+test('I quattro Lanciafiamme e i due Cannoni dei Frammenti hanno fronti distinti',()=>{
+ const ids=FAN_FRAGMENT_CARD_IDS;
  assert.deepEqual(FAN_FRAGMENT_CARD_IDS.filter(fullBleedArt).sort(),[...ids].sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,4);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,6);
  for(const id of ids){
   assert.ok(existsSync('public'+fullBleedArt(id)));
   assert.notEqual(cardFacePath(id),fullBleedArt(id));
  }
- for(const id of [...FAN_FRAGMENT_CARD_IDS.slice(4),'unknown'])assert.equal(fullBleedFields(id,'it'),null);
+ assert.equal(fullBleedFields('unknown','it'),null);
 });
 
 test('La stampa segue il danno strategico, la durata e la lingua',()=>{

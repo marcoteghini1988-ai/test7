@@ -58,7 +58,7 @@ const RAW=[
       "couplerBonusDamage": 30,
       "provisional": true
     },
-    "description": "Per 5 tuoi turni: colpo dell'8% degli HP massimi nemici, perdita del 6% degli HP massimi della tua madre, colpo del 16%, perdita del 4% degli HP massimi di ogni alleata operativa, poi 20% a ogni nave nemica. I costi possono essere letali."
+    "description": "Per 5 tuoi turni: colpo dell'8% degli HP massimi nemici, perdita del 6% degli HP massimi della tua madre, colpo del 16%, perdita del 4% degli HP massimi di ogni alleata operativa, poi 20% a ogni macchina nemica. I costi possono essere letali."
   },
   {
     "id": "weapon-designed-plasma-accoppiatore-termofagico",
@@ -211,7 +211,7 @@ const RAW=[
       "durationTurns": 3,
       "provisional": true
     },
-    "description": "Ganascia B autonoma: una presa, 24 HP per tre turni propri. Con A ancora agganciata, uno schianto da 24 HP per nave coinvolta, oppure 24 HP sulla sola nave contro il piano. La combo non si ripete; poi i due ganci si rilasciano."
+    "description": "Ganascia B autonoma: una presa, 24 HP per tre turni propri. Con A ancora agganciata, uno schianto da 24 HP per macchina coinvolta, oppure 24 HP sulla sola macchina contro il piano. La combo non si ripete; poi i due ganci si rilasciano."
   },
   {
     "id": "weapon-designed-metallic-perforatore-cascata",

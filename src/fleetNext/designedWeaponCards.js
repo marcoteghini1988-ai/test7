@@ -35,7 +35,7 @@ const DESIGNS=[
     "name": "Cannone Binario a Sovraccarico",
     "rarita": "Da definire",
     "profile": null,
-    "description": "Ciclo di cinque turni propri: sovraccarichi percentuali e perdite di HP alleati, anche letali; ultimo turno supercolpo alle navicelle nemiche. Tempi e priorità non ancora collaudati.",
+    "description": "Ciclo di cinque turni propri: sovraccarichi percentuali e perdite di HP alleati, anche letali; ultimo turno supercolpo alle macchine nemiche. Tempi e priorità non ancora collaudati.",
     "durationTurns": 5,
     "proposedPhases": [
       "8% danno",
@@ -64,7 +64,7 @@ const DESIGNS=[
       "supportDamage": 32,
       "motherDamage": 22
     },
-    "description": "Colpo autonomo: 32 HP contro una navicella di supporto, 22 HP contro la nave madre; senza consumo Energia o bruciatura."
+    "description": "Colpo autonomo: 32 HP contro una macchina di supporto, 22 HP contro la macchina madre; senza consumo Energia o bruciatura."
   },
   {
     "id": "weapon-designed-plasma-batteria-tre-ugelli",
@@ -300,7 +300,7 @@ const DESIGNS=[
     "name": "Cannone Collassatore di Lega",
     "rarita": "Da definire",
     "profile": null,
-    "description": "Ganascia B: una presa autonoma per tre turni. Con A agganciata fa scontrare due navi, oppure schianta la sola nave sul piano dell'arena. Una sola combo e rilascio di entrambi i ganci.",
+    "description": "Ganascia B: una presa autonoma per tre turni. Con A agganciata fa scontrare due macchine, oppure schianta la sola macchina sul piano dell'arena. Una sola combo e rilascio di entrambi i ganci.",
     "combo": "ganasce-magnetiche"
   },
   {
@@ -388,7 +388,7 @@ const DESIGNS=[
     "name": "Cannone Condensatore della Tempesta Stellare",
     "rarita": "Da definire",
     "profile": null,
-    "description": "Arma Fulmine per tre turni, alimentata da una Energia per turno; più navicelle alleate operative ne amplificano il danno senza sacrificare HP. Danno base ancora da definire.",
+    "description": "Arma Fulmine per tre turni, alimentata da una Energia per turno; più macchine alleate operative ne amplificano il danno senza sacrificare HP. Danno base ancora da definire.",
     "durationTurns": 3,
     "consumeEnergyEachTurn": 1
   },

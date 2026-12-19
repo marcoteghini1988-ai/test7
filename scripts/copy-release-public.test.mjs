@@ -19,6 +19,8 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  await writeFile(join(src,'assets/card.png'),'actual card');
  for(const [rel,content] of Object.entries({
   ...Object.fromEntries([0,1,2,3,4].map(tier=>['assets/fleet-weapons/maglio/projectiles/perspective-'+tier+'.png','view'])),
+  'assets/fleet-weapon-fronts/full-bleed/sixth/remote.webp':'six',
+  'assets/fleet-weapon-fronts/full-bleed/local.webp':'five',
   'assets/fleet-weapons/maglio/projectiles/approved-atlas.png':'atlas',
   'campagna/territorio.html':'<head></head>',
   'campagna/citta/luce/city.json':'{"id":"luce"}',
@@ -61,6 +63,10 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  }
  await assert.rejects(readFile(join(lightOut,'assets/strategy-cards/strategy-01.jpg')), {code:'ENOENT'});
  await assert.rejects(readFile(join(lightOut,'campagna/citta/luce/art/piani/tetto.webp')), {code:'ENOENT'});
+ const fronts='assets/fleet-weapon-fronts/full-bleed';
+ assert.equal(await readFile(join(out,fronts,'sixth/remote.webp'),'utf8'),'six');
+ assert.equal(await readFile(join(lightOut,fronts,'local.webp'),'utf8'),'five');
+ await assert.rejects(readFile(join(lightOut,fronts,'sixth/remote.webp')),{code:'ENOENT'});
  const projectiles='assets/fleet-weapons/maglio/projectiles';
  assert.equal((await readdir(join(out,projectiles))).length,6);
  assert.deepEqual((await readdir(join(lightOut,projectiles))).sort(),['approved-atlas.png','perspective-4.png']);
