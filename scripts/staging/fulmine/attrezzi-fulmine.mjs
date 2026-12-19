@@ -3,7 +3,7 @@ import {resolve,join,basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // The assets are painted bitmaps. These functions only fit, stack and move
-// them around the real machine and the existing, unmodified workshop floor.
+// them around the real machine and the registered, illustrated workshop floor.
 function coverGeometry(stage,img,w,h){
  if(!stage?.width||!stage.height||!img?.width||!img.height||!w||!h)return null;
  const scale=Math.min(img.width/w,img.height/h), W=w*scale, H=h*scale;
@@ -60,9 +60,11 @@ function installFulmineCover(){
   const g=img&&coverGeometry(o.stage.getBoundingClientRect(),img.getBoundingClientRect(),img.naturalWidth,img.naturalHeight);
   if(!g){frame=requestAnimationFrame(animate);return;}
   const now=Date.now(), elapsed=Math.max(0,now-due+total),calm=reduced.matches;
-  const advance=calm?1:ease((elapsed-480)/2020), retreat=calm?1:ease((due-now-270)/1050);
-  const travel=Math.min(advance,retreat), power=calm?1:ease((travel-.35)/.48);
-  const door=calm?1:Math.min(ease(elapsed/575),ease((due-now)/300));
+  const forwardDelay=510, forwardTime=2510, returnTime=1550, doorCloseTime=280;
+  const advance=calm?1:ease((elapsed-forwardDelay)/forwardTime);
+  const retreat=calm?1:ease((due-now-doorCloseTime)/returnTime);
+  const travel=Math.min(advance,retreat), power=calm?1:ease((travel-.54)/.39);
+  const door=calm?1:Math.min(ease(elapsed/575),ease((due-now)/doorCloseTime));
   const radius=369, depth=radius*.29, floor=1004, height=(g.floor-g.top)*.80;
   for(const plane of [o.back,o.near]){
    plane.hidden=false;
@@ -72,30 +74,52 @@ function installFulmineCover(){
    plane.style.setProperty('--current',power.toFixed(3));
   }
   o.doors.hidden=false;o.doors.style.setProperty('--door',(door*99)+'%');
-  const pitch=Math.PI/9;
+  const pitch=Math.PI/9, lane=.82, turnAngle=.086, sourceY=778;
+  const joinX=radius*Math.sin(turnAngle), joinY=floor-depth*Math.cos(turnAngle);
+  const glyph=2*radius*Math.sin(pitch*.5);
   for(let i=0;i<o.panels.length;i++){
    const panel=o.panels[i];
-   // Two continuous trains depart the same rear portal and meet opposite it.
-   // Their travel clamped at the final angle: the enclosure does not orbit.
+   // Two trains run from inside the hallway; they split at the little turnout
+   // of the painted floor rail, then follow opposite halves of the same ring.
+   // Their order and signed distance are identical during the reverse trip.
    const dir=i<9?1:-1, offset=((i%9)+.5)*pitch;
-   const arc=Math.PI*travel-offset;
-   const theta=-Math.PI*.5 + dir*Math.max(0,arc);
-   const sin=Math.sin(theta),cos=Math.cos(theta);
-   const plane=sin<0?o.back:o.near;
-   panel.hidden=arc < -pitch*.5;
+   const arc=(Math.PI-turnAngle+lane)*travel-lane-offset;
+   let x,y,span,panelHeight,opacity,plane,skew,stack,onLoop,clip=0;
+   panel.hidden=arc<=-lane;
    if(panel.hidden)continue;
+   if(arc<0){
+    const t=clamp(1+arc/lane), u=1-t;
+    // At turnout end the cubic is tangent to the circular rail: both the
+    // motion and the foot position stay continuous across the handover.
+    x=512+dir*(3*u*u*u+3*6*u*u*t+3*(joinX-17)*u*t*t+joinX*t*t*t);
+    y=sourceY+(joinY-sourceY)*(1-u*u);
+    span=(glyph*Math.cos(turnAngle)+radius*.019)*(.54+.46*t);
+    panelHeight=height*(.48+(.52-Math.cos(turnAngle)*.17)*t);
+    opacity=ease(t*4.8);
+    plane=o.back;onLoop=false;skew=-dir*Math.sin(turnAngle)*12*t;stack=4+Math.round(13*t);
+    clip=clamp((598+panelHeight-y)/panelHeight)*(1-ease((y-845)/35));
+   }else{
+    const theta=-Math.PI*.5 + dir*(arc+turnAngle);
+    const sin=Math.sin(theta),cos=Math.cos(theta);
+    x=512+cos*radius;y=floor+sin*depth;
+    span=Math.max(radius*.022,glyph*Math.abs(sin))+radius*.019;
+    panelHeight=height*(1+sin*.17);
+    opacity=1;plane=sin<0?o.back:o.near;onLoop=true;
+    skew=cos*(sin<0?-1:1)*12;stack=20+Math.round((1+sin)*9);
+   }
    if(panel.parentElement!==plane)plane.append(panel);
-   const span=Math.max(radius*.022,2*radius*Math.sin(pitch*.5)*Math.abs(sin))+radius*.019;
-   panel.style.left=(512+cos*radius)/10.24+'%';
-   panel.style.top=(floor+sin*depth+Math.min(0,arc)*360)/15.36+'%';
+   panel.dataset.guide=onLoop?'ring':'approach';
+   panel.style.left=x/10.24+'%';
+   panel.style.top=y/15.36+'%';
    panel.style.width=span/10.24+'%';
-   panel.style.height=(height*(1+sin*.17))/15.36+'%';
-   panel.style.opacity=String(clamp((arc+pitch*.5)/(.4*pitch)));
-   panel.style.transform='translate(-50%,-100%) skewY('+ (cos*(sin<0?-1:1)*12) +'deg)';
-   panel.style.zIndex=String(20+Math.round((1+sin)*9));
+   panel.style.height=panelHeight/15.36+'%';
+   panel.style.opacity=String(opacity);
+   panel.style.clipPath=clip>0?'inset('+(clip*100)+'% 0 0)':'';
+   panel.style.transform='translate(-50%,-100%) skewY('+skew+'deg)';
+   panel.style.zIndex=String(stack);
   }
   cell.setAttribute('data-dome-active','true');
-  if(!calm&&(elapsed<2510||due-now<1330))frame=requestAnimationFrame(animate);
+  if(!calm&&(elapsed<forwardDelay+forwardTime+30||due-now<returnTime+doorCloseTime+30))frame=requestAnimationFrame(animate);
 
  }
  function sync(city,cell,button,state,due,total){
