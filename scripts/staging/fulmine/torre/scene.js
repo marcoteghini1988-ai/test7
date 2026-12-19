@@ -7,11 +7,11 @@ const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra',floor:'Piano terra',keeper:'Ingegnere di ricostruzione',portrait:'ritratto-1',figure:'custode-1',
   lines:'Dopo il blackout la scala era spezzata. L’ho rimessa in piedi perché nessuno dimenticasse ciò che si vede da quassù.'},
- {art:'piano-primo',floor:'Primo piano',keeper:'Tecnico di conversione energetica',portrait:'ritratto-2',figure:'custode-2',
+ {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnico di conversione energetica',portrait:'ritratto-2',figure:'custode-2',
   lines:'Tengo vivo il circuito del binocolo. Se manca corrente, da qui non si distingue più niente.'},
- {art:'piano-secondo',floor:'Secondo piano',keeper:'Maestro dell’energia',portrait:'ritratto-3',figure:'custode-3',
+ {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Maestro dell’energia',portrait:'ritratto-3',figure:'custode-3',
   lines:'Chi è salito fin qui ha imparato dove guardare, non cosa cercare. In vetta, lascia che siano i tuoi occhi a decidere.'},
- {art:'vetta',floor:'Vetta',keeper:'',lines:''},
+ {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'',lines:''},
 ];
 const src=name=>new URL(name+'.webp',base).href;
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.slice(0,3).map(x=>x.portrait),...(figures?rooms.slice(0,3).map(x=>x.figure):[])].map(name=>{
@@ -49,16 +49,16 @@ function open({onClose}={}){
  const quote=create('blockquote','');
  const portrait=art(rooms[0].portrait,'tf-portrait');
  speech.append(portrait,speaker,quote);el.append(speech);
- const ascent=button('tf-way tf-up','Sali al primo piano');
- const descent=button('tf-way tf-down','Scendi al piano terra');
+ const ascent=button('tf-way tf-up jade-key','Sali al primo piano');
+ const descent=button('tf-way tf-down jade-key','Scendi al piano terra');
  const arrows=(b,s,text)=>{
   b.replaceChildren(create('span','tf-chevron',s),create('span','tf-way-label',text));
  };
- const listen=button('tf-listen','Mostra o nascondi la vignetta','❞');
+ const listen=button('tf-listen jade-key','Mostra o nascondi la vignetta','❞');
  listen.setAttribute('aria-expanded','true');
  const sight=button('tf-sight','Usa il binocolo');
  sight.append(create('span','tf-sight-label','Guarda nel binocolo'));
- const leave=button('tf-exit','Torna a Città Fulmine');
+ const leave=button('tf-exit jade-key','Torna a Città Fulmine');
  leave.title='Torna a Città Fulmine';
  leave.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
  el.append(ascent,descent,listen,sight,leave);
@@ -66,9 +66,9 @@ function open({onClose}={}){
  const view=create('div','tf-view');view.tabIndex=0;
  view.setAttribute('role','group');view.setAttribute('aria-label','Retro della Cripta. Trascina per inquadrare, avvicina due dita per cambiare ingrandimento o usa le frecce e i tasti più e meno.');
  const rear=art('cripta-retro','tf-rear','La Cripta, vista da dietro');view.append(rear);
- const plus=button('tf-zoom tf-plus','Avvicina','+');
- const minus=button('tf-zoom tf-minus','Allontana','−');
- const backSight=button('tf-way tf-back-sight','Torna alla vetta','‹  Vetta');
+ const plus=button('tf-zoom tf-plus jade-key','Avvicina','+');
+ const minus=button('tf-zoom tf-minus jade-key','Allontana','−');
+ const backSight=button('tf-way tf-back-sight jade-key','Torna alla vetta','‹  Vetta');
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,gesture=null,x=0,y=0,z=1.12;

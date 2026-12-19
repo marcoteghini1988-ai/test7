@@ -69,3 +69,31 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  to{opacity:1;transform:translate(-50%,-100%);filter:none}
 }
 @media(prefers-reduced-motion:reduce){.fc-prop[data-inserzione]{animation:none!important}}
+
+/* Extra depth: soft reflections authored as Fulmine raster patches.
+   CSS fits and moves the pixels on physical zones; it never redraws the room. */
+.fc-reflect{z-index:0;pointer-events:none}
+.fc-reflect .fc-charge-raster{object-fit:fill;will-change:opacity,transform}
+.fc-reflect.fc-amber .fc-charge-raster{filter:sepia(1) saturate(1.7) hue-rotate(354deg)}
+.fc-reflect-soffitto .fc-charge-raster{transform-origin:50% 11%}
+.fc-reflect-laterale .fc-charge-raster{transform-origin:50% 23%}
+.fc-reflect-corrente{clip-path:polygon(25% 1%,68% 0,87% 33%,77% 67%,66% 100%,22% 100%,13% 73%,27% 48%)}
+.fc-reflect-corrente .fc-charge-raster{height:60%;width:122%;object-fit:fill;transform-origin:50% 8%}
+.fc-reflect-riga .fc-charge-raster{transform-origin:50% 12%}
+.fc-reflect-pavimento .fc-charge-raster{transform-origin:50% 20%;filter:blur(4px)}
+.fc-reflect-pavimento.fc-amber .fc-charge-raster{filter:sepia(1) saturate(1.7) hue-rotate(354deg) blur(4px)}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-soffitto .fc-charge-raster{animation:fc-roof-wave 4.7s var(--delay,0s) ease-in-out infinite alternate}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-laterale .fc-charge-raster{animation:fc-wall-sweep 4.1s var(--delay,0s) ease-in-out infinite alternate}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-macchina .fc-charge-raster{animation:fc-machine-spill 3.6s var(--delay,0s) ease-in-out infinite alternate}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-corrente .fc-charge-raster{animation:fc-curved-current 3.4s var(--delay,0s) linear infinite both}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-riga .fc-charge-raster{animation:fc-bus 3.9s var(--delay,0s) ease-in-out infinite alternate}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect-pavimento .fc-charge-raster{animation:fc-floor-bloom 5.2s var(--delay,0s) ease-in-out infinite alternate}
+@keyframes fc-roof-wave{0%{opacity:.17;transform:translate(-5%,-3%) scale(.91,.92)}100%{opacity:.48;transform:translate(4%,9%) scale(1.08,1.04)}}
+@keyframes fc-wall-sweep{0%{opacity:.15;transform:translate(-6%,-21%) scale(.92,.9)}100%{opacity:.60;transform:translate(5%,11%) scale(1.09,1.17)}}
+@keyframes fc-machine-spill{0%{opacity:.20;transform:translate(-10%,0) scale(.91,.88)}100%{opacity:.61;transform:translate(5%,4%) scale(1.06,1.12)}}
+@keyframes fc-curved-current{0%{opacity:.12;transform:translate(-7%,-24%) rotate(71deg) scale(.91,.69)}36%{opacity:.81;transform:translate(-3%,26%) rotate(69deg) scale(.90,.77)}71%{opacity:.57;transform:translate(-11%,63%) rotate(81deg) scale(.84,.80)}100%{opacity:.08;transform:translate(-7%,98%) rotate(81deg) scale(.62,.67)}}
+@keyframes fc-bus{0%{opacity:.11;transform:translate(-10%,-9%) scale(.89,.81)}100%{opacity:.67;transform:translate(11%,7%) scale(1.04,1.10)}}
+@keyframes fc-floor-bloom{0%{opacity:.11;transform:translate(-7%,-4%) scale(.96,.72)}100%{opacity:.35;transform:translate(9%,8%) scale(1.11,.96)}}
+@media(prefers-reduced-motion:reduce){
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-reflect .fc-charge-raster{animation:none!important;opacity:.24}
+}

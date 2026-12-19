@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,join,basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const files=['index.html','prova.js','suono.js'];
-const art=['piano-terra.webp','piano-primo.webp','piano-secondo.webp','vetta.webp','cripta-retro.webp'];
+const art=['piano-terra.webp','piano-primo-scale.webp','piano-secondo-scale.webp','vetta-scala-sinistra.webp','cripta-retro.webp'];
 const portraitsArt=['ritratto-1.webp','ritratto-2.webp','ritratto-3.webp'];
 const guardians=['custode-1.webp','custode-2.webp','custode-3.webp'];
 const signature='data-stage="eclissi-officine"';

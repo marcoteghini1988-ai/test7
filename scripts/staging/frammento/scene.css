@@ -84,3 +84,38 @@ dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
 .f1-card[data-errore=true] .f1-card-caption{display:block;position:absolute;inset:auto 0 0;background:#201b17ee;color:#fff4d9;font:600 9px/1.2 system-ui;padding:4px;}
 .f1-world[data-sala=sinistra] .f1-cristallo{filter:hue-rotate(10deg)}
 .f1-world[data-sala=destra] .f1-cristallo{filter:hue-rotate(-8deg)}
+/* The native shop supplies buttons and backs; only the chest ejection and layout are new. */
+.f1-room .f1-resources,.f1-room .f1-sample{
+ width:min(var(--w),calc(100vw - 72px),500px);pointer-events:auto;
+}
+.f1-resources{display:block;padding:0}
+.f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:4px;padding:0;margin:0 0 12px;list-style:none}
+.f1-loot .f1-item{background:none;padding:0 1px;text-align:center;display:grid;gap:5px;place-items:center;min-width:0;transform-origin:50% 70%;animation:f1-loot-eject 760ms cubic-bezier(.16,.76,.19,1) both;animation-delay:calc(140ms * var(--stamp,0))}
+.f1-loot .f1-amount{font:800 clamp(18px,5.4vw,36px)/1 system-ui;margin:0}
+.f1-loot-caption{display:block;color:#fff4d9;font:700 clamp(10px,2.7vw,15px)/1.16 system-ui;text-wrap:pretty;max-width:15ch}
+.f1-loot-art{display:grid;place-items:center;width:100%;height:clamp(34px,14vw,76px);filter:drop-shadow(0 3px 4px #000b)}
+.f1-loot-art img,.f1-loot-art svg{width:93%;height:100%;display:block;object-fit:contain}
+.f1-loot-art svg{width:75%}
+.f1-item[data-kind=central] .f1-amount{color:#8df2ff}
+.f1-item[data-kind=repair] .f1-amount{color:#afe2cd}
+.f1-prize-footer{display:flex;justify-content:center;align-items:center;margin-top:8px}
+.f1-room .jade-key{background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;min-height:44px;touch-action:manipulation}
+.f1-room .jade-key:active{transform:translateY(3px)}
+.f1-card-guide{font:650 clamp(11px,3vw,16px)/1.2 system-ui;margin:6px 0 0;text-align:center;text-shadow:0 2px 5px #000}
+.f1-room .f1-card-grid{column-gap:5px;row-gap:7px;padding:4px 0;justify-items:center}
+.f1-room .f1-card{min-width:44px;min-height:56px;z-index:11;cursor:pointer;animation:f1-card-fade 420ms ease-out both;animation-delay:calc(60ms * var(--stamp,0))}
+.f1-room .f1-card[data-girata=false]::after{content:attr(aria-label);position:absolute;inset:auto 0 0;background:#191c1de3;border-bottom:1px solid #e8ba70;padding:3px 1px;text-align:center;color:#fff2d6;font:700 clamp(7px,2vw,11px)/1.18 system-ui;pointer-events:none}
+.f1-room .f1-card[data-girata=false] .f1-card-back{animation:f1-card-eject 530ms cubic-bezier(.16,.76,.19,1) both;animation-delay:calc(82ms * var(--stamp,0))}
+.f1-room .f1-card[data-girata=true]{animation:none}
+.f1-room .f1-inspect{position:absolute;inset:0;z-index:50;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:12px;padding:4dvh max(30px,calc((100% - 85vw)/2)) 8dvh;background:radial-gradient(ellipse at center,#141a1ce8,#0c1012ed);pointer-events:auto;touch-action:none}
+.f1-room .f1-inspect img{height:100%;width:100%;max-width:390px;min-height:0;object-fit:contain;filter:drop-shadow(0 6px 14px #000b)}
+.f1-room .f1-inspect .f1-done{min-width:110px}
+@keyframes f1-loot-eject{0%{opacity:0;transform:translate(calc((1 - var(--stamp,0))*65%),23cqh) scale(.34)}30%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes f1-card-fade{from{opacity:0}to{opacity:1}}
+@keyframes f1-card-eject{from{translate:0 13cqh;scale:.63}to{translate:0 0;scale:1}}
+@media(max-width:360px){.f1-room .f1-resources,.f1-room .f1-sample{width:min(var(--w),calc(100vw - 52px));}}
+@media(prefers-reduced-motion:reduce){.f1-room .f1-card,.f1-room .f1-card[data-girata=false] .f1-card-back,.f1-room .f1-loot .f1-item{animation:none}}
+
+.f1-room .f1-pack-action{position:absolute;top:var(--y);left:var(--x);translate:-50% -50%;z-index:11;white-space:nowrap}
+
+.f1-room .f1-sample{animation:none}

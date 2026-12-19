@@ -142,64 +142,114 @@ function open({onClose}={}){
   }
   function showRetry(fn){
    if(ended||world.querySelector('.f1-retry'))return;
-   const retry=makeButton('f1-retry','Riprova consegna');retry.textContent='Riprova consegna';
+   const retry=makeButton('jade-key f1-retry','Riprova consegna');retry.textContent='Riprova consegna';
    retry.addEventListener('click',()=>{retry.remove();void fn();});
    plate.append(retry);if(active===spec.index)retry.focus({preventScroll:true});
   }
+  let inspect=null;
+  function hideInspect(){
+   if(!inspect)return false;
+   const source=inspect.source;inspect.el.remove();inspect=null;
+   if(active===spec.index&&source.isConnected)source.focus({preventScroll:true});
+   return true;
+  }
+  function showInspect({name,rarity,path},button){
+   hideInspect();
+   const panel=label(create('section','f1-inspect'),'Esamina · '+name);
+   const full=img(path,'f1-inspect-card');full.alt=name+' · '+rarity;
+   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
+   const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
+   panel.addEventListener('click',close);done.addEventListener('click',close);
+   panel.append(full,done);plate.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
+  }
+  function playReceiptAgain(r){
+   hideInspect();
+   display?.remove();display=null;
+   // Replays never ask the bridge to credit a second time.
+   const render=()=>showReceipt({...r,already:true});
+   if(spec.index>0)revealFoil(render);else render();
+  }
+  function footer(r){
+   const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
+   replay.textContent='Rivedi premi';
+   replay.addEventListener('click',()=>{play(spec.index,'baule');playReceiptAgain(r);});
+   f.append(replay);return f;
+  }
   function receiptResources(r){
-   display=label(create('ul','f1-resources'),r.already?'Premi già ricevuti':'Premi ricevuti');
-   position(display,g.display);
    const p=r.received;
-   const amount=n=>(r.already?'':'+')+n;
-   [['Crediti Fulmine della Centrale',p.central],['riparazioni',p.repairs],['crediti normali',p.credits]].forEach(([name,n],i)=>{
-    const li=create('li','f1-item'),value=create('strong','f1-amount');
-    value.textContent=amount(n);li.append(value,document.createTextNode(name));li.style.setProperty('--stamp',i);display.append(li);
-   });
-   if(r.already){const li=create('li','f1-receipt-note');li.textContent='Già riscattati';display.append(li);}
-   plate.append(display);
+   display=label(create('section','f1-resources'),'Premi del baule');
+   position(display,[.50,.50,.78]);
+   const stack=create('ul','f1-loot');
+   const labels=[
+    ['Crediti Fulmine della Centrale',p.central,'central'],
+    ['Riparazioni',p.repairs,'repair'],
+    ['Crediti normali',p.credits,'normal'],
+   ];
+   for(const [i,[name,n,kind]] of labels.entries()){
+    if(!n)continue;
+    const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
+    li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
+    if(kind==='central')figure.append(img(new URL('../centrale/modulo-crediti.webp',base).href,'f1-loot-icon'));
+    if(kind==='repair'){
+     // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
+     figure.innerHTML='<svg viewBox="-16 -13 26 26" aria-hidden="true"><defs><linearGradient id="f1-filo-metal" x2=".95" y2=".7"><stop stop-color="#835735"/><stop offset=".23" stop-color="#f8dda0"/><stop offset=".49" stop-color="#b48149"/><stop offset=".7" stop-color="#fff0b0"/><stop offset="1" stop-color="#795031"/></linearGradient><linearGradient id="f1-filo-glass" x2=".2" y2="1"><stop stop-color="#b5ecda"/><stop offset=".42" stop-color="#529f94"/><stop offset=".68" stop-color="#24686a"/><stop offset="1" stop-color="#123335"/></linearGradient></defs><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-5-3v-3z" fill="url(#f1-filo-metal)" stroke="#cead74" stroke-width=".55"/><path d="M-12-5v7m17-7v7M-9 10h11" fill="none" stroke="#553c29" stroke-width=".85"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="url(#f1-filo-glass)" stroke="#c9dbac" stroke-width=".66"/><path d="M-4-7v13m-4-8 4-2 4 2m-7 4 3 2 3-2" stroke="#daf6d5" stroke-width=".45" opacity=".72" fill="none"/></svg>';
+    }
+    // Exact normal credit ResourceGlyph from the official Helios wallet.
+    if(kind==='normal')figure.innerHTML='<svg aria-hidden="true" viewBox="0 0 26 26"><path d="m3 12 4-6 12-2 5 4-3 8-13 3-5-3z" fill="#926635"/><path d="m3 11 4-6 12-2 5 4-4 7-12 3z" fill="#e8bf71"/><path d="m7 10 2-3 9-2 3 2-2 4-10 3z" fill="#70522e"/><path d="m17 7-5 1-2 3 5-1" fill="none" stroke="#ffe3a1" stroke-width="1.7"/><path d="m7 18 13-3 3-5" fill="none" stroke="#f8d796"/></svg>';
+    value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
+   }
+   const note=create('p','f1-receipt-note');note.textContent=r.already?'Già riscattati':'Premi ricevuti';
+   display.append(stack,note,footer(r));plate.append(display);
   }
   function receiptCards(r){
    const single=r.received.cards.length===1;
-   display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Fulmine del pacchetto');position(display,[g.display[0],g.display[1]-.02,g.display[2]]);
-   const mini=create('div','f1-card-grid'),caption=create('p','f1-sample-caption');
-   caption.textContent=r.already?'Già riscattato':single?'Carta ricevuta':'7 carte ricevute';display.append(caption,mini);
+   display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Fulmine del pacchetto');
+   position(display,[.50,.52,.79]);
+   const mini=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
+   caption.textContent=r.already?'Già riscattato':single?'Carta ricevuta':'7 carte ricevute';display.append(caption,mini,guide,footer(r));
+   let count=single?1:0;
+   function updateGuide(){guide.textContent=single?'Tocca la carta per esaminarla':count===r.received.cards.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+r.received.cards.length;}
+   updateGuide();
    for(const [i,{id,name,rarity,path}] of r.received.cards.entries()){
-    const card=makeButton('f1-card',single?name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
+    const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
+    card.style.setProperty('--stamp',i);
     const front=img(path,'f1-card-front');
-    front.loading='lazy';const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
+    const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
     const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
     front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
     card.append(back,front,words);
     card.addEventListener('click',()=>{
-     const up=card.dataset.girata==='true';
-     if(up){
-       const expanded=card.dataset.ingrandita==='true';
-       mini.querySelectorAll('[data-ingrandita=true]').forEach(x=>delete x.dataset.ingrandita);
-       if(!expanded)card.dataset.ingrandita='true';return;
-     }
-     card.dataset.girata='true';card.setAttribute('aria-label',name+' · '+rarity+'. Tocca per ingrandire');words.hidden=false;play(spec.index,'incastro');
+     if(card.dataset.girata==='true'){showInspect({id,name,rarity,path},card);return;}
+     card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);
+     words.hidden=false;count++;updateGuide();play(spec.index,'incastro');
     });
     mini.append(card);
    }
    plate.append(display);
   }
+  function showReceipt(r){
+   if(spec.index<0)receiptResources(r);else receiptCards(r);
+  }
   async function receive(){
    const result=await grant();
    if(ended||display||!result)return;
    if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');showRetry(receive);return;}
-   if(spec.index<0)receiptResources(result);else receiptCards(result);
+   showReceipt(result);
    if(active===spec.index){
     announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===1?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
     (display.querySelector('button')||exit).focus({preventScroll:true});
    }
   }
-  function revealFoil(){
+  function revealFoil(onOpen=receive){
    const foil=makeButton('f1-object f1-pack','Apri il pacchetto Fulmine da sette carte');
    position(foil,[.50,g.chest[1]-.13,.19]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
-   foil.addEventListener('click',()=>{unlockSound();play(spec.index,'baule');foil.dataset.apertura='true';foil.disabled=true;
-    later(reduced?160:450,()=>{foil.remove();void receive();});
-   });
-   if(active===spec.index){announcing('Pacchetto Fulmine da sette carte. Apri il pacchetto.');foil.focus({preventScroll:true});}
+   const action=makeButton('jade-key f1-pack-action','Apri il pacchetto');
+   action.textContent='Apri il pacchetto';position(action,[.50,g.chest[1]+.05]);plate.append(action);
+   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.dataset.apertura='true';foil.disabled=true;action.remove();
+    later(reduced?160:450,()=>{foil.remove();void onOpen();});
+   };
+   foil.addEventListener('click',openFoil);action.addEventListener('click',openFoil);
+   if(active===spec.index){announcing('Pacchetto Fulmine da sette carte. Apri il pacchetto.');action.focus({preventScroll:true});}
   }
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
@@ -207,7 +257,7 @@ function open({onClose}={}){
    later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index>0)revealFoil();else void receive();});
   });
   set('inizio');choose(false);
-  return {spec,world,piece,get state(){return state;},cancelDrag(){
+  return {spec,world,piece,hideInspect,get state(){return state;},cancelDrag(){
     if(!held)return;const id=held.id;held=null;if(piece.hasPointerCapture(id))piece.releasePointerCapture(id);
     world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
   }};
@@ -215,7 +265,7 @@ function open({onClose}={}){
  const rooms=chamberSpecs.map(roomView);
  function show(next){
   if(next< -1||next>1)return;
-  rooms.find(r=>r.spec.index===active)?.cancelDrag();
+  const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
   active=next;canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
   for(const r of rooms){
    const on=r.spec.index===active;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
@@ -239,7 +289,7 @@ function open({onClose}={}){
  canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopPropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();el.close();}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!rooms[active+1].hideInspect())el.close();}
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
  },true);
  el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
