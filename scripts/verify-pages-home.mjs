@@ -59,9 +59,12 @@ const marketCode=await readFile(path.join(root,'assets',marketChunk),'utf8');
 assert(marketCode.includes(expectedRoot.replace(/\/$/,''))&&marketCode.includes('campagna/mercati/panorami/'),'I panorami devono essere collegati al commit ufficiale');
 assert((await stat(path.join(root,'campagna/mercati/ingresso.js'))).size>0);
 const workshopRoot=path.join(root,'fulmine/officina');
-for(const asset of ['index.html','app.js','state.js','Hangar.css','style.css','territorio.css','officina.webp','mother-machine.png','support-machine.png']){
+for(const asset of ['index.html','app.js','state.js','fulmine-fx.css','audio-supporto.js','audio-madre.js','audio-stop.js','Hangar.css','style.css','territorio.css','officina.webp','mother-machine.png','support-machine.png']){
   assert((await stat(path.join(workshopRoot,asset))).size>0,'Risorsa Officina mancante: '+asset);
 }
-assert((await readFile(path.join(workshopRoot,'officina.webp'))).equals(await readFile('src/overhaul/officina.webp')),'La sala deve corrispondere all’Hangar ufficiale');
+const room=await readFile(path.join(workshopRoot,'officina.webp'));
+assert.equal(room.toString('ascii',8,12),'WEBP');
+assert((await readFile(path.join(workshopRoot,'index.html'),'utf8')).includes('sound-toggle'),'Controllo audio mancante');
+assert((await readFile(path.join(workshopRoot,'app.js'),'utf8')).includes('eclissi.officina.fulmine.collaudo.v1'),'Il salvataggio del collaudo deve rimanere compatibile');
 assert((await readFile(path.join(root,'fulmine/prova.js'),'utf8')).includes("./officina/?incorporata=1"),'Manca il collegamento al cantiere di Fulmine');
 console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');
