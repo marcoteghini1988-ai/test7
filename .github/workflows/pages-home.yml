@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'abf61249b5a26c96f7c769e620ab5c21d783b174' && github.event.head_commit.message == 'Pedana a pavimento e lavorazione Fulmine [pages-stage-fulmine]') ||
       (github.event.before == 'f2dd60ec4e7adca450330f46922b6f0880d22469' &&
       github.event.head_commit.message == 'Carica la revisione esatta del collaudo [pages-stage-loader]') ||
       (github.event.before == 'c159ff9e17046f98d88d0a9155e2d7daabb25a31' &&
@@ -48,9 +49,9 @@ jobs:
     permissions:
       contents: write
     env:
-      STAGING_REQUESTED: ${{ inputs.build_staging == true || github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' || github.event.head_commit.message == 'Collaudo completo senza requisiti [pages-stage-libero]' || github.event.head_commit.message == 'Collaudo con la collezione completa [pages-stage-collezione]' || github.event.head_commit.message == 'Pubblica il collaudo con tutte le carte [pages-stage-completo]' }}
+      STAGING_REQUESTED: ${{ inputs.build_staging == true || github.event.head_commit.message == 'Pedana a pavimento e lavorazione Fulmine [pages-stage-fulmine]' || github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' || github.event.head_commit.message == 'Collaudo completo senza requisiti [pages-stage-libero]' || github.event.head_commit.message == 'Collaudo con la collezione completa [pages-stage-collezione]' || github.event.head_commit.message == 'Pubblica il collaudo con tutte le carte [pages-stage-completo]' }}
       VITE_PUBLIC_BASE: /test7/
-      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' && '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' || ( (github.event.head_commit.message == 'Collaudo completo senza requisiti [pages-stage-libero]' || github.event.head_commit.message == 'Collaudo con la collezione completa [pages-stage-collezione]' || github.event.head_commit.message == 'Pubblica il collaudo con tutte le carte [pages-stage-completo]' || github.event.head_commit.message == 'Carica la revisione esatta del collaudo [pages-stage-loader]') && '305be43f8ff0e6923e7f2058f2ab44c37d5ba8be') || github.sha }}/public/assets/
+      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' && '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' || ( (github.event.head_commit.message == 'Pedana a pavimento e lavorazione Fulmine [pages-stage-fulmine]' || github.event.head_commit.message == 'Collaudo completo senza requisiti [pages-stage-libero]' || github.event.head_commit.message == 'Collaudo con la collezione completa [pages-stage-collezione]' || github.event.head_commit.message == 'Pubblica il collaudo con tutte le carte [pages-stage-completo]' || github.event.head_commit.message == 'Carica la revisione esatta del collaudo [pages-stage-loader]') && '305be43f8ff0e6923e7f2058f2ab44c37d5ba8be') || github.sha }}/public/assets/
       ECLISSI_WEB_LIGHT: '1'
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +86,10 @@ jobs:
           node scripts/staging/sblocca-citta.mjs dist-staging
           node scripts/staging/applica.mjs dist-staging/collaudo/officine/index.html dist-staging/collaudo/officine/index.html
           node scripts/staging/sblocca-officine.mjs dist-staging
+          node scripts/staging/fulmine/pedana-fulmine.mjs dist-staging
+          node scripts/staging/fulmine/attrezzi-fulmine.mjs dist-staging
+          node scripts/staging/fulmine/evoluzioni-officine.mjs dist-staging
+          node scripts/staging/fulmine/rivelazione-rarita.mjs dist-staging
           STAGE_REMOTE_PACK=1 STAGE_OFFICIAL_SHA="$(printf %s "$VITE_ASSET_ROOT" | cut -d/ -f6)" STAGE_OFFICIAL_PUBLIC=public node scripts/staging/postbuild.mjs dist-staging /test7/collaudo-gioco/ dist-release
           node scripts/staging/remote-bootstrap.mjs manifest dist-staging
       - name: Salva i file del collaudo sul ramo GitHub dedicato
