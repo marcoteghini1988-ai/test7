@@ -28,13 +28,13 @@ const words={
   cannon:['','Un colpo autonomo','su un bersaglio valido.'],
   ballista:['MADRE','Se ferisce la Madre, lascia un cristallo positivo.','Polarità opposta in questo o nel tuo prossimo turno'],
   turret:['PER TURNO','Un colpo per turno proprio su un bersaglio valido.','Occupa uno slot finché è attiva.'],
-  howitzer:['PER NAVE','Un colpo per nave nemica attiva.','Colpisce anche la Madre coperta dai Supporti.']
+  howitzer:['PER MACCHINA','Un colpo per macchina nemica attiva.','Colpisce anche la Madre coperta dai Supporti.']
  },
  en:{
   cannon:['','One autonomous shot','at a valid target.'],
   ballista:['MOTHER','Damage to Mother leaves a positive crystal.','Opposite polarity this or your next turn'],
   turret:['PER TURN','One shot at a valid target each of your turns.','Occupies one slot while active.'],
-  howitzer:['PER SHIP','One hit per active enemy ship.','Hits Mother even behind Support cover.']
+  howitzer:['PER MACHINE','One hit per active enemy machine.','Hits Mother even behind Support cover.']
  }
 };
 

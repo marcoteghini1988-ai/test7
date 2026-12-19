@@ -87,7 +87,7 @@ const DESIGNS=[
       "pattern": "sweep",
       "baseDamage": 11
     },
-    "description": "Un colpo da 11 HP su ciascuna navicella avversaria operativa, incluse le due di supporto e la madre."
+    "description": "Un colpo da 11 HP su ciascuna macchina avversaria operativa, incluse le due di supporto e la madre."
   },
   {
     "id": "weapon-designed-plasma-torretta-piroclastica",

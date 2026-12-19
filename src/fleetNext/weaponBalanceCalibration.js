@@ -51,7 +51,7 @@ function description(source,s){
   case 'repeat-shot':return prefix+base+' HP per ciascuno di '+t+
    ' turni propri; occupa uno slot finche attiva.';
   case 'sweep-shot':return prefix+base+
-   ' HP su ciascuna nave nemica operativa; un colpo per bersaglio.';
+   ' HP su ciascuna macchina nemica operativa; un colpo per bersaglio.';
   case 'energy-burst-shot':return prefix+base+' HP e fino a '+s.maxExtraShots+
    ' colpi supplementari da '+s.extraDamage+' HP con Energie '+e+
    ' in pila, non consumate.';
@@ -79,7 +79,7 @@ function description(source,s){
   case 'target-dependent':return prefix+p.supportDamage+' HP a un supporto oppure '+p.motherDamage+' HP alla madre.';
   case 'multi':case 'spread':return prefix+n+' colpi separati da '+b+
    ' HP'+(p.pattern==='spread'?', distribuibili tra madre e supporti':'')+'.';
-  case 'sweep':return prefix+b+' HP a ciascuna nave nemica operativa.';
+  case 'sweep':return prefix+b+' HP a ciascuna macchina nemica operativa.';
   case 'repeat':case 'wandering-shrapnel':return prefix+b+
    ' HP per '+active+' turni propri'+(p.pattern==='wandering-shrapnel'?', cambiando bersaglio quando possibile':'')+'.';
   case 'character':return prefix+b+' HP, +'+p.bonusPercent+

@@ -1,7 +1,7 @@
 {
   "weapon-designed-plasma-lanciafiamme-ventaglio": {
     "name": "Lanciafiamme a Ventaglio",
-    "description": "Un colpo da 7 HP per ogni nave nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
+    "description": "Un colpo da 7 HP per ogni macchina nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
     "values": [
       "LANCIAFIAMME",
       "A VENTAGLIO",
@@ -12,7 +12,7 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "7",
       "HP A OGNI NEMICO",
       "UN VENTAGLIO DI FUOCO",
@@ -20,12 +20,12 @@
       "DIFESE APPLICABILI",
       "NESSUN COSTO ENERGIA",
       "TUTTI I NEMICI",
-      "1 / NAVE"
+      "1 / MACCHINA"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r": {
     "name": "Lanciafiamme a Ventaglio",
-    "description": "Un colpo da 17 HP per ogni nave nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
+    "description": "Un colpo da 17 HP per ogni macchina nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
     "values": [
       "LANCIAFIAMME",
       "A VENTAGLIO",
@@ -36,7 +36,7 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "17",
       "HP A OGNI NEMICO",
       "UN VENTAGLIO DI FUOCO",
@@ -44,12 +44,12 @@
       "DIFESE APPLICABILI",
       "NESSUN COSTO ENERGIA",
       "TUTTI I NEMICI",
-      "1 / NAVE"
+      "1 / MACCHINA"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e": {
     "name": "Lanciafiamme a Ventaglio",
-    "description": "Un colpo da 41 HP per ogni nave nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
+    "description": "Un colpo da 41 HP per ogni macchina nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
     "values": [
       "LANCIAFIAMME",
       "A VENTAGLIO",
@@ -60,7 +60,7 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "41",
       "HP A OGNI NEMICO",
       "UN VENTAGLIO DI FUOCO",
@@ -68,12 +68,12 @@
       "DIFESE APPLICABILI",
       "NESSUN COSTO ENERGIA",
       "TUTTI I NEMICI",
-      "1 / NAVE"
+      "1 / MACCHINA"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l": {
     "name": "Lanciafiamme a Ventaglio",
-    "description": "Un colpo da 57 HP per ogni nave nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
+    "description": "Un colpo da 57 HP per ogni macchina nemica viva, madre inclusa. Le coperture dei supporti non proteggono la madre. Le Difese restano applicabili. Nessun costo Energia. Un turno.",
     "values": [
       "LANCIAFIAMME",
       "A VENTAGLIO",
@@ -84,7 +84,7 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "57",
       "HP A OGNI NEMICO",
       "UN VENTAGLIO DI FUOCO",
@@ -92,7 +92,7 @@
       "DIFESE APPLICABILI",
       "NESSUN COSTO ENERGIA",
       "TUTTI I NEMICI",
-      "1 / NAVE"
+      "1 / MACCHINA"
     ]
   },
   "weapon-memory-plasma": {

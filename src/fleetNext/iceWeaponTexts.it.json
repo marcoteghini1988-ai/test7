@@ -265,7 +265,7 @@
   },
   "weapon-confirmed-cryogenic-obice-polare": {
     "name": "Obice a Frantumazione Polare",
-    "description": "Infligge 7 HP nominali a ogni nave nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
+    "description": "Infligge 7 HP nominali a ogni macchina nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
@@ -276,20 +276,20 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "7",
-      "HP / NAVE",
-      "TUTTE LE NAVI NEMICHE",
-      "UN COLPO PER NAVE",
+      "HP / MACCHINA",
+      "TUTTE LE MACCHINE NEMICHE",
+      "UN COLPO PER MACCHINA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "NAVI ATTIVE",
-      "1 / NAVE"
+      "MACCHINE ATTIVE",
+      "1 / MACCHINA"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-r": {
     "name": "Obice a Frantumazione Polare",
-    "description": "Infligge 18 HP nominali a ogni nave nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
+    "description": "Infligge 18 HP nominali a ogni macchina nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
@@ -300,20 +300,20 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "18",
-      "HP / NAVE",
-      "TUTTE LE NAVI NEMICHE",
-      "UN COLPO PER NAVE",
+      "HP / MACCHINA",
+      "TUTTE LE MACCHINE NEMICHE",
+      "UN COLPO PER MACCHINA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "NAVI ATTIVE",
-      "1 / NAVE"
+      "MACCHINE ATTIVE",
+      "1 / MACCHINA"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-e": {
     "name": "Obice a Frantumazione Polare",
-    "description": "Infligge 44 HP nominali a ogni nave nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
+    "description": "Infligge 44 HP nominali a ogni macchina nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
@@ -324,20 +324,20 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "44",
-      "HP / NAVE",
-      "TUTTE LE NAVI NEMICHE",
-      "UN COLPO PER NAVE",
+      "HP / MACCHINA",
+      "TUTTE LE MACCHINE NEMICHE",
+      "UN COLPO PER MACCHINA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "NAVI ATTIVE",
-      "1 / NAVE"
+      "MACCHINE ATTIVE",
+      "1 / MACCHINA"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-l": {
     "name": "Obice a Frantumazione Polare",
-    "description": "Infligge 61 HP nominali a ogni nave nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
+    "description": "Infligge 61 HP nominali a ogni macchina nemica attiva, madre e supporti, con un colpo per bersaglio. Difese applicabili.",
     "values": [
       "OBICE A FRANTUMAZIONE",
       "POLARE",
@@ -348,15 +348,15 @@
       "DURATA",
       "1",
       "TURNO",
-      "DANNO / NAVE",
+      "DANNO / MACCHINA",
       "61",
-      "HP / NAVE",
-      "TUTTE LE NAVI NEMICHE",
-      "UN COLPO PER NAVE",
+      "HP / MACCHINA",
+      "TUTTE LE MACCHINE NEMICHE",
+      "UN COLPO PER MACCHINA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "NAVI ATTIVE",
-      "1 / NAVE"
+      "MACCHINE ATTIVE",
+      "1 / MACCHINA"
     ]
   },
   "weapon-confirmed-cryogenic-scarica-brina": {
@@ -619,7 +619,7 @@
       "DISTRIBUIBILI TRA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "FINO A 3 NAVI",
+      "FINO A 3 MACCHINE",
       "3 DARDI"
     ]
   },
@@ -643,7 +643,7 @@
       "DISTRIBUIBILI TRA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "FINO A 3 NAVI",
+      "FINO A 3 MACCHINE",
       "3 DARDI"
     ]
   },
@@ -667,7 +667,7 @@
       "DISTRIBUIBILI TRA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "FINO A 3 NAVI",
+      "FINO A 3 MACCHINE",
       "3 DARDI"
     ]
   },
@@ -691,7 +691,7 @@
       "DISTRIBUIBILI TRA",
       "MADRE E SUPPORTI",
       "DIFESE APPLICABILI",
-      "FINO A 3 NAVI",
+      "FINO A 3 MACCHINE",
       "3 DARDI"
     ]
   },
