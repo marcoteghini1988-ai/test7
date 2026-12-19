@@ -63,12 +63,21 @@
    try{if(storage)storage.setItem(key,JSON.stringify(next));}catch{return false;}
    record=next;return true;
   }
+  const earned=s=>Number.isSafeInteger(s.stageTreasureCredits)&&s.stageTreasureCredits>=0?s.stageTreasureCredits:0;
   function marketView(s){
    const rates=LEVELS[s.level];
-   return {credits:STAGE_FUNDS,capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:true};
+   return {credits:STAGE_FUNDS+earned(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:true};
   }
   const market=Object.freeze({
    snapshot(){return marketView(read());},
+   creditStageTreasure(id,amount){
+    if(label!=='Fulmine'||id!=='stage-fulmine-tre-sale:sinistra:v1'||amount!==100)return null;
+    const s=read(), claim=s.stageTreasureCreditClaim;
+    if(claim===id)return {ok:true,already:true,earned:earned(s)};
+    const stack=earned(s)+amount;
+    if(!Number.isSafeInteger(stack)||!write({...s,stageTreasureCredits:stack,stageTreasureCreditClaim:id}))return null;
+    return {ok:true,earned:stack};
+   },
    isRestored(){return read().shopRestored===true;},
    restore(){const s=read();return s.shopRestored===true||write({...s,shopRestored:true});},
    commit({cost,revision,receipt}={}){
@@ -77,7 +86,7 @@
     let saved;try{saved=copy(receipt);}catch{return null;}
     const s=read();
     if(s.revision!==revision)return null;
-    const next={...s,revision:s.revision+1,receipt:saved};
+    const next={...s,stageTreasureCredits:Math.max(0,earned(s)-cost),revision:s.revision+1,receipt:saved};
     return write(next)?marketView(next):null;
    }
   });

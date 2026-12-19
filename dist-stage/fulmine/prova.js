@@ -353,7 +353,7 @@ function render(){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
   if(central||sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
-   buttons.push({kind:'enter',fire:()=>sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):entra(sel==='torre'?'torre':'dettaglio')});
+   buttons.push({kind:'enter',fire:()=>sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):sel==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio')});
   }
   if(!done&&(stato.boss||officinaStage?.staged)){
    buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:!officinaStage?.staged&&stato.crediti<R.costo,fire:()=>{

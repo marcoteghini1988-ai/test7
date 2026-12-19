@@ -11,6 +11,71 @@ const placements={
  risorsa:[[.183,.622,.132,.170],[.395,.622,.132,.170],[.609,.622,.132,.170],[.823,.622,.132,.170]],
 };
 let session=null;
+const sounds=['ronzio','incastro','scarica'];
+function plantAudio(el){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ let ctx,master,bed,dead=false,revision=0;
+ const buffers=new Map(),notes=new Set();
+ const visible=()=>!dead&&el.open&&!document.hidden&&root.dataset.presente!=='false';
+ const alive=()=>visible()&&root.dataset.audio==='true';
+ function load(id){
+  if(!buffers.has(id))buffers.set(id,fetch(new URL(id+'.ogg',base)).then(r=>{
+   if(!r.ok)throw Error('Missing plant audio');return r.arrayBuffer();
+  }).then(data=>ctx.decodeAudioData(data)).catch(()=>null));
+  return buffers.get(id);
+ }
+ function init(){
+  if(!Audio)return false;
+  if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
+  return true;
+ }
+ function stopNotes(){
+  for(const n of notes){try{n.stop();}catch{}}
+  notes.clear();
+ }
+ async function sync(){
+  const stamp=++revision;
+  el.toggleAttribute('data-alimentata',visible());
+  if(!alive()){
+   if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.value=0;stopNotes();void ctx.suspend().catch(()=>{});}
+   return;
+  }
+  try{
+   if(!init())return;
+   await ctx.resume();
+   if(stamp!==revision||!alive())return;
+   master.gain.setTargetAtTime(.48,ctx.currentTime,.075);
+   const sound=await load('ronzio');
+   if(sound&&stamp===revision&&alive()&&!bed){
+    bed=ctx.createBufferSource();bed.buffer=sound;bed.loop=true;bed.connect(master);bed.start();
+   }
+   for(const cue of sounds.slice(1))void load(cue);
+  }catch{}
+ }
+ const prefs=new MutationObserver(sync);
+ prefs.observe(root,{attributes:true,attributeFilter:['data-audio','data-presente']});
+ document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',hide);window.addEventListener('pageshow',sync);
+ function hide(){el.removeAttribute('data-alimentata');if(ctx){++revision;master.gain.value=0;stopNotes();void ctx.suspend().catch(()=>{});}}
+ async function upgrade(){
+  if(!alive()||!ctx)return;
+  const stamp=revision;
+  const [incastro,scarica]=await Promise.all(sounds.slice(1).map(load));
+  if(!alive()||revision!==stamp||ctx.state!=='running')return;
+  for(const [sample,gain,delay] of [[incastro,.55,0],[scarica,.34,.19]]){
+   if(!sample)continue;
+   const node=ctx.createBufferSource(),mix=ctx.createGain();
+   node.buffer=sample;mix.gain.value=gain;node.connect(mix).connect(master);notes.add(node);
+   node.onended=()=>{notes.delete(node);node.disconnect();mix.disconnect();};
+   node.start(ctx.currentTime+delay);
+  }
+ }
+ function close(){
+  dead=true;++revision;prefs.disconnect();document.removeEventListener('visibilitychange',sync);
+  window.removeEventListener('pagehide',hide);window.removeEventListener('pageshow',sync);
+  if(ctx){master.gain.value=0;stopNotes();try{bed?.stop();}catch{}void ctx.close().catch(()=>{});}
+ }
+ return {sync,upgrade,close};
+}
 const url=name=>new URL(name+'.webp',base).href;
 const preload=new Map();
 for(const {id} of rooms)for(const name of [id,'modulo-'+id]){
@@ -20,6 +85,30 @@ const create=(name,cls)=>Object.assign(document.createElement(name),{className:c
 const label=(el,s)=>{el.setAttribute('aria-label',s);return el;};
 const makeButton=(cls,text)=>{const b=label(create('button',cls),text);b.type='button';return b;};
 const raster=(name,cls)=>Object.assign(create('img',cls),{src:url(name),alt:'',decoding:'async',draggable:false});
+function activityArt(id,pane){
+ const rasterLayer=(cls,x,y,w,h,source='scarica')=>{
+  const layer=create('span','fc-current-art '+cls),im=raster(source,'fc-charge-raster');
+  for(const [k,v] of [['x',x],['y',y],['w',w],['h',h]])layer.style.setProperty('--'+k,100*v+'%');
+  layer.setAttribute('aria-hidden','true');layer.append(im);pane.append(layer);
+  return layer;
+ };
+ // Coordinates in the actual frame, calibrated to the illuminated windows
+ // and the support contacts—not a foreground overlay over the whole scene.
+ if(id==='crediti')rasterLayer('fc-source',.499,.210,.390,.095);
+ else rasterLayer('fc-source',.500,.253,.350,.096);
+ return placements[id].map(([x,y,w,h],j)=>{
+  const feed=id==='crediti'
+    ?rasterLayer('fc-feed fc-feed-crediti',x,.691,.143,.044,'bagliore')
+    :rasterLayer('fc-feed fc-feed-risorsa',x,.555,.102,.127);
+  feed.style.setProperty('--delay',j*.18+'s');
+  const cell=id==='crediti'
+   ?rasterLayer('fc-cell fc-cell-crediti',x,y-h*.51,w*.72,h*.653,'bagliore')
+   :rasterLayer('fc-cell fc-cell-risorsa',x,y-h*.45,w*.66,h*.56);
+  cell.style.setProperty('--delay',j*.31+'s');
+  const surge=rasterLayer('fc-surge',x,y-h*.51,w*.88,h*.94);
+  return {feed,cell,surge};
+ });
+}
 function silenceCity(on){
  if(on)root.dataset.centraleInterno='aperto';else delete root.dataset.centraleInterno;
  root.dispatchEvent(new Event('fulmine:presenza'));
@@ -50,20 +139,29 @@ function open({onClose}={}){
    fig.style.setProperty('--y',100*y+'%');fig.style.setProperty('--w',100*w+'%');fig.style.setProperty('--h',100*h+'%');
    pane.append(fig);return fig;
   });
+  const effects=activityArt(id,pane);
   const control=create('div','fc-control');
   const current=create('p','fc-current'), command=makeButton('fc-command','Migliora il deposito');
   command.textContent='Migliora il deposito';control.append(current,command);pane.append(control);plate.append(pane);
-  return {pane,props,current,command};
+  return {pane,props,effects,current,command};
  });
  let active=0,ended=false,drag=null,mutedClickUntil=0, transition=null,busy=[null,null];
+ const audio=plantAudio(el);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const setStatus=(s)=>{status.textContent=s;};
  function render(){
   const {id,title,description}=rooms[active];
   el.dataset.deposit=id;heading.textContent=title;
-  panes.forEach(({pane,props,current,command},i)=>{
+  panes.forEach(({pane,props,effects,current,command},i)=>{
    const level=levels[i], opened=i===active;pane.inert=!opened;pane.setAttribute('aria-hidden',String(!opened));
-   pane.dataset.miglioramento=String(level);props.forEach((img,j)=>img.toggleAttribute('data-attiva',level>=j));
+   pane.dataset.miglioramento=String(level);props.forEach((img,j)=>{
+    img.toggleAttribute('data-attiva',level>=j);
+    img.toggleAttribute('data-inserzione',busy[i]?.target===j&&level===j);
+   });
+   effects.forEach(({feed,cell,surge},j)=>{
+    feed.toggleAttribute('data-attiva',level>=j);cell.toggleAttribute('data-attiva',level>=j);
+    surge.toggleAttribute('data-innesto',busy[i]?.target===j&&level===j);
+   });
    current.textContent=level?'Miglioramento '+level+' di 3':'Impianto base';
    command.textContent=level<3?'Migliora il deposito':'Rivedi dall’inizio';
    command.setAttribute('aria-label',level<3?'Prova il miglioramento '+(level+1)+' di 3, '+rooms[i].title.toLowerCase():'Rivedi dall’inizio, '+rooms[i].title.toLowerCase());
@@ -82,18 +180,18 @@ function open({onClose}={}){
   if(ended||i!==active||busy[i]||performance.now()<mutedClickUntil)return;
   const level=levels[i];
   if(level===3){levels[i]=0;render();setStatus(rooms[i].title+': tornato alla configurazione base nella prova.');return;}
-  const token={timer:null};busy[i]=token;render();
+  const token={timer:null,target:level+1};busy[i]=token;render();
   const im=preload.get('modulo-'+rooms[i].id);
   try{await im.decode();}catch{
    if(ended||busy[i]!==token)return;
    busy[i]=null;render();setStatus('L’illustrazione non è disponibile. Riprova.');return;
   }
   if(ended||busy[i]!==token)return;
-  levels[i]=level+1;render();
+  levels[i]=level+1;render();void audio.upgrade();
   setStatus(rooms[i].title+', miglioramento '+(level+1)+' di 3. Nessun credito o risorsa è stato modificato.');
   token.timer=setTimeout(()=>{
    if(ended||busy[i]!==token)return;busy[i]=null;render();
-  },reduced?0:360);
+  },reduced?90:780);
  }));
  el.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||e.target.closest('.fc-return,.fc-way'))return;
@@ -117,9 +215,9 @@ function open({onClose}={}){
  el.addEventListener('close',()=>{
   if(ended)return;ended=true;clearTimeout(transition);
   for(const entry of busy)if(entry)clearTimeout(entry.timer);
-  session=null;el.remove();silenceCity(false);onClose?.();
+  audio.close();session=null;el.remove();silenceCity(false);onClose?.();
  },{once:true});
- setStatus(render());session=el;document.body.append(el);el.showModal();silenceCity(true);exit.focus({preventScroll:true});
+ setStatus(render());session=el;document.body.append(el);el.showModal();silenceCity(true);void audio.sync();exit.focus({preventScroll:true});
  return true;
 }
 window.FulmineCentrale=Object.freeze({open});
