@@ -93,6 +93,37 @@ const sixthIds=[
  'weapon-memory-plasma',
  'weapon-memory-plasma-rarity-l'
 ];
+const seventhIds=[
+ 'weapon-designed-plasma-torretta-piroclastica',
+ 'weapon-designed-plasma-torretta-piroclastica-rarity-e',
+ 'weapon-designed-plasma-torretta-piroclastica-rarity-l',
+ 'weapon-confirmed-refrigerant-gemellata',
+ 'weapon-confirmed-refrigerant-gemellata-rarity-e',
+ 'weapon-confirmed-refrigerant-gemellata-rarity-l',
+ 'weapon-designed-refrigerant-idrocannone-doppia-mandata',
+ 'weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e',
+ 'weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l',
+ 'weapon-designed-refrigerant-diffusore-marea',
+ 'weapon-designed-refrigerant-diffusore-marea-rarity-e',
+ 'weapon-designed-refrigerant-diffusore-marea-rarity-l',
+ 'weapon-designed-refrigerant-torretta-crioguidata',
+ 'weapon-designed-refrigerant-torretta-crioguidata-rarity-e',
+ 'weapon-designed-refrigerant-torretta-crioguidata-rarity-l',
+ 'weapon-designed-refrigerant-ariete-fosse',
+ 'weapon-designed-refrigerant-ariete-fosse-rarity-e',
+ 'weapon-designed-refrigerant-ariete-fosse-rarity-l',
+ 'weapon-new-cryogenic-05',
+ 'weapon-new-cryogenic-05-rarity-e',
+ 'weapon-new-cryogenic-05-rarity-l',
+ 'weapon-confirmed-cryogenic-scarica-brina',
+ 'weapon-confirmed-cryogenic-scarica-brina-rarity-l',
+ 'weapon-designed-cryogenic-acceleratore-boreale',
+ 'weapon-designed-cryogenic-acceleratore-boreale-rarity-e',
+ 'weapon-designed-cryogenic-acceleratore-boreale-rarity-l',
+ 'weapon-designed-cryogenic-compressore-impulso',
+ 'weapon-designed-cryogenic-compressore-impulso-rarity-e',
+ 'weapon-designed-cryogenic-compressore-impulso-rarity-l'
+];
 const eleventhIds=[
  'weapon-design-20261126-refrigerant-pressione-isobarica',
  'weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e',
@@ -207,10 +238,10 @@ const eighthIds=[
 ];
 const fifthIds=fifthBatch.map(([id])=>id);
 
-test('La base comune accetta soltanto le 281 varianti approvate',()=>{
- const ids=['weapon-design-20261126-gravity-tenebre-infinite',...eleventhIds,...tenthIds,...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+test('La base comune accetta soltanto le 310 varianti approvate',()=>{
+ const ids=['weapon-design-20261126-gravity-tenebre-infinite',...eleventhIds,...tenthIds,...ninthIds,...eighthIds,...seventhIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(catalog).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,281);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,310);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
@@ -377,9 +408,12 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
  const ids=Object.keys(catalog).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,281);
+ assert.equal(ids.length,310);
  for(const id of ids){
-  for(const text of [card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed,
+  // The seventh batch replaces displayed text only. Keep the historical
+  // source check for all 281 preceding editions and verify both UI locales for all 310.
+  const original=[card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed];
+  for(const text of [...(seventhIds.includes(id)?[]:original),
     ...['it','en'].flatMap(locale=>{
      const face=localizedCardText(card(id),locale);
      return [face.name,face.unit,...face.lines,face.description];
@@ -534,4 +568,21 @@ test('Undicesimo lotto · 24 fronti, immagini approvate e Cannone Solare IT/EN',
   return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
  });
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'079d681fee3ec8791e0cabe9330823c784e2155ef0613671b76d2767c27f3f1a');
+});
+
+test('Settimo lotto: 29 edizioni approvate, immagini originali e testi IT/EN',()=>{
+ assert.equal(seventhIds.length,29);
+ const rows=seventhIds.map(id=>{
+  const path=fullBleedArt(id);
+  assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/seventh/'+id+'.webp');
+  assert.equal(cardPreviewFacePath(id),path);
+  for(const lang of ['it','en']){
+   const f=fullBleedFields(id,lang);
+   assert.equal(f.tier,['Comune','Rara','Epica','Leggendaria'].indexOf(card(id).rarita));
+   assert.ok(cardFrontLayout(f,true).some(s=>s.value===f.unit));
+   assert.ok(f.lines.every(line=>localizedCardText(card(id),lang).description.includes(line)));
+  }
+  return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
+ });
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'d7836ebc19114b57f14071705d02052c8c6a7aee4929043d7336ec0cf9d26d5a');
 });

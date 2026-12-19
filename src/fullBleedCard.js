@@ -10,12 +10,13 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 // Pages can still point its other assets at a pre-release revision during staging.
 // The approved Strategy and eleventh Robot Attack illustrations share this snapshot.
 const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/e402ccf5a12e9fc3432c60bddaef7c6f21aadf31/public/assets/';
+const seventhRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/94ef98cd8bacbecaf2adec56f1fa2854a66d12ea/public/assets/';
 export function fullBleedArt(id){
  const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
  const dir=hasStrategyFront(id)?'strategy01':remoteRobotFolder(id);
  if(dir){
   const root=import.meta.env?.VITE_ASSET_ROOT;
-  const remote=root&&(dir==='strategy01'||dir==='eleventh')?approved54Root:root;
+  const remote=root&&dir==='seventh'?seventhRoot:root&&(dir==='strategy01'||dir==='eleventh')?approved54Root:root;
   const folder=remote?remote.replace(/\/+$/,'')+'/fleet-weapon-fronts/full-bleed/':path;
   return folder+dir+'/'+id+'.webp';
  }
