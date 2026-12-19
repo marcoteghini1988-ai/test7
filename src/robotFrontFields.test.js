@@ -533,5 +533,5 @@ test('Undicesimo lotto · 24 fronti, immagini approvate e Cannone Solare IT/EN',
   }
   return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
  });
- assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'6e149d37eb215b2da83cd9751bf23ce684883d1d86adefc1c4ab49ded4a9e1af');
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'079d681fee3ec8791e0cabe9330823c784e2155ef0613671b76d2767c27f3f1a');
 });

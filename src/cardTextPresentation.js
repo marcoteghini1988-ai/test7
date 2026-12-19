@@ -1,3 +1,4 @@
+import {hasStrategyFront} from './strategyFronts.js';
 import {fullBleedFields} from './fullBleedCard.js';
 import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
@@ -174,6 +175,8 @@ export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card')
  const engraving=robotAttackTextPath(id,normalizeCardTextLocale(locale));
  if(engraving)return `<image href="${engraving}" x="0" y="0" width="3072" height="4608"/>`;
  if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;
+ // The remaining Strategy fallback images already contain their lettering.
+ if(hasStrategyFront(id))return '';
  if(antilightVariant(id)||shadowVariant(id)){
   const draw=antilightVariant(id)?shadowTextSvg:batchShadowSvg;
   return draw(id,normalizeCardTextLocale(locale),unique).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');

@@ -74,7 +74,7 @@ export function CardInk({fields:f,cardId,className='',style}){
  const shade=(cx,cy,rx,ry,opacity)=><ellipse {...{cx,cy,rx,ry,opacity}} fill={`url(#${prefix}shade)`}/>;
  return <svg ref={ref} className={'weapon-salvo-marks card-text-layer full-bleed-ink '+className} style={style}
   viewBox={CARD_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false"
-  data-ink-outline={outline?'true':undefined} data-card-text-id={cardId} data-card-text-locale={f.locale} data-size={mini?'mini':'full'}>
+  data-fixed={f.fixed?'true':undefined} data-ink-outline={outline?'true':undefined} data-card-text-id={cardId} data-card-text-locale={f.locale} data-size={mini?'mini':'full'}>
   <defs>
    <radialGradient id={prefix+'shade'}>
     <stop stopColor="#090807"/><stop offset=".52" stopColor="#0a0807" stopOpacity=".67"/><stop offset="1" stopColor="#0a0807" stopOpacity="0"/>
