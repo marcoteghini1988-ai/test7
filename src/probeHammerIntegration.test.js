@@ -20,7 +20,7 @@ test('Probe and Impactor keep their rarities and describe the mark in both langu
  for(const id of PROBE_HAMMER_CARD_IDS){
   assert.equal(probeHammerVariant(id).rarity,card(id).rarita);
   assert.match(localizedCardText(card(id),'en').description,/mark|signal/i);
-  assert.match(localizedCardText(card(id),'it').description,/segnale/i);
+  assert.match(localizedCardText(card(id),'it').description,probeHammerVariant(id).kind==='probe'?/marca per l’Impattatore/i:/segnale/i);
  }
 });
 test('Real combo impacts are sequenced visibly and the turn waits for the last contact, without changing damage',()=>{
