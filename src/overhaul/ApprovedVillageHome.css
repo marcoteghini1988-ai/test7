@@ -101,3 +101,4 @@
 
 .helios-actions .helios-repair-badge{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;min-height:28px;padding:2px 6px;border:1px solid #bba67c99;border-radius:6px;background:#142732ed;color:#f7ecd5;font:700 12px/1 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 1px 3px #08121d90}
 .helios-repair-badge small{color:#d7e9ae;font:inherit}
+.approved-village-home:has(.crypt-loading) .approved-village-city[data-away=true]{visibility:visible}

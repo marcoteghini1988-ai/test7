@@ -34,7 +34,7 @@ const language={
  zh:['地穴试玩','重置','滑动旋转','已修复 · 空','损坏','修复中','修复','放置','查看','返回','请先完成站点','模型待批准','试玩 · 模拟收藏 · 加速时间','壁龛','回廊']
 };
 // Trial prerequisites exist only in this component. Never write them to a player inventory.
-const collection={cards:roster.map(g=>({shipId:g.motherId})),approvedGuardianClaims:roster.map(g=>g.bossEncounterId)};
+
 const initial=()=>({minerals:plans.reduce((n,p)=>n+p.minerals,0),village:{}});
 const art=roster.map(g=>motherMachineBattleArt(g.motherId,nativeMotherRarity(g.motherId),'enemy',ASSET_ROOT));
 function useExteriorPlot(frame,enabled){
@@ -82,7 +82,7 @@ function Facade({ring,stations}){
  </svg>;
 }
 
-function View({stations,ring,index,select,focus,t,toggle,reveal}){
+function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
  const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
  const [flat,setFlat]=useState(false);
  const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0};
@@ -105,17 +105,17 @@ function View({stations,ring,index,select,focus,t,toggle,reveal}){
   if(flat){sync(pos.current);reveal(true)}
  },[flat,reveal]);
  useEffect(()=>{sync(pos.current)},[stations,focus,flat]);
- function glide(n){
+ function glide(n,rotating=false){
   cancelAnimationFrame(anim.current);
   const start=pos.current,time=performance.now();
   function tick(now){
    const k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,now-time)/380);
    sync(start+(n-start)*(1-(1-k)**3));
-   if(k<1)anim.current=requestAnimationFrame(tick);
+   if(k<1)anim.current=requestAnimationFrame(tick);else if(rotating)onSettled?.();
   }
   anim.current=requestAnimationFrame(tick);
  }
- function move(n){select((n%10+10)%10);glide(n)}
+ function move(n){select((n%10+10)%10);glide(n,true)}
  function finish(e,cancel=false){
   const g=gesture.current;if(!g||g.id!==e.pointerId)return;
   gesture.current=null;
@@ -189,20 +189,36 @@ function TrialButton({directTouch,children,...props}){
  return <button ref={ref} {...props}>{children}</button>;
 }
 
-export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,cityPath}){
- const t=language[words.lang]||language.en;
- const [shown,reveal]=useState(false);
- React.useLayoutEffect(()=>{if(!inside||hidden)reveal(false)},[inside,hidden]);
- const ring=true,[index,choose]=useState(0),[focus,zoom]=useState(false);
+// Only the opt-in entry owns the simulated inventory and shortened clock.
+export default function CryptLab(props){
+ const collection=useMemo(()=>({cards:roster.map(g=>({shipId:g.motherId})),approvedGuardianClaims:roster.map(g=>g.bossEncounterId)}),[]);
  const [inv,set]=useState(initial),[now,time]=useState(Date.now);
- const {stations}=useMemo(()=>approvedCryptView(inv,collection,now),[inv,now]),st=stations[index];
- const plot=useExteriorPlot(frame,!noScene);
+ const {stations}=useMemo(()=>approvedCryptView(inv,collection,now),[inv,collection,now]);
  const running=stations.some(s=>s.job);
  useEffect(()=>{
   if(!running)return;
   const timer=setInterval(()=>time(Date.now()),180);
   return()=>clearInterval(timer);
  },[running]);
+ function act(st){
+  const stamp=Date.now();time(stamp);
+  set(source=>{
+   const result=(st.restored?placeApprovedCryptMother:startApprovedCryptRestoration)(source,collection,st.element,stamp);
+   if(!result.ok)return source;
+   if(!st.restored)result.inventory.village.cryptStations[st.element].job.readyAt=stamp+4000;
+   return result.inventory;
+  });
+ }
+ return <CryptRoom {...props} stations={stations} action={act} reset={()=>set(initial())}/>;
+}
+
+export function CryptRoom({frame,words,noScene,inside,hidden,enter,close,cityPath,stations,action,reset,controls,onSettled}){
+ const t=language[words.lang]||language.en;
+ const [shown,reveal]=useState(false);
+ React.useLayoutEffect(()=>{if(!inside||hidden)reveal(false)},[inside,hidden]);
+ const ring=true,[index,choose]=useState(0),[focus,zoom]=useState(false);
+ const st=stations[index],trial=!!reset;
+ const plot=useExteriorPlot(frame,trial&&!noScene);
  useEffect(()=>{
   if(!inside)return;
   function escape(e){if(!hidden&&e.key==='Escape'){if(focus)zoom(false);else close()}}
@@ -213,13 +229,7 @@ export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,
  function act(){
   if(st.motherPlaced){zoom(!focus);return}
   if(st.restored&&st.guardian.designPending)return;
-  const stamp=Date.now();time(stamp);
-  set(source=>{
-   const result=(st.restored?placeApprovedCryptMother:startApprovedCryptRestoration)(source,collection,st.element,stamp);
-   if(!result.ok)return source;
-   if(!st.restored)result.inventory.village.cryptStations[st.element].job.readyAt=stamp+4000;
-   return result.inventory;
-  });
+  action(st);
  }
  const facade=<Facade ring={ring} stations={stations}/>;
  const state=st.motherPlaced?st.guardian.name:st.job?t[5]+' · '+Math.ceil(st.remainingMs/1000)+' s':st.restored?t[3]:t[4];
@@ -227,24 +237,25 @@ export default function CryptLab({frame,words,noScene,inside,hidden,enter,close,
  return <>
  {(!inside||!shown)&&<>
   {plot&&!noScene&&createPortal(facade,plot)}
-  <div className="crypt-test-bar" inert={inside}><span>{t[0]}</span>
-   <button onClick={()=>{set(initial());select(0)}}>{t[1]}</button></div>
+  {trial&&<div className="crypt-test-bar" inert={inside}><span>{t[0]}</span>
+   <button onClick={()=>{reset();select(0)}}>{t[1]}</button></div>}
   {noScene&&<section className="crypt-access" inert={inside} style={{backgroundImage:'url('+cityPath.replace('helios-home.html','helios-valley.webp')+')'}}>
     <button aria-label={words.museum} onClick={enter}><img alt="" src={cityPath.replace('helios-home.html','volumi/museum-1.webp')}/>{facade}</button>
     <button className="crypt-key" onClick={enter}>{words.enter} · {words.museum}</button>
   </section>}
  </>}
  {inside&&<section className="thread-interior crypt-lab" aria-busy={!shown} inert={!shown} data-style="B" aria-label={words.museum} lang={words.lang}>
-  <View {...{stations,index,select,ring,focus,t,reveal}} toggle={()=>{if(st.territoryUnlocked&&!st.job)act()}}/>
+  <View {...{stations,index,select,ring,focus,t,reveal,onSettled}} toggle={()=>{if(st.territoryUnlocked&&!st.job&&(trial||st.restored))act()}}/>
   <header><TrialButton aria-label={words.returnVillage} directTouch={noScene} onClick={()=>{zoom(false);close()}}>‹ {words.returnVillage}</TrialButton></header>
   <div className="crypt-direction">‹　{t[2]}　›</div>
   <footer>
    <div aria-live="polite"><strong>{index+1}/10 · {st.guardian.name}</strong>
-   <div>{!st.motherPlaced&&state}</div></div>
+   <div>{!st.motherPlaced&&(trial||!st.job)&&state}</div></div>
+   {!trial?controls(st,t,<TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</TrialButton>):<>
    {st.guardian.designPending&&(st.restored||!st.territoryUnlocked)?<p>{t[11]}</p>:!st.territoryUnlocked?<p>{t[10]} {stations.findIndex(s=>!s.completed)+1}</p>:
     st.job?<progress max="4000" value={4000-st.remainingMs} aria-label={t[5]}/>:
     <TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</TrialButton>}
-   <small>{t[12]}</small>
+   <small>{t[12]}</small></>}
   </footer>
  </section>}
  </>;

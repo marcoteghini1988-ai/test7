@@ -11,7 +11,6 @@ import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {APPROVED_STARTER_MOTHER} from './starterMotherData.js';
 import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 import ApprovedTerritoryPanel from './ApprovedTerritoryPanel.jsx';
-import ApprovedCryptPanel from './ApprovedCryptPanel.jsx';
 import ApprovedEscalationPanel from './ApprovedEscalationPanel.jsx';
 import {approvedCryptView} from './cryptProgression.js';
 import {readShipCollection} from '../shipCollection.js';
@@ -27,6 +26,7 @@ import {useCampagnaCollaudo} from './CampagnaCollaudo.jsx';
 // authored village, new map and both unreleased machines have been approved.
 const APPROVED_TERRITORY_NAVIGATION_READY=false; // points 4–5 and visual acceptance pending
 export const APPROVED_TOUCH_HOME_RELEASE_READY=Boolean(APPROVED_STARTER_MOTHER.playable&&EVENT_HORIZON.releaseReady&&APPROVED_TERRITORY_NAVIGATION_READY);
+const ApprovedCryptPanel=React.lazy(()=>import('./ApprovedCryptPanel.jsx'));
 const CryptLab=React.lazy(()=>import('./CryptLab.jsx'));
 const allowed=new Set(['assetto','album','hangar','arena','arenaInfo','arenaUpgrade','hangarUpgrade','shopUpgrade','shop','events','crypt','maps']);
 const labels={assetto:'Zaino',album:'Biblioteca',hangar:'Hangar',arena:'Arena',arenaInfo:'Info Arena',arenaUpgrade:'Migliora Arena',shop:'Shop',events:'Missioni giornaliere',crypt:'Cripta',maps:'Mappe',campaign:'Campagna',secret:'Territorio segreto'};
@@ -116,6 +116,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   restoration.current?.play(level);
  }
  function checkTrialScene(event){
+  if(official)buildings.current.clear();
   if(restorationTrial)restoration.current=prepareBuilding(event.currentTarget.contentDocument,'arena',true);
   const canvas=event.currentTarget.contentDocument?.getElementById('view');
   try{setNoScene(!canvas?.getContext('webgl2'));}catch{setNoScene(true);}
@@ -246,7 +247,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
    <p>{words.description}</p>
    <ol>{APPROVED_VILLAGE_TRACKS.arena.labels.map((label,i)=><li key={label}>{words.level} {i+1} · {words.levels[i]||label}{i+1===view.arenaLevel?' · '+words.current:''}</li>)}</ol>
   </section>:
-  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} modeActions={modeActions}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='crypt'?<ApprovedCryptPanel embedded navigation={wallet} onExit={close} onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
+  panel==='assetto'?<ZainoHome locale={locale} playerLevel={effectiveLevel} risorse={collaudo.risorse}/>:panel==='hangar'?<ApprovedHangarPanel locale={locale} onExit={exitWorkshop}/>:panel==='arena'?<ApprovedArenaPanel locale={locale} modeActions={modeActions}/>:panel==='album'?<ApprovedMachineAlbum onExitLibrary={close} onRedeemMythic={onRedeemMythic}/>:panel==='maps'?<MapArchive inventory={inventory} onOpenCampaign={onOpenCampaign} onOpenMap={onOpenMap}/>:panel==='campaign'?<ApprovedTerritoryPanel playerLevel={effectiveLevel} order={territoryOrder} onSelectTerritory={setTerritoryOrder} onBattle={setBattleId} onBack={()=>setTerritoryOrder(null)}/>:panel==='events'?<ApprovedDailyMissionsPanel/>:panel==='secret'?<ApprovedEscalationPanel seriesId={escalationSeries} onSelectSeries={setEscalationSeries} onBattle={setEscalationBattle}/>:null;
  if(escalationBattle)return <OfficialFleetBattle3D key={escalationBattle.matchId} gameMode="escalation" nickname={nickname} escalationSeriesId={escalationBattle.seriesId} escalationMatchId={escalationBattle.matchId} onExit={()=>{setEscalationBattle(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  if(battleId)return <OfficialFleetBattle3D key={battleId} gameMode="campaign" nickname={nickname} approvedEncounterId={battleId} onExit={()=>{setBattleId(null);window.dispatchEvent(new Event('eclissi-shop-changed'));}}/>;
  const exterior=!trial&&!panel&&!kit&&!collaudo.inside&&!citySuspended;
@@ -257,7 +258,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
    <button type="button" className="trial-reset" onClick={()=>{if(shopTrial)resetShopTrial();location.reload()}}>{({it:'Ricomincia',en:'Reset',de:'Neustart',es:'Reiniciar',fr:'Recommencer',zh:'重置'})[words.lang]}</button>
   </div>}
   {showShortcut&&!panel&&!kit&&<TrialBuildingAccess track={shopTrial?'shop':'arena'} words={words} title={shopTrial?shopTitle:arenaTitle} level={shopTrial?view.shopLevel:view.arenaLevel} open={async id=>{if(id==='shop'){await prepareMarket();}setPanel(id)}}/>}
-  {!onExitCrypt&&<iframe ref={frame} onLoad={trial||cryptTrial?checkTrialScene:()=>buildings.current.clear()} inert={!!panel||!!collaudo.active||kit||showShortcut||!!cryptTrial&&noScene} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(restorationTrial?'&restorationTrial=1':shopTrial?'&shopTrial=1':'')}/>}
+  {!onExitCrypt&&<iframe ref={frame} onLoad={checkTrialScene} inert={!!panel||!!collaudo.active||kit||showShortcut||noScene} data-away={!!panel||!!collaudo.active||showShortcut} className="approved-village-city" title="Cittadella tridimensionale" src={cityPath+'?embedded=1&lang='+encodeURIComponent(initialLocale.current)+(restorationTrial?'&restorationTrial=1':shopTrial?'&shopTrial=1':'')}/>}
   {!citySuspended&&<HomeMapPull exterior={exterior} text={hud} image={cityPath.replace("helios-home.html","helios-map-original.png")} onCampaign={onOpenCampaign} renderMap={collaudo.renderMap}>
    <HomePilotMark nickname={nickname} level={effectiveLevel} xp={progress.xp} threshold={progress.nextXp}
     levelLabel={words.level} text={hud} units={bayText.units} repair={repair} cap={APPROVED_REPAIR_UNIT_CAP}
@@ -267,8 +268,14 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
   {settlementNotice&&<p role="alert">{settlementNotice}<button onClick={recoverPending}>Riprova salvataggio</button></p>}
   {cryptTrial&&<React.Suspense fallback={null}><CryptLab frame={frame} words={words} noScene={noScene}
    inside={panel==='crypt'} hidden={kit||collaudo.active||citySuspended} enter={()=>setPanel('crypt')} close={close} cityPath={cityPath}/></React.Suspense>}
-  {panel&&!(cryptTrial&&panel==='crypt')&&<div className="thread-interior"  inert={kit}>
-   {panel==='crypt'?place:<div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
+  {!trial&&!cryptTrial&&(panel==='crypt'||(noScene&&!panel))&&
+   <React.Suspense fallback={<span className="crypt-loading"/>}>
+    <ApprovedCryptPanel words={words} noScene={noScene} inside={panel==='crypt'} cityPath={cityPath}
+     hidden={kit||collaudo.active||citySuspended} enter={()=>setPanel('crypt')} close={close}
+     onOpenSecret={()=>{setEscalationSeries(null);setPanel('secret');}}/>
+   </React.Suspense>}
+  {panel&&panel!=='crypt'&&<div className="thread-interior" inert={kit}>
+   <div className="approved-village-panel" role="dialog" aria-modal="true" aria-label={heading} lang={arenaPanel?words.lang:undefined}>
    <div className="approved-village-panel-head">{inMarket||panel==='hangar'||panel==='arena'?
     <button type="button" onClick={exitWorkshop} aria-label={words.returnVillage} title={words.returnVillage}>
      <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -277,7 +284,7 @@ export default function ApprovedVillageHome({playerLevel=1,playerXp=0,locale='it
     </button>:<><b>{heading}</b><button onClick={close} aria-label={arenaPanel?words.returnVillage:"Torna al villaggio"}>{arenaPanel?words.close:"Chiudi"}</button></>}</div>
    {!inMarket&&panel!=='arena'&&wallet}
    <div className="approved-village-panel-scroll">{place}</div>
-   </div>}
+   </div>
   </div>}
   {kit&&<div className="thread-interior thread-kit">
    <div className="approved-village-panel" role="dialog" aria-label={hud.kit} lang={words.lang}>

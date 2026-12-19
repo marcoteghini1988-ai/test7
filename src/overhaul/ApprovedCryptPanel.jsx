@@ -1,64 +1,62 @@
 import React,{useRef,useState} from 'react';
-import {createPortal} from 'react-dom';
-import './CryptRoom.css';
-import {cryptInscriptions} from './cryptInscriptions.js';
-import CryptStationViewport from './CryptStationViewport.jsx';
-import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
-import {hasMotherMachineCard} from '../motherMachineArt.js';
+import {CryptRoom} from './CryptLab.jsx';
 import {approvedCryptView} from './cryptProgression.js';
-import {APPROVED_TERRITORY_LAYOUTS} from './territoryNavigation.js';
 import {readShipCollection} from '../shipCollection.js';
 import {purchaseApprovedCryptRestoration,installApprovedCryptMother,openApprovedCryptPortal} from '../fleetNext/collection.js';
 import {useApprovedVillageInventory,ApprovedAccelerationButton} from './VillagePanels.jsx';
 
-function cryptDuration(ms){
- const minutes=Math.ceil(Math.max(0,ms)/60000),days=Math.floor(minutes/1440),hours=Math.floor(minutes/60)%24;
- return [days&&(days===1?'1 giorno':days+' giorni'),hours&&hours+' h',minutes%60&&minutes%60+' min'].filter(Boolean).join(' ')||'0 min';
-}
+const copy={
+ it:['Sconfiggi il Guardiano del territorio','Madre non posseduta','Torna al villaggio per seguire la luce','Ruota per rivelare il portale','Entra nel territorio segreto'],
+ en:['Defeat the territory guardian','Mother not owned','Return to the village to follow the light','Rotate to reveal the portal','Enter the secret territory'],
+ de:['Besiege den Gebietswächter','Mutterschiff fehlt','Kehre ins Dorf zurück und folge dem Licht','Drehe die Ansicht, um das Portal zu öffnen','Geheimes Gebiet betreten'],
+ es:['Derrota al guardián del territorio','Falta la nave nodriza','Vuelve al pueblo para seguir la luz','Gira para revelar el portal','Entra en el territorio secreto'],
+ fr:['Bats le gardien du territoire','Vaisseau mère manquant','Retourne au village pour suivre la lumière','Tourne pour révéler le portail','Entrer dans le territoire secret'],
+ zh:['击败领地守护者','尚未拥有母舰','返回村庄追随光芒','旋转以显示传送门','进入秘密领地']
+};
 
-// Official touch interaction for the ten stations. The authored circular
-// room, original wall graphics, rotating machine pedestals and portal light
-// cinematic are not substituted by this technical view.
-export default function ApprovedCryptPanel({embedded=false,navigation,onOpenSecret,onExit}){
- const {inventory,now}=useApprovedVillageInventory(),collection=readShipCollection(),view=approvedCryptView(inventory,collection,now);
- const [selected,setSelected]=useState(0),[notice,setNotice]=useState('');
- const touch=useRef(null),station=view.stations[selected],layout=APPROVED_TERRITORY_LAYOUTS[selected];
- const [cardOpen,setCardOpen]=useState(false),[zoom,setZoom]=useState(false);
- const enteredWithPortalReady=useRef(view.secretTerritoryUnlocked);
- const rotate=direction=>{
-  setCardOpen(false);setZoom(false);
-  setSelected(n=>(n+direction+view.stations.length)%view.stations.length);
- };
- const settled=index=>{
-  if(index!==selected)return;
-  if(enteredWithPortalReady.current&&view.secretTerritoryUnlocked&&!view.portalRevealed)perform(c=>openApprovedCryptPortal(c));
- };
- const rarities=SHIP_RARITIES.filter(r=>hasMotherMachineCard(station.guardian.motherId,r)||station.guardian.nativeRarity===r);
- const changed=()=>window.dispatchEvent(new Event('eclissi-shop-changed'));
- function perform(action){try{
-  const result=action(readShipCollection());
-  if(result.ok){setNotice('Salvataggio completato');changed();}else setNotice(result.reason==='minerals'?'Minerale insufficiente':result.reason==='working'?'Restauro in corso':'Postazione non ancora disponibile');
- }catch{setNotice('Salvataggio non riuscito');}}
- const room=<section className="crypt-room" aria-label="Cripta delle dieci Madri">
-  <button className="crypt-room-exit" onClick={onExit} aria-label="Torna al villaggio">‹ Villaggio</button>
-
-  <div className="crypt-tools">{navigation}</div>
-  <CryptStationViewport index={selected} portalVisible={view.secretTerritoryUnlocked && view.portalRevealed} stations={view.stations} collection={collection} zoom={zoom} onWall={()=>{setCardOpen(false);setZoom(true);}} onMother={()=>{setZoom(false);setCardOpen(true);}} onRotate={rotate} onSettled={settled}/>
-  <aside className="crypt-room-controls"><strong>{station.order}/10 · {station.guardian.name}</strong>
-  {zoom&&<section aria-label="Incisione ingrandita"><h3>Postazione {station.order} · {station.guardian.name}</h3><p>{cryptInscriptions[station.element][1]}</p><button onClick={()=>setZoom(false)}>Torna alla postazione</button></section>}
-    {cardOpen&&station.motherPlaced&&<section aria-label="Scheda Madre"><h4>{station.guardian.name}</h4><p>Rarità del modello · {rarities.join(' · ')}</p><button onClick={()=>setCardOpen(false)}>Chiudi scheda</button></section>}
-  <details key={station.element}><summary>Postazione e restauro</summary><div data-interaction="crypt-rotation" style={{touchAction:'pan-y'}} onPointerDown={e=>{touch.current=e.clientX;}} onPointerCancel={()=>{touch.current=null;}} onPointerUp={e=>{if(touch.current===null)return;const delta=e.clientX-touch.current;touch.current=null;if(Math.abs(delta)>25)rotate(delta<0?1:-1);}}>
-   <button onClick={()=>rotate(-1)} aria-label="Postazione precedente">‹</button>
-   <h3>Postazione {station.order} · {layout.title}</h3>
-   <div role="status">{station.motherPlaced?<button type="button" aria-expanded={cardOpen} onClick={()=>setCardOpen(!cardOpen)}>{station.guardian.name}</button>:station.restored?'Postazione restaurata · vuota':'Postazione danneggiata'}</div>
-
-   <p>Madri collocate · {view.completedCount}/10</p>
-   <button onClick={()=>rotate(1)} aria-label="Postazione successiva">›</button>
-   <p>{layout.scene} · {layout.action}</p>
-  </div>
-  {!station.bossDefeated?<p>Sconfiggi il Guardiano di questo territorio.</p>:station.job?<><p>Restauro in corso · {cryptDuration(station.remainingMs)}</p><ApprovedAccelerationButton kind="crypt" id={station.element}/></>:!station.restored?<><p>Richiede {station.plan.minerals} Minerale (costo provvisorio) · {cryptDuration(station.plan.minutes*60000)}</p><button disabled={inventory.minerals<station.plan.minerals||!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>purchaseApprovedCryptRestoration(c,station.element))}>RESTAURA</button></>:!station.motherPlaced?<button disabled={!station.owned||!station.territoryUnlocked} onClick={()=>perform(c=>installApprovedCryptMother(c,station.element))}>INSERISCI {station.guardian.name}</button>:<p>Postazione completata · territorio successivo sbloccato</p>}
-  {view.secretTerritoryUnlocked&&<section aria-label="Portale segreto"><h3>La luce della Cripta</h3>{!view.portalRevealed?<p>{enteredWithPortalReady.current?'Ruota verso una postazione per rivelare il portale.':'Torna al villaggio per seguire la luce.'}</p>:<><p>Portale sbloccato</p><button disabled={typeof onOpenSecret!=='function'} onClick={()=>onOpenSecret?.()}>ENTRA NEL TERRITORIO SEGRETO</button></>}</section>}
-  {notice&&<p role="status">{notice}</p>}
- </details></aside></section>;
- return embedded?room:createPortal(room,document.body);
+export default function ApprovedCryptPanel({onOpenSecret,words,...room}){
+ const {inventory,now}=useApprovedVillageInventory();
+ const view=approvedCryptView(inventory,readShipCollection(),now);
+ const [notice,setNotice]=useState(null);
+ const readyAtEntry=useRef(false);
+ React.useLayoutEffect(()=>{
+  if(room.inside)readyAtEntry.current=view.secretTerritoryUnlocked;
+ },[room.inside]);
+ const text=copy[words.lang]||copy.en;
+ function perform(operation,element){
+  try{
+   const result=operation(readShipCollection(),element);
+   if(!result.ok){setNotice({element,message:result.reason==='minerals'?words.minerals:words.locked});return}
+   setNotice(null);
+   window.dispatchEvent(new Event('eclissi-shop-changed'));
+  }catch{setNotice({element,message:words.failed})}
+ }
+ function blocked(st,t){
+  if(st.guardian.designPending)return t[11];
+  if(!st.territoryUnlocked)return t[10]+' '+view.stations.find(s=>!s.completed).order;
+  if(!st.bossDefeated)return text[0];
+  if(!st.owned)return text[1];
+ }
+ function action(st){
+  if(!st.territoryUnlocked||st.guardian.designPending||!st.bossDefeated||!st.owned||st.job||st.motherPlaced)return;
+  perform(st.restored?installApprovedCryptMother:purchaseApprovedCryptRestoration,st.element);
+ }
+ function settled(){
+  if(readyAtEntry.current&&view.secretTerritoryUnlocked&&!view.portalRevealed)
+   perform(c=>openApprovedCryptPortal(c));
+ }
+ function controls(st,t,button){
+  const lock=blocked(st,t),mins=Math.ceil(st.remainingMs/60000);
+  return <>
+   {lock?<p>{lock}</p>:st.job?<div key={st.element}>{t[5]} · {Math.floor(mins/60)} h {mins%60} min{' '}
+    <ApprovedAccelerationButton kind="crypt" id={st.element} locale={words.lang}/></div>:
+    st.restored?button:<>
+     <small>{st.plan.minerals} {words.mineral} · {st.plan.minutes/60} {words.hours}</small>
+     {inventory.minerals>=st.plan.minerals?button:<p>{words.minerals}</p>}
+    </>}
+   {view.secretTerritoryUnlocked&&(view.portalRevealed?<button onClick={onOpenSecret}>{text[4]}</button>:<p>{text[readyAtEntry.current?3:2]}</p>)}
+   {notice&&(!notice.element||notice.element===st.element)&&<small role="alert">{notice.message}</small>}
+  </>;
+ }
+ return <CryptRoom {...room} words={words} stations={view.stations.map(s=>s.guardian.designPending&&s.motherPlaced?{...s,motherPlaced:false}:s)} action={action} controls={controls} onSettled={settled}/>;
 }
