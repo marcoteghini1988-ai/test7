@@ -27,5 +27,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  for(const name of ['scene.js','scene.css','arte/stanza.webp'])
   await copyFile(new URL('./'+name,import.meta.url),join(room,name.split('/').pop()));
  await Promise.all(fileNames.map((name,i)=>writeFile(join(town,name),[next.html,next.source,next.sound][i])));
- console.log('Fulmine stage: interno della Stanza delle decisioni, senza prove, premi o botola attiva.');
+ console.log('Fulmine stage: prova isolata della Stanza: tre aiuti simulati, tre bauli e botola.');
 }

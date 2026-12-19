@@ -78,8 +78,13 @@ function plantAudio(el){
  return {sync,upgrade,close};
 }
 const url=name=>new URL(name+'.webp',base).href;
+const arcFrames=['scariche-centrali','scariche-laterali'];
+const arcPositions={
+ crediti:{core:[.382,.205,.243,.077],left:[.106,.084,.162,.083],right:[.732,.084,.162,.083]},
+ risorsa:{core:[.419,.251,.162,.065],left:[.185,.123,.155,.090],right:[.662,.123,.155,.090]},
+};
 const preload=new Map();
-for(const name of [...rooms.flatMap(({id})=>[id,'modulo-'+id]),'vetro-a','vetro-b',...Object.entries(paintedZones).flatMap(([id,zones])=>[id+'-carica',...Object.keys(zones).map(key=>id+'-'+key)])]){
+for(const name of [...rooms.flatMap(({id})=>[id,'modulo-'+id]),...arcFrames,...Object.entries(paintedZones).flatMap(([id,zones])=>[id+'-carica',...Object.keys(zones).map(key=>id+'-'+key)])]){
  const image=new Image();image.src=url(name);image.decoding='async';preload.set(name,image);
 }
 const create=(name,cls)=>Object.assign(document.createElement(name),{className:cls});
@@ -98,15 +103,23 @@ function activityArt(id,pane){
  const zones=paintedZones[id];
  for(const [j,key] of ['reattore','isolatori','lampade','cavi','contatti','pavimento'].entries())
   rasterLayer(key,'fc-reflect fc-illuminazione-'+key,zones[key],j);
- // Alternating electrical branches, taken from the two painted module cells.
- // No particle spawning or geometry, only the raster pixels behind the glass.
- const glass=id==='crediti'?[.385,.208,.233,.073]:[.422,.255,.159,.059];
- // A moving exposure follows the current already painted in each reactor window.
- rasterLayer('reattore','fc-onda-reattore',zones.reattore);
+ // The original room remains still. The reactor and two independent lateral
+ // discharge points each project different hand-painted raster frames.
+ const parts=arcPositions[id];
+ for(const [key,rect] of Object.entries(parts)){
+  const wrapper=create('span','fc-current-art fc-arco fc-arco-'+key);
+  const [x,y,w,h]=rect;
+  for(const [k,v] of [['x',x],['y',y],['w',w],['h',h]])wrapper.style.setProperty('--'+k,100*v+'%');
+  wrapper.setAttribute('aria-hidden','true');
+  for(let n=0;n<3;n++){
+   const sheet=raster(key==='core'?arcFrames[0]:arcFrames[1],'fc-arc-sprite');
+   sheet.dataset.frame=String(n);
+   sheet.style.setProperty('--frame',n);wrapper.append(sheet);
+  }
+  pane.append(wrapper);
+ }
  rasterLayer('cavi','fc-onda-cavo fc-onda-cavo-sx',zones.cavi);
  rasterLayer('cavi','fc-onda-cavo fc-onda-cavo-dx',zones.cavi);
- rasterLayer('vetro-a','fc-vetro fc-vetro-a',glass);
- rasterLayer('vetro-b','fc-vetro fc-vetro-b',glass);
  return placements[id].map(([x,y,w,h],j)=>{
   const feed=rasterLayer('condotto-'+j,'fc-feed fc-feed-'+id,zones['condotto-'+j],j);
   const position=[x-w*.23,y-h*.69,w*.48,h*.41];
