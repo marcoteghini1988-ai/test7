@@ -10,8 +10,8 @@
   <script defer src="./ponte-battaglie.js"></script>
   <script defer src="./sigilli.js"></script><script defer src="./edifici.js"></script><script defer src="./mercati/ingresso.js?ed=mercati1"></script><script defer data-stage="eclissi-officine" src="./officine-ingresso-staging.js"></script><script defer src="./territorio.js?ed=mercati1"></script>
   <script defer src="./moto-territori.js"></script>
-<meta name="campagna-art-root" content="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/71ce9a53e45a8ba32a29b885fe30bf3e380ff083/public/campagna/citta/">
-<style>#personaggi button.persona{display:none!important}</style></head>
+<meta name="campagna-art-root" content="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/305be43f8ff0e6923e7f2058f2ab44c37d5ba8be/public/campagna/citta/">
+<style>#personaggi button.persona[data-blocca-passaggio],#personaggi button.persona[data-blocca-passaggio] *{visibility:hidden!important;pointer-events:none!important}</style></head>
 <body>
 <main id="app" data-scena="caricamento">
   <svg class="simboli" aria-hidden="true" width="0" height="0"><defs>
@@ -75,5 +75,37 @@
   <p id="notifica" class="notifica" role="status" aria-live="polite"></p>
   <section id="stato" role="status"><p class="soprattitolo">CAMPAGNA 2040</p><h2>Caricamento del territorio</h2><p id="stato-testo"></p></section>
 </main>
-</body>
+<script>function isStreetBlocker(parts,doors){
+ return parts.some(a=>a.width>0&&a.height>0&&doors.some(b=>{
+  if(!(b.width>0&&b.height>0))return false;
+  const w=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+  const h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+  return w>=3&&h>=3&&w*h>=Math.min(96,a.width*a.height*.14);
+ }));
+};(function mountStreetPriority(){
+ if(window.__eclissiStageStorage!==true)return;
+ const stage=document.querySelector('#stage'),structures=document.querySelector('#strutture'),people=document.querySelector('#personaggi');
+ if(!stage||!structures||!people)return;
+ let frame=0;
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(refresh);};
+ function refresh(){
+  frame=0;
+  // The Fulmine masks derive from the individual .edificio image bounding
+  // boxes; the generic towns bind their entrance to each .edificio button.
+  const doors=[...structures.querySelectorAll('.edificio[data-edificio]')].map(e=>e.getBoundingClientRect());
+  if(!doors.some(r=>r.width>0&&r.height>0))return;
+  for(const node of people.querySelectorAll('button.persona')){
+   const parts=[node,...node.querySelectorAll('.stemma,.stemma-sfida,.area-figura')].map(e=>e.getBoundingClientRect());
+   const hides=isStreetBlocker(parts,doors);
+   node.toggleAttribute('data-blocca-passaggio',hides);
+   node.inert=hides;
+  }
+ }
+ const watched=new MutationObserver(schedule);
+ [structures,people].forEach(node=>watched.observe(node,{childList:true,subtree:true}));
+ watched.observe(stage,{attributes:true,attributeFilter:['hidden']});
+ stage.addEventListener('load',schedule,true);
+ if(typeof ResizeObserver==='function')new ResizeObserver(schedule).observe(stage);
+ addEventListener('resize',schedule);schedule();
+})();</script></body>
 </html>

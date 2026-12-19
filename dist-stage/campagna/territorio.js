@@ -369,7 +369,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open)buttons.push({kind:arena||(it.role==='shop'&&done)||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
+     if(open)buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(wonBoss||officinaStage?.staged)&&repairable(it)){
        buttons.push({kind:central?'rebuild':'restore',cost:demo.restoreCost,fire:()=>{
          if(restoreBuilding(it)){renderPopover();jade.focus();}
@@ -408,7 +408,7 @@
      if(!opened)failure('invalid');
      return;
    }
-   if(it.role==='shop'&&restored.has(it.id)){
+   if(it.role==='shop'&&(restored.has(it.id)||officinaStage?.staged)){
      if(!ponte?.active){say('Per usare lo Shop, entra nel territorio dalla mappa del gioco.');return;}
      if(!window.openCampaignMarket){failure('invalid');return;}
      window.openCampaignMarket({city:slug,eco,onClose:()=>choose('building',it.id,true,false)});
@@ -470,14 +470,14 @@
      },{disabled:wonBoss,control:'boss'});insActions.append(b);
      }
    }
-   if(it.role==='locks'&&isRestored){
+   if(it.role==='locks'&&(isRestored||officinaStage?.staged)){
      const set=locksSet(it.id);
      text(body,(it.description?it.description+' ':'')+set.size+'/3 chiavi usate nel collaudo. Nessun premio è assegnato.');
      for(let i=1;i<=3;i++)insActions.append(button(set.has(i)?'Serratura '+i+' aperta':'Prova chiave '+i,()=>{
        if(set.has(i))return;set.add(i);renderRoom(true);say('Serratura '+i+' aperta. Nessuna ricompensa assegnata.');
      },{disabled:set.has(i),control:'chiave-'+i}));
    }
-   if(it.role==='shop')text(body,'Restaura lo Shop per sbloccare il mercato di '+cfg.element+'. Gli acquisti usano i crediti prodotti dalla centrale locale.');
+   if(it.role==='shop')text(body,officinaStage?.staged?'Nel collaudo il mercato è accessibile subito, e il restauro resta disponibile.':'Restaura lo Shop per sbloccare il mercato di '+cfg.element+'. Gli acquisti usano i crediti prodotti dalla centrale locale.');
    if(it.role==='workshop'){
      const kinds=[['machine','Potenzia macchina']];
      if(isRestored){

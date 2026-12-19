@@ -76,7 +76,7 @@
        !Object.hasOwn(receipt,'inventory')||!Object.hasOwn(receipt,'pack'))return null;
     let saved;try{saved=copy(receipt);}catch{return null;}
     const s=read();
-    if(!s.level||s.revision!==revision)return null;
+    if(s.revision!==revision)return null;
     const next={...s,revision:s.revision+1,receipt:saved};
     return write(next)?marketView(next):null;
    }
@@ -100,7 +100,6 @@
   function purchase(kind){
    const s=read();
    if(!Object.hasOwn(prices,kind))return result(false,'invalid');
-   if(!s.level)return result(false,'inactive');
    if(kind!=='pack'&&inventory[kind]>0)return result(false,'owned');
    const cost=prices[kind];
    if(!write({...s}))return result(false,'invalid');
@@ -110,7 +109,6 @@
   function consume(amount){
    const s=read();
    if(!safeInt(amount)||amount===0)return result(false,'invalid');
-   if(!s.level)return result(false,'inactive');
    return result(true);
   }
   if(options.register!==false){
