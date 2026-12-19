@@ -54,7 +54,7 @@ function init(){
  new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione']});
 }
 let dinamo,ultimaScena;
-const presente=()=>app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
+const presente=()=>app.dataset.salaFrammento!=='aperta'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
 const attivo=()=>ctx&&acceso&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
