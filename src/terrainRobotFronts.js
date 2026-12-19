@@ -1,4 +1,4 @@
-import {fifthBatch,sixthBatch,eighthBatch} from './partialRobotFronts.js';
+import {fifthBatch,sixthBatch,eighthBatch,ninthBatch} from './partialRobotFronts.js';
 // Full-scene fronts. Only exact catalog editions may opt into glyph-only contrast.
 import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
 
@@ -36,10 +36,10 @@ const families=[
 const editions=new Map(families.flatMap(([stem,itName,enName,element,hp])=>
  ['', '-rarity-r', '-rarity-e', '-rarity-l'].map((suffix,tier)=>
   [stem+suffix,{stem,itName,enName,element,tier,power:hp[tier]}])));
-for(const row of [...fifthBatch,...sixthBatch,...eighthBatch])editions.set(row.id,{
+for(const row of [...fifthBatch,...sixthBatch,...eighthBatch,...ninthBatch])editions.set(row.id,{
  itName:row.it.name,enName:row.en.name,element:row.element,tier:row.tier,copy:row
 });
-const streamed=new Map(Object.entries({sixth:sixthBatch,eighth:eighthBatch})
+const streamed=new Map(Object.entries({sixth:sixthBatch,eighth:eighthBatch,ninth:ninthBatch})
  .flatMap(([dir,rows])=>rows.map(({id})=>[id,dir])));
 export const remoteRobotFolder=id=>streamed.get(id);
 export const hasTerrainFront=id=>editions.has(id);

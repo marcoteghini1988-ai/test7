@@ -10,7 +10,7 @@ export const NEXT_WEAPON_BALANCE_ROWS=Object.freeze(balance.profiles);
 const textFor=(slug,p,t)=>{switch(slug){
  case 'marea-laterale':return p.baseDamage+' HP a un bersaglio.'+(p.commandRate?' Centralina nemica: consumo ×'+(p.commandRate+1)+' per 15 secondi effettivi dei suoi turni.':'');
  case 'pressione-isobarica':return 'Due turni: '+p.baseDamage+' HP, poi '+2*p.baseDamage+' sul medesimo bersaglio se vivo, oppure '+p.baseDamage+' su un altro. Sinergia Personaggio da collegare alla scheda compatibile.';
- case 'sismico-tettonico':return 'Tre turni: terremoto '+p.baseDamage+' HP a ogni nave avversaria (2 cariche di Terra); due assestamenti da '+p.secondDamage+' HP (1 carica di Terra ciascuno), solo se il terremoto è riuscito.';
+ case 'sismico-tettonico':return 'Tre turni: terremoto '+p.baseDamage+' HP a ogni macchina avversaria (2 cariche di Terra); due assestamenti da '+p.secondDamage+' HP (1 carica di Terra ciascuno), solo se il terremoto è riuscito.';
  case 'tempeste-silicee':return 'Tre turni, stadi '+[p.baseDamage,2*p.baseDamage,3*p.baseDamage].join('/')+' HP a ogni nave nemica, con 1/2/3 cariche di Terra. Riprende dallo stadio non eseguito; scade comunque. Durante la tempesta protezione supporti sospesa.';
  case 'macigni-tettonici':return 'Due turni, '+p.baseDamage+' HP a un bersaglio; frammenti di ritorno '+p.recoilDamage+' HP totali divisi fra alleati vivi. Collettore di pari rarità li intercetta.';
  case 'collettore-frammenti':return 'Due turni, '+p.baseDamage+' HP a un bersaglio. Con Lanciatore di pari rarità: intercetta i frammenti, somma il loro danno e divide il totale fra tutte le navi nemiche vive.';
@@ -26,7 +26,7 @@ const textFor=(slug,p,t)=>{switch(slug){
  case 'inversione-vitale':return p.baseDamage+' HP + '+p.gapPercent+'% della differenza positiva fra HP attuali delle due madri (max bonus '+p.maxExtraDamage+' HP).';
  case 'drone-parassita':return 'Tre turni, '+p.baseDamage+' HP sul bersaglio agganciato. Accumula gli HP realmente sottratti; cessa se il bersaglio è distrutto.';
  case 'estrattore-materia-oscura':return 'Un turno: da solo '+p.baseDamage+' HP. Con Drone attivo di pari rarità, consuma invece la riserva del Drone per curare l’alleata viva più danneggiata in proporzione agli HP massimi.';
- case 'massa-inerziale':return 'Tre turni: '+p.perCardDamage+' HP per carta effettivamente giocata nel turno avversario, contro la navicella agganciata.';
+ case 'massa-inerziale':return 'Tre turni: '+p.perCardDamage+' HP per carta effettivamente giocata nel turno avversario, contro la macchina agganciata.';
  case 'implosore-singolarita':return 'Due turni: assorbe i colpi delle altre Armi alleate; al termine colpo singolo con danni raccolti +'+p.boostPercent+'%.';
  case 'oscurita-gravitazionale':return 'Tre turni: oscura 33/66/100% del campo. '+p.baseDamage+' HP per carta coperta, un solo bersaglio. Carte non consumate. Amplificatore Ombriscarto aggiunge i due scarti al terzo turno.';
  case 'tenebre-infinite':return 'Solo insieme a Generatore di Oscurità Gravitazionale al suo terzo turno; conta anche entrambi gli scarti, senza rimuoverli. Nessuno sparo autonomo.';
