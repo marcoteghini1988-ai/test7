@@ -48,9 +48,9 @@ function open({progress,challenge,trial,onClose}={}){
  ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';selected=0;goal=0;if(point!==0)move(0);showInfo(false);};return btn;});
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Fulmine'),
-  create('p','','Per sfidare Soreno Nerqavol occorrono 9 vittorie distinte a Città Fulmine. Prima puoi provare soltanto la sfida del boss.'),
+  create('p','','Nel gioco il varco di Soreno si apre dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
   create('p','','Dopo la vittoria, esci e ricostruisci l’Arena a Città Fulmine. Solo allora puoi ruotare tra i tre ingressi.'),
-  create('p','','Le rivincite usano i mazzi e la battaglia del gioco. Le prove non danno premi o progressi.'),
+  create('p','','In questo collaudo visiti l’Arena e provi i dialoghi. Non si combatte e non si assegnano premi.'),
   phases,rulesClose);
  el.append(info);
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
@@ -95,7 +95,7 @@ function open({progress,challenge,trial,onClose}={}){
   if(lastPhase!==null&&lastPhase!==f)notice='';
   lastPhase=f;
   const p=plans[rotating?selected:0];
-  const can=f!=='rovina'&&eligible(p,s),canTry=f!=='rovina'&&!can&&trialEligible(p,s);
+  const can=!s.dialogueTour&&f!=='rovina'&&eligible(p,s),canTry=!s.dialogueTour&&f!=='rovina'&&!can&&trialEligible(p,s);
   const won=clamp(Number(s.won)||0,0,9);
   el.dataset.fase=f;el.dataset.sandbox=String(!!mock);el.dataset.opponent=String(p.id);
   if(!load)void startOrbit();
@@ -109,15 +109,15 @@ function open({progress,challenge,trial,onClose}={}){
   }
   door.hidden=!paint||!info.hidden;
   door.disabled=!can&&!canTry;
-  plate.textContent=p.id==='boss'?'Varco del boss':p.tier;
-  door.setAttribute('aria-label',p.id==='boss'?'Varco del boss · '+p.name:'Ingresso '+p.tier.toLowerCase()+' · '+p.name);
-  opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
-  detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':p.note;
-  action.hidden=f==='rovina'||(f==='aperta'&&p.id==='boss');
+  plate.textContent=p.id==='boss'?(s.dialogueTour&&s.bossDefeated?'Varco libero':'Varco del boss'):p.tier;
+  door.setAttribute('aria-label',p.id==='boss'?(s.dialogueTour&&s.bossDefeated?'Varco libero':'Varco del boss · '+p.name):'Ingresso '+p.tier.toLowerCase()+' · '+p.name);
+  opponent.textContent=f==='rovina'?'Arena da ricostruire':s.dialogueTour&&s.bossDefeated&&p.id==='boss'?'Varco libero':p.name;
+  detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':s.dialogueTour&&s.bossDefeated&&p.id==='boss'?'Soreno ha lasciato l’Arena.':p.note;
+  action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
-  status.textContent=notice||(!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?(p.id==='boss'?'Boss già sconfitto. Scorri a destra o sinistra per raggiungere gli altri ingressi.':'Scorri per raggiungere un altro ingresso.'):can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
+  status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?(p.id==='boss'?'Boss già sconfitto. Scorri a destra o sinistra per raggiungere gli altri ingressi.':'Scorri per raggiungere un altro ingresso.'):can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
  }
  function move(next){point=next;paint?.(wrap(point,plans.length));}
  function settle(next){

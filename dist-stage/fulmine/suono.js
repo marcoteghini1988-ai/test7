@@ -51,15 +51,15 @@ function init(){
    }
  }
  loop(390,5300,1.14,env,bed);
- new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione']});
+ new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione','data-dialoghi','data-mercato-aperto']});
 }
 let dinamo,ultimaScena;
-const presente=()=>app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
+const presente=()=>!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
 const attivo=()=>ctx&&acceso&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
  const t=ctx.currentTime, scena=app.dataset.scena;
- env.gain.setTargetAtTime(scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.17);
+ env.gain.setTargetAtTime(app.dataset.dialoghi==='dopo'||!presente()?0:scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.58);
  dinamo.gain.setTargetAtTime(app.dataset.centraleAttiva==='true'?(app.dataset.selezione==='centrale'?1:.27):0,t,.28);
  if(ultimaScena!==scena&&attivo()&&ultimaScena){
    if(scena==='binocolo'||(scena==='torre'&&ultimaScena==='binocolo'))scatto(650,.055,.12);
@@ -110,6 +110,7 @@ app.addEventListener('fulmine:presenza',presenza);
 window.addEventListener('pagehide',()=>{if(ctx)void ctx.suspend().catch(()=>{});});
 window.addEventListener('pageshow',presenza);
 function tuono(id){
+ if(app.dataset.dialoghi==='dopo')return;
  if(!attivo())return;
  const now=ctx.currentTime+.44+id*.20;
  const energy=(1-id*.115)*(.88+Math.random()*.22);
