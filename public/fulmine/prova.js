@@ -7,7 +7,7 @@ const jade=CityJade.panel(app,menu,()=>{
  leggiNumero=new Intl.NumberFormat(CityJade.lang);
  if(scene==='citta'&&typeof sel==='string')render();
 }),words=CityJade.t;
-const sceneInterne=Object.freeze({hangar:'interno-hangar.webp',arena:'interno-arena.webp',recupero:'interno-recupero.webp',arenaRovina:'interno-arena-rovina.webp'});
+const sceneInterne=Object.freeze({arena:'interno-arena.webp',recupero:'interno-recupero.webp',arenaRovina:'interno-arena-rovina.webp'});
 const fondaliPronti=new Map();
 function preparaInterno(nome){
  const url=art(nome);
@@ -41,7 +41,7 @@ function cameraInterno(foto,spazio,nome){
 const B={
  centrale:{nome:'Centrale di Fulmine',x:24,y:27.6,w:16.5,info:'Sulla terrazza occidentale. Produce crediti ed energia Fulmine dopo il restauro.'},
  torre:{nome:'Torre d’osservazione',x:66.6,y:22.45,w:16.5,info:'Sulla piazzola della cresta, in fondo al sentiero. Dalla finestra si può osservare il panorama di Fulmine.'},
- hangar:{nome:'Hangar / Officina',x:74,y:32.7,w:29,info:'Miglioramenti per le macchine Fulmine compatibili, con crediti ed energia Fulmine.'},
+ hangar:{nome:'Officina di Fulmine',x:74,y:32.7,w:29,info:'Due postazioni separate per Madre e Supporto. Le lavorazioni disponibili sono di collaudo.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti, carte singole, mazzi e scambi. Gli acquisti usano i crediti prodotti dalla Centrale di Fulmine.'},
  serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre chiavi aprono tre botole. I contenuti non sono ancora decisi.'},
  recupero:{nome:'Edificio da recuperare',x:19,y:52,w:20,info:'Il contenuto si scopre dopo il restauro. È ancora da definire.'},
@@ -54,6 +54,7 @@ function economiaFulmine(){
  const e=CampagnaEconomia.create('Fulmine',{balance,persist:!!ponte?.active});
  if(e.status().level)stato.riparati.add('centrale');
  if(e.market.isRestored())stato.riparati.add('shop');
+ if(e.workshop.isRestored())stato.riparati.add('hangar');
  return e;
 }
 let eco=economiaFulmine();
@@ -188,6 +189,17 @@ function entraMercato(){
  if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return;}
  window.openCampaignMarket({city:'fulmine',eco,onClose:()=>{scegli('shop');jade.focus();}});
 }
+function entraOfficina(){
+ if(!stato.riparati.has('hangar')||document.getElementById('officina-dialog'))return;
+ const dialog=document.createElement('dialog');dialog.id='officina-dialog';dialog.setAttribute('aria-label','Officina di Fulmine');
+ dialog.style.cssText='padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#141512';
+ const frame=document.createElement('iframe');frame.title='Officina di Fulmine';frame.style.cssText='display:block;width:100%;height:100%;border:0';
+ frame.src='./officina/?incorporata=1';dialog.append(frame);
+ function listen(e){if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='officina-fulmine:exit')dialog.close();}
+ window.addEventListener('message',listen);
+ dialog.addEventListener('close',()=>{window.removeEventListener('message',listen);dialog.remove();scegli('hangar');jade.focus();},{once:true});
+ document.body.append(dialog);dialog.showModal();
+}
 function indietro(){const o=openFrom;openFrom=null;scegli(o);}
 function azione(t,f,{alt=false,dis=false,nota}={}){
  if(dis&&menu.dataset.posizione==='edificio'){
@@ -309,7 +321,6 @@ function render(){
  const spazio=q('#dettaglio'),foto=q('#foto-interno'),b=B[detail];
  spazio.dataset.punto='centro';spazio.dataset.lingua=detail;spazio.dataset.aperto=String(stato.boss);
  cameraInterno(foto,spazio,detail==='arena'&&!stato.riparati.has('arena')?sceneInterne.arenaRovina:sceneInterne[detail]);
- const osserva=(punto,testo)=>{spazio.dataset.punto=punto;q('#descrizione').textContent=testo;};
  cat='COLLAUDO · '+(stato.riparati.has(detail)?'RESTAURATO':'ROVINA');tit=b.nome;descr=b.info;
  if(detail==='arena'){
    cat='ARENA · PEDANA';tit='Soreno Nerqavol / Voltillery';
@@ -319,16 +330,10 @@ function render(){
     azione(stato.boss?'Riaffronta il boss':'Sfida il boss',()=>ponte.challenge('boss'),{dis:!ponte.available('boss')});
    }else if(!stato.boss)azione('Simula sconfitta del boss',()=>{R.sconfiggiBoss(stato);render()});
  }
- if(detail==='hangar'){
-   cat='OFFICINA · BAIA 01';tit='Officina delle macchine Fulmine';
-   descr='Banco delle macchine Fulmine. Miglioramento simulato con crediti ed energia del territorio.';
-   azione('Ispeziona il sollevatore',()=>osserva('centro','Banco di manutenzione delle macchine Fulmine.'));
-   azioneEconomica('Migliora macchina · '+costoDemo('machine'),()=>eco.purchase('machine'),'Miglioramento macchina Fulmine registrato nel collaudo.','centro');
- }
  if(detail==='recupero'){
    cat='RESTAURO · SOGLIA';tit='Edificio da recuperare';
    descr='L’atrio è tornato agibile. Il portone interno resta sigillato; il contenuto non è ancora deciso.';
-   azione('Esamina il sigillo',()=>osserva('sigillo','Il sigillo Fulmine è integro. La soglia è visitabile, ma il portone resta chiuso.'));
+   azione('Esamina il sigillo',()=>{spazio.dataset.punto='sigillo';q('#descrizione').textContent='Il sigillo Fulmine è integro. La soglia è visitabile, ma il portone resta chiuso.';});
  }
  azione('Torna in città',indietro,{alt:true});}
  else if(typeof sel==='number'){cat='SFIDANTE '+numeroPasso(sel)+' / 09';tit=people[sel][0];descr=people[sel][4]+' · Incontro di prova.';const key=R.incontri[sel],n=stato.wins.has(key);if(ponte?.active){
@@ -339,20 +344,17 @@ function render(){
  if(sel==='centrale'&&done)cat='PRODUZIONE · LIVELLO '+risorse.level+'/'+CampagnaEconomia.maxLevel;
  }
  q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
- if(scene==='dettaglio'&&detail==='hangar'){
-  q('#economia-dati').hidden=false;aggiornaEconomia();
- }
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato);
   const buttons=[];
   if(sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)){
-   buttons.push({kind:'enter',fire:()=>sel==='shop'?entraMercato():entra(['torre','serrature'].includes(sel)?sel:'dettaglio')});
+   buttons.push({kind:'enter',fire:()=>sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():entra(['torre','serrature'].includes(sel)?sel:'dettaglio')});
   }
   if(!done&&stato.boss){
    buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:stato.crediti<R.costo,fire:()=>{
     const id=sel;
     if(!R.ripara(stato,id))return;
-    const saved=id==='centrale'?eco.activate().ok:id==='shop'?eco.market.restore():true;
+    const saved=id==='centrale'?eco.activate().ok:id==='shop'?eco.market.restore():id==='hangar'?eco.workshop.restore():true;
     if(!saved){
      stato.riparati.delete(id);stato.crediti+=R.costo;
      render();jade.notice('Impossibile salvare il restauro. Nessun credito speso.');jade.focus();return;

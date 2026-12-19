@@ -18,7 +18,9 @@ jobs:
       (github.event.before == '5c0b345f5ce9f8d971d949016a643fbf0e46030d' &&
       github.event.head_commit.message == 'Integra i dieci mercati della campagna [pages-5c0b345f]') ||
       (github.event.before == '430729c8a08b1dfa3589a32e3b245b31d399cc06' &&
-      github.event.head_commit.message == 'Pubblica i mercati dal catalogo ufficiale [pages-430729c8]'))
+      github.event.head_commit.message == 'Pubblica i mercati dal catalogo ufficiale [pages-430729c8]') ||
+      (github.event.before == '31fff6b07a115f3572ae5524d097186113582944' &&
+      github.event.head_commit.message == 'Integra l’Officina di Fulmine e il collaudo sbloccato [pages-31fff6b0]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -34,7 +36,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: node --test scripts/campaign-market-economy.test.mjs
+      - run: node --test scripts/campaign-market-economy.test.mjs scripts/officina-fulmine.test.mjs
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - uses: actions/upload-pages-artifact@v3

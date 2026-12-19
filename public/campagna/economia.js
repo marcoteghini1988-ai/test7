@@ -79,6 +79,10 @@
     return write(next)?marketView(next):null;
    }
   });
+  const workshop=Object.freeze({
+   isRestored(){return read().workshopRestored===true;},
+   restore(){const s=read();return s.workshopRestored===true||write({...s,workshopRestored:true});}
+  });
   function status(){const s=read(), rates=LEVELS[s.level], m=marketView(s);
    return {element:label,level:s.level,credits:Math.min(rates.creditCapacity,get()),energy:Math.floor(s.energy+1e-8),...rates,
     marketCredits:m.credits,marketCapacity:m.capacity,marketCreditsPerMinute:m.rate,inventory:{...inventory},prices};
@@ -117,7 +121,7 @@
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,credit,spendCredits,activate,upgrade,purchase,consume,market});
+  return Object.freeze({status,credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
  }
  const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;

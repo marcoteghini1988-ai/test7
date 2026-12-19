@@ -58,4 +58,10 @@ assert(marketChunk,'Bundle dei mercati mancante');
 const marketCode=await readFile(path.join(root,'assets',marketChunk),'utf8');
 assert(marketCode.includes(expectedRoot.replace(/\/$/,''))&&marketCode.includes('campagna/mercati/panorami/'),'I panorami devono essere collegati al commit ufficiale');
 assert((await stat(path.join(root,'campagna/mercati/ingresso.js'))).size>0);
+const workshopRoot=path.join(root,'fulmine/officina');
+for(const asset of ['index.html','app.js','state.js','Hangar.css','style.css','territorio.css','officina.webp','mother-machine.png','support-machine.png']){
+  assert((await stat(path.join(workshopRoot,asset))).size>0,'Risorsa Officina mancante: '+asset);
+}
+assert((await readFile(path.join(workshopRoot,'officina.webp'))).equals(await readFile('src/overhaul/officina.webp')),'La sala deve corrispondere all’Hangar ufficiale');
+assert((await readFile(path.join(root,'fulmine/prova.js'),'utf8')).includes("./officina/?incorporata=1"),'Manca il collegamento al cantiere di Fulmine');
 console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');

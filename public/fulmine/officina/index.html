@@ -1,0 +1,29 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141512"><meta name="description" content="Collaudo pubblico delle due postazioni di Fulmine"><title>Officina di Fulmine · Collaudo</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="Hangar.css"><link rel="stylesheet" href="territorio.css"></head>
+<body><main id="game">
+<section id="town" class="view"><div class="townsky"></div><header><small>COLLAUDO · ECLISSI STELLARE</small><h1>Città Fulmine</h1></header><button id="building" aria-label="Entra nell’Officina"><img src="../art/hangar-ok.webp" alt=""></button><footer><button class="primary" id="enter">Entra nell’Officina</button><p>Tempi e crediti di prova. Nessuna modifica al salvataggio.</p><a class="quiet" href="../">Torna a Città Fulmine</a><button id="reset" class="quiet">Azzera la prova</button></footer></section>
+<section id="inside" class="view approved-village-panel" hidden>
+<div class="approved-village-panel-head"><button id="exit" aria-label="Esci dall’Officina"><svg aria-hidden="true" width="18" height="22" viewBox="0 0 16 24"><path d="M12 3L4 12l8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="helios-tools"><div id="balance" class="bay-balance"></div></div>
+<section class="machine-bay" aria-label="Officina di Fulmine">
+<div id="stage" class="bay-stage" data-arrival="ready">
+<div id="track" class="bay-track" style="--position:0%">
+<div class="bay-cell" data-cell="1" data-phase="ready" id="supportCell" aria-hidden="false" style="left:0%;--room:url('officina.webp')">
+<img class="workshop-room" alt="" draggable="false" src="officina.webp">
+<div class="service-wall" aria-hidden="true"><b>01</b></div>
+<div class="rail-bed"></div><div class="bay-tunnel"><i></i><i></i></div><div class="bay-pit"></div>
+<div class="bay-hauler"><div class="lift-deck"></div><button id="supportMachine" type="button" class="bay-machine" data-empty="true" aria-expanded="false"><span>＋</span><img src="support-machine.png" draggable="false" alt="" hidden></button></div>
+<div class="service-post" aria-hidden="true"><i></i></div></div><div class="bay-cell" data-cell="0" data-phase="ready" id="motherCell" aria-hidden="true" style="left:100%;--room:url('officina.webp')">
+<img class="workshop-room" alt="" draggable="false" src="officina.webp">
+
+<div class="rail-bed"></div><div class="bay-tunnel"><i></i><i></i></div><div class="bay-pit"></div>
+<div class="bay-hauler"><div class="lift-deck"></div><button id="motherMachine" type="button" class="bay-machine" data-empty="true" aria-expanded="false"><span>＋</span><img src="mother-machine.png" draggable="false" alt="" hidden></button></div>
+</div>
+</div>
+<div class="bay-left"><button id="supportTab" class="bay-arrow" aria-label="Vai alla postazione Supporto"><svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="M12 3L4 12l8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="bay-right"><button id="motherTab" class="bay-arrow" aria-label="Vai alla postazione Madre"><svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="M4 3l8 9-8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+</div>
+<div class="bay-caption" aria-live="polite"><h2 id="bayLabel"></h2><h3 id="name"></h3></div>
+<div id="dock" class="bay-dock"><div class="bay-repair"><p id="description"></p><progress id="progress" max="1" value="0" hidden></progress></div><div id="controls" class="bay-actions"></div><p id="notice" role="status"></p></div>
+</section>
+</section>
+</main><script src="app.js" type="module"></script></body></html>
