@@ -86,12 +86,18 @@ self.addEventListener('fetch',event=>{
  const status=document.getElementById('status');
  try{
   if(!navigator.serviceWorker)throw Error();
-  await navigator.serviceWorker.register('./stage-worker.js',{scope:'./',updateViaCache:'none'});
-  await Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(no,15000))]);
-  if(!navigator.serviceWorker.controller)await new Promise((ok,no)=>{
-   navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});setTimeout(no,8000);
+  const expected = new URL('./stage-worker.js?v=${ref}',location.href).href;
+  const sw = navigator.serviceWorker;
+  await sw.register(expected,{scope:'./',updateViaCache:'none'});
+  await new Promise((ready,fail)=>{
+   const timeout=setTimeout(()=>{sw.removeEventListener('controllerchange',check);fail(Error('Timeout'));},24000);
+   function check(){
+    if(sw.controller?.scriptURL!==expected)return;
+    clearTimeout(timeout);sw.removeEventListener('controllerchange',check);ready();
+   }
+   sw.addEventListener('controllerchange',check);
+   check();
   });
-  if(!navigator.serviceWorker.controller?.scriptURL.endsWith('/stage-worker.js'))throw Error();
   location.replace('./gioco.html'+location.search+location.hash);
  }catch{status.textContent='Non riesco ad avviare il collaudo. Ricarica la pagina o prova un altro browser.';}
  })();</script></body></html>`;
