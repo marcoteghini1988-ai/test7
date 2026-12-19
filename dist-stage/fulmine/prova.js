@@ -185,6 +185,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 function suonaEdificio(id,restauro=false){if(typeof id==='string')app.dispatchEvent(new CustomEvent('fulmine:edificio',{detail:{edificio:id,restauro}}));}
 function scegli(id){if(scene==='serrature')ripristinaChiave();const nuovo=id!==sel;scene='citta';sel=id;render();if(nuovo)suonaEdificio(id);}
 function entra(sc,id=sel){if(scene==='citta')openFrom=id;scene=sc;detail=id??detail;sel=null;render();}
+function entraArenaFulmine(){
+ const progress=()=>({
+  crossCity:ponte?.active===true,
+  tryout:window.__eclissiStageStorage===true,
+  won:stato.wins.size,
+  bossDefeated:stato.boss===true,
+  bossAvailable:R.arenaAperta(stato)&&ponte?.available('boss')===true,
+  tryBoss:ponte?.available('boss')===true,
+  available:[9,3,1].filter(id=>ponte?.available(id)===true)
+ });
+ return window.FulmineArena.open({progress,challenge:id=>ponte?.challenge(id),trial:id=>parent.postMessage({type:'campagna2040:prova-arena-fulmine',opponent:id},location.origin),onClose:()=>{scegli('arena');jade.focus();}});
+}
 function entraMercato(){
  if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return;}
  window.openCampaignMarket({city:'fulmine',eco,onClose:()=>{scegli('shop');jade.focus();}});
@@ -352,8 +364,8 @@ function render(){
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
-  if(central||sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
-   buttons.push({kind:'enter',fire:()=>sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):sel==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio')});
+  if(central||sel==='torre'||(sel==='arena'&&(!locked||window.__eclissiStageStorage===true))||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
+   buttons.push({kind:'enter',fire:()=>sel==='arena'?entraArenaFulmine():sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):sel==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio')});
   }
   if(!done&&(stato.boss||officinaStage?.staged)){
    buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:!officinaStage?.staged&&stato.crediti<R.costo,fire:()=>{
@@ -381,6 +393,7 @@ if(ponte?.active){
  ponte.subscribe(snapshot=>{
   stato.wins=new Set(snapshot.won.map(id=>R.incontri[id-1]));
   stato.boss=snapshot.bossDefeated;
+  app.dispatchEvent(new Event('fulmine:arena-progress'));
   if(stato.boss&&!sessionBossReward){sessionBossReward=true;eco.credit(R.premio+R.bonusCollaudo);}
   render();
  });
