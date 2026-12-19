@@ -1,0 +1,78 @@
+.tf-room[open]{
+ position:fixed;inset:0 auto auto 0;
+ box-sizing:border-box;width:100%;height:100%;height:100dvh;
+ max-width:none;max-height:none;margin:0;padding:0;border:0;
+ background:#11171c;color:#fff4d8;overflow:hidden;
+ isolation:isolate;overscroll-behavior:contain;
+}
+.tf-room::backdrop{background:#12171c}
+.tf-room [hidden]{display:none!important}
+.tf-world{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none}
+.tf-plate{position:absolute;left:50%;top:50%;width:max(100vw,66.66667vh);width:max(100vw,66.66667dvh);
+ height:max(100vh,150vw);height:max(100dvh,150vw);transform:translate(-50%,-50%);pointer-events:none}
+.tf-floor,.tf-backdrop{position:absolute;inset:0;width:100%;height:100%}
+.tf-backdrop{object-fit:cover;pointer-events:none;user-select:none}
+.tf-floor:not([hidden]){animation:tf-floor-enter .37s ease-out both}
+@keyframes tf-floor-enter{from{opacity:.55;transform:translateY(.4%)} to{opacity:1;transform:none}}
+.tf-custode{position:absolute;left:50%;bottom:20%;width:min(31%,27vh);height:45%;height:45dvh;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:drop-shadow(0 .35rem .7rem #18202490);pointer-events:none}
+.tf-stamp{position:absolute;top:max(1.0rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(76vw,31rem);text-align:center;z-index:3;pointer-events:none;text-shadow:0 2px 6px #030604,0 1px 2px #030604,0 0 11px #0e1012}
+.tf-stamp span,.tf-optic-caption{font:650 .61rem/1.3 Georgia,serif;text-transform:uppercase;letter-spacing:.17em}
+.tf-stamp h2{color:inherit;margin:.15rem 0 0;font:650 clamp(1.25rem,4vw,1.9rem)/1.07 Georgia,serif;outline:none}
+.tf-speech{position:absolute;z-index:4;bottom:max(4.5rem,calc(env(safe-area-inset-bottom) + 3.75rem));left:50%;transform:translateX(-50%);
+ width:min(73vw,34rem);margin:0;padding:.65rem .82rem .72rem;box-sizing:border-box;
+ border:1px solid #bea075b8;border-left:3px solid #e6bb79;border-radius:.32rem;
+ background:#171b20ed;color:#fbedce;
+ box-shadow:0 .28rem 1rem #070a0c6b;animation:tf-speech-in .27s ease-out both}
+.tf-speech figcaption{font:700 .95rem/1.2 Georgia,serif;color:#f3be7b;margin-bottom:.30rem}
+.tf-speech blockquote{margin:0;font:500 clamp(.82rem,3.2vw,1rem)/1.38 Georgia,serif}
+@keyframes tf-speech-in{from{opacity:0;transform:translate(-50%,.25rem)}to{opacity:1;transform:translate(-50%,0)}}
+.tf-room button{font-family:Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tf-room button:focus-visible,.tf-view:focus-visible{outline:2px solid #ffe6aa;outline-offset:3px}
+.tf-room button.tf-exit,.tf-room button.tf-listen,.tf-room button.tf-way{
+ position:absolute;display:grid;place-items:center;z-index:8;min-width:44px;min-height:44px;margin:0;padding:.18rem .25rem;
+ border:0;background:transparent;color:#fff0c8;box-shadow:none;
+ filter:drop-shadow(0 2px 3px #241700) drop-shadow(0 0 4px #181815)
+}
+.tf-exit{left:max(.55rem,env(safe-area-inset-left));bottom:max(.7rem,calc(env(safe-area-inset-bottom) + .4rem));width:2.65rem}
+.tf-exit svg{width:2.15rem;height:2.35rem}
+.tf-room button.tf-listen{top:53%;left:max(.45rem,env(safe-area-inset-left));font-size:2rem;color:#ffe0a6}
+.tf-room button.tf-listen[aria-expanded="false"]{color:#ffffe1}
+.tf-room button.tf-way{align-content:center}
+.tf-way-label{font-size:.77rem;font-weight:700;line-height:1}
+.tf-chevron{font-size:1.75rem;line-height:.75}
+.tf-up{right:max(.45rem,env(safe-area-inset-right));top:44%}
+.tf-down{right:max(.45rem,env(safe-area-inset-right));top:56%}
+.tf-sight{position:absolute;z-index:7;left:50%;
+ top:66%;min-height:44px;transform:translate(-50%,-50%);margin:0;padding:.47rem .85rem;
+ border:1px solid #ad9474;background:#211e18e6;color:#ffefcd;border-radius:.24rem;text-shadow:0 1px 2px #100900;
+ box-shadow:0 .23rem 1rem #0a0c0daf;font:700 .94rem/1 Georgia,serif;white-space:nowrap}
+.tf-optic{position:absolute;inset:0;z-index:15;display:grid;place-items:center;margin:0;background:#100e0d;isolation:isolate;touch-action:none}
+.tf-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;
+ mask-image:radial-gradient(ellipse 32% 32% at 33% 50%,#000 84%,#000f 95%,transparent 100%),radial-gradient(ellipse 32% 32% at 67% 50%,#000 84%,#000f 95%,transparent 100%)}
+.tf-view:active{cursor:grabbing}
+.tf-rear{display:block;width:100%;height:100%;object-fit:cover;object-position:center center;user-select:none;pointer-events:none}
+.tf-optic-caption{position:absolute;top:max(1.4rem,env(safe-area-inset-top));width:100%;text-align:center;color:#eddeba;margin:0}
+.tf-room button.tf-back-sight{bottom:max(.7rem,env(safe-area-inset-bottom));left:max(.55rem,env(safe-area-inset-left));font-size:1.05rem}
+.tf-room button.tf-zoom{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom));width:44px;height:44px;
+ font-size:1.6rem;line-height:1;background:#272119;border:1px solid #9d8256;border-radius:50%;color:#fbebbd;margin:0;padding:0}
+.tf-plus{right:max(.65rem,env(safe-area-inset-right))}
+.tf-minus{right:max(4rem,calc(env(safe-area-inset-right) + 3.35rem))}
+.tf-room button.tf-zoom:disabled{opacity:.55;cursor:default}
+@media (min-aspect-ratio:9/10){.tf-speech{width:min(51vw,32rem);bottom:max(1.35rem,env(safe-area-inset-bottom))}.tf-up{right:1.2rem}.tf-down{right:1.2rem}.tf-listen{left:1.2rem}.tf-custode{bottom:24%}}
+@media (max-height:620px) and (orientation:portrait){.tf-speech{bottom:3.25rem}.tf-stamp{top:.45rem}}
+@media (prefers-reduced-motion:reduce){.tf-floor:not([hidden]),.tf-speech{animation:none}}
+.tf-custode{left:34%;bottom:29%;height:37%;width:26%;max-width:none;filter:drop-shadow(.15rem .2rem .38rem #1820249a)}
+.tf-speech{display:grid;grid-template-columns:clamp(2.7rem,12vw,4.4rem) minmax(0,1fr);column-gap:.6rem;align-items:start}
+.tf-portrait{display:block;position:relative;width:100%;aspect-ratio:1;object-fit:cover;object-position:55% 26%;grid-row:span 2;align-self:start;border:1px solid #977b57;border-radius:.16rem;box-sizing:border-box}
+.tf-sight{top:50%;width:clamp(5.5rem,27vw,12rem);height:clamp(4.5rem,16vh,10rem);padding:0;border:0;background:transparent;box-shadow:none}
+.tf-sight-label{display:block;position:absolute;top:calc(100% - .45rem);left:50%;transform:translateX(-50%);padding:.5rem .72rem;
+ border:1px solid #ad9474;background:#211e18eb;color:#ffefcd;border-radius:.24rem;text-shadow:0 1px 2px #100900;box-shadow:0 .23rem 1rem #0a0c0daf}
+/* The actual landscape is wider than a phone. Keep its silhouette inside both
+ optical circles rather than stretching a portrait crop to the full height. */
+.tf-view{position:relative;inset:auto;width:min(100%,112vh);height:min(67vw,73vh)}
+.tf-rear{object-position:center 55%}
+/* Prelay artwork invisibly, so a newly selected floor or lens never begins
+ with a dark placeholder while Chromium rasterizes a formerly hidden image. */
+.tf-room .tf-floor[hidden],.tf-room .tf-optic[hidden]{display:block!important;visibility:hidden;opacity:0;pointer-events:none}
+.tf-room .tf-optic[hidden]{display:grid!important}
+@keyframes tf-floor-enter{from{transform:translateY(.4%)} to{transform:none}}

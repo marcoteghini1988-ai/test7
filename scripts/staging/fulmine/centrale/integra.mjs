@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 const room='fulmine';
 const stageSignature='data-stage="eclissi-officine"';
 const files=['index.html','prova.js','suono.js'];
-const art=['crediti.webp','risorsa.webp','modulo-crediti.webp','modulo-risorsa.webp'];
+const art=['crediti.webp','risorsa.webp','modulo-crediti.webp','modulo-risorsa.webp','bagliore.webp','scarica.webp','ronzio.ogg','incastro.ogg','scarica.ogg'];
 const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Missing or duplicated Centrale hook: '+a.slice(0,100));return s.replace(a,b);};
 export function integrate(html,source,sound){
  if(!html.includes(stageSignature))throw Error('Centrale: expected staged native Fulmine');

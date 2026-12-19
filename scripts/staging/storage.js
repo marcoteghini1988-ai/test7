@@ -4,24 +4,31 @@
  const scope='eclissi:collaudo-gioco:v1:';
  if(window.__eclissiStageStorage)return;
  const marker=Symbol.for(scope);
- const fleetKey='eclissi_fleet_collection_v2', cap=1_000_000_000;
- function replenish(key,value){
+ const fleetKey='eclissi_fleet_collection_v2', cap=1_000_000_000, headroom=999_000_000;
+ const migratedKey=scope+'budget-headroom:v1';
+ function replenish(key,value,native){
   if(key!==fleetKey)return value;
   let v;
   try{v=value===null?{schema:4}:JSON.parse(value);}catch{return value;}
   if(!v||![2,3,4].includes(v.schema))return value;
   // Campaign-central credits remain on the separate staging ledger. Do not
   // change collections, cards, durability, XP, daily quotas or actual prices.
-  v.credits=cap;v.minerals=cap;
-  v.village={...v.village,specialCurrency:cap,repairs:{...v.village?.repairs,units:4,bonus:cap,nextRechargeAt:null}};
+  // The old exact ceiling was a synthetic seed. Otherwise preserve any earned balance.
+  const moved=native.getItem(migratedKey)==='1';
+  const credited=Number.isSafeInteger(v.credits)&&!(v.credits===cap&&!moved)?v.credits:headroom;
+  v.credits=Math.min(cap, Math.max(headroom,credited));v.minerals=cap;
+  v.village={...v.village,specialCurrency:cap,repairs:{...v.village?.repairs,units:4,bonus:Math.max(cap, Number.isSafeInteger(v.village?.repairs?.bonus)?v.village.repairs.bonus:0),nextRechargeAt:null}};
   return JSON.stringify(v);
  }
 
  function make(native) {
   const keys=()=>Array.from({length:native.length},(_,i)=>native.key(i)).filter(k=>k?.startsWith(scope)).map(k=>k.slice(scope.length));
   const methods={
-   getItem:key=>replenish(String(key),native.getItem(scope+String(key))),
-   setItem:(key,val)=>native.setItem(scope+String(key),replenish(String(key),String(val))),
+   getItem:key=>replenish(String(key),native.getItem(scope+String(key)),native),
+   setItem:(key,val)=>{
+    const k=String(key);native.setItem(scope+k,replenish(k,String(val),native));
+    if(k===fleetKey&&native.getItem(migratedKey)!=='1')native.setItem(migratedKey,'1');
+   },
    removeItem:key=>native.removeItem(scope+String(key)),
    clear:()=>keys().forEach(k=>native.removeItem(scope+k)),
    key:i=>keys()[Number(i)>>>0]??null,
@@ -53,3 +60,4 @@
   window.dispatchEvent(event);
  },true);
 })();
+

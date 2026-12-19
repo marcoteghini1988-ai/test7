@@ -1,0 +1,12 @@
+import {readFile,writeFile,copyFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+const root=resolve(process.argv[2]||'.');
+if(process.env.STAGE_NATIVE_UNLOCKS!=='1')throw Error('Fulmine rewards only belong in the isolated staging build.');
+const src=join(root,'src/overhaul'),file=join(src,'CampagnaCollaudo.jsx');
+const old=await readFile(file,'utf8');
+const needle="ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}";
+if(old.split(needle).length!==2)throw Error('Native Fulmine frame hook changed.');
+const next="import {bindFulmineRoomPrizes} from './stagedFulmineRewardBridge.js';\n"+old.replace(needle,"ref={node=>{if(node){frames.current.set(id,node);bindFulmineRoomPrizes(node,id);}else frames.current.delete(id);}}");
+await copyFile(new URL('./rewardBridge.js',import.meta.url),join(src,'stagedFulmineRewardBridge.js'));
+await copyFile(new URL('./rewardCore.mjs',import.meta.url),join(src,'stagedFulmineRewardCore.mjs'));
+await writeFile(file,next);
