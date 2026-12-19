@@ -1,8 +1,6 @@
 (()=>{
 'use strict';
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
-const officialBackdrop=new URL('../art/interno-arena.webp',base).href;
-const preload=new Image();preload.src=officialBackdrop;
 const plans=[
  {id:'boss',tier:'Boss',name:'Soreno Nerqavol',note:'Macchina Madre Voltillery · Guaritore di Flotta',action:'Sfida il boss'},
  {id:9,tier:'Facile',name:'Ufficiale del reattore',note:'Settore 1 · Fulmine',action:'Inizia la rivincita'},
@@ -21,10 +19,9 @@ function open({progress,challenge,trial,onClose}={}){
  const viewport=create('div','fa-panorama');
  viewport.tabIndex=0;
  viewport.setAttribute('aria-label','Interno dell’Arena di Fulmine');
- const image=Object.assign(create('img','fa-backdrop'),{src:officialBackdrop,alt:'',decoding:'sync',draggable:false});
  const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');
  const canvas=create('canvas','fa-orbit');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
- viewport.append(image,sky,canvas);el.append(viewport);
+ viewport.append(sky,canvas);el.append(viewport);
  const exit=button('fa-exit','Torna a Città Fulmine');
  exit.title='Torna a Città Fulmine';
  exit.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
@@ -48,7 +45,7 @@ function open({progress,challenge,trial,onClose}={}){
  const phaseLabel=create('p','','Solo collaudo: simula le fasi senza modificare il salvataggio.');
  const phaseButtons=[
   ['prima','Prima del boss'],['rovina','Dopo il boss, da ricostruire'],['aperta','Arena ricostruita'],['reale','Torna allo stato reale'],
- ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';selected=0;point=0;goal=0;showInfo(false);refresh();if(paint&&phase()==='aperta')resize();};return btn;});
+ ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';selected=0;goal=0;if(point!==0)move(0);showInfo(false);};return btn;});
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Fulmine'),
   create('p','','Per sfidare Soreno Nerqavol occorrono 9 vittorie distinte a Città Fulmine. Prima puoi provare soltanto la sfida del boss.'),
@@ -56,18 +53,20 @@ function open({progress,challenge,trial,onClose}={}){
   create('p','','Le rivincite usano i mazzi e la battaglia del gioco. Le prove non danno premi o progressi.'),
   phases,rulesClose);
  el.append(info);
- let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0;
+ let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
  const observer=new ResizeObserver(resize);observer.observe(viewport);
  function current(){return progress()||{};}
  function phase(s=current()){
   return mock||(s.bossDefeated===true?(s.restored===true?'aperta':'rovina'):'prima');
  }
  function resize(){
-  if(ended||!paint||phase()!=='aperta')return;
+  if(ended||!paint)return;
   const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);
   const ratio=Math.min(2,Math.max(1.25,devicePixelRatio),1350/Math.max(w,h));
-  canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
-  paint(point);
+  const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
+  if(canvas.width!==cw)canvas.width=cw;
+  if(canvas.height!==ch)canvas.height=ch;
+  paint(wrap(point,plans.length));
  }
  async function startOrbit(){
   if(load)return load;
@@ -84,37 +83,45 @@ function open({progress,challenge,trial,onClose}={}){
  }
  function trialEligible(p,s){
   if(s.tryout!==true||s.crossCity!==true||typeof trial!=='function')return false;
-  return p.id==='boss'?s.tryBoss===true:s.available?.includes(p.id)&&mock==='aperta';
+  return p.id==='boss'?phase(s)==='prima'&&s.bossDefeated!==true&&s.tryBoss===true:s.available?.includes(p.id)&&mock==='aperta';
  }
  function refresh(){
   if(ended)return;
   const s=current(),f=phase(s),rotating=f==='aperta';
-  const p=rotating?plans[selected+1]:plans[0];
+  if(!rotating&&lastPhase!==f){
+   cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);dragRAF=0;
+   selected=0;goal=0;if(point!==0)move(0);
+  }
+  if(lastPhase!==null&&lastPhase!==f)notice='';
+  lastPhase=f;
+  const p=plans[rotating?selected:0];
   const can=f!=='rovina'&&eligible(p,s),canTry=f!=='rovina'&&!can&&trialEligible(p,s);
   const won=clamp(Number(s.won)||0,0,9);
   el.dataset.fase=f;el.dataset.sandbox=String(!!mock);el.dataset.opponent=String(p.id);
-  if(rotating&&!load)void startOrbit();
-  canvas.hidden=!rotating||!paint;sky.hidden=canvas.hidden;
+  if(!load)void startOrbit();
+  canvas.hidden=!paint;
   viewport.setAttribute('aria-label',rotating?'Orbita dell’Arena di Fulmine. Scorri a destra o sinistra.':'Interno dell’Arena di Fulmine.');
   if(rotating){
    viewport.setAttribute('role','slider');viewport.setAttribute('aria-valuemin','1');
-   viewport.setAttribute('aria-valuemax','3');viewport.setAttribute('aria-valuenow',String(selected+1));viewport.setAttribute('aria-valuetext',p.tier);
+   viewport.setAttribute('aria-valuemax','4');viewport.setAttribute('aria-valuenow',String(selected+1));viewport.setAttribute('aria-valuetext',p.tier);
   }else{
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
-  door.hidden=!rotating||!paint||!info.hidden;
-  plate.textContent=p.tier;door.setAttribute('aria-label','Ingresso '+p.tier.toLowerCase()+' · '+p.name);
+  door.hidden=!paint||!info.hidden;
+  door.disabled=!can&&!canTry;
+  plate.textContent=p.id==='boss'?'Varco del boss':p.tier;
+  door.setAttribute('aria-label',p.id==='boss'?'Varco del boss · '+p.name:'Ingresso '+p.tier.toLowerCase()+' · '+p.name);
   opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
   detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':p.note;
-  action.hidden=f==='rovina';
+  action.hidden=f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
-  status.textContent=notice||(f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
+  status.textContent=notice||(!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?(p.id==='boss'?'Boss già sconfitto. Scorri a destra o sinistra per raggiungere gli altri ingressi.':'Scorri per raggiungere un altro ingresso.'):can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
  }
- function move(next){point=next;if(phase()==='aperta')paint?.(point);}
+ function move(next){point=next;paint?.(wrap(point,plans.length));}
  function settle(next){
-  cancelAnimationFrame(raf);goal=next;selected=wrap(next,3);notice='';refresh();
+  cancelAnimationFrame(raf);goal=next;selected=wrap(next,plans.length);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
   function animate(now){
@@ -135,21 +142,21 @@ function open({progress,challenge,trial,onClose}={}){
   delete app.dataset.arenaInterno;app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
  }
  function fire(){
-  const s=current(),f=phase(s),p=f==='aperta'?plans[selected+1]:plans[0],now=Date.now();
-  if(f==='rovina'||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
+  const s=current(),f=phase(s),p=plans[f==='aperta'?selected:0],now=Date.now();
+  if(f==='rovina'||(f==='aperta'&&p.id==='boss')||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
   fired=now;if(eligible(p,s))challenge(p.id);else trial(p.id);
  }
  action.onclick=fire;
- door.onclick=fire;
+ door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};
  infoBtn.onclick=()=>showInfo(true);rulesClose.onclick=()=>showInfo(false);exit.onclick=close;
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();info.hidden?close():showInfo(false);}});
  el.addEventListener('cancel',e=>{e.preventDefault();info.hidden?close():showInfo(false);});
- viewport.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  viewport.setPointerCapture?.(e.pointerId);
+ el.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!(viewport.contains(e.target)||door.contains(e.target))||!info.hidden)return;
+  (door.contains(e.target)?door:viewport).setPointerCapture?.(e.pointerId);
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.min(viewport.clientWidth*.79,viewport.clientHeight*.53),start:point};
  });
- viewport.addEventListener('pointermove',e=>{
+ el.addEventListener('pointermove',e=>{
   if(e.pointerId!==drag?.id)return;
   const d=drag,dx=d.x-e.clientX,dy=d.y-e.clientY;
   if(!d.horizontal){
@@ -159,19 +166,20 @@ function open({progress,challenge,trial,onClose}={}){
   }
   if(phase()!=='aperta'){if(!notice)block();return;}
   point=d.start+clamp(dx/d.span,-1,1);
-  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(point);});
+  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(wrap(point,plans.length));});
  });
  const finish=e=>{
   const d=drag;if(e.pointerId!==d?.id)return;drag=null;
+  if(d.horizontal)lastSwipe=performance.now();
   if(!d.horizontal||phase()!=='aperta')return;
   cancelAnimationFrame(dragRAF);dragRAF=0;const dx=d.x-e.clientX;
   settle(e.type==='pointerup'&&Math.abs(dx)>Math.min(d.span*.21,64)?(dx>0?Math.floor(d.start+.08)+1:Math.ceil(d.start-.08)-1):goal);
  };
- viewport.addEventListener('pointerup',finish);viewport.addEventListener('pointercancel',finish);viewport.addEventListener('lostpointercapture',finish);
+ el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
  viewport.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
   if(phase()!=='aperta'){block();return;}
-  settle(e.key==='Home'?goal-selected:e.key==='End'?goal+2-selected:goal+(e.key==='ArrowRight'?1:-1));
+  settle(e.key==='Home'?goal-selected:e.key==='End'?goal+plans.length-1-selected:goal+(e.key==='ArrowRight'?1:-1));
  });
  document.body.append(el);el.showModal();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);

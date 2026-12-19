@@ -149,7 +149,7 @@ function renderer(canvas,stands,track,modes,crests,images){
 export async function nativeOrbit(canvas,base){
  const pull=async file=>{const im=new Image();im.src=new URL(file,base).href;await im.decode();return im;};
  const [seats,edge,rail,floor,...gates]=await Promise.all(
-  ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'].map(pull)
+  ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','arena-boss.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'].map(pull)
  );
- return renderer(canvas,[seats,edge,rail,null,null],floor,['facile','media','difficile'],{},gates);
+ return renderer(canvas,[seats,edge,rail,null,null],floor,['boss','facile','media','difficile'],{},gates);
 }

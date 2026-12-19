@@ -10,6 +10,7 @@ const placements={
  crediti:[[.199,.715,.149,.182],[.402,.715,.149,.182],[.602,.715,.149,.182],[.806,.715,.149,.182]],
  risorsa:[[.183,.622,.132,.170],[.395,.622,.132,.170],[.609,.622,.132,.170],[.823,.622,.132,.170]],
 };
+const paintedZones={"crediti":{"reattore":[0.27734,0.20573,0.45605,0.07878],"isolatori":[0.15625,0.03385,0.69434,0.18685],"lampade":[0.00586,0.03516,0.99316,0.1543],"contatti":[0.14062,0.51562,0.72363,0.24154],"pavimento":[0.13672,0.75911,0.70605,0.24089],"cavi":[0.00977,0.3099,0.97168,0.07357],"condotto-0":[0.15039,0.73438,0.09473,0.02018],"condotto-1":[0.35156,0.73438,0.09473,0.02018],"condotto-2":[0.55078,0.73438,0.09473,0.02018],"condotto-3":[0.75391,0.73438,0.09473,0.02018]},"risorsa":{"reattore":[0.32812,0.0026,0.34473,0.31445],"isolatori":[0.01367,0.11458,0.97949,0.36003],"lampade":[0.03906,0.00391,0.91309,0.55534],"contatti":[0.16016,0.625,0.69434,0.10221],"pavimento":[0.08008,0.72656,0.87988,0.11003],"cavi":[0.0,0.23958,1.0,0.06966],"condotto-0":[0.17773,0.29557,0.10449,0.25846],"condotto-1":[0.38867,0.47396,0.03027,0.08268],"condotto-2":[0.57617,0.47396,0.03418,0.08268],"condotto-3":[0.7207,0.29948,0.09277,0.25586]}};
 let session=null;
 const sounds=['ronzio','incastro','scarica'];
 function plantAudio(el){
@@ -78,7 +79,7 @@ function plantAudio(el){
 }
 const url=name=>new URL(name+'.webp',base).href;
 const preload=new Map();
-for(const name of [...rooms.flatMap(({id})=>[id,'modulo-'+id]),'scarica','bagliore']){
+for(const name of [...rooms.flatMap(({id})=>[id,'modulo-'+id]),'vetro-a','vetro-b',...Object.entries(paintedZones).flatMap(([id,zones])=>[id+'-carica',...Object.keys(zones).map(key=>id+'-'+key)])]){
  const image=new Image();image.src=url(name);image.decoding='async';preload.set(name,image);
 }
 const create=(name,cls)=>Object.assign(document.createElement(name),{className:cls});
@@ -86,44 +87,27 @@ const label=(el,s)=>{el.setAttribute('aria-label',s);return el;};
 const makeButton=(cls,text)=>{const b=label(create('button',cls),text);b.type='button';return b;};
 const raster=(name,cls)=>Object.assign(create('img',cls),{src:url(name),alt:'',decoding:'async',draggable:false});
 function activityArt(id,pane){
- const rasterLayer=(cls,x,y,w,h,source='scarica')=>{
-  const layer=create('span','fc-current-art '+cls),im=raster(source,'fc-charge-raster');
+ const rasterLayer=(key,kind,[x,y,w,h],j=0)=>{
+  const layer=create('span','fc-current-art '+kind),im=raster(key.startsWith('vetro-')?key:id+'-'+key,'fc-charge-raster');
   for(const [k,v] of [['x',x],['y',y],['w',w],['h',h]])layer.style.setProperty('--'+k,100*v+'%');
+  layer.style.setProperty('--offset',j*(-.83)+'s');
   layer.setAttribute('aria-hidden','true');layer.append(im);pane.append(layer);
   return layer;
  };
- // Coordinates in the actual frame, calibrated to the illuminated windows
- // and the support contacts—not a foreground overlay over the whole scene.
- const isCredit=id==='crediti';
- const panels=isCredit?[
- // Exact positions over the light sources and their reflections in the Credits artwork.
- ['soffitto',.501,.054,.77,.081],['laterale',.182,.193,.21,.23],['laterale',.818,.193,.21,.23],
- ['macchina',.498,.307,.570,.136],['corrente',.111,.455,.196,.162],['corrente',.889,.455,.196,.162],
- ['riga',.500,.510,.84,.062],['pavimento',.26,.842,.40,.18],['pavimento',.743,.86,.40,.19],
- ]:[
- // The feed pipes curve into a real floor socket in the Resource artwork.
- ['soffitto',.502,.071,.73,.079],['laterale',.111,.263,.20,.144],['laterale',.889,.263,.20,.144],
- ['macchina',.50,.258,.464,.134],['corrente',.288,.393,.159,.248],['corrente',.712,.393,.159,.248],
- ['riga',.495,.652,.86,.077],['pavimento',.27,.825,.40,.15],['pavimento',.739,.851,.40,.17],
- ];
- for(const [j,[kind,x,y,w,h]] of panels.entries()){
-  const warm=kind==='soffitto'||(isCredit&&kind!=='macchina'&&kind!=='corrente');
-  const layer=rasterLayer('fc-reflect fc-reflect-'+kind+(warm?' fc-amber':''),x,y,w,h,
-   kind==='corrente'?'scarica':'bagliore');
-  layer.style.setProperty('--delay',[-2.8,-1.7,-3.3,-1,-2.4,-3.0,-2.8,-1.2,-4.1][j]+'s');
- }
- if(isCredit)rasterLayer('fc-source',.499,.210,.390,.095);
- else rasterLayer('fc-source',.500,.253,.350,.096);
+ // Every light is registered against its real location in the illustrated panel.
+ const zones=paintedZones[id];
+ for(const [j,key] of ['reattore','isolatori','lampade','cavi','contatti','pavimento'].entries())
+  rasterLayer(key,'fc-reflect fc-illuminazione-'+key,zones[key],j);
+ // Alternating electrical branches, taken from the two painted module cells.
+ // No particle spawning or geometry, only the raster pixels behind the glass.
+ const glass=id==='crediti'?[.385,.208,.233,.073]:[.422,.255,.159,.059];
+ rasterLayer('vetro-a','fc-vetro fc-vetro-a',glass);
+ rasterLayer('vetro-b','fc-vetro fc-vetro-b',glass);
  return placements[id].map(([x,y,w,h],j)=>{
-  const feed=id==='crediti'
-    ?rasterLayer('fc-feed fc-feed-crediti',x,.691,.143,.044,'bagliore')
-    :rasterLayer('fc-feed fc-feed-risorsa',x,.555,.102,.127);
-  feed.style.setProperty('--delay',j*.18+'s');
-  const cell=id==='crediti'
-   ?rasterLayer('fc-cell fc-cell-crediti',x,y-h*.51,w*.72,h*.653,'bagliore')
-   :rasterLayer('fc-cell fc-cell-risorsa',x,y-h*.45,w*.66,h*.56);
-  cell.style.setProperty('--delay',j*.31+'s');
-  const surge=rasterLayer('fc-surge',x,y-h*.51,w*.88,h*.94);
+  const feed=rasterLayer('condotto-'+j,'fc-feed fc-feed-'+id,zones['condotto-'+j],j);
+  const position=[x-w*.23,y-h*.69,w*.48,h*.41];
+  const cell=rasterLayer('carica','fc-cell fc-cell-'+id,position,j);
+  const surge=rasterLayer('carica','fc-surge fc-surge-'+id,position,j);
   return {feed,cell,surge};
  });
 }
