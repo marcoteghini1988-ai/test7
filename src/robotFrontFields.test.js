@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
 import {cardFrontLayout} from './cardFrontLayout.js';
 import {FAN_FRAGMENT_CARD_IDS} from './fanFragmentSpec.js';
-import {WEAPON_STRATEGIC_PRINT_BY_ID as print} from './fleetNext/weaponRarityEvolutions.js';
+import {WEAPON_NEAR_FINAL_BY_ID as catalog,WEAPON_STRATEGIC_PRINT_BY_ID as print} from './fleetNext/weaponRarityEvolutions.js';
 import {card,cardPreviewFacePath} from './fleetNext/rules.js';
 import {localizedCardText} from './cardTextPresentation.js';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
@@ -93,12 +93,42 @@ const sixthIds=[
  'weapon-memory-plasma',
  'weapon-memory-plasma-rarity-l'
 ];
+const eighthIds=[
+ "weapon-base-aerial-03",
+ "weapon-base-aerial-03-rarity-e",
+ "weapon-base-aerial-03-rarity-l",
+ "weapon-transferred-aerial-cicloreattore",
+ "weapon-transferred-aerial-cicloreattore-rarity-l",
+ "weapon-design-20261126-aerial-vortici-ciclonici",
+ "weapon-design-20261126-aerial-vortici-ciclonici-rarity-l",
+ "weapon-design-20261126-aerial-spinta-eolica",
+ "weapon-design-20261126-aerial-spinta-eolica-rarity-e",
+ "weapon-design-20261126-aerial-spinta-eolica-rarity-l",
+ "weapon-design-20261126-aerial-boato-cosmico",
+ "weapon-design-20261126-aerial-boato-cosmico-rarity-e",
+ "weapon-design-20261126-aerial-boato-cosmico-rarity-l",
+ "weapon-design-20261126-aerial-convertitore-cinetico",
+ "weapon-design-20261126-aerial-convertitore-cinetico-rarity-e",
+ "weapon-design-20261126-aerial-convertitore-cinetico-rarity-l",
+ "weapon-design-20261201-aerial-harmonic-pressure-harp",
+ "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-e",
+ "weapon-design-20261201-aerial-harmonic-pressure-harp-rarity-l",
+ "weapon-design-20261201-aerial-venturi-wake-shear",
+ "weapon-design-20261201-aerial-venturi-wake-shear-rarity-e",
+ "weapon-design-20261201-aerial-venturi-wake-shear-rarity-l",
+ "weapon-base-void-04",
+ "weapon-base-void-04-rarity-e",
+ "weapon-base-void-04-rarity-l",
+ "weapon-design-20261126-void-eclissi-quantistica",
+ "weapon-design-20261126-void-eclissi-quantistica-rarity-e",
+ "weapon-design-20261126-void-eclissi-quantistica-rarity-l"
+];
 const fifthIds=fifthBatch.map(([id])=>id);
 
-test('La base comune accetta soltanto le 176 varianti approvate',()=>{
- const ids=[...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
- assert.deepEqual(Object.keys(print).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,176);
+test('La base comune accetta soltanto le 204 varianti approvate',()=>{
+ const ids=[...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+ assert.deepEqual(Object.keys(catalog).filter(fullBleedArt).sort(),ids.sort());
+ assert.equal(new Set(ids.map(fullBleedArt)).size,204);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
@@ -264,10 +294,10 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 });
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
- const ids=Object.keys(print).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,176);
+ const ids=Object.keys(catalog).filter(id=>fullBleedArt(id));
+ assert.equal(ids.length,204);
  for(const id of ids){
-  for(const text of [card(id).effectProposed,print[id].effectProposed,
+  for(const text of [card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed,
     ...['it','en'].flatMap(locale=>{
      const face=localizedCardText(card(id),locale);
      return [face.name,face.unit,...face.lines,face.description];
@@ -315,4 +345,23 @@ test('Sesto lotto · 22 WebP originali su percorso dedicato e testi locali',()=>
   return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
  });
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'5c35dbb36c733cca421deae0d4b40aca668b762e1bbcd34f8ea82cd513c429d6');
+});
+
+test('Ottavo lotto · 28 fronti approvati, dati del catalogo e testi localizzati',()=>{
+ const rows=eighthIds.map(id=>{
+  const path=fullBleedArt(id);
+  assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/eighth/'+id+'.webp');
+  assert.equal(cardPreviewFacePath(id),path);
+  const spec=catalog[id].effectSpec,p=spec.weaponProfile||spec;
+  const value=p.damageStages?.join('/')??p.damagePerDiscard??p.baseDamage;
+  for(const locale of ['it','en']){
+   const f=fullBleedFields(id,locale);
+   assert.equal(f.primary,p.conversionPercent?'ATK '+p.conversionPercent+'%':'ATK '+value+' HP');
+   assert.equal(f.tier,['Comune','Rara','Epica','Leggendaria'].indexOf(card(id).rarita));
+   assert.equal(f.lines.length,2);
+   assert.equal(f.description,localizedCardText(card(id),locale).description);
+  }
+  return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
+ });
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'262556460c70cea4f1a8bad0a1b335835a826030dbba048efc05292565b36c05');
 });

@@ -1,4 +1,4 @@
-import {usesRemoteRobotArt} from './terrainRobotFronts.js';
+import {remoteRobotFolder} from './terrainRobotFronts.js';
 import {hasRobotFront,robotFrontFields} from './robotFrontFields.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
 import {normalizeCardTextLocale} from './cardTextLocale.js';
@@ -6,13 +6,14 @@ import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
 import en from './fleetNext/fanFragmentTexts.en.json' with {type:'json'};
 import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 
-// Pages streams only the sixth batch from the same revision as the app.
+// Pages streams selected batches from the same revision as the app.
 export function fullBleedArt(id){
  const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
- if(usesRemoteRobotArt(id)){
+ const dir=remoteRobotFolder(id);
+ if(dir){
   const remote=import.meta.env?.VITE_ASSET_ROOT;
   const folder=remote?remote.replace(/\/+$/,'')+'/fleet-weapon-fronts/full-bleed/':path;
-  return folder+'sixth/'+id+'.webp';
+  return folder+dir+'/'+id+'.webp';
  }
  if(hasRobotFront(id))return path+id+'.webp';
  const variant=fanFragmentVariant(id);

@@ -316,7 +316,7 @@ const RAW=[
       "durationTurns": 3,
       "provisional": true
     },
-    "description": "Per 3 tuoi turni colpisce ogni nave nemica da 8/12/16 HP e blocca temporaneamente la mano del rivale per 2/3/4 secondi mentre il timer continua."
+    "description": "Per 3 tuoi turni colpisce ogni macchina nemica da 8/12/16 HP e blocca temporaneamente la mano del rivale per 2/3/4 secondi mentre il timer continua."
   }
 ];
 export const PROVISIONAL_ADVANCED_WEAPONS=Object.freeze(RAW.map(r=>Object.freeze({

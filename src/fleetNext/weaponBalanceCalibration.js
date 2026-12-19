@@ -141,7 +141,7 @@ function description(source,s){
    ' HP con un Personaggio attivo; il Personaggio e obbligatorio.';
   case 'storm-capacitor':return prefix+'per '+active+' turni, con nuova Energia Fulmine: '+
    b+' HP +'+p.perSupportDamage+' HP per ogni supporto operativo.';
-  case 'wind-cycloreactor':return prefix+'per '+active+' turni colpisce tutte le navi nemiche per '+
+  case 'wind-cycloreactor':return prefix+'per '+active+' turni colpisce tutte le macchine nemiche per '+
    fmt(p.damageStages)+' HP; congela la mano per '+fmt(p.freezeSeconds)+
    ' secondi a ogni stadio.';
   case 'weapon-slot-freeze':return prefix+b+

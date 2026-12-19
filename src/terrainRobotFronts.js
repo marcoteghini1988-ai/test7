@@ -1,8 +1,9 @@
-import {fifthBatch,sixthBatch} from './partialRobotFronts.js';
+import {fifthBatch,sixthBatch,eighthBatch} from './partialRobotFronts.js';
 // Full-scene fronts. Only exact catalog editions may opt into glyph-only contrast.
 import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
 
 const elements={
+ aerial:["VENTO","WIND","#b1f6e0","M4 24H36C49 24 49 5 37 5Q26 5 26 17H32Q32 11 37 11C42 11 42 18 36 18H4Z M6 33H51C64 33 65 15 52 15V21C56 21 57 27 51 27H6Z M4 37H39C55 37 55 58 39 58Q28 58 28 47H34Q34 52 39 52C46 52 46 43 39 43H4Z"],
  plasma:['FUOCO','FIRE',null,'fire'],
  ionic:["FULMINE","LIGHTNING","#91d5ff","M31 3H53L36 25H53L14 62L26 35H10Z"],
  mineral:["TERRA","EARTH","#ffc280","M3 52L22 15L29 26L38 6L62 52Z M27 36L38 17L49 37L38 30Z"],
@@ -34,11 +35,12 @@ const families=[
 const editions=new Map(families.flatMap(([stem,itName,enName,element,hp])=>
  ['', '-rarity-r', '-rarity-e', '-rarity-l'].map((suffix,tier)=>
   [stem+suffix,{stem,itName,enName,element,tier,power:hp[tier]}])));
-for(const row of [...fifthBatch,...sixthBatch])editions.set(row.id,{
+for(const row of [...fifthBatch,...sixthBatch,...eighthBatch])editions.set(row.id,{
  itName:row.it.name,enName:row.en.name,element:row.element,tier:row.tier,copy:row
 });
-const streamed=new Set(sixthBatch.map(row=>row.id));
-export const usesRemoteRobotArt=id=>streamed.has(id);
+const streamed=new Map(Object.entries({sixth:sixthBatch,eighth:eighthBatch})
+ .flatMap(([dir,rows])=>rows.map(({id})=>[id,dir])));
+export const remoteRobotFolder=id=>streamed.get(id);
 export const hasTerrainFront=id=>editions.has(id);
 
 export function terrainRobotFields(id,locale){
