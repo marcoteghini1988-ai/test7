@@ -11,18 +11,25 @@ const placements={
  risorsa:[[.183,.622,.132,.170],[.395,.622,.132,.170],[.609,.622,.132,.170],[.823,.622,.132,.170]],
 };
 const paintedZones={"crediti":{"reattore":[0.27734,0.20573,0.45605,0.07878],"isolatori":[0.15625,0.03385,0.69434,0.18685],"lampade":[0.00586,0.03516,0.99316,0.1543],"contatti":[0.14062,0.51562,0.72363,0.24154],"pavimento":[0.13672,0.75911,0.70605,0.24089],"cavi":[0.00977,0.3099,0.97168,0.07357],"condotto-0":[0.15039,0.73438,0.09473,0.02018],"condotto-1":[0.35156,0.73438,0.09473,0.02018],"condotto-2":[0.55078,0.73438,0.09473,0.02018],"condotto-3":[0.75391,0.73438,0.09473,0.02018]},"risorsa":{"reattore":[0.32812,0.0026,0.34473,0.31445],"isolatori":[0.01367,0.11458,0.97949,0.36003],"lampade":[0.03906,0.00391,0.91309,0.55534],"contatti":[0.16016,0.625,0.69434,0.10221],"pavimento":[0.08008,0.72656,0.87988,0.11003],"cavi":[0.0,0.23958,1.0,0.06966],"condotto-0":[0.17773,0.29557,0.10449,0.25846],"condotto-1":[0.38867,0.47396,0.03027,0.08268],"condotto-2":[0.57617,0.47396,0.03418,0.08268],"condotto-3":[0.7207,0.29948,0.09277,0.25586]}};
-let session=null;
+let session=null, plantSoundOverride=null;
 const sounds=['ronzio','incastro','scarica'];
-function plantAudio(el){
+function plantAudio(el,button){
  const Audio=window.AudioContext||window.webkitAudioContext;
- let ctx,master,bed,dead=false,revision=0;
- const buffers=new Map(),notes=new Set();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const buffers=new Map(),notes=new Set(),bright=new Set();
+ const emitters=[
+  {name:'core', rate:.90, pan:0, gain:7.6},
+  {name:'left', rate:1.13, pan:-.66, gain:6.4},
+  {name:'right',rate:1.24, pan:.66, gain:6.4},
+ ];
+ let ctx,master,bed,dead=false,revision=0,timer=0,currentPane=null,crack=null,quietIndex=0,quietDue=0;
  const visible=()=>!dead&&el.open&&!document.hidden&&root.dataset.presente!=='false';
- const alive=()=>visible()&&root.dataset.audio==='true';
+ const enabled=()=>plantSoundOverride??(root.dataset.audio==='true');
+ const alive=()=>visible()&&enabled();
  function load(id){
   if(!buffers.has(id))buffers.set(id,fetch(new URL(id+'.ogg',base)).then(r=>{
    if(!r.ok)throw Error('Missing plant audio');return r.arrayBuffer();
-  }).then(data=>ctx.decodeAudioData(data)).catch(()=>null));
+  }).then(data=>ctx.decodeAudioData(data)).catch(()=>{buffers.delete(id);return null;}));
   return buffers.get(id);
  }
  function init(){
@@ -34,48 +41,86 @@ function plantAudio(el){
   for(const n of notes){try{n.stop();}catch{}}
   notes.clear();
  }
+ function stopPulse(){
+  clearInterval(timer);timer=0;currentPane=null;bright.clear();quietIndex=0;quietDue=0;
+ }
+ function playback(sample,gain,delay=0,rate=1,pan=0){
+  if(!sample||!alive()||ctx?.state!=='running')return;
+  const n=ctx.createBufferSource(),mix=ctx.createGain(),side=pan&&typeof ctx.createStereoPanner==='function'?ctx.createStereoPanner():null;
+  n.buffer=sample;n.playbackRate.value=rate;mix.gain.value=gain;n.connect(mix);
+  if(side){side.pan.value=pan;mix.connect(side).connect(master);}else mix.connect(master);
+  notes.add(n);
+  n.onended=()=>{notes.delete(n);n.disconnect();mix.disconnect();side?.disconnect();};
+  n.start(ctx.currentTime+delay);
+ }
+ function pulse(){
+  if(!alive()||ctx?.state!=='running'||!crack)return;
+  const pane=el.querySelector('.fc-pane[aria-hidden=false]');
+  if(!pane)return;
+  if(currentPane!==pane){stopNotes();currentPane=pane;bright.clear();quietIndex=0;quietDue=0;}
+  if(reduced.matches){
+   const now=performance.now();
+   if(now>=quietDue){const a=emitters[quietIndex++%emitters.length];playback(crack,a.gain,0,a.rate,a.pan);quietDue=now+1250;}
+   return;
+  }
+  // Detect the rising edge of each illustrated layer; don't sound again
+  // until that flash has actually faded. Hidden tabs and muted sound cost no polling.
+  for(const a of emitters){
+   const images=pane.querySelectorAll('.fc-arco-'+a.name+' .fc-arc-sprite');
+   for(const image of images){
+    const opacity=Number(getComputedStyle(image).opacity);
+    if(opacity>=.58&&!bright.has(image)){bright.add(image);playback(crack,a.gain,0,a.rate,a.pan);}
+    else if(opacity<.22)bright.delete(image);
+   }
+  }
+ }
  async function sync(){
-  const stamp=++revision;
+  const stamp=++revision,on=enabled();
+  button.textContent=on?'Suoni: sì':'Suoni: no';
+  button.setAttribute('aria-pressed',String(on));
   el.toggleAttribute('data-alimentata',visible());
   if(!alive()){
+   stopPulse();
    if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.value=0;stopNotes();void ctx.suspend().catch(()=>{});}
    return;
   }
   try{
    if(!init())return;
    await ctx.resume();
-   if(stamp!==revision||!alive())return;
-   master.gain.setTargetAtTime(.48,ctx.currentTime,.075);
-   const sound=await load('ronzio');
-   if(sound&&stamp===revision&&alive()&&!bed){
-    bed=ctx.createBufferSource();bed.buffer=sound;bed.loop=true;bed.connect(master);bed.start();
+   if(stamp!==revision||!alive()||ctx.state!=='running')return;
+   master.gain.setTargetAtTime(.67,ctx.currentTime,.045);
+   const [sound,flash]=await Promise.all([load('ronzio'),load('scarica')]);
+   if(stamp!==revision||!alive()||ctx.state!=='running')return;
+   if(sound&&!bed){
+    const body=ctx.createGain();body.gain.value=.29;
+    bed=ctx.createBufferSource();bed.buffer=sound;bed.loop=true;bed.connect(body).connect(master);bed.start();
    }
-   for(const cue of sounds.slice(1))void load(cue);
+   crack=flash;
+   if(crack&&!timer){currentPane=el.querySelector('.fc-pane[aria-hidden=false]');pulse();timer=setInterval(pulse,72);}
+   void load('incastro');
   }catch{}
  }
  const prefs=new MutationObserver(sync);
  prefs.observe(root,{attributes:true,attributeFilter:['data-audio','data-presente']});
  document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',hide);window.addEventListener('pageshow',sync);
- function hide(){el.removeAttribute('data-alimentata');if(ctx){++revision;master.gain.value=0;stopNotes();void ctx.suspend().catch(()=>{});}}
+ function hide(){
+  el.removeAttribute('data-alimentata');stopPulse();
+  if(ctx){++revision;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.value=0;stopNotes();void ctx.suspend().catch(()=>{});}
+ }
+ function toggle(){plantSoundOverride=!enabled();void sync();}
  async function upgrade(){
   if(!alive()||!ctx)return;
   const stamp=revision;
   const [incastro,scarica]=await Promise.all(sounds.slice(1).map(load));
   if(!alive()||revision!==stamp||ctx.state!=='running')return;
-  for(const [sample,gain,delay] of [[incastro,.55,0],[scarica,.34,.19]]){
-   if(!sample)continue;
-   const node=ctx.createBufferSource(),mix=ctx.createGain();
-   node.buffer=sample;mix.gain.value=gain;node.connect(mix).connect(master);notes.add(node);
-   node.onended=()=>{notes.delete(node);node.disconnect();mix.disconnect();};
-   node.start(ctx.currentTime+delay);
-  }
+  playback(incastro,2.2);playback(scarica,7.8,.19,.88);
  }
  function close(){
-  dead=true;++revision;prefs.disconnect();document.removeEventListener('visibilitychange',sync);
+  dead=true;++revision;stopPulse();prefs.disconnect();document.removeEventListener('visibilitychange',sync);
   window.removeEventListener('pagehide',hide);window.removeEventListener('pageshow',sync);
   if(ctx){master.gain.value=0;stopNotes();try{bed?.stop();}catch{}void ctx.close().catch(()=>{});}
  }
- return {sync,upgrade,close};
+ return {sync,upgrade,close,toggle};
 }
 const url=name=>new URL(name+'.webp',base).href;
 const arcFrames=['scariche-centrali','scariche-laterali'];
@@ -143,7 +188,8 @@ function open({onClose}={}){
  exit.title=exit.getAttribute('aria-label');
  // Same interface doorway control as the Biblioteca/first Fulmine chamber.
  exit.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
- el.append(exit);
+ const audioToggle=makeButton('fc-audio jade-key','Suoni della Centrale');
+ el.append(exit,audioToggle);
  const arrows=rooms.map(({title},i)=>{
   const b=makeButton('fc-way fc-way-'+i,'Vai a '+title.toLowerCase());
   b.title=b.getAttribute('aria-label');b.textContent=i===0?'\u2039':'\u203a';el.append(b);
@@ -165,7 +211,8 @@ function open({onClose}={}){
   return {pane,props,effects,current,command};
  });
  let active=0,ended=false,drag=null,mutedClickUntil=0, transition=null,busy=[null,null];
- const audio=plantAudio(el);
+ const audio=plantAudio(el,audioToggle);
+ audioToggle.addEventListener('click',audio.toggle);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const setStatus=(s)=>{status.textContent=s;};
  function render(){
@@ -215,7 +262,7 @@ function open({onClose}={}){
   },reduced?90:1130);
  }));
  el.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||e.target.closest('.fc-return,.fc-way'))return;
+  if(!e.isPrimary||e.button!==0||e.target.closest('.fc-return,.fc-way,.fc-audio'))return;
   mutedClickUntil=0;drag={id:e.pointerId,x:e.clientX,y:e.clientY};
  });
  el.addEventListener('pointerup',e=>{
