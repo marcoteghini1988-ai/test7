@@ -74,7 +74,7 @@ function refreshWorkshopModel(side,cell,button,card){
  src=once(src,"d[k]={stage:'working',job:picked,due:t+j.ms};","d[k]={stage:'working',job:picked,due:t+j.ms,model:bay.model||machine(k).modelKey||'original'};");
  src=once(src,"   m.querySelector('img').hidden=empty||!card.art;","   refreshWorkshopModel(k,cell,m,card);\n   m.querySelector('img').hidden=empty||!card.art;");
  src=once(src,"else if(expanded&&p==='empty'){description.textContent='Scegli la macchina da lasciare.';c.append(make('Posiziona '+main.name,()=>action('deposit')));}","else if(expanded&&p==='empty'){description.textContent='Scegli la macchina da lasciare.';const modelChoice=workshopChooseMachine(active,main);if(modelChoice)c.append(modelChoice);c.append(make('Posiziona '+main.name,()=>action('deposit')));}");
- return once(src,'</style>',`
+ return src.replace('</style>',`
 #inside .bay-dock [data-machine-choice]{pointer-events:auto;min-height:44px;max-width:100%;padding:5px 10px}
 #inside .bay-cell[data-alternate-model=true][data-dock-mode] .bay-machine[data-empty=false]{top:var(--machine-y);transform:translate(-50%,-88%);width:min(var(--machine-w),52%)}
 </style>`);
