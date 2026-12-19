@@ -1,3 +1,4 @@
+import {hasTerrainFront} from './terrainRobotFronts.js';
 import {hasSingleShotFront} from './singleShotFronts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,7 +42,7 @@ test('all 33 Earth variants resolve by collectible ID to their two HD faces and 
  for(const c of earth){
   const row=entries.get(c.id);assert.ok(row,c.id);assert.equal(card(c.id).id,c.id);
   // The original paired preview remains available for compatibility.
-  const preview=hasSingleShotFront(c.id)?
+  const preview=hasSingleShotFront(c.id)||hasTerrainFront(c.id)?
    '/assets/fleet-weapon-fronts/robot-attack/preview/'+c.id+'.webp':cardPreviewFacePath(c.id);
   for(const [path,sha] of [[cardFacePath(c.id),row.robotAttack.frontSha256],[cardDisplayFacePath(c.id),row.robotAttack.baseSha256],[preview,row.robotAttack.previewSha256]]){
    assert.equal(digest(asset(path)),sha,c.id);

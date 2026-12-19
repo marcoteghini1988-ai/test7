@@ -31,6 +31,10 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   const existing = await readdir(dest);
   if(existing.includes('world2475')) throw new Error('Release output already contains old world; build into a clean output.');
   const streamed=new Set(['biblioteca-v12/faces','fleet-weapon-fronts/robot-attack','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
+  // maglioPerspectiveRenderer loads these four images only from the pinned
+  // VITE_ASSET_ROOT on Pages. Keep the atlas and all local/offline builds.
+  const streamedViews=new Set([0,1,2,3].map(tier=>
+    join(src,'assets/fleet-weapons/maglio/projectiles','perspective-'+tier+'.png')));
   const counterDir=join(src,'assets/counter-cards');
   const strategiesDir=join(src,'assets/strategy-cards');
   // Inline SVG runtime overlays use these four local templates. Other strategy
@@ -42,7 +46,7 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   const restored=light?new Set(JSON.parse(await readFile(counterManifest,'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
   function include(path){
    if(!light)return true;
-   if(streamed.has(path))return false;
+   if(streamed.has(path)||streamedViews.has(path))return false;
    if(path.startsWith(strategiesDir+'/')&&/\.(?:jpg|svg)$/.test(path)&&!strategyTemplates.has(path))return false;
    if(streamedCityArt(path))return false;
    if(path.startsWith(counterDir+'/') && /\.(webp|svg|png|jpg)$/.test(path))return restored.has(path);

@@ -9,7 +9,7 @@ import {WEAPON_STRATEGIC_PRINT_BY_ID as print} from './fleetNext/weaponRarityEvo
 import {card,cardPreviewFacePath} from './fleetNext/rules.js';
 import {localizedCardText} from './cardTextPresentation.js';
 import {createMaglioReviewBattle} from '../scripts/maglioReviewBattle.js';
-import {resolvePreparedFleetTurn} from './fleetNext/combat.js';
+import {resolveFleetNextTurn,resolvePreparedFleetTurn} from './fleetNext/combat.js';
 import {fleetWeaponProjectiles} from './maglioBattleVisuals.js';
 
 const families=[
@@ -31,10 +31,20 @@ const terrainIds=[
  'weapon-confirmed-refrigerant-compression','weapon-designed-cryogenic-ago-inverno-nero'
 ].flatMap(stem=>suffixes.map(s=>stem+s));
 
-test('La base comune accetta soltanto le cento varianti approvate',()=>{
- const ids=[...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+const fourthIds=[
+ "weapon-designed-ionic-sonda-ionica",
+ "weapon-designed-cryogenic-cannone-condensazione",
+ "weapon-designed-cryogenic-batteria-dardi-polari",
+ "weapon-transferred-mineral-sirio",
+ "weapon-sequence-1",
+ "weapon-designed-metallic-rivetti-magnetici",
+ "weapon-designed-metallic-obice-pioggia-schegge"
+].flatMap(stem=>suffixes.map(s=>stem+s));
+
+test('La base comune accetta soltanto le 128 varianti approvate',()=>{
+ const ids=[...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(print).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,100);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,128);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma'),null);
 });
@@ -160,4 +170,42 @@ for(const id of terrainIds)test('Fronte a tutta immagine e potenza effettiva · 
 test('Abbinamento dei quaranta fronti a tutta immagine approvati',()=>{
  const rows=terrainIds.map(id=>id+' '+createHash('sha256').update(readFileSync('public'+fullBleedArt(id))).digest('hex'));
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'ffc53a914a858a04d2706215d3904dc842ce0e3cf133e8b1c56b70213d4ea08e');
+});
+
+test('Quarto lotto · impronte dei 28 WebP approvati',()=>{
+ const rows=fourthIds.map(id=>id+' '+createHash('sha256').update(readFileSync('public'+fullBleedArt(id))).digest('hex'));
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'1a484963a2390c45533541a849506a3163886ca14c18376aaee921006440df0e');
+});
+
+for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
+ const spec=print[id].effectSpec,profile=spec.weaponProfile,sequence=spec.damageMode==='sequence';
+ const power=sequence?spec.soloDamage:profile.baseDamage;
+ const b=createMaglioReviewBattle({cardId:id,supports:!sequence});
+ for(const side of Object.values(b.sides))side.generatorReadyAtTurn=999;
+ const order={targetKind:'part',targetId:'weapons',partId:'weapons',weaponFreezeSlot:1,pass:!sequence};
+ let r=resolveFleetNextTurn(b,'A',{...order,cards:[0]},b.turnStartedAtMs+1000);
+ assert.ok(r.ok,r.reason);
+ assert.equal(cardPreviewFacePath(id),fullBleedArt(id));
+ for(const l of ['it','en']){
+  const f=fullBleedFields(id,l);
+  assert.equal(f.name,localizedCardText(card(id),l).name);
+  assert.equal(f.primary,'ATK '+power+' HP');
+  assert.equal(parseInt(f.duration),spec.durationTurns);
+  assert.equal(Boolean(f.unit),sequence||profile.pattern==='spread');
+ }
+ if(sequence){
+  assert.equal(r.events.find(e=>e.kind==='weapon-sequence').appliedPower,power);
+  for(const who of ['B','A']){
+   r=resolveFleetNextTurn(r.battle,who,who==='B'?{pass:true}:order,r.battle.turnStartedAtMs+1000);
+   assert.ok(r.ok,r.reason);
+  }
+  assert.equal(r.events.find(e=>e.kind==='weapon-sequence').appliedPower,power);
+ }else{
+  const shots=fleetWeaponProjectiles(r.events).filter(x=>x.cardId===id);
+  assert.equal(shots.length,profile.shots||1);
+  assert.ok(shots.every(s=>s.appliedPower===power));
+  if(profile.pattern==='spread')assert.deepEqual(shots.map(s=>s.targetKind),['escort','escort','part']);
+  if(profile.pattern==='weapon-slot-freeze')assert.ok(r.events.some(e=>e.kind==='weapon-slot-frozen'&&e.machineSlot===1));
+  if(profile.pattern==='ion-probe')assert.ok(r.events.some(e=>e.probeMarkAfter));
+ }
 });

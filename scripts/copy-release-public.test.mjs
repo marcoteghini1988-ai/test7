@@ -18,6 +18,8 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  await mkdir(join(src,'world2475/static-cpu2'),{recursive:true});
  await writeFile(join(src,'assets/card.png'),'actual card');
  for(const [rel,content] of Object.entries({
+  ...Object.fromEntries([0,1,2,3,4].map(tier=>['assets/fleet-weapons/maglio/projectiles/perspective-'+tier+'.png','view'])),
+  'assets/fleet-weapons/maglio/projectiles/approved-atlas.png':'atlas',
   'campagna/territorio.html':'<head></head>',
   'campagna/citta/luce/city.json':'{"id":"luce"}',
   'campagna/citta/luce/motion.js':'export const mount=()=>{};',
@@ -59,6 +61,9 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  }
  await assert.rejects(readFile(join(lightOut,'assets/strategy-cards/strategy-01.jpg')), {code:'ENOENT'});
  await assert.rejects(readFile(join(lightOut,'campagna/citta/luce/art/piani/tetto.webp')), {code:'ENOENT'});
+ const projectiles='assets/fleet-weapons/maglio/projectiles';
+ assert.equal((await readdir(join(out,projectiles))).length,6);
+ assert.deepEqual((await readdir(join(lightOut,projectiles))).sort(),['approved-atlas.png','perspective-4.png']);
  const html=await readFile(join(lightOut,'campagna/territorio.html'),'utf8');
  assert.ok(html.includes('name="campagna-art-root" content="'+process.env.VITE_ASSET_ROOT.replace('assets/','campagna/citta/')+'"'));
  }finally{
