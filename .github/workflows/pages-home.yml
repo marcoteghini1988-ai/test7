@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '4c9ed69f1411791c6edee2fd550954af3c7df083' && github.event.head_commit.message == 'Pubblica le 54 carte Strategia e Robot Attack [pages-4c9ed69f]') ||
       (github.event.before == 'e826b5135e10b091a296858c964900987ab8bf7c' && github.event.head_commit.message == 'Fulmine continuita arena e centrale [pages-stage-coerenza-fulmine]') ||
       (github.event.before == 'db2222ac887b62180fdee7c0012ba8ca67a4ef8d' && github.event.head_commit.message == 'Interno Stanza delle decisioni Fulmine [pages-stage-decisioni]') ||
       (github.event.before == '600b3b4537d26d685d5b0576c8d10386ee6f5aa5' && github.event.head_commit.message == 'Fulmine arena orbitale e parete strutturale [pages-stage-arena-parete]') ||
