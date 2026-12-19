@@ -16,7 +16,9 @@ jobs:
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
       github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]') ||
       (github.event.before == '5c0b345f5ce9f8d971d949016a643fbf0e46030d' &&
-      github.event.head_commit.message == 'Integra i dieci mercati della campagna [pages-5c0b345f]'))
+      github.event.head_commit.message == 'Integra i dieci mercati della campagna [pages-5c0b345f]') ||
+      (github.event.before == '430729c8a08b1dfa3589a32e3b245b31d399cc06' &&
+      github.event.head_commit.message == 'Pubblica i mercati dal catalogo ufficiale [pages-430729c8]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

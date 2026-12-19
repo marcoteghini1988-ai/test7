@@ -49,8 +49,13 @@ for (const file of [...HOME_MODEL_FILES,...RELEASE_MACHINE_FILES]) {
 for (const name of HELIOS_FILES) assert((await stat(path.join(root,'world2475/scripts/overhaul',name))).size>0,name);
 for (const city of ['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']) {
   const rel=path.join('campagna/mercati/panorami',city+'.webp');
-  const actual=await readFile(path.join(root,rel));
-  assert(actual.equals(await readFile(path.join('public',rel))), 'Panorama mercato: '+city);
+  const source=await readFile(path.join('public',rel));
+  assert(source.length>10000&&source.toString('ascii',8,12)==='WEBP', 'Panorama mercato: '+city);
+  await assert.rejects(stat(path.join(root,rel)),{code:'ENOENT'});
 }
+const marketChunk=(await readdir(path.join(root,'assets'))).find(file=>/^TerritoryMarketScreen-.+\.js$/.test(file));
+assert(marketChunk,'Bundle dei mercati mancante');
+const marketCode=await readFile(path.join(root,'assets',marketChunk),'utf8');
+assert(marketCode.includes(expectedRoot.replace(/\/$/,''))&&marketCode.includes('campagna/mercati/panorami/'),'I panorami devono essere collegati al commit ufficiale');
 assert((await stat(path.join(root,'campagna/mercati/ingresso.js'))).size>0);
 console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');

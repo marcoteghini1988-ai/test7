@@ -27,6 +27,8 @@ test('release preserves normal public assets and only the fixed Helios subscene'
   'campagna/citta/luce/city.json':'{"id":"luce"}',
   'campagna/citta/luce/motion.js':'export const mount=()=>{};',
   'campagna/citta/luce/art/piani/tetto.webp':'HD city art',
+  'campagna/mercati/panorami/fulmine.webp':'HD market panorama',
+  'campagna/mercati/ingresso.js':'market entry',
   'fulmine/art/nuvola.webp':'original Fulmine art',
   'assets/strategy-cards/strategy-01-text-base.jpg':'local SVG overlay template',
   'assets/strategy-cards/strategy-01.jpg':'original pinned strategy art',
@@ -52,6 +54,7 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  assert.equal(await readFile(join(src,'world2475/assets/old-village.glb'),'utf8'),'archive');
  await assert.rejects(copyReleasePublic(src,out),/already contains old world/);
  assert.equal(await readFile(join(out,'campagna/citta/luce/art/piani/tetto.webp'),'utf8'),'HD city art');
+ assert.equal(await readFile(join(out,'campagna/mercati/panorami/fulmine.webp'),'utf8'),'HD market panorama');
  const lightOut=join(root,'light'), counter=join(root,'counter-manifest.json');
  process.env.ECLISSI_WEB_LIGHT='1';
  process.env.VITE_ASSET_ROOT='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/main/public/assets/';
@@ -59,11 +62,12 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  process.env.VITE_ASSET_ROOT=process.env.VITE_ASSET_ROOT.replace('/main/','/'+ 'a'.repeat(40)+'/');
  await writeFile(counter,JSON.stringify({files:[]}));
  await copyReleasePublic(src,lightOut,{counterManifest:counter});
- for(const rel of ['campagna/citta/luce/city.json','campagna/citta/luce/motion.js','fulmine/art/nuvola.webp','assets/strategy-cards/strategy-01-text-base.jpg']){
+ for(const rel of ['campagna/citta/luce/city.json','campagna/citta/luce/motion.js','campagna/mercati/ingresso.js','fulmine/art/nuvola.webp','assets/strategy-cards/strategy-01-text-base.jpg']){
   assert.deepEqual(await readFile(join(lightOut,rel)),await readFile(join(src,rel)),rel);
  }
  await assert.rejects(readFile(join(lightOut,'assets/strategy-cards/strategy-01.jpg')), {code:'ENOENT'});
  await assert.rejects(readFile(join(lightOut,'campagna/citta/luce/art/piani/tetto.webp')), {code:'ENOENT'});
+ await assert.rejects(readFile(join(lightOut,'campagna/mercati/panorami/fulmine.webp')), {code:'ENOENT'});
  const fronts='assets/fleet-weapon-fronts/full-bleed';
  assert.equal(await readFile(join(out,fronts,'sixth/remote.webp'),'utf8'),'six');
  assert.equal(await readFile(join(out,fronts,'eighth/remote.webp'),'utf8'),'eight');

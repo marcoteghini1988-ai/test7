@@ -43,12 +43,14 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   const cityDir=join(src,'campagna/citta');
   const cities=/^(fuoco|acqua|ombra|metallo|ghiaccio|vento|luce|terra|gravita)\/art\/[a-zA-Z0-9_/-]+\.webp$/;
   const streamedCityArt=path=>path.startsWith(cityDir+'/')&&cities.test(path.slice(cityDir.length+1));
+  // Release streams the approved market panoramas from the pinned revision.
+  const marketPanoramas=join(src,'campagna/mercati/panorami');
   const restored=light?new Set(JSON.parse(await readFile(counterManifest,'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
   function include(path){
    if(!light)return true;
    if(streamed.has(path)||streamedViews.has(path))return false;
    if(path.startsWith(strategiesDir+'/')&&/\.(?:jpg|svg)$/.test(path)&&!strategyTemplates.has(path))return false;
-   if(streamedCityArt(path))return false;
+   if(streamedCityArt(path)||path===marketPanoramas)return false;
    if(path.startsWith(counterDir+'/') && /\.(webp|svg|png|jpg)$/.test(path))return restored.has(path);
    return true;
   }
