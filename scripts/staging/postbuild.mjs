@@ -36,7 +36,7 @@ async function walk(dir){
   const src=await readFile(path,'utf8');
   let next=src.replace(/(?<![\w/.:])\/test7\//g,(match,offset)=>src.startsWith(base,offset)?match:base);
   if(/\.html?$/.test(node.name)&&/<script\b/i.test(next)){
-   const head=next.match(/<head\b[^>]*>/i);if(!head)throw Error('HTML with scripts has no head: '+path);
+   const head=next.match(/<head\b[^>]*>/i)||next.match(/<html\b[^>]*>/i);if(!head)throw Error('No safe place for the storage hook: '+path);
    if(next.includes(hook))throw Error('Already processed '+path);
    next=next.replace(head[0],head[0]+hook);htmlCount++;
   }

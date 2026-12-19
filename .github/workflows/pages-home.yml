@@ -18,8 +18,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event.before == '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' &&
-      github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]') ||
+      (github.event.before == '77bcbbc7b4caa6cfac4dd0968210a967b6385322' &&
+      github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]') ||
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
       github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]') ||
       (github.event.before == '5c0b345f5ce9f8d971d949016a643fbf0e46030d' &&
@@ -38,9 +38,9 @@ jobs:
     permissions:
       contents: write
     env:
-      STAGING_REQUESTED: ${{ inputs.build_staging == true || github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]' }}
+      STAGING_REQUESTED: ${{ inputs.build_staging == true || github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' }}
       VITE_PUBLIC_BASE: /test7/
-      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]' && '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' || github.sha }}/public/assets/
+      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]' && '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' || github.sha }}/public/assets/
       ECLISSI_WEB_LIGHT: '1'
     steps:
       - uses: actions/checkout@v4
