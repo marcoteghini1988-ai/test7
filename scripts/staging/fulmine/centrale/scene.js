@@ -101,6 +101,10 @@ function activityArt(id,pane){
  // Alternating electrical branches, taken from the two painted module cells.
  // No particle spawning or geometry, only the raster pixels behind the glass.
  const glass=id==='crediti'?[.385,.208,.233,.073]:[.422,.255,.159,.059];
+ // A moving exposure follows the current already painted in each reactor window.
+ rasterLayer('reattore','fc-onda-reattore',zones.reattore);
+ rasterLayer('cavi','fc-onda-cavo fc-onda-cavo-sx',zones.cavi);
+ rasterLayer('cavi','fc-onda-cavo fc-onda-cavo-dx',zones.cavi);
  rasterLayer('vetro-a','fc-vetro fc-vetro-a',glass);
  rasterLayer('vetro-b','fc-vetro fc-vetro-b',glass);
  return placements[id].map(([x,y,w,h],j)=>{
@@ -156,7 +160,9 @@ function open({onClose}={}){
   el.dataset.deposit=id;heading.textContent=title;
   panes.forEach(({pane,props,effects,current,command},i)=>{
    const level=levels[i], opened=i===active;pane.inert=!opened;pane.setAttribute('aria-hidden',String(!opened));
-   pane.dataset.miglioramento=String(level);props.forEach((img,j)=>{
+   pane.dataset.miglioramento=String(level);
+   pane.toggleAttribute('data-caricamento',busy[i]?.target===level);
+   props.forEach((img,j)=>{
     img.toggleAttribute('data-attiva',level>=j);
     img.toggleAttribute('data-inserzione',busy[i]?.target===j&&level===j);
    });
@@ -193,7 +199,7 @@ function open({onClose}={}){
   setStatus(rooms[i].title+', miglioramento '+(level+1)+' di 3. Nessun credito o risorsa è stato modificato.');
   token.timer=setTimeout(()=>{
    if(ended||busy[i]!==token)return;busy[i]=null;render();
-  },reduced?90:780);
+  },reduced?90:1130);
  }));
  el.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||e.target.closest('.fc-return,.fc-way'))return;
