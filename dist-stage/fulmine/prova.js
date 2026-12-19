@@ -291,7 +291,7 @@ if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(
 function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 function render(){
  const risorse=eco.status();q('#economia-dati').hidden=true;
- scalaCentrale.hidden=scene!=='citta'||sel!=='centrale';
+ scalaCentrale.hidden=true; // Deposits have independent progression inside the staged Centrale.
  riservaCentrale.hidden=scalaCentrale.hidden;
  aggiornaTappe(risorse);
  aggiornaRiserva(risorse);
@@ -346,14 +346,14 @@ function render(){
   azione(available?(n?'Riaffronta':'Sfida'):'Incontro non ancora disponibile',()=>ponte.challenge(id),{dis:!available});
  }else azione(n?'Vittoria già simulata':'Simula vittoria',()=>{R.vittoria(stato,key);render()},{dis:n});close();}
  else {const b=B[sel],done=stato.riparati.has(sel);cat=done?'RESTAURATO · 1/1':'ROVINA · 0/1';tit=b.nome;descr=b.info+(done?' '+elementi[sel]:'');
- if(sel==='centrale'&&done)cat='PRODUZIONE · LIVELLO '+risorse.level+'/'+CampagnaEconomia.maxLevel;
+ if(sel==='centrale'&&done)cat='RICOSTRUITA';
  }
  q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
-  if(sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
-   buttons.push({kind:'enter',fire:()=>sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):entra(sel==='torre'?'torre':'dettaglio')});
+  if(central||sel==='torre'||(sel==='arena'&&!locked)||(!central&&done&&!locked)||(['hangar','shop','serrature','recupero'].includes(sel)&&officinaStage?.staged)){
+   buttons.push({kind:'enter',fire:()=>sel==='centrale'?window.FulmineCentrale.open({onClose:()=>{scegli('centrale');jade.focus();}}):sel==='shop'?entraMercato():sel==='hangar'?entraOfficina():sel==='serrature'?window.FulmineFrammento.open({onClose:()=>{scegli('serrature');jade.focus();}}):entra(sel==='torre'?'torre':'dettaglio')});
   }
   if(!done&&(stato.boss||officinaStage?.staged)){
    buttons.push({kind:central?'rebuild':'restore',cost:R.costo,disabled:!officinaStage?.staged&&stato.crediti<R.costo,fire:()=>{
@@ -367,16 +367,10 @@ function render(){
     render();suonaEdificio(id,true);jade.focus();
    }});
   }
-  if(central&&done){
-   const run=action=>{const result=action();render();jade.notice(result.ok?words.complete:words.low);jade.focus();};
-   // Consumption remains an explicit action in the plant details, never an entrance.
-   azione(words.consume,()=>run(()=>eco.consume(5)));
-   if(risorse.nextUpgrade!==null)buttons.push({kind:'upgrade',cost:risorse.nextUpgrade,fire:()=>run(()=>eco.upgrade())});
-  }
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
-    restored:done,entryNote:central?Jade.words(CityJade.lang).noInterior:locked?words.locked:Jade.words(CityJade.lang).restore,
-    level:central?risorse.level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
-    status:locked?words.locked:!done&&!stato.boss&&!officinaStage?.staged?words.boss:!done&&!officinaStage?.staged&&stato.crediti<R.costo?words.low:central&&done?words.test:''});
+    restored:done,entryNote:locked?words.locked:Jade.words(CityJade.lang).restore,
+    level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
+    status:locked?words.locked:!done&&!stato.boss&&!officinaStage?.staged?words.boss:!done&&!officinaStage?.staged&&stato.crediti<R.costo?words.low:''});
  }
  allineaAzioni();
 }

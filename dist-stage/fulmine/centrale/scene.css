@@ -1,0 +1,37 @@
+/* Native full-screen stage; all architectural props are calibrated raster art. */
+dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;background:#191f22;color:#fce5b5;touch-action:pan-y;isolation:isolate}
+.fc-room:not([open]),.fc-room [hidden]{display:none!important}
+.fc-room::backdrop{background:#161c20}
+.fc-world{position:absolute;inset:0;container-type:size;display:grid;place-items:center;overflow:hidden;background:#1a2023}
+.fc-world::before{content:"";position:absolute;inset:-20px;background:var(--room-bg) center 55%/cover no-repeat;filter:blur(19px) brightness(.53);pointer-events:none}
+.fc-room[data-deposit=crediti]{--room-bg:url('./crediti.webp')}
+.fc-room[data-deposit=risorsa]{--room-bg:url('./risorsa.webp')}
+.fc-plate{position:absolute;left:50%;top:0;width:66.6667cqh;height:100cqh;transform:translateX(-50%);overflow:hidden;isolation:isolate}
+.fc-pane,.fc-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fc-pane{opacity:0;pointer-events:none}
+.fc-pane[aria-hidden=false]{opacity:1;pointer-events:auto}
+.fc-room[data-transizione=destra] .fc-pane[aria-hidden=false]{animation:fc-entra-destra .31s cubic-bezier(.49,.04,.22,1) both}
+.fc-room[data-transizione=sinistra] .fc-pane[aria-hidden=false]{animation:fc-entra-sinistra .31s cubic-bezier(.49,.04,.22,1) both}
+.fc-plate img{max-width:none;user-select:none;pointer-events:none;-webkit-user-drag:none}
+.fc-prop{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);object-fit:fill;opacity:0;transform:translate(-50%,-100%);transition:opacity .28s, filter .28s;filter:brightness(.91)}
+.fc-prop[data-attiva]{opacity:1;filter:none}
+.fc-title{position:absolute;z-index:2;left:16%;right:16%;top:max(22px,env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 2px 6px #05080c,0 1px 2px #05080c}
+.fc-kicker,.fc-heading,.fc-current{margin:0;color:inherit}
+.fc-kicker{font:650 clamp(11px,2.4vw,14px)/1.2 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.fc-heading{font:750 clamp(22px,5.5vw,36px)/1.2 Georgia,serif;margin-top:3px}
+.fc-control{position:absolute;left:50%;top:var(--control-y,84%);width:min(77%,74vw);transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;gap:8px;z-index:2;color:#fff4d8}
+.fc-current{font:650 13px/1.26 system-ui,sans-serif;letter-spacing:.07em;text-shadow:0 2px 6px #05080c,0 1px 2px #05080c}
+.fc-room button{appearance:none;padding:0;border:0;margin:0;background:transparent;box-shadow:none;border-radius:0;color:inherit;cursor:pointer;touch-action:manipulation}
+.fc-room button:focus-visible{outline:2px solid #fff0bf;outline-offset:3px}
+.fc-room button.fc-command{min-height:44px;padding:4px 14px;background:#272722dc;border:1px solid #b79661;border-radius:2px;color:#ffe7b5;font:750 16px/1.2 Georgia,serif;text-shadow:0 1px 2px #151109}
+.fc-room button.fc-command[aria-disabled=true]{opacity:.82;cursor:default}
+.fc-room button.fc-return{position:absolute;z-index:4;left:max(5px,env(safe-area-inset-left));bottom:14%;display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px}
+.fc-return svg{display:block;width:31px;height:37px;border-left:2px solid #947653;filter:drop-shadow(0 1px 1px #2a211b80);pointer-events:none}
+.fc-room button.fc-way{position:absolute;z-index:4;top:51%;transform:translateY(-50%);width:52px;height:60px;font:700 48px/1 Georgia,serif;color:#fff1ce;text-shadow:0 2px 5px #090e12,0 1px 2px #090e12}
+.fc-way-0{left:max(2px,env(safe-area-inset-left))}
+.fc-way-1{right:max(2px,env(safe-area-inset-right))}
+.fc-sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+@keyframes fc-entra-destra{from{transform:translateX(7%);opacity:.28}to{transform:none;opacity:1}}
+@keyframes fc-entra-sinistra{from{transform:translateX(-7%);opacity:.28}to{transform:none;opacity:1}}
+@media(max-aspect-ratio:3/5){.fc-plate{width:min(117cqw,66.6667cqh)}}
+@media(prefers-reduced-motion:reduce){.fc-room *{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0ms!important}}
