@@ -66,7 +66,7 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  30%{opacity:1;clip-path:inset(0)}
  100%{opacity:0;clip-path:inset(0)}
 }
-.fc-room:not([data-alimentata]) .fc-charge-raster{animation-play-state:paused!important}
+.fc-room:not([data-alimentata]) :is(.fc-charge-raster,.fc-arc-sprite){animation-play-state:paused!important}
 .fc-prop[data-inserzione]{animation:fc-innesto-modulo .30s cubic-bezier(.30,.5,.28,1) both}
 @keyframes fc-innesto-modulo{
  from{opacity:.08;transform:translate(-50%,-108%);filter:brightness(.7)}
@@ -78,41 +78,21 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  .fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:none!important;opacity:.44}
  .fc-prop[data-inserzione]{animation:none!important}
 }
-.fc-vetro{z-index:1}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-a .fc-charge-raster{animation:fc-ramo-a 4.8s linear infinite}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-b .fc-charge-raster{animation:fc-ramo-b 4.8s linear infinite}
-@keyframes fc-ramo-a{0%,9%,66%,100%{opacity:0}22%{opacity:.83}34%{opacity:.59}}
-@keyframes fc-ramo-b{0%,39%,96%,100%{opacity:0}57%{opacity:.79}72%{opacity:.49}}
-@media(prefers-reduced-motion:reduce){
- .fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-a .fc-charge-raster{animation:none!important;opacity:.24}
- .fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-b .fc-charge-raster{animation:none!important;opacity:0}
-}
-
 /* Moving exposures only: these reuse the pixels of the painted glass, cable
    and contacts. The two sides light separately; no full-screen flash. */
-.fc-illuminazione-reattore{--low:.28;--high:.94;--tempo:2.55s}
+.fc-illuminazione-reattore{--low:.09;--high:.33;--tempo:3.85s}
 .fc-illuminazione-isolatori{--low:.11;--high:.65;--tempo:3.35s}
 .fc-illuminazione-lampade{--low:.10;--high:.36;--tempo:4.7s}
 .fc-illuminazione-contatti{--low:.12;--high:.48;--tempo:3.7s}
 .fc-illuminazione-pavimento{--low:.09;--high:.28;--tempo:3.7s}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-onda-reattore .fc-charge-raster{animation:fc-onda-vetro 3.8s .18s ease-in-out infinite both}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-onda-cavo .fc-charge-raster{animation:fc-onda-lato 3.8s .92s linear infinite both}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-onda-cavo-dx .fc-charge-raster{animation-name:fc-onda-lato-dx}
-.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-a .fc-charge-raster,.fc-room[open] .fc-pane[aria-hidden=false] .fc-vetro-b .fc-charge-raster{animation-duration:3.8s}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-feed-risorsa[data-attiva] .fc-charge-raster{animation-duration:2.4s}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-feed-crediti[data-attiva] .fc-charge-raster{--low:.16;--high:.84;animation-duration:2.4s}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-cell[data-attiva] .fc-charge-raster{--low:.15;--high:.79;animation-duration:2.65s}
-.fc-room[open] .fc-pane[aria-hidden=false][data-caricamento] .fc-onda-reattore .fc-charge-raster{animation:fc-onda-vetro .91s ease-in-out both}
 .fc-room[open] .fc-pane[aria-hidden=false][data-caricamento] .fc-onda-cavo-sx .fc-charge-raster{animation:fc-onda-lato .92s .15s linear both}
 .fc-room[open] .fc-pane[aria-hidden=false][data-caricamento] .fc-onda-cavo-dx .fc-charge-raster{animation:fc-onda-lato-dx .92s .15s linear both}
 .fc-room[open] .fc-pane[aria-hidden=false] .fc-surge[data-innesto] .fc-charge-raster{animation:fc-innesto-corrente .84s .27s ease-out both}
-@keyframes fc-onda-vetro{
- 0%,100%{opacity:0;clip-path:inset(5% 90% 5% 0)}
- 8%{opacity:.55;clip-path:inset(5% 78% 5% 3%)}
- 26%{opacity:.9;clip-path:inset(5% 37% 5% 33%)}
- 42%{opacity:.64;clip-path:inset(5% 5% 5% 65%)}
- 51%,99%{opacity:0;clip-path:inset(5% 0 5% 90%)}
-}
 @keyframes fc-onda-lato{
  0%,100%{opacity:0;clip-path:inset(0 63% 0 23%)}
  5%{opacity:.63;clip-path:inset(0 67% 0 20%)}
@@ -128,5 +108,28 @@ dialog.fc-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  48%,99%{opacity:0;clip-path:inset(0 0 0 97%)}
 }
 @media(prefers-reduced-motion:reduce){
- .fc-room[open] .fc-pane[aria-hidden=false] :is(.fc-onda-reattore,.fc-onda-cavo) .fc-charge-raster{animation:none!important;opacity:0}
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-onda-cavo .fc-charge-raster{animation:none!important;opacity:0}
+}
+
+/* Separate illustrated arcs: 3 transparent frames on each tightly packed
+   atlas. Elements stay still; only the timing/selection of raster frames changes. */
+.fc-arco{isolation:isolate;mix-blend-mode:screen;z-index:2;--cycle:4.8s;--phase:0s}
+.fc-arco-core{clip-path:polygon(0 11%,23% 2%,77% 2%,100% 11%,100% 100%,0 100%)}
+.fc-arco-left{--phase:-1.45s}
+.fc-arco-right{--phase:-2.95s}
+.fc-arco-right .fc-arc-sprite{scale:-1 1}
+.fc-plate .fc-arc-sprite{position:absolute;top:calc(-100% * var(--frame));left:0;width:100%;height:300%;object-fit:fill;opacity:0}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite{
+ animation-duration:var(--cycle);animation-delay:var(--phase);animation-iteration-count:infinite;animation-timing-function:linear;
+}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite[data-frame="0"]{animation-name:fc-arco-uno}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite[data-frame="1"]{animation-name:fc-arco-due}
+.fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite[data-frame="2"]{animation-name:fc-arco-tre}
+@keyframes fc-arco-uno{0%,100%{opacity:0}4%{opacity:.94}11%{opacity:.88}19%{opacity:0}}
+@keyframes fc-arco-due{0%,24%,61%,100%{opacity:0}29%{opacity:1}46%{opacity:.85}}
+@keyframes fc-arco-tre{0%,67%,100%{opacity:0}73%{opacity:.97}84%{opacity:.87}93%{opacity:.16}}
+.fc-room[open] .fc-pane[aria-hidden=false][data-caricamento] .fc-arco{--cycle:2.65s}
+@media(prefers-reduced-motion:reduce){
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite{animation:none!important;opacity:0}
+ .fc-room[open] .fc-pane[aria-hidden=false] .fc-arc-sprite[data-frame="1"]{opacity:.56}
 }
