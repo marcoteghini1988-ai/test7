@@ -10,6 +10,7 @@ dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
 .f1-fixed,.f1-object,.f1-lift{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%);margin:0}
 .f1-fixed{height:var(--h,auto);object-fit:fill;display:block}
 .f1-room button.f1-object,.f1-room button.f1-return{appearance:none;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;border-radius:0;touch-action:none;cursor:pointer}
+.f1-room button.f1-object:disabled{opacity:1!important;cursor:default}
 .f1-room button:focus-visible{outline:2px solid #fff0bf;outline-offset:3px}
 .f1-object img,.f1-pedana{display:block;width:100%;height:auto}
 .f1-pozzo{z-index:2;opacity:0}
