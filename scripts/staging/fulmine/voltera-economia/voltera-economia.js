@@ -1,0 +1,107 @@
+(function(root,factory){
+ if(typeof module==='object'&&module.exports){module.exports=factory;return;}
+ if(root.__eclissiStageStorage!==true)return;
+ const api=factory({storage:root.localStorage,change:value=>root.dispatchEvent(new CustomEvent('voltera:economia',{detail:value}))});
+ root.VolteraEconomia=api;
+ const parent=root.parent,issued=new Set();
+ function sendCards(){
+  if(parent===root)return;
+  for(const [opponent,requestId] of Object.entries(api.snapshot().cardPending)){
+   if(issued.has(requestId))continue;issued.add(requestId);
+   parent.postMessage({type:'campagna2040:voltera-reward-card',opponent:Number(opponent),requestId},root.location.origin);
+  }
+ }
+ root.addEventListener('voltera:economia',sendCards);
+ root.addEventListener('message',e=>{
+  if(e.origin!==root.location.origin||e.source!==parent||e.data?.type!=='campagna2040:voltera-reward-card-result')return;
+  const {requestId,ok,cardId,name}=e.data;if(!issued.has(requestId))return;issued.delete(requestId);
+  if(ok)api.finishCard(requestId,{cardId,name});
+ });
+ root.addEventListener('DOMContentLoaded',sendCards,{once:true});
+})(typeof window==='undefined'?globalThis:window,function({storage,clock=()=>Date.now(),change=()=>{}}){
+ const key='eclissi.collaudo.voltera.v1', min=60000;
+ const builds=Object.freeze(Object.fromEntries(Object.entries({centrale:[80,0,30],shop:[70,15,45],hangar:[110,25,60],serrature:[60,10,45],recupero:[70,10,5],torre:[100,20,60],arena:[210,40,90]}).map(([k,[normal,energy,minutes]])=>[k,Object.freeze({normal,energy,minutes})])));
+ const aliases={decisioni:'recupero',officina:'hangar'};
+ const idOf=id=>Object.hasOwn(aliases,id)?aliases[id]:id;
+ const ok=extra=>({ok:true,...extra}), fail=reason=>({ok:false,reason});
+ const int=n=>Number.isSafeInteger(n)&&n>=0, obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ let sync=null,syncing=false;
+ function read(){
+  try{
+   const s=JSON.parse(storage.getItem(key));
+   if(s&&!s.restoredAt)s.restoredAt={};
+   if(s&&!int(s.normalCapacity))s.normalCapacity=20000;
+   if(s&&[s.normal,s.energy,s.prisms,s.offset].every(int)&&Array.isArray(s.restored)&&Array.isArray(s.fragments)&&[s.pending,s.wins,s.cardPending,s.cardReceipts,s.transactions].every(obj))return s;
+   return {normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};
+  }catch{return null;}
+ }
+ function now(s){return clock()+s.offset;}
+ function settle(s){let updated=false;const at=now(s);for(const [id,job] of Object.entries(s.pending)){
+  if(!Object.hasOwn(builds,id)||!job||!int(job.due)){delete s.pending[id];updated=true;continue;}
+  if(job.due<=at){delete s.pending[id];if(!s.restored.includes(id))s.restored.push(id);s.restoredAt[id]=job.due;updated=true;}
+ }return updated;}
+ function publish(s){try{storage.setItem(key,JSON.stringify(s));}catch{return false;}change(structuredClone(s));return true;}
+ function syncPlant(){if(typeof sync!=='function'||syncing)return;syncing=true;try{sync();}catch{}finally{syncing=false;}}
+ function state(doSync=false){if(doSync)syncPlant();const s=read();if(!s)return null;if(settle(s)&&!publish(s))return null;return s;}
+ function snapshot(){const s=state();return s?{...structuredClone(s),level:1,now:now(s)}:null;}
+ function transact(fn,doSync=true){const s=state(doSync);if(!s)return fail('storage');const value=fn(s);if(!value.ok||value.already)return value;return publish(s)?value:fail('storage');}
+ function add(s,k,n){if(!int(n)||!int(s[k]+n))return false;s[k]+=n;return true;}
+ function existing(s,id,what){return typeof id==='string'&&id.length>0&&id.length<=180&&Object.hasOwn(s.transactions,id)?s.transactions[id]===what?ok({already:true}):fail('invalid'):null;}
+ function moveWallet(field,amount,transactionId,cap){
+  if(!int(Math.abs(amount))||transactionId!==undefined&&(typeof transactionId!=='string'||!transactionId||transactionId.length>180)||cap!==undefined&&!int(cap))return fail('invalid');
+  return transact(s=>{
+   const signature=field+':'+amount,repeat=existing(s,transactionId,signature);if(repeat)return repeat;
+   const wanted=s[field]+amount;if(!int(wanted))return fail(field);
+   s[field]=cap===undefined?wanted:Math.max(s[field],Math.min(cap,wanted));
+   if(transactionId)s.transactions[transactionId]=signature;
+   return ok({balance:s[field]});
+  },false);
+ }
+ function start(id){id=idOf(id);const spec=Object.hasOwn(builds,id)&&builds[id];if(!spec)return fail('invalid');
+  return transact(s=>{
+   if(s.restored.includes(id)||Object.hasOwn(s.pending,id))return fail('already');
+   if(id==='arena'&&!s.boss)return fail('boss');
+   if(Object.keys(s.pending).length>=2)return fail('slots');
+   if(s.normal<spec.normal)return fail('normal');if(s.energy<spec.energy)return fail('energy');
+   s.normal-=spec.normal;s.energy-=spec.energy;
+   const started=now(s),due=started+spec.minutes*min;s.pending[id]={started,due};return ok({started,due});
+  });
+ }
+ function quoteFrom(s,id){const job=Object.hasOwn(s.pending,id)&&s.pending[id];return job?ok({cost:Math.ceil((job.due-now(s))/(10*min)),due:job.due}):fail(s.restored.includes(id)?'already':'missing');}
+ function quote(id){const s=state();return s?quoteFrom(s,idOf(id)):fail('storage');}
+ function finish(id,expected){id=idOf(id);return transact(s=>{
+  const q=quoteFrom(s,id);if(!q.ok)return q;
+  if(expected!==undefined&&expected!==q.cost)return {...fail('quote'),...{cost:q.cost}};
+  if(s.prisms<q.cost)return {...fail('prisms'),cost:q.cost};
+  s.prisms-=q.cost;delete s.pending[id];s.restored.push(id);s.restoredAt[id]=now(s);return ok({cost:q.cost});
+ },false);}
+ function simulate(who,stars=3){
+  if(who==='boss')return transact(s=>{if(s.boss)return ok({already:true});if(Object.keys(s.wins).length<9)return fail('wins');s.boss=true;return ok({boss:true});},false);
+  if(!Number.isInteger(who)||who<1||who>9||!Number.isInteger(stars)||stars<1||stars>3)return fail('invalid');
+  return transact(s=>{
+   const before=s.wins[who]?.stars||0;if(before>=stars)return ok({already:true});
+   const reward={normal:before===0?90:0};
+   s.normal=Math.min(s.normalCapacity,s.normal+reward.normal);s.wins[who]={stars};
+   if(stars===3){
+    if(who<=3){s.fragments.push(who);reward.fragment=who;}
+    else if(who<=6){if(!add(s,'prisms',5))return fail('invalid');reward.prisms=5;}
+    else{reward.card=s.cardPending[who]='voltera-card-v1:'+who;}
+   }
+   return ok({reward});
+  },false);
+ }
+ function finishCard(requestId,record){return transact(s=>{
+  const id=Object.keys(s.cardPending).find(k=>s.cardPending[k]===requestId);
+  if(!id)return ok({already:true});if(typeof record?.cardId!=='string'||!record.cardId)return fail('invalid');
+  delete s.cardPending[id];s.cardReceipts[id]={cardId:record.cardId,name:String(record.name||record.cardId)};return ok();
+ },false);}
+ return Object.freeze({key,builds,snapshot,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
+  advance(minutes){return transact(s=>{if(!int(minutes)||!int(s.offset+minutes*min))return fail('invalid');s.offset+=minutes*min;settle(s);return ok();},false);},
+  spendPrisms(n,id){return int(n)?moveWallet('prisms',-n,id):fail('invalid');},
+  spendEnergy(n,id){return int(n)?moveWallet('energy',-n,id):fail('invalid');},
+  creditNormal(n,{transactionId}={}){return int(n)?moveWallet('normal',n,transactionId,20000):fail('invalid');},
+  creditPrisms(n,{transactionId}={}){return int(n)?moveWallet('prisms',n,transactionId):fail('invalid');},
+  creditEnergy(n,{cap,transactionId}={}){return int(n)?moveWallet('energy',n,transactionId,cap):fail('invalid');},
+  setCentralSync(fn){sync=fn;}
+ });
+});

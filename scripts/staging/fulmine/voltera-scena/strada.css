@@ -1,0 +1,31 @@
+/* Voltèra: il paesaggio non ha una cornice di testo. */
+#app[data-voltera] > header{background:none;inset:auto;position:static;padding:0;display:block}
+#app[data-voltera] > header .intestazione,
+#app[data-voltera] > header .hud > :not(#apri-home),
+#app[data-voltera] > #suggerimento,
+#app[data-voltera] > #azzera,
+#app[data-voltera] .persona .stemma-sfida{display:none!important}
+#app[data-voltera] > header .hud{display:contents}
+#app[data-voltera] .fd-stage,
+#app[data-voltera] #apri-home:not([hidden]){
+ position:absolute;bottom:auto;left:auto;top:max(9px,env(safe-area-inset-top));z-index:15;transform:none;
+}
+#app[data-voltera] #apri-home:not([hidden]){right:auto;left:max(9px,env(safe-area-inset-left));display:grid}
+#app[data-voltera] .fd-stage{right:max(9px,env(safe-area-inset-right))}
+#app[data-voltera][data-scena=citta] .fd-stage{display:flex}
+#app[data-voltera] :is(#apri-home,.fd-stage button){
+ place-items:center;height:44px;width:44px;min-width:44px!important;padding:0!important;margin:0;
+ color:#f2d69f;border:1px solid #c9a972aa;border-radius:50%;
+ background:#10212dcc;filter:none;box-shadow:0 2px 6px #0008;pointer-events:auto;
+}
+#app[data-voltera] :is(#apri-home,.fd-stage button) svg{width:24px;height:24px;pointer-events:none}
+#app[data-voltera] .fd-stage button{display:grid}
+#app[data-voltera] .fd-stage button:focus-visible,#app[data-voltera] #apri-home:focus-visible{outline:2px solid #faf0be;outline-offset:3px}
+#app[data-voltera] .persona{min-width:40px;min-height:40px}
+.fd-vignetta[data-strumento] .fd-foglio{grid-template-columns:1fr}
+.fd-vignetta[data-strumento] .fd-copy{grid-column:1}
+.fd-vignetta[data-strumento] .fd-copy>.fd-capitolo:empty{display:none}
+.fd-vignetta .vt-risorse{margin:13px 0 0;display:grid;grid-template-columns:1fr;gap:6px;max-height:40dvh;overflow:auto}
+.fd-vignetta .vt-risorse div{display:flex;align-items:baseline;justify-content:space-between;gap:9px;padding:2px 2px 6px;border-bottom:1px solid #edc58e35}
+.fd-vignetta .vt-risorse dt{font-size:13px;color:#d4e4e6}
+.fd-vignetta .vt-risorse dd{font-variant-numeric:tabular-nums;margin:0;color:#ffe4a8;font-weight:700}
