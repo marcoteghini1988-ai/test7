@@ -37,12 +37,12 @@ function installFulmineCover(){
   };
   spray(back);const storm=spray(near);
   storm.append(image('fulmine-scarica.webp','fulmine-bolt bolt-one'),image('fulmine-scarica.webp','fulmine-bolt bolt-two'));
-  const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;stage.prepend(doors);
-  for(const name of ['sin','des'])doors.append(image('fulmine-portone-'+name+'.webp','fulmine-door door-'+name));
-  const ring=image('fulmine-anello.webp','fulmine-ring');back.append(ring);
-  const ribs=Array.from({length:6},()=>image('fulmine-costola.webp','fulmine-rib'));
-  for(const rib of ribs)near.append(rib);
-  return {stage,back,near,cell,doors,ring,ribs};
+  const rear=image('fulmine-retro.webp','fulmine-retro');stage.prepend(rear);
+  const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;rear.after(doors);
+  for(const name of ['sin','des'])doors.append(image('fulmine-anta-'+name+'.webp','fulmine-door door-'+name));
+  const panels=Array.from({length:18},()=>image('fulmine-parete.webp','fulmine-panel'));
+  for(const panel of panels)back.append(panel);
+  return {stage,back,near,cell,doors,panels};
 
  }
  function hide(){
@@ -60,41 +60,42 @@ function installFulmineCover(){
   const g=img&&coverGeometry(o.stage.getBoundingClientRect(),img.getBoundingClientRect(),img.naturalWidth,img.naturalHeight);
   if(!g){frame=requestAnimationFrame(animate);return;}
   const now=Date.now(), elapsed=Math.max(0,now-due+total),calm=reduced.matches;
-  const enter=calm?1:ease((elapsed-480)/1480);
-  const withdraw=calm?1:ease((due-now)/820);
-  const arrival=Math.min(enter,withdraw);
-  const spread=ease((arrival-.28)/.72);
-  const power=ease((arrival-.80)/.20);
-  const door=calm?1:Math.min(ease(elapsed/780),ease((due-now)/430));
+  const advance=calm?1:ease((elapsed-480)/2020), retreat=calm?1:ease((due-now-270)/1050);
+  const travel=Math.min(advance,retreat), power=calm?1:ease((travel-.35)/.48);
+  const door=calm?1:Math.min(ease(elapsed/575),ease((due-now)/300));
+  const radius=369, depth=radius*.29, floor=1004, height=(g.floor-g.top)*.80;
   for(const plane of [o.back,o.near]){
    plane.hidden=false;
-   plane.style.setProperty('--half',spread*g.rx/10.24+'%');
-   plane.style.setProperty('--crown',g.top/15.36+'%');
-   plane.style.setProperty('--span',(g.floor-g.top+82)/15.36+'%');
+   plane.style.setProperty('--half',radius/10.24+'%');
+   plane.style.setProperty('--crown',(g.floor-height-50)/15.36+'%');
+   plane.style.setProperty('--span',(height+115)/15.36+'%');
    plane.style.setProperty('--current',power.toFixed(3));
   }
   o.doors.hidden=false;o.doors.style.setProperty('--door',(door*99)+'%');
-  const scale=.43+.57*arrival, base=640+arrival*(g.floor-640);
-  const radius=g.rx*(.33+.67*spread)*scale, rise=g.floor-g.top;
-  o.ring.style.left='50%';
-  o.ring.style.top=(base-12)/15.36+'%';
-  o.ring.style.width=2.06*radius/10.24+'%';
-  o.ring.style.height=radius*.43/15.36+'%';
-  o.ring.style.opacity=String(clamp(enter*8)*withdraw);
-  for(let i=0;i<o.ribs.length;i++){
-   const theta=(i/o.ribs.length)*2*Math.PI+(calm?0:elapsed/1000*.62);
+  const pitch=Math.PI/9;
+  for(let i=0;i<o.panels.length;i++){
+   const panel=o.panels[i];
+   // Two continuous trains depart the same rear portal and meet opposite it.
+   // Their travel clamped at the final angle: the enclosure does not orbit.
+   const dir=i<9?1:-1, offset=((i%9)+.5)*pitch;
+   const arc=Math.PI*travel-offset;
+   const theta=-Math.PI*.5 + dir*Math.max(0,arc);
    const sin=Math.sin(theta),cos=Math.cos(theta);
-   const rib=o.ribs[i], plane=sin<0?o.back:o.near;
-   if(rib.parentElement!==plane)plane.append(rib);
-   rib.style.left=(512+cos*radius)/10.24+'%';
-   rib.style.top=(base+sin*radius*.19)/15.36+'%';
-   rib.style.height=(rise*(.42+.59*arrival)*(1+sin*.11))/15.36+'%';
-   rib.style.opacity=String(clamp(enter*8)*withdraw*(sin<0?.69:.96));
-   rib.style.transform='translate(-50%,-100%) scaleX('+((cos<0?-1:1)*(.6+.4*Math.abs(cos)))+')';
-   rib.style.zIndex=String(2+Math.round((1+sin)*6));
+   const plane=sin<0?o.back:o.near;
+   panel.hidden=arc < -pitch*.5;
+   if(panel.hidden)continue;
+   if(panel.parentElement!==plane)plane.append(panel);
+   const span=Math.max(radius*.022,2*radius*Math.sin(pitch*.5)*Math.abs(sin))+radius*.019;
+   panel.style.left=(512+cos*radius)/10.24+'%';
+   panel.style.top=(floor+sin*depth+Math.min(0,arc)*360)/15.36+'%';
+   panel.style.width=span/10.24+'%';
+   panel.style.height=(height*(1+sin*.17))/15.36+'%';
+   panel.style.opacity=String(clamp((arc+pitch*.5)/(.4*pitch)));
+   panel.style.transform='translate(-50%,-100%) skewY('+ (cos*(sin<0?-1:1)*12) +'deg)';
+   panel.style.zIndex=String(20+Math.round((1+sin)*9));
   }
   cell.setAttribute('data-dome-active','true');
-  if(!calm)frame=requestAnimationFrame(animate);
+  if(!calm&&(elapsed<2510||due-now<1330))frame=requestAnimationFrame(animate);
 
  }
  function sync(city,cell,button,state,due,total){
@@ -118,19 +119,20 @@ const css=`
 #inside .bay-cell[data-element=fulmine] .fulmine-layer[hidden]{display:none}
 #inside .bay-cell[data-element=fulmine] .fulmine-back{z-index:0}
 #inside .bay-cell[data-element=fulmine] .fulmine-near{z-index:3}
+#inside .bay-cell[data-element=fulmine] .fulmine-retro{
+ position:absolute;display:block;pointer-events:none;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;
+ mask-image:radial-gradient(ellipse 31% 27% at 50% 47%,#000 72%,transparent 100%);
+}
 #inside .bay-cell[data-element=fulmine] .fulmine-portoni{
- position:absolute;display:flex;pointer-events:none;left:34%;top:32.3%;width:32%;height:15.8%;overflow:hidden;z-index:0;
- filter:drop-shadow(0 6px 6px #101c21b0)
+ clip-path:polygon(9% 0,92% 0,100% 14%,100% 100%,0 100%,0 14%);
+ position:absolute;display:flex;pointer-events:none;left:31.5%;top:39.1%;width:36.7%;height:16.5%;overflow:hidden;z-index:0;
 }
-#inside .bay-cell[data-element=fulmine] .fulmine-portoni[hidden]{display:none}
+#inside .bay-cell[data-element=fulmine] :is(.fulmine-portoni,.fulmine-panel)[hidden]{display:none}
 #inside .bay-cell[data-element=fulmine] .fulmine-door{display:block;width:50%;height:100%;object-fit:fill}
-#inside .bay-cell[data-element=fulmine] .door-sin{transform:translateX(calc(-1 * var(--door)))}
-#inside .bay-cell[data-element=fulmine] .door-des{transform:translateX(var(--door))}
-#inside .bay-cell[data-element=fulmine] .fulmine-rib{
- position:absolute;width:auto;max-width:22%;display:block;object-fit:contain;filter:drop-shadow(1px 5px 6px #0e1b2440)
-}
-#inside .bay-cell[data-element=fulmine] .fulmine-ring{
- position:absolute;height:auto;display:block;transform:translate(-50%,-37%);z-index:1
+#inside .bay-cell[data-element=fulmine] .door-sin{transform:translateX(calc(-1 * var(--door,0%)))}
+#inside .bay-cell[data-element=fulmine] .door-des{transform:translateX(var(--door,0%))}
+#inside .bay-cell[data-element=fulmine] .fulmine-panel{
+ position:absolute;display:block;object-fit:fill;
 }
 #inside .bay-cell[data-element=fulmine] .fulmine-storm{
  z-index:12;position:absolute;left:50%;top:var(--crown);width:calc(var(--half) * 1.86);height:var(--span);
@@ -169,7 +171,7 @@ export function integrate(html){
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const target=resolve(process.argv[2]||'.');if(!/stag|collaud/i.test(basename(target)))throw Error('Only staging may be patched');
  const room=join(target,'collaudo/officine'),file=join(room,'index.html');
- for(const name of ['fulmine-portone-sin.webp','fulmine-portone-des.webp','fulmine-costola.webp','fulmine-anello.webp','fulmine-nebbia.webp','fulmine-scarica.webp'])await copyFile(new URL('./'+name,import.meta.url),join(room,name));
+ for(const name of ['fulmine-retro.webp','fulmine-anta-sin.webp','fulmine-anta-des.webp','fulmine-parete.webp','fulmine-nebbia.webp','fulmine-scarica.webp'])await copyFile(new URL('./'+name,import.meta.url),join(room,name));
  await writeFile(file,integrate(await readFile(file,'utf8')));
- console.log('Fulmine: illustrated sliding doors and orbiting cage with separate storm plates.');
+ console.log('Fulmine: illustrated rear door and closing wall on the track, separate storm plates.');
 }
