@@ -134,7 +134,7 @@ function open({onClose}={}){
   seat.addEventListener('click',()=>{if(state==='inizio'){if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
   let receiving=false;
   async function grant(){
-   if(receiving||ended||state!=='aperto'||active!==spec.index)return null;
+   if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==1))return null;
    receiving=true;
    try{return await window.frameElement?.fulmineRoomPrizes?.claim(spec.id)||{ok:false};}
    catch{return {ok:false};}
@@ -245,8 +245,43 @@ function open({onClose}={}){
    position(foil,[.50,g.chest[1]-.13,.19]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
    const action=makeButton('jade-key f1-pack-action','Apri il pacchetto');
    action.textContent='Apri il pacchetto';position(action,[.50,g.chest[1]+.05]);plate.append(action);
-   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.dataset.apertura='true';foil.disabled=true;action.remove();
-    later(reduced?160:450,()=>{foil.remove();void onOpen();});
+   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.remove();action.remove();
+    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Fulmine');box.dataset.stage='sealed';
+    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
+    const pack=create('div','slipcase'),skin=raster(spec,'pacchetto','foil'),tray=create('div','inner-tray'),hint=create('footer');
+    tray.append(create('span','case-back'));pack.append(tray,skin);box.append(pack,hint);plate.append(box);
+    function control(seal,finish){
+     const labelText=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';
+     hint.textContent=labelText;
+     const button=makeButton(seal?'seal-pull':'tray-pull',labelText);
+     const mark=create('span',seal?'sticker':'');mark.setAttribute('aria-hidden','true');
+     if(seal)mark.append(create('i'));else mark.textContent='↓';
+     button.append(mark);
+     let drag=null,done=false;
+     const complete=()=>{if(done)return;done=true;finish();};
+     button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag)return;
+      button.setPointerCapture(e.pointerId);pack.dataset.grab='true';
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?button.parentElement.offsetWidth*1.66:pack.getBoundingClientRect().height*.78};});
+     function move(e){if(!drag||e.pointerId!==drag.id)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y,len=seal?dx:dy,cross=Math.abs(seal?dy:dx);
+      if(!drag.axis&&Math.max(Math.abs(len),cross)>7)drag.axis=Math.abs(len)>cross?'along':'across';
+      drag.p=drag.axis==='along'?Math.min(1,Math.max(0,len/Math.max(1,drag.travel))):0;
+      pack.style.setProperty('--pull',drag.p);}
+     function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e);
+      const p=drag.p;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
+      if(!cancel&&p>=(seal?.88:.64))complete();}
+     button.addEventListener('pointermove',move);button.addEventListener('pointerup',e=>end(e,false));
+     for(const type of ['pointercancel','lostpointercapture'])button.addEventListener(type,e=>end(e,true));
+     button.addEventListener('keydown',e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')){e.preventDefault();if(!e.repeat)complete();}});
+     button.addEventListener('click',e=>{if(e.detail===0&&!drag)complete();});return button;
+    }
+    const tamper=create('div','tamper');
+    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';play(spec.index,'incastro');
+      const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';
+       later(reduced?30:450,()=>{box.remove();void onOpen();});});
+      tray.append(pull);if(active===spec.index)pull.focus({preventScroll:true});
+    });
+    tamper.append(seal);pack.append(tamper);if(active===spec.index)seal.focus({preventScroll:true});
    };
    foil.addEventListener('click',openFoil);action.addEventListener('click',openFoil);
    if(active===spec.index){announcing('Pacchetto Fulmine da sette carte. Apri il pacchetto.');action.focus({preventScroll:true});}
@@ -275,7 +310,7 @@ function open({onClose}={}){
  }
  for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
  canvas.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+  if(!e.isPrimary||e.button!==0||e.target.closest('button,.f1-unbox'))return;
   swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
  });
  function endPan(e,cancel=false){
@@ -290,6 +325,7 @@ function open({onClose}={}){
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!rooms[active+1].hideInspect())el.close();}
+  if(e.target.closest?.('.seal-pull,.tray-pull'))return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
  },true);
  el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
