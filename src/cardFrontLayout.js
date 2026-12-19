@@ -19,12 +19,13 @@ const extendedSlots={
 };
 export function cardFrontLayout(fields,mini=false){
  const content={
-  category:fields.category,title:fields.name.toUpperCase(),primary:fields.primary,unit:fields.unit,
+  category:fields.category,title:fields.name.toUpperCase(),primary:mini&&fields.miniPrimary||fields.primary,context:fields.context,unit:fields.unit,
   effect:fields.lines?.[0],exception:fields.lines?.[1],cost:fields.cost,
   extra:fields.lines?.[2],bonus:fields.lines?.[3],remain:fields.lines?.[4],
   duration:fields.duration,rarity:fields.rarity
  };
- return Object.entries(!mini&&fields.lines?.length===5?extendedSlots:slots).flatMap(([slot,[x,y,width,normal,small]])=>{
+ const layout=!mini&&fields.lines?.length===5?extendedSlots:slots;
+ return Object.entries(!mini&&fields.context?{...layout,context:[325,721,584,26,0]}:layout).flatMap(([slot,[x,y,width,normal,small]])=>{
   const size=mini?small:normal,value=content[slot];
   return size&&value?[{slot,x,y,width,size,value,anchor:slot==='category'?'start':'middle'}]:[];
  });

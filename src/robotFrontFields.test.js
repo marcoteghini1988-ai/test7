@@ -93,6 +93,32 @@ const sixthIds=[
  'weapon-memory-plasma',
  'weapon-memory-plasma-rarity-l'
 ];
+const eleventhIds=[
+ 'weapon-design-20261126-refrigerant-pressione-isobarica',
+ 'weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e',
+ 'weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l',
+ 'weapon-base-radiant-04',
+ 'weapon-base-radiant-04-rarity-e',
+ 'weapon-base-radiant-04-rarity-l',
+ 'weapon-design-20261126-radiant-concentrazione-solare',
+ 'weapon-design-20261126-radiant-concentrazione-solare-rarity-l',
+ 'weapon-design-20261126-radiant-fotoni-riflessi',
+ 'weapon-design-20261126-radiant-fotoni-riflessi-rarity-e',
+ 'weapon-design-20261126-radiant-fotoni-riflessi-rarity-l',
+ 'weapon-design-20261126-radiant-replicatore-olografico',
+ 'weapon-design-20261126-radiant-replicatore-olografico-rarity-l',
+ 'weapon-design-20261126-radiant-proiettore-olografico',
+ 'weapon-design-20261126-radiant-proiettore-olografico-rarity-l',
+ 'light-prism-deflector',
+ 'light-prism-deflector-rarity-e',
+ 'light-prism-deflector-rarity-l',
+ 'light-photon-weave',
+ 'light-photon-weave-rarity-e',
+ 'light-photon-weave-rarity-l',
+ 'weapon-designed-metallic-impatto-comandante',
+ 'weapon-designed-metallic-impatto-comandante-rarity-e',
+ 'weapon-designed-metallic-impatto-comandante-rarity-l'
+];
 const tenthIds=[
  "weapon-design-20261126-mineral-tempeste-silicee",
  "weapon-design-20261126-mineral-tempeste-silicee-rarity-e",
@@ -181,10 +207,10 @@ const eighthIds=[
 ];
 const fifthIds=fifthBatch.map(([id])=>id);
 
-test('La base comune accetta soltanto le 257 varianti approvate',()=>{
- const ids=['weapon-design-20261126-gravity-tenebre-infinite',...tenthIds,...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+test('La base comune accetta soltanto le 281 varianti approvate',()=>{
+ const ids=['weapon-design-20261126-gravity-tenebre-infinite',...eleventhIds,...tenthIds,...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(catalog).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,257);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,281);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
@@ -351,7 +377,7 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
  const ids=Object.keys(catalog).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,257);
+ assert.equal(ids.length,281);
  for(const id of ids){
   for(const text of [card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed,
     ...['it','en'].flatMap(locale=>{
@@ -481,4 +507,31 @@ test('Decimo lotto · 28 edizioni e combo, mano e dettaglio IT/EN',()=>{
   return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
  });
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'9b0f343866414888dc4fd89305201bf8e910c809d0439b379063224d3606da17');
+});
+
+test('Undicesimo lotto · 24 fronti, immagini approvate e Cannone Solare IT/EN',()=>{
+ assert.equal(eleventhIds.length,24);
+ const rows=eleventhIds.map(id=>{
+  const path=fullBleedArt(id);
+  assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/eleventh/'+id+'.webp');
+  assert.equal(cardPreviewFacePath(id),path);
+  const spec=catalog[id].effectSpec;
+  for(const locale of ['it','en']){
+   const f=fullBleedFields(id,locale),mini=cardFrontLayout(f,true),full=cardFrontLayout(f);
+   assert.equal(f.tier,['Comune','Rara','Epica','Leggendaria'].indexOf(card(id).rarita));
+   assert.ok(f.lines.every(line=>localizedCardText(card(id),locale).description.includes(line)));
+   assert.ok(mini.some(t=>t.value===f.unit));
+   if(id.includes('concentrazione-solare')){
+    const [low,mid,high]=spec.weaponProfile.damages;
+    assert.equal(f.primary,(locale==='it'?'DA SOLO':'ALONE')+' · '+high+' HP');
+    assert.equal(f.context,locale==='it'?'NEL TUO TURNO · UN SOLO COLPO':'ON YOUR TURN · ONE SHOT');
+    assert.ok(full.some(t=>t.value===f.context));
+    assert.deepEqual(f.lines,locale==='it'?['CON 1 ALTRA CARTA · '+mid+' HP','CON 2 O PIÙ ALTRE CARTE · '+low+' HP']:
+     ['WITH 1 OTHER CARD · '+mid+' HP','WITH 2 OR MORE OTHER CARDS · '+low+' HP']);
+    assert.ok(mini.some(t=>t.value==='ATK '+high+' HP'));
+   }else assert.ok(mini.some(t=>t.value===f.primary));
+  }
+  return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
+ });
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'6e149d37eb215b2da83cd9751bf23ce684883d1d86adefc1c4ab49ded4a9e1af');
 });
