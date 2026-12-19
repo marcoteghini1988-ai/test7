@@ -253,6 +253,10 @@
        if(demo.restoreCost)eco.credit(demo.restoreCost);failure(start.reason);return false;
      }
    }
+   if(it.role==='shop'&&!eco.market.restore()){
+     if(demo.restoreCost)eco.credit(demo.restoreCost);
+     failure('invalid');return false;
+   }
    restored.add(it.id);updateMarkers();refreshEconomy();
    say(CityJade.name(slug,it.id,it.name)+' · '+words.done);
    return true;
@@ -279,7 +283,7 @@
    const box=document.createElement('section');
    box.className='risorse-centrale';
    box.setAttribute('aria-label','Risorse di questa centrale');
-   for(const [key,label] of [['crediti','Crediti'],['energia','Energia']]){
+   for(const [key,label] of [['crediti','Crediti centrale '+cfg.element],['energia','Energia']]){
      const cell=document.createElement('div');
      cell.dataset.risorsaCentrale=key;
      const name=document.createElement('strong');text(name,label);
@@ -294,7 +298,7 @@
  function aggiornaBilancioCentrale(box,status){
    if(!box)return;
    for(const [key,count,max,rate] of [
-     ['crediti',status.credits,status.creditCapacity,status.creditsPerMinute],
+     ['crediti',status.marketCredits,status.marketCapacity,status.marketCreditsPerMinute],
      ['energia',status.energy,status.capacity,status.energyPerMinute]
    ]){
      const cell=q('[data-risorsa-centrale="'+key+'"]',box);
@@ -359,7 +363,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open)buttons.push({kind:arena?'enter':'inspect',fire:()=>inspect(it)});
+     if(open)buttons.push({kind:arena||(it.role==='shop'&&done)?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&wonBoss&&repairable(it)){
        buttons.push({kind:central?'rebuild':'restore',cost:demo.restoreCost,fire:()=>{
          if(restoreBuilding(it)){renderPopover();jade.focus();}
@@ -393,6 +397,12 @@
  }
  function inspect(it){
    if(it.role==='arena'&&wins.size!==9){failure('locked');return;}
+   if(it.role==='shop'&&restored.has(it.id)){
+     if(!ponte?.active){say('Per usare lo Shop, entra nel territorio dalla mappa del gioco.');return;}
+     if(!window.openCampaignMarket){failure('invalid');return;}
+     window.openCampaignMarket({city:slug,eco,onClose:()=>choose('building',it.id,true,false)});
+     return;
+   }
    room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
    jade.hide();stage.hidden=true;plate.hidden=true;inspection.hidden=false;
    view(it);renderRoom(true);
@@ -419,7 +429,7 @@
    text(title,it.name);text(body,it.description||'Ispezione del luogo sulla mappa.');
    roomControls={};insActions.replaceChildren();q('#produzione').hidden=it.role!=='salvage';
    if(it.role==='production'){
-     text(body,now.level?'Crediti ed energia si accumulano nei rispettivi depositi, fino al limite di ciascuno.':'La ricostruzione porta la centrale al livello 1.');
+     text(body,now.level?'I crediti prodotti qui sono spendibili solo nello Shop del territorio. L’energia si accumula a parte.':'La ricostruzione porta la centrale al livello 1.');
      roomControls.levels=progressioneCentrale(now.level);
      roomControls.resources=bilancioCentrale();
      aggiornaBilancioCentrale(roomControls.resources,now);
@@ -456,8 +466,9 @@
        if(set.has(i))return;set.add(i);renderRoom(true);say('Serratura '+i+' aperta. Nessuna ricompensa assegnata.');
      },{disabled:set.has(i),control:'chiave-'+i}));
    }
-   if(it.role==='workshop'||it.role==='shop'){
-     const kinds=it.role==='workshop'?[['machine','Potenzia macchina']]:[['pack','Pacchetto'],['card','Potenzia carta']];
+   if(it.role==='shop')text(body,'Restaura lo Shop per sbloccare il mercato di '+cfg.element+'. Gli acquisti usano i crediti prodotti dalla centrale locale.');
+   if(it.role==='workshop'){
+     const kinds=[['machine','Potenzia macchina']];
      if(isRestored){
        text(body,(it.description?it.description+' ':'')+'Prezzi, inventario e spese appartengono solo al collaudo locale.');
        for(const [kind,label] of kinds){
@@ -486,7 +497,7 @@
    if(q('#produzione').hidden===false){
      text(q('#livello-produzione'),'Livello '+status.level+'/3');
      text(q('#energia-produzione'),status.energy+'/'+status.capacity);
-     text(q('#ritmo-produzione'),status.level?status.creditsPerMinute+' crediti · '+status.energyPerMinute+' energia/min':'Inattiva');
+     text(q('#ritmo-produzione'),status.level?status.marketCreditsPerMinute+' crediti centrale · '+status.energyPerMinute+' energia/min':'Inattiva');
    }
    if(roomControls.levels){
      for(const [index,item] of [...roomControls.levels.children].entries()){
@@ -528,7 +539,10 @@
      const ex=cfg.demo||{};
      demo={encounterReward:nonnegative(ex.encounterReward,0),bossReward:nonnegative(ex.bossReward,350),restoreCost:nonnegative(ex.restoreCost,50),consumeCost:nonnegative(ex.consumeCost,5)};
      if(!globalThis.CampagnaEconomia?.create)throw Error('Motore economico mancante');
-     eco=CampagnaEconomia.create(cfg.element);creditLocalCampaign();
+     eco=CampagnaEconomia.create(cfg.element,{persist:!!ponte?.active});creditLocalCampaign();
+     for(const it of cfg.landmarks){
+       if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored()))restored.add(it.id);
+     }
      await imageReady(backdrop,cfg.background);
      if(cfg.foreground){
        const foreground=q('#occlusione-primo-piano');

@@ -23,9 +23,15 @@ if(arenaTrial){
  writeFleetInventory(inventory,arenaTrial)
 }
 
+const territoryMarket=new URLSearchParams(location.search).has('mercatoTerritorio');
+if(territoryMarket){
+ void import('./overhaul/TerritoryMarketScreen.jsx').then(({mountTerritoryMarket})=>mountTerritoryMarket(document.getElementById('root')!));
+}else{
 // Un solo ingresso ufficiale: la plancia 3D e la progressione partono dall'app principale.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+}

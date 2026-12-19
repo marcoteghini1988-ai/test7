@@ -14,7 +14,9 @@ jobs:
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
-      github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]'))
+      github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]') ||
+      (github.event.before == '5c0b345f5ce9f8d971d949016a643fbf0e46030d' &&
+      github.event.head_commit.message == 'Integra i dieci mercati della campagna [pages-5c0b345f]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -30,6 +32,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: node --test scripts/campaign-market-economy.test.mjs
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - uses: actions/upload-pages-artifact@v3

@@ -137,11 +137,11 @@ const roleWeight=(c,category,style)=>{
  }
  return 0;
 };
-function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null,shopPlan=null}){
+function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null,shopPlan=null,territoryMarket=false}){
  const plan=shopPlan||archetypes[style],max=rarityRank(rarityCap),counts={},cards=[];
  const ordinary=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0);
  const pool=ordinary.filter(c=>rarityRank(c.rarita)<=max);
- const score=(c,category)=> (c.elementId===element?100:0)+roleWeight(c,category,style)+rarityRank(c.rarita)*2+
+ const score=(c,category)=> (c.elementId===element?100:territoryMarket&&(!c.elementId||c.elementId==='neutral')?70:0)+roleWeight(c,category,style)+rarityRank(c.rarita)*2+
   (category==='Terreno'&&c.variant===plan.terrain?36:0);
  const add=c=>{if(!c||(counts[c.id]||0)>=cardCopyLimit(c.id))return false;counts[c.id]=(counts[c.id]||0)+1;cards.push(c.id);return true;};
  const ranked=(rows,category)=>rows.slice().sort((a,b)=>score(b,category)-score(a,category)||a.id.localeCompare(b.id));
@@ -156,7 +156,7 @@ function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,
  const fill=(category,n)=>{
   if(!n)return;
   const candidates=pool.filter(c=>categoryOf(c)===category),themed=candidates.filter(c=>c.elementId===element),start=cards.length;
-  const nativeTarget=category==='Energia'?Math.min(n,4):category==='Robot Attack'?Math.ceil(n*.65):category==='Terreno'?n:0;
+  const nativeTarget=territoryMarket?n:category==='Energia'?Math.min(n,4):category==='Robot Attack'?Math.ceil(n*.65):category==='Terreno'?n:0;
   // Guarantee the physical matching Energy and native attacks first.
   if(nativeTarget){
    const wanted=Math.min(nativeTarget,capacity(themed));
@@ -229,15 +229,15 @@ export function quoteApprovedReferenceDeck(_inventory,_deckId,_context={}){
  return {ok:false,reason:'Mazzo riservato agli avversari della campagna, non acquistabile'};
 }
  
-export function approvedOrdinaryPackPool(rarity){
+export function approvedOrdinaryPackPool(rarity,market){
  if(!SHIP_RARITIES.includes(rarity))return [];
- return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
+ return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&(!market||c.elementId===market.element)&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
 }
-export function quoteApprovedSingleCard(inventory,id,shopRarity){
+export function quoteApprovedSingleCard(inventory,id,shopRarity,market){
  const c=OFFICIAL_CARD_BY_ID[id];
- if(!c||!approvedCardAcquisitionStatus(id).available)return {ok:false,reason:'Canale di acquisizione speciale da definire'};
+ if(!c||!approvedCardAcquisitionStatus(id).available||(market&&c.elementId!==market.element))return {ok:false,reason:'Canale di acquisizione speciale da definire'};
  if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(c.rarita))return {ok:false,reason:'Rarità Shop bloccata'};
- const price=NEXT_CARD_COSTS[c.rarita],copies=inventory?.owned?.[id]||0;
+ const price=market?.price(NEXT_CARD_COSTS[c.rarita])??NEXT_CARD_COSTS[c.rarita],copies=inventory?.owned?.[id]||0;
  const cap=categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(id);
  if(!Number.isInteger(price)||price<1||!Number.isFinite(inventory?.credits)||inventory.credits<price)return {ok:false,reason:'Crediti insufficienti'};
  if(copies>=cap)return {ok:false,reason:'Limite inventario raggiunto'};
@@ -302,8 +302,9 @@ export const APPROVED_SHOP_PACKS=Object.freeze([
  shopPack('shop-pack-mixed-common','Comune','mixed',['Comune','Comune','Comune','Comune','Rara']),
  shopPack('shop-pack-mixed-rare','Rara','mixed',['Rara','Rara','Rara','Epica','Epica'])
 ]);
-export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now()){
- const pack=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
+export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now(),market){
+ const entry=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
+ const pack=entry&&market?{...entry,price:market.price(entry.price)}:entry;
  if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.minShopRarity))
   return {ok:false,reason:pack?'Si sblocca con la rarità '+pack.minShopRarity:'Pacchetto non disponibile',inventory};
  if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return {ok:false,reason:'Crediti insufficienti',inventory};
@@ -312,15 +313,15 @@ export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now()
  const pools={},required={};
  for(const rarity of pack.slots)required[rarity]=(required[rarity]||0)+1;
  for(const [rarity,n] of Object.entries(required)){
-  const pool=approvedOrdinaryPackPool(rarity),available=pool.filter(id=>(inventory.owned?.[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
+  const pool=approvedOrdinaryPackPool(rarity,market),available=pool.filter(id=>(inventory.owned?.[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
   const capacity=available.reduce((total,id)=>total+wagerCopyCap(OFFICIAL_CARD_BY_ID[id])-(inventory.owned?.[id]||0),0);
   if(capacity<n)return {ok:false,reason:'Non ci sono abbastanza carte '+rarity+' disponibili per il pacchetto completo',inventory};
   pools[rarity]=available;
  }
  return {ok:true,pack,pools,daily};
 }
-export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random,now=Date.now()){
- const quote=quoteApprovedShopPack(inventory,packId,shopRarity,now);
+export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random,now=Date.now(),market){
+ const quote=quoteApprovedShopPack(inventory,packId,shopRarity,now,market);
  if(!quote.ok)return quote;
  const owned={...inventory.owned},cards=[];
  for(const rarity of quote.pack.slots){
@@ -346,19 +347,22 @@ const shopPlans=Object.freeze({
 });
 const shopElements=[['metallic','ionic','refrigerant'],['plasma','void','aerial'],['cryogenic','mineral','radiant'],['gravity','metallic','ionic']];
 let approvedShopDeckCache=null;
-export function approvedShopDecks(){
- if(approvedShopDeckCache)return approvedShopDeckCache;
+const territoryShopDeckCache=new Map();
+export function approvedShopDecks(market){
+ if(market?territoryShopDeckCache.has(market.element):approvedShopDeckCache)return market?territoryShopDeckCache.get(market.element):approvedShopDeckCache;
  const styles=['assault','defense','control'];
  const all=SHIP_RARITIES.flatMap((rarityCap,i)=>styles.map((style,j)=>makeApprovedReferenceDeck({
-  id:'shop-deck-'+i+'-'+style,element:shopElements[i][j],style,rarityCap,order:1,shopPlan:shopPlans[style]
+  id:'shop-deck-'+i+'-'+style,element:market?.element??shopElements[i][j],style,rarityCap,order:1,shopPlan:shopPlans[style],territoryMarket:!!market
  })));
  const signature=cards=>[...cards].sort().join('|'),npc=new Set(approvedReferenceDecks().map(d=>signature(d.cards)));
  if(all.length!==12||new Set(all.map(d=>signature(d.cards))).size!==12||all.some(d=>npc.has(signature(d.cards))||d.cards.some(id=>!approvedCardAcquisitionStatus(id).available)))
   throw Error('Invalid separate Shop deck catalogue');
- approvedShopDeckCache=Object.freeze(all);return approvedShopDeckCache;
+ const frozen=Object.freeze(all);
+ if(market)territoryShopDeckCache.set(market.element,frozen);else approvedShopDeckCache=frozen;
+ return frozen;
 }
-export function quoteApprovedShopDeck(inventory,deckId,shopRarity){
- const deck=approvedShopDecks().find(d=>d.id===deckId);
+export function quoteApprovedShopDeck(inventory,deckId,shopRarity,market){
+ const deck=approvedShopDecks(market).find(d=>d.id===deckId);
  if(!deck||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(deck.rarityCap))return {ok:false,reason:'Mazzo non disponibile nel livello Shop',inventory};
  const counts=Object.fromEntries([...new Set(deck.cards)].map(id=>[id,deck.cards.filter(x=>x===id).length]));
  const missing=Object.fromEntries(Object.entries(counts).map(([id,n])=>[id,Math.max(0,n-(inventory.owned?.[id]||0))]).filter(([,n])=>n));
@@ -367,7 +371,8 @@ export function quoteApprovedShopDeck(inventory,deckId,shopRarity){
  // preferable to paying the full selectable single-card price for its gaps.
  const historical=Math.round(packVirtualPrice(slots)*.9/5)*5;
  const singles=slots.reduce((sum,r)=>sum+NEXT_CARD_COSTS[r],0);
- const price=Math.min(historical,Math.floor(singles*.9/5)*5);
+ const rawPrice=Math.min(historical,Math.floor(singles*.9/5)*5);
+ const price=market?.price(rawPrice)??rawPrice;
  if((inventory.credits||0)<price)return {ok:false,reason:'Crediti insufficienti',price,deck,missingCount:slots.length,inventory};
  const owned={...inventory.owned};
  for(const [id,n] of Object.entries(missing))owned[id]=(owned[id]||0)+n;
@@ -389,7 +394,7 @@ export function approvedDuplicateExchangeSpare(inventory,id){
  const required=Math.max(1,...decks.map(deck=>Array.isArray(deck)?deck.filter(c=>c===id).length:0));
  return Math.max(0,owned-required);
 }
-export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLevel,rewardPolicy}={}){
+export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLevel,rewardPolicy,market}={}){
  const fail=reason=>({ok:false,reason,inventory});
  if(!Number.isSafeInteger(shopLevel)||shopLevel<5)return fail('Sblocca gli scambi al livello 5 dello Shop');
  if(!['any','prefer_unowned'].includes(rewardPolicy))return fail('Criterio di estrazione da definire');
@@ -404,7 +409,7 @@ export function quoteApprovedDuplicateExchange(inventory,rarity,cardIds,{shopLev
  }
  if(Object.entries(recipe).some(([r,n])=>types.get(r)!==n))return fail('Rarità dei doppioni non valide');
  if([...inputs].some(([id,n])=>approvedDuplicateExchangeSpare(inventory,id)<n))return fail('Non bastano i doppioni liberi: si conserva l’ultima copia e quelle nei mazzi');
- const eligible=approvedOrdinaryPackPool(rarity).filter(id=>{
+ const eligible=approvedOrdinaryPackPool(rarity,market).filter(id=>{
   if(inputs.has(id)||!approvedWagerCardEligible(id))return false;
   const copies=inventory.owned?.[id]||0;
   return copies<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]);

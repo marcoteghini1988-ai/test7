@@ -10,14 +10,14 @@ const towns=[
  ['terra','Terra','X',466,996]
 ];
 const townPath=(id,official)=>(id==='fulmine'
- ?base+'fulmine/index.html?vista=citta&cornice=helios&ed=risorse46'
- :base+'campagna/territorio.html?c='+encodeURIComponent(id)+'&ed=risorse46')+(official?'&battaglie=ufficiali':'');
+ ?base+'fulmine/index.html?vista=citta&cornice=helios&ed=mercati1'
+ :base+'campagna/territorio.html?c='+encodeURIComponent(id)+'&ed=mercati1')+(official?'&battaglie=ufficiali':'');
 let loading;
 function ledger(){
  if(window.CampagnaEconomia?.snapshots)return Promise.resolve(window.CampagnaEconomia);
  if(!loading)loading=new Promise((resolve,reject)=>{
   const tag=document.createElement('script');
-  tag.src=base+'campagna/economia.js?ed=risorse46';
+  tag.src=base+'campagna/economia.js?ed=mercati1';
   const failure=()=>{tag.remove();reject(new Error('Registro risorse non disponibile'));};
   tag.onload=()=>window.CampagnaEconomia?.snapshots?resolve(window.CampagnaEconomia):failure();
   tag.onerror=failure;
@@ -65,20 +65,20 @@ function CollaudoMap({map,art,label,onEnter,official,home}){
  </div>;
 }
 
-function RisorseCollaudo({ready,pending}){
+function RisorseCollaudo({ready,pending,official}){
  const [wallets,setWallets]=useState([]);
  useEffect(()=>{
   if(!ready)return;
-  const refresh=()=>setWallets(window.CampagnaEconomia.snapshots());
+  const refresh=()=>setWallets(window.CampagnaEconomia.snapshots({official}));
   refresh();const timer=setInterval(refresh,1000);
   return ()=>clearInterval(timer);
- },[ready]);
+ },[ready,official]);
  return <section className="collaudo2040-risorse" aria-labelledby={scope+'-risorse'}>
-  <header><small>Campagna 2040 · Collaudo</small><h2 id={scope+'-risorse'}>Risorse delle centrali</h2></header>
-  <p>Saldi provvisori delle dieci città. Restano separati dai salvataggi del gioco.</p>
+  <header><small>Campagna 2040{official?'':' · Collaudo'}</small><h2 id={scope+'-risorse'}>Risorse delle centrali</h2></header>
+  <p>I crediti di ogni centrale si spendono solo nello Shop del suo territorio.</p>
   {!ready&&pending}
   {ready&&<ol>{wallets.map(w=><li key={w.element}><h3>{w.element} <small>{w.level?'Livello '+w.level:'In rovina'}</small></h3>
-   <dl><div><dt>Crediti</dt><dd>{w.credits} / {w.creditCapacity}</dd></div><div><dt>Energia</dt><dd>{w.energy} / {w.capacity}</dd></div></dl>
+   <dl><div><dt>Crediti centrale</dt><dd>{w.marketCredits} / {w.marketCapacity}</dd></div><div><dt>Energia</dt><dd>{w.energy} / {w.capacity}</dd></div></dl>
   </li>)}</ol>}
  </section>;
 }
@@ -121,9 +121,9 @@ export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=f
     (back.querySelector('span')||back).textContent=home;
     back.title=home;back.setAttribute('aria-label',home);
    }
-   const update=()=>setInside(app.dataset.scena!=='citta'||!!doc.querySelector('dialog[open]'));
+   const update=()=>setInside(app.dataset.scena!=='citta'||app.hasAttribute('data-mercato-aperto')||!!doc.querySelector('dialog[open]'));
    observer=new MutationObserver(update);
-   observer.observe(app,{attributes:true,attributeFilter:['data-scena']});
+   observer.observe(app,{attributes:true,attributeFilter:['data-scena','data-mercato-aperto']});
    doc.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
    update();
   }
@@ -164,5 +164,5 @@ export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=f
     ref={node=>{if(node)frames.current.set(id,node);else frames.current.delete(id);}}
     src={townPath(id,!!cityBattles)+'&lang='+encodeURIComponent(initialLocale.current)} onLoad={e=>{sendLocale(e.currentTarget);sendCity(id,true);}} data-territorio={id} hidden={id!==active||suspended} allowFullScreen/>)}
   </section>;
- return {active,inside,renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending}/>,dialoghi};
+ return {active,inside,renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending} official={!!cityBattles}/>,dialoghi};
 }

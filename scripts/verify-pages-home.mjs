@@ -47,4 +47,10 @@ for (const file of [...HOME_MODEL_FILES,...RELEASE_MACHINE_FILES]) {
   }
 }
 for (const name of HELIOS_FILES) assert((await stat(path.join(root,'world2475/scripts/overhaul',name))).size>0,name);
+for (const city of ['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']) {
+  const rel=path.join('campagna/mercati/panorami',city+'.webp');
+  const actual=await readFile(path.join(root,rel));
+  assert(actual.equals(await readFile(path.join('public',rel))), 'Panorama mercato: '+city);
+}
+assert((await stat(path.join(root,'campagna/mercati/ingresso.js'))).size>0);
 console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');

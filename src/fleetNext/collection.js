@@ -64,6 +64,7 @@ export function normalizeFleetInventory(value){
  candidate.deck=[]; // il mazzo manuale non è usato dalle partite nuove
  candidate.retiredDeck=Array.isArray(value.retiredDeck)?[...value.retiredDeck]:
   oldDeck.length?[...oldDeck]:null;
+ candidate.territoryMarketRevisions=Object.fromEntries(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita'].filter(id=>Number.isSafeInteger(value.territoryMarketRevisions?.[id])&&value.territoryMarketRevisions[id]>0).map(id=>[id,value.territoryMarketRevisions[id]]));
  candidate.credits=clampInt(value.credits,0,1e9);
  candidate.minerals=clampInt(value.minerals,0,1e9);
  candidate.village=normalizeApprovedVillage(value.village);
