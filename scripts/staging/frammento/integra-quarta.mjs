@@ -79,6 +79,11 @@ export function patchRoomStyle(s){return s+`
 .f1-room .f1-frammento[hidden]{display:none}
 .f1-fragment-tip{position:absolute;z-index:16;left:50%;top:58%;width:min(78%,420px);transform:translateX(-50%);padding:.55em;background:#1a2030eb;color:#fff4d8;text-align:center;border:1px solid #d5bd90;font:600 14px/1.35 system-ui;pointer-events:none}
 .f1-fourth-warning .jade-key{margin:.5em 0;min-height:44px}
+.f1-world[data-sala=quarta] .f1-loot{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px)}
+.f1-world[data-sala=quarta] .f1-loot-art{position:relative;height:clamp(45px,11cqh,78px);overflow:clip;display:block}
+.f1-world[data-sala=quarta] .f1-loot-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.f1-world[data-sala=quarta] .f1-loot-caption{max-width:16ch}
+.f1-world[data-sala=quarta] .f1-item[data-kind=resource] .f1-amount{color:#8df2ff}
 `;}
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
