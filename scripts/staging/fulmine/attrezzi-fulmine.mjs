@@ -14,6 +14,84 @@ function coverGeometry(stage,img,w,h){
  const floor=989, top=Math.max(410,Math.min(floor-318,y-85));
  return {rx,floor,top};
 }
+// The painted rail was measured on the 1024×1536 foreground plate.
+// Signed travel is a ground coordinate, not screen x or independent easing.
+const wallTrack=Object.freeze({
+ cx:512, cy:995, rx:350, ry:102, turnout:.091, entry:1.13, panels:9
+});
+export function measureWallRail(s,dir){
+ const {cx,cy,rx,ry,turnout,entry}=wallTrack;
+ const xJoin=rx*Math.sin(turnout),yJoin=cy-ry*Math.cos(turnout);
+ if(s>=0){
+  const a=turnout+s;
+  return {x:cx+dir*rx*Math.sin(a),y:cy-ry*Math.cos(a)};
+ }
+ const nodes=[[0,2,779],[.16,4,798],[.40,6.2,831],[.61,8.4,849],
+  [.77,12.6,869],[.88,16.9,881],[.95,23,888],[.98,26.8,892],[1,xJoin,yJoin]];
+ const u=Math.max(0,1+s/entry);
+ let i=nodes.findIndex((k,j)=>j>0&&u<=k[0])-1;
+ if(i<0)i=nodes.length-2;
+ const a=nodes[i],b=nodes[i+1],before=nodes[i-1]??a,after=nodes[i+2]??b;
+ const dt=b[0]-a[0],t=(u-a[0])/dt,t2=t*t,t3=t2*t;
+ const smooth=(key,joinSlope)=>{
+  const left=(b[key]-before[key])/(b[0]-before[0]);
+  const right=after===b?joinSlope:(after[key]-a[key])/(after[0]-a[0]);
+  return (2*t3-3*t2+1)*a[key]+(t3-2*t2+t)*left*dt+(-2*t3+3*t2)*b[key]+(t3-t2)*right*dt;
+ };
+ return {x:cx+dir*smooth(1,rx*Math.cos(turnout)*entry),y:smooth(2,ry*Math.sin(turnout)*entry)};
+}
+function trackDoorSeam(){
+ let lo=-wallTrack.entry,hi=0;
+ for(let i=0;i<20;i++){const m=(lo+hi)/2;if(measureWallRail(m,1).y<848)lo=m;else hi=m;}
+ return (lo+hi)/2;
+}
+export function wallRailLayout(travel){
+ const {entry,panels,turnout}=wallTrack,loop=Math.PI-turnout;
+ const door=trackDoorSeam(),side=Math.PI/2-turnout;
+ const head=-entry+(entry+loop)*Math.max(0,Math.min(1,travel));
+ const pitch=loop/panels, zones=[door,0,side], result=[];
+ for(const dir of [-1,1]){
+  for(let i=0;i<panels;i++){
+   const hi=head-i*pitch,lo=hi-pitch;
+   if(hi<=-entry)continue;
+   const start=Math.max(-entry,lo);
+   // Neighbor segments share exact bounds. A panel spans two short chords
+   // of the painted curve; portal and silhouette boundaries never jump lanes.
+   const cuts=[start,...[(lo+hi)/2,...zones].filter(x=>x>start+1e-8&&x<hi-1e-8).sort((a,b)=>a-b),hi];
+   for(let j=1;j<cuts.length;j++){
+    const a=cuts[j-1],b=cuts[j],m=(a+b)/2;
+    result.push({dir,idx:i,kind:m<door?'hall':m<0?'raccordo':m<side?'dietro':'davanti',
+     a,b,u0:(a-lo)/pitch,u1:(b-lo)/pitch,p0:measureWallRail(a,dir),p1:measureWallRail(b,dir)});
+   }
+  }
+  // The tiny rear ends follow the return side of the drawn Y to close flush.
+  // They deploy only over the last fraction, always attached to the rail.
+  const k=Math.max(0,Math.min(1,(travel-.982)/.018));
+  if(k>0){
+   const rb=(a)=>({x:wallTrack.cx+dir*wallTrack.rx*Math.sin(a),y:wallTrack.cy-wallTrack.ry*Math.cos(a)});
+   const a=turnout*(1-k);
+   result.push({dir,idx:panels,kind:'sigillo',a:a-turnout,b:0,u0:0,u1:(turnout-a)/pitch,p0:rb(a),p1:rb(turnout)});
+  }
+ }
+ return result;
+}
+function wallTextureSlice(p,w,h,body){
+ const right=p.p1.x>=p.p0.x;
+ let a=right?p.p0:p.p1,b=right?p.p1:p.p0;
+ const u0=right?p.u0:1-p.u1,u1=right?p.u1:1-p.u0;
+ const sw=228,sh=394,tx=w/1024,ty=h/1536;
+ const x0=a.x*tx,x1=b.x*tx,y0=a.y*ty,y1=b.y*ty;
+ const h0=body*(.55+(a.y-778)*.002)*ty,h1=body*(.55+(b.y-778)*.002)*ty;
+ if(x1-x0<.08||u1-u0<1e-6||h1<=0)return null;
+ const span=u1-u0,g=h0/h1-1,c=x0,f=y0-h0;
+ const ax=x1-x0+g*x1,ay=y1-h1-f+g*(y1-h1);
+ // Exact perspective mapping from the captured sprite subrectangle into
+ // the rail's measured quad, including varying apparent height at each foot.
+ const values=[ax/(sw*span),ay/(sw*span),0,g/(sw*span),0,h0/sh,0,0,0,0,1,0,
+  c-ax*u0/span,f-ay*u0/span,0,1-g*u0/span];
+ return {transform:'matrix3d('+values.map(v=>v.toFixed(7)).join(',')+')',
+  clip:'inset(0 '+((1-u1)*100).toFixed(6)+'% 0 '+(u0*100).toFixed(6)+'%)',z:20+Math.round((a.y+b.y)*.25)};
+}
 function installFulmineCover(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), layers=new Map();
  let frame=0,work=null;
@@ -29,7 +107,7 @@ function installFulmineCover(){
  }
  function mount(cell){
   const stage=cell.querySelector('.bay-hauler');if(!stage)return null;
-  const back=plane('fulmine-back',stage),near=plane('fulmine-near',stage);
+  const hall=plane('fulmine-hall',stage),back=plane('fulmine-back',stage),near=plane('fulmine-near',stage);
   const spray=el=>{
    const n=document.createElement('div');n.className='fulmine-storm';el.append(n);
    n.append(image('fulmine-nebbia.webp','fulmine-mist mist-one'),image('fulmine-nebbia.webp','fulmine-mist mist-two'));
@@ -38,16 +116,14 @@ function installFulmineCover(){
   spray(back);const storm=spray(near);
   storm.append(image('fulmine-scarica.webp','fulmine-bolt bolt-one'),image('fulmine-scarica.webp','fulmine-bolt bolt-two'));
   const rear=image('fulmine-retro.webp','fulmine-retro');stage.prepend(rear);
-  const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;rear.after(doors);
+  const doors=document.createElement('div');doors.className='fulmine-portoni';doors.hidden=true;rear.after(hall,doors);
   for(const name of ['sin','des'])doors.append(image('fulmine-anta-'+name+'.webp','fulmine-door door-'+name));
-  const panels=Array.from({length:18},()=>image('fulmine-parete.webp','fulmine-panel'));
-  for(const panel of panels)back.append(panel);
-  return {stage,back,near,cell,doors,panels};
+  return {stage,hall,back,near,cell,doors,tiles:[]};
 
  }
  function hide(){
   for(const o of layers.values()){
-   o.back.hidden=o.near.hidden=true;o.doors.style.setProperty('--door','0%');o.doors.hidden=o.cell.getAttribute('aria-hidden')==='true';o.cell.removeAttribute('data-dome-active');
+   o.hall.hidden=o.back.hidden=o.near.hidden=true;o.doors.style.setProperty('--door','0%');o.doors.hidden=o.cell.getAttribute('aria-hidden')==='true';o.cell.removeAttribute('data-dome-active');delete o.cell.dataset.pareteChiusa;
   }
  }
  function animate(){
@@ -60,64 +136,33 @@ function installFulmineCover(){
   const g=img&&coverGeometry(o.stage.getBoundingClientRect(),img.getBoundingClientRect(),img.naturalWidth,img.naturalHeight);
   if(!g){frame=requestAnimationFrame(animate);return;}
   const now=Date.now(), elapsed=Math.max(0,now-due+total),calm=reduced.matches;
-  const forwardDelay=510, forwardTime=2510, returnTime=1550, doorCloseTime=280;
+  const forwardDelay=510, forwardTime=3130, returnTime=1580, doorCloseTime=280;
   const advance=calm?1:ease((elapsed-forwardDelay)/forwardTime);
   const retreat=calm?1:ease((due-now-doorCloseTime)/returnTime);
-  const travel=Math.min(advance,retreat), power=calm?1:ease((travel-.54)/.39);
+  const travel=Math.min(advance,retreat), power=calm?1:ease((travel-.62)/.31);
   const door=calm?1:Math.min(ease(elapsed/575),ease((due-now)/doorCloseTime));
-  const radius=369, depth=radius*.29, floor=1004, height=(g.floor-g.top)*.80;
-  for(const plane of [o.back,o.near]){
+  const body=(g.floor-g.top)*.80, w=o.stage.clientWidth, h=o.stage.clientHeight;
+  for(const plane of [o.hall,o.back,o.near]){
    plane.hidden=false;
-   plane.style.setProperty('--half',radius/10.24+'%');
-   plane.style.setProperty('--crown',(g.floor-height-50)/15.36+'%');
-   plane.style.setProperty('--span',(height+115)/15.36+'%');
+   plane.style.setProperty('--half',wallTrack.rx/10.24+'%');
+   plane.style.setProperty('--crown',(g.floor-body-50)/15.36+'%');
+   plane.style.setProperty('--span',(body+115)/15.36+'%');
    plane.style.setProperty('--current',power.toFixed(3));
   }
   o.doors.hidden=false;o.doors.style.setProperty('--door',(door*99)+'%');
-  const pitch=Math.PI/9, lane=.82, turnAngle=.086, sourceY=778;
-  const joinX=radius*Math.sin(turnAngle), joinY=floor-depth*Math.cos(turnAngle);
-  const glyph=2*radius*Math.sin(pitch*.5);
-  for(let i=0;i<o.panels.length;i++){
-   const panel=o.panels[i];
-   // Two trains run from inside the hallway; they split at the little turnout
-   // of the painted floor rail, then follow opposite halves of the same ring.
-   // Their order and signed distance are identical during the reverse trip.
-   const dir=i<9?1:-1, offset=((i%9)+.5)*pitch;
-   const arc=(Math.PI-turnAngle+lane)*travel-lane-offset;
-   let x,y,span,panelHeight,opacity,plane,skew,stack,onLoop,clip=0;
-   panel.hidden=arc<=-lane;
-   if(panel.hidden)continue;
-   if(arc<0){
-    const t=clamp(1+arc/lane), u=1-t;
-    // At turnout end the cubic is tangent to the circular rail: both the
-    // motion and the foot position stay continuous across the handover.
-    x=512+dir*(3*u*u*u+3*6*u*u*t+3*(joinX-17)*u*t*t+joinX*t*t*t);
-    y=sourceY+(joinY-sourceY)*(1-u*u);
-    span=(glyph*Math.cos(turnAngle)+radius*.019)*(.54+.46*t);
-    panelHeight=height*(.48+(.52-Math.cos(turnAngle)*.17)*t);
-    opacity=ease(t*4.8);
-    plane=o.back;onLoop=false;skew=-dir*Math.sin(turnAngle)*12*t;stack=4+Math.round(13*t);
-    clip=clamp((598+panelHeight-y)/panelHeight)*(1-ease((y-845)/35));
-   }else{
-    const theta=-Math.PI*.5 + dir*(arc+turnAngle);
-    const sin=Math.sin(theta),cos=Math.cos(theta);
-    x=512+cos*radius;y=floor+sin*depth;
-    span=Math.max(radius*.022,glyph*Math.abs(sin))+radius*.019;
-    panelHeight=height*(1+sin*.17);
-    opacity=1;plane=sin<0?o.back:o.near;onLoop=true;
-    skew=cos*(sin<0?-1:1)*12;stack=20+Math.round((1+sin)*9);
-   }
-   if(panel.parentElement!==plane)plane.append(panel);
-   panel.dataset.guide=onLoop?'ring':'approach';
-   panel.style.left=x/10.24+'%';
-   panel.style.top=y/15.36+'%';
-   panel.style.width=span/10.24+'%';
-   panel.style.height=panelHeight/15.36+'%';
-   panel.style.opacity=String(opacity);
-   panel.style.clipPath=clip>0?'inset('+(clip*100)+'% 0 0)':'';
-   panel.style.transform='translate(-50%,-100%) skewY('+skew+'deg)';
-   panel.style.zIndex=String(stack);
+  const pieces=wallRailLayout(travel);
+  let count=0;
+  for(const p of pieces){
+   const ptx=wallTextureSlice(p,w,h,body);
+   if(!ptx)continue;
+   const tile=o.tiles[count]||image('fulmine-parete.webp','fulmine-panel');o.tiles[count++]=tile;
+   const layer=p.kind==='hall'?o.hall:p.kind==='davanti'?o.near:o.back;
+   if(tile.parentElement!==layer)layer.append(tile);
+   tile.hidden=false;tile.dataset.guide=p.kind;tile.dataset.lato=String(p.dir);tile.dataset.pannello=String(p.idx);
+   tile.style.transform=ptx.transform;tile.style.clipPath=ptx.clip;tile.style.zIndex=String(ptx.z);
   }
+  while(count<o.tiles.length)o.tiles[count++].hidden=true;
+  cell.dataset.pareteChiusa=String(travel>=1);
   cell.setAttribute('data-dome-active','true');
   if(!calm&&(elapsed<forwardDelay+forwardTime+30||due-now<returnTime+doorCloseTime+30))frame=requestAnimationFrame(animate);
 
@@ -141,11 +186,14 @@ const css=`
 #inside .bay-cell[data-element=fulmine] :is(.local-fx,.local-model-fx){display:none}
 #inside .bay-cell[data-element=fulmine] .fulmine-layer{position:absolute;inset:0;pointer-events:none;container-type:size}
 #inside .bay-cell[data-element=fulmine] .fulmine-layer[hidden]{display:none}
+#inside .bay-cell[data-element=fulmine] .fulmine-hall{
+ z-index:0;clip-path:polygon(35.3% 39.15%,64.8% 39.15%,68.25% 41.5%,68.25% 55.35%,31.75% 55.35%,31.75% 41.5%);
+}
 #inside .bay-cell[data-element=fulmine] .fulmine-back{z-index:0}
 #inside .bay-cell[data-element=fulmine] .fulmine-near{z-index:3}
 #inside .bay-cell[data-element=fulmine] .fulmine-retro{
  position:absolute;display:block;pointer-events:none;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;
- mask-image:radial-gradient(ellipse 31% 27% at 50% 47%,#000 72%,transparent 100%);
+
 }
 #inside .bay-cell[data-element=fulmine] .fulmine-portoni{
  clip-path:polygon(9% 0,92% 0,100% 14%,100% 100%,0 100%,0 14%);
@@ -156,7 +204,7 @@ const css=`
 #inside .bay-cell[data-element=fulmine] .door-sin{transform:translateX(calc(-1 * var(--door,0%)))}
 #inside .bay-cell[data-element=fulmine] .door-des{transform:translateX(var(--door,0%))}
 #inside .bay-cell[data-element=fulmine] .fulmine-panel{
- position:absolute;display:block;object-fit:fill;
+ position:absolute;display:block;left:0;top:0;width:228px;height:394px;object-fit:fill;transform-origin:0 0;backface-visibility:hidden;
 }
 #inside .bay-cell[data-element=fulmine] .fulmine-storm{
  z-index:12;position:absolute;left:50%;top:var(--crown);width:calc(var(--half) * 1.86);height:var(--span);
@@ -172,9 +220,6 @@ const css=`
 #inside .bay-cell[data-element=fulmine] .fulmine-near .fulmine-mist{filter:opacity(.78)}
 #inside .bay-cell[data-element=fulmine] .bolt-one{left:6%;top:22%;width:81%;animation:f-strike 3.2s ease-out infinite}
 #inside .bay-cell[data-element=fulmine] .bolt-two{left:20%;bottom:3%;width:76%;transform:scaleX(-1) rotate(-13deg);animation:f-strike 4.7s 1.1s ease-out infinite both}
-#inside .bay-cell[data-element=fulmine][data-dome-active] .bay-hauler{
- box-shadow:inset 0 0 3cqw #64dbff20
-}
 @keyframes f-mist-a{from{transform:translate(-5%,10%) scale(.86);opacity:.46} to{transform:translate(10%,-9%) scale(1.09);opacity:.82}}
 @keyframes f-mist-b{from{transform:translate(8%,1%) scaleX(-1);opacity:.78} to{transform:translate(-11%,-11%) scaleX(-1.1);opacity:.49}}
 @keyframes f-strike{0%,20%,27%,38%,100%{opacity:.13} 22%,30%{opacity:.94} 24%,34%{opacity:.27}}
@@ -186,7 +231,7 @@ const css=`
 export function integrate(html){
  const marker=' syncAudio(p,job,t);',setup='const $=id=>document.getElementById(id);',leave=' inside=false;expanded=false;gesture=null;';
  if(!html.includes('data-fulmine-service-bay')||html.includes('function installFulmineCover')||[marker,setup,leave].some(x=>html.split(x).length!==2))throw Error('Missing/duplicate staging Fulmine hooks');
- const code=[coverGeometry,installFulmineCover].map(f=>String(f)).join('\n');
+ const code='const wallTrack=Object.freeze('+JSON.stringify(wallTrack)+');\n'+[coverGeometry,measureWallRail,trackDoorSeam,wallRailLayout,wallTextureSlice,installFulmineCover].map(f=>String(f)).join('\n');
  return html.replace('</style>',css+'</style>')
  .replace(setup,setup+'\n'+code+'\nconst syncFulmineCover=installFulmineCover();')
  .replace(marker," syncFulmineCover(id,$(active+'Cell'),$(active+'Machine'),p,job.due,jobs(active)[job.job]?.ms);\n"+marker)
