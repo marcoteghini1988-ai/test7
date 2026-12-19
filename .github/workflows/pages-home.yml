@@ -22,7 +22,9 @@ jobs:
       (github.event.before == '31fff6b07a115f3572ae5524d097186113582944' &&
       github.event.head_commit.message == 'Integra l’Officina di Fulmine e il collaudo sbloccato [pages-31fff6b0]') ||
       (github.event.before == '670afd7da63172e978d949e2efce75ba16313506' &&
-      github.event.head_commit.message == 'Pubblica gli effetti ambientali dell’Officina di Fulmine [pages-670afd7d]'))
+      github.event.head_commit.message == 'Pubblica gli effetti ambientali dell’Officina di Fulmine [pages-670afd7d]') ||
+      (github.event.before == '4b566b15cdaa8e94dbe2b14217fc025067e512a2' &&
+      github.event.head_commit.message == 'Pubblica il collaudo pubblico delle dieci Officine [pages-4b566b15]'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -45,12 +45,13 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   const streamedCityArt=path=>path.startsWith(cityDir+'/')&&cities.test(path.slice(cityDir.length+1));
   // Release streams the approved market panoramas from the pinned revision.
   const marketPanoramas=join(src,'campagna/mercati/panorami');
+  const workshopPreviewData=join(src,'assets/officine-collaudo');
   const restored=light?new Set(JSON.parse(await readFile(counterManifest,'utf8')).files.map(e=>resolve(src,e.path.slice('public/'.length)))):new Set();
   function include(path){
    if(!light)return true;
    if(streamed.has(path)||streamedViews.has(path))return false;
    if(path.startsWith(strategiesDir+'/')&&/\.(?:jpg|svg)$/.test(path)&&!strategyTemplates.has(path))return false;
-   if(streamedCityArt(path)||path===marketPanoramas)return false;
+   if(streamedCityArt(path)||path===marketPanoramas||path===workshopPreviewData)return false;
    if(path.startsWith(counterDir+'/') && /\.(webp|svg|png|jpg)$/.test(path))return restored.has(path);
    return true;
   }
@@ -65,6 +66,16 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
    if(!html.includes('</head>')||html.includes('campagna-art-root'))throw Error('Missing or duplicate territory asset root');
    const cityRoot=remote.replace(/assets\/?$/,'campagna/citta/');
    await writeFile(page,html.replace('</head>','<meta name="campagna-art-root" content="'+cityRoot+'">\n</head>'));
+  }
+  if(light){
+    const preview=join(dest,'collaudo/officine/index.html');
+    const page=await readFile(preview,'utf8').catch(error=>{if(error.code!=='ENOENT')throw error;});
+    if(page!==undefined){
+      const marker='<meta name="officina-collaudo-assets" content="../../assets/officine-collaudo/">';
+      if(page.split(marker).length!==2)throw Error('Manca il riferimento univoco agli asset delle Officine');
+      const pinned=remote.replace(/\/?$/,'/')+'officine-collaudo/';
+      await writeFile(preview,page.replace(marker,'<meta name="officina-collaudo-assets" content="'+pinned+'">'));
+    }
   }
   const out = join(dest,relativeHelios);
   await mkdir(out,{recursive:true});

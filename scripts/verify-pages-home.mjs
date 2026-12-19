@@ -67,4 +67,12 @@ assert.equal(room.toString('ascii',8,12),'WEBP');
 assert((await readFile(path.join(workshopRoot,'index.html'),'utf8')).includes('sound-toggle'),'Controllo audio mancante');
 assert((await readFile(path.join(workshopRoot,'app.js'),'utf8')).includes('eclissi.officina.fulmine.collaudo.v1'),'Il salvataggio del collaudo deve rimanere compatibile');
 assert((await readFile(path.join(root,'fulmine/prova.js'),'utf8')).includes("./officina/?incorporata=1"),'Manca il collegamento al cantiere di Fulmine');
+const preview=await readFile(path.join(root,'collaudo/officine/index.html'),'utf8');
+assert(preview.includes('content="'+expectedRoot.replace(/\/?$/,'/')+'officine-collaudo/"'),'Asset del collaudo non riferiti al commit di rilascio');
+for(const id of ['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']){
+  const file=path.join('assets/officine-collaudo',id+'.json');
+  const data=await readFile(path.join('public',file),'utf8');
+  assert(data.length>10000&&JSON.parse(data),'Dati del collaudo assenti: '+id);
+  await assert.rejects(stat(path.join(root,file)),{code:'ENOENT'});
+}
 console.log(files+' file, '+bytes+' byte. Ingresso, commit degli asset e modelli verificati.');
