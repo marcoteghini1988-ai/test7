@@ -40,8 +40,8 @@
 .tf-room button.tf-way{align-content:center}
 .tf-way-label{font-size:.77rem;font-weight:700;line-height:1}
 .tf-chevron{font-size:1.75rem;line-height:.75}
-.tf-up{right:max(.45rem,env(safe-area-inset-right));top:44%}
-.tf-down{right:max(.45rem,env(safe-area-inset-right));top:56%}
+.tf-up{right:max(4.5%,env(safe-area-inset-right));top:52%}
+.tf-down{left:max(5.5%,env(safe-area-inset-left));right:auto;top:72%}
 .tf-sight{position:absolute;z-index:7;left:50%;
  top:66%;min-height:44px;transform:translate(-50%,-50%);margin:0;padding:.47rem .85rem;
  border:1px solid #ad9474;background:#211e18e6;color:#ffefcd;border-radius:.24rem;text-shadow:0 1px 2px #100900;
@@ -58,7 +58,7 @@
 .tf-plus{right:max(.65rem,env(safe-area-inset-right))}
 .tf-minus{right:max(4rem,calc(env(safe-area-inset-right) + 3.35rem))}
 .tf-room button.tf-zoom:disabled{opacity:.55;cursor:default}
-@media (min-aspect-ratio:9/10){.tf-speech{width:min(51vw,32rem);bottom:max(1.35rem,env(safe-area-inset-bottom))}.tf-up{right:1.2rem}.tf-down{right:1.2rem}.tf-listen{left:1.2rem}.tf-custode{bottom:24%}}
+@media (min-aspect-ratio:9/10){.tf-speech{width:min(51vw,32rem);bottom:max(1.35rem,env(safe-area-inset-bottom))}.tf-up{right:1.2rem}.tf-down{left:1.2rem;right:auto}.tf-listen{left:1.2rem}.tf-custode{bottom:24%}}
 @media (max-height:620px) and (orientation:portrait){.tf-speech{bottom:3.25rem}.tf-stamp{top:.45rem}}
 @media (prefers-reduced-motion:reduce){.tf-floor:not([hidden]),.tf-speech{animation:none}}
 .tf-custode{left:34%;bottom:29%;height:37%;width:26%;max-width:none;filter:drop-shadow(.15rem .2rem .38rem #1820249a)}
@@ -76,3 +76,12 @@
 .tf-room .tf-floor[hidden],.tf-room .tf-optic[hidden]{display:block!important;visibility:hidden;opacity:0;pointer-events:none}
 .tf-room .tf-optic[hidden]{display:grid!important}
 @keyframes tf-floor-enter{from{transform:translateY(.4%)} to{transform:none}}
+
+/* Ascent and descent follow the two visible shafts; the middle stays clear for the guardians. */
+.tf-room[data-piano="1"] .tf-custode,.tf-room[data-piano="2"] .tf-custode{left:49%}
+.tf-room button.tf-listen{top:auto;bottom:max(4.55rem,calc(env(safe-area-inset-bottom) + 4rem))}
+.tf-room .tf-sight-label{padding:0;border:0;background:none;box-shadow:none;text-shadow:0 2px 6px #000,0 1px 2px #000}
+/* Keep both feet on the central landing, clear of the stair's bronze rail. */
+.tf-room[data-piano="1"] .tf-custode,.tf-room[data-piano="2"] .tf-custode{left:56%}
+/* Hit both the actual optics and their mount, even on the open Fold crop. */
+.tf-sight{top:43.5%;width:clamp(7.5rem,29vw,14rem);height:clamp(8rem,27vh,15rem)}

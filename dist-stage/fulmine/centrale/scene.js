@@ -78,7 +78,7 @@ function plantAudio(el){
 }
 const url=name=>new URL(name+'.webp',base).href;
 const preload=new Map();
-for(const {id} of rooms)for(const name of [id,'modulo-'+id]){
+for(const name of [...rooms.flatMap(({id})=>[id,'modulo-'+id]),'scarica','bagliore']){
  const image=new Image();image.src=url(name);image.decoding='async';preload.set(name,image);
 }
 const create=(name,cls)=>Object.assign(document.createElement(name),{className:cls});
@@ -94,7 +94,25 @@ function activityArt(id,pane){
  };
  // Coordinates in the actual frame, calibrated to the illuminated windows
  // and the support contacts—not a foreground overlay over the whole scene.
- if(id==='crediti')rasterLayer('fc-source',.499,.210,.390,.095);
+ const isCredit=id==='crediti';
+ const panels=isCredit?[
+ // Exact positions over the light sources and their reflections in the Credits artwork.
+ ['soffitto',.501,.054,.77,.081],['laterale',.182,.193,.21,.23],['laterale',.818,.193,.21,.23],
+ ['macchina',.498,.307,.570,.136],['corrente',.111,.455,.196,.162],['corrente',.889,.455,.196,.162],
+ ['riga',.500,.510,.84,.062],['pavimento',.26,.842,.40,.18],['pavimento',.743,.86,.40,.19],
+ ]:[
+ // The feed pipes curve into a real floor socket in the Resource artwork.
+ ['soffitto',.502,.071,.73,.079],['laterale',.111,.263,.20,.144],['laterale',.889,.263,.20,.144],
+ ['macchina',.50,.258,.464,.134],['corrente',.288,.393,.159,.248],['corrente',.712,.393,.159,.248],
+ ['riga',.495,.652,.86,.077],['pavimento',.27,.825,.40,.15],['pavimento',.739,.851,.40,.17],
+ ];
+ for(const [j,[kind,x,y,w,h]] of panels.entries()){
+  const warm=kind==='soffitto'||(isCredit&&kind!=='macchina'&&kind!=='corrente');
+  const layer=rasterLayer('fc-reflect fc-reflect-'+kind+(warm?' fc-amber':''),x,y,w,h,
+   kind==='corrente'?'scarica':'bagliore');
+  layer.style.setProperty('--delay',[-2.8,-1.7,-3.3,-1,-2.4,-3.0,-2.8,-1.2,-4.1][j]+'s');
+ }
+ if(isCredit)rasterLayer('fc-source',.499,.210,.390,.095);
  else rasterLayer('fc-source',.500,.253,.350,.096);
  return placements[id].map(([x,y,w,h],j)=>{
   const feed=id==='crediti'
@@ -141,7 +159,7 @@ function open({onClose}={}){
   });
   const effects=activityArt(id,pane);
   const control=create('div','fc-control');
-  const current=create('p','fc-current'), command=makeButton('fc-command','Migliora il deposito');
+  const current=create('p','fc-current'), command=makeButton('fc-command jade-key up','Migliora il deposito');
   command.textContent='Migliora il deposito';control.append(current,command);pane.append(control);plate.append(pane);
   return {pane,props,effects,current,command};
  });
