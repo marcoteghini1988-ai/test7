@@ -1,3 +1,4 @@
+import {hasStrategyFront} from './strategyFronts.js';
 import {hasTerrainFront} from './terrainRobotFronts.js';
 import React,{createContext,useContext,useId,useLayoutEffect,useRef,useState} from 'react';
 import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
@@ -46,7 +47,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   observer.observe(svg);
   return ()=>observer.disconnect();
  },[]);
- const prism=f.tier===3,outline=hasTerrainFront(cardId);
+ const prism=f.tier===3,outline=hasTerrainFront(cardId)||hasStrategyFront(cardId);
  const stop=f.tier===1?[0,.47,.64,.8,1]:[0,.35,.60,.81,1];
  const colors={category:f.labelColor||f.accent,title:'#fff5e3',primary:'#fff2dc',cost:'#ffd9a8',duration:'#ffd9a8',rarity:`url(#${prefix}metal)`};
  // Fit only the overflowing line, after font load and every locale change.

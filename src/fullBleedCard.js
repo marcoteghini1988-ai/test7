@@ -1,3 +1,4 @@
+import {hasStrategyFront,strategyFrontFields} from './strategyFronts.js';
 import {remoteRobotFolder} from './terrainRobotFronts.js';
 import {hasRobotFront,robotFrontFields} from './robotFrontFields.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
@@ -9,7 +10,7 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 // Pages streams selected batches from the same revision as the app.
 export function fullBleedArt(id){
  const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
- const dir=remoteRobotFolder(id);
+ const dir=hasStrategyFront(id)?'strategy01':remoteRobotFolder(id);
  if(dir){
   const remote=import.meta.env?.VITE_ASSET_ROOT;
   const folder=remote?remote.replace(/\/+$/,'')+'/fleet-weapon-fronts/full-bleed/':path;
@@ -28,6 +29,7 @@ const copy={
 export function fullBleedFields(id,language){
  if(!fullBleedArt(id))return null;
  const locale=normalizeCardTextLocale(language),words=copy[locale];
+ if(hasStrategyFront(id))return strategyFrontFields(id,locale);
  if(hasRobotFront(id))return robotFrontFields(id,locale);
  const {name,values:v}=(locale==='it'?it:en)[id];
  // These are the approved strategic print values, not the legacy deck profile.

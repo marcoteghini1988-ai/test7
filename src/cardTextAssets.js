@@ -1,3 +1,5 @@
+import {hasStrategyFront} from './strategyFronts.js';
+import {fullBleedArt} from './fullBleedCard.js';
 import metalWords from './fleetNext/metalCardTexts.json' with {type:'json'};
 import lightWords from './fleetNext/lightCardTexts.json' with {type:'json'};
 import waterWords from './fleetNext/waterCardTexts.json' with {type:'json'};
@@ -37,6 +39,7 @@ export function robotAttackTextPath(id,locale){
 export const gravityCardTextPath=(id,locale)=>Object.hasOwn(gravityWords,id)?robotAttackTextPath(id,locale):null;
 export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
 export function cardTextBasePath(id){
+ if(hasStrategyFront(id))return fullBleedArt(id);
  const robot=robotAttackBasePath(id);
  if(robot)return robot;
  if(Object.hasOwn(SHADOW_TEXT_BASES,id))return SHADOW_TEXT_BASES[id];

@@ -18,6 +18,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '8a3b0fcb43a65248f7b4e8d3bfe09013a7f54e3c' &&
+      github.event.head_commit.message == 'Pubblica le prime dieci Strategie [pages-8a3b0fcb]') ||
       (github.event.before == '77bcbbc7b4caa6cfac4dd0968210a967b6385322' &&
       github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]') ||
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
