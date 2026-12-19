@@ -7,12 +7,15 @@ import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
 import en from './fleetNext/fanFragmentTexts.en.json' with {type:'json'};
 import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 
-// Pages streams selected batches from the same revision as the app.
+// Pages can still point its other assets at a pre-release revision during staging.
+// The approved Strategy and eleventh Robot Attack illustrations share this snapshot.
+const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/e402ccf5a12e9fc3432c60bddaef7c6f21aadf31/public/assets/';
 export function fullBleedArt(id){
  const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
  const dir=hasStrategyFront(id)?'strategy01':remoteRobotFolder(id);
  if(dir){
-  const remote=import.meta.env?.VITE_ASSET_ROOT;
+  const root=import.meta.env?.VITE_ASSET_ROOT;
+  const remote=root&&(dir==='strategy01'||dir==='eleventh')?approved54Root:root;
   const folder=remote?remote.replace(/\/+$/,'')+'/fleet-weapon-fronts/full-bleed/':path;
   return folder+dir+'/'+id+'.webp';
  }
@@ -29,8 +32,11 @@ const copy={
 export function fullBleedFields(id,language){
  if(!fullBleedArt(id))return null;
  const locale=normalizeCardTextLocale(language),words=copy[locale];
- if(hasStrategyFront(id))return strategyFrontFields(id,locale);
- if(hasRobotFront(id))return robotFrontFields(id,locale);
+ if(hasStrategyFront(id))return {...strategyFrontFields(id,locale),fixed:true};
+ if(hasRobotFront(id)){
+  const fields=robotFrontFields(id,locale);
+  return remoteRobotFolder(id)==='eleventh'?{...fields,fixed:true}:fields;
+ }
  const {name,values:v}=(locale==='it'?it:en)[id];
  // These are the approved strategic print values, not the legacy deck profile.
  const primary='ATK '+v[10]+' HP', cost='0 '+words.energy, duration=v[7]+' '+words.turn;

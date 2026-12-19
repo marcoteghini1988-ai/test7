@@ -16,3 +16,8 @@ svg.full-bleed-ink[data-ink-outline] text{stroke:#090813;stroke-width:4.8;stroke
 svg.full-bleed-ink[data-ink-outline] text[data-slot=primary]{stroke-width:6}
 svg.full-bleed-ink[data-ink-outline][data-size=mini] text{stroke-width:9;stroke:#080913;text-shadow:0 0 1px #040309}
 svg.full-bleed-ink[data-ink-outline][data-size=mini] text[data-slot=primary]{stroke-width:12}
+
+svg.full-bleed-ink[data-fixed] text{stroke:#0b0c15!important;stroke-width:4.7px!important;text-shadow:none!important;filter:none!important;stroke-linejoin:round;paint-order:stroke fill}
+svg.full-bleed-ink[data-fixed] text[data-slot=primary]{stroke-width:5.7px!important}
+svg.full-bleed-ink[data-fixed][data-size=mini] text{stroke-width:8px!important}
+svg.full-bleed-ink[data-fixed][data-size=mini] text[data-slot=primary]{stroke-width:11px!important}
