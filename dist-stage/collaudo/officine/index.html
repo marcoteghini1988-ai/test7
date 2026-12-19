@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><script src="/test7/collaudo-gioco/__collaudo-storage.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141512"><meta name="description" content="Collaudo delle dieci Officine: facciate, interni e postazioni"><title>Dieci Officine · Eclissi Stellare</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="it" data-fulmine-service-bay="1"><head><script src="/test7/collaudo-gioco/__collaudo-storage.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141512"><meta name="description" content="Collaudo delle dieci Officine: facciate, interni e postazioni"><title>Dieci Officine · Eclissi Stellare</title><style>*{box-sizing:border-box}
 :root{color-scheme:dark;--text:#fff8e9;--muted:#e2d4b8;--amber:#ffd389;--electric:#a6f2fa;background:#131512;color:var(--text);font:500 16px system-ui}
 body{margin:0;overscroll-behavior:none} button,select{font:inherit;color:inherit} button{cursor:pointer;min-height:44px} button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px} button:disabled{opacity:.5;cursor:default}
 [hidden]{display:none!important}.view{height:100dvh;min-height:0;position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y}#game{max-width:900px;margin:auto} 
@@ -443,6 +443,40 @@ footer{position:absolute;z-index:3;inset:auto 0 0;padding:16px 16px max(12px,env
 
 #inside .bay-dock [data-machine-choice]{pointer-events:auto;min-height:44px;max-width:100%;padding:5px 10px}
 #inside .bay-cell[data-alternate-model=true][data-dock-mode] .bay-machine[data-empty=false]{top:var(--machine-y);transform:translate(-50%,-88%);width:min(var(--machine-w),52%)}
+
+.fulmine-mechanics{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden;visibility:hidden}
+.fulmine-mechanics[data-on=true]{visibility:visible}
+.fulmine-mechanics path{stroke-linecap:round;stroke-linejoin:round}
+.fulmine-mechanics .mf-shadow{fill:#130e0b;opacity:.53;filter:blur(7px)}
+.fulmine-mechanics .mf-frame{stroke:#271d12;stroke-width:2.5}
+.fulmine-mechanics[data-side=mother] .mf-frame{fill:url(#metal-mother)}
+.fulmine-mechanics[data-side=support] .mf-frame{fill:url(#metal-support)}
+.fulmine-mechanics .mf-face{fill:#796e58;stroke:#a09576;stroke-width:1.55}
+.fulmine-mechanics .mf-wear{fill:none;stroke:#c3a04d;stroke-width:5.2}
+.fulmine-mechanics .mf-detail{fill:none;stroke:#bfb9aa;stroke-width:2.1;opacity:.7}
+.fulmine-mechanics .mf-arm{fill:none;stroke:#3a312b;stroke-width:27}
+.fulmine-mechanics .mf-arm-inner{fill:none;stroke:#776c57;stroke-width:16}
+.fulmine-mechanics[data-side=support] .mf-arm-inner{stroke:#6d766c;stroke-width:15}
+.fulmine-mechanics .mf-piston{fill:none;stroke:#b8ae98;stroke-width:6.5}
+.fulmine-mechanics .mf-guide{fill:none;stroke:#85755c;stroke-width:4}
+.fulmine-mechanics .mf-bolt{fill:#4a4234;stroke:#b2a183;stroke-width:3}
+.fulmine-mechanics .mf-axle{fill:#b0a58e;stroke:#241e16;stroke-width:2}
+.fulmine-mechanics .mf-contact{opacity:0}
+.fulmine-mechanics[data-contact=true] .mf-contact{opacity:1}
+.fulmine-mechanics .mf-sparks{fill:none;stroke:#ffe3a3;stroke-width:2.3;stroke-dasharray:3 2;filter:drop-shadow(0 0 3px #f4a66f)}
+.fulmine-mechanics .mf-point{fill:#fff0d3;filter:drop-shadow(0 0 4px #f3bb84)}
+.fulmine-mechanics[data-side=support] .mf-sparks{display:none}
+.fulmine-mechanics[data-side=support] .mf-point{fill:#b9e8d2;filter:none}
+@media(prefers-reduced-motion:no-preference){.fulmine-mechanics[data-side=mother][data-contact=true] .mf-sparks{animation:fulmine-contact-sparks .48s ease-out infinite}}
+@keyframes fulmine-contact-sparks{0%,100%{opacity:0}34%{opacity:.9}68%{opacity:.35}}
+
+/* Same golden dust reveal used by official Home upgrades, projected onto the machine. */
+#inside .evo-star-veil{position:absolute;z-index:5;pointer-events:none;left:50%;bottom:0;
+ width:var(--veil-width,150%);height:auto;transform:translate(-50%,33.333333%)}
+#inside .bay-machine:has(.evo-star-veil)>img{visibility:hidden}
+#inside[data-reveal-working] #controls{opacity:.55}
+#inside[data-reveal-working] .bay-machine{pointer-events:none}
+#inside .evo-rank-result{display:block;color:#ffdd91;font:700 12px/1.5 system-ui;letter-spacing:.025em}
 </style><style>.fx-fuoco-termico{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s ease}
 .bay-cell[data-energized=true] .fx-fuoco-termico{opacity:1}
 .fx-fuoco-termico path{fill:none;stroke:#ffb75e;stroke-linecap:round;stroke-linejoin:round}
@@ -457,6 +491,34 @@ footer{position:absolute;z-index:3;inset:auto 0 0;padding:16px 16px max(12px,env
 @keyframes fuoco-calor{0%,100%{opacity:.12}47%,61%{opacity:.88}80%{opacity:.3}}
 @keyframes fuoco-aria{0%,100%{opacity:0;transform:translateY(-13px)}43%,63%{opacity:.35}80%{opacity:0;transform:translateY(17px)}}
 @media(prefers-reduced-motion:reduce){.bay-cell[data-energized=true] .fx-fuoco-termico path{animation:none;opacity:.55}.fx-fuoco-termico .alito{display:none}}
+
+/* Fulmine: pedana portante incassata nel pavimento, non sovrapposta. Coordinate della
+   piastra dipinta: x 50%, y 64.5%, estensione 74% × 15%. Tutto scala col vano. */
+#inside .bay-track:has(.bay-cell[data-element=fulmine]){width:min(max(100cqw,66.6667cqh),111cqw)}
+#inside .bay-cell[data-element=fulmine]{--machine-x:50%;--fixture-y:64.5%}
+#inside .bay-cell[data-element=fulmine] .physical-fixture,
+#inside .bay-cell[data-element=fulmine] .physical-light,
+#inside .bay-cell[data-element=fulmine] .local-model-fx{display:none}
+#inside .bay-cell[data-element=fulmine] .bay-hauler{filter:none}
+#inside #motherCell[data-element=fulmine]{--service-span:57%;--service-height:26%;--service-foot:61.5%}
+#inside #supportCell[data-element=fulmine]{--service-span:34%;--service-height:24%;--service-foot:63%}
+#inside .bay-cell[data-element=fulmine][data-dock-mode] .bay-machine[data-empty=false]{
+ left:50%;top:var(--service-foot);width:var(--service-span);height:var(--service-height);
+ aspect-ratio:auto;transform:translate(-50%,-100%);
+}
+#inside .bay-cell[data-element=fulmine][data-dock-mode] .bay-machine[data-empty=false] img{
+ object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #0f182381);
+}
+#inside .bay-cell[data-element=fulmine] .bay-hauler>.physical-shadow{
+ left:50%;top:64.8%;width:32%;height:4.7%;
+ background:radial-gradient(ellipse,#151315b5 0%,#1a151370 34%,transparent 73%);
+}
+#inside #supportCell[data-element=fulmine] .bay-hauler>.physical-shadow{width:24%;height:4%;top:65.3%}
+#inside .bay-cell[data-element=fulmine][data-dock-mode] .bay-machine[data-empty=true]{
+ left:50%;top:61.2%;
+}
+#inside .bay-cell[data-element=fulmine][data-energized=true] .bay-machine img{animation:none}
+#inside .bay-cell[data-element=fulmine] .fx-fulmine-coerente :is(.power,.active-edge,.floor-rebound){display:none}
 </style><meta name="officina-collaudo-assets" content="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/305be43f8ff0e6923e7f2058f2ab44c37d5ba8be/public/assets/officine-collaudo/"></head>
 <body><main id="game">
 <section id="town" class="view"><div class="townsky"></div><header><small id="coerenza-badge">COLLAUDO · ECLISSI STELLARE</small><h1 id="town-name"></h1></header>
@@ -492,7 +554,7 @@ footer{position:absolute;z-index:3;inset:auto 0 0;padding:16px 16px max(12px,env
 // machines; this adapter just adds the exterior screen and its navigation.
 let inside=false, chooserFrom=null;
 function showExterior(focus=false){
- inside=false;expanded=false;gesture=null;
+ inside=false;expanded=false;gesture=null;cancelWorkshopEvolution();syncFulmineMechanics(null);
  audioLeave();$('town').hidden=false;$('inside').hidden=true;
  $('notice').textContent='';
  for(const side of ['support','mother']){
@@ -602,7 +664,273 @@ function playFulmineStop(){
 }
 
 const $=id=>document.getElementById(id);
-const key='eclissi.staging.officine-github.collaudo.v1';
+function starVeil(doc,oldArt,newArt){
+ let seed=277;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const noiseTable=Float32Array.from({length:4096},rand);
+ function noise(x,y){
+  const a=Math.floor(x),b=Math.floor(y),u=smooth(x-a),v=smooth(y-b);
+  const row=i=>noiseTable[i&4095]*(1-u)+noiseTable[(i+1)&4095]*u;
+  return row(a+b*64)*(1-v)+row(a+b*64+64)*v;
+ }
+ const clouds=Array.from({length:6},(_,index)=>{
+  const image=doc.createElement('canvas');
+  image.width=image.height=128;
+  const c=image.getContext('2d'),pixels=c.createImageData(128,128);
+  for(let j=0;j<128*128;j++){
+   const x=(j%128-64)/64,y=((j>>7)-64)/64;
+   const a=x*2+index*8,b=y*2+21;
+   const n=.48*noise(a,b)+.25*noise(2*a,2*b)+.15*noise(4*a,4*b)+
+    .08*noise(8*a,8*b)+.04*noise(16*a,16*b);
+   const density=smooth(1-x*x-y*y)*smooth((n-.24)*2.3);
+   const light=135+135*n-36*y-21*x+24*(rand()-.5);
+   const gold=index%2;
+   pixels.data.set([light+39*gold,light+14*gold,light+13-42*gold,255*density],4*j);
+  }
+  c.putImageData(pixels,0,0);
+  return image;
+ });
+ const flecks=[0,1,2].map(i=>{
+  const sprite=doc.createElement('canvas');sprite.width=sprite.height=32;
+  const c=sprite.getContext('2d'),g=c.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,'white');g.addColorStop(i===2?.36:.2,'#fffdec');
+  g.addColorStop(.43,i===1?'#fff9ec89':'#ffce6399');g.addColorStop(1,'transparent');
+  c.fillStyle=g;c.fillRect(0,0,32,32);
+  return sprite;
+ });
+ // Preserve the approved Arena projection. For the wider, lower buildings,
+ // project the cloud relative to the taller of the two real facades.
+ const scale=oldArt.arena?1:Math.max(oldArt.height,newArt.height)/286;
+ const banks=Array.from({length:76},(_,i)=>{
+  const rear=i<16,side=i<34;
+  const x=side?(i%2?466:46)+70*(rand()-.5):42+428*rand();
+  const y=rear?125+105*rand():155+177*rand();
+  return {rear,x,y,r:92+90*rand(),phase:rand()*6.28,speed:95+120*rand(),
+   delay:rand()*.09+(side?0:.06),sprite:clouds[i%6]};
+ });
+ const grains=Array.from({length:1550},(_,i)=>{
+  const bank=banks[i%banks.length],depth=rand(),near=depth>.956;
+  return {rear:bank.rear,x:bank.x+(rand()+rand()-1)*(i%5===0?195:98),y:bank.y+((i%6===0)?330:136)*(rand()-.5),
+   speed:bank.speed+depth*76,phase:rand()*6.28,delay:rand()*.22,
+   r:near?7+rand()*7:1.8+rand()*3.5,depth,sprite:flecks[near?2:i%2]};
+ });
+ return (ctx,t)=>{
+  ctx.clearRect(-128,-128,768,768);
+  const cover=smooth((t-.35)/.1)*(1-smooth((t-.55)/.1));
+  const change=smooth((t-.43)/.14);
+  for(const rear of [true,false]){
+   if(!rear){
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=1-cover;ctx.drawImage((t<.5?oldArt:newArt).original,0,0);
+    ctx.globalAlpha=cover*(1-change);ctx.drawImage(oldArt.floor,0,0);
+    ctx.globalAlpha=cover*change;ctx.drawImage(newArt.floor,0,0);
+    ctx.restore();
+   }
+   ctx.save();
+   for(const p of banks){
+    if(p.rear!==rear)continue;
+    const lift=t-.5;
+    const x=p.x+33*Math.sin(p.phase+lift*3);
+    const y=384+scale*(p.y-384-lift*p.speed+19*Math.cos(p.phase+t*5));
+    const alpha=smooth((t-p.delay)/.34)*smooth((.98-t-p.delay)/.34);
+    ctx.globalAlpha=alpha**1.85*.76;
+    const r=p.r*(.94+.14*Math.sin(t*5+p.phase));
+    ctx.drawImage(p.sprite,x-r,y-r*.84*scale,2*r,1.68*r*scale);
+   }
+   ctx.globalCompositeOperation='lighter';
+   for(const p of grains){
+    if(p.rear!==rear)continue;
+    const x=p.x+(13+30*p.depth)*Math.sin(p.phase+t*4);
+    const y=384+scale*(p.y-384-(t-.5)*p.speed+10*Math.cos(p.phase+7*t));
+    const alive=smooth((t-p.delay)/.21)*smooth((1-t-p.delay*.64)/.26);
+    const fade=smooth((x+124)/50)*smooth((636-x)/50)*smooth((y+110)/60)*smooth((520-y)/90);
+    ctx.globalAlpha=fade*alive*(.14+.86*(.5+.5*Math.cos(p.phase+t*(9+p.depth*10)))**3);
+    ctx.drawImage(p.sprite,x-p.r,y-p.r,p.r*2,p.r*2);
+   }
+   ctx.restore();
+  }
+ };
+}
+
+
+const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+let revealJob=null;
+const rarityImages=new Map(), rarityRetry=new WeakMap();
+function loadEvolutionArt(url){
+ if(!rarityImages.has(url)){
+  const i=new Image();i.decoding='async';i.referrerPolicy='no-referrer';i.src=url;
+  rarityImages.set(url,i.decode().then(()=>i).catch(error=>{rarityImages.delete(url);throw error;}));
+ }
+ return rarityImages.get(url);
+}
+const revealReduce=matchMedia('(prefers-reduced-motion: reduce)');
+function cancelWorkshopEvolution(){
+ if(!revealJob)return;
+ const r=revealJob;revealJob=null;
+ if(r.frame)cancelAnimationFrame(r.frame);
+ r.canvas?.remove();
+ for(const source of r.sound||[])try{source.stop()}catch{}
+ $('inside').removeAttribute('data-reveal-working');
+ $('controls').inert=false;
+}
+function finishWorkshopEvolution(side,job,state){
+ if(state==='working'&&job.selection?.toArt)loadEvolutionArt(job.selection.toArt).catch(()=>{});
+ if(state!=='ready'||job.revealSeen||!inside){
+  if(revealJob)cancelWorkshopEvolution();
+  return;
+ }
+ if(revealJob?.job===job||Date.now()<(rarityRetry.get(job)||0))return;
+ const info=workshopEvolutionReveal(side,job);
+ if(!info?.fromArt||!info?.toArt)return;
+ cancelWorkshopEvolution();
+ const button=$(side+'Machine'), original=button.querySelector('img'), cell=$(side+'Cell');
+ const r={job,side,city:id,frame:0,canvas:null};
+ revealJob=r;
+ $('inside').setAttribute('data-reveal-working','');
+ $('controls').inert=true;
+ const now=()=>revealJob===r&&inside&&active===side&&id===r.city&&!document.hidden;
+ const showEnd=()=>{
+  if(!now()){if(revealJob===r)cancelWorkshopEvolution();return;}
+  if(original.getAttribute('src')!==info.toArt)original.src=info.toArt;
+  job.revealSeen=true;save();
+  cell.dataset.evolved=String(job.due);
+  cancelWorkshopEvolution();
+  draw(true);
+  const a=document.createElement('span');a.className='evo-rank-result';a.textContent=info.fromLabel+' → '+info.toLabel;
+  const name=$('name');name.querySelector('.evo-rank-result')?.remove();name.append(a);
+ };
+ function prepare(img){
+  const paint=document.createElement('canvas'),floor=document.createElement('canvas');
+  paint.width=floor.width=512;paint.height=floor.height=512;
+  const scale=Math.min(512/img.naturalWidth,392/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+  paint.getContext('2d').drawImage(img,(512-w)/2,384-h,w,h);
+  return {original:paint,floor,height:h,width:w,arena:false};
+ }
+ if(revealReduce.matches){showEnd();return;}
+ let timeout;
+ Promise.race([
+  Promise.all([loadEvolutionArt(info.fromArt),loadEvolutionArt(info.toArt)]).then(pair=>pair.map(prepare)),
+  new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Immagine evoluzione non disponibile')),9000)})
+ ]).then(([before,after])=>{
+   if(!now()){if(revealJob===r)cancelWorkshopEvolution();return;}
+   const cv=document.createElement('canvas');cv.className='evo-star-veil';cv.width=cv.height=768;
+   cv.setAttribute('aria-hidden','true');button.append(cv);r.canvas=cv;
+   const context=cv.getContext('2d');if(!context){showEnd();return;}
+   context.translate(128,128);
+   const fit=()=>{const box=original.getBoundingClientRect();const factor=Math.min(box.width/before.width,box.height/before.height);cv.style.setProperty('--veil-width',(768*factor)+'px');};
+   fit();r.fit=fit;
+   const render=starVeil(document,before,after);
+   let first;
+   const frame=(tick)=>{
+    if(!now()){if(revealJob===r)cancelWorkshopEvolution();return;}
+    first??=tick;
+    const t=(tick-first)/3264;
+    if(t>=1){showEnd();return;}
+    if(t>=.50){
+      if(original.getAttribute('src')!==info.toArt)original.src=info.toArt;
+      if(cv.dataset.revealPhase!=='new'&&job.selection?.name)$('name').textContent=job.selection.name+' · '+info.toLabel;
+      cv.dataset.revealPhase='new';
+    }else{
+      if(original.getAttribute('src')!==info.fromArt)original.src=info.fromArt;
+      cv.dataset.revealPhase='old';
+    }
+    try{render(context,t);}catch{showEnd();return;}
+    r.frame=requestAnimationFrame(frame);
+   };
+   if(!muted)r.sound=playRarityResonance();
+   r.frame=requestAnimationFrame(frame);
+ }).catch(()=>{
+   if(!now())return;
+   cancelWorkshopEvolution();
+   rarityRetry.set(job,Date.now()+4500);
+   $('description').textContent='Evoluzione completata. Caricamento della nuova rarità…';
+ }).finally(()=>clearTimeout(timeout));
+}
+function playRarityResonance(){
+ const ac=soundContext;if(!ac||ac.state!=='running')return;
+ const t=ac.currentTime+1.408,sources=[];
+ for(const [hz,amp,delay] of [[196,.056,0],[293.66,.038,.045],[440,.023,.10],[587.33,.012,.16]]){
+  const o=ac.createOscillator(),g=ac.createGain(),s=t+delay;
+  o.type='sine';o.frequency.value=hz;
+  g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(amp,s+.052);g.gain.exponentialRampToValueAtTime(.0001,s+1.15);
+  o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+1.2);
+  o.onended=()=>{o.disconnect();g.disconnect();};sources.push(o);
+ }
+ return sources;
+}
+window.addEventListener('resize',()=>revealJob?.fit?.());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelWorkshopEvolution();else if(inside)draw(true);});
+
+function machineRectInBay(stage,img,w,h,position='center bottom'){
+ if(!(stage.width>0&&stage.height>0&&img.width>0&&img.height>0&&w>0&&h>0))return null;
+ const fit=Math.min(img.width/w,img.height/h), iw=fit*w, ih=fit*h;
+ const dx=(img.width-iw)/2, dy=(img.height-ih)*(position.includes('bottom')||/100%$/.test(position)?1:.5);
+ return {x:(img.left+dx-stage.left)*1024/stage.width,y:(img.top+dy-stage.top)*1536/stage.height,w:iw*1024/stage.width,h:ih*1536/stage.height};
+}
+function servicingPose(side,b,fraction,calm=false){
+ const t=Math.max(0,Math.min(1,fraction)), right=side==='mother', axis=right?1:-1;
+ const {x,y,w,h}=b, floor=Math.min(1370,y+h+Math.min(95,h*.23));
+ const base={x:right?Math.min(832,x+w+120):Math.max(192,x-120),y:floor-93};
+ const ease=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n);};
+ const a=calm?1:t<.23?ease(t/.23):t>.82?ease((1-t)/.18):1;
+ const k=calm?.52:Math.max(0,Math.min(1,(t-.23)/.59));
+ const target=right?{x:x+w*(.64+.16*k),y:y+h*(.38+.08*Math.sin(k*Math.PI))}:{x:x+w*(.18+.15*k),y:y+h*(.36+.2*k)};
+ const park={x:base.x-61*axis,y:base.y-142};
+ const tip={x:park.x+(target.x-park.x)*a,y:park.y+(target.y-park.y)*a};
+ const elbow={x:base.x+.46*(tip.x-base.x)+axis*16,y:Math.min(tip.y,base.y)-78-17*a};
+ return {base,floor,elbow,tip,axis, a, contact:calm||t>=.23&&t<=.82};
+}
+function installFulmineTools(){
+ const svgNS='http://www.w3.org/2000/svg', inventory=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,work=null;
+ function build(cell,side){
+  const stage=cell.querySelector('.bay-hauler');if(!stage)return null;
+  const el=document.createElementNS(svgNS,'svg');el.classList.add('fulmine-mechanics');el.dataset.side=side;
+  el.setAttribute('viewBox','0 0 1024 1536');el.setAttribute('preserveAspectRatio','none');el.setAttribute('aria-hidden','true');el.setAttribute('focusable','false');
+  el.innerHTML=[
+   '<defs><linearGradient id="metal-'+side+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c8b65"/><stop offset=".28" stop-color="#595140"/><stop offset=".76" stop-color="#34312b"/><stop offset="1" stop-color="#6f6658"/></linearGradient></defs>',
+   '<ellipse data-part="shadow" class="mf-shadow" rx="70" ry="15"/>',
+   '<g data-part="base"><path class="mf-frame" d="M-59 83-42 51-33 31-23 29-20-18 20-18 23 29 33 31 42 51 59 83 63 94H-63Z"/><path class="mf-face" d="M-46 81-34 51-14 40-12 9H12L14 40 34 51 46 81Z"/><path class="mf-wear" d="M-28 67-35 77M-14 66-21 77M0 66-7 77M14 66 7 77M28 66 21 77"/><path class="mf-detail" d="M-17 15H17M-32 49H32"/><circle class="mf-bolt" r="13"/><circle class="mf-axle" r="6"/></g>',
+   '<path data-part="first" class="mf-arm"/><path data-part="second" class="mf-arm"/><path data-part="inner1" class="mf-arm-inner"/><path data-part="inner2" class="mf-arm-inner"/><path data-part="piston" class="mf-piston"/><path data-part="guide" class="mf-guide"/>',
+   '<g data-part="elbow"><circle class="mf-bolt" r="17"/><circle class="mf-axle" r="7"/></g>',
+   '<g data-part="head"><path class="mf-frame" d="M-38-23H-14V-14H-5L0-9V9L-5 14H-14V23H-38Z"/><path class="mf-face" d="M-33-15H-20V15H-33Z"/><path class="mf-detail" d="M-25-10V10M-16-9V9"/></g>',
+   '<g data-part="contact" class="mf-contact"><path class="mf-sparks" d="M2-3 15-7M2 3 12 10M5 0 22 1"/><circle class="mf-point" r="4"/></g>'
+  ].join('');
+  stage.append(el);return {el,stage,p:Object.fromEntries([...el.querySelectorAll('[data-part]')].map(e=>[e.dataset.part,e]))};
+ }
+ const set=(e,a,v)=>e.setAttribute(a,v), pose=p=>'translate('+p.x+' '+p.y+')', line=(a,b)=>'M'+a.x+' '+a.y+' L'+b.x+' '+b.y;
+ function hide(){for(const v of inventory.values())v.el.removeAttribute('data-on');}
+ function tick(){
+  frame=0;
+  if(!work||document.hidden){hide();return;}
+  const {cell,side,button,due,total}=work;
+  if(cell.dataset.energized!=='true'||cell.getAttribute('aria-hidden')==='true'||button.dataset.empty==='true'||Date.now()>=due){hide();return;}
+  let o=inventory.get(cell);if(!o){o=build(cell,side);if(!o)return;inventory.set(cell,o);}
+  const img=button.querySelector('img'), b=machineRectInBay(o.stage.getBoundingClientRect(),img.getBoundingClientRect(),img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectPosition);
+  if(!b){o.el.removeAttribute('data-on');frame=requestAnimationFrame(tick);return;}
+  const v=servicingPose(side,b,(Date.now()-due+total)/total,reduced.matches),p=o.p, a=line(v.base,v.elbow),z=line(v.elbow,v.tip);
+  set(o.el,'data-on','true');set(o.el,'data-contact',String(v.contact));
+  set(p.base,'transform',pose(v.base));set(p.shadow,'transform',pose({x:v.base.x,y:v.floor}));set(p.elbow,'transform',pose(v.elbow));
+  [p.first,p.inner1].forEach(e=>set(e,'d',a));[p.second,p.inner2].forEach(e=>set(e,'d',z));
+  set(p.piston,'d',line({x:v.base.x+v.axis*16,y:v.base.y+5},{x:v.elbow.x+v.axis*20,y:v.elbow.y+16}));
+  set(p.guide,'d',line({x:v.elbow.x+v.axis*13,y:v.elbow.y+17},{x:v.tip.x+v.axis*12,y:v.tip.y+15}));
+  const angle=Math.atan2(v.tip.y-v.elbow.y,v.tip.x-v.elbow.x)*180/Math.PI;
+  set(p.head,'transform',pose(v.tip)+' rotate('+angle+')');set(p.contact,'transform',pose(v.tip)+' rotate('+angle+')');
+  if(!reduced.matches)frame=requestAnimationFrame(tick);
+ }
+ function sync(city,cell,side,button,state,due,total){
+  if(city!=='fulmine'||state!=='working'||!Number.isFinite(due)||!Number.isFinite(total)||total<=0){
+   work=null;if(frame){cancelAnimationFrame(frame);frame=0;}hide();return;
+  }
+  if(work?.cell!==cell)hide();
+  work={cell,side,button,due,total};if(!frame)frame=requestAnimationFrame(tick);
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;hide()}else if(work&&!frame)frame=requestAnimationFrame(tick)});
+ return sync;
+}
+const syncFulmineMechanics=installFulmineTools();
+const key='eclissi.staging.officine-evoluzione.v1';
 let prev={}; try{prev=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const blank=()=>({stage:'empty',job:0,due:0});
 const fresh=()=>({balance:40,last:'support',support:blank(),mother:blank()});
@@ -614,7 +942,88 @@ const params=new URLSearchParams(location.search);
 let id=Object.hasOwn(CITY,params.get('c'))?params.get('c'):Object.hasOwn(CITY,prev.id)?prev.id:'fuoco';
 let active='support',picked=0,expanded=false,signature='',gesture=null,noteTimer=0,swipedAt=0,resetUntil=0;
 const C=()=>CITY[id],D=()=>data[id],clock=()=>Date.now();
-function jobs(k){return k==='support'?[{label:C().support,price:5,ms:10000},{label:'Evoluzione di rarità',price:8,ms:14000}]:[{label:C().mother,price:8,ms:14000},{label:id==='fulmine'?'Modulo Recupero Strategico':'Verifica cablaggi di bordo',price:7,ms:12000},{label:'Evoluzione di rarità',price:10,ms:17000}];}
+const evolutionDefault={"fulmine":["N00","support-model-n00"],"fuoco":["C01","support-model-c01"],"acqua":["C02","support-model-c02"],"ombra":["C03","support-model-c03"],"metallo":["R01","support-model-r01"],"ghiaccio":["E01","support-model-e01"],"vento":["E02","support-model-c04"],"luce":["L01","support-model-l01"],"terra":["L03","support-model-l03"],"gravita":["L-GRAVITY","support-model-l02"]};
+const evolutionArt={"mother":{"N00":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/voltillery/common-front.png","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/voltillery/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/voltillery/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/voltillery/legendary-front.png"},"C01":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/lince-solare/common-front.png","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/lince-solare/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/lince-solare/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/lince-solare/legendary-front.png"},"C02":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vespa-di-vetro/common-front.png","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vespa-di-vetro/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vespa-di-vetro/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vespa-di-vetro/legendary-front.png"},"C03":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/corvo-a-impulsi/common-front.png","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/corvo-a-impulsi/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/corvo-a-impulsi/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/corvo-a-impulsi/legendary-front.png"},"R01":{"Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/falco-binario/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/falco-binario/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/falco-binario/legendary-front.png"},"R02":{"Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/manta-ionica/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/manta-ionica/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/manta-ionica/legendary-front.png"},"R04":{"Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/squalo-del-vuoto/rare-front.png","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/squalo-del-vuoto/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/squalo-del-vuoto/legendary-front.png"},"E01":{"Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/nefelarca/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/nefelarca/legendary-front.png"},"E02":{"Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vortiluce/epic-front.png","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/vortiluce/legendary-front.png"},"L01":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/eclisse-reale/legendary-front.png"},"L03":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/titano-ossidiana/legendary-front.png"},"L04":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/mother-machines/arca-astrale/legendary-front.png"}},"support":{"support-model-n00":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/risanestro/common-front.webp","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/risanestro/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/risanestro/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/risanestro/legendary-front.webp"},"support-model-c01":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/eliovetro/common-front.webp","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/eliovetro/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/eliovetro/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/eliovetro/legendary-front.webp"},"support-model-c02":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/prisma-silente/common-front.webp","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/prisma-silente/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/prisma-silente/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/prisma-silente/legendary-front.webp"},"support-model-c03":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/cartasonda/common-front.webp","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/cartasonda/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/cartasonda/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/cartasonda/legendary-front.webp"},"support-model-c04":{"Comune":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/terrainbreaker-scythe/common-front.webp","Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/terrainbreaker-scythe/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/terrainbreaker-scythe/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/terrainbreaker-scythe/legendary-front.webp"},"support-model-r01":{"Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/binaria/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/binaria/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/binaria/legendary-front.webp"},"support-model-r02":{"Rara":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/ion-relay/rare-front.webp","Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/ion-relay/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/ion-relay/legendary-front.webp"},"support-model-e01":{"Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/nebula-shield/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/nebula-shield/legendary-front.webp"},"support-model-e03":{"Epica":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/energy-phoenix/epic-front.webp","Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/energy-phoenix/legendary-front.webp"},"support-model-l01":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/sacrificial-eclipse/legendary-front.webp"},"support-model-l02":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/gravity-thorn/legendary-front.webp"},"support-model-l03":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/storm-titan/legendary-front.webp"},"support-model-l04":{"Leggendaria":"https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c59e10052617d453937b7dec55c68d1fe52503a9/public/assets/support-machines/capacitor-ark/legendary-front.webp"}}};
+const approvedCosts={"mother":{"Rara":12,"Epica":24,"Leggendaria":45},"support":{"Rara":8,"Epica":18,"Leggendaria":32}};
+const APPROVED_MACHINE_EVOLUTION_MINUTES={"Rara":180,"Epica":360,"Leggendaria":720};
+const MACHINE_EVOLUTION_NEXT={Comune:"Rara",Rara:"Epica",Epica:"Leggendaria"};
+function startApprovedMachineEvolution(from,to,now=Date.now()){
+ if(!Object.hasOwn(MACHINE_EVOLUTION_NEXT,from)||MACHINE_EVOLUTION_NEXT[from]!==to||!Number.isSafeInteger(now)||now<0)return null;
+ const readyAt=now+APPROVED_MACHINE_EVOLUTION_MINUTES[to]*60000;
+ return Number.isSafeInteger(readyAt)?{from,to,startedAt:now,readyAt}:null;
+}
+function evolutionOptions(side){
+ if(window.__eclissiStageStorage!==true)return [];
+ const mother=side==='mother', field=mother?'shipId':'supportId', storageKey=mother?'eclissi_ship_collection':'eclissi_support_collection_v1';
+ let rows=[];try{const state=JSON.parse(localStorage.getItem(storageKey));rows=state?.[mother?'cards':'owned'];}catch{}
+ if(!Array.isArray(rows))return [];
+ const options=[];
+ for(const card of workshopChoices(side)){
+  const model=card.modelKey==='original'?evolutionDefault[id]?.[mother?0:1]:card.modelKey;
+  const fronts=evolutionArt[side]?.[model];
+  if(!fronts)continue;
+  for(const [from,to] of Object.entries(MACHINE_EVOLUTION_NEXT)){
+   const owned=rows.find(x=>x?.[field]===model&&x.rarita===from&&!x.evolution);
+   if(!owned||!fronts[from]||!fronts[to])continue;
+   const originalNative=Object.keys(fronts)[0];
+   options.push({...card,testChoice:card.modelKey+'|'+from,instanceId:owned.instanceId,model,from,to,fromArt:card.modelKey==='original'&&originalNative===from?card.art:fronts[from],toArt:fronts[to],officialAlternate:card.officialAlternate||from!==originalNative,price:approvedCosts[side][to],nativeMinutes:APPROVED_MACHINE_EVOLUTION_MINUTES[to],ms:({Rara:12000,Epica:16000,Leggendaria:20000})[to]});
+  }
+ }
+ return options;
+}
+function evolutionSelected(side){
+ const b=D()[side], choices=evolutionOptions(side);
+ if(b.stage!=='empty'&&b.selection)return b.selection;
+ return choices.find(c=>c.testChoice===D().models?.[side])||choices[0]||null;
+}
+function workshopEvolutionReveal(side,job){
+ const e=job?.evolution, s=job?.selection;
+ if(!e||!s||job.revealSeen||job.side!==side||phase(job,clock())!=='ready'||MACHINE_EVOLUTION_NEXT[e.from]!==e.to)return null;
+ return {fromArt:s.fromArt,toArt:s.toArt,fromLabel:e.from,toLabel:e.to};
+}
+function rarityMachine(side){
+ const current=C().machines[side], b=D()[side], s=evolutionSelected(side);
+ if(!s)return current;
+ const done=phase(b,clock())==='ready'&&b.revealSeen===true;
+ return {...s,art:done?s.toArt:s.fromArt,name:s.name+' · '+(done?s.to:s.from),officialAlternate:done||s.officialAlternate};
+}
+function selectWorkshopEvolution(side){
+ const opts=evolutionOptions(side);if(!opts.length)return null;
+ const select=document.createElement('select');
+ select.dataset.machineChoice=side;
+ select.setAttribute('aria-label',side==='mother'?'Scegli una Madre e la rarità di partenza':'Scegli un Supporto e la rarità di partenza');
+ for(const row of opts){
+  const o=document.createElement('option');o.value=row.testChoice;o.textContent=row.name+' · '+row.from+' → '+row.to;select.append(o);
+ }
+ select.value=evolutionSelected(side)?.testChoice||'';
+ select.onchange=()=>{
+  if(D()[side].stage!=='empty'||!evolutionOptions(side).some(o=>o.testChoice===select.value))return;
+  D().models={...D().models,[side]:select.value};save();draw(true);
+  $('controls').querySelector?.('select')?.focus({preventScroll:true});
+ };
+ return select;
+}
+function evolutionJobs(k){
+ const s=evolutionSelected(k);
+ return [{label:'Evoluzione di rarità'+(s?' · '+s.from+' → '+s.to:''),price:s?.price??0,ms:s?.ms??12000}];
+}
+function evolutionAction(x){
+ const k=active,t=clock(),d=D(),b=d[k],p=phase(b,t),s=evolutionSelected(k);
+ if(x==='deposit'&&p==='empty'&&s){
+  d[k]={...blank(),stage:'docked',model:s.modelKey,selection:s};note('Macchina sulla pedana.');
+ }else if(x==='start'&&p==='docked'&&s){
+  const live=evolutionOptions(k).find(o=>o.testChoice===s.testChoice&&o.instanceId===s.instanceId);
+  if(!live){note('La copia di partenza non è più disponibile. Ritira la macchina e scegline un’altra.');return;}
+  const official=startApprovedMachineEvolution(s.from,s.to,t);if(!official)return;
+  d[k]={...b,stage:'working',job:0,side:k,due:t+s.ms,revealSeen:false,
+   evolution:{model:s.model,from:s.from,to:s.to,startedAt:t,readyAt:t+s.ms,nativeReadyAt:official.readyAt}};
+  unlockAudio();note('Evoluzione avviata.');
+ }else if((x==='collect'&&p==='ready'&&b.revealSeen===true)||(x==='remove'&&p==='docked')){
+  d[k]=blank();expanded=false;note(x==='collect'?'Evoluzione provata. La collezione di collaudo non è stata modificata.':'Macchina ritirata.');
+ }else return;
+ save();draw(true);
+}
+function jobs(k){return evolutionJobs(k);}
 const phase=(job,t)=>job.stage==='working'&&t>=job.due?'ready':job.stage;
 
 const workshopExtraArtwork="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/670afd7da63172e978d949e2efce75ba16313506/public/assets/";
@@ -625,7 +1034,8 @@ function workshopChoices(side){
  return [{...current,modelKey:'original'},...(workshopAlternates[id]?.[side]||[]).map(([modelKey,name,rarity,file])=>
   ({modelKey,name,rarity,art:workshopExtraArtwork+file,locked:false,officialAlternate:true}))];
 }
-function machine(side){
+function machine(side){return rarityMachine(side);}
+function previousWorkshopMachine(side){
  const d=D(), model=d[side]?.stage==='empty'?d.models?.[side]:d[side]?.model;
  const options=workshopChoices(side);
  return options.find(row=>row.modelKey===model)||options[0]||C().machines[side];
@@ -703,6 +1113,8 @@ function mountReadyCity(k){
   cell.querySelector('.local-fx').innerHTML=C().effects[side];
   m.querySelector('.local-model-fx').innerHTML=C().modelsFx?.[side]||'';
   mountPhysicalFixture(cell,m,side,id);
+  if(id==='fulmine')cell.querySelector('.workshop-room').src=new URL('./fulmine-pedana.webp',location.href);
+
  }
  for(const b of $('choose-city').children)b.setAttribute('aria-current',String(b.dataset.city===k));
  $('category-note').textContent=C().hint;
@@ -710,16 +1122,7 @@ function mountReadyCity(k){
  if($('chooser').open){chooserFrom=$('building');$('chooser').close()}
  
 }
-function action(x){
- const k=active,t=clock(),d=D(),bay=d[k],p=phase(bay,t),j=jobs(k)[picked];
- if(machine(k)?.locked)return;
- if(x==='deposit'&&p==='empty'){d[k]={...blank(),stage:'docked',model:machine(k).modelKey||'original'};note('Macchina sulla pedana.');}
- else if(x==='start'&&p==='docked'&&j){
-  d[k]={stage:'working',job:picked,due:t+j.ms,model:bay.model||machine(k).modelKey||'original'};unlockAudio();note('Lavoro avviato.');
- }else if(x==='collect'&&p==='ready'||x==='remove'&&p==='docked'){d[k]=blank();expanded=false;note('Macchina ritirata.');}
- else return;
- save();draw(true);
-}
+function action(x){return evolutionAction(x);}
 function make(label,fn){
  const b=document.createElement('button');b.type='button';b.className='jade-key';b.textContent=label;b.onclick=fn;return b;
 }
@@ -732,7 +1135,7 @@ function draw(force=false){
   $('track').style.setProperty('--position',active==='support'?'0%':'-100%');
   $('supportTab').hidden=active==='support';$('motherTab').hidden=active==='mother';
   $('bayLabel').textContent=cfg.title+' · '+(active==='support'?'Supporto':'Madre');
-  $('balance').textContent='∞ crediti di collaudo';
+  $('balance').textContent='∞ minerale · collaudo';
   $('name').textContent=main?.locked?main.name:p==='empty'?'Postazione libera':main.name;
   for(const k of ['support','mother']){
    const b=d[k],state=phase(b,t),card=machine(k),cell=$(k+'Cell'),m=$(k+'Machine'),empty=state==='empty';
@@ -754,21 +1157,18 @@ function draw(force=false){
   $('controls').replaceChildren();$('progress').hidden=p!=='working';$('description').textContent='';
   const c=$('controls'),description=$('description');
   if(main?.locked)description.textContent='Modello ufficiale non disponibile in questa prova. Prova gli effetti dalla postazione Supporto.';
-  else if(expanded&&p==='empty'){description.textContent='Scegli la macchina da lasciare.';const modelChoice=workshopChooseMachine(active,main);if(modelChoice)c.append(modelChoice);c.append(make('Posiziona '+main.name,()=>action('deposit')));}
+  else if(expanded&&p==='empty'){const modelChoice=selectWorkshopEvolution(active);description.textContent=modelChoice?'Scegli la macchina e la rarità di partenza.':'Nessuna ulteriore evoluzione disponibile per le macchine di questa postazione.';if(modelChoice)c.append(modelChoice,make('Posiziona '+main.name,()=>action('deposit')));}
   else if(expanded&&p==='docked'){
-   const sel=document.createElement('select');sel.setAttribute('aria-label','Scegli il lavoro');
-   jobs(active).forEach((j,i)=>{const a=document.createElement('option');a.value=i;a.textContent=j.label;sel.append(a)});
-   sel.value=picked;
-   const go=make('Avvia',()=>action('start'));
-   const up=()=>{const j=jobs(active)[picked];go.disabled=false;description.textContent=j.price+' crediti · '+j.ms/1000+' s di prova'};
-   sel.onchange=()=>{picked=Number(sel.value);up()};up();c.append(sel,go,make('Riprendi',()=>action('remove')));
+   const s=evolutionSelected(active);if(s){const go=make('Avvia evoluzione',()=>action('start'));description.textContent=s.from+' → '+s.to+' · '+s.price+' minerale · '+s.nativeMinutes/60+' h (prova '+s.ms/1000+' s). La collezione completa resta invariata.';c.append(go);}c.append(make('Riprendi',()=>action('remove')));
   }else if(p==='ready'){
-   description.textContent='Pronta per il ritiro';if(expanded)c.append(make('Ritira '+main.name,()=>action('collect')));
+   description.textContent=job.revealSeen?'Evoluta · pronta per il ritiro':'Evoluzione terminata';if(expanded&&job.revealSeen)c.append(make('Ritira '+main.name,()=>action('collect')));
   }
  }
  if(p==='working'){
   const j=jobs(active)[job.job],ms=Math.max(0,job.due-t);$('description').textContent=j.label+' · '+Math.ceil(ms/1000)+' s';$('progress').value=1-ms/j.ms;
  }
+ syncFulmineMechanics(id,$(active+'Cell'),active,$(active+'Machine'),p,job.due,jobs(active)[job.job]?.ms);
+ finishWorkshopEvolution(active,job,p);
  syncAudio(p,job,t);
 }
 $('supportTab').onclick=()=>place('support');$('motherTab').onclick=()=>place('mother');
