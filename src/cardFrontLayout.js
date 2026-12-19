@@ -11,13 +11,20 @@ const slots={
  effect:[325,825,584,26,0],exception:[325,855,584,26,0],
  cost:[248,896,135,21,0],duration:[402,896,135,21,0],rarity:[325,943,526,29,47]
 };
+// Extended effect text keeps the same hand layout and illustration.
+const extendedSlots={
+ ...slots,primary:[325,669,560,42,91],
+ effect:[325,717,600,25,0],exception:[325,749,600,25,0],
+ extra:[325,787,600,25,0],bonus:[325,819,604,25,0],remain:[325,851,600,25,0]
+};
 export function cardFrontLayout(fields,mini=false){
  const content={
   category:fields.category,title:fields.name.toUpperCase(),primary:fields.primary,unit:fields.unit,
   effect:fields.lines?.[0],exception:fields.lines?.[1],cost:fields.cost,
+  extra:fields.lines?.[2],bonus:fields.lines?.[3],remain:fields.lines?.[4],
   duration:fields.duration,rarity:fields.rarity
  };
- return Object.entries(slots).flatMap(([slot,[x,y,width,normal,small]])=>{
+ return Object.entries(!mini&&fields.lines?.length===5?extendedSlots:slots).flatMap(([slot,[x,y,width,normal,small]])=>{
   const size=mini?small:normal,value=content[slot];
   return size&&value?[{slot,x,y,width,size,value,anchor:slot==='category'?'start':'middle'}]:[];
  });

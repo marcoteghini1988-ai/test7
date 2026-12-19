@@ -236,6 +236,9 @@ export const eighthBatch=[
 ];
 
 export const ninthBatch=[
+ {"id":"weapon-design-20261126-gravity-tenebre-infinite","element":"gravity","tier":3,"primary":"+3 / +4 HP","turns":1,
+  "it":{"name":"Amplificatore Ombriscarto","unit":"per scarto","lines":["Non attacca da solo. Giocalo solo al 3° turno","del tuo Generatore di Oscurità Gravitazionale.","Danni extra al colpo per carta nei due scarti","+3 HP se il Generatore è Epico, +4 se Leggendario.","Le carte restano negli scarti."],"cost":"0 Energia"},
+  "en":{"name":"Ombriscarto Amplifier","unit":"per discard","lines":["No solo attack. Play only on turn 3 of","your Gravitational Darkness Generator.","For this shot, each card in both discard piles","adds 3 HP of damage if Epic or 4 if Legendary.","Cards stay in their discard piles."],"cost":"0 Energy"}},
  {"id":"weapon-design-20261126-void-inversione-vitale","element":"void","tier":1,"primary":"ATK 28 HP","turns":1,
   "it":{"name":"Disgregatore a Inversione Vitale","unit":"1 bersaglio","lines":["+20% del vantaggio in HP della","Madre nemica. Bonus max 40 HP."],"cost":"0 Energia"},
   "en":{"name":"Vital Inversion Disruptor","unit":"1 target","lines":["+20% of the enemy Mother’s HP","lead. Bonus capped at 40 HP."],"cost":"0 Energy"}},

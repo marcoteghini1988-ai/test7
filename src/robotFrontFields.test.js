@@ -151,10 +151,10 @@ const eighthIds=[
 ];
 const fifthIds=fifthBatch.map(([id])=>id);
 
-test('La base comune accetta soltanto le 228 varianti approvate',()=>{
- const ids=[...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+test('La base comune accetta soltanto le 229 varianti approvate',()=>{
+ const ids=['weapon-design-20261126-gravity-tenebre-infinite',...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(catalog).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,228);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,229);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
@@ -321,7 +321,7 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
  const ids=Object.keys(catalog).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,228);
+ assert.equal(ids.length,229);
  for(const id of ids){
   for(const text of [card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed,
     ...['it','en'].flatMap(locale=>{
@@ -392,8 +392,22 @@ test('Ottavo lotto · 28 fronti approvati, dati del catalogo e testi localizzati
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'262556460c70cea4f1a8bad0a1b335835a826030dbba048efc05292565b36c05');
 });
 
-test('Nono lotto · solo le 24 edizioni approvate, Ombriscarto resta sul fronte storico',()=>{
- assert.equal(fullBleedArt('weapon-design-20261126-gravity-tenebre-infinite'),null);
+test('Ombriscarto · fronte esteso e miniatura IT/EN',()=>{
+ const id='weapon-design-20261126-gravity-tenebre-infinite';
+ const path=fullBleedArt(id);
+ assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/ninth/'+id+'.webp');
+ assert.equal(cardPreviewFacePath(id),path);
+ assert.equal(createHash('sha256').update(readFileSync('public'+path)).digest('hex'),'9be4dc8d795c1d1f590c85210938f23c850f3e0fb3a7f1427955740eb65edbc4');
+ for(const locale of ['it','en']){
+  const f=fullBleedFields(id,locale);
+  assert.equal(f.primary,'+3 / +4 HP');
+  assert.equal(f.lines.length,5);
+  assert.ok(f.lines.every(line=>localizedCardText(card(id),locale).description.includes(line)));
+  assert.deepEqual(cardFrontLayout(f).filter(t=>f.lines.includes(t.value)).map(t=>t.y),[717,749,787,819,851]);
+  assert.equal(cardFrontLayout(f,true).find(t=>t.slot==='primary').y,777);
+ }
+});
+test('Nono lotto · le prime 24 edizioni restano invariate',()=>{
  assert.equal(ninthIds.length,24);
  const rows=ninthIds.map(id=>{
   const path=fullBleedArt(id);
