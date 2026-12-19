@@ -440,6 +440,9 @@ footer{position:absolute;z-index:3;inset:auto 0 0;padding:16px 16px max(12px,env
 #inside .bay-cell[data-dock-mode=hover] .bay-machine[data-empty=false] img{animation:physical-hover 7s ease-in-out infinite alternate}
 @keyframes physical-hover{from{transform:translateY(-1px)}to{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){#inside .bay-cell[data-dock-mode=hover] .bay-machine[data-empty=false] img{animation:none}}
+
+#inside .bay-dock [data-machine-choice]{pointer-events:auto;min-height:44px;max-width:100%;padding:5px 10px}
+#inside .bay-cell[data-alternate-model=true][data-dock-mode] .bay-machine[data-empty=false]{top:var(--machine-y);transform:translate(-50%,-88%);width:min(var(--machine-w),52%)}
 </style><style>.fx-fuoco-termico{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s ease}
 .bay-cell[data-energized=true] .fx-fuoco-termico{opacity:1}
 .fx-fuoco-termico path{fill:none;stroke:#ffb75e;stroke-linecap:round;stroke-linejoin:round}
@@ -613,7 +616,51 @@ let active='support',picked=0,expanded=false,signature='',gesture=null,noteTimer
 const C=()=>CITY[id],D=()=>data[id],clock=()=>Date.now();
 function jobs(k){return k==='support'?[{label:C().support,price:5,ms:10000},{label:'Evoluzione di rarità',price:8,ms:14000}]:[{label:C().mother,price:8,ms:14000},{label:id==='fulmine'?'Modulo Recupero Strategico':'Verifica cablaggi di bordo',price:7,ms:12000},{label:'Evoluzione di rarità',price:10,ms:17000}];}
 const phase=(job,t)=>job.stage==='working'&&t>=job.due?'ready':job.stage;
-const machine=k=>C().machines[k];
+
+const workshopExtraArtwork="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/670afd7da63172e978d949e2efce75ba16313506/public/assets/";
+const workshopAlternates={"fulmine":{"mother":[["R02","Manta Ionica","Rara","mother-machines/manta-ionica/rare-front.png"]],"support":[["support-model-r02","Relè Ionico","Rara","support-machines/ion-relay/rare-front.webp"]]},"acqua":{"mother":[["L04","Arca Astrale","Leggendaria","mother-machines/arca-astrale/legendary-front.png"]],"support":[["support-model-l04","Arca Condensatrice","Leggendaria","support-machines/capacitor-ark/legendary-front.webp"]]},"ombra":{"mother":[["R04","Squalo del Vuoto","Rara","mother-machines/squalo-del-vuoto/rare-front.png"]]},"fuoco":{"support":[["support-model-e03","Fenice Energetica","Epica","support-machines/energy-phoenix/epic-front.webp"]]}};
+function workshopChoices(side){
+ const current=C().machines[side];
+ if(!current||current.locked)return [];
+ return [{...current,modelKey:'original'},...(workshopAlternates[id]?.[side]||[]).map(([modelKey,name,rarity,file])=>
+  ({modelKey,name,rarity,art:workshopExtraArtwork+file,locked:false,officialAlternate:true}))];
+}
+function machine(side){
+ const d=D(), model=d[side]?.stage==='empty'?d.models?.[side]:d[side]?.model;
+ const options=workshopChoices(side);
+ return options.find(row=>row.modelKey===model)||options[0]||C().machines[side];
+}
+function rememberedModel(side,model){
+ if(D()[side].stage!=='empty'||!workshopChoices(side).some(row=>row.modelKey===model))return;
+ D().models={...D().models,[side]:model};save();draw(true);
+ $('controls').querySelector?.('select')?.focus({preventScroll:true});
+}
+function workshopChooseMachine(side,main){
+ const options=workshopChoices(side);
+ if(options.length<=1)return null;
+ const sel=document.createElement('select');
+ sel.dataset.machineChoice=side;
+ sel.setAttribute('aria-label',side==='mother'?'Scegli macchina Madre':'Scegli macchina Supporto');
+ for(const card of options){
+  const o=document.createElement('option');o.value=card.modelKey;o.textContent=card.name+(card.rarity?' · '+card.rarity:'');sel.append(o);
+ }
+ sel.value=main.modelKey||'original';sel.onchange=()=>rememberedModel(side,sel.value);
+ return sel;
+}
+function refreshWorkshopModel(side,cell,button,card){
+ const image=button.querySelector('img');
+ if(card?.art&&image.getAttribute('src')!==card.art){image.referrerPolicy='no-referrer';image.src=card.art;}
+ if(!card?.art&&image.getAttribute('src'))image.removeAttribute('src');
+ // Fulmine's authored discharge points were calibrated for Voltillery and
+ // Velo only. Alternate machines retain the full room FX/audio instead.
+ const effect=card?.officialAlternate?'':C().modelsFx?.[side]||'';
+ const fx=button.querySelector('.local-model-fx');
+ if(fx.dataset.model!==String(card?.modelKey||'original')){
+  fx.dataset.model=String(card?.modelKey||'original');fx.innerHTML=effect;
+ }
+ cell.dataset.alternateModel=String(!!card?.officialAlternate);
+}
+
 const note=t=>{clearTimeout(noteTimer);$('notice').textContent=t;noteTimer=setTimeout(()=>$('notice').textContent='',2500)};
 function place(k){if(!inside||k===active)return;active=k;D().last=k;expanded=false;picked=0;save();draw(true);}
 
@@ -666,9 +713,9 @@ function mountReadyCity(k){
 function action(x){
  const k=active,t=clock(),d=D(),bay=d[k],p=phase(bay,t),j=jobs(k)[picked];
  if(machine(k)?.locked)return;
- if(x==='deposit'&&p==='empty'){d[k]={...blank(),stage:'docked'};note('Macchina sulla pedana.');}
+ if(x==='deposit'&&p==='empty'){d[k]={...blank(),stage:'docked',model:machine(k).modelKey||'original'};note('Macchina sulla pedana.');}
  else if(x==='start'&&p==='docked'&&j){
-  d[k]={stage:'working',job:picked,due:t+j.ms};unlockAudio();note('Lavoro avviato.');
+  d[k]={stage:'working',job:picked,due:t+j.ms,model:bay.model||machine(k).modelKey||'original'};unlockAudio();note('Lavoro avviato.');
  }else if(x==='collect'&&p==='ready'||x==='remove'&&p==='docked'){d[k]=blank();expanded=false;note('Macchina ritirata.');}
  else return;
  save();draw(true);
@@ -701,12 +748,13 @@ function draw(force=false){
    const channel=k==='support'?'Supporto':'Madre';
    m.setAttribute('aria-label',card?.locked?'Postazione Madre non disponibile':empty?'Usa la postazione '+channel:card.name+' sulla piattaforma');
    const label=m.querySelector('span');label.textContent=card?.locked?'—':'＋';label.hidden=!empty;
+   refreshWorkshopModel(k,cell,m,card);
    m.querySelector('img').hidden=empty||!card.art;
   }
   $('controls').replaceChildren();$('progress').hidden=p!=='working';$('description').textContent='';
   const c=$('controls'),description=$('description');
   if(main?.locked)description.textContent='Modello ufficiale non disponibile in questa prova. Prova gli effetti dalla postazione Supporto.';
-  else if(expanded&&p==='empty'){description.textContent='Scegli la macchina da lasciare.';c.append(make('Posiziona '+main.name,()=>action('deposit')));}
+  else if(expanded&&p==='empty'){description.textContent='Scegli la macchina da lasciare.';const modelChoice=workshopChooseMachine(active,main);if(modelChoice)c.append(modelChoice);c.append(make('Posiziona '+main.name,()=>action('deposit')));}
   else if(expanded&&p==='docked'){
    const sel=document.createElement('select');sel.setAttribute('aria-label','Scegli il lavoro');
    jobs(active).forEach((j,i)=>{const a=document.createElement('option');a.value=i;a.textContent=j.label;sel.append(a)});
