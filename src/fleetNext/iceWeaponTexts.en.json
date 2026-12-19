@@ -265,7 +265,7 @@
   },
   "weapon-confirmed-cryogenic-obice-polare": {
     "name": "Polar Fragment Howitzer",
-    "description": "Deals 7 nominal HP to each active enemy ship, mother and supports, with one hit per target. Defenses apply.",
+    "description": "Deals 7 nominal HP to each active enemy machine, mother and supports, with one hit per target. Defenses apply.",
     "values": [
       "POLAR FRAGMENT",
       "HOWITZER",
@@ -276,20 +276,20 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "7",
-      "HP / SHIP",
-      "ALL ACTIVE ENEMY SHIPS",
-      "ONE HIT PER SHIP",
+      "HP / MACHINE",
+      "ALL ACTIVE ENEMY MACHINES",
+      "ONE HIT PER MACHINE",
       "MOTHER PLUS SUPPORTS",
       "DEFENSES APPLY",
-      "ACTIVE SHIPS",
-      "1 / SHIP"
+      "ACTIVE MACHINES",
+      "1 / MACHINE"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-r": {
     "name": "Polar Fragment Howitzer",
-    "description": "Deals 18 nominal HP to each active enemy ship, mother and supports, with one hit per target. Defenses apply.",
+    "description": "Deals 18 nominal HP to each active enemy machine, mother and supports, with one hit per target. Defenses apply.",
     "values": [
       "POLAR FRAGMENT",
       "HOWITZER",
@@ -300,20 +300,20 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "18",
-      "HP / SHIP",
-      "ALL ACTIVE ENEMY SHIPS",
-      "ONE HIT PER SHIP",
+      "HP / MACHINE",
+      "ALL ACTIVE ENEMY MACHINES",
+      "ONE HIT PER MACHINE",
       "MOTHER PLUS SUPPORTS",
       "DEFENSES APPLY",
-      "ACTIVE SHIPS",
-      "1 / SHIP"
+      "ACTIVE MACHINES",
+      "1 / MACHINE"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-e": {
     "name": "Polar Fragment Howitzer",
-    "description": "Deals 44 nominal HP to each active enemy ship, mother and supports, with one hit per target. Defenses apply.",
+    "description": "Deals 44 nominal HP to each active enemy machine, mother and supports, with one hit per target. Defenses apply.",
     "values": [
       "POLAR FRAGMENT",
       "HOWITZER",
@@ -324,20 +324,20 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "44",
-      "HP / SHIP",
-      "ALL ACTIVE ENEMY SHIPS",
-      "ONE HIT PER SHIP",
+      "HP / MACHINE",
+      "ALL ACTIVE ENEMY MACHINES",
+      "ONE HIT PER MACHINE",
       "MOTHER PLUS SUPPORTS",
       "DEFENSES APPLY",
-      "ACTIVE SHIPS",
-      "1 / SHIP"
+      "ACTIVE MACHINES",
+      "1 / MACHINE"
     ]
   },
   "weapon-confirmed-cryogenic-obice-polare-rarity-l": {
     "name": "Polar Fragment Howitzer",
-    "description": "Deals 61 nominal HP to each active enemy ship, mother and supports, with one hit per target. Defenses apply.",
+    "description": "Deals 61 nominal HP to each active enemy machine, mother and supports, with one hit per target. Defenses apply.",
     "values": [
       "POLAR FRAGMENT",
       "HOWITZER",
@@ -348,15 +348,15 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "61",
-      "HP / SHIP",
-      "ALL ACTIVE ENEMY SHIPS",
-      "ONE HIT PER SHIP",
+      "HP / MACHINE",
+      "ALL ACTIVE ENEMY MACHINES",
+      "ONE HIT PER MACHINE",
       "MOTHER PLUS SUPPORTS",
       "DEFENSES APPLY",
-      "ACTIVE SHIPS",
-      "1 / SHIP"
+      "ACTIVE MACHINES",
+      "1 / MACHINE"
     ]
   },
   "weapon-confirmed-cryogenic-scarica-brina": {
@@ -619,7 +619,7 @@
       "DISTRIBUTE BETWEEN",
       "MOTHER AND SUPPORTS",
       "DEFENSES APPLY",
-      "UP TO 3 SHIPS",
+      "UP TO 3 MACHINES",
       "3 DARTS"
     ]
   },
@@ -643,7 +643,7 @@
       "DISTRIBUTE BETWEEN",
       "MOTHER AND SUPPORTS",
       "DEFENSES APPLY",
-      "UP TO 3 SHIPS",
+      "UP TO 3 MACHINES",
       "3 DARTS"
     ]
   },
@@ -667,7 +667,7 @@
       "DISTRIBUTE BETWEEN",
       "MOTHER AND SUPPORTS",
       "DEFENSES APPLY",
-      "UP TO 3 SHIPS",
+      "UP TO 3 MACHINES",
       "3 DARTS"
     ]
   },
@@ -691,7 +691,7 @@
       "DISTRIBUTE BETWEEN",
       "MOTHER AND SUPPORTS",
       "DEFENSES APPLY",
-      "UP TO 3 SHIPS",
+      "UP TO 3 MACHINES",
       "3 DARTS"
     ]
   },

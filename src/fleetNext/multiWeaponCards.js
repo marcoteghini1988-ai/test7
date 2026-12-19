@@ -59,7 +59,7 @@ export const MULTI_WEAPON_CARDS=Object.freeze(DESIGNS.map(s=>{
  const detail=s.mode==='base-shot'?'un colpo da '+s.baseDamage+' HP':
   s.mode==='double-shot'?'due colpi distinti da '+s.baseDamage+' HP ciascuno':
   s.mode==='repeat-shot'?'un colpo da '+s.baseDamage+' HP per due tuoi turni':
-  s.mode==='sweep-shot'?'un colpo da '+s.baseDamage+' HP a ciascuna nave nemica':
+  s.mode==='sweep-shot'?'un colpo da '+s.baseDamage+' HP a ciascuna macchina nemica':
   'un colpo da '+s.baseDamage+' HP, più fino a '+s.maxExtraShots+' colpi da '+s.extraDamage+' HP con altrettante Carte Energia '+elem.name+' fisiche nella pila, senza consumarle';
  return calibratedWeaponCard(Object.freeze({id:s.id,name:s.name,nome:s.name,
   categoria:'Supporto',category:'Robot Attack',sottotipo:'Robot Attack',

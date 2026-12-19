@@ -16,7 +16,7 @@ const families=[
  ['weapon-confirmed-plasma-nucleo',[17,43,102,144],'',''],
  ['weapon-new-cryogenic-03',[11,28,66,93],'MADRE','MOTHER'],
  ['weapon-confirmed-cryogenic-pistoni',[11,28,66,93],'PER TURNO','PER TURN'],
- ['weapon-confirmed-cryogenic-obice-polare',[7,18,44,61],'PER NAVE','PER SHIP']
+ ['weapon-confirmed-cryogenic-obice-polare',[7,18,44,61],'PER MACCHINA','PER MACHINE']
 ];
 const suffixes=['','-rarity-r','-rarity-e','-rarity-l'];
 
@@ -78,7 +78,7 @@ for(const [stem,values,it,en] of families)for(const [tier,suffix] of suffixes.en
   const r=resolvePreparedFleetTurn(b,'A',{cards:[0],pass:true,targetKind:'part',targetId:'weapons',partId:'weapons'},b.turnStartedAtMs+1000);
   assert.ok(r.ok,r.reason);
   const shots=fleetWeaponProjectiles(r.events).filter(s=>s.cardId===id);
-  const targets=en==='PER SHIP'?['escort','escort','part']:en==='MOTHER'?['part']:['escort'];
+  const targets=en==='PER MACHINE'?['escort','escort','part']:en==='MOTHER'?['part']:['escort'];
   assert.deepEqual(shots.map(s=>s.targetKind),targets);
   if(en==='MOTHER')assert.equal(r.battle.sides.B.cryoCrystal?.polarity,'positive');
  });
@@ -207,5 +207,17 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
   if(profile.pattern==='spread')assert.deepEqual(shots.map(s=>s.targetKind),['escort','escort','part']);
   if(profile.pattern==='weapon-slot-freeze')assert.ok(r.events.some(e=>e.kind==='weapon-slot-frozen'&&e.machineSlot===1));
   if(profile.pattern==='ion-probe')assert.ok(r.events.some(e=>e.probeMarkAfter));
+ }
+});
+
+test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
+ const ids=Object.keys(print).filter(id=>fullBleedArt(id));
+ assert.equal(ids.length,128);
+ for(const id of ids){
+  for(const text of [card(id).effectProposed,print[id].effectProposed,
+    ...['it','en'].flatMap(locale=>{
+     const face=localizedCardText(card(id),locale);
+     return [face.name,face.unit,...face.lines,face.description];
+    })])assert.doesNotMatch(text||'',/\b(?:nav[ei]|navicell[ae]|ships?)\b/i,id);
  }
 });

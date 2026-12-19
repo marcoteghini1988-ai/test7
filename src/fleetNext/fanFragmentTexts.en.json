@@ -1,7 +1,7 @@
 {
   "weapon-designed-plasma-lanciafiamme-ventaglio": {
     "name": "Fan-Shaped Flamethrower",
-    "description": "One hit dealing 7 HP to each living enemy ship, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
+    "description": "One hit dealing 7 HP to each living enemy machine, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
@@ -12,7 +12,7 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "7",
       "HP TO EACH ENEMY",
       "ONE FLEET SWEEP",
@@ -20,12 +20,12 @@
       "DEFENSES APPLY",
       "NO ENERGY COST",
       "ALL ENEMIES",
-      "1 / SHIP"
+      "1 / MACHINE"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-r": {
     "name": "Fan-Shaped Flamethrower",
-    "description": "One hit dealing 17 HP to each living enemy ship, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
+    "description": "One hit dealing 17 HP to each living enemy machine, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
@@ -36,7 +36,7 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "17",
       "HP TO EACH ENEMY",
       "ONE FLEET SWEEP",
@@ -44,12 +44,12 @@
       "DEFENSES APPLY",
       "NO ENERGY COST",
       "ALL ENEMIES",
-      "1 / SHIP"
+      "1 / MACHINE"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-e": {
     "name": "Fan-Shaped Flamethrower",
-    "description": "One hit dealing 41 HP to each living enemy ship, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
+    "description": "One hit dealing 41 HP to each living enemy machine, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
@@ -60,7 +60,7 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "41",
       "HP TO EACH ENEMY",
       "ONE FLEET SWEEP",
@@ -68,12 +68,12 @@
       "DEFENSES APPLY",
       "NO ENERGY COST",
       "ALL ENEMIES",
-      "1 / SHIP"
+      "1 / MACHINE"
     ]
   },
   "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l": {
     "name": "Fan-Shaped Flamethrower",
-    "description": "One hit dealing 57 HP to each living enemy ship, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
+    "description": "One hit dealing 57 HP to each living enemy machine, including the mother. Support cover does not protect the mother. Defenses apply. No Energy cost. Lasts one turn.",
     "values": [
       "FAN-SHAPED",
       "FLAMETHROWER",
@@ -84,7 +84,7 @@
       "DURATION",
       "1",
       "TURN",
-      "DAMAGE / SHIP",
+      "DAMAGE / MACHINE",
       "57",
       "HP TO EACH ENEMY",
       "ONE FLEET SWEEP",
@@ -92,7 +92,7 @@
       "DEFENSES APPLY",
       "NO ENERGY COST",
       "ALL ENEMIES",
-      "1 / SHIP"
+      "1 / MACHINE"
     ]
   },
   "weapon-memory-plasma": {

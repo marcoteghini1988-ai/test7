@@ -50,12 +50,12 @@ export const TERRAIN_EFFECT_TEXT=Object.freeze({
  T10:'Ogni attacco colpisce un componente in più, fino a 4.'
 });
 export const SIMPLE_RULES=Object.freeze([
- 'Un colpo riuscito riduce gli HP della nave madre o di una navicella di supporto. Un colpo bloccato non attiva gli effetti.',
- 'La potenza determina il danno alle navicelle; i sabotaggi e le protezioni possono modificarlo. A potenza zero l’attacco fallisce. Si vince portando a zero gli HP della nave madre.',
- 'Le navicelle di supporto operative proteggono la madre. Le due carte Robot Attack aumentano l’attacco ma non sono bersagliabili né intercettano colpi.',
- 'Attacco diretto può aggirare le navicelle di supporto per un attacco alla barra HP della madre. Difese e Trappole continuano a funzionare.',
+ 'Un colpo riuscito riduce gli HP della macchina madre o di una macchina di supporto. Un colpo bloccato non attiva gli effetti.',
+ 'La potenza determina il danno alle macchine; i sabotaggi e le protezioni possono modificarlo. A potenza zero l’attacco fallisce. Si vince portando a zero gli HP della macchina madre.',
+ 'Le macchine di supporto operative proteggono la madre. Le due carte Robot Attack aumentano l’attacco ma non sono bersagliabili né intercettano colpi.',
+ 'Attacco diretto può aggirare le macchine di supporto per un attacco alla barra HP della madre. Difese e Trappole continuano a funzionare.',
  'Un turno avversario termina quando inizia il tuo prossimo turno. Un round comprende un turno per giocatore.',
- 'Le riparazioni non superano gli HP massimi e non ricostruiscono navicelle di supporto distrutte.',
+ 'Le riparazioni non superano gli HP massimi e non ricostruiscono macchine di supporto distrutte.',
  'I personaggi applicano il proprio effetto quando entrano e al tuo turno successivo. Poi lasciano il campo.',
  'Il Terreno scelto si risolve prima delle altre carte del turno. Se viene annullato, non entra in campo.',
  'I Terreni elementali influenzano entrambi i giocatori su ogni attacco o difesa dello stesso elemento, a ogni turno fino a sostituzione o annullamento; un solo Terreno può essere attivo.',
@@ -71,11 +71,11 @@ export const SIMPLE_RULES=Object.freeze([
  'Se hai più Trappole con lo stesso annullamento, ne scatta una sola. Le altre restano coperte.',
  'Dopo un Terreno annullato, le altre carte scelte che il Terreno rimasto impedisce tornano in mano.',
  'Il Cannone della Memoria Stellare (Fuoco) si attiva per un turno: 10 HP base, +10 per ogni tua carta Strategia negli scarti. Almeno una Energia Fuoco nei tuoi scarti raddoppia il totale una sola volta; gli scarti avversari non contano.',
- 'Le due posizioni di supporto si sbloccano avanzando nella campagna: una nave madre e fino a due carte-navicella scelte nell’Hangar indipendentemente dalla madre.',
+ 'Le due posizioni di supporto si sbloccano avanzando nella campagna: una macchina madre e fino a due carte Macchina scelte nell’Hangar indipendentemente dalla madre.',
  'I componenti interni non sono più bersagli distruttibili: carte Sabotaggio e Amplificazione ne modificano temporaneamente sincronizzazione, Armi, energia e comandi tattici.',
  'Una Carta Fusione Macchina Leggendaria nel mazzo da 40 unisce un modello L5 al supporto L5 scelto nell’Hangar. Ogni slot supporto si può fondere una sola volta.',
- 'La nave fusa conserva gli HP attuali, gli HP massimi e le ferite del supporto scelto. Acquisisce l’elemento e la passiva della nave della carta Fusione, senza sommare HP o occupare nuovi slot.',
- 'Le Carte Energia occupano una giocata. Ogni carta aggiunge da 1 a 4 cariche secondo la rarità a una pila senza limite; una sola abilità elementale per nave consuma da 1 a 4 cariche dello stesso elemento.',
+ 'La macchina fusa conserva gli HP attuali, gli HP massimi e le ferite del supporto scelto. Acquisisce l’elemento e la passiva della macchina della carta Fusione, senza sommare HP o occupare nuovi slot.',
+ 'Le Carte Energia occupano una giocata. Ogni carta aggiunge da 1 a 4 cariche secondo la rarità a una pila senza limite; una sola abilità elementale per macchina consuma da 1 a 4 cariche dello stesso elemento.',
  'Attacco ed Effetto Elementale sono alternativi: entrambi sostituiscono l’attacco normale di quel turno, e non creano un colpo aggiuntivo.'
 ]);
 export const isCharacterCard=card=>card?.kind==='character'||card?.sottotipo==='Personaggio'||/Personaggio/i.test(card?.category||'');

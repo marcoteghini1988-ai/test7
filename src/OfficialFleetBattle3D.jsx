@@ -2433,7 +2433,7 @@ export default function OfficialFleetBattle3D({
    {ended&&<div className="live-end">
     <h2>{battle.winner==='A'?'VITTORIA':battle.winner==='B'?'SCONFITTA':'PAREGGIO'}</h2>
     <p>Turni {battle.ply} · {battle.bossName||displaySector||'Duello'}</p>
-    {battle.finishReason&&<p>{battle.finishReason}</p>}
+    {battle.finishReason&&<p>{battle.finishReason.replace(/\bNave\b/g,"Macchina").replace(/\bnave\b/g,"macchina").replace(/\bnavi\b/g,"macchine")}</p>}
     {rewardSummary&&<p role="status">{rewardSummary.rewardCardId?'Carta Leggendaria ottenuta':`${rewardSummary.xp} XP · ${rewardSummary.credits} Crediti · ${rewardSummary.minerals} Minerale${rewardSummary.specialCurrency?' · '+rewardSummary.specialCurrency+' Valuta speciale':''}${rewardSummary.bonusRepairs?' · '+rewardSummary.bonusRepairs+' unità bonus':''}`}</p>}
     <button type="button" disabled={busy||rewardDone} onClick={leave}>
      {busy?'SALVATAGGIO...':'CONFERMA E TORNA'}</button>
