@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '830cbc373f9b006ae39cf5ee46ade3fc6409efa6' && github.event.head_commit.message == 'Pubblica le 29 carte Robot Attack 7 [pages-830cbc37]') ||
       (github.event.before == 'd072ceaf003d9c3af1c20dfd5664eaee5fb7b187' && github.event.head_commit.message == 'Collaudo ricevuta leggibile della quarta sala [pages-stage-quarta-ricevuta]') ||
       (github.event.before == '090fee526a7919f101d990ef5e7a588b48bf10bb' && github.event.head_commit.message == 'Collaudo quarta sala delle serrature Fulmine [pages-stage-quarta]') ||
       (github.event.before == '6cb774646a8bd3d45ddbfe85d2c0ca8654c2e302' && github.event.head_commit.message == 'Collaudo audio Centrale dalle impostazioni [pages-stage-audio-globale]') ||
