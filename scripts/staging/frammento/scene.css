@@ -1,0 +1,49 @@
+/* Local stage-only room, with the bitmap art registered to one 2:3 plane. */
+dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;background:#100d0b;color:#fce5b5;touch-action:none;isolation:isolate}
+.f1-room:not([open]){display:none}
+.f1-room::backdrop{background:#15110e}
+.f1-world{position:absolute;inset:0;container-type:size;display:grid;place-items:center;overflow:hidden;background:#181311}
+.f1-world::before{content:"";position:absolute;inset:-22px;background:url('./sala.webp') center 53%/cover no-repeat;filter:blur(19px) brightness(.53);pointer-events:none}
+.f1-plate{position:absolute;left:50%;top:0;width:66.6667cqh;height:100cqh;transform:translateX(-50%);overflow:hidden;isolation:isolate}
+.f1-sala,.f1-leaf,.f1-leafart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f1-plate img{max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.f1-fixed,.f1-object,.f1-lift{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%);margin:0}
+.f1-fixed{height:var(--h,auto);object-fit:fill;display:block}
+.f1-room button.f1-object,.f1-room button.f1-return{appearance:none;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;border-radius:0;touch-action:none;cursor:pointer}
+.f1-room button:focus-visible{outline:2px solid #fff0bf;outline-offset:3px}
+.f1-object img,.f1-pedana{display:block;width:100%;height:auto}
+.f1-pozzo{z-index:2;opacity:0}
+.f1-leaf{z-index:5;pointer-events:none;will-change:transform;transition:transform 730ms cubic-bezier(.39,.02,.28,1), opacity 380ms ease 275ms}
+.f1-leaf-sin{clip-path:polygon(50% 73%,43% 73.1%,36% 73.7%,29.5% 74.9%,24.5% 76.6%,23.9% 77.5%,25% 78.9%,30.6% 80.4%,37.4% 81.3%,44% 81.8%,50% 81.9%)}
+.f1-leaf-des{clip-path:polygon(50% 73%,57% 73.1%,64% 73.7%,70.5% 74.9%,75.5% 76.6%,76.1% 77.5%,75% 78.9%,69.4% 80.4%,62.6% 81.3%,56% 81.8%,50% 81.9%)}
+.f1-room:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .f1-pozzo{opacity:1}
+.f1-room:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .f1-leaf-sin{transform:translateX(-25%);opacity:0}
+.f1-room:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .f1-leaf-des{transform:translateX(25%);opacity:0}
+.f1-lift-crop{position:absolute;inset:0;z-index:4;clip-path:inset(0 0 17.4% 0);pointer-events:none}
+.f1-lift,.f1-room button.f1-baule{transform:translate(-50%,calc(-100% + var(--corsa,28cqh)));transition:transform 930ms cubic-bezier(.16,.71,.22,1);z-index:4}
+.f1-room button.f1-baule{z-index:5;pointer-events:auto}
+.f1-lift-crop{visibility:hidden}
+.f1-room:is([data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .f1-lift-crop{visibility:visible}
+.f1-room:is([data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) :is(.f1-lift,.f1-baule){--corsa:0px}
+.f1-aperto{position:absolute;left:0;bottom:0;opacity:0;transform-origin:center 85%;transform:translateY(3%) scaleY(.91);transition:transform 460ms cubic-bezier(.18,.75,.22,1), opacity 190ms ease}
+.f1-chiuso{transition:opacity 190ms ease, filter 240ms ease;cursor:inherit}
+.f1-room:is([data-fase=solleva],[data-fase=aperto]) .f1-chiuso{opacity:0;filter:brightness(1.09)}
+.f1-room:is([data-fase=solleva],[data-fase=aperto]) .f1-aperto{opacity:1;transform:none}
+.f1-bagliore{z-index:5;opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity 420ms ease}
+.f1-room[data-fase=solleva] .f1-bagliore{opacity:.54}
+.f1-room[data-fase=aperto] .f1-bagliore{opacity:.19}
+.f1-alloggio{z-index:6}
+.f1-frammento{z-index:8;transition:transform 170ms ease, left 210ms cubic-bezier(.18,.82,.22,1), top 210ms cubic-bezier(.18,.82,.22,1), width 220ms;filter:drop-shadow(0 5px 5px #140b00bb)}
+.f1-room[data-fase=inizio] .f1-cristallo{animation:f1-invito 3s ease-in-out infinite}
+.f1-room[data-drag=true] .f1-frammento{transition:none;cursor:grabbing}
+.f1-room[data-in-mano=true] .f1-supporto,.f1-room[data-vicino=true] .f1-supporto{filter:brightness(1.42) saturate(1.14)}
+.f1-room[data-drag=true] .f1-cristallo{animation:none}
+.f1-room[data-fase]:not([data-fase=inizio]) .f1-cristallo{filter:brightness(1.12)}
+.f1-scarica{opacity:0;z-index:9;mix-blend-mode:screen;pointer-events:none}
+.f1-room[data-fase=scarica] .f1-scarica{animation:f1-scatto 480ms ease-out both}
+@keyframes f1-invito{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%);filter:brightness(1.15)}}
+@keyframes f1-scatto{0%,24%,60%,100%{opacity:0}12%{opacity:.92}43%{opacity:.72}}
+.f1-room button.f1-return{position:absolute;z-index:12;left:max(5px,env(safe-area-inset-left));bottom:14%;display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px;touch-action:manipulation;color:inherit}
+.f1-return svg{display:block;width:31px;height:37px;border-left:2px solid #947653;filter:drop-shadow(0 1px 1px #2a211b80);pointer-events:none}
+.f1-sr{position:absolute;left:0;top:0;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.f1-room *{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0ms!important}}
