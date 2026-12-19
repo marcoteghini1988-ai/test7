@@ -1,0 +1,172 @@
+[
+  {
+    "id": "C02",
+    "rarity": "Comune",
+    "name": "Prisma Silente"
+  },
+  {
+    "id": "C03",
+    "rarity": "Comune",
+    "name": "Corvo Cartasonda"
+  },
+  {
+    "id": "C04",
+    "rarity": "Comune",
+    "name": "Falce Spezzaterreni"
+  },
+  {
+    "id": "R01",
+    "rarity": "Rara",
+    "name": "Armeria Binaria"
+  },
+  {
+    "id": "R02",
+    "rarity": "Rara",
+    "name": "Relè Ionico"
+  },
+  {
+    "id": "E01",
+    "rarity": "Epica",
+    "name": "Scudo Nebuloso"
+  },
+  {
+    "id": "E03",
+    "rarity": "Epica",
+    "name": "Fenice Energetica"
+  },
+  {
+    "id": "L01",
+    "rarity": "Leggendaria",
+    "name": "Eclisse Sacrificale"
+  },
+  {
+    "id": "N00",
+    "rarity": "Comune",
+    "name": "Velo Risanestro"
+  },
+  {
+    "id": "C03",
+    "rarity": "Rara",
+    "name": "Corvo Cartasonda"
+  },
+  {
+    "id": "C02",
+    "rarity": "Rara",
+    "name": "Prisma Silente"
+  },
+  {
+    "id": "C02",
+    "rarity": "Epica",
+    "name": "Prisma Silente"
+  },
+  {
+    "id": "C03",
+    "rarity": "Epica",
+    "name": "Corvo Cartasonda"
+  },
+  {
+    "id": "C03",
+    "rarity": "Leggendaria",
+    "name": "Corvo Cartasonda"
+  },
+  {
+    "id": "C01",
+    "rarity": "Comune",
+    "name": "Baluardo Eliovetro"
+  },
+  {
+    "id": "R02",
+    "rarity": "Epica",
+    "name": "Relè Ionico"
+  },
+  {
+    "id": "R02",
+    "rarity": "Leggendaria",
+    "name": "Relè Ionico"
+  },
+  {
+    "id": "E01",
+    "rarity": "Leggendaria",
+    "name": "Scudo Nebuloso"
+  },
+  {
+    "id": "N00",
+    "rarity": "Rara",
+    "name": "Velo Risanestro"
+  },
+  {
+    "id": "E03",
+    "rarity": "Leggendaria",
+    "name": "Fenice Energetica"
+  },
+  {
+    "id": "L03",
+    "rarity": "Leggendaria",
+    "name": "Titano della Tempesta"
+  },
+  {
+    "id": "L04",
+    "rarity": "Leggendaria",
+    "name": "Arca Condensatrice"
+  },
+  {
+    "id": "C02",
+    "rarity": "Leggendaria",
+    "name": "Prisma Silente"
+  },
+  {
+    "id": "N00",
+    "rarity": "Epica",
+    "name": "Velo Risanestro"
+  },
+  {
+    "id": "N00",
+    "rarity": "Leggendaria",
+    "name": "Velo Risanestro"
+  },
+  {
+    "id": "R01",
+    "rarity": "Epica",
+    "name": "Armeria Binaria"
+  },
+  {
+    "id": "R01",
+    "rarity": "Leggendaria",
+    "name": "Armeria Binaria"
+  },
+  {
+    "id": "C04",
+    "rarity": "Rara",
+    "name": "Falce Spezzaterreni"
+  },
+  {
+    "id": "L02",
+    "rarity": "Leggendaria",
+    "name": "Spina Gravitazionale"
+  },
+  {
+    "id": "C04",
+    "rarity": "Epica",
+    "name": "Falce Spezzaterreni"
+  },
+  {
+    "id": "C04",
+    "rarity": "Leggendaria",
+    "name": "Falce Spezzaterreni"
+  },
+  {
+    "id": "C01",
+    "rarity": "Rara",
+    "name": "Baluardo Eliovetro"
+  },
+  {
+    "id": "C01",
+    "rarity": "Epica",
+    "name": "Baluardo Eliovetro"
+  },
+  {
+    "id": "C01",
+    "rarity": "Leggendaria",
+    "name": "Baluardo Eliovetro"
+  }
+]

@@ -1,0 +1,1209 @@
+{
+  "id": "metallo",
+  "name": "Città Metallo",
+  "element": "Metallo",
+  "accent": "#f7ba77",
+  "background": "art/territorio.webp",
+  "foreground": "art/erbe.webp",
+  "wideBackground": "art/largo.webp",
+  "boss": {
+    "name": "Sentinella Ionica",
+    "machine": "Falco Binario"
+  },
+  "landmarks": [
+    {
+      "id": "arena",
+      "name": "Arena delle Ali d’Acciaio",
+      "description": "Le tribune seguono il crinale. I due battenti si affacciano sullo scambio alto.",
+      "x": 41.391941391941394,
+      "y": 27.423580786026204,
+      "w": 36.996336996337,
+      "h": 11.790393013100438,
+      "art": "art/arena-mappa-rovina.webp",
+      "restoredArt": "art/arena-mappa-restauro.webp",
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 606,
+        "h": 405,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/arena-ombra-0.webp",
+              "x": 38,
+              "y": 321,
+              "w": 555,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-retro-1.webp",
+              "x": 8,
+              "y": 30,
+              "w": 568,
+              "h": 283,
+              "z": -0.15
+            },
+            {
+              "src": "art/depth/arena-spalti-1.webp",
+              "x": 57,
+              "y": 185,
+              "w": 486,
+              "h": 189,
+              "z": -0.09
+            },
+            {
+              "src": "art/depth/arena-arcate-1.webp",
+              "x": 24,
+              "y": 223,
+              "w": 553,
+              "h": 153,
+              "z": 0.03
+            },
+            {
+              "src": "art/depth/arena-battenti-0.webp",
+              "x": 254,
+              "y": 280,
+              "w": 92,
+              "h": 101,
+              "z": 0.17
+            },
+            {
+              "src": "art/depth/arena-costole-0.webp",
+              "x": 106,
+              "y": 59,
+              "w": 482,
+              "h": 314,
+              "z": 0.34
+            },
+            {
+              "src": "art/depth/arena-archivolto-0.webp",
+              "x": 252,
+              "y": 286,
+              "w": 97,
+              "h": 105,
+              "z": 0.77
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/arena-ombra-0.webp",
+              "x": 38,
+              "y": 321,
+              "w": 555,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/arena-retro-0.webp",
+              "x": 8,
+              "y": 30,
+              "w": 568,
+              "h": 284,
+              "z": -0.15
+            },
+            {
+              "src": "art/depth/arena-spalti-0.webp",
+              "x": 57,
+              "y": 185,
+              "w": 486,
+              "h": 189,
+              "z": -0.09
+            },
+            {
+              "src": "art/depth/arena-arcate-0.webp",
+              "x": 24,
+              "y": 223,
+              "w": 553,
+              "h": 153,
+              "z": 0.03
+            },
+            {
+              "src": "art/depth/arena-battenti-0.webp",
+              "x": 254,
+              "y": 280,
+              "w": 92,
+              "h": 101,
+              "z": 0.17
+            },
+            {
+              "src": "art/depth/arena-costole-0.webp",
+              "x": 106,
+              "y": 59,
+              "w": 482,
+              "h": 314,
+              "z": 0.34
+            },
+            {
+              "src": "art/depth/arena-archivolto-0.webp",
+              "x": 252,
+              "y": 286,
+              "w": 97,
+              "h": 105,
+              "z": 0.77
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "locks",
+      "name": "Caveau delle Leghe",
+      "description": "La camera blindata è incassata nella vena di granito sopra i binari.",
+      "x": 83.51648351648352,
+      "y": 24.0174672489083,
+      "w": 25.274725274725274,
+      "h": 8.995633187772926,
+      "art": "art/locks-rovina.webp",
+      "restoredArt": "art/locks-ok.webp",
+      "volume": {
+        "w": 414,
+        "h": 309,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/locks-ombra-0.webp",
+              "x": 21,
+              "y": 225,
+              "w": 388,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-camera-0.webp",
+              "x": 67,
+              "y": 22,
+              "w": 328,
+              "h": 253,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/locks-cassone-0.webp",
+              "x": 28,
+              "y": 40,
+              "w": 346,
+              "h": 256,
+              "z": -0.6
+            },
+            {
+              "src": "art/depth/locks-serratura-1.webp",
+              "x": 109,
+              "y": 103,
+              "w": 184,
+              "h": 184,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/locks-ghiera-0.webp",
+              "x": 29,
+              "y": 32,
+              "w": 353,
+              "h": 256,
+              "z": 0.31
+            },
+            {
+              "src": "art/depth/locks-cerniere-1.webp",
+              "x": 33,
+              "y": 159,
+              "w": 331,
+              "h": 128,
+              "z": 0.85
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/locks-ombra-0.webp",
+              "x": 21,
+              "y": 225,
+              "w": 388,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/locks-camera-0.webp",
+              "x": 67,
+              "y": 22,
+              "w": 328,
+              "h": 253,
+              "z": -0.91
+            },
+            {
+              "src": "art/depth/locks-cassone-0.webp",
+              "x": 28,
+              "y": 40,
+              "w": 346,
+              "h": 256,
+              "z": -0.6
+            },
+            {
+              "src": "art/depth/locks-serratura-0.webp",
+              "x": 129,
+              "y": 123,
+              "w": 144,
+              "h": 144,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/locks-ghiera-0.webp",
+              "x": 29,
+              "y": 32,
+              "w": 353,
+              "h": 256,
+              "z": 0.31
+            },
+            {
+              "src": "art/depth/locks-cerniere-0.webp",
+              "x": 42,
+              "y": 160,
+              "w": 322,
+              "h": 138,
+              "z": 0.85
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "production",
+      "name": "Fonderia della Darsena",
+      "description": "Il minerale sale dalla chiatta al forno lungo il raccordo del molo.",
+      "x": 18.4981684981685,
+      "y": 40,
+      "w": 35.16483516483517,
+      "h": 16.33187772925764,
+      "art": "art/production-rovina.webp",
+      "restoredArt": "art/production-ok.webp",
+      "volume": {
+        "w": 576,
+        "h": 561,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/production-ombra-0.webp",
+              "x": 35,
+              "y": 477,
+              "w": 529,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-ciminiere-1.webp",
+              "x": 41,
+              "y": 22,
+              "w": 340,
+              "h": 460,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/production-ritorno-0.webp",
+              "x": 257,
+              "y": 231,
+              "w": 307,
+              "h": 298,
+              "z": -0.61
+            },
+            {
+              "src": "art/depth/production-officina-1.webp",
+              "x": 20,
+              "y": 284,
+              "w": 326,
+              "h": 236,
+              "z": -0.35
+            },
+            {
+              "src": "art/depth/production-tetto-1.webp",
+              "x": 15,
+              "y": 233,
+              "w": 337,
+              "h": 281,
+              "z": -0.13
+            },
+            {
+              "src": "art/depth/production-altoforno-1.webp",
+              "x": 273,
+              "y": 118,
+              "w": 219,
+              "h": 389,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/production-camera-1.webp",
+              "x": 261,
+              "y": 381,
+              "w": 234,
+              "h": 180,
+              "z": -0.79
+            },
+            {
+              "src": "art/depth/production-fronte-0.webp",
+              "x": 247,
+              "y": 353,
+              "w": 291,
+              "h": 187,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/production-portale-1.webp",
+              "x": 252,
+              "y": 343,
+              "w": 249,
+              "h": 200,
+              "z": 0.84
+            }
+          ],
+          "2": [
+            {
+              "src": "art/depth/production-ombra-0.webp",
+              "x": 35,
+              "y": 477,
+              "w": 529,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-ciminiere-1.webp",
+              "x": 41,
+              "y": 22,
+              "w": 340,
+              "h": 460,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/production-ritorno-0.webp",
+              "x": 257,
+              "y": 231,
+              "w": 307,
+              "h": 298,
+              "z": -0.61
+            },
+            {
+              "src": "art/depth/production-officina-1.webp",
+              "x": 20,
+              "y": 284,
+              "w": 326,
+              "h": 236,
+              "z": -0.35
+            },
+            {
+              "src": "art/depth/production-tetto-1.webp",
+              "x": 15,
+              "y": 233,
+              "w": 337,
+              "h": 281,
+              "z": -0.13
+            },
+            {
+              "src": "art/depth/production-altoforno-1.webp",
+              "x": 273,
+              "y": 118,
+              "w": 219,
+              "h": 389,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/production-recuperatore-2.webp",
+              "x": 335,
+              "y": 49,
+              "w": 184,
+              "h": 316,
+              "z": -0.46
+            },
+            {
+              "src": "art/depth/production-camera-2.webp",
+              "x": 261,
+              "y": 381,
+              "w": 234,
+              "h": 180,
+              "z": -0.79
+            },
+            {
+              "src": "art/depth/production-fronte-2.webp",
+              "x": 247,
+              "y": 353,
+              "w": 291,
+              "h": 187,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/production-portale-2.webp",
+              "x": 252,
+              "y": 343,
+              "w": 249,
+              "h": 200,
+              "z": 0.84
+            }
+          ],
+          "3": [
+            {
+              "src": "art/depth/production-ombra-0.webp",
+              "x": 35,
+              "y": 477,
+              "w": 529,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-ciminiere-1.webp",
+              "x": 41,
+              "y": 22,
+              "w": 340,
+              "h": 460,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/production-ritorno-0.webp",
+              "x": 257,
+              "y": 231,
+              "w": 307,
+              "h": 298,
+              "z": -0.61
+            },
+            {
+              "src": "art/depth/production-officina-1.webp",
+              "x": 20,
+              "y": 284,
+              "w": 326,
+              "h": 236,
+              "z": -0.35
+            },
+            {
+              "src": "art/depth/production-tetto-1.webp",
+              "x": 15,
+              "y": 233,
+              "w": 337,
+              "h": 281,
+              "z": -0.13
+            },
+            {
+              "src": "art/depth/production-altoforno-1.webp",
+              "x": 273,
+              "y": 118,
+              "w": 219,
+              "h": 389,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/production-recuperatore-2.webp",
+              "x": 335,
+              "y": 49,
+              "w": 184,
+              "h": 316,
+              "z": -0.46
+            },
+            {
+              "src": "art/depth/production-batteria-3.webp",
+              "x": 51,
+              "y": 128,
+              "w": 279,
+              "h": 340,
+              "z": 0.08
+            },
+            {
+              "src": "art/depth/production-camera-3.webp",
+              "x": 261,
+              "y": 381,
+              "w": 234,
+              "h": 180,
+              "z": -0.79
+            },
+            {
+              "src": "art/depth/production-fronte-3.webp",
+              "x": 247,
+              "y": 353,
+              "w": 291,
+              "h": 187,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/production-portale-3.webp",
+              "x": 252,
+              "y": 343,
+              "w": 249,
+              "h": 200,
+              "z": 0.84
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/production-ombra-0.webp",
+              "x": 35,
+              "y": 477,
+              "w": 529,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/production-ciminiere-0.webp",
+              "x": 50,
+              "y": 22,
+              "w": 331,
+              "h": 463,
+              "z": -0.87
+            },
+            {
+              "src": "art/depth/production-ritorno-0.webp",
+              "x": 257,
+              "y": 231,
+              "w": 307,
+              "h": 298,
+              "z": -0.61
+            },
+            {
+              "src": "art/depth/production-officina-0.webp",
+              "x": 20,
+              "y": 284,
+              "w": 326,
+              "h": 241,
+              "z": -0.35
+            },
+            {
+              "src": "art/depth/production-tetto-0.webp",
+              "x": 15,
+              "y": 233,
+              "w": 337,
+              "h": 281,
+              "z": -0.13
+            },
+            {
+              "src": "art/depth/production-altoforno-0.webp",
+              "x": 273,
+              "y": 213,
+              "w": 219,
+              "h": 294,
+              "z": -0.17
+            },
+            {
+              "src": "art/depth/production-camera-0.webp",
+              "x": 261,
+              "y": 381,
+              "w": 234,
+              "h": 156,
+              "z": -0.79
+            },
+            {
+              "src": "art/depth/production-fronte-0.webp",
+              "x": 247,
+              "y": 353,
+              "w": 291,
+              "h": 187,
+              "z": 0.26
+            },
+            {
+              "src": "art/depth/production-portale-0.webp",
+              "x": 252,
+              "y": 343,
+              "w": 302,
+              "h": 203,
+              "z": 0.84
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "workshop",
+      "name": "Officina della Corona",
+      "description": "Le rotaie proseguono sotto il carro di sollevamento delle ruote.",
+      "x": 82.6007326007326,
+      "y": 37.991266375545855,
+      "w": 32.78388278388278,
+      "h": 11.615720524017467,
+      "art": "art/workshop-rovina.webp",
+      "restoredArt": "art/workshop-ok.webp",
+      "volume": {
+        "w": 537,
+        "h": 399,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/workshop-ombra-0.webp",
+              "x": 32,
+              "y": 315,
+              "w": 495,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-campata-0.webp",
+              "x": 126,
+              "y": 70,
+              "w": 395,
+              "h": 297,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/workshop-battenti-0.webp",
+              "x": 87,
+              "y": 174,
+              "w": 252,
+              "h": 204,
+              "z": -0.67
+            },
+            {
+              "src": "art/depth/workshop-officina-1.webp",
+              "x": 23,
+              "y": 59,
+              "w": 407,
+              "h": 316,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/workshop-falde-1.webp",
+              "x": 17,
+              "y": 26,
+              "w": 512,
+              "h": 155,
+              "z": 0.08
+            },
+            {
+              "src": "art/depth/workshop-supporti-0.webp",
+              "x": 16,
+              "y": 162,
+              "w": 409,
+              "h": 211,
+              "z": 0.47
+            },
+            {
+              "src": "art/depth/workshop-ruota-1.webp",
+              "x": 117,
+              "y": 61,
+              "w": 192,
+              "h": 323,
+              "z": 0.85
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/workshop-ombra-0.webp",
+              "x": 32,
+              "y": 315,
+              "w": 495,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/workshop-campata-0.webp",
+              "x": 126,
+              "y": 70,
+              "w": 395,
+              "h": 297,
+              "z": -0.88
+            },
+            {
+              "src": "art/depth/workshop-battenti-0.webp",
+              "x": 87,
+              "y": 174,
+              "w": 252,
+              "h": 204,
+              "z": -0.67
+            },
+            {
+              "src": "art/depth/workshop-officina-0.webp",
+              "x": 23,
+              "y": 59,
+              "w": 407,
+              "h": 316,
+              "z": -0.12
+            },
+            {
+              "src": "art/depth/workshop-falde-0.webp",
+              "x": 17,
+              "y": 53,
+              "w": 467,
+              "h": 146,
+              "z": 0.08
+            },
+            {
+              "src": "art/depth/workshop-supporti-0.webp",
+              "x": 16,
+              "y": 162,
+              "w": 409,
+              "h": 211,
+              "z": 0.47
+            },
+            {
+              "src": "art/depth/workshop-ruota-0.webp",
+              "x": 117,
+              "y": 81,
+              "w": 370,
+              "h": 310,
+              "z": 0.85
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Lamiere",
+      "description": "Il banco dei ricambi si apre sulla scalinata del ponte.",
+      "x": 81.5018315018315,
+      "y": 48.82096069868996,
+      "w": 31.318681318681318,
+      "h": 9.868995633187774,
+      "art": "art/shop-rovina.webp",
+      "restoredArt": "art/shop-ok.webp",
+      "volume": {
+        "w": 513,
+        "h": 339,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/shop-ombra-0.webp",
+              "x": 30,
+              "y": 255,
+              "w": 474,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-magazzino-1.webp",
+              "x": 42,
+              "y": 110,
+              "w": 458,
+              "h": 200,
+              "z": -0.94
+            },
+            {
+              "src": "art/depth/shop-loggia-1.webp",
+              "x": 23,
+              "y": 146,
+              "w": 416,
+              "h": 169,
+              "z": -0.42
+            },
+            {
+              "src": "art/depth/shop-copertura-1.webp",
+              "x": 18,
+              "y": 22,
+              "w": 472,
+              "h": 163,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-intelaiatura-0.webp",
+              "x": 21,
+              "y": 156,
+              "w": 414,
+              "h": 165,
+              "z": 0.33
+            },
+            {
+              "src": "art/depth/shop-tende-1.webp",
+              "x": 5,
+              "y": 158,
+              "w": 437,
+              "h": 83,
+              "z": 0.59
+            },
+            {
+              "src": "art/depth/shop-banchi-1.webp",
+              "x": 8,
+              "y": 213,
+              "w": 446,
+              "h": 105,
+              "z": 0.94
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/shop-ombra-0.webp",
+              "x": 30,
+              "y": 255,
+              "w": 474,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/shop-magazzino-0.webp",
+              "x": 57,
+              "y": 110,
+              "w": 443,
+              "h": 200,
+              "z": -0.94
+            },
+            {
+              "src": "art/depth/shop-loggia-0.webp",
+              "x": 23,
+              "y": 146,
+              "w": 416,
+              "h": 169,
+              "z": -0.42
+            },
+            {
+              "src": "art/depth/shop-copertura-0.webp",
+              "x": 18,
+              "y": 59,
+              "w": 472,
+              "h": 126,
+              "z": 0
+            },
+            {
+              "src": "art/depth/shop-intelaiatura-0.webp",
+              "x": 21,
+              "y": 156,
+              "w": 414,
+              "h": 165,
+              "z": 0.33
+            },
+            {
+              "src": "art/depth/shop-tende-0.webp",
+              "x": 5,
+              "y": 158,
+              "w": 365,
+              "h": 83,
+              "z": 0.59
+            },
+            {
+              "src": "art/depth/shop-banchi-0.webp",
+              "x": 14,
+              "y": 239,
+              "w": 440,
+              "h": 87,
+              "z": 0.94
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "landmark",
+      "name": "Carroponte del Canale",
+      "description": "La pinza corre sull’acqua fra la stiva e il piano di scarico.",
+      "x": 73.80952380952381,
+      "y": 77.46724890829695,
+      "w": 48.16849816849817,
+      "h": 23.144104803493452,
+      "art": "art/landmark-rovina.webp",
+      "restoredArt": "art/landmark-ok.webp",
+      "interior": "art/cabina.webp",
+      "volume": {
+        "w": 789,
+        "h": 795,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/landmark-ombra-0.webp",
+              "x": 229,
+              "y": 731,
+              "w": 526,
+              "h": 56,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-retro-0.webp",
+              "x": 308,
+              "y": 346,
+              "w": 437,
+              "h": 403,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/landmark-argano-0.webp",
+              "x": 460,
+              "y": 240,
+              "w": 229,
+              "h": 187,
+              "z": -0.5
+            },
+            {
+              "src": "art/depth/landmark-cavalletto-1.webp",
+              "x": 258,
+              "y": 260,
+              "w": 468,
+              "h": 509,
+              "z": -0.02
+            },
+            {
+              "src": "art/depth/landmark-braccio-1.webp",
+              "x": 24,
+              "y": 43,
+              "w": 653,
+              "h": 578,
+              "z": 0.16
+            },
+            {
+              "src": "art/depth/landmark-cabina-1.webp",
+              "x": 351,
+              "y": 248,
+              "w": 322,
+              "h": 190,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/landmark-ballatoio-0.webp",
+              "x": 326,
+              "y": 411,
+              "w": 305,
+              "h": 265,
+              "z": 0.72
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/landmark-ombra-0.webp",
+              "x": 229,
+              "y": 731,
+              "w": 526,
+              "h": 56,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/landmark-retro-0.webp",
+              "x": 308,
+              "y": 346,
+              "w": 437,
+              "h": 403,
+              "z": -0.85
+            },
+            {
+              "src": "art/depth/landmark-argano-0.webp",
+              "x": 460,
+              "y": 240,
+              "w": 229,
+              "h": 187,
+              "z": -0.5
+            },
+            {
+              "src": "art/depth/landmark-cavalletto-0.webp",
+              "x": 258,
+              "y": 260,
+              "w": 468,
+              "h": 509,
+              "z": -0.02
+            },
+            {
+              "src": "art/depth/landmark-braccio-0.webp",
+              "x": 57,
+              "y": 183,
+              "w": 645,
+              "h": 565,
+              "z": 0.16
+            },
+            {
+              "src": "art/depth/landmark-cabina-0.webp",
+              "x": 351,
+              "y": 248,
+              "w": 322,
+              "h": 190,
+              "z": 0.38
+            },
+            {
+              "src": "art/depth/landmark-ballatoio-0.webp",
+              "x": 326,
+              "y": 411,
+              "w": 305,
+              "h": 265,
+              "z": 0.72
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "salvage",
+      "name": "Cantiere del Rottame",
+      "description": "I rottami dello scambio vengono smistati sotto la tettoia.",
+      "x": 22.344322344322343,
+      "y": 86.98689956331879,
+      "w": 41.391941391941394,
+      "h": 16.24454148471616,
+      "art": "art/salvage-rovina.webp",
+      "restoredArt": "art/salvage-ok.webp",
+      "volume": {
+        "w": 678,
+        "h": 558,
+        "states": {
+          "1": [
+            {
+              "src": "art/depth/salvage-ombra-0.webp",
+              "x": 44,
+              "y": 474,
+              "w": 617,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-officina-0.webp",
+              "x": 77,
+              "y": 146,
+              "w": 463,
+              "h": 347,
+              "z": -0.92
+            },
+            {
+              "src": "art/depth/salvage-fossa-0.webp",
+              "x": 147,
+              "y": 306,
+              "w": 289,
+              "h": 210,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-fronte-1.webp",
+              "x": 21,
+              "y": 239,
+              "w": 490,
+              "h": 277,
+              "z": -0.16
+            },
+            {
+              "src": "art/depth/salvage-gru-1.webp",
+              "x": 77,
+              "y": 156,
+              "w": 538,
+              "h": 238,
+              "z": 0.19
+            },
+            {
+              "src": "art/depth/salvage-portico-1.webp",
+              "x": 134,
+              "y": 326,
+              "w": 326,
+              "h": 197,
+              "z": 0.55
+            },
+            {
+              "src": "art/depth/salvage-recupero-1.webp",
+              "x": 398,
+              "y": 371,
+              "w": 267,
+              "h": 148,
+              "z": 0.95
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/depth/salvage-ombra-0.webp",
+              "x": 44,
+              "y": 474,
+              "w": 617,
+              "h": 84,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/depth/salvage-officina-0.webp",
+              "x": 77,
+              "y": 146,
+              "w": 463,
+              "h": 347,
+              "z": -0.92
+            },
+            {
+              "src": "art/depth/salvage-fossa-0.webp",
+              "x": 147,
+              "y": 306,
+              "w": 289,
+              "h": 210,
+              "z": -0.56
+            },
+            {
+              "src": "art/depth/salvage-fronte-0.webp",
+              "x": 21,
+              "y": 239,
+              "w": 490,
+              "h": 277,
+              "z": -0.16
+            },
+            {
+              "src": "art/depth/salvage-gru-0.webp",
+              "x": 77,
+              "y": 161,
+              "w": 552,
+              "h": 284,
+              "z": 0.19
+            },
+            {
+              "src": "art/depth/salvage-portico-0.webp",
+              "x": 134,
+              "y": 326,
+              "w": 326,
+              "h": 197,
+              "z": 0.55
+            },
+            {
+              "src": "art/depth/salvage-recupero-0.webp",
+              "x": 69,
+              "y": 371,
+              "w": 596,
+              "h": 156,
+              "z": 0.95
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "x": 74.9084249084249,
+      "y": 93.7117903930131,
+      "name": "Cingolo di Acciaio · Ingresso",
+      "description": "All’imbocco della darsena."
+    },
+    {
+      "x": 52.1978021978022,
+      "y": 84.1048034934498,
+      "name": "Cingolo di Acciaio · Demolizione",
+      "description": "Di fronte al cantiere."
+    },
+    {
+      "x": 29.67032967032967,
+      "y": 74.75982532751092,
+      "name": "Cingolo di Acciaio · Scambio",
+      "description": "Alla biforcazione dei binari."
+    },
+    {
+      "x": 13.736263736263737,
+      "y": 65.85152838427948,
+      "name": "Turbina Errante · Carico",
+      "description": "Fra gli ormeggi."
+    },
+    {
+      "x": 23.26007326007326,
+      "y": 57.37991266375546,
+      "name": "Turbina Errante · Ponte",
+      "description": "Sulla curva del ponte."
+    },
+    {
+      "x": 49.26739926739927,
+      "y": 48.733624454148476,
+      "name": "Turbina Errante · Mercato",
+      "description": "Ai piedi del mercato."
+    },
+    {
+      "x": 59.70695970695971,
+      "y": 41.04803493449782,
+      "name": "Turbina Errante · Officina",
+      "description": "Sul raccordo delle presse."
+    },
+    {
+      "x": 47.252747252747255,
+      "y": 33.44978165938865,
+      "name": "Turbina Errante · Fonderia",
+      "description": "Vicino al forno."
+    },
+    {
+      "x": 65.2014652014652,
+      "y": 25.851528384279476,
+      "name": "Ragno di Bronzo · Arena",
+      "description": "All’ultimo scambio."
+    }
+  ]
+}

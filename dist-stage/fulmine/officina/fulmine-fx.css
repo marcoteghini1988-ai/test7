@@ -1,0 +1,56 @@
+.fulmine-feed{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .42s ease;z-index:0}
+.bay-cell[data-energized=true] .fulmine-feed{opacity:1}
+.fulmine-spill{fill:none;stroke:#0bdcff;stroke-width:6;opacity:.23;filter:blur(2.6px)}
+.fulmine-pulse{fill:none;stroke:#cef9ff;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:13 87;animation:condotti-fulmine 1.55s linear infinite;filter:drop-shadow(0 0 2px #52ecff)}
+#supportCell .fulmine-spill.right,#supportCell .fulmine-pulse.right{opacity:.0}
+#motherCell .fulmine-pulse.right{animation-delay:.15s}
+.fulmine-ring{fill:none;stroke:#77dcf5;stroke-width:1.5;stroke-dasharray:8 12;opacity:.72;filter:drop-shadow(0 0 3px #22c5ea);animation:captazione-fulmine 1.55s ease-in-out infinite alternate}
+#inside .bay-machine[data-cell-working=true]::after{display:none}
+@keyframes condotti-fulmine{from{stroke-dashoffset:95}to{stroke-dashoffset:-5}}
+@keyframes captazione-fulmine{0%,32%{opacity:.16}100%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.fulmine-pulse,.fulmine-ring{animation:none}}
+
+
+/* The emitter, the lit floor and the machine share the same work state. */
+.bay-cell[data-energized=true] .fulmine-feed{opacity:1;transition:opacity .28s ease}
+.fulmine-spill{opacity:.33;stroke-width:6.5}
+.fulmine-pulse{animation-duration:3.2s;stroke-dasharray:20 80}
+#motherCell .fulmine-pulse.right{animation-delay:.17s}
+.fulmine-ring{animation:fulmine-rim 3.2s ease-in-out infinite;stroke-dasharray:none;opacity:.15}
+.fulmine-room-light{opacity:0}
+.bay-cell[data-energized=true] .fulmine-room-light{animation:fulmine-room-light 3.2s ease-in-out infinite both}
+.fulmine-reflection{mix-blend-mode:screen;opacity:.69}
+.fulmine-converter{opacity:0}
+.bay-cell[data-energized=true] .fulmine-converter{animation:fulmine-converter 3.2s ease-in-out infinite both}
+#supportCell .fulmine-converter.right{display:none}
+.fulmine-roll{animation:fulmine-roll 3.2s ease-in-out infinite}
+.fulmine-machine-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.bay-machine[data-cell-working=true] .fulmine-machine-fx{opacity:1}
+.fulmine-circuit,.fulmine-discharge{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fulmine-circuit{stroke:#76dbfb;stroke-width:1.55;filter:drop-shadow(0 0 3px #39c8ff);opacity:0}
+.bay-machine[data-cell-working=true] .fulmine-circuit{animation:fulmine-trace 3.2s ease-in-out infinite}
+.fulmine-discharge{stroke:#e6fcff;stroke-width:1.08;filter:drop-shadow(0 0 1.8px #46d5ff) drop-shadow(0 0 3.5px #18aaff);opacity:0}
+.bay-machine[data-cell-working=true] .fulmine-discharge{animation:fulmine-discharge 3.2s ease-in-out infinite}
+.bay-machine[data-cell-working=true] .fulmine-discharge.secondary{animation-name:fulmine-secondary}
+.fulmine-node{fill:#b7f4ff;filter:drop-shadow(0 0 4px #52dfff);opacity:0}
+.bay-machine[data-cell-working=true] .fulmine-node{animation:fulmine-trace 3.2s ease-in-out infinite}
+@keyframes fulmine-converter{0%{opacity:.23}11%,23%{opacity:.97}54%{opacity:.45}77%,100%{opacity:.23}}
+@keyframes fulmine-roll{0%{opacity:.15}14%,29%{opacity:.44}62%,100%{opacity:.18}}
+@keyframes fulmine-room-light{0%,30%{opacity:.13}46%,60%{opacity:.94}84%,100%{opacity:.13}}
+@keyframes fulmine-rim{0%,26%{opacity:.13}41%,60%{opacity:.92}80%,100%{opacity:.13}}
+@keyframes fulmine-trace{0%,27%{opacity:.08}44%,58%{opacity:.88}84%,100%{opacity:.08}}
+@keyframes fulmine-discharge{0%,39%,70%,100%{opacity:0}48%{opacity:1}59%{opacity:.58}}
+@keyframes fulmine-secondary{0%,49%,83%,100%{opacity:0}59%{opacity:.84}71%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){
+ .bay-cell[data-energized=true] :is(.fulmine-pulse,.fulmine-ring,.fulmine-room-light,.fulmine-converter,.fulmine-roll),
+ .bay-machine[data-cell-working=true] :is(.fulmine-circuit,.fulmine-discharge,.fulmine-node){animation:none;transition:none;opacity:.65}
+ #supportCell .fulmine-pulse.right{opacity:0}
+}
+
+
+#inside .helios-tools{display:flex;align-items:center;gap:6px;max-width:calc(100% - 70px)}
+#sound-toggle{display:grid;place-items:center;flex:0 0 44px;min-height:44px;width:44px;padding:0;border:0;border-radius:50%;background:#10222bb8;color:#def5f9;box-shadow:inset 0 0 0 1px #7cb4bbe8}
+#sound-toggle .senza-audio,#sound-toggle.muted .onde-audio{display:none}
+#sound-toggle.muted .senza-audio{display:block}
+.bay-cell[data-energized=true] :is(.fulmine-pulse,.fulmine-ring,.fulmine-room-light,.fulmine-converter,.fulmine-roll,.fulmine-circuit,.fulmine-discharge,.fulmine-node){animation-delay:var(--fulmine-offset,0s)}
+#motherCell[data-energized=true] .fulmine-pulse.right{animation-delay:calc(var(--fulmine-offset,0s) + .17s)}

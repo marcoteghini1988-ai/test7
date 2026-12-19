@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+ <title>Portale chiuso dell’Arena di Voltillery</title>
+ <defs>
+ <clipPath id="open"><path d="M319 349L319 316Q322 304 340 297Q367 288 399 289Q433 289 458 298Q474 305 477 316L477 349Z"/></clipPath>
+ <pattern id="blocks" width="32" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-2 400 320)" x="264" y="302"><image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAwABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCt8OJo5PHmjRplmW43YAyflBJ/lXsHgHSTI2pNdQCLdsQZbO4gEjH4c15L8K4UHxCsP9YrJFO++MZ6REYPp97r9PWve/Cen/YNNvZCvmHbuVi2dh9q83FP3j1sIrQOqFurxx8dFxRWPHqL3sUcm3ZhQuM56UV5dz0NTwH4PNIPGd6/l7wmnzKvOMbigzXvttZm00WSZnbPlk7AcA/X1rx39m+dJ/FOuyfKGW2VNpUkjLZyD2+7+te6G23ytCGyJsK5x90Hd+f/ANeuzEN8xz4Ve4ZeiW1xeabDJHI0SYwAv5/1orRi01bSJI4zlMAgY6UVxanZc8V/ZrU7fEzqMuXtYgM9syMT9ORXvNqkjaxao0JYGQR4B5OVf/CvFv2Z2tYNA1y6Zo2El6It7fLgLEnf6v8ArXr73sZ1G0jjlaKXDiPB+bG05/Qmuqu7zOSi7QViaW5ljco0Qdl+XIf07fhRTJQkL7WO3uAq0VjY6Ln/2Q==" width="32" height="34" preserveAspectRatio="none"/></pattern>
+ <linearGradient id="steel" x1="0" x2="0.74" y1="0" y2="1">
+ <stop stop-color="#434743"/><stop offset=".35" stop-color="#343a3b"/><stop offset=".86" stop-color="#252b2d"/><stop offset="1" stop-color="#1b2226"/>
+ </linearGradient>
+ <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#73796e"/><stop offset=".65" stop-color="#494c46"/><stop offset="1" stop-color="#22292b"/></linearGradient>
+ <linearGradient id="bolt" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#d2bd8e"/><stop offset=".57" stop-color="#b69b6b"/><stop offset="1" stop-color="#836d4c"/></linearGradient>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".50" numOctaves="3" seed="12" result="metal"/><feColorMatrix in="metal" type="saturate" values="0"/></filter>
+ <linearGradient id="sill" x2="0" y2="1"><stop stop-color="#242b2b" stop-opacity=".95"/><stop offset=".45" stop-color="#4e4a42" stop-opacity=".5"/><stop offset="1" stop-color="#514b3c" stop-opacity="0"/></linearGradient>
+ </defs>
+ 
+<!-- Leave the original lintel and lit stone pilasters; replace only the glass panes. -->
+<path d="M266 298H306V349L267 350Z M491 298L529 296L532 348L491 350Z" fill="#514e45" stroke="#37352e" stroke-width="1.1"/>
+<path d="M267 299H306V346L268 348Z M492 299L529 298L530 345L492 348Z" fill="url(#blocks)" opacity=".78"/>
+<path d="M269 312l36 -1m-36 13 36 -1m-35 14 35 -1m187 -25 36 -1m-36 13 37 -1m-37 14 37 -2" stroke="#403d34" stroke-width="1" fill="none" opacity=".8"/>
+<path d="M314 350V299L323 296L337 295L362 287L399 283L436 287L460 295L476 295L483 298V350H474V318Q469 308 455 302Q431 295 399 294Q367 295 343 302Q327 308 323 318V350Z" fill="url(#blocks)" stroke="#4d493d" stroke-width="1.1" />
+<path d="M317 348V317Q320 302 339 295Q364 286 399 286Q434 286 460 295Q478 302 480 317V348" stroke="#a19a87" opacity=".55" stroke-width="1.15" fill="none"/>
+<path d="M320 310l-4 -5m15 -5 -3 -5m18 0 -3 -5m104 5 3 -5m14 11 4 -5m8 15 3 -7" stroke="#34352e" stroke-width="1.25" fill="none" opacity=".73"/>
+<path d="M276 348l6 -3 8 1 4 3h-18zm229 0l6 -3 6 1 5 2h-17z" fill="#625949" stroke="#8f8470" stroke-width=".58"/>
+
+ <!-- Completely opaque metal: no view into or below the arena. -->
+ <g clip-path="url(#open)">
+ <rect x="318" y="287" width="160" height="63" fill="url(#steel)"/>
+ <rect x="318" y="287" width="160" height="63" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+ <path d="M319 349L319 316Q322 304 340 297Q367 288 399 289Q433 289 458 298Q474 305 477 316L477 349" fill="none" stroke="#181d1e" stroke-width="8"/>
+ <path d="M319 349L319 316Q322 304 340 297Q367 288 399 289Q433 289 458 298Q474 305 477 316L477 349" fill="none" stroke="url(#edge)" stroke-width="2.8" transform="translate(0 3)"/>
+ <path d="M399 290V302M399 341V349" stroke="#161b1f" opacity=".8" stroke-width="1.25" />
+ <path d="M320 347H477" stroke="#7d7765" stroke-opacity=".55" stroke-width="1.45" />
+ <!-- The only marking on the gate. -->
+ <path d="M398 289H416L404 300H418L384 320L395 305H382Z" transform="translate(0 -24) scale(1 1.12)" fill="url(#bolt)" stroke="#332d24" stroke-width="1.4" stroke-linejoin="round"/>
+ </g>
+ <path d="M319 348L477 348L490 355Q400 357 305 355Z" fill="url(#sill)"/>
+ </svg>

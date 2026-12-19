@@ -1,0 +1,17 @@
+#game{position:relative;height:100dvh;max-width:min(100%,760px)}
+#inside .helios-tools{right:12px}
+#stage,#track,#stage .bay-machine{touch-action:pan-y}
+#inside .bay-caption{bottom:27%}
+#inside .bay-repair{min-height:0;pointer-events:none}
+#inside .bay-dock select{pointer-events:auto;font:700 14px Georgia,serif;}
+#inside .bay-dock #controls{display:flex;max-width:560px;flex-wrap:wrap}
+#notice:empty,#description:empty,#controls:empty{display:none!important}
+#inside .bay-machine>img{display:block;position:relative;z-index:1;object-position:center bottom}
+#inside .bay-machine[data-empty=false]{height:min(20cqh,48cqw);transform:translate(-50%,-99%);width:min(50cqw,42cqh)}
+#inside .bay-machine[data-empty=false][data-wide=true]{height:min(24cqh,49cqw);width:min(65cqw,55cqh);transform:translate(-50%,-98%)}
+#inside .bay-machine[data-wide=true]:before{bottom:-2%;height:10%;z-index:0}
+#inside .bay-machine[data-cell-working=true]::after{content:"";z-index:2;position:absolute;left:8%;right:8%;top:55%;height:2px;box-shadow:0 0 14px #4bd5e7;background:#a5fcff;opacity:.7;animation:officialScan 2s infinite alternate;pointer-events:none}
+@keyframes officialScan{from{top:26%;opacity:.25}to{top:91%;opacity:.7}}
+@media(prefers-reduced-motion:reduce){#inside .bay-machine[data-cell-working=true]::after{animation:none}}
+#inside .bay-repair{flex-direction:column;gap:3px}
+#inside .bay-repair progress{height:5px}

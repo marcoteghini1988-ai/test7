@@ -1,0 +1,77 @@
+<!doctype html><html lang="it"><head><script src="/test7/collaudo-gioco/__collaudo-storage.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141512"><meta name="description" content="Collaudo pubblico delle due postazioni di Fulmine"><title>Officina di Fulmine · Collaudo</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="Hangar.css"><link rel="stylesheet" href="territorio.css"><link rel="stylesheet" href="fulmine-fx.css"></head>
+<body><main id="game">
+<section id="town" class="view"><div class="townsky"></div><header><small>COLLAUDO · ECLISSI STELLARE</small><h1>Città Fulmine</h1></header><button id="building" aria-label="Entra nell’Officina"><img src="../art/hangar-ok.webp" alt=""></button><footer><button class="primary" id="enter">Entra nell’Officina</button><p>Tempi e crediti di prova. Nessuna modifica al salvataggio.</p><a class="quiet" href="../">Torna a Città Fulmine</a><button id="reset" class="quiet">Azzera la prova</button></footer></section>
+<section id="inside" class="view approved-village-panel" hidden>
+<div class="approved-village-panel-head"><button id="exit" aria-label="Esci dall’Officina"><svg aria-hidden="true" width="18" height="22" viewBox="0 0 16 24"><path d="M12 3L4 12l8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="helios-tools"><div id="balance" class="bay-balance"></div><button id="sound-toggle" type="button" aria-label="Audio attivo" aria-pressed="true" title="Audio attivo"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3l5-4v12l-5-4H4z"/><path class="onde-audio" d="M15 9q4 3 0 6m2-8q6 5 0 10"/><path class="senza-audio" d="M4 20 21 4"/></svg></button></div>
+<section class="machine-bay" aria-label="Officina di Fulmine">
+<div id="stage" class="bay-stage" data-arrival="ready">
+<div id="track" class="bay-track" style="--position:0%">
+<div class="bay-cell" data-cell="1" data-phase="ready" id="supportCell" aria-hidden="false" style="left:0%;--room:url('officina.webp?ed=fulmine-fx1')">
+<img class="workshop-room" alt="" draggable="false" src="officina.webp?ed=fulmine-fx1">
+<div class="service-wall" aria-hidden="true"><b>01</b></div>
+<div class="rail-bed"></div><div class="bay-tunnel"><i></i><i></i></div><div class="bay-pit"></div>
+<div class="bay-hauler"><div class="lift-deck"></div><svg class="fulmine-feed" aria-hidden="true" viewBox="0 0 1024 1536" preserveAspectRatio="none"><defs>
+ <radialGradient id="halo-support"><stop stop-color="#7adeff" stop-opacity=".68"/><stop offset=".46" stop-color="#40b5e5" stop-opacity=".26"/><stop offset="1" stop-color="#008ed0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="isolatore-support"><stop stop-color="#e1fbff" stop-opacity=".9"/><stop offset=".29" stop-color="#8ae6ff" stop-opacity=".52"/><stop offset="1" stop-color="#2ab9ff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g class="fulmine-room-light">
+ <ellipse class="fulmine-reflection" cx="513" cy="998" rx="340" ry="116" fill="url(#halo-support)"/>
+ <ellipse class="fulmine-reflection" cx="219" cy="931" rx="120" ry="59" transform="rotate(22 219 931)" fill="url(#halo-support)"/>
+ 
+ </g>
+ <g class="fulmine-converter left">
+ <ellipse cx="93" cy="704" rx="44" ry="50" fill="url(#isolatore-support)"/>
+ <path d="M75 737 L116 737" stroke="#90eaff" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse class="fulmine-roll" cx="106" cy="852" rx="70" ry="55" fill="url(#halo-support)"/>
+ </g>
+ <g class="fulmine-converter right">
+ <ellipse cx="933" cy="705" rx="44" ry="50" fill="url(#isolatore-support)"/>
+ <path d="M912 736 L953 736" stroke="#90eaff" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse class="fulmine-roll" cx="921" cy="855" rx="70" ry="55" fill="url(#halo-support)"/>
+ </g>
+ <path class="fulmine-spill left" d="M106 841 C101 853 84 870 109 886 C133 904 165 918 190 931"/>
+ <path class="fulmine-spill right" d="M910 841 C923 854 937 870 911 886 C886 905 853 921 830 934"/>
+ <path class="fulmine-pulse left" pathLength="100" d="M106 841 C101 853 84 870 109 886 C133 904 165 918 190 931"/>
+ <path class="fulmine-pulse right" pathLength="100" d="M910 841 C923 854 937 870 911 886 C886 905 853 921 830 934"/>
+ <ellipse class="fulmine-ring" cx="512" cy="937" rx="327" ry="68"/>
+</svg><button id="supportMachine" type="button" class="bay-machine" data-empty="true" aria-expanded="false"><span>＋</span><img src="support-machine.png" draggable="false" alt="" hidden><svg class="fulmine-machine-fx" aria-hidden="true" viewBox="0 0 224 270" preserveAspectRatio="xMidYMax meet"><path class="fulmine-circuit" d="M65 133 Q80 107 109 88 Q129 111 157 143 M109 88 L111 36"/><path class="fulmine-discharge" d="M22 182 L39 168 L43 174 L54 164 L61 175 L70 155"/><path class="fulmine-discharge secondary" d="M147 158 L153 177 L165 170 L174 185 L183 181 L191 201"/><circle class="fulmine-node" cx="65" cy="133" r="2"/><circle class="fulmine-node" cx="111" cy="89" r="2"/><circle class="fulmine-node" cx="158" cy="144" r="2"/></svg></button></div>
+<div class="service-post" aria-hidden="true"><i></i></div></div><div class="bay-cell" data-cell="0" data-phase="ready" id="motherCell" aria-hidden="true" style="left:100%;--room:url('officina.webp?ed=fulmine-fx1')">
+<img class="workshop-room" alt="" draggable="false" src="officina.webp?ed=fulmine-fx1">
+
+<div class="rail-bed"></div><div class="bay-tunnel"><i></i><i></i></div><div class="bay-pit"></div>
+<div class="bay-hauler"><div class="lift-deck"></div><svg class="fulmine-feed" aria-hidden="true" viewBox="0 0 1024 1536" preserveAspectRatio="none"><defs>
+ <radialGradient id="halo-mother"><stop stop-color="#7adeff" stop-opacity=".68"/><stop offset=".46" stop-color="#40b5e5" stop-opacity=".26"/><stop offset="1" stop-color="#008ed0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="isolatore-mother"><stop stop-color="#e1fbff" stop-opacity=".9"/><stop offset=".29" stop-color="#8ae6ff" stop-opacity=".52"/><stop offset="1" stop-color="#2ab9ff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g class="fulmine-room-light">
+ <ellipse class="fulmine-reflection" cx="513" cy="998" rx="340" ry="116" fill="url(#halo-mother)"/>
+ <ellipse class="fulmine-reflection" cx="219" cy="931" rx="120" ry="59" transform="rotate(22 219 931)" fill="url(#halo-mother)"/>
+ <ellipse class="fulmine-reflection" cx="804" cy="932" rx="120" ry="59" transform="rotate(-21 804 932)" fill="url(#halo-mother)"/>
+ </g>
+ <g class="fulmine-converter left">
+ <ellipse cx="93" cy="704" rx="44" ry="50" fill="url(#isolatore-mother)"/>
+ <path d="M75 737 L116 737" stroke="#90eaff" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse class="fulmine-roll" cx="106" cy="852" rx="70" ry="55" fill="url(#halo-mother)"/>
+ </g>
+ <g class="fulmine-converter right">
+ <ellipse cx="933" cy="705" rx="44" ry="50" fill="url(#isolatore-mother)"/>
+ <path d="M912 736 L953 736" stroke="#90eaff" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse class="fulmine-roll" cx="921" cy="855" rx="70" ry="55" fill="url(#halo-mother)"/>
+ </g>
+ <path class="fulmine-spill left" d="M106 841 C101 853 84 870 109 886 C133 904 165 918 190 931"/>
+ <path class="fulmine-spill right" d="M910 841 C923 854 937 870 911 886 C886 905 853 921 830 934"/>
+ <path class="fulmine-pulse left" pathLength="100" d="M106 841 C101 853 84 870 109 886 C133 904 165 918 190 931"/>
+ <path class="fulmine-pulse right" pathLength="100" d="M910 841 C923 854 937 870 911 886 C886 905 853 921 830 934"/>
+ <ellipse class="fulmine-ring" cx="512" cy="937" rx="327" ry="68"/>
+</svg><button id="motherMachine" type="button" class="bay-machine" data-empty="true" aria-expanded="false"><span>＋</span><img src="mother-machine.png" draggable="false" alt="" hidden><svg class="fulmine-machine-fx" aria-hidden="true" viewBox="0 0 247 124" preserveAspectRatio="xMidYMax meet"><path class="fulmine-circuit" d="M52 87 Q69 69 83 63 Q111 59 123 41 M121 42 Q147 63 187 68"/><path class="fulmine-discharge" d="M15 44 L32 48 L48 43 L59 54 L75 52 L84 62"/><path class="fulmine-discharge secondary" d="M125 54 L143 57 L160 56 L167 66 L187 68 L218 64"/><circle class="fulmine-node" cx="84" cy="62" r="2"/><circle class="fulmine-node" cx="123" cy="42" r="2"/><circle class="fulmine-node" cx="187" cy="68" r="2"/></svg></button></div>
+</div>
+</div>
+<div class="bay-left"><button id="supportTab" class="bay-arrow" aria-label="Vai alla postazione Supporto"><svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="M12 3L4 12l8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="bay-right"><button id="motherTab" class="bay-arrow" aria-label="Vai alla postazione Madre"><svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="M4 3l8 9-8 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+</div>
+<div class="bay-caption" aria-live="polite"><h2 id="bayLabel"></h2><h3 id="name"></h3></div>
+<div id="dock" class="bay-dock"><div class="bay-repair"><p id="description"></p><progress id="progress" max="1" value="0" hidden></progress></div><div id="controls" class="bay-actions"></div><p id="notice" role="status"></p></div>
+</section>
+</section>
+</main><script src="app.js?ed=fulmine-fx1" type="module"></script></body></html>

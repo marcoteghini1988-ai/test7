@@ -1,0 +1,49 @@
+/* Each lot casts a fixed contact shadow. Its architecture is one moving unit. */
+#strutture .edificio-unita{
+ position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);
+ transform:translateX(-50%);transform-origin:50% 93%;pointer-events:none;
+ transition:transform .22s ease,filter .22s ease;
+ filter:brightness(.93) saturate(.9)
+}
+#strutture .edificio-unita[data-in-rilievo=true]{
+ transform:translate(-50%,-8%) scale(1.085);
+ filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:3
+}
+#strutture .edificio-unita>.edificio{
+ display:block;position:relative;inset:auto;width:100%;height:auto;
+ transform:none;filter:none;transition:none;z-index:auto
+}
+#strutture .edificio-unita>.impianto{
+ position:absolute;inset:auto 0 0;width:100%;height:auto;
+ transform:none;transition:none;z-index:auto
+}
+#strutture :is(.edificio-unita,.ombra)[data-edificio=torre]{width:min(var(--w),8dvh)}
+#strutture .edificio-unita[data-edificio=torre][data-in-rilievo=true]{transform:translate(-50%,-3%) scale(1.055)}
+@media(max-aspect-ratio:2/3){
+ #strutture :is(.edificio-unita,.ombra)[data-edificio=torre]{
+  width:min(var(--w),8dvh,max(26px,calc((22.45dvh - 74px)/2.58)))}
+}
+@media(min-aspect-ratio:2/3){
+ #strutture .edificio-unita[data-edificio=arena]{transform:translateX(-50%) scaleY(.86);transform-origin:50% 100%}
+ #strutture .edificio-unita[data-edificio=arena][data-in-rilievo=true]{transform:translate(-50%,-2%) scale(1.055,.87)}
+}
+@media(prefers-reduced-motion:reduce){#strutture .edificio-unita{transition:none}}
+#strutture .edificio-unita>#e-arena,
+#strutture .edificio-unita>#e-torre,
+#strutture .edificio-unita>#e-centrale{width:100%;transform:none}
+
+/* The doorway stays on the foundation; the tower grows upward on selection. */
+#app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"]{transform-origin:50% 100%}
+#app[data-scena="citta"] #strutture .edificio-unita[data-edificio="torre"][data-in-rilievo="true"]{transform:translateX(-50%) scale(1.035);filter:brightness(1.085) saturate(.98) drop-shadow(0 1px 2px #151b23ba)}
+#strutture .ombra[data-edificio="torre"]{display:none}
+
+/* The painted hangar already has broken ribs. Old copper outlines projected
+   beyond the ruin and appeared to float over the observatory approach on Fold. */
+#strutture .finiture[data-finitura="hangar"] :is(.incisione,.bordatura){display:none}
+
+/* Entrance art is inside the existing hit mask and shares the Arena's exact projection and lift. */
+#strutture .arena-varco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#e-arena[data-stato="rovina"] ~ .arena-varco[data-varco="rovina"],
+#e-arena[data-stato="ok"] ~ .arena-varco[data-varco="ok"]{display:block}
+
+#economia-dati{margin:4px 0 7px;font:650 11px/1.35 system-ui;color:#c7ecfc} #economia-dati[hidden]{display:none}

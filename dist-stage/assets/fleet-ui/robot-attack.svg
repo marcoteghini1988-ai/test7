@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="shell" x2="28%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff5ce"/><stop offset=".35" stop-color="#eeaf73"/><stop offset=".73" stop-color="#bf663b"/><stop offset="1" stop-color="#81432e"/>
+    </linearGradient>
+    <radialGradient id="optical-glass" cx="43%" cy="38%" r="68%">
+      <stop stop-color="#d4ffff"/><stop offset=".55" stop-color="#88f4f6"/><stop offset="1" stop-color="#48acb8"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48.5" fill="#141b25" stroke="#975637" stroke-width="2"/>
+  <circle cx="50" cy="50" r="44.5" fill="#111a24" stroke="#653b31" stroke-width="1.5"/>
+  <g stroke="#191d25" stroke-linejoin="round" stroke-width="2.4">
+    <path d="M17 41 23 37 25 64 18 58Z M83 41 77 37 75 64 82 58Z" fill="#d98753"/>
+    <path d="m23 37 9-12 11-5h14l11 5 9 12-2 23-10 12-9 7H44l-9-7-10-12Z" fill="url(#shell)"/>
+    <path d="m33 28 11-5h12l11 5-9 7H42Z" fill="#f3c291"/>
+    <path d="m27 43 12-5h22l12 5-4 14-13 4H44l-13-4Z" fill="#202c39"/>
+    <circle cx="50" cy="49" r="10.6" fill="#956347" stroke="#151c23" stroke-width="2"/>
+    <circle id="central-lens" cx="50" cy="49" r="8.5" fill="url(#optical-glass)" stroke="#326973" stroke-width=".9"/>
+    <path d="m38 64 8 2h8l8-2-4 8H42Z" fill="#38424c"/>
+  </g>
+</svg>

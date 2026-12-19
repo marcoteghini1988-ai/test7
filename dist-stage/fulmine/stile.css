@@ -1,0 +1,331 @@
+:root{color-scheme:dark;--inchiostro:#0b1520;--rame:#dbc098;--avorio:#fff4db;--nota:#ece2ce;--largo:min(100vw,65dvh);font-family:system-ui,-apple-system,sans-serif}
+*,*:before,*:after{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101921;color:var(--avorio)}
+#app{position:relative;width:100vw;height:100dvh;overflow:hidden;isolation:isolate;background:#121b22}
+[hidden]{display:none!important}.respiro{position:absolute;inset:0;pointer-events:none;background:center/max(100%,177.78dvh) 100% no-repeat var(--ampio-url,url('./art/citta-natura.webp'))}
+#stage{position:absolute;height:100%;width:var(--largo);left:50%;transform:translateX(-50%);overflow:hidden;touch-action:manipulation;isolation:isolate}
+
+@media(min-aspect-ratio:2/3){[data-scena=citta] #stage{mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}
+.fondale,.copertura,.panorama,#strutture,#personaggi{position:absolute;inset:0;width:100%;height:100%}.fondale{object-fit:fill;display:block;pointer-events:none}
+.copertura{display:none;pointer-events:none}#strutture,#personaggi{pointer-events:none}
+.edificio,.ombra{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);transform:translateX(-50%);pointer-events:none}
+.edificio{height:auto;display:block;filter:brightness(.93) saturate(.9);transform-origin:50% 93%;transition:transform .22s ease,filter .22s ease}
+.edificio[data-in-rilievo=true]{transform:translate(-50%, -8%) scale(1.085);filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:2}
+.ombra{bottom:calc(100% - var(--y) + .4%);height:calc(var(--w) * .075);width:calc(var(--w) * .98);background:radial-gradient(ellipse,#151519b0 0%,#1817176c 48%,transparent 74%);filter:blur(4px);mix-blend-mode:multiply}
+header{position:absolute;inset:0 0 auto;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) 25px max(15px,env(safe-area-inset-left));background:linear-gradient(#071524c5,transparent);pointer-events:none}
+.intestazione p,h1,h2{margin:0;text-shadow:0 2px 6px #0f1822}.soprattitolo{font-size:10px;font-weight:750;color:#ffe1a3;letter-spacing:.13em;line-height:1.28;margin:0 0 4px}h1,h2{font:500 clamp(26px,7vw,42px)/1.07 Georgia,serif}h2{font-size:clamp(20px,5.6vw,32px)}
+.hud{display:grid;grid-template:auto auto auto/1fr auto;gap:1px 8px;align-items:center;padding:5px 7px;background:#102131d9;border:1px solid #d5bd8775;border-radius:4px;font-size:10px;font-weight:670;text-align:right;white-space:nowrap}.hud span,.hud small{grid-column:1}.hud small{font-size:8px;color:#ffe1a3;letter-spacing:.1em}
+button{border:1px solid #dcc498;background:#e9d8b6;color:#122331;border-radius:4px;cursor:pointer;font:750 13px/1.15 system-ui;min-height:42px;padding:7px 10px;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disabled{opacity:.64;cursor:default}
+#pieno{pointer-events:auto;background:#182b3c;color:#fff4d8;grid-column:2;grid-row:1/4;min-height:36px;padding:5px 6px;font-size:23px}
+#suggerimento,#azzera{position:absolute;z-index:6;bottom:max(9px,env(safe-area-inset-bottom));margin:0;color:#ffefcf;background:#0d1d2bde;border:1px solid #c9ab7c72;border-radius:4px;padding:5px 8px;font-size:12px;line-height:1.1}#suggerimento{left:50%;transform:translateX(-50%);pointer-events:none}#azzera{right:12px;min-height:30px;font-size:10px;padding:4px 6px}
+#azioni-pannello{position:absolute;inset:auto 0 0;z-index:8;padding:26px 15px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#071524 0%,#081827f4 63%,transparent);pointer-events:none}
+.scheda{max-width:760px;margin:auto}#descrizione{margin:4px 0 7px;color:var(--nota);font-size:13px;line-height:1.31}#azioni{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}#azioni .secondario{background:#15283a;color:#fff1cf;border-color:#b89e75}
+#scelte-accessibili{position:absolute;left:12px;top:18%;z-index:6}.accesso{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);pointer-events:none;padding:0;min-height:0}.accesso:focus-visible{position:relative;width:auto;min-height:38px;height:auto;opacity:1;clip-path:none;pointer-events:auto;padding:6px;margin:2px}
+/* Hit targets stay large even though the actual people are grounded and smaller. */
+.persona{position:absolute;left:var(--x);top:var(--y);margin:-27.2px 0 0 -21px;width:42px;height:40px;min-height:0;border:0;background:none;padding:0;pointer-events:auto}
+.persona img{position:absolute;display:block;left:50%;bottom:calc(32% - var(--stat) * .080dvh);transform:translateX(-50%);height:calc(var(--stat) * 1dvh);width:auto;object-fit:contain;filter:drop-shadow(.6px 1px .75px #101519);pointer-events:none}
+.persona:before{content:'';position:absolute;left:50%;pointer-events:none;bottom:calc(32% - 1px);width:calc(var(--stat) * .45dvh);height:3px;transform:translateX(-50%);background:radial-gradient(ellipse,#151719cc,transparent 71%)}
+.stemma-sfida{position:absolute;z-index:1;left:50%;bottom:calc(32% + var(--stat) * .92dvh + 3px);transform:translateX(-50%);min-width:29px;height:20px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 4px;color:#ffefcd;background:#172932;border:1px solid #d5ad76;border-radius:4px;font:750 11px/1 system-ui;box-shadow:0 1px 3px #041215b8}
+.stemma-sfida::after{content:'';position:absolute;left:calc(50% - 2px);top:100%;width:4px;height:4px;transform:translateY(-1px) rotate(45deg);background:inherit;border:solid #d5ad76;border-width:0 1px 1px 0}
+.definizioni{position:absolute;pointer-events:none}.icona-sfida{width:13px;height:13px;flex:none;color:#ffdeaa;vertical-align:-2px}
+.persona[data-vinto=true] .stemma-sfida{color:#dbeadc;background:#213630;border-color:#95b5a2}.persona[data-vinto=true] .stemma-sfida::after{border-color:#95b5a2}.persona[data-vinto=true] .icona-sfida{color:#c1dfbc}
+.persona[aria-pressed=true]{z-index:2}.persona[aria-pressed=true] .stemma-sfida{color:#142431;background:#f4d294;border-color:#fff1cc}.persona[aria-pressed=true] .icona-sfida{color:inherit}.persona[aria-pressed=true] img{filter:drop-shadow(0 0 2px #f4d294) drop-shadow(.6px 1px .75px #101519)}
+#apri-sfidanti{pointer-events:auto;grid-column:1;grid-row:2;min-height:26px;padding:2px 6px;background:#243744;color:#ffe8b6;border:1px solid #b79767;font-size:10px}
+#apri-sfidanti .icona-sfida{width:12px;height:12px}
+#testata-azione{display:flex;align-items:center;gap:10px}#ritratto-sfidante{width:39px;height:49px;object-fit:contain;background:#20313acc;border:1px solid #c6a5757d;border-radius:4px;padding:3px}
+#registro-sfidanti{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:16px;border:1px solid #a68b66;border-radius:8px;background:#112433;color:var(--avorio);box-shadow:0 14px 60px #06141cbe}
+#registro-sfidanti::backdrop{background:#07152179}.registro-testa{display:flex;justify-content:space-between;align-items:center;gap:8px}.chiudi-registro{min-height:36px;background:#1f3545;color:var(--avorio)}
+.registro-legenda{font-size:12px;margin:9px 0 12px;color:#e0d1b3}
+#lista-sfidanti{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.riga-sfida{display:grid;width:100%;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;background:#1b3241;border-color:#b59b715c;color:#fff4db;font-size:13px;padding:4px 8px;min-height:46px}
+.riga-sfida img{width:28px;height:34px;object-fit:contain}.riga-sfida strong,.riga-sfida small{display:block}.riga-sfida small{margin-top:2px;font-size:10px;color:#d4c8ad}.esito-sfida{font-size:10px;color:#ffdb9e}.riga-sfida[data-vinto=true] .esito-sfida{color:#c1dfbc}
+@media(max-height:500px){.stemma-sfida{min-width:21px;height:15px;gap:2px;padding:0 2px;font-size:9px}.icona-sfida{width:10px;height:10px}}
+
+#veduta .panorama{transition:transform .23s ease;transform-origin:var(--mira-x) var(--mira-y)}
+#ottica{pointer-events:auto;position:absolute;left:67%;top:60%;width:21%;height:24%;background:transparent;border:0}
+[data-scena=torre] #veduta,[data-scena=binocolo] #veduta,[data-scena=torre] #interno,[data-scena=binocolo] #lenti,[data-scena=dettaglio] #dettaglio,[data-scena=serrature] #serrature{display:block}
+[data-scena=binocolo] #veduta .panorama{transform:translate(calc(50% - var(--mira-x)),calc(50% - var(--mira-y))) scale(1.68)}
+#lenti{background:radial-gradient(circle min(34vw,31dvh) at 37% 50%,transparent 94%,#101417 99%);mask-image:radial-gradient(circle min(34vw,31dvh) at 63% 50%,transparent 94%,#000 99%)}
+#dettaglio{background:radial-gradient(ellipse at 42% 60%,#3b454b,#0d1826 74%)}#dettaglio .ritratto{display:grid;align-items:center;width:min(94%, 46dvh);position:absolute;left:50%;top:48%;transform:translate(-50%,-50%)}.ritratto>*{grid-area:1/1;width:100%;height:auto}.ritratto svg{overflow:visible}
+#serrature{background:linear-gradient(180deg,#121a23 14%,#303438 60%,#65574c 60%,#272c31);padding:26% 9% 0}
+#serrature .parete{height:42%;display:grid;align-content:center;grid-template-columns:repeat(3,1fr);gap:10px;border:1px solid #baa584;padding:7%;background:repeating-linear-gradient(90deg,#30383c 0 11%,#444649 11% 22%);box-shadow:inset 0 0 34px #0a1119}
+.serratura{pointer-events:auto;aspect-ratio:1/1;border:2px solid #b4976d;border-radius:50%;background:radial-gradient(#65503a,#242e35 60%);color:#fff3ce;padding:0;font:700 19px Georgia}
+#serrature .pavimento{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:perspective(210px) rotateX(29deg);padding:8px 0}
+.botola{min-height:37px;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#725e48 0 6px,#4c4741 7px 8px);border:1px solid #b89668;font-size:10px}.botola[data-aperta=true]{background:#141c25;box-shadow:inset 0 5px 11px #000;color:#ffe7b0}
+[data-scena]:not([data-scena=citta]) :is(#personaggi,#strutture,#scelte-accessibili){display:none}
+@media(max-height:500px){#azioni-pannello{padding-top:14px}button{min-height:32px;padding:4px 7px}#descrizione{font-size:11px}h1{font-size:25px}h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.botola{position:relative;isolation:isolate;overflow:visible;transform-style:preserve-3d;perspective:220px;background:#171c24;text-shadow:0 1px 3px #070d18}
+.botola:before{content:'';position:absolute;inset:0;transform-origin:top;background:repeating-linear-gradient(90deg,#786950 0 8px,#50463a 8px 9px);border:1px solid #c2a277;box-shadow:inset 0 0 0 2px #494036,0 1px 2px #141720;z-index:-1;transition:transform .28s ease}
+.botola[data-aperta=true]:before{transform:rotateX(-76deg);box-shadow:0 5px 8px #1119}
+@media(min-aspect-ratio:3/4){#suggerimento{bottom:max(15px,env(safe-area-inset-bottom))}}
+/* The room and its empty recesses are artwork; the movable steel lids are separate. */
+#serrature{padding:0;background:center/100% 100% no-repeat var(--camera-url,url('./art/sala-serrature.webp'))}
+#serrature :is(.parete,.pavimento){position:absolute;inset:0;display:block;height:auto;padding:0;border:0;background:none;box-shadow:none;transform:none;pointer-events:none}
+#serrature .serratura{position:absolute;top:46.5%;left:var(--sx);width:19%;height:13%;transform:translate(-50%,-50%);border:0;border-radius:48%;box-shadow:none;background:transparent;color:transparent;pointer-events:auto}
+#serrature .serratura:disabled{opacity:1;cursor:default;border:1px solid #d5bd9466;box-shadow:inset 0 0 14px #c08d3b3d}
+#serrature .serratura:nth-child(1){--sx:26.6%}#serrature .serratura:nth-child(2){--sx:50%}#serrature .serratura:nth-child(3){--sx:73.3%}
+#serrature .botola{position:absolute;box-shadow:none;top:66.55%;height:4.7%;min-height:0;left:var(--hx);width:23.4%;background:none;border:0;color:transparent;text-shadow:none}
+#serrature .botola:nth-child(1){--hx:10.3%;--forma:polygon(25% 0,100% 0,88% 100%,0 100%)}
+#serrature .botola:nth-child(2){--hx:38.2%;--forma:polygon(10% 0,89% 0,100% 100%,0 100%)}
+#serrature .botola:nth-child(3){--hx:65.9%;--forma:polygon(0 0,73% 0,100% 100%,13% 100%)}
+#serrature .botola:before{clip-path:var(--forma);background:repeating-linear-gradient(86deg,#3b3832 0 2%,#44413b 3% 12%),linear-gradient(180deg,#4f4740,#272824);border:1px solid #826951;box-shadow:inset 0 0 8px #2b211b}
+#serrature .botola[data-aperta=true]:before{transform:rotateX(-80deg);background:#35312e}
+
+#veduta{--mira-x:58%;--mira-y:53%}
+.impianto{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);height:auto;transform:translateX(-50%);pointer-events:none;overflow:visible;transform-origin:50% 93%;transition:transform .22s ease}
+.impianto[data-in-rilievo=true]{transform:translate(-50%,-8%) scale(1.085);z-index:3}
+:is(.impianto,.ritratto svg) path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.isolante{stroke:#302018;stroke-width:11}
+.terminale{stroke:#ba8256;stroke-width:6}
+.bagliore-elettrico{stroke:#4aaaff;stroke-width:12;opacity:.82;filter:blur(7px)}
+.impulso{stroke:#c8f4ff;stroke-width:5.5;filter:drop-shadow(0 0 3px #2cbdff)}
+[data-impianto=arena] .impulso{stroke-width:3.8}
+[data-impianto=arena] .isolante{stroke-width:8}
+@media(prefers-reduced-motion:reduce){.impianto{transition:none}}
+
+#territorio{top:3%;height:94%}
+[data-impianto=torre] .impulso,[data-impianto=serrature] .impulso{stroke-width:9}
+[data-impianto=torre] .bagliore-elettrico{stroke-width:20}
+
+/* The city always occupies the viewport. On wider screens the artwork extends
+   its terrain, not the playable map, so none of the seven plots are clipped. */
+#app:fullscreen{height:100%;width:100%}
+[data-scena]:not([data-scena=citta]) .respiro{background:var(--veduta-url,url('./art/veduta-parte-alta.webp')) center 42% / cover no-repeat}
+[data-scena]:not([data-scena=citta]) #stage{width:min(100vw,72dvh)}
+[data-scena=torre] #stage,[data-scena=serrature] #stage{background:#26333b}
+#azioni-pannello[data-posizione=edificio]{
+ inset:var(--menu-y,0px) auto auto var(--menu-x,0px);
+ width:max-content;max-width:min(360px,calc(100vw - 18px));padding:6px 7px 7px;
+ color:#fff6e3;background:#132734f3;border:1px solid #d5bb8b;
+ border-radius:6px;box-shadow:0 6px 18px #12202c85;pointer-events:auto;
+}
+#azioni-pannello[data-posizione=edificio]:before{
+ content:'';position:absolute;top:-5px;left:var(--menu-freccia,50%);
+ width:8px;height:8px;transform:translateX(-50%) rotate(45deg);
+ background:#132734;border-left:1px solid #d5bb8b;border-top:1px solid #d5bb8b;
+}
+#azioni-pannello[data-posizione=edificio] .scheda{margin:0}
+#azioni-pannello[data-posizione=edificio] #categoria,#azioni-pannello[data-posizione=edificio] #descrizione{
+ clip-path:inset(50%);position:absolute;height:1px;width:1px;overflow:hidden;padding:0;white-space:nowrap;margin:0
+}
+#azioni-pannello[data-posizione=edificio] h2{font-size:clamp(14px,4.2vw,18px);line-height:1.13;margin:0 0 5px}
+#azioni-pannello[data-posizione=edificio] #azioni{gap:4px}
+#azioni-pannello[data-posizione=edificio] button{font-size:12px;padding:4px 7px;min-height:37px}
+@media(max-height:500px){
+ #azioni-pannello[data-posizione=edificio]{padding:4px 5px}
+ #azioni-pannello[data-posizione=edificio] button{min-height:30px}
+}
+
+#stato-azioni{margin:4px 0 0;color:#ffedc8;font-size:10px;line-height:1.15}
+/* Only moving pixels are replaced; the still image remains as fallback. */
+#strutture,#personaggi{z-index:3}
+#paesaggio-mosso,#tempesta,#pioggia-vicina{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paesaggio-mosso{z-index:1}
+#tempesta{z-index:2}
+#paesaggio-largo{position:absolute;left:50%;top:0;width:max(100%,177.78dvh);height:100%;transform:translateX(-50%);pointer-events:none}
+[data-scena]:not([data-scena=citta]) :is(#paesaggio-mosso,#tempesta,#pioggia-vicina,#paesaggio-largo){display:none}
+@media(prefers-reduced-motion:reduce){#paesaggio-mosso,#tempesta,#pioggia-vicina,#paesaggio-largo{display:none!important}}
+.hud{grid-template:auto auto auto auto/1fr auto}
+#audio{grid-column:1/3;justify-self:end;min-height:28px;padding:2px 6px;margin-top:3px;pointer-events:auto;background:#182b3c;color:#fff4d8;font-size:10px}
+#audio[aria-pressed=true]{background:#d7e8ee;color:#153240;border-color:#94cee5}
+.finiture .incisione{stroke:#302b29;stroke-width:5.4;opacity:.81}
+.finiture .bordatura{stroke:#cb9a66;stroke-width:2.15;opacity:.87}
+.finiture .spie{stroke:#ffcf80;stroke-width:4;opacity:.62;filter:drop-shadow(0 0 3px #8f4e1b)}
+.finiture[data-stato=ok] .spie{stroke:#9fe9ff;filter:drop-shadow(0 0 5px #4ccaff);animation:respiro-spie 5.2s ease-in-out infinite alternate}
+.finiture:nth-of-type(even) .spie{animation-delay:-2.3s}
+.impianto:not(.finiture) .bagliore-elettrico{animation:respiro-spie 3.8s ease-in-out infinite alternate}
+@keyframes respiro-spie{from{opacity:.44}to{opacity:.89}}
+@media(prefers-reduced-motion:reduce){
+ .finiture .spie,.impianto:not(.finiture) .bagliore-elettrico{animation:none!important}
+}
+.finiture[data-in-rilievo=true] .bordatura{stroke-width:3.05;opacity:1}
+.finiture[data-in-rilievo=true] .spie{stroke-width:5.5}
+
+/* These are distinct, transparent layers. Clouds pass behind the leaves and
+   the gust moves cut-out stems; the stone never goes through either effect. */
+:is(#nuvole-citta,#piante-citta){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nuvole-citta{z-index:2}#piante-citta{z-index:3}
+#tempesta{z-index:4}#pioggia-vicina{z-index:7}#strutture,#personaggi{z-index:5}
+:is(#nuvole-largo,#piante-largo){position:absolute;top:0;left:50%;width:max(100%,177.78dvh);height:100%;transform:translateX(-50%);pointer-events:none}
+@media(max-aspect-ratio: 2/3){:is(#paesaggio-largo,#nuvole-largo,#piante-largo){visibility:hidden}}
+[data-scena]:not([data-scena=citta]) :is(#nuvole-citta,#piante-citta,#nuvole-largo,#piante-largo){display:none}
+@media(prefers-reduced-motion:reduce){:is(#nuvole-citta,#piante-citta,#nuvole-largo,#piante-largo){display:none!important}}
+
+/* Fold / tablet: the same playable framing as the phone. Wide space is
+   filled with subdued colours from the same plate, never additional scenery. */
+@media(min-aspect-ratio:2/3){
+ [data-scena=citta][data-inquadratura=compatta] .respiro{background:#304946;overflow:hidden}
+ [data-scena=citta][data-inquadratura=compatta] .respiro::before{
+   content:'';position:absolute;inset:-40px;
+   background:var(--base-plate-url,url('./art/base-natura.webp')) center 53%/100% 100% no-repeat;
+   filter:blur(42px) saturate(.80) brightness(.77);
+ }
+ [data-scena=citta][data-inquadratura=compatta] #stage{
+   mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+ }
+}
+[data-inquadratura=compatta] :is(#paesaggio-largo,#nuvole-largo,#piante-largo){display:none!important}
+
+#personaggi{z-index:6}
+/* A very short landscape map brings the paved stops close together.
+   Shrink their hit bounds here only, so one challenger can't block another. */
+@media(max-height:500px){.persona{margin:-15.64px 0 0 -12.5px;width:25px;height:23px}}
+
+/* True 3D map and portrait. The same buttons remain the touch/keyboard targets. */
+#figure-citta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[data-scena]:not([data-scena=citta]) #figure-citta{display:none}
+.persona[data-modelo="3d"] img{opacity:0}
+.area-figura{position:absolute;left:50%;bottom:calc(32% - 1px);width:clamp(20px,calc(var(--stat)*.53dvh),32px);height:calc(var(--stat)*1dvh);transform:translateX(-50%);pointer-events:auto}
+#ritratto-3d:has(:not([hidden])){flex:none}
+#ritratto-3d:not(:has(:not([hidden]))){display:none}
+#figura-3d{display:block;width:94px;height:118px;border-radius:5px;border:1px solid #c0a27a94;background:radial-gradient(ellipse at 50% 42%,#40535d,#162a37 78%);object-fit:contain}
+#orienta-figura{margin-top:5px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 7px;pointer-events:auto}
+#orienta-figura label{font-size:11px;color:#eddfc5;grid-column:1}
+#gira-figura{accent-color:#e5c28c;grid-column:1;width:min(124px,29vw);margin:0;min-height:26px}
+#zoom-figura{grid-column:2;grid-row:1/3;min-height:34px;background:#1a3040;color:#ffe9bf;font-size:10px;padding:4px 6px}
+#zoom-figura[aria-pressed=true]{background:#e8c591;color:#132739}
+@media(min-width:650px){#figura-3d{width:128px;height:159px}}
+@media(max-height:500px){
+ #figura-3d{width:57px;height:72px}
+ #azioni-pannello:has(#figura-3d:not([hidden])){padding-top:12px}
+ .persona[data-incontro="6"] .stemma-sfida{left:calc(50% - 9px)}
+ .persona[data-incontro="7"] .stemma-sfida{left:calc(50% + 8px)}
+}
+@media(max-height:500px){
+ .persona[data-incontro="1"] .stemma-sfida{left:calc(50% - 13px)}
+ .persona[data-incontro="4"] .stemma-sfida{left:calc(50% + 10px)}
+}
+
+/* New painted silhouettes: do not trace the former ruins over the rebuilt forms. */
+.finiture[data-stato="ok"],.finiture[data-finitura="torre"]{display:none}
+#e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"]{width:min(var(--w),8dvh)}
+
+#e-torre[data-in-rilievo=true],.impianto[data-impianto="torre"][data-in-rilievo=true]{transform:translate(-50%,-3%) scale(1.055)}
+[data-impianto=serrature] .impulso,[data-impianto=torre] .impulso{stroke-width:3.4}
+[data-impianto=serrature] .bagliore-elettrico,[data-impianto=torre] .bagliore-elettrico{stroke-width:8}
+@media(max-width:500px) and (max-height:700px){
+ #e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"]{width:min(var(--w),8dvh,max(19px,calc((27.6dvh - 63px)/2.32)))}
+}
+/* Preserve actual space above the new observation tower on the smallest HUD. */
+@media(max-width:360px){
+ .intestazione h1{white-space:nowrap;font-size:clamp(20px,7vw,25px)}
+ .intestazione .soprattitolo{font-size:8px;letter-spacing:.07em}
+ header{gap:7px;padding-left:12px;padding-right:12px}
+}
+@media(min-width:650px) and (max-width:820px) and (min-height:501px){
+ [data-inquadratura=compatta] .intestazione h1{font-size:37px}
+}
+
+#apri-home{grid-column:1;pointer-events:auto;font-size:10px;min-height:26px;padding:3px 6px;background:#243744;color:#ffe8b6;border:1px solid #b79767}
+#home-prova{position:absolute;inset:0;z-index:6;overflow:hidden;}
+[data-scena=home] #stage,[data-scena=home] .respiro{visibility:hidden}
+[data-scena=home] #audio{display:none}
+[data-scena=home] .intestazione{display:none}
+[data-scena=home] header{justify-content:flex-end;background:none}
+[data-scena=home] .hud{grid-template:auto auto/auto}
+[data-scena=home] #pieno{grid-column:1;grid-row:auto}
+
+/* Terrazza di cresta: lo zoccolo e l'accesso sono parte del terreno; solo l'edificio si solleva. */
+#lotto-centrale{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:block}
+[data-scena]:not([data-scena=citta]) #lotto-centrale{display:none}
+@media(max-width:500px) and (max-height:700px){
+ #e-centrale,.ombra:has(+ #e-centrale){width:min(var(--w),max(29px,calc((24.1dvh - 118px)/.89)))}
+}
+@media(max-width:390px) and (max-height:700px){
+ .hud{column-gap:4px;padding-inline:5px}
+ #apri-home,#audio{grid-row:4;align-self:stretch;justify-self:stretch;margin-top:3px;min-height:26px;font-size:9px;padding-inline:5px}
+ #audio{grid-column:2}
+}
+
+/* Viste interne: il fondale è uno spazio osservabile, non il ritaglio della facciata. */
+#app[data-scena=dettaglio] .respiro{
+ background:linear-gradient(90deg,#08131bd6,#101d24b0 35%,#101d24b0 65%,#08131bd6),var(--interno-retro) center 46%/cover no-repeat;
+ filter:blur(8px);transform:scale(1.05);opacity:.85;
+}
+#app[data-scena=dettaglio] #stage{width:min(100vw,75dvh)}
+#dettaglio{overflow:hidden;background:#131f27}
+#foto-interno{object-fit:cover;object-position:50% 49%;height:100%;width:100%;transform-origin:50% 57%;transition:transform .47s cubic-bezier(.17,.65,.26,1);filter:saturate(.91)}
+#dettaglio[data-punto=sinistra] #foto-interno{transform:translate(8%,1.8%) scale(1.22)}
+#dettaglio[data-punto=destra] #foto-interno{transform:translate(-8%,1.8%) scale(1.22)}
+#dettaglio[data-punto=sigillo] #foto-interno{transform:scale(1.25)}
+#dettaglio::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07152440,transparent 25%,transparent 64%,#08131c39),radial-gradient(ellipse at 50% 48%,transparent 61%,#08121c65);pointer-events:none}
+#dettaglio[data-lingua=arena][data-aperto=true]::after{background:radial-gradient(ellipse at 50% 66%,#ffc26a26,transparent 34%),radial-gradient(ellipse at 50% 48%,transparent 61%,#08121c65)}
+[data-scena=dettaglio] #azioni-pannello{background:linear-gradient(0deg,#071524 0%,#091827f5 68%,transparent)}
+
+/* Il vetro della torre e gli strati della veduta restano nella stessa gerarchia.
+   Il diaframma non modifica il panorama e permette il movimento controllato. */
+#veduta{--mira-z:1.55}
+[data-scena=binocolo] #veduta .panorama{transform:translate(calc(50% - var(--mira-x)),calc(46% - var(--mira-y))) scale(var(--mira-z))}
+#lenti{background:none;mask-image:none;z-index:8}
+#mira-binocolo{position:absolute;z-index:9;inset:12% 0 23%;cursor:grab;touch-action:none;outline-offset:-3px}
+#mira-binocolo:active{cursor:grabbing}
+[data-scena=binocolo] #stage{touch-action:none}
+[data-scena=torre] #ottica:hover{box-shadow:0 0 16px #72adbd90;border:1px solid #9ae1f391}
+[data-scena=torre][data-torre-integra=true] #interno::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,transparent 44%,#e0c3930b 76%,#e0c39330);pointer-events:none}
+
+/* Serrature: sedi incise, chiave visibile durante la rotazione, sportelli montati a
+   filo della sala dipinta. Sotto ogni anta resta il vuoto originale del vano. */
+#serrature .serratura{top:46.5%;height:12%;width:19%;outline-offset:-2px;border-radius:49%;perspective:160px}
+#serrature .serratura:focus-visible{outline:2px solid #a9e3ed}
+#serrature .serratura:hover:not(:disabled){box-shadow:inset 0 0 0 1px #ecc79d80,0 0 20px #daa86d60}
+#serrature .serratura:disabled{border:none;box-shadow:none}
+.numero-serratura{position:absolute;bottom:-13%;left:50%;transform:translateX(-50%);color:#e4c69b;font:700 clamp(9px,2.4vw,14px)/1 Georgia;text-shadow:0 1px 3px #0e1419;pointer-events:none}
+.serratura:disabled .numero-serratura{color:#92dccb}
+.chiave-di-prova{opacity:0;position:absolute;left:2%;top:38%;width:81%;height:28%;transform-origin:75% 46%;pointer-events:none}
+.serratura[data-gira=true] .chiave-di-prova{animation:gira-chiave .34s cubic-bezier(.15,.55,.3,1) both}
+@keyframes gira-chiave{
+ 0%{opacity:0;transform:translateX(-17%) rotateZ(-20deg)}
+ 22%{opacity:1;transform:translateX(0) rotateZ(0)}
+ 80%{opacity:1;transform:translateX(0) rotateZ(68deg) rotateY(20deg)}
+ 100%{opacity:0;transform:translateX(0) rotateZ(72deg)}
+}
+#serrature .botola{
+ top:66.7%;height:3.85%;left:var(--sx);width:var(--aw);perspective:180px;overflow:visible;isolation:auto;transform-style:preserve-3d;
+}
+#serrature .botola:nth-child(1){--sx:12.5%;--aw:21.1%;--forma:polygon(23% 0,100% 0,88% 100%,0 100%)}
+#serrature .botola:nth-child(2){--sx:40.45%;--aw:19.2%;--forma:polygon(11% 0,89% 0,100% 100%,0 100%)}
+#serrature .botola:nth-child(3){--sx:66.15%;--aw:21.75%;--forma:polygon(0 0,78% 0,100% 100%,12% 100%)}
+#serrature .botola::before{display:none}
+.botola-coperchio{
+ position:absolute;inset:0;clip-path:var(--forma);transform-origin:center top;transform-style:preserve-3d;will-change:transform;
+ background:repeating-linear-gradient(90deg,transparent 0 16%,#c6a57928 17% 18%,#16141548 19% 20%),linear-gradient(180deg,#7a624b 0%,#3e3931 57%,#282926 92%,#a0825d 96%);
+ box-shadow:inset 0 0 0 1px #a88762,inset 0 -3px 4px #0d1114,inset 0 0 12px #a37a4c33;
+ transition:transform .6s cubic-bezier(.16,.76,.25,.98);
+}
+.botola-coperchio::before,.botola-coperchio::after{
+ content:'';position:absolute;top:3%;height:15%;width:17%;background:linear-gradient(180deg,#b1906b,#51483b);box-shadow:0 1px 2px #15181b;
+}
+.botola-coperchio::before{left:23%}.botola-coperchio::after{right:23%}
+.botola-coperchio i{
+ position:absolute;left:11%;right:11%;height:1px;background:#1a1b1b8c;box-shadow:0 1px #b28c5a35;
+}
+.botola-coperchio i:nth-child(1){top:26%}.botola-coperchio i:nth-child(2){top:42%}.botola-coperchio i:nth-child(3){top:75%}
+.botola-coperchio span{position:absolute;left:44%;bottom:16%;width:12%;height:20%;border:1px solid #bc9e70;border-bottom-color:#403728;border-radius:40%;box-shadow:0 1px 2px #17130e}
+#serrature .botola[data-aperta=true] .botola-coperchio{transform:rotateX(-102deg);filter:brightness(.65)}
+.botola-esito{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+:is(.impianto[data-impianto=serrature],.ritratto svg) .foro-serratura{fill:#151413;stroke:#ad7842;stroke-width:1.6;paint-order:stroke;filter:drop-shadow(0 1px 1px #18121a)}
+@media(prefers-reduced-motion:reduce){.botola-coperchio,#foto-interno{transition:none!important}.chiave-di-prova{animation:none!important}}
+[data-impianto=serrature] .bagliore-elettrico{stroke-width:6;opacity:.46}
+[data-impianto=serrature] .impulso{stroke-width:2.5;opacity:.7}
+
+/* Nel Fold anche le fasce laterali appartengono alla sala, non al panorama esterno. */
+#app[data-scena=serrature] .respiro{
+ background:linear-gradient(90deg,#09131bd6,#19242a7f 35%,#19242a7f 65%,#09131bd6),var(--camera-url,url('./art/sala-serrature.webp')) center 53%/cover no-repeat;
+ filter:blur(8px) brightness(.74);transform:scale(1.05);
+}
+#app[data-scena=torre] .respiro{
+ background:linear-gradient(90deg,#09131bc7,#14242b34 35%,#14242b34 65%,#09131bc7),url('./art/sala-torre.webp') center 53%/cover no-repeat #14242b;
+ filter:blur(9px) brightness(.7);transform:scale(1.05);
+}
+#app[data-scena=binocolo] .respiro{background:#07121d}
+@media(min-aspect-ratio:3/4){
+ [data-scena=serrature] #stage,[data-scena=torre] #stage,[data-scena=dettaglio] #stage{
+ mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+ }
+}
+.caricamento-interno{display:none;position:absolute;z-index:2;left:50%;top:48%;color:#e7ceb1;transform:translate(-50%,-50%);white-space:nowrap;font:650 13px system-ui}
+#dettaglio:is([data-pronto=attesa],[data-pronto=errore]) .caricamento-interno{display:block}
+#dettaglio[data-pronto=attesa] .caricamento-interno{animation:appare-fondale 1ms .33s both}
+@keyframes appare-fondale{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#dettaglio[data-pronto=attesa] .caricamento-interno{animation:none}}
