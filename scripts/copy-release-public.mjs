@@ -30,7 +30,7 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   await mkdir(dest, {recursive:true});
   const existing = await readdir(dest);
   if(existing.includes('world2475')) throw new Error('Release output already contains old world; build into a clean output.');
-  const streamed=new Set(['biblioteca-v12/faces','fleet-weapon-fronts/robot-attack','fleet-weapon-fronts/full-bleed/sixth','fleet-weapon-fronts/full-bleed/eighth','fleet-weapon-fronts/full-bleed/ninth','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
+  const streamed=new Set(['biblioteca-v12/faces','fleet-weapon-fronts/robot-attack','fleet-weapon-fronts/full-bleed/sixth','fleet-weapon-fronts/full-bleed/eighth','fleet-weapon-fronts/full-bleed/ninth','fleet-weapon-fronts/full-bleed/tenth','mother-cards','mother-machines','support-machines','fusion-pair-cards','guardian-combo','launch-characters'].map(p=>join(src,'assets',p)));
   // maglioPerspectiveRenderer loads these four images only from the pinned
   // VITE_ASSET_ROOT on Pages. Keep the atlas and all local/offline builds.
   const streamedViews=new Set([0,1,2,3].map(tier=>

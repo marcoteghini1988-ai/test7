@@ -93,6 +93,36 @@ const sixthIds=[
  'weapon-memory-plasma',
  'weapon-memory-plasma-rarity-l'
 ];
+const tenthIds=[
+ "weapon-design-20261126-mineral-tempeste-silicee",
+ "weapon-design-20261126-mineral-tempeste-silicee-rarity-e",
+ "weapon-design-20261126-mineral-tempeste-silicee-rarity-l",
+ "weapon-design-20261126-mineral-macigni-tettonici",
+ "weapon-design-20261126-mineral-macigni-tettonici-rarity-e",
+ "weapon-design-20261126-mineral-macigni-tettonici-rarity-l",
+ "weapon-design-20261126-mineral-collettore-frammenti",
+ "weapon-design-20261126-mineral-collettore-frammenti-rarity-e",
+ "weapon-design-20261126-mineral-collettore-frammenti-rarity-l",
+ "weapon-design-20261202-mineral-stratal-clamp",
+ "weapon-design-20261202-mineral-stratal-clamp-rarity-e",
+ "weapon-design-20261202-mineral-stratal-clamp-rarity-l",
+ "weapon-design-20261202-mineral-quartz-fault-loom",
+ "weapon-design-20261202-mineral-quartz-fault-loom-rarity-e",
+ "weapon-design-20261202-mineral-quartz-fault-loom-rarity-l",
+ "weapon-sequence-2",
+ "weapon-sequence-2-rarity-e",
+ "weapon-sequence-2-rarity-l",
+ "weapon-sequence-3",
+ "weapon-sequence-3-rarity-l",
+ "weapon-designed-refrigerant-bassa-marea",
+ "weapon-designed-refrigerant-bassa-marea-rarity-e",
+ "weapon-designed-refrigerant-bassa-marea-rarity-l",
+ "weapon-designed-refrigerant-alta-marea",
+ "weapon-designed-refrigerant-alta-marea-rarity-l",
+ "weapon-design-20261126-refrigerant-marea-laterale",
+ "weapon-design-20261126-refrigerant-marea-laterale-rarity-e",
+ "weapon-design-20261126-refrigerant-marea-laterale-rarity-l"
+];
 const ninthIds=[
  "weapon-design-20261126-void-inversione-vitale",
  "weapon-design-20261126-void-inversione-vitale-rarity-e",
@@ -151,10 +181,10 @@ const eighthIds=[
 ];
 const fifthIds=fifthBatch.map(([id])=>id);
 
-test('La base comune accetta soltanto le 229 varianti approvate',()=>{
- const ids=['weapon-design-20261126-gravity-tenebre-infinite',...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
+test('La base comune accetta soltanto le 257 varianti approvate',()=>{
+ const ids=['weapon-design-20261126-gravity-tenebre-infinite',...tenthIds,...ninthIds,...eighthIds,...sixthIds,...fifthIds,...fourthIds,...terrainIds,...singleShots,...FAN_FRAGMENT_CARD_IDS.slice(0,4),...families.flatMap(([stem])=>suffixes.map(s=>stem+s))];
  assert.deepEqual(Object.keys(catalog).filter(fullBleedArt).sort(),ids.sort());
- assert.equal(new Set(ids.map(fullBleedArt)).size,229);
+ assert.equal(new Set(ids.map(fullBleedArt)).size,257);
  for(const [stem] of families)assert.equal(fullBleedArt(stem+'-rarity-x'),null);
  assert.equal(fullBleedArt('weapon-memory-plasma-rarity-e'),null);
 });
@@ -321,7 +351,7 @@ for(const id of fourthIds)test('Quarto lotto · '+id,()=>{
 
 test('Robot Attack illustrati: terminologia delle Macchine su fronti e descrizioni IT/EN',()=>{
  const ids=Object.keys(catalog).filter(id=>fullBleedArt(id));
- assert.equal(ids.length,229);
+ assert.equal(ids.length,257);
  for(const id of ids){
   for(const text of [card(id).effectProposed,catalog[id].effectProposed,print[id]?.effectProposed,
     ...['it','en'].flatMap(locale=>{
@@ -425,4 +455,30 @@ test('Nono lotto · le prime 24 edizioni restano invariate',()=>{
   return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
  });
  assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'71026fe2a733a90f64f40c71f528975b2553abaea15817641eda60e8426ffb6b');
+});
+
+test('Decimo lotto · 28 edizioni e combo, mano e dettaglio IT/EN',()=>{
+ assert.equal(tenthIds.length,28);
+ const rows=tenthIds.map(id=>{
+  const path=fullBleedArt(id);
+  assert.equal(path,'/assets/fleet-weapon-fronts/full-bleed/tenth/'+id+'.webp');
+  assert.equal(cardPreviewFacePath(id),path);
+  const spec=catalog[id].effectSpec,p=spec.weaponProfile||spec;
+  for(const locale of ['it','en']){
+   const f=fullBleedFields(id,locale);
+   const power=p.soloDamage??p.baseDamage;
+   if(p.pattern==='high-tide'){
+    assert.equal(f.primary,'ATK ×'+p.comboMultiplier);
+    assert.ok(f.lines.join(' ').includes(String(p.maxDamage)));
+   }else assert.ok(f.primary.startsWith('ATK '+power));
+   if(p.sequenceStage)assert.ok(f.lines.join(' ').includes(p.chainDamage+' HP'));
+   if(p.sequenceStage===2)assert.equal(f.duration,locale==='it'?'1 o 2 turni':'1 or 2 turns');
+   if(p.recoilDamage)assert.ok(f.lines.join(' ').includes(p.recoilDamage+' HP'));
+   assert.equal(f.tier,['Comune','Rara','Epica','Leggendaria'].indexOf(card(id).rarita));
+   assert.ok(f.lines.every(line=>localizedCardText(card(id),locale).description.includes(line)));
+   assert.ok(cardFrontLayout(f,true).some(t=>t.value===f.primary));
+  }
+  return id+' '+createHash('sha256').update(readFileSync('public'+path)).digest('hex');
+ });
+ assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'),'9b0f343866414888dc4fd89305201bf8e910c809d0439b379063224d3606da17');
 });
