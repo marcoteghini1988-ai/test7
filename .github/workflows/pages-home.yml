@@ -1,6 +1,11 @@
 name: Home ufficiale su Pages
 on:
   workflow_dispatch:
+    inputs:
+      build_staging:
+        description: Aggiorna anche il collaudo completo
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['.github/workflows/pages-home.yml']
@@ -13,6 +18,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' &&
+      github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]') ||
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
       github.event.head_commit.message == 'Pubblica Home Helios e Biblioteca v12 [pages-41a83cac]') ||
       (github.event.before == '5c0b345f5ce9f8d971d949016a643fbf0e46030d' &&
@@ -29,10 +36,11 @@ jobs:
       github.event.head_commit.message == 'Pubblica il collaudo pubblico delle dieci Officine [pages-4b566b15]'))
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     env:
+      STAGING_REQUESTED: ${{ inputs.build_staging == true || github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]' }}
       VITE_PUBLIC_BASE: /test7/
-      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/public/assets/
+      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-71ce9a53]' && '71ce9a53e45a8ba32a29b885fe30bf3e380ff083' || github.sha }}/public/assets/
       ECLISSI_WEB_LIGHT: '1'
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +53,34 @@ jobs:
       - run: node --test scripts/campaign-market-economy.test.mjs scripts/officina-fulmine.test.mjs scripts/officina-fulmine-audio.test.mjs
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
+      - name: Compila il gioco di collaudo separato
+        if: env.STAGING_REQUESTED == 'true'
+        run: |
+          mv dist-release dist-production
+          VITE_PUBLIC_BASE=/test7/collaudo-gioco/ npm run build:release
+          mv dist-release dist-staging
+          mv dist-production dist-release
+          python3 scripts/staging/integra-officine-staging.py dist-staging --apply-staging-only
+          node scripts/staging/esterno.mjs dist-staging
+          node scripts/staging/citta.mjs dist-staging
+          node scripts/staging/applica.mjs dist-staging/collaudo/officine/index.html dist-staging/collaudo/officine/index.html
+          STAGE_REMOTE_PACK=1 STAGE_OFFICIAL_SHA="$(printf %s "$VITE_ASSET_ROOT" | cut -d/ -f6)" STAGE_OFFICIAL_PUBLIC=public node scripts/staging/postbuild.mjs dist-staging /test7/collaudo-gioco/ dist-release
+          node scripts/staging/remote-bootstrap.mjs manifest dist-staging
+      - name: Salva i file del collaudo sul ramo GitHub dedicato
+        id: stage_pack
+        if: env.STAGING_REQUESTED == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/staging/publish-stage.sh "$PWD/dist-staging"
+      - name: Mantieni il link del collaudo senza sostituire la Home pubblica
+        env:
+          STAGE_SHA: ${{ steps.stage_pack.outputs.sha }}
+        run: |
+          stage_sha="${STAGE_SHA:-$(git ls-remote origin refs/heads/collaudo-gioco-assets | cut -f1)}"
+          if [[ -n "$stage_sha" ]]; then
+            node scripts/staging/remote-bootstrap.mjs bootstrap dist-release/collaudo-gioco "$stage_sha" dist-stage
+          fi
+          node scripts/verify-pages-home.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-release
