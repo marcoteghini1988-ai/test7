@@ -119,3 +119,65 @@ dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
 .f1-room .f1-pack-action{position:absolute;top:var(--y);left:var(--x);translate:-50% -50%;z-index:11;white-space:nowrap}
 
 .f1-room .f1-sample{animation:none}
+
+/* Home Shop: opening hardware and motions, scoped to the seven-card prize. */
+.f1-room .foil,.f1-room .slipcase{
+ --alloy:linear-gradient(110deg,#181719,#484344 28%,#262528 60%,#393533 86%,#191816);
+ --ink:#eee6d8;--edge:#584c42;--metal:#2d2925
+}
+.f1-room .unboxing{height:calc(100% - 62px);position:relative;isolation:isolate;container-type:size;perspective:980px;user-select:none;-webkit-user-select:none}
+.f1-room .unboxing footer{position:absolute;bottom:1%;width:100%;display:flex;justify-content:center;align-items:center;gap:9px;min-height:48px;line-height:1.25;font:600 clamp(13px,4cqw,17px) system-ui;color:#ffebc7;text-shadow:0 2px 4px #000}
+.f1-room .unboxing button:not(.jade-key){background:none;border:0;padding:0;color:inherit;min-width:44px;min-height:44px}
+.f1-room .slipcase{position:absolute;left:50%;top:14%;height:min(55%,97cqw);aspect-ratio:2/3;transform:translateX(-50%) rotateX(11deg) rotate(-4deg);animation:f1-lay-case .64s ease-out;transition:top .38s,height .38s;filter:drop-shadow(5px 14px 10px #1108009e)}
+@keyframes f1-lay-case{from{transform:translate(-96%,53%) rotateX(29deg) rotate(-12deg) scale(.6)}}
+.f1-room [data-stage=tray] .slipcase{top:2%;height:min(43%,96cqw)}
+.f1-room .slipcase .foil{position:absolute;inset:0;width:100%;pointer-events:none;box-shadow:inset 1px 1px 1px #fff9,inset -2px -1px 3px #0007,0 2px var(--edge),0 6px 4px #0c0806ad}
+.f1-room [data-stage=sealed] .inner-tray{transform:none}
+.f1-room .inner-tray{position:absolute;inset:4% 1% -4%;background:linear-gradient(105deg,#140f0a,#493831 48%,#150e0a);border-radius:2%;box-shadow:inset 0 0 0 2px var(--edge),inset 0 -7px 0 var(--metal),0 5px 2px #0f0907;transform:translateY(calc(var(--pull,0)*78%));transition:transform .22s ease-out}
+.f1-room .case-back{display:block;position:absolute;inset:0;background:#09111a var(--back) center/100% 100% no-repeat;border-radius:6%;box-shadow:0 1px #bf9461,0 3px 5px #080706}
+.f1-room .inner-tray .case-back{inset:4% 4% 8%;box-shadow:0 1px #b59574,0 3px #241911,0 4px #b59574,0 6px #241911,0 7px #b59574,0 9px #241911,0 10px #b59574,0 12px #130c08}
+.f1-room .unboxing .tray-pull,.f1-room .unboxing .seal-pull{position:absolute;touch-action:none;cursor:grab;display:grid;place-items:center;z-index:3;-webkit-tap-highlight-color:transparent}
+.f1-room .unboxing .tray-pull{top:98%;left:50%;transform:translateX(-50%);width:48%;height:20%}
+.f1-room .tray-pull span{align-self:start;width:74%;color:var(--ink);background:var(--alloy);border-radius:0 0 6px 6px;box-shadow:0 2px var(--edge),0 4px 5px #0009,inset 0 3px 5px #0007;font-size:23px;line-height:1.6}
+/* The fold runs across a stationary disc. The lifted back reflects
+   about the fold, so its loose edge travels twice as far as the crease. */
+.f1-room .tamper,.f1-room .detached{
+ position:absolute;left:20%;top:100%;transform:translate(-50%,-70%);width:clamp(40px,23%,52px);
+ aspect-ratio:1;z-index:4;--paper:linear-gradient(105deg,#b1793b,#fbe3b4 21%,#ffefca 55%,#d9ab6b 85%,#ffe5b2)
+}
+.f1-room .tamper .seal-pull{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;cursor:grab}
+.f1-room .tamper .seal-pull:active{cursor:grabbing}
+.f1-room .sticker{
+ position:absolute;width:var(--disc);aspect-ratio:1;pointer-events:none;
+ --fold:calc(17% + 83% * var(--pull,0));filter:drop-shadow(0 1px 1px #180b04b0)
+}
+.f1-room .tamper{container-type:inline-size;--disc:100cqw}
+.f1-room .sticker:before,.f1-room .sticker i,.f1-room .sticker i:before{
+ content:"";position:absolute;inset:0;border-radius:50%
+}
+.f1-room .sticker:before{
+ background:linear-gradient(transparent 66%,#ffedb6a3 69%,#51230d99 71%,#3f1f1099 76%,#4d271533 96%),
+ linear-gradient(115deg,#a45320,#ec9946 34%,#ffbf69 52%,#dd7632 78%,#9d4d20);
+ box-shadow:inset 0 0 0 1px #ffe5a798,inset 0 -2px 3px #71371566;
+ clip-path:inset(0 0 0 var(--fold));transition:clip-path .19s
+}
+.f1-room .sticker i{
+ transform:translateX(calc(2 * var(--fold) - 100%));
+ filter:drop-shadow(2px 2px 2px #411903ab);transition:transform .19s
+}
+.f1-room .sticker i:before{
+ clip-path:inset(0 0 0 calc(100% - var(--fold)));transition:clip-path .19s,background-position .19s;
+ background:linear-gradient(90deg,#8e4c1e,#fff0cd 5px,transparent 11px) no-repeat,var(--paper);
+ background-position:calc(var(--fold) - 100%) 0,center;background-size:200% 100%,cover;
+ box-shadow:inset -1px 1px 1px #fff6de
+}
+.f1-room [data-grab] .inner-tray,.f1-room [data-grab] .sticker i,.f1-room [data-grab] .sticker:before,.f1-room [data-grab] .sticker i:before{transition:none}
+.f1-room .slipcase[data-away=true]{top:2%;height:min(43%,96cqw);animation:f1-pack-away .45s forwards;pointer-events:none}
+.f1-room .slipcase[data-away=true] .inner-tray{transform:translateY(97%)}
+@keyframes f1-pack-away{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translate(-50%,-112%) rotate(8deg);opacity:0}}
+.f1-room .f1-unbox.unboxing{position:absolute;inset:0;z-index:16;height:auto;background:radial-gradient(ellipse at 50% 40%,#142131de,#090d14e8);touch-action:none}
+.f1-room .f1-unbox .slipcase .foil{display:block;height:100%;object-fit:fill}
+.f1-room .f1-unbox .slipcase{height:min(53%,55cqw);top:14%}
+.f1-room .f1-unbox[data-stage=tray] .slipcase{top:9%;height:min(42%,46cqw)}
+.f1-room .f1-unbox footer{padding:0 12px;text-align:center;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.f1-room .f1-unbox *{animation:none!important;transition:none!important}}
