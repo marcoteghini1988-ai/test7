@@ -176,6 +176,7 @@ export function cardFacePath(id,level=1){
 }
 // I fronti approvati originali conservano percorso e hash; il renderer usa la variante cromatica verificata.
 export function cardDisplayFacePath(id,level=1){
+ if(ENERGY_CARD_BY_ID[id])return cardTextBasePath(id);
  const source=cardFacePath(id,level);
  return source?(cardTextBasePath(id)||officialWeaponDisplayFacePath(id)||source):null;
 }

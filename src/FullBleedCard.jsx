@@ -1,3 +1,4 @@
+import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {hasD02Front} from './counterD02Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
@@ -49,7 +50,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   observer.observe(svg);
   return ()=>observer.disconnect();
  },[]);
- const prism=f.tier===3,outline=hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
+ const prism=f.tier===3,outline=hasEnergy40Front(cardId)||hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
  const stop=f.tier===1?[0,.47,.64,.8,1]:[0,.35,.60,.81,1];
  const colors={category:f.labelColor||f.accent,title:'#fff5e3',primary:'#fff2dc',cost:'#ffd9a8',duration:'#ffd9a8',rarity:`url(#${prefix}metal)`};
  // Fit only the overflowing line, after font load and every locale change.

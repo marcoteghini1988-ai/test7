@@ -1,3 +1,4 @@
+import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedFields} from './fullBleedCard.js';
@@ -144,7 +145,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
  return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
- if(hasCounter40Front(id)||!hasCardTextLayer(id))return null;
+ if(hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
  const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
  if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));
