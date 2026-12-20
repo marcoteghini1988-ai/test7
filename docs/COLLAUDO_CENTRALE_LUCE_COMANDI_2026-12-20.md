@@ -1,0 +1,2 @@
+# Centrale delle Tre Lampade · Comandi di ricostruzione e depositi
+Solo collaudo. In rovina, l’ispezione esterna mostra solo l’azione Ricostruisci; dopo la ricostruzione, mostra solo Entra. Non sono presenti un livello o un potenziamento dell’edificio all’esterno. Dentro ciascun deposito mostra il livello attuale, la produzione oraria e il confronto corrente/successivo per produzione e capienza, con costo e tempo. Produzione, monete, regole di spesa, conferma Prismi, lavoro indipendente e navigazione orizzontale restano invariati.
