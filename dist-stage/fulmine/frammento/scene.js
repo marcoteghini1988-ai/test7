@@ -8,14 +8,14 @@ const publicArt=p=>new URL('../../assets/'+p,base).href;
 const chamberSpecs=Object.freeze([
  {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
  {id:'centro',label:'Sala centrale',index:0,prefix:''},
- {id:'destra',label:'Sala del pacchetto',index:1,prefix:'des-'},
- {id:'quarta',label:'Quarta sala della Centrale',index:2,prefix:'quarta-'},
+ {id:'destra',label:'Sala delle riserve della Centrale',index:1,prefix:'des-'},
+ {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50+.12*(216/433-.5),.427+.12*(1024/1536)*440/433*(212/440-.5),.12*176/433]}},
 ]);
 const geometry={
  piece:[.742,.899,.085],socket:[.50,.427,.12],seated:[.50+(.12*(204/433-.5)),.427+(.12*1024/1536*440/433*(212/440-.5)),.12*112/433],pit:[.50,.775,.535,.096],
  lift:[.50,.849,.52],chest:[.50,.700,.42],display:[.50,.56,.67],
 };
-const mapRoom=(s,n)=>n==='sala'&&s.index!==0?'sala-'+s.id+'.webp':n+'.webp';
+const mapRoom=(s,n)=>s.index===2&&['alloggio','frammento'].includes(n)?'quarta-'+n+'.webp':n==='sala'&&s.index!==0?'sala-'+s.id+'.webp':n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
 for(const room of chamberSpecs)for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
  const id=mapRoom(room,name);if(preload.has(id))continue;
@@ -39,12 +39,18 @@ function position(node,[x,y,w,h]){
 const doorSvg='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
 const arrowSvg=dir=>'<svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="'+(dir<0?'M12 3L4 12l8 9':'M4 3l8 9-8 9')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 let session=null;
-function open({onClose,centralOnline,claimFourth}={}){
- const ownFragment=i=>i===2?hasFragment():window.VolteraEconomia.snapshot()?.fragments.includes(i+2);
+function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
+ const wallet=window.VolteraEconomia;
+ const ledger=()=>window.frameElement?.fulmineRoomPrizes;
+ const ownFragment=i=>i===2?hasFragment():wallet.commonFragments()>0;
  const hasFragment=()=>{try{return localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{return false;}};
+ const rewardClaimed=spec=>spec.index===1?reservesClaimed?.()===true:
+  ledger()?.claimed?.(spec.id)===true;
+ const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
+  !ownFragment(spec.index)?'Serve un frammento di Fulmine comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
  const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
- const el=label(create('dialog','f1-room'),'Sale delle tre serrature');
+ const el=label(create('dialog','f1-room'),'Sale delle quattro serrature');
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
  const status=create('p','f1-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');el.append(status);
  const exit=makeButton('f1-return','Torna a Città Fulmine');exit.title='Torna a Città Fulmine';exit.innerHTML=doorSvg;el.append(exit);
@@ -92,9 +98,9 @@ function open({onClose,centralOnline,claimFourth}={}){
   deck.append(raster(spec,'pedana','f1-pedana'));assembly.append(deck);crop.append(assembly);plate.append(crop);
   const chest=makeButton('f1-object f1-baule','Apri il baule');position(chest,g.chest);chest.disabled=true;
   chest.append(raster(spec,'baule-chiuso','f1-chiuso'),raster(spec,'baule-aperto','f1-aperto'));assembly.append(chest);
-  const seat=makeButton('f1-object f1-alloggio','Alloggio del frammento');position(seat,g.socket);
+  const seat=makeButton('f1-object f1-alloggio',spec.index===2?'Alloggio del frammento speciale a due punte':'Alloggio del frammento comune');position(seat,g.socket);
   seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
-  const piece=makeButton('f1-object f1-frammento','Frammento di Fulmine. Trascina fino all’alloggio o seleziona per collocarlo.');
+  const piece=makeButton('f1-object f1-frammento',(spec.index===2?'Frammento speciale a due punte':'Frammento Fulmine comune')+'. Trascina fino all’alloggio o seleziona per collocarlo.');
   position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(!ownFragment(spec.index))piece.hidden=true;
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
@@ -106,7 +112,8 @@ function open({onClose,centralOnline,claimFourth}={}){
   }
   function seatPiece(){
    if(state!=='inizio'||active!==spec.index)return;
-   if(spec.index===2&&fourthGate()){announcing(fourthGate());return;}
+   const reason=needs(spec);if(reason){announcing(reason);return;}
+   if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo frammento non è disponibile.');return;}
    unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
    set('innesto','Il frammento Fulmine è nell’alloggio.');play(spec.index,'incastro');
    const scale=reduced?.52:1;
@@ -136,12 +143,12 @@ function open({onClose,centralOnline,claimFourth}={}){
   piece.addEventListener('pointerup',e=>drop(e,false));
   for(const name of ['pointercancel','lostpointercapture'])piece.addEventListener(name,e=>drop(e,true));
   piece.addEventListener('click',e=>{if(state==='inizio'&&(e.detail===0||performance.now()>=blockClickUntil)){unlockSound();choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}});
-  seat.addEventListener('click',()=>{if(state==='inizio'){if(!ownFragment(spec.index)){const clue=spec.index===2?fourthGate():'Questo alloggio richiede il frammento che ottieni alla prima vittoria a tre stelle dello sfidante '+(spec.index+2)+'.';announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
+  seat.addEventListener('click',()=>{if(state==='inizio'){const clue=needs(spec);if(clue){announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Fulmine.');piece.focus({preventScroll:true});}}});
   let receiving=false;
   async function grant(){
-   if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==1))return null;
+   if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==2)||!wallet.lockOpen(spec.id))return null;
    receiving=true;
-   try{if(spec.index===2){if(fourthGate())return {ok:false};const r=claimFourth?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}return await window.frameElement?.fulmineRoomPrizes?.claim(spec.id)||{ok:false};}
+   try{if(spec.index===1){const r=claimFourth?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}return await ledger()?.claim(spec.id)||{ok:false};}
    catch{return {ok:false};}
    finally{receiving=false;}
   }
@@ -172,7 +179,7 @@ function open({onClose,centralOnline,claimFourth}={}){
    display?.remove();display=null;
    // Replays never ask the bridge to credit a second time.
    const render=()=>showReceipt({...r,already:true});
-   if(spec.index===1)revealFoil(render);else render();
+   if(spec.index===2)revealFoil(render);else render();
   }
   function footer(r){
    const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
@@ -235,7 +242,7 @@ function open({onClose,centralOnline,claimFourth}={}){
    plate.append(display);
   }
   function showReceipt(r){
-   if(spec.index<0||spec.index===2)receiptResources(r);else receiptCards(r);
+   if(spec.index<0||spec.index===1)receiptResources(r);else receiptCards(r);
   }
   async function receive(){
    const result=await grant();
@@ -244,7 +251,7 @@ function open({onClose,centralOnline,claimFourth}={}){
    if(spec.index===-1&&result.received?.credits){const saved=window.VolteraEconomia.creditNormal(result.received.credits,{transactionId:'treasure:left-normal'});if(!saved.ok){showRetry(receive);return;}}
    showReceipt(result);
    if(active===spec.index){
-    announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===1?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
+    announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===2?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
     (display.querySelector('button')||exit).focus({preventScroll:true});
    }
   }
@@ -297,10 +304,13 @@ function open({onClose,centralOnline,claimFourth}={}){
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
    unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');play(spec.index,'baule');
-   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===1)revealFoil();else void receive();});
+   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===2)revealFoil();else void receive();});
   });
   set('inizio');choose(false);
-  return {spec,world,piece,hideInspect,get state(){return state;},cancelDrag(){
+  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');piece.hidden=true;seat.disabled=chest.disabled=true;chest.setAttribute('aria-label','Baule già aperto');}
+  else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
+  function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
+  return {spec,world,piece,refreshKey,hideInspect,get state(){return state;},cancelDrag(){
     if(!held)return;const id=held.id;held=null;if(piece.hasPointerCapture(id))piece.releasePointerCapture(id);
     world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
   }};
@@ -314,7 +324,7 @@ function open({onClose,centralOnline,claimFourth}={}){
     el.querySelector('.f1-fourth-warning')?.remove();
     const warning=label(create('section','f1-fourth-warning'),'Quarta sala chiusa');warning.setAttribute('role','alert');
     const words=create('p','');words.textContent=reason;
-    const back=makeButton('jade-key','Resta nella sala del pacchetto');back.textContent='Chiudi';
+    const back=makeButton('jade-key','Resta nella sala delle riserve');back.textContent='Chiudi';
     warning.append(words,back);el.append(warning);back.focus();
     back.addEventListener('click',()=>{warning.remove();arrows[1].b.focus();});
     announcing(reason);return;
@@ -322,7 +332,7 @@ function open({onClose,centralOnline,claimFourth}={}){
   }
   el.querySelector('.f1-fourth-warning')?.remove();
   const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
-  active=next;canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
+  active=next;for(const r of rooms)r.refreshKey();canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
   for(const r of rooms){
    const on=r.spec.index===active;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
   }

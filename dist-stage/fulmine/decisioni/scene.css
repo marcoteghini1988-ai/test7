@@ -73,3 +73,5 @@
 .fd-chest[data-state=open]::after{clip-path:var(--lid);background:url('./stanza.webp') var(--photo-x) var(--photo-y)/var(--photo-w) var(--photo-h) no-repeat;transform:translateY(var(--lift)) scaleY(.72);animation:fd-lift .43s cubic-bezier(.15,.83,.3,1) both}
 @keyframes fd-lift{from{transform:none}to{transform:translateY(var(--lift)) scaleY(.72)}}
 .fd-chest[data-state=open]::before{clip-path:var(--lid);background:linear-gradient(180deg,#1d1814 4%,#211911 34%,#402a1c 61%,#80532c 95%);opacity:.97}
+
+.fd-special-key{display:block;width:auto;height:clamp(54px,9dvh,92px);margin:7px auto;object-fit:contain}

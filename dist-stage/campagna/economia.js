@@ -158,9 +158,10 @@ function createVoltera(options={}){
  }
  const market=Object.freeze({
   snapshot:()=>marketView(tick()),
+  stageResourceClaimed:()=>read().claims.fourth===true,
   creditStageFourth(){
    const s=tick();if(!s.activeAt||!store)return null;
-   try{if(store.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return null;}catch{return null;}
+   if(!root.VolteraEconomia?.lockOpen('destra'))return null;
    return grant('fourth',30,30);
   },
   creditStageTreasure(id,amount){return id==='stage-fulmine-tre-sale:sinistra:v1'&&amount===100?grant('left',amount):null;},
@@ -269,11 +270,12 @@ function createVoltera(options={}){
   }
   const market=Object.freeze({
    snapshot(){return marketView(read());},
+   stageResourceClaimed:()=>read().stageFourthChamberClaimed===true,
    creditStageFourth(){
     if(label!=='Fulmine')return null;
     const s=read();
     if(!storage||!s.level)return null;
-    try{if(storage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return null;}catch{return null;}
+    if(!root.VolteraEconomia?.lockOpen('destra'))return null;
     const grantEnergy=()=>root.VolteraEconomia?.creditEnergy(30,{transactionId:'treasure:fourth'});
     if(s.stageFourthChamberClaimed===true)return grantEnergy()?.ok?{ok:true,already:true}:null;
     const credits=earned(s)+30, energy=(safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0)+30;

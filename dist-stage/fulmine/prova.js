@@ -43,7 +43,7 @@ const B={
  torre:{nome:'Torre d’osservazione',x:66.6,y:22.45,w:16.5,info:'Sulla piazzola della cresta, in fondo al sentiero. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Officina di Fulmine',x:74,y:32.7,w:29,info:'Due postazioni separate per Madre e Supporto. Le lavorazioni disponibili sono di collaudo.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti, carte singole, mazzi e scambi. Gli acquisti usano i crediti prodotti dalla Centrale di Fulmine.'},
- serrature:{nome:'Edificio delle tre serrature',x:78,y:45.7,w:24,info:'Tre stanze con i frammenti di Fulmine. Restaura la Centrale per accedere alla quarta.'},
+ serrature:{nome:'Edificio delle quattro serrature',x:78,y:45.7,w:24,info:'Tre serrature usano frammenti comuni. L’ultima richiede il frammento speciale a due punte.'},
  recupero:{nome:'Stanza delle decisioni',x:19,y:52,w:20,info:'L’interno è visitabile dopo il restauro.'},
  arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Qui ti attende Soreno Nerqavol. In collaudo puoi visitare senza duellare.'}
 };
@@ -222,7 +222,7 @@ function entraArenaFulmine(){
 }
 function apriInternoDialoghi(id){
  if(!vol.snapshot()?.restored.includes(id)&&!['arena','torre'].includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
- const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({plant:eco.plant,treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>vol.snapshot()?.restored.includes('centrale')===true,claimFourth:()=>eco.market.creditStageFourth(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
+ const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({plant:eco.plant,treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>vol.snapshot()?.restored.includes('centrale')===true,claimFourth:()=>eco.market.creditStageFourth(),reservesClaimed:()=>eco.market.stageResourceClaimed?.(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
  return dialoghi?dialoghi.enter(id,open):open();
 }
 function entraMercato(){

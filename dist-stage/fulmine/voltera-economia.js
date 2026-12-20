@@ -30,9 +30,10 @@
   try{
    const s=JSON.parse(storage.getItem(key));
    if(s&&!s.restoredAt)s.restoredAt={};
+   if(s&&!obj(s.locks))s.locks={};
    if(s&&!int(s.normalCapacity))s.normalCapacity=20000;
    if(s&&[s.normal,s.energy,s.prisms,s.offset].every(int)&&Array.isArray(s.restored)&&Array.isArray(s.fragments)&&[s.pending,s.wins,s.cardPending,s.cardReceipts,s.transactions].every(obj))return s;
-   return {normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};
+   return {locks:{},normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};
   }catch{return null;}
  }
  function now(s){return clock()+s.offset;}
@@ -95,7 +96,28 @@
   if(!id)return ok({already:true});if(typeof record?.cardId!=='string'||!record.cardId)return fail('invalid');
   delete s.cardPending[id];s.cardReceipts[id]={cardId:record.cardId,name:String(record.name||record.cardId)};return ok();
  },false);}
- return Object.freeze({key,builds,snapshot,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
+ const lockIds=['sinistra','centro','destra','quarta'];
+ const availableFragments=s=>{
+  const earned=new Set(s.fragments.filter(id=>[1,2,3].includes(id))).size;
+  const used=lockIds.slice(0,3).filter(id=>s.locks[id]==='comune').length;
+  return Math.max(0,earned-used);
+ };
+ function commonFragments(){const s=read();return s?availableFragments(s):0;}
+ function lockOpen(id){const s=read();return lockIds.includes(id)&&!!s?.locks[id];}
+ function openLock(id,kind){
+  if(!lockIds.includes(id)||kind!==(id==='quarta'?'speciale':'comune'))return fail('chiave-diversa');
+  return transact(s=>{
+   if(s.locks[id]===kind)return ok({already:true});
+   if(id==='quarta'){
+    if(!s.restored.includes('centrale'))return fail('centrale');
+    if(storage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return fail('speciale');
+   }
+   if(id==='destra'&&!s.restored.includes('centrale'))return fail('centrale');
+   if(kind==='comune'&&availableFragments(s)<1)return fail('frammento');
+   s.locks[id]=kind;return ok({remaining:availableFragments(s)});
+  },false);
+ }
+ return Object.freeze({key,builds,snapshot,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
   advance(minutes){return transact(s=>{if(!int(minutes)||!int(s.offset+minutes*min))return fail('invalid');s.offset+=minutes*min;settle(s);return ok();},false);},
   spendPrisms(n,id){return int(n)?moveWallet('prisms',-n,id):fail('invalid');},
   spendEnergy(n,id){return int(n)?moveWallet('energy',-n,id):fail('invalid');},

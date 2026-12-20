@@ -140,7 +140,9 @@ async function open({onClose,onError}={}){
    panel.append(slots,keys,problem);closePanel('Torna ai bauli',hatch);keys.firstElementChild.focus();
   }
   function reveal(){
-   showPanel('final','Botola aperta','Qui trovi il quarto frammento Fulmine. Lo spazio per la futura carta esclusiva rimane nella botola.');
+   showPanel('final','Botola aperta','Qui trovi il frammento speciale a due punte, l’unico che apre la quarta serratura.');
+   const keyArt=node('img','fd-special-key');keyArt.src=new URL('../frammento/quarta-frammento.webp',base).href;
+   keyArt.alt='Frammento speciale di Fulmine a due punte';panel.append(keyArt);
    let found=false;try{found=localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{}
    if(found){panel.append(node('p','fd-footnote','Quarto frammento già raccolto.'));}
    else{
