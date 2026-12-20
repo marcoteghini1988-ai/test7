@@ -16,7 +16,32 @@
  #app[data-interno=arena] .arena-ingressi button{flex:1;min-width:0;min-height:44px;background:linear-gradient(170deg,transparent 15%,#0d141a 86%);border:0;border-bottom:1px solid var(--accento,#dbccb5);border-radius:0;color:#ffefcf;padding:4px 3px;text-shadow:0 2px 3px #000;}
  #app[data-interno=arena] .arena-ingressi small{display:block;font:600 clamp(9px,2.4vw,14px)/1.2 system-ui;color:#ded2b6;white-space:nowrap;margin-top:3px}
  #app[data-interno=arena] #foto-ispezione{object-position:center}
-</style><link rel="stylesheet" href="./centrali/scene.css"><script defer src="./centrali/scene.js"></script><link rel="stylesheet" href="./centrali/luce/luce.css"><script defer src="./centrali/luce/audio.js"></script><script defer src="./centrali/luce/luce.js"></script><link rel="stylesheet" href="./specchi/casa.css"></head>
+</style><link rel="stylesheet" href="./centrali/scene.css"><script defer src="./centrali/scene.js"></script><link rel="stylesheet" href="./centrali/luce/luce.css"><script defer src="./centrali/luce/audio.js"></script><script defer src="./centrali/luce/luce.js"></script><link rel="stylesheet" href="./specchi/casa.css"><style>
+/* Staging only: Luce town scene uses the official shared player HUD. */
+#app[data-citta=luce][data-scena=citta] #hud{
+ inset:calc(clamp(58px,16.92vw,84.6px) + max(9px,env(safe-area-inset-top))) 0 auto;
+ display:block;padding:0 0 0 max(9px,env(safe-area-inset-left));background:none;pointer-events:none;
+}
+#app[data-citta=luce][data-scena=citta] #hud :is(.identita,#saldo,#apri-sfidanti),
+#app[data-citta=luce][data-scena=citta] #guida{
+ display:none!important
+}
+#app[data-citta=luce][data-scena=citta] #hud .hud-strumenti{display:block}
+#app[data-citta=luce][data-scena=citta] #apri-home{
+ appearance:none;box-sizing:border-box;display:grid;place-items:center;
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;
+ border-radius:50%;border:1px solid #c9a972aa;color:#f2d69f;background:#10212dcc;
+ box-shadow:0 2px 6px #0008;filter:none;position:relative;
+ pointer-events:auto;touch-action:manipulation;cursor:pointer;font-size:0;
+}
+#app[data-citta=luce][data-scena=citta] #apri-home:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}
+#app[data-citta=luce][data-scena=citta] #apri-home span,#app[data-citta=luce][data-scena=citta] #apri-home>svg:not(.luce-ritorno-ufficiale){display:none}
+#app[data-citta=luce][data-scena=citta] #apri-home .luce-ritorno-ufficiale{
+ display:block;width:24px;height:24px;pointer-events:none;
+}
+#apri-home .luce-ritorno-ufficiale[aria-hidden=true]{position:absolute}
+#app:not([data-citta=luce][data-scena=citta]) #apri-home .luce-ritorno-ufficiale{display:none}
+</style></head>
 <body>
 <main id="app" data-scena="caricamento">
   <svg class="simboli" aria-hidden="true" width="0" height="0"><defs>
@@ -58,7 +83,9 @@
       <h1 id="nome-citta">Territorio</h1>
     </div>
     <div class="hud-strumenti">
-      <button id="apri-home" type="button" class="secondario" aria-label="Torna alla mappa della Home"><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg><span>Mappa Home</span></button>
+      <button id="apri-home" type="button" class="secondario" aria-label="Torna alla mappa della Home"><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg><span>Mappa Home</span><svg class="luce-ritorno-ufficiale" width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/>
+     </svg></button>
       <div id="saldo" aria-label="Bilancio locale di collaudo" hidden>
         <span class="saldo-linea"><svg class="icona" aria-hidden="true"><use href="#i-credito"/></svg><span id="crediti">0</span><span class="sr"> crediti locali</span></span>
         <span class="saldo-linea"><svg class="icona" aria-hidden="true"><use href="#i-fulmine"/></svg><span id="energia">0/0</span><span class="sr"> energia locale su capienza</span></span>
