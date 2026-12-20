@@ -21,19 +21,19 @@ const button=(c,label,caption)=>{const n=node('button',c,caption);n.type='button
 const title='Casa degli Specchi';
 const sent='campagna2040:prova-specchi-luce',received='campagna2040:esito-specchi-luce';
 const guardians=[
- {title:'Custode I',side:'destra',line:'Lo specchio non si gira per caso. Se vuoi vedere cosa custodisce, comincia da me.'},
- {title:'Custode II',side:'sinistra',line:'Il primo ti ha lasciato passare. Io voglio vedere come ti adatti quando il tuo piano non basta.'},
- {title:'Custode III',side:'destra',line:'Dopo di me non uscirà un altro custode. Toccherà a te capire cosa ti mostra lo specchio.'},
+ {title:'Elara · Custode della lente',asset:'elara',side:'destra',line:'Regolo la lente perché lo specchio possa raccogliere anche un filo di luce. Se vuoi vedere oltre il riflesso, sfidami.'},
+ {title:'Orin · Custode dei riflessi',asset:'orin',side:'sinistra',line:'Misuro ciò che ogni riflesso cambia. Il primo mi ha detto che sei preparato: vediamo come reagisci quando cambia il tuo piano.'},
+ {title:'Nessa · Custode dell’immagine',asset:'nessa',side:'destra',line:'Proteggo l’unica immagine che non è mai stata copiata. Dopo di me lo specchio non ti mostrerà un altro custode.'},
 ];
-function open({opponents,onClose}={}){
+function open({onClose}={}){
  if(!root||view)return false;
- const warm=(opponents||[]).map(url=>{if(!url)return null;const im=new Image();im.decoding='async';im.src=url;im.decode().catch(()=>{});return im;});
+ const warm=guardians.map(g=>{const im=new Image();im.decoding='async';im.src=src(g.asset+'.webp');im.decode().catch(()=>{});return im;});
  const d=node('dialog','specchi-room luce-specchi-2040');d.setAttribute('aria-label',title);d.id='casa-degli-specchi';
  const scenic=node('div','specchi-world'),plate=node('div','specchi-plate');
  const background=aImg(src('sala.webp'),'specchi-fondo');scenic.append(plate);plate.append(background);
  const mirror=button('specchi-touch','Ruota lo specchio');
  const rotor=node('span','specchi-ottica');
- rotor.append(aImg(src('specchio-pivot.webp'),'specchi-vetro'),aImg(src('specchio-pivot.webp'),'specchi-vetro specchi-retro'));
+ rotor.append(aImg(src('porta-specchio.webp'),'specchi-vetro'),aImg(src('porta-specchio.webp'),'specchi-vetro specchi-retro'));
  mirror.append(rotor);plate.append(mirror);
  const guardianShadow=node('div','specchi-ombra'),actor=node('img','specchi-custode');
  actor.alt='';actor.draggable=false;actor.decoding='async';actor.hidden=true;guardianShadow.hidden=true;
@@ -58,7 +58,7 @@ function open({opponents,onClose}={}){
   d.dataset.custode=person?String(index):'';
   if(person)plate.dataset.uscita=person.side;else delete plate.dataset.uscita;
   if(pending)d.dataset.attesa=pending.attempt;else delete d.dataset.attesa;
-  if(index&&actorIndex!==index&&asset){actor.src=asset;portrait.src=asset;}
+  if(index&&actorIndex!==index&&asset){actor.src=asset;portrait.src=src(person.asset+'-ritratto.webp');}
   actorIndex=index;
   actor.hidden=!asset;guardianShadow.hidden=!asset;
   card.hidden=!person;object.hidden=turning||!state.reward;
