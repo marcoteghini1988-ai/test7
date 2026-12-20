@@ -47,7 +47,8 @@ function open({slug,eco,onClose,onUpdate,payment}){
   registration.append(optics,stream);
   const operator=el('div','luce-operatore');operator.dataset.lavoro=id==='crediti'?'controlla la cartuccia dei crediti':'regola il prisma del deposito';
   operator.style.setProperty('--tech-atlas','url('+new URL('operatori.webp',here).href+')');
-  operator.append(el('span','luce-tecnico'));
+  operator.append(el('span','luce-tecnico luce-tecnico-corpo'),
+   el('span','luce-tecnico luce-tecnico-testa'),el('span','luce-tecnico luce-tecnico-mano'));
   registration.append(operator);
   const bay=el('div','luce-moduli');
   bay.setAttribute('role','img');
@@ -194,7 +195,7 @@ function open({slug,eco,onClose,onUpdate,payment}){
    parentFrame=window.frameElement;
    if(parentFrame?.dataset.territorio!=='luce'){parentFrame=null;return;}
    parentFrame.dataset.luceImmersione='true';
-   parentHud=parentFrame.ownerDocument.querySelector('.pull-home-hud');
+   parentHud=parentFrame.ownerDocument.querySelector('.pull-home-hud .helios-thread');
    if(!parentHud)return;
    const updateHud=()=>dialog.style.setProperty('--luce-hud-bottom',Math.max(0,parentHud.getBoundingClientRect().bottom-parentFrame.getBoundingClientRect().top)+'px');
    hudSize=new ResizeObserver(updateHud);hudSize.observe(parentHud);hudSize.observe(parentFrame);updateHud();

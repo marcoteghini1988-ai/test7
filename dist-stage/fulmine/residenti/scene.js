@@ -175,16 +175,36 @@ function makeCentraleResident(dialog,pane,conf){
  copy.append(el(doc,'h3','',name),quote,done);sheet.append(pose('lavoro-b','vt-resident-portrait'),copy);
  bubble.append(sheet);dialog.append(bubble);
  const reduced=doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
- let active=false,arrived=false,speaking=false,started=false,timer=0,dead=false,count=0;
+ let active=false,arrived=false,speaking=false,started=false,timer=0,dead=false,count=0,round=0;
+ function stopRound(){
+  clearTimeout(round);round=0;delete actor.dataset.giro;
+  if(arrived)actor.dataset.state='lavoro';
+ }
+ function scheduleRound(){
+  stopRound();
+  if(!active||!arrived||speaking||reduced.matches||dead)return;
+  round=setTimeout(()=>{
+   if(dead||!active||speaking||doc.hidden){scheduleRound();return;}
+   actor.dataset.giro='andata';actor.dataset.state='cammino';
+   round=setTimeout(()=>{
+    actor.dataset.giro='lettura';actor.dataset.state='pronto';
+    round=setTimeout(()=>{
+     actor.dataset.giro='ritorno';actor.dataset.state='cammino';
+     round=setTimeout(scheduleRound,1670);
+    },1480);
+   },1670);
+  },key==='ennio'?6800:8200);
+ }
  function setSpeech(on){
   speaking=on;bubble.hidden=!active||!on;
   actor.dataset.speaking=String(on);root.setAttribute('aria-expanded',String(on));
+  if(on)stopRound();else scheduleRound();
  }
  function finish(){
   clearTimeout(timer);
   if(dead)return;
   actor.dataset.state='lavoro';arrived=true;
-  if(active&&!modeSeen(id))setSpeech(true);
+  if(active&&!modeSeen(id))setSpeech(true);else scheduleRound();
  }
  root.onclick=()=>{
   if(!active)return;
@@ -195,7 +215,7 @@ function makeCentraleResident(dialog,pane,conf){
  const update=(on)=>{
   if(dead||active===on)return;
   active=on;
-  if(!on){++count;clearTimeout(timer);bubble.hidden=true;return;}
+  if(!on){++count;clearTimeout(timer);stopRound();bubble.hidden=true;return;}
   if(arrived){setSpeech(speaking);return;}
   if(reduced.matches){finish();return;}
   if(started){finish();return;}
@@ -207,7 +227,7 @@ function makeCentraleResident(dialog,pane,conf){
    timer=setTimeout(finish,1670);
   }).catch(()=>{if(!dead&&ticket===count)finish();});
  };
- return {update,dispose(){dead=true;clearTimeout(timer);fitting.disconnect();actor.remove();bubble.remove();}};
+ return {update,dispose(){dead=true;clearTimeout(timer);stopRound();fitting.disconnect();actor.remove();bubble.remove();}};
 }
 function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');

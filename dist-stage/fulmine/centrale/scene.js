@@ -188,6 +188,18 @@ function silenceCity(on){
 function open({onClose,treasureTotals,plant}={}){
  if(session?.isConnected||!plant?.status)return false;
  const el=label(create('dialog','fc-room'),'Centrale di Fulmine');
+ let hFrame=null,hMeasure=null;
+ function misura(){
+  try{
+   hFrame=window.frameElement;
+   const hud=hFrame?.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+   if(!hFrame||!hud)return;
+   hFrame.dataset.internoImmersivo='centrale-fulmine';
+   const sync=()=>el.style.setProperty('--fc-hud',Math.max(0,hud.getBoundingClientRect().bottom-hFrame.getBoundingClientRect().top)+'px');
+   hMeasure=new ResizeObserver(sync);hMeasure.observe(hud);hMeasure.observe(hFrame);sync();
+  }catch{}
+ }
+ function libera(){hMeasure?.disconnect();if(hFrame?.dataset.internoImmersivo==='centrale-fulmine')delete hFrame.dataset.internoImmersivo;}
  const world=create('div','fc-world'), plate=create('div','fc-plate');world.append(plate);el.append(world);
  const header=create('div','fc-title'), kicker=create('p','fc-kicker'), heading=create('h2','fc-heading');
  kicker.textContent='Centrale di Fulmine';header.append(kicker,heading);el.append(header);
@@ -349,9 +361,9 @@ function open({onClose,treasureTotals,plant}={}){
  el.addEventListener('close',()=>{
   if(ended)return;ended=true;clearTimeout(transition);clearInterval(poll);
   for(const entry of busy)if(entry)clearTimeout(entry.timer);
-  audio.close();session=null;el.remove();silenceCity(false);onClose?.();
+  audio.close();libera();session=null;el.remove();silenceCity(false);onClose?.();
  },{once:true});
- setStatus(render());const poll=setInterval(render,1000);session=el;document.body.append(el);el.showModal();silenceCity(true);void audio.sync();exit.focus({preventScroll:true});
+ setStatus(render());const poll=setInterval(render,1000);session=el;document.body.append(el);el.showModal();misura();silenceCity(true);void audio.sync();exit.focus({preventScroll:true});
  return true;
 }
 window.FulmineCentrale=Object.freeze({open});

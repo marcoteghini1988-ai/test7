@@ -190,3 +190,10 @@ body>.vt-resident-layer{position:fixed;z-index:330}
 .vt-resident-layer[data-operator=decisioni] .vt-work-station{--lamp-x:75%;--lamp-y:10%}
 .vt-resident-layer[data-operator=shop] .vt-work-station{--lamp-x:49%;--lamp-y:11%}
 .vt-resident-layer[data-operator=arena] .vt-work-station{--lamp-x:66%;--lamp-y:23%}
+
+/* Step away from the contact, check the hand-held reading, then return to
+   the same fixed socket. Nothing moves with the horizontal scene switch. */
+.vt-centrale-persona[data-giro=andata][data-state=cammino] .vt-resident-sprite{animation-direction:reverse}
+.vt-centrale-persona[data-giro=andata][data-state=cammino] .vt-centrale-step{transform:scaleX(-1)}
+.vt-centrale-persona[data-giro=lettura] .vt-resident-a{opacity:1}
+.vt-centrale-persona[data-giro=lettura] .vt-resident-b{opacity:0}
