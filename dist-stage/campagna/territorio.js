@@ -11,7 +11,7 @@
  }),words=CityJade.t;
  const inspection=q('#ispezione'), insActions=q('#comandi-ispezione'), register=q('#registro'), roster=q('#lista-sfidanti');
  const note=q('#notifica'), money=q('#crediti'), supply=q('#energia'), progress=q('#totale-sfide');
- const wide=matchMedia('(min-aspect-ratio: 9/10)');
+ const wide=matchMedia('(min-aspect-ratio: 9/10)'),luceWide=matchMedia('(min-aspect-ratio: 4/5)');
  const E={roles:{production:'Produzione locale',workshop:'Officina',shop:'Pacchetti e carte',locks:'Serrature',arena:'Arena',salvage:'Deposito',landmark:'Luogo del villaggio'},
    reasons:{inactive:'Attiva prima la produzione locale.',max:'La produzione è già al livello massimo.',credits:'Non ci sono abbastanza crediti locali.',energy:'Energia locale insufficiente.',invalid:'Azione non disponibile in questa prova.',owned:'Azione già completata.',locked:'Servono nove vittorie distinte.'}};
  const repairable=()=>true;
@@ -112,7 +112,7 @@
  q('#apri-home').addEventListener('click',exit);
  function updateAmbient(){
    if(!cfg)return;
-   const useWide=wide.matches&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
+   const useWide=(slug==='luce'?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
      ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
@@ -120,7 +120,7 @@
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
- wide.addEventListener('change',updateAmbient);
+ wide.addEventListener('change',updateAmbient);luceWide.addEventListener('change',()=>{if(slug==='luce')updateAmbient();});
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{
