@@ -20,6 +20,14 @@ export function patchParent(source){
  return source;
 }
 
+export function patchTerritory(js){
+ // The transparent HUD makes this iframe taller. Retain the existing
+ // panorama in the Fold aspect it covered before filling the screen.
+ js=one(js,/const wide=matchMedia\('\(min-aspect-ratio: 9\/10\)'\);/g,"const wide=matchMedia('(min-aspect-ratio: 9/10)'),luceWide=matchMedia('(min-aspect-ratio: 4/5)');");
+ js=one(js,/const useWide=wide\.matches&&!!cfg\.wideBackground,/g,"const useWide=(slug==='luce'?luceWide.matches:wide.matches)&&!!cfg.wideBackground,");
+ return one(js,/wide\.addEventListener\('change',updateAmbient\);/g,"wide.addEventListener('change',updateAmbient);luceWide.addEventListener('change',()=>{if(slug==='luce')updateAmbient();});");
+}
+
 export const skin=`
 /* Staging only: Luce town scene uses the official shared player HUD. */
 #app[data-citta=luce][data-scena=citta] #hud{
@@ -61,7 +69,9 @@ async function main(){
   await writeFile(file,patchParent(await readFile(file,'utf8')));
  }else if(mode==='dist'){
   const file=join(root,'campagna/territorio.html'),fulmine=join(root,'fulmine/index.html');
-  await writeFile(file,patchHtml(await readFile(file,'utf8'),await readFile(fulmine,'utf8')));
+  const js=join(root,'campagna/territorio.js');
+  const output=patchHtml(await readFile(file,'utf8'),await readFile(fulmine,'utf8')), cityJs=patchTerritory(await readFile(js,'utf8'));
+  await Promise.all([writeFile(file,output),writeFile(js,cityJs)]);
  }else throw Error('Uso: integra.mjs source <checkout> | dist <dist-staging>');
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)await main();
