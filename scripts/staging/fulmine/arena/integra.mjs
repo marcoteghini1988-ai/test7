@@ -82,6 +82,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
  const assets=resolve(process.argv[3]||'.','public/world2475/assets');
  await Promise.all([
+  copyFile(new URL('./arte/soreno.webp',import.meta.url),join(room,'soreno.webp')),
   copyFile(join(assets,'character-art-compact/boss-character-1.glb'),join(room,'soreno.glb')),
   copyFile(join(assets,'voltillery-2475/N00-Leggendaria.glb'),join(room,'voltillery.glb')),
   buildArenaEncounter(fileURLToPath(new URL('./encounter3d.src.js',import.meta.url)),join(room,'encounter3d.js'))

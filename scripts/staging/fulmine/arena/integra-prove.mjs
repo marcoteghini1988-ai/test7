@@ -9,11 +9,14 @@ export function patchPractice(bridge,app,fleet){
  const receive="   if(cityBattles&&!suspended&&event.data?.type==='campagna2040:sfida')onCityBattle?.(active,event.data.opponent);";
  bridge=one(bridge,receive,receive+
  "\n   if(cityBattles&&!suspended&&active==='fulmine'&&globalThis.__eclissiStageStorage===true&&event.data?.type==='campagna2040:prova-arena-fulmine'&&['boss',9,3,1].includes(event.data.opponent))onCityBattle?.(active,event.data.opponent,true);");
+ bridge=one(bridge,receive,receive+
+ "\n   if(cityBattles&&!suspended&&active==='fulmine'&&globalThis.__eclissiStageStorage===true&&event.data?.type==='campagna2040:duello-soreno')onCityBattle?.(active,'boss',true,true);");
  app=one(app,'const openCityBattle=(city,opponent)=>{',
- 'const openCityBattle=(city,opponent,practiceRequested=false)=>{\n    const practice=practiceRequested===true&&city===\'fulmine\'&&globalThis.__eclissiStageStorage===true&&[\'boss\',9,3,1].includes(opponent);\n    if(practiceRequested&&!practice)return;');
+ 'const openCityBattle=(city,opponent,practiceRequested=false,directSoreno=false)=>{\n    const practice=practiceRequested===true&&city===\'fulmine\'&&globalThis.__eclissiStageStorage===true&&[\'boss\',9,3,1].includes(opponent);\n    if(practiceRequested&&!practice)return;');
+ app=one(app,"    if(city==='gravita'){","    if(directSoreno){if(practice&&city==='fulmine'&&opponent==='boss')launchSectorBattle(1,10,city,opponent,true,true);return;}\n    if(city==='gravita'){");
  app=one(app,'if(battle)setSelectedSectorForBriefing({...battle,city,opponent});','if(battle)setSelectedSectorForBriefing({...battle,city,opponent,practice});');
  app=one(app,'const launchSectorBattle = useCallback((planetNum, levelNum, city = null, opponent = null) => {',
- "const launchSectorBattle = useCallback((planetNum, levelNum, city = null, opponent = null, practiceRequested = false) => {\n    const practice=practiceRequested===true&&city==='fulmine'&&globalThis.__eclissiStageStorage===true&&['boss',9,3,1].includes(opponent);\n    if(practiceRequested&&!practice)return;");
+ "const launchSectorBattle = useCallback((planetNum, levelNum, city = null, opponent = null, practiceRequested = false, directSoreno = false) => {\n    const practice=practiceRequested===true&&city==='fulmine'&&globalThis.__eclissiStageStorage===true&&['boss',9,3,1].includes(opponent);\n    if(practiceRequested&&!practice)return;");
  app=one(app,'  scannerSeconds = 60,','  arenaPractice=false,\n  scannerSeconds = 60,');
  const startBrief=app.indexOf('function CampaignLevelBriefingModal('),endBrief=app.indexOf('function EpicItemsHubScreen(',startBrief);
  const rawBrief=app.slice(startBrief,endBrief);
@@ -26,7 +29,8 @@ export function patchPractice(bridge,app,fleet){
  '          arenaPractice={selectedSectorForBriefing.practice===true}\n          sectorStars={getSectorStars(selectedSectorForBriefing.');
  const at=app.indexOf('const launchSectorBattle = useCallback('),end=app.indexOf('const handleQuickResumeRadar',at);
  const raw=app.slice(at,end);
- let a=one(raw,'if (credits < cost) {','if (!practice && credits < cost) {');
+ let a=one(raw,'    if(city){',"    if(directSoreno&&!(practice&&city==='fulmine'&&opponent==='boss'&&planetNum===1&&levelNum===10))return;\n    if(city&&!directSoreno){");
+ a=one(a,'if (credits < cost) {','if (!practice && credits < cost) {');
  a=one(a,'setCredits(c => c - cost);','if(!practice)setCredits(c => c - cost);');
  a=one(a,'modifier, aiPower, city });','modifier, aiPower, city, practice });');
  app=app.slice(0,at)+a+app.slice(end);

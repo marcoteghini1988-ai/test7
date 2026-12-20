@@ -69,3 +69,20 @@
 .fa-encounter{z-index:1}
 .fa-room .fa-panorama::after{z-index:2}
 .fa-room button.fa-exit{min-width:44px;min-height:44px;touch-action:manipulation}
+
+.fa-room button.fa-boss-hit{
+ position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;border-radius:20%;
+ background:transparent;padding:0;box-shadow:none;touch-action:manipulation;
+}
+.fa-room button.fa-boss-hit:focus-visible{outline:2px solid #ffdfa7;outline-offset:0}
+.fa-model-state{position:absolute;z-index:3;bottom:1.75rem;left:8%;right:8%;text-align:center;text-shadow:0 2px 6px #000}
+.fa-speech{
+ position:absolute;z-index:5;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ width:min(calc(100% - 24px),560px);box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,23%,132px) 1fr;
+ overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a;
+}
+.fa-speech-portrait{display:block;width:100%;height:100%;max-height:162px;object-fit:cover;object-position:50% 9%;background:#10222b}
+.fa-speech-copy{padding:10px 12px}
+.fa-speech-copy h3{margin:0 0 .34rem;color:#ffe1a3;font-size:clamp(.95rem,3.8vw,1.22rem)}
+.fa-quote{margin:.25rem 0 .56rem;font-size:clamp(.84rem,3.5vw,1rem);line-height:1.32}
+.fa-speech-next{float:right}

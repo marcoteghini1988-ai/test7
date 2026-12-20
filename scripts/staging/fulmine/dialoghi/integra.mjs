@@ -35,7 +35,7 @@ function entra(sc,id=sel)`);
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
    progress:()=>({crossCity:false,tryout:false,dialogueTour:true,won:0,bossDefeated:dialoghi.after(),restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:[]}),
-   challenge:()=>{},onClose:()=>{scegli('arena');jade.focus();}
+   challenge:()=>{},onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),\n   onClose:()=>{scegli('arena');jade.focus();}
   });
  }`);
  src=one(src,"if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return;}","if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return false;}");
