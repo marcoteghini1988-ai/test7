@@ -58,11 +58,7 @@ export function patchArena(src){
  src=one(src," const can=f!=='rovina'&&eligible(p,s),canTry=f!=='rovina'&&!can&&trialEligible(p,s);"," const can=!s.dialogueTour&&f!=='rovina'&&eligible(p,s),canTry=!s.dialogueTour&&f!=='rovina'&&!can&&trialEligible(p,s);");
  src=one(src," action.hidden=f==='rovina'||(f==='aperta'&&p.id==='boss');"," action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');");
  src=one(src,"status.textContent=notice||(!paint?", "status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?");
- src=one(src,"p.id==='boss'?'Varco del boss':p.tier","p.id==='boss'?(s.dialogueTour&&s.bossDefeated?'Varco libero':'Varco del boss'):p.tier");
- src=one(src,"p.id==='boss'?'Varco del boss · '+p.name","p.id==='boss'?(s.dialogueTour&&s.bossDefeated?'Varco libero':'Varco del boss · '+p.name)");
- src=one(src,"opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;","opponent.textContent=f==='rovina'?'Arena da ricostruire':s.dialogueTour&&s.bossDefeated&&p.id==='boss'?'Varco libero':p.name;");
- src=one(src,"detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':p.note;","detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':s.dialogueTour&&s.bossDefeated&&p.id==='boss'?'Soreno ha lasciato l’Arena.':p.note;");
- src=one(src,"Per sfidare Soreno Nerqavol occorrono 9 vittorie distinte a Città Fulmine. Prima puoi provare soltanto la sfida del boss.","Nel gioco il varco di Soreno si apre dopo gli incontri richiesti. Non c’è un ordine obbligatorio.");
+ src=one(src,"Per sfidare Soreno Nerqavol occorrono 9 vittorie distinte a Città Fulmine. Prima puoi provare soltanto la sfida del boss.","Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.");
  src=one(src,"Le rivincite usano i mazzi e la battaglia del gioco. Le prove non danno premi o progressi.","In questo collaudo visiti l’Arena e provi i dialoghi. Non si combatte e non si assegnano premi.");
  return src;
 }
