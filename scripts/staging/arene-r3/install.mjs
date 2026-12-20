@@ -112,6 +112,7 @@ if(mode==='source'){
  await Promise.all([
   copyFile(new URL('./soreno-voltillery.webp',import.meta.url),join(root,'fulmine/arena/soreno-voltillery.webp')),
   copyFile(new URL('./vamor-eclisse.webp',import.meta.url),join(root,'campagna/arena-luce/vamor-eclisse.webp')),
+  patch('fulmine/arena/orbit.js',s=>one(s,'const person=workers[i];if(!person)return [];','const person=workers?.[i];if(!person)return [];')),
   patch('fulmine/arena/scene.js',s=>common(s,false)),
   patch('fulmine/arena/scene.css',s=>s+'\n'+css+chrome),
   patch('campagna/arena-luce/room.js',s=>common(s,true)),
