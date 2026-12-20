@@ -31,7 +31,7 @@ test('Counter elemental catalog has ten distinct families, thirteen rarities alr
   assert.equal(card(c.id),c);assert.equal(cardRole(c.id),'defense');
   assert.equal(isTrapCard(c),false);assert.equal(validateEffectSpec(c.effectSpec),null);
   assert.ok(canSelectNewGeneric(c.id));assert.match(cardFacePath(c.id),/counter-cards\/en\//);
-  assert.match(cardPreviewFacePath(c.id),/counter-cards\/preview\/en\//);
+  assert.equal(cardPreviewFacePath(c.id),"/assets/counter-cards/defenses40/"+c.id+".webp");
  }
 });
 test('D06 successful Mother attack applies next-turn burn; RA does not reapply',()=>{

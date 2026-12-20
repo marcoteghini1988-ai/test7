@@ -1,4 +1,4 @@
-import {FullBleedLocale} from './FullBleedCard.jsx';
+import {FullBleedLocale,FullBleedFace} from './FullBleedCard.jsx';
 import {fullBleedFields} from './fullBleedCard.js';
 import {voltilleryBattleView,voltilleryEmitter} from './voltilleryBattleView.js';
 import {CITY_CAMPAIGN_ROUTES,readLegacyCityHistory,resolveGravityCityBattle} from './cityCampaignRoutes.js';
@@ -556,7 +556,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
      <path className="f3d-slot-frame-corners" d="M15 3H6L3 6V15M43 3H52L55 6V15M55 72V81L52 84H43M15 84H6L3 81V72"
       fill="none" stroke="currentColor" strokeWidth="1.7"/>
     </svg>
-    {art?<><img className="f3d-slot-art" src={art} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={type}/></>:
+    {art?<><img className="f3d-slot-art" src={art} alt="" draggable={false}/>{!covered&&<WeaponSalvoCardMarks cardId={type}/>}</>:
      face?<span className="f3d-card-fallback">{cardTextName(face)}</span>:
      i===5?<svg className="f3d-slot-energy-symbol" viewBox="0 0 64 42" aria-hidden="true" focusable="false" fill="currentColor">
       <path d="M22 3L11 8L5 30L16 38L20 34L11 28L15 12L25 7ZM42 3L53 8L59 30L48 38L44 34L53 28L49 12L39 7Z"/>
@@ -573,7 +573,21 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
   })}
  </div>;
 }
+function isCounter40Reveal(event){
+ return event?.kind==='counter-effect'&&event.phase==='reveal'&&!event.privateTo&&
+  ['counter-t01-l','counter-t03-l','counter-t04-e'].includes(event.cardId);
+}
 function TrapReveal({event}){
+ const preferred=useContext(FullBleedLocale),fallbackLocale=useCardTextLocale();
+ const locale=preferred??fallbackLocale;
+ if(isCounter40Reveal(event)){
+  const f=fullBleedFields(event.cardId,locale);
+  const title=event.negated?(f.locale==='it'?'TRAPPOLA ANNULLATA':'TRAP CANCELLED'):(f.locale==='it'?'TRAPPOLA ATTIVATA':'TRAP ACTIVATED');
+  return <div className="f3d-trap-reveal" role="status" aria-live="polite">
+   <div style={{width:46,flex:'0 0 46px'}}><FullBleedFace cardId={event.cardId} language={locale}/></div>
+   <div><strong>{title}</strong><b>{f.name}</b><span>{f.primary}</span></div>
+  </div>;
+ }
  const trap=card(event?.cardId),blocked=card(event?.blockedCardId);
  if(event?.kind!=='trap-reveal'||!trap)return null;
  return <div className="f3d-trap-reveal" role="status" aria-live="polite">
@@ -794,7 +808,7 @@ export default function OfficialFleetBattle3D({
   setMessage('');
   if(result.battle.ply!==battle.ply)setShowBattleCommands(false);
   setSelectedTarget(null);
-  const revealed=split.ordinary.find(event=>event.kind==='trap-reveal');
+  const revealed=split.ordinary.find(event=>event.kind==='trap-reveal'||isCounter40Reveal(event));
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
   function nextPhase(i){
