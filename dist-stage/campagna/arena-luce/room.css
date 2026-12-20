@@ -1,27 +1,97 @@
-dialog.arena-luce-immersione{
- position:fixed;inset:0 auto auto 0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;
- border:0;border-radius:0;background:#252e33;color:#fff4db;box-shadow:none;isolation:isolate
+.fa-room[open]{
+ position:fixed;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:100%;height:100dvh;
+ max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;isolation:isolate;
+ background:#12202b;color:#fff4d8;font-family:Georgia,serif;overscroll-behavior:contain;
 }
-.arena-luce-immersione:not([open]),.arena-luce-immersione [hidden]{display:none!important}
-.arena-luce-immersione::backdrop{background:#252e33}
-.arena-luce-pan{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;outline-offset:-3px}
-.arena-luce-muratura{position:absolute;width:var(--imm-pano-w);height:var(--imm-pano-h);max-width:none;left:0;top:min(calc((100% - var(--imm-pano-h))*.12),0px);
- transform:translateX(var(--imm-pano-shift,0px));transition:transform 420ms cubic-bezier(.15,.55,.18,1);pointer-events:none}
-.arena-luce-velo{position:absolute;inset:0;background:linear-gradient(180deg,#121b2860 0,transparent 23% 67%,#272220df 100%);pointer-events:none}
-.arena-luce-immersione[data-fase=chiusa] .arena-luce-muratura{filter:brightness(.80) saturate(.77)}
-.arena-luce-immersione button{cursor:pointer;min-width:44px;min-height:44px}
-.arena-luce-immersione .arena-luce-uscita{position:absolute;top:calc(var(--imm-hud,env(safe-area-inset-top,0px)) + 7px);left:max(8px,env(safe-area-inset-left));width:45px;padding:0;background:#14212cbb;color:#fdf0cd;border:1px solid #d5bc8a;border-radius:50%;display:grid;place-items:center}
-.arena-luce-nome{position:absolute;pointer-events:none;top:calc(var(--imm-hud,env(safe-area-inset-top,0px)) + 13px);left:56px;right:56px;margin:0;text-align:center;color:#fff3d4;font:660 clamp(16px,4.2vw,27px)/1.07 Georgia,serif;text-shadow:0 2px 6px #100f10}
-.arena-luce-porta{position:absolute;top:var(--imm-door-y,57%);left:var(--imm-door-x,50%);transform:translate(-50%,-50%);transition:left 420ms cubic-bezier(.15,.55,.18,1);
- border:0;background:transparent;padding:0;width:clamp(54px,8.5dvh,100px);height:clamp(72px,13dvh,130px)}
-.arena-luce-porta:focus-visible{outline:2px solid #ffeab5;outline-offset:1px}
-.arena-luce-caption{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(90%,420px);text-align:center;display:grid;grid-template-columns:45px 1fr 45px;align-items:center;color:#fff0d4;text-shadow:0 2px 5px #0e1013;pointer-events:none}
-.arena-luce-caption button{pointer-events:auto}
-.arena-luce-sinistra{grid-row:1;grid-column:1}.arena-luce-destra{grid-row:1;grid-column:3}
-.arena-luce-caption :is(.arena-luce-sinistra,.arena-luce-destra){background:none;border:0;color:#ffedc5;font:660 32px/1 Georgia;text-shadow:inherit}
-.arena-luce-tier{grid-column:2;grid-row:1;font:650 clamp(20px,5vw,30px)/1.16 Georgia;margin:0;color:inherit}
-.arena-luce-dettaglio,.arena-luce-combate{grid-column:1/-1}
-.arena-luce-dettaglio{margin:5px auto 9px;font:550 13px/1.3 system-ui}
-.arena-luce-caption .arena-luce-combate{justify-self:center;max-width:100%;padding:0 23px;border:1px solid #e8cf99;border-radius:23px;background:linear-gradient(#544335,#231b19);color:#fff2d6;font:700 15px/1 Georgia}
-.arena-luce-caption .arena-luce-combate:disabled{opacity:.55}
-@media (prefers-reduced-motion:reduce){.arena-luce-muratura,.arena-luce-porta{transition:none}}
+.fa-room::backdrop{background:#0d1620}
+.fa-room [hidden]{display:none!important}
+.fa-panorama{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;outline:none}
+.fa-panorama:active{cursor:grabbing}
+.fa-panorama:focus-visible{outline:2px solid #e8c792;outline-offset:-3px}
+.fa-sign{position:absolute;top:max(.95rem,env(safe-area-inset-top));left:50%;width:min(76vw,38rem);z-index:2;
+ transform:translateX(-50%);text-align:center;pointer-events:none;color:#fff0c8;
+ text-shadow:0 2px 6px #000b,0 1px 3px #241909,0 0 11px #10141c}
+.fa-sign p{font:650 .67rem/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:.18em;margin:0 0 .28rem}
+.fa-sign h2{color:inherit;margin:0;font:700 clamp(1.18rem,4.7vw,2.1rem)/1.07 Georgia,serif}
+.fa-room button{font-family:Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fa-room button:focus-visible{outline:2px solid #fff3bd;outline-offset:3px}
+.fa-room button.fa-exit{position:absolute;z-index:6;left:max(.45rem,env(safe-area-inset-left));
+ top:max(.45rem,env(safe-area-inset-top));width:44px;height:44px;padding:.13rem;border:0;
+ background:transparent;color:#fff0c8;box-shadow:none;filter:drop-shadow(0 2px 3px #241700) drop-shadow(0 0 4px #181815)}
+.fa-exit svg{width:2.05rem;height:2.25rem}
+.fa-rostrum{position:absolute;z-index:3;left:50%;bottom:max(.88rem,calc(env(safe-area-inset-bottom) + .42rem));width:min(calc(100% - 1.65rem),37rem);transform:translateX(-50%);
+ padding:.65rem .6rem .5rem;box-sizing:border-box;text-align:center;text-shadow:0 2px 4px #000,0 1px 3px #041019;
+ color:#f9ecd4;background:linear-gradient(180deg,transparent 0,#121b247a 29%,#101921c9 62%,#111922d9 100%);border-radius:1rem}
+.fa-choices{display:flex;justify-content:center;align-items:stretch;gap:clamp(.24rem,1.35vw,.62rem);margin:.04rem 0 .5rem}
+.fa-room button.jade-key{box-sizing:border-box;min-height:44px;min-width:44px;padding:.4rem clamp(.42rem,2vw,1.14rem);
+ border:1px solid #bda06b;border-radius:22px;background:#1a2934f0;color:#ffefc9;
+ font:700 clamp(.76rem,3.55vw,.99rem)/1.08 Georgia,serif;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008}
+.fa-room button.jade-key[aria-pressed=true],.fa-room button.fa-action:not(:disabled){background:#2c4147;border-color:#ffc878;color:#fff3c8}
+.fa-room button.jade-key:disabled{opacity:.52;cursor:default}
+.fa-room[data-post-boss=false] .fa-choices{display:none}
+.fa-name{margin:0 0 .13rem;color:#ffe8b5;font-size:clamp(1.22rem,5.25vw,1.85rem);line-height:1.04}
+.fa-detail,.fa-status{margin:0;font:600 clamp(.76rem,3.1vw,.94rem)/1.3 Georgia,serif}
+.fa-detail{color:#f9dfae}
+.fa-status{color:#c1edea;margin:.38rem 0 .52rem;min-height:1.2em}
+.fa-commands{display:flex;justify-content:center;gap:.56rem}
+.fa-rules{position:absolute;z-index:5;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);
+ box-sizing:border-box;width:min(93vw,35rem);max-height:calc(100dvh - 5.65rem);overflow:auto;overscroll-behavior:contain;
+ padding:1rem 1.12rem;background:#16232dec;border:1px solid #bda06b;border-radius:.75rem;
+ box-shadow:0 .4rem 1.1rem #081016bd;color:#ffedc8}
+.fa-rules h3{margin:0 0 .43rem;font-size:1.2rem}
+.fa-rules p{margin:0 0 .54rem;font-size:.94rem;line-height:1.36}
+.fa-rules-close{margin-top:.25rem}
+@media(min-aspect-ratio:9/10){.fa-rostrum{bottom:1.35rem}}
+@media(max-height:540px){.fa-rostrum{padding:.32rem .55rem}.fa-choices{margin:0 0 .3rem}.fa-status{margin:.22rem 0 .4rem}}
+/* One physical bowl, same projection and camera in every phase. */
+.fa-orbit,.fa-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fa-sky{background:#1b324c url('./cielo.webp') repeat-x 50% top/auto 36%}
+.fa-sky{background-position-x:calc(50% + 28% * var(--vista,0))}
+.fa-panorama{cursor:default}
+.fa-room[data-fase=aperta] .fa-panorama{cursor:grab}
+.fa-room[data-fase=aperta] .fa-panorama:active{cursor:grabbing}
+.fa-room button.fa-door{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);background:transparent;color:#fff4d8;border:0;min-width:49px;min-height:44px;padding:0 12px;text-shadow:0 1px 5px #221105,0 1px 8px #000;white-space:nowrap}
+.fa-door-name{display:inline-block;font:700 clamp(.87rem,2.9vw,1.1rem)/1 Georgia,serif;letter-spacing:.055em;text-transform:uppercase}
+.fa-phase-demo{border-top:1px solid #8e7960;margin:.7rem 0;padding-top:.45rem}
+.fa-phase-demo button{margin:.16rem}
+/* Painted entry vault from Fulmine's approved interior, kept separate from
+   the orbiting grandstand. It frames the viewer, not the distant arena. */
+.fa-panorama::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url('./volta.webp') center top/100% 91% no-repeat;
+}
+
+.fa-room button.fa-door:disabled{opacity:1;cursor:default}
+.fa-room button.fa-door:disabled{pointer-events:none}
+
+/* Indicator-free model layer sharing the perspective of the painted arena. */
+.fa-encounter,.fa-actor-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fa-encounter{z-index:1}
+.fa-room .fa-panorama::after{z-index:2}
+.fa-room button.fa-exit{min-width:44px;min-height:44px;touch-action:manipulation}
+
+.fa-room button.fa-boss-hit{
+ position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;border-radius:20%;
+ background:transparent;padding:0;box-shadow:none;touch-action:manipulation;
+}
+.fa-room button.fa-boss-hit:focus-visible{outline:2px solid #ffdfa7;outline-offset:0}
+.fa-model-state{position:absolute;z-index:3;bottom:1.75rem;left:8%;right:8%;text-align:center;text-shadow:0 2px 6px #000}
+.fa-speech{
+ position:absolute;z-index:5;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ width:min(calc(100% - 24px),560px);box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,23%,132px) 1fr;
+ overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a;
+}
+.fa-speech-portrait{display:block;width:100%;height:100%;max-height:162px;object-fit:cover;object-position:50% 9%;background:#10222b}
+.fa-speech-copy{padding:10px 12px}
+.fa-speech-copy h3{margin:0 0 .34rem;color:#ffe1a3;font-size:clamp(.95rem,3.8vw,1.22rem)}
+.fa-quote{margin:.25rem 0 .56rem;font-size:clamp(.84rem,3.5vw,1rem);line-height:1.32}
+.fa-speech-next{float:right}
+
+/* Same arena chrome and the same controls as Fulmine, with the original Luce plate. */
+.arena-luce-native .fa-panorama::after{background:linear-gradient(180deg,#131e2160,transparent 28% 66%,#28221b9f);background-size:auto}
+.arena-luce-native .fa-sky{background:#596e76 url('./ambulacro-spento.webp') center /cover no-repeat}
+.arena-luce-native .fa-sign{top:calc(var(--luce-arena-clear,env(safe-area-inset-top,0px)) + 9px);width:min(calc(100vw - 106px),38rem)}
+.arena-luce-native button.fa-exit{top:calc(var(--luce-arena-clear,env(safe-area-inset-top,0px)) + 7px)}
+.arena-luce-native button.fa-door{left:var(--luce-arena-varco-x,50%);top:var(--luce-arena-varco-y,56%);height:var(--luce-arena-varco-h,11%);width:clamp(70px,12dvh,130px);border-radius:0;padding:0 6px}
+.arena-luce-native .fa-door-name{display:block;width:max-content;max-width:100%;margin:auto;text-shadow:0 1px 5px #090a0d,0 1px 2px #090a0d}
+.arena-luce-native .fa-speech{display:block}.arena-luce-native .fa-speech-copy{display:flow-root}

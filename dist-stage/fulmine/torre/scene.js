@@ -38,18 +38,37 @@ function open({onClose}={}){
  if(session?.isConnected)return false;
  const el=create('dialog','tf-room');el.setAttribute('aria-label','Torre d’osservazione di Fulmine');
  session=el;
- let frame=null,reflow=null;
- function misura(){
+
+ function allineaHudStanza(){
+ const observers=[], contexts=[window];let target=null,raf=0,stopped=false;
+ const update=()=>{
+  if(stopped)return;
   try{
-   frame=window.frameElement;
-   const hud=frame?.ownerDocument.querySelector('.pull-home-hud .helios-thread');
-   if(!frame||!hud)return;
-   frame.dataset.internoImmersivo='torre';
-   const sync=()=>el.style.setProperty('--tf-hud',Math.max(0,hud.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');
-   reflow=new ResizeObserver(sync);reflow.observe(hud);reflow.observe(frame);sync();
+   let scope=window, dy=0, frame;
+   for(let depth=0;depth<5;depth++){
+    frame=scope.frameElement;if(!frame)break;
+    dy+=frame.getBoundingClientRect().top+frame.clientTop;
+    const hud=frame.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+    scope=scope.parent;
+    if(hud){
+      if(!target){target=frame;target.dataset.internoImmersivo='torre';
+       const obs=new ResizeObserver(refresh);obs.observe(hud);obs.observe(frame);observers.push(obs);
+       const change=new MutationObserver(refresh);if(frame.parentElement)change.observe(frame.parentElement,{attributes:true,attributeFilter:['data-inside','style','hidden']});observers.push(change);}
+      el.style.setProperty('--stage-control-offset',Math.max(0,Math.ceil(hud.getBoundingClientRect().bottom-dy))+'px');return;
+    }
+   }
   }catch{}
- }
- function libera(){reflow?.disconnect();if(frame?.dataset.internoImmersivo==='torre')delete frame.dataset.internoImmersivo;}
+ };
+ const refresh=()=>{update();cancelAnimationFrame(raf);raf=requestAnimationFrame(update);};
+ try{let scope=window;while(scope!==scope.parent&&contexts.length<5){scope=scope.parent;contexts.push(scope);}}catch{}
+ for(const scope of contexts)try{scope.addEventListener('resize',refresh);scope.visualViewport?.addEventListener('resize',refresh);}catch{}
+ refresh();
+ return ()=>{stopped=true;cancelAnimationFrame(raf);for(const ob of observers)ob.disconnect();
+  for(const scope of contexts)try{scope.removeEventListener('resize',refresh);scope.visualViewport?.removeEventListener('resize',refresh);}catch{}
+  if(target?.dataset.internoImmersivo==='torre')delete target.dataset.internoImmersivo;
+ };
+}
+ let libera=()=>{};
  const world=create('div','tf-world');
  const plate=create('div','tf-plate');
  world.append(plate);el.append(world);
@@ -228,7 +247,7 @@ function open({onClose}={}){
   if(delta){e.preventDefault();x+=delta[0];y+=delta[1];transform();}
   if(['+','=','-','−'].includes(e.key)){e.preventDefault();zoom(['+','='].includes(e.key)?1.19:1/1.19);}
  });
- document.body.append(el);el.showModal();misura();
+ document.body.append(el);el.showModal();libera=allineaHudStanza();
  app.dataset.torreInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));
  render(0);

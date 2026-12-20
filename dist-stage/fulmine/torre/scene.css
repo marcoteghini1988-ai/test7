@@ -157,3 +157,10 @@
 .tf-floor[data-piano="3"] .tf-baule-vetta{top:56%;left:76%;width:13%;min-height:44px}
 .tf-baule-vetta img{position:absolute;inset:auto 0 0}
 @media(prefers-reduced-motion:reduce){.tf-floor[data-piano="0"] .tf-presenza img.tf-presidio-posa{animation:none}}
+
+/* Keep the actual tap target outside the native player strip. */
+:root body dialog.tf-room[open] button.tf-exit:not([hidden]){
+ top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px))!important;left:max(9px,env(safe-area-inset-left,0px))!important;bottom:auto!important;z-index:8
+}
+:root body dialog.tf-room[open] .tf-stamp{top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px))!important;min-height:46px;align-content:center}
+:root body dialog.tf-room[open] .tf-optic-caption{top:calc(max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px)) + 6px)!important}

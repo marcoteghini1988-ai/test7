@@ -24,8 +24,8 @@ async function open({onClose,onError}={}){
   const world=node('div','fd-world'), scene=paint.cloneNode();scene.className='fd-art';scene.draggable=false;scene.alt='';
   world.append(scene);
   const title=node('header','fd-title');
-  title.append(node('p','fd-kicker','Città Fulmine'),node('h2','','Stanza delle decisioni'));
-  const exit=button('',close,'fd-exit');exit.setAttribute('aria-label','Torna a Città Fulmine');exit.title='Torna a Città Fulmine';exit.innerHTML=officialExit;
+  title.append(node('h2','','Stanza delle decisioni'));
+  const exit=button('',close,'fd-exit');exit.setAttribute('aria-label','Torna in città');exit.title='Torna in città';exit.innerHTML=officialExit;
   const panel=node('section','fd-panel');panel.hidden=true;
   const status=node('p','fd-status');status.setAttribute('role','status');
   const footer=node('div','fd-footer');footer.setAttribute('aria-label','Aiuti ricevuti');
@@ -61,6 +61,36 @@ async function open({onClose,onError}={}){
    lock.append(lockPart('attacco','fd-lock-mount'),lockPart('arco','fd-lock-shackle'),lockPart('corpo','fd-lock-body'));return lock;
   }
   el.append(world,title,exit,footer,panel,status);
+ function allineaHudStanza(){
+ const observers=[], contexts=[window];let target=null,raf=0,stopped=false;
+ const update=()=>{
+  if(stopped)return;
+  try{
+   let scope=window, dy=0, frame;
+   for(let depth=0;depth<5;depth++){
+    frame=scope.frameElement;if(!frame)break;
+    dy+=frame.getBoundingClientRect().top+frame.clientTop;
+    const hud=frame.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+    scope=scope.parent;
+    if(hud){
+      if(!target){target=frame;target.dataset.internoImmersivo='decisioni';
+       const obs=new ResizeObserver(refresh);obs.observe(hud);obs.observe(frame);observers.push(obs);
+       const change=new MutationObserver(refresh);if(frame.parentElement)change.observe(frame.parentElement,{attributes:true,attributeFilter:['data-inside','style','hidden']});observers.push(change);}
+      el.style.setProperty('--stage-control-offset',Math.max(0,Math.ceil(hud.getBoundingClientRect().bottom-dy))+'px');return;
+    }
+   }
+  }catch{}
+ };
+ const refresh=()=>{update();cancelAnimationFrame(raf);raf=requestAnimationFrame(update);};
+ try{let scope=window;while(scope!==scope.parent&&contexts.length<5){scope=scope.parent;contexts.push(scope);}}catch{}
+ for(const scope of contexts)try{scope.addEventListener('resize',refresh);scope.visualViewport?.addEventListener('resize',refresh);}catch{}
+ refresh();
+ return ()=>{stopped=true;cancelAnimationFrame(raf);for(const ob of observers)ob.disconnect();
+  for(const scope of contexts)try{scope.removeEventListener('resize',refresh);scope.visualViewport?.removeEventListener('resize',refresh);}catch{}
+  if(target?.dataset.internoImmersivo==='decisioni')delete target.dataset.internoImmersivo;
+ };
+}
+ let liberaHud=()=>{};
   const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const scale=Math.min(Math.max(w/1024,h/1536),w/696);
    const width=1024*scale,height=1536*scale;
    world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=((h-height)*.59)+'px';
@@ -204,12 +234,12 @@ async function open({onClose,onError}={}){
    closePanel('Torna nella stanza',hatch).focus();
   }
   function close(){
-   if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();
+   if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
    el.close();el.remove();dialog=null;delete app.dataset.decisioniInterno;
    app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
   }
   el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking')return;if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
-  dialog=el;document.body.append(el);el.showModal();measure.observe(el);resize();update();
+  dialog=el;document.body.append(el);el.showModal();liberaHud=allineaHudStanza();measure.observe(el);resize();update();
   app.dataset.decisioniInterno='aperto';app.dispatchEvent(new Event('fulmine:presenza'));
   exit.focus({preventScroll:true});return true;
  }catch{

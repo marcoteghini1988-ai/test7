@@ -187,3 +187,28 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 }
 #app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena][data-stato=restaurato]::after{opacity:.51}
 #app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena]:is([aria-pressed=true],:focus-visible)::after{opacity:1}
+
+/* Stationary contact on the existing path terraces. No panel or tap target
+   outside the facade; the photographic ground and building remain independent. */
+#app[data-citta="luce"] :is([data-edificio="locks"],[data-edificio="salvage"]).edificio{
+ --ombra-lato:1.2%;--ombra-larga:90%;--ombra-profonda:16%;isolation:isolate;
+}
+#app[data-citta="luce"] [data-edificio="salvage"].edificio{
+ --ombra-lato:2.4%;--ombra-larga:97%;--ombra-profonda:18%;
+}
+#app[data-citta="luce"] :is([data-edificio="locks"],[data-edificio="salvage"]).edificio::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:var(--ombra-larga);height:var(--ombra-profonda);
+ left:50%;bottom:-3.2%;transform:translateX(calc(-50% + var(--ombra-lato))) rotate(-4deg);
+ background:radial-gradient(ellipse at 48% 46%,#221e11e0 0%,#282312a8 28%,#382d1670 47%,#34291924 65%,transparent 77%);
+ mix-blend-mode:multiply;
+}
+#app[data-citta="luce"] [data-edificio="locks"] :is(.edificio-foto,.volume-corpo){
+ filter:brightness(.91) saturate(.9);
+}
+#app[data-citta="luce"] [data-edificio="salvage"] :is(.edificio-foto,.volume-corpo){
+ filter:brightness(.96) saturate(.92);
+}
+#app[data-citta="luce"] :is([data-edificio="locks"],[data-edificio="salvage"])[aria-pressed=true] :is(.edificio-foto,.volume-corpo){
+ filter:brightness(1.02) saturate(.95);
+}

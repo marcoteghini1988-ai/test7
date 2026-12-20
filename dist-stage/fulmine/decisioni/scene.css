@@ -109,3 +109,14 @@
 .fd-lock-col,.fd-letter-wheel,.fd-wheel-strip{min-height:0}
 .fd-wheel-strip{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
 .fd-wheel-strip>*{min-height:0}
+
+:root body dialog.fd-room[open] button.fd-exit:not([hidden]){
+ top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px))!important;left:max(9px,env(safe-area-inset-left,0px))!important;bottom:auto!important
+}
+:root body dialog.fd-room[open] .fd-title{
+ top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px));min-height:46px;display:grid;align-content:center;
+ width:min(calc(100% - 115px),520px)
+}
+:root body dialog.fd-room .fd-title h2{
+ margin:0;font:700 clamp(15px,4.2vw,24px)/1.16 Georgia,serif
+}
