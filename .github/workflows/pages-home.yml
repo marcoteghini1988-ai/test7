@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'ac139717c809e833ea8bd1d50dc31dd48115ee8b' && github.event.head_commit.message == 'Pubblica le 19 Strategia [pages-ac139717]') ||
       (github.event.before == '4435619aeb85655caa585df55a55aae308d33a47' && github.event.head_commit.message == 'Soreno e Voltillery nell’Arena di Voltèra [pages-stage-voltera-soreno]') ||
       (github.event.before == 'c5485af1cb9aef2992ee6df5ff666b8d94b4547a' && github.event.head_commit.message == 'Allinea le uscite a filo della barra giocatore [pages-stage-voltera-filo-barra]') ||
       (github.event.before == '7679c68b24835510968e5549b3fdb31eb71c933a' && github.event.head_commit.message == 'Uscite sotto la barra in tutti gli edifici di Voltèra [pages-stage-voltera-uscite]') ||
