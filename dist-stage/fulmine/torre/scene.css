@@ -88,3 +88,36 @@
 /* Stair controls are invisible over the artwork and remain keyboard focusable. */
 .tf-floor .tf-stair{position:absolute;pointer-events:auto;background:transparent;border:0;margin:0;padding:0;z-index:2;touch-action:manipulation}
 .tf-floor .tf-stair:focus-visible{background:#ffdf8d3d;outline:none}
+
+/* Same portrait plate as the stair art: each worker's boots have a fixed
+   floor mark. Images are authored poses, not a whole-body bob. */
+.tf-room button.tf-presenza{
+ position:absolute;z-index:2;display:grid;place-items:stretch;left:var(--feet-x);top:var(--feet-y);
+ width:calc(var(--person-h)*.804);height:var(--person-h);transform:translate(-50%,-100%);
+ border:0;background:none;color:inherit;padding:0;margin:0;
+ pointer-events:auto;touch-action:manipulation;isolation:isolate;
+}
+.tf-room button.tf-presenza::before{
+ content:"";position:absolute;z-index:-1;left:50%;bottom:.3%;width:46%;height:4%;
+ transform:translateX(-50%);background:radial-gradient(ellipse,#191613a0,transparent 71%);pointer-events:none;
+}
+.tf-room button.tf-presenza img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;
+ filter:drop-shadow(.08rem .14rem .13rem #18161380);user-select:none;
+}
+.tf-floor[data-piano="0"] .tf-presenza{--feet-x:45%;--feet-y:71%;--person-h:28cqh;--loop:6.4s;--delay:-1.1s}
+.tf-floor[data-piano="1"] .tf-presenza{--feet-x:56%;--feet-y:69%;--person-h:28cqh;--loop:7.8s;--delay:-2.0s}
+.tf-floor[data-piano="2"] .tf-presenza{--feet-x:56%;--feet-y:68%;--person-h:27cqh;--loop:8.7s;--delay:-3.1s}
+.tf-floor[data-piano="3"] .tf-presenza{--feet-x:68%;--feet-y:55.5%;--person-h:26cqh;--loop:8.0s;--delay:-2.6s}
+.tf-floor{container-type:size}
+.tf-presenza .tf-azione{opacity:0}
+.tf-floor:not([hidden]) .tf-presenza[data-pronto] .tf-azione{animation:tf-gesto var(--loop) steps(1,end) var(--delay) infinite}
+.tf-floor:not([hidden]) .tf-presenza[data-pronto] .tf-riposo{animation:tf-pausa var(--loop) steps(1,end) var(--delay) infinite}
+@keyframes tf-gesto{0%,77%{opacity:0}32%,89%{opacity:1}95%{opacity:0}}
+@keyframes tf-pausa{0%,77%{opacity:1}32%,89%{opacity:0}95%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .tf-floor:not([hidden]) .tf-presenza[data-pronto] .tf-azione{animation:none;opacity:1}
+ .tf-floor:not([hidden]) .tf-presenza[data-pronto] .tf-riposo{animation:none;opacity:0}
+}
+
+.tf-vignetta{font-family:Georgia,serif}

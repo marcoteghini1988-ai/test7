@@ -85,6 +85,7 @@ function deny(id){
 }
 function enter(id,open){
  const opened=open();
+ if(window.VolteraResidents&&['centrale','serrature','recupero','shop','hangar','arena'].includes(id))return opened;
  if(id==='torre')return opened; // The ground-floor keeper opens with his own vignette.
  if(seen['room:'+id]||!lines[id])return opened;
  const show=ok=>{if(ok!==false)requestAnimationFrame(()=>{
@@ -141,7 +142,7 @@ function settings(){
     else speak({name:'Soreno Nerqavol',title:'Esito di prova',text:'Prima registra una vittoria per ogni sfidante.',tool:true});
   }},
   {label:'Tempo di prova',secondary:true,run:()=>speak({name:'Tempo di prova',title:'',text:'Fai trascorrere il tempo del gioco per collaudare restauri e produzione. Non spendi risorse.',tool:true,actions:[30,60,180,360,720].map(m=>({label:m>=60?'+'+(m/60)+' h':'+30 min',run:()=>vt()?.advance(m)}))})},
-  {label:'Rivedi introduzioni',secondary:true,run:()=>{seen=fresh();try{localStorage.removeItem(key);}catch{}if(!after)arrival();}},
+  {label:'Rivedi introduzioni',secondary:true,run:()=>{window.VolteraResidents?.reset();seen=fresh();try{localStorage.removeItem(key);}catch{}if(!after)arrival();}},
  ]});
 }
 function arrival(){if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}

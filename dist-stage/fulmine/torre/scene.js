@@ -11,7 +11,7 @@ const rooms=[
   lines:'Tengo vivo il circuito del binocolo. Se manca corrente, da qui non si distingue più niente.'},
  {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Maestro dell’energia',portrait:'ritratto-3',figure:'custode-3',
   lines:'Chi è salito fin qui ha imparato dove guardare, non cosa cercare. In vetta, lascia che siano i tuoi occhi a decidere.'},
- {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'',lines:''},
+ {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'vetta-ritratto',lines:'Ho appena messo a fuoco il binocolo. Punta verso il retro della Cripta. Puoi provare a guardare da qui.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -21,7 +21,8 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.slice(0,3).map(x=>x.portrait),...(figures?rooms.slice(0,3).map(x=>x.figure):[])].map(name=>{
+const poses=rooms.map((room,i)=>i===3?['vetta-riposo','vetta-lavoro']:['riposo-'+(i+1),'lavoro-'+(i+1)]);
+const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat()].map(name=>{
  const img=new Image();img.decoding='async';img.src=src(name);return img;
 });
 let session=null;
@@ -43,7 +44,13 @@ function open({onClose}={}){
  const floors=rooms.map((room,i)=>{
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
-  if(figures&&i<3)panel.append(art(room.figure,'tf-custode'));
+  const actor=button('tf-presenza','Parla: '+room.keeper);
+  const rest=art(poses[i][0],'tf-riposo'),working=art(poses[i][1],'tf-azione');
+  actor.setAttribute('aria-expanded','false');
+  actor.append(rest,working);
+  actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor)setSpeech(!speechOpen);});
+  Promise.all([rest.decode(),working.decode()]).then(()=>actor.dataset.pronto='1',()=>{});
+  panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
    const delta=way==='up'?1:-1;
    const hit=button('tf-stair tf-stair-'+way,(delta>0?'Sali: ':'Scendi: ')+rooms[i+delta].floor);
@@ -60,11 +67,13 @@ function open({onClose}={}){
  const tower=create('span','','Torre d’osservazione');
  const title=create('h2','',rooms[0].floor);title.tabIndex=-1;
  stamp.append(tower,title);el.append(stamp);
- const speech=create('figure','tf-speech');
- const speaker=create('figcaption','');
- const quote=create('blockquote','');
- const portrait=art(rooms[0].portrait,'tf-portrait');
- speech.append(portrait,speaker,quote);el.append(speech);
+ const speech=create('section','fa-speech tf-vignetta');speech.setAttribute('aria-label','Dialogo della Torre');
+ const speaker=create('h3','');
+ const quote=create('p','fa-quote');quote.setAttribute('aria-live','polite');
+ const portrait=art(rooms[0].portrait,'fa-speech-portrait');
+ const copy=create('div','fa-speech-copy'), next=button('fa-speech-next tf-avanti jade-key','Continua','Continua');
+ next.addEventListener('click',()=>setSpeech(false));
+ copy.append(speaker,quote,next);speech.append(portrait,copy);el.append(speech);
  const listen=button('tf-listen jade-key','Mostra o nascondi la vignetta','❞');
  listen.setAttribute('aria-expanded','true');
  const sight=button('tf-sight','Usa il binocolo');
@@ -88,14 +97,14 @@ function open({onClose}={}){
  function render(next,focus=true){
   if(ended||inOptic)return;
   floor=clamp(next,0,rooms.length-1);
-  speechOpen=true;
+  speechOpen=floor!==rooms.length-1;
   const room=rooms[floor];
   el.dataset.piano=String(floor);
   floors.forEach((f,i)=>f.hidden=i!==floor);
   speaker.textContent=room.keeper;quote.textContent=room.lines;
   if(room.portrait)portrait.src=src(room.portrait);
-  speech.hidden=!room.keeper;listen.hidden=!room.keeper;sight.hidden=!!room.keeper;
-  listen.setAttribute('aria-expanded','true');title.textContent=room.floor;
+  listen.hidden=!room.keeper;sight.hidden=floor!==rooms.length-1;
+  setSpeech(speechOpen);title.textContent=room.floor;
   if(focus)title.focus({preventScroll:true});
  }
  function transform(){
@@ -121,10 +130,8 @@ function open({onClose}={}){
   app.dispatchEvent(new Event('fulmine:presenza'));
   if(typeof onClose==='function')onClose();
  }
- listen.addEventListener('click',()=>{
-  speechOpen=!speechOpen;speech.hidden=!speechOpen;
-  listen.setAttribute('aria-expanded',String(speechOpen));
- });
+ function setSpeech(value){speechOpen=value;speech.hidden=!value;listen.hidden=value||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
+ listen.addEventListener('click',()=>setSpeech(!speechOpen));
  sight.addEventListener('click',()=>setOptic(true));backSight.addEventListener('click',()=>setOptic(false));
  leave.addEventListener('click',close);plus.addEventListener('click',()=>zoom(1.19));minus.addEventListener('click',()=>zoom(1/1.19));
  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();inOptic?setOptic(false):close();});

@@ -1,10 +1,10 @@
 /* Grafiche originali di Arena e Hangar della Home. */
-:root .f1-room button.jade-key,:root .fc-room button.fc-command,:root .tf-room button.tf-way,:root .tf-room button.tf-listen,:root .tf-room button.tf-zoom,:root .fa-room button.jade-key{min-height:46px;min-width:44px;border-radius:26px;padding:8px 16px;color:#fff4d7;border:2px solid #ddb878;
+:root .f1-room button.jade-key,:root .fc-room button.fc-command,:root .tf-room button.tf-way,:root .tf-room button.tf-listen,:root .tf-room button.tf-zoom,:root :is(.fa-room button.jade-key,.tf-room button.tf-avanti){min-height:46px;min-width:44px;border-radius:26px;padding:8px 16px;color:#fff4d7;border:2px solid #ddb878;
  background:radial-gradient(ellipse at top,#30ab9f,#006864 48%,#082831 90%);
  font:700 15px/1.24 Georgia,serif;box-shadow:inset 0 2px 1px #ffedb986,inset 0 -3px 2px #001b1e,0 4px 0 #664820,0 6px 5px #0009;text-shadow:0 2px 2px #021a1c;
  touch-action:manipulation;margin:4px auto 9px;max-width:100%;overflow-wrap:anywhere;margin:0;box-sizing:border-box;cursor:pointer}
-:root .f1-room button.jade-key:not(:disabled):active,:root .fc-room button.fc-command:not(:disabled):active,:root .tf-room button.tf-way:not(:disabled):active,:root .tf-room button.tf-listen:not(:disabled):active,:root .tf-room button.tf-zoom:not(:disabled):active,:root .fa-room button.jade-key:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 5px 6px #000b;background:linear-gradient(#03141c,#0d635d)}
-:root .fa-room button.jade-key[aria-pressed=true]{border-color:#ffdc95;box-shadow:inset 0 0 0 1px #ffefb99e,0 4px 0 #664820,0 6px 5px #0009}
+:root .f1-room button.jade-key:not(:disabled):active,:root .fc-room button.fc-command:not(:disabled):active,:root .tf-room button.tf-way:not(:disabled):active,:root .tf-room button.tf-listen:not(:disabled):active,:root .tf-room button.tf-zoom:not(:disabled):active,:root :is(.fa-room button.jade-key,.tf-room button.tf-avanti):not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 5px 6px #000b;background:linear-gradient(#03141c,#0d635d)}
+:root :is(.fa-room button.jade-key,.tf-room button.tf-avanti)[aria-pressed=true]{border-color:#ffdc95;box-shadow:inset 0 0 0 1px #ffefb99e,0 4px 0 #664820,0 6px 5px #0009}
 :root .tf-room button.tf-listen,:root .tf-room button.tf-zoom{padding:0;min-width:46px;min-height:46px;border-radius:50%}
 :root .tf-room button.tf-listen{top:auto;bottom:max(.8rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
 :root .tf-room button.tf-listen:active{transform:translate(-50%,4px)}
