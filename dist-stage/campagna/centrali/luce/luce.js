@@ -62,10 +62,14 @@ function open({slug,eco,onClose,onUpdate,payment}){
  const level=el('p','cgc-level'),amount=el('p','cgc-amount'),rate=el('p','cgc-rate'),
   timer=el('p','luce-tempo'),notice=el('p','cgc-message');
  timer.setAttribute('aria-atomic','true');notice.setAttribute('role','status');
+ const growth=el('dl','luce-progressione');
+ growth.setAttribute('aria-label','Valori del prossimo miglioramento');
+ function field(label){const row=el('div','luce-dato'),value=el('dd');row.append(el('dt','',label),value);growth.append(row);return value;}
+ const projectedCapacity=field('Capienza'),projectedRate=field('Produzione / ora');
  const upgrade=button('Migliora il deposito','cgc-upgrade luce-upgrade',()=>begin('start'));
  const speed=button('Accelera','cgc-upgrade luce-speed',()=>begin('speed'));
  const pName=n=>n+(n===1?' Prisma':' Prismi');
- meter.append(nav,level,amount,rate,timer,upgrade,speed,notice);
+ meter.append(nav,level,amount,rate,growth,timer,upgrade,speed,notice);
  dialog.append(art,top,back,meter);
  let i=0,tick,gesture,lastState;
  const seenKey='eclissi-stage-luce-art-levels-v1';
@@ -98,8 +102,10 @@ function open({slug,eco,onClose,onUpdate,payment}){
    '+'+n(d.rate)+' / ora'+(id==='crediti'?' · Da zero a pieno in 4 giorni.':''));
   const working=!!d.remaining,available=status.active&&d.nextCost!==null&&!working;
   timer.hidden=!status.active;
+  growth.hidden=!status.active||d.nextCapacity===null;
+  if(!growth.hidden){set(projectedCapacity,n(d.capacity)+' → '+n(d.nextCapacity));set(projectedRate,n(d.rate)+' → '+n(d.nextRate));}
   const dashes=' · ';
-  set(timer,working?'Miglioramento '+d.level+' di 3'+dashes+remaining(d.remaining):
+  set(timer,working?'Miglioramento '+d.level+' di 3 in corso'+dashes+remaining(d.remaining):
    d.nextCost===null?'Deposito al massimo':'Miglioramento '+d.level+' di 3'+dashes+d.nextCost+' Crediti Luce'+dashes+d.nextMinutes+' min');
   upgrade.hidden=!available;speed.hidden=!status.active||!working;
   if(available){set(upgrade,'Migliora il deposito');upgrade.setAttribute('aria-label','Migliora '+titleFor[id].toLowerCase()+' per '+d.nextCost+' Crediti Luce');}

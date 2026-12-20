@@ -33,7 +33,7 @@
    for(const id of wins)if(!sessionWins.has(id)){sessionWins.add(id);if(demo.encounterReward)eco.credit(demo.encounterReward);}
    if(wonBoss&&!sessionBossReward){sessionBossReward=true;eco.credit(demo.bossReward);}
  }
- let wonBoss=false;
+ let wonBoss=false,luceRebuilding=false;
  const buildings=new Map(), people=new Map(), rosterRows=new Map();
  let roomControls={};
  let layoutRaf=0, tickTimer=0;
@@ -441,20 +441,28 @@
    }else{
      const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged;
      const central=it.role==='production', resource=central?eco.status():null;
-     text(caption,central?'Centrale · '+(resource.level?'livello '+resource.level+' di '+(slug==='luce'?4:3):'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
+     const luceCentral=central&&slug==='luce';
+     text(caption,luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&!officinaStage?.staged&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
-     text(desc,stato||it.description||'Edificio del villaggio.');
-     if(central){
+     text(desc,luceCentral?(luceRebuilding?'Ricostruzione in corso.':(stato||(done?'Produzione e capienza si potenziano all’interno, separatamente in ogni deposito.':'Ricostruisci la centrale per accedere ai depositi.'))):(stato||it.description||'Edificio del villaggio.'));
+     if(central&&!luceCentral){
        const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
-       if(slug==='luce')actions.append(box);else actions.append(progressioneCentrale(resource.level),box);
+       actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open)buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
-     if(!done&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
-       buttons.push({kind:central?'rebuild':'restore',caption:central&&slug==='luce'?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
-         if(restoreBuilding(it)){renderPopover();jade.focus();}
+     if(open&&(!luceCentral||done))buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
+     if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
+       buttons.push({kind:central?'rebuild':'restore',caption:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
+         if(!luceCentral){if(restoreBuilding(it)){renderPopover();jade.focus();}return;}
+         if(luceRebuilding||restored.has(it.id))return;
+         luceRebuilding=true;renderPopover();say('Ricostruzione in corso.');
+         // Native restore completes synchronously. Paint a busy frame and
+         // prevent a second click without changing rules, prices or timing.
+         requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          try{restoreBuilding(it);}finally{luceRebuilding=false;if(chosen?.type==='building'&&chosen.id===it.id){renderPopover();jade.focus();}}
+         }));
        }});
      }
      if(central&&done&&slug!=='luce'&&resource.nextUpgrade!==null){
@@ -463,7 +471,7 @@
        }});
      }
      jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,restored:done,
-      level:central?resource.level:null,buttons,exit:()=>unchoose(true),
+      level:central&&!luceCentral?resource.level:null,busy:luceCentral&&luceRebuilding,buttons,exit:()=>unchoose(true),
       summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
    }
    if(chosen.type==='guard')actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));

@@ -379,7 +379,9 @@ function createVoltera(options={}){
    const balance=Math.floor(id==='crediti'?s.credits:s.energy);
    const remaining=due?Math.max(0,due-Math.round(s.last*1000)):0;
    return {level,capacity,balance,rate:!level?0:id==='crediti'?capacity/96:luceEnergy[level-1],
-    nextCost:level?luceCosts[id][level-1]??null:null,nextMinutes:level?luceWork[level-1]??null:null,remaining,finishAt:due};
+    nextCost:level?luceCosts[id][level-1]??null:null,nextMinutes:level?luceWork[level-1]??null:null,remaining,finishAt:due,
+    nextCapacity:level&&level<luceCap.length?luceCap[level]:null,
+    nextRate:level&&level<luceCap.length?(id==='crediti'?luceCap[level]/96:luceEnergy[level]):null};
   }
   function luceQuote(id,s=read()){
    if(!isLuce||!Object.hasOwn(luceCosts,id))return result(false,'invalid');

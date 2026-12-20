@@ -772,10 +772,11 @@ function panel(app,plate,refresh){
   delete plate.dataset.jade;
   active=null;
  }
- function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote}){
+ function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote,busy=false}){
   const title=name(city,id,label);
   // Ordinary structures have a single restoration. Plants use the economy register.
-  const cap=level==null?1:city==="luce"&&id==="production"?4:CampagnaEconomia.maxLevel;
+  const luceBuilding=city==="luce"&&id==="production";
+  const cap=level==null?1:CampagnaEconomia.maxLevel;
   const current=level==null?Number(restored):level;
   const atMax=current>=cap;
   const next=JSON.stringify([lang,id,current,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
@@ -789,7 +790,7 @@ function panel(app,plate,refresh){
   host.hidden=tag.hidden=false;
   if(!same)plate.dataset.jade='summary';
   info.setAttribute('aria-expanded',String(plate.dataset.jade==='detail'));
-  heading.textContent=title+' · '+t.level+' '+current+'/'+cap;
+  heading.textContent=luceBuilding?(busy?title+' · Ricostruzione in corso':title):title+' · '+t.level+' '+current+'/'+cap;
   tag.textContent=title;
   const lines=[status];
   for(const b of buttons)if(b.cost!=null)lines.push(t[b.kind]+' · '+b.cost+' '+t.credits);
@@ -821,6 +822,9 @@ function panel(app,plate,refresh){
   controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
    upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
+  enter.hidden=luceBuilding&&!entry;up.hidden=luceBuilding&&!upgrade;
+  for(const control of [enter,up])control.style.setProperty('display',control.hidden?'none':'',control.hidden?'important':'');
+  if(busy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
   const right=atMax?words.max:(upgrade?.caption||t.upgrade);
   enter.querySelector('b').textContent=t.enter;
   up.querySelector('i').textContent=right;
