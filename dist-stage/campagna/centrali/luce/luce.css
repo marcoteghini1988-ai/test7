@@ -44,7 +44,7 @@
 
 /* This is the same photographic scene across the entire viewport. The layer
    bounds below register effects/technicians to the unchanged original raster. */
-.luce-plant{touch-action:pan-y;--luce-hud-bottom:0px}
+.luce-plant.cgc-room{touch-action:pan-y;border-radius:0!important;--luce-hud-bottom:0px}
 .luce-plant .luce-art{overflow:hidden}
 .luce-plant .luce-rail{position:absolute;inset:0;display:flex;transform:translateX(var(--luce-drag,0px));transition:transform .32s ease-out}
 .luce-plant .luce-rail[data-index="1"]{transform:translateX(calc(-100% + var(--luce-drag,0px)))}
