@@ -90,7 +90,7 @@ test('all Strategy names, effects, categories and rarities are readable in Engli
     source.name.replace('{number}',String(def.effectSpec.number).padStart(2,'0')));
   }
  }
- assert.match(localizedCardText(card('strategy-38-c'),'en').description,/1 physical Energy card /);
+ assert.match(localizedCardText(card('strategy-38-c'),'en').description,/1 physical Energy card\./);
  assert.match(localizedCardText(card('strategy-34-c'),'it').description,/1 turno avversario/);
 });
 

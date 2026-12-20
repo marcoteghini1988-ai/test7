@@ -1,4 +1,4 @@
-import {hasStrategyFront,strategyFrontFields} from './strategyFronts.js';
+import {hasStrategy03Front,hasStrategyFront,strategyFrontFields} from './strategyFrontRegistry.js';
 import {remoteRobotFolder} from './terrainRobotFronts.js';
 import {hasRobotFront,robotFrontFields} from './robotFrontFields.js';
 import {fanFragmentVariant} from './fanFragmentSpec.js';
@@ -11,12 +11,13 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 // The approved Strategy and eleventh Robot Attack illustrations share this snapshot.
 const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/e402ccf5a12e9fc3432c60bddaef7c6f21aadf31/public/assets/';
 const seventhRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/94ef98cd8bacbecaf2adec56f1fa2854a66d12ea/public/assets/';
+const strategy03Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7a3666f228102536ef48649c237bbfef7bc5e490/public/assets/';
 export function fullBleedArt(id){
  const path=(import.meta.env?.BASE_URL||'/')+'assets/fleet-weapon-fronts/full-bleed/';
- const dir=hasStrategyFront(id)?'strategy01':remoteRobotFolder(id);
+ const dir=hasStrategy03Front(id)?'strategy03':hasStrategyFront(id)?'strategy01':remoteRobotFolder(id);
  if(dir){
   const root=import.meta.env?.VITE_ASSET_ROOT;
-  const remote=root&&dir==='seventh'?seventhRoot:root&&(dir==='strategy01'||dir==='eleventh')?approved54Root:root;
+  const remote=root&&dir==='strategy03'?strategy03Root:root&&dir==='seventh'?seventhRoot:root&&(dir==='strategy01'||dir==='eleventh')?approved54Root:root;
   const folder=remote?remote.replace(/\/+$/,'')+'/fleet-weapon-fronts/full-bleed/':path;
   return folder+dir+'/'+id+'.webp';
  }

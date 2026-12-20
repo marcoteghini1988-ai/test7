@@ -1,4 +1,4 @@
-import {hasStrategyFront} from './strategyFronts.js';
+import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {hasTerrainFront} from './terrainRobotFronts.js';
 import React,{createContext,useContext,useId,useLayoutEffect,useRef,useState} from 'react';
 import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';

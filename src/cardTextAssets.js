@@ -1,4 +1,4 @@
-import {hasStrategyFront} from './strategyFronts.js';
+import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedArt} from './fullBleedCard.js';
 import metalWords from './fleetNext/metalCardTexts.json' with {type:'json'};
 import lightWords from './fleetNext/lightCardTexts.json' with {type:'json'};

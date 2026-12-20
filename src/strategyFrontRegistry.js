@@ -1,0 +1,40 @@
+import {hasStrategyFront as previous, strategyFrontFields as previousFields} from './strategyFronts.js';
+import it from './fleetNext/strategyTexts.it.json' with {type:'json'};
+import en from './fleetNext/strategyTexts.en.json' with {type:'json'};
+import {CARD_CATEGORY_COLORS} from './fleetNext/cardCategory.js';
+
+const strategy03={
+ "strategy-34-e":[2,["SOSPENDI PER 3 TURNI","SOSPENDI","3 TURNI",["Sospendi tutti i Robot Attack attivi","dell’avversario per 3 suoi turni.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 3 TURNS","SUSPEND","3 TURNS",["Suspend all active Robot Attacks","on the opponent’s side for 3 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-34-l":[3,["MANDA NEGLI SCARTI","SCARTA","ROBOT ATTACK",["Manda negli scarti del proprietario","tutti i Robot Attack attivi","dell’avversario.","",""]],["SEND TO DISCARD","DISCARD","ROBOT ATTACK",["Send all active Robot Attacks","on the opponent’s side to their","owner’s discard pile.","",""]]],
+ "strategy-35-c":[0,["SOSPENDI PER 1 TURNO","SOSPENDI","1 TURNO",["Sospendi tutte le Difese attive","dell’avversario per 1 suo turno.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 1 TURN","SUSPEND","1 TURN",["Suspend all active Defenses","on the opponent’s side for 1 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-35-r":[1,["SOSPENDI PER 2 TURNI","SOSPENDI","2 TURNI",["Sospendi tutte le Difese attive","dell’avversario per 2 suoi turni.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 2 TURNS","SUSPEND","2 TURNS",["Suspend all active Defenses","on the opponent’s side for 2 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-35-e":[2,["SOSPENDI PER 3 TURNI","SOSPENDI","3 TURNI",["Sospendi tutte le Difese attive","dell’avversario per 3 suoi turni.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 3 TURNS","SUSPEND","3 TURNS",["Suspend all active Defenses","on the opponent’s side for 3 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-35-l":[3,["MANDA NEGLI SCARTI","SCARTA","DIFESE",["Manda negli scarti del proprietario","tutte le Difese attive","dell’avversario.","",""]],["SEND TO DISCARD","DISCARD","DEFENSES",["Send all active Defenses","on the opponent’s side to their","owner’s discard pile.","",""]]],
+ "strategy-36-c":[0,["SOSPENDI PER 1 TURNO","SOSPENDI","1 TURNO",["Sospendi tutte le Trappole preparate","dell’avversario per 1 suo turno.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 1 TURN","SUSPEND","1 TURN",["Suspend all set Traps","on the opponent’s side for 1 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-36-r":[1,["SOSPENDI PER 2 TURNI","SOSPENDI","2 TURNI",["Sospendi tutte le Trappole preparate","dell’avversario per 2 suoi turni.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 2 TURNS","SUSPEND","2 TURNS",["Suspend all set Traps","on the opponent’s side for 2 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-36-e":[2,["SOSPENDI PER 3 TURNI","SOSPENDI","3 TURNI",["Sospendi tutte le Trappole preparate","dell’avversario per 3 suoi turni.","Poi riprendono con la durata residua.","",""]],["SUSPEND FOR 3 TURNS","SUSPEND","3 TURNS",["Suspend all set Traps","on the opponent’s side for 3 of their turns.","They return with their remaining duration.","",""]]],
+ "strategy-36-l":[3,["MANDA NEGLI SCARTI","SCARTA","TRAPPOLE",["Manda negli scarti del proprietario","tutte le Trappole preparate","dell’avversario.","",""]],["SEND TO DISCARD","DISCARD","TRAPS",["Send all set Traps","on the opponent’s side to their","owner’s discard pile.","",""]]],
+ "strategy-37-c":[0,["SOSPENDI PER 1 TURNO","SOSPENDI","1 TURNO",["Sospendi il Personaggio attivo","dell’avversario per 1 suo turno.","Poi riprende con la durata residua.","",""]],["SUSPEND FOR 1 TURN","SUSPEND","1 TURN",["Suspend the active Character","on the opponent’s side for 1 of their turns.","It returns with its remaining duration.","",""]]],
+ "strategy-37-r":[1,["SOSPENDI PER 2 TURNI","SOSPENDI","2 TURNI",["Sospendi il Personaggio attivo","dell’avversario per 2 suoi turni.","Poi riprende con la durata residua.","Se è fisso, si ferma solo per 1 turno.",""]],["SUSPEND FOR 2 TURNS","SUSPEND","2 TURNS",["Suspend the active Character","on the opponent’s side for 2 of their turns.","It returns with its remaining duration.","If fixed, it pauses for one turn only.",""]]],
+ "strategy-37-e":[2,["SOSPENDI PER 3 TURNI","SOSPENDI","3 TURNI",["Sospendi il Personaggio attivo","dell’avversario per 3 suoi turni.","Poi riprende con la durata residua.","Se è fisso, si ferma solo per 1 turno.",""]],["SUSPEND FOR 3 TURNS","SUSPEND","3 TURNS",["Suspend the active Character","on the opponent’s side for 3 of their turns.","It returns with its remaining duration.","If fixed, it pauses for one turn only.",""]]],
+ "strategy-37-l":[3,["MANDA NEGLI SCARTI","SCARTA","PERSONAGGIO",["Manda il Personaggio attivo avversario","negli scarti del proprietario.","Se è fisso, invece, sospendilo","per 1 turno avversario.",""]],["SEND TO DISCARD","DISCARD","CHARACTER",["Send the opponent’s active Character","to its owner’s discard pile.","If fixed, suspend it for one","opponent turn instead.",""]]],
+ "strategy-38-c":[0,["SCARTA ENERGIA","SCARTA","1 CARTA",["Dalla pila avversaria manda negli scarti","1 carta Energia fisica.","Le cariche residue sono perse.","",""]],["DISCARD ENERGY","DISCARD","1 CARD",["From the opponent’s Energy pile, discard","1 physical Energy card.","Any remaining charges are lost.","",""]]],
+ "strategy-38-r":[1,["SCARTA ENERGIA","SCARTA","2 CARTE",["Dalla pila avversaria manda negli scarti","2 carte Energia fisiche, se presenti.","Le cariche residue sono perse.","",""]],["DISCARD ENERGY","DISCARD","2 CARDS",["From the opponent’s Energy pile, discard","2 physical Energy cards, if available.","Any remaining charges are lost.","",""]]],
+ "strategy-38-e":[2,["SCARTA ENERGIA","SCARTA","3 CARTE",["Dalla pila avversaria manda negli scarti","3 carte Energia fisiche, se presenti.","Le cariche residue sono perse.","",""]],["DISCARD ENERGY","DISCARD","3 CARDS",["From the opponent’s Energy pile, discard","3 physical Energy cards, if available.","Any remaining charges are lost.","",""]]],
+ "strategy-38-l":[3,["SCARTA ENERGIA","SCARTA","TUTTE",["Dalla pila avversaria manda negli scarti","tutte le carte Energia fisiche.","Le cariche residue sono perse.","",""]],["DISCARD ENERGY","DISCARD","ALL",["From the opponent’s Energy pile, discard","all physical Energy cards.","Any remaining charges are lost.","",""]]],
+ "strategy-inherit-robot-turns":[3,["SOMMA I TURNI","SOMMA","TURNI",["Scegli un tuo Robot Attack attivo.","Aggiungi i turni originali di ogni copia","di Robot Attack nei tuoi scarti.","Le carte restano negli scarti.","Costi e fasi uniche non cambiano."]],["ADD TURNS","ADD","TURNS",["Choose one of your active Robot Attacks.","Add the original turns of every Robot","Attack copy in your discard pile.","The cards stay in the discard pile.","Costs and unique phases stay the same."]]],
+};
+export const hasStrategy03Front=id=>Object.hasOwn(strategy03,id);
+export const hasStrategyFront=id=>previous(id)||hasStrategy03Front(id);
+export function strategyFrontFields(id,locale){
+ if(previous(id))return previousFields(id,locale);
+ const italian=locale==='it',row=strategy03[id],tier=row[0];
+ const [primary,miniPrimary,unit,lines]=row[italian?1:2];
+ const accent=CARD_CATEGORY_COLORS.strategy.toUpperCase();
+ return {locale,tier,primary,miniPrimary,unit,lines,accent,labelColor:accent,
+  glyph:'M24 5H40V21H35V29H54V42H60V58H44V42H49V34H15V42H20V58H4V42H10V29H29V21H24Z M28 9V17H36V9Z M8 46V54H16V46ZM48 46V54H56V46Z',
+  name:id==='strategy-inherit-robot-turns'?(italian?'Eredità dei Turni':'Arsenal Turn Inheritance'):(italian?it:en).names[parseInt(id.slice(9),10)],
+  category:italian?'STRATEGIA':'STRATEGY',
+  rarity:(italian?['COMUNE','RARA','EPICA','LEGGENDARIA']:['COMMON','RARE','EPIC','LEGENDARY'])[tier],
+  description:[primary,...lines.filter(Boolean)].join(' ')};
+}

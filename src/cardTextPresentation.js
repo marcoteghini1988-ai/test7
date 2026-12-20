@@ -1,4 +1,4 @@
-import {hasStrategyFront} from './strategyFronts.js';
+import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedFields} from './fullBleedCard.js';
 import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
