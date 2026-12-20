@@ -88,7 +88,7 @@ function enter(id,open){
  if(seen['room:'+id]||!lines[id])return opened;
  const show=ok=>{if(ok!==false)requestAnimationFrame(()=>{
   if(!city||openVignette?.open||seen['room:'+id])return;
-  speak({name:guide,text:lines[id].guide,title:'Prima visita',close:id==='shop'?'Guarda lo Shop':'Continua',onClose:()=>remember('room:'+id)});
+  speak({name:id==='recupero'?roster[lines[id].i][0]:guide,i:id==='recupero'?lines[id].i:undefined,text:lines[id].guide,title:'Prima visita',close:id==='shop'?'Guarda lo Shop':'Continua',onClose:()=>remember('room:'+id)});
  });};
  if(opened&&typeof opened.then==='function')opened.then(show,()=>{});
  else show(opened);
