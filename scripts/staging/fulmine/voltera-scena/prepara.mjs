@@ -14,10 +14,26 @@ one(' const [inside,setInside]=useState(false);',' const [inside,setInside]=useS
 one('if(!frame||suspended){setInside(false);return;}','if(!frame||suspended){setInside(false);setVolteraExterior(false);return;}');
 one('if(!app){setInside(false);return;}','if(!app){setInside(false);setVolteraExterior(false);return;}');
 one("const update=()=>setInside(app.dataset.scena!=='citta'||app.hasAttribute('data-mercato-aperto')||!!doc.querySelector('dialog[open]'));",`const update=()=>{
-    const exterior=app.dataset.scena==='citta'&&!app.hasAttribute('data-mercato-aperto')&&!app.hasAttribute('data-officina-aperta');
+    const interior=app.dataset.scena!=='citta'||['mercatoAperto','officinaAperta','salaFrammento','centraleInterno','torreInterno','arenaInterno','decisioniInterno'].some(key=>app.dataset[key]!==undefined);
+    const exterior=!interior;
     setVolteraExterior(active==='fulmine'&&exterior);
     setInside(!exterior||!!doc.querySelector('dialog[open]'));
    };`);
+one("   observer.observe(app,{attributes:true,attributeFilter:['data-scena','data-mercato-aperto']});",`   observer.observe(app,{attributes:true,attributeFilter:['data-scena','data-mercato-aperto','data-officina-aperta','data-sala-frammento','data-centrale-interno','data-torre-interno','data-arena-interno','data-decisioni-interno']});
+   observer.observe(doc.body,{childList:true});`);
+one('  let observer;',`  let observer,hudSize;
+  const stage=frame.closest('.collaudo2040-stage');
+  const hud=stage?.closest('.approved-village-home')?.querySelector('.pull-home-hud')||document.querySelector('.pull-home-hud');
+  if(stage&&hud&&active==='fulmine'){
+   const measure=()=>{
+    if(!stage.offsetParent)return;
+    const floor=stage.offsetParent.getBoundingClientRect().top;
+    const edge=hud.getBoundingClientRect().bottom;
+    stage.style.setProperty('--voltera-hud-bottom',Math.max(0,Math.ceil(edge-floor))+'px');
+   };
+   hudSize=new ResizeObserver(measure);hudSize.observe(hud);measure();
+  }`);
+one("return ()=>{observer?.disconnect();frame.removeEventListener('load',connect);};","return ()=>{observer?.disconnect();hudSize?.disconnect();stage?.style.removeProperty('--voltera-hud-bottom');frame.removeEventListener('load',connect);};");
 one("data-inside={inside} aria-label","data-inside={inside} data-voltera-exterior={volteraExterior&&active==='fulmine'} aria-label");
 one('return {active,inside,renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending} official={!!cityBattles}/>,dialoghi};','return {active,inside,volteraExterior:active===\'fulmine\'&&volteraExterior,renderMap,risorse:<RisorseCollaudo ready={ready} pending={pending} official={!!cityBattles} globals={globals} inVoltera={active===\'fulmine\'}/>,dialoghi};');
 one('suspended=false}={}){','suspended=false,globals}={}){');
@@ -74,6 +90,9 @@ await edit('HomePilotMark.jsx',[
 await edit('CampagnaCollaudo.css',[],`
 /* La scena passa dietro la barra durante la visita esterna di Voltèra. */
 .collaudo2040-stage[data-voltera-exterior=true]{inset:0}
+.collaudo2040-stage[data-voltera-exterior=false]:has(iframe[data-territorio=fulmine]:not([hidden])){
+ inset-block-start:max(var(--thread-inset),var(--voltera-hud-bottom,0px));
+}
 .approved-village-home .pull-home-hud[data-transparent=true]{background:none}
 .collaudo2040-risorse ol.vt-generali{margin:8px 0 12px}
 .collaudo2040-risorse ol.vt-generali>li{grid-column:1/-1}
