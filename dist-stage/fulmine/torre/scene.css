@@ -144,3 +144,16 @@
  .tf-room .tf-presenza[data-fluido] .tf-fase-a{background-position-x:0%!important}
  .tf-room .tf-presenza[data-fluido] .tf-fase-b{opacity:0!important}
 }
+
+/* The lookout is behind the same transparent HUD used in the city. */
+.tf-room button.tf-exit{top:calc(var(--tf-hud,env(safe-area-inset-top,0px)) + 7px);bottom:auto}
+.tf-room .tf-stamp,.tf-room .tf-optic-caption{top:calc(var(--tf-hud,env(safe-area-inset-top,0px)) + 13px)}
+.tf-floor[data-piano="0"] .tf-presenza{--feet-x:51%;--feet-y:70%;--person-h:26cqh}
+.tf-floor[data-piano="0"] .tf-presenza img.tf-presidio-posa{transform:none;transform-origin:50% 100%;animation:tf-piantato 5.2s ease-in-out infinite}
+@keyframes tf-piantato{0%,100%{transform:none}52%{transform:scaleY(1.013) rotate(.65deg)}}
+.tf-floor[data-piano="1"] .tf-presenza{--feet-x:62%;--feet-y:56.8%;--person-h:21.5cqh}
+.tf-floor[data-piano="2"] .tf-presenza{--feet-x:61%;--feet-y:54.6%;--person-h:21.5cqh}
+.tf-floor[data-piano="3"] .tf-presenza{--feet-x:63.6%;--feet-y:55.5%;--person-h:22.3cqh}
+.tf-floor[data-piano="3"] .tf-baule-vetta{top:56%;left:76%;width:13%;min-height:44px}
+.tf-baule-vetta img{position:absolute;inset:auto 0 0}
+@media(prefers-reduced-motion:reduce){.tf-floor[data-piano="0"] .tf-presenza img.tf-presidio-posa{animation:none}}

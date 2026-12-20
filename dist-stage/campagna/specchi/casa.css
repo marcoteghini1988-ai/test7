@@ -118,3 +118,7 @@
  38%{opacity:.94}
  100%{opacity:1;transform:translate(-50%,-100%) scale(1)}
 }
+
+#casa-degli-specchi.specchi-room{inset:0 auto auto 0}
+#casa-degli-specchi .specchi-exit{top:calc(var(--specchi-hud,env(safe-area-inset-top,0px)) + 7px)}
+#casa-degli-specchi .specchi-title{top:calc(var(--specchi-hud,env(safe-area-inset-top,0px)) + 14px)}

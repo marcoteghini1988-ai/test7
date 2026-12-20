@@ -146,15 +146,32 @@ function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
    const sourceX=gate.width/2+(u-index-.5)*810;
 
    if(sourceX>=0&&sourceX<gate.width)ctx.drawImage(gate,sourceX,0,1,gate.height,x,bottom-429*unit,1,gate.height*unit);
-   const person=workers[gateIndex],anchor=actorOffsets[modes[gateIndex]],floorY=bottom+35*unit;
-   const height=122*unit,width=84,ratio=(sourceX-anchor+width/2)/width;
-   if(person&&ratio>=0&&ratio<1){
-    const shade=Math.max(0,1-((ratio-.5)*3.2)**2);if(shade){ctx.fillStyle='rgba(10,9,13,'+(.34*shade)+')';ctx.fillRect(x,floorY-2*unit,1,6*unit);}
-    const src=Math.min(person.width-1,ratio*person.width);
-    ctx.drawImage(person,src,0,1,person.height,x,floorY-height,1,height);
-    if(gateIndex===current)merge(actorBoxes,x,floorY-height,floorY);
-   }
    if(gateIndex===current&&sourceX>=232&&sourceX<=365)merge(doorBoxes,x,bottom-165*unit,bottom+7*unit);
+  }
+
+  // Put the attendants on a smaller ring than the portals. Feet and contact
+  // shadows project onto the arena floor and move with the orbit.
+  const candidates=modes.flatMap((id,i)=>{
+   const person=workers[i];if(!person)return [];
+   const theta=(i-position)*arc;
+   const lane=.24*(attendantSide[id]??1),radius=.47;
+   const depth=eye+radius*Math.cos(theta)-lane*Math.sin(theta);
+   if(depth<.83)return [];
+   const groundX=mid+focal*(radius*Math.sin(theta)+lane*Math.cos(theta))/depth;
+   const groundY=horizon+altitude*focal/depth;
+   const height=.365*focal/depth;
+   const width=height*(person.width/person.height),left=groundX-width/2,top=groundY-height;
+   if(left+width<0||left>w||top>h)return [];
+   return [{i,person,depth,groundX,groundY,height,width,left,top}];
+  }).sort((a,b)=>b.depth-a.depth);
+  for(const a of candidates){
+   ctx.save();ctx.translate(a.groundX,a.groundY);
+   ctx.scale(a.width*.43,a.height*.055);
+   const shade=ctx.createRadialGradient(0,0,0,0,0,1);
+   shade.addColorStop(0,'#08070cab');shade.addColorStop(1,'#08070c00');
+   ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
+   ctx.drawImage(a.person,a.left,a.top,a.width,a.height);
+   if(a.i===current)actorBoxes.push(Math.max(0,a.left+a.width*.15),a.top,Math.min(w,a.left+a.width*.9),a.groundY);
   }
   onPositions?.({actor:actorBoxes,door:doorBoxes});
   canvas.parentElement.style.setProperty('--vista',String(wrap(position/n+.5,1)-.5));

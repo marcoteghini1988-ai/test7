@@ -13,7 +13,7 @@ const read=()=>{
 };
 let state=read(),view=null,pending=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const write=()=>{try{localStorage.setItem(stateKey,JSON.stringify(state));}catch{}};
+const write=()=>{}; // Watch-only collaudo; preserve native campaign data.
 const node=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt)a.textContent=txt;return a;};
 const aImg=(src,c)=>Object.assign(node('img',c),{src,alt:'',decoding:'async',draggable:false});
 const src=f=>new URL(f,art).href;
@@ -21,12 +21,26 @@ const button=(c,label,caption)=>{const n=node('button',c,caption);n.type='button
 const title='Casa degli Specchi';
 const sent='campagna2040:prova-specchi-luce',received='campagna2040:esito-specchi-luce';
 const guardians=[
- {title:'Elara · Custode della lente',asset:'elara',side:'destra',line:'Regolo la lente perché lo specchio possa raccogliere anche un filo di luce. Se vuoi vedere oltre il riflesso, sfidami.'},
- {title:'Orin · Custode dei riflessi',asset:'orin',side:'sinistra',line:'Misuro ciò che ogni riflesso cambia. Il primo mi ha detto che sei preparato: vediamo come reagisci quando cambia il tuo piano.'},
+ {title:'Elara · Custode della lente',asset:'elara',side:'destra',line:'Regolo la lente perché lo specchio possa raccogliere anche un filo di luce. Quando sei pronto, ruota ancora lo specchio.'},
+ {title:'Orin · Custode dei riflessi',asset:'orin',side:'sinistra',line:'Misuro ciò che ogni riflesso cambia. Non fidarti della prima immagine: a ogni giro cambia il punto da cui la guardi.'},
  {title:'Nessa · Custode dell’immagine',asset:'nessa',side:'destra',line:'Proteggo l’unica immagine che non è mai stata copiata. Dopo di me lo specchio non ti mostrerà un altro custode.'},
 ];
 function open({onClose}={}){
  if(!root||view)return false;
+ // An isolated presentation sequence, not a victory or a change to the save.
+ state={cleared:0,shown:0,reward:false};pending=null;
+ let frame=null,reflow=null;
+ function misura(d){
+  try{
+   frame=window.frameElement;
+   const hud=frame?.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+   if(!frame||!hud)return;
+   frame.dataset.internoImmersivo='specchi';
+   const sync=()=>d.style.setProperty('--specchi-hud',Math.max(0,hud.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');
+   reflow=new ResizeObserver(sync);reflow.observe(hud);reflow.observe(frame);sync();
+  }catch{}
+ }
+ function libera(){reflow?.disconnect();if(frame?.dataset.internoImmersivo==='specchi')delete frame.dataset.internoImmersivo;}
  const warm=guardians.map(g=>{const im=new Image();im.decoding='async';im.src=src(g.asset+'.webp');im.decode().catch(()=>{});return im;});
  const d=node('dialog','specchi-room luce-specchi-2040');d.setAttribute('aria-label',title);d.id='casa-degli-specchi';
  const scenic=node('div','specchi-world'),plate=node('div','specchi-plate');
@@ -46,7 +60,7 @@ function open({onClose}={}){
  const card=node('section','fa-speech specchi-vignetta');card.hidden=true;card.setAttribute('aria-label','Incontro allo specchio');
  const portrait=node('img','fa-speech-portrait');portrait.alt='';
  const copy=node('div','fa-speech-copy'),name=node('h3'),quote=node('p','fa-quote');
- const fight=button('specchi-key','Inizia il duello','Sfida');
+ const fight=button('specchi-key','Continua dopo il dialogo','Continua');
  copy.append(name,quote,fight);card.append(portrait,copy);
  d.append(scenic,heading,exit,out,card);document.body.append(d);
  let done=false,turning=false,turns=0,note='',timer=0,actorIndex=0;
@@ -63,7 +77,7 @@ function open({onClose}={}){
   actor.hidden=!asset;guardianShadow.hidden=!asset;
   card.hidden=!person;object.hidden=turning||!state.reward;
   if(person){name.textContent=person.title;quote.textContent=pending?'Duello in corso…':note||person.line;}
-  fight.disabled=!!pending||self===parent;
+  fight.disabled=turning;
   out.hidden=!!person||turning;
   out.textContent=state.reward?'Lo specchio ti ha lasciato un indizio.':note||(state.cleared?'Ruota di nuovo lo specchio.':'Tocca lo specchio.');
  }
@@ -79,15 +93,14 @@ function open({onClose}={}){
  };
  fight.onclick=()=>{
   const index=state.shown;
-  if(done||pending||turning||index!==state.cleared+1||index>3||self===parent)return;
-  pending={index,attempt:crypto.randomUUID()};
-  render();parent.postMessage({type:sent,...pending},location.origin);
+  if(done||turning||index!==state.cleared+1||index>3)return;
+  state={...state,cleared:index};note='';render();mirror.focus({preventScroll:true});
  };
- function close(){if(done)return;done=true;clearTimeout(timer);view=null;d.close();d.remove();
+ function close(){if(done)return;done=true;clearTimeout(timer);view=null;libera();d.close();d.remove();
   delete root.dataset.specchiInterno;root.dataset.scena='citta';root.dispatchEvent(new Event('fulmine:presenza'));onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});
  view={render,setMessage:m=>note=m};root.dataset.specchiInterno='aperto';root.dataset.scena='specchi';
- d.showModal();render();exit.focus({preventScroll:true});return true;
+ d.showModal();misura(d);render();exit.focus({preventScroll:true});return true;
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent||!pending)return;

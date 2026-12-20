@@ -5,13 +5,13 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra',floor:'Piano terra',keeper:'Ingegnere di ricostruzione',portrait:'ritratto-1',figure:'custode-1',
-  lines:'Sto serrando il raccordo alla base del condotto. Dopo il blackout ho rimesso in piedi la scala: senza questo collegamento anche la vetta resterebbe al buio.'},
- {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnico di conversione energetica',portrait:'ritratto-2',figure:'custode-2',
-  lines:'Sto misurando la corrente che sale al binocolo. Il terminale mi dice se lassù può mettere a fuoco.'},
- {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Maestro dell’energia',portrait:'ritratto-3',figure:'custode-3',
-  lines:'Controllo il vetro della lanterna alla luce della finestra. In vetta, lascia che siano i tuoi occhi a decidere.'},
- {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'vetta-ritratto',lines:'Ho appena messo a fuoco il binocolo. Punta verso il retro della Cripta. Puoi provare a guardare da qui.'},
+ {art:'piano-terra',floor:'Piano terra',keeper:'Custode della salita',portrait:'ritratto-1',figure:'custode-1',
+  lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
+ {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-2',figure:'custode-2',
+  lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
+ {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-3',figure:'custode-3',
+  lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
+ {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'vetta-ritratto',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -38,6 +38,18 @@ function open({onClose}={}){
  if(session?.isConnected)return false;
  const el=create('dialog','tf-room');el.setAttribute('aria-label','Torre d’osservazione di Fulmine');
  session=el;
+ let frame=null,reflow=null;
+ function misura(){
+  try{
+   frame=window.frameElement;
+   const hud=frame?.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+   if(!frame||!hud)return;
+   frame.dataset.internoImmersivo='torre';
+   const sync=()=>el.style.setProperty('--tf-hud',Math.max(0,hud.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');
+   reflow=new ResizeObserver(sync);reflow.observe(hud);reflow.observe(frame);sync();
+  }catch{}
+ }
+ function libera(){reflow?.disconnect();if(frame?.dataset.internoImmersivo==='torre')delete frame.dataset.internoImmersivo;}
  const world=create('div','tf-world');
  const plate=create('div','tf-plate');
  world.append(plate);el.append(world);
@@ -45,21 +57,21 @@ function open({onClose}={}){
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
-  const fallback=art(poses[i][1],'tf-presidio-posa');
+  const fallback=art(poses[i][i===0?0:1],'tf-presidio-posa');
   const album=art('gesto-custode-'+i,'tf-presidio-atlante');
   const a=create('span','tf-fase tf-fase-a'),b=create('span','tf-fase tf-fase-b');
   for(const node of [a,b])node.style.backgroundImage='url('+album.src+')';
   a.style.backgroundPositionX='0%';b.style.opacity='0';
   actor.presidio={a,b};actor.dataset.azione=[
-   'Serra il raccordo alla base del condotto',
-   'Misura la corrente sul terminale',
-   'Controlla la lanterna vicino alla finestra',
+   'Presidia in piedi il passaggio per la scala',
+   'Legge il tester accanto al condotto',
+   'Controlla il segnale alla finestra',
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
   actor.append(fallback,a,b);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor)setSpeech(!speechOpen);});
-  album.decode().then(()=>actor.dataset.fluido='1',()=>{});
+  if(i!==0)album.decode().then(()=>actor.dataset.fluido='1',()=>{});
   panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
    const delta=way==='up'?1:-1;
@@ -84,7 +96,7 @@ function open({onClose}={}){
  const details=create('div','fa-speech-copy');
  const endInspect=button('fa-speech-next tf-avanti jade-key','Chiudi l’esame del forziere','Chiudi');
  details.append(create('h3','','Forziere dei protettori'),
-  create('p','fa-quote','I tre custodi vegliano su questo baule. Il sigillo è ancora intatto.'),endInspect);
+  create('p','fa-quote','Il forziere è custodito dagli addetti della torre. Il sigillo è ancora intatto.'),endInspect);
  inspect.append(chestPreview,details);el.append(inspect);
  function closeChest(focus=false){
   if(inspect.hidden)return;
@@ -186,7 +198,7 @@ function open({onClose}={}){
  function close(){
   if(ended)return;
   ended=true;touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
-  el.close();el.remove();
+  libera();el.close();el.remove();
   if(session===el)session=null;
   delete app.dataset.torreInterno;
   app.dispatchEvent(new Event('fulmine:presenza'));
@@ -216,7 +228,7 @@ function open({onClose}={}){
   if(delta){e.preventDefault();x+=delta[0];y+=delta[1];transform();}
   if(['+','=','-','−'].includes(e.key)){e.preventDefault();zoom(['+','='].includes(e.key)?1.19:1/1.19);}
  });
- document.body.append(el);el.showModal();
+ document.body.append(el);el.showModal();misura();
  app.dataset.torreInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));
  render(0);

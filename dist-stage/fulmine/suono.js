@@ -3,7 +3,10 @@
 'use strict';
 const app=document.querySelector('#app'), tasto=document.querySelector('#audio');
 const Audio=window.AudioContext||window.webkitAudioContext;
-if(!Audio){tasto.hidden=true;return;}
+if(tasto)tasto.hidden=true;
+if(!Audio)return;
+const preference='eclissi_muted_sfx';
+const soundAllowed=()=>{try{return localStorage.getItem(preference)!=='true';}catch{return false;}};
 let ctx,master,env,vento,acqua,fronde,pioggia,rumore,detriti,acceso=false;
 function noise(seconds,slow=false){
  const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*seconds),ctx.sampleRate), b=n.getChannelData(0);let last=0;
@@ -55,7 +58,7 @@ function init(){
 }
 let dinamo,ultimaScena;
 const presente=()=>!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
-const attivo=()=>ctx&&acceso&&presente()&&ctx.state==='running';
+const attivo=()=>ctx&&acceso&&soundAllowed()&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
  const t=ctx.currentTime, scena=app.dataset.scena;
@@ -95,17 +98,20 @@ function presenza(){
 }
 const transitori=new Set();
 function track(src){transitori.add(src);src.addEventListener('ended',()=>transitori.delete(src),{once:true});}
-async function toggle(){
- try{
-   if(!ctx)init();
-   if(!acceso)await ctx.resume();
-   acceso=!acceso;presenza();
-   tasto.setAttribute('aria-pressed',String(acceso));
-   tasto.title=acceso?'Disattiva suoni':'Attiva suoni';tasto.querySelector('span').textContent=acceso?'Audio sì':'Audio no';
-   app.dataset.audio=String(acceso);
- }catch{tasto.title='Audio non disponibile in questo browser';}
+
+function applicaPreferenza(){
+ acceso=soundAllowed();
+ app.dataset.audio=String(acceso);
+ if(ctx)presenza();
 }
-tasto.addEventListener('click',toggle);
+function primoTocco(){
+ if(!soundAllowed()||!presente())return;
+ try{if(!ctx)init();applicaPreferenza();}catch{}
+}
+document.addEventListener('click',primoTocco,true);
+document.addEventListener('visibilitychange',applicaPreferenza);
+window.addEventListener('storage',e=>{if(e.key===preference||!e.key)applicaPreferenza();});
+applicaPreferenza();
 app.addEventListener('fulmine:presenza',presenza);
 window.addEventListener('pagehide',()=>{if(ctx)void ctx.suspend().catch(()=>{});});
 window.addEventListener('pageshow',presenza);
