@@ -60,12 +60,14 @@ function create({active,storage,localWallet,prismWallet,now,randomId,lock}){
    try{return localWallet()?.workshop?.quote?.(plan.credits,plan.energy)||error('centrale');}
    catch{return error('centrale');}
   },
-  start(side,s,ticket,persistTicket){
+  start(side,s,ticket,persistTicket,approvedPrisms){
    return run(side,async()=>{
     const plan=next[s?.from]===s?.to&&recipes[s.to];
     if(!plan)return error('livello');
     const before=machine(storage,side,s);if(!before||before.row.rarita!==s.from)return error('copia');
     const pool=localWallet()?.workshop;if(!pool?.spend)return error('centrale');
+    const q=pool.quote?.(plan.credits,plan.energy);
+    if(q?.ok&&((q.prisms??0)>0||(approvedPrisms??0)>0)&&(q.prisms??0)!==approvedPrisms)return error('quote_changed');
     let t=ticket;
     if(t&&(!receiptKey(t.id)||!Number.isSafeInteger(t.startedAt)||t.instanceId!==s.instanceId||t.to!==s.to))return error('ricevuta');
     if(!t){
@@ -84,13 +86,14 @@ function create({active,storage,localWallet,prismWallet,now,randomId,lock}){
     return {ok:true,job,ticket:t};
    });
   },
-  rush(side,s,job,ticket,agreedCost,persistRushCost){
+  rush(side,s,job,ticket,agreedCost,persistRushCost,approvedPrisms){
    return run(side,async()=>{
     const before=machine(storage,side,s);if(!before||!receiptKey(ticket?.id))return error('copia');
     if(before.row.rarita===s.to)return {ok:true,already:true};
     if(!same(before.row,s,job))return error('copia');
     const due=rushCost(job.readyAt-now());
     const cost=Number.isSafeInteger(agreedCost)&&agreedCost>0?agreedCost:due;
+    if(cost&&cost!==approvedPrisms)return error('quote_changed');
     if(cost){
      const prisms=prismWallet();if(!prisms?.spendPrisms)return error('prismi');
      if(!agreedCost&&!persistRushCost?.(cost))return error('salvataggio');

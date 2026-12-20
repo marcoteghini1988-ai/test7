@@ -9,8 +9,6 @@ const rooms=[
   'Se il frammento non combacia, non forzarlo. Ogni alloggio ha una sua misura.','verifica un frammento'],
  ['decisioni','.fd-room[open]','.fd-world',.481,.636,.215,'Tecnico di recupero','Stanza delle decisioni',
   'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici. Le lettere che trovi servono per la botola.','riordina i registri'],
- ['officina','dialog.officina-urbana-staging[open]',null,.23,.58,.182,'Sira','Tecnica dell’Officina',
-  'Controllo l’isolamento delle bobine prima di avviare un lavoro. La postazione di sinistra è per i supporti, quella di destra per le Madri.','controlla una bobina con il tablet'],
  ['shop','dialog[open][aria-label="Mercato del territorio"]',null,.25,.81,.22,'Nilo','Venditore di Voltèra',
   'Questi pacchetti sono di Fulmine. Quando ne scegli uno, paghi con i crediti prodotti dalla Centrale.','scansiona i pacchetti'],
  ['arena','.fa-room[open][data-fase=aperta]',null,.28,.61,.082,'Lena','Addetta alla pista',
@@ -26,6 +24,49 @@ function link(doc){
  if(!doc.head||doc.querySelector('[data-vt-residents-css]'))return;
  const s=doc.createElement('link');s.rel='stylesheet';s.href=abs('scene.css');s.dataset.vtResidentsCss='1';doc.head.append(s);
 }
+// Voltèra: station belongs to one native scene; motion stays at the workbench.
+const stationsFixed={
+ 'serrature':{layout:[.69,.67,.193],post:[.25,-.85,.85],visible:d=>d.getAttribute('data-stanza')==='centro'&&!d.querySelector('.f1-world[data-sala=centro][data-fase=apertura],.f1-world[data-sala=centro][data-fase=salita]'),anchor:d=>d.querySelector('.f1-world[data-sala=centro] .f1-plate'),pan:'.f1-stage'},
+ 'decisioni':{layout:[.44,.635,.217],post:[.235,-.67,.67],visible:d=>!d.querySelector('.fd-panel:not([hidden])'),anchor:d=>d.querySelector('.fd-world')},
+ 'shop':{layout:[.275,.82,.22],post:[.20,-.81,.81],visible:d=>!!d.querySelector('.market-room[data-page=""] .market-walk[data-stop=packs]'),anchor:d=>d.querySelector('.market-walk'),pan:'.market-walk'},
+ 'arena':{layout:[.24,.61,.112],post:[.24,-.60,.60],visible:d=>d.getAttribute('data-opponent')==='9'&&d.getAttribute('data-fase')==='aperta'&&!d.querySelector('.fa-rules:not([hidden])'),anchor:d=>d.querySelector('.fa-panorama'),pan:'.fa-panorama'},
+};
+function contactFor(id,wrap,host,doc,character,work){
+ const config=stationsFixed[id];if(!config)return;
+ const station=el(doc,'div','vt-work-station');station.setAttribute('aria-hidden','true');
+ const prop=el(doc,'img','');prop.alt='';prop.src=abs('arte/postazione-'+id+'.webp');station.append(prop);
+ wrap.dataset.operator=id;wrap.append(station);
+ const body=work.cloneNode();body.className='vt-work-body';const upper=work.cloneNode();upper.className='vt-work-upper';character.append(body,upper);
+ let observer,drag=false,start=0,pointer=null,timer;
+ const frame=doc.defaultView;
+ function visibility(){
+  const show=config.visible(host)&&!drag;
+  if(show===wrap.hidden)wrap.hidden=!show;
+ }
+ function watch(layout){
+  observer=new frame.MutationObserver(layout);
+  observer.observe(host,{subtree:true,attributes:true,childList:true,attributeFilter:['data-stanza','data-opponent','data-fase','data-stop','data-page','hidden']});
+  if(config.pan){
+   host.addEventListener('pointerdown',down,true);
+   host.addEventListener('pointermove',move,{passive:true,capture:true});
+   host.addEventListener('pointerup',up,true);host.addEventListener('pointercancel',up,true);
+  }
+  function down(e){if(!e.isPrimary||!e.target.closest(config.pan))return;pointer=e.pointerId;start=e.clientX;}
+  function move(e){if(pointer===e.pointerId&&Math.abs(start-e.clientX)>12){drag=true;visibility();}}
+  function up(e){if(pointer!==e.pointerId)return;pointer=null;if(!drag)return;
+   frame.clearTimeout(timer);timer=frame.setTimeout(()=>{drag=false;layout();},410);
+  }
+  observersClean=()=>{host.removeEventListener('pointerdown',down,true);host.removeEventListener('pointermove',move,true);host.removeEventListener('pointerup',up,true);host.removeEventListener('pointercancel',up,true);};
+ }
+ let observersClean=()=>{};
+ return {layout:config.layout,anchor:()=>config.anchor(host),visibility,watch,size(h){
+  const [x,y,scale]=config.post;
+  wrap.style.setProperty('--tool-h',h*scale+'px');
+  wrap.style.setProperty('--station-x',h*x+'px');
+  wrap.style.setProperty('--station-y',h*y+'px');
+ },clean(){observer?.disconnect();observersClean();frame.clearTimeout(timer);}};
+}
+
 function setUp(host,doc,conf){
  const [id,,anchor,fx,fy,targetHeight,name,role,message,work]=conf;
  if(!doc.body||host.querySelector(':scope > .vt-resident-layer'))return null;
@@ -38,6 +79,7 @@ function setUp(host,doc,conf){
  };
  const first=image('a'),second=image('b');
  character.append(first,second);
+ const contact=contactFor(id,wrap,host,doc,character,second);
  const speech=el(doc,'section','vt-resident-speech');speech.setAttribute('aria-label','Dialogo con '+name);
  const portrait=image('b');portrait.className='vt-resident-portrait';
  const caption=el(doc,'div','vt-resident-copy');
@@ -53,25 +95,29 @@ function setUp(host,doc,conf){
  done.onclick=()=>{markSeen(id);speaking=false;update();};
  function layout(){
   if(removed)return;
-  const container=(anchor?host.querySelector(anchor):null)||host;
+  contact?.visibility();
+  const container=(contact?.anchor()||(anchor?host.querySelector(anchor):null))||host;
   const target=container.getBoundingClientRect(),box=wrap.getBoundingClientRect();
   if(!box.width||!box.height)return;
-  const height=Math.max(42,Math.min(box.height*.29,target.height*targetHeight));
-  const x=Math.max(27,Math.min(box.width-27,target.left-box.left+target.width*fx));
-  const y=Math.max(height+24,Math.min(box.height-58,target.top-box.top+target.height*fy));
+  const [cx,cy,ch]=contact?.layout||[fx,fy,targetHeight];
+  const height=Math.max(42,Math.min(box.height*.29,target.height*ch));
+  const x=Math.max(27,Math.min(box.width-27,target.left-box.left+target.width*cx));
+  const y=Math.max(height+24,Math.min(box.height-58,target.top-box.top+target.height*cy));
   wrap.style.setProperty('--x',x+'px');wrap.style.setProperty('--y',y+'px');wrap.style.setProperty('--h',height+'px');
+  contact?.size(height);
  }
  const observer=new doc.defaultView.ResizeObserver(layout);
  observer.observe(host);observer.observe(wrap);const art=anchor&&host.querySelector(anchor);if(art)observer.observe(art);
  first.addEventListener('load',layout,{once:true});update();wrap.hidden=false;layout();
- return ()=>{removed=true;observer.disconnect();wrap.remove();};
+ contact?.watch(layout);
+ return ()=>{removed=true;observer.disconnect();contact?.clean();wrap.remove();};
 }
 const centralPeople=[
- ['centrale','crediti','mira','Mira Valli','legge il contatore dei crediti',
- 'Controllo i contatori dei Crediti Fulmine. Quando fai un acquisto allo Shop, è da qui che partono.',
+ ['centrale','crediti','mira','Mira Valli','preme il comando di diagnosi del contatore',
+ 'Premo il comando di diagnosi: le due spie confermano che il contatore dei Crediti risponde. Sono i crediti che spendi allo Shop.',
  .72,.775,.135,.117,0],
- ['centrale-energia','risorsa','ennio','Ennio Serra','calibra la cella di energia',
- 'Allineo la sonda al condotto e misuro quanta Energia Fulmine entra nelle celle. Quando sono piene, la produzione si ferma.',
+ ['centrale-energia','risorsa','ennio','Ennio Serra','innesta la sonda nella presa di taratura',
+ 'Inserisco la sonda nella presa di taratura. Vedi la corrente rispondere nel condotto? È così che controllo quanta Energia entra nelle celle.',
  .705,.778,.138,.115,.008]
 ];
 let centralDialog;
@@ -88,9 +134,39 @@ function makeCentraleResident(dialog,pane,conf){
  const pose=(file,cls)=>{
   const img=el(doc,'img',cls);img.src=abs('arte/'+key+'-'+file+'.webp');img.alt='';img.draggable=false;return img;
  };
- const figures=[pose('lavoro-a','vt-resident-a'),pose('lavoro-b','vt-resident-b')];
+ // Coordinates use the actual copper divider and front edge of the energy
+ // rack. Sprite offsets are measured on the artwork so the finger and
+ // probe meet the fixed sockets even when the aspect ratio changes.
+ const contact=key==='mira'
+  ? {x:.680,y:.663,tipX:50,tipY:153,station:[.050,.019],read:[.541,.7357,.1035,.0208],confirm:[.5254,.5117,.1445,.0234]}
+  : {x:.615,y:.691,tipX:37,tipY:128,station:[.032,.024],read:[.57227,.47265,.0371,.09245],confirm:[.610,.681,.010,.018]};
+ actor.dataset.contact='vero';
+ const station=pose('stazione','vt-centrale-socket');
+ station.style.cssText=`--sx:${contact.x*100}%;--sy:${contact.y*100}%;--sw:${contact.station[0]*100}%;--sh:${contact.station[1]*100}%`;
+ const light=(file,cls,coords)=>{
+  const image=pose(file,'vt-centrale-lettura '+cls);
+  for(const [i,name] of ['left','top','width','height'].entries())image.style[name]=coords[i]*100+'%';
+  return image;
+ };
+ const live=light('lettura','vt-centrale-segnale',contact.read);
+ const reply=light('conferma','vt-centrale-riscontro',contact.confirm);
+ actor.append(station,live,reply);
+ const transfer=()=>{
+  const H=pane.clientHeight,W=pane.clientWidth;
+  if(!W||!H)return;
+  actor.style.setProperty('--tech-x',(contact.x*W+(246-contact.tipX)*h*H/492)+'px');
+  actor.style.setProperty('--tech-y',(contact.y*H+(492-contact.tipY)*h*H/492)+'px');
+ };
+ const fitting=new doc.defaultView.ResizeObserver(transfer);
+ fitting.observe(pane);
+ actor.dataset.contactX=String(contact.tipX);
+ actor.dataset.contactY=String(contact.tipY);
+ const workPose=pose('contatto','vt-resident-b vt-centrale-pressione vt-ct-4');
+ const quietPose=pose('rig-0','vt-resident-a vt-centrale-pressione vt-ct-0');
+ const between=[1,2,3].map(n=>pose('rig-'+n,'vt-centrale-pressione vt-ct-intermedia vt-ct-'+n));
+ const figures=[quietPose,workPose,...between];
  for(let i=1;i<=3;i++)figures.push(pose('passo-'+i,'vt-centrale-step vt-centrale-step-'+i));
- root.append(...figures);actor.append(root);pane.append(actor);
+ root.append(...figures);actor.append(root);pane.append(actor);transfer();
  const bubble=el(doc,'section','vt-resident-layer vt-centrale-dialogue');
  bubble.hidden=true;bubble.dataset.crew=id;bubble.setAttribute('aria-label','Dialogo con '+name);
  const sheet=el(doc,'div','vt-resident-speech'),copy=el(doc,'div','vt-resident-copy');
@@ -125,13 +201,13 @@ function makeCentraleResident(dialog,pane,conf){
   if(started){finish();return;}
   // Take a few physical steps in this scene alone, after all frames decode.
   const ticket=++count;
-  Promise.all(figures.map(img=>img.decode())).then(()=>{
+  Promise.all([...figures,station,live,reply].map(img=>img.decode())).then(()=>{
    if(dead||!active||ticket!==count)return;
    started=true;actor.dataset.state='cammino';
    timer=setTimeout(finish,1670);
   }).catch(()=>{if(!dead&&ticket===count)finish();});
  };
- return {update,dispose(){dead=true;clearTimeout(timer);actor.remove();bubble.remove();}};
+ return {update,dispose(){dead=true;clearTimeout(timer);fitting.disconnect();actor.remove();bubble.remove();}};
 }
 function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');

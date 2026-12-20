@@ -28,7 +28,7 @@ const end='Aspetta. Senti? Non piove più. La macchina teneva sotto il comando d
 const art=(tipo,i)=>new URL(i===undefined?'ritratto-guida.webp':tipo+'-'+String(i+1).padStart(2,'0')+'.webp',base).href;
 const node=(tag,css,value)=>{const a=document.createElement(tag);if(css)a.className=css;if(value)a.textContent=value;return a;};
 function action(label,fn,css=''){const b=node('button','jade-key '+css,label);b.type='button';b.onclick=fn;return b;}
-function speak({name,text,title='Voltèra',i,actions=[],close='Chiudi',onClose,rows=[],tool=false}){
+function speak({name,text,title='Voltèra',i,actions=[],close='Chiudi',onClose,rows=[],tool=false,focusCancel=false}){
  if(openVignette?.open)return;
  const from=document.activeElement;
  const d=node('dialog','fd-vignetta');d.id='fulmine-vignetta';if(tool)d.dataset.strumento='';d.setAttribute('aria-labelledby','fd-voice');d.setAttribute('aria-describedby','fd-quote');
@@ -39,7 +39,7 @@ function speak({name,text,title='Voltèra',i,actions=[],close='Chiudi',onClose,r
  const controls=node('div','fd-azioni');
  function done(run){if(d.open)d.close();d.remove();openVignette=null;onClose?.();if(run)run();else if(from instanceof HTMLElement&&from.isConnected)from.focus({preventScroll:true});}
  for(const a of actions)controls.append(action(a.label,()=>done(a.run),a.secondary?'fd-secondaria':''));
- controls.append(action(close,()=>done(),actions.length?'fd-secondaria':''));
+ const cancel=action(close,()=>done(),actions.length?'fd-secondaria':'');if(focusCancel)cancel.autofocus=true;controls.append(cancel);
  data.append(node('p','fd-capitolo',title),who,quote);
  if(rows.length){
   const wallet=node('dl','vt-risorse');
@@ -72,10 +72,16 @@ function settlePreview(i,stars){
  if(r?.card)parts.push('Carta Comune dal mazzo dello sfidante. Controlla la collezione.');
  speak({name:roster[i][0],i,title:'Risultato',text:parts.length?parts.join(' · '):res?.ok?'Nessun nuovo premio. Le ricompense già ricevute non si ripetono.':'Non ho potuto registrare l’esito.'});
 }
+function confirmPrisms(name,text,quote,onConfirm){
+ const missing=quote.missing||{};
+ const rows=[[quote.creditLabel||'Crediti Fulmine mancanti',missing.credits],['Crediti normali mancanti',missing.normal],['Energia Fulmine mancante',missing.energy]]
+  .filter(([,n])=>n>0).map(([label,n])=>[label,fmt(n)]);
+ rows.push(['Prismi da spendere',fmt(quote.prisms)]);
+ speak({name,title:'Conferma spesa',text,rows,tool:true,focusCancel:true,close:'Annulla',actions:[{label:'Conferma',run:onConfirm}]});
+}
 function rush(id,quote,onConfirm){
  const label={centrale:'Centrale',shop:'Shop',hangar:'Officina',serrature:'Edificio delle serrature',recupero:'Stanza delle decisioni',torre:'Torre',arena:'Arena'}[id]||id;
- speak({name:label,title:'',tool:true,text:'Usa '+quote.cost+' '+(quote.cost===1?'Prisma':'Prismi')+' per completare subito il restauro.',
-  actions:[{label:'Conferma',run:onConfirm}]});
+ confirmPrisms(label,'Completa subito il restauro.',{prisms:quote.cost},onConfirm);
 }
 function deny(id){
  const p=lines[id],state=vt()?.snapshot();
@@ -156,5 +162,5 @@ function mount({app,people,select}){
  if(vt()?.snapshot()?.boss){after=true;phase(true);}
  requestAnimationFrame(arrival);
 }
-window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,rush,after:()=>after});
+window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,rush,confirmPrisms,after:()=>after});
 })();

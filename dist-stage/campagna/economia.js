@@ -157,7 +157,21 @@ function createVoltera(options={}){
   const next={...s,credits:s.credits+amount,earnedCredits:s.earnedCredits+amount,earnedResource:s.earnedResource+resource,claims:{...s.claims,[id]:true},revision:s.revision+1};
   return write(next)?{ok:true,already:false,earned:next.earnedCredits}:null;
  }
+ const quoteElemental=function quoteElemental(price,credits,availablePrisms,revision,unlimitedPrisms=false){
+ const whole=n=>Number.isSafeInteger(n)&&n>=0;
+ const limitless=unlimitedPrisms===true&&availablePrisms===Infinity;
+ if(!whole(price)||price===0||![credits,revision].every(whole)||(!limitless&&!whole(availablePrisms)))return null;
+ const paid=Math.min(price,credits),missing=price-paid,prisms=Math.ceil(missing/2);
+ return {ok:true,price,credits:paid,missing,prisms,availablePrisms:limitless?null:availablePrisms,unlimitedPrisms:limitless,payable:limitless||availablePrisms>=prisms,revision};
+};
+ let attempts=0;
+ function marketPrismQuote(price,s=tick()){
+  const w=rawWorld(access());
+  if(!s.activeAt||!w?.restored?.includes?.('shop'))return null;
+  return quoteElemental(price,Math.floor(s.credits),w.prisms,s.revision,w.unlimitedPrisms===true);
+ }
  const market=Object.freeze({
+  prismQuote:marketPrismQuote,
   snapshot:()=>marketView(tick()),
   stageResourceClaimed:()=>read().claims.fourth===true,
   creditStageFourth(){
@@ -168,11 +182,21 @@ function createVoltera(options={}){
   creditStageTreasure(id,amount){return id==='stage-fulmine-tre-sale:sinistra:v1'&&amount===100?grant('left',amount):null;},
   isRestored:()=>rawWorld(access())?.restored?.includes?.('shop')===true||read().shopRestored===true,
   restore(){const s=tick();return s.shopRestored===true||write({...s,shopRestored:true});},
-  commit({cost,revision,receipt}={}){
+  commit({cost,revision,receipt,confirmedQuote}={}){
    if(!whole(cost)||!whole(revision)||!receipt||typeof receipt!=='object'||!Object.hasOwn(receipt,'inventory')||!Object.hasOwn(receipt,'pack'))return null;
    let saved;try{saved=copy(receipt);}catch{return null;}
    const s=tick();
-   if(s.revision!==revision||!saveCredits(s,cost,{receipt:saved}))return null;
+   if(s.revision!==revision)return null;
+   // Reconcile pack-opening/exchange receipts without charging either wallet.
+   if(cost===0||(!confirmedQuote&&Math.floor(s.credits)>=cost))return saveCredits(s,cost,{receipt:saved})?marketView(read()):null;
+   const q=marketPrismQuote(cost,s);
+   if(!q?.payable||!confirmedQuote||!['revision','price','credits','prisms'].every(k=>q[k]===confirmedQuote[k]))return null;
+   const w=access(), id='shop:voltera:'+revision+':'+Date.now()+':'+(++attempts)+':'+Math.random().toString(36).slice(2);
+   if(q.prisms&&!w?.spendPrisms(q.prisms,id)?.ok)return null;
+   if(!saveCredits(s,q.credits,{receipt:saved})){
+    if(q.prisms)w.creditPrisms(q.prisms,{transactionId:id+':refund'});
+    return null;
+   }
    return marketView(read());
   }
  });
@@ -204,21 +228,26 @@ function createVoltera(options={}){
  });
  const plant=Object.freeze({
   status,
-  start(id){
+  start(id,confirmedPrisms){
    if(!Object.hasOwn(rates,id))return response(false,'invalid');
    const s=tick(),isCredit=id==='crediti',level=isCredit?s.cLevel:s.eLevel,field=isCredit?'cDue':'eDue';
    if(!s.activeAt)return response(false,'inactive');
    if(s[field])return response(false,'in-progress');
    if(level>=3)return response(false,'max');
    const cost=costs[id][level];if(!testPrisms()&&s.credits<cost)return response(false,'credits');
-   const paid=testPrisms()?Math.min(Math.floor(s.credits),cost):cost;
-   return {...response(saveCredits(s,paid,{[field]:clock()+minutes[level]*60_000})),prisms:access()?.prismCost?.({credits:cost-paid})??0};
+   const paid=testPrisms()?Math.min(Math.floor(s.credits),cost):cost,missing={credits:cost-paid};
+   const prisms=access()?.prismCost?.(missing)??0;
+   if(prisms>0&&confirmedPrisms===undefined)return {...response(false,'confirm-prisms'),prisms,missing};
+   if(confirmedPrisms!==undefined&&confirmedPrisms!==prisms)return {...response(false,'quote'),prisms,missing};
+   return {...response(saveCredits(s,paid,{[field]:clock()+minutes[level]*60_000})),prisms};
   },
-  speed(id){
+  speed(id,confirmedPrisms){
    if(!Object.hasOwn(rates,id))return response(false,'invalid');
    const now=clock(),s=tick(now),isCredit=id==='crediti',field=isCredit?'cDue':'eDue',lField=isCredit?'cLevel':'eLevel';
    if(!s[field]||s[field]<=now)return response(false,'inactive');
    const engine=access(),cost=Math.ceil((s[field]-now)/600_000),receipt='centrale:prismi:'+id+':'+s[field];
+   if(confirmedPrisms===undefined)return {...response(false,'confirm-prisms'),prisms:cost};
+   if(!whole(confirmedPrisms)||confirmedPrisms<cost)return {...response(false,'quote'),prisms:cost};
    if(!engine?.spendPrisms)return response(false,'prisms');
    if(!engine.spendPrisms(cost,receipt)?.ok)return response(false,'prisms');
    const freshest=read();

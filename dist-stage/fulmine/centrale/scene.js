@@ -234,6 +234,7 @@ function open({onClose,treasureTotals,plant}={}){
   prisms:'Non hai abbastanza Prismi.',
   'in-progress':'Il miglioramento è già in corso.',
   storage:'Non è stato possibile salvare. Riprova.',
+  quote:'Il preventivo è cambiato. Tocca di nuovo per vedere il nuovo importo.',
  };
  function render(){
   const {id,title,description}=rooms[active],snapshot=plant.status(),on=snapshot.active;
@@ -286,7 +287,17 @@ function open({onClose,treasureTotals,plant}={}){
   let messageTimer;
   const action=(operation)=>()=>{
    if(ended||i!==active||performance.now()<mutedClickUntil)return;
-   const result=plant[operation](rooms[i].id);
+   const apply=(yes)=>plant[operation](rooms[i].id,yes);
+   const result=apply();
+   if(result.reason==='confirm-prisms'){
+    window.FulmineDialoghi?.confirmPrisms(rooms[i].title,
+     operation==='start'?'Copri i crediti mancanti per avviare il miglioramento.':'Completa subito il miglioramento.',
+     result,()=>{if(!ended&&i===active)show(apply(result.prisms),operation);});
+    return;
+   }
+   show(result,operation);
+  };
+  function show(result,operation){
    clearTimeout(messageTimer);
    issue.textContent=result.ok?'':(msg[result.reason]??'Azione non disponibile.');
    if(result.ok)setStatus(operation==='start'?'Miglioramento iniziato.':'Miglioramento completato.');

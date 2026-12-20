@@ -11,7 +11,9 @@
   const src=new URL('../../',document.currentScript?.src||scriptUrl);
   src.searchParams.set('mercatoTerritorio',city);
   src.searchParams.set('lang',window.CityJade?.lang||new URL(location.href).searchParams.get('lang')||'it');
-  frame.campaignMarket=Object.freeze({city,snapshot:()=>eco.market.snapshot(),commit:entry=>eco.market.commit(entry)});
+  const stagedFinite=window.__eclissiStageStorage===true&&typeof eco.market.prismQuote==='function';
+  frame.campaignMarket=Object.freeze({city,snapshot:()=>eco.market.snapshot(),commit:entry=>eco.market.commit(entry),
+   ...(stagedFinite?{prismQuote:price=>eco.market.prismQuote(price)}:{})});
   frame.src=src.href;
   function close(){
    if(active!==dialog)return;

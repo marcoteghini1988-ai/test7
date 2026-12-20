@@ -59,12 +59,15 @@
    return ok({balance:s[field]});
   },false);
  }
- function start(id){id=idOf(id);const spec=Object.hasOwn(builds,id)&&builds[id];if(!spec)return fail('invalid');
+ function start(id,confirmedPrisms){id=idOf(id);const spec=Object.hasOwn(builds,id)&&builds[id];if(!spec)return fail('invalid');
   return transact(s=>{
    if(s.restored.includes(id)||Object.hasOwn(s.pending,id))return fail('already');
    if(id==='arena'&&!s.boss)return fail('boss');
    if(Object.keys(s.pending).length>=2)return fail('slots');
-   const prisms=prismCost({normal:Math.max(0,spec.normal-s.normal),energy:Math.max(0,spec.energy-s.energy)});
+   const missing={normal:Math.max(0,spec.normal-s.normal),energy:Math.max(0,spec.energy-s.energy)};
+   const prisms=prismCost(missing);
+   if(prisms>0&&confirmedPrisms===undefined)return {...fail('confirm-prisms'),prisms,missing};
+   if(confirmedPrisms!==undefined&&confirmedPrisms!==prisms)return {...fail('quote'),prisms,missing};
    s.normal=Math.max(0,s.normal-spec.normal);s.energy=Math.max(0,s.energy-spec.energy);
    const started=now(s),due=started+spec.minutes*min;s.pending[id]={started,due};return ok({started,due,prisms});
   });
@@ -73,7 +76,8 @@
  function quote(id){const s=state();return s?quoteFrom(s,idOf(id)):fail('storage');}
  function finish(id,expected){id=idOf(id);return transact(s=>{
   const q=quoteFrom(s,id);if(!q.ok)return q;
-  if(expected!==undefined&&expected!==q.cost)return {...fail('quote'),...{cost:q.cost}};
+  if(expected===undefined)return {...fail('confirm-prisms'),prisms:q.cost};
+  if(!int(expected)||expected<q.cost)return {...fail('quote'),cost:q.cost};
   // The collaudo supplies prisms; real currency balances remain untouched.
   delete s.pending[id];s.restored.push(id);s.restoredAt[id]=now(s);return ok({cost:q.cost});
  },false);}
