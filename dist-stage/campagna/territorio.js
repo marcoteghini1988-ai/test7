@@ -504,6 +504,16 @@
      eco,onClose:()=>choose('building',it.id,true,false),onUpdate:()=>{refreshEconomy();updateMarkers();}
    }))return;
    if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged){failure('locked');return;}
+   if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
+     title:it.name,boss:cfg.boss,tiers:arenaTiers,
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss')}),
+     available:id=>id==='boss'?!wonBoss&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
+     challenge:id=>{if(id==='boss'){if(!wonBoss&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
+     close:()=>{sceneToMap();choose('building',it.id,true,false);}
+   })){
+     room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+     jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
    if(it.role==='workshop'&&officinaStage?.staged){
      const opened=officinaStage.open({city:slug,label:CityJade.name(slug,it.id,it.name),onClose:()=>choose('building',it.id,true,false)});
      if(!opened)failure('invalid');
@@ -535,6 +545,7 @@
  }
  function renderRoom(focusHeading=false){
    const it=room;if(!it)return;
+   if(slug==='luce'&&it.role==='arena'&&window.LuceArena?.opened){window.LuceArena.refresh();return;}
    const isRestored=restored.has(it.id), now=eco.status();
    const cat=q('#categoria-ispezione'), title=q('#titolo-ispezione'), body=q('#testo-ispezione');
    text(cat, E.roles[it.role]+(isRestored?' · restaurato':repairable(it)?' · in rovina':''));
@@ -668,6 +679,21 @@
        if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored())||(arenaStage()&&it.role==='arena'&&eco.market.isStageArenaRestored?.()))restored.add(it.id);
      }
      await imageReady(backdrop,cfg.background);
+     if(slug==='luce'&&arenaStage()){
+       const names=['letto-naturale','facciata-restaurata','facciata-danneggiata'];
+       try{
+         const layerArt=await Promise.all(names.map(async name=>{
+           const img=new Image();img.className='arena-luce-'+name;img.alt='';img.draggable=false;
+           await imageReady(img,new URL('./arena-luce/'+name+'.webp',location.href).href);return img;
+         }));
+         layerArt[0].setAttribute('aria-hidden','true');stage.insertBefore(layerArt[0],layer);
+         const building=document.createElement('span');building.className='arena-luce-facciata';
+         building.setAttribute('aria-hidden','true');
+         building.append(...layerArt.slice(1));layer.prepend(building);
+         cfg={...cfg,landmarks:cfg.landmarks.map(x=>x.id==='arena'?{...x,x:27.6,y:80.1,w:53.8,h:20.3,volume:null}:x)};
+         app.dataset.arenaNelTerreno='true';
+       }catch(e){console.warn('Tavola Arena di Luce:',e.message);}
+     }
      if(cfg.foreground){
        const foreground=q('#occlusione-primo-piano');
        await imageReady(foreground,cfg.foreground);

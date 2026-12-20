@@ -153,24 +153,26 @@ function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
   // shadows project onto the arena floor and move with the orbit.
   const candidates=modes.flatMap((id,i)=>{
    const person=workers[i];if(!person)return [];
-   const theta=(i-position)*arc;
+   const theta=(i-position)*arc, distance=Math.abs(Math.atan2(Math.sin(theta),Math.cos(theta))/arc);
+   if(distance>.72)return [];
+   const opacity=Math.min(1,(.72-distance)/.20);
    const lane=.24*(attendantSide[id]??1),radius=.47;
    const depth=eye+radius*Math.cos(theta)-lane*Math.sin(theta);
    if(depth<.83)return [];
    const groundX=mid+focal*(radius*Math.sin(theta)+lane*Math.cos(theta))/depth;
    const groundY=horizon+altitude*focal/depth;
-   const height=.365*focal/depth;
+   const height=.30*focal/depth;
    const width=height*(person.width/person.height),left=groundX-width/2,top=groundY-height;
    if(left+width<0||left>w||top>h)return [];
-   return [{i,person,depth,groundX,groundY,height,width,left,top}];
+   return [{i,person,depth,groundX,groundY,height,width,left,top,opacity}];
   }).sort((a,b)=>b.depth-a.depth);
   for(const a of candidates){
-   ctx.save();ctx.translate(a.groundX,a.groundY);
+   ctx.save();ctx.globalAlpha=a.opacity;ctx.save();ctx.translate(a.groundX,a.groundY);
    ctx.scale(a.width*.43,a.height*.055);
    const shade=ctx.createRadialGradient(0,0,0,0,0,1);
    shade.addColorStop(0,'#08070cab');shade.addColorStop(1,'#08070c00');
    ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
-   ctx.drawImage(a.person,a.left,a.top,a.width,a.height);
+   ctx.drawImage(a.person,a.left,a.top,a.width,a.height);ctx.restore();
    if(a.i===current)actorBoxes.push(Math.max(0,a.left+a.width*.15),a.top,Math.min(w,a.left+a.width*.9),a.groundY);
   }
   onPositions?.({actor:actorBoxes,door:doorBoxes});

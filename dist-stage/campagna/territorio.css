@@ -159,3 +159,31 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 
 /* Arena conserva la sagoma di mappa; il portale, non la sfera, deve attirare per primo. */
 #app[data-citta=luce] [data-edificio=arena] img[src*="arena-sfera-"]{scale:.82;transform-origin:50% 82%;filter:saturate(.6) brightness(.88)}
+
+/* Local grading stays a terrain layer; the arena is a different artwork
+   switched by the real state of its existing map button. */
+#app[data-citta=luce] :is(.arena-luce-letto-naturale,.arena-luce-facciata,.arena-luce-facciata img){
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;pointer-events:none
+}
+.arena-luce-letto-naturale{
+ mask-image:linear-gradient(to bottom,transparent 58%,#000 62% 83%,transparent 87%),linear-gradient(to right,#000 54%,transparent 60%);mask-composite:intersect
+}
+#stage[data-sembra-largo=true] .arena-luce-letto-naturale{
+ mask-image:linear-gradient(to bottom,transparent 58%,#000 62% 83%,transparent 87%),linear-gradient(to right,transparent,#000 3.2% 54%,transparent 60%);mask-composite:intersect
+}
+.arena-luce-facciata{clip-path:polygon(0.897% 71.510%,1.682% 69.353%,4.484% 68.445%,10.650% 67.707%,14.350% 67.310%,15.695% 67.253%,15.695% 63.678%,16.031% 63.451%,16.592% 63.678%,16.704% 67.480%,19.283% 67.140%,21.076% 66.742%,21.973% 65.551%,23.206% 64.756%,26.345% 63.961%,27.354% 63.791%,27.354% 60.897%,27.691% 60.783%,28.139% 61.067%,28.363% 63.678%,30.605% 63.961%,32.960% 64.756%,34.978% 65.834%,35.650% 67.083%,38.789% 67.423%,39.013% 63.905%,39.462% 63.678%,40.022% 63.961%,40.022% 67.594%,43.049% 67.707%,45.628% 67.991%,50.897% 68.615%,53.587% 69.523%,54.484% 70.488%,54.596% 71.907%,54.148% 72.872%,52.130% 74.120%,50.673% 75.539%,48.318% 76.561%,45.404% 77.185%,40.807% 77.753%,36.883% 78.150%,32.063% 78.377%,27.803% 78.434%,22.197% 78.207%,17.152% 77.923%,12.780% 77.355%,8.857% 76.731%,5.157% 75.880%,3.027% 75.085%,2.018% 73.610%,1.233% 72.872%)}
+.arena-luce-facciata .arena-luce-facciata-restaurata{opacity:0}
+#strutture:has([data-edificio=arena][data-stato=restaurato]) .arena-luce-facciata-restaurata{opacity:1}
+#strutture:has([data-edificio=arena][data-stato=restaurato]) .arena-luce-facciata-danneggiata{opacity:0}
+.arena-luce-facciata img{transition:opacity 360ms ease,filter 210ms ease}
+#strutture:has([data-edificio=arena]:is([aria-pressed=true],:focus-visible)) .arena-luce-facciata img{filter:brightness(1.09)}
+#app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena].edificio{background:transparent;outline:none}
+#app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena] :is(.edificio-foto,.volume){visibility:hidden}
+#app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena].edificio::after{
+ content:"";position:absolute;pointer-events:none;left:54%;top:85%;width:12%;height:12%;
+ transform:translateX(-50%);border-radius:55% 55% 22% 22%;
+ background:radial-gradient(ellipse at 50% 57%,#ffe8ae9a 4%,#e0bc6170 27%,#e0bc612c 48%,transparent 73%);
+ opacity:0;transition:opacity 190ms ease;mix-blend-mode:screen
+}
+#app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena][data-stato=restaurato]::after{opacity:.51}
+#app[data-citta=luce][data-arena-nel-terreno=true] [data-edificio=arena]:is([aria-pressed=true],:focus-visible)::after{opacity:1}
