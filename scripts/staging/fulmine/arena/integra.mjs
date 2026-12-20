@@ -79,6 +79,8 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  await writeFile(join(room,'orbit.js'),compileOrbit(jsx,bowl));
  for(const name of ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','cielo.webp','volta.webp','arena-boss.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'])
   await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
+ for(const name of ['soreno.webp','voltillery.webp'])
+  await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
  await Promise.all(fileNames.map((name,i)=>writeFile(join(town,name),[next.html,next.source,next.sound][i])));
  console.log('Fulmine stage: Arena di Voltillery con proiezione ArenaOrbit, boss canonico e tre ingressi dopo il restauro. Nessuna nuova ricompensa.');
 }

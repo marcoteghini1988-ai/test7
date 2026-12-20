@@ -63,3 +63,18 @@
 
 .fa-room button.fa-door:disabled{opacity:1;cursor:default}
 .fa-room button.fa-door:disabled{pointer-events:none}
+
+/* Separate authored assets inside the arena; no card borders or gate label. */
+.fa-encounter{
+ position:absolute;z-index:1;pointer-events:none;left:50%;bottom:clamp(128px,28%,255px);
+ width:min(91%,690px);height:min(48%,405px);transform:translateX(-50%);
+}
+.fa-encounter img{position:absolute;display:block;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 8px #000b)}
+.fa-soreno{height:94%;width:34%;left:5%;bottom:0;z-index:2}
+.fa-voltillery{height:98%;width:69%;right:0;bottom:5%;z-index:1}
+.fa-room .fa-panorama::after{z-index:2}
+.fa-room button.fa-exit{min-width:44px;min-height:44px;touch-action:manipulation}
+@media(max-height:500px){
+ .fa-encounter{width:min(70%,490px);height:52%;bottom:104px}
+ .fa-room[data-fase=prima] .fa-status{margin:.16rem 0 .25rem}
+}

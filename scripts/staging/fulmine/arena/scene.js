@@ -22,8 +22,8 @@ function open({progress,challenge,trial,onClose}={}){
  const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');
  const canvas=create('canvas','fa-orbit');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
  viewport.append(sky,canvas);el.append(viewport);
- const exit=button('fa-exit','Torna a Città Fulmine');
- exit.title='Torna a Città Fulmine';
+ const exit=button('fa-exit','Torna a Voltèra');
+ exit.title='Torna a Voltèra';
  exit.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
  const header=create('div','fa-sign');
  header.append(create('p','','Città Fulmine'),create('h2','','Arena di Voltillery'));
@@ -31,6 +31,14 @@ function open({progress,challenge,trial,onClose}={}){
  // The doorway is itself the selector. No independent grid of difficulty buttons.
  const door=button('fa-door','Ingresso dell’Arena');door.hidden=true;
  const plate=create('span','fa-door-name');door.append(plate);el.append(door);
+ const encounter=create('div','fa-encounter');encounter.hidden=true;
+ const actor=(cls,file,label)=>{
+  const image=create('img',cls);image.src=new URL(file,base).href;
+  image.alt=label;image.draggable=false;image.decoding='async';return image;
+ };
+ encounter.append(actor('fa-soreno','soreno.webp','Soreno Nerqavol'),
+  actor('fa-voltillery','voltillery.webp','Voltillery leggendaria'));
+ viewport.append(encounter);
  const roster=create('div','fa-rostrum');
  const opponent=create('h3','fa-name');
  const detail=create('p','fa-detail');
@@ -45,7 +53,7 @@ function open({progress,challenge,trial,onClose}={}){
  const phaseLabel=create('p','','Solo collaudo: simula le fasi senza modificare il salvataggio.');
  const phaseButtons=[
   ['prima','Prima del boss'],['rovina','Dopo il boss, da ricostruire'],['aperta','Arena ricostruita'],['reale','Torna allo stato reale'],
- ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';selected=0;goal=0;if(point!==0)move(0);showInfo(false);};return btn;});
+ ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';showInfo(false);};return btn;});
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Fulmine'),
   create('p','','Per sfidare Soreno Nerqavol occorrono 9 vittorie distinte a Città Fulmine. Prima puoi provare soltanto la sfida del boss.'),
@@ -88,9 +96,9 @@ function open({progress,challenge,trial,onClose}={}){
  function refresh(){
   if(ended)return;
   const s=current(),f=phase(s),rotating=f==='aperta';
-  if(!rotating&&lastPhase!==f){
+  if(lastPhase!==f){
    cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);dragRAF=0;
-   selected=0;goal=0;if(point!==0)move(0);
+   selected=rotating?1:0;goal=selected;if(point!==goal)move(goal);
   }
   if(lastPhase!==null&&lastPhase!==f)notice='';
   lastPhase=f;
@@ -103,24 +111,26 @@ function open({progress,challenge,trial,onClose}={}){
   viewport.setAttribute('aria-label',rotating?'Orbita dell’Arena di Fulmine. Scorri a destra o sinistra.':'Interno dell’Arena di Fulmine.');
   if(rotating){
    viewport.setAttribute('role','slider');viewport.setAttribute('aria-valuemin','1');
-   viewport.setAttribute('aria-valuemax','4');viewport.setAttribute('aria-valuenow',String(selected+1));viewport.setAttribute('aria-valuetext',p.tier);
+   viewport.setAttribute('aria-valuemax','3');viewport.setAttribute('aria-valuenow',String(selected));viewport.setAttribute('aria-valuetext',p.tier);
   }else{
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
-  door.hidden=!paint||!info.hidden;
+  encounter.hidden=f!=='prima'||!info.hidden;
+  door.hidden=!rotating||!paint||!info.hidden;
   door.disabled=!can&&!canTry;
-  plate.textContent=p.id==='boss'?'Varco del boss':p.tier;
-  door.setAttribute('aria-label',p.id==='boss'?'Varco del boss · '+p.name:'Ingresso '+p.tier.toLowerCase()+' · '+p.name);
+  plate.textContent=rotating?p.tier:'';
+  door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
   opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
-  detail.textContent=f==='rovina'?'Torna a Città Fulmine per usare il comando di restauro.':p.note;
+  detail.textContent=f==='rovina'?'Torna a Voltèra per usare il comando di restauro.':p.note;
   action.hidden=f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
-  status.textContent=notice||(!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?(p.id==='boss'?'Boss già sconfitto. Scorri a destra o sinistra per raggiungere gli altri ingressi.':'Scorri per raggiungere un altro ingresso.'):can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
+  status.textContent=notice||(!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
  }
  function move(next){point=next;paint?.(wrap(point,plans.length));}
  function settle(next){
+  if(wrap(next,plans.length)===0)next+=Math.sign(next-goal)||1;
   cancelAnimationFrame(raf);goal=next;selected=wrap(next,plans.length);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
@@ -179,7 +189,7 @@ function open({progress,challenge,trial,onClose}={}){
  viewport.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
   if(phase()!=='aperta'){block();return;}
-  settle(e.key==='Home'?goal-selected:e.key==='End'?goal+plans.length-1-selected:goal+(e.key==='ArrowRight'?1:-1));
+  settle(e.key==='Home'?goal-selected+1:e.key==='End'?goal+plans.length-1-selected:goal+(e.key==='ArrowRight'?1:-1));
  });
  document.body.append(el);el.showModal();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
