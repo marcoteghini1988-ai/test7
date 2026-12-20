@@ -1,0 +1,3 @@
+/* Only the open native Tre Lampade room, not either city's map or other rooms. */
+.collaudo2040-stage:has(iframe[data-territorio=luce][data-luce-immersione=true]:not([hidden])){inset:0}
+.approved-village-home:has(.collaudo2040-stage:not([hidden]) iframe[data-territorio=luce][data-luce-immersione=true]:not([hidden])) .pull-home-hud{background:transparent}

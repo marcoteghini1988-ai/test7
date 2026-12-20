@@ -1,0 +1,32 @@
+/* Painted Tre Lampade light plates, registered to the same full-resolution
+   pixel grid as the approved room. The moving WebP never moves geometry. */
+.luce-plant .luce-art-pane .luce-flusso,.luce-plant .luce-art-pane .luce-flusso-moto{
+ pointer-events:none;animation:none;transition:opacity .28s linear;mix-blend-mode:normal;opacity:0;
+}
+.luce-plant[data-phase=produzione] .luce-art-pane:not([hidden]) .luce-flusso-moto,
+.luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso-moto,
+.luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso-moto{opacity:1}
+.luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso-moto{opacity:.52}
+.luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso-moto{filter:brightness(.86)}
+.luce-plant[data-phase=produzione] .luce-art-pane .luce-paint,
+.luce-plant[data-phase=lavori] .luce-art-pane .luce-paint,
+.luce-plant[data-phase=pieno] .luce-art-pane .luce-paint{filter:brightness(.91)}
+.luce-plant[data-luce-completato=crediti] [data-view=crediti] .luce-flusso,
+.luce-plant[data-luce-completato=energia] [data-view=energia] .luce-flusso{
+ mix-blend-mode:screen;animation:luce-conclusione 2.3s cubic-bezier(.26,.64,.4,1) both;
+}
+@keyframes luce-conclusione{
+ 0%,100%{opacity:0;filter:brightness(1)}
+ 18%{opacity:1;filter:brightness(1.8)}
+ 44%{opacity:.80;filter:brightness(1.27)}
+ 78%{opacity:.34;filter:brightness(1.12)}
+}
+@media (prefers-reduced-motion:reduce){
+ .luce-plant .luce-art-pane .luce-flusso-moto{display:none!important}
+ .luce-plant[data-phase=produzione] .luce-art-pane:not([hidden]) .luce-flusso,
+ .luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso,
+ .luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso{
+  opacity:.63;mix-blend-mode:screen;animation:none
+ }
+ .luce-plant[data-luce-completato] .luce-art-pane:not([hidden]) .luce-flusso{opacity:.96;filter:none;animation:none}
+}
