@@ -199,12 +199,38 @@ function caricaArenaRipristinata(){
  if(window.__eclissiStageStorage!==true||ponte?.active!==true||stato.boss!==true)return;
  try{if(localStorage.getItem(arenaRipristinoKey)==='1')stato.riparati.add('arena');}catch{}
 }
+const stageArenaRewardAmounts={"facile":15,"media":30,"difficile":45}, stageArenaRewardTiers={"1":"difficile","3":"media","9":"facile"};
+ let stageArenaPending=null,stageArenaSequence=0;
+ const stageArenaOpen=()=>window.__eclissiStageStorage===true&&ponte?.active===true&&!!window.frameElement&&vol.snapshot()?.boss===true&&vol.snapshot()?.restored.includes('arena')===true&&typeof eco.market.creditStageArena==='function';
+ function installStageArenaBridge(){
+  const frame=window.frameElement;if(!frame||Object.hasOwn(frame,'volteraArenaReward'))return;
+  frame.volteraArenaReward=Object.freeze({accept(opponent,attempt){
+   const pending=stageArenaPending;
+   if(!stageArenaOpen()||!pending||pending.opponent!==opponent||pending.attempt!==attempt)return null;
+   stageArenaPending=null;
+   let finished=false;
+   return Object.freeze({city:'fulmine',opponent,settle(){
+    if(finished)return {ok:true,already:true};
+    const receipt=eco.market.creditStageArena(attempt,pending.tier);
+    if(receipt?.ok)finished=true;
+    return receipt?.ok?{...receipt,element:'Crediti Fulmine',offered:stageArenaRewardAmounts[pending.tier]}:receipt;
+   }});
+  }});
+ }
+ function startStageArena(opponent){
+  if(!stageArenaOpen()||!Object.hasOwn(stageArenaRewardTiers,opponent)||!Number.isInteger(opponent))return;
+  installStageArenaBridge();
+  const attempt=[Date.now(),++stageArenaSequence,Math.random().toString(36).slice(2)].join(':');
+  stageArenaPending={opponent,attempt,tier:stageArenaRewardTiers[opponent]};
+  parent.postMessage({type:'campagna2040:arena-elementale',opponent,attempt},location.origin);
+ }
+ 
 function entraArenaFulmine(){
  if(dialoghi){
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
-   progress:()=>({crossCity:false,tryout:false,dialogueTour:true,won:0,bossDefeated:dialoghi.after()||vol.snapshot()?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:[]}),
-   challenge:()=>{},onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
+   progress:()=>{const real=stageArenaOpen();return {crossCity:real,tryout:false,dialogueTour:!real,won:0,bossDefeated:dialoghi.after()||vol.snapshot()?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:real?[9,3,1]:[],elementArena:real};},
+   challenge:startStageArena,onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
    onClose:()=>{scegli('arena');jade.focus();}
   });
  }

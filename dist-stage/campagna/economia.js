@@ -6,9 +6,9 @@
  const LABELS=Object.freeze(['Fulmine','Luce','Acqua','Ombra','Metallo','Ghiaccio','Vento','Fuoco','Gravità','Terra']);
  const LEVELS=Object.freeze([
   Object.freeze({creditsPerMinute:0,energyPerMinute:0,creditCapacity:350,capacity:0,nextUpgrade:null}),
-  Object.freeze({creditsPerMinute:8,energyPerMinute:60,creditCapacity:500,capacity:60,nextUpgrade:25}),
-  Object.freeze({creditsPerMinute:14,energyPerMinute:105,creditCapacity:750,capacity:110,nextUpgrade:45}),
-  Object.freeze({creditsPerMinute:23,energyPerMinute:165,creditCapacity:1000,capacity:175,nextUpgrade:null})
+  Object.freeze({creditsPerMinute:500/5760,energyPerMinute:60,creditCapacity:500,capacity:60,nextUpgrade:25}),
+  Object.freeze({creditsPerMinute:750/5760,energyPerMinute:105,creditCapacity:750,capacity:110,nextUpgrade:45}),
+  Object.freeze({creditsPerMinute:1000/5760,energyPerMinute:165,creditCapacity:1000,capacity:175,nextUpgrade:null})
  ]);
  // Portafogli del collaudo: la Home legge l'istanza della città già montata,
  // non una seconda copia. Nessun caricamento anticipato di altri villaggi.
@@ -28,6 +28,15 @@
    }catch{write(before);return {ok:false,reason:'storage'};}
   }
  });
+ const creditFillMs=96*60*60*1000;
+ // Quantize at the rate denominator, not at a whole credit per tick.
+ const accruingCredits=(balance,capacity,elapsed)=>{
+  if(balance>=capacity||elapsed<=0)return balance;
+  const numerator=Math.round(balance*creditFillMs);
+  const ceiling=capacity*creditFillMs;
+  const ticks=Math.min(creditFillMs,Math.round(elapsed));
+  return Math.min(ceiling,numerator+ticks*capacity)/creditFillMs;
+ };
  const centralKey='eclissi-stage-2040-centrale-v1:';
  const STAGE_FUNDS=1_000_000_000;
  const copy=value=>JSON.parse(JSON.stringify(value));
@@ -50,7 +59,7 @@
    still use the pre-existing implementation below. Internal time runs in ms. */
 function createVoltera(options={}){
  const label='Fulmine', key=centralKey+label;
- const capacities=[100,200,300,400],minutes=[30,45,60],rates={crediti:[12,20,30,40],risorsa:[8,14,22,32]};
+ const capacities=[100,200,300,400],minutes=[30,45,60],rates={crediti:capacities.map(capacity=>capacity/96),risorsa:[8,14,22,32]};
  const costs={crediti:[35,75,125],risorsa:[25,50,90]};
  const clock=()=>Math.max(1,Math.trunc(options.now?Number(options.now())*1000:(root.VolteraEconomia?.now?.()??Date.now()))||1);
  const now=clock();
@@ -86,7 +95,7 @@ function createVoltera(options={}){
  let syncing=false;
  function settleTrack(value,start,end,level,due,curve,cap=true){
   if(end<start)return {value,level,due};
-  const add=(old,from,to,l)=>{const amount=Math.max(0,to-from)*curve[l]/3_600_000;
+  const add=(old,from,to,l)=>{if(curve===rates.crediti)return accruingCredits(old,capacities[l],Math.max(0,to-from));const amount=Math.max(0,to-from)*curve[l]/3_600_000;
    return cap?Math.max(old,Math.min(capacities[l],old+amount)):old+amount;};
   if(numeric(due)&&due<=end&&level<3){
    value=add(value,start,due,level);
@@ -188,6 +197,20 @@ function createVoltera(options={}){
   prismQuote:marketPrismQuote,
   snapshot:()=>marketView(tick()),
   stageResourceClaimed:()=>read().claims.fourth===true,
+  creditStageArena(attempt,tier){
+   const payouts={"facile":15,"media":30,"difficile":45};
+   if(typeof attempt!=='string'||!/^\d{10,16}:\d{1,8}:[a-z0-9]{1,16}$/.test(attempt)||!Object.hasOwn(payouts,tier)||!store)return null;
+   const s=tick(),world=rawWorld(access());
+   if(!s.activeAt||world?.boss!==true||!world?.restored?.includes?.('arena'))return null;
+   const key='arena:'+attempt;
+   if(Object.hasOwn(s.claims,key))return {ok:true,already:true,credited:0};
+   const amount=(function creditWithinCapacity(balance,cap,offer){
+ if(![balance,cap,offer].every(n=>Number.isFinite(n)&&n>=0))return 0;
+ return Math.min(offer,Math.max(0,Math.floor(cap-balance)));
+})(s.credits,capacities[s.cLevel],payouts[tier]);
+   const next={...s,credits:s.credits+amount,earnedCredits:s.earnedCredits+amount,claims:{...s.claims,[key]:true},revision:s.revision+1};
+   return write(next)?{ok:true,already:false,credited:amount}:null;
+  },
   creditStageFourth(){
    const s=tick();if(!s.activeAt||!store)return null;
    if(!root.VolteraEconomia?.lockOpen('destra'))return null;
@@ -304,7 +327,7 @@ function createVoltera(options={}){
        safeNumber(saved.credits)&&safeNumber(saved.energy)&&safeNumber(saved.last))record=saved;
    }catch{/* Keep the last readable state. */}}
    const rates=LEVELS[record.level], current=Math.max(record.last,clock()), minutes=(current-record.last)/60;
-   return {...record,last:current,credits:Math.min(rates.creditCapacity,record.credits+minutes*rates.creditsPerMinute),
+   return {...record,last:current,credits:record.level?Math.min(rates.creditCapacity,accruingCredits(record.credits,rates.creditCapacity,(current-record.last)*1000)):Math.min(rates.creditCapacity,record.credits),
            energy:Math.min(rates.capacity,record.energy+minutes*rates.energyPerMinute)};
   }
   function write(next){
@@ -313,12 +336,22 @@ function createVoltera(options={}){
    record=next;return true;
   }
   const earned=s=>Number.isSafeInteger(s.stageTreasureCredits)&&s.stageTreasureCredits>=0?s.stageTreasureCredits:0;
+  // genericMarketRealCredits
+  const actualMarketCredits=s=>Math.floor(s.credits);
+  function marketPrismQuote(price,s=read()){
+   if(!safeInt(price)||price===0)return null;
+   const credits=Math.min(price,actualMarketCredits(s)),missing=price-credits;
+   // Same established elemental rate as the native Fulmine Market and Cripta.
+   return {ok:true,price,credits,missing,prisms:Math.ceil(missing/2),availablePrisms:null,
+    unlimitedPrisms:true,payable:true,revision:s.revision};
+  }
   function marketView(s){
    const rates=LEVELS[s.level];
-   return {credits:STAGE_FUNDS+earned(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:true};
+   return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
    snapshot(){return marketView(read());},
+   prismQuote:marketPrismQuote,
    stageResourceClaimed:()=>read().stageFourthChamberClaimed===true,
    creditStageFourth(){
     if(label!=='Fulmine')return null;
@@ -341,13 +374,16 @@ function createVoltera(options={}){
    },
    isRestored(){return read().shopRestored===true;},
    restore(){const s=read();return s.shopRestored===true||write({...s,shopRestored:true});},
-   commit({cost,revision,receipt}={}){
+   commit({cost,revision,receipt,confirmedQuote}={}){
     if(!safeInt(cost)||!safeInt(revision)||!receipt||typeof receipt!=='object'||
        !Object.hasOwn(receipt,'inventory')||!Object.hasOwn(receipt,'pack'))return null;
     let saved;try{saved=copy(receipt);}catch{return null;}
     const s=read();
     if(s.revision!==revision)return null;
-    const next={...s,stageTreasureCredits:Math.max(0,earned(s)-cost),revision:s.revision+1,receipt:saved};
+    const q=cost>0?marketPrismQuote(cost,s):null;
+    const required=!!q&&q.prisms>0;
+    if(required!==!!confirmedQuote||confirmedQuote&&!['revision','price','credits','missing','prisms'].every(k=>confirmedQuote[k]===q[k]))return null;
+    const next={...s,credits:s.credits-(q?.credits??0),revision:s.revision+1,receipt:saved};
     return write(next)?marketView(next):null;
    }
   });

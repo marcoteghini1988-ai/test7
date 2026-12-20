@@ -259,7 +259,7 @@ function open({onClose,treasureTotals,plant}={}){
     surge.toggleAttribute('data-innesto',busy[i]?.target===j&&level===j);
    });
    const unit=i===0?'Crediti Fulmine':'Energia Fulmine';
-   current.textContent=on?unit+' '+deposit.balance+'/'+deposit.capacity+' · +'+deposit.rate+'/ora':'Centrale non ancora ripristinata';
+   current.textContent=on?unit+' '+deposit.balance+'/'+deposit.capacity+' · +'+(key==='crediti'?new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(deposit.rate):deposit.rate)+'/ora':'Centrale non ancora ripristinata';
    const working=deposit.remaining>0,finished=level>=3;
    quote.textContent=!on?'Produzione ferma.':working?'Miglioramento '+(level+1)+' di 3 · '+timeLabel(deposit.remaining):finished?'Deposito al massimo':'Miglioramento '+(level+1)+' di 3 · '+deposit.nextCost+' Crediti Fulmine · '+deposit.nextMinutes+' min';
    command.hidden=!on||working||finished;

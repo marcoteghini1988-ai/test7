@@ -301,16 +301,17 @@
    const note=document.createElement('small');text(note,'Valori provvisori di collaudo');box.append(note);
    return box;
  }
+ const creditoOrario=rate=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(rate);
  function aggiornaBilancioCentrale(box,status){
    if(!box)return;
    for(const [key,count,max,rate] of [
-     ['crediti',status.marketCredits,status.marketCapacity,status.marketCreditsPerMinute],
+     ['crediti',eco.crypt.balance(),status.marketCapacity,status.creditsPerMinute*60],
      ['energia',status.energy,status.capacity,status.energyPerMinute]
    ]){
      const cell=q('[data-risorsa-centrale="'+key+'"]',box);
      text(q('.risorsa-saldo',cell),count+'/'+max);
      text(q('.risorsa-spazio',cell),words.free+': '+Math.max(0,max-count));
-     text(q('.risorsa-ritmo',cell),rate+' / min'+(max>0&&count>=max?' · '+words.full:''));
+     text(q('.risorsa-ritmo',cell),(key==='crediti'?creditoOrario(rate)+' / ora':rate+' / min')+(max>0&&count>=max?' · '+words.full:''));
    }
  }
  function progressioneCentrale(level){
@@ -440,7 +441,7 @@
    text(title,it.name);text(body,it.description||'Ispezione del luogo sulla mappa.');
    roomControls={};insActions.replaceChildren();q('#produzione').hidden=it.role!=='salvage';
    if(it.role==='production'){
-     text(body,now.level?'I crediti prodotti qui sono spendibili solo nello Shop del territorio. L’energia si accumula a parte.':'La ricostruzione porta la centrale al livello 1.');
+     text(body,now.level?'Il deposito dei Crediti si riempie da zero in quattro giorni. I Crediti del territorio si usano anche nella Cripta; l’Energia si accumula a parte.':'La ricostruzione porta la centrale al livello 1.');
      roomControls.levels=progressioneCentrale(now.level);
      roomControls.resources=bilancioCentrale();
      aggiornaBilancioCentrale(roomControls.resources,now);
@@ -508,7 +509,7 @@
    if(q('#produzione').hidden===false){
      text(q('#livello-produzione'),'Livello '+status.level+'/3');
      text(q('#energia-produzione'),status.energy+'/'+status.capacity);
-     text(q('#ritmo-produzione'),status.level?status.marketCreditsPerMinute+' crediti centrale · '+status.energyPerMinute+' energia/min':'Inattiva');
+     text(q('#ritmo-produzione'),status.level?creditoOrario(status.creditsPerMinute*60)+' crediti centrale/ora · '+status.energyPerMinute+' energia/min':'Inattiva');
    }
    if(roomControls.levels){
      for(const [index,item] of [...roomControls.levels.children].entries()){

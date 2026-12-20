@@ -80,7 +80,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  info.append(create('h3','','Sfide di Fulmine'),
   create('p','','Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
   create('p','','Dopo la vittoria, esci e ricostruisci l’Arena a Città Fulmine. Solo allora puoi ruotare tra i tre ingressi.'),
-  create('p','','In questo collaudo visiti l’Arena e provi i dialoghi. Non si combatte e non si assegnano premi.'),
+  create('p','','Con l’Arena restaurata, le rivincite reali pagano 15, 30 o 45 Crediti Fulmine secondo la difficoltà. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
  el.append(info);
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
@@ -173,6 +173,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
   opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
   detail.textContent=f==='rovina'?'Torna a Voltèra per usare il comando di restauro.':p.note;
+  if(!mock&&s.elementArena&&p.id!=='boss'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({9:15,3:30,1:45}[p.id])+' Crediti Fulmine, entro la capienza del deposito.';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
