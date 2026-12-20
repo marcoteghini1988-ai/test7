@@ -1,6 +1,7 @@
 import {readFile,mkdir,copyFile,writeFile} from 'node:fs/promises';
 import {basename,join,resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import {buildArenaEncounter} from './compila-incontro.mjs';
 const fileNames=['index.html','prova.js','suono.js'];
 const one=(source,from,to)=>{
  if(source.split(from).length!==2)throw Error('Arena di Fulmine: aggancio mancante o duplicato '+from.slice(0,100));
@@ -79,8 +80,12 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  await writeFile(join(room,'orbit.js'),compileOrbit(jsx,bowl));
  for(const name of ['gradinate.webp','anello.webp','traliccio.webp','pista.webp','cielo.webp','volta.webp','arena-boss.webp','arena-interceptors.webp','arena-bastions.webp','arena-aerie.webp'])
   await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
- for(const name of ['soreno.webp','voltillery.webp'])
-  await copyFile(new URL('./arte/'+name,import.meta.url),join(room,name));
+ const assets=resolve(process.argv[3]||'.','public/world2475/assets');
+ await Promise.all([
+  copyFile(join(assets,'character-art-compact/boss-character-1.glb'),join(room,'soreno.glb')),
+  copyFile(join(assets,'voltillery-2475/N00-Leggendaria.glb'),join(room,'voltillery.glb')),
+  buildArenaEncounter(fileURLToPath(new URL('./encounter3d.src.js',import.meta.url)),join(room,'encounter3d.js'))
+ ]);
  await Promise.all(fileNames.map((name,i)=>writeFile(join(town,name),[next.html,next.source,next.sound][i])));
  console.log('Fulmine stage: Arena di Voltillery con proiezione ArenaOrbit, boss canonico e tre ingressi dopo il restauro. Nessuna nuova ricompensa.');
 }
