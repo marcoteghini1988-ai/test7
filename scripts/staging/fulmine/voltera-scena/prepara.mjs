@@ -23,7 +23,7 @@ one("   observer.observe(app,{attributes:true,attributeFilter:['data-scena','dat
    observer.observe(doc.body,{childList:true});`);
 one('  let observer;',`  let observer,hudSize;
   const stage=frame.closest('.collaudo2040-stage');
-  const hud=stage?.closest('.approved-village-home')?.querySelector('.pull-home-hud')||document.querySelector('.pull-home-hud');
+  const hud=stage?.closest('.approved-village-home')?.querySelector('.helios-thread')||document.querySelector('.helios-thread');
   if(stage&&hud&&active==='fulmine'){
    const measure=()=>{
     if(!stage.offsetParent)return;
