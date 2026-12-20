@@ -640,7 +640,7 @@
      if(!response.ok)throw Error('Configurazione non disponibile');
      cfg=readConfig(await response.json(),response.url||request.href,slug);
      if(slug==='luce'&&window.__eclissiStageStorage===true){
-       const geometry={"landmark":[25.9,29.3,28.7,10.95],"production":[78.45,34.77,20.8,11.58],"workshop":[19.9,41.9,27.7,8.66],"locks":[78.7,49.05,20.9,7.27],"shop":[15.85,54.35,22.95,6.82],"salvage":[81.4,66.55,28.7,8.59],"arena":[25.1,81.89,48.65,19.04]}, peopleLayout={"1":[43.4,90.23,0.99],"2":[57.9,83.15,0.95],"3":[58.1,76.1,0.9],"4":[57.8,69.78,0.86],"5":[42,61.49,0.82],"6":[53,53.35,0.78],"7":[43.1,46,0.74],"8":[57.2,38.17,0.71],"9":[48.45,30.23,0.67]};
+       const geometry={"landmark":[25.9,29.3,28.7,10.95],"production":[78.45,34.77,20.8,11.58],"workshop":[19.9,41.9,27.7,8.66],"locks":[78.7,49.05,20.9,7.27],"shop":[15.85,54.35,22.95,6.82],"salvage":[81.4,66.55,28.7,8.59],"arena":[26,80,48.65,19.04]}, peopleLayout={"1":[43.4,90.23,0.99],"2":[57.9,83.15,0.95],"3":[58.1,76.1,0.9],"4":[57.8,69.78,0.86],"5":[42,61.49,0.82],"6":[53,53.35,0.78],"7":[43.1,46,0.74],"8":[57.2,38.17,0.71],"9":[48.45,30.23,0.67]};
        cfg={...cfg,background:new URL('./luce-terreno-valle.webp',location.href).href,landmarks:cfg.landmarks.map(item=>{
          const setting=geometry[item.id];if(!setting)return item;
          const [x,y,w,h]=setting;return {...item,x,y,w,h};
