@@ -152,7 +152,7 @@ async function open({onClose,onError}={}){
     });
     panel.append(collect);
    }
-   panel.append(node('p','fd-footnote','La carta finale e i premi dei bauli sono ancora da definire.'));
+   panel.append(node('p','fd-footnote','La serratura speciale custodisce un pacchetto da sette carte.'));
    closePanel('Torna nella stanza',hatch).focus();
   }
   function close(){
