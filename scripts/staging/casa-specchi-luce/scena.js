@@ -4,11 +4,11 @@ if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
 const key='eclissi.collaudo.luce.specchi.v1';
 const stored=()=>{
- try{const x=JSON.parse(localStorage.getItem(key));const cleared=Math.max(0,Math.min(3,Number.isInteger(x?.cleared)?x.cleared:0));return {cleared,shown:Math.max(cleared,Math.min(cleared+1,3,Number.isInteger(x?.shown)?x.shown:cleared)),lens:cleared===3&&x?.lens===true};}
- catch{return {cleared:0,shown:0,lens:false};}
+ try{const x=JSON.parse(localStorage.getItem(key));const cleared=Math.max(0,Math.min(3,Number.isInteger(x?.cleared)?x.cleared:0));return {cleared,shown:Math.max(cleared,Math.min(cleared+1,3,Number.isInteger(x?.shown)?x.shown:cleared)),reward:cleared===3&&(x?.reward===true||x?.lens===true)};}
+ catch{return {cleared:0,shown:0,reward:false};}
 };
 let state=stored(),view=null,pending=null;
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));window.dispatchEvent(new Event('luce:lente'));}catch{}};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{}};
 const el=(tag,c,t)=>{const a=document.createElement(tag);a.className=c||'';if(t)a.textContent=t;return a;};
 const image=(src,name)=>Object.assign(el('img',name),{src,alt:'',decoding:'async',draggable:false});
 const art=file=>new URL(file,base).href;
@@ -23,7 +23,7 @@ function open({background,opponents,onClose}={}){
  const head=el('span','specchi-ottica');head.append(image(art('specchio.webp'),'specchi-vetro'),image(art('specchio.webp'),'specchi-vetro retro'));
  mirror.append(head);plate.append(mirror); 
  const actor=image(opponents?.[0]||'','specchi-custode');actor.hidden=true;plate.append(actor);
- const lens=image(art('lente.webp'),'specchi-lente');lens.hidden=true;plate.append(lens);
+ const reward=image(art('indizio.webp'),'specchi-indizio');reward.hidden=true;plate.append(reward);
  const title=el('h2','specchi-title',canonicalHouse);
  const out=el('p','specchi-status');out.setAttribute('role','status');
  const card=el('section','fa-speech specchi-vignetta');card.hidden=true;card.setAttribute('aria-label','Incontro allo specchio');
@@ -37,26 +37,26 @@ function open({background,opponents,onClose}={}){
  let turning=false,timer=0,ended=false,turns=0,note='';
  const guards=['Il riflesso si è fermato. Ora tocca a te.','Hai superato il primo custode. Vediamo se sai andare oltre il riflesso.','Sono l’ultimo custode. Dopo di me lo specchio non cela più nessuno.'];
  const render=()=>{
-  const ready=!turning&&!state.lens&&state.shown<=state.cleared&&!pending;
+  const ready=!turning&&!state.reward&&state.shown<=state.cleared&&!pending;
   const n=state.shown>state.cleared?state.shown:0;
-  mirror.disabled=!ready;mirror.title=state.lens?'Lente di Luce recuperata':'Ruota lo specchio';
+  mirror.disabled=!ready;mirror.title=state.reward?'Indizio apparso':'Ruota lo specchio';
   const face=!turning&&n?(opponents?.[n-1]||''):'';
   d.dataset.custode=face?String(n):'';
   if(pending)d.dataset.attesa=pending.attempt;else delete d.dataset.attesa;
   if(face&&actor.getAttribute('src')!==face)actor.src=face;
   if(face&&portrait.getAttribute('src')!==face)portrait.src=face;
-  actor.hidden=!face;lens.hidden=!state.lens||turning;card.hidden=!face;
+  actor.hidden=!face;reward.hidden=!state.reward||turning;card.hidden=!face;
   if(face){name.textContent='Custode '+['I','II','III'][n-1];quote.textContent=pending?'Duello in corso…':note||guards[n-1];}
   fight.disabled=!!pending||self===parent;
   out.hidden=!!face;
-  out.textContent=state.lens?'Hai recuperato la Lente di Luce. Puoi usarla all’Osservatorio di Voltèra.':turning?'':note||(state.cleared?'Lo specchio può ruotare di nuovo.':'Tocca lo specchio per ruotarlo.');
+  out.textContent=state.reward?'Lo specchio ha rivelato un oggetto misterioso. Il suo significato è ancora da scoprire.':turning?'':note||(state.cleared?'Lo specchio può ruotare di nuovo.':'Tocca lo specchio per ruotarlo.');
  };
  mirror.onclick=()=>{
-  if(ended||pending||turning||state.lens||state.shown>state.cleared)return;
+  if(ended||pending||turning||state.reward||state.shown>state.cleared)return;
   turning=true;note='';turns++;head.style.setProperty('--specchi-turn',turns*180+'deg');render();
   timer=setTimeout(()=>{
    if(ended)return;
-   if(state.cleared===3)state.lens=true;else state.shown=state.cleared+1;
+   if(state.cleared===3)state.reward=true;else state.shown=state.cleared+1;
    turning=false;save();render();
   },matchMedia('(prefers-reduced-motion:reduce)').matches?120:670);
  };

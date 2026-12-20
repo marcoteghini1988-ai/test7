@@ -12,9 +12,9 @@
 .specchi-title{position:absolute;left:50%;top:11px;width:72%;transform:translateX(-50%);margin:0;text-align:center;font-size:clamp(1.05rem,4vw,1.8rem);text-shadow:0 2px 6px #000;pointer-events:none}
 .specchi-exit{position:absolute;z-index:6;left:max(9px,env(safe-area-inset-left));top:8px;display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px;border:1px solid #d0af73;border-radius:50%;background:#101b20ce;color:#ffe4ad;box-shadow:0 2px 5px #0006;cursor:pointer;padding:0}
 .specchi-room button:focus-visible{outline:2px solid #fff3be;outline-offset:3px}
-.specchi-custode,.specchi-lente{position:absolute;pointer-events:none;object-fit:contain;object-position:center bottom;transform:translate(-50%,-100%);filter:drop-shadow(1px 3px 2px #1a13178a);animation:specchi-appari .42s ease both}
+.specchi-custode,.specchi-indizio{position:absolute;pointer-events:none;object-fit:contain;object-position:center bottom;transform:translate(-50%,-100%);filter:drop-shadow(1px 3px 2px #1a13178a);animation:specchi-appari .42s ease both}
 .specchi-custode{width:17%;height:30%;left:64%;top:83%}
-.specchi-lente{width:10%;height:9%;left:49.6%;top:58%}
+.specchi-indizio{width:10%;height:9%;left:49.6%;top:58%}
 @keyframes specchi-appari{from{opacity:0}to{opacity:1}}
 .specchi-status{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(86%,390px);border:1px solid #bd9f66;border-radius:10px;padding:8px 11px;background:#172a38;color:#fff4db;font-size:.94rem;line-height:1.28;text-align:center;box-sizing:border-box;margin:0}
 .specchi-vignetta{z-index:5;position:absolute;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),560px);box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,23%,132px) 1fr;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a}
@@ -24,12 +24,14 @@
 .specchi-vignetta .fa-quote{margin:.25rem 0 .56rem;font-size:clamp(.84rem,3.5vw,1rem);line-height:1.32}
 .specchi-key{float:right;min-height:44px;color:#fff4d7;border:2px solid #ddb878;background:radial-gradient(ellipse at top,#30ab9f,#006864 48%,#082831 90%);border-radius:26px;font:700 .95rem Georgia,serif;padding:5px 16px;cursor:pointer}
 .specchi-key:disabled{opacity:.55;cursor:default}
-@media (prefers-reduced-motion:reduce){.specchi-ottica,.specchi-custode,.specchi-lente{animation:none;transition:none}}
-/* The actual quartz lens leaves the glass plane and settles visibly in front. */
-.specchi-lente{top:62.6%;z-index:3;animation:specchi-lente-esce .84s cubic-bezier(.23,.72,.26,1) both;filter:drop-shadow(0 6px 5px #301d20a6)}
-@keyframes specchi-lente-esce{
+@media (prefers-reduced-motion:reduce){.specchi-ottica,.specchi-custode,.specchi-indizio{animation:none;transition:none}}
+/* The unrevealed object emerges and settles in front of the mirror. */
+.specchi-indizio{top:62.6%;z-index:3;animation:specchi-indizio-esce .84s cubic-bezier(.23,.72,.26,1) both;filter:drop-shadow(0 6px 5px #301d20a6)}
+@keyframes specchi-indizio-esce{
  0%{opacity:0;transform:translate(-50%,-153%) scale(.68)}
  28%{opacity:.94;transform:translate(-50%,-140%) scale(.84)}
  100%{opacity:1;transform:translate(-50%,-100%) scale(1)}
 }
-@media (prefers-reduced-motion:reduce){.specchi-lente{animation:none}}
+@media (prefers-reduced-motion:reduce){.specchi-indizio{animation:none}}
+/* The object is concealed until its art and purpose are approved. */
+.specchi-indizio{filter:brightness(.18) saturate(.35) drop-shadow(0 0 2px #f4d189) drop-shadow(0 5px 5px #22140cd0)}

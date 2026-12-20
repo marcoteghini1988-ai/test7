@@ -7,7 +7,7 @@ const one=(source,from,to)=>{
 };
 export function patchBridge(p){
  p=one(p,"import './CampagnaCollaudo.css';","import './CampagnaCollaudo.css';\nimport {claimMirrorAttempt,SPECCHI_REQUEST} from './specchiLuceBridge.js';");
- p=one(p,'useCampagnaCollaudo({locale,cityBattles,onCityBattle,suspended=false}','useCampagnaCollaudo({locale,cityBattles,onCityBattle,onMirrorBattle,suspended=false}');
+ p=one(p,'export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,','export function useCampagnaCollaudo({locale,cityBattles,onCityBattle,onMirrorBattle,');
  const anchor="   if(event.origin!==window.location.origin||!el||event.source!==el.contentWindow)return;";
  p=one(p,anchor,anchor+`
    if(event.data?.type===SPECCHI_REQUEST){

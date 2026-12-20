@@ -7,9 +7,9 @@ Aggiornamento del 20 dicembre 2026. Si riusa la grammatica di Voltèra, non l'am
 - **Centrale:** due sale distinte e coerenti con l'edificio, Crediti a sinistra e Energia a destra. Crediti a capienza in quattro giorni, Energia invariata, preventivi dei potenziamenti già disponibili. Il personale animato e altri dettagli visivi non ancora verificati restano da rifinire città per città.
 
 ## Luce: Casa degli Specchi
-Una sala e un solo specchio attivo. Entrando il custode non è ancora visibile. Ogni tocco valido fa ruotare lo specchio: ai primi tre tocchi mostra un custode alla volta. Solo una vittoria nel suo duello nativo permette il tocco successivo; una sconfitta o l'uscita dal duello non conta. Al quarto tocco esce direttamente la **Lente di Luce**, senza baule. La lente è riutilizzabile nell'Osservatorio di Voltèra e lascia vedere soltanto il suo dettaglio, non la città completa né l'ingresso dietro la Cripta.
+Una sala e un solo specchio attivo. Entrando il custode non è ancora visibile. Ogni tocco valido fa ruotare lo specchio: ai primi tre tocchi mostra un custode alla volta. Solo una vittoria nel suo duello nativo permette il tocco successivo; una sconfitta o l'uscita dal duello non conta. Al quarto tocco esce direttamente un oggetto misterioso, senza baule. Aspetto, premio e significato definitivi ancora da decidere. L’oggetto non è un pezzo del binocolo: la Torre di Voltèra resta il luogo separato da cui si vede il retro della Cripta.
 
-Gli altri edifici speciali e i dettagli di ciascuna città restano da definire un passo alla volta.
+Anche gli altri otto edifici degli indizi hanno ciascuno un indizio distinto: non danno componenti per la Torre, non completano la vista del binocolo e non formano un ciclo da assemblare. Contenuto e funzione di ciascun indizio restano da decidere. Gli altri edifici speciali e i dettagli di ciascuna città restano da definire un passo alla volta.
 
 ## Comando Migliora
 Nel Mercato il riepilogo è una scheda ridotta sopra la città, non un'altra stanza a tutto schermo. Mostra il livello seguente e il costo effettivo. Quando ci sono Crediti sufficienti si avvia con Migliora; quando non bastano il giocatore può coprire solo l'ammanco con «Usa X Prismi». La conferma è separata e Annulla non modifica il conto.

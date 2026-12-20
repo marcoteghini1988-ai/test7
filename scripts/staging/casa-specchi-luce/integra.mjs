@@ -18,4 +18,4 @@ js=one(js,' function inspect(it){',` function inspect(it){
    }`);
 js=one(js,"onClose:()=>choose('building',it.id,true,false)})){","onClose:()=>{sceneToMap();choose('building',it.id,true,false);}})){");
 await mkdir(dest,{recursive:true});
-await Promise.all([writeFile(jsPath,js),writeFile(htmlPath,html),...['scena.css','scena.js','specchio.webp','lente.webp'].map(f=>copyFile(local(f),join(dest,f)))]);
+await Promise.all([writeFile(jsPath,js),writeFile(htmlPath,html),...['scena.css','scena.js','specchio.webp','indizio.webp'].map(f=>copyFile(local(f),join(dest,f)))]);
