@@ -103,6 +103,7 @@ const adaptCentralQuote= (element,raw)=>{
  };
 let active;
 function open({slug,element,title,description,eco,onClose,onUpdate}={}){
+ if(slug==='luce'&&eco?.lucePlant&&window.CentraleTreLampade?.open)return window.CentraleTreLampade.open({slug,element,title,description,eco,onClose,onUpdate,payment:stagePaymentSteps});
  if(!supported.has(slug)||!eco?.crypt?.balance||!eco?.crypt?.resource||!eco?.quoteUpgrade||active?.open)return false;
  const dialog=make('dialog','cgc-room');
  dialog.dataset.city=slug;

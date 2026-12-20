@@ -27,6 +27,7 @@ const guardians=[
 ];
 function open({opponents,onClose}={}){
  if(!root||view)return false;
+ const warm=(opponents||[]).map(url=>{if(!url)return null;const im=new Image();im.decoding='async';im.src=url;im.decode().catch(()=>{});return im;});
  const d=node('dialog','specchi-room luce-specchi-2040');d.setAttribute('aria-label',title);d.id='casa-degli-specchi';
  const scenic=node('div','specchi-world'),plate=node('div','specchi-plate');
  const background=aImg(src('sala.webp'),'specchi-fondo');scenic.append(plate);plate.append(background);
@@ -51,7 +52,7 @@ function open({opponents,onClose}={}){
  let done=false,turning=false,turns=0,note='',timer=0,actorIndex=0;
  function render(){
   const index=!turning&&state.shown>state.cleared?state.shown:0;
-  const person=guardians[index-1],asset=person?opponents?.[index-1]:null;
+  const person=guardians[index-1],asset=person?warm[index-1]?.src:null;
   mirror.disabled=turning||state.reward||!!pending||state.shown>state.cleared;
   mirror.title=state.reward?'Indizio apparso':'Ruota lo specchio';
   d.dataset.custode=person?String(index):'';

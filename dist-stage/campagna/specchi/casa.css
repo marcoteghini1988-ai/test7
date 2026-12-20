@@ -87,3 +87,7 @@
 @media (prefers-reduced-motion:reduce){
  .luce-specchi-2040 .specchi-ottica,.luce-specchi-2040 .specchi-custode,.luce-specchi-2040 .specchi-ombra,.luce-specchi-2040 .specchi-indizio{animation:none;transition:none}
 }
+/* Disable the action, not the physical mirror or its visible platform. */
+.luce-specchi-2040 .specchi-touch:disabled{
+ opacity:1!important;filter:none!important;background:transparent!important;box-shadow:none!important;
+}

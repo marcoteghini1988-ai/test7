@@ -1,0 +1,94 @@
+.luce-plant{background:#24221b}
+.luce-plant .luce-art-pane,.luce-plant .luce-optics{position:absolute;inset:0;width:100%;height:100%;display:block}
+.luce-plant .cgc-image,.luce-plant .luce-optics{object-fit:cover;object-position:center center}
+.luce-paint{transition:filter .4s}
+.luce-optics{pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:opacity}
+.luce-sorgente{clip-path:inset(0 0 54% 0)}
+.luce-condotti{clip-path:inset(20% 0 21% 0)}
+.luce-raccolta{clip-path:inset(48% 0 0 0)}
+.luce-plant[data-phase=produzione] .luce-sorgente,.luce-plant[data-phase=lavori] .luce-sorgente{animation:luce-luminosita 4.1s -.4s infinite}
+.luce-plant[data-phase=produzione] .luce-condotti,.luce-plant[data-phase=lavori] .luce-condotti{animation:luce-luminosita 4.1s .27s infinite}
+.luce-plant[data-phase=produzione] .luce-raccolta,.luce-plant[data-phase=lavori] .luce-raccolta{animation:luce-luminosita 4.1s .93s infinite}
+.luce-plant[data-phase=lavori] .luce-optics{animation-duration:2.8s}
+.luce-plant[data-phase=pieno] .luce-raccolta{opacity:.33}
+.luce-plant[data-phase=spento] .luce-paint{filter:brightness(.65) saturate(.71)}
+.luce-tempo{font:650 clamp(.75rem,2.7vw,.95rem)/1.15 system-ui;color:#ffd782;font-variant-numeric:tabular-nums}
+.luce-plant .cgc-heading{top:max(.92rem,env(safe-area-inset-top));left:17%;right:17%}
+.luce-plant .cgc-kicker{color:#fff1cd}
+@keyframes luce-luminosita{0%,100%{opacity:.12}22%{opacity:.82}52%{opacity:.24}74%{opacity:.17}}
+@media(prefers-reduced-motion:reduce){
+ .luce-plant[data-phase=lavori] .luce-optics,.luce-plant[data-phase=produzione] .luce-optics{animation:none;opacity:.34}
+ .luce-plant .luce-paint{transition:none}
+}
+/* The architecture remains visible around the scene; on portrait the fixed
+   camera keeps all three optical heads framed, not just the middle tower. */
+.luce-ambient{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65);opacity:.94}
+@media(max-aspect-ratio:3/4) and (min-height:540px){
+ .luce-plant .luce-art-pane{inset:11% 0 auto;height:min(70dvh,118vw);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 83%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 83%,transparent 100%);}
+ .luce-plant .cgc-image,.luce-plant .luce-optics{object-position:center 0%}
+}
+@media(min-aspect-ratio:3/4){.luce-plant .luce-art-pane{inset:4% 0 12%;height:auto}}
+@media(max-aspect-ratio:3/4) and (min-height:540px){
+ .luce-plant .luce-art-pane{
+  inset:0 0 auto;height:118vw;max-height:86dvh;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 97%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 97%,transparent 100%);
+ }
+ .luce-plant .luce-ambient{
+  inset:min(calc(118vw - 14px),calc(86dvh - 14px)) 0 0;
+  background-size:max(100%,min(157.334vw,114.667dvh)) 1650%;
+  background-position:center bottom;background-repeat:no-repeat;filter:brightness(.78);
+ }
+ .luce-plant .luce-ambient::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(transparent,#221c159e 54%,#101817 99%);
+ }
+ .luce-plant .cgc-heading{text-shadow:0 2px 6px #100c0a,0 1px 3px #000;background:radial-gradient(ellipse at center,#171712a0,transparent 71%)}
+}
+@media(max-aspect-ratio:3/4) and (min-height:540px){
+ .luce-plant .luce-art-pane{height:132vw;max-height:86dvh}
+ .luce-plant .luce-art-pane .cgc-image,.luce-plant .luce-art-pane .luce-optics{
+  object-fit:fill;width:min(157.334vw,126dvh);max-width:none;left:50%;transform:translateX(-50%);
+ }
+ .luce-plant .luce-ambient{
+  inset:min(calc(132vw - 10px),calc(86dvh - 10px)) 0 0;
+  background-size:max(100%,min(157.334vw,126dvh)) 1650%;
+ }
+ .luce-plant .luce-ambient::after{
+  background:linear-gradient(180deg,transparent 0%,#231e1891 25%,#151918 61%,#101817 99%);
+ }
+}
+@media(max-aspect-ratio:3/4) and (min-height:540px){
+ .luce-plant .luce-art-pane{
+  inset:1dvh 0 auto;height:148vw;max-height:73dvh;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 89%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 89%,transparent 100%);
+ }
+ .luce-plant .luce-ambient{
+  inset:0;background-image:none!important;filter:none;
+  background:linear-gradient(180deg,#403020 0%,#3a2c20 57%,#201d17 67%,#101817 86%);
+ }
+ .luce-plant .luce-ambient::after{display:none}
+}
+/* Each technician belongs to this physical room and works on its own cart. */
+.luce-plant .luce-operatore{
+ position:absolute;z-index:2;pointer-events:none;left:var(--tech-x);top:94%;height:28%;
+ aspect-ratio:1;transform:translate(-50%,-100%);filter:drop-shadow(0 1px 2px #22140466);
+}
+.luce-plant [data-view=crediti]{--tech-x:17%;--tech-column:0%}
+.luce-plant [data-view=energia]{--tech-x:83%;--tech-column:100%}
+.luce-plant .luce-operatore::before{
+ content:"";position:absolute;inset:auto 19% 1%;height:4%;
+ border-radius:50%;background:#2d1f1480;filter:blur(3px);
+}
+.luce-plant .luce-tecnico{
+ position:absolute;inset:0;background-image:var(--tech-atlas);background-repeat:no-repeat;
+ background-size:200% 100%;background-position:var(--tech-column) center;
+}
+.luce-plant[data-phase=spento] .luce-operatore{filter:brightness(.72) drop-shadow(0 1px 2px #22140466)}
+@media(min-aspect-ratio:3/4){
+ .luce-plant .luce-operatore{height:25%;top:94.5%}
+ .luce-plant [data-view=crediti]{--tech-x:17%}
+ .luce-plant [data-view=energia]{--tech-x:83%}
+}

@@ -440,14 +440,14 @@
    }else{
      const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged;
      const central=it.role==='production', resource=central?eco.status():null;
-     text(caption,central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
+     text(caption,central?'Centrale · '+(resource.level?'livello '+resource.level+' di '+(slug==='luce'?4:3):'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&!officinaStage?.staged&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
      text(desc,stato||it.description||'Edificio del villaggio.');
      if(central){
        const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
-       actions.append(progressioneCentrale(resource.level),box);
+       if(slug==='luce')actions.append(box);else actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
      if(open)buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
@@ -456,7 +456,7 @@
          if(restoreBuilding(it)){renderPopover();jade.focus();}
        }});
      }
-     if(central&&done&&resource.nextUpgrade!==null){
+     if(central&&done&&slug!=='luce'&&resource.nextUpgrade!==null){
        buttons.push({kind:'upgrade',cost:resource.nextUpgrade,fire:()=>{
          if(potenziaCentrale()){renderPopover();jade.focus();}
        }});
