@@ -55,7 +55,7 @@ const vt=()=>window.VolteraEconomia;
 const fmt=n=>new Intl.NumberFormat('it-IT').format(n);
 function talk(i){
  const p=cast[i];if(!p)return;
- speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:p.ask,title:'',i,
+ speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:(p.door||p.ask),title:'',i,
   actions:[{label:'Sfida',run:()=>matchPreview(i)}]});
 }
 function matchPreview(i){
@@ -77,9 +77,10 @@ function rush(id,quote,onConfirm){
  speak({name:label,title:'',tool:true,text:'Usa '+quote.cost+' '+(quote.cost===1?'Prisma':'Prismi')+' per completare subito il restauro.',
   actions:[{label:'Conferma',run:onConfirm}]});
 }
-function deny(id,visit){
- const p=lines[id];if(!p||after)return false;
- speak({name:roster[p.i][0],i:p.i,title:'Ingresso presidiato',text:p.door,actions:[{label:'Visita in collaudo',run:visit,secondary:true}]});
+function deny(id){
+ const p=lines[id],state=vt()?.snapshot();
+ if(!p||after||state?.boss||state?.wins?.[p.i+1]?.stars>0||state?.restored?.includes(id))return false;
+ talk(p.i);
  return true;
 }
 function enter(id,open){
