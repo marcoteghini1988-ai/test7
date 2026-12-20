@@ -53,10 +53,10 @@ one('</head>',`<style data-revisione-banchi>
    lenses/meters in their hands. Three registered poses, only the upper-body
    action changes; the boot position and contact shadow are fixed. */
 #inside #supportCell[data-element=luce] .luce-operatore-officina{
- left:20.9%;top:59.2%;width:14%;height:18.3%;
+ left:20.9%;top:59.2%;width:12.7%;height:15.7%;
 }
 #inside #motherCell[data-element=luce] .luce-operatore-officina{
- left:80.1%;top:57.5%;width:14%;height:18.3%;
+ left:73.3%;top:58.8%;width:12.7%;height:15.7%;
 }
 #inside .bay-cell[data-element=luce] .luce-operatore-officina{
  z-index:6;filter:brightness(.978) drop-shadow(0 2px 2px #1f120a89)
