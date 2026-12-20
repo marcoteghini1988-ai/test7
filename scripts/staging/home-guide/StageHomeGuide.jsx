@@ -85,13 +85,14 @@ function Resident({room}){
    {poseB&&<img className="shg-pose-b" src={poseB} alt="" draggable="false"/>}
   </button>
   {copy&&!libraryState.inspection&&<section className="shg-bubble" aria-label={'Parla '+name}>
-   <small>{name} · {role}</small><p aria-live="polite">{copy}</p>
+   <img className="shg-portrait" src={poseB||poseA} alt="" draggable="false"/>
+   <div className="shg-dialog-copy"><h3>{name} · {role}</h3><p aria-live="polite">{copy}</p>
    <div className="shg-bubble-actions">
     {first&&<button type="button" className="shg-skip" onClick={close}>Salta</button>}
     {(!first||room!=='album'||libraryState.book)&&<button type="button" onClick={next}>
      {first&&room!=='album'&&guide+1<lines.length?'Continua':first?'Ho capito':'Chiudi'}
     </button>}
-   </div>
+   </div></div>
   </section>}
  </div>,document.body);
 }

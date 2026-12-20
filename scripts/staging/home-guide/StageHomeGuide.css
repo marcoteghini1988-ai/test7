@@ -84,3 +84,22 @@
 @media(min-width:540px){
  .shg-residents[data-room=album]:not([data-book=true]){--worker-x:76%;--worker-y:65%}
 }
+/* Identical to the Arena introduction: portrait, warm fine outline, one pane. */
+.shg-residents .shg-bubble{
+ position:absolute;left:50%!important;top:auto!important;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ width:min(calc(100% - 24px),560px);max-height:none;box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,23%,132px) 1fr;
+ overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a;
+ font-family:Georgia,serif;text-align:left;padding:0;
+}
+.shg-residents .shg-bubble::after{content:none}
+.shg-portrait{display:block;width:100%;height:100%;max-height:162px;object-fit:cover;object-position:50% 9%;background:#10222b}
+.shg-dialog-copy{padding:10px 12px}
+.shg-dialog-copy h3{margin:0 0 .34rem;color:#ffe1a3;font-size:clamp(.95rem,3.8vw,1.22rem)}
+.shg-dialog-copy p{margin:.25rem 0 .56rem;font-size:clamp(.84rem,3.5vw,1rem);line-height:1.32}
+.shg-bubble-actions button:not(.shg-skip){
+ min-height:44px;padding:4px 18px;font:700 .88rem/1.1 Georgia,serif;cursor:pointer;color:#fff0c8;
+ border:1px solid #bd9f66;border-radius:40px;background:linear-gradient(#247d79,#103c40);
+ box-shadow:inset 0 2px 6px #9ee2d28c,0 3px 4px #071a27;
+}
+.shg-bubble-actions button.shg-skip{min-height:44px;color:#ffdfa9}
+.shg-residents[data-room=album] .shg-bubble{pointer-events:none}
