@@ -13,7 +13,7 @@ t=one(t,"x:65.9,y:78.5,h:39.2,ratio:.667,column:'50%',mask:'66.5%'", "x:70.25,y:
 const c=await readFile(css,'utf8')+`
 /* Home only: scale the displayed products, never the interaction regions or the
    actual purchase/inspection view. Plant the items at the original shelf lips. */
-.market-room .market-world[data-home-stock=true] .glass-stock{align-items:flex-end}
+.market-room .market-world[data-home-stock=true] .glass-stock{align-items:flex-end;right:22%}
 .market-room .market-world[data-home-stock=true]>img.home-market-exchange-scale{position:absolute;left:75.038%;top:35.94%;width:20.928%;height:55.485%;inset-inline-end:auto;z-index:0}
 .market-room .market-world[data-home-stock=true] [data-stall=swap] i{top:36.4%;left:27%;right:27%;height:2.9%;background:#34230b;box-shadow:none}
 .market-room .market-world[data-home-stock=true] [data-stall=swap] i[data-active=true]{background:#e2d79c;box-shadow:0 0 6px #9ae396}

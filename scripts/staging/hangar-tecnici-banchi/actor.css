@@ -1,0 +1,19 @@
+body:has(.machine-bay .hangar-tecnico-locale) .shg-residents[data-room=hangar]>.shg-resident{display:none!important}
+.machine-bay .bay-cell>.hangar-tecnico-locale{
+ position:absolute;z-index:0;left:var(--tech-x);top:var(--tech-y);
+ height:clamp(74px,13cqh,130px);width:auto;aspect-ratio:2/3;
+ transform:translate(-50%,-100%) scale(var(--tech-scale,1));transform-origin:50% 100%;
+ pointer-events:none;will-change:top,left,transform;
+}
+.machine-bay .bay-cell>.hangar-tecnico-locale:not([data-attivo=true]){visibility:hidden}
+.machine-bay .hangar-tecnico-locale:before{
+ content:"";position:absolute;inset:auto 21% 0;height:6%;border-radius:50%;
+ background:#130b07a8;filter:blur(2px);
+}
+.machine-bay .hangar-tecnico-sagoma{
+ position:absolute;display:block;inset:0;background-image:var(--tech-img);background-repeat:no-repeat;
+ background-size:500% 100%;background-position:var(--tech-frame,100%) center;
+ filter:drop-shadow(0 1px 1px #08080b71);transform:scaleX(var(--tech-look,1));
+}
+.machine-bay .hangar-tecnico-guida{position:absolute;inset:0;margin:0;padding:0;border:0;background:transparent;pointer-events:auto;touch-action:pan-y pinch-zoom}
+.machine-bay .bay-stage:not([data-arrival=ready]) .hangar-tecnico-guida{pointer-events:none}
