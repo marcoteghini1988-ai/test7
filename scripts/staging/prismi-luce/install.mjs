@@ -19,7 +19,7 @@ for(const [id,pal,shape] of [['comune',lightColors[0],common],['speciale',lightC
   await writeFile(join(out,(socket?'alloggio':'prisma')+'-'+id+'.svg'),svg);
  }
 }
-const pack='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360"><defs><linearGradient id="case" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0f4556"/><stop offset=".46" stop-color="#298197"/><stop offset="1" stop-color="#092b41"/></linearGradient><radialGradient id="light"><stop stop-color="#f8f6c4"/><stop offset=".45" stop-color="#eeb96f"/><stop offset="1" stop-color="#b48141"/></radialGradient></defs><path d="M4 3h232v354H4z" fill="url(#case)" stroke="#d3ac69" stroke-width="7"/><path d="M18 18h204v324H18z" fill="none" stroke="#edcd93" stroke-width="2"/><path d="M25 42h190M25 316h190M22 30h196M22 329h196" stroke="#cbab73" stroke-width="4"/><circle cx="120" cy="177" r="63" fill="none" stroke="#edd2a0" stroke-width="3"/><path d="m120 103 20 54 54 20-54 20-20 54-20-54-54-20 54-20Z" fill="url(#light)" stroke="#fff4c4" stroke-width="2"/><circle cx="120" cy="177" r="19" fill="#c6f4f3" stroke="#fff8d8" stroke-width="3"/><path d="m42 78 8-8 8 8-8 8Zm140 0 8-8 8 8-8 8ZM42 276l8-8 8 8-8 8Zm140 0 8-8 8 8-8 8Z" fill="#ddbc78"/></svg>';
+const pack='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360"><defs><linearGradient id="case" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0f4556"/><stop offset=".46" stop-color="#298197"/><stop offset="1" stop-color="#092b41"/></linearGradient><radialGradient id="light"><stop stop-color="#f8f6c4"/><stop offset=".45" stop-color="#eeb96f"/><stop offset="1" stop-color="#b48141"/></radialGradient></defs><path d="M4 3h232v354H4z" fill="url(#case)" stroke="#d3ac69" stroke-width="7"/><path d="M18 18h204v324H18z" fill="none" stroke="#edcd93" stroke-width="2"/><path d="M25 42h190M25 316h190M22 30h196M22 329h196" stroke="#cbab73" stroke-width="4"/><circle cx="120" cy="177" r="63" fill="none" stroke="#edd2a0" stroke-width="3"/><path transform="translate(69 126) scale(1.59)" d="M32 1L39 20L55 9L44 25L63 32L44 39L55 55L39 44L32 63L25 44L9 55L20 39L1 32L20 25L9 9L25 20Z M32 21L42 32L32 43L22 32Z" fill="url(#light)" fill-rule="evenodd" stroke="#fff4c4" stroke-width="1.25"/><path d="m42 78 8-8 8 8-8 8Zm140 0 8-8 8 8-8 8ZM42 276l8-8 8 8-8 8Zm140 0 8-8 8 8-8 8Z" fill="#ddbc78"/></svg>';
 await writeFile(join(out,'pacchetto-luce.svg'),pack);
 
 let scene=await readFile(join(root,'fulmine/frammento/scene.js'),'utf8');
@@ -100,7 +100,10 @@ scene=scene.replaceAll('fulmineRoomPrizes','luceRoomPrizes').replaceAll('eclissi
  .replaceAll('pacchetto Fulmine','pacchetto Luce').replaceAll('Pacchetto Fulmine','Pacchetto Luce').replaceAll('carte Fulmine','carte Luce')
  .replaceAll('Crediti Fulmine della Centrale','Crediti Luce').replaceAll('Energia Fulmine della Centrale','Energia Luce')
  .replaceAll("new URL('../centrale/modulo-risorsa.webp',base)","new URL('../../fulmine/centrale/modulo-risorsa.webp',base)").replaceAll("new URL('../centrale/modulo-crediti.webp',base)","new URL('../../fulmine/centrale/modulo-crediti.webp',base)");
-scene=scene.replace("Announcing('Baule aperto.')","Announcing('Premio pronto.')");
+scene=scene.replace("set('pronto','La pedana è salita. Il baule si può aprire.')","set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.')")
+ .replace("set('solleva','Il baule si apre.')","set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.')")
+ .replace("set('aperto','Baule aperto.')","set('aperto','Premio rivelato.')")
+ .replace("set('scarica');play(spec.index,'scarica');","set('scarica','Il premio si vede nel riflesso.');play(spec.index,'scarica');");
 await writeFile(join(out,'scene.js'),scene);
 
 const css=await readFile(join(root,'fulmine/frammento/scene.css'),'utf8');
