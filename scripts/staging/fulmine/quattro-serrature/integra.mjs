@@ -100,6 +100,12 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const patched=await Promise.all(Object.entries(changes).map(async([file,patch])=>[join(out,file),patch(await readFile(join(out,file),'utf8'))]));
  await Promise.all(patched.map(([file,code])=>writeFile(file,code)));
  for(const name of ['quarta-frammento.webp','quarta-alloggio.webp','quervaldissio.webp'])await copyFile(new URL('./arte/'+name,import.meta.url),join(out,'fulmine','frammento',name));
+ const doors=join(out,'campagna','edifici.js');
+ let labels=await readFile(doors,'utf8');
+ for(const [oldName,newName] of [['House of Three Locks','House of Four Locks'],['Haus der drei Schlösser','Haus der vier Schlösser'],['Casa de las tres cerraduras','Casa de las cuatro cerraduras'],['Maison des trois serrures','Maison des quatre serrures'],['三锁之屋','四锁之屋']])labels=one(labels,oldName,newName);
+ await writeFile(doors,labels);
  const css=join(out,'fulmine','decisioni','scene.css');
- await writeFile(css,(await readFile(css,'utf8'))+'\n.fd-special-key{display:block;width:auto;height:clamp(54px,9dvh,92px);margin:7px auto;object-fit:contain}\n');
+ await writeFile(css,(await readFile(css,'utf8'))+'\n.fd-special-key{display:block;width:auto;height:clamp(54px,9dvh,92px);margin:7px auto;object-fit:contain}\n.fd-room>.fd-panel{z-index:25}.fd-room:has(.fd-panel:not([hidden])) [data-resident=decisioni] .vt-resident-sprite{pointer-events:none}\n');
+ const keysCss=join(out,'fulmine','frammento','scene.css');
+ await writeFile(keysCss,(await readFile(keysCss,'utf8'))+'\n.f1-room:has(.f1-unbox,.f1-sample,.f1-resources,.f1-inspect) .vt-resident-sprite{pointer-events:none}\n');
 }
