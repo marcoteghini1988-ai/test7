@@ -37,4 +37,11 @@ if(mode==='source'){
  s=one(s,'fn==="outside"&&Ki(o)','fn==="outside"&&Ki($i===o?null:o)');
  s=one(s,'Ki(Ai.find(r=>r.id===n?.userData.site))','{let hit=Ai.find(r=>r.id===n?.userData.site);Ki($i===hit?null:hit)}');
  await writeFile(file,s);
+ for(const target of ['fulmine/index.html','campagna/territorio.html']){
+  const page=join(root,target);
+  const html=await readFile(page,'utf8');
+  // Run before any city assets are loaded, so slow mobile devices do not
+  // briefly show an actionable, obsolete Back button.
+  await writeFile(page,one(html,'<head>','<head><script>if(parent!==window)document.documentElement.dataset.eclissiCityMapOnly="1";</script><style>html[data-eclissi-city-map-only] #apri-home{display:none!important}</style>'));
+ }
 }else throw Error('Uso: install.mjs source <repo> | stage <dist-staging>');
