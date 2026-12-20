@@ -17,16 +17,18 @@ const pathAt=(track,u)=>{
  return track[start].map((v,i)=>mix(v,track[start+1][i],k));
 };
 export default function HangarTecniciLocali({index,selected,phase}){
- const ref=useRef(null),resident=staff[index];
+ const ref=useRef(null),target=useRef(null),resident=staff[index];
  useEffect(()=>{
   if(!selected||!resident||phase!=='ready'||!ref.current)return;
   const node=ref.current, reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let raf=0,last=null,elapsed=0;
   function paint(u,sprite,flip,where){
    const [x,y,scale]=pathAt(resident.route,u);
-   node.style.setProperty('--tech-x',x+'%');
-   node.style.setProperty('--tech-y',y+'%');
-   node.style.setProperty('--tech-scale',scale);
+   for(const el of [node,target.current])if(el){
+    el.style.setProperty('--tech-x',x+'%');
+    el.style.setProperty('--tech-y',y+'%');
+    el.style.setProperty('--tech-scale',scale);
+   }
    node.style.setProperty('--tech-frame',(sprite*25)+'%');
    node.style.setProperty('--tech-look',flip?-1:1);
    if(node.dataset.lavoro!==where)node.dataset.lavoro=where;
@@ -55,9 +57,12 @@ export default function HangarTecniciLocali({index,selected,phase}){
   if(index!==0||!selected||phase!=='ready')return;
   document.querySelector('.shg-residents[data-room=hangar]>.shg-resident')?.click();
  };
- return <div ref={ref} className="hangar-tecnico-locale" data-posto={index} data-attivo={selected}
-  style={{'--tech-x':resident.route[0][0]+'%','--tech-y':resident.route[0][1]+'%','--tech-img':'url('+resident.art+')'}}>
+ const anchor={'--tech-x':resident.route[0][0]+'%','--tech-y':resident.route[0][1]+'%'};
+ return <>
+ <div ref={ref} className="hangar-tecnico-locale" data-posto={index} data-attivo={selected}
+  style={{...anchor,'--tech-img':'url('+resident.art+')'}}>
   <span className="hangar-tecnico-sagoma" role={selected?'img':undefined} aria-label={selected?resident.name+' · '+resident.task:undefined} aria-hidden={!selected}/>
-  {index===0&&selected&&<button type="button" className="hangar-tecnico-guida" aria-label="Parla con Tessa, la meccanica" title="Parla con Tessa" onClick={guide}/>}
- </div>;
+ </div>
+ {index===0&&selected&&<button ref={target} style={anchor} type="button" className="hangar-tecnico-guida" aria-label="Parla con Tessa, la meccanica" title="Parla con Tessa" onClick={guide}/>}
+ </>;
 }
