@@ -8,7 +8,7 @@ const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Proporzioni Luce: agga
 export const BUILDINGS=Object.freeze({
  landmark:[25.9,29.3,28.7,10.95],     // Casa degli Specchi · terrace near skyline
  production:[78.45,34.77,20.8,11.58], // Centrale · existing circular yard
- workshop:[19.9,41.9,27.7,8.66],      // blue lath floor of the workshop
+ workshop:[22,42.4,29.2,9.6],      // two garage doors on the workshop apron
  locks:[78.7,49.05,20.9,7.27],        // retaining wall / cave threshold
  shop:[15.85,54.35,22.95,6.82],       // merchant canopy has a deliberately low roof
  salvage:[81.4,66.55,28.7,8.59],     // put foot of lash-and-gear shed back on its lot
