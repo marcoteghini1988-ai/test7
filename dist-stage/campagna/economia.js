@@ -57,10 +57,16 @@
  });
 /* Voltera's deposits share the isolated campaign wallet; all other territories
    still use the pre-existing implementation below. Internal time runs in ms. */
+const centralPlantRules=Object.freeze({
+ capacities:Object.freeze([100,200,300,400]),minutes:Object.freeze([30,45,60]),energyRates:Object.freeze([8,14,22,32]),
+ creditCosts:Object.freeze([35,75,125]),energyCosts:Object.freeze([25,50,90]),
+ creditPrisms:n=>Math.ceil(n*30/60),timePrisms:ms=>Math.ceil(ms/600000)
+});
 function createVoltera(options={}){
  const label='Fulmine', key=centralKey+label;
- const capacities=[100,200,300,400],minutes=[30,45,60],rates={crediti:capacities.map(capacity=>capacity/96),risorsa:[8,14,22,32]};
- const costs={crediti:[35,75,125],risorsa:[25,50,90]};
+ const {capacities,minutes,energyRates,creditCosts,energyCosts}=centralPlantRules;
+ const rates={crediti:capacities.map(n=>n/96),risorsa:energyRates};
+ const costs={crediti:creditCosts,risorsa:energyCosts};
  const clock=()=>Math.max(1,Math.trunc(options.now?Number(options.now())*1000:(root.VolteraEconomia?.now?.()??Date.now()))||1);
  const now=clock();
  const numeric=(n)=>Number.isFinite(n)&&n>=0,whole=(n)=>Number.isSafeInteger(n)&&n>=0;
@@ -147,7 +153,7 @@ function createVoltera(options={}){
   const l=id==='crediti'?s.cLevel:s.eLevel,due=id==='crediti'?s.cDue:s.eDue;
   const left=due?Math.max(0,due-clock()):0;
   return {level:l,capacity:capacities[l],rate:rates[id][l],balance:Math.floor(amount),remaining:left,
-   finishAt:due,nextCost:costs[id][l]??null,nextMinutes:minutes[l]??null,prisms:left?Math.ceil(left/600_000):0};
+   finishAt:due,nextCost:costs[id][l]??null,nextMinutes:minutes[l]??null,prisms:left?centralPlantRules.timePrisms(left):0};
  };
  function status(){
   authorize();const s=tick(),e=rawWorld(access())?.energy??0;
@@ -288,7 +294,7 @@ function createVoltera(options={}){
    if(!Object.hasOwn(rates,id))return response(false,'invalid');
    const now=clock(),s=tick(now),isCredit=id==='crediti',field=isCredit?'cDue':'eDue',lField=isCredit?'cLevel':'eLevel';
    if(!s[field]||s[field]<=now)return response(false,'inactive');
-   const engine=access(),cost=Math.ceil((s[field]-now)/600_000),receipt='centrale:prismi:'+id+':'+s[field];
+   const engine=access(),cost=centralPlantRules.timePrisms(s[field]-now),receipt='centrale:prismi:'+id+':'+s[field];
    if(confirmedPrisms===undefined)return {...response(false,'confirm-prisms'),prisms:cost};
    if(!whole(confirmedPrisms)||confirmedPrisms<cost)return {...response(false,'quote'),prisms:cost};
    if(!engine?.spendPrisms)return response(false,'prisms');
@@ -329,8 +335,8 @@ function createVoltera(options={}){
   // Dedicated Luce plant, provisional trial parameters copied from the approved Voltèra template.
   // Both balances remain in the native Luce ledger; only the timing/track fields are new.
   const isLuce=label==='Luce';
-  const luceCap=[100,200,300,400],luceEnergy=[8,14,22,32],luceWork=[30,45,60];
-  const luceCosts={crediti:[35,75,125],energia:[25,50,90]};
+  const {capacities:luceCap,energyRates:luceEnergy,minutes:luceWork,creditCosts,energyCosts}=centralPlantRules;
+  const luceCosts={crediti:creditCosts,energia:energyCosts};
   const luceLevels=(s,id)=>id==='crediti'?s.level:s.luceEnergyLevel;
   const luceDue=(s,id)=>s.luceJobs[id];
   const luceLimit=(level)=>luceCap[Math.max(0,level-1)];
@@ -382,7 +388,7 @@ function createVoltera(options={}){
    if(d.remaining)return result(false,'running');
    if(d.nextCost===null)return result(false,'max');
    const credits=Math.min(d.nextCost,Math.floor(s.credits)),missing=d.nextCost-credits;
-   return {ok:true,id,from:d.level,cost:d.nextCost,credits,missing,prisms:Math.ceil(missing/2),revision:s.revision,minutes:d.nextMinutes};
+   return {ok:true,id,from:d.level,cost:d.nextCost,credits,missing,prisms:centralPlantRules.creditPrisms(missing),revision:s.revision,minutes:d.nextMinutes};
   }
   function luceStart(id,accepted){
    const s=read(),q=luceQuote(id,s);
@@ -395,8 +401,26 @@ function createVoltera(options={}){
     credits:s.credits-q.credits,revision:s.revision+1};
    return write(next)?q:result(false,'storage');
   }
+  function luceSpeedQuote(id,s=read()){
+   if(!isLuce||!Object.hasOwn(luceCosts,id))return result(false,'invalid');
+   const d=luceDeposit(s,id);
+   if(!s.level||!d.remaining||!d.finishAt)return result(false,'inactive');
+   return {ok:true,id,from:d.level,finishAt:d.finishAt,prisms:centralPlantRules.timePrisms(d.remaining),revision:s.revision};
+  }
+  function luceSpeed(id,accepted){
+   const s=read(),q=luceSpeedQuote(id,s);
+   if(!q.ok)return q;
+   if(!accepted||!['id','from','finishAt','prisms','revision'].every(k=>accepted[k]===q[k]))return {...q,ok:false,reason:'quote'};
+   // As with the Fulmine wallet, a trial Prisma has no finite cash balance.
+   // Commit one audit receipt with the completed timer; replay cannot debit
+   // any other city, duplicate the upgrade, or grant extra production.
+   const l=id==='crediti'?'level':'luceEnergyLevel';
+   const next={...s,[l]:s[l]+1,luceJobs:{...s.luceJobs,[id]:null},
+    luceRushReceipt:{id,finishAt:q.finishAt,prisms:q.prisms},revision:s.revision+1};
+   return write(next)?q:result(false,'storage');
+  }
   const lucePlant=isLuce?Object.freeze({
-   quote:luceQuote,start:luceStart,
+   quote:luceQuote,start:luceStart,quoteSpeed:luceSpeedQuote,speed:luceSpeed,
    snapshot(){const s=read();return {active:!!s.level,credits:Math.floor(s.credits),
     deposits:{crediti:luceDeposit(s,'crediti'),energia:luceDeposit(s,'energia')}};}
   }):undefined;

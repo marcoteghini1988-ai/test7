@@ -217,6 +217,7 @@
    for(const it of cfg.opponents){
      const n=button('',e=>choose('guard',it.id,e.detail===0,true));n.className='persona';n.dataset.incontro=it.id;
      n.title=it.name;n.setAttribute('aria-label','Incontro '+it.id+': '+it.name);n.setAttribute('aria-pressed','false');place(n,it);
+     if(slug==='luce'&&Number.isFinite(it.depth))n.style.setProperty('--luce-depth',String(it.depth));
      if(it.art){const f=document.createElement('img');f.alt='';f.className='persona-immagine';setArt(f,it.art);n.append(f);f.onerror=()=>f.remove();}
      const s=document.createElement('span');s.className='stemma';s.setAttribute('aria-hidden','true');
      const badge=icon('sfida');const rank=document.createElement('span');rank.textContent=it.id;s.append(badge,rank);n.append(s);
@@ -452,7 +453,7 @@
      const buttons=[];
      if(open)buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
-       buttons.push({kind:central?'rebuild':'restore',cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
+       buttons.push({kind:central?'rebuild':'restore',caption:central&&slug==='luce'?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          if(restoreBuilding(it)){renderPopover();jade.focus();}
        }});
      }
@@ -638,6 +639,16 @@
      const response=await fetch(request,{credentials:'same-origin'});
      if(!response.ok)throw Error('Configurazione non disponibile');
      cfg=readConfig(await response.json(),response.url||request.href,slug);
+     if(slug==='luce'&&window.__eclissiStageStorage===true){
+       const geometry={"landmark":[25.9,29.3,28.7,10.95],"production":[78.45,34.77,20.8,11.58],"workshop":[19.9,41.9,27.7,8.66],"locks":[78.7,49.05,20.9,7.27],"shop":[15.85,54.35,22.95,6.82],"salvage":[81.4,66.55,28.7,8.59],"arena":[25.1,81.89,48.65,19.04]}, peopleLayout={"1":[43.4,90.23,0.99],"2":[57.9,83.15,0.95],"3":[58.1,76.1,0.9],"4":[57.8,69.78,0.86],"5":[42,61.49,0.82],"6":[53,53.35,0.78],"7":[43.1,46,0.74],"8":[57.2,38.17,0.71],"9":[48.45,30.23,0.67]};
+       cfg={...cfg,background:new URL('./luce-terreno-valle.webp',location.href).href,landmarks:cfg.landmarks.map(item=>{
+         const setting=geometry[item.id];if(!setting)return item;
+         const [x,y,w,h]=setting;return {...item,x,y,w,h};
+       }),opponents:cfg.opponents.map(item=>{
+         const setting=peopleLayout[item.id];if(!setting)return item;
+         const [x,y,depth]=setting;return {...item,x,y,depth};
+       })};
+     }
      const ex=cfg.demo||{};
      demo={encounterReward:nonnegative(ex.encounterReward,0),bossReward:nonnegative(ex.bossReward,350),restoreCost:nonnegative(ex.restoreCost,50),consumeCost:nonnegative(ex.consumeCost,5)};
      if(!globalThis.CampagnaEconomia?.create)throw Error('Motore economico mancante');

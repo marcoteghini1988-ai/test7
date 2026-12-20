@@ -20,57 +20,6 @@
  .luce-plant[data-phase=lavori] .luce-optics,.luce-plant[data-phase=produzione] .luce-optics{animation:none;opacity:.34}
  .luce-plant .luce-paint{transition:none}
 }
-/* The architecture remains visible around the scene; on portrait the fixed
-   camera keeps all three optical heads framed, not just the middle tower. */
-.luce-ambient{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65);opacity:.94}
-@media(max-aspect-ratio:3/4) and (min-height:540px){
- .luce-plant .luce-art-pane{inset:11% 0 auto;height:min(70dvh,118vw);overflow:hidden;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 83%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 83%,transparent 100%);}
- .luce-plant .cgc-image,.luce-plant .luce-optics{object-position:center 0%}
-}
-@media(min-aspect-ratio:3/4){.luce-plant .luce-art-pane{inset:4% 0 12%;height:auto}}
-@media(max-aspect-ratio:3/4) and (min-height:540px){
- .luce-plant .luce-art-pane{
-  inset:0 0 auto;height:118vw;max-height:86dvh;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 97%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 97%,transparent 100%);
- }
- .luce-plant .luce-ambient{
-  inset:min(calc(118vw - 14px),calc(86dvh - 14px)) 0 0;
-  background-size:max(100%,min(157.334vw,114.667dvh)) 1650%;
-  background-position:center bottom;background-repeat:no-repeat;filter:brightness(.78);
- }
- .luce-plant .luce-ambient::after{
-  content:"";position:absolute;inset:0;background:linear-gradient(transparent,#221c159e 54%,#101817 99%);
- }
- .luce-plant .cgc-heading{text-shadow:0 2px 6px #100c0a,0 1px 3px #000;background:radial-gradient(ellipse at center,#171712a0,transparent 71%)}
-}
-@media(max-aspect-ratio:3/4) and (min-height:540px){
- .luce-plant .luce-art-pane{height:132vw;max-height:86dvh}
- .luce-plant .luce-art-pane .cgc-image,.luce-plant .luce-art-pane .luce-optics{
-  object-fit:fill;width:min(157.334vw,126dvh);max-width:none;left:50%;transform:translateX(-50%);
- }
- .luce-plant .luce-ambient{
-  inset:min(calc(132vw - 10px),calc(86dvh - 10px)) 0 0;
-  background-size:max(100%,min(157.334vw,126dvh)) 1650%;
- }
- .luce-plant .luce-ambient::after{
-  background:linear-gradient(180deg,transparent 0%,#231e1891 25%,#151918 61%,#101817 99%);
- }
-}
-@media(max-aspect-ratio:3/4) and (min-height:540px){
- .luce-plant .luce-art-pane{
-  inset:1dvh 0 auto;height:148vw;max-height:73dvh;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 89%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 89%,transparent 100%);
- }
- .luce-plant .luce-ambient{
-  inset:0;background-image:none!important;filter:none;
-  background:linear-gradient(180deg,#403020 0%,#3a2c20 57%,#201d17 67%,#101817 86%);
- }
- .luce-plant .luce-ambient::after{display:none}
-}
 /* Each technician belongs to this physical room and works on its own cart. */
 .luce-plant .luce-operatore{
  position:absolute;z-index:2;pointer-events:none;left:var(--tech-x);top:94%;height:28%;
@@ -91,4 +40,70 @@
  .luce-plant .luce-operatore{height:25%;top:94.5%}
  .luce-plant [data-view=crediti]{--tech-x:17%}
  .luce-plant [data-view=energia]{--tech-x:83%}
+}
+
+/* This is the same photographic scene across the entire viewport. The layer
+   bounds below register effects/technicians to the unchanged original raster. */
+.luce-plant{touch-action:pan-y;--luce-hud-bottom:0px}
+.luce-plant .luce-art{overflow:hidden}
+.luce-plant .luce-rail{position:absolute;inset:0;display:flex;transform:translateX(var(--luce-drag,0px));transition:transform .32s ease-out}
+.luce-plant .luce-rail[data-index="1"]{transform:translateX(calc(-100% + var(--luce-drag,0px)))}
+.luce-plant .luce-rail[data-drag]{transition:none}
+.luce-plant .luce-art-pane{position:relative;inset:auto;flex:0 0 100%;height:100%;width:100%;overflow:hidden}
+.luce-plant .luce-superficie{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:max(100%,133.333333dvh);height:max(100%,75vw);
+}
+.luce-plant .luce-dipinto,.luce-plant .luce-dipinto .luce-paint{
+ display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;
+}
+.luce-plant .luce-registrazione{position:absolute;left:0;right:0;top:0;height:100%}
+.luce-plant .luce-registrazione .luce-optics{object-fit:fill}
+@media(max-aspect-ratio:1/1){
+ .luce-plant .luce-superficie{width:max(100%,56.14035dvh);height:max(100%,178.125vw);top:0;transform:translateX(-50%)}
+ .luce-plant .luce-registrazione{top:7.8947368%;height:42.1052632%}
+}
+.luce-plant .cgc-heading{top:max(calc(var(--luce-hud-bottom) + .55rem),env(safe-area-inset-top));left:17%;right:17%;background:none}
+:root body .luce-plant button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:max(calc(var(--luce-hud-bottom) + .35rem),env(safe-area-inset-top))!important}
+.luce-plant .cgc-meter{
+ box-sizing:border-box;inset:auto 0 max(.65rem,env(safe-area-inset-bottom)) 0;
+ width:min(92%,29rem);margin-inline:auto;padding:.45rem .6rem .5rem;min-height:0;
+ background:radial-gradient(ellipse at center,#241f15ac 12%,#241f1555 72%,transparent 100%);
+ color:#fff2cd;text-shadow:0 1px 4px #000,0 1px #000;border:none;
+}
+.luce-plant .luce-gesto{font:650 .72rem/1.2 system-ui;color:#fff4d7}
+.luce-plant .cgc-meter .cgc-message{bottom:calc(100% + .35rem)}
+@media(prefers-reduced-motion:reduce){.luce-plant .luce-rail{transition:none}}
+
+/* Painted Tre Lampade light plates, registered to the same full-resolution
+   pixel grid as the approved room. The moving WebP never moves geometry. */
+.luce-plant .luce-art-pane .luce-flusso,.luce-plant .luce-art-pane .luce-flusso-moto{
+ pointer-events:none;animation:none;transition:opacity .28s linear;mix-blend-mode:normal;opacity:0;
+}
+.luce-plant[data-phase=produzione] .luce-art-pane:not([hidden]) .luce-flusso-moto,
+.luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso-moto,
+.luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso-moto{opacity:1}
+.luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso-moto{opacity:.52}
+.luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso-moto{filter:brightness(.86)}
+.luce-plant[data-phase=produzione] .luce-art-pane .luce-paint,
+.luce-plant[data-phase=lavori] .luce-art-pane .luce-paint,
+.luce-plant[data-phase=pieno] .luce-art-pane .luce-paint{filter:brightness(.91)}
+.luce-plant[data-luce-completato=crediti] [data-view=crediti] .luce-flusso,
+.luce-plant[data-luce-completato=energia] [data-view=energia] .luce-flusso{
+ mix-blend-mode:screen;animation:luce-conclusione 2.3s cubic-bezier(.26,.64,.4,1) both;
+}
+@keyframes luce-conclusione{
+ 0%,100%{opacity:0;filter:brightness(1)}
+ 18%{opacity:1;filter:brightness(1.8)}
+ 44%{opacity:.80;filter:brightness(1.27)}
+ 78%{opacity:.34;filter:brightness(1.12)}
+}
+@media (prefers-reduced-motion:reduce){
+ .luce-plant .luce-art-pane .luce-flusso-moto{display:none!important}
+ .luce-plant[data-phase=produzione] .luce-art-pane:not([hidden]) .luce-flusso,
+ .luce-plant[data-phase=lavori] .luce-art-pane:not([hidden]) .luce-flusso,
+ .luce-plant[data-phase=pieno] .luce-art-pane:not([hidden]) .luce-flusso{
+  opacity:.63;mix-blend-mode:screen;animation:none
+ }
+ .luce-plant[data-luce-completato] .luce-art-pane:not([hidden]) .luce-flusso{opacity:.96;filter:none;animation:none}
 }

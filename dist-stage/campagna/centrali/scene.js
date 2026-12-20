@@ -81,7 +81,7 @@ const stagePaymentSteps=(()=>{
      finish(updated.raw??updated);
     });
     buttons.append(cancel,approve);modal.append(heading,total,split);
-    if(current.prisms)modal.append(missing);
+    if(current.prisms&&current.short.some(([,amount])=>amount>0))modal.append(missing);
     if(detail.textContent)modal.append(detail);
     modal.append(buttons);document.body.append(modal);
     modal.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(dlg===modal)finish(null);});

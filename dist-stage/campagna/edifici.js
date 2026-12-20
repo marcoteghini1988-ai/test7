@@ -775,7 +775,7 @@ function panel(app,plate,refresh){
  function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote}){
   const title=name(city,id,label);
   // Ordinary structures have a single restoration. Plants use the economy register.
-  const cap=level==null?1:CampagnaEconomia.maxLevel;
+  const cap=level==null?1:city==="luce"&&id==="production"?4:CampagnaEconomia.maxLevel;
   const current=level==null?Number(restored):level;
   const atMax=current>=cap;
   const next=JSON.stringify([lang,id,current,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
