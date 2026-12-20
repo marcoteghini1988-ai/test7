@@ -16,3 +16,24 @@
 :root .f1-room .f1-nav-sin svg,:root .fc-room .fc-way-0 svg{transform:scaleX(-1)}
 :root .f1-room .f1-nav-sin:active svg,:root .fc-room .fc-way-0:active svg,:root .f1-room .f1-nav-des:active svg,:root .fc-room .fc-way-1:active svg{scale:.86}
 :root .f1-room .f1-nav-sin:focus-visible,:root .fc-room .fc-way-0:focus-visible,:root .f1-room .f1-nav-des:focus-visible,:root .fc-room .fc-way-1:focus-visible{outline:2px solid #fff2cf;outline-offset:-3px;background:#00151dbb;border-radius:8px}
+
+/* Native Home/Hangar pictogram and materials, shared by staged room exits. */
+:root body button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;justify-items:center!important;align-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;flex:0 0 46px;box-sizing:border-box;
+ margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;
+ color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;
+ filter:none!important;touch-action:manipulation;pointer-events:auto;cursor:pointer;font-size:0!important;
+}
+:root body button.eclissi-room-return:not([hidden]) svg{
+ width:29px!important;height:29px!important;display:block;position:static;pointer-events:none;
+ filter:none!important;border:none!important;transform:none!important;margin:0!important;
+}
+:root body button.eclissi-room-return:focus-visible{
+ outline:2px solid #fff3c7!important;outline-offset:3px!important;
+}
+:root body button.eclissi-room-return.eclissi-room-return-corner:not([hidden]){
+ position:absolute;inset:auto!important;top:8px!important;left:max(9px,env(safe-area-inset-left))!important;z-index:6;
+}
+.approved-village-panel-head:has(> .eclissi-room-return + b){justify-content:start;gap:10px}
