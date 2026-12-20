@@ -12,9 +12,9 @@ if(!tag)throw Error('Manca bootstrap nativo territori');
 html=one(html,tag,'<script defer src="./specchi/casa.js"></script>'+tag);
 js=one(js,' function inspect(it){',` function inspect(it){
    if(slug==='luce'&&it.id==='landmark'&&window.CasaSpecchiLuce){
-     if(window.CasaSpecchiLuce.open({opponents:[0,4,8].map(n=>cfg.opponents[n]?.art),onClose:()=>{sceneToMap();choose('building',it.id,true,false);}})){
+     if(window.CasaSpecchiLuce.open({onClose:()=>{sceneToMap();choose('building',it.id,true,false);}})){
        jade.hide();stage.hidden=true;plate.hidden=true;return;
      }
    }`);
 await mkdir(dest,{recursive:true});
-await Promise.all([writeFile(jsPath,js),writeFile(htmlPath,html),...['casa.css','casa.js','sala.webp','specchio-pivot.webp','sigillo.webp'].map(f=>copyFile(local(f),join(dest,f)))]);
+await Promise.all([writeFile(jsPath,js),writeFile(htmlPath,html),...['casa.css','casa.js','sala.webp','porta-specchio.webp','sigillo.webp',...['elara','orin','nessa'].flatMap(n=>[n+'.webp',n+'-ritratto.webp'])].map(f=>copyFile(local(f),join(dest,f)))]);

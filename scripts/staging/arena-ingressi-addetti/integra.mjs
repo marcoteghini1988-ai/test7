@@ -79,9 +79,10 @@ export function patchOrbit(s){
  return s;
 }
 export function patchCss(s){return s+`
-.arena-world-target{position:absolute;background:transparent;border:0;padding:0;pointer-events:none;z-index:1}
-.arena-world-target[hidden]{display:none}
-.arena-world-target:focus-visible{outline:2px solid #e8c586;outline-offset:3px;box-shadow:0 0 12px #fff3a477}
+.arena-room .arena-view>button.arena-world-target{position:absolute;appearance:none;-webkit-appearance:none;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;pointer-events:none!important;z-index:1}
+.arena-room .arena-view>button.arena-world-target[hidden]{display:none!important}
+.arena-room .arena-view>button.arena-world-target:not(:focus-visible){opacity:0!important}
+.arena-room .arena-view>button.arena-world-target:focus-visible{opacity:1!important;outline:2px solid #e8c586;outline-offset:3px}
 .arena-room dialog header.arena-attendant-dialog{min-height:62px;justify-content:start;padding:4px 0;gap:8px}
 .arena-attendant-dialog img{width:53px;height:53px;object-fit:cover;object-position:center 10%;background:#10222b;border:1px solid #d6aa6840}
 .arena-attendant-dialog strong,.arena-attendant-dialog small{display:block;color:#ffdf9f;font:700 clamp(12px,3.8vw,16px)/1.2 system-ui}

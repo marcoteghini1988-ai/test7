@@ -91,3 +91,30 @@
 .luce-specchi-2040 .specchi-touch:disabled{
  opacity:1!important;filter:none!important;background:transparent!important;box-shadow:none!important;
 }
+
+/* Registered to the original 1122×1402 hall, not to the viewport.
+   Bay centre x561, sill y846, reflection y170–844. */
+.luce-specchi-2040 .specchi-plate{
+ --mirror-x:50%;--mirror-foot:60.35%;--mirror-h:48.2%;
+ --guard-x:68%;--guard-from:-95%;--guard-foot:73.3%;--guard-h:29%;
+}
+.luce-specchi-2040 .specchi-plate[data-uscita=sinistra]{--guard-x:32%;--guard-from:95%}
+.luce-specchi-2040 .specchi-touch{
+ aspect-ratio:.496;
+ perspective:1300px;
+}
+.luce-specchi-2040 .specchi-vetro{
+ object-fit:fill;
+ filter:none;
+ transform:translateZ(1px);
+}
+.luce-specchi-2040 .specchi-retro{
+ transform:rotateY(180deg) translateZ(1px);
+ filter:brightness(.91) saturate(.88);
+}
+.luce-specchi-2040 .specchi-indizio{top:70.3%;height:8.5%}
+@keyframes specchi-attraversa{
+ 0%{opacity:0;transform:translate(calc(-50% + var(--guard-from)),-142%) scale(.80)}
+ 38%{opacity:.94}
+ 100%{opacity:1;transform:translate(-50%,-100%) scale(1)}
+}
