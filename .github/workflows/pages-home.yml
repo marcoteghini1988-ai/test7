@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '3438a34e88b27f387fceea095027b9f9fc89220c' && github.event.head_commit.message == 'Pubblica 37 Difese e 3 Trappole Counter [pages-3438a34e]') ||
       (github.event.before == 'ceb73e5ad33639d23d936b51ee27bb9ce1fb1fa2' && github.event.head_commit.message == 'Collaudo saldo reale nella barra della Home [pages-stage-hud-crediti]') ||
       (github.event.before == 'bcb28d5087545f497da049b9ba8a8c44a536a96f' && github.event.head_commit.message == 'Collaudo crediti reali con soli Prismi illimitati [pages-stage-crediti-reali]') ||
       (github.event.before == '896b643ce23c02642e9e3982cf7c4b6cfc47f74c' && github.event.head_commit.message == 'Collaudo valute della Home e della Cripta [pages-stage-valuta-cripta]') ||
