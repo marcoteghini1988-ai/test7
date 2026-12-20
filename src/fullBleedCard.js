@@ -1,3 +1,4 @@
+import {hasCounter40Front,counter40Fields} from './counter40Fronts.js';
 import {hasD02Front,d02Fields} from './counterD02Fronts.js';
 import {hasStrategy03Front,hasStrategyFront,strategyFrontFields} from './strategyFrontRegistry.js';
 import {remoteRobotFolder} from './terrainRobotFronts.js';
@@ -14,6 +15,10 @@ const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test
 const seventhRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/94ef98cd8bacbecaf2adec56f1fa2854a66d12ea/public/assets/';
 const strategy03Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7a3666f228102536ef48649c237bbfef7bc5e490/public/assets/';
 export function fullBleedArt(id){
+ if(hasCounter40Front(id)){
+  const assets=import.meta.env?.VITE_ASSET_ROOT?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/82cb9f619123465827838a2aa95a878b79053f6c/public/assets/':(import.meta.env?.BASE_URL||'/')+'assets/';
+  return assets+'counter-cards/defenses40/'+id+'.webp';
+ }
  if(hasD02Front(id)){
   const assets=import.meta.env?.VITE_ASSET_ROOT?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/0a89c3abbcea126174db21f9c1bfedc8bc977376/public/assets/':(import.meta.env?.BASE_URL||'/')+'assets/';
   return assets+'counter-cards/d02/'+id+'.webp';
@@ -39,6 +44,7 @@ const copy={
 export function fullBleedFields(id,language){
  if(!fullBleedArt(id))return null;
  const locale=normalizeCardTextLocale(language),words=copy[locale];
+ if(hasCounter40Front(id))return counter40Fields(id,locale);
  if(hasD02Front(id))return d02Fields(id,locale);
  if(hasStrategyFront(id))return {...strategyFrontFields(id,locale),fixed:true};
  if(hasRobotFront(id)){
