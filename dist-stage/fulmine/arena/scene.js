@@ -32,12 +32,9 @@ function open({progress,challenge,trial,onClose}={}){
  const door=button('fa-door','Ingresso dell’Arena');door.hidden=true;
  const plate=create('span','fa-door-name');door.append(plate);el.append(door);
  const encounter=create('div','fa-encounter');encounter.hidden=true;
- const actor=(cls,file,label)=>{
-  const image=create('img',cls);image.src=new URL(file,base).href;
-  image.alt=label;image.draggable=false;image.decoding='async';return image;
- };
- encounter.append(actor('fa-soreno','soreno.webp','Soreno Nerqavol'),
-  actor('fa-voltillery','voltillery.webp','Voltillery leggendaria'));
+ const actors=create('canvas','fa-actor-canvas');actors.setAttribute('role','img');
+ actors.setAttribute('aria-label','Soreno Nerqavol in piedi accanto a Voltillery leggendaria.');
+ encounter.append(actors);
  viewport.append(encounter);
  const roster=create('div','fa-rostrum');
  const opponent=create('h3','fa-name');
@@ -62,6 +59,20 @@ function open({progress,challenge,trial,onClose}={}){
   phases,rulesClose);
  el.append(info);
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
+ const encounterAbort=new AbortController();
+ let figures=null,figuresLoading=null,figuresError=false;
+ async function tryEncounter(){
+  if(figuresLoading||figuresError||ended)return;
+  figuresLoading=import(new URL('./encounter3d.js',base).href)
+   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal))
+   .then(model=>{if(ended){model.dispose();return;}figures=model;refresh();resize();})
+   .catch(err=>{
+    if(ended||err.name==='AbortError')return;
+    figuresError=true;encounter.dataset.error='true';refresh();
+   });
+ }
+ function visibilityChanged(){figures?.visible(!encounter.hidden&&!document.hidden);}
+ document.addEventListener('visibilitychange',visibilityChanged);
  const observer=new ResizeObserver(resize);observer.observe(viewport);
  function current(){return progress()||{};}
  function phase(s=current()){
@@ -75,6 +86,7 @@ function open({progress,challenge,trial,onClose}={}){
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
   paint(wrap(point,plans.length));
+  figures?.resize(w,h,ratio);
  }
  async function startOrbit(){
   if(load)return load;
@@ -116,6 +128,8 @@ function open({progress,challenge,trial,onClose}={}){
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
   encounter.hidden=f!=='prima'||!info.hidden;
+  if(!encounter.hidden)void tryEncounter();
+  visibilityChanged();
   door.hidden=!rotating||!paint||!info.hidden;
   door.disabled=!can&&!canTry;
   plate.textContent=rotating?p.tier:'';
@@ -127,6 +141,10 @@ function open({progress,challenge,trial,onClose}={}){
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
+  if(!encounter.hidden&&!notice){
+   if(figuresError)status.textContent='La scena 3D non si è caricata. Riapri l’Arena per riprovare.';
+   else if(paint&&!figures)status.textContent='Caricamento di Soreno e Voltillery…';
+  }
  }
  function move(next){point=next;paint?.(wrap(point,plans.length));}
  function settle(next){
@@ -148,6 +166,8 @@ function open({progress,challenge,trial,onClose}={}){
  }
  function close(){
   if(ended)return;ended=true;cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);observer.disconnect();
+  document.removeEventListener('visibilitychange',visibilityChanged);
+  encounterAbort.abort();figures?.dispose();
   el.close();el.remove();dialog=null;app.removeEventListener('fulmine:arena-progress',refresh);
   delete app.dataset.arenaInterno;app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
  }
