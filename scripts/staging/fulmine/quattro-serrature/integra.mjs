@@ -90,6 +90,7 @@ export function patchDecision(s){
  s=one(s,"   let found=false;try{found=localStorage.getItem",`   const keyArt=node('img','fd-special-key');keyArt.src=new URL('../frammento/quarta-frammento.webp',base).href;
    keyArt.alt='Frammento speciale di Fulmine a due punte';panel.append(keyArt);
    let found=false;try{found=localStorage.getItem`);
+ s=one(s,"La carta finale e i premi dei bauli sono ancora da definire.","La serratura speciale custodisce un pacchetto da sette carte.");
  return s;
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
