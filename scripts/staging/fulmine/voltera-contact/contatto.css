@@ -1,0 +1,43 @@
+/* Painted operating pose: grounded lower half, continuous articulated reach. */
+.vt-resident-layer[data-operator] .vt-resident-a{display:none!important}
+.vt-resident-layer[data-operator] .vt-resident-b{opacity:1;animation:none;visibility:hidden}
+.vt-resident-layer[data-operator] .vt-work-body,
+.vt-resident-layer[data-operator] .vt-work-upper{opacity:1;visibility:visible}
+.vt-work-body{clip-path:inset(48% 0 0)}
+.vt-work-upper{clip-path:inset(0 0 49%);transform-origin:49% 49%}
+.vt-resident-layer[data-operator] .vt-work-upper{
+ animation:vt-contact 5.8s cubic-bezier(.44,.02,.4,.99) infinite;
+}
+@keyframes vt-contact{
+ 0%,100%{transform:none}
+ 23%,46%{transform:translateX(var(--reaching,2px)) rotate(var(--lean,6deg))}
+ 67%{transform:none}
+ 83%{transform:translateX(var(--half-reach,1px)) rotate(var(--small-lean,3deg))}
+}
+.vt-work-station{
+ position:absolute;box-sizing:border-box;left:var(--x);top:var(--y);height:var(--tool-h);
+ width:calc(var(--tool-h)*.68);transform:translate(calc(var(--station-x) - 50%),var(--station-y));
+ pointer-events:none;z-index:1;isolation:isolate;
+}
+.vt-work-station img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(.05rem .1rem .1rem #070a0bb3)}
+.vt-work-station::after{
+ content:"";position:absolute;left:var(--lamp-x,35%);top:var(--lamp-y,18%);width:29%;height:22%;
+ transform:translate(-50%,-50%);background:radial-gradient(ellipse,#adfffdad 4%,#2abbd767 30%,transparent 73%);
+ mix-blend-mode:screen;opacity:.03;animation:vt-console-check 5.8s cubic-bezier(.46,0,.39,1) infinite;
+}
+@keyframes vt-console-check{0%,16%,61%,100%{opacity:.04}28%,48%{opacity:.92}83%,90%{opacity:.36}}
+.vt-resident-layer[data-operator] .vt-resident-sprite{z-index:2}
+.vt-resident-layer[data-operator] .vt-resident-speech{z-index:3}
+.vt-resident-layer[data-operator=arena]{--lean:8deg;--small-lean:3deg}
+.vt-resident-layer[data-operator=decisioni]{--lean:5deg;--small-lean:2deg}
+.vt-resident-layer[data-operator=shop]{--lean:7deg;--small-lean:3deg}
+.vt-resident-layer[data-operator=serrature]{--lean:7deg;--small-lean:3deg}
+.vt-resident-layer[data-operator][data-speaking=true] .vt-work-upper,
+.vt-resident-layer[data-operator][data-speaking=true] .vt-work-station::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+ .vt-resident-layer[data-operator] .vt-work-upper,.vt-work-station::after{animation:none}
+}
+.vt-resident-layer[data-operator=serrature] .vt-work-station{--lamp-x:50%;--lamp-y:9%}
+.vt-resident-layer[data-operator=decisioni] .vt-work-station{--lamp-x:75%;--lamp-y:10%}
+.vt-resident-layer[data-operator=shop] .vt-work-station{--lamp-x:49%;--lamp-y:11%}
+.vt-resident-layer[data-operator=arena] .vt-work-station{--lamp-x:66%;--lamp-y:23%}

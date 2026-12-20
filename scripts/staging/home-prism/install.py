@@ -16,7 +16,11 @@ if imp not in s:
  replace('async function transact(action){','async function transact(action,confirmedPrisms){')
  replace('runTerritoryMarket(market,inv,level,action);','runTerritoryMarket(market,inv,level,action,confirmedPrisms);')
  replace('const q=quoteApprovedShopPack(inv,chosen.id,r,undefined,market);','const q=homeCreditOffer(inv,market,source=>quoteApprovedShopPack(source,chosen.id,r,undefined,market));')
- replace("q.ok?t.open+' · '+cash(market?.price(chosen.price)??chosen.price)","q.ok?t.open+' · '+cash(market?.price(chosen.price)??chosen.price)+homeCreditSuffix(q)")
+ # The earlier Voltèra installer owns the 15-credit pack tariff. Retain its
+ # calculator in the enabled lane (and do not touch the disabled price lane).
+ pack_price="cash(approvedShopPackPrice(chosen,market))" if "cash(approvedShopPackPrice(chosen,market))" in s else "cash(market?.price(chosen.price)??chosen.price)"
+ pack_label="q.ok?t.open+' · '+"+pack_price
+ replace(pack_label,pack_label+"+homeCreditSuffix(q)")
  replace('const quote=deck&&quoteApprovedShopDeck(inv,deck.id,r,market);','const quote=deck&&homeCreditOffer(inv,market,source=>quoteApprovedShopDeck(source,deck.id,r,market));')
  replace('const single=inspect&&quoteApprovedSingleCard(inv,inspect,r,market);','const single=inspect&&homeCreditOffer(inv,market,source=>quoteApprovedSingleCard(source,inspect,r,market));')
  replace("single.ok?t.buy+' · '+cash(single.price)","single.ok?t.buy+' · '+cash(single.price)+homeCreditSuffix(single)")

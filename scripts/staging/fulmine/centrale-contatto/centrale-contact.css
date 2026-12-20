@@ -1,0 +1,59 @@
+/* Fixtures are crops of the room's authored artwork. Only the raster layers
+   taken from the actual power bus and meters are lit after physical contact. */
+.vt-centrale-persona[data-contact=vero] .vt-centrale-socket{
+ position:absolute;display:block;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);
+ transform:translate(-50%,-50%);pointer-events:none;object-fit:fill;
+ filter:drop-shadow(0 1px 1px #110c07a8)
+}
+.vt-centrale-persona[data-contact=vero] .vt-centrale-pressione{
+ position:absolute;left:50%;top:0;right:auto;bottom:auto;width:auto;height:100%;aspect-ratio:1;
+ transform:translateX(-50%);object-fit:fill;
+}
+.vt-centrale-persona[data-contact=vero] .vt-centrale-lettura{
+ position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;object-fit:fill
+}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-centrale-segnale{
+ animation:vt-stazione-lettura 5.2s ease-out infinite;
+}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-centrale-riscontro{
+ animation:vt-stazione-riscontro 5.2s ease-out infinite;
+}
+.vt-centrale-persona[data-station=risorsa][data-state=lavoro][data-speaking=false] .vt-centrale-lettura{animation-duration:4.15s}
+.vt-centrale-persona[data-contact=vero][data-speaking=true] .vt-resident-a{animation:none;opacity:1}
+.vt-centrale-persona[data-contact=vero][data-speaking=true] :is(.vt-ct-intermedia,.vt-ct-4){animation:none;opacity:0}
+@keyframes vt-stazione-lettura{
+ 0%,39%,70%,100%{opacity:0}43%{opacity:.97}53%{opacity:.82}62%{opacity:.30}
+}
+@keyframes vt-stazione-riscontro{
+ 0%,40%,76%,100%{opacity:0}45%{opacity:.95}55%{opacity:.84}64%{opacity:.32}
+}
+@media(prefers-reduced-motion:reduce){
+ .vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-resident-a{opacity:0;animation:none}
+  .vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-4{opacity:1;animation:none}
+ .vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-centrale-lettura{opacity:.42;animation:none}
+}
+
+.vt-centrale-persona[data-contact=vero] .vt-ct-intermedia{opacity:0}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false]{
+ --gesture-duration:5.2s;
+}
+.vt-centrale-persona[data-contact=vero][data-station=risorsa][data-state=lavoro][data-speaking=false]{
+ --gesture-duration:4.15s;
+}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-centrale-pressione{
+ animation-duration:var(--gesture-duration);animation-timing-function:linear;animation-iteration-count:infinite;
+}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-0{animation-name:vt-contatto-frame0}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-1{animation-name:vt-contatto-frame1}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-2{animation-name:vt-contatto-frame2}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-3{animation-name:vt-contatto-frame3}
+.vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-4{animation-name:vt-contatto-frame4}
+@keyframes vt-contatto-frame0{0%,20%,76%,100%{opacity:1}24%,72%{opacity:0}}
+@keyframes vt-contatto-frame1{0%,20%,28%,68%,76%,100%{opacity:0}24%,72%{opacity:1}}
+@keyframes vt-contatto-frame2{0%,24%,33%,63%,72%,100%{opacity:0}28%,68%{opacity:1}}
+@keyframes vt-contatto-frame3{0%,28%,39%,56%,68%,100%{opacity:0}33%,63%{opacity:1}}
+@keyframes vt-contatto-frame4{0%,33%,63%,100%{opacity:0}39%,56%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] :is(.vt-ct-0,.vt-ct-intermedia){opacity:0;animation:none!important}
+ .vt-centrale-persona[data-contact=vero][data-state=lavoro][data-speaking=false] .vt-ct-4{animation:none!important;opacity:1}
+}
