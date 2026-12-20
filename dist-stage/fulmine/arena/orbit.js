@@ -152,7 +152,7 @@ function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
   // Put the attendants on a smaller ring than the portals. Feet and contact
   // shadows project onto the arena floor and move with the orbit.
   const candidates=modes.flatMap((id,i)=>{
-   const person=workers[i];if(!person)return [];
+   const person=workers?.[i];if(!person)return [];
    const theta=(i-position)*arc, distance=Math.abs(Math.atan2(Math.sin(theta),Math.cos(theta))/arc);
    if(distance>.72)return [];
    const opacity=Math.min(1,(.72-distance)/.20);
@@ -161,7 +161,7 @@ function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
    if(depth<.83)return [];
    const groundX=mid+focal*(radius*Math.sin(theta)+lane*Math.cos(theta))/depth;
    const groundY=horizon+altitude*focal/depth;
-   const height=.30*focal/depth;
+   const height=.226*focal/depth;
    const width=height*(person.width/person.height),left=groundX-width/2,top=groundY-height;
    if(left+width<0||left>w||top>h)return [];
    return [{i,person,depth,groundX,groundY,height,width,left,top,opacity}];

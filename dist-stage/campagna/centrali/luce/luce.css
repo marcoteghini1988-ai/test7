@@ -182,3 +182,9 @@
 @media(prefers-reduced-motion:reduce){
  .luce-plant [data-attiva] :is(.luce-tecnico-testa,.luce-tecnico-mano){animation:none}
 }
+
+/* Same action position; a completed deposit is not an available purchase. */
+.luce-plant .luce-max:disabled:not([hidden]){
+ opacity:1;cursor:default;border-color:#c2b282;color:#f4e4ae;
+ background:linear-gradient(180deg,#52604d,#2e403a 58%,#253532);
+}

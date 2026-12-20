@@ -1,6 +1,48 @@
 (()=>{
 'use strict';
 if(window.__eclissiStageStorage!==true)return;
+const key='eclissi.campagna.chiave-cripta.v1';
+const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
+// A clue can be earned and tracked before its final narrative and visual are authored.
+const rewards=Object.freeze({
+ fulmine:Object.freeze({fragment:'Frammento di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
+ luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})})
+});
+const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
+let volatileState=fresh(), storageFailed=false;
+function read(){
+ if(storageFailed)return volatileState;
+ const state=fresh();
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved?.version!==1)return state;
+  for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
+  for(const id of Object.keys(rewards)){
+   const clue=rewards[id].clue.id;
+   if(state.fragments[id]&&saved.clues?.[clue]===true)state.clues[clue]=true;
+  }
+  state.ring.found=saved.ring?.found===true;
+  state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;
+  return state;
+ }catch{return state;}
+}
+function collect(element){
+ if(!Object.hasOwn(rewards,element))return null;
+ const state=read(),reward=rewards[element],first=!state.fragments[element]||state.clues[reward.clue.id]!==true;
+ if(first){
+  state.fragments[element]=true;state.clues[reward.clue.id]=true;
+  try{localStorage.setItem(key,JSON.stringify(state));}
+  catch{storageFailed=true;volatileState=state;}
+  window.dispatchEvent(new CustomEvent('eclissi:anello-frammento',{detail:{element}}));
+ }
+ return {...reward,first};
+}
+window.EclissiAnelloCripta=Object.freeze({read,collect,rewards});
+})();
+
+(()=>{
+'use strict';
+if(window.__eclissiStageStorage!==true)return;
 const art=new URL('./',document.currentScript.src),root=document.querySelector('#app');
 const stateKey='eclissi.collaudo.luce.specchi.v1';
 const read=()=>{
@@ -51,7 +93,7 @@ function open({onClose}={}){
  mirror.append(rotor);plate.append(mirror);
  const guardianShadow=node('div','specchi-ombra'),actor=node('img','specchi-custode');
  actor.alt='';actor.draggable=false;actor.decoding='async';actor.hidden=true;guardianShadow.hidden=true;
- const object=aImg(src('sigillo.webp'),'specchi-indizio');object.hidden=true;
+ const object=aImg(new URL('../anello-cripta/luce.webp',art).href,'specchi-indizio');object.alt='Frammento di Luce';object.hidden=true;
  plate.append(guardianShadow,actor,object);
  const heading=node('h2','specchi-title',title);
  const exit=button('specchi-exit eclissi-room-return','Torna alla città');exit.title='Torna alla città';
@@ -62,7 +104,15 @@ function open({onClose}={}){
  const copy=node('div','fa-speech-copy'),name=node('h3'),quote=node('p','fa-quote');
  const fight=button('specchi-key','Continua dopo il dialogo','Continua');
  copy.append(name,quote,fight);card.append(portrait,copy);
- d.append(scenic,heading,exit,out,card);document.body.append(d);
+ const prizes=node('section','specchi-premio');prizes.hidden=true;prizes.setAttribute('aria-label','Reperti dello specchio');
+ const claim=button('specchi-key','Raccogli il frammento di Luce e l’indizio','Raccogli');
+ const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
+ claim.onclick=()=>{
+  if(done||turning||!state.reward)return;
+  window.EclissiAnelloCripta.collect('luce');render();
+ };
+ prizes.append(node('h3','','Frammento di Luce'),node('p','','Indizio sull’anello'),claim,receipt);
+ d.append(scenic,heading,exit,out,card,prizes);document.body.append(d);
  let done=false,turning=false,turns=0,note='',timer=0,actorIndex=0;
  function render(){
   const index=!turning&&state.shown>state.cleared?state.shown:0;
@@ -78,8 +128,11 @@ function open({onClose}={}){
   card.hidden=!person;object.hidden=turning||!state.reward;
   if(person){name.textContent=person.title;quote.textContent=pending?'Duello in corso…':note||person.line;}
   fight.disabled=turning;
-  out.hidden=!!person||turning;
-  out.textContent=state.reward?'Lo specchio ti ha lasciato un indizio.':note||(state.cleared?'Ruota di nuovo lo specchio.':'Tocca lo specchio.');
+  prizes.hidden=turning||!state.reward;
+  const collected=window.EclissiAnelloCripta.read().fragments.luce;
+  claim.hidden=collected;receipt.textContent=collected?'Frammento e indizio raccolti.':'';
+  out.hidden=!!person||turning||state.reward;
+  out.textContent=note||(state.cleared?'Ruota di nuovo lo specchio.':'Tocca lo specchio.');
  }
  mirror.onclick=()=>{
   if(done||mirror.disabled)return;

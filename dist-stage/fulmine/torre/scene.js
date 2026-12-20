@@ -1,5 +1,47 @@
 (()=>{
 'use strict';
+if(window.__eclissiStageStorage!==true)return;
+const key='eclissi.campagna.chiave-cripta.v1';
+const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
+// A clue can be earned and tracked before its final narrative and visual are authored.
+const rewards=Object.freeze({
+ fulmine:Object.freeze({fragment:'Frammento di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
+ luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})})
+});
+const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
+let volatileState=fresh(), storageFailed=false;
+function read(){
+ if(storageFailed)return volatileState;
+ const state=fresh();
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved?.version!==1)return state;
+  for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
+  for(const id of Object.keys(rewards)){
+   const clue=rewards[id].clue.id;
+   if(state.fragments[id]&&saved.clues?.[clue]===true)state.clues[clue]=true;
+  }
+  state.ring.found=saved.ring?.found===true;
+  state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;
+  return state;
+ }catch{return state;}
+}
+function collect(element){
+ if(!Object.hasOwn(rewards,element))return null;
+ const state=read(),reward=rewards[element],first=!state.fragments[element]||state.clues[reward.clue.id]!==true;
+ if(first){
+  state.fragments[element]=true;state.clues[reward.clue.id]=true;
+  try{localStorage.setItem(key,JSON.stringify(state));}
+  catch{storageFailed=true;volatileState=state;}
+  window.dispatchEvent(new CustomEvent('eclissi:anello-frammento',{detail:{element}}));
+ }
+ return {...reward,first};
+}
+window.EclissiAnelloCripta=Object.freeze({read,collect,rewards});
+})();
+
+(()=>{
+'use strict';
 const script=document.currentScript;
 const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
@@ -104,18 +146,22 @@ function open({onClose}={}){
   plate.append(panel);
   return panel;
  });
- // Physical rooftop chest, deliberately closed with no inventory or payout.
- const chest=button('tf-baule-vetta','Esamina il forziere dei protettori');
+ // Physical rooftop chest: a separate story collectible (not a lock-house key).
+ const chest=button('tf-baule-vetta','Apri il forziere dei protettori');
  chest.append(art('baule-vetta',''));
  chest.setAttribute('aria-expanded','false');
  floors[3].append(chest);
  const inspect=create('section','fa-speech tf-vignetta tf-baule-vignetta');
  inspect.hidden=true;inspect.setAttribute('aria-label','Forziere dei protettori');
- const chestPreview=art('baule-vetta','fa-speech-portrait tf-baule-anteprima');
+ const chestPreview=create('img','fa-speech-portrait tf-baule-anteprima tf-frammento');
+ chestPreview.src=new URL('../../campagna/anello-cripta/fulmine.webp',base).href;
+ chestPreview.alt='Frammento di Fulmine';
  const details=create('div','fa-speech-copy');
  const endInspect=button('fa-speech-next tf-avanti jade-key','Chiudi l’esame del forziere','Chiudi');
- details.append(create('h3','','Forziere dei protettori'),
-  create('p','fa-quote','Il forziere è custodito dagli addetti della torre. Il sigillo è ancora intatto.'),endInspect);
+ const fragmentReceipt=create('p','fa-quote tf-frammento-ricevuta');
+ fragmentReceipt.setAttribute('role','status');
+ details.append(create('h3','','Frammento di Fulmine'),
+  create('p','fa-quote','Indizio sull’anello'),fragmentReceipt,endInspect);
  inspect.append(chestPreview,details);el.append(inspect);
  function closeChest(focus=false){
   if(inspect.hidden)return;
@@ -127,6 +173,8 @@ function open({onClose}={}){
   if(ended||inOptic||floor!==3)return;
   if(!inspect.hidden){closeChest();return;}
   setSpeech(false);inspect.hidden=false;listen.hidden=true;chest.setAttribute('aria-expanded','true');
+  const loot=window.EclissiAnelloCripta?.collect('fulmine');
+  fragmentReceipt.textContent=loot?.first?'Hai raccolto il frammento e l’indizio.':'Frammento e indizio già raccolti.';
   endInspect.focus({preventScroll:true});
  });
  endInspect.addEventListener('click',()=>closeChest(true));

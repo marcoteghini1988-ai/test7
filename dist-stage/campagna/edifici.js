@@ -772,14 +772,14 @@ function panel(app,plate,refresh){
   delete plate.dataset.jade;
   active=null;
  }
- function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote,busy=false}){
+ function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote,busy=false,depositAllAtMax=false}){
   const title=name(city,id,label);
   // Ordinary structures have a single restoration. Plants use the economy register.
   const luceBuilding=city==="luce"&&id==="production";
   const cap=level==null?1:CampagnaEconomia.maxLevel;
   const current=level==null?Number(restored):level;
-  const atMax=current>=cap;
-  const next=JSON.stringify([lang,id,current,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
+  const atMax=luceBuilding?depositAllAtMax:current>=cap;
+  const next=JSON.stringify([lang,id,current,depositAllAtMax,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
   if(signature!==next){
    host.actionVersion=(host.actionVersion||0)+1;
    Jade.notice(root);
@@ -822,7 +822,7 @@ function panel(app,plate,refresh){
   controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
    upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
-  enter.hidden=luceBuilding&&!entry;up.hidden=luceBuilding&&!upgrade;
+  enter.hidden=luceBuilding&&!entry;up.hidden=luceBuilding&&!upgrade&&!depositAllAtMax;up.disabled=luceBuilding&&depositAllAtMax;
   for(const control of [enter,up])control.style.setProperty('display',control.hidden?'none':'',control.hidden?'important':'');
   if(busy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
   const right=atMax?words.max:(upgrade?.caption||t.upgrade);

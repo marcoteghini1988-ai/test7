@@ -79,8 +79,10 @@ function open({slug,eco,onClose,onUpdate,payment}){
  const projectedCapacity=field('Capienza'),projectedRate=field('Produzione / ora');
  const upgrade=button('Migliora il deposito','cgc-upgrade luce-upgrade',()=>begin('start'));
  const speed=button('Accelera','cgc-upgrade luce-speed',()=>begin('speed'));
+ const maxLevel=el('button','jade-key cgc-button cgc-upgrade luce-upgrade luce-max','Livello max');
+ maxLevel.type='button';maxLevel.disabled=true;maxLevel.hidden=true;
  const pName=n=>n+(n===1?' Prisma':' Prismi');
- meter.append(nav,level,amount,rate,growth,timer,upgrade,speed,notice);
+ meter.append(nav,level,amount,rate,growth,timer,upgrade,speed,maxLevel,notice);
  dialog.append(art,top,back,meter);
  let i=0,tick,gesture,lastState;
  const seenKey='eclissi-stage-luce-art-levels-v1';
@@ -121,7 +123,9 @@ function open({slug,eco,onClose,onUpdate,payment}){
   set(rate,!status.active?'Produzione ferma. Torna in città e seleziona Ricostruisci.':d.balance>d.capacity?'Saldo conservato oltre la capienza attuale.':d.balance===d.capacity?'Deposito pieno.':
    '+'+n(d.rate)+' / ora'+(id==='crediti'?' · Da zero a pieno in 4 giorni.':''));
   const working=!!d.remaining,available=status.active&&d.nextCost!==null&&!working;
-  timer.hidden=!status.active;
+  const atMax=status.active&&d.nextCost===null&&!working;
+  maxLevel.hidden=!atMax;
+  timer.hidden=!status.active||atMax;
   growth.hidden=!status.active||d.nextCapacity===null;
   if(!growth.hidden){set(projectedCapacity,n(d.capacity)+' → '+n(d.nextCapacity));set(projectedRate,n(d.rate)+' → '+n(d.nextRate));}
   const dashes=' · ';

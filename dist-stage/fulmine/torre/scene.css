@@ -164,3 +164,8 @@
 }
 :root body dialog.tf-room[open] .tf-stamp{top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px))!important;min-height:46px;align-content:center}
 :root body dialog.tf-room[open] .tf-optic-caption{top:calc(max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px)) + 6px)!important}
+
+.tf-room .tf-baule-vignetta{position:absolute;z-index:9;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,25%,112px) 1fr;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a}
+.tf-room .tf-baule-vignetta[hidden]{display:none}
+.tf-room .tf-baule-vignetta .tf-frammento{display:block;width:100%;height:auto;max-height:122px;aspect-ratio:1/1;align-self:center;object-fit:contain;object-position:center;background:radial-gradient(ellipse,#16394e 0%,#11232f 72%);padding:8px;box-sizing:border-box;filter:drop-shadow(0 0 7px #3da2ec6e)}
+.tf-room .tf-frammento-ricevuta{color:#d8edff}

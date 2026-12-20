@@ -212,3 +212,22 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 #app[data-citta="luce"] :is([data-edificio="locks"],[data-edificio="salvage"])[aria-pressed=true] :is(.edificio-foto,.volume-corpo){
  filter:brightness(1.02) saturate(.95);
 }
+
+/* Two separate buildings, their footprints stop short of terrace stonework. */
+#app[data-citta="luce"] [data-edificio="locks"].edificio{
+ --ombra-lato:.7%;--ombra-larga:82%;--ombra-profonda:10%;--ombra-fondo:#241c11b5;
+}
+#app[data-citta="luce"] [data-edificio="salvage"].edificio{
+ --ombra-lato:1.75%;--ombra-larga:90%;--ombra-profonda:11%;--ombra-fondo:#302414b8;
+}
+#app[data-citta="luce"] :is([data-edificio="locks"],[data-edificio="salvage"]).edificio::before{
+ bottom:-2%;transform:translateX(calc(-50% + var(--ombra-lato))) rotate(-3deg);
+ background:radial-gradient(ellipse at 47% 48%,var(--ombra-fondo) 0%,#30211183 38%,#4032253c 59%,transparent 77%);
+ opacity:.92;
+}
+#app[data-citta="luce"] [data-edificio="locks"]:not([aria-pressed=true]) :is(.edificio-foto,.volume-corpo){
+ filter:brightness(.93) saturate(.91);
+}
+#app[data-citta="luce"] [data-edificio="salvage"]:not([aria-pressed=true]) :is(.edificio-foto,.volume-corpo){
+ filter:brightness(.91) saturate(.91);
+}

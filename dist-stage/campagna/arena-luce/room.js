@@ -21,47 +21,48 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room arena-luce-native');el.setAttribute('aria-label','Arena di Eclisse Reale');
  dialog=el;
- // Walk all frames to the component that actually owns the player toolbar.
- const frames=[];let host=null,hud=null,w=window,watcher=null;
- try{
-  while(w!==w.parent){
+ let stopHUD=()=>{};
+ function arenaHUD(){
+  const frames=[],observers=[];let host=null,hud=null,w=window,frame=0;
+  try{while(w!==w.parent){
    const f=w.frameElement;if(!f)break;
    frames.push(f);w=w.parent;
    hud=w.document.querySelector('.pull-home-hud .helios-thread');
    if(hud){host=f;break;}
+  }}catch{}
+  if(!host||!hud)return ()=>{};
+  const room=el.classList.contains('arena-luce-native')?'arena-luce':'arena-fulmine';
+  host.dataset.internoImmersivo=room;
+  const place=()=>{
+   const origin=frames.reduce((n,f)=>n+f.getBoundingClientRect().top+f.clientTop,0);
+   const bottom=Math.max(hud.getBoundingClientRect().bottom,...[...hud.querySelectorAll('.home-pilot-mark,.collaudo2040-zaino,.thread-repairs,.helios-settings')].map(e=>e.getBoundingClientRect().bottom));
+   el.style.setProperty('--arena-hud-clear',Math.max(0,Math.ceil(bottom-origin))+'px');
+  };
+  const measure=()=>{place();cancelAnimationFrame(frame);frame=requestAnimationFrame(place);};
+  const ob=new ResizeObserver(measure);ob.observe(hud);frames.forEach(f=>ob.observe(f));observers.push(ob);
+  if(host.parentElement){
+   const change=new MutationObserver(measure);change.observe(host.parentElement,{attributes:true,attributeFilter:['data-inside','style','hidden']});observers.push(change);
   }
- }catch{}
- function layoutHUD(){
-  if(!host||!hud)return;
-  const origin=frames.reduce((n,f)=>n+f.getBoundingClientRect().top+f.clientTop,0);
-  const hudBottom=Math.max(hud.getBoundingClientRect().bottom,...[...hud.querySelectorAll('.home-pilot-mark,.collaudo2040-zaino,.thread-repairs,.helios-settings')].map(e=>e.getBoundingClientRect().bottom));
-  el.style.setProperty('--luce-arena-clear',Math.max(0,Math.ceil(hudBottom-origin))+'px');
+  w.addEventListener('resize',measure,{passive:true});window.addEventListener('resize',measure,{passive:true});
+  w.visualViewport?.addEventListener('resize',measure,{passive:true});
+  measure();
+  return ()=>{observers.forEach(o=>o.disconnect());cancelAnimationFrame(frame);w.removeEventListener('resize',measure);window.removeEventListener('resize',measure);
+   w.visualViewport?.removeEventListener('resize',measure);
+   if(host.dataset.internoImmersivo===room)delete host.dataset.internoImmersivo;
+  };
  }
- function attachHUD(){
-  if(!host||!hud)return;
-  host.dataset.internoImmersivo='arena-luce';
-  watcher=new ResizeObserver(layoutHUD);
-  watcher.observe(hud);frames.forEach(f=>watcher.observe(f));
-  w.addEventListener('resize',layoutHUD,{passive:true});window.addEventListener('resize',layoutHUD,{passive:true});
-  layoutHUD();requestAnimationFrame(layoutHUD);
- }
- function detachHUD(){
-  watcher?.disconnect();
-  w.removeEventListener('resize',layoutHUD);window.removeEventListener('resize',layoutHUD);
-  if(host?.dataset.internoImmersivo==='arena-luce')delete host.dataset.internoImmersivo;
- }
-
+ 
  const viewport=create('div','fa-panorama');
  viewport.tabIndex=0;
  viewport.setAttribute('aria-label','Interno dell’Arena di Luce');
  const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');
  const canvas=create('canvas','fa-orbit');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
  viewport.append(sky,canvas);el.append(viewport);
- const exit=button('fa-exit','Torna a Città Luce');
- exit.title='Torna a Città Luce';
- exit.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
+ const exit=button('fa-exit eclissi-room-return','Torna in città');
+ exit.title='Torna in città';
+ exit.innerHTML="<svg width=\"29\" height=\"29\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4\"/></svg>";
  const header=create('div','fa-sign');
- header.append(create('p','','Città Luce'),create('h2','','Arena di Eclisse Reale'));
+ header.append(create('h2','','Arena di Eclisse Reale'));
  el.append(header,exit);
  // The doorway is itself the selector. No independent grid of difficulty buttons.
  const door=button('fa-door','Ingresso dell’Arena');door.hidden=true;
@@ -69,7 +70,10 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  const encounter=create('div','fa-encounter');encounter.hidden=true;
  const actors=create('canvas','fa-actor-canvas');actors.setAttribute('role','img');
  actors.setAttribute('aria-label','Vamor Vemarquil in piedi accanto a Eclisse Reale leggendaria.');
- encounter.append(actors);
+ const rest=create('img','fa-actor-preview');
+ rest.alt='';rest.setAttribute('aria-hidden','true');
+ rest.src=new URL("vamor-eclisse.webp",base).href;
+ encounter.append(rest,actors);
  viewport.append(encounter);
  const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
  const bossTap=button('fa-boss-hit','Parla con Vamor Vemarquil');bossTap.hidden=true;el.append(bossTap);
@@ -89,7 +93,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   }
   duelSent=true;if(typeof onSorenoDuel==='function')onSorenoDuel();else challenge('boss');line=-1;refresh();
  }
- bossTap.onclick=()=>{if(line===-1&&eligible(plans[0],current()))advance();};
+ bossTap.onclick=()=>{if(line===-1){if(eligible(plans[0],current()))advance();else block();}};
  next.onclick=advance;
  const roster=create('div','fa-rostrum');
  const opponent=create('h3','fa-name');
@@ -109,7 +113,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Luce'),
   create('p','','Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
-  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena a Città Luce. Solo allora puoi ruotare tra i tre ingressi.'),
+  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi ruotare tra i tre ingressi.'),
   create('p','','Con l’Arena restaurata, le rivincite reali pagano 15, 30 o 45 Crediti Luce secondo la difficoltà. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
  el.append(info);
@@ -134,20 +138,25 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   return mock||(s.bossDefeated===true?(s.restored===true?'aperta':'rovina'):'prima');
  }
  function resize(){
-  if(ended||!paint)return;
+  if(ended)return;
   const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);
   const ratio=Math.min(2,Math.max(1.25,devicePixelRatio),1350/Math.max(w,h));
   const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
-  paint(wrap(point,plans.length));
+  paint?.(wrap(point,plans.length));
+  const size=Math.max(h*.59,w*.41)/531;
+  rest.style.left=w*.5+(268-360)*size+'px';
+  rest.style.top=h*0.316+(433-900*0.316)*size+'px';
+  rest.style.width=233*size+'px';
   figures?.resize(w,h,ratio);
-  const target=figures?.bossTarget(w,h);
+  rest.hidden=!!figures&&actors.dataset.rendered==='true';
+  const target=figures?.bossTarget(w,h)||{x:w*.5+(288.3514-360)*size,y:h*0.316+(510.9842-900*0.316)*size,width:44,height:Math.max(44,63.2836*size+12)};
   if(target){
    bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
    bossTap.style.width=target.width+'px';bossTap.style.height=target.height+'px';
   }
-  bossTap.hidden=!target||phase()!=='prima'||!speech.hidden||!eligible(plans[0],current());
+  bossTap.hidden=phase()!=='prima'||!speech.hidden||!info.hidden;
  }
  async function startOrbit(){
   if(load)return load;
@@ -193,7 +202,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   speech.hidden=!talking;exit.hidden=talking;
   viewport.inert=talking||!info.hidden;
   roster.hidden=talking||(intro&&!!figures&&can&&!figuresError);
-  bossTap.hidden=!intro||talking||!figures||!can;
+  bossTap.hidden=!intro||talking||!info.hidden;
   encounter.hidden=!intro||!info.hidden;
   if(!encounter.hidden)void tryEncounter();
   visibilityChanged();
@@ -202,7 +211,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   plate.textContent=rotating?p.tier:'';
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
   opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
-  detail.textContent=f==='rovina'?'Torna a Città Luce per usare il comando di restauro.':p.note;
+  detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
   if(!mock&&s.elementArena&&p.id!=='boss'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce, entro la capienza del deposito.';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
@@ -211,7 +220,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Luce.');
   if(intro){
    modelStatus.hidden=talking||(!figuresError&&!!figures)||!roster.hidden;
-   modelStatus.textContent=figuresError?'La scena 3D non si è caricata. Riapri l’Arena per riprovare.':'Caricamento dell’Arena…';
+   modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
   }else modelStatus.hidden=true;
  }
  function move(next){point=next;paint?.(wrap(point,plans.length));}
@@ -227,7 +236,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   }
   raf=requestAnimationFrame(animate);
  }
- function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena a Città Luce per scorrere e visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono accessibili.';refresh();}
+ function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena in città per scorrere e visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono accessibili.';refresh();}
  function showInfo(on){
   info.hidden=!on;viewport.inert=on;roster.inert=on;refresh();
   (on?rulesClose:infoBtn).focus({preventScroll:true});
@@ -236,7 +245,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   if(ended)return;ended=true;cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);observer.disconnect();
   document.removeEventListener('visibilitychange',visibilityChanged);
   encounterAbort.abort();figures?.dispose();
-  detachHUD();el.close();el.remove();dialog=null;app.removeEventListener('fulmine:arena-progress',refresh);
+  stopHUD();el.close();el.remove();dialog=null;app.removeEventListener('fulmine:arena-progress',refresh);
   delete app.dataset.arenaInterno;app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
  }
  function fire(){
@@ -279,9 +288,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   if(phase()!=='aperta'){block();return;}
   settle(e.key==='Home'?goal-selected+1:e.key==='End'?goal+plans.length-1-selected:goal+(e.key==='ArrowRight'?1:-1));
  });
- document.body.append(el);el.showModal();attachHUD();app.dataset.arenaInterno='aperto';
+ document.body.append(el);el.showModal();stopHUD=arenaHUD();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
- refresh();viewport.focus({preventScroll:true});return true;
+ refresh();resize();viewport.focus({preventScroll:true});return true;
 }
 
 window.LuceArena=Object.freeze({open(o){

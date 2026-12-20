@@ -38,6 +38,49 @@ function position(node,[x,y,w,h]){
 }
 const doorSvg='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
 const arrowSvg=dir=>'<svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="'+(dir<0?'M12 3L4 12l8 9':'M4 3l8 9-8 9')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function attachRoomHud(dialog,room){
+ let pending=0,target,hud,closed=false;
+ const offsets=[],viewports=[],watchers=[];
+ const refresh=()=>{
+  if(closed||!target||!hud)return;
+  const offset=offsets.reduce((sum,frame)=>sum+frame.getBoundingClientRect().top+frame.clientTop,0);
+  const localTop=dialog.getBoundingClientRect().top;
+  const safe=Math.max(0,Math.ceil(hud.getBoundingClientRect().bottom-offset-localTop));
+  dialog.style.setProperty('--stanza-bordo-hud',safe+'px');
+ };
+ const wake=()=>{
+  refresh();
+  window.cancelAnimationFrame(pending);
+  pending=window.requestAnimationFrame(refresh);
+ };
+ try{
+  for(let scope=window,depth=0;scope!==scope.parent&&depth<6;scope=scope.parent,depth++){
+   const frame=scope.frameElement;
+   if(!frame)break;
+   offsets.push(frame);
+   const upper=frame.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+   if(upper){hud=upper;target=frame;break;}
+  }
+  if(target&&hud){
+   target.dataset.internoImmersivo=room;
+   for(const v of [window,...offsets.map(f=>f.ownerDocument.defaultView)]){
+    viewports.push(v);v.addEventListener('resize',wake);v.visualViewport?.addEventListener('resize',wake);
+   }
+   const size=new ResizeObserver(wake);for(const node of [hud,dialog,...offsets])size.observe(node);
+   watchers.push(size);
+   const layout=new MutationObserver(wake);
+   if(target.parentElement)layout.observe(target.parentElement,{attributes:true,attributeFilter:['data-inside','style','hidden']});
+   watchers.push(layout);
+   wake();
+  }
+ }catch{}
+ return ()=>{
+  closed=true;window.cancelAnimationFrame(pending);
+  for(const w of watchers)w.disconnect();
+  for(const v of viewports){v.removeEventListener('resize',wake);v.visualViewport?.removeEventListener('resize',wake);}
+  if(target?.dataset.internoImmersivo===room)delete target.dataset.internoImmersivo;
+ };
+}
 let session=null;
 function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  const wallet=window.VolteraEconomia;
@@ -51,6 +94,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
  const el=label(create('dialog','f1-room'),'Sale delle quattro serrature');
+ let liberaHud=()=>{};
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
  const status=create('p','f1-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');el.append(status);
  const exit=makeButton('f1-return','Torna a Città Fulmine');exit.title='Torna a Città Fulmine';exit.innerHTML=doorSvg;el.append(exit);
@@ -364,10 +408,10 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   if(ended)return;ended=true;for(const t of timeouts)clearTimeout(t);timeouts.clear();
   for(const s of sources){try{s.stop();}catch{}}
   if(actx&&actx.state!=='closed')void actx.close().catch(()=>{});
-  session=null;el.remove();cityAudio(false);onClose?.();
+  liberaHud();session=null;el.remove();cityAudio(false);onClose?.();
  },{once:true});
  show(0);for(const n of fxNames)void download(n);
- document.body.append(el);el.showModal();cityAudio(true);exit.focus({preventScroll:true});return true;
+ document.body.append(el);el.showModal();liberaHud=attachRoomHud(el,'quattro-serrature');cityAudio(true);exit.focus({preventScroll:true});return true;
 }
 window.FulmineFrammento=Object.freeze({open});
 })();

@@ -95,3 +95,41 @@
 .arena-luce-native button.fa-door{left:var(--luce-arena-varco-x,50%);top:var(--luce-arena-varco-y,56%);height:var(--luce-arena-varco-h,11%);width:clamp(70px,12dvh,130px);border-radius:0;padding:0 6px}
 .arena-luce-native .fa-door-name{display:block;width:max-content;max-width:100%;margin:auto;text-shadow:0 1px 5px #090a0d,0 1px 2px #090a0d}
 .arena-luce-native .fa-speech{display:block}.arena-luce-native .fa-speech-copy{display:flow-root}
+
+/* Native Home/Hangar pictogram and materials, shared by staged room exits. */
+:root body button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;justify-items:center!important;align-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;flex:0 0 46px;box-sizing:border-box;
+ margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;
+ color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;
+ filter:none!important;touch-action:manipulation;pointer-events:auto;cursor:pointer;font-size:0!important;
+}
+:root body button.eclissi-room-return:not([hidden]) svg{
+ width:29px!important;height:29px!important;display:block;position:static;pointer-events:none;
+ filter:none!important;border:none!important;transform:none!important;margin:0!important;
+}
+:root body button.eclissi-room-return:focus-visible{
+ outline:2px solid #fff3c7!important;outline-offset:3px!important;
+}
+:root body button.eclissi-room-return.eclissi-room-return-corner:not([hidden]){
+ position:absolute;inset:auto!important;top:8px!important;left:max(9px,env(safe-area-inset-left))!important;z-index:6;
+}
+.approved-village-panel-head:has(> .eclissi-room-return + b){justify-content:start;gap:10px}
+
+/* Native Home control and transparent player strip, both above the arena sky. */
+:root body dialog.fa-room[open] button.fa-exit.eclissi-room-return:not([hidden]){
+ top:max(calc(var(--arena-hud-clear,0px) + 7px),calc(env(safe-area-inset-top,0px) + 7px))!important;
+ left:max(9px,env(safe-area-inset-left,0px))!important;bottom:auto!important;z-index:8
+}
+:root body dialog.fa-room[open] .fa-sign{
+ top:max(calc(var(--arena-hud-clear,0px) + 7px),calc(env(safe-area-inset-top,0px) + 7px))!important;
+ min-height:46px;display:grid;align-content:center;
+ width:min(calc(100% - 115px),520px)
+}
+.fa-room .fa-actor-preview{position:absolute;height:auto;max-width:none;pointer-events:none;z-index:1}
+:root body dialog.fa-room .fa-sign h2{margin:0;font:700 clamp(15px,4.2vw,24px)/1.16 Georgia,serif}
+
+.arena-luce-native .fa-action{display:none!important}
+.arena-luce-native[data-fase=aperta] .fa-rostrum{pointer-events:none}
+.arena-luce-native[data-fase=aperta] .fa-info{pointer-events:auto}

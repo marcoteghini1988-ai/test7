@@ -17,20 +17,46 @@
   const frame=document.createElement('iframe');
   frame.title=label;frame.style.cssText='display:block;width:100%;height:100%;border:0';
   frame.referrerPolicy='same-origin';frame.src=shell.href;
+  // Luce renders approved art behind this neutral interstitial until the child
+  // has decoded it. Never show the workshop's legacy exterior to embedded users.
+  const optical=city==='luce';
+  const progress=document.createElement('div');
+  if(optical){
+   frame.style.visibility='hidden';
+   progress.setAttribute('role','status');
+   progress.style.cssText='position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;gap:.8rem;background:#141512;color:#f0dfb8;font:600 1rem system-ui';
+   progress.textContent='Apertura dell’Officina di Luce…';
+  }
+  let watchdog;
+  function failed(){
+   clearTimeout(watchdog);
+   if(!optical||!progress.isConnected)return;
+   progress.textContent='Impossibile aprire l’Officina di Luce.';
+   const back=document.createElement('button');back.type='button';back.textContent='Torna alla città';
+   back.style.cssText='justify-self:center;cursor:pointer;color:inherit;background:#262b28;border:1px solid #bca46e;border-radius:.4rem;padding:.65rem 1rem;font:inherit';
+   back.onclick=()=>dialog.close();progress.append(back);back.focus();
+  }
   const close=e=>{
-   if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='officina-collaudo:exit'&&e.data?.city===city)
-    dialog.close();
+   if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.city!==city)return;
+   if(e.data.type==='officina-collaudo:exit')dialog.close();
+   if(optical&&e.data.type==='officina-collaudo:failed')failed();
+   if(optical&&e.data.type==='officina-collaudo:ready'&&progress.isConnected){
+    clearTimeout(watchdog);progress.remove();frame.style.visibility='visible';
+    try{frame.contentDocument?.getElementById('exit')?.focus({preventScroll:true});}catch{}
+   }
   };
   window.addEventListener('message',close);
   dialog.addEventListener('close',()=>{
-   window.removeEventListener('message',close);dialog.remove();currentDialog=null;
+   clearTimeout(watchdog);window.removeEventListener('message',close);dialog.remove();currentDialog=null;
    app.removeAttribute('data-mercato-aperto');onClose?.();
   },{once:true});
-  dialog.append(frame);document.body.append(dialog);currentDialog=dialog;
+  dialog.append(frame);
+  if(optical){dialog.append(progress);watchdog=setTimeout(failed,22000);}
+  document.body.append(dialog);currentDialog=dialog;
   // The actual Home already observes this room-open flag in mounted towns.
   app.dataset.mercatoAperto='officina';
   try{dialog.showModal();return true;}catch{
-   window.removeEventListener('message',close);dialog.remove();currentDialog=null;
+   clearTimeout(watchdog);window.removeEventListener('message',close);dialog.remove();currentDialog=null;
    app.removeAttribute('data-mercato-aperto');return false;
   }
  }

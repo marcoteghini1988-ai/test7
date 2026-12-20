@@ -473,7 +473,9 @@
        }});
      }
      jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,restored:done,
-      level:central&&!luceCentral?resource.level:null,busy:luceCentral&&luceRebuilding,buttons,exit:()=>unchoose(true),
+      level:central&&!luceCentral?resource.level:null,busy:luceCentral&&luceRebuilding,
+      depositAllAtMax:luceCentral&&done&&Object.values(eco.lucePlant?.snapshot()?.deposits??{})
+        .filter(d=>d.level>=4&&d.nextCost===null&&!d.remaining).length===2,buttons,exit:()=>unchoose(true),
       summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
    }
    if(chosen.type==='guard')actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
@@ -664,7 +666,7 @@
        const geometry={"landmark":[25.9,29.3,28.7,10.95],"production":[78.45,34.77,20.8,11.58],"workshop":[22,42.4,29.2,9.6],"locks":[78.7,49.05,20.9,7.27],"shop":[15.85,54.35,22.95,6.82],"salvage":[81.4,66.55,28.7,8.59],"arena":[26,80,48.65,19.04]}, peopleLayout={"1":[43.4,90.23,0.99],"2":[57.9,83.15,0.95],"3":[58.1,76.1,0.9],"4":[57.8,69.78,0.86],"5":[42,61.49,0.82],"6":[53,53.35,0.78],"7":[43.1,46,0.74],"8":[57.2,38.17,0.71],"9":[48.45,30.23,0.67]};
        cfg={...cfg,background:new URL('./luce-terreno-valle-finale.webp',location.href).href,landmarks:cfg.landmarks.map(item=>{
          const rev={"shop":[16,54.3,24.3,8.76],"locks":[78.35,49.05,21.8,10.52],"salvage":[81.4,66.55,27.1,9.42]};
-         const fondazioni={locks:[83.1,49.05,21.5,10.05],salvage:[86.55,67.1,25.9,9.15]};
+         const fondazioni={locks:[81.4,49.55,19.45,8.95],salvage:[84.15,67.3,22.8,8.2]};
          const setting=fondazioni[item.id]||rev[item.id]||geometry[item.id];if(!setting)return item;
          const [x,y,w,h]=setting;
          if(fondazioni[item.id]&&item.volume){
