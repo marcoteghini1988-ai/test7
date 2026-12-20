@@ -1,0 +1,26 @@
+.shg-guide{box-sizing:border-box;position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(92vw,640px);max-width:92vw;max-height:calc(100dvh - 36px);padding:0;overflow:auto;color:#f0f8f2;background:linear-gradient(125deg,#142725,#091819 76%);border:1px solid #6fae96;border-radius:.9rem;box-shadow:0 12px 40px #000b}
+.shg-guide[open]{display:grid;grid-template-columns:clamp(72px,23%,138px) minmax(0,1fr)}
+.shg-guide::backdrop{background:#07171661}
+.shg-portrait{position:relative;min-height:145px;overflow:hidden;background:#0a1a1c}
+.shg-portrait img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
+.shg-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 58%,#142725)}
+.shg-text{padding:clamp(12px,3vw,24px)}
+.shg-text h2,.shg-text p{margin:0 0 .45rem}
+.shg-text h2{color:#fff;font-size:clamp(1.2rem,4vw,1.65rem)}
+.shg-text p{font-size:clamp(.86rem,2.4vw,1rem);line-height:1.42}
+.shg-text .shg-role{color:#a7e4c9;font-size:.73rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.shg-actions{display:flex;justify-content:flex-end;gap:.45rem;margin-top:.7rem;flex-wrap:wrap}
+.shg-actions button{min-height:44px;border-radius:.4rem;padding:.3rem .85rem;font:inherit;color:#efa;background:transparent;border:1px solid transparent;cursor:pointer}
+.shg-actions button:last-child{background:#24483c;border-color:#82c3a9;color:#fff}
+.shg-guide button:focus-visible,.shg-seller button:focus-visible{outline:2px solid #dbfff0;outline-offset:3px}
+.shg-seller{position:fixed;z-index:340;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;pointer-events:none}
+.shg-seller button{position:relative;pointer-events:auto;background:#182a26;color:#fff;border:1px solid #85cbb0;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 3px 12px #000a;cursor:pointer}
+.shg-seller button img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%}
+.shg-seller button span{position:absolute;right:-2px;bottom:-3px;background:#224d3c;color:#fff;width:18px;height:18px;border-radius:50%;font:700 .77rem/18px sans-serif}
+.shg-seller-tip{width:min(270px,75vw);max-height:40dvh;overflow:auto;pointer-events:auto;padding:10px 13px;background:#112722;color:#edf8f2;border:1px solid #77ae9c;border-radius:.6rem;font:normal .88rem/1.35 system-ui}
+.shg-seller-tip p{margin:.25rem 0}.shg-seller-tip p:first-child{color:#a7e4c9;font-weight:700}
+.shg-library{position:fixed;z-index:340;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(93vw,510px);display:flex;align-items:center;gap:8px;padding:5px 8px;background:#102623f5;color:#edf8f2;border:1px solid #77ae9c;border-radius:.65rem;box-shadow:0 6px 20px #0007;font:normal .85rem/1.26 system-ui;pointer-events:none}
+.shg-library img{width:37px;height:40px;object-fit:cover;object-position:50% 27%;border-radius:.32rem}
+.shg-library p{margin:0;flex:1}
+.shg-library button{pointer-events:auto;min-height:44px;background:transparent;color:#aeebd2;border:none;padding:.25rem .4rem;cursor:pointer}
+.shg-library button:focus-visible{outline:2px solid #dbfff0;outline-offset:2px}
