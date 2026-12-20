@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'fb4c37d79ba812f4200427b20cddf3461302eaec' && github.event.head_commit.message == 'Pubblica 37 Difese e 3 Trappole Counter [pages-fb4c37d7]') ||
       (github.event.before == '693fdf2d3619e31f7ad91c3bb5ccadaccdffecaf' && github.event.head_commit.message == 'Centrale delle Tre Lampade con depositi indipendenti [pages-stage-tre-lampade]') ||
       (github.event.before == 'b0a155fead960ee25166e99ff974fc686ff2deeb' && github.event.head_commit.message == 'Collaudo preventivi centrali dei territori [pages-stage-preventivi-centrali]') ||
       (github.event.before == 'b6b9d0dde3baacca405e591fc657389834f95368' && github.event.head_commit.message == 'Collaudo produzione arene cripta e Prismi [pages-stage-bilancio-citta]') ||
