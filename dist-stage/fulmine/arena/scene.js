@@ -12,7 +12,11 @@ const create=(name,cls,value)=>{const n=document.createElement(name);n.className
 const button=(cls,label,text)=>{const b=create('button',cls,text);b.type='button';b.setAttribute('aria-label',label);return b;};
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), wrap=(i,n)=>(i%n+n)%n;
 const arenaReady=()=>import(new URL('./orbit.js',base).href);
-function open({progress,challenge,trial,onClose}={}){
+const sorenoLines=[
+ 'Prima che prendessi Voltillery, questa città dipendeva da una sola macchina per tenere accese le luci.',
+ 'Ora tutti vogliono che la riporti nella Cripta. Tu vuoi riprendertela? Vieni a prenderla.'
+];
+function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room');el.setAttribute('aria-label','Arena di Voltillery');
  dialog=el;
@@ -36,6 +40,27 @@ function open({progress,challenge,trial,onClose}={}){
  actors.setAttribute('aria-label','Soreno Nerqavol in piedi accanto a Voltillery leggendaria.');
  encounter.append(actors);
  viewport.append(encounter);
+ const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
+ const bossTap=button('fa-boss-hit','Parla con Soreno Nerqavol');bossTap.hidden=true;el.append(bossTap);
+ const speech=create('section','fa-speech');speech.hidden=true;speech.setAttribute('aria-label','Dialogo con Soreno Nerqavol');
+ const portrait=create('img','fa-speech-portrait');portrait.alt='';
+ const textBox=create('div','fa-speech-copy');
+ const quote=create('p','fa-quote');quote.setAttribute('aria-live','polite');
+ const next=button('fa-speech-next jade-key','Continua','Continua');
+ textBox.append(create('h3','','Soreno Nerqavol'),quote,next);
+ speech.append(portrait,textBox);el.append(speech);
+ let line=-1,duelSent=false;
+ function advance(){
+  if(duelSent||ended||phase()!=='prima')return;
+  line++;
+  if(line<sorenoLines.length){
+   if(!portrait.src)portrait.src=new URL('./soreno.webp',base).href;
+   quote.textContent=sorenoLines[line];refresh();next.focus({preventScroll:true});return;
+  }
+  duelSent=true;close();onSorenoDuel?.();
+ }
+ bossTap.onclick=()=>{if(line===-1&&typeof onSorenoDuel==='function')advance();};
+ next.onclick=advance;
  const roster=create('div','fa-rostrum');
  const opponent=create('h3','fa-name');
  const detail=create('p','fa-detail');
@@ -87,6 +112,12 @@ function open({progress,challenge,trial,onClose}={}){
   if(canvas.height!==ch)canvas.height=ch;
   paint(wrap(point,plans.length));
   figures?.resize(w,h,ratio);
+  const target=figures?.bossTarget(w,h);
+  if(target){
+   bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
+   bossTap.style.width=target.width+'px';bossTap.style.height=target.height+'px';
+  }
+  bossTap.hidden=!target||phase()!=='prima'||!speech.hidden||typeof onSorenoDuel!=='function';
  }
  async function startOrbit(){
   if(load)return load;
@@ -127,7 +158,13 @@ function open({progress,challenge,trial,onClose}={}){
   }else{
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
-  encounter.hidden=f!=='prima'||!info.hidden;
+  const intro=f==='prima',talking=intro&&line>=0;
+  if(!intro)line=-1;
+  speech.hidden=!talking;exit.hidden=talking;
+  viewport.inert=talking||!info.hidden;
+  roster.hidden=intro;
+  bossTap.hidden=!intro||talking||!figures||typeof onSorenoDuel!=='function';
+  encounter.hidden=!intro||!info.hidden;
   if(!encounter.hidden)void tryEncounter();
   visibilityChanged();
   door.hidden=!rotating||!paint||!info.hidden;
@@ -141,10 +178,10 @@ function open({progress,challenge,trial,onClose}={}){
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
-  if(!encounter.hidden&&!notice){
-   if(figuresError)status.textContent='La scena 3D non si è caricata. Riapri l’Arena per riprovare.';
-   else if(paint&&!figures)status.textContent='Caricamento di Soreno e Voltillery…';
-  }
+  if(intro){
+   modelStatus.hidden=talking||(!figuresError&&!!figures);
+   modelStatus.textContent=figuresError?'La scena 3D non si è caricata. Riapri l’Arena per riprovare.':'Caricamento dell’Arena…';
+  }else modelStatus.hidden=true;
  }
  function move(next){point=next;paint?.(wrap(point,plans.length));}
  function settle(next){
@@ -179,8 +216,8 @@ function open({progress,challenge,trial,onClose}={}){
  action.onclick=fire;
  door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};
  infoBtn.onclick=()=>showInfo(true);rulesClose.onclick=()=>showInfo(false);exit.onclick=close;
- el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();info.hidden?close():showInfo(false);}});
- el.addEventListener('cancel',e=>{e.preventDefault();info.hidden?close():showInfo(false);});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(line<0)(info.hidden?close():showInfo(false));}});
+ el.addEventListener('cancel',e=>{e.preventDefault();if(line<0)(info.hidden?close():showInfo(false));});
  el.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||!(viewport.contains(e.target)||door.contains(e.target))||!info.hidden)return;
   (door.contains(e.target)?door:viewport).setPointerCapture?.(e.pointerId);

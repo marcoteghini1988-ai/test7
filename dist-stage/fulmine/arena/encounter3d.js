@@ -62294,7 +62294,7 @@ var MeshoptDecoder = (function () {
 
 // Matches the orbit projector's eye/altitude/vanishing point.
 // Both authored meshes stand inside those floor coordinates, not screen anchors.
-const floorDepth={soreno:-0.79,voltillery:-0.75};
+const floorDepth={soreno:-0.62,voltillery:-0.75};
 const source=(base,file)=>new URL(file,base).href;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function makeEncounter(canvas,base,signal){
@@ -62324,7 +62324,7 @@ async function makeEncounter(canvas,base,signal){
  let mixers=[];
  try{
   const results=await Promise.all([
-   ['soreno.glb',-.145,0,floorDepth.soreno,.171,.29,false],
+   ['soreno.glb',-.197,0,floorDepth.soreno,.174,.18,false],
    ['voltillery.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
   ].map(async ([file,x,y,z,height,angle,hover])=>{
    const gltf=await loader.loadAsync(source(base,file));
@@ -62337,7 +62337,13 @@ async function makeEncounter(canvas,base,signal){
    root.position.set(x,y,z);root.rotation.y=angle;aligned.scale.setScalar(scale);
    const offset=new Group();offset.position.set(-center.x,-bounds.min.y,-center.z);offset.add(sceneRoot);
    aligned.add(offset);root.add(aligned);
-   sceneRoot.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true;obj.frustumCulled=false;}});
+   sceneRoot.traverse(obj=>{
+    if(!obj.isMesh)return;
+    obj.castShadow=true;obj.receiveShadow=true;obj.frustumCulled=false;
+    if(!hover)for(const m of Array.isArray(obj.material)?obj.material:[obj.material]){
+     if(m?.emissive&&m.map){m.emissive.set('#fff3dc');m.emissiveMap=m.map;m.emissiveIntensity=.33;}
+    }
+   });
    const clip=gltf.animations.find(a=>/^(idle|voltillery)/i.test(a.name));
    const mixer=clip?new AnimationMixer(sceneRoot):null;
    if(mixer)mixer.clipAction(clip).play();
@@ -62390,7 +62396,14 @@ async function makeEncounter(canvas,base,signal){
   for(const e of mixers)e.mixer?.stopAllAction();
   disposeAsset(scene);key.shadow.dispose();renderer?.dispose();
  }
- return Object.freeze({resize,visible,dispose});
+ function bossTarget(width,height){
+  const root=mixers[0]?.root;if(!root||disposed)return null;
+  const px=(dy)=>new Vector3(root.position.x,dy,root.position.z).project(camera);
+  const head=px(.174),feet=px(0);
+  const marginHeight=Math.max(44,Math.abs(head.y-feet.y)*height/2+12);
+  return {x:(head.x+1)*width/2,y:(2-head.y-feet.y)*height/4,width:44,height:marginHeight};
+ }
+ return Object.freeze({resize,visible,dispose,bossTarget});
 }
 function disposeAsset(root){
  const geometries=new Set(),materials=new Set(),textures=new Set();

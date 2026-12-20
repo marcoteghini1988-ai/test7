@@ -204,7 +204,8 @@ function entraArenaFulmine(){
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
    progress:()=>({crossCity:false,tryout:false,dialogueTour:true,won:0,bossDefeated:dialoghi.after()||vol.snapshot()?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:[]}),
-   challenge:()=>{},onClose:()=>{scegli('arena');jade.focus();}
+   challenge:()=>{},onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
+   onClose:()=>{scegli('arena');jade.focus();}
   });
  }
  const progress=()=>({
