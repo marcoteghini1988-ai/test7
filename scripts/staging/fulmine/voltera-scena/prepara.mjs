@@ -63,7 +63,7 @@ one('<header><small>Campagna 2040{official?\'\':\' · Collaudo\'}</small><h2 id=
     ['Crediti normali',inVoltera?(voltera?number(voltera.normal)+' / '+number(voltera.normalCapacity):'—'):amount(globals?.credits)],
     ['Materiali da costruzione',amount(globals?.buildingMaterials)],
     ['Minerale',amount(globals?.minerals)],
-    ['Prismi',inVoltera?(voltera?number(voltera.prisms):'—'):amount(globals?.prisms)],
+    ['Prismi',inVoltera?(voltera?(voltera.unlimitedPrisms?'∞':number(voltera.prisms)):'—'):amount(globals?.prisms)],
     ['Riparazioni',number(globals?.repair?.units)+' / '+number(globals?.repairCap)],
    ].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
   </li></ol>`);
