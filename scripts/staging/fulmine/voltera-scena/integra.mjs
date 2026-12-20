@@ -41,6 +41,7 @@ export function patchDialog(src,icon){
 }
 `+src.slice(guardEnd);
  src=one(src,"speak({name:guide,text:lines[id].guide,title:'Prima visita'","speak({name:id==='recupero'?roster[lines[id].i][0]:guide,i:id==='recupero'?lines[id].i:undefined,text:lines[id].guide,title:'Prima visita'");
+ src=one(src," const opened=open();\n if(seen['room:'+id]"," const opened=open();\n if(id==='torre')return opened; // The ground-floor keeper opens with his own vignette.\n if(seen['room:'+id]");
  const duelStart=src.indexOf('function talk(i){');
  const duelEnd=src.indexOf('function deny(id){',duelStart);
  if(duelStart<0||duelEnd<0)throw Error('Manca il dialogo degli incontri.');
