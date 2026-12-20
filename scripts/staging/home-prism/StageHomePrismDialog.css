@@ -1,0 +1,4 @@
+.market-prism-confirm{box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:min(92vw,380px);padding:19px;border:1px solid #ac925c;border-radius:12px;background:#102725;color:#fff4d7;box-shadow:0 12px 50px #000b}
+.market-prism-confirm::backdrop{background:#0315129c}
+.market-prism-confirm b{font-size:1.13rem}.market-prism-confirm p{font-weight:700;margin:.7rem 0 .4rem}.market-prism-confirm small{display:block;color:#dddec1;line-height:1.42}
+.market-prism-confirm footer{display:flex;justify-content:end;gap:8px;margin-top:14px}.market-prism-confirm button{min-height:44px}.market-prism-confirm button:focus-visible{outline:2px solid #dfb958;outline-offset:3px}
