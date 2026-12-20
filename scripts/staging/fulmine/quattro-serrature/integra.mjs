@@ -70,6 +70,7 @@ export function patchLockRoom(s){
  s=one(s,"spec.index===1?'Sette carte ricevute.","spec.index===2?'Sette carte ricevute.");
  s=one(s,"if(spec.index===1)revealFoil(render);else render();","if(spec.index===2)revealFoil(render);else render();");
  s=one(s,"if(spec.index===1)revealFoil();else void receive();","if(spec.index===2)revealFoil();else void receive();");
+ s=one(s,"panel.append(full,done);plate.append(panel);inspect=","panel.append(full,done);el.append(panel);inspect=");
  s=one(s,"  set('inizio');choose(false);\n  return {spec,world,piece,hideInspect",`  set('inizio');choose(false);
   if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');piece.hidden=true;seat.disabled=chest.disabled=true;chest.setAttribute('aria-label','Baule già aperto');}
   else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
@@ -107,5 +108,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const css=join(out,'fulmine','decisioni','scene.css');
  await writeFile(css,(await readFile(css,'utf8'))+'\n.fd-special-key{display:block;width:auto;height:clamp(54px,9dvh,92px);margin:7px auto;object-fit:contain}\n.fd-room>.fd-panel{z-index:25}.fd-room:has(.fd-panel:not([hidden])) [data-resident=decisioni] .vt-resident-sprite{pointer-events:none}\n');
  const keysCss=join(out,'fulmine','frammento','scene.css');
- await writeFile(keysCss,(await readFile(keysCss,'utf8'))+'\n.f1-room:has(.f1-unbox,.f1-sample,.f1-resources,.f1-inspect) .vt-resident-sprite{pointer-events:none}\n');
+ await writeFile(keysCss,(await readFile(keysCss,'utf8'))+'\n.f1-room:has(.f1-unbox,.f1-sample,.f1-resources,.f1-inspect) .vt-resident-sprite{pointer-events:none}\n.f1-room>.f1-inspect{box-sizing:border-box;z-index:60;padding:clamp(18px,4dvh,42px) clamp(18px,5vw,36px) clamp(18px,5dvh,50px);overflow:hidden}\n.f1-room>.f1-inspect img{max-width:min(390px,100%);min-width:0}\n');
 }
