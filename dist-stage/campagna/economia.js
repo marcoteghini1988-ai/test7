@@ -458,6 +458,19 @@ function createVoltera(options={}){
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
+   prismiLuceClaimed(id){return isLuce&&read().stageLucePrismiClaims?.[id]===true;},
+   creditLucePrismi(id){
+    if(!isLuce||!storage||!['sinistra','destra'].includes(id))return null;
+    const s=read(), claims=s.stageLucePrismiClaims||{};
+    if(claims[id]===true)return {ok:true,already:true};
+    let locks;
+    try{locks=JSON.parse(storage.getItem('eclissi.collaudo.luce.prismi-locks.v1')||'{}');}
+    catch{return null;}
+    if(locks?.[id]!=='comune'||(id==='destra'&&!s.level))return null;
+    const credits=id==='sinistra'?100:30,energy=id==='destra'?30:0;
+    return write({...s,credits:s.credits+credits,energy:s.energy+energy,stageLucePrismiClaims:{...claims,[id]:true},revision:s.revision+1})
+      ?{ok:true,already:false}:null;
+   },
    isStageArenaRestored(){return read().stageArenaRestored===true;},
    restoreStageArena(){
     if(!storage)return false;

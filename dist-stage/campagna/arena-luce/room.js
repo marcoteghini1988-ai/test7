@@ -4,9 +4,9 @@ if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
 const plans=[
  {id:'boss',tier:'Boss',name:'Vamor Vemarquil',note:'Macchina Madre Eclisse Reale · Sacrificatore degli Scarti',action:'Sfida il boss'},
- {id:1,tier:'Facile',name:'Ingresso occidentale',note:'Settore 1 · Luce',action:'Inizia la rivincita'},
- {id:5,tier:'Media',name:'Ingresso centrale',note:'Settore 5 · Luce',action:'Inizia la rivincita'},
- {id:9,tier:'Difficile',name:'Ingresso orientale',note:'Settore 9 · Luce',action:'Inizia la rivincita'},
+ {id:1,tier:'Facile',name:'Juqelvessa',note:'Ingresso occidentale · Luce',action:'Inizia la rivincita'},
+ {id:5,tier:'Media',name:'Lirena Vessalun',note:'Ingresso centrale · Luce',action:'Inizia la rivincita'},
+ {id:9,tier:'Difficile',name:'Ufficiale del reattore',note:'Ingresso orientale · Luce',action:'Inizia la rivincita'},
 ];
 let dialog=null;
 const create=(name,cls,value)=>{const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;};
@@ -78,7 +78,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
  const bossTap=button('fa-boss-hit','Parla con Vamor Vemarquil');bossTap.hidden=true;el.append(bossTap);
  const speech=create('section','fa-speech');speech.hidden=true;speech.setAttribute('aria-label','Dialogo con Vamor Vemarquil');
- const portrait=create('img','fa-speech-portrait');portrait.alt='';portrait.hidden=true;
+ const portrait=create('img','fa-speech-portrait');portrait.alt='';portrait.src=new URL('vamor-portrait.webp',base).href;
  const textBox=create('div','fa-speech-copy');
  const quote=create('p','fa-quote');quote.setAttribute('aria-live','polite');
  const next=button('fa-speech-next jade-key','Continua','Continua');
@@ -150,11 +150,11 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   paint?.(wrap(point,plans.length));
   const size=Math.max(h*.59,w*.41)/531;
   rest.style.left=w*.5+(268-360)*size+'px';
-  rest.style.top=h*0.316+(433-900*0.316)*size+'px';
+  rest.style.top=h*.215+(433-900*.316)*size+'px';
   rest.style.width=233*size+'px';
   figures?.resize(w,h,ratio);
   rest.hidden=!!figures&&actors.dataset.rendered==='true';
-  const target=figures?.bossTarget(w,h)||{x:w*.5+(288.3514-360)*size,y:h*0.316+(510.9842-900*0.316)*size,width:44,height:Math.max(44,63.2836*size+12)};
+  const target=figures?.bossTarget(w,h)||{x:w*.5+(288.3514-360)*size,y:h*.215+(510.9842-900*.316)*size,width:44,height:Math.max(44,63.2836*size+12)};
   if(target){
    bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
    bossTap.style.width=target.width+'px';bossTap.style.height=target.height+'px';
@@ -214,9 +214,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   door.disabled=!can&&!canTry;
   plate.textContent=rotating?p.tier:'';
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
-  opponent.textContent=f==='rovina'?'Arena da ricostruire':rotating?'Sfida '+p.tier.toLowerCase():p.name;
+  opponent.textContent=f==='rovina'?'Arena da ricostruire':rotating?p.tier+' · '+p.name:p.name;
   detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
-  if(rotating)detail.textContent='Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce';
+  if(rotating)detail.textContent=p.note+' · Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=rotating?'Entra':p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;

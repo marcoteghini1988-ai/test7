@@ -1,0 +1,156 @@
+.lsc-room[open]{
+ position:fixed;inset:0 auto auto 0;
+ box-sizing:border-box;width:100%;height:100%;height:100dvh;
+ max-width:none;max-height:none;margin:0;padding:0;border:0;
+ background:#161b1c;overflow:hidden;isolation:isolate;overscroll-behavior:contain;
+}
+.lsc-room::backdrop{background:#161b1c}
+.lsc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 59%;pointer-events:none;user-select:none}
+/* Casetta e finitura dei comandi Home, come gli altri interni di Fulmine. */
+.lsc-room .lsc-exit{
+ position:absolute;display:grid;place-items:center;top:max(8px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));
+ width:46px;height:46px;box-sizing:border-box;border-radius:50%;margin:0;padding:0;color:#ffe4ad;border:1px solid #d0af73;
+ background:#101b20ce;box-shadow:0 2px 5px #0006;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.lsc-exit svg{width:29px;height:29px;pointer-events:none}
+.lsc-exit:focus-visible{outline:2px solid #ffe6aa;outline-offset:3px}
+.lsc-room [hidden]{display:none!important}
+.lsc-world{position:absolute;isolation:isolate}
+.lsc-art{object-fit:fill}
+.lsc-title,.lsc-status,.lsc-footer,.lsc-panel{position:absolute;z-index:3;left:50%;transform:translateX(-50%);text-align:center;color:#fff4d7}
+.lsc-title{top:max(22px,env(safe-area-inset-top));width:min(78%,540px);pointer-events:none;text-shadow:0 2px 6px #05080c,0 1px 2px #05080c}
+.lsc-title h2,.lsc-title p,.lsc-panel h3,.lsc-panel p{margin:0}
+.lsc-title h2{font:750 clamp(22px,5.5vw,36px)/1.16 Georgia,serif;margin-top:3px}
+.lsc-kicker,.lsc-count,.lsc-letter{font:700 12px/1.26 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 2px 4px #05080c,0 1px 2px #05080c}
+.lsc-room .lsc-exit{z-index:6}
+.lsc-status{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.lsc-footer{bottom:max(28px,calc(env(safe-area-inset-bottom) + 13px));width:min(88%,410px);display:flex;align-items:center;flex-direction:column;gap:7px}
+.lsc-room button{font-family:Georgia,serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+.lsc-room button:focus-visible{outline:2px solid #ffe6aa;outline-offset:3px}
+.lsc-room button:disabled{opacity:.55;cursor:default}
+.lsc-action{border:1px solid #deb77a;border-radius:26px;padding:8px 18px;min-height:44px;background:linear-gradient(180deg,#11696b,#103940 60%,#08272d);box-shadow:0 0 0 2px #1f2221,inset 0 0 0 1px #ebce9150,0 5px 12px #08080b80;color:#fff4d7;font-weight:750;font-size:clamp(14px,3.8vw,16px);text-shadow:0 1px 2px #041e24}
+.lsc-quiet,.lsc-reset{background:#161b1ccf;border:1px solid #e6ca8544;border-radius:16px;padding:5px 13px;min-height:35px;font-size:13px;color:#ffedc3}
+.lsc-panel{z-index:5;top:clamp(110px,25%,260px);width:min(82%,386px);box-sizing:border-box;padding:16px 14px;display:grid;justify-items:center;gap:12px;background:#131d20f5;border:1px solid #bc955e;border-radius:14px;box-shadow:0 12px 40px #0009,inset 0 0 0 2px #e6c68816}
+.lsc-panel h3{font:750 clamp(17px,5.1vw,25px)/1.15 Georgia,serif;color:#fff1cf}
+.lsc-panel p{font:500 14px/1.35 system-ui,sans-serif;color:#f0e2c6}
+.lsc-panel .lsc-footnote{font-size:11px;color:#c5b794}
+.lsc-panel .lsc-error{font-size:12px;color:#ffbfa2}
+.lsc-error:empty{display:none}
+.lsc-chest,.lsc-hatch{position:absolute;background:transparent;color:#ffe9b3;border:0;padding:0;text-shadow:0 1px 3px #000;display:grid;place-items:center;isolation:isolate}
+.lsc-seam{position:absolute;left:10%;right:10%;top:43%;height:2px;border-radius:50%;opacity:0;background:#ffe8a6;box-shadow:0 0 8px #f6a740;pointer-events:none;transition:opacity .32s}
+.lsc-chest[data-state=open] .lsc-seam{opacity:.78}
+.lsc-letter{position:absolute;top:53%;left:50%;transform:translateX(-50%);font-size:clamp(15px,4vw,25px);color:#e2caa3;opacity:.82}
+.lsc-chest[data-state=next] .lsc-letter{color:#fff3c9}
+.lsc-chest[data-state=open] .lsc-letter{color:#ffe7a4;opacity:1;text-shadow:0 0 9px #f6a740,0 2px 3px #111}
+.lsc-chest[data-pulse] .lsc-letter{animation:lsc-letter-in .62s cubic-bezier(.15,.83,.3,1)}
+@keyframes lsc-letter-in{from{transform:translate(-50%,42%);opacity:.2}to{transform:translate(-50%,0);opacity:1}}
+.lsc-hatch-mark{position:relative;font-size:clamp(11px,3vw,16px);font-weight:bold;text-shadow:0 2px 3px #000,0 0 10px #000}
+.lsc-hatch[data-state=ready] .lsc-hatch-mark{top:-66%;color:#fff1c8}
+.lsc-hatch[data-state=open]::before,.lsc-hatch[data-state=open]::after{content:'';position:absolute;inset:0;pointer-events:none}
+.lsc-hatch[data-state=open]::before{background:#10181a;box-shadow:inset 0 0 10px #000;clip-path:polygon(5% 12%,72% 12%,96% 87%,12% 87%)}
+.lsc-hatch[data-state=open]::after{z-index:-1;background:url('./stanza.webp') 80.18% 61.16%/423.14% 2021.05% no-repeat;clip-path:polygon(0 5%,72% 5%,96% 84%,12% 89%);transform-origin:center top;transform:translateY(-76%) skewX(-5deg);animation:lsc-hatch-shift .55s both}
+.lsc-hatch[data-state=open] .lsc-hatch-mark{color:#ffe5a7}
+@keyframes lsc-hatch-shift{from{transform:none}to{transform:translateY(-76%) skewX(-5deg)}}
+.lsc-keys{display:flex;gap:10px}
+.lsc-key{min-width:44px;padding:5px 10px}
+.lsc-lock-slots{font:750 22px/1 Georgia,serif;letter-spacing:.23em;color:#ffe1a0}
+.lsc-coin-layer{position:absolute;z-index:2;pointer-events:none;display:grid;place-items:center;overflow:visible}
+.lsc-coin{opacity:0;display:grid;place-items:center;background:radial-gradient(circle at 35% 22%,#fff2bb,#c1843b 52%,#6b4522);border:1px solid #fbe0ad;border-radius:50%;width:24px;height:24px;color:#693f23;box-shadow:0 1px 5px #4e291c;pointer-events:none}
+.lsc-drop .lsc-coin{animation:lsc-fall .6s cubic-bezier(.46,.13,.62,.97) both}
+@keyframes lsc-fall{0%{opacity:0;transform:translateY(-100px) rotateY(0)}20%{opacity:1}78%{opacity:1;transform:translateY(-4px) rotateY(385deg)}100%{opacity:0;transform:translateY(12px) scale(.5)}}
+@media(max-height:570px){.lsc-title{top:8px}.lsc-panel{top:15%;gap:6px;padding:8px 12px}.lsc-footer{bottom:8px}}
+@media(prefers-reduced-motion:reduce){.lsc-room *, .lsc-room *::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+.lsc-status[data-toast]{top:16%;width:max-content;max-width:76%;height:auto;margin:0;padding:7px 12px;clip-path:none;white-space:normal;background:#172229ef;border:1px solid #d6aa6c75;border-radius:20px;font:600 13px/1.3 system-ui,sans-serif}
+.lsc-room[open]{overflow:clip}
+.lsc-room::before{content:'';position:absolute;inset:0;background:#161b1c url('./stanza.webp') center 59%/cover no-repeat;filter:brightness(.44) blur(11px);pointer-events:none}
+/* Move the original painted lids, not generic chest drawings. Each silhouette
+   comes from its own location on the room plate; the box body remains fixed. */
+.lsc-chest[data-chest="0"]{--lid:polygon(0 43%,0 27%,7% 15%,17% 9%,29% 9%,33% 2%,67% 2%,71% 9%,91% 9%,99% 21%,100% 43%);--mouth:polygon(3% 35%,97% 35%,98% 43%,2% 43%);--lift:-30%}
+.lsc-chest[data-chest="1"]{--lid:polygon(0 48%,0 32%,9% 15%,27% 12%,30% 3%,71% 3%,75% 12%,89% 12%,100% 29%,100% 48%);--mouth:polygon(2% 35%,98% 35%,99% 48%,1% 48%);--lift:-31%}
+.lsc-chest[data-chest="2"]{--lid:polygon(6% 25%,9% 11%,19% 10%,24% 4%,40% 1%,67% 1%,81% 5%,81% 12%,93% 15%,97% 25%);--mouth:polygon(7% 17%,94% 17%,97% 25%,6% 25%);--lift:-18%}
+.lsc-chest[data-state=open]::before,.lsc-chest[data-state=open]::after{content:'';position:absolute;inset:0;pointer-events:none}
+.lsc-chest[data-state=open]::before{clip-path:var(--mouth);background:linear-gradient(#1b2225 5%,#463728 65%,#ad7230 100%)}
+.lsc-chest[data-state=open]::after{clip-path:var(--lid);background:url('./stanza.webp') var(--photo-x) var(--photo-y)/var(--photo-w) var(--photo-h) no-repeat;transform:translateY(var(--lift)) scaleY(.72);animation:lsc-lift .43s cubic-bezier(.15,.83,.3,1) both}
+@keyframes lsc-lift{from{transform:none}to{transform:translateY(var(--lift)) scaleY(.72)}}
+.lsc-chest[data-state=open]::before{clip-path:var(--lid);background:linear-gradient(180deg,#1d1814 4%,#211911 34%,#402a1c 61%,#80532c 95%);opacity:.97}
+
+.lsc-special-key{display:block;width:auto;height:clamp(54px,9dvh,92px);margin:7px auto;object-fit:contain}
+.lsc-room>.lsc-panel{z-index:25}.lsc-room:has(.lsc-panel:not([hidden])) [data-resident=decisioni] .vt-resident-sprite{pointer-events:none}
+
+.lsc-hatch .lsc-mounted-lock{position:absolute;left:55%;top:46%;width:32%;min-width:28px;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg) scaleY(.74);pointer-events:none;filter:drop-shadow(3px 4px 2px #110805e6);z-index:2}
+.lsc-hatch .lsc-lock-mount,.lsc-hatch .lsc-lock-shackle,.lsc-hatch .lsc-lock-body,.lsc-lock-close img{position:absolute;display:block;object-fit:contain;pointer-events:none}
+.lsc-hatch .lsc-lock-mount{width:63%;left:18%;top:4%}
+.lsc-hatch .lsc-lock-shackle{width:54%;left:25%;top:12%;height:50%}
+.lsc-hatch .lsc-lock-body{width:86%;left:7%;top:34%;height:64%}
+.lsc-hatch[data-state=open] .lsc-mounted-lock{display:none}
+.lsc-hatch .lsc-hatch-mark{position:relative;z-index:3;font-size:clamp(10px,2.4vw,14px)}
+.lsc-panel[data-view=lock]{top:max(56px,calc((100dvh - 350px)/2));width:min(90%,420px);gap:5px}
+.lsc-panel[data-view=lock]:has(.lsc-lock-close[data-cleared=true]){opacity:0;pointer-events:none;transition:opacity .15s ease}
+.lsc-lock-close{display:block;position:relative;isolation:isolate;width:min(100%,312px);aspect-ratio:1.55;container-type:inline-size}
+.lsc-lock-close .lsc-lock-body{inset:30% 0 0;width:100%;height:70%;object-fit:fill;filter:drop-shadow(0 10px 12px #0008)}
+.lsc-lock-close .lsc-lock-shackle{width:52%;height:55%;left:24%;top:-2%;z-index:-1;transform-origin:74% 89%}
+.lsc-lock-close .lsc-lock-mount{display:none}
+.lsc-lock-wheels{position:absolute;inset:61% 15% 23%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11%;align-items:center}
+.lsc-lock-col{position:relative;width:100%;height:100%}
+.lsc-letter-wheel{display:grid;grid-template-rows:1fr 1.15fr 1fr;width:100%;height:100%;box-sizing:border-box;overflow:hidden;text-align:center;border-radius:4px;background:linear-gradient(#050606,#422f20 50%,#060909);border:1px solid #5b442a;box-shadow:inset 0 1px 5px #000;color:#ffe9bc;touch-action:none;cursor:ns-resize;user-select:none;line-height:1;font-family:Georgia,serif}
+.lsc-wheel-strip{display:grid;width:100%;height:100%;grid-template-rows:1fr 1.15fr 1fr;pointer-events:none;will-change:transform}
+.lsc-wheel-strip>*{display:grid;place-items:center}
+.lsc-glyph-edge{opacity:.48;font-size:clamp(8px,4cqw,14px)}
+.lsc-glyph-center{font-size:clamp(16px,8cqw,30px);box-shadow:0 1px #e1bf7144,0 -1px #e1bf7144}
+.lsc-wheel-step{position:absolute;left:50%;transform:translateX(-50%);width:100%;min-width:30px;min-height:25px;padding:0;border:0;border-radius:2px;color:#ffe8b0;background:#211911d9;font-size:17px;cursor:pointer;line-height:1}
+.lsc-wheel-step:first-child{bottom:100%}.lsc-wheel-step:last-child{top:100%}
+.lsc-letter-wheel:focus-visible,.lsc-wheel-step:focus-visible{outline:2px solid #ffeab5;outline-offset:1px}
+.lsc-lock-close[data-unlocked=true] .lsc-lock-shackle,.lsc-mounted-lock[data-unlocked=true] .lsc-lock-shackle{animation:lsc-lock-free .48s cubic-bezier(.27,.75,.32,1) both}
+.lsc-lock-close[data-unlocked=true] .lsc-lock-body,.lsc-lock-close[data-unlocked=true] .lsc-lock-wheels,.lsc-mounted-lock[data-unlocked=true] .lsc-lock-body{animation:lsc-lock-settle .49s ease both}
+@keyframes lsc-lock-free{to{transform:translate(-7%,-28%) rotate(-20deg)}}
+@keyframes lsc-lock-settle{to{transform:translate(1%,7%) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.lsc-lock-close *,.lsc-mounted-lock *{animation:none!important;transition:none!important}}
+.lsc-lock-wheels{grid-template-rows:minmax(0,1fr)}
+.lsc-lock-col,.lsc-letter-wheel,.lsc-wheel-strip{min-height:0}
+.lsc-wheel-strip{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+.lsc-wheel-strip>*{min-height:0}
+
+:root body dialog.lsc-room[open] button.lsc-exit:not([hidden]){
+ top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px))!important;left:max(9px,env(safe-area-inset-left,0px))!important;bottom:auto!important
+}
+:root body dialog.lsc-room[open] .lsc-title{
+ top:max(calc(var(--stage-control-offset, 0px) + 7px), calc(env(safe-area-inset-top,0px) + 7px));min-height:46px;display:grid;align-content:center;
+ width:min(calc(100% - 115px),520px)
+}
+:root body dialog.lsc-room .lsc-title h2{
+ margin:0;font:700 clamp(15px,4.2vw,24px)/1.16 Georgia,serif
+}
+
+.lsc-room[open],.lsc-room::backdrop{background:#272523}
+.lsc-room::before{filter:brightness(.7) blur(11px)}
+.lsc-room .lsc-footer{gap:6px;bottom:max(15px,env(safe-area-inset-bottom))}
+.lsc-profile-start{color:#fff4d7}
+.lsc-count{color:#fff0d0;text-shadow:0 2px 6px #282116,0 1px 3px #20160a}
+.lsc-room .lsc-title{z-index:6}
+.lsc-room .lsc-panel{
+ top:max(calc(var(--stage-control-offset,0px) + 60px),25%);
+ max-height:calc(95dvh - max(calc(var(--stage-control-offset,0px) + 60px),25dvh));
+ overflow-y:auto;overscroll-behavior:contain;
+}
+.lsc-room .lsc-panel[data-view=lock]{
+ top:max(calc(var(--stage-control-offset,0px) + 52px),calc((100dvh - 350px)/2));
+}
+.lsc-panel[data-view=profile]{gap:9px}
+.lsc-answer{width:100%;font-weight:600;line-height:1.2}
+.lsc-card-art{display:block;width:auto;max-width:100%;height:min(32dvh,230px);object-fit:contain}
+.lsc-display{position:absolute;background:transparent;border:0;border-radius:35% 35% 2px 2px;box-shadow:none;padding:0;pointer-events:none}
+.lsc-display[data-lit=true]{
+ pointer-events:auto;background:linear-gradient(to bottom,#fff3bd60,#fff3ae00 85%);
+ box-shadow:inset 0 0 22px #fff4bcbb,0 0 16px #f7d678aa;
+}
+.lsc-custode-hit{position:absolute;background:transparent;border:0;border-radius:20px;touch-action:manipulation}
+.lsc-room:has(.lsc-panel:not([hidden])) .lsc-custode-hit{pointer-events:none}
+.lsc-art{mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.lsc-chest[data-chest="0"],.lsc-chest[data-chest="1"],.lsc-chest[data-chest="2"]{
+ --lid:polygon(0 41%,1% 27%,7% 7%,13% 2%,91% 2%,97% 12%,100% 39%,100% 46%,0 46%);
+ --mouth:polygon(2% 36%,98% 36%,100% 46%,0 46%);
+ --lift:-27%;
+}
+.lsc-chest .lsc-letter{top:48%}
+.lsc-hatch[data-state=open]::after{background-position:84.23% 45.0%;background-size:363.12% 2021.05%}
+.lsc-hatch[data-state=open]::before,.lsc-hatch[data-state=open]::after{clip-path:polygon(1% 3%,74% 3%,99% 98%,11% 98%)}

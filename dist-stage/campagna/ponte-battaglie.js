@@ -15,6 +15,7 @@
    status={
     available:Array.isArray(source.available)?[...new Set(source.available.filter(valid))]:[],
     won:Array.isArray(source.won)?[...new Set(source.won.filter(valid))]:[],
+    stars:Object.fromEntries(Object.entries(source.stars||{}).filter(([id,n])=>valid(Number(id))&&Number.isInteger(n)&&n>=0&&n<=3)),
     bossAvailable:source.bossAvailable===true,bossDefeated:source.bossDefeated===true,bossPending:source.bossPending===true
    };
    render(status);

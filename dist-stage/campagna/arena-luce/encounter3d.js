@@ -62359,7 +62359,7 @@ async function makeEncounter(canvas,base,signal){
   const focal=Math.max(height*.59,width*.41);
   camera.aspect=width/height;
   camera.fov=2*Math.atan(height/(2*focal))*180/Math.PI;
-  camera.setViewOffset(width,height,0,height*.184,width,height);
+  camera.setViewOffset(width,height,0,height*.285,width,height);
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(1.6,ratio));
   renderer.setSize(width,height,false);

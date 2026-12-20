@@ -615,8 +615,8 @@
     },
     {
       "id": "locks",
-      "name": "Camera dei Tre Prismi",
-      "description": "Tre serrature proteggono la volta scavata nel calcare.",
+      "name": "Camera dei Quattro Prismi",
+      "description": "Quattro specchi custodiscono un premio ciascuno. Tre accettano lo stesso prisma, il quarto ha un incavo speciale.",
       "art": "art/forgia-luce-locks-ruin.webp",
       "restoredArt": "art/forgia-luce-locks-restored.webp",
       "x": 78.7931,
@@ -669,8 +669,8 @@
     },
     {
       "id": "salvage",
-      "name": "Cantiere degli Specchi",
-      "description": "La gru riporta a terra le lastre per il deposito del villaggio.",
+      "name": "Sala delle Scelte",
+      "description": "Una custode, tre teche e una botola chiusa. Qui si trova il prisma speciale.",
       "art": "art/forgia-luce-salvage-ruin.webp",
       "restoredArt": "art/forgia-luce-salvage-restored.webp",
       "x": 81.8966,

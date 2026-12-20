@@ -1,0 +1,444 @@
+(() => {
+'use strict';
+if(window.__eclissiStageStorage!==true||new URLSearchParams(location.search).get('c')!=='luce')return;
+const base=new URL('./',document.currentScript.src), root=document.querySelector('#app');
+const fxNames=['incastro','scarica','pavimento','pedana','baule'];
+const cityAudio=on=>{if(on)root.dataset.salaFrammento='aperta';else delete root.dataset.salaFrammento;root.dispatchEvent(new Event('luce:presenza'));};
+const ref=name=>new URL(name,base).href;
+const publicArt=p=>new URL('../../assets/'+p,base).href;
+const chamberSpecs=Object.freeze([
+ {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
+ {id:'centro',label:'Sala centrale',index:0,prefix:''},
+ {id:'destra',label:'Sala delle riserve della Centrale',index:1,prefix:'des-'},
+ {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50,.285,.072]}},
+]);
+const geometry={
+ piece:[.50,.835,.084],socket:[.50,.285,.092],seated:[.50,.285,.070],pit:[.50,.775,.535,.096],
+ lift:[.50,.778,.33],chest:[.50,.757,.235],display:[.50,.58,.67],
+};
+const mapRoom=(s,n)=>n==='sala'?'./sala-prismi.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
+const preload=new Map(), sampleBytes=new Map();
+for(const room of chamberSpecs)for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
+ const id=mapRoom(room,name);if(preload.has(id))continue;
+ const im=new Image();im.decoding='async';im.src=ref(id);preload.set(id,im);
+}
+const download=name=>{
+ if(!sampleBytes.has(name))sampleBytes.set(name,fetch(ref('../../fulmine/frammento/'+name+'.ogg')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
+ return sampleBytes.get(name);
+};
+const foleyAllowed=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return true;}};
+const create=(name,cls)=>Object.assign(document.createElement(name),{className:cls});
+const label=(el,text)=>{el.setAttribute('aria-label',text);return el;};
+const makeButton=(cls,text)=>{const b=label(create('button',cls),text);b.type='button';return b;};
+const img=(src,cls)=>Object.assign(create('img',cls),{src,alt:'',decoding:'async',draggable:false});
+const raster=(room,name,cls)=>img(ref(mapRoom(room,name)),cls);
+const pct=x=>(x*100).toFixed(4)+'%';
+function position(node,[x,y,w,h]){
+ node.style.setProperty('--x',pct(x));node.style.setProperty('--y',pct(y));
+ if(w)node.style.setProperty('--w',pct(w));if(h)node.style.setProperty('--h',pct(h));
+}
+const doorSvg='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
+const arrowSvg=dir=>'<svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24"><path d="'+(dir<0?'M12 3L4 12l8 9':'M4 3l8 9-8 9')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function attachRoomHud(dialog,room){
+ let pending=0,target,hud,closed=false;
+ const offsets=[],viewports=[],watchers=[];
+ const refresh=()=>{
+  if(closed||!target||!hud)return;
+  const offset=offsets.reduce((sum,frame)=>sum+frame.getBoundingClientRect().top+frame.clientTop,0);
+  const localTop=dialog.getBoundingClientRect().top;
+  const safe=Math.max(0,Math.ceil(hud.getBoundingClientRect().bottom-offset-localTop));
+  dialog.style.setProperty('--stanza-bordo-hud',safe+'px');
+ };
+ const wake=()=>{
+  refresh();
+  window.cancelAnimationFrame(pending);
+  pending=window.requestAnimationFrame(refresh);
+ };
+ try{
+  for(let scope=window,depth=0;scope!==scope.parent&&depth<6;scope=scope.parent,depth++){
+   const frame=scope.frameElement;
+   if(!frame)break;
+   offsets.push(frame);
+   const upper=frame.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+   if(upper){hud=upper;target=frame;break;}
+  }
+  if(target&&hud){
+   target.dataset.internoImmersivo=room;
+   for(const v of [window,...offsets.map(f=>f.ownerDocument.defaultView)]){
+    viewports.push(v);v.addEventListener('resize',wake);v.visualViewport?.addEventListener('resize',wake);
+   }
+   const size=new ResizeObserver(wake);for(const node of [hud,dialog,...offsets])size.observe(node);
+   watchers.push(size);
+   const layout=new MutationObserver(wake);
+   if(target.parentElement)layout.observe(target.parentElement,{attributes:true,attributeFilter:['data-inside','style','hidden']});
+   watchers.push(layout);
+   wake();
+  }
+ }catch{}
+ return ()=>{
+  closed=true;window.cancelAnimationFrame(pending);
+  for(const w of watchers)w.disconnect();
+  for(const v of viewports){v.removeEventListener('resize',wake);v.visualViewport?.removeEventListener('resize',wake);}
+  if(target?.dataset.internoImmersivo===room)delete target.dataset.internoImmersivo;
+ };
+}
+let session=null;
+function open(params={}){
+ const {onClose,eco,onUpdate,preview=false,switchPreview}=params;
+ const centralOnline=preview?()=>true:params.centralOnline;
+ const mockKeys=new Set();
+ const mockClaims=new Set();
+ const wallet=params.preview?{
+    commonFragments:()=>3-[...mockKeys].filter(x=>x!=='quarta').length,
+    lockOpen:id=>mockKeys.has(id),
+    openLock(id){mockKeys.add(id);return{ok:true};}
+  }:params.wallet;
+ if(!wallet)return false;
+ const ledger=()=>window.frameElement?.luceRoomPrizes;
+ const ownFragment=i=>i===2?hasFragment():wallet.commonFragments()>0;
+ const hasFragment=()=>{if(preview)return true;try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}};
+ const rewardClaimed=spec=>preview?mockClaims.has(spec.id):spec.index===1?eco.market.prismiLuceClaimed('destra'):
+   spec.index===-1?eco.market.prismiLuceClaimed('sinistra')&&ledger()?.claimed?.(spec.id)===true:
+   ledger()?.claimed?.(spec.id)===true;
+ const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
+  !ownFragment(spec.index)?'Serve un prisma di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
+ const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto prisma dalla botola della Sala delle Scelte.':null;
+ if(session?.isConnected)return false;
+ const el=label(create('dialog','f1-room'),'Camera dei Quattro Prismi');el.dataset.lucePrismi='';
+ const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Prismi';
+ const selectedName=create('p','');heading.append(name,selectedName);el.append(heading);
+ if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’anteprima':'Anteprima ricompense');
+  change.textContent=preview?'Esci dall’anteprima':'Anteprima ricompense';
+  change.onclick=()=>{if(el.dataset.lucePremio)return;el.dataset.lpSwitch='true';el.close();};el.append(change);}
+ if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Anteprima ricompense · nessun premio accreditato';el.append(badge);}
+
+ const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale dei prismi');
+ const steps=chamberSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
+ let liberaHud=()=>{};
+ const canvas=create('div','f1-stage');el.append(canvas);session=el;
+ const status=create('p','f1-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');el.append(status);
+ const exit=makeButton('f1-return eclissi-room-return','Torna in città');exit.title='Torna in città';exit.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';el.append(exit);
+ const arrows=[-1,1].map(n=>{const b=makeButton('f1-nav f1-nav-'+(n<0?'sin':'des'),n<0?'Sala a sinistra':'Sala a destra');b.innerHTML=arrowSvg(n);el.append(b);return {n,b};});
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let actx=null,sources=new Set(),timeouts=new Set(),decoded=new Map(),ended=false,active=0,swipe=null,blocks=0;
+ const localStatus=create('p','lp-status');el.append(localStatus);
+ const announcing=text=>{status.textContent=text;localStatus.textContent=text;};
+ function unlockSound(){
+  if(!foleyAllowed())return;
+  try{
+   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+   if(!actx){actx=new C();for(const name of fxNames)decoded.set(name,download(name).then(b=>b&&!ended?actx.decodeAudioData(b.slice(0)).catch(()=>null):null));}
+   if(actx.state==='suspended')void actx.resume().catch(()=>{});
+  }catch{}
+ }
+ function play(which,name){
+  if(ended||which!==active||!foleyAllowed()||!actx)return;
+  void decoded.get(name)?.then(buf=>{
+   if(ended||which!==active||!buf||actx.state!=='running')return;
+   const source=actx.createBufferSource(), gain=actx.createGain();source.buffer=buf;gain.gain.value=.60;
+   source.connect(gain);gain.connect(actx.destination);sources.add(source);source.addEventListener('ended',()=>sources.delete(source),{once:true});source.start();
+  }).catch(()=>{});
+ }
+ function later(ms,fn){const t=setTimeout(()=>{timeouts.delete(t);if(!ended)fn();},ms);timeouts.add(t);}
+ function roomView(spec){
+  const g={...geometry,...spec.geometry};
+  const world=label(create('section','f1-world'),spec.label),plate=create('div','f1-plate');
+  world.dataset.sala=spec.id;world.style.setProperty('--position',spec.index);
+  world.style.setProperty('--scene','url("'+ref(mapRoom(spec,'sala'))+'")');
+  canvas.append(world);world.append(plate);plate.append(raster(spec,'sala','f1-sala'));
+  const frame=create('div','lp-frame');frame.setAttribute('aria-hidden','true');
+  const reflector=create('div','lp-reflector'),inside=create('div','lp-through');
+  const ghost=spec.index===2?raster(spec,'pacchetto','lp-ghost'):spec.index===0?img(publicArt('deck-backs/neutral_starter.png'),'lp-ghost'):raster(spec,'baule-chiuso','lp-ghost');
+  reflector.append(inside,ghost);
+  for(const name of ['left','right']){
+    const leaf=create('div','lp-leaf lp-'+name);leaf.append(create('i','lp-sheen'));reflector.append(leaf);
+  }
+  frame.append(reflector);plate.append(frame);
+  const crop=create('div','f1-lift-crop lp-prize-surface'),assembly=create('div','f1-assembly');
+  const deck=create('div','f1-lift lp-platform');position(deck,g.lift);assembly.append(deck);crop.append(assembly);plate.append(crop);
+  const chest=makeButton('f1-object f1-baule',spec.index===2?'Prendi il pacchetto da sette carte':spec.index===0?'Prendi la carta':'Apri il baule del riflesso');position(chest,g.chest);chest.disabled=true;
+  chest.append(...(spec.index===2?[raster(spec,'pacchetto','f1-chiuso lp-raised-pack')]:spec.index===0?[img(publicArt('deck-backs/neutral_starter.png'),'f1-chiuso lp-raised-card')]:[raster(spec,'baule-chiuso','f1-chiuso'),raster(spec,'baule-aperto','f1-aperto')]));assembly.append(chest);
+  const seat=makeButton('f1-object f1-alloggio',spec.index===2?'Alloggio del prisma speciale a quattro punte':'Alloggio del prisma comune');position(seat,g.socket);
+  seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
+  const piece=makeButton('f1-object f1-frammento',(spec.index===2?'Prisma speciale a quattro punte':'Prisma Luce comune')+'. Trascina fino all’alloggio o seleziona per collocarlo.');
+  position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(!ownFragment(spec.index))piece.hidden=true;
+  const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
+  const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
+  let state='inizio',held=null,armed=false,blockClickUntil=0,display=null;
+  function set(val,text){state=val;world.dataset.fase=val;if(text&&active===spec.index)announcing(text);}
+  function choose(on){
+   armed=on;piece.setAttribute('aria-pressed',String(on));world.dataset.inMano=String(on);
+   if(active===spec.index)announcing(on?'Prisma selezionato. Tocca l’alloggio sulla parete.':'Porta il prisma nell’incavo dello specchio.');
+  }
+  function seatPiece(){
+   if(state!=='inizio'||active!==spec.index)return;
+   const reason=needs(spec);if(reason){announcing(reason);return;}
+   if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo prisma non è disponibile.');return;}
+   unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
+   set('innesto','Il prisma Luce è nell’alloggio.');play(spec.index,'incastro');
+   const scale=reduced?.52:1;
+   later(235*scale,()=>{set('scarica','Il premio si vede nel riflesso.');play(spec.index,'scarica');});
+   later(1120*scale,()=>{set('apertura','Lo specchio si apre in due.');play(spec.index,'pavimento');});
+   later(1900*scale,()=>{set('salita','Il premio avanza fuori dal riflesso.');play(spec.index,'pedana');});
+   later(2710*scale,()=>{set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.');chest.disabled=false;if(active===spec.index)chest.focus({preventScroll:true});});
+  }
+  const moveAt=e=>{const rect=plate.getBoundingClientRect();return {x:Math.min(.98,Math.max(.02,(e.clientX-rect.left)/rect.width)),y:Math.min(.98,Math.max(.02,(e.clientY-rect.top)/rect.height))};};
+  const matching=p=>Math.hypot((p.x-g.socket[0])/1.16,p.y-g.socket[1])<.077;
+  piece.addEventListener('pointerdown',e=>{
+   if(state!=='inizio'||active!==spec.index||!e.isPrimary||e.button!==0)return;
+   unlockSound();held={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};piece.setPointerCapture(e.pointerId);
+  });
+  piece.addEventListener('pointermove',e=>{
+   if(!held||held.id!==e.pointerId||state!=='inizio')return;
+   if(!held.moved&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<5)return;
+   held.moved=true;world.dataset.drag='true';const p=moveAt(e);
+   position(piece,[p.x,p.y,g.piece[2]]);world.dataset.vicino=String(matching(p));
+  });
+  function drop(e,cancel){
+   if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
+   if(!moved)return;blockClickUntil=performance.now()+360;const p=moveAt(e);
+   if(!cancel&&matching(p)){seatPiece();return;}
+   position(piece,g.piece);choose(false);
+  }
+  piece.addEventListener('pointerup',e=>drop(e,false));
+  for(const name of ['pointercancel','lostpointercapture'])piece.addEventListener(name,e=>drop(e,true));
+  piece.addEventListener('click',e=>{if(state==='inizio'&&(e.detail===0||performance.now()>=blockClickUntil)){unlockSound();choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}});
+  seat.addEventListener('click',()=>{if(state==='inizio'){const clue=needs(spec);if(clue){announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il prisma di Luce.');piece.focus({preventScroll:true});}}});
+  let receiving=false;
+  async function grant(){
+   if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==2)||!wallet.lockOpen(spec.id))return null;
+   receiving=true;el.dataset.lucePremio=spec.id;
+   try{
+    if(preview){
+     const result=await ledger()?.preview?.(spec.id);
+     if(!result?.ok)return {ok:false};
+     mockClaims.add(spec.id);return result;
+    }
+    if(spec.index===1){const r=eco.market.creditLucePrismi('destra');onUpdate?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}
+    const result=await ledger()?.claim(spec.id);
+    if(!result?.ok)return {ok:false};
+    if(spec.index===-1){const credit=eco.market.creditLucePrismi('sinistra');if(!credit?.ok)return{ok:false};onUpdate?.();return {...result,already:result.already&&credit.already,received:{...result.received,central:100}};}
+    return result;
+   }catch{return{ok:false};}
+   finally{receiving=false;delete el.dataset.lucePremio;}
+  }
+  function showRetry(fn){
+   if(ended||world.querySelector('.f1-retry'))return;
+   const retry=makeButton('jade-key f1-retry','Riprova consegna');retry.textContent='Riprova consegna';
+   retry.addEventListener('click',()=>{retry.remove();void fn();});
+   plate.append(retry);if(active===spec.index)retry.focus({preventScroll:true});
+  }
+  let inspect=null;
+  function hideInspect(){
+   if(!inspect)return false;
+   const source=inspect.source;inspect.el.remove();inspect=null;
+   if(active===spec.index&&source.isConnected)source.focus({preventScroll:true});
+   return true;
+  }
+  function showInspect({name,rarity,path},button){
+   hideInspect();
+   const panel=label(create('section','f1-inspect'),'Esamina · '+name);
+   const full=img(path,'f1-inspect-card');full.alt=name+' · '+rarity;
+   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
+   const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
+   panel.addEventListener('click',close);done.addEventListener('click',close);
+   panel.append(full,done);el.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
+  }
+  function playReceiptAgain(r){
+   hideInspect();
+   display?.remove();display=null;
+   // Replays never ask the bridge to credit a second time.
+   const render=()=>showReceipt({...r,already:true});
+   if(spec.index===2)revealFoil(render);else render();
+  }
+  function footer(r){
+   const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
+   replay.textContent='Rivedi premi';
+   replay.addEventListener('click',()=>{play(spec.index,'baule');playReceiptAgain(r);});
+   f.append(replay);return f;
+  }
+  function receiptResources(r){
+   const p=r.received;
+   display=label(create('section','f1-resources'),'Premi del baule');
+   position(display,[.50,.50,.78]);
+   const stack=create('ul','f1-loot');
+   const labels=[
+    ['Crediti Luce',p.central,'central'],
+    ['Energia Luce',p.resource,'resource'],
+    ['Riparazioni',p.repairs,'repair'],
+    ['Crediti normali',p.credits,'normal'],
+   ];
+   for(const [i,[name,n,kind]] of labels.entries()){
+    if(!n)continue;
+    const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
+    li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
+    if(kind==='resource')figure.append(img(new URL('../../fulmine/centrale/modulo-risorsa.webp',base).href,'f1-loot-icon'));
+    if(kind==='central')figure.append(img(new URL('../../fulmine/centrale/modulo-crediti.webp',base).href,'f1-loot-icon'));
+    if(kind==='repair'){
+     // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
+     figure.innerHTML='<svg viewBox="-16 -13 26 26" aria-hidden="true"><defs><linearGradient id="f1-filo-metal" x2=".95" y2=".7"><stop stop-color="#835735"/><stop offset=".23" stop-color="#f8dda0"/><stop offset=".49" stop-color="#b48149"/><stop offset=".7" stop-color="#fff0b0"/><stop offset="1" stop-color="#795031"/></linearGradient><linearGradient id="f1-filo-glass" x2=".2" y2="1"><stop stop-color="#b5ecda"/><stop offset=".42" stop-color="#529f94"/><stop offset=".68" stop-color="#24686a"/><stop offset="1" stop-color="#123335"/></linearGradient></defs><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-5-3v-3z" fill="url(#f1-filo-metal)" stroke="#cead74" stroke-width=".55"/><path d="M-12-5v7m17-7v7M-9 10h11" fill="none" stroke="#553c29" stroke-width=".85"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="url(#f1-filo-glass)" stroke="#c9dbac" stroke-width=".66"/><path d="M-4-7v13m-4-8 4-2 4 2m-7 4 3 2 3-2" stroke="#daf6d5" stroke-width=".45" opacity=".72" fill="none"/></svg>';
+    }
+    // Exact normal credit ResourceGlyph from the official Helios wallet.
+    if(kind==='normal')figure.innerHTML='<svg aria-hidden="true" viewBox="0 0 26 26"><path d="m3 12 4-6 12-2 5 4-3 8-13 3-5-3z" fill="#926635"/><path d="m3 11 4-6 12-2 5 4-4 7-12 3z" fill="#e8bf71"/><path d="m7 10 2-3 9-2 3 2-2 4-10 3z" fill="#70522e"/><path d="m17 7-5 1-2 3 5-1" fill="none" stroke="#ffe3a1" stroke-width="1.7"/><path d="m7 18 13-3 3-5" fill="none" stroke="#f8d796"/></svg>';
+    value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
+   }
+   const note=create('p','f1-receipt-note');note.textContent=r.already?'Già riscattati':'Premi ricevuti';
+   display.append(stack,note,footer(r));plate.append(display);
+  }
+  function receiptCards(r){
+   const single=r.received.cards.length===1;
+   display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Luce del pacchetto');
+   position(display,[.50,.52,.79]);
+   const mini=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
+   caption.textContent=r.already?'Già riscattato':single?'Carta ricevuta':'7 carte ricevute';display.append(caption,mini,guide,footer(r));
+   let count=single?1:0;
+   function updateGuide(){guide.textContent=single?'Tocca la carta per esaminarla':count===r.received.cards.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+r.received.cards.length;}
+   updateGuide();
+   for(const [i,{id,name,rarity,path}] of r.received.cards.entries()){
+    const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
+    card.style.setProperty('--stamp',i);
+    const front=img(path,'f1-card-front');
+    const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
+    const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
+    front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
+    card.append(back,front,words);
+    card.addEventListener('click',()=>{
+     if(card.dataset.girata==='true'){showInspect({id,name,rarity,path},card);return;}
+     card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);
+     words.hidden=false;count++;updateGuide();play(spec.index,'incastro');
+    });
+    mini.append(card);
+   }
+   plate.append(display);
+  }
+  function showReceipt(r){
+   if(spec.index<0||spec.index===1)receiptResources(r);else receiptCards(r);
+  }
+  async function receive(){
+   const result=await grant();
+   if(ended||display||!result)return;
+   if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');showRetry(receive);return;}
+   showReceipt(result);
+   if(active===spec.index){
+    announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===2?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
+    (display.querySelector('button')||exit).focus({preventScroll:true});
+   }
+  }
+  function revealFoil(onOpen=receive){
+   const foil=makeButton('f1-object f1-pack','Apri il pacchetto Luce da sette carte');
+   position(foil,[.50,g.chest[1]-.13,.19]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
+   const action=makeButton('jade-key f1-pack-action','Apri il pacchetto');
+   action.textContent='Apri il pacchetto';position(action,[.50,g.chest[1]+.05]);plate.append(action);
+   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.remove();action.remove();
+    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Luce');box.dataset.stage='sealed';
+    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
+    const pack=create('div','slipcase'),skin=raster(spec,'pacchetto','foil'),tray=create('div','inner-tray'),hint=create('footer');
+    tray.append(create('span','case-back'));pack.append(tray,skin);box.append(pack,hint);plate.append(box);
+    function control(seal,finish){
+     const labelText=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';
+     hint.textContent=labelText;
+     const button=makeButton(seal?'seal-pull':'tray-pull',labelText);
+     const mark=create('span',seal?'sticker':'');mark.setAttribute('aria-hidden','true');
+     if(seal)mark.append(create('i'));else mark.textContent='↓';
+     button.append(mark);
+     let drag=null,done=false;
+     const complete=()=>{if(done)return;done=true;finish();};
+     button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag)return;
+      button.setPointerCapture(e.pointerId);pack.dataset.grab='true';
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?button.parentElement.offsetWidth*1.66:pack.getBoundingClientRect().height*.78};});
+     function move(e){if(!drag||e.pointerId!==drag.id)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y,len=seal?dx:dy,cross=Math.abs(seal?dy:dx);
+      if(!drag.axis&&Math.max(Math.abs(len),cross)>7)drag.axis=Math.abs(len)>cross?'along':'across';
+      drag.p=drag.axis==='along'?Math.min(1,Math.max(0,len/Math.max(1,drag.travel))):0;
+      pack.style.setProperty('--pull',drag.p);}
+     function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e);
+      const p=drag.p;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
+      if(!cancel&&p>=(seal?.88:.64))complete();}
+     button.addEventListener('pointermove',move);button.addEventListener('pointerup',e=>end(e,false));
+     for(const type of ['pointercancel','lostpointercapture'])button.addEventListener(type,e=>end(e,true));
+     button.addEventListener('keydown',e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')){e.preventDefault();if(!e.repeat)complete();}});
+     button.addEventListener('click',e=>{if(e.detail===0&&!drag)complete();});return button;
+    }
+    const tamper=create('div','tamper');
+    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';play(spec.index,'incastro');
+      const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';
+       later(reduced?30:450,()=>{box.remove();void onOpen();});});
+      tray.append(pull);if(active===spec.index)pull.focus({preventScroll:true});
+    });
+    tamper.append(seal);pack.append(tamper);if(active===spec.index)seal.focus({preventScroll:true});
+   };
+   foil.addEventListener('click',openFoil);action.addEventListener('click',openFoil);
+   if(active===spec.index){announcing('Pacchetto Luce da sette carte. Apri il pacchetto.');action.focus({preventScroll:true});}
+  }
+  chest.addEventListener('click',()=>{
+   if(state!=='pronto')return;
+   unlockSound();chest.disabled=true;set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.');play(spec.index,'baule');
+   later(reduced?160:560,()=>{set('aperto','Premio rivelato.');if(spec.index===2)revealFoil();else void receive();});
+  });
+  set('inizio');choose(false);
+  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');piece.hidden=true;seat.disabled=chest.disabled=true;chest.setAttribute('aria-label','Baule già aperto');}
+  else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
+  function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
+  return {spec,world,piece,refreshKey,hideInspect,get state(){return state;},cancelDrag(){
+    if(!held)return;const id=held.id;held=null;if(piece.hasPointerCapture(id))piece.releasePointerCapture(id);
+    world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
+  }};
+ }
+ const rooms=chamberSpecs.map(roomView);
+ function show(next){
+  if(next< -1||next>2)return;
+  if(next===2&&!centralOnline?.()){
+   const reason=fourthGate();
+   if(reason){
+    el.querySelector('.f1-fourth-warning')?.remove();
+    const warning=label(create('section','f1-fourth-warning'),'Quarta sala chiusa');warning.setAttribute('role','alert');
+    const words=create('p','');words.textContent=reason;
+    const back=makeButton('jade-key','Resta nella sala delle riserve');back.textContent='Chiudi';
+    warning.append(words,back);el.append(warning);back.focus();
+    back.addEventListener('click',()=>{warning.remove();arrows[1].b.focus();});
+    announcing(reason);return;
+   }
+  }
+  el.querySelector('.f1-fourth-warning')?.remove();
+  const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
+  active=next;for(const r of rooms)r.refreshKey();canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
+  for(const r of rooms){
+   const on=r.spec.index===active;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
+  }
+  for(const {n,b} of arrows){const dest=rooms[active+n+1];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
+  selectedName.textContent=rooms[active+1].spec.label;
+  steps.forEach((item,i)=>{item.setAttribute('aria-current',i===active+1?'step':'false');});
+  announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il prisma nell’incavo.':''));
+ }
+ for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('button,.f1-unbox'))return;
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
+ });
+ function endPan(e,cancel=false){
+  if(!swipe||swipe.id!==e.pointerId)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+  if(!cancel&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){
+   show(active+(dx<0?1:-1));blocks=performance.now()+350;
+  }
+ }
+ canvas.addEventListener('pointerup',e=>endPan(e));canvas.addEventListener('pointercancel',e=>endPan(e,true));
+ canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopPropagation();}},true);
+ exit.addEventListener('click',()=>el.close());
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!rooms[active+1].hideInspect())el.close();}
+  if(e.target.closest?.('.seal-pull,.tray-pull'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
+ },true);
+ el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
+ el.addEventListener('close',()=>{
+  if(ended)return;ended=true;for(const t of timeouts)clearTimeout(t);timeouts.clear();
+  for(const s of sources){try{s.stop();}catch{}}
+  if(actx&&actx.state!=='closed')void actx.close().catch(()=>{});
+  liberaHud();session=null;el.remove();cityAudio(false);if(el.dataset.lpSwitch==='true')switchPreview?.(!preview);else onClose?.();
+ },{once:true});
+ show(0);for(const n of fxNames)void download(n);
+ document.body.append(el);el.showModal();liberaHud=attachRoomHud(el,'quattro-prismi');cityAudio(true);exit.focus({preventScroll:true});return true;
+}
+window.LuceQuattroPrismi=Object.freeze({open});
+})();

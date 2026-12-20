@@ -443,8 +443,8 @@
    }else{
      const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged;
      const central=it.role==='production', resource=central?eco.status():null;
-     const luceCentral=central&&slug==='luce';
-     text(caption,luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
+     const luceCentral=central&&slug==='luce',scelte=slug==='luce'&&it.id==='salvage';
+     text(caption,scelte?(done?'Restaurato · Sala delle Scelte':'Sala delle Scelte · in rovina'):luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&!officinaStage?.staged&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
@@ -454,7 +454,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done))buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
+     if(open&&(!luceCentral||done))buttons.push({kind:arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(slug==='luce'&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
        buttons.push({kind:central?'rebuild':'restore',caption:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          if(!luceCentral){if(restoreBuilding(it)){renderPopover();jade.focus();}return;}
@@ -495,11 +495,49 @@
    setArt(pic,src);
    if(pic.complete&&pic.naturalWidth)pic.hidden=false;
  }
+ let earnedLuceStars={};
+ const lucePrismiLocks='eclissi.collaudo.luce.prismi-locks.v1';
+ function readLucePrismi(){try{return JSON.parse(localStorage.getItem(lucePrismiLocks)||'{}')||{};}catch{return {};}}
+ const isLuceCentralOnline=()=>eco?.lucePlant?.snapshot()?.active===true;
+ const lucePrismiWallet=Object.freeze({
+  commonFragments(){const used=Object.values(readLucePrismi()).filter(v=>v==='comune').length;return Math.max(0,[1,2,3].filter(id=>earnedLuceStars[id]>=3).length-used);},
+  lockOpen(id){return Object.hasOwn(readLucePrismi(),id);},
+  openLock(id,kind){
+   if(!['sinistra','centro','destra','quarta'].includes(id)||kind!==(id==='quarta'?'speciale':'comune'))return {ok:false};
+   if((id==='destra'||id==='quarta')&&!isLuceCentralOnline())return {ok:false};
+   const saved=readLucePrismi();if(saved[id]===kind)return{ok:true,already:true};
+   if(kind==='comune'&&this.commonFragments()<1)return {ok:false};
+   try{
+    if(kind==='speciale'&&localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')!=='trovato')return{ok:false};
+    localStorage.setItem(lucePrismiLocks,JSON.stringify({...saved,[id]:kind}));return {ok:true};
+   }catch{return {ok:false};}
+  }
+ });
  function inspect(it){
+   if(slug==='luce'&&arenaStage()&&it.id==='locks'&&window.LuceQuattroPrismi){
+     const openPrismi=(preview=false)=>{
+       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,switchPreview:openPrismi,
+          onUpdate:()=>{refreshEconomy();updateMarkers();},
+          onClose:()=>{sceneToMap();choose('building',it.id,true,false);}};
+       if(!window.LuceQuattroPrismi.open(opts))return false;
+       room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+       jade.hide();stage.hidden=true;plate.hidden=true;return true;
+     };
+     if(openPrismi())return;
+   }
    if(slug==='luce'&&it.id==='landmark'&&window.CasaSpecchiLuce){
      if(window.CasaSpecchiLuce.open({onClose:()=>{sceneToMap();choose('building',it.id,true,false);}})){
        jade.hide();stage.hidden=true;plate.hidden=true;return;
      }
+   }
+   if(slug==='luce'&&it.id==='salvage'&&window.LuceScelte){
+     if(!restored.has(it.id)&&!officinaStage?.staged){say('Prima restaura la Sala delle Scelte.');return;}
+     void window.LuceScelte.open({onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onError:()=>say('Non riesco ad aprire la Sala delle Scelte. Riprova.')}).then(opened=>{
+       if(!opened||!window.LuceScelte.opened)return;
+       room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+       jade.hide();stage.hidden=true;plate.hidden=true;
+     });
+     return;
    }
    if(it.role==='production'&&window.CampagnaCentrale?.open({
      slug,element:cfg.element,title:CityJade.name(slug,it.id,it.name),description:it.description,
@@ -547,6 +585,7 @@
  }
  function renderRoom(focusHeading=false){
    const it=room;if(!it)return;
+   if(slug==='luce'&&it.id==='locks'&&document.querySelector('dialog[data-luce-prismi][open]'))return;
    if(slug==='luce'&&it.role==='arena'&&window.LuceArena?.opened){window.LuceArena.refresh();return;}
    const isRestored=restored.has(it.id), now=eco.status();
    const cat=q('#categoria-ispezione'), title=q('#titolo-ispezione'), body=q('#testo-ispezione');
@@ -718,6 +757,7 @@
    }catch(e){console.warn('Territorio 2040:',e.message);showState('Territorio non disponibile','Manca una tavola o un dato del territorio. Torna alla mappa della Home.');}
  }
  ponte?.subscribe(snapshot=>{
+   if(slug==='luce')earnedLuceStars=snapshot.stars||{};
    wins.clear();for(const id of snapshot.won)wins.add(id);
    wonBoss=snapshot.bossDefeated;creditLocalCampaign();
    if(!cfg||buildings.size===0)return;
