@@ -133,3 +133,14 @@
  background:radial-gradient(ellipse,#22160ea8,transparent 71%);pointer-events:none;
 }
 .tf-vignetta .tf-baule-anteprima{object-fit:contain;object-position:center;background:#10222b;padding:8px;box-sizing:border-box}
+
+/* Authentic painted poses with planted feet; local gestures, never alternate whole-body stances. */
+.tf-room .tf-presenza .tf-fase{position:absolute;inset:0;display:block;pointer-events:none;background-size:400% 100%;background-repeat:no-repeat;background-position-y:center;filter:drop-shadow(.08rem .14rem .13rem #18161380);opacity:0}
+.tf-room .tf-presenza[data-fluido] .tf-fase-a{opacity:1}
+.tf-room .tf-presenza[data-fluido] img.tf-presidio-posa{display:none}
+.tf-room .tf-presenza:not([data-fluido]) .tf-fase{display:none}
+.tf-room .tf-floor[data-piano="0"] .tf-presenza :is(.tf-fase,.tf-presidio-posa){transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){
+ .tf-room .tf-presenza[data-fluido] .tf-fase-a{background-position-x:0%!important}
+ .tf-room .tf-presenza[data-fluido] .tf-fase-b{opacity:0!important}
+}

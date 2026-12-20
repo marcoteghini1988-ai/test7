@@ -6,11 +6,11 @@ const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra',floor:'Piano terra',keeper:'Ingegnere di ricostruzione',portrait:'ritratto-1',figure:'custode-1',
-  lines:'Dopo il blackout la scala era spezzata. L’ho rimessa in piedi perché nessuno dimenticasse ciò che si vede da quassù.'},
+  lines:'Sto serrando il raccordo alla base del condotto. Dopo il blackout ho rimesso in piedi la scala: senza questo collegamento anche la vetta resterebbe al buio.'},
  {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnico di conversione energetica',portrait:'ritratto-2',figure:'custode-2',
-  lines:'Tengo vivo il circuito del binocolo. Se manca corrente, da qui non si distingue più niente.'},
+  lines:'Sto misurando la corrente che sale al binocolo. Il terminale mi dice se lassù può mettere a fuoco.'},
  {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Maestro dell’energia',portrait:'ritratto-3',figure:'custode-3',
-  lines:'Chi è salito fin qui ha imparato dove guardare, non cosa cercare. In vetta, lascia che siano i tuoi occhi a decidere.'},
+  lines:'Controllo il vetro della lanterna alla luce della finestra. In vetta, lascia che siano i tuoi occhi a decidere.'},
  {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'vetta-ritratto',lines:'Ho appena messo a fuoco il binocolo. Punta verso il retro della Cripta. Puoi provare a guardare da qui.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
@@ -45,11 +45,21 @@ function open({onClose}={}){
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
-  const rest=art(poses[i][0],'tf-riposo'),working=art(poses[i][1],'tf-azione');
+  const fallback=art(poses[i][1],'tf-presidio-posa');
+  const album=art('gesto-custode-'+i,'tf-presidio-atlante');
+  const a=create('span','tf-fase tf-fase-a'),b=create('span','tf-fase tf-fase-b');
+  for(const node of [a,b])node.style.backgroundImage='url('+album.src+')';
+  a.style.backgroundPositionX='0%';b.style.opacity='0';
+  actor.presidio={a,b};actor.dataset.azione=[
+   'Serra il raccordo alla base del condotto',
+   'Misura la corrente sul terminale',
+   'Controlla la lanterna vicino alla finestra',
+   'Mette a fuoco il binocolo'
+  ][i];
   actor.setAttribute('aria-expanded','false');
-  actor.append(rest,working);
+  actor.append(fallback,a,b);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor)setSpeech(!speechOpen);});
-  Promise.all([rest.decode(),working.decode()]).then(()=>actor.dataset.pronto='1',()=>{});
+  album.decode().then(()=>actor.dataset.fluido='1',()=>{});
   panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
    const delta=way==='up'?1:-1;
@@ -118,6 +128,30 @@ function open({onClose}={}){
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),steps=[0,1,2,3,2,1,0];
+ let motion=0,lastPaint=-1,phaseAt=performance.now();
+ function animateGuard(t){
+  motion=0;
+  if(ended||inOptic||document.hidden||reduced.matches)return;
+  if(t-lastPaint>=24){
+   lastPaint=t;
+   const actor=floors[floor].querySelector('.tf-presenza');
+   const {a,b}=actor.presidio;
+   const oneTurn=[5200,6000,6900,5600][floor];
+   const p=(t-phaseAt)%oneTurn/oneTurn*6;
+   const i=Math.floor(p),u=p-i,e=u*u*(3-2*u);
+   a.style.backgroundPositionX=(steps[i]/3*100)+'%';
+   b.style.backgroundPositionX=(steps[i+1]/3*100)+'%';
+   b.style.opacity=e.toFixed(3);
+  }
+  motion=requestAnimationFrame(animateGuard);
+ }
+ function syncGuard(){
+  cancelAnimationFrame(motion);motion=0;
+  if(!ended&&!inOptic&&!document.hidden&&!reduced.matches)motion=requestAnimationFrame(animateGuard);
+ }
+ document.addEventListener('visibilitychange',syncGuard);
+ reduced.addEventListener('change',syncGuard);
  const touches=new Map();
  let lastPinch=0;
  function render(next,focus=true){
@@ -127,7 +161,7 @@ function open({onClose}={}){
   speechOpen=floor!==rooms.length-1;
   const room=rooms[floor];
   el.dataset.piano=String(floor);
-  floors.forEach((f,i)=>f.hidden=i!==floor);
+  floors.forEach((f,i)=>f.hidden=i!==floor);phaseAt=performance.now();syncGuard();
   speaker.textContent=room.keeper;quote.textContent=room.lines;
   if(room.portrait)portrait.src=src(room.portrait);
   listen.hidden=!room.keeper;sight.hidden=floor!==rooms.length-1;
@@ -145,13 +179,13 @@ function open({onClose}={}){
  function setOptic(on){
   if(inOptic===on||ended)return;
   closeChest();
-  inOptic=on;optic.hidden=!on;
+  inOptic=on;optic.hidden=!on;syncGuard();
   if(on){x=0;y=0;z=1.12;el.dataset.ottica='aperta';transform();view.focus({preventScroll:true});}
   else {delete el.dataset.ottica;touches.clear();lastPinch=0;sight.focus({preventScroll:true});}
  }
  function close(){
   if(ended)return;
-  ended=true;touches.clear();
+  ended=true;touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
   el.close();el.remove();
   if(session===el)session=null;
   delete app.dataset.torreInterno;
