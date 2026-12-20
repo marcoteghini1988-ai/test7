@@ -1,0 +1,2 @@
+# Collaudo · Officina delle Lenti
+La facciata approvata non cambia. Interno dedicato in pietra chiara, lucernario e banco ottico; portone animato e binario già approvato. Le due postazioni usano le vere macchine Luce. Entrambe sono già Leggendarie: nel collaudo integrale si può posizionare e tarare ciascuna macchina per provare gli effetti e poi ritirarla. Questa prova non cambia la rarità, il saldo, la collezione o il salvataggio dei lavori ufficiali.
