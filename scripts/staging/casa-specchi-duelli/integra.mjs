@@ -67,8 +67,11 @@ export function patchFleet(p){
    throw Error('Custode degli Specchi non verificato.');
   const escalation=mode==='escalation'?`);
  p=one(p,'const encounter=approved||escalation?.opponent.source||null;','const encounter=mirrorEncounter||approved||escalation?.opponent.source||null;');
- p=one(p,"const selection=escalation?{ok:true,deck:escalation.deck}:approved?approvedBattleDeck(inventory):{ok:true,deck:readNextDeckSelection()};",
-  "const selectedMirrorDeck=mirror?approvedBattleDeck(inventory):null;\n  const selection=escalation?{ok:true,deck:escalation.deck}:approved?approvedBattleDeck(inventory):mirror?{ok:true,deck:selectedMirrorDeck?.ok?selectedMirrorDeck.deck:null}:{ok:true,deck:readNextDeckSelection()};");
+ const selections=[...p.matchAll(/^(\s*)const selection=(escalation\?\{ok:true,deck:escalation\.deck\}:[^\r\n]+);[ \t]*$/gm)];
+ if(selections.length!==1)throw Error('Casa degli Specchi: selezione del mazzo non identificata in modo univoco.');
+ const [original,indent,native]=selections[0];
+ p=one(p,original,`${indent}const selectedMirrorDeck=mirror?approvedBattleDeck(inventory):null;
+${indent}const selection=mirror?{ok:true,deck:selectedMirrorDeck?.ok?selectedMirrorDeck.deck:null}:(${native});`);
  p=one(p,'}),escalationContext:escalation?', '}),mirrorContext:mirror,escalationContext:escalation?');
  // The first Arena installer appends arenaPractice to this list; leave its parameter intact.
  p=one(p,'onResult,onExit,initialBattle=null,','onResult,onExit,mirrorIndex=null,onMirrorOutcome,initialBattle=null,');
