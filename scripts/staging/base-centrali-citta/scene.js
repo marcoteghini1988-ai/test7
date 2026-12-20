@@ -43,8 +43,8 @@ function open({slug,element,title,description,eco,onClose,onUpdate}={}){
  const level=make('p','cgc-level'),amount=make('p','cgc-amount'),rate=make('p','cgc-rate');
  const info=make('p','cgc-message');info.setAttribute('role','status');
  const upgrade=key('Potenzia la centrale','cgc-upgrade',begin);
- bottom.append(level,amount,rate,upgrade,info);
- dialog.append(art,top,exit,nav,previous,next,bottom);document.body.append(dialog);
+ bottom.append(nav,level,amount,rate,upgrade,info);
+ dialog.append(art,top,exit,previous,next,bottom);document.body.append(dialog);
  let current=0,quoteDialog=null,timer;
  let gesture;
  function put(node,value){if(node.textContent!==value)node.textContent=value;}

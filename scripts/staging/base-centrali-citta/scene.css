@@ -29,9 +29,8 @@
 .cgc-room .cgc-prev,.cgc-room .cgc-next{top:48%;transform:translateY(-50%)}
 .cgc-room .cgc-prev{left:max(.4rem,env(safe-area-inset-left))}
 .cgc-room .cgc-next{right:max(.4rem,env(safe-area-inset-right))}
-.cgc-views{position:absolute;z-index:3;left:50%;bottom:max(7.5rem,calc(env(safe-area-inset-bottom) + 7.5rem));
- transform:translateX(-50%);display:flex;justify-content:center;gap:.45rem;width:max-content;max-width:96vw;
-}
+.cgc-views{display:flex;justify-content:center;gap:.45rem;width:max-content;max-width:96vw;margin-bottom:.3rem}
+
 .cgc-room .cgc-tab[aria-pressed=true]{border-color:#ffeaba;background:#366360ef;color:#fff4d1}
 .cgc-meter{
  position:absolute;inset:auto 0 0;z-index:2;display:grid;place-items:center;gap:.22rem;text-align:center;
@@ -52,7 +51,7 @@
 .cgc-quote{font-weight:750;color:#ffe7ab}
 .cgc-actions{display:flex;justify-content:flex-end;gap:.55rem;margin-top:.85rem}
 @media(min-aspect-ratio:3/4){.cgc-image{object-position:center 46%}}
-@media(max-height:465px){.cgc-views{left:auto;right:.45rem;bottom:.5rem;transform:none}.cgc-meter{padding:.32rem .45rem;min-height:0;place-items:start;text-align:left}.cgc-rate{max-width:52vw}}
+@media(max-height:465px){.cgc-views{gap:.15rem;margin:0}.cgc-meter{padding:.32rem .45rem;min-height:0;place-items:start;text-align:left}.cgc-rate{max-width:52vw}}
 
 /* Native Home/Hangar pictogram and materials, shared by staged room exits. */
 :root body button.eclissi-room-return:not([hidden]){

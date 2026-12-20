@@ -34,7 +34,9 @@ const stagePaymentSteps=(()=>{
     const heading=el('h2',mode==='confirm'?'Confermi la spesa in Prismi?':title);heading.id=modal.id+'-titolo';
     heading.style.cssText='font:700 clamp(18px,4.7vw,22px)/1.14 Georgia;margin:0 0 7px;color:#ffe4ad';
     const total=el('p','Prezzo: '+phrase(current.total)+'.');
-    const split=el('p',current.prisms?'Paghi '+phrase(current.paid)+' + '+pName(current.prisms)+'.':'Paghi '+phrase(current.paid)+'.');
+    const havePaid=current.paid.some(([,n])=>Number.isFinite(n)&&n>0);
+    const split=el('p',current.prisms?'Paghi '+(havePaid?phrase(current.paid)+' + ':'')+pName(current.prisms)+'.':
+     havePaid?'Paghi '+phrase(current.paid)+'.':'Nessuna spesa.');
     const missing=el('p',current.prisms?'Mancano: '+phrase(current.short)+'.':'');
     const detail=el('small',message||current.detail||'');
     if(message)detail.setAttribute('role','status');

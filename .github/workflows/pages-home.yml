@@ -18,7 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event.before == 'd44b313e88d57eb05d7dffe05443ae01fa87b32c' && github.event.head_commit.message == 'Collaudo edifici base dieci citta e Lente di Luce [pages-stage-basi-citta-luce]') ||
+      ((github.event.before == '3fc909fb8884d492ae3a76bd6b85759e5b5793f7' || github.event.before == 'd44b313e88d57eb05d7dffe05443ae01fa87b32c') && github.event.head_commit.message == 'Collaudo edifici base dieci citta e Lente di Luce [pages-stage-basi-citta-luce]') ||
       (github.event.before == 'b0a155fead960ee25166e99ff974fc686ff2deeb' && github.event.head_commit.message == 'Collaudo preventivi centrali dei territori [pages-stage-preventivi-centrali]') ||
       (github.event.before == 'b6b9d0dde3baacca405e591fc657389834f95368' && github.event.head_commit.message == 'Collaudo produzione arene cripta e Prismi [pages-stage-bilancio-citta]') ||
       (github.event.before == 'ceb73e5ad33639d23d936b51ee27bb9ce1fb1fa2' && github.event.head_commit.message == 'Collaudo saldo reale nella barra della Home [pages-stage-hud-crediti]') ||
