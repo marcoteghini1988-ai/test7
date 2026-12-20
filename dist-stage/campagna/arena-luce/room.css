@@ -130,6 +130,21 @@
 .fa-room .fa-actor-preview{position:absolute;height:auto;max-width:none;pointer-events:none;z-index:1}
 :root body dialog.fa-room .fa-sign h2{margin:0;font:700 clamp(15px,4.2vw,24px)/1.16 Georgia,serif}
 
-.arena-luce-native .fa-action{display:none!important}
-.arena-luce-native[data-fase=aperta] .fa-rostrum{pointer-events:none}
+
+
 .arena-luce-native[data-fase=aperta] .fa-info{pointer-events:auto}
+
+/* Same affordances as the confirmed Home arena. Use Fulmine's three-phase controller and Luce's art. */
+.arena-luce-native[data-fase=aperta] .fa-panorama::after{background:linear-gradient(180deg,#131e2160,transparent 28% 60%,#14232c74 77%,#101d27f5 100%);background-size:auto}
+.arena-luce-native .fa-luce-swipe{position:absolute;z-index:2;pointer-events:none;top:calc(var(--arena-hud-clear,env(safe-area-inset-top,0px)) + 57px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4db;font:700 clamp(.76rem,3.8vw,1.02rem)/1.2 system-ui,sans-serif;text-shadow:0 2px 6px #101f26}
+.arena-luce-native .fa-luce-swipe::after{content:'';display:block;width:52px;height:2px;margin:6px auto 0;background:#f8df9c;box-shadow:0 1px 5px #0e222a}
+.arena-luce-native .fa-luce-steps{display:flex;justify-content:center;gap:.45rem;margin:0 0 .45rem;font:600 .85rem/1 Georgia,serif;color:#f7d67c}
+.arena-luce-native .fa-luce-steps i{font-style:normal}
+.arena-luce-native .fa-luce-steps [data-lit=true]{color:#aef7e4;text-shadow:0 0 7px #43ebef,0 1px 3px #142b30}
+.arena-luce-native[data-fase=aperta] .fa-rostrum{background:none;border-radius:0;width:min(93%,32rem);bottom:max(.9rem,env(safe-area-inset-bottom));padding:0 .4rem;pointer-events:none}
+.arena-luce-native[data-fase=aperta] .fa-name{font:500 clamp(1.25rem,5.6vw,1.75rem)/1.12 system-ui,sans-serif;color:#fff4dc;margin:0 0 .22rem}
+.arena-luce-native[data-fase=aperta] .fa-detail{font-family:system-ui,sans-serif;color:#c1edea}
+.arena-luce-native[data-fase=aperta] .fa-commands{margin-top:.55rem;pointer-events:auto}
+.arena-luce-native[data-fase=aperta] button.fa-action{width:min(66vw,16rem);font-size:clamp(.88rem,3.6vw,1.02rem);border:2px solid #e6c27b;background:linear-gradient(180deg,#1e6569,#093b45);box-shadow:0 3px 0 #755733,0 5px 9px #0a161c;color:#fff0c8}
+.arena-luce-native[data-fase=aperta] button.fa-action:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #755733}
+.arena-luce-native[data-fase=aperta] .fa-door-name{display:none}

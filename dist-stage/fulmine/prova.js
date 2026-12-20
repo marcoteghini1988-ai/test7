@@ -186,6 +186,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 function suonaEdificio(id,restauro=false){if(typeof id==='string')app.dispatchEvent(new CustomEvent('fulmine:edificio',{detail:{edificio:id,restauro}}));}
 function scegli(id){if(scene==='serrature')ripristinaChiave();const nuovo=id!==sel;scene='citta';sel=id;render();if(nuovo)suonaEdificio(id);}
 function toccaEdificio(id){
+ if(id===sel){scegli(null);return;}
  if(id&&dialoghi?.deny(id))return;
  scegli(id);
 }

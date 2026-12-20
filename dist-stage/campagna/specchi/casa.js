@@ -6,7 +6,7 @@ const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiac
 // A clue can be earned and tracked before its final narrative and visual are authored.
 const rewards=Object.freeze({
  fulmine:Object.freeze({fragment:'Frammento di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
- luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})})
+ luce:Object.freeze({fragment:'Gemma di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})})
 });
 const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
 let volatileState=fresh(), storageFailed=false;
@@ -93,7 +93,7 @@ function open({onClose}={}){
  mirror.append(rotor);plate.append(mirror);
  const guardianShadow=node('div','specchi-ombra'),actor=node('img','specchi-custode');
  actor.alt='';actor.draggable=false;actor.decoding='async';actor.hidden=true;guardianShadow.hidden=true;
- const object=aImg(new URL('../anello-cripta/luce.webp',art).href,'specchi-indizio');object.alt='Frammento di Luce';object.hidden=true;
+ const object=aImg(new URL('../anello-cripta/luce.webp',art).href,'specchi-indizio');object.alt='Gemma di Luce';object.hidden=true;
  plate.append(guardianShadow,actor,object);
  const heading=node('h2','specchi-title',title);
  const exit=button('specchi-exit eclissi-room-return','Torna alla città');exit.title='Torna alla città';
@@ -105,13 +105,13 @@ function open({onClose}={}){
  const fight=button('specchi-key','Continua dopo il dialogo','Continua');
  copy.append(name,quote,fight);card.append(portrait,copy);
  const prizes=node('section','specchi-premio');prizes.hidden=true;prizes.setAttribute('aria-label','Reperti dello specchio');
- const claim=button('specchi-key','Raccogli il frammento di Luce e l’indizio','Raccogli');
+ const claim=button('specchi-key','Raccogli la gemma di Luce e l’indizio','Raccogli');
  const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
  claim.onclick=()=>{
   if(done||turning||!state.reward)return;
   window.EclissiAnelloCripta.collect('luce');render();
  };
- prizes.append(node('h3','','Frammento di Luce'),node('p','','Indizio sull’anello'),claim,receipt);
+ prizes.append(node('h3','','Gemma di Luce'),node('p','','Indizio sull’anello'),claim,receipt);
  d.append(scenic,heading,exit,out,card,prizes);document.body.append(d);
  let done=false,turning=false,turns=0,note='',timer=0,actorIndex=0;
  function render(){
@@ -130,7 +130,7 @@ function open({onClose}={}){
   fight.disabled=turning;
   prizes.hidden=turning||!state.reward;
   const collected=window.EclissiAnelloCripta.read().fragments.luce;
-  claim.hidden=collected;receipt.textContent=collected?'Frammento e indizio raccolti.':'';
+  claim.hidden=collected;receipt.textContent=collected?'Gemma e indizio raccolti.':'';
   out.hidden=!!person||turning||state.reward;
   out.textContent=note||(state.cleared?'Ruota di nuovo lo specchio.':'Tocca lo specchio.');
  }

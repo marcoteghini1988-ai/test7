@@ -128,3 +128,5 @@
 .luce-specchi-2040 .specchi-premio h3{margin:0;color:#ffe1a3;font-size:clamp(1rem,3.8vw,1.3rem)}
 .luce-specchi-2040 .specchi-premio p{margin:5px 0;color:#fff4db;font-size:.95rem}
 .luce-specchi-2040 .specchi-premio .specchi-ricevuta:empty{display:none}
+
+.luce-specchi-2040 .specchi-indizio{height:14%;width:18%;object-fit:contain;filter:drop-shadow(0 3px 6px #52422e9c) drop-shadow(0 0 11px #fff3bd89)}

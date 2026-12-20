@@ -5,7 +5,7 @@ const key='eclissi.campagna.chiave-cripta.v1';
 const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
 // A clue can be earned and tracked before its final narrative and visual are authored.
 const rewards=Object.freeze({
- fulmine:Object.freeze({fragment:'Frammento di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
+ fulmine:Object.freeze({fragment:'Gemma di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
  luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})})
 });
 const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
@@ -155,12 +155,12 @@ function open({onClose}={}){
  inspect.hidden=true;inspect.setAttribute('aria-label','Forziere dei protettori');
  const chestPreview=create('img','fa-speech-portrait tf-baule-anteprima tf-frammento');
  chestPreview.src=new URL('../../campagna/anello-cripta/fulmine.webp',base).href;
- chestPreview.alt='Frammento di Fulmine';
+ chestPreview.alt='Gemma di Fulmine';
  const details=create('div','fa-speech-copy');
  const endInspect=button('fa-speech-next tf-avanti jade-key','Chiudi l’esame del forziere','Chiudi');
  const fragmentReceipt=create('p','fa-quote tf-frammento-ricevuta');
  fragmentReceipt.setAttribute('role','status');
- details.append(create('h3','','Frammento di Fulmine'),
+ details.append(create('h3','','Gemma di Fulmine'),
   create('p','fa-quote','Indizio sull’anello'),fragmentReceipt,endInspect);
  inspect.append(chestPreview,details);el.append(inspect);
  function closeChest(focus=false){
@@ -174,7 +174,7 @@ function open({onClose}={}){
   if(!inspect.hidden){closeChest();return;}
   setSpeech(false);inspect.hidden=false;listen.hidden=true;chest.setAttribute('aria-expanded','true');
   const loot=window.EclissiAnelloCripta?.collect('fulmine');
-  fragmentReceipt.textContent=loot?.first?'Hai raccolto il frammento e l’indizio.':'Frammento e indizio già raccolti.';
+  fragmentReceipt.textContent=loot?.first?'Hai raccolto la gemma e l’indizio.':'Gemma e indizio già raccolti.';
   endInspect.focus({preventScroll:true});
  });
  endInspect.addEventListener('click',()=>closeChest(true));

@@ -231,3 +231,30 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 #app[data-citta="luce"] [data-edificio="salvage"]:not([aria-pressed=true]) :is(.edificio-foto,.volume-corpo){
  filter:brightness(.91) saturate(.91);
 }
+
+#app[data-scena=citta] #strutture .edificio :is(.edificio-foto,.volume-corpo){
+ transform-origin:50% 93%;
+ transition:transform 220ms ease,filter 220ms ease;
+}
+#app[data-scena=citta] #strutture .edificio[aria-pressed=true] :is(.edificio-foto,.volume-corpo){
+ transform:translateY(-8%) scale(1.085);
+ filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);
+}
+#app[data-scena=citta] #strutture .edificio .volume-corpo img{transform:none;transition:none}
+#app[data-citta=luce][data-scena=citta] .arena-luce-facciata{
+ transform-origin:27.5% 77%;transition:transform 220ms ease,filter 220ms ease;
+}
+#app[data-citta=luce][data-scena=citta] #strutture:has([data-edificio=arena][aria-pressed=true]) .arena-luce-facciata{
+ transform:translateY(-1.25%) scale(1.065);
+ filter:brightness(1.04) drop-shadow(1px 5px 5px #101318c9);
+}
+#app[data-citta=luce][data-scena=citta] :is([data-edificio=locks],[data-edificio=salvage]).edificio::before{
+ bottom:-2.3%;--ombra-larga:88%;--ombra-profonda:13%;
+ transform:translateX(calc(-50% + var(--ombra-lato))) rotate(-4deg);
+ background:radial-gradient(ellipse at 47% 50%,#251c10c4 0%,#33261386 35%,#3f2a1839 59%,transparent 77%);
+ opacity:.92;
+}
+@media(prefers-reduced-motion:reduce){
+ #app[data-scena=citta] #strutture .edificio :is(.edificio-foto,.volume-corpo),
+ #app[data-citta=luce][data-scena=citta] .arena-luce-facciata{transition:none}
+}

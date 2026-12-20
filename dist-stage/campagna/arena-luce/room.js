@@ -91,7 +91,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   if(line<sorenoLines.length){
    quote.textContent=sorenoLines[line];refresh();next.focus({preventScroll:true});return;
   }
-  duelSent=true;if(typeof onSorenoDuel==='function')onSorenoDuel();else challenge('boss');line=-1;refresh();
+  duelSent=true;close();if(typeof onSorenoDuel==='function')onSorenoDuel();else challenge('boss');
  }
  bossTap.onclick=()=>{if(line===-1){if(eligible(plans[0],current()))advance();else block();}};
  next.onclick=advance;
@@ -101,8 +101,11 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  const status=create('p','fa-status');status.setAttribute('role','status');
  const infoBtn=button('fa-info jade-key','Regole dell’Arena','Info');
  const action=button('fa-action jade-key','Sfida il boss','Sfida il boss');
- const commands=create('div','fa-commands');commands.append(infoBtn,action);
- roster.append(opponent,detail,status,commands);el.append(roster);
+ const steps=create('div','fa-luce-steps');steps.setAttribute('aria-hidden','true');
+ const jewels=plans.slice(1).map(()=>{const mark=create('i','','◇');steps.append(mark);return mark;});
+ const commands=create('div','fa-commands');commands.append(action);
+ roster.append(steps,opponent,detail,status,commands);el.append(roster);
+ const swipeHint=create('span','fa-luce-swipe','Scorri a sinistra o a destra');swipeHint.setAttribute('aria-hidden','true');swipeHint.hidden=true;el.append(swipeHint);
  const info=create('section','fa-rules');info.hidden=true;info.setAttribute('aria-label','Regole dell’Arena di Luce');
  const rulesClose=button('fa-rules-close jade-key','Chiudi le regole','Chiudi');
  const phases=create('div','fa-phase-demo');phases.hidden=true;
@@ -112,7 +115,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';showInfo(false);};return btn;});
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Luce'),
-  create('p','','Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
+  create('p','','Puoi sfidare Vamor dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
   create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi ruotare tra i tre ingressi.'),
   create('p','','Con l’Arena restaurata, le rivincite reali pagano 15, 30 o 45 Crediti Luce secondo la difficoltà. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
@@ -201,7 +204,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   if(!intro)line=-1;
   speech.hidden=!talking;exit.hidden=talking;
   viewport.inert=talking||!info.hidden;
-  roster.hidden=talking||(intro&&!!figures&&can&&!figuresError);
+  roster.hidden=intro;swipeHint.hidden=!rotating;steps.hidden=!rotating;
+  jewels.forEach((j,i)=>{j.textContent=i===selected-1?'◆':'◇';j.dataset.lit=String(i===selected-1);});
   bossTap.hidden=!intro||talking||!info.hidden;
   encounter.hidden=!intro||!info.hidden;
   if(!encounter.hidden)void tryEncounter();
@@ -210,16 +214,17 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   door.disabled=!can&&!canTry;
   plate.textContent=rotating?p.tier:'';
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
-  opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
+  opponent.textContent=f==='rovina'?'Arena da ricostruire':rotating?'Sfida '+p.tier.toLowerCase():p.name;
   detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
-  if(!mock&&s.elementArena&&p.id!=='boss'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce, entro la capienza del deposito.';
+  if(rotating)detail.textContent='Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
-  const actionLabel=canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
+  const actionLabel=rotating?'Entra':p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=s.tryout!==true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Luce.');
+  if(rotating)status.textContent=notice||s.arenaNotice||'';
+  status.hidden=rotating&&!status.textContent;
   if(intro){
-   modelStatus.hidden=talking||(!figuresError&&!!figures)||!roster.hidden;
    modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
   }else modelStatus.hidden=true;
  }
@@ -255,7 +260,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  }
  action.onclick=fire;
  door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};
- infoBtn.onclick=()=>showInfo(true);rulesClose.onclick=()=>showInfo(false);exit.onclick=close;
+ rulesClose.onclick=()=>showInfo(false);exit.onclick=close;
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(line<0)(info.hidden?close():showInfo(false));}});
  el.addEventListener('cancel',e=>{e.preventDefault();if(line<0)(info.hidden?close():showInfo(false));});
  el.addEventListener('pointerdown',e=>{
@@ -298,7 +303,7 @@ window.LuceArena=Object.freeze({open(o){
  return open({progress:()=>{
     const r=o.state();
     return {won:r.wonCount,bossDefeated:r.won,bossAvailable:r.boss,restored:r.restored,
-      crossCity:r.crossCity,available:[1,5,9].filter(o.available),elementArena:true};
+      crossCity:r.crossCity,available:[1,5,9].filter(o.available),elementArena:true,arenaNotice:r.arenaNotice};
   },challenge:go, onSorenoDuel:()=>go('boss'),onClose:o.close});
  },refresh:()=>app.dispatchEvent(new Event('fulmine:arena-progress')),get opened(){return !!dialog?.isConnected;}});
 

@@ -508,7 +508,7 @@
    if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged){failure('locked');return;}
    if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
      title:it.name,boss:cfg.boss,tiers:arenaTiers,
-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:wins.size,crossCity:!!ponte?.active}),
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:wins.size,crossCity:!!ponte?.active,arenaNotice}),
      available:id=>id==='boss'?!wonBoss&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
      challenge:id=>{if(id==='boss'){if(!wonBoss&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
      close:()=>{sceneToMap();choose('building',it.id,true,false);}
@@ -666,7 +666,7 @@
        const geometry={"landmark":[25.9,29.3,28.7,10.95],"production":[78.45,34.77,20.8,11.58],"workshop":[22,42.4,29.2,9.6],"locks":[78.7,49.05,20.9,7.27],"shop":[15.85,54.35,22.95,6.82],"salvage":[81.4,66.55,28.7,8.59],"arena":[26,80,48.65,19.04]}, peopleLayout={"1":[43.4,90.23,0.99],"2":[57.9,83.15,0.95],"3":[58.1,76.1,0.9],"4":[57.8,69.78,0.86],"5":[42,61.49,0.82],"6":[53,53.35,0.78],"7":[43.1,46,0.74],"8":[57.2,38.17,0.71],"9":[48.45,30.23,0.67]};
        cfg={...cfg,background:new URL('./luce-terreno-valle-finale.webp',location.href).href,landmarks:cfg.landmarks.map(item=>{
          const rev={"shop":[16,54.3,24.3,8.76],"locks":[78.35,49.05,21.8,10.52],"salvage":[81.4,66.55,27.1,9.42]};
-         const fondazioni={locks:[81.4,49.55,19.45,8.95],salvage:[84.15,67.3,22.8,8.2]};
+         const fondazioni={locks:[80.2,50.55,21.9,8.4],salvage:[83.4,69.15,23.1,8.45]};
          const setting=fondazioni[item.id]||rev[item.id]||geometry[item.id];if(!setting)return item;
          const [x,y,w,h]=setting;
          if(fondazioni[item.id]&&item.volume){
