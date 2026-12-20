@@ -36,8 +36,8 @@
 }
 #app[data-voltera] #apri-home{font-size:0!important}
 
-/* The player HUD overlaps the top corner on touch screens. Keep the Tower exit below it. */
-:root .tf-room button.tf-exit{
- top:auto;left:auto;right:max(12px,calc(env(safe-area-inset-right) + 8px));
- bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));
+/* The frame starts right under the player HUD for every interior. */
+:root :is(.f1-room,.fc-room,.tf-room,.fa-room,.fd-room) button:is(.f1-return,.fc-return,.tf-exit,.fa-exit,.fd-exit){
+ top:8px;bottom:auto;left:max(9px,env(safe-area-inset-left));right:auto;
+ min-width:44px;min-height:44px;touch-action:manipulation;
 }
