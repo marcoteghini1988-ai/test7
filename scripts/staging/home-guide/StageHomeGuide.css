@@ -1,26 +1,86 @@
-.shg-guide{box-sizing:border-box;position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(92vw,640px);max-width:92vw;max-height:calc(100dvh - 36px);padding:0;overflow:auto;color:#f0f8f2;background:linear-gradient(125deg,#142725,#091819 76%);border:1px solid #6fae96;border-radius:.9rem;box-shadow:0 12px 40px #000b}
-.shg-guide[open]{display:grid;grid-template-columns:clamp(72px,23%,138px) minmax(0,1fr)}
-.shg-guide::backdrop{background:#07171661}
-.shg-portrait{position:relative;min-height:145px;overflow:hidden;background:#0a1a1c}
-.shg-portrait img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
-.shg-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 58%,#142725)}
-.shg-text{padding:clamp(12px,3vw,24px)}
-.shg-text h2,.shg-text p{margin:0 0 .45rem}
-.shg-text h2{color:#fff;font-size:clamp(1.2rem,4vw,1.65rem)}
-.shg-text p{font-size:clamp(.86rem,2.4vw,1rem);line-height:1.42}
-.shg-text .shg-role{color:#a7e4c9;font-size:.73rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
-.shg-actions{display:flex;justify-content:flex-end;gap:.45rem;margin-top:.7rem;flex-wrap:wrap}
-.shg-actions button{min-height:44px;border-radius:.4rem;padding:.3rem .85rem;font:inherit;color:#efa;background:transparent;border:1px solid transparent;cursor:pointer}
-.shg-actions button:last-child{background:#24483c;border-color:#82c3a9;color:#fff}
-.shg-guide button:focus-visible,.shg-seller button:focus-visible{outline:2px solid #dbfff0;outline-offset:3px}
-.shg-seller{position:fixed;z-index:340;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;pointer-events:none}
-.shg-seller button{position:relative;pointer-events:auto;background:#182a26;color:#fff;border:1px solid #85cbb0;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 3px 12px #000a;cursor:pointer}
-.shg-seller button img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%}
-.shg-seller button span{position:absolute;right:-2px;bottom:-3px;background:#224d3c;color:#fff;width:18px;height:18px;border-radius:50%;font:700 .77rem/18px sans-serif}
-.shg-seller-tip{width:min(270px,75vw);max-height:40dvh;overflow:auto;pointer-events:auto;padding:10px 13px;background:#112722;color:#edf8f2;border:1px solid #77ae9c;border-radius:.6rem;font:normal .88rem/1.35 system-ui}
-.shg-seller-tip p{margin:.25rem 0}.shg-seller-tip p:first-child{color:#a7e4c9;font-weight:700}
-.shg-library{position:fixed;z-index:340;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(93vw,510px);display:flex;align-items:center;gap:8px;padding:5px 8px;background:#102623f5;color:#edf8f2;border:1px solid #77ae9c;border-radius:.65rem;box-shadow:0 6px 20px #0007;font:normal .85rem/1.26 system-ui;pointer-events:none}
-.shg-library img{width:37px;height:40px;object-fit:cover;object-position:50% 27%;border-radius:.32rem}
-.shg-library p{margin:0;flex:1}
-.shg-library button{pointer-events:auto;min-height:44px;background:transparent;color:#aeebd2;border:none;padding:.25rem .4rem;cursor:pointer}
-.shg-library button:focus-visible{outline:2px solid #dbfff0;outline-offset:2px}
+/* Painted local people live above scenery, under all usable room chrome. */
+.shg-residents{
+ position:fixed;inset:0;pointer-events:none;z-index:330;
+ --worker-x:21%;--worker-y:68%;--worker-size:clamp(48px,10.5dvh,107px);
+ --speech-x:calc(var(--worker-x) + 32px);--speech-y:calc(var(--worker-y) - var(--worker-size) - 13px);
+}
+.shg-resident{
+ position:absolute;box-sizing:border-box;left:var(--worker-x);top:var(--worker-y);
+ width:calc(var(--worker-size)*.8);height:var(--worker-size);min-width:44px;
+ transform:translate(-50%,-100%);pointer-events:auto;
+ background:none;color:inherit;border:0;padding:0;box-shadow:none;
+ cursor:pointer;touch-action:manipulation;isolation:isolate
+}
+.shg-resident::before{
+ content:"";position:absolute;bottom:-1%;left:18%;width:64%;height:8%;
+ background:radial-gradient(ellipse,#091217a0,transparent 71%);opacity:.8;z-index:-1
+}
+.shg-resident img{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;object-position:50% 100%;pointer-events:none;
+ filter:drop-shadow(.8px 1.4px 1px #0e15256b);
+ transform-origin:center bottom;
+}
+.shg-pose-a{animation:shg-working-breath 4.7s ease-in-out infinite}
+.shg-resident:has(.shg-pose-b) .shg-pose-a{animation:shg-pose-first 5.2s steps(1,end) infinite}
+.shg-pose-b{opacity:0;animation:shg-pose-second 5.2s steps(1,end) infinite}
+@keyframes shg-working-breath{50%{transform:rotate(-1.45deg) scale(1.014,.996)}}
+@keyframes shg-pose-first{0%,100%{opacity:1}46%{opacity:0}78%{opacity:1}}
+@keyframes shg-pose-second{0%,100%{opacity:0}46%{opacity:1}78%{opacity:0}}
+
+.shg-bubble{
+ position:absolute;box-sizing:border-box;left:clamp(13px,var(--speech-x),calc(100vw - min(65vw,270px) - 13px));
+ top:var(--speech-y);transform:translateY(-100%);width:min(65vw,270px);
+ max-height:34dvh;padding:.65rem .82rem .44rem;pointer-events:auto;
+ background:#fff3d8;color:#281d13;border:2px solid #735b42;
+ border-radius:1.55rem 1.45rem 1.85rem .55rem/1.35rem 1.60rem 1.35rem .7rem;
+ box-shadow:0 6px 12px #160f09a6;font:600 clamp(.77rem,2.7vw,.96rem)/1.31 system-ui;
+}
+.shg-bubble::after{
+ content:"";position:absolute;bottom:-11px;left:.34rem;width:16px;height:16px;
+ background:#fff3d8;border:solid #735b42;border-width:0 0 2px 2px;
+ transform:skew(-22deg) rotate(-35deg);border-radius:0 0 0 4px;pointer-events:none
+}
+.shg-bubble small{display:block;color:#644726;font:800 .69rem/1.1 system-ui;letter-spacing:.025em;margin-bottom:.3rem}
+.shg-bubble p{margin:0}
+.shg-bubble-actions{display:flex;justify-content:flex-end;align-items:center;gap:.45rem}
+.shg-bubble-actions button{
+ min-height:32px;background:none;border:0;border-bottom:1px solid #527663;padding:4px 5px;
+ color:#254c37;font:800 .71rem/1 system-ui;pointer-events:auto;cursor:pointer
+}
+.shg-bubble-actions button.shg-skip{border-color:transparent;color:#665640}
+.shg-resident:focus-visible,.shg-bubble button:focus-visible{outline:2px solid #55bca3;outline-offset:3px}
+.shg-residents[data-room=album][data-book=true]{--worker-size:clamp(32px,6dvh,62px)}
+.shg-residents[data-room=album][data-book=true] .shg-resident{pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+ .shg-resident img,.shg-resident:has(.shg-pose-b) .shg-pose-a{animation:none}
+}
+.shg-residents[data-room=album]{--worker-x:21%;--worker-y:77%;--worker-size:clamp(54px,11.4dvh,113px)}
+.shg-residents[data-room=hangar]{--worker-x:24%;--worker-y:73%;--worker-size:clamp(49px,10.8dvh,106px)}
+.shg-residents[data-room=shop]{--worker-x:19%;--worker-y:84%;--worker-size:clamp(57px,12dvh,114px)}
+.shg-residents[data-room=arena]{--worker-x:28%;--worker-y:65%;--worker-size:clamp(32px,7dvh,70px)}
+.shg-residents[data-room=crypt]{--worker-x:25%;--worker-y:68%;--worker-size:clamp(43px,9dvh,89px)}
+.shg-residents[data-room=events]{--worker-x:26%;--worker-y:92%;--worker-size:clamp(40px,11dvh,96px)}
+.shg-residents[data-room=album][data-book=true]{--worker-x:8%;--worker-y:90%;--worker-size:clamp(32px,6dvh,62px)}
+@media (min-width:540px){
+ .shg-residents[data-room=album]:not([data-book=true]){--worker-x:24%;--worker-y:72%}
+ .shg-residents[data-room=arena]{--worker-x:32%;--worker-y:66%}
+ .shg-residents[data-room=crypt]{--worker-x:31%;--worker-y:68%}
+}
+@media (max-height:480px){
+ .shg-residents{--speech-y:calc(var(--worker-y) - var(--worker-size) - 6px)}
+ .shg-bubble{top:max(120px,var(--speech-y));max-height:none;padding:.42rem .61rem .22rem}
+ .shg-bubble-actions button{min-height:28px}
+}
+.shg-residents[data-speaking=true] .shg-resident:has(.shg-pose-b) .shg-pose-a{animation:none;opacity:0}
+.shg-residents[data-speaking=true] .shg-pose-b{animation:none;opacity:1}
+.shg-residents[data-room=album]:not([data-book=true]){
+ --worker-x:74%;--worker-y:68%;
+ --speech-x:calc(var(--worker-x) - min(65vw,270px) - 8px);
+}
+.shg-residents[data-room=album]:not([data-book=true]) .shg-bubble::after{
+ left:auto;right:.7rem;transform:skew(22deg) rotate(-52deg);border-width:0 2px 2px 0;border-radius:0 0 4px 0
+}
+@media(min-width:540px){
+ .shg-residents[data-room=album]:not([data-book=true]){--worker-x:76%;--worker-y:65%}
+}

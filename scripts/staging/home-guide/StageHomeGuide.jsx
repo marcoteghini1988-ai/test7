@@ -1,17 +1,33 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {characterArt} from '../fleetNext/launchCharacters.js';
 import './StageHomeGuide.css';
 
 export const HOME_GUIDES={
- album:['Biblioteca','Archivista',5,'Tocca un simbolo sul menu laterale: dal pavimento salirà l’album della categoria. Tocca la copertina per aprirlo e scorri sulle pagine per sfogliarlo. Le carte in trasparenza sono quelle che ti mancano.'],
- hangar:['Officina','Capomeccanico',7,'Qui controlli e ripari la tua Madre. Nella postazione centrale puoi anche scegliere quale portare in battaglia. Le frecce ti portano alle postazioni di supporto disponibili.'],
- shop:['Mercato','Venditore',6,'Dal bancone scegli cosa vedere: pacchetti, carte singole, mazzi o scambi. Tocca un articolo per vedere cosa contiene e quanto costa. Un pacchetto contiene cinque carte: dopo l’acquisto, aprilo per scoprirle.'],
- arena:['Arena','Stratega di flotta',11,'Scegli una modalità tra quelle disponibili per vedere le regole e iniziare la sfida. Le modalità competitive hanno punteggi e classifiche: non confonderle con le sfide della campagna.'],
- crypt:['Cripta','Custode',13,'Scorri tra le postazioni per scoprire a quale Madre sono dedicate. Quando hai recuperato una Madre, segui la sua postazione: restaurala se necessario, poi colloca la macchina.'],
- events:['Eventi','Ufficiale di servizio',9,'Qui trovi le missioni giornaliere. Controlla gli obiettivi e l’avanzamento; torna qui quando ne completi uno per vedere le ricompense disponibili.'],
+ album:{name:'Mira',role:'Bibliotecaria',work:'riordina gli album',lines:[]},
+ hangar:{name:'Tessa',role:'Meccanica',work:'controlla gli attrezzi',lines:[
+  'Qui rimettiamo in sesto le macchine. La postazione centrale è per la Madre.',
+  'Usa le frecce per raggiungere le postazioni di supporto disponibili.'
+ ]},
+ shop:{name:'Neri',role:'Venditore',work:'sistema la merce',lines:[
+  'Cerchi carte o un mazzo? Scorri tra gli espositori e tocca quello che ti interessa.',
+  'Dopo un acquisto puoi aprire il pacchetto qui. Le carte che scopri vanno in collezione.'
+ ]},
+ arena:{name:'Dario',role:'Allenatore',work:'controlla le sfide sul suo tablet',lines:[
+  'Prima di entrare in plancia scegli l’ingresso della modalità che vuoi provare.',
+  'Le sfide competitive hanno la loro classifica. Le partite della campagna partono invece dalla mappa.'
+ ]},
+ crypt:{name:'Iva',role:'Custode della Cripta',work:'cura le postazioni delle Madri',lines:[
+  'Ogni postazione ha una storia. Scorri per scoprire a quale macchina appartiene.',
+  'Quando riporti una Madre, trova il suo posto. Se è ancora danneggiato, restauralo prima di collocarla.'
+ ]},
+ events:{name:'Ada',role:'Addetta alle missioni',work:'aggiorna il registro delle sfide',lines:[
+  'Qui trovi le missioni di oggi. Il registro ti fa vedere a che punto sei.',
+  'Quando ne completi una, torna qui a ritirare la ricompensa.'
+ ]},
 };
-const seenKey='eclissi.collaudo.home-guide.v1.';
+const artwork=import.meta.glob('./residenti/*.webp',{eager:true,query:'?url',import:'default'});
+const path=(room,pose)=>artwork['./residenti/'+room+'-'+pose+'.webp'];
+const seenKey='eclissi.collaudo.home-guide.v2.';
 const seenInMemory=new Set();
 function hasSeen(room){
  try{return seenInMemory.has(room)||localStorage.getItem(seenKey+room)==='1';}catch{return seenInMemory.has(room);}
@@ -23,65 +39,59 @@ function markSeen(room){
 
 export default function StageHomeGuide({room}){
  if(globalThis.__eclissiStageStorage!==true||!HOME_GUIDES[room])return null;
- return room==='album'?<LibraryGuide/>:<Guide key={room} room={room}/>;
+ return <Resident key={room} room={room}/>;
 }
 
-function LibraryGuide(){
- const [step,setStep]=useState(()=>hasSeen('album')?null:'index');
+function Resident({room}){
+ const {name,role,work,lines}=HOME_GUIDES[room];
+ const [guide,setGuide]=useState(()=>hasSeen(room)?null:0);
+ const [help,setHelp]=useState(false);
+ const [libraryState,setLibraryState]=useState({selected:false,book:false,inspection:false});
  useEffect(()=>{
-  if(!step||step==='pages')return;
-  function observe(){
+  if(room!=='album')return;
+  const observe=()=>{
    const scene=document.querySelector('.rr-scene.gallery');
-   const category=scene?.querySelector('.wall-index button[aria-pressed="true"] img');
-   if(scene?.querySelector('.g-book'))setStep('pages');
-   else if(step==='index'&&category)setStep('cover');
-   else if(step==='cover'&&scene&&!category&&!scene.querySelector('.g-inspection'))setStep('index');
-  }
-  const changes=new MutationObserver(observe);
-  changes.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
-  observe();
-  return ()=>changes.disconnect();
- },[step]);
- if(!step)return null;
- const copy={
-  index:'Tocca un simbolo sul menu a destra: dal pavimento salirà l’album della categoria.',
-  cover:'Quando l’album è salito, tocca la copertina per aprirlo.',
-  pages:'Scorri verso sinistra o destra per girare pagina. Le carte in trasparenza sono quelle che ti mancano.',
- }[step];
- return createPortal(<aside className="shg-library" aria-label="Guida Biblioteca">
-  <img src={characterArt('character-general-05',true,'it')} alt=""/>
-  <p aria-live="polite">{copy}</p>
-  <button type="button" onClick={()=>{markSeen('album');setStep(null);}}>{step==='pages'?'Ho capito':'Salta'}</button>
- </aside>,document.body);
-}
-
-function Guide({room}){
- const [first,setFirst]=useState(()=>!hasSeen(room));
- const [tip,setTip]=useState(false);
- const dialog=useRef(null);
- const previous=useRef(null);
- const [name,role,n,copy]=HOME_GUIDES[room];
- const art=characterArt('character-general-'+String(n).padStart(2,'0'),true,'it');
- useEffect(()=>{
-  if(!first)return;
-  const node=dialog.current;
-  previous.current=document.activeElement;
-  node.showModal();
-  return ()=>{if(node.open)node.close();const target=previous.current;if(target?.isConnected&&target!==document.body)target.focus({preventScroll:true});};
- },[first]);
- function finish(){markSeen(room);setFirst(false);}
- return <>
-  {room==='shop'&&!first&&<aside className="shg-seller" aria-label="Venditore del Mercato">
-   {tip&&<div id="shg-seller-tip" className="shg-seller-tip"><p>Come posso aiutarti oggi?</p><p>{copy}</p></div>}
-   <button type="button" aria-label="Venditore: Come posso aiutarti oggi?" aria-expanded={tip} aria-controls={tip?'shg-seller-tip':undefined} onClick={()=>setTip(v=>!v)}><img src={art} alt=""/><span aria-hidden="true">?</span></button>
-  </aside>}
-  {first&&createPortal(<dialog className="shg-guide" ref={dialog} onCancel={e=>{e.preventDefault();finish();}} aria-labelledby="shg-title" aria-describedby="shg-copy">
-    <div className="shg-portrait"><img src={art} alt=""/></div>
-    <div className="shg-text">
-     <p className="shg-role">{role}</p>
-     <h2 id="shg-title">{name}</h2><p id="shg-copy">{copy}</p>
-     <div className="shg-actions"><button type="button" onClick={finish}>Salta</button><button type="button" autoFocus onClick={finish}>Ho capito</button></div>
-    </div>
-   </dialog>,document.body)}
- </>;
+   const book=!!scene?.querySelector('.g-book');
+   const selected=!!scene?.querySelector('.wall-index button[aria-pressed="true"] img');
+   const inspection=!!scene?.querySelector('.g-inspection');
+   setLibraryState(old=>old.book===book&&old.selected===selected&&old.inspection===inspection?old:{book,selected,inspection});
+  };
+  const observer=new MutationObserver(observe);
+  observer.observe(document.querySelector('.approved-village-home')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+  observe();return()=>observer.disconnect();
+ },[room]);
+ const first=guide!==null;
+ const line=room==='album'?
+   libraryState.book?'Scorri sulle pagine per sfogliare. Le carte in trasparenza sono quelle che ti mancano.':
+   libraryState.selected?'Quando l’album è salito, tocca la copertina per aprirlo.':
+   'Tocca un simbolo sul menu a destra: dal pavimento salirà l’album di quella categoria.':
+   lines[guide??0];
+ const copy=first||help?(help&&room==='shop'?'Come posso aiutarti oggi?':line):null;
+ const poseA=path(room,'a'),poseB=path(room,'b');
+ const close=()=>{if(first){markSeen(room);setGuide(null);}setHelp(false);};
+ const next=()=>{
+  if(first&&room!=='album'&&guide+1<lines.length)setGuide(guide+1);
+  else close();
+ };
+ const bookView=room==='album'&&(libraryState.book||libraryState.inspection);
+ if(!poseA)return null;
+ return createPortal(<div className="shg-residents" data-room={room} data-speaking={!!copy} data-book={bookView?'true':undefined}>
+  <button className="shg-resident" type="button" aria-label={name+', '+role+'; '+work}
+   aria-expanded={!!copy} title={role} onClick={()=>{
+    if(first)return;
+    setHelp(v=>!v);
+   }}>
+   <img className="shg-pose-a" src={poseA} alt="" draggable="false"/>
+   {poseB&&<img className="shg-pose-b" src={poseB} alt="" draggable="false"/>}
+  </button>
+  {copy&&!libraryState.inspection&&<section className="shg-bubble" aria-label={'Parla '+name}>
+   <small>{name} · {role}</small><p aria-live="polite">{copy}</p>
+   <div className="shg-bubble-actions">
+    {first&&<button type="button" className="shg-skip" onClick={close}>Salta</button>}
+    {(!first||room!=='album'||libraryState.book)&&<button type="button" onClick={next}>
+     {first&&room!=='album'&&guide+1<lines.length?'Continua':first?'Ho capito':'Chiudi'}
+    </button>}
+   </div>
+  </section>}
+ </div>,document.body);
 }

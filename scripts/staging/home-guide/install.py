@@ -14,3 +14,11 @@ if imp not in text:
     target.write_text(imp+text.replace(anchor,mount+anchor))
 for filename in ("StageHomeGuide.jsx","StageHomeGuide.css"):
     shutil.copyfile(Path(__file__).with_name(filename),root/filename)
+
+art_src=Path(__file__).with_name("residenti")
+art_dest=root/"residenti"
+art_dest.mkdir(exist_ok=True)
+for room in ("album","arena","crypt","events","hangar","shop"):
+    assert (art_src/(room+"-a.webp")).is_file(), "manca l'abitante di "+room
+for asset in art_src.glob("*.webp"):
+    shutil.copyfile(asset,art_dest/asset.name)
