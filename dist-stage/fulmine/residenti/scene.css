@@ -50,3 +50,39 @@ body>.vt-resident-layer{position:fixed;z-index:330}
 @media(prefers-reduced-motion:reduce){
  .vt-resident-a,.vt-resident-b{animation:none}
 }
+
+/* One anchored figure within each individual native art plate. The illustrated
+   gait changes with the travel distance; neither figure switches rooms. */
+.vt-centrale-persona{
+ position:absolute;z-index:3;inset:0;pointer-events:none;
+}
+.vt-centrale-persona .vt-resident-sprite{
+ --x:var(--tech-x);--y:var(--tech-y);--h:var(--tech-h);
+ width:auto;aspect-ratio:.69;
+ translate:0 0;
+}
+.vt-centrale-persona[data-state=pronto] .vt-resident-sprite{
+ left:calc(var(--tech-x) + var(--tech-start));
+ top:calc(var(--tech-y) + var(--tech-slope));
+}
+.vt-centrale-persona[data-state=pronto] :is(.vt-resident-a,.vt-resident-b){animation:none}
+.vt-centrale-persona[data-state=cammino] .vt-resident-sprite{animation:vt-centrale-walk 1.62s linear both}
+.vt-centrale-persona .vt-centrale-step{opacity:0}
+.vt-centrale-persona[data-state=cammino] :is(.vt-resident-a,.vt-resident-b){opacity:0;animation:none}
+.vt-centrale-persona[data-state=cammino] .vt-centrale-step-1{animation:vt-centrale-frame-1 .54s steps(1,end) 3 both}
+.vt-centrale-persona[data-state=cammino] .vt-centrale-step-2{animation:vt-centrale-frame-2 .54s steps(1,end) 3 both}
+.vt-centrale-persona[data-state=cammino] .vt-centrale-step-3{animation:vt-centrale-frame-3 .54s steps(1,end) 3 both}
+.vt-centrale-persona[data-speaking=true] .vt-resident-a{animation:none;opacity:0}
+.vt-centrale-persona[data-speaking=true] .vt-resident-b{animation:none;opacity:1}
+.vt-centrale-persona[data-station=risorsa][data-state=lavoro] :is(.vt-resident-a,.vt-resident-b){animation-duration:4.15s}
+@keyframes vt-centrale-walk{
+ from{left:calc(var(--tech-x) + var(--tech-start));top:calc(var(--tech-y) + var(--tech-slope))}
+ to{left:var(--tech-x);top:var(--tech-y)}
+}
+@keyframes vt-centrale-frame-1{0%{opacity:1}32%,100%{opacity:0}}
+@keyframes vt-centrale-frame-2{0%{opacity:0}32%{opacity:1}66%,100%{opacity:0}}
+@keyframes vt-centrale-frame-3{0%{opacity:0}66%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .vt-centrale-persona .vt-resident-sprite,.vt-centrale-persona .vt-centrale-step{animation:none!important}
+ .vt-centrale-persona .vt-centrale-step{opacity:0!important}
+}

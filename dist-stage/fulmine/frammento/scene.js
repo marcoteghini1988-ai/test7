@@ -172,7 +172,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
    const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
    panel.addEventListener('click',close);done.addEventListener('click',close);
-   panel.append(full,done);plate.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
+   panel.append(full,done);el.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
   }
   function playReceiptAgain(r){
    hideInspect();

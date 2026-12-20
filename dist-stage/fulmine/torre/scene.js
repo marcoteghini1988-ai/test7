@@ -63,6 +63,32 @@ function open({onClose}={}){
   plate.append(panel);
   return panel;
  });
+ // Physical rooftop chest, deliberately closed with no inventory or payout.
+ const chest=button('tf-baule-vetta','Esamina il forziere dei protettori');
+ chest.append(art('baule-vetta',''));
+ chest.setAttribute('aria-expanded','false');
+ floors[3].append(chest);
+ const inspect=create('section','fa-speech tf-vignetta tf-baule-vignetta');
+ inspect.hidden=true;inspect.setAttribute('aria-label','Forziere dei protettori');
+ const chestPreview=art('baule-vetta','fa-speech-portrait tf-baule-anteprima');
+ const details=create('div','fa-speech-copy');
+ const endInspect=button('fa-speech-next tf-avanti jade-key','Chiudi l’esame del forziere','Chiudi');
+ details.append(create('h3','','Forziere dei protettori'),
+  create('p','fa-quote','I tre custodi vegliano su questo baule. Il sigillo è ancora intatto.'),endInspect);
+ inspect.append(chestPreview,details);el.append(inspect);
+ function closeChest(focus=false){
+  if(inspect.hidden)return;
+  inspect.hidden=true;chest.setAttribute('aria-expanded','false');
+  listen.hidden=speechOpen||!rooms[floor].keeper;
+  if(focus)chest.focus({preventScroll:true});
+ }
+ chest.addEventListener('click',()=>{
+  if(ended||inOptic||floor!==3)return;
+  if(!inspect.hidden){closeChest();return;}
+  setSpeech(false);inspect.hidden=false;listen.hidden=true;chest.setAttribute('aria-expanded','true');
+  endInspect.focus({preventScroll:true});
+ });
+ endInspect.addEventListener('click',()=>closeChest(true));
  const stamp=create('div','tf-stamp');
  const tower=create('span','','Torre d’osservazione');
  const title=create('h2','',rooms[0].floor);title.tabIndex=-1;
@@ -96,6 +122,7 @@ function open({onClose}={}){
  let lastPinch=0;
  function render(next,focus=true){
   if(ended||inOptic)return;
+  closeChest();
   floor=clamp(next,0,rooms.length-1);
   speechOpen=floor!==rooms.length-1;
   const room=rooms[floor];
@@ -117,6 +144,7 @@ function open({onClose}={}){
  function zoom(mult){z=clamp(z*mult,1,3);transform();}
  function setOptic(on){
   if(inOptic===on||ended)return;
+  closeChest();
   inOptic=on;optic.hidden=!on;
   if(on){x=0;y=0;z=1.12;el.dataset.ottica='aperta';transform();view.focus({preventScroll:true});}
   else {delete el.dataset.ottica;touches.clear();lastPinch=0;sight.focus({preventScroll:true});}
@@ -130,13 +158,13 @@ function open({onClose}={}){
   app.dispatchEvent(new Event('fulmine:presenza'));
   if(typeof onClose==='function')onClose();
  }
- function setSpeech(value){speechOpen=value;speech.hidden=!value;listen.hidden=value||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
+ function setSpeech(value){if(value)closeChest();speechOpen=value;speech.hidden=!value;listen.hidden=value||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
  listen.addEventListener('click',()=>setSpeech(!speechOpen));
  sight.addEventListener('click',()=>setOptic(true));backSight.addEventListener('click',()=>setOptic(false));
  leave.addEventListener('click',close);plus.addEventListener('click',()=>zoom(1.19));minus.addEventListener('click',()=>zoom(1/1.19));
  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();inOptic?setOptic(false):close();});
  el.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();inOptic?setOptic(false):close();return;}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!inspect.hidden)closeChest(true);else inOptic?setOptic(false):close();return;}
  });
  const distance=()=>{const [a,b]=touches.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;};
  view.addEventListener('pointerdown',e=>{if(e.button!==0)return;view.setPointerCapture?.(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});lastPinch=distance();});

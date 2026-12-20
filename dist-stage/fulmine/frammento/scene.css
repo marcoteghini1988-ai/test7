@@ -193,3 +193,5 @@ dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
 .f1-world[data-sala=quarta] .f1-item[data-kind=resource] .f1-amount{color:#8df2ff}
 
 .f1-room:has(.f1-unbox,.f1-sample,.f1-resources,.f1-inspect) .vt-resident-sprite{pointer-events:none}
+.f1-room>.f1-inspect{box-sizing:border-box;z-index:60;padding:clamp(18px,4dvh,42px) clamp(18px,5vw,36px) clamp(18px,5dvh,50px);overflow:hidden}
+.f1-room>.f1-inspect img{max-width:min(390px,100%);min-width:0}

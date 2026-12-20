@@ -121,3 +121,15 @@
 }
 
 .tf-vignetta{font-family:Georgia,serif}
+
+.tf-floor[data-piano="3"] .tf-baule-vetta{
+ position:absolute;z-index:3;top:72%;left:62%;width:17%;min-width:44px;min-height:44px;
+ transform:translate(-50%,-100%);display:block;margin:0;padding:0;border:0;
+ background:none;box-shadow:none;pointer-events:auto;touch-action:manipulation;isolation:isolate;
+}
+.tf-baule-vetta img{width:100%;height:auto;display:block;position:relative;pointer-events:none;user-select:none;filter:drop-shadow(.08rem .14rem .12rem #100d0b88)}
+.tf-baule-vetta::before{
+ content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-1%;height:13%;
+ background:radial-gradient(ellipse,#22160ea8,transparent 71%);pointer-events:none;
+}
+.tf-vignetta .tf-baule-anteprima{object-fit:contain;object-position:center;background:#10222b;padding:8px;box-sizing:border-box}
