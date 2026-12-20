@@ -14,6 +14,19 @@
  // non una seconda copia. Nessun caricamento anticipato di altri villaggi.
  const live=new Map();
  if(root.__eclissiStageStorage!==true)return;
+ const cryptCurrencyLedger=({read,write,balance})=>Object.freeze({
+  balance:()=>Math.floor(balance(read())),
+  purchase(cost,apply){
+   const before=read();
+   if(!Number.isSafeInteger(cost)||cost<0||balance(before)<cost)return {ok:false,reason:'element_credits'};
+   if(!write({...before,credits:balance(before)-cost,revision:before.revision+1}))return {ok:false,reason:'storage'};
+   try{
+    const reply=apply();
+    if(reply.ok)return reply;
+    write(before);return reply;
+   }catch{write(before);return {ok:false,reason:'storage'};}
+  }
+ });
  const centralKey='eclissi-stage-2040-centrale-v1:';
  const STAGE_FUNDS=1_000_000_000;
  const copy=value=>JSON.parse(JSON.stringify(value));
@@ -263,7 +276,7 @@ function createVoltera(options={}){
   register(label,status);
   try{if(root.parent!==root)root.parent?.CampagnaEconomia?.register(label,status);}catch{}
  }
- return Object.freeze({status,plant,credit,spendCredits,activate,upgrade:()=>plant.start('crediti'),purchase:()=>response(false,'invalid'),consume:amount=>whole(amount)&&amount>0?access()?.spendEnergy(amount)??response(false,'energy'):response(false,'invalid'),market,workshop});
+ return Object.freeze({status,plant,crypt:cryptCurrencyLedger({read:tick,write,balance:s=>s.credits}),credit,spendCredits,activate,upgrade:()=>plant.start('crediti'),purchase:()=>response(false,'invalid'),consume:amount=>whole(amount)&&amount>0?access()?.spendEnergy(amount)??response(false,'energy'):response(false,'invalid'),market,workshop});
 }
 
  function create(element,options={}){
@@ -373,7 +386,7 @@ function createVoltera(options={}){
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
+  return Object.freeze({status,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits}),credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
  }
  const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;

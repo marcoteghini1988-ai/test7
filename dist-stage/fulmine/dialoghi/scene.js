@@ -126,10 +126,8 @@ function dotazioni(){
  const rows=[
   ['Crediti normali',fmt(r?.normal??0)+' / '+fmt(r?.normalCapacity??20000)],
   ['Prismi',fmt(r?.prisms??0)],
-  ['Materiali da costruzione',fmt(kit.buildingMaterials??0)],
-  ['Minerale',fmt(kit.minerals??0)],
   ...pools.flatMap(p=>[
-   ['Crediti '+p.element,fmt(p.marketCredits||0)+' / '+fmt(p.marketCapacity||0)],
+   ['Crediti '+p.element,fmt(window.CampagnaEconomia?.create?.(p.element,{register:false})?.crypt?.balance?.()??0)+' / '+fmt(p.marketCapacity||0)],
    ['Energia '+p.element,fmt(p.element==='Fulmine'?(r?.energy??p.energy??0):(p.energy||0))+' / '+fmt(p.capacity||0)]
   ])
  ];
