@@ -13,6 +13,13 @@ const rooms=[
   lines:'Chi è salito fin qui ha imparato dove guardare, non cosa cercare. In vetta, lascia che siano i tuoi occhi a decidere.'},
  {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'',lines:''},
 ];
+// Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
+const stairZones=[
+ {up:[[57,79],[57,66],[64,58],[71,49],[77,39],[74,33],[64,27],[47,24],[48,20],[72,27],[83,36],[94,39],[95,83]]},
+ {up:[[72,70],[74,62],[76,54],[79,45],[86,36],[94,27],[94,21],[100,22],[100,73]],down:[[0,57],[17,57],[36,61],[50,68],[52,76],[45,92],[27,96],[0,97]]},
+ {up:[[70,68],[72,63],[76,52],[80,40],[89,30],[91,14],[98,14],[100,67]],down:[[0,57],[20,57],[37,62],[47,69],[46,83],[40,93],[0,96]]},
+ {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
+];
 const src=name=>new URL(name+'.webp',base).href;
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.slice(0,3).map(x=>x.portrait),...(figures?rooms.slice(0,3).map(x=>x.figure):[])].map(name=>{
  const img=new Image();img.decoding='async';img.src=src(name);return img;
@@ -37,6 +44,15 @@ function open({onClose}={}){
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
   if(figures&&i<3)panel.append(art(room.figure,'tf-custode'));
+  for(const [way,outline] of Object.entries(stairZones[i])){
+   const delta=way==='up'?1:-1;
+   const hit=button('tf-stair tf-stair-'+way,(delta>0?'Sali: ':'Scendi: ')+rooms[i+delta].floor);
+   const xs=outline.map(([x])=>x),ys=outline.map(([,y])=>y);
+   const left=Math.min(...xs),top=Math.min(...ys),width=Math.max(...xs)-left,height=Math.max(...ys)-top;
+   Object.assign(hit.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',
+    clipPath:'polygon('+outline.map(([x,y])=>((x-left)*100/width)+'% '+((y-top)*100/height)+'%').join(',')+')'});
+   hit.addEventListener('click',()=>render(i+delta));panel.append(hit);
+  }
   plate.append(panel);
   return panel;
  });
@@ -49,11 +65,6 @@ function open({onClose}={}){
  const quote=create('blockquote','');
  const portrait=art(rooms[0].portrait,'tf-portrait');
  speech.append(portrait,speaker,quote);el.append(speech);
- const ascent=button('tf-way tf-up jade-key','Sali al primo piano');
- const descent=button('tf-way tf-down jade-key','Scendi al piano terra');
- const arrows=(b,s,text)=>{
-  b.replaceChildren(create('span','tf-chevron',s),create('span','tf-way-label',text));
- };
  const listen=button('tf-listen jade-key','Mostra o nascondi la vignetta','❞');
  listen.setAttribute('aria-expanded','true');
  const sight=button('tf-sight','Usa il binocolo');
@@ -61,7 +72,7 @@ function open({onClose}={}){
  const leave=button('tf-exit jade-key','Torna a Città Fulmine');
  leave.title='Torna a Città Fulmine';
  leave.innerHTML='<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><g stroke-linejoin="round"><path d="M5 43V6l14-3v37" fill="none" stroke="#342e27" stroke-width="4"/><path d="M5 42V6l14-3v36" fill="none" stroke="#d3b28a" stroke-width="2"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#352d26" stroke-width="5"/><path d="M29 22H13m6-6-7 6 7 6" fill="none" stroke="#fff0c9" stroke-width="2.4"/></g></svg>';
- el.append(ascent,descent,listen,sight,leave);
+ el.append(listen,sight,leave);
  const optic=create('section','tf-optic');optic.hidden=true;optic.setAttribute('aria-label','Binocolo puntato verso il retro della Cripta');
  const view=create('div','tf-view');view.tabIndex=0;
  view.setAttribute('role','group');view.setAttribute('aria-label','Retro della Cripta. Trascina per inquadrare, avvicina due dita per cambiare ingrandimento o usa le frecce e i tasti più e meno.');
@@ -71,7 +82,7 @@ function open({onClose}={}){
  const backSight=button('tf-way tf-back-sight jade-key','Torna alla vetta','‹  Vetta');
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
- let floor=0,speechOpen=true,inOptic=false,ended=false,gesture=null,x=0,y=0,z=1.12;
+ let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
  const touches=new Map();
  let lastPinch=0;
  function render(next,focus=true){
@@ -81,9 +92,6 @@ function open({onClose}={}){
   const room=rooms[floor];
   el.dataset.piano=String(floor);
   floors.forEach((f,i)=>f.hidden=i!==floor);
-  ascent.hidden=floor===rooms.length-1;descent.hidden=floor===0;
-  if(!ascent.hidden){const label=floor===2?'Vetta':'Sali';ascent.setAttribute('aria-label','Sali: '+rooms[floor+1].floor);arrows(ascent,'⌃',label);}
-  if(!descent.hidden){descent.setAttribute('aria-label','Scendi: '+rooms[floor-1].floor);arrows(descent,'⌄','Scendi');}
   speaker.textContent=room.keeper;quote.textContent=room.lines;
   if(room.portrait)portrait.src=src(room.portrait);
   speech.hidden=!room.keeper;listen.hidden=!room.keeper;sight.hidden=!!room.keeper;
@@ -117,24 +125,12 @@ function open({onClose}={}){
   speechOpen=!speechOpen;speech.hidden=!speechOpen;
   listen.setAttribute('aria-expanded',String(speechOpen));
  });
- ascent.addEventListener('click',()=>render(floor+1));descent.addEventListener('click',()=>render(floor-1));
  sight.addEventListener('click',()=>setOptic(true));backSight.addEventListener('click',()=>setOptic(false));
  leave.addEventListener('click',close);plus.addEventListener('click',()=>zoom(1.19));minus.addEventListener('click',()=>zoom(1/1.19));
  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();inOptic?setOptic(false):close();});
  el.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();inOptic?setOptic(false):close();return;}
-  if(inOptic)return;
-  if(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='ArrowDown'||e.key==='PageDown'){
-   e.preventDefault();render(floor+(['ArrowUp','PageUp'].includes(e.key)?1:-1));
-  }
  });
- world.addEventListener('pointerdown',e=>{if(inOptic||!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture?.(e.pointerId);});
- world.addEventListener('pointerup',e=>{
-  if(gesture?.id!==e.pointerId)return;
-  const dy=e.clientY-gesture.y,dx=e.clientX-gesture.x;gesture=null;
-  if(Math.abs(dy)>58&&Math.abs(dy)>1.3*Math.abs(dx))render(floor+(dy<0?1:-1));
- });
- world.addEventListener('pointercancel',()=>gesture=null);
  const distance=()=>{const [a,b]=touches.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;};
  view.addEventListener('pointerdown',e=>{if(e.button!==0)return;view.setPointerCapture?.(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});lastPinch=distance();});
  view.addEventListener('pointermove',e=>{

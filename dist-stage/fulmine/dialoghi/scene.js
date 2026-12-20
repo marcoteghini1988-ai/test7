@@ -85,6 +85,7 @@ function deny(id){
 }
 function enter(id,open){
  const opened=open();
+ if(id==='torre')return opened; // The ground-floor keeper opens with his own vignette.
  if(seen['room:'+id]||!lines[id])return opened;
  const show=ok=>{if(ok!==false)requestAnimationFrame(()=>{
   if(!city||openVignette?.open||seen['room:'+id])return;
