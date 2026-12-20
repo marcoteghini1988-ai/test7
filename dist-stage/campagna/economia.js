@@ -398,10 +398,20 @@ function createVoltera(options={}){
   function credit(amount){if(!safeInt(amount))return result(false,'invalid');const rates=LEVELS[read().level];set(Math.min(rates.creditCapacity,get()+amount));return result(true);}
   function spendCredits(amount){return safeInt(amount)?result(true):result(false,'invalid');}
   function activate(){const s=read();if(s.level)return result(false,'owned');return write({...s,level:1})?result(true):result(false,'invalid');}
-  function upgrade(){
-   const s=read();if(!s.level)return result(false,'inactive');const cost=LEVELS[s.level].nextUpgrade;if(cost===null)return result(false,'max');
-   if(!write({...s,level:s.level+1}))return result(false,'invalid');
-   return result(true);
+  function quoteUpgrade(s=read()){
+   if(!s.level)return result(false,'inactive');
+   const cost=LEVELS[s.level].nextUpgrade;if(cost===null)return result(false,'max');
+   const credits=Math.min(cost,Math.floor(s.credits)),missing=cost-credits;
+   return {ok:true,cost,credits,missing,prisms:Math.ceil(missing/2),revision:s.revision,from:s.level};
+  }
+  function upgrade(accepted){
+   const s=read(),q=quoteUpgrade(s);
+   if(!q.ok)return q;
+   if(q.prisms&&!accepted)return {...q,ok:false,reason:'confirm-prisms'};
+   if(accepted&&!['cost','credits','missing','prisms','revision','from'].every(k=>accepted[k]===q[k]))
+    return {...q,ok:false,reason:'quote'};
+   if(!write({...s,level:s.level+1,credits:s.credits-q.credits,revision:s.revision+1}))return result(false,'invalid');
+   return q;
   }
   function purchase(kind){
    const s=read();
@@ -423,7 +433,7 @@ function createVoltera(options={}){
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
+  return Object.freeze({status,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,quoteUpgrade,upgrade,purchase,consume,market,workshop});
  }
  const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;

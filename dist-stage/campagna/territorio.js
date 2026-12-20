@@ -330,10 +330,42 @@
    }
    return list;
  }
+ function confermaCentraleGenerica(quote,onConfirm){
+   const existing=document.getElementById('preventivo-centrale-generica');
+   if(existing)return;
+   const dlg=document.createElement('dialog');dlg.id='preventivo-centrale-generica';
+   dlg.className='jade-panel';
+   dlg.style.cssText='max-width:min(90vw,390px);padding:18px;border:1px solid #ac925c;border-radius:12px;background:#102725;color:#fff4d7';
+   dlg.setAttribute('aria-labelledby','preventivo-centrale-generica-titolo');
+   const title=document.createElement('h2');title.id='preventivo-centrale-generica-titolo';text(title,'Confermi il potenziamento?');
+   const split=document.createElement('p');text(split,quote.credits+' Crediti '+cfg.element+' + '+quote.prisms+' '+(quote.prisms===1?'Prisma':'Prismi'));
+   const total=document.createElement('small');text(total,'Prezzo: '+quote.cost+' Crediti '+cfg.element+'. Quota mancante: '+quote.missing+' · 1 Prisma copre fino a 2 Crediti.');
+   const actions=document.createElement('p');actions.style.cssText='display:flex;justify-content:flex-end;gap:8px';
+   const previous=document.activeElement,finish=()=>{if(dlg.open)dlg.close();dlg.remove();if(previous?.isConnected)previous.focus();};
+   const cancel=button('Annulla',finish,{alt:true});cancel.classList.add('jade-key');
+   const confirm=button('Conferma',()=>{finish();onConfirm();});confirm.classList.add('jade-key');
+   cancel.style.minHeight=confirm.style.minHeight='44px';
+   actions.append(cancel,confirm);dlg.append(title,split,total,actions);
+   dlg.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+   dlg.addEventListener('cancel',e=>{e.preventDefault();finish();});
+   document.body.append(dlg);try{dlg.showModal();cancel.focus();}catch{finish();}
+ }
  function potenziaCentrale(){
+   const succeed=()=>{
+     refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);
+   };
    const r=eco.upgrade();
+   if(r.reason==='confirm-prisms'){
+     confermaCentraleGenerica(r,()=>{
+       const exact=eco.upgrade(r);
+       if(exact.ok){succeed();if(!plate.hidden){renderPopover();jade.focus();}}
+       else if(exact.reason==='quote')say('Il preventivo è cambiato. Controlla e conferma di nuovo.');
+       else failure(exact.reason);
+     });
+     return false;
+   }
    if(!r.ok){failure(r.reason);return false;}
-   refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);return true;
+   succeed();return true;
  }
  function renderPopover(){
    if(!chosen||plate.hidden)return;
