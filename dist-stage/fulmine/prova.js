@@ -458,9 +458,24 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
     else if(result.prisms)jade.notice('Restauro avviato. Quota mancante coperta da '+result.prisms+' Prismi di prova.');
     jade.focus();
    };
-   const result=apply();
-   if(result.reason!=='confirm-prisms'){report(result);return;}
-   dialoghi?.confirmPrisms(B[id].nome,'Completa il costo del restauro con la quota di Prismi qui sotto.',result,()=>report(apply(result.prisms)));
+   const read=()=>{
+    const snap=vol.snapshot(),spec=vol.builds[id];
+    if(!snap||!spec||snap.restored.includes(id)||snap.pending[id]||(id==='arena'&&!snap.boss)||Object.keys(snap.pending).length>=2)return null;
+    const paidNormal=Math.min(snap.normal,spec.normal),paidEnergy=Math.min(snap.energy,spec.energy);
+    const missing={normal:spec.normal-paidNormal,energy:spec.energy-paidEnergy};
+    const normal='Crediti normali',energy='Energia Fulmine';
+    return {ok:true,total:[[normal,spec.normal],[energy,spec.energy]],paid:[[normal,paidNormal],[energy,paidEnergy]],
+     short:[[normal,missing.normal],[energy,missing.energy]],prisms:vol.prismCost(missing),detail:spec.minutes+' min · Saldo invariato fino alla conferma.'};
+   };
+   dialoghi?.previewPayment({id:'preventivo-restauro-voltera',title:'Costo del restauro · '+B[id].nome,read,
+    valid:()=>scene==='citta'&&sel===id,onInvalid:()=>jade.notice('Restauro non disponibile.' )})
+    .then(accepted=>{
+     if(!accepted||scene!=='citta'||sel!==id)return;
+     const live=read();
+     if(!live||JSON.stringify(live)!==JSON.stringify(accepted)){jade.notice('Il preventivo è cambiato. Controlla il costo aggiornato.');return;}
+     report(apply(accepted.prisms));
+    });
+   
   }});
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
     restored:done,entryNote:locked?words.locked:Jade.words(CityJade.lang).restore,

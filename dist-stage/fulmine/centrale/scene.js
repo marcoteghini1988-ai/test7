@@ -287,6 +287,26 @@ function open({onClose,treasureTotals,plant}={}){
   let messageTimer;
   const action=(operation)=>()=>{
    if(ended||i!==active||performance.now()<mutedClickUntil)return;
+   if(operation==='start'){
+    const read=()=>{
+     const snap=plant.status(),deposit=snap.deposits?.[rooms[i].id],cost=deposit?.nextCost;
+     if(!snap.active||!Number.isSafeInteger(cost)||!deposit||deposit.remaining>0)return null;
+     const label='Crediti Fulmine',paid=Math.min(snap.credits,cost),missing=cost-paid;
+     if(missing>0&&!snap.unlimitedPrisms)return null;
+     const prisms=Number(snap.missingPrisms?.[rooms[i].id]??0);
+     return {ok:true,total:[[label,cost]],paid:[[label,paid]],short:[[label,missing]],prisms,
+      detail:'Livello '+(deposit.level+1)+' → '+(deposit.level+2)+' · '+deposit.nextMinutes+' min.'};
+    };
+    window.FulmineDialoghi?.previewPayment({id:'preventivo-deposito-voltera',title:'Costo del miglioramento · '+rooms[i].title,
+     read,valid:()=>!ended&&i===active,onInvalid:()=>show({ok:false,reason:'invalid'},operation)})
+     .then(accepted=>{
+      if(!accepted||ended||i!==active)return;
+      const live=read();
+      if(!live||JSON.stringify(live)!==JSON.stringify(accepted)){show({ok:false,reason:'quote'},operation);return;}
+      show(plant.start(rooms[i].id,accepted.prisms),operation);
+     });
+    return;
+   }
    const apply=(yes)=>plant[operation](rooms[i].id,yes);
    const result=apply();
    if(result.reason==='confirm-prisms'){

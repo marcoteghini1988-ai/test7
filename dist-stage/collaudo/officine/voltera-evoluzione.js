@@ -60,7 +60,7 @@ function create({active,storage,localWallet,prismWallet,now,randomId,lock}){
    try{return localWallet()?.workshop?.quote?.(plan.credits,plan.energy)||error('centrale');}
    catch{return error('centrale');}
   },
-  start(side,s,ticket,persistTicket,approvedPrisms){
+  start(side,s,ticket,persistTicket,approvedPrisms,approvedPayment){
    return run(side,async()=>{
     const plan=next[s?.from]===s?.to&&recipes[s.to];
     if(!plan)return error('livello');
@@ -68,6 +68,7 @@ function create({active,storage,localWallet,prismWallet,now,randomId,lock}){
     const pool=localWallet()?.workshop;if(!pool?.spend)return error('centrale');
     const q=pool.quote?.(plan.credits,plan.energy);
     if(q?.ok&&((q.prisms??0)>0||(approvedPrisms??0)>0)&&(q.prisms??0)!==approvedPrisms)return error('quote_changed');
+    if(approvedPayment&&q?.ok&&!['paidCredits','paidEnergy','missingCredits','missingEnergy','prisms'].every(k=>approvedPayment[k]===q[k]))return error('quote_changed');
     let t=ticket;
     if(t&&(!receiptKey(t.id)||!Number.isSafeInteger(t.startedAt)||t.instanceId!==s.instanceId||t.to!==s.to))return error('ricevuta');
     if(!t){
@@ -78,7 +79,7 @@ function create({active,storage,localWallet,prismWallet,now,randomId,lock}){
     }
     const job={from:s.from,to:s.to,startedAt:t.startedAt,readyAt:t.startedAt+plan.minutes*60000};
     if(before.row.evolution&&!same(before.row,s,job))return error('copia');
-    const paid=await pool.spend(plan.credits,plan.energy,t.id);
+    const paid=await pool.spend(plan.credits,plan.energy,t.id,approvedPayment);
     if(!paid?.ok)return paid||error('centrale');
     const after=machine(storage,side,s);
     if(!after||after.row.rarita!==s.from)return error('copia');

@@ -243,7 +243,77 @@
    }
    text(progress,wins.size+'/9');
  }
+ 
+ const arenaStage=()=>window.__eclissiStageStorage===true;
+ const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);
+ const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
+ let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
+ const earnedArenaReady=()=>arenaStage()&&arenaSupported.has(slug)&&ponte?.active===true&&wonBoss&&restored.has('arena')&&eco?.market?.isStageArenaRestored?.()===true;
+ function bindArenaBridge(){
+  const target=window.frameElement;if(!target||target.campagnaArenaReward)return false;
+  target.campagnaArenaReward=Object.freeze({accept(opponent,attempt){
+   const ticket=arenaPending;
+   if(!earnedArenaReady()||room?.role!=='arena'||!ticket||ticket.opponent!==opponent||ticket.attempt!==attempt||!ponte.available(opponent))return null;
+   arenaPending=null;let done=false;
+   return Object.freeze({city:slug,opponent,settle(){
+    if(done)return {ok:true,already:true};
+    const result=eco.market.creditStageArena(attempt,opponent);
+    if(result?.ok)done=true;
+    if(result?.ok&&!result.already){
+     arenaNotice=result.credited>0?'+'+result.credited+' Crediti '+cfg.element+(result.credited<ticket.offer?' · deposito al limite':''):'Deposito al limite · nessun credito aggiunto';
+     if(room?.role==='arena'){renderRoom(false);refreshEconomy();}
+    }
+    return result?.ok?{...result,offered:ticket.offer,element:'Crediti '+cfg.element}:result;
+   }});
+  }});
+  return true;
+ }
+ function startEarnedArena(opponent){
+  if(!earnedArenaReady()||!Object.hasOwn(arenaTiers,opponent)||!ponte.available(opponent))return;
+  bindArenaBridge();const attempt=[Date.now(),++arenaSequence,Math.random().toString(36).slice(2)].join(':');
+  arenaPending={opponent,attempt,offer:arenaTiers[opponent].amount};
+  parent.postMessage({type:'campagna2040:arena-elementale',opponent,attempt},location.origin);
+ }
+ function restoredArenaActions(it,title,body,cat,booked){
+  text(title,it.name);text(cat,'Arena di '+cfg.element);
+  const supported=arenaSupported.has(slug);
+  let equipped='Boss: '+cfg.boss.name+(cfg.boss.machine!==cfg.boss.name?' · Madre: '+cfg.boss.machine:'');
+  if(!ponte?.active){
+   text(body,equipped+'. Vista di collaudo: apri dal gioco per combattere.');return;
+  }
+  if(!supported){
+   text(body,equipped+'. L’Arena del Nadir è visitabile; Event Horizon non è ancora giocabile. Nessuno scontro o premio è simulato qui.');
+  }else if(!wonBoss){
+   text(body,equipped+'. Affronta il boss sul campo. Le tre rivincite si aprono dopo il restauro.');
+   insActions.append(button('Sfida il boss',()=>ponte.challenge('boss'),{disabled:!ponte.available('boss'),control:'sfida-boss'}));
+  }else if(!booked){
+   text(body,'Il boss è stato sconfitto. Restaura l’Arena dall’esterno per aprire i tre ingressi.');
+  }else{
+   const balance=eco.crypt?.balance?.();
+   text(body,'Scegli una rivincita reale. '+(Number.isSafeInteger(balance)?'Deposito: '+balance+' Crediti '+cfg.element+'. ':'')+(arenaNotice||'Premio previsto solo dopo una vera vittoria e nei limiti del deposito.'));
+   const entries=document.createElement('div');entries.className='arena-ingressi';entries.setAttribute('aria-label','Ingressi delle rivincite');
+   for(const [id,tier] of Object.entries(arenaTiers)){
+    const opponent=Number(id),b=button(tier.name,()=>startEarnedArena(opponent),{disabled:!earnedArenaReady()||!ponte.available(opponent),control:'arena-'+tier.name.toLowerCase()});
+    const score=document.createElement('small');score.textContent='+'+tier.amount+' crediti';b.append(score);
+    b.setAttribute('aria-label',tier.name+' · '+tier.amount+' Crediti '+cfg.element);entries.append(b);
+   }
+   insActions.append(entries);
+  }
+  if(!booked&&it.restoredInterior){
+   const toggle=button(arenaPreview?'Rivedi le rovine':'Anteprima visiva del restauro',()=>{
+    arenaPreview=!arenaPreview;view(it);renderRoom(false);
+   },{alt:true,control:'arena-anteprima'});
+   toggle.setAttribute('aria-pressed',String(arenaPreview));insActions.append(toggle);
+  }
+ }
+
  function restoreBuilding(it){
+   if(arenaStage()&&it.role==='arena'){
+     if(!ponte?.active||!wonBoss||!arenaSupported.has(slug)){failure('locked');return false;}
+     if(restored.has(it.id)){failure('owned');return false;}
+     if(!eco.market.restoreStageArena?.()){failure('invalid');return false;}
+     restored.add(it.id);updateMarkers();refreshEconomy();say(CityJade.name(slug,it.id,it.name)+' · '+words.done);return true;
+   }
    if(!wonBoss&&!officinaStage?.staged){failure('locked');return false;}
    if(restored.has(it.id)){failure('owned');return false;}
    if(typeof eco.spendCredits!=='function'&&demo.restoreCost){failure('invalid');return false;}
@@ -330,44 +400,22 @@
    }
    return list;
  }
- function confermaCentraleGenerica(quote,onConfirm){
-   const existing=document.getElementById('preventivo-centrale-generica');
-   if(existing)return;
-   const dlg=document.createElement('dialog');dlg.id='preventivo-centrale-generica';
-   dlg.className='jade-panel';
-   dlg.style.cssText='max-width:min(90vw,390px);padding:18px;border:1px solid #ac925c;border-radius:12px;background:#102725;color:#fff4d7';
-   dlg.setAttribute('aria-labelledby','preventivo-centrale-generica-titolo');
-   const title=document.createElement('h2');title.id='preventivo-centrale-generica-titolo';text(title,'Confermi il potenziamento?');
-   const split=document.createElement('p');text(split,quote.credits+' Crediti '+cfg.element+' + '+quote.prisms+' '+(quote.prisms===1?'Prisma':'Prismi'));
-   const total=document.createElement('small');text(total,'Prezzo: '+quote.cost+' Crediti '+cfg.element+'. Quota mancante: '+quote.missing+' · 1 Prisma copre fino a 2 Crediti.');
-   const actions=document.createElement('p');actions.style.cssText='display:flex;justify-content:flex-end;gap:8px';
-   const previous=document.activeElement,finish=()=>{if(dlg.open)dlg.close();dlg.remove();if(previous?.isConnected)previous.focus();};
-   const cancel=button('Annulla',finish,{alt:true});cancel.classList.add('jade-key');
-   const confirm=button('Conferma',()=>{finish();onConfirm();});confirm.classList.add('jade-key');
-   cancel.style.minHeight=confirm.style.minHeight='44px';
-   actions.append(cancel,confirm);dlg.append(title,split,total,actions);
-   dlg.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
-   dlg.addEventListener('cancel',e=>{e.preventDefault();finish();});
-   document.body.append(dlg);try{dlg.showModal();cancel.focus();}catch{finish();}
- }
  function potenziaCentrale(){
-   const succeed=()=>{
-     refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);
-   };
-   const r=eco.upgrade();
-   if(r.reason==='confirm-prisms'){
-     confermaCentraleGenerica(r,()=>{
-       const exact=eco.upgrade(r);
-       if(exact.ok){succeed();if(!plate.hidden){renderPopover();jade.focus();}}
-       else if(exact.reason==='quote')say('Il preventivo è cambiato. Controlla e conferma di nuovo.');
-       else failure(exact.reason);
-     });
-     return false;
-   }
-   if(!r.ok){failure(r.reason);return false;}
-   succeed();return true;
+   const preview=window.CampagnaCentrale?.previewPayment,adapt=window.CampagnaCentrale?.quoteView;
+   if(!preview||!adapt)return false;
+   const valid=()=>!plate.hidden||room?.role==='production';
+   preview({id:'preventivo-centrale-generica',title:'Costo del potenziamento',
+    read:()=>adapt(cfg.element,eco.quoteUpgrade()),valid})
+    .then(quote=>{
+     if(!quote||!valid())return;
+     const r=eco.upgrade(quote);
+     if(r.ok){refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);if(!plate.hidden){renderPopover();jade.focus();}}
+     else if(r.reason==='quote'){say('Il preventivo è cambiato. Controlla il costo aggiornato.');potenziaCentrale();}
+     else failure(r.reason);
+    });
+   return false;
  }
- function renderPopover(){
+  function renderPopover(){
    if(!chosen||plate.hidden)return;
    actions.replaceChildren();
    const caption=q('#categoria-azioni'), title=q('#titolo-azioni'), desc=q('#descrizione-azioni');
@@ -403,8 +451,8 @@
      }
      const buttons=[];
      if(open)buttons.push({kind:arena||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)?'enter':'inspect',fire:()=>inspect(it)});
-     if(!done&&(wonBoss||officinaStage?.staged)&&repairable(it)){
-       buttons.push({kind:central?'rebuild':'restore',cost:demo.restoreCost,fire:()=>{
+     if(!done&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
+       buttons.push({kind:central?'rebuild':'restore',cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          if(restoreBuilding(it)){renderPopover();jade.focus();}
        }});
      }
@@ -421,7 +469,7 @@
    updateMarkers();updateLayout();
  }
  function view(it){
-   const pic=q('#foto-ispezione'), ok=restored.has(it.id);
+   const pic=q('#foto-ispezione'), ok=restored.has(it.id)||(arenaStage()&&it.role==='arena'&&arenaPreview);
    const interior=ok&&it.restoredInterior||it.interior;
    const src=interior||(ok?it.restoredArt:it.art);
    const mode=interior?'interno':'figura';
@@ -435,6 +483,15 @@
    if(pic.complete&&pic.naturalWidth)pic.hidden=false;
  }
  function inspect(it){
+   if(slug==='luce'&&it.id==='landmark'&&window.CasaSpecchiLuce&&it.interior){
+     if(window.CasaSpecchiLuce.open({background:it.interior,opponents:[0,4,8].map(n=>cfg.opponents[n]?.art),onClose:()=>{sceneToMap();choose('building',it.id,true,false);}})){
+       jade.hide();stage.hidden=true;plate.hidden=true;return;
+     }
+   }
+   if(it.role==='production'&&window.CampagnaCentrale?.open({
+     slug,element:cfg.element,title:CityJade.name(slug,it.id,it.name),description:it.description,
+     eco,onClose:()=>choose('building',it.id,true,false),onUpdate:()=>{refreshEconomy();updateMarkers();}
+   }))return;
    if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged){failure('locked');return;}
    if(it.role==='workshop'&&officinaStage?.staged){
      const opened=officinaStage.open({city:slug,label:CityJade.name(slug,it.id,it.name),onClose:()=>choose('building',it.id,true,false)});
@@ -447,7 +504,7 @@
      window.openCampaignMarket({city:slug,eco,onClose:()=>choose('building',it.id,true,false)});
      return;
    }
-   room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+   room=it;arenaPreview=false;app.dataset.scena='ispezione';app.dataset.interno=it.id;
    jade.hide();stage.hidden=true;plate.hidden=true;inspection.hidden=false;
    view(it);renderRoom(true);
  }
@@ -487,7 +544,8 @@
    if(it.role==='salvage'){
      text(body,(it.description?it.description+' ':'')+'Il deposito mostra la capienza del territorio. L’energia viene accreditata automaticamente; non c’è un ritiro manuale.');
    }
-   if(it.role==='arena'){
+   if(it.role==='arena'&&arenaStage())restoredArenaActions(it,title,body,cat,isRestored);
+   else if(it.role==='arena'){
      text(cat,ponte?.active?'Arena · Boss':'Arena · combattimento dimostrativo');
      text(title,cfg.boss.name.trim().toLocaleLowerCase('it')===cfg.boss.machine.trim().toLocaleLowerCase('it')?cfg.boss.name:cfg.boss.name+' / '+cfg.boss.machine);
      text(body,wonBoss?'Boss dimostrativo già sconfitto. I restauri del villaggio sono disponibili; non è una battaglia ufficiale.':'La simulazione sblocca i restauri e assegna '+demo.bossReward+' crediti locali di prova. Non è un combattimento del gioco.');
@@ -531,7 +589,7 @@
  }
  function refreshEconomy(status=eco?.status()){
    if(!status)return;
-   text(money,status.unlimited?'∞':status.credits);text(supply,status.unlimited?'∞':status.energy+'/'+status.capacity);
+   text(money,eco.crypt.balance());text(supply,eco.crypt.resource()+'/'+status.capacity);
    if(chosen?.type==='building'&&!plate.hidden)aggiornaBilancioCentrale(q('.risorse-centrale',actions),status);
    aggiornaBilancioCentrale(roomControls.resources,status);
    if(app.dataset.livello!==String(status.level)){
@@ -540,7 +598,7 @@
    }
    if(q('#produzione').hidden===false){
      text(q('#livello-produzione'),'Livello '+status.level+'/3');
-     text(q('#energia-produzione'),status.energy+'/'+status.capacity);
+     text(q('#energia-produzione'),eco.crypt.resource()+'/'+status.capacity);
      text(q('#ritmo-produzione'),status.level?creditoOrario(status.creditsPerMinute*60)+' crediti centrale/ora · '+status.energyPerMinute+' energia/min':'Inattiva');
    }
    if(roomControls.levels){
@@ -585,7 +643,7 @@
      if(!globalThis.CampagnaEconomia?.create)throw Error('Motore economico mancante');
      eco=CampagnaEconomia.create(cfg.element,{persist:!!ponte?.active});creditLocalCampaign();
      for(const it of cfg.landmarks){
-       if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored()))restored.add(it.id);
+       if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored())||(arenaStage()&&it.role==='arena'&&eco.market.isStageArenaRestored?.()))restored.add(it.id);
      }
      await imageReady(backdrop,cfg.background);
      if(cfg.foreground){

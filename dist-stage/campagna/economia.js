@@ -240,7 +240,10 @@ function createVoltera(options={}){
  function workshopQuote(credits,energy){
   if(!whole(credits)||!whole(energy))return response(false,'invalid');
   const s=status();const prisms=access()?.prismCost?.({credits:Math.max(0,credits-s.credits),energy:Math.max(0,energy-s.energy)})??0;
-  if(rawWorld(access())?.unlimitedPrisms===true)return {...response(true),credits:s.credits,energy:s.energy,prisms};
+  if(rawWorld(access())?.unlimitedPrisms===true){
+   const paidCredits=Math.min(credits,s.credits),paidEnergy=Math.min(energy,s.energy);
+   return {...response(true),credits:s.credits,energy:s.energy,paidCredits,paidEnergy,missingCredits:credits-paidCredits,missingEnergy:energy-paidEnergy,prisms};
+  }
   if(s.credits<credits)return {...response(false,'credits'),credits:s.credits,energy:s.energy};if(s.energy<energy)return {...response(false,'energy'),credits:s.credits,energy:s.energy};
   return {...response(true),credits:s.credits,energy:s.energy};
  }
@@ -249,11 +252,14 @@ function createVoltera(options={}){
   isRestored:()=>rawWorld(access())?.restored?.includes?.('hangar')===true||read().workshopRestored===true,
   restore(){const s=tick();return s.workshopRestored===true||write({...s,workshopRestored:true});},
   quote:workshopQuote,
-  spend(credits,energy,id){
+  spend(credits,energy,id,approved){
    if(typeof id!=='string'||!id)return response(false,'invalid');
    const claim='workshop:'+id,initial=tick();
    if(initial.claims[claim]===true)return {...response(true),already:true,credits:Math.floor(initial.credits),energy:rawWorld(access())?.energy??0};
    const q=workshopQuote(credits,energy);if(!q.ok)return q;
+   if((q.prisms??0)>0||(approved?.prisms??0)>0){
+    if(!approved||!['paidCredits','paidEnergy','missingCredits','missingEnergy','prisms'].every(k=>approved[k]===q[k]))return {...response(false,'quote_changed')};
+   }
    const engine=access();const paidEnergy=testPrisms()?Math.min(energy,q.energy):energy, paidCredits=testPrisms()?Math.min(credits,q.credits):credits;
    if(paidEnergy&&!engine?.spendEnergy)return response(false,'energy');
    if(paidEnergy&&!engine.spendEnergy(paidEnergy,claim)?.ok)return response(false,'energy');
@@ -350,6 +356,22 @@ function createVoltera(options={}){
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
+   isStageArenaRestored(){return read().stageArenaRestored===true;},
+   restoreStageArena(){
+    if(!storage)return false;
+    const s=read();return s.stageArenaRestored===true||write({...s,stageArenaRestored:true});
+   },
+   creditStageArena(attempt,opponent){
+    const amounts={1:15,5:30,9:45};
+    if(typeof attempt!=='string'||!/^\d{10,16}:\d{1,8}:[a-z0-9]{1,16}$/.test(attempt)||!Object.hasOwn(amounts,opponent)||!storage||label==='Fulmine'||label==='Gravità')return null;
+    const s=read();if(s.stageArenaRestored!==true)return null;
+    const receipts=s.stageArenaReceipts||{};
+    if(Object.hasOwn(receipts,attempt))return {ok:true,already:true,credited:0};
+    const remaining=Math.max(0,Math.floor(LEVELS[s.level].creditCapacity-s.credits));
+    const credited=Math.min(amounts[opponent],remaining);
+    return write({...s,credits:s.credits+credited,stageArenaReceipts:{...receipts,[attempt]:true},revision:s.revision+1})
+     ?{ok:true,already:false,credited}:null;
+   },
    snapshot(){return marketView(read());},
    prismQuote:marketPrismQuote,
    stageResourceClaimed:()=>read().stageFourthChamberClaimed===true,
@@ -387,9 +409,40 @@ function createVoltera(options={}){
     return write(next)?marketView(next):null;
    }
   });
+  // genericWorkshopRealResources
+  function workshopSnapshot(s=read()){
+   return {credits:Math.floor(s.credits),energy:Math.floor(s.energy),level:s.level};
+  }
+  function workshopQuote(credits,energy,s=read()){
+   const q=workshopSnapshot(s);
+   if(!safeInt(credits)||!safeInt(energy)||credits===0||energy===0)return {...q,ok:false,reason:'invalid'};
+   if(!s.level)return {...q,ok:false,reason:'centrale'};
+   if(!s.workshopRestored)return {...q,ok:false,reason:'restauro'};
+   const paidCredits=Math.min(credits,q.credits),paidEnergy=Math.min(energy,q.energy);
+   const missingCredits=credits-paidCredits,missingEnergy=energy-paidEnergy;
+   const prisms=Math.ceil((30*missingCredits+45*missingEnergy)/60);
+   return {...q,ok:true,paidCredits,paidEnergy,missingCredits,missingEnergy,prisms};
+  }
   const workshop=Object.freeze({
    isRestored(){return read().workshopRestored===true;},
-   restore(){const s=read();return s.workshopRestored===true||write({...s,workshopRestored:true});}
+   restore(){const s=read();return s.workshopRestored===true||write({...s,workshopRestored:true});},
+   snapshot:workshopSnapshot,quote:workshopQuote,
+   spend(credits,energy,id,approved){
+    if(typeof id!=='string'||!/^voltera-officina:start:[a-f0-9-]{36}$/.test(id))return {ok:false,reason:'invalid'};
+    const s=read(), ledger=s.workshopEvolutionReceipts||{};
+    if(Object.hasOwn(ledger,id)){
+     const prior=ledger[id];
+     return prior.credits===credits&&prior.energy===energy?{...workshopSnapshot(s),ok:true,already:true}:{ok:false,reason:'ricevuta'};
+    }
+    const q=workshopQuote(credits,energy,s);if(!q.ok)return q;
+    if(q.prisms>0||approved?.prisms>0){
+     if(!approved||!['paidCredits','paidEnergy','missingCredits','missingEnergy','prisms'].every(k=>approved[k]===q[k]))
+      return {ok:false,reason:'quote_changed'};
+    }
+    const next={...s,credits:s.credits-q.paidCredits,energy:s.energy-q.paidEnergy,revision:s.revision+1,
+      workshopEvolutionReceipts:{...ledger,[id]:{credits,energy,prisms:q.prisms}}};
+    return write(next)?{...workshopSnapshot(next),ok:true}:{ok:false,reason:'salvataggio'};
+   }
   });
   function status(){const s=read(), rates=LEVELS[s.level], m=marketView(s);
    return {element:label,level:s.level,credits:STAGE_FUNDS,energy:STAGE_FUNDS+(safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0),earnedResource:safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0,earnedCredits:m.earnedCredits,...rates,unlimited:true,
