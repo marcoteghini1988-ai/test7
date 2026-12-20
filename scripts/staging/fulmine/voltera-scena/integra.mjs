@@ -40,6 +40,7 @@ export function patchDialog(src,icon){
  return true;
 }
 `+src.slice(guardEnd);
+ src=one(src,"speak({name:guide,text:lines[id].guide,title:'Prima visita'","speak({name:id==='recupero'?roster[lines[id].i][0]:guide,i:id==='recupero'?lines[id].i:undefined,text:lines[id].guide,title:'Prima visita'");
  const duelStart=src.indexOf('function talk(i){');
  const duelEnd=src.indexOf('function deny(id){',duelStart);
  if(duelStart<0||duelEnd<0)throw Error('Manca il dialogo degli incontri.');
