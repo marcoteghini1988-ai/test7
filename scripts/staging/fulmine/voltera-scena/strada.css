@@ -29,3 +29,9 @@
 .fd-vignetta .vt-risorse div{display:flex;align-items:baseline;justify-content:space-between;gap:9px;padding:2px 2px 6px;border-bottom:1px solid #edc58e35}
 .fd-vignetta .vt-risorse dt{font-size:13px;color:#d4e4e6}
 .fd-vignetta .vt-risorse dd{font-variant-numeric:tabular-nums;margin:0;color:#ffe4a8;font-weight:700}
+
+/* Lascia liberi i comandi ufficiali sopra la città, anche sul Fold. */
+#app[data-voltera][data-scena=citta] :is(#apri-home,.fd-stage){
+ top:calc(clamp(58px,16.92vw,84.6px) + max(9px,env(safe-area-inset-top)));
+}
+#app[data-voltera] #apri-home{font-size:0!important}
