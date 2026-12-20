@@ -8,6 +8,22 @@ const one=(s,a,b)=>{
 };
 export function patchLuce(s){
  if(s.includes('luce-registrazione'))return s;
+ s=one(s,"const button=(name,cls,click)=>{const b=el('button','jade-key cgc-button '+cls,name);b.type='button';b.addEventListener('click',click);return b;};",`const button=(name,cls,click)=>{
+ const b=el('button','jade-key cgc-button '+cls,name);b.type='button';
+ let touch, suppressClickUntil=0;
+ // Some mobile fullscreen iframe configurations dispatch the touch release
+ // without synthesizing click after a rail gesture. A stationary touch still
+ // activates the real button exactly once; keyboard/mouse stay native.
+ b.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;});
+ b.addEventListener('pointercancel',()=>touch=null);
+ b.addEventListener('pointerup',e=>{
+  const down=touch;touch=null;
+  if(!down||e.pointerId!==down.id||b.disabled||Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)return;
+  suppressClickUntil=performance.now()+500;click(e);
+ });
+ b.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<suppressClickUntil){e.preventDefault();return;}click(e);});
+ return b;
+};`);
  s=one(s,` const ambient=el('div','luce-ambient');art.append(ambient);`,` const rail=el('div','luce-rail');art.append(rail);`);
  s=one(s,`  const pict=el('img','cgc-image luce-paint');pict.src=new URL(id+'.webp',here);pict.alt='';pict.draggable=false;
   stage.append(pict);`,`  const surface=el('div','luce-superficie'),picture=el('picture','luce-dipinto');
