@@ -105,7 +105,7 @@ function surface(w,h){
 
 // The architectural renders share a datum at the lip of the track.
 // Keep the recess behind the masonry and the contact shadow below its steps.
-function renderer(canvas,stands,track,modes,crests,images){
+function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
  const ctx=canvas.getContext('2d');
  const n=modes.length,arc=2*Math.PI/n;
  const gates=images;
@@ -134,13 +134,29 @@ function renderer(canvas,stands,track,modes,crests,images){
    ctx.drawImage(plane.canvas,600-span/2,Math.min(1199,600*(1+eye-depth)),span,1,0,y,w,1);
   }
   bowl.draw(ctx,position);
+  const actorBoxes=[],doorBoxes=[],current=wrap(Math.round(position),n);
+  function merge(target,x,top,bottom){
+   if(!target.length)target.push(x,top,x+1,bottom);
+   else{target[1]=Math.min(target[1],top);target[2]=x+1;target[3]=Math.max(target[3],bottom);}
+  }
   for(let x=0;x<w;x++){
    const {bottom,entry,unit}=bowl.columns[x];
    const u=position+entry,index=Math.floor(u);
-   const gate=gates[wrap(index,n)];
+   const gateIndex=wrap(index,n),gate=gates[gateIndex];
    const sourceX=gate.width/2+(u-index-.5)*810;
+
    if(sourceX>=0&&sourceX<gate.width)ctx.drawImage(gate,sourceX,0,1,gate.height,x,bottom-429*unit,1,gate.height*unit);
+   const person=workers[gateIndex],anchor=actorOffsets[modes[gateIndex]],floorY=bottom+12*unit;
+   const height=108*unit,width=76,ratio=(sourceX-anchor+width/2)/width;
+   if(person&&ratio>=0&&ratio<1){
+    const shade=Math.max(0,1-((ratio-.5)*3.2)**2);if(shade){ctx.fillStyle='rgba(10,9,13,'+(.34*shade)+')';ctx.fillRect(x,floorY-2*unit,1,6*unit);}
+    const src=Math.min(person.width-1,ratio*person.width);
+    ctx.drawImage(person,src,0,1,person.height,x,floorY-height,1,height);
+    if(gateIndex===current)merge(actorBoxes,x,floorY-height,floorY);
+   }
+   if(gateIndex===current&&sourceX>=232&&sourceX<=365)merge(doorBoxes,x,bottom-165*unit,bottom+7*unit);
   }
+  onPositions?.({actor:actorBoxes,door:doorBoxes});
   canvas.parentElement.style.setProperty('--vista',String(wrap(position/n+.5,1)-.5));
  };
 }
