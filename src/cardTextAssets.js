@@ -1,3 +1,4 @@
+import {hasD02Front} from './counterD02Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedArt} from './fullBleedCard.js';
 import metalWords from './fleetNext/metalCardTexts.json' with {type:'json'};
@@ -28,7 +29,7 @@ export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
  ...['21','22','25','31','32','34-c','34-r','34-e','34-l'].map(number=>'strategy-'+number)
 ]);
 export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords,...lightWords,...metalWords});
-export const hasCardTextLayer=id=>hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
+export const hasCardTextLayer=id=>hasD02Front(id)||hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export function robotAttackTextPath(id,locale){
  if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id)||
@@ -39,7 +40,7 @@ export function robotAttackTextPath(id,locale){
 export const gravityCardTextPath=(id,locale)=>Object.hasOwn(gravityWords,id)?robotAttackTextPath(id,locale):null;
 export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
 export function cardTextBasePath(id){
- if(hasStrategyFront(id))return fullBleedArt(id);
+ if(hasD02Front(id)||hasStrategyFront(id))return fullBleedArt(id);
  const robot=robotAttackBasePath(id);
  if(robot)return robot;
  if(Object.hasOwn(SHADOW_TEXT_BASES,id))return SHADOW_TEXT_BASES[id];
