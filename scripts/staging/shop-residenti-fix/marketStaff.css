@@ -1,0 +1,50 @@
+/* Each clerk is painted at a different stop, in the coordinates of the room art. */
+.market-room .market-staff{
+ position:absolute;z-index:1;display:block;left:var(--staff-x);top:var(--staff-y);
+ width:auto;height:var(--staff-height);aspect-ratio:var(--staff-ratio);
+ transform:translate(-50%,-100%);border:0;padding:0;background:transparent;cursor:pointer;
+ color:inherit;pointer-events:none;overflow:visible;
+}
+.market-room .market-staff[data-current=true]{pointer-events:auto}
+.market-room .market-staff[data-behind=true]{clip-path:inset(0 0 var(--staff-mask) 0)}
+.market-room .market-staff img,.market-room .market-staff-figure{
+ position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+}
+.market-room .market-staff .market-staff-figure{
+ background-image:var(--staff-atlas);background-size:300% 100%;background-position:var(--staff-column) center;
+ background-repeat:no-repeat;filter:drop-shadow(0 1px 2px #33200870);
+}
+.market-room .market-staff img{
+ object-fit:contain;filter:drop-shadow(1px 2px 2px #33200865);
+}
+.market-room .market-staff img[data-second]{opacity:0}
+.market-room .market-staff[data-current=true] img[data-second]{animation:neri-checks-pack 8s linear infinite}
+.market-room .market-staff[data-current=true]:has(img[data-second]) img:not([data-second]){animation:neri-holds-pack 8s linear infinite}
+.market-room .market-staff[data-behind=false]::before{
+ content:"";position:absolute;left:20%;right:19%;height:5%;top:97%;border-radius:50%;
+ background:#2b1d0f66;filter:blur(3px);pointer-events:none;
+}
+.market-room .market-staff:focus-visible{outline:2px solid #ffde93;outline-offset:3px}
+.market-room .market-walk[inert] .market-staff{display:none}
+.shg-residents[data-room=shop]>.shg-resident{display:none}
+.shg-residents[data-room=shop] .shg-bubble[data-staff-home=true]{z-index:3}
+@keyframes neri-checks-pack{
+ 0%,35%,100%{opacity:0}
+ 47%,72%{opacity:1}
+ 85%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+ .market-room .market-staff img{animation:none!important}
+ .market-room .market-staff img[data-second]{display:none}
+}
+.shg-shop-portrait{display:block;width:100%;height:100%;min-height:110px;background-repeat:no-repeat;background-size:345% auto;background-color:#10222b}
+@keyframes neri-holds-pack{
+ 0%,35%,100%{opacity:1}
+ 47%,72%{opacity:0}
+ 85%{opacity:1}
+}
+/* Redraw only the existing front glass frames in front of the two operators. */
+.market-room .market-world>img.home-market-glass-rail{
+ position:absolute;inset:0;z-index:2;pointer-events:none;
+ clip-path:polygon(evenodd,7.77% 44.18%,24.25% 44.18%,24.25% 45.60%,7.77% 45.60%,7.77% 44.18%,54.35% 44.02%,72.15% 44.02%,72.15% 45.27%,54.35% 45.27%,54.35% 44.02%,7.77% 44.18%);
+}

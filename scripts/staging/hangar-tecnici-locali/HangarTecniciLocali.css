@@ -1,0 +1,8 @@
+body:has(.machine-bay .hangar-tecnico-locale) .shg-residents[data-room=hangar]>.shg-resident{display:none!important}
+.machine-bay .bay-cell>.hangar-tecnico-locale{position:absolute;z-index:2;left:22%;top:58.3%;width:18%;max-width:126px;transform:translate(-50%,-100%);pointer-events:none}
+.machine-bay .bay-cell>.hangar-tecnico-locale[data-posto="1"]{left:76%;top:57.6%;width:28%;max-width:186px}
+.machine-bay .bay-cell>.hangar-tecnico-locale[data-posto="2"]{left:22%;top:57.4%;width:22%;max-width:158px}
+.machine-bay .hangar-tecnico-locale picture,.machine-bay .hangar-tecnico-locale img{display:block;width:100%;height:auto;pointer-events:none}
+.machine-bay .hangar-tecnico-locale img{filter:drop-shadow(0 3px 2px #0f1414a0)}
+.machine-bay .hangar-tecnico-guida{position:absolute;left:0;top:0;width:45%;height:100%;margin:0;padding:0;border:0;background:transparent;pointer-events:auto;touch-action:pan-y pinch-zoom}
+.machine-bay .bay-stage:not([data-arrival=ready]) .hangar-tecnico-guida{pointer-events:none}

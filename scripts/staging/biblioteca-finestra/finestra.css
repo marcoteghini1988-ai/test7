@@ -1,0 +1,22 @@
+/* Mira lives in the original window plane, so her shoes follow the same
+   authored floor crop between a folded phone and an opened Fold. */
+.g-environment .shg-resident.shg-lookout{
+ left:29%;top:52.2%;width:11%;height:15.5%;min-width:44px;
+ transform:translate(-50%,-100%);pointer-events:auto;
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+.g-environment .shg-resident.shg-lookout:disabled{pointer-events:none}
+.g-environment .shg-lookout::before{
+ bottom:-.25%;left:28%;width:54%;height:5.5%;opacity:.59;
+ background:radial-gradient(ellipse,#292015c5,transparent 71%);
+}
+.g-environment .shg-lookout img{
+ animation:shg-window-pause 7.6s ease-in-out infinite;
+ transform-origin:center bottom;filter:drop-shadow(.8px 1.4px 1px #271b1485);
+}
+@keyframes shg-window-pause{
+ 0%,100%{transform:none}
+ 48%{transform:rotate(.56deg) scale(1.002,.996)}
+ 74%{transform:rotate(-.33deg)}
+}
+@media (prefers-reduced-motion:reduce){.g-environment .shg-lookout img{animation:none}}
