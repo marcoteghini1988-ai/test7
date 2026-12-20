@@ -1,0 +1,99 @@
+(()=>{
+'use strict';
+if(window.__eclissiStageStorage!==true)return;
+const art=new URL('./',document.currentScript.src),root=document.querySelector('#app');
+const stateKey='eclissi.collaudo.luce.specchi.v1';
+const read=()=>{
+ try{
+  const v=JSON.parse(localStorage.getItem(stateKey))||{};
+  const cleared=Math.max(0,Math.min(3,Number.isInteger(v.cleared)?v.cleared:0));
+  const shown=Math.max(cleared,Math.min(cleared+1,3,Number.isInteger(v.shown)?v.shown:cleared));
+  return {cleared,shown,reward:cleared===3&&(v.reward===true||v.lens===true)};
+ }catch{return {cleared:0,shown:0,reward:false};}
+};
+let state=read(),view=null,pending=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const write=()=>{try{localStorage.setItem(stateKey,JSON.stringify(state));}catch{}};
+const node=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt)a.textContent=txt;return a;};
+const aImg=(src,c)=>Object.assign(node('img',c),{src,alt:'',decoding:'async',draggable:false});
+const src=f=>new URL(f,art).href;
+const button=(c,label,caption)=>{const n=node('button',c,caption);n.type='button';n.setAttribute('aria-label',label);return n;};
+const title='Casa degli Specchi';
+const sent='campagna2040:prova-specchi-luce',received='campagna2040:esito-specchi-luce';
+const guardians=[
+ {title:'Custode I',side:'destra',line:'Lo specchio non si gira per caso. Se vuoi vedere cosa custodisce, comincia da me.'},
+ {title:'Custode II',side:'sinistra',line:'Il primo ti ha lasciato passare. Io voglio vedere come ti adatti quando il tuo piano non basta.'},
+ {title:'Custode III',side:'destra',line:'Dopo di me non uscirà un altro custode. Toccherà a te capire cosa ti mostra lo specchio.'},
+];
+function open({opponents,onClose}={}){
+ if(!root||view)return false;
+ const d=node('dialog','specchi-room luce-specchi-2040');d.setAttribute('aria-label',title);d.id='casa-degli-specchi';
+ const scenic=node('div','specchi-world'),plate=node('div','specchi-plate');
+ const background=aImg(src('sala.webp'),'specchi-fondo');scenic.append(plate);plate.append(background);
+ const mirror=button('specchi-touch','Ruota lo specchio');
+ const rotor=node('span','specchi-ottica');
+ rotor.append(aImg(src('specchio-pivot.webp'),'specchi-vetro'),aImg(src('specchio-pivot.webp'),'specchi-vetro specchi-retro'));
+ mirror.append(rotor);plate.append(mirror);
+ const guardianShadow=node('div','specchi-ombra'),actor=node('img','specchi-custode');
+ actor.alt='';actor.draggable=false;actor.decoding='async';actor.hidden=true;guardianShadow.hidden=true;
+ const object=aImg(src('sigillo.webp'),'specchi-indizio');object.hidden=true;
+ plate.append(guardianShadow,actor,object);
+ const heading=node('h2','specchi-title',title);
+ const exit=button('specchi-exit eclissi-room-return','Torna alla città');exit.title='Torna alla città';
+ exit.innerHTML='<svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';
+ const out=node('p','specchi-status');out.setAttribute('role','status');
+ const card=node('section','fa-speech specchi-vignetta');card.hidden=true;card.setAttribute('aria-label','Incontro allo specchio');
+ const portrait=node('img','fa-speech-portrait');portrait.alt='';
+ const copy=node('div','fa-speech-copy'),name=node('h3'),quote=node('p','fa-quote');
+ const fight=button('specchi-key','Inizia il duello','Sfida');
+ copy.append(name,quote,fight);card.append(portrait,copy);
+ d.append(scenic,heading,exit,out,card);document.body.append(d);
+ let done=false,turning=false,turns=0,note='',timer=0,actorIndex=0;
+ function render(){
+  const index=!turning&&state.shown>state.cleared?state.shown:0;
+  const person=guardians[index-1],asset=person?opponents?.[index-1]:null;
+  mirror.disabled=turning||state.reward||!!pending||state.shown>state.cleared;
+  mirror.title=state.reward?'Indizio apparso':'Ruota lo specchio';
+  d.dataset.custode=person?String(index):'';
+  if(person)plate.dataset.uscita=person.side;else delete plate.dataset.uscita;
+  if(pending)d.dataset.attesa=pending.attempt;else delete d.dataset.attesa;
+  if(index&&actorIndex!==index&&asset){actor.src=asset;portrait.src=asset;}
+  actorIndex=index;
+  actor.hidden=!asset;guardianShadow.hidden=!asset;
+  card.hidden=!person;object.hidden=turning||!state.reward;
+  if(person){name.textContent=person.title;quote.textContent=pending?'Duello in corso…':note||person.line;}
+  fight.disabled=!!pending||self===parent;
+  out.hidden=!!person||turning;
+  out.textContent=state.reward?'Lo specchio ti ha lasciato un indizio.':note||(state.cleared?'Ruota di nuovo lo specchio.':'Tocca lo specchio.');
+ }
+ mirror.onclick=()=>{
+  if(done||mirror.disabled)return;
+  turning=true;note='';rotor.style.setProperty('--rotation',++turns*360+'deg');
+  render();
+  timer=setTimeout(()=>{
+   if(done)return;
+   if(state.cleared===3)state={...state,reward:true};else state={...state,shown:state.cleared+1};
+   turning=false;write();render();
+  },reduced.matches?95:870);
+ };
+ fight.onclick=()=>{
+  const index=state.shown;
+  if(done||pending||turning||index!==state.cleared+1||index>3||self===parent)return;
+  pending={index,attempt:crypto.randomUUID()};
+  render();parent.postMessage({type:sent,...pending},location.origin);
+ };
+ function close(){if(done)return;done=true;clearTimeout(timer);view=null;d.close();d.remove();
+  delete root.dataset.specchiInterno;root.dataset.scena='citta';root.dispatchEvent(new Event('fulmine:presenza'));onClose?.();}
+ exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});
+ view={render,setMessage:m=>note=m};root.dataset.specchiInterno='aperto';root.dataset.scena='specchi';
+ d.showModal();render();exit.focus({preventScroll:true});return true;
+}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==parent||!pending)return;
+ const m=e.data;if(m?.type!==received||m.index!==pending.index||m.attempt!==pending.attempt||!['win','loss','cancel'].includes(m.outcome))return;
+ pending=null;if(m.outcome==='win'&&m.index===state.cleared+1){state={...state,cleared:m.index};write();view?.setMessage('');}
+ else view?.setMessage(m.outcome==='loss'?'Il custode è ancora qui. Puoi riprovare.':'Il custode attende ancora la sfida.');
+ view?.render();
+});
+window.CasaSpecchiLuce=Object.freeze({open});
+})();
