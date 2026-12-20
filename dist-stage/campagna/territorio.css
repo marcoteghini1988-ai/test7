@@ -156,3 +156,6 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
  bottom:calc(4px + .65 * var(--luce-person-h) * var(--luce-depth,1));
 }
 #app[data-citta=luce][data-scena=citta] #personaggi .persona .stemma .icona{width:9px;height:9px}
+
+/* Arena conserva la sagoma di mappa; il portale, non la sfera, deve attirare per primo. */
+#app[data-citta=luce] [data-edificio=arena] img[src*="arena-sfera-"]{scale:.82;transform-origin:50% 82%;filter:saturate(.6) brightness(.88)}

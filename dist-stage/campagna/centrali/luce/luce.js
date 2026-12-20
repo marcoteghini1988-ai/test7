@@ -49,6 +49,16 @@ function open({slug,eco,onClose,onUpdate,payment}){
   operator.style.setProperty('--tech-atlas','url('+new URL('operatori.webp',here).href+')');
   operator.append(el('span','luce-tecnico'));
   registration.append(operator);
+  const bay=el('div','luce-moduli');
+  bay.setAttribute('role','img');
+  for(let n=0;n<4;n++){
+    const slot=el('div','luce-vano');slot.setAttribute('aria-hidden','true');slot.dataset.indice=String(n);
+    const base=el('img','luce-vano-base'),module=el('img','luce-vano-modulo');
+    base.src=new URL('vano-luce.webp',here);module.src=new URL('modulo-'+id+'-luce.webp',here);
+    for(const im of [base,module]){im.alt='';im.draggable=false;}
+    slot.append(base,module);bay.append(slot);
+  }
+  surface.append(bay);stage.depositRack=bay;
   rail.append(stage);return stage;
  });
  const top=el('header','cgc-heading'),name=el('h2','cgc-name');
@@ -87,6 +97,15 @@ function open({slug,eco,onClose,onUpdate,payment}){
  function draw(){
   const status=plant.snapshot(),id=plantId[i],d=status.deposits[id];
   const phase=!status.active?'spento':d.remaining?'lavori':d.balance>=d.capacity?'pieno':'produzione';
+  for(let j=0;j<plantId.length;j++){
+    const which=plantId[j], deposit=status.deposits[which],rack=views[j].depositRack;
+    const label=(which==='crediti'?'Cartucce crediti':'Prismi energia')+': '+deposit.level+' di 4 installati';
+    if(rack.getAttribute('aria-label')!==label)rack.setAttribute('aria-label',label);
+    [...rack.children].forEach((slot,n)=>{
+      slot.toggleAttribute('data-alimenta',status.active&&n<deposit.level);
+      slot.toggleAttribute('data-innesto',!!deposit.remaining&&n===deposit.level);
+    });
+  }
   touchLevel(id,d.level,true);
   if(lastState&&lastState.id===id&&lastState.level>=1&&lastState.level<d.level){
    set(notice,'Miglioramento completato · livello '+d.level+'.');dialog.dispatchEvent(new Event('luce:deposito-migliorato'));onUpdate?.();
@@ -108,7 +127,11 @@ function open({slug,eco,onClose,onUpdate,payment}){
   set(timer,working?'Miglioramento '+d.level+' di 3 in corso'+dashes+remaining(d.remaining):
    d.nextCost===null?'Deposito al massimo':'Miglioramento '+d.level+' di 3'+dashes+d.nextCost+' Crediti Luce'+dashes+d.nextMinutes+' min');
   upgrade.hidden=!available;speed.hidden=!status.active||!working;
-  if(available){set(upgrade,'Migliora il deposito');upgrade.setAttribute('aria-label','Migliora '+titleFor[id].toLowerCase()+' per '+d.nextCost+' Crediti Luce');}
+  if(available){
+   set(upgrade,'Migliora il deposito');
+   upgrade.setAttribute('aria-label','Migliora '+titleFor[id].toLowerCase()+' per '+d.nextCost+' Crediti Luce');
+   upgrade.title=id==='crediti'?'Installa una cartuccia crediti':'Installa un prisma energia';
+  }
   if(!speed.hidden){const q=plant.quoteSpeed(id);set(speed,q.ok?'Accelera · '+pName(q.prisms):'Accelera');}
  }
  function switchTo(j){

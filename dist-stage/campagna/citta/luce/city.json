@@ -563,101 +563,51 @@
       "id": "shop",
       "name": "Mercato della Ninfea",
       "description": "Tra vetri colorati e tende di lino trovi pacchetti e carte Luce.",
-      "art": "art/shop-rovina.webp",
-      "restoredArt": "art/shop-ok.webp",
+      "art": "art/forgia-luce-shop-ruin.webp",
+      "restoredArt": "art/forgia-luce-shop-restored.webp",
       "x": 15.5172,
       "y": 54.3231,
       "w": 23.9655,
       "h": 7.1179,
       "interior": "art/shop-interno.webp",
       "volume": {
-        "w": 278,
-        "h": 163,
+        "w": 440,
+        "h": 313,
         "states": {
           "1": [
             {
-              "src": "art/depth/shop-soglia-f55d036dea.webp",
-              "x": 19,
-              "y": 130,
-              "w": 241,
-              "h": 33,
-              "z": 0,
-              "ground": true
+              "src": "art/forgia-luce-shop-restored-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 125,
+              "z": 0
             },
             {
-              "src": "art/depth/shop-corridoio-57f81bb1ee.webp",
-              "x": 85,
-              "y": 58,
-              "w": 109,
-              "h": 90,
-              "z": -0.89
-            },
-            {
-              "src": "art/depth/shop-padiglioni-b3b6ad1552.webp",
-              "x": 4,
-              "y": 6,
-              "w": 270,
-              "h": 153,
-              "z": -0.29
-            },
-            {
-              "src": "art/depth/shop-vela-c651955738.webp",
-              "x": 78,
-              "y": 4,
-              "w": 116,
-              "h": 79,
-              "z": 0.06
-            },
-            {
-              "src": "art/depth/shop-banchi-33505fbda0.webp",
-              "x": 15,
-              "y": 65,
-              "w": 242,
-              "h": 88,
-              "z": 0.82
+              "src": "art/forgia-luce-shop-restored-corpo.webp",
+              "x": 0,
+              "y": 119,
+              "w": 440,
+              "h": 194,
+              "z": 0
             }
           ],
           "ruin": [
             {
-              "src": "art/depth/shop-soglia-f55d036dea.webp",
-              "x": 19,
-              "y": 130,
-              "w": 241,
-              "h": 33,
-              "z": 0,
-              "ground": true
+              "src": "art/forgia-luce-shop-ruin-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 125,
+              "z": 0
             },
             {
-              "src": "art/depth/shop-corridoio-addf66eddd.webp",
-              "x": 85,
-              "y": 58,
-              "w": 109,
-              "h": 90,
-              "z": -0.89
-            },
-            {
-              "src": "art/depth/shop-padiglioni-12061d307a.webp",
-              "x": 4,
-              "y": 44,
-              "w": 270,
-              "h": 115,
-              "z": -0.29
-            },
-            {
-              "src": "art/depth/shop-vela-3452a581a5.webp",
-              "x": 79,
-              "y": 4,
-              "w": 110,
-              "h": 79,
-              "z": 0.06
-            },
-            {
-              "src": "art/depth/shop-banchi-63c0fe6239.webp",
-              "x": 15,
-              "y": 65,
-              "w": 242,
-              "h": 88,
-              "z": 0.82
+              "src": "art/forgia-luce-shop-ruin-corpo.webp",
+              "x": 0,
+              "y": 119,
+              "w": 440,
+              "h": 194,
+              "z": 0
             }
           ]
         }
@@ -667,101 +617,51 @@
       "id": "locks",
       "name": "Camera dei Tre Prismi",
       "description": "Tre serrature proteggono la volta scavata nel calcare.",
-      "art": "art/locks-rovina.webp",
-      "restoredArt": "art/locks-ok.webp",
+      "art": "art/forgia-luce-locks-ruin.webp",
+      "restoredArt": "art/forgia-luce-locks-restored.webp",
       "x": 78.7931,
       "y": 49.083,
       "w": 21.9828,
       "h": 7.6419,
       "interior": "art/locks-interno.webp",
       "volume": {
-        "w": 255,
-        "h": 175,
+        "w": 440,
+        "h": 419,
         "states": {
           "1": [
             {
-              "src": "art/depth/locks-soglia-46cf6a94f8.webp",
-              "x": 23,
-              "y": 146,
-              "w": 210,
-              "h": 29,
-              "z": 0,
-              "ground": true
-            },
-            {
-              "src": "art/depth/locks-serratura-2e7ef1fae0.webp",
-              "x": 85,
-              "y": 44,
-              "w": 128,
-              "h": 129,
-              "z": -0.87
-            },
-            {
-              "src": "art/depth/locks-spalla-e691ffacd4.webp",
-              "x": 4,
-              "y": 4,
-              "w": 82,
-              "h": 167,
-              "z": -0.36
-            },
-            {
-              "src": "art/depth/locks-volta-06edc94a58.webp",
-              "x": 67,
-              "y": 4,
-              "w": 184,
-              "h": 167,
+              "src": "art/forgia-luce-locks-restored-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 165,
               "z": 0
             },
             {
-              "src": "art/depth/locks-chiavi-e2e94fc66d.webp",
-              "x": 75,
-              "y": 35,
-              "w": 150,
-              "h": 137,
-              "z": 0.57
+              "src": "art/forgia-luce-locks-restored-corpo.webp",
+              "x": 0,
+              "y": 159,
+              "w": 440,
+              "h": 260,
+              "z": 0
             }
           ],
           "ruin": [
             {
-              "src": "art/depth/locks-soglia-46cf6a94f8.webp",
-              "x": 23,
-              "y": 146,
-              "w": 210,
-              "h": 29,
-              "z": 0,
-              "ground": true
-            },
-            {
-              "src": "art/depth/locks-serratura-1cc874950f.webp",
-              "x": 85,
-              "y": 44,
-              "w": 128,
-              "h": 129,
-              "z": -0.87
-            },
-            {
-              "src": "art/depth/locks-spalla-4ba9b107a7.webp",
-              "x": 4,
-              "y": 46,
-              "w": 82,
-              "h": 125,
-              "z": -0.36
-            },
-            {
-              "src": "art/depth/locks-volta-19d2dafb45.webp",
-              "x": 67,
-              "y": 12,
-              "w": 184,
-              "h": 159,
+              "src": "art/forgia-luce-locks-ruin-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 165,
               "z": 0
             },
             {
-              "src": "art/depth/locks-chiavi-aba41d0df4.webp",
-              "x": 75,
-              "y": 35,
-              "w": 150,
-              "h": 137,
-              "z": 0.57
+              "src": "art/forgia-luce-locks-ruin-corpo.webp",
+              "x": 0,
+              "y": 159,
+              "w": 440,
+              "h": 260,
+              "z": 0
             }
           ]
         }
@@ -771,117 +671,51 @@
       "id": "salvage",
       "name": "Cantiere degli Specchi",
       "description": "La gru riporta a terra le lastre per il deposito del villaggio.",
-      "art": "art/salvage-rovina.webp",
-      "restoredArt": "art/salvage-ok.webp",
+      "art": "art/forgia-luce-salvage-ruin.webp",
+      "restoredArt": "art/forgia-luce-salvage-restored.webp",
       "x": 81.8966,
       "y": 66.2009,
       "w": 31.3793,
       "h": 9.3886,
       "interior": "art/salvage-interno.webp",
       "volume": {
-        "w": 364,
-        "h": 215,
+        "w": 440,
+        "h": 302,
         "states": {
           "1": [
             {
-              "src": "art/depth/salvage-soglia-f8361b37dd.webp",
-              "x": 15,
-              "y": 177,
-              "w": 334,
-              "h": 38,
-              "z": 0,
-              "ground": true
-            },
-            {
-              "src": "art/depth/salvage-deposito-f492996056.webp",
-              "x": 53,
-              "y": 74,
-              "w": 281,
-              "h": 126,
-              "z": -0.88
-            },
-            {
-              "src": "art/depth/salvage-officina-1cccb9b0b4.webp",
-              "x": 4,
-              "y": 83,
-              "w": 356,
-              "h": 128,
-              "z": -0.33
-            },
-            {
-              "src": "art/depth/salvage-tegole-e81197fe7b.webp",
-              "x": 129,
-              "y": 4,
-              "w": 231,
-              "h": 108,
+              "src": "art/forgia-luce-salvage-restored-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 121,
               "z": 0
             },
             {
-              "src": "art/depth/salvage-argano-91be0476dc.webp",
-              "x": 4,
-              "y": 4,
-              "w": 333,
-              "h": 195,
-              "z": 0.41
-            },
-            {
-              "src": "art/depth/salvage-rastrelliera-b2b001ae32.webp",
-              "x": 123,
-              "y": 150,
-              "w": 83,
-              "h": 58,
-              "z": 0.91
+              "src": "art/forgia-luce-salvage-restored-corpo.webp",
+              "x": 0,
+              "y": 115,
+              "w": 440,
+              "h": 187,
+              "z": 0
             }
           ],
           "ruin": [
             {
-              "src": "art/depth/salvage-soglia-f8361b37dd.webp",
-              "x": 15,
-              "y": 177,
-              "w": 334,
-              "h": 38,
-              "z": 0,
-              "ground": true
-            },
-            {
-              "src": "art/depth/salvage-deposito-69d93cd308.webp",
-              "x": 53,
-              "y": 74,
-              "w": 281,
-              "h": 126,
-              "z": -0.88
-            },
-            {
-              "src": "art/depth/salvage-officina-ec1f9eeaed.webp",
-              "x": 4,
-              "y": 88,
-              "w": 356,
-              "h": 123,
-              "z": -0.33
-            },
-            {
-              "src": "art/depth/salvage-tegole-8ac3c5ccc4.webp",
-              "x": 181,
-              "y": 60,
-              "w": 179,
-              "h": 52,
+              "src": "art/forgia-luce-salvage-ruin-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 440,
+              "h": 121,
               "z": 0
             },
             {
-              "src": "art/depth/salvage-argano-331a0a698c.webp",
-              "x": 4,
-              "y": 46,
-              "w": 333,
-              "h": 153,
-              "z": 0.41
-            },
-            {
-              "src": "art/depth/salvage-rastrelliera-7e04939354.webp",
-              "x": 123,
-              "y": 150,
-              "w": 83,
-              "h": 58,
-              "z": 0.91
+              "src": "art/forgia-luce-salvage-ruin-corpo.webp",
+              "x": 0,
+              "y": 115,
+              "w": 440,
+              "h": 187,
+              "z": 0
             }
           ]
         }

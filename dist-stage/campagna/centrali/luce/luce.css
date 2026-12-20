@@ -122,3 +122,23 @@
  background:radial-gradient(ellipse at 42% 2%,#427e70,#1b534a 49%,#153035 78%);
  color:#fff4d6;border-color:#dcba7b;box-shadow:0 2px 6px #050e0bb6,inset 0 1px 1px #e3c88959;
 }
+
+/* Actual interchangeable modules, on separate painted mounts in the floor of each hall. */
+.luce-plant .luce-moduli{
+ position:absolute;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.55%;
+ left:50%;top:61%;width:48%;height:19%;transform:translate(-50%,-100%);align-items:end;
+ pointer-events:none;filter:drop-shadow(0 3px 4px #3120127d)
+}
+.luce-plant .luce-vano{position:relative;width:100%;height:100%;min-width:0}
+.luce-plant .luce-vano img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.luce-plant .luce-vano .luce-vano-base{opacity:.9}
+.luce-plant .luce-vano .luce-vano-modulo{opacity:0;transform-origin:50% 100%}
+.luce-plant .luce-vano[data-alimenta] .luce-vano-base{opacity:0}
+.luce-plant .luce-vano[data-alimenta] .luce-vano-modulo{opacity:1}
+.luce-plant .luce-vano[data-innesto] .luce-vano-base{animation:luce-sede-innesto 1.8s ease-in-out infinite alternate}
+.luce-plant .luce-art-pane[data-attiva] .luce-vano-modulo{transition:opacity .32s ease,filter .48s}
+.luce-plant[data-luce-completato] .luce-art-pane[data-attiva] .luce-vano[data-alimenta]:not(:has(+[data-alimenta])) .luce-vano-modulo{animation:luce-modulo-montato 1.65s cubic-bezier(.15,.55,.31,1) both}
+@keyframes luce-sede-innesto{from{filter:brightness(.91)}to{filter:brightness(1.58) drop-shadow(0 0 6px #ffc26c88)}}
+@keyframes luce-modulo-montato{0%{transform:translateY(-13%) scale(1.02);opacity:.28;filter:brightness(1.6)}60%{transform:translateY(0)}100%{opacity:1;filter:none}}
+@media(max-aspect-ratio:1/1){.luce-plant .luce-moduli{top:64%;width:60%;height:22%}}
+@media(prefers-reduced-motion:reduce){.luce-plant .luce-vano *{animation:none!important;transition:none!important}}
