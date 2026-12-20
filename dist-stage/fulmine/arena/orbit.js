@@ -146,8 +146,8 @@ function renderer(canvas,stands,track,modes,crests,images,workers,onPositions){
    const sourceX=gate.width/2+(u-index-.5)*810;
 
    if(sourceX>=0&&sourceX<gate.width)ctx.drawImage(gate,sourceX,0,1,gate.height,x,bottom-429*unit,1,gate.height*unit);
-   const person=workers[gateIndex],anchor=actorOffsets[modes[gateIndex]],floorY=bottom+12*unit;
-   const height=108*unit,width=76,ratio=(sourceX-anchor+width/2)/width;
+   const person=workers[gateIndex],anchor=actorOffsets[modes[gateIndex]],floorY=bottom+35*unit;
+   const height=122*unit,width=84,ratio=(sourceX-anchor+width/2)/width;
    if(person&&ratio>=0&&ratio<1){
     const shade=Math.max(0,1-((ratio-.5)*3.2)**2);if(shade){ctx.fillStyle='rgba(10,9,13,'+(.34*shade)+')';ctx.fillRect(x,floorY-2*unit,1,6*unit);}
     const src=Math.min(person.width-1,ratio*person.width);
