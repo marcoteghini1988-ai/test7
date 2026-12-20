@@ -31,11 +31,11 @@ const names={
    "zh": "商店"
   },
   "serrature": {
-   "en": "House of Three Locks",
-   "de": "Haus der drei Schlösser",
-   "es": "Casa de las tres cerraduras",
-   "fr": "Maison des trois serrures",
-   "zh": "三锁之屋"
+   "en": "House of Four Locks",
+   "de": "Haus der vier Schlösser",
+   "es": "Casa de las cuatro cerraduras",
+   "fr": "Maison des quatre serrures",
+   "zh": "四锁之屋"
   },
   "recupero": {
    "en": "Building to restore",
