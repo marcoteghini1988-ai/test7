@@ -14,8 +14,9 @@
  // non una seconda copia. Nessun caricamento anticipato di altri villaggi.
  const live=new Map();
  if(root.__eclissiStageStorage!==true)return;
- const cryptCurrencyLedger=({read,write,balance})=>Object.freeze({
+ const cryptCurrencyLedger=({read,write,balance,energy})=>Object.freeze({
   balance:()=>Math.floor(balance(read())),
+  resource:()=>Math.floor(energy?.(read())??0),
   purchase(cost,apply){
    const before=read();
    if(!Number.isSafeInteger(cost)||cost<0||balance(before)<cost)return {ok:false,reason:'element_credits'};
@@ -386,7 +387,7 @@ function createVoltera(options={}){
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits}),credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
+  return Object.freeze({status,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,upgrade,purchase,consume,market,workshop});
  }
  const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;

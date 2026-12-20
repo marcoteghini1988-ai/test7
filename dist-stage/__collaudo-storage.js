@@ -5,19 +5,23 @@
  if(window.__eclissiStageStorage)return;
  const marker=Symbol.for(scope);
  const fleetKey='eclissi_fleet_collection_v2', cap=1_000_000_000, headroom=999_000_000;
- const migratedKey=scope+'budget-headroom:v1';
+ const migratedKey=scope+'finite-base-credits:v1';
+ const oldBudgetKey=scope+'budget-headroom:v1';
  function replenish(key,value,native){
   if(key!==fleetKey)return value;
   let v;
   try{v=value===null?{schema:4}:JSON.parse(value);}catch{return value;}
   if(!v||![2,3,4].includes(v.schema))return value;
-  // Campaign-central credits remain on the separate staging ledger. Do not
-  // change collections, cards, durability, XP, daily quotas or actual prices.
-  // The old exact ceiling was a synthetic seed. Otherwise preserve any earned balance.
-  const moved=native.getItem(migratedKey)==='1';
-  const credited=Number.isSafeInteger(v.credits)&&!(v.credits===cap&&!moved)?v.credits:headroom;
-  v.credits=Math.min(cap, Math.max(headroom,credited));v.minerals=cap;
-  v.village={...v.village,specialCurrency:cap,repairs:{...v.village?.repairs,units:4,bonus:Math.max(cap, Number.isSafeInteger(v.village?.repairs?.bonus)?v.village.repairs.bonus:0),nextRechargeAt:null}};
+  // Real credits in this trial: remove the previous synthetic floor once.
+  // Leave the official game and every unscoped save untouched.
+  const converted=native.getItem(migratedKey)==='1';
+  const base=Number.isSafeInteger(v.credits)&&v.credits>=0?Math.min(cap,v.credits):0;
+  v.credits=!converted&&base>=headroom?
+    (base===cap&&native.getItem(oldBudgetKey)!=='1'?0:base-headroom):base;
+  const repairs=v.village?.repairs;
+  // A synthetic previous repair reserve did not represent earned repairs.
+  const bonus=Number.isSafeInteger(repairs?.bonus)&&repairs.bonus>=0&&repairs.bonus<cap?repairs.bonus:0;
+  v.village={...v.village,specialCurrency:cap,...(repairs?{repairs:{...repairs,bonus}}:{})};
   return JSON.stringify(v);
  }
 

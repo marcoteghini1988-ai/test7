@@ -128,7 +128,7 @@ function dotazioni(){
   ['Prismi',fmt(r?.prisms??0)],
   ...pools.flatMap(p=>[
    ['Crediti '+p.element,fmt(window.CampagnaEconomia?.create?.(p.element,{register:false})?.crypt?.balance?.()??0)+' / '+fmt(p.marketCapacity||0)],
-   ['Energia '+p.element,fmt(p.element==='Fulmine'?(r?.energy??p.energy??0):(p.energy||0))+' / '+fmt(p.capacity||0)]
+   ['Energia '+p.element,fmt(p.element==='Fulmine'?(r?.energy??p.energy??0):(window.CampagnaEconomia?.create?.(p.element,{register:false})?.crypt?.resource?.()??0))+' / '+fmt(p.capacity||0)]
   ])
  ];
  if(!f)rows.push(['Crediti Fulmine','0'],['Energia Fulmine',fmt(r?.energy??0)]);
