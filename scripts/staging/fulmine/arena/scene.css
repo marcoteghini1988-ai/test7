@@ -64,17 +64,19 @@
 .fa-room button.fa-door:disabled{opacity:1;cursor:default}
 .fa-room button.fa-door:disabled{pointer-events:none}
 
-/* Separate authored assets inside the arena; no card borders or gate label. */
+/* Encounter figures use the same screen scale as the citizens outside.
+   Both share the floor on one sight line rather than filling the foreground. */
 .fa-encounter{
- position:absolute;z-index:1;pointer-events:none;left:50%;bottom:clamp(128px,28%,255px);
- width:min(91%,690px);height:min(48%,405px);transform:translateX(-50%);
+ --fa-citizen:clamp(34px,6dvh,60px);
+ position:absolute;z-index:1;pointer-events:none;left:50%;bottom:32%;
+ display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,15px);
+ transform:translateX(-50%);
 }
-.fa-encounter img{position:absolute;display:block;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 8px #000b)}
-.fa-soreno{height:94%;width:34%;left:5%;bottom:0;z-index:2}
-.fa-voltillery{height:98%;width:69%;right:0;bottom:5%;z-index:1}
+.fa-encounter img{display:block;flex:none;width:auto;height:var(--fa-citizen);object-fit:contain;filter:drop-shadow(.8px 2px 1.3px #07111b)}
+.fa-encounter .fa-voltillery{height:calc(var(--fa-citizen)*1.58);margin-bottom:3px;filter:drop-shadow(1px 5px 3px #06121bc9)}
 .fa-room .fa-panorama::after{z-index:2}
 .fa-room button.fa-exit{min-width:44px;min-height:44px;touch-action:manipulation}
 @media(max-height:500px){
- .fa-encounter{width:min(70%,490px);height:52%;bottom:104px}
+ .fa-encounter{bottom:36%}
  .fa-room[data-fase=prima] .fa-status{margin:.16rem 0 .25rem}
 }

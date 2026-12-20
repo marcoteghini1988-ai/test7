@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '10bfde09e09987fd84b75f4d553f3395a9cd4ef0' && github.event.head_commit.message == 'Guide della Home e ritorno uniforme [pages-stage-guide-home]') ||
       (github.event.before == '326925f897b839a79b9e7e671ece5c7cdf2b710c' && github.event.head_commit.message == 'Guide della Home e ritorno uniforme [pages-stage-guide-home]') ||
       (github.event.before == 'ac139717c809e833ea8bd1d50dc31dd48115ee8b' && github.event.head_commit.message == 'Pubblica le 19 Strategia [pages-ac139717]') ||
       (github.event.before == 'fbff9e7b4bfc6b825b3d721e11a7e046e04ac973' && github.event.head_commit.message == 'Soreno e Voltillery nell’Arena di Voltèra [pages-stage-voltera-soreno]') ||
