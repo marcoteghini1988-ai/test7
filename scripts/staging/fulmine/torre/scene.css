@@ -85,3 +85,6 @@
 .tf-room[data-piano="1"] .tf-custode,.tf-room[data-piano="2"] .tf-custode{left:56%}
 /* Hit both the actual optics and their mount, even on the open Fold crop. */
 .tf-sight{top:43.5%;width:clamp(7.5rem,29vw,14rem);height:clamp(8rem,27vh,15rem)}
+/* Stair controls are invisible over the artwork and remain keyboard focusable. */
+.tf-floor .tf-stair{position:absolute;pointer-events:auto;background:transparent;border:0;margin:0;padding:0;z-index:2;touch-action:manipulation}
+.tf-floor .tf-stair:focus-visible{background:#ffdf8d3d;outline:none}
