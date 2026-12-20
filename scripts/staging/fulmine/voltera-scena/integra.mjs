@@ -17,7 +17,9 @@ export function patchHTML(src,homeIcon){
  src=src.replace(/<p class="registro-legenda">[^<]+<\/p>/,'<p class="registro-legenda">Tocca un ritratto per parlare.</p>');
  return src;
 }
-export function patchCity(src){return rename(src);}
+export function patchCity(src){
+ return one(rename(src),"dialoghi?.deny(id,()=>{scegli(id);apriInternoDialoghi(id);})","dialoghi?.deny(id)");
+}
 export function patchDialog(src,icon){
  src=rename(src).replace("Ren · Abitante di Fulmine","Ren · Abitante di Voltèra");
  src=one(src,"i,actions=[],close='Chiudi',onClose","i,actions=[],close='Chiudi',onClose,rows=[],tool=false");
@@ -29,14 +31,23 @@ export function patchDialog(src,icon){
   data.append(wallet);
  }
  data.append(controls);if(!tool)frame.append(portrait);frame.append(data);d.append(frame);`);
+ const guardStart=src.indexOf('function deny(id,visit){'),guardEnd=src.indexOf('function enter(id,open){',guardStart);
+ if(guardStart<0||guardEnd<0)throw Error('Manca il presidio degli edifici.');
+ src=src.slice(0,guardStart)+`function deny(id){
+ const p=lines[id],state=vt()?.snapshot();
+ if(!p||after||state?.boss||state?.wins?.[p.i+1]?.stars>0||state?.restored?.includes(id))return false;
+ talk(p.i);
+ return true;
+}
+`+src.slice(guardEnd);
  const duelStart=src.indexOf('function talk(i){');
- const duelEnd=src.indexOf('function deny(id,visit){',duelStart);
+ const duelEnd=src.indexOf('function deny(id){',duelStart);
  if(duelStart<0||duelEnd<0)throw Error('Manca il dialogo degli incontri.');
  src=src.slice(0,duelStart)+`const vt=()=>window.VolteraEconomia;
 const fmt=n=>new Intl.NumberFormat('it-IT').format(n);
 function talk(i){
  const p=cast[i];if(!p)return;
- speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:p.ask,title:'',i,
+ speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:(p.door||p.ask),title:'',i,
   actions:[{label:'Sfida',run:()=>matchPreview(i)}]});
 }
 function matchPreview(i){
