@@ -421,11 +421,13 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
   }
   const id=sel, w=vol.snapshot();
   const job=w?.pending[id], spec=vol.builds[id];
+  const missingPris=spec&&w?.unlimitedPrisms?vol.prismCost({normal:Math.max(0,spec.normal-w.normal),energy:Math.max(0,spec.energy-w.energy)}):0;
   const info=!w?'Salvataggio non disponibile':job?'Restauro in corso · '+timerVoltera(job.due-w.now):done?'Restaurato':
-    id==='arena'&&!w.boss?'Prima supera Soreno nella simulazione.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri';
+    id==='arena'&&!w.boss?'Prima supera Soreno nella simulazione.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri'+(missingPris?' · Mancante: '+missingPris+' Prismi di prova':'');
   if(job)buttons.push({kind:'upgrade',caption:'Completa prima',fire:()=>rushVoltera(id)});
   else if(w&&!done)buttons.push({kind:central?'rebuild':'restore',caption:central?'Ricostruisci':'Restaura',fire:()=>{
    const result=vol.start(id);if(!result.ok)jade.notice(reasonsVoltera[result.reason]||'Restauro non disponibile.');
+   else if(result.prisms)jade.notice('Restauro avviato. Quota mancante coperta da '+result.prisms+' Prismi di prova.');
    jade.focus();
   }});
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,

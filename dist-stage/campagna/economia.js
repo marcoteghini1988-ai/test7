@@ -132,6 +132,7 @@ function createVoltera(options={}){
   return {element:label,active:s.activeAt!==null,level:s.activeAt?c.level+1:0,credits:c.balance,energy:r.balance,earnedCredits:s.earnedCredits,earnedResource:s.earnedResource,
    capacity:r.capacity,creditCapacity:c.capacity,creditsPerMinute:c.rate/60,energyPerMinute:r.rate/60,nextUpgrade:c.nextCost,
    marketCredits:c.balance,marketCapacity:c.capacity,marketCreditsPerMinute:c.rate/60,
+   unlimitedPrisms:testPrisms(),missingPrisms:{crediti:access()?.prismCost?.({credits:Math.max(0,(c.nextCost??0)-c.balance)})??0,risorsa:access()?.prismCost?.({credits:Math.max(0,(r.nextCost??0)-c.balance)})??0},
    unlimited:false,inventory:{pack:0,card:0,machine:0},prices:localPrices,deposits:{crediti:c,risorsa:r}};
  }
  function activate(stamp){
@@ -177,9 +178,12 @@ function createVoltera(options={}){
  });
  function workshopQuote(credits,energy){
   if(!whole(credits)||!whole(energy))return response(false,'invalid');
-  const s=status();if(s.credits<credits)return {...response(false,'credits'),credits:s.credits,energy:s.energy};if(s.energy<energy)return {...response(false,'energy'),credits:s.credits,energy:s.energy};
+  const s=status();const prisms=access()?.prismCost?.({credits:Math.max(0,credits-s.credits),energy:Math.max(0,energy-s.energy)})??0;
+  if(rawWorld(access())?.unlimitedPrisms===true)return {...response(true),credits:s.credits,energy:s.energy,prisms};
+  if(s.credits<credits)return {...response(false,'credits'),credits:s.credits,energy:s.energy};if(s.energy<energy)return {...response(false,'energy'),credits:s.credits,energy:s.energy};
   return {...response(true),credits:s.credits,energy:s.energy};
  }
+ const testPrisms=()=>rawWorld(access())?.unlimitedPrisms===true;
  const workshop=Object.freeze({
   isRestored:()=>rawWorld(access())?.restored?.includes?.('hangar')===true||read().workshopRestored===true,
   restore(){const s=tick();return s.workshopRestored===true||write({...s,workshopRestored:true});},
@@ -189,11 +193,12 @@ function createVoltera(options={}){
    const claim='workshop:'+id,initial=tick();
    if(initial.claims[claim]===true)return {...response(true),already:true,credits:Math.floor(initial.credits),energy:rawWorld(access())?.energy??0};
    const q=workshopQuote(credits,energy);if(!q.ok)return q;
-   const engine=access();if(energy&&!engine?.spendEnergy)return response(false,'energy');
-   if(energy&&!engine.spendEnergy(energy,claim)?.ok)return response(false,'energy');
+   const engine=access();const paidEnergy=testPrisms()?Math.min(energy,q.energy):energy, paidCredits=testPrisms()?Math.min(credits,q.credits):credits;
+   if(paidEnergy&&!engine?.spendEnergy)return response(false,'energy');
+   if(paidEnergy&&!engine.spendEnergy(paidEnergy,claim)?.ok)return response(false,'energy');
    const s=tick();
-   if(saveCredits(s,credits,{claims:{...s.claims,[claim]:true}}))return {...response(true),credits:Math.floor(s.credits-credits),energy:rawWorld(engine)?.energy??0};
-   if(energy)engine.creditEnergy(energy,{transactionId:claim+':refund'});
+   if(saveCredits(s,paidCredits,{claims:{...s.claims,[claim]:true}}))return {...response(true),credits:Math.floor(s.credits-paidCredits),energy:rawWorld(engine)?.energy??0,prisms:q.prisms||0};
+   if(paidEnergy)engine.creditEnergy(paidEnergy,{transactionId:claim+':refund'});
    return response(false,'storage');
   }
  });
@@ -205,8 +210,9 @@ function createVoltera(options={}){
    if(!s.activeAt)return response(false,'inactive');
    if(s[field])return response(false,'in-progress');
    if(level>=3)return response(false,'max');
-   if(s.credits<costs[id][level])return response(false,'credits');
-   return response(saveCredits(s,costs[id][level],{[field]:clock()+minutes[level]*60_000}));
+   const cost=costs[id][level];if(!testPrisms()&&s.credits<cost)return response(false,'credits');
+   const paid=testPrisms()?Math.min(Math.floor(s.credits),cost):cost;
+   return {...response(saveCredits(s,paid,{[field]:clock()+minutes[level]*60_000})),prisms:access()?.prismCost?.({credits:cost-paid})??0};
   },
   speed(id){
    if(!Object.hasOwn(rates,id))return response(false,'invalid');

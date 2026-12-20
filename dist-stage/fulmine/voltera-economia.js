@@ -22,6 +22,7 @@
  const key='eclissi.collaudo.voltera.v1', min=60000;
  const builds=Object.freeze(Object.fromEntries(Object.entries({centrale:[80,0,30],shop:[70,15,45],hangar:[110,25,60],serrature:[60,10,45],recupero:[70,10,5],torre:[100,20,60],arena:[210,40,90]}).map(([k,[normal,energy,minutes]])=>[k,Object.freeze({normal,energy,minutes})])));
  const aliases={decisioni:'recupero',officina:'hangar'};
+ const prismCost=({normal=0,credits=0,energy=0}={})=>Math.ceil((normal*2+credits*30+energy*45)/60);
  const idOf=id=>Object.hasOwn(aliases,id)?aliases[id]:id;
  const ok=extra=>({ok:true,...extra}), fail=reason=>({ok:false,reason});
  const int=n=>Number.isSafeInteger(n)&&n>=0, obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
@@ -44,7 +45,7 @@
  function publish(s){try{storage.setItem(key,JSON.stringify(s));}catch{return false;}change(structuredClone(s));return true;}
  function syncPlant(){if(typeof sync!=='function'||syncing)return;syncing=true;try{sync();}catch{}finally{syncing=false;}}
  function state(doSync=false){if(doSync)syncPlant();const s=read();if(!s)return null;if(settle(s)&&!publish(s))return null;return s;}
- function snapshot(){const s=state();return s?{...structuredClone(s),level:1,now:now(s)}:null;}
+ function snapshot(){const s=state();return s?{...structuredClone(s),prisms:Infinity,unlimitedPrisms:true,level:1,now:now(s)}:null;}
  function transact(fn,doSync=true){const s=state(doSync);if(!s)return fail('storage');const value=fn(s);if(!value.ok||value.already)return value;return publish(s)?value:fail('storage');}
  function add(s,k,n){if(!int(n)||!int(s[k]+n))return false;s[k]+=n;return true;}
  function existing(s,id,what){return typeof id==='string'&&id.length>0&&id.length<=180&&Object.hasOwn(s.transactions,id)?s.transactions[id]===what?ok({already:true}):fail('invalid'):null;}
@@ -63,9 +64,9 @@
    if(s.restored.includes(id)||Object.hasOwn(s.pending,id))return fail('already');
    if(id==='arena'&&!s.boss)return fail('boss');
    if(Object.keys(s.pending).length>=2)return fail('slots');
-   if(s.normal<spec.normal)return fail('normal');if(s.energy<spec.energy)return fail('energy');
-   s.normal-=spec.normal;s.energy-=spec.energy;
-   const started=now(s),due=started+spec.minutes*min;s.pending[id]={started,due};return ok({started,due});
+   const prisms=prismCost({normal:Math.max(0,spec.normal-s.normal),energy:Math.max(0,spec.energy-s.energy)});
+   s.normal=Math.max(0,s.normal-spec.normal);s.energy=Math.max(0,s.energy-spec.energy);
+   const started=now(s),due=started+spec.minutes*min;s.pending[id]={started,due};return ok({started,due,prisms});
   });
  }
  function quoteFrom(s,id){const job=Object.hasOwn(s.pending,id)&&s.pending[id];return job?ok({cost:Math.ceil((job.due-now(s))/(10*min)),due:job.due}):fail(s.restored.includes(id)?'already':'missing');}
@@ -73,8 +74,8 @@
  function finish(id,expected){id=idOf(id);return transact(s=>{
   const q=quoteFrom(s,id);if(!q.ok)return q;
   if(expected!==undefined&&expected!==q.cost)return {...fail('quote'),...{cost:q.cost}};
-  if(s.prisms<q.cost)return {...fail('prisms'),cost:q.cost};
-  s.prisms-=q.cost;delete s.pending[id];s.restored.push(id);s.restoredAt[id]=now(s);return ok({cost:q.cost});
+  // The collaudo supplies prisms; real currency balances remain untouched.
+  delete s.pending[id];s.restored.push(id);s.restoredAt[id]=now(s);return ok({cost:q.cost});
  },false);}
  function simulate(who,stars=3){
   if(who==='boss')return transact(s=>{if(s.boss)return ok({already:true});if(Object.keys(s.wins).length<9)return fail('wins');s.boss=true;return ok({boss:true});},false);
@@ -117,9 +118,15 @@
    s.locks[id]=kind;return ok({remaining:availableFragments(s)});
   },false);
  }
- return Object.freeze({key,builds,snapshot,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
+ return Object.freeze({key,builds,snapshot,prismCost,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
   advance(minutes){return transact(s=>{if(!int(minutes)||!int(s.offset+minutes*min))return fail('invalid');s.offset+=minutes*min;settle(s);return ok();},false);},
-  spendPrisms(n,id){return int(n)?moveWallet('prisms',-n,id):fail('invalid');},
+  spendPrisms(n,id){
+   if(!int(n)||id!==undefined&&(typeof id!=='string'||!id||id.length>180))return fail('invalid');
+   return transact(s=>{
+    const signature='trial-prisms:'+n,repeat=existing(s,id,signature);if(repeat)return repeat;
+    if(id)s.transactions[id]=signature;return ok({balance:Infinity});
+   },false);
+  },
   spendEnergy(n,id){return int(n)?moveWallet('energy',-n,id):fail('invalid');},
   creditNormal(n,{transactionId}={}){return int(n)?moveWallet('normal',n,transactionId,20000):fail('invalid');},
   creditPrisms(n,{transactionId}={}){return int(n)?moveWallet('prisms',n,transactionId):fail('invalid');},

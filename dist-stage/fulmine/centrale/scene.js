@@ -265,7 +265,8 @@ function open({onClose,treasureTotals,plant}={}){
    speed.hidden=!on||!working;
    command.textContent='Migliora il deposito';
    speed.textContent='Accelera · '+deposit.prisms+(deposit.prisms===1?' Prisma':' Prismi');
-   command.setAttribute('aria-disabled',String(snapshot.credits<deposit.nextCost));
+   const p=snapshot.missingPrisms?.[key];if(snapshot.unlimitedPrisms&&p&&on&&!working&&!finished)quote.textContent+=' · Mancante: '+p+' Prismi di prova';
+   command.setAttribute('aria-disabled',String(!snapshot.unlimitedPrisms&&snapshot.credits<deposit.nextCost));
    command.setAttribute('aria-label','Migliora '+rooms[i].title.toLowerCase()+' per '+deposit.nextCost+' Crediti Fulmine');
    speed.setAttribute('aria-label',speed.textContent);
    arrows[i].hidden=opened;
