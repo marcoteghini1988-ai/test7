@@ -12,7 +12,7 @@ export const BUILDINGS=Object.freeze({
  locks:[78.7,49.05,20.9,7.27],        // retaining wall / cave threshold
  shop:[15.85,54.35,22.95,6.82],       // merchant canopy has a deliberately low roof
  salvage:[81.4,66.55,28.7,8.59],     // put foot of lash-and-gear shed back on its lot
- arena:[25.10,81.89,48.65,19.04]     // foreground retaining platform below the rock lip
+ arena:[26,80,48.65,19.04]     // front door centred on the stone stair
 });
 export const PEOPLE=Object.freeze({
  1:[43.4,90.23,.99],2:[57.9,83.15,.95],3:[58.1,76.1,.90],

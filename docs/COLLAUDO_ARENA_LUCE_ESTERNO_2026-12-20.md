@@ -1,0 +1,2 @@
+# Città Luce · Arena raccordata al paesaggio
+Solo nel collaudo; la versione ufficiale è invariata. Il paesaggio ha una fondazione in pietra tagliata nel pendio, una scala centrata sull'accesso e un breve raccordo in ciottoli con la via principale. Il restauro cambia solo gli strati dell'edificio; la fondazione resta parte del terreno anche quando si seleziona l'edificio. Il modello 2,5D, posizionato sul piano della terrazza, è ancora separato dalla base e conserva tutti i suoi stati e accessi nativi. Le altre strutture e gli sfidanti conservano le coordinate preesistenti.
