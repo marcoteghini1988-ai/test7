@@ -35,6 +35,7 @@ jobs:
       (github.event.before == '632c0da346c24181bb0a3a0cf86ef2d080cddcc4' && github.event.head_commit.message == 'Rendi affidabile il tocco dopo lo swipe su Fold [pages-stage-luce-touch]') ||
       (github.event.before == '1ad048c209a87f22587217f8093bb61f465d5e3e' && github.event.head_commit.message == 'Allinea Centrale e prospettiva di Luce nel collaudo [pages-stage-luce-profondita]') ||
       (github.event.before == '834c1bb60e4cf7021c1141795c2d004a572ae709' && github.event.head_commit.message == 'Rifinisci addetti Home e portone degli Specchi [pages-stage-home-specchi]') ||
+      (github.event.before == 'abbf565a3cba72cb35af2faeba3b3296c33d0871' && github.event.head_commit.message == 'Pubblica le 40 Energie [pages-abbf565a]') ||
       (github.event.before == 'fb4c37d79ba812f4200427b20cddf3461302eaec' && github.event.head_commit.message == 'Pubblica 37 Difese e 3 Trappole Counter [pages-fb4c37d7]') ||
       (github.event.before == '693fdf2d3619e31f7ad91c3bb5ccadaccdffecaf' && github.event.head_commit.message == 'Centrale delle Tre Lampade con depositi indipendenti [pages-stage-tre-lampade]') ||
       (github.event.before == 'b0a155fead960ee25166e99ff974fc686ff2deeb' && github.event.head_commit.message == 'Collaudo preventivi centrali dei territori [pages-stage-preventivi-centrali]') ||
