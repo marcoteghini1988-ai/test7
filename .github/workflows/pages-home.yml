@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'e33c6d3579b048b6def70ace82fc1c07eeed3466' && github.event.head_commit.message == 'Pubblica le 40 Protezioni D02 [pages-e33c6d35]') ||
       (github.event.before == 'b7884817392231972b59d1c42c7cda2836c1e553' && github.event.head_commit.message == 'Abitanti originali e fumetti nella Home [pages-stage-residenti-home]') ||
       (github.event.before == '04fecd497440bcec1de40069fc41a43381b073a1' && github.event.head_commit.message == 'Soreno al tocco dialogo e duello [pages-stage-soreno-duello]') ||
       (github.event.before == '83bc61cb6ab7b5f3829b0130ab71ef84d9000f27' && github.event.head_commit.message == 'Modelli 3D e nuovo portale a Voltèra [pages-stage-arena-volumi]') ||
