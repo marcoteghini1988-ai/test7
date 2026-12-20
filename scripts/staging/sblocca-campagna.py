@@ -21,10 +21,6 @@ edit('src/cityCampaignRoutes.js', [
     ('bossAvailable:unlocked&&won.length===9&&!route.guardian.designPending','bossAvailable:unlocked&&!route.guardian.designPending'),
 ])
 
-edit('src/App.tsx', [
-    ('const INITIAL_PLAYER_CREDITS = 200;', 'const INITIAL_PLAYER_CREDITS = 1_000_000_000;'),
-])
-
 edit('src/OfficialFleetBattle3D.jsx', [
     ('if(approved&&!approvedMotherRepairStatus(inventory,owned.instanceId).available)','if(approved&&!gravityCity&&!approvedMotherRepairStatus(inventory,owned.instanceId).available)'),
     ('if(approved&&approvedMotherRepairMinutes(owned.shipId,playerRarity)===null)','if(approved&&!gravityCity&&approvedMotherRepairMinutes(owned.shipId,playerRarity)===null)'),
@@ -33,12 +29,7 @@ edit('src/OfficialFleetBattle3D.jsx', [
 ])
 
 edit('src/overhaul/HeliosNavigation.jsx', [
-    ('<dd>{value}</dd>', '<dd>{globalThis.__eclissiStageStorage===true?\'∞\':value}</dd>'),
-])
-
-edit('src/overhaul/ApprovedVillageHome.jsx', [
-    ("const repairLabel=bayText.units+' · '+repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+'+repair.bonus+')':'');",
-     "const repairLabel=bayText.units+' · '+(globalThis.__eclissiStageStorage===true?'∞':repair.units+'/'+APPROVED_REPAIR_UNIT_CAP+(repair.bonus?' (+'+repair.bonus+')':''));"),
+    ('<dd>{value}</dd>', '<dd>{globalThis.__eclissiStageStorage===true&&id==="rare"?\'∞\':value}</dd>'),
 ])
 
 edit('src/overhaul/territoryNavigation.js', [
