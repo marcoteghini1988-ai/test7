@@ -20,3 +20,20 @@
  74%{transform:rotate(-.33deg)}
 }
 @media (prefers-reduced-motion:reduce){.g-environment .shg-lookout img{animation:none}}
+
+/* Album only: enlarge the card over the room, not onto a second paper page.
+   Keep the existing history action and leave the final-card displays intact. */
+.gallery .g-inspection:has(> .return-inspection[aria-label="Riponi la carta nel libro"]){
+ inset:0;width:100%;height:100%;transform:none;
+ display:grid;place-items:center;gap:0;padding:0;
+ background:none;border:0;border-radius:0;box-shadow:none;
+}
+.gallery .g-inspection:has(> .return-inspection[aria-label="Riponi la carta nel libro"]) > :is(strong,small){display:none}
+.gallery .g-inspection:has(> .return-inspection[aria-label="Riponi la carta nel libro"]) > .g-face{
+ width:min(88cqw,52cqh,425px);height:auto;max-height:79cqh;aspect-ratio:2/3;
+ overflow:hidden;box-shadow:none;border:0;background:transparent;
+}
+.approved-village-panel .gallery button.return-inspection[aria-label="Riponi la carta nel libro"]{
+ inset:0!important;width:100%!important;height:100%!important;z-index:4;
+}
+.gallery button.return-inspection[aria-label="Riponi la carta nel libro"] > svg{display:none}

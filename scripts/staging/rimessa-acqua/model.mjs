@@ -15,7 +15,8 @@ export function readProgress(storage,draw){
  }
  const count=own&&Number.isInteger(previous.count)?Math.max(0,Math.min(3,previous.count)):0;
  const unlocked=count===3&&previous.unlocked===true;
- return {code,count,unlocked};
+ const islandChests=unlocked&&Array.isArray(previous.islandChests)?[previous.islandChests[0]===true,previous.islandChests[1]===true]:[false,false];
+ return {code,count,unlocked,islandChests};
 }
 export function saveProgress(storage,state){try{storage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}catch{return false;}}
 export function advanceHelp(state,index){
@@ -33,4 +34,31 @@ export function collectFragment(storage,state,atIsland){
  const existing=fragmentStatus(storage);
  if(existing==='trovato'||existing==='usato')return false;
  try{storage.setItem(FRAGMENT_KEY,'trovato');return true;}catch{return false;}
+}
+
+// Continuous river centerline in source artwork coordinates. At intervals
+// the hull heads toward the low arch, passes it, steadies at the island.
+const ROUTE=Object.freeze([[0,23.2,80],[.19,32.4,74.5],[.42,46.6,64.9],[.62,58.8,66.4],[.83,71.2,71.3],[1,80.8,69.3]]);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+export function routeAt(t){
+ t=clamp(t,0,1);
+ let i=ROUTE.findIndex((v,j)=>j>0&&t<=v[0])-1;
+ if(i<0)i=ROUTE.length-2;
+ const a=ROUTE[i],b=ROUTE[i+1],before=ROUTE[Math.max(0,i-1)],after=ROUTE[Math.min(ROUTE.length-1,i+2)];
+ const u=(t-a[0])/(b[0]-a[0]), span=b[0]-a[0];
+ const m1=(b[2]-before[2])/(b[0]-before[0]),m2=(after[2]-a[2])/(after[0]-a[0]);
+ const y=(2*u**3-3*u*u+1)*a[2]+(u**3-2*u*u+u)*span*m1+(-2*u**3+3*u*u)*b[2]+(u**3-u*u)*span*m2;
+ return [lerp(a[1],b[1],u),y];
+}
+export function approachVelocity(velocity,throttled,seconds){
+ return clamp(velocity+(throttled?.47:-.88)*seconds,0,.24);
+}
+export function traverse(progress,direction,velocity,seconds){
+ return clamp(progress+direction*velocity*seconds,0,1);
+}
+export function revealIslandChest(state,index,atIsland){
+ if(!state.unlocked||!atIsland||![0,1].includes(index))return false;
+ if(state.islandChests[index])return false;
+ state.islandChests[index]=true;return true;
 }

@@ -9,14 +9,7 @@
 :root body .loggia-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
 .loggia-porta,.loggia-passo,.loggia-altare{position:absolute;left:var(--door-x);top:var(--door-y);width:var(--door-w);height:var(--door-h);box-sizing:border-box}
 .loggia-porta{isolation:isolate;overflow:hidden;pointer-events:none;clip-path:polygon(0 100%,0 42%,4% 29%,11% 19%,23% 8%,36% 2%,50% 0,64% 2%,77% 8%,89% 19%,96% 29%,100% 42%,100% 100%);transform-origin:center top;z-index:1}
-.loggia-acqua,.loggia-velo,.loggia-schiuma{position:absolute;inset:0;pointer-events:none}
-.loggia-acqua{background:var(--acqua) center center/126% 100% no-repeat;background-color:#223638;opacity:.97}
-.loggia-velo{inset:-72% 0 -12%;background:var(--acqua) center top/118% 57% repeat-y;opacity:.47;mix-blend-mode:screen;will-change:transform;animation:loggia-caduta 1.17s linear infinite}
-.loggia-schiuma{inset:auto -12% -3%;height:15%;background:radial-gradient(ellipse,#d8f8ff95 0%,#a7dce154 26%,transparent 70%);mix-blend-mode:screen;animation:loggia-schiuma .8s ease-in-out infinite alternate}
-@keyframes loggia-caduta{to{transform:translateY(57%)}}
-@keyframes loggia-schiuma{to{opacity:.42;transform:scaleX(1.13)}}
-.loggia-scene[data-soglia=drenaggio] .loggia-porta{animation:loggia-drena 1.18s ease-in forwards}
-@keyframes loggia-drena{0%{opacity:1;transform:scaleX(1)}30%{opacity:.87;transform:scaleX(.93)}77%{opacity:.36;transform:scaleX(.29)}100%{opacity:0;transform:scaleX(.06)}}
+.loggia-acqua{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .loggia-scene[data-soglia=aperta] .loggia-porta{visibility:hidden}
 .loggia-custode,.loggia-passo,.loggia-altare{appearance:none;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;display:block;padding:0!important;z-index:2;min-width:44px;min-height:44px;cursor:pointer}
 .loggia-passo:focus-visible,.loggia-altare:focus-visible,.loggia-custode:focus-visible{outline:2px solid #fff1be;outline-offset:3px}
@@ -34,7 +27,7 @@
 .loggia-options{display:flex;flex-wrap:wrap;gap:6px}
 .loggia-scene .loggia-btn{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
 .loggia-scene .loggia-alt{background:#20323a}.loggia-ricevuta:empty{display:none}
-@media (prefers-reduced-motion:reduce){.loggia-scene img,.loggia-velo,.loggia-schiuma{animation:none}.loggia-scene[data-soglia=drenaggio] .loggia-porta{animation:none;opacity:.35}}
+@media (prefers-reduced-motion:reduce){.loggia-scene img{animation:none}}
 /* Anchors in the source artwork (same coordinates on phone and Fold). */
 .loggia-scene[data-sala="1"]{--camera-x:57%;--door-x:44.4%;--door-y:26.15%;--door-w:36.4%;--door-h:43.4%;--actor-x:44%;--actor-bottom:82%;--actor-h:28%}
 .loggia-scene[data-sala="2"]{--camera-x:49%;--door-x:27.5%;--door-y:26.1%;--door-w:37%;--door-h:41.2%;--actor-x:61%;--actor-bottom:81%;--actor-h:28%}
