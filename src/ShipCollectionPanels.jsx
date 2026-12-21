@@ -1,5 +1,5 @@
 import {FullBleedFace} from './FullBleedCard.jsx';
-import {fullBleedArt} from './fullBleedCard.js';
+import {fullBleedArt} from './legendaryFronts.js';
 import {approvedCryptView} from './overhaul/cryptProgression.js';
 import {approvedMineralConversionCost,APPROVED_MACHINE_EVOLUTION_MINUTES} from './overhaul/progressionBalance.js';
 import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';

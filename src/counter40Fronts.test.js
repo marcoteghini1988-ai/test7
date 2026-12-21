@@ -5,7 +5,7 @@ import {ALL_COUNTER_CARDS} from './fleetNext/counterElementalCards.js';
 import {cardDisplayFacePath,cardPreviewFacePath} from './fleetNext/rules.js';
 import {projectFleetSlots} from './fleetNext/battlePresentation.js';
 import {OFFICIAL_CARD_CATALOG,approvedCardAcquisitionStatus} from './overhaul/progressionCatalog.js';
-import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
+import {fullBleedArt,fullBleedFields} from './legendaryFronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {cardTextSvgContents,localizedCardText} from './cardTextPresentation.js';
 
@@ -19,8 +19,9 @@ test('37 open defenses and 3 traps keep their original catalog entries and rules
   const {id}=c;
   assert.equal(OFFICIAL_CARD_CATALOG.filter(x=>x.id===id).length,1);
   assert.equal(c.counterMode,traps.includes(id)?'covered':'open');
-  const path='/assets/counter-cards/defenses40/'+id+'.webp';
-  assert.ok(existsSync('public'+path));
+  const original='/assets/counter-cards/defenses40/'+id+'.webp';
+  assert.ok(existsSync('public'+original));
+  const path=c.rarita==='Leggendaria'?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/fb2bee6cbec6034261456d4681b5b4849c69886d/asset-sources/prisma64/'+id+'.webp':original;
   for(const resolve of [cardPreviewFacePath,cardDisplayFacePath,fullBleedArt])assert.equal(resolve(id),path);
   for(const lang of ['it','en']){
    const f=fullBleedFields(id,lang);

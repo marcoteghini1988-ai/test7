@@ -1,5 +1,5 @@
 import {FullBleedInk} from '../FullBleedCard.jsx';
-import {fullBleedArt} from '../fullBleedCard.js';
+import {fullBleedArt} from '../legendaryFronts.js';
 import React,{useState,useRef,useEffect} from 'react';
 import {shopTrial,shopReceipt,saveShopReceipt} from './arenaTrial.js';
 import {FLEET_INVENTORY_KEY,createFleetInventory,readFleetInventory,writeFleetInventory,normalizeFleetInventory} from '../fleetNext/collection.js';

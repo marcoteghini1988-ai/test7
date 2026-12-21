@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import {ALL_COUNTER_CARDS} from './fleetNext/counterElementalCards.js';
 import {cardDisplayFacePath,cardPreviewFacePath} from './fleetNext/rules.js';
 import {OFFICIAL_CARD_CATALOG,approvedCardAcquisitionStatus} from './overhaul/progressionCatalog.js';
-import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
+import {fullBleedArt,fullBleedFields} from './legendaryFronts.js';
 import {hasD02Front} from './counterD02Fronts.js';
 
 test('D02 uses exactly 40 existing editions and keeps all ten Legendary cards reserved',()=>{
@@ -17,8 +17,9 @@ test('D02 uses exactly 40 existing editions and keeps all ten Legendary cards re
   const {id,effectSpec:{reduction,turns}}=c;
   assert.equal(OFFICIAL_CARD_CATALOG.filter(row=>row.id===id).length,1);
   assert.equal(approvedCardAcquisitionStatus(id).available,c.rarita!=='Leggendaria');
-  const path='/assets/counter-cards/d02/'+id+'.webp';
-  assert.ok(existsSync('public'+path));
+  const original='/assets/counter-cards/d02/'+id+'.webp';
+  assert.ok(existsSync('public'+original));
+  const path=c.rarita==='Leggendaria'?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/fb2bee6cbec6034261456d4681b5b4849c69886d/asset-sources/prisma64/'+id+'.webp':original;
   assert.equal(fullBleedArt(id),path);
   assert.equal(cardDisplayFacePath(id),path);
   assert.equal(cardPreviewFacePath(id),path);

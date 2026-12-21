@@ -4,7 +4,7 @@ import {hasD02Front} from './counterD02Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {hasTerrainFront} from './terrainRobotFronts.js';
 import React,{createContext,useContext,useId,useLayoutEffect,useRef,useState} from 'react';
-import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
+import {fullBleedArt,fullBleedFields,hasLegendaryFront} from './legendaryFronts.js';
 import {CARD_VIEWBOX,ICON_SLOTS,cardFrontLayout} from './cardFrontLayout.js';
 import './WeaponSalvoCardMarks.css';
 import './FullBleedCard.css';
@@ -50,7 +50,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   observer.observe(svg);
   return ()=>observer.disconnect();
  },[]);
- const prism=f.tier===3,outline=hasEnergy40Front(cardId)||hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
+ const prism=f.tier===3,outline=hasLegendaryFront(cardId)||hasEnergy40Front(cardId)||hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
  const stop=f.tier===1?[0,.47,.64,.8,1]:[0,.35,.60,.81,1];
  const colors={category:f.labelColor||f.accent,title:'#fff5e3',primary:'#fff2dc',cost:'#ffd9a8',duration:'#ffd9a8',rarity:`url(#${prefix}metal)`};
  // Fit only the overflowing line, after font load and every locale change.
