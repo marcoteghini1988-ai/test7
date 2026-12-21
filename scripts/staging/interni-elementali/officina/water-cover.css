@@ -1,0 +1,64 @@
+/* Officina delle Maree: assets dipinti separati, stessa parete articolata
+   di Fulmine ma su guide misurate indipendentemente nelle due sale. */
+#inside .bay-cell[data-element=acqua] .fulmine-portoni{clip-path:none;background:#101519}
+#inside .bay-cell[data-element=acqua] .fulmine-hall{background:transparent}
+#inside .bay-cell[data-element=acqua] .fulmine-panel :is(.fulmine-pelle-esterno,.fulmine-pelle-interno){top:0;height:100%}
+#inside .bay-cell[data-element=acqua] .fulmine-panel .fulmine-pelle-interno{filter:brightness(.7) saturate(.9)}
+#inside .bay-cell[data-element=acqua] :is(.fulmine-trave,.fulmine-soglia){display:none}
+#inside .bay-cell[data-element=acqua] :is(.fulmine-montante,.fulmine-carrello,.fulmine-accoppiatore){filter:grayscale(.45) hue-rotate(15deg)}
+#inside .bay-cell[data-element=acqua] .fulmine-hall{z-index:1}
+#inside .bay-cell[data-element=acqua] .fulmine-portoni{z-index:0}
+#inside .bay-cell[data-element=acqua] .fulmine-near .fulmine-storm{z-index:1000;mix-blend-mode:screen;opacity:calc(var(--current) * .66)}
+#inside .bay-cell[data-element=acqua] .fulmine-back .fulmine-storm{opacity:calc(var(--current) * .54)}
+#inside .bay-cell[data-element=acqua] .acqua-ottica{
+ position:absolute;display:block;left:8%;top:16%;width:84%;height:88%;
+ object-fit:fill;mix-blend-mode:screen;pointer-events:none;
+ mask-image:radial-gradient(ellipse at center,#000 22%,#000b 54%,transparent 73%);
+}
+#inside .bay-cell[data-element=acqua] .acqua-riflessi{animation:maree-riflesso 5s ease-in-out infinite alternate}
+#inside .bay-cell[data-element=acqua] .acqua-riflessi.seconda{animation-delay:-2.7s;transform-origin:53% 37%;rotate:9deg}
+#inside #supportCell[data-element=acqua]{--service-span:32%;--service-height:24%;--service-foot:65.95%}
+#inside #motherCell[data-element=acqua]{--service-span:47%;--service-height:25%;--service-foot:59.4%}
+#inside #supportCell[data-element=acqua] .bay-hauler>.physical-shadow{top:66.35%}
+#inside #motherCell[data-element=acqua] .bay-hauler>.physical-shadow{top:62.09%}
+#inside #supportCell[data-element=acqua][data-dock-mode] .bay-machine[data-empty=true]{top:64.2%}
+#inside #motherCell[data-element=acqua][data-dock-mode] .bay-machine[data-empty=true]{top:60%}
+@keyframes maree-riflesso{from{transform:translate(-5%,2%) scale(.94,.89);opacity:.28}to{transform:translate(4%,-3%) scale(1.11,1.02);opacity:.9}}
+@media(prefers-reduced-motion:reduce){
+ #inside .bay-cell[data-element=acqua] .acqua-riflessi{animation:none}
+}
+/* Painted windows, with the work and reflections visible through them. */
+#inside .bay-cell[data-element=acqua] .fulmine-panel .fulmine-pelle-esterno{
+ mask-image:linear-gradient(to bottom,#000 0% 27%,#0008 33% 68%,#000 74% 100%);
+}
+#inside .bay-cell[data-element=acqua] .fulmine-portoni{background:#101519 url('./acqua-retro.webp') center/100% 100%}
+/* Officina della Corona: carrelli, acciaio e riflessi di saldatura,
+   senza il vetro azzurro e le caustiche dell'Officina delle Maree. */
+#inside .bay-cell[data-element=metallo] .fulmine-portoni{clip-path:none;background:#191c1e url('./metallo-retro.webp') center/100% 100%}
+#inside .bay-cell[data-element=metallo] .fulmine-hall{background:transparent;z-index:1}
+#inside .bay-cell[data-element=metallo] .fulmine-portoni{z-index:0}
+#inside .bay-cell[data-element=metallo] .fulmine-panel :is(.fulmine-pelle-esterno,.fulmine-pelle-interno){top:0;height:100%}
+#inside .bay-cell[data-element=metallo] .fulmine-panel .fulmine-pelle-interno{filter:brightness(.7) saturate(.75)}
+#inside .bay-cell[data-element=metallo] .fulmine-panel .fulmine-pelle-esterno{
+ mask-image:linear-gradient(to bottom,#000 0% 26%,#0007 36% 67%,#000 76% 100%);
+}
+#inside .bay-cell[data-element=metallo] :is(.fulmine-trave,.fulmine-soglia){display:none}
+#inside .bay-cell[data-element=metallo] :is(.fulmine-montante,.fulmine-carrello,.fulmine-accoppiatore){filter:grayscale(.4) brightness(.77)}
+#inside .bay-cell[data-element=metallo] .fulmine-near .fulmine-storm{z-index:1000;mix-blend-mode:screen;opacity:calc(var(--current) * .79)}
+#inside .bay-cell[data-element=metallo] .fulmine-back .fulmine-storm{opacity:calc(var(--current) * .41)}
+#inside .bay-cell[data-element=metallo] .acciaieria-scintille{
+ position:absolute;display:block;left:8%;top:24%;width:84%;height:71%;object-fit:fill;mix-blend-mode:screen;
+ mask-image:radial-gradient(ellipse at center,#000 28%,#000a 58%,transparent 80%);
+ animation:acciaieria-scintille 4.1s ease-in-out infinite;
+}
+#inside #supportCell[data-element=metallo]{--service-span:29%;--service-height:24%;--service-foot:65.24%}
+#inside #motherCell[data-element=metallo]{--service-span:48%;--service-height:25%;--service-foot:64.72%}
+@keyframes acciaieria-scintille{0%,100%{transform:translate(-3%,-4%);opacity:.2}22%{opacity:.78}48%{opacity:.41}71%{transform:translate(4%,1%);opacity:.97}}
+@media(prefers-reduced-motion:reduce){#inside .bay-cell[data-element=metallo] .acciaieria-scintille{animation:none}}
+/* Painted connection from the support hall's rails carried into the adjoining
+   room, as a separate narrow surface, with perspective and ground contact. */
+#inside #motherCell[data-element=acqua] .acqua-rail-raccordo{
+ position:absolute;pointer-events:none;z-index:0;left:48.6%;width:2.8%;top:50.33%;height:6.62%;
+ background:url('./acqua-maree-supporto.webp') 50% 55.8% / 3390% 1438% no-repeat;
+ clip-path:polygon(34% 0,66% 0,96% 100%,4% 100%);filter:brightness(.91) saturate(.72);
+}
