@@ -84,7 +84,7 @@ function attachRoomHud(dialog,room){
 }
 let session=null;
 function open(params={}){
- const {onClose,eco,onUpdate,preview=false,switchPreview}=params;
+ const {onClose,eco,onUpdate,preview=false,switchPreview,startIndex=0}=params;
  const centralOnline=preview?()=>true:params.centralOnline;
  const mockKeys=new Set();
  const mockClaims=new Set();
@@ -107,10 +107,15 @@ function open(params={}){
  const el=label(create('dialog','f1-room'),'Camera dei Quattro Riflessi');el.dataset.lucePrismi='';
  const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Riflessi';
  const selectedName=create('p','');heading.append(name,selectedName);el.append(heading);
- if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’anteprima':'Anteprima ricompense');
-  change.textContent=preview?'Esci dall’anteprima':'Anteprima ricompense';
-  change.onclick=()=>{if(el.dataset.lucePremio)return;el.dataset.lpSwitch='true';el.close();};el.append(change);}
- if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Anteprima ricompense · nessun premio accreditato';el.append(badge);}
+ if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’allenamento':'Allenamento');
+  change.textContent=preview?'Esci dall’allenamento':'Allenamento';
+  change.onclick=()=>switchMode(!preview,active);el.append(change);
+  if(!preview){const direct=makeButton('lp-direct','Prova la quarta sala');direct.textContent='Prova la quarta sala';
+   direct.onclick=()=>switchMode(true,2);el.append(direct);}
+ }
+ function switchMode(mode,room){if(typeof switchPreview!=='function'||el.dataset.lucePremio)return;
+  el.dataset.lpSwitch=mode?'training':'normal';el.dataset.lpRoom=String(room);el.close();}
+ if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Allenamento · nessun consumo o accredito';el.append(badge);}
 
  const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale degli specchi');
  const steps=chamberSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
@@ -181,7 +186,9 @@ function open(params={}){
    later(2710*scale,()=>{set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.');chest.disabled=false;if(active===spec.index)chest.focus({preventScroll:true});});
   }
   const moveAt=e=>{const rect=plate.getBoundingClientRect();return {x:Math.min(.98,Math.max(.02,(e.clientX-rect.left)/rect.width)),y:Math.min(.98,Math.max(.02,(e.clientY-rect.top)/rect.height))};};
-  const matching=p=>Math.hypot((p.x-g.socket[0])/1.16,p.y-g.socket[1])<.077;
+  const matching=p=>Math.hypot((p.x-g.socket[0])/1.18,p.y-g.socket[1])<.091;
+  function paintGrab(e){const p=moveAt(e);position(piece,[p.x,p.y,g.piece[2]]);world.dataset.vicino=String(matching(p));}
+  
   piece.addEventListener('pointerdown',e=>{
    if(state!=='inizio'||active!==spec.index||!e.isPrimary||e.button!==0)return;
    unlockSound();held={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};piece.setPointerCapture(e.pointerId);
@@ -189,8 +196,7 @@ function open(params={}){
   piece.addEventListener('pointermove',e=>{
    if(!held||held.id!==e.pointerId||state!=='inizio')return;
    if(!held.moved&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<5)return;
-   held.moved=true;world.dataset.drag='true';const p=moveAt(e);
-   position(piece,[p.x,p.y,g.piece[2]]);world.dataset.vicino=String(matching(p));
+   held.moved=true;world.dataset.drag='true';paintGrab(e);
   });
   function drop(e,cancel){
    if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
@@ -210,7 +216,12 @@ function open(params={}){
     if(preview){
      const result=await ledger()?.preview?.(spec.id);
      if(!result?.ok)return {ok:false};
-     mockClaims.add(spec.id);return result;
+     mockClaims.add(spec.id);
+     if(spec.index===2&&result.reserved){
+      const draft={id:'weapon100-radiant-10',name:result.reserved+' · bozza',rarity:'Leggendaria',path:ref('solstizio-carta.webp')};
+      return {...result,reserved:null,received:{...result.received,cards:[...result.received.cards,draft]}};
+     }
+     return result;
     }
     if(spec.index===1){const r=eco.market.creditLucePrismi('destra');onUpdate?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}
     if(spec.index===2&&!ledger()?.claimed?.(spec.id))return {ok:false,reason:'legendary_pending'};
@@ -340,28 +351,28 @@ function open(params={}){
     tray.append(create('span','case-back'));pack.append(tray,skin);box.append(pack,hint);plate.append(box);
     function control(seal,finish){
      const labelText=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';
-     hint.textContent=labelText;
+     hint.textContent=labelText+'. Puoi anche toccarlo.';
      const button=makeButton(seal?'seal-pull':'tray-pull',labelText);
      const mark=create('span',seal?'sticker':'');mark.setAttribute('aria-hidden','true');
      if(seal)mark.append(create('i'));else mark.textContent='↓';
      button.append(mark);
-     let drag=null,done=false;
+     let drag=null,done=false,noClickUntil=0;
      const complete=()=>{if(done)return;done=true;finish();};
      button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag)return;
       button.setPointerCapture(e.pointerId);pack.dataset.grab='true';
-      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?button.parentElement.offsetWidth*1.66:pack.getBoundingClientRect().height*.78};});
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?Math.min(83,Math.max(52,button.parentElement.offsetWidth*1.40)):Math.min(112,Math.max(64,pack.getBoundingClientRect().height*.48))};});
      function move(e){if(!drag||e.pointerId!==drag.id)return;
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,len=seal?dx:dy,cross=Math.abs(seal?dy:dx);
       if(!drag.axis&&Math.max(Math.abs(len),cross)>7)drag.axis=Math.abs(len)>cross?'along':'across';
       drag.p=drag.axis==='along'?Math.min(1,Math.max(0,len/Math.max(1,drag.travel))):0;
       pack.style.setProperty('--pull',drag.p);}
      function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e);
-      const p=drag.p;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
-      if(!cancel&&p>=(seal?.88:.64))complete();}
+      const {p,x,y}=drag;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
+      if(!cancel&&p>=.66)complete();else if(cancel||Math.hypot(e.clientX-x,e.clientY-y)>10)noClickUntil=performance.now()+360;}
      button.addEventListener('pointermove',move);button.addEventListener('pointerup',e=>end(e,false));
      for(const type of ['pointercancel','lostpointercapture'])button.addEventListener(type,e=>end(e,true));
      button.addEventListener('keydown',e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')){e.preventDefault();if(!e.repeat)complete();}});
-     button.addEventListener('click',e=>{if(e.detail===0&&!drag)complete();});return button;
+     button.addEventListener('click',e=>{if(!drag&&(e.detail===0||performance.now()>=noClickUntil))complete();});return button;
     }
     const tamper=create('div','tamper');
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';play(spec.index,'incastro');
@@ -377,7 +388,7 @@ function open(params={}){
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
    if(spec.index===2&&!preview&&!ledger()?.claimed?.(spec.id)){
-    announcing('Pacchetto non riscattabile: la Robot Attack leggendaria esclusiva è da integrare. Puoi provare l’apertura in anteprima.');return;
+    switchMode(true,2);return;
    }
    unlockSound();chest.disabled=true;set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.');play(spec.index,'baule');
    later(reduced?160:560,()=>{set('aperto','Premio rivelato.');if(spec.index===2)revealFoil();else void receive();});
@@ -418,19 +429,40 @@ function open(params={}){
   announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il frammento nell’incavo.':''));
  }
  for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
- canvas.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||e.target.closest('button,.f1-unbox'))return;
-  swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
- });
+
+ el.addEventListener('pointerdown',e=>{
+  if(e.isPrimary)blocks=0;
+  if(!e.isPrimary||e.button!==0||el.querySelector('.f1-unbox,.f1-inspect,.f1-fourth-warning')||
+     e.target.closest('.f1-frammento,.lp-preview,.lp-direct,.f1-return'))return;
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false,rejected:false};
+ },true);
+ el.addEventListener('pointermove',e=>{
+  if(!swipe||swipe.id!==e.pointerId||swipe.rejected)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  if(!swipe.horizontal){
+   if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(dx)*1.3){swipe.rejected=true;return;}
+   if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.04)return;
+   swipe.horizontal=true;el.dataset.lpSliding='';
+   try{el.setPointerCapture(e.pointerId);}catch{}
+  }
+  const edge=(dx>0&&active===-1)||(dx<0&&active===2);
+  canvas.style.setProperty('--lp-offset',(dx*(edge?.25:.84)).toFixed(1)+'px');
+ },true);
  function endPan(e,cancel=false){
   if(!swipe||swipe.id!==e.pointerId)return;
-  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
-  if(!cancel&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){
-   show(active+(dx<0?1:-1));blocks=performance.now()+350;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  const horizontal=swipe.horizontal&&!swipe.rejected;
+  swipe=null;delete el.dataset.lpSliding;canvas.style.removeProperty('--lp-offset');
+  if(!cancel&&horizontal){
+   blocks=performance.now()+420;
+   const limit=Math.min(48,Math.max(25,el.clientWidth*.072));
+   if(Math.abs(dx)>=limit&&Math.abs(dx)>Math.abs(dy)*.95)show(active+(dx<0?1:-1));
   }
  }
- canvas.addEventListener('pointerup',e=>endPan(e));canvas.addEventListener('pointercancel',e=>endPan(e,true));
- canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopPropagation();}},true);
+ el.addEventListener('pointerup',e=>endPan(e),true);
+ el.addEventListener('pointercancel',e=>endPan(e,true),true);
+ el.addEventListener('lostpointercapture',e=>{if(e.target===el)endPan(e,true);},true);
+ el.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopImmediatePropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!rooms[active+1].hideInspect())el.close();}
@@ -442,9 +474,9 @@ function open(params={}){
   if(ended)return;ended=true;for(const t of timeouts)clearTimeout(t);timeouts.clear();
   for(const s of sources){try{s.stop();}catch{}}
   if(actx&&actx.state!=='closed')void actx.close().catch(()=>{});
-  liberaHud();session=null;el.remove();cityAudio(false);if(el.dataset.lpSwitch==='true')switchPreview?.(!preview);else onClose?.();
+  liberaHud();session=null;el.remove();cityAudio(false);if(el.dataset.lpSwitch)switchPreview?.(el.dataset.lpSwitch==='training',Number(el.dataset.lpRoom));else onClose?.();
  },{once:true});
- show(0);for(const n of fxNames)void download(n);
+ show(0);if(startIndex!==0)show(startIndex);for(const n of fxNames)void download(n);
  document.body.append(el);el.showModal();liberaHud=attachRoomHud(el,'quattro-prismi');cityAudio(true);exit.focus({preventScroll:true});return true;
 }
 window.LuceQuattroPrismi=Object.freeze({open});

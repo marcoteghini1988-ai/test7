@@ -515,8 +515,8 @@
  });
  function inspect(it){
    if(slug==='luce'&&arenaStage()&&it.id==='locks'&&window.LuceQuattroPrismi){
-     const openPrismi=(preview=false)=>{
-       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,switchPreview:openPrismi,
+     const openPrismi=(preview=false,startIndex=0)=>{
+       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,startIndex,switchPreview:openPrismi,
           onUpdate:()=>{refreshEconomy();updateMarkers();},
           onClose:()=>{sceneToMap();choose('building',it.id,true,false);}};
        if(!window.LuceQuattroPrismi.open(opts))return false;
