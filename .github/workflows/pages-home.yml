@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '9e8f163b256b9b0c52b0991c75806185ee9e1cd2' && github.event.head_commit.message == 'Pubblica le 64 Leggendarie approvate [pages-9e8f163b]') ||
       (github.event.before == '1e6bf1a23a8020ab42f64a1603755f24065791ff' && github.event.head_commit.message == 'Rendi trasparente la barra anche negli interni [pages-stage-interni-citta]') ||
       (github.event.before == '6fca7bbe2338f67fb9e5a039c528abb17677c51b' && github.event.head_commit.message == 'Uniforma interfaccia citta e premi elementali [pages-stage-citta-pulite]') ||
       (github.event.before == '81c5cb4efa1ef504b5510f450e5197a518ff0f7b' && github.event.head_commit.message == 'Rendi gestuale il collaudo di Luce [pages-stage-riflessi-gesti]') ||
