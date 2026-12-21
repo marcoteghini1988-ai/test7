@@ -29,14 +29,18 @@ edit('stageHomeCredit.js',
  (" if(!plan)return runPurchase(source);"," if(!plan||plan.plain)return runPurchase(source);"),
  ("q?.homeCreditPlan?' · '","q?.homeCreditPlan?.count?' · '"))
 edit('StageHomePrismDialog.jsx',
- ("  <b id={id+'-title'}>{offer.direct?'Confermi l’accelerazione?':'Confermi il pagamento?'}</b>",
-  "  <b id={id+'-title'}>{offer.title||(offer.direct?'Confermi l’accelerazione?':'Confermi il pagamento?')}</b>"),
+ ("setChoosing(!chosen&&!qu.homeCreditPlan.direct);","setChoosing(!chosen&&!qu.homeCreditPlan.direct&&qu.homeCreditPlan.count>0&&!qu.homeCreditPlan.lines);"),
+ ("{choosing?'Dettagli del costo':offer.direct?'Confermi l’accelerazione?':'Confermi il pagamento?'}",
+  "{choosing?'Dettagli del costo':offer.title||(offer.direct?'Confermi l’accelerazione?':'Confermi il pagamento?')}"),
  ("</small></div>:<div id={id+'-cost'}>","""</small></div>:offer.lines?
    <ul id={id+'-cost'}>{offer.lines.map((line,i)=><li key={i}>{line}</li>)}</ul>:
   offer.plain||offer.count===0?<div id={id+'-cost'}><p>{offer.credits} {credits}</p></div>:<div id={id+'-cost'}>"""))
 edit('VillagePanels.jsx',
  ("const payment=stageAccess()&&offer.reason==='credits'?quoteStageVillageUpgrade(inventory,track,playerLevel).homeCreditPlan:null;",
   "const payment=stageAccess()&&offer.plan?quoteStageVillageUpgrade(inventory,track,playerLevel).homeCreditPlan:null;"),
+ ("{compact&&payment&&<p className=", "{compact&&payment?.count>0&&<p className="),
+ ("data-action={compact?(payment?'prismi':'migliora'):undefined}", "data-action={compact?(payment?.count>0?'prismi':'migliora'):undefined}"),
+ ("}>{compact?(payment?'Usa '", "}>{compact?(payment?.count>0?'Usa '"),
  (""" const status=approvedMotherRepairStatus(inventory,c.instanceId,now);
  if(status.available&&!hangar)return null;""",""" const status=approvedMotherRepairStatus(inventory,c.instanceId,now);
  const [confirmRepair,repairDialog]=useHomePrismConfirmation();

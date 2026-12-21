@@ -1,0 +1,36 @@
+.market-room .ledger .stage-shop-choice{display:inline-block;position:relative;vertical-align:middle;width:43%;max-width:48%;margin:9px 4px;color:#fff4d8}
+.market-room .ledger .stage-shop-choice button.choice-trigger{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;width:100%;margin:0;
+ background:radial-gradient(ellipse at top,#328975,#0c4e47 62%,#122d2d);
+ border:2px solid #d5b178;border-radius:20px;box-shadow:0 2px 0 #846134,0 5px 8px #0007;
+ padding:6px 11px;color:#fff5d8;font:700 clamp(13px,3.8vw,16px)/1.13 Georgia,serif;text-align:left;
+}
+.market-room .choice-trigger svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#e9cf91;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.market-room .choice-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.market-room .choice-menu{
+ position:absolute;z-index:20;inset:calc(100% + 6px) auto auto 0;width:max(100%,145px);max-height:230px;overflow:auto;
+ padding:4px;box-sizing:border-box;border:1px solid #c99a61;border-radius:12px;
+ background:linear-gradient(150deg,#2c251b,#152522 62%,#111d1b);box-shadow:0 8px 18px #000b;
+}
+.market-room .ledger .choice-menu button[role=option]{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0;
+ padding:6px 10px;min-height:44px;color:#fff5d8;background:none;border:0;border-bottom:1px solid #d2a66838;
+ border-radius:5px;font:700 clamp(13px,3.6vw,16px)/1.15 Georgia,serif;text-align:left;
+}
+.market-room .ledger .choice-menu button[aria-selected=true]{background:linear-gradient(150deg,#346d5b,#173a36);color:#fff7d1}
+.market-room .ledger .choice-menu button:last-child{border-bottom:0}
+.market-room .choice-menu button:focus-visible,.market-room .choice-trigger:focus-visible{outline:2px solid #ffdc8d;outline-offset:-3px}
+
+/* Product scale follows the fixed cabinets and shelves. The interaction
+   regions, captions, card detail and opening animations retain their size. */
+.market-room .market-world [data-stall=decks] .deck-spine,
+.market-room .market-world[data-home-stock=true] [data-stall=decks] .deck-spine{height:46%}
+.market-room .market-world [data-stall=singles] .glass-stock .stall-face,
+.market-room .market-world[data-home-stock=true] [data-stall=singles] .glass-stock .stall-face{height:45%}
+.market-room .market-world [data-stall=packs] .shelf .foil,
+.market-room .market-world[data-home-stock=true] [data-stall=packs] .shelf .foil{height:46%}
+.market-room .ledger .stock .stall-face{width:72%;max-width:107px;margin-inline:auto}
+.market-room .ledger .stock .stall-face img{width:100%;max-width:100%;margin:0}
+.market-room .ledger .deck-display .deck-spine{width:60%;max-width:103px;margin-inline:auto}
+.market-room .ledger .pack-table .rack .foil{height:calc(68% - 17px)}
+.market-room .ledger .pack-table .offer .foil{height:73%}
