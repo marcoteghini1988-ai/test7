@@ -9,9 +9,9 @@ const one=(source,from,to)=>{
 };
 export function patchParent(source){
  // Use exactly the existing HomeMapPull transparency and iframe full-frame
- // behavior. The historical name of the private flag is kept for compatibility.
+ // behavior in every city, including interiors. Keep the legacy flag name.
  const update=/setVolteraExterior\(active\s*===\s*'fulmine'\s*&&\s*exterior\)/g;
- source=one(source,update,"setVolteraExterior(!!active&&exterior)");
+ source=one(source,update,"setVolteraExterior(!!active)");
  const vals=source.match(/volteraExterior\s*&&\s*active\s*===\s*'fulmine'|active\s*===\s*'fulmine'\s*&&\s*volteraExterior/g);
  if(vals?.length!==2)throw Error('HUD Luce: mancano i due agganci React di trasparenza e viewport');
  source=source.replaceAll(/volteraExterior\s*&&\s*active\s*===\s*'fulmine'|active\s*===\s*'fulmine'\s*&&\s*volteraExterior/g,"volteraExterior&&!!active");
