@@ -1,19 +1,19 @@
-/* Acqua, infrastrutture portuali. Le fondamenta e la via restano ferme.
-   La larghezza stabilisce la scala, anche sugli schermi più stretti. */
+/* Acqua, infrastrutture portuali. Il piede comune resta sotto la facciata.
+   Il 79% centrale della tavola costituisce il pulsante. */
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
-  --piedi-y:-2%; --piedi-w:104%; --piedi-h:17%;
-  &::after {content:none!important}
+  &::before, &::after {content:none!important}
   & .edificio-foto {
-    top:auto; bottom:0; left:0; width:100%; height:auto;
-    object-fit:contain; transform-origin:center bottom;
-    filter:drop-shadow(1px 2px 1px #15110add) drop-shadow(5px 3px 3px #241c125e);
+    top:auto; bottom:0; left:calc(-10.5% / .79); width:calc(100% / .79);
+    height:96%; object-fit:fill; transform-origin:center 96%; filter:none;
   }
+  &:not([aria-pressed=true]) .edificio-foto {filter:none!important}
   &[aria-pressed=true] .edificio-foto {
-    transform:scale(1.045,1.085); filter:brightness(1.12) drop-shadow(2px 3px 2px #15110aac)
+    transform:scale(1.022,1.062);
+    filter:brightness(1.13) drop-shadow(1px 2px 2px #15110a70)
   }
-  &[data-edificio="production"] .edificio-foto {
-    left:20%; width:80%; transform-origin:0 80%;
-  }
+}
+@media(max-aspect-ratio:3/5){
+ #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {height:76%}
 }
 @media(prefers-reduced-motion:reduce){
  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
@@ -23,13 +23,7 @@
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
 }
 .laguna-parte {position:absolute;pointer-events:none;display:block;user-select:none}
-.laguna-rotore {
-  bottom:65.4%;aspect-ratio:1.104; transform:translateY(17.6%);
-  overflow:hidden;mask-image:linear-gradient(black 92%,transparent)
-}
+.alveo {mask-size:100% 100%;overflow:hidden}
+.laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 91%,transparent)}
 .laguna-ruota.posteriore {filter:brightness(.55)}
-.laguna-disco {transform:matrix(.63,.48,0,1,0,0)}
-.laguna-mozzo {clip-path:circle(10.5% at 50% 50%)}
-@media(max-aspect-ratio:3/5){
- .laguna-rotore {transform:translateY(23.2%)}
-}
+.laguna-disco {transform-origin:0 0}

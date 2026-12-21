@@ -6,25 +6,30 @@ const water=join(campaign,'citta','acqua'), cfgFile=join(water,'city.json'), css
 const cfg=JSON.parse(await readFile(cfgFile,'utf8'));
 const css=await readFile(cssFile,'utf8');
 if(cfg.id!=='acqua'||!css.includes('Acqua: edifici ridisegnati')||css.includes('Acqua, infrastrutture portuali'))throw Error('Tavola Acqua non pronta per il porto.');
-// Centro x, soglia y, larghezza e altezza dei sette pulsanti, in % della scena.
+// Rettangoli registrati sul master 900×1200, esclusi i basamenti fissi.
 const port={
-  arena:[75,22.7,24,12], locks:[76,37.1,19.5,9],
-  production:[23.8,34.6,29,11], workshop:[74,51.5,24.5,11],
-  shop:[28.3,51.2,22.5,10], landmark:[73.5,69.6,26,12],
-  salvage:[26,74.4,25.5,12]
+  arena:[491,158,388,133], production:[133,243,276,177],
+  locks:[586,326,241,113], shop:[116,479,296,162],
+  workshop:[496,438,354,215], salvage:[99,726,314,173],
+  landmark:[519,640,375,207]
 };
 if(!Object.keys(port).every(id=>cfg.landmarks.some(x=>x.id===id)))throw Error('Inventario porto incompleto.');
 const target=join(water,'raccordi','porto');
 await mkdir(target,{recursive:true});
 const buildings=['salvage','shop','landmark','arena','production','locks','workshop'];
-const scenery=['valle','scivolo','ruota','schiuma'];
+for(const name of ['valle','ruota','schiuma']){
+  await copyFile(new URL('./alpe/'+name+'.webp',import.meta.url),join(target,name+'.webp'));
+}
+const scenery=['fondazioni','alveo','corrente'];
 await Promise.all([...scenery,...buildings.flatMap(id=>['rovina','restauro'].map(state=>id+'-'+state))].map(name=>
-  copyFile(new URL('./alpe/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
+  copyFile(new URL('./borgo/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
 cfg.background=cfg.wideBackground='raccordi/porto/valle.webp';
 delete cfg.foreground;
 cfg.landmarks=cfg.landmarks.map(x=>{
-  const [cx,y,w,h]=port[x.id];
-  const item={...x,x:cx,y,w,h};
+  const [left,top,width,height]=port[x.id];
+  // I margini trasparenti delle tavole non intercettano i tocchi sulla strada.
+  const pad=width*.105;
+  const item={...x,x:(left+width/2)/9,y:(top+height)/12,w:(width-2*pad)/9,h:height/12};
   if(buildings.includes(x.id)){
     item.art='raccordi/porto/'+x.id+'-rovina.webp';
     item.restoredArt='raccordi/porto/'+x.id+'-restauro.webp';
@@ -32,7 +37,7 @@ cfg.landmarks=cfg.landmarks.map(x=>{
   return item;
 });
 // I nove incontri restano sulla via e non si sovrappongono alle porte.
-const street=[[44,89],[47,81],[49,74],[47,65],[49,57],[49,49],[48,41],[52,33],[51,25]];
+const street=[[44,89],[47,81],[49,74],[49,65],[49,57],[49,49],[49,41],[52,33],[51,25]];
 cfg.opponents.forEach((person,i)=>{[person.x,person.y]=street[i]});
 await writeFile(cfgFile,JSON.stringify(cfg)+'\n');
 await writeFile(cssFile,css+'\n'+await readFile(new URL('./porto.css',import.meta.url),'utf8'));
