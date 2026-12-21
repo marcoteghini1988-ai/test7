@@ -10,15 +10,17 @@
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
   --base:url("./citta/acqua/raccordi/porto/landmark-rovina.webp");
-  --dx:-4%; --dy:0%; --larghezza:91%; --altezza:98%;
-  --taglio:0 82%, 45% 86%, 100% 81%;
-  --perno:86%; --piedi-x:43%; --piedi-y:-2%; --piedi-w:98%; --piedi-h:19%;
+  /* Estende il pulsante fino alla scala, conservando il margine destro. */
+  left:78.95%; width:32.7%;
+  --dx:0%; --dy:5%; --larghezza:87.7%; --altezza:61%;
+  --taglio:0 81%, 31% 84%, 81% 87%, 100% 55%;
+  --perno:86%; --piedi-x:43%; --piedi-y:1%; --piedi-w:94%; --piedi-h:16%;
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
   --base:url("./citta/acqua/raccordi/porto/shop-rovina.webp");
-  --dx:4%; --dy:4%; --larghezza:89%; --altezza:87%;
-  --taglio:0 87%, 15% 92%, 100% 82%;
-  --perno:90%; --piedi-y:4%; --piedi-h:19%;
+  --dx:6%; --dy:14.5%; --larghezza:95%; --altezza:78%;
+  --taglio:0 77%, 16% 91%, 66% 86%, 100% 84%;
+  --perno:90%; --piedi-x:53%; --piedi-y:12%; --piedi-w:100%; --piedi-h:18%;
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/salvage-restauro.webp"]) {
   --base:url("./citta/acqua/raccordi/porto/salvage-restauro.webp");
@@ -62,9 +64,14 @@
     --altezza:79%; --dy:24%; --piedi-y:16%;
   }
   #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
-    --altezza:81%;
+    --altezza:42%;
   }
   #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
-    --altezza:73%;
+    --altezza:51%;
   }
+}
+
+/* La vegetazione della vecchia piazzola attraversava vetrina e soglia. */
+#app[data-citta="acqua"][data-scena="citta"] #occlusione-primo-piano {
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 61%,39% 61%,39% 52%,0 52%);
 }
