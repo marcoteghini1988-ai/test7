@@ -200,7 +200,12 @@ function open({onClose}={}){
   if(event?.detail>0||mode!=='aboard'||!ride)return;
   syncThrottle(!ride.throttle);
  }
- let controlPointer;
+ let controlPointer,landingShield=false;
+ // A long touch can outlive the button when we moor. Its compatibility
+ // click must not activate a chest; a fresh pointerdown rearms the scene.
+ d.addEventListener('pointerdown',()=>{landingShield=false;},true);
+ d.addEventListener('click',e=>{if(landingShield&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();}},true);
+ navigate.addEventListener('contextmenu',e=>e.preventDefault());
  navigate.addEventListener('pointerdown',e=>{
   if(mode!=='aboard'||e.button!==0||controlPointer!==undefined)return;
   e.preventDefault();controlPointer=e.pointerId;navigate.setPointerCapture(e.pointerId);syncThrottle(true);
@@ -241,7 +246,7 @@ function open({onClose}={}){
    if(p!==camera)paintCamera(p);
    if(p!==target)raf=requestAnimationFrame(tick);
    else{
-    fx.endWater();ride=null;pauseSteering();mode=target===1?'island':'pier';
+    landingShield=controlPointer!==undefined;fx.endWater();ride=null;pauseSteering();mode=target===1?'island':'pier';
     d.dataset.accelera='false';d.dataset.velocita='ferma';update();
     (mode==='island'&&!gem.hidden?gem:traveler).focus({preventScroll:true});
    }

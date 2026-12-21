@@ -10,7 +10,7 @@ function place(parent,tag,x,y,w,h,style=''){
   return node;
 }
 
-export function mount({app,stage,baseURL,plane,getCentralLevel}){
+export function mount({app,stage,baseURL,plane}){
   const under=plane('ambiente'),above=plane('scena');
   const url=name=>new URL('raccordi/porto/'+name+'.webp',baseURL).href;
   function art(layer,name,x,y,w,h,style=''){
@@ -72,7 +72,7 @@ export function mount({app,stage,baseURL,plane,getCentralLevel}){
   let paused=true;
   function sync(){
     const stop=paused || app.hasAttribute("data-mercato-aperto") || !!document.querySelector("dialog[open]");
-    const powered=machine.dataset.stato==='restaurato' && getCentralLevel()>0;
+    const powered=machine.dataset.stato==='restaurato';
     run(!stop);
 
     for(const a of rotations)stop||!powered?a.pause():a.play();
