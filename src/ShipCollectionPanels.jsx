@@ -1,3 +1,5 @@
+import {FUSION_PAIR_CARDS} from './fleetNext/fusionShipCards.js';
+import {hasFusion40} from './fusion40Fronts.js';
 import {FullBleedFace} from './FullBleedCard.jsx';
 import {fullBleedArt} from './legendaryFronts.js';
 import {approvedCryptView} from './overhaul/cryptProgression.js';
@@ -303,6 +305,11 @@ export function ApprovedMachineAlbum({onRedeemMythic,onExitLibrary}={}){
  const regularIds=new Set(entries.map(e=>e.id));
  for(const c of OFFICIAL_CARD_CATALOG)if(!regularIds.has(c.id)&&!GUARDIAN_COMBO_BY_ID[c.id])entries.push({id:c.id,kind:'generic',category:categoryOf(c),name:locale==='it'?(c.nome||c.name):(c.name||c.nome),front:cardDisplayFacePath(c.id),owned:fleet.owned[c.id]||0});
  for(const c of GUARDIAN_COMBO_CARDS.filter(x=>!x.mythic))entries.push({id:c.id,kind:'guardian',name:locale==='it'?c.nome:c.name,front:guardianComboFacePath(c.id,locale),owned:fleet.owned[c.id]||0});
+ // Display only. Append so existing album numbers stay stable.
+ if(onExitLibrary)for(const c of FUSION_PAIR_CARDS){
+  if(hasFusion40(c.id)&&!entries.some(e=>e.id===c.id))
+   entries.push({id:c.id,kind:'generic',category:'Supporti',name:c.name,owned:fleet.owned[c.id]||0});
+ }
  const mythic=GUARDIAN_COMBO_CARDS.find(c=>c.mythic),mysteryEntry={id:mythic.id,kind:'mythic',name:locale==='it'?mythic.nome:mythic.name,front:guardianComboFacePath(mythic.id,locale),owned:fleet.owned[mythic.id]||0};
  const selected=opened==='mythic'?mysteryEntry:entries.find(e=>e.id===opened);
  async function redeem(e){e.preventDefault();if(typeof onRedeemMythic!=='function'||!mythicCode.trim()||redeeming)return;setRedeeming(true);try{const result=await onRedeemMythic(mythicCode.trim());setRedemptionNotice(result?.ok?'Carta riscattata':'Codice non riconosciuto');if(result?.ok)refresh(r=>r+1);}catch{setRedemptionNotice('Verifica non disponibile. Riprova.');}finally{setMythicCode('');setRedeeming(false);}}

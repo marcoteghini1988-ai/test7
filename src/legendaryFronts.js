@@ -1,3 +1,4 @@
+import {hasFusion40,fusion40Art,fusion40Fields} from './fusion40Fronts.js';
 import {fullBleedArt as previousArt,fullBleedFields as previousFields} from './fullBleedCard.js';
 import {normalizeCardTextLocale} from './cardTextLocale.js';
 import {REMAINING_COUNTER_BY_ID} from './overhaul/counterRemainderCatalog.js';
@@ -221,8 +222,9 @@ const traps={
  ]
 };
 export const isLegendaryTrap=id=>Object.hasOwn(traps,id);
-export const hasLegendaryFront=id=>editions.has(id)||isLegendaryTrap(id);
+export const hasLegendaryFront=id=>editions.has(id)||isLegendaryTrap(id)||hasFusion40(id);
 export function fullBleedArt(id){
+ if(hasFusion40(id))return fusion40Art(id);
  if(!hasLegendaryFront(id))return previousArt(id);
  return root+id+(id==='ET-IONIC-ATT-L'?'.png':'.webp');
 }
@@ -251,6 +253,7 @@ function terrain(id,locale){
 }
 
 export function fullBleedFields(id,language){
+ if(hasFusion40(id))return fusion40Fields(id,normalizeCardTextLocale(language));
  if(!hasLegendaryFront(id))return previousFields(id,language);
  const locale=normalizeCardTextLocale(language);
  if(isLegendaryTrap(id))return trap(id,locale);
