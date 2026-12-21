@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '8b2b920a176fdbb64072baccbb363d932dc25878' && github.event.head_commit.message == 'Pubblica le 64 Leggendarie approvate [pages-8b2b920a]') ||
       (github.event.before == '81c5cb4efa1ef504b5510f450e5197a518ff0f7b' && github.event.head_commit.message == 'Rendi gestuale il collaudo di Luce [pages-stage-riflessi-gesti]') ||
       (github.event.before == 'a8c66042ea94482bae55fdbf7ddfdef030ebb80c' && github.event.head_commit.message == 'Rifinisci la ricevuta delle risorse Luce [pages-stage-riflessi-ui]') ||
       (github.event.before == '3a8b67485b31d78257c08411e6fb26fd6d36510c' && github.event.head_commit.message == 'Rifai Camera dei Riflessi e botola di Luce [pages-stage-riflessi]') ||
