@@ -18,7 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event.before == 'e5625fbf9eed93b92e30af75ee308b5fd7cc270f' && github.event.head_commit.message == 'Ricostruisci Citta Metallo attorno alla fonderia [pages-stage-metallo-acciaieria]') ||
+      (github.event.before == 'e48a5991de6562c0f9ae6ccb5be0640198418d46' && github.event.head_commit.message == 'Ricostruisci Citta Metallo attorno alla fonderia [pages-stage-metallo-acciaieria]') ||
       (github.event.before == 'a99932ff885dfbdf0282d55d2fc26fb4234258c7' && github.event.head_commit.message == 'Collega Citta Acqua su un solo bacino [pages-stage-acqua-laguna]') ||
       (github.event.before == '6c7899c9be7f5f06519b304a4bad31d0478341ca' && github.event.head_commit.message == 'Apri la Loggia e le vetrine delle carte sul porto [pages-stage-acqua-loggia-mercato]') ||
       (github.event.before == 'aaece1ca3f2d427872f303754edffd1938d48b35' && github.event.head_commit.message == 'Ridisegna il porto e le vie di Acqua [pages-stage-acqua-approdi]') ||
@@ -103,17 +103,6 @@ jobs:
       (github.event.before == '9d007a54a416464dbce21b2abaafb5074b303c1f' && github.event.head_commit.message == 'Collaudo bauli cooperativi e reattore Fulmine [pages-stage-aiuti]') ||
       (github.event.before == '905f760da66c69cfbb4039c96374e34cc6b3f8f5' && github.event.head_commit.message == 'Centrale Fulmine anima reattore e condotti [pages-stage-corrente]') ||
       (github.event.before == '4c9ed69f1411791c6edee2fd550954af3c7df083' && github.event.head_commit.message == 'Pubblica le 54 carte Strategia e Robot Attack [pages-4c9ed69f]') ||
-      (github.event.before == 'e826b5135e10b091a296858c964900987ab8bf7c' && github.event.head_commit.message == 'Fulmine continuita arena e centrale [pages-stage-coerenza-fulmine]') ||
-      (github.event.before == 'db2222ac887b62180fdee7c0012ba8ca67a4ef8d' && github.event.head_commit.message == 'Interno Stanza delle decisioni Fulmine [pages-stage-decisioni]') ||
-      (github.event.before == '600b3b4537d26d685d5b0576c8d10386ee6f5aa5' && github.event.head_commit.message == 'Fulmine arena orbitale e parete strutturale [pages-stage-arena-parete]') ||
-      (github.event.before == '28e739159447db03674e4e327ede03319b7d27be' && github.event.head_commit.message == 'Rifinisci interni di Fulmine [pages-stage-interni-fulmine]') ||
-      (github.event.before == '24f847086a7b12ca400a7027e5eb5703264f87ab' && github.event.head_commit.message == 'Allineamento continuo parete di Fulmine [pages-stage-binario-fit]') ||
-      (github.event.before == '283749e40f3d24fc3b2e2d58ab929c76095a1616' && github.event.head_commit.message == 'Depositi indipendenti Centrale Fulmine [pages-stage-centrale]') ||
-      (github.event.before == '018d796084848ffa639e27315af5ffc54a7ba423' && github.event.head_commit.message == 'Baule opaco nella prima sala Fulmine [pages-stage-baule]') ||
-      (github.event.before == '2bbc800d19606004fc4f907b9b4fa4f98aefeee4' && github.event.head_commit.message == 'Arena e parete elettrica Fulmine [pages-stage-arena-elettrica]') ||
-      (github.event.before == 'c7d1924f2a05f32de4110b55d5421a3d2adace46' && github.event.head_commit.message == 'Tre sale Torre e Centrale Fulmine [pages-stage-tresale-torre]') ||
-      (github.event.before == 'dd0939f63e003065c96479b3b22f87e8d2299e78' && github.event.head_commit.message == 'Tre sale Torre e Centrale Fulmine [pages-stage-tresale-torre]') ||
-      (github.event.before == '0640070beb496f3ce43167f7fc5f923d38834a60' && github.event.head_commit.message == 'Raccordo continuo del binario Fulmine [pages-stage-binario]') ||
       (github.event.before == '0d6362c96a4a0ac93f1162afe805b66c2c303d26' && github.event.head_commit.message == 'Prima sala del frammento di Fulmine [pages-stage-frammento]') ||
       (github.event.before == '996e98958c2caf5cb028acfe77f88453def2224c' && github.event.head_commit.message == 'Parete su binario Officina Fulmine [pages-stage-parete]') ||
       (github.event.before == 'bbca40b0da6078a1e32e2e2238491bda75bf3344' && github.event.head_commit.message == 'Gabbia illustrata Officina Fulmine [pages-stage-gabbia]') ||
