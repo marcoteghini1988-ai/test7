@@ -1,3 +1,4 @@
+import {systemCardPaused} from './fleetNext/newCardRegistry.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createFleetInventory,writeFleetInventory,readFleetInventory} from './fleetNext/collection.js';
@@ -29,7 +30,7 @@ test('Limiti di 40 carte totali e limite di tre copie per Collasso dei Due Campi
  inv.owned=Object.fromEntries(NEXT_COMMON_CARDS.map(c=>[c.id,3]));
  const max=nextGenericCapacity('L01',5);
  assert.equal(max+nextExclusiveCount('L01',5),40);
- const choice=NEXT_COMMON_CARDS.flatMap(c=>[c.id,c.id]).slice(0,max);
+ const choice=NEXT_COMMON_CARDS.filter(c=>!systemCardPaused(c.id)).flatMap(c=>[c.id,c.id]).slice(0,max);
  const built=buildNextBaseDeck(inv,'L01',5,choice);
  assert.equal(built.discarded.length,0);
  assert.equal(built.total,40);
