@@ -14,7 +14,7 @@ const ledger=makePrismLedger({
 export function bindLuceRoomPrizes(node,id){
  if(id!=='luce'||!stage()||node.luceRoomPrizes)return;
  node.luceRoomPrizes=Object.freeze({claimed:ledger.claimed,preview(prize){
-  if(!identifiers.includes(prize)||prize.startsWith('profilo-')||node.hidden||!node.isConnected)return {ok:false,reason:'scope'};
+  if(!identifiers.includes(prize)||node.hidden||!node.isConnected)return {ok:false,reason:'scope'};
   try{
    const dialog=node.contentDocument?.querySelector('dialog[data-luce-prismi][data-luce-anteprima="true"][open][data-luce-premio="'+prize+'"]');
    if(!dialog||dialog.dataset.stanza!==prize)return {ok:false,reason:'scope'};
@@ -23,9 +23,8 @@ export function bindLuceRoomPrizes(node,id){
  },claim(prize){
   if(!identifiers.includes(prize)||node.hidden||!node.isConnected)return Promise.resolve({ok:false,reason:'scope'});
   try{
-   const kind=prize.startsWith('profilo-')?'scelte':'prismi';
-   const room=node.contentDocument?.querySelector('dialog[data-luce-'+kind+'][open][data-luce-premio="'+prize+'"]');
-   if(!room||(kind==='prismi'&&(room.dataset.stanza!==prize||room.dataset.luceAnteprima==='true')))return Promise.resolve({ok:false,reason:'scope'});
+   const room=node.contentDocument?.querySelector('dialog[data-luce-prismi][open][data-luce-premio="'+prize+'"]');
+   if(!room||room.dataset.stanza!==prize||room.dataset.luceAnteprima==='true')return Promise.resolve({ok:false,reason:'scope'});
   }catch{return Promise.resolve({ok:false,reason:'scope'});}
   return ledger.claim(prize).then(r=>{if(r?.ok)window.dispatchEvent(new Event('eclissi-shop-changed'));return r;});
  }});

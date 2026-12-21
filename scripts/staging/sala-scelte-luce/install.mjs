@@ -10,7 +10,8 @@ const one=(source,oldText,newText,label=oldText)=>{
  return source.replace(oldText,()=>newText);
 };
 await mkdir(room,{recursive:true});
-const profile=await readFile(join(here,'profilo.js'),'utf8'), extra=await readFile(join(here,'scelte.css'),'utf8');
+const extra=await readFile(join(here,'scelte.css'),'utf8');
+const below=await readFile(join(here,'sotterraneo.js'),'utf8'), belowCSS=await readFile(join(here,'sotterraneo.css'),'utf8');
 const geometry=JSON.parse(await readFile(join(here,'posizioni.json'),'utf8'));
 let s=await readFile(join(ful,'scene.js'),'utf8'), style=await readFile(join(ful,'scene.css'),'utf8');
 s=s.replaceAll('Stanza delle decisioni','Sala delle Scelte')
@@ -23,16 +24,15 @@ s=s.replaceAll('Stanza delle decisioni','Sala delle Scelte')
  .replaceAll("new URL('../frammento/'+file+'.ogg'","new URL('../../fulmine/frammento/'+file+'.ogg'")
  .replaceAll("new URL('lucchetto-'+file+'.webp'","new URL('../../fulmine/decisioni/lucchetto-'+file+'.webp'")
  .replaceAll("new URL('../frammento/quarta-frammento.webp'","new URL('../prismi/prisma-speciale.svg'")
- .replaceAll('frammento speciale a due punte','prisma speciale di Luce')
- .replaceAll('Frammento speciale di Fulmine a due punte','Prisma speciale di Luce')
- .replaceAll('Quarto frammento già raccolto.','Prisma speciale già raccolto.')
- .replaceAll('Raccogli il quarto frammento','Raccogli il prisma speciale')
- .replaceAll('salvare il frammento','salvare il prisma')
- .replaceAll('La serratura speciale custodisce un pacchetto da sette carte.','Questo prisma ha la sagoma del quarto incavo della Camera dei Quattro Prismi.')
+ .replaceAll('frammento speciale a due punte','frammento speciale di Luce')
+ .replaceAll('Frammento speciale di Fulmine a due punte','Frammento speciale di Luce')
+ .replaceAll('Quarto frammento già raccolto.','Frammento speciale già raccolto.')
+ .replaceAll('Raccogli il quarto frammento','Raccogli il frammento speciale')
+ .replaceAll('La serratura speciale custodisce un pacchetto da sette carte.','Il frammento combacia con il quarto incavo della Camera dei Quattro Riflessi.')
  .replaceAll('Chiedi aiuto · Simula un amico','Simula l’aiuto di un amico')
  .replaceAll('Ricomincia prova','Azzera gli aiuti simulati');
 s=one(s,"'use strict';","'use strict';\nif(window.__eclissiStageStorage!==true)return;");
-s=one(s,"const letters=['F','U','L'], positions=[[174,1012,203,174],[404,1058,220,155],[665,977,151,217]];",`const positions=${JSON.stringify(geometry.chests)}, profileBoxes=${JSON.stringify(geometry.displays)}, keeperBox=${JSON.stringify(geometry.keeper)};
+s=one(s,"const letters=['F','U','L'], positions=[[174,1012,203,174],[404,1058,220,155],[665,977,151,217]];",`const positions=${JSON.stringify(geometry.chests)};
 function playerLetters(){
  const key='eclissi.collaudo.luce.decisioni.lettere.v1';
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -48,12 +48,17 @@ s=one(s,"const el=node('dialog','fd-room');el.setAttribute('aria-label','Sala de
 s=one(s,"const hatch=pos(button('',showLock,'fd-hatch'),[627,893,242,76]);","const hatch=pos(button('',showLock,'fd-hatch'),"+JSON.stringify(geometry.hatch)+");");
 s=one(s,"w/696","w/858",'inquadratura mobile');
 s=one(s,"((h-height)*.59)","((h-height)*.44)",'raccordo latitudine');
-s=one(s,"  el.append(world,title,exit,footer,panel,status);",profile+"\n  el.append(world,title,exit,footer,panel,status);");
-s=one(s,"   simulate.disabled=reset.disabled=mode!=='owner';","   simulate.disabled=reset.disabled=quiz.disabled=mode!=='owner';");
-s=one(s,"   hatch.tabIndex=mode==='owner'?0:-1;","   hatch.tabIndex=mode==='owner'?0:-1;\n   shelf.forEach(b=>b.tabIndex=mode==='owner'?0:-1);");
 s=one(s,"window.FulmineDecisioni=Object.freeze({open});","window.LuceScelte=Object.freeze({open,get opened(){return !!dialog?.open;}});");
+s=one(s,"if(s.unlocked){reveal();return;}","if(s.unlocked){void descend();return;}");
+s=one(s,"timer=setTimeout(()=>{if(!closing)reveal();},reduced?30:580);","clearPanel();hatch.focus();status.textContent='Botola aperta. Tocca l’apertura per scendere.';");
+const revealStart=s.indexOf('  function reveal(){');const revealEnd=s.indexOf('  function close(){',revealStart);
+if(revealStart<0||revealEnd<=revealStart)throw Error('Sala: funzione botola non trovata');
+s=s.slice(0,revealStart)+below+'\n'+s.slice(revealEnd);
+s=one(s,"if(mode==='depositing'||mode==='unlocking')return;","if(mode==='depositing'||mode==='unlocking'||mode==='descend'||mode==='ascend')return;if(mode==='underground'){ascend();return;}");
+s=one(s,"hatchMark.textContent=s.unlocked?'Botola aperta':'';","hatchMark.textContent=s.unlocked?'Scendi':'';");
+s=one(s,"s.unlocked?'Botola aperta':'Lucchetto della botola'","s.unlocked?'Scendi dalla botola':'Lucchetto della botola'");
 s=s.replaceAll('fd-','lsc-');
-style=(style+'\n'+extra).replaceAll('fd-','lsc-');
+style=(style+'\n'+extra+'\n'+belowCSS).replaceAll('fd-','lsc-');
 let t=await readFile(R('campagna','territorio.js'),'utf8');
 t=one(t," function inspect(it){",` function inspect(it){`);
 t=one(t,"   if(it.role==='production'&&window.CampagnaCentrale?.open({",`   if(slug==='luce'&&it.id==='salvage'&&window.LuceScelte){
@@ -75,9 +80,9 @@ html=one(html,'</head>','<link rel="stylesheet" href="./scelte-luce/scene.css"><
 const cc=R('campagna','citta','luce','city.json');
 let cfg=JSON.parse(await readFile(cc,'utf8'));
 const salvage=cfg.landmarks.find(x=>x.id==='salvage');if(!salvage)throw Error('Cantiere di Luce non trovato.');
-salvage.name='Sala delle Scelte';salvage.description='Una custode, tre teche e una botola chiusa. Qui si trova il prisma speciale.';
+salvage.name='Sala delle Scelte';salvage.description='Tre bauli, tre lettere e una botola chiusa. Qui si trova il frammento speciale di Luce.';
 await Promise.all([
- writeFile(join(room,'scene.js'),s),writeFile(join(room,'scene.css'),style),copyFile(join(here,'stanza.webp'),join(room,'stanza.webp')),
+ writeFile(join(room,'scene.js'),s),writeFile(join(room,'scene.css'),style),copyFile(join(here,'stanza.webp'),join(room,'stanza.webp')),copyFile(join(here,'sotterraneo.webp'),join(room,'sotterraneo.webp')),
  writeFile(R('campagna','territorio.js'),t),writeFile(ti,html),writeFile(cc,JSON.stringify(cfg,null,2)+'\n')
 ]);
 console.log('Collaudo Luce: Sala delle Scelte installata.');

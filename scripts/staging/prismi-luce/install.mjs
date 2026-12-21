@@ -7,9 +7,7 @@ if(process.env.ECLISSI_STAGE_ONLY!=='1'||basename(root)!=='dist-staging')throw E
 const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Quattro Prismi: aggancio non univoco: '+a.slice(0,120));return s.replace(a,()=>b);};
 const out=join(root,'campagna/prismi');
 await mkdir(out,{recursive:true});
-const artExists=await access(join(here,'sala-prismi.webp')).then(()=>true,()=>false);
-if(artExists)await copyFile(join(here,'sala-prismi.webp'),join(out,'sala-prismi.webp'));
-const baseScene=artExists?'./sala-prismi.webp':'../specchi/sala.webp';
+for(const room of ['sinistra','centro','destra','quarta'])await copyFile(join(here,'riflessi-'+room+'.webp'),join(out,'riflessi-'+room+'.webp'));
 const common='M50 8 82 26 82 67 50 91 18 67 18 26Z',rare='M50 3 62 32 91 20 80 46 99 53 73 60 77 87 56 74 50 97 40 77 16 87 25 61 2 50 29 42 17 20 38 31Z';
 const lightColors=[['#eefcf8','#5dd5da','#1a657b','#c4fffb'],['#fff6ce','#f7a94d','#944722','#ffffc4']];
 for(const [id,pal,shape] of [['comune',lightColors[0],common],['speciale',lightColors[1],rare]]){
@@ -23,7 +21,7 @@ const pack='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360"><defs>
 await writeFile(join(out,'pacchetto-luce.svg'),pack);
 
 let scene=await readFile(join(root,'fulmine/frammento/scene.js'),'utf8');
-scene=one(scene,"const mapRoom=(s,n)=>s.index===2&&['alloggio','frammento'].includes(n)?'quarta-'+n+'.webp':n==='sala'&&s.index!==0?'sala-'+s.id+'.webp':n+'.webp';",`const mapRoom=(s,n)=>n==='sala'?'${baseScene}':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';`);
+scene=one(scene,"const mapRoom=(s,n)=>s.index===2&&['alloggio','frammento'].includes(n)?'quarta-'+n+'.webp':n==='sala'&&s.index!==0?'sala-'+s.id+'.webp':n+'.webp';",`const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';`);
 scene=one(scene,"fetch(ref(name+'.ogg'))","fetch(ref('../../fulmine/frammento/'+name+'.ogg'))");
 scene=one(scene,"'use strict';","'use strict';\nif(window.__eclissiStageStorage!==true||new URLSearchParams(location.search).get('c')!=='luce')return;");
 scene=one(scene,"const wallet=window.VolteraEconomia;",`const mockKeys=new Set();
@@ -50,26 +48,24 @@ scene=one(scene," const el=label(create('dialog','f1-room'),'Sale delle quattro 
  const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale dei prismi');
  const steps=chamberSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);`);
 scene=one(scene,"const geometry={","const geometry={");
-scene=one(scene,"piece:[.742,.899,.085],socket:[.50,.427,.12],seated:[.50+(.12*(204/433-.5)),.427+(.12*1024/1536*440/433*(212/440-.5)),.12*112/433],pit:[.50,.775,.535,.096],","piece:[.50,.835,.084],socket:[.50,.285,.092],seated:[.50,.285,.070],pit:[.50,.775,.535,.096],");
-scene=one(scene,"geometry:{seated:[.50+.12*(216/433-.5),.427+.12*(1024/1536)*440/433*(212/440-.5),.12*176/433]}","geometry:{seated:[.50,.285,.072]}");
+scene=one(scene,"piece:[.742,.899,.085],socket:[.50,.427,.12],seated:[.50+(.12*(204/433-.5)),.427+(.12*1024/1536*440/433*(212/440-.5)),.12*112/433],pit:[.50,.775,.535,.096],","piece:[.50,.835,.084],socket:[.50,.218,.092],seated:[.50,.218,.070],pit:[.50,.775,.535,.096],");
+scene=one(scene,"geometry:{seated:[.50+.12*(216/433-.5),.427+.12*(1024/1536)*440/433*(212/440-.5),.12*176/433]}","geometry:{seated:[.50,.218,.072]}");
 scene=one(scene,"lift:[.50,.849,.52],chest:[.50,.700,.42],display:[.50,.56,.67],","lift:[.50,.778,.33],chest:[.50,.757,.235],display:[.50,.58,.67],");
 const oldScenery=scene.slice(scene.indexOf('  const [hx,hy,hw,hh]=g.pit;'),scene.indexOf('  const seat=makeButton'));
 scene=one(scene,oldScenery,`  const frame=create('div','lp-frame');frame.setAttribute('aria-hidden','true');
   const reflector=create('div','lp-reflector'),inside=create('div','lp-through');
   const ghost=spec.index===2?raster(spec,'pacchetto','lp-ghost'):spec.index===0?img(publicArt('deck-backs/neutral_starter.png'),'lp-ghost'):raster(spec,'baule-chiuso','lp-ghost');
   reflector.append(inside,ghost);
-  for(const name of ['left','right']){
-    const leaf=create('div','lp-leaf lp-'+name);leaf.append(create('i','lp-sheen'));reflector.append(leaf);
-  }
-  frame.append(reflector);plate.append(frame);
+  const mirror=create('div','lp-mirror');mirror.append(create('i','lp-sheen'));frame.append(mirror);
+  frame.prepend(reflector);plate.append(frame);
   const crop=create('div','f1-lift-crop lp-prize-surface'),assembly=create('div','f1-assembly');
   const deck=create('div','f1-lift lp-platform');position(deck,g.lift);assembly.append(deck);crop.append(assembly);plate.append(crop);
   const chest=makeButton('f1-object f1-baule',spec.index===2?'Prendi il pacchetto da sette carte':spec.index===0?'Prendi la carta':'Apri il baule del riflesso');position(chest,g.chest);chest.disabled=true;
   chest.append(...(spec.index===2?[raster(spec,'pacchetto','f1-chiuso lp-raised-pack')]:spec.index===0?[img(publicArt('deck-backs/neutral_starter.png'),'f1-chiuso lp-raised-card')]:[raster(spec,'baule-chiuso','f1-chiuso'),raster(spec,'baule-aperto','f1-aperto')]));assembly.append(chest);
 `);
 scene=one(scene,"if(text&&active===spec.index)announcing(text);","if(text&&active===spec.index)announcing(text);");
-scene=one(scene,"later(720*scale,()=>{set('apertura','Il portello nel pavimento si apre.');play(spec.index,'pavimento');});","later(1120*scale,()=>{set('apertura','Lo specchio si apre in due.');play(spec.index,'pavimento');});");
-scene=one(scene,"later(1560*scale,()=>{set('salita');play(spec.index,'pedana');});","later(1900*scale,()=>{set('salita','Il premio avanza fuori dal riflesso.');play(spec.index,'pedana');});");
+scene=one(scene,"later(720*scale,()=>{set('apertura','Il portello nel pavimento si apre.');play(spec.index,'pavimento');});","later(795*scale,()=>{set('apertura','Lo specchio si è voltato.');play(spec.index,'pavimento');});");
+scene=one(scene,"later(1560*scale,()=>{set('salita');play(spec.index,'pedana');});","later(930*scale,()=>{set('salita','Il premio esce dallo specchio.');play(spec.index,'pedana');});");
 scene=one(scene,"  receiving=true;\n   try{if(spec.index===1){const r=claimFourth?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}return await ledger()?.claim(spec.id)||{ok:false};}\n   catch{return {ok:false};}\n   finally{receiving=false;}",`  receiving=true;el.dataset.lucePremio=spec.id;
    try{
     if(preview){
@@ -99,11 +95,32 @@ scene=scene.replaceAll('fulmineRoomPrizes','luceRoomPrizes').replaceAll('eclissi
  .replaceAll('Centrale elettrica di Fulmine','Centrale delle Tre Lampade').replaceAll('Stanza delle decisioni','Sala delle Scelte')
  .replaceAll('pacchetto Fulmine','pacchetto Luce').replaceAll('Pacchetto Fulmine','Pacchetto Luce').replaceAll('carte Fulmine','carte Luce')
  .replaceAll('Crediti Fulmine della Centrale','Crediti Luce').replaceAll('Energia Fulmine della Centrale','Energia Luce')
- .replaceAll("new URL('../centrale/modulo-risorsa.webp',base)","new URL('../../fulmine/centrale/modulo-risorsa.webp',base)").replaceAll("new URL('../centrale/modulo-crediti.webp',base)","new URL('../../fulmine/centrale/modulo-crediti.webp',base)");
+ .replaceAll("new URL('../centrale/modulo-risorsa.webp',base)","new URL('../centrali/luce/modulo-energia-luce.webp',base)").replaceAll("new URL('../centrale/modulo-crediti.webp',base)","new URL('../centrali/luce/modulo-crediti-luce.webp',base)");
 scene=scene.replace("set('pronto','La pedana è salita. Il baule si può aprire.')","set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.')")
  .replace("set('solleva','Il baule si apre.')","set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.')")
  .replace("set('aperto','Baule aperto.')","set('aperto','Premio rivelato.')")
- .replace("set('scarica');play(spec.index,'scarica');","set('scarica','Il premio si vede nel riflesso.');play(spec.index,'scarica');");
+ .replace("set('scarica');play(spec.index,'scarica');","set('scarica','Lo specchio ruota.');play(spec.index,'scarica');");
+scene=scene.replaceAll('Camera dei Quattro Prismi','Camera dei Quattro Riflessi')
+ .replaceAll('Sale dei prismi','Sale degli specchi')
+ .replaceAll('Prisma speciale','Frammento speciale').replaceAll('prisma speciale','frammento speciale')
+ .replaceAll('Prisma Luce','Frammento di Luce').replaceAll('prisma Luce','frammento di Luce')
+ .replaceAll('prisma di Luce','frammento di Luce').replaceAll('quarto prisma','quarto frammento')
+ .replaceAll('Prisma selezionato','Frammento selezionato').replaceAll('il prisma','il frammento').replaceAll('Il prisma','Il frammento').replaceAll('del prisma','del frammento').replaceAll('Questo prisma','Questo frammento');
+scene=one(scene,"    const result=await ledger()?.claim(spec.id);", `    if(spec.index===2&&!ledger()?.claimed?.(spec.id))return {ok:false,reason:'legendary_pending'};
+    const result=await ledger()?.claim(spec.id);`);
+scene=one(scene,"unlockSound();chest.disabled=true;set('solleva',",`if(spec.index===2&&!preview&&!ledger()?.claimed?.(spec.id)){
+    announcing('Pacchetto non riscattabile: la Robot Attack leggendaria esclusiva è da integrare. Puoi provare l’apertura in anteprima.');return;
+   }
+   unlockSound();chest.disabled=true;set('solleva',`);
+scene=one(scene,"   plate.append(display);\n  }\n  function showReceipt",`   if(r.reserved){
+    const reserved=create('span','lp-reserved');reserved.textContent='Leggendaria riservata · '+r.reserved+' (non ancora giocabile)';
+    mini.append(reserved);
+   }
+   if(preview)caption.textContent=single?'Carta in anteprima':'Pacchetto in anteprima';
+   plate.append(display);
+  }
+  function showReceipt`);
+scene=one(scene,"note.textContent=r.already?'Già riscattati':'Premi ricevuti';","note.textContent=preview?'Anteprima dei premi':r.already?'Già riscattati':'Premi ricevuti';");
 await writeFile(join(out,'scene.js'),scene);
 
 const css=await readFile(join(root,'fulmine/frammento/scene.css'),'utf8');
@@ -163,6 +180,6 @@ eco=one(eco,'   isStageArenaRestored(){return read().stageArenaRestored===true;}
 const cityJson=join(root,'campagna/citta/luce/city.json');
 const c=JSON.parse(await readFile(cityJson,'utf8'));
 const landmark=c.landmarks.find(x=>x.id==='locks');if(!landmark)throw Error('Manca la camera di Luce.');
-landmark.name='Camera dei Quattro Prismi';
-landmark.description='Quattro specchi custodiscono un premio ciascuno. Tre accettano lo stesso prisma, il quarto ha un incavo speciale.';
+landmark.name='Camera dei Quattro Riflessi';
+landmark.description='Quattro specchi custodiscono un premio ciascuno. Tre accettano lo stesso frammento di Luce, il quarto ha un incavo speciale.';
 await Promise.all([[territory,city],[html,page],[economy,eco],[battle,bridge],[cityJson,JSON.stringify(c,null,2)+'\n']].map(([p,s])=>writeFile(p,s)));

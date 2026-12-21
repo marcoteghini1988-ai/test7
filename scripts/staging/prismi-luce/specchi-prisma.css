@@ -1,4 +1,4 @@
-/* Quattro Prismi: registered mirror, its reflection and moving prize are on
+/* Quattro Riflessi: rotating mirror and moving prize are on
    the same 2:3 artwork plane used by the confirmed Fulmine interactions. */
 dialog.f1-room[data-luce-prismi]{background:#172a2c;color:#fff4db}
 [data-luce-prismi] .f1-world{background:#26332f}
@@ -12,19 +12,19 @@ dialog.f1-room[data-luce-prismi]{background:#172a2c;color:#fff4db}
 [data-luce-prismi] .lp-reflector{position:absolute;inset:2% 2.8% 2.4%;border-radius:inherit;overflow:hidden;background:#2e4140;box-shadow:inset 0 0 0 2px #1e1514}
 [data-luce-prismi] .lp-through{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 63%,#b4eaf79f 0%,#447f8d 36%,#102929 73%);box-shadow:inset 0 0 28px 8px #111f25bb}
 [data-luce-prismi] .lp-through::after{content:'';position:absolute;inset:2% 6%;border-radius:inherit;background:linear-gradient(102deg,#e1f4fe42,transparent 31% 59%,#9fb5a33b);border:1px solid #d5faff34}
-[data-luce-prismi] .lp-leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;will-change:transform;transition:transform 730ms cubic-bezier(.36,.03,.20,1),filter .3s ease;filter:brightness(.91)}
-[data-luce-prismi] .lp-left{left:0;transform-origin:left center;border-right:1px solid #aaafb199}
-[data-luce-prismi] .lp-right{right:0;transform-origin:right center;border-left:1px solid #dedcbe99}
-[data-luce-prismi] .lp-sheen{display:block;position:absolute;top:0;bottom:0;width:202%;background:linear-gradient(121deg,#e9efec 2%,#9daead 19%,#ced4c6 32%,#8fa6ab 54%,#bfc4bc 73%,#7b8e95 97%);box-shadow:inset 0 0 44px #1b2b3495}
-[data-luce-prismi] .lp-sheen::before{content:'';position:absolute;inset:-10% -30%;background:linear-gradient(105deg,transparent 36%,#fffdf680 39%,transparent 40% 42%,#fff8df55 43%,transparent 49% 66%,#e7fbffa1 71%,transparent 74%);filter:blur(2px);opacity:.75}
-[data-luce-prismi] .lp-sheen::after{content:'';position:absolute;inset:0;background:var(--scene) center 63% / 210% auto no-repeat;opacity:.2;transform:scaleX(-1);mix-blend-mode:multiply;filter:blur(4px)}
-[data-luce-prismi] .lp-left i{left:0}
-[data-luce-prismi] .lp-right i{right:0}
-[data-luce-prismi] .lp-ghost{position:absolute;z-index:3;top:62%;left:50%;width:46%;height:38%;object-fit:contain;opacity:0;transform:translate(-50%,-50%) scaleX(-1) scale(.87);mix-blend-mode:hard-light;filter:drop-shadow(0 0 8px #f5faca);transition:opacity 280ms,transform 450ms}
-[data-luce-prismi] .f1-world[data-fase=scarica] .lp-ghost{opacity:.83;transform:translate(-50%,-50%) scaleX(-1) scale(1)}
-[data-luce-prismi] .f1-world[data-fase=scarica] .lp-frame{box-shadow:0 0 12px #fff3b1,0 0 25px #ffe2a37d,inset 0 0 0 3px #fff5c3}
-[data-luce-prismi] .f1-world:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .lp-left{transform:translateX(-96%) scaleX(.73);filter:brightness(1.05)}
-[data-luce-prismi] .f1-world:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .lp-right{transform:translateX(96%) scaleX(.73);filter:brightness(1.05)}
+[data-luce-prismi] .lp-mirror{position:absolute;inset:2.6%;z-index:4;border-radius:inherit;overflow:hidden;transform-origin:center;backface-visibility:visible;will-change:transform;box-shadow:inset 0 0 2px 3px #f4e3b2,inset 0 0 38px #091c25b0,0 1px 5px #150f086b}
+[data-luce-prismi] .lp-sheen{display:block;position:absolute;inset:0;background:linear-gradient(131deg,#edf9ff29 7%,#d1ebfa9f 17%,#eff6ff2e 22%,#25475da1 53%,#dcf7ff6b 69%,#405c73c9),var(--scene) center 65% / 180% auto no-repeat;transform:scaleX(-1);filter:saturate(.67) brightness(1.09)}
+[data-luce-prismi] .lp-ghost{display:none}
+[data-luce-prismi] .f1-world[data-fase=scarica] .lp-mirror{animation:specchio-gira .56s cubic-bezier(.40,.02,.23,1) both}
+@keyframes specchio-gira{
+  0%{transform:perspective(540px) rotateY(0deg);filter:brightness(1)}
+  38%{transform:perspective(540px) rotateY(180deg);filter:brightness(1.55)}
+  69%{transform:perspective(540px) rotateY(345deg);filter:brightness(2)}
+  100%{transform:perspective(540px) rotateY(450deg);filter:brightness(1.5)}
+}
+[data-luce-prismi] .f1-world:is([data-fase=apertura],[data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .lp-mirror{transform:perspective(540px) rotateY(90deg)}
+[data-luce-prismi] .lp-reserved{grid-column:1/-1;align-self:start;margin:5px auto;color:#f8e6a8;text-align:center;font:700 11px/1.26 system-ui;max-width:95%}
+@media(prefers-reduced-motion:reduce){[data-luce-prismi] .f1-world[data-fase=scarica] .lp-mirror{animation:none;filter:brightness(1.4)}}
 [data-luce-prismi] .lp-prize-surface{clip-path:none;z-index:6}
 [data-luce-prismi] .lp-prize-surface .f1-assembly{transform-origin:50% 69%;transform:translate3d(0,-14cqh,0) scale(.43);opacity:0;transition:transform 750ms cubic-bezier(.14,.66,.23,1),opacity 400ms;pointer-events:none}
 [data-luce-prismi] .f1-world:is([data-fase=salita],[data-fase=pronto],[data-fase=solleva],[data-fase=aperto]) .lp-prize-surface .f1-assembly{transform:none;opacity:1}
@@ -48,8 +48,14 @@ dialog.f1-room[data-luce-prismi] button.f1-return{position:absolute;top:calc(var
 @media(prefers-reduced-motion:reduce){[data-luce-prismi] .lp-ghost,[data-luce-prismi] .lp-leaf,[data-luce-prismi] .lp-prize-surface .f1-assembly{transition:none}}
 [data-luce-prismi] .lp-preview{position:absolute;top:calc(var(--stanza-bordo-hud,env(safe-area-inset-top,0px)) + 58px);right:max(8px,env(safe-area-inset-right));z-index:13;padding:5px 8px;min-height:36px;border-radius:20px;touch-action:manipulation;cursor:pointer;background:#142b36d9;border:1px solid #ecd7a08a;color:#fff4d9;font:650 clamp(10px,2.7vw,13px) system-ui;box-shadow:0 2px 6px #10202877}
 [data-luce-prismi] .lp-preview-note{position:absolute;top:calc(var(--stanza-bordo-hud,env(safe-area-inset-top,0px)) + 98px);left:50%;width:max-content;max-width:90%;transform:translateX(-50%);z-index:11;color:#fff5da;background:#192a37db;border-radius:8px;padding:4px 8px;font:650 clamp(10px,2.8vw,13px) system-ui;text-align:center;pointer-events:none}
-/* Registered to the Camera's original metal vault rim, not the unrelated
-   arched Casa degli Specchi. This wholly covers the old three-hole plate. */
-[data-luce-prismi] .lp-frame{left:25.65%;right:25.45%;top:26.3%;height:42.2%;border-radius:50%;box-shadow:0 6px 26px #20130bc7,inset 0 0 0 2px #4e391e,inset 0 0 0 5px #f6e1aa6c,0 0 1px 2px #352311}
-[data-luce-prismi] .lp-reflector{inset:2.6%;border-radius:50%}
-[data-luce-prismi] .f1-sala{filter:var(--sala-tint) brightness(1.13) contrast(.96)}
+[data-luce-prismi] .lp-frame{left:30%;right:30%;top:25.5%;height:32%;border-radius:49% 49% 7% 7% / 20% 20% 6% 6%;box-shadow:0 6px 26px #20130bc7,inset 0 0 0 2px #4e391e,inset 0 0 0 5px #f6e1aa6c,0 0 1px 2px #352311}
+[data-luce-prismi] .lp-reflector{inset:2.6%;border-radius:inherit}
+[data-luce-prismi] .f1-sala{filter:none}
+[data-luce-prismi] .f1-world[data-sala=destra] .f1-loot{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px)}
+[data-luce-prismi] .f1-item[data-kind=central] .f1-amount{color:#ffe09b}
+[data-luce-prismi] .f1-item[data-kind=resource] .f1-amount{color:#fff7d9}
+[data-luce-prismi] .f1-loot-caption,[data-luce-prismi] .f1-loot .f1-amount{text-shadow:0 2px 6px #101716,0 1px 3px #101716}
+/* Focusing the foil or a flipped card must not scroll the oversized art plane. */
+[data-luce-prismi] .f1-stage,[data-luce-prismi] .f1-world,[data-luce-prismi] .f1-plate{overflow:clip}
+[data-luce-prismi] .f1-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-luce-prismi] .f1-single-receipt .f1-card-grid{grid-template-columns:minmax(0,1fr)}
