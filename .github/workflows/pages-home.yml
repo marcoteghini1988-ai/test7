@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '9e829c62662b962d5990a10206d82ebba45e9f41' && github.event.head_commit.message == 'Pubblica la sospensione dei quattro Sabotaggi Generatore [pages-9e829c62]') ||
       (github.event.before == '8bb7311142541589523e40be974272128618ee27' && github.event.head_commit.message == 'Porta Citta Acqua lungo il fiume montano [pages-stage-acqua-fiume]') ||
       (github.event.before == 'e48a5991de6562c0f9ae6ccb5be0640198418d46' && github.event.head_commit.message == 'Ricostruisci Citta Metallo attorno alla fonderia [pages-stage-metallo-acciaieria]') ||
       (github.event.before == 'a99932ff885dfbdf0282d55d2fc26fb4234258c7' && github.event.head_commit.message == 'Collega Citta Acqua su un solo bacino [pages-stage-acqua-laguna]') ||
