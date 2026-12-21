@@ -1,0 +1,646 @@
+{
+  "arena": {
+    "w": 617,
+    "h": 227,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0,
+          "src": "art/strati/arena-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.05,
+          "src": "art/strati/arena-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.25,
+          "src": "art/strati/arena-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.64,
+          "src": "art/strati/arena-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 1,
+          "src": "art/strati/arena-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0,
+          "src": "art/strati/arena-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.05,
+          "src": "art/strati/arena-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.25,
+          "src": "art/strati/arena-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 0.64,
+          "src": "art/strati/arena-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 617,
+          "h": 227,
+          "z": 1,
+          "src": "art/strati/arena-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "production": {
+    "w": 516,
+    "h": 338,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0,
+          "src": "art/strati/production-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.05,
+          "src": "art/strati/production-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.25,
+          "src": "art/strati/production-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.64,
+          "src": "art/strati/production-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 1,
+          "src": "art/strati/production-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0,
+          "src": "art/strati/production-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.05,
+          "src": "art/strati/production-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.25,
+          "src": "art/strati/production-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 0.64,
+          "src": "art/strati/production-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 338,
+          "z": 1,
+          "src": "art/strati/production-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "locks": {
+    "w": 432,
+    "h": 210,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0,
+          "src": "art/strati/locks-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.05,
+          "src": "art/strati/locks-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.25,
+          "src": "art/strati/locks-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.64,
+          "src": "art/strati/locks-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 1,
+          "src": "art/strati/locks-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0,
+          "src": "art/strati/locks-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.05,
+          "src": "art/strati/locks-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.25,
+          "src": "art/strati/locks-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 0.64,
+          "src": "art/strati/locks-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 432,
+          "h": 210,
+          "z": 1,
+          "src": "art/strati/locks-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "shop": {
+    "w": 552,
+    "h": 276,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0,
+          "src": "art/strati/shop-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.05,
+          "src": "art/strati/shop-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.25,
+          "src": "art/strati/shop-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.64,
+          "src": "art/strati/shop-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 1,
+          "src": "art/strati/shop-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0,
+          "src": "art/strati/shop-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.05,
+          "src": "art/strati/shop-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.25,
+          "src": "art/strati/shop-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 0.64,
+          "src": "art/strati/shop-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 552,
+          "h": 276,
+          "z": 1,
+          "src": "art/strati/shop-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "workshop": {
+    "w": 641,
+    "h": 378,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0,
+          "src": "art/strati/workshop-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.05,
+          "src": "art/strati/workshop-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.25,
+          "src": "art/strati/workshop-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.64,
+          "src": "art/strati/workshop-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 1,
+          "src": "art/strati/workshop-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0,
+          "src": "art/strati/workshop-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.05,
+          "src": "art/strati/workshop-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.25,
+          "src": "art/strati/workshop-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 0.64,
+          "src": "art/strati/workshop-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 641,
+          "h": 378,
+          "z": 1,
+          "src": "art/strati/workshop-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "salvage": {
+    "w": 533,
+    "h": 302,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0,
+          "src": "art/strati/salvage-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.05,
+          "src": "art/strati/salvage-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.25,
+          "src": "art/strati/salvage-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.64,
+          "src": "art/strati/salvage-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 1,
+          "src": "art/strati/salvage-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0,
+          "src": "art/strati/salvage-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.05,
+          "src": "art/strati/salvage-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.25,
+          "src": "art/strati/salvage-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 0.64,
+          "src": "art/strati/salvage-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 533,
+          "h": 302,
+          "z": 1,
+          "src": "art/strati/salvage-rovina-copertura.webp"
+        }
+      ]
+    }
+  },
+  "landmark": {
+    "w": 639,
+    "h": 363,
+    "states": {
+      "1": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0,
+          "src": "art/strati/landmark-restauro-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.05,
+          "src": "art/strati/landmark-restauro-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.25,
+          "src": "art/strati/landmark-restauro-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.64,
+          "src": "art/strati/landmark-restauro-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 1,
+          "src": "art/strati/landmark-restauro-copertura.webp"
+        }
+      ],
+      "ruin": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0,
+          "src": "art/strati/landmark-rovina-suolo.webp",
+          "ground": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.05,
+          "src": "art/strati/landmark-rovina-sala.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.25,
+          "src": "art/strati/landmark-rovina-muri.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 0.64,
+          "src": "art/strati/landmark-rovina-portico.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 639,
+          "h": 363,
+          "z": 1,
+          "src": "art/strati/landmark-rovina-copertura.webp"
+        }
+      ]
+    }
+  }
+}

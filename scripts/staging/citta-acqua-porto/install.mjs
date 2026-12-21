@@ -21,7 +21,16 @@ const buildings=['salvage','shop','landmark','arena','production','locks','works
 for(const name of ['valle','schiuma']){
   await copyFile(new URL('./alpe/'+name+'.webp',import.meta.url),join(target,name+'.webp'));
 }
-await copyFile(new URL('./borgo/corrente.webp',import.meta.url),join(target,'corrente.webp'));
+const volume=JSON.parse(await readFile(new URL('./sezioni/volumi.json',import.meta.url),'utf8'));
+await mkdir(join(water,'art','strati'),{recursive:true});
+await copyFile(new URL('./sezioni/rapide.webp',import.meta.url),join(target,'rapide.webp'));
+for(const id of buildings){
+  for(const parts of Object.values(volume[id].states)){
+    for(const {src} of parts){
+      await copyFile(new URL('./sezioni/'+src.split('/').pop(),import.meta.url),join(water,src));
+    }
+  }
+}
 const scenery=['fondazioni','alveo','pale','axle','shaft'];
 await Promise.all([...scenery,...buildings.flatMap(id=>['rovina','restauro'].map(state=>id+'-'+state))].map(name=>
   copyFile(new URL('./ansa/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
@@ -33,6 +42,8 @@ cfg.landmarks=cfg.landmarks.map(x=>{
   const pad=width*.14;
   const item={...x,x:(left+width/2)/9,y:(top+height)/12,w:(width-2*pad)/9,h:height/12};
   if(buildings.includes(x.id)){
+    item.volume=volume[x.id];
+    // Immagine di riserva per browser senza container units o in caso di errore di rete.
     item.art='raccordi/porto/'+x.id+'-rovina.webp';
     item.restoredArt='raccordi/porto/'+x.id+'-restauro.webp';
   }
@@ -44,3 +55,11 @@ cfg.opponents.forEach((person,i)=>{[person.x,person.y]=street[i]});
 await writeFile(cfgFile,JSON.stringify(cfg)+'\n');
 await writeFile(cssFile,css+'\n'+await readFile(new URL('./porto.css',import.meta.url),'utf8'));
 await copyFile(new URL('./fiume.mjs',import.meta.url),join(water,'motion.js'));
+// I soli strati nuovi del collaudo Acqua non esistono nel catalogo ufficiale.
+// Conserva i controlli di readVolume e il percorso di tutti gli altri territori.
+const loader=join(campaign,'territorio.js');
+const source=await readFile(loader,'utf8');
+const marker='if(id===slug&&/^art';
+if(source.split(marker).length!==2)throw Error('Risolutore delle immagini inatteso');
+const local="if(id==='acqua'&&slug===id&&file.startsWith('art/strati/'))return u.href;";
+await writeFile(loader,source.replace(marker,local+'\n     '+marker));

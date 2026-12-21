@@ -28,8 +28,30 @@
 .laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 76%,transparent 84%)}
 .laguna-ruota {max-width:none;will-change:transform}
 .laguna-scia {overflow:hidden;mask-image:radial-gradient(ellipse,#000 30%,transparent 72%)}
-.alveo::after {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(#c9dfef77 21%,transparent 28%,#03121e80 33%,transparent 39%,
-    #17293733 47%,transparent 59%,#03121e44 68%,transparent 74%,#071b2880 81%,transparent 95%);
+
+/* Lo zoccolo è figlio del telaio, esterno al gruppo sollevabile. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
+  & .volume {
+    width:calc(100% / .72);height:96%;aspect-ratio:auto;bottom:0;
+    left:calc(-14% / .72);transform:none
+  }
+  & .volume-corpo {transform-origin:50% 100%;filter:none}
+  & .volume-corpo img {
+    transform-origin:50% 97%;
+    transition:transform .24s ease,filter .24s ease;
+  }
+  &[aria-pressed=true] .volume-corpo {
+    transform:scale(1.018,1.042);
+    filter:brightness(1.075)
+  }
+  &[aria-pressed=true] .volume-corpo img {
+    transform:translateY(calc(-1.55% * var(--quota))) scale(calc(1 + .019 * var(--quota)));
+    filter:drop-shadow(0 calc(var(--quota) * 2px) 1px #1b110960)
+  }
+}
+@media(max-aspect-ratio:3/5){
+ #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .volume {height:76%}
+}
+@media(prefers-reduced-motion:reduce){
+ #app[data-citta="acqua"] .volume * {transition:none!important}
 }
