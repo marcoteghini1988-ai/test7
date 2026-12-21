@@ -1,14 +1,14 @@
 {
   "arena": {
-    "w": 617,
-    "h": 227,
+    "w": 797,
+    "h": 420,
     "states": {
       "1": [
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
+          "w": 797,
+          "h": 420,
           "z": 0,
           "src": "art/strati/arena-restauro-suolo.webp",
           "ground": true
@@ -16,42 +16,50 @@
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 0.05,
+          "w": 797,
+          "h": 420,
+          "z": 0.06,
           "src": "art/strati/arena-restauro-sala.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
+          "w": 797,
+          "h": 420,
           "z": 0.25,
           "src": "art/strati/arena-restauro-muri.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 0.64,
+          "w": 797,
+          "h": 420,
+          "z": 0.45,
           "src": "art/strati/arena-restauro-portico.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 1,
+          "w": 797,
+          "h": 420,
+          "z": 0.67,
           "src": "art/strati/arena-restauro-copertura.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 797,
+          "h": 420,
+          "z": 0.92,
+          "src": "art/strati/arena-restauro-costole.webp"
         }
       ],
       "ruin": [
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
+          "w": 797,
+          "h": 420,
           "z": 0,
           "src": "art/strati/arena-rovina-suolo.webp",
           "ground": true
@@ -59,34 +67,42 @@
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 0.05,
+          "w": 797,
+          "h": 420,
+          "z": 0.06,
           "src": "art/strati/arena-rovina-sala.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
+          "w": 797,
+          "h": 420,
           "z": 0.25,
           "src": "art/strati/arena-rovina-muri.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 0.64,
+          "w": 797,
+          "h": 420,
+          "z": 0.45,
           "src": "art/strati/arena-rovina-portico.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 617,
-          "h": 227,
-          "z": 1,
+          "w": 797,
+          "h": 420,
+          "z": 0.67,
           "src": "art/strati/arena-rovina-copertura.webp"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 797,
+          "h": 420,
+          "z": 0.92,
+          "src": "art/strati/arena-rovina-costole.webp"
         }
       ]
     }

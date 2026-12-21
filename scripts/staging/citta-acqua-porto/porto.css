@@ -55,3 +55,13 @@
 @media(prefers-reduced-motion:reduce){
  #app[data-citta="acqua"] .volume * {transition:none!important}
 }
+
+/* Le costole emergono sopra la gradinata. Lo stesso lotto resta cliccabile. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="arena"] :is(.volume,.edificio-foto) {
+  height:125%;
+}
+@media(max-aspect-ratio:3/5) {
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="arena"] :is(.volume,.edificio-foto) {
+    height:102%;
+  }
+}

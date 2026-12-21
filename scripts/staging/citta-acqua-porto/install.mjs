@@ -33,7 +33,7 @@ for(const id of buildings){
 }
 const scenery=['fondazioni','alveo','pale','axle','shaft'];
 await Promise.all([...scenery,...buildings.flatMap(id=>['rovina','restauro'].map(state=>id+'-'+state))].map(name=>
-  copyFile(new URL('./ansa/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
+  copyFile(new URL((name==='fondazioni'||name.startsWith('arena-')?'./sezioni/':'./ansa/')+name+'.webp',import.meta.url),join(target,name+'.webp'))));
 cfg.background=cfg.wideBackground='raccordi/porto/valle.webp';
 delete cfg.foreground;
 cfg.landmarks=cfg.landmarks.map(x=>{
