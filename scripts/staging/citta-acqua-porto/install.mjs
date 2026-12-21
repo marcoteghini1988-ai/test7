@@ -23,7 +23,7 @@ for(const name of ['valle','schiuma']){
 }
 const volume=JSON.parse(await readFile(new URL('./sezioni/volumi.json',import.meta.url),'utf8'));
 await mkdir(join(water,'art','strati'),{recursive:true});
-await copyFile(new URL('./sezioni/rapide.webp',import.meta.url),join(target,'rapide.webp'));
+await copyFile(new URL('./sezioni/sorgente.mp4',import.meta.url),join(target,'sorgente.mp4'));
 for(const id of buildings){
   for(const parts of Object.values(volume[id].states)){
     for(const {src} of parts){
