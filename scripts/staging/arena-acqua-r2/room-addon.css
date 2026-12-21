@@ -1,0 +1,10 @@
+
+/* Acqua R2: same native arc controls, independent authored stadium surfaces. */
+.arena-acqua-nativa .fa-sky{inset:0;background:#45656c var(--acqua-orbit-sky,none) repeat-x calc(50% + 45% * var(--arena-local-rotation,0)) 0/auto 58%;}
+.arena-acqua-nativa .fa-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arena-acqua-nativa[data-fase=aperta] .fa-panorama{touch-action:pan-y}
+.arena-acqua-nativa .fa-panorama::after{background:linear-gradient(180deg,#121a2179 0%,transparent 19% 73%,#121a216d 100%)}
+.arena-acqua-nativa .aea-models{z-index:2;object-fit:fill}
+.arena-acqua-nativa .aea-swipe{z-index:4;font-size:clamp(.76rem,3.8vw,1.02rem)}
+.arena-acqua-nativa .fa-door .fa-door-name{white-space:nowrap;top:auto;bottom:calc(100% - 13px)}
+.arena-acqua-nativa .fa-rostrum{padding-bottom:max(12px,env(safe-area-inset-bottom))}

@@ -1,0 +1,8 @@
+# Arene elementali · collaudo dopo il riferimento di Fulmine
+
+- Schema di riferimento: prima del boss il giocatore vede il boss e la macchina nel luogo, non i tre ingressi. Il dialogo porta alla sfida nativa quando la progressione la consente. Dopo la vittoria gli ingressi non si visitano finché l'Arena non viene ricostruita. Dopo il restauro trascinare ruota anello, gradinate e porte in prospettiva, con tre accessi distinti.
+- Non è sufficiente spostare lateralmente un fondale statico. Per le nuove arene si usano le tavole illustrate come materiale, campionando separatamente gradinate, pista, cielo e ciascun portale nel renderer circolare già usato da Fulmine/Luce.
+- Fuoco, Ombra, Metallo, Ghiaccio, Vento, Terra: sei tavole originali ricavate dal criterio visivo delle arene esistenti, con disegni coordinati ma indipendenti; profili/macchine e bridge duello già registrati nella campagna. Facile/Media/Difficile conservano 15/30/45 crediti del proprio elemento in caso di vittoria effettiva.
+- Fulmine e Luce non cambiano. Home è riferimento, non oggetto del rilascio. Acqua ha percorso separato per ricreare tutta la scena e verificare il raccordo con la riva.
+- Gravità/Nadir: la mappa ha l'edificio, ma il gioco non ha ancora un duello o un ponte premi operativo per Event Horizon; non va spacciata una modalità dimostrativa per sfida vera e non vanno inventati ricompense o dati di progressione.
+- Verificare su Android e Z Fold simulati stadi, posizione delle figure, hitbox delle tre porte, rientro e mutamento prospettico continuo. Una prova con bridge di test non equivale a completare un duello.
