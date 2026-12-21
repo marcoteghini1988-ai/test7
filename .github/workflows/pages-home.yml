@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '3d3cfff3f9be76b6a60675a0f7af74f7b7d71fe8' && github.event.head_commit.message == 'Pubblica le 40 Fusioni Supporto [pages-3d3cfff3]') ||
       (github.event.before == 'b0857d360a52b70b9522624ccdd31143730300d8' && github.event.head_commit.message == 'Integra il borgo nel pendio e rendi continuo il fiume [pages-stage-acqua-borgo]') ||
       (github.event.before == '050cb51a89cfef853d71f8172b600c296acbece6' && github.event.head_commit.message == 'Ricostruisci Acqua nella valle alpina [pages-stage-acqua-alpe]') ||
       (github.event.before == '9e829c62662b962d5990a10206d82ebba45e9f41' && github.event.head_commit.message == 'Pubblica la sospensione dei quattro Sabotaggi Generatore [pages-9e829c62]') ||
