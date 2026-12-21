@@ -1,0 +1,64 @@
+/* Acqua: sette appoggi. Volume, facciata, restauri e azioni conservano gli asset reali. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
+  --piedi-x:50%; --piedi-y:1%; --piedi-w:90%; --piedi-h:11%;
+  --piedi-inclinazione:0deg; --pietra-ombra:rgba(22,31,25,.66);
+  isolation:isolate;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  left:var(--piedi-x); bottom:var(--piedi-y);
+  width:var(--piedi-w); height:var(--piedi-h);
+  transform:translateX(-50%) rotate(var(--piedi-inclinazione));
+  background:radial-gradient(ellipse at 50% 49%,var(--pietra-ombra) 0%,rgba(19,31,26,.42) 36%,rgba(25,36,26,.18) 58%,transparent 74%);
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="arena"]{
+  --piedi-x:49%; --piedi-y:0%; --piedi-w:99%; --piedi-h:12%; --piedi-inclinazione:1deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="locks"]{
+  --piedi-y:0%; --piedi-w:87%; --piedi-inclinazione:-3deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="production"]{
+  --piedi-x:59%; --piedi-y:0%; --piedi-w:71%; --piedi-h:10%; --piedi-inclinazione:-1deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="workshop"]{
+  --piedi-x:54%; --piedi-y:0%; --piedi-w:88%; --piedi-h:13%; --piedi-inclinazione:0deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"]{
+  --piedi-x:50%; --piedi-y:-1%; --piedi-w:95%; --piedi-h:13%; --piedi-inclinazione:2deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"]{
+  --piedi-x:50%; --piedi-y:-1%; --piedi-w:92%; --piedi-h:11%; --piedi-inclinazione:-1deg
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"]{
+  --piedi-x:50%; --piedi-y:1%; --piedi-w:88%; --piedi-h:9%; --piedi-inclinazione:1deg
+}
+/* Keep the three far facades in the daylight of the recessed ledges. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="arena"],[data-edificio="production"],[data-edificio="locks"]):not([aria-pressed=true]) :is(.edificio-foto,.volume-corpo) {
+  filter:brightness(.965) saturate(.925) contrast(.968);
+}
+/* When a terrace touches a near rock, the rock remains in front of the building.
+   This route uses the existing hand-painted, transparent foreground, not a crop of each building. */
+#app[data-citta="acqua"][data-scena="citta"] #occlusione-primo-piano { z-index:3; }
+#app[data-citta="acqua"][data-scena="citta"] #personaggi { z-index:4; }
+
+/* These are hand-detailed Water-specific ground details (real alpha WebP),
+   separate from the moving facade: opening the native plate never lifts the path. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="locks"],[data-edificio="shop"],[data-edificio="salvage"])::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none; display:block;
+  left:var(--soglia-x,50%); bottom:var(--soglia-y,0%); transform:translateX(-50%);
+  width:var(--soglia-w,98%); height:var(--soglia-h,25%);
+  background:var(--soglia-img) center center/100% 100% no-repeat;
+  filter:brightness(var(--soglia-luce,.91)) saturate(.91);
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="locks"] {
+  --soglia-img:url("./citta/acqua/raccordi/soglia-conchiglia.webp");
+  --soglia-x:50%; --soglia-y:-10%; --soglia-w:79%; --soglia-h:24%; --soglia-luce:.90;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
+  --soglia-img:url("./citta/acqua/raccordi/soglia-mercato.webp");
+  --soglia-x:47%; --soglia-y:-13%; --soglia-w:103%; --soglia-h:28%; --soglia-luce:.86;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
+  --soglia-img:url("./citta/acqua/raccordi/soglia-rimessa.webp");
+  --soglia-x:58%; --soglia-y:-12%; --soglia-w:104%; --soglia-h:24%; --soglia-luce:.80;
+}
