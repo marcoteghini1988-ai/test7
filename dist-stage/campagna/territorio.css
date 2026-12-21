@@ -400,7 +400,7 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
     top:auto; bottom:0; height:88%;
     filter:drop-shadow(1px 2px 1px #18181099);
   }
-  &[data-edificio="production"] .edificio-foto {left:19%; width:81%; height:77%}
+  &[data-edificio="production"] .edificio-foto {left:22%; width:78%; height:77%}
   &[data-edificio="arena"] .edificio-foto {height:76%}
   &[data-edificio="locks"]::after {content:none}
   &:is([data-edificio="production"],[data-edificio="arena"],[data-edificio="locks"],[data-edificio="workshop"])[aria-pressed=true] .edificio-foto {
@@ -413,7 +413,7 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
     &[data-edificio="landmark"] {--altezza:60%}
     &[data-edificio="shop"] {--altezza:51%}
     &[data-edificio="arena"] .edificio-foto {height:57%}
-    &[data-edificio="production"] .edificio-foto {height:58%}
+    &[data-edificio="production"] .edificio-foto {height:61%}
     &[data-edificio="workshop"] .edificio-foto {height:61%}
     &[data-edificio="locks"] .edificio-foto {height:68%}
   }
@@ -427,10 +427,10 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 .laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 95%,transparent)}
 .laguna-ruota {transform-origin:50% 50%}
 .laguna-ruota.posteriore {filter:brightness(.54)}
-.laguna-battello {filter:drop-shadow(0 2px 1px #062e3c)}
-/* Quota fissa del pelo libero. Le pale girano in un quadrato anche
-   quando cambia il rapporto fra larghezza e altezza della tavola. */
-.laguna-rotore {bottom:57.1%;aspect-ratio:1.325}
+/* L’asse resta orizzontale, sul bordo della prima banchina.
+   Proiettiamo il disco sulla diagonale della corrente locale. */
+.laguna-rotore {bottom:65.6%;aspect-ratio:1.38}
+.laguna-disco {transform:matrix(.69,.48,0,1,0,0)}
 .laguna-ruota {aspect-ratio:1}
 .laguna-mozzo {clip-path:circle(10.5% at 50% 50%)}
 
