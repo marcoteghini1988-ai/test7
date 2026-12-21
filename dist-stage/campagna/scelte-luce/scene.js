@@ -5,7 +5,7 @@ const base=new URL('./',document.currentScript.src),app=document.querySelector('
 const source=new URL('stanza.webp',base).href, demoKey='eclissi.collaudo.luce.decisioni.amici.v1';
 const paint=new Image();paint.decoding='async';paint.src=source;
 let dialog=null,opening=false;
-const positions=[[209,725,146,111],[450,725,141,111],[688,725,149,111]], profileBoxes=[[253,220,140,302],[446,220,147,302],[643,220,147,302]], keeperBox=[79,372,104,197];
+const positions=[[209,725,146,111],[450,725,141,111],[688,725,149,111]];
 function playerLetters(){
  const key='eclissi.collaudo.luce.decisioni.lettere.v1';
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -73,93 +73,6 @@ async function open({onClose,onError}={}){
    const lock=node('span',cls);lock.setAttribute('aria-hidden','true');
    lock.append(lockPart('attacco','lsc-lock-mount'),lockPart('arco','lsc-lock-shackle'),lockPart('corpo','lsc-lock-body'));return lock;
   }
-  // Optional profile path, independent of the cooperative chests and key.
-  const profileKey='eclissi.collaudo.luce.scelte.profilo.v1';
-  const profiles={
-   attacco:{name:'Attacco',detail:'Prendi l’iniziativa e costringi l’avversario a reagire.'},
-   difesa:{name:'Difesa',detail:'Leggi la minaccia e prepari una risposta prima che arrivi il colpo.'},
-   strategia:{name:'Strategia',detail:'Prepari risorse e combinazioni per far pesare le prossime mosse.'},
-  };
-  const prompts=[
-   ['Il duello è appena iniziato. Che cosa prepari?',[
-    ['attacco','Metto pressione con il primo Robot Attack.'],['difesa','Tengo pronta una risposta al primo colpo.'],['strategia','Preparo una combinazione per il prossimo turno.']]],
-   ['L’avversario ti lascia un turno tranquillo. Come lo usi?',[
-    ['strategia','Sistemo la mano e le risorse.'],['attacco','Attacco prima che possa organizzarsi.'],['difesa','Proteggo la mia macchina più esposta.']]],
-   ['Manca poco alla fine. Su cosa fai affidamento?',[
-    ['difesa','Su una buona contromossa.'],['strategia','Sul piano che ho preparato nei turni precedenti.'],['attacco','Su un ultimo attacco decisivo.']]],
-  ];
-  const shelf=profileBoxes.map((bounds,i)=>{
-   const id=Object.keys(profiles)[i],btn=pos(button('',()=>{const result=readProfile();if(result)showResult(result);else showIntro();},'lsc-display'),bounds);
-   btn.dataset.tipo=id;
-   btn.setAttribute('aria-label','Teca '+profiles[id].name);
-   world.append(btn);return btn;
-  });
-  const quiz=button('Parla con la custode',showIntro,'lsc-action lsc-profile-start');
-  footer.prepend(quiz);
-  const keeper=pos(button('',showIntro,'lsc-custode-hit'),keeperBox);
-  keeper.setAttribute('aria-label','Parla alla custode seduta');world.append(keeper);
-
-  let profilePending=false;
-  function readProfile(){
-   try{const id=localStorage.getItem(profileKey);return Object.hasOwn(profiles,id)?id:null;}
-   catch{return null;}
-  }
-  function markProfile(id){
-   if(id){el.dataset.profilo=id;el.dataset.lucePremio='profilo-'+id;}
-   else{delete el.dataset.profilo;delete el.dataset.lucePremio;}
-   for(const b of shelf)b.dataset.lit=String(b.dataset.tipo===id);
-  }
-  function showIntro(){
-   if(closing||mode!=='owner')return;
-   const result=readProfile();if(result){showResult(result);return;}
-   showPanel('profile','La custode dei riflessi','Tre domande, nessuna risposta giusta. Una delle teche si illuminerà in base a come scegli di giocare.');
-   const go=button('Inizia il test',()=>question(0,{attacco:0,difesa:0,strategia:0}));
-   panel.append(go);closePanel('Torna nella stanza',quiz);go.focus();
-  }
-  function question(i,scores){
-   if(i===prompts.length){
-    const high=Math.max(...Object.values(scores));
-    const tied=Object.keys(scores).filter(id=>scores[id]===high);
-    if(tied.length===1){pick(tied[0]);return;}
-    showPanel('profile','Quale scelta ti rappresenta di più?','Hai espresso più di un modo di giocare. Scegli quello che useresti nel prossimo duello.');
-    for(const id of tied)panel.append(button(profiles[id].name,()=>pick(id)));
-    closePanel('Torna nella stanza',quiz);panel.querySelector('button').focus();return;
-   }
-   const [q,options]=prompts[i];
-   showPanel('profile','Domanda '+(i+1)+' di '+prompts.length,q);
-   for(const [id,label] of options)panel.append(button(label,()=>question(i+1,{...scores,[id]:scores[id]+1}),'lsc-action lsc-answer'));
-   closePanel('Interrompi il test',quiz);panel.querySelector('button').focus();
-  }
-  function pick(id){
-   try{localStorage.setItem(profileKey,id);}
-   catch{toast('Impossibile salvare il profilo. Riprova.');return;}
-   showResult(id);
-  }
-  function showResult(id){
-   const profile=profiles[id];
-   if(!profile||closing)return;
-   markProfile(id);ding('incastro');
-   showPanel('profile','Profilo · '+profile.name,profile.detail+' Si è accesa la teca che ti corrisponde.');
-   const claimId='profilo-'+id;
-   const obtain=button('Apri la teca',async()=>{
-    if(profilePending||closing)return;
-    const ledger=window.frameElement?.luceRoomPrizes;
-    if(!ledger?.claim){toast('Il premio si ritira entrando dalla mappa del gioco.');return;}
-    profilePending=true;obtain.disabled=true;
-    try{
-     const reward=await ledger.claim(claimId);if(closing)return;
-     const card=reward?.received?.cards?.[0];
-     if(!reward?.ok||!card){toast('Premio non disponibile. Riprova.');return;}
-     showPanel('profile-card',reward.already?'Carta già ricevuta':'Carta della teca',card.name+(card.rarity?' · '+card.rarity:''));
-     if(card.path){const art=node('img','lsc-card-art');art.alt=card.name;art.src=card.path;panel.append(art);}
-     closePanel('Torna nella stanza',quiz).focus();
-    }catch{if(!closing)toast('Premio non disponibile. Riprova.');}
-    finally{profilePending=false;obtain.disabled=false;}
-   });
-   panel.append(obtain);closePanel('Torna nella stanza',quiz);obtain.focus();
-  }
-  markProfile(readProfile());
-
   el.append(world,title,exit,footer,panel,status);
  function allineaHudStanza(){
  const observers=[], contexts=[window];let target=null,raf=0,stopped=false;
@@ -201,7 +114,7 @@ async function open({onClose,onError}={}){
    sound?.pause();sound=new Audio(new URL('../../fulmine/frammento/'+file+'.ogg',base));sound.volume=.37;void sound.play().catch(()=>{});
   }
   function update(){
-   simulate.disabled=reset.disabled=quiz.disabled=mode!=='owner';
+   simulate.disabled=reset.disabled=mode!=='owner';
    output.textContent=s.count+' / 3 amici';
    simulate.hidden=s.count===3;reset.hidden=s.count===0;
    chests.forEach(({b,label},i)=>{
@@ -211,10 +124,9 @@ async function open({onClose,onError}={}){
     b.tabIndex=mode==='owner'?0:-1;
    });
    hatch.tabIndex=mode==='owner'?0:-1;
-   shelf.forEach(b=>b.tabIndex=mode==='owner'?0:-1);
    hatch.dataset.state=s.unlocked?'open':s.count===3?'ready':'locked';
-   hatchMark.textContent=s.unlocked?'Botola aperta':'';
-   hatch.setAttribute('aria-label',s.unlocked?'Botola aperta':'Lucchetto della botola');
+   hatchMark.textContent=s.unlocked?'Scendi':'';
+   hatch.setAttribute('aria-label',s.unlocked?'Scendi dalla botola':'Lucchetto della botola');
   }
   function toast(text){
    clearTimeout(toastTimer);status.textContent=text;status.dataset.toast='';
@@ -257,7 +169,7 @@ async function open({onClose,onError}={}){
   }
   function showLock(){
    if(mode!=='owner')return;
-   if(s.unlocked){reveal();return;}
+   if(s.unlocked){void descend();return;}
    showPanel('lock','Lucchetto della botola','Gira le ruote. Leggi le lettere dei bauli da sinistra a destra.');
    const face=makeLock('lsc-lock-close');face.removeAttribute('aria-hidden');const bank=node('div','lsc-lock-wheels');
    face.append(bank);panel.append(face);
@@ -312,34 +224,72 @@ async function open({onClose,onError}={}){
     timer=setTimeout(()=>{
      s.unlocked=true;save();update();ding('pavimento');hatch.dataset.pulse='';
      face.dataset.cleared='true';
-     timer=setTimeout(()=>{if(!closing)reveal();},reduced?30:580);
+     clearPanel();hatch.focus();status.textContent='Botola aperta. Tocca l’apertura per scendere.';
     },reduced?30:500);
    });
    panel.append(problem,confirm);const cancel=closePanel('Torna nella stanza',hatch);
    bank.querySelector('[role=spinbutton]').focus();
   }
-  function reveal(){
-   showPanel('final','Botola aperta','Qui trovi il prisma speciale di Luce, l’unico che apre la quarta serratura.');
-   const keyArt=node('img','lsc-special-key');keyArt.src=new URL('../prismi/prisma-speciale.svg',base).href;
-   keyArt.alt='Prisma speciale di Luce';panel.append(keyArt);
-   let found=false;try{found=localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{}
-   if(found){panel.append(node('p','lsc-footnote','Prisma speciale già raccolto.'));}
-   else{
-    const collect=button('Raccogli il prisma speciale',()=>{
-     try{localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');reveal();}
-     catch{toast('Impossibile salvare il prisma. Riprova.');}
-    });
-    panel.append(collect);
-   }
-   panel.append(node('p','lsc-footnote','Questo prisma ha la sagoma del quarto incavo della Camera dei Quattro Prismi.'));
-   closePanel('Torna nella stanza',hatch).focus();
+  function cellar(){
+   if(el._cellar)return el._cellar;
+   const layer=node('div','lsc-cellar');layer.hidden=true;
+   layer.setAttribute('role','region');layer.setAttribute('aria-label','Sotterraneo della Sala delle Scelte');
+   const view=node('div','lsc-cellar-view'), picture=node('img','lsc-cellar-picture');
+   picture.alt='Stanza sotterranea con scalinata e piedistallo di pietra';picture.src=new URL('sotterraneo.webp',base).href;
+   const [stairsX,stairsY]=[20,48], [pedestalX,pedestalY]=[52,53];
+   const stairs=button('Risali',ascend,'lsc-cellar-stairs');stairs.setAttribute('aria-label','Risali le scale verso la Sala delle Scelte');
+   const fragment=button('',collectFragment,'lsc-cellar-fragment');fragment.setAttribute('aria-label','Raccogli il frammento speciale di Luce');
+   const art=node('img');art.alt='Frammento speciale di Luce';art.src=new URL('../prismi/prisma-speciale.svg',base).href;fragment.append(art);
+   for(const [target,x,y] of [[stairs,stairsX,stairsY],[fragment,pedestalX,pedestalY]]){target.style.left=x+'%';target.style.top=y+'%';}
+   view.append(picture,stairs,fragment);layer.append(view);el.insertBefore(layer,title);
+   const resizeBelow=()=>{
+    const w=el.clientWidth,h=el.clientHeight,aw=picture.naturalWidth||800,ah=picture.naturalHeight||1200;
+    const scale=Math.max(w/aw,h/ah);view.style.width=aw*scale+'px';view.style.height=ah*scale+'px';
+    const full=aw*scale,crop=Math.max(0,(full-w)/2);view.style.left=(w/2+Math.min(crop,Math.max(0,w*.13-(full*stairsX/100-crop))))+'px';
+   };
+   const observer=new ResizeObserver(resizeBelow);observer.observe(el);
+   el.addEventListener('close',()=>observer.disconnect(),{once:true});
+   return el._cellar={layer,picture,stairs,fragment,resizeBelow};
   }
+  function fragmentCollected(){try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}}
+  function collectFragment(){
+   if(mode!=='underground'||fragmentCollected())return;
+   try{
+    localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');
+    const c=cellar();c.fragment.hidden=true;c.stairs.focus({preventScroll:true});ding('incastro');
+    toast('Frammento speciale di Luce raccolto.');
+   }catch{toast('Impossibile salvare il frammento. Riprova.');}
+  }
+  async function descend(){
+   if(!s.unlocked||mode!=='owner'||closing)return;
+   mode='descend';update();const c=cellar();
+   try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
+   if(closing)return;
+   const box=hatch.getBoundingClientRect(), wrap=world.getBoundingClientRect();
+   world.style.transformOrigin=(box.left+box.width/2-wrap.left)+'px '+(box.top+box.height/2-wrap.top)+'px';
+   el.dataset.cellarMotion='down';world.inert=true;footer.hidden=true;ding('pavimento');
+   timer=setTimeout(()=>{
+    if(closing)return;
+    c.fragment.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();delete el.dataset.cellarMotion;
+    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
+   },matchMedia('(prefers-reduced-motion: reduce)').matches?20:420);
+  }
+  function ascend(){
+   if(mode!=='underground'||closing)return;
+   const c=cellar();mode='ascend';el.dataset.cellarMotion='up';
+   timer=setTimeout(()=>{
+    if(closing)return;
+    delete el.dataset.cellar;delete el.dataset.cellarMotion;c.layer.hidden=true;world.inert=false;footer.hidden=false;
+    world.style.transformOrigin='';title.querySelector('h2').textContent='Sala delle Scelte';clearPanel();hatch.focus({preventScroll:true});
+   },matchMedia('(prefers-reduced-motion: reduce)').matches?20:280);
+  }
+
   function close(){
    if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
    el.close();el.remove();dialog=null;delete app.dataset.decisioniInterno;
    app.dispatchEvent(new Event('luce:presenza'));onClose?.();
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking')return;if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
+  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking'||mode==='descend'||mode==='ascend')return;if(mode==='underground'){ascend();return;}if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
   dialog=el;document.body.append(el);el.showModal();liberaHud=allineaHudStanza();measure.observe(el);resize();update();
   app.dataset.decisioniInterno='aperto';app.dispatchEvent(new Event('luce:presenza'));
   exit.focus({preventScroll:true});return true;

@@ -10,13 +10,13 @@ const chamberSpecs=Object.freeze([
  {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
  {id:'centro',label:'Sala centrale',index:0,prefix:''},
  {id:'destra',label:'Sala delle riserve della Centrale',index:1,prefix:'des-'},
- {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50,.285,.072]}},
+ {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50,.218,.072]}},
 ]);
 const geometry={
- piece:[.50,.835,.084],socket:[.50,.285,.092],seated:[.50,.285,.070],pit:[.50,.775,.535,.096],
+ piece:[.50,.835,.084],socket:[.50,.218,.092],seated:[.50,.218,.070],pit:[.50,.775,.535,.096],
  lift:[.50,.778,.33],chest:[.50,.757,.235],display:[.50,.58,.67],
 };
-const mapRoom=(s,n)=>n==='sala'?'./sala-prismi.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
+const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
 for(const room of chamberSpecs)for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
  const id=mapRoom(room,name);if(preload.has(id))continue;
@@ -101,18 +101,18 @@ function open(params={}){
    spec.index===-1?eco.market.prismiLuceClaimed('sinistra')&&ledger()?.claimed?.(spec.id)===true:
    ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
-  !ownFragment(spec.index)?'Serve un prisma di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
- const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto prisma dalla botola della Sala delle Scelte.':null;
+  !ownFragment(spec.index)?'Serve un frammento di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
+ const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
  if(session?.isConnected)return false;
- const el=label(create('dialog','f1-room'),'Camera dei Quattro Prismi');el.dataset.lucePrismi='';
- const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Prismi';
+ const el=label(create('dialog','f1-room'),'Camera dei Quattro Riflessi');el.dataset.lucePrismi='';
+ const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Riflessi';
  const selectedName=create('p','');heading.append(name,selectedName);el.append(heading);
  if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’anteprima':'Anteprima ricompense');
   change.textContent=preview?'Esci dall’anteprima':'Anteprima ricompense';
   change.onclick=()=>{if(el.dataset.lucePremio)return;el.dataset.lpSwitch='true';el.close();};el.append(change);}
  if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Anteprima ricompense · nessun premio accreditato';el.append(badge);}
 
- const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale dei prismi');
+ const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale degli specchi');
  const steps=chamberSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
  let liberaHud=()=>{};
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
@@ -150,17 +150,15 @@ function open(params={}){
   const reflector=create('div','lp-reflector'),inside=create('div','lp-through');
   const ghost=spec.index===2?raster(spec,'pacchetto','lp-ghost'):spec.index===0?img(publicArt('deck-backs/neutral_starter.png'),'lp-ghost'):raster(spec,'baule-chiuso','lp-ghost');
   reflector.append(inside,ghost);
-  for(const name of ['left','right']){
-    const leaf=create('div','lp-leaf lp-'+name);leaf.append(create('i','lp-sheen'));reflector.append(leaf);
-  }
-  frame.append(reflector);plate.append(frame);
+  const mirror=create('div','lp-mirror');mirror.append(create('i','lp-sheen'));frame.append(mirror);
+  frame.prepend(reflector);plate.append(frame);
   const crop=create('div','f1-lift-crop lp-prize-surface'),assembly=create('div','f1-assembly');
   const deck=create('div','f1-lift lp-platform');position(deck,g.lift);assembly.append(deck);crop.append(assembly);plate.append(crop);
   const chest=makeButton('f1-object f1-baule',spec.index===2?'Prendi il pacchetto da sette carte':spec.index===0?'Prendi la carta':'Apri il baule del riflesso');position(chest,g.chest);chest.disabled=true;
   chest.append(...(spec.index===2?[raster(spec,'pacchetto','f1-chiuso lp-raised-pack')]:spec.index===0?[img(publicArt('deck-backs/neutral_starter.png'),'f1-chiuso lp-raised-card')]:[raster(spec,'baule-chiuso','f1-chiuso'),raster(spec,'baule-aperto','f1-aperto')]));assembly.append(chest);
-  const seat=makeButton('f1-object f1-alloggio',spec.index===2?'Alloggio del prisma speciale a quattro punte':'Alloggio del prisma comune');position(seat,g.socket);
+  const seat=makeButton('f1-object f1-alloggio',spec.index===2?'Alloggio del frammento speciale a quattro punte':'Alloggio del frammento comune');position(seat,g.socket);
   seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
-  const piece=makeButton('f1-object f1-frammento',(spec.index===2?'Prisma speciale a quattro punte':'Prisma Luce comune')+'. Trascina fino all’alloggio o seleziona per collocarlo.');
+  const piece=makeButton('f1-object f1-frammento',(spec.index===2?'Frammento speciale a quattro punte':'Frammento di Luce comune')+'. Trascina fino all’alloggio o seleziona per collocarlo.');
   position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(!ownFragment(spec.index))piece.hidden=true;
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
@@ -168,18 +166,18 @@ function open(params={}){
   function set(val,text){state=val;world.dataset.fase=val;if(text&&active===spec.index)announcing(text);}
   function choose(on){
    armed=on;piece.setAttribute('aria-pressed',String(on));world.dataset.inMano=String(on);
-   if(active===spec.index)announcing(on?'Prisma selezionato. Tocca l’alloggio sulla parete.':'Porta il prisma nell’incavo dello specchio.');
+   if(active===spec.index)announcing(on?'Frammento selezionato. Tocca l’alloggio sulla parete.':'Porta il frammento nell’incavo dello specchio.');
   }
   function seatPiece(){
    if(state!=='inizio'||active!==spec.index)return;
    const reason=needs(spec);if(reason){announcing(reason);return;}
-   if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo prisma non è disponibile.');return;}
+   if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo frammento non è disponibile.');return;}
    unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
-   set('innesto','Il prisma Luce è nell’alloggio.');play(spec.index,'incastro');
+   set('innesto','Il frammento di Luce è nell’alloggio.');play(spec.index,'incastro');
    const scale=reduced?.52:1;
-   later(235*scale,()=>{set('scarica','Il premio si vede nel riflesso.');play(spec.index,'scarica');});
-   later(1120*scale,()=>{set('apertura','Lo specchio si apre in due.');play(spec.index,'pavimento');});
-   later(1900*scale,()=>{set('salita','Il premio avanza fuori dal riflesso.');play(spec.index,'pedana');});
+   later(235*scale,()=>{set('scarica','Lo specchio ruota.');play(spec.index,'scarica');});
+   later(795*scale,()=>{set('apertura','Lo specchio si è voltato.');play(spec.index,'pavimento');});
+   later(930*scale,()=>{set('salita','Il premio esce dallo specchio.');play(spec.index,'pedana');});
    later(2710*scale,()=>{set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.');chest.disabled=false;if(active===spec.index)chest.focus({preventScroll:true});});
   }
   const moveAt=e=>{const rect=plate.getBoundingClientRect();return {x:Math.min(.98,Math.max(.02,(e.clientX-rect.left)/rect.width)),y:Math.min(.98,Math.max(.02,(e.clientY-rect.top)/rect.height))};};
@@ -203,7 +201,7 @@ function open(params={}){
   piece.addEventListener('pointerup',e=>drop(e,false));
   for(const name of ['pointercancel','lostpointercapture'])piece.addEventListener(name,e=>drop(e,true));
   piece.addEventListener('click',e=>{if(state==='inizio'&&(e.detail===0||performance.now()>=blockClickUntil)){unlockSound();choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}});
-  seat.addEventListener('click',()=>{if(state==='inizio'){const clue=needs(spec);if(clue){announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il prisma di Luce.');piece.focus({preventScroll:true});}}});
+  seat.addEventListener('click',()=>{if(state==='inizio'){const clue=needs(spec);if(clue){announcing(clue);el.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=clue;plate.append(tip);later(4200,()=>tip.remove());return;}if(armed)seatPiece();else{announcing('Seleziona prima il frammento di Luce.');piece.focus({preventScroll:true});}}});
   let receiving=false;
   async function grant(){
    if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==2)||!wallet.lockOpen(spec.id))return null;
@@ -215,6 +213,7 @@ function open(params={}){
      mockClaims.add(spec.id);return result;
     }
     if(spec.index===1){const r=eco.market.creditLucePrismi('destra');onUpdate?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}
+    if(spec.index===2&&!ledger()?.claimed?.(spec.id))return {ok:false,reason:'legendary_pending'};
     const result=await ledger()?.claim(spec.id);
     if(!result?.ok)return {ok:false};
     if(spec.index===-1){const credit=eco.market.creditLucePrismi('sinistra');if(!credit?.ok)return{ok:false};onUpdate?.();return {...result,already:result.already&&credit.already,received:{...result.received,central:100}};}
@@ -272,8 +271,8 @@ function open(params={}){
     if(!n)continue;
     const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
     li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
-    if(kind==='resource')figure.append(img(new URL('../../fulmine/centrale/modulo-risorsa.webp',base).href,'f1-loot-icon'));
-    if(kind==='central')figure.append(img(new URL('../../fulmine/centrale/modulo-crediti.webp',base).href,'f1-loot-icon'));
+    if(kind==='resource')figure.append(img(new URL('../centrali/luce/modulo-energia-luce.webp',base).href,'f1-loot-icon'));
+    if(kind==='central')figure.append(img(new URL('../centrali/luce/modulo-crediti-luce.webp',base).href,'f1-loot-icon'));
     if(kind==='repair'){
      // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
      figure.innerHTML='<svg viewBox="-16 -13 26 26" aria-hidden="true"><defs><linearGradient id="f1-filo-metal" x2=".95" y2=".7"><stop stop-color="#835735"/><stop offset=".23" stop-color="#f8dda0"/><stop offset=".49" stop-color="#b48149"/><stop offset=".7" stop-color="#fff0b0"/><stop offset="1" stop-color="#795031"/></linearGradient><linearGradient id="f1-filo-glass" x2=".2" y2="1"><stop stop-color="#b5ecda"/><stop offset=".42" stop-color="#529f94"/><stop offset=".68" stop-color="#24686a"/><stop offset="1" stop-color="#123335"/></linearGradient></defs><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-5-3v-3z" fill="url(#f1-filo-metal)" stroke="#cead74" stroke-width=".55"/><path d="M-12-5v7m17-7v7M-9 10h11" fill="none" stroke="#553c29" stroke-width=".85"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="url(#f1-filo-glass)" stroke="#c9dbac" stroke-width=".66"/><path d="M-4-7v13m-4-8 4-2 4 2m-7 4 3 2 3-2" stroke="#daf6d5" stroke-width=".45" opacity=".72" fill="none"/></svg>';
@@ -282,7 +281,7 @@ function open(params={}){
     if(kind==='normal')figure.innerHTML='<svg aria-hidden="true" viewBox="0 0 26 26"><path d="m3 12 4-6 12-2 5 4-3 8-13 3-5-3z" fill="#926635"/><path d="m3 11 4-6 12-2 5 4-4 7-12 3z" fill="#e8bf71"/><path d="m7 10 2-3 9-2 3 2-2 4-10 3z" fill="#70522e"/><path d="m17 7-5 1-2 3 5-1" fill="none" stroke="#ffe3a1" stroke-width="1.7"/><path d="m7 18 13-3 3-5" fill="none" stroke="#f8d796"/></svg>';
     value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
    }
-   const note=create('p','f1-receipt-note');note.textContent=r.already?'Già riscattati':'Premi ricevuti';
+   const note=create('p','f1-receipt-note');note.textContent=preview?'Anteprima dei premi':r.already?'Già riscattati':'Premi ricevuti';
    display.append(stack,note,footer(r));plate.append(display);
   }
   function receiptCards(r){
@@ -309,6 +308,11 @@ function open(params={}){
     });
     mini.append(card);
    }
+   if(r.reserved){
+    const reserved=create('span','lp-reserved');reserved.textContent='Leggendaria riservata · '+r.reserved+' (non ancora giocabile)';
+    mini.append(reserved);
+   }
+   if(preview)caption.textContent=single?'Carta in anteprima':'Pacchetto in anteprima';
    plate.append(display);
   }
   function showReceipt(r){
@@ -372,6 +376,9 @@ function open(params={}){
   }
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
+   if(spec.index===2&&!preview&&!ledger()?.claimed?.(spec.id)){
+    announcing('Pacchetto non riscattabile: la Robot Attack leggendaria esclusiva è da integrare. Puoi provare l’apertura in anteprima.');return;
+   }
    unlockSound();chest.disabled=true;set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.');play(spec.index,'baule');
    later(reduced?160:560,()=>{set('aperto','Premio rivelato.');if(spec.index===2)revealFoil();else void receive();});
   });
@@ -408,7 +415,7 @@ function open(params={}){
   for(const {n,b} of arrows){const dest=rooms[active+n+1];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
   selectedName.textContent=rooms[active+1].spec.label;
   steps.forEach((item,i)=>{item.setAttribute('aria-current',i===active+1?'step':'false');});
-  announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il prisma nell’incavo.':''));
+  announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il frammento nell’incavo.':''));
  }
  for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
  canvas.addEventListener('pointerdown',e=>{

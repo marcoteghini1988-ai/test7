@@ -615,8 +615,8 @@
     },
     {
       "id": "locks",
-      "name": "Camera dei Quattro Prismi",
-      "description": "Quattro specchi custodiscono un premio ciascuno. Tre accettano lo stesso prisma, il quarto ha un incavo speciale.",
+      "name": "Camera dei Quattro Riflessi",
+      "description": "Quattro specchi custodiscono un premio ciascuno. Tre accettano lo stesso frammento di Luce, il quarto ha un incavo speciale.",
       "art": "art/forgia-luce-locks-ruin.webp",
       "restoredArt": "art/forgia-luce-locks-restored.webp",
       "x": 78.7931,
@@ -670,7 +670,7 @@
     {
       "id": "salvage",
       "name": "Sala delle Scelte",
-      "description": "Una custode, tre teche e una botola chiusa. Qui si trova il prisma speciale.",
+      "description": "Tre bauli, tre lettere e una botola chiusa. Qui si trova il frammento speciale di Luce.",
       "art": "art/forgia-luce-salvage-ruin.webp",
       "restoredArt": "art/forgia-luce-salvage-restored.webp",
       "x": 81.8966,
