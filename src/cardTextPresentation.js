@@ -1,3 +1,4 @@
+import {restyled111Fields} from './restyled111Fronts.js';
 import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
@@ -46,7 +47,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
- const illustrated=fullBleedFields(definition.id,locale);
+ const illustrated=restyled111Fields(definition.id,locale)??fullBleedFields(definition.id,locale);
  if(illustrated&&!(definition.counterMode&&hasCounter40Front(definition.id)))return illustrated;
  if(characters[definition.id]){
   const l=normalizeCardTextLocale(locale),d=characters[definition.id][l];

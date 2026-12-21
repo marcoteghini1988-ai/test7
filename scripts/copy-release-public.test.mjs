@@ -34,6 +34,8 @@ test('release preserves normal public assets and only the fixed Helios subscene'
   'campagna/mercati/ingresso.js':'market entry',
   'fulmine/art/nuvola.webp':'original Fulmine art',
   'assets/strategy-cards/strategy-01-text-base.jpg':'local SVG overlay template',
+  'assets/authored-collection/book-original.png':'preserved album artwork',
+  'assets/authored-collection/book-spread.webp':'runtime album texture',
   'assets/strategy-cards/strategy-01.jpg':'original pinned strategy art',
  })){
   const file=join(src,rel);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);
@@ -71,6 +73,11 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  await assert.rejects(readFile(join(lightOut,'assets/strategy-cards/strategy-01.jpg')), {code:'ENOENT'});
  await assert.rejects(readFile(join(lightOut,'campagna/citta/luce/art/piani/tetto.webp')), {code:'ENOENT'});
  await assert.rejects(readFile(join(lightOut,'campagna/mercati/panorami/fulmine.webp')), {code:'ENOENT'});
+ const albumSource='assets/authored-collection/book-original.png';
+ const albumArt='assets/authored-collection/book-spread.webp';
+ assert.deepEqual(await readFile(join(out,albumSource)),await readFile(join(src,albumSource)));
+ await assert.rejects(readFile(join(lightOut,albumSource)),{code:'ENOENT'});
+ assert.deepEqual(await readFile(join(lightOut,albumArt)),await readFile(join(src,albumArt)));
  const fronts='assets/fleet-weapon-fronts/full-bleed';
  assert.equal(await readFile(join(out,fronts,'sixth/remote.webp'),'utf8'),'six');
  assert.equal(await readFile(join(out,fronts,'eighth/remote.webp'),'utf8'),'eight');
