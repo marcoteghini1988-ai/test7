@@ -1,3 +1,4 @@
+import {systemCardPaused} from './fleetNext/newCardRegistry.js';
 import {FullBleedLocale} from './FullBleedCard.jsx';
 import {fullBleedArt,fullBleedFields} from './legendaryFronts.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
@@ -80,6 +81,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
  const motherOwned=shipOptions.find(s=>s.shipId===motherId)||shipOptions[0];
  const activeMother=approvedMotherId||motherOwned.shipId,motherLevel=motherOwned.level||1;
  const villageView=approvedCampaign?approvedVillageView(inventory):null;
+ const selectableSystems=NEXT_COMMON_CARDS.filter(c=>!systemCardPaused(c.id));
  const deckInfo=buildNextBaseDeck(inventory,activeMother,motherLevel,selectedDeck);
  const extraCards=[...NEXT_TEMP_WEAPON_IDS.map(card).filter(Boolean),...Object.values(GENERAL_CARDS),...Object.values(BOSS_CARDS)];
  function buyCommon(id){
@@ -158,7 +160,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
      {shipOptions.map(s=><option key={s.shipId} value={s.shipId}>{SHIP_CONFIGS[s.shipId]?.name||s.shipId} · L{s.level||1}</option>)}
     </select>
    </label>}
-   {deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa Macchina Madre o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
+   {deckInfo.discarded.some(systemCardPaused)?<p role='status' style={small}>Sabotaggio Generatore sospeso. Le copie restano tue. Completa il mazzo con altre carte. La prima modifica salverà il mazzo senza le carte sospese.</p>:deckInfo.discarded.length>0&&<p style={{...small,color:'#ffe19e'}}>Alcune carte non sono più disponibili per questa Macchina Madre o superano il limite. Il mazzo utilizzato sarà ridotto automaticamente.</p>}
    <h3 style={{fontSize:13}}>120 Carte Terreno elementali · 30 modelli e 4 rarità</h3>
    <p style={small}>Tre tipologie per elemento: offensivo, difensivo, equilibrato.
     Bonus continui per entrambe le flotte fino alla sostituzione del Terreno o al suo annullamento.
@@ -230,9 +232,9 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_ROBOT_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
    </div>
-   <h3 style={{fontSize:13}}>33 nuove carte dei sistemi e Collasso dei Due Campi</h3>
+   <h3 style={{fontSize:13}}>{selectableSystems.length} nuove carte dei sistemi e Collasso dei Due Campi</h3>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
-    {NEXT_COMMON_CARDS.map(genericCardTile)}
+    {selectableSystems.map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>Carte Strategia · {APPROVED_STRATEGY_CARDS.length} varianti numerate + {FUSION_SHIP_CARDS.length} Fusioni</h3>
    <p style={small}>33 funzioni numerate approvate (nomi provvisori).</p>

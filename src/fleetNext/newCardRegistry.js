@@ -11,6 +11,11 @@ const TYPES=Object.freeze(['Sabotaggio','Amplificazione']);
 
 const freezeCard=card=>Object.freeze({...card,effectSpec:Object.freeze(card.effectSpec)});
 
+// Temporary pause for new decks and acquisition only. Keep definitions for owned
+// copies, saved slots and battles already in progress.
+const pausedSystems=new Set(['sys-generator-minus-c','sys-generator-minus-r','sys-generator-minus-e','sys-generator-minus-l']);
+export const systemCardPaused=id=>pausedSystems.has(id)||typeof id==='string'&&id.startsWith('draft-')&&pausedSystems.has(id.slice(6));
+
 const systemCards=design.cards.map(c=>{
  const id='sys-'+c.systemId+'-'+(c.type==='Sabotaggio'?'minus':'plus')+'-'+
   ({Comune:'c',Rara:'r',Epica:'e',Leggendaria:'l'}[c.rarity]||'invalid');

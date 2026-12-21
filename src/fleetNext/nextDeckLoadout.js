@@ -7,7 +7,7 @@ import {characters,crew} from './launchCharacters.js';
 // La selezione è conservata separatamente dall'inventario schema 4.
 import {card,cardCopyLimit,eligibleExclusives} from './rules.js';
 import {ELEMENTAL_COUNTER_BY_ID,ALL_COUNTER_CARDS} from './counterElementalCards.js';
-import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
+import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS,systemCardPaused} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {ENERGY_CARDS,ENERGY_CARD_BY_ID,energyIdForRarity} from './energyCards.js';
 import {evolveCardByRarityWithDuplicates} from './rarityDuplicateEvolution.js';
@@ -65,6 +65,7 @@ export function readNextDeckSelection(storage=globalThis.localStorage){
  } catch{return null;}
 }
 export function canSelectNewGeneric(id){
+ if(systemCardPaused(id))return false;
  const def=card(id);
  return !!def&&!def.shipId&&def.playable!==false&&
   ((!!GUARDIAN_COMBO_BY_ID[id]&&!GUARDIAN_COMBO_BY_ID[id].balancePending||Object.hasOwn(ELEMENTAL_COUNTER_BY_ID,id)||Object.hasOwn(APPROVED_STRATEGY_BY_ID,id)||Object.hasOwn(NEXT_COMMON_CARD_BY_ID,id)||
@@ -107,6 +108,7 @@ export function saveNextDeckSelection(inventory,shipId,level,ids,storage=globalT
  }catch(e){return {ok:false,reason:e?.message||'Impossibile salvare il mazzo'};}
 }
 export function buyNextCommonCard(inventory,id){
+ if(systemCardPaused(id))return {ok:false,reason:'Carta temporaneamente sospesa'};
  if(FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id])return {ok:false,reason:'Acquisizione Fusione ancora da definire'};
  const def=crew[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
  if(!def)return {ok:false,reason:'Carta non acquistabile'};
@@ -212,6 +214,7 @@ export function selectApprovedDeckSlot(inventory,slot,now=Date.now()){
 export function approvedBattleDeck(inventory,now=Date.now()){
  const view=approvedVillageView(inventory,now),deck=view.activeDeck;
  if(!Array.isArray(deck)||deck.length!==NEXT_DECK_LIMIT)return {ok:false,reason:'Completa il mazzo selezionato con 40 carte'};
+ if(deck.some(systemCardPaused))return {ok:false,reason:'Sabotaggio Generatore sospeso. Sostituisci le carte sospese in Assetto prima del duello.'};
  const result=saveApprovedDeckSlot(inventory,view.village.activeDeckSlot,deck,now);
  return result.ok?{ok:true,deck:[...deck],slot:view.village.activeDeckSlot}:result;
 }

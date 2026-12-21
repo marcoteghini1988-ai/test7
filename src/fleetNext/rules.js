@@ -11,7 +11,7 @@ import generalData from './catalogGeneral.json' with {type:'json'};
 import {getCardTextLocale} from '../cardTextLocale.js';
 import {ELEMENTAL_COUNTER_BY_ID} from './counterElementalCards.js';
 export {ELEMENTAL_COUNTER_BY_ID,ELEMENTAL_COUNTER_CARDS,ALL_COUNTER_CARDS} from './counterElementalCards.js';
-import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS} from './newCardRegistry.js';
+import {NEXT_COMMON_CARD_BY_ID,NEXT_COMMON_CARDS,systemCardPaused} from './newCardRegistry.js';
 import {APPROVED_STRATEGY_BY_ID,APPROVED_STRATEGY_CARDS} from './strategyCards.js';
 import {DISMANTLE_BY_ID,DISMANTLE_CARDS} from './dismantleCards.js';
 import {FUSION_DENIAL_TRAP_BY_ID} from './fusionDenialTrap.js';
@@ -250,7 +250,7 @@ export function eligibleExclusives(shipId,level){
 }
 export function effectiveDeck(baseDeck,shipId,level,{independentSupports=false}={}){
  // Vecchi mazzi salvati o chiamanti diretti non possono reinserire l'archivio.
- const base=Array.isArray(baseDeck)?baseDeck.filter(id=>!card(id)?.archiveOnly):[];
+ const base=Array.isArray(baseDeck)?baseDeck.filter(id=>!systemCardPaused(id)&&!card(id)?.archiveOnly):[];
  // Il mazzo non pesca effetti nuovi che non esistono ancora nel motore.
  // Le tre vecchie Fusioni sono state sostituite con carte tattiche eseguibili.
  // Le sole carte prog-fusion-* restano fuori dal mazzo ufficiale.

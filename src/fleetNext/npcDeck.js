@@ -10,7 +10,7 @@ import {card,cardCopyLimit,cardRole} from './rules.js';
 import {nextGenericCapacity} from './nextDeckLoadout.js';
 import {ALL_WEAPON_CARDS} from './weaponRarityEvolutions.js';
 import {ENERGY_CARD_BY_ID,energyIdForRarity} from './energyCards.js';
-import {NEXT_COMMON_CARDS} from './newCardRegistry.js';
+import {NEXT_COMMON_CARDS,systemCardPaused} from './newCardRegistry.js';
 import {ELEMENTAL_TERRAIN_CARDS} from './elementalTerrainCards.js';
 import {activeFleetElements} from './elementalAffinities.js';
 import {SHIP_RARITIES} from './shipRarity.js';
@@ -58,7 +58,7 @@ export function buildCampaignNpcDeck(shipId,level,rarity,seed=1){
   SHIP_RARITIES.slice(0,index+1).reverse().flatMap(tier=>
    Array(4).fill(energyIdForRarity(element,tier))
   )).filter(id=>Object.hasOwn(ENERGY_CARD_BY_ID,id));
- const systemPool=NEXT_COMMON_CARDS.filter(c=>c.rarita===rarity&&
+ const systemPool=NEXT_COMMON_CARDS.filter(c=>!systemCardPaused(c.id)&&c.rarita===rarity&&
   c.effectSpec?.type==='systemModifier'&&
   ['weapons','command','bridge','generator'].includes(c.effectSpec.system))
   .sort((a,b)=>a.id.localeCompare(b.id)).map(c=>c.id);
