@@ -7,7 +7,7 @@
   ['.fc-room','.fc-return','.fc-title'],['.fd-room','.fd-exit','.fd-title'],['.lsc-room','.lsc-exit','.lsc-title'],
   ['.f1-room','.f1-return','.lp-heading'],['#ispezione','[data-citta-room-back]','[data-citta-room-title]']
  ];
- const marketStyle=new URL('comune.css',document.currentScript.src).href, usedMarket=new WeakSet(), marketRooms=new Map();
+ const marketStyle=new URL('comune.css',document.currentScript.src).href, marketWatched=new WeakSet(), marketRooms=new Map();
  let queued=0;
  function pos(room,base=window){
   let y=room.getBoundingClientRect().top;
@@ -19,33 +19,38 @@
    w=w.parent;
   }}catch{}return 0;
  }
- function market(frame){
-  if(!(frame instanceof HTMLIFrameElement)||usedMarket.has(frame))return;
-  try{
-   const url=new URL(frame.src,location.href);
-   if(url.origin!==location.origin||!url.searchParams.has('mercatoTerritorio'))return;
-   const doc=frame.contentDocument,w=frame.contentWindow;
-   if(!doc||!w||doc.URL==='about:blank')return;
-   usedMarket.add(frame);
-   const style=doc.createElement('link');style.rel='stylesheet';style.href=marketStyle;doc.head.append(style);
-   let observer;
-   function attach(){
-    const shell=doc.querySelector('.territory-market-shell');
-    const back=shell?.querySelector(':scope > .approved-village-panel-head > button.territory-market-back');
-    if(!back)return;
+ function watchMarket(frame){
+  if(!(frame instanceof HTMLIFrameElement)||marketWatched.has(frame))return;
+  let url;
+  try{url=new URL(frame.src,location.href);}catch{return;}
+  if(url.origin!==location.origin||!url.searchParams.has('mercatoTerritorio'))return;
+  marketWatched.add(frame);
+  let timer=0,attempt=0;
+  function attach(){
+   if(!frame.isConnected||attempt++>=110){clearInterval(timer);frame.removeEventListener('load',attach);return;}
+   try{
+    const doc=frame.contentDocument,w=frame.contentWindow;
+    const shell=doc?.querySelector('.territory-market-shell');
+    const back=shell?.querySelector('.approved-village-panel-head > button.territory-market-back');
+    if(!shell||!back||!doc||!w)return;
+    if(!doc.head.querySelector('link[data-citta-market-css]')){
+     const style=doc.createElement('link');style.rel='stylesheet';style.href=marketStyle;style.dataset.cittaMarketCss='';doc.head.append(style);
+    }
     shell.dataset.cittaUniforme='';shell.dataset.cittaMarket='';
     back.dataset.cittaRoomBack='';
-    const title=doc.createElement('h2');title.dataset.cittaRoomTitle='';title.textContent=frame.title||shell.getAttribute('aria-label')||'Mercato';
-    shell.insertBefore(title,shell.firstChild);marketRooms.set(frame,{shell,w});
-    observer.disconnect();schedule();
-   }
-   observer=new MutationObserver(attach);observer.observe(doc.body,{subtree:true,childList:true});
-   const stop=()=>observer.disconnect();frame.addEventListener('load',stop,{once:true});w.setTimeout(stop,18000);attach();
-  }catch{}
+    let title=shell.querySelector(':scope > [data-citta-room-title]');
+    if(!title){title=doc.createElement('h2');title.dataset.cittaRoomTitle='';shell.prepend(title);}
+    title.textContent=frame.title?.trim()||shell.getAttribute('aria-label')||'Mercato';
+    marketRooms.set(frame,{shell,w});schedule();clearInterval(timer);frame.removeEventListener('load',attach);
+   }catch{}
+  }
+  // The collaudo bootstrap redirects to gioco.html before React mounts.
+  // Wait for that screen rather than treating the first iframe load as final.
+  frame.addEventListener('load',attach);timer=setInterval(attach,220);attach();
  }
- document.addEventListener('load',e=>market(e.target),true);
  function refresh(){
   queued=0;
+  document.querySelectorAll('iframe[src*=mercatoTerritorio]').forEach(watchMarket);
   for(const [frame,{shell,w}] of marketRooms){if(frame.isConnected&&shell.isConnected){const y=pos(shell,w)+'px';if(shell.style.getPropertyValue('--citta-interior-hud')!==y)shell.style.setProperty('--citta-interior-hud',y);}else marketRooms.delete(frame);}
   for(const [roomSel,backSel,titleSel] of layouts)for(const room of document.querySelectorAll(roomSel)){
    if(room.matches('dialog:not([open]),[hidden]'))continue;
