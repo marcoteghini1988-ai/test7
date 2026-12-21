@@ -12,6 +12,7 @@ const one=(source,oldText,newText,label=oldText)=>{
 await mkdir(room,{recursive:true});
 const extra=await readFile(join(here,'scelte.css'),'utf8');
 const below=await readFile(join(here,'sotterraneo.js'),'utf8'), belowCSS=await readFile(join(here,'sotterraneo.css'),'utf8');
+const frames=await readFile(join(here,'fotogrammi.css'),'utf8');
 const geometry=JSON.parse(await readFile(join(here,'posizioni.json'),'utf8'));
 let s=await readFile(join(ful,'scene.js'),'utf8'), style=await readFile(join(ful,'scene.css'),'utf8');
 s=s.replaceAll('Stanza delle decisioni','Sala delle Scelte')
@@ -58,7 +59,7 @@ s=one(s,"if(mode==='depositing'||mode==='unlocking')return;","if(mode==='deposit
 s=one(s,"hatchMark.textContent=s.unlocked?'Botola aperta':'';","hatchMark.textContent=s.unlocked?'Scendi':'';");
 s=one(s,"s.unlocked?'Botola aperta':'Lucchetto della botola'","s.unlocked?'Scendi dalla botola':'Lucchetto della botola'");
 s=s.replaceAll('fd-','lsc-');
-style=(style+'\n'+extra+'\n'+belowCSS).replaceAll('fd-','lsc-');
+style=(style+'\n'+extra+'\n'+belowCSS+'\n'+frames).replaceAll('fd-','lsc-');
 let t=await readFile(R('campagna','territorio.js'),'utf8');
 t=one(t," function inspect(it){",` function inspect(it){`);
 t=one(t,"   if(it.role==='production'&&window.CampagnaCentrale?.open({",`   if(slug==='luce'&&it.id==='salvage'&&window.LuceScelte){
@@ -83,7 +84,7 @@ const salvage=cfg.landmarks.find(x=>x.id==='salvage');if(!salvage)throw Error('C
 salvage.name='Sala delle Scelte';salvage.description='Tre bauli, tre lettere e una botola chiusa. Qui si trova il frammento speciale di Luce.';
 await Promise.all([
  writeFile(join(room,'scene.js'),s),writeFile(join(room,'scene.css'),style),copyFile(join(here,'stanza.webp'),join(room,'stanza.webp')),copyFile(join(here,'sotterraneo.webp'),join(room,'sotterraneo.webp')),
- copyFile(join(here,'soglia-scavata.webp'),join(room,'soglia-scavata.webp')),
+ ...['imbocco.webp','lastra.webp'].map(file=>copyFile(join(here,file),join(room,file))),
  writeFile(R('campagna','territorio.js'),t),writeFile(ti,html),writeFile(cc,JSON.stringify(cfg,null,2)+'\n')
 ]);
 console.log('Collaudo Luce: Sala delle Scelte installata.');
