@@ -1,9 +1,9 @@
 /* Acqua, infrastrutture portuali. Il piede comune resta sotto la facciata.
-   Il 79% centrale della tavola costituisce il pulsante. */
+   Il 72% centrale della tavola costituisce il pulsante. */
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
   &::before, &::after {content:none!important}
   & .edificio-foto {
-    top:auto; bottom:0; left:calc(-10.5% / .79); width:calc(100% / .79);
+    top:auto; bottom:0; left:calc(-14% / .72); width:calc(100% / .72);
     height:96%; object-fit:fill; transform-origin:center 96%; filter:none;
   }
   &:not([aria-pressed=true]) .edificio-foto {filter:none!important}
@@ -19,11 +19,17 @@
  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
 }
 #app[data-citta="acqua"] #stage [data-piano-moto] {pointer-events:none}
-#app[data-citta="acqua"] #stage[data-sembra-largo=true] [data-piano-moto] {
-  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
-}
 .laguna-parte {position:absolute;pointer-events:none;display:block;user-select:none}
-.alveo {mask-size:100% 100%;overflow:hidden}
-.laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 91%,transparent)}
-.laguna-ruota.posteriore {filter:brightness(.55)}
-.laguna-disco {transform-origin:0 0}
+.alveo {mask-image:var(--letto);mask-size:100% 100%;overflow:hidden}
+#stage[data-sembra-largo=true] .alveo {
+  mask-image:var(--letto),linear-gradient(90deg,transparent,#000 15%);
+  mask-composite:intersect;
+}
+.laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 76%,transparent 84%)}
+.laguna-ruota {max-width:none;will-change:transform}
+.laguna-scia {overflow:hidden;mask-image:radial-gradient(ellipse,#000 30%,transparent 72%)}
+.alveo::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#c9dfef77 21%,transparent 28%,#03121e80 33%,transparent 39%,
+    #17293733 47%,transparent 59%,#03121e44 68%,transparent 74%,#071b2880 81%,transparent 95%);
+}

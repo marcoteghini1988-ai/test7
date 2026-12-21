@@ -18,12 +18,12 @@ export function mount({app,stage,baseURL,plane,getCentralLevel}){
     el.alt='';el.draggable=false;el.src=url(name);
     return el;
   }
-  // La maschera resta ancorata alle rocce. Si muovono solo le increspature
-  // della corrente sotto i massi e le fondazioni, senza ridisegno JS.
-  const bed=place(under,'div',0,0,30,100,'alveo');
-  bed.style.maskImage='url("'+url('alveo')+'")';
+  art(under,'fondazioni',0,0,100,100);
+  // La maschera segue entrambe le rive ed esclude massi, piloni e scalo.
+  const bed=place(under,'div',0,0,100/3,100,'alveo');
+  bed.style.setProperty('--letto','url("'+url('alveo')+'")');
   const current=[],rotations=[];
-  const speed=30; // pixel al secondo sulla tavola 900x1200
+  const speed=36; // pixel al secondo sulla tavola 900x1200
   const period=1000*225/speed;
   function animate(group,node,frames,duration,delay=0){
     const animation=node.animate(frames,{duration,delay,iterations:Infinity});
@@ -32,48 +32,50 @@ export function mount({app,stage,baseURL,plane,getCentralLevel}){
   }
   // Il bordo iniziale e finale della texture combaciano. La distanza
   // percorsa è sempre esattamente una ripetizione in pixel CSS interi.
-  const sheets=[.72,.16].map((opacity,i)=>{
-    const node=place(bed,'div',0,0,100,null,'corrente');
-    node.style.backgroundImage='url("'+url('corrente')+'")';
-    node.style.opacity=opacity;
-    node.style.backgroundPosition=i?'right top':'left top';
-    animate(current,node,[{transform:'translateY(-1px)'},{transform:'translateY(0px)'}],period*(1+i*.38));
-    return node;
-  });
+  const stream=place(bed,'div',0,0,100,null,'corrente');
+  stream.style.backgroundImage='url("'+url('corrente')+'")';
+  animate(current,stream,[],period);
+  const flow=current[0];
   function fitRiver(){
     if(!bed.offsetHeight)return;
-    sheets.forEach((node,i)=>{
-      const tile=Math.round(bed.offsetHeight*225/1200*(1+i*.21));
-      node.style.height='calc(100% + '+tile+'px)';
-      node.style.backgroundSize=(i?145:100)+'% '+tile+'px';
-      current[i].effect.setKeyframes([{transform:'translate3d(0,-'+tile+'px,0)'},{transform:'translate3d(0,0,0)'}]);
-    });
+    const tile=Math.round(bed.offsetHeight*225/1200);
+    stream.style.height='calc(100% + '+tile+'px)';
+    stream.style.backgroundSize='100% '+tile+'px';
+    flow.effect.setKeyframes([
+      {transform:'translate3d(0,-'+tile+'px,0)'},
+      {transform:'translate3d(0,0,0)'}
+    ]);
   }
-  art(under,'fondazioni',0,0,100,100);
-  // Centro asse (88,389), battente a quota 431. La proiezione
-  // avviene sul genitore: le pale ruotano in un quadrato anche sul Fold.
-  const rotor=place(above,'div',3,26.75,14,9.17,'laguna-rotore');
-  const disks=[];
-  for(const offset of [12,0]){
-    const face=place(rotor,'div',0,0,84,null,'laguna-disco');
-    face.style.aspectRatio='1';
-    const wheel=art(face,'ruota',0,0,100,100,'laguna-ruota'+(offset?' posteriore':''));
-    disks.push({face,offset});
-    animate(rotations,wheel,[{transform:'rotate(0turn)'},{transform:'rotate(-1turn)'}],1000*2*Math.PI*53/speed);
+  // Asse (84,405). La proiezione ortografica è calcolata sul modello 3D:
+  // 36 campioni di un passo fra due pale identiche, dodici passi per giro.
+  const rotor=place(above,'div',15/9,336/12,138/9,138/12,'laguna-rotore');
+  art(rotor,'shaft',0,0,100,100);
+  const wheel=art(rotor,'pale',0,0,3600,100,'laguna-ruota');
+  art(rotor,'axle',0,0,100,100);
+  // Il bordo inferiore avanza a valle insieme alla corrente.
+  const pitch=1000*2*Math.PI*55/(12*speed);
+  const turn=wheel.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-100%,0,0)'}],
+    {duration:pitch,easing:'steps(36,end)',iterations:Infinity});
+  turn.pause();
+  rotations.push(turn);
+  // Ogni fotogramma della striscia occupa un numero intero di pixel CSS.
+  const resize=new ResizeObserver(()=>{
+    fitRiver();
+    rotor.style.width=Math.round(bed.offsetWidth*.46)+'px';
+  });
+  resize.observe(bed);fitRiver();
+
+  // Due scie a valle del punto d'immersione. Le creste scorrono entro
+  // una maschera locale, indipendentemente dal restauro della macchina.
+  for(const [x,y,w,delay] of [[45,433,58,-420],[76,435,62,0]]){
+    const wake=place(above,'div',x/9,y/12,w/9,2.5,'laguna-scia');
+    const foam=art(wake,'schiuma',0,0,100,80);
+    animate(current,foam,[
+      {transform:'translateY(-35%)',opacity:0},
+      {transform:'translateY(-12%)',opacity:1,offset:.32},
+      {transform:'translateY(50%)',opacity:0}
+    ],900,delay);
   }
-  function project(){
-    const k=rotor.offsetHeight/110;
-    for(const {face,offset} of disks){
-      const scale=k*106/face.offsetWidth;
-      if(!Number.isFinite(scale))continue;
-      face.style.transform='matrix(.64,'+(.39*scale)+',0,'+scale+','+
-        ((27+offset)*rotor.offsetWidth/126)+','+(-5.67*k)+')';
-    }
-  }
-  const resize=new ResizeObserver(()=>{project();fitRiver()});
-  resize.observe(rotor);project();fitRiver();
-  const foam=art(above,'schiuma',4.3,34.65,12.4,2.35);
-  animate(current,foam,[{transform:'scale(.94,.8)'},{transform:'scale(1.06,1.13)'},{transform:'scale(.94,.8)'}],1400);
   const machine=stage.querySelector('[data-edificio="production"]');
   let paused=true;
   function sync(){
