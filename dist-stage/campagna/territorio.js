@@ -562,7 +562,7 @@
    if(it.role==='shop'&&(restored.has(it.id)||officinaStage?.staged)){
      if(!ponte?.active){say('Per usare lo Shop, entra nel territorio dalla mappa del gioco.');return;}
      if(!window.openCampaignMarket){failure('invalid');return;}
-     window.openCampaignMarket({city:slug,eco,onClose:()=>choose('building',it.id,true,false)});
+     window.openCampaignMarket({city:slug,eco,label:CityJade.name(slug,it.id,it.name),onClose:()=>choose('building',it.id,true,false)});
      return;
    }
    room=it;arenaPreview=false;app.dataset.scena='ispezione';app.dataset.interno=it.id;
@@ -646,7 +646,12 @@
        text(body,(it.description?it.description+' ':'')+'Restaurare questo edificio sblocca le operazioni di prova.');
      }
    }
-   insActions.append(button('Torna al villaggio',returnFromRoom,{alt:true,control:'torna'}));
+   const back=button('Torna al villaggio',returnFromRoom,{alt:true,control:'torna'});
+   if(window.__eclissiStageStorage===true&&window.parent!==window){
+    const top=inspection.querySelector('.eclissi-city-room-head')||inspection.appendChild(Object.assign(document.createElement('header'),{className:'eclissi-city-room-head'}));
+    const head=document.createElement('strong');head.dataset.cittaRoomTitle='';head.textContent=CityJade.name(slug,it.id,it.name);
+    back.dataset.cittaRoomBack='';back.setAttribute('aria-label','Torna al villaggio');back.innerHTML="<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4\"/></svg>";top.replaceChildren(back,head);
+   }else insActions.append(back);
    refreshEconomy(now);
    if(focusHeading)title.focus({preventScroll:true});
  }

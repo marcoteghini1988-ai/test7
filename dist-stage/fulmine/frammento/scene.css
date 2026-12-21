@@ -200,3 +200,28 @@ dialog.f1-room{position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;
  top:max(calc(var(--stanza-bordo-hud, 0px) + 7px), calc(env(safe-area-inset-top, 0px) + 7px))!important; bottom:auto!important;
  left:max(9px,env(safe-area-inset-left,0px))!important;
 }
+
+/* Same elemental collectible scale in both reserve chests. Alpha coverage is
+   corrected separately for the distinct art; never stretch the silhouettes. */
+dialog.f1-room .f1-world[data-sala=destra] .f1-loot{
+ --risorsa-altezza:clamp(72px,22vw,106px);
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(8px,2.4cqw,20px);
+}
+dialog.f1-room .f1-world[data-sala=destra] .f1-item[data-kind]:is([data-kind=central],[data-kind=resource]) .f1-loot-art{
+ position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;
+}
+dialog.f1-room .f1-world[data-sala=destra] .f1-item[data-kind] .f1-loot-art .f1-loot-icon{
+ position:absolute;inset:auto auto 0 50%;display:block;
+ width:auto;height:calc(var(--risorsa-altezza) * 1.013);
+ max-width:none;transform:translateX(-50%);object-fit:contain;object-position:center bottom;
+}
+dialog.f1-room[data-luce-prismi] .f1-world[data-sala=destra] .f1-item[data-kind] .f1-loot-art .f1-loot-icon{
+ height:calc(var(--risorsa-altezza) * 1.058);
+}
+dialog.f1-room .f1-world[data-sala=destra] .f1-item .f1-amount,dialog.f1-room .f1-world[data-sala=destra] .f1-item .f1-loot-caption{
+ position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;
+}
+dialog.f1-room:has(.f1-world[data-sala=destra]:not([inert]) .f1-resources) .f1-stage,
+dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources),
+dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow:clip}

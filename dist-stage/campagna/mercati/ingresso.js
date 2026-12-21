@@ -2,10 +2,10 @@
  'use strict';
  const towns=new Set(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
  let active;
- window.openCampaignMarket=({city,eco,onClose=()=>{}})=>{
+ window.openCampaignMarket=({city,eco,label,onClose=()=>{}})=>{
   if(active||!towns.has(city)||!eco?.market||typeof HTMLDialogElement==='undefined')return false;
   const from=document.activeElement, dialog=document.createElement('dialog'), frame=document.createElement('iframe');
-  dialog.setAttribute('aria-label','Mercato del territorio');frame.title='Mercato del territorio';
+  dialog.setAttribute('aria-label','Mercato del territorio');frame.title=label|| (city==='fulmine'?'Mercato di Voltèra':'Mercato del territorio');
   Object.assign(dialog.style,{position:'fixed',inset:'0',width:'100%',height:'100%',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0',border:'0',background:'#0a1018'});
   Object.assign(frame.style,{width:'100%',height:'100%',display:'block',border:'0'});
   const src=new URL('../../',document.currentScript?.src||scriptUrl);
