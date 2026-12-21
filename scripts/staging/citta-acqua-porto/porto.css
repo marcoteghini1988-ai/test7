@@ -1,19 +1,70 @@
-/* Acqua, infrastrutture portuali: raccordi nella tavola di terra, non sui pulsanti. */
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="shop"],[data-edificio="salvage"])::after {
-  content:none;
-}
+/* Acqua, infrastrutture portuali. Le misure sono riferite alle aree di
+   tocco originali. La stessa tavola alpha fornisce due livelli registrati.
+   Un piccolo sormonto lungo la soglia evita fessure durante il rilievo. */
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
-  --piedi-x:56%;--piedi-y:3%;--piedi-w:93%;--piedi-h:11%;--pietra-ombra:rgba(11,28,21,.58);
+  --base:url("./citta/acqua/raccordi/porto/salvage-rovina.webp");
+  --dx:3%; --dy:18%; --larghezza:88%; --altezza:96%;
+  --taglio:0 69%, 65% 74%, 100% 58%;
+  --perno:72%; --piedi-x:47%; --piedi-y:10%; --piedi-w:93%; --piedi-h:28%;
+  --pietra-ombra:rgba(4,23,25,.85);
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
-  --piedi-x:52%;--piedi-y:0%;--piedi-w:98%;--piedi-h:12%;
+  --base:url("./citta/acqua/raccordi/porto/landmark-rovina.webp");
+  --dx:-4%; --dy:0%; --larghezza:91%; --altezza:98%;
+  --taglio:0 82%, 45% 86%, 100% 81%;
+  --perno:86%; --piedi-x:43%; --piedi-y:-2%; --piedi-w:98%; --piedi-h:19%;
 }
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"]) .edificio-foto {
-  object-position:center bottom;transform-origin:50% 95%;transition:transform 220ms ease, filter 220ms ease;
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
+  --base:url("./citta/acqua/raccordi/porto/shop-rovina.webp");
+  --dx:4%; --dy:4%; --larghezza:89%; --altezza:87%;
+  --taglio:0 87%, 15% 92%, 100% 82%;
+  --perno:90%; --piedi-y:4%; --piedi-h:19%;
 }
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"])[aria-pressed=true] .edificio-foto {
-  transform:translateY(-5%) scale(1.075);filter:brightness(1.055) saturate(.98) drop-shadow(0 3px 4px #11201bd0);
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/salvage-restauro.webp"]) {
+  --base:url("./citta/acqua/raccordi/porto/salvage-restauro.webp");
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/landmark-restauro.webp"]) {
+  --base:url("./citta/acqua/raccordi/porto/landmark-restauro.webp");
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/shop-restauro.webp"]) {
+  --base:url("./citta/acqua/raccordi/porto/shop-restauro.webp");
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"]) {
+  &::after, & .edificio-foto {
+    position:absolute; left:var(--dx); bottom:var(--dy); top:auto;
+    width:var(--larghezza); height:var(--altezza); pointer-events:none;
+  }
+  &::after {
+    content:""; display:block; z-index:-1;
+    background:var(--base) center/100% 100% no-repeat;
+    transform:none; filter:drop-shadow(0 3px 2px #091c1c96);
+    clip-path:polygon(var(--taglio),100% 100%,0 100%);
+  }
+  & .edificio-foto {
+    object-fit:fill; transform-origin:50% var(--perno);
+    clip-path:polygon(0 0,var(--taglio),100% 0);
+    transition:transform 220ms ease, filter 220ms ease;
+  }
+  &[aria-pressed=true] .edificio-foto {
+    transform:translateY(1.8%) scale(1.045,1.10); filter:brightness(1.09);
+  }
 }
 @media(prefers-reduced-motion:reduce){
  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
+}
+/* La vecchia animazione di risacca campiona la scala rimossa. Conservare
+   tutti gli altri tratti animati, compresa la cascata presso la ruota. */
+#app[data-citta="acqua"][data-scena="citta"] #stage canvas[width="126"][height="103"][style*="left: 0%;"] {
+  visibility:hidden;
+}
+@media (max-aspect-ratio: 3/5) {
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
+    --altezza:79%; --dy:24%; --piedi-y:16%;
+  }
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
+    --altezza:81%;
+  }
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
+    --altezza:73%;
+  }
 }
