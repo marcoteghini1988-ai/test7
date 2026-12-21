@@ -194,6 +194,16 @@
  .lsc-room .lsc-world,.lsc-room .lsc-cellar{animation-duration:1ms!important}
  .lsc-hatch[data-state=open]::after{animation:none}
 }
+/* The room-wide accessible button minimum must not stretch the illustrated
+   mouth. Keep a separate transparent touch target, expanding upwards only. */
+.lsc-room .lsc-world button.lsc-hatch{
+ min-height:0!important;min-width:0!important;
+}
+.lsc-hatch>.lsc-hatch-hit{
+ position:absolute;z-index:4;inset:auto 0 0;display:block;
+ min-height:44px;height:100%;min-width:44px;
+ background:transparent;pointer-events:auto;
+}
 
 @keyframes lsc-cerniera-fotogrammi {
  0.00000%{background-position:0.00000% 0.00000%}

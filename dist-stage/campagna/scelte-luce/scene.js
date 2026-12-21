@@ -62,6 +62,7 @@ async function open({onClose,onError}={}){
    return {b,label};
   });
   const hatch=pos(button('',showLock,'lsc-hatch'),[625,657,282,76]);
+  const hatchHit=node('span','lsc-hatch-hit');hatchHit.setAttribute('aria-hidden','true');hatch.append(hatchHit);
   const hatchMark=node('span','lsc-hatch-mark');hatch.append(hatchMark);
   const mounted=makeLock('lsc-mounted-lock');
   hatch.append(mounted);
