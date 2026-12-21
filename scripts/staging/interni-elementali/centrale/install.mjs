@@ -63,6 +63,8 @@ export async function install(root){
  }
  await mkdir(join(city,'centrali'),{recursive:true});
  for(const name of ['depositi-territori.js','depositi-territori.css'])await copyFile(join(here,name),join(city,'centrali',name));
+ await mkdir(join(city,'centrali','arte'),{recursive:true});
+ for(const name of ['acqua-crediti.webp','acqua-energia.webp','acqua-crediti-verticale.webp','acqua-energia-verticale.webp','acqua-flusso.webp'])await copyFile(join(here,'arte',name),join(city,'centrali','arte',name));
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  if(!process.argv[2])throw new Error('Uso: install.mjs <dist-stage>');
