@@ -25,7 +25,7 @@ export function mount({app,stage,baseURL,plane,getCentralLevel}){
   const rotations=[];
   const speed=54;
   // Passaggio già calcolato nel sistema di coordinate dell'alveo.
-  // Solo i 300×972 pixel della gola, nessun disegno JS per fotogramma.
+  // Solo i 240×778 pixel della gola, nessun disegno JS per fotogramma.
   const film=place(bed,'video',0,19,100,81,'corrente');
   film.muted=true;
   film.loop=film.playsInline=true;

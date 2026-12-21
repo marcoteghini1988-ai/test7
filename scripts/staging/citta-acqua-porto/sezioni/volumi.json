@@ -568,15 +568,15 @@
     }
   },
   "landmark": {
-    "w": 639,
-    "h": 363,
+    "w": 768,
+    "h": 512,
     "states": {
       "1": [
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0,
           "src": "art/strati/landmark-restauro-suolo.webp",
           "ground": true
@@ -584,32 +584,32 @@
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.05,
           "src": "art/strati/landmark-restauro-sala.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.25,
           "src": "art/strati/landmark-restauro-muri.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.64,
           "src": "art/strati/landmark-restauro-portico.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 1,
           "src": "art/strati/landmark-restauro-copertura.webp"
         }
@@ -618,8 +618,8 @@
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0,
           "src": "art/strati/landmark-rovina-suolo.webp",
           "ground": true
@@ -627,32 +627,32 @@
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.05,
           "src": "art/strati/landmark-rovina-sala.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.25,
           "src": "art/strati/landmark-rovina-muri.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 0.64,
           "src": "art/strati/landmark-rovina-portico.webp"
         },
         {
           "x": 0,
           "y": 0,
-          "w": 639,
-          "h": 363,
+          "w": 768,
+          "h": 512,
           "z": 1,
           "src": "art/strati/landmark-rovina-copertura.webp"
         }
