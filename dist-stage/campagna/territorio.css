@@ -408,6 +408,24 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
   }
 }
 
+/* Il pianerottolo si prolunga fino al sentiero. Il comando non cambia. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
+  & :is(.volume,.edificio-foto) {
+    left:-33%; width:162%; height:134%; bottom:-13%;
+  }
+  & .volume-corpo, & .volume-corpo img {transform-origin:42% 73%}
+  &[aria-pressed=true] .volume-corpo {transform:scale(1.009,1.032)}
+  &[aria-pressed=true] .volume-corpo img {
+    transform:translateY(calc(-.43% * var(--quota)));
+    filter:none
+  }
+}
+@media(max-aspect-ratio:3/5){
+ #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] :is(.volume,.edificio-foto) {
+    height:111%;bottom:-11%
+ }
+}
+
 /* Metallo: fonderia di valle. Il terreno non segue il rilievo dell’edificio. */
 #app[data-citta="metallo"][data-scena="citta"] #strutture .edificio {
  --ombra-larga:82%; --ombra-profonda:13%;
