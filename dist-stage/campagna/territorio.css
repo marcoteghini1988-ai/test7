@@ -339,3 +339,23 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
   --soglia-x:50%; --soglia-w:100%;
 }
+
+/* Acqua, infrastrutture portuali: raccordi nella tavola di terra, non sui pulsanti. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="shop"],[data-edificio="salvage"])::after {
+  content:none;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
+  --piedi-x:56%;--piedi-y:3%;--piedi-w:93%;--piedi-h:11%;--pietra-ombra:rgba(11,28,21,.58);
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
+  --piedi-x:52%;--piedi-y:0%;--piedi-w:98%;--piedi-h:12%;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"]) .edificio-foto {
+  object-position:center bottom;transform-origin:50% 95%;transition:transform 220ms ease, filter 220ms ease;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"])[aria-pressed=true] .edificio-foto {
+  transform:translateY(-5%) scale(1.075);filter:brightness(1.055) saturate(.98) drop-shadow(0 3px 4px #11201bd0);
+}
+@media(prefers-reduced-motion:reduce){
+ #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
+}
