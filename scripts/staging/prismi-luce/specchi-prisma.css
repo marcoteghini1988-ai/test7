@@ -64,3 +64,17 @@ dialog.f1-room[data-luce-prismi] button.f1-return{position:absolute;top:calc(var
 [data-luce-prismi] .f1-loot .f1-item{gap:4px;grid-template-rows:auto auto auto}
 [data-luce-prismi] .f1-loot .f1-amount,[data-luce-prismi] .f1-loot-caption{position:relative;z-index:1}
 [data-luce-prismi] .f1-card[data-girata=false] .f1-card-caption{display:none!important}
+/* Positional touch feedback and independent controls for the training route. */
+[data-luce-prismi] .f1-world{transform:translateX(calc((var(--position) - var(--selected))*100% + var(--lp-offset,0px)))}
+[data-luce-prismi][data-lp-sliding] .f1-world{transition:none}
+[data-luce-prismi] .lp-direct{position:absolute;z-index:13;top:calc(var(--stanza-bordo-hud, env(safe-area-inset-top,0px)) + 58px);left:max(8px,env(safe-area-inset-left));padding:5px 8px;min-height:44px;border-radius:20px;touch-action:manipulation;cursor:pointer;background:#142b36eb;border:1px solid #ecd7a08a;color:#fff4d9;font:650 clamp(10px,2.7vw,13px) system-ui;box-shadow:0 2px 6px #10202877}
+[data-luce-prismi] .lp-preview{min-height:44px}
+[data-luce-prismi] .lp-preview-note{top:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
+[data-luce-prismi] .f1-alloggio,[data-luce-prismi] .f1-frammento:not([disabled]){min-width:52px;min-height:52px;display:grid;place-items:center}
+[data-luce-prismi] .f1-alloggio img,[data-luce-prismi] .f1-frammento img{width:var(--w);min-width:72%;max-width:100%}
+[data-luce-prismi] .f1-world:is([data-drag=true],[data-in-mano=true])[data-fase=inizio] .f1-alloggio::after{content:'';position:absolute;inset:-4px;border:1px solid #fff2aa9e;border-radius:30%;box-shadow:0 0 14px #ffe6a884;pointer-events:none}
+[data-luce-prismi] .f1-world[data-vicino=true][data-fase=inizio] .f1-alloggio::after{box-shadow:0 0 18px 4px #ffe779cc}
+[data-luce-prismi] .f1-unbox footer{width:min(380px,100vw);left:50%;transform:translateX(-50%)}
+[data-luce-prismi] .f1-card-grid:has(>.f1-card:nth-child(7)){grid-template-columns:repeat(8,minmax(0,1fr));gap:5px 3px}
+[data-luce-prismi] .f1-card-grid:has(>.f1-card:nth-child(7))>.f1-card{grid-column:span 2}
+[data-luce-prismi] .f1-card-grid:has(>.f1-card:nth-child(7))>.f1-card:nth-child(5){grid-column:2 / span 2}

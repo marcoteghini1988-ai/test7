@@ -25,3 +25,14 @@
 @keyframes fd-cellar-arrive{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes fd-cellar-return{from{opacity:1}to{opacity:0;transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.fd-room .fd-world,.fd-room .fd-cellar,.fd-hatch[data-state=open]::after{animation-duration:1ms!important}}
+.fd-hatch[data-state=open]::before{
+ clip-path:none;background:transparent url('./soglia-scale.svg') center/100% 100% no-repeat;box-shadow:none;
+ animation:fd-stairwell-lights .58s cubic-bezier(.25,.68,.26,1) both;
+}
+.fd-hatch[data-state=open] .fd-hatch-mark{
+ position:absolute;top:auto;bottom:1%;left:58%;transform:translateX(-50%);font-size:clamp(9px,1.8vw,12px);
+ line-height:1;text-shadow:0 1px 2px #4e3220,0 0 3px #4e3220;color:#ffedc8;
+}
+@keyframes fd-stairwell-lights{from{opacity:.13;filter:brightness(.7)}to{opacity:1;filter:none}}
+@keyframes fd-descend-hatch{to{transform:scale(4.2);filter:brightness(.52) sepia(.12)}}
+@media(prefers-reduced-motion:reduce){.fd-hatch[data-state=open]::before{animation:none}}

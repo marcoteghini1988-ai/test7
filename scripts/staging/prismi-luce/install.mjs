@@ -1,3 +1,4 @@
+import {easyGestures} from './gesti.mjs';
 import {readFile,writeFile,mkdir,copyFile,access} from 'node:fs/promises';
 import {resolve,join,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -7,6 +8,7 @@ if(process.env.ECLISSI_STAGE_ONLY!=='1'||basename(root)!=='dist-staging')throw E
 const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Quattro Prismi: aggancio non univoco: '+a.slice(0,120));return s.replace(a,()=>b);};
 const out=join(root,'campagna/prismi');
 await mkdir(out,{recursive:true});
+await copyFile(join(here,'solstizio-carta.webp'),join(out,'solstizio-carta.webp'));
 for(const room of ['sinistra','centro','destra','quarta'])await copyFile(join(here,'riflessi-'+room+'.webp'),join(out,'riflessi-'+room+'.webp'));
 const common='M50 8 82 26 82 67 50 91 18 67 18 26Z',rare='M50 3 62 32 91 20 80 46 99 53 73 60 77 87 56 74 50 97 40 77 16 87 25 61 2 50 29 42 17 20 38 31Z';
 const lightColors=[['#eefcf8','#5dd5da','#1a657b','#c4fffb'],['#fff6ce','#f7a94d','#944722','#ffffc4']];
@@ -71,7 +73,12 @@ scene=one(scene,"  receiving=true;\n   try{if(spec.index===1){const r=claimFourt
     if(preview){
      const result=await ledger()?.preview?.(spec.id);
      if(!result?.ok)return {ok:false};
-     mockClaims.add(spec.id);return result;
+     mockClaims.add(spec.id);
+     if(spec.index===2&&result.reserved){
+      const draft={id:'weapon100-radiant-10',name:result.reserved+' · bozza',rarity:'Leggendaria',path:ref('solstizio-carta.webp')};
+      return {...result,reserved:null,received:{...result.received,cards:[...result.received.cards,draft]}};
+     }
+     return result;
     }
     if(spec.index===1){const r=eco.market.creditLucePrismi('destra');onUpdate?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}
     const result=await ledger()?.claim(spec.id);
@@ -121,7 +128,7 @@ scene=one(scene,"   plate.append(display);\n  }\n  function showReceipt",`   if(
   }
   function showReceipt`);
 scene=one(scene,"note.textContent=r.already?'Già riscattati':'Premi ricevuti';","note.textContent=preview?'Anteprima dei premi':r.already?'Già riscattati':'Premi ricevuti';");
-await writeFile(join(out,'scene.js'),scene);
+await writeFile(join(out,'scene.js'),easyGestures(scene));
 
 const css=await readFile(join(root,'fulmine/frammento/scene.css'),'utf8');
 const overlay=await readFile(join(here,'specchi-prisma.css'),'utf8');
@@ -148,8 +155,8 @@ city=one(city,' function inspect(it){',` let earnedLuceStars={};
  });
  function inspect(it){
    if(slug==='luce'&&arenaStage()&&it.id==='locks'&&window.LuceQuattroPrismi){
-     const openPrismi=(preview=false)=>{
-       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,switchPreview:openPrismi,
+     const openPrismi=(preview=false,startIndex=0)=>{
+       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,startIndex,switchPreview:openPrismi,
           onUpdate:()=>{refreshEconomy();updateMarkers();},
           onClose:()=>{sceneToMap();choose('building',it.id,true,false);}};
        if(!window.LuceQuattroPrismi.open(opts))return false;
