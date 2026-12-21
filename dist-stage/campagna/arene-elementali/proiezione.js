@@ -12,8 +12,15 @@ const shapes=[[[65,188],[255,144],[455,188],[455,454],[65,454]],
 const waterOutline=[[65,137],[455,137],[455,216],[427,216],[427,451],[86,451],[86,212],[65,212]];
 function doors(image,p){
  return shapes.map((shape,i)=>{
-  const d=c(520,480);d.save();d.beginPath();(p.boss===3?waterOutline:shape).forEach(([x,y],j)=>j?d.lineTo(x,y):d.moveTo(x,y));d.closePath();d.clip();
-  cut(d,image,p.gate,[65,134,390,320]);
+  const d=c(520,480);d.save();d.beginPath();
+  if(p.doors){ // Keep the illustrated arch and its two stone feet, not the rectangular source crop.
+   d.moveTo(72,455);d.lineTo(72,415);d.lineTo(84,415);d.lineTo(84,263);
+   d.bezierCurveTo(84,183,162,136,260,134);
+   d.bezierCurveTo(357,136,436,183,436,263);
+   d.lineTo(436,415);d.lineTo(448,415);d.lineTo(448,455);
+  }else (p.boss===3?waterOutline:shape).forEach(([x,y],j)=>j?d.lineTo(x,y):d.moveTo(x,y));
+  d.closePath();d.clip();
+  cut(d,image,p.doors?.[i]??p.gate,[65,134,390,320]);
   // Local material on the short jamb and a recessed gate medallion. The Roman
   // numerals live on that geometry and differentiate the three physical gates.
   d.lineWidth=1;d.strokeStyle=p.trim+'6e';d.stroke();

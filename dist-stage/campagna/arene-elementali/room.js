@@ -7,7 +7,8 @@ const wrap=(n,len)=>((n%len)+len)%len,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
 const panorami={
  acqua:{image:'acqua-ambulacro.webp',doors:[[.09,.508,.102,.168],[.50,.457,.128,.168],[.909,.507,.103,.168]]}
 };
-const supported=new Set(Object.keys(panorami));
+const illustrated={"terra":{"image":"terra-ambulacro.webp","doors":[[0.1,0.41550000000000004,0.114,0.231],[0.443,0.42650000000000005,0.114,0.217],[0.7885,0.41550000000000004,0.113,0.231]],"seats":[0.246,0.511,0.085,0.121],"rail":[0.535,0.349,0.1,0.039],"track":[0.118,0.846,0.16,0.125],"landscape":[0.3,0.02,0.37,0.277],"intro":"terra-soglia.webp"},"vento":{"image":"vento-ambulacro.webp","doors":[[0.0835,0.34850000000000003,0.145,0.341],[0.4255,0.37450000000000006,0.147,0.315],[0.7685,0.35450000000000004,0.147,0.339]],"seats":[0.254,0.52,0.14,0.154],"rail":[0.589,0.352,0.148,0.037],"track":[0.696,0.859,0.16,0.125],"landscape":[0.055,0.019,0.37,0.25],"intro":"vento-soglia.webp"},"ghiaccio":{"image":"ghiaccio-ambulacro.webp","doors":[[0.0695,0.42700000000000005,0.113,0.248],[0.49700000000000005,0.44900000000000007,0.112,0.214],[0.8165,0.41800000000000004,0.117,0.248]],"seats":[0.263,0.548,0.105,0.107],"rail":[0.36,0.462,0.045,0.036],"track":[0.685,0.851,0.14,0.12],"landscape":[0.525,0.022,0.28,0.33],"intro":"ghiaccio-soglia.webp"},"fuoco":{"image":"fuoco-ambulacro.webp","doors":[[0.06350000000000001,0.272,0.151,0.426],[0.429,0.2975,0.144,0.401],[0.7875,0.281,0.145,0.408]],"seats":[0.261,0.471,0.065,0.207],"rail":[0.297,0.431,0.135,0.042],"track":[0.19,0.842,0.18,0.13],"landscape":[0.526,0.043,0.224,0.227],"intro":"fuoco-soglia.webp"},"ombra":{"image":"ombra-ambulacro.webp","doors":[[0.1,0.43299999999999994,0.128,0.288],[0.4415,0.44749999999999995,0.117,0.263],[0.7729999999999999,0.42899999999999994,0.13,0.286]],"seats":[0.231,0.543,0.097,0.171],"rail":[0.249,0.408,0.075,0.037],"track":[0.668,0.852,0.155,0.13],"landscape":[0.052,0.019,0.25,0.255],"intro":"ombra-soglia.webp"},"metallo":{"image":"metallo-ambulacro.webp","doors":[[0.09,0.42199999999999993,0.126,0.284],[0.4435,0.44349999999999995,0.113,0.259],[0.7805,0.41800000000000004,0.129,0.288]],"seats":[0.227,0.516,0.081,0.167],"rail":[0.273,0.462,0.072,0.028],"track":[0.568,0.849,0.182,0.128],"landscape":[0.032,0.024,0.299,0.281],"intro":"metallo-soglia.webp"}};
+const supported=new Set([...Object.keys(panorami),...Object.keys(illustrated)]);
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);a.className=cls||'';if(txt)a.textContent=txt;return a;};
 const btn=(cls,label,txt)=>{const b=node('button',cls,txt);b.type='button';b.setAttribute('aria-label',label);return b;};
 const art=(img,path)=>{img.crossOrigin='anonymous';img.src=path;return img.decode();};
@@ -35,8 +36,8 @@ function open(o){
  const work=new AbortController(),{signal}=work;
  dialog=el;
  const viewport=node('div','fa-panorama'),sky=node('div','fa-sky'),staticView=node('img','aea-art'),canvas=node('canvas','fa-orbit'),figures=node('canvas','aea-models');
- const authored=panorami[o.slug];
- staticView.alt='';staticView.draggable=false;staticView.src=authored?new URL(authored.image,base).href:o.interior;figures.hidden=true;
+ const authored=panorami[o.slug], illustratedOrbit=illustrated[o.slug];
+ staticView.alt='';staticView.draggable=false;staticView.src=authored||illustratedOrbit?new URL(authored?.image??illustratedOrbit.intro,base).href:o.interior;figures.hidden=true;
  canvas.hidden=true;sky.hidden=true;viewport.tabIndex=0;
  viewport.append(sky,staticView,canvas,figures);el.append(viewport);
  const header=node('header','fa-sign');header.append(node('h2','',o.title));el.append(header);
@@ -96,9 +97,11 @@ function open(o){
   if(authored||orbitLoading||!profile||signal.aborted)return;
   orbitLoading=true;
   const image=node('img');
-  Promise.all([art(image,o.restoredInterior||o.interior),import(new URL('proiezione.js',base).href)]).then(([,m])=>{
+  const background=illustratedOrbit?new URL(illustratedOrbit.image,base).href:o.restoredInterior||o.interior;
+  Promise.all([art(image,background),import(new URL('proiezione.js',base).href)]).then(([,m])=>{
    if(signal.aborted)return;
-   orbit=m.localOrbit(canvas,sky,image,profile,pct=>{if(phase()==='aperta')hitbox(door,pct);});
+   const optics=illustratedOrbit?{...profile,...illustratedOrbit}:profile;
+   orbit=m.localOrbit(canvas,sky,image,optics,pct=>{if(phase()==='aperta')hitbox(door,pct);});
    refresh();resize();
   }).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
  }
@@ -155,6 +158,18 @@ function open(o){
   paint(start);
  }
  exit.onclick=close;boss.onclick=advance;next.onclick=advance;enter.onclick=go;door.onclick=go;
+ // Touch activation must survive a preceding drag; keyboard/mouse retain native click.
+ if(illustratedOrbit)for(const [target,action] of [[boss,advance],[door,go]]){
+  let press=null,lastTouch=-Infinity;
+  target.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')press={id:e.pointerId,x:e.clientX,y:e.clientY};},{signal});
+  target.addEventListener('pointercancel',()=>{press=null;},{signal});
+  target.addEventListener('pointerup',e=>{
+   const d=press;press=null;
+   if(e.pointerType!=='touch'||!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||target.disabled||target.hidden)return;
+   lastTouch=performance.now();action();
+  },{signal});
+  target.onclick=e=>{if(e.detail!==0&&performance.now()-lastTouch<550)return;action();};
+ }
  el.addEventListener('cancel',e=>{e.preventDefault();if(line<0)close();},{signal});
  el.addEventListener('keydown',e=>{if(line>=0||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();if(phase()!=='aperta')block();else slide(direction+(e.key==='ArrowRight'?1:-1));},{signal});
  viewport.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:position};viewport.setPointerCapture?.(e.pointerId);},{signal});
