@@ -1,0 +1,64 @@
+:root body dialog.rimessa-acqua{--rai-hud:0px;--rai-progress:0;--rai-camera:26%;--rai-shadow:0;position:fixed;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;overflow:hidden;isolation:isolate;color:#fff4db;background:#13272b;text-align:left}
+.rimessa-acqua [hidden]{display:none!important}.rimessa-acqua::backdrop{background:#102329}
+.rai-viewport{position:absolute;inset:0;overflow:hidden;container-type:size}
+.rai-world{position:absolute;inset:0 auto 0 0;width:max(100cqw,200cqh);height:100%;isolation:isolate;transform:translateX(clamp(calc(100cqw - 100%),calc(50cqw - var(--rai-camera)),0px));will-change:transform}
+.rai-mural,.rai-caustics,.rai-tide{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.rai-ombra-viaggio{position:absolute;inset:0;pointer-events:none;opacity:var(--rai-shadow);background:radial-gradient(ellipse,#09141915 28%,#061219 96%);z-index:3}
+.rai-caustics{z-index:1;mix-blend-mode:screen;opacity:.33;background:center/cover url(./arte/caustiche.webp);mask-image:radial-gradient(ellipse 29% 56% at 79% 59%,#000,transparent 80%);animation:rai-luce-acqua 5s ease-in-out infinite alternate}
+.rai-tide{z-index:1;opacity:.24;mix-blend-mode:screen;background:repeating-linear-gradient(5deg,transparent 0 8px,#a9faff57 11px,transparent 17px 27px);mask-image:radial-gradient(ellipse 35% 23% at 65% 88%,#000 38%,transparent 84%);animation:rai-luce-acqua 4s ease-in-out infinite alternate}
+@keyframes rai-luce-acqua{0%{transform:translateX(-1%) scaleY(.97);opacity:.2}100%{transform:translateX(1%) scaleY(1.02);opacity:.43}}
+.rai-header{position:absolute;z-index:10;inset:max(calc(var(--rai-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:46px;display:grid;place-items:center;pointer-events:none}
+.rai-header h2{color:#fff4df;text-align:center;margin:0 49px;font:700 clamp(1.02rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .rai-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.rai-pontile-lock,.rai-chest,.rai-barca,.rai-frammento{position:absolute;display:block;padding:0!important;appearance:none;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-width:44px;min-height:44px;cursor:pointer}
+.rai-pontile-lock:focus-visible,.rai-chest:focus-visible,.rai-barca:focus-visible,.rai-frammento:focus-visible{outline:2px solid #fff4bc;outline-offset:3px}
+.rai-pontile-lock:disabled,.rai-chest:disabled,.rai-barca:disabled,.rai-frammento:disabled{opacity:1!important;pointer-events:none}
+.rai-chest img,.rai-pontile-lock img,.rai-barca img,.rai-premi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px #080f139f);pointer-events:none}
+.rai-pontile-lock{left:18.2%;top:62%;width:3.6%;height:9.4%;z-index:6;transform:rotate(-11deg)}
+ .rai-chest{z-index:3;width:5.0%;height:9%;top:57%}
+.rai-chest[data-chest="0"]{left:5.9%;top:59.5%}.rai-chest[data-chest="1"]{left:10.1%;top:57.5%}.rai-chest[data-chest="2"]{left:14.25%;top:56%}
+.rai-chest .rai-chest-open,.rai-chest[data-aperto=true] .rai-chest-closed{display:none}.rai-chest[data-aperto=true] .rai-chest-open{display:block}
+.rai-letter{position:absolute;left:52%;top:53%;transform:translate(-50%,-50%);color:#e2fff9;font:750 clamp(.8rem,2.1vmin,1.25rem)/1 Georgia;text-shadow:0 1px 3px black,0 0 8px #2ce3ff}
+.rai-chain{position:absolute;z-index:4;left:18%;top:68.5%;width:7.5%;height:4%;transform:rotate(18deg);transform-origin:left center;pointer-events:none;background:left 48%/20% 85% repeat-x radial-gradient(ellipse at center,transparent 34%,#9f916a 41%,#433322 55%,transparent 63%);filter:drop-shadow(0 3px 3px #070d10)}
+.rimessa-acqua[data-blocco=aperto] .rai-chain{transform:translateY(30%) rotate(9deg) scaleX(.55);opacity:.68}
+.rimessa-acqua[data-sgancio] .rai-chain{animation:rai-cade .8s cubic-bezier(.36,.02,.57,1.18) both}
+@keyframes rai-cade{from{transform:rotate(13deg)}50%{transform:translateY(66%) rotate(43deg) scaleX(.75)}to{transform:translateY(30%) rotate(9deg) scaleX(.55);opacity:.68}}
+.rai-barca{z-index:5;left:var(--rai-boat-x,27%);top:var(--rai-boat-y,75%);width:9.6%;height:17.2%;transform:translate(-50%,-70%) scale(var(--rai-boat-scale,1));will-change:left,top}
+.rai-barca img{transform-origin:50% 70%;animation:rai-bob 2.5s ease-in-out infinite alternate}
+.rimessa-acqua[data-direzione=indietro][data-luogo=viaggio] .rai-barca img{scale:-1 1}
+@keyframes rai-bob{to{transform:translateY(3%) rotate(1.6deg)}}
+.rai-frammento{width:3.7%;height:7.2%;left:84.35%;top:38.2%;z-index:5;filter:drop-shadow(0 0 8px #5fe7ed)}
+.rai-frammento svg{width:100%;height:100%;pointer-events:none;animation:rai-gemma 2.75s ease-in-out infinite alternate}
+@keyframes rai-gemma{to{filter:brightness(1.2) drop-shadow(0 0 7px #307cba)}}
+.rai-premi{z-index:2;position:absolute;left:88.5%;top:50.4%;width:8.8%;height:8.8%;display:flex;pointer-events:none}.rai-premi img{width:50%}
+.rai-pontile-ui,.rai-cue{position:absolute;z-index:7;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px;margin:0;text-align:center;font:700 clamp(.87rem,2.4vw,1.05rem)/1.2 system-ui;color:#fff3d4;text-shadow:0 2px 5px black,0 0 8px #000}
+.rai-cue{pointer-events:none}.rimessa-acqua:has(.rai-pontile-ui:not([hidden])) .rai-cue{bottom:max(73px,calc(env(safe-area-inset-bottom) + 58px))}
+.rai-panel{z-index:9;position:absolute!important;inset:auto auto max(15px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:auto;max-height:calc(100% - 140px);padding:11px 15px 14px;border:1px solid #bd9f66;border-radius:12px;background:#172a38f5;color:#fff4db;box-shadow:0 8px 26px #000a}
+.rai-panel h3{margin:0 0 .45rem;font-family:Georgia}.rai-panel p{margin:0 0 .45rem;font:500 .92rem/1.35 system-ui}
+.rai-panel .rai-footnote{font-size:.77rem;color:#c4d6db}
+.rimessa-acqua .rai-action,.rimessa-acqua .rai-step{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.rai-panel .rai-action{margin:.23rem .35rem 0 0}.rimessa-acqua .rai-quiet{background:#253843}.rai-panel .rai-recovered{color:#b4eaf3;letter-spacing:.03em}
+.rai-lock-face{position:relative;width:min(78%,270px);aspect-ratio:.86;margin:0 auto;overflow:hidden}
+.rai-lock-face>img{width:100%;height:100%;object-fit:fill;pointer-events:none}
+.rai-lock-bank{position:absolute;inset:48% 13% 11%;display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
+.rai-lock-col{min-width:0;display:grid;grid-template-rows:28px 1fr 28px;overflow:hidden}.rimessa-acqua .rai-step{min-height:28px;line-height:1;padding:0}
+.rai-wheel{color:#f5dc9c;font:750 .9rem/1.1 Georgia;text-align:center;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#1b140e,#89643d,#1b140e);border:1px solid #dcaf72}
+.rai-wheel-strip{height:100%;display:grid;align-content:space-evenly}.rai-wheel-strip .rai-edge{opacity:.42;font-size:.73rem}
+.rai-wheel-strip .rai-center{background:#151312b3;padding:1px 3px;font-size:1rem}
+.rai-panel .rai-error{color:#ffb99a}.rai-error:empty{display:none}
+.rai-gem-preview{width:min(135px,30%);margin:0 auto 4px;filter:drop-shadow(0 0 11px #43bdd0)}
+@media(prefers-reduced-motion:reduce){.rimessa-acqua *{animation:none!important}}
+
+.rai-lock-art,.rai-lock-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.rai-lock-art .rai-shackle{transform-origin:37% 41%}
+.rimessa-acqua[data-sgancio] .rai-pontile-lock .rai-shackle{animation:rai-scatto .8s cubic-bezier(.16,.76,.35,1) both}
+.rimessa-acqua[data-sgancio] .rai-pontile-lock .rai-lockbody{animation:rai-pesa .8s ease-in both}
+@keyframes rai-scatto{28%{transform:translateY(-21%) rotate(-24deg)}to{transform:translate(40%,63%) rotate(54deg)}}
+@keyframes rai-pesa{to{transform:translate(40%,65%) rotate(-25deg);opacity:.5}}
+.rai-barca:before{content:'';position:absolute;left:8%;right:5%;top:62%;height:46%;background:radial-gradient(ellipse,#0e273b73,transparent 71%);filter:blur(4px);pointer-events:none}
+.rimessa-acqua[data-luogo=viaggio] .rai-barca:after{content:'';position:absolute;top:66%;left:-24%;width:62%;height:24%;background:radial-gradient(ellipse,#c3f6ffd4 0%,#6ee9f49c 22%,transparent 72%);transform-origin:95% center;mix-blend-mode:screen;pointer-events:none;animation:rai-scia .75s ease-out infinite}
+.rimessa-acqua[data-luogo=viaggio][data-direzione=indietro] .rai-barca:after{left:auto;right:-24%;transform-origin:5% center}
+@keyframes rai-scia{to{transform:scaleX(1.33);opacity:0}}
+
+.rai-frammento:before{content:"";position:absolute;left:15%;right:15%;top:91%;height:10%;background:radial-gradient(ellipse,#06214ac4,transparent 71%);pointer-events:none}
+.rai-frammento svg{position:relative;}
