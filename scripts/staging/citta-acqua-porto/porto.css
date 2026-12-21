@@ -10,11 +10,9 @@
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
   --base:url("./citta/acqua/raccordi/porto/landmark-rovina.webp");
-  /* Estende il pulsante fino alla scala, conservando il margine destro. */
-  left:78.95%; width:32.7%;
-  --dx:0%; --dy:5%; --larghezza:87.7%; --altezza:61%;
+  --dx:0%; --dy:0%; --larghezza:100%; --altezza:88%;
   --taglio:0 81%, 31% 84%, 81% 87%, 100% 55%;
-  --perno:86%; --piedi-x:43%; --piedi-y:1%; --piedi-w:94%; --piedi-h:16%;
+  --perno:86%; --piedi-x:50%; --piedi-y:-3%; --piedi-w:104%; --piedi-h:16%;
 }
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
   --base:url("./citta/acqua/raccordi/porto/shop-rovina.webp");
@@ -31,7 +29,7 @@
 #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/shop-restauro.webp"]) {
   --base:url("./citta/acqua/raccordi/porto/shop-restauro.webp");
 }
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/porto/"]) {
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="landmark"],[data-edificio="shop"],[data-edificio="salvage"]) {
   &::after, & .edificio-foto {
     position:absolute; left:var(--dx); bottom:var(--dy); top:auto;
     width:var(--larghezza); height:var(--altezza); pointer-events:none;
@@ -54,24 +52,42 @@
 @media(prefers-reduced-motion:reduce){
  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
 }
-/* La vecchia animazione di risacca campiona la scala rimossa. Conservare
-   tutti gli altri tratti animati, compresa la cascata presso la ruota. */
-#app[data-citta="acqua"][data-scena="citta"] #stage canvas[width="126"][height="103"][style*="left: 0%;"] {
-  visibility:hidden;
-}
-@media (max-aspect-ratio: 3/5) {
-  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
-    --altezza:79%; --dy:24%; --piedi-y:16%;
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
+  &:is([data-edificio="production"],[data-edificio="arena"],[data-edificio="locks"],[data-edificio="workshop"]) .edificio-foto {
+    object-fit:fill; transform-origin:center bottom;
+    top:auto; bottom:0; height:88%;
+    filter:drop-shadow(1px 2px 1px #18181099);
   }
-  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
-    --altezza:42%;
-  }
-  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
-    --altezza:51%;
+  &[data-edificio="production"] .edificio-foto {left:19%; width:81%; height:77%}
+  &[data-edificio="arena"] .edificio-foto {height:76%}
+  &[data-edificio="locks"]::after {content:none}
+  &:is([data-edificio="production"],[data-edificio="arena"],[data-edificio="locks"],[data-edificio="workshop"])[aria-pressed=true] .edificio-foto {
+    transform:scale(1.045,1.09);filter:drop-shadow(1px 3px 2px #181810aa) brightness(1.12)
   }
 }
-
-/* La vegetazione della vecchia piazzola attraversava vetrina e soglia. */
-#app[data-citta="acqua"][data-scena="citta"] #occlusione-primo-piano {
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 61%,39% 61%,39% 52%,0 52%);
+@media (max-aspect-ratio:3/5) {
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
+    &[data-edificio="salvage"] {--altezza:79%; --dy:24%; --piedi-y:16%}
+    &[data-edificio="landmark"] {--altezza:60%}
+    &[data-edificio="shop"] {--altezza:51%}
+    &[data-edificio="arena"] .edificio-foto {height:57%}
+    &[data-edificio="production"] .edificio-foto {height:58%}
+    &[data-edificio="workshop"] .edificio-foto {height:61%}
+    &[data-edificio="locks"] .edificio-foto {height:68%}
+  }
 }
+#app[data-citta="acqua"] #stage [data-piano-moto] {pointer-events:none}
+#app[data-citta="acqua"] #stage[data-sembra-largo=true] [data-piano-moto] {
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.laguna-parte {position:absolute;pointer-events:none;display:block;user-select:none}
+.laguna-appoggio {filter:drop-shadow(1px 3px 2px #03202bc4)}
+.laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 95%,transparent)}
+.laguna-ruota {transform-origin:50% 50%}
+.laguna-ruota.posteriore {filter:brightness(.54)}
+.laguna-battello {filter:drop-shadow(0 2px 1px #062e3c)}
+/* Quota fissa del pelo libero. Le pale girano in un quadrato anche
+   quando cambia il rapporto fra larghezza e altezza della tavola. */
+.laguna-rotore {bottom:57.1%;aspect-ratio:1.325}
+.laguna-ruota {aspect-ratio:1}
+.laguna-mozzo {clip-path:circle(10.5% at 50% 50%)}
