@@ -137,7 +137,7 @@ function Face({id,full=false,eager=false,cover=false}){
  const lang=React.useContext(CardLanguage),uid=React.useId();
  const [index,change]=useState(0),[loaded,show]=useState(''),[engraved,print]=useState('');
  const official=albumFront(id,lang);
- const illustrated=!cover&&fullBleedArt(id);
+ const illustrated=!cover&&fullBleedArt(id,lang);
  const paths=[...new Set([illustrated,official,cardFacePath(id)].filter(Boolean))];
  const src=paths[index],base=!cover&&src===official&&hasCardTextLayer(id);
  const layer=base?cardTextSvgContents(id,lang,uid):'';

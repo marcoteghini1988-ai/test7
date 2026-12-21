@@ -134,10 +134,14 @@ const pairs={
  "fusion-pair-c03-r01":["C03", "R01"],
  "fusion-pair-c03-r02":["C03", "R02"]
 };
-export const hasFusion40=id=>Object.hasOwn(pairs,id);
-export const fusion40Art=id=>'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7865f88bf9539c200886816943e21549e6a8ef73/asset-sources/fusion40/'+id+'.webp';
+const approvedFusion120=new Set('c03-e01 c03-e03 c03-l01 c03-l02 c03-l03 c03-l04 c04-c04 c04-r01 c04-r02 c04-e01 c04-e03 c04-l01 c04-l02 c04-l03 c04-l04 r01-r01 r01-r02 e01-r01 e03-r01 l01-r01 l02-r01 l03-r01 l04-r01 r02-r02 e01-r02 e03-r02 l01-r02 l02-r02 l03-r02 l04-r02 e01-e01 e01-e03 e01-l01 e01-l02 e01-l03 e01-l04 e03-e03 e03-l01 e03-l02 e03-l03 e03-l04 l01-l01 l01-l02 l01-l03 l01-l04 l02-l02 l02-l03 l02-l04 l03-l03 l03-l04 l04-l04'.split(' '));
+const addedFusion=id=>id.startsWith('fusion-pair-')&&approvedFusion120.has(id.slice(12));
+const reversed=new Set('e01-r01 e03-r01 l01-r01 l02-r01 l03-r01 l04-r01 e01-r02 e03-r02 l01-r02 l02-r02 l03-r02 l04-r02'.split(' '));
+const newPair=id=>{const key=id.slice(12),p=key.toUpperCase().split('-');return reversed.has(key)?p.reverse():p};
+export const hasFusion40=id=>Object.hasOwn(pairs,id)||addedFusion(id);
+export const fusion40Art=id=>addedFusion(id)?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/39cc97be414c4528af366305cf4884e9e1998b76/asset-sources/fusion-final51/'+id+'.webp':'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7865f88bf9539c200886816943e21549e6a8ef73/asset-sources/fusion40/'+id+'.webp';
 export function fusion40Fields(id,locale){
- const it=locale==='it', [a,b]=pairs[id].map(key=>parts[key]), i=it?1:2;
+ const it=locale==='it', [a,b]=(pairs[id]??newPair(id)).map(key=>parts[key]), i=it?1:2;
  const name=a[0]+' + '+b[0],unit=[...new Set([a[i],b[i]])].join(' + ');
  const lines=it?['Con la coppia in mano, fondi il','Supporto Leggendario preparato.','HP invariati. Unisci gli elementi.']:['With this pair in hand, fuse your','prepared Legendary Support.','Keep HP and combine elements.'];
  lines.push(a[i+2],'+ '+b[i+2]);

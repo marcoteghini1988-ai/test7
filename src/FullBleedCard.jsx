@@ -106,7 +106,7 @@ export function CardInk({fields:f,cardId,className='',style}){
 
 export function FullBleedFace({cardId,language,fallback}){
  const locale=useContext(FullBleedLocale)??language;
- return <CardFront cardId={cardId} art={fullBleedArt(cardId)} fields={fullBleedFields(cardId,locale)} fallback={fallback}/>;
+ return <CardFront cardId={cardId} art={fullBleedArt(cardId,locale)} fields={fullBleedFields(cardId,locale)} fallback={fallback}/>;
 }
 
 export function CardFront({art,fields:f,cardId,fallback=null}){
