@@ -59,3 +59,8 @@ dialog.f1-room[data-luce-prismi] button.f1-return{position:absolute;top:calc(var
 [data-luce-prismi] .f1-stage,[data-luce-prismi] .f1-world,[data-luce-prismi] .f1-plate{overflow:clip}
 [data-luce-prismi] .f1-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 [data-luce-prismi] .f1-single-receipt .f1-card-grid{grid-template-columns:minmax(0,1fr)}
+[data-luce-prismi] .f1-loot-art{display:block;position:relative;width:min(100%,108px);height:clamp(48px,15cqh,108px);min-height:0}
+[data-luce-prismi] .f1-loot-art img,[data-luce-prismi] .f1-loot-art svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+[data-luce-prismi] .f1-loot .f1-item{gap:4px;grid-template-rows:auto auto auto}
+[data-luce-prismi] .f1-loot .f1-amount,[data-luce-prismi] .f1-loot-caption{position:relative;z-index:1}
+[data-luce-prismi] .f1-card[data-girata=false] .f1-card-caption{display:none!important}
