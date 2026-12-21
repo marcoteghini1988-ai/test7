@@ -398,6 +398,16 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
  #app[data-citta="acqua"] .volume * {transition:none!important}
 }
 
+/* Le costole emergono sopra la gradinata. Lo stesso lotto resta cliccabile. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="arena"] :is(.volume,.edificio-foto) {
+  height:125%;
+}
+@media(max-aspect-ratio:3/5) {
+  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="arena"] :is(.volume,.edificio-foto) {
+    height:102%;
+  }
+}
+
 /* Metallo: fonderia di valle. Il terreno non segue il rilievo dell’edificio. */
 #app[data-citta="metallo"][data-scena="citta"] #strutture .edificio {
  --ombra-larga:82%; --ombra-profonda:13%;
