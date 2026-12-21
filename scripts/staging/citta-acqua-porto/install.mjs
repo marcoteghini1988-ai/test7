@@ -8,19 +8,19 @@ const css=await readFile(cssFile,'utf8');
 if(cfg.id!=='acqua'||!css.includes('Acqua: edifici ridisegnati')||css.includes('Acqua, infrastrutture portuali'))throw Error('Tavola Acqua non pronta per il porto.');
 // Centro x, soglia y, larghezza e altezza dei sette pulsanti, in % della scena.
 const port={
-  arena:[24,23.5,35,12], locks:[81,28.5,20,11],
-  production:[21,40,35,13], workshop:[79,49,31,15],
-  shop:[21.1,59.7,32.4,14.7], landmark:[78,66.5,31,12],
-  salvage:[15.1,81.7,27.7,18]
+  arena:[73.5,23,32,11], locks:[74,38.5,22,11],
+  production:[23.5,33.2,32,14], workshop:[75,55,31,15],
+  shop:[24,51.4,29.5,14], landmark:[75,73.5,31,12],
+  salvage:[23.5,78.1,29,16]
 };
 if(!Object.keys(port).every(id=>cfg.landmarks.some(x=>x.id===id)))throw Error('Inventario porto incompleto.');
 const target=join(water,'raccordi','porto');
 await mkdir(target,{recursive:true});
 const buildings=['salvage','shop','landmark','arena','production'];
-const scenery=['lago','via','ponte','arco','molo','pontile','approdo','palo','barca','traghetto','ruota','schiuma','scia'];
+const scenery=['valle','palo','ruota','schiuma','scia'];
 await Promise.all([...scenery,...buildings.flatMap(id=>['rovina','restauro'].map(state=>id+'-'+state))].map(name=>
   copyFile(new URL('./art/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
-cfg.background=cfg.wideBackground='raccordi/porto/lago.webp';
+cfg.background=cfg.wideBackground='raccordi/porto/valle.webp';
 delete cfg.foreground;
 cfg.landmarks=cfg.landmarks.map(x=>{
   const [cx,y,w,h]=port[x.id];
@@ -32,8 +32,8 @@ cfg.landmarks=cfg.landmarks.map(x=>{
   return item;
 });
 // I nove incontri restano sulla via e non si sovrappongono alle porte.
-const street=[[52,89],[52,81],[51,73],[48,65],[46,57],[48,49],[52,41],[54,33],[50,25]];
+const street=[[48,89],[50,81],[48,73],[44,65],[46,57],[46,49],[46,41],[47,33],[46,25]];
 cfg.opponents.forEach((person,i)=>{[person.x,person.y]=street[i]});
 await writeFile(cfgFile,JSON.stringify(cfg)+'\n');
 await writeFile(cssFile,css+'\n'+await readFile(new URL('./porto.css',import.meta.url),'utf8'));
-await copyFile(new URL('./laguna.mjs',import.meta.url),join(water,'motion.js'));
+await copyFile(new URL('./fiume.mjs',import.meta.url),join(water,'motion.js'));
