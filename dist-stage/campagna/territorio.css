@@ -433,3 +433,21 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 .laguna-rotore {bottom:57.1%;aspect-ratio:1.325}
 .laguna-ruota {aspect-ratio:1}
 .laguna-mozzo {clip-path:circle(10.5% at 50% 50%)}
+
+/* Metallo: fonderia di valle. Il terreno non segue il rilievo dell’edificio. */
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio {
+ --ombra-larga:82%; --ombra-profonda:13%;
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio::before {
+ bottom:-2%;opacity:.8;
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio::after {
+ content:none;
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio .edificio-foto {
+ transform-origin:50% 94%;object-position:center bottom;
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio[aria-pressed=true] .edificio-foto {
+ transform:translateY(-3%) scale(1.055);
+ filter:brightness(1.07) drop-shadow(0 3px 3px #1a1b20a8);
+}
