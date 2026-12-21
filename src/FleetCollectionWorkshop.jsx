@@ -1,5 +1,5 @@
 import {FullBleedLocale} from './FullBleedCard.jsx';
-import {fullBleedArt,fullBleedFields} from './fullBleedCard.js';
+import {fullBleedArt,fullBleedFields} from './legendaryFronts.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import FusionPreparationPanel from './overhaul/FusionPreparationPanel.jsx';
 import {characters} from './fleetNext/launchCharacters.js';

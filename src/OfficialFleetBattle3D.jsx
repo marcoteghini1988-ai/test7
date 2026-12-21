@@ -1,5 +1,5 @@
 import {FullBleedLocale,FullBleedFace} from './FullBleedCard.jsx';
-import {fullBleedFields} from './fullBleedCard.js';
+import {fullBleedFields,isLegendaryTrap} from './legendaryFronts.js';
 import {voltilleryBattleView,voltilleryEmitter} from './voltilleryBattleView.js';
 import {CITY_CAMPAIGN_ROUTES,readLegacyCityHistory,resolveGravityCityBattle} from './cityCampaignRoutes.js';
 import {approvedCampaignEncounterForBattle as gravityBattleProfile} from './officialBossMotherShips.js';
@@ -575,7 +575,7 @@ function OriginalSpecialSlots({side,contents,upgrades={},inspectTrap,unit}){
 }
 function isCounter40Reveal(event){
  return event?.kind==='counter-effect'&&event.phase==='reveal'&&!event.privateTo&&
-  ['counter-t01-l','counter-t03-l','counter-t04-e'].includes(event.cardId);
+  (isLegendaryTrap(event.cardId)||['counter-t01-l','counter-t03-l','counter-t04-e'].includes(event.cardId));
 }
 function TrapReveal({event}){
  const preferred=useContext(FullBleedLocale),fallbackLocale=useCardTextLocale();

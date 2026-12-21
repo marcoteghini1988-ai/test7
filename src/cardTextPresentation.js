@@ -2,6 +2,7 @@ import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedFields} from './fullBleedCard.js';
+import {hasLegendaryFront} from './legendaryFronts.js';
 import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
@@ -96,7 +97,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
  if(stormCapacitorVariant(definition.id)){const w=stormWords(stormCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(commandLanceVariant(definition.id)){const w=lanceWords(lanceCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(probeHammerVariant(definition.id)){const c=probeCard(definition.id),w=cardWords(c,normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
- if(hasCardTextLayer(definition.id)){
+ if(hasCardTextLayer(definition.id)&&!hasLegendaryFront(definition.id)){
   const source=WEAPON_NEAR_FINAL_BY_ID[definition.id],p=source.effectSpec.weaponProfile;
   return {name:dictionary.coreName,description:format(dictionary.coreDescription,{stages:p.damageStages.join(' / '),turns:p.durationTurns}),
    category:dictionary.weapon,rarity:dictionary.rarities[source.rarita]};
@@ -145,7 +146,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
  return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
- if(hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
+ if(hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
  const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
  if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));

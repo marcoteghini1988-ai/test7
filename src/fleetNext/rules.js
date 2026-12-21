@@ -28,6 +28,7 @@ export {ROBOT_COMBO_CARDS,ROBOT_COMBO_PAIRS,ROBOT_COMBO_BY_ID,robotComboPairFor}
 import {officialWeaponFacePath,officialWeaponDisplayFacePath} from './officialWeaponArt.js';
 import {robotAttackPreviewPath} from '../robotAttackArt.js';
 import {cardTextBasePath} from '../cardTextAssets.js';
+import {hasLegendaryFront} from '../legendaryFronts.js';
 export {ALL_WEAPON_CARDS,ALL_WEAPON_BY_ID,CURRENT_WEAPON_CARDS,CURRENT_WEAPON_BY_ID,WEAPON_BASE_CARDS,EVOLVED_WEAPON_CARDS,
  WEAPON_EVOLUTION_FAMILIES,weaponAtRarity,weaponNextEvolution} from './weaponRarityEvolutions.js';
 export {DESIGNED_WEAPON_CARDS,DESIGNED_WEAPON_BY_ID,DESIGNED_WEAPONS_PLAYABLE,DESIGNED_WEAPONS_PENDING} from './designedWeaponCards.js';
@@ -176,13 +177,13 @@ export function cardFacePath(id,level=1){
 }
 // I fronti approvati originali conservano percorso e hash; il renderer usa la variante cromatica verificata.
 export function cardDisplayFacePath(id,level=1){
- if(ENERGY_CARD_BY_ID[id])return cardTextBasePath(id);
+ if(ENERGY_CARD_BY_ID[id]||hasLegendaryFront(id))return cardTextBasePath(id);
  const source=cardFacePath(id,level);
  return source?(cardTextBasePath(id)||officialWeaponDisplayFacePath(id)||source):null;
 }
 // The hand, slots and battle reveals use small textures. The full face stays
 // available to callers that display or export the original card.
-export const cardPreviewFacePath=(id,level=1)=>guardianComboFacePath(id,getCardTextLocale(),true)|| (ELEMENTAL_COUNTER_BY_ID[id]?
+export const cardPreviewFacePath=(id,level=1)=>hasLegendaryFront(id)?cardTextBasePath(id):guardianComboFacePath(id,getCardTextLocale(),true)|| (ELEMENTAL_COUNTER_BY_ID[id]?
  cardTextBasePath(id)||CARD_ASSET_ROOT+'/counter-cards/preview/'+getCardTextLocale()+'/'+id+'.webp':robotAttackPreviewPath(id)||cardDisplayFacePath(id,level));
 export function shipConfig(id){
  if(isTrailforge(id))return {id,name:APPROVED_STARTER_MOTHER.name,rarity:'Comune',l1Escorts:0,escort1UnlockLevel:99,escort2UnlockLevel:99,partUnlockLevels:{weapons:1,generator:1,bridge:1,command:1},cardCountProposed:0,supportGradesByLevel:[[]],reserveCountByLevel:[0],fusionLimitByLevel:[0]};

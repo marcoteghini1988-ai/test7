@@ -1,4 +1,4 @@
-import {fullBleedArt} from '../fullBleedCard.js';
+import {fullBleedArt} from '../legendaryFronts.js';
 import React,{useEffect,useRef,useState} from 'react';
 import './LibraryRoom.css';
 

@@ -1,4 +1,4 @@
-import {fullBleedArt} from './fullBleedCard.js';
+import {fullBleedArt} from './legendaryFronts.js';
 import {FullBleedInk} from './FullBleedCard.jsx';
 import React,{useId,useSyncExternalStore} from 'react';
 import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
