@@ -323,3 +323,19 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
   --soglia-img:url("./citta/acqua/raccordi/soglia-rimessa.webp");
   --soglia-x:58%; --soglia-y:-12%; --soglia-w:104%; --soglia-h:24%; --soglia-luce:.80;
 }
+
+/* Acqua: edifici ridisegnati. Tavole prospettiche con alpha; il terreno e i raccordi non fanno parte delle facciate. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/edifici/"]) .edificio-foto {
+  object-position:center bottom;transform-origin:50% 95%;transition:transform 220ms ease, filter 220ms ease;
+}
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(.edificio-foto[src*="/raccordi/edifici/"])[aria-pressed=true] .edificio-foto {
+  transform:translateY(-5%) scale(1.075);filter:brightness(1.055) saturate(.98) drop-shadow(0 3px 4px #11201bd0);
+}
+@media(prefers-reduced-motion:reduce){
+ #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
+}
+
+/* Match the new boathouse's off-centre front door to its existing marina. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
+  --soglia-x:50%; --soglia-w:100%;
+}
