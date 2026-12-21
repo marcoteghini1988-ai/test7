@@ -47,6 +47,7 @@ function playerLetters(){
 }`);
 s=one(s,"const el=node('dialog','fd-room');el.setAttribute('aria-label','Sala delle Scelte');","const el=node('dialog','fd-room');el.dataset.luceScelte='';el.setAttribute('aria-label','Sala delle Scelte');\n  const letters=playerLetters();");
 s=one(s,"const hatch=pos(button('',showLock,'fd-hatch'),[627,893,242,76]);","const hatch=pos(button('',showLock,'fd-hatch'),"+JSON.stringify(geometry.hatch)+");");
+s=one(s,"  const hatchMark=node('span','fd-hatch-mark');hatch.append(hatchMark);","  const hatchHit=node('span','fd-hatch-hit');hatchHit.setAttribute('aria-hidden','true');hatch.append(hatchHit);\n  const hatchMark=node('span','fd-hatch-mark');hatch.append(hatchMark);");
 s=one(s,"w/696","w/858",'inquadratura mobile');
 s=one(s,"((h-height)*.59)","((h-height)*.44)",'raccordo latitudine');
 s=one(s,"window.FulmineDecisioni=Object.freeze({open});","window.LuceScelte=Object.freeze({open,get opened(){return !!dialog?.open;}});");
