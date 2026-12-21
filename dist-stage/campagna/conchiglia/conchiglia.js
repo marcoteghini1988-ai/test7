@@ -27,7 +27,115 @@ const n=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(
 const b=(c,label,txt)=>{const a=n('button',c,txt);a.type='button';a.setAttribute('aria-label',label);return a;};
 const im=(c,src)=>Object.assign(n('img',c),{src,alt:'',decoding:'async',draggable:false});
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const shard=(kind,slot)=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 100 100');el.setAttribute('aria-hidden','true');el.innerHTML=(kind==='speciale'?'<path d="M48 4 65 29 90 23 84 54 95 71 60 93 29 92 22 70 7 59 19 29 35 34Z"/>':'<path d="M52 5 80 22 90 56 70 82 40 95 13 77 9 49 24 20Z"/>')+(!slot?'<path class="cc-shard-light" d="M52 9 29 34 14 48 36 42 46 68 42 89 62 70 83 55 58 54Z"/>':'');return el;};
+const gemShape={speciale:'M48 4 65 29 90 23 84 54 95 71 60 93 29 92 22 70 7 59 19 29 35 34Z',comune:'M52 5 80 22 90 56 70 82 40 95 13 77 9 49 24 20Z'};
+let gemId=0;
+const shard=(kind,slot)=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ el.setAttribute('viewBox','0 0 100 100');el.setAttribute('aria-hidden','true');
+ const id='camera-water-gem-'+(++gemId), path=gemShape[kind];
+ el.innerHTML='<defs><clipPath id="'+id+'"><path d="'+path+'"/></clipPath></defs>'
+   +'<path class="cc-shard-edge" d="'+path+'"/>'
+   +'<image class="cc-gem" href="'+art('gemma-'+kind)+'" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>';
+ if(slot)el.classList.add('cc-inlay');
+ return el;
+};
+/* Each room has a fixed riverbed. We refract only the painted water, at ~24fps,
+   without translating the photograph or sampling the bronze rails. Coordinates
+   are in the shared square environment artwork, not the mobile viewport. */
+const leftChannel={x:.41,y:.758}, mooring={x:.625,y:.694};
+const surface=.704, tall=.148;
+const mix=(a,b,t)=>a+(b-a)*t;
+const clamp=t=>Math.max(0,Math.min(1,t));
+const ease=t=>t*t*(3-2*t);
+const crystalType=kind=>kind==='speciale'?'speciale':'comune';
+function phaseAt(elapsed){
+ const t=clamp(elapsed/2690);
+ if(t<.40){
+  const u=ease(t/.40);
+  return {stage:t<.19?'fondale':'emersione',x:leftChannel.x,y:mix(leftChannel.y,.688,u),scale:mix(.82,.93,u),angle:mix(-5,-1,u),alpha:mix(.28,1,clamp(t/.31)),wake:clamp((t-.18)*3.1)};
+ }
+ if(t<.86){
+  const u=(t-.40)/.46,v=ease(u);
+  return {stage:'corrente',x:mix(leftChannel.x,mooring.x,v),y:mix(.688,mooring.y,v)+Math.sin(u*11)*.006,scale:mix(.93,1,v),angle:2.5*Math.sin(u*10)*(1-u),alpha:1,wake:.51+(Math.sin(u*5)*.11)};
+ }
+ return {stage:'ormeggio',x:mooring.x,y:mooring.y-.0025*Math.sin((t-.86)*29)*(1-ease((t-.86)/.14)),scale:1,angle:0,alpha:1,wake:Math.max(0,(1-t)*2.5)};
+}
+function floatAt(time){
+ return {stage:'ormeggio',x:mooring.x,y:mooring.y+Math.sin(time*.00197)*.0015,scale:1,angle:Math.sin(time*.00216)*.46,alpha:1,wake:.07};
+}
+function suit(s,p){
+ if(!s||!p)return;
+ const frame=s.shore,cut=clamp((surface-p.y)/(tall*p.scale)+.5);
+ const isDocked=p.stage==='ormeggio';
+ frame.style.setProperty('--cc-bx',(p.x*100).toFixed(3)+'%');
+ frame.style.setProperty('--cc-by',((isDocked?mooring.y:p.y)*100).toFixed(3)+'%');
+ frame.style.setProperty('--cc-bob-y',((isDocked?p.y-mooring.y:0)/tall*100).toFixed(3)+'%');
+ frame.style.setProperty('--cc-bob-angle',(isDocked?p.angle:0).toFixed(2)+'deg');
+ frame.style.setProperty('--cc-wet-cut',(cut*100).toFixed(1)+'%');
+ frame.style.setProperty('--cc-float-scale',p.scale.toFixed(3));
+ frame.style.setProperty('--cc-float-angle',(isDocked?0:p.angle).toFixed(2)+'deg');
+ frame.style.setProperty('--cc-depth-light',p.alpha.toFixed(3));
+ s.glint.style.setProperty('--cc-refx',(p.x*100).toFixed(3)+'%');
+ s.glint.style.setProperty('--cc-refo',String(p.alpha*.27*p.wake));
+ s.el.dataset.riverPhase=p.stage;
+}
+function riverPainter(s,i){
+ const c=s.water, ctx=c.getContext('2d',{alpha:true}), tile=document.createElement('canvas'), tctx=tile.getContext('2d',{alpha:true}), clip=document.createElement('canvas'), cut=clip.getContext('2d',{alpha:true});
+ if(!ctx||!tctx||!cut)return;
+ const w=540,h=114,y0=.611,view=.211;
+ c.width=tile.width=clip.width=w;c.height=tile.height=clip.height=h;
+ function zone(points){
+  const x=v=>v*w,y=v=>(v-y0)/view*h;cut.beginPath();points.forEach(([u,v],n)=>n?cut.lineTo(x(u),y(v)):cut.moveTo(x(u),y(v)));cut.closePath();cut.fill();
+ }
+ // Mask the three narrow bands between the near rail, its bottom bar and the
+ // bank. Their ends overlap using low-opacity feathering on a separate mask.
+ const far=i===3?.632:.642,post=.578;
+ cut.fillStyle='#fff';
+ zone([[0,far+.011],[.14,far+.009],[.34,far+.004],[.64,far],[1,far+.005],[1,.699],[.77,.692],[.66,.688],[.60,.687],[.592,.657],[.564,.657],[.553,.689],[.14,.704],[0,.712]]);
+ zone([[0,.726],[.045,.724],[.049,.768],[.048,.807],[0,.805]]);
+ zone([[.087,.721],[.56,.710],[.55,.755],[.55,.776],[.086,.792]]);
+ zone([[.606,.71],[.628,.71],[.628,.770],[.610,.770]]);
+ zone([[.656,.711],[.865,.717],[.864,.778],[.653,.769]]);
+ zone([[.888,.721],[1,.741],[1,.785],[.885,.781]]);
+ if(!s.photo.complete||!s.photo.naturalWidth)return;
+ const iw=s.photo.naturalWidth,ih=s.photo.naturalHeight;
+ const splashColor='172,216,204';
+ let previous=-Infinity;
+ return (ts,p,open)=>{
+  if(ts-previous<37)return;previous=ts;
+  const time=ts/1000, force=1+(p?.wake||0)*.62;
+  tctx.clearRect(0,0,w,h);
+  // Remodel the reflected highlights using the photographed pixels locally,
+  // with an oscillating depth-dependent displacement field. Rows outside the
+  // water are masked, so the riverbanks, catenary and wall stay fixed.
+  for(let dy=0;dy<h;dy+=2){
+   const z=dy/h, sy=(y0+z*view)*ih,
+    dx=(Math.sin(z*29-time*2.7)*3.6+Math.sin(z*56+time*3.1)*1.6)*force,
+    dy2=(Math.sin(z*20+time*1.6)*.0019+Math.cos(z*54-time*1.3)*.0008)*ih;
+   const sourceX=(4+dx)*iw/w; const l=iw-8*iw/w;
+   tctx.drawImage(s.photo,sourceX,sy+dy2,l,Math.max(1,ih*view/h*2),0,dy,w,2);
+  }
+  ctx.clearRect(0,0,w,h);ctx.save();ctx.globalAlpha=.73;ctx.drawImage(tile,0,0);
+  ctx.globalAlpha=1;
+  if(p&&open&&p.wake>.025){
+   const py=(surface-y0)/view*h;
+   for(let j=0;j<4;j++){
+    const a=((time*(1.15+j*.06)+j*.23)%1);
+    ctx.beginPath();ctx.strokeStyle='rgba('+splashColor+','+(p.wake*(1-a)*.53).toFixed(3)+')';
+    ctx.lineWidth=.6+a*.85;ctx.ellipse(p.x*w+a*17,py+(a-.6)*2,6+a*33,1+a*5,.08,0,Math.PI*2);ctx.stroke();
+   }
+   if(p.stage==='fondale'||p.stage==='emersione'){
+    for(let j=0;j<12;j++){
+     const v=(time*(1+j*.077)+j*.113)%1;
+     const bx=p.x*w-Math.sin(j*12.33)*12+v*10, by=py+v*31;
+     ctx.beginPath();ctx.strokeStyle='rgba('+splashColor+','+(.32*(1-v)).toFixed(2)+')';
+     ctx.lineWidth=.65;ctx.arc(bx,by,.55+v*1.55,0,7);ctx.stroke();
+    }
+   }
+  }
+  ctx.globalCompositeOperation='destination-in';ctx.drawImage(clip,0,0);ctx.restore();
+ };
+}
 const ui=['Crediti Acqua','Energia Acqua','Riparazioni','Crediti normali'];
 const warm=new Map();
 function preload(name){if(!warm.has(name)){const i=new Image();i.src=art(name);warm.set(name,i);void i.decode().catch(()=>{});}}
@@ -55,7 +163,7 @@ function sound(action){
 }
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
- const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null;
+ const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0;
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
  const world=n('div','cc-world'),rail=n('div','cc-rail');world.append(rail);
@@ -65,6 +173,18 @@ function open({onClose,eco,reward,onUpdate}={}){
  const hint=n('span','cc-count'),nav=n('nav','cc-nav');nav.setAttribute('aria-label','Sale della Camera');
  const overlay=n('section','cc-overlay');overlay.hidden=true;
  const say=(txt)=>{status.textContent=txt;};
+ function animate(ts){
+  if(dead)return;
+  const s=steps[index],vi=voyage?.i===index?voyage:null, elapsed=vi?ts-vi.start:0;
+  if(s&&!document.hidden&&d.open){
+   const active=st[index]>0&&!reduced.matches, p=active?(vi?phaseAt(elapsed):floatAt(ts)):null;
+   if(p)suit(s,p);
+   if(!s.draw&&s.photo.naturalWidth)s.draw=riverPainter(s,index);
+   if(!reduced.matches&&!overlay.matches(':not([hidden])'))s.draw?.(ts,p,st[index]>0);
+  }
+  frameId=requestAnimationFrame(animate);
+ }
+
  function refresh(){
   d.dataset.room=String(index+1);
   subtitle.textContent=rooms[index][0];rail.style.setProperty('--shift',(-100*index)+'%');
@@ -73,6 +193,8 @@ function open({onClose,eco,reward,onUpdate}={}){
    s.key.hidden=phase!==0;s.seat.disabled=phase!==0;
    s.shore.hidden=phase<1;s.shore.disabled=phase!==1||busy;s.foil.hidden=phase!==2||i!==1;
    s.el.classList.toggle('cc-aperto',phase>=2);
+   s.glint.hidden=phase===0||phase!==1||reduced.matches;
+   if(phase>0&&(!voyage||voyage.i!==i))suit(s,floatAt(performance.now()));
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
   const s=st[index];
@@ -86,8 +208,17 @@ function open({onClose,eco,reward,onUpdate}={}){
  }
  const pick=(which)=>{
   if(dead||which!==index||busy||st[which]||which===3&&!eco?.status()?.level)return;
-  st[which]=1;busy=true;write(st,boat);sound('incastra');steps[which].el.dataset.motion='sede';refresh();say('Il frammento è entrato. La corrente si muove nell’alveo.');
-  timer=setTimeout(()=>{if(dead)return;sound('acqua');steps[which].el.dataset.motion='sale';timer=setTimeout(()=>{if(dead)return;delete steps[which].el.dataset.motion;busy=false;refresh();steps[which].shore.focus({preventScroll:true});},reduced.matches?70:1410);},reduced.matches?50:325);
+  st[which]=1;busy=true;write(st,boat);sound('incastra');
+  voyage={i:which,start:performance.now()};
+  const place=steps[which];place.el.dataset.motion='sale';suit(place,phaseAt(0));
+  refresh();say('Il frammento è entrato. La corrente si muove nell’alveo.');
+  timer=setTimeout(()=>{
+   if(dead)return;sound('acqua');
+   timer=setTimeout(()=>{
+    if(dead)return;
+    voyage=null;suit(place,floatAt(performance.now()));delete place.el.dataset.motion;busy=false;refresh();place.shore.focus({preventScroll:true});
+   },reduced.matches?70:2170);
+  },reduced.matches?50:545);
  };
  function bindKey(key,seat,i){
   const done=(e,isCancel)=>{if(!drag||drag.id!==e.pointerId)return;const s=seat.getBoundingClientRect();const hit=!isCancel&&e.clientX>=s.left-14&&e.clientX<=s.right+14&&e.clientY>=s.top-14&&e.clientY<=s.bottom+14;
@@ -173,15 +304,20 @@ function open({onClose,eco,reward,onUpdate}={}){
  }
  for(const [i,room] of rooms.slice(0,roomCount).entries()){
   const num=i+1,kind=room[2]||'comune',el=n('div','cc-pane'),frame=n('div','cc-frame'),photo=im('cc-art',art('sala-'+num));
-  const river=n('div','cc-river'),wake=n('div','cc-wake');
+  const water=n('canvas','cc-hydro'), glint=n('div','cc-reflection');
+  water.setAttribute('aria-hidden','true');glint.setAttribute('aria-hidden','true');glint.hidden=true;
+  const shorePics=[i===1?'conchiglia-chiusa':'baule-chiuso',i===1?'conchiglia-aperta':'baule-aperto'];
+  glint.append(im('',art(shorePics[0])));
+  const railCopies=['sopra','pilastro','sotto'].map(p=>im('cc-front-rail cc-rail-'+p,art('sala-'+num)));
   const key=b('cc-key','Frammento '+kind+' di prova'),seat=b('cc-seat','Incavo per frammento '+kind);
   key.append(shard(kind,false));seat.append(shard(kind,true));
   const shut=b('cc-shore',i===1?'Apri la conchiglia':'Apri il baule');
-  shut.append(im('cc-shut',art(i===1?'conchiglia-chiusa':'baule-chiuso')),im('cc-open',art(i===1?'conchiglia-aperta':'baule-aperto')));
+  const body=(cls,name)=>{const a=n('span','cc-treasure '+cls);a.append(im('cc-dry',art(name)),im('cc-wet',art(name)));return a;};
+  shut.append(body('cc-shut',shorePics[0]),body('cc-open',shorePics[1]));
   const foil=b('cc-foil','Apri il pacchetto Acqua da sette carte');foil.append(im('',art('pacchetto')));
-  frame.append(photo,river,wake,seat,key,shut,foil);el.append(frame);rail.append(el);el.dataset.number=String(num);
+  frame.append(photo,water,glint,seat,key,shut,...railCopies,foil);el.append(frame);rail.append(el);el.dataset.number=String(num);
   bindKey(key,seat,i);shut.onclick=()=>arrive(i);foil.onclick=openPack;
-  steps.push({el,key,seat,shore:shut,foil});
+  steps.push({el,key,seat,shore:shut,foil,glint,water,photo});
   const navb=b('cc-step','Vai a '+room[0],String(num));navb.onclick=()=>go(i);nav.append(navb);
  }
  if(roomCount===3){const blocked=b('cc-step cc-step-closed','Chiusa Profonda · ricostruisci la Centrale','4');blocked.onclick=()=>go(3);nav.append(blocked);}
@@ -191,12 +327,13 @@ function open({onClose,eco,reward,onUpdate}={}){
  world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1));});
  world.addEventListener('pointercancel',()=>{swipe=null;});
  d.addEventListener('keydown',e=>{if(mode||e.target.closest('.cc-key,.cc-seat'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
- function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);cancelAnimationFrame(frameId);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(mode)hide();else close();};
  try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;
   if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update();}}
  catch{}
- d.showModal();refresh();exit.focus({preventScroll:true});return true;
+ d.showModal();refresh();frameId=requestAnimationFrame(animate);exit.focus({preventScroll:true});return true;
 }
 window.CameraConchiglia=Object.freeze({open});
 })();
+

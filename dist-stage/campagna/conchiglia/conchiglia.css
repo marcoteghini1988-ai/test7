@@ -11,9 +11,6 @@
 .cc-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.05rem,3.8vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
 :root body .cc-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
 .cc-sala{color:#dfe9db;text-shadow:0 1px 3px #000;font:.82rem system-ui;line-height:1.05}
-.cc-river{position:absolute;inset:63.6% 0 auto;height:5.2%;width:100%;opacity:.39;pointer-events:none;mask-image:linear-gradient(transparent,#000 38%,#000 67%,transparent);background:url(arte/flusso.webp) 0 center/50% 100% repeat-x;mix-blend-mode:screen;animation:cc-flow 4.3s linear infinite}
-.cc-pane[data-motion=sale] .cc-river{opacity:.68;animation-duration:1.7s}
-@keyframes cc-flow{to{background-position-x:100%}}
 .cc-pane .cc-key,.cc-pane .cc-seat,.cc-pane .cc-shore,.cc-pane .cc-foil{appearance:none;min-width:44px;min-height:44px;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;position:absolute;transform:translate(-50%,-50%);cursor:pointer;touch-action:none}
 .cc-pane button:focus-visible{outline:2px solid #fff4bd;outline-offset:3px}
 .cc-pane .cc-seat{z-index:2;left:var(--sx);top:var(--sy);width:8%;height:8%;color:#0a201f;filter:drop-shadow(0 1px 0 #b99258)}
@@ -27,14 +24,6 @@
 .cc-pane .cc-shore{z-index:4;left:var(--cx);top:var(--cy);width:22%;height:18%;transform:translate(-50%,-68%);filter:drop-shadow(0 6px 6px #08100b90)}
 .cc-shore img,.cc-foil img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
 .cc-shore .cc-open,.cc-pane.cc-aperto .cc-shut{visibility:hidden}.cc-pane.cc-aperto .cc-open{visibility:visible}
-.cc-pane[data-motion=sede] .cc-shore{opacity:0}
-.cc-pane[data-motion=sale] .cc-shore{animation:cc-emerge 1.36s cubic-bezier(.17,.61,.23,1) both}
-@keyframes cc-emerge{0%{opacity:0;transform:translate(-143%,-30%) scale(.69) rotate(-8deg);clip-path:inset(100% 0 0 0)}
-26%{opacity:.55;transform:translate(-120%,-73%) scale(.72) rotate(-4deg);clip-path:inset(17% 0 0 0)}
-58%{opacity:1;transform:translate(-77%,-83%) scale(.82) rotate(3deg);clip-path:inset(0)}
-100%{opacity:1;transform:translate(-50%,-68%) scale(1) rotate(0deg);clip-path:inset(0)}}
-.cc-wake{position:absolute;z-index:3;left:37%;top:64%;width:23%;height:12%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#a7fcefa8 1%,#9ee3d995 15%,#9fe4df00 68%);mix-blend-mode:screen}
-.cc-pane[data-motion=sale] .cc-wake{animation:cc-wake 1.36s ease-out both}@keyframes cc-wake{0%{opacity:.75;transform:scale(.3)}100%{opacity:0;transform:translateX(90%) scale(1.4)}}
 .cc-pane .cc-foil{z-index:5;left:var(--cx);top:69%;width:8%;height:14%;filter:drop-shadow(0 0 8px #c5f8ee61)}
 .cc-status{position:absolute;z-index:5;inset:auto 12px max(63px,calc(env(safe-area-inset-bottom) + 58px));margin:0;text-align:center;text-shadow:0 2px 4px #000,0 0 10px #000;color:#fff0d4;font:625 clamp(.78rem,2.4vw,1rem)/1.15 system-ui;pointer-events:none}
 .cc-count{position:absolute;z-index:5;bottom:max(50px,calc(env(safe-area-inset-bottom) + 48px));left:0;width:100%;text-align:center;text-shadow:0 2px 3px #000;font:500 .66rem system-ui;color:#d9ebe4;pointer-events:none}
@@ -62,3 +51,29 @@
 /* The downward unboxing gesture must have physical travel within the screen. */
 .cc-overlay:has(.cc-unbox){bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));max-height:calc(100% - var(--cc-hud) - 128px)}
 .cc-step.cc-step-closed{color:#d5c6a9;border-style:dashed;background:#172b2de8}
+
+/* Only the river surface is composited; the photograph and its camera stay fixed. */
+.cc-hydro{position:absolute;inset:61.1% 0 auto;width:100%;height:21.1%;pointer-events:none;z-index:1;mask-image:linear-gradient(transparent 8%,black 21%,black 85%,transparent 100%)}
+.cc-front-rail{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:5}
+.cc-rail-sopra{clip-path:polygon(0 70.0%,19% 69.1%,46% 68.7%,59% 68.1%,76% 68.8%,89% 69.6%,100% 73.3%,100% 75.5%,89% 71.2%,76% 70.3%,59% 69.7%,46% 70.2%,19% 70.8%,0 71.6%)}
+.cc-rail-pilastro{clip-path:polygon(56.7% 66.3%,58.7% 66.2%,59.6% 67.7%,60.0% 82.4%,55.8% 82.4%,56.2% 68.1%)}
+.cc-rail-sotto{clip-path:polygon(0 79.4%,33% 78.9%,56% 77.0%,86% 78.9%,100% 82.0%,100% 83.5%,86% 80.4%,56% 78.4%,33% 80.1%,0 80.8%)}
+.cc-pane .cc-shore{z-index:4;left:var(--cc-bx,62.5%);top:var(--cc-by,69.4%);width:18%;height:14.8%;transform:translate(-50%,-50%) scale(var(--cc-float-scale,1)) rotate(var(--cc-float-angle,0deg));filter:none}
+.cc-treasure{position:absolute;inset:0;pointer-events:none}
+.cc-treasure img{object-position:center center}
+.cc-treasure .cc-dry{clip-path:inset(0 0 calc(100% - var(--cc-wet-cut,59%)) 0);filter:drop-shadow(0 2px 3px #10271a80);opacity:var(--cc-depth-light,1)}
+.cc-treasure .cc-wet{clip-path:inset(var(--cc-wet-cut,59%) 0 0 0);filter:brightness(.65) saturate(.58) sepia(.17) hue-rotate(121deg) contrast(.87) blur(.75px);opacity:calc(var(--cc-depth-light,1) * .68)}
+.cc-pane.cc-aperto .cc-open .cc-dry{clip-path:inset(0 0 calc(100% - var(--cc-wet-cut,59%)) 0)}
+.cc-pane .cc-foil{left:var(--cc-foilx,62.5%);top:63.6%}
+.cc-reflection{position:absolute;z-index:2;left:var(--cc-refx,62.5%);top:70.25%;width:18%;height:7%;transform:translateX(-50%);overflow:hidden;opacity:var(--cc-refo,0);mix-blend-mode:screen;pointer-events:none;mask-image:linear-gradient(black,transparent 95%)}
+.cc-reflection img{position:absolute;inset:auto 0 -12%;width:100%;height:112%;object-fit:contain;filter:blur(1.3px) brightness(.7) saturate(.6);transform:scaleY(-1)}
+.cc-pane .cc-key svg .cc-shard-edge{fill:#287892;stroke:#9dd6e2;stroke-width:1.75}
+.cc-pane .cc-key{filter:drop-shadow(0 4px 5px #090f0c) drop-shadow(0 0 3px #b1edec80)}
+.cc-gem{filter:saturate(.91) contrast(1.035)}
+.cc-seat svg .cc-gem{opacity:0}
+.cc-pane[data-phase="1"] .cc-seat svg .cc-gem,.cc-pane[data-phase="2"] .cc-seat svg .cc-gem,.cc-pane[data-phase="3"] .cc-seat svg .cc-gem{opacity:1}
+.cc-seat svg .cc-shard-edge{fill:#0f1719;stroke:#8e755f;stroke-width:2.6}
+.cc-pane[data-phase="1"] .cc-seat svg .cc-shard-edge,.cc-pane[data-phase="2"] .cc-seat svg .cc-shard-edge,.cc-pane[data-phase="3"] .cc-seat svg .cc-shard-edge{fill:#357a86;stroke:#c6a575;filter:none;}
+@media(prefers-reduced-motion:reduce){.cc-hydro,.cc-reflection{display:none!important}.cc-pane .cc-shore{transform:translate(-50%,-50%)}}
+.cc-treasure{transform:translateY(var(--cc-bob-y,0%)) rotate(var(--cc-bob-angle,0deg))}
+.cc-pane[data-river-phase=fondale] .cc-wet{opacity:.42;filter:brightness(.62) saturate(.58) sepia(.17) hue-rotate(121deg) contrast(.87) blur(1.0px)}
