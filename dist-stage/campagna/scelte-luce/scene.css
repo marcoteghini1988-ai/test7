@@ -155,14 +155,6 @@
 .lsc-hatch[data-state=open]::after{background-position:84.23% 45.0%;background-size:363.12% 2021.05%}
 .lsc-hatch[data-state=open]::before,.lsc-hatch[data-state=open]::after{clip-path:polygon(1% 3%,74% 3%,99% 98%,11% 98%)}
 
-.lsc-hatch[data-state=open]::after{
- z-index:1;background-position:84.23% 45%;background-size:363.12% 2021.05%;
- clip-path:polygon(1% 3%,74% 3%,99% 98%,11% 98%);
- transform-origin:30% 3%;filter:drop-shadow(0 3px 4px #130d09a0);
- animation:lsc-lift-hatch .6s cubic-bezier(.22,.7,.25,1) both;
-}
-.lsc-hatch[data-state=open] .lsc-hatch-mark{place-self:center;white-space:nowrap;z-index:2}
-@keyframes lsc-lift-hatch{from{transform:none}to{transform:scaleY(-1.35)}}
 .lsc-cellar{position:absolute;inset:0;overflow:hidden;background:#171717;z-index:2;isolation:isolate}
 .lsc-cellar-view{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .lsc-cellar-picture{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
@@ -175,15 +167,61 @@
 .lsc-room[data-cellar-motion=up] .lsc-cellar{animation:lsc-cellar-return .28s ease-in both}
 @keyframes lsc-cellar-arrive{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes lsc-cellar-return{from{opacity:1}to{opacity:0;transform:scale(1.07)}}
-@media(prefers-reduced-motion:reduce){.lsc-room .lsc-world,.lsc-room .lsc-cellar,.lsc-hatch[data-state=open]::after{animation-duration:1ms!important}}
+/* The registered opening shares the coordinates of the untouched fixed rim. */
 .lsc-hatch[data-state=open]::before{
- clip-path:none;background:transparent url('./soglia-scavata.webp') center/100% 100% no-repeat;box-shadow:none;
- animation:lsc-stairwell-lights .46s .08s cubic-bezier(.25,.68,.26,1) both;
+ z-index:1;clip-path:none;box-shadow:none;background:transparent url('./imbocco.webp') center/100% 100% no-repeat;
+}
+.lsc-hatch[data-state=open]::after{
+ z-index:2;inset:auto 0 0;height:239.473684%;top:auto;bottom:0;
+ background:transparent url('./lastra.webp') 100% 100%/700% 400% no-repeat;
+ clip-path:none;filter:none;transform:none;
+ animation:lsc-cerniera-fotogrammi .70s steps(1,end) both;
 }
 .lsc-hatch[data-state=open] .lsc-hatch-mark{
- position:absolute;top:auto;bottom:1%;left:58%;transform:translateX(-50%);font-size:clamp(9px,1.8vw,12px);
- line-height:1;text-shadow:0 1px 2px #4e3220,0 0 3px #4e3220;color:#ffedc8;
+ position:absolute;z-index:3;top:auto;bottom:0;left:58%;transform:translate(-50%,100%);
+ width:max-content;font-size:clamp(10px,1.8vw,12px);
+ color:#fff1cf;text-shadow:0 1px 3px #24170c,0 0 4px #24170c;
+ opacity:0;pointer-events:none;
 }
-@keyframes lsc-stairwell-lights{from{opacity:.13;filter:brightness(.7)}to{opacity:1;filter:none}}
-@keyframes lsc-descend-hatch{to{transform:scale(3.35);filter:brightness(.62) sepia(.08)}}
-@media(prefers-reduced-motion:reduce){.lsc-hatch[data-state=open]::before{animation:none}}
+.lsc-hatch[data-state=open]:focus-visible .lsc-hatch-mark{opacity:1}
+.lsc-room[data-cellar=open] .lsc-world{visibility:hidden}
+@keyframes lsc-descend-hatch{
+  0%{transform:none;filter:none;opacity:1}
+  55%{transform:scale(2.15);filter:brightness(.91);opacity:1}
+  to{transform:scale(5.2);filter:brightness(.38);opacity:.28}
+}
+@media(prefers-reduced-motion:reduce){
+ .lsc-room .lsc-world,.lsc-room .lsc-cellar{animation-duration:1ms!important}
+ .lsc-hatch[data-state=open]::after{animation:none}
+}
+
+@keyframes lsc-cerniera-fotogrammi {
+ 0.00000%{background-position:0.00000% 0.00000%}
+ 2.99040%{background-position:16.66667% 0.00000%}
+ 6.03567%{background-position:33.33333% 0.00000%}
+ 9.13580%{background-position:50.00000% 0.00000%}
+ 12.29081%{background-position:66.66667% 0.00000%}
+ 15.50069%{background-position:83.33333% 0.00000%}
+ 18.76543%{background-position:100.00000% 0.00000%}
+ 22.08505%{background-position:0.00000% 33.33333%}
+ 25.45953%{background-position:16.66667% 33.33333%}
+ 28.88889%{background-position:33.33333% 33.33333%}
+ 32.37311%{background-position:50.00000% 33.33333%}
+ 35.91221%{background-position:66.66667% 33.33333%}
+ 39.50617%{background-position:83.33333% 33.33333%}
+ 43.15501%{background-position:100.00000% 33.33333%}
+ 46.85871%{background-position:0.00000% 66.66667%}
+ 50.61728%{background-position:16.66667% 66.66667%}
+ 54.43073%{background-position:33.33333% 66.66667%}
+ 58.29904%{background-position:50.00000% 66.66667%}
+ 62.22222%{background-position:66.66667% 66.66667%}
+ 66.20027%{background-position:83.33333% 66.66667%}
+ 70.23320%{background-position:100.00000% 66.66667%}
+ 74.32099%{background-position:0.00000% 100.00000%}
+ 78.46365%{background-position:16.66667% 100.00000%}
+ 82.66118%{background-position:33.33333% 100.00000%}
+ 86.91358%{background-position:50.00000% 100.00000%}
+ 91.22085%{background-position:66.66667% 100.00000%}
+ 95.58299%{background-position:83.33333% 100.00000%}
+ 100.00000%{background-position:100.00000% 100.00000%}
+}

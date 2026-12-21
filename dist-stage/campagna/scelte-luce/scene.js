@@ -266,7 +266,7 @@ async function open({onClose,onError}={}){
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    const box=hatch.getBoundingClientRect(), wrap=world.getBoundingClientRect();
-   world.style.transformOrigin=(box.left+box.width/2-wrap.left)+'px '+(box.top+box.height/2-wrap.top)+'px';
+   world.style.transformOrigin=(box.left+box.width*.51-wrap.left)+'px '+(box.top+box.height*.60-wrap.top)+'px';
    el.dataset.cellarMotion='down';world.inert=true;footer.hidden=true;ding('pavimento');
    timer=setTimeout(()=>{
     if(closing)return;
