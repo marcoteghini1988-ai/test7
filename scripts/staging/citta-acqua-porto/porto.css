@@ -1,93 +1,35 @@
-/* Acqua, infrastrutture portuali. Le misure sono riferite alle aree di
-   tocco originali. La stessa tavola alpha fornisce due livelli registrati.
-   Un piccolo sormonto lungo la soglia evita fessure durante il rilievo. */
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="salvage"] {
-  --base:url("./citta/acqua/raccordi/porto/salvage-rovina.webp");
-  --dx:3%; --dy:18%; --larghezza:88%; --altezza:96%;
-  --taglio:0 69%, 65% 74%, 100% 58%;
-  --perno:72%; --piedi-x:47%; --piedi-y:10%; --piedi-w:93%; --piedi-h:28%;
-  --pietra-ombra:rgba(4,23,25,.85);
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="landmark"] {
-  --base:url("./citta/acqua/raccordi/porto/landmark-rovina.webp");
-  --dx:0%; --dy:0%; --larghezza:100%; --altezza:88%;
-  --taglio:0 81%, 31% 84%, 81% 87%, 100% 55%;
-  --perno:86%; --piedi-x:50%; --piedi-y:-3%; --piedi-w:104%; --piedi-h:16%;
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio[data-edificio="shop"] {
-  --base:url("./citta/acqua/raccordi/porto/shop-rovina.webp");
-  --dx:6%; --dy:14.5%; --larghezza:95%; --altezza:78%;
-  --taglio:0 77%, 16% 91%, 66% 86%, 100% 84%;
-  --perno:90%; --piedi-x:53%; --piedi-y:12%; --piedi-w:100%; --piedi-h:18%;
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/salvage-restauro.webp"]) {
-  --base:url("./citta/acqua/raccordi/porto/salvage-restauro.webp");
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/landmark-restauro.webp"]) {
-  --base:url("./citta/acqua/raccordi/porto/landmark-restauro.webp");
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:has(img[src$="/porto/shop-restauro.webp"]) {
-  --base:url("./citta/acqua/raccordi/porto/shop-restauro.webp");
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio:is([data-edificio="landmark"],[data-edificio="shop"],[data-edificio="salvage"]) {
-  &::after, & .edificio-foto {
-    position:absolute; left:var(--dx); bottom:var(--dy); top:auto;
-    width:var(--larghezza); height:var(--altezza); pointer-events:none;
-  }
-  &::after {
-    content:""; display:block; z-index:-1;
-    background:var(--base) center/100% 100% no-repeat;
-    transform:none; filter:drop-shadow(0 3px 2px #091c1c96);
-    clip-path:polygon(var(--taglio),100% 100%,0 100%);
-  }
+/* Acqua, infrastrutture portuali. Le fondamenta e la via restano ferme.
+   La larghezza stabilisce la scala, anche sugli schermi più stretti. */
+#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
+  --piedi-y:-2%; --piedi-w:104%; --piedi-h:17%;
+  &::after {content:none!important}
   & .edificio-foto {
-    object-fit:fill; transform-origin:50% var(--perno);
-    clip-path:polygon(0 0,var(--taglio),100% 0);
-    transition:transform 220ms ease, filter 220ms ease;
+    top:auto; bottom:0; left:0; width:100%; height:auto;
+    object-fit:contain; transform-origin:center bottom;
+    filter:drop-shadow(1px 2px 1px #15110add) drop-shadow(5px 3px 3px #241c125e);
   }
   &[aria-pressed=true] .edificio-foto {
-    transform:translateY(1.8%) scale(1.045,1.10); filter:brightness(1.09);
+    transform:scale(1.045,1.085); filter:brightness(1.12) drop-shadow(2px 3px 2px #15110aac)
+  }
+  &[data-edificio="production"] .edificio-foto {
+    left:20%; width:80%; transform-origin:0 80%;
   }
 }
 @media(prefers-reduced-motion:reduce){
  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio .edificio-foto {transition:none!important}
-}
-#app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
-  &:is([data-edificio="production"],[data-edificio="arena"],[data-edificio="locks"],[data-edificio="workshop"]) .edificio-foto {
-    object-fit:fill; transform-origin:center bottom;
-    top:auto; bottom:0; height:88%;
-    filter:drop-shadow(1px 2px 1px #18181099);
-  }
-  &[data-edificio="production"] .edificio-foto {left:22%; width:78%; height:77%}
-  &[data-edificio="arena"] .edificio-foto {height:76%}
-  &[data-edificio="locks"]::after {content:none}
-  &:is([data-edificio="production"],[data-edificio="arena"],[data-edificio="locks"],[data-edificio="workshop"])[aria-pressed=true] .edificio-foto {
-    transform:scale(1.045,1.09);filter:drop-shadow(1px 3px 2px #181810aa) brightness(1.12)
-  }
-}
-@media (max-aspect-ratio:3/5) {
-  #app[data-citta="acqua"][data-scena="citta"] #strutture .edificio {
-    &[data-edificio="salvage"] {--altezza:79%; --dy:24%; --piedi-y:16%}
-    &[data-edificio="landmark"] {--altezza:60%}
-    &[data-edificio="shop"] {--altezza:51%}
-    &[data-edificio="arena"] .edificio-foto {height:57%}
-    &[data-edificio="production"] .edificio-foto {height:61%}
-    &[data-edificio="workshop"] .edificio-foto {height:61%}
-    &[data-edificio="locks"] .edificio-foto {height:68%}
-  }
 }
 #app[data-citta="acqua"] #stage [data-piano-moto] {pointer-events:none}
 #app[data-citta="acqua"] #stage[data-sembra-largo=true] [data-piano-moto] {
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
 }
 .laguna-parte {position:absolute;pointer-events:none;display:block;user-select:none}
-.laguna-appoggio {filter:drop-shadow(1px 3px 2px #03202bc4)}
-.laguna-rotore {overflow:hidden;mask-image:linear-gradient(black 95%,transparent)}
-.laguna-ruota {transform-origin:50% 50%}
-.laguna-ruota.posteriore {filter:brightness(.54)}
-/* L’asse resta orizzontale, sul bordo della prima banchina.
-   Proiettiamo il disco sulla diagonale della corrente locale. */
-.laguna-rotore {bottom:65.6%;aspect-ratio:1.38}
-.laguna-disco {transform:matrix(.69,.48,0,1,0,0)}
-.laguna-ruota {aspect-ratio:1}
+.laguna-rotore {
+  bottom:65.4%;aspect-ratio:1.104; transform:translateY(17.6%);
+  overflow:hidden;mask-image:linear-gradient(black 92%,transparent)
+}
+.laguna-ruota.posteriore {filter:brightness(.55)}
+.laguna-disco {transform:matrix(.63,.48,0,1,0,0)}
 .laguna-mozzo {clip-path:circle(10.5% at 50% 50%)}
+@media(max-aspect-ratio:3/5){
+ .laguna-rotore {transform:translateY(23.2%)}
+}

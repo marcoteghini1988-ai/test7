@@ -8,18 +8,18 @@ const css=await readFile(cssFile,'utf8');
 if(cfg.id!=='acqua'||!css.includes('Acqua: edifici ridisegnati')||css.includes('Acqua, infrastrutture portuali'))throw Error('Tavola Acqua non pronta per il porto.');
 // Centro x, soglia y, larghezza e altezza dei sette pulsanti, in % della scena.
 const port={
-  arena:[73.5,23,32,11], locks:[74,38.5,22,11],
-  production:[23.5,33.2,32,14], workshop:[75,55,31,15],
-  shop:[24,51.4,29.5,14], landmark:[75,73.5,31,12],
-  salvage:[23.5,78.1,29,16]
+  arena:[75,22.7,24,12], locks:[76,37.1,19.5,9],
+  production:[23.8,34.6,29,11], workshop:[74,51.5,24.5,11],
+  shop:[28.3,51.2,22.5,10], landmark:[73.5,69.6,26,12],
+  salvage:[26,74.4,25.5,12]
 };
 if(!Object.keys(port).every(id=>cfg.landmarks.some(x=>x.id===id)))throw Error('Inventario porto incompleto.');
 const target=join(water,'raccordi','porto');
 await mkdir(target,{recursive:true});
-const buildings=['salvage','shop','landmark','arena','production'];
-const scenery=['valle','palo','ruota','schiuma','scia'];
+const buildings=['salvage','shop','landmark','arena','production','locks','workshop'];
+const scenery=['valle','scivolo','ruota','schiuma'];
 await Promise.all([...scenery,...buildings.flatMap(id=>['rovina','restauro'].map(state=>id+'-'+state))].map(name=>
-  copyFile(new URL('./art/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
+  copyFile(new URL('./alpe/'+name+'.webp',import.meta.url),join(target,name+'.webp'))));
 cfg.background=cfg.wideBackground='raccordi/porto/valle.webp';
 delete cfg.foreground;
 cfg.landmarks=cfg.landmarks.map(x=>{
@@ -32,7 +32,7 @@ cfg.landmarks=cfg.landmarks.map(x=>{
   return item;
 });
 // I nove incontri restano sulla via e non si sovrappongono alle porte.
-const street=[[48,89],[50,81],[48,73],[44,65],[46,57],[46,49],[46,41],[47,33],[46,25]];
+const street=[[44,89],[47,81],[49,74],[47,65],[49,57],[49,49],[48,41],[52,33],[51,25]];
 cfg.opponents.forEach((person,i)=>{[person.x,person.y]=street[i]});
 await writeFile(cfgFile,JSON.stringify(cfg)+'\n');
 await writeFile(cssFile,css+'\n'+await readFile(new URL('./porto.css',import.meta.url),'utf8'));
