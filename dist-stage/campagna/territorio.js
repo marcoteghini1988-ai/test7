@@ -66,6 +66,7 @@
      if(id==='fuoco'&&slug==='fuoco'&&/^art\/workshop-termica(?:-[a-z]+)?\.webp$/.test(file))return u.href;
      if(id==='luce'&&slug==='luce'&&/^art\/officina-lenti-(?:ruin|restored)(?:-(?:tetto|corpo))?\.webp$/.test(file))return u.href;
      if(id==='luce'&&slug==='luce'&&/^art\/forgia-luce-(?:shop|locks|salvage)-(?:ruin|restored)(?:-(?:tetto|corpo))?\.webp$/.test(file))return u.href;
+     if(id==='acqua'&&slug===id&&file.startsWith('art/strati/'))return u.href;
      if(id===slug&&/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(file))return new URL(id+'/'+file,artRoot).href;
    }
    return u.href;
