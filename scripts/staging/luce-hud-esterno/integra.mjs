@@ -11,10 +11,10 @@ export function patchParent(source){
  // Use exactly the existing HomeMapPull transparency and iframe full-frame
  // behavior. The historical name of the private flag is kept for compatibility.
  const update=/setVolteraExterior\(active\s*===\s*'fulmine'\s*&&\s*exterior\)/g;
- source=one(source,update,"setVolteraExterior((active==='fulmine'||active==='luce')&&exterior)");
+ source=one(source,update,"setVolteraExterior(!!active&&exterior)");
  const vals=source.match(/volteraExterior\s*&&\s*active\s*===\s*'fulmine'|active\s*===\s*'fulmine'\s*&&\s*volteraExterior/g);
  if(vals?.length!==2)throw Error('HUD Luce: mancano i due agganci React di trasparenza e viewport');
- source=source.replaceAll(/volteraExterior\s*&&\s*active\s*===\s*'fulmine'|active\s*===\s*'fulmine'\s*&&\s*volteraExterior/g,"volteraExterior&&(active==='fulmine'||active==='luce')");
+ source=source.replaceAll(/volteraExterior\s*&&\s*active\s*===\s*'fulmine'|active\s*===\s*'fulmine'\s*&&\s*volteraExterior/g,"volteraExterior&&!!active");
  // Keep the generic locale logic and semantic name, but never let its text replacement destroy the icon.
  source=one(source,/if\(back\s*&&\s*active\s*!==\s*'fulmine'\)/g,"if(back&&active!=='fulmine'&&active!=='luce')");
  return source;
@@ -75,3 +75,4 @@ async function main(){
  }else throw Error('Uso: integra.mjs source <checkout> | dist <dist-staging>');
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)await main();
+

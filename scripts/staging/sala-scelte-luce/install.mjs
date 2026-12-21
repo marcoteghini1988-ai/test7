@@ -83,7 +83,7 @@ const salvage=cfg.landmarks.find(x=>x.id==='salvage');if(!salvage)throw Error('C
 salvage.name='Sala delle Scelte';salvage.description='Tre bauli, tre lettere e una botola chiusa. Qui si trova il frammento speciale di Luce.';
 await Promise.all([
  writeFile(join(room,'scene.js'),s),writeFile(join(room,'scene.css'),style),copyFile(join(here,'stanza.webp'),join(room,'stanza.webp')),copyFile(join(here,'sotterraneo.webp'),join(room,'sotterraneo.webp')),
- copyFile(join(here,'soglia-scale.svg'),join(room,'soglia-scale.svg')),
+ copyFile(join(here,'soglia-scavata.webp'),join(room,'soglia-scavata.webp')),
  writeFile(R('campagna','territorio.js'),t),writeFile(ti,html),writeFile(cc,JSON.stringify(cfg,null,2)+'\n')
 ]);
 console.log('Collaudo Luce: Sala delle Scelte installata.');

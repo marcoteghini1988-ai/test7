@@ -1,8 +1,3 @@
-.fd-hatch[data-state=open]::before{
- z-index:0;clip-path:polygon(7% 9%,71% 9%,89% 89%,13% 89%);
- background:repeating-linear-gradient(169deg,#0d1016 0 7px,#2b2924 8px 11px,#17191b 12px 15px);
- box-shadow:inset 4px 3px 14px #000;
-}
 .fd-hatch[data-state=open]::after{
  z-index:1;background-position:84.23% 45%;background-size:363.12% 2021.05%;
  clip-path:polygon(1% 3%,74% 3%,99% 98%,11% 98%);
@@ -21,18 +16,17 @@
 .fd-room[data-cellar-motion=down] .fd-world{animation:fd-descend-hatch .42s ease-in both}
 .fd-room[data-cellar=open] .fd-cellar{animation:fd-cellar-arrive .32s ease-out both}
 .fd-room[data-cellar-motion=up] .fd-cellar{animation:fd-cellar-return .28s ease-in both}
-@keyframes fd-descend-hatch{to{transform:scale(4.2);filter:brightness(.05)}}
 @keyframes fd-cellar-arrive{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes fd-cellar-return{from{opacity:1}to{opacity:0;transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.fd-room .fd-world,.fd-room .fd-cellar,.fd-hatch[data-state=open]::after{animation-duration:1ms!important}}
 .fd-hatch[data-state=open]::before{
- clip-path:none;background:transparent url('./soglia-scale.svg') center/100% 100% no-repeat;box-shadow:none;
- animation:fd-stairwell-lights .58s cubic-bezier(.25,.68,.26,1) both;
+ clip-path:none;background:transparent url('./soglia-scavata.webp') center/100% 100% no-repeat;box-shadow:none;
+ animation:fd-stairwell-lights .46s .08s cubic-bezier(.25,.68,.26,1) both;
 }
 .fd-hatch[data-state=open] .fd-hatch-mark{
  position:absolute;top:auto;bottom:1%;left:58%;transform:translateX(-50%);font-size:clamp(9px,1.8vw,12px);
  line-height:1;text-shadow:0 1px 2px #4e3220,0 0 3px #4e3220;color:#ffedc8;
 }
 @keyframes fd-stairwell-lights{from{opacity:.13;filter:brightness(.7)}to{opacity:1;filter:none}}
-@keyframes fd-descend-hatch{to{transform:scale(4.2);filter:brightness(.52) sepia(.12)}}
+@keyframes fd-descend-hatch{to{transform:scale(3.35);filter:brightness(.62) sepia(.08)}}
 @media(prefers-reduced-motion:reduce){.fd-hatch[data-state=open]::before{animation:none}}

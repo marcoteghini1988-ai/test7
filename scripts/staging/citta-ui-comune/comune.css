@@ -1,0 +1,31 @@
+html[data-eclissi-city-map-only] #app #hud,
+html[data-eclissi-city-map-only] #app[data-scena=citta] #guida,
+html[data-eclissi-city-map-only] #app[data-voltera]>header,
+html[data-eclissi-city-map-only] #app[data-voltera][data-scena=citta] :is(#suggerimento,#azzera){display:none!important}
+html[data-eclissi-city-map-only] #app #firma-ispezione{display:none!important}
+html[data-eclissi-city-map-only] #app .scheda-ispezione #titolo-ispezione{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+html[data-eclissi-city-map-only] #app[data-scena=citta] .persona .stemma{background:none;border-color:transparent;box-shadow:none;text-shadow:0 2px 3px #08141f,0 0 7px #08141f}
+html[data-eclissi-city-map-only] #app[data-scena=citta] .persona:has(.persona-immagine):not([aria-pressed=true]) .stemma{opacity:0}
+html[data-eclissi-city-map-only] #app[data-scena=citta] #azioni-pannello #categoria-azioni{display:none}
+html[data-eclissi-city-map-only] #app[data-scena=citta] #azioni-pannello{background:linear-gradient(180deg,#172e3be8,#102531ee);border-color:#a6906f99;box-shadow:0 3px 9px #1112137a;border-radius:12px}
+:root body [data-citta-uniforme][data-citta-uniforme][data-citta-uniforme] button[data-citta-room-back]:not([hidden]){
+ position:absolute!important;inset:calc(var(--citta-interior-hud,0px) + 7px) auto auto max(9px,env(safe-area-inset-left,0px))!important;
+ box-sizing:border-box!important;width:46px!important;height:46px!important;min-width:46px;min-height:46px;
+ padding:0!important;margin:0!important;transform:none!important;display:grid;place-items:center;
+ border-radius:50%!important;border:1px solid #c9a972aa!important;color:#f2d69f!important;
+ background:#10212dcc!important;box-shadow:0 2px 6px #0008!important;z-index:16;touch-action:manipulation;
+}
+:root body [data-citta-uniforme][data-citta-uniforme][data-citta-uniforme] button[data-citta-room-back] svg{width:26px;height:26px;border:0;pointer-events:none}
+:root body [data-citta-uniforme][data-citta-uniforme][data-citta-uniforme] button[data-citta-room-back]:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}
+:root body [data-citta-uniforme][data-citta-uniforme][data-citta-uniforme] [data-citta-room-title]:not([hidden]){
+ position:absolute!important;top:calc(var(--citta-interior-hud,0px) + 7px)!important;
+ left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
+ width:min(calc(100% - 112px),560px)!important;min-height:46px;display:grid;align-content:center;justify-items:center;
+ box-sizing:border-box;margin:0!important;padding:0!important;text-align:center;z-index:9;pointer-events:none;
+ color:#fff1d2;text-shadow:0 1px 3px #151310,0 2px 8px #111;
+}
+[data-citta-room-title]:is(h2,strong),[data-citta-room-title] :is(h2,.cgc-kicker){font:700 clamp(15px,4.2vw,24px)/1.14 Georgia,serif!important;margin:0!important}
+[data-citta-room-title] :is(.fd-kicker,.fa-kicker){display:none}
+[data-citta-market] > .approved-village-panel-head{position:static;pointer-events:none}
+[data-citta-market] > .approved-village-panel-head button[data-citta-room-back]{pointer-events:auto}
+[data-citta-market] > .approved-village-panel-scroll{top:calc(var(--citta-interior-hud,0px) + 60px)!important}
