@@ -516,6 +516,12 @@
   }
  });
  function inspect(it){
+   if(slug==='acqua'&&it.id==='landmark'&&window.LoggiaMaree?.open({
+     onClose:()=>{sceneToMap();choose('building',it.id,true,false);}
+   })){
+     room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+     jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
    if(slug==='luce'&&arenaStage()&&it.id==='locks'&&window.LuceQuattroPrismi){
      const openPrismi=(preview=false,startIndex=0)=>{
        const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,startIndex,switchPreview:openPrismi,
