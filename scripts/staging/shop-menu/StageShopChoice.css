@@ -23,12 +23,12 @@
 
 /* Product scale follows the fixed cabinets and shelves. The interaction
    regions, captions, card detail and opening animations retain their size. */
-.market-room .market-world [data-stall=decks] .deck-spine,
-.market-room .market-world[data-home-stock=true] [data-stall=decks] .deck-spine{height:46%}
-.market-room .market-world [data-stall=singles] .glass-stock .stall-face,
-.market-room .market-world[data-home-stock=true] [data-stall=singles] .glass-stock .stall-face{height:45%}
-.market-room .market-world [data-stall=packs] .shelf .foil,
-.market-room .market-world[data-home-stock=true] [data-stall=packs] .shelf .foil{height:46%}
+.market-room .market-walk .market-world [data-stall=decks] .deck-spine,
+.market-room .market-walk .market-world[data-home-stock=true] [data-stall=decks] .deck-spine{height:46%}
+.market-room .market-walk .market-world [data-stall=singles] .glass-stock .stall-face,
+.market-room .market-walk .market-world[data-home-stock=true] [data-stall=singles] .glass-stock .stall-face{height:45%}
+.market-room .market-walk .market-world [data-stall=packs] .shelf .foil,
+.market-room .market-walk .market-world[data-home-stock=true] [data-stall=packs] .shelf .foil{height:46%}
 .market-room .ledger .stock .stall-face{width:72%;max-width:107px;margin-inline:auto}
 .market-room .ledger .stock .stall-face img{width:100%;max-width:100%;margin:0}
 .market-room .ledger .deck-display .deck-spine{width:60%;max-width:103px;margin-inline:auto}
