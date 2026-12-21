@@ -335,13 +335,14 @@ function createVoltera(options={}){
   // Dedicated Luce plant, provisional trial parameters copied from the approved Voltèra template.
   // Both balances remain in the native Luce ledger; only the timing/track fields are new.
   const isLuce=label==='Luce';
+  const centralTracks = true;
   const {capacities:luceCap,energyRates:luceEnergy,minutes:luceWork,creditCosts,energyCosts}=centralPlantRules;
   const luceCosts={crediti:creditCosts,energia:energyCosts};
   const luceLevels=(s,id)=>id==='crediti'?s.level:s.luceEnergyLevel;
   const luceDue=(s,id)=>s.luceJobs[id];
   const luceLimit=(level)=>luceCap[Math.max(0,level-1)];
   const ratesFor=s=>{
-   if(!isLuce)return LEVELS[s.level];
+   if(!centralTracks)return LEVELS[s.level];
    return {creditCapacity:s.level?luceLimit(s.level):LEVELS[0].creditCapacity,
     capacity:s.level?luceLimit(s.luceEnergyLevel??s.level):0,
     creditsPerMinute:s.level?luceLimit(s.level)/5760:0,
@@ -384,7 +385,7 @@ function createVoltera(options={}){
     nextRate:level&&level<luceCap.length?(id==='crediti'?luceCap[level]/96:luceEnergy[level]):null};
   }
   function luceQuote(id,s=read()){
-   if(!isLuce||!Object.hasOwn(luceCosts,id))return result(false,'invalid');
+   if(!centralTracks||!Object.hasOwn(luceCosts,id))return result(false,'invalid');
    const d=luceDeposit(s,id);
    if(!s.level)return result(false,'inactive');
    if(d.remaining)return result(false,'running');
@@ -404,7 +405,7 @@ function createVoltera(options={}){
    return write(next)?q:result(false,'storage');
   }
   function luceSpeedQuote(id,s=read()){
-   if(!isLuce||!Object.hasOwn(luceCosts,id))return result(false,'invalid');
+   if(!centralTracks||!Object.hasOwn(luceCosts,id))return result(false,'invalid');
    const d=luceDeposit(s,id);
    if(!s.level||!d.remaining||!d.finishAt)return result(false,'inactive');
    return {ok:true,id,from:d.level,finishAt:d.finishAt,prisms:centralPlantRules.timePrisms(d.remaining),revision:s.revision};
@@ -421,7 +422,7 @@ function createVoltera(options={}){
     luceRushReceipt:{id,finishAt:q.finishAt,prisms:q.prisms},revision:s.revision+1};
    return write(next)?q:result(false,'storage');
   }
-  const lucePlant=isLuce?Object.freeze({
+  const plantDeposits=centralTracks?Object.freeze({
    quote:luceQuote,start:luceStart,quoteSpeed:luceSpeedQuote,speed:luceSpeed,
    snapshot(){const s=read();return {active:!!s.level,credits:Math.floor(s.credits),
     deposits:{crediti:luceDeposit(s,'crediti'),energia:luceDeposit(s,'energia')}};}
@@ -430,10 +431,10 @@ function createVoltera(options={}){
   function read(){
    if(storage){try{
     const saved=JSON.parse(storage.getItem(key));
-    if(saved&&safeInt(saved.level)&&(isLuce?saved.level<=4:!!LEVELS[saved.level])&&safeInt(saved.revision)&&
+    if(saved&&safeInt(saved.level)&&(centralTracks?saved.level<=4:!!LEVELS[saved.level])&&safeInt(saved.revision)&&
        safeNumber(saved.credits)&&safeNumber(saved.energy)&&safeNumber(saved.last))record=saved;
    }catch{/* Keep the last readable state. */}}
-   if(isLuce)return settleLuce(record,Math.max(record.last,clock()));
+   if(centralTracks)return settleLuce(record,Math.max(record.last,clock()));
    const rates=LEVELS[record.level], current=Math.max(record.last,clock()), minutes=(current-record.last)/60;
    return {...record,last:current,credits:record.level?Math.min(rates.creditCapacity,accruingCredits(record.credits,rates.creditCapacity,(current-record.last)*1000)):Math.min(rates.creditCapacity,record.credits),
            energy:Math.min(rates.capacity,record.energy+minutes*rates.energyPerMinute)};
@@ -560,21 +561,21 @@ function createVoltera(options={}){
    }
   });
   function status(){const s=read(), rates=ratesFor(s), m=marketView(s);
-   return {element:label,level:s.level,credits:isLuce?m.credits:STAGE_FUNDS,energy:isLuce?Math.floor(s.energy):STAGE_FUNDS+(safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0),earnedResource:safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0,earnedCredits:m.earnedCredits,...rates,unlimited:!isLuce,
+   return {element:label,level:s.level,credits:m.credits,energy:Math.floor(s.energy),earnedResource:safeInt(s.stageTreasureEnergy)?s.stageTreasureEnergy:0,earnedCredits:m.earnedCredits,...rates,unlimited:false,
     marketCredits:m.credits,marketCapacity:m.capacity,marketCreditsPerMinute:m.rate,inventory:{...inventory},prices};
   }
-  function credit(amount){if(!safeInt(amount))return result(false,'invalid');const rates=LEVELS[read().level];set(Math.min(rates.creditCapacity,get()+amount));return result(true);}
+  function credit(amount){if(!safeInt(amount))return result(false,'invalid');const rates=ratesFor(read());set(Math.min(rates.creditCapacity,get()+amount));return result(true);}
   function spendCredits(amount){return safeInt(amount)?result(true):result(false,'invalid');}
-  function activate(){const s=read();if(s.level)return result(false,'owned');return write({...s,level:1,...(isLuce?{luceEnergyLevel:1}:{})})?result(true):result(false,'invalid');}
+  function activate(){const s=read();if(s.level)return result(false,'owned');return write({...s,level:1,...(centralTracks?{luceEnergyLevel:1}:{})})?result(true):result(false,'invalid');}
   function quoteUpgrade(s=read()){
-   if(isLuce)return luceQuote('crediti',s);
+   if(centralTracks)return luceQuote('crediti',s);
    if(!s.level)return result(false,'inactive');
    const cost=LEVELS[s.level].nextUpgrade;if(cost===null)return result(false,'max');
    const credits=Math.min(cost,Math.floor(s.credits)),missing=cost-credits;
    return {ok:true,cost,credits,missing,prisms:Math.ceil(missing/2),revision:s.revision,from:s.level};
   }
   function upgrade(accepted){
-   if(isLuce)return luceStart(accepted?.id??'crediti',accepted);
+   if(centralTracks)return luceStart(accepted?.id??'crediti',accepted);
    const s=read(),q=quoteUpgrade(s);
    if(!q.ok)return q;
    if(q.prisms&&!accepted)return {...q,ok:false,reason:'confirm-prisms'};
@@ -603,8 +604,8 @@ function createVoltera(options={}){
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,lucePlant,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,quoteUpgrade,upgrade,purchase,consume,market,workshop});
+  return Object.freeze({status,plantDeposits,lucePlant:isLuce?plantDeposits:undefined,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,quoteUpgrade,upgrade,purchase,consume,market,workshop});
  }
- const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:LEVELS.length-1});
+ const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:centralPlantRules.capacities.length});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;
 })(globalThis);

@@ -62297,7 +62297,7 @@ var MeshoptDecoder = (function () {
 const floorDepth={soreno:-0.62,voltillery:-0.75};
 const source=(base,file)=>new URL(file,base).href;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-async function makeEncounter(canvas,base,signal){
+async function makeEncounter(canvas,base,signal,localEncounter){
  let renderer=null,frame=0,running=false,disposed=false,last=0,painted=false;
  const abort=()=>{disposed=true;cancelAnimationFrame(frame);renderer?.dispose();};
  signal.addEventListener('abort',abort,{once:true});
@@ -62316,7 +62316,7 @@ async function makeEncounter(canvas,base,signal){
  key.target.position.set(0,0,-0.8);key.castShadow=true;
  Object.assign(key.shadow.camera,{left:-0.54,right:.54,top:.54,bottom:-0.54,near:.05,far:2.8});
  key.shadow.mapSize.set(512,512);key.shadow.normalBias=.0013;key.shadow.bias=-2e-4;
- const rim=new DirectionalLight('#8fcfff',1.32);rim.position.set(.9,.53,.2);
+ const rim=new DirectionalLight(localEncounter?.ink||'#8fcfff',1.32);rim.position.set(.9,.53,.2);
  scene.add(fill,key,key.target,rim);
  const floor=new Mesh(new PlaneGeometry(1.48,.78),new ShadowMaterial({color:new Color('#131521'),opacity:.43,depthWrite:false}));
  floor.rotation.x=-Math.PI/2;floor.position.set(0,.001,-0.73);floor.receiveShadow=true;scene.add(floor);
@@ -62326,7 +62326,8 @@ async function makeEncounter(canvas,base,signal){
   const results=await Promise.all([
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',-.197,0,floorDepth.soreno,.174,.18,false],
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
-  ].map(async ([file,x,y,z,height,angle,hover])=>{
+  ].map(async ([file,x,y,z,height,angle,hover],i)=>{
+   if(localEncounter){file=localEncounter.models[i];if(i===1){x=.055;y=.025;z=floorDepth.soreno+.005;}}
    const gltf=await loader.loadAsync(source(base,file));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
    const sceneRoot=gltf.scene;sceneRoot.updateMatrixWorld(true);
@@ -62354,13 +62355,18 @@ async function makeEncounter(canvas,base,signal){
   mixers=results.filter(Boolean);
  }catch(err){dispose();throw err;}
 
- function resize(width,height,ratio){
+ function resize(width,height,ratio,placement){
   if(disposed||!width||!height)return;
-  const focal=Math.max(height*.59,width*.41);
+  const focal=placement?placement.height*(camera.position.z-floorDepth.soreno)/.174:Math.max(height*.59,width*.41);
   camera.aspect=width/height;
   camera.fov=2*Math.atan(height/(2*focal))*180/Math.PI;
   camera.setViewOffset(width,height,0,height*.285,width,height);
   camera.updateProjectionMatrix();
+  if(placement&&mixers[0]){
+   const root=mixers[0].root,foot=new Vector3(root.position.x,0,root.position.z).project(camera);
+   camera.setViewOffset(width,height,(foot.x+1)*width/2-placement.x,height*.285+(1-foot.y)*height/2-placement.y,width,height);
+   camera.updateProjectionMatrix();
+  }
   renderer.setPixelRatio(Math.min(1.6,ratio));
   renderer.setSize(width,height,false);
   draw();

@@ -444,7 +444,8 @@
    }else{
      const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged;
      const central=it.role==='production', resource=central?eco.status():null;
-     const luceCentral=central&&slug==='luce',scelte=slug==='luce'&&it.id==='salvage';
+     const centraleADueDepositi=central&&!!eco.plantDeposits;
+     const luceCentral=central&&(slug==='luce'||centraleADueDepositi),scelte=slug==='luce'&&it.id==='salvage';
      text(caption,scelte?(done?'Restaurato · Sala delle Scelte':'Sala delle Scelte · in rovina'):luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,it.name);
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
@@ -455,7 +456,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done))buttons.push({kind:arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(slug==='luce'&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
+     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(slug==='luce'&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
        buttons.push({kind:central?'rebuild':'restore',caption:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          if(!luceCentral){if(restoreBuilding(it)){renderPopover();jade.focus();}return;}
@@ -468,14 +469,14 @@
          }));
        }});
      }
-     if(central&&done&&slug!=='luce'&&resource.nextUpgrade!==null){
+     if(central&&done&&!luceCentral&&resource.nextUpgrade!==null){
        buttons.push({kind:'upgrade',cost:resource.nextUpgrade,fire:()=>{
          if(potenziaCentrale()){renderPopover();jade.focus();}
        }});
      }
      jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,restored:done,
-      level:central&&!luceCentral?resource.level:null,busy:luceCentral&&luceRebuilding,
-      depositAllAtMax:luceCentral&&done&&Object.values(eco.lucePlant?.snapshot()?.deposits??{})
+      level:central&&!luceCentral?resource.level:null,centralStyle:centraleADueDepositi,busy:luceCentral&&luceRebuilding,
+      depositAllAtMax:luceCentral&&done&&Object.values(eco.plantDeposits?.snapshot()?.deposits??{})
         .filter(d=>d.level>=4&&d.nextCost===null&&!d.remaining).length===2,buttons,exit:()=>unchoose(true),
       summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
    }
@@ -545,6 +546,18 @@
      eco,onClose:()=>choose('building',it.id,true,false),onUpdate:()=>{refreshEconomy();updateMarkers();}
    }))return;
    if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged){failure('locked');return;}
+   // The native battle/settlement bridge remains the sole authority.
+   if(arenaStage()&&it.role==='arena'&&window.CampagnaArena?.open({
+     slug,element:cfg.element,accent:cfg.accent,title:it.name,boss:cfg.boss,tiers:arenaTiers,
+     interior:it.interior,restoredInterior:it.restoredInterior,
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:wins.size,arenaNotice}),
+     available:id=>id==='boss'?!wonBoss&&wins.size===9&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
+     challenge:id=>{if(id==='boss'){if(!wonBoss&&wins.size===9&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
+     close:()=>{sceneToMap();choose('building',it.id,true,false);}
+   })){
+     room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+     jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
    if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
      title:it.name,boss:cfg.boss,tiers:arenaTiers,
      state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:wins.size,crossCity:!!ponte?.active,arenaNotice}),
@@ -587,6 +600,7 @@
  function renderRoom(focusHeading=false){
    const it=room;if(!it)return;
    if(slug==='luce'&&it.id==='locks'&&document.querySelector('dialog[data-luce-prismi][open]'))return;
+   if(it.role==='arena'&&window.CampagnaArena?.opened){window.CampagnaArena.refresh();return;}
    if(slug==='luce'&&it.role==='arena'&&window.LuceArena?.opened){window.LuceArena.refresh();return;}
    const isRestored=restored.has(it.id), now=eco.status();
    const cat=q('#categoria-ispezione'), title=q('#titolo-ispezione'), body=q('#testo-ispezione');

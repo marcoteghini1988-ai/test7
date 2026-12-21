@@ -19,19 +19,20 @@
   frame.referrerPolicy='same-origin';frame.src=shell.href;
   // Luce renders approved art behind this neutral interstitial until the child
   // has decoded it. Never show the workshop's legacy exterior to embedded users.
-  const optical=city==='luce';
+  const optical=true; // stage-room-decode-v1
   const progress=document.createElement('div');
   if(optical){
    frame.style.visibility='hidden';
    progress.setAttribute('role','status');
    progress.style.cssText='position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;gap:.8rem;background:#141512;color:#f0dfb8;font:600 1rem system-ui';
-   progress.textContent='Apertura dell’Officina di Luce…';
+   progress.textContent='Apertura: '+label+'…';
   }
-  let watchdog;
+  let watchdog, failedOnce=false;
   function failed(){
    clearTimeout(watchdog);
-   if(!optical||!progress.isConnected)return;
-   progress.textContent='Impossibile aprire l’Officina di Luce.';
+   if(failedOnce||!optical||!progress.isConnected)return;
+   failedOnce=true;
+   progress.textContent='Impossibile aprire: '+label+'.';
    const back=document.createElement('button');back.type='button';back.textContent='Torna alla città';
    back.style.cssText='justify-self:center;cursor:pointer;color:inherit;background:#262b28;border:1px solid #bca46e;border-radius:.4rem;padding:.65rem 1rem;font:inherit';
    back.onclick=()=>dialog.close();progress.append(back);back.focus();

@@ -772,10 +772,10 @@ function panel(app,plate,refresh){
   delete plate.dataset.jade;
   active=null;
  }
- function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote,busy=false,depositAllAtMax=false}){
+ function show({city,id,label,node,status,description,buttons,level,exit,summary,restored,entryNote,busy=false,depositAllAtMax=false,centralStyle=false}){
   const title=name(city,id,label);
   // Ordinary structures have a single restoration. Plants use the economy register.
-  const luceBuilding=city==="luce"&&id==="production";
+  const luceBuilding=(centralStyle||city==="luce")&&id==="production";
   const cap=level==null?1:CampagnaEconomia.maxLevel;
   const current=level==null?Number(restored):level;
   const atMax=luceBuilding?depositAllAtMax:current>=cap;

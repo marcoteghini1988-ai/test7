@@ -29,3 +29,15 @@ html[data-eclissi-city-map-only] #app[data-scena=citta] #azioni-pannello{backgro
 [data-citta-market] > .approved-village-panel-head{position:static;pointer-events:none}
 [data-citta-market] > .approved-village-panel-head button[data-citta-room-back]{pointer-events:auto}
 [data-citta-market] > .approved-village-panel-scroll{top:calc(var(--citta-interior-hud,0px) + 60px)!important}
+
+/* local-markets: reserve the official room-title and exit row above the product ledger. */
+[data-citta-market][data-citta-uniforme] .market-room>.ledger{top:calc(var(--citta-interior-hud,0px) + 60px)!important}
+[data-citta-market] .market-room>header{inset:auto 0 max(3vh,calc(env(safe-area-inset-bottom,0px) + 10px));display:block;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:center;pointer-events:none;color:#f8e5c4;font:500 12px/1.35 system-ui}
+[data-citta-market] .market-room>header b,[data-citta-market] .market-room:has(.ledger)>header{display:none}
+[data-citta-market] .market-room .station-caption small{visibility:hidden}
+[data-citta-market]:has(.market-world>img[src$="/mercati/locali/metallo.webp"]) .market-room .market-world [data-stall=packs]{top:40.7%}
+[data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=packs]{top:37.2%;height:19.2%}
+[data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=decks],
+[data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=singles],
+[data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=swap]{top:41.5%}
+ /* local-markets-end */

@@ -12,7 +12,10 @@
   src.searchParams.set('mercatoTerritorio',city);
   src.searchParams.set('lang',window.CityJade?.lang||new URL(location.href).searchParams.get('lang')||'it');
   const stagedFinite=window.__eclissiStageStorage===true&&typeof eco.market.prismQuote==='function';
-  frame.campaignMarket=Object.freeze({city,snapshot:()=>eco.market.snapshot(),commit:entry=>eco.market.commit(entry),
+  const panoramaMercatoLocale=window.__eclissiStageStorage===true&&["acqua","ghiaccio","gravita","metallo"].includes(city)
+   ? new URL('./locali/'+city+'.webp',scriptUrl).href
+   : null;
+  frame.campaignMarket=Object.freeze({city,...(panoramaMercatoLocale?{panoramaMercatoLocale}:{}),snapshot:()=>eco.market.snapshot(),commit:entry=>eco.market.commit(entry),
    ...(stagedFinite?{prismQuote:price=>eco.market.prismQuote(price)}:{})});
   frame.src=src.href;
   function close(){
