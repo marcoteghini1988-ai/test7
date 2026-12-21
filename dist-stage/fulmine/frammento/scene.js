@@ -9,7 +9,7 @@ const chamberSpecs=Object.freeze([
  {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
  {id:'centro',label:'Sala centrale',index:0,prefix:''},
  {id:'destra',label:'Sala delle riserve della Centrale',index:1,prefix:'des-'},
- {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50+.12*(216/433-.5),.427+.12*(1024/1536)*440/433*(212/440-.5),.12*176/433]}},
+ {id:'quarta',label:'Sala del pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50+.12*(216/433-.5),.427+.12*(1024/1536)*440/433*(212/440-.5),.12*176/433]}},
 ]);
 const geometry={
  piece:[.742,.899,.085],socket:[.50,.427,.12],seated:[.50+(.12*(204/433-.5)),.427+(.12*1024/1536*440/433*(212/440-.5)),.12*112/433],pit:[.50,.775,.535,.096],
@@ -17,7 +17,7 @@ const geometry={
 };
 const mapRoom=(s,n)=>s.index===2&&['alloggio','frammento'].includes(n)?'quarta-'+n+'.webp':n==='sala'&&s.index!==0?'sala-'+s.id+'.webp':n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
-for(const room of chamberSpecs)for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
+for(const room of chamberSpecs.filter(s=>s.id!=='destra'))for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
  const id=mapRoom(room,name);if(preload.has(id))continue;
  const im=new Image();im.decoding='async';im.src=ref(id);preload.set(id,im);
 }
@@ -93,6 +93,14 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   !ownFragment(spec.index)?'Serve un frammento di Fulmine comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
  const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
+ // The stable indices/IDs still address their original economy, reward and art.
+ // Layout is independent: reserves are the far-right room. Its index is present
+ // in navigation, but the transition is blocked until the true restoration.
+ const sequence=[-1,0,2,1];
+ const reservesOpen=()=>centralOnline?.()===true;
+ const visibleSpecs=sequence.map(id=>chamberSpecs.find(s=>s.index===id));
+ const layoutIndex=id=>sequence.indexOf(id);
+
  const el=label(create('dialog','f1-room'),'Sale delle quattro serrature');
  let liberaHud=()=>{};
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
@@ -122,7 +130,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  function roomView(spec){
   const g={...geometry,...spec.geometry};
   const world=label(create('section','f1-world'),spec.label),plate=create('div','f1-plate');
-  world.dataset.sala=spec.id;world.style.setProperty('--position',spec.index);
+  world.dataset.sala=spec.id;world.style.setProperty('--position',layoutIndex(spec.index)-1);
   world.style.setProperty('--scene','url("'+ref(mapRoom(spec,'sala'))+'")');
   canvas.append(world);world.append(plate);plate.append(raster(spec,'sala','f1-sala'));
   const [hx,hy,hw,hh]=g.pit;
@@ -359,31 +367,34 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
     world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
   }};
  }
- const rooms=chamberSpecs.map(roomView);
+ const rooms=visibleSpecs.map(roomView);
+ const current=()=>rooms[layoutIndex(active)];
+ const move=step=>{const dest=rooms[layoutIndex(active)+step];if(dest)show(dest.spec.index);};
  function show(next){
-  if(next< -1||next>2)return;
-  if(next===2&&!centralOnline?.()){
-   const reason=fourthGate();
-   if(reason){
-    el.querySelector('.f1-fourth-warning')?.remove();
-    const warning=label(create('section','f1-fourth-warning'),'Quarta sala chiusa');warning.setAttribute('role','alert');
-    const words=create('p','');words.textContent=reason;
-    const back=makeButton('jade-key','Resta nella sala delle riserve');back.textContent='Chiudi';
-    warning.append(words,back);el.append(warning);back.focus();
-    back.addEventListener('click',()=>{warning.remove();arrows[1].b.focus();});
-    announcing(reason);return;
-   }
+  const pos=layoutIndex(next);
+  if(pos===-1)return;
+  el.querySelector('.f1-central-gate')?.remove();
+  if(next===1&&!reservesOpen()){
+   const gate=create('p','f1-central-gate');
+   const message='Ricostruisci la Centrale per accedere.';
+   gate.textContent=message;
+   gate.setAttribute('aria-hidden','true');el.append(gate);
+   const clear=()=>gate.remove();
+   later(4200,clear);gate.addEventListener('click',clear,{once:true});
+   announcing(message);return;
   }
-  el.querySelector('.f1-fourth-warning')?.remove();
-  const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
-  active=next;for(const r of rooms)r.refreshKey();canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
+  const before=current();before?.hideInspect();before?.cancelDrag();
+  active=next;for(const r of rooms)r.refreshKey();
+  const selected=rooms[pos];
+  canvas.style.setProperty('--selected',pos-1);el.dataset.stanza=selected.spec.id;
   for(const r of rooms){
-   const on=r.spec.index===active;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
+   const on=r===selected;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
   }
-  for(const {n,b} of arrows){const dest=rooms[active+n+1];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
-  announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il frammento nell’alloggio sulla parete.':''));
+  for(const {n,b} of arrows){const dest=rooms[pos+n];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
+
+  announcing(selected.spec.label+'. '+(selected.state==='inizio'?'Porta il frammento nell’incavo.':''));
  }
- for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
+ for(const {n,b} of arrows)b.addEventListener('click',()=>{move(n);if(b.hidden)exit.focus({preventScroll:true});});
  canvas.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||e.target.closest('button,.f1-unbox'))return;
   swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
@@ -392,16 +403,16 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   if(!swipe||swipe.id!==e.pointerId)return;
   const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
   if(!cancel&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){
-   show(active+(dx<0?1:-1));blocks=performance.now()+350;
+   move(dx<0?1:-1);blocks=performance.now()+350;
   }
  }
  canvas.addEventListener('pointerup',e=>endPan(e));canvas.addEventListener('pointercancel',e=>endPan(e,true));
- canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopPropagation();}},true);
+ canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks&&!e.target.closest?.('.f1-return')){e.preventDefault();e.stopPropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!rooms[active+1].hideInspect())el.close();}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!current().hideInspect())el.close();}
   if(e.target.closest?.('.seal-pull,.tray-pull'))return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(e.key==='ArrowRight'?1:-1);}
  },true);
  el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
  el.addEventListener('close',()=>{

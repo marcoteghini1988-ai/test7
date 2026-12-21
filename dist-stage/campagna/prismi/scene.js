@@ -10,7 +10,7 @@ const chamberSpecs=Object.freeze([
  {id:'sinistra',label:'Sala delle risorse',index:-1,prefix:'sin-'},
  {id:'centro',label:'Sala centrale',index:0,prefix:''},
  {id:'destra',label:'Sala delle riserve della Centrale',index:1,prefix:'des-'},
- {id:'quarta',label:'Quarta sala · Pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50,.218,.072]}},
+ {id:'quarta',label:'Sala del pacchetto speciale',index:2,prefix:'quarta-',geometry:{seated:[.50,.218,.072]}},
 ]);
 const geometry={
  piece:[.50,.835,.084],socket:[.50,.218,.092],seated:[.50,.218,.070],pit:[.50,.775,.535,.096],
@@ -18,7 +18,7 @@ const geometry={
 };
 const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
-for(const room of chamberSpecs)for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
+for(const room of chamberSpecs.filter(s=>s.id!=='destra'))for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
  const id=mapRoom(room,name);if(preload.has(id))continue;
  const im=new Image();im.decoding='async';im.src=ref(id);preload.set(id,im);
 }
@@ -104,13 +104,21 @@ function open(params={}){
   !ownFragment(spec.index)?'Serve un frammento di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
  const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
  if(session?.isConnected)return false;
+ // The stable indices/IDs still address their original economy, reward and art.
+ // Layout is independent: reserves are the far-right room. Its index is present
+ // in navigation, but the transition is blocked until the true restoration.
+ const sequence=[-1,0,2,1];
+ const reservesOpen=()=>params.centralOnline?.()===true;
+ const visibleSpecs=sequence.map(id=>chamberSpecs.find(s=>s.index===id));
+ const layoutIndex=id=>sequence.indexOf(id);
+
  const el=label(create('dialog','f1-room'),'Camera dei Quattro Riflessi');el.dataset.lucePrismi='';
  const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Riflessi';
  const selectedName=create('p','');heading.append(name,selectedName);el.append(heading);
  if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’allenamento':'Allenamento');
   change.textContent=preview?'Esci dall’allenamento':'Allenamento';
   change.onclick=()=>switchMode(!preview,active);el.append(change);
-  if(!preview){const direct=makeButton('lp-direct','Prova la quarta sala');direct.textContent='Prova la quarta sala';
+  if(!preview){const direct=makeButton('lp-direct','Prova il pacchetto speciale');direct.textContent='Prova il pacchetto speciale';
    direct.onclick=()=>switchMode(true,2);el.append(direct);}
  }
  function switchMode(mode,room){if(typeof switchPreview!=='function'||el.dataset.lucePremio)return;
@@ -118,7 +126,7 @@ function open(params={}){
  if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Allenamento · nessun consumo o accredito';el.append(badge);}
 
  const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale degli specchi');
- const steps=chamberSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
+ const steps=visibleSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
  let liberaHud=()=>{};
  const canvas=create('div','f1-stage');el.append(canvas);session=el;
  const status=create('p','f1-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');el.append(status);
@@ -148,7 +156,7 @@ function open(params={}){
  function roomView(spec){
   const g={...geometry,...spec.geometry};
   const world=label(create('section','f1-world'),spec.label),plate=create('div','f1-plate');
-  world.dataset.sala=spec.id;world.style.setProperty('--position',spec.index);
+  world.dataset.sala=spec.id;world.style.setProperty('--position',layoutIndex(spec.index)-1);
   world.style.setProperty('--scene','url("'+ref(mapRoom(spec,'sala'))+'")');
   canvas.append(world);world.append(plate);plate.append(raster(spec,'sala','f1-sala'));
   const frame=create('div','lp-frame');frame.setAttribute('aria-hidden','true');
@@ -402,33 +410,35 @@ function open(params={}){
     world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
   }};
  }
- const rooms=chamberSpecs.map(roomView);
+ const rooms=visibleSpecs.map(roomView);
+ const current=()=>rooms[layoutIndex(active)];
+ const move=step=>{const dest=rooms[layoutIndex(active)+step];if(dest)show(dest.spec.index);};
  function show(next){
-  if(next< -1||next>2)return;
-  if(next===2&&!centralOnline?.()){
-   const reason=fourthGate();
-   if(reason){
-    el.querySelector('.f1-fourth-warning')?.remove();
-    const warning=label(create('section','f1-fourth-warning'),'Quarta sala chiusa');warning.setAttribute('role','alert');
-    const words=create('p','');words.textContent=reason;
-    const back=makeButton('jade-key','Resta nella sala delle riserve');back.textContent='Chiudi';
-    warning.append(words,back);el.append(warning);back.focus();
-    back.addEventListener('click',()=>{warning.remove();arrows[1].b.focus();});
-    announcing(reason);return;
-   }
+  const pos=layoutIndex(next);
+  if(pos===-1)return;
+  el.querySelector('.f1-central-gate')?.remove();
+  if(next===1&&!reservesOpen()){
+   const gate=create('p','f1-central-gate');
+   const message='Ricostruisci la Centrale per accedere.';
+   gate.textContent=message;
+   gate.setAttribute('aria-hidden','true');el.append(gate);
+   const clear=()=>gate.remove();
+   later(4200,clear);gate.addEventListener('click',clear,{once:true});
+   announcing(message);return;
   }
-  el.querySelector('.f1-fourth-warning')?.remove();
-  const before=rooms.find(r=>r.spec.index===active);before?.hideInspect();before?.cancelDrag();
-  active=next;for(const r of rooms)r.refreshKey();canvas.style.setProperty('--selected',active);el.dataset.stanza=rooms[active+1].spec.id;
+  const before=current();before?.hideInspect();before?.cancelDrag();
+  active=next;for(const r of rooms)r.refreshKey();
+  const selected=rooms[pos];
+  canvas.style.setProperty('--selected',pos-1);el.dataset.stanza=selected.spec.id;
   for(const r of rooms){
-   const on=r.spec.index===active;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
+   const on=r===selected;r.world.inert=!on;r.world.setAttribute('aria-hidden',String(!on));
   }
-  for(const {n,b} of arrows){const dest=rooms[active+n+1];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
-  selectedName.textContent=rooms[active+1].spec.label;
-  steps.forEach((item,i)=>{item.setAttribute('aria-current',i===active+1?'step':'false');});
-  announcing(rooms[active+1].spec.label+'. '+(rooms[active+1].state==='inizio'?'Porta il frammento nell’incavo.':''));
+  for(const {n,b} of arrows){const dest=rooms[pos+n];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
+  selectedName.textContent=selected.spec.label;
+  steps.forEach((item,i)=>{item.setAttribute('aria-current',i===pos?'step':'false');});
+  announcing(selected.spec.label+'. '+(selected.state==='inizio'?'Porta il frammento nell’incavo.':''));
  }
- for(const {n,b} of arrows)b.addEventListener('click',()=>{show(active+n);if(b.hidden)exit.focus({preventScroll:true});});
+ for(const {n,b} of arrows)b.addEventListener('click',()=>{move(n);if(b.hidden)exit.focus({preventScroll:true});});
 
  el.addEventListener('pointerdown',e=>{
   if(e.isPrimary)blocks=0;
@@ -445,7 +455,8 @@ function open(params={}){
    swipe.horizontal=true;el.dataset.lpSliding='';
    try{el.setPointerCapture(e.pointerId);}catch{}
   }
-  const edge=(dx>0&&active===-1)||(dx<0&&active===2);
+  if(dx<0&&rooms[layoutIndex(active)+1]?.spec.index===1&&!reservesOpen()){canvas.style.setProperty('--lp-offset','0px');return;}
+  const edge=(dx>0&&layoutIndex(active)===0)||(dx<0&&layoutIndex(active)===rooms.length-1);
   canvas.style.setProperty('--lp-offset',(dx*(edge?.25:.84)).toFixed(1)+'px');
  },true);
  function endPan(e,cancel=false){
@@ -456,18 +467,18 @@ function open(params={}){
   if(!cancel&&horizontal){
    blocks=performance.now()+420;
    const limit=Math.min(48,Math.max(25,el.clientWidth*.072));
-   if(Math.abs(dx)>=limit&&Math.abs(dx)>Math.abs(dy)*.95)show(active+(dx<0?1:-1));
+   if(Math.abs(dx)>=limit&&Math.abs(dx)>Math.abs(dy)*.95)move(dx<0?1:-1);
   }
  }
  el.addEventListener('pointerup',e=>endPan(e),true);
  el.addEventListener('pointercancel',e=>endPan(e,true),true);
  el.addEventListener('lostpointercapture',e=>{if(e.target===el)endPan(e,true);},true);
- el.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks){e.preventDefault();e.stopImmediatePropagation();}},true);
+ el.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks&&!e.target.closest?.('.f1-return')){e.preventDefault();e.stopImmediatePropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!rooms[active+1].hideInspect())el.close();}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!current().hideInspect())el.close();}
   if(e.target.closest?.('.seal-pull,.tray-pull'))return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(active+(e.key==='ArrowRight'?1:-1));}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(e.key==='ArrowRight'?1:-1);}
  },true);
  el.addEventListener('cancel',e=>{e.preventDefault();el.close();});
  el.addEventListener('close',()=>{

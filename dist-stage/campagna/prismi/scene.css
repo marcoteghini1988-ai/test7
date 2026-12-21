@@ -306,3 +306,5 @@ dialog.f1-room .f1-world[data-sala=destra] .f1-item .f1-amount,dialog.f1-room .f
 dialog.f1-room:has(.f1-world[data-sala=destra]:not([inert]) .f1-resources) .f1-stage,
 dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources),
 dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow:clip}
+
+.f1-central-gate{position:absolute;z-index:90;left:50%;bottom:max(15%,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;margin:0;padding:10px 15px;border:1px solid #c9ab72;border-radius:8px;background:#1a2934f2;color:#fff4dc;text-align:center;box-shadow:0 6px 21px #000b;font:650 clamp(.87rem,2.7vw,1.05rem)/1.2 system-ui}

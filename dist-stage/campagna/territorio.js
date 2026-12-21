@@ -456,7 +456,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(slug==='luce'&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
+     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
        buttons.push({kind:central?'rebuild':'restore',caption:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          if(!luceCentral){if(restoreBuilding(it)){renderPopover();jade.focus();}return;}
@@ -516,6 +516,20 @@
   }
  });
  function inspect(it){
+   if(slug==='acqua'&&it.id==='salvage'&&window.RimessaAcqua?.open({
+     onClose:()=>{sceneToMap();choose('building',it.id,true,false);}
+   })){
+     room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+     jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
+   if(slug==='acqua'&&it.id==='locks'&&window.CameraConchiglia?.open({
+     eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},
+     onUpdate:()=>{refreshEconomy();updateMarkers();},
+     reward:async i=>window.ConchigliaPremi.open(i,eco)
+   })){
+     room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+     jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
    if(slug==='acqua'&&it.id==='landmark'&&window.LoggiaMaree?.open({
      onClose:()=>{sceneToMap();choose('building',it.id,true,false);}
    })){

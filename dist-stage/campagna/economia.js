@@ -459,6 +459,20 @@ function createVoltera(options={}){
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
+   creditAcquaCamera(id){
+    if(label!=='Acqua'||!storage||!['carico','chiusa'].includes(id))return {ok:false,reason:'scope'};
+    const s=read(), caps=ratesFor(s), prior=s.acquaCameraReceipts||{};
+    if(id==='chiusa'&&!s.level)return {ok:false,reason:'centrale'};
+    if(prior[id])return {ok:true,already:true,...prior[id]};
+    const nominalCredits=id==='chiusa'?30:100, nominalEnergy=id==='chiusa'?30:0;
+    const credits=Math.min(nominalCredits,Math.max(0,caps.creditCapacity-Math.floor(s.credits)));
+    const energy=Math.min(nominalEnergy,Math.max(0,caps.capacity-Math.floor(s.energy)));
+    if((nominalCredits>0&&!credits)||(nominalEnergy>0&&!energy))return {ok:false,reason:'capienza'};
+    const got={credit:credits,energy,nominalCredits,nominalEnergy};
+    const next={...s,revision:s.revision+1,credits:credits>0?Math.min(caps.creditCapacity,s.credits+credits):s.credits,
+     energy:energy>0?Math.min(caps.capacity,s.energy+energy):s.energy,acquaCameraReceipts:{...prior,[id]:got}};
+    return write(next)?{ok:true,...got}:{ok:false,reason:'salvataggio'};
+   },
    prismiLuceClaimed(id){return isLuce&&read().stageLucePrismiClaims?.[id]===true;},
    creditLucePrismi(id){
     if(!isLuce||!storage||!['sinistra','destra'].includes(id))return null;
