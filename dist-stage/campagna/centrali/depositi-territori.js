@@ -80,14 +80,35 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
   const sites=id==='crediti'?[[49,41],[49,46],[49,51],[49,56]]:[[43,36],[50,29],[57,36],[50,42]];
   const lamps=sites.map(([x,y])=>{const dot=el('i','cdt-machine-lamp');dot.style.setProperty('--x',x+'%');dot.style.setProperty('--y',y+'%');return dot;});
   if(slug==='acqua'){
-   const water=el('div','cdt-water');
-   const points=id==='crediti'?[[15,56,11,18],[85,56,11,18]]:[[16,29,14,24],[85,28,12,24],[27,70,19,9],[51,70,17,8],[77,70,17,8]];
-   points.forEach(([x,y,a,b],i)=>{
-    const inset=el('div','cdt-water-local'), sample=el('img');
-    inset.style.cssText='--x:'+x+'%;--y:'+y+'%;--a:'+a+'%;--b:'+b+'%;--delay:'+(i*-.42)+'s;';
-    sample.src=im.src;sample.alt='';sample.draggable=false;inset.append(sample);water.append(inset);
+   const artVariant=el('picture','cdt-hyd-art');
+   const portrait=el('source');portrait.media='(max-aspect-ratio:3/4)';
+   portrait.srcset=new URL('arte/acqua-'+id+'-verticale.webp',here).href;
+   artVariant.append(portrait,im);
+   const alignCells=el('div','cdt-hyd-register');
+   const picture=el('div','cdt-hyd-picture');
+   const shapes=id==='crediti'
+    ?['27.5% 27%,36.2% 27%,36.7% 29%,36.7% 52.3%,35.2% 53.6%,28.7% 53.6%,27.2% 52.1%,27.2% 29%',
+      '43.6% 27.1%,52.3% 27.1%,52.8% 29%,52.8% 52.3%,51.3% 53.4%,44.6% 53.4%,43% 52%,43% 29%',
+      '59.2% 27%,67.9% 27%,68.4% 29%,68.4% 52%,67.1% 53.2%,60.3% 53.2%,58.7% 52%,58.7% 29%',
+      '74.9% 27.5%,83.6% 27.5%,84.2% 29.5%,84.2% 52%,82.8% 53.4%,75.8% 53.4%,74.4% 52%,74.4% 29%']
+    :['35.4% 57.4%,41.8% 57.4%,27.2% 78%,10.3% 78%',
+      '46.1% 57.4%,53.1% 57.4%,52.8% 78%,33.2% 78%',
+      '57% 57.4%,64.3% 57.4%,77.4% 78%,57.2% 78%',
+      '69.4% 57.4%,76% 57.4%,97.8% 76.6%,97.8% 78%,82.6% 78%'];
+   const cells=shapes.map((shape,i)=>{
+    const cell=el('div','cdt-hyd-cell');
+    cell.style.setProperty('--cdt-mask','polygon('+shape+')');
+    cell.style.setProperty('--cdt-delay',i*-.42+'s');
+    const flow=el('div','cdt-hyd-flow');
+    const sand=el('div','cdt-hyd-level');
+    if(id==='crediti'){
+     // Use different tank interiors, without shifting the rack or pipes.
+     flow.style.setProperty('--cdt-tank-x',[27.2,43,58.7,74.4][i]+'%');
+    }
+    sand.append(flow);cell.append(sand);return cell;
    });
-   machine.append(water);
+   alignCells.append(...cells);picture.append(artVariant,alignCells);pane.append(picture);rail.append(pane);
+   return {pane,lamps:cells};
   }
   machine.append(...lamps);pane.append(im,reflected,machine);rail.append(pane);return {pane,lamps};
  });
@@ -96,11 +117,13 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
  back.innerHTML=svg;back.setAttribute('aria-label','Torna al villaggio');top.append(back,head);
  const section=el('section','cdt-console'), title2=el('h3',''), structure=el('p','cdt-structure');
  const racks=el('div','cdt-rack');racks.setAttribute('role','img');
+ if(slug==='acqua')racks.hidden=true;
  const units=Array.from({length:4},()=>el('span','cdt-module'));racks.append(...units);
  const amount=el('p','cdt-amount'), rate=el('p','cdt-rate'), plan=el('p','cdt-plan'), timer=el('p','cdt-timer');
  const upgrade=key('Migliora il deposito','cdt-button',()=>void begin('start'));
  const speed=key('Accelera','cdt-button',()=>void begin('speed'));
  const max=key('Livello max','cdt-button',()=>{});max.disabled=true;
+ if(slug==='acqua')for(const button of [upgrade,speed,max])button.classList.add('jade-key','cgc-button');
  const points=el('p','cdt-pager'), notice=el('p','cdt-notice');notice.setAttribute('role','status');
  section.append(title2,structure,racks,amount,rate,plan,timer,upgrade,speed,max,notice,points);
  d.append(art,top,section);document.body.append(d);
@@ -124,7 +147,15 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
    v.toggleAttribute('data-innesto',!!deposit.remaining&&i===deposit.level);
   });
   updateLamps(units,r);
-  panes.forEach(({lamps},p)=>updateLamps(lamps,s.deposits[ids[p]]));
+  panes.forEach(({lamps,pane},p)=>{
+   const deposit=s.deposits[ids[p]];
+   updateLamps(lamps,deposit);
+   if(slug==='acqua'){
+    const filled=deposit.capacity?Math.min(1,deposit.balance/deposit.capacity):0;
+    pane.style.setProperty('--cdt-waterline',(48-17*filled)+'%');
+    pane.toggleAttribute('data-hyd-active',s.active&&p===index);
+   }
+  });
   put(title2,'Deposito '+(index===0?'Crediti':'Energia')+' · '+r.level+'/4');
   put(structure,theme[index+1]);
   put(amount,name+' · '+n(r.balance)+' / '+n(r.capacity));

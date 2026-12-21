@@ -64,3 +64,37 @@
  67%{transform:translateY(.48%) scaleY(1.015);filter:brightness(.92) saturate(.84)}
 }
 @media (prefers-reduced-motion:reduce){.cdt-water-local img{animation:none}}
+
+/* Acqua: full-bleed room artwork and a registered overlay for each vessel. */
+.cdt-room[data-city=acqua]{--cdt-hyd-texture:url('./arte/acqua-flusso.webp')}
+.cdt-hyd-picture,.cdt-hyd-art,.cdt-hyd-register{position:absolute;inset:0;overflow:hidden}
+.cdt-hyd-picture{isolation:isolate}
+.cdt-hyd-picture .cdt-paint{object-fit:fill}
+@container(max-aspect-ratio:3/4){
+ .cdt-hyd-register{top:8.147%;bottom:auto;height:67.327%}
+}
+.cdt-hyd-cell,.cdt-hyd-level,.cdt-hyd-flow{position:absolute;inset:0;pointer-events:none}
+.cdt-hyd-cell{clip-path:var(--cdt-mask);opacity:0;transition:opacity .55s}
+.cdt-hyd-cell[data-alimenta]{opacity:1}
+[data-view=crediti] .cdt-hyd-level{clip-path:inset(var(--cdt-waterline,55%) 0 0);transition:clip-path .5s}
+[data-view=crediti] .cdt-hyd-flow{left:var(--cdt-tank-x);width:10%;
+ background:linear-gradient(180deg,#b2f6d5aa 0%,#6ac39b80 3%,#26939155 42%,#87c6a9a0 100%),var(--cdt-hyd-texture) center/100% 10%;
+ background-blend-mode:color,normal; mix-blend-mode:screen;opacity:.63}
+[data-view=energia] .cdt-hyd-flow{top:55%;height:27%;
+ background:linear-gradient(to bottom,#0c444688,#1c77742b 62%,#8bcfbe78),var(--cdt-hyd-texture) 0 0/24% 54%;
+ background-blend-mode:multiply,normal;opacity:.84}
+.cdt-hyd-cell[data-innesto]{opacity:.24}
+.cdt-pane[data-hyd-active] .cdt-hyd-cell[data-innesto]{animation:cdt-hyd-opening 1.35s ease-in-out infinite alternate}
+.cdt-pane[data-hyd-active][data-view=energia] .cdt-hyd-cell[data-alimenta] .cdt-hyd-flow{animation:cdt-hyd-water 1.85s linear var(--cdt-delay) infinite}
+.cdt-pane[data-hyd-active][data-view=crediti] .cdt-hyd-cell[data-alimenta] .cdt-hyd-flow{animation:cdt-hyd-refraction 4s ease-in-out var(--cdt-delay) infinite alternate}
+.cdt-room[data-city=acqua] .cdt-console{padding-inline:7px;gap:4px;
+ background:radial-gradient(ellipse at center,#101d1ced 20%,#101d1cbd 63%,transparent 100%)}
+.cdt-room[data-city=acqua] .cdt-console .jade-key.cgc-button{
+ background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;color:#fff5d6;
+ border-radius:999px;padding:.43rem .95rem;font-weight:750}
+.cdt-room[data-city=acqua] .cdt-console [hidden]{display:none!important}
+@keyframes cdt-hyd-water{to{background-position:0 0,0 117.39%}}
+@keyframes cdt-hyd-refraction{from{filter:brightness(.91)}to{filter:brightness(1.15)}}
+@keyframes cdt-hyd-opening{to{opacity:.68}}
+@media(prefers-reduced-motion:reduce){.cdt-room[data-city=acqua] .cdt-hyd-cell,.cdt-room[data-city=acqua] .cdt-hyd-flow{
+ animation:none!important;transition:none}}
