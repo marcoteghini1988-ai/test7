@@ -1,6 +1,5 @@
 .full-bleed-face{display:block;position:relative;aspect-ratio:2/3;width:min(100%,50vh);max-height:75vh}
 .full-bleed-face>img{display:block;width:100%;height:100%}
-.full-bleed-face>img,img[src*="/prisma64/"],img[src*="/energy40/"],img[src*="/counter-cards/defenses40/"],img[src*="/counter-cards/d02/"],img[src*="/fleet-weapon-fronts/full-bleed/"]{clip-path:inset(0 round 4.615% / 3.077%)}
 svg.full-bleed-ink text{
  font-family:"Eclissi Vettore",sans-serif;font-weight:400;letter-spacing:normal;text-transform:none;text-rendering:geometricPrecision;
  stroke:#1c1211b8;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke fill;
@@ -25,3 +24,22 @@ svg.full-bleed-ink[data-fixed][data-size=mini] text[data-slot=primary]{stroke-wi
 img[src$='#edizione-c']{filter:saturate(.56) brightness(.92)}
 img[src$='#edizione-r']{filter:saturate(.74) brightness(.98)}
 img[src$='#edizione-e']{filter:saturate(.92) brightness(1.02)}
+
+/* One silhouette for every real card face, proportional to the 2:3 artwork.
+   Clip the artwork, not the interactive slot, hover/focus ring or game effects. */
+:root{--card-face-outline:inset(0 round 4.615% / 3.077%)}
+:is(.full-bleed-face,.stall-face,.mother-machine-card-front,.support-machine-card-front,
+    .fleet-pile-face,.fleet-pile-back,.weapon-energy-native,
+    img.maglio-card-flight,img.maglio-card-reveal,
+    .g-face>img,.book-owned>img,.book-unknown>img,.book-empty>span,
+    .mother-card-dialog>img,.mother-card-dialog>svg[role=img],.ship-shop-offer>img,
+    .weapon-salvo-gallery>img,.live-hand-special>img,.live-slot>img,.f3d-weapon-card>img,
+    .f3d-trap-reveal>img,.shadow-card-front>img,.core-card-state>img,
+    .weapon-energy-contributor>img,.gc-active-card>img,[data-scout-index]>img,
+    img[src*="/prisma64/"],img[src*="/energy40/"],img[src*="/counter-cards/defenses40/"],
+    img[src*="/counter-cards/d02/"],img[src*="/fleet-weapon-fronts/full-bleed/"],
+    img[src*="/restyled111/"],img[src*="/fusion-final51/"],img[src*="/fusion-pair-cards/"],
+    img[src*="/guardian-combo/fronts/"],img[src*="/launch-characters/"]){
+ clip-path:var(--card-face-outline);
+}
+.market-room .stall-face{border-radius:0!important}

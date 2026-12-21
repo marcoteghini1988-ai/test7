@@ -156,7 +156,7 @@ export default function SupportMachineCard({model,rarity='Comune'}){
   [3888,94,it?'lo '+rate.replace('.',',')+'% dei suoi HP massimi.':rate+'% of its max HP each second.','#fff'],
   [4248,102,(it?rarity:grade).toUpperCase()]
  ];
- return <svg viewBox="0 0 3072 4608" role="img" aria-label={rows.map(r=>r[2]).join(' ')}
+ return <svg className="support-machine-card-front" viewBox="0 0 3072 4608" role="img" aria-label={rows.map(r=>r[2]).join(' ')}
   style={{display:'block',width:'100%',maxWidth:340,margin:'auto'}}>
   <image width="3072" height="4608" href={art(rarity,'base',root)}/>
   <path stroke="#89e7eb" strokeWidth="5" opacity=".65" d="M530 3303H2542"/>
