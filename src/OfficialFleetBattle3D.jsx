@@ -15,6 +15,7 @@ import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import {escortRarity} from './fleetNext/risanestro.js';
 import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
 import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
+import {linceWear} from './overhaul/linceWear.js';
 import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
 import {campaignEncounterForSession,campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
@@ -214,6 +215,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
  const npc=campaignEncounterMotherById(mother.id);
  const modelRarity=mother.rarita||unit.motherCardRarity||nativeMotherRarity(mother.id);
+ const wear=linceWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
  const voltilleryView=voltilleryBattleView(mother.id,modelRarity,side);
  const authoredMother=!voltilleryView&&hasOfficialMachineModel('mother',mother.id,modelRarity);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
@@ -223,10 +225,10 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
   {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
-   data-mother-model={mother.id} data-voltillery-view={voltilleryView}
+   data-lince-wear={wear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView}
    data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
-   style={{opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
+   style={{'--hull-wear':wear??undefined,opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
    <ShipFlightSurface shipId={mother.id} side={side} layer="ground" alive={mother.hp>0}/>
    <div className="f3d-craft-hover">
    <ShipPhysicalVitals side={side} vessel={{...vessel,rarita:mother.rarita||unit.motherCardRarity,defense}} defense={defense}
@@ -236,7 +238,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
-   {(npc||authoredMother)&&mother.hp>0&&<Fleet3DModelSlot kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>}
+   {(npc||authoredMother)&&(mother.hp>0||wear===1)&&<Fleet3DModelSlot wear={wear} kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
