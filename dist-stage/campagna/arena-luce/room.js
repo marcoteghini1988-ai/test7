@@ -86,14 +86,15 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  speech.append(portrait,textBox);el.append(speech);
  let line=-1,duelSent=false;
  function advance(){
-  if(duelSent||ended||phase()!=='prima'||!eligible(plans[0],current()))return;
+  if(duelSent||ended||phase()!=='prima'||(!mock&&!eligible(plans[0],current())))return;
   line++;
   if(line<sorenoLines.length){
    quote.textContent=sorenoLines[line];refresh();next.focus({preventScroll:true});return;
   }
+  if(mock){line=-1;notice='Dialogo completato · nessun duello nella prova.';refresh();return;}
   duelSent=true;close();if(typeof onSorenoDuel==='function')onSorenoDuel();else challenge('boss');
  }
- bossTap.onclick=()=>{if(line===-1){if(eligible(plans[0],current()))advance();else block();}};
+ bossTap.onclick=()=>{if(line===-1){if(mock==='prima'||eligible(plans[0],current()))advance();else block();}};
  next.onclick=advance;
  const roster=create('div','fa-rostrum');
  const opponent=create('h3','fa-name');
@@ -170,11 +171,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   return load;
  }
  function eligible(p,s){
+  if(mock)return false;
   if(mock||s.crossCity!==true)return false;
   if(p.id==='boss')return s.bossDefeated!==true&&s.bossAvailable===true&&s.won===9;
   return s.bossDefeated===true&&s.restored===true&&s.available?.includes(p.id);
  }
  function trialEligible(p,s){
+  if(mock)return false;
   if(s.tryout!==true||s.crossCity!==true||typeof trial!=='function')return false;
   return p.id==='boss'?phase(s)==='prima'&&s.bossDefeated!==true&&s.tryBoss===true:s.available?.includes(p.id)&&mock==='aperta';
  }
@@ -220,7 +223,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
   const actionLabel=rotating?'Entra':p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
-  phases.hidden=s.tryout!==true;
+  phases.hidden=true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri per raggiungere un altro ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Luce.');
   if(rotating)status.textContent=notice||s.arenaNotice||'';
   status.hidden=rotating&&!status.textContent;
@@ -295,7 +298,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  });
  document.body.append(el);el.showModal();stopHUD=arenaHUD();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
- refresh();resize();viewport.focus({preventScroll:true});return true;
+ refresh();resize();viewport.focus({preventScroll:true});
+ window.ArenaCollaudo?.mount(el,{get:()=>mock,set:value=>{mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
+ return true;
 }
 
 window.LuceArena=Object.freeze({open(o){

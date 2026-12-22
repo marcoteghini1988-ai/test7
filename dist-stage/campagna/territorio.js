@@ -256,7 +256,7 @@
  const arenaStage=()=>window.__eclissiStageStorage===true;
  const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);
  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
- let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
+ let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='',nadirMock=null;
  const earnedArenaReady=()=>arenaStage()&&arenaSupported.has(slug)&&ponte?.active===true&&wonBoss&&restored.has('arena')&&eco?.market?.isStageArenaRestored?.()===true;
  function bindArenaBridge(){
   const target=window.frameElement;if(!target||target.campagnaArenaReward)return false;
@@ -372,6 +372,7 @@
    return true;
  }
  function sceneToMap(){
+   nadirMock=null;inspection.querySelector(':scope > .arena-fasi-collaudo')?.remove();
    inspection.hidden=true;room=null;roomControls={};
    stage.hidden=false;app.dataset.scena='citta';delete app.dataset.interno;
    q('#guida').hidden=false;updateLayout();
@@ -521,7 +522,7 @@
    updateMarkers();updateLayout();
  }
  function view(it){
-   const pic=q('#foto-ispezione'), ok=restored.has(it.id)||(arenaStage()&&it.role==='arena'&&arenaPreview);
+   const pic=q('#foto-ispezione'), ok=slug==='gravita'&&it.role==='arena'&&nadirMock?nadirMock==='aperta':restored.has(it.id)||(arenaStage()&&it.role==='arena'&&arenaPreview);
    const interior=ok&&it.restoredInterior||it.interior;
    const src=interior||(ok?it.restoredArt:it.art);
    const mode=interior?'interno':'figura';
@@ -689,7 +690,16 @@
    if(it.role==='salvage'){
      text(body,(it.description?it.description+' ':'')+'Il deposito mostra la capienza del territorio. L’energia viene accreditata automaticamente; non c’è un ritiro manuale.');
    }
-   if(it.role==='arena'&&arenaStage())restoredArenaActions(it,title,body,cat,isRestored);
+   if(it.role==='arena'&&arenaStage()){
+    if(slug==='gravita'&&nadirMock){
+     text(cat,'Arena di '+cfg.element);text(title,it.name);
+     text(body,nadirMock==='prima'?'Boss presente · duello non ancora disponibile.':nadirMock==='rovina'?'Boss sconfitto · ricostruisci l’Arena.':'Arena ricostruita · veduta di prova; rotazione e duelli non ancora disponibili.');
+    }else restoredArenaActions(it,title,body,cat,isRestored);
+    if(slug==='gravita'){
+     const panel=inspection.querySelector(':scope > .arena-fasi-collaudo');
+     if(!panel)window.ArenaCollaudo?.mount(inspection,{get:()=>nadirMock,set:value=>{nadirMock=value;view(it);renderRoom(false);},note:'Anteprima delle fasi di Nadir. La rotazione e i duelli di Gravità non sono ancora implementati.'});
+    }
+   }
    else if(it.role==='arena'){
      text(cat,ponte?.active?'Arena · Boss':'Arena · combattimento dimostrativo');
      text(title,cfg.boss.name.trim().toLocaleLowerCase('it')===cfg.boss.machine.trim().toLocaleLowerCase('it')?cfg.boss.name:cfg.boss.name+' / '+cfg.boss.machine);

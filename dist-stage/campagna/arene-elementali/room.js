@@ -32,6 +32,10 @@ function hud(el,signal){
 }
 function open(o){
  if(!supported.has(o.slug)||dialog?.isConnected||!o.interior)return false;
+ let mock=null;
+ const actual=o;
+ o={...actual,state:()=>mock?{...actual.state(),won:mock!=='prima',restored:mock==='aperta',wonCount:9,arenaNotice:''}:actual.state(),
+  available:id=>mock?id==='boss'&&mock==='prima':actual.available(id),challenge:id=>{if(!mock)actual.challenge(id);}};
  const el=node('dialog','fa-room arena-elementare-native');el.setAttribute('aria-label',o.title);el.dataset.territorio=o.slug;
  const work=new AbortController(),{signal}=work;
  dialog=el;
@@ -140,6 +144,7 @@ function open(o){
   if(dispatched||!profile||phase()!=='prima')return;
   if(!o.available('boss')){notice='Sconfiggi i nove sfidanti per affrontare '+o.boss.name+'.';refresh();return;}
   if(++line<profile.lines.length){quote.textContent=profile.lines[line];refresh();next.focus({preventScroll:true});return;}
+  if(mock){line=-1;notice='Dialogo completato · nessun duello nella prova.';refresh();return;}
   dispatched=true;close();o.challenge('boss');
  }
  function go(){
@@ -187,11 +192,11 @@ function open(o){
  document.addEventListener('visibilitychange',refresh,{signal}); staticView.addEventListener('load',resize,{signal});
  document.body.append(el);el.showModal();hud(el,signal);app.dataset.arenaInterno='aperto';
  render=refresh;refresh(); viewport.focus({preventScroll:true});
+ window.ArenaCollaudo?.mount(el,{get:()=>mock,set:value=>{mock=value;line=-1;notice='';drag=null;refresh();resize();}});
  import(new URL('profili.js',base).href).then(m=>{
   if(signal.aborted)return;
   profile=m.profilo(o.slug);if(!profile)return;
   portrait.src=profile.portrait;refresh();resize();
-  if(phase()!=='prima')return;
   return import(new URL('../arena-luce/encounter3d.js',base).href)
    .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,trim:profile.trim,ink:profile.ink}))
    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;refresh();resize();});
