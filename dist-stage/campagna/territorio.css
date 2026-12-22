@@ -509,3 +509,26 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
  transform:translate(calc(var(--quota) * -.5cqw),calc(var(--quota) * .28cqw))
 }
 #app[data-citta="ghiaccio"] .edificio[data-volume] .volume-corpo{transition:transform .28s ease,filter .28s ease}
+
+/* Metallo R4 — all facades have the frontal camera baked into the artwork. */
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio[data-volume]::before{
+ content:none; /* the illustrated building has its own tight contact shadow/footing */
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio[data-volume] .volume-corpo{
+ transform-origin:50% 100%;transform:none;filter:none;
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio[data-volume][aria-pressed=true] .volume-corpo{
+ transform:translateY(-4%) scale(1.045);filter:brightness(1.065) drop-shadow(1px 3px 2px #151b2180);
+}
+#app[data-citta="metallo"][data-scena="citta"] #strutture .edificio[data-volume][aria-pressed=true] .volume-corpo img{
+ transform:translate(0,calc(var(--quota) * -.23cqw));
+}
+@media (prefers-reduced-motion:reduce){#app[data-citta="metallo"] #strutture .edificio[data-volume] .volume-corpo,#app[data-citta="metallo"] #strutture .edificio[data-volume] .volume-corpo img{transition:none!important}}
+/* At the Fold's almost-square viewport the landscape plane is compressed
+   vertically relative to phone. Keep the two tall mid-level silhouettes clear
+   of the upper pads, without shifting their feet or changing the terrain. */
+@media (min-aspect-ratio:4/5){
+ #app[data-citta="metallo"][data-scena="citta"] #strutture :is(.edificio[data-edificio="production"],.edificio[data-edificio="workshop"])[data-volume] .volume{
+  width:min(84cqw,calc(84cqh * var(--ratio)));
+ }
+}

@@ -71,6 +71,7 @@
      if(['vento','metallo'].includes(id)&&slug===id&&file.startsWith('art/volumi-'+id+'-r2-22/'))return u.href;
      if(['vento','metallo'].includes(id)&&slug===id&&file.startsWith('art/citta-r3-22/'))return u.href;
      if(id==='ghiaccio'&&slug===id&&file.startsWith('art/volumi-ghiaccio-r3/'))return u.href;
+     if(id==='metallo'&&slug===id&&file.startsWith('art/volumi-metallo-r4/'))return u.href;
      if(id===slug&&/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(file))return new URL(id+'/'+file,artRoot).href;
    }
    return u.href;

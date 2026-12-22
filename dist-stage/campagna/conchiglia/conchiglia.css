@@ -128,11 +128,15 @@
 .cc-native-pack[data-presentation=receipt]{pointer-events:none!important}
 .cc-native-pack[data-presentation=receipt] .f1-sample,.cc-native-pack[data-presentation=receipt] .f1-resources,.cc-native-pack[data-presentation=receipt] .f1-inspect{pointer-events:auto!important}
 
-/* Distinct tangible rewards, as in the actual Quattro Riflessi: a face-down
-   card, a sealed package or a closed chest emerge from the water. Cards and
-   packs stand upright, with their lower edge on the waterline when moored. */
-.cc-pane:is([data-premio=carta],[data-premio=pacchetto]) .cc-shore{width:10.1%;height:14.8%;min-width:44px;min-height:44px}
-.cc-pane:is([data-premio=carta],[data-premio=pacchetto]) .cc-reflection{width:10.1%;height:7%}
-.cc-pane:is([data-premio=carta],[data-premio=pacchetto]) .cc-shore:disabled{cursor:default}
-.cc-pane[data-premio=pacchetto] .cc-foil{display:none!important}
-.cc-scena:has(.cc-native-pack) .cc-pane:is([data-premio=carta],[data-premio=pacchetto]) .cc-shore{visibility:hidden}
+/* Four chambers, four floating chests. Once the lid opens the physical
+   prize emerges in the same scene; the pack must be taken before unboxing. */
+.cc-pane[data-premio=pacchetto] .cc-foil{left:62.5%;top:58.2%;width:10.1%;height:14.8%;}
+.cc-pane[data-premio=pacchetto] .cc-foil .cc-foil-face{width:100%;height:100%;max-height:100%;margin:0;object-fit:contain;}
+.cc-pane[data-premio=pacchetto] .cc-foil:not([hidden]){animation:cc-pack-from-chest 480ms cubic-bezier(.16,.76,.19,1) both;}
+@keyframes cc-pack-from-chest{from{opacity:0;translate:0 12cqh;scale:.25}45%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
+.cc-pane .cc-foil:disabled{cursor:default;pointer-events:none}
+.cc-scena:has(.cc-native-pack) .cc-pane[data-premio=pacchetto] .cc-foil{visibility:hidden}
+.cc-native-pack .f1-single-receipt{animation:none}
+.cc-native-pack .f1-single-receipt .f1-card[data-girata=true]{animation:cc-card-from-chest 580ms cubic-bezier(.16,.76,.19,1) both;}
+@keyframes cc-card-from-chest{from{opacity:0;translate:min(9cqh,72px) 18cqh;scale:.22}35%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.cc-pane[data-premio=pacchetto] .cc-foil,.cc-native-pack .f1-single-receipt .f1-card[data-girata=true]{animation:none}}
