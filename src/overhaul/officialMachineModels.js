@@ -28,3 +28,16 @@ export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
  ...OFFICIAL_SUPPORT_MODEL_KEYS.map(k=>'support-art-compact/'+k+'.glb'),
  ...GUARDIAN_ECHO_MODEL_IDS.map(id=>guardianEchoModelPath(id).split('/world2475/assets/').at(-1))
 ])]);
+
+// TO3D supplies a colour texture but no metal/roughness map. Match the
+// approved lighting in every view, including the Crypt's standalone loader.
+export function prepareMachineSurface(group,url){
+ if(!url.endsWith('/mother-art-compact/C01-Comune.glb'))return;
+ group.traverse(node=>{
+  if(!node.isMesh)return;
+  for(const material of [].concat(node.material)){
+   material.roughness=.76;
+   material.metalness=.16;
+  }
+ });
+}

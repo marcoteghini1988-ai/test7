@@ -1,4 +1,4 @@
-import {officialModelDirectory,officialMachineModelPath} from './overhaul/officialMachineModels.js';
+import {officialModelDirectory,prepareMachineSurface,officialMachineModelPath} from './overhaul/officialMachineModels.js';
 // Artist-reconstructed game sculptures. Streaming per equipped rarity avoids
 // loading the entire catalog on mobile. Gameplay rules are unchanged.
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -19,7 +19,7 @@ export async function loadArtModel(T,kind,id,rarity,fusionPartner=null){
  if(!roots[kind])return null;
  const fileKey=kind==='npc'?id:isFusion?[id,fusionPartner].sort().join('-'):key(id,rarity),artAssetPath=ordinaryArtModelPath(kind,fileKey),k=kind+':'+artAssetPath;if(!artAssetPath)return null;const entries=await manifest(kind);
  if(!entries.some(e=>isFusion?e.pair===fileKey:e.id===id&&e.rarity===rarity))return null;
- if(!cache.has(k)){const e={refs:0,at:++clock,file:null};e.promise=loader.loadAsync(artAssetPath).then(file=>(e.file=file,file)).catch(error=>{cache.delete(k);throw error});cache.set(k,e)}
+ if(!cache.has(k)){const e={refs:0,at:++clock,file:null};e.promise=loader.loadAsync(artAssetPath).then(file=>{prepareMachineSurface(file.scene,artAssetPath);e.file=file;return file;}).catch(error=>{cache.delete(k);throw error});cache.set(k,e)}
  const e=cache.get(k);e.refs++;e.at=++clock;
  let file;try{file=await e.promise}catch(err){e.refs--;throw err}
  const group=clone(file.scene);group.scale.setScalar(2.4);

@@ -3,7 +3,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {cryptInscriptions} from './cryptInscriptions.js';
-import {officialMachineModelPath} from './officialMachineModels.js';
+import {prepareMachineSurface,officialMachineModelPath} from './officialMachineModels.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 
 const assetRoot=import.meta.env.BASE_URL.replace(/\/?$/,'/')+'assets';
@@ -93,6 +93,7 @@ export default function CryptStationViewport({index,portalVisible,stations,colle
    loader.load(url,g=>{
     const model=g.scene;
     if(disposed||ticket!==motherTicket){dispose(model);return;}
+    prepareMachineSurface(model,url);
     model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update();});
     const box=new T.Box3().setFromObject(model,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
     const scale=4.1/Math.max(size.x,size.y,size.z);model.scale.multiplyScalar(scale);

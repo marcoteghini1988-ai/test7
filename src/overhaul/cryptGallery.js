@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-import {officialMachineModelPath} from './officialMachineModels.js';
+import {prepareMachineSurface,officialMachineModelPath} from './officialMachineModels.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 
 const base=import.meta.env.BASE_URL;
@@ -403,6 +403,7 @@ export function gallery(canvas,ring,initial,fail,present){
   loader.load(url,g=>{
    if(stopped){dispose(g.scene);return}
    const model=g.scene;
+   prepareMachineSurface(model,url);
    // Give the low-profile starter its approved elevated viewing angle.
    if(id==='N00'){model.rotation.x=.35;model.rotation.y=-.28}
    model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});

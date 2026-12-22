@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == 'ded7c7a514fe8de3a29477e8d1c216be0ae59868' && github.event.head_commit.message == 'Pubblica Lince Solare Comune TO3D [pages-lince-ded7c7a5]') ||
       (github.event.before == '30f531cc54c3b4efd1bf96a868821e9cb6e1f181' && github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]') ||
       (github.event.before == 'dd1680d8bb6875b80db3020701d15b0b79c48b98' && github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]') ||
       (github.event.before == 'e81682c1397a7322d0de7ebe4785b39dd5de65f9' && github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]') ||
