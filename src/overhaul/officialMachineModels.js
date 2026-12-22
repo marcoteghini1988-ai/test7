@@ -2,9 +2,9 @@
 // recovery. The newest 8 redesigned Mother card editions are deliberately
 // excluded until their corresponding new 3D models are approved.
 const rarities=['Comune','Rara','Epica','Leggendaria'];
-const motherNative=Object.freeze({N00:0,C01:0,C03:0,R02:1,R04:1,E01:2,E02:2,L01:3,L03:3});
+const motherNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,R02:1,R04:1,E01:2,E02:2,L01:3,L03:3});
 const supportNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,C04:0,R01:1,R02:1,E01:2,E03:2,L01:3,L02:3,L03:3,L04:3});
-export const MOTHER_REDESIGNS_PENDING=Object.freeze(['C02','R01','L04']);
+export const MOTHER_REDESIGNS_PENDING=Object.freeze(['R01','L04']);
 export const OFFICIAL_MOTHER_MODEL_KEYS=Object.freeze(Object.entries(motherNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
 export const OFFICIAL_SUPPORT_MODEL_KEYS=Object.freeze(Object.entries(supportNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
 const root=(assetRoot='/assets')=>String(assetRoot).replace(/\/+$/,'').replace(/\/assets$/,'')+'/world2475/assets';
@@ -14,6 +14,10 @@ const isEvolution=(kind,id,rarity)=>kind==='mother'&&id==='C01'&&['Rara','Epica'
 export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
  if(!hasOfficialMachineModel(kind,id,rarity))return null;
  if(kind==='mother'&&id==='N00'&&rarity==='Leggendaria')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
+ if(kind==='mother'&&id==='C02'){
+  const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
+  return root(base)+'/vespa-to3d/C02-'+rarity+'.glb';
+ }
  if(isEvolution(kind,id,rarity)){
   const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
   return root(base)+'/lince-to3d/C01-'+rarity+'.glb';
@@ -25,7 +29,7 @@ export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
 export const GUARDIAN_ECHO_MODEL_IDS=Object.freeze(['C01','E02','N00','C02','E01','L03','L01','C03','R01']);
 export function guardianEchoModelPath(id,assetRoot='/assets'){
  if(!GUARDIAN_ECHO_MODEL_IDS.includes(id))return null;
- if(id==='C01')return officialModelDirectory('mother',assetRoot)+'C01-Leggendaria.glb';
+ if(['C01','C02'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
  return officialMachineModelPath('mother',id,'Leggendaria',assetRoot)||officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
 }
 export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
@@ -38,6 +42,9 @@ export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
 // TO3D supplies a colour texture but no metal/roughness map. Match the
 // approved lighting in every view, including the Crypt's standalone loader.
 export function prepareMachineSurface(group,url){
+ if(/\/vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(url)){
+  group.traverse(node=>{if(node.isMesh)for(const m of [].concat(node.material)){m.roughness=.64;m.metalness=.12;}});return;
+ }
  if(!url.endsWith('/mother-art-compact/C01-Comune.glb')&&!/\/lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(url))return;
  group.traverse(node=>{
   if(!node.isMesh)return;
@@ -50,5 +57,5 @@ export function prepareMachineSurface(group,url){
 
 // A Guardian echo is an independent consumer of the original Legendary sculpture.
 export function streamedMachineFile(file,light){
- return light && /^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file);
+ return light && (/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
 }

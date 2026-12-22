@@ -16,6 +16,7 @@ import {escortRarity} from './fleetNext/risanestro.js';
 import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
 import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
 import {linceWear} from './overhaul/linceWear.js';
+import {vespaWear} from './overhaul/vespaWear.js';
 import Fleet3DAbilityEffects from './Fleet3DAbilityEffects.jsx';
 import {campaignEncounterForSession,campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {splitImmediateCounterVisualPhases} from './overhaul/counterReactionTimeline.js';
@@ -215,7 +216,9 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
  const npc=campaignEncounterMotherById(mother.id);
  const modelRarity=mother.rarita||unit.motherCardRarity||nativeMotherRarity(mother.id);
- const wear=linceWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
+ const solarWear=linceWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
+ const glassWear=vespaWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
+ const wear=solarWear??glassWear;
  const voltilleryView=voltilleryBattleView(mother.id,modelRarity,side);
  const authoredMother=!voltilleryView&&hasOfficialMachineModel('mother',mother.id,modelRarity);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
@@ -225,7 +228,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
   {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
-   data-lince-wear={wear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView}
+   data-lince-wear={solarWear??undefined} data-vespa-wear={glassWear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView}
    data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
    style={{'--hull-wear':wear??undefined,opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>

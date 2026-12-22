@@ -55,5 +55,5 @@ test('Only the three C01 mother evolutions stream on Pages, keeping Guardian ind
   assert.equal(streamedMachineFile(file,false),false);
   return file;
  });
- assert.deepEqual(RELEASE_MACHINE_FILES.filter(f=>streamedMachineFile(f,true)).sort(),paths.sort());
+ assert.deepEqual(RELEASE_MACHINE_FILES.filter(f=>streamedMachineFile(f,true)&&f.startsWith('lince-to3d/')).sort(),paths.sort());
 });
