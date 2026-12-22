@@ -69,6 +69,8 @@
      if(id==='acqua'&&slug===id&&file.startsWith('art/strati/'))return u.href;
      if(id==='ghiaccio'&&slug===id&&file.startsWith('art/volumi-20261222/'))return u.href;
      if(['vento','metallo'].includes(id)&&slug===id&&file.startsWith('art/volumi-'+id+'-r2-22/'))return u.href;
+     if(['vento','metallo'].includes(id)&&slug===id&&file.startsWith('art/citta-r3-22/'))return u.href;
+     if(id==='ghiaccio'&&slug===id&&file.startsWith('art/volumi-ghiaccio-r3/'))return u.href;
      if(id===slug&&/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(file))return new URL(id+'/'+file,artRoot).href;
    }
    return u.href;
@@ -117,7 +119,7 @@
  q('#apri-home').addEventListener('click',exit);
  function updateAmbient(){
    if(!cfg)return;
-   const useWide=(slug==='luce'?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
+   const useWide=(['luce','ghiaccio'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
      ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
@@ -125,7 +127,7 @@
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
- wide.addEventListener('change',updateAmbient);luceWide.addEventListener('change',()=>{if(slug==='luce')updateAmbient();});
+ wide.addEventListener('change',updateAmbient);luceWide.addEventListener('change',()=>{if(['luce','ghiaccio'].includes(slug))updateAmbient();});
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{

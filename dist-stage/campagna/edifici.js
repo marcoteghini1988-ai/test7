@@ -207,11 +207,11 @@ const names={
  },
  "metallo": {
   "landmark": {
-   "en": "Canal Crane",
-   "de": "Kanalkran",
-   "es": "Grúa del Canal",
-   "fr": "Pont roulant du canal",
-   "zh": "运河起重机"
+   "en": "Dock Freight Terminal",
+   "de": "Hafen-Frachtterminal",
+   "es": "Terminal de Carga del Puerto",
+   "fr": "Terminal de fret du port",
+   "zh": "港口货运站"
   },
   "production": {
    "en": "Dock Foundry",

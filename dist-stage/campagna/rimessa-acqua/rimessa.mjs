@@ -18,7 +18,13 @@ function fragmentArt(parent,receipt=false){
 }
 const available=window.__eclissiStageStorage===true&&new URLSearchParams(location.search).get('c')==='acqua';
 const photo=available?img('panorama.webp'):null,boatAsset=available?img('barca.webp'):null;
-function lockArt(){const el=node('span','rai-lock-art');el.append(img('lucchetto-arco.webp','rai-shackle'),img('lucchetto-corpo.webp','rai-lockbody'));return el;}
+// Preload the two chest states and lock art while the player is still in
+// the Acqua map. The room must never show an empty doorway on slow loading.
+const entryArt=available?Object.fromEntries(['baule-chiuso.webp','baule-aperto.webp','lucchetto-arco.webp','lucchetto-corpo.webp'].map(file=>{
+ const asset=new Image();asset.fetchPriority='high';asset.src=src(file);return [file,asset];
+})):{};
+const entryImage=(file,cls='')=>{const el=entryArt[file]?.cloneNode()||img(file,cls);el.className=cls;el.alt='';el.draggable=false;return el;};
+function lockArt(){const el=node('span','rai-lock-art');el.append(entryImage('lucchetto-arco.webp','rai-shackle'),entryImage('lucchetto-corpo.webp','rai-lockbody'));return el;}
 const priority=()=>{photo.fetchPriority='high';boatAsset.fetchPriority='high';};
 let opened=false;
 function sound(){
@@ -61,7 +67,7 @@ function open({onClose}={}){
  const dockLock=button('',showLock,'rai-pontile-lock','Esamina il lucchetto della barca');dockLock.append(lockArt());
  const chests=THRESHOLDS.map((needed,i)=>{
   const chest=button('',()=>examineChest(i),'rai-chest','Baule degli amici '+(i+1));chest.dataset.chest=String(i);
-  chest.append(img('baule-chiuso.webp','rai-chest-closed'),img('baule-aperto.webp','rai-chest-open'),node('strong','rai-letter'));
+  chest.append(entryImage('baule-chiuso.webp','rai-chest-closed'),entryImage('baule-aperto.webp','rai-chest-open'),node('strong','rai-letter'));
   return chest;
  });
  const traveler=button('',()=>boardBoat(mode==='island'?0:1),'rai-barca','Sali sulla barca');
@@ -70,7 +76,7 @@ function open({onClose}={}){
  const premium=node('div','rai-premi');
  const islandChests=[0,1].map(i=>{
   const b=button('',()=>openIslandChest(i),'rai-island-chest','Apri il baule '+(i+1)+' dell’isolotto');
-  b.append(img('baule-chiuso.webp','rai-chest-closed'),img('baule-aperto.webp','rai-chest-open'));
+  b.append(entryImage('baule-chiuso.webp','rai-chest-closed'),entryImage('baule-aperto.webp','rai-chest-open'));
   premium.append(b);return b;
  });
  world.append(mural,caustics,tide,rope,dockLock,...chests,gem,premium,traveler);
@@ -129,7 +135,7 @@ function open({onClose}={}){
   panelOpen('friend','Vista dell’amico · prova','È una simulazione: non viene inviato alcun invito. Deposita una moneta per aiutare ad aprire il baule '+(i+1)+'.');
   const give=button('Metti una moneta',()=>{
    if(panelMode!=='friend'||state.count!==i||!advanceHelp(state,i))return;
-   saveProgress(localStorage,state);fx.play('incastro');chests[i].animate([{transform:'scale(1)'},{transform:'scale(1.11)'},{transform:'scale(1)'}],{duration:reduce.matches?10:400});
+   saveProgress(localStorage,state);fx.play('incastro');chests[i].animate([{transform:'translate(-50%,-100%) scale(1)'},{transform:'translate(-50%,-100%) scale(1.11)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:reduce.matches?10:400});
    panelOpen('receipt','Baule '+(i+1)+' aperto','Hai trovato la lettera '+state.code[i]+'. Come nel Fulmine, l’amico riceve una carta comune del luogo; qui è Acqua.');
    panel.append(node('p','rai-footnote','Ricompensa simulata. Nessuna carta viene accreditata.'));
    dismiss('Torna al pontile',state.count===3?dockLock:help).focus();

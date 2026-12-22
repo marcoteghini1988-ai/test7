@@ -11,3 +11,6 @@
 .arena-elementare-native .aea-swipe{position:absolute;top:calc(var(--arena-hud-clear,0px) + 56px);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;color:#fff4db;font:700 clamp(.76rem,3.8vw,1.02rem)/1.2 system-ui,sans-serif;text-shadow:0 2px 6px #101f26;pointer-events:none}
 .arena-elementare-native .fa-speech-portrait{height:100%;width:100%;max-height:180px;object-fit:cover;object-position:center}
 .arena-elementare-native .fa-status:not([hidden]){margin:.36rem 0}
+
+/* Alpine skyline is seated at the visible top of the perimeter, not hidden below the stands. */
+.arena-elementare-native:is([data-territorio=metallo],[data-territorio=vento]) .fa-sky{background-size:auto 24%;background-position:calc(50% + 50% * var(--arena-local-rotation,0)) 0}

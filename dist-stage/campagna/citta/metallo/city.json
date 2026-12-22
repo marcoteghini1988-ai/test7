@@ -14,118 +14,150 @@
       "id": "arena",
       "name": "Arena delle Ali d’Acciaio",
       "description": "Le costole d’acciaio portano il peso delle tribune. Il varco dà sulla piazza delle officine.",
-      "x": 68.2,
-      "y": 28.7,
-      "w": 47,
-      "h": 17.4,
-      "art": "art/volumi-metallo-r2-22/arena-ruin.webp",
-      "restoredArt": "art/volumi-metallo-r2-22/arena-1.webp",
+      "x": 68.7,
+      "y": 29.3,
+      "w": 54,
+      "h": 23,
+      "art": "art/citta-r3-22/arena-ruin.webp",
+      "restoredArt": "art/citta-r3-22/arena-1.webp",
       "interior": "art/arena-mappa-interno.webp",
       "restoredInterior": "art/arena-mappa-interno-restauro.webp",
       "volume": {
-        "w": 437,
-        "h": 329,
+        "w": 630,
+        "h": 431,
         "states": {
           "1": [
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-fondazione.webp",
+              "src": "art/citta-r3-22/arena-1-footing.webp",
               "x": 18,
-              "y": 257,
-              "w": 407,
-              "h": 70,
+              "y": 281,
+              "w": 612,
+              "h": 150,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-back.webp",
-              "x": 205,
-              "y": 301,
-              "w": 50,
-              "h": 9,
-              "z": -0.64
+              "src": "art/citta-r3-22/arena-1-rear.webp",
+              "x": 82,
+              "y": 107,
+              "w": 475,
+              "h": 189,
+              "z": -0.55
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-side.webp",
-              "x": 292,
-              "y": 159,
-              "w": 129,
-              "h": 135,
-              "z": -0.22
+              "src": "art/citta-r3-22/arena-1-front-ring.webp",
+              "x": 79,
+              "y": 265,
+              "w": 476,
+              "h": 114,
+              "z": 0.25
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-front.webp",
-              "x": 15,
-              "y": 174,
-              "w": 291,
-              "h": 130,
-              "z": 0.23
+              "src": "art/citta-r3-22/arena-1-fin-right.webp",
+              "x": 551,
+              "y": 150,
+              "w": 49,
+              "h": 196,
+              "z": 0.7
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-roof.webp",
-              "x": 29,
-              "y": 19,
-              "w": 371,
-              "h": 173,
-              "z": 0.55
+              "src": "art/citta-r3-22/arena-1-fin-left.webp",
+              "x": 20,
+              "y": 36,
+              "w": 95,
+              "h": 312,
+              "z": 0.72
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-1-detail.webp",
-              "x": 142,
-              "y": 152,
-              "w": 161,
-              "h": 165,
-              "z": 0.91
+              "src": "art/citta-r3-22/arena-1-spire-right.webp",
+              "x": 405,
+              "y": 65,
+              "w": 44,
+              "h": 314,
+              "z": 0.78
+            },
+            {
+              "src": "art/citta-r3-22/arena-1-fin-front.webp",
+              "x": 101,
+              "y": 85,
+              "w": 272,
+              "h": 288,
+              "z": 0.8
+            },
+            {
+              "src": "art/citta-r3-22/arena-1-gate.webp",
+              "x": 256,
+              "y": 289,
+              "w": 125,
+              "h": 98,
+              "z": 0.9
             }
           ],
           "ruin": [
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-fondazione.webp",
-              "x": 19,
-              "y": 256,
-              "w": 406,
-              "h": 70,
+              "src": "art/citta-r3-22/arena-ruin-footing.webp",
+              "x": 18,
+              "y": 281,
+              "w": 612,
+              "h": 150,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-back.webp",
-              "x": 211,
-              "y": 300,
-              "w": 46,
-              "h": 9,
-              "z": -0.64
+              "src": "art/citta-r3-22/arena-ruin-rear.webp",
+              "x": 82,
+              "y": 168,
+              "w": 475,
+              "h": 128,
+              "z": -0.55
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-side.webp",
-              "x": 293,
-              "y": 155,
-              "w": 130,
-              "h": 139,
-              "z": -0.22
+              "src": "art/citta-r3-22/arena-ruin-front-ring.webp",
+              "x": 79,
+              "y": 265,
+              "w": 476,
+              "h": 114,
+              "z": 0.25
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-front.webp",
-              "x": 14,
-              "y": 171,
-              "w": 292,
-              "h": 131,
-              "z": 0.23
+              "src": "art/citta-r3-22/arena-ruin-fin-right.webp",
+              "x": 551,
+              "y": 150,
+              "w": 49,
+              "h": 197,
+              "z": 0.7
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-roof.webp",
-              "x": 26,
-              "y": 12,
-              "w": 375,
-              "h": 177,
-              "z": 0.55
+              "src": "art/citta-r3-22/arena-ruin-fin-left.webp",
+              "x": 20,
+              "y": 36,
+              "w": 95,
+              "h": 312,
+              "z": 0.72
             },
             {
-              "src": "art/volumi-metallo-r2-22/arena-ruin-detail.webp",
-              "x": 142,
-              "y": 148,
-              "w": 162,
-              "h": 168,
-              "z": 0.91
+              "src": "art/citta-r3-22/arena-ruin-spire-right.webp",
+              "x": 405,
+              "y": 65,
+              "w": 44,
+              "h": 314,
+              "z": 0.78
+            },
+            {
+              "src": "art/citta-r3-22/arena-ruin-fin-front.webp",
+              "x": 101,
+              "y": 85,
+              "w": 272,
+              "h": 288,
+              "z": 0.8
+            },
+            {
+              "src": "art/citta-r3-22/arena-ruin-gate.webp",
+              "x": 256,
+              "y": 289,
+              "w": 125,
+              "h": 98,
+              "z": 0.9
             }
           ]
         }
@@ -135,10 +167,10 @@
       "id": "locks",
       "name": "Caveau delle Leghe",
       "description": "Il caveau custodisce le leghe più pregiate dietro una porta blindata.",
-      "x": 22.3,
-      "y": 28.5,
-      "w": 20.5,
-      "h": 10.3,
+      "x": 22.2,
+      "y": 29.3,
+      "w": 24.5,
+      "h": 15,
       "art": "art/volumi-metallo-r2-22/locks-ruin.webp",
       "restoredArt": "art/volumi-metallo-r2-22/locks-1.webp",
       "volume": {
@@ -254,10 +286,10 @@
       "id": "production",
       "name": "Fonderia della Darsena",
       "description": "La Fonderia riceve il metallo dal raccordo merci e produce Crediti ed Energia Metallo.",
-      "x": 24.9,
-      "y": 42.5,
-      "w": 27,
-      "h": 14.4,
+      "x": 24.8,
+      "y": 43.25,
+      "w": 30,
+      "h": 17,
       "art": "art/volumi-metallo-r2-22/production-ruin.webp",
       "restoredArt": "art/volumi-metallo-r2-22/production-1.webp",
       "volume": {
@@ -475,10 +507,10 @@
       "id": "workshop",
       "name": "Officina della Corona",
       "description": "Sotto il carro di servizio si collocano le macchine madre e di supporto da migliorare.",
-      "x": 74.9,
-      "y": 42.5,
-      "w": 33.2,
-      "h": 13,
+      "x": 74.2,
+      "y": 43.25,
+      "w": 39,
+      "h": 17.4,
       "art": "art/volumi-metallo-r2-22/workshop-ruin.webp",
       "restoredArt": "art/volumi-metallo-r2-22/workshop-1.webp",
       "volume": {
@@ -578,10 +610,10 @@
       "id": "shop",
       "name": "Mercato delle Lamiere",
       "description": "Le vetrine espongono carte, mazzi e pacchetti Metallo, acquistabili con i crediti locali.",
-      "x": 23,
-      "y": 57.5,
-      "w": 25,
-      "h": 11.9,
+      "x": 22.9,
+      "y": 58.4,
+      "w": 28.5,
+      "h": 16,
       "art": "art/volumi-metallo-r2-22/shop-ruin.webp",
       "restoredArt": "art/volumi-metallo-r2-22/shop-1.webp",
       "volume": {
@@ -695,120 +727,120 @@
     },
     {
       "id": "landmark",
-      "name": "Carroponte del Canale",
-      "description": "Il carroponte scarica dalla chiatta le lamiere e le posa sui vagoni diretti alla Fonderia. Dalla cabina si controlla il passaggio fra il molo e i binari.",
-      "x": 76.4,
-      "y": 67.75,
-      "w": 34,
-      "h": 15.7,
-      "art": "art/volumi-metallo-r2-22/landmark-ruin.webp",
-      "restoredArt": "art/volumi-metallo-r2-22/landmark-1.webp",
+      "name": "Terminale Merci della Darsena",
+      "description": "Dalle banchine alla ferrovia: il terminale coordina il trasferimento delle leghe attraverso il proprio carroponte interno.",
+      "x": 76.9,
+      "y": 69,
+      "w": 39,
+      "h": 18,
+      "art": "art/citta-r3-22/terminal-ruin.webp",
+      "restoredArt": "art/citta-r3-22/terminal-1.webp",
       "interior": "acciaieria/cabina.webp",
       "restoredInterior": "acciaieria/cabina.webp",
       "volume": {
-        "w": 444,
-        "h": 350,
+        "w": 620,
+        "h": 492,
         "states": {
           "1": [
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-fondazione.webp",
-              "x": 10,
-              "y": 273,
-              "w": 428,
-              "h": 74,
+              "src": "art/citta-r3-22/terminal-1-foot.webp",
+              "x": 32,
+              "y": 383,
+              "w": 588,
+              "h": 109,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-back.webp",
-              "x": 94,
-              "y": 57,
-              "w": 226,
-              "h": 216,
-              "z": -0.64
+              "src": "art/citta-r3-22/terminal-1-rear.webp",
+              "x": 10,
+              "y": 32,
+              "w": 598,
+              "h": 452,
+              "z": -0.68
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-side.webp",
-              "x": 311,
-              "y": 139,
-              "w": 111,
-              "h": 149,
-              "z": -0.22
+              "src": "art/citta-r3-22/terminal-1-side-wall.webp",
+              "x": 495,
+              "y": 104,
+              "w": 115,
+              "h": 368,
+              "z": -0.28
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-front.webp",
-              "x": 23,
-              "y": 136,
-              "w": 171,
-              "h": 197,
-              "z": 0.23
+              "src": "art/citta-r3-22/terminal-1-roof.webp",
+              "x": 45,
+              "y": 12,
+              "w": 563,
+              "h": 214,
+              "z": 0.52
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-roof.webp",
-              "x": 46,
-              "y": 18,
-              "w": 352,
-              "h": 139,
-              "z": 0.55
+              "src": "art/citta-r3-22/terminal-1-bays.webp",
+              "x": 27,
+              "y": 247,
+              "w": 482,
+              "h": 220,
+              "z": 0.62
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-1-detail.webp",
-              "x": 158,
-              "y": 98,
-              "w": 172,
-              "h": 155,
-              "z": 0.91
+              "src": "art/citta-r3-22/terminal-1-control-booth.webp",
+              "x": 189,
+              "y": 115,
+              "w": 213,
+              "h": 163,
+              "z": 0.86
             }
           ],
           "ruin": [
             {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-fondazione.webp",
-              "x": 9,
-              "y": 272,
-              "w": 430,
-              "h": 76,
+              "src": "art/citta-r3-22/terminal-ruin-foot.webp",
+              "x": 32,
+              "y": 383,
+              "w": 588,
+              "h": 109,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-back.webp",
-              "x": 96,
-              "y": 54,
-              "w": 225,
-              "h": 231,
-              "z": -0.64
+              "src": "art/citta-r3-22/terminal-ruin-rear.webp",
+              "x": 10,
+              "y": 29,
+              "w": 598,
+              "h": 455,
+              "z": -0.68
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-side.webp",
-              "x": 309,
-              "y": 135,
-              "w": 114,
-              "h": 154,
-              "z": -0.22
+              "src": "art/citta-r3-22/terminal-ruin-side-wall.webp",
+              "x": 495,
+              "y": 104,
+              "w": 115,
+              "h": 368,
+              "z": -0.28
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-front.webp",
-              "x": 22,
-              "y": 133,
-              "w": 172,
-              "h": 199,
-              "z": 0.23
-            },
-            {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-roof.webp",
+              "src": "art/citta-r3-22/terminal-ruin-roof.webp",
               "x": 45,
               "y": 12,
-              "w": 354,
-              "h": 142,
-              "z": 0.55
+              "w": 563,
+              "h": 214,
+              "z": 0.52
             },
             {
-              "src": "art/volumi-metallo-r2-22/landmark-ruin-detail.webp",
-              "x": 157,
-              "y": 94,
-              "w": 173,
-              "h": 157,
-              "z": 0.91
+              "src": "art/citta-r3-22/terminal-ruin-bays.webp",
+              "x": 27,
+              "y": 247,
+              "w": 482,
+              "h": 220,
+              "z": 0.62
+            },
+            {
+              "src": "art/citta-r3-22/terminal-ruin-control-booth.webp",
+              "x": 189,
+              "y": 115,
+              "w": 213,
+              "h": 163,
+              "z": 0.86
             }
           ]
         }
@@ -818,10 +850,10 @@
       "id": "salvage",
       "name": "Cantiere del Rottame",
       "description": "Qui si separano i componenti recuperabili dai rottami e si raccolgono le scorte del territorio.",
-      "x": 23.9,
-      "y": 81.1,
-      "w": 30.5,
-      "h": 13.7,
+      "x": 21.8,
+      "y": 81.5,
+      "w": 34.2,
+      "h": 18,
       "art": "art/volumi-metallo-r2-22/salvage-ruin.webp",
       "restoredArt": "art/volumi-metallo-r2-22/salvage-1.webp",
       "volume": {

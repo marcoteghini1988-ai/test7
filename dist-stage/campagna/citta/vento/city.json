@@ -3,8 +3,8 @@
   "name": "Città Vento",
   "element": "Vento",
   "accent": "#9bd9cf",
-  "background": "valico/valico.webp",
-  "wideBackground": "valico/valico.webp",
+  "background": "art/citta-r3-22/terrain.webp",
+  "wideBackground": "art/citta-r3-22/terrain.webp",
   "boss": {
     "name": "Averin Qarvenoth",
     "machine": "Vortiluce"
@@ -14,118 +14,118 @@
       "id": "arena",
       "name": "Arena delle Correnti",
       "description": "Il portone di quercia si apre sulle gradinate del crinale. Qui affronti Averin Qarvenoth con Vortiluce.",
-      "x": 68.7,
-      "y": 34,
-      "w": 40,
-      "h": 15,
-      "art": "art/volumi-vento-r2-22/arena-ruin.webp",
+      "x": 71.2,
+      "y": 31.9,
+      "w": 37.5,
+      "h": 20,
+      "art": "art/citta-r3-22/arena-ruin.webp",
       "interior": "art/arena-mappa-interno.webp",
-      "restoredArt": "art/volumi-vento-r2-22/arena-1.webp",
+      "restoredArt": "art/citta-r3-22/arena-1.webp",
       "restoredInterior": "art/arena-mappa-interno-restauro.webp",
       "volume": {
-        "w": 441,
-        "h": 344,
+        "w": 685,
+        "h": 454,
         "states": {
           "1": [
             {
-              "src": "art/volumi-vento-r2-22/arena-1-fondazione.webp",
-              "x": 16,
-              "y": 240,
-              "w": 412,
-              "h": 102,
+              "src": "art/citta-r3-22/arena-1-footing.webp",
+              "x": 22,
+              "y": 297,
+              "w": 663,
+              "h": 157,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-1-back.webp",
-              "x": 27,
-              "y": 17,
-              "w": 361,
-              "h": 310,
-              "z": -0.64
+              "src": "art/citta-r3-22/arena-1-rear.webp",
+              "x": 167,
+              "y": 97,
+              "w": 372,
+              "h": 185,
+              "z": -0.55
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-1-side.webp",
-              "x": 260,
-              "y": 161,
-              "w": 161,
-              "h": 154,
-              "z": -0.22
+              "src": "art/citta-r3-22/arena-1-front-ring.webp",
+              "x": 127,
+              "y": 240,
+              "w": 453,
+              "h": 187,
+              "z": 0.25
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-1-front.webp",
-              "x": 20,
-              "y": 167,
-              "w": 264,
-              "h": 159,
-              "z": 0.23
+              "src": "art/citta-r3-22/arena-1-fins-left.webp",
+              "x": 32,
+              "y": 82,
+              "w": 181,
+              "h": 328,
+              "z": 0.71
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-1-roof.webp",
-              "x": 27,
-              "y": 20,
-              "w": 386,
-              "h": 186,
-              "z": 0.55
+              "src": "art/citta-r3-22/arena-1-fins-right.webp",
+              "x": 469,
+              "y": 27,
+              "w": 188,
+              "h": 373,
+              "z": 0.72
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-1-detail.webp",
-              "x": 117,
-              "y": 206,
-              "w": 138,
-              "h": 116,
-              "z": 0.91
+              "src": "art/citta-r3-22/arena-1-gate.webp",
+              "x": 249,
+              "y": 249,
+              "w": 201,
+              "h": 182,
+              "z": 0.9
             }
           ],
           "ruin": [
             {
-              "src": "art/volumi-vento-r2-22/arena-ruin-fondazione.webp",
-              "x": 9,
-              "y": 240,
-              "w": 423,
-              "h": 102,
+              "src": "art/citta-r3-22/arena-ruin-footing.webp",
+              "x": 22,
+              "y": 297,
+              "w": 663,
+              "h": 157,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-ruin-back.webp",
-              "x": 24,
-              "y": 12,
-              "w": 374,
-              "h": 315,
-              "z": -0.64
+              "src": "art/citta-r3-22/arena-ruin-rear.webp",
+              "x": 167,
+              "y": 97,
+              "w": 372,
+              "h": 185,
+              "z": -0.55
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-ruin-side.webp",
-              "x": 262,
-              "y": 166,
-              "w": 165,
-              "h": 149,
-              "z": -0.22
-            },
-            {
-              "src": "art/volumi-vento-r2-22/arena-ruin-front.webp",
-              "x": 14,
-              "y": 164,
-              "w": 272,
-              "h": 162,
-              "z": 0.23
-            },
-            {
-              "src": "art/volumi-vento-r2-22/arena-ruin-roof.webp",
-              "x": 24,
-              "y": 17,
-              "w": 393,
+              "src": "art/citta-r3-22/arena-ruin-front-ring.webp",
+              "x": 127,
+              "y": 240,
+              "w": 455,
               "h": 187,
-              "z": 0.55
+              "z": 0.25
             },
             {
-              "src": "art/volumi-vento-r2-22/arena-ruin-detail.webp",
-              "x": 114,
-              "y": 204,
-              "w": 142,
-              "h": 118,
-              "z": 0.91
+              "src": "art/citta-r3-22/arena-ruin-fins-left.webp",
+              "x": 34,
+              "y": 83,
+              "w": 179,
+              "h": 327,
+              "z": 0.71
+            },
+            {
+              "src": "art/citta-r3-22/arena-ruin-fins-right.webp",
+              "x": 469,
+              "y": 27,
+              "w": 188,
+              "h": 375,
+              "z": 0.72
+            },
+            {
+              "src": "art/citta-r3-22/arena-ruin-gate.webp",
+              "x": 249,
+              "y": 249,
+              "w": 201,
+              "h": 182,
+              "z": 0.9
             }
           ]
         }
@@ -135,9 +135,9 @@
       "id": "production",
       "name": "Centrale delle Sette Vele",
       "description": "Il mulino trasforma le raffiche del valico in energia e crediti Vento.",
-      "x": 29,
-      "y": 31.7,
-      "w": 30,
+      "x": 27.3,
+      "y": 29.8,
+      "w": 25.8,
       "h": 17,
       "art": "art/volumi-vento-r2-22/production-ruin.webp",
       "restoredArt": "art/volumi-vento-r2-22/production-1.webp",
@@ -356,9 +356,9 @@
       "id": "landmark",
       "name": "Belvedere delle Arpe Eolie",
       "description": "Le corde di bronzo risuonano sopra la gola. Dal ballatoio si vede la vetta oltre le nuvole.",
-      "x": 83.5,
-      "y": 46.6,
-      "w": 23,
+      "x": 81.7,
+      "y": 44.9,
+      "w": 21.5,
       "h": 16,
       "art": "art/volumi-vento-r2-22/landmark-ruin.webp",
       "interior": "art/landmark-vista-rovina.webp",
@@ -477,10 +477,10 @@
       "id": "shop",
       "name": "Mercato delle Tende Alte",
       "description": "Sotto la tenda color ocra trovi pacchetti e carte Vento.",
-      "x": 27,
-      "y": 46,
-      "w": 34,
-      "h": 15,
+      "x": 24.1,
+      "y": 43.2,
+      "w": 31.8,
+      "h": 17.1,
       "art": "art/volumi-vento-r2-22/shop-ruin.webp",
       "restoredArt": "art/volumi-vento-r2-22/shop-1.webp",
       "volume": {
@@ -596,10 +596,10 @@
       "id": "locks",
       "name": "Camera della Rosa dei Venti",
       "description": "Tre serrature attraversano il mozzo di bronzo nella parete della dorsale.",
-      "x": 22,
-      "y": 61.5,
-      "w": 31,
-      "h": 16,
+      "x": 19.6,
+      "y": 58.4,
+      "w": 30.8,
+      "h": 17.7,
       "art": "art/volumi-vento-r2-22/locks-ruin.webp",
       "restoredArt": "art/volumi-vento-r2-22/locks-1.webp",
       "volume": {
@@ -715,10 +715,10 @@
       "id": "workshop",
       "name": "Officina delle Giranti",
       "description": "Sotto la falda di rame si montano le giranti delle macchine Vento.",
-      "x": 72,
-      "y": 65.6,
-      "w": 33,
-      "h": 17,
+      "x": 74,
+      "y": 62.2,
+      "w": 32,
+      "h": 18.3,
       "art": "art/volumi-vento-r2-22/workshop-ruin.webp",
       "restoredArt": "art/volumi-vento-r2-22/workshop-1.webp",
       "volume": {
@@ -834,10 +834,10 @@
       "id": "salvage",
       "name": "Rimessa delle Pale",
       "description": "Le pale di riserva sono accatastate sotto il paranco del deposito di energia Vento.",
-      "x": 60.5,
-      "y": 78.8,
-      "w": 30.5,
-      "h": 16,
+      "x": 61.8,
+      "y": 77,
+      "w": 30.3,
+      "h": 17.5,
       "art": "art/volumi-vento-r2-22/salvage-ruin.webp",
       "restoredArt": "art/volumi-vento-r2-22/salvage-1.webp",
       "volume": {
@@ -953,56 +953,56 @@
   "opponents": [
     {
       "name": "Vela d’Orizzonte",
-      "x": 33,
-      "y": 82,
+      "x": 15,
+      "y": 91,
       "description": "Sulla salita al valico."
     },
     {
       "name": "Spirale d’Aria",
-      "x": 27,
-      "y": 77,
+      "x": 31,
+      "y": 81,
       "description": "Sul ponte della gola."
     },
     {
       "name": "Rondine Meccanica",
-      "x": 19,
-      "y": 70,
+      "x": 20,
+      "y": 72,
       "description": "Al bivio per l’officina."
     },
     {
       "name": "Aquilone di Bronzo",
-      "x": 36,
-      "y": 65,
+      "x": 35,
+      "y": 64,
       "description": "Sul sentiero delle serrature."
     },
     {
       "name": "Rocca Sospesa",
-      "x": 52,
-      "y": 60,
+      "x": 53,
+      "y": 59,
       "description": "Accanto al mercato."
     },
     {
       "name": "Soffio di Rame",
-      "x": 55,
-      "y": 52,
+      "x": 42,
+      "y": 50,
       "description": "Sotto il belvedere."
     },
     {
       "name": "Cervo del Vento",
-      "x": 41,
-      "y": 45,
+      "x": 59,
+      "y": 41,
       "description": "Alla fine della rampa del mulino."
     },
     {
       "name": "Girante Celeste",
-      "x": 55,
-      "y": 37,
+      "x": 44,
+      "y": 34,
       "description": "Sul tornante sottovento."
     },
     {
       "name": "Custode del Cielo",
-      "x": 60,
-      "y": 29,
+      "x": 65,
+      "y": 35,
       "description": "Sotto la scala delle gradinate."
     }
   ]

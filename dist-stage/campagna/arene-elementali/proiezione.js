@@ -65,7 +65,7 @@ export function localOrbit(canvas,sky,image,profile,hit){
  if(profile.fin){
   const cutout=c(260,300);cutout.beginPath();
   profile.fin.poly.forEach(([x,y],i)=>i?cutout.lineTo(x*260,y*300):cutout.moveTo(x*260,y*300));
-  cutout.closePath();cutout.clip();cut(cutout,image,profile.fin.box,[0,0,260,300]);fin=cutout.canvas;
+  cutout.closePath();if(profile.fin.hole){profile.fin.hole.forEach(([x,y],i)=>i?cutout.lineTo(x*260,y*300):cutout.moveTo(x*260,y*300));cutout.closePath();}cutout.clip('evenodd');cut(cutout,image,profile.fin.box,[0,0,260,300]);fin=cutout.canvas;
  }
  const paint=renderer(canvas,stand,terrain(image,profile),['facile','media','difficile'],{},doors(image,profile),null,result=>{current=result.door;});
  return (position,snapped)=>{
@@ -75,7 +75,7 @@ export function localOrbit(canvas,sky,image,profile,hit){
    const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),focal=Math.max(h*.59,w*.41);
    // The pair of turquoise fins is seated on the outer retaining ring.
    const sectors=[];
-   for(let i=0;i<3;i++)for(const side of [-1,1]){
+   if(profile.fin.count){for(let i=0;i<profile.fin.count;i++){const theta=i*Math.PI*2/profile.fin.count-position*2*Math.PI/3+.55;const d=.84+2.17*Math.cos(theta);if(Math.cos(theta)<.48)continue;const x=w*.5+focal*2.17*Math.sin(theta)*.60/d,y=h*.215+focal*(.71-.88)/d;sectors.push({x,y,d,side:i%2?1:-1});}}else for(let i=0;i<3;i++)for(const side of [-1,1]){
     const theta=(i-position)*Math.PI*2/3+side*.37;
     const d=.84+2.17*Math.cos(theta);
     if(Math.cos(theta)<.48)continue;
@@ -83,7 +83,7 @@ export function localOrbit(canvas,sky,image,profile,hit){
     sectors.push({x,y,d,side});
    }
    for(const s of sectors.sort((a,b)=>b.d-a.d)){
-    const fw=.57*focal/s.d, fh=.82*focal/s.d;
+    const fw=(profile.fin.width||.57)*focal/s.d, fh=(profile.fin.height||.82)*focal/s.d;
     ctx.save();ctx.translate(s.x,s.y);ctx.scale(-s.side,1);ctx.drawImage(fin,-fw*.20,-fh,fw,fh+2);ctx.restore();
    }
   }
