@@ -178,7 +178,8 @@ function followCrystal(){
  if(ray.hidden)return;
  const image=document.querySelector('img[data-plot="museum"]');
  if(image){
-  const r=image.getBoundingClientRect(), p=ray.offsetParent.getBoundingClientRect();
+  const parent=ray.offsetParent;if(!parent)return;
+  const r=image.getBoundingClientRect(), p=parent.getBoundingClientRect();
   ray.style.setProperty('--crystal-x',(r.left-p.left+r.width*.499)+'px');
   ray.style.setProperty('--crystal-y',(r.top-p.top+r.height*.013)+'px');
  }
