@@ -174,7 +174,7 @@ function sound(action){
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
  const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
- function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');return Array.isArray(a)?a:[];}catch{return [];}}
+ function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];return a;}catch{return [];}}
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
@@ -200,7 +200,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function refresh(){
   // Predecode the single or the selected pack fronts before receiving them.
   if(index===0)preload('r-marea');
-  if(index===1)for(const card of ['c-compressione','c-energia','c-correnti','r-marea','r-energia','e-marea'])preload(card);
+  if(index===1)for(const card of ['c-compressione','c-energia','c-correnti','r-marea','r-energia','e-marea','idrante-face'])preload(card);
   d.dataset.room=String(index+1);
   subtitle.textContent=rooms[index][0];rail.style.setProperty('--shift',(-100*index)+'%');
   for(const [i,s] of steps.entries()){
@@ -300,7 +300,7 @@ function open({onClose,eco,reward,onUpdate}={}){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Acqua del pacchetto');
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
-   caption.textContent=single?'Carta in anteprima':'Pacchetto in anteprima';let count=single?1:0;
+   caption.textContent=single?'Carta in anteprima':'Carte del baule ricevute';let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){

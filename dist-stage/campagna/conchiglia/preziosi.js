@@ -11,10 +11,14 @@ const ordinary=[
  card('energy-refrigerant-r','Energia Acqua','Rara','r-energia'),
  card('weapon-designed-refrigerant-alta-marea','Alta Marea','Epica','e-marea'),
 ];
-const trailing={id:null,name:'Robot Attack Acqua esclusiva · da assegnare',rarity:'Leggendaria',reserved:true};
+const trailing=card('weapon-conchiglia-idrante-l','Idrante','Leggendaria','idrante-face');
 window.ConchigliaPremi=Object.freeze({async open(i,eco){
  if(i===0)return {ok:true,cards:[ordinary[3]],note:'Anteprima di una carta Acqua rara. Nessuna carta accreditata nel collaudo.'};
- if(i===1)return {ok:true,cards:[...ordinary,trailing],note:'Confezione di prova: il settimo posto è riservato alla Robot Attack Acqua solo leggendaria da confermare. Nessuna carta accreditata.'};
+ if(i===1){
+  const result=await window.frameElement?.conchigliaWallet?.claimPack();
+  if(!result?.ok)return {ok:false,reason:result?.reason||'portafoglio'};
+  return {ok:true,cards:[...ordinary,trailing],already:result.already===true,note:'Idrante: carta esclusiva del baule, accreditata una sola volta.'};
+ }
  if(i!==2&&i!==3)return {ok:false};
  const result=eco?.market?.creditAcquaCamera(i===2?'carico':'chiusa');
  if(!result?.ok)return result??{ok:false};
