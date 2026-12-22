@@ -77,3 +77,12 @@
 @media(prefers-reduced-motion:reduce){.cc-hydro,.cc-reflection{display:none!important}.cc-pane .cc-shore{transform:translate(-50%,-50%)}}
 .cc-treasure{transform:translateY(var(--cc-bob-y,0%)) rotate(var(--cc-bob-angle,0deg))}
 .cc-pane[data-river-phase=fondale] .cc-wet{opacity:.42;filter:brightness(.62) saturate(.58) sepia(.17) hue-rotate(121deg) contrast(.87) blur(1.0px)}
+
+/* Same rigid, beveled 2:3 foil and elemental glyph as the territory Shop. */
+.cc-shop-foil{position:relative;display:grid;place-items:center;aspect-ratio:2/3;container-type:inline-size;border-radius:2% 2% 1% 1%;--alloy:linear-gradient(110deg,#102b37,#4b8493 28%,#143c4b 60%,#315f6e 86%,#102b37);background:var(--alloy);color:#e5fcff;box-shadow:inset 1px 1px 1px #fff9,inset -2px -1px 3px #0007,0 2px #57a3b2,0 5px #254452,0 7px 2px #050303,1px 12px 10px #0704039c;pointer-events:none}
+.cc-shop-foil svg{position:absolute;left:45%;top:20%;width:10%;height:13%;fill:#a7f9ef;filter:drop-shadow(0 0 2px #479eab)}
+.cc-shop-foil strong{font:500 10cqw Georgia;letter-spacing:.075em;text-transform:uppercase;text-shadow:0 1px #fffa,0 -1px #1b100989}
+.cc-foil .cc-foil-face{width:63%;max-height:88%;margin:auto}
+.cc-slip .cc-shop-foil{position:absolute;inset:0}
+.cc-overlay:has(.cc-unbox){bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100% - var(--cc-hud) - 25px)}
+

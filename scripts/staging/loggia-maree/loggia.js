@@ -72,14 +72,12 @@ function makeFall(canvas){
   const local=(y,i)=>shut?0:1-smooth((elapsed-y*520-offsets[i]*560)/1120);
   g.clearRect(0,0,W,H);
   if(!shut&&texture.complete&&texture.naturalWidth){
-   const nw=texture.naturalWidth,nh=texture.naturalHeight, size=W/offsets.length;
-   g.globalAlpha=.73;
-   g.drawImage(texture,nw*.053,nh*.018,nw*.894,nh*.979,0,0,W,H);
-   // Blend two looping plates through the seam; retain surface detail without tiling the masonry.
-   g.globalCompositeOperation='screen';
+   const size=W/offsets.length;
+   // Every water layer moves; the arch opening is the only background.
+   g.globalCompositeOperation='source-over';
    for(let plate=0;plate<2;plate++){
     const f=(phase*(plate?.81:1.04)+plate*.52)%1, top=f*H*.88, height=H*.88;
-    g.globalAlpha=plate?.31:.46;
+    g.globalAlpha=plate?.51:.83;
     g.drawImage(tile,0,top-height,W,height);
     g.drawImage(tile,0,top,W,height);
     g.drawImage(tile,0,top+height,W,height);
@@ -94,8 +92,11 @@ function makeFall(canvas){
     g.fillStyle=mask;g.fillRect(0,0,W,H);
    }
    g.globalCompositeOperation='source-over';
-   g.globalAlpha=(.73+.16*Math.sin(phase*14))*local(.99,7);
-   g.drawImage(foamTile,-W*.018,H*.855,W*1.036,H*.145);
+   for(let j=0;j<2;j++){
+    const swell=Math.sin(phase*(j?18:11)+j*2);
+    g.globalAlpha=(.30+.08*swell)*local(.99,7);
+    g.drawImage(foamTile,-W*.035+swell*8,H*.85+swell*2,W*1.07,H*.153);
+   }
    g.globalCompositeOperation='screen';
    for(let i=0;i<90;i++){
     const yy=((noise(i+90)+phase*(.8+noise(i)*1.5))%1+1)%1;
@@ -192,3 +193,4 @@ function open({onClose}={}){
 }
 window.LoggiaMaree=Object.freeze({open});
 })();
+

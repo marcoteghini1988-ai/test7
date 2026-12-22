@@ -1,0 +1,50 @@
+{
+  "production": {
+    "w": 582,
+    "h": 514,
+    "width": 506,
+    "height": 467,
+    "left": 18,
+    "top": 2
+  },
+  "landmark": {
+    "w": 513,
+    "h": 519,
+    "width": 437,
+    "height": 472,
+    "left": 18,
+    "top": 2
+  },
+  "workshop": {
+    "w": 578,
+    "h": 527,
+    "width": 502,
+    "height": 480,
+    "left": 18,
+    "top": 2
+  },
+  "shop": {
+    "w": 584,
+    "h": 510,
+    "width": 508,
+    "height": 463,
+    "left": 18,
+    "top": 2
+  },
+  "locks": {
+    "w": 588,
+    "h": 473,
+    "width": 512,
+    "height": 426,
+    "left": 18,
+    "top": 2
+  },
+  "salvage": {
+    "w": 583,
+    "h": 526,
+    "width": 507,
+    "height": 479,
+    "left": 18,
+    "top": 2
+  }
+}

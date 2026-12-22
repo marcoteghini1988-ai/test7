@@ -21,5 +21,16 @@ s=replace(s," const layer=base?cardTextSvgContents(id,lang,uid):'';",""" // Some
   if(!(error instanceof TypeError))throw error;
  }""")
 s=replace(s,'{base&&<svg className=', '{base&&layer&&<svg className=') if '{base&&<svg className=' in s else replace(s,'{base&&<svg viewBox=', '{base&&layer&&<svg viewBox=')
+# Fill the approved Home cases only. These are display stock, never new products.
+s=replace(s," const display=approvedShopDecks(market).filter(d=>d.rarityCap===r);", """ const display=approvedShopDecks(market).filter(d=>d.rarityCap===r);
+ const homeCases=!market&&!shopTrial;
+ const caseDecks=homeCases?Array.from({length:18},(_,i)=>display[i%display.length]).filter(Boolean):display;
+ const oldFaces=['energy-ionic','counter-d01-c','energy-void','energy-mineral','energy-cryogenic'];
+ const purchasable=homeCases?SHIP_RARITIES.slice(0,rank(r)+1).flatMap(k=>approvedOrdinaryPackPool(k)):[];
+ const eligible=new Set(purchasable);
+ const homePool=[...new Set([...oldFaces.filter(id=>eligible.has(id)),...purchasable])];
+ const caseCards=homeCases?homePool.slice(0,20):market?approvedOrdinaryPackPool('Comune',market).slice(0,5):oldFaces;""")
+s=replace(s,'''<span className="glass-stock">{display.map(d=><span className="deck-spine" key={d.id}><Face id={d.cards[0]} eager/></span>)}</span>''','''<span className="glass-stock">{caseDecks.map((d,i)=><span className="deck-spine" key={d.id+'-'+i}><Face id={d.cards[0]} eager/></span>)}</span>''')
+s=replace(s,'''<span className="glass-stock">{(market?approvedOrdinaryPackPool('Comune',market).slice(0,5):['energy-ionic','counter-d01-c','energy-void','energy-mineral','energy-cryogenic']).map(x=><Face key={x} id={x} eager/>)}</span>''','''<span className="glass-stock">{caseCards.map(x=><Face key={x} id={x} eager/>)}</span>''')
 f.write_text(s)
 for file in ('StageShopChoice.jsx','StageShopChoice.css'):shutil.copyfile(Path(__file__).with_name(file),p/file)
