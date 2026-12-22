@@ -56,7 +56,7 @@ function FloorMechanism({frame,label,final,secret,art,action}){
  <div className="moving-stand">
  <img src={roomArt+(final?'cabinet.webp':'cover-'+coverNames[groupOrder.indexOf(label)]+'.webp')} alt=""/>
  {!final&&symbols[label]&&<svg className="closed-volume-mark" viewBox="0 0 720 773" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image href={roomArt+symbols[label]} width="142" height="142" transform="matrix(1 .066 -.14 .80 322 108)"/></svg>}
- {final&&(art?<img className="case-card" src={art} alt=""/>:<span className="case-mark">{secret?'?':'◇'}</span>)}
+ {final&&(art?<span className="case-card" aria-hidden="true" style={{display:"flex",alignItems:"center",lineHeight:0}}>{art}</span>:<span className="case-mark">{secret?'?':'◇'}</span>)}
  </div></div></div>}
  {ready&&<button className="lift-touch" aria-label={(final?'Esamina ':'Sfoglia ')+label} onClick={action}/>}
  </div>;
@@ -158,7 +158,7 @@ export default function LibraryRoom({entries,mystery,renderCard,onExit,onMystery
  <div className="g-environment" aria-hidden="true"><div className="g-glass"><picture><source media="(prefers-reduced-motion: reduce)" srcSet={roomArt+'lake.webp'}/><img src={roomArt+'lake-flow.webp'} alt=""/></picture></div></div>
  {!volume&&!selected&&<>
  <LibraryReturn kind="door" label="Esci dalla Biblioteca e torna alla Home"/>
- <div className="lift-space"><StableFloorMechanism frame={frame} label={displayLabel} final={!!finalEntry} secret={hiddenMythic} color={cloth[groups.indexOf(frame.current)%cloth.length]} art={finalEntry&&own(finalEntry)?finalEntry.front:null} action={()=>finalEntry?enter({card:finalEntry.id}):enter({volume:frame.current})}/></div>
+ <div className="lift-space"><StableFloorMechanism frame={frame} label={displayLabel} final={!!finalEntry} secret={hiddenMythic} color={cloth[groups.indexOf(frame.current)%cloth.length]} art={finalEntry&&own(finalEntry)?renderCard(finalEntry):null} action={()=>finalEntry?enter({card:finalEntry.id}):enter({volume:frame.current})}/></div>
  <nav ref={wall} className="wall-index wall6" aria-label="Categorie e finali della Biblioteca">
  {groups.map(g=>({key:g,label:g})).concat(finals.map((e,i)=>({key:e.id,final:i+1,label:e.kind==='mythic'&&!own(e)?'Mitica misteriosa':e.name}))).map(x=><button key={x.key} title={x.label} aria-label={'Richiama '+x.label} aria-pressed={frame.target===x.key} onClick={()=>requestLift(frame.target===x.key?null:x.key)}>
  {symbols[x.key]?<img alt="" src={roomArt+symbols[x.key]}/>:x.final?<i aria-hidden="true">{['I','II','III','?'][x.final-1]}</i>:null}
