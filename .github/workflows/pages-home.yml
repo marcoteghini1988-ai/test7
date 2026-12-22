@@ -22,22 +22,10 @@ jobs:
       (github.event.before == 'dd1680d8bb6875b80db3020701d15b0b79c48b98' && github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]') ||
       (github.event.before == 'e81682c1397a7322d0de7ebe4785b39dd5de65f9' && github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]') ||
       (github.event.before == '07d89e479f99c3996c1575a95733af84c3a4aa92' && github.event.head_commit.message == 'Sostituisci 120 fronti confermati [pages-carte-120]') ||
-      (github.event.before == '20a7ba860f786a6d533d8aa53ec62f8002b97013' && github.event.head_commit.message == 'Interni elementali nel collaudo [pages-stage-interni-elementali]') ||
-      (github.event.before == 'cd8f5ee1095a61d1415e6b13a7d0664ab8927806' && github.event.head_commit.message == 'Ricostruisci i volumi di Vento e Metallo e i premi Acqua [pages-stage-volumi-r2]') ||
-      (github.event.before == '877dfedc8dbcbc6894370e7f4ff8a25a59accb8c' && github.event.head_commit.message == 'Raccorda citta, arene e ricompense Acqua [pages-stage-citta-r3]') ||
-      (github.event.before == '649a8f5bcf4f7aa5a957f590ebeb9b6e65a4fa1e' && github.event.head_commit.message == 'Allinea edifici Metallo e bauli Acqua [pages-stage-metallo-conchiglia-r4]') ||
+      (github.event.before == '27c15c23f16fc4d5bd239ad7bc9aee090de8466b' && github.event.head_commit.message == 'Allinea edifici Metallo e bauli Acqua [pages-stage-metallo-conchiglia-r4]') ||
       (github.event.before == '3d3cfff3f9be76b6a60675a0f7af74f7b7d71fe8' && github.event.head_commit.message == 'Pubblica le 40 Fusioni Supporto [pages-3d3cfff3]') ||
-      (github.event.before == '050cb51a89cfef853d71f8172b600c296acbece6' && github.event.head_commit.message == 'Ricostruisci Acqua nella valle alpina [pages-stage-acqua-alpe]') ||
       (github.event.before == '9e829c62662b962d5990a10206d82ebba45e9f41' && github.event.head_commit.message == 'Pubblica la sospensione dei quattro Sabotaggi Generatore [pages-9e829c62]') ||
-      (github.event.before == '8bb7311142541589523e40be974272128618ee27' && github.event.head_commit.message == 'Porta Citta Acqua lungo il fiume montano [pages-stage-acqua-fiume]') ||
-      (github.event.before == 'e48a5991de6562c0f9ae6ccb5be0640198418d46' && github.event.head_commit.message == 'Ricostruisci Citta Metallo attorno alla fonderia [pages-stage-metallo-acciaieria]') ||
-      (github.event.before == 'a99932ff885dfbdf0282d55d2fc26fb4234258c7' && github.event.head_commit.message == 'Collega Citta Acqua su un solo bacino [pages-stage-acqua-laguna]') ||
-      (github.event.before == '6c7899c9be7f5f06519b304a4bad31d0478341ca' && github.event.head_commit.message == 'Apri la Loggia e le vetrine delle carte sul porto [pages-stage-acqua-loggia-mercato]') ||
-      (github.event.before == 'aaece1ca3f2d427872f303754edffd1938d48b35' && github.event.head_commit.message == 'Ridisegna il porto e le vie di Acqua [pages-stage-acqua-approdi]') ||
-      (github.event.before == '9a5dfe5c8fbdf897d0c1088db9480cfc0e8e0469' && github.event.head_commit.message == 'Raccorda Rimessa Loggia e Mercato di Acqua [pages-stage-acqua-porto]') ||
       (github.event.before == '9e8f163b256b9b0c52b0991c75806185ee9e1cd2' && github.event.head_commit.message == 'Pubblica le 64 Leggendarie approvate [pages-9e8f163b]') ||
-      (github.event.before == '80a316aa5f1458bbabab0b1833bfee103a9f028d' && github.event.head_commit.message == 'Separa il tocco dalla scala di Luce [pages-stage-botola-tocco-esatto]') ||
-      (github.event.before == '0d357b440290982b0056657fe301c6af352b8b21' && github.event.head_commit.message == 'Ridisegna i sette edifici di Citta Acqua [pages-stage-acqua-architettura]') ||
       (github.event.before == 'd871c19df2b085290b18e383659112f4595b35ae' && github.event.head_commit.message == 'Registra la botola sulla cornice di Luce [pages-stage-botola-cerniera]') ||
       (github.event.before == 'cf5bc3754b9dc485270d4aa216d281d0ade877fd' && github.event.head_commit.message == 'Allinea i titoli nei mercati di campagna [pages-stage-titoli-mercato]') ||
       (github.event.before == '160a47d209101fbee709b33919015a5a73ca8351' && github.event.head_commit.message == 'Rifinisci gli edifici di Citta Acqua [pages-stage-citta-acqua]') ||
