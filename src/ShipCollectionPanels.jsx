@@ -261,7 +261,7 @@ function ApprovedMachineShopOffers({shopRarity,now}){
   <div className="ship-collection-grid">{PREBOSS_CARDS.map(card=>{
    const unlocked=allowedPreboss.has(card.id),owned=(fleet.owned[card.id]||0)>0,price=approvedPrebossPurchasePrice(card.id);
    return <div key={card.id} className="ship-shop-offer">
-    <img src={card.fronts[locale==='it'?'it':'en']} alt={card.name[locale==='it'?'it':'en']} loading="lazy" style={{maxWidth:'100%'}}/>
+    <FullBleedFace cardId={card.id} language={locale} fallback={<img src={card.fronts[locale==='it'?'it':'en']} alt={card.name[locale==='it'?'it':'en']} loading="lazy" style={{maxWidth:'100%'}}/>}/>
     <button type="button" disabled={!unlocked||owned||rarityIndex(shopRarity)<rarityIndex(card.rarity)||fleet.credits<price} onClick={()=>buy(()=>purchaseApprovedPrebossCard(card.id,shopRarity))}>{owned?'Posseduta':unlocked?'ACQUISTA · '+price+' Crediti':'Bloccata · 3 stelle'}</button>
    </div>;
   })}</div>

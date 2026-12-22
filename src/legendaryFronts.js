@@ -1,3 +1,4 @@
+import {hasReplacementFace,replacementArt,replacementFields} from './replacementFaces.js';
 import {hasRestyled111,restyled111Art,restyled111Fields} from './restyled111Fronts.js';
 import {hasFusion40,fusion40Art,fusion40Fields} from './fusion40Fronts.js';
 import {fullBleedArt as previousArt,fullBleedFields as previousFields} from './fullBleedCard.js';
@@ -238,8 +239,9 @@ function extraTrapFields(id,locale){
  return {...f,locale,name:it?c.nome:c.name,tier,rarity:(it?['COMUNE','RARA','EPICA']:['COMMON','RARE','EPIC'])[tier],unit,context,primary,miniPrimary:primary,description,lines};
 }
 export const isLegendaryTrap=id=>Object.hasOwn(traps,id);
-export const hasLegendaryFront=id=>hasRestyled111(id)||editions.has(id)||isLegendaryTrap(id)||hasFusion40(id)||extraTerrain(id)||extraTrap(id);
+export const hasLegendaryFront=id=>hasReplacementFace(id)||hasRestyled111(id)||editions.has(id)||isLegendaryTrap(id)||hasFusion40(id)||extraTerrain(id)||extraTrap(id);
 export function fullBleedArt(id,language){
+ if(hasReplacementFace(id))return replacementArt(id);
  if(hasRestyled111(id))return restyled111Art(id);
  if(extraTerrain(id)){const key=id.slice(0,-1)+'L';return root+key+(key==='ET-IONIC-ATT-L'?'.png':'.webp')+finish['CRE'.indexOf(id.at(-1))];}
  if(extraTrap(id)){const tier='cre'.indexOf(id.at(-1)),approved=Object.hasOwn(extraEpics,id.slice(8,-2));return approved?trapRecovery+id+(id==='counter-t24-e'?(normalizeCardTextLocale(language??getCardTextLocale())==='en'?'-en':'-it'):'')+'.webp':root+id.slice(0,-1)+'l.webp'+finish[tier];}
@@ -272,6 +274,7 @@ function terrain(id,locale){
 }
 
 export function fullBleedFields(id,language){
+ if(hasReplacementFace(id))return replacementFields(id,language);
  if(hasRestyled111(id))return restyled111Fields(id,language);
  if(hasFusion40(id))return fusion40Fields(id,normalizeCardTextLocale(language));
  if(!hasLegendaryFront(id))return previousFields(id,language);

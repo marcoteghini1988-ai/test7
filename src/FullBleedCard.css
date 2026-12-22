@@ -43,3 +43,6 @@ img[src$='#edizione-e']{filter:saturate(.92) brightness(1.02)}
  clip-path:var(--card-face-outline);
 }
 .market-room .stall-face{border-radius:0!important}
+
+.replacement-machine-face{display:block;width:100%;margin-inline:auto}
+.replacement-machine-face>.full-bleed-face,.gc-active-card>.full-bleed-face,.character-replacement>.full-bleed-face{width:100%;max-height:none}

@@ -1,3 +1,5 @@
+import {FullBleedFace} from './FullBleedCard.jsx';
+import {hasReplacementFace,machineReplacementId} from './replacementFaces.js';
 import {scytheArt,shearLines} from './fleetNext/windShear.js';
 import {arkArt,arkLines} from './fleetNext/capacitorArk.js';
 import {titanArt,titanLines} from './fleetNext/stormTitan.js';
@@ -156,12 +158,15 @@ export default function SupportMachineCard({model,rarity='Comune'}){
   [3888,94,it?'lo '+rate.replace('.',',')+'% dei suoi HP massimi.':rate+'% of its max HP each second.','#fff'],
   [4248,102,(it?rarity:grade).toUpperCase()]
  ];
- return <svg className="support-machine-card-front" viewBox="0 0 3072 4608" role="img" aria-label={rows.map(r=>r[2]).join(' ')}
+ const newId=machineReplacementId('support',model,rarity);
+ const original = <svg className="support-machine-card-front" viewBox="0 0 3072 4608" role="img" aria-label={rows.map(r=>r[2]).join(' ')}
   style={{display:'block',width:'100%',maxWidth:340,margin:'auto'}}>
   <image width="3072" height="4608" href={art(rarity,'base',root)}/>
   <path stroke="#89e7eb" strokeWidth="5" opacity=".65" d="M530 3303H2542"/>
   <g textAnchor="middle" fontFamily="Liberation Sans, Arial, sans-serif" fontWeight="700">
    {rows.map(([y,size,title,fill=ink])=><text key={y} x="1536" y={y+.34*size} fontSize={size} fill={fill}>{title}</text>)}
   </g>
+
  </svg>;
+ return hasReplacementFace(newId)?<span className="replacement-machine-face"><FullBleedFace cardId={newId} language={(it?'it':'en')} fallback={original}/></span>:original;
 }

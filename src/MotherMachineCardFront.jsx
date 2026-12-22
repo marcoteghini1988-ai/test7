@@ -1,3 +1,5 @@
+import {FullBleedFace} from './FullBleedCard.jsx';
+import {hasReplacementFace,machineReplacementId} from './replacementFaces.js';
 import React,{useId,useSyncExternalStore} from 'react';
 import {getCardTextLocale,subscribeCardTextLocale} from './cardTextLocale.js';
 import {motherMachineCardAsset,motherMachineCardFields} from './motherMachineCards.js';
@@ -19,7 +21,8 @@ export default function MotherMachineCardFront({shipId,rarita}){
  const summary=[stats.text,...panel.components.map(c=>c.label+' '+c.value),
   ...panel.shots.map(s=>s.label+' '+s.cost)].join(' · ');
  const artwork=motherMachineCardAsset(shipId,rarita,ASSET_ROOT);
- return <svg className="mother-machine-card-front" viewBox="0 0 3072 4608"
+ const newId=machineReplacementId('mother',shipId,rarita);
+ const original = <svg className="mother-machine-card-front" viewBox="0 0 3072 4608"
   role="img" aria-labelledby={titleId} aria-describedby={titleId+'-stats'} data-element-id={spec.elementId}
   data-mother-card-rarity={rarita}>
   <title id={titleId}>{spec.name+' · '+spec.category+' · '+spec.element+' · '+spec.rarity}</title>
@@ -33,5 +36,7 @@ export default function MotherMachineCardFront({shipId,rarita}){
    textLength={field.text.length*field.size*.57>field.maxWidth?field.maxWidth:undefined}
    lengthAdjust="spacingAndGlyphs">{field.text}</text>)}
   <MotherCombatPanel {...panel}/>
+
  </svg>;
+ return hasReplacementFace(newId)?<span className="replacement-machine-face"><FullBleedFace cardId={newId} language={locale} fallback={original}/></span>:original;
 }

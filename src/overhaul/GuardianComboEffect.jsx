@@ -1,3 +1,4 @@
+import {FullBleedFace} from '../FullBleedCard.jsx';
 import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -254,7 +255,7 @@ export default function GuardianComboEffect({event,viewerWho='A',locale=getCardT
    {Number.isFinite(event.nominalDamage)&&<span className="gc-combined-atk">{loc==='it'?'ATTACCO COMBINATO':'COMBINED ATTACK'}: {event.nominalDamage}</span>}
   </div>
   {plan.summons.map((s,i)=><EchoFallback key={s.id+':'+i} s={s} side={side} refNode={el=>fallbackNodes.current[i]=el}/>)}
-  <div className="gc-active-card" ref={cardNode} data-guardian-active-card={event.cardId}><img src={guardianComboFacePath(event.cardId,loc)} alt={family[loc==='it'?'it':'name']} draggable="false"/></div>
+  <div className="gc-active-card" ref={cardNode} data-guardian-active-card={event.cardId}><FullBleedFace cardId={event.cardId} language={loc} fallback={<img src={guardianComboFacePath(event.cardId,loc)} alt={family[loc==='it'?'it':'name']} draggable="false"/>}/></div>
   {damage!==null&&<div ref={scoreNode} className="gc-contact-score" data-guardian-actual-damage={damage}><span>{loc==='it'?'IMPATTO':'IMPACT'}</span><strong>{damage===0?'0':String(damage)}</strong></div>}</>}
  </div>;
 }

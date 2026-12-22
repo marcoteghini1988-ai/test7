@@ -1,3 +1,4 @@
+import {FullBleedFace} from './FullBleedCard.jsx';
 import {getCardTextLocale} from './cardTextLocale.js';
 import React,{useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -14,13 +15,13 @@ export function CharacterZoom({id,width}){
  const lang=getCardTextLocale(),[open,set]=useState(false),d=characters[id][lang];
  return <>
   <button type="button" style={{display:'block',margin:'auto',padding:0,width,background:'none',border:0}} onClick={()=>set(true)}>
-   <img width={width} loading="lazy" src={characterArt(id,false,lang)} alt={d.name}/>
+   <span className="character-replacement"><FullBleedFace cardId={id} language={lang} fallback={<img width={width} loading="lazy" src={characterArt(id,false,lang)} alt={d.name}/>}/></span>
   </button>
   {open&&createPortal(<div role="dialog" aria-label={d.name} style={overlay} onClick={()=>set(false)}>
    <button type="button" autoFocus aria-label="Chiudi" onKeyDown={e=>{if(e.key==='Escape')set(false);}}
     style={{position:'relative',padding:0,border:0,width:'min(97vw,63vh)'}}>
-    <img style={{display:'block',width:'100%'}} src={characterArt(id,true)} alt={d.name}/>
-    <img style={{position:'absolute',inset:0,width:'100%'}} src={'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.svg)} alt={d.body}/>
+    <span className="character-replacement"><FullBleedFace cardId={id} language={lang} fallback={<><img style={{display:'block',width:'100%'}} src={characterArt(id,true)} alt={d.name}/>
+    <img style={{position:'absolute',inset:0,width:'100%'}} src={'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.svg)} alt={d.body}/></>}/></span>
    </button>
   </div>,document.body)}
  </>;
