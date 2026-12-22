@@ -1,0 +1,900 @@
+{
+  "arena": {
+    "placement": [
+      68.2,
+      28.7,
+      47,
+      17.4
+    ],
+    "volume": {
+      "w": 437,
+      "h": 329,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-fondazione.webp",
+            "x": 19,
+            "y": 256,
+            "w": 406,
+            "h": 70,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-back.webp",
+            "x": 211,
+            "y": 300,
+            "w": 46,
+            "h": 9,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-side.webp",
+            "x": 293,
+            "y": 155,
+            "w": 130,
+            "h": 139,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-front.webp",
+            "x": 14,
+            "y": 171,
+            "w": 292,
+            "h": 131,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-roof.webp",
+            "x": 26,
+            "y": 12,
+            "w": 375,
+            "h": 177,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-ruin-detail.webp",
+            "x": 142,
+            "y": 148,
+            "w": 162,
+            "h": 168,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-fondazione.webp",
+            "x": 18,
+            "y": 257,
+            "w": 407,
+            "h": 70,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-back.webp",
+            "x": 205,
+            "y": 301,
+            "w": 50,
+            "h": 9,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-side.webp",
+            "x": 292,
+            "y": 159,
+            "w": 129,
+            "h": 135,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-front.webp",
+            "x": 15,
+            "y": 174,
+            "w": 291,
+            "h": 130,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-roof.webp",
+            "x": 29,
+            "y": 19,
+            "w": 371,
+            "h": 173,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/arena-1-detail.webp",
+            "x": 142,
+            "y": 152,
+            "w": 161,
+            "h": 165,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "production": {
+    "placement": [
+      24.9,
+      42.5,
+      27,
+      14.4
+    ],
+    "volume": {
+      "w": 441,
+      "h": 332,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-fondazione.webp",
+            "x": 10,
+            "y": 248,
+            "w": 425,
+            "h": 81,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-back.webp",
+            "x": 14,
+            "y": 152,
+            "w": 292,
+            "h": 162,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-side.webp",
+            "x": 278,
+            "y": 150,
+            "w": 149,
+            "h": 154,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-front.webp",
+            "x": 17,
+            "y": 153,
+            "w": 285,
+            "h": 153,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-roof.webp",
+            "x": 34,
+            "y": 12,
+            "w": 381,
+            "h": 150,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-ruin-detail.webp",
+            "x": 32,
+            "y": 124,
+            "w": 254,
+            "h": 174,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-fondazione.webp",
+            "x": 14,
+            "y": 266,
+            "w": 271,
+            "h": 64,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-back.webp",
+            "x": 18,
+            "y": 156,
+            "w": 284,
+            "h": 158,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-side.webp",
+            "x": 276,
+            "y": 154,
+            "w": 146,
+            "h": 148,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-front.webp",
+            "x": 20,
+            "y": 157,
+            "w": 280,
+            "h": 149,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-roof.webp",
+            "x": 36,
+            "y": 18,
+            "w": 381,
+            "h": 147,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-detail.webp",
+            "x": 34,
+            "y": 128,
+            "w": 250,
+            "h": 170,
+            "z": 0.91
+          }
+        ],
+        "2": [
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-fondazione.webp",
+            "x": 14,
+            "y": 266,
+            "w": 271,
+            "h": 64,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-back.webp",
+            "x": 18,
+            "y": 156,
+            "w": 284,
+            "h": 158,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-side.webp",
+            "x": 276,
+            "y": 154,
+            "w": 146,
+            "h": 148,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-front.webp",
+            "x": 20,
+            "y": 157,
+            "w": 280,
+            "h": 149,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-roof.webp",
+            "x": 36,
+            "y": 18,
+            "w": 381,
+            "h": 147,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-detail.webp",
+            "x": 34,
+            "y": 128,
+            "w": 250,
+            "h": 170,
+            "z": 0.91
+          }
+        ],
+        "3": [
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-fondazione.webp",
+            "x": 14,
+            "y": 266,
+            "w": 271,
+            "h": 64,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-back.webp",
+            "x": 18,
+            "y": 156,
+            "w": 284,
+            "h": 158,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-side.webp",
+            "x": 276,
+            "y": 154,
+            "w": 146,
+            "h": 148,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-front.webp",
+            "x": 20,
+            "y": 157,
+            "w": 280,
+            "h": 149,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-roof.webp",
+            "x": 36,
+            "y": 18,
+            "w": 381,
+            "h": 147,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/production-1-detail.webp",
+            "x": 34,
+            "y": 128,
+            "w": 250,
+            "h": 170,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "landmark": {
+    "placement": [
+      76.4,
+      67.75,
+      34,
+      15.7
+    ],
+    "volume": {
+      "w": 444,
+      "h": 350,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-fondazione.webp",
+            "x": 9,
+            "y": 272,
+            "w": 430,
+            "h": 76,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-back.webp",
+            "x": 96,
+            "y": 54,
+            "w": 225,
+            "h": 231,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-side.webp",
+            "x": 309,
+            "y": 135,
+            "w": 114,
+            "h": 154,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-front.webp",
+            "x": 22,
+            "y": 133,
+            "w": 172,
+            "h": 199,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-roof.webp",
+            "x": 45,
+            "y": 12,
+            "w": 354,
+            "h": 142,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-ruin-detail.webp",
+            "x": 157,
+            "y": 94,
+            "w": 173,
+            "h": 157,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-fondazione.webp",
+            "x": 10,
+            "y": 273,
+            "w": 428,
+            "h": 74,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-back.webp",
+            "x": 94,
+            "y": 57,
+            "w": 226,
+            "h": 216,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-side.webp",
+            "x": 311,
+            "y": 139,
+            "w": 111,
+            "h": 149,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-front.webp",
+            "x": 23,
+            "y": 136,
+            "w": 171,
+            "h": 197,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-roof.webp",
+            "x": 46,
+            "y": 18,
+            "w": 352,
+            "h": 139,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/landmark-1-detail.webp",
+            "x": 158,
+            "y": 98,
+            "w": 172,
+            "h": 155,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "shop": {
+    "placement": [
+      23,
+      57.5,
+      25,
+      11.9
+    ],
+    "volume": {
+      "w": 441,
+      "h": 326,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-fondazione.webp",
+            "x": 29,
+            "y": 266,
+            "w": 400,
+            "h": 57,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-back.webp",
+            "x": 60,
+            "y": 13,
+            "w": 358,
+            "h": 262,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-side.webp",
+            "x": 14,
+            "y": 164,
+            "w": 73,
+            "h": 119,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-front.webp",
+            "x": 79,
+            "y": 134,
+            "w": 348,
+            "h": 168,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-roof.webp",
+            "x": 26,
+            "y": 14,
+            "w": 392,
+            "h": 152,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-ruin-detail.webp",
+            "x": 106,
+            "y": 141,
+            "w": 289,
+            "h": 154,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-fondazione.webp",
+            "x": 37,
+            "y": 270,
+            "w": 156,
+            "h": 54,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-back.webp",
+            "x": 177,
+            "y": 12,
+            "w": 239,
+            "h": 259,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-side.webp",
+            "x": 16,
+            "y": 163,
+            "w": 72,
+            "h": 119,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-front.webp",
+            "x": 81,
+            "y": 134,
+            "w": 343,
+            "h": 163,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-roof.webp",
+            "x": 28,
+            "y": 14,
+            "w": 388,
+            "h": 151,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/shop-1-detail.webp",
+            "x": 107,
+            "y": 140,
+            "w": 285,
+            "h": 155,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "locks": {
+    "placement": [
+      22.3,
+      28.5,
+      20.5,
+      10.3
+    ],
+    "volume": {
+      "w": 443,
+      "h": 343,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-fondazione.webp",
+            "x": 9,
+            "y": 282,
+            "w": 429,
+            "h": 59,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-back.webp",
+            "x": 118,
+            "y": 108,
+            "w": 191,
+            "h": 221,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-side.webp",
+            "x": 280,
+            "y": 124,
+            "w": 146,
+            "h": 195,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-front.webp",
+            "x": 14,
+            "y": 120,
+            "w": 286,
+            "h": 204,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-roof.webp",
+            "x": 20,
+            "y": 14,
+            "w": 385,
+            "h": 157,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-ruin-detail.webp",
+            "x": 60,
+            "y": 139,
+            "w": 210,
+            "h": 175,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-fondazione.webp",
+            "x": 15,
+            "y": 286,
+            "w": 309,
+            "h": 55,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-back.webp",
+            "x": 120,
+            "y": 106,
+            "w": 185,
+            "h": 223,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-side.webp",
+            "x": 277,
+            "y": 119,
+            "w": 145,
+            "h": 200,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-front.webp",
+            "x": 20,
+            "y": 118,
+            "w": 277,
+            "h": 205,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-roof.webp",
+            "x": 26,
+            "y": 12,
+            "w": 376,
+            "h": 158,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/locks-1-detail.webp",
+            "x": 64,
+            "y": 138,
+            "w": 204,
+            "h": 176,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "workshop": {
+    "placement": [
+      74.9,
+      42.5,
+      33.2,
+      13
+    ],
+    "volume": {
+      "w": 444,
+      "h": 305,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-ruin-fondazione.webp",
+            "x": 9,
+            "y": 241,
+            "w": 420,
+            "h": 62,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-ruin-side.webp",
+            "x": 297,
+            "y": 129,
+            "w": 133,
+            "h": 158,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-ruin-front.webp",
+            "x": 14,
+            "y": 80,
+            "w": 300,
+            "h": 209,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-ruin-roof.webp",
+            "x": 21,
+            "y": 12,
+            "w": 395,
+            "h": 147,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-ruin-detail.webp",
+            "x": 30,
+            "y": 131,
+            "w": 279,
+            "h": 154,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-1-fondazione.webp",
+            "x": 9,
+            "y": 247,
+            "w": 409,
+            "h": 55,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-1-side.webp",
+            "x": 296,
+            "y": 128,
+            "w": 133,
+            "h": 159,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-1-front.webp",
+            "x": 14,
+            "y": 83,
+            "w": 299,
+            "h": 204,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-1-roof.webp",
+            "x": 25,
+            "y": 16,
+            "w": 395,
+            "h": 145,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/workshop-1-detail.webp",
+            "x": 30,
+            "y": 134,
+            "w": 278,
+            "h": 151,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  },
+  "salvage": {
+    "placement": [
+      23.9,
+      81.1,
+      30.5,
+      13.7
+    ],
+    "volume": {
+      "w": 441,
+      "h": 310,
+      "states": {
+        "ruin": [
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-fondazione.webp",
+            "x": 26,
+            "y": 232,
+            "w": 410,
+            "h": 75,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-back.webp",
+            "x": 213,
+            "y": 46,
+            "w": 125,
+            "h": 118,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-side.webp",
+            "x": 306,
+            "y": 143,
+            "w": 121,
+            "h": 129,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-front.webp",
+            "x": 14,
+            "y": 135,
+            "w": 300,
+            "h": 152,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-roof.webp",
+            "x": 15,
+            "y": 13,
+            "w": 408,
+            "h": 156,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-ruin-detail.webp",
+            "x": 43,
+            "y": 155,
+            "w": 281,
+            "h": 129,
+            "z": 0.91
+          }
+        ],
+        "1": [
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-fondazione.webp",
+            "x": 50,
+            "y": 230,
+            "w": 386,
+            "h": 77,
+            "z": 0,
+            "ground": true
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-back.webp",
+            "x": 209,
+            "y": 45,
+            "w": 154,
+            "h": 119,
+            "z": -0.64
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-side.webp",
+            "x": 305,
+            "y": 142,
+            "w": 122,
+            "h": 123,
+            "z": -0.22
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-front.webp",
+            "x": 14,
+            "y": 134,
+            "w": 285,
+            "h": 150,
+            "z": 0.23
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-roof.webp",
+            "x": 16,
+            "y": 12,
+            "w": 405,
+            "h": 157,
+            "z": 0.55
+          },
+          {
+            "src": "art/volumi-metallo-r2-22/salvage-1-detail.webp",
+            "x": 43,
+            "y": 154,
+            "w": 280,
+            "h": 125,
+            "z": 0.91
+          }
+        ]
+      }
+    }
+  }
+}
