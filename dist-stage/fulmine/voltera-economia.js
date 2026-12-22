@@ -37,15 +37,22 @@
    return {locks:{},normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};
   }catch{return null;}
  }
+ const currentArenaPhase=s=>['prima','rovina','aperta'].includes(s.arenaTrialPhase)?s.arenaTrialPhase:null;
+ const effectiveBoss=s=>currentArenaPhase(s)?currentArenaPhase(s)!=='prima':s.boss===true;
+ const effectiveArena=s=>currentArenaPhase(s)?currentArenaPhase(s)==='aperta':s.restored.includes('arena');
+ function setArenaPhase(value){if(value!==null&&!['prima','rovina','aperta'].includes(value))return fail('invalid');return transact(s=>{if(value===null)delete s.arenaTrialPhase;else s.arenaTrialPhase=value;return ok();},false);}
  function now(s){return clock()+s.offset;}
  function settle(s){let updated=false;const at=now(s);for(const [id,job] of Object.entries(s.pending)){
   if(!Object.hasOwn(builds,id)||!job||!int(job.due)){delete s.pending[id];updated=true;continue;}
-  if(job.due<=at){delete s.pending[id];if(!s.restored.includes(id))s.restored.push(id);s.restoredAt[id]=job.due;updated=true;}
+  if(job.due<=at){delete s.pending[id];if(!s.restored.includes(id))s.restored.push(id);s.restoredAt[id]=job.due;if(id==='arena'&&currentArenaPhase(s)==='rovina')s.arenaTrialPhase='aperta';updated=true;}
  }return updated;}
  function publish(s){try{storage.setItem(key,JSON.stringify(s));}catch{return false;}change(structuredClone(s));return true;}
  function syncPlant(){if(typeof sync!=='function'||syncing)return;syncing=true;try{sync();}catch{}finally{syncing=false;}}
  function state(doSync=false){if(doSync)syncPlant();const s=read();if(!s)return null;if(settle(s)&&!publish(s))return null;return s;}
- function snapshot(){const s=state();return s?{...structuredClone(s),prisms:Infinity,unlimitedPrisms:true,level:1,now:now(s)}:null;}
+ function snapshot(){const s=state();if(!s)return null;const p=structuredClone(s);
+  p.boss=effectiveBoss(s);p.restored=p.restored.filter(x=>x!=='arena');if(effectiveArena(s))p.restored.push('arena');
+  if(['prima','aperta'].includes(currentArenaPhase(s)))delete p.pending.arena;
+  return {...p,prisms:Infinity,unlimitedPrisms:true,level:1,now:now(s)};}
  function transact(fn,doSync=true){const s=state(doSync);if(!s)return fail('storage');const value=fn(s);if(!value.ok||value.already)return value;return publish(s)?value:fail('storage');}
  function add(s,k,n){if(!int(n)||!int(s[k]+n))return false;s[k]+=n;return true;}
  function existing(s,id,what){return typeof id==='string'&&id.length>0&&id.length<=180&&Object.hasOwn(s.transactions,id)?s.transactions[id]===what?ok({already:true}):fail('invalid'):null;}
@@ -61,8 +68,8 @@
  }
  function start(id,confirmedPrisms){id=idOf(id);const spec=Object.hasOwn(builds,id)&&builds[id];if(!spec)return fail('invalid');
   return transact(s=>{
-   if(s.restored.includes(id)||Object.hasOwn(s.pending,id))return fail('already');
-   if(id==='arena'&&!s.boss)return fail('boss');
+   if((id==='arena'?effectiveArena(s):s.restored.includes(id))||Object.hasOwn(s.pending,id))return fail('already');
+   if(id==='arena'&&!effectiveBoss(s))return fail('boss');
    if(Object.keys(s.pending).length>=2)return fail('slots');
    const missing={normal:Math.max(0,spec.normal-s.normal),energy:Math.max(0,spec.energy-s.energy)};
    const prisms=prismCost(missing);
@@ -79,7 +86,7 @@
   if(expected===undefined)return {...fail('confirm-prisms'),prisms:q.cost};
   if(!int(expected)||expected<q.cost)return {...fail('quote'),cost:q.cost};
   // The collaudo supplies prisms; real currency balances remain untouched.
-  delete s.pending[id];s.restored.push(id);s.restoredAt[id]=now(s);return ok({cost:q.cost});
+  delete s.pending[id];if(!s.restored.includes(id))s.restored.push(id);if(id==='arena'&&currentArenaPhase(s)==='rovina')s.arenaTrialPhase='aperta';s.restoredAt[id]=now(s);return ok({cost:q.cost});
  },false);}
  function simulate(who,stars=3){
   if(who==='boss')return transact(s=>{if(s.boss)return ok({already:true});if(Object.keys(s.wins).length<9)return fail('wins');s.boss=true;return ok({boss:true});},false);
@@ -122,7 +129,7 @@
    s.locks[id]=kind;return ok({remaining:availableFragments(s)});
   },false);
  }
- return Object.freeze({key,builds,snapshot,prismCost,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
+ return Object.freeze({key,builds,snapshot,setArenaPhase,prismCost,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
   advance(minutes){return transact(s=>{if(!int(minutes)||!int(s.offset+minutes*min))return fail('invalid');s.offset+=minutes*min;settle(s);return ok();},false);},
   spendPrisms(n,id){
    if(!int(n)||id!==undefined&&(typeof id!=='string'||!id||id.length>180))return fail('invalid');

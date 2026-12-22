@@ -16,7 +16,7 @@ const sorenoLines=[
  'Prima che prendessi Voltillery, questa città dipendeva da una sola macchina per tenere accese le luci.',
  'Ora tutti vogliono che la riporti nella Cripta. Tu vuoi riprendertela? Vieni a prenderla.'
 ];
-function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
+function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room');el.setAttribute('aria-label','Arena di Voltillery');
  dialog=el;
@@ -295,7 +295,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  document.body.append(el);el.showModal();stopHUD=arenaHUD();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
  refresh();resize();viewport.focus({preventScroll:true});
- window.ArenaCollaudo?.mount(el,{get:()=>mock,set:value=>{mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
+ window.ArenaCollaudo?.mount(el,{get:()=>phaseControl?.get()??mock,set:value=>{if(phaseControl){phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
  return true;
 }
 window.FulmineArena=Object.freeze({open});

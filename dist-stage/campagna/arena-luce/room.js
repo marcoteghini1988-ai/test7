@@ -17,7 +17,7 @@ const sorenoLines=[
  'L’Eclisse Reale custodisce il riflesso della valle. Ora è nelle mie mani.',
  'Se vuoi restituirla alla Cripta, vieni a prendertela.'
 ];
-function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
+function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room arena-luce-native');el.setAttribute('aria-label','Arena di Eclisse Reale');
  dialog=el;
@@ -299,13 +299,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel}={}){
  document.body.append(el);el.showModal();stopHUD=arenaHUD();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
  refresh();resize();viewport.focus({preventScroll:true});
- window.ArenaCollaudo?.mount(el,{get:()=>mock,set:value=>{mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
+ window.ArenaCollaudo?.mount(el,{get:()=>phaseControl?.get()??mock,set:value=>{if(phaseControl){phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
  return true;
 }
 
 window.LuceArena=Object.freeze({open(o){
  const go=id=>o.challenge(id);
- return open({progress:()=>{
+ return open({phaseControl:o.phaseControl,progress:()=>{
     const r=o.state();
     return {won:r.wonCount,bossDefeated:r.won,bossAvailable:r.boss,restored:r.restored,
       crossCity:r.crossCity,available:[1,5,9].filter(o.available),elementArena:true,arenaNotice:r.arenaNotice};

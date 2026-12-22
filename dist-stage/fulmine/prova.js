@@ -230,7 +230,8 @@ function entraArenaFulmine(){
  if(dialoghi){
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
-   progress:()=>{const real=stageArenaOpen();return {crossCity:real,tryout:false,dialogueTour:!real,won:0,bossDefeated:dialoghi.after()||vol.snapshot()?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:false,tryBoss:false,available:real?[9,3,1]:[],elementArena:real};},
+   phaseControl:{get:()=>vol.snapshot()?.arenaTrialPhase||null,set:value=>{vol.setArenaPhase(value);redrawVoltera();}},
+   progress:()=>{const real=stageArenaOpen(),s=vol.snapshot();return {crossCity:ponte?.active===true,tryout:false,dialogueTour:false,won:9,bossDefeated:s?.arenaTrialPhase?s.boss===true:dialoghi.after()||s?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:ponte?.available('boss')===true,tryBoss:false,available:real?[9,3,1]:[],elementArena:real};},
    challenge:startStageArena,onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
    onClose:()=>{scegli('arena');jade.focus();}
   });

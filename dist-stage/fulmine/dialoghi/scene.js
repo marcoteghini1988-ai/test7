@@ -161,6 +161,7 @@ function rush(id,quote,onConfirm){
  confirmPrisms(label,'Completa subito il restauro.',{prisms:quote.cost},onConfirm);
 }
 function deny(id){
+ if(id==='arena'&&window.__eclissiStageStorage===true)return false;
  const p=lines[id],state=vt()?.snapshot();
  if(!p||after||state?.boss||state?.wins?.[p.i+1]?.stars>0||state?.restored?.includes(id))return false;
  talk(p.i);

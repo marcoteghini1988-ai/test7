@@ -163,7 +163,7 @@ function open(o){
  document.addEventListener('visibilitychange',refresh,{signal}); staticView.addEventListener('load',resize,{signal});
  document.body.append(el);el.showModal();hud(el,signal);app.dataset.arenaInterno='aperto';
  render=refresh;refresh(); viewport.focus({preventScroll:true});
- window.ArenaCollaudo?.mount(el,{get:()=>mock,set:value=>{mock=value;line=-1;notice='';drag=null;refresh();resize();}});
+ window.ArenaCollaudo?.mount(el,{get:()=>o.phaseControl?.get()??mock,set:value=>{if(o.phaseControl){o.phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;refresh();resize();}});
  import(new URL('acqua-profili.js',base).href).then(m=>{
   if(signal.aborted)return;
   profile=m.profilo(o.slug);if(!profile)return;

@@ -207,7 +207,7 @@ function createVoltera(options={}){
    const payouts={"facile":15,"media":30,"difficile":45};
    if(typeof attempt!=='string'||!/^\d{10,16}:\d{1,8}:[a-z0-9]{1,16}$/.test(attempt)||!Object.hasOwn(payouts,tier)||!store)return null;
    const s=tick(),world=rawWorld(access());
-   if(!s.activeAt||world?.boss!==true||!world?.restored?.includes?.('arena'))return null;
+   if(!s.activeAt||!(world?.arenaTrialPhase==='aperta'||(!world?.arenaTrialPhase&&world?.boss===true&&world?.restored?.includes?.('arena'))))return null;
    const key='arena:'+attempt;
    if(Object.hasOwn(s.claims,key))return {ok:true,already:true,credited:0};
    const amount=(function creditWithinCapacity(balance,cap,offer){

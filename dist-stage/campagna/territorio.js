@@ -31,9 +31,9 @@
  function creditLocalCampaign(){
    if(!ponte?.active||!eco)return;
    for(const id of wins)if(!sessionWins.has(id)){sessionWins.add(id);if(demo.encounterReward)eco.credit(demo.encounterReward);}
-   if(wonBoss&&!sessionBossReward){sessionBossReward=true;eco.credit(demo.bossReward);}
+   if(actualBoss&&!sessionBossReward){sessionBossReward=true;eco.credit(demo.bossReward);}
  }
- let wonBoss=false,luceRebuilding=false;
+ let wonBoss=false,actualBoss=false,luceRebuilding=false;
  const buildings=new Map(), people=new Map(), rosterRows=new Map();
  let roomControls={};
  let layoutRaf=0, tickTimer=0;
@@ -256,7 +256,25 @@
  const arenaStage=()=>window.__eclissiStageStorage===true;
  const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);
  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
- let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='',nadirMock=null;
+ let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
+ const arenaPhaseKey=()=> 'eclissi.collaudo.arena-fase.v2:'+slug;
+ function readArenaPhase(){if(!arenaStage()||!slug)return null;try{const p=localStorage.getItem(arenaPhaseKey());return ['prima','rovina','aperta'].includes(p)?p:null;}catch{return null;}}
+ function syncArenaPhase(){
+  if(!arenaStage())return;
+  const phase=readArenaPhase();
+  wonBoss=phase?phase!=='prima':actualBoss;
+  if(phase==='aperta'&&eco?.market)eco.market.restoreStageArena?.();
+  const ready=phase?phase==='aperta':eco?.market?.isStageArenaRestored?.()===true;
+  if(ready&&wonBoss)restored.add('arena');else restored.delete('arena');
+ }
+ function setArenaPhase(phase){
+  if(!arenaStage())return;
+  try{if(phase)localStorage.setItem(arenaPhaseKey(),phase);else localStorage.removeItem(arenaPhaseKey());}catch{return;}
+  syncArenaPhase();arenaPreview=false;
+  if(cfg&&buildings.size){updateMarkers();refreshEconomy();if(chosen&&!plate.hidden)renderPopover();
+   if(room?.role==='arena'){if(slug==='gravita')view(room);renderRoom(false);}}
+ }
+ const arenaPhaseControl={get:readArenaPhase,set:setArenaPhase};
  const earnedArenaReady=()=>arenaStage()&&arenaSupported.has(slug)&&ponte?.active===true&&wonBoss&&restored.has('arena')&&eco?.market?.isStageArenaRestored?.()===true;
  function bindArenaBridge(){
   const target=window.frameElement;if(!target||target.campagnaArenaReward)return false;
@@ -343,10 +361,10 @@
  }
  function restoreBuilding(it){
    if(arenaStage()&&it.role==='arena'){
-     if(!ponte?.active||!wonBoss||!arenaSupported.has(slug)){failure('locked');return false;}
+     if(!ponte?.active||!wonBoss){failure('locked');return false;}
      if(restored.has(it.id)){failure('owned');return false;}
      if(!eco.market.restoreStageArena?.()){failure('invalid');return false;}
-     restored.add(it.id);updateMarkers();refreshEconomy();say(CityJade.name(slug,it.id,it.name)+' · '+words.done);return true;
+     restored.add(it.id);setArenaPhase('aperta');updateMarkers();refreshEconomy();say(CityJade.name(slug,it.id,it.name)+' · '+words.done);return true;
    }
    if(!wonBoss&&!officinaStage?.staged){failure('locked');return false;}
    if(restored.has(it.id)){failure('owned');return false;}
@@ -372,7 +390,7 @@
    return true;
  }
  function sceneToMap(){
-   nadirMock=null;inspection.querySelector(':scope > .arena-fasi-collaudo')?.remove();
+   inspection.querySelector(':scope > .arena-fasi-collaudo')?.remove();
    inspection.hidden=true;room=null;roomControls={};
    stage.hidden=false;app.dataset.scena='citta';delete app.dataset.interno;
    q('#guida').hidden=false;updateLayout();
@@ -488,11 +506,11 @@
      }
      const buttons=[];
      if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
-     if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)))){
-       buttons.push({kind:central?'rebuild':'restore',caption:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
+     if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||wonBoss)){
+       buttons.push({kind:central?'rebuild':'restore',caption:arena?CityJade.t.restore:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          const valid=()=>app.dataset.scena==='citta'&&!plate.hidden&&chosen?.type==='building'&&chosen.id===it.id&&
           !luceRebuilding&&!restored.has(it.id)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&
-          (!arena||!arenaStage()||(wonBoss&&arenaSupported.has(slug)));
+          (!arena||!arenaStage()||wonBoss);
          const perform=()=>{
           if(!valid())return;
           if(!luceCentral){if(restoreBuilding(it)){renderPopover();jade.focus();}return;}
@@ -522,7 +540,7 @@
    updateMarkers();updateLayout();
  }
  function view(it){
-   const pic=q('#foto-ispezione'), ok=slug==='gravita'&&it.role==='arena'&&nadirMock?nadirMock==='aperta':restored.has(it.id)||(arenaStage()&&it.role==='arena'&&arenaPreview);
+   const pic=q('#foto-ispezione'), ok=restored.has(it.id)||(arenaStage()&&it.role==='arena'&&arenaPreview);
    const interior=ok&&it.restoredInterior||it.interior;
    const src=interior||(ok?it.restoredArt:it.art);
    const mode=interior?'interno':'figura';
@@ -607,18 +625,18 @@
    // The native battle/settlement bridge remains the sole authority.
    if(arenaStage()&&it.role==='arena'&&window.CampagnaArena?.open({
      slug,element:cfg.element,accent:cfg.accent,title:it.name,boss:cfg.boss,tiers:arenaTiers,
-     interior:it.interior,restoredInterior:it.restoredInterior,
-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:wins.size,arenaNotice}),
-     available:id=>id==='boss'?!wonBoss&&wins.size===9&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
-     challenge:id=>{if(id==='boss'){if(!wonBoss&&wins.size===9&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
+     interior:it.interior,restoredInterior:it.restoredInterior,phaseControl:arenaPhaseControl,
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:arenaStage()?9:wins.size,arenaNotice}),
+     available:id=>id==='boss'?!wonBoss&&(arenaStage()||wins.size===9)&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
+     challenge:id=>{if(id==='boss'){if(!wonBoss&&(arenaStage()||wins.size===9)&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
      close:()=>{sceneToMap();choose('building',it.id,true,false);}
    })){
      room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
      jade.hide();stage.hidden=true;plate.hidden=true;return;
    }
    if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
-     title:it.name,boss:cfg.boss,tiers:arenaTiers,
-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:wins.size,crossCity:!!ponte?.active,arenaNotice}),
+     title:it.name,boss:cfg.boss,tiers:arenaTiers,phaseControl:arenaPhaseControl,
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:arenaStage()?9:wins.size,crossCity:!!ponte?.active,arenaNotice}),
      available:id=>id==='boss'?!wonBoss&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
      challenge:id=>{if(id==='boss'){if(!wonBoss&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
      close:()=>{sceneToMap();choose('building',it.id,true,false);}
@@ -691,13 +709,13 @@
      text(body,(it.description?it.description+' ':'')+'Il deposito mostra la capienza del territorio. L’energia viene accreditata automaticamente; non c’è un ritiro manuale.');
    }
    if(it.role==='arena'&&arenaStage()){
-    if(slug==='gravita'&&nadirMock){
+    if(slug==='gravita'&&readArenaPhase()){
      text(cat,'Arena di '+cfg.element);text(title,it.name);
-     text(body,nadirMock==='prima'?'Boss presente · duello non ancora disponibile.':nadirMock==='rovina'?'Boss sconfitto · ricostruisci l’Arena.':'Arena ricostruita · veduta di prova; rotazione e duelli non ancora disponibili.');
+     text(body,!wonBoss?'Boss presente · duello non ancora disponibile.':!isRestored?'Boss sconfitto · ricostruisci l’Arena.':'Arena ricostruita · veduta di prova; rotazione e duelli non ancora disponibili.');
     }else restoredArenaActions(it,title,body,cat,isRestored);
     if(slug==='gravita'){
      const panel=inspection.querySelector(':scope > .arena-fasi-collaudo');
-     if(!panel)window.ArenaCollaudo?.mount(inspection,{get:()=>nadirMock,set:value=>{nadirMock=value;view(it);renderRoom(false);},note:'Anteprima delle fasi di Nadir. La rotazione e i duelli di Gravità non sono ancora implementati.'});
+     if(!panel)window.ArenaCollaudo?.mount(inspection,{get:readArenaPhase,set:setArenaPhase,note:'Stato del collaudo di Nadir. La rotazione e i duelli di Gravità non sono ancora implementati.'});
     }
    }
    else if(it.role==='arena'){
@@ -822,6 +840,7 @@
      for(const it of cfg.landmarks){
        if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored())||(arenaStage()&&it.role==='arena'&&eco.market.isStageArenaRestored?.()))restored.add(it.id);
      }
+     syncArenaPhase();
      await imageReady(backdrop,cfg.background);
      if(slug==='luce'&&arenaStage()){
        const names=['letto-naturale','facciata-restaurata','facciata-danneggiata'];
@@ -856,7 +875,7 @@
  ponte?.subscribe(snapshot=>{
    if(slug==='luce')earnedLuceStars=snapshot.stars||{};
    wins.clear();for(const id of snapshot.won)wins.add(id);
-   wonBoss=snapshot.bossDefeated;creditLocalCampaign();
+   actualBoss=snapshot.bossDefeated;wonBoss=actualBoss;creditLocalCampaign();syncArenaPhase();
    if(!cfg||buildings.size===0)return;
    updateMarkers();if(chosen)renderPopover();if(room)renderRoom(true);
  });

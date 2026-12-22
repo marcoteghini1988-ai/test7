@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  if(window.__eclissiStageStorage!==true)return;
- const labels={prima:'Boss presente',rovina:'Boss sconfitto',aperta:'Arena ricostruita',reale:'Stato reale'};
+ const labels={prima:'Boss presente',rovina:'Boss sconfitto',aperta:'Arena ricostruita',reale:'Stato della partita'};
  const style=document.createElement('style');
  style.textContent=`
  .arena-fasi-collaudo{position:absolute;z-index:14;right:max(12px,env(safe-area-inset-right));top:calc(var(--arena-hud-clear,0px) + 82px);width:max-content;max-width:calc(100% - 24px);text-align:right;pointer-events:auto;font:600 13px/1.35 system-ui;color:#fff4dc}
@@ -21,7 +21,7 @@
   const el=document.createElement('details');el.className='arena-fasi-collaudo';el.dataset.stageOnly='arena-phases';
   const summary=document.createElement('summary');summary.setAttribute('aria-label','Fasi arena');
   const panel=document.createElement('div');panel.className='arena-fasi-panel';
-  const p=document.createElement('p');p.textContent=note||'Solo prova visiva: nessun duello, premio o modifica al salvataggio.';panel.append(p);
+  const p=document.createElement('p');p.textContent=note||'Solo collaudo: cambia lo stato del boss e dell’Arena. Le sfide disponibili funzionano; il cambio di fase non assegna premi.';panel.append(p);
   const buttons={};
   function render(){const phase=get()||'reale';summary.textContent=phase==='reale'?'Fasi arena':labels[phase];for(const [id,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(id===phase));}
   for(const [id,title] of Object.entries(labels)){
