@@ -40,8 +40,8 @@ function open(o){
  const work=new AbortController(),{signal}=work;
  dialog=el;
  const viewport=node('div','fa-panorama'),sky=node('div','fa-sky'),staticView=node('img','aea-art'),canvas=node('canvas','fa-orbit'),figures=node('canvas','aea-models');
- const authored=panorami[o.slug], illustratedOrbit=illustrated[o.slug];
- staticView.alt='';staticView.draggable=false;staticView.src=authored||illustratedOrbit?new URL(authored?.image??illustratedOrbit.intro,base).href:o.interior;figures.hidden=true;
+ const authored=panorami[o.slug], illustratedOrbit=illustrated[o.slug], ombraHD=o.slug==='ombra';
+ staticView.alt='';staticView.draggable=false;staticView.src=ombraHD?new URL('ombra-hd/rovina.webp',base).href:authored||illustratedOrbit?new URL(authored?.image??illustratedOrbit.intro,base).href:o.interior;figures.hidden=true;
  canvas.hidden=true;sky.hidden=true;viewport.tabIndex=0;
  viewport.append(sky,staticView,canvas,figures);el.append(viewport);
  const header=node('header','fa-sign');header.append(node('h2','',o.title));el.append(header);
@@ -59,7 +59,7 @@ function open(o){
  let sentAt=-Infinity,profile=null,orbit=null,orbitLoading=false,model=null,selected=0,position=0,direction=0,animation=0,drag=null,dispatched=false,line=-1,notice='',actorError=false,oldPhase='';
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const phase=(s=o.state())=>s.won?(s.restored?'aperta':'rovina'):'prima';
- const close=()=>{if(signal.aborted)return;work.abort();cancelAnimationFrame(animation);model?.dispose();el.close();el.remove();dialog=null;render=null;delete app.dataset.arenaInterno;if(app.dataset.interno==='arena')o.close();};
+ const close=()=>{if(signal.aborted)return;work.abort();cancelAnimationFrame(animation);orbit?.dispose?.();model?.dispose();el.close();el.remove();dialog=null;render=null;delete app.dataset.arenaInterno;if(app.dataset.interno==='arena')o.close();};
  const hitbox=(b,pct)=>{
   if(!pct){b.hidden=true;return;}const [l,t,w,h]=pct;
   b.style.cssText='left:'+l*100+'%;top:'+t*100+'%;width:'+w*100+'%;height:'+h*100+'%';b.hidden=false;
@@ -84,7 +84,7 @@ function open(o){
  };
  function resize(){
   const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
-  const ratio=Math.min(1.3,1000/Math.max(w,h),Math.max(1,devicePixelRatio));
+  const ratio=ombraHD?Math.min(2,1800/Math.max(w,h),Math.max(1,devicePixelRatio)):Math.min(1.3,1000/Math.max(w,h),Math.max(1,devicePixelRatio));
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
   draw();
   if(!profile||!staticView.naturalWidth)return;
@@ -100,6 +100,10 @@ function open(o){
  function loadOrbit(){
   if(authored||orbitLoading||!profile||signal.aborted)return;
   orbitLoading=true;
+  if(ombraHD){
+   import(new URL('orbit-ombra.mjs',base).href).then(m=>m.ombraOrbit(canvas,sky,base,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+   return;
+  }
   const image=node('img');
   const background=illustratedOrbit?new URL(illustratedOrbit.image,base).href:o.restoredInterior||o.interior;
   Promise.all([art(image,background),import(new URL('proiezione.js',base).href)]).then(([,m])=>{

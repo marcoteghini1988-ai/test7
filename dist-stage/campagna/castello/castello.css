@@ -1,0 +1,52 @@
+:root body dialog.castello-scene{--castello-hud:0px;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;color:#fff4db;background:#19191d;overflow:hidden;isolation:isolate;text-align:left}
+.castello-scene [hidden]{display:none!important}.castello-scene::backdrop{background:#19191d}
+.castello-world{position:absolute;inset:0;container-type:size;overflow:hidden}
+.castello-canvas{position:absolute;left:50%;top:50%;width:100%;height:max(100cqh,177.68cqw);transform:translate(-50%,-50%);overflow:hidden}
+.castello-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.castello-segreta{z-index:5;animation:castello-room .65s ease both}
+@keyframes castello-room{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.castello-top{position:absolute;z-index:8;inset:max(calc(var(--castello-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:46px;display:grid;place-items:center;pointer-events:none}
+.castello-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .castello-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.castello-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
+.castello-ombra{z-index:2;transform-origin:50% 100%;transition:transform .95s ease,opacity .75s ease;filter:drop-shadow(0 0 1px #000);mix-blend-mode:multiply}
+.castello-ombra .castello-silhouette{width:100%;height:100%;object-fit:fill;filter:brightness(.04) blur(.45px);opacity:.84;animation:castello-shadow 4.5s ease-in-out infinite alternate}
+.castello-ombra[data-i="0"]{left:4%;top:37%;width:12%;height:25%;transform:skewY(-7deg) rotate(4deg)}
+.castello-ombra[data-i="1"]{left:20%;top:41%;width:9%;height:22%;transform:skewY(-8deg) rotate(5deg)}
+.castello-ombra[data-i="2"]{left:85%;top:36%;width:12%;height:25%;transform:skewY(7deg) rotate(-5deg)}
+.castello-ombra.distacco[data-i="0"]{transform:translate(78%,14%) scale(1.65);opacity:0}.castello-ombra.distacco[data-i="1"]{transform:translate(75%,17%) scale(1.77);opacity:0}.castello-ombra.distacco[data-i="2"]{transform:translate(-110%,13%) scale(1.65);opacity:0}
+@keyframes castello-shadow{0%,100%{opacity:.66}50%{opacity:.88}}
+.castello-custode{z-index:3;transform-origin:center bottom;filter:drop-shadow(0 6px 6px #000a)}
+.castello-custode[data-i="0"]{left:11%;top:52%;height:32%;width:25%}
+.castello-custode[data-i="1"]{left:28%;top:51%;height:29%;width:24%}
+.castello-custode[data-i="2"]{left:67%;top:52%;height:32%;width:25%}
+.castello-figura{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.castello-custode.comparsa{animation:castello-reveal .95s ease both}
+@keyframes castello-reveal{from{opacity:0;transform:translateY(-10%) scale(.66);filter:brightness(.05) blur(4px)}to{opacity:1;transform:translateY(0) scale(1)}}
+.castello-custode.svanisce{animation:castello-vanish .74s ease both!important}
+@keyframes castello-vanish{to{opacity:0;filter:brightness(.08) blur(2px);transform:translateY(-3%) scale(.84)}}
+.castello-porta{position:absolute;z-index:1;left:35.5%;top:40.6%;width:32%;height:23.3%;overflow:hidden}
+.castello-porta-interno{position:absolute;inset:0;background:#17141c url('./arte/segreta.webp') center 53%/100% auto no-repeat;filter:brightness(.76)}
+.castello-anta{position:absolute;top:0;height:100%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.65s cubic-bezier(.68,.03,.35,1)}
+.castello-anta.sinistra{left:0;width:47.8125%;background-image:url('./arte/anta-sinistra.webp')}.castello-anta.destra{right:0;width:52.1875%;background-image:url('./arte/anta-destra.webp')}
+.castello-porta.apertura .sinistra,.castello-porta.aperta .sinistra{transform:translateX(-101%)}.castello-porta.apertura .destra,.castello-porta.aperta .destra{transform:translateX(101%)}
+.castello-varco{z-index:4;left:35%;top:40%;width:33%;height:24%}
+.castello-altare{z-index:7;left:17%;top:46%;width:65%;height:29%}
+.castello-vignetta,.castello-premio{z-index:6;position:absolute!important;left:50%;bottom:max(15px,env(safe-area-inset-bottom));top:auto!important;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38f6;color:#fff4db;box-shadow:0 8px 26px #000a}
+.castello-vignetta{display:grid!important;grid-template-columns:clamp(78px,27%,138px) 1fr}
+.castello-scene .castello-vignetta[hidden]{display:none!important}
+.castello-ritratto{width:100%;height:100%;min-height:116px;object-fit:cover;object-position:top;background:#272137}
+.castello-testo,.castello-premio{padding:10px 12px!important}.castello-testo h3,.castello-premio h3,.castello-premio p{margin:0 0 5px}
+.castello-testo small{color:#d4be92}.castello-testo p{font-size:clamp(.85rem,3.8vw,1rem);margin:.4em 0;line-height:1.35}
+.castello-opzioni{display:flex;gap:8px;flex-wrap:wrap}
+.castello-scene .castello-btn{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.castello-scene .castello-alt{background:linear-gradient(#3f4650,#232a34);margin-left:4px}
+.castello-reperto{display:block;width:100%;height:clamp(80px,15vh,140px);object-fit:contain;margin-bottom:8px;border-radius:6px;background:#242025}
+.castello-ricevuta{margin-top:5px!important;color:#c6e8d1}
+@media(prefers-reduced-motion:reduce){.castello-scene *, .castello-scene *::before{transition-duration:.05s!important;animation-duration:.05s!important;animation-iteration-count:1!important}}
+
+/* Official shared Home return button appearance in this room as well. */
+dialog.castello-scene button.eclissi-room-return:not([hidden]),dialog.ombra-custode button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
+}
+dialog.castello-scene button.castello-btn,dialog.ombra-custode .oc-action,dialog.ombra-custode .oc-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}

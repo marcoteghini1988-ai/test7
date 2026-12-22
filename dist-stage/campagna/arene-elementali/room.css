@@ -14,3 +14,10 @@
 
 /* Alpine skyline is seated at the visible top of the perimeter, not hidden below the stands. */
 .arena-elementare-native:is([data-territorio=metallo],[data-territorio=vento]) .fa-sky{background-size:auto 24%;background-position:calc(50% + 50% * var(--arena-local-rotation,0)) 0}
+
+/* Ombra HD from exact exterior */
+.arena-elementare-native[data-territorio=ombra] .fa-panorama::after{background:linear-gradient(180deg,#121a2124 0%,transparent 15% 86%,#121a2124 100%);}
+.arena-elementare-native[data-territorio=ombra] .fa-orbit{image-rendering:auto;filter:none;}
+.arena-elementare-native[data-territorio=ombra] .fa-sky{background:#37464b}
+.arena-elementare-native[data-territorio=ombra][data-fase=rovina] .aea-art{filter:none}
+.arena-elementare-native[data-territorio=ombra] .fa-panorama:focus-visible{outline:none;}

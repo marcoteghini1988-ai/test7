@@ -12,7 +12,7 @@ let dialog=null;
 const create=(name,cls,value)=>{const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;};
 const button=(cls,label,text)=>{const b=create('button',cls,text);b.type='button';b.setAttribute('aria-label',label);return b;};
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), wrap=(i,n)=>(i%n+n)%n;
-const arenaReady=()=>import(new URL('./orbit.js',base).href);
+const arenaReady=()=>import(new URL('./orbit-hd.js',base).href);
 const sorenoLines=[
  'L’Eclisse Reale custodisce il riflesso della valle. Ora è nelle mie mani.',
  'Se vuoi restituirla alla Cripta, vieni a prendertela.'

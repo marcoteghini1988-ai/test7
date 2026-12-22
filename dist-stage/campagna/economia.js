@@ -459,6 +459,17 @@ function createVoltera(options={}){
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
+   creditOmbraSuggelli(id){
+    if(label!=='Ombra'||!storage||!['carico','riserva'].includes(id))return {ok:false,reason:'scope'};
+    const s=read(),caps=ratesFor(s),prior=s.ombraSuggelliReceipts||{};
+    if(id==='riserva'&&!s.level)return {ok:false,reason:'centrale'};
+    if(prior[id])return {ok:true,already:true,...prior[id]};
+    const nominalCredits=id==='riserva'?30:100,nominalEnergy=id==='riserva'?30:0;
+    const credits=Math.min(nominalCredits,Math.max(0,caps.creditCapacity-Math.floor(s.credits))),energy=Math.min(nominalEnergy,Math.max(0,caps.capacity-Math.floor(s.energy)));
+    if((nominalCredits>0&&!credits)||(nominalEnergy>0&&!energy))return {ok:false,reason:'capienza'};
+    const got={credit:credits,energy,nominalCredits,nominalEnergy};
+    return write({...s,revision:s.revision+1,credits:s.credits+credits,energy:s.energy+energy,ombraSuggelliReceipts:{...prior,[id]:got}})?{ok:true,...got}:{ok:false,reason:'salvataggio'};
+   },
    creditAcquaCamera(id){
     if(label!=='Acqua'||!storage||!['carico','chiusa'].includes(id))return {ok:false,reason:'scope'};
     const s=read(), caps=ratesFor(s), prior=s.acquaCameraReceipts||{};

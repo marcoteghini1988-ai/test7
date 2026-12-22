@@ -85,7 +85,8 @@ export function mount({app,stage,backdrop,plane}){
       return smooth((x-32)/86)*smooth((53-Math.abs(y-axis))/34)
     })
     // The shadow crosses the upper bend, narrows past the seals, then falls onto the lower steps.
-    const path=[[401,347,42],[453,437,82],[504,347,95],[564,268,92],[620,281,88],[666,302,93],[736,247,83],[810,202,61],[869,286,140],[939,375,156],[1040,338,168],[1122,259,192]]
+    // Ombra R1: narrow path
+    const path=[[405,289,19],[451,262,16],[505,269,17],[556,298,21],[610,248,20],[666,216,20],[735,212,23],[800,180,22],[865,231,23],[938,246,24],[1000,212,26],[1070,178,27],[1122,178,29]]
     field(397,725,253,5,14,(x,y)=>{
       let i=1
       while(i<path.length-1 && y>path[i][0])i++

@@ -1,0 +1,48 @@
+:root body dialog.ombra-custode{--oc-hud:0px;position:fixed;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;overflow:hidden;isolation:isolate;color:#fff4db;background:#18131b;text-align:left}
+.ombra-custode [hidden]{display:none!important}.ombra-custode::backdrop{background:#18131b}
+.oc-view,.oc-world,.oc-bg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.oc-bg{object-fit:fill;pointer-events:none;user-select:none}.oc-lower,.oc-shaft{opacity:0}
+.ombra-custode[data-mode=lower] .oc-upper{opacity:0}.ombra-custode[data-mode=lower] .oc-lower{opacity:1}
+.ombra-custode[data-mode=moving] .oc-shaft{opacity:1;z-index:6;animation:oc-descend 2.85s cubic-bezier(.5,0,.4,1) both}
+.ombra-custode[data-direction=up][data-mode=moving] .oc-shaft{animation-direction:reverse}
+@keyframes oc-descend{0%{opacity:0;transform:scale(1.09) translateY(3%)}13%{opacity:1}50%{transform:scale(1.13) translateY(-2%);opacity:1}88%{opacity:1}100%{opacity:0;transform:scale(1.09) translateY(-4%)}}
+.oc-header{position:absolute;z-index:10;inset:max(calc(var(--oc-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:44px;display:grid;place-items:center;pointer-events:none}
+.oc-header h2{color:#fff4df;text-align:center;margin:0 49px;font:700 clamp(1.02rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .oc-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.oc-object{position:absolute;display:block;padding:0!important;appearance:none;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-width:40px;min-height:40px;cursor:pointer}
+.oc-object:focus-visible{outline:2px solid #fff4bc;outline-offset:3px}.oc-object:disabled{opacity:1!important;pointer-events:none}
+.oc-object img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #08080da6);pointer-events:none}
+.oc-chest{z-index:3;width:24%;height:14%;top:70%;transform:translateX(-50%)}
+.oc-chest[data-chest="0"]{left:18%;top:70.3%}.oc-chest[data-chest="1"]{left:50%;top:72%}.oc-chest[data-chest="2"]{left:82%;top:70.3%}
+.oc-chest .oc-open,.oc-chest[data-aperto=true] .oc-closed{display:none}.oc-chest[data-aperto=true] .oc-open{display:block}
+.oc-letter{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);color:#fff2ba;font:750 clamp(.8rem,2.4vmin,1.25rem)/1 Georgia;text-shadow:0 1px 3px black,0 0 8px #b1a3ff}
+.oc-lock{z-index:4;left:47%;top:58%;width:7%;height:8%}.oc-lock img{object-fit:fill}
+.oc-lock-art,.oc-lock-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.ombra-custode[data-release] .oc-lock{animation:oc-unlock .8s ease-in both}
+.ombra-custode[data-release] .oc-shackle{transform-origin:20% 30%;animation:oc-shackle .7s ease-out both}
+@keyframes oc-shackle{to{transform:rotate(-40deg) translate(-10%,-25%)}}
+@keyframes oc-unlock{75%{transform:translateY(40%) rotate(9deg);opacity:.85}to{transform:translateY(80%) rotate(30deg);opacity:0}}
+.oc-lift{z-index:2;left:27%;top:58%;width:46%;height:11%}
+.ombra-custode[data-mode=lower] .oc-lift{left:23%;top:62%;width:51%;height:10%}
+.oc-gem{z-index:4;left:80%;top:59.7%;width:16%;height:6%;filter:drop-shadow(0 0 7px #c790ff)}
+.oc-footer,.oc-cue{position:absolute;z-index:7;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px;margin:0;text-align:center;font:700 clamp(.87rem,2.4vw,1.05rem)/1.2 system-ui;color:#fff3d4;text-shadow:0 2px 5px black,0 0 8px #000}
+.oc-cue{pointer-events:none}.ombra-custode:has(.oc-footer:not([hidden])) .oc-cue{bottom:max(73px,calc(env(safe-area-inset-bottom) + 58px))}
+.oc-panel{z-index:9;position:absolute!important;inset:auto auto max(15px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:auto;max-height:calc(100% - 140px);padding:11px 15px 14px;border:1px solid #bd9f66;border-radius:12px;background:#172a38f5;color:#fff4db;box-shadow:0 8px 26px #000a}
+.oc-panel h3{margin:0 0 .45rem;font-family:Georgia}.oc-panel p{margin:0 0 .45rem;font:500 .92rem/1.35 system-ui}
+.ombra-custode .oc-action,.ombra-custode .oc-step{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.oc-panel .oc-action{margin:.23rem .35rem 0 0}.ombra-custode .oc-quiet{background:#253843}.oc-panel .oc-recovered{color:#e1c4ff;letter-spacing:.03em}
+.oc-face{position:relative;width:min(78%,270px);aspect-ratio:.86;margin:0 auto;overflow:hidden}.oc-bank{position:absolute;inset:48% 13% 11%;display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
+.oc-col{min-width:0;display:grid;grid-template-rows:28px 1fr 28px;overflow:hidden}.ombra-custode .oc-step{min-height:28px;line-height:1;padding:0}
+.oc-wheel{color:#f5dc9c;font:750 .9rem/1.1 Georgia;text-align:center;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#1b140e,#89643d,#1b140e);border:1px solid #dcaf72}
+.oc-strip{height:100%;display:grid;align-content:space-evenly}.oc-strip span{opacity:.42;font-size:.73rem}.oc-strip strong{background:#151312b3;padding:1px 3px;font-size:1rem}
+.oc-panel .oc-error{color:#ffb99a}.oc-error:empty{display:none}.oc-gem-receipt{display:block;width:min(125px,30%);margin:0 auto 4px;filter:drop-shadow(0 0 9px #b387e2)}
+@media(prefers-reduced-motion:reduce){.ombra-custode *{animation:none!important}}
+/* The lock hangs from the lift's actual right railing, never floats on the deck. */
+.oc-lock{left:64.5%;top:58.3%;width:7%;height:7%}
+:root body .oc-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;left:0!important;top:0!important}
+
+/* Official shared Home return button appearance in this room as well. */
+dialog.castello-scene button.eclissi-room-return:not([hidden]),dialog.ombra-custode button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
+}
+dialog.castello-scene button.castello-btn,dialog.ombra-custode .oc-action,dialog.ombra-custode .oc-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}

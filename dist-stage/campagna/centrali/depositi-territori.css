@@ -79,3 +79,36 @@
  background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;color:#fff5d6;
  border-radius:999px;padding:.43rem .95rem;font-weight:750}
 .cdt-room[data-city=acqua] .cdt-console [hidden]{display:none!important}
+
+/* Ombra R1: original chamber art, local machine-window effects. */
+.cdt-room[data-city=ombra] .cdt-rack{display:none!important}
+.cdt-shadow-register{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,66.6667cqh);height:max(100cqh,150cqw);pointer-events:none}
+.cdt-shadow-cell,.cdt-shadow-cell span{position:absolute;inset:0;pointer-events:none}
+.cdt-shadow-cell{background:#0403088e;opacity:.76;transition:opacity .55s;overflow:hidden}
+.cdt-shadow-cell[data-alimenta]{opacity:1;background:transparent}
+.cdt-shadow-cell[data-spento]{opacity:.85}
+.cdt-shadow-cell span{opacity:0}
+.cdt-shadow-cell[data-alimenta] .cdt-shadow-vapour{
+ opacity:.72;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 63%,#b789ecab,transparent 58%),linear-gradient(180deg,transparent 41%,#c2a2eb90 64%,#3f196a80 74%,transparent 84%);
+ transform:translateY(calc((1 - var(--cdt-fill,0)) * 6%));
+ animation:cdt-shadow-charge 3.8s ease-in-out var(--cdt-offset) infinite alternate;
+}
+.cdt-shadow-cell[data-alimenta] .cdt-shadow-energy{
+ opacity:.55;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 0 42%,#e0c3fc72 48%,transparent 57%);
+ animation:cdt-shadow-energy 5.7s ease-in-out var(--cdt-offset) infinite;
+}
+.cdt-room[data-city=ombra] [data-view=crediti] .cdt-shadow-energy{background:linear-gradient(105deg,transparent 0 42%,#ead3b173 49%,transparent 57%);animation-duration:6.7s}
+.cdt-room[data-city=ombra] [data-view=energia] .cdt-shadow-vapour{background:repeating-linear-gradient(175deg,transparent 0 4%,#e2cbff37 5%,transparent 7%),radial-gradient(ellipse at 50% 55%,#c2a4ffb0,transparent 58%);animation-duration:2.1s}
+.cdt-shadow-cell[data-innesto]{background:#5b2b857d;animation:cdt-shadow-install 1.25s ease-in-out infinite alternate}
+.cdt-room[data-city=ombra] .cdt-console{background:radial-gradient(ellipse closest-side,#15101bed,#15101bd9 52%,#15101b70 78%,transparent 100%);gap:4px;padding-inline:8px}
+.cdt-room[data-city=ombra] .cdt-console .jade-key.cgc-button{border-radius:999px;padding:.43rem .95rem;font-weight:750}
+.cdt-room[data-city=ombra] .cdt-console [hidden]{display:none!important}
+@keyframes cdt-shadow-charge{from{filter:brightness(.7);opacity:.28}to{filter:brightness(1.35);opacity:.7}}
+@keyframes cdt-shadow-energy{0%,100%{transform:translateX(-22%);opacity:.05}40%{opacity:.42}70%{transform:translateX(22%);opacity:.03}}
+@keyframes cdt-shadow-install{from{opacity:.43}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){.cdt-shadow-cell,.cdt-shadow-cell span{animation:none!important;transition:none}}
+/* A narrow portrait must retain all four vessels, just as the Fold view does. */
+@container(max-aspect-ratio:3/5){
+ .cdt-room[data-city=ombra] .cdt-paint{object-fit:fill}
+ .cdt-shadow-register{width:100cqw;height:100cqh}
+}

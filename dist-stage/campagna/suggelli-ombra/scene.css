@@ -1,0 +1,36 @@
+:root body dialog.os-scena{background:#251d27;touch-action:none}
+.os-scena .cc-world{touch-action:none}.os-scena .cc-rail{touch-action:none}
+.os-scena .os-pane{background:#241c28}.os-frame{position:absolute;left:50%;top:50%;height:100%;width:min(100%,56.25vh);transform:translate(-50%,-50%);overflow:hidden}
+.os-pane:before{content:'';position:absolute;inset:0;background:url(art/sala.webp) center/cover;filter:blur(16px) brightness(.6)}
+.os-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.os-door{position:absolute;left:50%;top:44.5%;width:54%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 3px 4px #000);transition:transform 700ms cubic-bezier(.15,.55,.22,1),clip-path 700ms ease;clip-path:inset(0 round 50%);pointer-events:none}
+.os-pane[data-motion=turn] .os-door{animation:os-turn 850ms ease both}
+.os-pane[data-phase="2"] .os-door,.os-pane[data-phase="3"] .os-door{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.05);clip-path:inset(49% round 50%)}
+@keyframes os-turn{0%{transform:translate(-50%,-50%) rotate(0)}55%{transform:translate(-50%,-50%) rotate(100deg)}100%{transform:translate(-50%,-50%) rotate(100deg) scale(.01);clip-path:inset(49% round 50%);opacity:0}}
+.os-frame button:is(.os-seat,.os-key,.os-cart,.os-foil){position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:translate(-50%,-50%);touch-action:none;cursor:pointer}
+.os-seat{left:50%;top:44.5%;z-index:4;width:24%;height:12%}.os-socket{width:26%;aspect-ratio:1;background:#080509;border:1px solid #e6b15e;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.os-socket.special{clip-path:polygon(50% 0,68% 32%,100% 50%,69% 67%,50% 100%,32% 67%,0 50%,32% 32%);background:#12101b;filter:drop-shadow(0 0 3px #8f6dd3)}
+.os-pane[data-phase="1"] .os-socket{background:radial-gradient(#e4c4fc,#6c2cab 62%,#211333);filter:drop-shadow(0 0 5px #ca9aff)}
+.os-key{left:78%;top:81%;width:17%;aspect-ratio:1;z-index:7;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)))!important}.os-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #150320)}
+.os-cart{left:50%;top:67%;width:55%;height:auto;aspect-ratio:1.55;z-index:3;filter:drop-shadow(0 7px 5px #0009)}.os-cart img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom}.os-cart-open{opacity:0}.os-pane[data-phase="3"] .os-cart-open,.os-pane[data-motion=open] .os-cart-open{opacity:1}.os-pane[data-phase="3"] .os-cart-img,.os-pane[data-motion=open] .os-cart-img{opacity:0}.os-pane[data-motion=open] .os-cart-open{animation:os-lid .7s ease both}.os-pane[data-motion=arrive] .os-cart{animation:os-cart-in .92s cubic-bezier(.25,.5,.5,1) both}.os-foil{left:50%;top:50%;width:22%;z-index:5;aspect-ratio:2/3}.os-pack{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ea99ff)}
+@keyframes os-cart-in{0%{transform:translate(-50%,-230%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}@keyframes os-lid{0%{opacity:0;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
+.os-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.os-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#d4a9f6}
+@media(prefers-reduced-motion:reduce){.os-pane[data-motion] :is(.os-door,.os-cart,.os-cart-open){animation:none}}
+/* Exact image plate: keep the original 9:16 camera, never stretch the aperture. */
+.os-frame{width:56.25vh;height:100%;overflow:hidden}
+.os-key{left:77%;top:81%}
+.os-door-track{position:absolute;left:50%;top:44.5%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
+.os-door-track .os-door{position:absolute;inset:0;width:100%;height:100%;transform:none;clip-path:none;transition:none;opacity:1;filter:none}
+.os-pane[data-motion=turn] .os-door-track .os-door{animation:os-door-retract 850ms ease both}
+.os-pane[data-phase="2"] .os-door-track .os-door,.os-pane[data-phase="3"] .os-door-track .os-door{transform:translateY(-110%) rotate(100deg);clip-path:none;opacity:1}
+@keyframes os-door-retract{0%{transform:rotate(0)}48%{transform:rotate(100deg)}100%{transform:translateY(-110%) rotate(100deg)}}
+.os-seat .os-installed-gem{display:none;width:24%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.os-pane[data-phase="1"] .os-seat .os-installed-gem{display:block}.os-pane[data-phase="1"] .os-seat .os-socket{opacity:0}
+.os-pane[data-motion=turn] .os-seat{visibility:hidden}.os-frame button:focus:not(:focus-visible){outline:0!important}
+@media(prefers-reduced-motion:reduce){.os-pane[data-motion=turn] .os-door-track .os-door{animation:none}}
+
+/* Current official full-bleed CardFront, rendered by the native React wallet bridge. */
+.os-native-face{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;}
+.f1-card .os-native-face{position:absolute;inset:0;width:100%;height:100%;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease;backface-visibility:hidden;filter:drop-shadow(0 3px 4px #000b);}
+.os-native-face>.full-bleed-face{width:100%;height:100%;max-height:none;display:block;}
+.os-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
+.os-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.f1-inspect-card.os-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}

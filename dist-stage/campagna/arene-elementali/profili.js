@@ -4,7 +4,7 @@ const profiles={
   lines:['Il bacino è il mio campo. La Vespa di Vetro non lascerà la riva.','Vuoi riportarla alla Cripta? Vieni a prenderla.']},
  fuoco:{boss:2,mother:'C01',feet:[.463,.438],height:.087,gate:[.438,.176,.144,.186],seats:[.613,.261,.1,.094],rail:[.25,.182,.12,.028],track:[.535,.551,.113,.10],landscape:[0,0,1,.13],trim:'#ffad62',ink:'#9d3e2d',floor:'#502b30',
   lines:['Il Colosso decide chi passa. La Lince Solare resta con me.','Attraversa l’arena: vedremo se reggi il calore.']},
- ombra:{boss:6,mother:'C03',feet:[.469,.737],height:.092,gate:[.442,.553,.151,.148],seats:[.20,.611,.128,.097],rail:[.131,.592,.105,.024],track:[.567,.821,.11,.08],landscape:[0,.01,1,.25],trim:'#d7ba92',ink:'#73647d',floor:'#817a74',
+ ombra:{boss:6,mother:'C03',feet:[.469,.625],height:.092,gate:[.442,.553,.151,.148],seats:[.20,.611,.128,.097],rail:[.131,.592,.105,.024],track:[.567,.821,.11,.08],landscape:[0,.01,1,.25],trim:'#d7ba92',ink:'#73647d',floor:'#817a74',
   lines:['Ti aspettavo. Il Corvo a Impulsi conosce già il tuo passo.','Adesso scopri cosa nasconde la soglia.']},
  metallo:{boss:7,mother:'R01',feet:[.463,.65],height:.095,gate:[.438,.411,.142,.298],doors:[[.076,.404,.152,.30],[.428,.413,.143,.291],[.773,.404,.153,.30]],seats:[.25,.454,.13,.245],rail:[.25,.421,.13,.023],track:[.36,.79,.11,.08],landscape:[.345,.055,.137,.354],fin:{box:[.054,.031,.285,.388],poly:[[.99,0],[.80,.08],[.54,.24],[.35,.47],[.19,.72],[.15,1],[0,1],[.14,.66],[.33,.37],[.56,.17],[.79,.05]],count:4,width:.72,height:.82},trim:'#d2aa70',ink:'#567782',floor:'#666d6c',
   lines:['Ho tenuto il Falco Binario fuori da ogni mano nemica.','Se vuoi portarlo via, dovrai passare su questa pista.']},

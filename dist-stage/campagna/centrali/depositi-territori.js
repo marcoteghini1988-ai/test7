@@ -171,6 +171,19 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
   const machine=el('div','cdt-machine');
   const sites=id==='crediti'?[[49,41],[49,46],[49,51],[49,56]]:[[43,36],[50,29],[57,36],[50,42]];
   const lamps=sites.map(([x,y])=>{const dot=el('i','cdt-machine-lamp');dot.style.setProperty('--x',x+'%');dot.style.setProperty('--y',y+'%');return dot;});
+  /* Ombra R1: chamber artwork */
+  if(slug==='ombra'){
+   const drawing=el('img','cdt-paint');drawing.src=new URL('arte/ombra-v2-'+id+'.webp',here).href;drawing.alt='';drawing.draggable=false;
+   const overlay=el('div','cdt-shadow-register');
+   const shapes={"crediti":["13.125% 47.708%,26.562% 47.708%,27.344% 48.542%,27.344% 56.667%,25.938% 57.188%,13.125% 57.188%,12.188% 56.250%,12.188% 48.438%","33.438% 47.604%,46.875% 47.604%,47.656% 48.542%,47.656% 56.667%,46.250% 57.083%,33.438% 57.083%,32.500% 56.250%,32.500% 48.438%","53.906% 47.812%,67.344% 47.812%,68.281% 48.646%,68.281% 56.667%,67.031% 57.188%,53.750% 57.188%,52.969% 56.354%,52.969% 48.542%","73.906% 47.708%,87.344% 47.708%,88.281% 48.542%,88.281% 56.667%,86.719% 57.188%,73.906% 57.188%,72.969% 56.250%,72.969% 48.438%"],"energia":["19.062% 39.062%,27.656% 39.062%,28.594% 39.583%,28.594% 53.125%,27.812% 53.646%,18.906% 53.646%,18.281% 53.125%,18.281% 39.583%","36.875% 39.062%,45.312% 39.062%,46.250% 39.583%,46.250% 53.125%,45.469% 53.646%,36.719% 53.646%,36.094% 53.125%,36.094% 39.583%","54.688% 39.062%,63.125% 39.062%,63.906% 39.583%,63.906% 53.125%,63.125% 53.646%,54.531% 53.646%,53.906% 53.125%,53.906% 39.583%","72.500% 39.062%,81.094% 39.062%,81.875% 39.583%,81.875% 53.125%,81.094% 53.646%,72.500% 53.646%,71.719% 53.125%,71.719% 39.583%"]}[id];
+   const lamps=shapes.map((shape,i)=>{
+    const cell=el('div','cdt-shadow-cell');
+    cell.style.clipPath='polygon('+shape+')';cell.style.setProperty('--cdt-offset',(-i*.69)+'s');
+    cell.append(el('span','cdt-shadow-vapour'),el('span','cdt-shadow-energy'));
+    overlay.append(cell);return cell;
+   });
+   pane.append(drawing,overlay);rail.append(pane);return {pane,lamps};
+  }
   if(slug==='acqua'){
    const artVariant=el('picture','cdt-hyd-art');
    const portrait=el('source');portrait.media='(max-aspect-ratio:3/4)';
@@ -198,7 +211,7 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
  back.innerHTML=svg;back.setAttribute('aria-label','Torna al villaggio');top.append(back,head);
  const section=el('section','cdt-console'), title2=el('h3',''), structure=el('p','cdt-structure');
  const racks=el('div','cdt-rack');racks.setAttribute('role','img');
- if(slug==='acqua')racks.hidden=true;
+ if(slug==='acqua'||slug==='ombra')racks.hidden=true;
  const units=Array.from({length:4},()=>el('span','cdt-module'));racks.append(...units);
  const amount=el('p','cdt-amount'), rate=el('p','cdt-rate'), plan=el('p','cdt-plan'), timer=el('p','cdt-timer');
  const upgrade=key('Migliora il deposito','cdt-button',()=>void begin('start'));
@@ -238,6 +251,10 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
   panes.forEach(({lamps,fluid},p)=>{
    const deposit=s.deposits[ids[p]];
    updateLamps(lamps,deposit);
+   if(slug==='ombra')lamps.forEach((v,i)=>{
+    const portion=deposit.capacity?Math.max(0,Math.min(1,deposit.balance/(deposit.capacity/4)-i)):0;
+    v.style.setProperty('--cdt-fill',String(portion));v.toggleAttribute('data-spento',!s.active);
+   });
    if(fluid){
     const fill=deposit.capacity?Math.min(1,deposit.balance/deposit.capacity):0;
     fluid.update({active:s.active,running:s.active&&p===index,level:deposit.level,fill,installing:!!deposit.remaining,reduced:motion.matches});

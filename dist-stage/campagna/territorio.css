@@ -532,3 +532,22 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
   width:min(84cqw,calc(84cqh * var(--ratio)));
  }
 }
+
+/* Ombra scale r1: contact shadows and footprints follow the terrain. */
+#app[data-citta="ombra"][data-scena="citta"] #strutture .edificio {
+ isolation:isolate;
+}
+#app[data-citta="ombra"][data-scena="citta"] #strutture .edificio .volume {
+ filter:brightness(.91) saturate(.92);
+}
+#app[data-citta="ombra"][data-scena="citta"] #strutture .edificio[aria-pressed=true] .volume {
+ filter:brightness(1.02) saturate(.93);
+}
+#app[data-citta="ombra"][data-scena="citta"] #personaggi .persona {
+ width:38px;height:40px;
+}
+#app[data-citta="ombra"][data-scena="citta"] #personaggi .persona:is([data-incontro="1"],[data-incontro="2"],[data-incontro="3"]) .stemma{
+ transform:translateX(50%) scale(.86);transform-origin:center bottom;
+}
+
+#app[data-citta="ombra"][data-piano-largo=true] .respiro img{filter:none;}

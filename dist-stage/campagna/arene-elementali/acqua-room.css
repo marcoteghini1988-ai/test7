@@ -8,3 +8,9 @@
 .arena-acqua-nativa .aea-swipe{z-index:4;font-size:clamp(.76rem,3.8vw,1.02rem)}
 .arena-acqua-nativa .fa-door .fa-door-name{white-space:nowrap;top:auto;bottom:calc(100% - 13px)}
 .arena-acqua-nativa .fa-rostrum{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+
+/* Arena Acqua HD */
+.arena-acqua-nativa .fa-panorama::after{background:linear-gradient(180deg,#121a2137 0%,transparent 15% 82%,#121a2137 100%);}
+.arena-acqua-nativa .fa-sky{background:#436267}
+.arena-acqua-nativa .fa-orbit{image-rendering:auto;filter:none;}
+.arena-acqua-nativa .fa-panorama:focus-visible{outline:none;}

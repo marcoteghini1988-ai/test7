@@ -1,6 +1,6 @@
 const art='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5fee3fba90f57aa1f765d4d641364b0b00f9a03b/public/world2475/assets/';
 const profiles={
- acqua:{boss:3,mother:'C02', feet:[.469,.622],height:.101, gate:[.384,.426,.201,.217],seats:[.681,.552,.024,.145], rail:[.605,.514,.041,.016],track:[.462,.815,.066,.049],landscape:[0,.036,.087,.390],fin:{box:[.109,.147,.256,.380],poly:[[.989,0],[.626,.233],[.422,.383],[.303,.543],[.258,.723],[.240,.811],[.328,.992],[.084,.995],[.021,.858],[.008,.739],[.043,.567],[.189,.393],[.368,.264],[.675,.142]]},trim:'#d9b272',ink:'#28787f',floor:'#368d8e',
+ acqua:{boss:3,mother:'C02', feet:[.469,.592],height:.101, gate:[.384,.426,.201,.217],seats:[.681,.552,.024,.145], rail:[.605,.514,.041,.016],track:[.462,.815,.066,.049],landscape:[0,.036,.087,.390],fin:{box:[.109,.147,.256,.380],poly:[[.989,0],[.626,.233],[.422,.383],[.303,.543],[.258,.723],[.240,.811],[.328,.992],[.084,.995],[.021,.858],[.008,.739],[.043,.567],[.189,.393],[.368,.264],[.675,.142]]},trim:'#d9b272',ink:'#28787f',floor:'#368d8e',
   lines:['Il bacino è il mio campo. La Vespa di Vetro non lascerà la riva.','Vuoi riportarla alla Cripta? Vieni a prenderla.']},
  fuoco:{boss:2,mother:'C01',feet:[.463,.438],height:.087,gate:[.438,.176,.144,.186],seats:[.613,.261,.1,.094],rail:[.25,.182,.12,.028],track:[.535,.551,.113,.10],landscape:[0,0,1,.13],trim:'#ffad62',ink:'#9d3e2d',floor:'#502b30',
   lines:['Il Colosso decide chi passa. La Lince Solare resta con me.','Attraversa l’arena: vedremo se reggi il calore.']},

@@ -163,3 +163,15 @@
 .arena-luce-native .fa-speech:not([hidden]){display:grid;grid-template-columns:clamp(66px,22%,140px) minmax(0,1fr)}
 .arena-luce-native .fa-speech-portrait{height:100%;max-height:180px;width:100%;object-fit:contain;object-position:50% 100%;align-self:end}
 .arena-luce-native[data-fase=aperta] .fa-name{font-size:clamp(1rem,4.7vw,1.53rem)}
+
+/* LUCE_HD_NATIVE */
+/* Luce HD: the architecture itself defines the edge of the view. */
+.arena-luce-native .fa-panorama::after,
+.arena-luce-native[data-fase=aperta] .fa-panorama::after{content:none!important;background:none!important}
+.arena-luce-native[data-proiezione=orbitale] .fa-sky{background:#a2c6e7 var(--luce-quiet-sky) no-repeat center 0 / 100% 28%}
+.arena-luce-native[data-fase=rovina] .fa-sky,
+.arena-luce-native[data-fase=rovina] .fa-orbit{filter:none}
+.arena-luce-native .fa-panorama:focus-visible{outline:none}
+.arena-luce-native[data-fase=aperta] .fa-rostrum{background:none;text-shadow:0 2px 6px #0e1620,0 1px 3px #0e1620}
+.arena-luce-native[data-fase=aperta] .fa-detail{color:#fff3d4}
+
