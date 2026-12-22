@@ -86,3 +86,18 @@
 .cc-slip .cc-shop-foil{position:absolute;inset:0}
 .cc-overlay:has(.cc-unbox){bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100% - var(--cc-hud) - 25px)}
 
+
+/* The native component stylesheet is already loaded by campagna/prismi/scene.css.
+   These containment rules only mount its unmodified opening/reveal inside Acqua. */
+.cc-scena .cc-native-pack.f1-room{position:absolute;inset:0;z-index:20;overflow:hidden;container-type:size;color:#fff4db;pointer-events:auto}
+.cc-native-pack .f1-sample{--x:50%;--y:50%;--w:79%;text-align:center}
+.cc-native-pack .f1-card-grid:has(>.f1-card:nth-child(7)){grid-template-columns:repeat(8,minmax(0,1fr));gap:5px 3px}
+.cc-native-pack .f1-card-grid:has(>.f1-card:nth-child(7))>.f1-card{grid-column:span 2}
+.cc-native-pack .f1-card-grid:has(>.f1-card:nth-child(7))>.f1-card:nth-child(5){grid-column:2 / span 2}
+.cc-native-pack .cc-native-reserved{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;padding:8px;color:#ffe1a3;background:#202e36;font:700 clamp(9px,2.4cqw,14px)/1.2 system-ui;border:1px solid #d5ab73;border-radius:4%;backface-visibility:hidden;transition:transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease}
+.cc-native-pack .f1-prize-footer{gap:8px}
+.cc-native-pack .cc-native-note{font:650 clamp(10px,2.8cqw,13px)/1.2 system-ui;color:#fff4db;text-shadow:0 2px 3px #000;margin:8px 0}
+.cc-native-pack .cc-native-cancel{position:absolute;z-index:18;top:max(calc(var(--cc-hud) + 10px),16px);right:16px}
+/* Same approved native jade control for the non-pack receipt's close/return. */
+.cc-scena .cc-overlay .cc-action{background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;min-height:44px;touch-action:manipulation}
+.cc-scena .cc-overlay .cc-action:active{transform:translateY(3px)}

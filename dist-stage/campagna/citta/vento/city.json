@@ -14,14 +14,122 @@
       "id": "arena",
       "name": "Arena delle Correnti",
       "description": "Il portone di quercia si apre sulle gradinate del crinale. Qui affronti Averin Qarvenoth con Vortiluce.",
-      "x": 69,
+      "x": 68.7,
       "y": 34,
-      "w": 41,
+      "w": 40,
       "h": 15,
-      "art": "valico/arena-rovina.webp",
+      "art": "art/volumi-vento-r2-22/arena-ruin.webp",
       "interior": "art/arena-mappa-interno.webp",
-      "restoredArt": "valico/arena-restauro.webp",
-      "restoredInterior": "art/arena-mappa-interno-restauro.webp"
+      "restoredArt": "art/volumi-vento-r2-22/arena-1.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 441,
+        "h": 344,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-fondazione.webp",
+              "x": 16,
+              "y": 240,
+              "w": 412,
+              "h": 102,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-back.webp",
+              "x": 27,
+              "y": 17,
+              "w": 361,
+              "h": 310,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-side.webp",
+              "x": 260,
+              "y": 161,
+              "w": 161,
+              "h": 154,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-front.webp",
+              "x": 20,
+              "y": 167,
+              "w": 264,
+              "h": 159,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-roof.webp",
+              "x": 27,
+              "y": 20,
+              "w": 386,
+              "h": 186,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-1-detail.webp",
+              "x": 117,
+              "y": 206,
+              "w": 138,
+              "h": 116,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-fondazione.webp",
+              "x": 9,
+              "y": 240,
+              "w": 423,
+              "h": 102,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-back.webp",
+              "x": 24,
+              "y": 12,
+              "w": 374,
+              "h": 315,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-side.webp",
+              "x": 262,
+              "y": 166,
+              "w": 165,
+              "h": 149,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-front.webp",
+              "x": 14,
+              "y": 164,
+              "w": 272,
+              "h": 162,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-roof.webp",
+              "x": 24,
+              "y": 17,
+              "w": 393,
+              "h": 187,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/arena-ruin-detail.webp",
+              "x": 114,
+              "y": 204,
+              "w": 142,
+              "h": 118,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "production",
@@ -31,21 +139,339 @@
       "y": 31.7,
       "w": 30,
       "h": 17,
-      "art": "valico/production-rovina.webp",
-      "restoredArt": "valico/production-restauro.webp"
+      "art": "art/volumi-vento-r2-22/production-ruin.webp",
+      "restoredArt": "art/volumi-vento-r2-22/production-1.webp",
+      "volume": {
+        "w": 413,
+        "h": 404,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/production-1-fondazione.webp",
+              "x": 11,
+              "y": 308,
+              "w": 394,
+              "h": 94,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-back.webp",
+              "x": 60,
+              "y": 222,
+              "w": 218,
+              "h": 164,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-side.webp",
+              "x": 244,
+              "y": 240,
+              "w": 148,
+              "h": 139,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-front.webp",
+              "x": 24,
+              "y": 233,
+              "w": 250,
+              "h": 144,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-roof.webp",
+              "x": 38,
+              "y": 17,
+              "w": 311,
+              "h": 247,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-detail.webp",
+              "x": 88,
+              "y": 261,
+              "w": 140,
+              "h": 118,
+              "z": 0.91
+            }
+          ],
+          "2": [
+            {
+              "src": "art/volumi-vento-r2-22/production-1-fondazione.webp",
+              "x": 11,
+              "y": 308,
+              "w": 394,
+              "h": 94,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-back.webp",
+              "x": 60,
+              "y": 222,
+              "w": 218,
+              "h": 164,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-side.webp",
+              "x": 244,
+              "y": 240,
+              "w": 148,
+              "h": 139,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-front.webp",
+              "x": 24,
+              "y": 233,
+              "w": 250,
+              "h": 144,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-roof.webp",
+              "x": 38,
+              "y": 17,
+              "w": 311,
+              "h": 247,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-detail.webp",
+              "x": 88,
+              "y": 261,
+              "w": 140,
+              "h": 118,
+              "z": 0.91
+            }
+          ],
+          "3": [
+            {
+              "src": "art/volumi-vento-r2-22/production-1-fondazione.webp",
+              "x": 11,
+              "y": 308,
+              "w": 394,
+              "h": 94,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-back.webp",
+              "x": 60,
+              "y": 222,
+              "w": 218,
+              "h": 164,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-side.webp",
+              "x": 244,
+              "y": 240,
+              "w": 148,
+              "h": 139,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-front.webp",
+              "x": 24,
+              "y": 233,
+              "w": 250,
+              "h": 144,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-roof.webp",
+              "x": 38,
+              "y": 17,
+              "w": 311,
+              "h": 247,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-1-detail.webp",
+              "x": 88,
+              "y": 261,
+              "w": 140,
+              "h": 118,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-fondazione.webp",
+              "x": 9,
+              "y": 307,
+              "w": 398,
+              "h": 95,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-back.webp",
+              "x": 61,
+              "y": 221,
+              "w": 219,
+              "h": 164,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-side.webp",
+              "x": 245,
+              "y": 238,
+              "w": 149,
+              "h": 141,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-front.webp",
+              "x": 28,
+              "y": 232,
+              "w": 248,
+              "h": 145,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-roof.webp",
+              "x": 31,
+              "y": 12,
+              "w": 328,
+              "h": 250,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/production-ruin-detail.webp",
+              "x": 88,
+              "y": 259,
+              "w": 140,
+              "h": 120,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "landmark",
       "name": "Belvedere delle Arpe Eolie",
       "description": "Le corde di bronzo risuonano sopra la gola. Dal ballatoio si vede la vetta oltre le nuvole.",
-      "x": 83,
-      "y": 47,
-      "w": 24,
+      "x": 83.5,
+      "y": 46.6,
+      "w": 23,
       "h": 16,
-      "art": "valico/landmark-rovina.webp",
+      "art": "art/volumi-vento-r2-22/landmark-ruin.webp",
       "interior": "art/landmark-vista-rovina.webp",
-      "restoredArt": "valico/landmark-restauro.webp",
-      "restoredInterior": "art/landmark-vista-ok.webp"
+      "restoredArt": "art/volumi-vento-r2-22/landmark-1.webp",
+      "restoredInterior": "art/landmark-vista-ok.webp",
+      "volume": {
+        "w": 390,
+        "h": 427,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-fondazione.webp",
+              "x": 10,
+              "y": 354,
+              "w": 373,
+              "h": 71,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-back.webp",
+              "x": 17,
+              "y": 142,
+              "w": 245,
+              "h": 266,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-side.webp",
+              "x": 212,
+              "y": 149,
+              "w": 163,
+              "h": 246,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-front.webp",
+              "x": 18,
+              "y": 126,
+              "w": 237,
+              "h": 267,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-roof.webp",
+              "x": 78,
+              "y": 16,
+              "w": 221,
+              "h": 148,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-1-detail.webp",
+              "x": 168,
+              "y": 141,
+              "w": 173,
+              "h": 266,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-fondazione.webp",
+              "x": 10,
+              "y": 353,
+              "w": 374,
+              "h": 72,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-back.webp",
+              "x": 15,
+              "y": 97,
+              "w": 247,
+              "h": 311,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-side.webp",
+              "x": 213,
+              "y": 147,
+              "w": 163,
+              "h": 248,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-front.webp",
+              "x": 17,
+              "y": 123,
+              "w": 238,
+              "h": 269,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-roof.webp",
+              "x": 74,
+              "y": 12,
+              "w": 224,
+              "h": 150,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/landmark-ruin-detail.webp",
+              "x": 166,
+              "y": 139,
+              "w": 175,
+              "h": 267,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "shop",
@@ -55,8 +481,116 @@
       "y": 46,
       "w": 34,
       "h": 15,
-      "art": "valico/shop-rovina.webp",
-      "restoredArt": "valico/shop-restauro.webp"
+      "art": "art/volumi-vento-r2-22/shop-ruin.webp",
+      "restoredArt": "art/volumi-vento-r2-22/shop-1.webp",
+      "volume": {
+        "w": 435,
+        "h": 348,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-fondazione.webp",
+              "x": 10,
+              "y": 286,
+              "w": 265,
+              "h": 60,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-back.webp",
+              "x": 22,
+              "y": 17,
+              "w": 307,
+              "h": 311,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-side.webp",
+              "x": 229,
+              "y": 131,
+              "w": 191,
+              "h": 197,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-front.webp",
+              "x": 17,
+              "y": 154,
+              "w": 236,
+              "h": 172,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-roof.webp",
+              "x": 22,
+              "y": 17,
+              "w": 388,
+              "h": 211,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-1-detail.webp",
+              "x": 43,
+              "y": 198,
+              "w": 177,
+              "h": 124,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-fondazione.webp",
+              "x": 10,
+              "y": 285,
+              "w": 307,
+              "h": 60,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-back.webp",
+              "x": 21,
+              "y": 12,
+              "w": 343,
+              "h": 316,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-side.webp",
+              "x": 229,
+              "y": 128,
+              "w": 192,
+              "h": 200,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-front.webp",
+              "x": 16,
+              "y": 151,
+              "w": 237,
+              "h": 174,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-roof.webp",
+              "x": 21,
+              "y": 12,
+              "w": 389,
+              "h": 214,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/shop-ruin-detail.webp",
+              "x": 42,
+              "y": 196,
+              "w": 178,
+              "h": 126,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "locks",
@@ -66,30 +600,354 @@
       "y": 61.5,
       "w": 31,
       "h": 16,
-      "art": "valico/locks-rovina.webp",
-      "restoredArt": "valico/locks-restauro.webp"
+      "art": "art/volumi-vento-r2-22/locks-ruin.webp",
+      "restoredArt": "art/volumi-vento-r2-22/locks-1.webp",
+      "volume": {
+        "w": 436,
+        "h": 370,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-fondazione.webp",
+              "x": 11,
+              "y": 282,
+              "w": 417,
+              "h": 85,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-back.webp",
+              "x": 165,
+              "y": 18,
+              "w": 154,
+              "h": 331,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-side.webp",
+              "x": 271,
+              "y": 144,
+              "w": 149,
+              "h": 197,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-front.webp",
+              "x": 25,
+              "y": 94,
+              "w": 264,
+              "h": 248,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-roof.webp",
+              "x": 30,
+              "y": 19,
+              "w": 365,
+              "h": 188,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-1-detail.webp",
+              "x": 56,
+              "y": 142,
+              "w": 213,
+              "h": 191,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-fondazione.webp",
+              "x": 9,
+              "y": 281,
+              "w": 422,
+              "h": 86,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-back.webp",
+              "x": 167,
+              "y": 12,
+              "w": 134,
+              "h": 337,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-side.webp",
+              "x": 271,
+              "y": 141,
+              "w": 151,
+              "h": 199,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-front.webp",
+              "x": 22,
+              "y": 89,
+              "w": 267,
+              "h": 252,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-roof.webp",
+              "x": 28,
+              "y": 14,
+              "w": 370,
+              "h": 191,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/locks-ruin-detail.webp",
+              "x": 55,
+              "y": 138,
+              "w": 215,
+              "h": 194,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "workshop",
       "name": "Officina delle Giranti",
       "description": "Sotto la falda di rame si montano le giranti delle macchine Vento.",
-      "x": 70,
-      "y": 65,
-      "w": 41,
-      "h": 18,
-      "art": "valico/workshop-rovina.webp",
-      "restoredArt": "valico/workshop-restauro.webp"
+      "x": 72,
+      "y": 65.6,
+      "w": 33,
+      "h": 17,
+      "art": "art/volumi-vento-r2-22/workshop-ruin.webp",
+      "restoredArt": "art/volumi-vento-r2-22/workshop-1.webp",
+      "volume": {
+        "w": 439,
+        "h": 364,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-fondazione.webp",
+              "x": 14,
+              "y": 269,
+              "w": 410,
+              "h": 92,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-back.webp",
+              "x": 32,
+              "y": 21,
+              "w": 323,
+              "h": 325,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-side.webp",
+              "x": 276,
+              "y": 134,
+              "w": 145,
+              "h": 204,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-front.webp",
+              "x": 22,
+              "y": 84,
+              "w": 277,
+              "h": 256,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-roof.webp",
+              "x": 26,
+              "y": 13,
+              "w": 377,
+              "h": 165,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-1-detail.webp",
+              "x": 46,
+              "y": 164,
+              "w": 262,
+              "h": 173,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-fondazione.webp",
+              "x": 9,
+              "y": 267,
+              "w": 423,
+              "h": 95,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-back.webp",
+              "x": 59,
+              "y": 21,
+              "w": 299,
+              "h": 326,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-side.webp",
+              "x": 278,
+              "y": 133,
+              "w": 147,
+              "h": 205,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-front.webp",
+              "x": 19,
+              "y": 83,
+              "w": 281,
+              "h": 257,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-roof.webp",
+              "x": 24,
+              "y": 12,
+              "w": 382,
+              "h": 165,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/workshop-ruin-detail.webp",
+              "x": 43,
+              "y": 164,
+              "w": 266,
+              "h": 173,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     },
     {
       "id": "salvage",
       "name": "Rimessa delle Pale",
       "description": "Le pale di riserva sono accatastate sotto il paranco del deposito di energia Vento.",
-      "x": 66,
-      "y": 78,
-      "w": 40,
-      "h": 18,
-      "art": "valico/salvage-rovina.webp",
-      "restoredArt": "valico/salvage-restauro.webp"
+      "x": 60.5,
+      "y": 78.8,
+      "w": 30.5,
+      "h": 16,
+      "art": "art/volumi-vento-r2-22/salvage-ruin.webp",
+      "restoredArt": "art/volumi-vento-r2-22/salvage-1.webp",
+      "volume": {
+        "w": 431,
+        "h": 384,
+        "states": {
+          "1": [
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-fondazione.webp",
+              "x": 11,
+              "y": 277,
+              "w": 412,
+              "h": 105,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-back.webp",
+              "x": 149,
+              "y": 28,
+              "w": 59,
+              "h": 334,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-side.webp",
+              "x": 192,
+              "y": 117,
+              "w": 223,
+              "h": 245,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-front.webp",
+              "x": 20,
+              "y": 165,
+              "w": 185,
+              "h": 191,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-roof.webp",
+              "x": 27,
+              "y": 16,
+              "w": 378,
+              "h": 200,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-1-detail.webp",
+              "x": 43,
+              "y": 119,
+              "w": 356,
+              "h": 226,
+              "z": 0.91
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-fondazione.webp",
+              "x": 10,
+              "y": 276,
+              "w": 415,
+              "h": 105,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-back.webp",
+              "x": 149,
+              "y": 39,
+              "w": 202,
+              "h": 323,
+              "z": -0.64
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-side.webp",
+              "x": 192,
+              "y": 105,
+              "w": 225,
+              "h": 257,
+              "z": -0.22
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-front.webp",
+              "x": 20,
+              "y": 163,
+              "w": 184,
+              "h": 193,
+              "z": 0.23
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-roof.webp",
+              "x": 26,
+              "y": 12,
+              "w": 376,
+              "h": 202,
+              "z": 0.55
+            },
+            {
+              "src": "art/volumi-vento-r2-22/salvage-ruin-detail.webp",
+              "x": 42,
+              "y": 113,
+              "w": 356,
+              "h": 232,
+              "z": 0.91
+            }
+          ]
+        }
+      }
     }
   ],
   "opponents": [

@@ -470,3 +470,17 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 @media (prefers-reduced-motion:reduce){
  #app[data-citta="ghiaccio"] .volume-corpo{transition:none}
 }
+
+/* Native 2.5D architecture: independently painted foundation/structure/facade/roof/cowling. */
+#app[data-citta="vento"][data-scena="citta"] .edificio[data-volume]::before{content:none}
+#app[data-citta="vento"] .edificio[data-volume][aria-pressed=true] .volume-corpo{transform:translateY(-3.1%) scale(1.025);filter:brightness(1.06) drop-shadow(0 3px 2px #141d2070);}
+#app[data-citta="vento"] .edificio[data-volume][aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -.5cqw),calc(var(--quota) * .3cqw));}
+#app[data-citta="vento"] .edificio[data-volume] .volume-corpo{transition:transform .28s ease,filter .28s ease;}
+@media(prefers-reduced-motion:reduce){#app[data-citta="vento"] .volume-corpo{transition:none!important}}
+
+/* Native 2.5D architecture: independently painted foundation/structure/facade/roof/cowling. */
+#app[data-citta="metallo"][data-scena="citta"] .edificio[data-volume]::before{content:none}
+#app[data-citta="metallo"] .edificio[data-volume][aria-pressed=true] .volume-corpo{transform:translateY(-3.1%) scale(1.025);filter:brightness(1.06) drop-shadow(0 3px 2px #141d2070);}
+#app[data-citta="metallo"] .edificio[data-volume][aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -.5cqw),calc(var(--quota) * .3cqw));}
+#app[data-citta="metallo"] .edificio[data-volume] .volume-corpo{transition:transform .28s ease,filter .28s ease;}
+@media(prefers-reduced-motion:reduce){#app[data-citta="metallo"] .volume-corpo{transition:none!important}}

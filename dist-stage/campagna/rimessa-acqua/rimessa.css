@@ -101,3 +101,33 @@
 /* Match the standard jade/brass action controls in the other Acqua rooms. */
 .rimessa-acqua .rai-action,.rimessa-acqua .rai-step{background:radial-gradient(ellipse at top,#47756c,#203630 64%,#122b29);border:1px solid #c7a576;color:#fff1d2;border-radius:8px;font:650 .83rem system-ui}
 .rimessa-acqua .rai-accelera{min-width:106px;min-height:44px;padding-inline:19px}
+
+/* Chest footprints are fixed to the painted ground plane. Their graphic
+   rises above that point, so opening the lid never shrinks the body or
+   pushes its base toward the shoreline. */
+.rimessa-acqua .rai-chest {
+  width:3.2%;height:10%;min-width:0;min-height:44px;
+  transform:translate(-50%,-100%);
+}
+.rimessa-acqua .rai-chest[data-chest="0"]{left:6.7%;top:69.6%}
+.rimessa-acqua .rai-chest[data-chest="1"]{left:10.2%;top:68%}
+.rimessa-acqua .rai-chest[data-chest="2"]{left:17.8%;top:65.8%}
+.rimessa-acqua .rai-chest::before,.rimessa-acqua .rai-island-chest::before{
+ content:"";position:absolute;inset:auto 2% -1% 2%;height:16%;
+ background:radial-gradient(ellipse,#151f25bd 0%,transparent 73%);pointer-events:none;
+}
+.rimessa-acqua .rai-chest img,.rimessa-acqua .rai-island-chest img{
+ position:absolute;inset:auto 0 0;width:100%;height:auto;
+ max-width:none;max-height:none;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 2px 2px #09151aad);
+}
+.rimessa-acqua .rai-chest .rai-letter{top:auto;bottom:28%}
+.rimessa-acqua .rai-island-chest{width:3.85%;height:10%;left:81.4%;top:59.6%}
+.rimessa-acqua .rai-island-chest:nth-child(2){left:92.9%;top:59.9%}
+.rimessa-acqua .rai-island-chest[data-aperto=true] .rai-chest-open{transform-origin:50% 100%}
+/* Extra-narrow folded phone: preserve the entire clickable chests in frame. */
+@media(max-aspect-ratio: 21/50){
+ .rimessa-acqua[data-luogo="pontile"]{--rai-camera:14.7%!important}
+ .rimessa-acqua[data-luogo="isolotto"]{--rai-camera:87%!important}
+ .rimessa-acqua .rai-island-chest{left:82.65%}
+}
