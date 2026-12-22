@@ -4,6 +4,15 @@ if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),root=document.querySelector('#app');
 if(new URLSearchParams(location.search).get('c')!=='acqua'||!root)return;
 const art=name=>new URL('arte/'+name+'.webp',base).href;
+function waterFoil(cls){
+ const foil=n('span','cc-shop-foil '+cls);
+ foil.setAttribute('aria-hidden','true');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 64 64');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ path.setAttribute('d','M32 1C26 14 8 28 8 40A24 24 0 1 0 56 40C56 28 38 14 32 1M16 36Q21 52 35 55Q13 58 16 36');
+ svg.append(path);foil.append(svg,n('strong','','Acqua'));return foil;
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const KEY='eclissi.collaudo.acqua.conchiglia.sblocco.v1';
 const BOATKEY='eclissi.collaudo.acqua.frammento-speciale.v1';
@@ -163,7 +172,7 @@ function sound(action){
 }
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
- const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0;
+ const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=[];
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
  const world=n('div','cc-world'),rail=n('div','cc-rail');world.append(rail);
@@ -191,7 +200,9 @@ function open({onClose,eco,reward,onUpdate}={}){
   for(const [i,s] of steps.entries()){
    const phase=st[i];s.el.inert=i!==index;s.el.dataset.phase=String(phase);
    s.key.hidden=phase!==0;s.seat.disabled=phase!==0;
-   s.shore.hidden=phase<1;s.shore.disabled=phase!==1||busy;s.foil.hidden=phase!==2||i!==1;
+   s.shore.hidden=phase<1;s.shore.disabled=busy||phase===0;
+   s.shore.setAttribute('aria-label',phase>=2?'Rivedi ricompensa':i===1?'Apri la conchiglia':'Apri il baule');
+   s.foil.hidden=phase<2||i!==1;
    s.el.classList.toggle('cc-aperto',phase>=2);
    s.glint.hidden=phase===0||phase!==1||reduced.matches;
    if(phase>0&&(!voyage||voyage.i!==i))suit(s,floatAt(performance.now()));
@@ -199,7 +210,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
   const s=st[index];
   hint.textContent=index===1?(s?'Frammento speciale inserito':boat?'Frammento speciale dell’approdo':'Frammento speciale di prova'):('Frammenti comuni · '+st.filter((x,i)=>i!==1&&x===0).length);
-  say(s===0?(index===1&&boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Trascina il frammento di prova nell’incavo nella roccia.'):s===1?'Il fiume ha portato il premio alla passerella.':s===2&&index===1?'Tocca il pacchetto asciutto per aprirlo.':s===3?'Premio già aperto nel collaudo.':'');
+  say(s===0?(index===1&&boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Trascina il frammento di prova nell’incavo nella roccia.'):s===1?'Il fiume ha portato il premio alla passerella.':s===2&&index===1?'Tocca il pacchetto asciutto per aprirlo.':s===3?'Tocca il premio per rivederlo.':'');
  }
  function go(i){
   if(dead||busy||mode||i<0||i>3||i===index)return;
@@ -263,8 +274,8 @@ function open({onClose,eco,reward,onUpdate}={}){
   overlay.insertBefore(guide,close);overlay.insertBefore(grid,close);
  }
  function openPack(){
-  if(mode||st[1]!==2)return;mode='pack';const cancel=show('Pacchetto Acqua · 7 carte');
-  const box=n('div','cc-unbox'),slip=n('div','cc-slip'),tray=n('div','cc-tray'),skin=im('cc-skin',art('pacchetto')),instruction=n('p','cc-nota');slip.append(tray,skin);box.append(slip,instruction);overlay.insertBefore(box,cancel);
+  if(mode||st[1]<2)return;mode='pack';const cancel=show('Pacchetto Acqua · 7 carte');
+  const box=n('div','cc-unbox'),slip=n('div','cc-slip'),tray=n('div','cc-tray'),skin=waterFoil('cc-skin'),instruction=n('p','cc-nota');slip.append(tray,skin);box.append(slip,instruction);overlay.insertBefore(box,cancel);
   const control=(seal,finish)=>{
    instruction.textContent=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';
    const handle=b('cc-action cc-pull '+(seal?'cc-seal':'cc-traypull'),instruction.textContent,seal?'Sigillo →':'Vassoio ↓');
@@ -274,23 +285,33 @@ function open({onClose,eco,reward,onUpdate}={}){
    handle.onpointermove=e=>{if(pointer?.id===e.pointerId)slip.style.setProperty('--pull',progress(e));};
    handle.onpointerup=e=>{if(pointer?.id!==e.pointerId)return;const pulled=progress(e);pointer=null;slip.style.removeProperty('--pull');if(pulled>=.82)finish();};
    handle.onpointercancel=()=>{pointer=null;slip.style.removeProperty('--pull');};
-   handle.onclick=e=>{if(e.detail===0)finish();};
+   handle.onclick=()=>finish();
    handle.onkeydown=e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')){e.preventDefault();finish();}};
    box.append(handle);handle.focus({preventScroll:true});return handle;
   };
   const peel=control(true,()=>{peel.remove();sound('incastra');slip.dataset.step='tray';
    const pull=control(false,async()=>{if(pull.disabled)return;pull.disabled=true;slip.dataset.step='away';sound('apre');cancel.disabled=true;
-    const r=await reward(1);if(dead)return;
+    let r;try{r=await reward(1);}catch{r={ok:false};}if(dead)return;
     if(!r?.ok){cancel.disabled=false;instruction.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
     st[1]=3;write(st,boat);refresh();receipt(r,1);
    });
   });
  }
  function arrive(i){
-  if(i!==index||busy||st[i]!==1||mode)return;
+  if(i!==index||busy||!st[i]||mode)return;
+  if(st[i]>=2){if(i===1)openPack();else if(receipts[i])receipt(receipts[i],i);else if(st[i]===3)void revisit(i);else void claim(i);return;}
   sound('apre');st[i]=2;write(st,boat);refresh();
   if(i===1){say('La conchiglia è aperta. Tocca il pacchetto.');steps[i].foil.focus({preventScroll:true});return;}
   void claim(i);
+ }
+ async function revisit(i){
+  mode='receipt';const close=show('Ricompensa del baule');
+  try{
+   const r=await reward(i);
+   if(dead||mode!=='receipt')return;
+   if(r?.ok){receipts[i]=r;receipt(r,i);}
+   else overlay.insertBefore(n('p','cc-nota','Premio già ritirato.'),close);
+  }catch{if(close.isConnected)overlay.insertBefore(n('p','cc-nota','Premio già ritirato.'),close);}
  }
  async function claim(i){
   if(busy||st[i]!==2)return;busy=true;refresh();
@@ -299,7 +320,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   try{r=await reward(i);}catch{r={ok:false,reason:'salvataggio'};}
   finally{delete d.dataset.caricoInRiscossione;}
   if(dead)return;busy=false;
-  if(r?.ok){st[i]=3;write(st,boat);onUpdate?.();refresh();receipt(r,i);}
+  if(r?.ok){receipts[i]=r;st[i]=3;write(st,boat);onUpdate?.();refresh();receipt(r,i);}
   else{st[i]=1;write(st,boat);refresh();say(r?.reason==='capienza'?'Il deposito è pieno. Libera spazio e riprova.':'Non riesco a consegnare il premio. Tocca il baule per riprovare.');}
  }
  for(const [i,room] of rooms.slice(0,roomCount).entries()){
@@ -314,7 +335,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   const shut=b('cc-shore',i===1?'Apri la conchiglia':'Apri il baule');
   const body=(cls,name)=>{const a=n('span','cc-treasure '+cls);a.append(im('cc-dry',art(name)),im('cc-wet',art(name)));return a;};
   shut.append(body('cc-shut',shorePics[0]),body('cc-open',shorePics[1]));
-  const foil=b('cc-foil','Apri il pacchetto Acqua da sette carte');foil.append(im('',art('pacchetto')));
+  const foil=b('cc-foil','Apri il pacchetto Acqua da sette carte');foil.append(waterFoil('cc-foil-face'));
   frame.append(photo,water,glint,seat,key,shut,...railCopies,foil);el.append(frame);rail.append(el);el.dataset.number=String(num);
   bindKey(key,seat,i);shut.onclick=()=>arrive(i);foil.onclick=openPack;
   steps.push({el,key,seat,shore:shut,foil,glint,water,photo});
@@ -336,4 +357,5 @@ function open({onClose,eco,reward,onUpdate}={}){
 }
 window.CameraConchiglia=Object.freeze({open});
 })();
+
 

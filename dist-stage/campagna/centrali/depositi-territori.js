@@ -61,6 +61,98 @@ function createAudio(d,theme){
   void ctx?.close().catch(()=>{});
  }};
 }
+// Fluid is drawn in the coordinates of the actual glass and channels.
+// No copy of the room or moving image is used.
+function fluidLayer(id,shapes){
+ const canvas=el('canvas','cdt-hyd-fluid');
+ const ctx=canvas.getContext('2d');
+ const polygons=shapes.map(shape=>shape.split(',').map(p=>p.trim().split(/\s+/).map(parseFloat)));
+ let state={level:0,fill:0}, time=0,last=0;
+ const mix=(a,b,t)=>a+(b-a)*t;
+ const phase=(a)=>a-Math.floor(a);
+ function render(now){
+  if(!ctx)return;
+  const w=Math.min(1150,Math.round(canvas.clientWidth*1.35)),h=Math.min(1150,Math.round(canvas.clientHeight*1.35));
+  if(!w||!h)return;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  if(state.running&&!state.reduced&&!document.hidden)time+=Math.min(.055,last?(now-last)/1000:0);
+  last=now;
+  ctx.setTransform(w/100,0,0,h/100,0,0);ctx.clearRect(0,0,100,100);
+  if(!state.active)return;
+  const stroke=(color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
+  polygons.forEach((p,i)=>{
+   if(i>=state.level&&!(i===state.level&&state.installing))return;
+   const work=i===state.level;
+   ctx.save();ctx.globalAlpha=work?.27+.15*Math.sin(time*4):1;
+   ctx.beginPath();p.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip();
+   if(id==='crediti'){
+    const left=p[7][0],right=p[2][0], width=right-left;
+    const surface=45.2-state.fill*12.1, bottom=53.8;
+    const wave=x=>surface+.39*Math.sin(x*1.48+time*3+i)+.22*Math.sin(x*.77-time*1.9);
+    ctx.beginPath();ctx.moveTo(left,wave(left));
+    for(let x=left;x<right+.35;x+=.3)ctx.lineTo(x,wave(x));
+    ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();
+    const g=ctx.createLinearGradient(0,surface,0,bottom);
+    g.addColorStop(0,'rgba(101,201,187,.36)');g.addColorStop(.24,'rgba(25,92,86,.31)');g.addColorStop(1,'rgba(3,40,43,.56)');
+    ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();
+    for(let x=left+.25;x<right-.2;x+=.25)x===left+.25?ctx.moveTo(x,wave(x)):ctx.lineTo(x,wave(x));
+    stroke('rgba(214,255,235,.73)',.23);
+    for(let j=0;j<20;j++){
+     const age=phase(time*(.17+(j%5)*.045)+j*.371+i*.13);
+     const y=mix(bottom,surface,age),x=left+width*(.12+.76*phase(j*.619)+.048*Math.sin(j+age*7));
+     const r=.075+(j%4)*.03;
+     ctx.beginPath();ctx.ellipse(x,y,r,r*.75,0,0,Math.PI*2);
+     stroke('rgba(208,255,233,'+ (.13+.48*Math.sin(age*Math.PI))+')',.088);
+    }
+    for(let j=0;j<5;j++){
+     const y=surface+2+j*1.21;
+     ctx.beginPath();
+     for(let k=0;k<19;k++){
+      const x=left+.47+k*(width-.94)/18,dy=.48*Math.sin(k*.5+j+time*1.8);
+      k?ctx.lineTo(x,y+dy):ctx.moveTo(x,y+dy);
+     }
+     stroke('rgba(135,242,219,.17)',.12);
+    }
+   }else{
+    // The foreshortened channels narrow behind the turbine.
+    const project=(u,z)=>[mix(mix(p[0][0],p[3][0],z),mix(p[1][0],p[2][0],z),u),mix(p[0][1],p[2][1],z)];
+    const g=ctx.createLinearGradient(0,p[0][1],0,p[2][1]);
+    g.addColorStop(0,'rgba(7,46,46,.82)');g.addColorStop(.3,'rgba(20,88,84,.72)');g.addColorStop(1,'rgba(37,103,103,.67)');
+    ctx.fillStyle=g;ctx.fillRect(0,56,100,24);
+    for(let j=0;j<79;j++){
+     const start=phase(time*(.42+.04*(j%4))+j*.381+i*.091);
+     const u=.04+.92*phase(j*.6187), z=.12*start+.88*start*start;
+     ctx.beginPath();
+     for(let k=0;k<5;k++){
+      const v=z+k*.018*(.3+z), q=u+.025*Math.sin(k+j+time*2);
+      const xy=project(q,v);k?ctx.lineTo(...xy):ctx.moveTo(...xy);
+     }
+     const alpha=(.08+(j%6)*.052)*Math.sin(start*Math.PI);
+     stroke(j%7===0?'rgba(234,248,231,'+(alpha+.14)+')':'rgba(144,230,221,'+alpha+')',.105+z*.22);
+    }
+    for(let j=0;j<32;j++){
+     const a=phase(time*.43+j*.618+i*.091),z=a*a;
+     const u=.13+.63*phase(j*.723),width=.05+.19*phase(j*.344);
+     ctx.beginPath();
+     for(let k=0;k<8;k++){
+      const bend=.018*Math.sin(k*.8+j+time*2.9)+.005*k;
+      const xy=project(u+k*width/7,z+bend);k?ctx.lineTo(...xy):ctx.moveTo(...xy);
+     }
+     stroke('rgba(192,244,224,'+(.34*Math.sin(a*Math.PI)**2)+')',.077+z*.10);
+    }
+    for(let j=0;j<23;j++){
+     const a=phase(time*.68+j*.719+i*.13),u=.19+.62*phase(j*.481),z=a*.21;
+     const [x,y]=project(u,z);ctx.beginPath();
+     ctx.ellipse(x,y,.10+a*.11,.05+a*.06,0,0,Math.PI*2);
+     ctx.fillStyle='rgba(225,252,238,'+(.43*(1-a))+')';ctx.fill();
+    }
+   }
+   ctx.restore();
+  });
+ }
+ return {canvas,update:s=>{state=s;},render};
+}
 let active;
 function open({slug,element,title,eco,onClose,onUpdate,payment}){
  const theme=materials[slug],plant=eco?.plantDeposits;
@@ -95,20 +187,9 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
       '46.1% 57.4%,53.1% 57.4%,52.8% 78%,33.2% 78%',
       '57% 57.4%,64.3% 57.4%,77.4% 78%,57.2% 78%',
       '69.4% 57.4%,76% 57.4%,97.8% 76.6%,97.8% 78%,82.6% 78%'];
-   const cells=shapes.map((shape,i)=>{
-    const cell=el('div','cdt-hyd-cell');
-    cell.style.setProperty('--cdt-mask','polygon('+shape+')');
-    cell.style.setProperty('--cdt-delay',i*-.42+'s');
-    const flow=el('div','cdt-hyd-flow');
-    const sand=el('div','cdt-hyd-level');
-    if(id==='crediti'){
-     // Use different tank interiors, without shifting the rack or pipes.
-     flow.style.setProperty('--cdt-tank-x',[27.2,43,58.7,74.4][i]+'%');
-    }
-    sand.append(flow);cell.append(sand);return cell;
-   });
-   alignCells.append(...cells);picture.append(artVariant,alignCells);pane.append(picture);rail.append(pane);
-   return {pane,lamps:cells};
+   const fluid=fluidLayer(id,shapes);
+   alignCells.append(fluid.canvas);picture.append(artVariant,alignCells);pane.append(picture);rail.append(pane);
+   return {pane,lamps:[],fluid};
   }
   machine.append(...lamps);pane.append(im,reflected,machine);rail.append(pane);return {pane,lamps};
  });
@@ -129,6 +210,13 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
  d.append(art,top,section);document.body.append(d);
  let index=0, gesture, obs, ticker, flash, previousLevels, previousAudio='';
  const audio=createAudio(d,theme);
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,painted=0;
+ function animate(now){
+  if(!d.open)return;
+  if(now-painted>=30){panes.forEach(({fluid},p)=>{if(p===index)fluid?.render(now);});painted=now;}
+  frame=requestAnimationFrame(animate);
+ }
  function draw(){
   const s=plant.snapshot(), id=ids[index], r=s.deposits[id], name=id==='crediti'?'Crediti '+element:'Energia '+element;
   const phase=!s.active?'spento':r.remaining?'lavori':r.balance>=r.capacity?'pieno':'produzione';
@@ -147,13 +235,13 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
    v.toggleAttribute('data-innesto',!!deposit.remaining&&i===deposit.level);
   });
   updateLamps(units,r);
-  panes.forEach(({lamps,pane},p)=>{
+  panes.forEach(({lamps,fluid},p)=>{
    const deposit=s.deposits[ids[p]];
    updateLamps(lamps,deposit);
-   if(slug==='acqua'){
-    const filled=deposit.capacity?Math.min(1,deposit.balance/deposit.capacity):0;
-    pane.style.setProperty('--cdt-waterline',(48-17*filled)+'%');
-    pane.toggleAttribute('data-hyd-active',s.active&&p===index);
+   if(fluid){
+    const fill=deposit.capacity?Math.min(1,deposit.balance/deposit.capacity):0;
+    fluid.update({active:s.active,running:s.active&&p===index,level:deposit.level,fill,installing:!!deposit.remaining,reduced:motion.matches});
+    if(d.open)fluid.render(performance.now());
    }
   });
   put(title2,'Deposito '+(index===0?'Crediti':'Energia')+' · '+r.level+'/4');
@@ -228,9 +316,10 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
    obs=new ResizeObserver(update);obs.observe(hud);obs.observe(frame);update();
   }catch{}
  };
- d.addEventListener('close',()=>{active=null;clearInterval(ticker);clearTimeout(flash);obs?.disconnect();audio.close();payment.close();d.remove();onClose?.();},{once:true});
- try{draw();d.showModal();active=d;align();ticker=setInterval(draw,750);audio.arm();back.focus({preventScroll:true});return true;}
+ d.addEventListener('close',()=>{active=null;cancelAnimationFrame(frame);clearInterval(ticker);clearTimeout(flash);obs?.disconnect();audio.close();payment.close();d.remove();onClose?.();},{once:true});
+ try{draw();d.showModal();active=d;if(slug==='acqua')frame=requestAnimationFrame(animate);align();ticker=setInterval(draw,750);audio.arm();back.focus({preventScroll:true});return true;}
  catch{audio.close();d.remove();return false;}
 }
 window.CentraleDepositiTerritori=Object.freeze({open});
 })();
+

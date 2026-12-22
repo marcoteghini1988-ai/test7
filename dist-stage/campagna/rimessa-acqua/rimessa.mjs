@@ -56,7 +56,7 @@ function open({onClose}={}){
  const fx=sound();
  const d=node('dialog','rimessa-acqua');d.dataset.luogo='pontile';d.setAttribute('aria-label',label);
  const viewport=node('div','rai-viewport'), world=node('div','rai-world'), mural=photo.cloneNode();mural.className='rai-mural';
- const caustics=node('div','rai-caustics'), tide=node('div','rai-tide'), shade=node('div','rai-ombra-viaggio');
+ const caustics=node('div','rai-caustics'), tide=Object.assign(node('canvas','rai-tide'),{width:1200,height:600}), shade=node('div','rai-ombra-viaggio');
  const rope=node('span','rai-chain');rope.setAttribute('aria-hidden','true');
  const dockLock=button('',showLock,'rai-pontile-lock','Esamina il lucchetto della barca');dockLock.append(lockArt());
  const chests=THRESHOLDS.map((needed,i)=>{
@@ -174,15 +174,34 @@ function open({onClose}={}){
   });
   panel.append(combination,face,problem,apply);dismiss('Torna al pontile',dockLock);bank.querySelector('[role=spinbutton]').focus();
  }
+ // Distort the painted river itself. The cutout follows the shore and
+ // foreground posts, excluding the dock, rock arch and island.
+ const river=tide.getContext('2d',{alpha:true});
+ let waterFrame=0,lastWater=-Infinity;
+ function drawRiver(now){
+  if(closed)return;
+  waterFrame=requestAnimationFrame(drawRiver);
+  if(!river||document.hidden||reduce.matches||!mural.complete||!mural.naturalWidth||now-lastWater<31)return;
+  lastWater=now;
+  const w=tide.width,h=tide.height,sw=mural.naturalWidth,sh=mural.naturalHeight,t=now/1000;
+  river.clearRect(0,0,w,h);
+  for(let y=.56*h|0;y<h;y+=2){
+   const depth=Math.max(0,(y/h-.55)/.45),drift=t*(1.9+depth*2.7);
+   const shift=(Math.sin(y*.093-drift)*1.5+Math.sin(y*.043-drift*.73)*1.35)*depth;
+   const lift=Math.sin(y*.057-drift*.91)*.85*depth;
+   const crop=3;
+   river.drawImage(mural,crop/w*sw,(y+lift)/h*sh,(w-crop*2)/w*sw,Math.min(3,h-y)/h*sh,crop+shift,y,w-crop*2,Math.min(3,h-y));
+  }
+ }
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  function paintCamera(t){
   camera=t;
   const [x,y]=routeAt(t),diff=t>=.998?.003:0, [a,b]=routeAt(clamp(t-.003,0,1)), [c,e]=routeAt(clamp(t+.003-diff,0,1));
   const dir=ride?.direction??(d.dataset.direzione==='indietro'?-1:1);
-  const tilt=clamp(Math.atan2(e-b,2*(c-a)||.01)*180/Math.PI*dir-16*dir,-28,28);
+  const tilt=clamp(Math.atan2((e-b)*dir,2*Math.abs(c-a)||.01)*180/Math.PI,-18,18);
   const follow=t<.18?t/.18:1, shore=t>.87?(t-.87)/.13:0;
   let center=x-7*(1-follow) + .9*dir*follow;
-  center=center*(1-shore)+86.24*shore;
+  center=center*(1-shore)+87.7*shore;
   d.style.setProperty('--rai-camera',center.toFixed(3)+'%');
   d.style.setProperty('--rai-boat-x',x.toFixed(3)+'%');
   d.style.setProperty('--rai-boat-y',y.toFixed(3)+'%');
@@ -266,7 +285,7 @@ function open({onClose}={}){
   const show=node('div','rai-gem-preview');fragmentArt(show,true);panel.append(show);dismiss('Torna all’isolotto',traveler).focus();
  }
  function close(){
-  if(closed||mode!=='pier')return;closed=true;opened=false;ride=null;cancelAnimationFrame(raf);clearTimeout(timeout);clearTimeout(toastTimer);
+  if(closed||mode!=='pier')return;closed=true;opened=false;ride=null;cancelAnimationFrame(raf);cancelAnimationFrame(waterFrame);clearTimeout(timeout);clearTimeout(toastTimer);
   hudResize?.disconnect();fx.stop();removeEventListener('storage',storageEvent);window.removeEventListener('blur',pauseSteering);document.removeEventListener('visibilitychange',pageVisibility);d.close();d.remove();onClose?.();
  }
  function storageEvent(e){if(e.key===null||e.key?.endsWith(FRAGMENT_KEY))update();if(e.key===null||e.key?.endsWith('eclissi_muted_sfx'))fx.stop();}
@@ -278,6 +297,7 @@ function open({onClose}={}){
  d.addEventListener('cancel',authEscape);
  // Trap Escape before territorio.js' document-level sceneToMap handler.
  d.addEventListener('keydown',e=>{if(e.key==='Escape')authEscape(e);});
- paintCamera(0);update();d.showModal();exit.focus({preventScroll:true});return true;
+ paintCamera(0);update();d.showModal();waterFrame=requestAnimationFrame(drawRiver);exit.focus({preventScroll:true});return true;
 }
 if(available)window.RimessaAcqua=Object.freeze({open});
+
