@@ -132,7 +132,7 @@ function syncBuildings(){
   stack.className='volume-edificio';stack.dataset.variant=key;
   stack.style.aspectRatio=width+'/'+height;stack.setAttribute('aria-hidden','true');
   const loading=parts.map(part=>{
-   const sectionRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7c513a1ee29a473fa2d7f10a32f79766dbdbcb83/public/world2475/scripts/overhaul/volumi/';const img=new Image();img.alt='';img.src=sectionRoot+'sez-'+key+'-'+part+'.webp';stack.append(img);return img.decode();
+   const sectionRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/2a960cabaa1b35533e71c9a0c361d1b442ee06b6/public/world2475/scripts/overhaul/volumi/';const img=new Image();img.alt='';img.src=sectionRoot+'sez-'+key+'-'+part+'.webp';stack.append(img);return img.decode();
   });
   Promise.all(loading).then(()=>{
    if(current.get(original)!==key||!original.isConnected)return;
