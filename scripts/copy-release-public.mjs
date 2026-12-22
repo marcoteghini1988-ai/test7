@@ -1,4 +1,4 @@
-import {RELEASE_MACHINE_FILES} from '../src/overhaul/officialMachineModels.js';
+import {RELEASE_MACHINE_FILES,streamedMachineFile} from '../src/overhaul/officialMachineModels.js';
 import {cp, mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {resolve, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -82,7 +82,7 @@ export async function copyReleasePublic(source, output, {counterManifest=new URL
   const out = join(dest,relativeHelios);
   await mkdir(out,{recursive:true});
   for(const file of HELIOS_FILES) await cp(join(src,relativeHelios,file),join(out,file),{recursive:true,filter:path=>!light||!path.split('/').pop().startsWith('sez-')});
-  for(const file of [...RELEASE_MACHINE_FILES,...HOME_MODEL_FILES]){const target=join(dest,'world2475/assets',file);await mkdir(resolve(target,'..'),{recursive:true});await cp(join(src,'world2475/assets',file),target);}
+  for(const file of [...RELEASE_MACHINE_FILES,...HOME_MODEL_FILES]){if(streamedMachineFile(file,light))continue;const target=join(dest,'world2475/assets',file);await mkdir(resolve(target,'..'),{recursive:true});await cp(join(src,'world2475/assets',file),target);}
   const htmlPath=join(out,'helios-home.html'), bundlePath=join(out,'helios-home.bundle.js');
   const html=await readFile(htmlPath,'utf8'), bundle=await readFile(bundlePath,'utf8');
   if (!html.includes('<a id="back">← Gioco</a>') || !bundle.includes('./region2475-assembly-preview.html')) throw new Error('Helios return link changed; update release navigation explicitly.');

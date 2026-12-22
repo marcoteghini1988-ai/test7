@@ -15,7 +15,10 @@ test('Only the reviewed C01 mother edition gets visual hull wear, on both sides'
   assert.equal(read(-1),1);
   assert.equal(read(m.maxHp+1),0);
  }
- for(const rarity of ['Rara','Epica','Leggendaria'])assert.equal(linceWear('mother','C01',rarity,0,100),null);
+ for(const rarity of ['Rara','Epica','Leggendaria']){
+  for(const health of [100,75,50,25,0,100])assert.equal(linceWear('mother','C01',rarity,health,100),1-health/100);
+ }
+ assert.equal(linceWear('mother','C01','unknown',0,100),null);
  assert.equal(linceWear('support','C01','Comune',0,100),null);
  assert.equal(linceWear('mother','C03','Comune',0,100),null);
 });
@@ -38,4 +41,19 @@ test('Damage is local to the fighter and repair restores the original surface',(
  assert.equal(m.metalness,.16);
  assert.ok(other.children[0].material.color.r<1);
  a.dispose();b.dispose();
+});
+
+import {guardianEchoModelPath,officialMachineModelPath,streamedMachineFile,RELEASE_MACHINE_FILES} from './overhaul/officialMachineModels.js';
+test('Only the three C01 mother evolutions stream on Pages, keeping Guardian independent',()=>{
+ const echo='mother-art-compact/C01-Leggendaria.glb';
+ assert.equal(guardianEchoModelPath('C01'),'/world2475/assets/'+echo);
+ assert.ok(RELEASE_MACHINE_FILES.includes(echo));
+ const paths=['Rara','Epica','Leggendaria'].map(rarity=>{
+  const file='lince-to3d/C01-'+rarity+'.glb';
+  assert.ok(officialMachineModelPath('mother','C01',rarity).endsWith('/'+file));
+  assert.ok(!officialMachineModelPath('support','C01',rarity)?.includes('lince-to3d'));
+  assert.equal(streamedMachineFile(file,false),false);
+  return file;
+ });
+ assert.deepEqual(RELEASE_MACHINE_FILES.filter(f=>streamedMachineFile(f,true)).sort(),paths.sort());
 });

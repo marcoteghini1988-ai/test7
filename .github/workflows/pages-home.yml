@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '27915ee87b9541b40fac020598ffc0abd0988009' && github.event.head_commit.message == 'Evoluzioni Lince Solare TO3D [pages-lince-27915ee8]') ||
       (github.event.before == 'c157943b2c413c280c48f4e0bc23eab0b4afdf15' && github.event.head_commit.message == 'Integra Idrante e il pacchetto Acqua [pages-stage-idrante]') ||
       (github.event.before == 'aba5e3bcc00c7f6e4fc1ca68e7930befd6f1b387' && github.event.head_commit.message == 'Usura visiva Lince Comune [pages-lince-aba5e3bc]') ||
       (github.event.before == 'ded7c7a514fe8de3a29477e8d1c216be0ae59868' && github.event.head_commit.message == 'Pubblica Lince Solare Comune TO3D [pages-lince-ded7c7a5]') ||

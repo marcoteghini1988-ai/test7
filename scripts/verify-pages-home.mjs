@@ -36,9 +36,16 @@ for (const ref of refs) {
 }
 assert(pinned, 'Commit degli asset assente dal bundle');
 const {HOME_MODEL_FILES, HELIOS_FILES} = await import(pathToFileURL(path.resolve('scripts/copy-release-public.mjs')));
-const {RELEASE_MACHINE_FILES} = await import(pathToFileURL(path.resolve('src/overhaul/officialMachineModels.js')));
+const {RELEASE_MACHINE_FILES,streamedMachineFile} = await import(pathToFileURL(path.resolve('src/overhaul/officialMachineModels.js')));
 for (const file of [...HOME_MODEL_FILES,...RELEASE_MACHINE_FILES]) {
   const rel = path.join('world2475/assets',file);
+  if(streamedMachineFile(file,process.env.ECLISSI_WEB_LIGHT==='1')){
+    await assert.rejects(stat(path.join(root,rel)),{code:'ENOENT'});
+    const glb=await readFile(path.join('public',rel));
+    assert.equal(glb.toString('ascii',0,4),'glTF',rel);
+    assert.equal(glb.readUInt32LE(8),glb.length,rel);
+    continue;
+  }
   const data = await readFile(path.join(root,rel));
   assert(data.equals(await readFile(path.join('public',rel))), rel);
   if(file.endsWith('.glb')) {

@@ -1,6 +1,6 @@
 // Only editions reviewed with their own TO3D mesh belong here.
 export function linceWear(kind,id,rarity,hp,maxHp){
- if(kind!=='mother'||id!=='C01'||rarity!=='Comune'||!Number.isFinite(hp))return null;
+ if(kind!=='mother'||id!=='C01'||!['Comune','Rara','Epica','Leggendaria'].includes(rarity)||!Number.isFinite(hp))return null;
  if(hp<=0)return 1;
  if(!Number.isFinite(maxHp)||maxHp<=0)return 0;
  return Math.min(.999999,Math.max(0,1-hp/maxHp));
