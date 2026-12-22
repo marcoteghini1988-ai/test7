@@ -1,9 +1,15 @@
 // Prevent stale triangle indices from crossing revisions of fictional game art.
 // Candidate path verification is explicit; the original calibration remains
 // authoritative for all untouched authored game models.
-export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate){
+export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate,corvoCalibrations=null){
  if(kind!=='mother'||!authored)return null;
  const key=id+'-'+rarity;
+ // A new sculpt uses its own sampled surface triangles, never historical indices.
+ if(id==='C03'&&corvoCalibrations){
+  if(artAssetPath?.endsWith('/corvo-to3d/'+key+'.glb'))return corvoCalibrations[key]||null;
+  if(artAssetPath?.endsWith('/mother-art-compact/'+key+'.glb'))return calibrations[key]||null;
+  return null;
+ }
  if(id===candidate?.id&&rarity===candidate?.rarity){
   if(artAssetPath===candidate.asset)return candidate.anchors;
   if(artAssetPath==='/assets/mother-art-compact/'+key+'.glb')return calibrations[key]||null;

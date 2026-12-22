@@ -14,6 +14,10 @@ const isEvolution=(kind,id,rarity)=>kind==='mother'&&id==='C01'&&['Rara','Epica'
 export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
  if(!hasOfficialMachineModel(kind,id,rarity))return null;
  if(kind==='mother'&&id==='N00'&&rarity==='Leggendaria')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
+ if(kind==='mother'&&id==='C03'){
+  const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
+  return root(base)+'/corvo-to3d/C03-'+rarity+'.glb';
+ }
  if(kind==='mother'&&id==='C02'){
   const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
   return root(base)+'/vespa-to3d/C02-'+rarity+'.glb';
@@ -29,7 +33,7 @@ export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
 export const GUARDIAN_ECHO_MODEL_IDS=Object.freeze(['C01','E02','N00','C02','E01','L03','L01','C03','R01']);
 export function guardianEchoModelPath(id,assetRoot='/assets'){
  if(!GUARDIAN_ECHO_MODEL_IDS.includes(id))return null;
- if(['C01','C02'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
+ if(['C01','C02','C03'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
  return officialMachineModelPath('mother',id,'Leggendaria',assetRoot)||officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
 }
 export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
@@ -42,6 +46,9 @@ export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
 // TO3D supplies a colour texture but no metal/roughness map. Match the
 // approved lighting in every view, including the Crypt's standalone loader.
 export function prepareMachineSurface(group,url){
+ if(/\/corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(url)){
+  group.traverse(node=>{if(node.isMesh)for(const m of [].concat(node.material)){m.roughness=.66;m.metalness=.14;}});return;
+ }
  if(/\/vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(url)){
   group.traverse(node=>{if(node.isMesh)for(const m of [].concat(node.material)){m.roughness=.64;m.metalness=.12;}});return;
  }
@@ -57,5 +64,5 @@ export function prepareMachineSurface(group,url){
 
 // A Guardian echo is an independent consumer of the original Legendary sculpture.
 export function streamedMachineFile(file,light){
- return light && (/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
+ return light && (/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
 }

@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '190a164000ae5d48c3c14996d15e588fa35b1945' && github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]') ||
       (github.event.before == '29cbb4ad7b401cf3d155d64bf26a14ac63d8301a' && github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]') ||
       (github.event.before == '3f33eb3e7f038692f82e27519c483eb62ecb02c0' && github.event.head_commit.message == 'Arene HD e nuovi interni Ombra [pages-stage-hd-citta-22]') ||
       (github.event.before == '2a960cabaa1b35533e71c9a0c361d1b442ee06b6' && github.event.head_commit.message == 'Effetti Idrante e selezione Assetto [pages-stage-idrante-fx]') ||
@@ -159,7 +160,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: node --test scripts/campaign-market-economy.test.mjs scripts/officina-fulmine.test.mjs scripts/officina-fulmine-audio.test.mjs
-      - run: node --test src/vespaWear.test.js src/linceWear.test.js src/overhaul/guardianComboPresentation.test.js
+      - run: node --test src/corvoWear.test.js src/vespaWear.test.js src/linceWear.test.js src/overhaul/guardianComboPresentation.test.js
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - name: Verifica Home e Fusioni prima del collaudo Acqua
@@ -894,7 +895,7 @@ jobs:
           fi
           node scripts/verify-pages-home.mjs
       - name: Verifica il peso del sito prima della pubblicazione delle 111
-        if: github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
+        if: github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]' || github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
         run: |
           bytes=$(find dist-release -type f -printf '%s\n' | awk '{sum+=$1} END {printf "%.0f\n", sum}')
           echo "Peso del sito: $bytes byte"

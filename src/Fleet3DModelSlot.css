@@ -23,13 +23,13 @@
 .live-escort:has(.fleet3d-model-slot--ready) .f3d-escort-hull{visibility:hidden;}
 
 /* Leave the hitbox, vital controls and original fallback art in place. */
-.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"]) .fleet3d-render-canvas,
-.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"]) .fleet-ship-img {
+.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"]) .fleet3d-render-canvas,
+.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"]) .fleet-ship-img {
  transform-origin:50% 84%;
  rotate:-6deg;
  translate:0 3%;
  filter:grayscale(1) brightness(.92);
 }
-.es-math-scope .official-mother:is([data-lince-wear]:not([data-lince-wear="0"]),[data-vespa-wear]:not([data-vespa-wear="0"])) .fleet-ship-img {
+.es-math-scope .official-mother:is([data-lince-wear]:not([data-lince-wear="0"]),[data-vespa-wear]:not([data-vespa-wear="0"]),[data-corvo-wear]:not([data-corvo-wear="0"])) .fleet-ship-img {
  filter:grayscale(var(--hull-wear)) brightness(calc(1 - .65 * var(--hull-wear))) !important;
 }
