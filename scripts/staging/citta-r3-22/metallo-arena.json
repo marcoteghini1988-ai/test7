@@ -1,0 +1,140 @@
+{
+  "w": 630,
+  "h": 431,
+  "states": {
+    "ruin": [
+      {
+        "src": "art/citta-r3-22/arena-ruin-footing.webp",
+        "x": 18,
+        "y": 281,
+        "w": 612,
+        "h": 150,
+        "z": 0,
+        "ground": true
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-rear.webp",
+        "x": 82,
+        "y": 168,
+        "w": 475,
+        "h": 128,
+        "z": -0.55
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-front-ring.webp",
+        "x": 79,
+        "y": 265,
+        "w": 476,
+        "h": 114,
+        "z": 0.25
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-fin-right.webp",
+        "x": 551,
+        "y": 150,
+        "w": 49,
+        "h": 197,
+        "z": 0.7
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-fin-left.webp",
+        "x": 20,
+        "y": 36,
+        "w": 95,
+        "h": 312,
+        "z": 0.72
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-spire-right.webp",
+        "x": 405,
+        "y": 65,
+        "w": 44,
+        "h": 314,
+        "z": 0.78
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-fin-front.webp",
+        "x": 101,
+        "y": 85,
+        "w": 272,
+        "h": 288,
+        "z": 0.8
+      },
+      {
+        "src": "art/citta-r3-22/arena-ruin-gate.webp",
+        "x": 256,
+        "y": 289,
+        "w": 125,
+        "h": 98,
+        "z": 0.9
+      }
+    ],
+    "1": [
+      {
+        "src": "art/citta-r3-22/arena-1-footing.webp",
+        "x": 18,
+        "y": 281,
+        "w": 612,
+        "h": 150,
+        "z": 0,
+        "ground": true
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-rear.webp",
+        "x": 82,
+        "y": 107,
+        "w": 475,
+        "h": 189,
+        "z": -0.55
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-front-ring.webp",
+        "x": 79,
+        "y": 265,
+        "w": 476,
+        "h": 114,
+        "z": 0.25
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-fin-right.webp",
+        "x": 551,
+        "y": 150,
+        "w": 49,
+        "h": 196,
+        "z": 0.7
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-fin-left.webp",
+        "x": 20,
+        "y": 36,
+        "w": 95,
+        "h": 312,
+        "z": 0.72
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-spire-right.webp",
+        "x": 405,
+        "y": 65,
+        "w": 44,
+        "h": 314,
+        "z": 0.78
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-fin-front.webp",
+        "x": 101,
+        "y": 85,
+        "w": 272,
+        "h": 288,
+        "z": 0.8
+      },
+      {
+        "src": "art/citta-r3-22/arena-1-gate.webp",
+        "x": 256,
+        "y": 289,
+        "w": 125,
+        "h": 98,
+        "z": 0.9
+      }
+    ]
+  }
+}

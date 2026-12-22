@@ -131,3 +131,11 @@
  .rimessa-acqua[data-luogo="isolotto"]{--rai-camera:87%!important}
  .rimessa-acqua .rai-island-chest{left:82.65%}
 }
+
+/* R3: all three cooperation chests now share the sheltered wooden floor
+   inside the boathouse entrance, behind the dock posts. Their bases stay
+   aligned on the same board line instead of straddling the pier poles. */
+.rimessa-acqua .rai-chest{width:3.05%;height:10%;transform-origin:50% 100%}
+.rimessa-acqua .rai-chest[data-chest="0"]{left:7.3%;top:58%}
+.rimessa-acqua .rai-chest[data-chest="1"]{left:10.85%;top:58%}
+.rimessa-acqua .rai-chest[data-chest="2"]{left:14.4%;top:58%}

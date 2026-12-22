@@ -1,0 +1,10 @@
+/* Ghiaccio R3: independent foundation, rear/side/front walls, roof and
+   actual mechanical details; the same projected perspective on selection. */
+#app[data-citta="ghiaccio"][data-scena="citta"] .edificio[data-volume]::before{content:none}
+#app[data-citta="ghiaccio"] .edificio[data-volume][aria-pressed=true] .volume-corpo{
+ transform:translateY(-3.2%) scale(1.025); filter:brightness(1.065) drop-shadow(0 3px 2px #141d2070)
+}
+#app[data-citta="ghiaccio"] .edificio[data-volume][aria-pressed=true] .volume-corpo img{
+ transform:translate(calc(var(--quota) * -.5cqw),calc(var(--quota) * .28cqw))
+}
+#app[data-citta="ghiaccio"] .edificio[data-volume] .volume-corpo{transition:transform .28s ease,filter .28s ease}

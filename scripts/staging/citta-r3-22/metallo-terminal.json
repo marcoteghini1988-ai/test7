@@ -1,0 +1,108 @@
+{
+  "w": 620,
+  "h": 492,
+  "states": {
+    "ruin": [
+      {
+        "src": "art/citta-r3-22/terminal-ruin-foot.webp",
+        "x": 32,
+        "y": 383,
+        "w": 588,
+        "h": 109,
+        "z": 0,
+        "ground": true
+      },
+      {
+        "src": "art/citta-r3-22/terminal-ruin-rear.webp",
+        "x": 10,
+        "y": 29,
+        "w": 598,
+        "h": 455,
+        "z": -0.68
+      },
+      {
+        "src": "art/citta-r3-22/terminal-ruin-side-wall.webp",
+        "x": 495,
+        "y": 104,
+        "w": 115,
+        "h": 368,
+        "z": -0.28
+      },
+      {
+        "src": "art/citta-r3-22/terminal-ruin-roof.webp",
+        "x": 45,
+        "y": 12,
+        "w": 563,
+        "h": 214,
+        "z": 0.52
+      },
+      {
+        "src": "art/citta-r3-22/terminal-ruin-bays.webp",
+        "x": 27,
+        "y": 247,
+        "w": 482,
+        "h": 220,
+        "z": 0.62
+      },
+      {
+        "src": "art/citta-r3-22/terminal-ruin-control-booth.webp",
+        "x": 189,
+        "y": 115,
+        "w": 213,
+        "h": 163,
+        "z": 0.86
+      }
+    ],
+    "1": [
+      {
+        "src": "art/citta-r3-22/terminal-1-foot.webp",
+        "x": 32,
+        "y": 383,
+        "w": 588,
+        "h": 109,
+        "z": 0,
+        "ground": true
+      },
+      {
+        "src": "art/citta-r3-22/terminal-1-rear.webp",
+        "x": 10,
+        "y": 32,
+        "w": 598,
+        "h": 452,
+        "z": -0.68
+      },
+      {
+        "src": "art/citta-r3-22/terminal-1-side-wall.webp",
+        "x": 495,
+        "y": 104,
+        "w": 115,
+        "h": 368,
+        "z": -0.28
+      },
+      {
+        "src": "art/citta-r3-22/terminal-1-roof.webp",
+        "x": 45,
+        "y": 12,
+        "w": 563,
+        "h": 214,
+        "z": 0.52
+      },
+      {
+        "src": "art/citta-r3-22/terminal-1-bays.webp",
+        "x": 27,
+        "y": 247,
+        "w": 482,
+        "h": 220,
+        "z": 0.62
+      },
+      {
+        "src": "art/citta-r3-22/terminal-1-control-booth.webp",
+        "x": 189,
+        "y": 115,
+        "w": 213,
+        "h": 163,
+        "z": 0.86
+      }
+    ]
+  }
+}

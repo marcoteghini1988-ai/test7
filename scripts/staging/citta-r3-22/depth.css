@@ -1,0 +1,13 @@
+/* Raised architecture, with the ground contact staying in the city plane. No rotation. */
+#app:is([data-citta="metallo"],[data-citta="vento"])[data-scena="citta"] #strutture .edificio[data-volume]::before{
+ content:"";position:absolute;left:8%;right:5%;width:auto;height:14%;bottom:0;transform:skewX(-15deg);border-radius:48%;background:radial-gradient(ellipse at 48% 49%,#131c1c90 0%,#131c1c55 39%,transparent 73%);filter:blur(2px);opacity:.84;pointer-events:none;
+}
+#app:is([data-citta="metallo"],[data-citta="vento"])[data-scena="citta"] #strutture .edificio[data-volume] .volume-corpo{
+ transform-origin:50% 95%;transition:transform .28s ease,filter .28s ease;filter:drop-shadow(1px 2px 1.5px #1e241d38);
+}
+#app:is([data-citta="metallo"],[data-citta="vento"])[data-scena="citta"] #strutture .edificio[data-volume][aria-pressed=true] .volume-corpo{
+ transform:translateY(-5%) scale(1.055);filter:brightness(1.065) drop-shadow(2px 5px 3px #15211e86);
+}
+#app:is([data-citta="metallo"],[data-citta="vento"])[data-scena="citta"] #strutture .edificio[data-volume] .volume-corpo img{transition:transform .28s ease;}
+#app:is([data-citta="metallo"],[data-citta="vento"])[data-scena="citta"] #strutture .edificio[data-volume][aria-pressed=true] .volume-corpo img{transform:translate(calc(var(--quota) * -.5cqw),calc(var(--quota) * .55cqw));}
+@media(prefers-reduced-motion:reduce){#app:is([data-citta="metallo"],[data-citta="vento"]) #strutture .edificio[data-volume] .volume-corpo{transition:none!important}}
