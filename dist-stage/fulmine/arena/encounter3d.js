@@ -62307,7 +62307,9 @@ async function makeEncounter(canvas,base,signal){
   renderer.toneMapping=NeutralToneMapping;renderer.toneMappingExposure=1.04;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFShadowMap;
  }catch(err){
-  signal.removeEventListener('abort',abort);throw err;
+  signal.removeEventListener('abort',abort);
+  const cpu=await import(new URL('../../campagna/arene-elementali/encounter-cpu-r3.mjs',import.meta.url).href);
+  return cpu.makeEncounterCPU(canvas,base,signal,{loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),Box3,Vector3,disposeAsset},['soreno.glb','voltillery.glb']);
  }
  const scene=new Scene(),camera=new PerspectiveCamera(55,1,.04,8);
  camera.position.set(0,.71,.84); // looks at -Z; model coordinates below

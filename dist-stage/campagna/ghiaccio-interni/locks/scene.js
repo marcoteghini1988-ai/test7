@@ -43,7 +43,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  };
  const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
  const shaft=(r,carrier=true)=>{
-   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);
+   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);crop(well,x,y,w,h);frame.style.setProperty('--r5-deck-w',w*100);frame.style.setProperty('--r5-deck-h',h*100);
    for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
    layer.append(well);
    if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}
@@ -56,7 +56,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
    track.replaceChildren();let polys=['50% 0%,50% 50%,0% 26%,0% 0%','50% 0%,100% 0%,100% 26%,50% 50%','100% 26%,100% 76%,50% 50%','100% 76%,100% 100%,50% 100%,50% 50%','50% 100%,0% 100%,0% 76%,50% 50%','0% 76%,0% 26%,50% 50%'];
    let moves=[[-.8,-1],[.8,-1],[1.2,0],[.8,1],[-.8,1],[-1.2,0]];
    for(let j=0;j<6;j++){let p=node('r4-crystal-piece');p.style.clipPath='polygon('+polys[j]+')';p.style.setProperty('--r4-x',moves[j][0]*100+'%');p.style.setProperty('--r4-y',moves[j][1]*100+'%');track.append(p);}
-   const hole=[.085,.55,.83,.145];shaft(hole);place(64.7);
+   const hole=[.067,.733,.866,.113];shaft(hole);place(84.6);
  }else if(profile==='vw'){
    // The floor plate is an authored blade deck. Its central petals open into
    // the pressure chamber while the surrounding housing remains fixed.

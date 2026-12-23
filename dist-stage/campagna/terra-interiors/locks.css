@@ -65,3 +65,23 @@
 .terra-locks .os-pane[data-motion=arrive] .os-frame button.os-cart{animation:r4-terra-cart 2.4s cubic-bezier(.35,.03,.27,1) both}
 @keyframes r4-terra-cart{0%{top:var(--r4-source);transform:translate(-50%,-100%) scale(.53);filter:brightness(.6)}48%{filter:brightness(.83)}100%{top:var(--r4-lip);transform:translate(-50%,-100%) scale(1);filter:brightness(1)}}
 .terra-locks .os-foil{top:calc(var(--r4-lip) - 13%)}
+
+
+/* r5-contact: the final platform is the pre-existing floor plate, not a second disc.
+ * The darkened material is visible only while the matching hatch is moving. */
+.r4-well{box-shadow:inset 0 7px 12px #020508cc;background-blend-mode:multiply;background-color:#314956}
+[data-phase="2"]:not([data-motion="arrive"]) .r4-well,[data-phase="3"] .r4-well{visibility:hidden!important}
+.r4-delivery .r4-carrier{border:0!important;box-shadow:none!important;filter:none!important;clip-path:ellipse(49.8% 49.8%);border-radius:50%}
+.ig-frame,.vw-frame{container-type:size}
+.ig-scena .r4-delivery .r4-carrier,.vw-scena .r4-delivery .r4-carrier{width:calc(var(--r5-deck-w) * 1cqw);height:calc(var(--r5-deck-h) * 1cqh);bottom:0}
+.ig-pane:not([data-motion="arrive"]) .r4-carrier,.vw-pane:not([data-motion="arrive"]) .r4-carrier{visibility:hidden!important}
+
+
+/* Stone vault opens to a shadowed real stone passage and closes once the
+   load is on its original trolley or stone landing. */
+.terra-locks .r4-cavity{background-blend-mode:multiply;background-color:#493726;filter:brightness(.63);box-shadow:inset 0 5px 12px #050403de}
+.terra-locks .os-pane:is([data-phase="2"],[data-phase="3"]):not([data-motion="arrive"]) :is(.r4-cavity,.r4-vault){visibility:hidden!important}
+.terra-locks .os-pane[data-motion="arrive"] .r4-vault-part.left{animation:r5-earth-close-left 2.4s ease both}
+.terra-locks .os-pane[data-motion="arrive"] .r4-vault-part.right{animation:r5-earth-close-right 2.4s ease both}
+@keyframes r5-earth-close-left{0%,55%{transform:translateX(-104%)}100%{transform:translateX(0)}}
+@keyframes r5-earth-close-right{0%,55%{transform:translateX(104%)}100%{transform:translateX(0)}}

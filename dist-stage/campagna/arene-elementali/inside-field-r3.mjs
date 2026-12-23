@@ -1,11 +1,12 @@
 // Stage-only, textured, solid 3D arena viewed from the seating ring.
+import {softwareGL} from './software-field-r3.mjs';
 const T=Math.PI*2,N=144,wrap=(v,n)=>(v%n+n)%n,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ray=(r,a,y)=>[Math.sin(a)*r,y,Math.cos(a)*r],sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>a.map(x=>x/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 export const schemes={fulmine:{rows:6,rise:.075,crest:'electric'},luce:{rows:5,rise:.08,crest:'arch'},acqua:{rows:5,rise:.065,crest:'fin',height:.86,count:9},ombra:{rows:6,rise:.075,crest:'fin',height:1.04,count:9},metallo:{rows:6,rise:.073,crest:'fin',height:1.14,count:9},ghiaccio:{rows:6,rise:.068,crest:'fin',height:1.10,count:9},vento:{rows:5,rise:.068,crest:'fin',height:1.22,count:6},fuoco:{rows:6,rise:.073,crest:'fin',height:1.05,count:9},terra:{rows:6,rise:.077,crest:'fin',height:.86,count:12},gravita:{rows:6,rise:.065,crest:'fin',height:1.15,count:9}};
 const source=url=>new Promise((resolve,reject)=>{const a=new Image();a.crossOrigin='anonymous';a.onload=()=>resolve(a);a.onerror=()=>reject(Error('Asset arena: '+url));a.src=url;});
 export function artPaths(slug){
  if(slug==='fulmine')return {wall:'../../fulmine/arena/gradinate.webp',floor:'../../fulmine/arena/pista.webp',rail:'../../fulmine/arena/traliccio.webp',sky:'../../fulmine/arena/home-r2-cielo.webp'};
- if(slug==='luce')return {wall:'../arena-luce/hd/parete.webp',floor:'../arena-luce/hd/pavimento.webp',rail:'../arena-luce/hd/parete.webp',sky:'../arena-luce/hd/cielo.webp'};
+ if(slug==='luce')return {wall:'../arena-luce/hd/parete.webp',floor:'../arena-luce/hd/pavimento.webp',rail:'../arena-luce/hd/parete.webp',sky:'../arena-luce/hd/cielo.webp',orb:'../arena-luce/hd/astrolabio.webp'};
  return Object.fromEntries(['wall','floor','rail','sky','fin'].map((key,i)=>[key,'home-r2/'+slug+'/'+['bowl','track','rail','sky','fin'][i]+'.webp']));
 }
 async function images(base,slug){return Object.fromEntries(await Promise.all(Object.entries(artPaths(slug)).map(async ([k,p])=>[k,await source(new URL(p,base).href)])));}
@@ -42,25 +43,46 @@ export function makeGeo(slug){
  function box(m,cx,cy,cz,w,h,d,tint=[1,1,1],theta=0){const p=(x,y,z,u,v,sh)=>vec([cx+Math.cos(theta)*x+Math.sin(theta)*z,cy+y,cz-Math.sin(theta)*x+Math.cos(theta)*z],u,v,sh,tint),c=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];quad(m,p(a[0],0,a[1],.13,.91,.66),p(b[0],0,b[1],.33,.91,.78),p(b[0],h,b[1],.33,.78,.9),p(a[0],h,a[1],.13,.78,.8));}quad(m,...c.map((a,i)=>p(a[0],h,a[1],i===0||i===3?.13:.33,i<2?.78:.90,1.1)));}
  if(profile.crest==='electric'){for(let i=0;i<12;i++){const a=i*T/12,p=ray(1.94,a,top+.18);box('wall',p[0],p[1],p[2],.068,.43,.09,[1.15,1.08,.94],a);box('wall',p[0],p[1]+.28,p[2],.09,.065,.11,[.35,1.32,1.5],a);}band('rail',1.94,top+.51,1.94,top+.64,1,0,1.3,12);}
  if(profile.crest==='arch'){for(let i=0;i<12;i++){const a=i*T/12,p=ray(1.94,a,top+.18);box('wall',p[0],p[1],p[2],.115,.39,.11,[1,1,.97],a);box('wall',p[0],p[1]+.35,p[2],.16,.045,.15,[1.1,1.08,1.03],a);}for(let i=0;i<N;i++){const a=angle(i),b=angle(i+1),u=(i%12)/12,v=u+1/12,h=f=>top+.37+.19*Math.sin(Math.PI*f);quad('wall',vec(ray(1.94,a,h(u)),.01+.23*u,.08,.91),vec(ray(1.94,b,h(v)),.01+.23*v,.08,.91),vec(ray(1.94,b,top+.62),.01+.23*v,0,1.10),vec(ray(1.94,a,top+.62),.01+.23*u,0,1.10));}band('wall',1.94,top+.62,2.02,top+.62,.02,.09,1.15,12);}
+ // The architectural signatures read from the world map remain present.
+ // Fulmine's rising electrical monument is attached to the opposite upper ring.
+ if(slug==='fulmine')for(let k=0;k<4;k++){
+  const a=Math.PI+(k-1.5)*.11,p=ray(1.98,a,top+.17),h=.44+k*.21;
+  box('wall',p[0],p[1],p[2],.10,h,.13,[1.16,1.20,1.23],a);
+  const b=ray(1.90,a,p[1]+.03);box('wall',b[0],b[1],b[2],.020,h*.95,.018,[2.1,1.72,.70],a);
+ }
+ // Luce's blue astrolabe: original texture on a true globe, with solid rings.
+ if(slug==='luce'){
+  const c=[0,top+.91,-1.96],R=.235;box('wall',c[0],top+.18,c[2],.22,.47,.23,[1.28,1.18,.88]);
+  function sphere(u,v){const t=u*T,p=v*Math.PI,x=Math.sin(p)*Math.cos(t),y=Math.cos(p),z=Math.sin(p)*Math.sin(t);return vec([c[0]+x*R,c[1]+y*R,c[2]+z*R],.5+.34*x,.38-.27*y,.88+.20*y+.12*z);}
+  for(let i=0;i<36;i++)for(let j=0;j<20;j++)quad('orb',sphere(i/36,j/20),sphere((i+1)/36,j/20),sphere((i+1)/36,(j+1)/20),sphere(i/36,(j+1)/20));
+  for(const axis of [0,1]){
+   const tor=(u,v)=>{const a=u*T,b=v*T,r=R+.023+.014*Math.cos(b),z=.014*Math.sin(b),x=r*Math.cos(a),y=r*Math.sin(a),p=axis===0?[c[0]+x,c[1]+y,c[2]+z]:[c[0]+x,c[1]+z,c[2]+y];return vec(p,.48+.015*Math.cos(a),.018+.013*Math.sin(b),1.20);};
+   for(let i=0;i<64;i++)for(let j=0;j<8;j++)quad('orb',tor(i/64,j/8),tor((i+1)/64,j/8),tor((i+1)/64,(j+1)/8),tor(i/64,(j+1)/8));
+  }
+ }
  const tiers=[[.54,.87,1.14],[1.22,1.00,.42],[1.20,.50,.40]];
  for(let i=0;i<3;i++){const a=i*T/3,c=ray(.67,a,.008);box('wall',c[0],c[1],c[2],.24,.018,.20,tiers[i],a);for(let j=0;j<3;j++){const p=ray(.91+j*.039,a,.006);box('wall',p[0],p[1],p[2],.13,.012,.018,tiers[i],a);}}
  for(let k=0;k<17;k++){const a=(k+.55)*2.39996,r=1.08+.09*Math.sin(k*2.7),v=ray(r,a,.01);box('rubble',v[0],v[1],v[2],.05+.048*(k%3),.03+.032*(k%4),.065+.04*(k%2),[.84,.85,.85],a+.47*k);}
  return all;
 }
 export async function makeInside(canvas,base,slug,onHit){
- const pics=await images(base,slug),gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});if(!gl)throw Error('WebGL arena non disponibile');
+ const pics=await images(base,slug);let gl=null;
+ try{gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});}catch{}
+ const usingSoftware=!gl;if(usingSoftware)gl=softwareGL(canvas);
+ canvas.dataset.arenaRenderer=usingSoftware?'software-textured':'webgl-textured';
  const shader=(type,s)=>{const a=gl.createShader(type);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a;};
  const v=shader(gl.VERTEX_SHADER,vertices),f=shader(gl.FRAGMENT_SHADER,fragment),program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);gl.deleteShader(v);gl.deleteShader(f);
  const loc=n=>gl.getUniformLocation(program,n),pos=gl.getAttribLocation(program,'aP'),uv=gl.getAttribLocation(program,'aUV'),light=gl.getAttribLocation(program,'aLight');
  const textures={};for(const [k,p] of Object.entries(pics)){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,p);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);textures[k]=tex;}
- const meshes=Object.entries(makeGeo(slug)).map(([k,a])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return[k,b,a.length/8];});gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.17,.23,.28,1);gl.uniform1i(loc('uTex'),0);
+ const meshes=Object.entries(makeGeo(slug)).sort(([k],[l])=>(k==='sky')-(l==='sky')).map(([k,a])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return[k,b,a.length/8];});gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.17,.23,.28,1);gl.uniform1i(loc('uTex'),0);
  let progress=0,lastPosition=0,lastPhase='prima',lastSettled=true,frame=0,timer=0,dead=false,travelling=false,projection=null;
  function render(position=lastPosition,phase=lastPhase,settled=lastSettled){
   if(dead||!canvas.width||!canvas.height)return;lastPosition=position;lastPhase=phase;lastSettled=settled;
   const w=canvas.width,h=canvas.height,a=position*T/3,R=1.54-.68*progress,Y=.94-.57*progress,eye=ray(R,a,Y),forward=norm(sub([0,.045,0],eye)),right=[Math.cos(a),0,-Math.sin(a)],up=cross(right,forward),focal=Math.min(w*.94,h*.76);
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform3fv(loc('uEye'),eye);gl.uniform3fv(loc('uRight'),right);gl.uniform3fv(loc('uUp'),up);gl.uniform3fv(loc('uForward'),forward);gl.uniform2f(loc('uScale'),2*focal/w,2*focal/h);gl.uniform1f(loc('uPhase'),phase==='aperta'?1:.22);
   for(const [k,b,count] of meshes){if(k==='rubble'&&phase==='aperta')continue;gl.uniform1f(loc('uSky'),k==='sky'?1:0);gl.bindTexture(gl.TEXTURE_2D,textures[k==='rubble'?'wall':k]);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const [l,c,s] of [[pos,3,0],[uv,2,12],[light,3,20]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,32,s);}gl.drawArrays(gl.TRIANGLES,0,count);}
+  if(usingSoftware)gl.flush();
   const project=p=>{const q=sub(p,eye),z=dot(q,forward);return [.5+focal*dot(q,right)/(w*z),.55-focal*dot(q,up)/(h*z),z];};
   const feet=project([-.17,0,0]),head=project([-.17,.32,0]);projection={x:feet[0],y:feet[1],height:Math.abs(head[1]-feet[1])};
   const mark=project(ray(.67,Math.round(position)*T/3,.022)),width=clamp(.23*focal/(w*mark[2]),.12,.42),height=clamp(.18*focal/(h*mark[2]),.09,.21);

@@ -3,7 +3,7 @@ export async function nativeOrbit(canvas,base){
  const artBase=new URL('../../campagna/arene-elementali/',base);
  const room=canvas.closest('dialog'),door=room.querySelector('.fa-door');
  const engine=await makeInside(canvas,artBase,'fulmine',box=>{
-  if(!box)return;const [l,t,w,h]=box;
+  door.style.visibility=box?'':'hidden';if(!box)return;const [l,t,w,h]=box;
   for(const [key,value] of [['left',l],['top',t],['width',w],['height',h]])door.style.setProperty(key,100*value+'%','important');
   door.style.setProperty('transform','none','important');
  });

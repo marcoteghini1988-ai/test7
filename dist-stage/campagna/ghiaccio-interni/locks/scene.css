@@ -148,3 +148,25 @@
 .ig-scena .ig-frame button.ig-cart{top:var(--r4-lip);width:49%;aspect-ratio:620/494;filter:drop-shadow(0 4px 3px #0009)}
 .ig-scena .ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:r4-lift-from-depth 2.4s cubic-bezier(.38,.01,.31,1) both}
 .ig-scena .ig-frame .ig-foil{top:46%}
+
+
+/* r5-contact: the final platform is the pre-existing floor plate, not a second disc.
+ * The darkened material is visible only while the matching hatch is moving. */
+.r4-well{box-shadow:inset 0 7px 12px #020508cc;background-blend-mode:multiply;background-color:#314956}
+[data-phase="2"]:not([data-motion="arrive"]) .r4-well,[data-phase="3"] .r4-well{visibility:hidden!important}
+.r4-delivery .r4-carrier{border:0!important;box-shadow:none!important;filter:none!important;clip-path:ellipse(49.8% 49.8%);border-radius:50%}
+.ig-frame,.vw-frame{container-type:size}
+.ig-scena .r4-delivery .r4-carrier,.vw-scena .r4-delivery .r4-carrier{width:calc(var(--r5-deck-w) * 1cqw);height:calc(var(--r5-deck-h) * 1cqh);bottom:0}
+.ig-pane:not([data-motion="arrive"]) .r4-carrier,.vw-pane:not([data-motion="arrive"]) .r4-carrier{visibility:hidden!important}
+
+
+/* Actual floor ring in the four original permafrost rooms:
+   inner contact ellipse x6.7..93.3%, y73.3..84.6%, chest base y82.6..83.2%. */
+.ig-scena .r4-well{border:none;background-color:#344b5a;box-shadow:inset 0 9px 16px #0a1623c9}
+.ig-scena .ig-door-track{background:radial-gradient(ellipse at 50% 50%,#14313f,#061320 75%);box-shadow:inset 0 6px 12px #06141b}
+.ig-scena .ig-door-track::before{content:"";position:absolute;inset:5%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#04121a66,#02090de6),url(art/sigillo-permafrost-r4.webp) center/100% 100% no-repeat;filter:saturate(.6);opacity:.88;box-shadow:inset 0 0 12px #01070de6}
+.ig-scena .ig-frame button.ig-cart{top:var(--r4-lip);width:49%;filter:drop-shadow(0 3px 4px #172635aa)}
+.ig-scena .r4-carrier~img{bottom:8%;height:92%}
+.ig-scena .ig-frame .ig-foil{top:64%;width:21%}
+.ig-pane[data-motion=pack] .ig-foil{animation:r5-ice-packet .85s cubic-bezier(.15,.83,.3,1) both}
+@keyframes r5-ice-packet{0%{top:74%;transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:64%;transform:translate(-50%,-50%) scale(1);opacity:1}}

@@ -136,3 +136,17 @@
 .fd-pane[data-motion=turn] .fd-door-track .fd-door{animation:fd-disk-turn 1.2s cubic-bezier(.44,.1,.6,1) both}
 .fd-frame .fd-cart img.fd-cart-platform{bottom:0;height:21%;width:124%;inset:auto -12% 0 -12%}
 .fd-frame .fd-cart img:is(.fd-cart-img,.fd-cart-open){height:88%;bottom:10%}
+
+
+/* r5-contact: the final platform is the pre-existing floor plate, not a second disc.
+ * The darkened material is visible only while the matching hatch is moving. */
+.r4-well{box-shadow:inset 0 7px 12px #020508cc;background-blend-mode:multiply;background-color:#314956}
+[data-phase="2"]:not([data-motion="arrive"]) .r4-well,[data-phase="3"] .r4-well{visibility:hidden!important}
+.r4-delivery .r4-carrier{border:0!important;box-shadow:none!important;filter:none!important;clip-path:ellipse(49.8% 49.8%);border-radius:50%}
+.ig-frame,.vw-frame{container-type:size}
+.ig-scena .r4-delivery .r4-carrier,.vw-scena .r4-delivery .r4-carrier{width:calc(var(--r5-deck-w) * 1cqw);height:calc(var(--r5-deck-h) * 1cqh);bottom:0}
+.ig-pane:not([data-motion="arrive"]) .r4-carrier,.vw-pane:not([data-motion="arrive"]) .r4-carrier{visibility:hidden!important}
+
+
+/* The existing bronze trap edge stops the lift at 64%, no added floor silhouette. */
+.fd-frame .fd-cart::before{background:#1f100b6b;bottom:0}

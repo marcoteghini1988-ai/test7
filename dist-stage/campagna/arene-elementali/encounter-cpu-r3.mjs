@@ -1,0 +1,89 @@
+// Static CPU rendering of the official GLB meshes for software-only browsers.
+// Mesh geometry is decoded by the existing GLTF loader, not replaced by a portrait.
+const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
+let materialCache=new WeakMap();
+function matInfo(m){
+ if(!m)return {rgb:[.68,.7,.76]};
+ let v=materialCache.get(m);if(v)return v;
+ const c=m.color, rgb=c?[c.r,c.g,c.b].map(x=>cap(Math.pow(Math.max(x,0),1/2.2),0,1)):[1,1,1];
+ let map=null;
+ try{
+  const im=m.map?.image||m.map?.source?.data;
+  if(im?.width&&im?.height){const cv=document.createElement('canvas'),s=Math.min(1,256/Math.max(im.width,im.height));cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,cv.width,cv.height);map={w:cv.width,h:cv.height,p:ctx.getImageData(0,0,cv.width,cv.height).data,flip:m.map.flipY};}
+ }catch{}
+ v={rgb,map,opacity:m.opacity??1};materialCache.set(m,v);return v;
+}
+function tone(m,u,v,light){
+ const rgb=m.rgb.map(x=>255*x);let alpha=m.opacity??1;
+ if(m.map){const {w,h,p,flip}=m.map,x=cap(((u-Math.floor(u))*w)|0,0,w-1),y=cap(((flip?1-(v-Math.floor(v)):v-Math.floor(v))*h)|0,0,h-1),i=(y*w+x)*4;for(let k=0;k<3;k++)rgb[k]*=p[i+k]/255;alpha*=p[i+3]/255;}
+ if(alpha<.25)return null;
+ return 'rgba('+rgb.map((x,k)=>Math.round(cap(x*light+(k===2?3:4),0,255))).join(',')+','+Math.min(1,alpha)+')';
+}
+function bake(scene,{Box3,Vector3},mother){
+ scene.updateMatrixWorld(true);
+ const b=new Box3().setFromObject(scene),sz=b.getSize(new Vector3()),mid=b.getCenter(new Vector3());
+ if(b.isEmpty()||!Number.isFinite(sz.y)||sz.y<1e-6||sz.x<1e-6)throw Error('Modello senza volume');
+ const scale=mother?1.55/sz.x:1/sz.y,ang=mother?-.37:.18,ca=Math.cos(ang),sa=Math.sin(ang),triangles=[];
+ let minX=0,maxX=0,minY=0,maxY=0;
+ const vec=new Vector3(),project=(obj,i)=>{
+  if(obj.getVertexPosition)obj.getVertexPosition(i,vec);else vec.fromBufferAttribute(obj.geometry.attributes.position,i);
+  vec.applyMatrix4(obj.matrixWorld);
+  const x=(vec.x-mid.x)*scale,y=(vec.y-b.min.y)*scale,z=(vec.z-mid.z)*scale;
+  const X=x*ca+z*sa,Z=z*ca-x*sa,Y=-.92*y+.38*Z,depth=Z+.42*y;
+  const uv=obj.geometry.attributes.uv;
+  return [X,Y,depth,x,y,z,uv?uv.getX(i):0,uv?uv.getY(i):0];
+ };
+ scene.traverse(obj=>{
+  if(!obj.isMesh||!obj.geometry?.attributes?.position)return;
+  const g=obj.geometry,index=g.index,total=index?index.count:g.attributes.position.count;
+  const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+  const groups=g.groups?.length?g.groups:[{start:0,count:total,materialIndex:0}];
+  const memo=new Map(),vertex=i=>{const k=index?index.getX(i):i;if(!memo.has(k))memo.set(k,project(obj,k));return memo.get(k)};
+  for(const group of groups){
+   const mat=matInfo(mats[group.materialIndex]||mats[0]);
+   for(let i=group.start;i+2<Math.min(group.start+group.count,total);i+=3){
+    const a=vertex(i),b=vertex(i+1),c=vertex(i+2);if(!a.every(Number.isFinite)||!b.every(Number.isFinite)||!c.every(Number.isFinite))continue;
+    const ab=b.slice(3,6).map((x,k)=>x-a[3+k]),ac=c.slice(3,6).map((x,k)=>x-a[3+k]),n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]],length=Math.hypot(...n)||1;
+    const light=cap(.64+.49*Math.abs((n[0]*-.36+n[1]*.83+n[2]*.41)/length),.65,1.14);
+    const color=tone(mat,(a[6]+b[6]+c[6])/3,(a[7]+b[7]+c[7])/3,light);if(!color)continue;
+    for(const p of [a,b,c]){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);}
+    triangles.push([a,b,c,(a[2]+b[2]+c[2])/3,color]);
+   }
+  }
+ });
+ if(!triangles.length)throw Error('Mesh CPU senza superfici');
+ const cv=document.createElement('canvas'),unit=Math.min(430,640/Math.max(maxX-minX,maxY-minY)),pad=.025;
+ minX-=pad;minY-=pad;maxX+=pad;maxY+=pad;cv.width=Math.ceil((maxX-minX)*unit);cv.height=Math.ceil((maxY-minY)*unit);
+ const ctx=cv.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=true;
+ triangles.sort((a,b)=>a[3]-b[3]);
+ for(const [a,b,c,_depth,color] of triangles){
+  ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo((a[0]-minX)*unit,(a[1]-minY)*unit);ctx.lineTo((b[0]-minX)*unit,(b[1]-minY)*unit);ctx.lineTo((c[0]-minX)*unit,(c[1]-minY)*unit);ctx.closePath();ctx.fill();
+ }
+ return {canvas:cv,minX,minY,w:maxX-minX,h:maxY-minY};
+}
+export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset},files){
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
+ let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[];
+ const abort=()=>{disposed=true;sprites=[];};signal.addEventListener('abort',abort,{once:true});
+ try{
+  sprites=await Promise.all(files.map(async (file,i)=>{
+   const gltf=await loader.loadAsync(new URL(file,base).href);
+   try{if(disposed||signal.aborted)throw new DOMException('Arena chiusa','AbortError');return bake(gltf.scene,{Box3,Vector3},i===1);}finally{disposeAsset?.(gltf.scene);}
+  }));
+ }catch(e){abort();signal.removeEventListener('abort',abort);throw e;}
+ function draw(){
+  if(disposed||!layout||!w||!h)return;
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);if(!visible)return;
+  const H=layout.height,x=layout.x,y=layout.y;
+  function shadow(cx,cy,rx,ry){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(8,10,16,.50)');g.addColorStop(1,'rgba(8,10,16,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();}
+  shadow(x,y+H*.01,H*.32,H*.09);shadow(x+H*.91,y+H*.01,H*.70,H*.13);
+  function put(s,px,py){ctx.drawImage(s.canvas,px+s.minX*H,py+s.minY*H,s.w*H,s.h*H);}
+  put(sprites[1],x+H*.91,y-H*.15);put(sprites[0],x,y);
+  canvas.dataset.rendered='true';canvas.dataset.encounterRenderer='software-glb';
+ }
+ function resize(width,height,px,placement){if(disposed||!width||!height)return;w=width;h=height;ratio=Math.min(1.6,Math.max(1,px));canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);layout=placement??{x:width*.40,y:height*.55,height:Math.min(width*.19,height*.10)};draw();}
+ function bossTarget(){return layout?{x:layout.x,y:layout.y-layout.height*.46,width:Math.max(44,layout.height*.56),height:Math.max(44,layout.height+12)}:null;}
+ return Object.freeze({resize,visible(on){visible=on;draw();},dispose(){abort();signal.removeEventListener('abort',abort);},bossTarget});
+}
+

@@ -43,7 +43,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  };
  const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
  const shaft=(r,carrier=true)=>{
-   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);
+   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);crop(well,x,y,w,h);frame.style.setProperty('--r5-deck-w',w*100);frame.style.setProperty('--r5-deck-h',h*100);
    for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
    layer.append(well);
    if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}
@@ -64,9 +64,9 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
    shaft(wells[i]);
    const wind=node('r4-air');let [x,y,w,h]=wells[i];pos(wind,[x,y-.16,w,h+.16]);layer.append(wind);
    // Rotate existing raster fan faces where the room actually has fans.
-   const fans=[[[.283,.645,.084,.032],[.626,.645,.084,.032]],[],[[.032,.497,.101,.077],[.864,.497,.101,.077]],[[.05,.05,.15,.084],[.804,.05,.15,.084]]][i];
+   const fans=[[],[],[],[[.104,.067,.202,.10],[.707,.067,.202,.10]]][i];
    for(const r of fans){let fan=node('r4-bearing');pos(fan,r);crop(fan,...r);layer.append(fan);}
-   place(i===0?73.1:76.4);
+   place(100*(y+h));
  }else if(profile==='fd'){
    // Existing rectangular shaft and raster metal lift. The front rim is a fixed occluder.
    place(64.0);

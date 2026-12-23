@@ -140,3 +140,22 @@ body dialog[data-citta-uniforme] .cc-top{position:static!important}
 .vw-scena .vw-pane[data-motion=arrive] .vw-frame button.vw-cart{animation:r4-lift-from-depth 2.4s cubic-bezier(.28,.03,.32,1) both}
 .vw-scena .vw-pane[data-motion=turn] .vw-installed-gem{animation:wind-rotor 1.2s ease-in-out both}
 .vw-scena .vw-frame .vw-foil{top:52%}
+
+
+/* r5-contact: the final platform is the pre-existing floor plate, not a second disc.
+ * The darkened material is visible only while the matching hatch is moving. */
+.r4-well{box-shadow:inset 0 7px 12px #020508cc;background-blend-mode:multiply;background-color:#314956}
+[data-phase="2"]:not([data-motion="arrive"]) .r4-well,[data-phase="3"] .r4-well{visibility:hidden!important}
+.r4-delivery .r4-carrier{border:0!important;box-shadow:none!important;filter:none!important;clip-path:ellipse(49.8% 49.8%);border-radius:50%}
+.ig-frame,.vw-frame{container-type:size}
+.ig-scena .r4-delivery .r4-carrier,.vw-scena .r4-delivery .r4-carrier{width:calc(var(--r5-deck-w) * 1cqw);height:calc(var(--r5-deck-h) * 1cqh);bottom:0}
+.ig-pane:not([data-motion="arrive"]) .r4-carrier,.vw-pane:not([data-motion="arrive"]) .r4-carrier{visibility:hidden!important}
+
+
+.vw-scena .r4-well{background-color:#214d50;box-shadow:inset 0 7px 16px #0a1e267d}
+.vw-scena .r4-carrier~img{bottom:8%;height:92%}
+.vw-scena .vw-frame button.vw-cart{top:var(--r4-lip);width:39%;}
+.vw-scena .r4-air{background-size:120% 200%;opacity:.58}
+.vw-scena .vw-pane[data-motion=pack] .vw-foil{animation:r5-wind-packet .85s cubic-bezier(.15,.83,.3,1) both}
+.vw-scena .vw-frame .vw-foil{top:59%;}
+@keyframes r5-wind-packet{0%{top:70%;transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:59%;transform:translate(-50%,-50%) scale(1);opacity:1}}

@@ -44,7 +44,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  };
  const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
  const shaft=(r,carrier=true)=>{
-   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);
+   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);crop(well,x,y,w,h);frame.style.setProperty('--r5-deck-w',w*100);frame.style.setProperty('--r5-deck-h',h*100);
    for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
    layer.append(well);
    if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}

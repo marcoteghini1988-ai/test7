@@ -46,7 +46,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  };
  const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
  const shaft=(r,carrier=true)=>{
-   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);
+   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);crop(well,x,y,w,h);frame.style.setProperty('--r5-deck-w',w*100);frame.style.setProperty('--r5-deck-h',h*100);
    for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
    layer.append(well);
    if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}
@@ -77,7 +77,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
    // Unlatch the inner stone wheel to reveal a storage gallery. The crate is
    // already visible behind its shutters before advancing to the existing trolley/pedestal.
    const vaultRects=[[.273,.284,.454,.255],[.285,.306,.43,.242],[.275,.2735,.45,.253],[.275,.2585,.45,.253]];
-   const r=vaultRects[i],vault=node('r4-vault'),cavity=node('r4-cavity');pos(vault,r);pos(cavity,r);frame.append(cavity,vault);
+   const r=vaultRects[i],vault=node('r4-vault'),cavity=node('r4-cavity');pos(vault,r);pos(cavity,r);crop(cavity,.04,.68,.22,.23);frame.append(cavity,vault);
    for(const side of ['left','right']){let p=node('r4-vault-part '+side);crop(p,...r);vault.append(p);}
    frame.style.setProperty('--r4-source',([54.8,54.8,53.8,52.4][i])+'%');
    frame.style.setProperty('--r4-lip',([64.8,69.1,66.1,64.0][i])+'%');
