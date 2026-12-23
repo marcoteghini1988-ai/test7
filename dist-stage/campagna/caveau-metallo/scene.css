@@ -210,3 +210,41 @@
 @media(prefers-reduced-motion:reduce){
  .cv-scena .cv-pane[data-motion=arrive] .cv-frame{animation:none!important;--cv-hoist-rise:0}
 }
+
+/* Argano Caveau: le parti meccaniche sono ritagli della grafica approvata.
+   Lo stesso parametro continuo del baule aziona bobina e pulegge. */
+.cv-scena .cv-frame .cv-hoist-motion{
+ position:absolute;display:block;left:50%;top:17%;width:68%;aspect-ratio:1773/442;
+ transform:translateX(-50%);pointer-events:none;z-index:5;opacity:0;
+ transition:opacity .09s linear;overflow:hidden;
+ --cv-wind:calc(36.8 - var(--cv-hoist-rise));
+}
+.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-motion{opacity:1}
+.cv-scena .cv-hoist-motion .cv-drum-spin {
+ position:absolute;left:37.0%;top:30.3%;width:26.3%;height:43.1%;
+ background-size:100% 48%;background-repeat:repeat-y;
+ background-position:center calc(var(--cv-wind) * 5.02%);
+ border-radius:3% / 12%;overflow:hidden;
+}
+.cv-scena .cv-hoist-motion .cv-drum-spin::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(to bottom,#0d0906dd 0%,#08070680 13%,#0b090524 35%,transparent 49%,#08060544 70%,#070504bb 92%,#050403e0 100%);
+}
+.cv-scena .cv-hoist-motion .cv-pulley-spin{
+ position:absolute;top:31.0%;width:11.2%;aspect-ratio:1;
+ transform:translateX(-50%);
+ /* leave the original static bracket, centre pin and vertical cable intact */
+ clip-path:polygon(0 58%,39% 58%,44% 69%,44% 100%,56% 100%,56% 69%,61% 58%,100% 58%,100% 100%,0 100%);
+}
+.cv-scena .cv-hoist-motion .cv-pulley-left{left:14.05%}
+.cv-scena .cv-hoist-motion .cv-pulley-right{left:86.18%}
+.cv-scena .cv-hoist-motion .cv-pulley-spin img{
+ display:block;width:100%;height:100%;
+ transform:rotate(calc(var(--cv-wind) * 19.56521739deg));transform-origin:50% 50%;
+}
+.cv-scena .cv-hoist-motion .cv-pulley-right img{
+ transform:rotate(calc(var(--cv-wind) * -19.56521739deg));
+}
+@media(prefers-reduced-motion:reduce){
+ .cv-scena .cv-frame .cv-hoist-motion{display:none!important}
+}

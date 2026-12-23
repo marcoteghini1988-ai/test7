@@ -1,7 +1,7 @@
 (()=>{'use strict';
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),art=p=>new URL('art/'+p+'.webp',base).href;
-const preload=[];if(new URLSearchParams(location.search).get('c')==='metallo')for(const name of ['sala-1','sala-2','sala-3','sala-4','porta','frammento-comune','frammento-speciale','baule','baule-aperto','pozzo-montacarichi','argano-superiore','fune-acciaio','gancio-sollevamento']){const i=new Image();i.src=art(name);preload.push(i);}
+const preload=[];if(new URLSearchParams(location.search).get('c')==='metallo')for(const name of ['sala-1','sala-2','sala-3','sala-4','porta','frammento-comune','frammento-speciale','baule','baule-aperto','pozzo-montacarichi','argano-superiore','fune-acciaio','gancio-sollevamento','argano-fune-rotante','argano-puleggia-sinistra','argano-puleggia-destra']){const i=new Image();i.src=art(name);preload.push(i);}
 const K='eclissi.collaudo.metallo.caveau.v1', Key='eclissi.collaudo.metallo.frammento-quarto.v1',RK=K+'.ricevute',
 rooms=['Sala delle Piastre','Sala degli Ingranaggi','Sala della Manutenzione','Sala della Riserva'];
 const read=()=>{try{return JSON.parse(localStorage.getItem(K))||[0,0,0,0]}catch{return [0,0,0,0]}};
@@ -215,11 +215,17 @@ function open({onClose,eco,onUpdate}={}){
   el.style.setProperty('--cv-room-art','url('+art('sala-'+(i+1))+')');track.append(door);
   // Ceiling-mounted hoist: the load is hung on two independent steel lines.
   const motor=im('cv-hoist-motor',art('argano-superiore'));
+  const motorMotion=n('div','cv-hoist-motion');motorMotion.setAttribute('aria-hidden','true');
+  const drum=n('div','cv-drum-spin');drum.style.backgroundImage='url("'+art('argano-fune-rotante')+'")';
+  const pulleyLeft=n('div','cv-pulley-spin cv-pulley-left'),pulleyRight=n('div','cv-pulley-spin cv-pulley-right');
+  pulleyLeft.append(im('cv-pulley-wheel',art('argano-puleggia-sinistra')));
+  pulleyRight.append(im('cv-pulley-wheel',art('argano-puleggia-destra')));
+  motorMotion.append(drum,pulleyLeft,pulleyRight);
   const lineLeft=n('div','cv-hoist-line cv-hoist-left'),lineRight=n('div','cv-hoist-line cv-hoist-right');
   for(const line of [lineLeft,lineRight])line.style.backgroundImage='url("'+art('fune-acciaio')+'")';
   const hookLeft=im('cv-hoist-hook cv-hook-left',art('gancio-sollevamento')),hookRight=im('cv-hoist-hook cv-hook-right',art('gancio-sollevamento'));
   rider.append(cart,hookLeft,hookRight);liftWell.append(rider);
-  frame.append(photo,track,shaft,lineLeft,lineRight,liftWell,shaftFront,motor,seat,key,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+  frame.append(photo,track,shaft,lineLeft,lineRight,liftWell,shaftFront,motor,motorMotion,seat,key,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
  function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
