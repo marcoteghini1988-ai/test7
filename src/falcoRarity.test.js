@@ -24,7 +24,7 @@ test('Falco: victory grants only Common once, native boss remains Rare, existing
  const stars=Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(x=>x.order===g.order).map(x=>[x.id,1]));
  const result={mode:'campaign',encounterId:g.bossEncounterId,motherId:'R01',winner:'A'};
  assert.equal(nativeMotherRarity('R01'),'Rara');assert.equal(collectibleMotherMinimumRarity('R01'),'Comune');
- assert.equal(collectibleMotherMinimumRarity('R02'),'Rara');assert.equal(collectibleMotherMinimumRarity('E01'),'Epica');
+ assert.equal(collectibleMotherMinimumRarity('R02'),'Rara');assert.equal(nativeMotherRarity('E01'),'Epica');assert.equal(collectibleMotherMinimumRarity('E01'),'Comune');
  assert.equal((await claimApprovedGuardianVictory({...result,winner:'B'},stars,storage)).granted,false);
  assert.equal((await claimApprovedGuardianVictory(result,stars,storage)).granted,true);
  let collection=readShipCollection(storage); const card=collection.cards.find(x=>x.shipId==='R01');

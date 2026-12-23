@@ -13,7 +13,7 @@ export function approvedCryptView(inventory,collection,now=Date.now()){
  const records=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map((g,index)=>{
   const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=!!card;
   const state=village.cryptStations[g.element]||{restored:false,motherPlaced:false,job:null};
-  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:g.motherId==='R01'?card?.rarita:undefined}];
+  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:['R01','E01'].includes(g.motherId)?card?.rarita:undefined}];
  }));
  const progress=approvedCryptProgress(records);
  const restoredCount=Object.values(records).filter(station=>station.restored).length;

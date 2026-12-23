@@ -6,6 +6,7 @@ export function corvoWear(kind,id,rarity,hp,maxHp){
  if(hp<=0)return 1;
  return Number.isFinite(maxHp)&&maxHp>0?Math.min(.999999,Math.max(0,1-hp/maxHp)):0;
 }
+export function nefelarcaWear(kind,id,rarity,hp,maxHp){return id==='E01'?corvoWear(kind,'C03',rarity,hp,maxHp):null;}
 export function falcoWear(kind,id,rarity,hp,maxHp){return id==='R01'?corvoWear(kind,'C03',rarity,hp,maxHp):null;}
 const marks=`
 if(uWear>0.0){

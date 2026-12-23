@@ -413,7 +413,7 @@ export function gallery(canvas,ring,initial,fail,present){
    if(id==='N00'){model.rotation.x=.35;model.rotation.y=-.28}
    model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
    const box=new T.Box3().setFromObject(model,true),sz=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
-   const k=(ring?4.25:4)/Math.max(sz.x,sz.y,sz.z);
+   const k=(ring?4.25:4)/(id==='E01'?sz.x:Math.max(sz.x,sz.y,sz.z));
    model.scale.multiplyScalar(k);model.position.set(-center.x*k,(.88)-box.min.y*k,z-center.z*k);
    unit.bay.add(model);unit.model=model;unit.loading=false;dirty=true;
   },undefined,()=>{if(unit.modelKey===key){unit.error=true;unit.loading=false;dirty=true}});

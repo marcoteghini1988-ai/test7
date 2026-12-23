@@ -1,9 +1,14 @@
 // Prevent stale triangle indices from crossing revisions of fictional game art.
 // Candidate path verification is explicit; the original calibration remains
 // authoritative for all untouched authored game models.
-export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate,corvoCalibrations=null,falcoCalibrations=null){
+export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate,corvoCalibrations=null,falcoCalibrations=null,nefelarcaCalibrations=null){
  if(kind!=='mother'||!authored)return null;
  const key=id+'-'+rarity;
+ if(id==='E01'&&nefelarcaCalibrations){
+  if(artAssetPath?.endsWith('/nefelarca-to3d/'+key+'.glb'))return nefelarcaCalibrations[key]||null;
+  if(artAssetPath?.endsWith('/mother-art-compact/'+key+'.glb'))return calibrations[key]||null;
+  return null;
+ }
  if(id==='R01'&&falcoCalibrations){
   if(artAssetPath?.endsWith('/falco-to3d/'+key+'.glb'))return falcoCalibrations[key]||null;
   if(artAssetPath?.endsWith('/mother-art-compact/'+key+'.glb'))return calibrations[key]||null;

@@ -96,7 +96,7 @@ export default function CryptStationViewport({index,portalVisible,stations,colle
     prepareMachineSurface(model,url);
     model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update();});
     const box=new T.Box3().setFromObject(model,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
-    const scale=4.1/Math.max(size.x,size.y,size.z);model.scale.multiplyScalar(scale);
+    const scale=4.1/(url.includes('/nefelarca-to3d/')?size.x:Math.max(size.x,size.y,size.z));model.scale.multiplyScalar(scale);
     model.position.set(-center.x*scale,1.14-box.min.y*scale,-center.z*scale);
     model.traverse(o=>{if(o.isMesh)o.userData.mother=true;});gallery.add(model);displayedMother=model;
     dirty=true;canvas.dataset.motherReady='true';
