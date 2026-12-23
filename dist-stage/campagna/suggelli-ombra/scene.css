@@ -70,3 +70,11 @@
 
 .os-scena:has(.cc-native-pack) .os-foil{visibility:hidden}
 .os-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
+
+/* R3: ruote in asse con le rotaie */
+.os-frame button.os-cart {width:67%;aspect-ratio:880/716;}
+.os-frame .os-cart::before{left:10%;right:10%;bottom:0;height:5%;opacity:.65}
+/* The R2 rail approach already projects the chassis to the visible rail gauge. */
+.os-pane[data-motion=open] .os-cart-open {animation:os-lid-r3 .38s ease both;}
+@keyframes os-lid-r3{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.os-pane[data-motion=open] .os-cart-open{animation:none!important}}

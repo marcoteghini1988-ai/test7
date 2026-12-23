@@ -98,7 +98,7 @@ function open(params={}){
  const ownFragment=i=>i===2?hasFragment():wallet.commonFragments()>0;
  const hasFragment=()=>{if(preview)return true;try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}};
  const rewardClaimed=spec=>preview?mockClaims.has(spec.id):spec.index===1?eco.market.prismiLuceClaimed('destra'):
-   spec.index===-1?eco.market.prismiLuceClaimed('sinistra')&&ledger()?.claimed?.(spec.id)===true:
+   spec.index===-1?ledger()?.claimed?.(spec.id)===true:
    ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
   !ownFragment(spec.index)?'Serve un frammento di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
@@ -235,7 +235,7 @@ function open(params={}){
     if(spec.index===2&&!ledger()?.claimed?.(spec.id))return {ok:false,reason:'legendary_pending'};
     const result=await ledger()?.claim(spec.id);
     if(!result?.ok)return {ok:false};
-    if(spec.index===-1){const credit=eco.market.creditLucePrismi('sinistra');if(!credit?.ok)return{ok:false};onUpdate?.();return {...result,already:result.already&&credit.already,received:{...result.received,central:100}};}
+    if(spec.index===-1){onUpdate?.();return result;}
     return result;
    }catch{return{ok:false};}
    finally{receiving=false;delete el.dataset.lucePremio;}

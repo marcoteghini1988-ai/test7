@@ -20,13 +20,13 @@ window.ConchigliaPremi=Object.freeze({async open(i,eco){
   return {ok:true,cards:[...ordinary,trailing],already:result.already===true,note:'Idrante: carta esclusiva del baule, accreditata una sola volta.'};
  }
  if(i!==2&&i!==3)return {ok:false};
- const result=eco?.market?.creditAcquaCamera(i===2?'carico':'chiusa');
- if(!result?.ok)return result??{ok:false};
  if(i===2){
   const wallet=await window.frameElement?.conchigliaWallet?.claimCarico();
   if(!wallet?.ok)return {ok:false,reason:'portafoglio'};
-  return {...result,repairs:wallet.repairs,normal:wallet.normal,note:result.credit<result.nominalCredits?'Il deposito Acqua ha raggiunto la capienza.':'Premi accreditati nel collaudo.'};
+  return {...wallet,credit:0,energy:0,note:wallet.already?'Premio già ritirato.':'Premi accreditati nel collaudo.'};
  }
+ const result=eco?.market?.creditAcquaCamera('chiusa');
+ if(!result?.ok)return result??{ok:false};
  return {...result,note:result.credit<30||result.energy<30?'Sono state accreditate le risorse che entrano nei depositi disponibili.':'Risorse accreditate nei depositi della Centrale Acqua.'};
 }});
 })();

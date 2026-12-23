@@ -1,0 +1,218 @@
+(()=>{'use strict';
+if(window.__eclissiStageStorage!==true)return;
+const base=new URL('./',document.currentScript.src),art=p=>new URL('art/'+p+'.webp',base).href;
+const preload=[];if(new URLSearchParams(location.search).get('c')==='metallo')for(const name of ['sala-1','sala-2','sala-3','sala-4','porta','frammento-comune','frammento-speciale','baule','baule-aperto']){const i=new Image();i.src=art(name);preload.push(i);}
+const K='eclissi.collaudo.metallo.caveau.v1', Key='eclissi.collaudo.metallo.frammento-quarto.v1',RK=K+'.ricevute',
+rooms=['Sala delle Piastre','Sala degli Ingranaggi','Sala della Manutenzione','Sala della Riserva'];
+const read=()=>{try{return JSON.parse(localStorage.getItem(K))||[0,0,0,0]}catch{return [0,0,0,0]}};
+const write=a=>localStorage.setItem(K,JSON.stringify(a));
+const n=(t,c,v)=>{const a=document.createElement(t);if(c)a.className=c;if(v)a.textContent=v;return a;};
+const b=(c,label,v)=>{const a=n('button',c,v);a.type='button';a.setAttribute('aria-label',label);return a;};
+const im=(c,src)=>Object.assign(n('img',c),{src,alt:'',decoding:'async',draggable:false});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let session=false, ac;
+const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
+function sound(action){
+ try{
+  if(localStorage.getItem('eclissi_muted_sfx')==='true')return;
+  ac??=new AudioContext();void ac.resume().catch(()=>{});
+  const t=ac.currentTime;
+  const gain=ac.createGain();gain.connect(ac.destination);
+  if(action==='porta'){
+   const buffer=ac.createBuffer(1,ac.sampleRate*1.1,ac.sampleRate);const arr=buffer.getChannelData(0);let q=0;
+   for(let i=0;i<arr.length;i++){q=q*.88+.12*(Math.random()*2-1);arr[i]=q;}
+   const source=ac.createBufferSource(),bp=ac.createBiquadFilter();source.buffer=buffer;bp.type='bandpass';bp.frequency.value=740;source.connect(bp).connect(gain);
+   gain.gain.setValueAtTime(.02,t);gain.gain.linearRampToValueAtTime(.19,t+.3);gain.gain.exponentialRampToValueAtTime(.001,t+1.1);source.start();return;
+  }
+  for(const [j,hz] of (action==='apre'?[330,475,630]:[700,1040]).entries()){
+   const osc=ac.createOscillator(), envelope=ac.createGain();const start=t+j*.053;
+   osc.type='triangle';osc.frequency.setValueAtTime(hz,start);osc.frequency.exponentialRampToValueAtTime(hz*.65,start+.19);
+   envelope.gain.setValueAtTime(.064,start);envelope.gain.exponentialRampToValueAtTime(.001,start+.21);osc.connect(envelope).connect(gain);osc.start(start);osc.stop(start+.22);
+  }
+  gain.gain.value=.45;
+ }catch{}
+}
+
+function open({onClose,eco,onUpdate}={}){
+ if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
+ // The card rewards are reversible previews pending the user's card choices.
+ const packPreviewOnly=true, originalPhases=[st[0],st[1]];
+ const save=()=>{const durable=[...st];durable[0]=originalPhases[0];durable[1]=originalPhases[1];write(durable);};
+ let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
+ delete receipts[0];delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];delete durable[0];delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
+ const d=n('dialog','cc-scena cv-scena');d.id='caveau-delle-leghe';d.setAttribute('aria-label','Caveau delle Leghe');
+ const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
+ const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Caveau delle Leghe'),subtitle);
+ const nav=n('nav','cc-nav'),overlay=n('section','cc-overlay');overlay.hidden=true;
+ const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
+ // Collaudo only: a temporary special fragment permits all pack interactions.
+ // Nothing is granted to the wallet and the real Custode fragment is unchanged.
+ const previewKey=()=>!['trovato','usato'].includes(localStorage.getItem(Key));const showPreview=()=>previewKey();
+ const reward=async i=>{
+  if(i===1){
+   const p=frameElement?.caveauWallet?.previewPack?.();
+   if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};
+   return {...p,note:'Anteprima: leggendaria da confermare. Nessuna carta accreditata.'};
+  }
+  if(i===0){
+   const p=frameElement?.caveauWallet?.previewSingle?.();
+   return p?.ok?{...p,note:'Carta in anteprima. Nessun accredito.'}:{ok:false,reason:'catalogo'};
+  }
+  if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.caveauWallet?.claimCarico?.();}finally{delete d.dataset.riscossione;}return w?.ok?{...w,credit:0,energy:0}:w||{ok:false};}
+  const r=eco?.market?.creditMetalloCaveau('riserva');return r||{ok:false};
+ };
+ function refresh(){d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=2;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.seat.setAttribute('aria-label',st[i]===1?'Ruota la serratura':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
+  }
+  [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
+  say(st[index]===0?(index===1?(showPreview()?'Trascina il frammento speciale di prova nella serratura.':'Trascina il frammento speciale Metallo nella serratura.'):'Trascina il frammento Metallo nella serratura.') :st[index]===1?'Tocca la serratura per farla ruotare.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+ }
+ function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
+ function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();armed=false;sound('incastra');refresh();}
+ function turn(i){if(i!==index||busy||st[i]!==1)return;busy=true;const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:1800)},reduced.matches?30:850);}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo della serratura.')}};seat.onclick=()=>{if(st[i]===1)turn(i);else if(armed)insert(i)};}
+ const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
+ // The exact receipt presentation of Camera dei Quattro Riflessi: real
+ // collectibles eject in the room and the single card is already face up.
+ function receipt(result,at){
+  if(result.cards?.length){nativeCards(result,at);return;}
+  nativeResources(result,at);
+ }
+ // Native seven-card opening from Fulmine / Luce, including the actual
+ // fold, draggable seal, tray motion, and native face-flip animation.
+ const packet=()=>frameElement?.caveauWallet?.packetArt?.()||new URL('art/pacchetto.svg',base).href;
+ const create=n, makeButton=b, label=(el,v)=>{el.setAttribute('aria-label',v);return el;};
+ const publicArt=p=>new URL('../../assets/'+p,base).href;
+ let packHost=null,packInspect=null;
+ function closePackInspect(){
+   if(!packInspect)return;const {panel,source}=packInspect;panel.remove();packInspect=null;source.focus({preventScroll:true});
+ }
+ function removePack(){closePackInspect();packHost?.remove();packHost=null;}
+ function nativeHost(){
+   removePack();overlay.hidden=true;overlay.replaceChildren();const host=n('section','f1-room cc-native-pack');host.setAttribute('open','');d.append(host);packHost=host;return host;
+ }
+ function nativeDone(cls,txt,fn){const ctl=b('jade-key '+cls,txt,txt);ctl.onclick=fn;return ctl;}
+ function nativeResources(result,at){
+   const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';
+   const display=label(create('section','f1-resources'), 'Premi del baule');
+   display.style.setProperty('--x','50%');display.style.setProperty('--y','49%');display.style.setProperty('--w','78%');
+   const stack=create('ul','f1-loot');stack.dataset.count=String([result.credit,result.energy,result.repairs,result.normal].filter(Boolean).length);
+   const labels=[['Crediti Metallo',result.credit,'central'],['Energia Metallo',result.energy,'resource'],['Riparazioni',result.repairs,'repair'],['Crediti normali',result.normal,'normal']];
+   for(const [i,[name,n,kind]] of labels.entries()){
+    if(!n)continue;
+    const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
+    li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
+    if(kind==='resource'||kind==='central'){
+      const module=kind==='central'?'crediti':'energia';
+      const plate=im('f1-loot-icon cv-metal-module',art('modulo-'+module+'-metallo'));
+      // If the local raster plate is not yet available use the native metallic element glyph, never an Acqua droplet.
+      const native=()=>{figure.innerHTML=kind==='central'?'<svg aria-hidden="true" viewBox="0 0 64 64"><path d="M3 21L17 7H60L47 21ZM3 25H45V53H3ZM49 25L62 12V40L49 53Z" fill="#c7d5e0" stroke="#484f54" stroke-width="1.5"/></svg>':'<svg aria-hidden="true" viewBox="0 0 64 64"><path d="M36 3 12 33H29L25 61 51 29H33Z" fill="#e1be73" stroke="#6b4c29" stroke-width="2"/></svg>';};
+      plate.addEventListener('error',native,{once:true});figure.append(plate);
+    }
+    if(kind==='repair'){
+     // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
+     figure.innerHTML='<svg viewBox="-16 -13 26 26" aria-hidden="true"><defs><linearGradient id="f1-filo-metal" x2=".95" y2=".7"><stop stop-color="#835735"/><stop offset=".23" stop-color="#f8dda0"/><stop offset=".49" stop-color="#b48149"/><stop offset=".7" stop-color="#fff0b0"/><stop offset="1" stop-color="#795031"/></linearGradient><linearGradient id="f1-filo-glass" x2=".2" y2="1"><stop stop-color="#b5ecda"/><stop offset=".42" stop-color="#529f94"/><stop offset=".68" stop-color="#24686a"/><stop offset="1" stop-color="#123335"/></linearGradient></defs><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-5-3v-3z" fill="url(#f1-filo-metal)" stroke="#cead74" stroke-width=".55"/><path d="M-12-5v7m17-7v7M-9 10h11" fill="none" stroke="#553c29" stroke-width=".85"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="url(#f1-filo-glass)" stroke="#c9dbac" stroke-width=".66"/><path d="M-4-7v13m-4-8 4-2 4 2m-7 4 3 2 3-2" stroke="#daf6d5" stroke-width=".45" opacity=".72" fill="none"/></svg>';
+    }
+    // Exact normal credit ResourceGlyph from the official Helios wallet.
+    if(kind==='normal')figure.innerHTML='<svg aria-hidden="true" viewBox="0 0 26 26"><path d="m3 12 4-6 12-2 5 4-3 8-13 3-5-3z" fill="#926635"/><path d="m3 11 4-6 12-2 5 4-4 7-12 3z" fill="#e8bf71"/><path d="m7 10 2-3 9-2 3 2-2 4-10 3z" fill="#70522e"/><path d="m17 7-5 1-2 3 5-1" fill="none" stroke="#ffe3a1" stroke-width="1.7"/><path d="m7 18 13-3 3-5" fill="none" stroke="#f8d796"/></svg>';
+    value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
+   }
+   const note=create('p','f1-receipt-note');note.textContent=result.already?'Già riscattati':'Premi ricevuti';
+   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>nativeResources({...result,already:true},at)),nativeDone('f1-done','Fatto',hide));
+   display.append(stack,note);if(result.note&&(result.credit<result.nominalCredits||result.energy<result.nominalEnergy))display.append(create('p','cc-native-note',result.note));display.append(footer);host.append(display);footer.lastChild.focus({preventScroll:true});
+ }
+ function currentFace(cls,id,path){
+   const el=create('span',cls+' cv-native-face');
+   if(id&&frameElement?.caveauWallet?.mountFace?.(el,id,path))return el;
+   return im(cls,path);
+ }
+ function nativeCards(result,at=1){
+   const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
+   const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Metallo del pacchetto');
+   const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
+   caption.textContent=single?'Carta del baule':(packPreviewOnly?'Pacchetto in anteprima':'Pacchetto Metallo');let count=single?1:0;
+   const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
+   updateGuide();
+   for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
+     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);card.style.setProperty('--stamp',i);if(single)card.disabled=true;
+     const front=reserved?create('div','f1-card-front cc-native-reserved','Posto leggendario riservato'):currentFace('f1-card-front',id,path);
+     const back=im('f1-card-back',publicArt('deck-backs/neutral_starter.png'));if(!reserved)front.fetchPriority='high';back.fetchPriority='high';
+     const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
+     front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
+     card.append(back,front,words);
+     card.addEventListener('click',()=>{
+       if(card.dataset.girata==='true'){
+         if(reserved)return;
+         closePackInspect();
+         const panel=label(create('section','f1-inspect'),'Esamina · '+name),full=currentFace('f1-inspect-card',id,path);full.alt=name+' · '+rarity;
+         const done=nativeDone('f1-done','Fatto',closePackInspect);
+         panel.addEventListener('click',e=>{if(e.target===panel)closePackInspect();});
+         panel.append(full,done);host.append(panel);packInspect={panel,source:card};done.focus({preventScroll:true});return;
+       }
+       card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);words.hidden=false;count++;updateGuide();sound('incastra');
+     });
+     grid.append(card);
+   }
+   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards(result,at);else openPack();}),nativeDone('f1-done','Fatto',hide));
+   display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
+ }
+ function openPack(){
+   if(mode||busy||st[1]<2)return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Metallo');box.dataset.stage='sealed';
+   box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
+   const pack=create('div','slipcase'),skin=im('foil',packet()),tray=create('div','inner-tray'),hint=create('footer');
+   tray.append(create('span','case-back'));pack.append(tray,skin);box.append(pack,hint);host.append(box);
+   const cancel=nativeDone('cc-native-cancel','Chiudi',hide);host.append(cancel);
+    function control(seal,finish){
+     const labelText=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';
+     hint.textContent=labelText+'. Puoi anche toccarlo.';
+     const button=makeButton(seal?'seal-pull':'tray-pull',labelText);
+     const mark=create('span',seal?'sticker':'');mark.setAttribute('aria-hidden','true');
+     if(seal)mark.append(create('i'));else mark.textContent='↓';
+     button.append(mark);
+     let drag=null,done=false,noClickUntil=0;
+     const complete=()=>{if(done)return;done=true;finish();};
+     button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag)return;
+      button.setPointerCapture(e.pointerId);pack.dataset.grab='true';
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?Math.min(83,Math.max(52,button.parentElement.offsetWidth*1.40)):Math.min(112,Math.max(64,pack.getBoundingClientRect().height*.48))};});
+     function move(e){if(!drag||e.pointerId!==drag.id)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y,len=seal?dx:dy,cross=Math.abs(seal?dy:dx);
+      if(!drag.axis&&Math.max(Math.abs(len),cross)>7)drag.axis=Math.abs(len)>cross?'along':'across';
+      drag.p=drag.axis==='along'?Math.min(1,Math.max(0,len/Math.max(1,drag.travel))):0;
+      pack.style.setProperty('--pull',drag.p);}
+     function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e);
+      const {p,x,y}=drag;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
+      if(!cancel&&p>=.66)complete();else if(cancel||Math.hypot(e.clientX-x,e.clientY-y)>10)noClickUntil=performance.now()+360;}
+     button.addEventListener('pointermove',move);button.addEventListener('pointerup',e=>end(e,false));
+     for(const type of ['pointercancel','lostpointercapture'])button.addEventListener(type,e=>end(e,true));
+     button.addEventListener('keydown',e=>{if(e.key===(seal?'ArrowRight':'ArrowDown')){e.preventDefault();if(!e.repeat)complete();}});
+     button.addEventListener('click',e=>{if(!drag&&(e.detail===0||performance.now()>=noClickUntil))complete();});return button;
+    }
+
+    const tamper=create('div','tamper');
+    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';sound('incastra');
+      const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
+       setTimeout(async()=>{if(dead||packHost!==host)return;
+        let r;try{r=receipts[1]||await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
+        if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
+        remember(1,r);st[1]=3;save();refresh();nativeCards(r);
+       },reduced.matches?30:450);
+      });
+      tray.append(pull);pull.focus({preventScroll:true});
+    });
+    tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
+ }
+
+ async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Fonderia per ricevere 30+30.':'Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
+ for(let i=0;i<4;i++){const el=n('div','cc-pane cv-pane'),frame=n('div','cv-frame'),photo=im('cv-photo',art('sala-'+(i+1))),door=im('cv-door',art('porta')),track=n('div','cv-door-track'),seat=b('cv-seat','Inserisci il frammento'),key=b('cv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('cv-cart','Apri il baule'),foil=b('cv-foil','Apri il pacchetto');
+  seat.append(n('span','cv-socket '+(i===1?'special':'common')),im('cv-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('cv-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('cv-cart-img',art('baule')),im('cv-cart-open',art('baule-aperto')));foil.append(im('cv-pack',packet()));
+  el.style.setProperty('--cv-room-art','url('+art('sala-'+(i+1))+')');track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+ d.append(world,hdr,status,nav,overlay);document.body.append(d);
+ world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
+ function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close()};
+ try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update()}}catch{}
+ d.showModal();refresh();exit.focus({preventScroll:true});return true;
+}
+window.MetalloCaveau=Object.freeze({open});})();

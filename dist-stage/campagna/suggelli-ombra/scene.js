@@ -58,8 +58,8 @@ function open({onClose,eco,onUpdate}={}){
    return {ok:true,cards:r.cards,already:r.already,note:r.already?'Pacchetto già riscattato.':'Sette carte accreditate.'};
   }
   if(i===0){const r=await frameElement?.suggelliWallet?.claimSingle();return {ok:true,cards:[ordinary[3]],note:r?.ok?'Carta accreditata.'+(frameElement?.suggelliWallet?.canFace?.(ordinary[3].id)?'':' Anteprima illustrazione ufficiale.'):'Anteprima illustrazione carta rara Ombra. Nessun accredito.'};}
-  const r=eco?.market?.creditOmbraSuggelli(i===2?'carico':'riserva');if(!r?.ok)return r||{ok:false};
-  if(i===2){d.dataset.riscossione='true';const w=await frameElement?.suggelliWallet?.claimCarico();delete d.dataset.riscossione;if(!w?.ok)return{...r,normal:0,repairs:0,note:'Risorse Ombra accreditate; bonus portafoglio non disponibile.'};return {...r,normal:w.normal,repairs:w.repairs};}return r;
+  if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.suggelliWallet?.claimCarico();}finally{delete d.dataset.riscossione;}if(!w?.ok)return w||{ok:false,reason:'portafoglio'};return {...w,credit:0,energy:0,note:w.already?'Premio già ritirato.':'Premi accreditati nel collaudo.'};}
+  const r=eco?.market?.creditOmbraSuggelli('riserva');return r||{ok:false};
  };
  function refresh(){d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
   s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=2;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;

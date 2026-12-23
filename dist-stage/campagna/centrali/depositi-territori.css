@@ -112,3 +112,73 @@
  .cdt-room[data-city=ombra] .cdt-paint{object-fit:fill}
  .cdt-shadow-register{width:100cqw;height:100cqh}
 }
+
+/* Metallo R1: individual real crucible/induction chamber window motion, not a moving scene. */
+.cdt-room[data-city=metallo] .cdt-rack{display:none!important}
+.cdt-foundry-register{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,66.6667cqh);height:max(100cqh,150cqw);pointer-events:none}
+.cdt-foundry-cell,.cdt-foundry-cell span{position:absolute;inset:0;pointer-events:none}
+.cdt-foundry-cell{background:#12100bec;opacity:.7;transition:opacity .55s;overflow:hidden}
+.cdt-foundry-cell[data-alimenta]{opacity:1;background:transparent}
+.cdt-foundry-cell[data-spento]{opacity:.85}
+.cdt-foundry-cell span{opacity:0}
+.cdt-foundry-cell[data-alimenta]:not([data-spento]) .cdt-foundry-melt{
+ opacity:.87;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 62%,#ffc26a9e,transparent 58%),linear-gradient(180deg,transparent 41%,#ffd1a270 64%,#dd711970 74%,transparent 84%);
+ transform:translateY(calc((1 - var(--cdt-fill,0)) * 8%));
+ animation:cdt-foundry-charge 2.8s ease-in-out var(--cdt-offset) infinite alternate;
+}
+.cdt-foundry-cell[data-alimenta]:not([data-spento]) .cdt-foundry-pulse{
+ opacity:.45;mix-blend-mode:screen;background:linear-gradient(175deg,transparent 0 42%,#ffe8be8f 48%,transparent 57%);
+ animation:cdt-foundry-stream 3.7s ease-in-out var(--cdt-offset) infinite;
+}
+.cdt-room[data-city=metallo] [data-view=energia] .cdt-foundry-melt{background:repeating-linear-gradient(175deg,transparent 0 4%,#ffe1a143 5%,transparent 7%),radial-gradient(ellipse at 50% 55%,#ffd5a1b0,transparent 58%);animation-duration:1.55s}
+.cdt-room[data-city=metallo] [data-view=energia] .cdt-foundry-pulse{background:linear-gradient(105deg,transparent 0 42%,#ffe8be8f 48%,transparent 57%);animation-duration:2.1s}
+.cdt-foundry-cell[data-innesto]{background:#e2a53a82;animation:cdt-foundry-install 1.25s ease-in-out infinite alternate}
+.cdt-room[data-city=metallo] .cdt-console{background:radial-gradient(ellipse closest-side,#15120eed,#15120ed9 52%,#15120e70 78%,transparent 100%);gap:4px;padding-inline:8px}
+.cdt-room[data-city=metallo] .cdt-console .jade-key.cgc-button{border-radius:999px;padding:.43rem .95rem;font-weight:750}
+.cdt-room[data-city=metallo] .cdt-console [hidden]{display:none!important}
+@keyframes cdt-foundry-charge{from{filter:brightness(.7);opacity:.28}to{filter:brightness(1.35);opacity:.85}}
+@keyframes cdt-foundry-stream{0%,100%{transform:translateY(-9%);opacity:.05}40%{opacity:.42}70%{transform:translateY(12%);opacity:.03}}
+@keyframes cdt-foundry-install{from{opacity:.43}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){.cdt-foundry-cell,.cdt-foundry-cell span{animation:none!important;transition:none}}
+@container(max-aspect-ratio:3/5){.cdt-room[data-city=metallo] .cdt-paint{object-fit:fill}.cdt-foundry-register{width:100cqw;height:100cqh}}
+
+/* Native levels are physically visible in the actual registered inspection windows. */
+.cdt-room:is([data-city=ghiaccio],[data-city=vento],[data-city=gravita],[data-city=fuoco],[data-city=terra]) .cdt-rack{display:none!important}
+.cdt-room[data-city=ghiaccio]{--cdt-glow:#a4e8ff9c;--cdt-deep:#3eaff178;--cdt-flare:#d9faffae;--cdt-dark:#071e2ae2;--cdt-console-dark:#101d28;--cdt-cycle:3.4s;--cdt-flow:4.7s}
+.cdt-room[data-city=vento]{--cdt-glow:#b8ffe6a0;--cdt-deep:#43bfae77;--cdt-flare:#e6fff6a4;--cdt-dark:#10272ee2;--cdt-console-dark:#142820;--cdt-cycle:2.7s;--cdt-flow:2.5s}
+.cdt-room[data-city=gravita]{--cdt-glow:#b587ffb8;--cdt-deep:#6d41bda6;--cdt-flare:#e4caffb0;--cdt-dark:#1b102de5;--cdt-console-dark:#251b35;--cdt-cycle:4.7s;--cdt-flow:6.7s}
+.cdt-room[data-city=fuoco]{--cdt-glow:#ff9f3db8;--cdt-deep:#ec3f178e;--cdt-flare:#ffeed0b8;--cdt-dark:#261008ee;--cdt-console-dark:#2a1b10;--cdt-cycle:1.75s;--cdt-flow:2.8s}
+.cdt-room[data-city=terra]{--cdt-glow:#ffd878b1;--cdt-deep:#628e3180;--cdt-flare:#e5efb9a2;--cdt-dark:#28231ae5;--cdt-console-dark:#27261a;--cdt-cycle:4.8s;--cdt-flow:5.7s}
+.cdt-element-register{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,66.6667cqh);height:max(100cqh,150cqw);pointer-events:none;isolation:isolate}
+.cdt-element-cell,.cdt-element-cell span,.cdt-element-rotor,.cdt-element-material{position:absolute;inset:0;pointer-events:none}
+.cdt-element-cell{background:var(--cdt-dark);opacity:.72;transition:opacity .55s;overflow:hidden}
+.cdt-element-cell[data-alimenta]{opacity:1;background:transparent}
+.cdt-element-cell[data-spento]{opacity:.85}
+.cdt-element-cell span,.cdt-element-rotor,.cdt-element-material{opacity:0}
+.cdt-element-cell[data-alimenta]:not([data-spento]) .cdt-element-charge{opacity:.57;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 56%,var(--cdt-glow),transparent 61%),linear-gradient(180deg,transparent 38%,var(--cdt-glow) 63%,var(--cdt-deep) 77%,transparent 86%);transform:translateY(calc((1 - var(--cdt-fill,0)) * 6%));animation:cdt-element-charge var(--cdt-cycle) ease-in-out var(--cdt-offset) infinite alternate}
+.cdt-element-cell[data-alimenta]:not([data-spento]) .cdt-element-pulse{opacity:.38;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 40%,var(--cdt-flare) 49%,transparent 57%);animation:cdt-element-stream var(--cdt-flow) ease-in-out var(--cdt-offset) infinite}
+.cdt-room[data-city=ghiaccio] [data-view=energia] .cdt-element-charge{background:radial-gradient(ellipse at 50% 45%,var(--cdt-flare),transparent 60%),repeating-linear-gradient(175deg,transparent 0 4%,var(--cdt-glow) 5%,transparent 7%);animation-duration:3.7s}
+.cdt-room[data-city=gravita] [data-view=energia] .cdt-element-charge{background:radial-gradient(ellipse at 50% 52%,transparent 12%,var(--cdt-flare) 22%,var(--cdt-glow) 27%,var(--cdt-deep) 31%,transparent 55%);animation:cdt-element-gravity 5.2s ease-in-out var(--cdt-offset) infinite}
+.cdt-room[data-city=fuoco] [data-view=energia] .cdt-element-charge{background:repeating-linear-gradient(175deg,transparent 0 4%,#ffe1a143 5%,transparent 7%),radial-gradient(ellipse at 50% 55%,#ffd5a1b0,transparent 58%);animation-duration:1.55s}
+.cdt-room[data-city=terra] [data-view=energia] .cdt-element-charge{background:repeating-linear-gradient(175deg,transparent 0 5%,#a7d95a6b 6%,transparent 8%),radial-gradient(ellipse at 50% 58%,#dfb65baa,transparent 62%);animation-duration:3.8s}
+/* The wind rotor is a registered crop of the original photographed turbine, not a shape substitute. */
+.cdt-element-rotor,.cdt-element-material{width:100%;height:100%;object-fit:fill}
+.cdt-element-cell[data-alimenta]:not([data-spento]) .cdt-element-material{opacity:.94;animation:cdt-element-material var(--cdt-cycle) ease-in-out var(--cdt-offset) infinite alternate;}
+.cdt-room[data-city=fuoco] .cdt-element-material{animation-duration:1.75s}
+.cdt-room[data-city=gravita] .cdt-element-material{animation-duration:5.2s}
+.cdt-room[data-city=vento] .cdt-element-cell[data-rotor=true][data-alimenta]:not([data-spento]) .cdt-element-rotor{opacity:1;animation:cdt-element-rotate 5s linear infinite}
+.cdt-room[data-city=vento] .cdt-element-cell[data-rotor=true] .cdt-element-charge{opacity:.24}
+.cdt-element-cell[data-innesto]{background:var(--cdt-glow);animation:cdt-element-install 1.3s ease-in-out infinite alternate}
+.cdt-room[data-phase=pieno] [data-view] .cdt-element-cell[data-alimenta] .cdt-element-charge{opacity:.35;animation-play-state:paused}
+.cdt-room[data-chamber=crediti] [data-view=energia] .cdt-element-cell *, .cdt-room[data-chamber=energia] [data-view=crediti] .cdt-element-cell *{animation-play-state:paused!important}
+.cdt-room:is([data-city=ghiaccio],[data-city=vento],[data-city=gravita],[data-city=fuoco],[data-city=terra]) .cdt-console{background:radial-gradient(ellipse closest-side,var(--cdt-console-dark) 28%,transparent 100%);gap:4px;padding-inline:8px}
+.cdt-room:is([data-city=ghiaccio],[data-city=vento],[data-city=gravita],[data-city=fuoco],[data-city=terra]) .cdt-console .jade-key.cgc-button{border-radius:999px;padding:.43rem .95rem;font-weight:750}
+.cdt-room:is([data-city=ghiaccio],[data-city=vento],[data-city=gravita],[data-city=fuoco],[data-city=terra]) .cdt-console [hidden]{display:none!important}
+@keyframes cdt-element-charge{from{filter:brightness(.7);opacity:.28}to{filter:brightness(1.35);opacity:.75}}
+@keyframes cdt-element-stream{0%,100%{transform:translateY(-9%);opacity:.05}40%{opacity:.42}70%{transform:translateY(12%);opacity:.03}}
+@keyframes cdt-element-install{from{opacity:.43}to{opacity:.94}}
+@keyframes cdt-element-gravity{0%,100%{opacity:.16;filter:brightness(.85)}50%{opacity:.77;filter:brightness(1.2)}}
+@keyframes cdt-element-rotate{to{transform:rotate(360deg)}}
+@keyframes cdt-element-material{0%{transform:scale(1.006) translateY(-.05%);filter:brightness(.91)}100%{transform:scale(1.016) translateY(.1%);filter:brightness(1.11)}}
+@media(prefers-reduced-motion:reduce){.cdt-element-cell,.cdt-element-cell span,.cdt-element-rotor,.cdt-element-material{animation:none!important;transition:none}}
+@container(max-aspect-ratio:3/5){.cdt-element-paint{object-fit:fill}.cdt-element-register{width:100cqw;height:100cqh}}

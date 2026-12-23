@@ -8,7 +8,9 @@ const panorami={
  acqua:{image:'acqua-ambulacro.webp',doors:[[.09,.508,.102,.168],[.50,.457,.128,.168],[.909,.507,.103,.168]]}
 };
 const illustrated={"terra":{"image":"terra-ambulacro.webp","doors":[[0.1,0.41550000000000004,0.114,0.231],[0.443,0.42650000000000005,0.114,0.217],[0.7885,0.41550000000000004,0.113,0.231]],"seats":[0.246,0.511,0.085,0.121],"rail":[0.535,0.349,0.1,0.039],"track":[0.118,0.846,0.16,0.125],"landscape":[0.3,0.02,0.37,0.277],"intro":"terra-soglia.webp"},"vento":{"image":"vento-ambulacro.webp","doors":[[0.0835,0.34850000000000003,0.145,0.341],[0.4255,0.37450000000000006,0.147,0.315],[0.7685,0.35450000000000004,0.147,0.339]],"seats":[0.236,0.345,0.162,0.342],"rail":[0.589,0.342,0.148,0.029],"track":[0.696,0.859,0.16,0.125],"landscape":[0,0.03,0.45,0.29],"intro":"vento-soglia.webp"},"ghiaccio":{"image":"ghiaccio-ambulacro.webp","doors":[[0.0695,0.42700000000000005,0.113,0.248],[0.49700000000000005,0.44900000000000007,0.112,0.214],[0.8165,0.41800000000000004,0.117,0.248]],"seats":[0.263,0.548,0.105,0.107],"rail":[0.36,0.462,0.045,0.036],"track":[0.685,0.851,0.14,0.12],"landscape":[0.525,0.022,0.28,0.33],"intro":"ghiaccio-soglia.webp"},"fuoco":{"image":"fuoco-ambulacro.webp","doors":[[0.06350000000000001,0.272,0.151,0.426],[0.429,0.2975,0.144,0.401],[0.7875,0.281,0.145,0.408]],"seats":[0.261,0.471,0.065,0.207],"rail":[0.297,0.431,0.135,0.042],"track":[0.19,0.842,0.18,0.13],"landscape":[0.526,0.043,0.224,0.227],"intro":"fuoco-soglia.webp"},"ombra":{"image":"ombra-ambulacro.webp","doors":[[0.1,0.43299999999999994,0.128,0.288],[0.4415,0.44749999999999995,0.117,0.263],[0.7729999999999999,0.42899999999999994,0.13,0.286]],"seats":[0.231,0.543,0.097,0.171],"rail":[0.249,0.408,0.075,0.037],"track":[0.668,0.852,0.155,0.13],"landscape":[0.052,0.019,0.25,0.255],"intro":"ombra-soglia.webp"},"metallo":{"image":"metallo-ambulacro.webp","doors":[[0.076,0.404,0.152,0.3],[0.428,0.413,0.143,0.291],[0.773,0.404,0.153,0.3]],"seats":[0.25,0.454,0.13,0.245],"rail":[0.25,0.421,0.13,0.023],"track":[0.36,0.79,0.11,0.08],"landscape":[0.345,0.055,0.137,0.354],"intro":"metallo-soglia.webp"}};
-const supported=new Set([...Object.keys(panorami),...Object.keys(illustrated)]);
+const extraHD=new Set(["ghiaccio", "vento", "gravita", "fuoco", "terra"]); /* EXTRA_HD_LIST */
+const extraPortraits=new Set(["ghiaccio", "vento", "fuoco", "terra"]); /* EXTRA_HD_PORTRAITS */
+const supported=new Set([...Object.keys(panorami),...Object.keys(illustrated),...extraHD]);
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);a.className=cls||'';if(txt)a.textContent=txt;return a;};
 const btn=(cls,label,txt)=>{const b=node('button',cls,txt);b.type='button';b.setAttribute('aria-label',label);return b;};
 const art=(img,path)=>{img.crossOrigin='anonymous';img.src=path;return img.decode();};
@@ -40,8 +42,9 @@ function open(o){
  const work=new AbortController(),{signal}=work;
  dialog=el;
  const viewport=node('div','fa-panorama'),sky=node('div','fa-sky'),staticView=node('img','aea-art'),canvas=node('canvas','fa-orbit'),figures=node('canvas','aea-models');
- const authored=panorami[o.slug], illustratedOrbit=illustrated[o.slug], ombraHD=o.slug==='ombra';
- staticView.alt='';staticView.draggable=false;staticView.src=ombraHD?new URL('ombra-hd/rovina.webp',base).href:authored||illustratedOrbit?new URL(authored?.image??illustratedOrbit.intro,base).href:o.interior;figures.hidden=true;
+ const elementHD=extraHD.has(o.slug), gravityHD=elementHD&&o.slug==='gravita';if(elementHD)el.dataset.arenaHd='true';
+ const authored=panorami[o.slug], illustratedOrbit=illustrated[o.slug], ombraHD=o.slug==='ombra', metalloHD=o.slug==='metallo';
+ staticView.alt='';staticView.draggable=false;staticView.src=elementHD?new URL('hd-elementi/'+o.slug+'/rovina.webp',base).href:metalloHD?new URL('metallo-hd/rovina.webp',base).href:ombraHD?new URL('ombra-hd/rovina.webp',base).href:authored||illustratedOrbit?new URL(authored?.image??illustratedOrbit.intro,base).href:o.interior;figures.hidden=true;
  canvas.hidden=true;sky.hidden=true;viewport.tabIndex=0;
  viewport.append(sky,staticView,canvas,figures);el.append(viewport);
  const header=node('header','fa-sign');header.append(node('h2','',o.title));el.append(header);
@@ -84,7 +87,7 @@ function open(o){
  };
  function resize(){
   const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
-  const ratio=ombraHD?Math.min(2,1800/Math.max(w,h),Math.max(1,devicePixelRatio)):Math.min(1.3,1000/Math.max(w,h),Math.max(1,devicePixelRatio));
+  const ratio=elementHD?Math.min(2,1800/Math.max(w,h),Math.max(1,devicePixelRatio)):(ombraHD||metalloHD)?Math.min(2,1800/Math.max(w,h),Math.max(1,devicePixelRatio)):Math.min(1.3,1000/Math.max(w,h),Math.max(1,devicePixelRatio));
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
   draw();
   if(!profile||!staticView.naturalWidth)return;
@@ -100,6 +103,14 @@ function open(o){
  function loadOrbit(){
   if(authored||orbitLoading||!profile||signal.aborted)return;
   orbitLoading=true;
+  if(elementHD){
+   import(new URL('orbit-elementi-hd.mjs',base).href).then(m=>m.elementOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+   return;
+  }
+  if(metalloHD){
+   import(new URL('orbit-metallo.mjs',base).href).then(m=>m.metalloOrbit(canvas,sky,base,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+   return;
+  }
   if(ombraHD){
    import(new URL('orbit-ombra.mjs',base).href).then(m=>m.ombraOrbit(canvas,sky,base,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
    return;
@@ -124,7 +135,7 @@ function open(o){
   staticView.hidden=!authored&&duels&&!!orbit;
   canvas.hidden=!duels||!orbit;sky.hidden=canvas.hidden;
   figures.hidden=state!=='prima'||!model;
-  boss.hidden=state!=='prima'||speaking||!profile;
+  boss.hidden=state!=='prima'||speaking||!profile||gravityHD;
   boss.disabled=speaking;model?.visible(!figures.hidden&&!document.hidden);
   speech.hidden=!speaking;exit.hidden=speaking;
   swipe.hidden=!duels||!ready;door.hidden=!duels||!ready||speaking;firedLabel();
@@ -132,10 +143,11 @@ function open(o){
   tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;
   const entry=entries[selected];
   tier.textContent=entry.name;
-  prize.textContent='Vittoria: +'+entry.amount+' Crediti '+o.element;
-  enter.disabled=!o.available(entry.id);door.disabled=enter.disabled;
+  prize.textContent=(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
+  enter.disabled=gravityHD||!o.available(entry.id);door.disabled=enter.disabled;
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
-  if(state==='prima'&&actorError&&!speaking)footer.hidden=false;
+  if(state==='prima'&&(actorError||gravityHD)&&!speaking)footer.hidden=false;
+  if(gravityHD&&state!=='rovina')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
   status.hidden=!status.textContent;
   viewport.inert=speaking;
   viewport.setAttribute('aria-label',duels?'Anello dell’Arena. Scorri a destra o a sinistra.':o.title);
@@ -145,14 +157,14 @@ function open(o){
  function firedLabel(){door.setAttribute('aria-label','Ingresso '+entries[selected].name.toLowerCase());}
  function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono ancora accessibili.';refresh();}
  function advance(){
-  if(dispatched||!profile||phase()!=='prima')return;
+  if(gravityHD||dispatched||!profile||phase()!=='prima')return;
   if(!o.available('boss')){notice='Sconfiggi i nove sfidanti per affrontare '+o.boss.name+'.';refresh();return;}
   if(++line<profile.lines.length){quote.textContent=profile.lines[line];refresh();next.focus({preventScroll:true});return;}
   if(mock){line=-1;notice='Dialogo completato · nessun duello nella prova.';refresh();return;}
   dispatched=true;close();o.challenge('boss');
  }
  function go(){
-  if(dispatched||drag||phase()!=='aperta'||!o.available(entries[selected].id)||performance.now()-sentAt<750)return;
+  if(gravityHD||dispatched||drag||phase()!=='aperta'||!o.available(entries[selected].id)||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
@@ -168,7 +180,7 @@ function open(o){
  }
  exit.onclick=close;boss.onclick=advance;next.onclick=advance;enter.onclick=go;door.onclick=go;
  // Touch activation must survive a preceding drag; keyboard/mouse retain native click.
- if(illustratedOrbit)for(const [target,action] of [[boss,advance],[door,go]]){
+ if(illustratedOrbit||elementHD)for(const [target,action] of [[boss,advance],[door,go]]){
   let press=null,lastTouch=-Infinity;
   target.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')press={id:e.pointerId,x:e.clientX,y:e.clientY};},{signal});
   target.addEventListener('pointercancel',()=>{press=null;},{signal});
@@ -200,7 +212,8 @@ function open(o){
  import(new URL('profili.js',base).href).then(m=>{
   if(signal.aborted)return;
   profile=m.profilo(o.slug);if(!profile)return;
-  portrait.src=profile.portrait;refresh();resize();
+  if(gravityHD){refresh();resize();return;}
+  portrait.src=elementHD&&extraPortraits.has(o.slug)?new URL('hd-elementi/'+o.slug+'/ritratto.webp',base).href:metalloHD?new URL('metallo-hd/ritratto-sentinella.webp',base).href:profile.portrait;refresh();resize();
   return import(new URL('../arena-luce/encounter3d.js',base).href)
    .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,trim:profile.trim,ink:profile.ink}))
    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;refresh();resize();});

@@ -1,0 +1,72 @@
+:root body dialog.term-scene{--term-hud:0px;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;color:#fff4db;background:#19191d;overflow:hidden;isolation:isolate;text-align:left}
+.term-scene [hidden]{display:none!important}.term-scene::backdrop{background:#19191d}.term-world{position:absolute;inset:0;container-type:size;overflow:hidden}
+.term-canvas{position:absolute;left:50%;top:50%;width:max(100cqw,57cqh);height:max(100cqh,175.44cqw);transform:translate(-50%,-50%);overflow:hidden}
+.term-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.term-top{position:absolute;z-index:10;inset:max(calc(var(--term-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:46px;display:grid;place-items:center;pointer-events:none}
+.term-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body dialog.term-scene .term-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;top:0!important;left:0!important;pointer-events:auto!important;display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important}
+.term-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
+.term-gate{position:absolute;left:25%;top:36%;width:50%;height:37%;overflow:hidden;z-index:1}
+.term-gate-back{position:absolute;inset:0;background:#131a1c url('./arte/sala-2.webp') center 53%/100% auto no-repeat;filter:brightness(.5)}
+.term-gate-leaf{position:absolute;height:100%;width:50%;object-fit:fill;transition:transform 1.65s cubic-bezier(.68,.03,.35,1);filter:drop-shadow(1px 1px 3px #0008)}
+.term-gate-leaf.left{left:0}.term-gate-leaf.right{right:0;transform:scaleX(-1)}
+.term-scene[data-action=moving] .term-gate-leaf.left,.term-scene[data-action=cleared] .term-gate-leaf.left{transform:translateX(-104%)}
+.term-scene[data-action=moving] .term-gate-leaf.right,.term-scene[data-action=cleared] .term-gate-leaf.right{transform:translateX(104%) scaleX(-1)}
+.term-actor{z-index:5;left:27%;top:49%;width:29%;height:28%;transform-origin:center bottom}
+.term-person{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(3px 7px 3px #0009)}
+.term-actor::after{content:'';position:absolute;z-index:-1;bottom:-.5%;left:18%;width:65%;height:3%;border-radius:50%;background:#0009;filter:blur(4px)}
+.term-crane{position:absolute;z-index:4;left:50%;top:22%;width:23%;height:28%;transform:translateX(-50%);--cable:40%;pointer-events:none}
+.term-cable{position:absolute;left:49%;top:0;width:2%;height:var(--cable);background:repeating-linear-gradient(90deg,#0d0e0e 0 1px,#b5a58a 2px 3px,#342c22 4px 5px);filter:drop-shadow(1px 1px 1px #000);transform-origin:top}
+.term-magnet{position:absolute;top:var(--cable);left:0;width:100%;height:58%;object-fit:contain;object-position:center top;filter:drop-shadow(1px 3px 3px #0008)}
+.term-block{position:absolute;z-index:3;left:36%;top:58%;width:28%;height:19%;object-fit:contain;object-position:center bottom;filter:drop-shadow(2px 6px 5px #000b);transform-origin:center bottom}
+.term-container{z-index:5;left:34%;top:63%;width:32%;height:18%;transform-origin:center bottom}
+.term-cargo{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 6px 3px #000a)}
+.term-forward{z-index:5;left:25%;top:36%;width:50%;height:37%}
+.term-scene[data-room="2"] .term-forward{left:30%;top:45%;width:40%;height:34%}
+.term-scene[data-room="2"][data-action=moving] .term-crane{animation:term-crane-lift 3.9s linear both}
+.term-scene[data-room="2"][data-action=moving] .term-block{animation:term-block-lift 3.9s linear both}
+.term-scene[data-room="2"][data-action=cleared] .term-crane{transform:translate(-50%,-13%) scale(.94);--cable:10%;left:79%}
+.term-scene[data-room="3"][data-action=closed] .term-crane{left:50%;--cable:10%}
+.term-scene[data-room="3"][data-action=moving] .term-crane{animation:term-crane-deliver 4.7s linear both}
+.term-scene[data-room="3"][data-action=moving] .term-container{animation:term-cargo-deliver 4.7s linear both}
+.term-scene[data-room="3"][data-action=cleared] .term-crane{left:50%;--cable:10%}
+@keyframes term-crane-lift{0%,8%{left:50%;--cable:40%}30%{left:50%;--cable:95%}40%{left:50%;--cable:95%}65%{left:50%;--cable:35%}80%,100%{left:79%;--cable:10%}}
+@keyframes term-block-lift{0%,40%{transform:none}65%{transform:translateY(-86%)}80%{transform:translate(104%,-122%)}100%{transform:translate(104%,-122%);opacity:.2}}
+@property --cable{syntax:'<percentage>';inherits:true;initial-value:40%}
+@keyframes term-crane-deliver{0%,12%{left:50%;--cable:10%}30%{left:50%;--cable:65%}46%{left:50%;--cable:20%}70%{left:50%;--cable:80%}83%{left:50%;--cable:80%}100%{left:50%;--cable:10%}}
+@keyframes term-cargo-deliver{0%,30%{transform:translateY(-83%) scale(.44)}46%{transform:translateY(-146%) scale(.6)}70%,100%{transform:translateY(0) scale(1)}}
+.term-caption{position:absolute;z-index:6;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);font:600 .85rem/1.35 system-ui;color:#fff4d8;background:#101b20ac;border:1px solid #c6a5677d;border-radius:22px;padding:8px 14px;text-align:center;pointer-events:none;white-space:nowrap;margin:0}
+.term-speech,.term-prize{z-index:9;position:absolute!important;left:50%;bottom:max(15px,env(safe-area-inset-bottom));top:auto!important;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38f6;color:#fff4db;box-shadow:0 8px 26px #000a}
+.term-speech{display:grid!important;grid-template-columns:clamp(78px,27%,138px) 1fr}.term-scene .term-speech[hidden]{display:none!important}
+.term-portrait{width:100%;height:100%;min-height:116px;object-fit:cover;object-position:top;background:#272137}
+.term-copy,.term-prize{padding:10px 12px!important}.term-copy h3,.term-prize h3,.term-prize p{margin:0 0 5px}.term-copy small{color:#d4be92}.term-copy p{font-size:clamp(.85rem,3.8vw,1rem);margin:.4em 0;line-height:1.35}.term-tools{display:flex;gap:8px;flex-wrap:wrap}
+.term-scene .term-btn{min-height:44px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:22px;color:#fff5d6;font-weight:650;cursor:pointer;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008}
+.term-scene .term-alt{background:linear-gradient(#3f4650,#232a34);margin-left:4px}.term-reward{display:block;width:100%;height:clamp(85px,21vh,160px);object-fit:contain;margin-bottom:8px}.term-receipt{margin-top:5px!important;color:#c6e8d1}
+@media(prefers-reduced-motion:reduce){.term-scene *, .term-scene *::before{transition-duration:.05s!important;animation-duration:.05s!important;animation-iteration-count:1!important}}
+/* Registration with the actual portrait hall drawings. */
+.term-canvas{width:max(100cqw,65.9cqh);height:max(100cqh,151.75cqw)}
+.term-gate{left:33.5%;top:36.4%;width:36.5%;height:28.2%}.term-gate-back{background:none;filter:none}
+.term-actor{left:29%;top:50%;width:23%;height:28%}
+.term-forward{left:32%;top:35%;width:39%;height:34%}
+.term-crane{top:29.8%;height:28%;--cable:20%;width:23%}
+.term-magnet{width:100%;height:52%}
+.term-block{left:36%;top:58%;width:28%;height:19%}
+.term-scene[data-room="2"][data-action=cleared] .term-crane{transform:translateX(-50%);--cable:1%;left:79%}
+@keyframes term-crane-lift{0%,8%{left:50%;--cable:20%}30%,40%{left:50%;--cable:55%}65%{left:50%;--cable:1%}80%,100%{left:79%;--cable:1%}}
+.term-scene[data-room="3"][data-action=closed] .term-crane,.term-scene[data-room="3"][data-action=cleared] .term-crane{left:50%;--cable:10%}
+@keyframes term-crane-deliver{0%,12%{left:50%;--cable:10%}30%{left:50%;--cable:45%}46%{left:50%;--cable:5%}70%,83%{left:50%;--cable:70%}100%{left:50%;--cable:10%}}
+.term-gate{left:32.7%;top:35.3%;width:38%;height:29.3%}
+.term-gate-leaf{width:50.4%}
+.term-scene[data-room="3"][data-action=closed] .term-container{display:block;transform:translateY(-83%) scale(.44);pointer-events:none}
+@keyframes term-block-lift{0%,40%{transform:none;opacity:1}65%{transform:translateY(-86%);opacity:1}80%,100%{transform:translate(104%,-122%);opacity:1}}
+.term-gate-leaf{filter:none}
+/* The actual object opens on the floor; confirmation is compact, never a duplicate chest. */
+.term-container{left:31%;top:51%;width:38%;height:30%}
+.term-cargo{width:100%;height:auto;max-height:100%;position:absolute;left:0;bottom:0;object-fit:contain;object-position:center bottom}
+.term-scene[data-chest=open] .term-container .term-cargo{animation:term-cargo-open .28s ease both}
+@keyframes term-cargo-open{from{filter:brightness(.85) drop-shadow(3px 6px 3px #000a)}to{filter:brightness(1) drop-shadow(3px 6px 3px #000a)}}
+.term-prize{bottom:max(15px,env(safe-area-inset-bottom));padding:10px 12px!important;font:500 .9rem/1.3 system-ui}
+.term-prize h3{font-size:1.04rem}.term-prize p{font-size:.85rem}
+.term-prize .term-receipt:empty{display:none}
+.term-scene[data-room="3"][data-action=moving] .term-container{animation:term-cargo-deliver 4.7s linear both}
+@keyframes term-cargo-deliver{0%,30%{transform:translateY(-65%) scale(.44)}46%{transform:translateY(-103%) scale(.6)}70%,100%{transform:translateY(0) scale(1)}}

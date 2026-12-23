@@ -173,7 +173,7 @@ function sound(action){
 }
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
- const boat=ownsWaterKey(),roomCount=eco?.status()?.level>0?4:3;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
+ const boat=ownsWaterKey(),roomCount=4;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
  function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];return a;}catch{return [];}}
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
@@ -213,7 +213,7 @@ function open({onClose,eco,reward,onUpdate}={}){
    s.glint.hidden=phase===0||phase!==1||reduced.matches;
    if(phase>0&&(!voyage||voyage.i!==i))suit(s,floatAt(performance.now(),i));
   }
-  [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
+  [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;const blocked=i===3&&!eco?.status()?.level;a.classList.toggle('cc-step-closed',blocked);if(i===3)a.setAttribute('aria-label',blocked?'Chiusa Profonda · ricostruisci la Centrale':'Vai a Chiusa Profonda');});
   const s=st[index];
   hint.textContent=index===1?(s?'Frammento speciale inserito':boat?'Frammento speciale dell’approdo':'Frammento speciale di prova'):('Frammenti comuni · '+st.filter((x,i)=>i!==1&&x===0).length);
   say(s===0?(index===1&&boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Trascina il frammento di prova nell’incavo nella roccia.'):s===1?'Il fiume ha portato il baule alla passerella. Toccalo per aprirlo.':s===2&&index===1?'Tocca il pacchetto uscito dal baule per aprirlo.':s===3?'Tocca il premio per rivederlo.':'');
@@ -221,7 +221,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function go(i){
   if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;
   if(mode==='receipt')hide();
-  if(i>=roomCount){say('Ricostruisci la Centrale per accedere.');return;}
+  if(i===3&&!eco?.status()?.level){say('Ricostruisci la Centrale per accedere.');return;}
   index=i;refresh();
  }
  const pick=(which)=>{
@@ -423,7 +423,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   steps.push({el,key,seat,shore:shut,foil,glint,water,photo,index:i});
   const navb=b('cc-step','Vai a '+room[0],String(num));navb.onclick=()=>go(i);nav.append(navb);
  }
- if(roomCount===3){const blocked=b('cc-step cc-step-closed','Chiusa Profonda · ricostruisci la Centrale','4');blocked.onclick=()=>go(3);nav.append(blocked);}
+
  d.append(world,hdr,status,hint,nav,overlay);document.body.append(d);
  for(const f of ['sala-2','sala-3',...(roomCount===4?['sala-4']:[]),'baule-aperto','pacchetto'])preload(f);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode==='pack'||packInspect)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId);});

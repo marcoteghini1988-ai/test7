@@ -222,7 +222,7 @@ function createVoltera(options={}){
    if(!root.VolteraEconomia?.lockOpen('destra'))return null;
    return grant('fourth',30,30);
   },
-  creditStageTreasure(id,amount){return id==='stage-fulmine-tre-sale:sinistra:v1'&&amount===100?grant('left',amount):null;},
+  creditStageTreasure(){return null;},
   isRestored:()=>rawWorld(access())?.restored?.includes?.('shop')===true||read().shopRestored===true,
   restore(){const s=tick();return s.shopRestored===true||write({...s,shopRestored:true});},
   commit({cost,revision,receipt,confirmedQuote}={}){
@@ -459,23 +459,33 @@ function createVoltera(options={}){
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   const market=Object.freeze({
+   creditMetalloCaveau(id){
+    if(label!=='Metallo'||!storage||id!=='riserva')return {ok:false,reason:'scope'};
+    const s=read(),caps=ratesFor(s),prior=s.metalloCaveauReceipts||{};
+    if(!s.level)return {ok:false,reason:'centrale'};
+    if(prior[id])return {ok:true,already:true,...prior[id]};
+    const nominalCredits=30,nominalEnergy=30;
+    if(caps.creditCapacity-Math.floor(s.credits)<30||caps.capacity-Math.floor(s.energy)<30)return {ok:false,reason:'capienza'};
+    const got={credit:30,energy:30,nominalCredits,nominalEnergy};
+    return write({...s,revision:s.revision+1,credits:Math.min(caps.creditCapacity,s.credits+30),energy:Math.min(caps.capacity,s.energy+30),metalloCaveauReceipts:{...prior,[id]:got}})?{ok:true,...got}:{ok:false,reason:'salvataggio'};
+   },
    creditOmbraSuggelli(id){
-    if(label!=='Ombra'||!storage||!['carico','riserva'].includes(id))return {ok:false,reason:'scope'};
+    if(label!=='Ombra'||!storage||id!=='riserva')return {ok:false,reason:'scope'};
     const s=read(),caps=ratesFor(s),prior=s.ombraSuggelliReceipts||{};
     if(id==='riserva'&&!s.level)return {ok:false,reason:'centrale'};
     if(prior[id])return {ok:true,already:true,...prior[id]};
-    const nominalCredits=id==='riserva'?30:100,nominalEnergy=id==='riserva'?30:0;
+    const nominalCredits=30,nominalEnergy=30;
     const credits=Math.min(nominalCredits,Math.max(0,caps.creditCapacity-Math.floor(s.credits))),energy=Math.min(nominalEnergy,Math.max(0,caps.capacity-Math.floor(s.energy)));
     if((nominalCredits>0&&!credits)||(nominalEnergy>0&&!energy))return {ok:false,reason:'capienza'};
     const got={credit:credits,energy,nominalCredits,nominalEnergy};
     return write({...s,revision:s.revision+1,credits:s.credits+credits,energy:s.energy+energy,ombraSuggelliReceipts:{...prior,[id]:got}})?{ok:true,...got}:{ok:false,reason:'salvataggio'};
    },
    creditAcquaCamera(id){
-    if(label!=='Acqua'||!storage||!['carico','chiusa'].includes(id))return {ok:false,reason:'scope'};
+    if(label!=='Acqua'||!storage||id!=='chiusa')return {ok:false,reason:'scope'};
     const s=read(), caps=ratesFor(s), prior=s.acquaCameraReceipts||{};
     if(id==='chiusa'&&!s.level)return {ok:false,reason:'centrale'};
     if(prior[id])return {ok:true,already:true,...prior[id]};
-    const nominalCredits=id==='chiusa'?30:100, nominalEnergy=id==='chiusa'?30:0;
+    const nominalCredits=30, nominalEnergy=30;
     const credits=Math.min(nominalCredits,Math.max(0,caps.creditCapacity-Math.floor(s.credits)));
     const energy=Math.min(nominalEnergy,Math.max(0,caps.capacity-Math.floor(s.energy)));
     if((nominalCredits>0&&!credits)||(nominalEnergy>0&&!energy))return {ok:false,reason:'capienza'};
@@ -486,14 +496,14 @@ function createVoltera(options={}){
    },
    prismiLuceClaimed(id){return isLuce&&read().stageLucePrismiClaims?.[id]===true;},
    creditLucePrismi(id){
-    if(!isLuce||!storage||!['sinistra','destra'].includes(id))return null;
+    if(!isLuce||!storage||id!=='destra')return null;
     const s=read(), claims=s.stageLucePrismiClaims||{};
     if(claims[id]===true)return {ok:true,already:true};
     let locks;
     try{locks=JSON.parse(storage.getItem('eclissi.collaudo.luce.prismi-locks.v1')||'{}');}
     catch{return null;}
     if(locks?.[id]!=='comune'||(id==='destra'&&!s.level))return null;
-    const credits=id==='sinistra'?100:30,energy=id==='destra'?30:0;
+    const credits=30,energy=30;
     return write({...s,credits:s.credits+credits,energy:s.energy+energy,stageLucePrismiClaims:{...claims,[id]:true},revision:s.revision+1})
       ?{ok:true,already:false}:null;
    },
@@ -527,14 +537,7 @@ function createVoltera(options={}){
     if(!safeInt(credits)||!safeInt(energy)||!write({...s,stageTreasureCredits:credits,stageTreasureEnergy:energy,stageFourthChamberClaimed:true}))return null;
     return grantEnergy()?.ok?{ok:true,already:false}:null;
    },
-   creditStageTreasure(id,amount){
-    if(label!=='Fulmine'||id!=='stage-fulmine-tre-sale:sinistra:v1'||amount!==100)return null;
-    const s=read(), claim=s.stageTreasureCreditClaim;
-    if(claim===id)return {ok:true,already:true,earned:earned(s)};
-    const stack=earned(s)+amount;
-    if(!Number.isSafeInteger(stack)||!write({...s,stageTreasureCredits:stack,stageTreasureCreditClaim:id}))return null;
-    return {ok:true,earned:stack};
-   },
+   creditStageTreasure(){return null;},
    isRestored(){return read().shopRestored===true;},
    restore(){const s=read();return s.shopRestored===true||write({...s,shopRestored:true});},
    commit({cost,revision,receipt,confirmedQuote}={}){

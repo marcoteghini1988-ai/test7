@@ -21,3 +21,18 @@
 .arena-elementare-native[data-territorio=ombra] .fa-sky{background:#37464b}
 .arena-elementare-native[data-territorio=ombra][data-fase=rovina] .aea-art{filter:none}
 .arena-elementare-native[data-territorio=ombra] .fa-panorama:focus-visible{outline:none;}
+
+/* Ali Acciaio HD exact exterior */
+.arena-elementare-native[data-territorio=metallo] .fa-panorama::after{content:none!important;background:none!important}
+.arena-elementare-native[data-territorio=metallo] .fa-orbit{image-rendering:auto;filter:none;}
+.arena-elementare-native[data-territorio=metallo] .fa-sky{background:#46585d}
+.arena-elementare-native[data-territorio=metallo][data-fase=rovina] .aea-art{filter:none}
+.arena-elementare-native[data-territorio=metallo] .fa-panorama:focus-visible{outline:none;}
+.arena-elementare-native[data-territorio=metallo][data-fase=aperta] .fa-rostrum{background:none;text-shadow:0 2px 6px #101921,0 1px 3px #101921}
+
+/* Elementi R1 HD exact exterior */
+.arena-elementare-native[data-arena-hd=true] .fa-panorama::after{content:none!important;background:none!important}
+.arena-elementare-native[data-arena-hd=true] .fa-orbit{image-rendering:auto;filter:none;}
+.arena-elementare-native[data-fase=rovina][data-arena-hd=true] .aea-art{filter:none}
+.arena-elementare-native[data-arena-hd=true] .fa-panorama:focus-visible{outline:none;}
+.arena-elementare-native[data-fase=aperta][data-arena-hd=true] .fa-rostrum{background:none;text-shadow:0 2px 6px #101921,0 1px 3px #101921}
