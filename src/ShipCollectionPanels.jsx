@@ -33,7 +33,7 @@ import {SHIP_CAMPAIGN_UNLOCKS} from './shipCampaignRewards.js';
 import {activeFleetElements,FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
 import {elementalAbility} from './fleetNext/elementalAbilities.js';
 import {SHIP_RARITIES,rarityIndex,rarityPurchaseCost,rarityEvolutionCost,
- rarityMayBeAcquired,nativeMotherRarity,nextShipRarity,
+ rarityMayBeAcquired,nativeMotherRarity,collectibleMotherMinimumRarity,nextShipRarity,
  combatLevelForRarity,RARITY_DUPLICATE_COPIES} from './fleetNext/shipRarity.js';
 import {readRarityCampaign} from './fleetNext/rarityCampaign.js';
 import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
@@ -153,7 +153,7 @@ export function ShipShopPanel({approvedCampaign=false,shopRarity='Comune'}={}){
   <div className="ship-collection-grid">
    {(approvedCampaign?APPROVED_TEN_GUARDIAN_ROSTER.filter(g=>!g.designPending).map(g=>getShipDefinition(g.motherId)).filter(Boolean):PHASE1_SHIPS).map(ship=>{
     const owned=collection?.cards.filter(c=>c.shipId===ship.id)||[];
-    const native=nativeMotherRarity(ship.id);
+    const native=collectibleMotherMinimumRarity(ship.id);
     const first=owned.find(c=>c.rarita===native)||owned[0];
     const campaign=approvedCampaign?APPROVED_TEN_GUARDIAN_ROSTER.find(x=>x.motherId===ship.id):SHIP_CAMPAIGN_UNLOCKS.find(x=>x.shipId===ship.id);
     const preview=owned.reduce((best,c)=>rarityIndex(c.rarita)>rarityIndex(best)?c.rarita:best,native);
@@ -289,7 +289,7 @@ export function ApprovedMachineAlbum({onRedeemMythic,onExitLibrary}={}){
  const ships=readCollection()||{cards:[]},support=readSupportCollection(),fleet=readFleetInventory();
  const entries=[];
  for(const g of APPROVED_TEN_GUARDIAN_ROSTER.filter(x=>!x.designPending)){
-  const native=nativeMotherRarity(g.motherId);
+  const native=collectibleMotherMinimumRarity(g.motherId);
   for(const rarity of SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))){
    const owned=ships.cards.filter(x=>x.shipId===g.motherId&&x.rarita===rarity).length;
    entries.push({id:'mother:'+g.motherId+':'+rarity,kind:'mother',model:g.motherId,rarity,name:g.name,owned,discovered:motherRarityDiscovered(ships,g.motherId,rarity)});

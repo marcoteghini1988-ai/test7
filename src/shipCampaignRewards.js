@@ -8,6 +8,7 @@ import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelReg
 // Progressione esplicita, una carta PERMANENTE per soglia. Le vittorie ripetute
 // non duplicano il modello né generano crediti per altre navicelle.
 // Non introduce monete, transazioni o prezzi senza un'economia approvata.
+import {collectibleMotherMinimumRarity} from './fleetNext/shipRarity.js';
 import {readShipCollection,updateShipCollection,grantShipCard} from './shipCollection.js';
 import {SUPPORT_SLOT_CAMPAIGN_UNLOCKS,supportMilestoneForSector} from './fleetNext/supportCampaign.js';
 import {readSupportCollection,writeSupportCollection,claimSupportSlotMilestone,
@@ -78,7 +79,7 @@ export async function claimApprovedGuardianVictory(result,verifiedEncounterStars
   const claims=current.approvedGuardianClaims||[];
   if(claims.includes(guardian.bossEncounterId))return current;
   claimed=true;
-  const next=grantShipCard(current,guardian.motherId);
+  const next=grantShipCard(current,guardian.motherId,collectibleMotherMinimumRarity(guardian.motherId));
   return {...next,approvedGuardianClaims:[...claims,guardian.bossEncounterId]};
  },storage);
  return {granted:claimed,reason:claimed?'unlocked':'already_claimed',motherId:guardian.motherId,

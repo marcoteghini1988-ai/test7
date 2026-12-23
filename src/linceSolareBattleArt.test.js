@@ -33,6 +33,6 @@ for(const [shipId,folder] of [['N00','voltillery'],['C01','lince-solare'],['C02'
 
 test('unknown models and unissued rarities have no artwork',()=>{
  assert.equal(motherMachineBattleArt('unknown','Comune','enemy'),null);
- assert.equal(motherMachineBattleArt('R01','Comune','player'),null);
+ assert.equal(motherMachineBattleArt('R01','Comune','player'),'/assets/mother-machines/falco-binario/common-rear.png');
  assert.equal(motherMachineBattleArt('R02','Comune','player'),null);
 });

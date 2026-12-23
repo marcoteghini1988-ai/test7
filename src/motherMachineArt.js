@@ -1,5 +1,5 @@
 import {campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
-import {nativeMotherRarity,rarityIndex} from './fleetNext/shipRarity.js';
+import {nativeMotherRarity,collectibleMotherMinimumRarity,rarityIndex} from './fleetNext/shipRarity.js';
 
 const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
 const models=Object.freeze({
@@ -21,7 +21,7 @@ export function motherMachineModel(shipId,rarita){
  const npc=campaignEncounterMotherById(shipId);
  if(npc)return npc.rarity===rarita?{folder:npc.modelId,elementId:npc.element,elementInk:'#DCEFFF',battleViews:true}:null;
  if(!Object.hasOwn(models,shipId))return null;
- return rarityIndex(rarita)>=rarityIndex(nativeMotherRarity(shipId))?models[shipId]:null;
+ return rarityIndex(rarita)>=rarityIndex(collectibleMotherMinimumRarity(shipId))?models[shipId]:null;
 }
 
 // Older saves and level-based previews can omit the rarity.
@@ -34,6 +34,7 @@ export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,r
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  if(campaignEncounterMotherById(shipId))return null;
  const model=motherMachineModel(shipId,rarita);
+ if(shipId==='R01'&&rarita==='Comune')return assetRoot+'/guardian-common-faces/mother-R01-0.webp';
  const key=rarityKeys[rarita];
  const ext=model?.losslessWebpTiers?.includes(key)?'webp':'png';
  return model?`${assetRoot}/mother-cards/${model.folder}/${key}-text-base.${ext}`:null;

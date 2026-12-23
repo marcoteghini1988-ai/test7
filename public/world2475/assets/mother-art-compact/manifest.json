@@ -41,6 +41,11 @@
   },
   {
     "id": "R01",
+    "rarity": "Comune",
+    "name": "Falco Binario"
+  },
+  {
+    "id": "R01",
     "rarity": "Rara",
     "name": "Falco Binario"
   },

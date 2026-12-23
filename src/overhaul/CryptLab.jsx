@@ -36,7 +36,7 @@ const language={
 // Trial prerequisites exist only in this component. Never write them to a player inventory.
 
 const initial=()=>({minerals:plans.reduce((n,p)=>n+p.minerals,0),village:{}});
-const art=roster.map(g=>motherMachineBattleArt(g.motherId,nativeMotherRarity(g.motherId),'enemy',ASSET_ROOT));
+
 function useExteriorPlot(frame,enabled){
  const [plot,set]=useState(null);
  useEffect(()=>{
@@ -83,6 +83,7 @@ function Facade({ring,stations}){
 }
 
 function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
+ const art=stations.map(s=>motherMachineBattleArt(s.guardian.motherId,s.motherRarity||nativeMotherRarity(s.guardian.motherId),'enemy',ASSET_ROOT));
  const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
  const [flat,setFlat]=useState(false);
  const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0};

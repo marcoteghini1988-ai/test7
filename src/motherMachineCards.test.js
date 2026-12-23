@@ -139,10 +139,10 @@ test('C03 shows both weapons from Common and unlocks Lightning alongside Shadow 
  }
 });
 
-test('R01 starts at Rare and uses the approved Metal falcon and both weapon descriptions in EN/IT',()=>{
- assert.equal(hasMotherMachineCard('R01','Comune'),false);
- assert.equal(motherMachineCardAsset('R01','Comune'),null);
- assert.equal(motherMachineCardFields('R01','Comune'),null);
+test('R01 collectible starts at Common and uses the approved Metal falcon and both weapon descriptions in EN/IT',()=>{
+ assert.equal(hasMotherMachineCard('R01','Comune'),true);
+ assert.equal(motherMachineCardAsset('R01','Comune'),'/assets/guardian-common-faces/mother-R01-0.webp');
+ assert.equal(motherMachineCardFields('R01','Comune','it').stats.maxHp,352);
  for(const [rarity,key,hp,attack,defense] of [
   ['Rara','rare',468,66,3],['Epica','epic',655,146,3],['Leggendaria','legendary',850,150,4]
  ]){

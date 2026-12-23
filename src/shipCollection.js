@@ -5,7 +5,7 @@ import {EVENT_HORIZON,isEventHorizon} from './fleetNext/officialMotherIds.js';
 import {getShipDefinition, validFleet} from './fleetNext/shipCore.js';
 import {shipMaxLevel} from './fleetNext/progression.js';
 import {nativeMotherRarity,rarityFromLegacyLevel,isShipRarity,
- rarityIndex,nextShipRarity,RARITY_DUPLICATE_COPIES} from './fleetNext/shipRarity.js';
+ rarityIndex,nextShipRarity,RARITY_DUPLICATE_COPIES,collectibleMotherMinimumRarity} from './fleetNext/shipRarity.js';
 
 export const SHIP_COLLECTION_KEY = 'eclissi_ship_collection';
 const SCHEMA_VERSION = 1;
@@ -33,7 +33,7 @@ function normalizeCollection(saved,now=Date.now()) {
   const cards = [],evolved=[];
   for (const entry of Array.isArray(saved?.cards) ? saved.cards : []) {
     if (!getShipDefinition(entry?.shipId)) continue;
-    const minimum = nativeMotherRarity(entry.shipId);
+    const minimum = collectibleMotherMinimumRarity(entry.shipId);
     const migrated = isShipRarity(entry.rarita) ? entry.rarita :
       rarityFromLegacyLevel(entry.shipId,entry.level);
     const rarita=rarityIndex(migrated)>=rarityIndex(minimum)?migrated:minimum;
@@ -88,17 +88,18 @@ export async function updateShipCollection(change, storage = globalThis.localSto
   return locks ? locks.request(SHIP_COLLECTION_KEY, commit) : commit();
 }
 
-export function grantShipCard(collection, shipId) {
+export function grantShipCard(collection, shipId,rarita=nativeMotherRarity(shipId)) {
   if (pendingMother(shipId)) throw new Error('Madre non ancora rilasciata');
   if (!getShipDefinition(shipId)) throw new Error('Modello di nave sconosciuto');
+  if(!isShipRarity(rarita)||rarityIndex(rarita)<rarityIndex(collectibleMotherMinimumRarity(shipId)))throw Error('Rarità della Madre non valida');
   if (collection.cards.some(card => card.shipId === shipId)) return collection;
-  return {...collection, cards: [...collection.cards, newCard(collection.cards, shipId)]};
+  return {...collection, cards: [...collection.cards, newCard(collection.cards, shipId,rarita)]};
 }
 
 // Le copie sono fisiche: due duplicate della STESSA rarità vengono
 // consumate, una copia rimane nell'album e nasce una carta superiore.
 export function grantShipCopy(collection,shipId,rarita=nativeMotherRarity(shipId)){
-  const minimum=nativeMotherRarity(shipId);
+  const minimum=collectibleMotherMinimumRarity(shipId);
   if(pendingMother(shipId))throw Error('Madre non ancora rilasciata');
   if(!getShipDefinition(shipId)||!isShipRarity(rarita)||
     rarityIndex(rarita)<rarityIndex(minimum))

@@ -394,14 +394,19 @@ export function gallery(canvas,ring,initial,fail,present){
  });
  observer.observe(canvas);
  function machine(unit,station){
-  if(unit.loading||unit.model||unit.error)return;
   const {motherId:id}=station.guardian;
-  const rarity=nativeMotherRarity(id);
+  const rarity=station.motherRarity||nativeMotherRarity(id);
+  const key=id+':'+rarity;
+  if(unit.modelKey!==key){
+   if(unit.model){unit.bay.remove(unit.model);dispose(unit.model);unit.model=null;}
+   unit.modelKey=key;unit.error=false;unit.loading=false;
+  }
+  if(unit.loading||unit.model||unit.error)return;
   const url=officialMachineModelPath('mother',id,rarity,base+'assets');
   if(!url){unit.error=true;dirty=true;return}
   unit.loading=true;
   loader.load(url,g=>{
-   if(stopped){dispose(g.scene);return}
+   if(stopped||unit.modelKey!==key){dispose(g.scene);return}
    const model=g.scene;
    prepareMachineSurface(model,url);
    // Give the low-profile starter its approved elevated viewing angle.
@@ -411,7 +416,7 @@ export function gallery(canvas,ring,initial,fail,present){
    const k=(ring?4.25:4)/Math.max(sz.x,sz.y,sz.z);
    model.scale.multiplyScalar(k);model.position.set(-center.x*k,(.88)-box.min.y*k,z-center.z*k);
    unit.bay.add(model);unit.model=model;unit.loading=false;dirty=true;
-  },undefined,()=>{unit.error=true;dirty=true});
+  },undefined,()=>{if(unit.modelKey===key){unit.error=true;unit.loading=false;dirty=true}});
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let entered,previous;

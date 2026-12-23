@@ -11,16 +11,16 @@ export const APPROVED_CRYPT_RESTORATION_CANDIDATES=Object.freeze(
 export function approvedCryptView(inventory,collection,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),claims=new Set(collection?.approvedGuardianClaims||[]);
  const records=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map((g,index)=>{
-  const owned=(collection?.cards||[]).some(c=>c.shipId===g.motherId);
+  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=!!card;
   const state=village.cryptStations[g.element]||{restored:false,motherPlaced:false,job:null};
-  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned}];
+  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:g.motherId==='R01'?card?.rarita:undefined}];
  }));
  const progress=approvedCryptProgress(records);
  const restoredCount=Object.values(records).filter(station=>station.restored).length;
  return {...progress,restoredCount,portalRevealed:progress.secretTerritoryUnlocked&&village.cryptPortalRevealed,
   stations:progress.stations.map((station,i)=>{
    const guardian=APPROVED_TEN_GUARDIAN_ROSTER[i],record=records[station.element];
-   return {...station,restored:record.restored,guardian,owned:record.owned,job:record.job,remainingMs:record.job?Math.max(0,record.job.readyAt-now):0,
+   return {...station,restored:record.restored,guardian,owned:record.owned,motherRarity:record.motherRarity,job:record.job,remainingMs:record.job?Math.max(0,record.job.readyAt-now):0,
     plan:APPROVED_CRYPT_RESTORATION_CANDIDATES[i]};
   })};
 }
