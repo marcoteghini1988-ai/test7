@@ -18,10 +18,11 @@ function sound(action){
   const t=ac.currentTime;
   const gain=ac.createGain();gain.connect(ac.destination);
   if(action==='porta'){
-   const buffer=ac.createBuffer(1,ac.sampleRate*1.1,ac.sampleRate);const arr=buffer.getChannelData(0);let q=0;
-   for(let i=0;i<arr.length;i++){q=q*.88+.12*(Math.random()*2-1);arr[i]=q;}
-   const source=ac.createBufferSource(),bp=ac.createBiquadFilter();source.buffer=buffer;bp.type='bandpass';bp.frequency.value=740;source.connect(bp).connect(gain);
-   gain.gain.setValueAtTime(.02,t);gain.gain.linearRampToValueAtTime(.19,t+.3);gain.gain.exponentialRampToValueAtTime(.001,t+1.1);source.start();return;
+   const dur=2.2,buffer=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate),arr=buffer.getChannelData(0);let q=0;
+   for(let i=0;i<arr.length;i++){const sec=i/ac.sampleRate;let envelope=0;
+    for(const [at,amp,decay] of [[.22,.28,.05],[.45,.42,.08],[.68,.37,.09],[.94,.76,.14],[1.16,.52,.11],[1.48,.33,.13],[1.75,.22,.11]])if(sec>=at)envelope+=amp*Math.exp(-(sec-at)/decay);
+    const noise=Math.random()*2-1;q=q*.81+noise*.19;arr[i]=(noise*.53+q*.47)*Math.min(1,envelope);}
+   const src=ac.createBufferSource(),bp=ac.createBiquadFilter();src.buffer=buffer;bp.type='bandpass';bp.frequency.value=1700;bp.Q.value=.5;src.connect(bp).connect(gain);gain.gain.value=.35;src.start(t);return;
   }
   for(const [j,hz] of (action==='apre'?[330,475,630]:[700,1040]).entries()){
    const osc=ac.createOscillator(), envelope=ac.createGain();const start=t+j*.053;
@@ -33,59 +34,25 @@ function sound(action){
 }
 
 
-function r4Mechanism(el,frame,photo,track,seat,cart,i){
- const profile='ig',node=(cls)=>{let x=document.createElement('div');x.className=cls;return x;};
- let layer=node('r4-layer'),delivery=node('r4-delivery');
- const crop=(el,x,y,w,h,src=photo.src)=>{
-   el.style.backgroundImage='url("'+src+'")';
-   el.style.backgroundSize=100/w+'% '+100/h+'%';
-   el.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';
- };
- const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
- const shaft=(r,carrier=true)=>{
-   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);crop(well,x,y,w,h);frame.style.setProperty('--r5-deck-w',w*100);frame.style.setProperty('--r5-deck-h',h*100);
-   for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
-   layer.append(well);
-   if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}
- };
- const place=(lip)=>{frame.style.setProperty('--r4-lip',lip+'%');delivery.append(cart);frame.append(delivery);};
- frame.insertBefore(layer,cart);
- if(profile==='ig'){
-   // An authored circular permafrost seal is split exactly along six pre-existing fractures.
-   // The brass rim belongs to the architecture; it does not rotate or disappear.
-   track.replaceChildren();let polys=['50% 0%,50% 50%,0% 26%,0% 0%','50% 0%,100% 0%,100% 26%,50% 50%','100% 26%,100% 76%,50% 50%','100% 76%,100% 100%,50% 100%,50% 50%','50% 100%,0% 100%,0% 76%,50% 50%','0% 76%,0% 26%,50% 50%'];
-   let moves=[[-.8,-1],[.8,-1],[1.2,0],[.8,1],[-.8,1],[-1.2,0]];
-   for(let j=0;j<6;j++){let p=node('r4-crystal-piece');p.style.clipPath='polygon('+polys[j]+')';p.style.setProperty('--r4-x',moves[j][0]*100+'%');p.style.setProperty('--r4-y',moves[j][1]*100+'%');track.append(p);}
-   const hole=[.067,.733,.866,.113];shaft(hole);place(84.6);
- }else if(profile==='vw'){
-   // The floor plate is an authored blade deck. Its central petals open into
-   // the pressure chamber while the surrounding housing remains fixed.
-   const wells=[[.246,.662,.508,.128],[.218,.708,.564,.067],[.216,.709,.568,.069],[.216,.709,.568,.069]];
-   shaft(wells[i]);
-   const wind=node('r4-air');let [x,y,w,h]=wells[i];pos(wind,[x,y-.16,w,h+.16]);layer.append(wind);
-   // Rotate existing raster fan faces where the room actually has fans.
-   const fans=[[[.283,.645,.084,.032],[.626,.645,.084,.032]],[],[[.032,.497,.101,.077],[.864,.497,.101,.077]],[[.05,.05,.15,.084],[.804,.05,.15,.084]]][i];
-   for(const r of fans){let fan=node('r4-bearing');pos(fan,r);crop(fan,...r);layer.append(fan);}
-   place(i===0?73.1:76.4);
- }else if(profile==='fd'){
-   // Existing rectangular shaft and raster metal lift. The front rim is a fixed occluder.
-   place(64.0);
- }else if(profile==='os'){
-   // Unlatch the inner stone wheel to reveal a storage gallery. The crate is
-   // already visible behind its shutters before advancing to the existing trolley/pedestal.
-   const vaultRects=[[.273,.284,.454,.255],[.285,.306,.43,.242],[.275,.2735,.45,.253],[.275,.2585,.45,.253]];
-   const r=vaultRects[i],vault=node('r4-vault'),cavity=node('r4-cavity');pos(vault,r);pos(cavity,r);frame.append(cavity,vault);
-   for(const side of ['left','right']){let p=node('r4-vault-part '+side);crop(p,...r);vault.append(p);}
-   frame.style.setProperty('--r4-source',([54.8,54.8,53.8,52.4][i])+'%');
-   frame.style.setProperty('--r4-lip',([64.8,69.1,66.1,64.0][i])+'%');
-   place([64.8,69.1,66.1,64.0][i]);
- }else if(profile==='gv'){
-   // A real existing gravity core from the room's authored art lowers a
-   // chest from outside the upper frame. The field weakens near floor contact.
-   const core=document.createElement('img');core.className='r4-gravity-core';core.src=art('sfera');core.alt='';core.draggable=false;layer.append(core);
-   let field=node('r4-field');cart.prepend(field);place(74);
+function permafrostBoulder(el,frame,photo,track,seat,cart,i){
+ const n=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
+ track.remove();
+ const frozen=n('img','pf-frozen-chest');frozen.src=art('baule');frozen.alt='';frozen.draggable=false;
+ const block=n('div','pf-block');
+ const shards=[
+ ['0% 0%,32% 0%,51% 27%,43% 46%,0% 37%',-24,24,-22,0],
+ ['32% 0%,100% 0%,100% 32%,62% 39%,51% 27%',25,26,23,.06],
+ ['0% 37%,43% 46%,38% 66%,0% 76%',-34,34,-18,.16],
+ ['51% 27%,62% 39%,59% 61%,43% 46%',10,46,48,.20],
+ ['62% 39%,100% 32%,100% 69%,59% 61%',36,40,30,.12],
+ ['0% 76%,38% 66%,43% 46%,59% 61%,48% 100%,0% 100%',-20,25,-20,.28],
+ ['59% 61%,100% 69%,100% 100%,48% 100%',25,22,18,.30]];
+ for(const [poly,x,y,r,delay] of shards){
+  const piece=n('span','pf-ice-piece');piece.style.clipPath='polygon('+poly+')';piece.style.setProperty('--pf-x',x+'%');piece.style.setProperty('--pf-y',y+'%');piece.style.setProperty('--pf-r',r+'deg');piece.style.setProperty('--pf-delay',delay+'s');block.append(piece);
  }
- el.dataset.r4Mechanism=profile;
+ const shade=n('div','pf-contact');frame.insertBefore(shade,seat);frame.insertBefore(frozen,seat);frame.insertBefore(block,seat);
+ seat.querySelector('.ig-socket').src=art(i===1?'frammento-speciale':'frammento-comune');
+ el.dataset.r4Mechanism='ig-ice-boulder';
 }
 
 function open({onClose,eco,onUpdate}={}){
@@ -124,14 +91,14 @@ function open({onClose,eco,onUpdate}={}){
   s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(busy?'Meccanismo in movimento.':st[index]===0?(index===1?(specialAvailable()?'Trascina il frammento speciale Ghiaccio nell’incavo del cristallo.':'Recupera il frammento speciale nella Rimessa delle Turbine.'):'Trascina il frammento Ghiaccio nell’incavo del cristallo.') :st[index]===1?'Il cristallo si frattura e apre il deposito.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(busy?'Il ghiaccio si sta frantumando.':st[index]===0?(index===1?(specialAvailable()?'Trascina il frammento speciale Ghiaccio nella frattura del ghiaccio.':'Recupera il frammento speciale nella Rimessa delle Turbine.'):'Trascina il frammento Ghiaccio nella frattura del ghiaccio.') :st[index]===1?'Il blocco di ghiaccio si frantuma e libera il baule.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
   // R3: avvio automatico dopo innesto (anche per un salvataggio precedente).
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central()||i===1&&!specialAvailable())return;if(i===1)localStorage.setItem(Key,'usato');st[i]=1;save();armed=false;sound('incastra');refresh();}
- function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:2400)},reduced.matches?30:1200);}
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del cristallo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
+ function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:300)},reduced.matches?30:2300);}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca la frattura nel ghiaccio.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -265,11 +232,11 @@ function open({onClose,eco,onUpdate}={}){
  }
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Centrale del disgelo per ricevere 30+30.':'Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
- for(let i=0;i<4;i++){const el=n('div','cc-pane ig-pane'),frame=n('div','ig-frame'),photo=im('ig-photo',art('sala-'+(i+1))),door=im('ig-door',art('porta')),track=n('div','ig-door-track'),
+ for(let i=0;i<4;i++){const el=n('div','cc-pane ig-pane'),frame=n('div','ig-frame'),photo=im('ig-photo',art('permafrost-room-'+(i+1))),door=im('ig-door',art('porta')),track=n('div','ig-door-track'),
    seat=b('ig-seat','Inserisci il frammento'),key=b('ig-key','Frammento '+(i===1?'speciale':'comune')),cart=b('ig-cart','Apri il baule'),foil=b('ig-foil','Apri il pacchetto');
   seat.append(im('ig-socket '+(i===1?'special':'common'),art(i===1?'incavo-speciale':'incavo-comune')),im('ig-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('ig-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('ig-cart-img',art('baule')),im('ig-cart-open',art('baule-aperto')));foil.append(im('ig-pack',packet()));
-  el.style.setProperty('--ig-room-art','url('+art('sala-'+(i+1))+')');track.append(door);
-  frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+  el.style.setProperty('--ig-room-art','url('+art('permafrost-room-'+(i+1))+')');track.append(door);
+  frame.append(photo,track,seat,key,cart,foil);permafrostBoulder(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
  function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}

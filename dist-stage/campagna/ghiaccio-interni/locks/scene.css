@@ -170,3 +170,36 @@
 .ig-scena .ig-frame .ig-foil{top:64%;width:21%}
 .ig-pane[data-motion=pack] .ig-foil{animation:r5-ice-packet .85s cubic-bezier(.15,.83,.3,1) both}
 @keyframes r5-ice-packet{0%{top:74%;transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:64%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* Permafrost V6 — four authored stone interiors. Chest is already on the floor,
+   encapsulated in natural raster ice, not an elevator or a wall lock. */
+.ig-scena .ig-frame{width:min(100%,56.25vh);height:100%;isolation:isolate;}
+.ig-scena .ig-frame .pf-contact{position:absolute;left:12%;width:76%;top:75%;height:4%;border-radius:50%;background:#0009;filter:blur(8px);z-index:1;pointer-events:none}
+.ig-scena .ig-frame .pf-frozen-chest{position:absolute;left:50%;top:77%;width:45%;height:auto;transform:translate(-50%,-100%);object-fit:contain;filter:brightness(.85) saturate(.62);z-index:2;pointer-events:none}
+.ig-scena .pf-block{position:absolute;left:50%;top:78%;width:79%;aspect-ratio:4/3;transform:translate(-50%,-100%);z-index:4;pointer-events:none;filter:drop-shadow(0 3px 4px #0e2534a0)}
+.ig-scena .pf-ice-piece{position:absolute;inset:0;background:url(art/permafrost-ice.webp) center/100% 100% no-repeat;opacity:.86;transform-origin:50% 70%;will-change:transform,opacity}
+.ig-scena .ig-frame button.ig-seat{left:52%;top:54.5%;width:24%;height:13%;z-index:5;visibility:visible}
+.ig-scena .ig-seat:has(.special)::before{display:none!important}
+.ig-scena .ig-seat .ig-socket{opacity:.94!important;display:block;width:40%;height:auto;filter:brightness(.20) saturate(.42) drop-shadow(0 1px 2px #c4eeff);background:none;clip-path:none}
+.ig-scena .ig-pane[data-phase="1"] .ig-seat .ig-socket{opacity:0!important}
+.ig-scena .ig-seat .ig-installed-gem{width:40%;height:auto}
+.ig-scena .ig-pane[data-motion=turn] .ig-seat .ig-installed-gem{animation:pf-insert 2.3s ease both}
+@keyframes pf-insert{0%{opacity:1;transform:translate(-50%,-50%)}18%{filter:drop-shadow(0 0 6px #b1eaff);opacity:1;transform:translate(-50%,-50%) scale(.94)}66%{filter:drop-shadow(0 0 14px #b1eaff);opacity:.2}100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+.ig-scena .ig-pane[data-motion=turn] .pf-ice-piece{animation:pf-fracture calc(2.3s - var(--pf-delay)) var(--pf-delay) cubic-bezier(.44,.07,.29,1) both;}
+@keyframes pf-fracture{
+ 0%,15%{transform:none;opacity:.86;filter:none}
+ 30%{transform:translateX(calc(var(--pf-x)*.04));opacity:.88;filter:brightness(1.17)}
+ 50%{transform:translate(calc(var(--pf-x)*.16),calc(var(--pf-y)*.06)) rotate(calc(var(--pf-r)*.10));opacity:.88;filter:brightness(1.08)}
+ 76%{transform:translate(calc(var(--pf-x)*.62),calc(var(--pf-y)*.60)) rotate(calc(var(--pf-r)*.65)) scale(.83);opacity:.8}
+ 100%{transform:translate(var(--pf-x),var(--pf-y)) rotate(var(--pf-r)) scale(.60);opacity:0}
+}
+.ig-scena .ig-pane:is([data-phase="2"],[data-phase="3"]) :is(.pf-block,.pf-frozen-chest,.ig-seat){display:none!important}
+.ig-scena .ig-frame button.ig-cart{top:77%;left:50%;width:45%;aspect-ratio:386/300;transform:translate(-50%,-100%);z-index:3;filter:drop-shadow(0 4px 3px #01070ab0)}
+.ig-scena .ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:none!important}
+.ig-scena .ig-frame button.ig-cart[hidden]{display:none!important}
+.ig-scena .ig-cart img{object-fit:contain;object-position:center bottom}
+.ig-scena .ig-frame .ig-key{top:88%;left:78%;width:17%}
+.ig-scena .ig-frame .ig-foil{top:55%}
+.ig-scena .ig-pane[data-motion=pack] .ig-foil{animation:pf-pack .85s cubic-bezier(.15,.83,.3,1) both}
+@keyframes pf-pack{0%{top:68%;transform:translate(-50%,-50%) scale(.35);opacity:0}32%{opacity:1}100%{top:55%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ig-scena .pf-ice-piece,.ig-scena .ig-installed-gem{animation:none!important}}
