@@ -35,11 +35,11 @@ function sound(action){
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
  // The card rewards are reversible previews pending the user's card choices.
- const packPreviewOnly=true, originalPhases=[st[0],st[1]];
- const save=()=>{const durable=[...st];durable[0]=originalPhases[0];durable[1]=originalPhases[1];write(durable);};
+ const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key)), originalPhases=[st[0],st[1]];
+ const save=()=>{const durable=[...st];durable[0]=originalPhases[0];if(packPreviewOnly)durable[1]=originalPhases[1];write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
- delete receipts[0];delete receipts[1];
- const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];delete durable[0];delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
+ delete receipts[0];if(packPreviewOnly)delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];delete durable[0];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
  const d=n('dialog','cc-scena cv-scena');d.id='caveau-delle-leghe';d.setAttribute('aria-label','Caveau delle Leghe');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Caveau delle Leghe'),subtitle);
@@ -50,9 +50,11 @@ function open({onClose,eco,onUpdate}={}){
  const previewKey=()=>!['trovato','usato'].includes(localStorage.getItem(Key));const showPreview=()=>previewKey();
  const reward=async i=>{
   if(i===1){
-   const p=frameElement?.caveauWallet?.previewPack?.();
-   if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};
-   return {...p,note:'Anteprima: leggendaria da confermare. Nessuna carta accreditata.'};
+   let p;
+   if(packPreviewOnly){p=frameElement?.caveauWallet?.previewPack?.();if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};return {...p,note:'Anteprima: nessuna carta accreditata.'};}
+   d.dataset.riscossione='pack';
+   try{p=await frameElement?.caveauWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}
+   return p?.ok&&p.cards?.length===7?p:{ok:false,reason:p?.reason||'catalogo'};
   }
   if(i===0){
    const p=frameElement?.caveauWallet?.previewSingle?.();
@@ -71,7 +73,7 @@ function open({onClose,eco,onUpdate}={}){
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
- function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();armed=false;sound('incastra');refresh();}
+ function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;if(i===1&&!packPreviewOnly&&localStorage.getItem(Key)==='trovato')localStorage.setItem(Key,'usato');st[i]=1;save();armed=false;sound('incastra');refresh();}
  function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:1800)},reduced.matches?30:850);}
  function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo della serratura.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
