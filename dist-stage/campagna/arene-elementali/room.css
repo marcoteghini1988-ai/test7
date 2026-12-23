@@ -39,3 +39,13 @@
 
 /* Home camera R2 */
 .arena-elementare-native .fa-panorama{touch-action:pan-y}.arena-elementare-native[data-fase=aperta] .fa-panorama::after{content:none!important;background:none!important}.arena-elementare-native[data-fase=aperta] .fa-orbit{filter:none;image-rendering:auto}
+
+/* Staging: field first. The hitbox corresponds to the projected inlaid approach. */
+.fa-room[data-arena-inside=true] .fa-panorama::after{display:none!important;content:none!important}
+.fa-room[data-arena-inside=true] .fa-encounter{transform:none!important}
+.fa-room[data-arena-inside=true] .fa-orbit{image-rendering:auto;filter:none!important}
+.fa-room[data-arena-inside=true] .fa-door{transform:none!important;border-radius:4px;padding:0!important}
+.fa-room[data-arena-inside=true] .fa-door:focus-visible{outline:2px solid #e8c792;outline-offset:3px}
+.fa-room[data-arena-inside=true] .fa-door-name{display:none!important}
+.fa-room[data-arena-approach=true] :is(.fa-door,.fa-action,.fa-panorama,.fa-boss-hit){pointer-events:none!important}
+.fa-room[data-arena-approach=true] .fa-door{visibility:hidden!important}

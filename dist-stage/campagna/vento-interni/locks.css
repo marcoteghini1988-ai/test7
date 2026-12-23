@@ -104,3 +104,39 @@
 
 body dialog[data-citta-uniforme] .cc-top{position:static!important}
 .vw-scena .cc-sala{display:none!important}
+
+
+/* r4 – original raster pieces and a fixed scene-space occlusion edge. */
+.r4-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.r4-well{position:absolute;transform:none;border-radius:50%;overflow:hidden;visibility:hidden;box-shadow:inset 0 2px 6px #000b;background:radial-gradient(ellipse at 50% 80%,#142832 0,#060d12 45%,#020507 90%);z-index:1}
+[data-phase="1"] .r4-well,[data-phase="2"] .r4-well,[data-phase="3"] .r4-well{visibility:visible}
+.r4-lid{position:absolute;inset:0;background-repeat:no-repeat;transform:translateX(0)}
+.r4-lid.left{clip-path:inset(0 50% 0 0)}
+.r4-lid.right{clip-path:inset(0 0 0 50%)}
+[data-motion="turn"] .r4-lid.left{animation:r4-open-left 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-motion="turn"] .r4-lid.right{animation:r4-open-right 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-phase="2"] .r4-lid.left,[data-phase="3"] .r4-lid.left{transform:translateX(-104%)}
+[data-phase="2"] .r4-lid.right,[data-phase="3"] .r4-lid.right{transform:translateX(104%)}
+@keyframes r4-open-left{0%,30%{transform:translateX(0)}100%{transform:translateX(-104%)}}
+@keyframes r4-open-right{0%,30%{transform:translateX(0)}100%{transform:translateX(104%)}}
+.r4-delivery{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(0 0 calc(100% - var(--r4-lip)) 0)}
+.r4-delivery>button{pointer-events:auto}
+.r4-delivery>button[hidden]{display:none!important}
+.r4-delivery .r4-carrier{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:125%;height:17%;background-repeat:no-repeat;border-radius:50%;clip-path:ellipse(49% 49%);box-shadow:inset 0 1px 5px #fff3;filter:drop-shadow(0 2px 3px #0009);z-index:0}
+.r4-delivery .r4-carrier~img{bottom:8%;height:92%;object-fit:contain;z-index:1}
+@keyframes r4-lift-from-depth{0%{top:calc(var(--r4-lip) + 32%);transform:translate(-50%,-100%)}75%{top:calc(var(--r4-lip) + 2%)}100%{top:var(--r4-lip);transform:translate(-50%,-100%)}}
+@media(prefers-reduced-motion:reduce){.r4-lid,.r4-crystal-piece,.r4-air,.r4-bearing,.r4-vault-part,.r4-gravity-core,.r4-field{animation:none!important;transition:none!important}}
+
+
+.vw-scena .r4-bearing{position:absolute;visibility:hidden;border-radius:50%;background-repeat:no-repeat;transform:rotate(0);filter:brightness(1.15)}
+.vw-pane:is([data-motion=turn],[data-motion=arrive]) .r4-bearing{visibility:visible;animation:r4-fan-rotation .37s linear infinite}
+@keyframes r4-fan-rotation{to{transform:rotate(360deg)}}
+.vw-scena .r4-air{position:absolute;visibility:hidden;opacity:0;border-radius:45%;background:repeating-linear-gradient(105deg,transparent 0 12%,#bdffff49 13%,#9be9e40d 14% 20%);mask-image:radial-gradient(ellipse at 50% 75%,#000,transparent 69%);filter:blur(.5px)}
+.vw-pane:is([data-motion=turn],[data-motion=arrive]) .r4-air{visibility:visible;opacity:.76;animation:r4-air-up .8s linear infinite}
+@keyframes r4-air-up{from{background-position:center 25%}to{background-position:center -90%}}
+.vw-scena .r4-well{background:radial-gradient(ellipse at 50% 76%,#23717b,#102c35 54%,#030f17 92%)}
+.vw-scena .r4-carrier{border:2px solid #bda26e;box-shadow:inset 0 2px 4px #82d5d677;filter:drop-shadow(0 2px 2px #0d363f)}
+.vw-scena .vw-frame button.vw-cart{top:var(--r4-lip);width:39%;aspect-ratio:1.15;clip-path:none!important;filter:drop-shadow(0 4px 4px #0009)}
+.vw-scena .vw-pane[data-motion=arrive] .vw-frame button.vw-cart{animation:r4-lift-from-depth 2.4s cubic-bezier(.28,.03,.32,1) both}
+.vw-scena .vw-pane[data-motion=turn] .vw-installed-gem{animation:wind-rotor 1.2s ease-in-out both}
+.vw-scena .vw-frame .vw-foil{top:52%}

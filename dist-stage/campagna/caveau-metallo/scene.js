@@ -74,7 +74,17 @@ function open({onClose,eco,onUpdate}={}){
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;if(i===1&&!packPreviewOnly&&localStorage.getItem(Key)==='trovato')localStorage.setItem(Key,'usato');st[i]=1;save();armed=false;sound('incastra');refresh();}
- function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:1800)},reduced.matches?30:850);}
+ function turn(i){
+  if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;
+  busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');
+  timer=setTimeout(()=>{
+   if(dead)return;const rider=el.querySelector('.cv-lift-rider');st[i]=2;el.dataset.motion='arrive';save();refresh();
+   let done=false;
+   const finish=()=>{if(done)return;done=true;clearTimeout(timer);rider.removeEventListener('animationend',onEnd);if(dead)return;busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});};
+   const onEnd=e=>{if(e.target===rider&&e.animationName==='cv-hoist-load-r4')finish();};
+   rider.addEventListener('animationend',onEnd);timer=setTimeout(finish,reduced.matches?30:3400);
+  },reduced.matches?30:850);
+ }
  function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo della serratura.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real

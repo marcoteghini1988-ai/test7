@@ -49,3 +49,8 @@
 .terra-room button.tr-chest img{object-position:center bottom}
 .terra-room button.tr-gem img{object-position:center bottom}
 .terra-room[data-floor=lower] .tr-gem{top:62%}
+
+.terra-room .tr-ride-r3{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:5;pointer-events:none;background:#261b14;will-change:opacity}
+.terra-room .tr-shaft-r3{position:absolute;top:0;left:0;width:100%;height:200%;object-fit:fill;clip-path:inset(0 0 30% 0);will-change:transform}
+.terra-room .tr-rail-r3{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;clip-path:polygon(0 60%,8% 62%,13% 68%,13% 71%,87% 71%,87% 68%,92% 62%,100% 60%,100% 100%,0 100%);pointer-events:none}
+.terra-room .tr-arrival-r3{z-index:4;transform-origin:50% 58%;will-change:transform}

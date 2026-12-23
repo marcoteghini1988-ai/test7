@@ -141,3 +141,12 @@ dialog.vento-rimessa .wr-action,dialog.vento-rimessa .wr-step{min-height:44px;bo
 
 body dialog[data-citta-uniforme] .wr-header{position:static!important}
 :root body .vento-rimessa[data-citta-uniforme] .wr-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:calc(var(--citta-interior-hud,0px) + 7px)!important;left:9px!important}
+
+/* R3: authentic entrance/door crop from existing scene, independent cabin, no
+   all-layer fade-out. Every painted gate retains its exact original texture. */
+.vento-rimessa .ride-r3-aperture{position:absolute;background:radial-gradient(ellipse at 50% 80%,#202831 0%,#101417 67%,#0a0c0f 100%);pointer-events:none;z-index:2;overflow:hidden}
+.vento-rimessa .ride-r3-panel{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;user-select:none;pointer-events:none;backface-visibility:hidden;will-change:transform}
+.vento-rimessa[data-mode=moving] .wr-landing{pointer-events:none;will-change:transform,opacity}
+.vento-rimessa[data-mode=moving] .wr-ride-space{isolation:isolate;will-change:opacity;background:#171b20}
+.vento-rimessa[data-mode=moving] .wr-ride-space .wr-shaft{animation:none!important;transition:none!important;will-change:transform}
+.vento-rimessa[data-mode=moving] .wr-cabina{transition:none!important;will-change:transform;pointer-events:none}

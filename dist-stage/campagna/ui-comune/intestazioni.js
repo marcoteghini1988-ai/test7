@@ -9,15 +9,29 @@
  ];
  const marketStyle=new URL('comune.css',document.currentScript.src).href, marketWatched=new WeakSet(), marketRooms=new Map();
  let queued=0;
+
+ function visible(e){
+  const r=e.getBoundingClientRect(),s=e.ownerDocument.defaultView.getComputedStyle(e);
+  return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0;
+ }
  function pos(room,base=window){
-  let y=room.getBoundingClientRect().top;
-  try{for(let w=base,i=0;w.parent!==w&&i<6;i++){
-   const f=w.frameElement;if(!f)break;
-   y+=f.getBoundingClientRect().top+f.clientTop;
-   const hud=f.ownerDocument.querySelector('.pull-home-hud .helios-thread');
-   if(hud)return Math.max(0,Math.ceil(hud.getBoundingClientRect().bottom-y));
-   w=w.parent;
-  }}catch{}return 0;
+  let y=room.getBoundingClientRect().top,scale=1;
+  try{
+   for(let w=base,i=0;w.parent!==w&&i<8;i++){
+    const f=w.frameElement;if(!f)break;
+    const rect=f.getBoundingClientRect(), ratio=f.offsetHeight>0?rect.height/f.offsetHeight:1;
+    const zoom=Number.isFinite(ratio)&&ratio>0?ratio:1;
+    y=rect.top+(f.clientTop+y)*zoom;scale*=zoom;
+    const hud=f.ownerDocument.querySelector('.pull-home-hud .helios-thread');
+    if(hud&&visible(hud)){
+     const controls=[hud,...hud.querySelectorAll('.home-pilot-mark,.collaudo2040-zaino,.thread-repairs,.helios-settings')];
+     const bottom=Math.max(...controls.filter(visible).map(e=>e.getBoundingClientRect().bottom));
+     return Math.max(0,Math.ceil((bottom-y)/scale));
+    }
+    w=w.parent;
+   }
+  }catch{}
+  return 0;
  }
  function watchMarket(frame){
   if(!(frame instanceof HTMLIFrameElement)||marketWatched.has(frame))return;
@@ -48,23 +62,48 @@
   // Wait for that screen rather than treating the first iframe load as final.
   frame.addEventListener('load',attach);timer=setInterval(attach,220);attach();
  }
+
+ let navTimer=0;
  function refresh(){
   queued=0;
   document.querySelectorAll('iframe[src*=mercatoTerritorio]').forEach(watchMarket);
   for(const [frame,{shell,w}] of marketRooms){if(frame.isConnected&&shell.isConnected){const y=pos(shell,w)+'px';if(shell.style.getPropertyValue('--citta-interior-hud')!==y)shell.style.setProperty('--citta-interior-hud',y);}else marketRooms.delete(frame);}
+  const rooms=new Map();
   for(const [roomSel,backSel,titleSel] of layouts)for(const room of document.querySelectorAll(roomSel)){
    if(room.matches('dialog:not([open]),[hidden]'))continue;
    const back=room.querySelector(backSel);if(!back||back.hidden)continue;
-   if(!room.hasAttribute('data-citta-uniforme'))room.dataset.cittaUniforme='';
-   if(!back.hasAttribute('data-citta-room-back'))back.dataset.cittaRoomBack='';
    let title=room.querySelector(titleSel);
    if(!title&&room.matches('.f1-room:not([data-luce-prismi])')){
     title=room.querySelector('[data-citta-room-title]');
     if(!title){title=document.createElement('h2');title.textContent='Edificio delle quattro serrature';room.append(title);}
    }
+   rooms.set(room,{back,title});
+  }
+  for(const room of document.querySelectorAll('dialog[open]')){
+   if(rooms.has(room))continue;
+   const back=room.querySelector('button.eclissi-room-return,button[data-citta-room-back]');
+   // A destination reached by a vehicle explicitly has no back button.
+   if(!back||back.hidden||back.closest('[hidden]'))continue;
+   const header=back.closest('header'),title=room.querySelector('[data-citta-room-title]')||header?.querySelector('h2,h1,strong');
+   rooms.set(room,{back,title});
+   if(header&&room.contains(header))header.dataset.cittaSafeHeader='';
+  }
+  for(const [room,{back,title}] of rooms){
+   if(!room.hasAttribute('data-citta-uniforme'))room.dataset.cittaUniforme='';
+   if(!back.hasAttribute('data-citta-room-back'))back.dataset.cittaRoomBack='';
    if(title&&!title.hasAttribute('data-citta-room-title'))title.dataset.cittaRoomTitle='';
    const top=String(pos(room))+'px';if(room.style.getPropertyValue('--citta-interior-hud')!==top)room.style.setProperty('--citta-interior-hud',top);
+   // Account for headers/other wrappers that are themselves positioned.
+   // Set CSS offsets using the actual containing block, not a second HUD inset.
+   room.dataset.cittaSafeRoom='';
+   for(const node of [back,title].filter(Boolean)){
+    const offset=node.offsetParent, offsetY=offset?offset.getBoundingClientRect().top-room.getBoundingClientRect().top:0;
+    const safeTop=Math.max(0,parseFloat(top)+7-offsetY);
+    const v=safeTop+'px';if(node.style.getPropertyValue('--citta-r3-return-y')!==v)node.style.setProperty('--citta-r3-return-y',v);
+   }
   }
+  if((rooms.size||marketRooms.size)&&!navTimer)navTimer=setInterval(schedule,180);
+  if(!rooms.size&&!marketRooms.size&&navTimer){clearInterval(navTimer);navTimer=0;}
  }
  function schedule(){if(!queued)queued=requestAnimationFrame(refresh);}
  const o=new MutationObserver(schedule);o.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','data-scena','data-interno']});

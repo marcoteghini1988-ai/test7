@@ -55,7 +55,7 @@ function open(o){
  portrait.alt=''; quote.setAttribute('aria-live','polite');
  const next=btn('fa-speech-next jade-key','Continua','Continua');
  info.append(node('h3','',o.boss.name),quote,next);speech.append(portrait,info);el.append(speech);
- const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Entra','Entra');
+ const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Scendi al campo','Scendi al campo');
  status.setAttribute('role','status');footer.append(tier,prize,status,enter);el.append(footer);
  const swipe=node('p','aea-swipe','Scorri a destra o a sinistra');el.append(swipe);
  const entries=Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t}));
@@ -68,18 +68,18 @@ function open(o){
   if(!pct){b.hidden=true;return;}const [l,t,w,h]=pct;
   b.style.cssText='left:'+l*100+'%;top:'+t*100+'%;width:'+w*100+'%;height:'+h*100+'%';b.hidden=false;
  };
- const draw=(settled=true)=>orbit?.(position,settled&&Math.abs(position-direction)<.002&&!drag?.horizontal);
+ const draw=(settled=true)=>orbit?.(position,settled&&Math.abs(position-direction)<.002&&!drag?.horizontal,phase());
  function resize(){
   const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
   const ratio=elementHD?Math.min(2,1350/Math.max(w,h),Math.max(1,devicePixelRatio)):(ombraHD||metalloHD)?Math.min(2,1350/Math.max(w,h),Math.max(1,devicePixelRatio)):Math.min(1.3,1000/Math.max(w,h),Math.max(1,devicePixelRatio));
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
   draw();
-  if(!profile||!staticView.naturalWidth)return;
-  const scale=Math.max(w/staticView.naturalWidth,h/staticView.naturalHeight);
+  if(!profile||!orbit&&!staticView.naturalWidth)return;
+  const scale=orbit?1:Math.max(w/staticView.naturalWidth,h/staticView.naturalHeight);
   const sw=staticView.naturalWidth*scale,sh=staticView.naturalHeight*scale;
   const [xp,yp]=profile.feet;
-  const x=clamp((w-sw)*.5+xp*sw,w*.20,w*.63), y=(h-sh)*.5+yp*sh;
-  const figHeight=clamp(profile.height*sh,48,Math.min(w*.22,h*.11,108));
+  const point=orbit?.placement?.(), x=point?.x??clamp((w-sw)*.5+xp*sw,w*.20,w*.63), y=point?.y??((h-sh)*.5+yp*sh);
+  const figHeight=point?.height??clamp(profile.height*sh,48,Math.min(w*.22,h*.11,108));
   model?.resize(w,h,ratio,{x,y,height:figHeight});
   const target=model?.bossTarget(w,h)??{x,y:y-figHeight*.46,width:50,height:figHeight+11};
   boss.style.left=target.x+'px';boss.style.top=target.y+'px';boss.style.width=target.width+'px';boss.style.height=target.height+'px';
@@ -87,7 +87,7 @@ function open(o){
 
  function loadOrbit(){
   if(orbitLoading||signal.aborted)return;orbitLoading=true;
-  import(new URL('orbit-home-r2.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
  }
 
  function refresh(){
@@ -98,8 +98,8 @@ function open(o){
   const speaking=state==='prima'&&line>=0;
   if(state!=='prima')line=-1;
   const ready=!!orbit||!!authored;
-  staticView.hidden=!authored&&duels&&!!orbit;
-  canvas.hidden=!duels||!orbit;sky.hidden=canvas.hidden;
+  staticView.hidden=!!orbit;
+  canvas.hidden=!orbit;sky.hidden=true;
   figures.hidden=state!=='prima'||!model;
   boss.hidden=state!=='prima'||speaking||!profile||gravityHD;
   boss.disabled=speaking;model?.visible(!figures.hidden&&!document.hidden);
@@ -118,8 +118,8 @@ function open(o){
   status.hidden=!status.textContent;
   viewport.inert=speaking;
   viewport.setAttribute('aria-label',duels?'Anello dell’Arena. Scorri a destra o a sinistra.':o.title);
-  if(duels)loadOrbit();
-  if(!drag&&(authored||duels&&orbit))draw();
+  loadOrbit();
+  if(!drag&&orbit)draw();
  }
  function firedLabel(){door.setAttribute('aria-label','Ingresso '+entries[selected].name.toLowerCase());}
  function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono ancora accessibili.';refresh();}
@@ -128,14 +128,14 @@ function open(o){
   if(!o.available('boss')){notice='Sconfiggi i nove sfidanti per affrontare '+o.boss.name+'.';refresh();return;}
   if(++line<profile.lines.length){quote.textContent=profile.lines[line];refresh();next.focus({preventScroll:true});return;}
   if(mock){line=-1;notice='Dialogo completato · nessun duello nella prova.';refresh();return;}
-  dispatched=true;close();o.challenge('boss');
+  dispatched=true;line=-1;refresh();const launch=()=>{if(signal.aborted)return;close();o.challenge('boss');};if(orbit?.approach)orbit.approach(launch,resize);else launch();
  }
  function go(){
   if(gravityHD||dispatched||drag?.horizontal||phase()!=='aperta'||!o.available(entries[selected].id)||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
-  o.challenge(entries[selected].id);
+  const id=entries[selected].id,launch=()=>{if(!signal.aborted&&phase()==='aperta'&&o.available(id))o.challenge(id);};if(orbit?.approach)orbit.approach(launch);else launch();
  }
  function slide(target){
   if(phase()!=='aperta'||!authored&&!orbit){block();return;}

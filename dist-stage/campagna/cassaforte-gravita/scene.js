@@ -33,6 +33,62 @@ function sound(action){
  }catch{}
 }
 
+
+function r4Mechanism(el,frame,photo,track,seat,cart,i){
+ const profile='gv',node=(cls)=>{let x=document.createElement('div');x.className=cls;return x;};
+ let layer=node('r4-layer'),delivery=node('r4-delivery');
+ const crop=(el,x,y,w,h,src=photo.src)=>{
+   el.style.backgroundImage='url("'+src+'")';
+   el.style.backgroundSize=100/w+'% '+100/h+'%';
+   el.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';
+ };
+ const pos=(el,[x,y,w,h])=>{Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});};
+ const shaft=(r,carrier=true)=>{
+   const [x,y,w,h]=r,well=node('r4-well');pos(well,r);
+   for(const side of ['left','right']){const part=node('r4-lid '+side);crop(part,x,y,w,h);well.append(part);}
+   layer.append(well);
+   if(carrier){let p=node('r4-carrier');crop(p,x,y,w,h);cart.prepend(p);}
+ };
+ const place=(lip)=>{frame.style.setProperty('--r4-lip',lip+'%');delivery.append(cart);frame.append(delivery);};
+ frame.insertBefore(layer,cart);
+ if(profile==='ig'){
+   // An authored circular permafrost seal is split exactly along six pre-existing fractures.
+   // The brass rim belongs to the architecture; it does not rotate or disappear.
+   track.replaceChildren();let polys=['50% 0%,50% 50%,0% 26%,0% 0%','50% 0%,100% 0%,100% 26%,50% 50%','100% 26%,100% 76%,50% 50%','100% 76%,100% 100%,50% 100%,50% 50%','50% 100%,0% 100%,0% 76%,50% 50%','0% 76%,0% 26%,50% 50%'];
+   let moves=[[-.8,-1],[.8,-1],[1.2,0],[.8,1],[-.8,1],[-1.2,0]];
+   for(let j=0;j<6;j++){let p=node('r4-crystal-piece');p.style.clipPath='polygon('+polys[j]+')';p.style.setProperty('--r4-x',moves[j][0]*100+'%');p.style.setProperty('--r4-y',moves[j][1]*100+'%');track.append(p);}
+   const hole=[.085,.55,.83,.145];shaft(hole);place(64.7);
+ }else if(profile==='vw'){
+   // The floor plate is an authored blade deck. Its central petals open into
+   // the pressure chamber while the surrounding housing remains fixed.
+   const wells=[[.246,.662,.508,.128],[.218,.708,.564,.067],[.216,.709,.568,.069],[.216,.709,.568,.069]];
+   shaft(wells[i]);
+   const wind=node('r4-air');let [x,y,w,h]=wells[i];pos(wind,[x,y-.16,w,h+.16]);layer.append(wind);
+   // Rotate existing raster fan faces where the room actually has fans.
+   const fans=[[[.283,.645,.084,.032],[.626,.645,.084,.032]],[],[[.032,.497,.101,.077],[.864,.497,.101,.077]],[[.05,.05,.15,.084],[.804,.05,.15,.084]]][i];
+   for(const r of fans){let fan=node('r4-bearing');pos(fan,r);crop(fan,...r);layer.append(fan);}
+   place(i===0?73.1:76.4);
+ }else if(profile==='fd'){
+   // Existing rectangular shaft and raster metal lift. The front rim is a fixed occluder.
+   place(64.0);
+ }else if(profile==='os'){
+   // Unlatch the inner stone wheel to reveal a storage gallery. The crate is
+   // already visible behind its shutters before advancing to the existing trolley/pedestal.
+   const vaultRects=[[.273,.284,.454,.255],[.285,.306,.43,.242],[.275,.2735,.45,.253],[.275,.2585,.45,.253]];
+   const r=vaultRects[i],vault=node('r4-vault'),cavity=node('r4-cavity');pos(vault,r);pos(cavity,r);frame.append(cavity,vault);
+   for(const side of ['left','right']){let p=node('r4-vault-part '+side);crop(p,...r);vault.append(p);}
+   frame.style.setProperty('--r4-source',([54.8,54.8,53.8,52.4][i])+'%');
+   frame.style.setProperty('--r4-lip',([64.8,69.1,66.1,64.0][i])+'%');
+   place([64.8,69.1,66.1,64.0][i]);
+ }else if(profile==='gv'){
+   // A real existing gravity core from the room's authored art lowers a
+   // chest from outside the upper frame. The field weakens near floor contact.
+   const core=document.createElement('img');core.className='r4-gravity-core';core.src=art('sfera');core.alt='';core.draggable=false;layer.append(core);
+   let field=node('r4-field');cart.prepend(field);place(74);
+ }
+ el.dataset.r4Mechanism=profile;
+}
+
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
  const packPreviewOnly=true;const originalPackPhase=st[1];
@@ -70,7 +126,7 @@ function open({onClose,eco,onUpdate}={}){
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();if(i===1&&!packPreviewOnly&&!showPreview())localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
- function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:1800)},reduced.matches?30:850);}
+ function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:2400)},reduced.matches?30:1200);}
  function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del volantino in bronzo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
@@ -203,7 +259,7 @@ function open({onClose,eco,onUpdate}={}){
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane gv-pane'),frame=n('div','gv-frame'),photo=im('gv-photo',art('sala-'+(i+1))),door=im('gv-door',art('volantino-'+(i+1))),track=n('div','gv-door-track'),seat=b('gv-seat','Inserisci il frammento'),key=b('gv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('gv-cart','Apri il baule'),foil=b('gv-foil','Apri il pacchetto');
   seat.append(n('span','gv-socket '+(i===1?'special':'common')),im('gv-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('gv-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));foil.append(im('gv-pack',packet()));
-  track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+  track.append(door);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('gv-filters');filters.innerHTML=`<defs><filter id="gv-gravita-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});

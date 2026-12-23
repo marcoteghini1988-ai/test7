@@ -59,3 +59,13 @@ html[data-eclissi-city-map-only] #app[data-scena=citta] #azioni-pannello{backgro
 :root body dialog.fa-room[data-arena-nav-safe] :is(.aea-swipe,.fa-luce-swipe){
  top:calc(var(--arena-return-y,7px) + 52px)!important;
 }
+
+/* R3 applies only to actual room return buttons; no visibility override. */
+:root body dialog[data-citta-safe-room] header[data-citta-safe-header]{position:static!important;pointer-events:none!important}
+:root body dialog[data-citta-safe-room][data-citta-safe-room][data-citta-safe-room][data-citta-safe-room] button[data-citta-room-back]:not([hidden]),
+:root body [data-citta-uniforme][data-citta-safe-room][data-citta-safe-room][data-citta-safe-room][data-citta-safe-room] button[data-citta-room-back]:not([hidden]){
+ top:var(--citta-r3-return-y,calc(var(--citta-interior-hud,0px) + 7px))!important;left:max(9px,env(safe-area-inset-left,0px))!important;pointer-events:auto!important;z-index:21!important
+}
+:root body [data-citta-uniforme][data-citta-safe-room][data-citta-safe-room][data-citta-safe-room][data-citta-safe-room] [data-citta-room-title]:not([hidden]){
+ top:var(--citta-r3-return-y,calc(var(--citta-interior-hud,0px) + 7px))!important
+}

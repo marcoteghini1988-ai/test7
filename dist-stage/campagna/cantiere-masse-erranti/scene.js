@@ -79,38 +79,111 @@ function open({onClose}={}){
    s.unlocked=true;persist(s);play('incastro');panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);
   }));dismiss();
  }
- function travel(target){
-  if(panelMode||!s.unlocked||mode==='moving'||target===mode)return;
+
+ async function travel(target){
+  if(panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
+  d.dataset.boarding='true';
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
-  message(down?'Discesa nel deposito a gravità inversa':'Risalita verso la Cantiere delle masse erranti');
-  const start=performance.now(),duration=reduce.matches?100:6400;
+  const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
   const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
+  const activeRig=shaft;
+  // Decode before committing. A slow texture must not skip the first frames.
+  await Promise.allSettled([activeRig.decode(),platform.decode(),upper.decode(),lower.decode()]);
+  if(!d.isConnected){delete d.dataset.boarding;return}
+  const style=getComputedStyle(world),w=world.clientWidth,h=world.clientHeight;
+  const travelType='gravity';
+  const gate={x:50,y:48};
+  if(travelType==='ice'){gate.x=down?54:51;gate.y=down?48:46;}
+  if(travelType==='wind'){gate.y=down?46:82;}
+  if(travelType==='hatch'){gate.y=down?46:56;}
+  if(travelType==='gravity'){gate.x=down?72:31;gate.y=down?60:63;}
+  // Actual authored entrance panel, separated from its matching background.
+  const overlays=[];
+  function doorPiece(poly,styleName){
+   const el=(from==='upper'?upper:lower).cloneNode();
+   el.className='ride-r3-panel '+styleName;el.style.clipPath=poly;source.append(el);overlays.push(el);return el;
+  }
+  let aperture=null;
+  if(travelType==='ice'){
+   const x=down?38:36,y=down?47:36,right=down?72:69,bottom=down?56.5:51;
+   const mid=(x+right)/2;
+   aperture=mk('div','ride-r3-aperture');
+   Object.assign(aperture.style,{left:x+'%',top:y+'%',width:(right-x)+'%',height:(bottom-y)+'%'});
+   source.append(aperture);overlays.push(aperture);
+   doorPiece('polygon('+x+'% '+y+'%,'+mid+'% '+y+'%,'+mid+'% '+bottom+'%,'+x+'% '+bottom+'%)','ride-r3-gate-left');
+   doorPiece('polygon('+mid+'% '+y+'%,'+right+'% '+y+'%,'+right+'% '+bottom+'%,'+mid+'% '+bottom+'%)','ride-r3-gate-right');
+   overlays[1].style.transformOrigin=x+'% '+((y+bottom)/2)+'%'; overlays[2].style.transformOrigin=right+'% '+((y+bottom)/2)+'%';
+  } else if(travelType==='hatch'&&down){
+   aperture=mk('div','ride-r3-aperture');
+   Object.assign(aperture.style,{left:'33.5%',top:'43.5%',width:'33%',height:'3.8%',clipPath:'polygon(11% 0,89% 0,100% 100%,0 100%)'});
+   source.append(aperture);overlays.push(aperture);
+   const hatch=doorPiece('polygon(37% 43.5%,63% 43.5%,67% 47.3%,33.5% 47.3%)','ride-r3-hatch');
+   hatch.style.transformOrigin='50% 43.5%';
+  }
+  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
+  message(down?'Discesa nel deposito a gravità inversa':'Risalita al Cantiere delle masse erranti');
+  const duration=reduce.matches?250:travelType==='wind'?9400:7600;
+  let start=null,motor=false;
+  const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText];
   upper.style.opacity=lower.style.opacity='1';
-  const setScene=(el,alpha,scale)=>{el.style.opacity=alpha;el.style.transform=`scale(${scale})`;};
-  let motor=false;
+  source.style.transformOrigin=gate.x+'% '+gate.y+'%';destination.style.transformOrigin='50% 51%';
+  // Set scene identity at the start; never fade all three layers to transparency.
+  source.style.opacity='1';destination.style.opacity='0';source.style.zIndex='2';destination.style.zIndex='1';
+  shaftView.style.opacity='0';shaftView.style.background='#16191f';
+  activeRig.style.opacity='1';
+  // Rails move relative to the cabin. Cache dimensions once per trip to avoid synchronous layouts.
+  const isWind=travelType==='wind',isIce=travelType==='ice';
+  activeRig.style.height=isWind||isIce?'100%':'220%';
+  activeRig.style.objectFit=isWind||isIce?'cover':'fill';
+  activeRig.style.transformOrigin=isWind?'50% 31%':isIce?'50% 90%':'50% 0%';
+  platform.style.transformOrigin='50% 100%';
   function tick(now){
    if(!d.isConnected)return;
-   const t=clamp((now-start)/duration),board=smooth(t/.18),leave=smooth((t-.82)/.18),shaftIn=smooth((t-.12)/.12),shaftOut=smooth((t-.77)/.12);
-   // Accelerate gently from the landing, run steadily along the guide rails, slow before arrival.
-   const course=clamp((t-.22)/.56),distance=smooth(course),position=down?distance:1-distance;
-   const drive=Math.sin(Math.PI*course),h=shaftView.clientHeight;
-   setScene(source,1-shaftIn,1+.88*board);setScene(destination,shaftOut,1+.88*(1-leave));
-   shaftView.style.opacity=String(shaftIn*(1-shaftOut));shaft.style.transform=`translate3d(0,${-(shaft.offsetHeight-h)*position}px,0)`;
-   platform.style.transform=`translate3d(${Math.sin(course*19)*.45*drive}%,${Math.sin(course*31)*.28*drive}%,0)`;
-   fog.style.opacity=String(.07+.07*drive);
+   if(start===null)start=now;
+   const t=clamp((now-start)/duration);
+   const open=ramp(t,.0,.12),board=ramp(t,.10,.26),depart=ramp(t,.18,.28),arrive=ramp(t,.73,.85),unboard=ramp(t,.84,1);
+   const course=clamp((t-.25)/.54),distance=course*course*(3-2*course);
+   const speed=6*course*(1-course);
+   // Boarding approaches the visible doorway, rather than zooming a random centre.
+   source.style.transform='scale('+lerp(1,2.25,board)+')';
+   if(aperture){aperture.style.opacity='1';
+    if(travelType==='ice'){overlays[1].style.transform='perspective(700px) rotateY('+(-87*open)+'deg)';overlays[2].style.transform='perspective(700px) rotateY('+(87*open)+'deg)';}
+    else if(overlays[1])overlays[1].style.transform='perspective(600px) rotateX('+(-84*open)+'deg)';
+   }
+   if(t>=.70){source.style.opacity='0';source.style.zIndex='1';destination.style.zIndex='2';destination.style.opacity='1';}
+   const incoming=lerp(1.70,1,unboard);
+   destination.style.transform='scale('+incoming+')';
+   shaftView.style.opacity=String(t<.70?depart:1-arrive);
+   const pos=down?distance:1-distance;
+   if(isWind){
+    // Both directions use their own authored route. Approach the cable anchor while
+    // the separate cabin stays on the same suspended path.
+    const magnify=1+2.7*distance;
+    activeRig.style.transform='translate3d(0,'+(-1.6*distance)+'%,0) scale('+magnify+')';
+    platform.style.transform='translate3d('+(Math.sin(course*Math.PI*2)*.7*speed)+'%,0,0) rotate('+(Math.sin(course*Math.PI*2)*.35*speed)+'deg)';
+   }else if(isIce){
+    // The icy shaft picture is in perspective: moving toward its convergence
+    // point is coherent; stretching it vertically would warp the ropes.
+    activeRig.style.transform='scale('+(1+1.6*pos)+')';
+    platform.style.transform='translate3d(0,'+(down?1.5:-1.5)*(board-unboard)+'%,0)';
+   }else{
+    activeRig.style.transform='translate3d(0,'+(-h*1.2*pos)+'px,0)';
+    platform.style.transform='translate3d(0,'+(travelType==='gravity'?1.5*Math.sin(Math.PI*course):0)+'%,0)';
+   }
+   fog.style.opacity=String(travelType==='gravity'?0.04+speed*.04:.025+speed*.025);
    d.dataset.rideProgress=String(Math.round(distance*100));
-   if(!motor&&t>.16&&!reduce.matches){motor=true;play('pedana',.22,true);}
-   if(motor&&activeAudio){activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'?0:.22)*(.45+.55*drive);}
-   if(t<1){rideFrame=requestAnimationFrame(tick);return;}
+   if(!motor&&t>.18&&!reduce.matches){motor=true;play('pedana',.18,true);}
+   if(motor&&activeAudio)activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.18)*(.3+.65*Math.min(1,speed));
+   if(t<1){rideFrame=requestAnimationFrame(tick);return}
    activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';
-   for(const el of [upper,lower,upperScene,lowerScene]){el.style.opacity='';el.style.transform='';}
-   delete d.dataset.rideProgress;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   [upper,lower,upperScene,lowerScene].forEach((el,i)=>el.style.cssText=originalStyles[i]);
+   overlays.forEach(el=>el.remove());
+   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
-  play('incastro',.17);tick(start);
+  play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
  function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('gemma-speciale','gvcs-gem-receipt'));dismiss('Raccogli');}
- function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.GravitaSalvage=Object.freeze({open,get opened(){return opened}});

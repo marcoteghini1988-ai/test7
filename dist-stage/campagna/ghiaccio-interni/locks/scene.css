@@ -107,3 +107,44 @@
 /* The load isn't translucent while its controls are temporarily disabled. */
 .ig-scena .ig-frame button.ig-cart:disabled{opacity:1!important;pointer-events:none}
 .ig-scena .ig-frame .ig-key{top:83%;left:77%}
+
+
+/* r4 – original raster pieces and a fixed scene-space occlusion edge. */
+.r4-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.r4-well{position:absolute;transform:none;border-radius:50%;overflow:hidden;visibility:hidden;box-shadow:inset 0 2px 6px #000b;background:radial-gradient(ellipse at 50% 80%,#142832 0,#060d12 45%,#020507 90%);z-index:1}
+[data-phase="1"] .r4-well,[data-phase="2"] .r4-well,[data-phase="3"] .r4-well{visibility:visible}
+.r4-lid{position:absolute;inset:0;background-repeat:no-repeat;transform:translateX(0)}
+.r4-lid.left{clip-path:inset(0 50% 0 0)}
+.r4-lid.right{clip-path:inset(0 0 0 50%)}
+[data-motion="turn"] .r4-lid.left{animation:r4-open-left 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-motion="turn"] .r4-lid.right{animation:r4-open-right 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-phase="2"] .r4-lid.left,[data-phase="3"] .r4-lid.left{transform:translateX(-104%)}
+[data-phase="2"] .r4-lid.right,[data-phase="3"] .r4-lid.right{transform:translateX(104%)}
+@keyframes r4-open-left{0%,30%{transform:translateX(0)}100%{transform:translateX(-104%)}}
+@keyframes r4-open-right{0%,30%{transform:translateX(0)}100%{transform:translateX(104%)}}
+.r4-delivery{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(0 0 calc(100% - var(--r4-lip)) 0)}
+.r4-delivery>button{pointer-events:auto}
+.r4-delivery>button[hidden]{display:none!important}
+.r4-delivery .r4-carrier{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:125%;height:17%;background-repeat:no-repeat;border-radius:50%;clip-path:ellipse(49% 49%);box-shadow:inset 0 1px 5px #fff3;filter:drop-shadow(0 2px 3px #0009);z-index:0}
+.r4-delivery .r4-carrier~img{bottom:8%;height:92%;object-fit:contain;z-index:1}
+@keyframes r4-lift-from-depth{0%{top:calc(var(--r4-lip) + 32%);transform:translate(-50%,-100%)}75%{top:calc(var(--r4-lip) + 2%)}100%{top:var(--r4-lip);transform:translate(-50%,-100%)}}
+@media(prefers-reduced-motion:reduce){.r4-lid,.r4-crystal-piece,.r4-air,.r4-bearing,.r4-vault-part,.r4-gravity-core,.r4-field{animation:none!important;transition:none!important}}
+
+
+.ig-scena .ig-door-track{left:50%;top:45.1%;width:41.5%;height:23.4%;aspect-ratio:auto;overflow:hidden;border-radius:50%;filter:none!important;z-index:3;background:radial-gradient(#04070b,#0d1822)}
+.ig-door-track .r4-crystal-piece{position:absolute;inset:0;background:url(art/sigillo-permafrost-r4.webp) center/100% 100% no-repeat;transform:translate(0,0)}
+.ig-pane[data-motion=turn] .r4-crystal-piece{animation:r4-thaw 1.2s cubic-bezier(.52,.01,.3,1) both}
+.ig-pane:is([data-phase="2"],[data-phase="3"]) .r4-crystal-piece{transform:translate(var(--r4-x),var(--r4-y));opacity:0}
+@keyframes r4-thaw{0%{transform:none;filter:none}34%{transform:none;filter:brightness(1.48)}78%{opacity:.9}100%{transform:translate(var(--r4-x),var(--r4-y));opacity:0;filter:brightness(1.1)}}
+.ig-scena .ig-seat{top:45.1%;left:50%;width:24%;height:13%;z-index:5}
+.ig-scena .ig-seat .ig-socket{opacity:0!important}
+.ig-scena .ig-seat:has(.special)::before{content:"";position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(art/frammento-speciale.webp) center/contain no-repeat;filter:brightness(.23) saturate(.7) drop-shadow(0 0 2px #bd9cfe)}
+.ig-pane[data-phase="1"] .ig-seat:before{display:none}
+.ig-scena .ig-seat .ig-installed-gem{width:37%;height:auto;}
+.ig-scena .ig-pane[data-motion=turn] .ig-seat .ig-installed-gem{animation:r4-ice-gem 1.2s ease both;}
+@keyframes r4-ice-gem{0%{filter:none;opacity:1;transform:translate(-50%,-50%)}33%{filter:drop-shadow(0 0 10px #d8f6ff) brightness(1.4);opacity:1}100%{filter:drop-shadow(0 0 20px #9eeaff);opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+.ig-scena .r4-well{background:radial-gradient(ellipse at 50% 80%,#306070,#0a1e2b 40%,#020a11 86%);border:1px solid #bfdfee77}
+.ig-scena .r4-carrier{filter:saturate(.7) drop-shadow(0 3px 4px #172d44aa);border:1px solid #8cc6df}
+.ig-scena .ig-frame button.ig-cart{top:var(--r4-lip);width:49%;aspect-ratio:620/494;filter:drop-shadow(0 4px 3px #0009)}
+.ig-scena .ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:r4-lift-from-depth 2.4s cubic-bezier(.38,.01,.31,1) both}
+.ig-scena .ig-frame .ig-foil{top:46%}

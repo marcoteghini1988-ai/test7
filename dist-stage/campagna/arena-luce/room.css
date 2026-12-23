@@ -175,3 +175,13 @@
 .arena-luce-native[data-fase=aperta] .fa-rostrum{background:none;text-shadow:0 2px 6px #0e1620,0 1px 3px #0e1620}
 .arena-luce-native[data-fase=aperta] .fa-detail{color:#fff3d4}
 
+
+/* Staging: field first. The hitbox corresponds to the projected inlaid approach. */
+.fa-room[data-arena-inside=true] .fa-panorama::after{display:none!important;content:none!important}
+.fa-room[data-arena-inside=true] .fa-encounter{transform:none!important}
+.fa-room[data-arena-inside=true] .fa-orbit{image-rendering:auto;filter:none!important}
+.fa-room[data-arena-inside=true] .fa-door{transform:none!important;border-radius:4px;padding:0!important}
+.fa-room[data-arena-inside=true] .fa-door:focus-visible{outline:2px solid #e8c792;outline-offset:3px}
+.fa-room[data-arena-inside=true] .fa-door-name{display:none!important}
+.fa-room[data-arena-approach=true] :is(.fa-door,.fa-action,.fa-panorama,.fa-boss-hit){pointer-events:none!important}
+.fa-room[data-arena-approach=true] .fa-door{visibility:hidden!important}

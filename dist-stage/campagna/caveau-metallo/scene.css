@@ -248,3 +248,22 @@
 @media(prefers-reduced-motion:reduce){
  .cv-scena .cv-frame .cv-hoist-motion{display:none!important}
 }
+
+/* Caveau R4: one continuous acceleration/braking curve; GPU transforms only. Load, two lines, drum and pulleys share 2.8 seconds and the same curve. */
+.cv-scena .cv-pane[data-motion=arrive] .cv-frame{animation:none!important;--cv-hoist-rise:0;--cv-hoist-speed:2.8s;--cv-hoist-ease:cubic-bezier(.40,0,.60,1)}
+.cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider{animation:cv-hoist-load-r4 var(--cv-hoist-speed) var(--cv-hoist-ease) both!important;will-change:transform}
+@keyframes cv-hoist-load-r4{from{transform:translate3d(0,76.0330579%,0)}to{transform:translate3d(0,0,0)}}
+.cv-scena .cv-frame .cv-hoist-line{height:52.7%!important;overflow:hidden;background:none!important}
+.cv-scena .cv-frame .cv-hoist-line::before{content:"";position:absolute;left:0;right:0;top:-80.170778%;height:150%;background:url(art/fune-acciaio.webp) center top / 100% auto repeat-y;transform:translate3d(0,46.5528159%,0)}
+.cv-scena .cv-pane:is([data-phase="2"],[data-phase="3"]) .cv-hoist-line::before{transform:translate3d(0,0,0)}
+.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-line::before{animation:cv-hoist-rope-r4 var(--cv-hoist-speed) var(--cv-hoist-ease) both;will-change:transform}
+@keyframes cv-hoist-rope-r4{from{transform:translate3d(0,46.5528159%,0)}to{transform:translate3d(0,0,0)}}
+.cv-scena .cv-hoist-motion .cv-drum-spin{background-position:center top}
+.cv-scena .cv-hoist-motion .cv-drum-spin::before{content:"";position:absolute;left:0;right:0;top:-96%;height:300%;background-image:inherit;background-size:100% 16%;background-repeat:repeat-y;background-position:center top}
+.cv-scena .cv-pane[data-motion=arrive] .cv-drum-spin::before{animation:cv-hoist-drum-r4 var(--cv-hoist-speed) var(--cv-hoist-ease) both;will-change:transform}
+@keyframes cv-hoist-drum-r4{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-32%,0)}}
+.cv-scena .cv-pane[data-motion=arrive] .cv-pulley-left img{animation:cv-hoist-pulley-left-r4 var(--cv-hoist-speed) var(--cv-hoist-ease) both;will-change:transform}
+.cv-scena .cv-pane[data-motion=arrive] .cv-pulley-right img{animation:cv-hoist-pulley-right-r4 var(--cv-hoist-speed) var(--cv-hoist-ease) both;will-change:transform}
+@keyframes cv-hoist-pulley-left-r4{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+@keyframes cv-hoist-pulley-right-r4{from{transform:rotate(0)}to{transform:rotate(-720deg)}}
+@media(prefers-reduced-motion:reduce){.cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider{animation:none!important;transform:none}.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-line::before{animation:none!important;transform:none}.cv-scena .cv-pane[data-motion=arrive] .cv-drum-spin::before,.cv-scena .cv-pane[data-motion=arrive] .cv-pulley-spin img{animation:none!important}}

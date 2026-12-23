@@ -69,8 +69,37 @@ function salvage({onClose}={}){
    col.append(button('▲',()=>rotate(-1),'jade-key tr-btn','Lettera precedente '+(i+1)),rot,button('▼',()=>rotate(1),'jade-key tr-btn','Lettera successiva '+(i+1)));bank.append(col);paint();});
   panel.append(bank,err,button('Apri il lucchetto',()=>{if(s.count<5){err.textContent='Trova prima le lettere nei tre bauli.';return}if(vals.map(v=>alphabet[v]).join('')!==s.code){err.textContent='Combinazione sbagliata.';return}s.open=true;save(K,s);fx('lift');hide();d.dataset.motion='unlock';const open=art('salvageTop-open','tr-bg tr-opened');frame.append(open);timeout(()=>{delete d.dataset.motion;render()},900)}),button('Chiudi',closePanel));
  }
- function ride(to){if(moving||!s.open||floor===to)return;moving=true;lock(true);d.dataset.floor='moving';let down=to==='lower';frame.replaceChildren(art('shaft','tr-shaft'),art('gabbia','tr-cage'));frame.dataset.direction=down?'down':'up';status.textContent=down?'Discesa nel pozzo…':'Risalita alla superficie…';fx('lift');
-   timeout(()=>{floor=to;moving=false;delete frame.dataset.direction;render();fx('lift')},4800)}
+
+ async function ride(to){
+  if(moving||!s.open||floor===to)return;
+  moving=true;lock(true);
+  const down=to==='lower',shaft=art('shaft','tr-shaft-r3'),rail=art('shaft','tr-rail-r3'),incoming=art(down?'salvageBottom':'salvageTop-open','tr-bg tr-arrival-r3');
+  await Promise.allSettled([shaft.decode(),rail.decode(),incoming.decode()]);
+  if(!d.isConnected)return;
+  const departing=frame.querySelector('.tr-bg'),layer=mk('div','tr-ride-r3');
+  layer.append(shaft,rail);frame.append(incoming,layer);
+  const h=frame.clientHeight;
+  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(x,a,b)=>smooth((x-a)/(b-a));
+  d.dataset.floor='moving';status.textContent=down?'Discesa nel pozzo…':'Risalita alla superficie…';fx('lift');
+  frame.inert=true;layer.style.opacity='0';incoming.style.opacity='0';
+  if(departing)departing.style.transformOrigin=down?'48% 51%':'84% 58%';
+  let start=null;
+  const duration=reduced.matches?250:7600;
+  function tick(now){
+   if(!d.isConnected)return;
+   if(start===null)start=now;
+   const t=clamp((now-start)/duration),board=ramp(t,0,.24),depart=ramp(t,.15,.29),arrive=ramp(t,.73,.87),step=ramp(t,.28,.74),exit=ramp(t,.85,1);
+   if(departing)departing.style.transform='scale('+(1+board*1.1)+')';
+   if(t>.72){incoming.style.opacity='1';incoming.style.transform='scale('+(1+.55*(1-exit))+')'}
+   layer.style.opacity=String(t<.72?depart:1-arrive);
+   // Keep the first-person wooden railing fixed; the layered wall slides behind.
+   const pos=down?step:1-step;shaft.style.transform='translate3d(0,'+(-.78*h*pos)+'px,0)';
+   d.dataset.rideProgress=String(Math.round(step*100));
+   if(t<1){requestAnimationFrame(tick);return}
+   frame.inert=false;floor=to;moving=false;delete d.dataset.rideProgress;render();fx('lift')
+  }
+  requestAnimationFrame(tick)
+ }
  function takeGem(){if(floor!=='lower'||moving||['trovato','usato'].includes(localStorage.getItem(key)))return;show('Frammento speciale Terra','Apre la serratura speciale della Cassaforte di faglia.');panel.append(art('frammento-speciale','tr-receipt'),button('Raccogli',()=>{localStorage.setItem(key,'trovato');fx('gem');closePanel()}),button('Chiudi',closePanel));}
  render();return true;
 }

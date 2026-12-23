@@ -62354,13 +62354,18 @@ async function makeEncounter(canvas,base,signal){
   mixers=results.filter(Boolean);
  }catch(err){dispose();throw err;}
 
- function resize(width,height,ratio){
+ function resize(width,height,ratio,placement){
   if(disposed||!width||!height)return;
-  const focal=Math.max(height*.59,width*.41);
+  const focal=placement?placement.height*(camera.position.z-floorDepth.soreno)/.174:Math.max(height*.59,width*.41);
   camera.aspect=width/height;
   camera.fov=2*Math.atan(height/(2*focal))*180/Math.PI;
   camera.setViewOffset(width,height,0,height*.285,width,height);
   camera.updateProjectionMatrix();
+  if(placement&&mixers[0]){
+   const root=mixers[0].root,foot=new Vector3(root.position.x,0,root.position.z).project(camera);
+   camera.setViewOffset(width,height,(foot.x+1)*width/2-placement.x,height*.285+(1-foot.y)*height/2-placement.y,width,height);
+   camera.updateProjectionMatrix();
+  }
   renderer.setPixelRatio(Math.min(1.6,ratio));
   renderer.setSize(width,height,false);
   draw();

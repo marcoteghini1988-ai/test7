@@ -23,3 +23,45 @@
 @keyframes terra-wheel-turn{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(90deg)}}
 .terra-locks .os-seat .os-socket{width:37%;background:#160c04;box-shadow:inset 0 2px 6px #000;opacity:.97}
 .terra-locks .os-seat .os-installed-gem{width:39%}
+
+
+/* r4 – original raster pieces and a fixed scene-space occlusion edge. */
+.r4-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.r4-well{position:absolute;transform:none;border-radius:50%;overflow:hidden;visibility:hidden;box-shadow:inset 0 2px 6px #000b;background:radial-gradient(ellipse at 50% 80%,#142832 0,#060d12 45%,#020507 90%);z-index:1}
+[data-phase="1"] .r4-well,[data-phase="2"] .r4-well,[data-phase="3"] .r4-well{visibility:visible}
+.r4-lid{position:absolute;inset:0;background-repeat:no-repeat;transform:translateX(0)}
+.r4-lid.left{clip-path:inset(0 50% 0 0)}
+.r4-lid.right{clip-path:inset(0 0 0 50%)}
+[data-motion="turn"] .r4-lid.left{animation:r4-open-left 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-motion="turn"] .r4-lid.right{animation:r4-open-right 1.2s cubic-bezier(.39,.03,.24,1) both}
+[data-phase="2"] .r4-lid.left,[data-phase="3"] .r4-lid.left{transform:translateX(-104%)}
+[data-phase="2"] .r4-lid.right,[data-phase="3"] .r4-lid.right{transform:translateX(104%)}
+@keyframes r4-open-left{0%,30%{transform:translateX(0)}100%{transform:translateX(-104%)}}
+@keyframes r4-open-right{0%,30%{transform:translateX(0)}100%{transform:translateX(104%)}}
+.r4-delivery{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(0 0 calc(100% - var(--r4-lip)) 0)}
+.r4-delivery>button{pointer-events:auto}
+.r4-delivery>button[hidden]{display:none!important}
+.r4-delivery .r4-carrier{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:125%;height:17%;background-repeat:no-repeat;border-radius:50%;clip-path:ellipse(49% 49%);box-shadow:inset 0 1px 5px #fff3;filter:drop-shadow(0 2px 3px #0009);z-index:0}
+.r4-delivery .r4-carrier~img{bottom:8%;height:92%;object-fit:contain;z-index:1}
+@keyframes r4-lift-from-depth{0%{top:calc(var(--r4-lip) + 32%);transform:translate(-50%,-100%)}75%{top:calc(var(--r4-lip) + 2%)}100%{top:var(--r4-lip);transform:translate(-50%,-100%)}}
+@media(prefers-reduced-motion:reduce){.r4-lid,.r4-crystal-piece,.r4-air,.r4-bearing,.r4-vault-part,.r4-gravity-core,.r4-field{animation:none!important;transition:none!important}}
+
+
+.terra-locks .terra-wheel{display:none!important}
+.r4-cavity,.r4-vault{position:absolute;overflow:hidden;border-radius:50%;pointer-events:none;visibility:hidden}
+.r4-cavity{background:radial-gradient(ellipse at 52% 70%,#2c2012,#110d09 50%,#030201 85%);box-shadow:inset 0 2px 7px #000a;z-index:2}
+.r4-vault{z-index:4}
+.os-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) :is(.r4-cavity,.r4-vault){visibility:visible}
+.r4-vault-part{position:absolute;inset:0;background-repeat:no-repeat}
+.r4-vault-part.left{clip-path:inset(0 50% 0 0)}
+.r4-vault-part.right{clip-path:inset(0 0 0 50%)}
+.os-pane[data-motion=turn] .r4-vault-part.left{animation:r4-open-left 1.2s cubic-bezier(.39,.03,.24,1) both}
+.os-pane[data-motion=turn] .r4-vault-part.right{animation:r4-open-right 1.2s cubic-bezier(.39,.03,.24,1) both}
+.os-pane:is([data-phase="2"],[data-phase="3"]) .r4-vault-part.left{transform:translateX(-104%)}
+.os-pane:is([data-phase="2"],[data-phase="3"]) .r4-vault-part.right{transform:translateX(104%)}
+.terra-locks .os-seat{z-index:6}
+.terra-locks .os-frame button.os-cart{top:var(--r4-lip);width:43%;transform:translate(-50%,-100%);transform-origin:center bottom;filter:drop-shadow(0 4px 3px #0008)}
+.terra-locks .os-pane[data-phase="1"] .os-frame button.os-cart{top:var(--r4-source);transform:translate(-50%,-100%) scale(.53);filter:brightness(.6)}
+.terra-locks .os-pane[data-motion=arrive] .os-frame button.os-cart{animation:r4-terra-cart 2.4s cubic-bezier(.35,.03,.27,1) both}
+@keyframes r4-terra-cart{0%{top:var(--r4-source);transform:translate(-50%,-100%) scale(.53);filter:brightness(.6)}48%{filter:brightness(.83)}100%{top:var(--r4-lip);transform:translate(-50%,-100%) scale(1);filter:brightness(1)}}
+.terra-locks .os-foil{top:calc(var(--r4-lip) - 13%)}

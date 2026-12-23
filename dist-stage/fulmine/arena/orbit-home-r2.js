@@ -1,7 +1,13 @@
-import {nativeOrbit as before} from './orbit-hd.js';
-import {renderHome} from '../../campagna/arene-elementali/orbit-home-r2.mjs';
-const load=async u=>{const im=new Image();im.src=u;await im.decode();return im;};
+import {makeInside} from '../../campagna/arene-elementali/inside-field-r3.mjs';
 export async function nativeOrbit(canvas,base){
- const p=f=>load(new URL(f,base).href);const [old,wall,rail,floor,sky,...gates]=await Promise.all([before(canvas,base),p('gradinate.webp'),p('traliccio.webp'),p('pista.webp'),p('home-r2-cielo.webp'),p('arena-interceptors.webp'),p('arena-bastions.webp'),p('arena-aerie.webp')]);
- const door=canvas.closest('dialog').querySelector('.fa-door');const restored=renderHome(canvas,{wall,rail,floor,sky,gates},box=>{if(box){const [l,t,w,h]=box;door.style.cssText=`left:${100*l}%;top:${100*t}%;width:${100*w}%;height:${100*h}%;transform:none;`;}});return (point,phase='prima')=>phase==='aperta'?restored(point-1,Math.abs(point-Math.round(point))<.002):old(0,phase);
+ const artBase=new URL('../../campagna/arene-elementali/',base);
+ const room=canvas.closest('dialog'),door=room.querySelector('.fa-door');
+ const engine=await makeInside(canvas,artBase,'fulmine',box=>{
+  if(!box)return;const [l,t,w,h]=box;
+  for(const [key,value] of [['left',l],['top',t],['width',w],['height',h]])door.style.setProperty(key,100*value+'%','important');
+  door.style.setProperty('transform','none','important');
+ });
+ room.dataset.arenaInside='true';
+ const draw=(point,phase=room.dataset.fase||'prima')=>engine(phase==='aperta'?point-1:0,phase,Math.abs(point-Math.round(point))<.002);
+ Object.assign(draw,{placement:engine.placement,approach:engine.approach,dispose:engine.dispose});return draw;
 }
