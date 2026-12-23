@@ -1,0 +1,44 @@
+:root body dialog.ice-belvedere{--ib-hud:0px;position:fixed;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;overflow:hidden;isolation:isolate;color:#fff4db;background:#171e25;text-align:left}
+.ice-belvedere [hidden]{display:none!important}.ice-belvedere::backdrop{background:#171e25}
+.ib-world{position:absolute;inset:0;overflow:hidden;background:#171e25}
+.ib-plate{position:absolute;width:56.25vh;height:100%;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;}
+.ib-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.ib-top{position:absolute;z-index:9;inset:max(calc(var(--ib-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:44px;display:grid;place-items:center;pointer-events:none}
+.ib-top h2{color:#fff4df;text-align:center;margin:0 49px;font:700 clamp(1.02rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .ib-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;top:0!important;left:0!important;pointer-events:auto!important;display:grid!important;place-items:center!important;width:46px!important;height:46px!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important}
+.ice-belvedere button:is(.ib-actor,.ib-passage,.ib-gem){position:absolute;appearance:none;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;display:block;padding:0!important;min-width:44px;min-height:44px;cursor:pointer}
+.ib-gate{position:absolute;left:50%;top:34%;width:35%;height:35%;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.ib-leaf{position:absolute;top:0;width:50%;height:100%;object-fit:fill;transform-origin:center left}
+.ib-leaf.left{left:0}.ib-leaf.right{right:0;scale:-1 1}
+.ice-belvedere[data-action=moving] .ib-leaf.left{animation:ib-left 1.8s ease both}
+.ice-belvedere[data-action=moving] .ib-leaf.right{animation:ib-right 1.8s ease both}
+.ice-belvedere[data-action=cleared] .ib-leaf.left{transform:translateX(-103%)}
+.ice-belvedere[data-action=cleared] .ib-leaf.right{transform:translateX(103%)}
+@keyframes ib-left{from{transform:translateX(0)}to{transform:translateX(-103%)}}
+@keyframes ib-right{from{transform:translateX(0)}to{transform:translateX(103%)}}
+.ib-actor{z-index:3;left:66%;height:32%;bottom:18%;transform:translateX(-50%);width:auto;aspect-ratio:.48}
+.ib-person{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 4px 4px #0e161cbb)}
+.ib-actor::before{content:'';position:absolute;left:0;right:0;bottom:-1%;height:6%;background:radial-gradient(ellipse,#151b1c8b,transparent 71%);pointer-events:none}
+.ib-passage{z-index:4;left:33%;top:34%;width:35%;height:35%}
+.ib-gem{z-index:4;left:50%;top:60%;width:24%;height:18%;transform:translate(-50%,-50%)}
+.ib-fragment{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px #8ce7ff)}
+.ib-caption{position:absolute;z-index:4;inset:auto 0 max(20px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;margin:0;color:#fff8e4;font:650 clamp(.87rem,2.4vw,1.05rem)/1.2 system-ui;text-shadow:0 2px 3px #000,0 0 11px #000}
+.ib-dialogue,.ib-prize{z-index:6;position:absolute!important;left:50%;bottom:max(15px,env(safe-area-inset-bottom));top:auto!important;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38f6;color:#fff4db;box-shadow:0 8px 26px #000a}
+.ib-dialogue{display:grid;grid-template-columns:clamp(78px,27%,138px) 1fr}.ib-portrait{display:block;width:100%;height:100%;min-height:115px;max-height:210px;object-fit:cover;object-position:center 25%;}
+.ib-copy,.ib-prize{padding:10px 12px!important}.ib-copy h3,.ib-prize h3,.ib-prize p{margin:0 0 5px}.ib-copy small{color:#c6deda}.ib-copy p{margin:.32em 0 .58em}
+.ib-actions{display:flex;flex-wrap:wrap;gap:6px}.ice-belvedere .ib-action{min-height:44px;padding:5px 13px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;margin:3px}
+.ib-receipt-gem{display:block;width:min(30%,130px);max-height:110px;object-fit:contain;margin:0 auto 6px}
+@media(min-aspect-ratio:9/16){.ib-world{background:#171e25 url(arte/sala-1.webp) center/cover no-repeat;}.ib-world::before{content:'';position:absolute;inset:0;backdrop-filter:blur(16px) brightness(.6)}}
+@media(prefers-reduced-motion:reduce){.ice-belvedere *{animation:none!important}}
+.ice-belvedere[data-room="1"] .ib-gate{left:52.4%;top:40%;width:32%;height:24.8%;}
+.ice-belvedere[data-room="2"] .ib-gate{left:49.9%;top:43.1%;width:30%;height:17.2%;}
+.ib-gate{clip-path:polygon(0 100%,0 35%,4% 19%,17% 8%,35% 0,65% 0,83% 8%,96% 19%,100% 35%,100% 100%)}
+.ice-belvedere[data-room="1"] .ib-passage{left:36%;top:40%;width:32%;height:25%}
+.ice-belvedere[data-room="2"] .ib-passage{left:35%;top:43%;width:30%;height:18%}
+.ice-belvedere[data-room="1"] .ib-actor{left:72%;bottom:18%;height:32%;}
+.ice-belvedere[data-room="2"] .ib-actor{left:50%;bottom:12%;height:39%;}
+.ice-belvedere[data-room="3"] .ib-actor{left:77%;bottom:14%;height:34%;}
+.ib-gem{top:55.5%;height:17%;width:23%;}
+/* Each independent leaf owns its half, avoiding shared .right layout rules. */
+.ice-belvedere .ib-leaf.left{left:0!important;right:auto!important;scale:none!important}
+.ice-belvedere .ib-leaf.right{left:50%!important;right:auto!important;scale:none!important}

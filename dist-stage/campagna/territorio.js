@@ -506,7 +506,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
+     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(['ghiaccio','vento','fuoco','terra','gravita'].includes(slug)&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='gravita'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='fuoco'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo','ghiaccio'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||wonBoss)){
        buttons.push({kind:central?'rebuild':'restore',caption:arena?CityJade.t.restore:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          const valid=()=>app.dataset.scena==='citta'&&!plate.hidden&&chosen?.type==='building'&&chosen.id===it.id&&
@@ -572,7 +572,31 @@
    }catch{return {ok:false};}
   }
  });
+ function enterTerra(it){
+   if(slug!=='terra')return false;
+   const mod={landmark:window.TerraLandmark,locks:window.TerraLocks,salvage:window.TerraSalvage}[it.id];
+   if(!mod?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}}))return false;
+   room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return true;
+ }
  function inspect(it){
+   if(slug==='vento'&&window.VentoLandmark?.open){
+     const v=it.id==='landmark'?window.VentoLandmark:it.id==='locks'?window.VentoLocks:it.id==='salvage'?window.VentoSalvage:null;
+     if(v?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+       room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
+       jade.hide();stage.hidden=true;plate.hidden=true;return;
+     }
+   }
+
+   if(slug==='ghiaccio'&&it.id==='landmark'&&window.GhiaccioLandmark?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+      room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
+   if(slug==='ghiaccio'&&it.id==='locks'&&window.GhiaccioLocks?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+      room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
+   if(slug==='ghiaccio'&&it.id==='salvage'&&window.GhiaccioSalvage?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+      room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
+   if(enterTerra(it))return;
    if(slug==='metallo'&&it.id==='salvage'&&window.MetalloCantiere?.open({
      onClose:()=>{sceneToMap();choose('building',it.id,true,false);}
    })){
@@ -584,6 +608,18 @@
    })){
      room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
      jade.hide();stage.hidden=true;plate.hidden=true;return;
+   }
+   if(slug==='fuoco'){
+     const scene=it.id==='landmark'?window.FuocoBraciere:it.id==='locks'?window.FuocoQuattroDischi:it.id==='salvage'?window.FuocoCantiere:null;
+     if(scene?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+       room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return;
+     }
+   }
+   if(slug==='gravita'){
+     const scene=it.id==='landmark'?window.GravitaLandmark:it.id==='locks'?window.GravitaLocks:it.id==='salvage'?window.GravitaSalvage:null;
+     if(scene?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
+       room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return;
+     }
    }
    if(slug==='ombra'&&it.id==='landmark'&&window.CastelloSoglia?.open({
      onClose:()=>{sceneToMap();choose('building',it.id,true,false);}

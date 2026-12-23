@@ -1,0 +1,109 @@
+:root body dialog.ig-scena{background:#20242a;touch-action:none}
+.ig-scena .cc-world{touch-action:none}.ig-scena .cc-rail{touch-action:none}
+.ig-scena .ig-pane{background:#20242a}.ig-frame{position:absolute;left:50%;top:50%;height:100%;width:min(100%,56.25vh);transform:translate(-50%,-50%);overflow:hidden}
+.ig-pane:before{content:'';position:absolute;inset:0;background:var(--ig-room-art,url(art/sala-1.webp)) center/cover;filter:blur(16px) brightness(.6)}
+.ig-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.ig-door{position:absolute;left:50%;top:44.5%;width:54%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 3px 4px #000);transition:transform 700ms cubic-bezier(.15,.55,.22,1),clip-path 700ms ease;clip-path:inset(0 round 50%);pointer-events:none}
+.ig-pane[data-motion=turn] .ig-door{animation:ig-turn 850ms ease both}
+.ig-pane[data-phase="2"] .ig-door,.ig-pane[data-phase="3"] .ig-door{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.05);clip-path:inset(49% round 50%)}
+@keyframes ig-turn{0%{transform:translate(-50%,-50%) rotate(0)}55%{transform:translate(-50%,-50%) rotate(100deg)}100%{transform:translate(-50%,-50%) rotate(100deg) scale(.01);clip-path:inset(49% round 50%);opacity:0}}
+.ig-frame button:is(.ig-seat,.ig-key,.ig-cart,.ig-foil){position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:translate(-50%,-50%);touch-action:none;cursor:pointer}
+.ig-seat{left:50%;top:44.5%;z-index:4;width:24%;height:12%}.ig-socket{width:26%;aspect-ratio:1;background:#080509;border:1px solid #e6b15e;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.ig-socket.special{clip-path:polygon(50% 0,68% 32%,100% 50%,69% 67%,50% 100%,32% 67%,0 50%,32% 32%);background:#12101b;filter:drop-shadow(0 0 3px #8f6dd3)}
+.ig-pane[data-phase="1"] .ig-socket{background:radial-gradient(#e4c4fc,#6c2cab 62%,#211333);filter:drop-shadow(0 0 5px #ca9aff)}
+.ig-key{left:78%;top:81%;width:17%;aspect-ratio:1;z-index:7;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)))!important}.ig-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #150320)}
+.ig-cart{left:50%;top:67%;width:55%;height:auto;aspect-ratio:1.55;z-index:3;filter:drop-shadow(0 7px 5px #0009)}.ig-cart img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom}.ig-cart-open{opacity:0}.ig-pane[data-phase="3"] .ig-cart-open,.ig-pane[data-motion=open] .ig-cart-open{opacity:1}.ig-pane[data-phase="3"] .ig-cart-img,.ig-pane[data-motion=open] .ig-cart-img{opacity:0}.ig-pane[data-motion=open] .ig-cart-open{animation:ig-lid .7s ease both}.ig-pane[data-motion=arrive] .ig-cart{animation:ig-cart-in .92s cubic-bezier(.25,.5,.5,1) both}.ig-foil{left:50%;top:50%;width:22%;z-index:5;aspect-ratio:2/3}.ig-pack{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 8px #e1c98b)}
+@keyframes ig-cart-in{0%{transform:translate(-50%,-230%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}@keyframes ig-lid{0%{opacity:0;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
+.ig-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.ig-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#e6ce9f}
+@media(prefers-reduced-motion:reduce){.ig-pane[data-motion] :is(.ig-door,.ig-cart,.ig-cart-open){animation:none}}
+/* Exact image plate: keep the original 9:16 camera, never stretch the aperture. */
+.ig-frame{width:56.25vh;height:100%;overflow:hidden}
+.ig-key{left:77%;top:81%}
+.ig-door-track{position:absolute;left:50%;top:44.5%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
+.ig-door-track .ig-door{position:absolute;inset:0;width:100%;height:100%;transform:none;clip-path:none;transition:none;opacity:1;filter:none}
+.ig-pane[data-motion=turn] .ig-door-track .ig-door{animation:ig-door-retract 850ms ease both}
+.ig-pane[data-phase="2"] .ig-door-track .ig-door,.ig-pane[data-phase="3"] .ig-door-track .ig-door{transform:translateY(-110%) rotate(100deg);clip-path:none;opacity:1}
+@keyframes ig-door-retract{0%{transform:rotate(0)}48%{transform:rotate(100deg)}100%{transform:translateY(-110%) rotate(100deg)}}
+.ig-seat .ig-installed-gem{display:none;width:24%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.ig-pane[data-phase="1"] .ig-seat .ig-installed-gem{display:block}.ig-pane[data-phase="1"] .ig-seat .ig-socket{opacity:0}
+.ig-pane[data-motion=turn] .ig-seat{visibility:hidden}.ig-frame button:focus:not(:focus-visible){outline:0!important}
+@media(prefers-reduced-motion:reduce){.ig-pane[data-motion=turn] .ig-door-track .ig-door{animation:none}}
+
+/* Current official full-bleed CardFront, rendered by the native React wallet bridge. */
+.ig-native-face{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;}
+.ig-scena .f1-card .ig-native-face{position:absolute;inset:0;width:100%;height:100%;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease;backface-visibility:hidden;filter:drop-shadow(0 3px 4px #000b);}
+.ig-native-face>.full-bleed-face{width:100%;height:100%;max-height:none;display:block;}
+.ig-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
+.ig-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.ig-scena .f1-inspect-card.ig-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}
+
+/* R2: the mine cart is projected onto the authored photograph's rails. Its
+   contact point (bottom center) starts at the tunnel's vanishing point and
+   advances linearly in screen perspective. The wheel gauge grows precisely
+   with the rail gauge, then eases to a stop. No free-floating sprite fade. */
+.ig-frame button.ig-cart{top:77.3%;width:67%;aspect-ratio:1.5;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:none;isolation:isolate;}
+.ig-frame .ig-cart::before{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:1%;height:8%;border-radius:50%;background:#070409ba;filter:blur(3px);transform:scaleX(.95)}
+.ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:ig-rail-approach 1.8s linear both;}
+@keyframes ig-rail-approach{
+ 0%{top:55.2%;transform:translate(-50%,-100%) scale(.17);filter:brightness(.15)}
+ 14%{top:56.2%;transform:translate(-50%,-100%) scale(.208);filter:brightness(.30)}
+ 35%{top:59.7%;transform:translate(-50%,-100%) scale(.341);filter:brightness(.58)}
+ 57%{top:66.6%;transform:translate(-50%,-100%) scale(.601);filter:brightness(.87)}
+ 78%{top:73.3%;transform:translate(-50%,-100%) scale(.854);filter:brightness(.97)}
+ 94%{top:77%;transform:translate(-50%,-100%) scale(.988);filter:brightness(1)}
+ 100%{top:77.3%;transform:translate(-50%,-100%) scale(1);filter:brightness(1)}
+}
+.ig-frame .ig-foil{top:49%;width:20%;transform:translate(-50%,-50%);}
+.ig-pane[data-motion=pack] .ig-foil{animation:ig-pack-from-chest .85s cubic-bezier(.15,.83,.3,1) both;}
+@keyframes ig-pack-from-chest{0%{top:62%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:49%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Same sizing, bottom alignment and labels as the Fulmine/Luce/Acqua slots.
+   The previous images were rectangular photographs of entire central rooms. */
+.ig-scena .ig-filters{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.ig-scena .cc-native-pack .f1-resources{--risorsa-altezza:clamp(72px,22vw,106px);width:min(86vw,440px);top:45%;}
+.ig-scena .cc-native-pack .f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px);align-items:end;}
+.ig-scena .cc-native-pack .f1-loot[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.ig-scena .cc-native-pack .f1-loot[data-count="1"]{grid-template-columns:1fr;}
+.ig-scena .cc-native-pack .f1-item .f1-loot-art{position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;overflow:visible}
+.ig-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{position:absolute;inset:auto auto 0 50%;display:block;width:auto;height:calc(var(--risorsa-altezza) * 1.013);max-width:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:saturate(.12) sepia(.14);}
+.ig-scena .cc-native-pack .f1-item .f1-loot-art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:75%;height:90%}
+.ig-scena .cc-native-pack .f1-item .f1-amount,.ig-scena .cc-native-pack .f1-item .f1-loot-caption{position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;}
+.ig-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.ig-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#e7d0ac;}
+@media(prefers-reduced-motion:reduce){.ig-pane[data-motion] :is(.ig-cart,.ig-foil){animation:none!important;}}
+
+.ig-scena:has(.cc-native-pack) .ig-foil{visibility:hidden}
+.ig-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
+
+
+.ig-scena .ig-frame{width:56.25vh;height:100%;}
+.ig-scena .ig-door-track{left:50%;top:48%;width:48%;aspect-ratio:1;border-radius:0;overflow:hidden;}
+.ig-scena .ig-door-track .ig-door{object-fit:contain;inset:0;width:100%;height:100%;}
+.ig-scena .ig-seat{left:50%;top:48%;z-index:4;width:24%;height:12%;}
+.ig-scena .ig-seat .ig-socket{width:55%;height:auto;object-fit:contain;clip-path:none;background:none;border:0;aspect-ratio:auto;}
+.ig-scena .ig-seat .ig-installed-gem{display:none;width:42%;height:auto;}
+.ig-scena .ig-pane[data-phase="1"] .ig-seat .ig-installed-gem{display:block;}
+.ig-scena .ig-pane[data-phase="1"] .ig-seat .ig-socket{opacity:0}
+.ig-scena .ig-pane:is([data-phase="2"],[data-phase="3"]) .ig-seat{visibility:hidden}
+.ig-scena .ig-pane[data-motion=turn] .ig-seat{visibility:visible}
+.ig-scena .ig-pane[data-motion=turn] .ig-seat .ig-installed-gem{animation:ig-key-twist .45s ease both;}
+@keyframes ig-key-twist{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) rotate(70deg)}}
+.ig-scena .ig-pane[data-motion=arrive] .ig-frame .ig-cart{animation:ig-rail-approach 1.8s linear both}
+.ig-scena .ig-frame button.ig-cart{top:77%;width:58%;aspect-ratio:620/494;}
+.ig-scena .ig-frame .ig-key{left:76%;top:88%;width:17%;}
+.ig-scena .ig-frame .ig-foil{top:50%;width:22%}
+.ig-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{filter:none}
+.ig-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.ig-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#8feaff;}
+/* Aperture/rails from the four aligned original art plates. */
+.ig-scena .ig-door-track{top:45.7%;width:43.7%;border-radius:50%;}
+.ig-scena .ig-seat{top:45.7%;}
+.ig-scena .ig-frame button.ig-cart{aspect-ratio:377/375;top:78.1%;}
+.ig-scena .ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:ig-frost-glide 1.8s cubic-bezier(.36,.03,.20,1) both;}
+@keyframes ig-frost-glide{
+ 0%{top:56.2%;transform:translate(-50%,-100%) scale(.44);filter:brightness(.25);}
+ 22%{top:62%;transform:translate(-50%,-100%) scale(.53);filter:brightness(.7);}
+ 60%{top:71%;transform:translate(-50%,-100%) scale(.78);filter:brightness(.94);}
+ 100%{top:78.1%;transform:translate(-50%,-100%) scale(1);filter:brightness(1);}
+}
+@media(prefers-reduced-motion:reduce){.ig-scena .ig-pane[data-motion=arrive] .ig-frame button.ig-cart{animation:none!important}}
+.ig-scena .ig-seat .ig-installed-gem{width:29%}
+.ig-scena .ig-pane:nth-child(2) .ig-seat .ig-installed-gem{width:33%}
+/* The load isn't translucent while its controls are temporarily disabled. */
+.ig-scena .ig-frame button.ig-cart:disabled{opacity:1!important;pointer-events:none}
+.ig-scena .ig-frame .ig-key{top:83%;left:77%}

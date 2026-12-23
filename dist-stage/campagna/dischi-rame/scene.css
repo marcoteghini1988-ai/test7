@@ -1,0 +1,109 @@
+:root body dialog.fd-scena{background:#251d27;touch-action:none}
+.fd-scena .cc-world{touch-action:none}.fd-scena .cc-rail{touch-action:none}
+.fd-scena .fd-pane{background:#241c28}.fd-frame{position:absolute;left:50%;top:50%;height:100%;width:min(100%,56.25vh);transform:translate(-50%,-50%);overflow:hidden}
+.fd-pane:before{content:'';position:absolute;inset:0;background:url(art/sala.webp) center/cover;filter:blur(16px) brightness(.6)}
+.fd-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.fd-door{position:absolute;left:50%;top:44.5%;width:54%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 3px 4px #000);transition:transform 700ms cubic-bezier(.15,.55,.22,1),clip-path 700ms ease;clip-path:inset(0 round 50%);pointer-events:none}
+.fd-pane[data-motion=turn] .fd-door{animation:fd-turn 850ms ease both}
+.fd-pane[data-phase="2"] .fd-door,.fd-pane[data-phase="3"] .fd-door{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.05);clip-path:inset(49% round 50%)}
+@keyframes fd-turn{0%{transform:translate(-50%,-50%) rotate(0)}55%{transform:translate(-50%,-50%) rotate(100deg)}100%{transform:translate(-50%,-50%) rotate(100deg) scale(.01);clip-path:inset(49% round 50%);opacity:0}}
+.fd-frame button:is(.fd-seat,.fd-key,.fd-cart,.fd-foil){position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:translate(-50%,-50%);touch-action:none;cursor:pointer}
+.fd-seat{left:50%;top:44.5%;z-index:4;width:24%;height:12%}.fd-socket{width:26%;aspect-ratio:1;background:#080509;border:1px solid #e6b15e;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.fd-socket.special{clip-path:polygon(50% 0,68% 32%,100% 50%,69% 67%,50% 100%,32% 67%,0 50%,32% 32%);background:#12101b;filter:drop-shadow(0 0 3px #8f6dd3)}
+.fd-pane[data-phase="1"] .fd-socket{background:radial-gradient(#e4c4fc,#6c2cab 62%,#211333);filter:drop-shadow(0 0 5px #ca9aff)}
+.fd-key{left:78%;top:81%;width:17%;aspect-ratio:1;z-index:7;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)))!important}.fd-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #150320)}
+.fd-cart{left:50%;top:67%;width:55%;height:auto;aspect-ratio:1.55;z-index:3;filter:drop-shadow(0 7px 5px #0009)}.fd-cart img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom}.fd-cart-open{opacity:0}.fd-pane[data-phase="3"] .fd-cart-open,.fd-pane[data-motion=open] .fd-cart-open{opacity:1}.fd-pane[data-phase="3"] .fd-cart-img,.fd-pane[data-motion=open] .fd-cart-img{opacity:0}.fd-pane[data-motion=open] .fd-cart-open{animation:fd-lid .7s ease both}.fd-pane[data-motion=arrive] .fd-cart{animation:fd-cart-in .92s cubic-bezier(.25,.5,.5,1) both}.fd-foil{left:50%;top:50%;width:22%;z-index:5;aspect-ratio:2/3}.fd-pack{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ea99ff)}
+@keyframes fd-cart-in{0%{transform:translate(-50%,-230%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}@keyframes fd-lid{0%{opacity:0;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
+.fd-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.fd-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#ffb46d}
+@media(prefers-reduced-motion:reduce){.fd-pane[data-motion] :is(.fd-door,.fd-cart,.fd-cart-open){animation:none}}
+/* Exact image plate: keep the original 9:16 camera, never stretch the aperture. */
+.fd-frame{width:56.25vh;height:100%;overflow:hidden}
+.fd-key{left:77%;top:81%}
+.fd-door-track{position:absolute;left:50%;top:44.5%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
+.fd-door-track .fd-door{position:absolute;inset:0;width:100%;height:100%;transform:none;clip-path:none;transition:none;opacity:1;filter:none}
+.fd-pane[data-motion=turn] .fd-door-track .fd-door{animation:fd-door-retract 850ms ease both}
+.fd-pane[data-phase="2"] .fd-door-track .fd-door,.fd-pane[data-phase="3"] .fd-door-track .fd-door{transform:translateY(-110%) rotate(100deg);clip-path:none;opacity:1}
+@keyframes fd-door-retract{0%{transform:rotate(0)}48%{transform:rotate(100deg)}100%{transform:translateY(-110%) rotate(100deg)}}
+.fd-seat .fd-installed-gem{display:none;width:24%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.fd-pane[data-phase="1"] .fd-seat .fd-installed-gem{display:block}.fd-pane[data-phase="1"] .fd-seat .fd-socket{opacity:0}
+.fd-pane[data-motion=turn] .fd-seat{visibility:hidden}.fd-frame button:focus:not(:focus-visible){outline:0!important}
+@media(prefers-reduced-motion:reduce){.fd-pane[data-motion=turn] .fd-door-track .fd-door{animation:none}}
+
+/* Current official full-bleed CardFront, rendered by the native React wallet bridge. */
+.fd-native-face{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;}
+.f1-card .fd-native-face{position:absolute;inset:0;width:100%;height:100%;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease;backface-visibility:hidden;filter:drop-shadow(0 3px 4px #000b);}
+.fd-native-face>.full-bleed-face{width:100%;height:100%;max-height:none;display:block;}
+.fd-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
+.fd-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.f1-inspect-card.fd-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}
+
+/* R2: the mine cart is projected onto the authored photograph's rails. Its
+   contact point (bottom center) starts at the tunnel's vanishing point and
+   advances linearly in screen perspective. The wheel gauge grows precisely
+   with the rail gauge, then eases to a stop. No free-floating sprite fade. */
+.fd-frame button.fd-cart{top:77.3%;width:67%;aspect-ratio:1.5;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:none;isolation:isolate;}
+.fd-frame .fd-cart::before{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:1%;height:8%;border-radius:50%;background:#070409ba;filter:blur(3px);transform:scaleX(.95)}
+.fd-pane[data-motion=arrive] .fd-frame button.fd-cart{animation:fd-rail-approach 1.8s linear both;}
+@keyframes fd-rail-approach{
+ 0%{top:55.2%;transform:translate(-50%,-100%) scale(.17);filter:brightness(.15)}
+ 14%{top:56.2%;transform:translate(-50%,-100%) scale(.208);filter:brightness(.30)}
+ 35%{top:59.7%;transform:translate(-50%,-100%) scale(.341);filter:brightness(.58)}
+ 57%{top:66.6%;transform:translate(-50%,-100%) scale(.601);filter:brightness(.87)}
+ 78%{top:73.3%;transform:translate(-50%,-100%) scale(.854);filter:brightness(.97)}
+ 94%{top:77%;transform:translate(-50%,-100%) scale(.988);filter:brightness(1)}
+ 100%{top:77.3%;transform:translate(-50%,-100%) scale(1);filter:brightness(1)}
+}
+.fd-frame .fd-foil{top:49%;width:20%;transform:translate(-50%,-50%);}
+.fd-pane[data-motion=pack] .fd-foil{animation:fd-pack-from-chest .85s cubic-bezier(.15,.83,.3,1) both;}
+@keyframes fd-pack-from-chest{0%{top:62%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:49%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Same sizing, bottom alignment and labels as the Fulmine/Luce/Acqua slots.
+   The previous images were rectangular photographs of entire central rooms. */
+.fd-scena .fd-filters{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.fd-scena .cc-native-pack .f1-resources{--risorsa-altezza:clamp(72px,22vw,106px);width:min(86vw,440px);top:45%;}
+.fd-scena .cc-native-pack .f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px);align-items:end;}
+.fd-scena .cc-native-pack .f1-loot[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.fd-scena .cc-native-pack .f1-loot[data-count="1"]{grid-template-columns:1fr;}
+.fd-scena .cc-native-pack .f1-item .f1-loot-art{position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;overflow:visible}
+.fd-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{position:absolute;inset:auto auto 0 50%;display:block;width:auto;height:calc(var(--risorsa-altezza) * 1.013);max-width:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:url(#fd-fuoco-module-filter);}
+.fd-scena .cc-native-pack .f1-item .f1-loot-art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:75%;height:90%}
+.fd-scena .cc-native-pack .f1-item .f1-amount,.fd-scena .cc-native-pack .f1-item .f1-loot-caption{position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;}
+.fd-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.fd-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#ffd9a1;}
+@media(prefers-reduced-motion:reduce){.fd-pane[data-motion] :is(.fd-cart,.fd-foil){animation:none!important;}}
+
+.fd-scena:has(.cc-native-pack) .fd-foil{visibility:hidden}
+.fd-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
+
+/* R3: ruote in asse con le rotaie */
+.fd-frame button.fd-cart {width:67%;aspect-ratio:880/716;}
+.fd-frame .fd-cart::before{left:10%;right:10%;bottom:0;height:5%;opacity:.65}
+/* The R2 rail approach already projects the chassis to the visible rail gauge. */
+.fd-pane[data-motion=open] .fd-cart-open {animation:fd-lid-r3 .38s ease both;}
+@keyframes fd-lid-r3{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fd-pane[data-motion=open] .fd-cart-open{animation:none!important}}
+
+/* Camera dei Dischi: its disk stays physically seated in the wall and
+ * the chest comes upward from the recessed opening, not from Ombra rails. */
+.fd-pane:before{background-image:url(art/sala-1.webp)}
+.fd-frame .fd-photo{object-fit:fill}
+.fd-door-track{top:36.4%;left:50%;width:17%;overflow:visible}
+.fd-seat{top:36.4%;left:50%;width:24%;height:13%}
+.fd-seat .fd-socket{width:26%;background:#18100a;border-color:#ffc783;clip-path:polygon(50% 0,87% 45%,72% 100%,28% 100%,13% 45%)}
+.fd-seat .fd-socket.special{clip-path:polygon(50% 0,66% 32%,100% 40%,80% 75%,67% 100%,33% 100%,20% 75%,0 40%,34% 32%);background:#100a08}
+.fd-pane[data-phase="1"] .fd-socket{background:radial-gradient(#ffe1a0,#b83a08 55%,#381606)}
+.fd-pane[data-motion=turn] .fd-door-track .fd-door{animation:fd-disk-turn 850ms cubic-bezier(.44,.1,.6,1) both}
+@keyframes fd-disk-turn{to{transform:rotate(180deg)}}
+.fd-pane:is([data-phase="2"],[data-phase="3"]) .fd-door-track .fd-door{transform:rotate(180deg);opacity:1}
+.fd-pane:is([data-phase="2"],[data-phase="3"]) .fd-seat{visibility:hidden}
+.fd-frame button.fd-cart{top:63.6%;width:60%;aspect-ratio:1.55;transform:translate(-50%,-100%);clip-path:inset(0 0 0)}
+.fd-pane[data-motion=arrive] .fd-frame button.fd-cart{animation:fd-hoist-rise 1.8s cubic-bezier(.4,.1,.4,1) both}
+@keyframes fd-hoist-rise{0%{transform:translate(-50%,0);clip-path:inset(0 0 100%);filter:brightness(.5)}100%{transform:translate(-50%,-100%);clip-path:inset(0);filter:brightness(1)}}
+.fd-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{filter:none}
+.fd-scena .cc-top{position:absolute!important;inset:max(calc(var(--cc-hud,0px) + 7px),env(safe-area-inset-top)) 8px auto!important;pointer-events:none}
+:root body .fd-scena .cc-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;left:0!important;top:0!important;transform:none!important;pointer-events:auto!important}
+.fd-frame button.fd-cart{top:64%;width:48%;aspect-ratio:1.55}
+.fd-frame .fd-cart::before{display:block;left:3%;right:3%;bottom:-1%;height:8%;background:#070409aa;filter:blur(2px)}
+.fd-frame .fd-socket{clip-path:none;mask:url(art/frammento-comune.webp) center/contain no-repeat;aspect-ratio:1;background:#1a110c}
+.fd-frame .fd-socket.special{clip-path:none;mask:url(art/frammento-speciale.webp) center/contain no-repeat}
+.fd-pane[data-phase="1"] .fd-seat .fd-installed-gem{display:block;width:26%;height:auto}
+.fd-frame button.fd-cart{top:64%;width:48%}
+.fd-frame .fd-cart img.fd-cart-platform{position:absolute;inset:auto -12% -2% -12%;width:124%;height:28%;object-fit:fill;z-index:0}
+.fd-frame .fd-cart img:is(.fd-cart-img,.fd-cart-open){height:92%;bottom:10%;z-index:1}
+.fd-pane[data-phase="3"] .fd-cart-platform,.fd-pane[data-motion=open] .fd-cart-platform{opacity:1}

@@ -1,0 +1,24 @@
+body dialog.wind-landmark{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#142b31;color:#f4e9dc;overflow:hidden;isolation:isolate}
+.wind-landmark [hidden]{display:none!important}.wind-landmark::backdrop{background:#142b31}.wl-world,.wl-bg{position:absolute;inset:0;width:100%;height:100%}.wl-bg{object-fit:fill;pointer-events:none}
+.wl-top{position:absolute;z-index:10;left:0;right:0;top:calc(var(--wl-hud,0px) + 7px);display:flex;align-items:center;gap:12px;padding:0 12px;color:#fff;text-shadow:0 2px 6px #000}.wl-top h2{margin:0;line-height:1.15;font-size:clamp(16px,4vw,25px);text-align:left}
+.wl-top .eclissi-room-return{position:relative!important;left:auto!important;top:auto!important;flex:none}
+.wl-harp,.wl-altar{position:absolute;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;transform:translate(-50%,-50%);z-index:3;cursor:pointer}
+.wl-harp{top:43%;width:24%;height:29%}.wl-harp[data-i="0"]{left:26%}.wl-harp[data-i="1"]{left:50%}.wl-harp[data-i="2"]{left:74%}
+.wl-harp[data-active=true]::after{content:'';position:absolute;inset:4% 12%;border-radius:50%;box-shadow:0 0 18px 3px #abffff55;animation:wl-harp 2.5s ease-in-out infinite;pointer-events:none}
+@keyframes wl-harp{50%{box-shadow:0 0 32px 6px #c2ffff88}}
+.wl-actor{position:absolute;object-fit:contain;object-position:bottom;left:50%;bottom:16%;width:46%;height:49%;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 10px 6px #0007);pointer-events:none}
+.wl-actor.appear{animation:wl-present .65s ease-out both}.wl-actor.leave{animation:wl-vanish .85s ease-in both}
+@keyframes wl-present{from{transform:translate(-50%,-8%) scale(.82);opacity:0}to{transform:translateX(-50%);opacity:1}}@keyframes wl-vanish{to{opacity:0;transform:translate(-50%,-10%) scale(.82)}}
+.wl-altar{left:50%;top:70%;width:38%;height:16%;display:flex;justify-content:center;align-items:end;animation:wl-present .85s ease-out both}
+.wl-gem,.wl-note{object-fit:contain;max-height:90%;width:54%;filter:drop-shadow(0 4px 8px #183638)}.wl-gem{filter:drop-shadow(0 0 13px #86f8e9ba)}
+.wl-status{position:absolute;z-index:6;left:50%;max-width:85%;bottom:4.5%;transform:translateX(-50%);margin:0;text-align:center;text-shadow:0 2px 6px #000;color:white;font-size:14px;pointer-events:none}
+.wl-vignetta{position:absolute!important;z-index:12!important;left:50%!important;bottom:2%!important;transform:translateX(-50%)!important;width:min(94%,600px)!important;max-height:70%;margin:0!important}
+.wl-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.wl-prize{position:absolute;z-index:11;left:50%;top:53%;transform:translate(-50%,-50%);width:min(88%,460px);background:#24404aed;border-radius:20px;box-shadow:0 5px 35px #0009;padding:16px;text-align:center}
+.wl-loot-art{display:flex;justify-content:center;height:clamp(110px,29vh,255px);gap:10px}.wl-loot-art img{object-fit:contain;max-width:48%;max-height:100%}.wl-prize h3{margin:8px 0}.wl-prize button{margin:7px}
+@media(prefers-reduced-motion:reduce){.wl-actor,.wl-harp::after,.wl-altar{animation:none!important}}
+
+.wl-harp:focus{outline:none!important}.wl-harp[data-active=true]::after{inset:9% 29% 15%;border-radius:50%;box-shadow:0 0 12px 1px #bcffff4d}.wl-harp{top:43%;width:24%;height:28%}
+
+body dialog[data-citta-uniforme] .wl-top{position:static!important}
+:root body .wind-landmark[data-citta-uniforme] .wl-top button.eclissi-room-return{position:absolute!important;top:calc(var(--citta-interior-hud,0px) + 7px)!important;left:9px!important}

@@ -1,0 +1,94 @@
+:root body dialog.gravita-cantiere{--gvcs-hud:0px;position:fixed;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;overflow:hidden;isolation:isolate;color:#fff4db;background:#18131b;text-align:left}
+.gravita-cantiere [hidden]{display:none!important}.gravita-cantiere::backdrop{background:#18131b}
+.gvcs-view,.gvcs-world,.gvcs-bg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.gvcs-bg{object-fit:fill;pointer-events:none;user-select:none}.gvcs-lower,.gvcs-shaft{opacity:0}
+.gravita-cantiere[data-mode=lower] .gvcs-upper{opacity:0}.gravita-cantiere[data-mode=lower] .gvcs-lower{opacity:1}
+.gravita-cantiere[data-mode=moving] .gvcs-shaft{opacity:1;z-index:6;animation:gvcs-descend 2.85s cubic-bezier(.5,0,.4,1) both}
+.gravita-cantiere[data-direction=up][data-mode=moving] .gvcs-shaft{animation-direction:reverse}
+@keyframes gvcs-descend{0%{opacity:0;transform:scale(1.09) translateY(3%)}13%{opacity:1}50%{transform:scale(1.13) translateY(-2%);opacity:1}88%{opacity:1}100%{opacity:0;transform:scale(1.09) translateY(-4%)}}
+.gvcs-header{position:absolute;z-index:10;inset:max(calc(var(--gvcs-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:44px;display:grid;place-items:center;pointer-events:none}
+.gvcs-header h2{color:#fff4df;text-align:center;margin:0 49px;font:700 clamp(1.02rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .gvcs-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.gvcs-object{position:absolute;display:block;padding:0!important;appearance:none;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-width:40px;min-height:40px;cursor:pointer}
+.gvcs-object:focus-visible{outline:2px solid #fff4bc;outline-offset:3px}.gvcs-object:disabled{opacity:1!important;pointer-events:none}
+.gvcs-object img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #08080da6);pointer-events:none}
+.gvcs-chest{z-index:3;width:24%;height:14%;top:70%;transform:translateX(-50%)}
+.gvcs-chest[data-chest="0"]{left:18%;top:70.3%}.gvcs-chest[data-chest="1"]{left:50%;top:72%}.gvcs-chest[data-chest="2"]{left:82%;top:70.3%}
+.gvcs-chest .gvcs-open,.gvcs-chest[data-aperto=true] .gvcs-closed{display:none}.gvcs-chest[data-aperto=true] .gvcs-open{display:block}
+.gvcs-letter{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);color:#fff2ba;font:750 clamp(.8rem,2.4vmin,1.25rem)/1 Georgia;text-shadow:0 1px 3px black,0 0 8px #b1a3ff}
+.gvcs-lock{z-index:4;left:47%;top:58%;width:7%;height:8%}.gvcs-lock img{object-fit:fill}
+.gvcs-lock-art,.gvcs-lock-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.gravita-cantiere[data-release] .gvcs-lock{animation:gvcs-unlock .8s ease-in both}
+.gravita-cantiere[data-release] .gvcs-shackle{transform-origin:20% 30%;animation:gvcs-shackle .7s ease-out both}
+@keyframes gvcs-shackle{to{transform:rotate(-40deg) translate(-10%,-25%)}}
+@keyframes gvcs-unlock{75%{transform:translateY(40%) rotate(9deg);opacity:.85}to{transform:translateY(80%) rotate(30deg);opacity:0}}
+.gvcs-lift{z-index:2;left:27%;top:58%;width:46%;height:11%}
+.gravita-cantiere[data-mode=lower] .gvcs-lift{left:23%;top:62%;width:51%;height:10%}
+.gvcs-gem{z-index:4;left:80%;top:59.7%;width:16%;height:6%;filter:drop-shadow(0 0 7px #cabdff)}
+.gvcs-footer,.gvcs-cue{position:absolute;z-index:7;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px;margin:0;text-align:center;font:700 clamp(.87rem,2.4vw,1.05rem)/1.2 system-ui;color:#fff3d4;text-shadow:0 2px 5px black,0 0 8px #000}
+.gvcs-cue{pointer-events:none}.gravita-cantiere:has(.gvcs-footer:not([hidden])) .gvcs-cue{bottom:max(73px,calc(env(safe-area-inset-bottom) + 58px))}
+.gvcs-panel{z-index:9;position:absolute!important;inset:auto auto max(15px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:auto;max-height:calc(100% - 140px);padding:11px 15px 14px;border:1px solid #bd9f66;border-radius:12px;background:#172a38f5;color:#fff4db;box-shadow:0 8px 26px #000a}
+.gvcs-panel h3{margin:0 0 .45rem;font-family:Georgia}.gvcs-panel p{margin:0 0 .45rem;font:500 .92rem/1.35 system-ui}
+.gravita-cantiere .gvcs-action,.gravita-cantiere .gvcs-step{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.gvcs-panel .gvcs-action{margin:.23rem .35rem 0 0}.gravita-cantiere .gvcs-quiet{background:#253843}.gvcs-panel .gvcs-recovered{color:#ded3ff;letter-spacing:.03em}
+.gvcs-face{position:relative;width:min(78%,270px);aspect-ratio:.86;margin:0 auto;overflow:hidden}.gvcs-bank{position:absolute;inset:48% 13% 11%;display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
+.gvcs-col{min-width:0;display:grid;grid-template-rows:28px 1fr 28px;overflow:hidden}.gravita-cantiere .gvcs-step{min-height:28px;line-height:1;padding:0}
+.gvcs-wheel{color:#f5dc9c;font:750 .9rem/1.1 Georgia;text-align:center;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#1b140e,#89643d,#1b140e);border:1px solid #dcaf72}
+.gvcs-strip{height:100%;display:grid;align-content:space-evenly}.gvcs-strip span{opacity:.42;font-size:.73rem}.gvcs-strip strong{background:#151312b3;padding:1px 3px;font-size:1rem}
+.gvcs-panel .gvcs-error{color:#ffb99a}.gvcs-error:empty{display:none}.gvcs-gem-receipt{display:block;width:min(125px,30%);margin:0 auto 4px;filter:drop-shadow(0 0 9px #b387e2)}
+@media(prefers-reduced-motion:reduce){.gravita-cantiere *{animation:none!important}}
+/* The lock hangs from the lift's actual right railing, never floats on the deck. */
+.gvcs-lock{left:64.5%;top:58.3%;width:7%;height:7%}
+:root body .gvcs-header button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;left:0!important;top:0!important}
+
+/* Official shared Home return button appearance in this room as well. */
+dialog.castello-scene button.eclissi-room-return:not([hidden]),dialog.gravita-cantiere button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
+}
+dialog.castello-scene button.castello-btn,dialog.gravita-cantiere .gvcs-action,dialog.gravita-cantiere .gvcs-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}
+
+/* R2: a rideable, layered vertical shaft. Only the scenery moves along the
+   vertical guide rails; the actual floor and front railing travel with us. */
+.gravita-cantiere .gvcs-upper,.gravita-cantiere .gvcs-lower{transform-origin:50% 62%;will-change:auto}
+.gravita-cantiere[data-mode=moving] .gvcs-upper,.gravita-cantiere[data-mode=moving] .gvcs-lower{will-change:transform,opacity}
+.gvcs-ride-space{position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none;background:#17141b;opacity:0;isolation:isolate}
+.gravita-cantiere[data-mode=moving] .gvcs-ride-space .gvcs-shaft{position:absolute;inset:0 auto auto 0;width:100%;height:220%;object-fit:fill;opacity:1;z-index:1;animation:none!important;transform-origin:top;will-change:transform;pointer-events:none}
+.gvcs-ride-fog{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 48% 64%,#8e66cb55,transparent 58%);mix-blend-mode:screen}
+.gvcs-cabina{position:absolute;z-index:3;inset:auto -3% -1% -3%;width:106%;height:clamp(23%,48vw,39%);object-fit:fill;pointer-events:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 -3px 8px #0007)}
+.gravita-cantiere[data-mode=moving] .gvcs-cue{z-index:8;bottom:max(15px,env(safe-area-inset-bottom));text-shadow:0 2px 6px black,0 0 11px #000;}
+@media (prefers-reduced-motion:reduce){.gravita-cantiere[data-mode=moving] .gvcs-ride-space{display:none!important}.gravita-cantiere[data-mode=moving] .gvcs-bg{transform:none!important}}
+.gvcs-landing{position:absolute;inset:0;transform-origin:50% 62%;pointer-events:none}
+.gvcs-landing .gvcs-object:not(:disabled){pointer-events:auto}
+.gvcs-upper-scene{z-index:1}.gvcs-lower-scene{z-index:2;opacity:0}
+.gravita-cantiere[data-mode=lower] .gvcs-lower-scene{opacity:1}.gravita-cantiere[data-mode=lower] .gvcs-upper-scene{opacity:0}
+.gravita-cantiere[data-mode=moving] .gvcs-landing{will-change:transform,opacity}
+.gvcs-world>.gvcs-lift{z-index:5}
+@media(prefers-reduced-motion:reduce){.gravita-cantiere[data-mode=moving] .gvcs-landing{transform:none!important}}
+
+/* All three chests have foot contact on their drawn floor platforms. */
+.gravita-cantiere .gvcs-chest[data-chest="0"]{left:18%;top:73%;width:25%}
+.gravita-cantiere .gvcs-chest[data-chest="1"]{left:50%;top:73%;width:25%}
+.gravita-cantiere .gvcs-chest[data-chest="2"]{left:82%;top:73%;width:25%}
+.gravita-cantiere .gvcs-gem{left:46%;top:48%;width:13%;height:8%}
+.gravita-cantiere .gvcs-lock{left:47%;top:54%;width:7%;height:8%}
+.gravita-cantiere .gvcs-chest[data-chest="0"],.gravita-cantiere .gvcs-chest[data-chest="1"],.gravita-cantiere .gvcs-chest[data-chest="2"]{top:59.7%;height:13%;width:25%}
+.gravita-cantiere .gvcs-chest[data-chest="0"]{left:18.5%}
+.gravita-cantiere .gvcs-chest[data-chest="1"]{left:50%}
+.gravita-cantiere .gvcs-chest[data-chest="2"]{left:81.5%}
+.gravita-cantiere .gvcs-lock{left:46%;top:58%}
+.gravita-cantiere .gvcs-gem{left:43.5%;top:39%;width:13%;height:8%}
+.gravita-cantiere .gvcs-lock{left:47%;top:55.5%;width:6%;height:5.7%}
+.gravita-cantiere .gvcs-chest[data-chest]{top:60.5%}
+
+.gravita-cantiere .gvcs-lock{left:47%;top:54%;width:7%;height:7%}
+.gravita-cantiere .gvcs-chest[data-chest]{top:65%}
+.gravita-cantiere .gvcs-gem{left:46%;top:42%;width:13%;height:8%}
+.gravita-cantiere .gvcs-lock{left:73%;top:43.9%;width:7%;height:6%}
+.gravita-cantiere .gvcs-chest[data-chest]{top:65%;height:14%;width:25%}
+.gravita-cantiere .gvcs-chest[data-chest="0"]{left:18.5%}
+.gravita-cantiere .gvcs-chest[data-chest="1"]{left:50%}
+.gravita-cantiere .gvcs-chest[data-chest="2"]{left:81.5%}
+.gravita-cantiere .gvcs-lift{left:57%;top:53%;width:31%;height:14%}
+.gravita-cantiere .gvcs-platform-landing{object-fit:contain;filter:drop-shadow(0 6px 6px #0009)}
+.gravita-cantiere[data-mode=lower] .gvcs-lift{left:10%;top:58%;width:44%;height:12%}
+.gravita-cantiere .gvcs-gem{left:78%;top:54%;width:16%;height:9%}

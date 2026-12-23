@@ -1,0 +1,142 @@
+:root body dialog.gv-scena{background:#251d27;touch-action:none}
+.gv-scena .cc-world{touch-action:none}.gv-scena .cc-rail{touch-action:none}
+.gv-scena .gv-pane{background:#241c28}.gv-frame{position:absolute;left:50%;top:50%;height:100%;width:min(100%,56.25vh);transform:translate(-50%,-50%);overflow:hidden}
+.gv-pane:before{content:'';position:absolute;inset:0;background:url(art/sala.webp) center/cover;filter:blur(16px) brightness(.6)}
+.gv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.gv-door{position:absolute;left:50%;top:44.5%;width:54%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 3px 4px #000);transition:transform 700ms cubic-bezier(.15,.55,.22,1),clip-path 700ms ease;clip-path:inset(0 round 50%);pointer-events:none}
+.gv-pane[data-motion=turn] .gv-door{animation:gv-turn 850ms ease both}
+.gv-pane[data-phase="2"] .gv-door,.gv-pane[data-phase="3"] .gv-door{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.05);clip-path:inset(49% round 50%)}
+@keyframes gv-turn{0%{transform:translate(-50%,-50%) rotate(0)}55%{transform:translate(-50%,-50%) rotate(100deg)}100%{transform:translate(-50%,-50%) rotate(100deg) scale(.01);clip-path:inset(49% round 50%);opacity:0}}
+.gv-frame button:is(.gv-seat,.gv-key,.gv-cart,.gv-foil){position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:translate(-50%,-50%);touch-action:none;cursor:pointer}
+.gv-seat{left:50%;top:44.5%;z-index:4;width:24%;height:12%}.gv-socket{width:26%;aspect-ratio:1;background:#080509;border:1px solid #e6b15e;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.gv-socket.special{clip-path:polygon(50% 0,68% 32%,100% 50%,69% 67%,50% 100%,32% 67%,0 50%,32% 32%);background:#12101b;filter:drop-shadow(0 0 3px #8f6dd3)}
+.gv-pane[data-phase="1"] .gv-socket{background:radial-gradient(#e4c4fc,#6c2cab 62%,#211333);filter:drop-shadow(0 0 5px #ca9aff)}
+.gv-key{left:78%;top:81%;width:17%;aspect-ratio:1;z-index:7;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)))!important}.gv-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #150320)}
+.gv-cart{left:50%;top:67%;width:55%;height:auto;aspect-ratio:1.55;z-index:3;filter:drop-shadow(0 7px 5px #0009)}.gv-cart img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom}.gv-cart-open{opacity:0}.gv-pane[data-phase="3"] .gv-cart-open,.gv-pane[data-motion=open] .gv-cart-open{opacity:1}.gv-pane[data-phase="3"] .gv-cart-img,.gv-pane[data-motion=open] .gv-cart-img{opacity:0}.gv-pane[data-motion=open] .gv-cart-open{animation:gv-lid .7s ease both}.gv-pane[data-motion=arrive] .gv-cart{animation:gv-cart-in .92s cubic-bezier(.25,.5,.5,1) both}.gv-foil{left:50%;top:50%;width:22%;z-index:5;aspect-ratio:2/3}.gv-pack{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ea99ff)}
+@keyframes gv-cart-in{0%{transform:translate(-50%,-230%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}@keyframes gv-lid{0%{opacity:0;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
+.gv-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.gv-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#baa4ff}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion] :is(.gv-door,.gv-cart,.gv-cart-open){animation:none}}
+/* Exact image plate: keep the original 9:16 camera, never stretch the aperture. */
+.gv-frame{width:56.25vh;height:100%;overflow:hidden}
+.gv-key{left:77%;top:81%}
+.gv-door-track{position:absolute;left:50%;top:44.5%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
+.gv-door-track .gv-door{position:absolute;inset:0;width:100%;height:100%;transform:none;clip-path:none;transition:none;opacity:1;filter:none}
+.gv-pane[data-motion=turn] .gv-door-track .gv-door{animation:gv-door-retract 850ms ease both}
+.gv-pane[data-phase="2"] .gv-door-track .gv-door,.gv-pane[data-phase="3"] .gv-door-track .gv-door{transform:translateY(-110%) rotate(100deg);clip-path:none;opacity:1}
+@keyframes gv-door-retract{0%{transform:rotate(0)}48%{transform:rotate(100deg)}100%{transform:translateY(-110%) rotate(100deg)}}
+.gv-seat .gv-installed-gem{display:none;width:24%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.gv-pane[data-phase="1"] .gv-seat .gv-installed-gem{display:block}.gv-pane[data-phase="1"] .gv-seat .gv-socket{opacity:0}
+.gv-pane[data-motion=turn] .gv-seat{visibility:hidden}.gv-frame button:focus:not(:focus-visible){outline:0!important}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion=turn] .gv-door-track .gv-door{animation:none}}
+
+/* Current official full-bleed CardFront, rendered by the native React wallet bridge. */
+.gv-native-face{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;}
+.f1-card .gv-native-face{position:absolute;inset:0;width:100%;height:100%;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease;backface-visibility:hidden;filter:drop-shadow(0 3px 4px #000b);}
+.gv-native-face>.full-bleed-face{width:100%;height:100%;max-height:none;display:block;}
+.gv-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
+.gv-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.f1-inspect-card.gv-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}
+
+/* R2: the mine cart is projected onto the authored photograph's rails. Its
+   contact point (bottom center) starts at the tunnel's vanishing point and
+   advances linearly in screen perspective. The wheel gauge grows precisely
+   with the rail gauge, then eases to a stop. No free-floating sprite fade. */
+.gv-frame button.gv-cart{top:77.3%;width:67%;aspect-ratio:1.5;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:none;isolation:isolate;}
+.gv-frame .gv-cart::before{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:1%;height:8%;border-radius:50%;background:#070409ba;filter:blur(3px);transform:scaleX(.95)}
+.gv-pane[data-motion=arrive] .gv-frame button.gv-cart{animation:gv-rail-approach 1.8s linear both;}
+@keyframes gv-rail-approach{
+ 0%{top:55.2%;transform:translate(-50%,-100%) scale(.17);filter:brightness(.15)}
+ 14%{top:56.2%;transform:translate(-50%,-100%) scale(.208);filter:brightness(.30)}
+ 35%{top:59.7%;transform:translate(-50%,-100%) scale(.341);filter:brightness(.58)}
+ 57%{top:66.6%;transform:translate(-50%,-100%) scale(.601);filter:brightness(.87)}
+ 78%{top:73.3%;transform:translate(-50%,-100%) scale(.854);filter:brightness(.97)}
+ 94%{top:77%;transform:translate(-50%,-100%) scale(.988);filter:brightness(1)}
+ 100%{top:77.3%;transform:translate(-50%,-100%) scale(1);filter:brightness(1)}
+}
+.gv-frame .gv-foil{top:49%;width:20%;transform:translate(-50%,-50%);}
+.gv-pane[data-motion=pack] .gv-foil{animation:gv-pack-from-chest .85s cubic-bezier(.15,.83,.3,1) both;}
+@keyframes gv-pack-from-chest{0%{top:62%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:49%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Same sizing, bottom alignment and labels as the Fulmine/Luce/Acqua slots.
+   The previous images were rectangular photographs of entire central rooms. */
+.gv-scena .gv-filters{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.gv-scena .cc-native-pack .f1-resources{--risorsa-altezza:clamp(72px,22vw,106px);width:min(86vw,440px);top:45%;}
+.gv-scena .cc-native-pack .f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px);align-items:end;}
+.gv-scena .cc-native-pack .f1-loot[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.gv-scena .cc-native-pack .f1-loot[data-count="1"]{grid-template-columns:1fr;}
+.gv-scena .cc-native-pack .f1-item .f1-loot-art{position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;overflow:visible}
+.gv-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{position:absolute;inset:auto auto 0 50%;display:block;width:auto;height:calc(var(--risorsa-altezza) * 1.013);max-width:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:url(#gv-gravita-module-filter);}
+.gv-scena .cc-native-pack .f1-item .f1-loot-art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:75%;height:90%}
+.gv-scena .cc-native-pack .f1-item .f1-amount,.gv-scena .cc-native-pack .f1-item .f1-loot-caption{position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;}
+.gv-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.gv-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#d9ceff;}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion] :is(.gv-cart,.gv-foil){animation:none!important;}}
+
+.gv-scena:has(.cc-native-pack) .gv-foil{visibility:hidden}
+.gv-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
+
+/* R3: ruote in asse con le rotaie */
+.gv-frame button.gv-cart {width:67%;aspect-ratio:880/716;}
+.gv-frame .gv-cart::before{left:10%;right:10%;bottom:0;height:5%;opacity:.65}
+/* The R2 rail approach already projects the chassis to the visible rail gauge. */
+.gv-pane[data-motion=open] .gv-cart-open {animation:gv-lid-r3 .38s ease both;}
+@keyframes gv-lid-r3{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion=open] .gv-cart-open{animation:none!important}}
+
+/* Camera dei Dischi: its disk stays physically seated in the wall and
+ * the chest comes upward from the recessed opening, not from Ombra rails. */
+.gv-pane:before{background-image:url(art/sala-1.webp)}
+.gv-frame .gv-photo{object-fit:fill}
+.gv-door-track{top:36.4%;left:50%;width:17%;overflow:visible}
+.gv-seat{top:36.4%;left:50%;width:24%;height:13%}
+.gv-seat .gv-socket{width:26%;background:#18100a;border-color:#d7caff;clip-path:polygon(50% 0,87% 45%,72% 100%,28% 100%,13% 45%)}
+.gv-seat .gv-socket.special{clip-path:polygon(50% 0,66% 32%,100% 40%,80% 75%,67% 100%,33% 100%,20% 75%,0 40%,34% 32%);background:#100a08}
+.gv-pane[data-phase="1"] .gv-socket{background:radial-gradient(#e8deff,#68589e 55%,#32264d)}
+.gv-pane[data-motion=turn] .gv-door-track .gv-door{animation:gv-disk-turn 850ms cubic-bezier(.44,.1,.6,1) both}
+@keyframes gv-disk-turn{to{transform:rotate(180deg)}}
+.gv-pane:is([data-phase="2"],[data-phase="3"]) .gv-door-track .gv-door{transform:rotate(180deg);opacity:1}
+.gv-pane:is([data-phase="2"],[data-phase="3"]) .gv-seat{visibility:hidden}
+.gv-frame button.gv-cart{top:63.6%;width:60%;aspect-ratio:1.55;transform:translate(-50%,-100%);clip-path:inset(0 0 0)}
+.gv-pane[data-motion=arrive] .gv-frame button.gv-cart{animation:gv-hoist-rise 1.8s cubic-bezier(.4,.1,.4,1) both}
+@keyframes gv-hoist-rise{0%{transform:translate(-50%,0);clip-path:inset(0 0 100%);filter:brightness(.5)}100%{transform:translate(-50%,-100%);clip-path:inset(0);filter:brightness(1)}}
+.gv-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{filter:none}
+.gv-scena .cc-top{position:absolute!important;inset:max(calc(var(--cc-hud,0px) + 7px),env(safe-area-inset-top)) 8px auto!important;pointer-events:none}
+:root body .gv-scena .cc-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){position:absolute!important;left:0!important;top:0!important;transform:none!important;pointer-events:auto!important}
+.gv-frame button.gv-cart{top:64%;width:48%;aspect-ratio:1.55}
+.gv-frame .gv-cart::before{display:block;left:3%;right:3%;bottom:-1%;height:8%;background:#070409aa;filter:blur(2px)}
+.gv-frame .gv-socket{clip-path:none;mask:url(art/frammento-comune.webp) center/contain no-repeat;aspect-ratio:1;background:#1a110c}
+.gv-frame .gv-socket.special{clip-path:none;mask:url(art/frammento-speciale.webp) center/contain no-repeat}
+.gv-pane[data-phase="1"] .gv-seat .gv-installed-gem{display:block;width:26%;height:auto}
+.gv-frame button.gv-cart{top:64%;width:48%}
+.gv-frame .gv-cart img.gv-cart-platform{position:absolute;inset:auto -12% -2% -12%;width:124%;height:28%;object-fit:fill;z-index:0}
+.gv-frame .gv-cart img:is(.gv-cart-img,.gv-cart-open){height:92%;bottom:10%;z-index:1}
+.gv-pane[data-phase="3"] .gv-cart-platform,.gv-pane[data-motion=open] .gv-cart-platform{opacity:1}
+
+/* Gravità: the chest lowers from suspension above the room, coming to a
+ * perfectly grounded stop on the authored bronze landing platform. */
+.gv-door-track{top:42%;left:50%;width:18%;overflow:visible}
+.gv-seat{top:42%;left:50%;width:25%;height:13%}
+.gv-frame button.gv-cart{top:74%;width:47%;aspect-ratio:1.55;transform-origin:50% 100%}
+.gv-pane[data-motion=arrive] .gv-frame button.gv-cart{animation:gv-antigravity-descend 1.8s cubic-bezier(.36,.06,.24,1) both}
+@keyframes gv-antigravity-descend{
+ 0%{top:10%;transform:translate(-50%,-100%) scale(.66);opacity:0}
+ 12%{opacity:1}
+ 65%{top:69%;transform:translate(-50%,-100%) scale(.965);opacity:1}
+ 84%{top:72.4%;transform:translate(-50%,-100%) scale(1)}
+ 100%{top:74%;transform:translate(-50%,-100%) scale(1);opacity:1}
+}
+.gv-frame .gv-cart img.gv-cart-platform{display:none}
+.gv-frame .gv-cart img:is(.gv-cart-img,.gv-cart-open){height:100%;bottom:0}
+.gv-frame .gv-cart::before{background:#0b0c14b8;bottom:0}
+.gv-pane[data-motion=arrive] .gv-frame .gv-cart::before{animation:gv-weight 1.8s ease both}
+@keyframes gv-weight{0%,55%{opacity:0;transform:scaleX(.4)}100%{opacity:1;transform:scaleX(1)}}
+.gv-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{filter:none}
+/* Each individual bronze wheel is anchored to its exact position in the
+ * generated room plate. The fixed rim is part of the room and its central
+ * medallion is a separate alpha sprite, not a drawn animation. */
+.gv-pane:nth-child(1){--lock-x:19.19%;--lock-y:51.14%;--lock-w:6.84%;--lock-h:6.25%}
+.gv-pane:nth-child(2){--lock-x:20.41%;--lock-y:51.46%;--lock-w:7.62%;--lock-h:6.51%}
+.gv-pane:nth-child(3){--lock-x:17.77%;--lock-y:49.80%;--lock-w:6.45%;--lock-h:5.86%}
+.gv-pane:nth-child(4){--lock-x:18.26%;--lock-y:49.93%;--lock-w:6.64%;--lock-h:5.86%}
+.gv-door-track{left:var(--lock-x);top:var(--lock-y);width:var(--lock-w);height:var(--lock-h);aspect-ratio:auto;overflow:hidden;border-radius:50%}
+.gv-door-track .gv-door{width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+.gv-seat{left:var(--lock-x);top:var(--lock-y);width:25%;height:13%}
+.gv-frame .gv-seat .gv-socket{width:24%;height:55%}
+.gv-frame .gv-seat .gv-installed-gem{width:24%;height:55%;object-fit:contain}
+.gv-pane[data-motion=arrive] .gv-frame button.gv-cart img{filter:drop-shadow(0 0 7px #b7a5ff66)}

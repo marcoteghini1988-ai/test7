@@ -458,7 +458,22 @@ function createVoltera(options={}){
    const rates=ratesFor(s);
    return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
+  function reserveTreasure(id,expected){
+   if(label!==expected||!storage||id!=='riserva')return{ok:false,reason:'scope'};
+   const s=read(),caps=ratesFor(s),prior=s.elementTreasureReceipts||{};
+   if(!s.level)return{ok:false,reason:'centrale'};
+   if(prior[id])return{ok:true,already:true,...prior[id]};
+   const nominalCredits=30,nominalEnergy=30;
+   if(caps.creditCapacity-Math.floor(s.credits)<30||caps.capacity-Math.floor(s.energy)<30)return{ok:false,reason:'capienza'};
+   const got={credit:30,energy:30,nominalCredits,nominalEnergy};
+   return write({...s,revision:s.revision+1,credits:Math.min(caps.creditCapacity,s.credits+30),energy:Math.min(caps.capacity,s.energy+30),elementTreasureReceipts:{...prior,[id]:got}})?{ok:true,...got}:{ok:false,reason:'salvataggio'};
+  }
   const market=Object.freeze({
+   creditGhiaccioCassaforte(id){return reserveTreasure(id,'Ghiaccio');},
+   creditVentoCamera(id){return reserveTreasure(id,'Vento');},
+   creditFuocoDischi(id){return reserveTreasure(id,'Fuoco');},
+   creditTerraCassaforte(id){return reserveTreasure(id,'Terra');},
+   creditGravitaCaveau(id){return reserveTreasure(id,'Gravità');},
    creditMetalloCaveau(id){
     if(label!=='Metallo'||!storage||id!=='riserva')return {ok:false,reason:'scope'};
     const s=read(),caps=ratesFor(s),prior=s.metalloCaveauReceipts||{};

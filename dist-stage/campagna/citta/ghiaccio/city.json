@@ -355,7 +355,7 @@
     {
       "id": "landmark",
       "name": "Belvedere del Prisma",
-      "description": "La cupola della serra protegge un gruppo di prismi cresciuti attraverso la lastra del lago.",
+      "description": "Tre custodi difendono il Belvedere. Oltre le porte custodiscono una gemma Ghiaccio e un indizio.",
       "x": 78.2,
       "y": 40.5,
       "w": 30.8,
@@ -713,7 +713,7 @@
     {
       "id": "locks",
       "name": "Cassaforte del Permafrost",
-      "description": "La ruota della porta blindata comanda le serrature del deposito.",
+      "description": "Quattro camere protette da incavi di ghiaccio. Inserisci il frammento e il caveau consegna automaticamente il baule. La riserva richiede la centrale ricostruita.",
       "x": 17.9,
       "y": 49.5,
       "w": 29.7,
@@ -832,7 +832,7 @@
     {
       "id": "salvage",
       "name": "Rimessa delle Turbine",
-      "description": "Le turbine recuperate vengono immagazzinate nella rimessa accanto al passo.",
+      "description": "Tre bauli degli amici svelano una combinazione personale. Il montacarichi conduce al frammento speciale nascosto sotto la rimessa.",
       "x": 65.2,
       "y": 78,
       "w": 41,

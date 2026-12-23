@@ -1,0 +1,106 @@
+:root body dialog.vw-scena{background:#20242a;touch-action:none}
+.vw-scena .cc-world{touch-action:none}.vw-scena .cc-rail{touch-action:none}
+.vw-scena .vw-pane{background:#20242a}.vw-frame{position:absolute;left:50%;top:50%;height:100%;width:min(100%,56.25vh);transform:translate(-50%,-50%);overflow:hidden}
+.vw-pane:before{content:'';position:absolute;inset:0;background:var(--vw-room-art,url(arte/sala-1.webp)) center/cover;filter:blur(16px) brightness(.6)}
+.vw-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.vw-door{position:absolute;left:50%;top:44.5%;width:54%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 3px 4px #000);transition:transform 700ms cubic-bezier(.15,.55,.22,1),clip-path 700ms ease;clip-path:inset(0 round 50%);pointer-events:none}
+.vw-pane[data-motion=turn] .vw-door{animation:vw-turn 850ms ease both}
+.vw-pane[data-phase="2"] .vw-door,.vw-pane[data-phase="3"] .vw-door{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.05);clip-path:inset(49% round 50%)}
+@keyframes vw-turn{0%{transform:translate(-50%,-50%) rotate(0)}55%{transform:translate(-50%,-50%) rotate(100deg)}100%{transform:translate(-50%,-50%) rotate(100deg) scale(.01);clip-path:inset(49% round 50%);opacity:0}}
+.vw-frame button:is(.vw-seat,.vw-key,.vw-cart,.vw-foil){position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:translate(-50%,-50%);touch-action:none;cursor:pointer}
+.vw-seat{left:50%;top:44.5%;z-index:4;width:24%;height:12%}.vw-socket{width:26%;aspect-ratio:1;background:#080509;border:1px solid #e6b15e;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.vw-socket.special{clip-path:polygon(50% 0,68% 32%,100% 50%,69% 67%,50% 100%,32% 67%,0 50%,32% 32%);background:#12101b;filter:drop-shadow(0 0 3px #8f6dd3)}
+.vw-pane[data-phase="1"] .vw-socket{background:radial-gradient(#e4c4fc,#6c2cab 62%,#211333);filter:drop-shadow(0 0 5px #ca9aff)}
+.vw-key{left:78%;top:81%;width:17%;aspect-ratio:1;z-index:7;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)))!important}.vw-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #150320)}
+.vw-cart{left:50%;top:67%;width:55%;height:auto;aspect-ratio:1.55;z-index:3;filter:drop-shadow(0 7px 5px #0009)}.vw-cart img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom}.vw-cart-open{opacity:0}.vw-pane[data-phase="3"] .vw-cart-open,.vw-pane[data-motion=open] .vw-cart-open{opacity:1}.vw-pane[data-phase="3"] .vw-cart-img,.vw-pane[data-motion=open] .vw-cart-img{opacity:0}.vw-pane[data-motion=open] .vw-cart-open{animation:vw-lid .7s ease both}.vw-pane[data-motion=arrive] .vw-cart{animation:vw-cart-in .92s cubic-bezier(.25,.5,.5,1) both}.vw-foil{left:50%;top:50%;width:22%;z-index:5;aspect-ratio:2/3}.vw-pack{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 8px #e1c98b)}
+@keyframes vw-cart-in{0%{transform:translate(-50%,-230%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}@keyframes vw-lid{0%{opacity:0;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
+.vw-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.vw-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#e6ce9f}
+@media(prefers-reduced-motion:reduce){.vw-pane[data-motion] :is(.vw-door,.vw-cart,.vw-cart-open){animation:none}}
+/* Exact image plate: keep the original 9:16 camera, never stretch the aperture. */
+.vw-frame{width:56.25vh;height:100%;overflow:hidden}
+.vw-key{left:77%;top:81%}
+.vw-door-track{position:absolute;left:50%;top:44.5%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
+.vw-door-track .vw-door{position:absolute;inset:0;width:100%;height:100%;transform:none;clip-path:none;transition:none;opacity:1;filter:none}
+.vw-pane[data-motion=turn] .vw-door-track .vw-door{animation:vw-door-retract 850ms ease both}
+.vw-pane[data-phase="2"] .vw-door-track .vw-door,.vw-pane[data-phase="3"] .vw-door-track .vw-door{transform:translateY(-110%) rotate(100deg);clip-path:none;opacity:1}
+@keyframes vw-door-retract{0%{transform:rotate(0)}48%{transform:rotate(100deg)}100%{transform:translateY(-110%) rotate(100deg)}}
+.vw-seat .vw-installed-gem{display:none;width:24%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.vw-pane[data-phase="1"] .vw-seat .vw-installed-gem{display:block}.vw-pane[data-phase="1"] .vw-seat .vw-socket{opacity:0}
+.vw-pane[data-motion=turn] .vw-seat{visibility:hidden}.vw-frame button:focus:not(:focus-visible){outline:0!important}
+@media(prefers-reduced-motion:reduce){.vw-pane[data-motion=turn] .vw-door-track .vw-door{animation:none}}
+
+/* Current official full-bleed CardFront, rendered by the native React wallet bridge. */
+.vw-native-face{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;}
+.vw-scena .f1-card .vw-native-face{position:absolute;inset:0;width:100%;height:100%;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease;backface-visibility:hidden;filter:drop-shadow(0 3px 4px #000b);}
+.vw-native-face>.full-bleed-face{width:100%;height:100%;max-height:none;display:block;}
+.vw-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
+.vw-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.vw-scena .f1-inspect-card.vw-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}
+
+/* R2: the mine cart is projected onto the authored photograph's rails. Its
+   contact point (bottom center) starts at the tunnel's vanishing point and
+   advances linearly in screen perspective. The wheel gauge grows precisely
+   with the rail gauge, then eases to a stop. No free-floating sprite fade. */
+.vw-frame button.vw-cart{top:77.3%;width:67%;aspect-ratio:1.5;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:none;isolation:isolate;}
+.vw-frame .vw-cart::before{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:1%;height:8%;border-radius:50%;background:#070409ba;filter:blur(3px);transform:scaleX(.95)}
+.vw-pane[data-motion=arrive] .vw-frame button.vw-cart{animation:vw-rail-approach 1.8s linear both;}
+@keyframes vw-rail-approach{
+ 0%{top:55.2%;transform:translate(-50%,-100%) scale(.17);filter:brightness(.15)}
+ 14%{top:56.2%;transform:translate(-50%,-100%) scale(.208);filter:brightness(.30)}
+ 35%{top:59.7%;transform:translate(-50%,-100%) scale(.341);filter:brightness(.58)}
+ 57%{top:66.6%;transform:translate(-50%,-100%) scale(.601);filter:brightness(.87)}
+ 78%{top:73.3%;transform:translate(-50%,-100%) scale(.854);filter:brightness(.97)}
+ 94%{top:77%;transform:translate(-50%,-100%) scale(.988);filter:brightness(1)}
+ 100%{top:77.3%;transform:translate(-50%,-100%) scale(1);filter:brightness(1)}
+}
+.vw-frame .vw-foil{top:49%;width:20%;transform:translate(-50%,-50%);}
+.vw-pane[data-motion=pack] .vw-foil{animation:vw-pack-from-chest .85s cubic-bezier(.15,.83,.3,1) both;}
+@keyframes vw-pack-from-chest{0%{top:62%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:49%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Same sizing, bottom alignment and labels as the Fulmine/Luce/Acqua slots.
+   The previous images were rectangular photographs of entire central rooms. */
+.vw-scena .vw-filters{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.vw-scena .cc-native-pack .f1-resources{--risorsa-altezza:clamp(72px,22vw,106px);width:min(86vw,440px);top:45%;}
+.vw-scena .cc-native-pack .f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px);align-items:end;}
+.vw-scena .cc-native-pack .f1-loot[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.vw-scena .cc-native-pack .f1-loot[data-count="1"]{grid-template-columns:1fr;}
+.vw-scena .cc-native-pack .f1-item .f1-loot-art{position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;overflow:visible}
+.vw-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{position:absolute;inset:auto auto 0 50%;display:block;width:auto;height:calc(var(--risorsa-altezza) * 1.013);max-width:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:saturate(.12) sepia(.14);}
+.vw-scena .cc-native-pack .f1-item .f1-loot-art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:75%;height:90%}
+.vw-scena .cc-native-pack .f1-item .f1-amount,.vw-scena .cc-native-pack .f1-item .f1-loot-caption{position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;}
+.vw-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.vw-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#e7d0ac;}
+@media(prefers-reduced-motion:reduce){.vw-pane[data-motion] :is(.vw-cart,.vw-foil){animation:none!important;}}
+
+.vw-scena:has(.cc-native-pack) .vw-foil{visibility:hidden}
+.vw-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
+
+
+/* Wind compass: actual authored plate stays mounted while its core rotates; the chest lifts straight from the floor aperture. */
+.vw-scena .vw-frame{width:100%;max-width:100%;height:100%}.vw-scena .vw-door-track{display:none!important}
+.vw-scena .vw-seat{left:50%;top:35%;width:14%;height:10%;min-height:44px;min-width:44px;z-index:5}
+.vw-scena .vw-seat .vw-socket{width:53%;height:auto;background:#18282a;border:none;box-shadow:none;opacity:.8}
+.vw-scena .vw-seat .vw-socket.special{width:72%;clip-path:polygon(50% 0,68% 32%,100% 50%,68% 68%,50% 100%,32% 68%,0 50%,32% 32%);background:#173439}
+.vw-scena .vw-seat .vw-installed-gem{display:none;width:80%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vw-scena .vw-pane[data-phase="1"] .vw-seat .vw-installed-gem{display:block}.vw-pane[data-phase="1"] .vw-seat .vw-socket{opacity:0}
+.vw-scena .vw-pane[data-motion=turn] .vw-installed-gem{animation:wind-rotor .85s ease-in-out both;filter:drop-shadow(0 0 12px #7ce9e4)}
+@keyframes wind-rotor{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+.vw-scena .vw-key{left:79%;top:84%;width:16%}
+.vw-scena .vw-frame button.vw-cart{top:77%;width:42%;aspect-ratio:1.15;transform:translate(-50%,-100%);transform-origin:50% 100%}
+.vw-scena .vw-pane[data-motion=arrive] .vw-frame button.vw-cart{animation:wind-lift 1.8s cubic-bezier(.15,.55,.3,1) both}
+@keyframes wind-lift {0%{transform:translate(-50%,0%);clip-path:inset(0 0 100% 0)}100%{transform:translate(-50%,-100%);clip-path:inset(0 0 0 0)}}
+.vw-scena .vw-frame .vw-cart::before{left:10%;right:10%;bottom:0;height:6%;background:#10282b90;filter:blur(4px)}
+.vw-scena .vw-frame .vw-foil{top:54%;width:21%}
+.vw-scena .cc-native-pack .f1-item .f1-loot-icon{filter:none!important}
+.vw-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.vw-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#bceee4}
+@media(prefers-reduced-motion:reduce){.vw-scena .vw-pane[data-motion] :is(.vw-installed-gem,.vw-cart){animation:none!important}}
+
+/* Exact per-room authored lock/socket and lift center. */
+.vw-pane[data-room="1"] .vw-seat{top:36%;left:50%}
+.vw-pane:not([data-room="1"]) .vw-seat{top:30.3%;left:50%}
+.vw-scena .vw-seat .vw-socket{width:63%;aspect-ratio:1;background:url(arte/frammento-comune.webp) center/contain no-repeat;clip-path:none;filter:brightness(.34)}
+.vw-scena .vw-seat .vw-socket.special{width:84%;background:url(arte/frammento-speciale.webp) center/contain no-repeat;clip-path:none;filter:brightness(.34)}
+.vw-scena .vw-seat .vw-installed-gem{width:63%}
+.vw-pane[data-room="2"] .vw-installed-gem{width:84%}
+.vw-pane[data-room="1"] .vw-frame button.vw-cart{top:74%;width:40%}
+.vw-pane:not([data-room="1"]) .vw-frame button.vw-cart{top:77%;width:40%}
+.vw-scena .vw-pane[data-motion=turn] .vw-seat{visibility:visible}
+
+body dialog[data-citta-uniforme] .cc-top{position:static!important}
+.vw-scena .cc-sala{display:none!important}

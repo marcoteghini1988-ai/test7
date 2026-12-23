@@ -1,0 +1,25 @@
+/* Terra · actual authored vault rooms and individually aligned interaction pieces */
+.terra-locks .os-pane:before{background:#26190f;filter:none}
+.terra-locks .os-frame{width:min(100%,56.25vh)}
+.terra-locks .os-photo{object-fit:fill}
+.terra-locks .os-seat{left:50%;top:46%;height:13%;width:26%}
+.terra-locks .os-seat .os-socket{width:24%;background:#151009;opacity:.85}
+.terra-locks .os-seat .os-socket.special{background:#201512;filter:drop-shadow(0 0 3px #efaf56)}
+.terra-locks .os-pane[data-motion=turn] .os-seat .os-installed-gem{display:block;animation:terra-gem-lock .85s ease forwards}
+@keyframes terra-gem-lock{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:1;transform:translate(-50%,-50%) rotate(100deg)}}
+.terra-locks .os-frame button.os-cart{top:80%;width:52%;aspect-ratio:1.55}
+.terra-locks .os-pane[data-motion=arrive] .os-frame button.os-cart{animation:terra-chest-raise 1.8s cubic-bezier(.15,.55,.3,1) both}
+@keyframes terra-chest-raise{0%{transform:translate(-50%,-100%) scale(.12) translateY(-360%);opacity:0}15%{opacity:1}100%{transform:translate(-50%,-100%) scale(1);opacity:1}}
+.terra-locks .os-key{left:78%;top:86%;width:16%}
+.terra-locks .os-foil{left:50%;top:59%}
+.terra-locks .os-gem{filter:drop-shadow(0 3px 4px #180c03) drop-shadow(0 0 8px #f6a14a55)}
+.terra-locks .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{filter:hue-rotate(-152deg) saturate(1.20);}
+.terra-locks .cc-native-pack .f1-item[data-kind=central] .f1-amount,.terra-locks .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#ffd58c}
+.terra-locks .os-seat{top:var(--seat-y,40%)}
+.terra-locks .os-frame button.os-cart{top:var(--cart-base,70%);width:46%}
+.terra-locks .os-foil{top:calc(var(--cart-base,70%) - 13%)}
+.terra-wheel{position:absolute;z-index:2;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0}
+.terra-locks .os-pane[data-motion=turn] .terra-wheel{opacity:1;animation:terra-wheel-turn .85s ease-in-out both}
+@keyframes terra-wheel-turn{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(90deg)}}
+.terra-locks .os-seat .os-socket{width:37%;background:#160c04;box-shadow:inset 0 2px 6px #000;opacity:.97}
+.terra-locks .os-seat .os-installed-gem{width:39%}

@@ -1,0 +1,73 @@
+:root body dialog.pendolo-scene{--pendolo-hud:0px;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;color:#fff4db;background:#19191d;overflow:hidden;isolation:isolate;text-align:left}
+.pendolo-scene [hidden]{display:none!important}.pendolo-scene::backdrop{background:#19191d}
+.pendolo-world{position:absolute;inset:0;container-type:size;overflow:hidden}
+.pendolo-canvas{position:absolute;left:50%;top:50%;width:100%;height:max(100cqh,177.68cqw);transform:translate(-50%,-50%);overflow:hidden}
+.pendolo-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.pendolo-segreta{z-index:5;animation:pendolo-room .65s ease both}
+@keyframes pendolo-room{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.pendolo-top{position:absolute;z-index:8;inset:max(calc(var(--pendolo-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:46px;display:grid;place-items:center;pointer-events:none}
+.pendolo-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .pendolo-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.pendolo-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
+.pendolo-ombra{z-index:2;transform-origin:50% 100%;transition:transform .95s ease,opacity .75s ease;filter:drop-shadow(0 0 1px #000);mix-blend-mode:multiply}
+.pendolo-ombra .pendolo-silhouette{width:100%;height:100%;object-fit:fill;filter:brightness(.04) blur(.45px);opacity:.84;animation:pendolo-shadow 4.5s ease-in-out infinite alternate}
+.pendolo-ombra[data-i="0"]{left:4%;top:37%;width:12%;height:25%;transform:skewY(-7deg) rotate(4deg)}
+.pendolo-ombra[data-i="1"]{left:20%;top:41%;width:9%;height:22%;transform:skewY(-8deg) rotate(5deg)}
+.pendolo-ombra[data-i="2"]{left:85%;top:36%;width:12%;height:25%;transform:skewY(7deg) rotate(-5deg)}
+.pendolo-ombra.distacco[data-i="0"]{transform:translate(78%,14%) scale(1.65);opacity:0}.pendolo-ombra.distacco[data-i="1"]{transform:translate(75%,17%) scale(1.77);opacity:0}.pendolo-ombra.distacco[data-i="2"]{transform:translate(-110%,13%) scale(1.65);opacity:0}
+@keyframes pendolo-shadow{0%,100%{opacity:.66}50%{opacity:.88}}
+.pendolo-custode{z-index:3;transform-origin:center bottom;filter:drop-shadow(0 6px 6px #000a)}
+.pendolo-custode[data-i="0"]{left:11%;top:52%;height:32%;width:25%}
+.pendolo-custode[data-i="1"]{left:28%;top:51%;height:29%;width:24%}
+.pendolo-custode[data-i="2"]{left:67%;top:52%;height:32%;width:25%}
+.pendolo-figura{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.pendolo-custode.comparsa{animation:pendolo-reveal .95s ease both}
+@keyframes pendolo-reveal{from{opacity:0;transform:translateY(-10%) scale(.66);filter:brightness(.05) blur(4px)}to{opacity:1;transform:translateY(0) scale(1)}}
+.pendolo-custode.svanisce{animation:pendolo-vanish .74s ease both!important}
+@keyframes pendolo-vanish{to{opacity:0;filter:brightness(.08) blur(2px);transform:translateY(-3%) scale(.84)}}
+.pendolo-porta{position:absolute;z-index:1;left:35.5%;top:40.6%;width:32%;height:23.3%;overflow:hidden}
+.pendolo-porta-interno{position:absolute;inset:0;background:#17141c url('./arte/sala.webp') center 53%/100% auto no-repeat;filter:brightness(.76)}
+.pendolo-anta{position:absolute;top:0;height:100%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.65s cubic-bezier(.68,.03,.35,1)}
+.pendolo-anta.sinistra{left:0;width:47.8125%;background-image:none}.pendolo-anta.destra{right:0;width:52.1875%;background-image:none}
+.pendolo-porta.apertura .sinistra,.pendolo-porta.aperta .sinistra{transform:translateX(-101%)}.pendolo-porta.apertura .destra,.pendolo-porta.aperta .destra{transform:translateX(101%)}
+.pendolo-varco{z-index:4;left:35%;top:40%;width:33%;height:24%}
+.pendolo-altare{z-index:7;left:17%;top:46%;width:65%;height:29%}
+.pendolo-vignetta,.pendolo-premio{z-index:6;position:absolute!important;left:50%;bottom:max(15px,env(safe-area-inset-bottom));top:auto!important;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38f6;color:#fff4db;box-shadow:0 8px 26px #000a}
+.pendolo-vignetta{display:grid!important;grid-template-columns:clamp(78px,27%,138px) 1fr}
+.pendolo-scene .pendolo-vignetta[hidden]{display:none!important}
+.pendolo-ritratto{width:100%;height:100%;min-height:116px;object-fit:cover;object-position:top;background:#272137}
+.pendolo-testo,.pendolo-premio{padding:10px 12px!important}.pendolo-testo h3,.pendolo-premio h3,.pendolo-premio p{margin:0 0 5px}
+.pendolo-testo small{color:#d4be92}.pendolo-testo p{font-size:clamp(.85rem,3.8vw,1rem);margin:.4em 0;line-height:1.35}
+.pendolo-opzioni{display:flex;gap:8px;flex-wrap:wrap}
+.pendolo-scene .pendolo-btn{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.pendolo-scene .pendolo-alt{background:linear-gradient(#3f4650,#232a34);margin-left:4px}
+.pendolo-reperto{display:block;width:100%;height:clamp(80px,15vh,140px);object-fit:contain;margin-bottom:8px;border-radius:6px;background:#242025}
+.pendolo-ricevuta{margin-top:5px!important;color:#c6e8d1}
+@media(prefers-reduced-motion:reduce){.pendolo-scene *, .pendolo-scene *::before{transition-duration:.05s!important;animation-duration:.05s!important;animation-iteration-count:1!important}}
+
+/* Official shared Home return button appearance in this room as well. */
+dialog.pendolo-scene button.eclissi-room-return:not([hidden]),dialog.ombra-custode button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
+}
+dialog.pendolo-scene button.pendolo-btn,dialog.ombra-custode .oc-action,dialog.ombra-custode .oc-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}
+
+/* The volcanic shrine is entirely open-air, with guardians standing on the
+ * drawn stone floor, not the shadow wall of the Ombra shrine. */
+.pendolo-canvas{width:min(100%,67.5vh);height:100%;overflow:hidden}
+.pendolo-world{background:#211914 url(arte/sala.webp) center/cover}
+.pendolo-ombra{display:none!important}
+.pendolo-custode[data-i="0"],.pendolo-custode[data-i="1"],.pendolo-custode[data-i="2"]{left:15%;top:47%;width:30%;height:34%}
+.pendolo-custode::before{content:'';position:absolute;inset:auto 16% 1% 16%;height:4%;border-radius:50%;background:#0009;filter:blur(4px)}
+.pendolo-varco{top:48%;left:40%;width:35%;height:15%}
+.pendolo-altare{top:47%;left:43%;width:22%;height:13%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.pendolo-altare-gemma{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #000)}
+.pendolo-altare{top:53%;left:50%;width:25%;height:13%}
+.pendolo-varco{top:47%;left:42%;width:37%;height:17%}
+
+.pendolo-world{background:#242534 url(arte/sala.webp) center/cover}
+.pendolo-canvas{width:min(100%,56.25vh);height:100%;overflow:hidden}
+.pendolo-altare{top:55%;left:77%;width:18%;height:13%;transform:translate(-50%,-50%)}
+.pendolo-custode[data-i="0"],.pendolo-custode[data-i="1"],.pendolo-custode[data-i="2"]{left:16%;top:46%;width:30%;height:33%}
+.pendolo-altare-gemma{filter:drop-shadow(0 3px 4px #000)}
+.pendolo-altare{top:55.5%;left:85%;width:19%;height:13%;transform:translate(-50%,-50%)}
+.pendolo-altare-gemma{object-position:center bottom}
