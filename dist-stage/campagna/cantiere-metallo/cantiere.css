@@ -121,3 +121,5 @@ dialog.metallo-cantiere .mc-action,dialog.metallo-cantiere .mc-step{min-height:4
 .metallo-cantiere[data-mode=moving] .mc-ride-fog{z-index:2;opacity:.04!important}
 .mc-anta.left,.mc-anta.right{transition-duration:1.65s}
 .mc-letter{font-weight:850;text-shadow:0 1px 1px #ffdb8d}
+
+.metallo-cantiere[data-mode=moving] .mc-cabina{height:auto!important;max-height:28%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 -3px 8px #000b)}

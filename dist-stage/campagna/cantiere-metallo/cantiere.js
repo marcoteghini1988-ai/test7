@@ -15,29 +15,120 @@ function persist(s){localStorage.setItem(KEY,JSON.stringify(s))}
 function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
 
-/* MetalloTrackR2: texture rettificate a partire dal corridoio originale, non nuove geometrie disegnate. */
-function MetalloTrackR2(shaftView,shaft,lower,upper){
- const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:false});c.className='mc-track-render';c.hidden=true;c.setAttribute('aria-hidden','true');shaftView.insertBefore(c,shaftView.lastElementChild);let tex=null,last=-Infinity;
- const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mod=(x,n)=>(x%n+n)%n;
- function texture(fn){const t=document.createElement('canvas');t.width=t.height=512;const a=t.getContext('2d');a.imageSmoothingQuality='high';for(let i=0;i<512;i++)fn(a,i,t.width);return t;}
- function prep(){if(tex||!g||!shaft.naturalWidth||!lower.naturalWidth||!upper.naturalWidth)return !!tex;const W=shaft.naturalWidth,H=shaft.naturalHeight,sx=W/1144,sy=H/1375;
-  const floor=texture((a,i,N)=>{const u=i/(N-1),y=785+1/((1-u)/(1365-785)+u/(1000-785)),span=1140*(y-785)/(1365-785);a.drawImage(shaft,(572-span/2)*sx,y*sy,span*sx,Math.max(1,sy*1.6),0,i,N,1)});
-  const ceil=texture((a,i,N)=>{const u=i/(N-1),y=785-1/((1-u)/(785-289)+u/(785-487)),span=811*(785-y)/(785-289);a.drawImage(shaft,(572-span/2)*sx,y*sy,span*sx,Math.max(1,sy*1.6),0,i,N,1)});
-  const wall=texture((a,i,N)=>{const u=i/(N-1),x=572-1/((1-u)/(572-165)+u/(572-365)),k=(572-x)/(572-165),top=785-(785-285)*k,bottom=785+(1040-785)*k;a.drawImage(shaft,x*sx,top*sy,Math.max(1,sx*1.6),(bottom-top)*sy,i,0,1,N)});
-  const gateFrom=image=>{const t=document.createElement('canvas');t.width=t.height=512;t.getContext('2d').drawImage(image,image.naturalWidth*.30,image.naturalHeight*.29,image.naturalWidth*.43,image.naturalHeight*.32,0,0,512,512);return t;};tex={floor,ceil,wall,gate:gateFrom(lower),returnGate:gateFrom(upper)};return true;
- }
- function paint(distance,forward,now){if(!prep())return false;c.hidden=false;if(now-last<30)return true;last=now;
-  const b=shaftView.getBoundingClientRect(),D=Math.min(1.15,window.devicePixelRatio||1),w=Math.max(2,Math.round(b.width*D)),h=Math.max(2,Math.round(b.height*D));if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.imageSmoothingEnabled=true;
-  const cx=w/2,cy=h*.49,f=Math.min(w*.90,h*.45),half=2.2,eye=1.48,ceiling=3.25;
-  const camera=forward?1+distance*23:26-distance*23,end=Math.max(.85,forward?27-camera:camera),step=Math.max(2,Math.ceil(Math.max(w,h)/420));
-  const worldZ=z=>forward?camera+z:camera-z,uv=(z,n)=>Math.floor(mod(worldZ(z),n)/n*511);
-  g.fillStyle='#17120e';g.fillRect(0,0,w,h);let gx=f*half/end,gt=f*(ceiling-eye)/end,gb=f*eye/end;g.drawImage(forward?tex.gate:tex.returnGate,cx-gx,cy-gt,gx*2,gt+gb);
-  for(let y=Math.ceil(cy+step);y<h+step;y+=step){const z=f*eye/(y-cy);if(z>end)continue;const a=f*half/z;g.drawImage(tex.floor,0,uv(z,3.8),512,1,cx-a,y-step*.45,a*2,step+1)}
-  for(let y=Math.floor(cy-step);y>=-step;y-=step){const z=f*(ceiling-eye)/(cy-y);if(z>end)continue;const a=f*half/z;g.drawImage(tex.ceil,0,uv(z,3.8),512,1,cx-a,y-step*.45,a*2,step+1)}
-  for(let x=0;x<w+step;x+=step){const z=f*half/Math.max(.5,Math.abs(x-cx));if(z>end)continue;const top=cy-f*(ceiling-eye)/z,bottom=cy+f*eye/z,tx=uv(z,3.8);g.drawImage(tex.wall,x<cx?tx:511-tx,0,1,512,x-step*.45,top,step+1,bottom-top)}
+/* Tunnel physically projected from HD orthographic art; no enlargement of a repeating perspective screenshot. */
+function MetalloTrackR3(shaftView,shaft,lower,upper){
+ const c=Object.assign(document.createElement('canvas'),{className:'mc-track-render'});c.hidden=true;c.setAttribute('aria-hidden','true');shaftView.insertBefore(c,shaftView.lastElementChild);
+ const gl=c.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+ const fallback=Object.assign(document.createElement('canvas'),{className:'mc-track-render'});fallback.hidden=true;fallback.setAttribute('aria-hidden','true');shaftView.insertBefore(fallback,shaftView.lastElementChild);
+ const ctx=fallback.getContext('2d',{alpha:false});let fallbackPortal=null;
+ function paint2D(distance,forward,now){
+  if(!ctx||!images.every(i=>i.complete&&i.naturalWidth)||!lower.naturalWidth||!upper.naturalWidth||!door.naturalWidth)return false;
+  fallback.hidden=false;c.hidden=true;if(now-last<25)return true;last=now;
+  const b=shaftView.getBoundingClientRect(),D=Math.min(1.25,window.devicePixelRatio||1,1120/Math.max(b.width,b.height));
+  const w=Math.max(2,Math.round(b.width*D)),h=Math.max(2,Math.round(b.height*D));
+  if(fallback.width!==w||fallback.height!==h){fallback.width=w;fallback.height=h}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(!fallbackPortal)fallbackPortal=[portal(lower),portal(upper)];
+  const cx=w*.5,cy=h*.47,f=Math.min(w*.89,h*.45),half=2.2,eye=1.48,ceil=3.45;
+  const pos=forward?1.8+distance*23.9:26.2-distance*23.9,end=forward?28-pos:pos;
+  const uv=z=>((forward?pos+z:pos-z)/5.6%1+1)%1;
+  const fog=z=>(1-Math.exp(-z*.018))*.63;
+  const [floor,left,right,ceiling]=images;
+  ctx.fillStyle='#1c130b';ctx.fillRect(0,0,w,h);
+  const a=f*half/end,top=cy-f*(ceil-eye)/end,bt=cy+f*eye/end;
+  const endArt=fallbackPortal[forward?0:1],t=Math.max(0,Math.min(1,(distance-.94)/.06)),gap=.22*t*t*(3-2*t);
+  if(forward||gap===0)ctx.drawImage(endArt,cx-a,top,2*a,bt-top);
+  else{const panel=(.5-gap)*2*a,srcw=(.5-gap)*1024;
+   ctx.fillStyle='#100c08';ctx.fillRect(cx-a,top,2*a,bt-top);
+   ctx.drawImage(endArt,gap*1024,0,srcw,1024,cx-a,top,panel,bt-top);
+   ctx.drawImage(endArt,512,0,srcw,1024,cx+2*a*gap,top,panel,bt-top);
+  }
+  function stripe(im,z,dx,dy,dw,dh,horiz,flip){
+   const u=uv(z);
+   const texSize=horiz?im.naturalHeight:im.naturalWidth;
+   const source=Math.max(0,Math.min(texSize-1,u*(texSize-1)));
+   if(horiz){
+    if(flip){ctx.save();ctx.translate(cx,0);ctx.scale(-1,1);ctx.translate(-cx,0)}
+    ctx.drawImage(im,0,source,im.naturalWidth,1.05,dx,dy,dw,dh);
+    if(flip)ctx.restore();
+   }else ctx.drawImage(im,source,0,1.05,im.naturalHeight,dx,dy,dw,dh);
+   ctx.fillStyle='rgba(28,19,11,'+fog(z)+')';ctx.fillRect(dx,dy,dw,dh);
+  }
+  for(let y=Math.ceil(cy);y<h;y++){const z=f*eye/Math.max(.5,y-cy);if(z>end)continue;const a=f*half/z;stripe(floor,z,cx-a,y,a*2,1.1,true,!forward)}
+  for(let y=Math.floor(cy);y>=0;y--){const z=f*(ceil-eye)/Math.max(.5,cy-y);if(z>end)continue;const a=f*half/z;stripe(ceiling,z,cx-a,y,a*2,1.1,true,!forward)}
+  for(let x=0;x<w;x++){const z=f*half/Math.max(.5,Math.abs(x-cx));if(z>end)continue;const top=cy-f*(ceil-eye)/z,bottom=cy+f*eye/z;stripe((x<cx)===forward?left:right,z,x,top,1.1,bottom-top,false,false)}
   return true;
  }
- return {paint,reset(){c.hidden=true;last=-Infinity},destroy(){c.remove()}};
+ let ready=false,dead=false,failed=!gl,program,vertex,uniforms={},textures=[],last=-Infinity;
+ const images=['route-floor','route-left','route-right','route-ceiling'].map(n=>art(n)),door=art('anta');
+ images.forEach(i=>i.loading='eager');
+ const V='attribute vec2 a; void main(){gl_Position=vec4(a,0.,1.);}';
+ const F=`
+ precision highp float;
+ uniform vec2 size;
+ uniform float position, direction, opening;
+ uniform sampler2D floorArt,leftArt,rightArt,ceilingArt,portal;
+ void main(){
+  vec2 pixel=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y);
+  float f=min(size.x*.89,size.y*.45);
+  vec3 ray=vec3((pixel.x-size.x*.5)/f,(size.y*.47-pixel.y)/f,1.);
+  float halfWidth=2.2, eye=1.48, height=3.45;
+  float end=direction>0.?28.-position:position;
+  float z=end; int side=4;
+  if(ray.y<-.00001){float d=-eye/ray.y;if(d<z){z=d;side=0;}}
+  if(ray.y>.00001){float d=(height-eye)/ray.y;if(d<z){z=d;side=3;}}
+  if(ray.x<-.00001){float d=-halfWidth/ray.x;if(d<z){z=d;side=1;}}
+  if(ray.x>.00001){float d=halfWidth/ray.x;if(d<z){z=d;side=2;}}
+  vec3 p=vec3(ray.x*z,eye+ray.y*z,position+direction*z);
+  float cross=p.x*direction/(2.*halfWidth)+.5;
+  float along=p.z/5.6, vertical=1.-p.y/height;
+  vec3 col;
+  if(side==0) col=texture2D(floorArt,vec2(cross,along)).rgb;
+  else if(side==3) col=texture2D(ceilingArt,vec2(cross,along)).rgb;
+  else if(side==1){if(direction>0.)col=texture2D(leftArt,vec2(along,vertical)).rgb;else col=texture2D(rightArt,vec2(along,vertical)).rgb;}
+  else if(side==2){if(direction>0.)col=texture2D(rightArt,vec2(along,vertical)).rgb;else col=texture2D(leftArt,vec2(along,vertical)).rgb;}
+  else {
+   float u=p.x/(halfWidth*2.)+.5;
+   if(direction<0. && opening>0.){
+    float gap=.22*opening;
+    if(abs(u-.5)<gap) col=vec3(.045,.033,.025);
+    else col=texture2D(portal,vec2(u+(u<.5?gap:-gap),vertical)).rgb;
+   } else col=texture2D(portal,vec2(u,vertical)).rgb;
+  }
+  // Atmospheric perspective and light falloff without covering the floor or rails.
+  float fog=1.-exp(-z*.018);
+  col=mix(col,vec3(.11,.075,.045),fog*.63);
+  float light=1.-.10*cos((p.z/5.6)*6.2831853);
+  if(side!=4)col*=light;
+  gl_FragColor=vec4(col,1.);
+ }`;
+ function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+ function tex(image,unit,repeat){gl.activeTexture(gl.TEXTURE0+unit);const t=gl.createTexture();textures.push(t);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);return t}
+ function portal(image){const b=document.createElement('canvas');b.width=b.height=1024;const g=b.getContext('2d');g.imageSmoothingQuality='high';const w=image.naturalWidth,h=image.naturalHeight;if(image===lower){g.drawImage(image,w*.12,h*.12,w*.76,h*.435,0,0,1024,1024)}else{g.fillStyle='#25211d';g.fillRect(0,0,1024,1024);g.drawImage(door,0,0,512,1024);g.save();g.translate(1024,0);g.scale(-1,1);g.drawImage(door,0,0,512,1024);g.restore()}return b}
+ function prep(){
+  if(ready||failed||dead)return ready;
+  if(!images.every(i=>i.complete&&i.naturalWidth)||!lower.naturalWidth||!upper.naturalWidth||!door.naturalWidth)return false;
+  try{
+   program=gl.createProgram();const a=shader(gl.VERTEX_SHADER,V),b=shader(gl.FRAGMENT_SHADER,F);gl.attachShader(program,a);gl.attachShader(program,b);gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+   gl.useProgram(program);gl.deleteShader(a);gl.deleteShader(b);
+   vertex=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+   ['size','position','direction','opening','floorArt','leftArt','rightArt','ceilingArt','portal'].forEach(n=>uniforms[n]=gl.getUniformLocation(program,n));images.forEach((i,j)=>tex(i,j,true));
+   tex(portal(lower),4,false);tex(portal(upper),5,false);
+   ['floorArt','leftArt','rightArt','ceilingArt'].forEach((n,j)=>gl.uniform1i(uniforms[n],j));ready=true;
+  }catch(e){failed=true;console.warn('Cantiere HD non disponibile',e)}
+  return ready
+ }
+ function paint(distance,forward,now){
+  if(!prep())return paint2D(distance,forward,now);fallback.hidden=true;c.hidden=false;
+  if(now-last<14)return true;last=now;
+  const bounds=shaftView.getBoundingClientRect(),D=Math.min(1.7,window.devicePixelRatio||1,1440/Math.max(bounds.width,bounds.height));
+  const w=Math.max(2,Math.round(bounds.width*D)),h=Math.max(2,Math.round(bounds.height*D));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
+  gl.uniform2f(uniforms.size,w,h);gl.uniform1f(uniforms.position,forward?1.8+distance*23.9:26.2-distance*23.9);gl.uniform1f(uniforms.direction,forward?1:-1);const t=Math.max(0,Math.min(1,(distance-.94)/.06));gl.uniform1f(uniforms.opening,t*t*(3-2*t));gl.uniform1i(uniforms.portal,forward?4:5);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true
+ }
+ c.addEventListener('webglcontextlost',event=>{event.preventDefault();failed=true;ready=false;c.hidden=true});
+ return{paint,reset(){c.hidden=true;fallback.hidden=true;last=-Infinity},destroy(){dead=true;if(gl){textures.forEach(t=>gl.deleteTexture(t));if(vertex)gl.deleteBuffer(vertex);if(program)gl.deleteProgram(program)}c.remove();fallback.remove()}}
 }
 
 function open({onClose}={}){
@@ -45,7 +136,7 @@ function open({onClose}={}){
  opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
  const d=mk('dialog','metallo-cantiere');d.id='cantiere-del-rottame';d.setAttribute('aria-label','Cantiere del Rottame');const view=mk('div','mc-view'),world=mk('div','mc-world'),upper=art('sala','mc-bg mc-upper'),lower=art('segreta','mc-bg mc-lower'),shaft=art('corridoio-viaggio','mc-shaft'),shaftRear=art('corridoio-viaggio','mc-shaft mc-shaft-rear'),platform=art('carrello-viaggio','mc-cabina'),shaftView=mk('div','mc-ride-space'),fog=mk('div','mc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft,shaftRear,fog,platform);const track=MetalloTrackR2(shaftView,shaft,lower,upper);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','mc-landing mc-upper-scene'),lowerScene=mk('div','mc-landing mc-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('carrello-viaggio','mc-parcheggiato'));const gate=mk('div','mc-gate');gate.append(art('anta','mc-anta left'),art('anta','mc-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
+ shaftView.append(shaft,shaftRear,fog,platform);const track=MetalloTrackR3(shaftView,shaft,lower,upper);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','mc-landing mc-upper-scene'),lowerScene=mk('div','mc-landing mc-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('carrello-viaggio','mc-parcheggiato'));const gate=mk('div','mc-gate');gate.append(art('anta','mc-anta left'),art('anta','mc-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,shaftRear,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','mc-lock-art');el.append(art('lucchetto-arco','mc-shackle'),art('lucchetto-corpo','mc-lockbody'));return el};
  const lock=btn('',showLock,'mc-object mc-lock','Esamina il lucchetto del portone');lock.append(lockArt());
@@ -117,15 +208,15 @@ function open({onClose}={}){
   let motor=false;
   function tick(now){
    if(!d.isConnected)return;
-   const t=clamp((now-start)/duration),board=smooth(t/.18),leave=smooth((t-.82)/.18),shaftIn=smooth((t-.12)/.12),shaftOut=smooth((t-.77)/.12);
+   const t=clamp((now-start)/duration),board=smooth(t/.18),leave=smooth((t-.82)/.18),shaftIn=smooth((t-.12)/.12),shaftOut=smooth((t-.72)/.10);
    // Accelerate gently from the landing, run steadily along the guide rails, slow before arrival.
    const course=clamp((t-.22)/.56),distance=smooth(course),position=down?distance:1-distance;
    const drive=Math.sin(Math.PI*course),h=shaftView.clientHeight;
-   setScene(source,1-shaftIn,1+.35*board);setScene(destination,shaftOut,1+.35*(1-leave));
+   setScene(source,shaftOut>0?0:1,1+.15*board);setScene(destination,shaftOut>0?1:0,1+.10*(1-leave));
    shaftView.style.opacity=String(shaftIn*(1-shaftOut));// Move along the corridor towards the vanishing point with independent trolley cockpit.
-   if(track.paint(distance,down,now)){shaft.style.opacity='0';shaftRear.style.opacity='0';}else{shaft.style.transform=`scale(${1+.33*distance})`;shaft.style.opacity='1';shaftRear.style.opacity='0';}
+   if(track.paint(distance,down,now)){shaft.style.opacity='0';shaftRear.style.opacity='0';}else{shaft.style.transform=`scale(${1+.38*distance})`;shaft.style.opacity='1';shaftRear.style.opacity='0';}
    platform.style.transform=`translate3d(0,${Math.sin(course*55)*.17*drive}%,0)`;
-   fog.style.opacity=String(.07+.07*drive);
+   fog.style.opacity=String(.025+.02*drive);
    d.dataset.rideProgress=String(Math.round(distance*100));
    if(!motor&&t>.16&&!reduce.matches){motor=true;play('pedana',.22,true);}
    if(motor&&activeAudio){activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.22)*(.45+.55*drive);}

@@ -162,3 +162,51 @@
  .cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider,
  .cv-scena .cv-pane[data-motion=turn] .cv-seat .cv-installed-gem{animation:none!important;}
 }
+
+/* Caveau R3: argano superiore. Real imagery for the cable drum,
+   braided steel ropes and the hanging attachment. A single shared animated
+   travel parameter controls the lifting load and both rope lengths. */
+@property --cv-hoist-rise {
+ syntax:'<number>'; inherits:true; initial-value:0;
+}
+.cv-scena .cv-frame {--cv-hoist-rise:0}
+.cv-scena .cv-pane[data-motion=arrive] .cv-frame {
+ animation:cv-pull-from-ceiling-r3 1.8s cubic-bezier(.28,.65,.25,1) both;
+}
+@keyframes cv-pull-from-ceiling-r3{
+ 0%{--cv-hoist-rise:36.8}
+ 20%{--cv-hoist-rise:29.52}
+ 77%{--cv-hoist-rise:4.36}
+ 100%{--cv-hoist-rise:0}
+}
+.cv-scena .cv-frame .cv-hoist-motor{
+ position:absolute;display:block;left:50%;top:17%;width:68%;
+ height:auto;transform:translateX(-50%);pointer-events:none;z-index:4;
+ filter:drop-shadow(0 3px 3px #070604b0);
+}
+.cv-scena .cv-frame .cv-hoist-line{
+ position:absolute;top:24.5%;width:1.55%;height:52.7%;
+ background-position:center top;background-repeat:repeat-y;background-size:100% auto;
+ transform:translateX(-50%);z-index:2;pointer-events:none;
+}
+.cv-scena .cv-frame .cv-hoist-left{left:25.5%}
+.cv-scena .cv-frame .cv-hoist-right{left:74.5%}
+.cv-scena .cv-pane:is([data-phase="2"],[data-phase="3"]) .cv-hoist-line{
+ height:min(52.7%,calc((36.8 + var(--cv-hoist-rise)) * 1%));
+}
+.cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider{
+ animation:none!important;
+ transform:translateY(calc(var(--cv-hoist-rise) / .484 * 1%));
+}
+.cv-scena .cv-frame .cv-hoist-hook{
+ position:absolute;width:12%;height:auto;top:66.1%;transform:translateX(-50%);
+ pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px #16120faa);
+}
+.cv-scena .cv-frame .cv-hook-left{left:12.3%;transform:translateX(-50%)}
+.cv-scena .cv-frame .cv-hook-right{left:87.7%;transform:translateX(-50%) scaleX(-1)}
+/* No lift platform or piston: the chest alone is suspended between two
+   hook attachments. Fixed front lip still conceals submerged load. */
+.cv-scena .cv-frame .cv-lift-rider button.cv-cart{bottom:12%;}
+@media(prefers-reduced-motion:reduce){
+ .cv-scena .cv-pane[data-motion=arrive] .cv-frame{animation:none!important;--cv-hoist-rise:0}
+}

@@ -51,6 +51,16 @@
   },
   {
     "id": "E01",
+    "rarity": "Comune",
+    "name": "Nefelarca"
+  },
+  {
+    "id": "E01",
+    "rarity": "Rara",
+    "name": "Nefelarca"
+  },
+  {
+    "id": "E01",
     "rarity": "Epica",
     "name": "Nefelarca"
   },
