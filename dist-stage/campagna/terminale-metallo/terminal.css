@@ -70,3 +70,13 @@
 .term-prize .term-receipt:empty{display:none}
 .term-scene[data-room="3"][data-action=moving] .term-container{animation:term-cargo-deliver 4.7s linear both}
 @keyframes term-cargo-deliver{0%,30%{transform:translateY(-65%) scale(.44)}46%{transform:translateY(-103%) scale(.6)}70%,100%{transform:translateY(0) scale(1)}}
+
+/* R2: physical carrier raster projection; no duplicate DOM cargo in the new rig. */
+.term-rig-r2{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.term-canvas:has(.term-rig-r2:not([hidden])) .term-crane,.term-canvas:has(.term-rig-r2:not([hidden])) .term-block{visibility:hidden!important}
+.term-canvas:has(.term-rig-r2:not([hidden])) .term-cargo{visibility:hidden!important}
+.term-canvas:has(.term-rig-r2:not([hidden])) .term-container{left:34%;top:54%;width:32%;height:29%;animation:none!important;transform:none!important}
+.term-scene[data-room="3"] .term-actor{left:58%;top:49%;width:21%;height:28%}
+.term-scene[data-room="2"] .term-actor{left:22%;top:49%;width:22%;height:28%}
+.term-gate-leaf.left{border-right:1px solid #25211d}.term-gate-leaf.right{border-right:1px solid #25211d}
+.term-gate-leaf{transition-duration:2.1s}

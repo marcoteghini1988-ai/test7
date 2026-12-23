@@ -96,3 +96,69 @@
 .cv-scena .cv-frame{z-index:1}.cv-scena .cv-photo{display:block!important;opacity:1!important;visibility:visible!important}.cv-scena .cc-top{inset:max(calc(var(--cc-hud) + 7px),72px,env(safe-area-inset-top)) 8px auto;}
 
 .cv-scena .cv-seat:not(:has(.special)) .cv-installed-gem{width:75%;}
+
+/* Caveau R2: montacarichi da un vano vero nel pavimento. */
+.cv-scena .cv-pane[data-motion=turn] .cv-door-track .cv-door,
+.cv-scena .cv-pane[data-phase="2"] .cv-door-track .cv-door,
+.cv-scena .cv-pane[data-phase="3"] .cv-door-track .cv-door{
+  animation:none!important; transform:none!important; opacity:1!important; clip-path:none!important;
+}
+.cv-scena .cv-pane[data-motion=turn] .cv-seat{visibility:visible}
+.cv-scena .cv-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .cv-seat .cv-installed-gem{
+ display:block;
+}
+.cv-scena .cv-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .cv-seat .cv-socket{opacity:0}
+.cv-scena .cv-pane:is([data-phase="2"],[data-phase="3"]) .cv-seat{opacity:1}
+.cv-scena .cv-pane[data-motion=turn] .cv-seat .cv-installed-gem{
+ animation:cv-key-r2 .85s cubic-bezier(.25,.55,.3,1) both;
+}
+.cv-scena .cv-pane:is([data-phase="2"],[data-phase="3"]) .cv-seat .cv-installed-gem{transform:translate(-50%,-50%) rotate(60deg)}
+@keyframes cv-key-r2{
+ from{transform:translate(-50%,-50%) rotate(0)}
+ to{transform:translate(-50%,-50%) rotate(60deg)}
+}
+/* Genuine rendered pieces sit in the existing perspective, with a fixed
+   foreground lip occluding the platform as it ascends. */
+.cv-scena .cv-frame .cv-shaft,
+.cv-scena .cv-frame .cv-shaft-front{
+ position:absolute;left:50%;top:73.55%;width:70%;height:auto;aspect-ratio:327/83;
+ transform:translate(-50%,-50%);object-fit:fill;pointer-events:none;z-index:2;
+}
+.cv-scena .cv-frame .cv-shaft-front{
+ z-index:4;clip-path:inset(75% 0 0);
+}
+/* Well viewport clips the lift at the physical front edge of the opening. */
+.cv-scena .cv-frame .cv-lift-well{
+ position:absolute;left:50%;top:29.3%;bottom:22.3%;width:65%;
+ transform:translateX(-50%);overflow:hidden;z-index:3;pointer-events:none;
+}
+.cv-scena .cv-frame .cv-lift-rider{
+ position:absolute;inset:0;visibility:hidden;pointer-events:none;
+}
+.cv-scena .cv-pane:is([data-phase="2"],[data-phase="3"]) .cv-lift-rider{visibility:visible}
+.cv-scena .cv-frame .cv-deck{
+ position:absolute;width:100%;height:auto;aspect-ratio:327/83;left:50%;bottom:0;
+ transform:translateX(-50%);object-fit:fill;pointer-events:none;
+}
+.cv-scena .cv-frame .cv-lift-rider button.cv-cart{
+ position:absolute;left:50%;top:auto;bottom:12%;width:82%;aspect-ratio:620/494;
+ transform:translateX(-50%);animation:none!important;clip-path:none!important;
+ pointer-events:auto;isolation:isolate;
+}
+.cv-scena .cv-frame .cv-lift-rider button.cv-cart::before{
+ left:7%;right:7%;bottom:1%;height:5%;opacity:.74;
+}
+.cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider{
+ animation:cv-hoist-r2 1.8s cubic-bezier(.28,.65,.25,1) both;
+}
+@keyframes cv-hoist-r2{
+ 0% { transform:translateY(76%); }
+ 20% { transform:translateY(61%); }
+ 77% { transform:translateY(9%); }
+ 100% { transform:translateY(0%); }
+}
+.cv-scena .cv-frame .cv-foil{z-index:5;top:44.6%;}
+@media(prefers-reduced-motion:reduce){
+ .cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider,
+ .cv-scena .cv-pane[data-motion=turn] .cv-seat .cv-installed-gem{animation:none!important;}
+}

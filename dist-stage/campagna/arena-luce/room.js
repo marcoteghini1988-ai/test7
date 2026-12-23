@@ -148,7 +148,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
-  paint?.(wrap(point,plans.length));
+  paint?.(point);
   const size=Math.max(h*.59,w*.41)/531;
   rest.style.left=w*.5+(268-360)*size+'px';
   rest.style.top=h*.215+(433-900*.316)*size+'px';
@@ -194,7 +194,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const can=!s.dialogueTour&&f!=='rovina'&&eligible(p,s),canTry=!s.dialogueTour&&f!=='rovina'&&!can&&trialEligible(p,s);
   const won=clamp(Number(s.won)||0,0,9);
   el.dataset.fase=f;el.dataset.sandbox=String(!!mock);el.dataset.opponent=String(p.id);
-  if(!load)void startOrbit();else if(paint)paint(wrap(point,plans.length));
+  if(!load)void startOrbit();else if(paint)paint(point);
   canvas.hidden=!paint;
   viewport.setAttribute('aria-label',rotating?'Orbita dell’Arena di Luce. Scorri a destra o sinistra.':'Interno dell’Arena di Luce.');
   if(rotating){
@@ -231,10 +231,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
    modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
   }else modelStatus.hidden=true;
  }
- function move(next){point=next;paint?.(wrap(point,plans.length));}
+ function move(next){point=next;paint?.(point);}
  function settle(next){
-  if(wrap(next,plans.length)===0)next+=Math.sign(next-goal)||1;
-  cancelAnimationFrame(raf);goal=next;selected=wrap(next,plans.length);notice='';refresh();
+  cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
   function animate(now){
@@ -281,7 +280,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   }
   if(phase()!=='aperta'){if(!notice)block();return;}
   point=d.start+clamp(dx/d.span,-1,1);
-  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(wrap(point,plans.length));});
+  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(point);});
  });
  const finish=e=>{
   const d=drag;if(e.pointerId!==d?.id)return;drag=null;

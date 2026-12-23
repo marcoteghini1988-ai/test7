@@ -14,12 +14,38 @@ function state(){
 function persist(s){localStorage.setItem(KEY,JSON.stringify(s))}
 function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
+
+/* MetalloTrackR2: texture rettificate a partire dal corridoio originale, non nuove geometrie disegnate. */
+function MetalloTrackR2(shaftView,shaft,lower,upper){
+ const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:false});c.className='mc-track-render';c.hidden=true;c.setAttribute('aria-hidden','true');shaftView.insertBefore(c,shaftView.lastElementChild);let tex=null,last=-Infinity;
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mod=(x,n)=>(x%n+n)%n;
+ function texture(fn){const t=document.createElement('canvas');t.width=t.height=512;const a=t.getContext('2d');a.imageSmoothingQuality='high';for(let i=0;i<512;i++)fn(a,i,t.width);return t;}
+ function prep(){if(tex||!g||!shaft.naturalWidth||!lower.naturalWidth||!upper.naturalWidth)return !!tex;const W=shaft.naturalWidth,H=shaft.naturalHeight,sx=W/1144,sy=H/1375;
+  const floor=texture((a,i,N)=>{const u=i/(N-1),y=785+1/((1-u)/(1365-785)+u/(1000-785)),span=1140*(y-785)/(1365-785);a.drawImage(shaft,(572-span/2)*sx,y*sy,span*sx,Math.max(1,sy*1.6),0,i,N,1)});
+  const ceil=texture((a,i,N)=>{const u=i/(N-1),y=785-1/((1-u)/(785-289)+u/(785-487)),span=811*(785-y)/(785-289);a.drawImage(shaft,(572-span/2)*sx,y*sy,span*sx,Math.max(1,sy*1.6),0,i,N,1)});
+  const wall=texture((a,i,N)=>{const u=i/(N-1),x=572-1/((1-u)/(572-165)+u/(572-365)),k=(572-x)/(572-165),top=785-(785-285)*k,bottom=785+(1040-785)*k;a.drawImage(shaft,x*sx,top*sy,Math.max(1,sx*1.6),(bottom-top)*sy,i,0,1,N)});
+  const gateFrom=image=>{const t=document.createElement('canvas');t.width=t.height=512;t.getContext('2d').drawImage(image,image.naturalWidth*.30,image.naturalHeight*.29,image.naturalWidth*.43,image.naturalHeight*.32,0,0,512,512);return t;};tex={floor,ceil,wall,gate:gateFrom(lower),returnGate:gateFrom(upper)};return true;
+ }
+ function paint(distance,forward,now){if(!prep())return false;c.hidden=false;if(now-last<30)return true;last=now;
+  const b=shaftView.getBoundingClientRect(),D=Math.min(1.15,window.devicePixelRatio||1),w=Math.max(2,Math.round(b.width*D)),h=Math.max(2,Math.round(b.height*D));if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.imageSmoothingEnabled=true;
+  const cx=w/2,cy=h*.49,f=Math.min(w*.90,h*.45),half=2.2,eye=1.48,ceiling=3.25;
+  const camera=forward?1+distance*23:26-distance*23,end=Math.max(.85,forward?27-camera:camera),step=Math.max(2,Math.ceil(Math.max(w,h)/420));
+  const worldZ=z=>forward?camera+z:camera-z,uv=(z,n)=>Math.floor(mod(worldZ(z),n)/n*511);
+  g.fillStyle='#17120e';g.fillRect(0,0,w,h);let gx=f*half/end,gt=f*(ceiling-eye)/end,gb=f*eye/end;g.drawImage(forward?tex.gate:tex.returnGate,cx-gx,cy-gt,gx*2,gt+gb);
+  for(let y=Math.ceil(cy+step);y<h+step;y+=step){const z=f*eye/(y-cy);if(z>end)continue;const a=f*half/z;g.drawImage(tex.floor,0,uv(z,3.8),512,1,cx-a,y-step*.45,a*2,step+1)}
+  for(let y=Math.floor(cy-step);y>=-step;y-=step){const z=f*(ceiling-eye)/(cy-y);if(z>end)continue;const a=f*half/z;g.drawImage(tex.ceil,0,uv(z,3.8),512,1,cx-a,y-step*.45,a*2,step+1)}
+  for(let x=0;x<w+step;x+=step){const z=f*half/Math.max(.5,Math.abs(x-cx));if(z>end)continue;const top=cy-f*(ceiling-eye)/z,bottom=cy+f*eye/z,tx=uv(z,3.8);g.drawImage(tex.wall,x<cx?tx:511-tx,0,1,512,x-step*.45,top,step+1,bottom-top)}
+  return true;
+ }
+ return {paint,reset(){c.hidden=true;last=-Infinity},destroy(){c.remove()}};
+}
+
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
  opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
  const d=mk('dialog','metallo-cantiere');d.id='cantiere-del-rottame';d.setAttribute('aria-label','Cantiere del Rottame');const view=mk('div','mc-view'),world=mk('div','mc-world'),upper=art('sala','mc-bg mc-upper'),lower=art('segreta','mc-bg mc-lower'),shaft=art('corridoio-viaggio','mc-shaft'),shaftRear=art('corridoio-viaggio','mc-shaft mc-shaft-rear'),platform=art('carrello-viaggio','mc-cabina'),shaftView=mk('div','mc-ride-space'),fog=mk('div','mc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft,shaftRear,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','mc-landing mc-upper-scene'),lowerScene=mk('div','mc-landing mc-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('carrello-viaggio','mc-parcheggiato'));const gate=mk('div','mc-gate');gate.append(art('anta','mc-anta left'),art('anta','mc-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
+ shaftView.append(shaft,shaftRear,fog,platform);const track=MetalloTrackR2(shaftView,shaft,lower,upper);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','mc-landing mc-upper-scene'),lowerScene=mk('div','mc-landing mc-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('carrello-viaggio','mc-parcheggiato'));const gate=mk('div','mc-gate');gate.append(art('anta','mc-anta left'),art('anta','mc-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,shaftRear,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','mc-lock-art');el.append(art('lucchetto-arco','mc-shackle'),art('lucchetto-corpo','mc-lockbody'));return el};
  const lock=btn('',showLock,'mc-object mc-lock','Esamina il lucchetto del portone');lock.append(lockArt());
@@ -84,7 +110,7 @@ function open({onClose}={}){
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
   message(down?'Viaggio verso il deposito nascosto':'Ritorno verso il Cantiere del Rottame');
-  const start=performance.now(),duration=reduce.matches?100:6400;
+  const start=performance.now(),duration=reduce.matches?100:8200;
   const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
   upper.style.opacity=lower.style.opacity='1';
   const setScene=(el,alpha,scale)=>{el.style.opacity=alpha;el.style.transform=`scale(${scale})`;};
@@ -97,23 +123,21 @@ function open({onClose}={}){
    const drive=Math.sin(Math.PI*course),h=shaftView.clientHeight;
    setScene(source,1-shaftIn,1+.35*board);setScene(destination,shaftOut,1+.35*(1-leave));
    shaftView.style.opacity=String(shaftIn*(1-shaftOut));// Move along the corridor towards the vanishing point with independent trolley cockpit.
-   const run=distance*2, local=run%1, zoom=1+1.5*local, blend=smooth((local-.76)/.24);
-   shaft.style.transform=`scale(${down?zoom:2.5-1.5*local})`;shaft.style.opacity=String(1-blend);
-   shaftRear.style.transform=`scale(${down?1+local*.23:1.35-local*.23})`;shaftRear.style.opacity=String(blend);
-   platform.style.transform=`translate3d(${Math.sin(course*19)*.45*drive}%,${Math.sin(course*31)*.28*drive}%,0)`;
+   if(track.paint(distance,down,now)){shaft.style.opacity='0';shaftRear.style.opacity='0';}else{shaft.style.transform=`scale(${1+.33*distance})`;shaft.style.opacity='1';shaftRear.style.opacity='0';}
+   platform.style.transform=`translate3d(0,${Math.sin(course*55)*.17*drive}%,0)`;
    fog.style.opacity=String(.07+.07*drive);
    d.dataset.rideProgress=String(Math.round(distance*100));
    if(!motor&&t>.16&&!reduce.matches){motor=true;play('pedana',.22,true);}
-   if(motor&&activeAudio){activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'?0:.22)*(.45+.55*drive);}
+   if(motor&&activeAudio){activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.22)*(.45+.55*drive);}
    if(t<1){rideFrame=requestAnimationFrame(tick);return;}
-   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';
+   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';track.reset();
    for(const el of [upper,lower,upperScene,lowerScene]){el.style.opacity='';el.style.transform='';}
    delete d.dataset.rideProgress;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);tick(start);
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale della Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));dismiss('Raccogli');}
- function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale del Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));dismiss('Raccogli');}
+ function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();track.destroy();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();exit.focus({preventScroll:true});return true;
 }
 window.MetalloCantiere=Object.freeze({open,get opened(){return opened}});

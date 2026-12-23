@@ -1,7 +1,7 @@
 (()=>{'use strict';
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),art=p=>new URL('art/'+p+'.webp',base).href;
-const preload=[];if(new URLSearchParams(location.search).get('c')==='metallo')for(const name of ['sala-1','sala-2','sala-3','sala-4','porta','frammento-comune','frammento-speciale','baule','baule-aperto']){const i=new Image();i.src=art(name);preload.push(i);}
+const preload=[];if(new URLSearchParams(location.search).get('c')==='metallo')for(const name of ['sala-1','sala-2','sala-3','sala-4','porta','frammento-comune','frammento-speciale','baule','baule-aperto','pozzo-montacarichi','pedana-montacarichi']){const i=new Image();i.src=art(name);preload.push(i);}
 const K='eclissi.collaudo.metallo.caveau.v1', Key='eclissi.collaudo.metallo.frammento-quarto.v1',RK=K+'.ricevute',
 rooms=['Sala delle Piastre','Sala degli Ingranaggi','Sala della Manutenzione','Sala della Riserva'];
 const read=()=>{try{return JSON.parse(localStorage.getItem(K))||[0,0,0,0]}catch{return [0,0,0,0]}};
@@ -62,7 +62,7 @@ function open({onClose,eco,onUpdate}={}){
   const r=eco?.market?.creditMetalloCaveau('riserva');return r||{ok:false};
  };
  function refresh(){d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=2;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=2;s.seat.hidden=false;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
   s.seat.setAttribute('aria-label',st[i]===1?'Ruota la serratura':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
@@ -205,9 +205,11 @@ function open({onClose,eco,onUpdate}={}){
  }
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Fonderia per ricevere 30+30.':'Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
- for(let i=0;i<4;i++){const el=n('div','cc-pane cv-pane'),frame=n('div','cv-frame'),photo=im('cv-photo',art('sala-'+(i+1))),door=im('cv-door',art('porta')),track=n('div','cv-door-track'),seat=b('cv-seat','Inserisci il frammento'),key=b('cv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('cv-cart','Apri il baule'),foil=b('cv-foil','Apri il pacchetto');
+ for(let i=0;i<4;i++){const el=n('div','cc-pane cv-pane'),frame=n('div','cv-frame'),photo=im('cv-photo',art('sala-'+(i+1))),door=im('cv-door',art('porta')),track=n('div','cv-door-track'),
+   shaft=im('cv-shaft',art('pozzo-montacarichi')),shaftFront=im('cv-shaft-front',art('pozzo-montacarichi')),liftWell=n('div','cv-lift-well'),rider=n('div','cv-lift-rider'),deck=im('cv-deck',art('pedana-montacarichi')),seat=b('cv-seat','Inserisci il frammento'),key=b('cv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('cv-cart','Apri il baule'),foil=b('cv-foil','Apri il pacchetto');
   seat.append(n('span','cv-socket '+(i===1?'special':'common')),im('cv-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('cv-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('cv-cart-img',art('baule')),im('cv-cart-open',art('baule-aperto')));foil.append(im('cv-pack',packet()));
-  el.style.setProperty('--cv-room-art','url('+art('sala-'+(i+1))+')');track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+  el.style.setProperty('--cv-room-art','url('+art('sala-'+(i+1))+')');track.append(door);rider.append(deck,cart);liftWell.append(rider);
+  frame.append(photo,track,shaft,liftWell,shaftFront,seat,key,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
  function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}

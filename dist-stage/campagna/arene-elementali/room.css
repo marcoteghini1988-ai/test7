@@ -36,3 +36,6 @@
 .arena-elementare-native[data-fase=rovina][data-arena-hd=true] .aea-art{filter:none}
 .arena-elementare-native[data-arena-hd=true] .fa-panorama:focus-visible{outline:none;}
 .arena-elementare-native[data-fase=aperta][data-arena-hd=true] .fa-rostrum{background:none;text-shadow:0 2px 6px #101921,0 1px 3px #101921}
+
+/* Home camera R2 */
+.arena-elementare-native .fa-panorama{touch-action:pan-y}.arena-elementare-native[data-fase=aperta] .fa-panorama::after{content:none!important;background:none!important}.arena-elementare-native[data-fase=aperta] .fa-orbit{filter:none;image-rendering:auto}

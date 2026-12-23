@@ -11,7 +11,7 @@ let dialog=null;
 const create=(name,cls,value)=>{const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;};
 const button=(cls,label,text)=>{const b=create('button',cls,text);b.type='button';b.setAttribute('aria-label',label);return b;};
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), wrap=(i,n)=>(i%n+n)%n;
-const arenaReady=()=>import(new URL('./orbit-hd.js',base).href);
+const arenaReady=()=>import(new URL('./orbit-home-r2.js',base).href);
 const sorenoLines=[
  'Prima che prendessi Voltillery, questa città dipendeva da una sola macchina per tenere accese le luci.',
  'Ora tutti vogliono che la riporti nella Cripta. Tu vuoi riprendertela? Vieni a prenderla.'
@@ -146,7 +146,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
-  paint?.(wrap(point,plans.length),phase());
+  paint?.(point,phase());
   const size=Math.max(h*.59,w*.41)/531;
   rest.style.left=w*.5+(268-360)*size+'px';
   rest.style.top=h*0.215+(387-900*0.215)*size+'px';
@@ -188,7 +188,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   }
   if(lastPhase!==null&&lastPhase!==f)notice='';
   lastPhase=f;
-  paint?.(wrap(point,plans.length),f);
+  paint?.(point,f);
   const p=plans[rotating?selected:0];
   const can=!s.dialogueTour&&f!=='rovina'&&eligible(p,s),canTry=!s.dialogueTour&&f!=='rovina'&&!can&&trialEligible(p,s);
   const won=clamp(Number(s.won)||0,0,9);
@@ -228,10 +228,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
    modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
   }else modelStatus.hidden=true;
  }
- function move(next){point=next;paint?.(wrap(point,plans.length),phase());}
+ function move(next){point=next;paint?.(point,phase());}
  function settle(next){
-  if(wrap(next,plans.length)===0)next+=Math.sign(next-goal)||1;
-  cancelAnimationFrame(raf);goal=next;selected=wrap(next,plans.length);notice='';refresh();
+  cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
   function animate(now){
@@ -278,7 +277,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   }
   if(phase()!=='aperta'){if(!notice)block();return;}
   point=d.start+clamp(dx/d.span,-1,1);
-  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(wrap(point,plans.length),phase());});
+  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(point,phase());});
  });
  const finish=e=>{
   const d=drag;if(e.pointerId!==d?.id)return;drag=null;

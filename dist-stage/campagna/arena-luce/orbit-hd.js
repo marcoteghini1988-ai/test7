@@ -34,11 +34,11 @@ export async function nativeOrbit(canvas,base){
  const update=positions=>{hit=positions.door;};
  const draw=[
   renderer(canvas,wallDim,floorDim,Array.from({length:4},(_,i)=>gate(gateDim,i,false)),globeDim,update),
-  renderer(canvas,wallLit,floorLit,Array.from({length:4},(_,i)=>gate(gateLit,i,true)),globeLit,update)
+  renderer(canvas,wallLit,floorLit,Array.from({length:3},(_,i)=>gate(gateLit,i+1,true)),globeLit,update)
  ];
  return function drawOrbit(position=0){
   if(!canvas.width||!canvas.height)return;
-  const phase=room.dataset.fase;draw[phase==='aperta'?1:0](position);
+  const phase=room.dataset.fase;draw[phase==='aperta'?1:0](phase==='aperta'?position-1:0);
   if(hit?.length){
    const [x,y,r,b]=hit,w=canvas.width,h=canvas.height;
    room.style.setProperty('--luce-arena-varco-x',100*(x+r)*.5/w+'%');
@@ -48,6 +48,6 @@ export async function nativeOrbit(canvas,base){
   }
   room.dataset.proiezione='orbitale';room.dataset.arenaArt='luce-hd';
   if(lastPhase!==phase){lastPhase=phase;room.dataset.prisma=phase==='aperta'?'attivo':'spento';}
-  view.style.setProperty('--luce-parallasse',String(wrap(position/4+.5,1)-.5));
+  view.style.setProperty('--luce-parallasse',String(wrap((phase==='aperta'?(position-1)/3:0)+.5,1)-.5));
  };
 }

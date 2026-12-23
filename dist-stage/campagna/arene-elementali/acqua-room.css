@@ -14,3 +14,6 @@
 .arena-acqua-nativa .fa-sky{background:#436267}
 .arena-acqua-nativa .fa-orbit{image-rendering:auto;filter:none;}
 .arena-acqua-nativa .fa-panorama:focus-visible{outline:none;}
+
+/* Home camera R2 */
+.arena-elementare-native .fa-panorama{touch-action:pan-y}.arena-elementare-native[data-fase=aperta] .fa-panorama::after{content:none!important;background:none!important}.arena-elementare-native[data-fase=aperta] .fa-orbit{filter:none;image-rendering:auto}

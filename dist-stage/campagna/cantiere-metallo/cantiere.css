@@ -115,3 +115,9 @@ dialog.metallo-cantiere .mc-action,dialog.metallo-cantiere .mc-step{min-height:4
 .metallo-cantiere[data-mode=lower] .mc-cue{bottom:max(120px,19vh)}
 .mc-letter{bottom:31%;font-size:clamp(.83rem,3vmin,1.35rem);text-shadow:0 1px 1px #ffdb8d;color:#292014}
 .mc-lock:not(:focus-visible){outline:none}
+
+.mc-track-render{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;object-fit:fill}
+.metallo-cantiere[data-mode=moving] .mc-cabina{z-index:3;will-change:transform}
+.metallo-cantiere[data-mode=moving] .mc-ride-fog{z-index:2;opacity:.04!important}
+.mc-anta.left,.mc-anta.right{transition-duration:1.65s}
+.mc-letter{font-weight:850;text-shadow:0 1px 1px #ffdb8d}
