@@ -72,3 +72,64 @@
  if(typeof ResizeObserver==='function'){const r=new ResizeObserver(schedule);r.observe(document.documentElement);try{const f=window.frameElement;const hud=f?.ownerDocument.querySelector('.pull-home-hud .helios-thread');if(hud)r.observe(hud);}catch{}}
  schedule();
 })();
+
+/* Arena navigation R2, appended after the general city-room layout.
+   Retains existing room exit event handlers, state, artwork and HUD. */
+(()=>{
+ 'use strict';
+ if(window.__eclissiStageStorage!==true || parent===window)return;
+ const selector='.fa-room[open],#app[data-interno="arena"] #ispezione:not([hidden])';
+ const targets='.home-pilot-mark,.collaudo2040-zaino,.thread-repairs,.helios-settings';
+ let queued=0, timer=0, active=null;
+ const visible=e=>{
+  const r=e.getBoundingClientRect(),s=e.ownerDocument.defaultView.getComputedStyle(e);
+  return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0;
+ };
+ function roomY(room){
+  // Express the room's viewport top in its ancestor's viewport, preserving
+  // scaling when the parent positions a responsive iframe with transforms.
+  let y=room.getBoundingClientRect().top, scale=1, found=false, offset=0;
+  try{
+   for(let w=window,i=0;w.parent!==w&&i<8;i++){
+    const f=w.frameElement;if(!f)break;
+    const rect=f.getBoundingClientRect(), ratio=f.offsetHeight>0?rect.height/f.offsetHeight:1;
+    const zoom=Number.isFinite(ratio)&&ratio>0?ratio:1;
+    y=rect.top+(f.clientTop+y)*zoom;scale*=zoom;
+    const owner=f.ownerDocument;
+    const h=owner.querySelector('.pull-home-hud .helios-thread');
+    if(h&&visible(h)){
+     const controls=[h,...h.querySelectorAll(targets),...Array.from(h.querySelectorAll(targets)).flatMap(e=>Array.from(e.querySelectorAll('*')))];
+     const bottom=Math.max(...controls.filter(visible).map(e=>e.getBoundingClientRect().bottom));
+     offset=Math.max(0,Math.ceil((bottom-y)/scale));found=true;break;
+    }
+    w=w.parent;
+   }
+  }catch{}
+  // Same-origin production rooms always have that HUD. If it's not mounted
+  // yet, conservatively clear one official HUD row; the next measurement
+  // removes this temporary reserve when the frame already begins below it.
+  if(!found){const reserve=Math.min(84.6,Math.max(58,innerWidth*.1692));offset=Math.max(0,Math.ceil(reserve-y));}
+  return Math.max(7,offset+7);
+ }
+ function measure(){
+  queued=0;
+  const open=Array.from(document.querySelectorAll(selector));
+  // The fallback inspection remains underneath native top-layer dialogs.
+  const room=open.find(r=>r.matches('dialog[open]'))||open[0]||null;
+  if(active&&active!==room){active.removeAttribute('data-arena-nav-safe');active.style.removeProperty('--arena-return-y');}
+  active=room;
+  if(!room){if(timer){clearInterval(timer);timer=0;}return;}
+  if(!room.hasAttribute('data-arena-nav-safe'))room.setAttribute('data-arena-nav-safe','');
+  const top=roomY(room)+'px';
+  if(room.style.getPropertyValue('--arena-return-y')!==top)room.style.setProperty('--arena-return-y',top);
+  // Cross-frame shifts made by the parent do not always resize its child.
+  // Recheck only during an active arena, including after rotating/folding.
+  if(!timer)timer=setInterval(schedule,120);
+ }
+ function schedule(){if(!queued)queued=requestAnimationFrame(measure);}
+ const observer=new MutationObserver(schedule);
+ observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','data-interno']});
+ addEventListener('resize',schedule,{passive:true});
+ visualViewport?.addEventListener('resize',schedule,{passive:true});
+ schedule();
+})();

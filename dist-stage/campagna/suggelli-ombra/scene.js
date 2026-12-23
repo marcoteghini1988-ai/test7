@@ -12,7 +12,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');let session=false, 
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
 const card=(i,name,rarity,suffix='')=>({id:'weapon-base-void-0'+i+suffix,name,rarity,path:new URL('art/cards/weapon-base-void-0'+i+suffix+'.webp',base).href});
 const ordinary=[card(1,"Perforatore dell’Antiluce",'Comune'),card(2,'Cannone di Cenere Nera','Comune'),card(3,'Lama d’Eclisse Franta','Comune'),card(1,"Perforatore dell’Antiluce",'Rara','-rarity-r'),card(2,'Cannone di Cenere Nera','Rara','-rarity-r'),card(3,'Lama d’Eclisse Franta','Epica','-rarity-e')];
-const pending={id:null,name:'Robot Attack Ombra esclusiva · da confermare',rarity:'Leggendaria',reserved:true};
+const legendary={id:'weapon-suggelli-veilbreaker-l',name:'Squarciavelo',rarity:'Leggendaria',path:new URL('art/cards/weapon-suggelli-veilbreaker-l.webp',base).href};
 function sound(action){
  try{
   if(localStorage.getItem('eclissi_muted_sfx')==='true')return;
@@ -36,31 +36,42 @@ function sound(action){
 
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
+ const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key));const originalPackPhase=st[1];
+ const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPackPhase;write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
- const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
+ // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
+ if(receipts[1]&&!receipts[1].cards?.some(c=>c.id===legendary.id))delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
  const d=n('dialog','cc-scena os-scena');d.id='sala-quattro-suggelli';d.setAttribute('aria-label','Sala dei Quattro Suggelli');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Sala dei Quattro Suggelli'),subtitle);
  const nav=n('nav','cc-nav'),overlay=n('section','cc-overlay');overlay.hidden=true;
  const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
- const showPreview=()=>localStorage.getItem(Key)!=='trovato'&&localStorage.getItem(Key)!=='usato';
+ // Collaudo only: a temporary special fragment permits all pack interactions.
+ // Nothing is granted to the wallet and the real Custode fragment is unchanged.
+ const showPreview=()=>packPreviewOnly;
  const reward=async i=>{
-  if(i===1)return{ok:true,cards:[...ordinary,pending],note:'Anteprima: il settimo posto è riservato alla Robot Attack Ombra esclusiva. Nessuna carta del pacchetto è accreditata prima della conferma. '+(ordinary.every(c=>frameElement?.suggelliWallet?.canFace?.(c.id))?'':' I sei fronti sono anteprime delle illustrazioni ufficiali; overlay non disponibile.')};
+  if(i===1){
+   if(packPreviewOnly){const p=frameElement?.suggelliWallet?.previewPack?.();const cards=p?.ok&&p.cards?.length===7?p.cards:[...ordinary,legendary];return {ok:true,cards,note:'Anteprima di collaudo: nessun accredito. Recupera il frammento della Casa del Custode per riscattare il vero pacchetto.'};}
+   d.dataset.riscossione='pack';let r;try{r=await frameElement?.suggelliWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}
+   if(!r?.ok||r.cards?.length!==7)return {ok:false,reason:r?.reason||'portafoglio'};
+   return {ok:true,cards:r.cards,already:r.already,note:r.already?'Pacchetto già riscattato.':'Sette carte accreditate.'};
+  }
   if(i===0){const r=await frameElement?.suggelliWallet?.claimSingle();return {ok:true,cards:[ordinary[3]],note:r?.ok?'Carta accreditata.'+(frameElement?.suggelliWallet?.canFace?.(ordinary[3].id)?'':' Anteprima illustrazione ufficiale.'):'Anteprima illustrazione carta rara Ombra. Nessun accredito.'};}
   const r=eco?.market?.creditOmbraSuggelli(i===2?'carico':'riserva');if(!r?.ok)return r||{ok:false};
   if(i===2){d.dataset.riscossione='true';const w=await frameElement?.suggelliWallet?.claimCarico();delete d.dataset.riscossione;if(!w?.ok)return{...r,normal:0,repairs:0,note:'Risorse Ombra accreditate; bonus portafoglio non disponibile.'};return {...r,normal:w.normal,repairs:w.repairs};}return r;
  };
  function refresh(){d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&showPreview());s.seat.disabled=st[i]>=2;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=2;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
   s.seat.setAttribute('aria-label',st[i]===1?'Ruota il suggello':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(st[index]===0?(index===1?(showPreview()?'Recupera il frammento speciale nella Casa del Custode.':'Trascina il frammento speciale ombra nel suggello.'):'Trascina un frammento ombra nel suggello.') :st[index]===1?'Tocca il suggello per farlo ruotare.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(st[index]===0?(index===1?(showPreview()?'Trascina il frammento di prova nel suggello.':'Trascina il frammento speciale ombra nel suggello.'):'Trascina un frammento ombra nel suggello.') :st[index]===1?'Tocca il suggello per farlo ruotare.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
- function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;if(i===1&&showPreview()){say('Recupera il frammento speciale nella Casa del Custode.');return;}st[i]=1;write(st);if(i===1&&!showPreview())localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
- function turn(i){if(i!==index||busy||st[i]!==1)return;busy=true;const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;write(st);refresh();el.dataset.motion='arrive';timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:920)},reduced.matches?30:850);}
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del suggello.')}};seat.onclick=()=>{if(st[i]===1)turn(i);else if(i===1&&showPreview())say('Recupera il frammento speciale nella Casa del Custode.');else if(armed)insert(i)};}
+ function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();if(i===1&&!showPreview())localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
+ function turn(i){if(i!==index||busy||st[i]!==1)return;busy=true;const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:1800)},reduced.matches?30:850);}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del suggello.')}};seat.onclick=()=>{if(st[i]===1)turn(i);else if(armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -91,8 +102,10 @@ function open({onClose,eco,onUpdate}={}){
     if(!n)continue;
     const li=create('li','f1-item'),figure=create('span','f1-loot-art'),value=create('strong','f1-amount'),caption=create('span','f1-loot-caption');
     li.dataset.kind=kind;li.style.setProperty('--stamp',i);figure.setAttribute('aria-hidden','true');
-    if(kind==='resource')figure.append(im('f1-loot-icon',art('modulo-energia-ombra')));
-    if(kind==='central')figure.append(im('f1-loot-icon',art('modulo-crediti-ombra')));
+    if(kind==='resource'||kind==='central'){
+      const module=kind==='central'?'crediti':'energia';
+      figure.append(im('f1-loot-icon os-ombra-module',new URL('../conchiglia/arte/modulo-'+module+'-acqua.webp',base).href));
+    }
     if(kind==='repair'){
      // The repair gauge artwork is the exact HomePilotMark wrench-and-crystal glyph.
      figure.innerHTML='<svg viewBox="-16 -13 26 26" aria-hidden="true"><defs><linearGradient id="f1-filo-metal" x2=".95" y2=".7"><stop stop-color="#835735"/><stop offset=".23" stop-color="#f8dda0"/><stop offset=".49" stop-color="#b48149"/><stop offset=".7" stop-color="#fff0b0"/><stop offset="1" stop-color="#795031"/></linearGradient><linearGradient id="f1-filo-glass" x2=".2" y2="1"><stop stop-color="#b5ecda"/><stop offset=".42" stop-color="#529f94"/><stop offset=".68" stop-color="#24686a"/><stop offset="1" stop-color="#123335"/></linearGradient></defs><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-5-3v-3z" fill="url(#f1-filo-metal)" stroke="#cead74" stroke-width=".55"/><path d="M-12-5v7m17-7v7M-9 10h11" fill="none" stroke="#553c29" stroke-width=".85"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="url(#f1-filo-glass)" stroke="#c9dbac" stroke-width=".66"/><path d="M-4-7v13m-4-8 4-2 4 2m-7 4 3 2 3-2" stroke="#daf6d5" stroke-width=".45" opacity=".72" fill="none"/></svg>';
@@ -108,13 +121,13 @@ function open({onClose,eco,onUpdate}={}){
  function currentFace(cls,id,path){
    const el=create('span',cls+' os-native-face');
    if(id&&frameElement?.suggelliWallet?.mountFace?.(el,id,path))return el;
-   return im(cls,path);
+   return im(cls,id===legendary.id?new URL('art/cards/veilbreaker-face.webp',base).href:path);
  }
  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Ombra del pacchetto');
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
-   caption.textContent=single?'Carta del baule':'Pacchetto in anteprima';let count=single?1:0;
+   caption.textContent=single?'Carta del baule':(packPreviewOnly?'Pacchetto in anteprima':'Pacchetto Ombra');let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
@@ -179,7 +192,7 @@ function open({onClose,eco,onUpdate}={}){
        setTimeout(async()=>{if(dead||packHost!==host)return;
         let r;try{r=receipts[1]||await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
-        remember(1,r);st[1]=3;write(st);refresh();nativeCards(r);
+        remember(1,r);st[1]=3;save();refresh();nativeCards(r);
        },reduced.matches?30:450);
       });
       tray.append(pull);pull.focus({preventScroll:true});
@@ -187,11 +200,12 @@ function open({onClose,eco,onUpdate}={}){
     tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
 
- async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;write(st);busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){say('Tocca il pacchetto per aprirlo.');return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;write(st);refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
+ async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane os-pane'),frame=n('div','os-frame'),photo=im('os-photo',art('sala')),door=im('os-door',art('suggello')),track=n('div','os-door-track'),seat=b('os-seat','Inserisci il frammento'),key=b('os-key','Frammento '+(i===1?'speciale':'comune')),cart=b('os-cart','Apri il baule'),foil=b('os-foil','Apri il pacchetto');
   seat.append(n('span','os-socket '+(i===1?'special':'common')),im('os-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('os-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('os-cart-img',art('baule')),im('os-cart-open',art('baule-aperto')));foil.append(im('os-pack',new URL('art/pacchetto.svg',base).href));
   track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
- d.append(world,hdr,status,nav,overlay);document.body.append(d);
+ const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('os-filters');filters.innerHTML=`<defs><filter id="os-ombra-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
+ d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
  function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close()};

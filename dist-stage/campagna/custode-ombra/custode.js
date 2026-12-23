@@ -16,33 +16,36 @@ function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,activeAudio=null;
- const d=mk('dialog','ombra-custode');d.setAttribute('aria-label','Casa del Custode');const view=mk('div','oc-view'),world=mk('div','oc-world'),upper=art('sala','oc-bg oc-upper'),lower=art('segreta','oc-bg oc-lower'),shaft=art('pozzo','oc-bg oc-shaft');
- world.append(upper,lower,shaft);
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
+ const d=mk('dialog','ombra-custode');d.setAttribute('aria-label','Casa del Custode');const view=mk('div','oc-view'),world=mk('div','oc-world'),upper=art('sala','oc-bg oc-upper'),lower=art('segreta','oc-bg oc-lower'),shaft=art('pozzo-viaggio','oc-shaft'),platform=art('piattaforma-viaggio','oc-cabina'),shaftView=mk('div','oc-ride-space'),fog=mk('div','oc-ride-fog');
+ // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
+ shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','oc-landing oc-upper-scene'),lowerScene=mk('div','oc-landing oc-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
+ for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','oc-lock-art');el.append(art('lucchetto-arco','oc-shackle'),art('lucchetto-corpo','oc-lockbody'));return el};
  const lock=btn('',showLock,'oc-object oc-lock','Esamina il lucchetto del montacarichi');lock.append(lockArt());
  const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'oc-object oc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','oc-closed'),art('baule-aperto','oc-open'),mk('strong','oc-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'oc-object oc-lift','Scendi con il montacarichi');
  const gem=btn('',takeGem,'oc-object oc-gem','Raccogli il frammento speciale Ombra');gem.append(art('gemma-speciale'));
- world.append(lock,...chests,lift,gem);view.append(world);
+ upperScene.append(lock,...chests);lowerScene.append(gem);world.append(lift);view.append(world);
  const header=mk('header','oc-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Casa del Custode'));
  const footer=mk('div','oc-footer'),help=btn('Chiedi aiuto',showHelp),count=mk('span');footer.append(count,help);
  const cue=mk('div','oc-cue');cue.setAttribute('role','status');
  const panel=mk('section','oc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--oc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
- function play(name,v=.35){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;void activeAudio.play().catch(()=>{})}catch{}}
+ function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
  function panelOpen(kind,title,desc){panelMode=kind;panel.hidden=false;panel.replaceChildren(mk('h3','',title),mk('p','',desc));update()}
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'oc-action oc-quiet'))}
  function update(){
   d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
   exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs;b.disabled=!can;b.dataset.aperto=String(yes);b.querySelector('.oc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+' amici'))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);b.querySelector('.oc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+' amici'))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Scendi con il montacarichi':'Risali con il montacarichi');
-  gem.hidden=mode!=='lower'||isClaimed();gem.disabled=!can;
+  gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
   if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il montacarichi è libero. Tocca la piattaforma.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna alla Casa del Custode con il montacarichi.':'Raccogli il frammento nascosto.');
  }
  function showHelp(){
@@ -77,12 +80,37 @@ function open({onClose}={}){
   }));dismiss();
  }
  function travel(target){
-  if(panelMode||!s.unlocked||mode==='moving'||(target===mode))return;
-  d.dataset.direction=target==='lower'?'down':'up';mode='moving';update();message(target==='lower'?'Discesa nella gola':'Risalita verso la Casa del Custode');play('incastro',.19);
-  timer=setTimeout(()=>{mode=target;update();},reduce.matches?50:2850);
+  if(panelMode||!s.unlocked||mode==='moving'||target===mode)return;
+  const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
+  message(down?'Discesa nella gola':'Risalita verso la Casa del Custode');
+  const start=performance.now(),duration=reduce.matches?100:6400;
+  const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
+  upper.style.opacity=lower.style.opacity='1';
+  const setScene=(el,alpha,scale)=>{el.style.opacity=alpha;el.style.transform=`scale(${scale})`;};
+  let motor=false;
+  function tick(now){
+   if(!d.isConnected)return;
+   const t=clamp((now-start)/duration),board=smooth(t/.18),leave=smooth((t-.82)/.18),shaftIn=smooth((t-.12)/.12),shaftOut=smooth((t-.77)/.12);
+   // Accelerate gently from the landing, run steadily along the guide rails, slow before arrival.
+   const course=clamp((t-.22)/.56),distance=smooth(course),position=down?distance:1-distance;
+   const drive=Math.sin(Math.PI*course),h=shaftView.clientHeight;
+   setScene(source,1-shaftIn,1+.88*board);setScene(destination,shaftOut,1+.88*(1-leave));
+   shaftView.style.opacity=String(shaftIn*(1-shaftOut));shaft.style.transform=`translate3d(0,${-(shaft.offsetHeight-h)*position}px,0)`;
+   platform.style.transform=`translate3d(${Math.sin(course*19)*.45*drive}%,${Math.sin(course*31)*.28*drive}%,0)`;
+   fog.style.opacity=String(.07+.07*drive);
+   d.dataset.rideProgress=String(Math.round(distance*100));
+   if(!motor&&t>.16&&!reduce.matches){motor=true;play('pedana',.22,true);}
+   if(motor&&activeAudio){activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'?0:.22)*(.45+.55*drive);}
+   if(t<1){rideFrame=requestAnimationFrame(tick);return;}
+   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';
+   for(const el of [upper,lower,upperScene,lowerScene]){el.style.opacity='';el.style.transform='';}
+   delete d.dataset.rideProgress;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+  }
+  play('incastro',.17);tick(start);
  }
  function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ombra','Il frammento apre la serratura speciale della Camera dei quattro sigilli.');panel.append(art('gemma-speciale','oc-gem-receipt'));dismiss('Raccogli');}
- function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.OmbraCustode=Object.freeze({open,get opened(){return opened}});

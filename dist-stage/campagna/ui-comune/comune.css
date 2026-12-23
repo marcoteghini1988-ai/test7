@@ -41,3 +41,21 @@ html[data-eclissi-city-map-only] #app[data-scena=citta] #azioni-pannello{backgro
 [data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=singles],
 [data-citta-market]:has(.market-world>img[src$="/mercati/locali/ghiaccio.webp"]) .market-room .market-world [data-stall=swap]{top:41.5%}
  /* local-markets-end */
+
+/* Arena navigation R2: the native HUD remains above the scene. The original
+   button/icon remains in the same position, just clear of actual HUD bounds. */
+:root body dialog.fa-room[data-arena-nav-safe][data-arena-nav-safe][data-arena-nav-safe] button.fa-exit.eclissi-room-return:not([hidden]),
+:root body #app[data-interno=arena] #ispezione[data-arena-nav-safe][data-arena-nav-safe][data-arena-nav-safe] button[data-citta-room-back]:not([hidden]) {
+ position:absolute!important;
+ inset:var(--arena-return-y,7px) auto auto max(9px,env(safe-area-inset-left,0px))!important;
+ z-index:20!important;pointer-events:auto!important;touch-action:manipulation;
+ transform:none!important;
+}
+:root body dialog.fa-room[data-arena-nav-safe][data-arena-nav-safe][data-arena-nav-safe] .fa-sign[data-citta-room-title]:not([hidden]),
+:root body dialog.fa-room[data-arena-nav-safe][data-arena-nav-safe][data-arena-nav-safe] .fa-sign:not([hidden]),
+:root body #app[data-interno=arena] #ispezione[data-arena-nav-safe][data-arena-nav-safe][data-arena-nav-safe] [data-citta-room-title] {
+ top:var(--arena-return-y,7px)!important;
+}
+:root body dialog.fa-room[data-arena-nav-safe] :is(.aea-swipe,.fa-luce-swipe){
+ top:calc(var(--arena-return-y,7px) + 52px)!important;
+}

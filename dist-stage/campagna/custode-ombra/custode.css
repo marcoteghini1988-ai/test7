@@ -46,3 +46,21 @@ dialog.castello-scene button.eclissi-room-return:not([hidden]),dialog.ombra-cust
  display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
 }
 dialog.castello-scene button.castello-btn,dialog.ombra-custode .oc-action,dialog.ombra-custode .oc-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}
+
+/* R2: a rideable, layered vertical shaft. Only the scenery moves along the
+   vertical guide rails; the actual floor and front railing travel with us. */
+.ombra-custode .oc-upper,.ombra-custode .oc-lower{transform-origin:50% 62%;will-change:auto}
+.ombra-custode[data-mode=moving] .oc-upper,.ombra-custode[data-mode=moving] .oc-lower{will-change:transform,opacity}
+.oc-ride-space{position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none;background:#17141b;opacity:0;isolation:isolate}
+.ombra-custode[data-mode=moving] .oc-ride-space .oc-shaft{position:absolute;inset:0 auto auto 0;width:100%;height:220%;object-fit:fill;opacity:1;z-index:1;animation:none!important;transform-origin:top;will-change:transform;pointer-events:none}
+.oc-ride-fog{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 48% 64%,#8e66cb55,transparent 58%);mix-blend-mode:screen}
+.oc-cabina{position:absolute;z-index:3;inset:auto -3% -1% -3%;width:106%;height:clamp(23%,48vw,39%);object-fit:fill;pointer-events:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 -3px 8px #0007)}
+.ombra-custode[data-mode=moving] .oc-cue{z-index:8;bottom:max(15px,env(safe-area-inset-bottom));text-shadow:0 2px 6px black,0 0 11px #000;}
+@media (prefers-reduced-motion:reduce){.ombra-custode[data-mode=moving] .oc-ride-space{display:none!important}.ombra-custode[data-mode=moving] .oc-bg{transform:none!important}}
+.oc-landing{position:absolute;inset:0;transform-origin:50% 62%;pointer-events:none}
+.oc-landing .oc-object:not(:disabled){pointer-events:auto}
+.oc-upper-scene{z-index:1}.oc-lower-scene{z-index:2;opacity:0}
+.ombra-custode[data-mode=lower] .oc-lower-scene{opacity:1}.ombra-custode[data-mode=lower] .oc-upper-scene{opacity:0}
+.ombra-custode[data-mode=moving] .oc-landing{will-change:transform,opacity}
+.oc-world>.oc-lift{z-index:5}
+@media(prefers-reduced-motion:reduce){.ombra-custode[data-mode=moving] .oc-landing{transform:none!important}}

@@ -34,3 +34,39 @@
 .os-native-face>.full-bleed-face>img{position:absolute;inset:0;width:100%;height:100%;filter:none!important;object-fit:fill;}
 .os-native-face .full-bleed-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .f1-inspect-card.os-native-face{height:auto;max-height:73vh;width:min(78vw,46vh,350px);}
+
+/* R2: the mine cart is projected onto the authored photograph's rails. Its
+   contact point (bottom center) starts at the tunnel's vanishing point and
+   advances linearly in screen perspective. The wheel gauge grows precisely
+   with the rail gauge, then eases to a stop. No free-floating sprite fade. */
+.os-frame button.os-cart{top:77.3%;width:67%;aspect-ratio:1.5;transform:translate(-50%,-100%);transform-origin:50% 100%;filter:none;isolation:isolate;}
+.os-frame .os-cart::before{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:1%;height:8%;border-radius:50%;background:#070409ba;filter:blur(3px);transform:scaleX(.95)}
+.os-pane[data-motion=arrive] .os-frame button.os-cart{animation:os-rail-approach 1.8s linear both;}
+@keyframes os-rail-approach{
+ 0%{top:55.2%;transform:translate(-50%,-100%) scale(.17);filter:brightness(.15)}
+ 14%{top:56.2%;transform:translate(-50%,-100%) scale(.208);filter:brightness(.30)}
+ 35%{top:59.7%;transform:translate(-50%,-100%) scale(.341);filter:brightness(.58)}
+ 57%{top:66.6%;transform:translate(-50%,-100%) scale(.601);filter:brightness(.87)}
+ 78%{top:73.3%;transform:translate(-50%,-100%) scale(.854);filter:brightness(.97)}
+ 94%{top:77%;transform:translate(-50%,-100%) scale(.988);filter:brightness(1)}
+ 100%{top:77.3%;transform:translate(-50%,-100%) scale(1);filter:brightness(1)}
+}
+.os-frame .os-foil{top:49%;width:20%;transform:translate(-50%,-50%);}
+.os-pane[data-motion=pack] .os-foil{animation:os-pack-from-chest .85s cubic-bezier(.15,.83,.3,1) both;}
+@keyframes os-pack-from-chest{0%{top:62%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:49%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Same sizing, bottom alignment and labels as the Fulmine/Luce/Acqua slots.
+   The previous images were rectangular photographs of entire central rooms. */
+.os-scena .os-filters{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.os-scena .cc-native-pack .f1-resources{--risorsa-altezza:clamp(72px,22vw,106px);width:min(86vw,440px);top:45%;}
+.os-scena .cc-native-pack .f1-loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4cqw,20px);align-items:end;}
+.os-scena .cc-native-pack .f1-loot[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.os-scena .cc-native-pack .f1-loot[data-count="1"]{grid-template-columns:1fr;}
+.os-scena .cc-native-pack .f1-item .f1-loot-art{position:relative;display:block;width:100%;height:calc(var(--risorsa-altezza) + 10px);min-height:0;overflow:visible}
+.os-scena .cc-native-pack .f1-item .f1-loot-art .f1-loot-icon{position:absolute;inset:auto auto 0 50%;display:block;width:auto;height:calc(var(--risorsa-altezza) * 1.013);max-width:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:url(#os-ombra-module-filter);}
+.os-scena .cc-native-pack .f1-item .f1-loot-art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:75%;height:90%}
+.os-scena .cc-native-pack .f1-item .f1-amount,.os-scena .cc-native-pack .f1-item .f1-loot-caption{position:relative;z-index:1;text-shadow:0 2px 6px #101716,0 1px 3px #101716;}
+.os-scena .cc-native-pack .f1-item[data-kind=central] .f1-amount,.os-scena .cc-native-pack .f1-item[data-kind=resource] .f1-amount{color:#e0bbff;}
+@media(prefers-reduced-motion:reduce){.os-pane[data-motion] :is(.os-cart,.os-foil){animation:none!important;}}
+
+.os-scena:has(.cc-native-pack) .os-foil{visibility:hidden}
+.os-scena .cc-native-pack .f1-unbox .slipcase{top:14%;height:min(53%,55cqw)}
