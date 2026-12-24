@@ -189,3 +189,27 @@
 .gv-frame .gv-foil{top:55%;}
 .gv-pane[data-motion=pack] .gv-foil{animation:r5-gravity-packet .85s cubic-bezier(.15,.83,.3,1) both}
 @keyframes r5-gravity-packet{0%{top:65%;transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:55%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* R10: projected rotor
+ * Rotation occurs on the original circular axis, then the whole rotating
+ * assembly is projected into the existing angled wall aperture. The fixed
+ * architectural ring remains part of the untouched room illustration. */
+.gv-pane:nth-child(1){--gv-r10-ratio:.6156}
+.gv-pane:nth-child(2){--gv-r10-ratio:.6584}
+.gv-pane:nth-child(3){--gv-r10-ratio:.6191}
+.gv-pane:nth-child(4){--gv-r10-ratio:.6374}
+.gv-frame .gv-door-track{overflow:hidden;isolation:isolate;border-radius:50%;background:#26180f}
+.gv-r10-plane{position:absolute;left:50%;top:50%;height:100%;width:calc(100% / var(--gv-r10-ratio));transform:translate(-50%,-50%) scaleX(var(--gv-r10-ratio));transform-origin:50% 50%}
+.gv-r10-rotor{position:absolute;inset:0;transform-origin:50% 50%;transform:rotate(0);isolation:isolate}
+.gv-r10-metal{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.gv-r10-recess,.gv-r10-installed{position:absolute;left:14%;top:14%;width:72%;height:72%;object-fit:contain;display:block;pointer-events:none}
+.gv-r10-recess{filter:drop-shadow(0 1px 0 #e8be8b6b) drop-shadow(0 -1px 1px #130a08cc)}
+.gv-r10-socket{width:100%;height:100%;display:block;background:linear-gradient(155deg,#120b0c 0%,#251723 58%,#38262c 100%);-webkit-mask-image:var(--gv-r10-mask);mask-image:var(--gv-r10-mask);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.gv-r10-installed{opacity:0}
+.gv-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .gv-r10-installed{opacity:1}
+.gv-pane[data-motion=turn] .gv-r10-rotor{animation:gv-r10-turn 1200ms cubic-bezier(.42,0,.25,1) both}
+@keyframes gv-r10-turn{0%,9%{transform:rotate(0)}100%{transform:rotate(90deg)}}
+.gv-pane:is([data-phase="2"],[data-phase="3"]) .gv-r10-rotor{transform:rotate(90deg)}
+.gv-frame button.gv-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--gv-key-sx,1),var(--gv-key-sy,1))!important;transform-origin:50% 50%}
+.gv-frame button.gv-seat:focus-visible{outline:2px solid #e8d5ff!important;outline-offset:3px;border-radius:50%!important}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion=turn] .gv-r10-rotor{animation:none;transform:rotate(90deg)}}

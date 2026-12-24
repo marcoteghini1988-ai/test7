@@ -16,17 +16,17 @@ function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
- const d=mk('dialog','gravita-cantiere');d.id='cantiere-masse-erranti';d.setAttribute('aria-label','Cantiere delle masse erranti');const view=mk('div','gvcs-view'),world=mk('div','gvcs-world'),upper=art('sala','gvcs-bg gvcs-upper'),lower=art('segreta','gvcs-bg gvcs-lower'),shaft=art('pozzo-viaggio','gvcs-shaft'),platform=art('piattaforma-viaggio','gvcs-cabina'),shaftView=mk('div','gvcs-ride-space'),fog=mk('div','gvcs-ride-fog');
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,gateOpening=false;
+ const d=mk('dialog','gravita-cantiere');d.id='cantiere-masse-erranti';d.setAttribute('aria-label','Cantiere delle masse erranti');const view=mk('div','gvcs-view'),world=mk('div','gvcs-world'),upper=art('sala','gvcs-bg gvcs-upper'),lower=art('segreta','gvcs-bg gvcs-lower'),outboundView=art('volo-andata-r10','r10-gravity-outside'),returnView=art('volo-ritorno-r10','r10-gravity-outside'),deck=art('pedana-pov-r10','r10-gravity-deck'),shaftView=mk('div','gvcs-ride-space'),fog=mk('div','gvcs-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','gvcs-landing gvcs-upper-scene'),lowerScene=mk('div','gvcs-landing gvcs-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
- for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
+ /* R10: chasm route */ shaftView.append(outboundView,returnView,fog,deck);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','gvcs-landing gvcs-upper-scene'),lowerScene=mk('div','gvcs-landing gvcs-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
+ for(const a of [outboundView,returnView,deck]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','gvcs-lock-art');el.append(art('lucchetto-arco','gvcs-shackle'),art('lucchetto-corpo','gvcs-lockbody'));return el};
  const lock=btn('',showLock,'gvcs-object gvcs-lock','Esamina il lucchetto della pedana gravitazionale');lock.append(lockArt());
  const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','gvcs-closed'),art('baule-aperto','gvcs-open'),mk('strong','gvcs-letter'));return b});
- const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'gvcs-object gvcs-lift','Scendi con la pedana gravitazionale');lift.append(art('piattaforma-viaggio','gvcs-platform-landing'));
+ const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'gvcs-object gvcs-lift','Sali sulla pedana gravitazionale');lift.append(art('piattaforma-viaggio','gvcs-platform-landing'));
  const gem=btn('',takeGem,'gvcs-object gvcs-gem','Raccogli il frammento speciale Gravità');gem.append(art('gemma-speciale'));
- upperScene.append(lock,...chests);lowerScene.append(gem);world.append(lift);view.append(world);
+ const gateWindow=mk('div','r10-gravity-gate-window'),gateLeft=mk('div','r10-gravity-gate-panel r10-gravity-gate-left'),gateRight=mk('div','r10-gravity-gate-panel r10-gravity-gate-right'),gateVista=art('volo-andata-r10','r10-gravity-gate-vista'),returnWindow=mk('div','r10-gravity-return-window'),returnVista=art('volo-ritorno-r10','r10-gravity-gate-vista');gateWindow.append(gateVista,gateLeft,gateRight);returnWindow.append(returnVista);gateWindow.setAttribute('aria-hidden','true');returnWindow.setAttribute('aria-hidden','true');upperScene.append(gateWindow,lock,...chests);lowerScene.append(returnWindow,gem);world.append(lift);view.append(world);
  const header=mk('header','gvcs-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Cantiere delle masse erranti'));
  const footer=mk('div','gvcs-footer'),help=btn('Chiedi aiuto',showHelp),count=mk('span');footer.append(count,help);
  const cue=mk('div','gvcs-cue');cue.setAttribute('role','status');
@@ -37,16 +37,34 @@ function open({onClose}={}){
  function panelOpen(kind,title,desc){panelMode=kind;panel.hidden=false;panel.replaceChildren(mk('h3','',title),mk('p','',desc));update()}
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'gvcs-action gvcs-quiet'))}
+ // Project the very same outdoor camera into its physical doorway. The view grows from
+ // small to full screen, not from a magnified gate crop back to a distant building.
+ const outwardGate={x:75,y:46,left:56.2,top:33.35,width:37.5,height:25.2},inwardGate={x:22,y:44,left:8.4,top:29.4,width:26.8,height:22.3};
+ function outsideEye(rig,outbound){const w=world.clientWidth||1,h=world.clientHeight||1,aw=rig.naturalWidth||(outbound?468:669),ah=rig.naturalHeight||(outbound?1122:1589),fit=Math.max(w/aw,h/ah);return{x:((w-aw*fit)*.5+(outbound?.482:.613)*aw*fit)/w*100,y:((h-ah*fit)*.45+(outbound?.375:.366)*ah*fit)/h*100}}
+ function gateProjection(vista,gate,eye,sourceZoom,align,viewZoom){const w=world.clientWidth||1,h=world.clientHeight||1;const gx=gate.x*w/100,gy=gate.y*h/100,dx=(50-gate.x)*align*w/100,dy=(46-gate.y)*align*h/100;
+  const screenX=gx+dx,screenY=gy+dy;
+  const portalL=Math.max(0,screenX+(gate.left*w/100-gx)*sourceZoom),portalR=Math.min(w,screenX+((gate.left+gate.width)*w/100-gx)*sourceZoom);
+  const portalT=Math.max(0,screenY+(gate.top*h/100-gy)*sourceZoom),portalB=Math.min(h,screenY+((gate.top+gate.height)*h/100-gy)*sourceZoom);
+  // Match the projected opening, but grow enough to cover every visible pixel of it.
+  viewZoom=Math.max(viewZoom,(screenX-portalL)/(Math.max(1,eye.x)*w/100),(portalR-screenX)/(Math.max(1,100-eye.x)*w/100),(screenY-portalT)/(Math.max(1,eye.y)*h/100),(portalB-screenY)/(Math.max(1,100-eye.y)*h/100));
+  const left=screenX-eye.x*w*viewZoom/100,top=screenY-eye.y*h*viewZoom/100;
+  vista.style.width=(w*viewZoom/sourceZoom)+'px';vista.style.height=(h*viewZoom/sourceZoom)+'px';
+  vista.style.left=((left-gx*(1-sourceZoom)-dx)/sourceZoom-gate.left*w/100)+'px';vista.style.top=((top-gy*(1-sourceZoom)-dy)/sourceZoom-gate.top*h/100)+'px';
+ }
+ function staticGateProjection(){if(mode==='moving')return;gateProjection(gateVista,outwardGate,outsideEye(outboundView,true),1,0,.68);gateProjection(returnVista,inwardGate,outsideEye(returnView,false),1,0,.68)}
+ for(const a of [outboundView,returnView])a.addEventListener('load',staticGateProjection);
+ let gateResize;try{gateResize=new ResizeObserver(staticGateProjection);gateResize.observe(world)}catch{}
  function update(){
+  staticGateProjection();
   d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
   exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
   chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+' amici'))});
-  lift.hidden=mode==='moving'||!s.unlocked;lift.disabled=!can||!s.unlocked;
-  lift.setAttribute('aria-label',upstairs?'Scendi con la pedana gravitazionale':'Risali con la pedana gravitazionale');
+  lift.hidden=mode==='moving'||!s.unlocked;lift.disabled=!can||!s.unlocked||gateOpening;
+  lift.setAttribute('aria-label',upstairs?'Sali sulla pedana e attraversa il vuoto':'Sali sulla pedana e torna al Cantiere');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
-  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'La pedana gravitazionale è libera. Tocca la piattaforma.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna al Cantiere delle masse erranti con la pedana gravitazionale.':'Raccogli il frammento nascosto.');
+  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?(gateOpening?'Il cancello si sta aprendo…':'Cancello aperto. Sali sulla pedana per attraversare il vuoto.'):'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna al Cantiere delle masse erranti con la pedana gravitazionale.':'Raccogli il frammento nascosto.');
  }
  function showHelp(){
   if(mode!=='upper'||panelMode||s.count>=5)return;
@@ -76,114 +94,67 @@ function open({onClose}={}){
   }
   panel.append(letters,face,error,btn('Apri il lucchetto',()=>{
    if(s.count<5){error.textContent='Trova prima le lettere nei tre bauli.';return}if(values.map(n=>ABC[n]).join('')!==s.code){error.textContent='Combinazione sbagliata.';return}
-   s.unlocked=true;persist(s);play('incastro');panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);
+   s.unlocked=true;gateOpening=true;persist(s);play('incastro');panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;gateOpening=false;update()},reduce.matches?20:1280);
   }));dismiss();
  }
 
  async function travel(target){
-  if(panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
+  if(panelMode||!s.unlocked||gateOpening||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';
-  const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const from=mode,outbound=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
-  const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
-  const activeRig=shaft;
-  // Decode before committing. A slow texture must not skip the first frames.
-  await Promise.allSettled([activeRig.decode(),platform.decode(),upper.decode(),lower.decode()]);
-  if(!d.isConnected){delete d.dataset.boarding;return}
-  const style=getComputedStyle(world),w=world.clientWidth,h=world.clientHeight;
-  const travelType='gravity';
-  const gate={x:50,y:48};
-  if(travelType==='ice'){gate.x=down?54:51;gate.y=down?48:46;}
-  if(travelType==='wind'){gate.y=down?46:82;}
-  if(travelType==='hatch'){gate.y=down?46:56;}
-  if(travelType==='gravity'){gate.x=down?72:31;gate.y=down?60:63;}
-  // Actual authored entrance panel, separated from its matching background.
-  const overlays=[];
-  function doorPiece(poly,styleName){
-   const el=(from==='upper'?upper:lower).cloneNode();
-   el.className='ride-r3-panel '+styleName;el.style.clipPath=poly;source.append(el);overlays.push(el);return el;
-  }
-  let aperture=null;
-  if(travelType==='ice'){
-   const x=down?38:36,y=down?47:36,right=down?72:69,bottom=down?56.5:51;
-   const mid=(x+right)/2;
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:x+'%',top:y+'%',width:(right-x)+'%',height:(bottom-y)+'%'});
-   source.append(aperture);overlays.push(aperture);
-   doorPiece('polygon('+x+'% '+y+'%,'+mid+'% '+y+'%,'+mid+'% '+bottom+'%,'+x+'% '+bottom+'%)','ride-r3-gate-left');
-   doorPiece('polygon('+mid+'% '+y+'%,'+right+'% '+y+'%,'+right+'% '+bottom+'%,'+mid+'% '+bottom+'%)','ride-r3-gate-right');
-   overlays[1].style.transformOrigin=x+'% '+((y+bottom)/2)+'%'; overlays[2].style.transformOrigin=right+'% '+((y+bottom)/2)+'%';
-  } else if(travelType==='hatch'&&down){
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:'33.5%',top:'43.5%',width:'33%',height:'3.8%',clipPath:'polygon(11% 0,89% 0,100% 100%,0 100%)'});
-   source.append(aperture);overlays.push(aperture);
-   const hatch=doorPiece('polygon(37% 43.5%,63% 43.5%,67% 47.3%,33.5% 47.3%)','ride-r3-hatch');
-   hatch.style.transformOrigin='50% 43.5%';
-  }
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
-  message(down?'Discesa nel deposito a gravità inversa':'Risalita al Cantiere delle masse erranti');
-  const duration=reduce.matches?250:travelType==='wind'?9400:7600;
-  let start=null,motor=false;
+  const source=from==='upper'?upperScene:lowerScene,destination=outbound?lowerScene:upperScene;
+  const activeRig=outbound?outboundView:returnView;
+  const gate=outbound?outwardGate:inwardGate;
+  const landing=outbound?inwardGate:outwardGate;
+  const viewInGate=outbound?gateVista:returnVista;
+  const nearPad=lift.cloneNode(true),padArt=nearPad.querySelector('img');nearPad.className='gvcs-object gvcs-lift r10-gravity-boarding-pad';nearPad.removeAttribute('aria-label');nearPad.tabIndex=-1;nearPad.disabled=true;nearPad.setAttribute('aria-hidden','true');nearPad.style.left=outbound?'57%':'10%';nearPad.style.top=outbound?'53%':'58%';nearPad.style.width=outbound?'31%':'44%';nearPad.style.height=outbound?'14%':'12%';source.append(nearPad);
+  await Promise.allSettled([activeRig.decode(),deck.decode(),upper.decode(),lower.decode(),padArt.decode()]);
+  if(!d.isConnected){nearPad.remove();delete d.dataset.boarding;return}
+  if(reduce.matches){nearPad.remove();delete d.dataset.boarding;mode=target;update();(outbound&&!gem.hidden?gem:lift).focus({preventScroll:true});return}
+  const eye=outsideEye(activeRig,outbound),eyeX=eye.x,eyeY=eye.y;
+  const startZoom=Math.max(1.30,51/Math.max(1,eyeX),51/Math.max(1,100-eyeX),47/Math.max(1,eyeY),55/Math.max(1,100-eyeY));
+  d.dataset.direction=outbound?'outbound':'return';mode='moving';update();shaftView.hidden=false;
+  d.dataset.r10Route=outbound?'andata':'ritorno';
+  message(outbound?'Attraversa il vuoto sulla pedana gravitazionale':'Ritorno al Cantiere sulla pedana gravitazionale');
+  const duration=9000;let start=null,motor=false;
   const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText];
   upper.style.opacity=lower.style.opacity='1';
-  source.style.transformOrigin=gate.x+'% '+gate.y+'%';destination.style.transformOrigin='50% 51%';
-  // Set scene identity at the start; never fade all three layers to transparency.
+  source.style.transformOrigin=gate.x+'% '+gate.y+'%';destination.style.transformOrigin=landing.x+'% '+landing.y+'%';
   source.style.opacity='1';destination.style.opacity='0';source.style.zIndex='2';destination.style.zIndex='1';
-  shaftView.style.opacity='0';shaftView.style.background='#16191f';
-  activeRig.style.opacity='1';
-  // Rails move relative to the cabin. Cache dimensions once per trip to avoid synchronous layouts.
-  const isWind=travelType==='wind',isIce=travelType==='ice';
-  activeRig.style.height=isWind||isIce?'100%':'220%';
-  activeRig.style.objectFit=isWind||isIce?'cover':'fill';
-  activeRig.style.transformOrigin=isWind?'50% 31%':isIce?'50% 90%':'50% 0%';
-  platform.style.transformOrigin='50% 100%';
+  shaftView.style.opacity='0';activeRig.style.opacity='1';const inactive=outbound?returnView:outboundView;inactive.style.opacity='0';deck.style.opacity='0';
+  activeRig.style.transformOrigin=eyeX+'% '+eyeY+'%';
+  function camera(el,anchor,scale,align){el.style.transform='translate3d('+((50-anchor.x)*align)+'%, '+((46-anchor.y)*align)+'%,0) scale('+scale+')';}
   function tick(now){
-   if(!d.isConnected)return;
-   if(start===null)start=now;
-   const t=clamp((now-start)/duration);
-   const open=ramp(t,.0,.12),board=ramp(t,.10,.26),depart=ramp(t,.18,.28),arrive=ramp(t,.73,.85),unboard=ramp(t,.84,1);
-   const course=clamp((t-.25)/.54),distance=course*course*(3-2*course);
-   const speed=6*course*(1-course);
-   // Boarding approaches the visible doorway, rather than zooming a random centre.
-   source.style.transform='scale('+lerp(1,2.25,board)+')';
-   if(aperture){aperture.style.opacity='1';
-    if(travelType==='ice'){overlays[1].style.transform='perspective(700px) rotateY('+(-87*open)+'deg)';overlays[2].style.transform='perspective(700px) rotateY('+(87*open)+'deg)';}
-    else if(overlays[1])overlays[1].style.transform='perspective(600px) rotateX('+(-84*open)+'deg)';
-   }
-   if(t>=.70){source.style.opacity='0';source.style.zIndex='1';destination.style.zIndex='2';destination.style.opacity='1';}
-   const incoming=lerp(1.70,1,unboard);
-   destination.style.transform='scale('+incoming+')';
-   shaftView.style.opacity=String(t<.70?depart:1-arrive);
-   const pos=down?distance:1-distance;
-   if(isWind){
-    // Both directions use their own authored route. Approach the cable anchor while
-    // the separate cabin stays on the same suspended path.
-    const magnify=1+2.7*distance;
-    activeRig.style.transform='translate3d(0,'+(-1.6*distance)+'%,0) scale('+magnify+')';
-    platform.style.transform='translate3d('+(Math.sin(course*Math.PI*2)*.7*speed)+'%,0,0) rotate('+(Math.sin(course*Math.PI*2)*.35*speed)+'deg)';
-   }else if(isIce){
-    // The icy shaft picture is in perspective: moving toward its convergence
-    // point is coherent; stretching it vertically would warp the ropes.
-    activeRig.style.transform='scale('+(1+1.6*pos)+')';
-    platform.style.transform='translate3d(0,'+(down?1.5:-1.5)*(board-unboard)+'%,0)';
-   }else{
-    activeRig.style.transform='translate3d(0,'+(-h*1.2*pos)+'px,0)';
-    platform.style.transform='translate3d(0,'+(travelType==='gravity'?1.5*Math.sin(Math.PI*course):0)+'%,0)';
-   }
-   fog.style.opacity=String(travelType==='gravity'?0.04+speed*.04:.025+speed*.025);
-   d.dataset.rideProgress=String(Math.round(distance*100));
-   if(!motor&&t>.18&&!reduce.matches){motor=true;play('pedana',.18,true);}
+   if(!d.isConnected)return;if(start===null)start=now;
+   const t=clamp((now-start)/duration),board=ramp(t,.04,.27),depart=ramp(t,.235,.30),arrival=ramp(t,.77,.88),unboard=ramp(t,.83,1);
+   const course=clamp((t-.30)/.48),distance=course*course*(3-2*course),speed=6*course*(1-course);
+   // Physical gate remains in its open, retracted state. Walk forward at the gate center.
+   const sourceZoom=lerp(1,4.6,board),outdoorZoom=lerp(.68,startZoom,board);
+   camera(source,gate,sourceZoom,board);gateProjection(viewInGate,gate,eye,sourceZoom,board,outdoorZoom);nearPad.style.opacity=String(1-ramp(t,.19,.28));
+   // Through the door into the same outdoor view, with a deck under the player's eyes.
+   const magnify=lerp(startZoom,Math.max(3.85,startZoom+2.2),distance);
+   activeRig.style.transform='translate3d('+(50-eyeX)+'%, '+(46-eyeY)+'%,0) scale('+magnify+')';
+   const hover=Math.sin(course*Math.PI*4)*speed;
+   deck.style.transform='translate3d('+(hover*.28)+'%,'+(hover*.22)+'%,0)';
+   deck.style.opacity=String(ramp(t,.22,.30)*(1-unboard));
+   // The distant portal now occupies the center of the viewport; step off at that landing.
+   if(t>=.76){source.style.opacity='0';source.style.zIndex='1';destination.style.zIndex='2';destination.style.opacity='1';}
+   camera(destination,landing,lerp(3.55,1,unboard),1-unboard);
+   shaftView.style.opacity=String(depart*(1-arrival));
+   fog.style.opacity='0';
+   d.dataset.rideProgress=String(Math.round(distance*100));d.dataset.r10Phase=t<.18?'boarding':t<.77?'crossing':'landing';
+   if(!motor&&t>.19){motor=true;play('pedana',.18,true)}
    if(motor&&activeAudio)activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.18)*(.3+.65*Math.min(1,speed));
    if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';
+   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';activeRig.style.opacity='';activeRig.style.transform='';deck.style.opacity='';deck.style.transform='';nearPad.remove();
    [upper,lower,upperScene,lowerScene].forEach((el,i)=>el.style.cssText=originalStyles[i]);
-   overlays.forEach(el=>el.remove());
-   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   delete d.dataset.rideProgress;delete d.dataset.boarding;delete d.dataset.r10Phase;delete d.dataset.r10Route;mode=target;update();(outbound&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
  function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('gemma-speciale','gvcs-gem-receipt'));dismiss('Raccogli');}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();gateResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.GravitaSalvage=Object.freeze({open,get opened(){return opened}});

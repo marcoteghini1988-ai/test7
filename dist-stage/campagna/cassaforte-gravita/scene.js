@@ -90,7 +90,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
 }
 
 function open({onClose,eco,onUpdate}={}){
- if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
+ if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches,rotorWatches;
  const packPreviewOnly=true;const originalPackPhase=st[1];
  const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPackPhase;write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
@@ -127,7 +127,19 @@ function open({onClose,eco,onUpdate}={}){
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();if(i===1&&!packPreviewOnly&&!showPreview())localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
  function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:2400)},reduced.matches?30:1200);}
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del volantino in bronzo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
+ function bind(s,i){const {key,seat,track}=s;
+  const clear=()=>{drag=null;for(const prop of ['--dx','--dy','--gv-key-sx','--gv-key-sy'])key.style.removeProperty(prop)};
+  key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();const k=key.getBoundingClientRect();drag={id:e.pointerId,x:k.left+k.width/2,y:k.top+k.height/2,w:k.width,h:k.height};key.setPointerCapture(e.pointerId)});
+  key.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return;
+   const r=track.getBoundingClientRect(),rx=r.left+r.width/2,ry=r.top+r.height/2,dist=Math.hypot(e.clientX-rx,e.clientY-ry);
+   const fitX=Math.min(1,r.width*.72/Math.max(1,drag.w)),fitY=Math.min(1,r.height*.72/Math.max(1,drag.h)),approach=Math.max(0,Math.min(1,(drag.w*2.7-dist)/(drag.w*2.15)));
+   key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px');
+   key.style.setProperty('--gv-key-sx',String(1+(fitX-1)*approach));key.style.setProperty('--gv-key-sy',String(1+(fitY-1)*approach));
+  });
+  key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=track.getBoundingClientRect();const hit=Math.abs(e.clientX-(r.left+r.width/2))<=Math.max(22,r.width*.65)&&Math.abs(e.clientY-(r.top+r.height/2))<=Math.max(22,r.height*.65);clear();if(hit)insert(i)});
+  key.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)clear()});
+  key.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)clear()});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del volantino in bronzo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -257,15 +269,26 @@ function open({onClose,eco,onUpdate}={}){
  }
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
- for(let i=0;i<4;i++){const el=n('div','cc-pane gv-pane'),frame=n('div','gv-frame'),photo=im('gv-photo',art('sala-'+(i+1))),door=im('gv-door',art('volantino-'+(i+1))),track=n('div','gv-door-track'),seat=b('gv-seat','Inserisci il frammento'),key=b('gv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('gv-cart','Apri il baule'),foil=b('gv-foil','Apri il pacchetto');
-  seat.append(n('span','gv-socket '+(i===1?'special':'common')),im('gv-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('gv-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));foil.append(im('gv-pack',packet()));
-  track.append(door);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+ for(let i=0;i<4;i++){const el=n('div','cc-pane gv-pane'),frame=n('div','gv-frame'),photo=im('gv-photo',art('sala-'+(i+1))),door=im('gv-r10-metal',art('rotore-r10')),track=n('div','gv-door-track'),seat=b('gv-seat','Inserisci il frammento'),key=b('gv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('gv-cart','Apri il baule'),foil=b('gv-foil','Apri il pacchetto');
+  /* R10: projected key-and-rotor */
+  const fragment=art((i===1?'frammento-speciale':'frammento-comune')+'-r10');
+  const plane=n('div','gv-r10-plane'),rotor=n('div','gv-r10-rotor'),recess=n('span','gv-r10-recess'),socket=n('span','gv-r10-socket');
+  socket.style.setProperty('--gv-r10-mask','url("'+fragment+'")');
+  recess.append(socket);
+  rotor.append(door,recess,im('gv-r10-installed',fragment));plane.append(rotor);
+  key.append(im('gv-gem',fragment));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));foil.append(im('gv-pack',packet()));
+  track.append(plane);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,track,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('gv-filters');filters.innerHTML=`<defs><filter id="gv-gravita-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
- function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();rotorWatches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close()};
  try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update()}}catch{}
- d.showModal();refresh();exit.focus({preventScroll:true});return true;
+ d.showModal();
+ // Measure the actual projected artwork on phones with varying browser chrome,
+ // rather than stretching an already elliptical texture while spinning it.
+ const register=()=>{for(const s of steps){const a=s.track.getBoundingClientRect();if(a.height>0&&a.width>0){const ratio=a.width/a.height;if(ratio>.3&&ratio<1.3)s.track.style.setProperty('--gv-r10-ratio',String(ratio))}}};
+ register();if(typeof ResizeObserver==='function'){rotorWatches=new ResizeObserver(register);for(const s of steps)rotorWatches.observe(s.track);}
+ refresh();exit.focus({preventScroll:true});return true;
 }
 window.GravitaLocks=Object.freeze({open});})();

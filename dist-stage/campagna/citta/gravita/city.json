@@ -840,119 +840,71 @@
     {
       "id": "landmark",
       "name": "Pendolo dei due cieli",
-      "description": "L’arco scavalca il ponte. La sfera indica la verticale del passaggio, anche quando dall’altra parte della gola si vedono i campanili capovolti.",
+      "description": "La sala del Pendolo sorge sul ponte, dentro il tempio di pietra e bronzo. Dall’ingresso si accede alla grande camera dei tre custodi e al contrappeso sospeso.",
       "x": 53.0055,
       "y": 83.491,
       "w": 42.623,
       "h": 15.7352,
-      "art": "art/landmark-rovina.webp",
-      "restoredArt": "art/landmark-ok.webp",
-      "interior": "art/landmark-vista-rovina.webp",
-      "restoredInterior": "art/landmark-vista-ok.webp",
+      "art": "art/pendolo-r10/landmark-r10-rovina.webp",
+      "restoredArt": "art/pendolo-r10/landmark-r10-ok.webp",
+      "interior": "../../pendolo-due-cieli/arte/sala-r10.webp",
+      "restoredInterior": "../../pendolo-due-cieli/arte/sala-r10.webp",
       "volume": {
         "w": 702,
         "h": 549,
         "states": {
-          "1": [
-            {
-              "src": "art/depth/landmark-piede-ruin.webp",
-              "x": 17,
-              "y": 494,
-              "w": 668,
-              "h": 49,
-              "z": 0,
-              "ground": true
-            },
-            {
-              "src": "art/depth/landmark-intradosso-1.webp",
-              "x": 28,
-              "y": 27,
-              "w": 646,
-              "h": 489,
-              "z": -0.77
-            },
-            {
-              "src": "art/depth/landmark-piloni-1.webp",
-              "x": 13,
-              "y": 255,
-              "w": 676,
-              "h": 278,
-              "z": -0.12
-            },
-            {
-              "src": "art/depth/landmark-volta-1.webp",
-              "x": 24,
-              "y": 13,
-              "w": 655,
-              "h": 272,
-              "z": 0.18
-            },
-            {
-              "src": "art/depth/landmark-guide-1.webp",
-              "x": 23,
-              "y": 107,
-              "w": 657,
-              "h": 423,
-              "z": 0.48
-            },
-            {
-              "src": "art/depth/landmark-sospensione-1.webp",
-              "x": 291,
-              "y": 34,
-              "w": 120,
-              "h": 251,
-              "z": 0.76
-            }
-          ],
           "ruin": [
             {
-              "src": "art/depth/landmark-piede-ruin.webp",
-              "x": 17,
-              "y": 494,
-              "w": 668,
-              "h": 49,
+              "src": "art/pendolo-r10/landmark-r10-rovina-piede.webp",
+              "x": 0,
+              "y": 490,
+              "w": 702,
+              "h": 59,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/depth/landmark-intradosso-ruin.webp",
-              "x": 28,
-              "y": 27,
-              "w": 646,
-              "h": 489,
-              "z": -0.77
+              "src": "art/pendolo-r10/landmark-r10-rovina-corpo.webp",
+              "x": 0,
+              "y": 185,
+              "w": 702,
+              "h": 310,
+              "z": 0.08
             },
             {
-              "src": "art/depth/landmark-piloni-ruin.webp",
-              "x": 13,
-              "y": 255,
-              "w": 676,
-              "h": 278,
-              "z": -0.12
+              "src": "art/pendolo-r10/landmark-r10-rovina-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 702,
+              "h": 190,
+              "z": -0.18
+            }
+          ],
+          "1": [
+            {
+              "src": "art/pendolo-r10/landmark-r10-ok-piede.webp",
+              "x": 0,
+              "y": 490,
+              "w": 702,
+              "h": 59,
+              "z": 0,
+              "ground": true
             },
             {
-              "src": "art/depth/landmark-volta-ruin.webp",
-              "x": 51,
-              "y": 35,
-              "w": 601,
-              "h": 250,
-              "z": 0.18
+              "src": "art/pendolo-r10/landmark-r10-ok-corpo.webp",
+              "x": 0,
+              "y": 185,
+              "w": 702,
+              "h": 310,
+              "z": 0.08
             },
             {
-              "src": "art/depth/landmark-guide-ruin.webp",
-              "x": 25,
-              "y": 183,
-              "w": 658,
-              "h": 353,
-              "z": 0.48
-            },
-            {
-              "src": "art/depth/landmark-sospensione-ruin.webp",
-              "x": 290,
-              "y": 34,
-              "w": 121,
-              "h": 268,
-              "z": 0.76
+              "src": "art/pendolo-r10/landmark-r10-ok-tetto.webp",
+              "x": 0,
+              "y": 0,
+              "w": 702,
+              "h": 190,
+              "z": -0.18
             }
           ]
         }

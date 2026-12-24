@@ -71,3 +71,41 @@ dialog.pendolo-scene button.pendolo-btn,dialog.ombra-custode .oc-action,dialog.o
 .pendolo-altare-gemma{filter:drop-shadow(0 3px 4px #000)}
 .pendolo-altare{top:55.5%;left:85%;width:19%;height:13%;transform:translate(-50%,-50%)}
 .pendolo-altare-gemma{object-position:center bottom}
+
+/* Pendolo R10: a closed observatory, permanent residents and real suspended capsule. */
+.pendolo-r10 .pendolo-world{background:#242534 url(arte/sala-r10.webp) center/cover no-repeat}
+.pendolo-r10 .pendolo-world::before{content:'';position:absolute;inset:0;background:#17142161;backdrop-filter:blur(8px)}
+.pendolo-r10 .pendolo-canvas{width:56.25vh;height:100%;overflow:hidden;--capsule-y:28.2%;--rod-length:.9%;}
+.pendolo-r10[data-fase="descending"] .pendolo-canvas,.pendolo-r10[data-fase="opening"] .pendolo-canvas,.pendolo-r10[data-fase="open"] .pendolo-canvas{--capsule-y:43.9%;--rod-length:16.5%;}
+.pendolo-r10[data-fase="opening"] .pendolo-canvas,.pendolo-r10[data-fase="open"] .pendolo-canvas{--rod-length:5.5%;}
+.pendolo-r10 .pendolo-fondo{z-index:0}
+.pendolo-r10 .pendolo-rod{position:absolute;z-index:1;top:28.35%;height:var(--rod-length);width:1.75%;background:url(arte/rod-r10.webp) center top/100% auto repeat-y;transition:height 1.8s cubic-bezier(.39,.02,.25,1);box-shadow:1px 0 2px #0f0b09;border-right:1px solid #cfa86aa0;pointer-events:none;}
+.pendolo-r10 .pendolo-rod-left{left:45.8%}.pendolo-r10 .pendolo-rod-right{left:53.05%}
+.pendolo-r10 .pendolo-capsule{position:absolute;z-index:2;left:36%;width:28%;height:15.7%;top:var(--capsule-y);transition:top 1.8s cubic-bezier(.39,.02,.25,1);isolation:isolate}
+.pendolo-r10 .pendolo-shell{position:absolute;z-index:4;inset:0;display:block;background:url(arte/sphere-r10.webp) center/100% 100% no-repeat;pointer-events:none}
+.pendolo-r10 .pendolo-shell-upper{clip-path:inset(0 0 48.5% 0);transition:transform 1.35s cubic-bezier(.42,.05,.22,1);}
+.pendolo-r10 .pendolo-shell-lower{clip-path:inset(48.5% 0 0 0);z-index:4;}
+.pendolo-r10[data-fase="opening"] .pendolo-shell-upper,.pendolo-r10[data-fase="open"] .pendolo-shell-upper{transform:translateY(-70%)}
+.pendolo-r10 .pendolo-capsule .pendolo-altare{z-index:3;left:19%;top:-19%;width:62%;height:78%;transform:none;display:block;cursor:pointer;clip-path:inset(100% 0 0);transition:clip-path 1.35s cubic-bezier(.42,.05,.22,1);}
+.pendolo-r10[data-fase="opening"] .pendolo-capsule .pendolo-altare,.pendolo-r10[data-fase="open"] .pendolo-capsule .pendolo-altare{clip-path:inset(0)}
+.pendolo-r10 .pendolo-capsule .pendolo-altare-gemma{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #000a)}
+.pendolo-r10 .pendolo-capsule .pendolo-altare:disabled{pointer-events:none}
+.pendolo-r10 .pendolo-custode{position:absolute;z-index:3;transform:translateX(-50%);transform-origin:center bottom;filter:none;opacity:1;pointer-events:auto;touch-action:manipulation;}
+.pendolo-r10 .pendolo-custode[data-i="0"]{left:23%;top:56%;height:21%;width:20%;}
+.pendolo-r10 .pendolo-custode[data-i="1"]{left:50%;top:64%;height:23%;width:21%;}
+.pendolo-r10 .pendolo-custode[data-i="2"]{left:77%;top:56%;height:21%;width:20%;}
+.pendolo-r10 .pendolo-custode::before{content:'';position:absolute;inset:auto 18% 0 18%;height:3.3%;border-radius:50%;background:#0007;filter:blur(3px)}
+.pendolo-r10 .pendolo-custode .pendolo-figura{position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none}
+.pendolo-r10 .pendolo-custode[data-vinto="true"]{cursor:default}
+.pendolo-r10 .pendolo-custode:disabled{opacity:1!important;filter:none!important;cursor:default}
+.pendolo-r10 .pendolo-custode:focus-visible,.pendolo-r10 .pendolo-altare:focus-visible{outline:2px solid #e8c67b;outline-offset:3px;border-radius:10px}
+.pendolo-r10 .pendolo-replay{position:absolute;left:50%;bottom:max(4%,env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);z-index:8;white-space:nowrap;touch-action:manipulation}
+@media (max-aspect-ratio: 45/100){.pendolo-r10 .pendolo-canvas{width:54vh}.pendolo-r10 .pendolo-custode[data-i="0"]{left:25%}.pendolo-r10 .pendolo-custode[data-i="2"]{left:75%}}
+
+/* Both physical rewards stay inside the split counterweight, not in an unrelated popup. */
+.pendolo-r10 .pendolo-capsule .pendolo-altare{display:flex;align-items:flex-end;justify-content:center;gap:0;}
+.pendolo-r10 .pendolo-capsule .pendolo-altare-gemma{width:72%;height:100%;object-fit:contain;object-position:center bottom;}
+.pendolo-r10 .pendolo-capsule .pendolo-altare-indizio{width:28%;height:72%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #000a);}
+.pendolo-r10 .pendolo-reward-art{display:flex;align-items:center;justify-content:center;gap:8px;}
+.pendolo-r10 .pendolo-reward-art .pendolo-reperto{width:52%;height:clamp(85px,15vh,140px);object-fit:contain;background:none;}
+.pendolo-r10 .pendolo-reward-art .pendolo-indizio{width:35%;height:clamp(60px,12vh,110px);object-fit:contain;}

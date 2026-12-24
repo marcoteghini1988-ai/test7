@@ -15,7 +15,7 @@ const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decodi
 const saved=()=>{try{const n=JSON.parse(localStorage.getItem(KEY))?.cleared;return Number.isInteger(n)&&n>=0&&n<=3?n:0;}catch{return 0;}};
 const save=cleared=>{try{localStorage.setItem(KEY,JSON.stringify({cleared}));}catch{}};
 const durations=[2200,6200,7600];
-const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','hall-clean-2','hall-clean-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','blocco','contenitore-chiuso','contenitore-aperto']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','hall-clean-2','hall-clean-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
 let opened=false;
 function effects(){
  let ctx;const active=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true'&&!document.hidden;}catch{return false;}};
@@ -40,33 +40,40 @@ function effects(){
 /* Terminale R8: one physical centre for the trolley, magnet and cargo.
    Perspective contact lies on the centre of the visible top surface,
    not the back edge of the load's bounding rectangle. */
+/* Terminale R10: a shared calibrated horizontal plane for the metal, cargo
+   and lifting magnet. The source rasters remain photographic: depth changes
+   their projection, not the pose of the grab point. */
+const TERM_VP={x:294,y:474};
+function termPlane(a,ground=false){
+ const fy=(ground?a.ground:a.pb)-(ground?0:a.face),{x,y}=TERM_VP,r=a.depth, k=2*r/(1+r), cx=x+(a.x-x)/k;
+ return {frontX:cx,frontY:fy,backX:x+(cx-x)*r,backY:y+(fy-y)*r,
+  centerX:a.x, centerY:y+(fy-y)*k,backW:a.w*r,frontW:a.w,k};
+}
 function termMotionR7(room,t,side=1){
  const clamp=n=>Math.max(0,Math.min(1,n)), q=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10)}, mix=(a,b,u)=>a+(b-a)*q(u), u=(a,b)=>clamp((t-a)/(b-a));
  t=clamp(t);
  const block=room===1, center=294, source=block?center:(side<0?-112:697), target=block?440:center;
- const ground=block?713:718, w=block?208:175,bh=block?224:147, roof=block?36:24;
- const lift=block?86:135, contact=ground-bh+roof, magnetHome=block?365:370;
- let x=source,px=source,pb=ground,mag=magnetHome,attached=false;
- // Room 3: the fixed bridge is visible before victory. The trolley,
- // magnet and chest enter together from an off-screen lateral service bay.
- // The chest is already suspended and firmly attached when it enters.
+ // Larger block; both cargo tops stay below the room's horizon while
+ // carried. Their plane still foreshortens realistically during hoisting.
+ const ground=block?750:735,w=block?208:175,face=block?160:99,depth=block?.76:.75,lift=block?93:135,magnetHome=block?365:370;
+ let a={x:source,pb:ground,ground,w,face,depth,mag:magnetHome,attached:false};
+ const contact=()=>termPlane(a).centerY;
+ const finish=()=>Object.assign(a,{mx:a.x,px:termPlane(a).frontX,contact:contact()});
  if(!block){
-  if(t<.62){attached=true;x=px=mix(source,target,u(0,.62));pb=ground-lift;mag=pb-bh+roof;}
-  else if(t<.84){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.62,.84));mag=pb-bh+roof;}
-  else if(t<.90){x=px=target;mag=contact;}
-  else{x=px=target;mag=mix(contact,magnetHome,u(.90,1));}
-  return{x,px,pb,mag,mx:x,ground,w,bh,roof,attached};
+  if(t<.62){a.attached=true;a.x=mix(source,target,u(0,.62));a.pb=ground-lift;a.mag=contact();}
+  else if(t<.84){a.attached=true;a.x=target;a.pb=mix(ground-lift,ground,u(.62,.84));a.mag=contact();}
+  else if(t<.90){a.x=target;a.mag=contact();}
+  else{a.x=target;a.mag=mix(contact(),magnetHome,u(.90,1));}
+  return finish();
  }
- // Room 2: the hoist descends vertically, engages the actual top face and then
- // transports the load rigidly, with no gap or sideways slip.
- if(t<.21){mag=mix(magnetHome,contact,u(0,.21));}
- else if(t<.26){mag=contact;}
- else if(t<.45){attached=true;pb=mix(ground,ground-lift,u(.26,.45));mag=pb-bh+roof;}
- else if(t<.71){attached=true;x=px=mix(source,target,u(.45,.71));pb=ground-lift;mag=pb-bh+roof;}
- else if(t<.86){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.71,.86));mag=pb-bh+roof;}
- else if(t<.91){x=px=target;mag=contact;}
- else{x=px=target;mag=mix(contact,magnetHome,u(.91,1));}
- return{x,px,pb,mag,mx:x,ground,w,bh,roof,attached};
+ if(t<.21){a.mag=mix(magnetHome,contact(),u(0,.21));}
+ else if(t<.26){a.mag=contact();}
+ else if(t<.45){a.attached=true;a.pb=mix(ground,ground-lift,u(.26,.45));a.mag=contact();}
+ else if(t<.71){a.attached=true;a.x=mix(source,target,u(.45,.71));a.pb=ground-lift;a.mag=contact();}
+ else if(t<.86){a.attached=true;a.x=target;a.pb=mix(ground-lift,ground,u(.71,.86));a.mag=contact();}
+ else if(t<.91){a.x=target;a.mag=contact();}
+ else{a.x=target;a.mag=mix(contact(),magnetHome,u(.91,1));}
+ return finish();
 }
 
 function TerminaleRigR2(scene){
@@ -74,20 +81,73 @@ function TerminaleRigR2(scene){
  let images={},ready=false,raf=0,last=null,seq='',start=0,dead=false;
  const side=(()=>{try{const key='eclissi.collaudo.metallo.rig.side';const side=localStorage.getItem(key)==='right'?-1:1;localStorage.setItem(key,side===1?'right':'left');return side}catch{return 1}})();
  function cleanAlpha(i){const t=document.createElement('canvas');t.width=i.naturalWidth;t.height=i.naturalHeight;const a=t.getContext('2d');a.drawImage(i,0,0);try{const d=a.getImageData(0,0,t.width,t.height);for(let n=3;n<d.data.length;n+=4){const x=d.data[n];d.data[n]=x<68?0:x>240?255:Math.round((x-68)*255/172)}a.putImageData(d,0,0)}catch{}return t;}
- const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','magnete','blocco','contenitore-chiuso','contenitore-aperto'];
+ const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto'];
  const loaded=Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')||n.startsWith('hall-clean-')?i:cleanAlpha(i)})).then(()=>{ready=!!g;if(!dead&&last)update(...last);return ready}).catch(()=>false);
  const clamp=x=>Math.min(1,Math.max(0,x));
  // The mask follows the actual trolley silhouette on the original room art;
  // the newly authored background already has an uninterrupted fixed girder.
  const outline=[[218,178],[219,164],[222,164],[222,147],[229,143],[242,141],[257,141],[263,150],[275,148],[318,148],[327,142],[345,142],[353,151],[363,158],[368,167],[370,205],[363,216],[352,224],[351,248],[341,264],[326,269],[254,269],[237,258],[232,225],[220,212]];
  function carriage(room,x){const offset=room===2?7:0,dx=x-294-offset;const original=images['sala-'+(room+1)];g.save();g.beginPath();outline.forEach(([px,py],i)=>{const xx=px+offset+dx;i?g.lineTo(xx,py):g.moveTo(xx,py)});g.closePath();g.clip();g.drawImage(original,dx,0,585,885);g.restore();}
- function shadow(a){const raised=Math.max(0,a.ground-a.pb)/140;g.save();g.globalAlpha=.52-.32*clamp(raised);g.filter='blur('+(5+8*clamp(raised))+'px)';g.fillStyle='#140d08';g.beginPath();g.ellipse(a.px,a.ground-1,a.w*(.39+.10*clamp(raised)),7+4*clamp(raised),0,0,Math.PI*2);g.fill();g.restore();}
+ // R10 projection of the original photographic metal surfaces. The room's
+ // horizontal vanishing point is used for the load's front, top and sides.
+ function shadow(a){const p=termPlane(a,true),raised=Math.max(0,a.ground-a.pb)/140;g.save();g.globalAlpha=.48-.23*clamp(raised);g.filter='blur('+(4+7*clamp(raised))+'px)';g.fillStyle='#140d08';g.beginPath();g.ellipse(p.centerX,p.centerY,a.w*(.39+.10*clamp(raised)),Math.max(5,(p.frontY-p.backY)*.38),0,0,Math.PI*2);g.fill();g.restore();}
  function chain(m,x,y,xx,yy){const dy=yy-y;if(dy<=1)return;const dx=xx-x,L=Math.hypot(dx,dy);g.save();g.translate(x,y);g.rotate(-Math.atan2(dx,dy));for(let along=0;along<L;along+=19){const h=Math.min(19,L-along);g.drawImage(m,140,0,43,82*(h/19),-7,along,14,h+0.5)}g.restore();}
- function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t,side),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];const h=open&&room===2?a.w*load.height/load.width:a.bh;
-  shadow(a);g.drawImage(load,a.px-a.w/2,a.pb-h,a.w,h);
-  const m=images.magnete,mw=m.width,mh=m.height,discW=126,discH=discW*(mh-100)/mw,top=a.mag-discH;
-  chain(m,a.x,265,a.mx,top+2);g.save();g.shadowColor='#08050499';g.shadowBlur=2;g.shadowOffsetY=1;g.drawImage(m,0,100,mw,mh-100,a.mx-discW/2,top,discW,discH);g.restore();carriage(room,a.x);
+ // Texture on a visible side; slices keep the source metal texture intact
+ // while the far edge follows the same vanishing point as the roof.
+ function sideSurface(load,room,a,p){
+  const left=a.x>TERM_VP.x,s=left?-1:1,fx=p.frontX+s*p.frontW/2,bx=p.backX+s*p.backW/2;
+  if((left?fx-bx:bx-fx)<1)return;
+  const tx=room===1?101:28,ty=room===1?160:165,tw=room===1?188:124,th=room===1?260:142;
+  const slices=Math.max(2,Math.ceil(Math.abs(fx-bx))),far=a.depth;
+  for(let i=0;i<slices;i++){
+   const v=i/slices,v2=(i+1)/slices,d1=far+(1-far)*v,d2=far+(1-far)*v2;
+   const x1=bx+(fx-bx)*v,x2=bx+(fx-bx)*v2,top=TERM_VP.y+(p.frontY-TERM_VP.y)*d1,bot=TERM_VP.y+(a.pb-TERM_VP.y)*d1;
+   const top2=TERM_VP.y+(p.frontY-TERM_VP.y)*d2,bot2=TERM_VP.y+(a.pb-TERM_VP.y)*d2;
+   g.save();g.beginPath();g.moveTo(x1,top);g.lineTo(x2,top2);g.lineTo(x2,bot2);g.lineTo(x1,bot);g.closePath();g.clip();
+   g.drawImage(load,tx+tw*v,ty,Math.max(1,tw/slices),th,Math.min(x1,x2)-.5,Math.min(top,top2)-.5,Math.abs(x2-x1)+1,Math.max(bot,bot2)-Math.min(top,top2)+1);
+   g.fillStyle=left?'#15100b50':'#15100b66';g.fillRect(Math.min(x1,x2)-1,Math.min(top,top2)-1,Math.abs(x2-x1)+2,Math.max(bot,bot2)-Math.min(top,top2)+2);g.restore();
+  }
  }
+ function drawLoad(load,room,a,open){
+  const p=termPlane(a);
+  if(open&&room===2){const h=a.w*load.height/load.width;g.drawImage(load,p.frontX-a.w/2,a.pb-h,a.w,h);return;}
+  const split=room===1?118:107,originalBack=room===1?.73:.78;
+  sideSurface(load,room,a,p);
+  // Project each row of the painted trapezoid onto the matched plane.
+  // No solid-color top: bolts, patina and corner relief remain authored.
+  const span=p.frontY-p.backY;
+  for(let sy=0;sy<split;sy+=2){
+   const h=Math.min(2,split-sy),v=sy/split,v2=(sy+h)/split,d=a.depth+(1-a.depth)*v;
+   const srcD=originalBack+(1-originalBack)*v,cx=TERM_VP.x+(p.frontX-TERM_VP.x)*d;
+   const width=a.w*d/srcD,y=p.backY+span*v;
+   g.drawImage(load,0,sy,load.width,h,cx-width/2,y,width,Math.max(.5,span*(v2-v)+.5));
+  }
+  g.drawImage(load,0,split,load.width,load.height-split,p.frontX-a.w/2,p.frontY,a.w,a.face);
+ }
+ // Two authored views of the same horizontal lifting disk. When the disk
+ // is below eye level (all attached poses), only the upper view is visible.
+ // As it rises across the horizon after release, its underside appears.
+ function paintMagnet(room,a){
+  const old=images.magnete,upper=images['magnete-vista-superiore-r10'];
+  const w=room===1?120:112,delta=a.mag-TERM_VP.y,ratio=w/(2*500),near=a.mag+delta*ratio/(1-ratio),far=a.mag-delta*ratio/(1+ratio);
+  let blend=clamp((delta+8)/16);blend=blend*blend*(3-2*blend);
+  const upperBottom=delta>=0?near:a.mag,lowerBottom=delta<=0?far:a.mag;
+  // The upper plate becomes thinner when the magnet rises towards eye level;
+  // only the authored disk-face section changes height, not the chain or ring.
+  const scale=w/upper.width,y1=124,y2=242,plate=Math.max(1.3,Math.min((y2-y1)*scale,Math.max(0,delta-18)*.215));
+  const h1=y1*scale,h3=(upper.height-y2)*scale,upTop=upperBottom-(h1+plate+h3);
+  const lowH=w*(old.height-100)/old.width,lowTop=lowerBottom-lowH;
+  const top=(1-blend)*lowTop+blend*upTop;
+  chain(old,a.x,265,a.mx,top+3);
+  g.save();g.shadowColor='#08050499';g.shadowBlur=1.5;g.shadowOffsetY=1;
+  if(blend<1){g.globalAlpha=1-blend;g.drawImage(old,0,100,old.width,old.height-100,a.mx-w/2,lowTop,w,lowH);}
+  if(blend>0){g.globalAlpha=blend;const x=a.mx-w/2;g.drawImage(upper,0,0,upper.width,y1,x,upTop,w,h1+.2);g.drawImage(upper,0,y1,upper.width,y2-y1,x,upTop+h1,w,plate+.25);g.drawImage(upper,0,y2,upper.width,upper.height-y2,x,upTop+h1+plate,w,h3);}
+  g.restore();
+ }
+ function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t,side),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];
+  shadow(a);drawLoad(load,room,a,open);paintMagnet(room,a);carriage(room,a.x);
+ }
+
  function update(room,action,open,duration){last=[room,action,open,duration];if(room===0||!ready||dead){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;start=performance.now();cancelAnimationFrame(raf)}
   if(action==='moving'&&!reduce.matches){const tick=now=>{let t=clamp((now-start)/duration);paint(room,t,open);if(t<1&&!dead)raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);paint(room,clamp((performance.now()-start)/duration),open);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open)}return true;
  }

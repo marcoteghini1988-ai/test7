@@ -82,3 +82,15 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 
 /* R9 local replay */
 .wind-landmark .wl-replay.jade-key{appearance:none;box-sizing:border-box;cursor:pointer;background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;min-height:44px;position:absolute;z-index:8;left:50%;bottom:max(10%,calc(env(safe-area-inset-bottom) + 66px));transform:translateX(-50%);white-space:nowrap;touch-action:manipulation}.wind-landmark .wl-replay.jade-key:active{transform:translate(-50%,3px)}.wind-landmark .wl-replay.jade-key:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}.wind-landmark .wl-replay[hidden]{display:none!important}
+
+/* R10 resident guardians */
+/* Feet register on the curved stone floor under their own suspended harp. */
+.wind-landmark .wl-actor.wl-resident{appearance:none;box-sizing:border-box;position:absolute;left:var(--stand-x);bottom:var(--stand-bottom);height:var(--stand-height);width:auto;min-width:44px;aspect-ratio:1/2;transform:translateX(-50%);transform-origin:50% 100%;z-index:4;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:none!important;opacity:1!important;pointer-events:auto;cursor:pointer;touch-action:manipulation;overflow:visible}
+.wind-landmark .wl-resident[data-i="0"]{--stand-x:28%;--stand-bottom:28%;--stand-height:17%}
+.wind-landmark .wl-resident[data-i="1"]{--stand-x:50%;--stand-bottom:32%;--stand-height:13.5%}
+.wind-landmark .wl-resident[data-i="2"]{--stand-x:72%;--stand-bottom:29%;--stand-height:17%}
+.wind-landmark .wl-resident .wl-body{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:none;z-index:1}
+.wind-landmark .wl-resident::before{content:'';position:absolute;left:18%;right:18%;bottom:.3%;height:4%;border-radius:50%;background:#1023218c;filter:blur(4px);pointer-events:none;z-index:0}
+.wind-landmark .wl-resident:disabled{opacity:1!important;cursor:default}
+.wind-landmark .wl-resident:focus-visible{outline:2px solid #fff3c7;outline-offset:3px;border-radius:12px}
+.wind-landmark .wl-altar[data-r8-wind-delivery]{z-index:5}

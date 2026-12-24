@@ -268,3 +268,10 @@
 .lsc-chest[data-chest="0"] .r9-chest-art{left:-5.47945205479452%;top:-63.06306306306306%;width:110.95890410958904%;height:164.86486486486487%;}
 .lsc-chest[data-chest="1"] .r9-chest-art{left:-5.673758865248227%;top:-56.75675675675676%;width:111.34751773049645%;height:158.55855855855856%;}
 .lsc-chest[data-chest="2"] .r9-chest-art{left:-5.369127516778524%;top:-64.86486486486487%;width:110.73825503355705%;height:166.66666666666666%;}
+/* R10 floor hatch: full-height well on the unobstructed foreground. */
+.lsc-room .lsc-hatch .r8-hatch-art{left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:1;}
+.lsc-room .lsc-hatch .lsc-mounted-lock{left:50%!important;top:78%!important;width:11%!important;min-width:28px;transform:translate(-50%,-50%) rotate(-5deg) scaleY(.85)!important;}
+.lsc-room .lsc-hatch[data-state=open] .lsc-mounted-lock{display:none!important}
+.lsc-room .lsc-hatch .lsc-hatch-mark{top:auto!important;}
+.lsc-room[data-r10-ready='true'] .lsc-footer{top:max(96px,calc(env(safe-area-inset-top) + 71px));bottom:auto!important;z-index:4;width:auto;gap:3px}
+.lsc-room[data-r10-ready='true'] .lsc-reset{min-height:32px;padding:4px 11px;font-size:12px;}

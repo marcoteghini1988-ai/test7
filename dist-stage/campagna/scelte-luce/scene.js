@@ -222,12 +222,136 @@ const EclissiTravelR7=(()=>{
    requestAnimationFrame(tick);
   });
  }
- return Object.freeze({stairs,cable,img,clipNear,buildStairs,renderStairs});
+ // R10. A photographed shaft, with two independently authored directions.
+ // Every move uses the actual mouth/landing in image coordinates. The
+ // perspective flight is image-based depth projection: near rails, walls
+ // and treads move faster than the far opening. No geometric dummy corridor.
+ function r10fit(host,im,city,upper,W,H){
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+  if(upper){
+   const ratio=Math.max(W/1024,H/1536);
+   return {x:(W-1024*ratio)/2,y:H-1536*ratio,w:1024*ratio,h:1536*ratio};
+  }
+  const sc=Math.max(W/iw,H/ih),w=iw*sc,h=ih*sc,crop=Math.max(0,(w-W)/2);
+  const stair=city==='fulmine'?.18:.20;
+  return{x:W/2+Math.min(crop,Math.max(0,W*.13-(w*stair-crop)))-w/2,y:(H-h)/2,w,h};
+ }
+ const r10point=(r,[x,y])=>[r.x+x*r.w,r.y+y*r.h];
+ function r10drawFit(ctx,im,W,H,r){ctx.drawImage(im,r.x,r.y,r.w,r.h);}
+ function r10bounds(poly){
+  const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);return{l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};
+ }
+ function r10focus(fit,poly,W,H,p,overscan=2.3){
+  // First turn the camera to the visible threshold, THEN advance. Keeping
+  // gaze separate from magnification avoids zooming across the chest lids.
+  const box=r10bounds(poly),cx=(box.l+box.r)/2,cy=(box.t+box.b)/2,
+    goal=Math.max(1.05,overscan*W/((box.r-box.l)*fit.w),overscan*H/((box.b-box.t)*fit.h));
+  const z=Math.pow(goal,smooth(p)),w=fit.w*z,h=fit.h*z;
+  const ax=smooth(clamp(p/.44)),baseCx=(W/2-fit.x)/fit.w,baseCy=(H/2-fit.y)/fit.h;
+  let x=W/2-ease(baseCx,cx,ax)*w,y=H/2-ease(baseCy,cy,ax)*h;
+  if(w>=W)x=clamp(x,W-w,0);if(h>=H)y=clamp(y,H-h,0);
+  return{x,y,w,h};
+ }
+ function r10path(ctx,polygon){ctx.beginPath();polygon.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();}
+ function r10flightFit(im,W,H){
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(W/iw,H/ih);
+  return{x:(W-iw*s)/2,y:(H-ih*s)/2,w:iw*s,h:ih*s};
+ }
+ function r10mesh(ctx,im,W,H,move,vanish,up){
+  const fit=r10flightFit(im,W,H),v=r10point(fit,vanish),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+  r10drawFit(ctx,im,W,H,fit);
+  // Approximate photo depth by the actual scene's vanishing point: the
+  // central doorway stays distant while close stair nosing and railings pass
+  // the viewer. Small, linear forward displacement plus a modest eye bob.
+  const prog=smooth(move),travel=.74*prog,bob=.004*H*Math.sin(move*Math.PI*16)*Math.sin(Math.PI*move);
+  function project([u,vv]){
+   const vertical=vv>=vanish[1]?(vv-vanish[1])/(1-vanish[1]):(vanish[1]-vv)/vanish[1];
+   const horizontal=Math.abs(u-vanish[0])/Math.max(vanish[0],1-vanish[0]);
+   // The distant room and its doorframe are one rigid photographic plane.
+   const threshold=up?vanish[1]+.14:.66,near=clamp((vv-threshold)/(1-threshold)),depth=1.38+5.0*(1-near)**1.55,
+     k=depth/(depth-travel),a=fit.x+u*fit.w,b=fit.y+vv*fit.h;
+   return {u,v:vv,sx:v[0]+(a-v[0])*k,sy:v[1]+(b-v[1])*k+bob+(up?.024:-.018)*H*prog};
+  }
+  if(move>0.001){
+   const texture={im,x:0,y:0,w:iw,h:ih},cols=1,rows=28;
+   const grid=Array.from({length:rows+1},(_,j)=>Array.from({length:cols+1},(_,i)=>project([i/cols,j/rows])));
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const a=grid[j][i],b=grid[j][i+1],c=grid[j+1][i+1],d=grid[j+1][i];
+    affine(ctx,texture,a,b,c);affine(ctx,texture,a,c,d);
+   }
+  }
+  return p=>{const a=project(p);return [a.sx,a.sy]};
+ }
+ function r10mixRect(a,b,q){return{x:ease(a.x,b.x,q),y:ease(a.y,b.y,q),w:ease(a.w,b.w,q),h:ease(a.h,b.h,q)};}
+ function r10arrival(fit,W,H,up){
+  // Return to the upper room at eye level, seeing the actual open chests
+  // straight ahead and the hatch rim below. For descent settle from the
+  // left stair landing, not a crop zooming into the pedestal.
+  const z=up?1.18:1.04,w=fit.w*z,h=fit.h*z;
+  const cx=up?.50:clamp((W/2-fit.x)/fit.w-.025,.25,.72),cy=up?.42:clamp((H/2-fit.y)/fit.h+.012,.25,.72);
+  return{x:clamp(W/2-w*cx,W-w,0),y:clamp(H/2-h*cy,H-h,0),w,h};
+ }
+ function r10enter(ctx,start,startFit,poly,flight,flightFit,W,H,q){
+  const r=r10focus(startFit,poly,W,H,q,2.4);
+  r10drawFit(ctx,start,W,H,r);
+  if(q>.58){
+   ctx.save();r10path(ctx,poly.map(p=>r10point(r,p)));ctx.clip();
+   ctx.globalAlpha=smooth((q-.58)/.13);r10drawFit(ctx,flight,W,H,flightFit);ctx.restore();
+  }
+ }
+ function r10exit(ctx,offCtx,off,flight,W,H,q,vanish,portal,end,endRect,up){
+  // First project the same flight's final camera, then move toward its
+  // true aperture. Mask the destination INSIDE the architecture until the
+  // opening crosses the whole screen. Frame and rails stay in front.
+  offCtx.setTransform(1,0,0,1,0,0);offCtx.globalAlpha=1;
+  const project=r10mesh(offCtx,flight,W,H,1,vanish,up),poly=portal.map(project).map(([x,y])=>[x/W,y/H]);
+  const fit={x:0,y:0,w:W,h:H},r=r10focus(fit,poly,W,H,q,2.5);
+  r10drawFit(ctx,off,W,H,r);
+  if(q>.46){
+   ctx.save();r10path(ctx,poly.map(p=>r10point(r,p)));ctx.clip();ctx.globalAlpha=smooth((q-.46)/.12);
+   r10drawFit(ctx,end,W,H,endRect);ctx.restore();
+  }
+ }
+ async function stairs10({host,upper,lower,style,city,mouth,flight:preloaded,up=false,valid=()=>host.isConnected,onFinish,duration=6300}){
+  if(reduced()){if(valid())onFinish?.();return true;}
+  const flight=preloaded||img(new URL(city+'-'+(up?'up':'down')+'-stairs-r10.webp',base).href);
+  await ready([upper,lower,flight]);if(!valid())return false;
+  if(![upper,lower,flight].every(im=>im?.naturalWidth)){if(valid())onFinish?.();return true;}
+  const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
+  const off=document.createElement('canvas'),oc=off.getContext('2d',{alpha:false});
+  const hatch=mouth.map(([x,y])=>[x/1024,y/1536]);
+  const stair=city==='fulmine'?[[.015,.15],[.385,.145],[.337,.44],[.245,.72],[.015,.73]]:[[.005,.10],[.27,.10],[.29,.50],[.25,.66],[0,.66]];
+  const entrance=up?stair:hatch;
+  const portal=up?(city==='fulmine'?[[.23,.205],[.77,.205],[.68,.478],[.32,.478]]:[[.166,.149],[.833,.149],[.710,.421],[.284,.421]]):
+   (city==='fulmine'?[[.285,.375],[.334,.305],[.50,.287],[.680,.305],[.703,.375],[.703,.664],[.287,.664]]:[[.273,.236],[.728,.236],[.728,.655],[.273,.655]]);
+  const vanish=up?[.50,city==='fulmine'?.36:.29]:[.50,.49];
+  let startTime=null;
+  return new Promise(resolve=>{
+   function complete(ok){delete host.dataset.journeyProgress;delete host.dataset.r10Route;view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
+   function tick(now){
+    if(!valid()){complete(false);return;}if(startTime===null)startTime=now;
+    const t=clamp((now-startTime)/duration),[W,H]=view.size();
+    if(off.width!==W||off.height!==H){off.width=W;off.height=H;}
+    const uf=r10fit(host,upper,city,true,W,H),lf=r10fit(host,lower,city,false,W,H),
+      a=up?lower:upper,b=up?upper:lower,af=up?lf:uf,bf=up?uf:lf,
+      ff=r10flightFit(flight,W,H),ar=r10arrival(bf,W,H,up);
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle=style==='light'?'#9b7954':'#171b1c';ctx.fillRect(0,0,W,H);
+    if(t<.30){r10enter(ctx,a,af,entrance,flight,ff,W,H,t/.30);host.dataset.r10Route=up?'approach-stairs':'hatch';}
+    else if(t<.72){r10mesh(ctx,flight,W,H,(t-.30)/.42,vanish,up);host.dataset.r10Route=up?'ascending-flight':'descending-flight';}
+    else if(t<.91&&oc){r10exit(ctx,oc,off,flight,W,H,(t-.72)/.19,vanish,portal,b,ar,up);host.dataset.r10Route=up?'emerge-hatch':'lower-door';}
+    else {r10drawFit(ctx,b,W,H,r10mixRect(ar,bf,smooth((t-.91)/.09)));host.dataset.r10Route=up?'upper-floor':'lower-floor';}
+    host.dataset.journeyProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else complete(true);
+   }
+   requestAnimationFrame(tick);
+  });
+ }
+
+ return Object.freeze({stairs,stairs10,cable,img,clipNear,buildStairs,renderStairs});
 })();
 
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
-const source=new URL('stanza.webp',base).href, demoKey='eclissi.collaudo.luce.decisioni.amici.v1';
+const source=new URL('luce-room-base-r10.webp',base).href, demoKey='eclissi.collaudo.luce.decisioni.amici.v1';
 const paint=new Image();paint.decoding='async';paint.src=source;
 let dialog=null,opening=false;
 const positions=[[209,725,146,111],[450,725,141,111],[688,725,149,111]];
@@ -286,15 +410,16 @@ async function open({onClose,onError}={}){
    const art=node('img','r9-chest-art');art.alt='';art.draggable=false;art.hidden=true;b.append(art,accent,label);world.append(b);
    return {b,label,art,opened:i<s.count,settled:false,timer:0};
   });
-  const hatch=pos(button('',showLock,'lsc-hatch'),[585,581,380,158]);
+  const hatch=pos(button('',showLock,'lsc-hatch'),[126,1020,764,424]);
   const hatchHit=node('span','lsc-hatch-hit');hatchHit.setAttribute('aria-hidden','true');hatch.append(hatchHit);
   const hatchMark=node('span','lsc-hatch-mark');hatch.append(hatchMark);
   const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
-  const r8OpenPaint=EclissiTravelR7.img(new URL('luce-room-open.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
+  const r8OpenPaint=EclissiTravelR7.img(new URL('luce-room-open-r10.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
+  const r10Flights={down:EclissiTravelR7.img(new URL('luce-down-stairs-r10.webp',base).href),up:EclissiTravelR7.img(new URL('luce-up-stairs-r10.webp',base).href)};
   const r9HatchRevision=true;
   const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('luce-hatch-'+suffix+'.webp',base).href;
    r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
-   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=src('motion');clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=src('open');},1230);}
+   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=src('motion');clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=src('open');},1372);}
    else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed'))r8Hatch.src=src('open');r8WasOpen=true;
   };
   const mounted=makeLock('lsc-mounted-lock');
@@ -338,9 +463,9 @@ async function open({onClose,onError}={}){
  };
 }
  let liberaHud=()=>{};
-  const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const scale=Math.min(Math.max(w/1024,h/1536),w/858);
+  const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const scale=Math.max(w/1024,h/1536);
    const width=1024*scale,height=1536*scale;
-   world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=((h-height)*.44)+'px';
+   world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=(h-height)+'px';
   };
   const measure=new ResizeObserver(resize);
   function ding(file){
@@ -350,7 +475,7 @@ async function open({onClose,onError}={}){
   function update(){
    simulate.disabled=reset.disabled=mode!=='owner';
    output.textContent=s.count+' / 3 amici';
-   simulate.hidden=s.count===3;reset.hidden=s.count===0;
+   simulate.hidden=s.count===3;reset.hidden=s.count===0;el.dataset.r10Ready=String(s.count===3);
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('luce-chest'+i+'-'+suffix+'.webp',base).href;
     if(!opened){clearTimeout(c.timer);art.hidden=true;c.opened=false;c.settled=false;}
     else if(!c.opened){art.hidden=false;c.opened=true;
@@ -505,7 +630,7 @@ async function open({onClose,onError}={}){
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
-   await EclissiTravelR7.stairs({host:el,from:r8OpenPaint,to:c.picture,materialImage:c.picture,style:'light',up:false,anchor:[.76,.428],finishAnchor:[.14,.36],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.fragment.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
    }});
@@ -513,7 +638,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs({host:el,from:c.picture,to:r8OpenPaint,materialImage:c.picture,style:'light',up:true,anchor:[.14,.36],finishAnchor:[.76,.428],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;world.inert=false;footer.hidden=false;exit.hidden=false;
     title.querySelector('h2').textContent='Sala delle Scelte';clearPanel();hatch.focus({preventScroll:true});
    }});
