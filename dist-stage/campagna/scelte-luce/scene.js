@@ -312,34 +312,64 @@ const EclissiTravelR7=(()=>{
    r10drawFit(ctx,end,W,H,endRect);ctx.restore();
   }
  }
- async function stairs10({host,upper,lower,style,city,mouth,flight:preloaded,up=false,valid=()=>host.isConnected,onFinish,duration=6300}){
+ // R30: separate photographed directions, physically correct opposite landing.
+ // Keep a steady first-person travel speed with actual rails and stair risers.
+ function r30camera(fit,centre,W,H,scale,progress,bob=0){
+  const w=fit.w*scale,h=fit.h*scale;
+  const x=clamp(W/2-centre[0]*w,W-w,0),y=clamp(H/2-centre[1]*h+bob,H-h,0);
+  return {x,y,w,h};
+ }
+ function r30threshold(fit,poly,W,H,time,overscan=1.12){
+  const box=r10bounds(poly),focus=[(box.l+box.r)/2,(box.t+box.b)/2],origin=[(W/2-fit.x)/fit.w,(H/2-fit.y)/fit.h];
+  const p=smooth(time),goal=Math.max(1.04,overscan*W/((box.r-box.l)*fit.w),overscan*H/((box.b-box.t)*fit.h));
+  return r30camera(fit,[ease(origin[0],focus[0],p),ease(origin[1],focus[1],p)],W,H,Math.pow(goal,p),p,0);
+ }
+ function r30step(ctx,im,fit,W,H,t,up,vanish){
+  // The actual step nosings and handrails move with the camera, not independently.
+  const prog=clamp(t),z=1+1.00*prog,origin=[(W/2-fit.x)/fit.w,(H/2-fit.y)/fit.h];
+  const centre=[ease(origin[0],vanish[0],prog),ease(origin[1],vanish[1],prog)];
+  const bob=Math.sin(prog*6*Math.PI)*Math.sin(Math.PI*prog)*H*.003;
+  const r=r30camera(fit,centre,W,H,z,prog,bob);
+  r10drawFit(ctx,im,W,H,r);return r;
+ }
+ function r30blend(ctx,im,r,opacity){ctx.save();ctx.globalAlpha=smooth(opacity);r10drawFit(ctx,im,0,0,r);ctx.restore();}
+ async function stairs10({host,upper,lower,landing,style,city,mouth,flight:preloaded,up=false,valid=()=>host.isConnected,onFinish,duration=5100}){
+  const flight=preloaded;
+  const destination=up?landing:lower;
   if(reduced()){if(valid())onFinish?.();return true;}
-  const flight=preloaded||img(new URL(city+'-'+(up?'up':'down')+'-stairs-r10.webp',base).href);
-  await ready([upper,lower,flight]);if(!valid())return false;
-  if(![upper,lower,flight].every(im=>im?.naturalWidth)){if(valid())onFinish?.();return true;}
+  await ready([upper,lower,flight,destination]);if(!valid())return false;
+  if(![upper,lower,flight,destination].every(im=>im?.naturalWidth)){if(valid())onFinish?.();return true;}
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
-  const off=document.createElement('canvas'),oc=off.getContext('2d',{alpha:false});
   const hatch=mouth.map(([x,y])=>[x/1024,y/1536]);
   const stair=city==='fulmine'?[[.015,.15],[.385,.145],[.337,.44],[.245,.72],[.015,.73]]:[[.005,.10],[.27,.10],[.29,.50],[.25,.66],[0,.66]];
-  const entrance=up?stair:hatch;
-  const portal=up?(city==='fulmine'?[[.23,.205],[.77,.205],[.68,.478],[.32,.478]]:[[.166,.149],[.833,.149],[.710,.421],[.284,.421]]):
-   (city==='fulmine'?[[.285,.375],[.334,.305],[.50,.287],[.680,.305],[.703,.375],[.703,.664],[.287,.664]]:[[.273,.236],[.728,.236],[.728,.655],[.273,.655]]);
-  const vanish=up?[.50,city==='fulmine'?.36:.29]:[.50,.49];
+  const entrance=up?stair:hatch,vanish=up?[.50,city==='fulmine'?.36:.29]:[.50,.49];
   let startTime=null;
   return new Promise(resolve=>{
    function complete(ok){delete host.dataset.journeyProgress;delete host.dataset.r10Route;view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
    function tick(now){
     if(!valid()){complete(false);return;}if(startTime===null)startTime=now;
     const t=clamp((now-startTime)/duration),[W,H]=view.size();
-    if(off.width!==W||off.height!==H){off.width=W;off.height=H;}
-    const uf=r10fit(host,upper,city,true,W,H),lf=r10fit(host,lower,city,false,W,H),
-      a=up?lower:upper,b=up?upper:lower,af=up?lf:uf,bf=up?uf:lf,
-      ff=r10flightFit(flight,W,H),ar=r10arrival(bf,W,H,up);
-    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle=style==='light'?'#9b7954':'#171b1c';ctx.fillRect(0,0,W,H);
-    if(t<.30){r10enter(ctx,a,af,entrance,flight,ff,W,H,t/.30);host.dataset.r10Route=up?'approach-stairs':'hatch';}
-    else if(t<.72){r10mesh(ctx,flight,W,H,(t-.30)/.42,vanish,up);host.dataset.r10Route=up?'ascending-flight':'descending-flight';}
-    else if(t<.91&&oc){r10exit(ctx,oc,off,flight,W,H,(t-.72)/.19,vanish,portal,b,ar,up);host.dataset.r10Route=up?'emerge-hatch':'lower-door';}
-    else {r10drawFit(ctx,b,W,H,r10mixRect(ar,bf,smooth((t-.91)/.09)));host.dataset.r10Route=up?'upper-floor':'lower-floor';}
+    const start=up?lower:upper, startFit=r10fit(host,start,city,!up,W,H), flightFit=r10flightFit(flight,W,H);
+    const endFit=up?r10flightFit(destination,W,H):r10fit(host,destination,city,false,W,H);
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+    // Approach the real opening; keep the photograph opaque and the jamb in place.
+    if(t<.28){
+     const q=t/.28,r=r30threshold(startFit,entrance,W,H,q);
+     r10drawFit(ctx,start,W,H,r);
+     if(q>.48){
+      ctx.save();r10path(ctx,entrance.map(p=>r10point(r,p)));ctx.clip();ctx.globalAlpha=smooth((q-.48)/.25);r10drawFit(ctx,flight,W,H,flightFit);ctx.restore();
+      // The viewpoint then crosses the threshold, so the flight fills the whole camera.
+      if(q>.78)r30blend(ctx,flight,flightFit,(q-.78)/.22);
+     }
+     host.dataset.r10Route=up?'approach-same-stairs':'open-hatch';
+    }else if(t<.82){
+     r30step(ctx,flight,flightFit,W,H,(t-.28)/.54,up,vanish);host.dataset.r10Route=up?'ascending-facing-away':'descending-stairs';
+    }else{
+     // End in authored eye-level photographs. In ascent, never draw the chest wall.
+     const q=(t-.82)/.18;
+     r30step(ctx,flight,flightFit,W,H,1,up,vanish);r30blend(ctx,destination,endFit,q);
+     host.dataset.r10Route=up?'emerge-opposite-wall':'arrive-pedestal';
+    }
     host.dataset.journeyProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else complete(true);
    }
    requestAnimationFrame(tick);
@@ -392,9 +422,10 @@ async function open({onClose,onError}={}){
   const status=node('p','lsc-status');status.setAttribute('role','status');
   const footer=node('div','lsc-footer');footer.setAttribute('aria-label','Aiuti ricevuti');
   const output=node('span','lsc-count');
+  const collected=node('output','r30-collected');collected.setAttribute('aria-label','Lettere raccolte');
   const simulate=button('Simula l’aiuto di un amico',showFriend);
   const reset=button('Azzera gli aiuti simulati',()=>{s={count:0,unlocked:false};save();clearPanel();update();simulate.focus();},'lsc-reset');
-  footer.append(output,simulate,reset);
+  footer.append(output,collected,simulate,reset);
   let s=load(), mode='owner', input=[], sound=null, timer=0, toastTimer=0, closing=false;
   const save=()=>{try{sessionStorage.setItem(demoKey,JSON.stringify(s));}catch{}};
   const coinLayer=pos(node('span','lsc-coin-layer'),positions[0]);coinLayer.setAttribute('aria-hidden','true');
@@ -406,16 +437,16 @@ async function open({onClose,onError}={}){
    for(const [key,value] of [['photo-x',x/(1024-w)],['photo-y',y/(1536-h)],['photo-w',1024/w],['photo-h',1536/h]])
     b.style.setProperty('--'+key,(value*100)+'%');
    const accent=node('span','lsc-seam');
-   const label=node('span','lsc-letter');
+   const label=node('span','lsc-letter r30-letter');label.hidden=true;label.setAttribute('aria-hidden','true');
    const art=node('img','r9-chest-art');art.alt='';art.draggable=false;art.hidden=true;b.append(art,accent,label);world.append(b);
-   return {b,label,art,opened:i<s.count,settled:false,timer:0};
+   return {b,label,art,opened:i<s.count,settled:false,timer:0,letterTimer:0,revealing:false};
   });
   const hatch=pos(button('',showLock,'lsc-hatch'),[126,1020,764,424]);
   const hatchHit=node('span','lsc-hatch-hit');hatchHit.setAttribute('aria-hidden','true');hatch.append(hatchHit);
   const hatchMark=node('span','lsc-hatch-mark');hatch.append(hatchMark);
   const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
   const r8OpenPaint=EclissiTravelR7.img(new URL('luce-room-open-r10.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
-  const r10Flights={down:EclissiTravelR7.img(new URL('luce-down-stairs-r10.webp',base).href),up:EclissiTravelR7.img(new URL('luce-up-stairs-r10.webp',base).href)};
+  const r10Flights={down:EclissiTravelR7.img(new URL('luce-down-stairs-r30.webp',base).href),up:EclissiTravelR7.img(new URL('luce-up-stairs-r30.webp',base).href),landing:EclissiTravelR7.img(new URL('luce-landing-r30.webp',base).href)};
   const r9HatchRevision=true;
   const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('luce-hatch-'+suffix+'.webp',base).href;
    r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
@@ -472,21 +503,30 @@ async function open({onClose,onError}={}){
    try{if(localStorage.getItem('eclissi_muted_sfx')==='true')return;}catch{return;}
    sound?.pause();sound=new Audio(new URL('../../fulmine/frammento/'+file+'.ogg',base));sound.volume=.37;void sound.play().catch(()=>{});
   }
+  function showCollected(){
+   const visible=chests.map((ch,i)=>i<s.count&&!ch.revealing&&ch.settled?letters[i]:'·').join('   ');
+   collected.hidden=s.count===0;collected.textContent='Lettere raccolte: '+visible;
+  }
+  function revealLetter(c,i){
+   c.revealing=true;c.label.textContent=letters[i];c.label.hidden=false;c.label.classList.remove('r30-rise');void c.label.offsetWidth;c.label.classList.add('r30-rise');
+   clearTimeout(c.letterTimer);c.letterTimer=setTimeout(()=>{c.label.hidden=true;c.label.classList.remove('r30-rise');c.revealing=false;showCollected();},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1420);
+  }
   function update(){
    simulate.disabled=reset.disabled=mode!=='owner';
    output.textContent=s.count+' / 3 amici';
    simulate.hidden=s.count===3;reset.hidden=s.count===0;el.dataset.r10Ready=String(s.count===3);
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('luce-chest'+i+'-'+suffix+'.webp',base).href;
-    if(!opened){clearTimeout(c.timer);art.hidden=true;c.opened=false;c.settled=false;}
-    else if(!c.opened){art.hidden=false;c.opened=true;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){art.src=uri('open');c.settled=true;}
-      else{art.src=uri('motion');c.timer=setTimeout(()=>{art.src=uri('open');c.settled=true;},1184);}
+    if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=true;label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
+    else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){art.src=uri('open');c.settled=true;revealLetter(c,i);}
+      else{art.src=uri('motion');c.timer=setTimeout(()=>{art.src=uri('open');c.settled=true;revealLetter(c,i);},1184);}
     }else if(!c.settled&&!art.getAttribute('src')){art.hidden=false;art.src=uri('open');c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
-    label.textContent=i<s.count?letters[i]:String(i+1);
+    if(!c.revealing){label.hidden=true;label.textContent='';}
     b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso'));
     b.tabIndex=mode==='owner'?0:-1;
    });
+   showCollected();
    hatch.tabIndex=mode==='owner'?0:-1;
    hatch.dataset.state=s.unlocked?'open':s.count===3?'ready':'locked';r8ShowHatch();
    hatchMark.textContent=s.unlocked?'Scendi':'';
@@ -517,10 +557,10 @@ async function open({onClose,onError}={}){
     timer=window.setTimeout(()=>{
      if(closing)return;
      s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
-     chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto. Lettera '+letters[i]+'.';
+     chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
      timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Luce. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','lsc-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     closePanel('Torna nella stanza',s.count===3?hatch:simulate).focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1200);
+     closePanel('Torna nella stanza',s.count===3?hatch:simulate).focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
@@ -534,7 +574,7 @@ async function open({onClose,onError}={}){
   function showLock(){
    if(mode!=='owner')return;
    if(s.unlocked){void descend();return;}
-   showPanel('lock','Lucchetto della botola','Gira le ruote. Leggi le lettere dei bauli da sinistra a destra.');
+   showPanel('lock','Lucchetto della botola','Gira le ruote. Usa le lettere raccolte dai bauli, in ordine da sinistra a destra.');
    const face=makeLock('lsc-lock-close');face.removeAttribute('aria-hidden');const bank=node('div','lsc-lock-wheels');
    face.append(bank);panel.append(face);
    const problem=node('p','lsc-error','');problem.setAttribute('role','status');
@@ -638,10 +678,17 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
-    delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;world.inert=false;footer.hidden=false;exit.hidden=false;
-    title.querySelector('h2').textContent='Sala delle Scelte';clearPanel();hatch.focus({preventScroll:true});
+   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+    delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
+    title.querySelector('h2').textContent='Sala delle Scelte';showRearLanding();
    }});
+  }
+  function showRearLanding(){
+   mode='rearLanding';world.inert=true;footer.hidden=true;panel.hidden=true;
+   const rear=node('div','r30-rear');rear.setAttribute('role','region');rear.setAttribute('aria-label','Sei risalito dalla botola. I bauli sono alle tue spalle.');
+   const photo=r10Flights.landing.cloneNode();photo.alt='Parete di ingresso, vista dalla botola appena risalita';photo.draggable=false;
+   const turn=button('Girati verso i bauli',()=>{rear.remove();delete el.dataset.r30Facing;world.inert=false;footer.hidden=false;clearPanel();hatch.focus({preventScroll:true});},'lsc-action r30-turn');
+   rear.append(photo,turn);el.insertBefore(rear,title);el.dataset.r30Facing='entrance';turn.focus({preventScroll:true});
   }
   function close(){
    if(mode==='underground'){ascend();return;}if(mode==='descend'||mode==='ascend')return;if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
