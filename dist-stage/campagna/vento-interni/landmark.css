@@ -73,3 +73,9 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 /* Eight independently painted gait phases, with alternating contacts. Wider silhouettes retain full swinging limbs. */
 .wind-landmark .wl-r7-walk .wl-cycle{left:-20%;right:auto;width:140%;height:100%;}
 .wind-landmark .wl-r7-walk .wl-r8-stride{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 4px #07171835)}
+/* R8.1 visual check of the actual public scene: keep the suspended cargo opaque,
+   place the tray on the foreground floor, and let its rim occlude item bases. */
+.wind-landmark .wl-altar[data-r8-wind-delivery]{top:72%;width:min(32%,360px);}
+.wind-landmark .wl-altar[data-r8-wind-delivery]:disabled{opacity:1!important;filter:drop-shadow(0 3px 4px #0e191a5e)!important;}
+.wind-landmark .wl-altar[data-r8-wind-delivery] :is(.wl-gem,.wl-note){bottom:16%;}
+.wind-landmark .wl-altar[data-r8-wind-delivery=landed]::before{content:'';position:absolute;left:1%;right:1%;bottom:-1%;height:8%;background:radial-gradient(ellipse,#17282772,transparent 71%);filter:blur(2px);z-index:0;pointer-events:none;}
