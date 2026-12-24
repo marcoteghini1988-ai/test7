@@ -191,3 +191,9 @@
 .fa-room[data-arena-inside=true][data-fase=aperta] .fa-door[hidden]{display:none!important}
 .fa-room[data-arena-inside=true][data-fase=aperta] .fa-door-name{display:block!important;position:absolute;top:-2%;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:none;width:max-content;font:700 clamp(.62rem,2.1vw,.94rem)/1 Georgia,serif;letter-spacing:.025em;text-shadow:0 2px 3px #000,0 1px 5px #000;color:#ffe9b2;pointer-events:none}
 .fa-room[data-arena-approach=true] .fa-rostrum,.fa-room[data-arena-approach=true] :is(.aea-swipe,.fa-luce-swipe){opacity:0;pointer-events:none!important;transition:opacity .2s ease}
+
+/* R18 regional authored curved gallery: only a fully opened settled portal is actionable. */
+.fa-room[data-fase=aperta]:not([data-arena-portal-ready=true]) :is(.fa-door,.fa-commands,.fa-name,.fa-detail){visibility:hidden!important;pointer-events:none!important}
+.fa-room[data-arena-approach=true] :is(.fa-door,.fa-rostrum){visibility:hidden!important;pointer-events:none!important}
+.arena-elementare-native .fa-commands{display:flex;align-items:center;justify-content:center;gap:.45rem}.arena-elementare-native .fa-commands .fa-action{min-width:0!important;flex:0 1 auto;padding-inline:1.3rem}.arena-elementare-native .fa-commands .fa-info{pointer-events:auto;min-width:0!important;padding-inline:1.25rem}
+.arena-elementare-native .fa-rules:not([hidden]){position:absolute;z-index:18;inset:auto 8% 12%;width:auto;transform:none;padding:1.25rem;pointer-events:auto;max-height:65%;overflow:auto;background:rgba(13,28,34,.97);color:#e6f4f2;border:1px solid #63c0b5;border-radius:12px;box-shadow:0 8px 30px #000b;text-align:center}.arena-elementare-native .fa-rules p{line-height:1.45}.arena-elementare-native .fa-rules[hidden]{display:none!important}

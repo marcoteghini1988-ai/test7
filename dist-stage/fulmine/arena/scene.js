@@ -154,7 +154,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
-  paint?.(point,phase());
+  paint?.(point,phase(),Math.abs(point-goal)<.002&&!drag?.horizontal);
   const layout=paint?.placement?.()??{x:w*.40,y:h*.56,height:Math.min(w*.19,h*.10)};
   rest.style.left=layout.x-layout.height*.40+'px';
   rest.style.top=layout.y-layout.height*1.04+'px';
@@ -197,7 +197,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   }
   if(lastPhase!==null&&lastPhase!==f)notice='';
   lastPhase=f;
-  paint?.(point,f);
+  paint?.(point,f,Math.abs(point-goal)<.002&&!drag?.horizontal);
   const p=plans[rotating?selected:0];
   const can=!s.dialogueTour&&f!=='rovina'&&eligible(p,s),canTry=!s.dialogueTour&&f!=='rovina'&&!can&&trialEligible(p,s);
   const won=clamp(Number(s.won)||0,0,9);
@@ -228,7 +228,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
   if((mock||s.elementArena)&&p.id!=='boss'&&p.id!=='wager'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({9:15,3:30,1:45}[p.id])+' Crediti Fulmine, entro la capienza del deposito.';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
-  const actionLabel=p.id==='wager'?'Sfida puntata':rotating?'Entra nel campo':canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
+  const actionLabel=p.id==='wager'?'Sfida puntata':rotating?'Gioca':canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri nella galleria per cambiare ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
@@ -237,20 +237,20 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
    modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
   }else modelStatus.hidden=true;
  }
- function move(next){point=next;paint?.(point,phase());}
+ function move(next,settled=true){point=next;paint?.(point,phase(),settled&&Math.abs(point-goal)<.002&&!drag?.horizontal);}
  function settle(next){
-  cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
+  el.dataset.arenaPortalReady='false';cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
   function animate(now){
-   const f=Math.min(1,Math.max(0,(now-start)/390));
-   move(next+(from-next)*(1-f)**3);
+   const f=Math.min(1,Math.max(0,(now-start)/440));
+   move(next+(from-next)*(1-f)**3,f===1);
    if(f<1&&!ended)raf=requestAnimationFrame(animate);
   }
   raf=requestAnimationFrame(animate);
  }
  function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena in città per scorrere e visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono accessibili.';refresh();}
- function showInfo(on){
+ function showInfo(on){if(on&&(phase()!=='aperta'||el.dataset.arenaPortalReady!=='true'))return;
   info.hidden=!on;viewport.inert=on;roster.inert=on;refresh();
   (on?rulesClose:infoBtn).focus({preventScroll:true});
  }
@@ -263,8 +263,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  }
  function fire(){
   const s=current(),f=phase(s),p=plans[f==='aperta'?selected:0],now=Date.now();
-  if(f==='rovina'||(f==='aperta'&&p.id==='boss')||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
-  fired=now;if(p.id==='wager'){const go=()=>{if(!ended)openArenaWager('fulmine');};if(paint?.approach)paint.approach(go);else go();return;}if(p.id==='boss'){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
+  if(f==='rovina'||(f==='aperta'&&el.dataset.arenaPortalReady!=='true')||(f==='aperta'&&p.id==='boss')||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
+  fired=now;if(p.id==='wager'){const go=()=>{if(!ended)openArenaWager('fulmine');};go();return;}if(p.id==='boss'){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
  }
  action.onclick=fire;
  door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};
@@ -282,11 +282,11 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   if(!d.horizontal){
    if(Math.hypot(dx,dy)<8)return;
    if(Math.abs(dx)<Math.abs(dy)*1.2){drag=null;return;}
-   d.horizontal=true;cancelAnimationFrame(raf);d.start=point;
+   d.horizontal=true;el.dataset.arenaPortalReady='false';cancelAnimationFrame(raf);d.start=point;
   }
   if(phase()!=='aperta'){if(!notice)block();return;}
   point=d.start+clamp(dx/d.span,-1,1);
-  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(point,phase());});
+  if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;paint?.(point,phase(),false);});
  });
  const finish=e=>{
   const d=drag;if(e.pointerId!==d?.id)return;drag=null;

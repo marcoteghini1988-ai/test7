@@ -59,7 +59,9 @@ function open(o){
  const next=btn('fa-speech-next jade-key','Continua','Continua');
  info.append(node('h3','',o.boss.name),quote,next);speech.append(portrait,info);el.append(speech);
  const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Entra','Entra');
- status.setAttribute('role','status');footer.append(tier,prize,status,enter);el.append(footer);
+ const infoBtn=btn('fa-info jade-key','Regole dell’Arena','Info'),commands=node('div','fa-commands');commands.append(infoBtn,enter);status.setAttribute('role','status');footer.append(tier,prize,status,commands);el.append(footer);
+ const rules=node('section','fa-rules'),rulesClose=btn('fa-rules-close jade-key','Chiudi','Chiudi');rules.hidden=true;rules.append(node('h3','','Regole dell’Arena'),node('p','',o.slug==='gravita'?'Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.':'Le sfide Facile, Media e Difficile assegnano rispettivamente 15, 30 e 45 Crediti '+o.element+' per ogni vittoria, entro la capienza del deposito. Sfida puntata apre il banco delle puntate.'),rulesClose);el.append(rules);
+ function showRules(on){if(on&&(phase()!=='aperta'||el.dataset.arenaPortalReady!=='true'))return;rules.hidden=!on;refresh();(on?rulesClose:infoBtn).focus({preventScroll:true});}
  const swipe=node('p','aea-swipe','Scorri a destra o a sinistra');el.append(swipe);
  const entries=[...Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t})),{id:'wager',name:'Sfida puntata',amount:0}];
  let dragRAF=0,lastSwipe=-1000;
@@ -110,17 +112,17 @@ function open(o){
   speech.hidden=!speaking;exit.hidden=speaking;
   swipe.hidden=!duels||!ready;door.hidden=!duels||!ready||speaking;firedLabel();
   footer.hidden=speaking||state==='prima'&&!notice;
-  tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;
+  tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;infoBtn.hidden=!duels;if(!duels)rules.hidden=true;footer.inert=!rules.hidden;
   const entry=entries[selected];
   tier.textContent=entry.name;
   prize.textContent=entry.id==='wager'?'Puntate in Crediti '+o.element:'Vittoria: +'+entry.amount+' Crediti '+o.element+', entro la capienza del deposito.';
-  enter.textContent=entry.id==='wager'?'Sfida puntata':'Entra nel campo · '+entry.name.toLowerCase();enter.setAttribute('aria-label',enter.textContent);
+  enter.textContent=entry.id==='wager'?'Sfida puntata':'Gioca';enter.setAttribute('aria-label',enter.textContent);
   for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','4'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
   enter.disabled=entry.id!=='wager'&&!o.available(entry.id);door.disabled=enter.disabled;
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&actorError&&!speaking)footer.hidden=false;
   status.hidden=!status.textContent;
-  viewport.inert=speaking;
+  viewport.inert=speaking||!rules.hidden;
   viewport.setAttribute('aria-label',duels?'Galleria circolare sotto le gradinate. Scorri a destra o a sinistra.':o.title);
   loadOrbit();
   if(orbit&&!drag)draw();
@@ -135,27 +137,27 @@ function open(o){
   dispatched=true;line=-1;refresh();const launch=()=>{if(signal.aborted)return;close();o.challenge('boss');};if(orbit?.approach)orbit.approach(launch,resize);else launch();
  }
  function go(){
-  if(dispatched||drag?.horizontal||phase()!=='aperta'||(entries[selected].id!=='wager'&&!o.available(entries[selected].id))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
+  if(dispatched||!rules.hidden||drag?.horizontal||el.dataset.arenaPortalReady!=='true'||phase()!=='aperta'||(entries[selected].id!=='wager'&&!o.available(entries[selected].id))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
-  const id=entries[selected].id,launch=()=>{if(signal.aborted||phase()!=='aperta')return;if(id==='wager')openArenaWager(o.slug);else if(o.available(id))o.challenge(id);};if(orbit?.approach)orbit.approach(launch);else launch();
+  const id=entries[selected].id,launch=()=>{if(signal.aborted||phase()!=='aperta')return;if(id==='wager')openArenaWager(o.slug);else if(o.available(id))o.challenge(id);};if(id==='wager')launch();else if(orbit?.approach)orbit.approach(launch);else launch();
  }
  function slide(target){
   if(phase()!=='aperta'||!orbit){block();return;}
-  selected=wrap(target,entries.length);notice='';direction=target;cancelAnimationFrame(animation);refresh();
+  el.dataset.arenaPortalReady='false';selected=wrap(target,entries.length);notice='';direction=target;cancelAnimationFrame(animation);refresh();
   const start=performance.now(),from=position;
-  function paint(now){const f=reduced()?1:Math.min((now-start)/390,1);position=target+(from-target)*(1-f)**3;draw(f===1);if(f!==1&&!signal.aborted)animation=requestAnimationFrame(paint);}
+  function paint(now){const f=reduced()?1:Math.min((now-start)/440,1);position=target+(from-target)*(1-f)**3;draw(f===1);if(f!==1&&!signal.aborted)animation=requestAnimationFrame(paint);}
   animation=requestAnimationFrame(paint);
  }
- exit.onclick=close;boss.onclick=advance;next.onclick=advance;enter.onclick=go;door.onclick=go;
- const escape=e=>{e.preventDefault();e.stopPropagation();if(line<0)close();};
+ exit.onclick=close;boss.onclick=advance;next.onclick=advance;enter.onclick=go;door.onclick=go;infoBtn.onclick=()=>showRules(true);rulesClose.onclick=()=>showRules(false);
+ const escape=e=>{e.preventDefault();e.stopPropagation();if(line<0)(rules.hidden?close():showRules(false));};
  el.addEventListener('cancel',escape,{signal});
  el.addEventListener('keydown',e=>{if(e.key==='Escape')escape(e);},{signal});
- el.addEventListener('keydown',e=>{if(line>=0||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(phase()!=='aperta')block();else slide(e.key==='Home'?direction-selected:e.key==='End'?direction-selected+entries.length-1:direction+(e.key==='ArrowRight'?1:-1));},{signal});
+ el.addEventListener('keydown',e=>{if(!rules.hidden||line>=0||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(phase()!=='aperta')block();else slide(e.key==='Home'?direction-selected:e.key==='End'?direction-selected+entries.length-1:direction+(e.key==='ArrowRight'?1:-1));},{signal});
 
- el.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||!(viewport.contains(e.target)||door.contains(e.target)))return;const capture=door.contains(e.target)?door:viewport;drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.min(viewport.clientWidth*.79,viewport.clientHeight*.53),start:position,capture};capture.setPointerCapture?.(e.pointerId);},{signal});
- el.addEventListener('pointermove',e=>{const d=drag;if(d?.id!==e.pointerId)return;const dx=d.x-e.clientX,dy=d.y-e.clientY;if(!d.horizontal){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.2){drag=null;return;}cancelAnimationFrame(animation);d.start=position;d.horizontal=true;if(d.capture!==viewport){d.capture=viewport;viewport.setPointerCapture?.(e.pointerId);}}if(phase()!=='aperta'||!orbit){if(!notice)block();return;}position=d.start+clamp(dx/d.span,-1,1);if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;draw(false)});},{signal});
+ el.addEventListener('pointerdown',e=>{if(!rules.hidden||e.button!==0||!e.isPrimary||!(viewport.contains(e.target)||door.contains(e.target)))return;const capture=door.contains(e.target)?door:viewport;drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.min(viewport.clientWidth*.79,viewport.clientHeight*.53),start:position,capture};capture.setPointerCapture?.(e.pointerId);},{signal});
+ el.addEventListener('pointermove',e=>{const d=drag;if(d?.id!==e.pointerId)return;const dx=d.x-e.clientX,dy=d.y-e.clientY;if(!d.horizontal){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.2){drag=null;return;}cancelAnimationFrame(animation);d.start=position;d.horizontal=true;el.dataset.arenaPortalReady='false';if(d.capture!==viewport){d.capture=viewport;viewport.setPointerCapture?.(e.pointerId);}}if(phase()!=='aperta'||!orbit){if(!notice)block();return;}position=d.start+clamp(dx/d.span,-1,1);if(!dragRAF)dragRAF=requestAnimationFrame(()=>{dragRAF=0;draw(false)});},{signal});
  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{const d=drag;if(d?.id!==e.pointerId||type==='lostpointercapture'&&e.target!==d.capture)return;drag=null;if(!d.horizontal)return;lastSwipe=performance.now();if(phase()!=='aperta'||!orbit)return;cancelAnimationFrame(dragRAF);dragRAF=0;const dx=d.x-e.clientX;slide(type==='pointerup'&&Math.abs(dx)>Math.min(d.span*.21,64)?(dx>0?Math.floor(d.start+.08)+1:Math.ceil(d.start-.08)-1):direction);},{signal});
 
  const ro=new ResizeObserver(resize);ro.observe(viewport);signal.addEventListener('abort',()=>ro.disconnect(),{once:true});

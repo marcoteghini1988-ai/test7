@@ -8,6 +8,6 @@ export async function nativeOrbit(canvas,base){
   door.style.setProperty('transform','none','important');
  });
  room.dataset.arenaInside='true';
- const draw=(point,phase=room.dataset.fase||'prima')=>engine(phase==='aperta'?point-1:0,phase,Math.abs(point-Math.round(point))<.002);
+ const draw=(point,phase=room.dataset.fase||'prima',settled=true)=>engine(phase==='aperta'?point-1:0,phase,settled&&Math.abs(point-Math.round(point))<.002);
  Object.assign(draw,{placement:engine.placement,approach:engine.approach,dispose:engine.dispose});return draw;
 }

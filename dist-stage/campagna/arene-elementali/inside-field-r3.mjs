@@ -289,10 +289,4 @@ export function makeGeo(slug){
  for(let k=0;k<17;k++){const a=(k+.55)*2.39996,r=1.08+.09*Math.sin(k*2.7),v=ray(r,a,.01);box('rubble',v[0],v[1],v[2],.05+.048*(k%3),.03+.032*(k%4),.065+.04*(k%2),[.84,.85,.85],a+.47*k);}
  return all;
 }
-export async function makeInside(canvas,base,slug,onHit){
- const art=type=>new URL('arena-art-r8/'+slug+'-'+type+'.webp',base).href;
- const [gallery,field,door]=await Promise.all([loadPic(art('gallery')),loadPic(art('field')),loadPic(art('door'))]);
- canvas.dataset.arenaRenderer='authored-2.5d-r8';return newArenaPainter(canvas,{gallery,field,door},arenaArtR8[slug].bounds,4,onHit);
-}
-export async function regionOrbit(canvas,sky,base,slug,hit){const engine=await makeInside(canvas,base,slug,hit);const draw=(point,settled=true,phase='aperta')=>engine(point,phase,settled);Object.assign(draw,{placement:engine.placement,approach:engine.approach,dispose:engine.dispose});return draw;}
-
+export {makeInside,regionOrbit} from './inside-field-r18.mjs';
