@@ -26,8 +26,16 @@ staff.write_text(s)
 guide=root/'StageHomeGuide.jsx';g=guide.read_text()
 a="shop:{name:'Neri',role:'Venditore'"
 assert g.count(a)==1,'Guida Home Shop non univoca';g=g.replace(a,"shop:{name:'Vera',role:'Commessa'",1)
-a="const poseA=path(room,'a'),poseB=path(room,'b');"
-assert g.count(a)==1,'Ritratti Guida Home non univoci'
-g=g.replace(a,"const nativePortrait=new URL('./npc-native-shop/ritratto.webp',import.meta.url).href;\n const poseA=room==='shop'?nativePortrait:path(room,'a'),poseB=room==='shop'?nativePortrait:path(room,'b');",1)
+# Other Home stage installers may change the pose declarations, but the
+# first-entry dialogue still uses the shared native shop resident portrait.
+# Update only the actual portrait fallback in that bubble.
+a="activeShopStaff?.portrait?.url||poseB||poseA"
+b="activeShopStaff?.portrait?.url||(room==='shop'?new URL('./npc-native-shop/ritratto.webp',import.meta.url).href:poseB||poseA)"
+if g.count(a)==1:g=g.replace(a,b,1)
+else:
+ a="src={poseB||poseA}"
+ b="src={room==='shop'?new URL('./npc-native-shop/ritratto.webp',import.meta.url).href:poseB||poseA}"
+ assert g.count(a)==1,'Ritratto del dialogo Shop non univoco'
+ g=g.replace(a,b,1)
 guide.write_text(g)
 print('R24: one native Home clerk; matching first-visit guide, props registered to real ledges; regional staff unchanged')
