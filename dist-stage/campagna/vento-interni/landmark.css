@@ -79,3 +79,6 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 .wind-landmark .wl-altar[data-r8-wind-delivery]:disabled{opacity:1!important;filter:drop-shadow(0 3px 4px #0e191a5e)!important;}
 .wind-landmark .wl-altar[data-r8-wind-delivery] :is(.wl-gem,.wl-note){bottom:16%;}
 .wind-landmark .wl-altar[data-r8-wind-delivery=landed]::before{content:'';position:absolute;left:1%;right:1%;bottom:-1%;height:8%;background:radial-gradient(ellipse,#17282772,transparent 71%);filter:blur(2px);z-index:0;pointer-events:none;}
+
+/* R9 local replay */
+.wind-landmark .wl-replay.jade-key{appearance:none;box-sizing:border-box;cursor:pointer;background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;min-height:44px;position:absolute;z-index:8;left:50%;bottom:max(10%,calc(env(safe-area-inset-bottom) + 66px));transform:translateX(-50%);white-space:nowrap;touch-action:manipulation}.wind-landmark .wl-replay.jade-key:active{transform:translate(-50%,3px)}.wind-landmark .wl-replay.jade-key:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}.wind-landmark .wl-replay[hidden]{display:none!important}

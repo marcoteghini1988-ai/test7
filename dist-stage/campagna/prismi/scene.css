@@ -363,3 +363,28 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
 @keyframes lp-r8-button{0%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
 [data-luce-prismi] .f1-bagliore{display:none}
 @media(prefers-reduced-motion:reduce){[data-luce-prismi] .lp-r8-mirror,[data-luce-prismi] .f1-resources,[data-luce-prismi] .f1-loot .f1-item,[data-luce-prismi] .f1-single-receipt,[data-luce-prismi] .f1-pack,[data-luce-prismi] .f1-pack-action{animation:none!important}}
+
+/* SPECCHI R9 */
+/* Same physical width and centre, independent of the larger touch target. */
+[data-luce-prismi] .f1-alloggio,[data-luce-prismi] .f1-frammento{width:max(52px,9.2%);height:max(52px,6.133333cqh);min-width:0;min-height:0;display:grid!important;place-items:center;filter:none}
+[data-luce-prismi] .f1-frammento[hidden]{display:none!important}
+[data-luce-prismi] .f1-alloggio img,[data-luce-prismi] .f1-frammento img{width:6.133333cqh;min-width:0;max-width:none;height:6.133333cqh;object-fit:contain;display:block;margin:auto}
+[data-luce-prismi] .f1-world[data-fase=inizio] .f1-frammento img{filter:drop-shadow(0 3px 4px #40290d87)}
+/* Rotation survives the receipt changing phases. Continuous motion ends at a whole turn. */
+[data-luce-prismi] .f1-world[data-fase=scarica] .lp-r8-mirror{animation:none}
+[data-luce-prismi] .f1-world[data-r9-spin=true] .lp-r8-mirror{animation:lp-r9-physical-spin 1.5s linear infinite}
+@keyframes lp-r9-physical-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+/* Measure the resting artwork before assigning any motion. This prevents a false origin. */
+[data-luce-prismi] .f1-resources,[data-luce-prismi] .f1-loot .f1-item,[data-luce-prismi] .f1-single-receipt,[data-luce-prismi] .f1-pack{animation:none}
+[data-luce-prismi] .f1-loot .f1-item.lp-r9-flight,[data-luce-prismi] .f1-single-receipt.lp-r9-flight,[data-luce-prismi] .f1-pack.lp-r9-flight{animation:lp-r9-glass-launch 1s cubic-bezier(.16,.67,.22,1) both;transform-origin:center;will-change:translate,scale,rotate,opacity}
+[data-luce-prismi] .f1-loot .f1-item.lp-r9-flight{animation-delay:calc(65ms * var(--stamp,0))}
+@keyframes lp-r9-glass-launch{
+ 0%{opacity:0;translate:var(--r9-origin-x,0) var(--r9-origin-y,-26cqh);scale:.13;rotate:-18deg}
+ 8%{opacity:.95}
+ 30%{opacity:1;translate:calc(var(--r9-origin-x,0)*.62) calc(var(--r9-origin-y,-26cqh)*.61 - 4cqh);scale:.63;rotate:7deg}
+ 68%{opacity:1;translate:calc(var(--r9-origin-x,0)*.12) calc(var(--r9-origin-y,-26cqh)*.11);scale:1.04;rotate:-2deg}
+ 100%{opacity:1;translate:0 0;scale:1;rotate:0deg}
+}
+[data-luce-prismi] .f1-resources:has(.lp-r9-flight) .f1-prize-footer,[data-luce-prismi] .f1-resources:has(.lp-r9-flight) .f1-receipt-note{animation:lp-r8-button .3s ease .9s both}
+[data-luce-prismi] .f1-pack-action{animation:lp-r8-button .3s ease .88s both}
+@media(prefers-reduced-motion:reduce){[data-luce-prismi] .f1-world[data-r9-spin=true] .lp-r8-mirror,[data-luce-prismi] .lp-r9-flight{animation:none!important}}

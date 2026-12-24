@@ -128,7 +128,7 @@ const EclissiTravelR7=(()=>{
   if(reduced()){if(valid())onFinish?.();return true;}
   await ready([from,to,materialImage,wallImage]);if(!valid())return false;
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
-  const sgn=up?1:-1,geo=buildStairs(sgn,material(materialImage,style,wallImage),normalized(to,0,0,1,1));
+  const sgn=up?1:-1,geo=buildStairs(sgn,material(materialImage,style,wallImage),normalized(to,Math.max(0,finishAnchor[0]-.155),Math.max(0,finishAnchor[1]-.12),.31,.24));
   let start=null,frame=0;
   return new Promise(resolve=>{
    function complete(ok){view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
@@ -153,7 +153,7 @@ const EclissiTravelR7=(()=>{
      // Settle exactly onto the destination's normal framing as the player
      // emerges from the portal, after every tread has already been passed.
      renderStairs({ctx,W,H,geometry:geo,camera:{x:0,y:geo.gh(z)+1.62,z,pitch:0}});
-     ctx.globalAlpha=q;openApproach(ctx,to,W,H,1+2.5*(1-q),finishAnchor,1-q);ctx.globalAlpha=1;
+     ctx.globalAlpha=smooth(q/.35);openApproach(ctx,to,W,H,1+3.4*(1-q),finishAnchor,1-q);ctx.globalAlpha=1;
     }
     host.dataset.journeyProgress=String(Math.round(t*100));frame++;
     if(t<1){requestAnimationFrame(tick);}else{delete host.dataset.journeyProgress;complete(true);}
@@ -270,14 +270,19 @@ async function open({onClose,onError}={}){
     b.style.setProperty('--'+key,(value*100)+'%');
    const accent=node('span','fd-seam');
    const label=node('span','fd-letter');
-   b.append(accent,label);world.append(b);
-   return {b,label};
+   const art=node('img','r9-chest-art');art.alt='';art.draggable=false;art.hidden=true;b.append(art,accent,label);world.append(b);
+   return {b,label,art,opened:i<s.count,settled:false,timer:0};
   });
-  const hatch=pos(button('',showLock,'fd-hatch'),[627,893,242,76]);
+  const hatch=pos(button('',showLock,'fd-hatch'),[595,837,354,138]);
   const hatchMark=node('span','fd-hatch-mark');hatch.append(hatchMark);
   const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
-  const r8OpenPaint=EclissiTravelR7.img(new URL('fulmine-room-open-r8.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
-  const r8ShowHatch=()=>{const open=s.unlocked;if(!open){clearTimeout(r8OpenTimer);r8Hatch.hidden=true;r8WasOpen=false;return;}r8Hatch.hidden=false;if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=new URL('fulmine-hatch-r8.webp',base).href;clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=new URL('fulmine-hatch-open-r8.webp',base).href;},1250);}else if(!r8Hatch.getAttribute('src')||!r8WasOpen)r8Hatch.src=new URL('fulmine-hatch-open-r8.webp',base).href;r8WasOpen=true;};
+  const r8OpenPaint=EclissiTravelR7.img(new URL('fulmine-room-open.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
+  const r9HatchRevision=true;
+  const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('fulmine-hatch-'+suffix+'.webp',base).href;
+   r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
+   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=src('motion');clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=src('open');},1230);}
+   else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed'))r8Hatch.src=src('open');r8WasOpen=true;
+  };
   const mounted=makeLock('fd-mounted-lock');
   hatch.append(mounted);
   world.append(hatch,coinLayer);
@@ -332,7 +337,12 @@ async function open({onClose,onError}={}){
    simulate.disabled=reset.disabled=mode!=='owner';
    output.textContent=s.count+' / 3 amici';
    simulate.hidden=s.count===3;reset.hidden=s.count===0;
-   chests.forEach(({b,label},i)=>{
+   chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('fulmine-chest'+i+'-'+suffix+'.webp',base).href;
+    if(!opened){clearTimeout(c.timer);art.hidden=true;c.opened=false;c.settled=false;}
+    else if(!c.opened){art.hidden=false;c.opened=true;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){art.src=uri('open');c.settled=true;}
+      else{art.src=uri('motion');c.timer=setTimeout(()=>{art.src=uri('open');c.settled=true;},1184);}
+    }else if(!c.settled&&!art.getAttribute('src')){art.hidden=false;art.src=uri('open');c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     label.textContent=i<s.count?letters[i]:String(i+1);
     b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso'));
@@ -367,11 +377,11 @@ async function open({onClose,onError}={}){
     void coinLayer.offsetWidth;coinLayer.classList.add('fd-drop');ding('incastro');
     timer=window.setTimeout(()=>{
      if(closing)return;
-     s.count=i+1;save();ding('baule');clearPanel();
+     s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto. Lettera '+letters[i]+'.';
-     showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
+     timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','fd-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     closePanel('Torna nella stanza',s.count===3?hatch:simulate).focus();
+     closePanel('Torna nella stanza',s.count===3?hatch:simulate).focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1200);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
@@ -461,12 +471,12 @@ async function open({onClose,onError}={}){
    try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();c.gem.hidden=true;ding('incastro');toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-r8.webp'))return;
+   if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-motion.webp'))return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
-   await EclissiTravelR7.stairs({host:el,from:r8OpenPaint,to:c.picture,materialImage:c.picture,style:'lightning',up:false,anchor:[.73,.609],finishAnchor:[.17,.41],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs({host:el,from:r8OpenPaint,to:c.picture,materialImage:c.picture,style:'lightning',up:false,anchor:[.75,.589],finishAnchor:[.17,.41],valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.gem.hidden=fragmentCollected();c.layer.hidden=false;
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
    }});
@@ -474,7 +484,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs({host:el,from:c.picture,to:r8OpenPaint,materialImage:c.picture,style:'lightning',up:true,anchor:[.17,.41],finishAnchor:[.73,.609],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs({host:el,from:c.picture,to:r8OpenPaint,materialImage:c.picture,style:'lightning',up:true,anchor:[.17,.41],finishAnchor:[.75,.589],valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;world.inert=false;footer.hidden=false;exit.hidden=false;
     title.querySelector('h2').textContent='Stanza delle Decisioni';clearPanel();hatch.focus({preventScroll:true});
    }});

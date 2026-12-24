@@ -143,3 +143,19 @@
 .fd-hatch[data-state=open]:focus-visible .fd-hatch-mark{opacity:1}
 
 .fd-hatch{overflow:visible!important}
+
+/* R9 proportional hatch */
+.fd-hatch .r8-hatch-art{left:0!important;top:-130.43478260869566%!important;width:100%!important;height:230.43478260869566%!important;max-width:none;max-height:none;object-fit:fill;pointer-events:none;z-index:1;}
+.fd-hatch .fd-mounted-lock{z-index:2;}
+.fd-hatch:not([data-state=open]) .fd-hatch-mark{z-index:3;}
+
+.fd-chest[data-state=open]::before,.fd-chest[data-state=open]::after{content:none!important;display:none!important}
+.fd-chest[data-state=open] .fd-seam{opacity:0!important}
+.fd-chest{overflow:visible!important;z-index:3;}
+.fd-hatch{z-index:2;}
+.fd-chest .r9-chest-art{position:absolute;object-fit:fill;max-width:none;max-height:none;pointer-events:none;z-index:0}
+.fd-chest .r9-chest-art[hidden]{display:none!important}
+.fd-chest .fd-letter{z-index:2;}
+.fd-chest[data-chest="0"] .r9-chest-art{left:-3.9408866995073892%;top:-41.37931034482759%;width:107.88177339901478%;height:142.5287356321839%;}
+.fd-chest[data-chest="1"] .r9-chest-art{left:-3.6363636363636362%;top:-67.09677419354838%;width:107.27272727272727%;height:168.38709677419354%;}
+.fd-chest[data-chest="2"] .r9-chest-art{left:-5.298013245033113%;top:-35.483870967741936%;width:110.59602649006622%;height:136.40552995391704%;}

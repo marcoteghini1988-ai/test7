@@ -97,7 +97,7 @@ function TerminaleRigR2(scene){
 
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- let cleared=saved(),index=Math.min(cleared,2),busy=false,story=false,closed=false,held=false,wait=0,token=0;
+ /* R9 local replay */ let cleared=saved(),index=Math.min(cleared,2),busy=false,story=false,closed=false,held=false,wait=0,token=0,replay=false,replayClaimed=false;
  const d=node('dialog','term-scene');d.id='terminale-metallo';d.setAttribute('aria-label',title);
  const world=node('div','term-world'), scene=node('div','term-canvas'), base=img('term-base','sala-'+(index+1));
  const actor=btn('term-actor','Parla con il custode'), person=img('term-person','custode-'+(index+1));actor.append(person);
@@ -117,30 +117,31 @@ function open({onClose}={}){
  const prize=node('section','term-prize'), prizeTitle=node('h3','','Gemma Metallo'), hint=node('p','','Un frammento enigmatico accompagna la gemma: l’indizio sull’anello della Cripta.'), claim=btn('term-btn','Raccogli Gemma Metallo e indizio','Raccogli'), closePrize=btn('term-btn term-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','term-receipt');receipt.setAttribute('role','status');
  prize.setAttribute('aria-label','Gemma Metallo e indizio');prize.append(prizeTitle,hint,claim,closePrize,receipt);
  const caption=node('p','term-caption');caption.setAttribute('role','status');
- d.append(world,top,caption,speechBox,prize);document.body.append(d);
+ const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,retry,speechBox,prize);document.body.append(d);
  const fx=effects();let observer=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
   if(hdr&&frame){const resize=()=>d.style.setProperty('--term-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');observer=new ResizeObserver(resize);observer.observe(hdr);observer.observe(frame);resize();}
  }catch{}
  function render(){
-  const done=cleared>index, g=rooms[index], collected=window.EclissiAnelloCripta?.read().fragments.metallo===true;
-  d.dataset.room=String(index+1);d.dataset.action=busy?'moving':done?'cleared':'closed';d.dataset.chest=held||collected?'open':'closed';
+  const done=cleared>index, g=rooms[index], collected=window.EclissiAnelloCripta?.read().fragments.metallo===true, shownCollected=replay?replayClaimed:collected;d.dataset.replay=String(replay);retry.hidden=busy||story||held||cleared===0;
+  d.dataset.room=String(index+1);d.dataset.action=busy?'moving':done?'cleared':'closed';d.dataset.chest=held||shownCollected?'open':'closed';
   base.src=url('sala-'+(index+1));person.src=url('custode-'+(index+1));
   gate.hidden=index!==0;crane.hidden=index===0;block.hidden=index!==1||done;
   container.hidden=index!==2;container.disabled=busy||!done||held;
-  cargo.src=url(held||collected?'contenitore-aperto':'contenitore-chiuso');
+  cargo.src=url(held||shownCollected?'contenitore-aperto':'contenitore-chiuso');
   actor.hidden=busy||done||story||held;actor.setAttribute('aria-label','Parla con '+g.name);
   path.hidden=busy||!done||index===2;path.setAttribute('aria-label','Entra nella sala '+(index+2));
-  speechBox.hidden=!story;prize.hidden=!held;claim.hidden=collected;receipt.textContent=collected?'Gemma Metallo e indizio raccolti.':'';
+  speechBox.hidden=!story;prize.hidden=!held;claim.hidden=shownCollected;claim.textContent=replay?'Concludi prova':'Raccogli';claim.setAttribute('aria-label',replay?'Concludi prova senza assegnare premi':'Raccogli Gemma Metallo e indizio');receipt.textContent=replay?(replayClaimed?'Prova conclusa. Progressi invariati.':'Solo prova: nessuna nuova ricompensa.'):collected?'Gemma Metallo e indizio raccolti.':'';
   caption.hidden=busy||story||held;
-  caption.textContent=!done?'Tocca il custode':index===2?'Tocca il contenitore':'Prosegui nel terminale';const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',held||collected,durations[index]);d.dataset.rig=String(rendered);
+  caption.textContent=!done?'Tocca il custode':index===2?'Tocca il contenitore':'Prosegui nel terminale';const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',held||shownCollected,durations[index]);d.dataset.rig=String(rendered);
  }
  function load(i){index=i;story=false;held=false;busy=false;render();}
+ retry.onclick=()=>{if(busy||story||held||!cleared)return;++token;clearTimeout(wait);replay=true;replayClaimed=false;cleared=0;delete d.dataset.transit;load(0);actor.focus({preventScroll:true});};
  // The player advances physically towards the far portal.
  async function nextRoom(){
   if(busy||cleared<=index||index>=2)return;
-  const next=index+1;busy=true;path.disabled=true;caption.hidden=true;
+  const next=index+1;busy=true;retry.hidden=true;path.disabled=true;caption.hidden=true;
   const picture=new Image();picture.src=url('sala-'+(next+1));
   const npc=new Image();npc.src=url('custode-'+(next+1));
   try{await Promise.all([picture.decode(),npc.decode(),rig.whenReady()]);}catch{}
@@ -164,11 +165,11 @@ function open({onClose}={}){
   // In collaudo soltanto. Il futuro esito del duello chiama questa transizione, non assegna premi direttamente.
   story=false;busy=true;render();fx.play(index===0?'gate':'crane',durations[index]);
   const current=++token;
-  wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
+  wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;if(!replay)save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
  };
  path.onclick=()=>void nextRoom();
  container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;fx.play('gem');render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(cleared!==3||!held)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first)fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.read().fragments.metallo===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first)fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();container.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);rig.destroy();observer?.disconnect();fx.close();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});

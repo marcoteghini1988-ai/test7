@@ -96,3 +96,6 @@
 @keyframes term-r7-threshold{0%,55%{opacity:0}100%{opacity:1}}
 @keyframes term-r7-arrived{0%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.term-scene .term-canvas{animation:none!important}.term-world::after{animation:none!important;opacity:0!important}}
+
+/* R9 local replay */
+.term-scene .term-replay{position:absolute;z-index:8;left:50%;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));transform:translateX(-50%);white-space:nowrap;touch-action:manipulation}.term-scene .term-replay[hidden]{display:none!important}
