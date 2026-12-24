@@ -1,0 +1,12 @@
+/* Painted environment layers only, isolated from hitboxes and actors. */
+.market-world[data-home-stock="true"] > .r31-env,
+.fd-world > .r31-env {
+  position:absolute!important; inset:0!important;
+  width:100%!important;height:100%!important;display:block;
+  pointer-events:none!important; user-select:none;
+  object-fit:fill!important; max-width:none!important;
+  border:none!important; margin:0!important;
+}
+.fd-room[data-cellar="open"] .r31-env,
+.fd-world[inert] .r31-env {display:none!important}
+@media (prefers-reduced-motion: reduce) { .r31-env {display:none!important} }
