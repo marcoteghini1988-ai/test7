@@ -23,7 +23,7 @@ jobs:
       (github.event.before == '725433c87cf6d7418bf9418295421cbf2b9b4af3' && github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]') ||
       (github.event.before == '190a164000ae5d48c3c14996d15e588fa35b1945' && github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]') ||
       (github.event.before == '29cbb4ad7b401cf3d155d64bf26a14ac63d8301a' && github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]') ||
-      (github.event.before == 'b6e45ececd79cb2e3577c2c1ea28dc15dc6605cd' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
+      (github.event.before == '57b0c90adff0b862790ac83f997d7c7064f8775f' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
       (github.event.before == '27915ee87b9541b40fac020598ffc0abd0988009' && github.event.head_commit.message == 'Evoluzioni Lince Solare TO3D [pages-lince-27915ee8]') ||
       (github.event.before == 'c157943b2c413c280c48f4e0bc23eab0b4afdf15' && github.event.head_commit.message == 'Integra Idrante e il pacchetto Acqua [pages-stage-idrante]') ||
       (github.event.before == 'aba5e3bcc00c7f6e4fc1ca68e7930befd6f1b387' && github.event.head_commit.message == 'Usura visiva Lince Comune [pages-lince-aba5e3bc]') ||
@@ -279,6 +279,12 @@ jobs:
           if new in Path('src/overhaul/cryptProgression.js').read_text():
            assert s.count(old)==1 and s.count(before)==1
            s=s.replace(old,new,1).replace(before,after,1)
+          else:
+           crypt=Path('src/overhaul/cryptProgression.js').read_text()
+           current=next((line for line in crypt.splitlines() if "const card=g.motherId==='E02'?" in line and "owned=!!card;" in line),None)
+           if current:
+            assert s.count(old)==1 and s.count(before)==1
+            s=s.replace(old,current,1).replace(before,current.replace("owned=!!card;","owned=stageAccess()&&!g.designPending||!!card;"),1)
           Path('/tmp/eclissi-sblocca-native-compatible.py').write_text(s)
           CRYPT_COMPAT_PY
           STAGE_NATIVE_UNLOCKS=1 python3 /tmp/eclissi-sblocca-native-compatible.py .
