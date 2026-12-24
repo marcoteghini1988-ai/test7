@@ -23,7 +23,7 @@ jobs:
       (github.event.before == '725433c87cf6d7418bf9418295421cbf2b9b4af3' && github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]') ||
       (github.event.before == '190a164000ae5d48c3c14996d15e588fa35b1945' && github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]') ||
       (github.event.before == '29cbb4ad7b401cf3d155d64bf26a14ac63d8301a' && github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]') ||
-      (github.event.before == 'a763d2970fd9946fd2a4ed42f5512688831c3423' && github.event.head_commit.message == 'Collaudo R9 orbita, botole, specchi e ripetizione [pages-stage-r9-rifiniture]') ||
+      (github.event.before == 'de65939f30aa844199f5cf99248ba4c38328d87d' && github.event.head_commit.message == 'Collaudo R9 orbita, botole, specchi e ripetizione [pages-stage-r9-rifiniture]') ||
       (github.event.before == '4a7fdcabd7c3b49cd137b0707164e4f15660d9ce' && github.event.head_commit.message == 'Rifinitura R8.1 atterraggio del premio Vento [pages-stage-r8-atterraggio]') ||
       (github.event.before == 'cc01a08c5cbc79e197d04c80691fbd6fefa4d37b' && github.event.head_commit.message == 'Collaudo R8 arene, monitor e meccaniche rifinite [pages-stage-r8-rifiniture]') ||
       (github.event.before == '7a2dde9ad81f9bc0309c2a31900c24bf40db51fb' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
@@ -123,14 +123,6 @@ jobs:
       (github.event.before == 'abf61249b5a26c96f7c769e620ab5c21d783b174' && github.event.head_commit.message == 'Pedana a pavimento e lavorazione Fulmine [pages-stage-fulmine]') ||
       (github.event.before == 'f2dd60ec4e7adca450330f46922b6f0880d22469' &&
       github.event.head_commit.message == 'Carica la revisione esatta del collaudo [pages-stage-loader]') ||
-      (github.event.before == 'c159ff9e17046f98d88d0a9155e2d7daabb25a31' &&
-      github.event.head_commit.message == 'Pubblica il collaudo con tutte le carte [pages-stage-completo]') ||
-      (github.event.before == 'a1113593bb356ba7faafe9bf1ce25ab23b2c4ca5' &&
-      github.event.head_commit.message == 'Collaudo con la collezione completa [pages-stage-collezione]') ||
-      (github.event.before == '305be43f8ff0e6923e7f2058f2ab44c37d5ba8be' &&
-      github.event.head_commit.message == 'Collaudo completo senza requisiti [pages-stage-libero]') ||
-      (github.event.before == '8a3b0fcb43a65248f7b4e8d3bfe09013a7f54e3c' &&
-      github.event.head_commit.message == 'Pubblica le prime dieci Strategie [pages-8a3b0fcb]') ||
       (github.event.before == '77bcbbc7b4caa6cfac4dd0968210a967b6385322' &&
       github.event.head_commit.message == 'Pubblica collaudo integrale Eclissi Stellare [pages-stage-77bcbbc7]') ||
       (github.event.before == '41a83cac1087d7df2183049be9d56a9a56ec60e7' &&
