@@ -139,3 +139,9 @@
 .fa-room[data-arena-inside=true] .fa-door-name{display:none!important}
 .fa-room[data-arena-approach=true] :is(.fa-door,.fa-action,.fa-panorama,.fa-boss-hit){pointer-events:none!important}
 .fa-room[data-arena-approach=true] .fa-door{visibility:hidden!important}
+
+/* R7: projected physical doorway and carved plaque, no decorative overlay. */
+.fa-room[data-arena-inside=true][data-fase=aperta] .fa-door{display:flex;align-items:flex-start;justify-content:center;overflow:visible;background:none!important;box-shadow:none!important;border:none!important}
+.fa-room[data-arena-inside=true][data-fase=aperta] .fa-door[hidden]{display:none!important}
+.fa-room[data-arena-inside=true][data-fase=aperta] .fa-door-name{display:block!important;position:absolute;top:-2%;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:none;width:max-content;font:700 clamp(.62rem,2.1vw,.94rem)/1 Georgia,serif;letter-spacing:.025em;text-shadow:0 2px 3px #000,0 1px 5px #000;color:#ffe9b2;pointer-events:none}
+.fa-room[data-arena-approach=true] .fa-rostrum,.fa-room[data-arena-approach=true] :is(.aea-swipe,.fa-luce-swipe){opacity:0;pointer-events:none!important;transition:opacity .2s ease}

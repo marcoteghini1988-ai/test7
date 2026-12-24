@@ -1,0 +1,15 @@
+.cdt-pane>.r7-foundry-npc{
+ position:absolute;z-index:3;pointer-events:none;left:var(--npc-x);top:var(--npc-y);
+ width:auto;height:var(--npc-h);aspect-ratio:2/3;transform:translate(-50%,-100%);
+ transform-origin:center bottom;isolation:isolate;
+}
+.r7-foundry-npc::before{
+ content:"";position:absolute;z-index:-1;left:20%;right:20%;height:5%;top:97%;
+ border-radius:50%;background:#160e0990;filter:blur(2.5px)
+}
+.r7-foundry-sprite{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 1px 2px #1c130a80)
+}
+/* Remain on service floor, under the production console and all native HUD. */
+.cdt-room[data-city=metallo] .cdt-console{z-index:4}

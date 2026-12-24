@@ -197,3 +197,11 @@ body>.vt-resident-layer{position:fixed;z-index:330}
 .vt-centrale-persona[data-giro=andata][data-state=cammino] .vt-centrale-step{transform:scaleX(-1)}
 .vt-centrale-persona[data-giro=lettura] .vt-resident-a{opacity:1}
 .vt-centrale-persona[data-giro=lettura] .vt-resident-b{opacity:0}
+
+/* An animated raster of the exact old contact pose preserves the registered
+   workbench; it replaces the previous two-piece whole-torso rocking effect. */
+.vt-resident-layer[data-raster-work=true] .vt-work-body,
+.vt-resident-layer[data-raster-work=true] .vt-work-upper{display:none!important}
+.vt-resident-layer[data-raster-work=true][data-speaking=false] .vt-resident-sprite .vt-resident-a{display:block!important;visibility:visible!important;opacity:1!important;animation:none!important}
+.vt-resident-layer[data-raster-work=true][data-speaking=false] .vt-resident-sprite .vt-resident-b{visibility:hidden!important}
+.vt-resident-layer[data-raster-work=true][data-speaking=true] .vt-resident-sprite .vt-resident-b{display:block!important;visibility:visible!important;opacity:1!important;animation:none!important}

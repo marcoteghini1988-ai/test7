@@ -32,6 +32,13 @@ function hud(el,signal){
  w.addEventListener('resize',place,{passive:true,signal});w.visualViewport?.addEventListener('resize',place,{passive:true,signal}); place();
  signal.addEventListener('abort',()=>{obs.disconnect();if(host.dataset.internoImmersivo==='arena-luce')delete host.dataset.internoImmersivo;},{once:true});
 }
+function openArenaWager(slug){
+ let w=window;
+ try{while(w!==w.parent){const f=w.frameElement;if(typeof f?.openEclissiWager==='function'){f.openEclissiWager(slug);return;}w=w.parent;}
+  if(typeof w.openEclissiWager==='function'){w.openEclissiWager(slug);return;}
+  w.dispatchEvent(new w.CustomEvent('eclissi-wager-open',{detail:{element:slug}}));
+ }catch{window.dispatchEvent(new CustomEvent('eclissi-wager-open',{detail:{element:slug}}));}
+}
 function open(o){
  if(!supported.has(o.slug)||dialog?.isConnected||!o.interior)return false;
  let mock=null;
@@ -50,15 +57,15 @@ function open(o){
  const header=node('header','fa-sign');header.append(node('h2','',o.title));el.append(header);
  const exit=btn('fa-exit eclissi-room-return','Torna in città');
  exit.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';el.append(exit);
- const boss=btn('fa-boss-hit','Parla con '+o.boss.name),door=btn('fa-door','Ingresso');el.append(boss,door);
+ const boss=btn('fa-boss-hit','Parla con '+o.boss.name),door=btn('fa-door','Ingresso'),plate=node('span','fa-door-name');door.append(plate);el.append(boss,door);
  const speech=node('section','fa-speech'),portrait=node('img','fa-speech-portrait'),info=node('div','fa-speech-copy'),quote=node('p','fa-quote');
  portrait.alt=''; quote.setAttribute('aria-live','polite');
  const next=btn('fa-speech-next jade-key','Continua','Continua');
  info.append(node('h3','',o.boss.name),quote,next);speech.append(portrait,info);el.append(speech);
- const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Scendi al campo','Scendi al campo');
+ const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Entra nel campo','Entra nel campo');
  status.setAttribute('role','status');footer.append(tier,prize,status,enter);el.append(footer);
  const swipe=node('p','aea-swipe','Scorri a destra o a sinistra');el.append(swipe);
- const entries=Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t}));
+ const entries=[...Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t})),{id:'wager',name:'Sfida puntata',amount:0}];
  let dragRAF=0,lastSwipe=-1000;
  let sentAt=-Infinity,profile=null,orbit=null,orbitLoading=false,model=null,selected=0,position=0,direction=0,animation=0,drag=null,dispatched=false,line=-1,notice='',actorError=false,oldPhase='';
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,19 +116,20 @@ function open(o){
   tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;
   const entry=entries[selected];
   tier.textContent=entry.name;
-  for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','3'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
-  prize.textContent=(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
-  enter.disabled=gravityHD||!o.available(entry.id);door.disabled=enter.disabled;
+  for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','4'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
+  prize.textContent=entry.id==='wager'?'Puntate in Crediti '+o.element:(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
+  enter.textContent=entry.id==='wager'?'Sfida puntata':'Entra nel campo';enter.setAttribute('aria-label',enter.textContent);
+  enter.disabled=entry.id!=='wager'&&(gravityHD||!o.available(entry.id));door.disabled=enter.disabled;
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&(actorError||gravityHD)&&!speaking)footer.hidden=false;
   if(gravityHD&&state!=='rovina')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
   status.hidden=!status.textContent;
   viewport.inert=speaking;
-  viewport.setAttribute('aria-label',duels?'Anello dell’Arena. Scorri a destra o a sinistra.':o.title);
+  viewport.setAttribute('aria-label',duels?'Galleria circolare sotto le gradinate. Scorri a destra o a sinistra.':o.title);
   loadOrbit();
   if(!drag&&orbit)draw();
  }
- function firedLabel(){door.setAttribute('aria-label','Ingresso '+entries[selected].name.toLowerCase());}
+ function firedLabel(){const name=entries[selected].name;door.setAttribute('aria-label','Ingresso '+name.toLowerCase());plate.textContent=name;}
  function block(){notice=phase()==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':'Prima sconfiggi il boss. Gli altri ingressi non sono ancora accessibili.';refresh();}
  function advance(){
   if(gravityHD||dispatched||!profile||phase()!=='prima')return;
@@ -131,11 +139,11 @@ function open(o){
   dispatched=true;line=-1;refresh();const launch=()=>{if(signal.aborted)return;close();o.challenge('boss');};if(orbit?.approach)orbit.approach(launch,resize);else launch();
  }
  function go(){
-  if(gravityHD||dispatched||drag?.horizontal||phase()!=='aperta'||!o.available(entries[selected].id)||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
+  if(dispatched||drag?.horizontal||phase()!=='aperta'||(entries[selected].id!=='wager'&&(gravityHD||!o.available(entries[selected].id)))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
-  const id=entries[selected].id,launch=()=>{if(!signal.aborted&&phase()==='aperta'&&o.available(id))o.challenge(id);};if(orbit?.approach)orbit.approach(launch);else launch();
+  const id=entries[selected].id,launch=()=>{if(signal.aborted||phase()!=='aperta')return;if(id==='wager')openArenaWager(o.slug);else if(o.available(id))o.challenge(id);};if(orbit?.approach)orbit.approach(launch);else launch();
  }
  function slide(target){
   if(phase()!=='aperta'||!authored&&!orbit){block();return;}

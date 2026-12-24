@@ -1,0 +1,11 @@
+/* Local NPC motion: no layout or hit targets for game controls. */
+.r7-deposito-operator{position:absolute;transform:translate(-50%,-100%);z-index:12;pointer-events:none;display:block;width:auto;}
+.r7-deposito-operator[hidden]{display:none!important}
+.r7-deposito-operator img{display:block;width:auto;height:100%;object-fit:contain;transform:scaleX(var(--r7-direction,1));transform-origin:50% 100%;filter:drop-shadow(1px 2px 2px rgb(0 0 0/.4))}
+.r7-deposito-operator::before{content:'';position:absolute;bottom:-1%;left:30%;width:40%;height:4%;border-radius:50%;background:#0007;filter:blur(2px);pointer-events:none}
+.luce-operatore:has(>.r7-luce-worker[data-ready])>span.luce-tecnico,.luce-operatore-officina:has(>.r7-luce-worker[data-ready])>span{display:none!important}
+.r7-luce-worker{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center bottom;pointer-events:none;}
+.r7-luce-worker:not([data-ready]){visibility:hidden}
+#inside .bay-cell .r7-local-workshop img{animation:none!important;transform:none!important;object-fit:contain;object-position:center bottom;width:100%;height:100%;}
+#inside .bay-cell:is([data-element=acqua],[data-element=ombra]) .r7-local-workshop{position:absolute;width:16%;height:min(22%,19cqh);top:81%;left:21%;transform:translate(-50%,-100%);z-index:6;pointer-events:none;}
+#inside #motherCell:is([data-element=acqua],[data-element=ombra]) .r7-local-workshop{left:79%;transform:translate(-50%,-100%) scaleX(-1)}

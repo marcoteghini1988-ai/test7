@@ -7,6 +7,7 @@ const plans=[
  {id:1,tier:'Facile',name:'Juqelvessa',note:'Ingresso occidentale · Luce',action:'Inizia la rivincita'},
  {id:5,tier:'Media',name:'Lirena Vessalun',note:'Ingresso centrale · Luce',action:'Inizia la rivincita'},
  {id:9,tier:'Difficile',name:'Ufficiale del reattore',note:'Ingresso orientale · Luce',action:'Inizia la rivincita'},
+ {id:'wager',tier:'Sfida puntata',name:'Sala delle puntate',note:'Crediti Luce · Sfida PvP',action:'Sfida puntata'},
 ];
 let dialog=null;
 const create=(name,cls,value)=>{const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;};
@@ -17,6 +18,13 @@ const sorenoLines=[
  'L’Eclisse Reale custodisce il riflesso della valle. Ora è nelle mie mani.',
  'Se vuoi restituirla alla Cripta, vieni a prendertela.'
 ];
+function openArenaWager(slug){
+ let w=window;
+ try{while(w!==w.parent){const f=w.frameElement;if(typeof f?.openEclissiWager==='function'){f.openEclissiWager(slug);return;}w=w.parent;}
+  if(typeof w.openEclissiWager==='function'){w.openEclissiWager(slug);return;}
+  w.dispatchEvent(new w.CustomEvent('eclissi-wager-open',{detail:{element:slug}}));
+ }catch{window.dispatchEvent(new CustomEvent('eclissi-wager-open',{detail:{element:slug}}));}
+}
 function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room arena-luce-native');el.setAttribute('aria-label','Arena di Eclisse Reale');
@@ -117,7 +125,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Luce'),
   create('p','','Puoi sfidare Vamor dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
-  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi ruotare dagli spalti tra le tre sfide.'),
+  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi percorrere la galleria sotto gli spalti e scegliere uno dei quattro ingressi.'),
   create('p','','Con l’Arena restaurata, le rivincite reali pagano 15, 30 o 45 Crediti Luce secondo la difficoltà. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
  el.append(info);
@@ -171,6 +179,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   return load;
  }
  function eligible(p,s){
+  if(p.id==='wager')return phase(s)==='aperta'&&!s.dialogueTour;
   if(mock)return false;
   if(mock||s.crossCity!==true)return false;
   if(p.id==='boss')return s.bossDefeated!==true&&s.bossAvailable===true&&s.won===9;
@@ -196,10 +205,10 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   el.dataset.fase=f;el.dataset.sandbox=String(!!mock);el.dataset.opponent=String(p.id);
   if(!load)void startOrbit();else if(paint)paint(point);
   canvas.hidden=!paint;
-  viewport.setAttribute('aria-label',rotating?'Orbita dell’Arena di Luce. Scorri a destra o sinistra.':'Interno dell’Arena di Luce.');
+  viewport.setAttribute('aria-label',rotating?'Galleria dell’Arena di Luce. Scorri a destra o sinistra.':'Interno dell’Arena di Luce.');
   if(rotating){
    viewport.setAttribute('role','slider');viewport.setAttribute('aria-valuemin','1');
-   viewport.setAttribute('aria-valuemax','3');viewport.setAttribute('aria-valuenow',String(selected));viewport.setAttribute('aria-valuetext',p.tier);
+   viewport.setAttribute('aria-valuemax','4');viewport.setAttribute('aria-valuenow',String(selected));viewport.setAttribute('aria-valuetext',p.tier);
   }else{
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
@@ -219,12 +228,12 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
   opponent.textContent=f==='rovina'?'Arena da ricostruire':rotating?p.tier+' · '+p.name:p.name;
   detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
-  if(rotating)detail.textContent=p.note+' · Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce';
+  if(rotating&&p.id!=='wager')detail.textContent=p.note+' · Vittoria: +'+({1:15,5:30,9:45}[p.id])+' Crediti Luce';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
-  const actionLabel=rotating?'Scendi al campo':p.action;
+  const actionLabel=p.id==='wager'?'Sfida puntata':rotating?'Entra nel campo':p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=true;
-  status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri dagli spalti per cambiare sfida.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Luce.');
+  status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri nella galleria per cambiare ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Luce.');
   if(rotating)status.textContent=notice||s.arenaNotice||'';
   status.hidden=rotating&&!status.textContent;
   if(intro){
@@ -258,7 +267,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  function fire(){
   const s=current(),f=phase(s),p=plans[f==='aperta'?selected:0],now=Date.now();
   if(f==='rovina'||(f==='aperta'&&p.id==='boss')||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
-  fired=now;if(p.id==='boss'&&eligible(p,s)){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
+  fired=now;if(p.id==='wager'){const go=()=>{if(!ended)openArenaWager('luce');};if(paint?.approach)paint.approach(go);else go();return;}if(p.id==='boss'&&eligible(p,s)){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
  }
  action.onclick=fire;
  door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};

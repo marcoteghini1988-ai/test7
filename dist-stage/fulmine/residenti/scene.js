@@ -9,8 +9,6 @@ const rooms=[
   'Se il frammento non combacia, non forzarlo. Ogni alloggio ha una sua misura.','verifica un frammento'],
  ['decisioni','.fd-room[open]','.fd-world',.481,.636,.215,'Tecnico di recupero','Stanza delle decisioni',
   'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici. Le lettere che trovi servono per la botola.','riordina i registri'],
- ['shop','dialog[open][aria-label="Mercato del territorio"]',null,.25,.81,.22,'Nilo','Venditore di Voltèra',
-  'Questi pacchetti sono di Fulmine. Quando ne scegli uno, paghi con i crediti prodotti dalla Centrale.','scansiona i pacchetti'],
  ['arena','.fa-room[open][data-fase=aperta]',null,.28,.61,.082,'Lena','Addetta alla pista',
   'Controllo che la pista scarichi a terra. Dopo il restauro puoi scorrere tra le tre sfide e scegliere da dove iniziare.','controlla la pista'],
 ];
@@ -29,7 +27,7 @@ const stationsFixed={
  'serrature':{layout:[.69,.67,.193],post:[.25,-.85,.85],visible:d=>d.getAttribute('data-stanza')==='centro'&&!d.querySelector('.f1-world[data-sala=centro][data-fase=apertura],.f1-world[data-sala=centro][data-fase=salita]'),anchor:d=>d.querySelector('.f1-world[data-sala=centro] .f1-plate'),pan:'.f1-stage'},
  'decisioni':{layout:[.44,.635,.217],post:[.235,-.67,.67],visible:d=>!d.querySelector('.fd-panel:not([hidden])'),anchor:d=>d.querySelector('.fd-world')},
  'shop':{layout:[.275,.82,.22],post:[.20,-.81,.81],visible:d=>!!d.querySelector('.market-room[data-page=""] .market-walk[data-stop=packs]'),anchor:d=>d.querySelector('.market-walk'),pan:'.market-walk'},
- 'arena':{layout:[.24,.61,.112],post:[.24,-.60,.60],visible:d=>d.getAttribute('data-opponent')==='9'&&d.getAttribute('data-fase')==='aperta'&&!d.querySelector('.fa-rules:not([hidden])'),anchor:d=>d.querySelector('.fa-panorama'),pan:'.fa-panorama'},
+ 'arena':{layout:[.86,.74,.094],post:[.24,-.60,.60],visible:d=>d.getAttribute('data-opponent')==='9'&&d.getAttribute('data-fase')==='aperta'&&!d.querySelector('.fa-rules:not([hidden])'),anchor:d=>d.querySelector('.fa-panorama'),pan:'.fa-panorama'},
 };
 function contactFor(id,wrap,host,doc,character,work){
  const config=stationsFixed[id];if(!config)return;
@@ -78,6 +76,15 @@ function setUp(host,doc,conf){
   const img=el(doc,'img','vt-resident-'+pose);img.src=abs('arte/'+id+'-'+pose+'.webp');img.alt='';img.draggable=false;return img;
  };
  const first=image('a'),second=image('b');
+ const rasterWorkName=['serrature','decisioni','arena'].includes(id)?'volt-'+id:null;
+ if(rasterWorkName)wrap.dataset.rasterWork='true';
+ const reduceMotion=doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
+ const syncRaster=()=>{
+  if(!rasterWorkName)return;
+  const art=abs('../../campagna/npc-motion/'+rasterWorkName+
+      ((speaking||wrap.hidden||doc.hidden||reduceMotion.matches)?'-still':'')+'.webp');
+  if(first.src!==art)first.src=art;
+ };
  character.append(first,second);
  const contact=contactFor(id,wrap,host,doc,character,second);
  const speech=el(doc,'section','vt-resident-speech');speech.setAttribute('aria-label','Dialogo con '+name);
@@ -90,12 +97,12 @@ function setUp(host,doc,conf){
  wrap.append(character,speech);
  host.append(wrap);
  let speaking=!modeSeen(id),removed=false;
- function update(){speech.hidden=!speaking;wrap.dataset.speaking=String(speaking);character.setAttribute('aria-expanded',String(speaking));}
+ function update(){speech.hidden=!speaking;wrap.dataset.speaking=String(speaking);character.setAttribute('aria-expanded',String(speaking));syncRaster();}
  character.onclick=()=>{speaking=!speaking;if(!speaking)markSeen(id);update();};
  done.onclick=()=>{markSeen(id);speaking=false;update();};
  function layout(){
   if(removed)return;
-  contact?.visibility();
+  contact?.visibility();syncRaster();
   const container=(contact?.anchor()||(anchor?host.querySelector(anchor):null))||host;
   const target=container.getBoundingClientRect(),box=wrap.getBoundingClientRect();
   if(!box.width||!box.height)return;
@@ -110,7 +117,8 @@ function setUp(host,doc,conf){
  observer.observe(host);observer.observe(wrap);const art=anchor&&host.querySelector(anchor);if(art)observer.observe(art);
  first.addEventListener('load',layout,{once:true});update();wrap.hidden=false;layout();
  contact?.watch(layout);
- return ()=>{removed=true;observer.disconnect();contact?.clean();wrap.remove();};
+ reduceMotion.addEventListener('change',syncRaster);doc.addEventListener('visibilitychange',syncRaster);
+ return ()=>{removed=true;observer.disconnect();contact?.clean();reduceMotion.removeEventListener('change',syncRaster);doc.removeEventListener('visibilitychange',syncRaster);wrap.remove();};
 }
 const centralPeople=[
  ['centrale','crediti','mira','Mira Valli','preme il comando di diagnosi del contatore',

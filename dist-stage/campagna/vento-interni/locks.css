@@ -159,3 +159,42 @@ body dialog[data-citta-uniforme] .cc-top{position:static!important}
 .vw-scena .vw-pane[data-motion=pack] .vw-foil{animation:r5-wind-packet .85s cubic-bezier(.15,.83,.3,1) both}
 .vw-scena .vw-frame .vw-foil{top:59%;}
 @keyframes r5-wind-packet{0%{top:70%;transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:59%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* R7 wind delivery: authored silk canopy and cords stay attached until touchdown. */
+.vw-scena .vw-frame{container-type:size}
+.vw-scena .vw-frame .vw-cart{top:var(--r4-lip);left:50%;width:40%;aspect-ratio:440/396;transform:translate(-50%,-100%);transform-origin:50% 100%;z-index:4;filter:drop-shadow(0 3px 4px #071d24a0);overflow:visible!important;clip-path:none!important;isolation:isolate}
+.vw-scena .vw-frame .vw-cart[hidden]{display:none!important}
+.vw-scena .vw-frame .vw-cart::before{display:none!important}
+.vw-scena .vw-frame .vw-cart .vw-cart-img,.vw-scena .vw-frame .vw-cart .vw-cart-open{position:absolute;inset:auto 0 0;width:100%;height:100%;object-position:center bottom;object-fit:contain;z-index:2}
+.vw-scena .vw-frame .vw-cart .vw-r7-canopy{display:none;position:absolute;inset:auto auto 76% 50%;width:181%;height:auto;max-width:none;aspect-ratio:2;object-fit:contain;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px #162b3555)}
+.vw-scena .vw-frame .vw-r7-groundshadow{position:absolute;left:34%;top:calc(var(--r4-lip) - 3%);width:32%;height:4%;border-radius:50%;background:#102026bb;filter:blur(4px);visibility:hidden;opacity:0;pointer-events:none;z-index:2}
+.vw-scena .vw-pane:is([data-phase="2"],[data-phase="3"]) .vw-r7-groundshadow{visibility:visible;opacity:.76}
+.vw-scena .vw-pane[data-motion=arrive] .vw-r7-groundshadow{animation:wind-r7-shadow 3.8s linear both}
+.vw-scena .vw-pane[data-motion=arrive] .vw-frame button.vw-cart{animation:wind-r7-descent 3.8s linear both}
+.vw-scena .vw-pane[data-motion=arrive] .vw-r7-canopy{display:block;animation:wind-r7-sail 3.8s ease-in-out both}
+.vw-scena .vw-pane[data-motion=arrive] .vw-frame .vw-cart:disabled{opacity:1!important;pointer-events:none}
+/* Front-camera entry begins outside the image's upper edge, never at the floor. */
+@keyframes wind-r7-descent{
+ 0%{top:-12%;transform:translate(-50%,-100%) translateX(-8cqw) rotate(-5deg) scale(.71)}
+ 13%{top:9%;transform:translate(-50%,-100%) translateX(-1cqw) rotate(2deg) scale(.77)}
+ 28%{top:32%;transform:translate(-50%,-100%) translateX(7cqw) rotate(5deg) scale(.86)}
+ 44%{top:55%;transform:translate(-50%,-100%) translateX(0) rotate(-2.2deg) scale(.94)}
+ 60%{top:calc(var(--r4-lip) - 8%);transform:translate(-50%,-100%) translateX(-2cqw) rotate(-1.3deg) scale(.99)}
+ 71%{top:calc(var(--r4-lip) - 1%);transform:translate(-50%,-100%) translateX(.6cqw) rotate(.6deg) scale(1)}
+ 78%,100%{top:var(--r4-lip);transform:translate(-50%,-100%) rotate(0) scale(1)}
+}
+/* After contact, tension is released and the light fabric is carried away by the same breeze. */
+@keyframes wind-r7-sail{
+ 0%,32%{transform:translateX(-50%) rotate(0deg) scaleX(.98);opacity:1}
+ 46%{transform:translateX(-50%) rotate(-1.7deg) scaleX(1.02);opacity:1}
+ 70%,78%{transform:translateX(-50%) rotate(0deg) scaleX(1);opacity:1}
+ 85%{transform:translateX(-33%) translateY(-45%) rotate(16deg) scaleY(.67) scaleX(.87);opacity:1}
+ 100%{transform:translateX(110%) translateY(-305%) rotate(49deg) scaleY(.39) scaleX(.72);opacity:1}
+}
+@keyframes wind-r7-shadow{0%,30%{opacity:.08;transform:translateX(1cqw) scale(.38)}55%{opacity:.35;transform:translateX(-2cqw) scale(.68)}78%,100%{opacity:.76;transform:none}}
+/* The already-drawn landing pad is never cut open, and has no lift. */
+.vw-scena .vw-frame .vw-foil{top:calc(var(--r4-lip) - 20%);width:21%}
+.vw-scena .vw-pane[data-motion=pack] .vw-foil{animation:wind-r7-pack .85s cubic-bezier(.15,.83,.3,1) both}
+@keyframes wind-r7-pack{0%{top:calc(var(--r4-lip) - 8%);transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:calc(var(--r4-lip) - 20%);transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.vw-scena .vw-pane[data-motion=arrive] .vw-frame .vw-cart,.vw-scena .vw-r7-groundshadow{animation:none!important}.vw-scena .vw-r7-canopy{display:none!important}}
+

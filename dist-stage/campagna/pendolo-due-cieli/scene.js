@@ -67,7 +67,7 @@ function open({onClose}={}){
   base.hidden=false;secret.hidden=true;gate.hidden=true;
   gate.classList.toggle('aperta',won.size===3&&!busy);
   shadows.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i)||i!==won.size;s.disabled=busy||dialogue||held;s.classList.toggle('distacco',active===i&&(busy||dialogue));s.classList.toggle('vinta',won.has(i));});
-  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||(active!==i&&i!==won.size);a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;});
+  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||(active!==i&&i!==won.size);a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,pose=(!a.hidden&&!reduce.matches&&!document.hidden)?new URL('../../npc-custodi-r7/gravita-'+(i+1)+'.webp',url('custode-1')).href:null;const next=pose||url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
   entry.hidden=true;
   altar.hidden=won.size!==3||busy||held;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;

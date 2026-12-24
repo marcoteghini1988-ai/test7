@@ -153,6 +153,77 @@ function fluidLayer(id,shapes){
  }
  return {canvas,update:s=>{state=s;},render};
 }
+/* R7: two physically separate layers sampled from the original rotor plate.
+   Stationary glass, radial ribs and centre hub remain registered; only the
+   three light blades, extracted through their own angular mattes, revolve. */
+function ventoBladeLayers(source,width,height,cx,cy){
+ const still=new Uint8ClampedArray(source),blades=new Uint8ClampedArray(source.length);
+ const tau=Math.PI*2,axes=[-75,43,171].map(d=>d*Math.PI/180);
+ const radius=Math.min(width,height)*.5,clamp=x=>Math.max(0,Math.min(1,x));
+ const distance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+ const near=(a)=>Math.min(...axes.map(b=>distance(a,b)));
+ const sample=(r,a)=>{
+  const sx=Math.max(0,Math.min(width-1,Math.round(cx+r*Math.cos(a))));
+  const sy=Math.max(0,Math.min(height-1,Math.round(cy+r*Math.sin(a))));
+  const k=4*(sy*width+sx);return [source[k],source[k+1],source[k+2]];
+ };
+ const lum=p=>.2126*p[0]+.7152*p[1]+.0722*p[2];
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy),rn=r/radius;
+  if(rn<.17||rn>.95)continue; // keep the hub and outer glass/rim immobile
+  const a=Math.atan2(dy,dx),da=near(a);if(da>.36)continue;
+  // Sample the *same* radial stratum from adjacent unaffected glass on both
+  // sides. The fixed concentric grooves therefore stay at their real radius.
+  const samples=[];
+  for(const off of [-.60,-.48,-.38,.38,.48,.60]){
+   const ang=a+off;if(near(ang)>.34)samples.push(sample(r,ang));
+  }
+  if(samples.length<2)continue;
+  samples.sort((u,v)=>lum(u)-lum(v));
+  const lo=samples[Math.floor((samples.length-1)/2)],hi=samples[Math.ceil((samples.length-1)/2)];
+  const base=lo.map((v,j)=>(v+hi[j])*.5),k=4*(y*width+x),p=[source[k],source[k+1],source[k+2]];
+  const lb=lum(base),lp=lum(p),contrast=lp-lb;
+  if(contrast<12||lp<73)continue;
+  // Bright pale blades differ from the deep teal glass. The angular limit
+  // and a gentle edge taper leave the fixed glazing's ribs and rings alone.
+  const edge=clamp((.36-da)/.075)*clamp((.95-rn)/.045)*clamp((rn-.17)/.035);
+  const pale=clamp((Math.min(p[0],p[1],p[2])-44)/45);
+  const alpha=clamp(contrast/Math.max(42,205-lb))*edge*pale;
+  if(alpha<.025)continue;
+  for(let j=0;j<3;j++){
+   still[k+j]=base[j];
+   blades[k+j]=Math.round(Math.max(0,Math.min(255,(p[j]-(1-alpha)*base[j])/alpha)));
+  }
+  blades[k+3]=Math.round(alpha*255);
+ }
+ return {still,blades};
+}
+function ventoRotorArtwork(cell,drawing,bounds,origin){
+ const [x,y,w,h]=bounds,glass=document.createElement('canvas'),rotor=document.createElement('canvas');
+ glass.className='cdt-vento-glass';rotor.className='cdt-vento-blades';
+ glass.setAttribute('aria-hidden','true');rotor.setAttribute('aria-hidden','true');
+ rotor.style.transformOrigin=((origin[0]-x)/w*100)+'% '+((origin[1]-y)/h*100)+'%';
+ cell.append(glass,rotor);
+ function coat(src){
+  try{
+   if(!src.naturalWidth||!src.naturalHeight)return;
+   const px=Math.round(x/100*src.naturalWidth),py=Math.round(y/100*src.naturalHeight);
+   const pw=Math.max(8,Math.round(w/100*src.naturalWidth)),ph=Math.max(8,Math.round(h/100*src.naturalHeight));
+   glass.width=rotor.width=pw;glass.height=rotor.height=ph;
+   const gc=glass.getContext('2d',{willReadFrequently:true}),rc=rotor.getContext('2d');
+   if(!gc||!rc)return;
+   gc.drawImage(src,px,py,pw,ph,0,0,pw,ph);
+   const input=gc.getImageData(0,0,pw,ph);
+   const cx=(origin[0]-x)/w*pw,cy=(origin[1]-y)/h*ph;
+   const output=ventoBladeLayers(input.data,pw,ph,cx,cy);
+   gc.putImageData(new ImageData(output.still,pw,ph),0,0);
+   rc.putImageData(new ImageData(output.blades,pw,ph),0,0);
+   cell.dataset.ventoRotorReady='true';
+  }catch{ /* Same static artwork is the safe fallback if canvas is unavailable. */ }
+ }
+ const source=new Image();source.crossOrigin='anonymous';source.onload=()=>coat(source);source.src=drawing.src;
+}
+
 let active;
 function open({slug,element,title,eco,onClose,onUpdate,payment}){
  const theme=materials[slug],plant=eco?.plantDeposits;
@@ -210,7 +281,7 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
     // Move only the artwork already behind this physical window; the building and frame stay still.
     const material=el('img',rotor?'cdt-element-rotor':'cdt-element-material');material.src=drawing.src;material.alt='';material.draggable=false;
     Object.assign(material.style,{left:(-x/w*100)+'%',top:(-y/h*100)+'%',width:(100/w*100)+'%',height:(100/h*100)+'%',right:'auto',bottom:'auto',transformOrigin:origin[0]+'% '+origin[1]+'%'});
-    cell.append(material);if(rotor)cell.dataset.rotor='true';
+    if(rotor&&slug==='vento'){cell.dataset.rotor='true';ventoRotorArtwork(cell,drawing,bounds,origin);}else{cell.append(material);if(rotor)cell.dataset.rotor='true';}
     cell.append(charge,pulse);overlay.append(cell);return cell;
    });
    pane.append(drawing,overlay);rail.append(pane);return {pane,lamps};

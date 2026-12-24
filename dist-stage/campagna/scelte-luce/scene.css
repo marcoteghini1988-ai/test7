@@ -235,3 +235,11 @@
  95.58299%{background-position:83.33333% 100.00000%}
  100.00000%{background-position:100.00000% 100.00000%}
 }
+
+/* R7 viaggio */
+
+/* Native trapdoor frames still open, but the staircase is a spatial journey. */
+.lsc-room[data-cellar=open] .lsc-cellar{animation:none!important}
+.lsc-room .lsc-cellar-stairs{background:linear-gradient(180deg,#11696b,#103940 60%,#08272d);border:1px solid #deb77a;border-radius:26px;min-height:44px;width:fit-content;height:auto;padding:7px 16px;box-shadow:0 3px 8px #0008;display:block;}
+.lsc-room[data-journey-progress]>.lsc-title{z-index:33;pointer-events:none}
+

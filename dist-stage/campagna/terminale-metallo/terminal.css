@@ -80,3 +80,19 @@
 .term-scene[data-room="2"] .term-actor{left:22%;top:49%;width:22%;height:28%}
 .term-gate-leaf.left{border-right:1px solid #25211d}.term-gate-leaf.right{border-right:1px solid #25211d}
 .term-gate-leaf{transition-duration:2.1s}
+
+/* R7: fixed bridge above continuous cargo path. */
+.term-rig-r2{z-index:3;pointer-events:none}
+.term-scene .term-world .term-container:disabled{opacity:1!important;pointer-events:none}
+.term-canvas:has(.term-rig-r2:not([hidden])) .term-container{left:34%;top:54%;width:32%;height:28%;animation:none!important;transform:none!important}
+.term-scene .term-gate-leaf{transition:transform 2.1s cubic-bezier(.36,.03,.19,1);will-change:transform}
+.term-caption{max-width:calc(100% - 24px);white-space:normal}
+.term-world::after{content:'';position:absolute;inset:0;background:#11100e;pointer-events:none;z-index:8;opacity:0}
+.term-scene[data-transit=walk] .term-canvas{transform-origin:50% 55%;animation:term-r7-walk 1.35s cubic-bezier(.39,.02,.71,1) both}
+.term-scene[data-transit=walk] .term-world::after{animation:term-r7-threshold 1.35s ease-in both}
+.term-scene[data-transit=threshold] .term-world::after{opacity:1}
+.term-scene[data-transit=arrived] .term-world::after{animation:term-r7-arrived .42s ease-out both}
+@keyframes term-r7-walk{0%{transform:translate(-50%,-50%) scale(1)}34%{transform:translate(-50%,-50%) scale(1.13) translateY(.15%)}100%{transform:translate(-50%,-50%) scale(2.4)}}
+@keyframes term-r7-threshold{0%,55%{opacity:0}100%{opacity:1}}
+@keyframes term-r7-arrived{0%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.term-scene .term-canvas{animation:none!important}.term-world::after{animation:none!important;opacity:0!important}}

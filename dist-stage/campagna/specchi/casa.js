@@ -130,7 +130,7 @@ function open({onClose}={}){
   d.dataset.custode=person?String(index):'';
   if(person)plate.dataset.uscita=person.side;else delete plate.dataset.uscita;
   if(pending)d.dataset.attesa=pending.attempt;else delete d.dataset.attesa;
-  if(index&&actorIndex!==index&&asset){actor.src=asset;portrait.src=src(person.asset+'-ritratto.webp');}
+  if(index&&asset){const moving=(!reduced.matches&&!document.hidden)?new URL('../npc-custodi-r7/luce-'+index+'.webp',art).href:asset;if(actor.src!==moving)actor.src=moving;if(actorIndex!==index)portrait.src=src(person.asset+'-ritratto.webp');}
   actorIndex=index;
   actor.hidden=!asset;guardianShadow.hidden=!asset;
   card.hidden=!person;object.hidden=turning||!state.reward;

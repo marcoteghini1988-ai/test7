@@ -1,5 +1,226 @@
 (()=>{
 'use strict';
+// R7 — travel inside a spatial, photo-textured environment. The authored landing
+// pictures are only endpoints: every stair is an independent physical tread and
+// riser; the player camera actually walks along the ordered height profile.
+const EclissiTravelR7=(()=>{
+ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},ease=(a,b,t)=>a+(b-a)*t;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const stepHeight=.19,stepDepth=.48,steps=13,begin=1.5,end=begin+steps*stepDepth,finish=end+2.35;
+ function img(src){return Object.assign(new Image(),{src,decoding:'async'});}
+ async function ready(images){await Promise.allSettled(images.map(im=>im?.decode?.()));}
+ function sheet(host){
+  const layer=document.createElement('div'),c=document.createElement('canvas');
+  layer.className='eclissi-journey-r7';layer.setAttribute('aria-hidden','true');
+  Object.assign(layer.style,{position:'absolute',inset:'0',overflow:'hidden',zIndex:'32',background:'#0b1115',pointerEvents:'auto',touchAction:'none'});
+  Object.assign(c.style,{width:'100%',height:'100%',display:'block',objectFit:'cover'});
+  layer.append(c);host.append(layer);
+  const ctx=c.getContext('2d',{alpha:false});
+  const size=()=>{const r=host.getBoundingClientRect?.()||{width:host.clientWidth,height:host.clientHeight},w=Math.max(1,r.width||393),h=Math.max(1,r.height||852),f=Math.min(1.45,560/w,1000/h);
+   const W=Math.round(w*f),H=Math.round(h*f);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}return [W,H];};
+  return {layer,c,ctx,size,remove(){layer.remove()}};
+ }
+ function crop(im,x,y,w,h){return {im,x,y,w,h};}
+ function normalized(im,x,y,w,h){const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;return crop(im,x*W,y*H,w*W,h*H);}
+ function cover(ctx,im,W,H,scale=1,ax=.5,ay=.5){
+  if(!(im?.naturalWidth||im?.width))return;
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(W/iw,H/ih)*scale;
+  const dw=iw*s,dh=ih*s;ctx.drawImage(im,(W-dw)*ax,(H-dh)*ay,dw,dh);
+ }
+ // Clip in camera space rather than distorting anything crossing the eye plane.
+ function clipNear(poly,near=.16){
+  const out=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],ina=a.z>=near,inb=b.z>=near;if(ina)out.push(a);if(ina!==inb){const t=(near-a.z)/(b.z-a.z);const inter={};for(const k of ['x','y','z','u','v'])inter[k]=ease(a[k],b[k],t);out.push(inter)}}return out;
+ }
+ function affine(ctx,t,p,q,r){
+  const A=t.x+t.w*p.u,B=t.y+t.h*p.v,C=t.x+t.w*q.u,D=t.y+t.h*q.v,E=t.x+t.w*r.u,F=t.y+t.h*r.v;
+  const det=(C-A)*(F-B)-(D-B)*(E-A);if(Math.abs(det)<.001)return;
+  const a=((q.sx-p.sx)*(F-B)-(r.sx-p.sx)*(D-B))/det,b=((q.sy-p.sy)*(F-B)-(r.sy-p.sy)*(D-B))/det,
+   c=((C-A)*(r.sx-p.sx)-(E-A)*(q.sx-p.sx))/det,d=((C-A)*(r.sy-p.sy)-(E-A)*(q.sy-p.sy))/det,e=p.sx-a*A-c*B,f=p.sy-b*A-d*B;
+  ctx.save();ctx.beginPath();
+  // Fractional overlap hides hairline cracks between affine texture triangles.
+  const mx=(p.sx+q.sx+r.sx)/3,my=(p.sy+q.sy+r.sy)/3;
+  for(const [i,v] of [p,q,r].entries()){const len=Math.hypot(v.sx-mx,v.sy-my)||1,x=v.sx+(v.sx-mx)/len*.42,y=v.sy+(v.sy-my)/len*.42;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();ctx.clip();ctx.setTransform(a,b,c,d,e,f);ctx.drawImage(t.im,t.x,t.y,t.w,t.h,t.x,t.y,t.w,t.h);ctx.restore();
+ }
+ function buildStairs(sgn,tex,arrival){
+  const faces=[],half=1.25,ceil=3.0,gh=z=>sgn*stepHeight*clamp((z-begin)/stepDepth,0,steps),height=(i)=>sgn*stepHeight*i;
+  const quad=(verts,texture,tint=0)=>faces.push({verts,texture,tint});
+  const floor=(z0,z1,y,tx=tex.floor,tint=.03)=>{
+   // Preserve the photographed material's physical aspect instead of
+   // stretching a single raster strip across the whole staircase.
+   const span=Math.max(1,Math.ceil((z1-z0)/.62));
+   for(let j=0;j<span;j++){const a=ease(z0,z1,j/span),b=ease(z0,z1,(j+1)/span);
+    for(let k=0;k<3;k++){const l=ease(-half,half,k/3),r=ease(-half,half,(k+1)/3);quad([[l,y,a],[r,y,a],[r,y,b],[l,y,b]],tx,tint);}
+   }
+  };
+  const wall=(side,z0,z1,y0,y1)=>{
+   const span=Math.max(1,Math.ceil((z1-z0)/.75)),vertical=4;
+   for(let j=0;j<span;j++){
+    const a=ease(z0,z1,j/span),b=ease(z0,z1,(j+1)/span),ya=ease(y0,y1,j/span),yb=ease(y0,y1,(j+1)/span);
+    for(let k=0;k<vertical;k++){let bot=ceil*k/vertical,top=ceil*(k+1)/vertical;
+     quad([[side*half,ya+top,a],[side*half,yb+top,b],[side*half,yb+bot,b],[side*half,ya+bot,a]],tex.wall,.13);
+    }
+   }
+  };
+  function bar(x,y,z0,z1,y1,radius=.035){
+   quad([[x-radius,y-radius,z0],[x+radius,y-radius,z0],[x+radius,y1-radius,z1],[x-radius,y1-radius,z1]],tex.rail,.18);
+   quad([[x-radius,y+radius,z0],[x-radius,y-radius,z0],[x-radius,y1-radius,z1],[x-radius,y1+radius,z1]],tex.rail,.1);
+   quad([[x-radius,y+radius,z0],[x+radius,y+radius,z0],[x+radius,y1+radius,z1],[x-radius,y1+radius,z1]],tex.rail,.06);
+  }
+  floor(-2,begin,0);
+  for(let i=0;i<steps;i++){
+   const z0=begin+i*stepDepth,z1=z0+stepDepth,y=height(i),next=height(i+1);
+   // Each actual step has horizontal textured top and vertical textured edge.
+   floor(z0,z1,y);
+   for(let k=0;k<3;k++){const l=ease(-half,half,k/3),r=ease(-half,half,(k+1)/3);quad([[l,next,z1],[r,next,z1],[r,y,z1],[l,y,z1]],tex.riser,.18);}
+  }
+  floor(end,finish+1,height(steps));
+  // Walls and ceiling converge in world space; they are textured panels at
+  // independently spaced depths, not a photograph scaled up.
+  const bounds=[-2,0,begin,...Array.from({length:steps},(_,i)=>begin+(i+1)*stepDepth),end+1.15,finish+1];
+  for(let i=1;i<bounds.length;i++){
+   const a=bounds[i-1],b=bounds[i],ya=gh(a),yb=gh(b);
+   wall(1,a,b,ya,yb);wall(-1,a,b,ya,yb);
+   for(let k=0;k<4;k++){const l=ease(-half,half,k/4),r=ease(-half,half,(k+1)/4);
+    quad([[l,ya+ceil,a],[r,ya+ceil,a],[r,yb+ceil,b],[l,yb+ceil,b]],tex.wall,.38);
+   }
+   for(const side of [-1,1]){
+    const x=side*1.03;
+    bar(x,ya+.92,a,b,yb+.92);
+    if(i%2===0)quad([[x-.035,ya,a],[x+.035,ya,a],[x+.035,ya+.92,a],[x-.035,ya+.92,a]],tex.rail,.11);
+   }
+  }
+  // Exact destination view appears within the forward opening (the viewer
+  // passes this plane only after climbing/descending the entire flight).
+  const g=height(steps),portal=finish+.65;
+  quad([[-half,g+2.95,portal],[half,g+2.95,portal],[half,g,portal],[-half,g,portal]],arrival,0);
+  return {faces,gh};
+ }
+ function renderStairs({ctx,W,H,geometry,camera}){
+  const {faces}=geometry,{x,y,z,pitch}=camera,cs=Math.cos(pitch),sn=Math.sin(pitch),f=H*.75;
+  const transformed=[];for(const face of faces){
+   const q=face.verts.map(([X,Y,Z],i)=>{const a=X-x,b=Y-y,c=Z-z;return {x:a,y:b*cs-c*sn,z:b*sn+c*cs,u:[0,1,1,0][i],v:[0,0,1,1][i]}});
+   const clipped=clipNear(q);if(clipped.length<3)continue;
+   for(const p of clipped){p.sx=W/2+f*p.x/p.z;p.sy=H*.47-f*p.y/p.z;}
+   if(clipped.every(p=>p.sx<0)||clipped.every(p=>p.sx>W)||clipped.every(p=>p.sy<0)||clipped.every(p=>p.sy>H))continue;
+   transformed.push({poly:clipped,texture:face.texture,tint:face.tint,depth:clipped.reduce((sum,p)=>sum+p.z,0)/clipped.length});
+  }
+  ctx.fillStyle='#101920';ctx.fillRect(0,0,W,H);
+  transformed.sort((a,b)=>b.depth-a.depth);
+  for(const {poly,texture,tint} of transformed){
+   for(let i=1;i+1<poly.length;i++)affine(ctx,texture,poly[0],poly[i],poly[i+1]);
+   if(tint){ctx.beginPath();poly.forEach((v,i)=>i?ctx.lineTo(v.sx,v.sy):ctx.moveTo(v.sx,v.sy));ctx.closePath();ctx.fillStyle='rgba(0,0,0,'+tint+')';ctx.fill();}
+  }
+  // Lighting falloff at peripheral vision, not a flat screenshot overlay.
+  const shade=ctx.createRadialGradient(W/2,H*.49,H*.13,W/2,H*.49,H*.7);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.32)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ }
+ function material(source,style,wallImage=source){
+  if(style==='ice')return {wall:normalized(wallImage,.35,.36,.30,.23),floor:normalized(wallImage,.33,.79,.34,.15),riser:normalized(source,.28,.69,.43,.025),rail:normalized(source,.45,.245,.08,.025)};
+  if(style==='light')return {wall:normalized(source,.43,.42,.12,.12),floor:normalized(source,.30,.81,.45,.16),riser:normalized(source,.13,.61,.12,.07),rail:normalized(source,.205,.44,.025,.18)};
+  return {wall:normalized(source,.72,.24,.13,.075),floor:normalized(source,.28,.84,.42,.13),riser:normalized(source,.035,.507,.11,.025),rail:normalized(source,.244,.367,.018,.10)};
+ }
+ // Host callbacks mutate game state only after the actual route has finished.
+ async function stairs({host,from,to,materialImage=from,wallImage=materialImage,style='ice',up=true,anchor=[.5,.51],duration=5150,valid=()=>host.isConnected,onFinish}){
+  if(reduced()){if(valid())onFinish?.();return true;}
+  await ready([from,to,materialImage,wallImage]);if(!valid())return false;
+  const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
+  const sgn=up?1:-1,geo=buildStairs(sgn,material(materialImage,style,wallImage),normalized(to,0,0,1,1));
+  let start=null,frame=0;
+  return new Promise(resolve=>{
+   function complete(ok){view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
+   function tick(now){
+    if(!valid()){complete(false);return;}
+    if(start===null)start=now;
+    const t=clamp((now-start)/duration),[W,H]=view.size();
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+    if(t<.16){
+     const q=smooth(t/.16);cover(ctx,from,W,H,1+2.25*q,anchor[0],anchor[1]);ctx.fillStyle='rgba(6,11,15,'+smooth((q-.61)/.39)*.77+')';ctx.fillRect(0,0,W,H);
+    }else if(t<.90){
+     const q=(t-.16)/.74,course=smooth(q),z=ease(.03,finish-1.43,course),step=(z-begin)/stepDepth,walking=clamp((z-begin)/.6)*clamp((end+1-z)/.9);
+     // Vertical grade is based on the real flight slope, with a tiny organic
+     // head bob for each tread. Ascent and descent follow opposite gradients.
+     const bob=.045*Math.sin(step*Math.PI*2)*walking;
+     const pitch=sgn*.14*walking;
+     const camera={x:.026*Math.sin(step*Math.PI)*walking,y:geo.gh(z)+1.62+bob,z,pitch};
+     renderStairs({ctx,W,H,geometry:geo,camera});
+     if(q<.055){ctx.fillStyle='rgba(6,11,15,'+((1-q/.055)*.74)+')';ctx.fillRect(0,0,W,H);}
+    }else{
+     const q=smooth((t-.90)/.10),z=finish-1.43;
+     // Settle exactly onto the destination's normal framing as the player
+     // emerges from the portal, after every tread has already been passed.
+     renderStairs({ctx,W,H,geometry:geo,camera:{x:0,y:geo.gh(z)+1.62,z,pitch:0}});
+     ctx.globalAlpha=q;cover(ctx,to,W,H,1+.08*(1-q),.5,.53);ctx.globalAlpha=1;
+    }
+    host.dataset.journeyProgress=String(Math.round(t*100));frame++;
+    if(t<1){requestAnimationFrame(tick);}else{delete host.dataset.journeyProgress;complete(true);}
+   }
+   requestAnimationFrame(tick);
+  });
+ }
+ // A suspended cabin POV. Near cable tower moves in its own perspective
+ // plane while distant mountains remain fixed except for small parallax.
+ // The tower passes toward and above the viewer; no full-scene magnification
+ // is used to impersonate travel.
+ async function cable({host,from,to,route,tower,cabin,outbound,valid=()=>host.isConnected,onFinish,duration=9200}){
+  if(reduced()){if(valid())onFinish?.();return true;}
+  await ready([from,to,route,tower,cabin]);if(!valid())return false;
+  const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
+  // Tower art silhouette uses its authentic crossbeam, shaft and foot, not a
+  // rectangle cut out of the mountains. Points live in the source art's UVs.
+  const silhouette=[[.398,.355],[.425,.355],[.425,.351],[.571,.351],[.572,.355],[.61,.355],[.615,.376],[.596,.397],[.568,.405],[.548,.43],[.545,.64],[.55,.74],[.563,.81],[.587,.89],[.49,.94],[.397,.88],[.431,.80],[.449,.74],[.458,.64],[.46,.43],[.435,.405],[.404,.4],[.382,.382]];
+  const towerW=tower.naturalWidth||tower.width,towerH=tower.naturalHeight||tower.height;
+  let start=null;
+  return new Promise(resolve=>{
+   function complete(ok){view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
+   function tick(now){
+    if(!valid()){complete(false);return;}
+    if(start===null)start=now;
+    const t=clamp((now-start)/duration),[W,H]=view.size(),departure=smooth((t-.04)/.15),arrival=smooth((t-.8)/.18);
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#151e27';ctx.fillRect(0,0,W,H);
+    if(t<.17){
+     const q=smooth(t/.17);cover(ctx,from,W,H,1+2.1*q,.5,outbound?.43:.82);
+     // Cabin window frame comes into view while boarding the actual vehicle.
+     const cw=W*1.03,ch=cw*(cabin.naturalHeight||cabin.height)/(cabin.naturalWidth||cabin.width);
+     if(q>.45){ctx.globalAlpha=smooth((q-.45)/.55);ctx.drawImage(cabin,(W-cw)/2,H-ch+ch*(1-q),cw,ch);ctx.globalAlpha=1;}
+    }else if(t<.89){
+     const q=clamp((t-.17)/.72),pos=smooth(q),phase=outbound?pos:1-pos;
+     const sway=.0045*Math.sin(q*7*Math.PI)*Math.sin(q*Math.PI),roll=.006*Math.sin(q*5*Math.PI)*Math.sin(q*Math.PI);
+     // Whole view only rotates with the minute suspended-cabin sway. Distant
+     // terrain moves a few pixels; depth of tower is modelled separately.
+     ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-roll);ctx.translate(-W/2+sway*W,-H/2);
+     if(outbound){ctx.translate(W,0);ctx.scale(-1,1);}
+     cover(ctx,route,W,H,1.08+(.07*Math.pow(pos,4)),.5,.41);
+     if(outbound){ctx.scale(-1,1);ctx.translate(-W,0);}
+     // Reach the same central cable mast in both directions. Its top follows
+     // the cable's optical convergence, ascends above the cabin and its foot
+     // falls below the cabin floor as the player travels underneath.
+     const p=clamp(q/.53),depth=1.08-p;
+     if(q<.53){
+      const sc=.30/depth,tw=W*sc,th=tw*towerH/towerW;
+      // The gondola runs beside the mast, on one of the twin overhead cables:
+      // the real pylon passes outside the window on the appropriate side.
+      const lateral=(outbound?-1:1)*2.1*W*smooth((p-.69)/.31);
+      const topY=H*(.49-.74*Math.pow(p,1.8)),dx=W*.5-tw*.5+lateral,dy=topY-th*.355;
+      ctx.save();ctx.beginPath();silhouette.forEach(([u,v],i)=>i?ctx.lineTo(dx+u*tw,dy+v*th):ctx.moveTo(dx+u*tw,dy+v*th));ctx.closePath();ctx.clip();ctx.drawImage(tower,dx,dy,tw,th);ctx.restore();
+     }
+     ctx.restore();
+     // Cabin body remains attached to the camera. It neither travels down the
+     // valley as a sticker nor moves independently of the player's perspective.
+     const cw=W*1.08,ch=cw*(cabin.naturalHeight||cabin.height)/(cabin.naturalWidth||cabin.width);
+     ctx.save();ctx.translate(W/2,H+ch*.13);ctx.rotate(roll*.45);ctx.drawImage(cabin,-cw/2,-ch*1.13,cw,ch);ctx.restore();
+    }else{
+     const q=smooth((t-.89)/.11);cover(ctx,to,W,H,1+.22*(1-q),.5,.56);
+     const cw=W*1.08,ch=cw*(cabin.naturalHeight||cabin.height)/(cabin.naturalWidth||cabin.width);
+     ctx.drawImage(cabin,(W-cw)/2,H-ch+ch*q,cw,ch);
+    }
+    host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;complete(true);}
+   }
+   requestAnimationFrame(tick);
+  });
+ }
+ return Object.freeze({stairs,cable,img,clipNear,buildStairs,renderStairs});
+})();
+
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
 const source=new URL('stanza.webp',base).href, demoKey='eclissi.collaudo.fulmine.decisioni.amici.v1';
 const paint=new Image();paint.decoding='async';paint.src=source;
@@ -112,8 +333,8 @@ async function open({onClose,onError}={}){
    });
    hatch.tabIndex=mode==='owner'?0:-1;
    hatch.dataset.state=s.unlocked?'open':s.count===3?'ready':'locked';
-   hatchMark.textContent=s.unlocked?'Botola aperta':'';
-   hatch.setAttribute('aria-label',s.unlocked?'Botola aperta':'Lucchetto della botola');
+   hatchMark.textContent=s.unlocked?'Scendi':'';
+   hatch.setAttribute('aria-label',s.unlocked?'Scendi dalla botola':'Lucchetto della botola');
   }
   function toast(text){
    clearTimeout(toastTimer);status.textContent=text;status.dataset.toast='';
@@ -156,7 +377,7 @@ async function open({onClose,onError}={}){
   }
   function showLock(){
    if(mode!=='owner')return;
-   if(s.unlocked){reveal();return;}
+   if(s.unlocked){void descend();return;}
    showPanel('lock','Lucchetto della botola','Gira le ruote. Leggi le lettere dei bauli da sinistra a destra.');
    const face=makeLock('fd-lock-close');face.removeAttribute('aria-hidden');const bank=node('div','fd-lock-wheels');
    face.append(bank);panel.append(face);
@@ -211,34 +432,52 @@ async function open({onClose,onError}={}){
     timer=setTimeout(()=>{
      s.unlocked=true;save();update();ding('pavimento');hatch.dataset.pulse='';
      face.dataset.cleared='true';
-     timer=setTimeout(()=>{if(!closing)reveal();},reduced?30:580);
+     timer=setTimeout(()=>{if(!closing){clearPanel();void descend();}},reduced?30:580);
     },reduced?30:500);
    });
    panel.append(problem,confirm);const cancel=closePanel('Torna nella stanza',hatch);
    bank.querySelector('[role=spinbutton]').focus();
   }
-  function reveal(){
-   showPanel('final','Botola aperta','Qui trovi il frammento speciale a due punte, l’unico che apre la quarta serratura.');
-   const keyArt=node('img','fd-special-key');keyArt.src=new URL('../frammento/quarta-frammento.webp',base).href;
-   keyArt.alt='Frammento speciale di Fulmine a due punte';panel.append(keyArt);
-   let found=false;try{found=localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')==='trovato';}catch{}
-   if(found){panel.append(node('p','fd-footnote','Quarto frammento già raccolto.'));}
-   else{
-    const collect=button('Raccogli il quarto frammento',()=>{
-     try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');reveal();}
-     catch{toast('Impossibile salvare il frammento. Riprova.');}
-    });
-    panel.append(collect);
-   }
-   panel.append(node('p','fd-footnote','La serratura speciale custodisce un pacchetto da sette carte.'));
-   closePanel('Torna nella stanza',hatch).focus();
+  const fragmentCollected=()=>{try{return ['trovato','usato'].includes(localStorage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1'));}catch{return false;}};
+  function cellar(){
+   if(el._cellar)return el._cellar;
+   const layer=node('div','fd-cellar-r7');layer.hidden=true;layer.setAttribute('role','region');layer.setAttribute('aria-label','Sotterraneo della Stanza delle Decisioni');
+   const view=node('div','fd-cellar-view-r7'),picture=node('img','fd-cellar-picture-r7');picture.alt='Sotterraneo di Fulmine con scalinata e piedistallo';picture.src=new URL('sotterraneo-r7.webp',base).href;
+   const stairs=button('Risali',ascend,'fd-cellar-stairs-r7');stairs.setAttribute('aria-label','Risali le scale verso la Stanza delle Decisioni');
+   const gem=button('',collectFragment,'fd-cellar-gem-r7');gem.setAttribute('aria-label','Raccogli il frammento speciale di Fulmine');
+   const art=node('img');art.alt='Frammento speciale di Fulmine';art.src=new URL('../frammento/quarta-frammento.webp',base).href;gem.append(art);
+   view.append(picture,stairs,gem);layer.append(view);el.insertBefore(layer,title);
+   return el._cellar={layer,picture,stairs,gem};
+  }
+  function collectFragment(){
+   if(mode!=='underground'||fragmentCollected())return;
+   try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();c.gem.hidden=true;ding('incastro');toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
+  }
+  async function descend(){
+   if(!s.unlocked||mode!=='owner'||closing)return;
+   mode='descend';update();const c=cellar();
+   try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
+   if(closing)return;
+   world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
+   await EclissiTravelR7.stairs({host:el,from:paint,to:c.picture,materialImage:c.picture,style:'lightning',up:false,anchor:[.73,.609],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+    c.gem.hidden=fragmentCollected();c.layer.hidden=false;
+    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
+   }});
+  }
+  async function ascend(){
+   if(mode!=='underground'||closing)return;
+   const c=cellar();mode='ascend';c.layer.inert=true;
+   await EclissiTravelR7.stairs({host:el,from:c.picture,to:paint,materialImage:c.picture,style:'lightning',up:true,anchor:[.17,.41],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+    delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;world.inert=false;footer.hidden=false;exit.hidden=false;
+    title.querySelector('h2').textContent='Stanza delle Decisioni';clearPanel();hatch.focus({preventScroll:true});
+   }});
   }
   function close(){
-   if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
+   if(mode==='underground'){ascend();return;}if(mode==='descend'||mode==='ascend')return;if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
    el.close();el.remove();dialog=null;delete app.dataset.decisioniInterno;
    app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking')return;if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
+  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking'||mode==='descend'||mode==='ascend')return;if(mode==='underground'){ascend();return;}if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
   dialog=el;document.body.append(el);el.showModal();liberaHud=allineaHudStanza();measure.observe(el);resize();update();
   app.dataset.decisioniInterno='aperto';app.dispatchEvent(new Event('fulmine:presenza'));
   exit.focus({preventScroll:true});return true;

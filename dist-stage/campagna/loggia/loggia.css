@@ -36,3 +36,6 @@
 .loggia-reperto{display:block;width:100%;height:clamp(70px,22vh,185px);object-fit:cover;object-position:50% 43%;margin-bottom:8px;border-radius:4px}
 
 @media (min-aspect-ratio:1/1){.loggia-canvas{transform:translate(-50%,-50%)}}
+
+/* R7: articulated guardian raster */
+.loggia-figura{animation:none!important;transform:none!important}

@@ -42,3 +42,9 @@
 /* Each independent leaf owns its half, avoiding shared .right layout rules. */
 .ice-belvedere .ib-leaf.left{left:0!important;right:auto!important;scale:none!important}
 .ice-belvedere .ib-leaf.right{left:50%!important;right:auto!important;scale:none!important}
+
+/* R7 viaggio */
+
+.ice-belvedere .eclissi-journey-r7{z-index:18!important}
+.ice-belvedere[data-journey-progress] .ib-caption{display:none!important}
+

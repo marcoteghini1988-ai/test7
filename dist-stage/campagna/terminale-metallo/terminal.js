@@ -15,7 +15,7 @@ const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decodi
 const saved=()=>{try{const n=JSON.parse(localStorage.getItem(KEY))?.cleared;return Number.isInteger(n)&&n>=0&&n<=3?n:0;}catch{return 0;}};
 const save=cleared=>{try{localStorage.setItem(KEY,JSON.stringify({cleared}));}catch{}};
 const durations=[2200,6200,7600];
-const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','blocco','contenitore-chiuso','contenitore-aperto']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','hall-clean-2','hall-clean-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','blocco','contenitore-chiuso','contenitore-aperto']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
 let opened=false;
 function effects(){
  let ctx;const active=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true'&&!document.hidden;}catch{return false;}};
@@ -34,44 +34,60 @@ function effects(){
  return {play,close(){if(ctx&&ctx.state!=='closed')void ctx.close().catch(()=>{});}};
 }
 
-/* TerminaleRigR2: i componenti sono ritagli dei disegni HD esistenti. */
+/* Terminale R7: fixed, authored crane bridge; only the physical trolley, cable,
+   lifting magnet and payload move. Coordinates are on the original 585x885
+   perspective plane, not viewport pixels. A single pose defines all contacts. */
+function termMotionR7(room,t){
+ const clamp=n=>Math.max(0,Math.min(1,n)), q=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10)}, mix=(a,b,u)=>a+(b-a)*q(u), u=(a,b)=>clamp((t-a)/(b-a));
+ t=clamp(t);
+ const block=room===1, center=294, source=block?center:184, target=block?410:center;
+ const ground=block?700:718, w=block?160:175, bh=block?173:147;
+ const lift=block?120:135, travelTop=ground-bh-lift, loadTop=ground-bh, magnetHome=380;
+ let x=center,px=source,pb=ground,mag=magnetHome,attached=false,offset=0;
+ if(block){
+  if(t<.20){mag=mix(magnetHome,loadTop,u(0,.20));}
+  else if(t<.25){mag=loadTop;}
+  else if(t<.44){attached=true;pb=mix(ground,ground-lift,u(.25,.44));mag=pb-bh;}
+  else if(t<.68){attached=true;const z=u(.44,.68);x=mix(source,target,z);offset=-4*Math.sin(Math.PI*2*z)*Math.sin(Math.PI*z);px=x+offset;pb=ground-lift;mag=travelTop;}
+  else if(t<.84){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.68,.84));mag=pb-bh;}
+  else if(t<.89){x=px=target;mag=loadTop;}
+  else{x=px=target;mag=mix(loadTop,magnetHome,u(.89,1));}
+ }else{
+  if(t<.16){x=mix(center,source,u(0,.16));}
+  else if(t<.31){x=source;mag=mix(magnetHome,loadTop,u(.16,.31));}
+  else if(t<.35){x=source;mag=loadTop;}
+  else if(t<.49){attached=true;x=source;pb=mix(ground,ground-lift,u(.35,.49));mag=pb-bh;}
+  else if(t<.70){attached=true;const z=u(.49,.70);x=mix(source,target,z);offset=-3.5*Math.sin(Math.PI*2*z)*Math.sin(Math.PI*z);px=x+offset;pb=ground-lift;mag=travelTop;}
+  else if(t<.85){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.70,.85));mag=pb-bh;}
+  else if(t<.90){x=px=target;mag=loadTop;}
+  else{x=px=target;mag=mix(loadTop,magnetHome,u(.90,1));}
+ }
+ return{x,px,pb,mag,mx:x+offset,ground,w,bh,attached};
+}
 function TerminaleRigR2(scene){
  const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:true});c.className='term-rig-r2';c.width=585;c.height=885;c.hidden=true;c.setAttribute('aria-hidden','true');scene.append(c);
- let images={},ready=false,raf=0,last=null,seq='',start=0;
+ let images={},ready=false,raf=0,last=null,seq='',start=0,dead=false;
  function cleanAlpha(i){const t=document.createElement('canvas');t.width=i.naturalWidth;t.height=i.naturalHeight;const a=t.getContext('2d');a.drawImage(i,0,0);try{const d=a.getImageData(0,0,t.width,t.height);for(let n=3;n<d.data.length;n+=4){const x=d.data[n];d.data[n]=x<68?0:x>240?255:Math.round((x-68)*255/172)}a.putImageData(d,0,0)}catch{}return t;}
- const names=['sala-2','sala-3','magnete','blocco','contenitore-chiuso','contenitore-aperto'];Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')?i:cleanAlpha(i)})).then(()=>{ready=!!g;if(last)update(...last)}).catch(()=>{});
- const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*ease(t),seg=(t,a,b)=>clamp((t-a)/(b-a));
- const outline=[[219,178],[220,161],[224,161],[224,145],[238,143],[253,142],[268,151],[320,151],[329,142],[349,144],[355,155],[366,160],[369,202],[363,214],[351,224],[349,248],[339,266],[251,269],[238,256],[232,225],[220,212]];
- function shape(dx){g.beginPath();outline.forEach(([x,y],i)=>i?g.lineTo(x+dx,y):g.moveTo(x+dx,y));g.closePath();}
- function carriage(bg,x){const dx=x-294;g.save();shape(0);g.clip();g.drawImage(bg,68,140,151,134,219,140,151,134);g.restore();g.save();shape(dx);g.clip();g.drawImage(bg,219,140,151,134,219+dx,140,151,134);g.restore()}
- function pose(room,t,open){const block=room===1, w=block?160:175, bh=block?173:147;let x=294,px=block?294:130,pb=670,mag=430,attached=false;
-  if(block){
-   if(t<.23)mag=mix(430,670-bh,seg(t,0,.23));
-   else if(t<.43){pb=mix(670,510,seg(t,.23,.43));mag=pb-bh;attached=true}
-   else if(t<.72){pb=510;x=px=mix(294,455,seg(t,.43,.72));mag=pb-bh;attached=true}
-   else if(t<.88){x=px=455;pb=mix(510,635,seg(t,.72,.88));mag=pb-bh;attached=true}
-   else{x=px=455;pb=635;mag=mix(pb-bh,430,seg(t,.88,1))}
-  }else{
-   if(t<.18)x=mix(294,130,seg(t,0,.18));
-   else if(t<.36){x=130;mag=mix(430,670-bh,seg(t,.18,.36))}
-   else if(t<.53){x=130;pb=mix(670,520,seg(t,.36,.53));mag=pb-bh;attached=true}
-   else if(t<.73){x=px=mix(130,294,seg(t,.53,.73));pb=520;mag=pb-bh;attached=true}
-   else if(t<.88){x=px=294;pb=mix(520,718,seg(t,.73,.88));mag=pb-bh;attached=true}
-   else{x=px=294;pb=718;mag=mix(pb-bh,430,seg(t,.88,1))}
-  }
-  return{x,px,pb,mag,w,bh,attached};}
- function paint(room,t,open){if(!ready)return;const bg=images['sala-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);let a=pose(room,t,open);const load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];const h=open&&room===2?a.w*load.height/load.width:a.bh;
-  g.save();g.globalAlpha=a.attached?.20:.50;g.filter='blur(8px)';g.fillStyle='#17120e';g.beginPath();g.ellipse(a.px,a.attached?670:a.pb-1,a.w*.43,8,0,0,Math.PI*2);g.fill();g.restore();
-  g.drawImage(load,a.px-a.w/2,a.pb-h,a.w,h);carriage(bg,a.x);
+ const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','magnete','blocco','contenitore-chiuso','contenitore-aperto'];
+ const loaded=Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')||n.startsWith('hall-clean-')?i:cleanAlpha(i)})).then(()=>{ready=!!g;if(!dead&&last)update(...last);return ready}).catch(()=>false);
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ // The mask follows the actual trolley silhouette on the original room art;
+ // the newly authored background already has an uninterrupted fixed girder.
+ const outline=[[218,178],[219,164],[222,164],[222,147],[229,143],[242,141],[257,141],[263,150],[275,148],[318,148],[327,142],[345,142],[353,151],[363,158],[368,167],[370,205],[363,216],[352,224],[351,248],[341,264],[326,269],[254,269],[237,258],[232,225],[220,212]];
+ function carriage(room,x){const offset=room===2?7:0,dx=x-294-offset;const original=images['sala-'+(room+1)];g.save();g.beginPath();outline.forEach(([px,py],i)=>{const xx=px+offset+dx;i?g.lineTo(xx,py):g.moveTo(xx,py)});g.closePath();g.clip();g.drawImage(original,dx,0,585,885);g.restore();}
+ function shadow(a){const raised=Math.max(0,a.ground-a.pb)/140;g.save();g.globalAlpha=.52-.32*clamp(raised);g.filter='blur('+(5+8*clamp(raised))+'px)';g.fillStyle='#140d08';g.beginPath();g.ellipse(a.px,a.ground-1,a.w*(.39+.10*clamp(raised)),7+4*clamp(raised),0,0,Math.PI*2);g.fill();g.restore();}
+ function chain(m,x,y,xx,yy){const dy=yy-y;if(dy<=1)return;const dx=xx-x,L=Math.hypot(dx,dy);g.save();g.translate(x,y);g.rotate(-Math.atan2(dx,dy));for(let along=0;along<L;along+=19){const h=Math.min(19,L-along);g.drawImage(m,140,0,43,82*(h/19),-7,along,14,h+0.5)}g.restore();}
+ function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];const h=open&&room===2?a.w*load.height/load.width:a.bh;
+  shadow(a);g.drawImage(load,a.px-a.w/2,a.pb-h,a.w,h);
   const m=images.magnete,mw=m.width,mh=m.height,discW=126,discH=discW*(mh-100)/mw,top=a.mag-discH;
-  for(let y=268;y<top+2;y+=19){const dh=Math.min(19,top+2-y);if(dh>0)g.drawImage(m,140,0,43,82*(dh/19),a.x-7,y,14,dh)}
-  g.drawImage(m,0,100,mw,mh-100,a.x-discW/2,top,discW,discH);
+  chain(m,a.x,265,a.mx,top+2);g.save();g.shadowColor='#08050499';g.shadowBlur=2;g.shadowOffsetY=3;g.drawImage(m,0,100,mw,mh-100,a.mx-discW/2,top,discW,discH);g.restore();carriage(room,a.x);
  }
- function update(room,action,open,duration){last=[room,action,open,duration];if(room===0||!ready){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;start=performance.now();cancelAnimationFrame(raf)}
-  if(action==='moving'&&!reduce.matches){const tick=now=>{let t=clamp((now-start)/duration);paint(room,t,open);if(t<1)raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open)}return true;
+ function update(room,action,open,duration){last=[room,action,open,duration];if(room===0||!ready||dead){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;start=performance.now();cancelAnimationFrame(raf)}
+  if(action==='moving'&&!reduce.matches){const tick=now=>{let t=clamp((now-start)/duration);paint(room,t,open);if(t<1&&!dead)raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);paint(room,clamp((performance.now()-start)/duration),open);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open)}return true;
  }
- return{update,destroy(){cancelAnimationFrame(raf);c.remove()}};
+ return{update,whenReady:()=>loaded,destroy(){dead=true;cancelAnimationFrame(raf);c.remove()}};
 }
+
 
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
@@ -115,8 +131,26 @@ function open({onClose}={}){
   caption.textContent=!done?'Tocca il custode':index===2?'Tocca il contenitore':'Prosegui nel terminale';const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',held||collected,durations[index]);d.dataset.rig=String(rendered);
  }
  function load(i){index=i;story=false;held=false;busy=false;render();}
- // Ensure the next scene art is decoded before changing the displayed room.
- async function nextRoom(){if(busy||cleared<=index||index>=2)return;const next=index+1;busy=true;const picture=new Image();picture.src=url('sala-'+(next+1));const npc=new Image();npc.src=url('custode-'+(next+1));try{await Promise.all([picture.decode(),npc.decode()]);}catch{}if(closed)return;load(next);actor.focus({preventScroll:true});}
+ // The player advances physically towards the far portal.
+ async function nextRoom(){
+  if(busy||cleared<=index||index>=2)return;
+  const next=index+1;busy=true;path.disabled=true;caption.hidden=true;
+  const picture=new Image();picture.src=url('sala-'+(next+1));
+  const npc=new Image();npc.src=url('custode-'+(next+1));
+  try{await Promise.all([picture.decode(),npc.decode(),rig.whenReady()]);}catch{}
+  if(closed)return;
+  if(!reduce.matches){
+   d.dataset.transit='walk';
+   // Animations run on the camera plane, not on the bridge or cargo.
+   await new Promise(resolve=>{let complete=false;const finish=()=>{if(complete)return;complete=true;resolve()};scene.addEventListener('animationend',finish,{once:true});setTimeout(finish,1450)});
+   if(closed)return;
+   d.dataset.transit='threshold';
+  }
+  load(next);path.disabled=false;
+  if(!reduce.matches){requestAnimationFrame(()=>{if(!closed)d.dataset.transit='arrived'});setTimeout(()=>{if(!closed)delete d.dataset.transit},500);}
+  actor.focus({preventScroll:true});
+ }
+
  actor.onclick=()=>{if(busy||story||cleared>index)return;story=true;const g=rooms[index];speaker.textContent=g.name;subtitle.textContent=g.role;quote.textContent=g.line;portrait.src=url('ritratto-'+(index+1));render();challenge.focus({preventScroll:true});};
  dismiss.onclick=()=>{story=false;render();actor.focus({preventScroll:true});};
  challenge.onclick=()=>{

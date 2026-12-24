@@ -22,3 +22,37 @@ body dialog.wind-landmark{position:fixed;inset:0;width:100%;height:100%;max-widt
 
 body dialog[data-citta-uniforme] .wl-top{position:static!important}
 :root body .wind-landmark[data-citta-uniforme] .wl-top button.eclissi-room-return{position:absolute!important;top:calc(var(--citta-interior-hud,0px) + 7px)!important;left:9px!important}
+
+/* R7 Belvedere entrance — real authored four-pose walk cycles, no fade. */
+.wind-landmark .wl-world{overflow:hidden}
+.wind-landmark .wl-actor.wl-r7-walk{position:absolute;width:auto;height:32%;aspect-ratio:250/506;left:var(--stand-x);bottom:var(--stand-bottom);transform:translateX(-50%);transform-origin:50% 100%;z-index:4;filter:none;opacity:1;pointer-events:none;--stand-bottom:23%;--entry-x:-13%;--entry-facing:1;--exit-facing:-1}
+.wind-landmark .wl-actor.wl-r7-walk[data-i="0"]{--stand-x:31%;--stand-bottom:21%}
+.wind-landmark .wl-actor.wl-r7-walk[data-i="1"]{--stand-x:50%;--stand-bottom:20%;--entry-x:-13%}
+.wind-landmark .wl-actor.wl-r7-walk[data-i="2"]{--stand-x:69%;--stand-bottom:22%;--entry-x:113%;--entry-facing:-1;--exit-facing:1}
+.wind-landmark .wl-r7-walk::before{content:'';position:absolute;left:13%;right:13%;bottom:.5%;height:4%;border-radius:50%;background:#1023218c;filter:blur(4px);z-index:0}
+.wind-landmark .wl-r7-walk .wl-body,.wind-landmark .wl-r7-walk .wl-cycle,.wind-landmark .wl-r7-walk .wl-step{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.wind-landmark .wl-r7-walk .wl-body,.wind-landmark .wl-r7-walk .wl-step{filter:drop-shadow(0 3px 4px #07171835)}
+.wind-landmark .wl-r7-walk .wl-cycle{display:none;transform-origin:50% 100%}
+.wind-landmark .wl-r7-walk .wl-step{opacity:0}
+.wind-landmark .wl-r7-walk.appear{animation:wl-r7-enter 2.4s cubic-bezier(.27,.12,.43,1) both;opacity:1}
+.wind-landmark .wl-r7-walk.leave{animation:wl-r7-exit 2.4s cubic-bezier(.57,0,.73,.88) both;opacity:1}
+.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-body{display:none}
+.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-cycle{display:block}
+.wind-landmark .wl-r7-walk.appear .wl-cycle{transform:scaleX(var(--entry-facing))}
+.wind-landmark .wl-r7-walk.leave .wl-cycle{transform:scaleX(var(--exit-facing))}
+.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-step{animation:wl-r7-stride .8s linear infinite;}
+.wind-landmark .wl-r7-walk .wl-step[data-f="0"]{animation-delay:0s}
+.wind-landmark .wl-r7-walk .wl-step[data-f="1"]{animation-delay:-.6s}
+.wind-landmark .wl-r7-walk .wl-step[data-f="2"]{animation-delay:-.4s}
+.wind-landmark .wl-r7-walk .wl-step[data-f="3"]{animation-delay:-.2s}
+/* A short dissolve between photographed poses avoids a harsh sprite step;
+   the person's overall motion is continuous along the ground plane. */
+@keyframes wl-r7-stride{0%,21%{opacity:1}26%,96%{opacity:0}100%{opacity:1}}
+@keyframes wl-r7-enter{0%{left:var(--entry-x);bottom:-3%;transform:translateX(-50%) scale(1.25)}35%{bottom:8%}75%{bottom:calc(var(--stand-bottom) - 3%)}100%{left:var(--stand-x);bottom:var(--stand-bottom);transform:translateX(-50%) scale(1)}}
+@keyframes wl-r7-exit{0%{left:var(--stand-x);bottom:var(--stand-bottom);transform:translateX(-50%) scale(1)}25%{bottom:calc(var(--stand-bottom) - 3%)}65%{bottom:8%}100%{left:var(--entry-x);bottom:-3%;transform:translateX(-50%) scale(1.25)}}
+/* Exact native Four Reflections jade-key control materials and active feedback. */
+.wind-landmark .wl-r7-reward .jade-key,.wind-landmark .wl-actions .jade-key{appearance:none;box-sizing:border-box;cursor:pointer;background:radial-gradient(ellipse at top,#338e7a,#065b54 54%,#06242b);color:#fff5d6;border:2px solid #dab573;border-radius:24px;font:700 14px Georgia;padding:7px 13px;box-shadow:0 3px 0 #84582b,0 5px 6px #0008;min-height:44px;touch-action:manipulation}
+.wind-landmark .wl-r7-reward .jade-key:active,.wind-landmark .wl-actions .jade-key:active{transform:translateY(3px)}
+.wind-landmark .wl-r7-reward .jade-key:focus-visible,.wind-landmark .wl-actions .jade-key:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.wind-landmark .wl-r7-walk.appear,.wind-landmark .wl-r7-walk.leave{animation:none!important}.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-body{display:block}.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-cycle{display:none}}
+

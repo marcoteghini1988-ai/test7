@@ -182,3 +182,15 @@
 @keyframes cdt-element-material{0%{transform:scale(1.006) translateY(-.05%);filter:brightness(.91)}100%{transform:scale(1.016) translateY(.1%);filter:brightness(1.11)}}
 @media(prefers-reduced-motion:reduce){.cdt-element-cell,.cdt-element-cell span,.cdt-element-rotor,.cdt-element-material{animation:none!important;transition:none}}
 @container(max-aspect-ratio:3/5){.cdt-element-paint{object-fit:fill}.cdt-element-register{width:100cqw;height:100cqh}}
+
+/* R7. The source glass and housing are fixed, while the independent transparent
+   blade texture is the sole rotating layer. No full circular photo rotation. */
+.cdt-room[data-city=vento] .cdt-element-cell[data-rotor=true] .cdt-element-rotor{display:none!important;animation:none!important}
+.cdt-room[data-city=vento] .cdt-vento-glass,.cdt-room[data-city=vento] .cdt-vento-blades{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.cdt-room[data-city=vento] .cdt-element-cell[data-vento-rotor-ready=true][data-alimenta]:not([data-spento]) .cdt-vento-glass{opacity:1;animation:none;transform:none;z-index:0}
+.cdt-room[data-city=vento] .cdt-element-cell[data-vento-rotor-ready=true][data-alimenta]:not([data-spento]) .cdt-vento-blades{opacity:1;z-index:1;animation:vento-blade-turn 1.8s linear infinite}
+.cdt-room[data-city=vento] .cdt-element-cell[data-rotor=true] :is(.cdt-element-charge,.cdt-element-pulse){z-index:2;animation:none!important;transform:none!important;opacity:.10!important;background:radial-gradient(ellipse at 38% 28%,#d1fff52e,transparent 58%)}
+.cdt-room[data-city=vento][data-chamber=crediti] .cdt-vento-blades{animation-play-state:paused!important}
+@keyframes vento-blade-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cdt-room[data-city=vento] .cdt-vento-blades{animation:none!important}}
+
