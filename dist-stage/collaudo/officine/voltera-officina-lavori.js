@@ -9,7 +9,7 @@
   const cell=document.getElementById(side+'Cell'); if(!cell) continue;
   const root=document.createElement('div');root.className='vt-off-worker '+side;
   const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','Parla con '+label);btn.setAttribute('aria-expanded','false');
-  const art=new Image();art.src=new URL(side+(matchMedia('(prefers-reduced-motion: reduce)').matches?'-idle':'')+'.webp',base);art.alt='';art.draggable=false;btn.append(art);
+  const art=new Image();art.src=new URL(side+'-idle.webp',base);art.alt='';art.draggable=false;btn.append(art);
   const speech=document.createElement('section');speech.className='vt-off-speech';speech.hidden=true;speech.setAttribute('aria-label','Dialogo con '+label);
   const portrait=document.createElement('img');portrait.src=new URL(side+'-idle.webp',base);portrait.alt='';
   const body=document.createElement('div'), title=document.createElement('b'), words=document.createElement('p'), close=document.createElement('button');

@@ -47,7 +47,7 @@ function update(){
   // Avoid clamping a worker out of a cropped room into a wall: positions
   // are always computed in the painted scene and clipped by the pane.
   actor.style.setProperty('--npc-x',x+'px');actor.style.setProperty('--npc-y',y+'px');actor.style.setProperty('--npc-h',h+'px');
-  const playing=!reduced.matches&&!document.hidden&&d.dataset.chamber===pane.dataset.view;
+  const playing=false;
   const sprite=actor.firstElementChild,next=url(p.name,!playing);
   if(sprite.src!==next)sprite.src=next;
  }

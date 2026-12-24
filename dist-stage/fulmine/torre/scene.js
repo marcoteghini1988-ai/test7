@@ -215,7 +215,7 @@ function open({onClose}={}){
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),steps=[0,1,2,3,2,1,0];
+ const reduced={matches:true,addEventListener(){},removeEventListener(){}},steps=[0,1,2,3,2,1,0];
  let motion=0,lastPaint=-1,phaseAt=performance.now();
  function animateGuard(t){
   motion=0;

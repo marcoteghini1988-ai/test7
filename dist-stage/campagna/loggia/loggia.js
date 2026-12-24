@@ -205,7 +205,7 @@ function open({onClose}={}){
   const g=rooms[index],openDoor=cleared>index;
   d.dataset.sala=String(index+1);d.dataset.soglia=pending?'drenaggio':openDoor?'aperta':'chiusa';
   actor.hidden=openDoor||story||pending;actor.setAttribute('aria-label','Parla con '+g.name);
-  const residentSprite=(!actor.hidden&&!reduce.matches&&!document.hidden)?new URL('../../npc-custodi-r7/acqua-'+(index+1)+'.webp',url('custode-1')).href:url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
+  const residentSprite=(!actor.hidden&&false&&!document.hidden)?new URL('../../npc-custodi-r7/acqua-'+(index+1)+'.webp',url('custode-1')).href:url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
   through.hidden=!openDoor||pending||index===2;through.setAttribute('aria-label','Entra nella sala '+(index+2));
   altar.hidden=!openDoor||pending||index!==2||held;
   caption.hidden=story||held;

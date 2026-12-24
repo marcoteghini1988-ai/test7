@@ -70,7 +70,7 @@ function open({onClose}={}){
    a.hidden=false;a.disabled=busy||dialogue||held||won.has(i)||i!==won.size;
    a.dataset.vinto=String(won.has(i));a.dataset.current=String(i===won.size);
    a.setAttribute('aria-label',won.has(i)?guardians[i].name+', prova superata':'Sfida '+guardians[i].name);
-   const pic=a.firstElementChild,pose=(!reduce.matches&&!document.hidden)?new URL('../../npc-custodi-r7/gravita-'+(i+1)+'.webp',url('custode-1')).href:null;
+   const pic=a.firstElementChild,pose=(false&&!document.hidden)?new URL('../../npc-custodi-r7/gravita-'+(i+1)+'.webp',url('custode-1')).href:null;
    const next=pose||url('custode-'+(i+1));if(pic.src!==next)pic.src=next;
   });
   // The artefact remains in the physical capsule through all phases; the shells occlude it until opened.

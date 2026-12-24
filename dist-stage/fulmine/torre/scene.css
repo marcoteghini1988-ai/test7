@@ -169,3 +169,6 @@
 .tf-room .tf-baule-vignetta[hidden]{display:none}
 .tf-room .tf-baule-vignetta .tf-frammento{display:block;width:100%;height:auto;max-height:122px;aspect-ratio:1/1;align-self:center;object-fit:contain;object-position:center;background:radial-gradient(ellipse,#16394e 0%,#11232f 72%);padding:8px;box-sizing:border-box;filter:drop-shadow(0 0 7px #3da2ec6e)}
 .tf-room .tf-frammento-ricevuta{color:#d8edff}
+
+/* R25: fixed residents, not global reduced motion. */
+.tf-presenza .tf-azione,.tf-presenza .tf-presidio-atlante{animation:none!important;transition:none!important}

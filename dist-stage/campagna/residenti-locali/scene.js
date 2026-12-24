@@ -18,7 +18,7 @@
  const localNames=new Set(['luce-support','luce-mother','luce-crediti','luce-energia']);
  const image=(name,playing)=>new URL((localNames.has(name)?'luce-r7/':'../npc-motion/')+name+(playing?'':'-still')+'.webp',here).href;
  function swap(img,name,on){
-  const url=image(name,!!on&&!reduced.matches&&!document.hidden);
+  const url=image(name,false);
   if(img.src!==url)img.src=url;
  }
  function imgNode(){let i=document.createElement('img');i.alt='';i.draggable=false;i.decoding='async';i.addEventListener('load',()=>i.dataset.ready='true');return i;}

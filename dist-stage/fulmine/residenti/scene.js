@@ -82,7 +82,7 @@ function setUp(host,doc,conf){
  const syncRaster=()=>{
   if(!rasterWorkName)return;
   const art=abs('../../campagna/npc-motion/'+rasterWorkName+
-      ((speaking||wrap.hidden||doc.hidden||reduceMotion.matches)?'-still':'')+'.webp');
+      '-still'+'.webp');
   if(first.src!==art)first.src=art;
  };
  character.append(first,second);
@@ -182,7 +182,7 @@ function makeCentraleResident(dialog,pane,conf){
  const done=el(doc,'button','vt-resident-next jade-key','Continua');done.type='button';
  copy.append(el(doc,'h3','',name),quote,done);sheet.append(pose('lavoro-b','vt-resident-portrait'),copy);
  bubble.append(sheet);dialog.append(bubble);
- const reduced=doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
+ const reduced={matches:true};
  let active=false,arrived=false,speaking=false,started=false,timer=0,dead=false,count=0,round=0;
  function stopRound(){
   clearTimeout(round);round=0;delete actor.dataset.giro;
