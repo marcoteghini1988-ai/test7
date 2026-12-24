@@ -23,7 +23,7 @@ jobs:
       (github.event.before == '725433c87cf6d7418bf9418295421cbf2b9b4af3' && github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]') ||
       (github.event.before == '190a164000ae5d48c3c14996d15e588fa35b1945' && github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]') ||
       (github.event.before == '29cbb4ad7b401cf3d155d64bf26a14ac63d8301a' && github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]') ||
-      (github.event.before == '79b24b917a835ce159b2ca9f54542eecad17408f' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
+      (github.event.before == '7a2dde9ad81f9bc0309c2a31900c24bf40db51fb' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
       (github.event.before == '27915ee87b9541b40fac020598ffc0abd0988009' && github.event.head_commit.message == 'Evoluzioni Lince Solare TO3D [pages-lince-27915ee8]') ||
       (github.event.before == 'c157943b2c413c280c48f4e0bc23eab0b4afdf15' && github.event.head_commit.message == 'Integra Idrante e il pacchetto Acqua [pages-stage-idrante]') ||
       (github.event.before == 'aba5e3bcc00c7f6e4fc1ca68e7930befd6f1b387' && github.event.head_commit.message == 'Usura visiva Lince Comune [pages-lince-aba5e3bc]') ||
@@ -654,12 +654,15 @@ jobs:
           ECLISSI_STAGE_ONLY=1 python3 "$r4work/home-fallback-r7/install-source.py" .
           ECLISSI_STAGE_ONLY=1 python3 "$r4work/bet-r7/install-source.py" .
           ECLISSI_STAGE_ONLY=1 python3 "$r4work/npc-r7/install-source.py" .
+          cp src/overhaul/ArenaOrbit.jsx "$r4work/ArenaOrbit-before-r7.jsx"
           ECLISSI_STAGE_ONLY=1 python3 "$r4work/arena-tunnel-r7/install.py" source .
           node "$r4work/bet-r7/test.mjs"
           node --test src/veilbreaker.test.js src/vaultPress.test.js src/elementTreasure.test.js
           VITE_PUBLIC_BASE=/test7/collaudo-gioco/ npm run build:release
           mv dist-release dist-staging
           mv dist-production dist-release
+          # Legacy stage installers extract the original Home renderer before the final R7 tunnel replacement.
+          cp "$r4work/ArenaOrbit-before-r7.jsx" src/overhaul/ArenaOrbit.jsx
           python3 scripts/staging/integra-officine-staging.py dist-staging --apply-staging-only
           node scripts/staging/esterno.mjs dist-staging
           node scripts/staging/citta.mjs dist-staging
