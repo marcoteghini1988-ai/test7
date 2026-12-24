@@ -114,13 +114,17 @@ const EclissiTravelR7=(()=>{
   // Lighting falloff at peripheral vision, not a flat screenshot overlay.
   const shade=ctx.createRadialGradient(W/2,H*.49,H*.13,W/2,H*.49,H*.7);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.32)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
  }
+ function openApproach(ctx,im,W,H,zoom,anchor,q){
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;const base=Math.max(W/iw,H/ih),dw=iw*base*zoom,dh=ih*base*zoom;
+  const x=ease((W-dw)/2,W/2-anchor[0]*dw,q),y=ease((H-dh)/2,H*.54-anchor[1]*dh,q);ctx.drawImage(im,x,y,dw,dh);
+ }
  function material(source,style,wallImage=source){
   if(style==='ice')return {wall:normalized(wallImage,.35,.36,.30,.23),floor:normalized(wallImage,.33,.79,.34,.15),riser:normalized(source,.28,.69,.43,.025),rail:normalized(source,.45,.245,.08,.025)};
   if(style==='light')return {wall:normalized(source,.43,.42,.12,.12),floor:normalized(source,.30,.81,.45,.16),riser:normalized(source,.13,.61,.12,.07),rail:normalized(source,.205,.44,.025,.18)};
   return {wall:normalized(source,.72,.24,.13,.075),floor:normalized(source,.28,.84,.42,.13),riser:normalized(source,.035,.507,.11,.025),rail:normalized(source,.244,.367,.018,.10)};
  }
  // Host callbacks mutate game state only after the actual route has finished.
- async function stairs({host,from,to,materialImage=from,wallImage=materialImage,style='ice',up=true,anchor=[.5,.51],duration=5150,valid=()=>host.isConnected,onFinish}){
+ async function stairs({host,from,to,materialImage=from,wallImage=materialImage,style='ice',up=true,anchor=[.5,.51],duration=6550,valid=()=>host.isConnected,onFinish,finishAnchor=[.5,.51]}){
   if(reduced()){if(valid())onFinish?.();return true;}
   await ready([from,to,materialImage,wallImage]);if(!valid())return false;
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
@@ -134,7 +138,7 @@ const EclissiTravelR7=(()=>{
     const t=clamp((now-start)/duration),[W,H]=view.size();
     ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
     if(t<.16){
-     const q=smooth(t/.16);cover(ctx,from,W,H,1+2.25*q,anchor[0],anchor[1]);ctx.fillStyle='rgba(6,11,15,'+smooth((q-.61)/.39)*.77+')';ctx.fillRect(0,0,W,H);
+     const q=smooth(t/.16);openApproach(ctx,from,W,H,1+3.4*q,anchor,q);
     }else if(t<.90){
      const q=(t-.16)/.74,course=smooth(q),z=ease(.03,finish-1.43,course),step=(z-begin)/stepDepth,walking=clamp((z-begin)/.6)*clamp((end+1-z)/.9);
      // Vertical grade is based on the real flight slope, with a tiny organic
@@ -143,13 +147,13 @@ const EclissiTravelR7=(()=>{
      const pitch=sgn*.14*walking;
      const camera={x:.026*Math.sin(step*Math.PI)*walking,y:geo.gh(z)+1.62+bob,z,pitch};
      renderStairs({ctx,W,H,geometry:geo,camera});
-     if(q<.055){ctx.fillStyle='rgba(6,11,15,'+((1-q/.055)*.74)+')';ctx.fillRect(0,0,W,H);}
+     if(q<.09){ctx.globalAlpha=(1-smooth(q/.09));openApproach(ctx,from,W,H,4.4,anchor,1);ctx.globalAlpha=1;}
     }else{
      const q=smooth((t-.90)/.10),z=finish-1.43;
      // Settle exactly onto the destination's normal framing as the player
      // emerges from the portal, after every tread has already been passed.
      renderStairs({ctx,W,H,geometry:geo,camera:{x:0,y:geo.gh(z)+1.62,z,pitch:0}});
-     ctx.globalAlpha=q;cover(ctx,to,W,H,1+.08*(1-q),.5,.53);ctx.globalAlpha=1;
+     ctx.globalAlpha=q;openApproach(ctx,to,W,H,1+2.5*(1-q),finishAnchor,1-q);ctx.globalAlpha=1;
     }
     host.dataset.journeyProgress=String(Math.round(t*100));frame++;
     if(t<1){requestAnimationFrame(tick);}else{delete host.dataset.journeyProgress;complete(true);}
@@ -271,6 +275,9 @@ async function open({onClose,onError}={}){
   });
   const hatch=pos(button('',showLock,'fd-hatch'),[627,893,242,76]);
   const hatchMark=node('span','fd-hatch-mark');hatch.append(hatchMark);
+  const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
+  const r8OpenPaint=EclissiTravelR7.img(new URL('fulmine-room-open-r8.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
+  const r8ShowHatch=()=>{const open=s.unlocked;if(!open){clearTimeout(r8OpenTimer);r8Hatch.hidden=true;r8WasOpen=false;return;}r8Hatch.hidden=false;if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=new URL('fulmine-hatch-r8.webp',base).href;clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=new URL('fulmine-hatch-open-r8.webp',base).href;},1250);}else if(!r8Hatch.getAttribute('src')||!r8WasOpen)r8Hatch.src=new URL('fulmine-hatch-open-r8.webp',base).href;r8WasOpen=true;};
   const mounted=makeLock('fd-mounted-lock');
   hatch.append(mounted);
   world.append(hatch,coinLayer);
@@ -332,7 +339,7 @@ async function open({onClose,onError}={}){
     b.tabIndex=mode==='owner'?0:-1;
    });
    hatch.tabIndex=mode==='owner'?0:-1;
-   hatch.dataset.state=s.unlocked?'open':s.count===3?'ready':'locked';
+   hatch.dataset.state=s.unlocked?'open':s.count===3?'ready':'locked';r8ShowHatch();
    hatchMark.textContent=s.unlocked?'Scendi':'';
    hatch.setAttribute('aria-label',s.unlocked?'Scendi dalla botola':'Lucchetto della botola');
   }
@@ -432,7 +439,7 @@ async function open({onClose,onError}={}){
     timer=setTimeout(()=>{
      s.unlocked=true;save();update();ding('pavimento');hatch.dataset.pulse='';
      face.dataset.cleared='true';
-     timer=setTimeout(()=>{if(!closing){clearPanel();void descend();}},reduced?30:580);
+     if(!closing){clearPanel();hatch.focus({preventScroll:true});status.textContent='Botola aperta. Tocca l’apertura per scendere.';}
     },reduced?30:500);
    });
    panel.append(problem,confirm);const cancel=closePanel('Torna nella stanza',hatch);
@@ -454,12 +461,12 @@ async function open({onClose,onError}={}){
    try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();c.gem.hidden=true;ding('incastro');toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing)return;
+   if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-r8.webp'))return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
-   await EclissiTravelR7.stairs({host:el,from:paint,to:c.picture,materialImage:c.picture,style:'lightning',up:false,anchor:[.73,.609],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs({host:el,from:r8OpenPaint,to:c.picture,materialImage:c.picture,style:'lightning',up:false,anchor:[.73,.609],finishAnchor:[.17,.41],valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.gem.hidden=fragmentCollected();c.layer.hidden=false;
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
    }});
@@ -467,7 +474,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs({host:el,from:c.picture,to:paint,materialImage:c.picture,style:'lightning',up:true,anchor:[.17,.41],valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs({host:el,from:c.picture,to:r8OpenPaint,materialImage:c.picture,style:'lightning',up:true,anchor:[.17,.41],finishAnchor:[.73,.609],valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;world.inert=false;footer.hidden=false;exit.hidden=false;
     title.querySelector('h2').textContent='Stanza delle Decisioni';clearPanel();hatch.focus({preventScroll:true});
    }});

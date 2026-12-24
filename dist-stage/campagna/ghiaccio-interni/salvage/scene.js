@@ -1,5 +1,78 @@
 (() => {
 'use strict';
+/* R8: physical gates, boarding, enclosed passenger cab, inverse vertical journey. */
+const EclissiLiftR8=(()=>{
+ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},ease=(a,b,t)=>a+(b-a)*t;
+ const plan=t=>{t=clamp(t);const r=(a,b)=>smooth((t-a)/(b-a));return{open:r(0,.15),board:r(.15,.34),close:r(.34,.47),ride:r(.47,.77),arrive:r(.77,.85),exit:r(.85,1),phase:t<.15?'open':t<.34?'board':t<.47?'close':t<.77?'ride':t<.85?'arrival':'exit'};};
+ const get=(im)=>[im.naturalWidth||im.width,im.naturalHeight||im.height];
+ function rect(ctx,x,y,w,h,body){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();body();ctx.restore();}
+ function fill(ctx,im,x,y,w,h,ax=.5,ay=.5){let [iw,ih]=get(im);let s=Math.max(w/iw,h/ih),tw=iw*s,th=ih*s;rect(ctx,x,y,w,h,()=>ctx.drawImage(im,x+(w-tw)*ax,y+(h-th)*ay,tw,th));}
+ // The room's actual doorway is fixed in the authored landing, not a floating
+ // square. Crop the original lattice doors; each travels sideways into jambs.
+ const gates={upper:[.38,.39,.72,.565,.47],lower:[.366,.365,.666,.51,.365]};
+ function landing(ctx,W,H,{img,cabin,fromKey,open,zoom}){
+  const [iw,ih]=get(img),[l,t,r,b,gateTop]=gates[fromKey],fw=iw*(r-l),fh=ih*(b-t);let scale=Math.max(W/iw,H/ih),cx=(l+r)/2,cy=(t+b)/2;
+  let dw=iw*scale*(1+4.4*zoom),dh=ih*scale*(1+4.4*zoom),dx=ease((W-dw)/2,W/2-cx*dw,zoom),dy=ease((H-dh)/2,H*.51-cy*dh,zoom);
+  ctx.drawImage(img,dx,dy,dw,dh);
+  const X=dx+l*dw,Y=dy+t*dh,GW=(r-l)*dw,GH=(b-t)*dh,gy=dy+gateTop*dh,gh=(b-gateTop)*dh;
+  if(open<=.001)return;
+  // Reveal the real illuminated interior of the cabin before boarding.
+  rect(ctx,X,Y,GW,GH,()=>{fill(ctx,cabin,X,Y,GW,GH,.5,.72);});
+  const sy=ih*gateTop,sh=ih*(b-gateTop),sw=iw*(r-l)/2;
+  rect(ctx,X,gy,GW,gh,()=>{
+   ctx.drawImage(img,iw*l,sy,sw,sh,X-GW*.5*open,gy,GW/2,gh);
+   ctx.drawImage(img,iw*l+sw,sy,sw,sh,X+GW*.5+GW*.5*open,gy,GW/2,gh);
+  });
+ }
+ function cabinShot(ctx,W,H,{cabin,mesh,shaft,landingImage,open,progress,down,atLanding,jitter}){
+  const [iw,ih]=get(cabin),ratio=Math.max(W/iw,H/ih),ww=iw*ratio,hh=ih*ratio,dx=(W-ww)/2,dy=(H-hh)/2+jitter;
+  ctx.drawImage(cabin,dx,dy,ww,hh);
+  // These are the measured opening of the ORIGINAL painted cabin, registered
+  // to its bronze frame. Only rock/rails outside move; interior stays fixed.
+  const x=dx+.274*ww,y=dy+.279*hh,w=.450*ww,h=.506*hh;
+  if(atLanding){fill(ctx,landingImage,x,y,w,h,.50,.53);}else{
+   const [sw,sh]=get(shaft),phase=down?progress:1-progress;
+   // Actual authored shaft texture moves relative to stationary cage lattice.
+   // One rail beam passes every short interval, with continuous ease and no reset.
+   const s=Math.max(w/sw,h*1.95/sh),tw=sw*s,th=sh*s;
+   rect(ctx,x,y,w,h,()=>ctx.drawImage(shaft,x+(w-tw)/2,y-(th-h)*(1-phase),tw,th));
+  }
+  const [mw,mh]=get(mesh);rect(ctx,x,y,w,h,()=>{
+   // The brass gate extracted from the landing has transparent real lattice;
+   // the shaft can be seen while door is fully shut, not a fake opaque screen.
+   ctx.drawImage(mesh,0,0,mw/2,mh,x-w/2*open,y,w/2,h);
+   ctx.drawImage(mesh,mw/2,0,mw/2,mh,x+w/2+w/2*open,y,w/2,h);
+  });
+ }
+ async function ride({host,world,from,to,cabin,shaft,mesh,down,valid=()=>host.isConnected,onFinish,duration=8950}){
+  await Promise.all([from,to,cabin,shaft,mesh].map(im=>im.decode()));if(!valid())return false;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){onFinish?.();return true;}
+  const canvas=document.createElement('canvas'),layer=document.createElement('div');layer.className='r8-ice-cab-journey';layer.setAttribute('aria-hidden','true');layer.append(canvas);world.append(layer);
+  Object.assign(layer.style,{position:'absolute',inset:'0',pointerEvents:'auto',zIndex:'19',overflow:'hidden'});Object.assign(canvas.style,{width:'100%',height:'100%',display:'block'});
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx){layer.remove();if(valid())onFinish?.();return false;}
+  let start=null;return new Promise(resolve=>{
+   const complete=ok=>{delete host.dataset.liftPhase;delete host.dataset.rideProgress;layer.remove();if(ok&&valid())onFinish?.();resolve(ok)};
+   function draw(now){if(!valid()){complete(false);return;}if(start===null)start=now;
+    const t=clamp((now-start)/duration),p=plan(t),r=world.getBoundingClientRect(),scale=Math.min(1.6,680/r.width,1050/r.height),W=Math.round(r.width*scale),H=Math.round(r.height*scale);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+    ctx.globalAlpha=1;ctx.setTransform(1,0,0,1,0,0);
+    if(t<.34){landing(ctx,W,H,{img:from,cabin,fromKey:down?'upper':'lower',open:p.open,zoom:p.board});if(t>.275){ctx.globalAlpha=smooth((t-.275)/.065);cabinShot(ctx,W,H,{cabin,mesh,shaft,landingImage:from,open:1,progress:0,down,atLanding:true,jitter:0});ctx.globalAlpha=1;}}
+    else if(t<.85){const open=t<.47?1-p.close:t>=.77?p.arrive:0;const tremor=.0018*H*Math.sin(p.ride*17*Math.PI)*Math.sin(Math.PI*p.ride);
+     cabinShot(ctx,W,H,{cabin,mesh,shaft,landingImage:t>=.77?to:from,open,progress:p.ride,down,atLanding:t<=.47||t>=.77,jitter:tremor});
+    }else{
+     // The gate is still open while passing the threshold. Only after the
+     // player has stepped out does the cage close behind them in the landing.
+     const q=p.exit;landing(ctx,W,H,{img:to,cabin,fromKey:down?'lower':'upper',open:1-smooth((q-.75)/.25),zoom:1-q});
+     if(t<.90){ctx.globalAlpha=1-smooth((t-.85)/.05);cabinShot(ctx,W,H,{cabin,mesh,shaft,landingImage:to,open:1,progress:1,down,atLanding:true,jitter:0});ctx.globalAlpha=1;}
+    }
+    host.dataset.liftPhase=p.phase;host.dataset.rideProgress=String(Math.round(p.ride*100));if(t<1)requestAnimationFrame(draw);else complete(true);
+   }
+   requestAnimationFrame(draw);
+  });
+ }
+ return Object.freeze({ride,plan});
+})();
+
 const base=new URL('./arte/',document.currentScript.src), KEY='eclissi.collaudo.ghiaccio.custode.v1', GEM='eclissi.collaudo.ghiaccio.frammento-quarto.v1', ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ', thresholds=[1,3,5], reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let opened=false;
 const mk=(tag,cls='',str='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=str;return e};
@@ -82,105 +155,14 @@ function open({onClose}={}){
 
  async function travel(target){
   if(panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
-  d.dataset.boarding='true';
-  const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-  const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
-  const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
-  const activeRig=shaft;
-  // Decode before committing. A slow texture must not skip the first frames.
-  await Promise.allSettled([activeRig.decode(),platform.decode(),upper.decode(),lower.decode()]);
-  if(!d.isConnected){delete d.dataset.boarding;return}
-  const style=getComputedStyle(world),w=world.clientWidth,h=world.clientHeight;
-  const travelType='ice';
-  const gate={x:50,y:48};
-  if(travelType==='ice'){gate.x=down?54:51;gate.y=down?48:46;}
-  if(travelType==='wind'){gate.y=down?46:82;}
-  if(travelType==='hatch'){gate.y=down?46:56;}
-  if(travelType==='gravity'){gate.x=down?72:31;gate.y=down?60:63;}
-  // Actual authored entrance panel, separated from its matching background.
-  const overlays=[];
-  function doorPiece(poly,styleName){
-   const el=(from==='upper'?upper:lower).cloneNode();
-   el.className='ride-r3-panel '+styleName;el.style.clipPath=poly;source.append(el);overlays.push(el);return el;
-  }
-  let aperture=null;
-  if(travelType==='ice'){
-   const x=down?38:36,y=down?47:36,right=down?72:69,bottom=down?56.5:51;
-   const mid=(x+right)/2;
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:x+'%',top:y+'%',width:(right-x)+'%',height:(bottom-y)+'%'});
-   source.append(aperture);overlays.push(aperture);
-   doorPiece('polygon('+x+'% '+y+'%,'+mid+'% '+y+'%,'+mid+'% '+bottom+'%,'+x+'% '+bottom+'%)','ride-r3-gate-left');
-   doorPiece('polygon('+mid+'% '+y+'%,'+right+'% '+y+'%,'+right+'% '+bottom+'%,'+mid+'% '+bottom+'%)','ride-r3-gate-right');
-   overlays[1].style.transformOrigin=x+'% '+((y+bottom)/2)+'%'; overlays[2].style.transformOrigin=right+'% '+((y+bottom)/2)+'%';
-  } else if(travelType==='hatch'&&down){
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:'33.5%',top:'43.5%',width:'33%',height:'3.8%',clipPath:'polygon(11% 0,89% 0,100% 100%,0 100%)'});
-   source.append(aperture);overlays.push(aperture);
-   const hatch=doorPiece('polygon(37% 43.5%,63% 43.5%,67% 47.3%,33.5% 47.3%)','ride-r3-hatch');
-   hatch.style.transformOrigin='50% 43.5%';
-  }
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
-  message(down?'Discesa nella galleria ghiacciata':'Risalita verso la Rimessa delle Turbine');
-  const duration=reduce.matches?250:travelType==='wind'?9400:7600;
-  let start=null,motor=false;
-  const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText];
-  upper.style.opacity=lower.style.opacity='1';
-  source.style.transformOrigin=gate.x+'% '+gate.y+'%';destination.style.transformOrigin='50% 51%';
-  // Set scene identity at the start; never fade all three layers to transparency.
-  source.style.opacity='1';destination.style.opacity='0';source.style.zIndex='2';destination.style.zIndex='1';
-  shaftView.style.opacity='0';shaftView.style.background='#16191f';
-  activeRig.style.opacity='1';
-  // Rails move relative to the cabin. Cache dimensions once per trip to avoid synchronous layouts.
-  const isWind=travelType==='wind',isIce=travelType==='ice';
-  activeRig.style.height=isWind||isIce?'100%':'220%';
-  activeRig.style.objectFit=isWind||isIce?'cover':'fill';
-  activeRig.style.transformOrigin=isWind?'50% 31%':isIce?'50% 90%':'50% 0%';
-  platform.style.transformOrigin='50% 100%';
-  function tick(now){
-   if(!d.isConnected)return;
-   if(start===null)start=now;
-   const t=clamp((now-start)/duration);
-   const open=ramp(t,.0,.12),board=ramp(t,.10,.26),depart=ramp(t,.18,.28),arrive=ramp(t,.73,.85),unboard=ramp(t,.84,1);
-   const course=clamp((t-.25)/.54),distance=course*course*(3-2*course);
-   const speed=6*course*(1-course);
-   // Boarding approaches the visible doorway, rather than zooming a random centre.
-   source.style.transform='scale('+lerp(1,2.25,board)+')';
-   if(aperture){aperture.style.opacity='1';
-    if(travelType==='ice'){overlays[1].style.transform='perspective(700px) rotateY('+(-87*open)+'deg)';overlays[2].style.transform='perspective(700px) rotateY('+(87*open)+'deg)';}
-    else if(overlays[1])overlays[1].style.transform='perspective(600px) rotateX('+(-84*open)+'deg)';
-   }
-   if(t>=.70){source.style.opacity='0';source.style.zIndex='1';destination.style.zIndex='2';destination.style.opacity='1';}
-   const incoming=lerp(1.70,1,unboard);
-   destination.style.transform='scale('+incoming+')';
-   shaftView.style.opacity=String(t<.70?depart:1-arrive);
-   const pos=down?distance:1-distance;
-   if(isWind){
-    // Both directions use their own authored route. Approach the cable anchor while
-    // the separate cabin stays on the same suspended path.
-    const magnify=1+2.7*distance;
-    activeRig.style.transform='translate3d(0,'+(-1.6*distance)+'%,0) scale('+magnify+')';
-    platform.style.transform='translate3d('+(Math.sin(course*Math.PI*2)*.7*speed)+'%,0,0) rotate('+(Math.sin(course*Math.PI*2)*.35*speed)+'deg)';
-   }else if(isIce){
-    // The icy shaft picture is in perspective: moving toward its convergence
-    // point is coherent; stretching it vertically would warp the ropes.
-    activeRig.style.transform='scale('+(1+1.6*pos)+')';
-    platform.style.transform='translate3d(0,'+(down?1.5:-1.5)*(board-unboard)+'%,0)';
-   }else{
-    activeRig.style.transform='translate3d(0,'+(-h*1.2*pos)+'px,0)';
-    platform.style.transform='translate3d(0,'+(travelType==='gravity'?1.5*Math.sin(Math.PI*course):0)+'%,0)';
-   }
-   fog.style.opacity=String(travelType==='gravity'?0.04+speed*.04:.025+speed*.025);
-   d.dataset.rideProgress=String(Math.round(distance*100));
-   if(!motor&&t>.18&&!reduce.matches){motor=true;play('pedana',.18,true);}
-   if(motor&&activeAudio)activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.18)*(.3+.65*Math.min(1,speed));
-   if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   activeAudio?.pause();play('incastro',.17);shaftView.hidden=true;shaftView.style.opacity='';
-   [upper,lower,upperScene,lowerScene].forEach((el,i)=>el.style.cssText=originalStyles[i]);
-   overlays.forEach(el=>el.remove());
-   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
-  }
-  play('incastro',.17);rideFrame=requestAnimationFrame(tick);
+  const down=target==='lower',from=down?upper:lower,to=down?lower:upper;
+  d.dataset.boarding='true';const cabin=art('ghiaccio-cabin-r8'),mesh=art('ghiaccio-gate-r8');
+  try{await Promise.all([from,to,cabin,mesh,shaft].map(im=>im.decode()));}catch{delete d.dataset.boarding;message('Non riesco ad aprire la cabina. Riprova.');return;}
+  if(!d.isConnected){delete d.dataset.boarding;return;}
+  mode='moving';update();message(down?'':'');
+  try{await EclissiLiftR8.ride({host:d,world,from,to,cabin,shaft,mesh,down,valid:()=>d.isConnected,onFinish:()=>{
+   delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+  }});}catch{delete d.dataset.boarding;mode=down?'upper':'lower';update();}
  }
  function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));dismiss('Raccogli');}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}

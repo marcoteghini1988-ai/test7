@@ -134,3 +134,12 @@
 .fd-cellar-stairs-r7{left:18%;top:57%;background:linear-gradient(180deg,#11696b,#103940 60%,#08272d);border:1px solid #deb77a;border-radius:26px;padding:7px 15px;box-shadow:0 2px 7px #0008;font-weight:700}
 .fd-room[data-journey-progress]>.fd-title{z-index:33;pointer-events:none}
 
+
+/* R8: authored real stair mouth; remove the previous black placeholder */
+.fd-hatch[data-state=open]::before,.fd-hatch[data-state=open]::after{content:none!important;display:none!important}
+.fd-hatch .r8-hatch-art{position:absolute;left:-2.4793%;top:-180.2632%;width:105.3719%;height:281.5789%;max-width:none;max-height:none;object-fit:fill;pointer-events:none;z-index:1;}
+.fd-hatch .r8-hatch-art[hidden]{display:none!important}
+.fd-hatch[data-state=open] .fd-hatch-mark{opacity:0;pointer-events:none}
+.fd-hatch[data-state=open]:focus-visible .fd-hatch-mark{opacity:1}
+
+.fd-hatch{overflow:visible!important}

@@ -56,3 +56,20 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 .wind-landmark .wl-r7-reward .jade-key:focus-visible,.wind-landmark .wl-actions .jade-key:focus-visible{outline:2px solid #fff3c7;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wind-landmark .wl-r7-walk.appear,.wind-landmark .wl-r7-walk.leave{animation:none!important}.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-body{display:block}.wind-landmark .wl-r7-walk:is(.appear,.leave) .wl-cycle{display:none}}
 
+
+/* BELVEDERE R8 */
+.wind-landmark .wl-altar[data-r8-wind-delivery]{left:50%;top:58%;width:32%;height:auto;aspect-ratio:1.75;transform:translate(-50%,-100%);display:block;animation:none;overflow:visible;pointer-events:auto;filter:drop-shadow(0 3px 4px #0e191a5e);}
+.wind-landmark .wl-altar[data-r8-wind-delivery][hidden]{display:none!important}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-r8-cradle{position:absolute;width:100%;height:auto;inset:auto 0 0;object-fit:contain;pointer-events:none;z-index:2}
+.wind-landmark .wl-altar[data-r8-wind-delivery] :is(.wl-gem,.wl-note){position:absolute;object-fit:contain;height:73%;width:35%;max-height:none;bottom:29%;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 3px #183638)}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-gem{left:16%;}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-note{right:12%;}
+.wind-landmark .wl-r8-canopy{position:absolute;bottom:30%;left:50%;width:180%;height:auto;transform-origin:center bottom;transform:translateX(-50%);z-index:0;pointer-events:none;display:none}
+.wind-landmark .wl-altar[data-r8-wind-delivery=descending]{animation:wl-r8-delivery 3.8s cubic-bezier(.27,.58,.54,1) both;pointer-events:none}
+.wind-landmark .wl-altar[data-r8-wind-delivery=descending] .wl-r8-canopy{display:block;animation:wl-r8-sail 4.4s linear both}
+@keyframes wl-r8-delivery{0%{translate:2vw -69vh;rotate:-6deg;scale:.77}29%{translate:-3vw -41vh;rotate:4deg;scale:.86}58%{translate:2vw -17vh;rotate:-2deg;scale:.96}84%{translate:-.6vw -1vh;rotate:1deg;scale:1}100%{translate:0 0;rotate:0deg;scale:1}}
+@keyframes wl-r8-sail{0%,83%{translate:0 0;rotate:0deg;opacity:1}91%{translate:7vw -5vh;rotate:11deg;opacity:1}100%{translate:60vw -26vh;rotate:27deg;opacity:1}}
+@media(prefers-reduced-motion:reduce){.wind-landmark .wl-altar[data-r8-wind-delivery=descending]{animation:none}.wind-landmark .wl-r8-canopy{display:none!important}}
+/* Eight independently painted gait phases, with alternating contacts. Wider silhouettes retain full swinging limbs. */
+.wind-landmark .wl-r7-walk .wl-cycle{left:-20%;right:auto;width:140%;height:100%;}
+.wind-landmark .wl-r7-walk .wl-r8-stride{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 4px #07171835)}

@@ -336,3 +336,30 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
   pointer-events:none;
 }
 [data-luce-prismi] .lp-mirror{z-index:4}
+
+/* SPECCHI R8 */
+[data-luce-prismi] .lp-r8-frame{position:absolute;z-index:2;left:28.5%;width:43%;top:25.8%;height:31.3%;perspective:650px;perspective-origin:50% 50%;pointer-events:none;filter:drop-shadow(0px 5px 5px #1a16165e)}
+[data-luce-prismi] .lp-r8-mirror{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transform:rotateY(0)}
+[data-luce-prismi] .lp-r8-face{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;display:block;}
+[data-luce-prismi] .lp-r8-front{transform:translateZ(2px)}
+[data-luce-prismi] .lp-r8-back{transform:rotateY(180deg) translateZ(2px)}
+[data-luce-prismi] .f1-world[data-fase=scarica] .lp-r8-mirror{animation:lp-r8-physical-spin 3.05s cubic-bezier(.27,.1,.25,1) both}
+@keyframes lp-r8-physical-spin{0%{transform:rotateY(0deg)}100%{transform:rotateY(720deg)}}
+[data-luce-prismi] .f1-world[data-fase=apertura] .lp-r8-face{animation:lp-r8-light-settle 240ms ease-out both}
+@keyframes lp-r8-light-settle{0%{filter:brightness(1.33)}100%{filter:none}}
+[data-luce-prismi] .f1-world[data-sala=sinistra] .lp-r8-face{filter:sepia(.14) saturate(.85)}
+[data-luce-prismi] .f1-world[data-sala=destra] .lp-r8-face{filter:sepia(.25) saturate(.84)}
+[data-luce-prismi] .f1-world[data-sala=quarta] .lp-r8-face{filter:hue-rotate(24deg) saturate(.83)}
+/* Every item travels outwards from the mirror's glass (top of receipt group), rather than rising from a chest or the floor. */
+[data-luce-prismi] .f1-resources{animation:lp-r8-resource-group 860ms cubic-bezier(.2,.68,.21,1) both}
+[data-luce-prismi] .f1-loot .f1-item{animation:lp-r8-rays 740ms cubic-bezier(.22,.67,.24,1) both;animation-delay:calc(95ms * var(--stamp,0))}
+[data-luce-prismi] .f1-single-receipt{animation:lp-r8-single 900ms cubic-bezier(.18,.68,.21,1) both}
+[data-luce-prismi] .f1-pack{animation:lp-r8-foil 1.15s cubic-bezier(.22,.69,.21,1) both}
+[data-luce-prismi] .f1-pack-action{animation:lp-r8-button .3s ease .93s both}
+@keyframes lp-r8-resource-group{0%{opacity:0;translate:0 -24cqh;scale:.26}16%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes lp-r8-rays{0%{opacity:0;translate:0 -9cqh;scale:.47}25%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes lp-r8-single{0%{opacity:0;translate:0 -24cqh;scale:.21}16%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes lp-r8-foil{0%{opacity:0;translate:0 -23cqh;scale:.25}19%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes lp-r8-button{0%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+[data-luce-prismi] .f1-bagliore{display:none}
+@media(prefers-reduced-motion:reduce){[data-luce-prismi] .lp-r8-mirror,[data-luce-prismi] .f1-resources,[data-luce-prismi] .f1-loot .f1-item,[data-luce-prismi] .f1-single-receipt,[data-luce-prismi] .f1-pack,[data-luce-prismi] .f1-pack-action{animation:none!important}}

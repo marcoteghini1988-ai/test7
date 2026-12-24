@@ -1,3 +1,226 @@
+import {newArenaPainter,loadPic} from './arena-art-r8.mjs';
+const arenaArtR8={
+  "home": {
+    "size": [
+      466,
+      834
+    ],
+    "bounds": [
+      0.242489,
+      0.303357,
+      0.798283,
+      0.611511
+    ],
+    "bbox": [
+      113,
+      253,
+      372,
+      510
+    ],
+    "ratio": 0.5587529976019184,
+    "maskArea": 0.15148
+  },
+  "fulmine": {
+    "size": [
+      467,
+      834
+    ],
+    "bounds": [
+      0.222698,
+      0.305755,
+      0.783726,
+      0.615108
+    ],
+    "bbox": [
+      104,
+      255,
+      366,
+      513
+    ],
+    "ratio": 0.5599520383693045,
+    "maskArea": 0.15414
+  },
+  "luce": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.26378,
+      0.314621,
+      0.748031,
+      0.648825
+    ],
+    "bbox": [
+      134,
+      241,
+      380,
+      497
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.14336
+  },
+  "acqua": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.248031,
+      0.315927,
+      0.742126,
+      0.64752
+    ],
+    "bbox": [
+      126,
+      242,
+      377,
+      496
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.14682
+  },
+  "ombra": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.261811,
+      0.355091,
+      0.738189,
+      0.673629
+    ],
+    "bbox": [
+      133,
+      272,
+      375,
+      516
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.13593
+  },
+  "metallo": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.261811,
+      0.356397,
+      0.738189,
+      0.672324
+    ],
+    "bbox": [
+      133,
+      273,
+      375,
+      515
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.13513
+  },
+  "fuoco": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.244094,
+      0.265013,
+      0.753937,
+      0.634465
+    ],
+    "bbox": [
+      124,
+      203,
+      383,
+      486
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.16914
+  },
+  "terra": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.228346,
+      0.262402,
+      0.757874,
+      0.63577
+    ],
+    "bbox": [
+      116,
+      201,
+      385,
+      487
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.17641
+  },
+  "gravita": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.259843,
+      0.326371,
+      0.783465,
+      0.642298
+    ],
+    "bbox": [
+      132,
+      250,
+      398,
+      492
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.14469
+  },
+  "ghiaccio": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.265748,
+      0.339426,
+      0.751969,
+      0.660574
+    ],
+    "bbox": [
+      135,
+      260,
+      382,
+      506
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.13626
+  },
+  "vento": {
+    "size": [
+      508,
+      766
+    ],
+    "bounds": [
+      0.265748,
+      0.33812,
+      0.753937,
+      0.660574
+    ],
+    "bbox": [
+      135,
+      259,
+      383,
+      506
+    ],
+    "ratio": 0.6631853785900783,
+    "maskArea": 0.13671
+  }
+};
 // Stage-only, textured, solid 3D arena viewed from the seating ring.
 import {softwareGL} from './software-field-r3.mjs';
 import {makeTunnelGeo,makeTunnelDoors,moveDoorLeaf,arcadeFieldGeometry,tunnelCamera} from './tunnel-geometry-r7.mjs';
@@ -67,36 +290,9 @@ export function makeGeo(slug){
  return all;
 }
 export async function makeInside(canvas,base,slug,onHit){
- const pics=await images(base,slug);pics.atlas=await source(new URL('tunnel-atlas.webp',base).href);let gl=null;
- try{gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});}catch{}
- const usingSoftware=!gl;if(usingSoftware)gl=softwareGL(canvas);
- canvas.dataset.arenaRenderer=usingSoftware?'software-textured':'webgl-textured';
- const shader=(type,s)=>{const a=gl.createShader(type);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a;};
- const v=shader(gl.VERTEX_SHADER,vertices),f=shader(gl.FRAGMENT_SHADER,fragment),program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
- gl.useProgram(program);gl.deleteShader(v);gl.deleteShader(f);
- const loc=n=>gl.getUniformLocation(program,n),pos=gl.getAttribLocation(program,'aP'),uv=gl.getAttribLocation(program,'aUV'),light=gl.getAttribLocation(program,'aLight');
- const textures={};for(const [k,p] of Object.entries(pics)){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,p);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);textures[k]=tex;}
- const g=makeGeo(slug),raw=[...Object.entries(g),['wall-open',arcadeFieldGeometry(g.wall)],['tunnel',makeTunnelGeo(slug)],...makeTunnelDoors(slug).map(d=>['gate:'+d.index+':'+d.sign,d.mesh])],gateProgress={};
- const meshes=raw.sort(([k],[l])=>(k==='sky')-(l==='sky')).map(([k,a])=>{const b=gl.createBuffer(),source=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,source,gl.STATIC_DRAW);return[k,b,a.length/8,source];});gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.17,.23,.28,1);gl.uniform1i(loc('uTex'),0);
- let progress=0,lastPosition=0,lastPhase='prima',lastSettled=true,frame=0,timer=0,dead=false,travelling=false,projection=null;
- function render(position=lastPosition,phase=lastPhase,settled=lastSettled){
-  if(dead||!canvas.width||!canvas.height)return;lastPosition=position;lastPhase=phase;lastSettled=settled;
-  const w=canvas.width,h=canvas.height,opened=phase==='aperta',a=position*T/3,R=1.54-.68*progress,Y=.94-.57*progress,oldEye=ray(R,a,Y),oldForward=norm(sub([0,.045,0],oldEye)),oldRight=[Math.cos(a),0,-Math.sin(a)];
-  const view=opened?tunnelCamera(position,progress,w,h):{eye:oldEye,forward:oldForward,right:oldRight,up:cross(oldRight,oldForward),focal:Math.min(w*.94,h*.76)};
-  const {eye,forward,right,up,focal}=view;
-  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform3fv(loc('uEye'),eye);gl.uniform3fv(loc('uRight'),right);gl.uniform3fv(loc('uUp'),up);gl.uniform3fv(loc('uForward'),forward);gl.uniform2f(loc('uScale'),2*focal/w,2*focal/h);gl.uniform1f(loc('uPhase'),phase==='aperta'?1:.22);
-  for(const [k,b,count,source] of meshes){const gate=k.startsWith('gate:');if(opened&&(k==='rubble'||k==='wall')||!opened&&(k==='wall-open'||k==='tunnel'||gate))continue;
-   if(gate){const [,idx,side]=k.split(':'),p=Number(idx)===wrap(Math.round(position),4)?progress:0;if((gateProgress[k]??0)!==p){gateProgress[k]=p;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,moveDoorLeaf(source,Number(idx),Number(side),4,p),gl.STATIC_DRAW);}}
-gl.uniform1f(loc('uSky'),k==='sky'?1:0);gl.bindTexture(gl.TEXTURE_2D,textures[k==='tunnel'||gate?'atlas':k==='rubble'||k==='wall-open'?'wall':k]);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const [l,c,s] of [[pos,3,0],[uv,2,12],[light,3,20]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,32,s);}gl.drawArrays(gl.TRIANGLES,0,count);}
-  if(usingSoftware)gl.flush();
-  const project=p=>{const q=sub(p,eye),z=dot(q,forward);return [.5+focal*dot(q,right)/(w*z),.55-focal*dot(q,up)/(h*z),z];};
-  const feet=project([-.17,0,0]),head=project([-.17,.32,0]);projection={x:feet[0],y:feet[1],height:Math.abs(head[1]-feet[1])};
-  onHit?.(opened&&settled&&!travelling?view.hit:null);
-  canvas.dataset.arenaProjection=opened?'understands-tunnel-r7':'inside-field-r3';canvas.dataset.orbitPosition=String(position);canvas.dataset.arenaApproach=progress.toFixed(3);
- }
- render.placement=()=>{const r=canvas.getBoundingClientRect();return projection?{x:projection.x*r.width,y:projection.y*r.height,height:clamp(projection.height*r.height,48,145)}:{x:r.width*.40,y:r.height*.55,height:Math.min(r.width*.19,r.height*.105)};};
- render.approach=(done,step)=>{if(travelling||dead)return false;travelling=true;canvas.closest('dialog')?.setAttribute('data-arena-approach','true');const at=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function go(now){if(dead)return;const t=reduced?1:clamp((now-at)/(lastPhase==='aperta'?1650:650),0,1);progress=t*t*(3-2*t);render();step?.();if(t<1){frame=requestAnimationFrame(go);return;}done();if(!dead)timer=setTimeout(()=>{if(dead)return;progress=0;travelling=false;canvas.closest('dialog')?.removeAttribute('data-arena-approach');render();step?.();},950);}frame=requestAnimationFrame(go);return true;};
- render.dispose=()=>{dead=true;cancelAnimationFrame(frame);clearTimeout(timer);for(const [,b] of meshes)gl.deleteBuffer(b);for(const t of Object.values(textures))gl.deleteTexture(t);gl.deleteProgram(program);};return render;
+ const art=type=>new URL('arena-art-r8/'+slug+'-'+type+'.webp',base).href;
+ const [gallery,field,door]=await Promise.all([loadPic(art('gallery')),loadPic(art('field')),loadPic(art('door'))]);
+ canvas.dataset.arenaRenderer='authored-2.5d-r8';return newArenaPainter(canvas,{gallery,field,door},arenaArtR8[slug].bounds,4,onHit);
 }
 export async function regionOrbit(canvas,sky,base,slug,hit){const engine=await makeInside(canvas,base,slug,hit);const draw=(point,settled=true,phase='aperta')=>engine(point,phase,settled);Object.assign(draw,{placement:engine.placement,approach:engine.approach,dispose:engine.dispose});return draw;}
 

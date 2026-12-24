@@ -243,3 +243,12 @@
 .lsc-room .lsc-cellar-stairs{background:linear-gradient(180deg,#11696b,#103940 60%,#08272d);border:1px solid #deb77a;border-radius:26px;min-height:44px;width:fit-content;height:auto;padding:7px 16px;box-shadow:0 3px 8px #0008;display:block;}
 .lsc-room[data-journey-progress]>.lsc-title{z-index:33;pointer-events:none}
 
+
+/* R8: authored real stair mouth; remove the previous black placeholder */
+.lsc-hatch[data-state=open]::before,.lsc-hatch[data-state=open]::after{content:none!important;display:none!important}
+.lsc-hatch .r8-hatch-art{position:absolute;left:0;top:-139.4737%;width:100%;height:239.4737%;max-width:none;max-height:none;object-fit:fill;pointer-events:none;z-index:1;}
+.lsc-hatch .r8-hatch-art[hidden]{display:none!important}
+.lsc-hatch[data-state=open] .lsc-hatch-mark{opacity:0;pointer-events:none}
+.lsc-hatch[data-state=open]:focus-visible .lsc-hatch-mark{opacity:1}
+
+.lsc-hatch{overflow:visible!important}

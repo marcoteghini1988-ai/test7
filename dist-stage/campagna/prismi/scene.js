@@ -18,7 +18,8 @@ const geometry={
 };
 const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
-for(const room of chamberSpecs.filter(s=>s.id!=='destra'))for(const name of ['sala','pozzo','frammento','alloggio','pedana','baule-chiuso','baule-aperto','scarica','bagliore','pacchetto']){
+const mirrorArt=new Image();mirrorArt.src=ref('specchio-r8.webp');
+for(const room of chamberSpecs.filter(s=>s.id!=='destra'))for(const name of ['sala','frammento','alloggio','scarica','bagliore','pacchetto']){
  const id=mapRoom(room,name);if(preload.has(id))continue;
  const im=new Image();im.decoding='async';im.src=ref(id);preload.set(id,im);
 }
@@ -159,23 +160,18 @@ function open(params={}){
   world.dataset.sala=spec.id;world.style.setProperty('--position',layoutIndex(spec.index)-1);
   world.style.setProperty('--scene','url("'+ref(mapRoom(spec,'sala'))+'")');
   canvas.append(world);world.append(plate);plate.append(raster(spec,'sala','f1-sala'));
-  const frame=create('div','lp-frame');frame.setAttribute('aria-hidden','true');
-  const reflector=create('div','lp-reflector'),inside=create('div','lp-through');
-  const ghost=spec.index===2?raster(spec,'pacchetto','lp-ghost'):spec.index===0?img(publicArt('deck-backs/neutral_starter.png'),'lp-ghost'):raster(spec,'baule-chiuso','lp-ghost');
-  reflector.append(inside,ghost);
-  const mirror=create('div','lp-mirror');mirror.append(create('i','lp-sheen'));frame.append(mirror);
-  frame.prepend(reflector);plate.append(frame);
-  const crop=create('div','f1-lift-crop lp-prize-surface'),assembly=create('div','f1-assembly');
-  const deck=create('div','f1-lift lp-platform');position(deck,g.lift);assembly.append(deck);crop.append(assembly);plate.append(crop);
-  const chest=makeButton('f1-object f1-baule',spec.index===2?'Prendi il pacchetto da sette carte':spec.index===0?'Prendi la carta':'Apri il baule del riflesso');position(chest,g.chest);chest.disabled=true;
-  chest.append(...(spec.index===2?[raster(spec,'pacchetto','f1-chiuso lp-raised-pack')]:spec.index===0?[img(publicArt('deck-backs/neutral_starter.png'),'f1-chiuso lp-raised-card')]:[raster(spec,'baule-chiuso','f1-chiuso'),raster(spec,'baule-aperto','f1-aperto')]));assembly.append(chest);
+  // The actual unobstructed hall behind the mirror remains visible. No flat backdrop.
+  const frame=create('div','lp-r8-frame');frame.setAttribute('aria-hidden','true');
+  const mirror=create('div','lp-r8-mirror');
+  mirror.append(img(ref('specchio-r8.webp'),'lp-r8-face lp-r8-front'),img(ref('specchio-r8.webp'),'lp-r8-face lp-r8-back'));
+  frame.append(mirror);plate.append(frame);
   const seat=makeButton('f1-object f1-alloggio',spec.index===2?'Alloggio del frammento speciale a quattro punte':'Alloggio del frammento comune');position(seat,g.socket);
   seat.append(raster(spec,'alloggio','f1-supporto'));plate.append(seat);
   const piece=makeButton('f1-object f1-frammento',(spec.index===2?'Frammento speciale a quattro punte':'Frammento di Luce comune')+'. Trascina fino all’alloggio o seleziona per collocarlo.');
   position(piece,g.piece);piece.append(raster(spec,'frammento','f1-cristallo'));plate.append(piece);if(!ownFragment(spec.index))piece.hidden=true;
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
-  let state='inizio',held=null,armed=false,blockClickUntil=0,display=null;
+  let state='inizio',held=null,armed=false,blockClickUntil=0,display=null,revealStarted=false;
   function set(val,text){state=val;world.dataset.fase=val;if(text&&active===spec.index)announcing(text);}
   function choose(on){
    armed=on;piece.setAttribute('aria-pressed',String(on));world.dataset.inMano=String(on);
@@ -187,11 +183,10 @@ function open(params={}){
    if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo frammento non è disponibile.');return;}
    unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
    set('innesto','Il frammento di Luce è nell’alloggio.');play(spec.index,'incastro');
-   const scale=reduced?.52:1;
+   const scale=reduced?.16:1;
    later(235*scale,()=>{set('scarica','Lo specchio ruota.');play(spec.index,'scarica');});
-   later(795*scale,()=>{set('apertura','Lo specchio si è voltato.');play(spec.index,'pavimento');});
-   later(930*scale,()=>{set('salita','Il premio esce dallo specchio.');play(spec.index,'pedana');});
-   later(2710*scale,()=>{set('pronto',spec.index===2?'Tocca il pacchetto sul piatto.':spec.index===0?'Tocca la carta sul piatto.':'Tocca il baule uscito dallo specchio.');chest.disabled=false;if(active===spec.index)chest.focus({preventScroll:true});});
+   later(3285*scale,()=>{set('apertura','Lo specchio ritorna nella sua posizione.');});
+   later(3560*scale,()=>{set('pronto','La luce rilascia il premio dallo specchio.');resumeReveal();});
   }
   const moveAt=e=>{const rect=plate.getBoundingClientRect();return {x:Math.min(.98,Math.max(.02,(e.clientX-rect.left)/rect.width)),y:Math.min(.98,Math.max(.02,(e.clientY-rect.top)/rect.height))};};
   const matching=p=>Math.hypot((p.x-g.socket[0])/1.18,p.y-g.socket[1])<.091;
@@ -277,8 +272,8 @@ function open(params={}){
   }
   function receiptResources(r){
    const p=r.received;
-   display=label(create('section','f1-resources'),'Premi del baule');
-   position(display,[.50,.50,.78]);
+   display=label(create('section','f1-resources'),'Ricompense dello specchio');
+   position(display,[.50,.69,.78]);
    const stack=create('ul','f1-loot');
    const labels=[
     ['Crediti Luce',p.central,'central'],
@@ -305,8 +300,8 @@ function open(params={}){
   }
   function receiptCards(r){
    const single=r.received.cards.length===1;
-   display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Luce del pacchetto');
-   position(display,[.50,.52,.79]);
+   display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta dello specchio':'Sette carte Luce del pacchetto');
+   position(display,[.50,single?.66:.52,.79]);
    const mini=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
    caption.textContent=r.already?'Già riscattato':single?'Carta ricevuta':'7 carte ricevute';display.append(caption,mini,guide,footer(r));
    let count=single?1:0;
@@ -349,10 +344,12 @@ function open(params={}){
   }
   function revealFoil(onOpen=receive){
    const foil=makeButton('f1-object f1-pack','Apri il pacchetto Luce da sette carte');
-   position(foil,[.50,g.chest[1]-.13,.19]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
+   position(foil,[.50,.67,.23]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
    const action=makeButton('jade-key f1-pack-action','Apri il pacchetto');
-   action.textContent='Apri il pacchetto';position(action,[.50,g.chest[1]+.05]);plate.append(action);
-   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.remove();action.remove();
+   action.textContent='Apri il pacchetto';position(action,[.50,.86]);plate.append(action);
+   const openFoil=()=>{if(foil.disabled)return;
+    if(!preview&&!ledger()?.claimed?.(spec.id)){switchMode(true,2);return;}
+    unlockSound();play(spec.index,'baule');foil.remove();action.remove();
     const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Luce');box.dataset.stage='sealed';
     box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
     const pack=create('div','slipcase'),skin=raster(spec,'pacchetto','foil'),tray=create('div','inner-tray'),hint=create('footer');
@@ -393,19 +390,16 @@ function open(params={}){
    foil.addEventListener('click',openFoil);action.addEventListener('click',openFoil);
    if(active===spec.index){announcing('Pacchetto Luce da sette carte. Apri il pacchetto.');action.focus({preventScroll:true});}
   }
-  chest.addEventListener('click',()=>{
-   if(state!=='pronto')return;
-   if(spec.index===2&&!preview&&!ledger()?.claimed?.(spec.id)){
-    switchMode(true,2);return;
-   }
-   unlockSound();chest.disabled=true;set('solleva',spec.index===2?'Il pacchetto è pronto.':spec.index===0?'La carta si rivela.':'Il baule si apre.');play(spec.index,'baule');
-   later(reduced?160:560,()=>{set('aperto','Premio rivelato.');if(spec.index===2)revealFoil();else void receive();});
-  });
+  function resumeReveal(){
+   if(ended||revealStarted||state!=='pronto'||active!==spec.index||!el.open)return;
+   revealStarted=true;set('aperto','Premio rivelato direttamente dallo specchio.');
+   if(spec.index===2)revealFoil();else void receive();
+  }
   set('inizio');choose(false);
-  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');piece.hidden=true;seat.disabled=chest.disabled=true;chest.setAttribute('aria-label','Baule già aperto');}
-  else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
+  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');revealStarted=true;piece.hidden=true;seat.disabled=true;}
+  else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
   function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
-  return {spec,world,piece,refreshKey,hideInspect,get state(){return state;},cancelDrag(){
+  return {spec,world,piece,refreshKey,hideInspect,resumeReveal,get state(){return state;},cancelDrag(){
     if(!held)return;const id=held.id;held=null;if(piece.hasPointerCapture(id))piece.releasePointerCapture(id);
     world.dataset.drag='false';delete world.dataset.vicino;position(piece,g.piece);choose(false);
   }};
@@ -437,6 +431,7 @@ function open(params={}){
   selectedName.textContent=selected.spec.label;
   steps.forEach((item,i)=>{item.setAttribute('aria-current',i===pos?'step':'false');});
   announcing(selected.spec.label+'. '+(selected.state==='inizio'?'Porta il frammento nell’incavo.':''));
+  selected.resumeReveal();
  }
  for(const {n,b} of arrows)b.addEventListener('click',()=>{move(n);if(b.hidden)exit.focus({preventScroll:true});});
 
@@ -488,7 +483,7 @@ function open(params={}){
   liberaHud();session=null;el.remove();cityAudio(false);if(el.dataset.lpSwitch)switchPreview?.(el.dataset.lpSwitch==='training',Number(el.dataset.lpRoom));else onClose?.();
  },{once:true});
  show(0);if(startIndex!==0)show(startIndex);for(const n of fxNames)void download(n);
- document.body.append(el);el.showModal();liberaHud=attachRoomHud(el,'quattro-prismi');cityAudio(true);exit.focus({preventScroll:true});return true;
+ document.body.append(el);el.showModal();current().resumeReveal();liberaHud=attachRoomHud(el,'quattro-prismi');cityAudio(true);exit.focus({preventScroll:true});return true;
 }
 window.LuceQuattroPrismi=Object.freeze({open});
 })();

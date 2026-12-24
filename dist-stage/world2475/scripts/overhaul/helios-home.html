@@ -52,6 +52,13 @@ if (new URLSearchParams(location.search).get('embedded') === '1' && window.paren
  let pending=null;
  document.getElementById('enter').addEventListener('click',event=>{
   pending=buildingById[main.querySelector('[data-edificio-home][aria-pressed="true"]')?.dataset.edificioHome]||null;
+  // R8 daily-board foreground: a TV opens over Home, not an interior.
+  if(pending==='events'){
+   event.stopImmediatePropagation();pending=null;
+   document.getElementById('overview')?.click();
+   window.parent.postMessage({type:'eclissi:open-building',building:'events'},location.origin);
+   return;
+  }
   // The embedded Hangar has its own workshop. Never render the old 3D room.
   if(pending==='shop'){
    event.stopImmediatePropagation();pending=null;
@@ -253,6 +260,8 @@ if(document.body.classList.contains('official-embedded')){
    window.parent.postMessage({type:'eclissi:open-building',building:selectedId+'Upgrade'},location.origin);
   }
  });
+ const r8DoorGlyph=root.querySelector('.enter svg').innerHTML;
+ const r8MonitorGlyph='<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4M7 8h10M7 11h7"/>';
  const upgrade=root.querySelector('.up');
  const info=root.querySelector('.info');
  const close=root.querySelector('.close');
@@ -291,7 +300,14 @@ if(document.body.classList.contains('official-embedded')){
   root.querySelector('.bar').classList.toggle('long',title.length>21);
 
   info.querySelector('i').textContent=copy.info;
-  root.querySelector('.enter b').textContent=copy.enter;
+  const isBoard=selectedId==='challenges';
+  const actionLabel=isBoard?({it:'Apri',en:'Open',de:'Öffnen',es:'Abrir',fr:'Ouvrir',zh:'打开'}[copy.lang]||'Apri'):copy.enter;
+  const enterAction=root.querySelector('.enter'),glyph=enterAction.querySelector('svg');
+  if(enterAction.querySelector('b').textContent!==actionLabel)enterAction.querySelector('b').textContent=actionLabel;
+  if(isBoard)enterAction.setAttribute('aria-label',actionLabel+' · '+name);else enterAction.removeAttribute('aria-label');
+  const desiredGlyph=isBoard?r8MonitorGlyph:r8DoorGlyph;
+  if(glyph.dataset.monitor!==String(isBoard)){glyph.innerHTML=desiredGlyph;glyph.dataset.monitor=String(isBoard);}
+  if(enter.textContent!==actionLabel)enter.textContent=actionLabel;
   const atMax=!!max&&track.level>=max;
   const next=selectedId+':'+copy.lang+':'+title;
   if(signature!==next){

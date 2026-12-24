@@ -37,36 +37,42 @@ function effects(){
 /* Terminale R7: fixed, authored crane bridge; only the physical trolley, cable,
    lifting magnet and payload move. Coordinates are on the original 585x885
    perspective plane, not viewport pixels. A single pose defines all contacts. */
-function termMotionR7(room,t){
+/* Terminale R8: one physical centre for the trolley, magnet and cargo.
+   Perspective contact lies on the centre of the visible top surface,
+   not the back edge of the load's bounding rectangle. */
+function termMotionR7(room,t,side=1){
  const clamp=n=>Math.max(0,Math.min(1,n)), q=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10)}, mix=(a,b,u)=>a+(b-a)*q(u), u=(a,b)=>clamp((t-a)/(b-a));
  t=clamp(t);
- const block=room===1, center=294, source=block?center:184, target=block?410:center;
- const ground=block?700:718, w=block?160:175, bh=block?173:147;
- const lift=block?120:135, travelTop=ground-bh-lift, loadTop=ground-bh, magnetHome=380;
- let x=center,px=source,pb=ground,mag=magnetHome,attached=false,offset=0;
- if(block){
-  if(t<.20){mag=mix(magnetHome,loadTop,u(0,.20));}
-  else if(t<.25){mag=loadTop;}
-  else if(t<.44){attached=true;pb=mix(ground,ground-lift,u(.25,.44));mag=pb-bh;}
-  else if(t<.68){attached=true;const z=u(.44,.68);x=mix(source,target,z);offset=-4*Math.sin(Math.PI*2*z)*Math.sin(Math.PI*z);px=x+offset;pb=ground-lift;mag=travelTop;}
-  else if(t<.84){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.68,.84));mag=pb-bh;}
-  else if(t<.89){x=px=target;mag=loadTop;}
-  else{x=px=target;mag=mix(loadTop,magnetHome,u(.89,1));}
- }else{
-  if(t<.16){x=mix(center,source,u(0,.16));}
-  else if(t<.31){x=source;mag=mix(magnetHome,loadTop,u(.16,.31));}
-  else if(t<.35){x=source;mag=loadTop;}
-  else if(t<.49){attached=true;x=source;pb=mix(ground,ground-lift,u(.35,.49));mag=pb-bh;}
-  else if(t<.70){attached=true;const z=u(.49,.70);x=mix(source,target,z);offset=-3.5*Math.sin(Math.PI*2*z)*Math.sin(Math.PI*z);px=x+offset;pb=ground-lift;mag=travelTop;}
-  else if(t<.85){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.70,.85));mag=pb-bh;}
-  else if(t<.90){x=px=target;mag=loadTop;}
-  else{x=px=target;mag=mix(loadTop,magnetHome,u(.90,1));}
+ const block=room===1, center=294, source=block?center:(side<0?-112:697), target=block?440:center;
+ const ground=block?713:718, w=block?208:175,bh=block?224:147, roof=block?36:24;
+ const lift=block?86:135, contact=ground-bh+roof, magnetHome=block?365:370;
+ let x=source,px=source,pb=ground,mag=magnetHome,attached=false;
+ // Room 3: the fixed bridge is visible before victory. The trolley,
+ // magnet and chest enter together from an off-screen lateral service bay.
+ // The chest is already suspended and firmly attached when it enters.
+ if(!block){
+  if(t<.62){attached=true;x=px=mix(source,target,u(0,.62));pb=ground-lift;mag=pb-bh+roof;}
+  else if(t<.84){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.62,.84));mag=pb-bh+roof;}
+  else if(t<.90){x=px=target;mag=contact;}
+  else{x=px=target;mag=mix(contact,magnetHome,u(.90,1));}
+  return{x,px,pb,mag,mx:x,ground,w,bh,roof,attached};
  }
- return{x,px,pb,mag,mx:x+offset,ground,w,bh,attached};
+ // Room 2: the hoist descends vertically, engages the actual top face and then
+ // transports the load rigidly, with no gap or sideways slip.
+ if(t<.21){mag=mix(magnetHome,contact,u(0,.21));}
+ else if(t<.26){mag=contact;}
+ else if(t<.45){attached=true;pb=mix(ground,ground-lift,u(.26,.45));mag=pb-bh+roof;}
+ else if(t<.71){attached=true;x=px=mix(source,target,u(.45,.71));pb=ground-lift;mag=pb-bh+roof;}
+ else if(t<.86){attached=true;x=px=target;pb=mix(ground-lift,ground,u(.71,.86));mag=pb-bh+roof;}
+ else if(t<.91){x=px=target;mag=contact;}
+ else{x=px=target;mag=mix(contact,magnetHome,u(.91,1));}
+ return{x,px,pb,mag,mx:x,ground,w,bh,roof,attached};
 }
+
 function TerminaleRigR2(scene){
  const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:true});c.className='term-rig-r2';c.width=585;c.height=885;c.hidden=true;c.setAttribute('aria-hidden','true');scene.append(c);
  let images={},ready=false,raf=0,last=null,seq='',start=0,dead=false;
+ const side=(()=>{try{const key='eclissi.collaudo.metallo.rig.side';const side=localStorage.getItem(key)==='right'?-1:1;localStorage.setItem(key,side===1?'right':'left');return side}catch{return 1}})();
  function cleanAlpha(i){const t=document.createElement('canvas');t.width=i.naturalWidth;t.height=i.naturalHeight;const a=t.getContext('2d');a.drawImage(i,0,0);try{const d=a.getImageData(0,0,t.width,t.height);for(let n=3;n<d.data.length;n+=4){const x=d.data[n];d.data[n]=x<68?0:x>240?255:Math.round((x-68)*255/172)}a.putImageData(d,0,0)}catch{}return t;}
  const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','magnete','blocco','contenitore-chiuso','contenitore-aperto'];
  const loaded=Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')||n.startsWith('hall-clean-')?i:cleanAlpha(i)})).then(()=>{ready=!!g;if(!dead&&last)update(...last);return ready}).catch(()=>false);
@@ -77,10 +83,10 @@ function TerminaleRigR2(scene){
  function carriage(room,x){const offset=room===2?7:0,dx=x-294-offset;const original=images['sala-'+(room+1)];g.save();g.beginPath();outline.forEach(([px,py],i)=>{const xx=px+offset+dx;i?g.lineTo(xx,py):g.moveTo(xx,py)});g.closePath();g.clip();g.drawImage(original,dx,0,585,885);g.restore();}
  function shadow(a){const raised=Math.max(0,a.ground-a.pb)/140;g.save();g.globalAlpha=.52-.32*clamp(raised);g.filter='blur('+(5+8*clamp(raised))+'px)';g.fillStyle='#140d08';g.beginPath();g.ellipse(a.px,a.ground-1,a.w*(.39+.10*clamp(raised)),7+4*clamp(raised),0,0,Math.PI*2);g.fill();g.restore();}
  function chain(m,x,y,xx,yy){const dy=yy-y;if(dy<=1)return;const dx=xx-x,L=Math.hypot(dx,dy);g.save();g.translate(x,y);g.rotate(-Math.atan2(dx,dy));for(let along=0;along<L;along+=19){const h=Math.min(19,L-along);g.drawImage(m,140,0,43,82*(h/19),-7,along,14,h+0.5)}g.restore();}
- function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];const h=open&&room===2?a.w*load.height/load.width:a.bh;
+ function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t,side),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];const h=open&&room===2?a.w*load.height/load.width:a.bh;
   shadow(a);g.drawImage(load,a.px-a.w/2,a.pb-h,a.w,h);
   const m=images.magnete,mw=m.width,mh=m.height,discW=126,discH=discW*(mh-100)/mw,top=a.mag-discH;
-  chain(m,a.x,265,a.mx,top+2);g.save();g.shadowColor='#08050499';g.shadowBlur=2;g.shadowOffsetY=3;g.drawImage(m,0,100,mw,mh-100,a.mx-discW/2,top,discW,discH);g.restore();carriage(room,a.x);
+  chain(m,a.x,265,a.mx,top+2);g.save();g.shadowColor='#08050499';g.shadowBlur=2;g.shadowOffsetY=1;g.drawImage(m,0,100,mw,mh-100,a.mx-discW/2,top,discW,discH);g.restore();carriage(room,a.x);
  }
  function update(room,action,open,duration){last=[room,action,open,duration];if(room===0||!ready||dead){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;start=performance.now();cancelAnimationFrame(raf)}
   if(action==='moving'&&!reduce.matches){const tick=now=>{let t=clamp((now-start)/duration);paint(room,t,open);if(t<1&&!dead)raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);paint(room,clamp((performance.now()-start)/duration),open);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open)}return true;
