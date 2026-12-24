@@ -1,0 +1,4 @@
+Vera: retarget mocap nel Banco Scambi Home; invariate altre stanze e città.
+Animated WebP: 166 (360, 372) 0
+Frame durations: {33, 363, 429} total 6204 bounding rectangle extrema: 30 19 271 361
+PASS: installer exact source hook; only Home exchange; no portrait change; loop retargeted with no clipped frame
