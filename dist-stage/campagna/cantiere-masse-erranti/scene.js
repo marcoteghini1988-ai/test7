@@ -25,7 +25,7 @@ function open({onClose}={}){
  const lock=btn('',showLock,'gvcs-object gvcs-lock','Esamina il lucchetto della pedana gravitazionale');lock.append(lockArt());
  const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','gvcs-closed'),art('baule-aperto','gvcs-open'),mk('strong','gvcs-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'gvcs-object gvcs-lift','Sali sulla pedana gravitazionale');lift.append(art('piattaforma-viaggio','gvcs-platform-landing'));
- const gem=btn('',takeGem,'gvcs-object gvcs-gem','Raccogli il frammento speciale Gravità');gem.append(art('gemma-speciale'));
+ const gem=btn('',takeGem,'gvcs-object gvcs-gem','Raccogli il frammento speciale Gravità');gem.append(art('../../cassaforte-gravita/art/frammento-speciale-r10'));
  const gateWindow=mk('div','r10-gravity-gate-window'),gateLeft=mk('div','r10-gravity-gate-panel r10-gravity-gate-left'),gateRight=mk('div','r10-gravity-gate-panel r10-gravity-gate-right'),gateVista=art('volo-andata-r10','r10-gravity-gate-vista'),returnWindow=mk('div','r10-gravity-return-window'),returnVista=art('volo-ritorno-r10','r10-gravity-gate-vista');gateWindow.append(gateVista,gateLeft,gateRight);returnWindow.append(returnVista);gateWindow.setAttribute('aria-hidden','true');returnWindow.setAttribute('aria-hidden','true');upperScene.append(gateWindow,lock,...chests);lowerScene.append(returnWindow,gem);world.append(lift);view.append(world);
  const header=mk('header','gvcs-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Cantiere delle masse erranti'));
  const footer=mk('div','gvcs-footer'),help=btn('Chiedi aiuto',showHelp),count=mk('span');footer.append(count,help);
@@ -153,7 +153,7 @@ function open({onClose}={}){
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('gemma-speciale','gvcs-gem-receipt'));dismiss('Raccogli');}
+ function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('../../cassaforte-gravita/art/frammento-speciale-r10','gvcs-gem-receipt'));dismiss('Raccogli');}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();gateResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }

@@ -63,3 +63,36 @@ dialog.braciere-scene button.braciere-btn,dialog.ombra-custode .oc-action,dialog
 .braciere-altare-gemma{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #000)}
 .braciere-altare{top:53%;left:50%;width:25%;height:13%}
 .braciere-varco{top:47%;left:42%;width:37%;height:17%}
+
+/* R11 Braciere */
+.braciere-canvas{width:max(100cqw,56.25cqh);height:max(100cqh,177.7778cqw)}
+.braciere-hall-r11,.braciere-terrace-r11{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.braciere-scene .braciere-hall-r11 .braciere-custode{width:18%;height:24%;top:auto;bottom:var(--feet);left:var(--x);transform:translateX(-50%);filter:drop-shadow(0 4px 3px #100a05aa);opacity:1!important;transition:none;animation:none}
+.braciere-scene .braciere-custode[data-i="0"]{--x:23%;--feet:31%}
+.braciere-scene .braciere-custode[data-i="1"]{--x:47%;--feet:22%}
+.braciere-scene .braciere-custode[data-i="2"]{--x:80%;--feet:31%}
+.braciere-scene .braciere-custode:disabled{opacity:1!important;cursor:default}
+.braciere-scene .braciere-custode::before{inset:auto 26% 0 26%;height:3%}
+.braciere-fiamma-r11{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-78%);z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 69%,#ffe39a99 0%,#ff8b3344 38%,transparent 73%);opacity:.08;transition:opacity 1.15s ease;mix-blend-mode:screen}
+.braciere-fiamma-r11[data-i="0"]{--x:8.6%;--y:36.4%;--w:16%;--h:16%}
+.braciere-fiamma-r11[data-i="1"]{--x:19.1%;--y:38.2%;--w:14%;--h:14%}
+.braciere-fiamma-r11[data-i="2"]{--x:28.8%;--y:39.7%;--w:13%;--h:13%}
+.braciere-fiamma-r11[data-i="3"]{--x:37.5%;--y:40.9%;--w:12%;--h:12%}
+.braciere-fiamma-r11[data-i="4"]{--x:46%;--y:41.7%;--w:11%;--h:11%}
+.braciere-fiamma-r11[data-i="5"]{--x:54.4%;--y:42.5%;--w:10%;--h:10%}
+.braciere-fiamma-r11[data-active="true"]{opacity:1;animation:braciere-flicker-r11 1.85s ease-in-out infinite alternate}
+.braciere-fiamma-r11:nth-child(even){animation-delay:-.8s}
+@keyframes braciere-flicker-r11{0%{filter:brightness(.85)}35%{filter:brightness(1.13)}75%{filter:brightness(.98)}100%{filter:brightness(1.26)}}
+ .braciere-world button.braciere-varco{top:44.5%;left:58%;width:36%;height:auto;min-height:44px;z-index:4;border:1px solid #d5b571!important;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b)!important;border-radius:22px!important;color:#fff5d6;font:650 clamp(11px,3vw,16px)/1.2 system-ui;box-shadow:0 .2rem .32rem #0008!important;padding:5px 8px!important}
+.braciere-terrace-r11{z-index:5;pointer-events:auto}
+.braciere-terrace-r11 .braciere-segreta{animation:none}
+.braciere-world .braciere-altare{top:43.9%;left:50%;width:34%;height:11%;transform:translate(-50%,0);z-index:7}
+.braciere-altare-gemma{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 2px #19120c88)}
+.braciere-scene[data-fase="approach"] .braciere-hall-r11{animation:braciere-approach-r11 2.05s cubic-bezier(.36,.03,.25,1) both;transform-origin:73% 49%}
+.braciere-scene[data-fase="approach"] .braciere-terrace-r11{animation:braciere-terrace-r11 2.05s ease both;transform-origin:50% 38%;pointer-events:none}
+@keyframes braciere-approach-r11{0%{transform:scale(1)}100%{transform:scale(2.6)}}
+@keyframes braciere-terrace-r11{0%,44%{opacity:0;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+.braciere-scene .braciere-replay-r11{position:absolute;right:5px;top:51px;pointer-events:auto;font-size:.82rem;min-height:34px!important}
+.braciere-top{z-index:12}
+.braciere-premio,.braciere-vignetta{z-index:11}
+@media(prefers-reduced-motion:reduce){.braciere-scene .braciere-fiamma-r11{animation:none!important}}

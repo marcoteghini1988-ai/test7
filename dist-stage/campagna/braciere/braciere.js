@@ -4,9 +4,9 @@ if(window.__eclissiStageStorage!==true)return;
 const media=new URL('./',document.currentScript.src), root=document.querySelector('#app');
 const key='eclissi.collaudo.fuoco.braciere.v1', title='Braciere delle Sette Fiamme', reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const guardians=[
- {name:'Aren',role:'Custode delle Braci',line:'Le braci conservano la memoria della nostra città. Prima di avvicinarti al grande braciere, dovrai superare la mia prova.'},
- {name:'Calda',role:'Custode delle Fucine',line:'La forgia non insegna soltanto la forza. Dimostrami che sai dominare il calore senza lasciarti dominare.'},
- {name:'Teren',role:'Custode del Braciere',line:'Tre custodi, una fiamma. Se mi superi, il braciere ti mostrerà il reperto che proteggiamo da generazioni.'}
+ {name:'Aren',role:'Custode delle Braci',line:'Io custodisco i primi due bracieri. Supera la mia prova: il loro fuoco tornerà vivo.'},
+ {name:'Calda',role:'Custode delle Fucine',line:'Hai risvegliato le prime due fiamme. Le prossime sono affidate a me. Dimostra di saper dominare il calore.'},
+ {name:'Teren',role:'Custode del Braciere',line:'Quattro fiamme sono pronte. Se superi anche la mia prova, tutte e sei ti indicheranno la terrazza della settima fiamma, dove custodiamo la gemma.'}
 ];
 const url=n=>new URL('arte/'+n+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
@@ -30,22 +30,22 @@ function audio(){
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- const won=read();
+ /* R11 Braciere */ let won=read(), replay=false;
  let active=-1,phase='hall',busy=false,closed=false,wait=0,dialogue=false,held=false;
  const d=node('dialog','braciere-scene');d.id='braciere-della-soglia';d.setAttribute('aria-label',title);
  const world=node('div','braciere-world'),canvas=node('div','braciere-canvas'), base=img('braciere-fondo','sala'), secret=img('braciere-fondo braciere-segreta','segreta');
- const gate=node('div','braciere-porta');gate.append(node('div','braciere-porta-interno'),node('div','braciere-anta sinistra'),node('div','braciere-anta destra'));
- const shadows=[],actors=[];
+ const hall=node('div','braciere-hall-r11'), terrace=node('div','braciere-terrace-r11');
+ const flames=Array.from({length:6},(_,i)=>{const f=node('div','braciere-fiamma-r11');f.dataset.i=i;f.setAttribute('aria-hidden','true');return f;});
+ const actors=[];
  guardians.forEach((g,i)=>{
-  const s=btn('braciere-ombra','Parla con il custode '+(i+1));s.dataset.i=i;s.append(img('braciere-silhouette','custode-'+(i+1)));shadows.push(s);
   const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;a.append(img('braciere-figura','custode-'+(i+1)));actors.push(a);
  });
- const entry=btn('braciere-varco','Avvicinati al braciere');
+ const entry=btn('braciere-varco','Avvicinati al braciere','Raggiungi il braciere');
  const altar=btn('braciere-altare','Esamina gemma e indizio');altar.append(img('braciere-altare-gemma','reperto'));
- canvas.append(base,gate,...shadows,...actors,entry,secret,altar);world.append(canvas);
- const top=node('header','braciere-top'),heading=node('h2','',title);
+ hall.append(base,...flames,...actors,entry);terrace.append(secret,altar);canvas.append(hall,terrace);world.append(canvas);
+ const top=node('header','braciere-top'),heading=node('h2','',title); const retry=btn('braciere-btn braciere-replay-r11','Ripeti la sequenza nel collaudo','Riprova');
  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
- exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading);
+ exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading,retry);
  const dialogueBox=node('section','fa-speech braciere-vignetta');dialogueBox.setAttribute('aria-label','Incontro con il custode');
  const portrait=img('fa-speech-portrait braciere-ritratto','ritratto-1'), speech=node('div','fa-speech-copy braciere-testo');
  const speaker=node('h3'),role=node('small'),line=node('p','fa-quote');
@@ -64,31 +64,34 @@ function open({onClose}={}){
  const fx=audio();
  function render(){
   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';
-  base.hidden=phase==='secret';secret.hidden=phase!=='secret';gate.hidden=true;
-  gate.classList.toggle('aperta',won.size===3&&!busy);
-  shadows.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i)||i!==won.size;s.disabled=busy||dialogue||held;s.classList.toggle('distacco',active===i&&(busy||dialogue));s.classList.toggle('vinta',won.has(i));});
-  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||(active!==i&&i!==won.size);a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,pose=(!a.hidden&&!reduce.matches&&!document.hidden)?new URL('../../npc-custodi-r7/fuoco-'+(i+1)+'.webp',url('custode-1')).href:null;const next=pose||url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
+  hall.hidden=phase==='secret';terrace.hidden=phase==='hall';
+  actors.forEach((a,i)=>{a.hidden=phase==='secret';a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
+  flames.forEach((f,i)=>f.dataset.active=String(Math.floor(i/2)<won.size));
   entry.hidden=phase!=='hall'||won.size!==3||busy;
-  altar.hidden=phase!=='secret'||held;
+  altar.hidden=phase==='hall';altar.disabled=phase!=='secret'||busy||held;
+  retry.hidden=busy||dialogue||held||won.size===0;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;
   const collected=window.EclissiAnelloCripta?.read().fragments.fuoco===true;
-  claim.hidden=collected;receipt.textContent=collected?'Gemma Fuoco e indizio raccolti.':'';
+  claim.hidden=collected&&!replay;claim.textContent=replay?'Concludi prova':'Raccogli';receipt.textContent=collected&&!replay?'Gemma Fuoco e indizio raccolti.':'';
  }
  function talk(i){
-  if(closed||busy||dialogue||won.has(i)||phase!=='hall')return;
+  if(closed||busy||dialogue||won.has(i)||i!==won.size||phase!=='hall')return;
   active=i;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
  }
- shadows.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;active=i;busy=true;fx.play('shadow');render();wait=setTimeout(()=>{if(closed)return;busy=false;talk(i);},reduce.matches?55:950);});
  actors.forEach((a,i)=>a.onclick=()=>{if(i===won.size)talk(i)});
  dismiss.onclick=()=>{dialogue=false;active=-1;render();};
- challenge.onclick=()=>{if(!dialogue||active<0||won.has(active))return;const i=active;dialogue=false;busy=true;fx.play('shadow');shadows[i].classList.add('svanisce');actors[i].classList.add('svanisce');render();
-  wait=setTimeout(()=>{if(closed)return;won.add(i);persist(won);active=-1;busy=won.size===3;render();
-    if(won.size===3){fx.play('wall');requestAnimationFrame(()=>{if(closed)return;gate.classList.add('apertura');wait=setTimeout(()=>{if(closed)return;busy=false;render();entry.focus({preventScroll:true});},reduce.matches?60:1800);});}
-  },reduce.matches?65:740);
+ challenge.onclick=()=>{if(!dialogue||active!==won.size||won.has(active))return;
+  const i=active;dialogue=false;busy=true;render();
+  wait=setTimeout(()=>{if(closed)return;won.add(i);if(!replay)persist(won);active=-1;render();
+   wait=setTimeout(()=>{if(closed)return;busy=false;render();(won.size===3?entry:actors[won.size]).focus({preventScroll:true});},reduce.matches?25:1300);
+  },reduce.matches?25:250);
  };
- entry.onclick=()=>{if(won.size!==3||busy)return;phase='secret';fx.play('gem');render();altar.focus({preventScroll:true});};
- altar.onclick=()=>{held=true;render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||won.size!==3)return;const earned=window.EclissiAnelloCripta?.collect('fuoco');if(earned)fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ entry.onclick=()=>{if(won.size!==3||busy||phase!=='hall')return;busy=true;phase='approach';render();
+  wait=setTimeout(()=>{if(closed)return;phase='secret';busy=false;render();altar.focus({preventScroll:true});},reduce.matches?30:2050);
+ };
+ retry.onclick=()=>{if(busy||dialogue||held)return;replay=true;won=new Set();phase='hall';active=-1;render();actors[0].focus({preventScroll:true});};
+ altar.onclick=()=>{if(phase!=='secret'||busy||held)return;held=true;render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
+ claim.onclick=()=>{if(!held||won.size!==3)return;if(replay){held=false;render();return;}const earned=window.EclissiAnelloCripta?.collect('fuoco');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
