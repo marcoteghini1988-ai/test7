@@ -1,0 +1,14 @@
+.market-room .market-world .native-shop-canvas {
+ position:absolute;display:block;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;
+ background:transparent!important;touch-action:none;
+}
+.market-room .market-world .native-shop-canvas[hidden]{display:none!important}
+.market-room .market-world .native-shop-clerk-touch{
+ position:absolute;left:8.83%;top:85.12%;width:4.7%;height:34.5%;z-index:6;
+ transform:translate(-50%,-100%);border:0;background:transparent!important;box-shadow:none;padding:0;
+ touch-action:none;cursor:pointer;min-width:0;min-height:0;
+}
+.market-room .market-world .native-shop-clerk-touch:focus-visible{outline:2px solid #fff3bd;outline-offset:3px}
+.market-room .market-world .native-shop-clerk-fallback{position:absolute;left:8.83%;top:89.5%;height:45.5%;width:9%;transform:translateX(-50%) translateY(-100%);z-index:6;background:none;border:0;padding:0}
+.market-room .market-world .native-shop-clerk-fallback img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+.market-room .market-walk[inert] .native-shop-clerk-touch,.market-room .market-walk[inert] .native-shop-canvas,.market-room .market-walk[inert] .native-shop-clerk-fallback{display:none!important}
