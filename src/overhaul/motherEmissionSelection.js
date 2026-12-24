@@ -4,6 +4,7 @@
 export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate,corvoCalibrations=null,falcoCalibrations=null,nefelarcaCalibrations=null){
  if(kind!=='mother'||!authored)return null;
  const key=id+'-'+rarity;
+ if(id==='E02'&&artAssetPath?.endsWith('/vortiluce-to3d/'+key+'.glb'))return null;
  if(id==='E01'&&nefelarcaCalibrations){
   if(artAssetPath?.endsWith('/nefelarca-to3d/'+key+'.glb'))return nefelarcaCalibrations[key]||null;
   if(artAssetPath?.endsWith('/mother-art-compact/'+key+'.glb'))return calibrations[key]||null;

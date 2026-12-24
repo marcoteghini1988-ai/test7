@@ -2,7 +2,7 @@
 // recovery. The newest 8 redesigned Mother card editions are deliberately
 // excluded until their corresponding new 3D models are approved.
 const rarities=['Comune','Rara','Epica','Leggendaria'];
-const motherNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,R01:0,R02:1,R04:1,E01:0,E02:2,L01:3,L03:3});
+const motherNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,R01:0,R02:1,R04:1,E01:0,E02:0,L01:3,L03:3});
 const supportNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,C04:0,R01:1,R02:1,E01:2,E03:2,L01:3,L02:3,L03:3,L04:3});
 export const MOTHER_REDESIGNS_PENDING=Object.freeze(['L04']);
 export const OFFICIAL_MOTHER_MODEL_KEYS=Object.freeze(Object.entries(motherNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
@@ -14,6 +14,10 @@ const isEvolution=(kind,id,rarity)=>kind==='mother'&&id==='C01'&&['Rara','Epica'
 export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
  if(!hasOfficialMachineModel(kind,id,rarity))return null;
  if(kind==='mother'&&id==='N00'&&rarity==='Leggendaria')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
+ if(kind==='mother'&&id==='E02'){
+  const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
+  return root(base)+'/vortiluce-to3d/E02-'+rarity+'.glb';
+ }
  if(kind==='mother'&&id==='E01'){
   const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
   return root(base)+'/nefelarca-to3d/E01-'+rarity+'.glb';
@@ -41,7 +45,7 @@ export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
 export const GUARDIAN_ECHO_MODEL_IDS=Object.freeze(['C01','E02','N00','C02','E01','L03','L01','C03','R01']);
 export function guardianEchoModelPath(id,assetRoot='/assets'){
  if(!GUARDIAN_ECHO_MODEL_IDS.includes(id))return null;
- if(['C01','C02','C03','R01','E01'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
+ if(['C01','C02','C03','R01','E01','E02'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
  return officialMachineModelPath('mother',id,'Leggendaria',assetRoot)||officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
 }
 export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
@@ -54,6 +58,11 @@ export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
 // TO3D supplies a colour texture but no metal/roughness map. Match the
 // approved lighting in every view, including the Crypt's standalone loader.
 export function prepareMachineSurface(group,url){
+ // Vortiluce's approved GLBs already carry metal/roughness and emissive maps.
+ // Preserve those textures; balance the metallic response in the non-HDR crypt.
+ if(/\/vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(url)){
+  group.traverse(node=>{if(node.isMesh)for(const m of [].concat(node.material)){if(m.metalnessMap)m.metalness*=.62;}});return;
+ }
  const nefelarca=url.match(/\/nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/);
  if(nefelarca){
   group.rotation.y+=nefelarca[1]==='Comune'?-Math.PI/2:0;
@@ -82,5 +91,5 @@ export function prepareMachineSurface(group,url){
 
 // A Guardian echo is an independent consumer of the original Legendary sculpture.
 export function streamedMachineFile(file,light){
- return light && (/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
+ return light && (/^vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
 }

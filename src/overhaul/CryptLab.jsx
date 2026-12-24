@@ -86,10 +86,12 @@ function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
  const art=stations.map(s=>motherMachineBattleArt(s.guardian.motherId,s.motherRarity||nativeMotherRarity(s.guardian.motherId),'enemy',ASSET_ROOT));
  const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
  const [flat,setFlat]=useState(false);
- const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0};
+ const modelSpin=useRef(0);
+ const rotateModel=focus&&stations[index]?.guardian.motherId==='E02'&&stations[index]?.motherPlaced&&!flat;
+ const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0,modelSpin:modelSpin.current};
  function sync(n){
   pos.current=n;
-  engine.current?.sync({...latest.current,position:n});
+  engine.current?.sync({...latest.current,position:n,modelSpin:modelSpin.current});
   if(fallback.current)fallback.current.style.transform='translateZ(153.884cqw) rotateY('+36*n+'deg)';
  }
  useEffect(()=>{
@@ -105,7 +107,7 @@ function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
  React.useLayoutEffect(()=>{
   if(flat){sync(pos.current);reveal(true)}
  },[flat,reveal]);
- useEffect(()=>{sync(pos.current)},[stations,focus,flat]);
+ useEffect(()=>{if(!focus)modelSpin.current=0;sync(pos.current)},[stations,focus,flat]);
  function glide(n,rotating=false){
   cancelAnimationFrame(anim.current);
   const start=pos.current,time=performance.now();
@@ -121,6 +123,7 @@ function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
   const g=gesture.current;if(!g||g.id!==e.pointerId)return;
   gesture.current=null;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(g.model){if(!cancel&&Math.hypot(dx,dy)<9)toggle();return;}
   if(!cancel&&Math.abs(dx)>Math.max(26,Math.abs(dy)*1.15))move(g.home-Math.sign(dx));
   else{glide(g.home);const rect=e.currentTarget.getBoundingClientRect();
    const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
@@ -128,19 +131,20 @@ function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
  }
  return <div className="crypt-look" tabIndex={0} aria-label={t[2]} role="group"
   onKeyDown={e=>{
-   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(Math.round(pos.current)+(e.key==='ArrowRight'?1:-1))}
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(rotateModel){modelSpin.current+=(e.key==='ArrowRight'?1:-1)*Math.PI/4;sync(pos.current);}else move(Math.round(pos.current)+(e.key==='ArrowRight'?1:-1))}
    if(e.key==='Enter'&&!e.repeat)toggle();
   }}
   onPointerDown={e=>{
    if(!e.isPrimary||e.button!==0)return;
    cancelAnimationFrame(anim.current);
    const n=pos.current;
-   gesture.current={id:e.pointerId,start:n,home:index+10*Math.round((n-index)/10),x:e.clientX,y:e.clientY};
+   gesture.current={id:e.pointerId,start:n,home:index+10*Math.round((n-index)/10),x:e.clientX,y:e.clientY,model:rotateModel,spin:modelSpin.current};
    e.currentTarget.setPointerCapture(e.pointerId);
   }}
   onPointerMove={e=>{
    const g=gesture.current;if(g?.id!==e.pointerId)return;
    const dx=e.clientX-g.x;
+   if(g.model){modelSpin.current=g.spin-dx/e.currentTarget.clientWidth*Math.PI*2;sync(g.start);return;}
    if(Math.abs(dx)>Math.abs(e.clientY-g.y))sync(g.start-Math.max(-1,Math.min(1,dx/Math.min(440,e.currentTarget.clientWidth*.85))));
   }}
   onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)}>

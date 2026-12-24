@@ -25,7 +25,7 @@ test('Nefelarca: native guardian remains Epic; one Common reward and sequential 
  const g=APPROVED_TEN_GUARDIAN_ROSTER.find(g=>g.motherId==='E01');
  const stars=Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(x=>x.order===g.order).map(x=>[x.id,1]));
  const result={mode:'campaign',encounterId:g.bossEncounterId,motherId:'E01',winner:'A'};
- assert.equal(nativeMotherRarity('E01'),'Epica');assert.equal(collectibleMotherMinimumRarity('E01'),'Comune');assert.equal(collectibleMotherMinimumRarity('E02'),'Epica');
+ assert.equal(nativeMotherRarity('E01'),'Epica');assert.equal(collectibleMotherMinimumRarity('E01'),'Comune');assert.equal(collectibleMotherMinimumRarity('E02'),'Comune');
  assert.equal((await claimApprovedGuardianVictory({...result,winner:'B'},stars,storage)).granted,false);
  assert.equal((await claimApprovedGuardianVictory(result,stars,storage)).granted,true);
  let collection=readShipCollection(storage);const card=collection.cards.find(x=>x.shipId==='E01');

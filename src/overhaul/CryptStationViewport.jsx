@@ -19,7 +19,7 @@ export default function CryptStationViewport({index,portalVisible,stations,colle
  const surface=useRef(null),latest=useRef(null),engine=useRef(null),gesture=useRef(null);
  const [loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false);
  const station=stations[index],id=station.guardian.motherId;
- const rarity=collection.cards?.find(c=>c.shipId===id)?.rarita||nativeMotherRarity(id);
+ const rarity=station.motherRarity||collection.cards?.find(c=>c.shipId===id)?.rarita||nativeMotherRarity(id);
  const motherPath=station.motherPlaced?officialMachineModelPath('mother',id,rarity,assetRoot):null;
  latest.current={stations,index,portalVisible,zoom,onWall,onMother,onSettled,onRotate};
  useEffect(()=>{
@@ -96,7 +96,7 @@ export default function CryptStationViewport({index,portalVisible,stations,colle
     prepareMachineSurface(model,url);
     model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update();});
     const box=new T.Box3().setFromObject(model,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
-    const scale=4.1/(url.includes('/nefelarca-to3d/')?size.x:Math.max(size.x,size.y,size.z));model.scale.multiplyScalar(scale);
+    const scale=4.1/((url.includes('/nefelarca-to3d/')||url.includes('/vortiluce-to3d/'))?size.x:Math.max(size.x,size.y,size.z));model.scale.multiplyScalar(scale);
     model.position.set(-center.x*scale,1.14-box.min.y*scale,-center.z*scale);
     model.traverse(o=>{if(o.isMesh)o.userData.mother=true;});gallery.add(model);displayedMother=model;
     dirty=true;canvas.dataset.motherReady='true';

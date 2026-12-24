@@ -1,4 +1,5 @@
 import {APPROVED_TEN_GUARDIAN_ROSTER,approvedCryptProgress} from '../officialBossMotherShips.js';
+import {rarityIndex} from '../fleetNext/shipRarity.js';
 import {normalizeApprovedVillage} from './villageProgression.js';
 
 // The first pedestal starts ready. The nine paid jobs run from 3 h to 7 d,
@@ -11,9 +12,11 @@ export const APPROVED_CRYPT_RESTORATION_CANDIDATES=Object.freeze(
 export function approvedCryptView(inventory,collection,now=Date.now()){
  const village=normalizeApprovedVillage(inventory?.village,now),claims=new Set(collection?.approvedGuardianClaims||[]);
  const records=Object.fromEntries(APPROVED_TEN_GUARDIAN_ROSTER.map((g,index)=>{
-  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=!!card;
+  // A pedestal for Vortiluce displays the highest owned evolution, independent of the order of duplicate cards.
+  const copies=(collection?.cards||[]).filter(c=>c.shipId===g.motherId);
+  const card=g.motherId==='E02'?copies.reduce((best,c)=>!best||rarityIndex(c.rarita)>rarityIndex(best.rarita)?c:best,null):copies[0],owned=!!card;
   const state=village.cryptStations[g.element]||{restored:false,motherPlaced:false,job:null};
-  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:['R01','E01'].includes(g.motherId)?card?.rarita:undefined}];
+  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:['R01','E01','E02'].includes(g.motherId)?card?.rarita:undefined}];
  }));
  const progress=approvedCryptProgress(records);
  const restoredCount=Object.values(records).filter(station=>station.restored).length;

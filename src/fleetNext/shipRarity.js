@@ -27,7 +27,7 @@ export function nativeMotherRarity(shipId){
  return ({S:'Comune',N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
 }
 // Only fully prepared Guardian editions get a new collectible minimum. Boss rarity remains native.
-export const collectibleMotherMinimumRarity=id=>['R01','E01'].includes(id)?'Comune':nativeMotherRarity(id);
+export const collectibleMotherMinimumRarity=id=>['R01','E01','E02'].includes(id)?'Comune':nativeMotherRarity(id);
 export const nativeSupportRarity=definition=>definition?.rarita||null;
 export function rarityUnlockedAtSector(sector){
  const n=Number.isInteger(sector)?Math.max(1,Math.min(120,sector)):1;

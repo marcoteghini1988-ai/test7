@@ -6,6 +6,7 @@ export function corvoWear(kind,id,rarity,hp,maxHp){
  if(hp<=0)return 1;
  return Number.isFinite(maxHp)&&maxHp>0?Math.min(.999999,Math.max(0,1-hp/maxHp)):0;
 }
+export function vortiluceWear(kind,id,rarity,hp,maxHp){return id==='E02'?corvoWear(kind,'C03',rarity,hp,maxHp):null;}
 export function nefelarcaWear(kind,id,rarity,hp,maxHp){return id==='E01'?corvoWear(kind,'C03',rarity,hp,maxHp):null;}
 export function falcoWear(kind,id,rarity,hp,maxHp){return id==='R01'?corvoWear(kind,'C03',rarity,hp,maxHp):null;}
 const marks=`
@@ -31,7 +32,7 @@ if(uWear>0.0){
  else diffuseColor.rgb+=vec3(1.,.31,.05)*smoothstep(.5,.8,uWear)*scar*step(.999,grit)*.25;
 }
 `;
-export function createCorvoWear(group){
+export function createCorvoWear(group,{fadeEmission=false}={}){
  const materials=[],uniform={value:0},bounds=new Box3(),anchor=new Vector3();
  group.traverse(mesh=>{
   if(!mesh.isMesh)return;
@@ -63,6 +64,7 @@ export function createCorvoWear(group){
     m.color.r*=1-fade*.93;m.color.g*=1-fade;m.color.b*=1-fade*1.02;
     m.roughness=base.roughness+(1-base.roughness)*wear*.60;
     m.metalness=base.metalness*(1-wear*.80);
+    if(fadeEmission)m.emissiveIntensity=base.emissiveIntensity*(wear===1?0:1-wear*.7);
    }
   },
   smoke(ctx,t,span,reduced,camera){

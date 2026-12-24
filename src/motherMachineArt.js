@@ -35,7 +35,7 @@ export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  if(campaignEncounterMotherById(shipId))return null;
  const model=motherMachineModel(shipId,rarita);
  if(shipId==='R01'&&rarita==='Comune')return assetRoot+'/guardian-common-faces/mother-R01-0.webp';
- if(shipId==='E01'&&['Comune','Rara'].includes(rarita))return assetRoot+'/guardian-common-faces/mother-E01-'+rarityIndex(rarita)+'.webp';
+ if(['E01','E02'].includes(shipId)&&['Comune','Rara'].includes(rarita))return assetRoot+'/guardian-common-faces/mother-'+shipId+'-'+rarityIndex(rarita)+'.webp';
  const key=rarityKeys[rarita];
  const ext=model?.losslessWebpTiers?.includes(key)?'webp':'png';
  return model?`${assetRoot}/mother-cards/${model.folder}/${key}-text-base.${ext}`:null;
