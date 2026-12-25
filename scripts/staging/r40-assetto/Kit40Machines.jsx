@@ -16,7 +16,21 @@ export function kit40MachineArt(kind,c){
  return kind==='mother'?(motherMachineBattleArt(c.shipId,c.rarita,'enemy',ASSET_ROOT)||motherMachineCardAsset(c.shipId,c.rarita,ASSET_ROOT)):supportDefinition(c.supportId)?.visual?.replace(/^\/assets/,ASSET_ROOT)||'';
 }
 export const kit40Name=(kind,c)=>!c?'—':kind==='mother'?(getShipDefinition(c.shipId)?.nome||c.shipId):(supportDefinition(c.supportId)?.name||c.supportId);
-export function Kit40Art({kind,unit,className='',native=true}){const art=kit40MachineArt(kind,unit);const id=kind==='support'&&supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel('support',id,unit.rarita))return <Fleet3DModelSlot kind="support" id={id} rarity={unit.rarita} side="enemy" detail art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
+export function Kit40Art({kind,unit,className='',native=true}){const art=kit40MachineArt(kind,unit);const id=kind==='mother'?unit?.shipId:supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel(kind,id,unit.rarita))return <Fleet3DModelSlot kind={kind} id={id} rarity={unit.rarita} side="enemy" detail art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
+function RepairEmblem(){
+ const id=React.useId().replace(/:/g,'');
+ const metal='kit40-metal-'+id,glass='kit40-glass-'+id;
+ return <svg viewBox="-15 -13 24 26" aria-hidden="true">
+  <defs>
+   <linearGradient id={metal} x1="0" x2=".95" y1="0" y2=".7"><stop stopColor="#835735"/><stop offset=".23" stopColor="#f8dda0"/><stop offset=".49" stopColor="#b48149"/><stop offset=".7" stopColor="#fff0b0"/><stop offset="1" stopColor="#795031"/></linearGradient>
+   <linearGradient id={glass} x2=".2" y2="1"><stop stopColor="#b5ecda"/><stop offset=".42" stopColor="#529f94"/><stop offset=".68" stopColor="#24686a"/><stop offset="1" stopColor="#123335"/></linearGradient>
+  </defs>
+  <path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10l-5 5h-3V6l6-4v-7l-6-3v-3z" fill={'url(#'+metal+')'} stroke="#cead74" strokeWidth=".55"/>
+  <path d="M-12-5v7m17-7v7M-9 10h11" stroke="#553c29" strokeWidth=".85"/>
+  <path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill={'url(#'+glass+')'} stroke="#c9dbac" strokeWidth=".66"/>
+  <path d="M-4-7v13m-4-8 4 2 4-2m-7 4 3 2 3-2" stroke="#daf6d5" strokeWidth=".45" opacity=".72" fill="none"/>
+ </svg>;
+}
 const duration=ms=>{const s=Math.ceil(Math.max(0,ms)/1000);return s>=60?Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s':s+' s'};
 export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,busy}){
  const supports=readSupportCollection();
@@ -25,8 +39,9 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
  const equipped=kind==='mother'?ids:supports.equipped;
  const [selected,setSelected]=useState(null),[panel,setPanel]=useState(null),[notice,setNotice]=useState(''),[now,setNow]=useState(Date.now);
  const [drag,setDrag]=useState(null),[drop,setDrop]=useState(null),[confirm,setConfirm]=useState(null),[revision,setRevision]=useState(0);
- const gesture=useRef(null),root=useRef(null);
- useEffect(()=>{setSelected(null);setPanel(null);setConfirm(null);setNotice('')},[kind]);
+ const [swipe,setSwipe]=useState(null);
+ const gesture=useRef(null),root=useRef(null),settleTimer=useRef(null);
+ useEffect(()=>{setSelected(null);setPanel(null);setConfirm(null);setNotice('');setSwipe(null);setDrag(null);setDrop(null);return()=>{clearTimeout(gesture.current?.timer);gesture.current=null;clearTimeout(settleTimer.current);settleTimer.current=null}},[kind]);
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),500);return()=>clearInterval(timer)},[]);
  const first=catalog.find(c=>c.instanceId===equipped[0])||catalog[0];
  const current=catalog.find(c=>c.instanceId===selected)||first;
@@ -36,7 +51,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
  const unitCount=view.village.repairs.units+(view.village.repairs.bonus||0);
  const currentTitle=kit40Name(kind,current),jobCount=repairJobs(kind,inventory,now).length;
  const notify=msg=>{setNotice(msg);setTimeout(()=>setNotice(n=>n===msg?'':n),2500)};
- function step(a){if(!catalog.length)return;setPanel(null);setConfirm(null);setSelected(catalog[(idx+a+catalog.length)%catalog.length].instanceId)}
+ function step(a){if(!catalog.length||settleTimer.current||gesture.current)return;setPanel(null);setConfirm(null);setSelected(catalog[(idx+a+catalog.length)%catalog.length].instanceId)}
  async function place(unit,i){
   if(!unit||i>=unlocked||busy){notify('Slot da sbloccare nell’Hangar.');return;}
   if(!state(unit).available){notify('Ripara prima la macchina.');return;}
@@ -58,24 +73,50 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
   }catch{notify('Non puoi equipaggiare questa macchina.')}
  }
  function pointerDown(e){
-  if(!current||e.button!==0||!e.isPrimary||busy)return;
-  gesture.current={x:e.clientX,y:e.clientY,id:e.pointerId,unit:current,moved:false};e.currentTarget.setPointerCapture(e.pointerId);
+  if(!current||e.button!==0||!e.isPrimary||busy||gesture.current||settleTimer.current)return;
+  const g={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,id:e.pointerId,unit:current,mode:'pending',width:Math.max(1,e.currentTarget.clientWidth),index:idx,element:e.currentTarget,started:e.timeStamp,longConfirmed:false};
+  gesture.current=g;e.currentTarget.setPointerCapture(e.pointerId);
+  g.timer=setTimeout(()=>{
+   if(gesture.current!==g||g.mode!=='pending')return;
+   g.mode='drag';
+   try{const canvas=g.element.querySelector('.kit40-slide-current [data-model3d="ready"] canvas');if(canvas?.width&&canvas.height)g.preview=canvas.toDataURL('image/png')}catch{/* approved static art is the fallback */}
+   setSwipe(null);setDrag({x:g.lastX,y:g.lastY,unit:g.unit,preview:g.preview});
+  },260);
  }
  function pointerMove(e){
   const g=gesture.current;if(!g||g.id!==e.pointerId)return;
-  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<9&&!g.moved)return;
-  g.moved=true;
-  const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-kit40-slot]');
-  setDrop(slot?+slot.dataset.kit40Slot:null);setDrag({x:e.clientX,y:e.clientY,unit:g.unit});
+  g.lastX=e.clientX;g.lastY=e.clientY;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if((g.mode==='pending'||g.mode==='drag'&&!g.longConfirmed&&e.timeStamp-g.started<260)&&Math.hypot(dx,dy)>=9){
+   clearTimeout(g.timer);
+   g.mode=Math.abs(dx)>=Math.abs(dy)*1.12?'swipe':'cancelled';setDrag(null);setDrop(null);
+  }
+  if(g.mode==='swipe'){
+   const delta=Math.max(-g.width,Math.min(g.width,dx)),direction=delta<0?1:-1;
+   setSwipe({dx:delta,direction,settling:false});return;
+  }
+  if(g.mode==='drag'){
+   if(Math.hypot(dx,dy)>=9)g.longConfirmed=true;
+   const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-kit40-slot]');
+   setDrop(slot?+slot.dataset.kit40Slot:null);setDrag({x:e.clientX,y:e.clientY,unit:g.unit,preview:g.preview});
+  }
  }
  function pointerEnd(e){
   const g=gesture.current;if(!g||g.id!==e.pointerId)return;
-  gesture.current=null;setDrag(null);setDrop(null);
-  if(e.type==='pointercancel')return;
+  clearTimeout(g.timer);gesture.current=null;setDrag(null);setDrop(null);
+  if(e.type==='pointercancel'||e.type==='lostpointercapture'){setSwipe(null);return}
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
-  const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-kit40-slot]');
-  if(g.moved&&slot){place(g.unit,+slot.dataset.kit40Slot);return}
-  if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);
+  if(g.mode==='drag'){
+   const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-kit40-slot]');
+   if(slot&&Math.hypot(dx,dy)>=9)place(g.unit,+slot.dataset.kit40Slot);
+   setSwipe(null);return;
+  }
+  if(g.mode==='swipe'){
+   const direction=dx<0?1:-1,commit=catalog.length>1&&Math.abs(dx)>=Math.max(29,Math.min(42,g.width*.23))&&Math.abs(dx)>Math.abs(dy);
+   const target=commit&&catalog[(g.index+direction+catalog.length)%catalog.length]?.instanceId;
+   setSwipe({dx:commit?-direction*g.width:0,direction,settling:true});
+   settleTimer.current=setTimeout(()=>{settleTimer.current=null;if(target){setPanel(null);setConfirm(null);setSelected(target)}setSwipe(null)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:170);
+  }else setSwipe(null);
  }
  function perform(method){
   const r=performRepair(kind,current,method);
@@ -88,6 +129,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
   if(installed){setSelected(installed.instanceId);setPanel(null);setConfirm(null)}
   else if(current)notify('Trascina la macchina nello slot.');
  }
+ const adjacent=swipe&&catalog.length>1?catalog[(idx+swipe.direction+catalog.length)%catalog.length]:null;
  const repairLabel=condition.job?'Ripara':unitCount>0?'Ripara':'Manda in officina';
  const remaining=condition.job?condition.remainingMs:current?repairMinutes(kind,current)*60000:0;
  const quote=prismCost(remaining);
@@ -100,19 +142,22 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
    </button>
   })}
   <div className="kit40-center" aria-label="Scorri le macchine e trascina nello slot">
-   <div className="kit40-machine-picture" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd}
-    data-damaged={condition.damaged} data-job={!!condition.job} tabIndex={0} role="group" aria-label={currentTitle+' · '+(idx+1)+' di '+catalog.length+' · Trascina nello slot'} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
-    {current?<Kit40Art kind={kind} unit={current}/>:<span>Nessuna macchina</span>}
+   <div className="kit40-machine-picture" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onContextMenu={e=>e.preventDefault()}
+    data-damaged={condition.damaged} data-job={!!condition.job} data-lifted={!!drag} data-swiping={!!swipe} tabIndex={0} role="group" aria-label={currentTitle+' · '+(idx+1)+' di '+catalog.length+' · Scorri a destra o sinistra, tieni premuto e trascina nello slot'} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
+    {current?<div className="kit40-slide-track" data-settling={!!swipe?.settling} style={{transform:'translateX('+(swipe?.dx||0)+'px)'}}>
+      <div className="kit40-slide-current"><Kit40Art kind={kind} unit={current}/></div>
+      {adjacent&&<div className="kit40-slide-neighbor" style={{left:swipe.direction*100+'%'}}><Kit40Art kind={kind} unit={adjacent}/></div>}
+     </div>:<span>Nessuna macchina</span>}
     {condition.damaged&&<span className="kit40-status">Guasta</span>}{condition.job&&<span className="kit40-status">⏳ {duration(condition.remainingMs)}</span>}
    </div>
    <div className="kit40-carousel"><button type="button" aria-label="Precedente" className="kit40-arrow" onClick={()=>step(-1)}>‹</button><span>{currentTitle}</span><button type="button" aria-label="Successiva" className="kit40-arrow" onClick={()=>step(1)}>›</button></div>
   </div>
+  {current&&<button type="button" className="jade-key kit40-action kit40-info-top" onPointerUp={e=>{if(e.pointerType==='touch'){setPanel('info');setConfirm(null)}}} onClick={()=>{setPanel('info');setConfirm(null)}}>Info</button>}
   <div className="kit40-side-actions">
-   {current&&<button type="button" className="jade-key kit40-action" onClick={()=>{setPanel('info');setConfirm(null)}}>Info</button>}
-   {current&&(condition.damaged||condition.job)&&<button type="button" className="jade-key kit40-action" onClick={()=>{setPanel('repair');setConfirm(null)}}>{repairLabel}</button>}
-   {current&&<div className="kit40-repairs-count" title="Riparazioni disponibili"><svg viewBox="-15 -13 24 26" aria-hidden="true"><path d="M-9-11-14-6v10l5 5h4V6l-6-4v-7l6-3v-3zM2-11 7-6v10L2 9h-3V6l5-4v-7l-6-3v-3z" fill="#c8a05f" stroke="#f1d5a2" strokeWidth=".55"/><path d="M-4-9 1-4 1 3-4 8-9 3-9-4z" fill="#3ba49e" stroke="#e0e9ca" strokeWidth=".66"/><path d="M-4-7v13m-4-8 4 2 4-2" stroke="#daf6d5" strokeWidth=".45" fill="none"/></svg><b>{unitCount}</b></div>}
+   {current&&(condition.damaged||condition.job)&&<button type="button" className="jade-key kit40-action kit40-repair-action" onClick={()=>{setPanel('repair');setConfirm(null)}}>{repairLabel}</button>}
+   {current&&<div className="kit40-repairs-count" title="Riparazioni disponibili" aria-label={'Riparazioni disponibili · '+unitCount}><RepairEmblem/><b>{unitCount}</b></div>}
   </div>
-  {drag&&createPortal(<div className="kit40-drag" style={{left:drag.x,top:drag.y}}><Kit40Art kind={kind} unit={drag.unit} native={false}/></div>,document.body)}
+  {drag&&createPortal(<div className="kit40-drag" style={{left:drag.x,top:drag.y}}>{drag.preview?<img src={drag.preview} alt="" draggable={false}/>:<Kit40Art kind={kind} unit={drag.unit} native={false}/>}</div>,document.body)}
   {notice&&<p className="kit40-notice" role="status">{notice}</p>}
   {panel&&current&&<div className="kit40-detail" role="dialog" aria-label={panel==='info'?'Dettagli macchina':'Riparazione'}>
    <header><b>{currentTitle}</b><button type="button" className="jade-key" onClick={()=>{setPanel(null);setConfirm(null)}} aria-label="Chiudi dettagli">×</button></header>

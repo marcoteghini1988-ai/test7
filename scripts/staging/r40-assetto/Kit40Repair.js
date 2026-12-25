@@ -5,7 +5,26 @@ import {approvedVillageView,approvedMotherRepairStatus,approvedMotherRepairMinut
 const KEY='eclissi.collaudo.r40.repairDraft.v1';
 export const repairKindKey=(kind,unit)=>kind+':'+unit?.instanceId;
 export function readDraftRepairs(now=Date.now()){
- try {const d=JSON.parse(localStorage.getItem(KEY)||'{}');return Object.fromEntries(Object.entries(d).filter(([id,x])=>x&&['damaged','running','repaired'].includes(x.state)).map(([id,x])=>[id,x.state==='running'&&x.readyAt<=now?{...x,state:'repaired'}:x]));}catch{return {}}
+ try {
+  const raw=JSON.parse(localStorage.getItem(KEY)||'{}'),before=JSON.stringify(raw);
+  const d=Object.fromEntries(Object.entries(raw).filter(([id,x])=>x&&['damaged','running','repaired'].includes(x.state)));
+  // R40b: migrate legacy jobs in their original insertion order before expiring them.
+  // A remaining Support must not jump to the other physical post when a job finishes.
+  const legacy=Object.values(d).filter(x=>x.kind==='support'&&x.state==='running');
+  const occupied=new Set();
+  for(const x of legacy){
+   if(Number.isInteger(x.bay)&&x.bay>=0&&x.bay<2&&!occupied.has(x.bay))occupied.add(x.bay);
+   else delete x.bay;
+  }
+  for(const x of legacy)if(!Number.isInteger(x.bay)){
+   const bay=[0,1].find(i=>!occupied.has(i));
+   if(bay!==undefined){x.bay=bay;occupied.add(bay);}
+  }
+  for(const x of Object.values(d))if(x.state==='running'&&x.readyAt<=now)x.state='repaired';
+  const encoded=JSON.stringify(d);
+  if(encoded!==before)try{localStorage.setItem(KEY,encoded);}catch{/* keep readable state if storage is unavailable */}
+  return d;
+ }catch{return {}}
 }
 const writeDraft=d=>localStorage.setItem(KEY,JSON.stringify(d));
 export const repairMinutes=(kind,unit)=>kind==='mother'?(approvedMotherRepairMinutes(unit.shipId,unit.rarita)??[12,9,6,4][['Comune','Rara','Epica','Leggendaria'].indexOf(unit.rarita)]??10):([8,6,4,3][['Comune','Rara','Epica','Leggendaria'].indexOf(unit.rarita)]??6);
@@ -48,7 +67,9 @@ export function performRepair(kind,unit,method,now=Date.now()){
  if(kind==='mother'){delete damaged[unit.instanceId];delete jobs[unit.instanceId];}
  if(method==='free'){
   const readyAt=now+remaining;
-  d[k]={kind,instanceId:unit.instanceId,state:'running',readyAt};
+  const bay=kind==='support'?[0,1].find(i=>!existing.some(job=>job.bay===i)):undefined;
+  if(kind==='support'&&bay===undefined)return {ok:false,reason:'Le due postazioni Supporti sono occupate.'};
+  d[k]={kind,instanceId:unit.instanceId,state:'running',readyAt,...(bay!==undefined?{bay}:{})};
   if(kind==='mother'&&approvedMotherRepairMinutes(unit.shipId,unit.rarita)!==null)jobs[unit.instanceId]={shipId:unit.shipId,rarity:unit.rarita,readyAt};
  }else{
   d[k]={kind,instanceId:unit.instanceId,state:'repaired'};

@@ -34,7 +34,8 @@ s=s[:a]+'''export function ApprovedHangarPanel({locale='it',onExit}){
  const [bay,setBay]=useState(0),[actions,setActions]=useState(false),[exchange,setExchange]=useState(null),[clock,setClock]=useState(Date.now);
  useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),500);return()=>clearInterval(timer)},[]);
  const support=readSupportCollection(),slot=bay;
- const m=repairJobs('mother',inventory,clock),su=repairJobs('support',inventory,clock);
+ const m=repairJobs('mother',inventory,clock),runningSupports=repairJobs('support',inventory,clock);
+ const su=[0,1].map(bay=>runningSupports.find(job=>job.bay===bay));
  const units=[ships.cards.find(c=>c.instanceId===m[0]?.instanceId),...Array.from({length:2},(_,i)=>support.owned.find(u=>u.instanceId===su[i]?.instanceId))];
  const jobs=[m[0],su[0],su[1]];
  const title=n=>n?'Riparazione Supporto '+n:'Riparazione Madre';
