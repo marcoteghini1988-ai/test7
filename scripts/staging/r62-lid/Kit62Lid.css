@@ -80,4 +80,4 @@
 }
 .kit60-case:not([data-dragging=lid]) .kit60-shell,.kit60-case:not([data-dragging=lid]) .kit56-mothers{transition:none!important}
 .kit60-shell .kit60-back{inset:21.5% 5.4% -2%}
-.kit60-shell .kit60-edge-front{opacity:1;--kit62-shown:calc(100% - 100% * clamp(0, (var(--kit62-turn) - .64) * 3.9, 1));clip-path:polygon(5.5% 0,94.5% 0,99.9% min(91%,var(--kit62-shown)),96.9% var(--kit62-shown),3.1% var(--kit62-shown),.1% min(91%,var(--kit62-shown)))}
+.kit60-shell .kit60-edge-front{opacity:1;--kit62-hidden:calc(100% * clamp(0, (var(--kit62-turn) - .58) * 8.3, 1));clip-path:polygon(5.5% var(--kit62-hidden),94.5% var(--kit62-hidden),99.9% max(91%,var(--kit62-hidden)),96.9% 100%,3.1% 100%,.1% max(91%,var(--kit62-hidden)))}
