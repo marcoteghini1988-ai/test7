@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 globalThis.__eclissiStageStorage=true;
 const {seedAllOwnedMachines62,trialMachineEditions62,MACHINE_SEED_62}=await import('../../../src/overhaul/stagingMachineOwnership62.js');
 const {readShipCollection,writeShipCollection,grantShipCopy,equipApprovedCarriedMothers}=await import('../../../src/shipCollection.js');
@@ -52,4 +53,24 @@ test('R61 saved formation, damaged physical copies, repair wallet and progress s
  writeShipCollection({...postM,cards:postM.cards.filter(c=>c.instanceId!==removed.instanceId)},s);
  assert.equal(s.getItem(MACHINE_SEED_62),'done');assert.equal(seedAllOwnedMachines62(s),false);
  assert.ok(!readShipCollection(s).cards.some(c=>c.instanceId===removed.instanceId));
+});
+
+test('R62 legacy marker cannot suppress the R64 additive grant in an existing trial',()=>{
+ const s=memoryStorage();s.setItem('eclissi-collaudo-machine-complete:v62','done');
+ const initial=writeShipCollection(readShipCollection(s),s);
+ const untouched=writeFleetInventory(readFleetInventory(s),s),rawFleet=s.getItem(FLEET_INVENTORY_KEY);
+ assert.equal(seedAllOwnedMachines62(s),true);
+ const mothers=readShipCollection(s),supports=readSupportCollection(s);
+ const rows=ownedHangarMachines(mothers,supports,untouched);
+ assert.deepEqual(['guardian','preboss','support'].map(g=>count(rows,g)),[34,30,28]);
+ assert.deepEqual(mothers.loadout,initial.loadout);
+ assert.equal(s.getItem(FLEET_INVENTORY_KEY),rawFleet);
+ assert.equal(seedAllOwnedMachines62(s),false);
+});
+test('R63 visual or browsing changes no longer modify the native Hangar',()=>{
+ const vp=readFileSync(new URL('../../../src/overhaul/VillagePanels.jsx',import.meta.url),'utf8');
+ const h=vp.slice(vp.indexOf('export function ApprovedHangarPanel('),vp.indexOf('export function ApprovedShopVillagePanel'));
+ assert.match(h,/const units=\[ships.cards.find/);
+ assert.match(h,/Le mie macchine/);
+ assert.doesNotMatch(h,/hangarPreviewRows63|bay-preview-nav63|Tutte le macchine/);
 });

@@ -11,7 +11,7 @@ import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from '../fleetNext/supportModelRe
 import {SUPPORT_CATALOG} from '../fleetNext/supportCatalog.js';
 import {readSupportCollection,writeSupportCollection,grantSupportInstance} from '../fleetNext/supportCollection.js';
 import {repairableSupportEdition} from './supportRepairPreview.js';
-export const MACHINE_SEED_62='eclissi-collaudo-machine-complete:v62';
+export const MACHINE_SEED_62='eclissi-collaudo-machine-complete:v64';
 const eligible=c=>c.playable!==false&&!c.archiveOnly&&!c.balancePending&&!c.artPending;
 export function trialMachineEditions62(){
  const guardian=APPROVED_TEN_GUARDIAN_ROSTER.filter(g=>!g.designPending).flatMap(g=>SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(collectibleMotherMinimumRarity(g.motherId))&&getShipDefinition(g.motherId)&&(motherMachineModel(g.motherId,r)||hasOfficialMachineModel('mother',g.motherId,r))).map(r=>[g.motherId,r]));
@@ -21,6 +21,7 @@ export function trialMachineEditions62(){
  const support=SUPPORT_CATALOG.filter(c=>canonical.has(c.shipModelId)&&!c.visualPlaceholder&&c.visual).flatMap(c=>SHIP_RARITIES.filter(r=>repairableSupportEdition(c.id,r)&&(r===c.rarita||hasOfficialMachineModel('support',c.shipModelId,r))).map(r=>[c.id,r]));
  return {guardian,preboss,support};
 }
+// R64 reruns the additive grant once for earlier trial saves with the v62 marker.
 // Deliberately separate version key: old R60/R61 saves may have the original
 // one-time seed marker already. Add missing editions through native physical
 // grants. Never alter loadout, damage/jobs, currency, decks or progression.
