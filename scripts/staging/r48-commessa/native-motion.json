@@ -1,0 +1,1 @@
+{"tileW":330,"tileH":390,"cols":8,"perPage":48,"scale":0.632183908045977,"floorInTile":372,"clips":{"walkR":{"start":1,"length":48},"stopR":{"start":49,"length":7},"turnR":{"start":56,"length":22},"walkL":{"start":78,"length":48},"stopL":{"start":126,"length":7},"turnL":{"start":133,"length":22}},"rest":0,"walkPass":12,"fps":30}
