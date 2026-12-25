@@ -43,7 +43,21 @@
 #apri-home .luce-ritorno-ufficiale[aria-hidden=true]{position:absolute}
 #app:not([data-citta=luce][data-scena=citta]) #apri-home .luce-ritorno-ufficiale{display:none}
 </style><link rel="stylesheet" href="./arena-luce/room.css"><script defer src="./arena-luce/room.js"></script><link rel="stylesheet" href="./arene-elementali/room.css"><script defer src="./arene-elementali/room.js"></script><link rel="stylesheet" href="./scelte-luce/scene.css"><script defer src="./scelte-luce/scene.js"></script><link rel="stylesheet" href="./ui-comune/comune.css"><script defer src="./ui-comune/intestazioni.js"></script><link rel="stylesheet" href="./centrali/depositi-territori.css">
-<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script src="./arena-fasi-collaudo.js" defer></script><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script></head>
+<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script src="./arena-fasi-collaudo.js" defer></script><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script><style id="eclissi-r48-rilievo-touch">
+/* All nine remaining cities share this native scene. Keep the existing
+   aria-pressed architecture/roof/facade movement; suppress only the tap mask. */
+#app[data-scena="citta"] #stage,
+#app[data-scena="citta"] #strutture :is(button.edificio,.edificio-foto,.volume,.volume-corpo) {
+  -webkit-tap-highlight-color:transparent;
+}
+#app[data-scena="citta"] #strutture button.edificio:is(:active,:focus):not(:focus-visible) {
+  background:transparent!important; border:0!important; box-shadow:none!important; outline:none!important;
+}
+#app[data-scena="citta"] #strutture button.edificio:focus-visible {
+  outline:2px solid #fff0c1!important; outline-offset:3px;
+}
+</style>
+</head>
 <body>
 <main id="app" data-scena="caricamento">
   <svg class="simboli" aria-hidden="true" width="0" height="0"><defs>

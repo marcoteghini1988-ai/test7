@@ -4316,6 +4316,9 @@ void main(){
  const groundR42=terrainR42.getContext("2d",{alpha:false});
  groundR42.drawImage(Ll.image,0,0);
  groundR42.drawImage(patchR42.image,0,0,terrainR42.width,terrainR42.height);
+ try { const arenaR47=await new Gi().loadAsync(new URL("./helios-valley-r47-arena.webp",location.href).href);
+ groundR42.drawImage(arenaR47.image,0,0,terrainR42.width,terrainR42.height);
+ arenaR47.dispose(); } catch(errorR47) { console.warn("Home R47: conservato il viale R42",errorR47); }
  try { const entryR43=await new Gi().loadAsync(new URL("./helios-valley-r43-library.webp",location.href).href);
  groundR42.drawImage(entryR43.image,0,0,terrainR42.width,terrainR42.height);
  entryR43.dispose(); } catch(errorR43) { console.warn("Home R43: conservata rifinitura biblioteca R42",errorR43); }
