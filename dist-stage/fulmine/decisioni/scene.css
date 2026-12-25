@@ -179,3 +179,26 @@
 /* Title remains centered against the full viewport independently of the exit control. */
 :root body dialog.fd-room[open]>.fd-title{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(calc(100% - 118px),520px)!important;text-align:center!important;justify-content:center!important;justify-items:center!important;margin-inline:0!important;padding-inline:0!important}
 :root body dialog.fd-room[open]>.fd-title>h2{text-align:center!important;margin:0!important;width:100%!important}
+
+/* R39: hide the original room's resident/desk only while facing the entrance. */
+.fd-room[data-r30-facing="entrance"] > .fd-world,
+.fd-room[data-r30-facing="entrance"] .vt-resident-layer,
+.fd-room[data-r30-facing="entrance"] > .fd-footer {display:none!important}
+.fd-room > .r39-rear {container-type:size;isolation:isolate}
+.fd-room .r39-art {position:absolute;left:50%;top:50%;width:max(100cqw,66.66667cqh);aspect-ratio:2/3;transform:translate(-50%,-50%);transform-origin:50% 50%;transition:transform 420ms ease-in;perspective:110cqw;pointer-events:none;overflow:hidden}
+.fd-room .r39-art > img {display:block;position:absolute;object-fit:fill;max-width:none;max-height:none;pointer-events:none;user-select:none;transition:none}
+.fd-room .r39-closed,.fd-room .r39-open {inset:0;width:100%;height:100%}
+.fd-room .r39-open,.fd-room .r39-leaf {visibility:hidden}
+.fd-room .r39-art > .r39-leaf {transition:transform 820ms cubic-bezier(.27,.65,.36,1);backface-visibility:visible;transform:rotateY(0deg)}
+.fd-room .r39-single {left:38.8671875%;top:39.1927083%;width:22.36328125%;height:23.95833333%;transform-origin:left center}
+.fd-room .r39-left {left:38.76953125%;top:24.73958333%;width:11.03515625%;height:21.22395833%;transform-origin:left center}
+.fd-room .r39-right {left:49.90234375%;top:24.73958333%;width:11.23046875%;height:21.22395833%;transform-origin:right center}
+.fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) .r39-closed {visibility:hidden}
+.fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) :is(.r39-open,.r39-leaf) {visibility:visible}
+.fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) :is(.r39-single,.r39-left) {transform:rotateY(-86deg)}
+.fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) .r39-right {transform:rotateY(86deg)}
+.fd-room .r39-rear[data-r39-state="crossing"] .r39-art {transform:translate(-50%,-50%) scale(1.13)}
+.fd-room .r39-controls {position:absolute;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));left:50%;transform:translateX(-50%);width:min(90%,420px);display:flex;justify-content:center;align-items:center;gap:12px;z-index:5}
+.fd-room .r39-controls > button {flex:1;max-width:180px;white-space:nowrap;min-width:0}
+.fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) .r39-controls {visibility:hidden}
+@media(prefers-reduced-motion:reduce){.fd-room .r39-art,.fd-room .r39-leaf{transition-duration:1ms!important}}

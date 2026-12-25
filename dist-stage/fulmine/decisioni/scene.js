@@ -433,6 +433,7 @@ async function open({onClose,onError}={}){
   const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
   const r8OpenPaint=EclissiTravelR7.img(new URL('fulmine-room-open-r10.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
   const r10Flights={down:EclissiTravelR7.img(new URL('fulmine-down-stairs-r30.webp',base).href),up:EclissiTravelR7.img(new URL('fulmine-up-stairs-r30.webp',base).href),landing:EclissiTravelR7.img(new URL('fulmine-landing-r30.webp',base).href)};
+  const r39Door={open:EclissiTravelR7.img(new URL('fulmine-open-r39.webp',base).href),leaf:EclissiTravelR7.img(new URL('fulmine-leaf-r39.webp',base).href)};
   const r9HatchRevision=true;
   const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('fulmine-hatch-'+suffix+'.webp',base).href;
    r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
@@ -656,14 +657,33 @@ async function open({onClose,onError}={}){
     title.querySelector('h2').textContent='Stanza delle Decisioni';showRearLanding();
    }});
   }
+  let r39ExitAction=null;
   function showRearLanding(){
    mode='rearLanding';world.inert=true;footer.hidden=true;panel.hidden=true;
-   const rear=node('div','r30-rear');rear.setAttribute('role','region');rear.setAttribute('aria-label','Sei risalito dalla botola. I bauli sono alle tue spalle.');
-   const photo=r10Flights.landing.cloneNode();photo.alt='Parete di ingresso, vista dalla botola appena risalita';photo.draggable=false;
-   const turn=button('Girati verso i bauli',()=>{rear.remove();delete el.dataset.r30Facing;world.inert=false;footer.hidden=false;clearPanel();hatch.focus({preventScroll:true});},'fd-action r30-turn');
-   rear.append(photo,turn);el.insertBefore(rear,title);el.dataset.r30Facing='entrance';turn.focus({preventScroll:true});
+   const rear=node('div','r30-rear r39-rear');rear.setAttribute('role','region');rear.setAttribute('aria-label','Sei risalito dalla botola. I bauli sono alle tue spalle.');
+   const art=node('div','r39-art');const photo=r10Flights.landing.cloneNode();photo.alt='Parete di ingresso, vista dalla botola appena risalita';photo.draggable=false;photo.className='r39-closed';
+   const opened=r39Door.open.cloneNode();opened.alt='';opened.draggable=false;opened.className='r39-open';
+   art.append(photo,opened);
+   for(const name of ['leaf']){const part=r39Door[name].cloneNode();part.className='r39-leaf r39-'+(name==='leaf'?'single':name);part.alt='';part.draggable=false;art.append(part);}
+   const controls=node('div','r39-controls');
+   const turn=button('Girati',()=>{if(mode!=='rearLanding')return;r39ExitAction=null;rear.remove();delete el.dataset.r30Facing;world.inert=false;footer.hidden=false;clearPanel();hatch.focus({preventScroll:true});},'fd-action r39-turn');
+   const leave=button('Esci',()=>r39ExitAction?.(),'fd-action r39-exit');
+   const finish=()=>{if(!rear.isConnected||mode!=='rearExit')return;r39ExitAction=null;mode='owner';exit.disabled=false;close();};
+   r39ExitAction=async()=>{
+    if(mode!=='rearLanding')return;
+    mode='rearExit';turn.disabled=true;leave.disabled=true;exit.disabled=true;
+    rear.dataset.r39State='preparing';
+    try{await Promise.all(Object.values(r39Door).map(im=>im.decode()));}catch{finish();return;}
+    if(!rear.isConnected||mode!=='rearExit')return;
+    rear.dataset.r39State='opening';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(finish);return;}
+    setTimeout(()=>{if(!rear.isConnected||mode!=='rearExit')return;rear.dataset.r39State='crossing';setTimeout(finish,420);},870);
+   };
+   controls.append(turn,leave);rear.append(art,controls);el.insertBefore(rear,title);el.dataset.r30Facing='entrance';turn.focus({preventScroll:true});
   }
   function close(){
+   if(mode==='rearLanding'&&r39ExitAction){r39ExitAction();return;}
+   if(mode==='rearExit')return;
    if(mode==='underground'){ascend();return;}if(mode==='descend'||mode==='ascend')return;if(!el.isConnected||closing)return;closing=true;clearTimeout(timer);clearTimeout(toastTimer);sound?.pause();measure.disconnect();liberaHud();
    el.close();el.remove();dialog=null;delete app.dataset.decisioniInterno;
    app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
