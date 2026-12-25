@@ -1,0 +1,83 @@
+/* R62. The case is solid: the outside face sits a full machined-lid depth
+   behind the inner tray, connected by chamfered metal perimeter faces.
+   No screen-space strip or flattening of the lid at the mid-rotation. */
+.kit60-case{--kit60-thick:clamp(35px,10.8cqw,76px)}
+.kit60-shell .kit60-back{transform:rotateX(180deg) translateZ(var(--kit60-thick));filter:drop-shadow(0 3px 4px #0009)}
+.kit60-shell .kit60-edge{
+ display:block;position:absolute;box-sizing:border-box;pointer-events:none;
+ backface-visibility:hidden;border-radius:0;box-shadow:none;
+}
+/* The far fascia actually joins the original inner bevel at y=10% to the
+   back of the lid at y=23%. Its slope is atan(10.8/8.1) = 53.1 degrees. */
+.kit60-shell .kit60-edge-front{
+ left:4.2%;width:91.6%;top:10%;height:13.6cqw;
+ transform-origin:50% 0;
+ transform:rotateX(-53.13deg) rotateY(180deg);
+ clip-path:polygon(8.2% 0,91.8% 0,99.9% 91%,96.9% 100%,3.1% 100%,.1% 91%);
+ background:
+   linear-gradient(90deg,transparent 0 6%,#6e563c80 6.2% 7.3%,transparent 7.5% 92.5%,#6e563c80 92.7% 93.8%,transparent 94%),
+   linear-gradient(180deg,#b68953 0%,#edcb89 3.5%,#4b3826 7%,#2d2925 12%,#423c33 21%,#211f1e 24%,#302e2a 76%,#5f4932 81%,#c9a264 84%,#6d4c2b 90%,#463324 95%,#a88350 100%);
+}
+.kit60-shell .kit60-edge-front::before{
+ content:'';position:absolute;left:8%;right:8%;top:24%;height:51%;
+ border:1px solid #6c573d;
+ background:repeating-linear-gradient(90deg,#18171500 0 18%,#15141055 18.5% 19.2%,#9f805040 19.4% 19.8%,#18171500 20% 28%),linear-gradient(180deg,#73614b55,#201f1d 24%,#2e2d29 82%,#141414);
+ clip-path:polygon(3% 0,97% 0,100% 14%,100% 86%,97% 100%,3% 100%,0 86%,0 14%);
+}
+.kit60-shell .kit60-edge-front::after{
+ content:'';position:absolute;left:43%;top:17%;width:14%;height:64%;
+ border:1px solid #d5ac6d;border-radius:2px;box-shadow:inset 0 2px 2px #fff3,inset 0 -3px 3px #0009,0 2px 3px #000b;
+ background:linear-gradient(90deg,#8c6036,#d9af72 15%,#997041 24%,#3b3730 30%,#272622 70%,#997041 76%,#d9af72 85%,#8c6036);
+}
+/* Side faces join the tray edge (about x=9%, y=10%) to the exterior
+   skirt (about x=4%). Both are true planes, not floating picture borders. */
+.kit60-shell .kit60-edge-left,.kit60-shell .kit60-edge-right{
+ width:11.9cqw;height:90%;top:10%;
+ clip-path:polygon(0 1%,100% 14%,100% 100%,0 100%);
+ background:linear-gradient(90deg,#8a6236,#d2ac70 5%,#63482b 12%,#302b25 20%,#242320 48%,#3e372c 82%,#b48c59 91%,#5e4228 96%,#3a2a1c);
+}
+.kit60-shell .kit60-edge-left{left:10%;transform-origin:0 50%;transform:rotateY(115deg) rotateX(180deg)}
+.kit60-shell .kit60-edge-right{right:10%;transform-origin:100% 50%;transform:rotateY(-115deg) rotateX(180deg)}
+/* The existing close sequence remains, but the thicker walls do not fade
+   before they have actually seated against the lower body. */
+.kit37-overlay[data-phase=closing] .kit60-case .kit60-edge{animation:kit60-seat-edge 680ms ease-out both}
+/* One animatable angle controls both the real faces and their occlusion.
+   CSS can therefore keep the thickness continuous even when the finger
+   releases halfway and the original motion completes by itself. */
+@property --kit62-turn{syntax:"<number>";inherits:true;initial-value:0}
+.kit60-case{--kit62-turn:var(--lid-lift,0);transition:--kit62-turn 680ms cubic-bezier(.22,.71,.3,1)}
+.kit60-case[data-dragging=lid]{transition:none}
+.kit37-overlay[data-phase=closing] .kit60-case{--kit62-turn:1}
+.kit60-case .kit60-shell,.kit60-case .kit56-mothers{
+ transform:perspective(2200px) rotateX(calc(-180deg * var(--kit62-turn)))!important;
+ transition:none!important;animation:none!important;
+}
+@keyframes kit62-hinge-open{0%,20%{--kit62-turn:1}100%{--kit62-turn:0}}
+.kit37-overlay[data-phase=opening][data-active=false] .kit60-case{animation:kit62-hinge-open 680ms cubic-bezier(.18,.7,.25,1) both}
+.kit37-overlay[data-phase=opening][data-active=false] .kit60-case .kit60-shell,.kit37-overlay[data-phase=opening][data-active=false] .kit60-case .kit56-mothers{animation:none!important}
+@media(prefers-reduced-motion:reduce){.kit60-case{transition:none!important;animation:none!important}}
+/* The lid face itself is already modeled with depth, hinges and a solid
+   bronze lock. Its photograph supplies the last part of the closing arc
+   (no second strip across the handle). The extruded central fascia is
+   aligned with the actual rim and revealed continuously as its plane
+   faces the camera. The two bevels are part of that connected face. */
+.kit60-shell .kit60-back{inset:23% 5.4% -2%;background-size:108% 145%}
+.kit60-shell .kit60-edge-front{
+ left:7.8%;width:84.4%;
+ clip-path:polygon(5.5% 0,94.5% 0,99.9% 91%,96.9% 100%,3.1% 100%,.1% 91%);
+ background:
+   linear-gradient(90deg,#3b2b1d 0%,#966c3e 3%,#c09a63 5.8%,#402f22 7.8%,#372e23 10%,#302b25 90%,#372e23 92.2%,#c09a63 94.2%,#966c3e 97%,#3b2b1d 100%),
+   linear-gradient(180deg,#b68953,#edcb89 3.5%,#4b3826 7%,#2d2925 12%,#423c33 21%,#211f1e 24%,#302e2a 76%,#5f4932 81%,#c9a264 84%,#6d4c2b 90%,#463324 95%,#a88350);
+ background-blend-mode:overlay,normal;
+ opacity:clamp(0, min(calc((var(--kit62-turn) - .10) * 4.8), calc((.91 - var(--kit62-turn)) * 4.8)),1);
+ animation:none!important;
+}
+.kit60-shell .kit60-edge-left,.kit60-shell .kit60-edge-right{display:none!important}
+.kit60-shell .kit60-edge-front::before{left:6.5%;right:6.5%;top:20%;height:59%;box-shadow:inset 0 1px 2px #cba86e44,inset 0 -2px 3px #0008}
+.kit60-shell .kit60-edge-front::after{
+ top:20%;height:54%;left:44%;width:12%;
+ background:linear-gradient(90deg,#8c6036,#d9af72 15%,#997041 24%,#28453e 30%,#1d2c28 70%,#997041 76%,#d9af72 85%,#8c6036)
+}
+.kit60-case:not([data-dragging=lid]) .kit60-shell,.kit60-case:not([data-dragging=lid]) .kit56-mothers{transition:none!important}
+.kit60-shell .kit60-back{inset:21.5% 5.4% -2%}
+.kit60-shell .kit60-edge-front{opacity:1;--kit62-shown:calc(100% - 100% * clamp(0, (var(--kit62-turn) - .64) * 3.9, 1));clip-path:polygon(5.5% 0,94.5% 0,99.9% min(91%,var(--kit62-shown)),96.9% var(--kit62-shown),3.1% var(--kit62-shown),.1% min(91%,var(--kit62-shown)))}
