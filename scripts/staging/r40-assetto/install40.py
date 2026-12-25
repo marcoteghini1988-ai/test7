@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Stage-only interactive R40 physical assetto draft; install after R37."""
+import os,sys,shutil
+from pathlib import Path
+assert os.environ.get('ECLISSI_STAGE_ONLY')=='1'
+root=Path(sys.argv[1])/'src'/'overhaul'; here=Path(__file__).parent
+def one(s,a,b):
+ assert s.count(a)==1,(a[:120],s.count(a))
+ return s.replace(a,b,1)
+p=root/'Kit37.jsx';s=p.read_text()
+s="import {Kit40Machines} from './Kit40Machines.jsx';\n"+s
+s=one(s,"repairCap,closeLabel}){","repairCap,closeLabel,equip,busy}){")
+s=one(s,"const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');","const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState(''),[machineKind,setMachineKind]=useState('mother');")
+a=s.index('  <button type="button" className="kit37-machine kit37-main-machine"')
+b=s.index('  {[0,1,2].map(slot=>',a)
+s=s[:a]+'''  <div className="kit40-switch" aria-label="Scomparto macchine">
+   <button type="button" aria-pressed={machineKind==='mother'} onClick={()=>setMachineKind('mother')}>Madri</button>
+   <button type="button" aria-pressed={machineKind==='support'} onClick={()=>setMachineKind('support')}>Supporti</button>
+  </div>
+  <Kit40Machines key={machineKind} kind={machineKind} view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/>
+'''+s[b:]
+p.write_text(s)
+p=root/'VillagePanels.jsx';s=p.read_text()
+s=one(s,'mothers={mothers} setSelected={setSelected} renderDeck={renderDeck}', 'mothers={mothers} setSelected={setSelected} equip={equip} busy={busy} renderDeck={renderDeck}')
+s="import {repairJobs,machineRepairStatus} from './Kit40Repair.js';\n"+s
+# Keep the original three illustrated bays and their existing local technicians.
+s=one(s,"id=index?model?.shipModelId:unit.shipId;","id=index?model?.shipModelId:unit?.shipId;")
+s=one(s,"motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT);","unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;")
+a=s.index('export function ApprovedHangarPanel(');b=s.index('export function ApprovedShopVillagePanel',a)
+old=s[a:b]
+# Preserve native swipe controller and WorkshopBay; only supply machines in repair.
+s=s[:a]+'''export function ApprovedHangarPanel({locale='it',onExit}){
+ const {view,inventory,now,t,ships,name}=useMachines(locale);
+ const [bay,setBay]=useState(0),[actions,setActions]=useState(false),[exchange,setExchange]=useState(null),[clock,setClock]=useState(Date.now);
+ useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),500);return()=>clearInterval(timer)},[]);
+ const support=readSupportCollection(),slot=bay;
+ const m=repairJobs('mother',inventory,clock),su=repairJobs('support',inventory,clock);
+ const units=[ships.cards.find(c=>c.instanceId===m[0]?.instanceId),...Array.from({length:2},(_,i)=>support.owned.find(u=>u.instanceId===su[i]?.instanceId))];
+ const jobs=[m[0],su[0],su[1]];
+ const title=n=>n?'Riparazione Supporto '+n:'Riparazione Madre';
+ const caption=n=>!units[n]?'Postazione libera':n?(supportDefinition(units[n].supportId)?.name||units[n].supportId):name(units[n]);
+ function go(n){setBay(n);setActions(false);}
+ const travel=useWorkshopTravel(slot,2,go,exchange,setExchange);
+ function arrow(n){
+  const step=lane[n]-lane[slot];
+  return <button className="bay-arrow" aria-label={title(n)} onClick={()=>travel.move(step)}>
+   <svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path transform={step<0?'translate(16 0) scale(-1 1)':undefined} d="M4 3L12 12 4 21"/>
+   </svg>
+  </button>;
+ }
+ const room=React.useRef(null);
+ useEffect(()=>{room.current?.focus({preventScroll:true});},[slot]);
+ function back(e){
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)travel.move(e.key==='ArrowLeft'?-1:1);return;}
+  if(e.key!=='Escape')return;e.preventDefault();e.stopPropagation();if(actions)setActions(false);else if(slot)travel.move(-lane[slot]);else onExit();
+ }
+ return <section ref={room} tabIndex={-1} className="machine-bay" aria-label={title(slot)} onKeyDown={back} data-bay={slot}>
+  <div className="bay-stage" data-arrival={travel.arrival} data-dragging={travel.dragging} {...travel.events}>
+   <div className="bay-track" ref={travel.track} style={{'--position':-lane[slot]*100+'%'}}>
+    {units.map((unit,index)=><WorkshopBay key={index} index={index} phase={travel.target===index?travel.arrival:'ready'} unit={unit} selected={slot===index}
+     label={title(index)+' · '+caption(index)} actions={actions} onTap={()=>setActions(!actions)}/>)}
+   </div>
+   <div className="bay-left">{slot===2?arrow(0):!slot?arrow(1):null}</div>
+   <div className="bay-right">{slot===1?arrow(0):!slot?arrow(2):null}</div>
+  </div>
+  <div className="bay-caption" key={slot} aria-live="polite">
+   <h2>{title(slot)}</h2><h3>{caption(slot)}</h3>
+   {jobs[slot]&&<p role="timer">{duration(jobs[slot].readyAt-clock)}</p>}
+  </div>
+  {actions&&<div className="bay-dock" data-open="true"><div className="bay-actions"><p>{jobs[slot]?'Macchina in riparazione.':'Invia una macchina dalla valigetta.'}</p></div></div>}
+ </section>;
+}
+
+'''+s[b:]
+p.write_text(s)
+for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js'):shutil.copyfile(here/n,root/n)
+print('R40: physical mother/support carousel, touch drop, draft repair choices, three native repair bays')
