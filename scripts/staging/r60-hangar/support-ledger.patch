@@ -1,11 +1,6 @@
 --- a/src/overhaul/villageProgression.js
 +++ b/src/overhaul/villageProgression.js
-@@ -1,3 +1,4 @@
-+import {SUPPORT_REPAIR_PREVIEW_ENABLED,normalizeSupportRepairCandidates,normalizeSupportRepairLedger,supportRepairStatusFromLedger,ownedSupportRepairIdentity} from './supportRepairPreview.js';
- import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
- import {SHIP_RARITIES,APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
- // Single official progression model for the touch village.
-@@ -318,7 +319,7 @@
+@@ -318,7 +318,7 @@
    .map(([id,d])=>[id,{shipId:d.shipId,rarity:d.rarity}]));
   const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
   const bonusClaims=[...new Set((Array.isArray(raw?.bonusClaims)?raw.bonusClaims:[]).filter(validMatchId))].slice(-4000);
@@ -14,7 +9,7 @@
  }
  export function approvedRepairView(inventory,now=Date.now()){
   return normalizeApprovedVillage(inventory?.village,now).repairs;
-@@ -354,6 +355,25 @@
+@@ -354,6 +354,25 @@
   return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units:repairs.units-1,nextRechargeAt,jobs,damaged}}}};
  }
  
@@ -40,7 +35,7 @@
  export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now()){
   const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
   if(!validMatchId(rewardId)||!Number.isSafeInteger(amount)||amount<1||repairs.bonusClaims.includes(rewardId)||!Number.isSafeInteger(repairs.bonus+amount))
-@@ -368,7 +388,7 @@
+@@ -368,7 +387,7 @@
  
  const validStars=stars=>Array.isArray(stars)&&stars.length===3&&stars.every(x=>typeof x==='boolean');
  function normalizeApprovedPendingResults(raw){
@@ -83,15 +78,7 @@
   const economy=settleApprovedCampaignEconomy(fragments.inventory,entry,approved);
 --- a/src/fleetNext/supportCollection.js
 +++ b/src/fleetNext/supportCollection.js
-@@ -1,5 +1,6 @@
- import {normalizeApprovedMachineEvolution} from '../overhaul/progressionBalance.js';
--import {approvedVillageView} from '../overhaul/villageProgression.js';
-+import {SUPPORT_REPAIR_PREVIEW_ENABLED} from '../overhaul/supportRepairPreview.js';
-+import {approvedSupportRepairStatus,approvedVillageView} from '../overhaul/villageProgression.js';
- // Inventario e schieramento dei supporti, INDIPENDENTI dai livelli delle madri.
- // Non modifica e non migra il salvataggio delle 12 madri o delle loro 120 carte.
- // Gli slot si sbloccano con traguardi di campagna permanenti, mai con i livelli.
-@@ -166,10 +167,11 @@
+@@ -166,10 +166,11 @@
  export function equipApprovedSupportInstance(collection,inventory,slot,instanceId,now=Date.now()){
   const {supportBays}=approvedVillageView(inventory,now);
   if(!Number.isInteger(slot)||slot<0||slot>=supportBays)throw Error('Postazione Hangar bloccata');

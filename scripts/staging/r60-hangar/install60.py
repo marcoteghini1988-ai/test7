@@ -19,7 +19,17 @@ if len(sys.argv)>2 and sys.argv[2]=='stage':
 if not (o/'Kit40Machines.jsx').is_file() or 'kit59-case' not in (o/'Kit44Trays.jsx').read_text():
  raise RuntimeError('Run precisely after native R59 stage installers')
 # backend pure changes, not UI. Fail closed if unexpected stage source changed.
-subprocess.run(['patch','--batch','--forward','-p1','-i',str(here/'support-ledger.patch')],cwd=root,check=True)
+subprocess.run(['patch','--batch','--forward','--fuzz=0','-p1','-i',str(here/'support-ledger.patch')],cwd=root,check=True)
+# Earlier full staging overlays prepend imports. Keep all those imports intact;
+# insert the new module beside the uniquely identified native import, not a file-start hunk.
+p=o/'villageProgression.js';s=p.read_text()
+anchor="import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel,normalizeApprovedShopPackPurchases} from './progressionBalance.js';"
+s=one(s,anchor,"import {SUPPORT_REPAIR_PREVIEW_ENABLED,normalizeSupportRepairCandidates,normalizeSupportRepairLedger,supportRepairStatusFromLedger,ownedSupportRepairIdentity} from './supportRepairPreview.js';\n"+anchor)
+p.write_text(s)
+p=src/'fleetNext/supportCollection.js';s=p.read_text()
+anchor="import {approvedVillageView} from '../overhaul/villageProgression.js';"
+s=one(s,anchor,"import {SUPPORT_REPAIR_PREVIEW_ENABLED} from '../overhaul/supportRepairPreview.js';\nimport {approvedSupportRepairStatus,approvedVillageView} from '../overhaul/villageProgression.js';")
+p.write_text(s)
 for f in ('supportRepairPreview.js','hangarOwnedCatalog.js','HangarOwnedCatalog.css','Kit40Repair.js','OwnedHangarCatalog.jsx'):
  shutil.copyfile(here/f,o/f)
 p=o/'villageProgression.js';s=p.read_text()
