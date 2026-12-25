@@ -35,7 +35,7 @@ void main(){
  vec3 local=c+(result-c)/max(alpha,.012);
  gl_FragColor=vec4(clamp(local,0.,1.),alpha);
 }`;
-const specs=[{sel:'.market-world[data-home-stock="true"]',img:':scope > img:first-of-type',key:'shop',w:1983,h:793,mode:0,src:/helios-counter/i},
+const specs=[{sel:'.market-world[data-home-bar-r34="true"]',img:':scope > img:first-of-type',key:'shop-bar',w:1983,h:793,mode:0,src:/shop-bar-r34/i},{sel:'.market-world[data-home-stock="true"]',img:':scope > img:first-of-type',key:'shop',w:1983,h:793,mode:0,src:/helios-counter/i},
 {sel:'.fd-room .fd-world',img:':scope > img.fd-art',key:'decision',w:1024,h:1536,mode:1,src:/fulmine-room-(?:base|open)-r10/i}];
 const states=new Map();let frame=0,last=0;
 function load(u){return new Promise((ok,no)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=no;a.src=u;});}

@@ -278,7 +278,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  });
  el.addEventListener('pointermove',e=>{
   if(e.pointerId!==drag?.id)return;
-  const d=drag,dx=d.x-e.clientX,dy=d.y-e.clientY;
+  const d=drag,dx=e.clientX-d.x,dy=d.y-e.clientY;
   if(!d.horizontal){
    if(Math.hypot(dx,dy)<8)return;
    if(Math.abs(dx)<Math.abs(dy)*1.2){drag=null;return;}
@@ -292,7 +292,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const d=drag;if(e.pointerId!==d?.id)return;drag=null;
   if(d.horizontal)lastSwipe=performance.now();
   if(!d.horizontal||phase()!=='aperta')return;
-  cancelAnimationFrame(dragRAF);dragRAF=0;const dx=d.x-e.clientX;
+  cancelAnimationFrame(dragRAF);dragRAF=0;const dx=e.clientX-d.x;
   settle(e.type==='pointerup'&&Math.abs(dx)>Math.min(d.span*.21,64)?(dx>0?Math.floor(d.start+.08)+1:Math.ceil(d.start-.08)-1):goal);
  };
  el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
