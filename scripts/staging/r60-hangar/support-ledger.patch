@@ -1,0 +1,153 @@
+--- a/src/overhaul/villageProgression.js
++++ b/src/overhaul/villageProgression.js
+@@ -1,3 +1,4 @@
++import {SUPPORT_REPAIR_PREVIEW_ENABLED,normalizeSupportRepairCandidates,normalizeSupportRepairLedger,supportRepairStatusFromLedger,ownedSupportRepairIdentity} from './supportRepairPreview.js';
+ import {advanceApprovedPlayerXp,approvedCampaignBattleReward,playerXpThresholdForLevel,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
+ import {SHIP_RARITIES,APPROVED_MOTHER_REPAIR_POLICY,approvedNaturalRepairUnitRecharge} from '../fleetNext/shipRarity.js';
+ // Single official progression model for the touch village.
+@@ -318,7 +319,7 @@
+   .map(([id,d])=>[id,{shipId:d.shipId,rarity:d.rarity}]));
+  const settled=[...new Set((Array.isArray(raw?.settled)?raw.settled:[]).filter(validMatchId))].slice(-512);
+  const bonusClaims=[...new Set((Array.isArray(raw?.bonusClaims)?raw.bonusClaims:[]).filter(validMatchId))].slice(-4000);
+- return {units,bonus,nextRechargeAt,jobs,damaged,settled,bonusClaims};
++ return {units,bonus,nextRechargeAt,jobs,damaged,settled,bonusClaims,...normalizeSupportRepairLedger(raw,now)};
+ }
+ export function approvedRepairView(inventory,now=Date.now()){
+  return normalizeApprovedVillage(inventory?.village,now).repairs;
+@@ -354,6 +355,25 @@
+  return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,units:repairs.units-1,nextRechargeAt,jobs,damaged}}}};
+ }
+ 
++/** Stage-only ordinary battle loss records actual damage for the shared ledger.
++ * The original R40 mock determines when and how a player repairs. */
++export function approvedSupportRepairStatus(inventory,instanceId,now=Date.now()){
++ return supportRepairStatusFromLedger(approvedRepairView(inventory,now),instanceId,now);
++}
++export function recordApprovedSupportBattle(inventory,{mode,matchId,won,supports}={},ownedCollection,now=Date.now(),enabled=SUPPORT_REPAIR_PREVIEW_ENABLED){
++ if(!enabled||!['campaign','normal'].includes(mode))return {ok:true,inventory,ignored:true};
++ if(!validMatchId(matchId)||typeof won!=='boolean')return {ok:false,reason:'invalid_outcome',inventory};
++ const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
++ if((repairs.supportSettled||[]).includes(matchId))return {ok:true,inventory,duplicate:true};
++ const supportDamaged={...repairs.supportDamaged};
++ if(!won)for(const unit of normalizeSupportRepairCandidates(supports)){
++  const current=ownedSupportRepairIdentity(ownedCollection,unit,{allowEvolution:true,allowHigherRarity:true});
++  if(!current||Object.hasOwn(repairs.supportJobs||{},unit.instanceId)||Object.hasOwn(supportDamaged,unit.instanceId))continue;
++  supportDamaged[unit.instanceId]={supportId:current.supportId,rarity:current.rarity,condition:unit.condition};
++ }
++ return {ok:true,inventory:{...inventory,village:{...village,repairs:{...repairs,supportDamaged,supportSettled:[...(repairs.supportSettled||[]),matchId].slice(-512)}}}};
++}
++
+ export function grantApprovedRepairBonus(inventory,rewardId,amount,now=Date.now()){
+  const village=normalizeApprovedVillage(inventory?.village,now),repairs=village.repairs;
+  if(!validMatchId(rewardId)||!Number.isSafeInteger(amount)||amount<1||repairs.bonusClaims.includes(rewardId)||!Number.isSafeInteger(repairs.bonus+amount))
+@@ -368,7 +388,7 @@
+ 
+ const validStars=stars=>Array.isArray(stars)&&stars.length===3&&stars.every(x=>typeof x==='boolean');
+ function normalizeApprovedPendingResults(raw){
+- return [...new Map((Array.isArray(raw)?raw:[]).filter(r=>r&&validMatchId(r.matchId)&&validMatchId(r.encounterId)&&validMatchId(r.enemyMotherId)&&validMatchId(r.instanceId)&&['A','B'].includes(r.winner)&&timestamp(r.finishedAt)&&validStars(r.stars)&&validStars(r.dailyStars)&&approvedMotherRepairMinutes(r.shipId,r.rarity)!==null).map(r=>[r.matchId,{matchId:r.matchId,encounterId:r.encounterId,enemyMotherId:r.enemyMotherId,instanceId:r.instanceId,shipId:r.shipId,rarity:r.rarity,winner:r.winner,finishedAt:r.finishedAt,rounds:Number.isInteger(r.rounds)&&r.rounds>0?r.rounds:1,stars:[...r.stars],dailyStars:[...r.dailyStars]}])).values()];
++ return [...new Map((Array.isArray(raw)?raw:[]).filter(r=>r&&validMatchId(r.matchId)&&validMatchId(r.encounterId)&&validMatchId(r.enemyMotherId)&&validMatchId(r.instanceId)&&['A','B'].includes(r.winner)&&timestamp(r.finishedAt)&&validStars(r.stars)&&validStars(r.dailyStars)&&approvedMotherRepairMinutes(r.shipId,r.rarity)!==null).map(r=>[r.matchId,{matchId:r.matchId,encounterId:r.encounterId,enemyMotherId:r.enemyMotherId,instanceId:r.instanceId,shipId:r.shipId,rarity:r.rarity,winner:r.winner,finishedAt:r.finishedAt,rounds:Number.isInteger(r.rounds)&&r.rounds>0?r.rounds:1,stars:[...r.stars],dailyStars:[...r.dailyStars],...(Array.isArray(r.supportParticipants)?{supportParticipants:normalizeSupportRepairCandidates(r.supportParticipants)}:{})}])).values()];
+ }
+ export function queueApprovedCampaignResult(inventory,result,now=Date.now()){
+  const village=normalizeApprovedVillage(inventory?.village,now),validated=normalizeApprovedPendingResults([result])[0];
+--- a/src/shipCampaignRewards.js
++++ b/src/shipCampaignRewards.js
+@@ -1,6 +1,7 @@
++import {SUPPORT_REPAIR_PREVIEW_ENABLED,snapshotSupportRepairParticipants} from './overhaul/supportRepairPreview.js';
+ import {grantApprovedMapFragments} from './overhaul/campaignTreasures.js';
+ import {readFleetInventory,writeFleetInventory} from './fleetNext/collection.js';
+-import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedDailyMissionStars,settleApprovedCampaignEconomy} from './overhaul/villageProgression.js';
++import {approvedDailyMissionStars,queueApprovedCampaignResult,removeApprovedCampaignResult,recordApprovedMotherBattle,recordApprovedSupportBattle,recordApprovedDailyMissionStars,settleApprovedCampaignEconomy} from './overhaul/villageProgression.js';
+ import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS,approvedTerritoryVictoryStatus,approvedBestSingleMatchStars,approvedCampaignEncounterForBattle,approvedCampaignBattleStars} from './officialBossMotherShips.js';
+ import {unlockedPrebossShopCards} from './overhaul/campaignEncounterMothers.js';
+ import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT} from './fleetNext/supportModelRegistry.js';
+@@ -124,7 +125,8 @@
+  const finishedAt=Number.isSafeInteger(battle.finishedAtMs)&&battle.finishedAtMs>=0?Math.min(battle.finishedAtMs,now):now;
+  const initialSupportCount=session.battle.sides.A.escorts.filter(e=>!e.counterClone).length;
+  const result={matchId,encounterId:approved.id,enemyMotherId:approved.motherId,...session.approvedMotherInstance,
+-  winner:battle.winner,finishedAt,rounds:battle.round||1,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount)};
++  winner:battle.winner,finishedAt,rounds:battle.round||1,stars:approvedCampaignBattleStars(battle),dailyStars:approvedDailyMissionStars(battle,initialSupportCount),
++  ...(SUPPORT_REPAIR_PREVIEW_ENABLED?{supportParticipants:snapshotSupportRepairParticipants(session.battle,battle,readSupportCollection(storage))}:{})};
+  const inventory=readFleetInventory(storage);
+  if(inventory.village.repairs.settled.includes(matchId)&&!inventory.village.pendingCampaignResults.some(r=>r.matchId===matchId))return {ok:true,matchId,alreadySettled:true};
+  const queued=queueApprovedCampaignResult(inventory,result,now);
+@@ -151,7 +153,9 @@
+  const current=readFleetInventory(storage);
+  const repair=recordApprovedMotherBattle(current,{mode:'campaign',...entry,won:entry.winner==='A'},entry.finishedAt);
+  if(!repair.ok)return repair;
+- const daily=recordApprovedDailyMissionStars(repair.inventory,entry.dailyStars,entry.finishedAt);
++ const supportRepair=SUPPORT_REPAIR_PREVIEW_ENABLED?recordApprovedSupportBattle(repair.inventory,{mode:'campaign',matchId:entry.matchId,won:entry.winner==='A',supports:entry.supportParticipants},readSupportCollection(storage),entry.finishedAt):repair;
++ if(!supportRepair.ok)return supportRepair;
++ const daily=recordApprovedDailyMissionStars(supportRepair.inventory,entry.dailyStars,entry.finishedAt);
+  if(!daily.ok)return daily;
+  const fragments=entry.winner==='A'&&approved.kind==='preboss'?grantApprovedMapFragments(daily.inventory,'battle',approved.id):{inventory:daily.inventory};
+  const economy=settleApprovedCampaignEconomy(fragments.inventory,entry,approved);
+--- a/src/fleetNext/supportCollection.js
++++ b/src/fleetNext/supportCollection.js
+@@ -1,5 +1,6 @@
+ import {normalizeApprovedMachineEvolution} from '../overhaul/progressionBalance.js';
+-import {approvedVillageView} from '../overhaul/villageProgression.js';
++import {SUPPORT_REPAIR_PREVIEW_ENABLED} from '../overhaul/supportRepairPreview.js';
++import {approvedSupportRepairStatus,approvedVillageView} from '../overhaul/villageProgression.js';
+ // Inventario e schieramento dei supporti, INDIPENDENTI dai livelli delle madri.
+ // Non modifica e non migra il salvataggio delle 12 madri o delle loro 120 carte.
+ // Gli slot si sbloccano con traguardi di campagna permanenti, mai con i livelli.
+@@ -166,10 +167,11 @@
+ export function equipApprovedSupportInstance(collection,inventory,slot,instanceId,now=Date.now()){
+  const {supportBays}=approvedVillageView(inventory,now);
+  if(!Number.isInteger(slot)||slot<0||slot>=supportBays)throw Error('Postazione Hangar bloccata');
+- const current=normalizeSupportCollection(collection);
++ const current=normalizeSupportCollection(collection,now);
++ if(SUPPORT_REPAIR_PREVIEW_ENABLED&&instanceId!==null&&!approvedSupportRepairStatus(inventory,instanceId,now).available)throw Error('Supporto da riparare o in riparazione');
+  return equipSupportInstance({...current,unlockedSlots:Math.max(current.unlockedSlots,supportBays)},slot,instanceId);
+ }
+ export function approvedEquippedSupportRoster(collection,inventory,now=Date.now()){
+  const {supportBays}=approvedVillageView(inventory,now);
+- return equippedSupportRoster(collection).filter(unit=>unit.slot<supportBays);
++ return equippedSupportRoster(collection).filter(unit=>unit.slot<supportBays&&(!SUPPORT_REPAIR_PREVIEW_ENABLED||approvedSupportRepairStatus(inventory,unit.instanceId,now).available));
+ }
+--- a/src/fleetNext/preparedFusion.js
++++ b/src/fleetNext/preparedFusion.js
+@@ -1,3 +1,5 @@
++import {SUPPORT_REPAIR_PREVIEW_ENABLED} from '../overhaul/supportRepairPreview.js';
++import {approvedSupportRepairStatus} from '../overhaul/villageProgression.js';
+ import {FUSION_PAIR_BY_ID} from './fusionShipCards.js';
+ import {normalizeSupportCollection,equippedSupportRoster} from './supportCollection.js';
+ import {supportDefinition} from './supportCatalog.js';
+@@ -5,4 +7,4 @@
+ export function readPreparedFusion(storage=globalThis.localStorage){try{return JSON.parse(storage?.getItem(PREPARED_FUSION_KEY)||'{}')||{};}catch{return {};}}
+ export function savePreparedFusion(choices,storage=globalThis.localStorage){storage?.setItem(PREPARED_FUSION_KEY,JSON.stringify(choices));}
+ export function unlockedLegendaryModels(collection){return [...new Set(normalizeSupportCollection(collection).owned.filter(u=>u.rarita==='Leggendaria').map(u=>supportDefinition(u.supportId)?.shipModelId).filter(Boolean))];}
+-export function prepareFusionPlans(collection,deck,inventory,choices={}){const unlocked=unlockedLegendaryModels(collection),remaining={};for(const id of deck||[])if(FUSION_PAIR_BY_ID[id])remaining[id]=Math.min((remaining[id]||0)+1,inventory?.owned?.[id]||0);const plans=[];const roster=equippedSupportRoster(collection).filter(u=>u.rarita==='Leggendaria');for(const u of roster){const primary=u.shipModelId;const candidates=Object.keys(remaining).filter(id=>remaining[id]>0&&FUSION_PAIR_BY_ID[id].pair.includes(primary)&&FUSION_PAIR_BY_ID[id].pair.every(m=>unlocked.includes(m)));const choice=choices[u.slot];let selected=candidates.includes(choice)?choice:null;if(!selected&&!choice&&candidates.length===1){const c=candidates[0];const also=roster.some(v=>v.slot!==u.slot&&!choices[v.slot]&&FUSION_PAIR_BY_ID[c].pair.includes(v.shipModelId));if(!also||remaining[c]>1)selected=c;}if(!selected)continue;const donor=FUSION_PAIR_BY_ID[selected].pair.find(m=>m!==primary)||primary;remaining[selected]--;plans.push({slot:u.slot,instanceId:u.instanceId,primary,donor,pairId:selected});}return plans;}
++export function prepareFusionPlans(collection,deck,inventory,choices={}){const unlocked=unlockedLegendaryModels(collection),remaining={};for(const id of deck||[])if(FUSION_PAIR_BY_ID[id])remaining[id]=Math.min((remaining[id]||0)+1,inventory?.owned?.[id]||0);const plans=[];const roster=equippedSupportRoster(collection).filter(u=>u.rarita==='Leggendaria'&&(!SUPPORT_REPAIR_PREVIEW_ENABLED||approvedSupportRepairStatus(inventory,u.instanceId).available));for(const u of roster){const primary=u.shipModelId;const candidates=Object.keys(remaining).filter(id=>remaining[id]>0&&FUSION_PAIR_BY_ID[id].pair.includes(primary)&&FUSION_PAIR_BY_ID[id].pair.every(m=>unlocked.includes(m)));const choice=choices[u.slot];let selected=candidates.includes(choice)?choice:null;if(!selected&&!choice&&candidates.length===1){const c=candidates[0];const also=roster.some(v=>v.slot!==u.slot&&!choices[v.slot]&&FUSION_PAIR_BY_ID[c].pair.includes(v.shipModelId));if(!also||remaining[c]>1)selected=c;}if(!selected)continue;const donor=FUSION_PAIR_BY_ID[selected].pair.find(m=>m!==primary)||primary;remaining[selected]--;plans.push({slot:u.slot,instanceId:u.instanceId,primary,donor,pairId:selected});}return plans;}
+--- a/src/fleetNext/supportShop.js
++++ b/src/fleetNext/supportShop.js
+@@ -1,3 +1,5 @@
++import {SUPPORT_REPAIR_PREVIEW_ENABLED} from '../overhaul/supportRepairPreview.js';
++import {approvedSupportRepairStatus} from '../overhaul/villageProgression.js';
+ import {approvedMineralConversionCost,startApprovedMachineEvolution} from '../overhaul/progressionBalance.js';
+ import {readShipCollection} from '../shipCollection.js';
+ import {approvedGuardianUnlockedSupportModels} from '../shipCampaignRewards.js';
+@@ -71,6 +73,7 @@
+   const {support,fleet}=readBoth(storage);
+   const unit=support.owned.find(x=>x.instanceId===instanceId);
+   if(!unit)return failure('Supporto non posseduto');
++  if(SUPPORT_REPAIR_PREVIEW_ENABLED&&!approvedSupportRepairStatus(fleet,unit.instanceId).available)return failure('Ripara prima il Supporto');
+   if(unit.level>=SUPPORT_MAX_LEVEL)return failure('Supporto gia al livello MAX');
+   const price=supportUpgradeCost(unit.supportId,unit.level+1);
+   if(price===null)return failure('Potenziamento di un vecchio modello non disponibile');
+@@ -112,6 +115,7 @@
+   const {support,fleet}=readBoth(storage);
+   const unit=support.owned.find(c=>c.instanceId===instanceId);
+   if(!unit)return failure('Carta supporto non posseduta');
++  if(SUPPORT_REPAIR_PREVIEW_ENABLED&&support.owned.filter(c=>c.supportId===unit.supportId&&c.rarita===unit.rarita).some(c=>!approvedSupportRepairStatus(fleet,c.instanceId).available))return failure('Ripara prima i Supporti coinvolti');
+   const next=nextShipRarity(unit.rarita);
+   if(!next)return failure('La carta è già Leggendaria');
+   const model=MODEL_BY_ID.get(unit.supportId);
+@@ -148,6 +152,7 @@
+   const old={support:storage.getItem(SUPPORT_COLLECTION_KEY),fleet:storage.getItem(FLEET_INVENTORY_KEY)};
+   const {support,fleet}=readBoth(storage,now),quote=planSupportRarityConversion(support,instanceId,shopRarity,now);
+   if(!quote.ok)return quote;
++  if(SUPPORT_REPAIR_PREVIEW_ENABLED&&!approvedSupportRepairStatus(fleet,instanceId,now).available)return failure('Ripara prima il Supporto');
+   const price=approvedMineralConversionCost('support',quote.to);
+   if(!Number.isInteger(price)||price<1)return failure('Costo da definire');
+   if(fleet.minerals<price)return failure('Minerale insufficiente');

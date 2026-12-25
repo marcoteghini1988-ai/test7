@@ -13,26 +13,18 @@ s=one(s,"if(!entries.some(e=>isFusion?e.pair===fileKey:e.id===id&&e.rarity===rar
 p.write_text(s)
 p=root/'Fleet3DModelSlot.jsx';s=p.read_text()
 s=one(s,'fitPreview=false,pauseMotion=false})','fitPreview=false,pauseMotion=false,physicalPreview=false})')
-s=one(s,'[ready,setReady]=useState(false),pauseMotionRef','[ready,setReady]=useState(false),[failed,setFailed]=useState(false),pauseMotionRef')
-s=one(s,'if(!alive)return;setReady(false);','if(!alive)return;setReady(false);setFailed(false);')
 s=one(s,'staticPreview,fitPreview,paused,onReady','staticPreview,fitPreview,physicalPreview,paused,onReady')
-s=one(s,'onError:()=>setReady(false)','onError:()=>{setReady(false);setFailed(true)}')
-s=one(s,'alive,staticPreview,fitPreview]);','alive,staticPreview,fitPreview,physicalPreview]);')
-s=one(s,'{(!ready||!alive)&&art&&','{(!ready||!alive)&&(!physicalPreview||failed)&&art&&')
+s=one(s,'canRender,staticPreview,fitPreview]);','canRender,staticPreview,fitPreview,physicalPreview]);')
+s=one(s,'{(!ready||!canRender)&&art&&','{(!ready||!canRender)&&(!physicalPreview||failed)&&art&&')
 p.write_text(s)
 p=root/'fleet3dSharedRenderer.js';s=p.read_text()
 s=one(s,'staticPreview=false,fitPreview=false}','staticPreview=false,fitPreview=false,physicalPreview=false}')
-s=one(s,"lift=airborne&&(!detail||(kind==='mother'&&id==='E02'))?","lift=airborne&&(physicalPreview||!detail||(kind==='mother'&&id==='E02'))?")
 s=one(s,'pitchAngle,fitPreview,span:size.y','pitchAngle,fitPreview,physicalPreview,span:size.y')
-# Project the actual deck centre beneath the 3D feet/hover silhouette. For
-# physical installations reserve enough framing so the shadow is never cut off.
 s=one(s,'    const fitSize=projected.getSize(new THREE.Vector3()),fitCenter=projected.getCenter(new THREE.Vector3());',"""    if(s.physicalPreview){
      for(const x of [min.x,max.x])for(const z of [min.z,max.z])
       projected.expandByPoint(corner.set(x,0,z).applyMatrix4(s.camera.matrixWorldInverse));
     }
     const fitSize=projected.getSize(new THREE.Vector3()),fitCenter=projected.getCenter(new THREE.Vector3());""")
-# Physical placement exposes the actual contact point in canvas coordinates;
-# both standalone workshop and Hangar can align that point to authored deck.
 s=one(s,'s.scene.updateMatrixWorld(true);s.camera.updateMatrixWorld(true);',"""s.scene.updateMatrixWorld(true);s.camera.updateMatrixWorld(true);
    if(s.physicalPreview){const ground=new THREE.Vector3(s.center.x,0,s.center.z).project(s.camera);
     s.canvas.parentElement.dataset.groundPoint=JSON.stringify([(ground.x+1)*.5,(1-ground.y)*.5]);
@@ -40,19 +32,9 @@ s=one(s,'s.scene.updateMatrixWorld(true);s.camera.updateMatrixWorld(true);',"""s
     s.canvas.parentElement.dataset.physicalMobility=s.airborne?'airborne':'grounded';
     s.canvas.parentElement.dataset.contactHeight=String(altitude.toFixed(5));}""")
 p.write_text(s)
-p=root/'overhaul/VillagePanels.jsx';s=p.read_text()
-s=one(s,"import {motherMachineBattleArt} from '../motherMachineArt.js';","import {motherMachineBattleArt} from '../motherMachineArt.js';\nimport {officialSupportBattleArt} from './officialSupportBattleArt.js';")
-s=one(s,"const art=index?model?.visual?.replace(/^\\/assets/,ASSET_ROOT):unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;","const art=index?officialSupportBattleArt(id,unit?.rarita,ASSET_ROOT):unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;")
-s=one(s,'side="enemy" detail art={art} name={label}/>','side="enemy" detail fitPreview physicalPreview art={art} name={label}/>')
-p.write_text(s)
-# Preserve the newly approved two-view sprites in Hangar (same as battle).
-# Native flying sprites hover above the platform; terrestrial sprites touch it.
-p=root/'FleetSprite25D.css';s=p.read_text()
-s+='\n/* R55 physical booth: official sprites have a floor shadow and lift only when airborne. */\n.bay-machine .fleet25d-slot--detail[data-sprite-mobility="airborne"] .fleet25d-body{animation:workshop-sprite-hover55 4.6s ease-in-out infinite}\n@keyframes workshop-sprite-hover55{0%,100%{transform:translateY(-13%)}50%{transform:translateY(-16%)}}\n.bay-machine .fleet25d-slot--detail[data-sprite-mobility="grounded"] .fleet25d-body{animation:none;transform:none}\n@media (prefers-reduced-motion:reduce){.bay-machine .fleet25d-slot--detail[data-sprite-mobility="airborne"] .fleet25d-body{animation:none;transform:translateY(-13%)}}\n'
-p.write_text(s)
-p=root/'overhaul/Hangar.css';s=p.read_text()
-s+='\n/* R55: the actual projected contact point is aligned to the painted deck. */\n.machine-bay .bay-machine:has([data-physical-mobility]){transform:translate(-50%,-90%)!important}\n.machine-bay .bay-machine:has([data-physical-mobility]):before{display:none!important}\n.machine-bay .bay-machine [data-physical-mobility]{transform:translateY(var(--physical-ground-shift,0%))!important}\n'
-p.write_text(s)
+# The authoritative 3eba WorkshopBay already resolves the real sprite for each
+# rarity, applies FleetGroundedSprite and 91% floor anchor. No second hover or
+# CSS ground shift in this React bay; the standalone booth uses physicalPreview.
 p=root/'overhaul/cryptGallery.js';s=p.read_text()
 s=one(s,"import {nativeMotherRarity} from '../fleetNext/shipRarity.js';","import {nativeMotherRarity} from '../fleetNext/shipRarity.js';\nimport {fleet3DMobility} from '../fleet3dMobility.js';")
 # Scale the true official sculpture; bottom of its bounds is the true contact
