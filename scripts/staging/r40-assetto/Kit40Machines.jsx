@@ -16,7 +16,7 @@ export function kit40MachineArt(kind,c){
  return kind==='mother'?(motherMachineBattleArt(c.shipId,c.rarita,'enemy',ASSET_ROOT)||motherMachineCardAsset(c.shipId,c.rarita,ASSET_ROOT)):supportDefinition(c.supportId)?.visual?.replace(/^\/assets/,ASSET_ROOT)||'';
 }
 export const kit40Name=(kind,c)=>!c?'—':kind==='mother'?(getShipDefinition(c.shipId)?.nome||c.shipId):(supportDefinition(c.supportId)?.name||c.supportId);
-export function Kit40Art({kind,unit,className='',native=true}){const art=kit40MachineArt(kind,unit);const id=kind==='mother'?unit?.shipId:supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel(kind,id,unit.rarita))return <Fleet3DModelSlot kind={kind} id={id} rarity={unit.rarita} side="enemy" detail art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
+export function Kit40Art({kind,unit,className='',native=true,staticPreview=false}){const art=kit40MachineArt(kind,unit);const id=kind==='mother'?unit?.shipId:supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel(kind,id,unit.rarita))return <Fleet3DModelSlot kind={kind} id={id} rarity={unit.rarita} side="enemy" detail staticPreview={staticPreview} art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
 function RepairEmblem(){
  const id=React.useId().replace(/:/g,'');
  const metal='kit40-metal-'+id,glass='kit40-glass-'+id;
@@ -74,10 +74,10 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
  }
  function pointerDown(e){
   if(!current||e.button!==0||!e.isPrimary||busy||gesture.current||settleTimer.current)return;
-  const g={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,id:e.pointerId,unit:current,mode:'pending',width:Math.max(1,e.currentTarget.clientWidth),index:idx,element:e.currentTarget,started:e.timeStamp,longConfirmed:false};
+  const g={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,id:e.pointerId,unit:current,mode:'pending',width:Math.max(1,e.currentTarget.clientWidth),index:idx,element:e.currentTarget,started:e.timeStamp,longConfirmed:false,stable:true};
   gesture.current=g;e.currentTarget.setPointerCapture(e.pointerId);
   g.timer=setTimeout(()=>{
-   if(gesture.current!==g||g.mode!=='pending')return;
+   if(gesture.current!==g||g.mode!=='pending'||!g.stable)return;
    g.mode='drag';
    try{const canvas=g.element.querySelector('.kit40-slide-current [data-model3d="ready"] canvas');if(canvas?.width&&canvas.height)g.preview=canvas.toDataURL('image/png')}catch{/* approved static art is the fallback */}
    setSwipe(null);setDrag({x:g.lastX,y:g.lastY,unit:g.unit,preview:g.preview});
@@ -87,10 +87,15 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
   const g=gesture.current;if(!g||g.id!==e.pointerId)return;
   g.lastX=e.clientX;g.lastY=e.clientY;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
-  if((g.mode==='pending'||g.mode==='drag'&&!g.longConfirmed&&e.timeStamp-g.started<260)&&Math.hypot(dx,dy)>=9){
-   clearTimeout(g.timer);
-   g.mode=Math.abs(dx)>=Math.abs(dy)*1.12?'swipe':'cancelled';setDrag(null);setDrop(null);
+  // A horizontal swipe often begins with a very small movement. Cancel the
+  // hold immediately rather than waiting until its final swipe threshold.
+  // Source event timestamps survive a busy native WebGL frame.
+  const distance=Math.hypot(dx,dy);
+  const earlyMove=(e.nativeEvent.getCoalescedEvents?.()||[]).some(v=>v.timeStamp-g.started<260&&Math.hypot(v.clientX-g.x,v.clientY-g.y)>=3);
+  if((g.mode==='pending'||g.mode==='drag'&&!g.longConfirmed&&(e.timeStamp-g.started<260||earlyMove))&&distance>=3){
+   g.stable=false;clearTimeout(g.timer);g.mode='moving';setDrag(null);setDrop(null);
   }
+  if(g.mode==='moving'&&distance>=9)g.mode=Math.abs(dx)>=Math.abs(dy)*1.12?'swipe':'cancelled';
   if(g.mode==='swipe'){
    const delta=Math.max(-g.width,Math.min(g.width,dx)),direction=delta<0?1:-1;
    setSwipe({dx:delta,direction,settling:false});return;
@@ -108,7 +113,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(g.mode==='drag'){
    const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-kit40-slot]');
-   if(slot&&Math.hypot(dx,dy)>=9)place(g.unit,+slot.dataset.kit40Slot);
+   if(slot&&g.longConfirmed&&g.stable&&Math.hypot(dx,dy)>=9)place(g.unit,+slot.dataset.kit40Slot);
    setSwipe(null);return;
   }
   if(g.mode==='swipe'){
@@ -138,7 +143,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
    const c=catalog.find(u=>u.instanceId===equipped[i]),s=state(c),locked=i>=unlocked;
    return <button key={i} type="button" className={'kit40-slot kit40-slot-'+i} data-kit40-slot={i} data-drop={drop===i} data-damaged={s.damaged} data-current={c?.instanceId===current?.instanceId}
      aria-label={'Slot '+(i+1)+' '+(locked?'bloccato':c?kit40Name(kind,c):'libero')} onClick={()=>selectSlot(i)}>
-     {c?<Kit40Art kind={kind} unit={c}/>:<b className="kit40-empty">{locked?'🔒':'+'}</b>}<span>Slot {i+1}</span>{s.damaged&&<i aria-label="Guasta">!</i>}{s.job&&<i aria-label="In riparazione">⌛</i>}
+     {c?<Kit40Art kind={kind} unit={c} staticPreview/>:<b className="kit40-empty">{locked?'🔒':'+'}</b>}<span>Slot {i+1}</span>{s.damaged&&<i aria-label="Guasta">!</i>}{s.job&&<i aria-label="In riparazione">⌛</i>}
    </button>
   })}
   <div className="kit40-center" aria-label="Scorri le macchine e trascina nello slot">
@@ -146,7 +151,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
     data-damaged={condition.damaged} data-job={!!condition.job} data-lifted={!!drag} data-swiping={!!swipe} tabIndex={0} role="group" aria-label={currentTitle+' · '+(idx+1)+' di '+catalog.length+' · Scorri a destra o sinistra, tieni premuto e trascina nello slot'} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
     {current?<div className="kit40-slide-track" data-settling={!!swipe?.settling} style={{transform:'translateX('+(swipe?.dx||0)+'px)'}}>
       <div className="kit40-slide-current"><Kit40Art kind={kind} unit={current}/></div>
-      {adjacent&&<div className="kit40-slide-neighbor" style={{left:swipe.direction*100+'%'}}><Kit40Art kind={kind} unit={adjacent}/></div>}
+      {adjacent&&<div className="kit40-slide-neighbor" style={{left:swipe.direction*100+'%'}}><Kit40Art kind={kind} unit={adjacent} staticPreview/></div>}
      </div>:<span>Nessuna macchina</span>}
     {condition.damaged&&<span className="kit40-status">Guasta</span>}{condition.job&&<span className="kit40-status">⏳ {duration(condition.remainingMs)}</span>}
    </div>

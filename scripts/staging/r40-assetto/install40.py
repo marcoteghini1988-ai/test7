@@ -76,4 +76,18 @@ s=s[:a]+'''export function ApprovedHangarPanel({locale='it',onExit}){
 '''+s[b:]
 p.write_text(s)
 for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js'):shutil.copyfile(here/n,root/n)
+# Stage-only: use the same physical GLB models and camera/lighting for every
+# thumbnail, but keep the rendered image still until its size or model changes.
+# The large selected machine retains its native animation. No global scene
+# behavior changes for any caller not opting in.
+p=root.parent/'Fleet3DModelSlot.jsx';s=p.read_text()
+s=one(s,"detail=false,alive=true})","detail=false,alive=true,staticPreview=false})")
+s=one(s,"if(!el)return;const entry=registerFleet3DSlot(el,{","if(!el)return;let renderedSize='';const paused=staticPreview?()=>{const size=el.clientWidth+'x'+el.clientHeight+'@'+(window.devicePixelRatio||1);if(renderedSize===size)return true;renderedSize=size;return false}:undefined;const entry=registerFleet3DSlot(el,{")
+s=one(s,"fusionPartner,detail,onReady","fusionPartner,detail,staticPreview,paused,onReady")
+s=one(s,"fusionPartner,detail,alive]);","fusionPartner,detail,alive,staticPreview]);")
+p.write_text(s)
+p=root.parent/'fleet3dSharedRenderer.js';s=p.read_text()
+s=one(s,"detail=false,onReady,onError,paused}","detail=false,onReady,onError,paused,staticPreview=false}")
+s=one(s,"reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches","reduced:staticPreview||window.matchMedia('(prefers-reduced-motion: reduce)').matches")
+p.write_text(s)
 print('R40: physical mother/support carousel, touch drop, draft repair choices, three native repair bays')
