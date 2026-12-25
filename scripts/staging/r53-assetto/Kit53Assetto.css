@@ -58,3 +58,9 @@
    float lettering over its moving face: label the fixed revealed recess. */
 .kit53-case[data-upper=open] .kit53-case-mark{visibility:hidden}
 .kit53-case[data-upper=open] .kit53-cassette-mark{left:36%;width:28%;top:15.05%;height:2.55%;font-size:clamp(7px,2.1cqw,12px);letter-spacing:.13em;text-shadow:0 1px 2px #000;color:#d9bd87}
+/* A machine detail/repair is a modal above the solid cassette AND the lower deck bays.
+   Without lifting the whole upper stacking context, deck cards physically intercepted
+   the actual touch on the repair confirmation in the mobile composition. */
+.kit53-case:has(.kit40-detail) .kit44-upper-region{z-index:24}
+.kit53-case:has(.kit40-detail) .kit53-card-bays,
+.kit53-case:has(.kit40-detail) .kit53-card-bays>button{pointer-events:none!important}

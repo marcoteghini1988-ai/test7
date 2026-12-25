@@ -74,3 +74,5 @@
 @keyframes inv53-reseat{to{transform:perspective(1100px) translateY(-18%) rotateX(65deg) scale(.66);opacity:0}}
 /* Opening the nested drawer must not replay the case's initial fade. */
 .kit37-overlay[data-phase=opening][data-active=true] .inv53-objects-view{animation:none!important;opacity:1}
+/* Keep the coffer and its label visually separated in the small physical well. */
+.inv53-object-pocket .inv53-pocket-coffer{height:34%;margin-bottom:5px}
