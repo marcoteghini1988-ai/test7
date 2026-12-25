@@ -1,0 +1,69 @@
+/* R56 new photographic deep machined case: two actual recessed wells.
+   Positions measured against the authored 1111 x 1416 transparent art. */
+.kit56-case{aspect-ratio:1111/1416}
+.kit37-assembly:has(.kit56-case){width:min(calc(100vw - 4px),calc((100dvh - 110px)*.784),682px);aspect-ratio:1111/1416;margin-top:clamp(20px,3.8vh,38px)}
+@media(max-width:500px){.kit37-assembly:has(.kit56-case){width:min(calc(100vw - 4px),calc((100dvh - 104px)*.70),682px);aspect-ratio:7/10}.kit56-case{aspect-ratio:7/10}}
+.kit56-case .kit37-base{clip-path:inset(48.9% 0 0)}
+.kit56-case .kit37-lid{clip-path:inset(0 0 49.7% 0);transform-origin:50% 49%}
+.kit56-case .kit56-machines{position:absolute;inset:0;pointer-events:none;z-index:4}
+.kit56-case .kit56-machines[data-focused=true]{z-index:7}
+.kit56-case .kit56-machines button,.kit56-case .kit56-machines [tabindex]{pointer-events:auto}
+/* Deep labels cut into both actual rims, separate from the model recesses. */
+.kit56-case-mark{position:absolute;z-index:5;left:28.2%;top:3%;width:17%;height:4.7%;display:grid;place-items:center;pointer-events:none;color:#f5d8a4;font:900 clamp(9px,2.7cqw,17px)/1 Georgia;text-shadow:0 -1px 1px #000,0 1px #1f382f;letter-spacing:.065em}
+.kit56-case-mark-decks{left:56.2%;width:16%}
+.kit56-tray-title{position:absolute;z-index:6;left:38%;width:24%;height:2.5%;display:grid;place-items:center;pointer-events:none;color:#e0c393;font:900 clamp(8px,2.15cqw,13px)/1 Georgia;text-shadow:0 1px #000;letter-spacing:.105em}
+.kit56-title-mothers{top:12.45%}.kit56-title-supports{top:50.6%}
+/* Upper machine pockets, calibrated to their actual bevels (not a grid). */
+.kit56-mothers .kit40-slot{width:13.8%;height:7.6%}
+.kit56-mothers .kit40-slot-0{left:16.1%;top:16.5%}
+.kit56-mothers .kit40-slot-1{left:15.15%;top:25.85%}
+.kit56-mothers .kit40-slot-2{left:13.9%;top:35.25%}
+.kit56-mothers .kit40-center{left:31.5%;top:18%;width:36.4%;height:25.8%}
+/* Lower machine pockets: support slots remain two, not three. */
+.kit56-supports .kit40-slot{width:14.5%;height:7.4%}
+.kit56-supports .kit40-slot-0{left:14.6%;top:53.7%}
+.kit56-supports .kit40-slot-1{left:13.6%;top:63.0%}
+.kit56-supports .kit40-center{left:30.3%;top:54.3%;width:38.8%;height:26.4%}
+/* A shared upper Info command follows the last genuinely touched machine well.
+   Text indicates which machine the command addresses; native action unchanged. */
+.kit56-case .kit40-info-top{width:clamp(112px,29cqw,175px);z-index:27}
+.kit56-case .kit56-machines[data-focused=false] .kit40-info-top{visibility:hidden!important;pointer-events:none!important}
+.kit56-case .kit56-machines[data-focused=false] .kit40-repair-action{visibility:hidden!important;pointer-events:none!important}
+.kit56-case .kit40-machine-area .kit40-notice{top:44.3%;z-index:28}
+.kit56-case .kit56-supports .kit40-notice{top:81.3%}
+.kit56-case .kit40-detail{z-index:32}
+.kit56-case .kit40-machine-area .kit40-repairs-count{display:none!important}
+/* Right-side 3 unique deck slots. Real card backs with beveled stack edges. */
+.kit56-case .kit56-deck-slot,.kit56-case .kit56-collection{
+ position:absolute;z-index:8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0;min-width:0;min-height:0;
+ background:transparent!important;border:0!important;padding:1px!important;box-shadow:none!important;color:#fff0d0;cursor:pointer;text-shadow:0 1px 3px #05070a;
+}
+.kit56-case .kit56-deck-slot{width:13.8%;height:7.6%}
+.kit56-case .kit56-deck-slot.kit37-deck-slot-0{left:69.95%;top:16.5%}
+.kit56-case .kit56-deck-slot.kit37-deck-slot-1{left:71.0%;top:25.85%}
+.kit56-case .kit56-deck-slot.kit37-deck-slot-2{left:72.4%;top:35.25%}
+.kit56-case .kit56-deck-slot .kit37-card-stack,.kit56-case .kit56-collection .kit37-card-stack{width:30%;height:59%;margin:1px 0 2px;max-width:70%;min-height:0;object-fit:contain;filter:drop-shadow(0 1px 2px #0009)}
+.kit56-case .kit56-deck-slot[aria-pressed=true] .kit37-card-stack{filter:drop-shadow(0 0 4px #7ce9c7aa)}
+.kit56-case .kit56-deck-slot small{font:700 clamp(6.5px,1.9cqw,11px)/1 Georgia;white-space:nowrap;line-height:1;text-shadow:0 1px 2px #000;color:#d9e7cd}
+.kit56-pocket-engraving{
+ position:absolute;left:50%;top:calc(-1 * clamp(6px,1.45cqw,10px));transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+ color:#292119;font:900 clamp(7px,1.92cqw,12px)/1.05 Georgia,serif;letter-spacing:.025em;text-transform:uppercase;text-shadow:0 .7px 0 #dfc798b5,0 -1px 0 #0009
+}
+.kit56-case .kit56-collection{left:71.3%;top:53.7%;width:14.5%;height:7.4%;z-index:8}
+.kit56-case .kit56-collection .kit37-card-stack{width:39%;height:70%}
+/* Current machine's repair command in the middle right lower compartment;
+   count is a real one-per-inventory shared token, always visible. */
+.kit56-case .kit40-side-actions .kit40-repair-action{left:72.3%;top:63%;width:15.2%;height:7.3%;font-size:clamp(8px,2.2cqw,13px)!important;z-index:9}
+.kit56-case .kit56-shared-repair{
+ position:absolute;left:73.3%;top:72.6%;width:15.5%;height:7.6%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2%;font-size:clamp(10px,2.9cqw,18px);z-index:8;pointer-events:none;
+}
+.kit56-case .kit56-shared-repair svg{width:auto;height:56%;max-width:60%;max-height:58%;display:block;flex-shrink:0;filter:drop-shadow(0 1px 1px #000c) drop-shadow(0 2px 1px #0006)}
+.kit56-case .kit56-shared-repair b{margin:0;line-height:1.05;font-variant-numeric:tabular-nums;color:#ffdc95;display:block}
+/* No fake lower lid; closing folds only the true upper shell and its contents. */
+.kit56-case .kit44-grip-lid{left:20%;top:3.6%;z-index:29}
+.kit56-case[data-lid-moving=true] .kit56-case-mark{visibility:hidden}
+.kit56-case[data-lid-moving=true] .kit56-machines .kit40-info-top{visibility:hidden!important}
+.kit56-case[data-lid-moving=true] .kit56-machines .kit40-repair-action{visibility:hidden!important}
+.kit56-case:has(.kit37-drawer) .kit56-machines .kit40-info-top{visibility:hidden!important}
+
+.kit56-case .kit56-shared-repair .kit56-pocket-engraving{font:900 clamp(7px,1.92cqw,12px)/1.05 Georgia,serif;color:#292119;text-shadow:0 .7px 0 #dfc798b5,0 -1px 0 #0009}
