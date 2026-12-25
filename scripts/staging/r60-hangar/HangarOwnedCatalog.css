@@ -1,0 +1,28 @@
+.machine-bay .owned-hangar-open{position:absolute;z-index:3;top:15%;left:50%;transform:translateX(-50%);white-space:nowrap}
+.owned-hangar{color:#ffedc5;position:absolute;inset:0;z-index:6;background:linear-gradient(150deg,#18393b,#0d1b20 52%,#172728);display:flex;flex-direction:column;padding: max(64px,env(safe-area-inset-top)) 12px 12px;gap:6px;overflow:hidden;text-align:left}
+.owned-hangar header{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:680px;width:100%;margin:0 auto}
+.owned-hangar header h2{font-size:clamp(20px,5vw,25px);margin:0}
+.owned-hangar header p{font-size:13px;margin:2px 0}
+.owned-hangar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;max-width:680px;margin:0 auto}
+.owned-hangar nav button.jade-key{border-radius:8px;padding:5px 3px;margin:0;line-height:1.15;font-size:12px;min-height:48px;display:grid;align-content:center}
+.owned-hangar nav button[aria-pressed=true]{border:2px solid #ffdc93;background:#2c716a}
+.owned-hangar-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;display:grid;align-content:start;gap:6px;max-width:680px;width:100%;margin:0 auto;padding-bottom:12px}
+.owned-hangar article{background:#122c2d;border:1px solid #746843;border-radius:8px;padding:3px}
+.owned-machine-row{display:flex;align-items:center;text-align:left;gap:8px;width:100%;background:none;color:inherit;border:0;padding:4px;min-height:76px;font:inherit}
+.owned-machine-row img{width:80px;height:68px;object-fit:contain;flex:0 0 80px}
+.owned-machine-row span{display:grid;gap:3px;flex:1}
+.owned-machine-row strong{font:700 14px/1.2 system-ui}
+.owned-machine-row small{font:12px system-ui;color:#d4d7c6}
+.owned-machine-row .owned-machine-status{color:#a5e8d1}
+.owned-hangar article[data-state=damaged] .owned-machine-status{color:#ffbf91}
+.owned-hangar article[data-state=repairing] .owned-machine-status{color:#f6d67c}
+.owned-hangar .bay-repair{margin:0;padding:4px;justify-content:center}
+.owned-hangar .bay-repair button:disabled,.owned-hangar .bay-repair small{display:none}
+.owned-hangar .owned-hangar-trial{font:11px system-ui;color:#efd59e;text-align:center;margin:0}
+@media(min-width:650px){.owned-hangar-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.owned-hangar-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:4px 8px;text-align:center}
+.owned-hangar-actions button.jade-key{font:600 12px system-ui;min-height:44px;padding:6px 12px}
+.owned-hangar-actions button:disabled{opacity:.55}
+.owned-hangar-actions p{width:100%;margin:2px;font:12px system-ui}
+
+.owned-hangar article[data-state=card-only] .owned-machine-status{color:#d8d1b3}

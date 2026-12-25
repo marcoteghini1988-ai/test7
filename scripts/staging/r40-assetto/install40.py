@@ -100,16 +100,31 @@ for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js','Kit44Trays.j
 # behavior changes for any caller not opting in.
 p=root.parent/'Fleet3DModelSlot.jsx';s=p.read_text()
 s=one(s,"detail=false,alive=true})","detail=false,alive=true,staticPreview=false,fitPreview=false,pauseMotion=false})")
-s=one(s,"const ref=useRef(null),api=useRef(null),[ready,setReady]=useState(false);","const ref=useRef(null),api=useRef(null),[ready,setReady]=useState(false),pauseMotionRef=useRef(false);pauseMotionRef.current=pauseMotion;")
+s=one(s,"[failed,setFailed]=useState(false);","[failed,setFailed]=useState(false),pauseMotionRef=useRef(false);pauseMotionRef.current=pauseMotion;")
 s=one(s,"if(!el)return;const entry=registerFleet3DSlot(el,{","if(!el)return;let renderedSize='';const paused=(staticPreview||fitPreview)?()=>{const size=el.clientWidth+'x'+el.clientHeight+'@'+(window.devicePixelRatio||1);const same=renderedSize===size;renderedSize=size;return same&&(staticPreview||pauseMotionRef.current)}:undefined;const entry=registerFleet3DSlot(el,{")
 s=one(s,"fusionPartner,detail,onReady","fusionPartner,detail,staticPreview,fitPreview,paused,onReady")
-s=one(s,"fusionPartner,detail,alive]);","fusionPartner,detail,alive,staticPreview,fitPreview]);")
+s=one(s,"fusionPartner,detail,canRender]);","fusionPartner,detail,canRender,staticPreview,fitPreview]);")
 p.write_text(s)
 p=root.parent/'fleet3dSharedRenderer.js';s=p.read_text()
 s=one(s,"detail=false,onReady,onError,paused}","detail=false,onReady,onError,paused,staticPreview=false,fitPreview=false}")
 s=one(s,"reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches","reduced:staticPreview||window.matchMedia('(prefers-reduced-motion: reduce)').matches")
-# Fit just the suitcase opt-in model preview to exact projected bounds.
 s=one(s,"size,center,radius,pitchAngle,span:size.y","size,center,radius,pitchAngle,fitPreview,span:size.y")
-s=one(s,'s.camera.right=span*ar/2;s.camera.updateProjectionMatrix();','s.camera.right=span*ar/2;\n   if(s.fitPreview){\n    s.camera.updateMatrixWorld(true);\n    const projected=new THREE.Box3(),corner=new THREE.Vector3(),min=s.bounds.min,max=s.bounds.max;\n    // s.bounds was computed at carrier height 0, before its final grounded/hover offset.\n    for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])\n     projected.expandByPoint(corner.set(x,y+s.carrier.position.y,z).applyMatrix4(s.camera.matrixWorldInverse));\n    const fitSize=projected.getSize(new THREE.Vector3()),fitCenter=projected.getCenter(new THREE.Vector3());\n    // Generous enough for silhouettes and shadows, without changing proportions.\n    const fitSpan=Math.max(fitSize.y,fitSize.x/ar)*1.12;\n    if(Number.isFinite(fitSpan)&&fitSpan>0){\n     s.camera.left=fitCenter.x-fitSpan*ar/2;s.camera.right=fitCenter.x+fitSpan*ar/2;\n     s.camera.bottom=fitCenter.y-fitSpan*.52;s.camera.top=fitCenter.y+fitSpan*.48;\n    }\n   }\n   s.camera.updateProjectionMatrix();')
+# Fit only the opt-in microscopically framed suitcase/physical workshop. Never
+# alter the authoritative 3eba floor framing for the ordinary Hangar or board.
+s=one(s,"   // Orthographic y is screen-relative.", """   if(s.fitPreview){
+    const projected=new THREE.Box3(),corner=new THREE.Vector3(),min=s.bounds.min,max=s.bounds.max;
+    for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])
+     projected.expandByPoint(corner.set(x,y+s.carrier.position.y,z).applyMatrix4(s.camera.matrixWorldInverse));
+    const fitSize=projected.getSize(new THREE.Vector3()),fitCenter=projected.getCenter(new THREE.Vector3());
+    const fitSpan=Math.max(fitSize.y,fitSize.x/ar)*1.12;
+    if(Number.isFinite(fitSpan)&&fitSpan>0){
+     span=fitSpan;
+     s.camera.left=fitCenter.x-fitSpan*ar/2;s.camera.right=fitCenter.x+fitSpan*ar/2;
+     s.camera.bottom=fitCenter.y-fitSpan*.52;s.camera.top=fitCenter.y+fitSpan*.48;
+     s.camera.updateProjectionMatrix();s.camera.updateMatrixWorld(true);
+    }
+   }
+   // Orthographic y is screen-relative.""")
+s=one(s,"if(s.detail){const target=-.82","if(s.detail&&!s.fitPreview){const target=-.82")
 p.write_text(s)
 print('R40: physical mother/support carousel, touch drop, draft repair choices, three native repair bays')
