@@ -98,7 +98,8 @@ self.addEventListener('fetch',event=>{
    sw.addEventListener('controllerchange',check);
    check();
   });
-  location.replace('./gioco.html'+location.search+location.hash);
+  const entry = new URLSearchParams(location.search).has('demoValigia') ? './valigia3d/index.html' : './gioco.html';
+  location.replace(entry+location.search+location.hash);
  }catch{status.textContent='Non riesco ad avviare il collaudo. Ricarica la pagina o prova un altro browser.';}
  })();</script></body></html>`;
  await writeFile(join(root,'index.html'),boot);
