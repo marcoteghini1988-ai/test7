@@ -414,7 +414,7 @@ export function gallery(canvas,ring,initial,fail,present){
    const box=new T.Box3().setFromObject(model,true),sz=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
    const k=(ring?4.25:4)/(['E01','E02'].includes(id)?sz.x:Math.max(sz.x,sz.y,sz.z));
    model.scale.multiplyScalar(k);model.position.set(-center.x*k,(.88)-box.min.y*k,z-center.z*k);
-   if(id==='E02'||id==='N00'){
+   if(['E02','N00','L-GRAVITY'].includes(id)){
     // Rotate the true model about its own centre rather than moving the whole hall.
     const pivot=new T.Group();pivot.position.set(0,.88-box.min.y*k,z);
     model.position.set(-center.x*k,0,-center.z*k);pivot.add(model);unit.bay.add(pivot);pivot.userData.ram=id==='N00';unit.model=pivot;
@@ -468,7 +468,7 @@ export function gallery(canvas,ring,initial,fail,present){
    if(active&&st.motherPlaced)machine(unit,st);
    if(!active&&unit.model){unit.bay.remove(unit.model);dispose(unit.model,unit.model.userData.ram);unit.model=null;}
    if(unit.model){unit.model.visible=st.motherPlaced;
-    if(['E02','N00'].includes(st.guardian.motherId)){
+    if(['E02','N00','L-GRAVITY'].includes(st.guardian.motherId)){
      const inspecting=current.zoom>0&&Math.abs(((i-position)%10+15)%10-5)<.1;
      unit.model.rotation.y=inspecting?(current.modelSpin||0):0;
      if(inspecting)canvas.dataset.motherSpin=String(unit.model.rotation.y);else delete canvas.dataset.motherSpin;

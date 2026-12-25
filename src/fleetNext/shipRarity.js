@@ -1,5 +1,5 @@
 import {isTrailforge} from '../overhaul/starterMotherData.js';
-import {isEventHorizon} from './officialMotherIds.js';
+import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {campaignEncounterMotherById} from '../overhaul/campaignEncounterMothers.js';
 // Progressione ufficiale: nessun livello numerico per le carte navicella.
 // I vecchi livelli restano SOLO una proiezione tecnica per il motore legacy.
@@ -27,7 +27,7 @@ export function nativeMotherRarity(shipId){
  return ({S:'Comune',N:'Comune',C:'Comune',R:'Rara',E:'Epica',L:'Leggendaria'})[shipId[0]]||null;
 }
 // Only fully prepared Guardian editions get a new collectible minimum. Boss rarity remains native.
-export const collectibleMotherMinimumRarity=id=>['R01','E01','E02'].includes(id)?'Comune':nativeMotherRarity(id);
+export const collectibleMotherMinimumRarity=id=>(['R01','E01','E02'].includes(id)||EVENT_HORIZON.releaseReady&&isEventHorizon(id))?'Comune':nativeMotherRarity(id);
 export const nativeSupportRarity=definition=>definition?.rarita||null;
 export function rarityUnlockedAtSector(sector){
  const n=Number.isInteger(sector)?Math.max(1,Math.min(120,sector)):1;
@@ -48,7 +48,7 @@ export function rarityEvolutionCost(kind,rarity){
 // significa tutta la potenzialità del modello, anche per Voltillery.
 export function combatLevelForRarity(shipId,rarity){
  if(isTrailforge(shipId))return rarity==='Comune'?1:null;
- if(isEventHorizon(shipId))return rarity==='Leggendaria'?1:null;
+ if(isEventHorizon(shipId))return (EVENT_HORIZON.releaseReady?isShipRarity(rarity):rarity==='Leggendaria')?1:null;
  const encounter=campaignEncounterMotherById(shipId);if(encounter)return rarity===encounter.rarity?1:null;
  if(/^S0[123]$/.test(shipId))return rarity==='Comune'?1:null;
  const max=shipMaxLevel(shipId);

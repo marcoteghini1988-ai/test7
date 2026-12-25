@@ -42,6 +42,7 @@ export const motherBaselinePotential=profile=>
 export function scaledMotherStats(shipId,rarityIndex){
  if(isTrailforge(shipId)){const p=APPROVED_STARTER_MOTHER.balanceCandidate;return rarityIndex===0?Object.freeze({...p,defensePower:Math.round(p.defensePercent/8)}):null;}
  if(isStarterMotherId(shipId))return starterMotherStats(shipId,rarityIndex);
+ if(isEventHorizon(shipId)&&EVENT_HORIZON.releaseReady)return EVENT_HORIZON.rarityStats[rarityIndex]||null;
  if(isEventHorizon(shipId)&&rarityIndex!==3)return null;
  const p=isEventHorizon(shipId)?EVENT_HORIZON.balanceCandidate:LEGENDARY_MOTHER_PROFILES[shipId],scale=MOTHER_RARITY_SCALING[rarityIndex];
  if(!p||!scale)return null;

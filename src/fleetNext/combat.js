@@ -500,14 +500,14 @@ export function createFleetNextBattle({
     side.newGeneratorCombat=true;
     const candidate=b.strategicNoDeterioration?
      STRATEGIC_NO_DRAIN_BALANCE:PACING_BALANCE_CANDIDATE;
-    const starterPrintedHp=b.strategicNoDeterioration&&(isTrailforge(mother.id)||STARTER_MOTHER_BY_ID[mother.id]||campaignEncounterMotherById(mother.id));
+    const starterPrintedHp=b.strategicNoDeterioration&&(isTrailforge(mother.id)||isEventHorizon(mother.id)&&EVENT_HORIZON.releaseReady||STARTER_MOTHER_BY_ID[mother.id]||campaignEncounterMotherById(mother.id));
     const hp=Math.max(1,Math.round(stats.maxHp*(starterPrintedHp?1:candidate.motherHpMultiplier[rarity])));
     mother.hp=hp;mother.maxHp=hp;
     side.weaponBalanceFactor=candidate.weaponNominalMultiplier[rarity];
     side.componentDeteriorationFraction=b.strategicNoDeterioration?0:
      candidate.deteriorationFractionPerSecond[rarity];
     if(b.strategicNoDeterioration){
-     side.motherGeneratorDamageFactor=candidate.generatorDamageMultiplier[rarity];
+     side.motherGeneratorDamageFactor=isEventHorizon(mother.id)&&EVENT_HORIZON.releaseReady?1:candidate.generatorDamageMultiplier[rarity];
      initializeStrategicComponentTimers(side);
     }else initializeComponentTimers(side,rarity);
    }

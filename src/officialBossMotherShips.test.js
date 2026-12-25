@@ -126,8 +126,10 @@ test('Approved ten-Guardian settlement: true victory grants one Mother, not Supp
  assert.deepEqual(approvedGuardianUnlockedSupportModels(readShipCollection(storage)),['C01']);
  assert.equal((await claimApprovedGuardianVictory(result,stars,storage)).granted,false);
  assert.equal(readShipCollection(storage).cards.filter(c=>c.shipId===guard.motherId).length,1);
- const pending=APPROVED_TEN_GUARDIAN_ROSTER.at(-1);
- assert.equal((await claimApprovedGuardianVictory({mode:'campaign',encounterId:pending.bossEncounterId,motherId:pending.motherId,winner:'A'},Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===10).map(e=>[e.id,3])),storage)).granted,false);
+ const gravity=APPROVED_TEN_GUARDIAN_ROSTER.at(-1);
+ assert.equal(gravity.designPending,false);
+ assert.equal((await claimApprovedGuardianVictory({mode:'campaign',encounterId:gravity.bossEncounterId,motherId:gravity.motherId,winner:'A'},Object.fromEntries(APPROVED_TEN_CAMPAIGN_ENCOUNTERS.filter(e=>e.order===10).map(e=>[e.id,3])),storage)).granted,true);
+ assert.equal(readShipCollection(storage).cards.find(c=>c.shipId===gravity.motherId)?.rarita,'Comune');
 });
 
 test('Approved ten-Guardian settlement: persist single-match three-star pre-boss entitlement',async()=>{

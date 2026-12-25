@@ -1,3 +1,4 @@
+import {eventHorizonMachineFields} from './eventHorizonFaces.js';
 import {combatLevelForRarity,motherCombatStatsForRarity} from './fleetNext/shipRarity.js';
 import {activeFleetElements} from './fleetNext/elementalAffinities.js';
 import cardTextEn from './fleetNext/cardTexts.en.json' with {type:'json'};
@@ -178,6 +179,7 @@ const cardTexts=Object.freeze({
 export function motherMachineCardFields(shipId,rarita,locale='en'){
  const model=motherMachineModel(shipId,rarita);
  if(!model)return null;
+ if(shipId==="L-GRAVITY")return eventHorizonMachineFields(rarita,locale);
  const catalog=cardTexts[shipId];
  const t=Object.hasOwn(catalog,locale)?catalog[locale]:catalog.en;
  const baseStats=motherCombatStatsForRarity(rarita,shipId);

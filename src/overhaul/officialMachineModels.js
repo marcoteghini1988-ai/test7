@@ -1,8 +1,9 @@
 // Canonical, previously authored battle-model files from the official V8
 // recovery. The newest 8 redesigned Mother card editions are deliberately
 // excluded until their corresponding new 3D models are approved.
+import {EVENT_HORIZON} from '../fleetNext/officialMotherIds.js';
 const rarities=['Comune','Rara','Epica','Leggendaria'];
-const motherNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,R01:0,R02:1,R04:1,E01:0,E02:0,L01:3,L03:3});
+const motherNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,R01:0,R02:1,R04:1,E01:0,E02:0,L01:3,L03:3,...(EVENT_HORIZON.releaseReady?{"L-GRAVITY":0}:{})});
 const supportNative=Object.freeze({N00:0,C01:0,C02:0,C03:0,C04:0,R01:1,R02:1,E01:2,E03:2,L01:3,L02:3,L03:3,L04:3});
 export const MOTHER_REDESIGNS_PENDING=Object.freeze(['L04']);
 export const OFFICIAL_MOTHER_MODEL_KEYS=Object.freeze(Object.entries(motherNative).flatMap(([id,start])=>rarities.slice(start).map(r=>`${id}-${r}`)));
@@ -13,6 +14,7 @@ export function hasOfficialMachineModel(kind,id,rarity){return (kind==='mother'?
 const isEvolution=(kind,id,rarity)=>kind==='mother'&&id==='C01'&&['Rara','Epica','Leggendaria'].includes(rarity);
 export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
  if(!hasOfficialMachineModel(kind,id,rarity))return null;
+ if(kind==='mother'&&id==='L-GRAVITY')return root(import.meta.env?.VITE_ASSET_ROOT||assetRoot)+'/event-horizon-approved/L-GRAVITY-'+rarity+'.glb';
  if(kind==='mother'&&id==='N00')return root(import.meta.env?.VITE_ASSET_ROOT||assetRoot)+'/voltillery-ram/N00-'+rarity+'.glb';
  if(kind==='mother'&&id==='E02'){
   const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
@@ -51,7 +53,7 @@ export function guardianEchoModelPath(id,assetRoot='/assets'){
 }
 export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
  'mother-art-compact/manifest.json','support-art-compact/manifest.json',
- ...OFFICIAL_MOTHER_MODEL_KEYS.map(k=>{const i=k.indexOf('-');return officialMachineModelPath('mother',k.slice(0,i),k.slice(i+1)).split('/world2475/assets/').at(-1)}),
+ ...OFFICIAL_MOTHER_MODEL_KEYS.map(k=>{const i=k.lastIndexOf('-');return officialMachineModelPath('mother',k.slice(0,i),k.slice(i+1)).split('/world2475/assets/').at(-1)}),
  ...OFFICIAL_SUPPORT_MODEL_KEYS.map(k=>'support-art-compact/'+k+'.glb'),
  ...GUARDIAN_ECHO_MODEL_IDS.map(id=>guardianEchoModelPath(id).split('/world2475/assets/').at(-1))
 ])]);
@@ -96,5 +98,5 @@ export function prepareMachineSurface(group,url){
 
 // A Guardian echo is an independent consumer of the original Legendary sculpture.
 export function streamedMachineFile(file,light){
- return light && (/^voltillery-ram\/N00-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
+ return light && (/^event-horizon-approved\/L-GRAVITY-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^voltillery-ram\/N00-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
 }

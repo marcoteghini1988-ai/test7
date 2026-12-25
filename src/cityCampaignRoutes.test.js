@@ -43,15 +43,15 @@ test('main city order skips reserved legacy content while leaving IDs and saves 
  assert.deepEqual([1,2,3,6,7,11,14,17,19].map(nextLegacyCityPlanet),[2,3,6,7,11,14,17,19,null]);
  assert.equal(nextLegacyCityPlanet(8),null);
 });
-test('Gravity uses its nine official native encounters; unreleased boss stays held even after nine wins',async()=>{
+test('Gravity uses its nine official native encounters; Event Horizon opens after nine wins',async()=>{
  const {gravityCityProgress,resolveGravityCityBattle,readLegacyCityHistory}=await import('./cityCampaignRoutes.js');
  const fromSave=readLegacyCityHistory({getItem:key=>({'eclissi_max_planet':'19','eclissi_unlocked_levels':'{"19":11}'})[key]});
  const all=Object.fromEntries(CITY_CAMPAIGN_ROUTES.gravita.encounters.map(e=>[e.approvedId,1]));
  assert.equal(resolveGravityCityBattle(1,{maxPlanet:19,unlockedLevels:{19:10}},{}),null);
  assert.equal(resolveGravityCityBattle(1,fromSave,{}),'TEN-GRAVITY-01');
  const progress=gravityCityProgress(fromSave,{approvedEncounterBestStars:all});
- assert.equal(progress.won.length,9);assert.equal(progress.bossPending,true);
- assert.equal(resolveGravityCityBattle('boss',fromSave,{approvedEncounterBestStars:all}),null);
+ assert.equal(progress.won.length,9);assert.equal(progress.bossPending,false);assert.equal(progress.bossAvailable,true);
+ assert.equal(resolveGravityCityBattle('boss',fromSave,{approvedEncounterBestStars:all}),'TEN-BOSS-GRAVITY');
 });
 
 test('a save parked on a reserved planet continues at the next matching city without earning new stars',()=>{

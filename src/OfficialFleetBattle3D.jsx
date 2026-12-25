@@ -224,7 +224,8 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const nebulaWear=nefelarcaWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
  const windWear=vortiluceWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
  const ramWear=mother.id==='N00'?corvoWear('mother','C03',modelRarity,mother.hp,mother.maxHp):null;
- const wear=ramWear??solarWear??glassWear??ravenWear??falconWear??nebulaWear??windWear;
+ const gravityWear=mother.id==="L-GRAVITY"?corvoWear("mother","C03",modelRarity,mother.hp,mother.maxHp):null;
+ const wear=gravityWear??ramWear??solarWear??glassWear??ravenWear??falconWear??nebulaWear??windWear;
  const voltilleryView=voltilleryBattleView(mother.id,modelRarity,side);
  const authoredMother=hasOfficialMachineModel('mother',mother.id,modelRarity);
  const berths=maglioPresentationBerths(unit,chosenCards,ply,weaponShots,resolvedUnit);
@@ -234,7 +235,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
   {unit.escorts?.map(e=>(e.supportSkillIds||[e.supportSkillId]).includes("last-shield")&&<LastGuardBurst key={e.id} slot={e.slot} healed={e.lastGuardHealed}/>)}
   {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
-   data-lince-wear={solarWear??undefined} data-vespa-wear={glassWear??undefined} data-corvo-wear={ravenWear??undefined} data-falco-wear={falconWear??undefined} data-nefelarca-wear={nebulaWear??undefined} data-vortiluce-wear={windWear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView} data-ram-wear={ramWear??undefined}
+   data-lince-wear={solarWear??undefined} data-vespa-wear={glassWear??undefined} data-corvo-wear={ravenWear??undefined} data-falco-wear={falconWear??undefined} data-nefelarca-wear={nebulaWear??undefined} data-vortiluce-wear={windWear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView} data-ram-wear={ramWear??undefined} data-gravity-wear={gravityWear??undefined}
    data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
    style={{'--hull-wear':wear??undefined,opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
