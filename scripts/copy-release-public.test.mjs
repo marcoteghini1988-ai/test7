@@ -39,6 +39,8 @@ test('release preserves normal public assets and only the fixed Helios subscene'
   'assets/authored-npc-mothers/concepts/NPC-01-04.webp':'approved front',
   'assets/authored-npc-mothers/concepts/NPC-01-04-rear.webp':'approved rear',
   'assets/authored-npc-mothers/models/manifest.json':'legacy model catalog',
+  'assets/fusion-pair-sprites/C01-N00/front.webp':'fusion front',
+  'assets/fusion-pair-sprites/C01-N00/rear.webp':'fusion rear',
   'assets/strategy-cards/strategy-01.jpg':'original pinned strategy art',
  })){
   const file=join(src,rel);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);
@@ -87,6 +89,7 @@ test('release preserves normal public assets and only the fixed Helios subscene'
   assert.deepEqual(await readFile(join(out,rel)),await readFile(join(src,rel)));
   await assert.rejects(readFile(join(lightOut,rel)),{code:'ENOENT'});
  }
+ for(const side of ['front','rear']){const rel='assets/fusion-pair-sprites/C01-N00/'+side+'.webp';assert.deepEqual(await readFile(join(out,rel)),await readFile(join(src,rel)));await assert.rejects(readFile(join(lightOut,rel)),{code:'ENOENT'});}
  const npcManifest='assets/authored-npc-mothers/models/manifest.json';
  assert.deepEqual(await readFile(join(lightOut,npcManifest)),await readFile(join(src,npcManifest)));
  const fronts='assets/fleet-weapon-fronts/full-bleed';

@@ -32,6 +32,9 @@ import {nativeMotherRarity,rarityUnlockedAtSector,rarityIndex,
 import {officialSpecialArtPath} from './officialSpecialCardArt.js';
 import {escortArtwork,fusedEscortArtwork} from './fleetBattleModels.js';
 import {escortSprite25D,prebossSprite25D} from './fleet25dPresentation.js';
+import {fusionSprite25D} from './fusionSpritePresentation.js';
+import {machineVisualMobility,machineWearRatio,machineWearStage} from './machineGroundPresentation.js';
+import {motherMachineBattleArt,motherPresentationRarity} from './motherMachineArt.js';
 import {maglioArtwork,maglioPresentationBerths} from './maglioBattleVisuals.js';
 import {hologramDisplayEscorts} from './fleetNext/nextHolographicWeapons.js';
 import {cardTextName,cardTextDescription,cardTextRemainingEnergy,localizedCardText} from './cardTextPresentation.js';
@@ -68,7 +71,7 @@ const Slots=extract('./OfficialFleetBattle3D.jsx','OriginalSpecialSlots',{
 const Fighter=extract('./OfficialFleetBattle3D.jsx','OriginalFleetFighter',{
  useMemo:fn=>fn(),newVessel,projectFleetDefense,projectMachineBerths,
  fleetImpactVisual:()=>null,ShipPhysicalVitals:()=>null,MountedWeapons:()=>null,ShipFlightSurface:()=>null,
- Fleet3DModelSlot:()=>null,FleetSprite25D:()=>null,escortSprite25D,prebossSprite25D,LastGuardBurst:()=>null,RegenerationPulse:()=>null,CounterIceSlot:()=>null,EarthSlotCrust:()=>null,
+ Fleet3DModelSlot:()=>null,FleetSprite25D:()=>null,FusionSprite25D:()=>null,escortSprite25D,prebossSprite25D,fusionSprite25D,machineVisualMobility,machineWearRatio,machineWearStage,motherMachineBattleArt,motherPresentationRarity,LastGuardBurst:()=>null,RegenerationPulse:()=>null,CounterIceSlot:()=>null,EarthSlotCrust:()=>null,
  campaignEncounterMotherById,hasOfficialMachineModel,hiddenMother,nativeMotherRarity,escortRarity,livingSkillSupports,
  FLEET_PHYSICAL_VITALS,PHYSICAL_LABELS:Labels,PHYSICAL_SHORT_LABELS:Shorts,
  ASSET_ROOT:'/assets',HP_SYNC_RULESET,describeEscortEffect,liveModules,pct:(n,d)=>Math.round(100*n/d),

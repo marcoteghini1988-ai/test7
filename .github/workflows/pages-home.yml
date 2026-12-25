@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref=='refs/heads/main'&&github.repository=='marcoteghini1988-ai/test7'&&
       (github.event_name=='workflow_dispatch'||
+      (github.event.before=='651924dda21f7a7c89bab02fbf7c14c36b6aa4e2'&&github.event.head_commit.message=='Integra 55 Fusioni e appoggi ombre usura macchine [pages-fusioni-ombre-usura]')||
       (github.event.before=='d6ca8bc2988b7d7cacbd70d5cdbdafb3c59ab1ff'&&github.event.head_commit.message=='Integra Supporti e Madri pre-boss in 2,5D [pages-supporti-madri-25d]')||
       (github.event.before=='19654c14e341855871a117ee50f0019b96072888'&&github.event.head_commit.message=='Integra Supporti e Madri pre-boss in 2,5D [pages-supporti-madri-25d]')||
       (github.event.before=='92faaf28cc6edb2536450ff87526d44e11e89d04'&&github.event.head_commit.message=='Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]')||
@@ -173,6 +174,9 @@ jobs:
       - name: Verifica le 58 macchine in 2,5D e la carta Scudo Nebuloso
         if: github.event.head_commit.message == 'Integra Supporti e Madri pre-boss in 2,5D [pages-supporti-madri-25d]'
         run: node --test src/fleet25dPresentation.test.js scripts/copy-release-public.test.mjs
+      - name: Verifica le 55 Fusioni e appoggi ombre usura macchine
+        if: github.event.head_commit.message == 'Integra 55 Fusioni e appoggi ombre usura macchine [pages-fusioni-ombre-usura]'
+        run: node --test src/fusionSpritePresentation.test.js src/fleet25dPresentation.test.js scripts/copy-release-public.test.mjs src/fleetNext/immediateActions.test.js src/officialLiveFusion.test.js src/machineGroundPresentation.test.js src/fleet3dFacing.test.js src/linceWear.test.js src/vespaWear.test.js src/corvoWear.test.js
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - name: Verifica Home e Fusioni prima del collaudo Acqua
@@ -1328,7 +1332,7 @@ jobs:
           fi
           node scripts/verify-pages-home.mjs
       - name: Verifica il peso del sito prima della pubblicazione delle 111
-        if: github.event.head_commit.message == 'Integra Supporti e Madri pre-boss in 2,5D [pages-supporti-madri-25d]' || github.event.head_commit.message == 'Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]' || github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]' || github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]' || github.event.head_commit.message == 'Pubblica Nefelarca TO3D e ricompensa Comune [pages-nefelarca-e01]' || github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]' || github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]' || github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
+        if: github.event.head_commit.message == 'Integra 55 Fusioni e appoggi ombre usura macchine [pages-fusioni-ombre-usura]' || github.event.head_commit.message == 'Integra Supporti e Madri pre-boss in 2,5D [pages-supporti-madri-25d]' || github.event.head_commit.message == 'Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]' || github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]' || github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]' || github.event.head_commit.message == 'Pubblica Nefelarca TO3D e ricompensa Comune [pages-nefelarca-e01]' || github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]' || github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]' || github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
         run: |
           bytes=$(find dist-release -type f -printf '%s\n' | awk '{sum+=$1} END {printf "%.0f\n", sum}')
           echo "Peso del sito: $bytes byte"
