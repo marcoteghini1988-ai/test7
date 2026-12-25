@@ -16,7 +16,7 @@ export function kit40MachineArt(kind,c){
  return kind==='mother'?(motherMachineBattleArt(c.shipId,c.rarita,'enemy',ASSET_ROOT)||motherMachineCardAsset(c.shipId,c.rarita,ASSET_ROOT)):supportDefinition(c.supportId)?.visual?.replace(/^\/assets/,ASSET_ROOT)||'';
 }
 export const kit40Name=(kind,c)=>!c?'—':kind==='mother'?(getShipDefinition(c.shipId)?.nome||c.shipId):(supportDefinition(c.supportId)?.name||c.supportId);
-export function Kit40Art({kind,unit,className='',native=true,staticPreview=false}){const art=kit40MachineArt(kind,unit);const id=kind==='mother'?unit?.shipId:supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel(kind,id,unit.rarita))return <Fleet3DModelSlot kind={kind} id={id} rarity={unit.rarita} side="enemy" detail fitPreview staticPreview={staticPreview} art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
+export function Kit40Art({kind,unit,className='',native=true,staticPreview=false,pauseMotion=false}){const art=kit40MachineArt(kind,unit);const id=kind==='mother'?unit?.shipId:supportDefinition(unit?.supportId)?.shipModelId;if(native&&id&&hasOfficialMachineModel(kind,id,unit.rarita))return <Fleet3DModelSlot kind={kind} id={id} rarity={unit.rarita} side="enemy" detail fitPreview staticPreview={staticPreview} pauseMotion={pauseMotion} art={art} name={kit40Name(kind,unit)}/>;return art?<img draggable={false} src={art} alt="" className={className} onError={e=>{const fallback=kind==='mother'&&motherMachineCardAsset(unit.shipId,unit.rarita,ASSET_ROOT);if(fallback&&e.currentTarget.src!==fallback)e.currentTarget.src=fallback;else e.currentTarget.hidden=true}}/>:null;}
 function RepairEmblem(){
  const id=React.useId().replace(/:/g,'');
  const metal='kit40-metal-'+id,glass='kit40-glass-'+id;
@@ -32,7 +32,7 @@ function RepairEmblem(){
  </svg>;
 }
 const duration=ms=>{const s=Math.ceil(Math.max(0,ms)/1000);return s>=60?Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s':s+' s'};
-export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,busy}){
+export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,busy,freeze=false}){
  const supports=readSupportCollection();
  const catalog=kind==='mother'?ships.cards:supports.owned;
  const slotCount=kind==='mother'?3:2,unlocked=kind==='mother'?view.motherSlots:view.supportBays;
@@ -150,7 +150,7 @@ export function Kit40Machines({kind,view,inventory,ships,ids,equip,onChanged,bus
    <div className="kit40-machine-picture" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onContextMenu={e=>e.preventDefault()}
     data-damaged={condition.damaged} data-job={!!condition.job} data-lifted={!!drag} data-swiping={!!swipe} tabIndex={0} role="group" aria-label={currentTitle+' · '+(idx+1)+' di '+catalog.length+' · Scorri a destra o sinistra, tieni premuto e trascina nello slot'} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
     {current?<div className="kit40-slide-track" data-settling={!!swipe?.settling} style={{transform:'translateX('+(swipe?.dx||0)+'px)'}}>
-      <div className="kit40-slide-current"><Kit40Art kind={kind} unit={current}/></div>
+      <div className="kit40-slide-current"><Kit40Art kind={kind} unit={current} pauseMotion={freeze||!!swipe||!!drag}/></div>
       {adjacent&&<div className="kit40-slide-neighbor" style={{left:swipe.direction*100+'%'}}><Kit40Art kind={kind} unit={adjacent} staticPreview/></div>}
      </div>:<span>Nessuna macchina</span>}
     {condition.damaged&&<span className="kit40-status">Guasta</span>}{condition.job&&<span className="kit40-status">⏳ {duration(condition.remainingMs)}</span>}

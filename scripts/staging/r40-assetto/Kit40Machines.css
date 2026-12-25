@@ -172,3 +172,87 @@
 .kit44-case .kit37-centrals>button span{font-size:clamp(8px,2.34cqw,14px);line-height:1}
 .kit44-case .kit37-centrals>button small{font-size:clamp(7.5px,1.98cqw,11px);line-height:1.04;letter-spacing:-.025em}
 .kit44-case .kit37-centrals>button{padding:0 2px!important}
+/* R46: rigid hinged cassettes. Separate faces are joined with real CSS 3D
+   rotations. The original art is the visible front surface, not the tray body. */
+.kit44-case{--tray-depth:clamp(7px,2.1cqw,14px)}
+.kit44-mother-tray,.kit44-cardtray{filter:none;transform-style:preserve-3d;will-change:transform}
+.kit44-mother-tray{transform-origin:50% 14.7%;transform:perspective(1350px) rotateX(calc(-101deg * var(--upper-lift)));transition:transform 420ms cubic-bezier(.2,.72,.24,1)}
+.kit44-cardtray{transform-origin:50% 50%;transform:perspective(1350px) rotateX(calc(-100deg * var(--lower-lift)));transition:transform 420ms cubic-bezier(.2,.72,.24,1)}
+.kit44-upper-skin,.kit44-lower-skin{backface-visibility:hidden;transform:translateZ(1px);filter:none}
+.kit44-mother-tray .kit40-machine-area,.kit44-cardtray>button{backface-visibility:hidden;transform-style:preserve-3d}
+.kit46-rig{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.kit46-rig-upper{--tray-top:14.8%;--tray-bottom:49.5%;--tray-left:12%;--tray-right:12%;--tray-length:34.7%;--tray-width:76%}
+.kit46-rig-lower{--tray-top:50.5%;--tray-bottom:86.8%;--tray-left:7%;--tray-right:7%;--tray-length:36.3%;--tray-width:86%}
+/* Actual machined underside. It faces the player only past the right angle. */
+.kit46-underplate{position:absolute;left:var(--tray-left);right:var(--tray-right);top:var(--tray-top);height:var(--tray-length);
+ transform:translateZ(calc(-1 * var(--tray-depth))) rotateY(180deg);backface-visibility:hidden;
+ border:clamp(2px,.7cqw,4px) solid #9a7956;border-radius:clamp(7px,2.3cqw,14px);
+ background:repeating-linear-gradient(45deg,#16191c25 0 2px,#7d72671a 2px 3px),radial-gradient(ellipse at 38% 8%,#7a7468 0%,#3e3b35 33%,#292825 75%,#1a1b1b);
+ box-shadow:inset 0 0 0 2px #30271f,inset 0 0 0 5px #b58c5b88,inset 0 0 12px 8px #000b,0 2px 7px #000a;
+}
+.kit46-underplate:before,.kit46-underplate:after{content:"";position:absolute;left:12%;right:12%;height:10%;top:23%;
+ border-radius:3px;background:linear-gradient(#b3aa96,#6e6759 24%,#302e2a 52%,#5f5545 75%,#272420);
+ box-shadow:0 2px 5px #000b,inset 0 1px #e7c68880;}
+.kit46-underplate:after{top:68%}
+.kit46-underplate i{position:absolute;width:3.3%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#edcb89,#987445 46%,#4a3726 63%,#151514 70%);box-shadow:0 1px 2px #000}
+.kit46-underplate i:nth-child(1){left:7%;top:8%}.kit46-underplate i:nth-child(2){right:7%;top:8%}.kit46-underplate i:nth-child(3){left:7%;bottom:8%}.kit46-underplate i:nth-child(4){right:7%;bottom:8%}
+/* The front edge is a perpendicular face, not a 2D stripe laid over art. */
+.kit46-apron,.kit46-back-edge{position:absolute;left:var(--tray-left);width:var(--tray-width);top:var(--tray-bottom);height:var(--tray-depth);transform-origin:50% 0;transform:rotateX(-90deg);
+ background:linear-gradient(#d2af77 0%,#8c6b47 12%,#38352e 25%,#252723 66%,#6a5741 83%,#b38d58 100%);
+ border:1px solid #705134;box-shadow:inset 0 1px #f0c992,0 2px 4px #000a;
+}
+.kit46-apron b{position:absolute;top:15%;width:7%;height:75%;border-radius:1px;border:1px solid #8a643e;background:linear-gradient(90deg,#6e4d31,#d8b27b 35%,#9f754a 70%,#4b3829);box-shadow:0 1px 3px #000}
+.kit46-apron b:first-child{left:12%}.kit46-apron b:last-child{right:12%}
+.kit46-back-edge{top:var(--tray-top);transform:rotateX(-90deg);background:linear-gradient(#ad865b,#554a3a 25%,#272822 80%,#916b45)}
+.kit46-side{position:absolute;top:var(--tray-top);height:var(--tray-length);width:var(--tray-depth);transform-origin:0 50%;background:linear-gradient(90deg,#ac8757,#3d3932 30%,#222420 72%,#806747);border:1px solid #705134}
+.kit46-side-left{left:var(--tray-left);transform:rotateY(90deg)}
+.kit46-side-right{left:calc(100% - var(--tray-right));transform:rotateY(90deg)}
+/* A visible mounting saddle at the rim supports a hinged U pull-loop. The
+   handle anchor travels with the real geometry and carries its hit target. */
+.kit46-grip-anchor{position:absolute;left:50%;top:var(--tray-bottom);height:2%;width:22%;transform:translate(-50%,-50%) translateZ(2px);pointer-events:none}
+.kit46-grip-anchor i{position:absolute;top:0;width:17%;height:100%;border-radius:3px;background:linear-gradient(#f4d396,#977149 45%,#4d3728 75%,#b28b56);box-shadow:0 1px 2px #000b}
+.kit46-grip-anchor i:first-child{left:0}.kit46-grip-anchor i:last-child{right:0}
+/* The underlying cassette is physically recessed, with rails and shadows
+   visible only when the covering tray lifts. */
+.kit46-recess{position:absolute;pointer-events:none;z-index:2;border:clamp(3px,.9cqw,6px) solid #423a31;border-top-color:#171713;border-bottom-color:#b09770;box-shadow:inset 0 6px 12px 3px #0009,0 -1px 0 #c6a57555;border-radius:clamp(7px,2cqw,14px);opacity:0}
+.kit46-recess-upper{top:15.5%;left:13%;right:13%;height:32.7%;opacity:var(--upper-lift)}
+.kit46-recess-lower{top:51%;left:8.5%;right:8.5%;height:35.8%;opacity:var(--lower-lift)}
+.kit46-recess i{position:absolute;top:4%;bottom:4%;width:2.5%;border-radius:2px;background:linear-gradient(90deg,#241c16,#bc9c6e 45%,#735636 65%,#211b16);box-shadow:0 0 3px #000}
+.kit46-recess i:first-child{left:-1%}.kit46-recess i:last-child{right:-1%}
+/* Large physical pull loops are recognizable at phone scale. A gap below
+   the curved grip and two brass feet communicate that the tray is liftable. */
+.kit44-grip{width:26%;height:8.4%;transition:none;z-index:26}
+.kit44-grip span.kit46-loop{display:block;position:relative;width:76%;height:54%;min-height:17px;border-radius:9px 9px 5px 5px;border:0;background:none;box-shadow:none;filter:drop-shadow(0 3px 2px #000b);pointer-events:none}
+.kit46-loop:before{content:"";position:absolute;left:6%;right:6%;top:0;height:68%;border:clamp(3px,1.05cqw,7px) solid #c8a477;border-bottom:0;border-radius:12px 12px 2px 2px;box-shadow:inset 0 1px 0 #fff0c1a0,0 -1px 0 #583b29,0 1px 1px #291b10;background:linear-gradient(transparent,#0007)}
+.kit46-loop:after{content:"";position:absolute;left:19%;right:19%;top:0;height:clamp(5px,1.6cqw,10px);border-radius:5px;border:1px solid #806346;background:repeating-linear-gradient(90deg,#486e65 0 3px,#31534a 3px 4px),linear-gradient(#89a895,#20453e);box-shadow:inset 0 1px #c4e0bb,0 1px 1px #2b2118}
+.kit46-loop i{position:absolute;bottom:0;width:16%;height:45%;border:1px solid #8b6943;border-radius:3px;background:linear-gradient(#e9c78c,#9c7549 39%,#49382a 70%,#c39b60);box-shadow:0 2px 2px #0009}
+.kit46-loop i:first-child{left:0}.kit46-loop i:last-child{right:0}
+.kit46-loop b{position:absolute;left:50%;top:37%;width:12%;height:20%;transform:translateX(-50%) rotate(45deg);border-top:1px solid #f4d193;border-left:1px solid #f4d193;filter:drop-shadow(0 1px #29211c)}
+.kit44-grip[data-open=true] .kit46-loop b{transform:translateX(-50%) rotate(225deg)}
+/* Lid grip is on the outside casing edge, spatially separate from trays. */
+.kit44-grip-lid{left:20%;top:4.7%;width:19%;height:7%}
+.kit44-grip-lid .kit46-loop{width:80%;height:45%;min-height:14px}
+.kit44-grip-lid .kit46-loop b{transform:translateX(-50%) rotate(225deg)}
+.kit44-case[data-upper=open] .kit44-grip-upper{z-index:27}
+.kit44-case[data-lower=open] .kit44-grip-lower{z-index:27}
+@media(prefers-reduced-motion:reduce){.kit44-mother-tray,.kit44-cardtray{transition:none!important}}
+/* Fit more real storage into the handset. On narrow phones the case is a
+   taller physical format, while the Fold retains its wide original format.
+   Every machine is independently rendered into its unchanged-proportion
+   native camera; only the case and its compartments get extra space. */
+.kit37-assembly:has(.kit44-case){
+ width:min(calc(100vw + 4px),calc((100dvh - 99px)*.784),682px);
+ aspect-ratio:564/719;margin-top:clamp(22px,3.8vh,38px);
+}
+@media(max-width:500px){
+ .kit37-assembly:has(.kit44-case){width:min(calc(100vw + 4px),calc((100dvh - 96px)*.70),682px);aspect-ratio:7/10;margin-top:clamp(22px,3.8vh,34px)}
+ .kit44-case{aspect-ratio:7/10}
+}
+/* Raise the front edge toward the player (positive depth) rather than folding
+   it away behind its own compartment. Objects sit above the printed plate. */
+.kit44-mother-tray{transform:perspective(1350px) rotateX(calc(101deg * var(--upper-lift)))}
+.kit44-cardtray{transform:perspective(1350px) rotateX(calc(100deg * var(--lower-lift)))}
+.kit44-mother-tray>.kit40-machine-area{transform:translateZ(3px)}
+.kit44-cardtray>button{transform:translateZ(3px)!important}
+/* The lid has its own exterior down-pull, above both cassette loops. */
+.kit44-grip-lid{z-index:29;top:3.6%}

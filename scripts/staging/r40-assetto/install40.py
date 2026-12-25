@@ -8,20 +8,20 @@ def one(s,a,b):
  assert s.count(a)==1,(a[:120],s.count(a))
  return s.replace(a,b,1)
 p=root/'Kit37.jsx';s=p.read_text()
-s="import {Kit40Machines} from './Kit40Machines.jsx';\nimport {Kit44Trays,Kit44TrayContext,Kit44CloseContext} from './Kit44Trays.jsx';\n"+s
+s="import {Kit40Machines} from './Kit40Machines.jsx';\nimport {Kit44Trays,Kit44TrayContext,Kit44CloseContext,Kit46Rig} from './Kit44Trays.jsx';\n"+s
 s=one(s,"repairCap,closeLabel}){","repairCap,closeLabel,equip,busy}){")
 s=one(s,"const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');","const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');const trays=React.useContext(Kit44TrayContext);")
 a=s.index('  <button type="button" className="kit37-machine kit37-main-machine"')
 b=s.index('  {[0,1,2].map(slot=>',a)
 s=s[:a]+'''  <div className="kit44-upper-region">
-  {(trays.upper>0||trays.settling==='upper')&&<div className="kit44-support-tray" inert={trays.upper!==1||!!trays.dragging||!!trays.settling}><Kit40Machines key="support" kind="support" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/></div>}
+  {(trays.upper>0||trays.settling==='upper')&&<div className="kit44-support-tray" inert={trays.upper!==1||!!trays.dragging||!!trays.settling}><Kit40Machines key="support" kind="support" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy} freeze={!!trays.dragging||!!trays.settling||trays.closing}/></div>}
   <div className="kit44-mother-tray" inert={trays.upper!==0||!!trays.dragging||!!trays.settling}>
-   <div className="kit44-upper-skin" aria-hidden="true"/>
-   {(trays.upper<1||trays.settling==='upper')&&<Kit40Machines key="mother" kind="mother" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/>}
+   <Kit46Rig kind="upper"/><div className="kit44-upper-skin" aria-hidden="true"/>
+   {(trays.upper<1||trays.settling==='upper')&&<Kit40Machines key="mother" kind="mother" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy} freeze={!!trays.dragging||!!trays.settling||trays.closing}/>}
   </div>
   </div>
   <div className="kit37-assetto kit44-cardtray" inert={trays.lower!==0||!!trays.dragging||!!trays.settling}>
-   <div className="kit44-lower-skin" aria-hidden="true"/>
+   <Kit46Rig kind="lower"/><div className="kit44-lower-skin" aria-hidden="true"/>
 '''+s[b:]
 s=one(s,"  {notice&&<p className=\"kit37-notice\"","  </div>\n  {notice&&<p className=\"kit37-notice\"")
 a=s.index('export function Kit37Case(');b=s.index('export function Kit37Overlay(',a)
@@ -99,8 +99,9 @@ for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js','Kit44Trays.j
 # The large selected machine retains its native animation. No global scene
 # behavior changes for any caller not opting in.
 p=root.parent/'Fleet3DModelSlot.jsx';s=p.read_text()
-s=one(s,"detail=false,alive=true})","detail=false,alive=true,staticPreview=false,fitPreview=false})")
-s=one(s,"if(!el)return;const entry=registerFleet3DSlot(el,{","if(!el)return;let renderedSize='';const paused=staticPreview?()=>{const size=el.clientWidth+'x'+el.clientHeight+'@'+(window.devicePixelRatio||1);if(renderedSize===size)return true;renderedSize=size;return false}:undefined;const entry=registerFleet3DSlot(el,{")
+s=one(s,"detail=false,alive=true})","detail=false,alive=true,staticPreview=false,fitPreview=false,pauseMotion=false})")
+s=one(s,"const ref=useRef(null),api=useRef(null),[ready,setReady]=useState(false);","const ref=useRef(null),api=useRef(null),[ready,setReady]=useState(false),pauseMotionRef=useRef(false);pauseMotionRef.current=pauseMotion;")
+s=one(s,"if(!el)return;const entry=registerFleet3DSlot(el,{","if(!el)return;let renderedSize='';const paused=(staticPreview||fitPreview)?()=>{const size=el.clientWidth+'x'+el.clientHeight+'@'+(window.devicePixelRatio||1);const same=renderedSize===size;renderedSize=size;return same&&(staticPreview||pauseMotionRef.current)}:undefined;const entry=registerFleet3DSlot(el,{")
 s=one(s,"fusionPartner,detail,onReady","fusionPartner,detail,staticPreview,fitPreview,paused,onReady")
 s=one(s,"fusionPartner,detail,alive]);","fusionPartner,detail,alive,staticPreview,fitPreview]);")
 p.write_text(s)
