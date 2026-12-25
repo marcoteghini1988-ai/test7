@@ -1,0 +1,29 @@
+/* Native Hangar-like technicians layered behind the working machines.
+ * The room art and physical upgrade wall retain their original ordering. */
+#inside .bay-cell[data-element]{isolation:isolate}
+#inside .bay-cell[data-element] .bay-hauler{isolation:auto!important}
+#inside .bay-cell[data-element] :is(.vt-off-worker,.luce-operatore-officina,.metallo-corona-tecnico,.elemental-workshop-worker,.r7-local-workshop){display:none!important}
+#inside .bay-cell[data-element]>.workshop-room{z-index:0}
+#inside .bay-cell[data-element]>.r55-workshop-technician{
+ position:absolute;z-index:1;left:21%;top:58%;height:clamp(70px,var(--tech-height,13.5%),152px);width:auto;aspect-ratio:3/4;
+ transform:translate(-50%,-90.0924%);pointer-events:none;will-change:top,left;visibility:hidden;
+}
+#inside .bay-cell[data-element]>.r55-workshop-technician[data-ready=true]{visibility:visible}
+#inside .r55-workshop-technician::before{
+ content:"";position:absolute;top:90.0924%;left:29%;width:42%;height:3.3%;
+ transform:translateY(-42%);border-radius:50%;background:#130e0b9a;filter:blur(1px);
+}
+#inside .r55-workshop-technician canvas{
+ display:block;position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 1px #0e0a0680);
+}
+#inside .r55-workshop-technician[data-city=ombra] canvas{filter:brightness(.77) saturate(.86) drop-shadow(0 1px 1px #0e0a0680)}
+#inside .r55-workshop-technician[data-city=luce] canvas{filter:sepia(.14) brightness(1.05) drop-shadow(0 1px 1px #0e0a0680)}
+#inside .r55-workshop-technician[data-city=fuoco] canvas{filter:sepia(.16) brightness(.93) drop-shadow(0 1px 1px #0e0a0680)}
+#inside .r55-workshop-technician[data-city=ghiaccio] canvas{filter:saturate(.90) brightness(.97) drop-shadow(0 1px 1px #0e0a0680)}
+#inside .r55-workshop-guide{position:absolute;inset:7% 25% 7%;width:50%;border:0;background:transparent;padding:0;pointer-events:auto;touch-action:pan-y pinch-zoom}
+#inside .r55-workshop-guide:disabled{pointer-events:none}
+#inside .bay-cell[data-element] .bay-hauler>.fulmine-hall,
+#inside .bay-cell[data-element] .bay-hauler>.fulmine-back,
+#inside .bay-cell[data-element] .bay-hauler>.physical-shadow{z-index:2!important}
+#inside .bay-cell[data-element] .bay-machine{z-index:3!important}
+#inside .bay-cell[data-element] .bay-hauler>.fulmine-near{z-index:4!important}
