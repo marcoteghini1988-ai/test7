@@ -1,0 +1,76 @@
+/* Inventory: a second physical case, reskinning nothing in Assetto. */
+.kit37-assembly:has(.inv53-case){width:min(calc(100vw - 10px),calc((100dvh - 94px)*.784),620px);aspect-ratio:564/719;margin-top:clamp(20px,4vh,36px)}
+.inv53-case{--inv-brass:#e3ba82;--inv-dark:#181f1c;--inv-lid:0;isolation:isolate}
+.inv53-case .kit37-lid{transform-origin:50% 49%}
+.inv53-case[style*="--inv-lid: 0."] .kit37-lid,.inv53-case[style*="--inv-lid: 1"] .kit37-lid{transform:perspective(1000px) rotateX(calc(-86deg * var(--inv-lid)));animation:none!important}
+.inv53-case .inv53-title{position:absolute;z-index:3;top:3.3%;left:55.6%;width:17.2%;height:4%;display:grid;place-items:center;pointer-events:none;color:#d9ba84;font-weight:700;font-size:clamp(8px,2.1cqw,14px);letter-spacing:.03em;text-shadow:0 1px 2px #000}
+.inv53-case .inv53-resources-view{z-index:2;pointer-events:none}
+.inv53-case .kit37-resources{pointer-events:none}
+.inv53-case .kit37-resources button,.inv53-case .kit37-drawer{pointer-events:auto}
+.inv53-case .kit37-resources .kit37-general{left:16.5%;width:67%;top:16.1%;height:16.4%;gap:3.1%}
+.inv53-case .kit37-resources .kit37-general>button{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:clamp(10px,2.65cqw,16px);min-height:0;line-height:1.04;padding:2px!important;text-align:center;background:none!important;border:none!important;box-shadow:none!important}
+.inv53-case .kit37-general>button svg{width:37%;max-height:43%}
+.inv53-case .kit37-resources .kit37-general>button b,.inv53-case .kit37-resources .kit37-general>button strong{color:#ffe0a2;font-size:1.1em;font-variant-numeric:tabular-nums}
+.inv53-case .kit37-centrals{left:13%;width:74%;top:50.3%;height:34%;gap:2.05% 5.3%}
+.inv53-case .kit37-resources .kit37-centrals>button{background:none!important;border:0!important;box-shadow:none!important;font-size:clamp(8.5px,2.35cqw,15px);line-height:1;gap:2px;justify-content:center;padding:0 2px!important}
+.inv53-case .kit37-centrals>button span{color:#30261d;text-shadow:0 1px #fff3bdaf;}
+.inv53-case .kit37-centrals>button small{color:#ffebbe;text-shadow:0 1px #000;font-size:.81em}
+.inv53-handle{position:absolute;z-index:40;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;outline-offset:3px;transform:translate(-50%,-50%);pointer-events:auto}
+.inv53-handle:active{cursor:grabbing}
+.inv53-handle-lid{top:5%;left:36%;width:21%;height:8%}
+.inv53-handle .kit46-loop{display:block;position:relative;width:72%;height:45%;min-height:14px;filter:drop-shadow(0 3px 2px #000b);pointer-events:none}
+.inv53-handle .kit46-loop b{transform:translateX(-50%) rotate(225deg)}
+.inv53-case:has(.kit37-drawer) .inv53-handle-lid{visibility:hidden}
+.inv53-case .kit37-drawer{z-index:45}
+.inv53-object-pocket .inv53-pocket-coffer{position:relative;display:block;width:52%;height:43%;transform:perspective(160px) rotateX(10deg);border:2px solid #c09664;border-radius:4px 4px 7px 7px;background:linear-gradient(150deg,#577e6b,#2e5649 40%,#142e28 65%);box-shadow:0 5px 0 #292b23,0 6px 0 #b0875c,0 8px 8px #000b,inset 0 1px #dfcaa8;pointer-events:none}
+.inv53-pocket-coffer:before{content:"";position:absolute;top:38%;left:0;right:0;height:4px;background:linear-gradient(#e7c894,#775530,#d3aa70)}
+.inv53-pocket-coffer i,.inv53-pocket-coffer em{position:absolute;bottom:-2px;left:8%;width:12%;height:49%;background:linear-gradient(#f6d69d,#806443);border:1px solid #59462d;border-radius:2px}
+.inv53-pocket-coffer em{left:auto;right:8%}
+.inv53-pocket-coffer b{position:absolute;left:50%;top:34%;width:23%;aspect-ratio:1;transform:translateX(-50%) rotate(45deg);border:1px solid #ffdc92;background:linear-gradient(145deg,#daf0bc,#68a476 45%,#29493b 70%);box-shadow:0 2px #0005}
+.inv53-objects-view{z-index:4;pointer-events:none!important}
+.inv53-objects-view[data-open=false]{display:none}
+.inv53-object-tray{--tray-angle:calc(10deg * var(--inv-slide));position:absolute;z-index:6;left:11%;right:11%;top:13%;bottom:11%;pointer-events:auto;transform-origin:50% 100%;transform:perspective(1200px) rotateX(var(--tray-angle)) translateY(calc(10% * var(--inv-slide)));animation:inv53-unseat 340ms cubic-bezier(.15,.55,.18,1) both;isolation:isolate;display:flex;flex-direction:column}
+@keyframes inv53-unseat{from{transform:perspective(1100px) translateY(-18%) rotateX(65deg) scale(.66);opacity:0}to{opacity:1}}
+.inv53-tray-rim{position:absolute;z-index:-1;inset:-1.6%;border-radius:8px;border:clamp(3px,1.1cqw,7px) solid #ba925c;background:linear-gradient(125deg,#2c342e 0%,#111b18 60%,#29332d 100%);box-shadow:0 0 0 1px #27221b,inset 0 0 0 2px #eee0b84c,0 5px 0 #6a533b,0 9px 0 #2c2823,0 10px 0 #bd9561,0 16px 18px #000b}
+.inv53-tray-face{position:absolute;z-index:-2;bottom:-3.2%;left:-1.6%;right:-1.6%;height:5%;background:repeating-linear-gradient(90deg,transparent 0 21%,#816541 21.3% 22%,transparent 22.2% 25%),linear-gradient(#e0bc87,#403020 40%,#5f4935 75%,#9c815b);border:1px solid #30251d;border-radius:0 0 8px 8px}
+.inv53-tray-content{height:100%;padding:1.5% 2.5% 4%;display:flex;flex-direction:column;gap:2%;overflow:hidden}
+.inv53-tray-title{height:5%;flex:none;display:grid;place-items:center;background:linear-gradient(#bb9868,#775938);color:#fff3c9;border:1px solid #e8c995;border-radius:4px;box-shadow:0 2px 3px #0009;text-shadow:0 1px #382815;font-size:clamp(9px,2.55cqw,15px);font-weight:bold;letter-spacing:.09em}
+.inv53-rack{min-height:0;flex:1;display:flex;flex-direction:column;gap:3px;padding:2%;border:1px solid #806c4f;border-radius:6px;background:radial-gradient(ellipse at 48% 16%,#303b34,#19201d 48%,#101613 100%);box-shadow:inset 0 2px 8px #000a,inset 0 -1px 1px #d8b27b73}
+.inv53-rack h3{display:flex;justify-content:space-between;align-items:center;gap:3px;min-height:1em;font-size:clamp(10px,2.6cqw,16px);margin:0;color:#ead6a9;line-height:1.1}
+.inv53-rack h3 b{color:#f4c77e;font-variant-numeric:tabular-nums}
+.inv53-grid{min-height:0;flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4% 2.5%}
+.inv53-peg{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:0;min-width:0;background:radial-gradient(ellipse at 50% 30%,#222c27,#101915 60%,#08110e);border:1px solid #76674b;border-radius:5px;padding:1px!important;color:#e3d3ae;box-shadow:inset 0 2px 3px #000,inset 0 -1px #c5a57364;outline-offset:1px;cursor:pointer}
+.inv53-peg[data-acquired=false]{background:radial-gradient(ellipse at 45% 45%,#27302a,#111915 70%);border-color:#525748;color:#a6a18b}
+.inv53-peg small{min-width:100%;line-height:1;font-size:clamp(7px,2cqw,11px);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.inv53-art{display:grid;place-items:center;flex:1;min-height:0;max-height:75%;width:100%;color:var(--inv-element);filter:drop-shadow(0 2px 2px #000)}
+.inv53-art img{height:100%;width:100%;min-height:0;object-fit:contain;object-position:center}
+.inv53-art i{font-style:normal;font-size:clamp(14px,5.1cqw,28px)}
+.inv53-art[data-filled=false]{filter:grayscale(.95);opacity:.21}
+.inv53-peg[data-used=true] .inv53-art{opacity:.47;filter:grayscale(.6)}
+.inv53-used,.inv53-clue{position:absolute;right:1px;top:0;line-height:1;color:#e7c58c;font-size:clamp(8px,2.4cqw,14px);text-shadow:0 1px 2px #000}
+.inv53-ringline{display:flex;justify-content:space-between;gap:2px;white-space:nowrap;color:#cbb995;font-size:clamp(7px,1.98cqw,11px);line-height:1.06;font-variant-numeric:tabular-nums}
+.inv53-puzzles{flex:.65}
+.inv53-diary{padding:1px 3px;border:1px solid #bd9a65;background:linear-gradient(#bb9660,#6c4e31);color:#fff0c1;border-radius:3px;font:700 clamp(8px,1.9cqw,11px)/1.1 Georgia,serif;text-shadow:0 1px #352617}
+.inv53-scrolls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;flex:1;min-height:0}
+.inv53-scroll-slot{display:flex;flex-direction:column;min-width:0;min-height:0;align-items:center;justify-content:space-between;background:#111917;border:1px solid #857352;border-radius:4px;box-shadow:inset 0 2px 5px #000b;color:#f5e1b5;padding:2px!important;text-align:center;font:700 clamp(7px,1.95cqw,12px)/1.05 Georgia,serif;gap:1px}
+.inv53-scroll-slot span:not(.inv53-paper){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.inv53-paper{width:74%;flex:1;min-height:14px;max-height:60px;background:linear-gradient(90deg,#997246,#e6ce93 12%,#f3d9a1 48%,#ad854f 89%,#6e5635);border:1.5px solid #c0a76e;border-radius:4px;box-shadow:0 2px 3px #0009;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:1px;padding:8%}
+.inv53-paper i{min-width:0;min-height:0;background:#977f5570;box-shadow:inset 0 1px 1px #6b522ca0;border-radius:1px}
+.inv53-paper i[data-found=true]{background:#76532c}
+.inv53-handle-objects{left:50%;top:103.5%;width:23%;height:6%}
+.inv53-object-tray:has(.inv53-detail) .inv53-handle-objects{visibility:hidden}
+.inv53-detail{z-index:46;inset:2%!important}
+.inv53-detail .kit37-drawer-scroll{font-size:clamp(12px,3cqw,17px)}
+.inv53-object-detail{display:flex;flex-direction:column;align-items:center;gap:5%;text-align:center;min-height:90%;justify-content:center}
+.inv53-object-detail .inv53-art{width:65%;min-height:80px;max-height:160px;aspect-ratio:1}
+.inv53-object-detail .inv53-art img{height:100%;max-height:160px;object-fit:contain}
+.inv53-object-detail .inv53-art i{font-size:clamp(30px,15cqw,70px)}
+.inv53-map-cells{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:5px;max-width:260px;margin:auto;padding:12px;background:linear-gradient(#f3d49a,#c3a56e);border:2px solid #8a653d;border-radius:7px;box-shadow:inset 0 0 10px #68472e9d}
+.inv53-map-cells span{display:grid;aspect-ratio:1.1;place-items:center;background:#967b5650;border:1px dashed #7b6546;color:#745936}
+.inv53-map-cells span[data-found=true]{background:#906236;color:#fff4d2}
+.kit37-overlay[data-phase=closing] .inv53-handle{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.inv53-object-tray{animation:none!important}}
+.inv53-object-tray[data-shutting=true]{animation:inv53-reseat 250ms ease-in both;pointer-events:none}
+@keyframes inv53-reseat{to{transform:perspective(1100px) translateY(-18%) rotateX(65deg) scale(.66);opacity:0}}
+/* Opening the nested drawer must not replay the case's initial fade. */
+.kit37-overlay[data-phase=opening][data-active=true] .inv53-objects-view{animation:none!important;opacity:1}
