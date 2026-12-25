@@ -1,0 +1,53 @@
+/* R59: actual portrait storage wells authored directly into the hard-shell case.
+   Four right-side wells are sized for a rectangular card deck, two in each tray.
+   Coordinates measured on the 1111 x 1415 asset; no fake borders on selections. */
+.kit59-case{aspect-ratio:1111/1415}
+.kit59-case .kit56-deck-slot.kit37-deck-slot-0{left:70.25%;top:16.55%;width:13.05%;height:11.35%}
+.kit59-case .kit56-deck-slot.kit37-deck-slot-1{left:71.45%;top:30.55%;width:13.9%;height:12.45%}
+.kit59-case .kit56-deck-slot.kit37-deck-slot-2{left:71.65%;top:54.30%;width:14.6%;height:11.80%}
+.kit59-case .kit56-collection{left:73.15%;top:68.10%;width:15.65%;height:12.40%}
+/* Keep face rectangles at their 2:3 ratio: a physical stack with visible
+   card edges, not an icon squeezed into a square frame. */
+.kit59-case .kit56-deck-slot .kit37-card-stack,.kit59-case .kit56-collection .kit37-card-stack{
+ width:auto!important;height:77%!important;max-width:79%!important;aspect-ratio:2/3;min-height:0;
+ object-fit:contain;transform:none!important;margin:1px 2px 3px 0!important;display:block;
+ border:1px solid #b2a18385;border-radius:2px;
+ box-shadow:1px 1px #b19d77,2px 2px #4e4231,3px 3px #8f8065,4px 4px #382e20,5px 5px 4px #000b!important;
+}
+.kit59-case .kit56-collection .kit37-card-stack{height:84%!important}
+.kit59-case .kit56-deck-slot small{
+ font:700 clamp(7px,2.1cqw,12px)/1 Georgia,serif;color:#d9e7cd;white-space:nowrap;margin-top:1px;
+}
+.kit59-case .kit56-deck-slot[aria-pressed=true] .kit37-card-stack{filter:drop-shadow(0 0 4px #7ce9c7aa)}
+/* All engraving is centered on the actual upper machined bevel of each
+   compartment, with one readable brass-inscribed label and no extra plates. */
+.kit59-case .kit40-slot>span:not(.fleet3d-model-slot),
+.kit59-case .kit56-pocket-engraving,
+.kit59-case .kit59-repair-pocket .kit56-pocket-engraving{
+ left:50%;top:calc(-1 * clamp(6px,1.58cqw,10px));transform:translateX(-50%);
+ color:#cbb183;font:900 clamp(7px,2.08cqw,12px)/1 Georgia,serif;letter-spacing:.045em;
+ text-transform:uppercase;text-shadow:0 -1px 0 #21160b,0 1px 0 #624d34;white-space:nowrap;
+}
+.kit59-case .kit56-deck-slot .kit56-pocket-engraving,.kit59-case .kit56-collection .kit56-pocket-engraving{
+ top:calc(-1 * clamp(7px,1.72cqw,11px));
+}
+.kit59-case .kit40-slot[data-current=true]:not([data-drop=true]):not([data-damaged=true]){
+ border:0!important;box-shadow:none!important;background:transparent!important;
+}
+/* Real shared repair token uses the spare third support well, bottom-left. */
+.kit59-case .kit59-repair-pocket{
+ left:11.8%;top:72.4%;width:15.7%;height:7.6%;gap:3%;
+}
+.kit59-case .kit59-repair-pocket svg{height:56%;max-height:58%;width:auto;max-width:62%}
+.kit59-case .kit59-repair-pocket b{font-size:clamp(11px,3cqw,18px)}
+/* Repair is an external command of the currently focused machine, just like
+   Info. It must not consume any of the four physical deck wells. */
+.kit59-case .kit40-side-actions .kit40-repair-action{
+ position:absolute;left:67.2%;top:calc(-1 * clamp(39px,6.8cqw,49px));
+ transform:translateX(-50%);width:clamp(104px,27cqw,165px);height:clamp(33px,6cqw,42px);min-height:0;
+ font:700 clamp(10px,2.8cqw,15px)/1 Georgia,serif!important;white-space:nowrap;padding:1px 4px!important;z-index:28;
+}
+.kit59-case .kit40-machine-area:has(.kit40-repair-action) .kit40-info-top{left:32.7%}
+.kit59-case .kit56-machines[data-focused=false] .kit40-repair-action{visibility:hidden!important;pointer-events:none!important}
+.kit59-case .kit56-machines[data-focused=false] .kit40-info-top{visibility:hidden!important;pointer-events:none!important}
+.kit59-case:has(.kit37-drawer) .kit40-repair-action,.kit59-case[data-lid-moving=true] .kit40-repair-action{visibility:hidden!important;pointer-events:none!important}
