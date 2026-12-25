@@ -1,0 +1,86 @@
+/* R60: a rigid, two-sided lid rotating about the machined central hinges.
+   Remains attached to the lower shell all the way to the final latch. */
+.kit60-case{--kit60-angle:0deg;--kit60-thick:clamp(10px,4cqw,26px)}
+.kit60-shell{position:absolute;left:0;top:0;width:100%;height:49%;z-index:5;pointer-events:none;transform-origin:50% 100%;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--kit60-angle))}
+.kit60-shell .kit37-lid{height:204.082%;bottom:auto;transform:none!important;animation:none!important;backface-visibility:hidden;clip-path:inset(0 0 50.99% 0)}
+.kit60-shell .kit60-back{position:absolute;inset:5% 4% 0;backface-visibility:hidden;transform:rotateX(180deg) translateZ(var(--kit60-thick));border-radius:8% 8% 4% 4%;background-image:var(--kit60-back);background-repeat:no-repeat;background-size:100% 145%;background-position:center top;clip-path:polygon(5% 0,95% 0,100% 13%,100% 87%,95% 100%,5% 100%,0 87%,0 13%);filter:drop-shadow(0 2px 3px #000b)}
+/* Actual extruded front and left/right walls, not a flat image at ninety degrees. */
+.kit60-shell .kit60-edge{position:absolute;display:block;background:linear-gradient(180deg,#f4c38b 0%,#8f6847 11%,#362c27 20%,#292a29 47%,#44423b 72%,#9f7750 88%,#d1a26d 100%);box-shadow:inset 0 0 0 1px #463324;pointer-events:none}
+.kit60-shell .kit60-edge-front{width:82%;height:var(--kit60-thick);left:9%;top:5%;transform-origin:50% 0;transform:rotateX(-90deg);border-radius:3px}
+.kit60-shell .kit60-edge-left,.kit60-shell .kit60-edge-right{height:85%;width:var(--kit60-thick);top:9%;border-radius:3px}
+.kit60-shell .kit60-edge-left{left:8%;transform-origin:0 50%;transform:rotateY(90deg)}
+.kit60-shell .kit60-edge-right{right:8%;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.kit60-case .kit56-mothers{transform:perspective(1000px) rotateX(var(--kit60-angle))!important;transform-origin:50% 49%;backface-visibility:hidden;animation:none!important}
+.kit60-case .kit37-view{z-index:7;animation:none!important;opacity:1!important}
+.kit60-case .kit37-base{animation:none!important;opacity:1!important}
+.kit60-case[data-lid-moving=true] .kit56-mothers{z-index:5}
+.kit60-case[data-lid-moving=true] .kit60-shell{z-index:10}
+.kit60-case[data-lid-moving=true] .kit40-info-top,.kit60-case[data-lid-moving=true] .kit40-repair-action{visibility:hidden!important}
+.kit60-case[data-lid-moving=true] .kit60-shell .kit37-lid{opacity:1}
+/* Minimal engraved labels: numeric slots, pictograms and no duplicate status words. */
+.kit60-case .kit56-case-mark{display:none!important}
+.kit60-case .kit56-tray-title{font:700 clamp(7px,1.8cqw,11px)/1 system-ui,sans-serif;letter-spacing:.18em;color:#9e8b6a;text-shadow:0 -1px 0 #16110c,0 1px 0 #d9bf913d}
+.kit60-case .kit40-slot>span:not(.fleet3d-model-slot),.kit60-case .kit56-pocket-engraving{
+ font:700 clamp(8px,2.4cqw,13px)/1 system-ui,sans-serif!important;letter-spacing:0!important;color:#b29c75!important;text-shadow:0 -1px 0 #18110b,0 1px 0 #ebbf773a!important
+}
+.kit60-case .kit56-deck-slot small{display:none}
+.kit60-case .kit56-deck-slot[aria-pressed=true]::after{content:'';position:absolute;bottom:2%;left:44%;width:12%;height:3%;border-radius:10px;background:#67d3b6;box-shadow:0 0 6px #73ffd4}
+.kit60-case .kit56-deck-slot[data-locked=true]::after{content:'🔒';position:absolute;bottom:2%;font-size:clamp(8px,2.6cqw,14px)}
+.kit60-case .kit56-pocket-engraving svg{width:clamp(11px,3.8cqw,23px);height:clamp(9px,2.8cqw,18px);fill:none;stroke:currentColor;stroke-width:1.75;vertical-align:middle}
+.kit60-case .kit40-slot>span:not(.fleet3d-model-slot){top:calc(-1 * clamp(6px,1.6cqw,10px))}
+.kit60-case .kit56-deck-slot .kit56-pocket-engraving,.kit60-case .kit56-collection .kit56-pocket-engraving{top:calc(-1 * clamp(8px,2.1cqw,13px))}
+.kit60-case .kit59-repair-pocket .kit56-pocket-engraving{display:none}
+.kit60-case .kit56-deck-slot .kit37-card-stack{height:81%!important}
+/* The visible grip is an existing real handle. A gentle settle on the hinges
+   and then the whole assembled case travels back to the HUD as one object. */
+.kit37-overlay:has(.kit60-case) .kit37-closed{display:none!important}
+.kit37-overlay:has(.kit60-case)[data-phase=opening] .kit37-open{animation:kit60-open 680ms ease-out both}
+.kit37-overlay:has(.kit60-case)[data-phase=closing] .kit37-open{animation:kit60-return 1120ms cubic-bezier(.42,0,.62,1) both;transform-origin:50% 71%}
+.kit37-overlay:has(.kit60-case)[data-phase=closing] .kit37-dimmer{animation:kit37-dim-in 1120ms ease-in reverse both}
+@keyframes kit60-open{from{opacity:0;transform:translate(var(--kit37-dx),var(--kit37-dy)) scale(var(--kit37-scale))}to{opacity:1;transform:none}}
+@keyframes kit60-return{0%,62%{transform:none;opacity:1}65%{transform:translateY(2px);opacity:1}70%{transform:none;opacity:1}100%{transform:translate(var(--kit37-dx),calc(var(--kit37-dy) - 21%)) scale(var(--kit37-scale));opacity:.95}}
+.kit60-case[data-dragging=lid] .kit60-shell,.kit60-case[data-dragging=lid] .kit56-mothers{transition:none!important}
+.kit60-case:not([data-dragging=lid]) .kit60-shell,.kit60-case:not([data-dragging=lid]) .kit56-mothers{transition:transform 680ms cubic-bezier(.22,.71,.3,1)!important}
+.kit60-case[data-lid-moving=true] .kit44-grip-lid{visibility:hidden}
+.kit60-case[data-dragging=lid] .kit44-grip-lid{visibility:visible}
+@media(prefers-reduced-motion:reduce){.kit60-case .kit60-shell,.kit60-case .kit56-mothers{transition:none!important}.kit37-overlay:has(.kit60-case) .kit37-open{animation:none!important}}
+.kit37-overlay[data-phase=closing] .kit60-case{--kit60-angle:-180deg!important}
+.kit37-overlay[data-phase=closing] .kit60-case .kit60-shell{z-index:10}
+.kit37-overlay[data-phase=closing] .kit60-case .kit40-info-top,.kit37-overlay[data-phase=closing] .kit60-case .kit40-repair-action{visibility:hidden!important}
+/* Front art below all upper models. Outer face and rim have their own
+   identical hinge transform, above lower contents only when rear is visible. */
+.kit60-case .kit60-shell,.kit60-case[data-lid-moving=true] .kit60-shell,.kit37-overlay[data-phase=closing] .kit60-case .kit60-shell{z-index:3}
+.kit60-case .kit60-shell.kit60-shell-back,.kit60-case[data-lid-moving=true] .kit60-shell.kit60-shell-back,.kit37-overlay[data-phase=closing] .kit60-case .kit60-shell.kit60-shell-back{z-index:12}
+.kit60-case .kit37-view,.kit60-case[data-lid-moving=true] .kit37-view{z-index:7}
+.kit60-case .kit56-mothers,.kit60-case[data-lid-moving=true] .kit56-mothers{z-index:8}
+.kit60-case .kit56-supports{z-index:6}
+.kit60-case .kit60-edge{visibility:hidden}
+.kit60-case[data-lid-moving=true] .kit60-edge,.kit37-overlay[data-phase=closing] .kit60-case .kit60-edge{visibility:visible}
+.kit60-case[data-lid-moving=true] .kit44-grip-lid .kit46-loop{opacity:0}
+.kit60-case .kit40-slot>span:not(.fleet3d-model-slot){pointer-events:none}
+@keyframes kit60-hinge-open{0%,20%{transform:perspective(1000px) rotateX(-180deg)}100%{transform:perspective(1000px) rotateX(0deg)}}
+.kit37-overlay[data-phase=opening][data-active=false] .kit60-shell,.kit37-overlay[data-phase=opening][data-active=false] .kit60-case .kit56-mothers{animation:kit60-hinge-open 680ms cubic-bezier(.18,.7,.25,1) both!important}
+@media(prefers-reduced-motion:reduce){.kit37-overlay[data-phase=opening][data-active=false] .kit60-shell,.kit37-overlay[data-phase=opening][data-active=false] .kit60-case .kit56-mothers{animation:none!important}}
+/* Calibrate the exterior to the lower shell: leave the metal handle exposed
+   and cover the support tray right up to the hinge line. */
+.kit60-case .kit60-shell,.kit60-case .kit56-mothers{--kit60-perspective:1800px}
+.kit60-shell{transform:perspective(var(--kit60-perspective)) rotateX(var(--kit60-angle))}
+.kit60-case .kit56-mothers{transform:perspective(var(--kit60-perspective)) rotateX(var(--kit60-angle))!important}
+.kit60-shell .kit60-back{inset:23% 4% -1%;background-size:100% 145%;background-color:#272725;box-shadow:inset 0 0 0 2px #a88762}
+.kit60-shell .kit60-edge-front{width:76%;left:12%;top:7%}
+.kit60-shell .kit60-edge-left,.kit60-shell .kit60-edge-right{height:80%}
+@keyframes kit60-hinge-open{0%,20%{transform:perspective(1800px) rotateX(-180deg)}100%{transform:perspective(1800px) rotateX(0deg)}}
+.kit60-shell .kit60-back{background-color:transparent;box-shadow:none;background-size:108% 145%;inset:23% 2% -2%}
+.kit60-shell .kit60-edge-front{width:77%;left:11.5%;top:10%}
+.kit60-shell .kit60-edge-left{left:10%}
+.kit60-shell .kit60-edge-right{right:10%}
+.kit60-plate{position:absolute;top:6%;height:9.5%;width:17%;display:grid;place-items:center;backface-visibility:hidden;color:#ac986f;filter:drop-shadow(0 -1px 0 #18140f) drop-shadow(0 1px 0 #e7c78744)}
+.kit60-plate svg{width:42%;height:76%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
+.kit60-plate-machines{left:28.2%}
+.kit60-plate-decks{left:56.2%;width:16%}
+/* The metal latch seats at the end; the thin side-wall projections are no
+   longer visible on the front apron once both halves are against each other. */
+@keyframes kit60-seat-edge{0%,94%{opacity:1}100%{opacity:0}}
+@keyframes kit60-cover-engraving{0%,77%{opacity:1}100%{opacity:0}}
+.kit37-overlay[data-phase=closing] .kit60-case .kit60-edge{animation:kit60-seat-edge 680ms ease-out both}
+.kit37-overlay[data-phase=closing] .kit60-case .kit56-title-supports{animation:kit60-cover-engraving 680ms ease-out both}
