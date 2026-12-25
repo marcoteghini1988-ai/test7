@@ -24,11 +24,13 @@ else:
 patch={}
 for p in paths:
     text=p.read_text()
-    old='d.x-e.clientX'
-    new='e.clientX-d.x'
-    a,b=text.count(old),text.count(new)
-    assert (a,b) in ((2,0),(0,2)), (str(p),a,b)
-    patch[p]=text.replace(old,new)
+    anchors=('dx=d.x-e.clientX,dy=', 'dx=d.x-e.clientX;')
+    for old in anchors:
+        new=old.replace('d.x-e.clientX','e.clientX-d.x')
+        a,b=text.count(old),text.count(new)
+        assert (a,b) in ((1,0),(0,1)), (str(p),old,a,b)
+        text=text.replace(old,new)
+    patch[p]=text
 for p,text in patch.items():
     p.write_text(text)
 print('R35 arena swipe direction: '+mode+', '+str(len(paths))+' renderer/controller file(s), both drag/release deltas aligned with ArrowRight/Left.')
