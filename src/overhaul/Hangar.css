@@ -132,3 +132,9 @@
 }
 @media(prefers-reduced-motion:reduce){.bay-track{transition:none}}
 
+/* The actual pedestal centre is 61% in every service lane. All sprite and
+   GLB renderers place the ground line at 91% of their own calibrated slot. */
+.machine-bay .bay-machine[data-machine-mobility]{transform:translate(-50%,-91%)}
+.machine-bay .bay-machine[data-machine-mobility]:before{display:none}
+.machine-bay .bay-machine[data-machine-mobility]:active .fleet3d-model-slot{translate:none}
+.bay-hauler:has(.bay-machine[data-machine-mobility]){filter:none}

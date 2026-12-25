@@ -52,3 +52,17 @@
  rotate:0;translate:0 0;
  filter:grayscale(var(--hull-wear)) brightness(calc(1 - .44 * var(--hull-wear))) contrast(calc(1 + .16 * var(--hull-wear))) !important;
 }
+/* The canvas now contains its one geometry-cast shadow. Its fallback carries
+   the same isolated alpha shadow without the outer generic floor effect. */
+:is(.official-mother,.live-escort):has(.fleet3d-model-slot)>.f3d-flight-ground{visibility:hidden!important}
+.es-math-scope .f3d-approved-layout :is(.official-mother,.live-escort):has(.fleet3d-model-slot)>.f3d-craft-hover{animation:none!important;transform:none!important}
+.es-math-scope .f3d-approved-layout .official-mother:has(.fleet3d-model-slot) .fleet3d-render-canvas{rotate:0!important;translate:0 0!important}
+.es-math-scope .f3d-approved-layout .official-mother:has(.fleet3d-model-slot) .fleet3d-model-slot--mother.fleet3d-model-slot--ready{transform:none!important}
+.fleet3d-model-slot .fleet25d-slot.fleet3d-model-fallback{position:absolute;inset:0;width:100%;height:100%;--machine-floor:87%}
+.fleet3d-model-slot--detail .fleet25d-slot.fleet3d-model-fallback{--machine-floor:91%}
+.live-escort:has(.fleet3d-model-slot .fleet25d-slot[data-machine-sprite="ready"]) .f3d-escort-hull{visibility:hidden!important}
+.es-math-scope .f3d-approved-layout .official-mother:has(.fleet3d-model-slot) .fleet3d-model-slot--mother .fleet25d-slot.fleet3d-model-fallback{inset:0;width:100%;height:100%}
+.es-math-scope .live-root .live-escort--lost:has(.fleet3d-model-slot){opacity:.85;filter:none}
+/* Preserve Voltillery's already approved material fade at the same HP ratio.
+   All visual motion on the floor stays disabled; only its material changes. */
+.es-math-scope .f3d-approved-layout .official-mother[data-ram-wear] .fleet3d-render-canvas{filter:grayscale(var(--hull-wear)) brightness(calc(1 - .44 * var(--hull-wear))) contrast(calc(1 + .16 * var(--hull-wear))) !important}

@@ -97,3 +97,9 @@
  .es-math-scope .f3d-approved-layout .f3d-reactor-plume {animation:none}
  .es-math-scope .f3d-approved-layout .f3d-reactor-flow {display:none}
 }
+/* Ground vehicles and destroyed hulls never use the generic bob/roll idle.
+   Explicit battle collision choreography continues to own impact motion. */
+.es-math-scope .f3d-approved-layout [data-machine-mobility="grounded"]:not([data-collision-motion])>.f3d-craft-hover,
+.es-math-scope .f3d-approved-layout [data-machine-wear="0"]:not([data-collision-motion])>.f3d-craft-hover{animation:none!important;transform:none!important}
+.es-math-scope .f3d-approved-layout [data-machine-mobility="grounded"] .f3d-flight-floor-shadow,
+.es-math-scope .f3d-approved-layout [data-machine-wear="0"] .f3d-flight-floor-shadow{animation:none!important;opacity:.72}

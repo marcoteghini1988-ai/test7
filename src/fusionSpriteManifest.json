@@ -1,0 +1,2477 @@
+[
+  {
+    "cardId": "fusion-pair-c01-c01",
+    "pairKey": "C01-C01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "04f5678f5b50736794e3d3056b2175593203493293f69934630796251cda960a",
+        "bytes": 628558,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          33,
+          726,
+          697
+        ],
+        "footprint": [
+          167,
+          608
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "b0226d0add12ec1116a74d534c5c345ca91d54aff9144ce24c1161d289a4a2d6",
+        "bytes": 609484,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          46,
+          37,
+          722,
+          697
+        ],
+        "footprint": [
+          135,
+          637
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-c02",
+    "pairKey": "C01-C02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "2460deb2767fc367a7d39ee86d14199cf7536d73d7d143a3a008f109864b8359",
+        "bytes": 579906,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          22,
+          725,
+          697
+        ],
+        "footprint": [
+          142,
+          626
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "743b1e05a24c4b296ce9a1185658703bcc281338926e209e4bc3117415a42ace",
+        "bytes": 576842,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          22,
+          724,
+          697
+        ],
+        "footprint": [
+          148,
+          615
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-c03",
+    "pairKey": "C01-C03",
+    "mobility": "airborne",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "c5f7bd6b20a37cefea89881affe5a22ac12fcb6ce757c5439117dd5447fbfc8f",
+        "bytes": 554918,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          111,
+          725,
+          658
+        ],
+        "footprint": [
+          212,
+          555
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "90b013d6b3c1ac59853f2b96e499870b522b19a8c0e65c4ff3418631ed7e2c19",
+        "bytes": 553968,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          111,
+          726,
+          658
+        ],
+        "footprint": [
+          213,
+          555
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-c04",
+    "pairKey": "C01-C04",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "0c19d5f69ee6681427f578ed8c8e51235bc88cbaaa8b447671308462c4af1874",
+        "bytes": 554518,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          39,
+          726,
+          697
+        ],
+        "footprint": [
+          64,
+          705
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "141878128a0f571042bbff28535a7f4a6003679e9ad73d795d7a05cbfa79a98c",
+        "bytes": 573544,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          15,
+          725,
+          697
+        ],
+        "footprint": [
+          233,
+          533
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-e01",
+    "pairKey": "C01-E01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "2b38f87233f71380bad7d93efec9407e91e4e98aeea693072d1c0c597daf4533",
+        "bytes": 669830,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          60,
+          16,
+          707,
+          697
+        ],
+        "footprint": [
+          110,
+          657
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "223ec001576f529995d449dc8b6a7adf837cb2e573f21c1585ea5b4f82a494da",
+        "bytes": 656650,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          60,
+          15,
+          707,
+          699
+        ],
+        "footprint": [
+          126,
+          649
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-l01",
+    "pairKey": "C01-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "14c47417e95fd7c6224f45434417d481103bfabd86a64172c5a5046833594929",
+        "bytes": 326732,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          179,
+          15,
+          590,
+          698
+        ],
+        "footprint": [
+          211,
+          564
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "8acded6706b34ff6b1370bf76d48b64112c18504c2ebe976b8a5585002e49b3c",
+        "bytes": 292080,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          178,
+          21,
+          590,
+          697
+        ],
+        "footprint": [
+          262,
+          519
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-l02",
+    "pairKey": "C01-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "471a6c10447892393de1e0214fb82b642ce769cb84da56f25d6b31d43c89fe06",
+        "bytes": 582684,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          30,
+          726,
+          697
+        ],
+        "footprint": [
+          187,
+          593
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "8aa56a46ac9c02f512ccc5ad72473023168b0f8d7faa3a0828be42a244a2f0fd",
+        "bytes": 446164,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          47,
+          53,
+          721,
+          697
+        ],
+        "footprint": [
+          93,
+          670
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-l03",
+    "pairKey": "C01-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "bdf0d0c1237e9186e41856571643dd1e7dcf0c1841e0a2a7b6b9adc8c949abfa",
+        "bytes": 488966,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          129,
+          15,
+          638,
+          699
+        ],
+        "footprint": [
+          170,
+          597
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "f542969caba97d448d4280a1319b9236082fb5ea0573c96378e769880626b0dc",
+        "bytes": 428928,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          149,
+          15,
+          618,
+          699
+        ],
+        "footprint": [
+          186,
+          583
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-n00",
+    "pairKey": "C01-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "79228e0c824f3066ef3e95a4a6b37bd293810af367d2f6c60e93e9c7d4867c73",
+        "bytes": 610202,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          28,
+          726,
+          696
+        ],
+        "footprint": [
+          113,
+          658
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "859802001d9c92181a7884d18e42202a44f27a1d75b53e8c33f1cd2853e7ad4f",
+        "bytes": 574498,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          29,
+          726,
+          696
+        ],
+        "footprint": [
+          90,
+          678
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c01-r01",
+    "pairKey": "C01-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "cc930d51453b825ec8b3aa3c671e3d545a584423a52fce0dae86f4b372057929",
+        "bytes": 570110,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          92,
+          16,
+          675,
+          697
+        ],
+        "footprint": [
+          119,
+          568
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "6bb95960ea3f1cba2105e1b0abc53774edc3c92fd743acde42165a759d96c494",
+        "bytes": 557438,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          131,
+          15,
+          636,
+          698
+        ],
+        "footprint": [
+          208,
+          559
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-c02",
+    "pairKey": "C02-C02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "548cc2bfe437ce4071d703a83903b4f63fa484cabd51d24ed8be0fcce0f785c1",
+        "bytes": 510428,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          55,
+          15,
+          713,
+          698
+        ],
+        "footprint": [
+          150,
+          619
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "4dc660fb405ca61d37ee1e16e859290c44999fdc27d24fda96981bb4ad774520",
+        "bytes": 510984,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          55,
+          15,
+          713,
+          698
+        ],
+        "footprint": [
+          150,
+          619
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-c03",
+    "pairKey": "C02-C03",
+    "mobility": "airborne",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "1ee0189de5785e8936331eaac1904d7a05a0608e6fae8fd33a4aa9b8e5f0b93f",
+        "bytes": 549170,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          63,
+          725,
+          704
+        ],
+        "footprint": [
+          243,
+          524
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "7f2861e2916bb8fa7309eaa3a3345f60223d6e9a895db11311637a47eff03dfb",
+        "bytes": 544688,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          63,
+          725,
+          704
+        ],
+        "footprint": [
+          243,
+          524
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-c04",
+    "pairKey": "C02-C04",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "60bcdbeb1cea2085c0004cf22a859b56635b3e34965d0bc409d494db38cecc4c",
+        "bytes": 521676,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          56,
+          31,
+          713,
+          697
+        ],
+        "footprint": [
+          129,
+          645
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "3f1675b955c78e96d8123b261406b35edefcb6565b4715132acdd84840de958e",
+        "bytes": 492208,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          34,
+          725,
+          697
+        ],
+        "footprint": [
+          156,
+          616
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-e01",
+    "pairKey": "C02-E01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "ea78fca65c303e9db3168c019b5116059d6bf627e45683a65b2004e18d0b1ca8",
+        "bytes": 654236,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          45,
+          16,
+          721,
+          699
+        ],
+        "footprint": [
+          126,
+          648
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "b2beea9029b66cba3b5baa79bfd813f06892930387e2376a5d738ec3e8f442bf",
+        "bytes": 635318,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          54,
+          22,
+          714,
+          697
+        ],
+        "footprint": [
+          115,
+          653
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-l01",
+    "pairKey": "C02-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "ca270ff55ce50396a3e1c60cc9d75cecae68b1ebae41d6efa017457481100b96",
+        "bytes": 358430,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          191,
+          15,
+          577,
+          696
+        ],
+        "footprint": [
+          227,
+          576
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "cb414c3959831cac65ac2ae73fbc4b538e99ca1e2a421af9affd147a3081cb97",
+        "bytes": 342086,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          195,
+          15,
+          574,
+          699
+        ],
+        "footprint": [
+          195,
+          530
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-l02",
+    "pairKey": "C02-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "aab9360748d82675d462f0b3a430c0852a916d949a9ea75e1e10abec6baecbcb",
+        "bytes": 555610,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          42,
+          726,
+          697
+        ],
+        "footprint": [
+          192,
+          585
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "4b49e18139c4c9ac5be1d71c1b64c9b8358285021d41ba1c7cdd8c9f0729b0a3",
+        "bytes": 475606,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          64,
+          43,
+          704,
+          697
+        ],
+        "footprint": [
+          158,
+          622
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-l03",
+    "pairKey": "C02-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "7fca7a6b151fca9700266b3724135a26a3a1f13d6350b5ffbcd2b080e2f76291",
+        "bytes": 445168,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          174,
+          15,
+          594,
+          697
+        ],
+        "footprint": [
+          180,
+          593
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "0e27eff724491b9bcb6519832e347ad8041ee5e49015dd3de595e23df25bbaaa",
+        "bytes": 433630,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          156,
+          15,
+          611,
+          699
+        ],
+        "footprint": [
+          177,
+          591
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-n00",
+    "pairKey": "C02-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "8cc932af09b88884ef7308828747c87eba0ce0417de9086e2ffa40493638f3ed",
+        "bytes": 539624,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          79,
+          726,
+          697
+        ],
+        "footprint": [
+          106,
+          662
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "6198ce698b59b2040bbc7319214cbc2ad1f08b43b2993b27ee8082c07573f54c",
+        "bytes": 536914,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          79,
+          726,
+          697
+        ],
+        "footprint": [
+          106,
+          662
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c02-r01",
+    "pairKey": "C02-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "77096011a2c2aa090eaee96709737c8ae61d6ddd0440d647fe6ee3997480a775",
+        "bytes": 628228,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          88,
+          16,
+          681,
+          696
+        ],
+        "footprint": [
+          90,
+          602
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "525fae127e3e0ca750650de08fc0d8d557d148712cc4fe21882d7dbfdd0bdde0",
+        "bytes": 588602,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          102,
+          15,
+          664,
+          698
+        ],
+        "footprint": [
+          244,
+          643
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-c03",
+    "pairKey": "C03-C03",
+    "mobility": "airborne",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "456a8e7cc4ccca27f1f98948992ed3e6ae00ab6947f2168c3a1ea00dff5e39b3",
+        "bytes": 627350,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          89,
+          726,
+          679
+        ],
+        "footprint": [
+          193,
+          577
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "41bc78466291e6a5fa3489e60f764b7983ac2da99a73bff49cbb3d6df3c3f675",
+        "bytes": 611456,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          90,
+          725,
+          679
+        ],
+        "footprint": [
+          192,
+          565
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-c04",
+    "pairKey": "C03-C04",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "5f9a4b884322c87935912388014d9249e3f5b69ca8b68f42a9a06b1d6b90f9a3",
+        "bytes": 552014,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          93,
+          726,
+          697
+        ],
+        "footprint": [
+          159,
+          610
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "e84385bbbe3e2fb82c03acd274ea018378f8f51649a83ec85d61b24f2305e278",
+        "bytes": 544012,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          94,
+          726,
+          697
+        ],
+        "footprint": [
+          160,
+          609
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-e01",
+    "pairKey": "C03-E01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "2ccdbc3ccdbe56878a195919d3067505c272e667bd7bbf584bbd54fcbc7b6225",
+        "bytes": 715998,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          36,
+          725,
+          696
+        ],
+        "footprint": [
+          110,
+          659
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "3dee3a451dfe27e3d85640546abc719188a4b67f82439b8173c67ee331c772e3",
+        "bytes": 703606,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          38,
+          725,
+          696
+        ],
+        "footprint": [
+          117,
+          651
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-l01",
+    "pairKey": "C03-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "d2d768df7a4a62da3e46cc08e02c78f3f646fcfaf4b049c8e029c2bac7434784",
+        "bytes": 365366,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          117,
+          16,
+          650,
+          699
+        ],
+        "footprint": [
+          299,
+          471
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "f3d3d321b1287a46928e0745960a46264a142c1184b94a3417a84bd0182418f2",
+        "bytes": 357864,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          117,
+          18,
+          650,
+          697
+        ],
+        "footprint": [
+          299,
+          471
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-l02",
+    "pairKey": "C03-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "6e0dd0911cd953a3e23e99d8c1787db1eb1fad8db71087a7e6d43daadab4816f",
+        "bytes": 605892,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          48,
+          34,
+          720,
+          696
+        ],
+        "footprint": [
+          170,
+          610
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "2d160c19ebf49f85d6290622fcdceab82c046b3080d3d874fd7ba33450b69817",
+        "bytes": 475046,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          83,
+          726,
+          697
+        ],
+        "footprint": [
+          131,
+          646
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-l03",
+    "pairKey": "C03-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "8225948029da2ec178b9b0ee7e7c798055a849de27661fbbbcaff64095b04b81",
+        "bytes": 756558,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          15,
+          726,
+          698
+        ],
+        "footprint": [
+          102,
+          669
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "91c1af90a63226dc58d65f661e9f02075882aeda5b4c8f00a7f91da1a8f0b8dd",
+        "bytes": 742470,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          46,
+          15,
+          723,
+          698
+        ],
+        "footprint": [
+          114,
+          660
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-n00",
+    "pairKey": "C03-N00",
+    "mobility": "airborne",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "d0b1d5c003d3cdc16c0544e10c46b30b580400aae9d90ec53556bae1d8798495",
+        "bytes": 529928,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          86,
+          725,
+          681
+        ],
+        "footprint": [
+          225,
+          543
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "be5102575a6113a7b0f1b9617c65cc5399f75142c453523a51833cc4111d74b6",
+        "bytes": 524754,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          86,
+          726,
+          681
+        ],
+        "footprint": [
+          225,
+          543
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c03-r01",
+    "pairKey": "C03-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "54d020765e95b9237d37337f4f987531fd8d659014b02aad5a261e51b36b7944",
+        "bytes": 636768,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          76,
+          725,
+          697
+        ],
+        "footprint": [
+          80,
+          619
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "187e49d5149280042df4c6255eceba182c05dc0ca3aad0e4cec909e44f296299",
+        "bytes": 592464,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          75,
+          726,
+          697
+        ],
+        "footprint": [
+          134,
+          628
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-c04",
+    "pairKey": "C04-C04",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "bd332809d0710a92de30c271b07de63be4c1e4228c2d26a49fedc5c34190201e",
+        "bytes": 576006,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          27,
+          724,
+          696
+        ],
+        "footprint": [
+          114,
+          669
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "46b1901e73a5ede6a083c7e7e6c30e6456bc723e9774dd4aed9796b5b0bf8e60",
+        "bytes": 535566,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          33,
+          726,
+          697
+        ],
+        "footprint": [
+          109,
+          655
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-e01",
+    "pairKey": "C04-E01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "134594124963cc2090eac4db3fa47a3579d4800fd7cb09481a0bfe2a791ea39d",
+        "bytes": 651656,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          68,
+          726,
+          697
+        ],
+        "footprint": [
+          107,
+          662
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "d8cbdc6845d68aa5aa99756c6d592ce0016dce246cebf15cc3948fb46db0c09a",
+        "bytes": 636118,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          71,
+          725,
+          697
+        ],
+        "footprint": [
+          103,
+          664
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-l01",
+    "pairKey": "C04-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "bd64cdd77fca44e6ff0ebeff48fbaf63f97fa47fcbfff8ea5f2872bb35d49502",
+        "bytes": 415098,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          151,
+          17,
+          617,
+          697
+        ],
+        "footprint": [
+          175,
+          510
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "2f8f35ded1d84fae52fb71bb6041a31b0c8a6b92dd20d8464436e27ed8700641",
+        "bytes": 397208,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          169,
+          15,
+          598,
+          699
+        ],
+        "footprint": [
+          231,
+          575
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-l02",
+    "pairKey": "C04-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "b8f551768f18bafd8077ba632753804f3aecff1a227584d7454167e4995af342",
+        "bytes": 635434,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          29,
+          729,
+          697
+        ],
+        "footprint": [
+          204,
+          571
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "3cfce13ab5a9dd2bf0a65dbbe0187d71f3e8fc4eb7354add034f338337e704a1",
+        "bytes": 466718,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          40,
+          127,
+          724,
+          697
+        ],
+        "footprint": [
+          68,
+          703
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-l03",
+    "pairKey": "C04-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "80c4c1cf3b88b4403aa61fc79afee06d74074f565deee0ba6e01f1822700f538",
+        "bytes": 654746,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          78,
+          16,
+          690,
+          699
+        ],
+        "footprint": [
+          124,
+          639
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "d834d9765cc28c046737924f8a810c25ea755c89e35d6c1f506da81fdd783bdc",
+        "bytes": 599888,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          85,
+          17,
+          683,
+          697
+        ],
+        "footprint": [
+          206,
+          675
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-n00",
+    "pairKey": "C04-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "a37341d714164b25a67db511ace0cd2f61192d50e34c877c25ad39fcdd4d2415",
+        "bytes": 507132,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          54,
+          15,
+          714,
+          699
+        ],
+        "footprint": [
+          130,
+          638
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "cc312c40050666a531836514848caf4f04858d94b8403b2133f588cfd69e4b18",
+        "bytes": 482758,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          54,
+          15,
+          714,
+          699
+        ],
+        "footprint": [
+          130,
+          639
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-c04-r01",
+    "pairKey": "C04-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "24501439e5237041d59a85fc6289c63c0a426f3812287a84cfd4dc32aca127bd",
+        "bytes": 644438,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          83,
+          16,
+          685,
+          699
+        ],
+        "footprint": [
+          212,
+          615
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "9969f21182fc0bc42f046b7a724c1884e17f4794eaabc70bed896c1dd2b151fc",
+        "bytes": 595894,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          91,
+          19,
+          676,
+          697
+        ],
+        "footprint": [
+          151,
+          587
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-e01",
+    "pairKey": "E01-E01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "3efaf396b1ac3a00618e456e6efbbfea482c858e6397c9429025bd7f9324acbc",
+        "bytes": 598286,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          117,
+          726,
+          697
+        ],
+        "footprint": [
+          147,
+          668
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "07bc6e79511bb3abdb92bd80e84fc18c148cb0db561aa552bd3c9b482ef0cb8d",
+        "bytes": 586916,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          47,
+          117,
+          721,
+          697
+        ],
+        "footprint": [
+          128,
+          646
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-l01",
+    "pairKey": "E01-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "c1a0ac9b3c0ca3687f06f87c18549d1b0ba2292c8979634ed604cdff9315c5a7",
+        "bytes": 336908,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          175,
+          15,
+          592,
+          698
+        ],
+        "footprint": [
+          273,
+          496
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "02a9831326e66138412e842cfc94f80e676f9aec11fdec78f924d320a705664a",
+        "bytes": 331408,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          176,
+          15,
+          592,
+          699
+        ],
+        "footprint": [
+          273,
+          495
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-l02",
+    "pairKey": "E01-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "85bc1ab69c18b2461b9d54a256c8646cbd8cfd407ab31e3fa42e48c256e49e57",
+        "bytes": 530126,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          61,
+          726,
+          697
+        ],
+        "footprint": [
+          165,
+          584
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "da20ab4dd7ed5ef247db51cd750c1a522390fb0519a011ff9b63f1bfb2719d7f",
+        "bytes": 435394,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          61,
+          59,
+          708,
+          696
+        ],
+        "footprint": [
+          165,
+          602
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-l03",
+    "pairKey": "E01-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "5ff8244f93d6d31727c97fdaff447abb19f6efa8ce5b5ba0d65e2c958337b75c",
+        "bytes": 562508,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          122,
+          15,
+          646,
+          699
+        ],
+        "footprint": [
+          136,
+          630
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "6a3edac0bae5d4c8f896d3344cfd2047d7768da998497b81ab316b6f24ba0666",
+        "bytes": 590914,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          66,
+          15,
+          703,
+          699
+        ],
+        "footprint": [
+          135,
+          631
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-n00",
+    "pairKey": "E01-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "828264aacac4131f33d8b3cf0ad23b5f5d4b6b111e6c3d198706e07bd189146a",
+        "bytes": 683164,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          62,
+          16,
+          705,
+          698
+        ],
+        "footprint": [
+          91,
+          677
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "ba2d2ed942309521d89a84b85f0a88305f16a595100e4ffcb9381babaa12feca",
+        "bytes": 655402,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          62,
+          17,
+          706,
+          697
+        ],
+        "footprint": [
+          65,
+          705
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-e01-r01",
+    "pairKey": "E01-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "85d1207704a1fb217a357dab82bd4c2b16cc4f34d08c555718e45bd4e8555508",
+        "bytes": 745942,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          40,
+          726,
+          696
+        ],
+        "footprint": [
+          117,
+          672
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "f2a0c841b83fca60348f4f6da31489b2272d04b52d397418f518ff1348f5f64c",
+        "bytes": 692154,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          46,
+          725,
+          696
+        ],
+        "footprint": [
+          112,
+          654
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l01-l01",
+    "pairKey": "L01-L01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "62b4e7cbc7a1945fca525cdd296044745f6f4f777fe66cf80dd74f60a430926a",
+        "bytes": 328448,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          146,
+          15,
+          622,
+          699
+        ],
+        "footprint": [
+          185,
+          513
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "95e9588210bd176ffa13f3ea7d38937391d01ba15b2eb7a9ae94eee7a26d00d6",
+        "bytes": 299446,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          147,
+          15,
+          621,
+          699
+        ],
+        "footprint": [
+          258,
+          511
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l01-l02",
+    "pairKey": "L01-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "1e053e301a1ec1004fec9a72884105e0b38e14da41c765e3c8272706f75fa7a3",
+        "bytes": 536728,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          46,
+          15,
+          722,
+          699
+        ],
+        "footprint": [
+          232,
+          544
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "70297cf0391d44793894d0fb21437a6f2d99b29b644171d1b64e8fe09b4521ec",
+        "bytes": 447714,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          51,
+          46,
+          716,
+          697
+        ],
+        "footprint": [
+          147,
+          618
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l01-l03",
+    "pairKey": "L01-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "98e0d8b414cfba22eb8c5747756b6c7161d6fafb021d03b9bb12b457c040f738",
+        "bytes": 469656,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          149,
+          16,
+          619,
+          698
+        ],
+        "footprint": [
+          167,
+          606
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "39da26bc2cf62bfcef9c2b7735add543c8442f03a1fc8f4c1dae348a2feb5281",
+        "bytes": 496686,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          107,
+          16,
+          661,
+          698
+        ],
+        "footprint": [
+          186,
+          586
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l01-n00",
+    "pairKey": "L01-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "72f7e9cd1db81485f77fab111d28256c24c1b3db88f4ba164eb45751ed47c5a5",
+        "bytes": 320870,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          194,
+          12,
+          573,
+          699
+        ],
+        "footprint": [
+          226,
+          537
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "e68166f551e9e8c4cb5fe8b3f263a8055831c37c065f64c4aaccd85c91e0372c",
+        "bytes": 284764,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          195,
+          12,
+          572,
+          699
+        ],
+        "footprint": [
+          275,
+          493
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l01-r01",
+    "pairKey": "L01-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "eb4b3ee2c138aa22b634853ce0c16def07aab08696d0767641c3a25d471fdacd",
+        "bytes": 383934,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          169,
+          16,
+          599,
+          699
+        ],
+        "footprint": [
+          252,
+          517
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "a98b1d9f0967d22c45d88ddb5a2637d5a8ffae9d38549e54140ec5ca53f47938",
+        "bytes": 380876,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          169,
+          15,
+          598,
+          698
+        ],
+        "footprint": [
+          248,
+          520
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l02-l02",
+    "pairKey": "L02-L02",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "6600e318920962906fc8f909c40f089a9363c5175af61e4a87e4a33ba8269872",
+        "bytes": 560136,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          57,
+          725,
+          697
+        ],
+        "footprint": [
+          172,
+          589
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "fbdef6dca97fdf756a0df99bb8ec59ab727a4e864a6e81f05ceeb18b855435c9",
+        "bytes": 427696,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          60,
+          82,
+          708,
+          697
+        ],
+        "footprint": [
+          148,
+          614
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l02-l03",
+    "pairKey": "L02-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "cdbd3c6061c11aaa17d8e72bb39dfae573fe004e76e0abcb39ad2fb84bff368f",
+        "bytes": 531414,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          94,
+          26,
+          674,
+          697
+        ],
+        "footprint": [
+          95,
+          588
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "01df791ec9dc2ddcbb5d0d50434b33b3d83b912cbb8b0b17cb54dd15014a4e71",
+        "bytes": 515444,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          120,
+          15,
+          648,
+          699
+        ],
+        "footprint": [
+          155,
+          612
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l02-n00",
+    "pairKey": "L02-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "c285de12b3edf0e01cf839c04ac9cbe2d032cb495c26c2da44547ba6d2359ff3",
+        "bytes": 494596,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          15,
+          725,
+          697
+        ],
+        "footprint": [
+          172,
+          607
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "9757d7ab2165b274ec616ec0e95c96d352c0953e46719b576e0ca58ced006f8c",
+        "bytes": 385476,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          66,
+          725,
+          697
+        ],
+        "footprint": [
+          77,
+          676
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l02-r01",
+    "pairKey": "L02-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "f4144b38be4d08eac29dc507442654dceb250f924f25decd605d0b1475b8523e",
+        "bytes": 570920,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          60,
+          726,
+          697
+        ],
+        "footprint": [
+          185,
+          580
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "e5ffd7a1d8edcac4c07d4d5499023182d84dc0b4a3f8e915875b6935769a5b50",
+        "bytes": 487572,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          86,
+          724,
+          697
+        ],
+        "footprint": [
+          119,
+          652
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l03-l03",
+    "pairKey": "L03-L03",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "85968012251fffd7c5a28292bac1b49ee9cad0d37d6958c8336d5535ea082108",
+        "bytes": 549710,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          125,
+          16,
+          643,
+          697
+        ],
+        "footprint": [
+          138,
+          632
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "f5e7268bffdd8b467d98bae2132b0ee57eeaeb5f7ea2d09a58ba483b51ee1dd4",
+        "bytes": 540568,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          112,
+          15,
+          656,
+          699
+        ],
+        "footprint": [
+          139,
+          634
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l03-n00",
+    "pairKey": "L03-N00",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "8f069dc97f81df3c2d03c8521793b5a550a77d61f947359f426bf2e31cae7320",
+        "bytes": 577574,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          93,
+          15,
+          675,
+          699
+        ],
+        "footprint": [
+          93,
+          675
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "acab75579540f47e1847874a791e72e2053f21c0d0db9af47b895056b2dc4f76",
+        "bytes": 551822,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          98,
+          15,
+          670,
+          698
+        ],
+        "footprint": [
+          98,
+          670
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-l03-r01",
+    "pairKey": "L03-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "fcaff439d32ba5582be6e09db12523c04559f1488d6c06a5e3685deb04240d6e",
+        "bytes": 562446,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          131,
+          15,
+          636,
+          697
+        ],
+        "footprint": [
+          191,
+          597
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "bc9491710981b485ca9bbb7016c978af942eb7e0c854ac3744aaa686c9c5fbae",
+        "bytes": 552254,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          114,
+          16,
+          653,
+          699
+        ],
+        "footprint": [
+          178,
+          601
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-n00-n00",
+    "pairKey": "N00-N00",
+    "mobility": "airborne",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "4f00e947fb5e061a89907f6e4ead2bfe7c56f8123ec32ddbc2ca8208badef47a",
+        "bytes": 448742,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          43,
+          72,
+          725,
+          694
+        ],
+        "footprint": [
+          283,
+          486
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "f9de159ada5ff55af3be853ace4338f0dfda37b4c7f99acb6c3d76a944814970",
+        "bytes": 436444,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          42,
+          73,
+          725,
+          695
+        ],
+        "footprint": [
+          283,
+          485
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-n00-r01",
+    "pairKey": "N00-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "39b841c5b171c4135fa0d8b15b3f1e3a2b83d7b6aa6ecd7dbf1d0cef38d21712",
+        "bytes": 677784,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          73,
+          15,
+          695,
+          699
+        ],
+        "footprint": [
+          92,
+          677
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "5f39c0a06344ea77b26431be1f378dda0fe09c678b694c74d869e7cd240bc50c",
+        "bytes": 615302,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          94,
+          22,
+          673,
+          697
+        ],
+        "footprint": [
+          96,
+          672
+        ]
+      }
+    ]
+  },
+  {
+    "cardId": "fusion-pair-r01-r01",
+    "pairKey": "R01-R01",
+    "mobility": "grounded",
+    "sprites": [
+      {
+        "side": "front",
+        "sha256": "f96fd8cb8cd67636228c7ee2fd71c207e8c39e28502aae2ff2fc3988fef64fca",
+        "bytes": 721576,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          58,
+          16,
+          711,
+          699
+        ],
+        "footprint": [
+          115,
+          710
+        ]
+      },
+      {
+        "side": "rear",
+        "sha256": "2d29a6049d94fa110873bece27fa5b23dc2af5d2fcb60b69674ec1f0794fa484",
+        "bytes": 657758,
+        "size": [
+          768,
+          768
+        ],
+        "bbox": [
+          80,
+          15,
+          688,
+          696
+        ],
+        "footprint": [
+          148,
+          631
+        ]
+      }
+    ]
+  }
+]

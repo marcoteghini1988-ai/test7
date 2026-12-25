@@ -1,0 +1,10 @@
+/* Only pair fallback presentation and the existing Counter contact effect; all grounding/hover/shadow/wear use FleetGroundedSprite. */
+.es-math-scope .f3d-approved-layout .fusion25d-fallback[data-fusion-fallback-wear="75"]{filter:saturate(.79) brightness(.93) drop-shadow(0 3px 3px #000b)}
+.es-math-scope .f3d-approved-layout .fusion25d-fallback[data-fusion-fallback-wear="25"]{filter:saturate(.5) brightness(.76) contrast(1.05) drop-shadow(0 3px 3px #000b)}
+.es-math-scope .f3d-approved-layout .fusion25d-fallback[data-fusion-fallback-wear="0"]{filter:grayscale(1) brightness(.45) contrast(1.15) drop-shadow(0 3px 3px #000b)}
+
+/* Keep the existing Counter D14 contact light on the fused hull too; wear remains on the image. */
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="A"][data-counter-target-slot="0"]) [data-fleet-side="A"] .live-escort--0 .fleet25d-slot--fusion .fleet25d-body,
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="A"][data-counter-target-slot="1"]) [data-fleet-side="A"] .live-escort--1 .fleet25d-slot--fusion .fleet25d-body,
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="B"][data-counter-target-slot="0"]) [data-fleet-side="B"] .live-escort--0 .fleet25d-slot--fusion .fleet25d-body,
+.f3d-original-arena:has(.counter-fx-event[data-counter-effect="D14"][data-counter-target-kind="escort"][data-counter-target-side="B"][data-counter-target-slot="1"]) [data-fleet-side="B"] .live-escort--1 .fleet25d-slot--fusion .fleet25d-body{filter:brightness(1.17) contrast(1.08) drop-shadow(0 0 4px #c8f5ff70)}
