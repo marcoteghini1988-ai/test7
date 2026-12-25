@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '7bcd0eb4d7a148bbc484336a263b5dcd61c56321' && github.event.head_commit.message == 'Pubblica solo la correzione dei terreni [pages-terreni]') ||
       (github.event.before == '0c8c4f58d531c1e994b6006c649c8c35cdaca946' && github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]') ||
       (github.event.before == 'ff652029d5dc45d45c05be580e034e4f6fddce38' && github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]') ||
       (github.event.before == 'd9357db85bd983c13ca8cbb04f1c027970b7c479' && github.event.head_commit.message == 'Pubblica Nefelarca TO3D e ricompensa Comune [pages-nefelarca-e01]') ||
@@ -164,6 +165,11 @@ jobs:
           set -euo pipefail
           cp src/cardTextPresentation.js "$RUNNER_TEMP/r35-cardTextPresentation.js"
           cp scripts/staging/r35-arena-direction/official-cardTextPresentation.js src/cardTextPresentation.js
+      - name: Verifica i terreni e conserva la revisione degli asset ufficiali
+        if: github.event.head_commit.message == 'Pubblica solo la correzione dei terreni [pages-terreni]'
+        run: |
+          node --test src/terrainPresentation.test.js
+          echo 'VITE_ASSET_ROOT=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/708ea4415887405cf44ca34580f25abaadc6cec8/public/assets/' >> "$GITHUB_ENV"
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - name: Verifica Home e Fusioni prima del collaudo Acqua
