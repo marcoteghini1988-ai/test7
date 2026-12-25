@@ -15,6 +15,8 @@ import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import {escortRarity} from './fleetNext/risanestro.js';
 import GuardianComboEffect,{isGuardianComboEvent,guardianComboDuration,primeGuardianComboAudio} from './overhaul/GuardianComboEffect.jsx';
 import Fleet3DModelSlot from './Fleet3DModelSlot.jsx';
+import FleetSprite25D from './FleetSprite25D.jsx';
+import {escortSprite25D,prebossSprite25D} from './fleet25dPresentation.js';
 import {linceWear} from './overhaul/linceWear.js';
 import {vespaWear} from './overhaul/vespaWear.js';
 import {corvoWear,falcoWear,nefelarcaWear,vortiluceWear} from './overhaul/corvoWear.js';
@@ -217,6 +219,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
  const defense=useMemo(()=>projectFleetDefense(mother),[mother]);
  const npc=campaignEncounterMotherById(mother.id);
  const modelRarity=mother.rarita||unit.motherCardRarity||nativeMotherRarity(mother.id);
+ const mother25D=prebossSprite25D(mother.id,npc?.rarity||modelRarity,side,ASSET_ROOT);
  const solarWear=linceWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
  const glassWear=vespaWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp);
  const ravenWear=mother.id==='C03'?corvoWear('mother',mother.id,modelRarity,mother.hp,mother.maxHp):null;
@@ -236,7 +239,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
   {unit.escorts?.map(e=>e.regenerationPulse?.ply===ply&&e.hp>0&&<RegenerationPulse key={e.id+e.regenerationPulse.tick} slot={e.slot} hp={e.regenerationPulse.hp}/>)}
   <div className="fleet-ship-wrap complete-ship focused official-mother"
    data-lince-wear={solarWear??undefined} data-vespa-wear={glassWear??undefined} data-corvo-wear={ravenWear??undefined} data-falco-wear={falconWear??undefined} data-nefelarca-wear={nebulaWear??undefined} data-vortiluce-wear={windWear??undefined} data-mother-model={mother.id} data-voltillery-view={voltilleryView} data-ram-wear={ramWear??undefined} data-gravity-wear={gravityWear??undefined}
-   data-flight-alive={mother.hp>0}
+   data-visual25d={mother25D?.mobility} data-flight-alive={mother.hp>0}
    data-vital-weapons={mother.parts.find(p=>p.id==='weapons')?.destroyed?'destroyed':'healthy'}
    style={{'--hull-wear':wear??undefined,opacity:hiddenMother(unit)?(player ? 0.38 : 0):1,left:'50%',top:0,width:316,height:206,zIndex:3,'--flight-phase':player?'-.8s':'-2.4s'}}>
    <ShipFlightSurface shipId={mother.id} side={side} layer="ground" alive={mother.hp>0}/>
@@ -248,7 +251,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     vitalLabels={PHYSICAL_LABELS} vitalShortLabels={PHYSICAL_SHORT_LABELS}
     knownVitals={['engine','weapons','shieldGenerator','command']}
     hideVitalTargets={unit.ruleset===HP_SYNC_RULESET}/>
-   {(npc||authoredMother)&&(mother.hp>0||wear===1)&&<Fleet3DModelSlot wear={wear} kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>}
+   {mother25D?<FleetSprite25D key={mother.id+side+modelRarity} sprite={mother25D} hp={mother.hp} maxHp={mother.maxHp} kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>:((npc||authoredMother)&&(mother.hp>0||wear===1)&&<Fleet3DModelSlot wear={wear} kind="mother" id={mother.id} rarity={npc?.rarity||modelRarity} side={side} name={npc?.nameIt||mother.name||mother.id}/>)}
    <ShipFlightSurface shipId={mother.id} side={side} alive={mother.hp>0}/>
    <MountedWeapons side={side} vessel={vessel} index={0}/>
    {currentImpact&&<img key={(impact?.round||0)+currentImpact.kind}
@@ -264,9 +267,10 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
    const fusionModel=escort.fused&&escort.fusionModelIds?.find(id=>id!==escort.shipModelId);
    const modelId=escort.shipModelId||escort.originShipId,modelRarity=escortRarity(escort)||nativeMotherRarity(modelId);
    const authoredSupport=!escort.fused&&!escort.counterClone&&hasOfficialMachineModel('support',modelId,modelRarity);
+   const sprite25D=escortSprite25D(escort,side,ASSET_ROOT);
    const signature=FLEET_ELEMENTS[escort.element];
    const weaknesses=signature?.weakTo?.map(id=>FLEET_ELEMENTS[id].name).join(' e ');
-   return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" data-counter-clone={escort.counterClone?'true':undefined} className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
+   return <div key={escort.id} data-combat-id={escort.id} data-combat-kind="escort" data-visual25d={sprite25D?.mobility} data-counter-clone={escort.counterClone?'true':undefined} className={'live-escort live-escort--'+slot+(projection?' f3d-hologram-position':'')+
     (counterSubmerged?' counter-submerged-support':'')+(escort.hp===0?' live-escort--lost':'')+(escort.fused?' f3d-escort--fused':'')+
     ((escort.nebulaHiddenUntilPly||0)>ply&&escort.hp>0&&!escort.destroyed?
      ' f3d-escort--veiled':'')+
@@ -303,9 +307,10 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        </g>
       </g>)}
      </svg>}
-    <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)}
-     alt={cardTextName(escort)} draggable={false}/>
-    {authoredSupport&&activeEscort(escort)&&<Fleet3DModelSlot kind="support" id={modelId} rarity={modelRarity} side={side} name={cardTextName(escort)}/>}
+    {sprite25D?<FleetSprite25D key={escort.id+side+modelRarity} kind="support" id={modelId} rarity={modelRarity} side={side} sprite={sprite25D} hp={escort.hp} maxHp={escort.maxHp} name={cardTextName(escort)}/>:<>
+     <img className="f3d-escort-hull" src={escortArtwork(escort,side,ASSET_ROOT)} alt={cardTextName(escort)} draggable={false}/>
+     {authoredSupport&&activeEscort(escort)&&<Fleet3DModelSlot kind="support" id={modelId} rarity={modelRarity} side={side} name={cardTextName(escort)}/>}
+    </>}
     {fusedEscortArtwork(escort,side,ASSET_ROOT)&&<img className="f3d-escort-fusion"
      src={fusedEscortArtwork(escort,side,ASSET_ROOT)} alt="" draggable={false} aria-hidden="true"/>}
     {!escort.fusionPairCardId&&<ShipFlightSurface shipId={escort.shipModelId||escort.originShipId} side={side}
