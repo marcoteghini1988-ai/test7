@@ -3,7 +3,7 @@ export const WIDTH=1983,HEIGHT=793,FLOOR=585;
 export const stops=['decks','packs','singles','swap'];
 export const centers=[370,806,1262,1663].map(x=>x/WIDTH);
 // Fixed sides per department; swiping never changes department order or parking side.
-export const entrySide={decks:-1,packs:-1,singles:-1,swap:1};
+export const entrySide={decks:1,packs:-1,singles:1,swap:-1};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const wrap=(n,m)=>((n%m)+m)%m;
 const speed=122,cycleDistance=134; // world pixels per second and per natural gait cycle
 function progress(u){const r=.12,span=1-r;if(u<r)return u*u/(2*r*span);if(u>1-r)return 1-(1-u)*(1-u)/(2*r*span);return (u-r/2)/span}
