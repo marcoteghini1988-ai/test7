@@ -160,7 +160,7 @@ function syncBuildings(){
   stack.className='volume-edificio';stack.dataset.variant=key;
   stack.style.aspectRatio=width+'/'+height;stack.setAttribute('aria-hidden','true');
   const loading=parts.map(part=>{
-   const sectionRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/20002095ff5521968abc06248576c39e2bd9dccc/public/world2475/scripts/overhaul/volumi/';const img=new Image();img.alt='';img.src=key.startsWith('museum-')&&part==='tetto'?'./volumi/r57-roof-clean.webp':sectionRoot+'sez-'+key+'-'+part+'.webp';stack.append(img);return img.decode();
+   const sectionRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/world2475/scripts/overhaul/volumi/';const img=new Image();img.alt='';img.src=key.startsWith('museum-')&&part==='tetto'?'./volumi/r57-roof-clean.webp':sectionRoot+'sez-'+key+'-'+part+'.webp';stack.append(img);return img.decode();
   });
   if(key.startsWith('museum-'))for(const id of roofIds){const statue=new Image();statue.alt='';statue.dataset.r57Mother=id;statue.hidden=roofRestored[roofIds.indexOf(id)]!==true;statue.src='./volumi/r57-roof-'+id+'.webp';stack.append(statue);loading.push(statue.decode());}
   Promise.all(loading).then(()=>{
