@@ -110,3 +110,65 @@
  text-shadow:0 .7px 0 #dfc798b5,0 -1px 0 #0009;
  white-space:nowrap;pointer-events:none;
 }
+/* R44 physical stacked trays: actual case material, two independent hinges. */
+.kit44-case .kit37-view,.kit44-case .kit37-assetto,.kit44-case .kit37-resources{pointer-events:none}
+.kit44-case .kit37-assetto button,.kit44-case .kit37-resources button,.kit44-case .kit37-drawer,
+.kit44-case .kit40-machine-area [tabindex]{pointer-events:auto}
+.kit44-case .kit37-assembly{width:100%}
+.kit44-assetto-view{z-index:3}
+.kit44-resource-view{z-index:2}
+.kit44-resource-view:has(.kit37-drawer){z-index:30}
+.kit44-case .kit37-drawer{z-index:32}
+.kit44-support-tray,.kit44-mother-tray,.kit44-cardtray{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.kit44-support-tray{z-index:1}
+.kit44-mother-tray{z-index:4;transform-origin:50% 14.5%;transform:perspective(1000px) rotateX(calc(-86deg * var(--upper-lift))) translateY(calc(-2% * var(--upper-lift)));transition:transform 300ms cubic-bezier(.2,.8,.25,1),filter 260ms ease;filter:brightness(calc(1 - .18 * var(--upper-lift)))}
+.kit44-cardtray{z-index:5;transform-origin:50% 50%;transform:perspective(1150px) rotateX(calc(-87deg * var(--lower-lift))) translateY(calc(-2% * var(--lower-lift)));transition:transform 300ms cubic-bezier(.2,.8,.25,1),filter 260ms ease;filter:brightness(calc(1 - .18 * var(--lower-lift)))}
+.kit44-case[data-dragging=upper] .kit44-mother-tray,.kit44-case[data-dragging=lower] .kit44-cardtray{transition:none}
+.kit44-upper-skin,.kit44-lower-skin,.kit44-top-under,.kit44-resource-under{position:absolute;inset:0;pointer-events:none;background-image:var(--kit37-art);background-size:100% 100%;background-repeat:no-repeat}
+.kit44-top-under{clip-path:polygon(15% 15%,85% 15%,91% 46%,86% 50%,14% 50%,9% 46%);filter:brightness(.93)}
+.kit44-upper-skin{clip-path:polygon(15% 14.8%,85% 14.8%,91% 46%,86% 50%,14% 50%,9% 46%);filter:drop-shadow(0 3px 4px #000b)}
+.kit44-lower-skin{clip-path:polygon(11% 50.2%,89% 50.2%,98% 86%,92% 88%,8% 88%,2% 86%);filter:drop-shadow(0 3px 4px #000b)}
+.kit44-resource-under{z-index:1;background-image:var(--kit44-resource-art);clip-path:polygon(11% 49.2%,89% 49.2%,97% 86%,3% 86%);transform-origin:50% 86%;transform:scaleY(.66)}
+.kit44-cardtray:not([inert]){pointer-events:none}
+.kit44-case[data-lower=open][data-settling=""] .kit44-cardtray>button{visibility:hidden}
+.kit44-case[data-upper=open][data-settling=""] .kit44-mother-tray .kit40-machine-area{display:none}
+.kit44-case[data-dragging]:not([data-dragging=""]) .kit40-info-top,.kit44-case[data-settling]:not([data-settling=""]) .kit40-info-top{visibility:hidden}
+.kit44-case .kit37-general{left:15.5%;width:69%;top:52.1%;height:9.5%;gap:3%}
+.kit44-case .kit37-general svg{width:43%;max-height:43%}
+.kit44-case .kit37-general>button{font-size:clamp(7px,2.1cqw,13px);line-height:1;gap:0}
+.kit44-case .kit37-general b{font-size:1.04em}
+.kit44-case .kit37-centrals{left:12.8%;width:75%;top:62.6%;height:22.3%;gap:1% 4.7%}
+.kit44-case .kit37-resources .kit37-centrals>button{font-size:clamp(7px,1.95cqw,12px);line-height:1;background:transparent!important;border:0!important;gap:0}
+.kit44-case .kit37-centrals>button small{font-size:.77em}
+.kit44-grip{
+ position:absolute;z-index:25;left:50%;width:23%;height:6%;transform:translate(-50%,-50%);display:grid;place-items:center;
+ pointer-events:auto;touch-action:none;user-select:none;cursor:grab;outline-offset:3px;transition:top 300ms cubic-bezier(.2,.8,.25,1);
+}
+.kit44-grip:active{cursor:grabbing}
+.kit44-grip span{width:75%;height:24%;min-height:5px;border-radius:4px;
+ background:repeating-linear-gradient(90deg,transparent 0 3px,#0b0b0b50 3px 4px),linear-gradient(#ba9970 0%,#5f4b39 26%,#3a3028 47%,#806345 71%,#ddba80 94%);
+ border:1px solid #aa865c;box-shadow:0 2px 3px #000c,inset 0 1px #ebce9790,inset 0 -1px #30241b;pointer-events:none;
+}
+.kit44-grip-upper{top:calc(48.5% - 33.2% * var(--upper-lift))}
+.kit44-grip-lower{top:calc(87% - 35.8% * var(--lower-lift))}
+.kit44-grip-lid{top:4.7%;width:59%;height:9%}
+.kit44-grip-lid span{width:37%;background:linear-gradient(#c9aa78,#5f4b39 42%,#9f805a 72%,#ccaa77);height:13%;min-height:5px}
+.kit44-case[data-dragging=upper] .kit44-grip-upper,.kit44-case[data-dragging=lower] .kit44-grip-lower{transition:none}
+.kit44-case .kit44-grip:focus-visible{outline:2px solid #e8c990;border-radius:8px}
+.kit44-case:has(.kit37-drawer) .kit44-grip,.kit44-case:has(.kit40-detail) .kit44-grip{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.kit44-mother-tray,.kit44-cardtray,.kit44-grip{transition:none!important}}
+/* Dragging the actual lid folds the whole upper assembly about its hinge. */
+.kit44-upper-region{position:absolute;inset:0;pointer-events:none;transform-origin:50% 49%;transform-style:preserve-3d;z-index:4}
+.kit44-case[data-lid-moving=true] .kit37-lid,.kit44-case[data-lid-moving=true] .kit44-upper-region{
+ animation:none!important;transform:perspective(1000px) rotateX(calc(-85deg * var(--lid-lift)));transform-origin:50% 49%;
+ transition:transform 300ms cubic-bezier(.2,.8,.25,1);
+}
+.kit44-case[data-lid-moving=true][data-dragging=lid] .kit37-lid,.kit44-case[data-lid-moving=true][data-dragging=lid] .kit44-upper-region{transition:none}
+.kit44-case[data-lid-moving=true] .kit44-top-under,.kit44-case[data-lid-moving=true] .kit40-info-top,.kit44-case[data-lid-moving=true] .kit44-grip-upper{visibility:hidden}
+.kit37-overlay[data-phase=closing] .kit44-grip{visibility:hidden}
+.kit44-case .kit37-centrals>button span{color:#2c231b;text-shadow:0 .7px 0 #f7ddbc;font-size:clamp(7px,2.1cqw,13px)}
+.kit44-case .kit37-centrals>button small{color:#ffe7b6;font-size:clamp(6px,1.58cqw,10px);text-shadow:0 1px #000}
+/* Keep both elemental balances legible in the compact physical drawers. */
+.kit44-case .kit37-centrals>button span{font-size:clamp(8px,2.34cqw,14px);line-height:1}
+.kit44-case .kit37-centrals>button small{font-size:clamp(7.5px,1.98cqw,11px);line-height:1.04;letter-spacing:-.025em}
+.kit44-case .kit37-centrals>button{padding:0 2px!important}

@@ -8,17 +8,35 @@ def one(s,a,b):
  assert s.count(a)==1,(a[:120],s.count(a))
  return s.replace(a,b,1)
 p=root/'Kit37.jsx';s=p.read_text()
-s="import {Kit40Machines} from './Kit40Machines.jsx';\n"+s
+s="import {Kit40Machines} from './Kit40Machines.jsx';\nimport {Kit44Trays,Kit44TrayContext,Kit44CloseContext} from './Kit44Trays.jsx';\n"+s
 s=one(s,"repairCap,closeLabel}){","repairCap,closeLabel,equip,busy}){")
-s=one(s,"const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');","const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState(''),[machineKind,setMachineKind]=useState('mother');")
+s=one(s,"const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');","const [drawer,setDrawer]=useState(null),[notice,setNotice]=useState('');const trays=React.useContext(Kit44TrayContext);")
 a=s.index('  <button type="button" className="kit37-machine kit37-main-machine"')
 b=s.index('  {[0,1,2].map(slot=>',a)
-s=s[:a]+'''  <div className="kit40-switch" aria-label="Scomparto macchine">
-   <button type="button" aria-pressed={machineKind==='mother'} onClick={()=>setMachineKind('mother')}>Madri</button>
-   <button type="button" aria-pressed={machineKind==='support'} onClick={()=>setMachineKind('support')}>Supporti</button>
+s=s[:a]+'''  <div className="kit44-upper-region">
+  {(trays.upper>0||trays.settling==='upper')&&<div className="kit44-support-tray" inert={trays.upper!==1||!!trays.dragging||!!trays.settling}><Kit40Machines key="support" kind="support" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/></div>}
+  <div className="kit44-mother-tray" inert={trays.upper!==0||!!trays.dragging||!!trays.settling}>
+   <div className="kit44-upper-skin" aria-hidden="true"/>
+   {(trays.upper<1||trays.settling==='upper')&&<Kit40Machines key="mother" kind="mother" view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/>}
   </div>
-  <Kit40Machines key={machineKind} kind={machineKind} view={view} inventory={inventory} ships={ships} ids={ids} equip={equip} onChanged={onChanged} busy={busy}/>
+  </div>
+  <div className="kit37-assetto kit44-cardtray" inert={trays.lower!==0||!!trays.dragging||!!trays.settling}>
+   <div className="kit44-lower-skin" aria-hidden="true"/>
 '''+s[b:]
+s=one(s,"  {notice&&<p className=\"kit37-notice\"","  </div>\n  {notice&&<p className=\"kit37-notice\"")
+a=s.index('export function Kit37Case(');b=s.index('export function Kit37Overlay(',a)
+s=s[:a]+'''export function Kit37Case({title,view,onView,loadout,resources,assetto,risorse}){
+ return <Kit44Trays title={title} view={view} onView={onView} assetto={assetto} risorse={risorse} assettoArt={assettoArt} resourcesArt={resourcesArt}/>;
+}
+'''+s[b:]
+s=one(s,"close.current?.focus({preventScroll:true})","root.current?.querySelector('[data-lift-handle=lid]')?.focus({preventScroll:true})")
+s=one(s,"<div className=\"kit37-open\" inert={!active||closing}>{children}\n    <button ref={close} className=\"jade-key kit37-close\" type=\"button\" aria-label={closeLabel} onClick={onClose}>×</button>\n   </div>","<div className=\"kit37-open\" inert={!active||closing}><Kit44CloseContext.Provider value={onClose}>{children}</Kit44CloseContext.Provider></div>")
+# A hardware Back closes the overlay without navigating away; the same URL is
+# temporarily pushed and popped, preserving the existing scene.
+s=one(s," function trap(e){"," useEffect(()=>{const tag='kit44-'+Date.now();try{history.pushState({...history.state,kit44:tag},'',location.href)}catch{return}const back=()=>onClose();window.addEventListener('popstate',back);return()=>{window.removeEventListener('popstate',back);if(history.state?.kit44===tag)history.back()}},[]);\n function trap(e){")
+# Keep exact amounts and capacities in the accessibility labels and detail;
+# use compact separators in the narrow physical pockets.
+s=one(s,"<small>C {amount(w.marketCredits,w.marketCapacity)} · E {amount(w.energy,w.capacity)}</small>","<small>C {format(w.marketCredits)}/{format(w.marketCapacity)} · E {format(w.energy)}/{format(w.capacity)}</small>")
 p.write_text(s)
 p=root/'VillagePanels.jsx';s=p.read_text()
 s=one(s,'mothers={mothers} setSelected={setSelected} renderDeck={renderDeck}', 'mothers={mothers} setSelected={setSelected} equip={equip} busy={busy} renderDeck={renderDeck}')
@@ -75,7 +93,7 @@ s=s[:a]+'''export function ApprovedHangarPanel({locale='it',onExit}){
 
 '''+s[b:]
 p.write_text(s)
-for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js'):shutil.copyfile(here/n,root/n)
+for n in ('Kit40Machines.jsx','Kit40Machines.css','Kit40Repair.js','Kit44Trays.jsx'):shutil.copyfile(here/n,root/n)
 # Stage-only: use the same physical GLB models and camera/lighting for every
 # thumbnail, but keep the rendered image still until its size or model changes.
 # The large selected machine retains its native animation. No global scene
