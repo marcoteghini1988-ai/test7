@@ -1,0 +1,109 @@
+/* Native panoramic room, no screen-tethered character. */
+.market-room .market-world[data-home-bar-r34=true]{isolation:isolate}
+.market-room .market-world[data-home-bar-r34=true]>img:first-of-type{position:relative;z-index:0}
+.market-room .market-world[data-home-bar-r34=true]>img.home-market-exchange-scale,
+.market-room .market-world[data-home-bar-r34=true]>img.home-market-glass-rail{display:none!important}
+.market-room .market-world[data-home-bar-r34=true]>.r31-env{z-index:0}
+.market-room .market-world[data-home-bar-r34=true]>.home-bar-clerk-r34{
+ position:absolute;display:block;z-index:2;transform:translateX(-50%);pointer-events:none;
+ width:0;height:0;
+}
+.market-room .market-world[data-home-bar-r34=true]>img.home-bar-foreground-r34{
+ position:absolute;inset:0;display:block;width:100%;height:100%;z-index:3;pointer-events:none;
+}
+.market-room .market-world[data-home-bar-r34=true]>.home-bar-clerk-hit-r34{
+ position:absolute;display:block;z-index:5;transform:translateX(-50%);
+ width:5.25%;height:17%;min-height:0;padding:0;border:0;background:none;box-shadow:none;
+ opacity:0;pointer-events:none;
+}
+.market-room .market-world[data-home-bar-r34=true]>.home-bar-clerk-hit-r34[data-ready=true]{pointer-events:auto}
+.market-room .market-walk[inert] .home-bar-clerk-hit-r34{pointer-events:none!important}
+body:has(.market-world[data-home-bar-r34=true]) .shg-residents[data-room=shop]>.shg-resident{display:none!important}
+
+/* Display anchors registered on the actual painted counter, not the camera. */
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"]{left:8.87544%!important;top:41.10971%!important;width:19.66717%!important;height:30.01261%!important;z-index:auto!important;transform:none!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"]{left:30.76147%!important;top:41.10971%!important;width:19.46546%!important;height:30.01261%!important;z-index:auto!important;transform:none!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"]{left:53.35350%!important;top:41.10971%!important;width:21.28089%!important;height:30.01261%!important;z-index:auto!important;transform:none!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="swap"]{left:76.95411%!important;top:41.10971%!important;width:13.51488%!important;height:30.01261%!important;z-index:auto!important;transform:none!important}
+.market-room .market-world[data-home-bar-r34=true] .glass-stock,.market-room .market-world[data-home-bar-r34=true] .shelf{
+ position:absolute!important;inset:0!important;transform:none!important;display:block!important;
+ width:100%!important;height:100%!important;gap:0!important;pointer-events:none!important;
+}
+.market-room .market-world[data-home-bar-r34=true] .glass-stock>.deck-spine,.market-room .market-world[data-home-bar-r34=true] .glass-stock>.stall-face,.market-room .market-world[data-home-bar-r34=true] .shelf>.foil{
+ position:absolute!important;display:block!important;transform:none!important;aspect-ratio:auto!important;
+ margin:0!important;pointer-events:none!important;box-shadow:none!important;filter:none!important;
+}
+.market-room .market-world[data-home-bar-r34=true] .glass-stock>.deck-spine>.stall-face{width:100%!important;height:100%!important}
+.market-room .market-world[data-home-bar-r34=true] .glass-stock>.deck-spine{box-shadow:1px 0 #b89a6a,2px 2px #4c3422!important}
+.market-room .market-world[data-home-bar-r34=true] .shelf>.foil{box-shadow:inset 0 0 1px #fff8,1px 1px #39230c!important;overflow:hidden}
+.market-room .market-world[data-home-bar-r34=true] .shelf>.foil strong{font-size:10cqw!important}
+.market-room .market-world[data-home-bar-r34=true] .shelf>.foil:after{display:none!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(1){left:16.7308%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(2){left:26.4744%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(3){left:35.4487%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(4){left:49.5513%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(5){left:60.0641%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(6){left:70.3205%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(7){left:80.8333%!important;top:69.0799%!important;width:6.0256%!important;height:13.6740%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(8){left:21.5385%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(9){left:27.6923%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(10){left:34.1026%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(11){left:40.7692%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(12){left:60.0000%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(13){left:67.1795%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(14){left:73.8462%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(15){left:82.0513%!important;top:35.0840%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(16){left:60.0000%!important;top:14.0756%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(17){left:67.1795%!important;top:14.0756%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="decks"] .glass-stock>.deck-spine:nth-child(18){left:74.1026%!important;top:14.0756%!important;width:4.6154%!important;height:9.6639%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(1){left:8.9378%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(2){left:18.2642%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(3){left:27.0725%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(4){left:36.6580%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(5){left:45.2073%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(6){left:57.3834%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(7){left:65.9326%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:first-of-type>.foil:nth-child(8){left:74.4819%!important;top:68.8593%!important;width:5.9585%!important;height:14.1151%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(1){left:10.1036%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(2){left:16.5803%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(3){left:22.7979%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(4){left:28.7565%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(5){left:51.8135%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(6){left:58.2902%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(7){left:64.7668%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="packs"] .shelf:nth-of-type(2)>.foil:nth-child(8){left:71.2435%!important;top:33.4034%!important;width:4.6632%!important;height:10.5042%!important;z-index:1!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(1){left:8.8863%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(2){left:15.0474%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(3){left:20.9716%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(4){left:26.8957%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(5){left:33.0569%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(6){left:39.2180%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(7){left:45.1422%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(8){left:51.3033%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(9){left:57.4645%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(10){left:63.6256%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(11){left:69.5498%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(12){left:75.7109%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(13){left:81.8720%!important;top:69.3003%!important;width:4.0284%!important;height:9.7041%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(14){left:9.7156%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(15){left:16.1137%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(16){left:22.0379%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(17){left:28.1991%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(18){left:34.3602%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(19){left:40.2844%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(20){left:46.4455%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(21){left:52.8436%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(22){left:59.0047%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(23){left:65.4028%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(24){left:71.5640%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(25){left:77.7251%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="singles"] .glass-stock>.stall-face:nth-child(26){left:83.8863%!important;top:77.9017%!important;width:4.2654%!important;height:9.2630%!important;z-index:4!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="swap"] i{left:40%!important;right:auto!important;top:74.9596%!important;width:8%!important;height:1.6272%!important;background:transparent!important;box-shadow:none!important}
+.market-room .market-world[data-home-bar-r34=true] [data-stall="swap"] i[data-active=true]{background:#b3f1cd!important;box-shadow:0 0 4px #d4ffde!important}
+.market-room .market-world[data-home-bar-r34=true]>.home-bar-clerk-hit-r34{height:14.5%!important}
+
+.market-room .market-world[data-home-bar-r34=true]>img.home-bar-clerk-still-r34{position:absolute;display:block;transform:translateX(-50%);z-index:2;pointer-events:none}
+.market-room .market-world[data-home-bar-r34=true]:has(>.home-bar-clerk-r34[data-frame])>img.home-bar-clerk-still-r34{display:none!important}
+
+/* R44 arrival art is an independent physical character, hidden outside the viewport. */
+.market-room .market-world[data-home-bar-r34=true]>.home-bar-clerk-r34[data-visible=false]{visibility:hidden}

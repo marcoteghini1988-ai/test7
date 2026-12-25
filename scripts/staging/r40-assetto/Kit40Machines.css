@@ -91,3 +91,22 @@
 .kit40-slot{height:7.5%;padding:1px 1px 2px!important;justify-content:center;gap:0}
 .kit40-slot>img,.kit40-slot>.fleet3d-model-slot{height:68%;flex:0 1 68%;min-height:0}
 .kit40-slot>span:not(.fleet3d-model-slot){flex:0 0 auto;line-height:1}
+/* Suitcase apertures are rectangular. The native detail component normally
+   requests a square canvas, which overflows the short central recess.
+   Bind the renderer exactly to its available aperture, including on Fold. */
+.kit40-slide-current>.fleet3d-model-slot,.kit40-slide-neighbor>.fleet3d-model-slot {
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;
+}
+.kit40-slot>.fleet3d-model-slot {aspect-ratio:auto!important;min-height:0!important;min-width:0!important;}
+/* Engraved identifiers belong to the case's upper metal rails, outside the
+   recessed objects. The full pocket can now display its actual 3D machine. */
+.kit40-slot{padding:1px 2px 2px!important}
+.kit40-slot>img,.kit40-slot>.fleet3d-model-slot{width:93%;height:94%;flex:0 1 94%;min-height:0}
+.kit40-slot>span:not(.fleet3d-model-slot){
+ position:absolute;left:50%;top:calc(-1 * clamp(6px,1.45cqw,10px));transform:translateX(-50%);
+ color:#292119;font:900 clamp(7px,1.92cqw,12px)/1.05 Georgia,serif;
+ letter-spacing:.035em;text-transform:uppercase;
+ text-shadow:0 .7px 0 #dfc798b5,0 -1px 0 #0009;
+ white-space:nowrap;pointer-events:none;
+}
