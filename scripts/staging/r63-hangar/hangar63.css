@@ -1,0 +1,9 @@
+/* Preview controls are outside the swipe-sensitive bay-stage and never replace the repair deck. */
+.machine-bay .owned-hangar-open.hangar63-catalog{position:absolute;z-index:4;top:max(calc(env(safe-area-inset-top) + 82px),12cqh);left:0;right:0;width:max-content;max-width:90%;margin:0 auto;transform:none;min-height:38px;padding:5px 13px;font:700 clamp(12px,3.3cqw,15px)/1.15 system-ui;white-space:nowrap;touch-action:manipulation}
+.machine-bay .bay-preview-nav63{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;margin:5px auto 0;width:min(280px,70cqw);pointer-events:auto;color:#ffe8b1;touch-action:manipulation}
+.machine-bay .bay-preview-nav63 b{display:block;font:700 12px/1.1 system-ui;font-variant-numeric:tabular-nums}
+.machine-bay .bay-preview-nav63 small{display:block;font:600 10px/1.2 system-ui;margin-top:3px;color:#d9e7dd}
+.machine-bay .preview-arrow63{padding:0;width:34px;height:34px;border-radius:50%;border:1px solid #d5b278;background:linear-gradient(145deg,#24484c,#10252a);color:#fff0c0;font:700 24px/30px system-ui;box-shadow:0 2px 6px #0007;touch-action:manipulation;pointer-events:auto}
+.machine-bay .preview-arrow63:disabled{opacity:.42}
+.owned-hangar .hangar-search63{display:block;box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;color:#ffeac4;background:#132c30;border:1px solid #746843;border-radius:7px;min-height:36px;padding:5px 10px;font:14px system-ui;touch-action:manipulation}
+.owned-hangar .hangar-search63::placeholder{color:#d5c6ae}
