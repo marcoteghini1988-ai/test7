@@ -42,7 +42,7 @@ s=one(s,'s.scene.updateMatrixWorld(true);s.camera.updateMatrixWorld(true);',"""s
 p.write_text(s)
 p=root/'overhaul/VillagePanels.jsx';s=p.read_text()
 s=one(s,"import {motherMachineBattleArt} from '../motherMachineArt.js';","import {motherMachineBattleArt} from '../motherMachineArt.js';\nimport {officialSupportBattleArt} from './officialSupportBattleArt.js';")
-s=one(s,"const art=index?model?.visual?.replace(/^\\/assets/,ASSET_ROOT):motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT);","const art=index?officialSupportBattleArt(id,unit?.rarita,ASSET_ROOT):unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;")
+s=one(s,"const art=index?model?.visual?.replace(/^\\/assets/,ASSET_ROOT):unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;","const art=index?officialSupportBattleArt(id,unit?.rarita,ASSET_ROOT):unit?motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT):null;")
 s=one(s,'side="enemy" detail art={art} name={label}/>','side="enemy" detail fitPreview physicalPreview art={art} name={label}/>')
 p.write_text(s)
 # Preserve the newly approved two-view sprites in Hangar (same as battle).
