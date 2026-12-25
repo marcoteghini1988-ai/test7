@@ -46,6 +46,7 @@ main:not(.interior) button[data-edificio-home]:focus-visible {
   outline:2px solid #fff0c1!important; outline-offset:3px;
 }
 </style>
+<style id="eclissi-r52-arena-ground">main button:has(>img[data-plot="arena"])::before{display:none!important}</style>
 <main><canvas id="view" aria-label="Cittadella tridimensionale"></canvas><button id="cryptBeacon" hidden aria-label="Una luce misteriosa sopra la Cripta"></button><header><div><small>Eclissi Stellare</small><h1 id="title">Cittadella</h1></div><nav><button id="mapOpen" type="button" aria-haspopup="dialog">Mappa</button> <a id="back">← Gioco</a></nav></header><footer><p id="message" aria-live="polite">Caricamento della cittadella…</p><button id="overview" hidden>Vista villaggio</button> <button id="enter" hidden>Entra</button> <button id="upgrade" hidden>Migliora</button> <button id="exit" hidden>Torna al villaggio</button><p id="demo" hidden>Ampliamento di prova · solo per questa visita</p></footer><dialog id="mapDialog" aria-label="Mappa delle dodici arene"><div id="sheet"><img id="mapArt" alt="Continente con le dodici arene numerate da I a XII"><canvas id="roller" aria-hidden="true"></canvas></div><button id="mapClose" type="button">Chiudi mappa</button></dialog></main>
 <script>
 /* Same authored city, embedded by the real game Home; no new scene copy. */
