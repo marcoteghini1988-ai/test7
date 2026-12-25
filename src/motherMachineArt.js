@@ -34,6 +34,7 @@ export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,r
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  if(campaignEncounterMotherById(shipId))return null;
  const model=motherMachineModel(shipId,rarita);
+ if(shipId==='N00'&&model)return assetRoot+'/mother-cards/voltillery-ram/'+rarita+'.png';
  if(shipId==='R01'&&rarita==='Comune')return assetRoot+'/guardian-common-faces/mother-R01-0.webp';
  if(['E01','E02'].includes(shipId)&&['Comune','Rara'].includes(rarita))return assetRoot+'/guardian-common-faces/mother-'+shipId+'-'+rarityIndex(rarita)+'.webp';
  const key=rarityKeys[rarita];

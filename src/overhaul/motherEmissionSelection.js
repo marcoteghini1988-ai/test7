@@ -3,6 +3,7 @@
 // authoritative for all untouched authored game models.
 export function selectMotherEmissionAnchors({kind,id,rarity,authored,artAssetPath},calibrations,candidate,corvoCalibrations=null,falcoCalibrations=null,nefelarcaCalibrations=null){
  if(kind!=='mother'||!authored)return null;
+ if(id==='N00'&&artAssetPath?.includes('/voltillery-ram/N00-'))return null;
  const key=id+'-'+rarity;
  if(id==='E02'&&artAssetPath?.endsWith('/vortiluce-to3d/'+key+'.glb'))return null;
  if(id==='E01'&&nefelarcaCalibrations){

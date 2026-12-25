@@ -17,8 +17,9 @@ test('Voltillery collection cards use the four real frames, N00 lightning and co
   const asset=motherMachineCardAsset('N00',rarity);
   const png=readFileSync(new URL(`../public${asset}`,import.meta.url));
   assert.equal(png.subarray(1,4).toString(),'PNG');
-  assert.equal(png.readUInt32BE(16),3072);
-  assert.equal(png.readUInt32BE(20),4608);
+  assert.equal(asset,'/assets/mother-cards/voltillery-ram/'+rarity+'.png');
+  assert.equal(png.readUInt32BE(16),1024);
+  assert.equal(png.readUInt32BE(20),1536);
   const spec=motherMachineCardFields('N00',rarity);
   assert.equal(spec.elementId,'ionic');
   assert.equal(spec.element,'LIGHTNING');

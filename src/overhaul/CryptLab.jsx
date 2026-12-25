@@ -87,7 +87,7 @@ function View({stations,ring,index,select,focus,t,toggle,reveal,onSettled}){
  const canvas=useRef(),images=useRef([]),engine=useRef(),gesture=useRef(),pos=useRef(index),anim=useRef(),fallback=useRef();
  const [flat,setFlat]=useState(false);
  const modelSpin=useRef(0);
- const rotateModel=focus&&stations[index]?.guardian.motherId==='E02'&&stations[index]?.motherPlaced&&!flat;
+ const rotateModel=focus&&['N00','E02'].includes(stations[index]?.guardian.motherId)&&stations[index]?.motherPlaced&&!flat;
  const latest=useRef();latest.current={stations,images:images.current,zoom:focus?1:0,modelSpin:modelSpin.current};
  function sync(n){
   pos.current=n;

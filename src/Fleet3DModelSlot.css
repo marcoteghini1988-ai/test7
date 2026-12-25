@@ -23,14 +23,14 @@
 .live-escort:has(.fleet3d-model-slot--ready) .f3d-escort-hull{visibility:hidden;}
 
 /* Leave the hitbox, vital controls and original fallback art in place. */
-.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"],[data-falco-wear="1"],[data-nefelarca-wear="1"],[data-vortiluce-wear="1"]) .fleet3d-render-canvas,
-.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"],[data-falco-wear="1"],[data-nefelarca-wear="1"],[data-vortiluce-wear="1"]) .fleet-ship-img {
+.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"],[data-falco-wear="1"],[data-nefelarca-wear="1"],[data-ram-wear="1"],[data-vortiluce-wear="1"]) .fleet3d-render-canvas,
+.official-mother:is([data-lince-wear="1"],[data-vespa-wear="1"],[data-corvo-wear="1"],[data-falco-wear="1"],[data-nefelarca-wear="1"],[data-ram-wear="1"],[data-vortiluce-wear="1"]) .fleet-ship-img {
  transform-origin:50% 84%;
  rotate:-6deg;
  translate:0 3%;
  filter:grayscale(1) brightness(.92);
 }
-.es-math-scope .official-mother:is([data-lince-wear]:not([data-lince-wear="0"]),[data-vespa-wear]:not([data-vespa-wear="0"]),[data-corvo-wear]:not([data-corvo-wear="0"]),[data-falco-wear]:not([data-falco-wear="0"]),[data-nefelarca-wear]:not([data-nefelarca-wear="0"]),[data-vortiluce-wear]:not([data-vortiluce-wear="0"])) .fleet-ship-img {
+.es-math-scope .official-mother:is([data-lince-wear]:not([data-lince-wear="0"]),[data-vespa-wear]:not([data-vespa-wear="0"]),[data-corvo-wear]:not([data-corvo-wear="0"]),[data-falco-wear]:not([data-falco-wear="0"]),[data-nefelarca-wear]:not([data-nefelarca-wear="0"]),[data-ram-wear]:not([data-ram-wear="0"]),[data-vortiluce-wear]:not([data-vortiluce-wear="0"])) .fleet-ship-img {
  filter:grayscale(var(--hull-wear)) brightness(calc(1 - .65 * var(--hull-wear))) !important;
 }
 
@@ -44,3 +44,11 @@
 
 /* Vortiluce is airborne while functional; a wreck settles onto the same clear field. */
 .es-math-scope .f3d-approved-layout .live-fighter--player .official-mother[data-vortiluce-wear="1"] .fleet3d-model-slot--mother.fleet3d-model-slot--ready {transform:translateY(-32px);}
+
+.official-mother[data-voltillery-view] .f3d-craft-hover{animation:none!important}
+.official-mother[data-voltillery-view] .f3d-flight-reactors{display:none}
+/* Preserve the contact points and silhouette at every damage level. */
+.es-math-scope .official-mother[data-ram-wear] :is(.fleet3d-render-canvas,.fleet-ship-img){
+ rotate:0;translate:0 0;
+ filter:grayscale(var(--hull-wear)) brightness(calc(1 - .44 * var(--hull-wear))) contrast(calc(1 + .16 * var(--hull-wear))) !important;
+}

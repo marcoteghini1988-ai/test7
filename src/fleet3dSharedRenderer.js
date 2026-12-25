@@ -34,7 +34,7 @@ function createRenderer(){
    if(s.canvas.width!==w||s.canvas.height!==h){s.canvas.width=w;s.canvas.height=h;}
    const t=(now-s.start)/1000,ar=w/h,activity=s.pulse?Math.max(0,1-(now-s.pulse)/1000):0;
    const wear=Number(s.canvas.parentElement.dataset.hullWear)||0;
-   const groundedWreck=s.kind==='mother'&&['C03','R01','E01','E02'].includes(s.id)&&wear===1;
+   const groundedWreck=s.kind==='mother'&&['N00','C03','R01','E01','E02'].includes(s.id)&&wear===1;
    if(s.model.setTransformation)s.model.setTransformation(s.reduced?1:Math.min(1,t/1.75));
    s.model.update(s.reduced||groundedWreck?0:t*s.motion.rate,groundedWreck?0:activity);
    s.carrier.position.y=0;s.carrier.updateMatrixWorld(true);
@@ -89,7 +89,7 @@ function registerResolvedFleet3DSlot(canvas,{kind,id,rarity,side,fusionPartner=n
  const castGeometry=new THREE.PlaneGeometry(Math.max(size.x,size.z)*3.1,Math.max(size.x,size.z)*3.1),castMaterial=new THREE.ShadowMaterial({opacity:.56,depthWrite:false,transparent:true});
  const castPlane=new THREE.Mesh(castGeometry,castMaterial);castPlane.rotation.x=-Math.PI/2;castPlane.position.set(originalCenter.x,-.003,originalCenter.z);castPlane.receiveShadow=true;castPlane.visible=!detail;castPlane.renderOrder=-2;scene.add(castPlane);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,Math.max(100,radius*20));
- const wear=canvas.parentElement.hasAttribute('data-hull-wear')?(kind==='mother'&&['C03','R01','E01','E02'].includes(id)?createCorvoWear(model.group,{fadeEmission:id==='E02'}):kind==='mother'&&id==='C02'?createVespaWear(model.group):createLinceWear(model.group,side)):null;
+ const wear=canvas.parentElement.hasAttribute('data-hull-wear')?(kind==='mother'&&['N00','C03','R01','E01','E02'].includes(id)?createCorvoWear(model.group,{fadeEmission:['E02','N00'].includes(id)}):kind==='mother'&&id==='C02'?createVespaWear(model.group):createLinceWear(model.group,side)):null;
  const s={scene,model,carrier,wear,emissionAnchors:selectMotherEmissionAnchors({kind,id,rarity,authored:model.__art,artAssetPath:model.artAssetPath},emissionCalibrations,null,corvoCalibrations,falcoCalibrations,nefelarcaCalibrations),airborne,lift,motion:fleetIdleMotion(kind,id),shadow,bounds:new THREE.Box3(),camera,canvas,ctx:canvas.getContext('2d'),kind,id,fusionPartner,side,detail,size,center,radius,pitchAngle,span:size.y,ready:false,texturesReady:false,onReady,onError,paused,start:performance.now(),frames:0,reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,pulse:0};slots.add(s);s.texturesReady=true;canvas.parentElement.dataset.surfaceArt='authored-model';if(model.artAssetPath)canvas.parentElement.dataset.artAssetPath=model.artAssetPath;if(model.motionName)canvas.parentElement.dataset.authoredAnimation=model.motionName;
  return {pulse(){s.pulse=performance.now();},dispose(){slots.delete(s);wear?.dispose();model.dispose();shadowGeometry.dispose();shadowMaterial.dispose();shadowTexture.dispose();castGeometry.dispose();castMaterial.dispose();key.shadow.map?.dispose();if(!slots.size&&singleton&&!projectionQaMode){singleton.destroy();singleton=null;}}};
  }catch(e){model?.dispose();canvas.parentElement.dataset.model3d='fallback';canvas.parentElement.dataset.modelError=String(e);onError?.(e);return {pulse(){},dispose(){}};}

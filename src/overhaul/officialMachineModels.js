@@ -13,7 +13,7 @@ export function hasOfficialMachineModel(kind,id,rarity){return (kind==='mother'?
 const isEvolution=(kind,id,rarity)=>kind==='mother'&&id==='C01'&&['Rara','Epica','Leggendaria'].includes(rarity);
 export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
  if(!hasOfficialMachineModel(kind,id,rarity))return null;
- if(kind==='mother'&&id==='N00'&&rarity==='Leggendaria')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
+ if(kind==='mother'&&id==='N00')return root(import.meta.env?.VITE_ASSET_ROOT||assetRoot)+'/voltillery-ram/N00-'+rarity+'.glb';
  if(kind==='mother'&&id==='E02'){
   const base=import.meta.env?.VITE_ASSET_ROOT||assetRoot;
   return root(base)+'/vortiluce-to3d/E02-'+rarity+'.glb';
@@ -44,6 +44,7 @@ export function officialMachineModelPath(kind,id,rarity,assetRoot='/assets'){
 // the old C02/R01 echo models until those redesigns receive new 3D geometry.
 export const GUARDIAN_ECHO_MODEL_IDS=Object.freeze(['C01','E02','N00','C02','E01','L03','L01','C03','R01']);
 export function guardianEchoModelPath(id,assetRoot='/assets'){
+ if(id==='N00')return root(assetRoot)+'/voltillery-2475/N00-Leggendaria.glb';
  if(!GUARDIAN_ECHO_MODEL_IDS.includes(id))return null;
  if(['C01','C02','C03','R01','E01','E02'].includes(id))return officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
  return officialMachineModelPath('mother',id,'Leggendaria',assetRoot)||officialModelDirectory('mother',assetRoot)+id+'-Leggendaria.glb';
@@ -58,6 +59,10 @@ export const RELEASE_MACHINE_FILES=Object.freeze([...new Set([
 // TO3D supplies a colour texture but no metal/roughness map. Match the
 // approved lighting in every view, including the Crypt's standalone loader.
 export function prepareMachineSurface(group,url){
+ if(url.includes('/voltillery-ram/N00-')){
+  group.rotation.y-=Math.PI/2;
+  group.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))m.metalness*=.65});return;
+ }
  // Vortiluce's approved GLBs already carry metal/roughness and emissive maps.
  // Preserve those textures; balance the metallic response in the non-HDR crypt.
  if(/\/vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(url)){
@@ -91,5 +96,5 @@ export function prepareMachineSurface(group,url){
 
 // A Guardian echo is an independent consumer of the original Legendary sculpture.
 export function streamedMachineFile(file,light){
- return light && (/^vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
+ return light && (/^voltillery-ram\/N00-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vortiluce-to3d\/E02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^nefelarca-to3d\/E01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^falco-to3d\/R01-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^lince-to3d\/C01-(Rara|Epica|Leggendaria)\.glb$/.test(file)||/^corvo-to3d\/C03-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file)||/^vespa-to3d\/C02-(Comune|Rara|Epica|Leggendaria)\.glb$/.test(file));
 }

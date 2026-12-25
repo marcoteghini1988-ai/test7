@@ -11,9 +11,9 @@ const base=import.meta.env.BASE_URL;
 const root=base+'world2475/assets/';
 const step=Math.PI/5;
 const tau=Math.PI*2;
-function dispose(group){
+function dispose(group,full=false){
  const used=new Set();
- group.traverse(o=>{if(o.geometry)used.add(o.geometry);for(const m of [].concat(o.material||[])){used.add(m);if(m.map)used.add(m.map)}});
+ group.traverse(o=>{if(o.geometry)used.add(o.geometry);for(const m of [].concat(o.material||[])){used.add(m);if(m.map)used.add(m.map);if(full)for(const t of Object.values(m))if(t?.isTexture)used.add(t)}});
  used.forEach(o=>o.dispose());
 }
 // Radial joints and changing patina are continuous across the ten bays.
@@ -398,7 +398,7 @@ export function gallery(canvas,ring,initial,fail,present){
   const rarity=station.motherRarity||nativeMotherRarity(id);
   const key=id+':'+rarity;
   if(unit.modelKey!==key){
-   if(unit.model){unit.bay.remove(unit.model);dispose(unit.model);unit.model=null;}
+   if(unit.model){unit.bay.remove(unit.model);dispose(unit.model,unit.model.userData.ram);unit.model=null;}
    unit.modelKey=key;unit.error=false;unit.loading=false;
   }
   if(unit.loading||unit.model||unit.error)return;
@@ -406,19 +406,18 @@ export function gallery(canvas,ring,initial,fail,present){
   if(!url){unit.error=true;dirty=true;return}
   unit.loading=true;
   loader.load(url,g=>{
-   if(stopped||unit.modelKey!==key){dispose(g.scene);return}
+   if(stopped||unit.modelKey!==key){dispose(g.scene,id==='N00');return}
    const model=g.scene;
    prepareMachineSurface(model,url);
-   // Give the low-profile starter its approved elevated viewing angle.
-   if(id==='N00'){model.rotation.x=.35;model.rotation.y=-.28}
+
    model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
    const box=new T.Box3().setFromObject(model,true),sz=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
    const k=(ring?4.25:4)/(['E01','E02'].includes(id)?sz.x:Math.max(sz.x,sz.y,sz.z));
    model.scale.multiplyScalar(k);model.position.set(-center.x*k,(.88)-box.min.y*k,z-center.z*k);
-   if(id==='E02'){
+   if(id==='E02'||id==='N00'){
     // Rotate the true model about its own centre rather than moving the whole hall.
     const pivot=new T.Group();pivot.position.set(0,.88-box.min.y*k,z);
-    model.position.set(-center.x*k,0,-center.z*k);pivot.add(model);unit.bay.add(pivot);unit.model=pivot;
+    model.position.set(-center.x*k,0,-center.z*k);pivot.add(model);unit.bay.add(pivot);pivot.userData.ram=id==='N00';unit.model=pivot;
    }else{unit.bay.add(model);unit.model=model;}
    unit.loading=false;dirty=true;
   },undefined,()=>{if(unit.modelKey===key){unit.error=true;unit.loading=false;dirty=true}});
@@ -467,9 +466,9 @@ export function gallery(canvas,ring,initial,fail,present){
    unit.broken.scale.setScalar(1-repair);unit.broken.position.y=.6*repair;
    unit.broken.visible=!ready;
    if(active&&st.motherPlaced)machine(unit,st);
-   if(!active&&unit.model){unit.bay.remove(unit.model);dispose(unit.model);unit.model=null;}
+   if(!active&&unit.model){unit.bay.remove(unit.model);dispose(unit.model,unit.model.userData.ram);unit.model=null;}
    if(unit.model){unit.model.visible=st.motherPlaced;
-    if(st.guardian.motherId==='E02'){
+    if(['E02','N00'].includes(st.guardian.motherId)){
      const inspecting=current.zoom>0&&Math.abs(((i-position)%10+15)%10-5)<.1;
      unit.model.rotation.y=inspecting?(current.modelSpin||0):0;
      if(inspecting)canvas.dataset.motherSpin=String(unit.model.rotation.y);else delete canvas.dataset.motherSpin;
@@ -504,6 +503,7 @@ export function gallery(canvas,ring,initial,fail,present){
  },destroy(){
   stopped=true;cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('webglcontextlost',fail);
   if(firstFrame)gl.deleteSync(firstFrame);
+  for(const bay of bays)if(bay.model?.userData.ram){bay.bay.remove(bay.model);dispose(bay.model,true)}
   dispose(scene);renderer.dispose();unit.dispose();disc.dispose();resources.forEach(m=>m.dispose());
  }};
 }

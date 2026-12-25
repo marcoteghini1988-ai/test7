@@ -9,7 +9,7 @@ export const FLEET_IDLE_MOTION=Object.freeze({
   'NPC-05-02':P('balanced-turbine',.78,1.44,.045,1.3),'NPC-06-01':P('ion-orbit',.59,.82,.062,.7),'NPC-06-02':P('current-wing-glide',.91,1.37,.091,1.5),'NPC-06-04':P('spark-skating',.67,1.17,.019,.2),'NPC-06-08':P('ring-stabilization',.52,.64,.051,1.8),'NPC-07-06':P('quarry-bat-glide',.88,1.7,.047,.4),
   'NPC-08-01':P('ice-feather-glide',.62,.91,.05,.4),'NPC-08-04':P('crystal-glider',.77,1.25,.032,1.5),'NPC-08-07':P('frost-bell-suspension',.44,.58,.084,2),'NPC-09-01':P('horizon-sail',.62,.79,.106,.5),'NPC-09-02':P('air-spiral-orbit',.77,1.17,.062,.9),'NPC-09-03':P('swallow-drift',.95,1.58,.095,1.2),'NPC-09-04':P('kite-buoyancy',.61,1.02,.12,.7),'NPC-09-05':P('bastion-balance',.43,.51,.027,2.1),'NPC-09-08':P('sky-rotor',.81,1.29,.055,1.8),'NPC-10-02':P('radiant-lily',.49,.64,.08,.3),'NPC-10-04':P('sun-sail',.61,.94,.11,1.1),'NPC-10-07':P('crystal-moth',.97,1.8,.074,2.2),'NPC-11-02':P('sandstone-float',.45,.57,.029,1.6),'NPC-12-01':P('prism-bubble',.56,.73,.058,.8),'NPC-12-02':P('pearl-glider',.8,1.27,.083,2),'NPC-12-03':P('spring-ring',.58,.81,.041,1.5),'NPC-12-06':P('glass-sail',.63,.96,.102,.4),'NPC-12-08':P('crown-buoyancy',.47,.61,.034,1.7),
   S01:P('ember-pistons-and-reactor',.95),S02:P('frost-shield-articulation',.60),S03:P('tide-stabilizer-movement',.78),
-  N00:P('reactor-stabilizers',.88,1.15,.032,.2),
+  N00:P('ram-planted',0),
   C01:P('hydraulic-weight-shift',.53),
   C02:P('rapid-insect-wings',1.45,3.3,.07,1),
   C03:P('slow-corvid-wingbeat',.83,1.5,.105,.6),
