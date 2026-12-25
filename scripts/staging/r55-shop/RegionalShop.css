@@ -1,0 +1,13 @@
+/* Each local panorama has the exact R51 geometry.  The mask is the approved
+ * Home counter's alpha silhouette, but the foreground pixels are from the
+ * local architecture itself, not the Home texture. */
+.market-room .market-world[data-regional-bar-r55] > img.regional-bar-mask-r55{
+ mask-size:100% 100%;mask-repeat:no-repeat;mask-mode:alpha;
+ -webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
+}
+.market-room .market-world[data-regional-bar-r55] .r55-regional-mark{
+ position:absolute;display:none;
+}
+/* Keep the common building header/return and native shop ledger authoritative.
+ * Only the panoramic four-station geometry/proportion changes here. */
+.market-room .market-world[data-regional-bar-r55] [data-stall="swap"]>i{opacity:0}
