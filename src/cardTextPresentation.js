@@ -99,7 +99,7 @@ export function localizedCardText(definition,locale=getCardTextLocale()){
  if(stormCapacitorVariant(definition.id)){const w=stormWords(stormCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(commandLanceVariant(definition.id)){const w=lanceWords(lanceCard(definition.id),normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
  if(probeHammerVariant(definition.id)){const c=probeCard(definition.id),w=cardWords(c,normalizeCardTextLocale(locale));return {name:w.name,description:w.description,category:w.values[2],rarity:w.values[3]};}
- if(hasCardTextLayer(definition.id)&&!hasLegendaryFront(definition.id)){
+ if(typeof definition.id==='string'&&hasCardTextLayer(definition.id)&&!hasLegendaryFront(definition.id)){
   const source=WEAPON_NEAR_FINAL_BY_ID[definition.id],p=source.effectSpec.weaponProfile;
   return {name:dictionary.coreName,description:format(dictionary.coreDescription,{stages:p.damageStages.join(' / '),turns:p.durationTurns}),
    category:dictionary.weapon,rarity:dictionary.rarities[source.rarita]};
