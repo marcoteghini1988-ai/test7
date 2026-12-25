@@ -16,13 +16,14 @@ new=""" if(!stageAccess()||!storage)return false;
   const migrationKey='eclissi-collaudo-event-horizon-release:v1';
   if(!EVENT_HORIZON.releaseReady||storage.getItem(migrationKey)==='done')return false;
   const mothers=readShipCollection(storage);
-  if(!mothers.cards.some(m=>m.shipId===EVENT_HORIZON.id)){
+  const missing=!mothers.cards.some(m=>m.shipId===EVENT_HORIZON.id);
+  if(missing){
    const rarity=nativeMotherRarity(EVENT_HORIZON.id);
    const next=grantShipCopy(mothers,EVENT_HORIZON.id,rarity);
    writeShipCollection(next,storage);
   }
   storage.setItem(migrationKey,'done');
-  return true;
+  return missing;
  }
  let inventory=readFleetInventory(storage),mothers=readShipCollection(storage),supports=readSupportCollection(storage);"""
 assert s.count(old)==1, 'stage collection seed anchor'

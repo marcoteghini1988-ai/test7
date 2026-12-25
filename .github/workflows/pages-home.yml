@@ -26,7 +26,7 @@ jobs:
       (github.event.before == '725433c87cf6d7418bf9418295421cbf2b9b4af3' && github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]') ||
       (github.event.before == '190a164000ae5d48c3c14996d15e588fa35b1945' && github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]') ||
       (github.event.before == '29cbb4ad7b401cf3d155d64bf26a14ac63d8301a' && github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]') ||
-      (github.event.before == 'ff0e9a281fbbc8876f8959c5d70e8e036a9fb389' && github.event.head_commit.message == 'Collaudo R50 lati commessa e decima madre [pages-stage-r50-shop-crypt]') ||
+      (github.event.before == '680f8133ce016c5ede9e7cc43b252eb60923df95' && github.event.head_commit.message == 'Collaudo R50 lati commessa e decima madre [pages-stage-r50-shop-crypt]') ||
       (github.event.before == '4a7fdcabd7c3b49cd137b0707164e4f15660d9ce' && github.event.head_commit.message == 'Rifinitura R8.1 atterraggio del premio Vento [pages-stage-r8-atterraggio]') ||
       (github.event.before == 'cc01a08c5cbc79e197d04c80691fbd6fefa4d37b' && github.event.head_commit.message == 'Collaudo R8 arene, monitor e meccaniche rifinite [pages-stage-r8-rifiniture]') ||
       (github.event.before == '7a2dde9ad81f9bc0309c2a31900c24bf40db51fb' && github.event.head_commit.message == 'Collaudo R7 gallerie, missioni e movimenti [pages-stage-r7-gallerie]') ||
