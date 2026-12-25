@@ -36,6 +36,9 @@ test('release preserves normal public assets and only the fixed Helios subscene'
   'assets/strategy-cards/strategy-01-text-base.jpg':'local SVG overlay template',
   'assets/authored-collection/book-original.png':'preserved album artwork',
   'assets/authored-collection/book-spread.webp':'runtime album texture',
+  'assets/authored-npc-mothers/concepts/NPC-01-04.webp':'approved front',
+  'assets/authored-npc-mothers/concepts/NPC-01-04-rear.webp':'approved rear',
+  'assets/authored-npc-mothers/models/manifest.json':'legacy model catalog',
   'assets/strategy-cards/strategy-01.jpg':'original pinned strategy art',
  })){
   const file=join(src,rel);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);
@@ -78,6 +81,14 @@ test('release preserves normal public assets and only the fixed Helios subscene'
  assert.deepEqual(await readFile(join(out,albumSource)),await readFile(join(src,albumSource)));
  await assert.rejects(readFile(join(lightOut,albumSource)),{code:'ENOENT'});
  assert.deepEqual(await readFile(join(lightOut,albumArt)),await readFile(join(src,albumArt)));
+ // Concept WebPs are resolved from the immutable VITE_ASSET_ROOT on Pages; offline builds retain them.
+ for(const name of ['NPC-01-04.webp','NPC-01-04-rear.webp']){
+  const rel='assets/authored-npc-mothers/concepts/'+name;
+  assert.deepEqual(await readFile(join(out,rel)),await readFile(join(src,rel)));
+  await assert.rejects(readFile(join(lightOut,rel)),{code:'ENOENT'});
+ }
+ const npcManifest='assets/authored-npc-mothers/models/manifest.json';
+ assert.deepEqual(await readFile(join(lightOut,npcManifest)),await readFile(join(src,npcManifest)));
  const fronts='assets/fleet-weapon-fronts/full-bleed';
  assert.equal(await readFile(join(out,fronts,'sixth/remote.webp'),'utf8'),'six');
  assert.equal(await readFile(join(out,fronts,'eighth/remote.webp'),'utf8'),'eight');

@@ -1,0 +1,28 @@
+/* Native two-view artwork. Keep all existing hitboxes and HUD anchors. */
+.fleet25d-slot{position:absolute;inset:0;display:block;pointer-events:none;overflow:visible}
+.fleet25d-body{position:relative;display:block;width:100%;height:100%}
+.fleet25d-body>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.fleet25d-body:after{content:"";position:absolute;inset:0;pointer-events:none;mask:var(--sprite-mask) center / contain no-repeat;-webkit-mask:var(--sprite-mask) center / contain no-repeat;background:radial-gradient(ellipse at 30% 42%,#321b12c8 0%,#6a39245e 11%,transparent 25%),radial-gradient(ellipse at 72% 61%,#25150dd1 0%,#8d503c5c 10%,transparent 22%),radial-gradient(ellipse at 51% 28%,#221918b8 0%,transparent 20%);opacity:0}
+.fleet25d-slot[data-sprite-wear="75"] .fleet25d-body>img{filter:saturate(.79) brightness(.93) drop-shadow(0 2px 2px #0008)}
+.fleet25d-slot[data-sprite-wear="75"] .fleet25d-body:after{opacity:.33}
+.fleet25d-slot[data-sprite-wear="25"] .fleet25d-body>img{filter:saturate(.5) brightness(.76) contrast(1.05) drop-shadow(0 2px 2px #0008)}
+.fleet25d-slot[data-sprite-wear="25"] .fleet25d-body:after{opacity:.8}
+.fleet25d-slot[data-sprite-wear="0"] .fleet25d-body>img{filter:grayscale(1) brightness(.45) contrast(1.15) drop-shadow(0 2px 2px #0008)}
+.fleet25d-slot[data-sprite-wear="0"] .fleet25d-body:after{opacity:1}
+.fleet25d-slot[data-sprite-mobility="airborne"]:not([data-sprite-wear="0"]) .fleet25d-body{animation:fleet25d-float 4.6s var(--flight-phase,-.8s) ease-in-out infinite}
+@keyframes fleet25d-float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(-6px)}}
+.es-math-scope .f3d-approved-layout .official-mother[data-visual25d] .f3d-craft-hover,.es-math-scope .f3d-approved-layout .live-escort[data-visual25d] .f3d-craft-hover{animation:none!important;transform:none!important}
+.es-math-scope .f3d-approved-layout .official-mother[data-visual25d]:has(.fleet25d-slot[data-sprite25d="ready"]) .fleet-ship-img{visibility:hidden}
+.es-math-scope .f3d-approved-layout .official-mother[data-visual25d] .fleet25d-slot{width:206px;height:206px;inset:0 auto auto 55px;z-index:2}
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .fleet-ship-wrap.official-mother[data-visual25d]{transform:translateX(-50%) scale(.76)!important}
+.es-math-scope .f3d-approved-layout .live-fighter--player .fleet-ship-wrap.official-mother[data-visual25d]{transform:translateX(-50%) scale(.86)!important}
+.es-math-scope .f3d-approved-layout .live-escort[data-visual25d] .fleet25d-slot{left:-9px;top:-14px;width:112px;height:112px}
+.es-math-scope .f3d-approved-layout .live-fighter--enemy .live-escort[data-visual25d] .fleet25d-slot{left:-3px;top:-8px;width:100px;height:100px}
+.es-math-scope .f3d-approved-layout [data-visual25d] :is(.f3d-flight-reactors,.f3d-flight-floor-light,.f3d-flight-surface){visibility:hidden!important}
+/* Wrecks remain on the field as dark, motionless silhouettes; no healing/HP state changes. */
+.es-math-scope .live-root .live-escort--lost[data-visual25d]{opacity:.78;filter:none}
+.live-escort--lost[data-visual25d] .fleet25d-body>img{visibility:visible!important;opacity:1}
+.bay-machine .fleet25d-slot--detail{width:100%;height:100%;inset:0}
+.bay-machine .fleet25d-slot--detail .fleet25d-body>img{object-position:center bottom}
+.bay-machine .fleet25d-slot--detail .fleet25d-body:after{mask-position:center bottom;-webkit-mask-position:center bottom}
+@media (prefers-reduced-motion:reduce){.fleet25d-slot[data-sprite-mobility="airborne"] .fleet25d-body{animation:none}}

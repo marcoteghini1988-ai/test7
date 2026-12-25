@@ -2,6 +2,8 @@ import ArenaOrbit from './ArenaOrbit.jsx';
 import {arenaTrial} from './arenaTrial.js';
 import {hangarText} from './hangarText.js';
 import Fleet3DModelSlot from '../Fleet3DModelSlot.jsx';
+import FleetSprite25D from '../FleetSprite25D.jsx';
+import {supportSprite25D,prebossSprite25D} from '../fleet25dPresentation.js';
 import {hasOfficialMachineModel} from './officialMachineModels.js';
 import {motherMachineBattleArt} from '../motherMachineArt.js';
 import {ASSET_ROOT} from '../ShipPresentation.jsx';
@@ -309,6 +311,7 @@ function WorkshopBay({index,unit,selected,label,actions,onTap,phase}){
  const model=index&&unit?supportDefinition(unit.supportId):null;
  const kind=index?'support':'mother',id=index?model?.shipModelId:unit.shipId;
  const art=index?model?.visual?.replace(/^\/assets/,ASSET_ROOT):motherMachineBattleArt(id,unit.rarita,'enemy',ASSET_ROOT);
+ const sprite25D=unit?(index?supportSprite25D(id,unit.rarita,unit.supportId,'enemy',ASSET_ROOT):prebossSprite25D(id,unit.rarita,'enemy',ASSET_ROOT)):null;
  const room=new URL('./officina.webp',import.meta.url).href;
  return <div className="bay-cell" data-cell={index} data-phase={phase} aria-hidden={!selected} style={{left:lane[index]*100+'%','--room':'url("'+room+'")'}}>
   <img className="workshop-room" alt="" draggable="false" src={room}/>
@@ -323,7 +326,7 @@ function WorkshopBay({index,unit,selected,label,actions,onTap,phase}){
    <div className="lift-deck"/>
    <button type="button" className="bay-machine" data-empty={!unit} data-wide={!index&&id==='N00'}
     tabIndex={selected?0:-1} aria-label={label} aria-expanded={selected&&actions} onClick={()=>selected&&onTap()}>
-    {!unit?<span>＋</span>:hasOfficialMachineModel(kind,id,unit.rarita)?
+    {!unit?<span>＋</span>:sprite25D?<FleetSprite25D key={unit.instanceId+unit.rarita} kind={kind} id={id} rarity={unit.rarita} side="enemy" detail sprite={sprite25D} name={label}/>:hasOfficialMachineModel(kind,id,unit.rarita)?
      <Fleet3DModelSlot key={unit.instanceId} kind={kind} id={id} rarity={unit.rarita} side="enemy" detail art={art} name={label}/>:
      art?<img src={art} alt="" draggable="false"/>:label}
    </button>
