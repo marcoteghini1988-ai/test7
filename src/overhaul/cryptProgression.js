@@ -16,7 +16,9 @@ export function approvedCryptView(inventory,collection,now=Date.now()){
   const copies=(collection?.cards||[]).filter(c=>c.shipId===g.motherId);
   const card=['N00','E02'].includes(g.motherId)?copies.reduce((best,c)=>!best||rarityIndex(c.rarita)>rarityIndex(best.rarita)?c:best,null):copies[0],owned=!!card;
   const state=village.cryptStations[g.element]||{restored:false,motherPlaced:false,job:null};
-  return [g.element,{...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:['N00','R01','E01','E02'].includes(g.motherId)?card?.rarita:undefined}];
+  const record={...state,...(index===0?{restored:true,job:null}:{}),bossDefeated:claims.has(g.bossEncounterId),motherPlaced:state.motherPlaced&&owned,owned,motherRarity:['N00','R01','E01','E02'].includes(g.motherId)?card?.rarita:undefined};
+  if(g.motherId==='L-GRAVITY')record.motherRarity=copies.reduce((best,c)=>!best||rarityIndex(c.rarita)>rarityIndex(best.rarita)?c:best,null)?.rarita;
+  return [g.element,record];
  }));
  const progress=approvedCryptProgress(records);
  const restoredCount=Object.values(records).filter(station=>station.restored).length;

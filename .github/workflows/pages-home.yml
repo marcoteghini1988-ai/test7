@@ -18,6 +18,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.repository == 'marcoteghini1988-ai/test7' &&
       (github.event_name == 'workflow_dispatch' ||
+      (github.event.before == '92faaf28cc6edb2536450ff87526d44e11e89d04' && github.event.head_commit.message == 'Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]') ||
       (github.event.before == '7bcd0eb4d7a148bbc484336a263b5dcd61c56321' && github.event.head_commit.message == 'Pubblica solo la correzione dei terreni [pages-terreni]') ||
       (github.event.before == '0c8c4f58d531c1e994b6006c649c8c35cdaca946' && github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]') ||
       (github.event.before == 'ff652029d5dc45d45c05be580e034e4f6fddce38' && github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]') ||
@@ -164,6 +165,9 @@ jobs:
         run: |
           node --test src/terrainPresentation.test.js
           echo 'VITE_ASSET_ROOT=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/708ea4415887405cf44ca34580f25abaadc6cec8/public/assets/' >> "$GITHUB_ENV"
+      - name: Verifica Event Horizon nelle quattro rarità
+        if: github.event.head_commit.message == 'Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]'
+        run: node --test src/eventHorizonIntegration.test.js src/fleetNextMotherGeneratorBalance.test.js src/cityCampaignRoutes.test.js
       - run: npm run build:release
       - run: node scripts/verify-pages-home.mjs
       - name: Verifica Home e Fusioni prima del collaudo Acqua
@@ -1300,7 +1304,7 @@ jobs:
           fi
           node scripts/verify-pages-home.mjs
       - name: Verifica il peso del sito prima della pubblicazione delle 111
-        if: github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]' || github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]' || github.event.head_commit.message == 'Pubblica Nefelarca TO3D e ricompensa Comune [pages-nefelarca-e01]' || github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]' || github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]' || github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
+        if: github.event.head_commit.message == 'Pubblica Event Horizon nelle quattro rarità [pages-event-horizon-gravity]' || github.event.head_commit.message == 'Pubblica Voltillery N00 nelle quattro rarità [pages-voltillery-n00]' || github.event.head_commit.message == 'Pubblica Vortiluce quattro rarità e deterioramento [pages-vortiluce-e02]' || github.event.head_commit.message == 'Pubblica Nefelarca TO3D e ricompensa Comune [pages-nefelarca-e01]' || github.event.head_commit.message == 'Pubblica Falco Binario TO3D e ricompensa Comune [pages-falco-r01]' || github.event.head_commit.message == 'Pubblica Corvo a Impulsi TO3D e deterioramento [pages-corvo-c03]' || github.event.head_commit.message == 'Pubblica Vespa di Vetro TO3D e deterioramento [pages-vespa-c02]' || github.event.head_commit.message == 'Pulisci fronti sostituiti [pages-pulizia-carte]' || github.event.head_commit.message == 'Sostituisci 113 fronti senza cornice approvati [pages-carte-113]' || github.event.head_commit.message == 'Uniforma solo gli angoli delle carte [pages-angoli-carte]' || github.event.head_commit.message == 'Sostituisci 111 carte approvate [pages-carte-111]'
         run: |
           bytes=$(find dist-release -type f -printf '%s\n' | awk '{sum+=$1} END {printf "%.0f\n", sum}')
           echo "Peso del sito: $bytes byte"

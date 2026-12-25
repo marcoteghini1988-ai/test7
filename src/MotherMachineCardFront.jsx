@@ -14,6 +14,7 @@ export default function MotherMachineCardFront({shipId,rarita}){
  const spec=motherMachineCardFields(shipId,rarita,locale);
  const titleId=useId();
  if(!spec)return null;
+ if(shipId==="L-GRAVITY"&&hasReplacementFace(machineReplacementId("mother",shipId,rarita)))return <span className="replacement-machine-face"><FullBleedFace cardId={machineReplacementId("mother",shipId,rarita)} language={locale}/></span>;
  const panel=motherPanelData(shipId,locale);
  // Keep long equipment descriptions in the expanded dialog only.
  const [name,element,category,stats]=spec.fields;

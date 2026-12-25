@@ -1,8 +1,10 @@
 import {campaignEncounterMotherById} from './overhaul/campaignEncounterMothers.js';
 import {nativeMotherRarity,collectibleMotherMinimumRarity,rarityIndex} from './fleetNext/shipRarity.js';
 
+import {EVENT_HORIZON} from './fleetNext/officialMotherIds.js';
 const rarityKeys=Object.freeze({Comune:'common',Rara:'rare',Epica:'epic',Leggendaria:'legendary'});
 const models=Object.freeze({
+ ...(EVENT_HORIZON.releaseReady?{"L-GRAVITY":Object.freeze({folder:"event-horizon",elementId:"gravity",elementInk:"#C8A6FF",battleViews:true})}:{}),
  N00:Object.freeze({folder:'voltillery',elementId:'ionic',elementInk:'#9CEFFF',battleViews:true}),
  C01:Object.freeze({folder:'lince-solare',elementId:'plasma',elementInk:'#FFBD76',battleViews:true}),
  C02:Object.freeze({folder:'vespa-di-vetro',elementId:'refrigerant',elementInk:'#9EEAF4',battleViews:true}),
@@ -34,6 +36,7 @@ export const hasMotherMachineCard=(shipId,rarita)=>!!motherMachineModel(shipId,r
 export function motherMachineCardAsset(shipId,rarita,assetRoot='/assets'){
  if(campaignEncounterMotherById(shipId))return null;
  const model=motherMachineModel(shipId,rarita);
+ if(shipId==='L-GRAVITY'&&model)return assetRoot+'/mother-cards/event-horizon/'+rarita+'.png';
  if(shipId==='N00'&&model)return assetRoot+'/mother-cards/voltillery-ram/'+rarita+'.png';
  if(shipId==='R01'&&rarita==='Comune')return assetRoot+'/guardian-common-faces/mother-R01-0.webp';
  if(['E01','E02'].includes(shipId)&&['Comune','Rara'].includes(rarita))return assetRoot+'/guardian-common-faces/mother-'+shipId+'-'+rarityIndex(rarita)+'.webp';

@@ -122,10 +122,10 @@ test('Event Horizon: identity, native Gravity, actual combat initialization, 2/4
  const {hasOfficialMachineModel}=await import('./overhaul/officialMachineModels.js');
  const {id}=EVENT_HORIZON;
  assert.equal(getShipDefinition(id).nome,'Event Horizon');
- assert.equal(EVENT_HORIZON.releaseReady,false);
- assert.equal(hasOfficialMachineModel('mother',id,'Leggendaria'),false);
+ assert.equal(EVENT_HORIZON.releaseReady,true);
+ assert.equal(hasOfficialMachineModel('mother',id,'Leggendaria'),true);
  assert.deepEqual(activeFleetElements(id,1),['gravity']);
- assert.equal(motherCombatStatsForRarity('Epica',id),null);
+ assert.deepEqual(motherCombatStatsForRarity('Epica',id),{maxHp:770,attackPower:121,defensePercent:6,defensePower:1});
  const b=createFleetNextBattle({shipA:id,shipB:id,raritaA:'Leggendaria',raritaB:'Leggendaria',deckA:[],deckB:[],supportRosterA:[],supportRosterB:[],ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp'});
  for(const s of Object.values(b.sides)){
   assert.equal(s.ships[0].id,id);
