@@ -1,0 +1,3 @@
+R57 - miniature ufficiali sulla Cripta
+
+Rendering Three.js dei dieci GLB Leggendari ufficiali dal catalogo `APPROVED_TEN_GUARDIAN_ROSTER` del commit 20002095ff5521968abc06248576c39e2bd9dccc. Materiale bronzo/oro; geometrie non modificate, normali calcolate solo dove mancanti. La sequenza delle immagini segue la stessa lista delle stazioni inviata via `eclissi:village-state`. Gli elementi sono visualizzati singolarmente secondo `restored`, non solo il numero totale. La geometria del tetto, del cristallo e le meccaniche di apertura del portale rimangono invariate. Solo collaudo; non viene introdotto il puzzle della porta.
