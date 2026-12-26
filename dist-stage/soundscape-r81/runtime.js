@@ -7,8 +7,16 @@ const base=new URL('./assets/',script.src),q=(s,r=doc)=>r.querySelector(s);
 const cityNames=['luce','acqua','ombra','metallo','ghiaccio','vento','fuoco','terra','gravita'];
 const rooms={luce:'glass-room',acqua:'water-room',ombra:'stone-room',metallo:'metal-room',ghiaccio:'ice-room',vento:'wind-room',fuoco:'fire-room',terra:'stone-room',gravita:'gravity-room'};
 const path=location.pathname;
+// R83 regional identity: town market iframe receives mercatoTerritorio, regional workshop receives c.
+const regionalCities=new Set(['fulmine',...cityNames]);
+const params=new URLSearchParams(location.search),pickCity=x=>regionalCities.has(x)?x:'';
+const regional=(c,room)=>pickCity(c)?'r83-'+c+'-'+room:'';
+const workshopCity=/\/fulmine\/officina\//.test(path)?'fulmine':pickCity(params.get('c'));
+const marketCity=pickCity(params.get('mercatoTerritorio'));
+const regionalBed=(city,room,fallback='')=>regional(city,room)||fallback;
+
 function vis(n){if(!n||!n.isConnected||n.closest('[hidden],[inert]'))return false;const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none'}
-function frameVisible(){try{if(doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect();if(!b.width||!b.height)return false;w=w.parent;}return !w.document.hidden}catch{return false}}
+function frameVisible(){try{if(doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect();if(!b.width||!b.height||w.parent.getComputedStyle(f).visibility==='hidden'||w.parent.getComputedStyle(f).display==='none')return false;w=w.parent;}return !w.document.hidden}catch{return false}}
 function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
 const topWindow=(()=>{try{void win.top.document;return win.top}catch{return win}})();
 const bus=topWindow.__eclissiR81Bus||(topWindow.__eclissiR81Bus=(()=>{
@@ -31,27 +39,35 @@ function appeared(n,key,on){if(!n||!vis(n))return;let a=states.get(n);if(!a){a={
 function identify(){
  const app=q('#app'),d=app?.dataset||{},city=cityNames.includes(d.citta)?d.citta:cityNames.find(c=>d.citta?.endsWith(c));
  if(/\/helios-home\.html$/.test(path))return ['city','home'];
- if(/\/officin[ae]\//.test(path))return vis(q('#inside'))?['workshop','workshop']:['',''];
+ if(/\/officin[ae]\//.test(path)){
+  const inside=q('#inside');if(!vis(inside)||vis(q('#chooser[open]')))return ['',''];
+  // Native city-specific machinery owns active improvement. Only idle bed is new.
+  const working=inside.dataset.r83NativeWorking==='true';
+  const muted=q('#sound-toggle')?.classList.contains('muted');
+  return ['workshop',working||muted?'':regionalBed(workshopCity,'workshop','workshop')];
+ }
  if(/\/fulmine\/(index\.html)?$/.test(path)){
    if(vis(q('.fc-room[open]')))return ['central','']; // native engines retained
-   if(vis(q('.fa-room[open]')))return ['arena','arena'];
-   if(vis(q('.fd-room[open]')))return ['decision','stone-room'];
+   if(vis(q('.fa-room[open]')))return ['arena',regional('fulmine','arena')];
+   if(vis(q('.fd-room[open]')))return ['decision',regional('fulmine','special')];
    // Native exterior sound, tower and locks supplied by R80.
    return ['',''];
  }
  if(/\/campagna\/territorio\.html$/.test(path)){
-   if(vis(q('.cdt-room'))||vis(q('.luce-plant')))return ['central',''];
-   if(vis(q('.arena-elementare-native[open]')))return ['arena','arena'];
+   const plant=q('.cdt-room[open]');
+   if(vis(q('.luce-plant')))return ['central','']; // Luce actual native authored plant bed.
+   if(vis(plant)){const c=pickCity(plant.dataset.city)||city;return ['central',plant.dataset.phase==='spento'?'':regional(c,'central')];}
+   if(vis(q('.arena-elementare-native[open],.arena-luce-native[open]')))return ['arena',regionalBed(city,'arena','arena')];
    if(vis(q('.specchi-room[open]')))return ['mirror','glass-room'];
-   if(d.scena==='citta'&&vis(q('#stage'))&&!app.hasAttribute('data-mercato-aperto'))return ['city',city||''];
+   if(d.scena==='citta'&&vis(q('#stage'))&&!app.hasAttribute('data-mercato-aperto')&&!vis(q('dialog[open]')))return ['city',city||''];
    if(d.interno==='arena')return ['',''];
    if(d.interno==='landmark'&&city==='acqua')return ['landmark','']; // native waterfall
-   if(['landmark','locks','salvage'].includes(d.interno)&&vis(q('dialog[open]')))return [d.interno,rooms[city]||'stone-room'];
+   if(['landmark','locks','salvage'].includes(d.interno)&&vis(q('dialog[open]')))return [d.interno,['ombra','terra'].includes(city)?regional(city,'special'):(rooms[city]||'stone-room')];
    // Native markets can use embedded full-page/parent market. No ambience over modal.
    return ['',''];
  }
  if(vis(q('[data-inv76-angle],[data-kit71-angle]')))return ['case',''];
- if(vis(q('.market-room')))return ['shop','shop'];
+ if(vis(q('.market-room')))return ['shop',regionalBed(marketCity,'shop','shop')];
  if(vis(q('.thread-interior.crypt-lab')))return ['crypt','crypt'];
  if(vis(q('.rr-scene.gallery')))return ['library','library'];
  if(vis(q('.bay-stage')))return ['hangar','workshop'];
@@ -198,4 +214,77 @@ win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bu
 win.addEventListener('pagehide',()=>{closed=true;cancelAnimationFrame(raf);bus.release(owner);doc.removeEventListener('eclissi:r82-contact',event)},{once:true});
 win.__eclissiR82Common={crossed,snapshot:()=>({enabled:enabled(),visible:frameVisible()})};
 raf=requestAnimationFrame(tick);
+})();
+
+/* R83 physical Home/UI actions. Shared R81 bus; no generic tap, reward or battle hooks. */
+(()=>{
+'use strict';
+if(window.__eclissiR83UI)return;
+const win=window,doc=document,host=(()=>{try{void win.top.document;return win.top}catch{return win}})(),bus=host.__eclissiR81Bus;
+if(!bus)return;
+const owner={},traySeen=new WeakSet(),monitorSeen=new WeakSet(),doorValues=new WeakMap(),claimValues=new WeakMap();
+let closed=false,lastActive=null,lastReward=-Infinity;
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function frameVisible(){try{if(closed||doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect();if(!b.width||!b.height)return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function visible(n,closing=false){if(!n||!n.isConnected||n.closest(closing?'[hidden]':'[hidden],[inert]'))return false;const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight}
+function valid(n,closing=false){return enabled()&&frameVisible()&&visible(n,closing)}
+function play(n,cue,level=.5,closing=false){if(valid(n,closing)){lastActive={n,closing};bus.play(owner,cue,()=>valid(n,closing),level)}}
+function mark(node,baseline=false){
+ if(node.nodeType!==1)return;
+ const found=selector=>node.matches(selector)?[node]:node.querySelectorAll(selector);
+ for(const tray of found('.inv53-object-tray')){
+  if(traySeen.has(tray))continue;traySeen.add(tray);
+  if(!baseline&&tray.dataset.shutting!=='true')play(tray,'r83-tray-open',.56)
+ }
+ for(const monitor of found('.r8-monitor-device[data-foreground-monitor="true"]')){
+  if(monitorSeen.has(monitor))continue;monitorSeen.add(monitor);
+  if(!baseline)play(monitor,'r83-monitor-on',.55)
+ }
+ for(const door of found('.rr-scene.gallery .lift-drawing[data-door]'))doorValues.set(door,Number(door.dataset.door));
+ for(const line of found('.r8-monitor-line[data-claimed]'))claimValues.set(line,line.dataset.claimed);
+}
+function mutate(records){
+ if(closed)return;
+ for(const m of records){
+  if(m.type==='childList')for(const node of m.addedNodes)mark(node);
+  else if(m.type==='attributes'){
+   const n=m.target,attr=m.attributeName;
+   if(attr==='data-shutting'&&n.matches('.inv53-object-tray')&&m.oldValue!=='true'&&n.dataset.shutting==='true'){
+    // This state drives the actual native 250ms reseat animation, not a drag threshold.
+    play(n,'r83-tray-close',.53,true)
+   }else if(attr==='data-door'&&n.matches('.rr-scene.gallery .lift-drawing')){
+    const prior=doorValues.get(n),value=Number(n.dataset.door);doorValues.set(n,value);
+    // Library's native stone aperture travels before/after the pedestal. One
+    // scrape at the actual start of motion, not at volume-category selection.
+    if(Number.isFinite(prior)&&Number.isFinite(value)&&((prior===0&&value>0)||(prior===1&&value<1)))play(n,'r83-stone-door',.48)
+   }else if(attr==='data-claimed'&&n.matches('.r8-monitor-line')){
+    const prior=claimValues.get(n),value=n.dataset.claimed;claimValues.set(n,value);
+    // Successful monitor state only. Don't repeat an already claimed row on entry.
+    if(prior==='false'&&value==='true'){
+     const monitor=n.closest('.r8-monitor-device');
+     if(monitor)requestAnimationFrame(()=>{if(performance.now()-lastReward>=230)play(monitor,'r83-monitor-receipt',.46)})
+    }
+   }
+  }
+ }
+ if(lastActive&&!valid(lastActive.n,lastActive.closing)){bus.release(owner);lastActive=null}
+}
+function action(e){
+ const n=e.target,kind=e.detail?.kind;
+ if(!n?.matches)return;
+ if(kind==='case-latch'&&n.matches('.kit37-case'))play(n,'r83-case-latch',.57,true);
+ if(kind==='machine-seat'&&n.matches('.kit40-machine-area'))play(n,'r83-slot-seat',.56);
+ if(kind==='deck-card'&&n.matches('.kit56-deck'))play(n,'card-feed',.54);
+ if(kind==='monitor-off'&&n.matches('.approved-village-home'))play(n,'r83-monitor-off',.46);
+}
+mark(doc.documentElement,true);
+const observer=new MutationObserver(mutate);
+observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['data-shutting','data-door','data-claimed']});
+doc.addEventListener('eclissi:r83-action',action);
+win.addEventListener('eclissi:r80-reward-sfx',()=>{lastReward=performance.now()});
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)bus.release(owner)});
+win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bus.release(owner)});
+const releaseTimer=setInterval(()=>{if(lastActive&&!valid(lastActive.n,lastActive.closing)){bus.release(owner);lastActive=null}},80);
+win.addEventListener('pagehide',()=>{closed=true;clearInterval(releaseTimer);observer.disconnect();bus.release(owner);doc.removeEventListener('eclissi:r83-action',action)},{once:true});
+win.__eclissiR83UI={snapshot:()=>({enabled:enabled(),visible:frameVisible()})};
 })();

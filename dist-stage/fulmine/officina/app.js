@@ -103,6 +103,7 @@ function soundStartGesture(){
 }
 function soundSync(now=Date.now()){
  const job=s[current], active=inside&&!document.hidden&&!soundMuted, p=view(s,current,now);
+ $('inside').dataset.r83NativeWorking=String(p==='working');
  if(soundTrack&&(!active||p!=='working'||soundTrack.id!==current||soundTrack.due!==job.due))soundStop(active&&soundTrack.id===current&&p==='ready');
  if(active&&p==='working'&&soundContext?.state==='running'&&!soundTrack){
   const elapsed=Math.max(0,now-job.due+bay[current].jobs[job.job].seconds*1000)/1000;

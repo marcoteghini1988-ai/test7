@@ -28,7 +28,7 @@ function createAudio(d,theme){
   if(on){void ctx.resume().catch(()=>{});}
   else {void ctx.suspend().catch(()=>{});return;}
   const t=ctx.currentTime, chamber=d.dataset.chamber==='energia';
-  master.gain.setTargetAtTime(d.dataset.phase==='pieno'?.028:.05,t,.12);
+  master.gain.setTargetAtTime(0,t,.12); // R83 regional plant ambience owns the continuous bed; native completion kept
   engine.frequency.setTargetAtTime(theme[4]*(chamber?1.16:1),t,.3);
   water.frequency.setTargetAtTime((chamber?360:190)*(1+theme[5]),t,.2);
  }
