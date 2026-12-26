@@ -287,6 +287,7 @@ function open({onClose,treasureTotals,plant}={}){
    const key=rooms[i].id,deposit=snapshot.deposits[key], level=deposit.level, opened=i===active;
    pane.inert=!opened;pane.setAttribute('aria-hidden',String(!opened));
    pane.dataset.miglioramento=String(level);pane.toggleAttribute('data-in-lavorazione',deposit.remaining>0);
+   pane.dataset.cf75Progress=deposit.remaining>0?String(Math.max(0,Math.min(1,1-deposit.remaining/Math.max(1,Number(deposit.nextMinutes)*60000||deposit.remaining)))):'0';
    if(levelsSeen[i]!==null&&level>levelsSeen[i]){
     const token={timer:null,target:level};busy[i]=token;
     if(opened){void audio.upgrade();setStatus(rooms[i].title+': miglioramento completato.');}
