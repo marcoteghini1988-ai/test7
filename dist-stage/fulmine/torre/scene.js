@@ -424,7 +424,7 @@ function open({onClose}={}){
    function step(t){
      if(ended||inOptic||floor!==3){chestBusy=false;return;}
      const p=clamp((t-t0)/1250,0,1),q=p*p*(3-2*p);
-     if(p>.015){chestCanvas.hidden=false;old.hidden=true;R74Chest.draw(chestCanvas,chestParts,q);}
+     if(p>.015){const firstLid=chestCanvas.hidden;chestCanvas.hidden=false;old.hidden=true;R74Chest.draw(chestCanvas,chestParts,q);if(firstLid)window.__eclissiR84HFL?.contact(chestCanvas,'tower-lid');}
      if(p<1)chestRAF=requestAnimationFrame(step);
      else{chestOpened=true;chestBusy=false;showRewards();}
    }
@@ -613,7 +613,7 @@ function open({onClose}={}){
   rear.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
   plus.disabled=z>=3;minus.disabled=z<=1;
  }
- function zoom(mult){z=clamp(z*mult,1,3);transform();}
+ function zoom(mult){const before=z;z=clamp(z*mult,1,3);transform();if(Math.abs(z-before)>.018)window.__eclissiR84HFL?.contact(optic,'optic');}
  function setOptic(on){
   if(inOptic===on||ended)return;
   closeChest();

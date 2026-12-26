@@ -29,7 +29,7 @@ const bus=topWindow.__eclissiR81Bus||(topWindow.__eclissiR81Bus=(()=>{
  buffer(name).then(b=>{if(!b||request!==id||current!==pending||!valid()||!enabled()){if(current===pending)current=null;return}const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;src.loop=true;src.connect(g);g.connect(master);g.gain.value=0;g.gain.setTargetAtTime(.32,ctx.currentTime,.2);pending.g=g;pending.src=src;src.start();})}
  async function play(owner,name,valid,volume=.72){if(!ctx||!unlocked||!enabled()||!valid())return;const start=performance.now(),b=await buffer(name);if(!b||performance.now()-start>500||!enabled()||!valid())return;const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;g.gain.value=volume;src.connect(g);g.connect(master);const voice={owner,src};voices.add(voice);src.onended=()=>voices.delete(voice);src.start();try{win.dispatchEvent(new CustomEvent('eclissi:r81-sfx',{detail:{name}}))}catch{}}
  function quiet(){cancelLoop();for(const v of voices){try{v.src.stop()}catch{}}voices.clear()}
- return {ensure,loop,play,release,quiet};
+ return {ensure,loop,play,release,quiet,warm(names){if(unlocked&&ctx&&enabled())for(const n of names)void buffer(n);}};
 })());
 const owner={},states=new WeakMap();let mode='',loopName='',active=false,closed=false;
 function valid(){return !closed&&active&&frameVisible()&&enabled()}
@@ -56,7 +56,7 @@ function identify(){
  if(/\/campagna\/territorio\.html$/.test(path)){
    const plant=q('.cdt-room[open]');
    if(vis(q('.luce-plant')))return ['central','']; // Luce actual native authored plant bed.
-   if(vis(plant)){const c=pickCity(plant.dataset.city)||city;return ['central',plant.dataset.phase==='spento'?'':regional(c,'central')];}
+   if(vis(plant)){const c=pickCity(plant.dataset.city)||city;/* R84 separate physical central chambers */const energy=plant.dataset.chamber==='energia'&&['acqua','ombra','metallo','ghiaccio','vento','gravita','fuoco','terra'].includes(c);return ['central',plant.dataset.phase==='spento'?'':energy?'r84-'+c+'-central-energy':regional(c,'central')];}
    if(vis(q('.arena-elementare-native[open],.arena-luce-native[open]')))return ['arena',regionalBed(city,'arena','arena')];
    if(vis(q('.specchi-room[open]')))return ['mirror','glass-room'];
    if(d.scena==='citta'&&vis(q('#stage'))&&!app.hasAttribute('data-mercato-aperto')&&!vis(q('dialog[open]')))return ['city',city||''];
@@ -79,14 +79,14 @@ function actions(){
   const n=q('[data-inv76-angle],[data-kit71-angle]');if(n){const k=Number(n.dataset.inv76Angle??n.dataset.kit71Angle);update(n,'hinge',Math.floor(k/20),(a,b)=>{if((a===0||a===4||a===5)&&Math.abs(b-a)===1)play('hinge',.57)});}
  }
  if(mode==='decision'||mode==='salvage'){
-  const n=q('[data-r10-route][data-journey-progress]');if(n&&['descending-stairs','ascending-facing-away'].includes(n.dataset.r10Route)){const k=Math.floor(Number(n.dataset.journeyProgress)/9);update(n,'stair',k,(a,b)=>{if(b>a&&b-a<3)play('footstone',.38)});}
+  const n=q('[data-r10-route][data-journey-progress]');if(n&&!n.matches('.fd-room,.lsc-room')&&['descending-stairs','ascending-facing-away'].includes(n.dataset.r10Route)){const k=Math.floor(Number(n.dataset.journeyProgress)/9);update(n,'stair',k,(a,b)=>{if(b>a&&b-a<3)play('footstone',.38)});}
  }
 
  if(mode==='arena'){
   const n=q('.arena-elementare-native[open],.fa-room[open]');if(n)update(n,'portal',n.dataset.arenaPortalReady,(a,b)=>{/* R82 physical door movement emitted by native painter */});
  }
  if(mode==='mirror'){
-  const n=q('.specchi-ottica');if(n)update(n,'angle',n.style.getPropertyValue('--rotation'),(a,b)=>{if(b)play('glass-spin',.9)});
+  const n=q('.specchi-ottica');if(n)update(n,'angle',n.style.getPropertyValue('--rotation'),(a,b)=>{if(b&&!win.__eclissiR82Local)play('glass-spin',.9)});
  }
  if(mode==='library'){
   const leaf=q('.turning-leaf.sheet9');if(leaf)appeared(leaf,'page',()=>play('page',.8));
@@ -96,7 +96,7 @@ function actions(){
   const n=q('.feed-card');if(n)appeared(n,'feed',()=>play('card-feed',.75));
  }
  if(mode==='hangar'){
-  const n=q('.bay-cell[aria-hidden="false"]');if(n)update(n,'phase',n.dataset.phase,(a,b)=>{if(a==='ready'&&b!=='ready')play('lift',.75)});
+  const n=q('.bay-cell[aria-hidden="false"]');if(n)update(n,'phase',n.dataset.phase,(a,b)=>{/* R84 HFL native shutter/deck animation clock */});
  }
  if(mode==='central'){
   const pane=q('.fc-room[open] .fc-pane[data-cf68][aria-hidden="false"]'),n=pane&&q('.cf68-worker',pane);
@@ -111,9 +111,9 @@ function actions(){
   const stage=q('#stage'),n=q('.bay-cell[aria-hidden="false"] .r55-workshop-technician');if(n&&stage?.dataset.arrival==='ready'&&stage.dataset.dragging!=='true')update(n,'task',n.dataset.task,(a,b)=>{/* R82 actual bench contact */});
  }
  if(mode==='locks'){
-  const w=q('.f1-world');if(w)update(w,'spin',w.dataset.r9Spin,(a,b)=>{if(b==='true')play('glass-spin',.75)});
+  const w=q('.f1-world');if(w)update(w,'spin',w.dataset.r9Spin,(a,b)=>{if(b==='true'&&!win.__eclissiR82Local)play('glass-spin',.75)});
   const n=q('dialog[open] .cc-pane:not([inert])[data-motion]');if(n)update(n,'motion',n.dataset.motion,(a,b)=>{if(b==='arrive'){
-   if(n.matches('.cv-pane,.os-pane'))play('rail-roll',.68);
+   if(n.matches('.cv-pane,.os-pane')&&!n.closest('#caveau-delle-leghe,#sala-quattro-suggelli'))play('rail-roll',.68); // R82 local trolley/hoist already owns the physical motion in these two rooms.
    else if(n.matches('.ig-pane'))play('ice-fracture',.65);
   }});
  }
@@ -287,4 +287,136 @@ win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bu
 const releaseTimer=setInterval(()=>{if(lastActive&&!valid(lastActive.n,lastActive.closing)){bus.release(owner);lastActive=null}},80);
 win.addEventListener('pagehide',()=>{closed=true;clearInterval(releaseTimer);observer.disconnect();bus.release(owner);doc.removeEventListener('eclissi:r83-action',action)},{once:true});
 win.__eclissiR83UI={snapshot:()=>({enabled:enabled(),visible:frameVisible()})};
+})();
+
+/* R84 physical contact audit: accepted actions only, no game-state changes. */
+(()=>{'use strict';
+if(window.__eclissiR84RegionalPhysical)return;
+const win=window,doc=document,topWindow=(()=>{try{void win.top.document;return win.top}catch{return win}})();
+const bus=topWindow.__eclissiR81Bus;if(!bus)return;
+const cities=new Set(['acqua','ombra','metallo','ghiaccio','vento','fuoco','terra','gravita','luce']);
+const centralCities=new Set([...cities].filter(c=>c!=='luce'));
+const shareCities=new Set(['acqua','ombra','metallo']);
+const channels=new Set(['central-start','dial','fragment-seat','chest-lid','coin','coin-chest','dock','cover-door','cover-advance','cover-return','cover-stop']);
+const states=new WeakMap(),active=new Map(),contacts=new WeakMap();let closed=false;
+const enabled=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}};
+function frameVisible(){try{if(closed||doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),s=w.parent.getComputedStyle(f);if(!b.width||!b.height||s.display==='none'||s.visibility==='hidden')return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function visible(n){if(!n||!n.isConnected||n.closest('[hidden],[inert],[aria-hidden="true"]'))return false;const d=n.closest('dialog');if(d&&!d.open)return false;const s=getComputedStyle(n),b=n.getBoundingClientRect();return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&b.right>0&&b.left<innerWidth&&b.bottom>0&&b.top<innerHeight}
+function valid(node){return enabled()&&frameVisible()&&visible(node)}
+function cityNow(){const p=new URLSearchParams(location.search),c=doc.querySelector('#app')?.dataset.citta||p.get('c');return cities.has(c)?c:''}
+const tag=(c,k)=>'r84-'+c+'-'+k;
+function release(n,ch){const m=active.get(n),record=m?.get(ch);if(!record)return;clearTimeout(record.timer);bus.release(record.owner);m.delete(ch);if(!m.size)active.delete(n)}
+function duration(k){return k==='cover-advance'?3.10:k==='cover-return'?1.65:k==='central-start'?1.08:k==='dial'?.21:1}
+function allowed(c,k){return cities.has(c)&&channels.has(k)&&(k.startsWith('cover-')||(k==='central-start'?centralCities.has(c):shareCities.has(c)&&(k!=='dock'||c==='acqua')))}
+function fire(node,c,k,v=.55,ch=k){
+ if(!allowed(c,k)||!valid(node))return false;
+ if(k==='central-start'&&(!node.matches('.cdt-room[open]')||node.dataset.city!==c||node.dataset.phase!=='lavori'))return false;
+ if(k.startsWith('cover-')&&(!node.matches('.bay-cell')||node.dataset.element!==c||node.getAttribute('aria-hidden')==='true'||doc.querySelector('#chooser[open]')))return false;
+ const old=contacts.get(node)||{};const when=performance.now();if(k==='dial'&&when-(old.dial??-Infinity)<55)return false;old[k]=when;contacts.set(node,old);
+ release(node,ch);
+ const owner={},record={owner,timer:0};let m=active.get(node);if(!m){m=new Map();active.set(node,m)}m.set(ch,record);
+ const current=()=>active.get(node)?.get(ch)===record&&valid(node)&&(!k.startsWith('cover-')||node.getAttribute('aria-hidden')!=='true')&&(!(k==='cover-advance'||k==='cover-return')||node.dataset.energized==='true');
+ bus.play(owner,tag(c,k),current,v);record.timer=setTimeout(()=>release(node,ch),duration(k)*1000);
+ return true;
+}
+function workshop(node,c,travel,door,elapsed,due,now,calm){
+ if(!cities.has(c)||!node||!Number.isFinite(travel)||!Number.isFinite(door)||!Number.isFinite(now)||!Number.isFinite(due))return;
+ const prev=states.get(node),same=prev&&prev.due===due,continuous=same&&now>prev.now&&now-prev.now<=260;
+ const s=same?prev:{due,opened:false,advance:false,seated:false,returning:false,stopped:false,closed:false};
+ if(!valid(node)||calm){release(node,'cover-rail');states.set(node,{...s,now,travel,door});return;}
+ // First rendered frame at a genuine new job, never entering a job in progress.
+ if(!same&&elapsed<=185&&door>.002){s.opened=true;fire(node,c,'cover-door',.43,'cover-door');}
+ if(continuous){
+  const dv=travel-prev.travel,dd=door-prev.door;
+  if(!s.opened&&dd>.002&&door<.999&&elapsed<650){s.opened=true;fire(node,c,'cover-door',.43,'cover-door')}
+  if(!s.advance&&dv>.002&&travel<.997&&elapsed<3700){s.advance=true;fire(node,c,'cover-advance',.38,'cover-rail')}
+  if(!s.seated&&prev.travel<.999&&travel>=.999&&dv>0){s.seated=true;release(node,'cover-rail');fire(node,c,'cover-stop',.53,'cover-latch')}
+  if(!s.returning&&dv<-.002&&travel>.015&&due-now<1900){s.returning=true;fire(node,c,'cover-return',.38,'cover-rail')}
+  if(s.returning&&!s.stopped&&prev.travel>.025&&travel<=.025&&dv<0){s.stopped=true;release(node,'cover-rail');fire(node,c,'cover-stop',.47,'cover-latch')}
+  if(!s.closed&&dd<-.006&&due-now<320){s.closed=true;fire(node,c,'cover-door',.33,'cover-door')}
+ }
+ states.set(node,{...s,now,travel,door});
+}
+function sweep(){for(const [node,map] of [...active]){if(!valid(node)){for(const ch of [...map.keys()])release(node,ch)}else if(map.has('cover-rail')&&node.dataset.energized!=='true')release(node,'cover-rail')}}
+function warm(){const c=cityNow();if(!c||!enabled()||!frameVisible())return;const names=[...channels].filter(k=>allowed(c,k)).map(k=>tag(c,k));bus.warm?.(names)}
+win.addEventListener('pointerdown',warm,{capture:true,passive:true});win.addEventListener('keydown',warm,{capture:true,passive:true});
+win.addEventListener('storage',sweep);doc.addEventListener('visibilitychange',sweep);
+const timer=setInterval(sweep,80);
+win.addEventListener('pagehide',()=>{closed=true;clearInterval(timer);sweep()},{once:true});
+window.__eclissiR84RegionalPhysical=Object.freeze({fire,workshop,sweep,snapshot:()=>({active:[...active.values()].flatMap(m=>[...m.keys()])})});
+})();
+
+/* R84-HFL exact visible motion Foley. No gameplay or animation writes. */
+;(()=>{'use strict';if(window.__eclissiR84HFL)return;
+const win=window,doc=document,topWindow=(()=>{try{void win.top.document;return win.top}catch{return win}})();
+const bus=topWindow.__eclissiR81Bus;if(!bus)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),owners=new WeakMap(),voices=new Set(),pending=new Set();
+let ledger=new WeakMap(),dead=false,clock=0,next=0;const stats={cues:{},skipped:0};
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function frameVisible(){try{if(dead||doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect();if(!b.width||!b.height||w.parent.getComputedStyle(f).visibility==='hidden'||w.parent.getComputedStyle(f).display==='none')return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function valid(n){if(!n||!n.isConnected||!enabled()||!frameVisible()||n.closest('[hidden],[inert],dialog:not([open]),.bay-cell[aria-hidden="true"],.luce-art-pane[aria-hidden="true"]'))return false;if(n.closest('.tf-floor')&&n.closest('.tf-room')?.dataset.ottica==='aperta')return false;const b=n.getBoundingClientRect(),s=getComputedStyle(n);return b.width>0&&b.height>0&&b.right>0&&b.left<innerWidth&&b.top<innerHeight&&b.bottom>0&&s.visibility!=='hidden'&&s.display!=='none'}
+function play(n,cue,power){if(!valid(n)){stats.skipped++;return false;}let owner=owners.get(n);if(!owner){owner={};owners.set(n,owner);}
+voices.add(n);stats.cues[cue]=(stats.cues[cue]||0)+1;bus.play(owner,cue,()=>valid(n),power);return true;}
+function clearInvalid(){for(const n of [...voices])if(!valid(n)){bus.release(owners.get(n));voices.delete(n);ledger.delete(n)}}
+function stopAll(){for(const n of voices)bus.release(owners.get(n));voices.clear();for(const n of pending)clearTimeout(n);pending.clear();ledger=new WeakMap();}
+function later(n,fn,ms){const id=setTimeout(()=>{pending.delete(id);if(valid(n))fn()},ms);pending.add(id);}
+function crossing(a,b,k,N,max=7){if(a===b||a<0||b<0)return false;let jump=(b-a+N)%N,offset=(k-a+N)%N;return jump>0&&jump<=max&&offset>0&&offset<=jump}
+function update(n,key,f,N,cues,max=7){const old=ledger.get(n);ledger.set(n,{key,f});if(!old||old.key!==key)return;for(const [target,sound,gain] of cues)if(crossing(old.f,f,target,N,max))play(n,sound,gain);}
+const towerRoute=[[[22,'footstone',.38],[37,'footstone',.41],[68,'r84-book-open',.42]],
+ [[22,'footstone',.37],[37,'footstone',.40],[52,'footstone',.34],[82,'r84-probe-touch',.34]],
+ [[21,'footstone',.36],[35,'footstone',.41],[49,'footstone',.35],[85,'r84-cloth',.16]]];
+const towerActivity=[[[51,'r84-book-page',.47]],[[47,'r84-probe-touch',.27],[93,'r84-probe-touch',.31]],[[25,'r84-cloth',.12],[68,'r84-cloth',.11]],[[30,'r84-cloth',.11],[66,'r84-cloth',.10]]];
+function tower(){const room=doc.querySelector('.tf-room[open]'),n=room?.querySelector('.tf-floor:not([hidden]) .tf-presenza[data-r80-canvas="true"]');
+ if(!valid(n)||room.dataset.ottica==='aperta'){if(n)ledger.delete(n);return;}
+ const floor=Number(room.dataset.piano),mode=n.dataset.r80Mode,f=Number(n.dataset.frame),N=Number(n.dataset.frameCount);
+ if(!Number.isInteger(f)||!Number.isInteger(floor)||N<1||N>140||!['route','activity'].includes(mode)){ledger.delete(n);return}
+ // Route phases match the original R80 authored visual atlas. No footsteps
+ // during the stationary flip/turn, poised guard or job.
+ update(n,'tower-'+floor+'-'+mode,f,N,mode==='route'?(towerRoute[floor]||[]):(towerActivity[floor]||[]),6);
+}
+function crew(){for(const n of doc.querySelectorAll('.fd-room[open] .fd70-person[data-frame]')){
+ const host=n.closest('.fd-room');
+ if(!valid(n)||host.querySelector('.fd-panel:not([hidden]),.eclissi-journey-r7')||host.dataset.r30Facing==='entrance'){ledger.delete(n);continue}
+ const task=n.dataset.task,f=Number(n.dataset.frame);
+ if(task==='writer')update(n,task,f,129,[[22,'r84-paper-work',.17],[75,'r84-paper-work',.15]],6);
+ else if(task==='inspector')update(n,task,f,135,[[26,'r84-metal-handle',.20],[96,'r84-metal-handle',.19]],6);
+}}
+function luce(){const d=doc.querySelector('.luce-plant[open]'),pane=d?.querySelector('.luce-art-pane[data-attiva]'),n=pane?.querySelector('.luce-tecnico-mano');
+ if(!valid(n)||d.dataset.phase==='spento'){if(n)ledger.delete(n);return}
+ const a=n.getAnimations().find(s=>s.animationName==='luce-controlla-strumento');const time=Number(a?.currentTime);if(!a||a.playState!=='running'||!Number.isFinite(time)){ledger.delete(n);return;}
+ // Authored hand motion at 38–50% of 7.3 s (seen at real cart and prism).
+ // Start foley when hand reaches grip, not when head simply looks around.
+ update(n,'luce-'+pane.dataset.view,Math.floor(time/50)%146,146,[[55,pane.dataset.view==='energia'?'r84-prism-tool':'r84-metal-handle',.23]],5);
+}
+function steps(){for(const n of doc.querySelectorAll('.fd-room[open][data-journey-progress],.lsc-room[open][data-journey-progress]')){
+ if(!valid(n)||!['descending-stairs','ascending-facing-away'].includes(n.dataset.r10Route)){ledger.delete(n);continue}
+ const p=Number(n.dataset.journeyProgress);
+ // R30 camera bob is sin(6π·progress); each downstroke is an actual step
+ // inside the flight (.28–.82 of the real scene transition).
+ update(n,'stairs-'+n.dataset.r10Route,p,101,[[42,'footstone',.42],[60,'footstone',.41],[78,'footstone',.36]],5);
+}}
+function tick(t){if(dead)return;if(t>=next){next=t+28;clearInvalid();if(enabled()&&frameVisible()&&!reduced.matches){tower();crew();luce();steps()}else stopAll();}clock=requestAnimationFrame(tick)}
+// CSS animation clock for Home Hangar; target is the actual moving pedestal,
+// not the room carousel. Shutter moves at .08–.40; pedestal .40–1.
+function animation(e){const n=e.target;if(e.animationName!=='roll-in'||!n.matches?.('.bay-hauler'))return;
+ const cell=n.closest('.bay-cell[aria-hidden="false"]'),s=cell?.closest('.bay-stage'),phase=cell?.dataset.phase;
+ if(!valid(s)||s.dataset.arrival!==phase||!['entering','leaving'].includes(phase)||reduced.matches)return;
+ if(phase==='entering'){later(s,()=>{if(s.dataset.arrival==='entering')play(s,'r84-bay-shutter',.48)},148);later(s,()=>{if(s.dataset.arrival==='entering')play(s,'r84-pedestal-in',.55)},740)}
+ else{play(s,'r84-pedestal-out',.55);later(s,()=>{if(s.dataset.arrival==='leaving')play(s,'r84-bay-shutter',.44)},840)}
+}
+// These exact sources dispatch only accepted native action/first visible frame.
+function contact(n,kind){
+ if(!valid(n))return false;
+ if(kind==='tower-lid'&&n.matches('.tf-r73-chest-canvas'))return play(n,'r84-tower-lid',.64);
+ if(kind==='optic'&&n.matches('.tf-optic')){const t=performance.now(),p=ledger.get(n);if(p&&t-p.time<180)return false;ledger.set(n,{time:t});return play(n,'r84-optic',.34)}
+ if(kind==='lock-dial'&&n.matches('.fd-letter-wheel,.lsc-letter-wheel')){const t=performance.now(),p=ledger.get(n);if(p&&t-p.time<95)return false;ledger.set(n,{time:t});return play(n,'r84-lock-dial',.41)}
+ if(kind==='exit-door'&&n.matches('.r39-rear'))return play(n,n.closest('.lsc-room')?'r84-glass-door':'r84-wood-door',.58);
+ return false;
+}
+doc.addEventListener('animationstart',animation,true);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stopAll()});
+win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())stopAll()});
+win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(clock);stopAll();doc.removeEventListener('animationstart',animation,true)},{once:true});
+win.__eclissiR84HFL=Object.freeze({contact,crossing,snapshot:()=>({cues:{...stats.cues},skipped:stats.skipped,valid:enabled()&&frameVisible()})});
+clock=requestAnimationFrame(tick);
 })();

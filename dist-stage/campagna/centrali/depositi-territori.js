@@ -400,6 +400,7 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
   put(notice,result.ok?(mode==='speed'?'Miglioramento completato.':'Miglioramento iniziato.'):'Il preventivo è cambiato. Controlla il costo aggiornato.');
   if(result.ok)onUpdate?.();
   draw();
+  if(result.ok&&mode==='start'&&d.dataset.phase==='lavori'&&d.dataset.chamber===id)window.__eclissiR84RegionalPhysical?.fire(d,slug,'central-start',.55);
  }
  const clear=()=>{gesture=null;delete rail.dataset.drag;rail.style.removeProperty('--cdt-drag');};
  d.addEventListener('pointerdown',e=>{

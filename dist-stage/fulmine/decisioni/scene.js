@@ -4,7 +4,7 @@ const profiles={glass:[.85,[1760,2471,3150],.25,4,0],mirror:[1,[1140,2130,3410],
 let ac,bus,lim,gesture=false;const cache=new Map(),active=new Map(),counts={started:0,stopped:0,muted:0};const enabled=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return false;}};
 const visible=d=>!!d&&d.isConnected&&d.open&&!d.hidden&&!document.hidden&&(!document.querySelector('#app')||document.querySelector('#app').dataset.presente!=='false');
 function init(){if(!gesture||!enabled())return false;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;if(!ac){ac=new AC();bus=ac.createGain();bus.gain.value=.46;lim=ac.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=5;bus.connect(lim).connect(ac.destination);}if(ac.state==='suspended')void ac.resume().catch(()=>{});return true;}catch{return false;}}
-function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,hits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
+function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,nominalHits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));const hits=name==='stairs'?Math.max(1,Math.round(len*2.15)):nominalHits;let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;},tau=Math.PI*2;
  for(let i=0;i<N;i++){const t=i/rate,q=t/len,white=rand();low=.978*low+.022*white;mid=.78*mid+.22*white;
  const phase=t*hits/len,fract=phase-Math.floor(phase),impact=Math.exp(-fract*(mode===2?23:9))*(1-Math.exp(-fract*75));let resonance=0;
@@ -372,7 +372,7 @@ const EclissiTravelR7=(()=>{
   return new Promise(resolve=>{
    function complete(ok){delete host.dataset.journeyProgress;delete host.dataset.r10Route;view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
    function tick(now){
-    if(!valid()){complete(false);return;}if(startTime===null){startTime=now;window.__eclissiR82Local.play(host,"stairs",duration/1000);}
+    if(!valid()){complete(false);return;}if(startTime===null){startTime=now;/* R84 HFL actual stair phase cue from runtime */}
     const t=clamp((now-startTime)/duration),[W,H]=view.size();
     const start=up?lower:upper, startFit=r10fit(host,start,city,!up,W,H), flightFit=r10flightFit(flight,W,H);
     const endFit=up?r10flightFit(destination,W,H):r10fit(host,destination,city,false,W,H);
@@ -686,7 +686,7 @@ async function open({onClose,onError}={}){
      const p=values[i];prev.textContent=symbols[wrap(p-1)];middle.textContent=symbols[p];next.textContent=symbols[wrap(p+1)];
      wheel.setAttribute('aria-valuenow',p+1);wheel.setAttribute('aria-valuetext',symbols[p]);
     }
-    function rotate(delta){if(locked()||!delta)return;values[i]=wrap(values[i]+delta);problem.textContent='';paintWheel();
+    function rotate(delta){if(locked()||!delta)return;values[i]=wrap(values[i]+delta);problem.textContent='';paintWheel();window.__eclissiR84HFL?.contact(wheel,'lock-dial');
      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       strip.getAnimations().forEach(a=>a.cancel());
       strip.animate([{transform:'translateY('+Math.sign(delta)*33+'%)'},{transform:'translateY(0)'}],{duration:155,easing:'cubic-bezier(.16,.76,.35,1)'});
@@ -784,7 +784,7 @@ async function open({onClose,onError}={}){
     rear.dataset.r39State='preparing';
     try{await Promise.all(Object.values(r39Door).map(im=>im.decode()));}catch{finish();return;}
     if(!rear.isConnected||mode!=='rearExit')return;
-    rear.dataset.r39State='opening';
+    rear.dataset.r39State='opening';window.__eclissiR84HFL?.contact(rear,'exit-door');
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(finish);return;}
     setTimeout(()=>{if(!rear.isConnected||mode!=='rearExit')return;rear.dataset.r39State='crossing';setTimeout(finish,420);},870);
    };

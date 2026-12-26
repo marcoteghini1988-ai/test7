@@ -1,10 +1,11 @@
+/* R84 regional physical contacts */
 /* R82-local original physical foley, no external recordings or music. */
 ;(()=>{'use strict';if(window.__eclissiR82Local)return;
 const profiles={glass:[.85,[1760,2471,3150],.25,4,0],mirror:[1,[1140,2130,3410],.21,6,0],splash:[2.17,[95,205],.75,7,0],trolley:[2.65,[71,286,515],.43,12,1],hoist:[4.1,[47,123,296],.38,15,1],ice:[2.55,[650,1270,2530],.52,8,2],canopy:[4.9,[88,205],.65,5,0],gravity:[3.6,[45,67,133],.23,4,1],copper:[3.6,[107,374,813],.32,12,2],rock:[3.6,[42,117,239],.65,8,2],shadow:[.76,[52,163],.46,3,0],gate:[1.8,[75,159,426],.53,6,2],magnet:[6.2,[48,210,585],.31,13,1],flame:[1.3,[82,211],.67,9,0],pendulum:[3.5,[38,91,170],.25,5,1],cable:[9.2,[73,150,313],.31,20,1],elevator:[8.95,[42,111,225],.34,18,1],well:[7.6,[57,132,260],.52,18,1],stairs:[5.1,[100,185,305],.67,11,2],lock:[.48,[480,838,1591],.22,3,2],chain:[.82,[186,523,992],.37,7,2],brake:[.45,[68,192,460],.29,3,2]};
 let ac,bus,lim,gesture=false;const cache=new Map(),active=new Map(),counts={started:0,stopped:0,muted:0};const enabled=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return false;}};
 const visible=d=>!!d&&d.isConnected&&d.open&&!d.hidden&&!document.hidden&&(!document.querySelector('#app')||document.querySelector('#app').dataset.presente!=='false');
 function init(){if(!gesture||!enabled())return false;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;if(!ac){ac=new AC();bus=ac.createGain();bus.gain.value=.46;lim=ac.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=5;bus.connect(lim).connect(ac.destination);}if(ac.state==='suspended')void ac.resume().catch(()=>{});return true;}catch{return false;}}
-function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,hits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
+function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,nominalHits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));const hits=name==='stairs'?Math.max(1,Math.round(len*2.15)):nominalHits;let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;},tau=Math.PI*2;
  for(let i=0;i<N;i++){const t=i/rate,q=t/len,white=rand();low=.978*low+.022*white;mid=.78*mid+.22*white;
  const phase=t*hits/len,fract=phase-Math.floor(phase),impact=Math.exp(-fract*(mode===2?23:9))*(1-Math.exp(-fract*75));let resonance=0;
@@ -89,10 +90,10 @@ function salvage({onClose}={}){
  function helpPanel(){if(s.count>=5){closePanel();return}show('Aiuto di un amico','Collaudo: simula la moneta di un amico. Nessun invito viene inviato.');panel.append(button('Metti una moneta',()=>{if(s.count>=5)return;s.count++;save(K,s);fx('gem');let i=max.indexOf(s.count);show(i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Lettera '+s.code[i]:'Un amico ha contribuito.');panel.append(mk('p','','Chi aiuta riceve una carta comune Terra (ricompensa simulata nella prova).'),button('Fatto',closePanel))}),button('Annulla',closePanel));}
  function combination(){if(s.open)return;show('Lucchetto del pozzo','Ruota ciascuna rotella per comporre le tre lettere trovate.');panel.append(mk('p','tr-code','Lettere trovate: '+max.map((v,i)=>s.count>=v?s.code[i]:'•').join('   ')));const bank=mk('div','tr-bank'),vals=[0,0,0],err=mk('p','tr-error');err.setAttribute('role','alert');
   vals.forEach((v,i)=>{const col=mk('div','tr-col'),rot=mk('div','tr-spin'),upper=mk('span'),mid=mk('strong'),lower=mk('span');rot.append(upper,mid,lower);rot.tabIndex=0;rot.setAttribute('role','spinbutton');rot.setAttribute('aria-label','Lettera '+(i+1));rot.setAttribute('aria-valuemin','1');rot.setAttribute('aria-valuemax','26');
-   const wrap=n=>(n%26+26)%26,paint=()=>{let x=vals[i];upper.textContent=alphabet[wrap(x-1)];mid.textContent=alphabet[x];lower.textContent=alphabet[wrap(x+1)];rot.setAttribute('aria-valuenow',x+1);rot.setAttribute('aria-valuetext',alphabet[x])},rotate=n=>{vals[i]=wrap(vals[i]+n);paint();err.textContent='';if(!reduced.matches)mid.animate([{transform:'translateY('+Math.sign(n)*22+'px)',opacity:.5},{transform:'translateY(0)',opacity:1}],{duration:130})};
+   const wrap=n=>(n%26+26)%26,paint=()=>{let x=vals[i];upper.textContent=alphabet[wrap(x-1)];mid.textContent=alphabet[x];lower.textContent=alphabet[wrap(x+1)];rot.setAttribute('aria-valuenow',x+1);rot.setAttribute('aria-valuetext',alphabet[x])},rotate=n=>{if(!n)return;window.__eclissiR82Local.play(d,'lock',.12,.28);vals[i]=wrap(vals[i]+n);paint();err.textContent='';if(!reduced.matches)mid.animate([{transform:'translateY('+Math.sign(n)*22+'px)',opacity:.5},{transform:'translateY(0)',opacity:1}],{duration:130})};
    let drag;rot.onpointerdown=e=>{drag={id:e.pointerId,y:e.clientY};rot.setPointerCapture(e.pointerId)};rot.onpointermove=e=>{if(drag?.id!==e.pointerId)return;let n=Math.trunc((drag.y-e.clientY)/21);if(n){rotate(n);drag.y-=n*21}};rot.onpointerup=rot.onpointercancel=()=>drag=null;rot.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key)){e.preventDefault();rotate(alphabet.indexOf(e.key.toUpperCase())-vals[i])}};
    col.append(button('▲',()=>rotate(-1),'jade-key tr-btn','Lettera precedente '+(i+1)),rot,button('▼',()=>rotate(1),'jade-key tr-btn','Lettera successiva '+(i+1)));bank.append(col);paint();});
-  panel.append(bank,err,button('Apri il lucchetto',()=>{if(s.count<5){err.textContent='Trova prima le lettere nei tre bauli.';return}if(vals.map(v=>alphabet[v]).join('')!==s.code){err.textContent='Combinazione sbagliata.';return}s.open=true;save(K,s);fx('lift');hide();d.dataset.motion='unlock';const open=art('salvageTop-open','tr-bg tr-opened');frame.append(open);timeout(()=>{delete d.dataset.motion;render()},900)}),button('Chiudi',closePanel));
+  panel.append(bank,err,button('Apri il lucchetto',()=>{if(s.count<5){err.textContent='Trova prima le lettere nei tre bauli.';return}if(vals.map(v=>alphabet[v]).join('')!==s.code){err.textContent='Combinazione sbagliata.';return}s.open=true;save(K,s);window.__eclissiR82Local.play(d,'chain',.9,.55);hide();d.dataset.motion='unlock';const open=art('salvageTop-open','tr-bg tr-opened');frame.append(open);timeout(()=>{delete d.dataset.motion;render()},900)}),button('Chiudi',closePanel));
  }
 
  async function ride(to){
@@ -105,10 +106,10 @@ function salvage({onClose}={}){
   layer.append(shaft,rail);frame.append(incoming,layer);
   const h=frame.clientHeight;
   const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(x,a,b)=>smooth((x-a)/(b-a));
-  d.dataset.floor='moving';status.textContent=down?'Discesa nel pozzo…':'Risalita alla superficie…';window.__eclissiR82Local.play(d,"well",reduced.matches?.12:7.6);
+  d.dataset.floor='moving';status.textContent=down?'Discesa nel pozzo…':'Risalita alla superficie…';
   frame.inert=true;layer.style.opacity='0';incoming.style.opacity='0';
   if(departing)departing.style.transformOrigin=down?'48% 51%':'84% 58%';
-  let start=null;
+  let start=null,r84phase='';
   const duration=reduced.matches?250:7600;
   function tick(now){
    if(!d.isConnected)return;
@@ -119,9 +120,9 @@ function salvage({onClose}={}){
    layer.style.opacity=String(t<.72?depart:1-arrive);
    // Keep the first-person wooden railing fixed; the layered wall slides behind.
    const pos=down?step:1-step;shaft.style.transform='translate3d(0,'+(-.78*h*pos)+'px,0)';
-   d.dataset.rideProgress=String(Math.round(step*100));
+   const S=window.__eclissiR82Local, ph=t<.28?'board':t<.74?'ride':t<.85?'arrival':'exit';if(ph!==r84phase&&!reduced.matches){r84phase=ph;if(ph==='board')S.play(d,'stairs',duration*.24/1000,.30);else if(ph==='ride')S.play(d,'well',duration*.46/1000,.52);else if(ph==='arrival'){S.stop(d,'well');S.play(d,'brake',.45,.46)}else S.play(d,'stairs',duration*.15/1000,.28)}d.dataset.rideProgress=String(Math.round(step*100));
    if(t<1){requestAnimationFrame(tick);return}
-   frame.inert=false;floor=to;moving=false;delete d.dataset.rideProgress;render();window.__eclissiR82Local.play(d,"brake",.45);
+   frame.inert=false;floor=to;moving=false;delete d.dataset.rideProgress;render();
   }
   requestAnimationFrame(tick)
  }

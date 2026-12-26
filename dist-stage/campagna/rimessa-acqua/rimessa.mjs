@@ -162,7 +162,7 @@ function open({onClose}={}){
   panelOpen('friend','Vista dell’amico · prova','È una simulazione: non viene inviato alcun invito. Deposita una moneta per aiutare ad aprire il baule '+(i+1)+'.');
   const give=button('Metti una moneta',()=>{
    if(panelMode!=='friend'||state.count!==i||!advanceHelp(state,i))return;
-   saveProgress(localStorage,state);fx.play('incastro');chests[i].animate([{transform:'translate(-50%,-100%) scale(1)'},{transform:'translate(-50%,-100%) scale(1.11)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:reduce.matches?10:400});
+   saveProgress(localStorage,state);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','coin-chest',.48);chests[i].animate([{transform:'translate(-50%,-100%) scale(1)'},{transform:'translate(-50%,-100%) scale(1.11)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:reduce.matches?10:400});
    panelOpen('receipt','Baule '+(i+1)+' aperto','Hai trovato la lettera '+state.code[i]+'. Come nel Fulmine, l’amico riceve una carta comune del luogo; qui è Acqua.');
    panel.append(node('p','rai-footnote','Ricompensa simulata. Nessuna carta viene accreditata.'));
    dismiss('Torna al pontile',state.count===3?dockLock:help).focus();
@@ -188,7 +188,7 @@ function open({onClose}={}){
    const a=node('span','rai-edge'),b=node('strong','rai-center'),c=node('span','rai-edge'), strip=node('div','rai-wheel-strip');
    strip.setAttribute('aria-hidden','true');strip.append(a,b,c);wheel.append(strip);
    const paint=()=>{const v=values[i];a.textContent=LETTERS[wrap(v-1)];b.textContent=LETTERS[v];c.textContent=LETTERS[wrap(v+1)];wheel.setAttribute('aria-valuenow',v+1);wheel.setAttribute('aria-valuetext',LETTERS[v]);};
-   const rotate=n=>{if(panelMode!=='lock'||!n)return;values[i]=wrap(values[i]+n);problem.textContent='';paint();
+   const rotate=n=>{if(panelMode!=='lock'||!n)return;values[i]=wrap(values[i]+n);problem.textContent='';paint();if(n%26!==0)window.__eclissiR84RegionalPhysical?.fire(d,'acqua','dial',.43);
     if(!reduce.matches){strip.getAnimations().forEach(x=>x.cancel());strip.animate([{transform:'translateY('+Math.sign(n)*33+'%)'},{transform:'translateY(0)'}],{duration:150,easing:'ease-out'});}};
    let drag;
    wheel.onpointerdown=e=>{if(e.isPrimary&&e.button===0){drag={id:e.pointerId,y:e.clientY};wheel.setPointerCapture(e.pointerId);}};
@@ -298,7 +298,7 @@ function open({onClose}={}){
    if(p!==camera)paintCamera(p);
    if(p!==target)raf=requestAnimationFrame(tick);
    else{
-    landingShield=controlPointer!==undefined;fx.endWater();ride=null;pauseSteering();mode=target===1?'island':'pier';
+    landingShield=controlPointer!==undefined;fx.endWater();window.__eclissiR84RegionalPhysical?.fire(d,'acqua','dock',.50);ride=null;pauseSteering();mode=target===1?'island':'pier';
     d.dataset.accelera='false';d.dataset.velocita='ferma';update();
     (mode==='island'&&!gem.hidden?gem:traveler).focus({preventScroll:true});
    }

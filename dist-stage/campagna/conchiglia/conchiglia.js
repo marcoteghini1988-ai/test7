@@ -4,7 +4,7 @@ const profiles={glass:[.85,[1760,2471,3150],.25,4,0],mirror:[1,[1140,2130,3410],
 let ac,bus,lim,gesture=false;const cache=new Map(),active=new Map(),counts={started:0,stopped:0,muted:0};const enabled=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return false;}};
 const visible=d=>!!d&&d.isConnected&&d.open&&!d.hidden&&!document.hidden&&(!document.querySelector('#app')||document.querySelector('#app').dataset.presente!=='false');
 function init(){if(!gesture||!enabled())return false;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;if(!ac){ac=new AC();bus=ac.createGain();bus.gain.value=.46;lim=ac.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=5;bus.connect(lim).connect(ac.destination);}if(ac.state==='suspended')void ac.resume().catch(()=>{});return true;}catch{return false;}}
-function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,hits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
+function buffer(name,len){let profile=profiles[name];if(!profile)return null;const [def,hz,mix,nominalHits,mode]=profile;len=Math.max(.12,Math.min(10,Number(len)||def));const hits=name==='stairs'?Math.max(1,Math.round(len*2.15)):nominalHits;let key=name+':'+len;if(cache.has(key))return cache.get(key);let rate=22050,N=Math.floor(rate*len),buf=ac.createBuffer(1,N,rate),a=buf.getChannelData(0),seed=Array.from(name).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7234),low=0,mid=0;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;},tau=Math.PI*2;
  for(let i=0;i<N;i++){const t=i/rate,q=t/len,white=rand();low=.978*low+.022*white;mid=.78*mid+.22*white;
  const phase=t*hits/len,fract=phase-Math.floor(phase),impact=Math.exp(-fract*(mode===2?23:9))*(1-Math.exp(-fract*75));let resonance=0;
@@ -251,7 +251,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  }
  const pick=(which)=>{
   if(dead||which!==index||busy||st[which]||which===3&&!eco?.status()?.level)return;
-  st[which]=1;busy=true;write(st,boat);sound('incastra');
+  st[which]=1;busy=true;write(st,boat);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','fragment-seat',.50);
   voyage={i:which,start:performance.now()};
   const place=steps[which];place.el.dataset.motion='sale';suit(place,phaseAt(0,which));
   refresh();say('Il frammento è entrato. La corrente si muove nell’alveo.');
@@ -402,7 +402,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function arrive(i){
   if(i!==index||busy||!st[i]||mode)return;
   if(st[i]>=2){if(i===1)openPack();else if(receipts[i])receipt({...receipts[i],already:true},i);else if(st[i]===3)void revisit(i);else void claim(i);return;}
-  sound('apre');st[i]=2;write(st,boat);
+  window.__eclissiR84RegionalPhysical?.fire(d,'acqua','chest-lid',.54);st[i]=2;write(st,boat);
   busy=true;refresh();
   steps[i].el.dataset.motion='apertura';say('Il baule si apre.');
   timer=setTimeout(()=>{if(dead)return;
