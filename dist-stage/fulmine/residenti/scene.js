@@ -88,10 +88,12 @@ function makeDecisioniWorkers(host,doc,conf){
   for(const [k,v,base] of [['x',p.x,1024],['y',p.y,1536],['h',p.h,1536],['w',p.w,1024]])station.style.setProperty('--fd70-'+k,(100*v/base)+'%');
   const shadow=el(doc,'span','fd70-shadow'),button=el(doc,'button','fd70-worker');button.type='button';button.title=p.label;button.setAttribute('aria-label',p.label);
   const c=el(doc,'canvas','fd70-figure');c.setAttribute('aria-hidden','true');button.append(c);station.append(shadow,button);layer.append(station);
-  const frames=Array.from({length:8},(_,n)=>Object.assign(new win.Image(),{src:asset(p.key+'-'+n),decoding:'async'}));
-  const w={...p,i,station,button,c,ctx:c.getContext('2d'),frames,age:i*1100,ready:false,last:-1};
+  // R71 motion atlas: actual silhouette/texture interpolants rendered offline, 30 fps.
+  const frameCount=p.key==='writer'?129:135,frameW=p.key==='writer'?239:198,frameH=420;
+  const frames=Array.from({length:Math.ceil(frameCount/24)},(_,n)=>Object.assign(new win.Image(),{src:asset(p.key+'-motion-'+n),decoding:'async'}));
+  const w={...p,i,station,button,c,ctx:c.getContext('2d'),frames,frameCount,frameW,frameH,age:i*1100,ready:false,last:-1};
   button.addEventListener('click',()=>{if(dead||blocked())return;if(current===p.key&&speaking){speaking=false;markSeen(id);}else{current=p.key;speaking=true;}refreshSpeech();});
-  Promise.all(frames.map(f=>f.decode())).then(()=>{if(dead)return;c.width=frames[0].naturalWidth;c.height=frames[0].naturalHeight;w.ready=true;render(w,0,0,0);}).catch(()=>{station.hidden=true;});
+  Promise.all(frames.map(f=>f.decode())).then(()=>{if(dead)return;c.width=w.frameW;c.height=w.frameH;w.ready=true;render(w,0);}).catch(()=>{station.hidden=true;});
   return w;
  });
  function blocked(){return world.inert||host.dataset.cellar==='open'||host.dataset.r30Facing==='entrance'||!!host.querySelector('.eclissi-journey-r7,.fd-panel:not([hidden])');}
@@ -101,14 +103,11 @@ function makeDecisioniWorkers(host,doc,conf){
   for(const w of workers){w.button.disabled=blockedNow;w.button.setAttribute('aria-expanded',String(speaking&&current===w.key&&!blockedNow));}
  }
  done.addEventListener('click',()=>{speaking=false;markSeen(id);refreshSpeech();workers.find(w=>w.key===current)?.button.focus({preventScroll:true});});
- function render(w,a,b,f){
-  const c=w.c,x=w.ctx;if(!x||!w.ready)return;
-  // Exact premultiplied-alpha blend, no double exposure at stationary outline.
-  x.clearRect(0,0,c.width,c.height);
-  x.globalCompositeOperation='source-over';x.globalAlpha=1-f;x.drawImage(w.frames[a],0,0,c.width,c.height);
-  if(f>0){x.globalCompositeOperation='lighter';x.globalAlpha=f;x.drawImage(w.frames[b],0,0,c.width,c.height);}
-  x.globalAlpha=1;x.globalCompositeOperation='source-over';
-  w.station.dataset.frame=String(f<.5?a:b);
+ function render(w,n){
+  const c=w.c,x=w.ctx;if(!x||!w.ready||n===w.last)return;
+  const q=n%24,src=w.frames[Math.floor(n/24)];
+  x.clearRect(0,0,c.width,c.height);x.drawImage(src,(q%8)*w.frameW,Math.floor(q/8)*w.frameH,w.frameW,w.frameH,0,0,c.width,c.height);
+  w.last=n;w.station.dataset.frame=String(n);
  }
  function tick(t){
   raf=0;if(dead||!host.isConnected)return;
@@ -116,15 +115,9 @@ function makeDecisioniWorkers(host,doc,conf){
   const stop=blocked()||doc.hidden||reduced.matches;
   for(const w of workers){
    if(!w.ready)continue;
-   if(stop){if(reduced.matches&&w.last!==0){render(w,0,0,0);w.last=0;}continue;}
+   if(stop){if(reduced.matches&&w.last!==0){render(w,0);}continue;}
    if(speaking&&current===w.key)continue;
-   w.age+=dt;const duration=w.plan.reduce((n,k)=>n+k[1],0);let q=w.age%duration,j=0;
-   while(j<w.plan.length-1&&q>=w.plan[j][1]){q-=w.plan[j][1];j++;}
-   const a=w.plan[j][0],b=w.plan[(j+1)%w.plan.length][0];
-   // Small pauses between movements; smooth transitions of the hands only.
-   const fraction=Math.min(1,Math.max(0,(q/w.plan[j][1]-.12)/.76));
-   const f=fraction*fraction*(3-2*fraction);
-   render(w,a,b,f);w.last=a;
+   w.age+=dt;render(w,Math.floor(w.age*.03)%w.frameCount);
   }
   raf=win.requestAnimationFrame(tick);
  }
@@ -245,20 +238,42 @@ function makeCentraleResident(dialog,pane,conf){
   return isCredits?px(Math.min(.930,x+.096),.758,.148):px(Math.min(.923,x+.095),.676,.140);
  };
  let main=primary(),p={...main},cart={x:.626,y:.790,h:.082,dir:-1},route=[],segment=null,active=false,speaking=false,started=false,ready=false,dead=false,raf=0,previous=0,mode='deposito',lastPose=-1,lastFlip=0,build=null,workAge=0,wasReduced=false,gaitAge=0,lastGait='',lastGaitDir=0;
- const images=sprites;
- function displayPose(frame,dir){
-  if(frame!==lastPose){if(lastPose>=0)sprites[lastPose].hidden=true;sprites[frame].hidden=false;button.dataset.frame=String(frame);lastPose=frame;}
+ // R71: dense animation, grounded feet and immutable pushing grip.
+ const atlas=new Map(),types=isCredits?['idle','walk','push','work','tool']:['idle','walk','work','tool','kneel'];
+ const dense=el(doc,'canvas','cf68-worker-frame cf71-dense');
+ dense.width=200;dense.height=240;dense.hidden=true;dense.setAttribute('aria-hidden','true');
+ button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
+ let denseKey='',denseIndex=-1,gaitDistance=0;
+ const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/cf71/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
+ const images=[...sprites,...atlasImages];
+ function renderDense(kind,phase){
+   const im=atlas.get(kind);if(!im||!im.complete||!im.naturalWidth||!ctx)return false;
+   const frames=kind==='walk'||kind==='push'?32:48;
+   const i=Math.floor(((phase%1+1)%1)*frames)%frames;
+   if(denseKey!==kind||denseIndex!==i||dense.hidden){
+     ctx.clearRect(0,0,200,240);ctx.drawImage(im,(i%8)*200,Math.floor(i/8)*240,200,240,0,0,200,240);
+     for(const sprite of sprites) sprite.hidden=true;
+     dense.hidden=false;denseKey=kind;denseIndex=i;button.dataset.frame=kind+':'+i;
+   }
+   return true;
+ }
+ function displayPose(frame,dir,kind,phase){
+  if(phase!==undefined&&renderDense(kind,phase)){lastPose=frame;}
+  else {
+   const wasDense=!dense.hidden;dense.hidden=true;
+   if(frame!==lastPose||wasDense){if(lastPose>=0)sprites[lastPose].hidden=true;sprites[frame].hidden=false;button.dataset.frame=String(frame);lastPose=frame;}
+  }
   if(dir!==lastFlip){button.style.setProperty('--cf68-flip',dir===1?'-1':'1');lastFlip=dir;}
  }
  const at=(node,loc)=>{
   node.style.setProperty('--cf68-x',loc.x*100+'%');node.style.setProperty('--cf68-y',loc.y*100+'%');
   node.style.setProperty('--cf68-h',loc.h*100+'%');
  };
- function paint(frame,kind){
+ function paint(frame,kind,phase){
   const show=p.visible&&active;
   actor.hidden=!show;actor.dataset.zone=p.zone;actor.dataset.action=kind;
   actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';
-  if(show){at(actor,p);displayPose(frame,p.dir);}
+  if(show){at(actor,p);displayPose(frame,p.dir,kind,phase);}
   button.tabIndex=show?0:-1;
   if(cartLayer){
    if(kind==='push'){
@@ -411,16 +426,23 @@ function makeCentraleResident(dialog,pane,conf){
   if(!segment)startNext();
   if(segment){
    segment.age+=dt;workAge+=dt;
+   const before={...p};
    const t=Math.min(1,segment.age/segment.duration),f=ease(t),a=segment.from,b=segment.to;
    p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*f,zone:t<.55?a.zone:b.zone,
       dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
    const kind=segment.kind;
    // Work and tool animation remains attached to one contact position.
    if(kind==='walk'||kind==='push'){
-    if(lastGait!==kind||lastGaitDir!==p.dir)gaitAge=0;
+    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
-    paint(frameFor(kind,gaitAge),kind);
-   }else{lastGait='';paint(frameFor(kind,segment.age),kind);}
+    // The cadence is driven by actual distance, not just a timer:
+    // 196 authored sprite pixels per complete gait = two planted strides.
+    const rect=pane.getBoundingClientRect();
+    const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
+    gaitDistance+=length*384/Math.max(1,p.h*rect.height);
+    paint(frameFor(kind,gaitAge),kind,gaitDistance/196);
+   }else{lastGait='';const cycle=kind==='kneel'?1800:kind==='tool'?1600:kind==='work'?1700:2700;
+    paint(frameFor(kind,segment.age),kind,workAge/cycle);}
    if(t>=1){p={...b};segment=null;}
   }
   raf=win.requestAnimationFrame(tick);

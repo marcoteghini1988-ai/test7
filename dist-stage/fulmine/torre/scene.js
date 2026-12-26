@@ -57,22 +57,22 @@ const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'ritratto-r67-0',figure:'custode-1',
   lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
- {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-r67-1',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-1-r71',figure:'custode-2',
   lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
- {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-r67-2',figure:'custode-3',
+ {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-2-r71',figure:'custode-3',
   lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
- {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'ritratto-r67-3',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
+ {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'ritratto-3-r71',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
  {up:[[56,82],[56,73],[58,65],[65,57],[71,49],[75,41],[76,35],[74,30],[70,26],[69,22],[82,22],[92,28],[95,40],[95,85]]},
- {up:[[72,70],[74,62],[76,54],[79,45],[86,36],[94,27],[94,21],[100,22],[100,73]],down:[[0,57],[17,57],[36,61],[50,68],[52,76],[45,92],[27,96],[0,97]]},
- {up:[[70,68],[72,63],[76,52],[80,40],[89,30],[91,14],[98,14],[100,67]],down:[[0,57],[20,57],[37,62],[47,69],[46,83],[40,93],[0,96]]},
+ {up:[[63,69],[63,62],[66,51],[75,41],[84,33],[85,26],[78,22],[68,17],[95,15],[100,24],[100,74],[90,75]],down:[[0,60],[20,60],[35,63],[43,67],[46,75],[42,91],[28,95],[0,97]]},
+ {up:[[68,64],[70,55],[72,47],[80,36],[86,25],[74,15],[99,11],[100,70],[94,69]],down:[[0,57],[22,57],[37,61],[45,67],[47,77],[41,92],[27,96],[0,97]]},
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=rooms.map((room,i)=>['custode-r67-'+i,'custode-r67-'+i]);
-const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat()].map(name=>{
+const poses=rooms.map((room,i)=>{const pose=i===0?'custode-r67-0':'custode-'+i+'-r71';return [pose,pose]});
+const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'custode-libro-r71','baule-vetta-r71','custode-walk-r71'].map(name=>{
  const img=new Image();img.decoding='async';img.src=src(name);return img;
 });
 let session=null;
@@ -139,7 +139,7 @@ function open({onClose}={}){
   ][i];
   actor.setAttribute('aria-expanded','false');
   actor.append(fallback,a,b);
-  actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor)setSpeech(!speechOpen);});
+  actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor){if(i===0&&!guardWon())challengeGuard();else setSpeech(!speechOpen);}});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
   panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
@@ -149,14 +149,14 @@ function open({onClose}={}){
    const left=Math.min(...xs),top=Math.min(...ys),width=Math.max(...xs)-left,height=Math.max(...ys)-top;
    Object.assign(hit.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',
     clipPath:'polygon('+outline.map(([x,y])=>((x-left)*100/width)+'% '+((y-top)*100/height)+'%').join(',')+')'});
-   hit.addEventListener('click',()=>render(i+delta));panel.append(hit);
+   hit.addEventListener('click',()=>{if(i===0&&delta>0){if(walking)return;if(!guardWon()){challengeGuard();return;}}render(i+delta);});panel.append(hit);
   }
   plate.append(panel);
   return panel;
  });
  // Physical rooftop chest: a separate story collectible (not a lock-house key).
  const chest=button('tf-baule-vetta','Apri il forziere dei protettori');
- chest.append(art('baule-vetta',''));
+ chest.append(art('baule-vetta-r71',''));
  chest.setAttribute('aria-expanded','false');
  floors[3].append(chest);
  const inspect=create('section','fa-speech tf-vignetta tf-baule-vignetta');
@@ -215,6 +215,89 @@ function open({onClose}={}){
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
+ // R71: custode e accesso use the existing ninth encounter and its existing reward/state.
+ let bridgeWon=false,walking=false,walkRAF=0,waitingWalk=0;
+ const walkKey='eclissi.torre.fulmine.custode-movimento-r71';
+ const pendingWalk=()=>{try{return sessionStorage.getItem(walkKey)==='pending'}catch{return false}};
+ const markWalk=value=>{try{if(value)sessionStorage.setItem(walkKey,'pending');else sessionStorage.removeItem(walkKey)}catch{}};
+ const showWalk=()=>{
+   if(walking||ended||floor!==0)return;
+   // Native test result/modal may open immediately after the win event.
+   // Wait until it is dismissed so the player can actually WATCH the move.
+   if(waitingWalk)return;
+   waitingWalk=requestAnimationFrame(function ready(){
+     waitingWalk=0;
+     if(ended||walking||floor!==0)return;
+     if(document.hidden||document.querySelector('dialog.fd-vignetta[open]')){
+       waitingWalk=requestAnimationFrame(ready);return;
+     }
+     beginWalk();
+   });
+ };
+ const beginWalk=()=>{
+   if(walking||ended||floor!==0)return;
+   const actor=floors[0].querySelector('.tf-presenza');
+   const img=actor.querySelector('.tf-presidio-posa');
+   const film=create('span','tf-r71-walk');
+   const duration=1280,frames=32;
+   walking=true;
+   const finish=()=>{
+     film.remove();img.style.visibility='';actor.style.removeProperty('--feet-x');actor.style.removeProperty('--feet-y');
+     walking=false;markWalk(false);syncCustode();
+   };
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+   film.style.backgroundImage='url('+src('custode-walk-r71')+')';
+   actor.append(film);img.style.visibility='hidden';
+   let started=performance.now();
+   const step=t=>{
+     if(ended){film.remove();walking=false;return}
+     const p=clamp((t-started)/duration,0,1),k=Math.min(frames-1,Math.floor(p*frames));
+     const u=p*p*(3-2*p);
+     actor.style.setProperty('--feet-x',(64-16*u)+'%');
+     actor.style.setProperty('--feet-y',(78.5-8.5*u)+'%');
+     film.style.backgroundPosition=((k%8)/7*100)+'% '+(Math.floor(k/8)/3*100)+'%';
+     film.dataset.frame=String(k);
+     if(p<1)walkRAF=requestAnimationFrame(step);else finish();
+   };
+   walkRAF=requestAnimationFrame(step);
+ };
+
+ const guardWon=()=>{try{const s=window.VolteraEconomia?.snapshot?.();return bridgeWon||s?.boss===true||Number(s?.wins?.[9]?.stars)>0}catch{return bridgeWon}};
+ const syncCustode=()=>{
+   if(ended||walking)return;
+   const won=guardWon(), actor=floors[0].querySelector('.tf-presenza'), first=floors[0];
+   if(won&&pendingWalk()&&floor===0){first.dataset.custodeVinto='false';showWalk();return;}
+   if(!won&&first.dataset.custodeVinto==='true')markWalk(false);
+   first.dataset.custodeVinto=String(won);
+   const img=actor.querySelector('.tf-presidio-posa'), desired=src(won?'custode-libro-r71':'custode-r67-0');
+   if(img.src!==desired)img.src=desired;
+   actor.dataset.azione=won?'Legge un libro accanto alla scala':'Presidia il passaggio della scala';
+   actor.setAttribute('aria-label',won?'Parla al custode che legge il libro':'Sfida il custode della salita');
+   first.querySelector('.tf-stair-up')?.setAttribute('aria-label',won?'Sali: Primo piano':'Sfida il custode prima di salire');
+   if(floor===0&&won)quote.textContent='Hai conquistato il passaggio. Ora posso tornare alla mia lettura.';
+ };
+ function onGuardStatus(e){
+   if(e.origin===location.origin&&e.source===parent&&e.data?.type==='campagna2040:stato-battaglie'){
+     bridgeWon=Array.isArray(e.data.status?.won)&&e.data.status.won.includes(9)||e.data.status?.bossDefeated===true;syncCustode();
+   }
+ }
+ function challengeGuard(){
+   if(guardWon()||ended||walking)return;
+   setSpeech(false);
+   const bridge=window.CampagnaPonte;
+   if(bridge?.active){
+     if(bridge.available(9)){markWalk(true);bridge.challenge(9);return;}
+     // Respect live campaign progression; never simulate an unavailable battle.
+     setSpeech(true);quote.textContent='La sfida del custode non è ancora disponibile.';
+     if(parent!==window)parent.postMessage({type:'campagna2040:richiesta-stato'},location.origin);
+     return;
+   }
+   // Only the existing offline collaudo conversation can record a native preview outcome.
+   if(window.FulmineDialoghi?.talk){markWalk(true);window.FulmineDialoghi.talk(8);return;}
+ }
+ window.addEventListener('message',onGuardStatus);
+ window.addEventListener('voltera:economia',syncCustode);
+ if(window.CampagnaPonte?.active&&parent!==window)parent.postMessage({type:'campagna2040:richiesta-stato'},location.origin);
  const reduced={matches:true,addEventListener(){},removeEventListener(){}},steps=[0,1,2,3,2,1,0];
  let motion=0,lastPaint=-1,phaseAt=performance.now();
  function animateGuard(t){
@@ -245,14 +328,14 @@ function open({onClose}={}){
   if(ended||inOptic)return;
   closeChest();
   floor=clamp(next,0,rooms.length-1);
-  speechOpen=floor!==rooms.length-1;
+  speechOpen=floor!==0&&floor!==rooms.length-1;
   const room=rooms[floor];
   el.dataset.piano=String(floor);
   floors.forEach((f,i)=>f.hidden=i!==floor);phaseAt=performance.now();syncGuard();
   speaker.textContent=room.keeper;quote.textContent=room.lines;
   if(room.portrait)portrait.src=src(room.portrait);
   listen.hidden=!room.keeper;sight.hidden=floor!==rooms.length-1;
-  setSpeech(speechOpen);title.textContent=room.floor;
+  syncCustode();setSpeech(speechOpen);if(floor===0&&!guardWon())listen.hidden=true;title.textContent=room.floor;
   if(focus)title.focus({preventScroll:true});
  }
  function transform(){
@@ -272,7 +355,7 @@ function open({onClose}={}){
  }
  function close(){
   if(ended)return;
-  ended=true;touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
+  ended=true;cancelAnimationFrame(walkRAF);cancelAnimationFrame(waitingWalk);window.removeEventListener('message',onGuardStatus);window.removeEventListener('voltera:economia',syncCustode);touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
   libera();el.close();el.remove();
   if(session===el)session=null;
   delete app.dataset.torreInterno;

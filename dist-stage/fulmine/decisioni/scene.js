@@ -492,7 +492,7 @@ async function open({onClose,onError}={}){
   const output=node('span','fd-count');
   const collected=node('output','r30-collected');collected.setAttribute('aria-label','Lettere raccolte');
   const simulate=button('Chiedi aiuto · Simula un amico',showFriend);
-  const reset=button('Ricomincia prova',()=>{s={count:0,unlocked:false};save();clearPanel();update();simulate.focus();},'fd-reset');
+  const reset=button('Ricomincia prova',()=>{s={count:0,unlocked:false};chests.forEach(v=>{v.b.dataset.selected='false';v.b.setAttribute('aria-pressed','false');});save();clearPanel();update();simulate.focus();},'fd-reset');
   footer.append(output,collected,simulate,reset);
   let s=load(), mode='owner', input=[], sound=null, timer=0, toastTimer=0, closing=false;
   const save=()=>{try{sessionStorage.setItem(demoKey,JSON.stringify(s));}catch{}};
@@ -501,7 +501,7 @@ async function open({onClose,onError}={}){
   const chests=positions.map((box,i)=>{
    const b=pos(button('',()=>inspect(i),'fd-chest'),box);
    const [x,y,w,h]=box;
-   b.dataset.chest=String(i);
+   b.dataset.chest=String(i);b.dataset.selected='false';b.setAttribute('aria-pressed','false');
    for(const [key,value] of [['photo-x',x/(1024-w)],['photo-y',y/(1536-h)],['photo-w',1024/w],['photo-h',1536/h]])
     b.style.setProperty('--'+key,(value*100)+'%');
    const accent=node('span','fd-seam');
@@ -633,14 +633,17 @@ async function open({onClose,onError}={}){
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
   }
+  // R71 physical selection: art only, native chest logic and hit region remain unchanged.
   function inspect(i){
    if(mode!=='owner')return;
+   const already=chests[i].b.dataset.selected==='true';
+   chests.forEach((v,n)=>{v.b.dataset.selected=String(n===i&&!already);v.b.setAttribute('aria-pressed',String(n===i&&!already));});
    if(i>=s.count){toast('Baule chiuso. Serve l’aiuto di un amico.');chests[i].b.dataset.pulse='';return;}
    showPanel('chest','Baule '+(i+1)+' · lettera '+letters[i],rewards[i]+' · Premio di prova');
    closePanel('Torna ai bauli',chests[i].b).focus();
   }
   function showLock(){
-   if(mode!=='owner')return;
+   if(mode!=='owner')return;chests.forEach(v=>{v.b.dataset.selected='false';v.b.setAttribute('aria-pressed','false');});
    if(s.unlocked){void descend();return;}
    showPanel('lock','Lucchetto della botola','Gira le ruote. Usa le lettere raccolte dai bauli, in ordine da sinistra a destra.');
    const face=makeLock('fd-lock-close');face.removeAttribute('aria-hidden');const bank=node('div','fd-lock-wheels');

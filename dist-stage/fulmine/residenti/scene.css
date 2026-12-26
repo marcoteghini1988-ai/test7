@@ -282,3 +282,7 @@ body>.vt-resident-layer{position:fixed;z-index:330}
 .fd-room[data-cellar=open] .fd70-crew,.fd-room[data-r30-facing=entrance] .fd70-crew{visibility:hidden}
 .fd-room:has(.fd-panel:not([hidden])) [data-fd70-speech]{visibility:hidden}
 
+
+/* R71 canvas; one decoded atlas per action; no inter-frame fading. */
+.fc-room .cf71-dense{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fc-room .cf71-dense[hidden]{display:none!important}

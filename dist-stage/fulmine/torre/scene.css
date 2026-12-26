@@ -177,3 +177,14 @@
 .tf-room button.tf-presenza img.tf-presidio-posa{display:block;object-position:center bottom;transform:none;animation:none}
 .tf-room .tf-presenza:not([data-fluido]) .tf-fase{display:none!important}
 .tf-room .tf-presenza img.tf-presidio-posa{filter:drop-shadow(.08rem .14rem .13rem #18161380)}
+
+/* R71 - Footing and living use, never resizing the custodians. */
+.tf-room .tf-presenza .tf-r71-walk { position:absolute; inset:0; display:block; pointer-events:none; background-size:800% 400%;background-repeat:no-repeat;filter:drop-shadow(.08rem .14rem .13rem #18161380); }
+.tf-room .tf-floor[data-piano="0"] .tf-presenza { --feet-x:64%; --feet-y:78.5%; --person-h:25cqh; z-index:4; }
+.tf-room .tf-floor[data-piano="0"][data-custode-vinto="true"] .tf-presenza { --feet-x:48%; --feet-y:70%; --person-h:25cqh; }
+.tf-room .tf-floor[data-piano="0"] .tf-presenza img.tf-presidio-posa {transform:none!important;animation:none!important;transition:none!important}
+.tf-room .tf-floor[data-piano="1"] .tf-presenza {--feet-x:54%;--feet-y:62%;--person-h:22cqh;}
+.tf-room .tf-floor[data-piano="2"] .tf-presenza {--feet-x:59%;--feet-y:57%;--person-h:22cqh;}
+.tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:63.6%;--feet-y:57.5%;--person-h:22.3cqh;}
+.tf-room .tf-floor[data-piano="3"] .tf-baule-vetta {top:67.5%;left:72.8%;width:19%;aspect-ratio:1.6;z-index:4;}
+.tf-room .tf-floor[data-piano="3"] .tf-baule-vetta::before {left:15%;right:15%;bottom:1%;height:8%;background:radial-gradient(ellipse,#271b12b0,transparent 71%)}
