@@ -27,7 +27,7 @@ function read(){
   for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
   for(const id of Object.keys(rewards)){
    const clue=rewards[id].clue.id;
-   if(state.fragments[id]&&saved.clues?.[clue]===true)state.clues[clue]=true;
+   if(saved.clues?.[clue]===true)state.clues[clue]=true;
   }
   state.ring.found=saved.ring?.found===true;
   state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;

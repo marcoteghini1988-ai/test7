@@ -238,27 +238,50 @@ function makeCentraleResident(dialog,pane,conf){
   return isCredits?px(Math.min(.930,x+.096),.758,.148):px(Math.min(.923,x+.095),.676,.140);
  };
  let main=primary(),p={...main},cart={x:.626,y:.790,h:.082,dir:-1},route=[],segment=null,active=false,speaking=false,started=false,ready=false,dead=false,raf=0,previous=0,mode='deposito',lastPose=-1,lastFlip=0,build=null,workAge=0,wasReduced=false,gaitAge=0,lastGait='',lastGaitDir=0;
- // R71: dense animation, grounded feet and immutable pushing grip.
- const atlas=new Map(),types=isCredits?['idle','walk','push','work','tool']:['idle','walk','work','tool','kneel'];
+ // R74: whole native skeleton, original recorded human locomotion.
+ const r74Manifest={"mira":{"walkCycleMetres":1.4560546875,"walkCyclePixels":286.648,"duration":1.2000000476837158,"legMethod":"original Rocketbox full-skeleton recorded clip","types":{"idle":40,"walk":48,"push":48,"work":40,"tool":40,"walk-idle":48,"walk-work":48,"walk-tool":48,"push-idle":48,"push-work":48,"idle-walk":8}},"ennio":{"walkCycleMetres":1.2138671875,"walkCyclePixels":234.152,"duration":1.2000000476837158,"legMethod":"original Rocketbox full-skeleton recorded clip","types":{"idle":40,"walk":48,"work":40,"tool":40,"kneel":40,"walk-idle":48,"walk-work":48,"walk-tool":48,"walk-kneel":48,"idle-walk":8}}};
+ const r74Motion=r74Manifest[key],r74Stride=r74Motion.walkCyclePixels;
+ const atlas=new Map(),types=Object.keys(r74Motion.types);
  const dense=el(doc,'canvas','cf68-worker-frame cf71-dense');
- dense.width=200;dense.height=240;dense.hidden=true;dense.setAttribute('aria-hidden','true');
+ dense.width=160;dense.height=192;dense.hidden=true;dense.setAttribute('aria-hidden','true');
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
- let denseKey='',denseIndex=-1,gaitDistance=0;
- const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/'+(type==='walk'||type==='push'?'cf73':'cf71')+'/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
+ let denseKey='',denseIndex=-1,gaitDistance=0,motionKind='',lastNormalIndex=0,change=null;
+ const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
  const images=[...sprites,...atlasImages];
- function renderDense(kind,phase){
-   const im=atlas.get(kind);if(!im||!im.complete||!im.naturalWidth||!ctx)return false;
-   const frames=kind==='walk'||kind==='push'?40:48; // R73: fixed-length gait
-   const i=Math.floor(((phase%1+1)%1)*frames)%frames;
-   if(denseKey!==kind||denseIndex!==i||dense.hidden){
-     ctx.clearRect(0,0,200,240);ctx.drawImage(im,(i%8)*200,Math.floor(i/8)*240,200,240,0,0,200,240);
-     for(const sprite of sprites) sprite.hidden=true;
-     dense.hidden=false;denseKey=kind;denseIndex=i;button.dataset.frame=kind+':'+i;
+ function renderDense(kind,phase,force=false){
+   if(!ctx)return false;
+   if(!atlas.has(kind)){kind='idle';phase=0;force=true;}
+   const frames=r74Motion.types[kind],normalI=Math.floor(((phase%1+1)%1)*frames)%frames;
+   const now=win.performance.now();
+   if(kind!==motionKind){
+    const from=motionKind;const tkey=from+'-'+kind;
+    change=null;
+    // These are pre-rendered complete 3D skeletal pose transitions, not
+    // opacity blends. Eight phase groups preserve the incoming foot posture.
+    if(!force&&atlas.has(tkey)&&(from==='walk'||from==='push')){
+     const bin=Math.max(0,Math.min(7,Math.floor(lastNormalIndex/48*8)));
+     change={key:tkey,base:bin*6,count:6,start:now,duration:230};
+    }else if(!force&&from==='idle'&&kind==='walk'&&atlas.has('idle-walk')){
+     change={key:'idle-walk',base:0,count:8,start:now,duration:175};
+    }
+    motionKind=kind;
    }
+   if(force)change=null;
+   let name=kind,i=normalI;
+   if(change){const f=(now-change.start)/change.duration;
+     if(f>=1)change=null;else{name=change.key;i=change.base+Math.min(change.count-1,Math.floor(f*change.count));}
+   }
+   const im=atlas.get(name);if(!im||!im.complete||!im.naturalWidth)return false;
+   if(denseKey!==name||denseIndex!==i||dense.hidden){
+     ctx.clearRect(0,0,160,192);ctx.drawImage(im,(i%8)*160,Math.floor(i/8)*192,160,192,0,0,160,192);
+     for(const sprite of sprites) sprite.hidden=true;
+     dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;
+   }
+   lastNormalIndex=normalI;
    return true;
  }
  function displayPose(frame,dir,kind,phase){
-  if(phase!==undefined&&renderDense(kind,phase)){lastPose=frame;}
+  if(renderDense(kind||"idle",phase===undefined?0:phase,phase===undefined)){lastPose=frame;}
   else {
    const wasDense=!dense.hidden;dense.hidden=true;
    if(frame!==lastPose||wasDense){if(lastPose>=0)sprites[lastPose].hidden=true;sprites[frame].hidden=false;button.dataset.frame=String(frame);lastPose=frame;}
@@ -436,11 +459,11 @@ function makeCentraleResident(dialog,pane,conf){
     if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
-    // 188 authored sprite pixels per complete gait = two planted strides.
+    // native root-motion pixels measured from the recorded cycle = two planted strides.
     const rect=pane.getBoundingClientRect();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
     gaitDistance+=length*384/Math.max(1,p.h*rect.height);
-    paint(frameFor(kind,gaitAge),kind,gaitDistance/188);
+    paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
    }else{lastGait='';const cycle=kind==='kneel'?1800:kind==='tool'?1600:kind==='work'?1700:2700;
     paint(frameFor(kind,segment.age),kind,workAge/cycle);}
    if(t>=1){p={...b};segment=null;}

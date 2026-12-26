@@ -1,0 +1,39 @@
+{
+  "mira": {
+    "walkCycleMetres": 1.4560546875,
+    "walkCyclePixels": 286.648,
+    "duration": 1.2000000476837158,
+    "legMethod": "original Rocketbox full-skeleton recorded clip",
+    "types": {
+      "idle": 40,
+      "walk": 48,
+      "push": 48,
+      "work": 40,
+      "tool": 40,
+      "walk-idle": 48,
+      "walk-work": 48,
+      "walk-tool": 48,
+      "push-idle": 48,
+      "push-work": 48,
+      "idle-walk": 8
+    }
+  },
+  "ennio": {
+    "walkCycleMetres": 1.2138671875,
+    "walkCyclePixels": 234.152,
+    "duration": 1.2000000476837158,
+    "legMethod": "original Rocketbox full-skeleton recorded clip",
+    "types": {
+      "idle": 40,
+      "walk": 48,
+      "work": 40,
+      "tool": 40,
+      "kneel": 40,
+      "walk-idle": 48,
+      "walk-work": 48,
+      "walk-tool": 48,
+      "walk-kneel": 48,
+      "idle-walk": 8
+    }
+  }
+}

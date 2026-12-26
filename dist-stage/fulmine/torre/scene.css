@@ -208,3 +208,20 @@
 .tf-room .tf-r73-prize figcaption {color:#f9e3b3;font:bold .85rem Georgia,serif;text-align:center;padding:5px 0}
 .tf-room .tf-baule-vignetta .fa-speech-copy {padding:0 12px 12px;text-align:center}
 .tf-room .tf-sight {height:clamp(7rem,22vh,14rem);top:45.5%;width:clamp(7rem,27vw,13rem)}
+
+/* Guard on the near floor is one proportionate body, walking away results in
+   a SMALL perspective decrease, never a body stretch or growth on arrival. */
+.tf-room .tf-floor[data-piano="0"] .tf-presenza {--person-h:27.4cqh;}
+.tf-room .tf-floor[data-piano="0"][data-trial-custode="done"] .tf-presenza {--person-h:25.3cqh;}
+.tf-room .tf-floor[data-piano="0"] .tf-presenza .tf-r73-film {transform:none;}
+.tf-room .tf-floor[data-piano="3"] .tf-r74-reward {
+ position:absolute;z-index:7;display:flex;flex-direction:column;align-items:center;
+ width:clamp(54px,11%,90px);min-height:44px;transform:translate(-50%,-50%);
+ margin:0;padding:0;border:0;background:none;color:#fff4d8;pointer-events:auto;
+ text-shadow:0 1px 3px #000,0 1px 5px #000;touch-action:manipulation;cursor:pointer;
+}
+.tf-room:has(.tf-r74-reward) .tf-sight-label {visibility:hidden}
+.tf-room .tf-r74-reward:disabled {pointer-events:none}
+.tf-room .tf-r74-reward-icon {width:100%;height:auto;max-height:68px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 .45rem #e3c2858a) drop-shadow(0 2px 3px #130a03b0)}
+.tf-room .tf-r74-reward-caption {font:700 clamp(.62rem,2.4vw,.78rem)/1.08 Georgia,serif;text-align:center;max-width:100%;text-wrap:balance;}
+.tf-room .tf-r74-reward:active .tf-r74-reward-icon {filter:brightness(1.2) drop-shadow(0 0 .5rem #fff1b1)}

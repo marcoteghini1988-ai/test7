@@ -27,25 +27,185 @@ function read(){
   for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
   for(const id of Object.keys(rewards)){
    const clue=rewards[id].clue.id;
-   if(state.fragments[id]&&saved.clues?.[clue]===true)state.clues[clue]=true;
+   if(saved.clues?.[clue]===true)state.clues[clue]=true;
   }
   state.ring.found=saved.ring?.found===true;
   state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;
   return state;
  }catch{return state;}
 }
-function collect(element){
- if(!Object.hasOwn(rewards,element))return null;
- const state=read(),reward=rewards[element],first=!state.fragments[element]||state.clues[reward.clue.id]!==true;
+function collect(element,kind='both'){
+ if(!Object.hasOwn(rewards,element)||!['both','fragment','clue'].includes(kind))return null;
+ const state=read(),reward=rewards[element];
+ const gem=kind!=='clue'&&!state.fragments[element],clue=kind!=='fragment'&&state.clues[reward.clue.id]!==true;
+ const first=gem||clue;
  if(first){
-  state.fragments[element]=true;state.clues[reward.clue.id]=true;
+  if(gem)state.fragments[element]=true;
+  if(clue)state.clues[reward.clue.id]=true;
   try{localStorage.setItem(key,JSON.stringify(state));}
   catch{storageFailed=true;volatileState=state;}
-  window.dispatchEvent(new CustomEvent('eclissi:anello-frammento',{detail:{element}}));
+  // Existing event: refresh current inventory and the same-origin parent HUD.
+  let w=window;
+  for(let i=0;i<5;i++){
+   try{w.dispatchEvent(new w.CustomEvent('eclissi:anello-frammento',{detail:{element,kind}}));if(w===w.parent)break;w=w.parent;}
+   catch{break;}
+  }
  }
- return {...reward,first};
+ return {...reward,first,part:kind};
 }
-window.EclissiAnelloCripta=Object.freeze({read,collect,rewards});
+window.EclissiAnelloCripta=Object.freeze({read,collect,collectPart:collect,rewards});
+})();
+
+/* R74: a rigid 2.5D chest shell. All painted surfaces use the same physical
+ * hinge, 3D rotation and perspective. Unlike a vertical image scale the cap,
+ * rim and inner face preserve thickness through the edge-on angle. */
+const R74Chest=(()=>{
+ const P=(x,y)=>({x,y}),lerp=(a,b,t)=>a+(b-a)*t,clamp=x=>Math.max(0,Math.min(1,x));
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ const HINGE_L=P(114,365),HINGE_R=P(616,376),FRONT_L=P(10,414),FRONT_R=P(560,426),DEPTH=283;
+ const mix=(a,b,t)=>P(lerp(a.x,b.x,t),lerp(a.y,b.y,t));
+ function plane(u,v,z=0){
+  const l=mix(HINGE_L,FRONT_L,v),r=mix(HINGE_R,FRONT_R,v);
+  const c=mix(l,r,u);return P(c.x,c.y-z);
+ }
+ function point(u,v,z,theta){
+  const si=Math.sin(theta),co=Math.cos(theta);
+  return plane(u,v*co-z/DEPTH*si,z*co+DEPTH*v*si);
+ }
+ function closedPoint(x,y,theta){
+  // Inverse mapping of the authentic outer painted dome at the closed angle.
+  // Rows follow its depth and curvature, not a single flat billboard.
+  const v=.30+.70*clamp((y-263)/164);
+  const l=plane(0,v),r=plane(1,v);
+  const u=(x-l.x)/(r.x-l.x),z=plane(u,v).y-y;
+  return point(u,v,z,theta);
+ }
+ function openPoint(x,y,theta){
+  // The actual inner face and top shell are sampled from the OPEN painting.
+  // Invert its calibrated open projection, sharing the same hinge axis.
+  const z=8+52*clamp((228-y)/148);
+  const v2=-z/DEPTH,l=plane(0,v2),r=plane(1,v2);
+  const u=(x-l.x)/(r.x-l.x),v=(plane(u,v2).y-y)/DEPTH;
+  return point(u,v,z,theta);
+ }
+ function triangle(g,img,s0,s1,s2,d0,d1,d2){
+  const ux=s1.x-s0.x,uy=s1.y-s0.y,vx=s2.x-s0.x,vy=s2.y-s0.y,det=ux*vy-uy*vx;
+  const dux=d1.x-d0.x,duy=d1.y-d0.y,dvx=d2.x-d0.x,dvy=d2.y-d0.y;
+  if(Math.abs(det)<.01||Math.abs(dux*dvy-duy*dvx)<.02)return;
+  const a=(dux*vy-dvx*uy)/det,b=(duy*vy-dvy*uy)/det,c=(dvx*ux-dux*vx)/det,d=(dvy*ux-duy*vx)/det;
+  // Fractional shared edge overlap avoids raster seams, never changes silhouette.
+  const center=P((d0.x+d1.x+d2.x)/3,(d0.y+d1.y+d2.y)/3);
+  const expand=p=>{const x=p.x-center.x,y=p.y-center.y,len=Math.hypot(x,y)||1;return P(p.x+.65*x/len,p.y+.65*y/len)};
+  [d0,d1,d2].map(expand).forEach((p,i)=>{if(i===0){g.save();g.beginPath();g.moveTo(p.x,p.y)}else g.lineTo(p.x,p.y)});
+  g.closePath();g.clip();g.transform(a,b,c,d,d0.x-a*s0.x-c*s0.y,d0.y-b*s0.x-d*s0.y);g.drawImage(img,0,0);g.restore();
+ }
+ function quad(g,img,s,d){triangle(g,img,s[0],s[1],s[3],d[0],d[1],d[3]);triangle(g,img,s[1],s[2],s[3],d[1],d[2],d[3]);}
+ function mesh(g,img,x0,x1,y0,y1,cols,rows,projection,alpha=1){
+  if(alpha<.001)return;
+  g.save();g.globalAlpha=alpha;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const l=lerp(x0,x1,i/cols),r=lerp(x0,x1,(i+1)/cols),t=lerp(y0,y1,j/rows),b=lerp(y0,y1,(j+1)/rows);
+   const s=[P(l,t),P(r,t),P(r,b),P(l,b)];
+   quad(g,img,s,s.map(p=>projection(p.x,p.y)));
+  }
+  g.restore();
+ }
+ function thickness(g,img,theta,alpha){
+  if(alpha<.001)return;
+  // Actual bronze lip and side cap share the same hinge-axis geometry. The cap
+  // is a series of solid curved trapezoids of nonzero height; it cannot become
+  // a zero-thickness sheet when the broad face is edge-on.
+  g.save();g.globalAlpha=alpha;
+  const n=10;
+  for(let i=0;i<n;i++){
+   const a=i/n,b=(i+1)/n,za=104*Math.sin(Math.PI*a)+13,zb=104*Math.sin(Math.PI*b)+13;
+   const uv=[[a,0],[b,0],[b,zb],[a,za]];
+   const s=uv.map(([v,z])=>point(1,v,z,0)),d=uv.map(([v,z])=>point(1,v,z,theta));
+   quad(g,img,s,d);
+  }
+  // The front bronze bevel keeps a real 17-unit wall during opening.
+  for(let i=0;i<6;i++){
+   const a=i/6,b=(i+1)/6;
+   const uv=[[a,17],[b,17],[b,0],[a,0]];
+   const s=uv.map(([u,z])=>point(u,1,z,0)),d=uv.map(([u,z])=>point(u,1,z,theta));
+   quad(g,img,s,d);
+  }
+  g.restore();
+ }
+ // Genuine solid curved lid: a quarter/half cylindrical shell with continuous
+ // side caps, underside and lip. Depth-sort projected faces and cull the back.
+ const LID_DEPTH=220;
+ function model(u,v,z,theta){
+  const si=Math.sin(theta),co=Math.cos(theta),vv=v*co-z/LID_DEPTH*si,zz=z*co+LID_DEPTH*v*si;
+  return {screen:plane(u,vv,zz),depth:vv+.22*zz/LID_DEPTH};
+ }
+ function area(ds){let a=0;for(let i=0;i<ds.length;i++){const p=ds[i],q=ds[(i+1)%ds.length];a+=p.x*q.y-q.x*p.y}return a/2}
+ function paintPoly(g,d,color){g.beginPath();d.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.closePath();g.fillStyle=color;g.fill();}
+ const dome=v=>13+119*Math.sin(Math.PI*v);
+ function drawLid(g,parts,angle){
+  const faces=[],outer=parts['lid-closed'],inside=parts['lid-open'];
+  function add(vs,source,img,color){
+   const ps=vs.map(v=>model(...v,angle)),dest=ps.map(p=>p.screen);
+   if(area(dest)<.2)return;
+   faces.push({dest,source,img,color,depth:ps.reduce((a,p)=>a+p.depth,0)/4});
+  }
+  const closed=v=>plane(v[0],v[1],v[2]);
+  const interior=v=>{
+   const [u,d]=v,back=mix(P(115,354),P(586,365),u),front=mix(P(94,231),P(608,244),u);return mix(back,front,d);
+  };
+  // Curved painted top: model both halves of the arch, including rear surface
+  // which becomes visible during the actual three-dimensional rotation.
+  for(let i=0;i<12;i++){
+   const a=i/12,b=(i+1)/12;
+   for(let j=0;j<6;j++){
+    const l=j/6,r=(j+1)/6,v=[[l,a,dome(a)],[r,a,dome(a)],[r,b,dome(b)],[l,b,dome(b)]];
+    add(v,v.map(closed),outer,'#59422b');
+   }
+  }
+  // Inner metallic face: reverse winding, visible after lid pivots. A real face
+  // with nonzero depth between it and the dome, not an alpha swap of sprites.
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+   const a=i/6,b=(i+1)/6,l=j/6,r=(j+1)/6,v=[[l,b,0],[r,b,0],[r,a,0],[l,a,0]];
+   add(v,v.map(interior),inside,'#272523');
+  }
+  // Curved solid side caps, including the far side if it turns toward camera.
+  for(let i=0;i<12;i++){
+   const a=i/12,b=(i+1)/12;
+   const vr=[[1,a,0],[1,b,0],[1,b,dome(b)],[1,a,dome(a)]];
+   add(vr,vr.map(closed),outer,'#4e3929');
+   const vl=[[0,b,0],[0,a,0],[0,a,dome(a)],[0,b,dome(b)]];
+   add(vl,vl.map(v=>closed([1,v[1],v[2]])),outer,'#473625');
+  }
+  // Front and rear bronze lips have a physical 13-unit thickness at ALL angles.
+  for(let i=0;i<6;i++){
+   const l=i/6,r=(i+1)/6,vf=[[l,1,13],[r,1,13],[r,1,0],[l,1,0]];
+   add(vf,vf.map(closed),outer,'#a07037');
+   const vb=[[r,0,13],[l,0,13],[l,0,0],[r,0,0]];
+   add(vb,vb.map(v=>closed([v[0],1,v[2]])),outer,'#79502d');
+  }
+  // Add a small authentic bronze latch in the middle of the front lip, on
+  // exactly that front plane, rather than a fixed overlay that breaks hinges.
+  const latch=[[.46,1,19],[.54,1,19],[.54,1,-17],[.46,1,-17]];
+  add(latch,[P(250,384),P(309,384),P(309,440),P(250,440)],outer,'#996e37');
+  faces.sort((a,b)=>a.depth-b.depth);
+  for(const f of faces){
+   paintPoly(g,f.dest,f.color);quad(g,f.img,f.source,f.dest);
+  }
+  // Explicit bronze hinge bar from the closed/open art seam. The rear hinge
+  // remains at the fixed 3D world coordinates throughout.
+  g.save();g.strokeStyle='#6b482a';g.lineWidth=7;g.lineCap='round';
+  g.beginPath();g.moveTo(HINGE_L.x+25,HINGE_L.y+1);g.lineTo(HINGE_R.x-20,HINGE_R.y-1);g.stroke();
+  g.strokeStyle='#c38d44';g.lineWidth=2;g.stroke();g.restore();
+ }
+ function draw(canvas,parts,p){
+  p=clamp(p);const g=canvas.getContext('2d');g.clearRect(0,0,650,650);
+  if(p===0){g.drawImage(parts.base,0,0);g.drawImage(parts['lid-closed'],0,0);canvas.dataset.progress='0.000';return;}
+  g.globalAlpha=smooth(p/.24);g.drawImage(parts.cavity,0,0);g.globalAlpha=1;
+  drawLid(g,parts,p*Math.PI*.51);
+  g.drawImage(parts.base,0,0);
+  canvas.dataset.progress=p.toFixed(3);
+ }
+ return Object.freeze({draw});
 })();
 
 (()=>{
@@ -160,76 +320,121 @@ function open({onClose}={}){
  const chestCanvas=create('canvas','tf-r73-chest-canvas');chestCanvas.width=650;chestCanvas.height=650;chestCanvas.hidden=true;chest.append(chestCanvas);
  chest.setAttribute('aria-expanded','false');
  floors[3].append(chest);
- const inspect=create('section','fa-speech tf-vignetta tf-baule-vignetta');
- inspect.hidden=true;inspect.setAttribute('aria-label','Forziere dei protettori');
- const chestPreview=create('img','fa-speech-portrait tf-baule-anteprima tf-frammento');
- chestPreview.src=new URL('../../campagna/anello-cripta/fulmine.webp',base).href;
- chestPreview.alt='Gemma di Fulmine';
- const details=create('div','fa-speech-copy');
- const endInspect=button('fa-speech-next tf-avanti jade-key','Chiudi l’esame del forziere','Chiudi');
- const fragmentReceipt=create('p','fa-quote tf-frammento-ricevuta');
- fragmentReceipt.setAttribute('role','status');
- const prizes=create('div','tf-r73-prizes');
- const gemTile=create('figure','tf-r73-prize');gemTile.append(chestPreview,create('figcaption','','Gemma di Fulmine'));
- const clueImg=art('r73-clue','tf-r73-clue','Indizio sull’anello');
- const clueTile=create('figure','tf-r73-prize');clueTile.append(clueImg,create('figcaption','','Indizio sull’anello'));
- prizes.append(gemTile,clueTile);details.append(fragmentReceipt,endInspect);
- inspect.append(prizes,details);el.append(inspect);
- function closeChest(focus=false){
-  if(inspect.hidden)return;
-  inspect.hidden=true;chest.setAttribute('aria-expanded','false');
-  listen.hidden=speechOpen||!rooms[floor].keeper;
-  if(focus)chest.focus({preventScroll:true});
- }
+ // R74 physical loot — each object is a real independently claimed inventory item.
+ const inspect={hidden:true}; // preserved Escape routing: no reward menu.
+ function closeChest(){/* the open rigid chest and its remaining physical prizes persist in this room */}
  const chestParts={};
  for(const n of ['base','lid-closed','lid-open','cavity']){
    const im=new Image();im.src=src('r73-chest-'+n);chestParts[n]=im;
  }
  const chestReady=Promise.all(Object.values(chestParts).map(im=>im.decode()));
- function lidPlane(g,im,y0,y1,v0,v1,opacity=1){
-   if(Math.abs(v1-v0)<.1||opacity<=.001)return;
-   g.save();g.globalAlpha=opacity;g.translate(0,v0);g.scale(1,(v1-v0)/(y1-y0));g.translate(0,-y0);g.drawImage(im,0,0);g.restore();
- }
- const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
- function drawChest(p){
-   const g=chestCanvas.getContext('2d');g.clearRect(0,0,650,650);
-   const hinge=366;
-   // Fixed lower shell + cavity; only the outer/inner lid rotates around rear hinge.
-   g.globalAlpha=ease(p/.16);g.drawImage(chestParts.cavity,0,0);g.globalAlpha=1;
-   g.drawImage(chestParts.base,0,0);
-   if(p<.51){
-     const u=ease(p/.50);
-     lidPlane(g,chestParts['lid-closed'],263,427,263+(hinge-263)*u,427+(hinge-427)*u,1);
-   }else{
-     const u=ease((p-.50)/.50);
-     lidPlane(g,chestParts['lid-open'],80,hinge,hinge-(hinge-80)*u,hinge,1);
+ const rewardSpecs=[
+   {kind:'fragment',title:'Gemma di Fulmine',url:new URL('../../campagna/anello-cripta/fulmine.webp',base).href,x:64.5,y:52.4},
+   {kind:'clue',title:'Indizio sull’anello',url:src('r73-clue'),x:77.2,y:52.4}
+ ];
+ const rewardNodes=new Map();
+ const hasReward=(kind)=>{
+   const state=window.EclissiAnelloCripta?.read();
+   return kind==='fragment'?state?.fragments?.fulmine===true:state?.clues?.['anello-indizio-fulmine']===true;
+ };
+ function targetInventory(){
+   // Same-origin parent coordinates include every actual embedded city frame.
+   let w=window,dx=0,dy=0;
+   for(let i=0;i<5;i++){
+    try{
+     const doc=w.document;
+     const target=doc.querySelector('#filo-inventario')||doc.querySelector('.kit53-inventory-trigger');
+     if(target){
+      const r=target.getBoundingClientRect();
+      if(r.width>0&&r.height>0)return {doc,target,rect:r,dx,dy};
+     }
+     if(w===w.parent)break;
+     const frame=w.frameElement;if(!frame)break;const r=frame.getBoundingClientRect();
+     dx+=r.left+frame.clientLeft;dy+=r.top+frame.clientTop;w=w.parent;
+    }catch{break;}
    }
-   chestCanvas.dataset.progress=p.toFixed(3);
+   return null;
+ }
+ function flyInventory(origin,spec){
+   const target=targetInventory(),r=origin.getBoundingClientRect();
+   const doc=target?.doc||document;
+   const node=doc.createElement('img');node.src=spec.url;node.alt='';node.className='tf-r74-flight';
+   const dx=target?.dx||0,dy=target?.dy||0;
+   const left=r.left+dx,top=r.top+dy,cx=left+r.width/2,cy=top+r.height/2;
+   const tx=target?target.rect.left+target.rect.width/2:Math.max(28,innerWidth-30),
+         ty=target?target.rect.top+target.rect.height/2:26;
+   Object.assign(node.style,{position:'fixed',left:left+'px',top:top+'px',width:r.width+'px',height:r.height+'px',objectFit:'contain',pointerEvents:'none',zIndex:'2147483647',transformOrigin:'center center',filter:'drop-shadow(0 2px 6px #ebd38eaa)'});
+   // The tower dialogue itself is a native top-layer modal; append there only
+   // in the stand-alone test. The actual game target is in the parent HUD.
+   (doc===document?el:doc.body).append(node);
+   node.dataset.target=target?.target.id||'inventory-trigger-standalone';
+   node.dataset.targetX=String(tx);node.dataset.targetY=String(ty);
+   const ex=tx-cx,ey=ty-cy,finalScale=target?Math.min(.4,Math.max(.16,target.rect.width/r.width*.67)):.22;
+   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?260:850;
+   const anim=node.animate([
+    {transform:'translate(0px,0px) scale(1)',opacity:1,offset:0},
+    {transform:'translate('+ex*.23+'px,'+(ey*.30-22)+'px) scale(.9)',opacity:1,offset:.34},
+    {transform:'translate('+ex*.79+'px,'+ey*.80+'px) scale(.49)',opacity:1,offset:.80},
+    {transform:'translate('+ex+'px,'+ey+'px) scale('+finalScale+')',opacity:.25,offset:1}
+   ],{duration,easing:'cubic-bezier(.30,.09,.38,1)',fill:'forwards'});
+   anim.finished.catch(()=>{}).finally(()=>{
+    const landed=node.getBoundingClientRect(),actualX=landed.left+landed.width/2,actualY=landed.top+landed.height/2;
+    if(target&&node.isConnected){
+     doc.defaultView.dispatchEvent(new doc.defaultView.CustomEvent('eclissi:r74-inventory-arrival',{detail:{kind:spec.kind,target:target.target.id||'inventory-trigger',actualX,actualY,targetX:tx,targetY:ty}}));
+    }
+    node.remove();
+    if(target?.target?.isConnected)target.target.animate([{filter:'brightness(1)'},{filter:'brightness(1.7)'},{filter:'brightness(1)'}],{duration:420});
+   });
  }
  function showRewards(){
    if(ended||inOptic||floor!==3)return;
-   inspect.hidden=false;listen.hidden=true;chest.setAttribute('aria-expanded','true');
-   // Same real native gem and its unresolved clue; no extra rewards or invented clue text.
-   const loot=window.EclissiAnelloCripta?.collect('fulmine');
-   fragmentReceipt.textContent=loot?.first?'Hai raccolto la gemma e l’indizio.':'Gemma e indizio già raccolti.';
-   endInspect.focus({preventScroll:true});
+   chest.setAttribute('aria-expanded','true');
+   for(const spec of rewardSpecs){
+    if(hasReward(spec.kind)||rewardNodes.has(spec.kind))continue;
+    const gift=button('tf-r74-reward','Raccogli '+spec.title);
+    gift.dataset.kind=spec.kind;gift.disabled=true;
+    const icon=create('img','tf-r74-reward-icon');icon.src=spec.url;icon.alt='';icon.draggable=false;
+    const caption=create('span','tf-r74-reward-caption',spec.title);
+    gift.append(icon,caption);gift.style.left=spec.x+'%';gift.style.top=spec.y+'%';floors[3].append(gift);rewardNodes.set(spec.kind,gift);
+    // Physically lift the icons from inside the now-open chest. Keep the
+    // chest's exact ground footprint fixed. No receipt modal or auto-claim.
+    const plateRect=plate.getBoundingClientRect();
+    const sx=(72.8-spec.x)/100*plateRect.width,sy=(64.2-spec.y)/100*plateRect.height;
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?200:660;
+    const rise=gift.animate([
+     {transform:'translate(-50%,-50%) translate('+sx+'px,'+sy+'px) scale(.22)',opacity:0,offset:0},
+     {transform:'translate(-50%,-50%) translate('+sx*.60+'px,'+sy*.27+'px) scale(.66)',opacity:1,offset:.58},
+     {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:1}
+    ],{duration,delay:spec.kind==='clue'?120:0,fill:'both',easing:'cubic-bezier(.22,.62,.34,1)'});
+    rise.finished.catch(()=>{}).then(()=>{if(gift.isConnected)gift.disabled=false;});
+    gift.addEventListener('click',()=>{
+     if(gift.disabled||ended||inOptic||floor!==3)return;
+     // Claim ONLY the item physically touched. A second touch or re-entry
+     // reads the real state and cannot grant it twice.
+     gift.disabled=true;
+     if(hasReward(spec.kind)){gift.remove();rewardNodes.delete(spec.kind);return;}
+     const receipt=window.EclissiAnelloCripta?.collectPart('fulmine',spec.kind);
+     if(!receipt?.first){gift.disabled=false;return;}
+     flyInventory(icon,spec);gift.remove();rewardNodes.delete(spec.kind);
+     if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
+    });
+   }
+   if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
  }
  chest.addEventListener('click',async()=>{
    if(ended||inOptic||floor!==3||chestBusy)return;
-   if(!inspect.hidden){closeChest();return;}
    setSpeech(false);if(chestOpened){showRewards();return;}
    chestBusy=true;await chestReady.catch(()=>{});if(ended||inOptic||floor!==3){chestBusy=false;return;}
    const old=chest.querySelector('img');let t0=performance.now();
    function step(t){
      if(ended||inOptic||floor!==3){chestBusy=false;return;}
-     const p=clamp((t-t0)/1050,0,1);
-     if(p>.015){chestCanvas.hidden=false;old.hidden=true;drawChest(p);}
+     const p=clamp((t-t0)/1250,0,1),q=p*p*(3-2*p);
+     if(p>.015){chestCanvas.hidden=false;old.hidden=true;R74Chest.draw(chestCanvas,chestParts,q);}
      if(p<1)chestRAF=requestAnimationFrame(step);
      else{chestOpened=true;chestBusy=false;showRewards();}
    }
    chestRAF=requestAnimationFrame(step);
  });
- endInspect.addEventListener('click',()=>closeChest(true));
  const stamp=create('div','tf-stamp');
  const tower=create('span','','Torre d’osservazione');
  const title=create('h2','',rooms[0].floor);title.tabIndex=-1;
@@ -330,10 +535,11 @@ function open({onClose}={}){
      const cycle=i===2?1.8:1;const k=Math.min(route.count-1,Math.floor((p*cycle%1)*route.count));
      actor.style.setProperty('--feet-x',(route.from[0]+(route.to[0]-route.from[0])*u)+'%');
      actor.style.setProperty('--feet-y',(route.from[1]+(route.to[1]-route.from[1])*u)+'%');
+     if(i===0)actor.style.setProperty('--person-h',(27.4-2.1*u)+'cqh');
      animateFilm(film,k,route.cols,route.rows);
      if(p<1)walkRAF=requestAnimationFrame(step);
      else{
-       film.remove();img.style.visibility='';actor.style.removeProperty('--feet-x');actor.style.removeProperty('--feet-y');
+       film.remove();img.style.visibility='';actor.style.removeProperty('--feet-x');actor.style.removeProperty('--feet-y');actor.style.removeProperty('--person-h');
        walking=false;trialState[i]='done';syncCustode();resumeActivity();
      }
    };
