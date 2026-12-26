@@ -172,3 +172,8 @@
 
 /* R25: fixed residents, not global reduced motion. */
 .tf-presenza .tf-azione,.tf-presenza .tf-presidio-atlante{animation:none!important;transition:none!important}
+
+/* R67 · Civilian custodians. Preserve the native floor buttons and painted footing. */
+.tf-room button.tf-presenza img.tf-presidio-posa{display:block;object-position:center bottom;transform:none;animation:none}
+.tf-room .tf-presenza:not([data-fluido]) .tf-fase{display:none!important}
+.tf-room .tf-presenza img.tf-presidio-posa{filter:drop-shadow(.08rem .14rem .13rem #18161380)}

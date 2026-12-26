@@ -55,23 +55,23 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra',floor:'Piano terra',keeper:'Custode della salita',portrait:'ritratto-1',figure:'custode-1',
+ {art:'piano-terra-r67',floor:'Piano terra',keeper:'Custode della salita',portrait:'ritratto-r67-0',figure:'custode-1',
   lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
- {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-2',figure:'custode-2',
+ {art:'piano-primo-scale',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-r67-1',figure:'custode-2',
   lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
- {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-3',figure:'custode-3',
+ {art:'piano-secondo-scale',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-r67-2',figure:'custode-3',
   lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
- {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'vetta-ritratto',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
+ {art:'vetta-scala-sinistra',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'ritratto-r67-3',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
- {up:[[57,79],[57,66],[64,58],[71,49],[77,39],[74,33],[64,27],[47,24],[48,20],[72,27],[83,36],[94,39],[95,83]]},
+ {up:[[56,82],[56,73],[58,65],[65,57],[71,49],[75,41],[76,35],[74,30],[70,26],[69,22],[82,22],[92,28],[95,40],[95,85]]},
  {up:[[72,70],[74,62],[76,54],[79,45],[86,36],[94,27],[94,21],[100,22],[100,73]],down:[[0,57],[17,57],[36,61],[50,68],[52,76],[45,92],[27,96],[0,97]]},
  {up:[[70,68],[72,63],[76,52],[80,40],[89,30],[91,14],[98,14],[100,67]],down:[[0,57],[20,57],[37,62],[47,69],[46,83],[40,93],[0,96]]},
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=rooms.map((room,i)=>i===3?['vetta-riposo','vetta-lavoro']:['riposo-'+(i+1),'lavoro-'+(i+1)]);
+const poses=rooms.map((room,i)=>['custode-r67-'+i,'custode-r67-'+i]);
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat()].map(name=>{
  const img=new Image();img.decoding='async';img.src=src(name);return img;
 });
@@ -127,7 +127,7 @@ function open({onClose}={}){
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
   const fallback=art(poses[i][i===0?0:1],'tf-presidio-posa');
-  const album=art('gesto-custode-'+i,'tf-presidio-atlante');
+  const album=art('custode-r67-'+i,'tf-presidio-atlante');
   const a=create('span','tf-fase tf-fase-a'),b=create('span','tf-fase tf-fase-b');
   for(const node of [a,b])node.style.backgroundImage='url('+album.src+')';
   a.style.backgroundPositionX='0%';b.style.opacity='0';
@@ -140,7 +140,7 @@ function open({onClose}={}){
   actor.setAttribute('aria-expanded','false');
   actor.append(fallback,a,b);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor)setSpeech(!speechOpen);});
-  if(i!==0)album.decode().then(()=>actor.dataset.fluido='1',()=>{});
+  // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
   panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
    const delta=way==='up'?1:-1;
