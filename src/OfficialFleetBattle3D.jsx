@@ -694,6 +694,7 @@ export default function OfficialFleetBattle3D({
   structuredClone(initialBattle),Date.now()),error:''}:startSession(opts);
  const [session,setSession]=useState(newSession);
  const [battle,setBattle]=useState(session.battle);
+ const [selectedVital,setSelectedVital]=useState('weapons');
  // Decode the approved hand/active-weapon art while players choose cards,
  // before the accelerated presentation clock begins. No generation or rule change.
  const robotPreloadKey=Object.values(battle?.sides||{}).flatMap(side=>[
@@ -705,7 +706,6 @@ export default function OfficialFleetBattle3D({
    preloadElementalAudio(id);preloadFulmineAudio(id);
   }
  },[robotPreloadKey]);
- const [selectedVital,setSelectedVital]=useState('weapons');
  const [selectedTarget,setSelectedTarget]=useState(null);
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
  const [counterSupportId,setCounterSupportId]=useState('');
