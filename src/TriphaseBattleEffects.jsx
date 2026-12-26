@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {fulmineVfx} from './fulmineAuthoredVfx.js';
 import React, {useEffect, useLayoutEffect, useRef} from 'react';
 import {boardHullPoint} from './chainWeaponCanvas.js';
@@ -13,7 +14,7 @@ function slotCenter(root, board, who, index) {
   return node ? boardHullPoint(node, board) : null;
 }
 
-export default function TriphaseBattleEffects({paths, startedAt}) {
+export default function TriphaseBattleEffects({paths, startedAt,pace=1,clock=null}) {
   const ref = useRef(null), played = useRef(new Set()), stops = useRef([]);
   const active = paths.some(path => path.shot.triphaseFeeds?.length || triphaseProfile(path.shot.cardId));
   useEffect(() => {
@@ -53,7 +54,7 @@ export default function TriphaseBattleEffects({paths, startedAt}) {
       ctx.clearRect(0, 0, 450, 800);
       for (const entry of groupFeeds.values()) {
         const {key, feed, profile, start, from, slot} = entry;
-        const elapsed = now - startedAt - start + profile.chargeMs;
+        const elapsed = presentationAge(clock,now,startedAt,pace) - start + profile.chargeMs;
         if (elapsed < profile.chargeMs) pending = true;
         if (elapsed >= 0 && elapsed < profile.chargeMs + profile.flightMs + profile.impactMs &&
           entry.soloAudio && !played.current.has(key) && !document.hidden) {
@@ -64,7 +65,7 @@ export default function TriphaseBattleEffects({paths, startedAt}) {
         drawTriphaseFeed(ctx, slot, from, elapsed / profile.chargeMs, feed.chained, media.matches);
       }
       for (const path of shots) {
-        const age = now - startedAt - path.start;
+        const age = presentationAge(clock,now,startedAt,pace) - path.start;
         if (age < path.profile.flightMs + path.profile.impactMs) {
           pending = true; drawTriphase(ctx, path, age, media.matches);
         }

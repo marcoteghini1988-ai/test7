@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {Scene,Vector3} from 'three';
 import {MaglioPerspectiveRenderer} from './maglioPerspectiveRenderer.js';
@@ -5,7 +6,7 @@ import {weaponFlightFrame,applyWeaponFlightPose} from './weaponKinematics.js';
 import {createProjectileCamera,createMaglioProjectile,disposeProjectile,
  projectileFlightFrame,worldPointToBoard,MAGLIO_PROJECTILE_SCALE,MAGLIO_NOSE_Z} from './maglioProjectile3D.js';
 
-export default function MaglioProjectileScene({paths,startedAt,cinematic=false}){
+export default function MaglioProjectileScene({paths,startedAt,cinematic=false,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const element=host.current;if(!element||!paths.length)return;
@@ -28,7 +29,7 @@ export default function MaglioProjectileScene({paths,startedAt,cinematic=false})
   element.dataset.physicalScale=String(MAGLIO_PROJECTILE_SCALE);
   let raf=0;
   const draw=now=>{
-   const age=now-startedAt;ctx.clearRect(0,0,450,800);
+   const age=presentationAge(clock,now,startedAt,pace);ctx.clearRect(0,0,450,800);
    scene.children.filter(o=>o.isGroup).forEach(o=>scene.remove(o));
    let next=Infinity,active=0;
    for(const entry of entries){

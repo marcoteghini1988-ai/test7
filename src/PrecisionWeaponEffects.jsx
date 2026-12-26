@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {newProjectile} from './approvedProjectileEffects.js';
 import {Scene} from 'three';
@@ -136,7 +137,7 @@ function energyTransfer(ctx,entry,elapsed){
  ctx.beginPath();ctx.arc(x,y,2.3,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 
-export default function PrecisionWeaponEffects({paths=[],startedAt,cinematic=false}){
+export default function PrecisionWeaponEffects({paths=[],startedAt,cinematic=false,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
@@ -155,7 +156,7 @@ export default function PrecisionWeaponEffects({paths=[],startedAt,cinematic=fal
   let raf=0,previous=-Infinity;
   const draw=now=>{
    if(now-previous<1000/30){raf=requestAnimationFrame(draw);return;}previous=now;
-   const age=now-startedAt;ctx.clearRect(0,0,450,800);scene.clear();let pending=false;
+   const age=presentationAge(clock,now,startedAt,pace);ctx.clearRect(0,0,450,800);scene.clear();let pending=false;
    for(const entry of entries){
     const {shot,profile,from,to,start,model}=entry,elapsed=age-start,t=elapsed/profile.flightMs;
     if(elapsed<0){pending=true;if(!cinematic&&!shot.cascadeTransfer&&elapsed>=-profile.chargeMs)charge(ctx,entry,elapsed,camera,reduced);continue;}

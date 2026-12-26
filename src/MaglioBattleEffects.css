@@ -6,12 +6,12 @@
 .es-math-scope .f3d-approved-layout .maglio-card-flight {
  position:absolute;width:58px;height:87px;object-fit:contain;border-radius:5px;
  filter:drop-shadow(0 0 8px #ffc574);
- animation:maglio-card-to-slot 680ms var(--card-delay) cubic-bezier(.2,.7,.25,1) both;
+ animation:maglio-card-to-slot calc(680ms / var(--robot-pace,1)) var(--card-delay) cubic-bezier(.2,.7,.25,1) both;
 }
 .es-math-scope .f3d-approved-layout .maglio-card-reveal {
  position:absolute;left:122px;top:225px;width:206px;height:309px;object-fit:contain;
  border-radius:9px;filter:drop-shadow(0 0 15px #ffe0a0);
- animation:maglio-card-spotlight 740ms var(--reveal-delay) ease-in-out both;
+ animation:maglio-card-spotlight calc(740ms / var(--robot-pace,1)) var(--reveal-delay) ease-in-out both;
 }
 .es-math-scope .f3d-approved-layout .maglio-battle-effects {
  position:absolute;inset:0;width:450px;height:800px;overflow:hidden;

@@ -3,7 +3,7 @@ import {clamp,portion,path,frame,follow,local,ellipse,halo,stroke,polygon} from 
 import {projectiles,reflectedCharge,flashShield} from './lightProjectiles.js';
 import {drawContact,meshShell} from './lightContacts.js';
 import {paintCopy,paintShuffle,paintCounter} from './lightHolography.js';
-import {lightContactMs,secondaryStart,travelCharge,travelDeflection,travelThread} from './lightTimings.js';
+import {lightContactMs,secondaryStart,travelCharge,travelDeflection,travelThread,fractureMs,counterTravel} from './lightTimings.js';
 export {clamp} from './lightCanvasPrimitives.js';
 function returnEnergy(c,g,ms){
  for(let i=0;i<g.a.energy;i++){

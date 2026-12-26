@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation} from './namedElementalVfx.js';
 import React, { useLayoutEffect, useRef } from 'react';
 import { combatTargetElement, boardHullPoint } from './chainWeaponCanvas.js';
@@ -128,7 +129,8 @@ export default function GravityBattleEffects({
         v.style.removeProperty('filter');
       }
     }
-    function draw(time) {
+    const pacedCue=(id,phase,pan)=>playElementalCue(id,phase,pan,fx.pace>1?.30:undefined);
+  function draw(time) {
       let ms = time - (fx.gravityOffset || 0);
       ctx.clearRect(0, 0, 450, 800);
       if (ms < 0) {
@@ -150,7 +152,7 @@ export default function GravityBattleEffects({
         vibrated = false;contactCue=false;
         el.style.setProperty('--gravity-ink', pigments[a.tier]);
         stopAudio?.();
-        if(namedElemental(a)){const type=['shot','release','pressure'].includes(a.type)?'fire':'activation';playElementalCue(a.type==='amplify'?(a.shownId||a.cardId):a.cardId,type,(s.origin.x-225)/225);}else stopAudio = playGravityAction(a);
+        if(namedElemental(a)){const type=['shot','release','pressure'].includes(a.type)?'fire':'activation';pacedCue(a.type==='amplify'?(a.shownId||a.cardId):a.cardId,type,(s.origin.x-225)/225);}else stopAudio = playGravityAction(a);
       }
       const u = clip((ms - gravityTimings.reveal) / gravityTimings.flight),
         hit = gravityTimings.hit,
@@ -178,7 +180,7 @@ export default function GravityBattleEffects({
       }
       const hitPhase = (u - hit) / (1 - hit),
         onHit = hitPhase >= 0 && a.actualDamage != null && (namedElemental(a)?['shot','pressure','release','field','amplify'].includes(a.type):a.type!=='lock'&&a.type!=='absorb');
-      if(onHit&&namedElemental(a)&&!contactCue){contactCue=true;playElementalCue(a.cardId,a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact',(s.target.x-225)/225);}
+      if(onHit&&namedElemental(a)&&!contactCue){contactCue=true;pacedCue(a.cardId,a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact',(s.target.x-225)/225);}
       label.hidden = !onHit;
       if (onHit) {
         label.textContent = a.actualDamage > 0 ? '−' + a.actualDamage + ' HP' : a.defenseBlocked ? 'PARATO' : '0 HP';
@@ -206,7 +208,7 @@ export default function GravityBattleEffects({
       }
     }
     const tick = () => {
-      draw(performance.now()-fx.startedAt);
+      draw(presentationAge(fx.clock,performance.now(),fx.startedAt,fx.pace||1));
       frame=requestAnimationFrame(tick);
     };
     const silence=()=>{if(document.visibilityState==='hidden'){stopAudio?.();cancelElementalAudio();cancelWeaponHaptics();}};

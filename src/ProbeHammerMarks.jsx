@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {activeProbeMarks,probeMarkTimeline,probeMarkFade} from './probeHammerMarks.js';
 import {weaponEffectProfile,weaponVisualCards,weaponShotStartMs} from './maglioBattleVisuals.js';
@@ -30,7 +31,7 @@ export default function ProbeHammerMarks({battle,resolving,fx}){
   let raf=0,previousFrame=-Infinity;
   const draw=now=>{
    if(now-previousFrame<1000/30-.5){raf=requestAnimationFrame(draw);return;}previousFrame=now;
-   ctx.clearRect(0,0,450,800);const age=resolving?now-fx.startedAt:300,board=root.getBoundingClientRect();let visible=0;
+   ctx.clearRect(0,0,450,800);const age=resolving?presentationAge(fx.clock,now,fx.startedAt,fx.pace||1):300,board=root.getBoundingClientRect();let visible=0;
    if(document.visibilityState==='visible')for(const mark of marks){
     const opacity=probeMarkFade(mark,age);if(!opacity)continue;
     const target=combatTargetElement(root,mark);if(!target)continue;

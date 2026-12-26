@@ -1,3 +1,4 @@
+import {schedulePresentation} from './fleetNext/robotPresentationClock.js';
 import {elementArtUrl,namedElementalEffect} from './namedElementalVfx.js';
 import {CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 import {IMPACTOR,isMetalRobotKind} from './metalRobotSpec.js';
@@ -13,12 +14,12 @@ import {FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {BATCH_KINDS} from './weaponBatchSpec.js';
 import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 
-export default function WeaponCardInteractions({events,paths,startedAt,originalSides,resolvedSides}){
+export default function WeaponCardInteractions({events,paths,startedAt,originalSides,resolvedSides,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const root=host.current?.closest('.f3d-approved-layout');if(!root)return;
   const timers=[],restore=new Map(),contributors=new Set();
-  const schedule=(time,fn)=>timers.push(window.setTimeout(fn,Math.max(0,time-(performance.now()-startedAt))));
+  const schedule=(time,fn)=>timers.push(schedulePresentation(clock,time,fn,startedAt,pace));
   const mark=(element,key,value)=>{if(!element)return;const attr='data-weapon-'+key;if(!restore.has(element))restore.set(element,new Map());const old=restore.get(element);if(!old.has(attr))old.set(attr,element.getAttribute(attr));element.setAttribute(attr,value);};
   const slots=[...root.querySelectorAll('[data-fleet-card-slot]')];
   // Marea laterale accelerates the Centralina only if the real event exists.
@@ -121,7 +122,7 @@ export default function WeaponCardInteractions({events,paths,startedAt,originalS
    const at=event.kind==='weapon-break-defense'?first.start-180:contact.start+contact.profile.flightMs;
    schedule(at,()=>mark(slot,'defense',phase));schedule(at+800,()=>mark(slot,'defense','idle'));
   }
-  return ()=>{timers.forEach(clearTimeout);contributors.forEach(face=>face.remove());for(const [el,attrs]of restore)for(const [key,old]of attrs)old===null?el.removeAttribute(key):el.setAttribute(key,old);};
+  return ()=>{timers.forEach(cancel=>cancel());contributors.forEach(face=>face.remove());for(const [el,attrs]of restore)for(const [key,old]of attrs)old===null?el.removeAttribute(key):el.setAttribute(key,old);};
  },[events,paths,startedAt,originalSides,resolvedSides]);
  return <span ref={host} className="weapon-card-interactions" aria-hidden="true"/>;
 }

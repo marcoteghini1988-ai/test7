@@ -1,3 +1,4 @@
+import {presentationAge,schedulePresentation} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {fleetWeaponTransfers,weaponEffectProfile} from './maglioBattleVisuals.js';
 import {fireOverloadVariant} from './fireOverloadSpec.js';
@@ -8,7 +9,7 @@ import {requestWeaponHaptic,cancelWeaponHaptics} from './weaponHaptics.js';
 import {cancelFireOverloadSounds} from './fireOverloadAudio.js';
 
 // Additional resource flows have no projectile packet and never create HP.
-export default function FireOverloadTransfers({events,shots,shotStart,startedAt,originalSides,resolvedSides}){
+export default function FireOverloadTransfers({events,shots,shotStart,startedAt,originalSides,resolvedSides,pace=1,clock=null}){
  const host=useRef(null),canvas=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');
@@ -20,7 +21,7 @@ export default function FireOverloadTransfers({events,shots,shotStart,startedAt,
    const el=t.who==='A'?root.querySelector(`[data-fleet-weapon-slot="${t.machineSlot}"]`):root.querySelector(`[data-weapon-actor="B"][data-weapon-slot="${t.machineSlot}"]`);
    const r=el?.getBoundingClientRect();return r?.width?{x:(r.left+r.width/2-board.left)*450/board.width,y:(r.top+r.height/2-board.top)*800/board.height}:{x:t.who==='A'?90+t.machineSlot*65:360-t.machineSlot*65,y:t.who==='A'?780:20};
   };
-  const schedule=(at,callback)=>timers.push(setTimeout(callback,Math.max(0,at-(performance.now()-startedAt))));
+  const schedule=(at,callback)=>timers.push(schedulePresentation(clock,at,callback,startedAt,pace));
   for(const t of transfers)schedule(shotStart+t.delayMs,()=>{
    if(document.visibilityState!=='visible')return;
    const p=weaponEffectProfile(t.cardId),cue=p.sound[t.phase];playSound(cue,0,t.who==='A'?-.15:.15);
@@ -41,7 +42,7 @@ export default function FireOverloadTransfers({events,shots,shotStart,startedAt,
   let raf=0,previous=-Infinity;
   const draw=now=>{
    if(now-previous<1000/30-.5){raf=requestAnimationFrame(draw);return;}previous=now;
-   const age=now-startedAt,board=root.getBoundingClientRect();context.clearRect(0,0,450,800);let active=0;
+   const age=presentationAge(clock,now,startedAt,pace),board=root.getBoundingClientRect();context.clearRect(0,0,450,800);let active=0;
    for(const t of transfers){const elapsed=age-shotStart-t.delayMs;if(elapsed<0||elapsed>=t.durationMs)continue;active++;
     const tier=fireOverloadVariant(t.cardId).tier;
     if(t.phase==='cost')for(const loss of t.loss||[]){if(loss.damage<=0)continue;const kind=originalSides?.[t.who]?.ships[0].id===loss.id?'part':'escort';drawOverloadTransfer(context,unitPoint(t.who,kind,loss.id,board),weaponPoint(t,board),elapsed,t.durationMs,{tier,kind:'cost',reduced:reduced.matches});}
@@ -53,8 +54,8 @@ export default function FireOverloadTransfers({events,shots,shotStart,startedAt,
   };
   const visibility=()=>{if(document.visibilityState!=='visible'){cancelFireOverloadSounds();cancelWeaponHaptics();}};
   element.dataset.transferCount=String(transfers.length);document.addEventListener('visibilitychange',visibility);raf=requestAnimationFrame(draw);
-  return ()=>{cancelAnimationFrame(raf);timers.forEach(clearTimeout);cancelFireOverloadSounds();cancelWeaponHaptics();document.removeEventListener('visibilitychange',visibility);context.clearRect(0,0,450,800);
-   for(const m of meters){if(!m.meter.isConnected)continue;const side=performance.now()-startedAt>=totalEnd?resolvedSides?.[m.who]:originalSides?.[m.who],unit=m.id==='mother'?side?.ships[0]:side?.escorts.find(e=>e.id===m.id),hp=unit?.hp??m.unit.hp,max=unit?.maxHp??m.unit.maxHp;m.fill.style.width=100*Math.max(0,hp)/max+'%';if(m.text?.nodeType===3)m.text.textContent=String(Math.max(0,hp));m.meter.setAttribute('aria-valuenow',String(Math.max(0,hp)));}
+  return ()=>{cancelAnimationFrame(raf);timers.forEach(cancel=>cancel());cancelFireOverloadSounds();cancelWeaponHaptics();document.removeEventListener('visibilitychange',visibility);context.clearRect(0,0,450,800);
+   for(const m of meters){if(!m.meter.isConnected)continue;const side=presentationAge(clock,performance.now(),startedAt,pace)>=totalEnd?resolvedSides?.[m.who]:originalSides?.[m.who],unit=m.id==='mother'?side?.ships[0]:side?.escorts.find(e=>e.id===m.id),hp=unit?.hp??m.unit.hp,max=unit?.maxHp??m.unit.maxHp;m.fill.style.width=100*Math.max(0,hp)/max+'%';if(m.text?.nodeType===3)m.text.textContent=String(Math.max(0,hp));m.meter.setAttribute('aria-valuenow',String(Math.max(0,hp)));}
   };
  },[events,shots,shotStart,startedAt,originalSides,resolvedSides]);
  return <div ref={host} className="weapon-cinema fire-overload-transfers" aria-hidden="true"><canvas ref={canvas} width="900" height="1600" className="weapon-cinema-air"/></div>;

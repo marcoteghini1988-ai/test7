@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {Scene} from 'three';
 import {MaglioSoftwareRenderer} from './maglioSoftwareRenderer.js';
@@ -6,7 +7,7 @@ import {createMetalProjectile,metalProjectileFlightFrame,metalTrailPoint} from '
 import {thermalChargeForShot} from './metalWeaponBattleVisuals.js';
 import {weaponFlightFrame,applyWeaponFlightPose} from './weaponKinematics.js';
 
-export default function MetalWeaponProjectileScene({paths,startedAt,cinematic=false}){
+export default function MetalWeaponProjectileScene({paths,startedAt,cinematic=false,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const element=host.current;if(!element||!paths.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -25,7 +26,7 @@ export default function MetalWeaponProjectileScene({paths,startedAt,cinematic=fa
   element.dataset.renderer='volume-depth-buffer';
   let raf=0,previous=-Infinity;
   const draw=now=>{
-   const age=now-startedAt;
+   const age=presentationAge(clock,now,startedAt,pace);
    if(now-previous<1000/30){raf=requestAnimationFrame(draw);return;}previous=now;
    ctx.clearRect(0,0,450,800);scene.clear();let pending=false;
    for(const entry of entries){

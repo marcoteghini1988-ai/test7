@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,createNamedHullReactions} from './namedElementalVfx.js';
 import React,{useLayoutEffect,useRef} from 'react';
 import {combatTargetElement,boardHullPoint} from './chainWeaponCanvas.js';
@@ -120,10 +121,11 @@ export default function LightBattleEffects({fx,battle,faceFor}){
    geometry=fx.lightActions.map(a=>measure(root,a,battle,fx.resolvedSides,faceFor,view));
   }
   resize();const observer=new ResizeObserver(resize);observer.observe(root);observer.observe(viewport);
+  const pacedCue=(id,phase,pan)=>playElementalCue(id,phase,pan,fx.pace>1?.30:undefined);
   const silence=()=>{if(document.hidden){sound?.();cancelElementalAudio();cancelWeaponHaptics();}};
   document.addEventListener('visibilitychange',silence);
   function draw(){
-   const now=performance.now()-fx.startedAt-fx.lightOffset;reactions.begin();
+   const now=presentationAge(fx.clock,performance.now(),fx.startedAt,fx.pace||1)-fx.lightOffset;reactions.begin();
    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);label.hidden=true;delete layer.dataset.lightActive;
    const g=geometry.find(v=>now>=v.a.at&&now<v.a.at+v.a.duration);
    if(layout){
@@ -136,11 +138,11 @@ export default function LightBattleEffects({fx,battle,faceFor}){
     const a=g.a,age=now-a.at,{x,y,scale,density}=layout;
     layer.dataset.lightActive=a.kind;layer.dataset.lightPhase=a.phase;layer.dataset.lightWho=a.who;
     c.setTransform(scale*density,0,0,scale*density,x*density,y*density);
-    if(previous!==a){sound?.();previous=a;stage='';if(namedElemental(a)){playElementalCue(a.cardId,['copy','shuffle','absorb','counter'].includes(a.phase)?'activation':'fire',(g.origin.x-225)/225);}else sound=playLightAction(a);
+    if(previous!==a){sound?.();previous=a;stage='';if(namedElemental(a)){pacedCue(a.cardId,['copy','shuffle','absorb','counter'].includes(a.phase)?'activation':'fire',(g.origin.x-225)/225);}else sound=playLightAction(a);
      if(!reduced)requestWeaponHaptic('light-'+a.kind,'fire',a.tier);}
-    if(namedElemental(a)&&a.phase==='counter'&&a.hits?.length&&age>=fractureMs&&!heard.has(a.at+':counter-fire')){heard.add(a.at+':counter-fire');playElementalCue(a.cardId,'fire',((g.decoy||g.origin).x-225)/225);}
+    if(namedElemental(a)&&a.phase==='counter'&&a.hits?.length&&age>=fractureMs&&!heard.has(a.at+':counter-fire')){heard.add(a.at+':counter-fire');pacedCue(a.cardId,'fire',((g.decoy||g.origin).x-225)/225);}
     if(!stage&&age>=(a.phase==='counter'?fractureMs+counterTravel:lightContactMs[a.kind])){
-     stage='contact';if(a.hits?.length&&namedElemental(a))playElementalCue(a.cardId,a.hits[0].defenseBlocked?'block':a.hits[0].actualDamage>0?'impact':'contact',(g.target.x-225)/225);if(!reduced&&(!namedElemental(a)||a.hits?.length))requestWeaponHaptic('light-'+a.kind,a.hits?.[0]?.defenseBlocked?'block':'impact',a.tier);}
+     stage='contact';if(a.hits?.length&&namedElemental(a))pacedCue(a.cardId,a.hits[0].defenseBlocked?'block':a.hits[0].actualDamage>0?'impact':'contact',(g.target.x-225)/225);if(!reduced&&(!namedElemental(a)||a.hits?.length))requestWeaponHaptic('light-'+a.kind,a.hits?.[0]?.defenseBlocked?'block':'impact',a.tier);}
     if(a.phase==='shuffle'&&age>=lightContactMs.projector)for(const p of g.projections)conceal(p.element);
     if(a.phase==='counter'&&age>=0)conceal(g.dead);
     // Reduced motion still crosses the edge at the real time. Limit oscillation
@@ -148,7 +150,7 @@ export default function LightBattleEffects({fx,battle,faceFor}){
     c.save();paintLight(c,{...g,reduced,tier:reduced?0:g.tier},age);c.restore();
     const contact=a.phase==='counter'?fractureMs+counterTravel:lightContactMs[a.kind];
     if(namedElemental(a)&&a.hits?.[0])reactions.hit(g.targetEl,{...a.hits[0],who:a.who,cardId:a.cardId},age-contact,950,reduced);
-    if(namedElemental(a)&&a.hits?.[1]&&g.second){const t=age-contact-secondaryStart-travelDeflection;if(t>=0&&!heard.has(a.at+':second')){heard.add(a.at+':second');playElementalCue(a.cardId,a.hits[1].defenseBlocked?'block':a.hits[1].actualDamage>0?'impact':'contact',(g.second.x-225)/225);}reactions.hit(g.secondEl,{...a.hits[1],who:a.who,cardId:a.cardId},t,950,reduced);}
+    if(namedElemental(a)&&a.hits?.[1]&&g.second){const t=age-contact-secondaryStart-travelDeflection;if(t>=0&&!heard.has(a.at+':second')){heard.add(a.at+':second');pacedCue(a.cardId,a.hits[1].defenseBlocked?'block':a.hits[1].actualDamage>0?'impact':'contact',(g.second.x-225)/225);}reactions.hit(g.secondEl,{...a.hits[1],who:a.who,cardId:a.cardId},t,950,reduced);}
     const f=feedback(g,age);if(f?.p){
      label.hidden=false;label.textContent=f.txt;label.style.left=(x+clamp(f.p.x,65,385)*scale)+'px';
      label.style.top=(y+clamp(f.p.y+32,24,756)*scale)+'px';label.style.fontSize=clamp(13*scale,10,22)+'px';

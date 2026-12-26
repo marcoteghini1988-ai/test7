@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,elementImpactPose} from './namedElementalVfx.js';
 import {fulmineVfx,fulmineHullPose} from './fulmineAuthoredVfx.js';
 import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
@@ -41,7 +42,7 @@ import './CinematicWeaponEffects.css';
 const properties={x:'px',y:'px',roll:'deg',pitch:'deg',lift:'px',light:'',thrust:'',color:''};
 // Both canvases share the model camera: floor light / wake below the meshes,
 // chips / vapor above them. No replacement of the approved 3D projectiles.
-export default function CinematicWeaponEffects({paths,events=[],originalSides,shotStart=0,startedAt}){
+export default function CinematicWeaponEffects({paths,events=[],originalSides,shotStart=0,startedAt,pace=1,clock=null}){
  const host=useRef(null),floorRef=useRef(null),airRef=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
@@ -51,10 +52,14 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
   const recoils=events.filter(event=>event.kind==='next-weapon-recoil'&&
    event.cardId?.includes('aerial-boato-cosmico')&&event.loss?.some(item=>item.damage>0));
   if(!entries.length&&!recoils.length)return;
-  const floor=floorRef.current.getContext('2d'),air=airRef.current.getContext('2d');
-  floor.setTransform(2,0,0,2,0,0);air.setTransform(2,0,0,2,0,0);
-  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   const board=root.getBoundingClientRect();
+  // Short effects don't need to rasterize more pixels than the actual display.
+  // Leave the native protected choreography at its original density.
+  const density=pace>1?Math.max(1,Math.min(2,(window.devicePixelRatio||1)*board.width/450)):2;
+  for(const canvas of [floorRef.current,airRef.current]){canvas.width=Math.ceil(450*density);canvas.height=Math.ceil(800*density);}
+  const floor=floorRef.current.getContext('2d'),air=airRef.current.getContext('2d');
+  floor.setTransform(density,0,0,density,0,0);air.setTransform(density,0,0,density,0,0);
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   const ships=[...root.querySelectorAll('.official-mother,.live-escort')].map(target=>({target,
    point:boardHullPoint(target,board),previous:Object.keys(properties).map(k=>
     [k,target.style.getPropertyValue('--weapon-'+k)]),
@@ -99,7 +104,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
    if(now-previous<1000/30-.5){raf=requestAnimationFrame(draw);return;}
    if(Number.isFinite(previous))maxFrame=Math.max(maxFrame,now-previous);
    previous=now;frames++;
-   const age=now-startedAt,reduced=media.matches;let pending=false,active=0;
+   const age=presentationAge(clock,now,startedAt,pace),reduced=media.matches;let pending=false,active=0;
    floor.clearRect(0,0,450,800);air.clearRect(0,0,450,800);
    const reactions=new Map(),visible=[];
    element.dataset.phase='waiting';element.dataset.comboContact='false';

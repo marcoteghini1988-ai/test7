@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
 import React,{useEffect,useRef} from 'react';
 import {Scene} from 'three';
@@ -101,7 +102,7 @@ function drawCollisionField(ctx,group,frame,elapsed,camera,reduced){
  return drawCollisionExplosion(ctx,p,profile,impactAge,camera,{reduced});
 }
 
-export default function MagneticWeaponEffects({paths=[],events=[],startedAt,shotStart,resolvedSides,cinematic=false}){
+export default function MagneticWeaponEffects({paths=[],events=[],startedAt,shotStart,resolvedSides,cinematic=false,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
@@ -145,7 +146,7 @@ export default function MagneticWeaponEffects({paths=[],events=[],startedAt,shot
     target.style.setProperty('--collision-'+name,value):target.style.removeProperty('--collision-'+name));
   });
   const draw=now=>{
-   const age=now-startedAt;
+   const age=presentationAge(clock,now,startedAt,pace);
    if(now-previous<1000/30){raf=requestAnimationFrame(draw);return;}previous=now;
    ctx.clearRect(0,0,450,800);scene.clear();let pending=false;
    for(const entry of entries){
@@ -300,7 +301,7 @@ export function MagneticGrappleTethers({battle,resolving,fx}){
   let raf=0,previous=-Infinity;
   const draw=now=>{
    if(now-previous<1000/30){raf=requestAnimationFrame(draw);return;}previous=now;
-   const age=resolving?now-fx.startedAt:0,board=root.getBoundingClientRect();
+   const age=resolving?presentationAge(fx.clock,now,fx.startedAt,fx.pace||1):0,board=root.getBoundingClientRect();
    ctx.clearRect(0,0,450,800);let visible=0;
    for(const link of links){
     const collision=groups.find(g=>g[0].who===link.who&&g.some(s=>s.targetId===link.targetId));

@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation,createNamedHullReactions} from './namedElementalVfx.js';
 import React,{useEffect,useRef} from 'react';
 import {combatTargetElement,boardHullPoint} from './chainWeaponCanvas.js';
@@ -37,9 +38,10 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds=actions.map(a=>geometry(root,a,original,ply)),sounds=new Set(),reactions=createNamedHullReactions();for(const a of actions){preloadElement(a.cardId);preloadElementalAudio(a.cardId);}
   let handle=0,previous=-1;
+  const pacedCue=(id,phase,pan)=>playElementalCue(id,phase,pan,fx.pace>1?.30:undefined);
   function paint(now){
    if(!canvas.isConnected)return;reactions.begin();
-   const elapsed=now-fx.startedAt-fx.shadowOffsetMs;
+   const elapsed=presentationAge(fx.clock,now,fx.startedAt,fx.pace||1)-fx.shadowOffsetMs;
    if(elapsed<0){handle=requestAnimationFrame(paint);return;}
    const i=Math.floor(elapsed/timing.end);
    if(i>=actions.length){ctx.clearRect(0,0,450,800);lens.style.opacity=0;el.dataset.phase='done';reactions.clear();return;}
@@ -71,7 +73,7 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
     if(t>=when&&!sounds.has(tag)){
      sounds.add(tag);const sample=name==='impact'&&a.action==='heal'?'heal':name==='impact'&&a.action==='hide'?'hide':name;
      const x=name==='impact'?to?.x:from?.x;
-     if(namedElemental(a)){const phase=a.action==='heal'?'heal':a.action==='hide'?'activation':name==='impact'?a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact':name;if(a.action==='hit'||name==='fire')playElementalCue(a.cardId,phase,((x??225)-225)/225);}else playSound('ombre_'+v.key+'_'+sample+'_'+v.tier,0,Math.max(-.65,Math.min(.65,((x??225)-225)/380)),name==='charge'?.67:.93);
+     if(namedElemental(a)){const phase=a.action==='heal'?'heal':a.action==='hide'?'activation':name==='impact'?a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact':name;if(a.action==='hit'||name==='fire')pacedCue(a.cardId,phase,((x??225)-225)/225);}else playSound('ombre_'+v.key+'_'+sample+'_'+v.tier,0,Math.max(-.65,Math.min(.65,((x??225)-225)/380)),name==='charge'?.67:.93);
      if(!namedElemental(a)||a.action==='hit')requestWeaponHaptic('shadow-'+v.key,name,v.tier);el.dataset.cue=name;
     }
    }

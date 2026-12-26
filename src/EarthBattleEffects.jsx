@@ -1,3 +1,4 @@
+import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation,createNamedHullReactions} from './namedElementalVfx.js';
 import {combatTargetElement} from './chainWeaponCanvas.js';
 import React,{useEffect,useLayoutEffect,useRef} from 'react';
@@ -51,7 +52,7 @@ function groupsFor(paths,root,originalSides){
   }
   return [...groups.values()];
 }
-export default function EarthBattleEffects({paths,startedAt,originalSides}){
+export default function EarthBattleEffects({paths,startedAt,originalSides,pace=1,clock=null}){
   const host=useRef(null),heard=useRef(new Set()),audioStops=useRef([]),hasEarth=paths.some(p=>earthEffectProfile(p.shot.cardId));
   useEffect(()=>{
     const stop=()=>{audioStops.current.splice(0).forEach(f=>f());cancelElementalAudio();};
@@ -70,13 +71,13 @@ export default function EarthBattleEffects({paths,startedAt,originalSides}){
     function draw(time){
       context.clearRect(0,0,450,800);reactions.begin();let active=null,more=false;
       for(const group of groups){
-        const {start,profile}=group,age=time-startedAt-start,settle=age-profile.flightMs;
+        const {start,profile}=group,age=presentationAge(clock,time,startedAt,pace)-start,settle=age-profile.flightMs;
         if(settle<profile.impactMs)more=true;
         if(age<0||settle>=profile.impactMs)continue;
         active=group;
         const key=startedAt+':'+start+':'+profile.cardId;
         const first=group.targets[0]?.shot,authored=first&&namedElemental(first);
-        if(!heard.current.has(key)){heard.current.add(key);if(authored)playElementalCue(first.cardId,'fire',(group.from.x-225)/225);else{const stop=playEarthAction(profile,group.stage,age);if(stop)audioStops.current.push(stop);}}
+        if(!heard.current.has(key)){heard.current.add(key);if(authored)playElementalCue(first.cardId,'fire',(group.from.x-225)/225,pace>1?.30:undefined);else{const stop=playEarthAction(profile,group.stage,age);if(stop)audioStops.current.push(stop);}}
         const approach=clip(age/profile.flightMs),after=settle<0?-1:clip(settle/profile.impactMs);
         let drawn=false;
         if(authored){
@@ -84,8 +85,8 @@ export default function EarthBattleEffects({paths,startedAt,originalSides}){
           for(const [i,p]of group.targets.entries()){
             // Area advances once toward actual targets, then individual contacts.
             const groupArea=group.targets.length>1&&['seismic-fault','silica-storm','fragment-collector'].includes(profile.kind);
-            drawn=drawNamedElementalShot(context,p,time-startedAt,{reduced,groupTargets:groupArea?group.targets.map(v=>v.to):null,primary:!retain&&(!groupArea||i===0)})||drawn;
-            if(settle>=0){const tag=key+':contact:'+i;if(!heard.current.has(tag)){heard.current.add(tag);playElementalCue(p.shot.cardId,p.shot.defenseBlocked?'block':p.shot.actualDamage>0?'impact':'contact',(p.to.x-225)/225);}reactions.hit(combatTargetElement(root,p.shot),p.shot,settle,profile.impactMs,reduced);}
+            drawn=drawNamedElementalShot(context,p,presentationAge(clock,time,startedAt,pace),{reduced,groupTargets:groupArea?group.targets.map(v=>v.to):null,primary:!retain&&(!groupArea||i===0)})||drawn;
+            if(settle>=0){const tag=key+':contact:'+i;if(!heard.current.has(tag)){heard.current.add(tag);playElementalCue(p.shot.cardId,p.shot.defenseBlocked?'block':p.shot.actualDamage>0?'impact':'contact',(p.to.x-225)/225,pace>1?.30:undefined);}reactions.hit(combatTargetElement(root,p.shot),p.shot,settle,profile.impactMs,reduced);}
           }
           // Slot crystals, fragment return/capture and gathering are real secondary
           // events. Preserve the existing mechanics rather than making a fake shot.

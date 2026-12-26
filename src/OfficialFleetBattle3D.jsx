@@ -1,3 +1,4 @@
+import {createRobotPresentationClock} from './fleetNext/robotPresentationClock.js';
 import {FullBleedLocale,FullBleedFace} from './FullBleedCard.jsx';
 import {fullBleedFields,isLegendaryTrap} from './legendaryFronts.js';
 import {voltilleryBattleView,voltilleryEmitter} from './voltilleryBattleView.js';
@@ -105,6 +106,10 @@ import LightBattleEffects from './LightBattleEffects.jsx';
 import GravityBattleEffects,{GravityResidue} from './GravityBattleEffects.jsx';
 import ProbeHammerMarks from './ProbeHammerMarks.jsx';
 import MaglioBattleEffects from './MaglioBattleEffects.jsx';
+import {robotAttackPace} from './fleetNext/robotAttackPace.js';
+import {preloadElement} from './namedElementalVfx.js';
+import {preloadFulmine} from './fulmineAuthoredVfx.js';
+import {preloadElementalAudio,preloadFulmineAudio} from './audio.js';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
 import CounterBattleEffects,{CounterResidue,CounterIceSlot} from './CounterBattleEffects.jsx';
 import {counterContactShots} from './counterBattleVisuals.js';
@@ -689,6 +694,17 @@ export default function OfficialFleetBattle3D({
   structuredClone(initialBattle),Date.now()),error:''}:startSession(opts);
  const [session,setSession]=useState(newSession);
  const [battle,setBattle]=useState(session.battle);
+ // Decode the approved hand/active-weapon art while players choose cards,
+ // before the accelerated presentation clock begins. No generation or rule change.
+ const robotPreloadKey=Object.values(battle?.sides||{}).flatMap(side=>[
+  ...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)
+ ]).filter(Boolean).join('|');
+ useEffect(()=>{
+  for(const id of new Set(robotPreloadKey.split('|').filter(Boolean))){
+   preloadElement(id);preloadFulmine(id);
+   preloadElementalAudio(id);preloadFulmineAudio(id);
+  }
+ },[robotPreloadKey]);
  const [selectedVital,setSelectedVital]=useState('weapons');
  const [selectedTarget,setSelectedTarget]=useState(null);
  const [selectedOwnVital,setSelectedOwnVital]=useState('');
@@ -847,17 +863,24 @@ export default function OfficialFleetBattle3D({
    }
    const item=phases[i],flow=fleetResolutionSequence(item.events,item.selected,battle,result);
    const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
+   const pace=robotAttackPace(item.events,item.selected,flow,phases.length>1);
+   const clock=pace>1?createRobotPresentationClock(pace,performance.now()):null;
    const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{
     const hull=document.querySelector('[data-fleet-side="'+w+'"] .official-mother');
     if(voltilleryEmitter(hull))return true;
     const el=hull?.querySelector('.fleet3d-model-slot[data-model3d="ready"]');
     try{return JSON.parse(el?.dataset.emissionPoints||'[]').length>0;}catch{return false;}
    });
-   setLastFx({modelGeneratorSides,counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
+   setLastFx({pace,clock,modelGeneratorSides,counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
    const modelShot=item.events.some(e=>{if(e.kind!=='generator-shot')return false;const own=battle.sides[e.who],m=own?.ships?.[0];return campaignEncounterMotherById(m?.id)||hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity);});
-   resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),Math.max(flow.durationMs,item.wasSelected?2450:0,modelShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration)));
+   const phaseMs=Math.max(flow.durationMs/pace,item.wasSelected?(pace>1?1000:2450):0,modelShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration));
+   if(clock){
+    const tick=()=>{if(clock.advance(performance.now(),!document.hidden)>=phaseMs*pace)nextPhase(i+1);
+     else resolutionTimeout.current=window.setTimeout(tick,16);};
+    resolutionTimeout.current=window.setTimeout(tick,16);
+   }else resolutionTimeout.current=window.setTimeout(()=>nextPhase(i+1),phaseMs);
   }
   nextPhase(0);
  }
@@ -1550,7 +1573,7 @@ export default function OfficialFleetBattle3D({
    {resolving&&(otherShots.length>0||otherVisualCards.length>0||lastFx?.extraRevealIds?.length>0||lastFx?.events?.some(e=>['weapon-break-defense','weapon-core-expired','weapon-self-cost','weapon-enemy-recharge','weapon-heal'].includes(e.kind)))&&<MaglioBattleEffects
     key={lastFx.nonce} shots={otherShots} selectedCards={otherVisualCards} extraRevealIds={lastFx.extraRevealIds}
     playerSide={player} ply={battle.ply} nonce={lastFx.nonce} events={lastFx.ordinaryEvents}
-    originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt}
+    originalSides={battle.sides} resolvedSides={lastFx.resolvedSides} startedAt={lastFx.startedAt} pace={lastFx.pace||1} clock={lastFx.clock}
     reviewCardFacePath={reviewCardFacePath}/>}
    <FleetDeckPiles side={player}/>
    {relayFx&&<div key={relayFx.ply+'-'+relayFx.who} className="ion-relay-effect"

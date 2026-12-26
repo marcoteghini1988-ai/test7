@@ -1,15 +1,16 @@
+import {schedulePresentation} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {cardDisplayFacePath} from './fleetNext/rules.js';
 import './CoreThunderCardState.css';
 import {appendCardTextLayer} from './cardTextDom.js';
 
 // Le sole copie transitorie sono carte pubbliche già presenti nella partita.
-export default function CoreThunderCardState({events,paths,startedAt,expiryAt}){
+export default function CoreThunderCardState({events,paths,startedAt,expiryAt,pace=1,clock=null}){
  const host=useRef(null);
  useEffect(()=>{
   const root=host.current?.closest('.f3d-approved-layout');if(!root)return;
   const timers=[],nodes=new Set(),original=new Map(),textCleanups=new Map();
-  const schedule=(at,fn)=>timers.push(setTimeout(fn,Math.max(0,at-(performance.now()-startedAt))));
+  const schedule=(at,fn)=>timers.push(schedulePresentation(clock,at,fn,startedAt,pace));
   for(const event of events){
    const expiry=event.kind==='weapon-core-expired';
    if(!expiry&&!event.coreChargeLost)continue;
@@ -29,7 +30,7 @@ export default function CoreThunderCardState({events,paths,startedAt,expiryAt}){
     schedule(at+700,()=>{textCleanups.get(face)?.();textCleanups.delete(face);face.remove();nodes.delete(face);if(slot){const old=original.get(slot);old===null?slot.removeAttribute('data-core-state'):slot.setAttribute('data-core-state',old);}});
    });
   }
-  return ()=>{timers.forEach(clearTimeout);textCleanups.forEach(cleanup=>cleanup());nodes.forEach(n=>n.remove());for(const [slot,old]of original)old===null?slot.removeAttribute('data-core-state'):slot.setAttribute('data-core-state',old);};
+  return ()=>{timers.forEach(cancel=>cancel());textCleanups.forEach(cleanup=>cleanup());nodes.forEach(n=>n.remove());for(const [slot,old]of original)old===null?slot.removeAttribute('data-core-state'):slot.setAttribute('data-core-state',old);};
  },[events,paths,startedAt,expiryAt]);
  return <span ref={host} hidden aria-hidden="true"/>;
 }

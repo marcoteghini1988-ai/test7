@@ -1259,13 +1259,13 @@ function decodedFulmine(url){
 }
 export function preloadFulmineAudio(id){for(const phase of ['charge','fire','impact','block','mark']){const url=fulmineAudioUrl(id,phase);if(url)decodedFulmine(url);}}
 export function cancelFulmineAudio(){fulmineAudioGeneration++;for(const src of fulmineSources){try{src.stop();}catch{} }fulmineSources.clear();}
-export function playFulmineAudio(id,phase,pan=0){
+export function playFulmineAudio(id,phase,pan=0,maxSeconds){
  const url=fulmineAudioUrl(id,phase==='transfer'?'fire':phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
  const generation=fulmineAudioGeneration,now=performance.now();
  decodedFulmine(url).then(buffer=>{
   if(!buffer||generation!==fulmineAudioGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
   const offset=Math.max(0,(performance.now()-now)/1000);if(offset>=buffer.duration)return;
-  const src=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner();src.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));src.connect(stereo);stereo.connect(sfxGainNode||audioCtx.destination);fulmineSources.add(src);src.onended=()=>{fulmineSources.delete(src);src.disconnect();stereo.disconnect();};src.start(0,offset);
+  const src=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner();src.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));src.connect(stereo);const gain=maxSeconds?audioCtx.createGain():null;const duration=Math.min(buffer.duration-offset,maxSeconds||Infinity);if(gain){const t=audioCtx.currentTime;gain.gain.setValueAtTime(1,t);gain.gain.setValueAtTime(1,t+Math.max(0,duration-.09));gain.gain.linearRampToValueAtTime(0,t+duration);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);}else stereo.connect(sfxGainNode||audioCtx.destination);fulmineSources.add(src);src.onended=()=>{fulmineSources.delete(src);src.disconnect();stereo.disconnect();gain?.disconnect();};if(gain)src.start(0,offset,duration);else src.start(0,offset);
  });
 }
 
@@ -1276,7 +1276,7 @@ const elementalBuffers=new Map(),elementalSources=new Set();let elementalGenerat
 function decodedElemental(url){if(!url||typeof window==='undefined')return Promise.resolve(null);initAudio();if(!audioCtx)return Promise.resolve(null);if(!elementalBuffers.has(url))elementalBuffers.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{elementalBuffers.delete(url);return null;}));return elementalBuffers.get(url);}
 export function preloadElementalAudio(id){for(const phase of ['charge','fire','impact','block','contact','activation']){const a=elementSound(id,phase);if(a?.url)decodedElemental(a.url);}}
 export function cancelElementalAudio(){elementalGeneration++;for(const src of elementalSources)try{src.stop();}catch{}elementalSources.clear();}
-export function playElementalCue(id,phase,pan=0){
+export function playElementalCue(id,phase,pan=0,maxSeconds){
  const a=elementSound(id,phase);if(!a?.url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
  const generation=elementalGeneration,now=performance.now(),hit=a.firstContact||1.15;
  const impactDuration=Math.max(.10,Math.min(.62,a.nextContact?Math.max(.10,a.nextContact-hit-.025):.62));
@@ -1284,7 +1284,7 @@ export function playElementalCue(id,phase,pan=0){
  const range=a.phaseFile?[0,a.short?.14:4]:slices[phase];if(!range)return;
  decodedElemental(a.url).then(buffer=>{
   if(!buffer||generation!==elementalGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
-  const late=Math.max(0,(performance.now()-now)/1000),offset=range[0]+late,duration=Math.min(range[1]-late,buffer.duration-offset);if(duration<=.015)return;
+  const late=Math.max(0,(performance.now()-now)/1000),offset=range[0]+late,duration=Math.min(range[1]-late,buffer.duration-offset,maxSeconds||Infinity);if(duration<=.015)return;
   const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.8,t);gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);elementalSources.add(source);source.onended=()=>{elementalSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
  });
 }
