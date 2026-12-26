@@ -202,3 +202,7 @@
 .fd-room .r39-controls > button {flex:1;max-width:180px;white-space:nowrap;min-width:0}
 .fd-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) .r39-controls {visibility:hidden}
 @media(prefers-reduced-motion:reduce){.fd-room .r39-art,.fd-room .r39-leaf{transition-duration:1ms!important}}
+
+/* R70 physical independent layered chests: preserve native hit regions. */
+.fd-chest .r70-chest-assembly{display:block;position:absolute;pointer-events:none;z-index:0;object-fit:fill;max-width:none;max-height:none;}
+.fd-chest[data-state] .fd-seam,.fd-chest[data-state]::before,.fd-chest[data-state]::after{display:none!important;content:none!important;}

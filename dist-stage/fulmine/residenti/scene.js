@@ -65,7 +65,77 @@ function contactFor(id,wrap,host,doc,character,work){
  },clean(){observer?.disconnect();observersClean();frame.clearTimeout(timer);}};
 }
 
+/* R70 decisioni: due operatori civili realmente al banco. I corpi non traslano. */
+function makeDecisioniWorkers(host,doc,conf){
+ const world=host.querySelector('.fd-world');if(!world||host.querySelector(':scope > .vt-resident-layer'))return null;
+ const win=doc.defaultView,reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
+ const [id,,,,,,name,,message]=conf;
+ const layer=el(doc,'div','fd70-crew');layer.dataset.fd70Crew='1';world.append(layer);
+ const asset=f=>abs('arte/fd70/'+f+'.webp');
+ const ledger=el(doc,'img','fd70-ledger');ledger.alt='';ledger.src=asset('ledger');ledger.draggable=false;layer.append(ledger);
+ const speechLayer=el(doc,'div','vt-resident-layer');speechLayer.dataset.resident='decisioni';speechLayer.dataset.fd70Speech='1';
+ const speech=el(doc,'section','vt-resident-speech');speech.setAttribute('aria-label','Dialogo con '+name);
+ const portrait=el(doc,'img','vt-resident-portrait');portrait.alt='';
+ const caption=el(doc,'div','vt-resident-copy'),quote=el(doc,'p','',message),done=el(doc,'button','vt-resident-next jade-key','Continua');
+ quote.setAttribute('aria-live','polite');done.type='button';caption.append(el(doc,'h3','',name),quote,done);speech.append(portrait,caption);speechLayer.append(speech);host.append(speechLayer);
+ let speaking=!modeSeen(id),current='writer',dead=false,raf=0,previous=0;
+ const plan=[
+  {key:'writer',label:'Addetta al registro',x:410,y:928,h:265,w:150,plan:[[0,800],[1,300],[2,350],[3,380],[4,350],[5,420],[6,370],[7,650],[0,700]]},
+  {key:'inspector',label:'Addetto ai componenti',x:581,y:931,h:267,w:126,plan:[[0,780],[1,480],[2,300],[3,360],[4,650],[5,430],[6,360],[7,530],[0,600]]}
+ ];
+ const workers=plan.map((p,i)=>{
+  const station=el(doc,'div','fd70-person');station.dataset.task=p.key;
+  for(const [k,v,base] of [['x',p.x,1024],['y',p.y,1536],['h',p.h,1536],['w',p.w,1024]])station.style.setProperty('--fd70-'+k,(100*v/base)+'%');
+  const shadow=el(doc,'span','fd70-shadow'),button=el(doc,'button','fd70-worker');button.type='button';button.title=p.label;button.setAttribute('aria-label',p.label);
+  const c=el(doc,'canvas','fd70-figure');c.setAttribute('aria-hidden','true');button.append(c);station.append(shadow,button);layer.append(station);
+  const frames=Array.from({length:8},(_,n)=>Object.assign(new win.Image(),{src:asset(p.key+'-'+n),decoding:'async'}));
+  const w={...p,i,station,button,c,ctx:c.getContext('2d'),frames,age:i*1100,ready:false,last:-1};
+  button.addEventListener('click',()=>{if(dead||blocked())return;if(current===p.key&&speaking){speaking=false;markSeen(id);}else{current=p.key;speaking=true;}refreshSpeech();});
+  Promise.all(frames.map(f=>f.decode())).then(()=>{if(dead)return;c.width=frames[0].naturalWidth;c.height=frames[0].naturalHeight;w.ready=true;render(w,0,0,0);}).catch(()=>{station.hidden=true;});
+  return w;
+ });
+ function blocked(){return world.inert||host.dataset.cellar==='open'||host.dataset.r30Facing==='entrance'||!!host.querySelector('.eclissi-journey-r7,.fd-panel:not([hidden])');}
+ function refreshSpeech(){
+  const blockedNow=blocked(),hide=!speaking||blockedNow;if(speech.hidden!==hide)speech.hidden=hide;speechLayer.dataset.speaking=String(speaking&&!blockedNow);
+  const url=asset(current+'-portrait');if(portrait.src!==url)portrait.src=url;
+  for(const w of workers){w.button.disabled=blockedNow;w.button.setAttribute('aria-expanded',String(speaking&&current===w.key&&!blockedNow));}
+ }
+ done.addEventListener('click',()=>{speaking=false;markSeen(id);refreshSpeech();workers.find(w=>w.key===current)?.button.focus({preventScroll:true});});
+ function render(w,a,b,f){
+  const c=w.c,x=w.ctx;if(!x||!w.ready)return;
+  // Exact premultiplied-alpha blend, no double exposure at stationary outline.
+  x.clearRect(0,0,c.width,c.height);
+  x.globalCompositeOperation='source-over';x.globalAlpha=1-f;x.drawImage(w.frames[a],0,0,c.width,c.height);
+  if(f>0){x.globalCompositeOperation='lighter';x.globalAlpha=f;x.drawImage(w.frames[b],0,0,c.width,c.height);}
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  w.station.dataset.frame=String(f<.5?a:b);
+ }
+ function tick(t){
+  raf=0;if(dead||!host.isConnected)return;
+  const dt=previous?Math.min(80,Math.max(0,t-previous)):0;previous=t;
+  const stop=blocked()||doc.hidden||reduced.matches;
+  for(const w of workers){
+   if(!w.ready)continue;
+   if(stop){if(reduced.matches&&w.last!==0){render(w,0,0,0);w.last=0;}continue;}
+   if(speaking&&current===w.key)continue;
+   w.age+=dt;const duration=w.plan.reduce((n,k)=>n+k[1],0);let q=w.age%duration,j=0;
+   while(j<w.plan.length-1&&q>=w.plan[j][1]){q-=w.plan[j][1];j++;}
+   const a=w.plan[j][0],b=w.plan[(j+1)%w.plan.length][0];
+   // Small pauses between movements; smooth transitions of the hands only.
+   const fraction=Math.min(1,Math.max(0,(q/w.plan[j][1]-.12)/.76));
+   const f=fraction*fraction*(3-2*fraction);
+   render(w,a,b,f);w.last=a;
+  }
+  raf=win.requestAnimationFrame(tick);
+ }
+ const observe=new win.MutationObserver(refreshSpeech);observe.observe(host,{subtree:true,attributes:true,childList:true,attributeFilter:['inert','data-cellar','data-r30-facing','hidden']});
+ refreshSpeech();raf=win.requestAnimationFrame(tick);
+ return ()=>{dead=true;win.cancelAnimationFrame(raf);observe.disconnect();speechLayer.remove();layer.remove();};
+}
+
+
 function setUp(host,doc,conf){
+ if(conf[0]==='decisioni')return makeDecisioniWorkers(host,doc,conf);
  const [id,,anchor,fx,fy,targetHeight,name,role,message,work]=conf;
  if(!doc.body||host.querySelector(':scope > .vt-resident-layer'))return null;
  link(doc);

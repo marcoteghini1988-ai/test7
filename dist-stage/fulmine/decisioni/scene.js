@@ -379,6 +379,87 @@ const EclissiTravelR7=(()=>{
  return Object.freeze({stairs,stairs10,cable,img,clipNear,buildStairs,renderStairs});
 })();
 
+// R70 independent art-textured chest assembly. All authored components remain
+// at their original world coordinates; only the hinged lid rotates.
+const R70_BAULI=(()=>{
+ const spec=[
+ {x:166,y:940,w:219,h:248,hinge:119,rear:87,top:118,bandTop:114,bandEnd:144},
+ {x:396,y:954,w:236,h:261,hinge:126,rear:121,top:154,bandTop:145,bandEnd:183},
+ {x:657,y:900,w:167,h:296,hinge:105,rear:78,top:101,bandTop:95,bandEnd:131}
+ ];
+ const parts=['top','band','shell','cavity','face','lid'];
+ const imgs=[],memo=new WeakMap();let loaded;
+ const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ function prepare(base){
+  if(!loaded)loaded=Promise.all(spec.map(async (_,i)=>{
+   const map={};await Promise.all(parts.map(async name=>{const im=new Image();im.src=new URL('r70-chest'+i+'-'+name+'.webp',base).href;await im.decode();map[name]=im;}));imgs[i]=map;
+  }));
+  return loaded;
+ }
+ // Project a textured face along its common hinge coordinates. The same
+ // anchor controls lid top, bevel and reverse face; there is never a sprite
+ // substitution or a detached moving image.
+ function drawPlane(g,im,y0,y1,v0,v1,opacity=1){
+  if(opacity<=.001||Math.abs(v1-v0)<.1)return;
+  g.save();g.globalAlpha=opacity;g.translate(0,v0);g.scale(1,(v1-v0)/(y1-y0));g.translate(0,-y0);g.drawImage(im,0,0);g.restore();
+ }
+ function draw(canvas,i,p){
+  p=clamp(p);const a=spec[i],m=imgs[i],g=canvas.getContext('2d');const {w,h,hinge,rear,top,bandTop,bandEnd}=a;
+  if(!m)return;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  g.clearRect(0,0,w,h);
+  // Real contact shade anchored to the bottom footprint; it never moves with lid.
+  g.save();g.translate(w/2,h-7);g.scale(w*.48,11);const shade=g.createRadialGradient(0,0,0,0,0,1);shade.addColorStop(0,'rgba(12,7,3,.72)');shade.addColorStop(.55,'rgba(12,7,3,.48)');shade.addColorStop(1,'rgba(12,7,3,0)');g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore();
+  // Independent rear cavity, fixed wall face and closed shell. The small
+  // exposed rim gradually comes into view as the latch releases.
+  const exposed=smooth(p/.15);
+  g.drawImage(m.shell,0,0);
+  // The inside face rises out of the SAME hinge. At the tangent it presents
+  // only its thickness; as rotation continues the inner pane comes in view.
+  const inner=smooth((p-.39)/.61);
+  if(p>.36){
+   const hScale=.035+.965*inner;
+   drawPlane(g,m.lid,0,hinge,hinge*(1-hScale),hinge,clamp((p-.36)/.10));
+  }
+  g.globalAlpha=exposed;g.drawImage(m.cavity,0,0);g.drawImage(m.face,0,0);g.globalAlpha=1;
+  if(p<.56){
+   const u=smooth(p/.45);
+   const back=lerp(rear,hinge-8,u),front=lerp(top,hinge-3,u);
+   drawPlane(g,m.top,rear,top,back,front,1-smooth((p-.35)/.12));
+   const b0=lerp(bandTop,hinge-8,u),b1=lerp(bandEnd,hinge+5,u);
+   drawPlane(g,m.band,bandTop,bandEnd,b0,b1,1-smooth((p-.43)/.13));
+  }
+  // Body faces remain fixed when a chest is open or when returning to the room.
+  memo.set(canvas,{i,p});canvas.dataset.progress=String(p.toFixed(3));
+ }
+ function set(canvas,i,p){cancelAnimationFrame(canvas._r70Frame||0);draw(canvas,i,p)}
+ function animate(canvas,i,duration=1184){
+  cancelAnimationFrame(canvas._r70Frame||0);let t0;
+  function tick(now){if(!canvas.isConnected)return;if(t0===undefined)t0=now;const linear=clamp((now-t0)/(duration-35));draw(canvas,i,smooth(linear));if(linear<1)canvas._r70Frame=requestAnimationFrame(tick)}
+  canvas._r70Frame=requestAnimationFrame(tick);
+ }
+ async function travel(paint,chests){
+  // The stair animation requires a full image. Rasterize the current independent
+  // chest surfaces onto the cleansed transition photograph, just for that route.
+  await paint.decode();const c=document.createElement('canvas');c.width=1024;c.height=1536;const g=c.getContext('2d');g.drawImage(paint,0,0,1024,1536);
+  // The camera enters this exact live room. Preserve any currently
+  // rendered workers on the bank in the approach frame, without changing
+  // their animation or role. Their layer remains independent in gameplay.
+  const world=chests[0]?.b.closest('.fd-world'),wr=world?.getBoundingClientRect();
+  if(wr?.width&&wr?.height){
+   for(const e of world.querySelectorAll('.fd70-ledger,.fd70-figure')){
+    if(e instanceof HTMLImageElement&&!e.complete)continue;
+    const r=e.getBoundingClientRect(),x=(r.left-wr.left)*1024/wr.width,y=(r.top-wr.top)*1536/wr.height,w=r.width*1024/wr.width,h=r.height*1536/wr.height;
+    if(w<1||h<1)continue;
+    g.save();g.filter=e.classList.contains('fd70-figure')?'brightness(.91) saturate(.88) drop-shadow(2px 3px 1px #130a0670)':'brightness(.88)';g.drawImage(e,x,y,w,h);g.restore();
+   }
+  }
+  chests.forEach((v,i)=>{const a=spec[i];g.drawImage(v.art,a.x,a.y,a.w,a.h)});
+  const result=new Image();result.src=c.toDataURL('image/webp',.94);await result.decode();return result;
+ }
+ return Object.freeze({prepare,set,animate,travel});
+})();
+
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
 const source=new URL('fulmine-room-base-r10.webp',base).href, demoKey='eclissi.collaudo.fulmine.decisioni.amici.v1';
 const paint=new Image();paint.decoding='async';paint.src=source;
@@ -398,7 +479,7 @@ function load(){
 async function open({onClose,onError}={}){
  if(opening||dialog?.isConnected)return false;opening=true;
  try{
-  await paint.decode();if(!paint.naturalWidth)throw Error('Missing room');
+  await paint.decode();await R70_BAULI.prepare(base);if(!paint.naturalWidth)throw Error('Missing room');
   const el=node('dialog','fd-room');el.setAttribute('aria-label','Stanza delle decisioni');
   const world=node('div','fd-world'), scene=paint.cloneNode();scene.className='fd-art';scene.draggable=false;scene.alt='';
   world.append(scene);
@@ -425,7 +506,7 @@ async function open({onClose,onError}={}){
     b.style.setProperty('--'+key,(value*100)+'%');
    const accent=node('span','fd-seam');
    const label=node('span','fd-letter r30-letter');label.hidden=true;label.setAttribute('aria-hidden','true');
-   const art=node('img','r9-chest-art');art.alt='';art.draggable=false;art.hidden=true;b.append(art,accent,label);world.append(b);
+   const art=node('canvas','r9-chest-art r70-chest-assembly');art.setAttribute('aria-hidden','true');art.hidden=false;R70_BAULI.set(art,i,i<s.count?1:0);b.append(art,accent,label);world.append(b);
    return {b,label,art,opened:i<s.count,settled:false,timer:0,letterTimer:0,revealing:false};
   });
   const hatch=pos(button('',showLock,'fd-hatch'),[139,1204,746,314]);
@@ -503,11 +584,11 @@ async function open({onClose,onError}={}){
    output.textContent=s.count+' / 3 amici';
    simulate.hidden=s.count===3;reset.hidden=s.count===0;el.dataset.r10Ready=String(s.count===3);
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('fulmine-chest'+i+'-'+suffix+'.webp',base).href;
-    if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=true;label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
+    if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=false;R70_BAULI.set(art,i,0);label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
     else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){art.src=uri('open');c.settled=true;revealLetter(c,i);}
-      else{art.src=uri('motion');c.timer=setTimeout(()=>{art.src=uri('open');c.settled=true;revealLetter(c,i);},1184);}
-    }else if(!c.settled&&!art.getAttribute('src')){art.hidden=false;art.src=uri('open');c.settled=true;}
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);}
+      else{R70_BAULI.animate(art,i,1184);c.timer=setTimeout(()=>{R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);},1184);}
+    }else if(c.opened&&!c.revealing&&!c.settled){art.hidden=false;R70_BAULI.set(art,i,1);c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     if(!c.revealing){label.hidden=true;label.textContent='';}
     b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso'));
@@ -644,7 +725,7 @@ async function open({onClose,onError}={}){
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
-   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.gem.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
    }});
@@ -652,7 +733,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
     title.querySelector('h2').textContent='Stanza delle Decisioni';showRearLanding();
    }});
