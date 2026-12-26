@@ -1,0 +1,12 @@
+import {readFile, writeFile, copyFile} from 'node:fs/promises';
+import {resolve, join, basename} from 'node:path';
+if(process.env.ECLISSI_STAGE_ONLY!=='1')throw Error('Solo nel gioco di collaudo.');
+const pack=resolve(process.argv[2]||'.');
+if(!/stag|collaud/i.test(basename(pack)))throw Error('Torre: destinazione non di collaudo.');
+const room=join(pack,'fulmine','torre'),file=join(room,'scene.js');
+const original=await readFile(file,'utf8');
+const before="art:'piano-terra-r67',floor:'Piano terra'",after="art:'piano-terra-r69',floor:'Piano terra'";
+if(original.split(before).length!==2)throw Error('Torre R69: base R67 mancante o duplicata');
+await copyFile(new URL('./piano-terra-r69.webp',import.meta.url),join(room,'piano-terra-r69.webp'));
+await writeFile(file,original.replace(before,after));
+console.log('Torre R69: piano terra cilindrico, solaio chiuso e vano di scala; invariati custodi, hotspot, altri piani e meccaniche');
