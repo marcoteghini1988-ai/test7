@@ -67,7 +67,7 @@ function actions(){
  }
 
  if(mode==='arena'){
-  const n=q('.arena-elementare-native[open],.fa-room[open]');if(n)update(n,'portal',n.dataset.arenaPortalReady,(a,b)=>{if(a==='true'&&b==='false'&&n.dataset.fase!=='rovina')play('gate',.6)});
+  const n=q('.arena-elementare-native[open],.fa-room[open]');if(n)update(n,'portal',n.dataset.arenaPortalReady,(a,b)=>{/* R82 physical door movement emitted by native painter */});
  }
  if(mode==='mirror'){
   const n=q('.specchi-ottica');if(n)update(n,'angle',n.style.getPropertyValue('--rotation'),(a,b)=>{if(b)play('glass-spin',.9)});
@@ -87,12 +87,12 @@ function actions(){
   if(n&&vis(n)){
    const raw=n.dataset.frame||'',m=raw.match(/^(walk|push):[^:]+:(\d+)$/);
    const p=m?Number(m[2]):-1;
-   update(n,'step',p,(a,b)=>{if(a>=0&&b>=0&&((a<5&&b>=5&&b<18)||(a<29&&b>=29&&b<43)))play(m[1]==='push'?'cart-wheel':'footmetal',.56)});
+   /* R82 measured gait contacts in common-foley.js */
    update(pane,'contact',pane.dataset.cf75Contact,(a,b)=>{if(b==='levetta')play('lever',.55);else if(/^bullone-[12]$/.test(b||''))play('wrench',.5)});
   }
  }
  if(mode==='workshop'){
-  const stage=q('#stage'),n=q('.bay-cell[aria-hidden="false"] .r55-workshop-technician');if(n&&stage?.dataset.arrival==='ready'&&stage.dataset.dragging!=='true')update(n,'task',n.dataset.task,(a,b)=>{if(a==='passaggio'&&b==='banco')play('bench',.40)});
+  const stage=q('#stage'),n=q('.bay-cell[aria-hidden="false"] .r55-workshop-technician');if(n&&stage?.dataset.arrival==='ready'&&stage.dataset.dragging!=='true')update(n,'task',n.dataset.task,(a,b)=>{/* R82 actual bench contact */});
  }
  if(mode==='locks'){
   const w=q('.f1-world');if(w)update(w,'spin',w.dataset.r9Spin,(a,b)=>{if(b==='true')play('glass-spin',.75)});
@@ -112,4 +112,90 @@ doc.addEventListener('visibilitychange',()=>{if(doc.hidden)bus.release(owner);el
 win.addEventListener('pagehide',()=>{closed=true;clearInterval(timer);bus.release(owner)},{once:true});
 let timer=setInterval(tick,42);
 win.__eclissiR81={snapshot:()=>({mode,loop:loopName,enabled:enabled(),active:valid()})};
+})();
+
+/* R82 common scene foley. Uses the R81 audio bus and original assets. */
+(()=>{
+'use strict';
+if(window.__eclissiR82Common)return;
+const win=window,doc=document,topWindow=(()=>{try{void win.top.document;return win.top}catch{return win}})();
+const bus=topWindow.__eclissiR81Bus;if(!bus)return;
+const owner={},reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let closed=false,raf=0,next=0,seen=new WeakMap(),lastActiveNode=null;
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function frameVisible(){try{if(closed||doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect();if(!b.width||!b.height)return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function visible(n){if(!n||!n.isConnected||n.closest('[hidden],[inert]'))return false;const b=n.getBoundingClientRect(),s=getComputedStyle(n);if(!b.width||!b.height||s.visibility==='hidden'||s.display==='none')return false;return b.right>0&&b.left<innerWidth&&b.bottom>0&&b.top<innerHeight}
+function valid(n){return enabled()&&frameVisible()&&visible(n)}
+function play(n,cue,level){if(valid(n)){lastActiveNode=n;bus.play(owner,cue,()=>valid(n),level)}}
+// A bounded forward crossing accepts normal native skipped samples, not a jump
+// due to a restored state, scene entry, decode stall or newly chosen gait.
+function crossed(a,b,phase,length,max=7){if(a===b||a<0||b<0)return false;const jump=(b-a+length)%length,offset=(phase-a+length)%length;return jump>0&&jump<=max&&offset>0&&offset<=jump}
+function state(n,v){const old=seen.get(n);seen.set(n,v);return old}
+function central(){
+ const pane=doc.querySelector('.fc-room[open] .fc-pane[data-cf68][aria-hidden="false"]'),n=pane?.querySelector('.cf68-worker');
+ if(!valid(n)||!pane||pane.dataset.cf80Waiting){if(n)seen.delete(n);return}
+ // Walk clips are the actual 48 native Rocketbox bone poses sampled at 1+36*i/48.
+ // Measured ankle/heel contact (descending ankle reaches ground plateau):
+ // Mira 14 & 38; Ennio 15 & 39. Stops, turns and R80 microbridges NEVER imply new steps.
+ const m=(n.dataset.frame||'').match(/^(walk|push):(walk-[0-7]|push-3):(\d+)$/);
+ if(!m||pane.dataset.cf80Bridge){seen.delete(n);return}
+ const a={kind:m[1],atlas:m[2],f:Number(m[3]),x:Number(pane.dataset.cf68X),y:Number(pane.dataset.cf68Y)},old=state(n,a);
+ if(!old||old.atlas!==a.atlas||old.kind!==a.kind||![a.x,a.y,old.x,old.y].every(Number.isFinite))return;
+ a.cart=old.cart;if(Math.hypot(a.x-old.x,a.y-old.y)===0)return;
+ const credits=pane.dataset.room==='crediti',targets=credits?[14,38]:[15,39];
+ for(const [i,target] of targets.entries())if(crossed(old.f,a.f,target,48,8))play(n,'footmetal',i?.36:.44);
+ // One quiet rolling cue only at a new cart push, no squeak per footfall.
+ if(a.kind==='push'&&!a.cart){a.cart=true;play(n,'cart-wheel',.30)}
+}
+function clerk(){
+ const n=doc.querySelector('canvas.home-bar-clerk-r34[data-frame][data-visible="true"]');
+ if(!n)return;
+ const view=n.closest('.market-walk'),v=view?.getBoundingClientRect(),b=n.getBoundingClientRect();
+ const inView=v&&Math.min(v.right,b.right)-Math.max(v.left,b.left)>Math.min(14,b.width*.25);
+ if(!valid(n)||!inView||!['walk','depart-walk'].includes(n.dataset.phase)){seen.delete(n);return}
+ const f=Number(n.dataset.frame),offset=f>=1&&f<=48?1:f>=78&&f<=125?78:-1;
+ if(offset<0){seen.delete(n);return}
+ const a={f:f-offset,offset,x:Number(n.dataset.x),phase:n.dataset.phase},old=state(n,a);
+ if(!old||old.offset!==a.offset||old.phase!==a.phase||!Number.isFinite(a.x)||Math.abs(a.x-old.x)<.01)return;
+ // Both original R48 right/left atlas poses visually inspected at full cycle.
+ // The boot touches down in frames 3 and 27 (zero-based), not passing pose 12.
+ for(const [i,t] of [3,27].entries())if(crossed(old.f,a.f,t,48,8))play(n,'footwood',i?.27:.34)
+}
+function crews(){
+ // Regional R55 crew and Home Hangar actual native frame ledger. No fake sounds
+ // for static figures or legacy 4-frame decorations without a verified gait.
+ for(const n of doc.querySelectorAll('.bay-cell[aria-hidden="false"] [data-native-frame]')){
+  if(!valid(n)){seen.delete(n);continue}
+  const bay=n.closest('.bay-cell'),stage=n.closest('.bay-stage')||doc.getElementById('stage');
+  if(!bay||!stage||stage.dataset.arrival!=='ready'||stage.dataset.dragging==='true'){seen.delete(n);continue}
+  const task=n.dataset.task||n.dataset.lavoro,f=Number(n.dataset.nativeFrame);
+  if(!Number.isInteger(f)||!['passaggio','banco'].includes(task)){seen.delete(n);continue}
+  const old=state(n,{task,f});
+  if(!old||old.task!==task)continue;
+  if(task==='passaggio'&&f>=171&&f<=200&&old.f>=171&&old.f<=200){
+   // R55 shared 24 Hz, 31 samples with repeated endpoint intentionally omitted.
+   // Visually inspected actual Rafi atlas, heel contacts 179 and 195; same
+   // capture clock and kinematic clip for Tessa and Nora, mirrored by renderer.
+   for(const [i,t] of [8,24].entries())if(crossed(old.f-171,f-171,t,30,6))play(n,'footmetal',i?.34:.41);
+  }
+  // Native arm reach begins at 24, hand settles at the bench near 36. No
+  // metallic wrench sound if the hand merely places/checks a component.
+  if(task==='banco'&&old.f<36&&f>=36&&f<44&&f-old.f<=7)play(n,'bench',.31)
+ }
+}
+function tick(t){if(closed)return;if(t>=next){next=t+28;if(lastActiveNode&&!valid(lastActiveNode)){bus.release(owner);lastActiveNode=null}if(frameVisible()&&enabled()&&!reduce.matches){central();clerk();crews()}else{bus.release(owner);seen=new WeakMap();lastActiveNode=null}}raf=requestAnimationFrame(tick)}
+// Exact native gate/crypt drawing hooks; no pointer-click sound.
+function event(e){
+ if(!e.target?.closest||!valid(e.target))return;
+ const kind=e.detail?.kind;
+ if(kind==='arena-gate'&&e.target.matches('canvas')&&e.target.closest('dialog[open],.arena-view,.arena-room,.approved-village-panel'))play(e.target,'gate',.58);
+ if(kind==='crypt-rotate'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'lift',.51);
+ if(kind==='crypt-activation'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'lever',.53);
+}
+doc.addEventListener('eclissi:r82-contact',event);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)bus.release(owner)});
+win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bus.release(owner)});
+win.addEventListener('pagehide',()=>{closed=true;cancelAnimationFrame(raf);bus.release(owner);doc.removeEventListener('eclissi:r82-contact',event)},{once:true});
+win.__eclissiR82Common={crossed,snapshot:()=>({enabled:enabled(),visible:frameVisible()})};
+raf=requestAnimationFrame(tick);
 })();

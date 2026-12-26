@@ -121,7 +121,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   for(let k=0;k<count;k++){
    const g=gates[k],target=k===current&&settled&&Math.abs(fraction)<.045?1:0;
    const f=reduce.matches?target:clamp(g.open+Math.sign(target-g.open)*Math.min(Math.abs(target-g.open),dt/600));
-   if(Math.abs(f-g.open)>.0001)buildGate(g,f);animation||=Math.abs(target-f)>.001;
+   if(Math.abs(f-g.open)>.0001){const began=k===current&&((g.open<=.0001&&target>0)||(g.open>=.9999&&target===0));buildGate(g,f);if(began&&!travel)canvas.dispatchEvent(new CustomEvent('eclissi:r82-contact',{bubbles:true,detail:{kind:'arena-gate'}}));}animation||=Math.abs(target-f)>.001;
   }
   const cam=projection(w,h);
   if(travel>=.86||cam.rad<inner+.04){cover(ctx,field,0,0,w,h,.55);onHit?.(null);}
