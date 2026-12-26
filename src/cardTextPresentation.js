@@ -1,10 +1,11 @@
+import {fulmineAttack} from './fulmineAttacks.js';
 import {replacementFields} from './replacementFaces.js';
 import {restyled111Fields} from './restyled111Fronts.js';
 import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasCounter40Front} from './counter40Fronts.js';
 import {hasStrategyFront} from './strategyFrontRegistry.js';
 import {fullBleedFields} from './fullBleedCard.js';
-import {hasLegendaryFront} from './legendaryFronts.js';
+import {hasLegendaryFront,fullBleedFields as namedFullBleedFields} from './legendaryFronts.js';
 import {guardianComboCard} from './overhaul/guardianComboCards.js';
 import {strategyOverhaulText} from './overhaul/strategyCardArt.js';
 import {characters} from './fleetNext/launchCharacters.js';
@@ -48,6 +49,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
+ if(fulmineAttack(definition.id)){const f=namedFullBleedFields(definition.id,locale);if(f)return f;}
  const illustrated=replacementFields(definition.id,locale)??restyled111Fields(definition.id,locale)??fullBleedFields(definition.id,locale);
  if(illustrated&&!(definition.counterMode&&hasCounter40Front(definition.id)))return illustrated;
  if(characters[definition.id]){

@@ -1,3 +1,4 @@
+import {namedFulmineFields} from './fulmineAttacks.js';
 import {hasReplacementFace,replacementArt,replacementFields} from './replacementFaces.js';
 import {hasRestyled111,restyled111Art,restyled111Fields} from './restyled111Fronts.js';
 import {hasFusion40,fusion40Art,fusion40Fields} from './fusion40Fronts.js';
@@ -273,7 +274,7 @@ function terrain(id,locale){
  return {locale,name:a.name,category:a.category.toUpperCase(),accent:'#96f0b0',labelColor:'#96f0b0',glyph:'M2 50L22 12L33 29L41 18L62 50ZM15 43H49L41 30L33 41L22 24ZM3 54H61V60H3Z',tier:'CREL'.indexOf(id.at(-1)),rarity:a.rarity.toUpperCase(),primary,miniPrimary:primary,unit,context,lines,description:[context,primary,...lines].join(' '),fixed:true,element,elementGlyph:robotElementGlyph(elementId)||'fire',elementColor:['#ffae6d','#4fe8ff','#89e7ff','#91d5ff','#ffc280','#b1f6e0','#ffe095','#c896ff','#dae8fa','#fca0dc'][['plasma','refrigerant','cryogenic','ionic','mineral','aerial','radiant','void','metallic','gravity'].indexOf(elementId)]}
 }
 
-export function fullBleedFields(id,language){
+function baseFullBleedFields(id,language){
  if(hasReplacementFace(id))return replacementFields(id,language);
  if(hasRestyled111(id))return restyled111Fields(id,language);
  if(hasFusion40(id))return fusion40Fields(id,normalizeCardTextLocale(language));
@@ -283,3 +284,5 @@ export function fullBleedFields(id,language){
  if(isLegendaryTrap(id))return trap(id,locale);
  return id.startsWith('ET-')?terrain(id,locale):previousFields(id,language);
 }
+
+export function fullBleedFields(id,language){return namedFulmineFields(id,baseFullBleedFields(id,language));}

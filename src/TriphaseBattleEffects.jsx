@@ -1,3 +1,4 @@
+import {fulmineVfx} from './fulmineAuthoredVfx.js';
 import React, {useEffect, useLayoutEffect, useRef} from 'react';
 import {boardHullPoint} from './chainWeaponCanvas.js';
 import {triphaseProfile} from './triphaseSpec.js';
@@ -32,7 +33,7 @@ export default function TriphaseBattleEffects({paths, startedAt}) {
     for (const path of paths) {
       const {shot, profile, start} = path;
       const isPrimary = !!triphaseProfile(shot.cardId);
-      if (isPrimary) shots.push(path);
+      if (isPrimary && !fulmineVfx(shot.cardId)) shots.push(path);
       for (const feed of shot.triphaseFeeds || []) {
         const key = [shot.visualGroupId, feed.machineId || feed.machineSlot, feed.cardId].join(':');
         const existing = groupFeeds.get(key);
@@ -42,7 +43,7 @@ export default function TriphaseBattleEffects({paths, startedAt}) {
         }
         const feedProfile = triphaseProfile(feed.cardId);
         groupFeeds.set(key, {key, feed, profile: feedProfile, from: path.from, start,
-          soloAudio: isPrimary && feed.cardId === shot.cardId, blocked: shot.defenseBlocked || shot.actualDamage === 0,
+          soloAudio: isPrimary && !fulmineVfx(shot.cardId) && feed.cardId === shot.cardId, blocked: shot.defenseBlocked || shot.actualDamage === 0,
           slot: slotCenter(root, board, shot.who, feed.machineSlot)});
       }
     }

@@ -1,3 +1,4 @@
+import {fulmineVfx,fulmineHullPose} from './fulmineAuthoredVfx.js';
 import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
 import {antilightFlightPoint} from './antilightPiercerRenderer.js';
 import {isCoreTargetingKind,coreTargetingVisualHit} from './coreTargetingSpec.js';
@@ -116,7 +117,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
     for(const ship of ships){
      if(ship.target.dataset.collisionMotion)continue;
      const hit=entry.target===ship.target&&shot.fires&&!shot.defenseBlocked;
-     const pose=hit?weaponImpactHullFrame(p,shot,hitAge,{reduced}):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
+     const pose=hit?(fulmineVfx(shot.cardId)?fulmineHullPose(entry,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):weaponImpactHullFrame(p,shot,hitAge,{reduced})):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
      // Passing light has no recoil: nearby undamaged hulls simply reflect it.
      if(p.kind!==ANTILIGHT_KIND&&!reduced&&elapsed>=0&&hitAge<0&&!shot.defenseBlocked){
       const distance=Math.hypot(ship.point.x-moving.x,ship.point.y-moving.y);
@@ -124,7 +125,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
      }
      if(pose.light<.004&&!pose.thrust&&!pose.x&&!pose.y)continue;
      const current=reactions.get(ship.target),motion=hit&&hitAge>=0;
-     if(!current)reactions.set(ship.target,{...pose,color:p.glow,kind:p.kind,motion});
+     if(!current)reactions.set(ship.target,{...pose,color:p.glow||'#90d6ff',kind:p.kind,motion});
      else{
       // Reflections from the next round must not cancel an active recoil.
       const body=motion&&(!current.motion||pose.thrust>current.thrust)?pose:current;
@@ -147,7 +148,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
      const extent=(drive*drive*(3-2*drive))*rebound;
      const own=entry.ally,dx=entry.to.x-own.point.x,dy=entry.to.y-own.point.y;
      reactions.set(own.target,{x:dx*extent*.82,y:dy*extent*.82,roll:0,pitch:0,lift:0,
-      light:.16*rebound,thrust:.4*rebound,color:p.glow,kind:p.kind,motion:true});
+      light:.16*rebound,thrust:.4*rebound,color:p.glow||'#90d6ff',kind:p.kind,motion:true});
     }
    }
    // Resolve the common hull pose before drawing its contacts. Several

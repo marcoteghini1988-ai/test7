@@ -1246,3 +1246,25 @@ export function playBuildingRestoration(offset=0){
     voice.start(ctx.currentTime,offset);
   }catch{/* Visual completion must also work without an audio device. */}
 }
+
+// The accepted Fulmine preview's recorded electrical cues, on the ordinary SFX bus.
+// Fetch/decode ahead of contact, never play old synthesized audio in parallel.
+import {fulmineAudioUrl} from './fulmineAuthoredVfx.js';
+const fulmineBuffers=new Map(),fulmineSources=new Set();let fulmineAudioGeneration=0;
+function decodedFulmine(url){
+ if(!url||typeof window==='undefined')return Promise.resolve(null);
+ initAudio();if(!audioCtx)return Promise.resolve(null);
+ if(!fulmineBuffers.has(url))fulmineBuffers.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{fulmineBuffers.delete(url);return null;}));
+ return fulmineBuffers.get(url);
+}
+export function preloadFulmineAudio(id){for(const phase of ['charge','fire','impact','block','mark']){const url=fulmineAudioUrl(id,phase);if(url)decodedFulmine(url);}}
+export function cancelFulmineAudio(){fulmineAudioGeneration++;for(const src of fulmineSources){try{src.stop();}catch{} }fulmineSources.clear();}
+export function playFulmineAudio(id,phase,pan=0){
+ const url=fulmineAudioUrl(id,phase==='transfer'?'fire':phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
+ const generation=fulmineAudioGeneration,now=performance.now();
+ decodedFulmine(url).then(buffer=>{
+  if(!buffer||generation!==fulmineAudioGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
+  const offset=Math.max(0,(performance.now()-now)/1000);if(offset>=buffer.duration)return;
+  const src=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner();src.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));src.connect(stereo);stereo.connect(sfxGainNode||audioCtx.destination);fulmineSources.add(src);src.onended=()=>{fulmineSources.delete(src);src.disconnect();stereo.disconnect();};src.start(0,offset);
+ });
+}
