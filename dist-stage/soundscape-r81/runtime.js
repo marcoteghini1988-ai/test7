@@ -275,6 +275,8 @@ function action(e){
  const n=e.target,kind=e.detail?.kind;
  if(!n?.matches)return;
  if(kind==='case-latch'&&n.matches('.kit37-case'))play(n,'r83-case-latch',.57,true);
+ if(kind==='element-tray-open'&&n.matches('.inv87-central'))play(n,'r83-tray-open',.56);
+ if(kind==='element-tray-close'&&n.matches('.inv87-central'))play(n,'r83-tray-close',.53,true);
  if(kind==='machine-seat'&&n.matches('.kit40-machine-area'))play(n,'r83-slot-seat',.56);
  if(kind==='deck-card'&&n.matches('.kit56-deck'))play(n,'card-feed',.54);
  if(kind==='monitor-off'&&n.matches('.approved-village-home'))play(n,'r83-monitor-off',.46);
@@ -468,7 +470,7 @@ function approach(){for(const n of doc.querySelectorAll('canvas[data-arena-appro
 // Real, enabled interface controls only. Never a touch on an image, swipe,
 // wheel, camera, selected card, or transparent physical object hit region.
 const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside,.r76-settings-overlay';
-const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close]';
+const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close],.inv87-grip';
 function control(target){if(!target?.closest)return null;const n=target.closest('button,input[type="button"],input[type="submit"],[role="button"]');if(!n||!n.closest(scope)||n.matches(physical)||n.disabled||n.getAttribute('aria-disabled')==='true'||n.closest('[aria-disabled="true"]')||!visible(n)||getComputedStyle(n).pointerEvents==='none')return null;
  const text=(n.innerText||n.textContent||'').trim(),label=(n.getAttribute('aria-label')||n.title||'').trim();
  // Standard buttons and actual named UI controls. An aria-only hotspot on
