@@ -11,7 +11,7 @@ const nativeContexts=new WeakSet(),nodes=new WeakMap(),gates=new Set(),media=new
 const nativeConnect=W.AudioNode?.prototype?.connect,nativeDisconnect=W.AudioNode?.prototype?.disconnect;
 const ref=o=>typeof WeakRef==='function'?new WeakRef(o):{deref:()=>o};
 const isDestination=(node,target)=>!!target&&node.context&&target===node.context.destination;
-function setGain(g,n){try{const p=g.gain,t=g.context.currentTime;p.cancelScheduledValues(t);if(!n)p.setValueAtTime(0,t);else p.setTargetAtTime(n/100,t,.025)}catch{}}
+function setGain(g,n){try{const p=g.gain;p.cancelScheduledValues(0);p.value=n/100;}catch{}}
 function gate(context){let g=nodes.get(context);if(g)return g;g=context.createGain();g.gain.value=read('sfx')/100;
  nativeConnect.call(g,context.destination);nodes.set(context,g);gates.add(ref(g));return g;}
 function kindFor(m){try{const explicit=m.getAttribute?.('data-eclissi-audio-kind');if(allowed.has(explicit))return explicit;

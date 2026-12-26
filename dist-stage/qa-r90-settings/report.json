@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "report": [
+    {
+      "width": 393,
+      "height": 852,
+      "levels": {
+        "musicMid": 39,
+        "effectsMid": 72,
+        "musicSaved": 29,
+        "effectsSaved": 78
+      },
+      "switches": {
+        "vibration": [
+          "true",
+          "false",
+          "true"
+        ]
+      },
+      "language": "en/it",
+      "rules": true,
+      "reset": "native confirmation cancelled; test guard intact",
+      "close": true
+    },
+    {
+      "width": 720,
+      "height": 920,
+      "levels": {
+        "musicMid": 39,
+        "effectsMid": 71,
+        "musicSaved": 29,
+        "effectsSaved": 77
+      },
+      "switches": {
+        "vibration": [
+          "true",
+          "false",
+          "true"
+        ]
+      },
+      "language": "en/it",
+      "rules": true,
+      "reset": "native confirmation cancelled; test guard intact",
+      "close": true
+    }
+  ],
+  "errors": []
+}
