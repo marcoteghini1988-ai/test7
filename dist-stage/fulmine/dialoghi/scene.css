@@ -22,13 +22,13 @@
 #app #personaggi button.persona img{object-fit:contain;filter:drop-shadow(.75px 1.5px 1px #07111b);pointer-events:none}
 #app[data-dialoghi=dopo] #personaggi button.persona .stemma-sfida{background:#263b32;color:#e4eed0;border-color:#acc791}
 #app :is(#tempesta,#pioggia-vicina){transition:opacity 1.55s ease}
-#app[data-dialoghi=dopo] :is(#tempesta,#pioggia-vicina){opacity:0}
+/* R86 dry lightning retains transparent canvases; rain itself is disabled by the weather painter. */
 #app #base{transition:filter 2s ease}
-#app[data-dialoghi=dopo] #base{filter:brightness(1.13) saturate(.94)}
+#app[data-r86-weather=stabile] #base{filter:brightness(1.13) saturate(.94)}
 @media(max-width:480px){.fd-copy{padding:12px 12px 13px}.fd-foglio{grid-template-columns: minmax(76px,25%) minmax(0,1fr)}.fd-azioni button{min-width:0!important;padding-inline:8px!important}.fd-azioni{gap:7px}.fd-vignetta{bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#app :is(#base,#tempesta,#pioggia-vicina){transition:none!important}}
 #app :is(#meteo-laterale,#pioggia-torre){transition:opacity 1.55s ease}
-#app[data-dialoghi=dopo] :is(#meteo-laterale,#pioggia-torre){opacity:0}
+/* R86 dry lightning also reaches the landscape flanks and tower view. */
 .fd-vignetta .fd-secondaria.jade-key{background:linear-gradient(#284353,#152734);border-color:#9caeaa;color:#e5efeb;box-shadow:inset 0 1px 2px #cbd9ce54,0 3px 4px #0007}
 @media(prefers-reduced-motion:reduce){#app :is(#meteo-laterale,#pioggia-torre){transition:none!important}}
 #app[data-dialoghi=dopo] #hud-sfide{display:none}

@@ -1,5 +1,5 @@
 // Coordinates follow the 390 × 827 centre plate. The fjord extends beyond it on wide screens.
-export function mount({app,stage,plane}) {
+export function mount({app,stage,plane,weather}) {
   const host = plane('ambiente');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI} = Math;
@@ -61,7 +61,8 @@ export function mount({app,stage,plane}) {
     }
   }
   function paint(){
-    const wind=time+.24*sin(time*1.27)+.1*sin(time*.63);
+    const power=weather.strength(),wind=time+power*(.24*sin(time*1.27)+.1*sin(time*.63));
+    if(sin(time*1.48)>.92)weather.cue('ice',power);
     for(const a of sheets){
       const {ctx,left,top,w,h,ids}=a;
       ctx.clearRect(left,top,w,h);
@@ -75,7 +76,7 @@ export function mount({app,stage,plane}) {
           const arc=sin(PI*u);
           const x=r.x+u*r.span;
           const y=r.y+u*r.fall-arc*arch*q.lift+q.dy+arc*3*sin(time*1.6+q.angle+u*6);
-          const strength=arc*(.58+.48*gust)*(.66+.32*sin(q.angle+time*4.1));
+          const strength=power*arc*(.58+.48*gust)*(.66+.32*sin(q.angle+time*4.1));
           if(q.angle<1.8){
             ctx.globalAlpha=.085*strength;
             ctx.drawImage(plume,x-18*r.depth,y-6,36*r.depth,12);
@@ -91,7 +92,7 @@ export function mount({app,stage,plane}) {
   }
   function tick(now){
     if(!active)return;
-    if(last)time+=Math.min(75,now-last)*.001;
+    if(last)time+=Math.min(75,now-last)*.001*(.55+.45*weather.strength());
     last=now;paint();
     timer=setTimeout(()=>{if(active)frame=requestAnimationFrame(tick)},32);
   }

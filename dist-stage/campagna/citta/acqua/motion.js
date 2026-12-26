@@ -10,7 +10,7 @@ function place(parent,tag,x,y,w,h,style=''){
   return node;
 }
 
-export function mount({app,stage,baseURL,plane}){
+export function mount({app,stage,baseURL,plane,weather}){
   const under=plane('ambiente'),above=plane('scena');
   const url=name=>new URL('raccordi/porto/'+name+'.webp',baseURL).href;
   function art(layer,name,x,y,w,h,style=''){
@@ -73,13 +73,14 @@ export function mount({app,stage,baseURL,plane}){
   function sync(){
     const stop=paused || app.hasAttribute("data-mercato-aperto") || !!document.querySelector("dialog[open]");
     const powered=machine.dataset.stato==='restaurato';
+    const rate=weather.stable()?.70:1.28;film.playbackRate=rate;turn.playbackRate=rate;
     run(!stop);
 
     for(const a of rotations)stop||!powered?a.pause():a.play();
   }
   const watch=new MutationObserver(sync);
   watch.observe(machine,{attributes:true,attributeFilter:['data-stato']});
-  watch.observe(app,{attributes:true,attributeFilter:["data-livello","data-mercato-aperto"]});
+  watch.observe(app,{attributes:true,attributeFilter:["data-livello","data-mercato-aperto","data-r86-weather"]});
   // Centrale e negozi possono aprirsi sopra la scena ancora visibile.
   const dialogs=new MutationObserver(records=>{
     if(records.some(r=>r.type==="attributes" || [...r.addedNodes,...r.removedNodes].some(n=>n.nodeName==="DIALOG")))sync();

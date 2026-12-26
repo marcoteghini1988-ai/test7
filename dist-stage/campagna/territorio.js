@@ -241,6 +241,7 @@
    }
  }
  function updateMarkers(){
+   const weatherPhase=wonBoss?'stabile':'instabile';if(app.dataset.r86Weather!==weatherPhase)app.dataset.r86Weather=weatherPhase;
    for(const [id,b] of buildings){
      b.node.setAttribute('aria-pressed',String(chosen?.type==='building'&&chosen?.id===id&&!plate.hidden));
      buildingImage(b);

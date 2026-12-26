@@ -1,5 +1,5 @@
 // Fuoco. Coordinates in the central 560 x 1190 plate or in the original volume.
-export function mount({app,stage,plane}) {
+export function mount({app,stage,plane,weather}) {
   const air=plane('ambiente'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const clip=x=>Math.max(0,Math.min(1,x)), {sin,cos}=Math;
   let seed=7613;
@@ -63,12 +63,14 @@ export function mount({app,stage,plane}) {
   }
   function basin(t) {
     sky.clearRect(150,60,449,260);
-    plume(sky,244,207,92,34,23,.154,.42,t,0);
-    plume(sky,269,182,73,20,21,.17,.41,t,2);
-    plume(sky,548,193,67,-21,18,.141,.35,t,4);
+    const power=weather.strength();
+    plume(sky,244,207,92*(.55+.45*power),34,23,.154,.42*power,t,0);
+    plume(sky,269,182,73*(.55+.45*power),20,21,.17,.41*power,t,2);
+    plume(sky,548,193,67*(.55+.45*power),-21,18,.141,.35*power,t,4);
     sky.save();sky.translate(419,278);sky.rotate(-.14);sky.scale(1,.23);
-    glow(sky,0,0,64,'255,123,39',.22+.13*sin(t*2.8));sky.restore();
-    sparks(sky,415,276,53,49,t*.76,16,.54);
+    glow(sky,0,0,64,'255,123,39',.14+power*(.08+.13*sin(t*2.8)));sky.restore();
+    sparks(sky,415,276,53,49,t*.76,Math.ceil(16*power),.54);
+    if(sin(t*2.8)>.93)weather.cue('fire',power);
   }
   // Heated gases rise, break into tongues and cool. The cup and ribs stay in their original planes.
   const flame=document.createElement('canvas');flame.width=68;flame.height=80;

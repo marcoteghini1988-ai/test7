@@ -54,7 +54,7 @@
      const effect=await import(new URL('motion.js',baseURL).href);
      if(closed) return;
      if(typeof effect.mount!=='function')throw new Error('montaggio non disponibile');
-     instance=await effect.mount({app,stage,backdrop,baseURL,plane,getCentralLevel:()=>{
+     instance=await effect.mount({app,stage,backdrop,baseURL,plane,weather:makeWeather(app,stage,slug),getCentralLevel:()=>{
        const level=Number(app.dataset.livello);
        return Number.isInteger(level)&&level>=0&&level<=3?level:0;
      }});
@@ -66,3 +66,14 @@
  pause();
  void init();
 })();
+
+// R86 phase controller. Interpolated intensity follows actual boss state; no extra map controls.
+function makeWeather(app,stage,slug){
+ let value=app.dataset.r86Weather==='stabile'?.30:1,last=performance.now(),lastCue=-Infinity;
+ const stable=()=>app.dataset.r86Weather==='stabile';
+ function strength(){const now=performance.now(),dt=Math.max(0,Math.min(150,now-last));last=now;value+=( (stable()?.30:1)-value)*(1-Math.exp(-dt/850));return value;}
+ function cue(kind,energy=1){const now=performance.now(),min=stable()?14500:5600;if(stage.hidden||app.dataset.scena!=='citta'||document.hidden||energy<.22||now-lastCue<min)return false;
+ lastCue=now;app.dispatchEvent(new CustomEvent('eclissi:r86-weather-cue',{detail:{city:slug,kind,phase:stable()?'stabile':'instabile'}}));return true;}
+ return {strength,stable,cue};
+}
+

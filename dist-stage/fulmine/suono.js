@@ -7,7 +7,7 @@ if(tasto)tasto.hidden=true;
 if(!Audio)return;
 const preference='eclissi_muted_sfx';
 const soundAllowed=()=>{try{return localStorage.getItem(preference)!=='true';}catch{return false;}};
-let ctx,master,env,vento,acqua,fronde,pioggia,rumore,detriti,acceso=false;
+let ctx,master,env,vento,acqua,fronde,pioggia,tettoPioggia,rumore,detriti,acceso=false;
 function noise(seconds,slow=false){
  const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*seconds),ctx.sampleRate), b=n.getChannelData(0);let last=0;
  for(let i=0;i<b.length;i++){const x=Math.random()*2-1;last=last*.92+x*.08;b[i]=slow?last:x;}
@@ -26,10 +26,10 @@ function init(){
  const limit=ctx.createDynamicsCompressor();limit.threshold.value=-16;limit.ratio.value=8;
  master.connect(limit).connect(ctx.destination);env=ctx.createGain();env.connect(master);
  rumore=noise(5);detriti=noise(5,true);
- vento=loop(52,440,.30,env,detriti);
+ vento=loop(52,440,app.dataset.r86Weather==='stabile'?.10:.30,env,detriti);
  acqua=loop(290,2800,.073,env,rumore);
  fronde=loop(1200,4700,.017,env,rumore);
- pioggia=loop(2450,7200,.014,env,rumore);
+ pioggia=loop(2450,7200,app.dataset.r86Weather==='stabile'?0:.014,env,rumore);
  const respiro=ctx.createOscillator(), amp=ctx.createGain();
  respiro.frequency.value=.14;amp.gain.value=.055;respiro.connect(amp).connect(vento.gain);
  const fruscio=ctx.createGain();fruscio.gain.value=.011;respiro.connect(fruscio).connect(fronde.gain);
@@ -53,8 +53,8 @@ function init(){
      samples[k+j]+=a*Math.exp(-dt*123)*(.72*Math.sin(6.283*dt*freq*(1+dt*1.9))+.6*(Math.random()-.5));
    }
  }
- loop(390,5300,1.14,env,bed);
- new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione','data-dialoghi','data-mercato-aperto']});
+ tettoPioggia=loop(390,5300,app.dataset.r86Weather==='stabile'?0:1.14,env,bed);
+ new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione','data-r86-weather','data-mercato-aperto','data-torre-interno','data-centrale-interno','data-arena-interno','data-decisioni-interno','data-sala-frammento','data-presente']});
 }
 let dinamo,ultimaScena;
 const presente=()=>!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
@@ -62,7 +62,10 @@ const attivo=()=>ctx&&acceso&&soundAllowed()&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
  const t=ctx.currentTime, scena=app.dataset.scena;
- env.gain.setTargetAtTime(app.dataset.dialoghi==='dopo'||!presente()?0:scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.58);
+ const stable=app.dataset.r86Weather==='stabile';
+ env.gain.setTargetAtTime(!presente()?0:scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.58);
+ vento.gain.cancelScheduledValues(t);pioggia.gain.cancelScheduledValues(t);vento.gain.setTargetAtTime(stable?.10:.30,t,.45);
+ pioggia.gain.setTargetAtTime(stable?0:.014,t,.2);tettoPioggia.gain.setTargetAtTime(stable?0:1.14,t,.29);
  dinamo.gain.setTargetAtTime(app.dataset.centraleAttiva==='true'?(app.dataset.selezione==='centrale'?1:.27):0,t,.28);
  if(ultimaScena!==scena&&attivo()&&ultimaScena){
    if(scena==='binocolo'||(scena==='torre'&&ultimaScena==='binocolo'))scatto(650,.055,.12);
@@ -116,7 +119,7 @@ app.addEventListener('fulmine:presenza',presenza);
 window.addEventListener('pagehide',()=>{if(ctx)void ctx.suspend().catch(()=>{});});
 window.addEventListener('pageshow',presenza);
 function tuono(id){
- if(app.dataset.dialoghi==='dopo')return;
+ if(app.dataset.r86Weather==='stabile')return; // R80 alone plays the sparse dry thunder; never raises rain gains.
  if(!attivo())return;
  const now=ctx.currentTime+.44+id*.20;
  // R80: thunder sample is handled once by the synced original-audio listener.

@@ -10,6 +10,10 @@
   const distant = [[239,334],[439,343],[525,329]];
   const starts = [[294,6],[312,0],[505,-8]];
   const states = new WeakMap();
+  const appNode=document.querySelector('#app');
+  function syncPhase(){if(!appNode)return;const snap=window.VolteraEconomia?.snapshot?.();const done=snap?.arenaTrialPhase?snap.boss===true:(appNode.dataset.boss==='true'||appNode.dataset.dialoghi==='dopo');const phase=done?'stabile':'instabile';if(appNode.dataset.r86Weather!==phase)appNode.dataset.r86Weather=phase;}
+  if(appNode){new MutationObserver(syncPhase).observe(appNode,{attributes:true,attributeFilter:['data-boss','data-dialoghi']});appNode.addEventListener('fulmine:arena-progress',()=>queueMicrotask(syncPhase));syncPhase();}
+  function dry(app){return app?.dataset.r86Weather==='stabile';}
   const bounded = (x, a, b) => Math.max(a, Math.min(b, x));
   const mix = (a,b,t) => a+(b-a)*t;
   const mod = (x,n) => ((x%n)+n)%n;
@@ -126,6 +130,7 @@
     ctx.clearRect(0,0,W,H);
     const state=(app&&states.get(app))||lastWeather;
     if(state&&!reduced?.matches)illuminateRoofs(ctx,t,state,app||state.app);
+    if(dry(app)){ctx.restore();return;}
     roofDrops(ctx,t,app,state);
     ctx.transform(1,0,-.26-.043*gust,1,0,0);
     for(const [x0,y0,depth,phase,light] of closeDrops){
@@ -385,13 +390,14 @@
   function flanks(ctx,t,width,height,ratio,app){
     const span=W*(width/height)/ratio,side=(span-W)/2;
     ctx.save();ctx.setTransform(width/span,0,0,height/H,0,0);ctx.clearRect(0,0,span,H);
-    const state=states.get(app),since=t-state.flash;
+    const state=states.get(app);if(!state){ctx.restore();return;}const since=t-state.flash;
     const slope=.255+.038*Math.sin(t*.66);
     // Only the two margins receive rain. The map has its own near and far layers.
     ctx.beginPath();ctx.rect(0,0,side+20,H);ctx.rect(side+W-20,0,side+20,H);ctx.clip();
     if(since<1.17&&state.strike){
       haze(ctx,side+state.strike.rod[0],48,525,.43*Math.exp(-since*3.25));
     }
+    if(dry(app)){ctx.restore();return;}
     ctx.transform(1,0,-slope,1,0,0);
     for(let i=0,total=Math.min(1940,Math.ceil(span*.91));i<total;i++){
       const [x0,y0,d,u,l]=drops[i%drops.length];
@@ -419,10 +425,11 @@
     if(!state.ground&&!reduced?.matches && app?.querySelector){
       try{state.ground=groundMaps(app.querySelector('#base'));}catch(e){if(e.name!=='SecurityError')throw e;}
     }
+    const stable=dry(app);if(state.stable!==stable){state.stable=stable;state.next=t+(stable?14:1.8);if(stable){state.flash=-10;state.strike=null;}}
     if(t>=state.next){
       const index=state.index=[0,1,0,2,1][state.count%5];
       state.flash=t;state.seed=0x913b745e + state.count*2777;state.strike=buildStrike(index,state.seed,tower,state.count);
-      state.count++; state.next=t+[6.1,8.2,5.4,7.6][(state.count-1)%4];
+      state.count++; state.next=t+(stable?[23,32,19,29]:[6.1,8.2,5.4,7.6])[(state.count-1)%4];
       if(app&&typeof CustomEvent==='function'){
         app.dispatchEvent(new CustomEvent('fulmine:meteo',{detail:{tipo:'tuono',variante:index}}));
       }
@@ -432,14 +439,14 @@
     ctx.setTransform(width/W,0,0,height/H,0,0);
     ctx.clearRect(0,0,W,H);
     if(!tower&&!reduced?.matches){
-      reflectGround(ctx,since,state,app);streetDrops(ctx,t,light);
+      if(!stable){reflectGround(ctx,since,state,app);streetDrops(ctx,t,light);}
     }
-    rain(ctx,t,light,tower);
+    if(!stable)rain(ctx,t,light,tower);
     if(state.strike && since<1.17){
       electric(ctx,state.strike,since);
       if(!reduced?.matches)sparks(ctx,since,state.strike);
     }
     ctx.restore();
   }
-  globalThis.FulmineTempesta=Object.freeze({draw,foreground,flanks});
+  globalThis.FulmineTempesta=Object.freeze({draw,foreground,flanks,snapshot:()=>{const s=states.get(appNode);return {phase:appNode?.dataset.r86Weather||null,raining:!dry(appNode),strikes:s?.count||0,nextIn:s?Math.max(0,s.next-s.t):null};}});
 })();

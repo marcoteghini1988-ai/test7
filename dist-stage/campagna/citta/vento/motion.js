@@ -1,5 +1,5 @@
 // Vallata: different wind speeds above the ridge and between buildings.
-export function mount({app,stage,plane}) {
+export function mount({app,stage,plane,weather}) {
   const parent=plane('ambiente');
   if(!parent)return {setPaused(){},destroy(){}};
   const canvas=document.createElement('canvas');
@@ -18,7 +18,8 @@ export function mount({app,stage,plane}) {
   const observer=new ResizeObserver(resize);observer.observe(stage);resize();
   function draw(now){
     if(!live||paused||document.hidden||media.matches||app.dataset.scena!=='citta'){frame=0;last=0;return;}
-    t+=last?Math.min(.051,(now-last)/1000):0;last=now;
+    const power=weather.strength();t+=last?Math.min(.051,(now-last)/1000)*(.36+.64*power):0;last=now;
+    if(Math.sin(t*.65)>.92)weather.cue('wind',power);
     const w=canvas.width,h=canvas.height;
     c.clearRect(0,0,w,h);
     for(let i=0;i<5;i++){
@@ -27,13 +28,13 @@ export function mount({app,stage,plane}) {
       const r=w*(.11+i*.016);
       c.save();c.translate(x,y);c.scale(1,.125+i*.01);
       const grad=c.createRadialGradient(0,0,0,0,0,r);
-      grad.addColorStop(0,'rgba(226,239,235,.16)');grad.addColorStop(1,'rgba(226,239,235,0)');
+      grad.addColorStop(0,'rgba(226,239,235,'+(.055+.105*power)+')');grad.addColorStop(1,'rgba(226,239,235,0)');
       c.fillStyle=grad;c.fillRect(-r,-r,r*2,r*2);c.restore();
     }
     for(const m of motes){
       const x=(m.x+t*(.04+Math.sin(m.t)*.007)+Math.sin(t*.65+m.t)*.016)%1;
       const y=m.y-Math.sin(t*.91+m.t)*.006-Math.sin(t*2+m.t)*.004;
-      c.globalAlpha=Math.max(0,Math.sin(t*.47+m.t))*.55*Math.sin(x*Math.PI);
+      c.globalAlpha=Math.max(0,Math.sin(t*.47+m.t))*(.2+.35*power)*Math.sin(x*Math.PI);
       c.fillStyle='#dbcda0';
       c.beginPath();c.ellipse(x*w,y*h,1.2,.46,Math.sin(t*2.7+m.t)*.65,0,tau);c.fill();
     }

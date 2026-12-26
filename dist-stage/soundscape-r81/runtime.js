@@ -76,7 +76,7 @@ function identify(){
 }
 function actions(){
  if(mode==='case'){
-  const n=q('[data-inv76-angle],[data-kit71-angle]');if(n){const k=Number(n.dataset.inv76Angle??n.dataset.kit71Angle);update(n,'hinge',Math.floor(k/20),(a,b)=>{if((a===0||a===4||a===5)&&Math.abs(b-a)===1)play('hinge',.57)});}
+  /* R86: precise visible native hinge direction; R83 preserves seated latch. */
  }
  if(mode==='decision'||mode==='salvage'){
   const n=q('[data-r10-route][data-journey-progress]');if(n&&!n.matches('.fd-room,.lsc-room')&&['descending-stairs','ascending-facing-away'].includes(n.dataset.r10Route)){const k=Math.floor(Number(n.dataset.journeyProgress)/9);update(n,'stair',k,(a,b)=>{if(b>a&&b-a<3)play('footstone',.38)});}
@@ -206,8 +206,9 @@ function event(e){
  if(!e.target?.closest||!valid(e.target))return;
  const kind=e.detail?.kind;
  if(kind==='arena-gate'&&e.target.matches('canvas')&&e.target.closest('dialog[open],.arena-view,.arena-room,.approved-village-panel'))play(e.target,'gate',.58);
- if(kind==='crypt-rotate'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'lift',.51);
- if(kind==='crypt-activation'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'lever',.53);
+ if(kind==='crypt-rotate'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'r86-crypt-rotate',.64);
+ if(kind==='crypt-placed'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'r86-crypt-placed',.67);
+ if(kind==='crypt-restored'&&e.target.matches('canvas')&&e.target.closest('.crypt-lab'))play(e.target,'r86-crypt-restored',.61);
 }
 doc.addEventListener('eclissi:r82-contact',event);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden)bus.release(owner)});
@@ -466,8 +467,8 @@ function approach(){for(const n of doc.querySelectorAll('canvas[data-arena-appro
  }}
 // Real, enabled interface controls only. Never a touch on an image, swipe,
 // wheel, camera, selected card, or transparent physical object hit region.
-const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside';
-const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card';
+const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside,.r76-settings-overlay';
+const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close]';
 function control(target){if(!target?.closest)return null;const n=target.closest('button,input[type="button"],input[type="submit"],[role="button"]');if(!n||!n.closest(scope)||n.matches(physical)||n.disabled||n.getAttribute('aria-disabled')==='true'||n.closest('[aria-disabled="true"]')||!visible(n)||getComputedStyle(n).pointerEvents==='none')return null;
  const text=(n.innerText||n.textContent||'').trim(),label=(n.getAttribute('aria-label')||n.title||'').trim();
  // Standard buttons and actual named UI controls. An aria-only hotspot on
@@ -492,3 +493,91 @@ doc.addEventListener('pointerdown',down,true);doc.addEventListener('pointermove'
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden)clear()});win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&muted())clear()});win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);clear()},{once:true});
 win.__eclissiR85Actions=Object.freeze({gate,travel,nativeClick,snapshot:()=>({cues:{...stats.cues},skipped:stats.skipped,enabled:!muted()})});raf=requestAnimationFrame(tick);
 })();
+
+/* R86 UI exact Foley — actual hinge travel, settings tablet power and toggles. */
+;(()=>{'use strict';if(window.__eclissiR86UI)return;
+const win=window,doc=document,host=(()=>{try{void win.top.document;return win.top}catch{return win}})(),bus=host.__eclissiR81Bus;
+if(!bus)return;
+const owner={},names=['r86-case-open','r86-case-close','r86-settings-on','r86-settings-off','r86-settings-switch','r86-crypt-rotate','r86-crypt-placed','r86-crypt-restored'];
+let dead=false,raf=0,next=0,caseStates=new WeakMap(),switchStates=new WeakMap(),tablet=false,init=false,stats={};
+function frameVisible(){try{if(dead||doc.hidden)return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),s=w.parent.getComputedStyle(f);if(!b.width||!b.height||s.visibility==='hidden'||s.display==='none')return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function visible(n){if(!frameVisible()||!n||!n.isConnected||n.closest('[hidden],[inert]'))return false;const b=n.getBoundingClientRect(),s=getComputedStyle(n);return b.width>0&&b.height>0&&b.right>0&&b.bottom>0&&b.left<innerWidth&&b.top<innerHeight&&s.visibility!=='hidden'&&s.display!=='none'}
+function play(name,n=null,volume=.58){const valid=()=>frameVisible()&&enabled()&&(!n||visible(n));if(!valid())return;stats[name]=(stats[name]||0)+1;bus.play(owner,name,valid,volume)}
+function hinge(){
+ for(const n of doc.querySelectorAll('.kit37-case[data-inv76-angle],.kit37-case[data-kit71-angle]')){
+  if(!visible(n)){caseStates.delete(n);continue}
+  const angle=Number(n.dataset.inv76Angle??n.dataset.kit71Angle),shell=n.closest('.kit37-overlay');
+  if(!Number.isFinite(angle)||!shell)continue;
+  const prev=caseStates.get(n),now={angle,dir:prev?.dir||0,phase:shell.dataset.phase,drag:n.dataset.dragging||''};
+  caseStates.set(n,now);if(!prev)continue;
+  const delta=angle-prev.angle;
+  // Any actual continuous hinge motion has a tactile rub; no sound for a
+  // stationary image, resize, pointer hover, tray movement, or fake latch.
+  if(Math.abs(delta)<.3){if(angle<.15||angle>89.85)now.dir=0;continue}
+  const dir=Math.sign(delta);if(dir===prev.dir)continue;now.dir=dir;
+  // Opening/closing only when there is native travel, including visible manual
+  // lid drag. Latch is separately timed by R83 on actual committed seating.
+  if(dir>0&&prev.angle<89.85)play('r86-case-open',n,.49);
+  else if(dir<0&&prev.angle>.15)play('r86-case-close',n,.43);
+ }
+}
+function settings(){
+ const active=[...doc.querySelectorAll('.r76-settings-tablet')].some(visible);
+ // The physical screen opens once; switching between languages/settings in the
+ // same tablet is not closing and reopening it.
+ if(init&&active!==tablet)play(active?'r86-settings-on':'r86-settings-off',null,.51);
+ tablet=active;
+ for(const n of doc.querySelectorAll('.r76-setting-switch[data-r76-switch]')){
+  if(!visible(n)){switchStates.delete(n);continue}
+  const value=n.getAttribute('aria-checked'),prior=switchStates.get(n);switchStates.set(n,value);
+  if(init&&prior!==undefined&&prior!==value)play('r86-settings-switch',n,.48);
+ }
+}
+function sample(){if(!frameVisible()){caseStates=new WeakMap();switchStates=new WeakMap();init=false;tablet=false;bus.release(owner);return}hinge();settings();init=true;if(!enabled())bus.release(owner)}
+function tick(t){if(dead)return;if(t>=next){next=t+16;sample()}raf=requestAnimationFrame(tick)}
+function warm(e){if(e.isTrusted&&enabled()&&frameVisible())bus.warm?.(names)}
+doc.addEventListener('pointerdown',warm,true);doc.addEventListener('keydown',warm,true);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)sample()});win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);bus.release(owner)},{once:true});
+win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bus.release(owner)});
+win.__eclissiR86UI=Object.freeze({snapshot:()=>({cues:{...stats},enabled:enabled(),tablet})});sample();raf=requestAnimationFrame(tick);
+})();
+
+/* R86 — regional exterior atmosphere. Sound effects only; no music, no state writes. */
+;(()=>{'use strict';
+if(window.__eclissiR86WeatherAudio||!location.pathname.endsWith('/campagna/territorio.html'))return;
+const app=document.querySelector('#app'),stage=document.querySelector('#stage');
+if(!app||!stage)return;
+const bus=(()=>{try{return window.top.__eclissiR81Bus}catch{return window.__eclissiR81Bus}})();if(!bus)return;
+const slug=new URLSearchParams(location.search).get('c');
+const profiles={acqua:'water',luce:'glass',ombra:'shadow',metallo:'metal',ghiaccio:'ice',vento:'wind',fuoco:'fire',terra:'earth',gravita:'gravity'};
+const effect=profiles[slug];if(!effect)return;
+const owner={};let dead=false,active=false,lastCue=-Infinity,phase='',timer;const stats={cues:0,loops:0};
+const sfx=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}};
+function visible(){try{if(dead||document.hidden||stage.hidden||app.dataset.scena!=='citta'||app.hasAttribute('data-mercato-aperto')||document.querySelector('dialog[open]'))return false;
+ let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]')||!f.getBoundingClientRect().width)return false;w=w.parent;}return !w.document.hidden&&stage.getBoundingClientRect().width>0;
+ }catch{return false}}
+const valid=()=>sfx()&&visible();
+function refresh(){const go=valid(),p=app.dataset.r86Weather==='stabile'?'stabile':'instabile';
+ if(!go){if(active)bus.release(owner);active=false;phase='';return;}
+ if(!active||phase!==p){bus.release(owner);lastCue=-Infinity;stats.loops+=slug==='acqua'?1:0;}
+ active=true;phase=p;
+ // A real, mask-bounded continuously flowing river, not a bed applied to rooms.
+ if(slug==='acqua')bus.loop(owner,'r86-weather-water-'+p,valid);
+}
+function unlock(){if(valid()){bus.ensure();bus.warm(slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile']);refresh();}}
+function cue(e){if(!valid()||slug==='acqua'||e.detail?.city!==slug||e.detail?.kind!==effect)return;
+ const p=app.dataset.r86Weather==='stabile'?'stabile':'instabile',now=performance.now(),min=p==='stabile'?14000:5200;
+ if(now-lastCue<min)return;lastCue=now;stats.cues++;
+ const eventPhase=p;
+ bus.play(owner,'r86-weather-'+effect+'-'+p,()=>valid()&&(app.dataset.r86Weather==='stabile'?'stabile':'instabile')===eventPhase,p==='stabile'?.40:.53);
+}
+app.addEventListener('eclissi:r86-weather-cue',cue);
+const watcher=new MutationObserver(refresh);watcher.observe(app,{attributes:true,attributeFilter:['data-scena','data-r86-weather','data-mercato-aperto']});watcher.observe(stage,{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',refresh);window.addEventListener('storage',e=>{if(!e.key||e.key==='eclissi_muted_sfx')refresh()});
+window.addEventListener('pointerdown',unlock,{capture:true,passive:true});window.addEventListener('keydown',unlock,{capture:true});
+window.addEventListener('pagehide',()=>{dead=true;clearInterval(timer);watcher.disconnect();bus.release(owner)},{once:true});
+timer=setInterval(refresh,180);refresh();
+window.__eclissiR86WeatherAudio=Object.freeze({snapshot:()=>({city:slug,phase,active,enabled:sfx(),cues:stats.cues,loops:stats.loops})});
+})();
+

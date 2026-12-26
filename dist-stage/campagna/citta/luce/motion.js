@@ -17,7 +17,7 @@ function svg(tag,attrs) {
   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
   return el;
 }
-export function mount({app,stage,getCentralLevel}) {
+export function mount({app,stage,getCentralLevel,weather}) {
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const uid='luce-vetro-'+(++serial);
   const style=document.createElement('style');
@@ -51,6 +51,7 @@ export function mount({app,stage,getCentralLevel}) {
     for(const [root,a] of tracks){
       if(!stage.contains(root)){a.cancel();tracks.delete(root);continue;}
       root.style.visibility=media.matches?'hidden':'';
+      const power=weather.stable()?.30:1;a.playbackRate=.46+.64*power;root.style.opacity=String(.46+.54*power);
       if(stop && a.playState!=='paused')a.pause();
       if(!stop && a.playState==='paused')a.play();
     }
@@ -74,14 +75,15 @@ export function mount({app,stage,getCentralLevel}) {
   const structure=new MutationObserver(bind);
   structure.observe(stage,{childList:true,subtree:true});
   const visibility=new MutationObserver(sync);
-  for(const n of [stage,app])visibility.observe(n,{attributes:true,attributeFilter:['hidden','data-scena']});
+  for(const n of [stage,app])visibility.observe(n,{attributes:true,attributeFilter:['hidden','data-scena','data-r86-weather']});
   const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()});
   io.observe(stage);
   media.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   bind();
+  const shimmer=setInterval(()=>{if(paused||dead||!visible||media.matches||stage.hidden)return;for(const [root,a] of tracks){const t=a.effect?.getComputedTiming()?.progress;if(t>.46&&t<.55){weather.cue('glass',weather.strength());break;}}},140);
   return {setPaused(value){paused=!!value;sync()},destroy(){
-    dead=true;structure.disconnect();visibility.disconnect();io.disconnect();
+    dead=true;clearInterval(shimmer);structure.disconnect();visibility.disconnect();io.disconnect();
     media.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);
     for(const [root,a] of tracks){a.cancel();root.remove()}
     tracks.clear();style.remove();

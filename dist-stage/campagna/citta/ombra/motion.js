@@ -32,7 +32,7 @@ function strip(seed,shade){
   ctx.putImageData(im,0,0)
   return tile
 }
-export function mount({app,stage,backdrop,plane}){
+export function mount({app,stage,backdrop,plane,weather}){
   const host=plane('ambiente'), media=matchMedia('(prefers-reduced-motion: reduce)')
   const layers=[]
   let paused=false,visible=true,disposed=false,origin=0,elapsed=0,timer=0,raf=0
@@ -94,12 +94,15 @@ export function mount({app,stage,backdrop,plane}){
       return smooth((w+(v-w)*u-Math.abs(x-c-(d-c)*u))/39)*smooth((y-401)/54)
     },true)
   }
+  let weatherTime=0,lastWeatherTime=0;
   function frame(now){
     raf=0
     if(!origin)return
     if(!stage.isConnected){destroy();return}
-    const t=(elapsed+now-origin)/1000
-    for(const layer of layers)layer.paint(t)
+    const t=(elapsed+now-origin)/1000,power=weather.strength();
+    const dt=Math.max(0,Math.min(.15,t-lastWeatherTime));lastWeatherTime=t;weatherTime+=dt*(.57+.43*power);
+    for(const layer of layers){layer.node.style.opacity=String(.23+.77*power);layer.paint(weatherTime);}
+    if(Math.sin(weatherTime*.83)>.95)weather.cue('shadow',power)
     timer=setTimeout(()=>{raf=requestAnimationFrame(frame)},48)
   }
   function sync(){

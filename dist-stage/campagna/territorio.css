@@ -551,3 +551,18 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 }
 
 #app[data-citta="ombra"][data-piano-largo=true] .respiro img{filter:none;}
+
+/* R86: subtle grading of ONLY the real landscape, never HUD, buildings, or NPCs.
+   Moving element layers remain responsible for the major pre/post distinction. */
+#app[data-r86-weather] :is(#sfondo,#sfondo-largo){transition:filter 2s ease-out}
+#app[data-citta=luce][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.035) saturate(.98)}
+#app[data-citta=acqua][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.065) saturate(1.025)}
+#app[data-citta=ombra][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.095) saturate(1.015)}
+#app[data-citta=metallo][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.045) saturate(.96)}
+#app[data-citta=ghiaccio][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.065) saturate(1.035)}
+#app[data-citta=vento][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.05) saturate(1.025)}
+#app[data-citta=fuoco][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.055) saturate(.96)}
+#app[data-citta=terra][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.06) saturate(1.02)}
+#app[data-citta=gravita][data-r86-weather=stabile] :is(#sfondo,#sfondo-largo){filter:brightness(1.045) saturate(.96)}
+@media(prefers-reduced-motion:reduce){#app[data-r86-weather] :is(#sfondo,#sfondo-largo){transition:none!important}}
+

@@ -1,6 +1,6 @@
 // Ponte dei due cieli. Coordinate della tavola centrale, 549 × 1163.
 // La sfera è a (291,869) in rovina e a (291,861) dopo il restauro.
-export function mount({app,stage,plane}) {
+export function mount({app,stage,plane,weather}) {
   const field = plane('ambiente')
   const canvas = document.createElement('canvas')
   canvas.width = 264
@@ -77,7 +77,7 @@ export function mount({app,stage,plane}) {
   }
   function draw(time){
     ctx.clearRect(225,833,132,114)
-    const raised=pendulum?.dataset.stato==='restaurato'
+    const raised=pendulum?.dataset.stato==='restaurato',power=weather.strength()
     for(const rock of chips){
       const {x,y,r,rise,period,offset,drift,i}=rock
       const p=(time/period+offset)%1
@@ -88,6 +88,8 @@ export function mount({app,stage,plane}) {
       else if(p<.86) h=1-((p-.63)/.23)**2
       else if(p<.94) {const t=(p-.86)/.08;h=.22*t*(1-t)}
       else h=0
+      if(i===0&&p>=.86&&p<.94)weather.cue('gravity',power);
+      h*=.34+.66*power;
       const pull=h*h*(291-x)*.36
       const dx=pull+drift*h*sin(tau*p+i)
       const dy=h*(rise+(raised?5:0))
@@ -119,7 +121,7 @@ export function mount({app,stage,plane}) {
     frame=0
     if(disposed || !canvas.isConnected || !stage.isConnected) return
     if(!last || now-last>=32){
-      if(last)elapsed+=min(now-last,100)/1000
+      if(last)elapsed+=min(now-last,100)/1000*(.52+.48*weather.strength())
       last=now
       draw(elapsed)
     }
