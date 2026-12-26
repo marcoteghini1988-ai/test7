@@ -244,11 +244,11 @@ function makeCentraleResident(dialog,pane,conf){
  dense.width=200;dense.height=240;dense.hidden=true;dense.setAttribute('aria-hidden','true');
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
  let denseKey='',denseIndex=-1,gaitDistance=0;
- const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/cf71/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
+ const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/'+(type==='walk'||type==='push'?'cf73':'cf71')+'/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
  const images=[...sprites,...atlasImages];
  function renderDense(kind,phase){
    const im=atlas.get(kind);if(!im||!im.complete||!im.naturalWidth||!ctx)return false;
-   const frames=kind==='walk'||kind==='push'?32:48;
+   const frames=kind==='walk'||kind==='push'?40:48; // R73: fixed-length gait
    const i=Math.floor(((phase%1+1)%1)*frames)%frames;
    if(denseKey!==kind||denseIndex!==i||dense.hidden){
      ctx.clearRect(0,0,200,240);ctx.drawImage(im,(i%8)*200,Math.floor(i/8)*240,200,240,0,0,200,240);
@@ -436,11 +436,11 @@ function makeCentraleResident(dialog,pane,conf){
     if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
-    // 196 authored sprite pixels per complete gait = two planted strides.
+    // 188 authored sprite pixels per complete gait = two planted strides.
     const rect=pane.getBoundingClientRect();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
     gaitDistance+=length*384/Math.max(1,p.h*rect.height);
-    paint(frameFor(kind,gaitAge),kind,gaitDistance/196);
+    paint(frameFor(kind,gaitAge),kind,gaitDistance/188);
    }else{lastGait='';const cycle=kind==='kneel'?1800:kind==='tool'?1600:kind==='work'?1700:2700;
     paint(frameFor(kind,segment.age),kind,workAge/cycle);}
    if(t>=1){p={...b};segment=null;}

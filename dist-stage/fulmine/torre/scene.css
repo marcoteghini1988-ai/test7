@@ -188,3 +188,23 @@
 .tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:63.6%;--feet-y:57.5%;--person-h:22.3cqh;}
 .tf-room .tf-floor[data-piano="3"] .tf-baule-vetta {top:67.5%;left:72.8%;width:19%;aspect-ratio:1.6;z-index:4;}
 .tf-room .tf-floor[data-piano="3"] .tf-baule-vetta::before {left:15%;right:15%;bottom:1%;height:8%;background:radial-gradient(ellipse,#271b12b0,transparent 71%)}
+
+/* R73 independent trial guards, activities and actual hinged chest. */
+.tf-room .tf-presenza .tf-r73-film {position:absolute;inset:0;display:block;pointer-events:none;background-repeat:no-repeat;filter:drop-shadow(.08rem .14rem .13rem #18161380)}
+.tf-room .tf-floor[data-piano="0"] .tf-presenza {--feet-x:64%;--feet-y:78.5%;--person-h:25cqh;z-index:4;}
+.tf-room .tf-floor[data-piano="0"][data-trial-custode="done"] .tf-presenza {--feet-x:48%;--feet-y:70%;}
+.tf-room .tf-floor[data-piano="1"] .tf-presenza {--feet-x:67%;--feet-y:74%;--person-h:22cqh;z-index:4;}
+.tf-room .tf-floor[data-piano="1"][data-trial-custode="done"] .tf-presenza {--feet-x:46.5%;--feet-y:56%;}
+.tf-room .tf-floor[data-piano="2"] .tf-presenza {--feet-x:73%;--feet-y:65%;--person-h:22cqh;z-index:4;}
+.tf-room .tf-floor[data-piano="2"][data-trial-custode="done"] .tf-presenza {--feet-x:39%;--feet-y:52%;}
+.tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:69%;--feet-y:48.8%;--person-h:20cqh;z-index:2;}
+.tf-room .tf-floor[data-trial-custode="victory"] .tf-presenza::after {content:"Vittoria · prova";position:absolute;bottom:104%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.3rem .6rem;border:1px solid #d5b680;border-radius:.3rem;background:#192b2eea;color:#ffe9b9;font:700 .85rem Georgia,serif;text-shadow:0 1px 3px #000;box-shadow:0 .2rem .65rem #0008;}
+.tf-room .tf-floor[data-piano="3"] .tf-baule-vetta {overflow:visible}
+.tf-room .tf-r73-chest-canvas {position:absolute;inset:auto 0 0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(.07rem .12rem .11rem #100d0b77)}
+.tf-room .tf-baule-vignetta {display:flex;flex-direction:column;align-items:stretch}
+.tf-room .tf-r73-prizes {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.tf-room .tf-r73-prize {display:flex;flex-direction:column;align-items:center;margin:0;padding:6px;border:1px solid #bd9f6678;border-radius:6px;background:#102633}
+.tf-room .tf-r73-prize img {height:88px;width:100%;max-width:130px;object-fit:contain;filter:drop-shadow(0 1px 4px #172027);padding:4px;background:none;border:0}
+.tf-room .tf-r73-prize figcaption {color:#f9e3b3;font:bold .85rem Georgia,serif;text-align:center;padding:5px 0}
+.tf-room .tf-baule-vignetta .fa-speech-copy {padding:0 12px 12px;text-align:center}
+.tf-room .tf-sight {height:clamp(7rem,22vh,14rem);top:45.5%;width:clamp(7rem,27vw,13rem)}
