@@ -150,7 +150,7 @@ function open(o){
  function slide(target){
   if(phase()!=='aperta'||!authored&&!orbit){block();return;}
   if(authored)target=clamp(target,0,2);
-  el.dataset.arenaPortalReady='false';selected=wrap(target,entries.length);notice='';direction=target;cancelAnimationFrame(animation);refresh();
+  window.__eclissiR85Actions?.travel(canvas,o.slug,direction,target);el.dataset.arenaPortalReady='false';selected=wrap(target,entries.length);notice='';direction=target;cancelAnimationFrame(animation);refresh();
   const start=performance.now(),from=position;
   function paint(now){const f=reduced()?1:Math.min((now-start)/440,1);position=target+(from-target)*(1-f)**3;draw(f===1);if(f!==1&&!signal.aborted)animation=requestAnimationFrame(paint);}
   animation=requestAnimationFrame(paint);

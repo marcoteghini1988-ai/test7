@@ -118,8 +118,9 @@ function actions(){
   }});
  }
 }
-function tick(){if(closed)return;const prev=mode;let pair=frameVisible()?identify():['',''];active=!!pair[0];mode=pair[0];loopName=pair[1];if(prev!==mode)bus.release(owner);if(!enabled()||!active){bus.release(owner);return}
- bus.loop(owner,loopName,valid);if(prev===mode)actions();
+function tick(){if(closed)return;const prev=mode,prevLoop=loopName;let pair=frameVisible()?identify():['',''];active=!!pair[0];mode=pair[0];loopName=pair[1];if(prev!==mode)bus.release(owner);if(!enabled()||!active){bus.release(owner);return}
+ /* R85: only an actual operating regional plant has a continuous physical SFX source. All generic room beds retired; separate music follows location. */
+ if(mode==='central'&&loopName)bus.loop(owner,loopName,valid);else if(prev==='central'&&prevLoop)bus.release(owner);if(prev===mode)actions();
 }
 function gesture(){if(enabled()&&frameVisible())bus.ensure();}
 win.addEventListener('pointerdown',gesture,{capture:true,passive:true});win.addEventListener('keydown',gesture,{capture:true,passive:true});
@@ -419,4 +420,75 @@ win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())st
 win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(clock);stopAll();doc.removeEventListener('animationstart',animation,true)},{once:true});
 win.__eclissiR84HFL=Object.freeze({contact,crossing,snapshot:()=>({cues:{...stats.cues},skipped:stats.skipped,valid:enabled()&&frameVisible()})});
 clock=requestAnimationFrame(tick);
+})();
+
+/* R85 ACTIONS - discrete Foley. No ambience, BGM or gameplay changes. */
+;(()=>{'use strict';if(window.__eclissiR85Actions)return;
+const win=window,doc=document,topWindow=(()=>{try{void win.top.document;return win.top}catch{return win}})();
+const bus=topWindow.__eclissiR81Bus;if(!bus)return;
+const muted=()=>{try{return localStorage.getItem('eclissi_muted_sfx')==='true'}catch{return true}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),gates=new WeakMap(),canvases=new WeakMap(),buttonTimes=new WeakMap(),owners=new WeakMap(),active=new Set();
+const profiles={home:'glass',fulmine:'steel',luce:'bronze',acqua:'bronze',ombra:'steel',metallo:'steel',ghiaccio:'crystal',vento:'wood',fuoco:'steel',terra:'stone',gravita:'bronze'};
+const stats={cues:{},skipped:0};let dead=false,raf=0,next=0,lastNative=-1e9,press=null,pending=new Set();
+function frameVisible(){try{if(dead||doc.hidden||muted())return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),s=w.parent.getComputedStyle(f);if(!b.width||!b.height||s.visibility==='hidden'||s.display==='none')return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function visible(n){if(!frameVisible()||!n||!n.isConnected||n.closest('[hidden],[inert],dialog:not([open])'))return false;const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight&&s.visibility!=='hidden'&&s.display!=='none'}
+function sound(n,name,power,rootAction=false){const valid=()=>rootAction?frameVisible():visible(n);if(!valid()){stats.skipped++;return false;}let owner=owners.get(n);if(!owner){owner={};owners.set(n,owner);}active.add(n);stats.cues[name]=(stats.cues[name]||0)+1;bus.play(owner,'r85-action-'+name,valid,power);return true;}
+function clear(){for(const n of active)bus.release(owners.get(n));active.clear();for(const t of pending)clearTimeout(t);pending.clear();}
+function warm(){if(frameVisible()&&bus.warm){bus.warm(['r85-action-button','r85-action-transit-stone','r85-action-transit-metal','r85-action-step-stone','r85-action-step-metal',...Object.values(profiles).flatMap(m=>['r85-action-gate-'+m+'-open','r85-action-gate-'+m+'-close'])])}}
+function theme(city){return profiles[city]||'steel'}
+function track(city){return ['home','metallo','ghiaccio','ombra','fulmine','gravita'].includes(city)?'metal':'stone'}
+// The painter calls this before replacing a native leaf texture. Sound only
+// when it really advances in one direction; each physical reversal once.
+function gate(canvas,leaf,target,next,city){
+ if(!canvas||!leaf||!Number.isFinite(leaf.open)||!Number.isFinite(next)||Math.abs(next-leaf.open)<.00009)return false;
+ const dir=next>leaf.open?'open':'close',before=gates.get(leaf);
+ gates.set(leaf,dir); if(before===dir||leaf.open===-1)return false;
+ // During immediate reentry from the field the renderer may reset leaves in
+ // the background; no mechanical cue after the player crosses the doorway.
+ if(!visible(canvas)||Number(canvas.dataset.arenaApproach||0)>.16)return false;
+ if(reduced.matches)return sound(canvas,'button',.23);
+ return sound(canvas,'gate-'+theme(city)+'-'+dir,dir==='open'?.61:.56);
+}
+// Native destination committed; a canceled pointer gesture returns the old
+// target and does not play this cue. Magnitude check also excludes no-op keys.
+function travel(canvas,city,from,target){
+ if(!canvas||!Number.isFinite(from)||!Number.isFinite(target)||Math.abs(target-from)<.5)return false;
+ if(!visible(canvas))return false;
+ return sound(canvas,'transit-'+track(city),.40);
+}
+// A separate physical threshold advance, not a duel signal. R80 already
+// emits the same unique duel sample once on each real playing battle session.
+function approach(){for(const n of doc.querySelectorAll('canvas[data-arena-approach][data-arena-projection]')){
+  if(!visible(n)){canvases.delete(n);continue;}const value=Number(n.dataset.arenaApproach),prev=canvases.get(n);canvases.set(n,value);
+  if(reduced.matches||!Number.isFinite(value)||!Number.isFinite(prev)||value<=prev||value-prev>.25)continue;
+  const city=n.dataset.r85ArenaCity||(n.closest('.arena-view')?'home':'fulmine');
+  for(const k of [.33,.68])if(prev<k&&value>=k)sound(n,'step-'+track(city),.43);
+ }}
+// Real, enabled interface controls only. Never a touch on an image, swipe,
+// wheel, camera, selected card, or transparent physical object hit region.
+const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside';
+const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card';
+function control(target){if(!target?.closest)return null;const n=target.closest('button,input[type="button"],input[type="submit"],[role="button"]');if(!n||!n.closest(scope)||n.matches(physical)||n.disabled||n.getAttribute('aria-disabled')==='true'||n.closest('[aria-disabled="true"]')||!visible(n)||getComputedStyle(n).pointerEvents==='none')return null;
+ const text=(n.innerText||n.textContent||'').trim(),label=(n.getAttribute('aria-label')||n.title||'').trim();
+ // Standard buttons and actual named UI controls. An aria-only hotspot on
+ // an illustration must not become a generic click machine.
+ if(n.matches('.jade-key,.eclissi-room-return,.bay-arrow,.arena-actions button,.tf-exit,.fa-exit,.fd-exit,.lsc-exit,.tf-plus,.tf-minus,.tf-back-sight,.cgc-exit,.cgc-upgrade,.arena-info,.arena-action')||text.length>0&&text.length<140)return n;
+ return null;
+}
+function down(e){if(!e.isTrusted||!e.isPrimary||e.button!==0)return;warm();const c=control(e.target);press=c?{n:c,id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),drag:false,cancel:false}:null;}
+function move(e){if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)press.drag=true;}
+function end(e){if(press?.id!==e.pointerId)return;if(e.type==='pointercancel')press.cancel=true;press.up=performance.now();}
+function click(e){const n=control(e.target);if(!n||e.button!==0)return;const now=performance.now(),p=press,same=p?.n===n&&now-p.t<1500;
+ if(same&&(p.drag||p.cancel))return;if(!e.isTrusted&&!(same&&p.up&&now-p.up<350))return;
+ if(now-(buttonTimes.get(n)||-1e9)<110)return;buttonTimes.set(n,now);
+ // Existing native React handlers explicitly call playSound("click"). Their
+ // replacement calls nativeClick synchronously; wait one tick to avoid double.
+ const id=setTimeout(()=>{pending.delete(id);if(lastNative>=now-2&&lastNative-now<130)return;if(!frameVisible()||e.defaultPrevented)return;sound(doc.documentElement,'button',.48,true)},12);pending.add(id);
+}
+function nativeClick(){lastNative=performance.now();return sound(doc.documentElement,'button',.48,true);}
+function keyboard(e){if(e.isTrusted&&['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){press=null;warm();}}
+function tick(t){if(dead)return;if(t>=next){next=t+28;for(const n of [...active])if(n!==doc.documentElement&&!visible(n)||!frameVisible()){bus.release(owners.get(n));active.delete(n);}if(frameVisible())approach();else clear();}raf=requestAnimationFrame(tick)}
+doc.addEventListener('pointerdown',down,true);doc.addEventListener('pointermove',move,true);doc.addEventListener('pointerup',end,true);doc.addEventListener('pointercancel',end,true);doc.addEventListener('click',click,true);doc.addEventListener('keydown',keyboard,true);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)clear()});win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&muted())clear()});win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);clear()},{once:true});
+win.__eclissiR85Actions=Object.freeze({gate,travel,nativeClick,snapshot:()=>({cues:{...stats.cues},skipped:stats.skipped,enabled:!muted()})});raf=requestAnimationFrame(tick);
 })();

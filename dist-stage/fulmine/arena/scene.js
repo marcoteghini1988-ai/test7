@@ -239,7 +239,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  }
  function move(next,settled=true){point=next;paint?.(point,phase(),settled&&Math.abs(point-goal)<.002&&!drag?.horizontal);}
  function settle(next){
-  el.dataset.arenaPortalReady='false';cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
+  window.__eclissiR85Actions?.travel(canvas,'fulmine',goal,next);el.dataset.arenaPortalReady='false';cancelAnimationFrame(raf);goal=next;selected=1+wrap(next-1,plans.length-1);notice='';refresh();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(next);return;}
   const start=performance.now(),from=point;
   function animate(now){

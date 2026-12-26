@@ -8,7 +8,7 @@ export async function makeInside(canvas,base,slug,onHit){
  const meta=REGIONAL_ART[slug];if(!meta)throw new Error('Missing regional artwork '+slug);
  const art=(path)=>loadPic(new URL(path,base).href);
  const [atlas,field,door]=await Promise.all([art(meta.atlas),art(meta.field),art(meta.door)]);
- canvas.dataset.arenaRenderer='authored-annulus-r18';
+ canvas.dataset.arenaRenderer='authored-annulus-r18';canvas.dataset.r85ArenaCity=slug;
  let ready=false;
  const room=canvas.closest('dialog');
  const painter=newArenaPainter(canvas,{atlas,field,door},meta,4,box=>{
