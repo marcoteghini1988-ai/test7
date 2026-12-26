@@ -331,15 +331,17 @@ function makeCentraleResident(dialog,pane,conf){
  for(const type of types)atlas.set(type,null);const atlasImages=[];function legacy(name){if(!atlas.has(name))return null;let im=atlas.get(name);if(!im){im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+name+'.webp');atlas.set(name,im);}return im;}
 
  // R79: complete real work capture; eight true directions; captured pivot before movement.
- const r79Motion=cf79Manifest[key],a79=new Map();let facing=2,pendingGaitPhase=0;
+ const r79Motion=cf79Manifest[key],r80Motion={"mira":{"types":{"bridge-turn-minus-0-6-walk":{"count":4,"first":7,"cut":10,"targetFrame":26,"bins":null,"steps":null},"bridge-turn-minus-3-0-walk":{"count":4,"first":10,"cut":13,"targetFrame":26,"bins":null,"steps":null},"bridge-turn-minus-4-3-idle":{"count":4,"first":3,"cut":6,"targetFrame":28,"bins":null,"steps":null},"bridge-turn-minus-6-4-walk":{"count":4,"first":7,"cut":10,"targetFrame":26,"bins":null,"steps":null},"bridge-turn-plus-0-2-walk":{"count":4,"first":6,"cut":9,"targetFrame":28,"bins":null,"steps":null},"bridge-turn-plus-2-4-walk":{"count":4,"first":6,"cut":9,"targetFrame":28,"bins":null,"steps":null},"bridge-turn-plus-2-6-walk":{"count":4,"first":18,"cut":21,"targetFrame":27,"bins":null,"steps":null},"cart-bridge":{"count":144,"first":null,"cut":null,"targetFrame":null,"bins":48,"steps":3},"stop-0":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-2":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-4":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-6":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4}}},"ennio":{"types":{"bridge-turn-minus-0-6-walk":{"count":4,"first":10,"cut":13,"targetFrame":1,"bins":null,"steps":null},"bridge-turn-minus-2-0-walk":{"count":4,"first":10,"cut":13,"targetFrame":1,"bins":null,"steps":null},"bridge-turn-minus-2-7-walk":{"count":4,"first":13,"cut":16,"targetFrame":4,"bins":null,"steps":null},"bridge-turn-minus-3-0-walk":{"count":4,"first":13,"cut":16,"targetFrame":4,"bins":null,"steps":null},"bridge-turn-minus-4-3-idle":{"count":4,"first":2,"cut":5,"targetFrame":26,"bins":null,"steps":null},"bridge-turn-minus-4-3-walk":{"count":4,"first":2,"cut":5,"targetFrame":26,"bins":null,"steps":null},"bridge-turn-minus-6-4-walk":{"count":4,"first":10,"cut":13,"targetFrame":1,"bins":null,"steps":null},"bridge-turn-minus-7-4-walk":{"count":4,"first":13,"cut":16,"targetFrame":4,"bins":null,"steps":null},"bridge-turn-plus-0-1-walk":{"count":4,"first":3,"cut":6,"targetFrame":2,"bins":null,"steps":null},"bridge-turn-plus-0-2-walk":{"count":4,"first":8,"cut":11,"targetFrame":22,"bins":null,"steps":null},"bridge-turn-plus-1-4-walk":{"count":4,"first":12,"cut":15,"targetFrame":2,"bins":null,"steps":null},"bridge-turn-plus-2-3-idle":{"count":4,"first":3,"cut":6,"targetFrame":2,"bins":null,"steps":null},"bridge-turn-plus-2-4-walk":{"count":4,"first":8,"cut":11,"targetFrame":22,"bins":null,"steps":null},"bridge-turn-plus-2-6-walk":{"count":4,"first":19,"cut":22,"targetFrame":21,"bins":null,"steps":null},"bridge-turn-plus-3-7-walk":{"count":4,"first":19,"cut":22,"targetFrame":21,"bins":null,"steps":null},"bridge-turn-plus-4-0-walk":{"count":4,"first":19,"cut":22,"targetFrame":21,"bins":null,"steps":null},"bridge-turn-plus-7-0-walk":{"count":4,"first":3,"cut":6,"targetFrame":2,"bins":null,"steps":null},"stop-0":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-1":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-2":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-3":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-4":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-6":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4},"stop-7":{"count":64,"first":null,"cut":null,"targetFrame":null,"bins":16,"steps":4}}}}[key],a79=new Map();let facing=2,pendingGaitPhase=0,nextAfterTurn=false,frameDebt=0;
+ // R80: micro pose raccords only. All other R79 frames, stride, routes, economy and layout stay intact.
+ const motionMeta80=name=>r80Motion.types[name]||r79Motion.types[name];
  let atlasUse=0;
- function ensure79(name){if(!name||!r79Motion.types[name])return null;let e=a79.get(name);if(!e){const im=new win.Image();im.src=abs('arte/cf79/'+key+'-'+name+'.webp');e={im,failed:false,used:++atlasUse};a79.set(name,e);if(typeof im.decode==='function')im.decode().catch(()=>{e.failed=true;});}e.used=++atlasUse;
+ function ensure79(name){if(!name||!motionMeta80(name))return null;let e=a79.get(name);if(!e){const im=new win.Image();im.src=abs('arte/'+(r80Motion.types[name]?'cf80':'cf79')+'/'+key+'-'+name+'.webp');e={im,failed:false,ready:typeof im.decode!=='function',used:++atlasUse};a79.set(name,e);if(typeof im.decode==='function')im.decode().then(()=>{e.ready=true;}).catch(()=>{e.failed=true;});}e.used=++atlasUse;
   // Decode only the current view and likely next view. Keep the active
   // canvas intact, do not force ~400 MB of mobile bitmap cache residency.
-  while(a79.size>8){const old=[...a79.entries()].filter(([k,v])=>k!==name&&k!==denseKey&&v.im.complete).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;a79.delete(old[0]);}pane.dataset.cf79AtlasCache=String(a79.size);return e;}
+  while(a79.size>8){const old=[...a79.entries()].filter(([k,v])=>k!==name&&k!==denseKey&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;a79.delete(old[0]);}pane.dataset.cf79AtlasCache=String(a79.size);return e;}
  const frames79=(isCredits?['idle-2','push-3','cart-release']:['idle-2','work','turn-plus-2']).map(name=>ensure79(name)?.im).filter(Boolean);
  function atlasName79(kind,face=facing){if(kind.startsWith('turn-'))return kind;if(kind==='walk')return 'walk-'+face;if(kind==='push'&&face===2)return 'push-3';if(kind==='cart-release')return 'cart-release';if(['work','tool','kneel','lower','rise'].includes(kind))return kind;if(kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-'))return 'idle-'+face;return null;}
- function warmNext79(){const n=route[0];if(!n||!segment)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;ensure79(atlasName79(n.kind,desired));if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;ensure79('turn-'+(d>0?'plus':'minus')+'-'+face);}}
+ function warmNext79(){const n=route[0];if(!n||!segment)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;ensure79(atlasName79(n.kind,desired));if(n.kind==='walk')ensure79('stop-'+desired);if(n.kind==='cart-release')ensure79('cart-bridge');if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;const turn='turn-'+(d>0?'plus':'minus')+'-'+face;ensure79(turn);ensure79('bridge-'+turn+'-'+desired+'-'+(motion?'walk':'idle'));}}
  
  const faceName=i=>['front','front-left','left','back-left','back','back-right','right','front-right'][i];
  function heading(from,to,kind){
@@ -348,11 +350,27 @@ function makeCentraleResident(dialog,pane,conf){
   if(Math.abs(dx)+Math.abs(dy)<.7)return facing;
   return (Math.round(Math.atan2(-dx,dy*1.35)*4/Math.PI)+8)%8;
  }
- function render79(kind,phase){
-  const name=atlasName79(kind);if(!name)return false;const m=r79Motion.types[name],entry=ensure79(name),im=entry?.im;if(!m||entry?.failed)return false;if(!im||!im.complete||!im.naturalWidth)return true;
-  const loop=kind==='walk'||kind==='push'||kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-');const t=loop?((phase%1+1)%1):Math.max(0,Math.min(.999,phase));const release=kind==='cart-release'&&segment?.releaseBin!==undefined;const end=release?11:kind.startsWith('turn-')&&segment?.cut!==undefined?segment.cut:m.count-1;const i=(release?segment.releaseBin*12:0)+Math.max(0,Math.min(end,Math.floor(t*(end+1))));
+function micro80(kind,phase){
+  if(!segment)return null;
+  if(kind==='cart-release'&&segment.releaseFrame80!==undefined&&r80Motion.types['cart-bridge']){const i=Math.min(11,Math.floor(Math.max(0,Math.min(.999,phase))*12));if(i<3)return{name:'cart-bridge',index:segment.releaseFrame80*3+i};}
+  if(kind.startsWith('turn-')&&segment.bridge80){const i=Math.max(0,Math.min(segment.cut,Math.floor(Math.max(0,Math.min(.999,phase))*(segment.cut+1)))),first=r80Motion.types[segment.bridge80].first;if(i>=first)return{name:segment.bridge80,index:Math.min(3,i-first)};}
+  if(kind==='walk'){
+   const name='stop-'+facing;if(!r80Motion.types[name])return null;
+   if(segment.stopBin80!==undefined){let p=Math.max(0,Math.min(.999,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80)));return{name,index:segment.stopBin80*4+Math.floor(p*4)};}
+   if(segment.startBin80!==undefined&&segment.age<=segment.startWindow80){let p=Math.max(0,Math.min(.999,segment.age/Math.max(1,segment.startWindow80)));return{name,index:segment.startBin80*4+3-Math.floor(p*4)};}
+  }
+  return null;
+ }
+ function gaitBin80(distance){return (Math.round((((distance/r74Stride)%1+1)%1)*16)+16)%16;}
+ function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing])return;const w=Math.min(145,segment.duration*.27);if(segment.accel&&!segment.fromTurn80&&segment.startBin80===undefined){const r=pane.getBoundingClientRect(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
+  if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);}
+ }
+ function preloadMicro80(){if(!segment)return;if(segment.bridge80)ensure79(segment.bridge80);if(segment.kind==='walk')ensure79('stop-'+facing);if(segment.kind==='push'||segment.kind==='cart-release')ensure79('cart-bridge');}
+  function render79(kind,phase){
+  const micro=micro80(kind,phase),name=micro?.name||atlasName79(kind);if(!name)return false;const m=motionMeta80(name),entry=ensure79(name),im=entry?.im;if(!m||entry?.failed)return false;if(!entry.ready||!im||!im.complete||!im.naturalWidth)return true;
+  const loop=kind==='walk'||kind==='push'||kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-');const t=loop?((phase%1+1)%1):Math.max(0,Math.min(.999,phase));const release=kind==='cart-release'&&segment?.releaseBin!==undefined;const end=release?11:kind.startsWith('turn-')&&segment?.cut!==undefined?segment.cut:m.count-1;const i=micro?micro.index:(release?segment.releaseBin*12:0)+Math.max(0,Math.min(end,Math.floor(t*(end+1))));
   if(denseKey!==name||denseIndex!==i||dense.hidden){ctx.clearRect(0,0,dense.width,dense.height);ctx.drawImage(im,(i%8)*192,Math.floor(i/8)*230,192,230,0,0,dense.width,dense.height);for(const sprite of sprites)sprite.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;}
-  motionKind=kind;button.style.setProperty('--cf68-flip','1');lastFlip=0;pane.dataset.cf79Facing=String(facing);pane.dataset.cf79Direction=faceName(facing);pane.dataset.cf76Facing=[1,2,3].includes(facing)?'l':[5,6,7].includes(facing)?'r':facing===0?'front':'back';return true;
+  motionKind=kind;pane.dataset.cf80Bridge=micro?micro.name:'';button.style.setProperty('--cf68-flip','1');lastFlip=0;pane.dataset.cf79Facing=String(facing);pane.dataset.cf79Direction=faceName(facing);pane.dataset.cf76Facing=[1,2,3].includes(facing)?'l':[5,6,7].includes(facing)?'r':facing===0?'front':'back';return true;
  }
  const images=[...sprites,...frames79];
  function renderDense(kind,phase,force=false){
@@ -559,11 +577,11 @@ function makeCentraleResident(dialog,pane,conf){
   const to=n.to?{...n.to}:{...p},motion=n.kind==='walk'||n.kind==='push';const desired=motion?heading(p,to,n.kind):cf75ActionKinds.has(n.kind)?3:facing;
   if(desired!==facing&&p.visible&&n.kind!=='transit'){
    let delta=((desired-facing+12)%8)-4;if(delta===-4)delta=4;const turn='turn-'+(delta>0?'plus':'minus')+'-'+facing,meta=r79Motion.types[turn];
-   if(meta){const goal=Math.abs(delta)*45;let cut=meta.yaw.findIndex(y=>y>=goal-1.8);if(cut<0)cut=meta.count-1;cut=Math.max(3,cut);route.unshift(n);segment={kind:turn,from:{...p},to:{...p},desired,cut,startPhase:meta.startPhase?.[cut]||0,duration:Math.max(300,Math.round(meta.duration*1000*cut/(meta.count-1))),age:0};return;}facing=desired;
+   if(meta){const goal=Math.abs(delta)*45;let cut=meta.yaw.findIndex(y=>y>=goal-1.8);if(cut<0)cut=meta.count-1;cut=Math.max(3,cut);const bridge='bridge-'+turn+'-'+desired+'-'+(motion?'walk':'idle');route.unshift(n);segment={kind:turn,from:{...p},to:{...p},desired,cut,bridge80:r80Motion.types[bridge]?bridge:null,startPhase:meta.startPhase?.[cut]||0,duration:Math.max(300,Math.round(meta.duration*1000*cut/(meta.count-1))),age:0};return;}facing=desired;
   }
   const dx=to.x-p.x;if(motion&&Math.abs(dx)>.001)to.dir=dx>0?1:-1;if(!motion)pendingGaitPhase=0;
   const upcoming=route[0];const continuous=upcoming?.kind===n.kind&&upcoming.to&&heading(to,upcoming.to,n.kind)===desired;
-  segment={...n,from:{...p},to,age:0,releaseBin:n.kind==='cart-release'?Math.round(Math.max(0,denseIndex)/6)%8:undefined,accel:motion&&lastGait!==n.kind,decel:motion&&!continuous};
+  segment={...n,from:{...p},to,age:0,fromTurn80:nextAfterTurn,releaseFrame80:n.kind==='cart-release'?Math.max(0,denseIndex)%48:undefined,releaseBin:n.kind==='cart-release'?Math.round(Math.max(0,denseIndex)/6)%8:undefined,accel:motion&&lastGait!==n.kind,decel:motion&&!continuous};nextAfterTurn=false;
  }
  function frameFor(kind,age){
   if(kind==='walk')return [3,4,5,4][Math.floor(age/150)%4];
@@ -576,10 +594,10 @@ function makeCentraleResident(dialog,pane,conf){
  function tick(ts){
   raf=0;if(dead||!active||!ready)return;
   const target=buildTarget();syncPartial(target);
-  if(target!==build){if(target===null)beginRoutine();else construct(target);}
-  const dt=previous?Math.min(80,Math.max(0,ts-previous)):0;previous=ts;
+  if(target!==build){if(!segment||segment.kind==='idle'||segment.age>=segment.duration){delete pane.dataset.cf80PendingBuild;if(target===null)beginRoutine();else construct(target);}else{pane.dataset.cf80PendingBuild=target===null?'completed':String(target);}}
+  const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(42,raw);if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt>0){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}pane.dataset.cf80FrameDebt=String(Math.round(frameDebt));
   if(doc.hidden||speaking){
-   paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);return;
+   frameDebt=0;paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);return;
   }
   if(reduced.matches){
    const x=target===null?main.x:Math.min(isCredits?.93:.923,cf68Placements[room][target][0]+.095);
@@ -589,11 +607,11 @@ function makeCentraleResident(dialog,pane,conf){
   }
   if(wasReduced){wasReduced=false;if(target===null)beginRoutine();else construct(target);}
   if(!segment)startNext();
-  if(segment){const frame=ensure79(atlasName79(segment.kind));warmNext79();if(frame&&!frame.failed&&(!frame.im.complete||!frame.im.naturalWidth)){previous=ts;raf=win.requestAnimationFrame(tick);return;}
+  if(segment){const frame=ensure79(atlasName79(segment.kind));warmNext79();preloadMicro80();const bridgeName=segment.bridge80||(segment.kind==='walk'&&r80Motion.types['stop-'+facing]?'stop-'+facing:segment.kind==='cart-release'?'cart-bridge':null),bridge=ensure79(bridgeName);if([frame,bridge].some(e=>e&&!e.failed&&(!e.ready||!e.im.complete||!e.im.naturalWidth))){previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;
    segment.age+=dt;workAge+=dt;
    const before={...p};
    const t=Math.min(1,segment.age/segment.duration),f=ease(t,segment),a=segment.from,b=segment.to;
-   p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*f,zone:t<.55?a.zone:b.zone,
+   p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*(t*t*(3-2*t)),zone:t<.55?a.zone:b.zone,
       dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
    const kind=segment.kind;
    // Work and tool animation remains attached to one contact position.
@@ -605,11 +623,11 @@ function makeCentraleResident(dialog,pane,conf){
     // native root-motion pixels measured from the recorded cycle = two planted strides.
     const rect=pane.getBoundingClientRect();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
-    gaitDistance+=length*384/Math.max(1,p.h*rect.height);
+    gaitDistance+=length*384/Math.max(1,p.h*rect.height);prepWalk80(segment);
     paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
    }else{lastGait='';
     paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
-   if(t>=1){p={...b};if(segment.desired!==undefined){facing=segment.desired;pendingGaitPhase=segment.startPhase||0;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
+   if(t>=1){p={...b};if(segment.desired!==undefined){facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
  }
