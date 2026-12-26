@@ -91,7 +91,7 @@ function open({onClose}={}){
  };
  retry.onclick=()=>{if(busy||dialogue||held)return;replay=true;won=new Set();phase='hall';active=-1;render();actors[0].focus({preventScroll:true});};
  altar.onclick=()=>{if(phase!=='secret'||busy||held)return;held=true;render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||won.size!==3)return;if(replay){held=false;render();return;}const earned=window.EclissiAnelloCripta?.collect('fuoco');render();closePrize.focus({preventScroll:true});};
+ claim.onclick=()=>{if(!held||won.size!==3)return;if(replay){held=false;render();return;}const earned=window.EclissiAnelloCripta?.collect('fuoco');if(earned?.first)window.EclissiRewardFx?.landmark(prize,'img');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
@@ -99,3 +99,5 @@ function open({onClose}={}){
 }
 window.FuocoBraciere=Object.freeze({open});
 })();
+
+/* R80 reward hook */

@@ -225,3 +225,21 @@
 .tf-room .tf-r74-reward-icon {width:100%;height:auto;max-height:68px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 .45rem #e3c2858a) drop-shadow(0 2px 3px #130a03b0)}
 .tf-room .tf-r74-reward-caption {font:700 clamp(.62rem,2.4vw,.78rem)/1.08 Georgia,serif;text-align:center;max-width:100%;text-wrap:balance;}
 .tf-room .tf-r74-reward:active .tf-r74-reward-icon {filter:brightness(1.2) drop-shadow(0 0 .5rem #fff1b1)}
+
+/* R80 actors: real skeleton poses on the original floor perspective. No body
+   stretch, opacity-swapped illustrations or whole-pose CSS wiggle. */
+.tf-room .tf-presenza {overflow:visible!important;isolation:isolate;width:calc(var(--person-h)*.8)!important;}
+.tf-room .tf-presenza .tf-r80-frame,.tf-room .tf-presenza .tf-r80-reflect {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;background:none;filter:none;animation:none!important;transition:none!important;}
+.tf-room .tf-presenza[data-r80-canvas="true"] .tf-r80-frame,.tf-room .tf-presenza[data-r80-canvas="true"] .tf-r80-reflect {display:block;}
+.tf-room .tf-presenza[data-r80-canvas="true"] .tf-presidio-posa {visibility:hidden!important;}
+.tf-room .tf-presenza .tf-presidio-posa {visibility:visible;transform:none!important;filter:none!important;animation:none!important;}
+.tf-room .tf-presenza::before {left:50%;bottom:.3%;width:43%;height:5%;background:radial-gradient(ellipse,#11110dbd 0%,#19130fa0 24%,#19130f54 51%,transparent 73%);transform:translateX(-50%) skewX(-17deg);}
+.tf-room .tf-presenza .tf-r80-reflect {transform-origin:50% 98%;transform:scaleY(-.22);opacity:.11;filter:blur(.65px);mask-image:linear-gradient(to bottom,transparent 58%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 58%,#000 100%);z-index:-1;}
+.tf-room .tf-floor[data-piano="0"] .tf-presenza {--feet-x:56%;--feet-y:83%;--person-h:23cqh;}
+.tf-room .tf-floor[data-piano="0"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:70.8%;--person-h:20cqh;}
+.tf-room .tf-floor[data-piano="1"] .tf-presenza {--feet-x:59%;--feet-y:71%;--person-h:22cqh;}
+.tf-room .tf-floor[data-piano="1"][data-trial-custode="done"] .tf-presenza {--feet-x:58.8%;--feet-y:55.8%;--person-h:19.1cqh;}
+.tf-room .tf-floor[data-piano="2"] .tf-presenza {--feet-x:64%;--feet-y:65%;--person-h:21cqh;}
+.tf-room .tf-floor[data-piano="2"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:51.8%;--person-h:17.9cqh;}
+.tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:32%;--feet-y:49.5%;--person-h:20cqh;}
+

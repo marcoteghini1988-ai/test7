@@ -88,7 +88,7 @@ function open({onClose}={}){
  };
  entry.onclick=()=>{if(won.size!==3||busy)return;phase='secret';fx.play('gem');render();altar.focus({preventScroll:true});};
  altar.onclick=()=>{held=true;render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||won.size!==3)return;const earned=window.EclissiAnelloCripta?.collect('ombra');if(earned)fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ claim.onclick=()=>{if(!held||won.size!==3)return;const earned=window.EclissiAnelloCripta?.collect('ombra');if(earned?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
@@ -96,3 +96,5 @@ function open({onClose}={}){
 }
 window.CastelloSoglia=Object.freeze({open});
 })();
+
+/* R80 reward hook */

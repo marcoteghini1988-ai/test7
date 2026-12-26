@@ -275,6 +275,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function nativeResources(result,at){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';
    const display=label(create('section','f1-resources'), 'Premi del baule');
+   display.dataset.r80Delivery=result.already?'replay':result.preview?'preview':'earned';
    display.style.setProperty('--x','50%');display.style.setProperty('--y','49%');display.style.setProperty('--w','78%');
    const stack=create('ul','f1-loot');stack.dataset.count=String([result.credit,result.energy,result.repairs,result.normal].filter(Boolean).length);
    const labels=[['Crediti Acqua',result.credit,'central'],['Energia Acqua',result.energy,'resource'],['Riparazioni',result.repairs,'repair'],['Crediti normali',result.normal,'normal']];
@@ -299,6 +300,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Acqua del pacchetto');
+   display.dataset.r80Delivery=result.already?'replay':((typeof packPreviewOnly!=='undefined'&&packPreviewOnly&&!single)||result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
    caption.textContent=single?'Carta in anteprima':'Carte del baule ricevute';let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
@@ -319,11 +321,11 @@ function open({onClose,eco,reward,onUpdate}={}){
          panel.addEventListener('click',e=>{if(e.target===panel)closePackInspect();});
          panel.append(full,done);host.append(panel);packInspect={panel,source:card};done.focus({preventScroll:true});return;
        }
-       card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);words.hidden=false;count++;updateGuide();sound('incastra');
+       card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);words.hidden=false;count++;updateGuide();if(!window.EclissiRewardFx)sound('incastra');
      });
      grid.append(card);
    }
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards(result,at);else openPack();}),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards({...result,already:true},at);else openPack();}),nativeDone('f1-done','Fatto',hide));
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
@@ -360,10 +362,10 @@ function open({onClose,eco,reward,onUpdate}={}){
     }
 
     const tamper=create('div','tamper');
-    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';sound('incastra');
+    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        let r;try{r=receipts[1]||await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
+        let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;write(st,boat);refresh();nativeCards(r);
        },reduced.matches?30:450);
@@ -441,3 +443,5 @@ window.CameraConchiglia=Object.freeze({open});
 })();
 
 
+
+/* R80 reward hook */

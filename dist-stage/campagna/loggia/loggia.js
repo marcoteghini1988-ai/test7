@@ -236,7 +236,7 @@ function open({onClose}={}){
  };
  through.onclick=()=>{if(!pending&&cleared>index&&index<2){load(index+1);actor.focus({preventScroll:true});}};
  altar.onclick=()=>{if(!finished||pending)return;held=true;render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||!finished)return;window.EclissiAnelloCripta?.collect('acqua');render();closePrize.focus({preventScroll:true});};
+ claim.onclick=()=>{if(!held||!finished)return;const earned=window.EclissiAnelloCripta?.collect('acqua');if(earned?.first)window.EclissiRewardFx?.landmark(prize,'img');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);fall.destroy();life?.disconnect();audio.end();removeEventListener('storage',setting);document.removeEventListener('visibilitychange',setting);d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});
@@ -245,3 +245,5 @@ function open({onClose}={}){
 window.LoggiaMaree=Object.freeze({open});
 })();
 
+
+/* R80 reward hook */

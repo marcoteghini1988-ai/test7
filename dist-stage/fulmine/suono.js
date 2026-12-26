@@ -119,19 +119,7 @@ function tuono(id){
  if(app.dataset.dialoghi==='dopo')return;
  if(!attivo())return;
  const now=ctx.currentTime+.44+id*.20;
- const energy=(1-id*.115)*(.88+Math.random()*.22);
- for(const [low,high,attack,tail,peak,lag] of [
-   [47,252,.14,3.8,.74,0],[180,810,.031,1.2,.19,0],
-   [86,346,.19,2.1,.36,.33+Math.random()*.29],[57,210,.34,2.66,.25,1.17+Math.random()*.29]
- ]){
-   const start=now+lag;
-   const src=ctx.createBufferSource(), hi=filt('highpass',low),lo=filt('lowpass',high),vol=ctx.createGain();
-   src.buffer=detriti;lo.frequency.setValueAtTime(high,start);lo.frequency.exponentialRampToValueAtTime(low*1.12,start+tail);
-   src.connect(hi).connect(lo).connect(vol).connect(master);
-   vol.gain.setValueAtTime(.001,start);vol.gain.exponentialRampToValueAtTime(peak*energy,start+attack);
-   vol.gain.exponentialRampToValueAtTime(.001,start+tail);
-   track(src);src.start(start,Math.random()*.84);src.stop(start+tail+.05);
- }
+ // R80: thunder sample is handled once by the synced original-audio listener.
  vento.gain.setTargetAtTime(.38,now+.20,.37);
  vento.gain.setTargetAtTime(.30,now+2.5,1.05);
  pioggia.gain.setTargetAtTime(.025,now,.55);

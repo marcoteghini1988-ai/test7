@@ -182,9 +182,11 @@ function open({onClose}={}){
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Fuoco','Il frammento apre la serratura speciale della Camera dei dischi di rame.');panel.append(art('gemma-speciale','fc-gem-receipt'));dismiss('Raccogli');}
+ function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Fuoco','Il frammento apre la serratura speciale della Camera dei dischi di rame.');panel.append(art('gemma-speciale','fc-gem-receipt'));dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.FuocoCantiere=Object.freeze({open,get opened(){return opened}});
 })();
+
+/* R80 reward hook */

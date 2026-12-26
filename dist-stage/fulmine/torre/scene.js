@@ -215,13 +215,13 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'ritratto-r67-0',figure:'custode-1',
+ {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r80-reader-portrait',figure:'custode-1',
   lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
- {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'ritratto-1-r71',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r80-tech-portrait',figure:'custode-2',
   lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
- {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'ritratto-2-r71',figure:'custode-3',
+ {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r80-window-portrait',figure:'custode-3',
   lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
- {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'ritratto-3-r71',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
+ {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r80-roof-portrait',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -231,10 +231,8 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=rooms.map((room,i)=>{const pose=i===0?'custode-r67-0':'custode-'+i+'-r71';return [pose,pose]});
-const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'custode-libro-r71','baule-vetta-r71','custode-walk-r71','r73-reader','r73-technician','r73-window-man','r73-window-woman','r73-walk1','r73-walk2','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{
- const img=new Image();img.decoding='async';img.src=src(name);return img;
-});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r80-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 let session=null;
 const create=(name,cls,value)=>{
  const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;
@@ -287,18 +285,15 @@ function open({onClose}={}){
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
   const fallback=art(poses[i][i===0?0:1],'tf-presidio-posa');
-  const album=art('custode-r67-'+i,'tf-presidio-atlante');
-  const a=create('span','tf-fase tf-fase-a'),b=create('span','tf-fase tf-fase-b');
-  for(const node of [a,b])node.style.backgroundImage='url('+album.src+')';
-  a.style.backgroundPositionX='0%';b.style.opacity='0';
-  actor.presidio={a,b};actor.dataset.azione=[
+  const actorCanvas=create('canvas','tf-r80-frame'),reflectCanvas=create('canvas','tf-r80-reflect');actorCanvas.width=reflectCanvas.width=192;actorCanvas.height=reflectCanvas.height=240;
+  actor.dataset.azione=[
    'Presidia in piedi il passaggio per la scala',
    'Legge il tester accanto al condotto',
    'Controlla il segnale alla finestra',
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
-  actor.append(fallback,a,b);
+  actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor){if(i<3&&trialState[i]!=='done')challengeGuard(i);else setSpeech(!speechOpen);}});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
   panel.append(actor);
@@ -390,7 +385,7 @@ function open({onClose}={}){
    if(ended||inOptic||floor!==3)return;
    chest.setAttribute('aria-expanded','true');
    for(const spec of rewardSpecs){
-    if(hasReward(spec.kind)||rewardNodes.has(spec.kind))continue;
+    if(hasReward(spec.kind)||rewardNodes.has(spec.kind))continue;window.EclissiRewardFx?.towerReveal();
     const gift=button('tf-r74-reward','Raccogli '+spec.title);
     gift.dataset.kind=spec.kind;gift.disabled=true;
     const icon=create('img','tf-r74-reward-icon');icon.src=spec.url;icon.alt='';icon.draggable=false;
@@ -415,7 +410,7 @@ function open({onClose}={}){
      if(hasReward(spec.kind)){gift.remove();rewardNodes.delete(spec.kind);return;}
      const receipt=window.EclissiAnelloCripta?.collectPart('fulmine',spec.kind);
      if(!receipt?.first){gift.disabled=false;return;}
-     flyInventory(icon,spec);gift.remove();rewardNodes.delete(spec.kind);
+     window.EclissiRewardFx?.towerFlight();flyInventory(icon,spec);gift.remove();rewardNodes.delete(spec.kind);
      if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
     });
    }
@@ -466,117 +461,135 @@ function open({onClose}={}){
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
  // R73 TOWER TRIAL: temporary in-tower outcomes only; zero campaign battle writes.
  const trialState=['guard','guard','guard','done'];
+ // R80: purpose-built, true 3D-derived motion, each resident uses a different
+ // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
+ const R80={"reader":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":80,"duration":3.3333333333333335,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.027777777777777776,0.05555555555555555,0.08333333333333333,0.1111111111111111,0.1388888888888889,0.16666666666666666,0.19444444444444445,0.2222222222222222,0.25,0.2777777777777778,0.3055555555555556,0.3333333333333333,0.3611111111111111,0.3888888888888889,0.4166666666666667,0.4444444444444444,0.4722222222222222,0.5,0.5277777777777778,0.5555555555555556,0.5833333333333334,0.6111111111111112,0.6388888888888888,0.6666666666666666,0.6944444444444444,0.7222222222222222,0.75,0.7777777777777778,0.8055555555555556,0.8333333333333334,0.8611111111111112,0.8888888888888888,0.9166666666666666,0.9444444444444444,0.9722222222222222,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":37,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":10},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"tech":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":85,"duration":3.5416666666666665,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.024390243902439025,0.04878048780487805,0.07317073170731707,0.0975609756097561,0.12195121951219512,0.14634146341463414,0.17073170731707318,0.1951219512195122,0.21951219512195122,0.24390243902439024,0.2682926829268293,0.2926829268292683,0.3170731707317073,0.34146341463414637,0.36585365853658536,0.3902439024390244,0.4146341463414634,0.43902439024390244,0.4634146341463415,0.4878048780487805,0.5121951219512195,0.5365853658536586,0.5609756097560976,0.5853658536585366,0.6097560975609756,0.6341463414634146,0.6585365853658537,0.6829268292682927,0.7073170731707317,0.7317073170731707,0.7560975609756098,0.7804878048780488,0.8048780487804879,0.8292682926829268,0.8536585365853658,0.8780487804878049,0.9024390243902439,0.926829268292683,0.9512195121951219,0.975609756097561,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":42,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":11},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"window":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":90,"duration":3.75,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.021739130434782608,0.043478260869565216,0.06521739130434782,0.08695652173913043,0.10869565217391304,0.13043478260869565,0.15217391304347827,0.17391304347826086,0.1956521739130435,0.21739130434782608,0.2391304347826087,0.2608695652173913,0.2826086956521739,0.30434782608695654,0.32608695652173914,0.34782608695652173,0.3695652173913043,0.391304347826087,0.41304347826086957,0.43478260869565216,0.45652173913043476,0.4782608695652174,0.5,0.5217391304347826,0.5434782608695652,0.5652173913043478,0.5869565217391305,0.6086956521739131,0.6304347826086957,0.6521739130434783,0.6739130434782609,0.6956521739130435,0.717391304347826,0.7391304347826086,0.7608695652173914,0.782608695652174,0.8043478260869565,0.8260869565217391,0.8478260869565217,0.8695652173913043,0.8913043478260869,0.9130434782608695,0.9347826086956522,0.9565217391304348,0.9782608695652174,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":47,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":12},"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}},"roof":{"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}}};
+ const roles=['reader','tech','window','roof'];
  const routes=[
-   {from:[64,78.5],to:[48,70],walk:'custode-walk-r71',cols:8,rows:4,count:32,ms:1280,activity:'r73-reader',activityMs:5200},
-   {from:[67,74],to:[46.5,56],walk:'r73-walk1',cols:6,rows:5,count:30,ms:1450,activity:'r73-technician',activityMs:4800},
-   {from:[73,65],to:[39,52],walk:'r73-walk2',cols:6,rows:5,count:30,ms:1900,activity:null},
+   {from:[56,83,23],to:[42,70.8,20.0]},
+   {from:[59,71,22],to:[58.8,55.8,19.1]},
+   {from:[64,65,21],to:[42,51.8,17.9]},
+   {from:[32,49.5,20],to:[32,49.5,20]}
  ];
- const doneArt=['custode-libro-r71','custode-1-r71','r73-window-man','r73-window-woman'];
- const activityTitles=['Legge e sfoglia il libro','Misura il condotto elettrico','Guarda fuori dalla finestra','Osserva il panorama dalla finestra'];
+ const activityTitles=['Legge il libro, sorregge il dorso e volta le pagine','Misura il condotto elettrico con tester e sonda','Osserva il segnale poggiandosi al corrimano','Osserva il panorama dalla finestra'];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const cache=new Map();let clockId=0;
  let walking=false,walkRAF=0,victoryTimer=0,activityRAF=0;
  let chestRAF=0,chestOpened=false,chestBusy=false;
- const animateFilm=(space,k,cols,rows)=>{
-   space.style.backgroundPosition=((k%cols)/(cols-1)*100)+'% '+(Math.floor(k/cols)/(rows-1)*100)+'%';
-   space.dataset.frame=String(k);
- };
- function stopActivity(){
-   cancelAnimationFrame(activityRAF);activityRAF=0;
-   for(const node of floors) {
-     const f=node.querySelector('.tf-r73-activity');if(f)f.remove();
-     const img=node.querySelector('.tf-presidio-posa');if(img)img.style.visibility='';
-   }
+ const atlasKey=(i,mode)=>roles[i]+'-'+mode;
+ function positionActor(i,q){
+   const node=floors[i].querySelector('.tf-presenza'),r=routes[i],a=r.from,b=r.to;
+   const lerp=(i)=>a[i]+(b[i]-a[i])*q;
+   node.style.setProperty('--feet-x',lerp(0).toFixed(3)+'%');node.style.setProperty('--feet-y',lerp(1).toFixed(3)+'%');node.style.setProperty('--person-h',lerp(2).toFixed(3)+'cqh');
+   node.dataset.r80FootX=lerp(0).toFixed(3);node.dataset.r80FootY=lerp(1).toFixed(3);node.dataset.r80Scale=lerp(2).toFixed(3);
  }
+ function pruneAtlases(i){
+   // Each floor owns its own decoded atlases. Releasing inactive floors keeps
+   // mobile memory bounded; the browser can still reuse its HTTP cache.
+   const p=roles[i]+'-';for(const [k,v] of cache)if(!k.startsWith(p)&&v.done)cache.delete(k);
+ }
+ function ensureAtlas(i,mode){
+   const key=atlasKey(i,mode);let value=cache.get(key);if(value)return value.promise;
+   const im=new Image();im.decoding='async';const m=R80[roles[i]][mode];
+   value={im,done:false,promise:null};cache.set(key,value);
+   value.promise=new Promise((resolve,reject)=>{
+     im.onload=async()=>{try{if(im.decode)await im.decode();value.done=true;resolve(im);}catch(e){cache.delete(key);reject(e);}};
+     im.onerror=()=>{cache.delete(key);reject(new Error('Atlante torre non disponibile '+key));};
+     im.src=src('r80-'+key);
+     if(im.complete&&im.naturalWidth&&im.onload)im.onload();
+   });
+   return value.promise;
+ }
+ function queueRoute(i){
+   if(i>=3||trialState[i]!=='guard'||ended)return;
+   // Decode the walk first, then the job; no image fetch is triggered in a
+   // critical stride or at the very moment a page is turned.
+   ensureAtlas(i,'route').then(()=>{
+     if(!ended&&i===floor&&trialState[i]==='guard')return ensureAtlas(i,'activity');
+   }).catch(()=>{});
+ }
+ function showPoster(i,mode){
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r80-'+atlasKey(i,mode)+'-poster');
+   if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
+ }
+ function paintAt(i,mode,im,k){
+   const actor=floors[i].querySelector('.tf-presenza');const m=R80[roles[i]][mode];k=Math.max(0,Math.min(m.count-1,k|0));
+   if(actor.dataset.r80Mode===mode&&actor.dataset.frame===String(k)&&actor.dataset.r80Canvas==='true')return;
+   const cvs=actor.querySelector('.tf-r80-frame'),ref=actor.querySelector('.tf-r80-reflect'),g=cvs.getContext('2d',{alpha:true});
+   const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;
+   g.clearRect(0,0,m.w,m.h);g.drawImage(im,sx,sy,m.w,m.h,0,0,m.w,m.h);
+   const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,m.w,m.h);rg.drawImage(cvs,0,0);
+   actor.dataset.r80Mode=mode;actor.dataset.r80Canvas='true';actor.dataset.frame=String(k);actor.dataset.frameCount=String(m.count);
+   actor.dataset.r80Action=mode==='route'?(k<m.turnN?'si gira':k<m.turnN+m.walkN?'cammina':k<m.turnN+m.walkN+m.endN?'si orienta':'raggiunge il compito'):mode==='activity'?activityTitles[i]:'presidia';
+   cvs.classList.toggle('tf-r73-activity',mode==='activity');cvs.classList.toggle('tf-r73-walk',mode==='route');
+ }
+ function stopActivity(){cancelAnimationFrame(activityRAF);activityRAF=0;clockId++;}
  function resumeActivity(){
-   stopActivity();
-   if(ended||inOptic||walking||trialState[floor]!=='done'||floor>1)return;
-   const route=routes[floor], actor=floors[floor].querySelector('.tf-presenza'), img=actor.querySelector('.tf-presidio-posa');
-   const film=create('span','tf-r73-film tf-r73-activity');
-   film.style.backgroundImage='url('+src(route.activity)+')';
-   film.style.backgroundSize='800% 400%';
-   actor.append(film);img.style.visibility='hidden';
-   let start=performance.now();
-   const step=t=>{
-     if(ended||inOptic||walking||floor>1||film.closest('.tf-floor')!==floors[floor])return;
-     const p=((t-start)%route.activityMs)/route.activityMs;
-     // A natural pause between each page turn or meter inspection.
-     const k=Math.min(31,Math.max(0,Math.floor((p-.27)/.32*32)));animateFilm(film,k,8,4);
-     activityRAF=requestAnimationFrame(step);
-   };
-   activityRAF=requestAnimationFrame(step);
+   stopActivity();if(ended||inOptic||walking||document.hidden)return;
+   const i=floor,mode=trialState[i]==='done'?'activity':'guard';if(i===3&&mode!=='activity')return;
+   const token=clockId,actor=floors[i].querySelector('.tf-presenza');pruneAtlases(i);
+   if(actor.dataset.r80Mode!==mode)showPoster(i,mode);
+   ensureAtlas(i,mode).then(im=>{
+     if(token!==clockId||ended||inOptic||walking||i!==floor||document.hidden)return;
+     const m=R80[roles[i]][mode];let elapsed=0,prev=0;paintAt(i,mode,im,0);
+     if(mode==='guard')queueRoute(i);
+     const step=t=>{
+       if(token!==clockId||ended||inOptic||walking||i!==floor||document.hidden)return;
+       // Clamp skipped wall-clock intervals rather than jumping over several
+       // poses on a phone resuming from decoding or a background tab.
+       if(prev)elapsed+=Math.min(46,t-prev);prev=t;
+       const k=reduced.matches?0:Math.min(m.count-1,Math.floor(elapsed/1000*24)%(m.count-1));
+       paintAt(i,mode,im,k);activityRAF=requestAnimationFrame(step);
+     };activityRAF=requestAnimationFrame(step);
+   }).catch(()=>{});
  }
  function syncCustode(){
    if(ended)return;
    for(let i=0;i<4;i++){
-     const panel=floors[i],actor=panel.querySelector('.tf-presenza'),img=actor.querySelector('.tf-presidio-posa');
-     const state=trialState[i],done=state==='done';
-     panel.dataset.trialCustode=state;
-     panel.dataset.custodeVinto=String(done);
-     if(state!=='walk'){
-       const desired=src(done?doneArt[i]:poses[i][0]);
-       if(img.src!==desired)img.src=desired;
-     }
+     const panel=floors[i],actor=panel.querySelector('.tf-presenza');const state=trialState[i],done=state==='done';
+     panel.dataset.trialCustode=state;panel.dataset.custodeVinto=String(done);
+     if(state!=='walk'){positionActor(i,done?1:0);if(state!=='victory'&&actor.dataset.r80Mode!==(done?'activity':'guard'))showPoster(i,done?'activity':'guard');}
      actor.dataset.azione=done?activityTitles[i]:'Presidia il passaggio della scala';
      actor.setAttribute('aria-label',done?'Parla: '+rooms[i].keeper:'Sfida: '+rooms[i].keeper);
      panel.querySelector('.tf-stair-up')?.setAttribute('aria-label',done?'Sali: '+rooms[i+1].floor:'Sfida il custode prima di salire');
    }
  }
- function beginWalk(i){
+ function settleGuard(i){
+   // The guard loop starts and ends at precisely the same neutral stance as
+   // the route. Return along the shortest half of that captured idle loop
+   // while the existing victory caption remains visible.
+   const actor=floors[i].querySelector('.tf-presenza'),m=R80[roles[i]].guard;let initial=Number(actor.dataset.frame||0);const target=initial<m.count/2?0:m.count-1;
+   const token=clockId;ensureAtlas(i,'guard').then(im=>{
+     if(token!==clockId||ended||trialState[i]!=='victory')return;let start=0;
+     function step(t){if(token!==clockId||ended||trialState[i]!=='victory')return;if(!start)start=t;const u=Math.min(1,(t-start)/620);paintAt(i,'guard',im,Math.round(initial+(target-initial)*u));if(u<1)activityRAF=requestAnimationFrame(step);}
+     activityRAF=requestAnimationFrame(step);
+   }).catch(()=>{});
+ }
+ async function beginWalk(i){
    if(ended||i!==floor||trialState[i]!=='victory')return;
-   const route=routes[i],actor=floors[i].querySelector('.tf-presenza'),img=actor.querySelector('.tf-presidio-posa');
-   trialState[i]='walk';syncCustode();
-   const film=create('span','tf-r73-film tf-r73-walk');
-   film.style.backgroundImage='url('+src(route.walk)+')';
-   film.style.backgroundSize=(route.cols*100)+'% '+(route.rows*100)+'%';
-   actor.append(film);img.style.visibility='hidden';
-   let start=performance.now();
+   let im,job;try{[im,job]=await Promise.all([ensureAtlas(i,'route'),ensureAtlas(i,'activity')]);}catch{if(!ended&&i===floor){walking=false;trialState[i]='guard';syncCustode();resumeActivity();}return;}
+   if(ended||i!==floor||trialState[i]!=='victory')return;stopActivity();
+   const m=R80[roles[i]].route;trialState[i]='walk';syncCustode();
+   let elapsed=0,prev=0;paintAt(i,'route',im,0);positionActor(i,0);
    const step=t=>{
-     if(ended||i!==floor){film.remove();walking=false;return;}
-     const p=clamp((t-start)/route.ms,0,1),u=p*p*(3-2*p);
-     const cycle=i===2?1.8:1;const k=Math.min(route.count-1,Math.floor((p*cycle%1)*route.count));
-     actor.style.setProperty('--feet-x',(route.from[0]+(route.to[0]-route.from[0])*u)+'%');
-     actor.style.setProperty('--feet-y',(route.from[1]+(route.to[1]-route.from[1])*u)+'%');
-     if(i===0)actor.style.setProperty('--person-h',(27.4-2.1*u)+'cqh');
-     animateFilm(film,k,route.cols,route.rows);
-     if(p<1)walkRAF=requestAnimationFrame(step);
-     else{
-       film.remove();img.style.visibility='';actor.style.removeProperty('--feet-x');actor.style.removeProperty('--feet-y');actor.style.removeProperty('--person-h');
-       walking=false;trialState[i]='done';syncCustode();resumeActivity();
-     }
-   };
-   walkRAF=requestAnimationFrame(step);
+     if(ended||i!==floor){walking=false;return;}
+     if(prev)elapsed+=Math.min(46,t-prev);prev=t;
+     const f=Math.min(m.count-1,reduced.matches?m.count-1:elapsed/1000*24),k=Math.floor(f),p=f-k;
+     const a=m.path[k],b=m.path[Math.min(m.count-1,k+1)];positionActor(i,a+(b-a)*p);paintAt(i,'route',im,k);
+     if(f<m.count-1)walkRAF=requestAnimationFrame(step);
+     else{walking=false;trialState[i]='done';positionActor(i,1);paintAt(i,'activity',job,0);syncCustode();resumeActivity();}
+   };walkRAF=requestAnimationFrame(step);
  }
  function challengeGuard(i=floor){
    if(ended||walking||i>2||trialState[i]!=='guard')return;
-   setSpeech(false);stopActivity();
-   walking=true;trialState[i]='victory';syncCustode();
-   // Only a test victory in this interior. Native campaign bridge/credits/stars
-   // remain untouched. Reopening the tower allows the whole sequence to be tested.
+   setSpeech(false);stopActivity();walking=true;trialState[i]='victory';syncCustode();settleGuard(i);
+   // Same stage-only victory; never write a campaign outcome or spend a card.
    victoryTimer=setTimeout(()=>beginWalk(i),760);
  }
- const reduced={matches:true,addEventListener(){},removeEventListener(){}},steps=[0,1,2,3,2,1,0];
- let motion=0,lastPaint=-1,phaseAt=performance.now();
- function animateGuard(t){
-  motion=0;
-  if(ended||inOptic||document.hidden||reduced.matches)return;
-  if(t-lastPaint>=24){
-   lastPaint=t;
-   const actor=floors[floor].querySelector('.tf-presenza');
-   const {a,b}=actor.presidio;
-   const oneTurn=[5200,6000,6900,5600][floor];
-   const p=(t-phaseAt)%oneTurn/oneTurn*6;
-   const i=Math.floor(p),u=p-i,e=u*u*(3-2*u);
-   a.style.backgroundPositionX=(steps[i]/3*100)+'%';
-   b.style.backgroundPositionX=(steps[i+1]/3*100)+'%';
-   b.style.opacity=e.toFixed(3);
-  }
-  motion=requestAnimationFrame(animateGuard);
- }
- function syncGuard(){
-  cancelAnimationFrame(motion);motion=0;
-  if(!ended&&!inOptic&&!document.hidden&&!reduced.matches)motion=requestAnimationFrame(animateGuard);
- }
- document.addEventListener('visibilitychange',syncGuard);
- reduced.addEventListener('change',syncGuard);
+ let phaseAt=performance.now();
+ function syncGuard(){if(document.hidden)stopActivity();else if(!ended&&!inOptic&&!walking)resumeActivity();}
+ document.addEventListener('visibilitychange',syncGuard);reduced.addEventListener?.('change',syncGuard);
+
  const touches=new Map();
  let lastPinch=0;
  function render(next,focus=true){
@@ -649,3 +662,5 @@ function open({onClose}={}){
 }
 window.FulmineTorre=Object.freeze({open});
 })();
+
+/* R80 reward hook */

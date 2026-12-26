@@ -264,12 +264,15 @@ function open(params={}){
   function footer(r){
    const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
    replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{play(spec.index,'baule');playReceiptAgain(r);});
-   f.append(replay);return f;
+   replay.addEventListener('click',()=>{replay.remove();play(spec.index,'baule');playReceiptAgain(r);});
+   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
+   done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
+   f.append(replay,done);return f;
   }
   function receiptResources(r){
    const p=r.received;
    display=label(create('section','f1-resources'),'Ricompense dello specchio');
+   display.dataset.r80Delivery=r.already?'replay':((typeof preview!=='undefined'&&preview)||r.preview||/anteprima|preview/i.test(String(r.note||'')))?'preview':'earned';
    position(display,[.50,.69,.78]);
    const stack=create('ul','f1-loot');
    const labels=[
@@ -298,6 +301,7 @@ function open(params={}){
   function receiptCards(r){
    const single=r.received.cards.length===1;
    display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta dello specchio':'Sette carte Luce del pacchetto');
+   display.dataset.r80Delivery=r.already?'replay':((typeof preview!=='undefined'&&preview)||r.preview||/anteprima|preview/i.test(String(r.note||'')))?'preview':'earned';
    position(display,[.50,single?.66:.52,.79]);
    const mini=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
    caption.textContent=r.already?'Già riscattato':single?'Carta ricevuta':'7 carte ricevute';display.append(caption,mini,guide,footer(r));
@@ -315,7 +319,7 @@ function open(params={}){
     card.addEventListener('click',()=>{
      if(card.dataset.girata==='true'){showInspect({id,name,rarity,path},card);return;}
      card.dataset.girata='true';card.setAttribute('aria-label','Esamina · '+name+' · '+rarity);
-     words.hidden=false;count++;updateGuide();play(spec.index,'incastro');
+     words.hidden=false;count++;updateGuide();if(!window.EclissiRewardFx)play(spec.index,'incastro');
     });
     mini.append(card);
    }
@@ -378,7 +382,7 @@ function open(params={}){
      button.addEventListener('click',e=>{if(!drag&&(e.detail===0||performance.now()>=noClickUntil))complete();});return button;
     }
     const tamper=create('div','tamper');
-    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';play(spec.index,'incastro');
+    const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)play(spec.index,'incastro');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';
        later(reduced?30:450,()=>{box.remove();void onOpen();});});
       tray.append(pull);if(active===spec.index)pull.focus({preventScroll:true});
@@ -519,3 +523,5 @@ function open(params={}){
 }
 window.LuceQuattroPrismi=Object.freeze({open});
 })();
+
+/* R80 reward hook */

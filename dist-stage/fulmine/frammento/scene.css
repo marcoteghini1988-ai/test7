@@ -227,3 +227,10 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources),
 dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow:clip}
 
 .f1-central-gate{position:absolute;z-index:90;left:50%;bottom:max(15%,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;margin:0;padding:10px 15px;border:1px solid #c9ab72;border-radius:8px;background:#1a2934f2;color:#fff4dc;text-align:center;box-shadow:0 6px 21px #000b;font:650 clamp(.87rem,2.7vw,1.05rem)/1.2 system-ui}
+
+/* R80 physical electricity. The background layer is intentionally below every
+   foreground socket, elevator shutter, chest, reward and interactive control. */
+.f1-r80-electrical{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;mix-blend-mode:screen;user-select:none;contain:layout paint}
+.f1-r80-console{position:absolute;left:76.24%;top:67%;height:16.405%;width:16.73%;object-fit:contain;object-position:center bottom;transform:translate(-50%,-100%);pointer-events:none;z-index:3;filter:drop-shadow(.05rem .1rem .1rem #070a0bb3)}
+.f1-world:is([data-fase=apertura],[data-fase=salita]) .f1-r80-console{visibility:hidden}
+

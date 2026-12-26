@@ -39,7 +39,7 @@ function landmark({onClose}={}){
   else {const claimed=window.EclissiAnelloCripta?.read()?.fragments?.terra===true;const gem=button('',()=>showGem(),'tr-gem','Esamina gemma Terra e indizio');gem.append(art('gemma-terra'));frame.append(gem);gem.hidden=claimed;status.textContent=claimed?'Gemma e indizio raccolti.':'La gemma della vena nera è libera.';}
  }
  function story(g){if(busy)return;show(g.n,g.r);const portrait=art('custode-'+(room+1),'tr-portrait');panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();busy=true;fx('lift');d.dataset.motion='apertura';if(room<2){const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);}status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render()},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
- function showGem(){show('Gemma Terra','Indizio sull’anello della Cripta. Il contenuto definitivo dell’indizio sarà definito successivamente.');panel.append(art('gemma-terra','tr-receipt'),button('Raccogli',()=>{const r=window.EclissiAnelloCripta?.collect?.('terra');if(!r){status.textContent='Ricompensa non disponibile. Riprova.';hide();return;}fx('gem');hide();render()}),button('Chiudi',hide));}
+ function showGem(){show('Gemma Terra','Indizio sull’anello della Cripta. Il contenuto definitivo dell’indizio sarà definito successivamente.');panel.append(art('gemma-terra','tr-receipt'),button('Raccogli',()=>{const r=window.EclissiAnelloCripta?.collect?.('terra');if(!r){status.textContent='Ricompensa non disponibile. Riprova.';hide();return;}if(r.first&&!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');hide();render()}),button('Chiudi',hide));}
  render();return true;
 }
 function salvage({onClose}={}){
@@ -100,7 +100,9 @@ function salvage({onClose}={}){
   }
   requestAnimationFrame(tick)
  }
- function takeGem(){if(floor!=='lower'||moving||['trovato','usato'].includes(localStorage.getItem(key)))return;show('Frammento speciale Terra','Apre la serratura speciale della Cassaforte di faglia.');panel.append(art('frammento-speciale','tr-receipt'),button('Raccogli',()=>{localStorage.setItem(key,'trovato');fx('gem');closePanel()}),button('Chiudi',closePanel));}
+ function takeGem(){if(floor!=='lower'||moving||['trovato','usato'].includes(localStorage.getItem(key)))return;show('Frammento speciale Terra','Apre la serratura speciale della Cassaforte di faglia.');panel.append(art('frammento-speciale','tr-receipt'),button('Raccogli',()=>{localStorage.setItem(key,'trovato');if(!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');closePanel()}),button('Chiudi',closePanel));}
  render();return true;
 }
 window.TerraLandmark=Object.freeze({open:landmark});window.TerraSalvage=Object.freeze({open:salvage});})();
+
+/* R80 reward hook */

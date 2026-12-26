@@ -288,7 +288,7 @@ function open({onClose}={}){
  function takeFragment(){
   if(mode!=='island'||!collectFragment(localStorage,state,true))return;
   fx.play('baule');panelOpen('fragment','Frammento speciale Acqua','Lo hai raccolto sull’isolotto. Il suo profilo combacia con l’incavo speciale della Camera della Conchiglia.');
-  const show=node('div','rai-gem-preview');fragmentArt(show,true);panel.append(show);dismiss('Torna all’isolotto',traveler).focus();
+  const show=node('div','rai-gem-preview');fragmentArt(show,true);panel.append(show);const collectDone=dismiss('Torna all’isolotto',traveler);collectDone.addEventListener('click',()=>{window.EclissiRewardFx?.pickup(show)},{capture:true,once:true});collectDone.focus();
  }
  function close(){
   if(closed||mode!=='pier')return;closed=true;opened=false;ride=null;cancelAnimationFrame(raf);cancelAnimationFrame(waterFrame);clearTimeout(timeout);clearTimeout(toastTimer);
@@ -307,3 +307,5 @@ function open({onClose}={}){
 }
 if(available)window.RimessaAcqua=Object.freeze({open});
 
+
+/* R80 reward hook */

@@ -720,7 +720,7 @@ async function open({onClose,onError}={}){
   }
   function collectFragment(){
    if(mode!=='underground'||fragmentCollected())return;
-   try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();c.gem.hidden=true;ding('incastro');toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
+   try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();if(!window.EclissiRewardFx?.pickup(c.gem))ding('incastro');c.gem.hidden=true;toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
    if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-motion.webp'))return;
@@ -782,3 +782,5 @@ async function open({onClose,onError}={}){
 }
 window.FulmineDecisioni=Object.freeze({open});
 })();
+
+/* R80 reward hook */

@@ -5,8 +5,6 @@ const base=new URL('./',document.currentScript.src),root=document.querySelector(
 if(!root)return;
 const statusKey='eclissi.collaudo.voltera-residenti.v1.';
 const rooms=[
- ['serrature','.f1-room[open]',null,.74,.68,.18,'Nives','Tecnica delle serrature',
-  'Se il frammento non combacia, non forzarlo. Ogni alloggio ha una sua misura.','verifica un frammento'],
  ['decisioni','.fd-room[open]','.fd-world',.481,.636,.215,'Tecnico di recupero','Stanza delle decisioni',
   'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici. Le lettere che trovi servono per la botola.','riordina i registri'],
  ['arena','.fa-room[open][data-fase=aperta]',null,.28,.61,.082,'Lena','Addetta alla pista',

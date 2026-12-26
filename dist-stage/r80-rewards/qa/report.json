@@ -1,0 +1,58 @@
+[
+  {
+    "width": 393,
+    "height": 852,
+    "events": [
+      "seal-pull",
+      "seal",
+      "tray-pull",
+      "tray",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "takeoff"
+    ],
+    "arrivals": 11,
+    "guard": "unfinished + replay + mute + preview",
+    "storageUnchanged": true
+  },
+  {
+    "width": 720,
+    "height": 920,
+    "events": [
+      "seal-pull",
+      "seal",
+      "tray-pull",
+      "tray",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "deal",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "flip",
+      "takeoff"
+    ],
+    "arrivals": 11,
+    "guard": "unfinished + replay + mute + preview",
+    "storageUnchanged": true
+  }
+]

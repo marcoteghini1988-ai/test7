@@ -117,7 +117,7 @@ function open({onClose}={}){
  const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
  claim.onclick=()=>{
   if(done||turning||!state.reward)return;
-  window.EclissiAnelloCripta.collect('luce');render();
+  const earned=window.EclissiAnelloCripta.collect('luce');if(earned?.first)window.EclissiRewardFx?.pickup(object);render();
  };
  prizes.append(node('h3','','Gemma di Luce'),node('p','','Indizio sull’anello'),claim,receipt);
  d.append(scenic,heading,exit,out,card,prizes);document.body.append(d);
@@ -172,3 +172,5 @@ addEventListener('message',e=>{
 });
 window.CasaSpecchiLuce=Object.freeze({open});
 })();
+
+/* R80 reward hook */

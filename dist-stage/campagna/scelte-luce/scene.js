@@ -661,7 +661,7 @@ async function open({onClose,onError}={}){
    if(mode!=='underground'||fragmentCollected())return;
    try{
     localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');
-    const c=cellar();c.fragment.hidden=true;c.stairs.focus({preventScroll:true});ding('incastro');
+    const c=cellar();if(!window.EclissiRewardFx?.pickup(c.fragment))ding('incastro');c.fragment.hidden=true;c.stairs.focus({preventScroll:true});
     toast('Frammento speciale di Luce raccolto.');
    }catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
@@ -725,3 +725,5 @@ async function open({onClose,onError}={}){
 }
 window.LuceScelte=Object.freeze({open,get opened(){return !!dialog?.open;}});
 })();
+
+/* R80 reward hook */

@@ -99,7 +99,7 @@ function open({onClose}={}){
   wait=setTimeout(()=>{if(closed)return;busy=false;render();actors[0].focus({preventScroll:true});},reduce.matches?55:1720);
  };
  altar.onclick=()=>{if(won.size!==3||phase!=='open'||busy)return;held=true;fx.play('gem');render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||replay||won.size!==3||collected())return;const earned=window.EclissiAnelloCripta?.collect('gravita');if(earned)fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ claim.onclick=()=>{if(!held||replay||won.size!==3||collected())return;const earned=window.EclissiAnelloCripta?.collect('gravita');if(earned?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
@@ -107,3 +107,5 @@ function open({onClose}={}){
 }
 window.GravitaLandmark=Object.freeze({open});
 })();
+
+/* R80 reward hook */

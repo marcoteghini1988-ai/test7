@@ -27,7 +27,7 @@ function open({onClose,onUpdate}={}){
  guardian.forEach((g,i)=>{const a=button('wl-actor wl-resident',g.name+', '+g.role);a.dataset.i=i;a.onclick=()=>talk(i);a.append(art('custode-'+(i+1),'wl-body'));actors.push(a)});
  challenge.onclick=()=>{if(!dialogue||active!==wins.length)return;dialogue=false;busy=true;const i=active;timer=setTimeout(()=>{if(dead)return;wins.push(i);if(!replay)localStorage.setItem(key,JSON.stringify(wins));active=-1;busy=false;if(wins.length===3&&!reduce.matches){deliveryReady=false;busy=true;prize.dataset.r8WindDelivery='descending';deliveryTimer=setTimeout(()=>{if(dead)return;deliveryReady=true;busy=false;prize.dataset.r8WindDelivery='landed';paint();prize.focus({preventScroll:true});},4400);}else if(wins.length===3){deliveryReady=true;prize.dataset.r8WindDelivery='landed';}paint();if(!replay)onUpdate?.()},reduce.matches?20:300);paint()};
  dismiss.onclick=()=>{if(!dialogue||busy||active<0)return;const i=active;dialogue=false;active=-1;paint();actors[i].focus({preventScroll:true})};prize.onclick=()=>{if(wins.length!==3||busy||!deliveryReady)return;held=true;paint();claim.focus()};
- claim.onclick=()=>{if(!held||wins.length!==3)return;if(replay){replayClaimed=true;paint();finish.focus();return;}if(window.EclissiAnelloCripta?.read().fragments.vento===true)return;if(window.EclissiAnelloCripta?.collect('vento')){play('gem');onUpdate?.()}paint();finish.focus()};finish.onclick=()=>{held=false;paint()};
+ claim.onclick=()=>{if(!held||wins.length!==3)return;if(replay){replayClaimed=true;paint();finish.focus();return;}if(window.EclissiAnelloCripta?.read().fragments.vento===true)return;const earned=window.EclissiAnelloCripta?.collect('vento');if(earned){if(earned.first&&!window.EclissiRewardFx?.landmark(lootArt,'img'))play('gem');onUpdate?.()}paint();finish.focus()};finish.onclick=()=>{held=false;paint()};
  retry.onclick=()=>{if(busy||dialogue||held||!wins.length)return;clearTimeout(timer);clearTimeout(deliveryTimer);replay=true;replayClaimed=false;wins=[];active=-1;deliveryReady=false;prize.dataset.r8WindDelivery='waiting';paint();actors[0].focus({preventScroll:true});};
  world.append(base,...actors,prize);d.append(world,top,aria,retry,speech,loot);d.dataset.cittaUniforme='';exit.dataset.cittaRoomBack='';top.querySelector('h2').dataset.cittaRoomTitle='';document.body.append(d);
  try{const hdr=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(hdr&&f){const update=()=>d.style.setProperty('--citta-interior-hud',Math.max(0,hdr.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');observer=new ResizeObserver(update);observer.observe(hdr);observer.observe(f);update()}}catch{}
@@ -36,3 +36,5 @@ function open({onClose,onUpdate}={}){
 }
 window.VentoLandmark=Object.freeze({open});
 })();
+
+/* R80 reward hook */
