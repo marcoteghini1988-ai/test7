@@ -1,3 +1,4 @@
+import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
 import React,{useEffect,useRef} from 'react';
 import {Scene} from 'three';
 import {MaglioSoftwareRenderer} from './maglioSoftwareRenderer.js';
@@ -104,7 +105,7 @@ export default function MagneticWeaponEffects({paths=[],events=[],startedAt,shot
  const host=useRef(null);
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
-  const special=paths.filter(p=>chainWeaponVariant(p.shot.cardId));
+  const special=paths.filter(p=>chainWeaponVariant(p.shot.cardId));for(const p of special)if(namedElemental(p.shot))preloadElement(p.shot.cardId);
   const breaks=events.filter(e=>e.kind==='weapon-break-defense'&&chainWeaponVariant(e.cardId)?.kind==='induction');
   if(!special.length&&!breaks.length)return;
   const {canvas,ctx}=createEffectCanvas(element),meshCanvas=document.createElement('canvas');element.append(meshCanvas);
@@ -252,6 +253,7 @@ export default function MagneticWeaponEffects({paths=[],events=[],startedAt,shot
      if(group.cinemaEntry)drawCollisionConvergence(ctx,ctx,group.cinemaEntry,group.plan.contact,elapsed,reduced);
     }
     element.dataset.collisionBurst=drawCollisionField(ctx,group,frame,elapsed,camera,reduced)||'none';
+    if(elapsed>=group.profile.flightMs)for(const [i,shot]of group.shots.entries()){const to=boardHullPoint(group.targets[i],root.getBoundingClientRect());drawNamedElementalShot(ctx,{shot,profile:group.profile,from:to,to,start:0},elapsed,{reduced,primary:false});}
     if(frame.phase==='restored')restore(group);
    }
    for(const event of breaks){

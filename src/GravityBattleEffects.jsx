@@ -1,3 +1,4 @@
+import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation} from './namedElementalVfx.js';
 import React, { useLayoutEffect, useRef } from 'react';
 import { combatTargetElement, boardHullPoint } from './chainWeaponCanvas.js';
 import { weaponLaunchOrigin } from './weaponKinematics.js';
@@ -6,7 +7,7 @@ import { gravityTimings, gravityFamily, gravityDescriptor } from './gravityBattl
 import { clip, soft, opticalSurface } from './gravityArtwork.js';
 import { hammer, twins, catenary, axial } from './gravityShots.js';
 import { ballast, well, blanket, pressure, singularity, darkness } from './gravityFields.js';
-import {playGravityAction} from './audio.js';
+import {playGravityAction,preloadElementalAudio,playElementalCue,cancelElementalAudio} from './audio.js';
 import {requestWeaponHaptic,cancelWeaponHaptics} from './weaponHaptics.js';
 import './GravityBattleEffects.css';
 const pigments = ['#dcad83', '#a9cbea', '#ceafe6', '#ecd395'];
@@ -43,6 +44,7 @@ function geometry(root, a, ply) {
   };
   return {
     origin,
+    grounded:to?.dataset.machineMobility==='grounded',
     allyOrigin:a.absorbedCardId?weaponLaunchOrigin({...a,cardId:a.absorbedCardId,machineSlot:a.allySlot??(a.machineSlot===0?1:0),launchPly:ply}):null,
     target,
     visual,
@@ -69,7 +71,7 @@ export default function GravityBattleEffects({
     const canvas = el.querySelector('canvas'),
       ctx = context(canvas),
       label = el.querySelector('.gravity-impact-label');
-    const actions = fx.gravityActions;
+    const actions = fx.gravityActions;for(const a of actions){for(const id of [a.cardId,a.shownId])if(id){preloadElement(id);preloadElementalAudio(id);}}
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const texture = actions.some(a=>[3,4,6].includes(a.family))?opticalSurface(root):null;
     const layers = actions.map(a => {
@@ -107,7 +109,7 @@ export default function GravityBattleEffects({
     let last = -1,
       frame = 0,
       stopAudio = null,
-      vibrated = false;
+      vibrated = false,contactCue=false;
     let attached = true;
     if (texture) Promise.resolve().then(async () => {
       const bg = new Image();
@@ -145,10 +147,10 @@ export default function GravityBattleEffects({
       if (index !== last) {
         resetVisual(last);
         last = index;
-        vibrated = false;
+        vibrated = false;contactCue=false;
         el.style.setProperty('--gravity-ink', pigments[a.tier]);
         stopAudio?.();
-        stopAudio = playGravityAction(a);
+        if(namedElemental(a)){const type=['shot','release','pressure'].includes(a.type)?'fire':'activation';playElementalCue(a.type==='amplify'?(a.shownId||a.cardId):a.cardId,type,(s.origin.x-225)/225);}else stopAudio = playGravityAction(a);
       }
       const u = clip((ms - gravityTimings.reveal) / gravityTimings.flight),
         hit = gravityTimings.hit,
@@ -158,11 +160,25 @@ export default function GravityBattleEffects({
         ctx.save();
         ctx.globalAlpha *= 1 - retire;
         const painted = reduced ? u < hit ? Math.min(u, .61) : u : u;
-        painters[a.family](ctx, s, painted);
+        const contactAt=gravityTimings.reveal+gravityTimings.flight*hit;
+        const validHit=a.actualDamage!=null&&['shot','pressure','release','field','amplify'].includes(a.type);
+        let drawn=false;
+        if(namedElemental(a)&&validHit&&['shot','release'].includes(a.type)){
+          const from=a.type==='release'?s.well:s.origin;
+          drawn=drawNamedElementalShot(ctx,{shot:{...a,cardId:a.cardId,fires:true},profile:{tier:a.tier,flightMs:contactAt,impactMs:Math.max(300,a.duration-contactAt)},from,to:s.target,start:0},ms,{reduced});
+        }
+        if(!drawn){painters[a.family](ctx,s,painted);
+          if(namedElemental(a)){
+            if(validHit&&['pressure','field','amplify'].includes(a.type)&&ms>=contactAt)drawNamedElementalShot(ctx,{shot:{...a,cardId:a.cardId,fires:true},profile:{tier:a.tier,flightMs:0,impactMs:a.duration-contactAt},from:s.target,to:s.target,start:0},ms-contactAt,{reduced});
+            if(['lock','hold','open','absorb','field'].includes(a.type))drawNamedActivation(ctx,a.cardId,['lock','hold'].includes(a.type)?s.target:s.well,ms,a.duration,{reduced});
+            if(a.type==='amplify'&&a.shownId&&a.shownId!==a.cardId)drawNamedActivation(ctx,a.shownId,s.piles.A,ms,a.duration,{reduced});
+          }
+        }
         ctx.restore();
       }
       const hitPhase = (u - hit) / (1 - hit),
-        onHit = hitPhase >= 0 && a.actualDamage != null && a.type !== 'lock' && a.type !== 'absorb';
+        onHit = hitPhase >= 0 && a.actualDamage != null && (namedElemental(a)?['shot','pressure','release','field','amplify'].includes(a.type):a.type!=='lock'&&a.type!=='absorb');
+      if(onHit&&namedElemental(a)&&!contactCue){contactCue=true;playElementalCue(a.cardId,a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact',(s.target.x-225)/225);}
       label.hidden = !onHit;
       if (onHit) {
         label.textContent = a.actualDamage > 0 ? '−' + a.actualDamage + ' HP' : a.defenseBlocked ? 'PARATO' : '0 HP';
@@ -174,7 +190,7 @@ export default function GravityBattleEffects({
         let squeeze = 0,
           shake = 0;
         const compression = ['pressure', 'release'].includes(a.type) || a.family === 4 || a.family === 3;
-        if (compression && u > .50 && u < hit) squeeze = Math.sin(Math.PI * clip((u - .50) / .32)) * (a.family === 3 ? .08 : .13);
+        if (compression && (!namedElemental(a)||(!a.defenseBlocked&&(a.actualDamage>0||a.type==='lock'||a.type==='hold'))) && u > .50 && u < hit) squeeze = Math.sin(Math.PI * clip((u - .50) / .32)) * (a.family === 3 ? .08 : .13);
         if (onHit && a.actualDamage > 0) {
           shake = Math.sin(hitPhase * 18) * Math.exp(-hitPhase * 8) * (a.family === 1 ? 4 : 2);
           if (!vibrated) {
@@ -184,7 +200,7 @@ export default function GravityBattleEffects({
         }
         if (!reduced) {
           s.visual.style.scale = 1 + squeeze * .45 + ' ' + (1 - squeeze);
-          s.visual.style.translate = `${shake}px ${Math.abs(shake) * .4}px`;
+          s.visual.style.translate = `${shake}px ${namedElemental(a)&&s.grounded?0:Math.abs(shake) * .4}px`;
           s.visual.style.filter = onHit && a.actualDamage > 0 && hitPhase < .62 ? 'brightness(' + (1 + .36 * Math.exp(-hitPhase * 6)) + ') drop-shadow(0 0 ' + (3 + 3 * (1 - hitPhase)) + 'px ' + pigments[a.tier] + ')' : '';
         }
       }
@@ -193,13 +209,13 @@ export default function GravityBattleEffects({
       draw(performance.now()-fx.startedAt);
       frame=requestAnimationFrame(tick);
     };
-    const silence=()=>{if(document.visibilityState==='hidden'){stopAudio?.();cancelWeaponHaptics();}};
+    const silence=()=>{if(document.visibilityState==='hidden'){stopAudio?.();cancelElementalAudio();cancelWeaponHaptics();}};
     document.addEventListener('visibilitychange',silence);
     tick();
     return () => {
       document.removeEventListener('visibilitychange',silence);
       attached = false;
-      stopAudio?.();
+      stopAudio?.();cancelElementalAudio();
       cancelAnimationFrame(frame);
       resetVisual(last);
     };

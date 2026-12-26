@@ -1,3 +1,4 @@
+import {namedElemental} from './namedElementalVfx.js';
 import {fulmineAttack} from './fulmineAttacks.js';
 import {replacementFields} from './replacementFaces.js';
 import {restyled111Fields} from './restyled111Fronts.js';
@@ -49,7 +50,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
- if(fulmineAttack(definition.id)){const f=namedFullBleedFields(definition.id,locale);if(f)return f;}
+ if(fulmineAttack(definition.id)||namedElemental(definition.id)){const f=namedFullBleedFields(definition.id,locale);if(f)return f;}
  const illustrated=replacementFields(definition.id,locale)??restyled111Fields(definition.id,locale)??fullBleedFields(definition.id,locale);
  if(illustrated&&!(definition.counterMode&&hasCounter40Front(definition.id)))return illustrated;
  if(characters[definition.id]){

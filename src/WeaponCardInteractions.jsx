@@ -1,3 +1,4 @@
+import {elementArtUrl,namedElementalEffect} from './namedElementalVfx.js';
 import {CORE_TARGETING_KINDS} from './coreTargetingSpec.js';
 import {IMPACTOR,isMetalRobotKind} from './metalRobotSpec.js';
 import React,{useEffect,useRef} from 'react';
@@ -12,7 +13,7 @@ import {FAN_FRAGMENT_KINDS} from './fanFragmentSpec.js';
 import {BATCH_KINDS} from './weaponBatchSpec.js';
 import {WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
 
-export default function WeaponCardInteractions({events,paths,startedAt}){
+export default function WeaponCardInteractions({events,paths,startedAt,originalSides,resolvedSides}){
  const host=useRef(null);
  useEffect(()=>{
   const root=host.current?.closest('.f3d-approved-layout');if(!root)return;
@@ -20,6 +21,25 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
   const schedule=(time,fn)=>timers.push(window.setTimeout(fn,Math.max(0,time-(performance.now()-startedAt))));
   const mark=(element,key,value)=>{if(!element)return;const attr='data-weapon-'+key;if(!restore.has(element))restore.set(element,new Map());const old=restore.get(element);if(!old.has(attr))old.set(attr,element.getAttribute(attr));element.setAttribute(attr,value);};
   const slots=[...root.querySelectorAll('[data-fleet-card-slot]')];
+  // Marea laterale accelerates the Centralina only if the real event exists.
+  for(const event of events.filter(e=>e.kind==='next-weapon-command-acceleration')){
+   const path=paths.find(p=>p.shot.cardId===event.cardId&&p.shot.who===event.who&&p.shot.actualDamage>0);if(!path)continue;
+   const defender=event.who==='A'?'B':'A',timer=root.querySelector('.f3d-vital-strip--'+defender+' [data-counter-component="command"]');
+   if(!timer)continue;const at=path.start+path.profile.flightMs;
+   schedule(at,()=>{mark(timer,'tide-rate',String(1+event.extraPerSecond));const tag=document.createElement('span');tag.className='weapon-tide-timer';tag.textContent='×'+(1+event.extraPerSecond);timer.append(tag);contributors.add(tag);schedule(at+950,()=>{tag.remove();contributors.delete(tag);mark(timer,'tide-rate','idle');});});
+  }
+  // High Tide clears the real defenses on both sides before a single hull hit.
+  // Never claim a cleared slot when its defense survives the resolved turn.
+  for(const path of paths.filter(p=>p.profile.kind===WATER_WEAPON_KINDS.high&&p.shot.fires&&namedElementalEffect(p.shot))){
+   if(!originalSides||!resolvedSides)continue;
+   const at=Math.max(path.start,path.start+path.profile.flightMs-500),art=elementArtUrl(path.shot.cardId);
+   for(const side of ['A','B'])for(const def of originalSides[side]?.defenses||[]){
+    if(resolvedSides[side]?.defenses?.some(d=>d.source===def.source))continue;
+    const slot=slots.find(s=>s.dataset.fleetCardSlot.startsWith(side+'-')&&s.dataset.cardSource===def.source);if(!slot)continue;
+    schedule(at,()=>{mark(slot,'defense','removed');if(!art)return;const img=new Image();img.src=art;img.alt='';img.className='weapon-tide-sweep';slot.append(img);contributors.add(img);schedule(at+650,()=>{img.remove();contributors.delete(img);});});
+   }
+  }
+
   for(const p of paths.filter(p=>p.profile.kind===IMPACTOR&&p.profile.boost)){
    const slot=slots.find(s=>s.dataset.fleetCardSlot===p.shot.who+'-0'&&s.dataset.cardId===p.shot.characterCardId);
    schedule(p.start-p.profile.chargeMs,()=>mark(slot,'character','arqevrasto'));
@@ -102,6 +122,6 @@ export default function WeaponCardInteractions({events,paths,startedAt}){
    schedule(at,()=>mark(slot,'defense',phase));schedule(at+800,()=>mark(slot,'defense','idle'));
   }
   return ()=>{timers.forEach(clearTimeout);contributors.forEach(face=>face.remove());for(const [el,attrs]of restore)for(const [key,old]of attrs)old===null?el.removeAttribute(key):el.setAttribute(key,old);};
- },[events,paths,startedAt]);
+ },[events,paths,startedAt,originalSides,resolvedSides]);
  return <span ref={host} className="weapon-card-interactions" aria-hidden="true"/>;
 }

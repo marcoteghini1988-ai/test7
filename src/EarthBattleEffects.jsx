@@ -1,10 +1,12 @@
+import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation,createNamedHullReactions} from './namedElementalVfx.js';
+import {combatTargetElement} from './chainWeaponCanvas.js';
 import React,{useEffect,useLayoutEffect,useRef} from 'react';
 import {boardHullPoint} from './chainWeaponCanvas.js';
 import {earthEffectProfile} from './earthBattleSpec.js';
 import {clip,mineralAtlas,mineralAtlasUrl} from './earthMinerals.js';
 import {fieldPainters} from './earthFields.js';
 import {projectilePainters} from './earthProjectiles.js';
-import {playEarthAction} from './audio.js';
+import {playEarthAction,preloadElementalAudio,playElementalCue,cancelElementalAudio} from './audio.js';
 import './EarthBattleEffects.css';
 const painters={...projectilePainters,...fieldPainters};
 const other=who=>who==='A'?'B':'A';
@@ -32,17 +34,17 @@ function groupsFor(paths,root,originalSides){
     const {shot,profile,from,to,start}=path;if(!earthEffectProfile(shot.cardId))continue;
     const key=[shot.who,shot.machineId||shot.machineSlot,shot.cardId,start].join(':');
     if(!groups.has(key)){
-      const returns=[],caught=Number.isInteger(shot.collectorSlot);
+      const returns=[],returnHits=[],caught=Number.isInteger(shot.collectorSlot);
       if(caught){const port=slotCenter(root,board,shot.who,shot.collectorSlot);if(port)returns.push(port);}
       else for(const loss of shot.recoil||[]){
         if(loss.damage<=0)continue;
         const fleet=root.querySelector('[data-fleet-side="'+shot.who+'"]');
         const ship=loss.id===originalSides?.[shot.who]?.ships?.[0]?.id?fleet?.querySelector('.official-mother'):
           [...(fleet?.querySelectorAll('[data-combat-kind="escort"]')||[])].find(el=>el.dataset.combatId===loss.id);
-        if(ship)returns.push(boardHullPoint(ship,board));
+        if(ship){const pos=boardHullPoint(ship,board);returns.push(pos);returnHits.push({ship,pos,damage:loss.damage});}
       }
       groups.set(key,{profile,from,to,start,targets:[],tier:profile.tier,stage:shot.paidStage||shot.stage||1,
-        captured:caught,caught:shot.caught,returns,lock:slotCenter(root,board,other(shot.who),shot.frozenSlot),
+        captured:caught,caught:shot.caught,returns,returnHits,lock:slotCenter(root,board,other(shot.who),shot.frozenSlot),
         hub:profile.kind==='fragment-collector'?slotCenter(root,board,shot.who,shot.machineSlot):null});
     }
     groups.get(key).targets.push(path);
@@ -52,31 +54,47 @@ function groupsFor(paths,root,originalSides){
 export default function EarthBattleEffects({paths,startedAt,originalSides}){
   const host=useRef(null),heard=useRef(new Set()),audioStops=useRef([]),hasEarth=paths.some(p=>earthEffectProfile(p.shot.cardId));
   useEffect(()=>{
-    const stop=()=>audioStops.current.splice(0).forEach(f=>f());
+    const stop=()=>{audioStops.current.splice(0).forEach(f=>f());cancelElementalAudio();};
     const visibility=()=>{if(document.hidden)stop();};
     document.addEventListener('visibilitychange',visibility);
     return ()=>{stop();heard.current.clear();document.removeEventListener('visibilitychange',visibility);};
   },[startedAt]);
-  useEffect(()=>{if(hasEarth)mineralAtlas();},[hasEarth]);
+  useEffect(()=>{if(hasEarth){mineralAtlas();for(const p of paths.filter(p=>earthEffectProfile(p.shot.cardId))){preloadElement(p.shot.cardId);preloadElementalAudio(p.shot.cardId);}}},[hasEarth]);
   useLayoutEffect(()=>{
     if(!hasEarth)return;
     const element=host.current,canvas=element.querySelector('canvas'),context=canvas.getContext('2d');if(!context)return;
     const root=element.closest('.f3d-approved-layout'),groups=groupsFor(paths,root,originalSides);
     const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=450*dpr;canvas.height=800*dpr;context.scale(dpr,dpr);
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,reactions=createNamedHullReactions();
     let frame;
     function draw(time){
-      context.clearRect(0,0,450,800);let active=null,more=false;
+      context.clearRect(0,0,450,800);reactions.begin();let active=null,more=false;
       for(const group of groups){
         const {start,profile}=group,age=time-startedAt-start,settle=age-profile.flightMs;
         if(settle<profile.impactMs)more=true;
         if(age<0||settle>=profile.impactMs)continue;
         active=group;
         const key=startedAt+':'+start+':'+profile.cardId;
-        if(!heard.current.has(key)){heard.current.add(key);const stop=playEarthAction(profile,group.stage,age);if(stop)audioStops.current.push(stop);}
+        const first=group.targets[0]?.shot,authored=first&&namedElemental(first);
+        if(!heard.current.has(key)){heard.current.add(key);if(authored)playElementalCue(first.cardId,'fire',(group.from.x-225)/225);else{const stop=playEarthAction(profile,group.stage,age);if(stop)audioStops.current.push(stop);}}
         const approach=clip(age/profile.flightMs),after=settle<0?-1:clip(settle/profile.impactMs);
-        if(!reduced||settle>=0)painters[profile.kind](context,group,approach,after);
-        else if(approach>.72)painters[profile.kind](context,group,.90,-1);
+        let drawn=false;
+        if(authored){
+          const retain=authored.policy?.startsWith('retain-native');if(retain&&!reduced) painters[profile.kind](context,group,approach,after);
+          for(const [i,p]of group.targets.entries()){
+            // Area advances once toward actual targets, then individual contacts.
+            const groupArea=group.targets.length>1&&['seismic-fault','silica-storm','fragment-collector'].includes(profile.kind);
+            drawn=drawNamedElementalShot(context,p,time-startedAt,{reduced,groupTargets:groupArea?group.targets.map(v=>v.to):null,primary:!retain&&(!groupArea||i===0)})||drawn;
+            if(settle>=0){const tag=key+':contact:'+i;if(!heard.current.has(tag)){heard.current.add(tag);playElementalCue(p.shot.cardId,p.shot.defenseBlocked?'block':p.shot.actualDamage>0?'impact':'contact',(p.to.x-225)/225);}reactions.hit(combatTargetElement(root,p.shot),p.shot,settle,profile.impactMs,reduced);}
+          }
+          // Slot crystals, fragment return/capture and gathering are real secondary
+          // events. Preserve the existing mechanics rather than making a fake shot.
+          if(drawn&&after>=0&&group.lock)drawNamedActivation(context,first.cardId,group.lock,settle,profile.impactMs,{reduced});
+          if(drawn&&after>=0&&group.returns.length)for(const end of group.returns){const q=clip(settle/profile.impactMs);drawNamedActivation(context,first.cardId,{x:group.to.x+(end.x-group.to.x)*q,y:group.to.y+(end.y-group.to.y)*q},settle,profile.impactMs,{reduced});}
+          if(drawn&&!group.captured&&settle>=profile.impactMs*.73)for(const h of group.returnHits||[])reactions.hit(h.ship,{cardId:first.cardId,who:first.who==='A'?'B':'A',actualDamage:h.damage},settle-profile.impactMs*.73,profile.impactMs*.27,reduced);
+          if(drawn&&group.hub&&age<profile.flightMs*.46)drawNamedActivation(context,first.cardId,group.hub,age,profile.flightMs*.46,{reduced});
+        }
+        if(!drawn){if(!reduced||settle>=0)painters[profile.kind](context,group,approach,after);else if(approach>.72)painters[profile.kind](context,group,.90,-1);}
         if(after>=0&&after<.75)for(const {shot,to} of group.targets){
           if(!shot.actualDamage&&!shot.defenseBlocked)continue;
           const label=shot.actualDamage?'−'+shot.actualDamage+' HP':'PARATO';
@@ -86,11 +104,11 @@ export default function EarthBattleEffects({paths,startedAt,originalSides}){
           context.fillStyle='#ffedcd';context.fillText(label,x,y);context.restore();
         }
       }
-      element.dataset.active=active?.profile.kind||'';element.dataset.stage=active?.stage||'';
+      reactions.end();element.dataset.active=active?.profile.kind||'';element.dataset.stage=active?.stage||'';
       element.dataset.tier=active?.tier??'';element.dataset.atlasReady=String(!!mineralAtlas()?.naturalWidth);
       if(more)frame=requestAnimationFrame(draw);
     }
-    frame=requestAnimationFrame(draw);return ()=>cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(draw);return ()=>{cancelAnimationFrame(frame);reactions.clear();};
   },[paths,startedAt,originalSides,hasEarth]);
   return hasEarth?<div className="earth-battle-materials" ref={host}><canvas aria-hidden="true"/></div>:null;
 }

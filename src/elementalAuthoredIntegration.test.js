@@ -1,0 +1,26 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {CURRENT_WEAPON_CARDS} from './fleetNext/weaponRarityEvolutions.js';import {card} from './fleetNext/rules.js';import {localizedCardText} from './cardTextPresentation.js';import {fullBleedFields} from './legendaryFronts.js';import {fullBleedFields as printed} from './fullBleedCard.js';import {cardFrontLayout} from './cardFrontLayout.js';import {namedElemental,namedElementalEffect,elementSound,elementImpactPose} from './namedElementalVfx.js';import {fulmineVfx} from './fulmineAuthoredVfx.js';import {preservesOriginalComboEffect,preservesOriginalRobotShot,DEFERRED_ROBOT_ATTACK_FAMILIES} from './robotAttackComboVisualPolicy.js';import {fulmineAttack} from './fulmineAttacks.js';import {weaponEffectProfile} from './maglioBattleVisuals.js';import {weaponLaunchOrigin as launch} from './weaponKinematics.js';import {readFileSync,existsSync} from 'node:fs';
+// Tests the engine's exact individual cards, not hypothetical rarity expansions.
+const cards=CURRENT_WEAPON_CARDS;
+test('310 cards, 101 family identities, every existing rarity keeps the corresponding named effect',()=>{
+ assert.equal(cards.length,310);const families=new Map();let other=0;for(const c of cards){const a=c.elementId==='ionic'?fulmineAttack(c.id):namedElemental(c.id);assert.ok(a,c.id);if(c.elementId!=='ionic')other++;const f=c.weaponFamilyId||c.id,key=c.elementId==='ionic'?a.vfx:a.asset,name=c.elementId==='ionic'?a.it:a.name,en=c.elementId==='ionic'?a.en:a.nameEn;
+ const old=families.get(f);if(old)assert.deepEqual([key,name,en],old,c.id);else families.set(f,[key,name,en]);for(const lang of ['it','en']){const current=fullBleedFields(c.id,lang),original=printed(c.id,lang),local=localizedCardText(card(c.id),lang);assert.equal(current.attackName,lang==='it'?name:en);assert.equal(local.attackName,current.attackName,c.id);for(const field of ['name','primary','cost','duration','rarity'])assert.equal(current[field],original[field],c.id+' '+field);assert.ok(current.lines?.length<=5,c.id);assert.equal(cardFrontLayout(current).find(x=>x.slot==='context')?.y,640);}}
+ assert.equal(other,270);assert.equal(families.size,101);
+});
+test('Every existing new-effect card resolves textures and audio master/phase, and original timing profiles',()=>{
+ for(const c of cards.filter(c=>c.elementId!=='ionic'&&!preservesOriginalComboEffect(c.id))){const a=namedElementalEffect(c.id),[el,n]=a.asset.split('-'),root=new URL('./assets/robot-attack-vfx/'+el+'/',import.meta.url);for(const s of [...a.packet,a.contactSprite,...(a.supplementary||[])])assert.ok(existsSync(new URL(s+'.webp',root)),c.id+' '+s);if(a.phases)for(const f of Object.values(a.phases))assert.ok(existsSync(new URL(f,root)),c.id+' '+f);else assert.ok(existsSync(new URL(n+'.mp3',root)),c.id);assert.ok(weaponEffectProfile(c.id)?.approved,c.id);for(const who of ['A','B'])assert.ok(launch({cardId:c.id,who}).y*(who==='A'?1:-1)>0,c.id);}
+});
+test('Positive contact recoil only, zero or blocked does not move, grounded feet remain planted',()=>{
+ for(const c of cards.filter(c=>c.elementId!=='ionic')){const shot={cardId:c.id,who:'A',fires:true,actualDamage:8};assert.notEqual(elementImpactPose(shot,100,900).x,0);assert.equal(elementImpactPose(shot,100,900,{grounded:true}).y,0);assert.equal(elementImpactPose(shot,100,900,{grounded:true}).lift,0);assert.equal(elementImpactPose({...shot,defenseBlocked:true},100,900).x,0);assert.equal(elementImpactPose({...shot,actualDamage:0},100,900).x,0);assert.equal(elementImpactPose(shot,100,900,{reduced:true}).x,0);}
+});
+test('Tide surfaces are distinct; Low/High never share texture or label',()=>{for(const r of ['', '-rarity-e','-rarity-l']){const low=namedElemental('weapon-designed-refrigerant-bassa-marea'+r);assert.ok(low);assert.equal(low.asset,'acqua-05');assert.equal(low.name,'Onda di bassa marea');}for(const r of ['', '-rarity-l']){const high=namedElemental('weapon-designed-refrigerant-alta-marea'+r);assert.ok(high);assert.equal(high.asset,'acqua-06');assert.equal(high.name,'Onda di alta marea');}});
+
+test('All 24 paired families / 63 editions keep legacy graphics and audio, even when played solo',()=>{
+ const frozen=cards.filter(c=>preservesOriginalComboEffect(c.id));assert.equal(DEFERRED_ROBOT_ATTACK_FAMILIES.length,24);assert.equal(frozen.length,63);
+ assert.equal(frozen.filter(c=>c.elementId==='ionic').length,16);
+ for(const c of frozen){assert.equal(namedElementalEffect(c.id),null,c.id);assert.equal(fulmineVfx(c.id),null,c.id);assert.equal(elementSound(c.id,'fire'),null,c.id);assert.ok(preservesOriginalRobotShot({cardId:c.id,who:'A',fires:true}),c.id);}
+ const free=cards.filter(c=>!preservesOriginalComboEffect(c.id));assert.equal(free.length,247);
+ for(const c of free){assert.ok(c.elementId==='ionic'?fulmineVfx(c.id):namedElementalEffect(c.id),c.id);}
+ const mixed={cardId:'weapon-base-ionic-01',contributors:['weapon-base-ionic-01','weapon-sequence-1']};assert.ok(preservesOriginalRobotShot(mixed));assert.equal(fulmineVfx(mixed),null);
+ const mixedOther={cardId:free.find(c=>c.elementId==='refrigerant').id,contributors:['weapon-designed-refrigerant-bassa-marea']};assert.equal(namedElementalEffect(mixedOther),null);
+});

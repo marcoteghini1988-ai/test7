@@ -25,3 +25,8 @@
 [data-weapon-character="core-targeting"]{animation:core-targeting-character-boost .55s ease-out;filter:drop-shadow(0 0 7px #ff8a22)}
 @keyframes core-targeting-character-boost{0%,100%{filter:brightness(1)}45%{filter:brightness(1.45) drop-shadow(0 0 10px #ff9d26)}}
 @media(prefers-reduced-motion:reduce){[data-weapon-character="core-targeting"]{animation:none;filter:brightness(1.12)}}
+.weapon-tide-sweep{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:contain;pointer-events:none;z-index:7;animation:weapon-tide-clear .65s ease-out both;}
+@keyframes weapon-tide-clear{0%{opacity:0;transform:translateY(25%)}25%{opacity:1}100%{opacity:0;transform:translateY(-28%)}}
+.weapon-tide-timer{position:absolute;right:2px;top:-2px;color:#dcfcff;background:#164353;padding:0 4px;border-radius:4px;font-size:12px;line-height:1.2;z-index:9;pointer-events:none;}
+[data-weapon-tide-rate="2"],[data-weapon-tide-rate="3"]{filter:drop-shadow(0 0 6px #72d6ec);}
+@media(prefers-reduced-motion:reduce){.weapon-tide-sweep{animation:none;opacity:.7}.weapon-tide-timer{animation:none}}

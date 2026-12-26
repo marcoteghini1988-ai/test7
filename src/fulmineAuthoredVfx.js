@@ -1,3 +1,4 @@
+import {preservesOriginalRobotShot} from './robotAttackComboVisualPolicy.js';
 import {fulmineAttack} from './fulmineAttacks.js';
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{const t=clamp(x);return t*t*(3-2*t)};
@@ -9,7 +10,7 @@ const sprite=name=>{
  if(!art.has(name)){const i=new Image();i.src=url(name+'.webp');art.set(name,i);}
  const im=art.get(name);return im.complete&&im.naturalWidth?im:null;
 };
-export const fulmineVfx=id=>fulmineAttack(id)?.vfx||null;
+export const fulmineVfx=subject=>preservesOriginalRobotShot(subject)?null:fulmineAttack(typeof subject==='string'?subject:subject?.cardId)?.vfx||null;
 export const fulmineAudioUrl=(id,phase)=>{
  const key=fulmineVfx(id),sound=key==='dart'?'darts':key;
  return sound&&url(sound+'-'+phase+'.mp3');
@@ -22,7 +23,7 @@ function extend(ctx,key,a,b,u,width,alpha,horizontal=false){
  ctx.beginPath();if(horizontal){ctx.rect(-8,-width/2-3,(len+16)*clamp(u),width+6);ctx.clip();ctx.drawImage(im,-8,-width/2,len+16,width);}else{ctx.rect(-width/2-3,-(len+8)*clamp(u)-8,width+6,(len+8)*clamp(u)+16);ctx.clip();ctx.drawImage(im,-width/2,-len-8,width,len+16);}ctx.restore();
 }
 export function drawAuthoredFulmine(ctx,path,age,{reduced=false,contactPose=null}={}){
- const key=fulmineVfx(path.shot.cardId);if(!key)return false;
+ const key=fulmineVfx(path.shot);if(!key)return false;
  const {profile:p,shot,from,to}=path,t=age-path.start,ms=t-p.flightMs,scale=1+(p.tier||0)*.10;
  if(!sprite(key))return false;
  if(t<0){if(!reduced&&p.chargeMs>0)stamp(ctx,'orb',from.x,from.y,42*scale,42*scale,.45*ease(1+t/p.chargeMs),-.2);return true;}

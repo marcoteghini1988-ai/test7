@@ -1,3 +1,4 @@
+import {namedElementalEffect as namedElemental,drawNamedElementalShot,drawNamedActivation} from './namedElementalVfx.js';
 import {clamp,portion,path,frame,follow,local,ellipse,halo,stroke,polygon} from './lightCanvasPrimitives.js';
 import {projectiles,reflectedCharge,flashShield} from './lightProjectiles.js';
 import {drawContact,meshShell} from './lightContacts.js';
@@ -33,29 +34,32 @@ function weaveReturn(c,g,ms){
   frame(c,track,u,()=>{polygon(c,[[6,0],[-4,-3],[-13,0],[-4,3]],'#eefff3','#58a98d',1.4);});
  }else meshShell(c,g.own,portion(ms,travelThread,travelThread+560),g.tier);
 }
+function authoredLight(c,g,hit,age,arrival,from,to){
+ if(!namedElemental(g.a)||!hit||!to||!from)return false;
+ const shot={...hit,cardId:g.a.cardId,who:g.a.who,fires:g.a.projectileEmitted!==false,defenseBlocked:!!hit.defenseBlocked,actualDamage:hit.hologramDestroyed?0:hit.actualDamage||0};
+ return drawNamedElementalShot(c,{shot,profile:{tier:g.tier,flightMs:arrival,impactMs:980},from,to,start:0},age,{reduced:!!g.reduced});
+}
 export function paintLight(c,g,age){
  const a=g.a;
  if(age<0)return;
- if(a.phase==='copy'){paintCopy(c,g,age);return;}
- if(a.phase==='shuffle'){paintShuffle(c,g,age);return;}
- if(a.phase==='counter'){paintCounter(c,g,age);return;}
+ if(a.phase==='copy'){paintCopy(c,g,age);if(g.copyTo)drawNamedActivation(c,a.cardId,g.copyTo,age-1300,950,{reduced:g.reduced});return;}
+ if(a.phase==='shuffle'){paintShuffle(c,g,age);for(const q of g.projections||[])if(q.decoy)drawNamedActivation(c,a.cardId,q.end,age-1100,950,{reduced:g.reduced});return;}
+ if(a.phase==='counter'){if(age<fractureMs||!a.hits?.length||!authoredLight(c,g,a.hits?.[0],age-fractureMs,counterTravel,g.decoy||g.origin,g.target))paintCounter(c,g,age);return;}
  if(a.phase==='absorb'){
   c.save();c.globalAlpha*=1-portion(age,1020,1500);
   meshShell(c,g.own,1,g.tier,portion(age,80,900));
   if(g.own&&age<500)halo(c,g.own.x,g.own.y,28,'163,255,225',.56*(1-age/500));
-  c.restore();return;
+  c.restore();if(g.own)drawNamedActivation(c,a.cardId,g.own,age,Math.min(1400,a.duration),{reduced:g.reduced});return;
  }
  const arrival=lightContactMs[a.kind],elapsed=age-arrival;
- if(age<arrival){
-  projectiles[a.kind]?.(c,g,clamp(age/arrival),age);return;
- }
- const hit=a.hits[0];
+ const hit=a.hits[0],drawn=authoredLight(c,g,hit,age,arrival,g.origin,g.target);
+ if(age<arrival){if(!drawn)projectiles[a.kind]?.(c,g,clamp(age/arrival),age);return;}
  if(hit.defenseBlocked)flashShield(c,g.target,portion(elapsed,0,780),g.tier);
- else if(hit.actualDamage>0&&!a.absorbingVeil)drawContact(c,g,g.target,elapsed);
+ else if(!drawn&&hit.actualDamage>0&&!a.absorbingVeil)drawContact(c,g,g.target,elapsed);
  else if(hit.hologramDestroyed&&elapsed<90)halo(c,g.target.x,g.target.y,19,'143,255,224',.4);
  const ms=elapsed-secondaryStart;
  if(ms<0)return;
- if(a.energy)returnEnergy(c,g,ms);
- if(g.second&&a.hits.length>1)redirect(c,g,ms);
- if(a.veil&&g.own)weaveReturn(c,g,ms);
+ if(a.energy){returnEnergy(c,g,ms);drawNamedActivation(c,a.cardId,g.energy,ms-travelCharge,600,{reduced:g.reduced});}
+ if(g.second&&a.hits.length>1){if(!authoredLight(c,g,a.hits[1],ms,travelDeflection,g.target,g.second))redirect(c,g,ms);else if(ms>=travelDeflection&&a.hits[1].defenseBlocked)flashShield(c,g.second,portion(ms,travelDeflection,travelDeflection+800),g.tier);}
+ if(a.veil&&g.own){weaveReturn(c,g,ms);drawNamedActivation(c,a.cardId,g.own,ms-travelThread,820,{reduced:g.reduced});}
 }

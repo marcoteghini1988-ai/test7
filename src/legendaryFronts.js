@@ -1,3 +1,4 @@
+import {namedElementalFields} from './namedElementalVfx.js';
 import {namedFulmineFields} from './fulmineAttacks.js';
 import {hasReplacementFace,replacementArt,replacementFields} from './replacementFaces.js';
 import {hasRestyled111,restyled111Art,restyled111Fields} from './restyled111Fronts.js';
@@ -285,4 +286,4 @@ function baseFullBleedFields(id,language){
  return id.startsWith('ET-')?terrain(id,locale):previousFields(id,language);
 }
 
-export function fullBleedFields(id,language){return namedFulmineFields(id,baseFullBleedFields(id,language));}
+export function fullBleedFields(id,language){return namedElementalFields(id,namedFulmineFields(id,baseFullBleedFields(id,language)));}

@@ -1,9 +1,10 @@
+import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation,createNamedHullReactions} from './namedElementalVfx.js';
 import React,{useEffect,useRef} from 'react';
 import {combatTargetElement,boardHullPoint} from './chainWeaponCanvas.js';
 import {weaponLaunchOrigin} from './weaponKinematics.js';
 import {resolvedShadowTiming as timing,shadowVariant} from './shadowBatchSpec.js';
 import {paintShadowAction,drawAttachedShadowDrone} from './shadowBatchCanvas.js';
-import {playSound} from './audio.js';
+import {playSound,preloadElementalAudio,playElementalCue,cancelElementalAudio} from './audio.js';
 import {requestWeaponHaptic} from './weaponHaptics.js';
 import {cardPreviewFacePath} from './fleetNext/rules.js';
 import CardTextLayer from './CardTextLayer.jsx';
@@ -34,14 +35,14 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
   const canvas=ref.current,lens=negative.current,card=spot.current,el=canvas.parentElement,root=el.closest('.f3d-approved-layout'),ctx=canvas.getContext('2d');
   ctx.setTransform(2,0,0,2,0,0);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bounds=actions.map(a=>geometry(root,a,original,ply)),sounds=new Set();
+  const bounds=actions.map(a=>geometry(root,a,original,ply)),sounds=new Set(),reactions=createNamedHullReactions();for(const a of actions){preloadElement(a.cardId);preloadElementalAudio(a.cardId);}
   let handle=0,previous=-1;
   function paint(now){
-   if(!canvas.isConnected)return;
+   if(!canvas.isConnected)return;reactions.begin();
    const elapsed=now-fx.startedAt-fx.shadowOffsetMs;
    if(elapsed<0){handle=requestAnimationFrame(paint);return;}
    const i=Math.floor(elapsed/timing.end);
-   if(i>=actions.length){ctx.clearRect(0,0,450,800);lens.style.opacity=0;el.dataset.phase='done';return;}
+   if(i>=actions.length){ctx.clearRect(0,0,450,800);lens.style.opacity=0;el.dataset.phase='done';reactions.clear();return;}
    const a=actions[i],t=elapsed-i*timing.end,[from,to]=bounds[i],v=a.variant;
    if(i!==previous){
     if(previous>=0)card.children[previous].hidden=true;
@@ -53,20 +54,31 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
    const phase=t<timing.face?'card':t<timing.contact?'flight':'contact';el.dataset.phase=phase;
    card.style.opacity=String(Math.max(0,Math.min(1,t/125,(timing.face-t)/150)));
    card.style.transform='scale('+(reduced?1:.94+.06*Math.min(1,t/250))+')';
-   if(from&&to)paintShadowAction(ctx,from,to,a,t,lens,reduced);
+   if(from&&to){
+    const authored=namedElemental(a),validHit=a.action==='hit'&&(a.projectileEmitted!==false||a.defenseBlocked||a.actualDamage>0);
+    if(authored&&validHit&&!a.returnInfo&&v.key!=='drone'&&v.key!=='rifle'){
+      const shot={...a,fires:true};ctx.clearRect(0,0,450,800);lens.style.opacity='0';
+      if(t>=timing.launch&&!drawNamedElementalShot(ctx,{shot,profile:{tier:v.tier,flightMs:timing.contact-timing.launch,impactMs:timing.end-timing.contact},from,to,start:0},t-timing.launch,{reduced}))paintShadowAction(ctx,from,to,a,t,lens,reduced);
+    }else{
+      // Retain hidden portal, optical negative lens, docked drone and heal transfer.
+      paintShadowAction(ctx,from,to,a,t,lens,reduced);
+      if(authored&&t>=timing.contact)drawNamedActivation(ctx,a.cardId,to,t-timing.contact,timing.end-timing.contact,{reduced,strong:validHit&&a.actualDamage>0});
+    }
+    if(authored&&validHit&&t>=timing.contact)reactions.hit(combatTargetElement(root,a),a,t-timing.contact,timing.end-timing.contact,reduced);
+   }
    for(const [name,when] of [['charge',130],['fire',timing.launch],['impact',timing.contact]]){
     const tag=i+'-'+name;
     if(t>=when&&!sounds.has(tag)){
      sounds.add(tag);const sample=name==='impact'&&a.action==='heal'?'heal':name==='impact'&&a.action==='hide'?'hide':name;
      const x=name==='impact'?to?.x:from?.x;
-     playSound('ombre_'+v.key+'_'+sample+'_'+v.tier,0,Math.max(-.65,Math.min(.65,((x??225)-225)/380)),name==='charge'?.67:.93);
-     requestWeaponHaptic('shadow-'+v.key,name,v.tier);el.dataset.cue=name;
+     if(namedElemental(a)){const phase=a.action==='heal'?'heal':a.action==='hide'?'activation':name==='impact'?a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact':name;if(a.action==='hit'||name==='fire')playElementalCue(a.cardId,phase,((x??225)-225)/225);}else playSound('ombre_'+v.key+'_'+sample+'_'+v.tier,0,Math.max(-.65,Math.min(.65,((x??225)-225)/380)),name==='charge'?.67:.93);
+     if(!namedElemental(a)||a.action==='hit')requestWeaponHaptic('shadow-'+v.key,name,v.tier);el.dataset.cue=name;
     }
    }
-   handle=requestAnimationFrame(paint);
+   reactions.end();handle=requestAnimationFrame(paint);
   }
   handle=requestAnimationFrame(paint);
-  return ()=>cancelAnimationFrame(handle);
+  return ()=>{cancelAnimationFrame(handle);reactions.clear();cancelElementalAudio();};
  },[fx,actions,original,ply]);
  return <div className="shadow-battle-layer" aria-hidden="true"><div className="shadow-negative-lens" ref={negative}/><canvas ref={ref} width="900" height="1600"/><div ref={spot} className="shadow-card-spot">
   {actions.map((a,i)=><div className="shadow-card-front" key={i} hidden>

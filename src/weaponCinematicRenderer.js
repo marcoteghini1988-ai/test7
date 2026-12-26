@@ -1,3 +1,4 @@
+import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
 import {fulmineVfx,preloadFulmine,drawAuthoredFulmine} from './fulmineAuthoredVfx.js';
 import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
 import {drawAntilight} from './antilightPiercerRenderer.js';
@@ -43,8 +44,8 @@ const prism=['#c4f5ff','#c9b3ff','#f9e5ff','#8cdbff'];
 const rgba=(hex,a)=>{const h=hex.slice(1);return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${clamp01(a)})`;};
 const point=(ctx,p,first)=>first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
 export function prepareCinematicEntry(path,camera){
- const authored=fulmineVfx(path.shot.cardId);if(authored)preloadFulmine(path.shot.cardId);
- const style=cinematicStyle(path.profile)||(authored?{motif:authored,weight:1,version:3}:null);if(!style)return null;
+ const authored=fulmineVfx(path.shot);if(authored)preloadFulmine(path.shot.cardId);const other=namedElemental(path.shot);if(other)preloadElement(path.shot.cardId);
+ const style=cinematicStyle(path.profile)||(authored||other?{motif:authored||other.mode,weight:1,version:3}:null);if(!style)return null;
  if(path.profile.kind!=='alloy-collision'&&!path.shot.fires&&!path.shot.defenseBlocked)return null;
  const a=boardPointToWorld(path.from,camera),b=boardPointToWorld(path.to,camera);
  const axis=b.clone().sub(a).normalize(),side=new Vector3(axis.z,0,-axis.x);
@@ -625,8 +626,17 @@ function impact(floor,air,entry,ms,reduced,contactPose){
  }
  drawHullContact(floor,air,e,ms,contact);
 }
-export function drawCinematicWeapon(floor,air,e,age,{reduced=false,contactPose=null}={}){
+export function drawCinematicWeapon(floor,air,e,age,options={}){
+ const {reduced=false,contactPose=null}=options;
  if(drawAuthoredFulmine(air,e,age,{reduced,contactPose}))return;
+ const named=namedElemental(e.shot);if(named&&e.profile.elementId!=='mineral'){
+  const retain=named.policy?.startsWith('retain-native');
+  if(retain){drawCinematicWeaponLegacy(floor,air,e,age,options);drawNamedElementalShot(air,e,age,{reduced,contactPose,primary:false});return;}
+  if(drawNamedElementalShot(air,e,age,{reduced,contactPose,groupTargets:e.authoredTargets,primary:!e.shot.sharedSweep||e.shot.sweepLead}))return;
+ }
+ return drawCinematicWeaponLegacy(floor,air,e,age,options);
+}
+function drawCinematicWeaponLegacy(floor,air,e,age,{reduced=false,contactPose=null}={}){
  const elapsed=age-e.start,p=e.profile;
  if(isMetalRobotKind(p.kind)){
   const contact=contactPose?weaponHullContactPoint(e.to,contactPose):e.to;
