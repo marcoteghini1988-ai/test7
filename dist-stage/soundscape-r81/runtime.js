@@ -539,6 +539,9 @@ function settings(){
 function sample(){if(!frameVisible()){caseStates=new WeakMap();switchStates=new WeakMap();init=false;tablet=false;bus.release(owner);return}hinge();settings();init=true;if(!enabled())bus.release(owner)}
 function tick(t){if(dead)return;if(t>=next){next=t+16;sample()}raf=requestAnimationFrame(tick)}
 function warm(e){if(e.isTrusted&&enabled()&&frameVisible())bus.warm?.(names)}
+// R90: one tactile confirmation per completed native slider gesture, not each input increment.
+let lastSliderCommit=new WeakMap();
+doc.addEventListener('change',e=>{const n=e.target.closest?.('[data-r90-volume]');if(!n||!e.isTrusted||!visible(n))return;const old=lastSliderCommit.get(n);if(old===n.value)return;lastSliderCommit.set(n,n.value);play('r86-settings-switch',n,.48)},true);
 doc.addEventListener('pointerdown',warm,true);doc.addEventListener('keydown',warm,true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden)sample()});win.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);bus.release(owner)},{once:true});
 win.addEventListener('storage',e=>{if(e.key==='eclissi_muted_sfx'&&!enabled())bus.release(owner)});
