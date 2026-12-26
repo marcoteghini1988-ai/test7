@@ -405,7 +405,7 @@
  }
  function choose(type,id,kbd=false,toggle=false){
    if(app.dataset.scena!=='citta')return;
-   const m=type==='building'?buildings:people, rec=m.get(id);if(!rec)return;
+   const m=type==='building'?buildings:people, rec=m.get(id);if(!rec)return;if(type==="building")window.dispatchEvent(new CustomEvent("eclissi:r92-building",{detail:{id}}));
    if(toggle&&chosen&&chosen.type===type&&chosen.id===id){unchoose(kbd);return;}
    chosen={type,id};lastFocus=rec.node;plate.hidden=false;q('#guida').hidden=true;
    renderPopover();

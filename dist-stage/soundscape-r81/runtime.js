@@ -197,7 +197,7 @@ function crews(){
   }
   // Native arm reach begins at 24, hand settles at the bench near 36. No
   // metallic wrench sound if the hand merely places/checks a component.
-  if(task==='banco'&&old.f<36&&f>=36&&f<44&&f-old.f<=7)play(n,'bench',.31)
+  if(task==='banco'&&old.f<36&&f>=36&&f<44&&f-old.f<=7)play(n,n.matches('.hangar-tecnico-locale')?['r92-hangar-diagnostic','r92-hangar-tool','r92-hangar-check'][Number(n.dataset.posto)||0]||'r92-hangar-check':'bench',n.matches('.hangar-tecnico-locale')?.66:.31)
  }
 }
 function tick(t){if(closed)return;if(t>=next){next=t+28;if(lastActiveNode&&!valid(lastActiveNode)){bus.release(owner);lastActiveNode=null}if(frameVisible()&&enabled()&&!reduce.matches){central();clerk();crews()}else{bus.release(owner);seen=new WeakMap();lastActiveNode=null}}raf=requestAnimationFrame(tick)}
@@ -240,7 +240,7 @@ function mark(node,baseline=false){
  }
  for(const monitor of found('.r8-monitor-device[data-foreground-monitor="true"]')){
   if(monitorSeen.has(monitor))continue;monitorSeen.add(monitor);
-  if(!baseline)play(monitor,'r83-monitor-on',.55)
+  if(!baseline)play(monitor,'r92-monitor-on',.72)
  }
  for(const door of found('.rr-scene.gallery .lift-drawing[data-door]'))doorValues.set(door,Number(door.dataset.door));
  for(const line of found('.r8-monitor-line[data-claimed]'))claimValues.set(line,line.dataset.claimed);
@@ -277,9 +277,9 @@ function action(e){
  if(kind==='case-latch'&&n.matches('.kit37-case'))play(n,'r83-case-latch',.57,true);
  if(kind==='element-tray-open'&&n.matches('.inv87-central'))play(n,'r83-tray-open',.56);
  if(kind==='element-tray-close'&&n.matches('.inv87-central'))play(n,'r83-tray-close',.53,true);
- if(kind==='machine-seat'&&n.matches('.kit40-machine-area'))play(n,'r83-slot-seat',.56);
+ if(kind==='machine-seat'&&n.matches('.kit40-machine-area'))play(n,'r92-machine-seat',.76);
  if(kind==='deck-card'&&n.matches('.kit56-deck'))play(n,'card-feed',.54);
- if(kind==='monitor-off'&&n.matches('.approved-village-home'))play(n,'r83-monitor-off',.46);
+ if(kind==='monitor-off'&&n.matches('.approved-village-home'))play(n,'r92-monitor-off',.65);
 }
 mark(doc.documentElement,true);
 const observer=new MutationObserver(mutate);
@@ -435,7 +435,7 @@ const profiles={home:'glass',fulmine:'steel',luce:'bronze',acqua:'bronze',ombra:
 const stats={cues:{},skipped:0};let dead=false,raf=0,next=0,lastNative=-1e9,press=null,pending=new Set();
 function frameVisible(){try{if(dead||doc.hidden||muted())return false;let w=win;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),s=w.parent.getComputedStyle(f);if(!b.width||!b.height||s.visibility==='hidden'||s.display==='none')return false;w=w.parent}return !w.document.hidden}catch{return false}}
 function visible(n){if(!frameVisible()||!n||!n.isConnected||n.closest('[hidden],[inert],dialog:not([open])'))return false;const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight&&s.visibility!=='hidden'&&s.display!=='none'}
-function sound(n,name,power,rootAction=false){const valid=()=>rootAction?frameVisible():visible(n);if(!valid()){stats.skipped++;return false;}let owner=owners.get(n);if(!owner){owner={};owners.set(n,owner);}active.add(n);stats.cues[name]=(stats.cues[name]||0)+1;bus.play(owner,'r85-action-'+name,valid,power);return true;}
+function sound(n,name,power,rootAction=false){const valid=()=>rootAction?frameVisible():visible(n);if(!valid()){stats.skipped++;return false;}let owner=owners.get(n);if(!owner){owner={};owners.set(n,owner);}active.add(n);stats.cues[name]=(stats.cues[name]||0)+1;bus.play(owner,name==='button'?'r92-ui-button':'r85-action-'+name,valid,name==='button'?Math.max(.66,power):power);return true;}
 function clear(){for(const n of active)bus.release(owners.get(n));active.clear();for(const t of pending)clearTimeout(t);pending.clear();}
 function warm(){if(frameVisible()&&bus.warm){bus.warm(['r85-action-button','r85-action-transit-stone','r85-action-transit-metal','r85-action-step-stone','r85-action-step-metal',...Object.values(profiles).flatMap(m=>['r85-action-gate-'+m+'-open','r85-action-gate-'+m+'-close'])])}}
 function theme(city){return profiles[city]||'steel'}
@@ -469,13 +469,13 @@ function approach(){for(const n of doc.querySelectorAll('canvas[data-arena-appro
  }}
 // Real, enabled interface controls only. Never a touch on an image, swipe,
 // wheel, camera, selected card, or transparent physical object hit region.
-const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside,.r76-settings-overlay';
-const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close],.inv87-grip';
+const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside,.r76-settings-overlay,.approved-village-home,.helios-thread,.official-embedded main';
+const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close],.inv87-grip,[data-edificio-home],button:has(>img[data-plot]),.edificio[data-edificio],.kit40-arrow,[data-stall],.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle]';
 function control(target){if(!target?.closest)return null;const n=target.closest('button,input[type="button"],input[type="submit"],[role="button"]');if(!n||!n.closest(scope)||n.matches(physical)||n.disabled||n.getAttribute('aria-disabled')==='true'||n.closest('[aria-disabled="true"]')||!visible(n)||getComputedStyle(n).pointerEvents==='none')return null;
  const text=(n.innerText||n.textContent||'').trim(),label=(n.getAttribute('aria-label')||n.title||'').trim();
  // Standard buttons and actual named UI controls. An aria-only hotspot on
  // an illustration must not become a generic click machine.
- if(n.matches('.jade-key,.eclissi-room-return,.bay-arrow,.arena-actions button,.tf-exit,.fa-exit,.fd-exit,.lsc-exit,.tf-plus,.tf-minus,.tf-back-sight,.cgc-exit,.cgc-upgrade,.arena-info,.arena-action')||text.length>0&&text.length<140)return n;
+ if(n.matches('.jade-key,.eclissi-room-return,.bay-arrow,.arena-actions button,.tf-exit,.fa-exit,.fd-exit,.lsc-exit,.tf-plus,.tf-minus,.tf-back-sight,.cgc-exit,.cgc-upgrade,.arena-info,.arena-action')||text.length>0&&text.length<140||label.length>0&&label.length<140&&n.closest('.approved-village-home,.helios-thread,.official-embedded main,.market-room,.machine-bay,.crypt-lab,.kit37-overlay'))return n;
  return null;
 }
 function down(e){if(!e.isTrusted||!e.isPrimary||e.button!==0)return;warm();const c=control(e.target);press=c?{n:c,id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),drag:false,cancel:false}:null;}
@@ -488,7 +488,7 @@ function click(e){const n=control(e.target);if(!n||e.button!==0)return;const now
  // replacement calls nativeClick synchronously; wait one tick to avoid double.
  const id=setTimeout(()=>{pending.delete(id);if(lastNative>=now-2&&lastNative-now<130)return;if(!frameVisible()||e.defaultPrevented)return;sound(doc.documentElement,'button',.48,true)},12);pending.add(id);
 }
-function nativeClick(){lastNative=performance.now();return sound(doc.documentElement,'button',.48,true);}
+function nativeClick(){lastNative=performance.now();if(window.__eclissiR92?.suppressNativeClick())return true;return sound(doc.documentElement,'button',.48,true);}
 function keyboard(e){if(e.isTrusted&&['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){press=null;warm();}}
 function tick(t){if(dead)return;if(t>=next){next=t+28;for(const n of [...active])if(n!==doc.documentElement&&!visible(n)||!frameVisible()){bus.release(owners.get(n));active.delete(n);}if(frameVisible())approach();else clear();}raf=requestAnimationFrame(tick)}
 doc.addEventListener('pointerdown',down,true);doc.addEventListener('pointermove',move,true);doc.addEventListener('pointerup',end,true);doc.addEventListener('pointercancel',end,true);doc.addEventListener('click',click,true);doc.addEventListener('keydown',keyboard,true);
@@ -507,7 +507,7 @@ function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'
 function visible(n){if(!frameVisible()||!n||!n.isConnected||n.closest('[hidden],[inert]'))return false;const b=n.getBoundingClientRect(),s=getComputedStyle(n);return b.width>0&&b.height>0&&b.right>0&&b.bottom>0&&b.left<innerWidth&&b.top<innerHeight&&s.visibility!=='hidden'&&s.display!=='none'}
 function play(name,n=null,volume=.58){const valid=()=>frameVisible()&&enabled()&&(!n||visible(n));if(!valid())return;stats[name]=(stats[name]||0)+1;bus.play(owner,name,valid,volume)}
 function hinge(){
- for(const n of doc.querySelectorAll('.kit37-case[data-inv76-angle],.kit37-case[data-kit71-angle]')){
+ for(const n of doc.querySelectorAll('.kit37-case[data-inv76-angle]')){
   if(!visible(n)){caseStates.delete(n);continue}
   const angle=Number(n.dataset.inv76Angle??n.dataset.kit71Angle),shell=n.closest('.kit37-overlay');
   if(!Number.isFinite(angle)||!shell)continue;
@@ -586,3 +586,27 @@ timer=setInterval(refresh,180);refresh();
 window.__eclissiR86WeatherAudio=Object.freeze({snapshot:()=>({city:slug,phase,active,enabled:sfx(),cues:stats.cues,loops:stats.loops})});
 })();
 
+
+;(()=>{'use strict';if(window.__eclissiR92)return;
+const w=window,d=document,host=(()=>{try{void w.top.document;return w.top}catch{return w}})(),bus=host.__eclissiR81Bus;if(!bus)return;
+const names=['home-outdoors','building','ui-button','monitor-on','monitor-off','hangar-diagnostic','hangar-tool','hangar-check','shop-decks','shop-packs','shop-singles','shop-swap','shop-move','assetto-open','assetto-close','machine-scroll','machine-seat','crypt-approach'].map(n=>'r92-'+n);
+const amb={},voice={},ledger=new WeakMap(),cues={};let dead=false,raf=0,next=0,lastSpecial=-1e9,ambient=false;
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function visible(n){if(!n||!n.isConnected||n.closest('[hidden],[inert],[aria-hidden="true"]'))return false;const b=n.getBoundingClientRect(),s=n.ownerDocument.defaultView.getComputedStyle(n);return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'}
+function frame(){try{if(dead||d.hidden)return false;let x=w;while(x!==host){if(!visible(x.frameElement))return false;x=x.parent}return !host.document.hidden}catch{return false}}
+function exterior(){if(!frame())return false;try{const hd=host.document;if([...hd.querySelectorAll('.market-room,.machine-bay,.crypt-lab,.arena-view,.rr-scene.gallery,.kit37-overlay,.r76-settings-overlay,.inv53-overlay')].some(visible))return false;if(/\/helios-home\.html$/.test(location.pathname))return !visible(d.querySelector('main.interior'));return w===host&&visible(d.querySelector('.approved-village-home'))&&![...d.querySelectorAll('iframe[src*="helios-home.html"]')].some(visible)}catch{return false}}
+function play(n,p=.74){if(!enabled()||!frame())return;cues[n]=(cues[n]||0)+1;bus.play(voice,'r92-'+n,()=>frame()&&enabled(),p)}
+function warm(e){if(!e.isTrusted)return;bus.ensure();bus.warm(names)}
+function special(e){if(e.target?.closest?.('[data-edificio-home],.edificio[data-edificio],button:has(>img[data-plot]),[data-stall],.kit40-arrow,.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle]'))lastSpecial=performance.now()}
+function building(e){if(e.detail?.id&&e.detail.id!=='challenges')play('building',.76)}
+function action(e){const k=e.detail?.kind;if(['assetto-open','assetto-close','crypt-approach'].includes(k))play(k,.82)}
+const pages=new Set(['decks','packs','singles','swap']);
+function observe(n,field,value,changed){if(!visible(n)){ledger.delete(n);return}let old=ledger.get(n);if(!old){old={};ledger.set(n,old)}if(Object.hasOwn(old,field)&&old[field]!==value)changed(old[field],value);old[field]=value}
+function scan(t){if(dead)return;if(t>=next){next=t+28;ambient=exterior()&&enabled();if(ambient)bus.loop(amb,'r92-home-outdoors',()=>exterior()&&enabled());else bus.release(amb);
+if(frame()){for(const n of d.querySelectorAll('.market-room')){const page=n.dataset.page||'',stop=n.querySelector('.market-walk')?.dataset.stop||'';observe(n,'shop',page+'|'+stop,(a,b)=>{const [ap,as]=a.split('|'),[bp,bs]=b.split('|');if(pages.has(bp)&&ap!==bp)play('shop-'+bp);else if(pages.has(bs)&&as!==bs&&!bp)play('shop-move',.64)})}
+for(const n of d.querySelectorAll('.kit40-machine-area')){const label=n.querySelector('.kit40-machine-picture[aria-label]')?.getAttribute('aria-label')||'';observe(n,'machine',label,(a,b)=>{if(a&&b&&a!==b)play('machine-scroll',.68)})}
+}}
+raf=requestAnimationFrame(scan)}
+d.addEventListener('pointerdown',warm,true);d.addEventListener('keydown',warm,true);d.addEventListener('pointerdown',special,true);d.addEventListener('click',special,true);d.addEventListener('keydown',special,true);w.addEventListener('eclissi:r92-building',building);d.addEventListener('eclissi:r92-action',action);w.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);bus.release(amb);bus.release(voice)},{once:true});
+w.__eclissiR92=Object.freeze({suppressNativeClick:()=>performance.now()-lastSpecial<180,snapshot:()=>({cues:{...cues},ambient,enabled:enabled()})});raf=requestAnimationFrame(scan)
+})();

@@ -143,5 +143,5 @@ function nota(id,restauro=false){
  }
 }
 app.addEventListener('fulmine:meteo',e=>tuono(e.detail.variante));
-app.addEventListener('fulmine:edificio',e=>nota(e.detail.edificio,e.detail.restauro));
+app.addEventListener('fulmine:edificio',e=>{if(e.detail.restauro)nota(e.detail.edificio,true)});
 })();
