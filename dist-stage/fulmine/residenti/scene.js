@@ -120,122 +120,264 @@ function setUp(host,doc,conf){
  reduceMotion.addEventListener('change',syncRaster);doc.addEventListener('visibilitychange',syncRaster);
  return ()=>{removed=true;observer.disconnect();contact?.clean();reduceMotion.removeEventListener('change',syncRaster);doc.removeEventListener('visibilitychange',syncRaster);wrap.remove();};
 }
+/* R68: Voltera power plant, two physical civilian workers, no economy changes. */
 const centralPeople=[
- ['centrale','crediti','mira','Mira Valli','preme il comando di diagnosi del contatore',
- 'Premo il comando di diagnosi: le due spie confermano che il contatore dei Crediti risponde. Sono i crediti che spendi allo Shop.',
- .72,.775,.135,.117,0],
- ['centrale-energia','risorsa','ennio','Ennio Serra','innesta la sonda nella presa di taratura',
- 'Inserisco la sonda nella presa di taratura. Vedi la corrente rispondere nel condotto? È così che controllo quanta Energia entra nelle celle.',
- .705,.778,.138,.115,.008]
+ ['centrale','crediti','mira','Mira Valli','Controllo e preparo i depositi dei Crediti Fulmine: porto gli attrezzi con il carrello e verifico anche i condotti sul pianerottolo.'],
+ ['centrale-energia','risorsa','ennio','Ennio Serra','Controllo le celle di Energia Fulmine e il macchinario che le alimenta; quando aggiungi una cella nuova mi occupo del montaggio.']
 ];
 let centralDialog;
 const centralActors=new Map();
+const cf68Asset=name=>abs('arte/cf68/'+name+'.webp');
+const cf68Placements={
+ crediti:[[.199,.715,.149,.182],[.402,.715,.149,.182],[.602,.715,.149,.182],[.806,.715,.149,.182]],
+ risorsa:[[.183,.622,.132,.170],[.395,.622,.132,.170],[.609,.622,.132,.170],[.823,.622,.132,.170]]
+};
 function makeCentraleResident(dialog,pane,conf){
- const [id,room,key,name,work,line,x,y,h,stride,slope]=conf;
- const doc=pane.ownerDocument;
- const actor=el(doc,'div','vt-centrale-persona');
- actor.dataset.station=room;actor.dataset.state='pronto';
- for(const [css,value] of [['x',x],['y',y],['h',h],['start',stride],['slope',slope]])
-  actor.style.setProperty('--tech-'+css,(100*value)+'%');
- const root=el(doc,'button','vt-resident-sprite');root.type='button';
- root.title=name;root.setAttribute('aria-label',name+', '+work);root.setAttribute('aria-expanded','false');
- const pose=(file,cls)=>{
-  const img=el(doc,'img',cls);img.src=abs('arte/'+key+'-'+file+'.webp');img.alt='';img.draggable=false;return img;
- };
- // Coordinates use the actual copper divider and front edge of the energy
- // rack. Sprite offsets are measured on the artwork so the finger and
- // probe meet the fixed sockets even when the aspect ratio changes.
- const contact=key==='mira'
-  ? {x:.680,y:.663,tipX:50,tipY:153,station:[.050,.019],read:[.541,.7357,.1035,.0208],confirm:[.5254,.5117,.1445,.0234]}
-  : {x:.615,y:.691,tipX:37,tipY:128,station:[.032,.024],read:[.57227,.47265,.0371,.09245],confirm:[.610,.681,.010,.018]};
- actor.dataset.contact='vero';
- const station=pose('stazione','vt-centrale-socket');
- station.style.cssText=`--sx:${contact.x*100}%;--sy:${contact.y*100}%;--sw:${contact.station[0]*100}%;--sh:${contact.station[1]*100}%`;
- const light=(file,cls,coords)=>{
-  const image=pose(file,'vt-centrale-lettura '+cls);
-  for(const [i,name] of ['left','top','width','height'].entries())image.style[name]=coords[i]*100+'%';
-  return image;
- };
- const live=light('lettura','vt-centrale-segnale',contact.read);
- const reply=light('conferma','vt-centrale-riscontro',contact.confirm);
- actor.append(station,live,reply);
- const transfer=()=>{
-  const H=pane.clientHeight,W=pane.clientWidth;
-  if(!W||!H)return;
-  actor.style.setProperty('--tech-x',(contact.x*W+(246-contact.tipX)*h*H/492)+'px');
-  actor.style.setProperty('--tech-y',(contact.y*H+(492-contact.tipY)*h*H/492)+'px');
- };
- const fitting=new doc.defaultView.ResizeObserver(transfer);
- fitting.observe(pane);
- actor.dataset.contactX=String(contact.tipX);
- actor.dataset.contactY=String(contact.tipY);
- const workPose=pose('contatto','vt-resident-b vt-centrale-pressione vt-ct-4');
- const quietPose=pose('rig-0','vt-resident-a vt-centrale-pressione vt-ct-0');
- const between=[1,2,3].map(n=>pose('rig-'+n,'vt-centrale-pressione vt-ct-intermedia vt-ct-'+n));
- const figures=[quietPose,workPose,...between];
- for(let i=1;i<=3;i++)figures.push(pose('passo-'+i,'vt-centrale-step vt-centrale-step-'+i));
- root.append(...figures);actor.append(root);pane.append(actor);transfer();
- const bubble=el(doc,'section','vt-resident-layer vt-centrale-dialogue');
- bubble.hidden=true;bubble.dataset.crew=id;bubble.setAttribute('aria-label','Dialogo con '+name);
- const sheet=el(doc,'div','vt-resident-speech'),copy=el(doc,'div','vt-resident-copy');
- const quote=el(doc,'p','',line);quote.setAttribute('aria-live','polite');
- const done=el(doc,'button','vt-resident-next jade-key','Continua');done.type='button';
- copy.append(el(doc,'h3','',name),quote,done);sheet.append(pose('lavoro-b','vt-resident-portrait'),copy);
- bubble.append(sheet);dialog.append(bubble);
- const reduced={matches:true};
- let active=false,arrived=false,speaking=false,started=false,timer=0,dead=false,count=0,round=0;
- function stopRound(){
-  clearTimeout(round);round=0;delete actor.dataset.giro;
-  if(arrived)actor.dataset.state='lavoro';
+ const [id,room,key,name,line]=conf,doc=pane.ownerDocument,win=doc.defaultView,isCredits=room==='crediti';
+ const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
+ const actor=el(doc,'div','cf68-worker-layer');
+ actor.dataset.zone='floor';actor.hidden=true;
+ pane.dataset.cf68='1';
+ const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
+ button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
+ const imgURLs=Array.from({length:9},(_,i)=>cf68Asset(key+'-'+i));
+ const sprites=imgURLs.map(src=>{const im=el(doc,'img','cf68-worker-frame');im.src=src;im.alt='';im.draggable=false;im.hidden=true;return im;});
+ button.append(...sprites);actor.append(shadow,button);pane.insertBefore(actor,pane.querySelector('.fc-prop')||null);
+ // Each of the original painted props remains the real production module.
+ // The lower section of the *next* module is visible only while its native
+ // construction timer is running; it has no state/economy of its own.
+ const partial=el(doc,'div','cf68-partial');
+ const partialImg=el(doc,'img','');partialImg.src=new URL('../centrale/modulo-'+room+'.webp',base).href;
+ partialImg.alt='';partialImg.draggable=false;partial.append(partialImg);pane.append(partial);partial.hidden=true;
+ const cartLayer=isCredits?el(doc,'div','cf68-cart-layer'):null;
+ let cartImg,cartShadow;
+ if(cartLayer){
+  cartImg=el(doc,'img','cf68-cart');cartImg.src=cf68Asset('cart');cartImg.alt='';cartImg.draggable=false;
+  cartShadow=el(doc,'span','cf68-cart-shadow');cartLayer.append(cartShadow,cartImg);cartLayer.hidden=true;pane.append(cartLayer);
  }
- function scheduleRound(){
-  stopRound();
-  if(!active||!arrived||speaking||reduced.matches||dead)return;
-  round=setTimeout(()=>{
-   if(dead||!active||speaking||doc.hidden){scheduleRound();return;}
-   actor.dataset.giro='andata';actor.dataset.state='cammino';
-   round=setTimeout(()=>{
-    actor.dataset.giro='lettura';actor.dataset.state='pronto';
-    round=setTimeout(()=>{
-     actor.dataset.giro='ritorno';actor.dataset.state='cammino';
-     round=setTimeout(scheduleRound,1670);
-    },1480);
-   },1670);
-  },key==='ennio'?6800:8200);
+ // The painted metal rail remains in front of the smaller upper-floor worker.
+ // Both rail strips use the original background at the native plate geometry.
+ if(isCredits){
+  for(const name of ['top','middle','foot']){
+   const rail=el(doc,'div','cf68-rail cf68-rail-'+name);rail.setAttribute('aria-hidden','true');pane.append(rail);
+  }
+ }
+ const bubble=el(doc,'section','vt-resident-layer vt-centrale-dialogue');bubble.hidden=true;bubble.dataset.crew=id;bubble.setAttribute('aria-label','Dialogo con '+name);
+ const sheet=el(doc,'div','vt-resident-speech'),copy=el(doc,'div','vt-resident-copy'),quote=el(doc,'p','',line),done=el(doc,'button','vt-resident-next jade-key','Continua');
+ const portrait=el(doc,'img','vt-resident-portrait');portrait.src=cf68Asset(key+'-portrait');portrait.alt='';
+ quote.setAttribute('aria-live','polite');done.type='button';copy.append(el(doc,'h3','',name),quote,done);sheet.append(portrait,copy);bubble.append(sheet);dialog.append(bubble);
+
+ const px=(x,y,h,zone='floor',dir=-1,visible=true)=>({x,y,h,zone,dir,visible});
+ const primary=()=>{
+  // Always maintain an installed deposit; never mime work into an empty slot.
+  const level=Math.min(3,Math.max(0,Number(pane.dataset.miglioramento)||0));
+  const x=cf68Placements[room][level][0];
+  return isCredits?px(Math.min(.930,x+.096),.758,.148):px(Math.min(.923,x+.095),.676,.140);
+ };
+ let main=primary(),p={...main},cart={x:.626,y:.790,h:.082,dir:-1},route=[],segment=null,active=false,speaking=false,started=false,ready=false,dead=false,raf=0,previous=0,mode='deposito',lastPose=-1,lastFlip=0,build=null,workAge=0,wasReduced=false,gaitAge=0,lastGait='',lastGaitDir=0;
+ const images=sprites;
+ function displayPose(frame,dir){
+  if(frame!==lastPose){if(lastPose>=0)sprites[lastPose].hidden=true;sprites[frame].hidden=false;button.dataset.frame=String(frame);lastPose=frame;}
+  if(dir!==lastFlip){button.style.setProperty('--cf68-flip',dir===1?'-1':'1');lastFlip=dir;}
+ }
+ const at=(node,loc)=>{
+  node.style.setProperty('--cf68-x',loc.x*100+'%');node.style.setProperty('--cf68-y',loc.y*100+'%');
+  node.style.setProperty('--cf68-h',loc.h*100+'%');
+ };
+ function paint(frame,kind){
+  const show=p.visible&&active;
+  actor.hidden=!show;actor.dataset.zone=p.zone;actor.dataset.action=kind;
+  actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';
+  if(show){at(actor,p);displayPose(frame,p.dir);}
+  button.tabIndex=show?0:-1;
+  if(cartLayer){
+   if(kind==='push'){
+    // Sprite sheet poses have hands extended at waist height. Cart width,
+    // height and horizontal anchor put its actual painted handle at the hands.
+    cart={x:p.x+p.dir*.141,y:p.y,h:p.h*.55,dir:p.dir};
+   }
+   at(cartLayer,cart);cartLayer.style.setProperty('--cf68-cart-flip',cart.dir===1?'-1':'1');
+   cartLayer.hidden=!active;cartLayer.style.zIndex=kind==='push'?'4':'5';
+  }
+  pane.dataset.cf68Mode=mode;pane.dataset.cf68Zone=p.zone;pane.dataset.cf68Action=kind;
+  pane.dataset.cf68X=p.x.toFixed(3);pane.dataset.cf68Y=p.y.toFixed(3);
+ }
+ // The native .fc-pane attributes are the only authoritative construction
+ // state. While its completion art is visible, retain the same work target.
+ function buildTarget(){
+  const level=Number(pane.dataset.miglioramento)||0;
+  if(pane.hasAttribute('data-in-lavorazione'))return Math.min(3,level+1);
+  if(pane.hasAttribute('data-caricamento'))return Math.min(3,level);
+  return null;
+ }
+ function syncPartial(target){
+  if(target===null||!pane.hasAttribute('data-in-lavorazione')){partial.hidden=true;return;}
+  if(!cf68Placements[room][target]){partial.hidden=true;return;}
+  const [x,y,w,h]=cf68Placements[room][target];
+  for(const [k,v] of [['x',x],['y',y],['w',w],['h',h]])partial.style.setProperty('--cf68-'+k,100*v+'%');
+  partial.hidden=false;
+ }
+ const seg=(to,duration,kind='walk')=>({to,duration,kind});
+ const hold=(duration,kind='work')=>({to:null,duration,kind});
+ const hideAt=to=>({snap:to,duration:1,kind:'transit'});
+ const tr=(...items)=>items;
+ const moveTo=(target,speed=0.135)=>{
+  let from={...p},out=[];
+  // Walking is always on the ground shown in the drawing; vertical transfer
+  // is outside the viewport. The worker never climbs empty space.
+  if(from.zone==='upper'){
+   const right=from.x>=.5,edge=right?.81:.19;
+   out.push(seg(px(edge,.474,.074,'upper',right?1:-1),Math.max(800,Math.abs(from.x-edge)*6500)));
+   out.push(hideAt(px(right?1.14:-.14,.783,.148,'floor',right?-1:1,false)),hold(1700,'transit'));
+   out.push(hideAt(px(right?1.14:-.14,.783,.148,'floor',right?-1:1,true)));from=px(right?1.14:-.14,.783,.148,'floor',right?-1:1);
+  }else if(!from.visible){
+   const right=from.x>=.5;
+   from=isCredits?px(right?1.14:-.14,.783,.148,'floor',right?-1:1):px(right?.95:.05,.665,.140,'floor',right?-1:1);
+   out.push(hideAt({...from,visible:false}),hold(600,'transit'),hideAt(from));
+  }else if(from.zone==='rear'&&!isCredits){
+   // Energy room: on the right service aisle, behind its deposits.
+   out.push(seg(px(.935,.587,.116,'rear',1),1200),seg(px(.945,.667,.140,'floor',-1),1500));
+   from=px(.945,.667,.140,'floor',-1);
+  }
+  let dir=target.x>=from.x?1:-1;
+  const walkY=isCredits?.783:.690;
+  const lane=px(from.x,walkY,from.h,'floor',dir);
+  if(Math.abs(from.y-walkY)>.013)out.push(seg(lane,Math.max(380,Math.abs(from.y-walkY)*6200)));
+  const endpoint=px(target.x,walkY,target.h,'floor',dir);
+  if(Math.abs(from.x-target.x)>.015)out.push(seg(endpoint,Math.max(550,Math.abs(from.x-target.x)/speed*1000)));
+  out.push(seg({...target,dir},Math.max(350,Math.abs(walkY-target.y)*6400)));
+  out.push({snap:{...target},duration:180,kind:'idle'});
+  return out;
+ };
+ const normalCredit=()=>{
+  // Cart stays parked on the ground at the front of the third bay while
+  // Mira checks the machinery elsewhere; her passage behind the upper rail
+  // is a physically separate visible corridor.
+  return [
+   ...moveTo(main),hold(3600,'work'),hold(900,'tool'),
+   seg(px(main.x,.789,.148,'floor',1),500),
+   seg(px(.774,.789,.148,'floor',main.x<=.774?1:-1),Math.max(700,Math.abs(main.x-.774)/.135*1000)),
+   {snap:px(.774,.789,.148,'floor',-1),duration:180,kind:'idle'},hold(900,'work'),
+   seg(px(1.15,.783,.148,'floor',1),3000),
+   hideAt(px(1.15,.783,.148,'floor',1,false)),hold(1800,'transit'),
+   hideAt(px(.81,.474,.074,'upper',-1,false)),hold(500,'transit'),
+   hideAt(px(.81,.474,.074,'upper',-1,true)),
+   seg(px(.19,.474,.074,'upper',-1),5900),
+   hideAt(px(.19,.474,.074,'upper',-1,false)),hold(2600,'transit'),
+   hideAt(px(-.15,.783,.148,'floor',1,true)),
+   seg(px(.304,.783,.148,'floor',1),4000),seg(px(.304,.757,.148,'floor',-1),650),
+   hold(2800,'work'),hold(1000,'tool'),
+   seg(px(.304,.785,.148,'floor',1),550),seg(px(main.x,.785,.148,'floor',main.x>=.304?1:-1),Math.max(500,Math.abs(main.x-.304)/.135*1000)),
+   seg(main,650),{snap:main,duration:150,kind:'idle'}
+  ];
+ };
+ const normalEnergy=()=>[
+  ...moveTo(main),hold(3200,'work'),hold(1800,'kneel'),
+  seg(px(main.x,.691,.140,'floor',1),500),seg(px(.925,.690,.140,'floor',1),Math.max(800,Math.abs(main.x-.925)/.135*1000)),
+  seg(px(.943,.652,.132,'floor',1),750),seg(px(.933,.583,.115,'rear',-1),1180),
+  seg(px(.874,.547,.105,'rear',-1),1350),hold(2500,'tool'),hold(1300,'work'),
+  seg(px(.933,.583,.115,'rear',1),1300),seg(px(.945,.667,.138,'floor',-1),1500),
+  seg(px(main.x,.690,.140,'floor',-1),Math.max(850,Math.abs(main.x-.945)/.135*1000)),seg(main,620),hold(700,'idle')
+ ];
+ function installRoute(steps,nextMode){route=steps;segment=null;previous=0;mode=nextMode;workAge=0;}
+ function beginRoutine(){
+  build=null;main=primary();delete pane.dataset.cf68BuildSlot;
+  installRoute(isCredits?normalCredit():normalEnergy(),'deposito');
+ }
+ function construct(slot){
+  build=slot;pane.dataset.cf68BuildSlot=String(slot);
+  const x=cf68Placements[room][slot][0];
+  const target=isCredits?px(Math.min(.930,x+.096),.758,.148,'floor',-1):px(Math.min(.923,x+.095),.676,.140,'floor',-1);
+  installRoute([...moveTo(target,.19),hold(9999999,isCredits?'tool':'kneel')],'costruzione');
+ }
+ function setupEntry(){
+  main=primary();
+  if(isCredits&&modeSeen(id)){
+   p=px(1.15,.790,.148,'floor',-1);
+   cart={x:1.009,y:.790,h:.0814,dir:-1};
+   installRoute([seg(px(.767,.790,.148,'floor',-1),3200,'push'),hold(450,'idle'),seg(px(main.x,.790,.148,'floor',main.x>=.767?1:-1),Math.max(680,Math.abs(main.x-.767)/.135*1000)),seg(main,550),hold(1000,'work')],'carrello');
+  }else if(isCredits){
+   p=px(.880,.790,.148,'floor',-1);
+   cart={x:.739,y:.790,h:.0814,dir:-1};
+   installRoute([seg(px(.767,.790,.148,'floor',-1),1150,'push'),hold(450,'idle'),seg(main,760),hold(1000,'work')],'carrello');
+   setSpeech(true);
+  }else{
+   p={...main};beginRoutine();
+   if(!modeSeen(id))setSpeech(true);
+  }
+ }
+ const ease=t=>t; // gait speed is constant; no jerky accelerations mid-step
+ function startNext(){
+  if(!route.length){
+   if(build!==null){route=[hold(9999999,isCredits?'tool':'kneel')];}
+   else{beginRoutine();}
+  }
+  const n=route.shift();if(n.snap)p={...n.snap};
+  segment={...n,from:{...p},to:n.to?{...n.to}:{...p},age:0};
+ }
+ function frameFor(kind,age){
+  if(kind==='walk')return [3,4,5,4][Math.floor(age/150)%4];
+  if(kind==='push')return [6,7,8,7][Math.floor(age/155)%4];
+  if(kind==='kneel')return [6,7,8,7][Math.floor(age/530)%4];
+  if(kind==='tool')return isCredits?[2,1,2,2][Math.floor(age/800)%4]:[2,1,2,2][Math.floor(age/850)%4];
+  if(kind==='work')return [1,2,1,0][Math.floor(age/900)%4];
+  return 0;
+ }
+ function tick(ts){
+  raf=0;if(dead||!active||!ready)return;
+  const target=buildTarget();syncPartial(target);
+  if(target!==build){if(target===null)beginRoutine();else construct(target);}
+  const dt=previous?Math.min(80,Math.max(0,ts-previous)):0;previous=ts;
+  if(doc.hidden||speaking){
+   paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);return;
+  }
+  if(reduced.matches){
+   const x=target===null?main.x:Math.min(isCredits?.93:.923,cf68Placements[room][target][0]+.095);
+   p=px(x,isCredits?.758:.676,isCredits?.148:.140);
+   wasReduced=true;paint(target===null?1:isCredits?2:6,target===null?'work':'tool');
+   raf=win.requestAnimationFrame(tick);return;
+  }
+  if(wasReduced){wasReduced=false;if(target===null)beginRoutine();else construct(target);}
+  if(!segment)startNext();
+  if(segment){
+   segment.age+=dt;workAge+=dt;
+   const t=Math.min(1,segment.age/segment.duration),f=ease(t),a=segment.from,b=segment.to;
+   p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*f,zone:t<.55?a.zone:b.zone,
+      dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
+   const kind=segment.kind;
+   // Work and tool animation remains attached to one contact position.
+   if(kind==='walk'||kind==='push'){
+    if(lastGait!==kind||lastGaitDir!==p.dir)gaitAge=0;
+    gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
+    paint(frameFor(kind,gaitAge),kind);
+   }else{lastGait='';paint(frameFor(kind,segment.age),kind);}
+   if(t>=1){p={...b};segment=null;}
+  }
+  raf=win.requestAnimationFrame(tick);
  }
  function setSpeech(on){
   speaking=on;bubble.hidden=!active||!on;
-  actor.dataset.speaking=String(on);root.setAttribute('aria-expanded',String(on));
-  if(on)stopRound();else scheduleRound();
+  button.setAttribute('aria-expanded',String(on));
+  if(on){displayPose(0,p.dir);previous=0;}
+  else previous=0;
  }
- function finish(){
-  clearTimeout(timer);
-  if(dead)return;
-  actor.dataset.state='lavoro';arrived=true;
-  if(active&&!modeSeen(id))setSpeech(true);else scheduleRound();
- }
- root.onclick=()=>{
-  if(!active)return;
-  if(!arrived){finish();setSpeech(true);return;}
-  if(speaking)markSeen(id);setSpeech(!speaking);
- };
- done.onclick=()=>{markSeen(id);setSpeech(false);root.focus({preventScroll:true});};
- const update=(on)=>{
+ button.addEventListener('click',()=>{if(!active||!p.visible)return;if(speaking)markSeen(id);setSpeech(!speaking);});
+ done.addEventListener('click',()=>{markSeen(id);setSpeech(false);button.focus({preventScroll:true});});
+ function update(on){
   if(dead||active===on)return;
-  active=on;
-  if(!on){++count;clearTimeout(timer);stopRound();bubble.hidden=true;return;}
-  if(arrived){setSpeech(speaking);return;}
-  if(reduced.matches){finish();return;}
-  if(started){finish();return;}
-  // Take a few physical steps in this scene alone, after all frames decode.
-  const ticket=++count;
-  Promise.all([...figures,station,live,reply].map(img=>img.decode())).then(()=>{
-   if(dead||!active||ticket!==count)return;
-   started=true;actor.dataset.state='cammino';
-   timer=setTimeout(finish,1670);
-  }).catch(()=>{if(!dead&&ticket===count)finish();});
- };
- return {update,dispose(){dead=true;clearTimeout(timer);stopRound();fitting.disconnect();actor.remove();bubble.remove();}};
+  active=on;previous=0;
+  if(!active){win.cancelAnimationFrame(raf);raf=0;actor.hidden=true;if(cartLayer)cartLayer.hidden=true;bubble.hidden=true;return;}
+  if(speaking)bubble.hidden=false;
+  if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
+ }
+ Promise.all(images.map(im=>im.decode())).then(()=>{
+  if(dead)return;ready=true;
+  if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
+ }).catch(()=>{
+  // Preserve the resident and native controls if an image fails to decode.
+  if(dead)return;ready=true;started=true;p={...main};beginRoutine();paint(0,'idle');if(active)raf=win.requestAnimationFrame(tick);
+ });
+ return {update,dispose(){dead=true;win.cancelAnimationFrame(raf);bubble.remove();actor.remove();cartLayer?.remove();partial.remove();for(const n of pane.querySelectorAll('.cf68-rail'))n.remove();delete pane.dataset.cf68;}};
 }
 function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');
@@ -248,6 +390,8 @@ function syncCentraleResidents(){
   centralActors.get(id).update(pane.getAttribute('aria-hidden')==='false');
  }
 }
+
+
 
 function sync(){
  syncCentraleResidents();

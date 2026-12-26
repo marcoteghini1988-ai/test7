@@ -214,3 +214,59 @@ body>.vt-resident-layer{position:fixed;z-index:330}
 .vt-centrale-persona .vt-ct-0{opacity:1!important}
 .vt-centrale-persona :is(.vt-ct-intermedia,.vt-ct-4,.vt-centrale-step){opacity:0!important}
 
+
+
+/* R68 Central Fulmine: painted actors move in the native 2:3 room plate.
+   Scoped to these two rooms; other resident behavior is unchanged. */
+.fc-pane[data-cf68] .fc-control{z-index:9}
+.cf68-worker-layer,.cf68-cart-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fc-room .cf68-worker{
+ position:absolute;display:block;left:var(--cf68-x);top:var(--cf68-y);
+ height:var(--cf68-h);width:auto;aspect-ratio:320/384;
+ transform:translate(-50%,-100%);pointer-events:auto;
+ background:none!important;border:none!important;padding:0!important;
+}
+.fc-room .cf68-worker-frame{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ transform:scaleX(var(--cf68-flip,1));pointer-events:none;
+}
+.cf68-shadow,.cf68-cart-shadow{
+ position:absolute;left:var(--cf68-x);top:var(--cf68-y);
+ transform:translate(-50%,-48%);width:calc(var(--cf68-h)*.56);
+ height:calc(var(--cf68-h)*.095);
+ background:radial-gradient(ellipse at center,#17130ec0 0%,#17130e75 48%,transparent 73%);
+ pointer-events:none;filter:blur(.5px);
+}
+.cf68-cart-shadow{width:calc(var(--cf68-h)*1.85);height:calc(var(--cf68-h)*.135)}
+.fc-room .cf68-cart{
+ position:absolute;left:var(--cf68-x);top:var(--cf68-y);
+ width:auto;height:var(--cf68-h);object-fit:contain;
+ transform:translate(-50%,-100%) scaleX(var(--cf68-cart-flip,1));
+ pointer-events:none;
+}
+/* The middle balcony is a genuine corridor visible beneath the reactor.
+   At either end a support/doorway fully occludes the technician. */
+.cf68-worker-layer[data-zone=upper]{
+ clip-path:polygon(27.5% 39.2%,72.7% 39.2%,72.7% 47.8%,27.5% 47.8%);
+}
+.cf68-worker-layer[data-zone=upper] .cf68-shadow{opacity:.42}
+.cf68-rail{
+ position:absolute;inset:0;pointer-events:none;z-index:4;
+ background:url('../centrale/crediti.webp') center center/100% 100% no-repeat;
+}
+.cf68-rail-top{clip-path:polygon(27.5% 45.42%,72.7% 45.42%,72.7% 45.67%,27.5% 45.67%)}
+.cf68-rail-middle{clip-path:polygon(27.5% 46.14%,72.7% 46.14%,72.7% 46.31%,27.5% 46.31%)}
+.cf68-rail-foot{clip-path:polygon(27.5% 47.15%,72.7% 47.15%,72.7% 48.57%,27.5% 48.57%)}
+/* Unpowered partial section of the one specific module under construction,
+   matching the exact original placement; disappears at native insertion. */
+.cf68-partial{
+ position:absolute;left:var(--cf68-x);top:var(--cf68-y);
+ width:var(--cf68-w);height:var(--cf68-h);
+ transform:translate(-50%,-100%);z-index:2;
+ clip-path:inset(47% 0 0 0);pointer-events:none;
+ filter:saturate(.38) brightness(.77);
+}
+.cf68-partial img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.fc-room .cf68-worker:focus-visible{outline:2px solid #fff3bd!important;outline-offset:3px}
+.cf68-worker-layer[hidden],.cf68-cart-layer[hidden],.cf68-partial[hidden]{display:none!important}
+
