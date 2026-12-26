@@ -200,13 +200,7 @@ const cf68Placements={
    registered to the existing R74 full-body hand/tool tips on their actual
    plate. Only settled actions are changed; the gait/stride/render assets,
    walking distance, root motion and economy are untouched. */
-const cf75Tips={
- 'mira-work':[[28,77],[27,75],[26,74],[26,73],[25,71.5],[25,71],[25,70],[24,70],[24,70],[25,70],[25,71],[25,71.5],[25,72],[26,74],[26,75],[27,76],[28,78],[29,79],[30,81],[31,82],[32,84],[33,85],[34,86],[35,87],[36,88],[36,89],[37,89],[37.5,89.5],[37,90],[37,90],[37,89.5],[37,88.5],[36,88],[35,87],[34,86],[33,85],[32,83],[31,82],[30,80],[29,78]],
- 'mira-tool':[[24,80],[23,79],[23,78],[22,77],[22,77],[22,76],[22,76],[22,76],[21,76],[21.5,76],[22,76],[22,77],[22,77],[22,78],[23,79],[23,80],[24,81],[25,82],[25,83],[26,84],[26,85],[27,86],[28,87],[28,88],[29,88.5],[29,89],[29,89],[30,89.5],[30,89.5],[30,89.5],[29,89],[29,89],[29,88],[28,87],[28,87],[27,85.5],[26,84.5],[26,84],[25,82],[24,81]],
- 'ennio-work':[[29,78],[28,77],[27,76],[26,75],[25,74.5],[25,74],[24,74],[24,74],[23,74.5],[23,75],[23,76],[24,77],[24,79],[25,79],[25,81],[26,82],[27,84],[29,85],[30,86],[31,88],[32,89],[33,90],[35,91],[35,92.5],[36,93],[37,94],[38,94],[38,94.5],[38,95],[38,94],[38,93],[38,92],[37,91],[36,90],[36,88],[35,86],[34,84.5],[33,83],[31,81.5],[30,80]],
- 'ennio-tool':[[23,82],[23,81],[22,80],[21,79],[21,79],[21,79],[20,79],[20,79],[20,79],[20,80],[20,80],[20,81],[20,82],[21,83],[21,84],[22,86],[22,87],[23,88],[23.5,90],[25,91],[26,92],[26,93],[27,93],[28,94],[27.5,95],[29,95],[28.5,95.5],[28.5,96],[28.5,96],[29,95],[29,94],[28,93],[28,92],[28,91],[27,89.5],[26,88],[26,87],[25,86],[24,84],[24,83]],
- 'ennio-kneel':[[34,142],[34,140],[33.5,138],[33,137],[33,137],[33,137],[34,138],[33,139],[33.5,140],[34,140.5],[34,141],[35,141.5],[35,143],[36,145.5],[36,146],[36,146],[36,145],[36,145],[36,144],[36,142.5],[36,142],[36,142.5],[36,144],[36,145],[36,145],[36,146],[36,146],[36,145.5],[35,143],[35,141.5],[34,141],[34,140.5],[33.5,140],[33,139],[33,138],[33,137],[33,137],[33,137],[33.5,138],[34,140]]
-};
+const cf75Tips={"mira-work":[[69.3,114.24],[67.58,113.23],[66.01,111.71],[62.39,108.25],[56.83,98.55],[53.39,84.78],[51.16,70.67],[51.82,58.81],[51.53,52.61],[51.49,49.12],[52.12,47.45],[52.46,47.44],[52.71,47.8],[52.73,48.53],[52.77,49.17],[53.34,49.3],[52.73,49.11],[52.24,48.8],[52.27,48.97],[52.17,49.35],[52.17,49.35],[52.27,48.97],[52.24,48.8],[52.73,49.11],[53.34,49.3],[52.77,49.17],[52.73,48.53],[52.71,47.8],[52.46,47.44],[52.12,47.45],[51.49,49.12],[51.53,52.61],[51.82,58.81],[51.16,70.67],[53.39,84.78],[56.83,98.55],[62.39,108.25],[66.01,111.71],[67.58,113.23],[69.3,114.24]],"mira-tool":[[56.52,114.82],[56.14,114.87],[55.65,114.76],[54.5,114.27],[51.99,112.95],[48.56,110.83],[44.8,108.46],[40.97,106.26],[37.3,104.55],[34.2,103.46],[31.39,103.24],[30.22,103.43],[29.31,102.82],[29.17,101.59],[29.12,100.25],[29.13,99.71],[28.9,99.02],[28.74,98.28],[28.48,97.73],[28.18,97.18],[28.18,97.18],[28.48,97.73],[28.74,98.28],[28.9,99.02],[29.13,99.71],[29.12,100.25],[29.17,101.59],[29.31,102.82],[30.22,103.43],[31.39,103.24],[34.2,103.46],[37.3,104.55],[40.97,106.26],[44.8,108.46],[48.56,110.83],[51.99,112.95],[54.5,114.27],[55.65,114.76],[56.14,114.87],[56.52,114.82]],"ennio-work":[[61.35,116.9],[61.07,116.42],[60.69,115.79],[60.32,115.02],[60.18,114.28],[59.9,113.28],[58.79,110.9],[54.92,105.08],[50.95,96.6],[48.95,86.54],[49.09,68.71],[49.39,59.45],[47.04,55.45],[45.16,53.55],[43.63,53.04],[43,53.76],[42.47,54.88],[42.15,55.52],[41.98,56.17],[42.09,56.29],[42.09,56.29],[41.98,56.17],[42.15,55.52],[42.47,54.88],[43,53.76],[43.63,53.04],[45.16,53.55],[47.04,55.45],[49.39,59.45],[49.09,68.71],[48.95,86.54],[50.95,96.6],[54.92,105.08],[58.79,110.9],[59.9,113.28],[60.18,114.28],[60.32,115.02],[60.69,115.79],[61.07,116.42],[61.35,116.9]],"ennio-tool":[[49.02,117.46],[48.34,117.09],[47.69,116.6],[47.27,116.11],[47.06,115.62],[47.07,115.3],[46.99,114.92],[46.76,114.39],[46.17,113.8],[45.43,113.1],[44.37,111.93],[44.08,111.32],[43.5,110.71],[42.26,110],[40.62,108.97],[38.79,107.72],[37.4,106.65],[36.48,106.17],[35.6,106.48],[35.39,106.66],[35.39,106.66],[35.6,106.48],[36.48,106.17],[37.4,106.65],[38.79,107.72],[40.62,108.97],[42.26,110],[43.5,110.71],[44.08,111.32],[44.37,111.93],[45.43,113.1],[46.17,113.8],[46.76,114.39],[46.99,114.92],[47.07,115.3],[47.06,115.62],[47.27,116.11],[47.69,116.6],[48.34,117.09],[49.02,117.46]],"ennio-kneel":[[36.04,144.92],[36.1,144.93],[36.13,144.95],[36.16,144.96],[36.19,144.96],[36.27,144.91],[36.27,144.84],[36.26,144.72],[36.28,144.53],[36.35,144.37],[36.5,144.14],[36.59,143.78],[36.51,143.45],[36.17,143.05],[35.61,142.53],[35.32,141.97],[35.39,141.55],[35.62,141.24],[35.8,141.03],[35.77,140.85],[35.6,140.79],[35.51,140.89],[35.55,141.2],[35.57,141.65],[35.51,142.16],[35.44,142.68],[35.26,143.09],[35,143.27],[34.83,143.31],[34.74,143.36],[34.57,143.45],[34.27,143.52],[33.78,143.56],[33.37,143.65],[33.12,143.76],[33.03,143.83],[33.04,143.84],[33.09,143.84],[33.23,143.89],[33.51,143.99]]};
 const cf75ActionKinds=new Set(['work','tool','kneel','reach-work','release-work','reach-tool','release-tool','lower','rise']);
 function cf75PoseTime(kind,age,duration){
  // Deliberate individual reach / press / settle / release, not a forever
@@ -214,8 +208,8 @@ function cf75PoseTime(kind,age,duration){
  if(kind==='lower'||kind==='rise'||kind.startsWith('reach-')||kind.startsWith('release-'))return Math.min(.999,age/Math.max(1,duration));
  const p=Math.min(1,age/Math.max(1,duration));
  let stops;
- if(kind==='work')stops=[[0,0],[.17,8],[.31,8],[.65,28],[.79,28],[1,39]];
- else if(kind==='tool')stops=[[0,0],[.2,8],[.36,8],[.65,28],[.80,28],[1,39]];
+ if(kind==='work')stops=[[0,0],[.32,16],[.48,16],[.60,20],[.73,20],[1,39]];
+ else if(kind==='tool')stops=[[0,0],[.32,16],[.48,16],[.60,20],[.73,20],[1,39]];
  else if(kind==='kneel')stops=[[0,0],[.18,5],[.29,5],[.47,15],[.61,15],[.72,22],[.87,26],[1,39]];
  else return age/2700;
  let i=1;while(i<stops.length-1&&p>stops[i][0])i++;
@@ -250,21 +244,16 @@ function cf75PlantDetail(pane,actor,key,room,placements){
  }
  function drawPanel(c,s,kind,index,underConstruction){
   const sc=s.h*H/192,sx=sc*aspect;c.save();c.translate(s.x*W-sx*80,s.y*H-sc*192);c.scale(sx,sc);
-  // A low-profile maintenance panel anchored to the copper/glass module:
-  // bronze bevels in the scene palette, bolt sockets and a recessed track.
-  c.shadowColor='#080a09a0';c.shadowBlur=2;c.shadowOffsetX=1;c.shadowOffsetY=2;
-  box(c,10,57,38,53,3);c.fillStyle=metal(c,10,57,38,53);c.fill();c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0;
-  box(c,13,60,32,47,2);c.fillStyle='#171b1b';c.fill();c.strokeStyle='#a57548';c.lineWidth=.9;c.stroke();
-  line(c,14,61,44,61,'#d4a36a',.6);line(c,44,62,44,106,'#493522',1);
-  for(const [x,y] of [[15,63],[43,63],[15,104],[43,104]])screw(c,x,y,1.65);
-  const a=tip('work',8),b=tip('work',28);
-  // The slot and handle lie precisely under the actual R74 back of hand.
+  function bezel(x,y,w,h){c.shadowColor='#080a0990';c.shadowBlur=1.5;c.shadowOffsetX=1;c.shadowOffsetY=1.4;box(c,x,y,w,h,2);c.fillStyle=metal(c,x,y,w,h);c.fill();c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0;box(c,x+2,y+2,w-4,h-4,1);c.fillStyle='#192121';c.fill();c.strokeStyle='#9f7041';c.lineWidth=.85;c.stroke();line(c,x+3,y+3,x+w-3,y+3,'#d4a36a',.6);}
+  // Two compact embedded hardware fittings instead of one flat board over
+  // the existing painted coil. They remain attached at the rendered reach.
+  const a=tip('work',16),b=tip('work',20),lx=Math.min(a[0],b[0])-9,ly=Math.min(a[1],b[1])-9,lw=Math.max(21,Math.abs(a[0]-b[0])+18),lh=Math.max(23,Math.abs(a[1]-b[1])+18);
+  bezel(lx,ly,lw,lh);screw(c,lx+3.4,ly+3.5,1.3);screw(c,lx+lw-3.4,ly+lh-3.5,1.3);
   c.lineCap='round';line(c,a[0],a[1],b[0],b[1],'#674b31',6.5);line(c,a[0],a[1],b[0],b[1],'#111719',4.2);line(c,a[0]-.9,a[1]+.3,b[0]-.9,b[1]+.3,'#9b7955',.7);
-  const lever=s.lever||tip('work',0);c.beginPath();c.ellipse(lever[0]+.9,lever[1]+1,3.5,3.1,.4,0,Math.PI*2);c.fillStyle='#0a0c0c';c.fill();
-  c.beginPath();c.ellipse(lever[0],lever[1],3.5,2.9,.4,0,Math.PI*2);c.fillStyle=metal(c,lever[0]-3,lever[1]-3,6,6);c.fill();c.strokeStyle='#dbb780';c.lineWidth=.75;c.stroke();
-  const t1=tip('tool',8),t2=tip('tool',28);screw(c,t1[0],t1[1],3.05,s.tight[0]);screw(c,t2[0],t2[1],3.05,s.tight[1]);
-  light(c,36,64,s.checked,underConstruction&&!s.checked);
-  for(let i=0;i<3;i++){c.fillStyle=i===2&&s.checked?'#6ac0bc':'#765531';c.fillRect(22+i*3,101,2,2.5);}
+  const lever=s.lever||tip('work',16);c.beginPath();c.ellipse(lever[0]+.9,lever[1]+1,3.5,3.1,.4,0,Math.PI*2);c.fillStyle='#0a0c0c';c.fill();c.beginPath();c.ellipse(lever[0],lever[1],3.5,2.9,.4,0,Math.PI*2);c.fillStyle=metal(c,lever[0]-3,lever[1]-3,6,6);c.fill();c.strokeStyle='#dbb780';c.lineWidth=.75;c.stroke();
+  light(c,lx+lw-5,ly+5,s.checked,underConstruction&&!s.checked);
+  const t1=tip('tool',16),t2=tip('tool',20),tx=Math.min(t1[0],t2[0])-6,ty=Math.min(t1[1],t2[1])-6,tw=Math.max(16,Math.abs(t1[0]-t2[0])+12),th=Math.max(15,Math.abs(t1[1]-t2[1])+12);
+  bezel(tx,ty,tw,th);screw(c,t1[0],t1[1],3.05,s.tight[0]);screw(c,t2[0],t2[1],3.05,s.tight[1]);
   c.restore();
  }
  function drawBase(c,s){
@@ -273,8 +262,8 @@ function cf75PlantDetail(pane,actor,key,room,placements){
   // Two real bolts on the little bracket across the lower coupling. The
   // crouching worker's wrench reaches these, not the empty floor.
   c.shadowColor='#080a0b99';c.shadowBlur=1.6;c.shadowOffsetY=1.4;
-  box(c,24,128,24,27,3);c.fillStyle=metal(c,24,128,24,27);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
-  box(c,27,131,18,21,2);c.fillStyle='#292521';c.fill();line(c,29,132,43,132,'#ce9e60',.75);
+  box(c,23,127,33,30,3);c.fillStyle=metal(c,23,127,33,30);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
+  box(c,26,130,27,24,2);c.fillStyle='#292521';c.fill();line(c,28,131,51,131,'#ce9e60',.75);
   const a=tip('kneel',5),b=tip('kneel',15);screw(c,a[0],a[1],3.1,s.lowerTight[0]);screw(c,b[0],b[1],3.1,s.lowerTight[1]);c.restore();
  }
  function resetCanvas(c){if(!c)return;c.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);c.clearRect(0,0,W,H);}
@@ -286,9 +275,9 @@ function cf75PlantDetail(pane,actor,key,room,placements){
   let physical='none',err=null;
   if(valid&&keyframe){
    if(kind==='work'){
-    s.lever=keyframe.slice();physical='levetta';err=0;if(index>=26)s.checked=true;
+    if(index>=14&&index<=25){s.lever=keyframe.slice();physical='levetta';err=0;if(index>=19)s.checked=true;}
    }else{
-    const b1=tip(kind,kind==='kneel'?5:8),b2=tip(kind,kind==='kneel'?15:28),b=[b1,b2];
+    const b1=tip(kind,kind==='kneel'?5:16),b2=tip(kind,kind==='kneel'?15:20),b=[b1,b2];
     const d=b.map(t=>Math.hypot(t[0]-keyframe[0],t[1]-keyframe[1]));
     const i=d[0]<=d[1]?0:1;err=d[i];
     if(err<=3.3){
@@ -366,7 +355,18 @@ function makeCentraleResident(dialog,pane,conf){
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
  let denseKey='',denseIndex=-1,gaitDistance=0,motionKind='',lastNormalIndex=0,change=null;
  const atlasImages=types.map(type=>{const im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+type+'.webp');atlas.set(type,im);return im;});
- const images=[...sprites,...atlasImages];
+
+ // R76: true 3D recorded turns and working view. Never mirror the new sprites; direction changes complete before displacement. Exact R74 stride remains.
+ const r76Motion={"mira":{"types":{"walk-l":48,"walk-r":48,"idle-l":24,"idle-r":24,"idle-work":24,"turn-lr":32,"turn-rl":32,"turn-lw":12,"turn-wl":9,"turn-rw":17,"turn-wr":17,"work":40,"tool":40},"tips":{"work":[[69.3,114.24],[67.58,113.23],[66.01,111.71],[62.39,108.25],[56.83,98.55],[53.39,84.78],[51.16,70.67],[51.82,58.81],[51.53,52.61],[51.49,49.12],[52.12,47.45],[52.46,47.44],[52.71,47.8],[52.73,48.53],[52.77,49.17],[53.34,49.3],[52.73,49.11],[52.24,48.8],[52.27,48.97],[52.17,49.35],[52.17,49.35],[52.27,48.97],[52.24,48.8],[52.73,49.11],[53.34,49.3],[52.77,49.17],[52.73,48.53],[52.71,47.8],[52.46,47.44],[52.12,47.45],[51.49,49.12],[51.53,52.61],[51.82,58.81],[51.16,70.67],[53.39,84.78],[56.83,98.55],[62.39,108.25],[66.01,111.71],[67.58,113.23],[69.3,114.24]],"tool":[[56.52,114.82],[56.14,114.87],[55.65,114.76],[54.5,114.27],[51.99,112.95],[48.56,110.83],[44.8,108.46],[40.97,106.26],[37.3,104.55],[34.2,103.46],[31.39,103.24],[30.22,103.43],[29.31,102.82],[29.17,101.59],[29.12,100.25],[29.13,99.71],[28.9,99.02],[28.74,98.28],[28.48,97.73],[28.18,97.18],[28.18,97.18],[28.48,97.73],[28.74,98.28],[28.9,99.02],[29.13,99.71],[29.12,100.25],[29.17,101.59],[29.31,102.82],[30.22,103.43],[31.39,103.24],[34.2,103.46],[37.3,104.55],[40.97,106.26],[44.8,108.46],[48.56,110.83],[51.99,112.95],[54.5,114.27],[55.65,114.76],[56.14,114.87],[56.52,114.82]]}},"ennio":{"types":{"walk-l":48,"walk-r":48,"idle-l":24,"idle-r":24,"idle-work":24,"turn-lr":32,"turn-rl":32,"turn-lw":12,"turn-wl":9,"turn-rw":17,"turn-wr":17,"work":40,"tool":40,"kneel":40,"lower":24,"rise":24},"tips":{"work":[[61.35,116.9],[61.07,116.42],[60.69,115.79],[60.32,115.02],[60.18,114.28],[59.9,113.28],[58.79,110.9],[54.92,105.08],[50.95,96.6],[48.95,86.54],[49.09,68.71],[49.39,59.45],[47.04,55.45],[45.16,53.55],[43.63,53.04],[43,53.76],[42.47,54.88],[42.15,55.52],[41.98,56.17],[42.09,56.29],[42.09,56.29],[41.98,56.17],[42.15,55.52],[42.47,54.88],[43,53.76],[43.63,53.04],[45.16,53.55],[47.04,55.45],[49.39,59.45],[49.09,68.71],[48.95,86.54],[50.95,96.6],[54.92,105.08],[58.79,110.9],[59.9,113.28],[60.18,114.28],[60.32,115.02],[60.69,115.79],[61.07,116.42],[61.35,116.9]],"tool":[[49.02,117.46],[48.34,117.09],[47.69,116.6],[47.27,116.11],[47.06,115.62],[47.07,115.3],[46.99,114.92],[46.76,114.39],[46.17,113.8],[45.43,113.1],[44.37,111.93],[44.08,111.32],[43.5,110.71],[42.26,110],[40.62,108.97],[38.79,107.72],[37.4,106.65],[36.48,106.17],[35.6,106.48],[35.39,106.66],[35.39,106.66],[35.6,106.48],[36.48,106.17],[37.4,106.65],[38.79,107.72],[40.62,108.97],[42.26,110],[43.5,110.71],[44.08,111.32],[44.37,111.93],[45.43,113.1],[46.17,113.8],[46.76,114.39],[46.99,114.92],[47.07,115.3],[47.06,115.62],[47.27,116.11],[47.69,116.6],[48.34,117.09],[49.02,117.46]],"kneel":[[36.04,144.92],[36.1,144.93],[36.13,144.95],[36.16,144.96],[36.19,144.96],[36.27,144.91],[36.27,144.84],[36.26,144.72],[36.28,144.53],[36.35,144.37],[36.5,144.14],[36.59,143.78],[36.51,143.45],[36.17,143.05],[35.61,142.53],[35.32,141.97],[35.39,141.55],[35.62,141.24],[35.8,141.03],[35.77,140.85],[35.6,140.79],[35.51,140.89],[35.55,141.2],[35.57,141.65],[35.51,142.16],[35.44,142.68],[35.26,143.09],[35,143.27],[34.83,143.31],[34.74,143.36],[34.57,143.45],[34.27,143.52],[33.78,143.56],[33.37,143.65],[33.12,143.76],[33.03,143.83],[33.04,143.84],[33.09,143.84],[33.23,143.89],[33.51,143.99]]}}}[key],a76=new Map();let facing='l';
+ const frames76=Object.keys(r76Motion.types).map(name=>{const im=new win.Image();im.src=abs('arte/cf76/'+key+'-'+name+'.webp');a76.set(name,im);return im;});
+ function render76(kind,phase){
+  let name;if(kind.startsWith('turn-'))name=kind;else if(kind==='walk')name='walk-'+(facing==='r'?'r':'l');else if(kind==='work'||kind==='tool'||kind==='kneel'||kind==='lower'||kind==='rise')name=kind;else if(kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-'))name='idle-'+(facing==='w'?'work':facing);else return false;
+  const im=a76.get(name),count=r76Motion.types[name];if(!im||!im.complete||!im.naturalWidth||!count)return false;
+  const loop=kind==='walk'||kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-');const t=loop?((phase%1+1)%1):Math.max(0,Math.min(.999,phase));const i=Math.max(0,Math.min(count-1,Math.floor(t*count)));
+  if(denseKey!==name||denseIndex!==i||dense.hidden){ctx.clearRect(0,0,160,192);ctx.drawImage(im,(i%8)*160,Math.floor(i/8)*192,160,192,0,0,160,192);for(const sprite of sprites)sprite.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;}
+  motionKind=kind;button.style.setProperty('--cf68-flip','1');lastFlip=0;pane.dataset.cf76Facing=facing;return true;
+ }
+ const images=[...sprites,...atlasImages,...frames76];
  function renderDense(kind,phase,force=false){
    if(!ctx)return false;
    // The R74 pre-rendered full-body transitions also provide controlled
@@ -419,6 +419,7 @@ function makeCentraleResident(dialog,pane,conf){
    return true;
  }
  function displayPose(frame,dir,kind,phase){
+  if(render76(kind||'idle',phase??0)){lastPose=frame;return;}
   if(renderDense(kind||"idle",phase===undefined?0:phase,phase===undefined)){lastPose=frame;}
   else {
    const wasDense=!dense.hidden;dense.hidden=true;
@@ -547,7 +548,7 @@ function makeCentraleResident(dialog,pane,conf){
   installRoute([...rise,...moveTo(target,.19),...buildCycle()],'costruzione');
  }
  function setupEntry(){
-  main=primary();
+  main=primary();facing='l';
   if(isCredits&&modeSeen(id)){
    p=px(1.15,.790,.148,'floor',-1);
    cart={x:1.009,y:.790,h:.0814,dir:-1};
@@ -568,8 +569,13 @@ function makeCentraleResident(dialog,pane,conf){
    if(build!==null){route=buildCycle();}
    else{beginRoutine();}
   }
-  const n=route.shift();if(n.snap)p={...n.snap};
-  segment={...n,from:{...p},to:n.to?{...n.to}:{...p},age:0};
+  const n=route.shift();if(n.snap){p={...n.snap};if(!p.visible)facing=p.dir===1?'r':'l';}
+  const to=n.to?{...n.to}:{...p};
+  const dx=to.x-p.x;const actualDir=Math.abs(dx)>.001?(dx>0?1:-1):p.dir;
+  const desired=n.kind==='walk'||n.kind==='push'?(actualDir===1?'r':'l'):cf75ActionKinds.has(n.kind)?'w':facing;
+  if(desired!==facing&&p.visible&&n.kind!=='transit'){const turn='turn-'+facing+desired;if(a76.has(turn)){route.unshift(n);segment={kind:turn,from:{...p},to:{...p},desired,duration:Math.min(800,Math.max(340,r76Motion.types[turn]*30)),age:0};return;}facing=desired;}
+  if(n.kind==='walk'||n.kind==='push')to.dir=actualDir;
+  segment={...n,from:{...p},to,age:0};
  }
  function frameFor(kind,age){
   if(kind==='walk')return [3,4,5,4][Math.floor(age/150)%4];
@@ -603,7 +609,8 @@ function makeCentraleResident(dialog,pane,conf){
       dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
    const kind=segment.kind;
    // Work and tool animation remains attached to one contact position.
-   if(kind==='walk'||kind==='push'){
+   if(kind.startsWith('turn-')){lastGait='';paint(0,kind,t);}
+   else if(kind==='walk'||kind==='push'){
     if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
@@ -614,7 +621,7 @@ function makeCentraleResident(dialog,pane,conf){
     paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
    }else{lastGait='';
     paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
-   if(t>=1){p={...b};segment=null;}
+   if(t>=1){p={...b};if(segment.desired){facing=segment.desired;p.dir=facing==='r'?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
  }
