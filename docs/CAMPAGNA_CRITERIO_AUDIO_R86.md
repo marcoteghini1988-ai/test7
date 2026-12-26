@@ -1,0 +1,9 @@
+# Eclissi Stellare — criterio audio R86 (collaudo)
+
+Direzione del 26 dicembre 2026: il suono è organizzato in tre livelli indipendenti.
+
+1. **Musica**: brani originali, melodici, coerenti con il luogo; nessun rumore ambientale spacciato per musica. Home e dieci città hanno ciascuna la propria identità; Biblioteca e Cripta hanno la propria. Hangar e tutte le Officine condividono esattamente il tema; tutti gli Shop condividono il tema; tutte le Arene condividono il tema. Torre, edificio delle Quattro Serrature e Stanza delle Decisioni hanno ciascuno un tema proprio; gli altri edifici speciali ricevono il tema legato al luogo/alla funzione. Un solo brano alla volta; non riparte durante la stessa scena; rispetto della scelta Musica nelle Impostazioni.
+2. **Effetti d'azione**: all'azione visibile corrisponde un effetto breve, specifico al materiale e alla meccanica (non un letto continuo). Porte, passi/spostamento effettivo, pulsanti, inizio duello, rotazione Cripta, cambio/inserimento macchina, bauli, raccolta indizi e risorse, apertura/chiusura valigette e impostazioni. Niente effetto per gesti annullati, elementi immobili o doppia riproduzione.
+3. **Ambiente**: pioggia, acqua, vento, tuono, macchine davvero in funzione ecc. Sono effetti, non musica. Prima del boss l'elemento è instabile; dopo la vittoria la città si stabilizza senza perdere la propria identità. Per Fulmine la pioggia cessa, ma occasionali lampi e tuoni restano. La stabilizzazione è collegata al vero stato di vittoria, non alla sola riparazione di un edificio. Gli altri territori seguono lo stesso criterio con la propria natura. Rispetto dell'interruttore Effetti sonori.
+
+Non cambiare la progressione, i prezzi, i salvataggi, le meccaniche approvate o le grafiche non coinvolte. Verifica sia la navigazione reale sia le due impostazioni audio indipendenti. Test emulati o tecnici non equivalgono a un ascolto su telefono fisico.
