@@ -13,13 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Fetch pinned stage files and exact installer
+      - name: Fetch integrated R133 exact stage files
         run: |
-          PIN=1867f1064d5d8f5017eab942c5ad5a79e11ea2af
+          PIN=89a6ca5675b6d628d72e3f1ddbb48b4ea901cece
           mkdir -p dist-stage/assets dist-stage/campagna
           for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/$p" -o "dist-stage/$p"; done
-          for p in install.py qa.mjs ui.mjs audit.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r133-local/$p" -o "$p"; done
-          python install.py dist-stage
+          for p in ui.mjs audit.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r133-local/$p" -o "$p"; done
           node --check dist-stage/assets/index-4C3M3Nce.js
           node --check dist-stage/campagna/territorio.js
           node --check dist-stage/campagna/economia.js
