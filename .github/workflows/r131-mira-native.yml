@@ -1,0 +1,33 @@
+name: R131 Mira native baseline
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-r131-mira]
+    paths: ['scripts/qa-r131-mira/**','.github/workflows/r131-mira-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r131-mira
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/qa-r131-mira/native.mjs
+          R131_WIDTH=${{ matrix.width }} node scripts/qa-r131-mira/native.mjs scripts/qa-r131-mira/overlay native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-mira-native-${{ matrix.width }}
+          path: native-out/
+          retention-days: 10
