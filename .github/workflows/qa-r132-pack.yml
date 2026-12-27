@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - qa/r132-serrature
+    paths:
+      - 'qa-r132/pack-only.mjs'
+      - '.github/workflows/qa-r132-pack.yml'
 jobs:
   verify-pack:
     runs-on: ubuntu-latest

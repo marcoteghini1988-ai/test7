@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - qa/r132-serrature
+    paths:
+      - 'qa-r132/full-native.mjs'
+      - '.github/workflows/qa-r132-serrature.yml'
 jobs:
   verify:
     runs-on: ubuntu-latest
