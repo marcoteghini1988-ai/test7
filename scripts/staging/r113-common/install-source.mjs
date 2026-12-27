@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+assert.equal(process.env.ECLISSI_STAGE_ONLY,'1','Stage-only installer');
+const p=path.join(path.resolve(process.argv[2]||'.'),'src/fleetNext/shipRarity.js');
+const s=fs.readFileSync(p,'utf8');
+const old="['R01','E01','E02'].includes(id)",next="['R01','E01','E02','L01','L03'].includes(id)";
+assert.equal(s.split(old).length,2,'Exact collectible floor anchor');
+fs.writeFileSync(p,s.replace(old,next));
+console.log('R113 guardian collectible floor: Comune, native boss rarity unchanged');
