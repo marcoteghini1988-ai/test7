@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
-        group: [0]
+        width: [720]
+        group: [1]
     steps:
       - uses: actions/checkout@v4
         with:

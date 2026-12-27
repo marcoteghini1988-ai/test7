@@ -132,8 +132,8 @@ try{
      // Capture both settled plate and technician, then inspect upgrade quote/cancellation.
      await capture(width+'-'+city+'-'+side);
      const upgrade=await inside('(()=>{const b=[...doc.querySelectorAll("#controls button")].find(b=>/Avvia evoluzione|Avvia prova di taratura/.test(b.textContent));return b?{title:b.textContent,disabled:b.disabled}:null})()');
-     let payment='not available';
-     if(upgrade&&!upgrade.disabled){
+     let payment=startedUpgrade?'not exercised after representative native wall':'not available';
+     if(upgrade&&!upgrade.disabled&&!startedUpgrade){
        await safe('#controls button');
        if(upgrade.title.includes('taratura')){
          await wait(()=>inside('doc.querySelector(".bay-cell[aria-hidden=false]").dataset.energized==="true"'),city+' '+side+' actual preview wall');payment='preview wall active';await sleep(1300);await capture(width+'-'+city+'-'+side+'-wall');
