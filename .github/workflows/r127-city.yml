@@ -1,4 +1,4 @@
-name: R127 native boss campaign progression
+name: R127 mobile Gravity diagnostic
 on:
   push:
     branches: [qa-r127-city-progression]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [393]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,11 +37,11 @@ jobs:
           R127_WIDTH: ${{ matrix.width }}
         run: |
           set -o pipefail
-          node qa-r127-city/native.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+          node qa-r127-city/gravity-debug.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r127-city-native-${{ matrix.width }}
+          name: r127-gravity-debug-${{ matrix.width }}
           path: |
             native-${{ matrix.width }}/
             native-${{ matrix.width }}.log
@@ -50,6 +50,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r127-city-overlay-${{ matrix.width }}
+          name: r127-gravity-overlay-${{ matrix.width }}
           path: candidate/
           retention-days: 10
