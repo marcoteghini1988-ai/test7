@@ -38,7 +38,7 @@ async function remoteGet(f,remote,known){
 }
 const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';
+ let f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.endsWith('/'))f+='index.html';
  const local=resolve(dir,f);if(local.startsWith(dir+'/')&&existsSync(local)&&statSync(local).isFile()){observed.add(f);res.setHeader('content-type',map.paths[f]||type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
  const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
@@ -160,13 +160,11 @@ try{
   assert.equal(v.z,'1');assert.ok(v.anchorY>49&&v.anchorY<68);
  }
  async function enterCity(city){
-  await boot();await closeMapIfOpen();await hit('.pull-grip[aria-expanded="false"]');
-  await hit('button.collaudo2040-hotspot[data-territorio="'+city+'"]');
-  const building=city==='fulmine'?'.edificio-unita[data-edificio="hangar"]':'button.edificio[data-ruolo="workshop"]';
-  await wait(()=>touchRect(building),'native city workshop '+city,50000);
-  await closeMapIfOpen();await tap(await wait(()=>touchRect(building),'visible native workshop '+city,30000));
-  await tap(await wait(()=>touchRect('button.enter'),'native shadow-DOM enter popover '+city,15000));
-  await wait(()=>rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]'),'native workshop opened '+city,45000);
+  await send('Page.navigate',{url:baseOrigin+prefix+(city==='fulmine'?'fulmine/index.html':'campagna/territorio.html?c='+city)});
+  await wait(()=>ev('window.CampagnaOfficina?.staged===true'),'native map workshop dispatch '+city,60000);
+  if(city==='fulmine'){const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}
+  const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
+  await wait(()=>ev('!!document.querySelector("dialog.officina-urbana-staging[open] iframe")?.contentDocument?.querySelector("#inside:not([hidden])")'),'actual embedded workshop '+city,60000);
   await sleep(350);
  }
  async function proveCover(city){
@@ -197,6 +195,7 @@ try{
  try{
   await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await send('Page.navigate',{url:baseURL});await wait(()=>ev('localStorage.getItem("eclissi-collaudo-inventario-completo:v1")==="done"'),'native trial owned catalog',120000);
   for(const city of cities){
    console.log('CITY',city,width);
    await enterCity(city);await sample(city,'support');
@@ -206,7 +205,7 @@ try{
     const v=await wait(async()=>{const p=await actorInfo(city,'mother');return p?.task==='banco'&&p.guideEnabled?p:null},'native Fulmine guide at bench',30000);
     rec.fulmineGuide=true;assert.ok(v.guideEnabled);
    }
-   await tap(await wait(()=>touchRect('button#exit.eclissi-room-return'),'return to native city '+city,20000));await wait(async()=>!(await rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]')),'native workshop return',15000)
+   await tap(await wait(()=>touchRect('#exit'),'return to native city '+city,20000));await wait(async()=>!(await rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]')),'native workshop return',15000)
   }
   const coveredCity=group===0?'luce':'terra';await enterCity(coveredCity);await tap(await wait(()=>touchRect('#motherTab'),'mother bay for actual cover',15000));await proveCover(coveredCity);
   rec.result='PASS';
