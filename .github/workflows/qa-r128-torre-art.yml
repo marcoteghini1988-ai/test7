@@ -1,0 +1,33 @@
+name: R128 Tower character art registration
+on:
+  push:
+    branches: [qa/r128-torre-art]
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Register original painted keyframes to actual game motion
+        run: |
+          python -m pip install --quiet numpy scipy pillow opencv-python-headless
+          python scripts/staging/r128-torre/register.py scripts/staging/r128-torre scripts/staging/r128-torre/assets
+          rm -rf scripts/staging/r128-torre/assets/cache
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-torre-painted-assets
+          path: scripts/staging/r128-torre/assets
+      - name: Persist output only to isolated QA art branch
+        continue-on-error: true
+        run: |
+          git config user.name "Eclissi QA"
+          git config user.email "eclissi-qa@example.invalid"
+          git add scripts/staging/r128-torre/assets
+          git commit -m "R128 original Tower full-body registered atlases"
+          git push origin HEAD:refs/heads/qa/r128-torre-assets-output
