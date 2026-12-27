@@ -94,7 +94,7 @@ try{
  // Native ordinary stage catalog initializes the same owned machines as the user's collaudo.
  await send('Page.navigate',{url:baseURL});await wait(()=>ev('localStorage.getItem("eclissi-collaudo-inventario-completo:v1")==="done"'),'native trial owned catalog',120000);
  for(const city of cities){
-   await visit(city);const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
+   await visit(city);if(city==='fulmine'){const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
    await wait(()=>inside('!!doc.getElementById("inside")&&!doc.getElementById("inside").hidden&&!!doc.querySelector("#supportCell[data-r128-plate]")'),'actual embedded workshop '+city,60000);
    for(const side of ['support','mother']){
      if(side==='mother')await safe('#motherTab');else {const st=await get(side);if(!st?.visible)await safe('#supportTab')}
