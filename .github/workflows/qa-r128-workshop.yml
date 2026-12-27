@@ -1,0 +1,44 @@
+name: R128 actual workshop technicians native
+on:
+  push:
+    branches: [qa/r128-workshop-crew]
+    paths: ['qa-r128-workshop/**','.github/workflows/qa-r128-workshop.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [0,1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r128-workshop
+          filter: blob:none
+      - name: Fetch exact detached R128 candidate map
+        run: |
+          mkdir -p candidate-staging
+          curl -fsSL --retry 5 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/b7100f71c63aaacd184feafd3598ea8ded89db4d/dist-stage/asset-map.json' -o candidate-staging/asset-map.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual city entrance, both worker bays, whole-body animation
+        env:
+          R126_PIN: b7100f71c63aaacd184feafd3598ea8ded89db4d
+          R128_WIDTH: ${{ matrix.width }}
+          R128_GROUP: ${{ matrix.group }}
+        run: |
+          set -o pipefail
+          node qa-r128-workshop/qa-native.mjs candidate-staging native-${{ matrix.width }}-${{ matrix.group }} | tee native-${{ matrix.width }}-${{ matrix.group }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-workshop-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            native-${{ matrix.width }}-${{ matrix.group }}/
+            native-${{ matrix.width }}-${{ matrix.group }}.log
+          retention-days: 10
