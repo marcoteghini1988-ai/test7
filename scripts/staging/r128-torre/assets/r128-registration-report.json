@@ -36,8 +36,8 @@
     }
   },
   "tech": {
-    "meanKeyIoU": 0.9447429705909546,
-    "minKeyIoU": 0.778848212374224,
+    "meanKeyIoU": 0.9077246739245934,
+    "minKeyIoU": 0.681382942343205,
     "stats": {
       "guard": {
         "meanFallback": 0.0,
@@ -50,7 +50,7 @@
         ]
       },
       "route": {
-        "meanFallback": 0.003860367629747452,
+        "meanFallback": 0.004409855124885949,
         "maxFallback": 0.08152831440502674,
         "crop": [
           74,
@@ -72,8 +72,8 @@
     }
   },
   "window": {
-    "meanKeyIoU": 0.97364926034812,
-    "minKeyIoU": 0.9680577737657107,
+    "meanKeyIoU": 0.9510892397022507,
+    "minKeyIoU": 0.8438790062298281,
     "stats": {
       "guard": {
         "meanFallback": 0.0,
@@ -86,8 +86,8 @@
         ]
       },
       "route": {
-        "meanFallback": 0.00015240379252716294,
-        "maxFallback": 0.0024697970600488007,
+        "meanFallback": 0.00028157329743954497,
+        "maxFallback": 0.010937366487225498,
         "crop": [
           74,
           48,
