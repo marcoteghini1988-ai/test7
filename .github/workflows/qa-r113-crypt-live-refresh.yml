@@ -1,0 +1,39 @@
+name: R113 Crypt live isolated refresh
+on:
+  push:
+    branches: ['qa/r113-crypt-live-refresh']
+permissions:
+  contents: read
+jobs:
+  crypt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r113-crypt-live-refresh.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native public Crypt with isolated synthetic inventory
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p qa-crypt-report
+          export R112_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r113-crypt-refresh'
+          export R113_WIDTH=${{ matrix.width }}
+          curl -fsSL "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-crypt-report/worker-before.txt
+          timeout 680s node qa/r113-crypt-live-refresh.mjs qa-crypt-report qa-crypt-report 2>&1 | tee qa-crypt-report/browser.log
+      - name: Save actual browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r113-crypt-live-${{ matrix.width }}
+          path: qa-crypt-report
+          retention-days: 2
