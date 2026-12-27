@@ -27,7 +27,7 @@ jobs:
           node --check dist-stage/campagna/economia.js
           sha256sum dist-stage/assets/index-4C3M3Nce.js dist-stage/campagna/territorio.js dist-stage/campagna/economia.js > manifest.txt
           cat manifest.txt
-          for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/b468965f23c3f5cb10ac5f0904b57c5d46522963/dist-stage/$p" | cmp "dist-stage/$p" -; done
+          for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c7520e70a37437c8526105d9ce50cc56c748d63a/dist-stage/$p" | cmp "dist-stage/$p" -; done
           cat audit.js >> dist-stage/assets/index-4C3M3Nce.js
       - name: Actual native engine all territories and difficulties
         env:
