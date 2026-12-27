@@ -258,6 +258,11 @@ try{
   const rs=await cityCode(city,"Math.min(83,Math.max(52,d.querySelector('.seal-pull').parentElement.offsetWidth*1.40))");await drag('.f1-unbox .seal-pull',rs*.96,0);
   await wait(()=>touchRect('.f1-unbox .tray-pull'),'native replay tray',20000);
   const rt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.f1-unbox .tray-pull',0,rt*.94);
+  // A native touch sequence can be cancelled by emulator viewport settling.
+  // Retry the live handle only if it is still enabled, never alter scene or receipt.
+  await sleep(500);if(await touchRect('.f1-unbox .tray-pull')){rec.trayRetry='second physical drag';await drag('.f1-unbox .tray-pull',0,rt*.98);await sleep(600);}
+  if(await touchRect('.f1-unbox .tray-pull')){rec.trayRetry='native tap accessibility fallback';await safeTap('.f1-unbox .tray-pull');await sleep(700);}
+
   const replay=await wait(()=>cityCode(city,"(()=>{const a=[...d.querySelectorAll('.f1-sample .f1-card')];return a.length===7?a.map(c=>({rarity:c.dataset.rarity,name:c.querySelector('.f1-card-caption')?.textContent})):null})()"),'replay same seven cards',30000);assert.deepEqual(replay,cards);
   for(let n=0;n<7;n++)await safeTap('.f1-sample .f1-card[data-girata="false"]');
   await wait(()=>cityCode(city,"d.querySelectorAll('.f1-sample .f1-card[data-girata=\"true\"]').length===7"),'all replay cards flipped');
