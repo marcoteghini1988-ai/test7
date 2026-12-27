@@ -1,0 +1,45 @@
+name: R130 Hangar motion
+on:
+  push:
+    branches: [qa/r130-hangar]
+    paths: ['.github/workflows/r130-hangar.yml','qa-r130-hangar/**','scripts/staging/r130-hangar/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    env:
+      R125_PIN: 82a9b6c465e30127dd11ada971d20ac12037c306
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r130-hangar
+            scripts/staging/r130-hangar
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Replay exact overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R125_PIN/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js; do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f"; done
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r130-hangar/install.py candidate
+          node --check candidate/assets/index-4C3M3Nce.js
+          sha256sum scripts/staging/r130-hangar/install.py candidate/assets/index-4C3M3Nce.js
+          git hash-object candidate/assets/index-4C3M3Nce.js
+      - name: Native gameplay after real replacement
+        env: {R125_WIDTH: '${{ matrix.width }}'}
+        run: node qa-r130-hangar/qa.mjs candidate native-${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r130-hangar-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}
+            candidate/assets/index-4C3M3Nce.js
