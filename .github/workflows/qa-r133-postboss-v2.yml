@@ -1,0 +1,49 @@
+name: R133 V2 native postboss three regional doors and guides
+on:
+  push:
+    branches: [qa/r133-postboss-v2]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [a,b]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r133-postboss
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pinned stage fixture and independent Gravita bridge whitelist
+        run: |
+          set -euxo pipefail
+          mkdir -p mirror/campagna qa-report
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/f15f2af931a5f9942d004b4a62b36d1369af229f/dist-stage/asset-map.json" -o mirror/asset-map.json
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/f15f2af931a5f9942d004b4a62b36d1369af229f/dist-stage/campagna/territorio.js" -o mirror/campagna/territorio.js
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('mirror/campagna/territorio.js');s=p.read_text();a='const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);'
+          assert s.count(a)==1
+          # Identical whitelist anchor to the separately coordinated runtime
+          # candidate; fixture tests challenge dispatch, never grants rewards.
+          p.write_text(s.replace(a,a.replace('"terra"]','"terra","gravita"]')))
+          PY
+      - name: Real map touch entry, three gates, tutorial and battle bridge
+        run: |
+          set -o pipefail
+          export R133_PIN=f15f2af931a5f9942d004b4a62b36d1369af229f
+          export R133_WIDTH=${{ matrix.width }}
+          if [ "${{ matrix.group }}" = "a" ]; then export R133_CITIES=fulmine,luce,acqua,ombra,metallo; else export R133_CITIES=ghiaccio,vento,gravita,fuoco,terra; fi
+          timeout 1000s node qa-r133-postboss/qa.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r133-postboss-v2-native-${{ matrix.width }}-${{ matrix.group }}
+          path: qa-report
+          retention-days: 7
