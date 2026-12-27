@@ -1,0 +1,49 @@
+name: R130 Scambi native
+on:
+  push:
+    branches: [qa/r130-scambi]
+    paths: ['.github/workflows/r130-scambi.yml','qa-r130-scambi/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    env:
+      R128_COMBINED_PIN: 82a9b6c465e30127dd11ada971d20ac12037c306
+      ECLISSI_STAGE_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r130-scambi
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay anchored installer on exact R129 stage
+        run: |
+          mkdir -p dist-staging/assets
+          for p in asset-map.json assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css; do curl -fsSL --retry 5 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R128_COMBINED_PIN/dist-stage/$p" -o "dist-staging/$p"; done
+          python3 qa-r130-scambi/install.py dist-staging
+          node --check dist-staging/assets/index-4C3M3Nce.js
+          sha256sum qa-r130-scambi/install.py dist-staging/assets/index-4C3M3Nce.js dist-staging/assets/index-NOLCrPSa.css
+      - name: Build native QA from previously tested CDP harness
+        run: |
+          curl -fsSL --retry 5 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/1aff5789189b6314baadb818de8785b8f66e4ddc/qa-r129-ada/qa.mjs" -o qa-r130-scambi/helper.mjs
+          python3 -c 'from pathlib import Path;p=Path("qa-r130-scambi/helper.mjs");s=p.read_text();p.write_text(s[:s.index(" const width=Number(process.env.R128_WIDTH")]+Path("qa-r130-scambi/test.mjs").read_text())'
+      - name: Real shop native touch exchange, cancellation and dispense
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+        run: node qa-r130-scambi/helper.mjs dist-staging native-${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r130-scambi-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}
+            dist-staging/assets/index-4C3M3Nce.js
+            dist-staging/assets/index-NOLCrPSa.css
