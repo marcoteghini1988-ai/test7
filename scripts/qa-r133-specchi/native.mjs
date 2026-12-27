@@ -4,7 +4,7 @@ import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync
 import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
 const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
-const pin='c391d57bcfb299db72b91b97c545d8e5b080869f';
+const pin='f3e2d18f4421f8c82ff5d30f831c4635e39c7dc3';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
 const map=await (await fetch(root+'asset-map.json')).json();
 const observed=new Set(),patched=new Set();
@@ -208,10 +208,13 @@ try{
  const width=Number(process.env.R133_WIDTH||393),height=width===393?852:920;const rec={width,height,fixtureOnly:true,steps:[],errors:[]};
  const room='dialog#casa-degli-specchi[open]';
  const snap=()=>ev(`(()=>{const d=${docExpr('luce')},r=d?.querySelector('#casa-degli-specchi[open]');if(!r)return null;const p=r.querySelector('.r133-stage:not([hidden])'),a=p?.querySelector('.r133-guardian'),g=p?.querySelector('.r133-gate'),m=p?.querySelector('.r133-mirror'),img=p?.querySelector('.r133-background'),f=p?.querySelector('.r133-gate-wing'),rays=p?.querySelector('.r133-rays'),clue=p?.querySelector('.r133-clue'),gem=p?.querySelector('.r133-gem'),rct=e=>e?e.getBoundingClientRect().toJSON():null,cs=e=>e?d.defaultView.getComputedStyle(e):null,ledger=d.defaultView.EclissiAnelloCripta?.read?.();return{data:{...r.dataset},visibleRooms:[...r.querySelectorAll('.r133-stage:not([hidden])')].map(e=>e.dataset.room),stageRect:rct(p),stageMotion:p?.dataset.motion,actor:{name:a?.dataset.guardian,disabled:a?.disabled,rect:rct(a),img:a?.querySelector('img')?.naturalWidth,opacity:cs(a)?.opacity,transform:cs(a)?.transform},gate:g&&{closed:g.dataset.closed,disabled:g.disabled,rect:rct(g),wing:cs(f)?.transform},mirror:{rect:rct(m),rotation:cs(p?.querySelector('.r133-rotor'))?.transform},beam:{aligned:rays?.dataset.aligned,path:rays?.querySelector('.r133-outgoing-core')?.getAttribute('d'),opacity:rays?.style.getPropertyValue('--beam-opacity')},background:{src:img?.src,naturalWidth:img?.naturalWidth,naturalHeight:img?.naturalHeight},gem:gem&&{hidden:gem.hidden,rect:rct(gem),filter:cs(gem)?.filter},clue:clue&&{hidden:clue.hidden,rect:rct(clue),filter:cs(clue)?.filter},claimHidden:r.querySelector('.specchi-premio .specchi-key')?.hidden,receipt:r.querySelector('.specchi-ricevuta')?.textContent,ledger:{gem:ledger?.fragments?.luce===true,clue:ledger?.clues?.['anello-indizio-luce']===true},viewport:{width:d.defaultView.innerWidth,height:d.defaultView.innerHeight}}})()`);
- const expect=async(i,phase,ms=12000)=>await wait(async()=>{let s=await snap();return s?.data?.sala===String(i)&&s.data.fase===phase?s:null},'native room '+i+' '+phase,ms);
+ const expect=async(i,phase,ms=12000)=>await wait(async()=>{let s=await snap();return s?.data?.sala===String(i)&&s.data.fase===phase&&(phase!=='attesa'||!s.stageMotion)?s:null},'native room '+i+' '+phase,ms);
  const visible=(s)=>s.actor.rect.left>=-.5&&s.actor.rect.right<=s.viewport.width+.5&&s.actor.rect.top>=0&&s.actor.rect.bottom<=s.viewport.height+.5&&s.actor.img>0;
  const mount=async()=>{
-  await safeTap('button.edificio[data-edificio="landmark"]',35000);await sleep(550);
+  await closeMapIfOpen();await sleep(400);
+  const oldEntry=await touchRect('button.enter,button#enter');
+  if(oldEntry){await tap(oldEntry);}
+  else{await safeTap('button.edificio[data-edificio="landmark"]',35000);await sleep(550);}
   if(!(await rect(room))){const entry=await wait(async()=>await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$'),'actual landmark entry',15000);await tap(entry);}
   await wait(()=>rect(room),'native Casa degli Specchi',35000);
   await wait(async()=>{const s=await snap();return s?.background?.naturalWidth>0&&s.actor.img>0?s:null},'actual authored artwork loaded',30000);
@@ -244,12 +247,12 @@ try{
  await goCity('luce',true);await dismissGreeting();await capture(width+'-city');
  await mount();await goSequence(false);
  let win=await expect(3,'premio');assert.equal(win.ledger.gem,false);assert.equal(win.ledger.clue,false);assert.equal(win.gem.hidden,false);assert.equal(win.clue.hidden,false);assert.equal(win.claimHidden,false);
- await safeTap(room+' .specchi-premio:not([hidden]) button.specchi-key');let got=await expect(3,'raccolto');assert.equal(got.ledger.gem,true);assert.equal(got.ledger.clue,true);assert.equal(got.claimHidden,true);assert.equal(got.gem.hidden,true);assert.equal(got.clue.hidden,true);rec.reward=got;await capture(width+'-claimed');
+ await safeTap(room+' .specchi-premio:not([hidden]) button.specchi-key');
+ rec.flights=await ev(`(()=>{const d=${docExpr('luce')};return [...document.querySelectorAll('.r80-reward-flight'),...d.querySelectorAll('.r80-reward-flight')].map(e=>({...e.dataset}))})()`);await capture(width+'-reward-flight');
+ let got=await expect(3,'raccolto');assert.equal(got.ledger.gem,true);assert.equal(got.ledger.clue,true);assert.equal(got.claimHidden,true);assert.equal(got.gem.hidden,true);assert.equal(got.clue.hidden,true);rec.reward=got;await capture(width+'-claimed');
  await safeTap(room+' .specchi-exit');await wait(async()=>!(await snap()),'exit to Luce');
  await mount();await goSequence(true);let replay=await expect(3,'raccolto');assert.equal(replay.ledger.gem,true);assert.equal(replay.ledger.clue,true);assert.equal(replay.claimHidden,true);rec.replay=replay;
  await safeTap(room+' .specchi-exit');await wait(async()=>!(await snap()),'return second time');rec.returned=true;rec.result='PASS';
  }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});rec.diagnostics=await details().catch(()=>null);}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('/specchi/'));if(rec.errors.length)console.log('Runtime errors',JSON.stringify(rec.errors));console.log('R133 report',JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
-
-// Run native stage candidate.
