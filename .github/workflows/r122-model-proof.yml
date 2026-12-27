@@ -1,0 +1,416 @@
+name: R122 illustrated Mira material and motion proof
+on:
+  push:
+    branches: [qa-r122-mira-illustrated]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout only approved prototype artwork
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r122-model-art
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg python3-pil python3-numpy
+      - name: Download prior native Fold screenshot evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: r118-mira-720
+          github-token: ${{ github.token }}
+          run-id: 52121334985
+          path: reference
+      - name: Download previous R121 render for benchmark
+        uses: actions/download-artifact@v4
+        with:
+          name: r121-model-proof
+          github-token: ${{ github.token }}
+          run-id: 52130926544
+          path: previous
+      - name: Fetch actual accepted shop clerk Lia reference only
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage/assets/atlas-00-CZTcnR1i.webp' -o liaison.webp
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          Image.open('liaison.webp').crop((0,0,330,390)).save('lia-reference.png')
+          PY
+      - name: Download original MIT models and motions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p modelproof/source modelproof/frames
+          cd modelproof
+          python3 - <<'PY'
+          import json,urllib.request,pathlib,os,subprocess
+          U='https://api.github.com/repos/microsoft/Microsoft-Rocketbox/git/trees/master?recursive=1'
+          req=urllib.request.Request(U,headers={'User-Agent':'Eclissi-model-proof','Authorization':'Bearer '+os.environ['GH_TOKEN']})
+          try:
+           data=json.load(urllib.request.urlopen(req,timeout=60))
+           paths=[x['path'] for x in data['tree'] if x['type']=='blob']
+          except Exception as e:
+           print('API fallback',e,flush=True)
+           subprocess.run(['git','clone','--filter=blob:none','--no-checkout','--depth=1','https://github.com/microsoft/Microsoft-Rocketbox.git','rocketbox-tree'],check=True)
+           paths=subprocess.check_output(['git','-C','rocketbox-tree','ls-tree','-r','--name-only','HEAD'],text=True).splitlines()
+          def d(name,p):
+           print(name,p,flush=True)
+           url='https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/'+urllib.parse.quote(p)
+           a=urllib.request.urlopen(url,timeout=120).read()
+           pathlib.Path('source',name).write_bytes(a)
+          for n,folder in [('construction','Construction_Female_01'),('adult04','Female_Adult_04')]:
+           opts=[p for p in paths if '/'+folder+'/' in p and p.lower().endswith('/'+folder.lower()+'.fbx')]
+           assert opts,(n,folder)
+           d(n+'.fbx',opts[0])
+           for p in paths:
+            if p.startswith('Assets/') and '/'+folder+'/' in p and p.lower().endswith('.tga'):
+             f=pathlib.Path(p).name
+             if any(s in f.lower() for s in ('body_color','body_normal','head_color','head_normal','opacity_color')):
+              d(f,p)
+          for n,key in [('walk','f_walk_neutral_01'),('work','f_work_mid')]:
+           opts=[p for p in paths if key in pathlib.Path(p).stem.lower() and p.lower().endswith('.fbx')]
+           print('motion candidates',key,opts,flush=True)
+           if not opts:
+            opts=[p for p in paths if 'animations' in p.lower() and p.lower().endswith('.fbx') and all(x in p.lower() for x in key.split('_')[1:])]
+           assert opts,(key,[p for p in paths if 'animations' in p.lower() and 'walk' in p.lower()][:30])
+           opts.sort(key=lambda p:(not p.startswith('Assets/'), 'motextr' not in p.lower(),len(p)))
+           d(n+'.fbx',opts[0])
+          d('LICENSE',next(p for p in paths if p.lower() in ('license','license.md','license.txt')))
+          PY
+      - name: Validate aligned authored 2048 UVs and preserve anatomical islands
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageFilter,ImageEnhance
+          import numpy as np
+          from pathlib import Path
+          S=Path('modelproof/source'); A=Path('qa-r122-model-art')
+          def fit(path,sz):
+           return Image.open(path).convert('RGB').resize(sz,Image.Resampling.LANCZOS)
+          def align(src,art,out,kind):
+           orig=Image.open(S/src).convert('RGB'); authored=fit(A/art,orig.size)
+           a=np.asarray(orig).astype(float);b=np.asarray(authored).astype(float)
+           sm=a.max(2)>10;gm=b.max(2)>10;cov=(sm&gm).sum()/sm.sum()
+           print(kind,'UV island coverage',round(cov,5),'shape IoU',round((sm&gm).sum()/(sm|gm).sum(),5))
+           assert cov>.92,(kind,cov)
+           # Use original UV layout and artist texture with color-matched border repair.
+           repaired=np.asarray(authored.filter(ImageFilter.MaxFilter(7))).astype(float)
+           b=np.where((sm&~gm)[...,None],repaired,b)
+           if kind=='head':
+            Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]]
+            X=X/(a.shape[1]-1);Y=Y/(a.shape[0]-1)
+            # Original iris and mouth interior UV locations remain pixel-identical.
+            # Their artwork is preserved because pupil/root location must not move.
+            interior=(X<.193)&(Y>.62)
+            iris=(X>.19)&(X<.36)&(Y>.84)
+            b[interior|iris]=a[interior|iris]
+            radial=((X-.283)**2+(Y-.912)**2)<.036**2
+            mask=iris&radial
+            b[mask]*=[1.17,.82,.59]
+            # Keep fine original skin material alignment at atlas boundaries.
+            # Authored visible skin and hair remain unchanged except detail island.
+           Image.fromarray(np.uint8(np.clip(b,0,255)),'RGB').save(S/out)
+          align('f101_body_color.tga','body-authored.webp','body-aligned.png','body')
+          align('f004_head_color.tga','head-authored.png','head-aligned.png','head')
+          # Original real individual strand alpha topology is not touched. Recolor cap
+          # hair cards to the exact artist-authored chestnut palette while preserving
+          # tonal strand contrast, eyebrows and eyelashes.
+          hair=Image.open(S/'f004_opacity_color.tga').convert('RGBA')
+          h=np.asarray(hair).astype(float);lum=h[:,:,:3]@[.25,.65,.1]
+          rgb=np.stack([12+lum*.51,6+lum*.275,4+lum*.17],axis=2)
+          h[:,:,:3]=rgb
+          # Existing alpha and real strand edge detail preserved.
+          Image.fromarray(np.uint8(np.clip(h,0,255)),'RGBA').save(S/'hair-aligned.png')
+          PY
+      - name: Rebuild custom workwear and render authentic captured sequence
+        shell: bash
+        run: |
+          cd modelproof
+          cat > build.py <<'PY'
+          import bpy, bmesh, math
+          from pathlib import Path
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from mathutils.kdtree import KDTree
+          from bpy_extras.object_utils import world_to_camera_view
+          D=Path.cwd(); S=D/'source'; sc=bpy.context.scene
+          bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+          def imp(path):
+           old=set(bpy.data.objects)
+           bpy.ops.import_scene.fbx(filepath=str(path))
+           new=[o for o in bpy.data.objects if o not in old]
+           a=max((o for o in new if o.type=='ARMATURE'),key=lambda o:len(o.data.bones))
+           meshes=[o for o in new if o.type=='MESH'];m=max(meshes,key=lambda o:len(o.data.vertices)) if meshes else None
+           return a,m,new
+          rig,body,objects=imp(S/'construction.fbx')
+          ar,head,other=imp(S/'adult04.fbx')
+          print('ORIGINAL',rig.name,body.name,len(body.data.vertices),[(i,m.name) for i,m in enumerate(body.data.materials)],head.name,len(head.data.vertices),[(i,m.name) for i,m in enumerate(head.data.materials)],flush=True)
+          def subset(ob,keep):
+           bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index not in keep],context='FACES')
+           bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+           bm.to_mesh(ob.data);bm.free();ob.data.update()
+          subset(body,{0});subset(head,{1,2})
+          # Keep the whole real head/hair geometry and identical Rocketbox weighted skeleton.
+          mw=head.matrix_world.copy()
+          head.parent=rig;head.matrix_world=mw
+          for m in head.modifiers:
+           if m.type=='ARMATURE':m.object=rig;m.use_deform_preserve_volume=True
+          for ob in other:
+           if ob!=head:bpy.data.objects.remove(ob,do_unlink=True)
+          for ob in objects:
+           if ob not in (rig,body):ob.hide_render=True
+          rig.name='Mira_Rig_80bones';body.name='Mira_Physical_Workwear';head.name='Mira_Detailed_Head_Hair'
+          rig.animation_data_clear()
+          for o in (body,head):
+           for f in o.data.polygons:f.use_smooth=True
+          # Actual photographic native UV maps, not a screen-space face overlay.
+          def find(key):return next(p for p in S.iterdir() if key.lower() in p.name.lower())
+          def pbr(name,col,norm,rough=.7,alpha=False):
+           m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;pr=n.get('Principled BSDF')
+           pr.inputs['Roughness'].default_value=rough
+           if 'Specular IOR Level' in pr.inputs:pr.inputs['Specular IOR Level'].default_value=.23
+           if 'skin' in name and 'Subsurface Weight' in pr.inputs:pr.inputs['Subsurface Weight'].default_value=.028
+           if 'canvas' in name and 'Sheen Weight' in pr.inputs:pr.inputs['Sheen Weight'].default_value=.16
+           c=n.new('ShaderNodeTexImage');c.image=bpy.data.images.load(str(col));l.new(c.outputs['Color'],pr.inputs['Base Color'])
+           if norm:
+            nm=n.new('ShaderNodeTexImage');nm.image=bpy.data.images.load(str(norm));nm.image.colorspace_settings.name='Non-Color'
+            nn=n.new('ShaderNodeNormalMap');nn.inputs['Strength'].default_value=.7;l.new(nm.outputs['Color'],nn.inputs['Color']);l.new(nn.outputs['Normal'],pr.inputs['Normal'])
+           if alpha:l.new(c.outputs['Alpha'],pr.inputs['Alpha'])
+           if 'canvas' in name:
+            gray=n.new('ShaderNodeRGBToBW');l.new(c.outputs['Color'],gray.inputs[0])
+            bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.14;bump.inputs['Distance'].default_value=.002
+            l.new(gray.outputs[0],bump.inputs['Height'])
+            if norm:l.new(nn.outputs['Normal'],bump.inputs['Normal'])
+            l.new(bump.outputs['Normal'],pr.inputs['Normal'])
+           return m
+          body.data.materials[0]=pbr('Mira authored rich canvas UV',find('body-aligned'),find('f101_body_normal'),.82)
+          head.data.materials[1]=pbr('Mira illustrated warm skin and eyes',find('head-aligned'),find('f004_head_normal'),.57)
+          head.data.materials[2]=pbr('Mira true chestnut hair strand cards',find('hair-aligned'),None,.65,True)
+          # Separate real head skin geometry from finely alpha-mapped hair so
+          # smoothing affects facial silhouette but not individual strands.
+          hair=head.copy();hair.data=head.data.copy();sc.collection.objects.link(hair)
+          hair.name='Mira_Chestnut_Individual_Hair_Cards';subset(hair,{2});subset(head,{1})
+          for f in head.data.polygons:f.use_smooth=True
+          sub=head.modifiers.new('Refined facial silhouette','SUBSURF');sub.levels=1;sub.render_levels=1
+          # Smooth actual body contour and joints without altering pose or UV artwork.
+          sm=body.modifiers.new('Refined cloth silhouette','SUBSURF');sm.levels=1;sm.render_levels=1
+          bpy.context.view_layer.update()
+          dg=bpy.context.evaluated_depsgraph_get();bvh=BVHTree.FromObject(body,dg);inv=body.matrix_world.inverted()
+          kd=KDTree(len(body.data.vertices))
+          for v in body.data.vertices:kd.insert(body.matrix_world@v.co,v.index)
+          kd.balance()
+          def cloth(name,col):
+           m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*col,1);p.inputs['Roughness'].default_value=.78;return m
+          navy=cloth('Slate-blue heavy work fabric',(.025,.055,.105));flap=cloth('Dark charcoal binding',(.015,.025,.04));amber=cloth('Amber station insignia',(.5,.2,.03))
+          def panel(name,x,z,w,h,mat,out=.007):
+           vs=[];fs=[];steps=6
+           for j in range(steps+1):
+            for i in range(steps+1):
+             ox=x+w*(i/steps-.5);oz=z+h*(j/steps-.5)
+             hit=bvh.ray_cast(inv@Vector((ox,-.55,oz)),(inv.to_3x3()@Vector((0,1,0))).normalized(),200)[0]
+             if hit is None:return
+             v=body.matrix_world@hit;v.y-=out;vs.append(v)
+           for j in range(steps):
+            for i in range(steps):
+             v=j*(steps+1)+i;fs.append((v,v+1,v+steps+2,v+steps+1))
+           me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);me.update();ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);me.materials.append(mat)
+           for vg in body.vertex_groups:ob.vertex_groups.new(name=vg.name)
+           for j,v in enumerate(vs):
+            _,ix,_=kd.find(v)
+            for g in body.data.vertices[ix].groups:ob.vertex_groups[g.group].add([j],g.weight,'REPLACE')
+           ob.parent=rig;ob.matrix_parent_inverse=rig.matrix_world.inverted();ob.matrix_world=Matrix.Identity(4)
+           a=ob.modifiers.new('Skin weights','ARMATURE');a.object=rig;a.use_deform_preserve_volume=True
+           s=ob.modifiers.new('Actual pocket thickness','SOLIDIFY');s.thickness=.003;s.offset=0
+           b=ob.modifiers.new('Rounded fabric seams','BEVEL');b.width=.0018;b.segments=2
+           return ob
+          for x in (-.092,.092):
+           panel('Physical utility pocket',x,1.203,.104,.102,navy)
+           panel('Physical flap',x,1.252,.113,.035,flap,.009)
+          panel('Station patch',-.105,1.34,.073,.028,amber,.007)
+          leather=cloth('Tool pouch worn leather',(.045,.026,.015))
+          bronze=cloth('Dark bronze hardware',(.19,.10,.045))
+          panel('Hip tool pouch real volume',-.145,.93,.092,.13,leather,.016)
+          panel('Hip pouch top flap',-.145,.98,.097,.027,navy,.021)
+          panel('Hip pouch bronze clasp',-.145,.976,.022,.021,bronze,.024)
+          for x in (-.092,.092):panel('Raised pocket button',x,1.25,.013,.013,bronze,.012)
+          def aim(ob,p):ob.rotation_euler=(Vector(p)-ob.location).to_track_quat('-Z','Y').to_euler()
+          def lamp(n,loc,e,col,sz):
+           l=bpy.data.lights.new(n,'AREA');l.energy=e;l.color=col;l.shape='DISK';l.size=sz;o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);o.location=loc;aim(o,(0,0,1))
+          lamp('Warm painted central key',(-3.4,-3.8,4.7),520,(1,.64,.37),2.3)
+          lamp('Soft cool bounce',(3.7,-3,2.5),145,(.59,.77,1),3.1)
+          lamp('Cool rim',(1.9,3.8,3.7),250,(.31,.66,1),2.1)
+          lamp('Warm hair strand rim',(-.4,.5,4.5),120,(1,.85,.58),2.3)
+          sc.world=bpy.data.worlds.new('Dark studio');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.16,.19,.23,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.28
+          c=bpy.data.cameras.new('Game orthographic');c.type='ORTHO';c.ortho_scale=2.05;cam=bpy.data.objects.new('Game orthographic',c);sc.collection.objects.link(cam);sc.camera=cam;cam.location=(3.1,-6.8,2.65);aim(cam,(0,0,.92))
+          sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=72;sc.cycles.use_denoising=False;sc.cycles.max_bounces=4
+          sc.render.resolution_x=720;sc.render.resolution_y=930;sc.render.resolution_percentage=100
+          sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=True
+          sc.view_settings.view_transform='AgX';sc.view_settings.exposure=.05
+          try:sc.view_settings.look='AgX - Medium High Contrast'
+          except:pass
+          motions={}
+          for n in ('walk','work'):
+           sr,_,o=imp(S/(n+'.fbx'));motions[n]=sr
+           for elem in o:elem.hide_render=True
+          def source_pose(name,frame):
+           sc.frame_set(int(frame),subframe=frame-int(frame));bpy.context.view_layer.update()
+           sr=motions[name];mw=sr.matrix_world.copy();p=mw@sr.pose.bones['Bip01 Pelvis'].head
+           root=Vector((p.x,p.y,0));rm=rig.matrix_world.inverted()
+           result={}
+           for b in rig.pose.bones:
+            if b.name in sr.pose.bones:
+             w=mw@sr.pose.bones[b.name].matrix.copy();w.translation-=root;result[b.name]=rm@w
+           return result
+          def local_pose(m):
+           out={}
+           for b in rig.pose.bones:
+            if b.name not in m:continue
+            p=b.parent
+            out[b.name]=b.bone.convert_local_to_pose(m[b.name],b.bone.matrix_local,**(dict(parent_matrix=m[p.name],parent_matrix_local=p.bone.matrix_local) if p and p.name in m else {}),invert=True)
+           return out
+          def mix(a,b,t):
+           o={}
+           for n in a:
+            al,aq,asc=a[n].decompose();bl,bq,bsc=b[n].decompose()
+            o[n]=Matrix.LocRotScale(al.lerp(bl,t),aq.slerp(bq,t),asc.lerp(bsc,t))
+           return o
+          def apply(p,yaw=0):
+           for b in rig.pose.bones:
+            if b.name in p:b.matrix_basis=p[b.name]
+           rig.rotation_euler.z=yaw;bpy.context.view_layer.update()
+          def render(fn):
+           sc.render.filepath=str(D/fn);bpy.ops.render.render(write_still=True)
+          apply(local_pose(source_pose('work',1)))
+          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92));render('portrait-full.png')
+          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,1.52));c.ortho_scale=.63
+          render('face-detail.png')
+          bpy.ops.file.pack_all()
+          bpy.ops.wm.save_as_mainfile(filepath=str(D/'reusable-model.blend'))
+          c.ortho_scale=2.05;cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92))
+          sc.render.resolution_x=360;sc.render.resolution_y=464;sc.cycles.samples=12
+          anchor=world_to_camera_view(sc,cam,Vector((0,0,0)));(D/'anchor.txt').write_text(f'{anchor.x} {anchor.y}')
+          a=local_pose(source_pose('walk',35));b=local_pose(source_pose('work',1))
+          for i in range(96):
+           if i<28:p=local_pose(source_pose('walk',1+i*1.25));yaw=0
+           elif i<40:
+            t=(i-28)/11;t=t*t*(3-2*t);p=mix(a,b,t);yaw=-.55*t
+           else:p=local_pose(source_pose('work',1+(i-40)*1.25));yaw=-.55
+           apply(p,yaw);render(f'frames/{i:03d}.png')
+           print('FRAME',i,flush=True)
+          print('MODEL_PROOF_OK',len(rig.data.bones),flush=True)
+          PY
+          blender --version | head -2
+          blender -b -t 4 --python-exit-code 1 --python build.py > render.log 2>&1 || { tail -100 render.log; exit 1; }
+          cat render.log | tail -15
+          test -f frames/095.png
+      - name: Encode portable video
+        if: always()
+        run: |
+          cd modelproof
+          if test -f frames/000.png; then
+            ffmpeg -y -v error -framerate 24 -i frames/%03d.png -vf "format=rgba,colorchannelmixer=aa=1,format=yuv420p" -c:v libx264 -movflags +faststart -crf 18 model-motion.mp4
+          fi
+      - name: Compose same-scale proof in actual previously verified game screenshot
+        if: always()
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageDraw,ImageFilter,ImageFont
+          from pathlib import Path
+          import base64,io
+          D=Path('modelproof'); R=Path('reference')
+          if not (D/'frames'/'095.png').exists(): exit(0)
+          basefile=next(R.rglob('720-mira-work.png'))
+          otherfile=next(R.rglob('720-mira-push.png'))
+          before=Image.open(basefile).convert('RGBA')
+          base=before.copy();other=Image.open(otherfile).convert('RGBA')
+          assert base.size==(720,920),base.size
+          base.paste(other.crop((211,570,257,704)),(211,570))
+          F=D/'scene_frames';F.mkdir(exist_ok=True)
+          ax,ay=map(float,(D/'anchor.txt').read_text().split())
+          import statistics
+          factor=.31
+          stablefoot=statistics.median(Image.open(p).convert('RGBA').getbbox()[3] for p in sorted((D/'frames').glob('*.png'))[84:96])*factor
+          print('Ground anchor fixed at',stablefoot)
+          for i,p in enumerate(sorted((D/'frames').glob('*.png'))):
+           pic=base.copy();q=Image.open(p).convert('RGBA')
+           factor=.31;w,h=round(q.width*factor),round(q.height*factor)
+           q=q.resize((w,h),Image.Resampling.LANCZOS)
+           t=min(i/28,1);x=355+(233-355)*t;y=715+(695-715)*t
+           shadow=Image.new('RGBA',pic.size);dr=ImageDraw.Draw(shadow);dr.ellipse((x-15,y-4,x+14,y+3),fill=(0,0,0,115))
+           pic.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(2.5)))
+           pic.alpha_composite(q,(round(x-w*ax),round(y-stablefoot)))
+           pic.convert('RGB').save(F/p.name)
+          after=Image.open(F/'094.png').convert('RGB')
+          # Real accepted Lia benchmark vs previous R121 vs new original character.
+          oldfull=Image.open('previous/portrait-full.png').convert('RGBA')
+          oldface=Image.open('previous/face-detail.png').convert('RGBA')
+          newfull=Image.open(D/'portrait-full.png').convert('RGBA')
+          newface=Image.open(D/'face-detail.png').convert('RGBA')
+          lia=Image.open('lia-reference.png').convert('RGBA')
+          def put(sheet,img,box):
+           q=img.copy();q.thumbnail((box[2],box[3]),Image.Resampling.LANCZOS)
+           sheet.paste(q,(box[0]+(box[2]-q.width)//2,box[1]+(box[3]-q.height)//2),q if q.mode=='RGBA' else None)
+          sheet=Image.new('RGB',(1260,1000),(25,27,30));draw=ImageDraw.Draw(sheet)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          f=ImageFont.truetype(font,24);g=ImageFont.truetype(font,16)
+          labels=[(8,'QUALITÀ DI RIFERIMENTO • LIA'),(420,'MIRA • R121'),(840,'MIRA • NUOVO MODELLO')]
+          for x,l in labels:draw.text((x+10,18),l,fill='white',font=f)
+          put(sheet,lia,(5,60,410,470));put(sheet,oldfull,(425,60,410,470));put(sheet,newfull,(845,60,410,470))
+          draw.text((10,530),'SCENA R118 • SCALA ORIGINALE',font=g,fill='white')
+          draw.text((420,530),'R122 • STESSA SCALA',font=g,fill='white')
+          draw.text((840,530),'VOLTO R121 / R122',font=g,fill='white')
+          put(sheet,before,(5,555,410,430));put(sheet,after,(425,555,410,430))
+          put(sheet,oldface,(840,560,202,265));put(sheet,newface,(1050,560,202,265))
+          # Native crop at identical pixels for the useful fine comparison.
+          put(sheet,before.crop((190,565,270,705)).convert('RGB').resize((160,280)),(850,830,180,158))
+          put(sheet,after.crop((190,565,270,705)).convert('RGB').resize((160,280)),(1058,830,180,158))
+          sheet.save(D/'comparison.jpg',quality=91)
+          # Full sequence contact sheet checks authentic motion and consistent scale.
+          seq=Image.new('RGB',(1200,480),(25,27,30));sd=ImageDraw.Draw(seq)
+          for j,k in enumerate([0,13,27,40,65,95]):
+           q=Image.open(D/'frames'/f'{k:03d}.png').convert('RGBA')
+           put(seq,q,(j*200,20,196,280));sd.text((j*200+7,310),f'F{k:02d}',font=g,fill='white')
+           sc=Image.open(F/f'{k:03d}.png').convert('RGB').crop((180,555,405,735))
+           put(seq,sc,(j*200,340,196,135))
+          seq.save(D/'sequence.jpg',quality=89)
+          # Log review sheets survive cloud resets and can be inspected before sharing.
+          for label,im in [('QAIMAGE',sheet),('QASEQUENCE',seq)]:
+           q=im.copy();q.thumbnail((1000,794));buf=io.BytesIO();q.save(buf,format='JPEG',quality=68)
+           v=base64.b64encode(buf.getvalue()).decode()
+           for i in range(0,len(v),4000):print(label+str(i//4000).zfill(3)+':'+v[i:i+4000])
+          PY
+          if test -f modelproof/scene_frames/047.png; then
+            ffmpeg -y -v error -framerate 24 -i modelproof/scene_frames/%03d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart modelproof/scene-motion.mp4
+          fi
+      - name: Store rendered proof independently of computer
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r122-model-proof
+          path: |
+            modelproof/portrait-full.png
+            modelproof/face-detail.png
+            modelproof/model-motion.mp4
+            modelproof/scene-motion.mp4
+            modelproof/comparison.jpg
+            modelproof/sequence.jpg
+            qa-r122-model-art/concept.png
+            modelproof/render.log
+            modelproof/anchor.txt
+            modelproof/frames/
+            modelproof/source/LICENSE
+          retention-days: 10
+      - name: Preserve reusable packed model separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r122-reusable-model
+          path: |
+            modelproof/reusable-model.blend
+            modelproof/build.py
+            modelproof/source/LICENSE
+          retention-days: 10
