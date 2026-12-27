@@ -37,7 +37,7 @@ const im=(c,src)=>Object.assign(n('img',c),{src,alt:'',decoding:'async',draggabl
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let session=false, ac;
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
 const legendary={id:'reserved-gravity-legendary',name:'Robot Attack Gravità — da approvare',rarity:'Leggendaria',reserved:true};
-const packet=()=>frameElement?.gravitaWallet?.packetArt?.()||new URL('../../fulmine/frammento/arte/pacchetto.svg',base).href;
+const packet=()=>'/test7/collaudo-gioco/r134-pack-art/gravita-special.webp';
 function sound(action){
  try{
   if(localStorage.getItem('eclissi_muted_sfx')==='true')return;

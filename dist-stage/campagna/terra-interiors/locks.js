@@ -38,7 +38,7 @@ const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(con
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
 const legendReserved={id:'terra-legendaria-riservata',name:'Robot Attack Terra da confermare',rarity:'Leggendaria',reserved:true};
 const bridge=()=>frameElement?.terraWallet;
-const packetArt=()=>bridge()?.packetArt?.()||new URL('art/pacchetto.svg',base).href;
+const packetArt=()=>'/test7/collaudo-gioco/r134-pack-art/terra-special.webp';
 function sound(action){
  try{
   if(localStorage.getItem('eclissi_muted_sfx')==='true')return;

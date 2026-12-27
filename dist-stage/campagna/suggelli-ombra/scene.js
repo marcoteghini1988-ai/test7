@@ -187,7 +187,7 @@ function open({onClose,eco,onUpdate}={}){
    if(mode||busy||st[1]<2)return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Ombra');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
-   const pack=create('div','slipcase'),skin=im('foil',new URL('art/pacchetto.svg',base).href),tray=create('div','inner-tray'),hint=create('footer');
+   const pack=create('div','slipcase'),skin=im('foil','/test7/collaudo-gioco/r134-pack-art/ombra-special.webp'),tray=create('div','inner-tray'),hint=create('footer');
    tray.append(create('span','case-back'));pack.append(tray,skin);box.append(pack,hint);host.append(box);
    const cancel=nativeDone('cc-native-cancel','Chiudi',hide);host.append(cancel);
     function control(seal,finish){
@@ -246,7 +246,7 @@ function open({onClose,eco,onUpdate}={}){
    key.style.setProperty('--r112-frag-scale',String(1+(fit-1)*a*a*(3-2*a)));
  });
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])key.addEventListener(evt,()=>key.style.removeProperty('--r112-frag-scale'));
- cart.append(im('os-cart-img',art('baule')),im('os-cart-open',art('baule-aperto')));foil.append(im('os-pack',new URL('art/pacchetto.svg',base).href));
+ cart.append(im('os-cart-img',art('baule')),im('os-cart-open',art('baule-aperto')));foil.append(im('os-pack','/test7/collaudo-gioco/r134-pack-art/ombra-special.webp'));
   track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('os-filters');filters.innerHTML=`<defs><filter id="os-ombra-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);

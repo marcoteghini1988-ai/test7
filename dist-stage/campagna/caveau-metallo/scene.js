@@ -120,7 +120,7 @@ function open({onClose,eco,onUpdate}={}){
  }
  // Native seven-card opening from Fulmine / Luce, including the actual
  // fold, draggable seal, tray motion, and native face-flip animation.
- const packet=()=>frameElement?.caveauWallet?.packetArt?.()||new URL('art/pacchetto.svg',base).href;
+ const packet=()=>'/test7/collaudo-gioco/r134-pack-art/metallo-special.webp';
  const create=n, makeButton=b, label=(el,v)=>{el.setAttribute('aria-label',v);return el;};
  const publicArt=p=>new URL('../../assets/'+p,base).href;
  let packHost=null,packInspect=null;

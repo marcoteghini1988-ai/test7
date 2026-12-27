@@ -41,7 +41,7 @@ const geometry={
  piece:[.50,.835,.092],socket:[.50,.218,.092],seated:[.50,.218,.092],pit:[.50,.775,.535,.096],
  lift:[.50,.778,.33],chest:[.50,.757,.235],display:[.50,.58,.67],
 };
-const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'pacchetto-luce.svg':'../../fulmine/frammento/'+n+'.webp';
+const mapRoom=(s,n)=>n==='sala'?'riflessi-'+s.id+'.webp':n==='alloggio'?'alloggio-'+(s.index===2?'speciale':'comune')+'.svg':n==='frammento'?'prisma-'+(s.index===2?'speciale':'comune')+'.svg':n==='pacchetto'?'/test7/collaudo-gioco/r134-pack-art/luce-special.webp':'../../fulmine/frammento/'+n+'.webp';
 const preload=new Map(), sampleBytes=new Map();
 const mirrorArt=new Image();mirrorArt.src=ref('specchio-r8.webp');
 for(const room of chamberSpecs.filter(s=>s.id!=='destra'))for(const name of ['sala','frammento','alloggio','scarica','bagliore','pacchetto']){
