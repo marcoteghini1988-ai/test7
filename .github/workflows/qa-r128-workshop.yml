@@ -22,7 +22,7 @@ jobs:
       - name: Fetch exact detached R128 candidate map
         run: |
           mkdir -p candidate-staging
-          curl -fsSL --retry 5 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/b7100f71c63aaacd184feafd3598ea8ded89db4d/dist-stage/asset-map.json' -o candidate-staging/asset-map.json
+          cp qa-r128-workshop/asset-map.json candidate-staging/asset-map.json
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -165,9 +165,26 @@ try{
   const building=city==='fulmine'?'.edificio-unita[data-edificio="hangar"]':'button.edificio[data-ruolo="workshop"]';
   await wait(()=>touchRect(building),'native city workshop '+city,50000);
   await closeMapIfOpen();await tap(await wait(()=>touchRect(building),'visible native workshop '+city,30000));
-  await tap(await wait(()=>byText('^Entra$|^Enter$|^Ispeziona$|^Inspect$'),'native enter popover '+city,15000));
+  await tap(await wait(()=>touchRect('button.enter'),'native shadow-DOM enter popover '+city,15000));
   await wait(()=>rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]'),'native workshop opened '+city,45000);
   await sleep(350);
+ }
+ async function proveCover(city){
+  // Luce and Terra offer the native no-cost calibration path from an actual
+  // owned legendary Mother. This is the real workshop controller, not a DOM override.
+  await tap(await wait(()=>touchRect('#motherMachine'),'Mother platform '+city,15000));
+  await tap(await wait(()=>byText('^Posiziona |^Place '),'native dock Mother '+city,15000));
+  await wait(()=>rect('#motherMachine[data-empty="false"]'),'native Mother docked '+city,18000);
+  await sleep(600);
+  if(!(await byText('Avvia prova di taratura|Start calibration')))await tap(await wait(()=>touchRect('#motherMachine'),'docked Mother '+city,15000));
+  await wait(async()=>{const p=await actorInfo(city,'mother');return p?.task==='banco'?p:null},city+' worker at bench before native calibration',25000);
+  await tap(await wait(()=>byText('Avvia prova di taratura|Start calibration'),'native cost-free calibration '+city,15000));
+  const ready=await wait(async()=>{const p=await actorInfo(city,'mother');return p?.energized==='true'&&p.task==='banco'?p:null},city+' real energized upgrade and bench',15000);
+  checkActor(ready,city,'mother');assert.ok(ready.position<30||ready.position>70,'bench outside cover');
+  await sleep(2100);const covered=await actorInfo(city,'mother');assert.equal(covered.energized,'true');assert.equal(covered.task,'banco');checkActor(covered,city,'mother');assert.ok(covered.position<30||covered.position>70);
+  await capture(city+'-mother-cover-'+width);
+  await sleep(1700);const later=await actorInfo(city,'mother');assert.equal(later.energized,'true');assert.equal(later.task,'banco');assert.ok(later.position<30||later.position>70);rec.cover??=[];rec.cover.push({city,activation:ready,closed:covered,later});
+  await capture(city+'-mother-cover-later-'+width);
  }
  async function sample(city,side){
   const v=await wait(async()=>{const p=await actorInfo(city,side);return p?.ready==='ready'&&p?.atlas===city+'-'+side&&p.task==='banco'?p:null},city+' '+side+' visible worker at bench',40000);
@@ -191,6 +208,7 @@ try{
    }
    await tap(await wait(()=>touchRect('button#exit.eclissi-room-return'),'return to native city '+city,20000));await wait(async()=>!(await rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]')),'native workshop return',15000)
   }
+  const coveredCity=group===0?'luce':'terra';await enterCity(coveredCity);await tap(await wait(()=>touchRect('#motherTab'),'mother bay for actual cover',15000));await proveCover(coveredCity);
   rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(rec.error);try{await capture('failure-'+width+'-'+group);console.log(JSON.stringify(await details()))}catch{};}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('crew-r55/r128')||x.includes('crew-r55/crew.mjs'));
