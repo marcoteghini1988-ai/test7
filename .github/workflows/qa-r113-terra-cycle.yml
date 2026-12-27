@@ -1,0 +1,184 @@
+name: R113 Terra boss isolated QA
+on:
+  push:
+    branches:
+      - qa/r113-terra-cycle
+permissions:
+  contents: read
+jobs:
+  browser-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run exact published worker mirror with isolated profile
+        shell: bash
+        run: |
+          mkdir -p /tmp/r113-boss-cycle artifacts
+          cat >/tmp/r113-boss-cycle/qa-r113-public-cycle.mjs <<'R113QA'
+          #!/usr/bin/env node
+          import {createServer} from 'node:http';import {spawn} from 'node:child_process';
+          import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync,readFileSync} from 'node:fs';
+          import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
+          const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
+          const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
+          // In-memory fixture injection exclusively into the localhost test response.
+          // This global NEVER exists in published assets or saved production source.
+          let injected=0;
+          function browserEngineFixture(s){
+           const marker=s.indexOf('Bersaglio non scelto entro il turno');
+           if(marker<0||!s.includes('data-campaign-city-boss'))return null;
+           const head=s.slice(marker-1100,marker),re=/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)=\{\},([\w$]+)=0\)\{return [\w$]+\(([\w$]+)\(\2,\3,\4,\5\),\2,\3\)\}function \6\(/g;
+           const m=[...head.matchAll(re)];if(m.length!==1)throw Error('Resolve prepared turn engine anchor '+m.length);
+           const a=[...s.matchAll(/function ([\w$]+)\(([\w$]+),([\w$]+)=\2\.turn\)\{/g)].filter(m=>s.slice(m.index,m.index+1800).includes('targetKind:'));
+           if(a.length!==1)throw Error('Auto fleet turn engine anchor '+a.length);
+           return s+';globalThis.__r112LocalQaEngine=Object.freeze({resolve:'+m[0][1]+',auto:'+a[0][1]+'});';
+          }
+          const worker='c0e954dbe5320df4addde65f5dc1d2e3774b0421',publicEntry='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html',raw='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+worker+'/dist-stage/';
+          const liveIndex=await (await fetch(publicEntry,{signal:AbortSignal.timeout(60000)})).text();assert(liveIndex.includes('stage-worker-'+worker+'.js'),'published build fingerprint changed');
+          const catalog=await (await fetch(raw+'asset-map.json',{signal:AbortSignal.timeout(60000)})).json();const responseCache=new Map();let requested=0,misses=[];
+          const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.includes('..')){res.writeHead(404).end();return}const logical=f==='index.html'?'gioco.html':f;const [shared,sharedMime]=catalog.shared[logical]||[];const url=shared||raw+(logical==='gioco.html'?'index.html':logical.split('/').map(encodeURIComponent).join('/'));if(!catalog.paths[logical]&&!shared){res.writeHead(404).end();return}requested++;let task=responseCache.get(url);if(!task){task=(async()=>{for(let attempt=0;attempt<3;attempt++){try{const reply=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!reply.ok)throw Error('HTTP '+reply.status);return Buffer.from(await reply.arrayBuffer())}catch(e){if(attempt===2)throw e;}}})();responseCache.set(url,task)}let bytes=await task;res.setHeader('content-type',sharedMime||catalog.paths[logical]||type[extname(f)]||'application/octet-stream');if(/^assets\/index[^/]*\.js$/.test(f)){let js=browserEngineFixture(bytes.toString());if(js){injected++;bytes=Buffer.from(js)}}res.end(bytes)}catch(e){misses.push(req.url+' '+String(e));console.error('Remote mirror error',req.url,String(e));res.writeHead(503).end(String(e));}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;const baseURL='http://127.0.0.1:'+port+prefix+'index.html';const baseOrigin=new URL(baseURL).origin;
+          const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync);assert.ok(chrome);const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--remote-debugging-port=0','--user-data-dir='+mkdtempSync(join(tmpdir(),'r95-library-')),'--no-first-run','about:blank'],{stdio:['ignore','ignore','pipe']});const sleep=ms=>new Promise(r=>setTimeout(r,ms));let output='';proc.stderr.on('data',d=>output+=d.toString());let socket;
+          try{
+           for(let i=0;i<350&&!output.includes('DevTools listening on')&&proc.exitCode===null;i++)await sleep(100);assert(output.includes('DevTools listening on'),'CDP browser unavailable: '+output.slice(-2200));const d=new URL(output.match(/DevTools listening on (ws:\/\/[^\s]+)/)[1]);const target=(await (await fetch('http://'+d.host+'/json/list')).json()).find(x=>x.type==='page');socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((ok,fail)=>{socket.addEventListener('open',ok,{once:true});socket.addEventListener('error',fail,{once:true})});const inf=new Map();let seq=0,errors=[],dialogs=[];const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;inf.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&inf.has(m.id)){const f=inf.get(m.id);inf.delete(m.id);m.error?f.reject(Error(JSON.stringify(m.error))):f.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown'){errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))}else if(m.method==='Page.javascriptDialogOpening'){dialogs.push(m.params.message);void send('Page.handleJavaScriptDialog',{accept:/Abbandonare la battaglia senza ricompense/i.test(m.params.message)});}});const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+           async function wait(fn,label,ms=20000){const t=Date.now();while(Date.now()-t<ms){try{const x=await fn();if(x)return x}catch{}await sleep(180)}throw Error('Missing '+label+': '+String(await ev('document.body?.innerText?.slice(0,2000)')))}
+           const rect=sel=>ev(`(()=>{const sel=${JSON.stringify(sel)};function f(doc,dx=0,dy=0){for(const e of doc.querySelectorAll(sel)){const r=e.getBoundingClientRect();const cs=doc.defaultView.getComputedStyle(e);if(r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled){return {x:r.x+r.width/2+dx,y:r.y+r.height/2+dy,w:r.width,h:r.height,text:e.textContent,aria:e.getAttribute('aria-label'),checked:e.getAttribute('aria-checked'),background:cs.backgroundColor}}}for(const fr of doc.querySelectorAll('iframe')){try{const r=fr.getBoundingClientRect();const a=f(fr.contentDocument,dx+r.x,dy+r.y);if(a)return a}catch{}}return null}return f(document)})()`);const byText=rx=>ev(`(()=>{const re=new RegExp(${JSON.stringify(rx)},'i');function f(doc,dx=0,dy=0){for(const e of doc.querySelectorAll('button')){const r=e.getBoundingClientRect(),cs=doc.defaultView.getComputedStyle(e);if(r.width&&r.height&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled&&re.test((e.innerText||e.getAttribute('aria-label')||'').trim()))return {x:r.x+r.width/2+dx,y:r.y+r.height/2+dy,text:e.innerText}}for(const fr of doc.querySelectorAll('iframe')){try{const r=fr.getBoundingClientRect(),a=f(fr.contentDocument,dx+r.x,dy+r.y);if(a)return a}catch{}}return null}return f(document)})()`);
+           const tap=async(r)=>{assert.ok(r);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y,id:1}]});await sleep(75);await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};const touchRect=sel=>ev(`(()=>{const sel=${JSON.stringify(sel)};
+           function localHit(doc,elem,x,y){let n=doc.elementFromPoint(x,y);for(let i=0;n?.shadowRoot&&i<6;i++){const deep=n.shadowRoot.elementFromPoint(x,y);if(!deep||deep===n)break;n=deep;}return n&&(n===elem||elem.contains(n))}
+           function deepQuery(root,sel){const out=[...root.querySelectorAll(sel)];for(const e of root.querySelectorAll('*'))if(e.shadowRoot)out.push(...deepQuery(e.shadowRoot,sel));return out}
+           function search(doc,sx=1,sy=1,dx=0,dy=0,ancestor=(x,y)=>true){
+             const vw=doc.defaultView.innerWidth,vh=doc.defaultView.innerHeight;
+             for(const e of deepQuery(doc,sel)){const r=e.getBoundingClientRect(),cs=doc.defaultView.getComputedStyle(e);
+               if(!r.width||!r.height||cs.visibility==='hidden'||cs.display==='none'||e.disabled||e.closest('[inert],[hidden],[aria-hidden=true]'))continue;
+               // Building hit boxes may overlap the map grip at their centre. Probe only
+               // points actually inside the desired visible control and frame hit path.
+               for(const fy of [.50,.68,.82,.35,.20,.90,.10])for(const fx of [.50,.35,.65,.20,.80,.10,.90]){
+                 const x=r.x+r.width*fx,y=r.y+r.height*fy;
+                 if(x<12||x>vw-12||y<12||y>vh-12||dx+x*sx<12||dx+x*sx>window.innerWidth-12||dy+y*sy<12||dy+y*sy>window.innerHeight-12||!localHit(doc,e,x,y)||!ancestor(x,y))continue;
+                 return{x:dx+x*sx,y:dy+y*sy,w:r.width*sx,h:r.height*sy,text:e.textContent,aria:e.getAttribute('aria-label'),hit:doc.elementFromPoint(x,y)?.outerHTML?.slice(0,250)};
+               }
+             }
+             for(const fr of doc.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),inner=fr.contentDocument;
+                const fx=r.width/fr.offsetWidth||1,fy=r.height/fr.offsetHeight||1;
+                const bx=r.x+fr.clientLeft*fx,by=r.y+fr.clientTop*fy;
+                const v=search(inner,sx*fx,sy*fy,dx+bx*sx,dy+by*sy,(x,y)=>localHit(doc,fr,bx+x*fx,by+y*fy)&&ancestor(bx+x*fx,by+y*fy));if(v)return v;
+             }catch{}
+             return null;
+           }return search(document)})()`);
+           const hit=async(sel)=>tap(await wait(()=>touchRect(sel),sel));
+           async function closeMapIfOpen(){const m=await touchRect('.pull-grip[aria-expanded="true"]');if(m){console.log('Closing map before Home building touch');await tap(m);await wait(async()=>!(await rect('.pull-grip[aria-expanded="true"]')),'map closed',6000);await sleep(550);}}
+           // qv() is ONLY called after the terrain texture and patches have loaded
+           // and the WebGL renderer's first animation frame runs. The six buttons are
+           // created before those awaits, with unset style.left/top and overlap at a
+           // CSS static fallback position. They are NOT ready merely when DOM exists.
+           const projectedHome=()=>ev(`(()=>{const frame=document.querySelector('iframe.approved-village-city');if(!frame||frame.closest('[inert],[hidden]'))return null;const doc=frame.contentDocument;if(!doc)return null;const plots=[...doc.querySelectorAll('button[data-edificio-home]')];if(plots.length!==6)return null;const out=plots.map(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img[data-plot]');return{id:e.dataset.edificioHome,left:e.style.left,top:e.style.top,iw:img?.style.width,loaded:!!img?.complete&&img.naturalWidth>0,x:r.x,y:r.y,w:r.width,h:r.height};});if(out.some(p=>!p.left||!p.top||!p.iw||!p.loaded||p.w<20||p.h<20))return null;if(new Set(out.map(p=>p.left+':'+p.top)).size!==6)return null;return out;})()`);
+           async function waitHomeProjection(){try{return await wait(async()=>{const a=await projectedHome();if(!a)return null;await sleep(300);const b=await projectedHome();if(JSON.stringify(a)!==JSON.stringify(b))return null;await sleep(300);const c=await projectedHome();if(JSON.stringify(b)!==JSON.stringify(c))return null;return c;},'Home real qv projection/terrain ready',150000);}catch(e){console.error('Home projection diagnostics',await ev(`(()=>{const f=document.querySelector('iframe.approved-village-city'),d=f?.contentDocument;return{outerText:document.body?.innerText?.slice(0,1000),frameSrc:f?.src,frameInert:f?.inert,frameRect:f?.getBoundingClientRect()?.toJSON(),message:d?.querySelector('#message')?.textContent,plots:[...(d?.querySelectorAll('button[data-edificio-home]')||[])].map(b=>({id:b.dataset.edificioHome,left:b.style.left,top:b.style.top,image:b.querySelector('img')?.src,loaded:b.querySelector('img')?.complete,naturalWidth:b.querySelector('img')?.naturalWidth,rect:b.getBoundingClientRect().toJSON()}))}})()`));await capture('home-projection-timeout-'+Date.now());throw e}}
+           async function enterHomeBuilding(id,inside){const sel='button[data-edificio-home="'+id+'"]';await closeMapIfOpen();const projection=await waitHomeProjection();console.log('Home projected plots',projection);await capture('home-'+id+'-before-touch-'+Date.now());const target=await wait(()=>touchRect(sel),'touchable visible '+sel,30000);console.log('Native building tap',id,target);await tap(target);await sleep(500);await capture('home-'+id+'-after-touch-'+Date.now());
+             // The building must be genuinely selected before pressing the entry button.
+             await wait(async()=>await rect(sel+'[aria-pressed="true"]')||await rect(inside),'selected '+id,12000);
+             if(!(await rect(inside))){await hit('button.enter,button#enter');}
+             await wait(()=>rect(inside),'native room '+id,35000);
+           }const capture=async(name)=>{const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(out,name+'.png'),Buffer.from(shot.data,'base64'));};
+          
+           // Native public-path QA. All storage isolated by fresh temporary Chromium profile.
+           // No real purchase, paid pack or actual user account. Optional setup only uses
+           // the trial economy helper, explicitly recorded as fixture-prepared.
+           await send('Page.enable');await send('Runtime.enable');
+           const report=[];
+           const fsel=city=>'#collaudo-'+city+' iframe,iframe[data-territorio="'+city+'"]';
+           const frameExpr=city=>'document.querySelector('+JSON.stringify(fsel(city))+')';
+           const docExpr=city=>'('+frameExpr(city)+')?.contentDocument';
+           const details=()=>ev(`(()=>{const out=[];function scan(d,n=0){if(!d||n>4)return;const buttons=[];function add(r){for(const b of r.querySelectorAll('button')){const a=b.getBoundingClientRect(),c=b.ownerDocument.defaultView.getComputedStyle(b);if(a.width>0&&a.height>0&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0&&buttons.length<45)buttons.push({label:b.innerText.trim().slice(0,100)||b.getAttribute('aria-label')||b.title,disabled:b.disabled,w:Math.round(a.width),h:Math.round(a.height)});}for(const h of r.querySelectorAll('*'))if(h.shadowRoot)add(h.shadowRoot);}add(d);out.push({url:d.URL,text:d.body?.innerText?.slice(0,2200),buttons,dialogs:[...d.querySelectorAll('dialog[open]')].map(e=>({label:e.getAttribute('aria-label'),id:e.id,klass:e.className,text:e.innerText.slice(0,900)})),brokenImages:[...d.images].filter(e=>e.complete&&!e.naturalWidth&&!e.hidden&&e.getBoundingClientRect().width>0).map(e=>e.src).slice(0,12)});for(const fr of d.querySelectorAll('iframe'))try{if(!fr.closest('[hidden],[inert]'))scan(fr.contentDocument,n+1)}catch{}}scan(document);return out})()`);
+           const selectorText=(sel)=>ev(`(()=>{const s=${JSON.stringify(sel)};function find(d){const e=d?.querySelector(s);if(e)return{label:e.getAttribute('aria-label'),text:e.innerText?.slice(0,1600),dataset:{...e.dataset}};for(const f of d?.querySelectorAll('iframe')||[])try{const r=find(f.contentDocument);if(r)return r}catch{}return null}return find(document)})()`);
+           const safeTap=async(sel,ms=12000)=>tap(await wait(()=>touchRect(sel),sel,ms));
+           const maybeTap=async(sel)=>{let r=await touchRect(sel);if(!r)return false;await tap(r);await sleep(250);return true;};
+           async function swipe(sel,left=true,ms=10000){const r=await wait(()=>rect(sel),sel,ms);const y=r.y+r.h*.22,x1=r.x+(left?.28:-.28)*r.w,x2=r.x+(left?-.28:.28)*r.w;await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x1+(x2-x1)*i/16,y,id:1}]});await sleep(22)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(700);}
+           async function boot(){
+            await send('Page.navigate',{url:baseURL});
+            const splash=await wait(async()=>await byText('ENTRA ALLA BASE|ENTER.*BASE')||await touchRect('.pull-grip[aria-expanded]'),'boot',90000);
+            if(await byText('ENTRA ALLA BASE|ENTER.*BASE'))await tap(splash);
+            const end=Date.now()+55000;while(Date.now()<end){if(await touchRect('.pull-grip[aria-expanded]'))return;const input=await rect('input[type="text"]:not([hidden]),input:not([type]):not([hidden])');if(input){await tap(input);await send('Input.insertText',{text:'Collaudo QA Fulmine Luce'});const c=await byText('CONFERMA.*ENTRA|CONFIRM.*ENTER');if(c)await tap(c);}
+             const skip=await byText('^Salta$|^Skip$|^Avanti$|^Next$|^Continua$|^Continue$');if(skip)await tap(skip);await sleep(350);}
+            throw Error('Home map handle not found');
+           }
+           async function dismissGreeting(){
+            for(let n=0;n<6;n++){const q=await touchRect('dialog.fd-vignetta[open] button.jade-key,dialog[open][aria-label*="Arrivo"] button.jade-key');if(!q)break;await tap(q);await sleep(350);}
+           }
+           async function goCity(city,force=false){
+            if(!force&&!(await touchRect('.pull-grip[aria-expanded="true"]'))&&await ev(`(()=>{const f=${frameExpr(city)},r=f?.getBoundingClientRect();return !!f&&!f.closest('[inert],[hidden]')&&!!r?.width&&!!r?.height&&!!f.contentDocument?.querySelector(${JSON.stringify(city==='fulmine'?'#e-centrale':'button.edificio[data-edificio="production"]')})})()`))return;
+            if(force||!(await touchRect('.pull-grip[aria-expanded]')))await boot();
+            const ready=()=>ev(`(()=>{const f=${frameExpr(city)},r=f?.getBoundingClientRect();return !!f&&!f.closest('[inert],[hidden]')&&!!r?.width&&!!r?.height&&!!f.contentDocument?.querySelector(${JSON.stringify(city==='fulmine'?'#e-centrale':'button.edificio[data-edificio="production"]')})})()`);
+            for(let turn=0;turn<5&&!await ready();turn++){
+             if(await touchRect('.pull-grip[aria-expanded="false"]')){await safeTap('.pull-grip[aria-expanded="false"]');await sleep(900);}
+             const map=await touchRect('.pull-grip[aria-expanded="true"]');if(!map){await sleep(1000);continue;}
+             await sleep(900);
+             const target=await touchRect('button.collaudo2040-hotspot[data-territorio="'+city+'"]');
+             if(target){await tap(target);try{await wait(ready,'city click '+city,8000);break}catch(e){console.log('Retry city target '+city+' '+turn);}}
+             await sleep(700);
+            }
+            await wait(ready,'actual city iframe '+city,35000);await sleep(1000);await dismissGreeting();
+           }
+          
+          
+           const city='terra',id='TEN-BOSS-MINERAL',motherId='L03',legacyPlanet=19;
+           const status=()=>ev(`(()=>{const c=JSON.parse(localStorage.getItem('eclissi_ship_collection')||'{}');return {claims:c.approvedGuardianClaims||[],mothers:(c.cards||[]).filter(x=>x.shipId==='L03').length,rarities:(c.cards||[]).filter(x=>x.shipId==='L03').map(x=>x.rarita),stars:c.approvedEncounterBestStars||{}}})()`);
+           const nativeResult=()=>ev(`(()=>{const e=document.querySelector('[data-fleet-side="B"] [data-mother-model]'),v=document.querySelector('.live-viewport[data-campaign-city-boss=true]');return {id:e?.dataset.motherModel,rarity:e?.dataset.motherRarity,practice:v?.dataset.bossPractice,error:document.querySelector('.official-start-error')?.innerText,old:/TITANO PLANETARIO/.test(document.body.innerText)}})()`);
+           async function seed(mode){
+            await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await boot();
+            await ev(`(()=>{const c=JSON.parse(localStorage.getItem('eclissi_ship_collection'));if(!c?.cards)throw Error('stage collection missing');const kept=c.cards.filter(x=>x.shipId!=='L03');c.cards=kept;c.loadout=(c.loadout||[]).filter(i=>kept.some(m=>m.instanceId===i));c.approvedGuardianClaims=(c.approvedGuardianClaims||[]).filter(i=>i!=='TEN-BOSS-MINERAL');c.approvedEncounterBestStars=c.approvedEncounterBestStars||{};for(let i=1;i<=9;i++){const k='TEN-MINERAL-'+String(i).padStart(2,'0');if(${JSON.stringify(mode)}==='native')c.approvedEncounterBestStars[k]=3;else delete c.approvedEncounterBestStars[k];}localStorage.setItem('eclissi_ship_collection',JSON.stringify(c));if(${JSON.stringify(mode)}!=='native'){const levels=JSON.parse(localStorage.getItem('eclissi_unlocked_levels')||'{}'),stars=JSON.parse(localStorage.getItem('eclissi_campaign_stars')||'{}');for(let i=1;i<=9;i++)stars['P19_L'+i]=[true,false,false];levels[19]=${mode==='legacy-won'?11:10};if(${JSON.stringify(mode)}==='legacy-won')stars.P19_L10=[true,false,false];localStorage.setItem('eclissi_unlocked_levels',JSON.stringify(levels));localStorage.setItem('eclissi_campaign_stars',JSON.stringify(stars));}return true})()`);
+            await boot();await goCity(city);assert.equal((await status()).mothers,0,'stage seed must not duplicate removed QA target');
+           }
+           async function openArena(){
+            const entrance=()=>touchRect('button.enter,button#enter');
+            for(let tries=0;tries<4&&!await entrance()&&!await rect('dialog.fa-room[open]');tries++){await safeTap('button[data-edificio="arena"]',20000);await sleep(650);}
+            if(!await rect('dialog.fa-room[open]')){const enter=await wait(entrance,'arena entrance',20000);await tap(enter);}
+            await wait(()=>rect('dialog.fa-room[open]'),'real arena',45000);await sleep(550);
+           }
+           async function beginBoss(){
+            await openArena();await safeTap('dialog.fa-room[open] .fa-boss-hit:not([hidden])',90000);
+            await wait(()=>rect('dialog.fa-room[open] .fa-speech:not([hidden])'),'boss dialogue',25000);
+            for(let i=0;i<2;i++){await safeTap('dialog.fa-room[open] .fa-speech-next',15000);await sleep(250);}
+            await wait(()=>ev(`!!document.querySelector('.live-viewport[data-campaign-city-boss=true]')||!!document.querySelector('.official-start-error')||/TITANO PLANETARIO/.test(document.body.innerText)`),'native boss battle',45000);
+            const b=await nativeResult();assert(!b.old);assert(!b.error,b.error);assert.equal(b.id,motherId);assert.equal(b.rarity,'Leggendaria');assert.equal(b.practice,'false');return b;
+           }
+           async function engineEnd(winner){
+            return ev(`(()=>{const E=globalThis.__r112LocalQaEngine;if(!E)throw Error('No isolated browser engine');const root=document.querySelector('.live-viewport[data-campaign-city-boss=true]');let f=root[Object.keys(root).find(k=>k.startsWith('__reactFiber$'))];let hook;for(;f&&!hook;f=f.return)for(let h=f.memoizedState;h;h=h.next){const v=h.memoizedState;if(v?.phase==='playing'&&v.sides?.A?.ships?.[0]&&v.sides?.B?.ships?.[0]&&h.queue?.dispatch){hook=h;break;}}
+             if(!hook)throw Error('Native battle hook not found');const b=structuredClone(hook.memoizedState),loser=${JSON.stringify(winner)}==='A'?'B':'A';const weakened=b.sides[loser].ships[0];weakened.hp=1;for(const side of ['A','B']){b.sides[side].escorts=[];b.sides[side].reserveEscorts=[];b.sides[side].machines=[];b.sides[side].defenses=[];}b.scouting=null;if(${JSON.stringify(winner)}==='B'){b.turn='B';b.ply=1;}let current=b,turns=0;
+             while(current.phase==='playing'&&turns<100){const before=current.ply,who=current.turn,order=E.auto(current,who),r=E.resolve(current,who,order,current.turnStartedAtMs+10000);if(!r.ok||r.battle.ply<=before&&r.battle.phase!=='finished')throw Error('Official turn failed: '+(r.reason||'did not advance'));current=r.battle;turns++;}
+             if(current.phase!=='finished'||current.winner!==${JSON.stringify(winner)})throw Error('Fixture engine produced '+current.phase+'/'+current.winner+' after '+turns+' turns');hook.queue.dispatch(current);return{winner:current.winner,turns,mother:current.sides.B.ships[0].id,fixture:'initial losing mother HP=1, no support roster; all turns resolved by same actual loaded engine'}})()`);
+           }
+           async function finish(){await wait(()=>rect('.live-end'),'native result overlay',30000);await tap(await wait(()=>byText('CONFERMA E TORNA'),'native result confirmation',30000));await wait(()=>ev(`!document.querySelector('.live-viewport[data-campaign-city-boss=true]')`),'return to same city',30000);}
+           async function phase(expected){await openArena();await wait(async()=> (await selectorText('dialog.fa-room[open]'))?.dataset.fase===expected,'actual arena phase '+expected,25000);}
+           await send('Emulation.setDeviceMetricsOverride',{width:393,height:852,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+           const variants=process.env.R112_CYCLE_VARIANTS?.split(',')||['native','legacy','legacy-won'];
+           for(const mode of variants){const result={mode,city,fixture:'local only, seeded 9 real-history slots, deterministic weakening before live engine turns'};
+            try{
+             await seed(mode);
+             if(mode==='legacy-won'){await phase('rovina');assert.equal((await status()).mothers,0);await capture(mode+'-honored');result.oldSaveHonored=true;}
+             else{
+              if(process.env.R113_INCLUDE_LOSS==='1'){await beginBoss();await safeTap('button.live-abandon');await wait(()=>ev(`!document.querySelector('.live-viewport[data-campaign-city-boss=true]')`),'cancelled real boss');assert(!(await status()).claims.includes(id));assert.equal((await status()).mothers,0);result.cancel=true;
+              await beginBoss();result.loss=await engineEnd('B');await capture(mode+'-loss');await finish();assert(!(await status()).claims.includes(id));assert.equal((await status()).mothers,0);}
+              // Retry in same city; the ordinary loss repair policy is kept. Fixture
+              // uses fresh owned mother state for next scenario via unique test profile.
+              if(process.env.R113_INCLUDE_LOSS==='1')await seed(mode);await beginBoss();result.win=await engineEnd('A');await wait(async()=> (await status()).claims.includes(id),'native claimed guardian',30000);assert.equal((await status()).mothers,1);assert.deepEqual((await status()).rarities,['Comune']);await capture(mode+'-win');await finish();assert.equal((await status()).mothers,1);assert.deepEqual((await status()).rarities,['Comune']);
+              await phase('rovina');await capture(mode+'-postboss-rovina');await safeTap('dialog.fa-room[open] .fa-exit');
+              const restore=await wait(()=>byText('^Ricostruisci$|^Restaura$|^Restore$|^Rebuild$|^Upgrade$'), 'actual restore button after native claim',20000);await tap(restore);await sleep(600);
+              await phase('aperta');await wait(()=>rect('dialog.fa-room[open] .fa-action:not([disabled])'),'actual rematch unlocked',35000);await capture(mode+'-arena-ricostruita');result.restoration=true;
+              await boot();await goCity(city);await phase('aperta');assert.equal((await status()).mothers,1);assert.deepEqual((await status()).rarities,['Comune']);result.reload=true;
+             }
+             result.status='PASS';
+            }catch(e){result.status='FAIL';result.error=String(e);await capture(mode+'-failure');console.error(result,await details());}
+            report.push(result);writeFileSync(join(out,'report.json'),JSON.stringify({result:'OBSERVED',worker,publicEntry,requested,misses,injected,report,errors,dialogs},null,2));
+           }
+           assert(injected>0,'QA overlay never entered local served engine');assert(report.every(r=>!r.error),report.filter(r=>r.error).map(r=>r.mode+': '+r.error).join('\n'));console.log('R112 boss cycle browser checks',report);
+          }finally{socket?.close();proc.kill();server.close();}
+          R113QA
+          R112_CYCLE_VARIANTS=native timeout 850s node --use-env-proxy /tmp/r113-boss-cycle/qa-r113-public-cycle.mjs /tmp/r113-boss-cycle artifacts | tee artifacts/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r113-terra-boss-cycle
+          path: artifacts
+          retention-days: 7
