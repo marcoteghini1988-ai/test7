@@ -1,0 +1,44 @@
+name: Audit pratico città Fulmine e Luce
+on:
+  push:
+    branches: ['qa/20261227-fulmine-luce']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        city: [fulmine, luce]
+        width: [393, 720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-full-region-20261227
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p "$RUNNER_TEMP/qa" qa-report
+          tar -xzf scripts/qa-full-region-20261227/bundle.tgz -C "$RUNNER_TEMP/qa"
+          node --check "$RUNNER_TEMP/qa/region-f-l.mjs"
+          export R95_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-region'
+          export REGION_CITY='${{ matrix.city }}'
+          export REGION_WIDTH='${{ matrix.width }}'
+          curl -fsSL "$R95_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt || true
+          set +e
+          timeout 1320s node "$RUNNER_TEMP/qa/region-f-l.mjs" "$RUNNER_TEMP/qa" qa-report 2>&1 | tee qa-report/execution.log
+          code=${PIPESTATUS[0]}
+          curl -fsSL "$R95_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-after.txt || true
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ matrix.city }}-${{ matrix.width }}-native"
+          path: qa-report
+          retention-days: 7
+          if-no-files-found: warn
