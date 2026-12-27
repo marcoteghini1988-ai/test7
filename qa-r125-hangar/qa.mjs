@@ -154,7 +154,7 @@ try{
   const ready=()=>ev(`document.querySelector('.bay-stage')?.dataset.arrival==='ready'`);
   async function readGuide(n,name,label){
    let a=await wait(async()=>{let x=await guide();return x?.bay===n?x:null},label,35000);
-   assert.match(a.title,new RegExp(name));await capture(width+'-'+label+'-1');
+   assert.match(a.title,new RegExp(name));assert.ok(await wait(()=>ev("(()=>{const im=document.querySelector('[data-r125-bay] img');return !!(im?.complete&&im.naturalWidth>0)})()"),'portrait decoded'));assert.ok(a.portrait.includes(n===0?'ritratto-tessa-r123.webp':n===1?'ritratto-rafi-r125.webp':'ritratto-noran-r125.webp'));await capture(width+'-'+label+'-1');
    await safeTap('[data-r125-bay] .shg-bubble-actions button:not(.shg-skip)');
    let b=await wait(async()=>{let x=await guide();return x&&x.text!==a.text?x:null},label+' second line',10000);
    await capture(width+'-'+label+'-2');await safeTap('[data-r125-bay] .shg-bubble-actions button:not(.shg-skip)');
