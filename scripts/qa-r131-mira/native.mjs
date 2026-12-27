@@ -240,15 +240,16 @@ try{
  assert.ok(patched.has('fulmine/residenti/arte/cf80/mira-cart-bridge.webp'),'actual corrected bridge fetched');rec.bridge={samples:bridge.length,areas:bridge.map(v=>v.area),frames:[...new Set(bridge.map(v=>v.frame))]};assert.ok(bridge.length&&bridge.every(v=>v.area>3000),'visible full body during cart bridge');
  const badRatio=trace.filter(v=>Math.abs(v.width/v.height-5/6)>.005);assert.equal(badRatio.length,0,'fixed aspect ratio in real native pane');
  const empty=trace.filter(v=>v.bbox&&v.area===0);assert.equal(empty.length,0,'no empty rendered body');
+
  const actualBuild=await touchRect('.fc-pane[aria-hidden=false] button.fc-command.up:not(.fc-speed)');
  if(actualBuild){
-  await tap(actualBuild);await sleep(350);await capture(width+'-upgrade-quote');
-  const confirm=await byText('^Conferma|^Usa.*Prism');
-  if(confirm){await tap(confirm);await sleep(900);const active=await selectorText('.fc-pane[aria-hidden=false]');rec.build={confirmation:!!confirm,pane:active};await capture(width+'-upgrade-start');
-   const buildStart=Date.now();while(Date.now()-buildStart<35000){const v=await state();if(v?.name==='Mira Valli'&&v.mode==='costruzione'&&(v.kind==='tool'||v.kind==='work')){
+  await tap(actualBuild);await wait(()=>touchRect('#preventivo-deposito-voltera[open] nav button:last-child'),'native quote');await capture(width+'-upgrade-quote');
+  await safeTap('#preventivo-deposito-voltera[open] nav button:last-child');await sleep(250);
+  if(await touchRect('#preventivo-deposito-voltera-conferma[open] nav button:last-child')){await capture(width+'-upgrade-prism-confirm');await safeTap('#preventivo-deposito-voltera-conferma[open] nav button:last-child');}
+  const started=await wait(()=>selectorText('.fc-pane[aria-hidden=false][data-in-lavorazione]'),'native actual construction',12000);rec.build={confirmation:true,pane:started};await capture(width+'-upgrade-start');
+  const buildStart=Date.now();while(Date.now()-buildStart<55000){const v=await state();if(v?.name==='Mira Valli'&&v.mode==='costruzione'&&(v.kind==='tool'||v.kind==='work')){
     const c=v.canvas;delete v.canvas;rec.build.motion=v;assert.ok(v.area>3000);if(c)writeFileSync(join(out,width+'-upgrade-canvas.png'),Buffer.from(c.split(',')[1],'base64'));await capture(width+'-upgrade-work');break;
    }await sleep(125);}
-  }
  }
  console.log('R131 candidate geometry',JSON.stringify({bridge:rec.bridge,badRatio:badRatio.length,empty:empty.length,build:rec.build}));
 
