@@ -96,7 +96,7 @@ jobs:
             if(force||!(await touchRect('.pull-grip[aria-expanded]')))await boot();
             const ready=()=>ev(`(()=>{const f=${frameExpr(city)},r=f?.getBoundingClientRect();return !!f&&!f.closest('[inert],[hidden]')&&!!r?.width&&!!r?.height&&!!f.contentDocument?.querySelector(${JSON.stringify(city==='fulmine'?'#e-centrale':'button.edificio[data-edificio="production"]')})})()`);
             for(let turn=0;turn<8&&!await ready();turn++){
-            const resourcesRetry=await byText('^Riprova$|^Retry
+            const resourcesRetry=await byText('^Riprova$|^Retry$');if(resourcesRetry){console.log('Public resource registry retry',turn);await tap(resourcesRetry);try{await wait(ready,'city resources retry '+city,15000);break}catch{};await sleep(600);continue;}
              if(await touchRect('.pull-grip[aria-expanded="false"]')){await safeTap('.pull-grip[aria-expanded="false"]');await sleep(900);}
              const map=await touchRect('.pull-grip[aria-expanded="true"]');if(!map){await sleep(1000);continue;}
              await sleep(900);
@@ -129,54 +129,7 @@ jobs:
             console.log('actual map terra');await phase('rovina');await capture('native-claim-rovina');result.ruin=true;persist();
             await safeTap('dialog.fa-room[open] .fa-exit');await sleep(500);
             // Real no-cost stage restoration from the exterior popover; do not set preview phase with script.
-            const restore=await wait(async()=>await touchRect('button.restore,button[data-kind="restore"],button[data-action="restore"],button#restore')||await byText('^Ricostruisci$|^Restaura$|^Restore$|^Rebuild$|^Upgrade$'),'exterior arena restore',25000);await tap(restore);await sleep(850);
-            await phase('aperta');await wait(()=>rect('dialog.fa-room[open] .fa-action:not([disabled])'),'actual rematch unlocked',35000);await capture('native-claim-restored');result.restoration=true;persist();
-            await boot();await goCity(city);await phase('aperta');assert.deepEqual((await status()).mothers.map(c=>c.rarita),['Comune']);await capture('native-claim-reloaded');result.reload=true;result.status='PASS';persist();
-           }catch(e){result.status='FAIL';result.error=String(e);console.error(result,await details());try{await capture('failure')}catch{};persist();throw e}
-           console.log(result);
-          }finally{socket?.close();proc.kill();server.close();}
-          R113QA
-          R112_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r113-postclaim' timeout 450s node /tmp/r113-boss-cycle/qa-r113-postclaim.mjs /tmp/r113-boss-cycle artifacts | tee artifacts/execution.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r113-terra-public-postclaim
-          path: artifacts
-          retention-days: 7
-);if(resourcesRetry){console.log('Public resource registry retry',turn);await tap(resourcesRetry);try{await wait(ready,'city resources retry '+city,15000);break}catch{};await sleep(600);continue;}
-             if(await touchRect('.pull-grip[aria-expanded="false"]')){await safeTap('.pull-grip[aria-expanded="false"]');await sleep(900);}
-             const map=await touchRect('.pull-grip[aria-expanded="true"]');if(!map){await sleep(1000);continue;}
-             await sleep(900);
-             const target=await touchRect('button.collaudo2040-hotspot[data-territorio="'+city+'"]');
-             if(target){await tap(target);try{await wait(ready,'city click '+city,8000);break}catch(e){console.log('Retry city target '+city+' '+turn);}}
-             await sleep(700);
-            }
-            await wait(ready,'actual city iframe '+city,35000);await sleep(1000);await dismissGreeting();
-           }
-          
-          
-           const city='terra',expectedWorker='stage-worker-c0e954dbe5320df4addde65f5dc1d2e3774b0421.js';
-           const status=()=>ev(`(()=>{const c=JSON.parse(localStorage.getItem('eclissi_ship_collection')||'{}');return {claims:c.approvedGuardianClaims||[],mothers:(c.cards||[]).filter(x=>x.shipId==='L03').map(x=>({rarita:x.rarita,instanceId:x.instanceId})),stars:c.approvedEncounterBestStars||{}}})()`);
-           const result={mode:'PUBLIC_POSTCLAIM_FIXTURE',fixture:'native verified stars+claim+Comune L03 are seeded into fresh QA profile after actual public boot; no claim victory simulated in UI'};
-           const persist=()=>writeFileSync(join(out,'report.json'),JSON.stringify({result,errors,dialogs},null,2));
-           await send('Emulation.setDeviceMetricsOverride',{width:393,height:852,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-           try{
-            console.log('boot actual public');await boot();
-            const worker=await ev('navigator.serviceWorker.controller?.scriptURL');assert(worker.includes(expectedWorker),'worker mismatch '+worker);result.worker=worker;
-            await ev(`(()=>{const c=JSON.parse(localStorage.getItem('eclissi_ship_collection'));if(!c?.cards)throw Error('stage collection missing');const kept=c.cards.filter(x=>x.shipId!=='L03');c.cards=[...kept,{instanceId:'ship:L03',shipId:'L03',level:1,rarita:'Comune'}];c.loadout=(c.loadout||[]).filter(i=>kept.some(m=>m.instanceId===i));c.approvedGuardianClaims=[...(c.approvedGuardianClaims||[]).filter(i=>i!=='TEN-BOSS-MINERAL'),'TEN-BOSS-MINERAL'];c.approvedEncounterBestStars=c.approvedEncounterBestStars||{};for(let i=1;i<=9;i++)c.approvedEncounterBestStars['TEN-MINERAL-'+String(i).padStart(2,'0')]=3;localStorage.setItem('eclissi_ship_collection',JSON.stringify(c));return true})()`);
-            console.log('seed after actual boot');await boot();await goCity(city);
-            async function enterArena(){
-             const entrance=()=>touchRect('button.enter,button#enter');
-             for(let tries=0;tries<4&&!await entrance()&&!await rect('dialog.fa-room[open]');tries++){await safeTap('button[data-edificio="arena"]',20000);await sleep(650);}
-             if(!await rect('dialog.fa-room[open]'))await tap(await wait(entrance,'arena entrance',20000));
-             await wait(()=>rect('dialog.fa-room[open]'),'real arena',45000);await sleep(550);
-            }
-            async function phase(expected){await enterArena();await wait(async()=> (await selectorText('dialog.fa-room[open]'))?.dataset.fase===expected,'actual arena phase '+expected,25000);}
-            assert.deepEqual((await status()).mothers.map(c=>c.rarita),['Comune']);result.commonPersisted=true;
-            console.log('actual map terra');await phase('rovina');await capture('native-claim-rovina');result.ruin=true;persist();
-            await safeTap('dialog.fa-room[open] .fa-exit');await sleep(500);
-            // Real no-cost stage restoration from the exterior popover; do not set preview phase with script.
-            const restore=await wait(async()=>await touchRect('button.restore,button[data-kind="restore"],button[data-action="restore"],button#restore')||await byText('^Ricostruisci$|^Restaura$|^Restore$|^Rebuild$|^Upgrade$'),'exterior arena restore',25000);await tap(restore);await sleep(850);
+            const restore=await wait(async()=>await touchRect('button.up[aria-label="Restore"],button.up[aria-label="Restaura"]')||await byText('^Ricostruisci$|^Restaura$|^Restore$|^Rebuild$|^Upgrade$'),'exterior arena restore',25000);await tap(restore);await sleep(850);
             await phase('aperta');await wait(()=>rect('dialog.fa-room[open] .fa-action:not([disabled])'),'actual rematch unlocked',35000);await capture('native-claim-restored');result.restoration=true;persist();
             await boot();await goCity(city);await phase('aperta');assert.deepEqual((await status()).mothers.map(c=>c.rarita),['Comune']);await capture('native-claim-reloaded');result.reload=true;result.status='PASS';persist();
            }catch(e){result.status='FAIL';result.error=String(e);console.error(result,await details());try{await capture('failure')}catch{};persist();throw e}
