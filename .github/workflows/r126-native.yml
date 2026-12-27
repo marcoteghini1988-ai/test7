@@ -1,0 +1,53 @@
+name: R126 native Shop progression and first visit guides
+on:
+  push:
+    branches: [qa-r126-shop]
+    paths: ['qa-r126-shop/**','.github/workflows/r126-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r126-shop
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Pinned canonical R125 stage plus exact reversible R126 installer
+        run: |
+          mkdir -p candidate/assets
+          BASE='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/57f502964ada1fc27ea914220e470b6c92a196e9/dist-stage'
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css;do curl -fsSL --retry 8 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r126-shop/install.py candidate
+          node --input-type=module --check < candidate/assets/index-4C3M3Nce.js
+          node --check qa-r126-shop/native.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real native Home levels 1 to 5, plus Fulmine and Acqua local shops
+        env:
+          R126_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r126-shop/native.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r126-native-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/*.png
+            native-${{ matrix.width }}/report.json
+            native-${{ matrix.width }}.log
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r126-exact-overlay-${{ matrix.width }}
+          path: candidate/
+          retention-days: 10
