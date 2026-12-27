@@ -1,0 +1,43 @@
+name: R125 Hangar native progressive dialogue
+on:
+  push:
+    branches: [qa-r125-hangar-dialogue]
+    paths: ['.github/workflows/r125-hangar.yml','qa-r125-hangar/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r125-hangar
+          filter: blob:none
+      - name: Prepare exact stage overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/943aa96a8dd151309b8f708acdb410300f4b8944/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r125-hangar/install.py candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test actual Home and three Hangar rooms
+        env:
+          R125_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r125-hangar/qa.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r125-dialogue-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
