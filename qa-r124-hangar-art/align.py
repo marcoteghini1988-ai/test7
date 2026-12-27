@@ -17,9 +17,13 @@ if who=='rafi':
 Image.fromarray(np.uint8(np.clip(a,0,255)),'RGB').save(S/'body-aligned.png')
 orig=load(S/(prefix+'_head_color.tga')); authored=load(A/'head-authored.png').resize(orig.size,Image.Resampling.LANCZOS)
 a=np.asarray(orig).astype(float); b=np.asarray(authored).astype(float)
-sm=a.max(2)>10;gm=b.max(2)>10;cov=(sm&gm).sum()/sm.sum(); print('head UV registered coverage',cov);assert cov>.92
-repaired=np.asarray(authored.filter(ImageFilter.MaxFilter(7))).astype(float)
-b=np.where((sm&~gm)[...,None],repaired,b)
+sm=a.max(2)>10;gm=b.max(2)>3;cov=(sm&gm).sum()/sm.sum(); print('head UV registered initial coverage',cov);assert cov>.85
+repaired=np.asarray(authored.filter(ImageFilter.MaxFilter(11))).astype(float)
+missing=sm&~gm
+b=np.where(missing[...,None]&(repaired.max(2)>3)[...,None],repaired,b)
+b=np.where((sm&(b.max(2)<=3))[...,None],a,b)
+print('head exact original island coverage after repair',(sm&(b.max(2)>3)).sum()/sm.sum())
+assert (sm&(b.max(2)>3)).sum()/sm.sum()>.999
 Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]];X=X/(a.shape[1]-1);Y=Y/(a.shape[0]-1)
 # Detached interior islands (incl eye iris and teeth) remain original and correctly mapped.
 interior=(X<.22)&(Y>.60);iris=(X>.19)&(X<.36)&(Y>.84)

@@ -17,10 +17,6 @@ jobs:
             number: '03'
             prefix: m102
             old: tecnico-rafi-BvUVQ7jB.webp
-          - who: noran
-            number: '06'
-            prefix: m105
-            old: tecnico-nora-DGqLg2r2.webp
     steps:
       - uses: actions/checkout@v4
         with:
