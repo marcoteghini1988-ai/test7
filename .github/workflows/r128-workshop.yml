@@ -1,0 +1,45 @@
+name: R128 workshop actual native pedana centering
+on:
+  push:
+    branches: [qa/r128-workshop]
+    paths: ['.github/workflows/r128-workshop.yml','qa-r128-workshop/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [0,1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r128-workshop
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay on precise stage
+        run: |
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c9e5316fe311cc575e519bdbe20641225e0d4707/dist-stage
+          for f in index.html asset-map.json collaudo/officine/index.html collaudo/officine/official-workshop-r55.js; do mkdir -p "candidate/$(dirname "$f")"; curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 node qa-r128-workshop/install.mjs candidate
+          node --check candidate/collaudo/officine/official-workshop-r55.js
+      - name: Actual city workshop entry and dock UI
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+          R128_GROUP: ${{ matrix.group }}
+        run: |
+          set -o pipefail
+          node qa-r128-workshop/native.mjs candidate evidence | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-workshop-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            evidence/
+            native.log
+          retention-days: 10
