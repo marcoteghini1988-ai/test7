@@ -1,0 +1,35 @@
+name: R127 Crypt door and Mother sequence native
+on:
+  push:
+    branches: [qa/r127-crypt-door]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            compat: 1
+          - width: 720
+            compat: 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/staging/r127-crypt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Real launcher touch test (pinned detached stage)
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_COMPAT: ${{ matrix.compat }}
+        run: node scripts/staging/r127-crypt/qa.mjs dist-stage native-r127-crypt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-crypt-${{ matrix.width }}-compat-${{ matrix.compat }}
+          path: native-r127-crypt
