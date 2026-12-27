@@ -1,0 +1,39 @@
+name: QA R112 audio originale in isolamento
+on:
+  push:
+    branches: [qa/r112-audio-cold]
+    paths: ['scripts/qa-r112-audio/**', '.github/workflows/qa-r112-audio.yml']
+permissions:
+  contents: read
+jobs:
+  native-cold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r112-audio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Applica patch solo al worker originale
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r112" test-stage/soundscape-r81 test-stage/fulmine test-stage/r80-rewards qa-report
+          tar -xzf scripts/qa-r112-audio/bundle.tgz -C "$RUNNER_TEMP/r112"
+          base='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/796938962f4e80971d96de2f5739da984697d41c/dist-stage'
+          for f in soundscape-r81/runtime.js fulmine/suono.js fulmine/room-audio-r80.js r80-rewards/reward-fx.js r90-volume-output.js; do
+            curl -fsSL --retry 3 "$base/$f" -o "test-stage/$f"
+          done
+          ECLISSI_STAGE_ONLY=1 node "$RUNNER_TEMP/r112/install-stage.mjs" test-stage
+          node "$RUNNER_TEMP/r112/qa-logic.mjs" test-stage qa-report
+          R112_AUDIO_WIDTH=${{ matrix.width }} node scripts/qa-r112-audio/cold.mjs test-stage qa-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r112-audio-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
