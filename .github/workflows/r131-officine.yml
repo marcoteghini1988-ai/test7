@@ -5,33 +5,9 @@ on:
     paths: ['.github/workflows/r131-officine.yml','qa-r131-officine/**']
 permissions:
   contents: read
+  actions: read
 jobs:
-  painted-art:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: qa-r131-officine
-          filter: blob:none
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install pillow numpy opencv-python-headless
-      - name: Register original paintings to approved native motion
-        run: |
-          set -o pipefail
-          python qa-r131-officine/prepare-art.py https://raw.githubusercontent.com/marcoteghini1988-ai/test7/46545406321c76fdac50f3b1ee002e2bdad6c5e9/dist-stage r131-art-output qa-r131-officine/original-art.png | tee art.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r131-workshop-art
-          path: |
-            r131-art-output/
-            art.log
-          retention-days: 10
   native:
-    needs: painted-art
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     strategy:
@@ -48,6 +24,8 @@ jobs:
         with:
           name: r131-workshop-art
           path: generated
+          run-id: 52178033510
+          github-token: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
