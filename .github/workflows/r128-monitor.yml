@@ -1,0 +1,40 @@
+name: R128 Ada native monitor
+on:
+  push:
+    branches: [qa/r128-monitor]
+    paths: ['.github/workflows/r128-monitor.yml','qa-r128-monitor/**','scripts/staging/r128-monitor/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r128-monitor
+            scripts/staging/r128-monitor
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay exact overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c9e5316fe311cc575e519bdbe20641225e0d4707/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js; do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f"; done
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r128-monitor/install.py candidate
+      - name: Real native Home Arena upgrades and monitor guide
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+        run: node qa-r128-monitor/qa.mjs candidate native-${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-monitor-${{ matrix.width }}
+          path: native-${{ matrix.width }}
