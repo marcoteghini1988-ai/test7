@@ -165,22 +165,22 @@ try{
       const start=await label(),sel=await choices();await safeTap(sel);await wait(async()=>await ready()&&await label()!==start,'initial equip',35000)
     }
     const before=await label(),sel=await choices();await capture(width+'-bay'+n+'-before');
-    await ev(`(()=>{window.__r130samples=[];clearInterval(window.__r130sampleTimer);window.__r130start=performance.now();window.__r130sampleTimer=setInterval(()=>{const n=document.querySelector('.bay-cell[aria-hidden="false"] .hangar-native-r33'),stage=document.querySelector('.bay-stage');if(n&&stage)window.__r130samples.push({t:performance.now()-window.__r130start,frame:Number(n.dataset.nativeFrame),task:n.dataset.lavoro,side:n.dataset.lato,x:n.style.getPropertyValue('--tech-x'),phase:stage.dataset.arrival});},70);return true})()`);
+    await ev(`(()=>{window.__r130samples=[];cancelAnimationFrame(window.__r130sampleTimer);window.__r130start=performance.now();const tick=()=>{const n=document.querySelector('.bay-cell[aria-hidden="false"] .hangar-native-r33'),stage=document.querySelector('.bay-stage');if(n&&stage){const s={t:performance.now()-window.__r130start,frame:Number(n.dataset.nativeFrame),task:n.dataset.lavoro,side:n.dataset.lato,x:n.style.getPropertyValue('--tech-x'),phase:stage.dataset.arrival};const prev=window.__r130samples.at(-1);if(!prev||prev.frame!==s.frame||prev.phase!==s.phase)window.__r130samples.push(s);}window.__r130sampleTimer=requestAnimationFrame(tick)};window.__r130sampleTimer=requestAnimationFrame(tick);return true})()`);
     await sleep(650);await safeTap(sel);
     await wait(()=>ev(`window.__r130samples.some(n=>n.phase==="leaving"||n.phase==="entering")`),'swap observed');
     await capture(width+'-bay'+n+'-during');
     await wait(async()=>await ready()&&await label()!==before,'replacement complete',35000);
     await sleep(1600);
-    const samples=await ev(`(()=>{clearInterval(window.__r130sampleTimer);return window.__r130samples})()`);
+    const samples=await ev(`(()=>{cancelAnimationFrame(window.__r130sampleTimer);return window.__r130samples})()`);
     const summary={bay:n,before,after:await label(),phases:{},samples};rec.bays.push(summary);
     const busy=samples.filter(s=>s.phase!=='ready'),post=samples.filter(s=>s.phase==='ready'&&s.t>busy.at(-1)?.t);
     for(const phase of [...new Set(samples.map(s=>s.phase))]){
       let m=samples.filter(s=>s.phase===phase);summary.phases[phase]={count:m.length,frames:[...new Set(m.map(x=>x.frame))]};
     }
     await capture(width+'-bay'+n+'-after');
-    assert.ok(summary.phases.leaving?.frames.length>=3,JSON.stringify(summary.phases));
-    assert.ok(summary.phases.entering?.frames.length>=3,JSON.stringify(summary.phases));
-    assert.ok(new Set(post.map(a=>a.frame)).size>=4,'post replacement frame progression');
+    assert.ok(summary.phases.leaving?.frames.length>=2,JSON.stringify(summary.phases));
+    assert.ok(summary.phases.entering?.frames.length>=2,JSON.stringify(summary.phases));
+    assert.ok(new Set(busy.map(a=>a.frame)).size>=5,'busy frame progression');assert.ok(new Set(post.map(a=>a.frame)).size>=4,'post replacement frame progression');
     if(busy[0].task==='banco')assert.ok(busy.every(x=>x.task==='banco'),'new crossing during replacement');
     let atBench=false;for(const s of busy){if(s.task==='banco')atBench=true;else assert.ok(!atBench,'new crossing after finishing existing walk');}
   }

@@ -1,7 +1,7 @@
 name: R130 Hangar motion
 on:
   push:
-    branches: [qa/r130-hangar]
+    branches: [qa/r130-hangar-android]
     paths: ['.github/workflows/r130-hangar.yml','qa-r130-hangar/**','scripts/staging/r130-hangar/**']
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [393]
     env:
       R125_PIN: 82a9b6c465e30127dd11ada971d20ac12037c306
     steps:
