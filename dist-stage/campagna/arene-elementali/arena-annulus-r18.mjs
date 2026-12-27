@@ -133,7 +133,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   if(animation&&settled&&!auto)auto=requestAnimationFrame(ts=>{auto=0;paint(ts)});
  }
  function render(p=pos,ph=phase,s=settled,q=travel,pose=null){if((!s||ph!=='aperta')&&auto){cancelAnimationFrame(auto);auto=0;}const d=p-previous;if(Math.abs(d)>.0001&&Math.abs(d)<count*.75)targetDirection=d>0?1:-1;previous=p;pos=p;phase=ph;settled=s;travel=q;walkPose=pose;const key=[pos,phase,settled,travel,canvas.width,canvas.height,walkPose?.yaw??0,walkPose?.bob??0,walkPose?.center??0,walkPose?.wide??0,walkPose?.stage??'door'].join(':');if(!paintStable||key!==paintKey)paint();}
- render.placement=()=>{const r=canvas.getBoundingClientRect();return{x:r.width*.43,y:r.height*.64,height:clamp(r.height*.17,72,180)}};
+ render.placement=()=>{const r=canvas.getBoundingClientRect();return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)}};
  render.approach=(done,step)=>{
   if(walk||dead)return false;if(phase!=='aperta'){done();return true;}
   const room=canvas.closest('dialog');room?.setAttribute('data-arena-approach','true');

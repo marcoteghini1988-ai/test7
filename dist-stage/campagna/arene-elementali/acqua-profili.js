@@ -1,3 +1,4 @@
+import {motherModel,airborne} from './official-encounter-r107.mjs';
 const art='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5fee3fba90f57aa1f765d4d641364b0b00f9a03b/public/world2475/assets/';
 const profiles={
  acqua:{boss:3,mother:'C02', feet:[.469,.592],height:.101, gate:[.384,.426,.201,.217],seats:[.681,.552,.024,.145], rail:[.605,.514,.041,.016],track:[.462,.815,.066,.049],landscape:[0,.036,.087,.390],fin:{box:[.109,.147,.256,.380],poly:[[.989,0],[.626,.233],[.422,.383],[.303,.543],[.258,.723],[.240,.811],[.328,.992],[.084,.995],[.021,.858],[.008,.739],[.043,.567],[.189,.393],[.368,.264],[.675,.142]]},trim:'#d9b272',ink:'#28787f',floor:'#368d8e',
@@ -18,6 +19,6 @@ const profiles={
 export function profilo(slug){
  const p=profiles[slug];
  if(!p)return null;
- return {...p,models:[art+'character-art-compact/boss-character-'+p.boss+'.glb',art+'mother-art-compact/'+p.mother+'-Leggendaria.glb'],
- portrait:art+'world-overhaul/boss-'+p.boss+'-portrait.webp'};
+ return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
+ portrait:p.boss==null?null:art+'world-overhaul/boss-'+p.boss+'-portrait.webp'};
 }

@@ -87,8 +87,8 @@ function open(o){
   const scale=orbit?1:Math.max(w/staticView.naturalWidth,h/staticView.naturalHeight);
   const sw=staticView.naturalWidth*scale,sh=staticView.naturalHeight*scale;
   const [xp,yp]=profile.feet;
-  const point=orbit?.placement?.(), x=point?.x??clamp((w-sw)*.5+xp*sw,w*.20,w*.63), y=point?.y??((h-sh)*.5+yp*sh);
-  const figHeight=point?.height??clamp(profile.height*sh,48,Math.min(w*.22,h*.11,108));
+  const point=orbit?.placement?.(), x=point?.x??w*.5, y=point?.y??((h-sh)*.5+yp*sh);
+  const figHeight=point?.height??Math.min(w*.30,h*.17,165);
   model?.resize(w,h,ratio,{x,y,height:figHeight});
   const target=model?.bossTarget(w,h)??{x,y:y-figHeight*.46,width:50,height:figHeight+11};
   boss.style.left=target.x+'px';boss.style.top=target.y+'px';boss.style.width=target.width+'px';boss.style.height=target.height+'px';
@@ -183,10 +183,9 @@ function open(o){
  import(new URL('profili.js',base).href).then(m=>{
   if(signal.aborted)return;
   profile=m.profilo(o.slug);if(!profile)return;
-  if(gravityHD){refresh();resize();return;}
-  portrait.src=elementHD&&extraPortraits.has(o.slug)?new URL('hd-elementi/'+o.slug+'/ritratto.webp',base).href:metalloHD?new URL('metallo-hd/ritratto-sentinella.webp',base).href:profile.portrait;refresh();resize();
+  if(profile.portrait)portrait.src=elementHD&&extraPortraits.has(o.slug)?new URL('hd-elementi/'+o.slug+'/ritratto.webp',base).href:metalloHD?new URL('metallo-hd/ritratto-sentinella.webp',base).href:profile.portrait;refresh();resize();
   return import(new URL('../arena-luce/encounter3d.js',base).href)
-   .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,trim:profile.trim,ink:profile.ink}))
+   .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink}))
    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;refresh();resize();});
  }).catch(()=>{if(!signal.aborted){actorError=true;refresh();}});
  return true;

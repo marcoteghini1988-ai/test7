@@ -78,7 +78,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  const actors=create('canvas','fa-actor-canvas');actors.setAttribute('role','img');
  actors.setAttribute('aria-label','Soreno Nerqavol in piedi accanto a Voltillery leggendaria.');
  const rest=create('img','fa-actor-preview');
- rest.alt='';rest.setAttribute('aria-hidden','true');
+ rest.alt='';rest.hidden=true;rest.setAttribute('aria-hidden','true');
  rest.src=new URL("soreno-voltillery.webp",base).href;
  encounter.append(rest,actors);
  viewport.append(encounter);
@@ -132,8 +132,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  let figures=null,figuresLoading=null,figuresError=false;
  async function tryEncounter(){
   if(figuresLoading||figuresError||ended)return;
-  figuresLoading=import(new URL('./encounter3d.js',base).href)
-   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal))
+  figuresLoading=import(new URL('../../campagna/arena-luce/encounter3d.js',base).href)
+   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:[new URL('soreno.glb',base).href,'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/world2475/assets/voltillery-ram/N00-Leggendaria.glb'],airborne:false}))
    .then(model=>{if(ended){model.dispose();return;}figures=model;refresh();resize();})
    .catch(err=>{
     if(ended||err.name==='AbortError')return;
@@ -155,12 +155,12 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   if(canvas.width!==cw)canvas.width=cw;
   if(canvas.height!==ch)canvas.height=ch;
   paint?.(point,phase(),Math.abs(point-goal)<.002&&!drag?.horizontal);
-  const layout=paint?.placement?.()??{x:w*.40,y:h*.56,height:Math.min(w*.19,h*.10)};
+  const layout=paint?.placement?.()??{x:w*.5,y:h*.64,height:Math.min(w*.30,h*.17,165)};
   rest.style.left=layout.x-layout.height*.40+'px';
   rest.style.top=layout.y-layout.height*1.04+'px';
   rest.style.width=layout.height*2.35+'px';
   figures?.resize(w,h,ratio,layout);
-  rest.hidden=!!figures&&actors.dataset.rendered==='true';
+  rest.hidden=true; // Never show legacy flattened boss/machine artwork.
   const target=figures?.bossTarget(w,h)||{x:layout.x,y:layout.y-layout.height*.50,width:44,height:Math.max(44,layout.height+12)};
   if(target){
    bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
