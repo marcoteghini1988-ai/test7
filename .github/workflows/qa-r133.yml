@@ -21,15 +21,15 @@ jobs:
           cat manifest.txt
           for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/d2adda7bac02c73172819079b43b1fc778047a24/dist-stage/$p" | cmp "dist-stage/$p" -; done
           cat audit.js >> dist-stage/assets/index-4C3M3Nce.js
-      - name: Actual native engine all territories and difficulties
+      - name: Actual native map and real battle entry
         env:
           QA_WIDTH: 393
-          QA_COMPAT: 1
+          QA_COMPAT: 0
         run: node qa.mjs dist-stage r133-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r133-native
+          name: r133-native-ui
           path: |
             manifest.txt
             r133-out
