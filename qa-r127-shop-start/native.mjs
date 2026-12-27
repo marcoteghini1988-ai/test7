@@ -197,7 +197,7 @@ try{
    findings.decks=await readM("[...m.querySelectorAll('[data-deck]')].map(e=>({tier:+e.dataset.r112Tier,required:+e.dataset.r126RequiredLevel,disabled:e.disabled}))");
    assert.ok(findings.decks.length>0);for(const d of findings.decks)assert.equal(d.disabled,d.required>n,JSON.stringify(d));
    await capture(width+'-'+city+'-L'+n+'-decks');await closeLedger();
-   await move('packs',true);if(first)await checkGuide(city,'packs');else await expectNoGuide();
+   await move('packs',true);if(first){await checkGuide(city,'packs');assert.doesNotMatch((await guide()).text,/before buying|prima di acquistarlo|before purchase/i)}else await expectNoGuide();
    await openLedger('packs');
    findings.packs=await readM("[...m.querySelectorAll('[data-pack]')].map(e=>({id:e.dataset.pack,required:+e.dataset.r126RequiredLevel,unlocked:e.dataset.r126Unlocked==='true'}))");
    assert.equal(findings.packs.length,6);for(const p of findings.packs)assert.equal(p.unlocked,p.required<=n,JSON.stringify(p));
@@ -287,6 +287,39 @@ try{
    await closeShop();await travelTo(null);await waitHomeProjection();
   }
 
+  function noDeckSpoilers(){return readM("(()=>({shelf:m.querySelectorAll('[data-stall=decks] [data-r127-closed-deck]').length,shelfFaces:m.querySelectorAll('[data-stall=decks] .stall-face[data-id]').length,ledgerFaces:[...m.querySelectorAll('.ledger .stall-face[data-id]')].filter(q=>!q.closest('details:not([open])')).length,displayBoxes:m.querySelectorAll('.ledger [data-r127-closed-deck]').length,contents:!!m.querySelector('[data-r127-deck-contents]')}))()")}
+  async function confirmQuote(cancel){
+    const sel='dialog.r112-shop-quote[open]';await wait(()=>touchRect(sel+' footer button:first-child'),'shop quote',20000);
+    await capture(width+'-shop-'+(cancel?'cancel':'confirm')+'-'+Date.now());
+    if(cancel){await safeTap(sel+' footer button:first-child');await wait(async()=>!(await rect(sel)),'shop quote cancelled');return}
+    for(let i=0;i<2;i++){const r=await touchRect(sel+' footer button:last-child');if(!r)break;await tap(r);await sleep(600)}
+    await wait(async()=>!(await rect(sel)),'shop confirmation closed',18000)
+  }
+  async function keyAction(sel,key,code,number){
+    await readM("(()=>{m.querySelector("+JSON.stringify(sel)+").focus({preventScroll:true});return true})()");
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:number,nativeVirtualKeyCode:number});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:number,nativeVirtualKeyCode:number});
+  }
+  async function purchaseProof(){
+    // Isolated fixture: empty most card collection, enough normal trial credits.
+    // No purchase in any real user profile; actual native quote + receipt path.
+    await ev("(()=>{const k='eclissi_fleet_collection_v2',s=JSON.parse(localStorage.getItem(k));s.owned={};s.credits=50000;s.village.savedDecks=[null,null,null];localStorage.setItem(k,JSON.stringify(s));dispatchEvent(new Event('eclissi-shop-changed'));return true})()");
+    await boot();await openHome(2);const before=await inv();
+    await openLedger('packs');let packPre=await readM("({cards:m.querySelectorAll('.ledger .stall-face[data-id]').length,pack:!!m.querySelector('.unboxing'),slots:m.querySelector('.pack-table .offer p')?.textContent})");assert.equal(packPre.cards,0);assert.equal(packPre.pack,false);
+    await safeTap('.buy-pack');await wait(()=>rect('dialog.r112-shop-quote[open]'),'pack quote');assert.equal(await readM("m.querySelectorAll('.ledger .stall-face[data-id]').length"),0);await confirmQuote(true);assert.deepEqual(await inv(),before);
+    await safeTap('.buy-pack');await confirmQuote(false);await wait(()=>readM("m.querySelector('.unboxing')?.dataset.stage==='sealed'"),'actual purchased sealed pack',25000);await capture(width+'-paid-pack-sealed');
+    await keyAction('.seal-pull','ArrowRight','ArrowRight',39);await wait(()=>readM("m.querySelector('.unboxing')?.dataset.stage==='tray'"),'real sealed sticker removal');
+    await keyAction('.tray-pull','ArrowDown','ArrowDown',40);await wait(()=>readM("m.querySelector('.unboxing')?.dataset.stage==='cards'&&m.querySelector('.unboxing')?.dataset.ready==='true'"),'cards loaded after opening',40000);
+    for(let i=1;i<=5;i++){await safeTap('.turn-card[data-up=false]');await wait(()=>readM("Number(m.querySelector('.five')?.dataset.count)>="+i),"turned card "+i);await sleep(490)}
+    const visible=await readM("m.querySelector('.featured')?.getAttribute('aria-label')");assert.ok(visible?.length>5);await capture(width+'-paid-pack-revealed');
+    await safeTap('.finish-case');await wait(()=>readM("!m.querySelector('.unboxing')"),'pack completed');assert.equal((await inv()).packsOpened,before.packsOpened+1);await closeLedger();
+    await move('decks',false);await openLedger('decks');const boxes=await noDeckSpoilers();assert.ok(boxes.displayBoxes>0&&boxes.shelf>0);assert.equal(boxes.shelfFaces,0);assert.equal(boxes.ledgerFaces,0);
+    await safeTap('.deck-display button[data-deck]:not([disabled])');await wait(()=>rect('.deck-buy'),'missing copies deck price');const pre=await noDeckSpoilers();assert.equal(pre.ledgerFaces,0);assert.equal(pre.contents,false);assert.ok(await readM("!!m.querySelector('[data-r127-deck-sealed-note]')"));const deckBefore=await inv();
+    await safeTap('.deck-buy');await wait(()=>rect('dialog.r112-shop-quote[open]'),'deck quote');assert.equal((await noDeckSpoilers()).ledgerFaces,0);await confirmQuote(true);assert.deepEqual(await inv(),deckBefore);
+    await safeTap('.deck-buy');await confirmQuote(false);await wait(()=>rect('[data-r127-deck-reveal]'),'purchased deck inspect available',25000);assert.equal((await noDeckSpoilers()).ledgerFaces,0);await safeTap('[data-r127-deck-reveal]');await wait(()=>readM("m.querySelectorAll('[data-r127-deck-contents] .stall-face[data-id]').length>0"),'actual possessed deck cards after purchase',30000);assert.ok(await rect('.prepare'));await capture(width+'-paid-deck-revealed');
+    const cardCount=await readM("m.querySelectorAll('[data-r127-deck-contents] .stall-face[data-id]').length");
+    return {sealedOffer:packPre,packPaidOpenedAndTurned:true,packCancelNoSpend:true,deckClosedBeforeBuy:true,deckCancelNoSpend:true,ownedDeckExplicitCards:cardCount,prepare:true};
+  }
   async function checkInitialAndOrder(city,reopen,first=true){
     const before=await inv(),regionBefore=city==='home'?null:await readM("m.ownerDocument.defaultView.frameElement.campaignMarket.snapshot()");
     let st=await status();assert.equal(st.stop,'packs');assert.equal(st.page,'');
@@ -295,7 +328,7 @@ try{
     await capture(width+'-'+city+'-pack-entry');
     // Move to the first physical room on the LEFT, open/close it: close ledger returns there.
     await move('decks',false);if(first)await checkGuide(city,'decks');else await expectNoGuide();
-    await openLedger('decks');await closeLedger();assert.equal((await status()).stop,'decks');
+    await openLedger('decks');const cover=await noDeckSpoilers();assert.ok(cover.displayBoxes>0&&cover.shelf>0);assert.equal(cover.shelfFaces,0);assert.equal(cover.ledgerFaces,0);await closeLedger();assert.equal((await status()).stop,'decks');
     await move('packs',true);await expectNoGuide();await openLedger('packs');
     assert.equal(await readM("m.querySelectorAll('[data-pack]').length"),6);await closeLedger();assert.equal((await status()).stop,'packs');
     await move('singles',true);if(first)await checkGuide(city,'singles');else await expectNoGuide();
@@ -310,7 +343,7 @@ try{
   if(scope==='home'){
     await openHome(1);rec.levels.L1=await checkInitialAndOrder('home',()=>openHome(1));await closeShop();
     await doUpgrade(1,false);await openHome(2);rec.levels.L2=await checkInitialAndOrder('home',()=>openHome(2),false);await closeShop();
-    await boot();await openHome(2);await expectNoGuide();assert.equal((await status()).stop,'packs');rec.reload='packs';
+    await boot();await openHome(2);await expectNoGuide();assert.equal((await status()).stop,'packs');rec.reload='packs';await closeShop();rec.purchase=await purchaseProof();
   } else {
     await visitCity('fulmine');rec.regions.fulmine=await checkInitialAndOrder('fulmine',()=>visitCity('fulmine'));await homeFromCity();
     await visitCity('acqua');rec.regions.acqua=await checkInitialAndOrder('acqua',()=>visitCity('acqua'));await homeFromCity();
