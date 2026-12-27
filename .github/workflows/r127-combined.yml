@@ -1,0 +1,34 @@
+name: R127 combined finale
+on:
+  push:
+    branches: [qa/r127-combined]
+    paths: ['.github/workflows/r127-combined.yml','qa-r127-combined/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r127-combined
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native gameplay with actual scoped finale, no fixture mutation
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_COMPAT: '0'
+          QA_SMOKE: '1'
+        run: node qa-r127-combined/qa.mjs . native-${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-combined-${{ matrix.width }}
+          path: native-${{ matrix.width }}
