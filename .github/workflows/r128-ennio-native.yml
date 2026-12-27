@@ -1,0 +1,40 @@
+name: R128 actual Centrale Ennio Android and Fold
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-r128-ennio]
+    paths: ['scripts/qa-r128-ennio/**','.github/workflows/r128-ennio-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r128-ennio
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r128-ennio-complete
+          path: painted
+          run-id: 52166001833
+          github-token: ${{ github.token }}
+      - run: |
+          node --check scripts/qa-r128-ennio/native.mjs
+          R128_WIDTH=${{ matrix.width }} node scripts/qa-r128-ennio/native.mjs painted native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-ennio-native-${{ matrix.width }}
+          path: native-out/
+          retention-days: 10
