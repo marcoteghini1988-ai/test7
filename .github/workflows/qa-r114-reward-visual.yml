@@ -1,0 +1,46 @@
+name: QA R114 reward visual parity native
+on:
+  push:
+    branches: [qa/r114-reward-visual]
+    paths: ['scripts/qa-r114-reward-visual/**', '.github/workflows/qa-r114-reward-visual.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r114-reward-visual
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Isolated stage mirror and patched native path
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report mirror
+          export R114_STAGE_SHA=c0e954dbe5320df4addde65f5dc1d2e3774b0421
+          export R114_QA_WIDTH=${{ matrix.width }}
+          PUBLIC='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r114-reward-visual'
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-before.txt
+          export BASE="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R114_STAGE_SHA/dist-stage"
+          echo 'r80-rewards/reward-fx.js campagna/castello/castello.js campagna/loggia/loggia.js campagna/ghiaccio-interni/landmark/scene.js campagna/braciere/braciere.js campagna/pendolo-due-cieli/scene.js campagna/vento-interni/landmark.js campagna/specchi/casa.js campagna/terra-interiors/other.js campagna/custode-ombra/custode.js campagna/cantiere-metallo/cantiere.js campagna/cantiere-fuoco/cantiere.js campagna/ghiaccio-interni/salvage/scene.js campagna/vento-interni/salvage.js campagna/cantiere-masse-erranti/scene.js campagna/terminale-metallo/terminal.js' | tr ' ' '\n' | xargs -P 8 -I '{}' bash -c 'mkdir -p "mirror/$(dirname "$1")"; curl -fsSL --retry 3 "$BASE/$1" -o "mirror/$1"' x '{}'
+          node scripts/qa-r114-reward-visual/install-visual.mjs mirror
+          set +e
+          timeout 490s node scripts/qa-r114-reward-visual/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+          status=${PIPESTATUS[0]}
+          set -e
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-after.txt
+          cmp qa-report/worker-before.txt qa-report/worker-after.txt
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r114-reward-visual-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
