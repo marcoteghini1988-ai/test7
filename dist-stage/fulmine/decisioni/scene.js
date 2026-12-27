@@ -747,7 +747,7 @@ async function open({onClose,onError}={}){
    try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();if(!window.EclissiRewardFx?.pickup(c.gem))ding('incastro');c.gem.hidden=true;toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)<.999)return;
+   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)!==1)return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;

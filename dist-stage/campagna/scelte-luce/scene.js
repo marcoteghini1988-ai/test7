@@ -709,7 +709,7 @@ async function open({onClose,onError}={}){
    }catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)<.999)return;
+   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)!==1)return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
