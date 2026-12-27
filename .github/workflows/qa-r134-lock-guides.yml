@@ -1,0 +1,26 @@
+name: R134 physical regional lock guides
+on:
+  push:
+    branches: [qa/r134-lock-guides]
+    paths: ['.github/workflows/qa-r134-lock-guides.yml','scripts/staging/r134-lock-guides/qa-native.mjs']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r134-lock-guides/qa-native.mjs' -o qa.mjs
+          node --check qa.mjs
+          R134_SHA='766c894f773a39b753f00ae9fcaa7b1027aba4f0' R134_WIDTH=${{ matrix.width }} node qa.mjs /tmp/empty-r134 evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r134-native-${{ matrix.width }}
+          path: evidence
