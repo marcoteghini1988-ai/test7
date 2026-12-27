@@ -34,6 +34,13 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 52130926544
           path: previous
+      - name: Recover already rendered high-res model stills
+        uses: actions/download-artifact@v4
+        with:
+          name: r122-model-proof
+          github-token: ${{ github.token }}
+          run-id: 52132820282
+          path: recovered-stills
       - name: Fetch actual accepted shop clerk Lia reference only
         run: |
           curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage/assets/atlas-00-CZTcnR1i.webp' -o liaison.webp
@@ -285,10 +292,17 @@ jobs:
           def render(fn):
            sc.render.filepath=str(D/fn);bpy.ops.render.render(write_still=True)
           apply(local_pose(source_pose('work',1)))
-          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92));render('portrait-full.png')
+          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92))
+          import shutil
+          r=next(D.parent.joinpath('recovered-stills').rglob('portrait-full.png'));shutil.copyfile(r,D/'portrait-full.png')
           cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,1.52));c.ortho_scale=.63
-          render('face-detail.png')
-          bpy.ops.file.pack_all()
+          r=next(D.parent.joinpath('recovered-stills').rglob('face-detail.png'));shutil.copyfile(r,D/'face-detail.png')
+          packed=[]
+          for im in list(bpy.data.images):
+           if im.source=='FILE' and im.filepath and Path(bpy.path.abspath(im.filepath)).is_file():
+            try:im.pack();packed.append(im.name)
+            except RuntimeError as e:print('Skipped obsolete image',im.name,str(e))
+          print('PACKED_ACTUAL_MATERIALS',packed,flush=True)
           bpy.ops.wm.save_as_mainfile(filepath=str(D/'reusable-model.blend'))
           c.ortho_scale=2.05;cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92))
           sc.render.resolution_x=360;sc.render.resolution_y=464;sc.cycles.samples=12
@@ -359,7 +373,10 @@ jobs:
           f=ImageFont.truetype(font,24);g=ImageFont.truetype(font,16)
           labels=[(8,'QUALITÀ DI RIFERIMENTO • LIA'),(420,'MIRA • R121'),(840,'MIRA • NUOVO MODELLO')]
           for x,l in labels:draw.text((x+10,18),l,fill='white',font=f)
-          put(sheet,lia,(5,60,410,470));put(sheet,oldfull,(425,60,410,470));put(sheet,newfull,(845,60,410,470))
+          def body_same_height(im):
+           im=im.crop(im.getbbox());target=410
+           return im.resize((round(im.width*target/im.height),target),Image.Resampling.LANCZOS)
+          put(sheet,body_same_height(lia),(5,60,410,470));put(sheet,body_same_height(oldfull),(425,60,410,470));put(sheet,body_same_height(newfull),(845,60,410,470))
           draw.text((10,530),'SCENA R118 • SCALA ORIGINALE',font=g,fill='white')
           draw.text((420,530),'R122 • STESSA SCALA',font=g,fill='white')
           draw.text((840,530),'VOLTO R121 / R122',font=g,fill='white')
