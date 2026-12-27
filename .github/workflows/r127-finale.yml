@@ -1,0 +1,45 @@
+name: R127 finale preview native QA
+on:
+  push:
+    branches: [qa/r127-finale]
+    paths: ['.github/workflows/r127-finale.yml','qa-r127-finale/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r127-finale
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay city, ledger and finale exact overlays
+        run: |
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
+          for f in index.html asset-map.json __collaudo-storage.js assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css fulmine/index.html fulmine/prova.js campagna/territorio.js campagna/arena-fasi-collaudo.js fulmine/torre/scene.js campagna/anello-cripta/completo.js campagna/specchi/casa.js campagna/loggia/loggia.js campagna/castello/castello.js campagna/terminale-metallo/terminal.js campagna/ghiaccio-interni/landmark/scene.js campagna/vento-interni/landmark.js campagna/braciere/braciere.js campagna/terra-interiors/other.js campagna/pendolo-due-cieli/scene.js; do mkdir -p "candidate/$(dirname "$f")"; curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 python qa-r127-finale/city.py candidate
+          ECLISSI_STAGE_ONLY=1 node qa-r127-finale/gems.mjs candidate
+          ECLISSI_STAGE_ONLY=1 node qa-r127-finale/install.mjs candidate
+          node qa-r127-finale/test.mjs candidate candidate/campagna/anello-cripta/completo.js
+      - name: Actual app preview mode and scope checks
+        env:
+          R127_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r127-finale/native.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-finale-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
