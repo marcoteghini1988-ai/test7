@@ -1,0 +1,89 @@
+name: Retest mirato correzioni R112
+on:
+  push:
+    branches: ['qa/20261227-r112-cities']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {name: "arenas-a-393", kind: "arenas", arg: "fulmine,luce,acqua,ombra,metallo", width: 393}
+          - {name: "arenas-b-393", kind: "arenas", arg: "ghiaccio,vento,fuoco,gravita,terra", width: 393}
+          - {name: "shop-a-393", kind: "shop", arg: "home,fulmine,luce,acqua", width: 393}
+          - {name: "shop-b-393", kind: "shop", arg: "ombra,metallo,ghiaccio,vento", width: 393}
+          - {name: "shop-c-393", kind: "shop", arg: "fuoco,gravita,terra", width: 393}
+          - {name: "arenas-a-720", kind: "arenas", arg: "fulmine,luce,acqua,ombra,metallo", width: 720}
+          - {name: "arenas-b-720", kind: "arenas", arg: "ghiaccio,vento,fuoco,gravita,terra", width: 720}
+          - {name: "shop-a-720", kind: "shop", arg: "home,fulmine,luce,acqua", width: 720}
+          - {name: "shop-b-720", kind: "shop", arg: "ombra,metallo,ghiaccio,vento", width: 720}
+          - {name: "shop-c-720", kind: "shop", arg: "fuoco,gravita,terra", width: 720}
+          - {name: "marker-fulmine", kind: "markers", arg: "fulmine", width: 393}
+          - {name: "marker-luce", kind: "markers", arg: "luce", width: 393}
+          - {name: "marker-acqua", kind: "markers", arg: "acqua", width: 393}
+          - {name: "marker-ombra", kind: "markers", arg: "ombra", width: 393}
+          - {name: "marker-metallo", kind: "markers", arg: "metallo", width: 393}
+          - {name: "marker-ghiaccio", kind: "markers", arg: "ghiaccio", width: 393}
+          - {name: "marker-vento", kind: "markers", arg: "vento", width: 393}
+          - {name: "marker-fuoco", kind: "markers", arg: "fuoco", width: 393}
+          - {name: "marker-gravita", kind: "markers", arg: "gravita", width: 393}
+          - {name: "marker-terra", kind: "markers", arg: "terra", width: 393}
+          - {name: "home-fallback", kind: "fallback", arg: "", width: 393}
+          - {name: "home-rules", kind: "rules", arg: "", width: 393}
+          - {name: "home-crypt", kind: "crypt", arg: "", width: 393}
+          - {name: "home-assetto", kind: "assetto", arg: "", width: 393}
+          - {name: "home-inventory", kind: "inventory", arg: "", width: 393}
+          - {name: "home-exterior", kind: "exterior", arg: "", width: 393}
+          - {name: "audio-393", kind: "audio", arg: "", width: 393}
+          - {name: "audio-720", kind: "audio", arg: "", width: 720}
+          - {name: "shop-wide", kind: "shop", arg: "acqua,vento,gravita", width: 1363}
+          - {name: "puzzles-393", kind: "puzzles", arg: "", width: 393}
+          - {name: "puzzles-720", kind: "puzzles", arg: "", width: 720}
+          - {name: "puzzles-1363", kind: "puzzles", arg: "", width: 1363}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-full-r112
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p "$RUNNER_TEMP/qa" qa-report
+          tar -xzf scripts/qa-full-r112/focused.tar.gz -C "$RUNNER_TEMP/qa"
+          export R112_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-r112-focused'
+          export R95_PUBLIC_URL="$R112_PUBLIC_URL" ECLISSI_QA_PUBLIC_URL="$R112_PUBLIC_URL" R93_QA_URL="$R112_PUBLIC_URL"
+          export R112_WIDTH='${{ matrix.width }}' R112_AUDIO_WIDTH='${{ matrix.width }}' R112_WIDTHS='${{ matrix.width }}'
+          export R112_CITY='${{ matrix.arg }}' R112_CITIES='${{ matrix.arg }}'
+          if [[ "$R112_WIDTH" == 720 ]]; then export R112_FOLD=1 R112_HEIGHT=920; elif [[ "$R112_WIDTH" == 1363 ]]; then export R112_HEIGHT=936; else export R112_HEIGHT=852; fi
+          curl -fsSL "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt
+          grep -F "$(cat scripts/qa-full-r112/expected-worker.txt)" qa-report/worker-before.txt
+          cd "$RUNNER_TEMP/qa"
+          out="$GITHUB_WORKSPACE/qa-report"
+          set +e
+          case '${{ matrix.kind }}' in
+            arenas) timeout 1100s node arenas-native.mjs "$out" "$out" ;;
+            shop) timeout 1100s node shop-native.mjs "$out" "$out" ;;
+            markers) unset R112_WIDTH; timeout 1100s node qa-live-markers.mjs "$out" "$out" ;;
+            audio) timeout 720s node audio-native.mjs "$out" "$out" ;;
+            puzzles) timeout 1100s node puzzles-native.mjs "$out" "$out" ;;
+            fallback|rules|crypt|assetto|exterior) timeout 720s node "qa-${{ matrix.kind }}.mjs" "$out" "$out" ;;
+            inventory) timeout 720s node qa-inventory.mjs "$out" ;;
+            *) exit 99 ;;
+          esac 2>&1 | tee "$out/execution.log"
+          code=${PIPESTATUS[0]}
+          curl -fsSL "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee "$out/worker-after.txt"
+          if ! cmp -s "$out/worker-before.txt" "$out/worker-after.txt"; then echo 'Worker changed during retest'; exit 2; fi
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ matrix.name }}"
+          path: qa-report
+          retention-days: 7
+          if-no-files-found: warn
