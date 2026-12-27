@@ -48,6 +48,46 @@ const patches=[
     "collaudo/officine/crew-r55/crew.mjs",
     "fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'rafi','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'tessa','alimentazione e diagnostica']},",
     "fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'tessa','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'nora','alimentazione e diagnostica']},"
+  ],
+  [
+    "collaudo/officine/index.html",
+    "cell.dataset.r131MachineScale=JSON.stringify({previous:original.w,current:w});",
+    "cell.dataset.r131MachineScale=JSON.stringify({previous:original.w,current:w});\n // Ring width follows the actual painted scene; R131 visual fit uses rendered alpha rather than transparent canvas margins.\n cell.dataset.r131Ring=(2*(align?.rx??wallTrack.rx)/1024).toFixed(6);\n cell.dataset.r131Role=side;"
+  ],
+  [
+    "collaudo/officine/index.html",
+    "transform:translate(var(--r128-ground-x,0%),var(--r55-ground-shift,0%))}",
+    "transform-origin:var(--r131-anchor-x,50%) var(--r131-anchor-y,91%);transform:translate(var(--r128-ground-x,0%),var(--r55-ground-shift,0%)) scale(var(--r131-visual-scale,1))}"
+  ],
+  [
+    "collaudo/officine/index.html",
+    "transform:translate(var(--r128-sprite-x,0%),var(--r128-sprite-y,-9%))}",
+    "transform:translate(var(--r128-sprite-x,0%),var(--r128-sprite-y,-9%)) scale(var(--r131-visual-scale,1))}"
+  ],
+  [
+    "collaudo/officine/official-workshop-r55.js",
+    "function Pa(n) {",
+    "// R131: fit each real machine's opaque body to its painted service ring.\nfunction r131FitWorkshopBody(span,anchor,bounds,source){\n  if(!Array.isArray(anchor)||!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite))return;\n  const cell=span.closest(\".bay-cell\"),W=span.clientWidth,H=span.clientHeight;\n  if(!cell||!W||!H||!cell.clientWidth||!cell.clientHeight)return;\n  span.style.setProperty(\"--r131-anchor-x\",(100*anchor[0]).toFixed(4)+\"%\");\n  span.style.setProperty(\"--r131-anchor-y\",(100*anchor[1]).toFixed(4)+\"%\");\n  const bodyW=Math.max(1,(bounds[2]-bounds[0])*W);\n  const hoverLift=span.classList.contains(\"r55-sprite-native\")&&span.dataset.modelMobility===\"airborne\" ? .16*H : 0;\n  const ascent=Math.max(1,(anchor[1]-bounds[1])*H+hoverLift);\n  // A mass with a high upright silhouette is limited by the physical screen\n  // height, not stretched or squeezed just to match the horizontal target.\n  const ring=Math.min(cell.clientWidth*Number(cell.dataset.r131Ring||.6836),innerWidth*.96);\n  const target=ring*(cell.dataset.r131Role===\"mother\" ? .55 : .43),maxAscent=cell.clientHeight*.185;\n  // Do not change size with each frame of the idle/hover animation: the factor\n  // is fixed for this model and viewport and only recalculated after real resize.\n  const key=[W,H,cell.clientWidth,cell.clientHeight,innerWidth,source].join(\":\");\n  if(span.dataset.r131FitKey===key)return;\n  const factor=Math.max(1,Math.min(1.72,target/bodyW,maxAscent/ascent));\n  span.dataset.r131FitKey=key;\n  span.style.setProperty(\"--r131-visual-scale\",factor.toFixed(5));\n  span.dataset.r131Visual=JSON.stringify({source,scale:factor,beforeWidth:bodyW,afterWidth:bodyW*factor,beforeAscent:ascent,afterAscent:ascent*factor,ring,target,maxAscent,hoverLift,bounds});\n}\nfunction Pa(n) {"
+  ],
+  [
+    "collaudo/officine/official-workshop-r55.js",
+    "d.dataset.r128Anchor=JSON.stringify([px,py]);\n            d.dataset.r128Alpha=JSON.stringify([x0/q.width,y0/q.height,(x1+1)/q.width,bottom]);",
+    "d.dataset.r128Anchor=JSON.stringify([px,py]);\n            d.dataset.r128Alpha=JSON.stringify([x0/q.width,y0/q.height,(x1+1)/q.width,bottom]);\n            const bounds=[((W-w)/2+w*x0/q.width)/W,(H-hh+hh*y0/q.height)/H,((W-w)/2+w*(x1+1)/q.width)/W,py];\n            r131FitWorkshopBody(d,[px,py],bounds,\"sprite-alpha\");"
+  ],
+  [
+    "collaudo/officine/official-workshop-r55.js",
+    "n.dataset.r55Contact=o.dataset.contactHeight||\"0\";o.dataset.r128Anchor=JSON.stringify([d[0],d[1]]);",
+    "n.dataset.r55Contact=o.dataset.contactHeight||\"0\";o.dataset.r128Anchor=JSON.stringify([d[0],d[1]]);\n        const body=JSON.parse(o.dataset.r131PixelBounds||\"null\");\n        if(Array.isArray(body))r131FitWorkshopBody(o,d,body,\"rendered-alpha\");"
+  ],
+  [
+    "collaudo/officine/official-workshop-r55.js",
+    "attributeFilter: [\"data-ground-point\", \"data-contact-height\"]",
+    "attributeFilter: [\"data-ground-point\", \"data-contact-height\", \"data-r131-pixel-bounds\"]"
+  ],
+  [
+    "collaudo/officine/official-workshop-r55.js",
+    "l.ready = !0, l.canvas.parentElement.dataset.model3d = \"ready\";\n          let L = 0, Q = 0;",
+    "// Measure real opaque machine pixels once while the preview is still being\n          // revealed; the native camera/contact transform remains unchanged.\n          if(l.physicalPreview){\n            try{\n              const cw=Math.floor(u),ch=Math.floor(h),px=l.ctx.getImageData(0,0,cw,ch).data;\n              let x0=cw,x1=-1,y0=ch,y1=-1;\n              for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(px[(y*cw+x)*4+3]>=210){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}\n              if(x1>=x0&&y1>=y0)l.canvas.parentElement.dataset.r131PixelBounds=JSON.stringify([x0/cw,y0/ch,(x1+1)/cw,(y1+1)/ch]);\n            }catch{}\n          }\n          l.ready = !0, l.canvas.parentElement.dataset.model3d = \"ready\";\n          let L = 0, Q = 0;"
   ]
 ];
 function once(s,a,b,path){const n=s.split(a).length-1;if(n!==1)throw Error(path+' anchor count '+n+' '+a.slice(0,70));return s.replace(a,b)}

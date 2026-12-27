@@ -17,7 +17,8 @@ async function remoteGet(f,remote,known){
   for(let i=0;i<7;i++){
    try{
     // Bypass a failed raw edge only for a retry of the same public pinned asset.
-    const url=i&&remote.includes('raw.githubusercontent.com')?remote+(remote.includes('?')?'&':'?')+'qa-r123-retry='+i:remote;
+    let url=i&&remote.includes('raw.githubusercontent.com')?remote+(remote.includes('?')?'&':'?')+'qa-r131-retry='+i+'-'+Date.now():remote;
+    if(i===5&&remote.includes('raw.githubusercontent.com')){const u=new URL(remote),parts=u.pathname.split('/').filter(Boolean);if(parts.length>3)url='https://github.com/'+parts.slice(0,2).join('/')+'/raw/'+parts.slice(2).join('/')+'?qa-r131-retry='+Date.now();}
     const rsp=await fetch(url,{signal:AbortSignal.timeout(60000)});
     last=rsp.status;
     if(rsp.ok){
@@ -85,9 +86,20 @@ try{
  const cities=[['fulmine','luce','acqua','ombra','metallo'],['ghiaccio','vento','fuoco','terra','gravita']][group];
  const rec={width,height,group,checks:[],result:'FAIL'};let startedUpgrade=false;
  await send('Page.enable');await send('Runtime.enable');
+ // For pinned public official support artwork, use exact-byte native proxy
+ // fulfillment to avoid transient external CDN 503/CORS in headless CI.
+ socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;void(async()=>{
+    const {requestId,request}=m.params;try{
+      const buf=await remoteGet('external:'+request.url,request.url,true);
+      if(!buf){await send('Fetch.failRequest',{requestId,errorReason:'Failed'});return;}
+      const path=new URL(request.url).pathname;
+      await send('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:type[extname(path)]||'application/octet-stream'},{name:'Access-Control-Allow-Origin',value:'*'},{name:'Cache-Control',value:'max-age=3600'}],body:buf.toString('base64')});
+    }catch(err){console.error('External asset proxy',request.url,String(err));try{await send('Fetch.failRequest',{requestId,errorReason:'Failed'})}catch{}}
+ })()});
+ await send('Fetch.enable',{patterns:[{urlPattern:'https://raw.githubusercontent.com/*/public/assets/support-machines/*',requestStage:'Request'}]});
  const safe=async(q,ms=20000)=>tap(await wait(()=>touchRect(q),q,ms));
  const inside=(expr)=>ev('(()=>{const f=document.querySelector("dialog.officina-urbana-staging[open] iframe");if(!f?.contentDocument)return null;const doc=f.contentDocument,w=f.contentWindow;return ('+expr+')})()');
- const get=side=>inside('(()=>{const c=doc.getElementById("'+side+'Cell"),b=doc.getElementById("'+side+'Machine"),r=c?.getBoundingClientRect(), br=b?.getBoundingClientRect(),s=b?.querySelector(".r55-machine-native"),sr=s?.getBoundingClientRect(),p=JSON.parse(c?.dataset.r128Plate||"null"),a=JSON.parse(s?.dataset.r128Anchor||"null");if(!r?.width||!p)return null;const crew=c.querySelector(".r55-workshop-technician");const x=r.left+r.width*p[0],y=r.top+r.height*p[1];return {scale:JSON.parse(c.dataset.r131MachineScale||"null"),crew:crew?{art:crew.dataset.r131Art,atlas:crew.dataset.r128Atlas,frame:crew.dataset.nativeFrame,ready:crew.dataset.ready,canvas:[crew.querySelector("canvas")?.width,crew.querySelector("canvas")?.height],rect:crew.getBoundingClientRect().toJSON()}:null,machineW:br.width,cellW:r.width,plate:p,empty:b.dataset.empty,ready:b.dataset.r55State,presentation:b.dataset.r55Presentation,model:b.dataset.r55ModelId,rarity:b.dataset.r55Rarity,mobility:b.dataset.r55Mobility,contact:s?.dataset.groundContact||null,hover:s?.dataset.idleAltitude||null,alpha:s?.dataset.r128Alpha||null,x,y,buttonX:br.left+br.width*.5,buttonY:br.top+br.height*.5,projected:a&&sr?{x:sr.left+sr.width*a[0],y:sr.top+sr.height*a[1]}:null,room:doc.getElementById("'+side+'Cell").querySelector(".workshop-room").src,visible:!doc.getElementById("inside")?.hidden&&c.getAttribute("aria-hidden")==="false",phase:c.dataset.phase}})()');
+ const get=side=>inside('(()=>{const c=doc.getElementById("'+side+'Cell"),b=doc.getElementById("'+side+'Machine"),r=c?.getBoundingClientRect(), br=b?.getBoundingClientRect(),s=b?.querySelector(".r55-machine-native"),sr=s?.getBoundingClientRect(),p=JSON.parse(c?.dataset.r128Plate||"null"),a=JSON.parse(s?.dataset.r128Anchor||"null");if(!r?.width||!p)return null;const visual=JSON.parse(s?.dataset.r131Visual||"null");const crew=c.querySelector(".r55-workshop-technician");const x=r.left+r.width*p[0],y=r.top+r.height*p[1];return {visual,renderedRect:sr?.toJSON()||null,wallClosed:c.dataset.pareteChiusa,scale:JSON.parse(c.dataset.r131MachineScale||"null"),crew:crew?{art:crew.dataset.r131Art,atlas:crew.dataset.r128Atlas,frame:crew.dataset.nativeFrame,task:crew.dataset.task,ready:crew.dataset.ready,canvas:[crew.querySelector("canvas")?.width,crew.querySelector("canvas")?.height],rect:crew.getBoundingClientRect().toJSON()}:null,machineW:br.width,cellW:r.width,plate:p,empty:b.dataset.empty,ready:b.dataset.r55State,presentation:b.dataset.r55Presentation,model:b.dataset.r55ModelId,rarity:b.dataset.r55Rarity,mobility:b.dataset.r55Mobility,contact:s?.dataset.groundContact||null,hover:s?.dataset.idleAltitude||null,alpha:s?.dataset.r128Alpha||null,x,y,buttonX:br.left+br.width*.5,buttonY:br.top+br.height*.5,projected:a&&sr?{x:sr.left+sr.width*a[0],y:sr.top+sr.height*a[1]}:null,room:doc.getElementById("'+side+'Cell").querySelector(".workshop-room").src,visible:!doc.getElementById("inside")?.hidden&&c.getAttribute("aria-hidden")==="false",phase:c.dataset.phase}})()');
  async function visit(city){await send('Page.navigate',{url:baseOrigin+prefix+(city==='fulmine'?'fulmine/index.html':'campagna/territorio.html?c='+city)});await wait(()=>ev('window.CampagnaOfficina?.staged===true'),'native map workshop dispatch '+city,60000);}
  try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
@@ -112,6 +124,10 @@ try{
    await wait(()=>ev('!!window.CampagnaEconomia?.create'+(city==='fulmine'?'&&!!window.VolteraEconomia?.snapshot':'')),city+' native economy');
    const restored=await ev('(()=>{const name='+JSON.stringify(label)+';const plant=window.CampagnaEconomia.create(name,{register:false});if(name==="Fulmine"){const world=window.VolteraEconomia;for(const id of ["centrale","hangar"]){if(!world.snapshot().restored.includes(id)){let q=world.start(id);if(!q.ok&&q.reason==="confirm-prisms")q=world.start(id,q.prisms);if(!q.ok)return {error:id,quote:q};const due=world.quote(id);if(!due.ok)return {error:id,quote:due};const done=world.finish(id,due.cost);if(!done.ok)return {error:id,quote:done};}}plant.activate();}else{if(!plant.status().level)plant.activate();plant.workshop.restore();}return {status:plant.status(),workshop:plant.workshop.isRestored()}})()');
    assert.ok(restored.status?.level&&restored.workshop,city+' native restored-state setup '+JSON.stringify(restored));
+   // Preload exact room/portone assets before the native wrapper's own ready timer.
+   // The user-visible workshop still opens via CampagnaOfficina.
+   const warm=Object.keys(map.paths).filter(f=>f.startsWith('collaudo/officine/fulmine-')||f.startsWith('collaudo/officine/'+city+'-')).filter(f=>!existsSync(resolve(dir,f)));
+   for(let i=0;i<warm.length;i+=4)await Promise.all(warm.slice(i,i+4).map(f=>remoteGet(f,map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/'),true)));
    await wait(()=>ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})===true'),city+' native open',15000);
    await wait(()=>inside('!!doc.getElementById("inside")&&!doc.getElementById("inside").hidden&&!!doc.querySelector("#supportCell[data-r128-plate]")'),'actual embedded workshop '+city,60000);
    for(const side of ['support','mother']){
@@ -124,11 +140,16 @@ try{
      await wait(()=>inside('w.localStorage.getItem("eclissi_workshop_guide_r131:'+city+':'+side+'")==="1"'),city+' '+side+' persisted briefing');
      await sleep(700);s=await get(side);assert.ok(s.scale.current>=s.scale.previous);assert.ok(s.crew.canvas[0]===216&&s.crew.canvas[1]===288);assert.ok(Math.abs(s.buttonX-s.x)<=2&&Math.abs(s.buttonY-s.y)<=2,city+' '+side+' empty plate '+JSON.stringify(s));
      await safe('#'+side+'Machine');await safe('#controls button');
-     const ready=await wait(async()=>{const v=await get(side);return v?.empty==='false'&&v?.ready==='ready'&&v.projected?v:null},city+' '+side+' model ready',90000);
+     const ready=await wait(async()=>{const v=await get(side);return v?.empty==='false'&&v?.ready==='ready'&&v.projected&&v.visual?v:null},city+' '+side+' model ready',90000);
      await sleep(250);const pos=await get(side);assert.ok(pos.projected&&Math.abs(pos.projected.x-pos.x)<=2&&Math.abs(pos.projected.y-pos.y)<=2,city+' '+side+' projected plate '+JSON.stringify(pos));
      if(pos.presentation==='sprite25d')assert.ok(pos.alpha&&pos.alpha!=='unavailable',city+' official art alpha proof');
      if(pos.presentation==='glb')assert.equal(pos.contact,pos.mobility==='airborne'?'hovering':'planted');
      assert.ok(Math.abs(pos.machineW/pos.cellW*100-pos.scale.current)<1.5,city+' '+side+' machine measured '+JSON.stringify(pos));
+     const vv=pos.visual,rr=pos.renderedRect;assert.ok(vv&&["rendered-alpha","sprite-alpha"].includes(vv.source),city+' '+side+' opaque pixels proof');
+     const actualW=(vv.bounds[2]-vv.bounds[0])*rr.width, left=rr.left+vv.bounds[0]*rr.width,right=rr.left+vv.bounds[2]*rr.width;
+     assert.ok(Math.abs(actualW-vv.afterWidth)<=2,city+' '+side+' actual scaled opaque width '+JSON.stringify(vv));
+     assert.ok(left>=Math.max(0,pos.x-vv.ring/2)-5&&right<=Math.min(width,pos.x+vv.ring/2)+5,city+' '+side+' machine inside platform');
+     assert.ok(vv.scale>=1&&vv.afterAscent<=Math.max(vv.beforeAscent,vv.maxAscent)+1&&vv.afterWidth<=Math.max(vv.beforeWidth,vv.target)+1,city+' '+side+' safe growth limits '+JSON.stringify(vv));
      // Capture both settled plate and technician, then inspect upgrade quote/cancellation.
      await capture(width+'-'+city+'-'+side);
      const upgrade=await inside('(()=>{const b=[...doc.querySelectorAll("#controls button")].find(b=>/Avvia evoluzione|Avvia prova di taratura/.test(b.textContent));return b?{title:b.textContent,disabled:b.disabled}:null})()');
@@ -146,7 +167,7 @@ try{
            const confirm=await inside('!!doc.querySelector("#preventivo-officina-conferma[open]")');
            if(confirm)await safe('#preventivo-officina-conferma nav button:last-child');
            await wait(()=>inside('doc.querySelector(".bay-cell[aria-hidden=false]").dataset.energized==="true"'),city+' '+side+' actual confirmed upgrade',25000);
-           await sleep(2200);await capture(width+'-'+city+'-'+side+'-wall');payment='native quote cancelled then confirmed wall';startedUpgrade=true;
+           await wait(()=>inside('doc.querySelector(".bay-cell[aria-hidden=false]").dataset.pareteChiusa==="true"'),city+' '+side+' physical wall fully shut',12000);await sleep(400);await capture(width+'-'+city+'-'+side+'-wall');payment='native quote cancelled then confirmed wall';startedUpgrade=true;
          }
        }
      }
@@ -160,7 +181,7 @@ try{
    await safe('#supportTab');await sleep(800);assert.equal(await inside('!!doc.querySelector("#r131-workshop-guide[open]")'),false,city+' guide repeated on support return');
    await safe('#exit');await wait(()=>ev('!document.querySelector("dialog.officina-urbana-staging[open]")'),city+' second native exit',15000);
  }
- assert.equal(rec.checks.length,cities.length*2);assert.equal(errors.length,0,errors.join(';'));rec.result='PASS';
- }catch(e){rec.error=String(e);console.error(e);await capture(width+'-'+group+'-failure').catch(()=>{})}
+ assert.equal(rec.checks.length,cities.length*2);assert.ok(startedUpgrade,'native representative payment and wall exercised');assert.equal(errors.length,0,errors.join(';'));rec.result='PASS';
+ }catch(e){rec.error=String(e);console.error(e);try{rec.failureState=await inside('({support:doc.getElementById("supportMachine")?.outerHTML?.slice(0,3000),mother:doc.getElementById("motherMachine")?.outerHTML?.slice(0,3000),controls:doc.getElementById("controls")?.innerText,text:doc.body?.innerText?.slice(0,800)})')}catch{};await capture(width+'-'+group+'-failure').catch(()=>{})}
  rec.errors=errors;rec.proxyFailures=proxyFailures;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
