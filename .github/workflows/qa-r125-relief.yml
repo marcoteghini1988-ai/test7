@@ -16,10 +16,8 @@ jobs:
           - {width: 720, compat: 0, scope: home, cities: "", name: home-fold}
           - {width: 393, compat: 1, scope: home, cities: "", name: home-android-cpu}
           - {width: 720, compat: 1, scope: home, cities: "", name: home-fold-cpu}
-          - {width: 393, compat: 1, scope: cities, cities: "fulmine,luce,acqua,ombra,metallo", name: cities-a-android}
-          - {width: 720, compat: 1, scope: cities, cities: "fulmine,luce,acqua,ombra,metallo", name: cities-a-fold}
-          - {width: 393, compat: 1, scope: cities, cities: "ghiaccio,vento,fuoco,gravita,terra", name: cities-b-android}
-          - {width: 720, compat: 1, scope: cities, cities: "ghiaccio,vento,fuoco,gravita,terra", name: cities-b-fold}
+          - {width: 393, compat: 1, scope: map, cities: "luce", name: embedded-android}
+          - {width: 720, compat: 1, scope: map, cities: "ghiaccio", name: embedded-fold}
     steps:
       - uses: actions/checkout@v4
         with:

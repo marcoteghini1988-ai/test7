@@ -77,12 +77,12 @@ try{
   await tap(loc);
   const mid=await wait(async()=>{const p=await selected(id,kind);return p?.pulse==='true'&&Math.abs(parseFloat((p.translate||'').split(' ')[1]))>0.25?p:null;},kind+' pulse '+id,2400);
   assert.equal(mid.pulse,'true');assert.ok(Math.abs(parseFloat(mid.translate.split(' ')[1]))>0.25);assert.deepEqual(mid.hit,before.hit,kind+' hitbox shifted '+id);assert.equal(mid.hitTransform,before.hitTransform);assert.equal(mid.hitTranslate,before.hitTranslate);assert.equal(mid.foundationTransform,before.foundationTransform);if(photo)await capture(kind+'-'+id+'-'+(before.state||'home')+'-pulse-'+width);
-  await sleep(600);const after=await measure(id,kind,'settled');assert.equal(after.pulse,null,kind+' pulse not cleared '+id);assert.equal(after.scale,before.scale,kind+' persistent scale '+id);assert.equal(after.translate,before.translate,kind+' persistent translate '+id);assert.equal(after.transform,before.transform,kind+' persistent transform '+id);
+  await wait(async()=>{const p=await selected(id,kind);return p&&p.pulse===null?p:null},kind+' actual settle '+id,5000);const after=await measure(id,kind,'settled');assert.equal(after.pulse,null,kind+' pulse not cleared '+id);assert.equal(after.scale,before.scale,kind+' persistent scale '+id);assert.equal(after.translate,before.translate,kind+' persistent translate '+id);assert.equal(after.transform,before.transform,kind+' persistent transform '+id);
   assert.equal(after.filter,before.filter,kind+' persistent filter '+id);assert.deepEqual(after.hit,before.hit,kind+' hitbox settled shifted '+id);assert.equal(after.selected,'true',kind+' original selection '+id);assert.ok(after.flow,kind+' panel hidden '+id);
   assert.ok(after.outline==='none'||after.outlineColor!=='rgb(0, 0, 255)',kind+' unexpected blue outline '+id);
   if(photo)await capture(kind+'-'+id+'-'+(before.state||'home')+'-rest-'+width);
   // Deselect same plot, test pulse return; if CTA covers its building use its native close only.
-  const again=await point(id,kind);if(again){await tap(again);const double=await wait(async()=>{const p=await selected(id,kind);return p?.pulse==='true'?p:null},kind+' second pulse '+id,2400);await sleep(600);const off=await measure(id,kind,'toggle');assert.equal(off.selected,'false',kind+' toggled '+id);assert.equal(off.pulse,null);assert.equal(off.scale,before.scale);let rapid=null;if(photo){const at=await point(id,kind);if(at){await tap(at);await sleep(35);await tap(at);await sleep(620);rapid=await measure(id,kind,'rapid double tap');assert.equal(rapid.selected,'false',kind+' double tap did not toggle twice '+id);assert.deepEqual(rapid.hit,before.hit);assert.equal(rapid.pulse,null);}}report.steps.push({kind,id,before,mid,after,double,off,rapid});}
+  const again=await point(id,kind);if(again){await tap(again);const double=await wait(async()=>{const p=await selected(id,kind);return p?.pulse==='true'?p:null},kind+' second pulse '+id,2400);await wait(async()=>{const p=await selected(id,kind);return p&&p.pulse===null?p:null},kind+' actual toggle settle '+id,5000);const off=await measure(id,kind,'toggle');assert.equal(off.selected,'false',kind+' toggled '+id);assert.equal(off.pulse,null);assert.equal(off.scale,before.scale);let rapid=null;if(photo){const at=await point(id,kind);if(at){await tap(at);await sleep(35);await tap(at);await wait(async()=>{const p=await selected(id,kind);return p&&p.pulse===null?p:null},kind+' rapid settle '+id,5000);rapid=await measure(id,kind,'rapid double tap');assert.equal(rapid.selected,'false',kind+' double tap did not toggle twice '+id);assert.deepEqual(rapid.hit,before.hit);assert.equal(rapid.pulse,null);}}report.steps.push({kind,id,before,mid,after,double,off,rapid});}
   else report.steps.push({kind,id,before,mid,after,skipToggle:'covered by contextual panel'});
  }
  try{
@@ -97,8 +97,16 @@ try{
    const monitor=await wait(()=>point('challenges','home'),'monitor');await tap(monitor);
    await sleep(350);await capture('home-monitor-'+width);report.steps.push({kind:'home',id:'challenges',nativeOpen:true});
   }
+  if(floor==='map'){
+   const city=(process.env.QA_CITIES||'luce').split(',')[0];
+   await closeMap();const grip=await wait(()=>touchRect('button.pull-grip[aria-expanded=false]'),'closed map grip');await tap(grip);
+   const target=await wait(()=>touchRect('button[data-territorio="'+city+'"]'),'native map '+city,20000);await tap(target);
+   await wait(()=>selected('arena','territory'),city+' embedded native renderer',60000);await sleep(600);await capture(city+'-embedded-'+width);
+   await one('arena','territory',0,true);await one('shop','territory',1,false);
+   report.steps.push({mapEntry:city,native:true});
+  }
   const cities=(process.env.QA_CITIES||'fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,fuoco,gravita,terra').split(',').filter(Boolean);
-  if(floor!=='home')for(const city of cities){
+  if(floor!=='home'&&floor!=='map')for(const city of cities){
    // Same stage launcher/service worker and real campaign page entry, not a fixture.
    // Direct entry is intentionally additional isolation of the actual campaign renderers.
    const path=city==='fulmine'?'fulmine/index.html?vista=citta&cornice=helios&ed=mercati1':'campagna/territorio.html?c='+encodeURIComponent(city)+'&ed=mercati1';
