@@ -233,6 +233,43 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  const arrows=[-1,1].map(n=>{const b=makeButton('f1-nav f1-nav-'+(n<0?'sin':'des'),n<0?'Sala a sinistra':'Sala a destra');b.innerHTML=arrowSvg(n);el.append(b);return {n,b};});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let actx=null,sources=new Set(),timeouts=new Set(),decoded=new Map(),ended=false,active=0,swipe=null,blocks=0;
+ // R132: only this building, and only its actual common/special sockets.
+ // The guide is a presentation layer: no wallet, prize, gate or navigation state changes.
+ const guides=Object.freeze({
+  centro:{name:'Malco',label:'Custode della serratura comune',quote:'Solo il frammento giusto può aprire questa serratura.',art:'common'},
+  quarta:{name:'Nerea',label:'Custode della serratura speciale',quote:'Questo frammento è diverso dagli altri… chissà dove si nasconde.',art:'special'}
+ });
+ const guideKey='eclissi.collaudo.fulmine.guide-serrature.v1.';
+ const guideSeen=new Set(),guideButtons=new Map();
+ let guideCurrent=null;
+ const guideLayer=create('div','vt-resident-layer f1-r132-guide-layer');guideLayer.dataset.r132LockGuide='1';el.append(guideLayer);
+ const speech=label(create('section','vt-resident-speech f1-r132-speech'),'Dialogo del custode');speech.hidden=true;
+ const portrait=create('span','vt-resident-portrait f1-r132-portrait');portrait.setAttribute('aria-hidden','true');
+ const copy=create('div','vt-resident-copy'),name=create('h3',''),quote=create('p','');
+ quote.setAttribute('aria-live','polite');
+ const continueGuide=makeButton('vt-resident-next jade-key','Continua');continueGuide.textContent='Continua';
+ copy.append(name,quote,continueGuide);speech.append(portrait,copy);guideLayer.append(speech);
+ function hasSeen(id){if(guideSeen.has(id))return true;try{return localStorage.getItem(guideKey+id)==='1';}catch{return false;}}
+ function rememberGuide(id){guideSeen.add(id);try{localStorage.setItem(guideKey+id,'1');}catch{}}
+ function closeGuide(){if(guideCurrent)guideButtons.get(guideCurrent)?.setAttribute('aria-expanded','false');guideCurrent=null;speech.hidden=true;guideLayer.dataset.speaking='false';}
+ function openGuide(id){
+  const g=guides[id];if(!g)return;
+  if(guideCurrent!==id)closeGuide();
+  guideCurrent=id;name.textContent=g.name;quote.textContent=g.quote;
+  portrait.dataset.art=g.art;speech.setAttribute('aria-label','Dialogo con '+g.name);
+  guideButtons.get(id)?.setAttribute('aria-expanded','true');speech.hidden=false;guideLayer.dataset.speaking='true';rememberGuide(id);
+ }
+ continueGuide.addEventListener('click',()=>{const id=guideCurrent;closeGuide();guideButtons.get(id)?.focus({preventScroll:true});});
+ function mountGuide(spec,plate,world){
+  const g=guides[spec.id];if(!g)return;
+  const b=makeButton('f1-r132-custode',g.label+' · Parla con '+g.name);b.title=g.name;b.dataset.art=g.art;b.setAttribute('aria-expanded','false');
+  const figure=create('span','f1-r132-figure');figure.setAttribute('aria-hidden','true');b.append(figure);plate.append(b);guideButtons.set(spec.id,b);
+  b.addEventListener('click',()=>{
+   if(active!==spec.index||world.inert||world.querySelector('.f1-unbox,.f1-resources,.f1-sample,.f1-inspect')||['innesto','scarica','apertura','salita','solleva'].includes(world.dataset.fase))return;
+   if(guideCurrent===spec.id)closeGuide();else openGuide(spec.id);
+  });
+ }
+
  const announcing=text=>{status.textContent=text;};
  function unlockSound(){
   if(!foleyAllowed())return;
@@ -306,6 +343,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   const strike=raster(spec,'scarica','f1-fixed f1-scarica');position(strike,[g.socket[0],g.socket[1],.43]);plate.append(strike);
   const halo=raster(spec,'bagliore','f1-fixed f1-bagliore');position(halo,[g.chest[0],g.chest[1]-.12,.50]);plate.append(halo);
   if(spec.id==='centro'){const cabinet=img(new URL('../residenti/arte/postazione-serrature.webp',base).href,'f1-r80-console');cabinet.setAttribute('aria-hidden','true');plate.append(cabinet);}
+  mountGuide(spec,plate,world);
   const electric=r80Electrical.mount(plate,world,layoutIndex(spec.index)+1,()=>state,()=>!ended&&active===spec.index&&el.open,reduced,(room,intensity,kind)=>window.dispatchEvent(new CustomEvent('eclissi:lock-lightning',{detail:{room,intensity,kind}})));
   let state='inizio',held=null,armed=false,blockClickUntil=0,display=null;
   function set(val,text){state=val;world.dataset.fase=val;if(text&&active===spec.index)announcing(text);}
@@ -317,6 +355,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    if(state!=='inizio'||active!==spec.index)return;
    const reason=needs(spec);if(reason){announcing(reason);return;}
    if(!wallet.openLock(spec.id,spec.index===2?'speciale':'comune').ok){announcing('Questo frammento non è disponibile.');return;}
+   if(guideCurrent===spec.id)closeGuide();
    unlockSound();position(piece,g.seated);choose(false);piece.disabled=seat.disabled=true;world.dataset.drag='false';
    electric.quiet();set('innesto','Il frammento Fulmine è nell’alloggio.');play(spec.index,'incastro');
    const scale=reduced?.52:1;
@@ -538,6 +577,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    later(4200,clear);gate.addEventListener('click',clear,{once:true});
    announcing(message);return;
   }
+  closeGuide();
   const before=current();before?.hideInspect();before?.cancelDrag();before?.electric.stop();
   active=next;for(const r of rooms)r.refreshKey();
   const selected=rooms[pos];
@@ -548,6 +588,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   for(const {n,b} of arrows){const dest=rooms[pos+n];b.hidden=!dest;if(dest)b.setAttribute('aria-label','Vai a '+dest.spec.label.toLowerCase());}
 
   selected.electric.start();announcing(selected.spec.label+'. '+(selected.state==='inizio'?'Porta il frammento nell’incavo.':''));
+  if(guides[selected.spec.id]&&!hasSeen(selected.spec.id))openGuide(selected.spec.id);
  }
  for(const {n,b} of arrows)b.addEventListener('click',()=>{move(n);if(b.hidden)exit.focus({preventScroll:true});});
  canvas.addEventListener('pointerdown',e=>{
@@ -565,6 +606,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  canvas.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blocks&&!e.target.closest?.('.f1-return')){e.preventDefault();e.stopPropagation();}},true);
  exit.addEventListener('click',()=>el.close());
  el.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&guideCurrent){e.preventDefault();e.stopPropagation();closeGuide();return;}
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const warning=el.querySelector('.f1-fourth-warning');if(warning){warning.remove();arrows[1].b.focus();}else if(!current().hideInspect())el.close();}
   if(e.target.closest?.('.seal-pull,.tray-pull'))return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(e.key==='ArrowRight'?1:-1);}
