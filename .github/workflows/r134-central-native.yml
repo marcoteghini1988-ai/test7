@@ -1,0 +1,55 @@
+name: R134 central native QA
+on:
+  push:
+    branches: [qa/r134-centrali-native]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        group: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r134-central
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r134-central-crew-art
+          run-id: 52182788616
+          github-token: ${{ github.token }}
+          path: r134-art-output
+      - name: Fetch pinned original staging anchors
+        run: |
+          mkdir -p dist-staging
+          ROOT=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/55f43a1df4b3a665747d3730f2964d3ffd65b65a/dist-stage
+          for p in index.html asset-map.json campagna/centrali/depositi-territori.js campagna/centrali/luce/luce.js; do
+            mkdir -p "dist-staging/$(dirname "$p")"
+            curl --fail --retry 5 --retry-all-errors -sSL "$ROOT/$p" -o "dist-staging/$p"
+          done
+          if [ ! -f r134-art-output/art-manifest.json ]; then
+            find r134-art-output -name art-manifest.json
+          fi
+          ECLISSI_STAGE_ONLY=1 node qa-r134-central/install.mjs dist-staging r134-art-output > receipts.json
+      - name: Native staging entry, actual payment and animated scene
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R134_GROUP: ${{ matrix.group }}
+        run: node qa-r134-central/native.mjs dist-staging qa-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r134-native-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            qa-result/
+            receipts.json
+          retention-days: 7
