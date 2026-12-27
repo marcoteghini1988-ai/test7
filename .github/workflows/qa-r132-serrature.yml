@@ -19,6 +19,14 @@ jobs:
           mkdir -p /tmp/r132/empty /tmp/r132/output
           curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${GITHUB_SHA}/qa-r132/full-native.mjs" -o /tmp/r132/full-native.mjs
           node --check /tmp/r132/full-native.mjs
+      - name: Fetch direct native lock QA
+        run: curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/1fd53a1922af9cff32530323c96dfdb0e91b6f76/scripts/staging/r132-serrature/qa-native.mjs" -o /tmp/r132/direct-qa.mjs
+      - name: Native lock dialogues and gate (direct city path)
+        continue-on-error: true
+        env:
+          R132_SHA: '1fd53a1922af9cff32530323c96dfdb0e91b6f76'
+          R132_WIDTH: ${{ matrix.width }}
+        run: node /tmp/r132/direct-qa.mjs /tmp/r132/empty /tmp/r132/output/direct
       - name: Real native city and pack QA
         env:
           R132_SHA: '1fd53a1922af9cff32530323c96dfdb0e91b6f76'

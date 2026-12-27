@@ -153,11 +153,12 @@ try{
   await wait(()=>touchRect('button.collaudo2040-hotspot[data-territorio=fulmine]'),'actual Fulmine map point',25000);
   await safeTap('button.collaudo2040-hotspot[data-territorio=fulmine]',30000);
   await wait(()=>code("!!d.querySelector('#e-serrature')&&!!f.contentWindow.FulmineFrammento?.open"),'native Fulmine iframe ready',120000);
-  await sleep(600);
+  await sleep(800);await closeMapIfOpen();
  }
  async function enterLocks(){
+  await closeMapIfOpen();await sleep(400);
   const target=await wait(()=>ev(`(()=>{const f=${city()},d=f.contentDocument,w=f.contentWindow,e=d.querySelector('#e-serrature');if(!e?.complete||!e.naturalWidth)return null;const t=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext('2d');g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest('button'))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=t.x+x*t.width/f.offsetWidth,py=t.y+y*t.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist};}return best})()`),'opaque native lock building',120000);
-  await tap(target);
+  console.log('native target',JSON.stringify(target),await code("({selected:d.querySelector('#app')?.dataset.selezione,rect:d.querySelector('#e-serrature').getBoundingClientRect().toJSON()})"));await capture(width+'-before-lock-tap');await tap(target);await sleep(650);console.log('after native tap',await code("({selected:d.querySelector('#app')?.dataset.selezione,text:d.body.innerText.slice(0,800)})"));await capture(width+'-after-lock-tap');
   await wait(()=>code("d.querySelector('#app')?.dataset.selezione==='serrature'"),'native lock selected',30000);
   await safeTap('button.enter',30000);
   await wait(()=>stanza(),'actual lock room open',20000);await sleep(600);
