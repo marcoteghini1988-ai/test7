@@ -160,12 +160,12 @@ const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r128-reader-portrait',figure:'custode-1',
-  lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
+  lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
  {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r128-tech-portrait',figure:'custode-2',
-  lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
+  lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
  {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r128-window-portrait',figure:'custode-3',
-  lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
- {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r128-roof-portrait',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
+  lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
+ {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r128-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -239,7 +239,7 @@ function open({onClose}={}){
   actor.setAttribute('aria-expanded','false');
   fallback.addEventListener('error',()=>{if(fallback.src.includes('/r128-'))fallback.src=fallback.src.replace('/r128-','/r118-');else if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
   actor.append(reflectCanvas,fallback,actorCanvas);
-  actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor){if(i<3&&trialState[i]!=='done')challengeGuard(i);else setSpeech(!speechOpen);}});
+  actor.addEventListener('click',()=>{if(!inOptic&&!ended&&!walking&&i===floor)setSpeech(!speechOpen);});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
   panel.append(actor);
   for(const [way,outline] of Object.entries(stairZones[i])){
@@ -249,7 +249,7 @@ function open({onClose}={}){
    const left=Math.min(...xs),top=Math.min(...ys),width=Math.max(...xs)-left,height=Math.max(...ys)-top;
    Object.assign(hit.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',
     clipPath:'polygon('+outline.map(([x,y])=>((x-left)*100/width)+'% '+((y-top)*100/height)+'%').join(',')+')'});
-   hit.addEventListener('click',()=>{if(walking)return;if(delta>0&&i<3&&trialState[i]!=='done'){challengeGuard(i);return;}render(i+delta);});panel.append(hit);
+   hit.addEventListener('click',()=>{if(walking)return;if(delta>0&&i<3&&trialState[i]!=='done'){setSpeech(true);return;}render(i+delta);});panel.append(hit);
   }
   plate.append(panel);
   return panel;
@@ -356,7 +356,7 @@ function open({onClose}={}){
      const receipt=window.EclissiAnelloCripta?.collectPart('fulmine',spec.kind);
      if(!receipt?.first){gift.disabled=false;return;}
      window.EclissiRewardFx?.towerFlight();flyInventory(icon,spec);gift.remove();rewardNodes.delete(spec.kind);
-     if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
+     if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');if(!afterShown.has(3)){afterShown.add(3);roofDoneTimer=setTimeout(()=>{if(!ended&&!inOptic&&floor===3)setSpeech(true);},1250);}}
     });
    }
    if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
@@ -384,7 +384,7 @@ function open({onClose}={}){
  const quote=create('p','fa-quote');quote.setAttribute('aria-live','polite');
  const portrait=art(rooms[0].portrait,'fa-speech-portrait');
  const copy=create('div','fa-speech-copy'), next=button('fa-speech-next tf-avanti jade-key','Continua','Continua');
- next.addEventListener('click',()=>setSpeech(false));
+ next.addEventListener('click',()=>{if(floor<3&&trialState[floor]==='guard')challengeGuard(floor);else setSpeech(false);});
  copy.append(speaker,quote,next);speech.append(portrait,copy);el.append(speech);
  const listen=button('tf-listen jade-key','Mostra o nascondi la vignetta','❞');
  listen.setAttribute('aria-expanded','true');
@@ -406,13 +406,14 @@ function open({onClose}={}){
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
  // R73 TOWER TRIAL: temporary in-tower outcomes only; zero campaign battle writes.
  const trialState=['guard','guard','guard','done'];
+  const afterShown=new Set();let roofDoneTimer=0;
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
  const R80={"reader":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":80,"duration":3.3333333333333335,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.027777777777777776,0.05555555555555555,0.08333333333333333,0.1111111111111111,0.1388888888888889,0.16666666666666666,0.19444444444444445,0.2222222222222222,0.25,0.2777777777777778,0.3055555555555556,0.3333333333333333,0.3611111111111111,0.3888888888888889,0.4166666666666667,0.4444444444444444,0.4722222222222222,0.5,0.5277777777777778,0.5555555555555556,0.5833333333333334,0.6111111111111112,0.6388888888888888,0.6666666666666666,0.6944444444444444,0.7222222222222222,0.75,0.7777777777777778,0.8055555555555556,0.8333333333333334,0.8611111111111112,0.8888888888888888,0.9166666666666666,0.9444444444444444,0.9722222222222222,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":37,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":10},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"tech":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":85,"duration":3.5416666666666665,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.024390243902439025,0.04878048780487805,0.07317073170731707,0.0975609756097561,0.12195121951219512,0.14634146341463414,0.17073170731707318,0.1951219512195122,0.21951219512195122,0.24390243902439024,0.2682926829268293,0.2926829268292683,0.3170731707317073,0.34146341463414637,0.36585365853658536,0.3902439024390244,0.4146341463414634,0.43902439024390244,0.4634146341463415,0.4878048780487805,0.5121951219512195,0.5365853658536586,0.5609756097560976,0.5853658536585366,0.6097560975609756,0.6341463414634146,0.6585365853658537,0.6829268292682927,0.7073170731707317,0.7317073170731707,0.7560975609756098,0.7804878048780488,0.8048780487804879,0.8292682926829268,0.8536585365853658,0.8780487804878049,0.9024390243902439,0.926829268292683,0.9512195121951219,0.975609756097561,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":42,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":11},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"window":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":90,"duration":3.75,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.021739130434782608,0.043478260869565216,0.06521739130434782,0.08695652173913043,0.10869565217391304,0.13043478260869565,0.15217391304347827,0.17391304347826086,0.1956521739130435,0.21739130434782608,0.2391304347826087,0.2608695652173913,0.2826086956521739,0.30434782608695654,0.32608695652173914,0.34782608695652173,0.3695652173913043,0.391304347826087,0.41304347826086957,0.43478260869565216,0.45652173913043476,0.4782608695652174,0.5,0.5217391304347826,0.5434782608695652,0.5652173913043478,0.5869565217391305,0.6086956521739131,0.6304347826086957,0.6521739130434783,0.6739130434782609,0.6956521739130435,0.717391304347826,0.7391304347826086,0.7608695652173914,0.782608695652174,0.8043478260869565,0.8260869565217391,0.8478260869565217,0.8695652173913043,0.8913043478260869,0.9130434782608695,0.9347826086956522,0.9565217391304348,0.9782608695652174,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":47,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":12},"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}},"roof":{"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}}};
  const R128={"reader":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":424,"rows":16,"w":154,"x":110,"y":56},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":426,"rows":6,"w":154,"x":114,"y":54},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":80,"h":430,"rows":10,"w":216,"x":74,"y":50}},"roof":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":434,"rows":13,"w":128,"x":130,"y":44}},"tech":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":430,"rows":16,"w":178,"x":76,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":432,"rows":6,"w":136,"x":118,"y":46},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":85,"h":438,"rows":11,"w":220,"x":74,"y":42}},"window":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":428,"rows":13,"w":148,"x":114,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":428,"rows":6,"w":156,"x":114,"y":52},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":90,"h":432,"rows":12,"w":216,"x":74,"y":48}}};
  const roles=['reader','tech','window','roof'];
  const routes=[
-   {from:[56,83,28.5],to:[42,70.8,24.5]},
+   {from:[56,83,32.8],to:[42,70.8,28.2]},
    {from:[59,71,27],to:[58.8,55.8,23.5]},
    {from:[64,65,25.8],to:[42,51.8,22]},
    {from:[32,49.5,24],to:[32,49.5,24]}
@@ -460,7 +461,7 @@ function open({onClose}={}){
      im.onerror=()=>finish(Error('Atlante non disponibile '+name));im.src=src(name);if(im.complete&&im.naturalWidth&&im.onload)im.onload();
    })}
    value.promise=(async()=>{
-     try{const im=await load('r128-'+key,v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h);im.__r128=q;value.im=im;value.done=true;return im}
+     try{const revised=key==='reader-activity'||key==='reader-route';const prefix=revised?'r131-':'r128-';const im=await load(prefix+key,v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h);im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
      catch{try{const [im,detail]=await Promise.all([load('r80-'+key),ensureDetail(m,key)]);im.__r118Detail=detail;value.im=im;value.done=true;return im}catch(e){cache.delete(key);throw e}}
    })();
    return value.promise;
@@ -474,7 +475,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r128-'+atlasKey(i,mode)+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode),prefix=key==='reader-activity'||key==='reader-route'?'r131-':'r128-';const p=src(prefix+key+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -487,7 +488,7 @@ function open({onClose}={}){
      // Dest rect is in the authoritative R80 canvas; feet/scale stay exact.
      const q=im.__r128;
      g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
-     actor.dataset.r128Quality='painted-full-body-2x';
+     actor.dataset.r128Quality='painted-full-body-2x';actor.dataset.r131Book=im.__r131Book?'painted-contact':'original';
      actor.dataset.r118Detail='registered-2x';
    }else{
      const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
@@ -554,12 +555,12 @@ function open({onClose}={}){
      const f=Math.min(m.count-1,reduced.matches?m.count-1:elapsed/1000*24),k=Math.floor(f),p=f-k;
      const a=m.path[k],b=m.path[Math.min(m.count-1,k+1)];positionActor(i,a+(b-a)*p);paintAt(i,'route',im,k);
      if(f<m.count-1)walkRAF=requestAnimationFrame(step);
-     else{walking=false;trialState[i]='done';positionActor(i,1);paintAt(i,'activity',job,0);syncCustode();resumeActivity();}
+     else{walking=false;trialState[i]='done';positionActor(i,1);paintAt(i,'activity',job,0);syncCustode();resumeActivity();if(!afterShown.has(i)){afterShown.add(i);setSpeech(true);}}
    };walkRAF=requestAnimationFrame(step);
  }
  function challengeGuard(i=floor){
    if(ended||walking||i>2||trialState[i]!=='guard')return;
-   setSpeech(false);stopActivity();walking=true;trialState[i]='victory';syncCustode();settleGuard(i);
+   setSpeech(false);stopActivity();walking=true;trialState[i]='victory';listen.hidden=true;syncCustode();settleGuard(i);
    // Same stage-only victory; never write a campaign outcome or spend a card.
    victoryTimer=setTimeout(()=>beginWalk(i),760);
  }
@@ -577,10 +578,10 @@ function open({onClose}={}){
   const room=rooms[floor];
   el.dataset.piano=String(floor);
   floors.forEach((f,i)=>f.hidden=i!==floor);phaseAt=performance.now();syncGuard();
-  speaker.textContent=room.keeper;quote.textContent=room.lines;
+  speaker.textContent=room.keeper;refreshSpeech();
   if(room.portrait)portrait.src=src(room.portrait);
   listen.hidden=!room.keeper;sight.hidden=floor!==rooms.length-1;
-  syncCustode();setSpeech(false);if(floor<3&&trialState[floor]!=='done')listen.hidden=true;resumeActivity();title.textContent=room.floor;
+  syncCustode();setSpeech(false);resumeActivity();title.textContent=room.floor;
   if(focus)title.focus({preventScroll:true});
  }
  function transform(){
@@ -600,14 +601,15 @@ function open({onClose}={}){
  }
  function close(){
   if(ended)return;
-  ended=true;cancelAnimationFrame(walkRAF);cancelAnimationFrame(chestRAF);clearTimeout(victoryTimer);stopActivity();touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
+  ended=true;cancelAnimationFrame(walkRAF);cancelAnimationFrame(chestRAF);clearTimeout(victoryTimer);clearTimeout(roofDoneTimer);stopActivity();touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
   libera();el.close();el.remove();
   if(session===el)session=null;
   delete app.dataset.torreInterno;
   app.dispatchEvent(new Event('fulmine:presenza'));
   if(typeof onClose==='function')onClose();
  }
- function setSpeech(value){if(value)closeChest();speechOpen=value;speech.hidden=!value;listen.hidden=value||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
+ function refreshSpeech(){const room=rooms[floor],guard=floor<3&&trialState[floor]==='guard',after=floor<3?trialState[floor]==='done':rewardSpecs.every(v=>hasReward(v.kind));quote.textContent=after?room.after:room.lines;const label=guard?'Sfida':'Continua';next.textContent=label;next.setAttribute('aria-label',label);speech.dataset.phase=after?'after':'before';next.disabled=walking;}
+  function setSpeech(value){if(value&&walking)return;if(value){closeChest();refreshSpeech();}speechOpen=value;speech.hidden=!value;listen.hidden=value||walking||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
  listen.addEventListener('click',()=>setSpeech(!speechOpen));
  sight.addEventListener('click',()=>setOptic(true));backSight.addEventListener('click',()=>setOptic(false));
  leave.addEventListener('click',close);plus.addEventListener('click',()=>zoom(1.19));minus.addEventListener('click',()=>zoom(1/1.19));

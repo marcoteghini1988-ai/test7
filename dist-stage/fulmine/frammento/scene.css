@@ -234,3 +234,26 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
 .f1-r80-console{position:absolute;left:76.24%;top:67%;height:16.405%;width:16.73%;object-fit:contain;object-position:center bottom;transform:translate(-50%,-100%);pointer-events:none;z-index:3;filter:drop-shadow(.05rem .1rem .1rem #070a0bb3)}
 .f1-world:is([data-fase=apertura],[data-fase=salita]) .f1-r80-console{visibility:hidden}
 
+
+/* R132: authored civil custodians grounded on the raised left landing, beside
+   their respective lock. Framing follows the same 1024x1536 artwork plane. */
+.f1-room .f1-r132-custode{position:absolute;left:32.7%;top:56.2%;height:23%;width:auto;aspect-ratio:656/1199;transform:translate(-50%,-100%);z-index:3;isolation:isolate;display:block;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.f1-room .f1-r132-custode::before{content:"";position:absolute;bottom:-1%;left:18%;width:65%;height:3.9%;background:radial-gradient(ellipse,#060a0de6 10%,#0a11198c 46%,transparent 73%);z-index:-1;pointer-events:none}
+.f1-room .f1-r132-figure{display:block;width:100%;height:100%;background:url('./custodi-r132.png') left center / 200% 100% no-repeat;filter:drop-shadow(1.3px 1.8px 1.7px #160e0b78);pointer-events:none}
+.f1-room .f1-r132-custode[data-art=special] .f1-r132-figure{background-position:right center}
+.f1-room .f1-r132-custode[data-art=special]::before{left:29%;width:59%}
+.f1-room .f1-r132-custode:focus:not(:focus-visible){outline:none!important}
+.f1-room .f1-r132-custode:focus-visible{outline:2px solid #fff3bd!important;outline-offset:3px}
+.f1-room .f1-r132-guide-layer{position:absolute;inset:0;pointer-events:none;z-index:23;overflow:hidden}
+.f1-room .f1-r132-guide-layer [hidden]{display:none!important}
+.f1-room .f1-r132-speech{position:absolute;pointer-events:auto;left:50%;top:max(calc(var(--stanza-bordo-hud,0px) + 60px),8%);bottom:auto;transform:translateX(-50%);width:min(calc(100% - 24px),480px);box-sizing:border-box;display:grid;grid-template-columns:clamp(74px,23%,132px) 1fr;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38;color:#fff4db;box-shadow:0 8px 26px #000a;font-family:Georgia,serif;text-align:left}
+.f1-room .f1-r132-portrait{display:block;width:100%;height:100%;min-height:110px;max-height:none;background:#10222b url('./custodi-r132.png') 19% 0 / auto 440% no-repeat}
+.f1-room .f1-r132-portrait[data-art=special]{background-position:80% 0}
+.f1-room .f1-r132-speech .vt-resident-copy{padding:10px 12px}
+.f1-room .f1-r132-speech .vt-resident-copy h3{margin:0 0 .34rem;color:#ffe1a3;font-size:clamp(.95rem,3.8vw,1.22rem)}
+.f1-room .f1-r132-speech .vt-resident-copy p{margin:.25rem 0 .56rem;font-size:clamp(.84rem,3.5vw,1rem);line-height:1.32}
+.f1-room .f1-r132-speech .vt-resident-next{float:right;min-height:44px;padding:4px 18px;font:700 .88rem/1.1 Georgia,serif;cursor:pointer;color:#fff0c8;border:1px solid #bd9f66;border-radius:40px;background:linear-gradient(#247d79,#103c40);box-shadow:inset 0 2px 6px #9ee2d28c,0 3px 4px #071a27}
+
+/* R132 pack gestures: the scene art is wider than a closed phone viewport.
+   Keep the native instruction inside the actual screen, not the art plate. */
+.f1-room .f1-unbox footer{width:min(100%,calc(100vw - 24px));left:50%;transform:translateX(-50%);white-space:normal;text-wrap:balance;line-height:1.28;min-height:48px;display:flex;align-items:center;text-align:center;padding:0 5px}

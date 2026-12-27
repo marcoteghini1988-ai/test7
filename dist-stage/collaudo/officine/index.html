@@ -1938,7 +1938,20 @@ function mountPhysicalFixture(cell,m,side,city){
  const original=OFFICINA_MOUNTS.mounts[city]?.[side];if(!original)return;
  const align=OFFICINA_AGGANCIO_MAREE[city]?.[side];
  const plate=align?{x:align.cx/1024*100,y:align.ground}:{x:50,y:63.67};
- const f={...original,x:plate.x,ground:plate.y,machineY:plate.y+(original.machineY-original.ground)};
+ // R131 calibrated to the visible painted platform, not the small prototype support sockets.
+ const R131_PROPORTIONS={
+  fulmine:{support:34,mother:46},luce:{support:34,mother:46.426},
+  acqua:{support:36,mother:47.858},ombra:{support:36,mother:44.082},
+  metallo:{support:35,mother:44.807},ghiaccio:{support:35,mother:44.993},
+  vento:{support:37,mother:48.806},fuoco:{support:36,mother:45.83},
+  terra:{support:35,mother:45.384},gravita:{support:38,mother:47}
+ };
+ const w=R131_PROPORTIONS[city]?.[side]??original.w;
+ const f={...original,w,x:plate.x,ground:plate.y,machineY:plate.y+(original.machineY-original.ground)};
+ cell.dataset.r131MachineScale=JSON.stringify({previous:original.w,current:w});
+ // Ring width follows the actual painted scene; R131 visual fit uses rendered alpha rather than transparent canvas margins.
+ cell.dataset.r131Ring=(2*(align?.rx??wallTrack.rx)/1024).toFixed(6);
+ cell.dataset.r131Role=side;
  cell.dataset.r128Plate=JSON.stringify([plate.x/100,plate.y/100]);
  const wrap=m.parentElement, art=m.querySelector('img');
  const field={
@@ -2451,12 +2464,12 @@ installJourney();void switchCity(id);setInterval(draw,200);
  left:var(--machine-x)!important;top:var(--fixture-y)!important;transform:translate(-50%,-91%)!important;
  aspect-ratio:1.32!important;height:auto!important;width:clamp(20%,var(--machine-w),52%)!important
 }
-#inside .bay-machine .r55-machine-native{position:absolute;inset:0;display:block;pointer-events:none;z-index:1;transform:translate(var(--r128-ground-x,0%),var(--r55-ground-shift,0%))}
+#inside .bay-machine .r55-machine-native{position:absolute;inset:0;display:block;pointer-events:none;z-index:1;transform-origin:var(--r131-anchor-x,50%) var(--r131-anchor-y,91%);transform:translate(var(--r128-ground-x,0%),var(--r55-ground-shift,0%)) scale(var(--r131-visual-scale,1))}
 #inside .bay-machine .r55-machine-native canvas{width:100%;height:100%;display:block}
 #inside:not([data-reveal-working]) .bay-machine:is([data-r55-state=loading],[data-r55-state=ready])>img{visibility:hidden!important}
 #inside[data-reveal-working] .bay-machine .r55-machine-native{visibility:hidden}
 #inside .bay-machine[data-r55-state=error] .r55-machine-native{display:none}
-#inside .bay-machine .r55-sprite-native{transform:translate(var(--r128-sprite-x,0%),var(--r128-sprite-y,-9%))}
+#inside .bay-machine .r55-sprite-native{transform:translate(var(--r128-sprite-x,0%),var(--r128-sprite-y,-9%)) scale(var(--r131-visual-scale,1))}
 /* R128 keep native empty mount and support shadow on the same painted plate center. */
 #inside .bay-cell[data-r128-plate][data-dock-mode] .bay-machine[data-empty=true]{left:var(--machine-x)!important;top:var(--fixture-y)!important;transform:translate(-50%,-50%)!important}
 #inside .bay-cell[data-r128-plate] .bay-hauler>.physical-shadow{left:var(--machine-x)!important;top:var(--fixture-y)!important}

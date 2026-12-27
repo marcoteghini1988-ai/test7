@@ -28302,6 +28302,16 @@ function Wb() {
         l.wear?.update(p);
         const J = p === 1 ? [] : l.emissionAnchors?.map((L) => Mx(l.model.group, l.camera, L)).filter(Boolean) || [];
         if (J.length ? (l.canvas.parentElement.dataset.emissionPoints = JSON.stringify(J), (!l.emissionOccluded || l.frames % 24 === 0) && (l.emissionOccluded = l.emissionAnchors.map((L) => wx(l.model.group, l.camera, L))), l.canvas.parentElement.dataset.emissionOccluded = JSON.stringify(l.emissionOccluded)) : (delete l.canvas.parentElement.dataset.emissionPoints, delete l.canvas.parentElement.dataset.emissionOccluded), n.setViewport(0, 0, u, h), n.setScissor(0, 0, u, h), n.clear(!0, !0, !0), n.render(l.scene, l.camera), l.ctx.clearRect(0, 0, u, h), l.ctx.drawImage(n.domElement, 0, Uf - h, u, h, 0, 0, u, h), l.wear?.smoke(l.ctx, g, h * (l.kind === "mother" && ["C02", "C03", "R01", "E01", "E02"].includes(l.id) ? l.size.x : l.size.y) / P, l.reduced, l.camera), !l.ready) {
+          // Measure real opaque machine pixels once while the preview is still being
+          // revealed; the native camera/contact transform remains unchanged.
+          if(l.physicalPreview){
+            try{
+              const cw=Math.floor(u),ch=Math.floor(h),px=l.ctx.getImageData(0,0,cw,ch).data;
+              let x0=cw,x1=-1,y0=ch,y1=-1;
+              for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(px[(y*cw+x)*4+3]>=210){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+              if(x1>=x0&&y1>=y0)l.canvas.parentElement.dataset.r131PixelBounds=JSON.stringify([x0/cw,y0/ch,(x1+1)/cw,(y1+1)/ch]);
+            }catch{}
+          }
           l.ready = !0, l.canvas.parentElement.dataset.model3d = "ready";
           let L = 0, Q = 0;
           l.scene.traverse((G) => {
@@ -29180,6 +29190,29 @@ function L3(n, e, t, i, r = "/assets") {
   return s ? { art: s, mobility: Uu("support", n) } : null;
 }
 const O3 = "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/assets/".replace(/\/+$/, ""), ni = /* @__PURE__ */ new Map();
+// R131: fit each real machine's opaque body to its painted service ring.
+function r131FitWorkshopBody(span,anchor,bounds,source){
+  if(!Array.isArray(anchor)||!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite))return;
+  const cell=span.closest(".bay-cell"),W=span.clientWidth,H=span.clientHeight;
+  if(!cell||!W||!H||!cell.clientWidth||!cell.clientHeight)return;
+  span.style.setProperty("--r131-anchor-x",(100*anchor[0]).toFixed(4)+"%");
+  span.style.setProperty("--r131-anchor-y",(100*anchor[1]).toFixed(4)+"%");
+  const bodyW=Math.max(1,(bounds[2]-bounds[0])*W);
+  const hoverLift=span.classList.contains("r55-sprite-native")&&span.dataset.modelMobility==="airborne" ? .16*H : 0;
+  const ascent=Math.max(1,(anchor[1]-bounds[1])*H+hoverLift);
+  // A mass with a high upright silhouette is limited by the physical screen
+  // height, not stretched or squeezed just to match the horizontal target.
+  const ring=Math.min(cell.clientWidth*Number(cell.dataset.r131Ring||.6836),innerWidth*.96);
+  const target=ring*(cell.dataset.r131Role==="mother" ? .55 : .43),maxAscent=cell.clientHeight*.185;
+  // Do not change size with each frame of the idle/hover animation: the factor
+  // is fixed for this model and viewport and only recalculated after real resize.
+  const key=[W,H,cell.clientWidth,cell.clientHeight,innerWidth,source].join(":");
+  if(span.dataset.r131FitKey===key)return;
+  const factor=Math.max(1,Math.min(1.72,target/bodyW,maxAscent/ascent));
+  span.dataset.r131FitKey=key;
+  span.style.setProperty("--r131-visual-scale",factor.toFixed(5));
+  span.dataset.r131Visual=JSON.stringify({source,scale:factor,beforeWidth:bodyW,afterWidth:bodyW*factor,beforeAscent:ascent,afterAscent:ascent*factor,ring,target,maxAscent,hoverLift,bounds});
+}
 function Pa(n) {
   const e = ni.get(n);
   e && (e.handle?.dispose(), e.observer?.disconnect(), e.span.remove(), ni.delete(n), n.removeAttribute("data-r55-state"), n.removeAttribute("data-r55-presentation"));
@@ -29219,6 +29252,8 @@ function D3(n, e, t, i) {
             d.style.setProperty("--r128-sprite-y",((0.91-py)*100).toFixed(4)+"%");
             d.dataset.r128Anchor=JSON.stringify([px,py]);
             d.dataset.r128Alpha=JSON.stringify([x0/q.width,y0/q.height,(x1+1)/q.width,bottom]);
+            const bounds=[((W-w)/2+w*x0/q.width)/W,(H-hh+hh*y0/q.height)/H,((W-w)/2+w*(x1+1)/q.width)/W,py];
+            r131FitWorkshopBody(d,[px,py],bounds,"sprite-alpha");
           };fit();if(typeof ResizeObserver==="function"){h.observer=new ResizeObserver(fit);h.observer.observe(d);}
         }
       }catch{d.dataset.r128Alpha="unavailable";}
@@ -29243,11 +29278,13 @@ function D3(n, e, t, i) {
   const f = () => {
     try {
       const d = JSON.parse(o.dataset.groundPoint || "null");
-      if(Array.isArray(d)&&Number.isFinite(d[0])&&Number.isFinite(d[1])){o.style.setProperty("--r128-ground-x",((0.5-d[0])*100).toFixed(4)+"%");o.style.setProperty("--r55-ground-shift",((0.91-d[1])*100).toFixed(4)+"%");n.dataset.r55Contact=o.dataset.contactHeight||"0";o.dataset.r128Anchor=JSON.stringify([d[0],d[1]]);}
+      if(Array.isArray(d)&&Number.isFinite(d[0])&&Number.isFinite(d[1])){o.style.setProperty("--r128-ground-x",((0.5-d[0])*100).toFixed(4)+"%");o.style.setProperty("--r55-ground-shift",((0.91-d[1])*100).toFixed(4)+"%");n.dataset.r55Contact=o.dataset.contactHeight||"0";o.dataset.r128Anchor=JSON.stringify([d[0],d[1]]);
+        const body=JSON.parse(o.dataset.r131PixelBounds||"null");
+        if(Array.isArray(body))r131FitWorkshopBody(o,d,body,"rendered-alpha");}
     } catch {
     }
   };
-  c.observer = new MutationObserver(f), c.observer.observe(o, { attributes: !0, attributeFilter: ["data-ground-point", "data-contact-height"] }), c.handle = qb(l, {
+  c.observer = new MutationObserver(f), c.observer.observe(o, { attributes: !0, attributeFilter: ["data-ground-point", "data-contact-height", "data-r131-pixel-bounds"] }), c.handle = qb(l, {
     kind: e,
     id: t,
     rarity: i,

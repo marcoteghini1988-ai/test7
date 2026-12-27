@@ -7,7 +7,7 @@ const ROOM = document.querySelector('#inside'), STAGE=document.querySelector('#s
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const MODEL = {
  // [left x, left foot, right x, right foot, back-aisle depth, tile height, palette, bench roles]
- fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'rafi','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'tessa','alimentazione e diagnostica']},
+ fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'tessa','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'nora','alimentazione e diagnostica']},
  luce:{support:[20,56.2,80,56.1,1.4,13.6,'tessa','lenti e dispositivi ottici'],mother:[20,56.2,80,56.1,1.4,13.9,'nora','calibrazione e diagnostica']},
  acqua:{support:[23,58.8,77,58.9,2.1,14.1,'nora','pressione e valvole'],mother:[21,55.8,79,55.7,1.3,13.9,'tessa','circuiti idraulici']},
  metallo:{support:[21,59.0,79,58.9,1.4,14.1,'rafi','utensili e alimentazione'],mother:[20,59.1,80,59.1,1.4,14.1,'nora','diagnostica e saldatura']},
@@ -18,6 +18,57 @@ const MODEL = {
  terra:{support:[21,59.4,79,59.3,1.3,14.0,'rafi','smerigliatura e sensori minerali'],mother:[21,57.8,79,58.1,1.4,13.6,'tessa','banco di analisi e macine']},
  gravita:{support:[21,58.2,79,58.1,1.2,13.8,'tessa','bobine inerziali e misuratori'],mother:[21,57.8,79,57.7,1.0,13.8,'nora','giunti e stazione gravimetrica']}
 };
+// R131: stage-only first-use briefing. Durable per element and each distinct real station.
+const ELEMENTS=Object.freeze({fulmine:'Fulmine',luce:'Luce',acqua:'Acqua',metallo:'Metallo',ombra:'Ombra',fuoco:'Fuoco',ghiaccio:'Ghiaccio',vento:'Vento',terra:'Terra',gravita:'Gravità'});
+const FEMALE_GUIDES=new Set(['luce-support','acqua-mother','ombra-mother','fuoco-support','vento-mother','terra-mother','gravita-support']);
+const guideName=(city,side)=>city==='fulmine'?(side==='mother'?'Dario':'Sira'):('Tecnic'+(FEMALE_GUIDES.has(city+'-'+side)?'a':'o')+(side==='mother'?' delle Madri':' dei Supporti'));
+const GUIDE_KEY='eclissi_workshop_guide_r131';
+const guideKey=(s,side=s.node.dataset.side)=>GUIDE_KEY+':'+s.node.dataset.city+':'+side;
+const encountered=new Set();let speaking=null;
+const hasGuide=k=>{try{return encountered.has(k)||localStorage.getItem(k)==='1'}catch{return encountered.has(k)}};
+const guideSeen=s=>hasGuide(guideKey(s));
+function rememberGuide(s){const k=guideKey(s);encountered.add(k);try{localStorage.setItem(k,'1')}catch{}}
+function portrait(s){
+ const img=document.createElement('img');img.alt='';img.className='r131-guide-portrait';
+ const url=new URL('./r131/portrait-'+s.node.dataset.city+'-'+s.node.dataset.side+'.webp',import.meta.url);
+ img.src=url.href;
+ const fallback=()=>{try{img.src=s.canvas.toDataURL('image/png');img.onerror=null;}catch{img.remove()}};
+ img.onerror=fallback;
+ return img;
+}
+function maybeGuide(s){
+ if(window.__eclissiStageStorage!==true||guideSeen(s)||speaking||!s.ready||ROOM.hidden||document.hidden||s.cell.inert||s.cell.getAttribute('aria-hidden')!=='false'||STAGE?.dataset.arrival!=='ready'||STAGE?.dataset.dragging==='true'||document.querySelector('dialog[open]'))return;
+ const city=s.node.dataset.city,side=s.node.dataset.side,element=ELEMENTS[city];if(!element)return;
+ const first=!hasGuide(guideKey(s,side==='mother'?'support':'mother'));
+ const unit=side==='mother'?'una Madre':'un Supporto';
+ const dlg=document.createElement('dialog');dlg.className='r131-workshop-dialog';dlg.dataset.element=city;dlg.dataset.side=side;dlg.id='r131-workshop-guide';dlg.setAttribute('aria-labelledby','r131-guide-speaker');
+ const panel=document.createElement('div');panel.className='r131-guide-body';
+ const title=document.createElement('b');title.id='r131-guide-speaker';title.textContent=guideName(city,side);
+ const words=document.createElement('p');
+ words.textContent=first
+  ? 'Benvenuto! Qui puoi migliorare esclusivamente le macchine di '+element+'. Scegli '+unit+' che possiedi e posizionala sulla pedana. L’evoluzione usa Crediti ed Energia di '+element+': controlla il costo e il tempo, poi conferma. Nell’altra postazione trovi le '+(side==='mother'?'macchine di Supporto.':'Macchine Madri.')
+  : 'Questa è la postazione '+(side==='mother'?'delle Madri':'dei Supporti')+'. Scegli '+unit+' di '+element+' in tuo possesso. Posizionala, controlla il costo e avvia l’evoluzione solo dopo aver confermato.';
+ const next=document.createElement('button');next.type='button';next.className='jade-key';next.textContent='Continua';
+ panel.append(title,words,next);dlg.append(portrait(s),panel);document.body.append(dlg);speaking=dlg;
+ const finish=()=>{rememberGuide(s);speaking=null;if(dlg.open)dlg.close();dlg.remove();if(s.btn){s.btn.disabled=true;s.btn.tabIndex=-1;}};
+ next.onclick=finish;dlg.addEventListener('cancel',e=>{e.preventDefault();finish()});
+ try{dlg.showModal();next.focus({preventScroll:true})}catch{speaking=null;dlg.remove()}
+}
+const guideStyle=document.createElement('style');guideStyle.dataset.r131WorkshopGuide='true';
+guideStyle.textContent=`
+#r131-workshop-guide{box-sizing:border-box;position:fixed;inset:auto 0 max(112px,calc(env(safe-area-inset-bottom,0px) + 108px));margin:auto;width:min(94vw,550px);max-width:95vw;max-height:70vh;overflow:auto;padding:10px 12px;border:1px solid #d5b571;border-radius:12px;background:linear-gradient(145deg,#2c4944,#162e2e 59%,#0e1e22);color:#fff3d4;box-shadow:0 12px 26px #000b;font:600 clamp(13px,3.8vw,16px)/1.35 system-ui}
+#r131-workshop-guide[open]{display:flex;align-items:end;gap:10px}
+#r131-workshop-guide::backdrop{background:#080d1233}
+.r131-guide-portrait{display:block;width:min(25%,100px);height:auto;max-height:178px;object-fit:contain;object-position:bottom;align-self:end}
+.r131-guide-body{min-width:0;flex:1}
+.r131-guide-body b{color:#ffe7ab;font:700 clamp(16px,4.4vw,21px)/1.2 Georgia}
+.r131-guide-body p{margin:5px 0 9px}
+.r131-guide-body button.jade-key{float:right;min-height:46px;min-width:44px;border-radius:26px;padding:8px 16px;color:#fff4d7;border:2px solid #ddb878;background:radial-gradient(ellipse at top,#30ab9f,#006864 48%,#082831 90%);font:700 15px/1.24 Georgia,serif;box-shadow:0 4px 0 #092c34,0 5px 6px #0008;overflow-wrap:anywhere}
+.r131-guide-body button.jade-key:active{transform:translateY(4px);box-shadow:inset 0 5px 6px #000b;background:linear-gradient(#03141c,#0d635d)}
+.r131-guide-body button.jade-key:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-width:650px){#r131-workshop-guide{padding:14px 18px;gap:16px}.r131-guide-portrait{max-height:184px;width:110px}}
+`;
+document.head.append(guideStyle);
 const cache=new Map(), staff=new Map();
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
@@ -25,13 +76,15 @@ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function atlas(model,city,side){
  const key=city+'-'+side;
  if(!cache.has(key)){
-  const local=new Image();local.src=new URL('./r128/tecnico-'+key+'.webp',import.meta.url).href;
-  const load=local.decode().then(()=>({img:local,refined:true})).catch(async err=>{
-   // Only the appearance is revised. Preserve the existing rig even on failed asset download.
-   const old=new Image();old.src=new URL('./tecnico-'+model+'.webp',import.meta.url).href;
-   try{await old.decode();console.warn('Aspetto locale non disponibile',key,err);return {img:old,refined:false};}
-   catch(error){cache.delete(key);console.warn('Tecnico non disponibile',key,error);return null;}
-  });
+  // Preserve the approved motion ledger, use the individually painted regional texture.
+  // Source atlas pixel density is independent from the original rig's footprint.
+  const load=(async()=>{
+   for(const [path,factor,art] of [['./r131/tecnico-'+key+'.webp',1.5,'r131'],['./r128/tecnico-'+key+'.webp',1,'r128'],['./tecnico-'+model+'.webp',1,'r55']]){
+    const img=new Image();img.src=new URL(path,import.meta.url).href;
+    try{await img.decode();return {img,factor,art,refined:art!=='r55'}}catch(error){console.warn('Aspetto tecnico non disponibile',key,path,error)}
+   }
+   cache.delete(key);return null;
+  })();
   cache.set(key,load);
  }
  return cache.get(key);
@@ -45,17 +98,17 @@ function make(cell,p){
  node.dataset.side=cell.id==='motherCell'?'mother':'support';node.setAttribute('role','img');
  node.setAttribute('aria-label','Tecnico al banco: '+p[7]);
  node.style.setProperty('--tech-height',p[5]+'%');
- const canvas=document.createElement('canvas');canvas.width=DATA.width;canvas.height=DATA.height;canvas.setAttribute('aria-hidden','true');
+ const canvas=document.createElement('canvas');canvas.width=DATA.width*1.5;canvas.height=DATA.height*1.5;canvas.setAttribute('aria-hidden','true');
  node.append(canvas);cell.append(node);
  const s={cell,p,node,canvas,ctx:canvas.getContext('2d',{alpha:true}),model:p[6],image:null,ready:false,elapsed:0,loops:2,frame:null,last:null,hold:false,idx:cell.id==='supportCell'?0:1,btn:null};
- // Fulmine has authored guide dialogue: keep the original action and speech,
- // moving only its hit target to the new physical actor and disabling it in transit.
- if(cell.dataset.element==='fulmine'){
-  const btn=document.createElement('button');btn.type='button';btn.className='r55-workshop-guide';btn.setAttribute('aria-label','Parla con '+(s.idx?'Dario':'Sira'));btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
-  btn.onclick=()=>cell.querySelector('.vt-off-worker button')?.click();
- }
+ // All shops retain the existing worker motion. This guide belongs to the actual active worker,
+ // not a detached help button. Automatic only on the first visit to each distinct bay.
+ const btn=document.createElement('button');btn.type='button';btn.className='r55-workshop-guide';
+ btn.setAttribute('aria-label','Parla con '+guideName(cell.dataset.element,node.dataset.side));
+ btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
+ btn.onclick=()=>maybeGuide(s);
  staff.set(cell,s);
- atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.ready=true;paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;paint(s);wake();});
  resize(s);
  return s;
 }
@@ -85,13 +138,14 @@ function paint(s){
  s.node.style.left=clamp(x,margin,100-margin).toFixed(3)+'%';s.node.style.top=y.toFixed(3)+'%';
  s.node.style.setProperty('--tech-height',(h+depth).toFixed(3)+'%');
  if(s.frame!==q.frame||s.flip!==q.flip){
-  const c=s.ctx, w=DATA.width, h=DATA.height;c.clearRect(0,0,w,h);c.save();
+  const c=s.ctx,w=s.canvas.width,h=s.canvas.height,sw=DATA.width*s.factor,sh=DATA.height*s.factor;c.clearRect(0,0,w,h);c.save();
   if(q.flip){c.translate(w,0);c.scale(-1,1)}
-  c.drawImage(s.image,(q.frame%DATA.atlasCols)*w,Math.floor(q.frame/DATA.atlasCols)*h,w,h,0,0,w,h);c.restore();
+  c.drawImage(s.image,(q.frame%DATA.atlasCols)*sw,Math.floor(q.frame/DATA.atlasCols)*sh,sw,sh,0,0,w,h);c.restore();
   s.frame=q.frame;s.flip=q.flip;
  }
  s.node.dataset.nativeFrame=String(q.frame);s.node.dataset.task=q.task;s.node.dataset.lato=q.side;s.node.dataset.ready='true';
- if(s.btn){const enabled=q.task==='banco'&&!s.cell.inert&&s.cell.getAttribute('aria-hidden')==='false';s.btn.disabled=!enabled;s.btn.tabIndex=enabled?0:-1;}
+ if(s.btn){const enabled=q.task==='banco'&&!s.cell.inert&&s.cell.getAttribute('aria-hidden')==='false'&&!guideSeen(s);s.btn.disabled=!enabled;s.btn.tabIndex=enabled?0:-1;}
+ maybeGuide(s);
  s.task=q.task;
 }
 function active(s){return !ROOM.hidden&&!document.hidden&&s.cell.getAttribute('aria-hidden')==='false'&&STAGE?.dataset.dragging!=='true'&&STAGE?.dataset.arrival==='ready'&&s.ready&&!reduced.matches}
