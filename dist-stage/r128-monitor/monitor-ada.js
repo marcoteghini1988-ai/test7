@@ -10,12 +10,12 @@ es:['Ada · Encargada del monitor','Hablar con Ada','En este monitor puedes cons
 fr:['Ada · Responsable du moniteur','Parler à Ada','Ce moniteur te permet de consulter les classements mondiaux des modes JcJ que tu as débloqués.','Les classements seront disponibles lorsque le service en ligne sera connecté.','Compris'],
 zh:['艾达 · 显示器管理员','与艾达交谈','你可以在此显示器查看已解锁的 PvP 模式的世界排行榜。','联网服务接通后，排行榜将可用。','明白了']
 };
-let seen=false;try{seen=localStorage.getItem(key)==='1'}catch{}
+let seen=false;try{seen=localStorage.getItem(key)==='1'}catch{}let arrivalPlayed=seen;
 const actor=document.createElement('button');actor.type='button';actor.className='r128-monitor-ada';actor.hidden=true;actor.setAttribute('aria-label',words.it[1]);
 const portrait=new Image;portrait.src=base+'ada-parla.webp';portrait.alt='';portrait.draggable=false;
 const watching=new Image;watching.src=base+'ada-osserva.webp';watching.alt='';watching.draggable=false;
 actor.append(portrait,watching);document.body.append(actor);let modal=null,timer=0,current=words.it,last='';
-function pose(){actor.dataset.pose=modal?'talk':seen?'watch':'talk'}
+function pose(){actor.dataset.pose=modal?'talk':seen?'watch':'talk';actor.dataset.unread=String(!seen&&!modal)}
 pose();
 function close(mark=true){if(!modal)return;modal.remove();modal=null;if(mark){seen=true;try{localStorage.setItem(key,'1')}catch{}}pose();if(!actor.hidden)actor.focus({preventScroll:true})}
 function open(){if(modal||actor.hidden)return;modal=document.createElement('div');modal.className='r128-monitor-ada-guide';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','r128-ada-title');
@@ -32,12 +32,13 @@ else {const frame=home.querySelector('iframe.approved-village-city:not([inert])'
 if(!plot||plot.closest('[hidden],[inert]')||plot.hidden||!plot.getClientRects().length)return hide();
 const b=plot.getBoundingClientRect(),bw=b.width*sx,bh=b.height*sy;if(bw<35||bh<25)return hide();
 const left=x0+b.left*sx,bottom=y0+b.bottom*sy;
-const imageH=Math.max(30,Math.min(55,bh*.58)),h=Math.max(44,imageH),w=Math.max(36,imageH*.58);
+const imageH=Math.max(58,Math.min(82,bh*.96)),h=imageH,w=Math.max(42,imageH*.62);
 const x=left-Math.max(w*.65,bw*.17),y=bottom+bh*(native?.42:.12);
 if(x-w/2<0||y>innerHeight-8)return hide();
 const signature=[x,y,w,h,imageH,native].map(v=>typeof v==='number'?Math.round(v*10)/10:v).join();
 if(signature!==last){last=signature;Object.assign(actor.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});actor.style.setProperty('--ada-image-height',imageH+'px');actor.dataset.anchor=native?'native':'fallback'}
 actor.hidden=false;
+if(!arrivalPlayed&&!seen){arrivalPlayed=true;actor.dataset.arriving='true';setTimeout(()=>{delete actor.dataset.arriving},1850)}
 }
 const schedule=()=>{if(!timer)timer=requestAnimationFrame(()=>{timer=0;locate()})};
 new MutationObserver(records=>{if(records.some(r=>r.target!==actor&&!actor.contains(r.target)&&(!modal||r.target!==modal&&!modal.contains(r.target))))schedule()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','inert','hidden','data-r128-monitor-home','data-r128-monitor-level','data-r128-monitor-lang','aria-expanded']});

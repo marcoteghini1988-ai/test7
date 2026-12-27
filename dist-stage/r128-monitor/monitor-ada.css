@@ -19,3 +19,18 @@ button.r128-monitor-ada::before,button.r128-monitor-ada::after{content:none!impo
 .r128-monitor-ada-guide p{font-size:clamp(13px,3.8vw,16px);line-height:1.45;margin:0 0 8px}
 .r128-monitor-ada-guide small{display:block;font:normal clamp(11px,3vw,13px)/1.4 system-ui;color:#d4cbad;margin-bottom:12px}
 .r128-monitor-ada-guide .jade-key{min-height:44px;border-radius:26px;padding:8px 14px;color:#fff4d7;border:2px solid #ddb878;background:radial-gradient(ellipse at top,#30ab9f,#006864 48%,#082831 90%);font:700 clamp(13px,3.8vw,15px)/1.24 Georgia,serif;box-shadow:inset 0 2px 1px #ffedb986,inset 0 -3px 2px #001b1e,0 3px #664820,0 5px 5px #0009;text-shadow:0 2px 2px #021a1c;touch-action:manipulation;max-width:100%}
+
+/* R129: first-unlock Ada must be clear on a phone without a marker or a plot outline.
+   The silhouette is brighter until the conversation; her foot anchor, pose and persistence stay intact. */
+.r128-monitor-ada[data-unread=true] img{
+ filter:drop-shadow(0 1px 1px #20180be0) drop-shadow(0 0 1.4px #ffe9b2be) brightness(1.13);
+}
+.r128-monitor-ada[data-arriving=true][data-unread=true] img{
+ animation:r129AdaReveal 1.8s ease-out both;
+}
+@keyframes r129AdaReveal{
+ 0%{opacity:.52;filter:drop-shadow(0 1px 1px #20180be0) drop-shadow(0 0 5px #ffe9b2ed) brightness(1.35)}
+ 28%{opacity:1;filter:drop-shadow(0 1px 1px #20180be0) drop-shadow(0 0 4px #ffe9b2de) brightness(1.3)}
+ 100%{opacity:1;filter:drop-shadow(0 1px 1px #20180be0) drop-shadow(0 0 1.4px #ffe9b2be) brightness(1.13)}
+}
+@media(prefers-reduced-motion:reduce){.r128-monitor-ada[data-arriving=true] img{animation:none!important}}
