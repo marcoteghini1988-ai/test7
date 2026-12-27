@@ -6,7 +6,7 @@ if(!root)return;
 const statusKey='eclissi.collaudo.voltera-residenti.v1.';
 const rooms=[
  ['decisioni','.fd-room[open]','.fd-world',.481,.636,.215,'Tecnico di recupero','Stanza delle decisioni',
-  'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici. Le lettere che trovi servono per la botola.','riordina i registri'],
+  'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici.','riordina i registri'],
  ['arena','.fa-room[open][data-fase=aperta]',null,.28,.61,.082,'Lena','Addetta alla pista',
   'Controllo che la pista scarichi a terra. Dopo il restauro puoi scorrere tra le tre sfide e scegliere da dove iniziare.','controlla la pista'],
 ];

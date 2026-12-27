@@ -619,7 +619,7 @@ async function open({onClose,onError}={}){
   function showLock(){
    if(mode!=='owner')return;
    if(s.unlocked){void descend();return;}
-   showPanel('lock','Lucchetto della botola','Gira le ruote. Usa le lettere raccolte dai bauli, in ordine da sinistra a destra.');
+   showPanel('lock','Lucchetto della botola','Gira le ruote per cercare la combinazione.');
    const face=makeLock('lsc-lock-close');face.removeAttribute('aria-hidden');const bank=node('div','lsc-lock-wheels');
    face.append(bank);panel.append(face);
    const problem=node('p','lsc-error','');problem.setAttribute('role','status');
@@ -664,7 +664,7 @@ async function open({onClose,onError}={}){
    }
    const confirm=button('Prova il lucchetto',()=>{
     if(locked())return;
-    if(s.count<3){problem.textContent='Trova prima le lettere nei tre bauli.';return;}
+    if(s.count<3){problem.textContent='Il lucchetto non si apre ancora.';return;}
     if(values.map(v=>symbols[v]).join('')!==letters.join('')){problem.textContent='Combinazione errata. Il lucchetto resta chiuso.';return;}
     mode='unlocking';confirm.disabled=true;cancel.disabled=true;
     for(const control of bank.querySelectorAll('button,[role=spinbutton]')){control.disabled=true;control.tabIndex=-1;}
