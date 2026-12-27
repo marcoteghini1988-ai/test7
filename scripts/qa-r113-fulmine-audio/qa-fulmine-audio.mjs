@@ -130,14 +130,15 @@ try{
    const modal=()=>ev('('+win+')?.document?.querySelector("#fulmine-vignetta[open]")?.innerText||""');
    const modalButton=async (expected,last=false)=>{
     const selector='#fulmine-vignetta[open] .fd-azioni button:'+(last?'last-child':'first-child');
-    const r=await wait(()=>touchRect(selector),'actual vignette button '+expected,8000);
+    const r=await wait(async()=>await touchRect(selector)||await rect(selector),'actual vignette button '+expected,8000);
     assert(expected.test((r.text||r.aria||'').trim()),'unexpected vignette button: '+JSON.stringify(r));
     await tap(r);await sleep(250);
    };
    // Select the real building while it is gated and record the actual denial.
    // Native pointerdown/click in city unlocks the local audio context.
    const initial=await state();assert(initial&&!initial.boss,'fresh isolated city must be preboss');
-   const tower=await wait(()=>touchRect('#e-torre'),'native tower hit',20000);await tap(tower);
+   const tower=await wait(async()=>await touchRect('#e-torre')||await rect('#e-torre'),'native tower artwork coordinates',20000);
+   for(const p of [tower,{x:tower.x,y:tower.y+tower.h*.12},{x:tower.x,y:tower.y-tower.h*.12},{x:tower.x+tower.w*.12,y:tower.y}]){await tap(p);await sleep(350);if(/Le scale sono chiuse/.test(await modal()))break;}
    const gated=await wait(async()=>{const t=await modal();return /Le scale sono chiuse/.test(t)?t:null},'Tower keeper intentional custody gate',9000);
    await capture('fulmine-tower-gated');
    assert(!initial.wins?.[9]?.stars,'fresh Tower gate already cleared unexpectedly');

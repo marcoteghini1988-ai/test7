@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     strategy:
+      fail-fast: false
       matrix:
         width: [393,720]
     steps:
