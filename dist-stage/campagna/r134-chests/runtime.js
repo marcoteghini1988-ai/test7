@@ -59,9 +59,8 @@ function model(g,c,closed,opened,p,city){
  // The top and inside are the two authored faces of one cap. Only a narrow
  // edge-on interval blends their raster textures, never the body or location.
  const d=area(closedPlane),den=Math.max(1,Math.abs(area([Pj.point(0,0,0,0),Pj.point(1,0,0,0),Pj.point(1,1,0,0),Pj.point(0,1,0,0)]))),edge=clamp(.5+d/den*2.7);
- poseSurface(g,open,A,1-edge);
- poseSurface(g,close,A,edge);
- if(edge>.10&&edge<.90)poseSurface(g,a.band,A,Math.sin(Math.PI*edge));
+ if(edge>=.5){poseSurface(g,close,A,1);poseSurface(g,open,A,1-edge)}else{poseSurface(g,open,A,1);poseSurface(g,close,A,edge)}
+ if(edge>.20&&edge<.80)poseSurface(g,a.band,A,1);
 
 }
 function draw(canvas,c,closed,opened,p,city){p=clamp(p);if(canvas.width!==c.O[0]||canvas.height!==c.O[1]){canvas.width=c.O[0];canvas.height=c.O[1]}const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.imageSmoothingQuality='high';if(p>=.999){g.drawImage(opened,0,0)}else if(p<=.001){const s=c.O[0]/c.C[0];g.drawImage(closed,0,c.O[1]-c.C[1]*s,c.C[0]*s,c.C[1]*s)}else{model(g,c,closed,opened,p,city)}canvas.dataset.progress=p.toFixed(3);}
@@ -103,8 +102,8 @@ function fulmineDraw(g,m,a,i,p){
  const front=capSurface(m.band,[0,Math.max(0,top-5),w,bandEnd+5],Pj,closedMap,8,3);
  cache={Pj,close,open,front};fulmineCaps.set(m,cache)}
  const {Pj,close,open,front}=cache,poly=A=>[Pj.point(0,0,0,A),Pj.point(1,0,0,A),Pj.point(1,1,0,A),Pj.point(0,1,0,A)],edge=clamp(.5+2.7*area(poly(A))/Math.max(1,Math.abs(area(poly(0)))));
- poseSurface(g,open,A,1-edge);poseSurface(g,close,A,edge);
- if(edge>.10&&edge<.90)poseSurface(g,front,A,Math.sin(Math.PI*edge));
+ if(edge>=.5){poseSurface(g,close,A,1);poseSurface(g,open,A,1-edge)}else{poseSurface(g,open,A,1);poseSurface(g,close,A,edge)}
+ if(edge>.20&&edge<.80)poseSurface(g,front,A,1);
  // The original hinges remain aligned to the physical rim across the rotation.
  g.drawImage(m.cavity,0,hinge,w,Math.min(14,h-hinge),0,hinge,w,Math.min(14,h-hinge));
 }
