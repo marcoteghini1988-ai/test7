@@ -186,6 +186,17 @@ try{
    c.central={before,after:await current(),notice:await ev("document.querySelector('dialog[open] .f1-central-gate,dialog[open] .cc-status,dialog[open] [role=status]')?.textContent")};
    assert.equal(c.central.before,c.central.after,'central gate remains blocked');
    const seen=await ev(`[localStorage.getItem('eclissi.collaudo.${city}.guide-serrature.v1.0'),localStorage.getItem('eclissi.collaudo.${city}.guide-serrature.v1.${city==='luce'?2:1}')]`);assert.deepEqual(seen,['1','1']);
+   // Re-enter after a real navigation to prove persisted guide state, not just memory.
+   if(city!=='luce'){const k=city==='acqua'?'eclissi.collaudo.acqua.frammento-speciale.v1':'eclissi.collaudo.'+city+'.frammento-quarto.v1';await ev('localStorage.setItem('+JSON.stringify(k)+',"trovato");true');}
+   await send('Page.reload',{ignoreCache:false});await selectAndEnter(city);await sleep(550);assert.equal(await guideVisible(),false,'common dialogue stays dismissed on reentry');await move(city,1);assert.equal(await guideVisible(),false,'special dialogue stays dismissed on reentry');
+   c.reentry='PASS';
+   if(city==='luce'){await hit('dialog[open] .lp-preview');await wait(()=>ev("!!document.querySelector('dialog[open][data-luce-anteprima=true]')"),'native training preview for fragment',18000);await sleep(600);if(await current()!=='quarta')await move(city,1);}
+   const sel=city==='luce'?'.f1-world:not([inert])':'.cc-pane:not([inert])';
+   const keySel=sel+' :is(.f1-frammento,.cc-key,.os-key,.cv-key,.ig-key,.vw-key,.fd-key,.gv-key)',seatSel=sel+' :is(.f1-alloggio,.cc-seat,.os-seat,.cv-seat,.ig-seat,.vw-seat,.fd-seat,.gv-seat)';
+   const kpt=await wait(()=>touchRect(keySel),'native special fragment',10000),spt=await wait(()=>touchRect(seatSel),'native special socket',10000);
+   const state=()=>ev("document.querySelector('dialog[open] "+sel+"')?.dataset.fase||document.querySelector('dialog[open] "+sel+"')?.dataset.phase");const phaseBefore=await state();
+   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:kpt.x,y:kpt.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:kpt.x+(spt.x-kpt.x)*i/16,y:kpt.y+(spt.y-kpt.y)*i/16,id:1}]});await sleep(24)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   const phaseAfter=await wait(async()=>{const p=await state();return p&&p!==phaseBefore?p:null},'native special fragment accepted '+city,12000);c.placement={fixture:city==='luce'?'native training':'actual special-key owned flag in isolated save',from:phaseBefore,to:phaseAfter};await capture(width+'-'+city+'-special-installed');
    c.result='PASS';console.log('PASS',city,JSON.stringify(c));
   }catch(error){c.error=String(error);console.error('FAIL',city,c.error,JSON.stringify(await details()).slice(0,4000));await capture(width+'-'+city+'-error').catch(()=>{});}
  }
