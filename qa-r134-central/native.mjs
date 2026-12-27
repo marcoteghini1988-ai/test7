@@ -103,7 +103,7 @@ try{
    await wait(()=>raw('d.dataset.r134Crews==="true"'),city+' mounted',50000);
    for(const [index,side] of ['crediti','energia'].entries()){
      if(index){await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});}
-     const normal=await sample(side,'work','deposito');
+     const normal=await sample(side,'work','deposito');assert.equal(await raw('Array.from(d.querySelectorAll(".r7-deposito-operator,.r7-foundry-npc")).filter(n=>n.getBoundingClientRect().width>0&&n.closest(".cdt-pane")?.dataset.r134Current==="true").length'),0,city+' duplicate legacy actor');
      assert(+normal.r134ContactGap<36,'contact gap '+JSON.stringify(normal));assert(normal.box.b>0&&normal.box.y<height&&normal.box.w>20&&normal.box.h>60,'visual actor '+JSON.stringify(normal));await capture(width+'-'+city+'-'+side+'-work');
      const walk=await sample(side,'walk','deposito');await capture(width+'-'+city+'-'+side+'-walk');const motion=await motionProof(side);
      await safe(city==='luce'?'.luce-upgrade:not([hidden]):not([disabled])':'.cdt-button[aria-label^="Migliora"]:not([hidden])');
