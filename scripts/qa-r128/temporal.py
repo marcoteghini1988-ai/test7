@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw
 import cv2,numpy as np
 cv2.setNumThreads(1)
 BASE='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c9e5316fe311cc575e519bdbe20641225e0d4707/dist-stage/fulmine/torre/'
-NEW='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/065b86ce75627150b8da9032101cb715c58409bd/scripts/staging/r128-torre/assets/'
+NEW='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/4e61aa443bdba4829df2bdf1154d619cdc570bc0/scripts/staging/r128-torre/assets/'
 OUT=Path(sys.argv[1]);OUT.mkdir(exist_ok=True,parents=True)
 def get(url):
  for i in range(7):
@@ -57,7 +57,7 @@ def test(item):
  data={'frames':n,'minSilhouetteIoU':min(iou),'minAlphaPixelEqual':min(alpha_equal),'meanResidual':float(np.mean(res)),'p95Residual':float(np.percentile(res,95)),'maxResidual':max(res),'maxFramePair':pairs[worst],'meanBaselineResidual':float(np.mean(base))}
  print(role,mode,data,flush=True)
  return role,mode,data
-items=[(r,m,q) for r,ms in meta.items() for m,q in ms.items() if not os.environ.get('QA_ONLY') or r+'-'+m==os.environ.get('QA_ONLY')]
+items=[(r,m,q) for r,ms in meta.items() for m,q in ms.items() if not os.environ.get('QA_ONLY') or r+'-'+m in os.environ.get('QA_ONLY','').split(',')]
 with ThreadPoolExecutor(max_workers=2) as ex:done=list(ex.map(test,items))
 report={r+'-'+m:d for r,m,d in done};(OUT/'report.json').write_text(json.dumps(report,indent=2))
 assert all(d['maxResidual']<25 for d in report.values()),'Temporal residual above visual risk threshold'

@@ -11,14 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Retry tech guard only after upstream HTTP 503; other nine clips passed
+      - name: Validate only V2 corrected turn clips
         env:
-          QA_ONLY: tech-guard
+          QA_ONLY: tech-route,window-route
         run: |
           python -m pip install --quiet numpy pillow opencv-python-headless
           python scripts/qa-r128/temporal.py r128-temporal
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r128-torre-temporal-tech-guard
+          name: r128-torre-temporal-v2-turns
           path: r128-temporal
