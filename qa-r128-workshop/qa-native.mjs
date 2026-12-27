@@ -162,7 +162,7 @@ try{
  async function enterCity(city){
   await send('Page.navigate',{url:baseOrigin+prefix+(city==='fulmine'?'fulmine/index.html':'campagna/territorio.html?c='+city)});
   await wait(()=>ev('window.CampagnaOfficina?.staged===true'),'native map workshop dispatch '+city,60000);
-  if(city==='fulmine'){const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}
+  if(city==='fulmine'){await sleep(1500);const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}
   const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
   await wait(()=>ev('!!document.querySelector("dialog.officina-urbana-staging[open] iframe")?.contentDocument?.querySelector("#inside:not([hidden])")'),'actual embedded workshop '+city,60000);
   await sleep(350);
@@ -185,7 +185,7 @@ try{
   await capture(city+'-mother-cover-later-'+width);
  }
  async function sample(city,side){
-  const v=await wait(async()=>{const p=await actorInfo(city,side);return p?.ready==='ready'&&p?.atlas===city+'-'+side&&p.task==='banco'?p:null},city+' '+side+' visible worker at bench',40000);
+  const v=await wait(async()=>{const p=await actorInfo(city,side);return p?.ready==='ready'&&p?.atlas===city+'-'+side&&p.task==='banco'&&p.clip.left>=-2&&p.clip.right<=p.viewport[0]+2?p:null},city+' '+side+' visible worker at bench',40000);
   checkActor(v,city,side);assert.ok(v.position<30||v.position>70,'bench outside narrow central improvement screen');await capture(city+'-'+side+'-bench-'+width);
   // Actual native frame advancement in the full renderer; contact and x/y measures during walking.
   const walk=await wait(async()=>{const p=await actorInfo(city,side);return p?.task==='passaggio'&&p.ready==='ready'&&p.frame!==v.frame?p:null},city+' '+side+' native gait',20000);
@@ -199,7 +199,7 @@ try{
   for(const city of cities){
    console.log('CITY',city,width);
    await enterCity(city);await sample(city,'support');
-   await tap(await wait(()=>touchRect('#motherTab'),'mother bay native arrow',15000));await sample(city,'mother');
+   await tap(await wait(()=>touchRect('#motherTab'),'mother bay native arrow',15000));await sleep(1500);await sample(city,'mother');
    // The R55 guide remains callable only at the bench in Fulmine, not moving.
    if(city==='fulmine'){
     const v=await wait(async()=>{const p=await actorInfo(city,'mother');return p?.task==='banco'&&p.guideEnabled?p:null},'native Fulmine guide at bench',30000);
@@ -207,7 +207,7 @@ try{
    }
    await tap(await wait(()=>touchRect('#exit'),'return to native city '+city,20000));await wait(async()=>!(await rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]')),'native workshop return',15000)
   }
-  const coveredCity=group===0?'luce':'terra';await enterCity(coveredCity);await tap(await wait(()=>touchRect('#motherTab'),'mother bay for actual cover',15000));await proveCover(coveredCity);
+  const coveredCity=group===0?'luce':'terra';await enterCity(coveredCity);await tap(await wait(()=>touchRect('#motherTab'),'mother bay for actual cover',15000));await sleep(1500);await proveCover(coveredCity);
   rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(rec.error);try{await capture('failure-'+width+'-'+group);console.log(JSON.stringify(await details()))}catch{};}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('crew-r55/r128')||x.includes('crew-r55/crew.mjs'));
