@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+import {readFileSync,writeFileSync} from 'node:fs';import{resolve,join}from'node:path';
+const root=resolve(process.argv[2]||'dist-staging');if(!/stag|collaud|check/i.test(root))throw Error('Solo collaudo');function patch(f,a,b){let p=join(root,f),s=readFileSync(p,'utf8');if(s.split(a).length!==2)throw Error('Expected single '+f+' '+a);writeFileSync(p,s.replace(a,b));}
+for(const f of ['fulmine/frammento/scene.js','campagna/prismi/scene.js'])patch(f,'if(spec.index===2)revealFoil();else void receive();',"if(spec.index===2){window.EclissiRewardFx?.play('reveal');revealFoil();}else void receive();");
+for(const f of ['vento-interni/locks.js','terra-interiors/locks.js','dischi-rame/scene.js','ghiaccio-interni/locks/scene.js','cassaforte-gravita/scene.js','caveau-metallo/scene.js','suggelli-ombra/scene.js'])patch('campagna/'+f,"el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');","el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');");
+patch('campagna/conchiglia/conchiglia.js',"steps[i].el.dataset.motion='premio';refresh();say('Il pacchetto emerge dal baule.');","steps[i].el.dataset.motion='premio';refresh();window.EclissiRewardFx?.play('reveal');say('Il pacchetto emerge dal baule.');");
+console.log('10/10: single common reveal cue only when actual pack emerges; no replay/restore changes; existing thematic motion untouched.');
