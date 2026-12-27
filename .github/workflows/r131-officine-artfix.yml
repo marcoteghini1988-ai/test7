@@ -1,0 +1,39 @@
+name: R131 final Sira and Dario native silhouettes
+on:
+  push:
+    branches: [qa/r131-officine-artfix]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  painted-art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r131-officine
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          name: r131-workshop-art
+          path: generated
+          run-id: 52178033510
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy opencv-python-headless
+      - name: Match Sira and Dario to the correct native body silhouettes
+        run: |
+          set -o pipefail
+          python qa-r131-officine/prepare-art.py https://raw.githubusercontent.com/marcoteghini1988-ai/test7/46545406321c76fdac50f3b1ee002e2bdad6c5e9/dist-stage generated/r131-art-output qa-r131-officine/original-art.png --fulmine-only | tee art.log
+          mv generated/r131-art-output r131-art-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-workshop-art-final
+          path: |
+            r131-art-output/
+            art.log
+          retention-days: 10

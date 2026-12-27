@@ -75,7 +75,10 @@ def remap_field(base,flow):
  return cv2.remap(base,x+f[:,:,0],y+f[:,:,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
 def process(city,side,painted):
  from io import BytesIO
- raw=download(base+'/collaudo/officine/crew-r55/r128/tecnico-'+city+'-'+side+'.webp')
+ # R128 switched Sira/Dario to opposite-sex reused models. The two
+ # replacement silhouettes use the matching native female/male technician rigs.
+ model_source={('fulmine','support'):'luce-support',('fulmine','mother'):'luce-mother'}.get((city,side),city+'-'+side)
+ raw=download(base+'/collaudo/officine/crew-r55/r128/tecnico-'+model_source+'.webp')
  old=np.asarray(Image.open(BytesIO(raw)).convert('RGBA'))
  assert old.shape[:2]==(H*rows,W*cols),(city,side,old.shape)
  out=np.zeros((HH*rows,WW*cols,4),dtype=np.uint8)
@@ -137,9 +140,13 @@ def process(city,side,painted):
  evidence=folder/'art-review';evidence.mkdir(exist_ok=True)
  prev.convert('RGB').save(evidence/f'{city}-{side}.jpg',quality=90)
  print(city,side,'reference',painted.shape,'atlas',atlas.stat().st_size,'mean transferred',round(sum(quality)/len(quality),3),'neutral',neutral_id,flush=True)
- return {'city':city,'side':side,'frames':245,'referenceRegion':painted.shape[:2], 'nativeAlphaPreserved':True,'textureCoverage':round(sum(quality)/len(quality),4),'referencePose':neutral_id,'atlasBytes':atlas.stat().st_size}
+ return {'city':city,'side':side,'nativeRigSource':model_source,'frames':245,'referenceRegion':painted.shape[:2], 'nativeAlphaPreserved':True,'textureCoverage':round(sum(quality)/len(quality),4),'referencePose':neutral_id,'atlasBytes':atlas.stat().st_size}
+previous=folder/'art-manifest.json'
 results=[]
+if '--fulmine-only' in sys.argv and previous.exists():
+ results=[r for r in json.loads(previous.read_text())['results'] if r['city']!='fulmine']
 for z,city in enumerate(cities):
+ if '--fulmine-only' in sys.argv and city!='fulmine':continue
  for j,side in enumerate(('support','mother')):
   n=z*2+j
   results.append(process(city,side,crop_ref(n%4,n//4)))
