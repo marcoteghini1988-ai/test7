@@ -1,0 +1,46 @@
+name: QA R116 Vento existing gust contrast native
+on:
+  push:
+    branches: [qa/r116-vento-weather]
+    paths: ['scripts/qa-r116-vento-weather/**', '.github/workflows/qa-r116-vento-weather.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r116-vento-weather
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native trial phase toggle existing gusts only
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report mirror-stage/campagna/citta/vento
+          export R114_STAGE_SHA=c0e954dbe5320df4addde65f5dc1d2e3774b0421
+          export R116_QA_WIDTH=${{ matrix.width }}
+          export R116_CITY=vento
+          PUBLIC='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r116-vento-weather'
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-before.txt
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R114_STAGE_SHA/dist-stage/campagna/citta/vento/motion.js" -o mirror-stage/campagna/citta/vento/motion.js
+          node scripts/qa-r116-vento-weather/install-vento-weather.mjs mirror-stage
+          set +e
+          timeout 420s node scripts/qa-r116-vento-weather/qa-native.mjs mirror-stage qa-report 2>&1 | tee qa-report/execution.log
+          status=${PIPESTATUS[0]}
+          set -e
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-after.txt
+          cmp qa-report/worker-before.txt qa-report/worker-after.txt || echo 'Public stage updated independently while pinned mirror tested'
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r116-vento-gust-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
