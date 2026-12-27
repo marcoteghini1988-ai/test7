@@ -99,38 +99,8 @@ def uvpoint(ob,uv):
    d=(Vector(layer[li].uv)-u).length
    if d<best[0]:best=(d,ob.matrix_world@me.vertices[vi].co)
  assert best[1] is not None,uv;return best[1]
-# Noran's goggles are physical geometry resting on forehead; Rafi has no eyewear.
-if who=='noran':
- # Use face UV eye corner skin, not detached eyeball island. Coordinates are normalized
- # from the official f007 texture; physical geometry follows head skeleton.
- p1=uvpoint(head,(.402,.716));p2=uvpoint(head,(.457,.716))
- p3=uvpoint(head,(.543,.716));p4=uvpoint(head,(.598,.716))
- L=(p1+p2)/2;R=(p3+p4)/2
- side=(R-L).normalized();up=Vector((0,0,1));front=side.cross(up).normalized()
- headbone=rig.matrix_world@rig.pose.bones['Bip01 Head'].head
- if front.dot((L+R)/2-headbone)<0:front=-front
- spacing=(R-L).length
- print('GLASSES_ANATOMY',tuple(L),tuple(R),'spacing',spacing,'front',tuple(front),flush=True)
- assert .025<spacing<.12,spacing
- # Build each real rounded lens rim at the eye skin plane, gently in front.
- lensWidth=max(.018,min(.028,spacing*.40));lensHeight=.011
- centres=[L+front*.012+up*.036,R+front*.012+up*.036]
- for slot,center in enumerate(centres):
-  pts=[]
-  for j in range(32):
-   t=j*2*math.pi/32;c=math.cos(t);s=math.sin(t)
-   pts.append(center+side*(lensWidth*math.copysign(abs(c)**.72,c))+up*(lensHeight*math.copysign(abs(s)**.78,s)))
-  curve('Safety eyewear real lens rim '+str(slot),pts,frameMat,.0011,True)
-  verts=[tuple(center+front*.0005)]+[tuple(p+front*.0005) for p in pts]
-  faces=[(0,j+1,(j+1)%len(pts)+1) for j in range(len(pts))]
-  me=bpy.data.meshes.new('Clear lens');me.from_pydata(verts,[],faces);me.update();ob=bpy.data.objects.new('Clear diagnostic safety lens',me);sc.collection.objects.link(ob);me.materials.append(lensMat);bpy.context.view_layer.update();boneAttach(ob,'Head')
- bridgeA=centres[0]+side*lensWidth;bridgeB=centres[1]-side*lensWidth
- curve('Real glasses bridge',[bridgeA,(bridgeA+bridgeB)/2+up*.003,bridgeB],frameMat,.00115)
- for slot,sg,earuv in [(0,-1,(.242,.65)),(1,1,(.758,.65))]:
-  e=uvpoint(head,earuv)
-  start=centres[slot]+side*(lensWidth*sg)
-  curve('Side temple arm '+str(slot),[start,start+side*(sg*.007),e+front*.007+up*.040,e+up*.028],frameMat,.00125)
-
+# Forehead eyewear removed: prototype geometry intersected the textured scalp.
+# Retain the native authored hair and original tool belt rather than floating parts.
 def roundbox(name,center,dimensions,material,bone,bevel=.003):
  bpy.ops.mesh.primitive_cube_add(size=1,location=center);ob=bpy.context.object;ob.name=name;ob.dimensions=dimensions
  bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
