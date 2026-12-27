@@ -141,6 +141,7 @@ try{
  const rec={width,height,fixtureOnly:true,levels:{},errors:[],result:'FAIL'};
  try{
   await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'language',{get:()=> 'it-IT'});Object.defineProperty(navigator,'languages',{get:()=>['it-IT','it']});"});
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   await boot();await dismissGreeting();
