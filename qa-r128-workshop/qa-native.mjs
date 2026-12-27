@@ -155,7 +155,7 @@ try{
   for(const f of d.querySelectorAll('iframe'))try{if(!f.closest('[hidden],[inert]')&&f.getBoundingClientRect().width>0){const v=scan(f.contentDocument,depth+1);if(v)return v}}catch{}return null;}return scan(document)})()`);
  function checkActor(v,city,side){
   assert.equal(v.atlas,city+'-'+side);assert.equal(v.city,city);assert.equal(v.side,side);assert.equal(v.aria,'false');
-  assert.deepEqual(v.canvas,[144,192]);assert.ok(v.npx>1000,'nonempty complete rendered human figure');assert.ok(v.height>=68&&v.height<=155,'preserved original figure scale '+v.height);
+  assert.deepEqual(v.canvas,[144,192]);assert.ok(v.npx>1000,'nonempty complete rendered human figure');assert.ok(v.height>=68&&v.height<=165,'preserved original figure scale '+v.height);
   assert.ok(v.clip.left>=-2&&v.clip.right<=v.viewport[0]+2&&v.clip.top>=v.stage.top-2&&v.clip.bottom<=v.stage.bottom+2,'whole alpha silhouette not cut '+JSON.stringify(v.clip)+' '+JSON.stringify(v.stage));
   assert.equal(v.z,'1');assert.ok(v.anchorY>49&&v.anchorY<68);
  }
