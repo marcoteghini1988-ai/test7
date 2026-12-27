@@ -1,0 +1,30 @@
+name: R132 core ledger 50-draw verification
+on:
+  push:
+    branches:
+      - qa/r132-serrature
+    paths:
+      - 'qa-r132/coretestfixed.mjs'
+      - '.github/workflows/qa-r132-coretestfixed.yml'
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch isolated debug script
+        run: |
+          mkdir -p /tmp/r132/empty /tmp/r132/output
+          curl --retry 7 --retry-all-errors -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${GITHUB_SHA}/qa-r132/coretestfixed.mjs?qa=${GITHUB_RUN_ID}" -o /tmp/r132/diag.mjs
+      - name: Diagnose real native pack bridge
+        env:
+          R132_SHA: 'd92fb37b31046360b22293e6fbe7a301c84adb07'
+          R132_WIDTH: '393'
+        run: node /tmp/r132/diag.mjs /tmp/r132/empty /tmp/r132/output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r132-verified-core-ledger
+          path: /tmp/r132/output
+          retention-days: 7
