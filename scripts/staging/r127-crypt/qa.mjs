@@ -64,7 +64,7 @@ try{
    const fs='.r112-fallback-building[data-edificio-home="'+id+'"]';
    const fallback=await touchRect(fs);
    if(fallback){
-    await tap(fallback);await sleep(400);
+    const selected=await rect(fs+'[aria-pressed="true"]');if(!selected)await tap(fallback);await sleep(400);
     if(await entered())return;
     if(await touchRect('button.map-village-in-scene'))continue;
     const picked=await wait(async()=>await touchRect(fs+'[aria-pressed=true]')||await touchRect('.r112-fallback-actions button:nth-child(2)'),'fallback selected '+id,12000);
@@ -73,7 +73,7 @@ try{
     await sleep(350);return;
    }
    const sel='button[data-edificio-home="'+id+'"]';
-   const t=await wait(()=>touchRect(sel),'native building '+id,40000);await tap(t);await sleep(350);
+   const t=await wait(()=>touchRect(sel),'native building '+id,40000);const selected=await rect(sel+'[aria-pressed="true"]');if(!selected)await tap(t);await sleep(350);
    if(await entered())return;
    if(await touchRect('button.map-village-in-scene'))continue;
    const enter=await wait(async()=>await touchRect(id==='museum'?'.crypt-access .crypt-key,button.enter,button#enter':'button.enter,button#enter')||await byText(id==='museum'?'Enter.*Crypt|Entra.*Cripta|^Entra$|^Enter$':'^Entra$|^Enter$'),'native Enter '+id,15000);
