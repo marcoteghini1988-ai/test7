@@ -30,6 +30,14 @@ try{
  const tap=async(r)=>{assert.ok(r);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y,id:1}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
  const point=sel=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const r=e.getBoundingClientRect();for(let x=Math.round(Math.max(0,r.left)+5);x<Math.min(innerWidth,r.right)-4;x+=7)for(let y=Math.round(Math.max(0,r.top)+5);y<Math.min(innerHeight,r.bottom)-4;y+=7){let o=document.elementFromPoint(x,y);if(o===e||e.contains(o))return {x,y}}return null})()`);
  const selectTower=()=>ev(`(()=>{const e=document.querySelector('#e-torre');if(!e?.complete||!e.naturalWidth)return null;const r=e.getBoundingClientRect(),c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext('2d');g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(innerHeight-2,r.bottom);y+=4){const at=document.elementFromPoint(x,y);if(at?.closest('button'))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x,y,dist};}return best})()`);
+ const center=sel=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const r=e.getBoundingClientRect();const x=r.x+r.width*.5,y=r.y+r.height*.5;const t=document.elementFromPoint(x,y);return e.contains(t)?{x,y}:null})()`);
+ const openConversation=async(i)=>{
+  const s='.tf-floor[data-piano="'+i+'"] .tf-presenza',visible=()=>ev("!!document.querySelector('.tf-room .tf-vignetta:not([hidden])')");
+  if(await visible())return;
+  await tap(await wait(()=>center(s),'center of native actor '+i));await sleep(600);
+  if(!await visible()){console.log('Actor touch didn't show dialogue, trying native listen center',i);await tap(await wait(()=>center('.tf-listen'),'listen button center'));await sleep(600);}
+  assert.equal(await visible(),true,'actual touch opens speech on floor '+i);
+ };
  const named=label=>ev(`(()=>{const label=${JSON.stringify(label)};for(const e of document.querySelectorAll('button')){if(![e.innerText?.trim(),e.getAttribute('aria-label')].includes(label))continue;const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&e.contains(document.elementFromPoint(x,y))&&!e.disabled)return {x,y}}return null})()`);
  const enter=()=>ev(`(()=>{function locate(root){const e=root.querySelector('button.enter');if(e){const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&!e.hidden&&!e.disabled){let hit=root.elementFromPoint(x,y);if(e===hit||e.contains(hit))return {x,y}}}for(const host of root.querySelectorAll('*'))if(host.shadowRoot){const p=locate(host.shadowRoot);if(p)return p}return null}return locate(document)})()`);
 
@@ -77,7 +85,7 @@ try{
     const afterPos=await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r80FootY`);assert.ok(Number(afterPos)<Number(beforePos),'real movement in depth');
     const selector='.tf-floor[data-piano="'+i+'"] .tf-presenza';const snapshot=()=>ev(`(()=>{const a=document.querySelector('${selector}');return [Number(a.dataset.frame),a.dataset.r80Canvas,a.querySelectorAll('canvas.tf-r80-frame').length,getComputedStyle(a.querySelector('.tf-presidio-posa')).visibility]})()`);
     const first=await snapshot();await sleep(780);const second=await snapshot();assert.notEqual(first[0],second[0]);assert.deepEqual(second.slice(1),['true',1,'hidden']);await sleep(1200);assert.equal(await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r118Detail`),'registered-2x');await shot('done-'+i);
-    await tap(await wait(()=>point('.tf-listen'),'open character conversation '+i));
+    await openConversation(i);
     await wait(()=>ev(`(()=>{const e=document.querySelector('.tf-room .tf-vignetta');return !!e&&!e.hidden&&e.querySelector('.fa-speech-portrait').complete})()`),'visible coherent portrait '+i);
     await shot('dialog-'+i);await tap(await wait(()=>point('.tf-vignetta button.tf-avanti'),'close character conversation '+i));
     await tap(await wait(()=>point('.tf-floor[data-piano="'+i+'"] .tf-stair-up'),'painted upward stair'));
@@ -85,7 +93,7 @@ try{
     await wait(()=>ev(`document.querySelector('.tf-floor[data-piano="3"] .tf-presenza').dataset.r80Mode==='activity'`),'roof scan activity');
     assert.equal(await ev('document.querySelector(\'.tf-floor[data-piano="3"] .tf-presenza\').dataset.r118Detail'),'registered-2x');
     const roofId=await ev(`(()=>{const a=document.querySelector('.tf-floor[data-piano="3"] .tf-presenza');return {poster:a.querySelector('.tf-presidio-posa').src,portrait:document.querySelector('.tf-room .fa-speech-portrait')?.src}})()`);assert.ok(roofId.poster.includes('r118-roof-activity-poster.webp'));assert.ok(roofId.portrait.includes('r80-roof-portrait.webp'));console.log('R118 identity/roof',roofId);
-    await shot('summit');await tap(await wait(()=>point('.tf-listen'),'summit conversation'));
+    await shot('summit');await openConversation(3);
     await wait(()=>ev("!!document.querySelector('.tf-vignetta:not([hidden]) .fa-speech-portrait')?.complete"),'summit portrait visible');await shot('dialog-3');
     await tap(await wait(()=>point('.tf-vignetta button.tf-avanti'),'close summit conversation'));
     await tap(await wait(()=>point('.tf-baule-vetta'),'roof chest'));
