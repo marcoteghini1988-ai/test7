@@ -112,7 +112,7 @@ try{
    for(const side of ['support','mother']){
      if(side==='mother')await safe('#motherTab');else {const st=await get(side);if(!st?.visible)await safe('#supportTab')}
      let s=await wait(async()=>{let x=await get(side);return x?.visible&&x?.empty==='true'&&x?.crew?.art==='r131'&&x.crew.ready==='true'?x:null},city+' '+side+' empty and painted crew',90000);
-     const brief=await wait(()=>inside('(()=>{const b=doc.querySelector("#r131-workshop-guide[open]");if(b?.dataset.side!=="'+side+'")return null;const p=b.querySelector("img");return p?.complete&&p.naturalWidth?{text:b.innerText,side:b.dataset.side,city:b.dataset.element,portrait:p.src,buttonRadius:w.getComputedStyle(b.querySelector('button')).borderRadius}:null})()'),city+' '+side+' actual NPC briefing',30000);
+     const brief=await wait(()=>inside('(()=>{const b=doc.querySelector("#r131-workshop-guide[open]");if(b?.dataset.side!=="'+side+'")return null;const p=b.querySelector("img");return p?.complete&&p.naturalWidth?{text:b.innerText,side:b.dataset.side,city:b.dataset.element,portrait:p.src,buttonRadius:w.getComputedStyle(b.querySelector("button")).borderRadius}:null})()'),city+' '+side+' actual NPC briefing',30000);
      assert.equal(brief.city,city);assert.ok(brief.text.includes(city==='gravita'?'Gravità':city[0].toUpperCase()+city.slice(1)));assert.ok(brief.text.includes(side==='mother'?'Madre':'Supporto'));assert.ok(brief.portrait.includes('/r131/portrait-'+city+'-'+side+'.webp'));assert.equal(brief.buttonRadius,'26px');if(side==='support')assert.ok(brief.text.includes('Crediti ed Energia'));
      await capture(width+'-'+city+'-'+side+'-guide');
      await safe('#r131-workshop-guide button');
