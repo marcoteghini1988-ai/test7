@@ -97,7 +97,7 @@ function open({onClose}={}){
   altar.hidden=phase==='hall';altar.disabled=phase!=='secret'||busy||held;
   retry.hidden=busy||dialogue||held||won.size===0;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;
-  const collected=window.EclissiAnelloCripta?.read().fragments.fuoco===true;
+  const collected=window.EclissiAnelloCripta?.hasReceipt('fuoco')===true;
   claim.hidden=collected&&!replay;claim.textContent=replay?'Concludi prova':'Raccogli';receipt.textContent=collected&&!replay?'Gemma Fuoco e indizio raccolti.':'';
  }
  function talk(i){

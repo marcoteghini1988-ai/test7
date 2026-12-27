@@ -1,7 +1,9 @@
 /* Must load synchronously before every game entrypoint or iframe script. */
 (() => {
  'use strict';
- const scope='eclissi:collaudo-gioco:v1:';
+ const progression=(()=>{try{if(parent!==window)return parent.__eclissiProgressionTrial===true||new URLSearchParams(location.search).get('progressione')==='1';}catch{}return new URLSearchParams(location.search).get('progressione')==='1';})();
+ const finale=!progression&&(()=>{try{if(parent!==window&&parent.__eclissiStageStorage===true)return parent.__eclissiFinaleTrial===true;}catch{}return new URLSearchParams(location.search).get('finale')==='1';})();
+ const scope=progression?'eclissi:collaudo-gioco:progressione:v1:':finale?'eclissi:collaudo-gioco:finale:v1:':'eclissi:collaudo-gioco:v1:';
  if(window.__eclissiStageStorage)return;
  const marker=Symbol.for(scope);
  const fleetKey='eclissi_fleet_collection_v2', cap=1_000_000_000, headroom=999_000_000;
@@ -52,7 +54,7 @@
  }
  const nativeLocal=getNative('localStorage'),nativeSession=getNative('sessionStorage');
  const local=make(nativeLocal), session=make(nativeSession);
- Object.defineProperties(window,{localStorage:{configurable:false,get:()=>local},sessionStorage:{configurable:false,get:()=>session},__eclissiStageStorage:{value:true}});
+ Object.defineProperties(window,{localStorage:{configurable:false,get:()=>local},sessionStorage:{configurable:false,get:()=>session},__eclissiStageStorage:{value:true},__eclissiProgressionTrial:{value:progression},__eclissiFinaleTrial:{value:finale}});
  window.addEventListener('storage',e=>{
   if(!e.isTrusted)return;
   // Do not leak production mutations (including production clear()), and make

@@ -96,7 +96,7 @@ function open({onClose}={}){
   entry.hidden=phase!=='hall'||won.size!==3||busy;
   altar.hidden=phase!=='secret'||held;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;
-  const collected=window.EclissiAnelloCripta?.read().fragments.ombra===true;
+  const collected=window.EclissiAnelloCripta?.hasReceipt('ombra')===true;
   claim.hidden=collected;receipt.textContent=collected?'Gemma Ombra e indizio raccolti.':'';
  }
  function talk(i){

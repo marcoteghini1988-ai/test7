@@ -695,7 +695,7 @@
    if(arenaStage()&&it.role==='arena'&&window.CampagnaArena?.open({
      slug,element:cfg.element,accent:cfg.accent,title:it.name,boss:cfg.boss,tiers:arenaTiers,
      interior:it.interior,restoredInterior:it.restoredInterior,phaseControl:arenaPhaseControl,
-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:arenaStage()?9:wins.size,arenaNotice}),
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,arenaNotice}),
      available:id=>id==='boss'?!wonBoss&&(arenaStage()||wins.size===9)&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
      challenge:id=>{if(id==='boss'){if(!wonBoss&&(arenaStage()||wins.size===9)&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
      close:()=>{sceneToMap();choose('building',it.id,true,false);}
@@ -705,7 +705,7 @@
    }
    if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
      title:it.name,boss:cfg.boss,tiers:arenaTiers,phaseControl:arenaPhaseControl,
-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:arenaStage()?9:wins.size,crossCity:!!ponte?.active,arenaNotice}),
+     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,crossCity:!!ponte?.active,arenaNotice}),
      available:id=>id==='boss'?!wonBoss&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
      challenge:id=>{if(id==='boss'){if(!wonBoss&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
      close:()=>{sceneToMap();choose('building',it.id,true,false);}

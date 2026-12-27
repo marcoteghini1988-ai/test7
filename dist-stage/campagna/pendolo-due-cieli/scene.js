@@ -89,7 +89,7 @@ function open({onClose}={}){
   if(hdr&&frame){const resize=()=>d.style.setProperty('--pendolo-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudObserver=new ResizeObserver(resize);hudObserver.observe(hdr);hudObserver.observe(frame);resize();}
  }catch{}
  const fx=audio();
- function collected(){try{return window.EclissiAnelloCripta?.read().fragments.gravita===true;}catch{return false;}}
+ function collected(){try{return window.EclissiAnelloCripta?.hasReceipt('gravita')===true;}catch{return false;}}
  function render(){
   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';d.dataset.r10Replay=String(replay);
   actors.forEach((a,i)=>{

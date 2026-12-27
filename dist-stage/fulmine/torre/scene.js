@@ -1,60 +1,4 @@
-(()=>{
-'use strict';
-if(window.__eclissiStageStorage!==true)return;
-const key='eclissi.campagna.chiave-cripta.v1';
-const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
-// A clue can be earned and tracked before its final narrative and visual are authored.
-const rewards=Object.freeze({
- fulmine:Object.freeze({fragment:'Gemma di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
- acqua:Object.freeze({fragment:'Gemma Acqua',source:'loggia-delle-maree',clue:Object.freeze({id:'anello-indizio-acqua',title:'Indizio sull’anello',content:'Cerca il segno della corrente dove l’acqua passa sotto la pietra.'})}),
- luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})}),
- ombra:Object.freeze({fragment:'Gemma Ombra',source:'castello',clue:Object.freeze({id:'anello-indizio-ombra',title:'Indizio sull’anello',content:null})}),
- metallo:Object.freeze({fragment:'Gemma Metallo',source:'terminale-merci',clue:Object.freeze({id:'anello-indizio-metallo',title:'Indizio sull’anello',content:null})}),
- ghiaccio:Object.freeze({fragment:'Gemma Ghiaccio',source:'belvedere-del-prisma',clue:Object.freeze({id:'anello-indizio-ghiaccio',title:'Indizio sull’anello',content:null})}),
- vento:Object.freeze({fragment:'Gemma Vento',source:'belvedere-delle-arpe-eolie',clue:Object.freeze({id:'anello-indizio-vento',title:'Indizio sull’anello',content:null})}),
- fuoco:Object.freeze({fragment:'Gemma Fuoco',source:'braciere-delle-sette-fiamme',clue:Object.freeze({id:'anello-indizio-fuoco',title:'Indizio sull’anello',content:null})}),
- terra:Object.freeze({fragment:'Gemma Terra',source:'gallerie-della-vena-nera',clue:Object.freeze({id:'anello-indizio-terra',title:'Indizio sull’anello',content:null})}),
- gravita:Object.freeze({fragment:'Gemma Gravità',source:'pendolo-dei-due-cieli',clue:Object.freeze({id:'anello-indizio-gravita',title:'Indizio sull’anello',content:null})})
-});
-const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
-let volatileState=fresh(), storageFailed=false;
-function read(){
- if(storageFailed)return volatileState;
- const state=fresh();
- try{
-  const saved=JSON.parse(localStorage.getItem(key));
-  if(saved?.version!==1)return state;
-  for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
-  for(const id of Object.keys(rewards)){
-   const clue=rewards[id].clue.id;
-   if(saved.clues?.[clue]===true)state.clues[clue]=true;
-  }
-  state.ring.found=saved.ring?.found===true;
-  state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;
-  return state;
- }catch{return state;}
-}
-function collect(element,kind='both'){
- if(!Object.hasOwn(rewards,element)||!['both','fragment','clue'].includes(kind))return null;
- const state=read(),reward=rewards[element];
- const gem=kind!=='clue'&&!state.fragments[element],clue=kind!=='fragment'&&state.clues[reward.clue.id]!==true;
- const first=gem||clue;
- if(first){
-  if(gem)state.fragments[element]=true;
-  if(clue)state.clues[reward.clue.id]=true;
-  try{localStorage.setItem(key,JSON.stringify(state));}
-  catch{storageFailed=true;volatileState=state;}
-  // Existing event: refresh current inventory and the same-origin parent HUD.
-  let w=window;
-  for(let i=0;i<5;i++){
-   try{w.dispatchEvent(new w.CustomEvent('eclissi:anello-frammento',{detail:{element,kind}}));if(w===w.parent)break;w=w.parent;}
-   catch{break;}
-  }
- }
- return {...reward,first,part:kind};
-}
-window.EclissiAnelloCripta=Object.freeze({read,collect,collectPart:collect,rewards});
-})();
+
 
 /* R74: a rigid 2.5D chest shell. All painted surfaces use the same physical
  * hinge, 3D rotation and perspective. Unlike a vertical image scale the cap,
@@ -326,7 +270,7 @@ function open({onClose}={}){
  const chestReady=Promise.all(Object.values(chestParts).map(im=>im.decode()));
  const rewardSpecs=[
    {kind:'fragment',title:'Gemma di Fulmine',url:new URL('../../campagna/anello-cripta/fulmine.webp',base).href,x:64.5,y:52.4},
-   {kind:'clue',title:'Indizio sull’anello',url:src('r73-clue'),x:77.2,y:52.4}
+   {kind:'clue',title:'Indizio sulla sequenza',url:src('r73-clue'),x:77.2,y:52.4}
  ];
  const rewardNodes=new Map();
  const hasReward=(kind)=>{

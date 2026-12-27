@@ -1,52 +1,4 @@
-(()=>{
-'use strict';
-if(window.__eclissiStageStorage!==true)return;
-const key='eclissi.campagna.chiave-cripta.v1';
-const elements=Object.freeze(['fulmine','fuoco','acqua','ombra','metallo','ghiaccio','vento','luce','terra','gravita']);
-// A clue can be earned and tracked before its final narrative and visual are authored.
-const rewards=Object.freeze({
- ghiaccio:Object.freeze({fragment:'Gemma Ghiaccio',source:'belvedere-del-prisma',clue:Object.freeze({id:'anello-indizio-ghiaccio',title:'Indizio sull’anello',content:null})}),
- terra:Object.freeze({fragment:'Gemma Terra',source:'gallerie-della-vena-nera',clue:Object.freeze({id:'anello-indizio-terra',title:'Indizio sull’anello',content:null})}),
- metallo:Object.freeze({fragment:'Gemma Metallo',source:'terminale-merci-darsena',clue:Object.freeze({id:'anello-indizio-metallo',title:'Indizio sull’anello',content:null})}),
- ombra:Object.freeze({fragment:'Gemma Ombra',source:'castello-della-soglia',clue:Object.freeze({id:'anello-indizio-ombra',title:'Indizio sull’anello',content:null})}),
- fulmine:Object.freeze({fragment:'Frammento di Fulmine',source:'torre-vetta',clue:Object.freeze({id:'anello-indizio-fulmine',title:'Indizio sull’anello',content:null})}),
- acqua:Object.freeze({fragment:'Gemma Acqua',source:'loggia-delle-maree',clue:Object.freeze({id:'anello-indizio-acqua',title:'Indizio sull’anello',content:'Cerca il segno della corrente dove l’acqua passa sotto la pietra.'})}),
- luce:Object.freeze({fragment:'Frammento di Luce',source:'casa-degli-specchi',clue:Object.freeze({id:'anello-indizio-luce',title:'Indizio sull’anello',content:null})}),
- vento:Object.freeze({fragment:'Gemma Vento',source:'belvedere-delle-arpe-eolie',clue:Object.freeze({id:'anello-indizio-vento',title:'Indizio sull’anello',content:null})}),
- fuoco:Object.freeze({fragment:'Gemma Fuoco',source:'braciere-delle-sette-fiamme',clue:Object.freeze({id:'anello-indizio-fuoco',title:'Indizio sull’anello',content:null})}),
- gravita:Object.freeze({fragment:'Gemma Gravità',source:'pendolo-dei-due-cieli',clue:Object.freeze({id:'anello-indizio-gravita',title:'Indizio sull’anello',content:null})})
-});
-const fresh=()=>({version:1,fragments:Object.fromEntries(elements.map(id=>[id,false])),clues:{},ring:{found:false,assembled:false}});
-let volatileState=fresh(), storageFailed=false;
-function read(){
- if(storageFailed)return volatileState;
- const state=fresh();
- try{
-  const saved=JSON.parse(localStorage.getItem(key));
-  if(saved?.version!==1)return state;
-  for(const id of elements)state.fragments[id]=saved.fragments?.[id]===true;
-  for(const id of Object.keys(rewards)){
-   const clue=rewards[id].clue.id;
-   if(saved.clues?.[clue]===true)state.clues[clue]=true;
-  }
-  state.ring.found=saved.ring?.found===true;
-  state.ring.assembled=state.ring.found&&Object.values(state.fragments).every(Boolean)&&saved.ring?.assembled===true;
-  return state;
- }catch{return state;}
-}
-function collect(element){
- if(!Object.hasOwn(rewards,element))return null;
- const state=read(),reward=rewards[element],first=!state.fragments[element]||state.clues[reward.clue.id]!==true;
- if(first){
-  state.fragments[element]=true;state.clues[reward.clue.id]=true;
-  try{localStorage.setItem(key,JSON.stringify(state));}
-  catch{storageFailed=true;volatileState=state;}
-  window.dispatchEvent(new CustomEvent('eclissi:anello-frammento',{detail:{element}}));
- }
- return {...reward,first};
-}
-window.EclissiAnelloCripta=Object.freeze({read,collect,rewards});
-})();
+
 
 (()=>{
 'use strict';
@@ -56,7 +8,7 @@ const KEY='eclissi.collaudo.acqua.loggia.v1', title='Loggia delle Maree';
 const rooms=[
  {name:'Iria',role:'Custode della Sponda',line:'Quando il fiume arrivò alla terza tacca, chiudemmo gli archi. Siamo rimasti a custodirli. Se vuoi passare, la prima soglia è mia.'},
  {name:'Nerio',role:'Custode della Corrente',line:'Senti il canale sotto i piedi? Il fiume passa anche quando noi non lo vediamo. La seconda cascata si apre soltanto a chi mi supera.'},
- {name:'Selva',role:'Custode dell’Altare',line:'Non proteggo l’oro. Dietro quest’acqua c’è la gemma che manca all’anello. Se mi superi, sarà la corrente a mostrartela.'}
+ {name:'Selva',role:'Custode dell’Altare',line:'Non proteggo l’oro. Dietro quest’acqua c’è una delle gemme che aprono la porta della Cripta. Se mi superi, sarà la corrente a mostrartela.'}
 ];
 const url=(name)=>new URL('arte/'+name+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
@@ -188,7 +140,7 @@ function open({onClose}={}){
  const proceed=btn('loggia-btn','Continua senza duello','Continua'), dismiss=btn('loggia-btn loggia-alt','Chiudi dialogo','Chiudi');
  const tools=node('div','loggia-options');tools.append(proceed,dismiss);speech.append(speaker,subtitle,line,tools);card.append(portrait,speech);
  const prize=node('section','loggia-premio');prize.setAttribute('aria-label','Gemma Acqua e indizio');
- const prizeTitle=node('h3','','Gemma Acqua'), hint=node('p','','Indizio sull’anello: cerca il segno della corrente dove l’acqua passa sotto la pietra.');
+ const prizeTitle=node('h3','','Gemma Acqua'), hint=node('p','','Indizio sulla sequenza: cerca il segno della corrente dove l’acqua passa sotto la pietra.');
  const claim=btn('loggia-btn','Raccogli gemma Acqua e indizio','Raccogli'), closePrize=btn('loggia-btn loggia-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','loggia-ricevuta');receipt.setAttribute('role','status');
  prize.append(img('loggia-reperto','altare'),prizeTitle,hint,claim,closePrize,receipt);
  d.append(world,top,caption,card,prize);document.body.append(d);
@@ -214,7 +166,7 @@ function open({onClose}={}){
   caption.textContent=pending?'':openDoor?(index===2?'Tocca l’altare':'Attraversa l’arco'):'Tocca il custode';
   card.hidden=!story;
   prize.hidden=!held;
-  const collected=window.EclissiAnelloCripta?.read().fragments.acqua===true;
+  const collected=window.EclissiAnelloCripta?.hasReceipt('acqua')===true;
   claim.hidden=collected;receipt.textContent=collected?'Gemma Acqua e indizio raccolti.':'';
  }
  function load(i){
