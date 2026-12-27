@@ -563,7 +563,7 @@ async function open({onClose,onError}={}){
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('luce-chest'+i+'-'+suffix+'.webp',base).href;
     art.hidden=false;const target=opened?1:0;const cfg=window.EclissiRigidChests.CONFIG['luce'+i];const render=p=>window.EclissiRigidChests.draw(art,cfg,window.EclissiRigidChests.img(uri('r134-closed')),window.EclissiRigidChests.img(uri('open')),p,'luce'+i);
     if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);label.hidden=true;label.classList.remove('r30-rise');if(c.opened||art.dataset.progress===undefined)window.EclissiRigidChests.anim(art,render,Number(art.dataset.progress??0),0,1000);c.opened=false;c.settled=false;c.revealing=false;}
-    else if(!c.opened){c.opened=true;c.revealing=true;window.EclissiRigidChests.anim(art,render,Number(art.dataset.progress??0),1,1120);c.timer=setTimeout(()=>{c.settled=true;revealLetter(c,i);},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1184);}
+    else if(!c.opened){c.opened=true;c.revealing=true;window.EclissiRigidChests.anim(art,render,Number(art.dataset.progress??0),1,1120,()=>{if(!closing&&c.opened&&art.isConnected){c.settled=true;revealLetter(c,i);}});}
     else if(!c.settled&&art.dataset.progress===undefined){render(1);c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     if(!c.revealing){label.hidden=true;label.textContent='';}
@@ -602,9 +602,9 @@ async function open({onClose,onError}={}){
      if(closing)return;
      s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
-     timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Luce. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
+     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Luce. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','lsc-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'luce',i,done);done.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
+     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'luce',i,done);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
