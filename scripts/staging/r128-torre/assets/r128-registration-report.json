@@ -1,0 +1,126 @@
+{
+  "reader": {
+    "meanKeyIoU": 0.9598628820715348,
+    "minKeyIoU": 0.9508551264904243,
+    "stats": {
+      "guard": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          114,
+          54,
+          268,
+          480
+        ]
+      },
+      "route": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          74,
+          50,
+          290,
+          480
+        ]
+      },
+      "activity": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          110,
+          56,
+          264,
+          480
+        ]
+      }
+    }
+  },
+  "tech": {
+    "meanKeyIoU": 0.9077246739245934,
+    "minKeyIoU": 0.681382942343205,
+    "stats": {
+      "guard": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          118,
+          46,
+          254,
+          478
+        ]
+      },
+      "route": {
+        "meanFallback": 0.004409855124885949,
+        "maxFallback": 0.08152831440502674,
+        "crop": [
+          74,
+          42,
+          294,
+          480
+        ]
+      },
+      "activity": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          76,
+          48,
+          254,
+          478
+        ]
+      }
+    }
+  },
+  "window": {
+    "meanKeyIoU": 0.9510892397022507,
+    "minKeyIoU": 0.8438790062298281,
+    "stats": {
+      "guard": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          114,
+          52,
+          270,
+          480
+        ]
+      },
+      "route": {
+        "meanFallback": 0.00028157329743954497,
+        "maxFallback": 0.010937366487225498,
+        "crop": [
+          74,
+          48,
+          290,
+          480
+        ]
+      },
+      "activity": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          114,
+          48,
+          262,
+          476
+        ]
+      }
+    }
+  },
+  "roof": {
+    "meanKeyIoU": 0.9619471613976572,
+    "minKeyIoU": 0.9476457589665137,
+    "stats": {
+      "activity": {
+        "meanFallback": 0.0,
+        "maxFallback": 0.0,
+        "crop": [
+          130,
+          44,
+          258,
+          478
+        ]
+      }
+    }
+  }
+}

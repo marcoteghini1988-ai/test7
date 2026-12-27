@@ -1,0 +1,854 @@
+[
+  {
+    "path": "cf74/ennio-idle-walk.webp",
+    "size": [
+      1280,
+      192
+    ],
+    "frames": 8,
+    "painted": 8,
+    "head": 8,
+    "apron": 8,
+    "sha256": "53a973e0307782491d3c55529d1d1a33f82a6720ed329fbc6b3250de2394af39"
+  },
+  {
+    "path": "cf74/ennio-idle.webp",
+    "size": [
+      1280,
+      960
+    ],
+    "frames": 40,
+    "painted": 40,
+    "head": 40,
+    "apron": 40,
+    "sha256": "58c743aafb594c8873956ddc6cf74b646a2248a5cea0da05712bbbf08c6ac581"
+  },
+  {
+    "path": "cf74/ennio-kneel.webp",
+    "size": [
+      1280,
+      960
+    ],
+    "frames": 40,
+    "painted": 40,
+    "head": 40,
+    "apron": 40,
+    "sha256": "95616c1dc6fe55ba73a17b82aa8d777e6775d21218185dc0112f5cff1ac2f64a"
+  },
+  {
+    "path": "cf74/ennio-tool.webp",
+    "size": [
+      1280,
+      960
+    ],
+    "frames": 40,
+    "painted": 40,
+    "head": 40,
+    "apron": 40,
+    "sha256": "695302655f3630e70edd8087a7a901fd1cd3b291d8b40377ec8ed3d0a184c082"
+  },
+  {
+    "path": "cf74/ennio-walk-idle.webp",
+    "size": [
+      1280,
+      1152
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "c17506dd0b239c976435bd40c33bf8b34482dab42625b72ddf81137ec3851ef9"
+  },
+  {
+    "path": "cf74/ennio-walk-kneel.webp",
+    "size": [
+      1280,
+      1152
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "7b3ef9f06ddd7c98a8582fb67eb775db8620807c7ab66fa53da8f28f3ac7dc0f"
+  },
+  {
+    "path": "cf74/ennio-walk-tool.webp",
+    "size": [
+      1280,
+      1152
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "e863af0b2c9481e1db998c7434610e7a28e137334528b100fc8ed0533d94b30d"
+  },
+  {
+    "path": "cf74/ennio-walk-work.webp",
+    "size": [
+      1280,
+      1152
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "49525740f464a438a6eb8df58373176b207ffd90702bace3dd31e735876b2a1f"
+  },
+  {
+    "path": "cf74/ennio-walk.webp",
+    "size": [
+      1280,
+      1152
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "a14a7cd9475b6152b9c6a07d760fd52e3cf28e472035427de9efe80266b99dd6"
+  },
+  {
+    "path": "cf74/ennio-work.webp",
+    "size": [
+      1280,
+      960
+    ],
+    "frames": 40,
+    "painted": 40,
+    "head": 40,
+    "apron": 40,
+    "sha256": "fa69dee13dbe2aa72be0142214e09fb3f45d05c5dafe46684f1e16a0c8d3c97d"
+  },
+  {
+    "path": "cf79/ennio-idle-0.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "c9b4f3b08be18b1c03a3a9590f81a65cd96e4f19e48390bf502994f95e5dd13b"
+  },
+  {
+    "path": "cf79/ennio-idle-1.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "810acdd9a3bc53f64ab0d6cd5c4af2ad708f2fc7dcefcad665c228badafcc946"
+  },
+  {
+    "path": "cf79/ennio-idle-2.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "4be64d32758186518d807adacd931495f253027407557250975cf82cf8570225"
+  },
+  {
+    "path": "cf79/ennio-idle-3.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "9f874dc88fce94391446a3ea651761669d68cf89d5243d6eb5dcdf1b2fb7faa9"
+  },
+  {
+    "path": "cf79/ennio-idle-4.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "2bf482894339cf9d166b40b85beac8cb6943c76e4f21a7c5557cf1997c7ef58b"
+  },
+  {
+    "path": "cf79/ennio-idle-5.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "a0be5494245783716dc95242171b0db100816a83fd347ba2e9a1d9ec8adb8dc2"
+  },
+  {
+    "path": "cf79/ennio-idle-6.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "93b2236943888e3460d28182a808e91c4889556759837df138242866dcde3464"
+  },
+  {
+    "path": "cf79/ennio-idle-7.webp",
+    "size": [
+      1536,
+      460
+    ],
+    "frames": 16,
+    "painted": 16,
+    "head": 16,
+    "apron": 16,
+    "sha256": "b2e14e20136830dbdd2311549fa6c49f785dc0191edaa399e28dd0462756826b"
+  },
+  {
+    "path": "cf79/ennio-kneel.webp",
+    "size": [
+      1536,
+      2990
+    ],
+    "frames": 100,
+    "painted": 100,
+    "head": 100,
+    "apron": 100,
+    "sha256": "c17d70134d3bdc2a92c3e95cc705ac117af7ddc48a496b2938a5fa00bb6b1180"
+  },
+  {
+    "path": "cf79/ennio-lower.webp",
+    "size": [
+      1536,
+      2070
+    ],
+    "frames": 72,
+    "painted": 72,
+    "head": 72,
+    "apron": 72,
+    "sha256": "ca7fb3dd8ae43651a14ce2c4882167a84f3f756d5bda1ef83512e4d32687d5b3"
+  },
+  {
+    "path": "cf79/ennio-rise.webp",
+    "size": [
+      1536,
+      2070
+    ],
+    "frames": 67,
+    "painted": 67,
+    "head": 67,
+    "apron": 67,
+    "sha256": "38b07e2afaa7ab99ff6d35c12611e7cd1aaec66120a0702582c2c66200b1d166"
+  },
+  {
+    "path": "cf79/ennio-tool.webp",
+    "size": [
+      1536,
+      4370
+    ],
+    "frames": 152,
+    "painted": 152,
+    "head": 152,
+    "apron": 152,
+    "sha256": "c58cf8a1eda8fc8ad3e41d604981f375c6be5982eab860e2775f0f5f397f2eeb"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-0.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "ac75931f50b640047ee72e9e5eeec32e54d74d52ee287ec59ec1d15ce9d1ad03"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-1.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "cbf6c12f62ba96c7ee7176e00e937a8af4352809a56ed09213ebe1d6683dcdb3"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-2.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "37337ab7100900ec4abe21753404ab7481f4819ae8664d0a9069bdcb5dc5d82b"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-3.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "50ccba41fa01a3d41c093e914cf8ea6f7a238f8044aa5eda24908158a849d144"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-4.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "11e5136d085c6a3bdc9af7baf296ff478990f3d9379f5fc8a4efe52ec49d7a8e"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-5.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "9a7edd5ef86bab6095f4461075e038346199e45a4f22af6387ca564cbeb9b908"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-6.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "4f9f6d22213108f838049bc37ffbb035a019ad2b9b2a81d23f7c32d0bb3186a6"
+  },
+  {
+    "path": "cf79/ennio-turn-minus-7.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "164011c2a60fc4629c33ea7b4dc4c5162b8ba669f4cf8b4175af1a10e9343cca"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-0.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "96ec383c9ce9cf774484044ab81be617f46830a6ae41069a5c3863eda9520ab6"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-1.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "c78c20b0185cc77ce5d47005228a9319f95f7523b16c4da413eb0572aec5e1b8"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-2.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "7c3d07e5b387a3861edc78b0ce6c6ae2c8a6fe4a6d441f005917e8d11b04e13a"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-3.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "77e074fa21126f2049e4054ca3a26fbb0dd15c7b515c8576266acb1624b6caef"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-4.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "f217f470f87cbeec67e9d94c34c40ecae37b4c8b5dbf73e6111a20fe12b62c27"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-5.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "4c1e7d18d126bd4f507617ef6b902a2969838a99538b9e258f299476dc3c0f37"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-6.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "47f000ac2681365c83c5232a5ef4c814ef32a338facdbda316e7ac88f07e85a8"
+  },
+  {
+    "path": "cf79/ennio-turn-plus-7.webp",
+    "size": [
+      1536,
+      690
+    ],
+    "frames": 24,
+    "painted": 24,
+    "head": 24,
+    "apron": 24,
+    "sha256": "e725097eb360d48d3952f4c348a3236be0a14a8d011d52131fca3c2d2a33a052"
+  },
+  {
+    "path": "cf79/ennio-walk-0.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "b24bdb2424042c8eeecaa83f29ac788dd1da8be530ea445c830e96bae7fb3ce3"
+  },
+  {
+    "path": "cf79/ennio-walk-1.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "5f301f9ff4171c56fdddb2482d9d7ccf85dfdcfc96e8d4239639b47bc23008f5"
+  },
+  {
+    "path": "cf79/ennio-walk-2.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "254fe9f3adbf38f46f6e14774a5d5ed7a5dd533cd37efb92633b9decb871ed8f"
+  },
+  {
+    "path": "cf79/ennio-walk-3.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "be25f6e1cc65802679489471f5e6a0c340e7190cc11818cb65738b18a9a84e19"
+  },
+  {
+    "path": "cf79/ennio-walk-4.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "59c4086dccd653f5fbef379079959887948b695067e3b087baf533d5c0bf4847"
+  },
+  {
+    "path": "cf79/ennio-walk-5.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "dc59ab9cf47ab148a38fceffbda08a57cad79214622551b41c39f8fa55133eec"
+  },
+  {
+    "path": "cf79/ennio-walk-6.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "bff02f113ef3c6f5ba957f69d9c808919f817f8779874245d25b039afc67c671"
+  },
+  {
+    "path": "cf79/ennio-walk-7.webp",
+    "size": [
+      1536,
+      1380
+    ],
+    "frames": 48,
+    "painted": 48,
+    "head": 48,
+    "apron": 48,
+    "sha256": "436a65264114b70d0dc50423e74ab77f1b35d8c7e30c89486668993b20e9b127"
+  },
+  {
+    "path": "cf79/ennio-work.webp",
+    "size": [
+      1536,
+      4370
+    ],
+    "frames": 152,
+    "painted": 152,
+    "head": 152,
+    "apron": 152,
+    "sha256": "41a7ab45521949a539da1ce8ec4e3f96d1f23ceb64ee76c7f285f6ab965c18ab"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-0-6-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "8e37a2d820530cf987078892d4c5dc2c9fa7942ad68ccdfb7e8174cac426f410"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-2-0-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "3759377f6fba70bcecb4b06ecc9627675951f895f8804eab32bc387908f5f5ee"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-2-7-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "e4c9044caa8b7767a275d54dd3b137c97a21c49996f82af79a1fb301c8de1d6a"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-3-0-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "b61b02ba3c193e672430d7c89186f32ed69737e85ba85985b5921deb04e3ab5a"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-4-3-idle.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "5e274ac1ac0ca2ed867d7fbbbd4e72558536ba33f73a581cc594db8d9804a766"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-4-3-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "53e771c47cf1157d2e42010305196656e50bfd7dd7ee4ecd9ec843c12f8fe906"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-6-4-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "3600354cecfa89c69c950ef7b4d016704c70afe6b57367a55cb8c2cf889b0a19"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-minus-7-4-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "cec8d16397cf825ff8203ad28cd21e607379b13a3480ed465aa7bd529e51bae2"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-0-1-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "9a0e2c22a400706768c996b29b1594385c248f498540f48c0c22f5e630f80805"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-0-2-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "4a5617da149c1076dd4d2612cbc3e842d2462f0e60e59e37e10ad1e7f25c279a"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-1-4-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "d9e5e7527b685ecc7cbcd529452d11c6759d3eb399cb1a2ed383af579e21a210"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-2-3-idle.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "741b252de704f336ce497e29edde0c2eabf66e2dd92ff83bf476c06275b97a63"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-2-4-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "ed6da880d93b6e150fbd4d1ba61ae873ea9dddb7e611dfe5aabf8582c6a669b6"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-2-6-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "7f8fe9f5f091b7995a56cd3629e654e2a0d07086ed616c5ec2b0b9adb024821f"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-3-7-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "4c6991b83b91786aaa88c65f8ba16a1a852efb66ff4df03c3268e6af6b6d77e6"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-4-0-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "0331471b1e4449e3f1a3012c30a23b1be04b0ba1a40ce971081424df44665a16"
+  },
+  {
+    "path": "cf80/ennio-bridge-turn-plus-7-0-walk.webp",
+    "size": [
+      1536,
+      230
+    ],
+    "frames": 4,
+    "painted": 4,
+    "head": 4,
+    "apron": 4,
+    "sha256": "003c343325e641acbfca2cc63e1cc69e534f5c717fee8d577f7596cf43ec1f30"
+  },
+  {
+    "path": "cf80/ennio-stop-0.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "490516de53c2b00a495343cf910d23f23c33c42631b2aec7bccc98ac63f7e00d"
+  },
+  {
+    "path": "cf80/ennio-stop-1.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "c82b92657e88ca8f7a521a3a31de6c53890612f96046d961ef0d7de514d732f6"
+  },
+  {
+    "path": "cf80/ennio-stop-2.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "5eb5cc9823e50de90c86e8fde9a711c5187e20810fe9ce0d024a32a07dba393b"
+  },
+  {
+    "path": "cf80/ennio-stop-3.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "d2e48e8d9f0a86a5dd3035d6ebaaa6bae288b9f067346976036e3bad0afb2248"
+  },
+  {
+    "path": "cf80/ennio-stop-4.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "03ccf0f4b697ce8982e72979aaafbe1f980be9d4a2c98c27cee83f8a4019e259"
+  },
+  {
+    "path": "cf80/ennio-stop-6.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "b546a7ce11d583d8a59f0f7e03d5b6354bb4e6c2f2a6d4d9345b81e9b91ee89e"
+  },
+  {
+    "path": "cf80/ennio-stop-7.webp",
+    "size": [
+      1536,
+      1840
+    ],
+    "frames": 64,
+    "painted": 64,
+    "head": 64,
+    "apron": 64,
+    "sha256": "fdf62f9d69735158659adf7ae48ea6ca4f119bc66213c1d6b286c75a589b298d"
+  }
+]

@@ -1,0 +1,6 @@
+# Collaudo R128 — 27 dicembre 2026
+- Torre d'osservazione: aumentare la qualità visiva dei quattro personaggi a figura intera, nello stile della commessa, preservando la scala, l'attività di ciascun piano, duelli e ricompense.
+- Centrale Fulmine, seconda sala: il tecnico Ennio Serra è quello della vignetta di primo accesso (viso, capelli, barba, abiti da lavoro), mantenendo ogni sequenza di movimento e lavoro.
+- Tutte le dieci Officine: i personaggi sono rifiniti e abbigliati da tecnici della rispettiva città. Madri e Supporti autentici centrati sulle pedane disegnate, rispettando piedi appoggiati o sospensione. Niente variazioni di costi, progressi, effetto miglioramento o guida.
+- Iva: nessun rettangolo celeste al tocco. All'esterno la custode spiega solo l'accesso tramite dieci gemme, senza rivelare gli indizi. Dopo l'ingresso nella Cripta, una sola spiegazione iniziale: posizionare correttamente le Macchine Madri per aprire la porta nascosta. Conservare puzzle e meccaniche R127.
+- Ada: compare presso il monitor dopo lo sblocco PvP (Arena livello 3). Spiega le classifiche mondiali delle modalità sbloccate; nel collaudo il servizio online non è collegato. Dopo aver parlato, resta sul vialetto guardando il monitor, con posa persistente; la pressione del monitor continua ad aprirlo direttamente. Nessuna cornice di tocco.
