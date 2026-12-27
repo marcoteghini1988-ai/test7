@@ -13,8 +13,8 @@
   width:min(var(--w),8dvh,max(19px,calc((22.45dvh - max(79px,calc(71px + env(safe-area-inset-top))))/2.42)));
  }
  #app[data-scena="citta"] .edificio-unita :is(#e-torre,#e-centrale,.impianto[data-impianto="torre"]){width:100%}
- #app[data-scena="citta"] :is(#e-torre,.impianto[data-impianto="torre"]):not(.edificio-unita *)[data-in-rilievo="true"],
- #app[data-scena="citta"] .edificio-unita[data-edificio="torre"][data-in-rilievo="true"]{
+ #app[data-scena="citta"] :is(#e-torre,.impianto[data-impianto="torre"]):not(.edificio-unita *)[data-r125-persistent-selection="true"],
+ #app[data-scena="citta"] .edificio-unita[data-edificio="torre"][data-r125-persistent-selection="true"]{
   transform:translate(-50%,-2%) scale(1.045);
  }
  /* Open the north-east sky above the moved tower. The existing controls

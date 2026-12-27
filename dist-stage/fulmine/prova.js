@@ -146,7 +146,7 @@ for(let n=1;n<=3;n++){
 q('#serrature').append(chiavi,botole);
 function pick(e){
  for(const [id,im] of [...buildingEls].sort((a,b)=>a[0]===sel?-1:b[0]===sel?1:Object.keys(B).indexOf(b[0])-Object.keys(B).indexOf(a[0]))){
- const b=im.getBoundingClientRect(),m=masks.get(id),dx=(e.clientX-b.left)/b.width,dy=(e.clientY-b.top)/b.height;if(!m||dx<0||dy<0||dx>=1||dy>=1)continue;
+ const b=im.parentElement.getBoundingClientRect(),m=masks.get(id),dx=(e.clientX-b.left)/b.width,dy=(e.clientY-b.top)/b.height;if(!m||dx<0||dy<0||dx>=1||dy>=1)continue;
  if(m.data[(Math.floor(dy*m.height)*m.width+Math.floor(dx*m.width))*4+3]>95)return id;
  }return null;
 }

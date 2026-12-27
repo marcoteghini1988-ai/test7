@@ -15,5 +15,5 @@
  /* Fold is wider/squatter than the phone. Lower the reflected projection of
     the Arena ring just enough so it doesn't cross Recupero's brick facade. */
  [data-scena=citta] #e-arena,[data-scena=citta] [data-impianto=arena]{transform:translateX(-50%) scaleY(.86);transform-origin:50% 100%}
- [data-scena=citta] #e-arena[data-in-rilievo=true],[data-scena=citta] [data-impianto=arena][data-in-rilievo=true]{transform:translate(-50%,-2%) scale(1.055,.87);transform-origin:50% 100%}
+ [data-scena=citta] #e-arena[data-r125-persistent-selection=true],[data-scena=citta] [data-impianto=arena][data-r125-persistent-selection=true]{transform:translate(-50%,-2%) scale(1.055,.87);transform-origin:50% 100%}
 }

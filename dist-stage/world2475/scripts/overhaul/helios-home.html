@@ -26,12 +26,12 @@ button:has(>img[data-plot="arena"][src$="arena-4.webp"])::after{background-image
 <style>
 /* Lift the assembled building as one object, including its base and depth planes. */
 main button[data-edificio-home]{transform-origin:50% 100%;transition:transform 190ms ease,filter 190ms ease}
-main:has(button[data-edificio-home][aria-pressed="true"]:not([hidden])) button[data-edificio-home][aria-pressed="false"]{filter:brightness(.91) saturate(.95)}
-main button[data-edificio-home][aria-pressed="true"]{transform:translate(-50%,-100%) scale(1.075)!important;filter:brightness(1.08) drop-shadow(1px 5px 5px #101318e0);z-index:2}
+main:has(button[data-edificio-home][data-r125-persistent-selection="true"]:not([hidden])) button[data-edificio-home][data-r125-persistent-selection="false"]{filter:brightness(.91) saturate(.95)}
+main button[data-edificio-home][data-r125-persistent-selection="true"]{transform:translate(-50%,-100%) scale(1.075)!important;filter:brightness(1.08) drop-shadow(1px 5px 5px #101318e0);z-index:2}
 main button[data-edificio-home="hangar"],main button[data-edificio-home="shop"]{transform-origin:0 100%}
 main button[data-edificio-home="arena"],main button[data-edificio-home="challenges"]{transform-origin:100% 100%}
 main>header,main>footer{z-index:3}
-@media (max-width:430px){main button[data-edificio-home][aria-pressed="true"]{transform:translate(-50%,-100%) scale(1.055)!important}}
+@media (max-width:430px){main button[data-edificio-home][data-r125-persistent-selection="true"]{transform:translate(-50%,-100%) scale(1.055)!important}}
 @media (prefers-reduced-motion:reduce){main button[data-edificio-home]{transition:none}}
 </style>
 <style id="eclissi-r48-rilievo-touch">
@@ -571,8 +571,8 @@ main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hanga
  content:"";position:absolute;z-index:-1;pointer-events:none;left:1.6%;right:1.6%;height:28%;bottom:-10%;
  background-image:linear-gradient(to bottom,#4b371f26 0 62%,#31271e96 83%,#30291a 96%),url('./helios-valley.webp');background-repeat:no-repeat;background-size:100% 100%,820% 2850%;background-position:center,50.4% 50.5%;
  clip-path:polygon(0 26%,25% 7%,98% 0,100% 26%,91% 61%,44% 88%,9% 100%,0 67%);filter:drop-shadow(0 2px 2px #172318a0);transform-origin:left center;transform:scale(var(--r112-apron-lift));}
-main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"]))[aria-pressed=true],main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"]))[aria-pressed=true]{--r112-apron-lift:.93;}
-@media (max-width:430px){main:not(.interior) button[data-edificio-home][aria-pressed=true]{--r112-apron-lift:.948;}}
+main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"]))[data-r125-persistent-selection=true],main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"]))[data-r125-persistent-selection=true]{--r112-apron-lift:.93;}
+@media (max-width:430px){main:not(.interior) button[data-edificio-home][data-r125-persistent-selection=true]{--r112-apron-lift:.948;}}
 </style>
 
 <style id="eclissi-r117-hangar-ground">
@@ -587,3 +587,5 @@ main[data-hangar-ground="r117"]:not(.interior) button[data-edificio-home="hangar
 main[data-arena-ground="r119"]:not(.interior) button[data-edificio-home="arena"]::before,
 main[data-arena-ground="r119"]:not(.interior) button[data-edificio-home="arena"]::after{display:none!important}
 </style>
+
+<link rel="stylesheet" data-r125-building-relief href="../../../r125-building-relief.css"><script defer src="../../../r125-building-relief.js"></script>

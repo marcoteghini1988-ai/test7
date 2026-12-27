@@ -5,7 +5,7 @@
 #strutture .corpo-fulmine{position:absolute;inset:0;pointer-events:none}
 #strutture .corpo-fulmine canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 #strutture .edificio-unita[data-volume]{filter:brightness(.987) saturate(.98)}
-#strutture .edificio-unita[data-volume][data-in-rilievo=true]{filter:brightness(1.09) saturate(1.02) drop-shadow(1px 5px 5px #101318e8)}
+#strutture .edificio-unita[data-volume][data-r125-persistent-selection=true]{filter:brightness(1.09) saturate(1.02) drop-shadow(1px 5px 5px #101318e8)}
 #strutture .ombra[data-volume]{
  bottom:calc(100% - var(--y) - .55%);height:calc(var(--w)*.098);
  background:radial-gradient(ellipse at 50% 45%,#060814e8 0%,#0a1117bf 46%,#10141866 65%,transparent 73%);
@@ -15,7 +15,7 @@
 #strutture .ombra[data-edificio=torre][data-volume]{display:block;width:min(var(--w),8dvh)}
 @media(prefers-reduced-motion:no-preference){
  #strutture .corpo-fulmine canvas{transition:transform .22s ease}
- #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=copertura]{transform:translateY(-.85%)}
- #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=spalle]{transform:translateY(-.3%)}
- #strutture [data-in-rilievo=true] .corpo-fulmine canvas[data-piano=primo-piano]{transform:translateY(.36%)}
+ #strutture [data-r125-persistent-selection=true] .corpo-fulmine canvas[data-piano=copertura]{transform:translateY(-.85%)}
+ #strutture [data-r125-persistent-selection=true] .corpo-fulmine canvas[data-piano=spalle]{transform:translateY(-.3%)}
+ #strutture [data-r125-persistent-selection=true] .corpo-fulmine canvas[data-piano=primo-piano]{transform:translateY(.36%)}
 }

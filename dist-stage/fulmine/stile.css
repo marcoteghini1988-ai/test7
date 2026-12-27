@@ -9,7 +9,7 @@
 .copertura{display:none;pointer-events:none}#strutture,#personaggi{pointer-events:none}
 .edificio,.ombra{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);transform:translateX(-50%);pointer-events:none}
 .edificio{height:auto;display:block;filter:brightness(.93) saturate(.9);transform-origin:50% 93%;transition:transform .22s ease,filter .22s ease}
-.edificio[data-in-rilievo=true]{transform:translate(-50%, -8%) scale(1.085);filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:2}
+.edificio[data-r125-persistent-selection=true]{transform:translate(-50%, -8%) scale(1.085);filter:brightness(1.085) saturate(.98) drop-shadow(1px 5px 5px #101318e8);z-index:2}
 .ombra{bottom:calc(100% - var(--y) + .4%);height:calc(var(--w) * .075);width:calc(var(--w) * .98);background:radial-gradient(ellipse,#151519b0 0%,#1817176c 48%,transparent 74%);filter:blur(4px);mix-blend-mode:multiply}
 header{position:absolute;inset:0 0 auto;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) 25px max(15px,env(safe-area-inset-left));background:linear-gradient(#071524c5,transparent);pointer-events:none}
 .intestazione p,h1,h2{margin:0;text-shadow:0 2px 6px #0f1822}.soprattitolo{font-size:10px;font-weight:750;color:#ffe1a3;letter-spacing:.13em;line-height:1.28;margin:0 0 4px}h1,h2{font:500 clamp(26px,7vw,42px)/1.07 Georgia,serif}h2{font-size:clamp(20px,5.6vw,32px)}
@@ -74,7 +74,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 
 #veduta{--mira-x:58%;--mira-y:53%}
 .impianto{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--w);height:auto;transform:translateX(-50%);pointer-events:none;overflow:visible;transform-origin:50% 93%;transition:transform .22s ease}
-.impianto[data-in-rilievo=true]{transform:translate(-50%,-8%) scale(1.085);z-index:3}
+.impianto[data-r125-persistent-selection=true]{transform:translate(-50%,-8%) scale(1.085);z-index:3}
 :is(.impianto,.ritratto svg) path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .isolante{stroke:#302018;stroke-width:11}
 .terminale{stroke:#ba8256;stroke-width:6}
@@ -139,8 +139,8 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 @media(prefers-reduced-motion:reduce){
  .finiture .spie,.impianto:not(.finiture) .bagliore-elettrico{animation:none!important}
 }
-.finiture[data-in-rilievo=true] .bordatura{stroke-width:3.05;opacity:1}
-.finiture[data-in-rilievo=true] .spie{stroke-width:5.5}
+.finiture[data-r125-persistent-selection=true] .bordatura{stroke-width:3.05;opacity:1}
+.finiture[data-r125-persistent-selection=true] .spie{stroke-width:5.5}
 
 /* These are distinct, transparent layers. Clouds pass behind the leaves and
    the gust moves cut-out stems; the stone never goes through either effect. */
@@ -201,7 +201,7 @@ button:focus-visible{outline:2px solid #fff4ad;outline-offset:3px}button:disable
 .finiture[data-stato="ok"],.finiture[data-finitura="torre"]{display:none}
 #e-torre,.ombra:has(+ #e-torre),.impianto[data-impianto="torre"]{width:min(var(--w),8dvh)}
 
-#e-torre[data-in-rilievo=true],.impianto[data-impianto="torre"][data-in-rilievo=true]{transform:translate(-50%,-3%) scale(1.055)}
+#e-torre[data-r125-persistent-selection=true],.impianto[data-impianto="torre"][data-r125-persistent-selection=true]{transform:translate(-50%,-3%) scale(1.055)}
 [data-impianto=serrature] .impulso,[data-impianto=torre] .impulso{stroke-width:3.4}
 [data-impianto=serrature] .bagliore-elettrico,[data-impianto=torre] .bagliore-elettrico{stroke-width:8}
 @media(max-width:500px) and (max-height:700px){
